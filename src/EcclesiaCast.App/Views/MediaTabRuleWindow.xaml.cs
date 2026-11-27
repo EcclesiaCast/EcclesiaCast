@@ -1,5 +1,6 @@
 using System.Windows;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.App.Views;
 
@@ -13,41 +14,57 @@ public partial class MediaTabRuleWindow : Window
     public MediaTabRuleWindow(string tab, MediaTabRule current, bool presentation = false)
     {
         InitializeComponent();
-        PresentationCheck.IsChecked = presentation;
-        Title = $"Configurar «{tab}»";
-        Heading.Text = $"¿Cómo se usan los medios de la pestaña «{tab}»?";
+        Title = MediaTabRuleForm.Title(tab);
+        Heading.Text = MediaTabRuleForm.Heading(tab);
 
-        switch (current.Mode)
+        var form = MediaTabRuleForm.Of(current, presentation);
+        PresentationCheck.IsChecked = form.Presentation;
+        switch (form.Mode)
         {
             case MediaTabMode.Background: BackgroundRadio.IsChecked = true; break;
             case MediaTabMode.Foreground: ForegroundRadio.IsChecked = true; break;
             default: PerItemRadio.IsChecked = true; break;
         }
 
-        LogoCheck.IsChecked = current.LogoAtEnd;
-        MuteCheck.IsChecked = current.Muted;
-        SecondsBox.Text = current.SlideSeconds.ToString();
-        switch (current.Slideshow)
+        LogoCheck.IsChecked = form.LogoAtEnd;
+        MuteCheck.IsChecked = form.Muted;
+        SecondsBox.Text = form.SecondsText;
+        switch (form.Slideshow)
         {
             case MediaSlideshow.Sequential: ShowSequentialRadio.IsChecked = true; break;
             case MediaSlideshow.Random: ShowRandomRadio.IsChecked = true; break;
             default: ShowOffRadio.IsChecked = true; break;
         }
 
-        Mode_Changed(this, new RoutedEventArgs());
-        Show_Changed(this, new RoutedEventArgs());
+        Choice_Changed(this, new RoutedEventArgs());
     }
 
-    /// <summary>The seconds only matter while the tab passes its media by itself.</summary>
-    private void Show_Changed(object sender, RoutedEventArgs e)
+    /// <summary>What the fields say right now.</summary>
+    private MediaTabRuleForm ReadForm() => new(
+        ForegroundRadio.IsChecked == true ? MediaTabMode.Foreground
+            : BackgroundRadio.IsChecked == true ? MediaTabMode.Background
+            : MediaTabMode.PerItem,
+        LogoCheck.IsChecked == true,
+        MuteCheck.IsChecked == true,
+        ShowRandomRadio.IsChecked == true ? MediaSlideshow.Random
+            : ShowSequentialRadio.IsChecked == true ? MediaSlideshow.Sequential
+            : MediaSlideshow.Off,
+        SecondsBox.Text,
+        PresentationCheck.IsChecked == true);
+
+    /// <summary>Turns off what cannot be chosen with the rest.</summary>
+    private void Choice_Changed(object sender, RoutedEventArgs e)
     {
-        if (SecondsPanel is null)
+        // The options raise this while the XAML is still being read.
+        if (LogoCheck is null || SecondsPanel is null || PresentationCheck is null || SecondsBox is null)
             return;
 
-        SecondsPanel.IsEnabled = ShowOffRadio.IsChecked != true;
-        PresentationCheck.IsEnabled = ShowOffRadio.IsChecked == true;
-        if (!PresentationCheck.IsEnabled)
-            PresentationCheck.IsChecked = false;
+        var form = ReadForm().Settled();
+        LogoCheck.IsEnabled = form.CanEndOnLogo;
+        LogoCheck.IsChecked = form.LogoAtEnd;
+        SecondsPanel.IsEnabled = form.HasSeconds;
+        PresentationCheck.IsEnabled = form.CanBePresentation;
+        PresentationCheck.IsChecked = form.Presentation;
     }
 
     /// <summary>The rule the operator chose; valid once the window closed with Guardar.</summary>
@@ -56,37 +73,11 @@ public partial class MediaTabRuleWindow : Window
     /// <summary>Whether the tab opens as a presentation in the central grid.</summary>
     public bool Presentation { get; private set; }
 
-    /// <summary>The logo at the end only makes sense for a foreground.</summary>
-    private void Mode_Changed(object sender, RoutedEventArgs e)
-    {
-        if (LogoCheck is null)
-            return;
-
-        LogoCheck.IsEnabled = ForegroundRadio.IsChecked == true;
-        if (!LogoCheck.IsEnabled)
-            LogoCheck.IsChecked = false;
-    }
-
     private void Save_Click(object sender, RoutedEventArgs e)
     {
-        var mode = ForegroundRadio.IsChecked == true ? MediaTabMode.Foreground
-            : BackgroundRadio.IsChecked == true ? MediaTabMode.Background
-            : MediaTabMode.PerItem;
-
-        var slideshow = ShowRandomRadio.IsChecked == true ? MediaSlideshow.Random
-            : ShowSequentialRadio.IsChecked == true ? MediaSlideshow.Sequential
-            : MediaSlideshow.Off;
-        var seconds = int.TryParse(SecondsBox.Text.Trim(), out var typed)
-            ? MediaTabRule.ClampSeconds(typed)
-            : MediaTabRule.DefaultSlideSeconds;
-
-        Rule = new MediaTabRule(
-            mode,
-            mode == MediaTabMode.Foreground && LogoCheck.IsChecked == true,
-            MuteCheck.IsChecked == true,
-            slideshow,
-            seconds);
-        Presentation = PresentationCheck.IsChecked == true;
+        var form = ReadForm().Settled();
+        Rule = form.ToRule();
+        Presentation = form.Presentation;
         DialogResult = true;
     }
 }

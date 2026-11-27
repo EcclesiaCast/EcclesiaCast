@@ -26,17 +26,17 @@
         <TextBlock x:Name="Heading" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
 
         <RadioButton x:Name="PerItemRadio" Content="Como diga cada medio" GroupName="mode"
-                     Checked="Mode_Changed"/>
+                     Checked="Choice_Changed"/>
         <TextBlock Style="{StaticResource Hint}"
                    Text="Cada imagen o video usa lo que dice en sus Propiedades (fondo o primer plano)."/>
 
         <RadioButton x:Name="BackgroundRadio" Content="Todo va como fondo" GroupName="mode"
-                     Checked="Mode_Changed"/>
+                     Checked="Choice_Changed"/>
         <TextBlock Style="{StaticResource Hint}"
                    Text="Se ve detrás de la letra, y al cambiar de diapositiva sigue."/>
 
         <RadioButton x:Name="ForegroundRadio" Content="Todo va en primer plano" GroupName="mode"
-                     Checked="Mode_Changed"/>
+                     Checked="Choice_Changed"/>
         <TextBlock Style="{StaticResource Hint}"
                    Text="Ocupa toda la pantalla y tapa la letra (anuncios, videos de presentación)."/>
 
@@ -52,11 +52,11 @@
 
         <TextBlock Text="Pasar los medios solos" Margin="0,18,0,0" FontSize="13" Foreground="White"/>
         <RadioButton x:Name="ShowOffRadio" Content="No, uno por clic" GroupName="show"
-                     Margin="22,6,0,0" Checked="Show_Changed"/>
+                     Margin="22,6,0,0" Checked="Choice_Changed"/>
         <RadioButton x:Name="ShowSequentialRadio" Content="En orden, de forma continua" GroupName="show"
-                     Margin="22,4,0,0" Checked="Show_Changed"/>
+                     Margin="22,4,0,0" Checked="Choice_Changed"/>
         <RadioButton x:Name="ShowRandomRadio" Content="Al azar, sin repetir hasta que salgan todos" GroupName="show"
-                     Margin="22,4,0,0" Checked="Show_Changed"/>
+                     Margin="22,4,0,0" Checked="Choice_Changed"/>
         <StackPanel x:Name="SecondsPanel" Orientation="Horizontal" Margin="22,8,0,0">
             <TextBlock Text="Cada imagen dura" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
             <TextBox x:Name="SecondsBox" Width="52" Margin="8,0" Padding="4,2" HorizontalContentAlignment="Center"/>
