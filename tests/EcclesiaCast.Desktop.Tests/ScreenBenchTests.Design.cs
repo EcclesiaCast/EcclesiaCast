@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
+using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
@@ -68,6 +69,31 @@ public sealed partial class ScreenBenchTests
             : new MediaTabRuleWindow("Fondos", MediaTabRule.Default);
 
         Assert.Equal(440, DrawWindow(window, name).Width);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("logos-imagen", false)]
+    [InlineData("logos-texto", true)]
+    public void The_logos_are_drawn(string name, bool textFirst)
+    {
+        var window = LogoSample.Make(DesignSamples.Logos(textFirst));
+
+        Assert.Equal(900, DrawWindow(window, name, 640 - 39).Width);
+    }
+}
+
+/// <summary>The logos window over a library of logos, with services that answer nothing.</summary>
+internal static class LogoSample
+{
+    public static LogoManagerWindow Make(
+        ILogoRepository logos, IUiTimer? timer = null, IDialogs? dialogs = null, IColorPicker? colorPicker = null)
+    {
+        var fonts = Sample.Of<IFontCatalog>(
+            ("InstalledFamilies", (IReadOnlyList<string>)["Arial", "Segoe UI"]));
+        var timers = Sample.Of<IUiTimerFactory>(("Create", timer ?? Sample.Of<IUiTimer>()));
+        return new LogoManagerWindow(new LogoManagerViewModel(
+            logos, Sample.Of<IThumbnailer>(), colorPicker ?? Sample.Of<IColorPicker>(), fonts, timers,
+            dialogs ?? Sample.Of<IDialogs>()));
     }
 }
 

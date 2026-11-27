@@ -133,7 +133,10 @@ public sealed partial class NumericField : UserControl
 
         _writing = true;
         Entry.Text = text;
-        Entry.CaretIndex = text.Length;
+        // Only while it is being used: moving the caret asks to scroll the box
+        // into view, and a form that is being filled would open scrolled down.
+        if (Entry.IsFocused)
+            Entry.CaretIndex = text.Length;
         _writing = false;
     }
 

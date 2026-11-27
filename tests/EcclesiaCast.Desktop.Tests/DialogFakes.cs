@@ -23,3 +23,19 @@ internal sealed class RecordingShell : IShell
 
     public void ShowInFolder(string file) => Opened.Add(file);
 }
+
+/// <summary>A timer that only fires when the test says so.</summary>
+internal sealed class HandTimer : IUiTimer
+{
+    public TimeSpan Interval { get; set; }
+
+    public bool IsEnabled { get; private set; }
+
+    public event EventHandler? Tick;
+
+    public void Start() => IsEnabled = true;
+
+    public void Stop() => IsEnabled = false;
+
+    public void Fire() => Tick?.Invoke(this, EventArgs.Empty);
+}

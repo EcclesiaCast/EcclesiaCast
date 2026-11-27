@@ -90,12 +90,15 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la versión de Mac ya están las propiedades de un medio (con la vista previa para encuadrar
   con el mouse, la ruedita y las flechas) y la configuración de una pestaña de medios, con el
   mismo aspecto que en Windows. Se van a poder abrir cuando esté la ventana principal de Mac.
+- En la versión de Mac ya está la ventana de los logos de la iglesia (imagen, video o texto, con
+  el encuadre desde la vista previa), con el mismo aspecto que en Windows. Se va a poder abrir
+  cuando esté la ventana principal de Mac.
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden las ventanas de
   canciones, Biblias, buscador, papelera, Ajustes y copias de seguridad pasó a la parte común
   (con pruebas).
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden el selector de
-  colores, la caja de texto del editor de temas, las propiedades de un medio y la configuración
-  de una pestaña de medios pasó a la parte común (con pruebas).
+  colores, la caja de texto del editor de temas, las propiedades de un medio, la configuración
+  de una pestaña de medios y los logos pasó a la parte común (con pruebas).
 
 ## [1.5.0] - 2026-11-26
 
