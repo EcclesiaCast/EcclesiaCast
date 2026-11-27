@@ -2,7 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using EcclesiaCast.App.Services;
-using EcclesiaCast.Core.Ui;
+using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.App.Views;
 
@@ -13,61 +13,30 @@ namespace EcclesiaCast.App.Views;
 /// </summary>
 public partial class ColorPickerWindow : Window
 {
-    /// <summary>Hues of the palette columns, in degrees.</summary>
-    private static readonly double[] Hues = [0, 25, 50, 90, 150, 185, 215, 255, 285, 325];
-
-    /// <summary>Saturation and value of each palette row, from light to dark.</summary>
-    private static readonly (double S, double V)[] Rows =
-    [
-        (0.25, 1.0), (0.5, 1.0), (0.8, 1.0), (1.0, 0.85), (1.0, 0.62), (1.0, 0.4),
-    ];
-
     /// <summary>Returned when the operator picks "Transparent".</summary>
-    public const string Transparent = "TRANSPARENT";
+    public const string Transparent = ColorPickerViewModel.Transparent;
 
+    private readonly ColorPickerViewModel _viewModel;
     private bool _loading;
 
     public ColorPickerWindow(string? currentHex, bool allowTransparent = false)
     {
         _loading = true; // the sliders raise ValueChanged while the window is being built
         InitializeComponent();
-        TransparentButton.Visibility = allowTransparent ? Visibility.Visible : Visibility.Collapsed;
+        _viewModel = new ColorPickerViewModel(ColorPickerHelper.Settings, Read, currentHex, allowTransparent);
+        TransparentButton.Visibility = _viewModel.AllowTransparent ? Visibility.Visible : Visibility.Collapsed;
 
-        BuildPalette();
-        BuildRecent();
-        SetColor(ParseOr(currentHex, Colors.White));
-    }
-
-    public string ResultHex { get; private set; } = "#FFFFFF";
-
-    private void BuildPalette()
-    {
-        // Rows run light to dark, one column per hue.
-        foreach (var (s, v) in Rows)
-        {
-            foreach (var hue in Hues)
-            {
-                var (r, g, b) = ColorMath.HsvToRgb(hue, s, v);
-                PaletteGrid.Children.Add(MakeSwatch($"#{r:X2}{g:X2}{b:X2}"));
-            }
-        }
-
-        // The greys, from white to black.
-        for (var i = 0; i < 10; i++)
-        {
-            var level = (byte)Math.Round(255 - i * 255d / 9);
-            PaletteGrid.Children.Add(MakeSwatch($"#{level:X2}{level:X2}{level:X2}"));
-        }
-    }
-
-    private void BuildRecent()
-    {
-        var recent = RecentColors.Parse(ColorPickerHelper.Settings?.Get(RecentColors.SettingKey));
-        RecentGrid.Children.Clear();
-        foreach (var hex in recent)
+        foreach (var hex in ColorPickerViewModel.Palette)
+            PaletteGrid.Children.Add(MakeSwatch(hex));
+        foreach (var hex in _viewModel.RecentlyUsed)
             RecentGrid.Children.Add(MakeSwatch(hex));
-        RecentPanel.Visibility = recent.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        RecentPanel.Visibility = _viewModel.RecentlyUsed.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        _viewModel.Changed += Paint;
+        Paint();
     }
+
+    public string ResultHex => _viewModel.Result;
 
     private Button MakeSwatch(string hex)
     {
@@ -80,7 +49,7 @@ public partial class ColorPickerWindow : Window
             Tag = hex,
             ToolTip = hex,
             Template = SwatchTemplate,
-            Background = new SolidColorBrush(ParseOr(hex, Colors.White)),
+            Background = new SolidColorBrush(ToColor(Read(hex) ?? (255, 255, 255))),
         };
         AutomationProperties_SetName(button, hex);
         button.Click += Swatch_Click;
@@ -103,33 +72,32 @@ public partial class ColorPickerWindow : Window
         return new ControlTemplate(typeof(Button)) { VisualTree = border };
     }
 
-    private static Color ParseOr(string? hex, Color fallback)
+    /// <summary>What WPF takes as a colour; null when the text is not one.</summary>
+    private static (byte R, byte G, byte B)? Read(string text)
     {
         try
         {
-            return (Color)ColorConverter.ConvertFromString(hex ?? "");
+            var color = (Color)ColorConverter.ConvertFromString(text);
+            return (color.R, color.G, color.B);
         }
         catch
         {
-            return fallback;
+            // Texto incompleto/ inválido.
+            return null;
         }
     }
 
-    /// <summary>Puts a color everywhere: preview, code and the three fine sliders.</summary>
-    private void SetColor(Color color, bool keepSliders = false)
+    private static Color ToColor((byte R, byte G, byte B) color) => Color.FromRgb(color.R, color.G, color.B);
+
+    /// <summary>Puts the color everywhere: preview, code and the three fine sliders.</summary>
+    private void Paint()
     {
         _loading = true;
-        Preview.Background = new SolidColorBrush(color);
-        HexBox.Text = $"#{color.R:X2}{color.G:X2}{color.B:X2}";
-        ResultHex = HexBox.Text;
-
-        if (!keepSliders)
-        {
-            var (h, s, v) = ColorMath.RgbToHsv(color.R, color.G, color.B);
-            HueSlider.Value = h;
-            SatSlider.Value = s * 100;
-            ValSlider.Value = v * 100;
-        }
+        Preview.Background = new SolidColorBrush(ToColor(_viewModel.Color));
+        HexBox.Text = _viewModel.Hex;
+        HueSlider.Value = _viewModel.Hue;
+        SatSlider.Value = _viewModel.Saturation;
+        ValSlider.Value = _viewModel.Lightness;
 
         HueValue.Text = $"{(int)HueSlider.Value}";
         SatValue.Text = $"{(int)SatSlider.Value}";
@@ -142,23 +110,13 @@ public partial class ColorPickerWindow : Window
         if (_loading)
             return;
 
-        var (r, g, b) = ColorMath.HsvToRgb(HueSlider.Value, SatSlider.Value / 100, ValSlider.Value / 100);
-        SetColor(Color.FromRgb(r, g, b), keepSliders: true);
+        _viewModel.Adjust(HueSlider.Value, SatSlider.Value, ValSlider.Value);
     }
 
     private void Hex_Changed(object sender, TextChangedEventArgs e)
     {
-        if (_loading)
-            return;
-        try
-        {
-            var color = (Color)ColorConverter.ConvertFromString(HexBox.Text.Trim());
-            SetColor(color);
-        }
-        catch
-        {
-            // Texto incompleto/ inválido: se ignora hasta que sea un hex válido.
-        }
+        if (!_loading)
+            _viewModel.Type(HexBox.Text);
     }
 
     /// <summary>The dropper: this window gets out of the way and the colour is taken from the screen.</summary>
@@ -172,7 +130,7 @@ public partial class ColorPickerWindow : Window
         try
         {
             if (EcclesiaCast.App.Services.ScreenColorPicker.Pick() is { } color)
-                SetColor(color);
+                _viewModel.Choose(color.R, color.G, color.B);
         }
         finally
         {
@@ -185,38 +143,18 @@ public partial class ColorPickerWindow : Window
     private void Swatch_Click(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { Tag: string hex })
-            SetColor(ParseOr(hex, Colors.White));
+            _viewModel.Choose(hex);
     }
 
     private void Accept_Click(object sender, RoutedEventArgs e)
     {
-        ResultHex = HexBox.Text.Trim();
-        Remember(ResultHex);
+        _viewModel.Accept(HexBox.Text);
         DialogResult = true;
-    }
-
-    /// <summary>Keeps the picked color in the "used lately" row for next time.</summary>
-    private static void Remember(string hex)
-    {
-        var settings = ColorPickerHelper.Settings;
-        if (settings is null)
-            return;
-
-        try
-        {
-            var list = RecentColors.Add(RecentColors.Parse(settings.Get(RecentColors.SettingKey)), hex);
-            settings.Set(RecentColors.SettingKey, RecentColors.Serialize(list));
-        }
-        catch (Exception ex)
-        {
-            // Not being able to remember a color must never stop the pick.
-            Serilog.Log.Warning(ex, "The recent colors could not be saved");
-        }
     }
 
     private void Transparent_Click(object sender, RoutedEventArgs e)
     {
-        ResultHex = Transparent;
+        _viewModel.PickTransparent();
         DialogResult = true;
     }
 }

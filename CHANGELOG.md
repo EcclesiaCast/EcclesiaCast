@@ -83,6 +83,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden las ventanas de
   canciones, Biblias, buscador, papelera, Ajustes y copias de seguridad pasó a la parte común
   (con pruebas).
+- Por dentro, sin cambios para quien usa el programa en Windows: lo que decide el selector de
+  colores pasó a la parte común (con pruebas).
 
 ## [1.5.0] - 2026-11-26
 
