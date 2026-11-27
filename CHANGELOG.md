@@ -87,11 +87,15 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   vista previa con la caja del texto (se arrastra y se ajusta con las flechas; con ⌘, de a poco),
   las plantillas listas y el tema de una canción. Se va a poder abrir desde el menú cuando esté
   la ventana principal de Mac.
+- En la versión de Mac ya están las propiedades de un medio (con la vista previa para encuadrar
+  con el mouse, la ruedita y las flechas) y la configuración de una pestaña de medios, con el
+  mismo aspecto que en Windows. Se van a poder abrir cuando esté la ventana principal de Mac.
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden las ventanas de
   canciones, Biblias, buscador, papelera, Ajustes y copias de seguridad pasó a la parte común
   (con pruebas).
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden el selector de
-  colores y la caja de texto del editor de temas pasó a la parte común (con pruebas).
+  colores, la caja de texto del editor de temas, las propiedades de un medio y la configuración
+  de una pestaña de medios pasó a la parte común (con pruebas).
 
 ## [1.5.0] - 2026-11-26
 

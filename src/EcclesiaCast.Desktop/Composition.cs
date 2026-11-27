@@ -181,7 +181,7 @@ public static class Composition
         services.AddSingleton<IThemeManagerDialog, AvaloniaThemeManagerDialog>();
         services.AddSingleton(_ => NotOnMacYet.For<ISongDesigner>());
         services.AddSingleton<IQuickTextEditor, AvaloniaQuickTextEditor>();
-        services.AddSingleton(_ => NotOnMacYet.For<IMediaInspector>());
+        services.AddSingleton<IMediaInspector, AvaloniaMediaInspector>();
         services.AddSingleton(_ => NotOnMacYet.For<IYouTubeBrowser>());
         services.AddSingleton(_ => NotOnMacYet.For<ILogoManagerDialog>());
         services.AddSingleton<ISongImportDialog, AvaloniaSongImportDialog>();

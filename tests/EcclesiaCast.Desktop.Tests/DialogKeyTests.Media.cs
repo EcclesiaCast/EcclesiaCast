@@ -205,6 +205,83 @@ public sealed partial class DialogKeyTests
         window.Close();
     }
 
+    // ── The rule of a tab ────────────────────────────────────────
+
+    private static (MediaTabRuleWindow Window, Func<bool> Closed) TabRule()
+    {
+        var window = new MediaTabRuleWindow(
+            "Anuncios", new MediaTabRule(MediaTabMode.Foreground, true, false, MediaSlideshow.Random, 8));
+        return (window, Open(window));
+    }
+
+    [AvaloniaTheory]
+    [InlineData(null)]
+    [InlineData("SecondsBox")]
+    [InlineData("ForegroundRadio")]
+    [InlineData("ShowRandomRadio")]
+    [InlineData("LogoCheck")]
+    [InlineData("MuteCheck")]
+    [InlineData("SaveButton")]
+    public void The_tab_rule_enter_saves_from_every_control(string? focused)
+    {
+        var (window, closed) = TabRule();
+        if (focused is not null)
+            FocusOn(Named<Control>(window, focused));
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.True(closed());
+        Assert.True(window.Accepted);
+        Assert.Equal(
+            new MediaTabRule(MediaTabMode.Foreground, true, false, MediaSlideshow.Random, 8), window.Rule);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(null)]
+    [InlineData("SecondsBox")]
+    [InlineData("ForegroundRadio")]
+    [InlineData("MuteCheck")]
+    [InlineData("SaveButton")]
+    public void The_tab_rule_escape_cancels(string? focused)
+    {
+        var (window, closed) = TabRule();
+        if (focused is not null)
+            FocusOn(Named<Control>(window, focused));
+
+        Hit(window, PhysicalKey.Escape);
+
+        Assert.True(closed());
+        Assert.False(window.Accepted);
+    }
+
+    [AvaloniaFact]
+    public void The_tab_rule_turns_off_what_does_not_go_together()
+    {
+        var (window, _) = TabRule();
+        var logo = Named<CheckBox>(window, "LogoCheck");
+        var presentation = Named<CheckBox>(window, "PresentationCheck");
+        var seconds = Named<StackPanel>(window, "SecondsPanel");
+
+        Assert.True(logo.IsEnabled);
+        Assert.False(presentation.IsEnabled);
+        Assert.True(seconds.IsEnabled);
+
+        Named<RadioButton>(window, "BackgroundRadio").IsChecked = true;
+        Named<RadioButton>(window, "ShowOffRadio").IsChecked = true;
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.False(logo.IsEnabled);
+        Assert.False(logo.IsChecked);
+        Assert.True(presentation.IsEnabled);
+        Assert.False(seconds.IsEnabled);
+
+        presentation.IsChecked = true;
+        DialogWindowTests.Press(window, "Guardar");
+
+        Assert.True(window.Presentation);
+        Assert.Equal(new MediaTabRule(MediaTabMode.Background, false, false, MediaSlideshow.Off, 8), window.Rule);
+    }
+
     [AvaloniaFact]
     public void The_date_is_chosen_in_a_calendar_that_a_click_opens()
     {

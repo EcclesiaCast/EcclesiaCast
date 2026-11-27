@@ -5,21 +5,37 @@ using Avalonia.Interactivity;
 namespace EcclesiaCast.Desktop.Views;
 
 /// <summary>
-/// Keeps Enter doing what it does in WPF in a window with no default button:
-/// WPF's boxes, options and closed lists do nothing with it, while Avalonia's
-/// would tick them or open them.
+/// Keeps Enter doing what it does in WPF: boxes, options and closed lists do
+/// nothing with it there, while Avalonia's would tick them or open them.
 /// </summary>
 internal static class WpfEnter
 {
     public static void IgnoredByTogglesAndLists(Window window) =>
         window.AddHandler(InputElement.KeyDownEvent, Swallow, RoutingStrategies.Tunnel);
 
+    /// <summary>
+    /// The same in a window with a default button: from a box, an option or a
+    /// closed list Enter goes to it, as in WPF, instead of being kept there.
+    /// </summary>
+    public static void ReachesTheDefaultButton(Window window, Action pressDefault) =>
+        window.AddHandler(
+            InputElement.KeyDownEvent,
+            (_, e) =>
+            {
+                if (!IsEnterOnToggleOrList(e))
+                    return;
+
+                e.Handled = true;
+                pressDefault();
+            },
+            RoutingStrategies.Tunnel);
+
     private static void Swallow(object? sender, KeyEventArgs e)
     {
-        if (e.Key != Key.Enter)
-            return;
-
-        if (e.Source is CheckBox or RadioButton or ComboBox { IsDropDownOpen: false })
+        if (IsEnterOnToggleOrList(e))
             e.Handled = true;
     }
+
+    private static bool IsEnterOnToggleOrList(KeyEventArgs e) =>
+        e.Key == Key.Enter && e.Source is CheckBox or RadioButton or ComboBox { IsDropDownOpen: false };
 }

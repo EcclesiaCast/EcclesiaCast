@@ -56,6 +56,19 @@ public sealed partial class ScreenBenchTests
 
         Assert.Equal(820, DrawWindow(window, name).Width);
     }
+
+    [AvaloniaTheory]
+    [InlineData("pestana-regla", false)]
+    [InlineData("pestana-regla-pasar", true)]
+    public void The_rule_of_a_media_tab_is_drawn(string name, bool passes)
+    {
+        var window = passes
+            ? new MediaTabRuleWindow(
+                "Anuncios", new MediaTabRule(MediaTabMode.Foreground, true, false, MediaSlideshow.Random, 8))
+            : new MediaTabRuleWindow("Fondos", MediaTabRule.Default);
+
+        Assert.Equal(440, DrawWindow(window, name).Width);
+    }
 }
 
 /// <summary>The media properties over the sample library.</summary>

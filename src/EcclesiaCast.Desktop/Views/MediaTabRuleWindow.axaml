@@ -1,0 +1,75 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="EcclesiaCast.Desktop.Views.MediaTabRuleWindow"
+        Width="440" SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <Window.Styles>
+        <Style Selector="RadioButton">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,12,0,0"/>
+            <Setter Property="MinHeight" Value="0"/>
+        </Style>
+        <Style Selector="RadioButton.show">
+            <Setter Property="Margin" Value="22,4,0,0"/>
+        </Style>
+        <Style Selector="CheckBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinHeight" Value="0"/>
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource FaintBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="22,2,0,0"/>
+        </Style>
+    </Window.Styles>
+    <StackPanel Margin="20">
+        <TextBlock Name="Heading" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+
+        <RadioButton Name="PerItemRadio" Content="Como diga cada medio" GroupName="mode"/>
+        <TextBlock Classes="hint"
+                   Text="Cada imagen o video usa lo que dice en sus Propiedades (fondo o primer plano)."/>
+
+        <RadioButton Name="BackgroundRadio" Content="Todo va como fondo" GroupName="mode"/>
+        <TextBlock Classes="hint"
+                   Text="Se ve detrás de la letra, y al cambiar de diapositiva sigue."/>
+
+        <RadioButton Name="ForegroundRadio" Content="Todo va en primer plano" GroupName="mode"/>
+        <TextBlock Classes="hint"
+                   Text="Ocupa toda la pantalla y tapa la letra (anuncios, videos de presentación)."/>
+
+        <CheckBox Name="LogoCheck" Content="Al terminar, mostrar el logo" Margin="22,10,0,0"/>
+        <TextBlock Classes="hint"
+                   Text="Los videos terminan en el logo. Las imágenes, pasados los segundos que tengan puestos en sus Propiedades; si no tienen, se quedan hasta que cambies."/>
+
+        <CheckBox Name="MuteCheck" Content="Silenciar todos los medios de esta pestaña" Margin="22,14,0,0"/>
+        <TextBlock Classes="hint"
+                   Text="Los videos de esta pestaña se proyectan sin sonido, aunque en sus Propiedades lo tengan prendido. Se nota en la pestaña con un 🔇."/>
+
+        <TextBlock Text="Pasar los medios solos" Margin="0,18,0,0" FontSize="13"/>
+        <RadioButton Name="ShowOffRadio" Classes="show" Content="No, uno por clic" GroupName="show"
+                     Margin="22,6,0,0"/>
+        <RadioButton Name="ShowSequentialRadio" Classes="show" Content="En orden, de forma continua" GroupName="show"/>
+        <RadioButton Name="ShowRandomRadio" Classes="show" Content="Al azar, sin repetir hasta que salgan todos" GroupName="show"/>
+        <StackPanel Name="SecondsPanel" Orientation="Horizontal" Margin="22,8,0,0">
+            <TextBlock Text="Cada imagen dura" FontSize="12" VerticalAlignment="Center"/>
+            <TextBox Name="SecondsBox" Width="52" MinWidth="0" Margin="8,0" Padding="4,2" HorizontalContentAlignment="Center"/>
+            <TextBlock Text="segundos" FontSize="12" VerticalAlignment="Center"/>
+        </StackPanel>
+        <TextBlock Classes="hint"
+                   Text="Hacé clic en un medio para empezar: los videos siguen hasta que terminan y las imágenes pasan solas. Si una imagen tiene sus propios segundos en Propiedades, usa esos. Termina al elegir otra cosa o al sacar el fondo."/>
+
+        <CheckBox Name="PresentationCheck" Content="📑 Usar como presentación" Margin="0,16,0,0" FontSize="13"/>
+        <TextBlock Classes="hint"
+                   Text="Las imágenes y los videos de la pestaña se abren en el cuadro central, uno por página, como una canción: un clic en una tarjeta la proyecta y las flechas pasan de página. Va bien con un PDF o una presentación importados."/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" IsDefault="True"
+                    Click="Save_Click" Padding="20,8"/>
+            <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True"
+                    Click="Cancel_Click" Padding="20,8" Margin="8,0,0,0"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
