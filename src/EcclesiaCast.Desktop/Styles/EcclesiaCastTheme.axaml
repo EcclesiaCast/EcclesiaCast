@@ -726,6 +726,52 @@
                 </Setter>
             </ControlTheme>
 
+            <!-- ══ Sliders ══ -->
+
+            <!-- WPF's own slider: a thin light line and a small square handle -->
+            <ControlTheme x:Key="SliderHandle" TargetType="Thumb">
+                <Setter Property="Width" Value="11"/>
+                <Setter Property="Height" Value="18"/>
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <Border Name="bd" Background="#F0F0F0" BorderBrush="#ACACAC" BorderThickness="1"/>
+                    </ControlTemplate>
+                </Setter>
+                <Style Selector="^:pointerover /template/ Border#bd">
+                    <Setter Property="Background" Value="#DCECFC"/>
+                    <Setter Property="BorderBrush" Value="#7EB4EA"/>
+                </Style>
+            </ControlTheme>
+
+            <ControlTheme x:Key="{x:Type Slider}" TargetType="Slider">
+                <Setter Property="SmallChange" Value="0.1"/>
+                <Setter Property="LargeChange" Value="1"/>
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <Grid Background="Transparent" Height="18">
+                            <Border Height="4" Margin="5,0" VerticalAlignment="Center"
+                                    Background="#E7EAEA" BorderBrush="#D6D6D6" BorderThickness="1"/>
+                            <Track Name="PART_Track" Orientation="Horizontal"
+                                   Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                                   Value="{TemplateBinding Value, Mode=TwoWay}">
+                                <Track.DecreaseButton>
+                                    <RepeatButton Name="PART_DecreaseButton" Theme="{StaticResource ScrollPageButton}"/>
+                                </Track.DecreaseButton>
+                                <Track.IncreaseButton>
+                                    <RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource ScrollPageButton}"/>
+                                </Track.IncreaseButton>
+                                <Track.Thumb>
+                                    <Thumb Theme="{StaticResource SliderHandle}"/>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter>
+                <Style Selector="^:disabled">
+                    <Setter Property="Opacity" Value="0.4"/>
+                </Style>
+            </ControlTheme>
+
             <!-- ══ Text boxes, ticks and option buttons ══ -->
 
             <!-- Fluent's text box in the colours each WPF window gives its

@@ -78,8 +78,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   buscar una letra en internet, importar una Biblia, bajar, exportar e importar paquetes de
   Biblias, la ayuda con los formatos, el buscador general, la papelera, Ajustes y las copias de
   seguridad. Se van a poder abrir desde el menú cuando esté la ventana principal de Mac. Por
-  ahora en la Mac la letra se busca en internet por nombre o artista (no por una frase), no se
-  marcan las faltas de ortografía, y todavía no se puede elegir el color de fondo de los videos.
+  ahora en la Mac la letra se busca en internet por nombre o artista (no por una frase) y no se
+  marcan las faltas de ortografía.
+- En la versión de Mac ya está el selector de colores, y con él se puede elegir en Ajustes el
+  color de fondo de los videos. Todavía no tiene el «Gotero» (tomar un color de la pantalla),
+  que está sólo en Windows.
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden las ventanas de
   canciones, Biblias, buscador, papelera, Ajustes y copias de seguridad pasó a la parte común
   (con pruebas).

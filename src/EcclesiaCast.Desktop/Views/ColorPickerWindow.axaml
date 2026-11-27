@@ -1,0 +1,113 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="EcclesiaCast.Desktop.Views.ColorPickerWindow"
+        Title="Elegir color"
+        Width="360" SizeToContent="Height"
+        CanResize="False">
+    <!-- ColorPickerWindow.xaml of WPF, without «💧 Gotero»: taking a colour
+         from the screen is made with calls of Windows. -->
+    <Window.Styles>
+        <Style Selector="Button.swatch">
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="MinWidth" Value="24"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" CornerRadius="3"
+                            BorderThickness="1" BorderBrush="{StaticResource LineBrush}"/>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <!-- «Ajuste fino»: WPF's own button that stays pressed, light blue while it is. -->
+        <Style Selector="ToggleButton#FineToggle">
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="ToggleButton#FineToggle:pointerover /template/ Border#bd">
+            <Setter Property="Background" Value="#BEE6FD"/>
+            <Setter Property="BorderBrush" Value="#3C7FB1"/>
+        </Style>
+        <Style Selector="ToggleButton#FineToggle:checked /template/ Border#bd">
+            <Setter Property="Background" Value="#BCDDEE"/>
+            <Setter Property="BorderBrush" Value="#245A83"/>
+        </Style>
+        <Style Selector="TextBlock.name">
+            <Setter Property="Width" Value="70"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="TextBlock.number">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+        </Style>
+    </Window.Styles>
+    <Grid Margin="18" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+
+        <!-- El color elegido y su código -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,14">
+            <Border Name="Preview" DockPanel.Dock="Left" Width="56" Height="56" CornerRadius="6"
+                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Background="White"/>
+            <StackPanel VerticalAlignment="Center" Margin="14,0,0,0">
+                <TextBlock Text="Código (hex)" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,3"/>
+                <TextBox Name="HexBox" Padding="6,4" FontSize="13"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- La paleta grande: tonos en columnas, de claro a oscuro; abajo, los grises -->
+        <UniformGrid Grid.Row="1" Name="PaletteGrid" Columns="10" Margin="0,0,0,12"/>
+
+        <!-- Los usados hace poco -->
+        <StackPanel Grid.Row="2" Name="RecentPanel" Margin="0,0,0,12" IsVisible="False">
+            <TextBlock Text="Usados hace poco" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+            <WrapPanel Name="RecentGrid"/>
+        </StackPanel>
+
+        <!-- Ajuste fino: tono, intensidad y claridad -->
+        <ToggleButton Grid.Row="3" Name="FineToggle" Content="Ajuste fino ▾" HorizontalAlignment="Left"
+                      ToolTip.Tip="Mover el tono, la intensidad y la claridad de a poco"/>
+        <StackPanel Grid.Row="4" Name="FinePanel" Margin="0,10,0,0" IsVisible="{Binding #FineToggle.IsChecked}">
+            <DockPanel Margin="0,0,0,4">
+                <TextBlock Classes="name" Text="Tono" DockPanel.Dock="Left"/>
+                <TextBlock Classes="number" Name="HueValue" DockPanel.Dock="Right"/>
+                <Slider Name="HueSlider" Minimum="0" Maximum="360"/>
+            </DockPanel>
+            <DockPanel Margin="0,0,0,4">
+                <TextBlock Classes="name" Text="Intensidad" DockPanel.Dock="Left"/>
+                <TextBlock Classes="number" Name="SatValue" DockPanel.Dock="Right"/>
+                <Slider Name="SatSlider" Minimum="0" Maximum="100"/>
+            </DockPanel>
+            <DockPanel>
+                <TextBlock Classes="name" Text="Claridad" DockPanel.Dock="Left"/>
+                <TextBlock Classes="number" Name="ValValue" DockPanel.Dock="Right"/>
+                <Slider Name="ValSlider" Minimum="0" Maximum="100"/>
+            </DockPanel>
+        </StackPanel>
+
+        <DockPanel Grid.Row="5" Margin="0,16,0,0">
+            <Button Name="TransparentButton" DockPanel.Dock="Left"
+                    Content="Transparente" Theme="{StaticResource DarkButton}"
+                    Click="Transparent_Click" Padding="14,8" IsVisible="False"
+                    ToolTip.Tip="Sin color de fondo: se verá el video/imagen detrás"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Aceptar" Theme="{StaticResource AccentButton}" Click="Accept_Click"
+                        IsDefault="True" Padding="20,8"/>
+                <Button Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True" Padding="20,8"
+                        Margin="8,0,0,0" Click="Cancel_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

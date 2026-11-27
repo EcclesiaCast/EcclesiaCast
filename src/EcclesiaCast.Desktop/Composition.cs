@@ -196,7 +196,7 @@ public static class Composition
                 as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.Shutdown()));
         services.AddSingleton<ICountdownDialog, AvaloniaCountdownDialog>();
         services.AddSingleton<ILightCopyDialog, AvaloniaLightCopyDialog>();
-        services.AddSingleton(_ => NotOnMacYet.For<IColorPicker>());
+        services.AddSingleton<IColorPicker, AvaloniaColorPicker>();
         services.AddSingleton<IBibleFormatHelpDialog, AvaloniaBibleFormatHelpDialog>();
         services.AddSingleton(_ => NotOnMacYet.For<INamePlateDesigner>());
         // No browser with a YouTube account here: yt-dlp goes without one.

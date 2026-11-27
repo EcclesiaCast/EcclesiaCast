@@ -105,6 +105,36 @@ public sealed class SettingsWindowTests
         Assert.True(closed);
     }
 
+    /// <summary>«Color de fondo…» opens the program's colour picker (batch 17a) and keeps what is picked.</summary>
+    [AvaloniaFact]
+    public void The_background_colour_of_new_videos_is_picked_in_the_colour_picker()
+    {
+        using var program = new ProgramTests.TestProgram();
+        var vm = program.Services.GetRequiredService<MainViewModel>();
+        vm.NewVideoFitIndex = (int)Core.Media.NewVideoFitMode.Color;
+        var window = OpenSettings(program);
+        Choose(window, "VideosPill");
+        var opened = 0;
+        using var watch = Avalonia.Controls.Window.WindowOpenedEvent.AddClassHandler<Views.ColorPickerWindow>(
+            (picker, _) =>
+            {
+                opened++;
+                Dispatcher.UIThread.Post(() =>
+                {
+                    picker.FindControl<TextBox>("HexBox")!.Text = "#123456";
+                    Dispatcher.UIThread.RunJobs();
+                    DialogWindowTests.Press(picker, "Aceptar");
+                });
+            });
+
+        // The click waits for the picker, as it does on screen.
+        DialogWindowTests.Press(window, "Color de fondo…");
+
+        Assert.Equal(1, opened);
+        Assert.Equal("#123456", vm.NewVideoFitColor);
+        window.Close();
+    }
+
     [AvaloniaFact]
     public void What_is_changed_in_the_settings_reaches_the_program()
     {
