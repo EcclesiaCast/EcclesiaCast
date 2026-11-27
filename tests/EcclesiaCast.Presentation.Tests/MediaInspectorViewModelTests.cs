@@ -10,7 +10,34 @@ public sealed class MediaInspectorViewModelTests
     private static MediaItem Video(int id = 1) => new() { Id = id, Name = "Loop", Type = MediaType.Video, Category = "Fondos" };
 
     private static MediaInspectorViewModel Make(MediaItem item, params MediaItem[] library) =>
-        new(item, ["Fondos", "Afiches"], [item, .. library], new FixedColorPicker("#AABBCC"));
+        new(item, ["Fondos", "Afiches"], [item, .. library], new FixedColorPicker("#AABBCC"), new RememberingShell());
+
+    private sealed class RememberingShell : Platform.IShell
+    {
+        public List<string> Shown { get; } = [];
+
+        public void OpenUrl(string url) => throw new InvalidOperationException();
+
+        public void OpenFolder(string folder) => throw new InvalidOperationException();
+
+        public void ShowInFolder(string file) => Shown.Add(file);
+    }
+
+    [Fact]
+    public void The_file_is_shown_in_its_folder_only_while_it_is_there()
+    {
+        var shell = new RememberingShell();
+        var file = Path.GetTempFileName();
+        var item = Image();
+        item.Path = file;
+        var vm = new MediaInspectorViewModel(item, [], [], new FixedColorPicker("#AABBCC"), shell);
+
+        vm.ShowFile();
+        File.Delete(file);
+        vm.ShowFile();
+
+        Assert.Equal([file], shell.Shown);
+    }
 
     [Fact]
     public void The_fields_open_with_what_the_item_has()
@@ -156,7 +183,7 @@ public sealed class MediaInspectorViewModelTests
     public void The_colour_picker_is_opened_on_the_colour_shown()
     {
         var picker = new FixedColorPicker("#AABBCC");
-        var vm = new MediaInspectorViewModel(Image(), [], [], picker);
+        var vm = new MediaInspectorViewModel(Image(), [], [], picker, new RememberingShell());
 
         Assert.Equal("#AABBCC", vm.PickFillColor("#000000"));
         Assert.Equal("#000000", picker.AskedWith);

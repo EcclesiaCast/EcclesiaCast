@@ -17,7 +17,6 @@ namespace EcclesiaCast.App.Views;
 public partial class MediaInspectorWindow : Window
 {
     private readonly MediaInspectorViewModel _viewModel;
-    private readonly MediaItem _item;
 
     /// <summary>False while the form is being filled in: the fields must not redraw the preview half-loaded.</summary>
     private bool _ready;
@@ -28,8 +27,6 @@ public partial class MediaInspectorWindow : Window
     {
         InitializeComponent();
         _viewModel = viewModel;
-        _item = viewModel.Item;
-        var item = _item;
         var form = viewModel.Initial();
 
         // Encuadre.
@@ -134,26 +131,17 @@ public partial class MediaInspectorWindow : Window
     private void Vol_Changed(object sender, RoutedPropertyChangedEventArgs<double> e) =>
         VolValue.Text = $"{VolSlider.Value:0}";
 
-    private void OpenLocation_Click(object sender, RoutedEventArgs e)
-    {
-        if (!File.Exists(_item.Path))
-            return;
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-        {
-            FileName = "explorer.exe",
-            Arguments = $"/select,\"{_item.Path}\"",
-            UseShellExecute = true,
-        });
-    }
+    private void OpenLocation_Click(object sender, RoutedEventArgs e) => _viewModel.ShowFile();
 
     // ── Encuadre ─────────────────────────────────────────────────
 
     private void ResetFraming_Click(object sender, RoutedEventArgs e)
     {
-        ZoomField.SetSilently(100);
-        OffsetXField.SetSilently(0);
-        OffsetYField.SetSilently(0);
-        FixedSizeCheck.IsChecked = false;
+        var reframed = ReadForm().Reframed();
+        ZoomField.SetSilently(reframed.ZoomPercent);
+        OffsetXField.SetSilently(reframed.OffsetXPercent);
+        OffsetYField.SetSilently(reframed.OffsetYPercent);
+        FixedSizeCheck.IsChecked = reframed.FixedSize;
         RefreshPreview();
     }
 
@@ -202,14 +190,10 @@ public partial class MediaInspectorWindow : Window
     private double _dragStartX;
     private double _dragStartY;
 
-    /// <summary>
-    /// The arrow keys nudge the picture by 0.1 % of the screen (about two
-    /// pixels on a 1920-wide one), or 1 % with Shift: the fine adjustment a
-    /// mouse drag cannot give. They write the «Correr» fields, as the drag does.
-    /// </summary>
+    /// <summary>The arrow keys write the «Correr» fields, as the drag does.</summary>
     private void PreviewFrame_PreviewKeyDown(object sender, KeyEventArgs e)
     {
-        var step = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? 1.0 : 0.1;
+        var step = FramingGestures.ArrowStep(Keyboard.Modifiers.HasFlag(ModifierKeys.Shift));
         switch (e.Key)
         {
             case Key.Left: OffsetXField.Value -= step; break;
@@ -247,8 +231,8 @@ public partial class MediaInspectorWindow : Window
             return;
 
         var now = e.GetPosition(PreviewFrame);
-        OffsetXField.Value = _dragStartX + (now.X - from.X) / Preview.ScreenWidth * 100;
-        OffsetYField.Value = _dragStartY + (now.Y - from.Y) / Preview.ScreenHeight * 100;
+        OffsetXField.Value = FramingGestures.Dragged(_dragStartX, now.X - from.X, Preview.ScreenWidth);
+        OffsetYField.Value = FramingGestures.Dragged(_dragStartY, now.Y - from.Y, Preview.ScreenHeight);
     }
 
     private void PreviewFrame_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
@@ -257,10 +241,10 @@ public partial class MediaInspectorWindow : Window
         PreviewFrame.ReleaseMouseCapture();
     }
 
-    /// <summary>The wheel moves the «Zoom» field by its own step (5 points a notch).</summary>
+    /// <summary>The wheel moves the «Zoom» field by its own step.</summary>
     private void PreviewFrame_MouseWheel(object sender, MouseWheelEventArgs e)
     {
-        ZoomField.Value += e.Delta > 0 ? 5 : -5;
+        ZoomField.Value += e.Delta > 0 ? FramingGestures.WheelZoomStep : -FramingGestures.WheelZoomStep;
         e.Handled = true;
     }
 

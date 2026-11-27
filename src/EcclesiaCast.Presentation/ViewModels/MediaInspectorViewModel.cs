@@ -27,7 +27,12 @@ public sealed record MediaForm(
     double TrimStart,
     double TrimEnd,
     string FillColor,
-    int? FillMediaId);
+    int? FillMediaId)
+{
+    /// <summary>«Reencuadrar»: back to 100 %, centred and over the whole screen.</summary>
+    public MediaForm Reframed() =>
+        this with { ZoomPercent = 100, OffsetXPercent = 0, OffsetYPercent = 0, FixedSize = false };
+}
 
 /// <summary>What the preview of the window draws: a copy of the item with the fields on it.</summary>
 public sealed record MediaPreview(MediaItem Media, MediaItem? FillMedia, double Blur);
@@ -42,10 +47,13 @@ public sealed class MediaInspectorViewModel
 {
     private readonly IReadOnlyList<MediaItem> _library;
     private readonly IColorPicker _colorPicker;
+    private readonly IShell _shell;
 
     public MediaInspectorViewModel(
-        MediaItem item, IReadOnlyList<string> categories, IReadOnlyList<MediaItem> library, IColorPicker colorPicker)
+        MediaItem item, IReadOnlyList<string> categories, IReadOnlyList<MediaItem> library,
+        IColorPicker colorPicker, IShell shell)
     {
+        _shell = shell;
         Item = item;
         Categories = categories;
         _library = library;
@@ -163,6 +171,13 @@ public sealed class MediaInspectorViewModel
 
     /// <summary>Opens the colour picker on the colour shown; null when the operator cancelled.</summary>
     public string? PickFillColor(string current) => _colorPicker.Pick(current);
+
+    /// <summary>«Abrir ubicación del archivo»: shows it in its folder, if it is still there.</summary>
+    public void ShowFile()
+    {
+        if (File.Exists(Item.Path))
+            _shell.ShowInFolder(Item.Path);
+    }
 
     // ── Preview ──────────────────────────────────────────────────
 

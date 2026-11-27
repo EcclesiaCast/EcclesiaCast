@@ -4,11 +4,11 @@ using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.App.Services;
 
-public sealed class MediaInspectorService(IColorPicker colorPicker) : IMediaInspector
+public sealed class MediaInspectorService(IColorPicker colorPicker, IShell shell) : IMediaInspector
 {
     public bool Edit(MediaItem item, IReadOnlyList<string> categories, IReadOnlyList<MediaItem> library)
     {
-        var window = new MediaInspectorWindow(new MediaInspectorViewModel(item, categories, library, colorPicker))
+        var window = new MediaInspectorWindow(new MediaInspectorViewModel(item, categories, library, colorPicker, shell))
         {
             Owner = System.Windows.Application.Current.MainWindow,
         };

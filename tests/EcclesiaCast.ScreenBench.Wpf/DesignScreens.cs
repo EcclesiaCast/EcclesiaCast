@@ -75,7 +75,8 @@ internal static class DesignScreens
 
     private static FrameworkElement Inspector(MediaItem item) =>
         DialogScreens.Take(new MediaInspectorWindow(new MediaInspectorViewModel(
-            item, DesignSamples.Categories, DesignSamples.Library(), Sample.Of<IColorPicker>())));
+            item, DesignSamples.Categories, DesignSamples.Library(), Sample.Of<IColorPicker>(),
+            Sample.Of<IShell>())));
 
     private static FrameworkElement Logos(bool textFirst)
     {
