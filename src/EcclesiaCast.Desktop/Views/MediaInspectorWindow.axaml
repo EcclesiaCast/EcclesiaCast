@@ -1,0 +1,257 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:media="using:EcclesiaCast.Core.Media"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        x:Class="EcclesiaCast.Desktop.Views.MediaInspectorWindow"
+        Title="Propiedades del medio"
+        Width="820" SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <!-- El marco del selector de fecha, como el de las demás cajas -->
+        <SolidColorBrush x:Key="CalendarDatePickerBorderBrush" Color="#2A2E3A"/>
+        <SolidColorBrush x:Key="CalendarDatePickerBackground" Color="#232630"/>
+    </Window.Resources>
+    <Window.Styles>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="Margin" Value="0,12,0,3"/>
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="CheckBox">
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <!-- La fecha del evento: oscura como el resto, y sólo se elige en el calendario -->
+        <Style Selector="CalendarDatePicker /template/ TextBox#PART_TextBox">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Styles>
+    <Grid Margin="18" RowDefinitions="Auto,Auto">
+
+        <!-- Dos columnas: a la izquierda qué es y cómo se encuadra, a la derecha
+             cómo se ve y qué pasa después. Una sola columna quedaba más alta
+             que la pantalla de una notebook. -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,20,*">
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Classes="label" Text="Nombre" Margin="0,0,0,3"/>
+                <TextBox Name="NameBox" Padding="6,4" FontSize="13"/>
+                <TextBlock Name="TypeText" FontSize="11" Foreground="{StaticResource FaintBrush}" Margin="0,6,0,0"/>
+
+                <TextBlock Classes="label" Text="Pestaña"/>
+                <ComboBox Name="CategoryBox" IsEditable="True"/>
+
+                <TextBlock Classes="label" Text="Fecha del evento (opcional)"/>
+                <StackPanel Orientation="Horizontal">
+                    <!-- Un selector de fecha: se elige en el calendario, no se escribe -->
+                    <CalendarDatePicker Name="EventDatePicker" Width="132" FontSize="13" MinHeight="0"
+                                        FirstDayOfWeek="Monday" SelectedDateFormat="Custom"
+                                        CustomDateFormatString="d/M/yyyy" PlaceholderText=" "
+                                        VerticalAlignment="Center"
+                                        ToolTip.Tip="El día del evento que anuncia. Se elige en el calendario. Sin fecha: no vence nunca."/>
+                    <Button Name="ClearDateButton" Content="✕" FontSize="11" Padding="7,3" Margin="4,0,0,0"
+                            Theme="{StaticResource DarkButton}" Click="ClearEventDate_Click"
+                            AutomationProperties.Name="Sacar la fecha del evento"
+                            ToolTip.Tip="Sacar la fecha: no vence nunca"/>
+                    <TextBlock Text="se queda" FontSize="11" Margin="10,0,6,0" VerticalAlignment="Center"
+                               Foreground="{StaticResource MutedBrush}"/>
+                    <controls:NumericField x:Name="ArchiveDaysField" Minimum="0" Maximum="365" Step="1" Decimals="0"
+                                           ToolTip.Tip="Cuántos días después del evento sigue en esta pestaña antes de pasar a «Eventos pasados»"/>
+                    <TextBlock Text="días más" FontSize="11" Margin="6,0,0,0" VerticalAlignment="Center"
+                               Foreground="{StaticResource MutedBrush}"/>
+                </StackPanel>
+                <TextBlock Name="EventDateNote" FontSize="10.5" Foreground="{StaticResource FaintBrush}"
+                           TextWrapping="Wrap" Margin="0,4,0,0"/>
+
+                <TextBlock Classes="label" Text="Comportamiento"/>
+                <ComboBox Name="BehaviorBox">
+                    <ComboBoxItem Content="Fondo (detrás del texto, en bucle)"/>
+                    <ComboBoxItem Content="Primer plano (pantalla completa, tapa el texto)"/>
+                </ComboBox>
+
+                <TextBlock Classes="label" Text="Escala (si no tiene la forma de la pantalla)"/>
+                <ComboBox Name="ScalingBox">
+                    <ComboBoxItem Content="Rellenar (recorta lo que sobra)"/>
+                    <ComboBoxItem Content="Ajustar (entero, con bordes)"/>
+                    <ComboBoxItem Content="Estirar (deforma)"/>
+                </ComboBox>
+
+                <!-- ── Encuadre: zoom, tamaño y relleno ── -->
+                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="4"
+                        Padding="12,4,12,12" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Classes="label" Text="Encuadre"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Zoom" FontSize="11" Width="64" VerticalAlignment="Center"
+                                       Foreground="{StaticResource MutedBrush}"/>
+                            <controls:NumericField x:Name="ZoomField" Minimum="10" Maximum="400" Step="5" Decimals="0"
+                                                   ToolTip.Tip="100 % es como está. Más acerca y recorta; menos aleja y deja ver el relleno."/>
+                            <TextBlock Text="%" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"
+                                       Foreground="{StaticResource MutedBrush}"/>
+                            <Button Name="ResetButton" Content="Reencuadrar" Theme="{StaticResource DarkButton}"
+                                    FontSize="11" Padding="10,3" Margin="12,0,0,0" Click="ResetFraming_Click"
+                                    ToolTip.Tip="Vuelve a 100 %, centrado y a pantalla completa"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <TextBlock Text="Correr" FontSize="11" Width="64" VerticalAlignment="Center"
+                                       Foreground="{StaticResource MutedBrush}"/>
+                            <controls:NumericField x:Name="OffsetXField" Minimum="-1000" Maximum="1000" Step="2" Decimals="1"
+                                                   ToolTip.Tip="Hacia los lados, en % de la pantalla"/>
+                            <TextBlock Text="↔" FontSize="12" VerticalAlignment="Center" Margin="6,0,10,0"
+                                       Foreground="{StaticResource MutedBrush}"/>
+                            <controls:NumericField x:Name="OffsetYField" Minimum="-1000" Maximum="1000" Step="2" Decimals="1"
+                                                   ToolTip.Tip="Hacia arriba y abajo, en % de la pantalla"/>
+                            <TextBlock Text="↕" FontSize="12" VerticalAlignment="Center" Margin="6,0,0,0"
+                                       FontFamily="Segoe UI Symbol, Apple Symbols"
+                                       Foreground="{StaticResource MutedBrush}"/>
+                        </StackPanel>
+
+                        <CheckBox Name="FixedSizeCheck" Content="Tamaño fijo en pantalla" Margin="0,12,0,0"
+                                  ToolTip.Tip="Para cuando la pantalla de la iglesia no tiene la forma de la imagen del proyector"/>
+                        <StackPanel Name="SizeRow" Orientation="Horizontal" Margin="0,6,0,0" IsEnabled="False">
+                            <TextBlock Text="Medida" FontSize="11" Width="64" VerticalAlignment="Center"
+                                       Foreground="{StaticResource MutedBrush}"/>
+                            <controls:NumericField x:Name="FrameWidthField" Minimum="16" Maximum="1920" Step="16" Decimals="0"/>
+                            <TextBlock Text="×" FontSize="12" VerticalAlignment="Center" Margin="6,0,6,0"
+                                       Foreground="{StaticResource MutedBrush}"/>
+                            <controls:NumericField x:Name="FrameHeightField" Minimum="16" Maximum="1080" Step="16" Decimals="0"/>
+                            <TextBlock Text="px" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"
+                                       Foreground="{StaticResource MutedBrush}"/>
+                        </StackPanel>
+                        <ComboBox Name="PresetBox" Margin="64,6,0,0" FontSize="11"
+                                  ToolTip.Tip="Medidas comunes, por si no querés escribirlas">
+                            <ComboBoxItem Content="Medidas comunes…"/>
+                            <ComboBoxItem Content="1920 × 1080 (16:9, toda la pantalla)"/>
+                            <ComboBoxItem Content="1280 × 720 (16:9 más chico)"/>
+                            <ComboBoxItem Content="1440 × 1080 (4:3)"/>
+                            <ComboBoxItem Content="1080 × 1080 (cuadrado)"/>
+                            <ComboBoxItem Content="1080 × 1920 (vertical, celular)"/>
+                        </ComboBox>
+
+                        <TextBlock Classes="label" Text="Los bordes se rellenan con"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Name="FillSwatch" Width="28" Height="24" CornerRadius="3"
+                                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                                    VerticalAlignment="Center"/>
+                            <Button Name="FillColorButton" Content="Color…" Theme="{StaticResource DarkButton}"
+                                    FontSize="11" Padding="10,3" Margin="8,0,0,0" Click="PickFillColor_Click"/>
+                            <ComboBox Name="FillMediaBox" Width="180" Margin="8,0,0,0" FontSize="11"
+                                      HorizontalAlignment="Left"
+                                      ToolTip.Tip="O, en lugar del color: la misma imagen o el mismo video, desenfocado (así parece uno solo, sin bordes), o una imagen o video de la biblioteca detrás"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <!-- ── Cómo se va a ver en pantalla ──
+                     El mismo dibujo que hace la salida, y se mueve con el mouse:
+                     arrastrar corre la imagen, la ruedita hace zoom. Los números
+                     de al lado cambian juntos. -->
+                <!-- El cuadro es un poco más alto que 16:9: alrededor del rectángulo de
+                     la pantalla se ve el resto de la imagen, oscurecido. -->
+                <controls:AspectFitBox AspectRatio="1.66" MaxBoxHeight="232">
+                    <Border Name="PreviewFrame" CornerRadius="4" Background="#10141E" Cursor="SizeAll"
+                            BorderBrush="{StaticResource LineBrush}" BorderThickness="1" ClipToBounds="True"
+                            Focusable="True" FocusAdorner="{x:Null}"
+                            ToolTip.Tip="El rectángulo con borde blanco es la pantalla; lo oscurecido queda afuera. Arrastrá para correr la imagen; la ruedita hace zoom. Con el cuadro elegido, las flechas del teclado la corren de a poquito (con Mayús, más).">
+                        <controls:FramedMediaPreview x:Name="Preview" UseOriginal="True" ShowOutside="True" DecodeWidth="960"/>
+                    </Border>
+                </controls:AspectFitBox>
+                <TextBlock Text="Blanco = la pantalla · arrastrá para correr · ruedita = zoom · flechas = ajuste fino (Mayús: más)"
+                           FontSize="10" Foreground="{StaticResource FaintBrush}" Margin="0,4,0,0"
+                           TextWrapping="Wrap"/>
+
+                <StackPanel Name="TrimOptions">
+                    <TextBlock Classes="label" Text="Recorte del video (segundos)"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Desde" FontSize="11" Width="44" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedBrush}"/>
+                        <controls:NumericField x:Name="TrimStartField" Minimum="0" Maximum="36000" Step="1" Decimals="1"
+                                               ToolTip.Tip="Saltea el principio: la cortina o el logo con que arrancan muchos videos"/>
+                        <TextBlock Text="hasta" FontSize="11" VerticalAlignment="Center" Margin="10,0,6,0"
+                                   Foreground="{StaticResource MutedBrush}"/>
+                        <controls:NumericField x:Name="TrimEndField" Minimum="0" Maximum="36000" Step="1" Decimals="1"
+                                               ToolTip.Tip="0 = hasta el final"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Classes="label" Text="Desenfoque del fondo"/>
+                <!-- DockPanel y no StackPanel: así el texto de al lado puede bajar de renglón -->
+                <DockPanel LastChildFill="True">
+                    <controls:NumericField x:Name="BlurField" DockPanel.Dock="Left" Minimum="0" Maximum="100" Step="5" Decimals="0"
+                                           ToolTip.Tip="Difumina este fondo para que la letra encima se lea. 0 = nítido."/>
+                    <TextBlock Text="%  · también se puede cambiar en vivo desde la barra de medios"
+                               FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap"
+                               Foreground="{StaticResource FaintBrush}" Margin="8,0,0,0"/>
+                </DockPanel>
+
+                <!-- ── Qué sigue después ── -->
+                <StackPanel Name="VideoOptions">
+                    <TextBlock Classes="label" Text="Qué sigue cuando termina el video"/>
+                    <ComboBox Name="EndBox">
+                        <ComboBoxItem Content="Repetir en bucle"/>
+                        <ComboBoxItem Content="Nada: queda en el último cuadro"/>
+                        <ComboBoxItem Content="Mostrar el logo"/>
+                        <ComboBoxItem Content="Seguir con otro medio de la biblioteca"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Name="ImageOptions">
+                    <TextBlock Classes="label" Text="Cuánto tiempo se ve"/>
+                    <StackPanel Orientation="Horizontal">
+                        <controls:NumericField x:Name="ShowSecondsField" Minimum="0" Maximum="3600" Step="1" Decimals="0"
+                                               ToolTip.Tip="0 = se queda hasta que cambies. Con un tiempo, se ve correr en la barra de reproducción (como un video): se puede pausar, adelantar o volver al principio."/>
+                        <TextBlock Text="segundos (0 = hasta que cambies)" FontSize="11" VerticalAlignment="Center"
+                                   TextWrapping="Wrap" Foreground="{StaticResource FaintBrush}" Margin="8,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Classes="label" Text="Qué sigue pasados esos segundos"/>
+                    <ComboBox Name="ImageEndBox">
+                        <ComboBoxItem Content="Nada: sale de la pantalla"/>
+                        <ComboBoxItem Content="Mostrar el logo"/>
+                        <ComboBoxItem Content="Seguir con otro medio de la biblioteca"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Name="NextPanel" IsVisible="False">
+                    <TextBlock Classes="label" Text="Medio que sigue"/>
+                    <ComboBox Name="NextMediaBox"
+                              ToolTip.Tip="Se elige de la biblioteca; arranca solo cuando termina éste">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="media:MediaItem">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Name}"/>
+                                    <TextBlock Text="{Binding Category, StringFormat='  · {0}'}"
+                                               Foreground="{StaticResource FaintBrush}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Name="AudioOptions">
+                    <CheckBox Name="MuteCheck" Content="Silenciar audio" Margin="0,14,0,0"/>
+                    <TextBlock Name="VolumeLabel" Classes="label" Text="Volumen: 100"/>
+                    <Slider Name="VolSlider" Minimum="0" Maximum="100"/>
+                </StackPanel>
+
+                <Button Name="LocationButton" Content="📂 Abrir ubicación del archivo" Theme="{StaticResource DarkButton}"
+                        Click="OpenLocation_Click" Margin="0,16,0,0" HorizontalAlignment="Left" Padding="12,6"/>
+            </StackPanel>
+
+        </Grid>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" Click="Save_Click" Padding="20,8"/>
+            <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True"
+                    Click="Cancel_Click" Padding="20,8" Margin="8,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

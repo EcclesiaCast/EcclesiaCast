@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
+using EcclesiaCast.Core.Media;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
@@ -45,6 +46,26 @@ public sealed partial class ScreenBenchTests
 
         Assert.Equal(1240, DrawWindow(window, name, 790 - 39).Width);
     }
+
+    [AvaloniaTheory]
+    [InlineData("medio-imagen", false)]
+    [InlineData("medio-video", true)]
+    public void The_properties_of_a_media_are_drawn(string name, bool video)
+    {
+        var window = MediaInspectorSample.Make(video ? DesignSamples.Video() : DesignSamples.Image());
+
+        Assert.Equal(820, DrawWindow(window, name).Width);
+    }
+}
+
+/// <summary>The media properties over the sample library.</summary>
+internal static class MediaInspectorSample
+{
+    public static MediaInspectorWindow Make(
+        MediaItem item, IColorPicker? colorPicker = null, IShell? shell = null) =>
+        new(new MediaInspectorViewModel(
+            item, DesignSamples.Categories, DesignSamples.Library(),
+            colorPicker ?? Sample.Of<IColorPicker>(), shell ?? Sample.Of<IShell>()));
 }
 
 /// <summary>The theme editor over the sample themes, with services that answer nothing.</summary>

@@ -1,9 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
+using Avalonia.Layout;
 using Avalonia.Media;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Desktop.Services;
+using Path = Avalonia.Controls.Shapes.Path;
 
 namespace EcclesiaCast.Desktop.Controls;
 
@@ -17,10 +19,6 @@ namespace EcclesiaCast.Desktop.Controls;
 /// Videos show their poster; there is no moving picture here. It is built to
 /// be cheap in the hundreds: the fill layers only exist once a media needs
 /// them, and the pictures come from the shared <see cref="Pictures"/> cache.
-///
-/// Left for phase 3, where the properties window comes: <c>ShowOutside</c>
-/// (the whole picture with what falls off the screen darkened, like a photo
-/// cropper) and its <c>ScreenWidth</c>/<c>ScreenHeight</c>.
 /// </summary>
 public sealed class FramedMediaPreview : Grid
 {
@@ -46,12 +44,34 @@ public sealed class FramedMediaPreview : Grid
     public static readonly StyledProperty<double> BlurProperty =
         AvaloniaProperty.Register<FramedMediaPreview, double>(nameof(Blur));
 
+    /// <summary>
+    /// Also draw what lies off the screen: the whole picture, with the part
+    /// outside the screen darkened and the screen's outline marked, like a
+    /// photo cropper. The properties window asks for it; the cards do not.
+    /// The control then needs room around the screen rectangle, and makes it
+    /// itself.
+    /// </summary>
+    public static readonly StyledProperty<bool> ShowOutsideProperty =
+        AvaloniaProperty.Register<FramedMediaPreview, bool>(nameof(ShowOutside));
+
+    /// <summary>The canvas the framing numbers are expressed over.</summary>
+    private const double CanvasWidth = 1920;
+    private const double CanvasHeight = 1080;
+
     private readonly Image _picture = new()
     {
         Stretch = Stretch.UniformToFill,
         IsVisible = false,
         IsHitTestVisible = false,
     };
+
+    // Only with ShowOutside: the screen rectangle holds every layer, and the
+    // scrim and the outline sit above it in this control.
+    private Panel? _stage;
+    private Path? _scrim;
+    private Rectangle? _outline;
+    private Rectangle? _outlineShadow;
+    private Rect _screen;
 
     private Rectangle? _fillColour;
     private Image? _fillImage;
@@ -69,6 +89,14 @@ public sealed class FramedMediaPreview : Grid
     public int DecodeWidth { get => GetValue(DecodeWidthProperty); set => SetValue(DecodeWidthProperty, value); }
     public double Blur { get => GetValue(BlurProperty); set => SetValue(BlurProperty, value); }
 
+    public bool ShowOutside { get => GetValue(ShowOutsideProperty); set => SetValue(ShowOutsideProperty, value); }
+
+    /// <summary>Width of the screen rectangle inside this control (the whole control when it shows nothing off screen).</summary>
+    public double ScreenWidth => _stage is not null && _screen.Width > 0 ? _screen.Width : _arranged.Width;
+
+    /// <summary>Height of the screen rectangle inside this control.</summary>
+    public double ScreenHeight => _stage is not null && _screen.Height > 0 ? _screen.Height : _arranged.Height;
+
     /// <summary>The picture (for the tests).</summary>
     internal Image Picture => _picture;
 
@@ -80,6 +108,8 @@ public sealed class FramedMediaPreview : Grid
             Refresh();
         else if (change.Property == FillMediaProperty || change.Property == BlurProperty)
             Reframe();
+        else if (change.Property == ShowOutsideProperty)
+            ShowOutsideChanged();
     }
 
     protected override Size ArrangeOverride(Size finalSize)
@@ -111,7 +141,8 @@ public sealed class FramedMediaPreview : Grid
     private void Reframe()
     {
         var media = Media;
-        MediaFraming.Apply(_picture, media, _arranged.Width, _arranged.Height);
+        Relayout();
+        MediaFraming.Apply(_picture, media, ScreenWidth, ScreenHeight);
 
         // Same rule as the projector: the fill is painted only where the
         // picture leaves the screen uncovered.
@@ -146,7 +177,7 @@ public sealed class FramedMediaPreview : Grid
 
         // The output's radius is in pixels of a 1920-wide screen; the same
         // proportion is kept at whatever size this preview has.
-        var radius = Math.Clamp(Blur, 0, 100) * 0.6 * (_arranged.Width / 1920);
+        var radius = Math.Clamp(Blur, 0, 100) * 0.6 * (ScreenWidth / 1920);
         MediaFraming.SetBlur(_picture, radius < 0.3 ? 0 : radius);
     }
 
@@ -154,8 +185,105 @@ public sealed class FramedMediaPreview : Grid
     private T AddFillLayer<T>(T layer) where T : Control
     {
         layer.IsHitTestVisible = false;
-        Children.Insert(0, layer);
+        (_stage ?? (Panel)this).Children.Insert(0, layer);
         return layer;
+    }
+
+    // ── What is off the screen ───────────────────────────────────
+
+    private void ShowOutsideChanged()
+    {
+        if (ShowOutside == (_stage is not null))
+            return;
+
+        if (ShowOutside)
+        {
+            // Every layer moves into the screen rectangle; this control keeps
+            // only that, the darkening around it and its outline.
+            var layers = Children.ToList();
+            Children.Clear();
+            _stage = new Panel { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+            _stage.Children.AddRange(layers);
+
+            _scrim = new Path { Fill = new SolidColorBrush(Color.FromArgb(150, 0, 0, 0)), IsHitTestVisible = false };
+            _outlineShadow = NewOutline(new SolidColorBrush(Color.FromArgb(150, 0, 0, 0)), 3.5);
+            _outline = NewOutline(Brushes.White, 1.5);
+
+            // In this order they are painted: the scrim over the picture, the
+            // outline over everything.
+            Children.AddRange([_stage, _scrim, _outlineShadow, _outline]);
+        }
+        else
+        {
+            var layers = _stage!.Children.ToList();
+            _stage.Children.Clear();
+            Children.Clear();
+            Children.AddRange(layers);
+            _stage = null;
+            _scrim = null;
+            _outline = null;
+            _outlineShadow = null;
+            _screen = default;
+        }
+
+        Reframe();
+    }
+
+    private static Rectangle NewOutline(IBrush stroke, double thickness) => new()
+    {
+        Stroke = stroke,
+        StrokeThickness = thickness,
+        HorizontalAlignment = HorizontalAlignment.Left,
+        VerticalAlignment = VerticalAlignment.Top,
+        IsHitTestVisible = false,
+    };
+
+    /// <summary>
+    /// Works out where the screen rectangle goes, as in WPF: at the scale at
+    /// which the picture, as «Rellenar» leaves it with no zoom and no shift,
+    /// fits whole in the control with some room around — so the view does not
+    /// jump while zoom and shift are being edited.
+    /// </summary>
+    private void Relayout()
+    {
+        if (_stage is null || _scrim is null || _outline is null || _outlineShadow is null)
+            return;
+
+        double width = _arranged.Width, height = _arranged.Height;
+        if (width <= 0 || height <= 0)
+            return;
+
+        Size? shape = _picture.Source is { Size: { Width: > 0, Height: > 0 } size } ? size : null;
+        var natural = MediaFraming.NaturalBounds(Media, shape, CanvasWidth, CanvasHeight);
+
+        // A hopelessly long strip must not shrink the screen to a speck.
+        var world = new Rect(0, 0, CanvasWidth, CanvasHeight)
+            .Union(natural)
+            .Intersect(new Rect(-1.5 * CanvasWidth, -1.5 * CanvasHeight, 4 * CanvasWidth, 4 * CanvasHeight))
+            .Inflate(CanvasWidth * 0.06);
+
+        var scale = Math.Min(width / world.Width, height / world.Height);
+        _screen = new Rect(
+            (width - world.Width * scale) / 2 - world.X * scale,
+            (height - world.Height * scale) / 2 - world.Y * scale,
+            CanvasWidth * scale,
+            CanvasHeight * scale);
+
+        _stage.Margin = new Thickness(_screen.X, _screen.Y, 0, 0);
+        _stage.Width = _screen.Width;
+        _stage.Height = _screen.Height;
+
+        _scrim.Data = new CombinedGeometry(
+            GeometryCombineMode.Exclude,
+            new RectangleGeometry(new Rect(0, 0, width, height)),
+            new RectangleGeometry(_screen));
+
+        foreach (var line in new[] { _outline, _outlineShadow })
+        {
+            line.Margin = new Thickness(_screen.X, _screen.Y, 0, 0);
+            line.Width = _screen.Width;
+            line.Height = _screen.Height;
+        }
     }
 
     /// <summary>

@@ -69,20 +69,7 @@ public sealed partial class ThemeManagerWindow : Window
         BoxBorder.PointerReleased += Box_PointerReleased;
         BoxBorder.PointerCaptureLost += (_, _) => EndDrag();
         BoxBorder.KeyDown += Box_KeyDown;
-        AddHandler(KeyDownEvent, Window_PreviewKeyDown, RoutingStrategies.Tunnel);
-    }
-
-    /// <summary>
-    /// WPF's boxes, options and closed lists do nothing with Enter; Avalonia's
-    /// would tick them or open them.
-    /// </summary>
-    private static void Window_PreviewKeyDown(object? sender, KeyEventArgs e)
-    {
-        if (e.Key != Key.Enter)
-            return;
-
-        if (e.Source is CheckBox or RadioButton or ComboBox { IsDropDownOpen: false })
-            e.Handled = true;
+        WpfEnter.IgnoredByTogglesAndLists(this);
     }
 
     private void Close_Click(object? sender, RoutedEventArgs e) => Close();
