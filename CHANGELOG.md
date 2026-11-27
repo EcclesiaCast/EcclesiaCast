@@ -83,6 +83,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la versión de Mac ya está el selector de colores, y con él se puede elegir en Ajustes el
   color de fondo de los videos. Todavía no tiene el «Gotero» (tomar un color de la pantalla),
   que está sólo en Windows.
+- En la versión de Mac ya está el editor de temas, con el mismo aspecto que en Windows: la
+  vista previa con la caja del texto (se arrastra y se ajusta con las flechas; con ⌘, de a poco),
+  las plantillas listas y el tema de una canción. Se va a poder abrir desde el menú cuando esté
+  la ventana principal de Mac.
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden las ventanas de
   canciones, Biblias, buscador, papelera, Ajustes y copias de seguridad pasó a la parte común
   (con pruebas).

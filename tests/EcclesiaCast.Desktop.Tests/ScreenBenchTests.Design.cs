@@ -2,7 +2,11 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
 using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
+using Sample = EcclesiaCast.ScreenSamples.LibrarySamples.Sample;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -22,5 +26,40 @@ public sealed partial class ScreenBenchTests
         window.FindControl<ToggleButton>("FineToggle")!.IsChecked = fine;
 
         Assert.Equal(360, DrawWindow(window, name).Width);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("temas", 0, null, false)]
+    [InlineData("temas-sombra", 1, null, false)]
+    [InlineData("temas-fondo", 2, null, false)]
+    [InlineData("temas-leyenda", 3, null, false)]
+    [InlineData("temas-transicion", 4, null, false)]
+    [InlineData("temas-biblia", 5, "Biblia", false)]
+    [InlineData("temas-cancion", 0, null, true)]
+    public void The_theme_editor_is_drawn(string name, int section, string? row, bool forSong)
+    {
+        var (window, viewModel) = ThemeEditorSample.Make(forSong);
+        if (row is not null)
+            viewModel.SelectedRow = viewModel.Rows.First(r => r.Name == row);
+        viewModel.SectionIndex = section;
+
+        Assert.Equal(1240, DrawWindow(window, name, 790 - 39).Width);
+    }
+}
+
+/// <summary>The theme editor over the sample themes, with services that answer nothing.</summary>
+internal static class ThemeEditorSample
+{
+    public static (ThemeManagerWindow Window, ThemeManagerViewModel ViewModel) Make(
+        bool forSong = false, IUiDispatcher? dispatcher = null)
+    {
+        var (themes, settings, songs) = DesignSamples.ThemeLibrary();
+        var viewModel = new ThemeManagerViewModel(
+            themes, settings, songs, dispatcher ?? Sample.Of<IUiDispatcher>(), Sample.Of<IDialogs>(),
+            Sample.Of<ITextPrompt>(), Sample.Of<IColorPicker>(),
+            forSong ? DesignSamples.ThemeSong(songs) : null);
+        var fonts = Sample.Of<IFontCatalog>(
+            ("InstalledFamilies", (IReadOnlyList<string>)["Arial", "Segoe UI"]));
+        return (new ThemeManagerWindow(viewModel, fonts), viewModel);
     }
 }

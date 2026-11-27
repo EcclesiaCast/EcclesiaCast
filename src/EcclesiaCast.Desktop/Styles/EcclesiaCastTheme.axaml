@@ -785,6 +785,10 @@
             <SolidColorBrush x:Key="TextControlForeground" Color="White"/>
             <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="White"/>
             <SolidColorBrush x:Key="TextControlForegroundFocused" Color="White"/>
+            <!-- A box that is off stays dark, as in WPF, with its text dimmed. -->
+            <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#1F222B"/>
+            <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="#252934"/>
+            <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#7C8396"/>
             <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
             <x:Double x:Key="TextControlThemeMinHeight">0</x:Double>
 

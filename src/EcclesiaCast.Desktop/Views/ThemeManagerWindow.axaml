@@ -1,0 +1,850 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:conv="using:EcclesiaCast.Desktop.Converters"
+        xmlns:views="using:EcclesiaCast.Desktop.Views"
+        x:Class="EcclesiaCast.Desktop.Views.ThemeManagerWindow"
+        x:DataType="vm:ThemeManagerViewModel"
+        Title="{Binding WindowTitle}"
+        Width="1240" Height="790"
+        MinWidth="1100" MinHeight="680">
+    <Window.Resources>
+        <!-- Lo que se pone detrás de la vista previa para probar un tema de
+             fondo transparente: una «foto» oscura y una clara. -->
+        <LinearGradientBrush x:Key="PhotoDarkBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#16223F" Offset="0"/>
+            <GradientStop Color="#3B2A5C" Offset="0.55"/>
+            <GradientStop Color="#B8643A" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="PhotoLightBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#CFE0F2" Offset="0"/>
+            <GradientStop Color="#F6E7C6" Offset="0.6"/>
+            <GradientStop Color="#FFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Botón que queda apretado (negrita, cursiva, ver la caja…) -->
+        <ControlTheme x:Key="SegToggle" TargetType="ToggleButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinWidth" Value="34"/>
+            <Setter Property="Padding" Value="9,0"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4" BorderThickness="1"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#2C303C"/>
+            </Style>
+            <Style Selector="^:checked">
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Opciones de las que se elige una (alineación, tipo, fondo de prueba) -->
+        <ControlTheme x:Key="SegRadio" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinWidth" Value="34"/>
+            <Setter Property="Padding" Value="9,0"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4" BorderThickness="1"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#2C303C"/>
+            </Style>
+            <Style Selector="^:checked">
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Las secciones del editor (Letra, Fondo…): una pastilla por sección -->
+        <ControlTheme x:Key="SectionPill" TargetType="RadioButton" BasedOn="{StaticResource TabButton}">
+            <Setter Property="Margin" Value="0,0,4,4"/>
+        </ControlTheme>
+
+        <!-- Un lugar de la pantalla donde puede ir la leyenda -->
+        <ControlTheme x:Key="SpotRadio" TargetType="RadioButton">
+            <Setter Property="Background" Value="#333847"/>
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border CornerRadius="3" Background="{TemplateBinding Background}"/>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#4A5166"/>
+            </Style>
+            <Style Selector="^:checked">
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Una plantilla lista: su dibujo y su nombre -->
+        <ControlTheme x:Key="PresetCardButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border CornerRadius="5" Padding="4" BorderThickness="1"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="ThemeItem" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border CornerRadius="5" BorderThickness="1" Margin="6,1"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#20242F"/>
+            </Style>
+            <Style Selector="^:selected">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- La muestra del color que hay en el campo de al lado -->
+        <ControlTheme x:Key="ColorChip" TargetType="Border">
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="BorderBrush" Value="#66FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </ControlTheme>
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="TextBox.field">
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="TextBlock.fieldLabel">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="Margin" Value="0,12,0,4"/>
+        </Style>
+        <!-- Título de un grupo dentro de una sección (Sombra, Contorno, Franjas) -->
+        <Style Selector="TextBlock.groupTitle">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Margin" Value="0,16,0,2"/>
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource FaintBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+        <!-- Rótulo corto a la izquierda de un campo (Intensidad, Grosor…) -->
+        <Style Selector="TextBlock.sideLabel">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Width" Value="74"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.unit">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="Foreground" Value="{StaticResource FaintBrush}"/>
+        </Style>
+        <Style Selector="CheckBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,4,14,4"/>
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="Button.small">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+        <!-- WPF draws these signs in one ink; without the typeface by name
+             Avalonia takes the coloured emoji. -->
+        <Style Selector="Button.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <Style Selector="Button.swatch">
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="14" ColumnDefinitions="236,12,*,12,340" RowDefinitions="*,Auto">
+
+        <!-- ── Lista de temas ── -->
+        <Border Grid.Column="0" Grid.RowSpan="2" Theme="{StaticResource Panel}"
+                IsVisible="{Binding IsThemeMode}">
+            <DockPanel>
+                <!-- Sólo con el tema principal de las canciones elegido: editarlo no toca
+                     las canciones con tema propio; este botón sí. -->
+                <Button Name="ApplyToAllButton" DockPanel.Dock="Bottom" Content="Aplicar a todas las canciones…"
+                        Theme="{StaticResource DarkButton}" FontSize="11" Padding="8,5" Margin="12,6,12,10"
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding ApplyToAllSongsCommand}"
+                        IsVisible="{Binding IsMainSongTheme}"
+                        ToolTip.Tip="Guarda este tema y hace que todas las canciones lo sigan, también las que tienen tema propio. Antes pregunta."/>
+                <DockPanel DockPanel.Dock="Top">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                                VerticalAlignment="Center" Margin="0,8,10,6">
+                        <Button Classes="sign" Content="➕" FontSize="11" Padding="6,3"
+                                Theme="{StaticResource DarkButton}"
+                                Command="{Binding NewThemeCommand}" ToolTip.Tip="Nuevo tema"/>
+                        <Button Classes="sign" Content="⧉" FontSize="11" Padding="6,3" Margin="4,0,0,0"
+                                Theme="{StaticResource DarkButton}"
+                                Command="{Binding DuplicateThemeCommand}"
+                                ToolTip.Tip="Duplicar: una copia de lo que se ve, para probar sin tocar el original"/>
+                        <Button Classes="sign" Content="🗑" FontSize="11" Padding="6,3" Margin="4,0,0,0"
+                                Theme="{StaticResource DarkButton}"
+                                Command="{Binding DeleteThemeCommand}" ToolTip.Tip="Eliminar tema"/>
+                    </StackPanel>
+                    <TextBlock Text="TEMAS" Theme="{StaticResource PanelTitle}"/>
+                </DockPanel>
+                <!-- Las filas se enlazan desde el código, y sólo al editar los temas:
+                     en el tema de una canción, la lista borraría lo que se edita. -->
+                <ListBox Name="ThemeList" Background="Transparent" BorderThickness="0" Padding="0"
+                         ItemContainerTheme="{StaticResource ThemeItem}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ThemeRow">
+                            <DockPanel>
+                                <!-- Cómo se ve el tema, sobre una «foto» para los de fondo transparente -->
+                                <Border DockPanel.Dock="Left" Width="76" Height="42.75" Margin="0,0,10,0"
+                                        Background="{StaticResource PhotoDarkBrush}"
+                                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                                        ClipToBounds="True">
+                                    <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding KindLabel}" FontSize="10.5"
+                                               Foreground="{StaticResource MutedBrush}" Margin="0,1,0,0"/>
+                                    <TextBlock Text="{Binding DefaultLabel}" FontSize="10.5"
+                                               Foreground="{StaticResource AccentSoftBrush}"
+                                               TextTrimming="CharacterEllipsis"
+                                               IsVisible="{Binding DefaultLabel, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- ── Tema de una canción ── -->
+        <Border Grid.Column="0" Grid.RowSpan="2" Theme="{StaticResource Panel}"
+                IsVisible="{Binding IsSongMode}">
+            <StackPanel>
+                <TextBlock Text="TEMA DE LA CANCIÓN" Theme="{StaticResource PanelTitle}"/>
+                <StackPanel Margin="12,0,12,12">
+                    <TextBlock Text="Partir de" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,3"/>
+                    <ComboBox Name="SongThemeCombo"
+                              ItemsSource="{Binding SongThemeOptions}"
+                              SelectedItem="{Binding SelectedSongThemeOption, Mode=TwoWay}"
+                              AutomationProperties.Name="Partir de"
+                              ToolTip.Tip="El tema que toma la canción. Si después cambiás algo, queda como tema propio de la canción.">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ThemeManagerViewModel+SongThemeOption">
+                                <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{Binding SongThemeNote}" TextWrapping="Wrap" FontSize="12"
+                               Foreground="White" Margin="0,12,0,0"/>
+                    <Button Content="↺ Volver al tema principal" Theme="{StaticResource DarkButton}"
+                            FontSize="11" Padding="8,5" Margin="0,14,0,0" HorizontalAlignment="Stretch"
+                            Command="{Binding ReturnToMainThemeCommand}"
+                            IsVisible="{Binding CanReturnToMain}"
+                            ToolTip.Tip="La canción deja su tema y vuelve a seguir al principal"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ── Vista previa y plantillas ── -->
+        <Grid Grid.Column="2" Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="3*" MinHeight="220"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="2*" MaxHeight="318"/>
+            </Grid.RowDefinitions>
+
+            <!-- Vista previa con caja arrastrable -->
+            <Border Grid.Row="0" Background="#0B0D12" CornerRadius="6"
+                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                <Viewbox Stretch="Uniform" Margin="6">
+                    <Grid Width="960" Height="540" ClipToBounds="True">
+                        <Rectangle Fill="{StaticResource CheckerBrush}"/>
+                        <Rectangle Name="DarkBackdrop" Fill="{StaticResource PhotoDarkBrush}"
+                                   IsVisible="{Binding BackdropIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1, Mode=OneWay}"/>
+                        <Rectangle Name="LightBackdrop" Fill="{StaticResource PhotoLightBrush}"
+                                   IsVisible="{Binding BackdropIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2, Mode=OneWay}"/>
+                        <controls:SlideView Name="PreviewView" AnimateTransitions="{Binding AnimatePreview}"
+                                            Slide="{Binding PreviewSlide}"/>
+                        <Canvas Name="Overlay" Background="Transparent">
+                            <Border Name="BoxBorder"
+                                    BorderBrush="{StaticResource AccentBrush}" BorderThickness="1.5"
+                                    Background="#11FFFFFF" Cursor="SizeAll"
+                                    Focusable="True"
+                                    IsVisible="{Binding ShowBox}"
+                                    ToolTip.Tip="Arrastrá para mover · manijas para el tamaño · flechas para ajuste fino">
+                                <Grid>
+                                    <Thumb Theme="{StaticResource BoxHandle}" Tag="NW" Cursor="TopLeftCorner"
+                                           HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-6" DragDelta="Handle_DragDelta"/>
+                                    <Thumb Theme="{StaticResource BoxHandle}" Tag="N" Cursor="SizeNorthSouth"
+                                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,-6,0,0" DragDelta="Handle_DragDelta"/>
+                                    <Thumb Theme="{StaticResource BoxHandle}" Tag="NE" Cursor="TopRightCorner"
+                                           HorizontalAlignment="Right" VerticalAlignment="Top" Margin="-6" DragDelta="Handle_DragDelta"/>
+                                    <Thumb Theme="{StaticResource BoxHandle}" Tag="W" Cursor="SizeWestEast"
+                                           HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-6,0,0,0" DragDelta="Handle_DragDelta"/>
+                                    <Thumb Theme="{StaticResource BoxHandle}" Tag="E" Cursor="SizeWestEast"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-6,0" DragDelta="Handle_DragDelta"/>
+                                    <Thumb Theme="{StaticResource BoxHandle}" Tag="SW" Cursor="BottomLeftCorner"
+                                           HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-6" DragDelta="Handle_DragDelta"/>
+                                    <Thumb Theme="{StaticResource BoxHandle}" Tag="S" Cursor="SizeNorthSouth"
+                                           HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-6" DragDelta="Handle_DragDelta"/>
+                                    <Thumb Theme="{StaticResource BoxHandle}" Tag="SE" Cursor="BottomRightCorner"
+                                           HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="-6" DragDelta="Handle_DragDelta"/>
+                                </Grid>
+                            </Border>
+                        </Canvas>
+                    </Grid>
+                </Viewbox>
+            </Border>
+
+            <!-- Con qué se mira la vista previa, y la caja -->
+            <WrapPanel Grid.Row="1" Margin="0,8,0,0">
+                <StackPanel Orientation="Horizontal" Margin="0,0,8,4">
+                    <TextBlock Text="Probar sobre" FontSize="11" VerticalAlignment="Center" Margin="2,0,8,0"
+                               Foreground="{StaticResource MutedBrush}"/>
+                    <RadioButton Content="Tablero" Theme="{StaticResource SegRadio}" GroupName="Backdrop"
+                                 IsChecked="{Binding BackdropIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0}"
+                                 ToolTip.Tip="El tablero marca dónde el tema deja ver lo que haya detrás"/>
+                    <RadioButton Name="DarkBackdropRadio" Content="Foto oscura" Theme="{StaticResource SegRadio}" GroupName="Backdrop"
+                                 IsChecked="{Binding BackdropIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1}"
+                                 ToolTip.Tip="Cómo se lee la letra sobre un video o una foto oscuros"/>
+                    <RadioButton Content="Foto clara" Theme="{StaticResource SegRadio}" GroupName="Backdrop"
+                                 IsChecked="{Binding BackdropIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"
+                                 ToolTip.Tip="Cómo se lee la letra sobre un video o una foto claros"/>
+                    <ToggleButton Content="Texto largo" Theme="{StaticResource SegToggle}" Margin="8,0,4,0"
+                                  IsChecked="{Binding LongSample}"
+                                  ToolTip.Tip="Muestra cuatro renglones o un versículo entero, para ver hasta dónde se achica la letra"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <ToggleButton Name="ShowBoxToggle" Content="Ver la caja" Theme="{StaticResource SegToggle}"
+                                  IsChecked="{Binding ShowBox}"
+                                  ToolTip.Tip="Muestra u oculta la caja del texto, para ver el tema limpio"/>
+                    <Button Classes="small" Content="Centrar ↔" Theme="{StaticResource DarkButton}"
+                            Click="CenterBoxH_Click" ToolTip.Tip="Centrar la caja a lo ancho"/>
+                    <!-- La flecha va aparte: en la letra de la pantalla saldría como emoji. -->
+                    <Button Classes="small" Theme="{StaticResource DarkButton}" Margin="4,0,0,0"
+                            Click="CenterBoxV_Click" ToolTip.Tip="Centrar la caja a lo alto"
+                            AutomationProperties.Name="Centrar ↕">
+                        <TextBlock><Run Text="Centrar "/><Run Text="↕" FontFamily="Segoe UI Symbol, Apple Symbols"/></TextBlock>
+                    </Button>
+                    <Button Classes="small" Content="Caja completa" Theme="{StaticResource DarkButton}" Margin="4,0,0,0"
+                            Command="{Binding ResetBoxCommand}"
+                            ToolTip.Tip="La caja vuelve a ocupar toda la pantalla, con los márgenes de siempre"/>
+                </StackPanel>
+            </WrapPanel>
+
+            <!-- Plantillas listas -->
+            <Border Grid.Row="2" Theme="{StaticResource Panel}" Margin="0,10,0,0">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <TextBlock DockPanel.Dock="Right" Text="Un clic la pone; después se retoca a la derecha"
+                                   FontSize="11" Foreground="{StaticResource FaintBrush}"
+                                   VerticalAlignment="Center" Margin="0,2,12,0"/>
+                        <TextBlock Text="PLANTILLAS LISTAS" Theme="{StaticResource PanelTitle}"/>
+                    </DockPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="8,0,2,6">
+                        <ItemsControl Name="PresetList" ItemsSource="{Binding PresetCards}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PresetCard">
+                                    <Button Theme="{StaticResource PresetCardButton}"
+                                            ToolTip.Tip="{Binding Preset.Description}"
+                                            Command="{Binding $parent[ItemsControl].((vm:ThemeManagerViewModel)DataContext).ApplyPresetCommand}"
+                                            CommandParameter="{Binding}">
+                                        <StackPanel Width="118">
+                                            <Border Width="118" Height="66.4" ClipToBounds="True"
+                                                    Background="{StaticResource PhotoDarkBrush}">
+                                                <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding Preset.Name}" FontSize="11" Foreground="White"
+                                                       TextTrimming="CharacterEllipsis" Margin="1,4,0,0"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- ── Los campos del tema, por sección ── -->
+        <Border Grid.Column="4" Grid.Row="0" Theme="{StaticResource Panel}">
+            <DockPanel Margin="14,4,8,10">
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,6,0">
+                    <!-- El tema propio de una canción no lleva nombre ni tipo: es de esa canción. -->
+                    <StackPanel IsVisible="{Binding IsThemeMode}">
+                        <TextBlock Classes="fieldLabel" Text="Nombre del tema"/>
+                        <TextBox Name="NameBox" Classes="field" Text="{Binding ThemeName}"/>
+
+                        <DockPanel Margin="0,10,0,0">
+                            <TextBlock DockPanel.Dock="Left" Classes="sideLabel" Text="Es para" Width="58"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Name="SongKindRadio" Content="Canciones" Theme="{StaticResource SegRadio}" GroupName="Kind"
+                                             IsChecked="{Binding KindIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0}"/>
+                                <RadioButton Name="BibleKindRadio" Content="Biblia" Theme="{StaticResource SegRadio}" GroupName="Kind"
+                                             IsChecked="{Binding KindIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1}"
+                                             ToolTip.Tip="Un tema de Biblia suma lo de la cita, el número de versículo y la segunda versión"/>
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Border Height="1" Background="{StaticResource LineBrush}" Margin="0,14,0,10"/>
+                    </StackPanel>
+
+                    <WrapPanel Name="Pills">
+                        <RadioButton Content="Letra" Theme="{StaticResource SectionPill}" GroupName="ThemeSections"
+                                     IsChecked="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0}"/>
+                        <RadioButton Content="Sombra y franjas" Theme="{StaticResource SectionPill}" GroupName="ThemeSections"
+                                     IsChecked="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1}"/>
+                        <RadioButton Content="Fondo" Theme="{StaticResource SectionPill}" GroupName="ThemeSections"
+                                     IsChecked="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"/>
+                        <RadioButton Content="Leyenda" Theme="{StaticResource SectionPill}" GroupName="ThemeSections"
+                                     IsChecked="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=3}"/>
+                        <RadioButton Content="Transición" Theme="{StaticResource SectionPill}" GroupName="ThemeSections"
+                                     IsChecked="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=4}"/>
+                        <RadioButton Name="BiblePill" Content="Biblia" Theme="{StaticResource SectionPill}" GroupName="ThemeSections"
+                                     IsVisible="{Binding IsBibleKind}"
+                                     IsChecked="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=5}"/>
+                    </WrapPanel>
+                </StackPanel>
+
+                <ScrollViewer Name="FieldsScroll" VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="0,0,8,0">
+
+                        <!-- 0 · Letra -->
+                        <StackPanel Name="LetterSection"
+                                    IsVisible="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0, Mode=OneWay}">
+                            <TextBlock Classes="fieldLabel" Text="Tipografía" Margin="0,4,0,4"/>
+                            <ComboBox Name="FontCombo" IsEditable="True"
+                                      Text="{Binding FontFamily, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding}" Width="170" TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+                                            <TextBlock Text="Santo 123"
+                                                       FontFamily="{Binding Converter={x:Static views:ThemeManagerWindow.FontOf}}"
+                                                       FontSize="15" VerticalAlignment="Center" Opacity="0.85"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <Grid ColumnDefinitions="*,*">
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Classes="fieldLabel" Text="Tamaño de la letra"/>
+                                    <controls:NumericField Name="SizeField" Minimum="10" Maximum="400" Step="1" HorizontalAlignment="Left"
+                                                           Value="{Binding MaxFontSize}"
+                                                           ToolTip.Tip="El tamaño que se usa cuando el texto entra. En puntos, sobre una pantalla de 1920 × 1080"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Classes="fieldLabel" Text="Se achica hasta"/>
+                                    <controls:NumericField Minimum="8" Maximum="200" Step="1" HorizontalAlignment="Left"
+                                                           Value="{Binding MinFontSize}"
+                                                           ToolTip.Tip="Si el texto es largo la letra se achica sola, pero nunca menos que esto"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Classes="fieldLabel" Text="Estilo"/>
+                            <StackPanel Orientation="Horizontal">
+                                <ToggleButton Name="BoldToggle" Content="Negrita" FontWeight="Bold" Theme="{StaticResource SegToggle}"
+                                              IsChecked="{Binding Bold}"/>
+                                <ToggleButton Content="Cursiva" FontStyle="Italic" Theme="{StaticResource SegToggle}"
+                                              IsChecked="{Binding Italic}"/>
+                            </StackPanel>
+
+                            <TextBlock Classes="fieldLabel" Text="Color de la letra"/>
+                            <DockPanel>
+                                <Button Name="TextColorButton" DockPanel.Dock="Left" Classes="swatch"
+                                        Theme="{StaticResource DarkButton}"
+                                        Command="{Binding PickTextColorCommand}" ToolTip.Tip="Elegir el color">
+                                    <Border Theme="{StaticResource ColorChip}"
+                                            Background="{Binding TextColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
+                                </Button>
+                                <TextBox Name="TextColorBox" Classes="field" Text="{Binding TextColor}"
+                                         ToolTip.Tip="El código del color, por si lo querés copiar o pegar"/>
+                            </DockPanel>
+
+                            <TextBlock Classes="fieldLabel" Text="Alineación"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Content="Izquierda" Theme="{StaticResource SegRadio}" GroupName="AlignH"
+                                             IsChecked="{Binding AlignHIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0}"/>
+                                <RadioButton Content="Centro" Theme="{StaticResource SegRadio}" GroupName="AlignH"
+                                             IsChecked="{Binding AlignHIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1}"/>
+                                <RadioButton Name="AlignRightRadio" Content="Derecha" Theme="{StaticResource SegRadio}" GroupName="AlignH"
+                                             IsChecked="{Binding AlignHIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <RadioButton Content="Arriba" Theme="{StaticResource SegRadio}" GroupName="AlignV"
+                                             IsChecked="{Binding AlignVIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0}"/>
+                                <RadioButton Content="Al medio" Theme="{StaticResource SegRadio}" GroupName="AlignV"
+                                             IsChecked="{Binding AlignVIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1}"/>
+                                <RadioButton Content="Abajo" Theme="{StaticResource SegRadio}" GroupName="AlignV"
+                                             IsChecked="{Binding AlignVIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"/>
+                            </StackPanel>
+
+                            <TextBlock Classes="fieldLabel" Text="Mayúsculas"/>
+                            <ComboBox Name="CaseCombo" SelectedIndex="{Binding CaseIndex}"
+                                      ToolTip.Tip="Cómo se proyecta la letra, sin tocar el texto guardado">
+                                <ComboBoxItem Content="Como está escrito"/>
+                                <ComboBoxItem Content="TODAS MAYÚSCULAS"/>
+                                <ComboBoxItem Content="Mayúscula En Cada Palabra"/>
+                                <ComboBoxItem Content="Mayúscula inicial (como oración)"/>
+                                <ComboBoxItem Content="todas minúsculas"/>
+                            </ComboBox>
+
+                            <CheckBox Name="FitToWidthBox" Content="Cada renglón en una sola línea" IsChecked="{Binding FitToWidth}" Margin="0,12,0,0"
+                                      ToolTip.Tip="Achica la letra hasta que ningún renglón se parta en dos"/>
+                            <TextBlock Classes="hint" Text="Dónde va el texto se decide arrastrando la caja en la vista previa."/>
+                        </StackPanel>
+
+                        <!-- 1 · Sombra y franjas -->
+                        <StackPanel IsVisible="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1, Mode=OneWay}">
+                            <TextBlock Classes="hint" Text="Tres ayudas para que la letra se lea sobre cualquier fondo."
+                                       Margin="0,2,0,0"/>
+
+                            <TextBlock Classes="groupTitle" Text="Sombra" Margin="0,12,0,2"/>
+                            <CheckBox Content="Sombra bajo la letra" IsChecked="{Binding Shadow}"/>
+                            <StackPanel Orientation="Horizontal" IsEnabled="{Binding Shadow}" Margin="0,4,0,0">
+                                <TextBlock Classes="sideLabel" Text="Intensidad"/>
+                                <controls:NumericField Minimum="0" Maximum="100" Step="5"
+                                                       Value="{Binding ShadowOpacityPercent}"
+                                                       ToolTip.Tip="0 % = invisible · 100 % = negro pleno"/>
+                                <TextBlock Classes="unit" Text="%"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" IsEnabled="{Binding Shadow}" Margin="0,6,0,0">
+                                <TextBlock Classes="sideLabel" Text="Difusión"/>
+                                <controls:NumericField Minimum="0" Maximum="80" Step="1"
+                                                       Value="{Binding ShadowBlur}"
+                                                       ToolTip.Tip="Chico = sombra dura y marcada · grande = difuminada"/>
+                            </StackPanel>
+
+                            <TextBlock Classes="groupTitle" Text="Contorno"
+                                       ToolTip.Tip="Un borde alrededor de cada letra: la salva cuando el fondo tiene el mismo color que el texto"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <TextBlock Classes="sideLabel" Text="Grosor"/>
+                                <controls:NumericField Minimum="0" Maximum="40" Step="1"
+                                                       Value="{Binding OutlineWidth}"
+                                                       ToolTip.Tip="0 = sin contorno"/>
+                            </StackPanel>
+                            <DockPanel Margin="0,6,0,0"
+                                       IsEnabled="{Binding OutlineWidth, Converter={x:Static conv:Converters.NonZero}}">
+                                <TextBlock DockPanel.Dock="Left" Classes="sideLabel" Text="Color"/>
+                                <Button DockPanel.Dock="Left" Classes="swatch" Theme="{StaticResource DarkButton}"
+                                        Command="{Binding PickOutlineColorCommand}" ToolTip.Tip="Elegir el color">
+                                    <Border Theme="{StaticResource ColorChip}"
+                                            Background="{Binding OutlineColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
+                                </Button>
+                                <TextBox Classes="field" Text="{Binding OutlineColor}"/>
+                            </DockPanel>
+
+                            <TextBlock Classes="groupTitle" Text="Franjas detrás de cada renglón"
+                                       ToolTip.Tip="Una franja de color detrás de cada renglón, como un subtítulo: la letra se lee sobre cualquier video o foto"/>
+                            <ComboBox SelectedIndex="{Binding LineBandIndex}" Margin="0,4,0,0">
+                                <ComboBoxItem Content="Sin franjas"/>
+                                <ComboBoxItem Content="Al ancho del texto"/>
+                                <ComboBoxItem Content="De borde a borde de la pantalla"/>
+                            </ComboBox>
+                            <UniformGrid Columns="2" Margin="0,6,0,0">
+                                <Button Content="Negras, letra blanca" FontSize="11" Padding="6,5" Margin="0,0,3,0"
+                                        Theme="{StaticResource DarkButton}" HorizontalAlignment="Stretch"
+                                        Command="{Binding SetLineBandShadeCommand}" CommandParameter="black"/>
+                                <Button Content="Blancas, letra negra" FontSize="11" Padding="6,5" Margin="3,0,0,0"
+                                        Theme="{StaticResource DarkButton}" HorizontalAlignment="Stretch"
+                                        Command="{Binding SetLineBandShadeCommand}" CommandParameter="white"/>
+                            </UniformGrid>
+                            <DockPanel Margin="0,6,0,0"
+                                       IsEnabled="{Binding LineBandIndex, Converter={x:Static conv:Converters.NonZero}}">
+                                <TextBlock DockPanel.Dock="Left" Classes="sideLabel" Text="Color"/>
+                                <Button DockPanel.Dock="Left" Classes="swatch" Theme="{StaticResource DarkButton}"
+                                        Command="{Binding PickLineBandColorCommand}" ToolTip.Tip="Elegir el color">
+                                    <Border Theme="{StaticResource ColorChip}"
+                                            Background="{Binding LineBandColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
+                                </Button>
+                                <TextBox Classes="field" Text="{Binding LineBandColor}"/>
+                            </DockPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0"
+                                        IsEnabled="{Binding LineBandIndex, Converter={x:Static conv:Converters.NonZero}}">
+                                <TextBlock Classes="sideLabel" Text="Opacidad"/>
+                                <controls:NumericField Minimum="10" Maximum="100" Step="5" Decimals="0"
+                                                       Value="{Binding LineBandOpacityPercent}"
+                                                       ToolTip.Tip="100 = franja llena · menos = se ve el fondo a través"/>
+                                <TextBlock Classes="unit" Text="%"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- 2 · Fondo -->
+                        <StackPanel IsVisible="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2, Mode=OneWay}">
+                            <CheckBox Content="Fondo transparente" IsChecked="{Binding TransparentBackground}" Margin="0,8,0,0"/>
+                            <TextBlock Classes="hint" Margin="0,2,0,0"
+                                       Text="Con el fondo transparente, detrás de la letra se ve el video o la imagen que pongas desde Medios. Es lo que conviene casi siempre."/>
+
+                            <StackPanel IsEnabled="{Binding !TransparentBackground}">
+                                <TextBlock Classes="fieldLabel" Text="Color de fondo"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Left" Classes="swatch" Theme="{StaticResource DarkButton}"
+                                            Command="{Binding PickBackgroundColorCommand}" ToolTip.Tip="Elegir el color">
+                                        <Border Theme="{StaticResource ColorChip}"
+                                                Background="{Binding BackgroundColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
+                                    </Button>
+                                    <TextBox Classes="field" Text="{Binding BackgroundColor}"/>
+                                </DockPanel>
+                            </StackPanel>
+
+                            <TextBlock Classes="fieldLabel" Text="Imagen de fondo propia del tema"/>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="✕" FontSize="11" Padding="7,3" Margin="4,0,0,0"
+                                        Theme="{StaticResource DarkButton}"
+                                        Command="{Binding ClearBackgroundImageCommand}" ToolTip.Tip="Quitar la imagen"/>
+                                <Button DockPanel.Dock="Right" Content="Examinar…" FontSize="11" Padding="8,3" Margin="6,0,0,0"
+                                        Theme="{StaticResource DarkButton}"
+                                        Command="{Binding BrowseBackgroundImageCommand}"/>
+                                <TextBox Classes="field" IsReadOnly="True"
+                                         Text="{Binding BackgroundImagePath, Mode=OneWay}"/>
+                            </DockPanel>
+
+                            <TextBlock Classes="fieldLabel" Text="Oscurecer el fondo"/>
+                            <StackPanel Orientation="Horizontal">
+                                <controls:NumericField Minimum="0" Maximum="100" Step="5"
+                                                       Value="{Binding BackgroundDimPercent}"
+                                                       ToolTip.Tip="Una capa negra sobre el fondo, para que la letra se lea mejor"/>
+                                <TextBlock Classes="unit" Text="%"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- 3 · Leyenda -->
+                        <StackPanel IsVisible="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=3, Mode=OneWay}">
+                            <TextBlock Classes="hint" Margin="0,2,0,6"
+                                       Text="La leyenda es el renglón chico: en las canciones, el título y el autor; en la Biblia, la cita."/>
+                            <CheckBox Content="Mostrar la leyenda" IsChecked="{Binding ShowCaption}"/>
+
+                            <StackPanel IsEnabled="{Binding ShowCaption}">
+                                <TextBlock Classes="fieldLabel" Text="Dónde va"/>
+                                <!-- Una pantalla chica: se toca el lugar -->
+                                <Border HorizontalAlignment="Left" Width="150" Height="84" CornerRadius="5"
+                                        Background="#0B0D12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                                        Padding="4">
+                                    <Grid Name="Spots" ColumnDefinitions="*,*,*">
+                                        <RadioButton Grid.Column="0" Theme="{StaticResource SpotRadio}" GroupName="CaptionSpot"
+                                                     HorizontalAlignment="Left" VerticalAlignment="Top" ToolTip.Tip="Arriba a la izquierda"
+                                                     IsChecked="{Binding CaptionPositionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0}"/>
+                                        <RadioButton Grid.Column="1" Theme="{StaticResource SpotRadio}" GroupName="CaptionSpot"
+                                                     HorizontalAlignment="Center" VerticalAlignment="Top" ToolTip.Tip="Arriba al centro"
+                                                     IsChecked="{Binding CaptionPositionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1}"/>
+                                        <RadioButton Grid.Column="2" Theme="{StaticResource SpotRadio}" GroupName="CaptionSpot"
+                                                     HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip.Tip="Arriba a la derecha"
+                                                     IsChecked="{Binding CaptionPositionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"/>
+                                        <RadioButton Grid.Column="0" Theme="{StaticResource SpotRadio}" GroupName="CaptionSpot"
+                                                     HorizontalAlignment="Left" VerticalAlignment="Bottom" ToolTip.Tip="Abajo a la izquierda"
+                                                     IsChecked="{Binding CaptionPositionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=3}"/>
+                                        <RadioButton Grid.Column="1" Theme="{StaticResource SpotRadio}" GroupName="CaptionSpot"
+                                                     HorizontalAlignment="Center" VerticalAlignment="Bottom" ToolTip.Tip="Abajo al centro"
+                                                     IsChecked="{Binding CaptionPositionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=4}"/>
+                                        <RadioButton Grid.Column="2" Theme="{StaticResource SpotRadio}" GroupName="CaptionSpot"
+                                                     HorizontalAlignment="Right" VerticalAlignment="Bottom" ToolTip.Tip="Abajo a la derecha"
+                                                     IsChecked="{Binding CaptionPositionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=5}"/>
+                                    </Grid>
+                                </Border>
+
+                                <TextBlock Classes="fieldLabel" Text="Tamaño"/>
+                                <controls:NumericField Minimum="10" Maximum="160" Step="1" HorizontalAlignment="Left"
+                                                       Value="{Binding CaptionFontSize}"/>
+
+                                <TextBlock Classes="fieldLabel" Text="Tipografía"/>
+                                <ComboBox Name="CaptionFontCombo" IsEditable="True"
+                                          Text="{Binding CaptionFontFamily, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <TextBlock Text="{Binding}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+
+                                <TextBlock Classes="fieldLabel" Text="Color"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Left" Classes="swatch" Theme="{StaticResource DarkButton}"
+                                            Command="{Binding PickCaptionColorCommand}" ToolTip.Tip="Elegir el color">
+                                        <Border Theme="{StaticResource ColorChip}"
+                                                Background="{Binding CaptionColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
+                                    </Button>
+                                    <TextBox Classes="field" Text="{Binding CaptionColor}"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- 4 · Transición -->
+                        <StackPanel IsVisible="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=4, Mode=OneWay}">
+                            <TextBlock Classes="fieldLabel" Text="Cómo entra y sale la diapositiva" Margin="0,4,0,4"/>
+                            <ComboBox SelectedIndex="{Binding TransitionIndex}"
+                                      ToolTip.Tip="Cada tema tiene la suya: las canciones pueden fundir y la Biblia cortar">
+                                <ComboBoxItem Content="Sin transición (corte)"/>
+                                <ComboBoxItem Content="Fundido"/>
+                                <ComboBoxItem Content="De costado (entra por la derecha)"/>
+                                <ComboBoxItem Content="Hacia arriba (entra por abajo)"/>
+                                <ComboBoxItem Content="Se acomoda (zoom)"/>
+                            </ComboBox>
+                            <TextBlock Classes="fieldLabel" Text="Cuánto dura"/>
+                            <StackPanel Orientation="Horizontal">
+                                <controls:NumericField Minimum="0" Maximum="5" Step="0.1" Decimals="2"
+                                                       Value="{Binding TransitionSeconds}"
+                                                       ToolTip.Tip="En segundos. 0,28 es el fundido de siempre; más de 0,5 se siente lento"/>
+                                <TextBlock Classes="unit" Text="segundos" Foreground="{StaticResource MutedBrush}"/>
+                            </StackPanel>
+                            <Button Content="▶ Ver ejemplo" FontSize="12" Padding="12,6" Margin="0,14,0,0"
+                                    HorizontalAlignment="Left"
+                                    Theme="{StaticResource DarkButton}"
+                                    Command="{Binding PlayTransitionSampleCommand}"
+                                    ToolTip.Tip="Muestra en la vista previa cómo entra y sale la letra"/>
+                            <TextBlock Classes="hint" Text="Corta es mejor: una transición lenta hace que la gente llegue tarde a la letra."/>
+                        </StackPanel>
+
+                        <!-- 5 · Biblia -->
+                        <StackPanel IsVisible="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=5, Mode=OneWay}">
+                            <TextBlock Classes="groupTitle" Text="La cita y el versículo" Margin="0,6,0,2"/>
+                            <CheckBox Content="Mostrar la versión junto a la cita" IsChecked="{Binding ShowVersionName}"/>
+                            <CheckBox Content="Número de versículo en el texto" IsChecked="{Binding ShowVerseNumbers}"/>
+                            <CheckBox Content="Mostrar «Selah» y los títulos de los Salmos" IsChecked="{Binding ShowSelahAndTitles}"
+                                      ToolTip.Tip="Destildada (lo normal), «Selah» y los títulos de los Salmos que traen algunas Biblias no se proyectan."/>
+                            <CheckBox Content="Dividir versículos largos" IsChecked="{Binding SplitLongVerses}"
+                                      ToolTip.Tip="Un versículo largo pasa en varias diapositivas, con la cita marcada (1/2), (2/2). Se corta de preferencia en un punto, después en una coma, y nunca en medio de una palabra."/>
+                            <StackPanel IsVisible="{Binding SplitLongVerses}">
+                                <TextBlock Classes="fieldLabel" Text="Máximo de caracteres por diapositiva"/>
+                                <controls:NumericField Minimum="50" Maximum="500" Step="10" HorizontalAlignment="Left"
+                                                       Value="{Binding VerseSplitChars}"
+                                                       ToolTip.Tip="Cuentan las letras, los espacios y los signos. El tamaño de la letra y «Se achica hasta» siguen valiendo para cada parte."/>
+                            </StackPanel>
+
+                            <TextBlock Classes="groupTitle" Text="Cuando se proyectan dos versiones"/>
+                            <CheckBox Content="La segunda se ve igual que la primera"
+                                      IsChecked="{Binding SecondaryMatchesPrimary}"/>
+                            <StackPanel IsVisible="{Binding !SecondaryMatchesPrimary}">
+                                <TextBlock Classes="fieldLabel" Text="Tamaño de la segunda (% de la primera)"/>
+                                <controls:NumericField Minimum="20" Maximum="150" Step="1" HorizontalAlignment="Left"
+                                                       Value="{Binding SecondaryScalePercent}"/>
+                                <CheckBox Content="En cursiva" IsChecked="{Binding SecondaryItalic}" Margin="0,8,0,0"/>
+                                <TextBlock Classes="fieldLabel" Text="Color de la segunda"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Left" Classes="swatch" Theme="{StaticResource DarkButton}"
+                                            Command="{Binding PickSecondaryColorCommand}" ToolTip.Tip="Elegir el color">
+                                        <Border Theme="{StaticResource ColorChip}"
+                                                Background="{Binding SecondaryColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
+                                    </Button>
+                                    <TextBox Classes="field" Text="{Binding SecondaryColor}"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- ── Acciones ── -->
+        <DockPanel Grid.Column="2" Grid.ColumnSpan="3" Grid.Row="1" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" IsVisible="{Binding IsThemeMode}">
+                <Button Content="Usar en canciones" Theme="{StaticResource DarkButton}"
+                        Command="{Binding SetDefaultForSongsCommand}"
+                        ToolTip.Tip="Este tema pasa a ser el de todas las canciones que no tengan uno propio"/>
+                <Button Content="Usar en Biblia" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
+                        Command="{Binding SetDefaultForBibleCommand}"
+                        ToolTip.Tip="Este tema pasa a ser el que usa toda la Biblia"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Content="Deshacer cambios" Theme="{StaticResource DarkButton}" Margin="0,0,8,0"
+                        Command="{Binding RevertChangesCommand}"
+                        ToolTip.Tip="El tema vuelve a como estaba guardado"/>
+                <Button Content="Guardar tema" Theme="{StaticResource AccentButton}"
+                        Command="{Binding SaveThemeCommand}" Padding="18,8"
+                        ToolTip.Tip="Guarda y cierra"/>
+                <Button Content="Cerrar" Theme="{StaticResource DarkButton}" Margin="8,0,0,0"
+                        Padding="18,8" IsCancel="True" Click="Close_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="12,0,14,0">
+                <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource AccentSoftBrush}"
+                           FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Name="DirtyMark" Text="●  Cambios sin guardar" Foreground="#E8C34A" FontSize="12"
+                           VerticalAlignment="Center" Margin="14,0,0,0"
+                           IsVisible="{Binding IsDirty}"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
