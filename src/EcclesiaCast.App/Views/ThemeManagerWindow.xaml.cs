@@ -11,10 +11,6 @@ namespace EcclesiaCast.App.Views;
 
 public partial class ThemeManagerWindow : Window
 {
-    private const double Scale = 0.5;
-    private const double CanvasW = 960;
-    private const double CanvasH = 540;
-
     private readonly ThemeManagerViewModel _viewModel;
     private bool _dragging;
     private Point _dragOffset;
@@ -52,17 +48,9 @@ public partial class ThemeManagerWindow : Window
         };
     }
 
-    private void CenterBoxH_Click(object sender, RoutedEventArgs e)
-    {
-        Canvas.SetLeft(BoxBorder, (CanvasW - BoxBorder.Width) / 2);
-        CommitBox();
-    }
+    private void CenterBoxH_Click(object sender, RoutedEventArgs e) => Commit(CurrentBox().CenteredAcross());
 
-    private void CenterBoxV_Click(object sender, RoutedEventArgs e)
-    {
-        Canvas.SetTop(BoxBorder, (CanvasH - BoxBorder.Height) / 2);
-        CommitBox();
-    }
+    private void CenterBoxV_Click(object sender, RoutedEventArgs e) => Commit(CurrentBox().CenteredDown());
 
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -72,20 +60,25 @@ public partial class ThemeManagerWindow : Window
             PlaceBox();
     }
 
-    private void PlaceBox()
+    private void PlaceBox() => Show(_viewModel.PreviewBox());
+
+    /// <summary>The box where the preview has it now.</summary>
+    private ThemePreviewBox CurrentBox() => new(
+        Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height);
+
+    private void Show(ThemePreviewBox box)
     {
-        Canvas.SetLeft(BoxBorder, _viewModel.BoxX * Scale);
-        Canvas.SetTop(BoxBorder, _viewModel.BoxY * Scale);
-        BoxBorder.Width = _viewModel.BoxWidth * Scale;
-        BoxBorder.Height = _viewModel.BoxHeight * Scale;
+        Canvas.SetLeft(BoxBorder, box.X);
+        Canvas.SetTop(BoxBorder, box.Y);
+        BoxBorder.Width = box.Width;
+        BoxBorder.Height = box.Height;
     }
 
-    private void CommitBox()
+    /// <summary>Leaves the box there and takes it to the theme.</summary>
+    private void Commit(ThemePreviewBox box)
     {
-        _viewModel.BoxX = Math.Round(Canvas.GetLeft(BoxBorder) / Scale);
-        _viewModel.BoxY = Math.Round(Canvas.GetTop(BoxBorder) / Scale);
-        _viewModel.BoxWidth = Math.Round(BoxBorder.Width / Scale);
-        _viewModel.BoxHeight = Math.Round(BoxBorder.Height / Scale);
+        Show(box);
+        _viewModel.CommitBox(box);
     }
 
     private void Box_MouseDown(object sender, MouseButtonEventArgs e)
@@ -104,8 +97,8 @@ public partial class ThemeManagerWindow : Window
         if (!_dragging)
             return;
         var p = e.GetPosition(Overlay);
-        Canvas.SetLeft(BoxBorder, Math.Clamp(p.X - _dragOffset.X, 0, CanvasW - BoxBorder.Width));
-        Canvas.SetTop(BoxBorder, Math.Clamp(p.Y - _dragOffset.Y, 0, CanvasH - BoxBorder.Height));
+        // Only on screen: the theme takes it when the button is let go.
+        Show(CurrentBox().MovedTo(p.X - _dragOffset.X, p.Y - _dragOffset.Y));
     }
 
     private void Box_MouseUp(object sender, MouseButtonEventArgs e)
@@ -114,7 +107,7 @@ public partial class ThemeManagerWindow : Window
             return;
         _dragging = false;
         BoxBorder.ReleaseMouseCapture();
-        CommitBox();
+        _viewModel.CommitBox(CurrentBox());
     }
 
     private void Handle_DragDelta(object sender, DragDeltaEventArgs e)
@@ -122,33 +115,22 @@ public partial class ThemeManagerWindow : Window
         if (sender is not FrameworkElement { Tag: string handle })
             return;
 
-        var (x, y, w, h) = BoxGeometry.Resize(handle,
-            Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height,
-            e.HorizontalChange, e.VerticalChange, CanvasW, CanvasH);
-
-        Canvas.SetLeft(BoxBorder, x);
-        Canvas.SetTop(BoxBorder, y);
-        BoxBorder.Width = w;
-        BoxBorder.Height = h;
-        CommitBox();
+        Commit(CurrentBox().Resized(handle, e.HorizontalChange, e.VerticalChange));
     }
 
     private void Box_KeyDown(object sender, KeyEventArgs e)
     {
-        var step = (Keyboard.Modifiers & ModifierKeys.Control) != 0 ? 1 : 4;
-        double dx = 0, dy = 0;
+        int right = 0, down = 0;
         switch (e.Key)
         {
-            case Key.Left: dx = -step; break;
-            case Key.Right: dx = step; break;
-            case Key.Up: dy = -step; break;
-            case Key.Down: dy = step; break;
+            case Key.Left: right = -1; break;
+            case Key.Right: right = 1; break;
+            case Key.Up: down = -1; break;
+            case Key.Down: down = 1; break;
             default: return;
         }
 
-        Canvas.SetLeft(BoxBorder, Math.Clamp(Canvas.GetLeft(BoxBorder) + dx, 0, CanvasW - BoxBorder.Width));
-        Canvas.SetTop(BoxBorder, Math.Clamp(Canvas.GetTop(BoxBorder) + dy, 0, CanvasH - BoxBorder.Height));
-        CommitBox();
+        Commit(CurrentBox().Nudged(right, down, fine: (Keyboard.Modifiers & ModifierKeys.Control) != 0));
         e.Handled = true;
     }
 }
