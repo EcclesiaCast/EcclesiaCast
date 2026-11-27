@@ -134,6 +134,8 @@ public static class Program
             yield return screen;
         foreach (var screen in SettingsScreens.All())
             yield return screen;
+        foreach (var screen in DesignScreens.All())
+            yield return screen;
     }
 
     /// <summary>A long tooltip of the menu: it has to wrap at 400.</summary>
