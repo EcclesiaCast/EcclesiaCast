@@ -99,41 +99,44 @@ public partial class LogoManagerWindow : Window
     /// <summary>Only the fields that matter for the chosen kind are shown.</summary>
     private void UpdatePanels()
     {
-        var kind = (LogoKind)Math.Clamp(KindBox.SelectedIndex, 0, 2);
-        FilePanel.Visibility = kind == LogoKind.Text ? Visibility.Collapsed : Visibility.Visible;
-        TextPanel.Visibility = kind == LogoKind.Text ? Visibility.Visible : Visibility.Collapsed;
-        MuteCheck.Visibility = kind == LogoKind.Video ? Visibility.Visible : Visibility.Collapsed;
+        var form = ReadForm();
+        FilePanel.Visibility = form.ShowsFile ? Visibility.Visible : Visibility.Collapsed;
+        TextPanel.Visibility = form.ShowsText ? Visibility.Visible : Visibility.Collapsed;
+        MuteCheck.Visibility = form.ShowsMute ? Visibility.Visible : Visibility.Collapsed;
     }
+
+    /// <summary>What the fields say right now.</summary>
+    private LogoForm ReadForm() => new(
+        NameBox.Text,
+        KindBox.SelectedIndex,
+        PathBox.Text,
+        ScalingBox.SelectedIndex,
+        MuteCheck.IsChecked == true,
+        TextBoxField.Text,
+        FontCombo.Text,
+        SizeField.Value,
+        BoldCheck.IsChecked == true,
+        TextColorBox.Text,
+        BackColorBox.Text,
+        BlurField.Value,
+        ZoomField.Value,
+        OffsetXField.Value,
+        OffsetYField.Value,
+        FixedSizeCheck.IsChecked == true,
+        FrameWidthField.Value,
+        FrameHeightField.Value,
+        (FillMediaBox.SelectedItem as MediaItem)?.Id is int fillId and not 0 ? fillId : null);
 
     private void Field_Changed(object sender, RoutedEventArgs e)
     {
         if (_loading || Current is not { } logo)
             return;
 
-        var chosenFill = (FillMediaBox.SelectedItem as MediaItem)?.Id is int fillId and not 0 ? fillId : (int?)null;
-        _viewModel.ApplyFields(logo, new LogoForm(
-            NameBox.Text,
-            KindBox.SelectedIndex,
-            PathBox.Text,
-            ScalingBox.SelectedIndex,
-            MuteCheck.IsChecked == true,
-            TextBoxField.Text,
-            FontCombo.Text,
-            SizeField.Value,
-            BoldCheck.IsChecked == true,
-            TextColorBox.Text,
-            BackColorBox.Text,
-            BlurField.Value,
-            ZoomField.Value,
-            OffsetXField.Value,
-            OffsetYField.Value,
-            FixedSizeCheck.IsChecked == true,
-            FrameWidthField.Value,
-            FrameHeightField.Value,
-            chosenFill));
+        var form = ReadForm();
+        _viewModel.ApplyFields(logo, form);
 
         // A video has no blurred copy of itself: switching the kind drops that choice.
-        LoadFillOptions(logo.Kind, chosenFill);
+        LoadFillOptions(logo.Kind, form.FillMediaId);
 
         UpdatePanels();
     }
@@ -146,7 +149,7 @@ public partial class LogoManagerWindow : Window
         var wasLoading = _loading;
         _loading = true;
         FillOptionsBox.Fill(FillMediaBox, options);
-        FillMediaBox.SelectedItem = options.FirstOrDefault(m => m.Id == (selectedId ?? 0)) ?? options[0];
+        FillMediaBox.SelectedItem = LogoManagerViewModel.FillOptionFor(options, selectedId);
         _loading = wasLoading;
     }
 
@@ -154,12 +157,13 @@ public partial class LogoManagerWindow : Window
 
     private void ResetFraming_Click(object sender, RoutedEventArgs e)
     {
+        var reframed = ReadForm().Reframed();
         _loading = true;
-        ZoomField.SetSilently(100);
-        OffsetXField.SetSilently(0);
-        OffsetYField.SetSilently(0);
-        FixedSizeCheck.IsChecked = false;
-        SizeRow.IsEnabled = PresetBox.IsEnabled = false;
+        ZoomField.SetSilently(reframed.ZoomPercent);
+        OffsetXField.SetSilently(reframed.OffsetXPercent);
+        OffsetYField.SetSilently(reframed.OffsetYPercent);
+        FixedSizeCheck.IsChecked = reframed.FixedSize;
+        SizeRow.IsEnabled = PresetBox.IsEnabled = reframed.FixedSize;
         _loading = false;
         Field_Changed(sender, e);
     }
@@ -189,7 +193,7 @@ public partial class LogoManagerWindow : Window
     /// <summary>The screen inside the preview box: the slide is drawn 16:9 and centred.</summary>
     private Size PreviewScreen()
     {
-        var width = Math.Min(Preview.ActualWidth, Preview.ActualHeight * 16 / 9);
+        var width = FramingGestures.ScreenWidthIn(Preview.ActualWidth, Preview.ActualHeight);
         return new Size(width, width * 9 / 16);
     }
 
@@ -199,13 +203,13 @@ public partial class LogoManagerWindow : Window
     private double _dragStartX;
     private double _dragStartY;
 
-    /// <summary>The arrow keys nudge the logo by 0.1 % of the screen, or 1 % with Shift.</summary>
+    /// <summary>The arrow keys nudge the logo.</summary>
     private void PreviewFrame_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (!CanFrame)
             return;
 
-        var step = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? 1.0 : 0.1;
+        var step = FramingGestures.ArrowStep(Keyboard.Modifiers.HasFlag(ModifierKeys.Shift));
         switch (e.Key)
         {
             case Key.Left: OffsetXField.Value -= step; break;
@@ -239,8 +243,8 @@ public partial class LogoManagerWindow : Window
             return;
 
         var now = e.GetPosition(PreviewFrame);
-        OffsetXField.Value = _dragStartX + (now.X - from.X) / screen.Width * 100;
-        OffsetYField.Value = _dragStartY + (now.Y - from.Y) / screen.Height * 100;
+        OffsetXField.Value = FramingGestures.Dragged(_dragStartX, now.X - from.X, screen.Width);
+        OffsetYField.Value = FramingGestures.Dragged(_dragStartY, now.Y - from.Y, screen.Height);
     }
 
     private void PreviewFrame_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
@@ -249,13 +253,13 @@ public partial class LogoManagerWindow : Window
         PreviewFrame.ReleaseMouseCapture();
     }
 
-    /// <summary>The wheel moves the zoom by 5 points a notch.</summary>
+    /// <summary>The wheel moves the zoom.</summary>
     private void PreviewFrame_MouseWheel(object sender, MouseWheelEventArgs e)
     {
         if (!CanFrame)
             return;
 
-        ZoomField.Value += e.Delta > 0 ? 5 : -5;
+        ZoomField.Value += e.Delta > 0 ? FramingGestures.WheelZoomStep : -FramingGestures.WheelZoomStep;
         e.Handled = true;
     }
 
@@ -267,20 +271,11 @@ public partial class LogoManagerWindow : Window
         if (Current is not { } logo)
             return;
 
-        var isVideo = logo.Kind == LogoKind.Video;
-        var dialog = new Microsoft.Win32.OpenFileDialog
-        {
-            Title = isVideo ? "Video del logo" : "Imagen del logo",
-            Filter = isVideo
-                ? "Videos|*.mp4;*.mov;*.m4v;*.avi;*.mkv;*.wmv;*.webm"
-                : "Imágenes|*.png;*.jpg;*.jpeg;*.bmp;*.webp;*.gif",
-        };
-        if (dialog.ShowDialog() != true)
+        var nameBefore = logo.Name;
+        if (!_viewModel.Browse(logo))
             return;
 
-        var nameBefore = logo.Name;
-        _viewModel.SetFile(logo, dialog.FileName);
-        PathBox.Text = dialog.FileName;
+        PathBox.Text = logo.Path;
         if (logo.Name != nameBefore)
             NameBox.Text = logo.Name;
     }

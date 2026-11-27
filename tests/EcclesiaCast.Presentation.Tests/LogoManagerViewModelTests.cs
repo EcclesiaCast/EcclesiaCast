@@ -25,8 +25,10 @@ public sealed class LogoManagerViewModelTests
             Vm = New();
         }
 
+        public ChoosesFile Dialogs { get; } = new();
+
         public LogoManagerViewModel New() =>
-            new(World.Logos, Thumbnails, Picker, new NoFonts(), World.Timers);
+            new(World.Logos, Thumbnails, Picker, new NoFonts(), World.Timers, Dialogs);
 
         public void Tick() => World.Timers.Created.Last(t => t.Interval == TimeSpan.FromMilliseconds(400)).RaiseTick();
 
@@ -37,6 +39,86 @@ public sealed class LogoManagerViewModelTests
         new() { Name = name, Order = order, Kind = kind };
 
     private static LogoForm FormOf(Logo logo) => LogoForm.Of(logo);
+
+    private sealed class ChoosesFile : Platform.IDialogs
+    {
+        public string? Answer { get; set; }
+
+        public Platform.OpenFileRequest? Asked { get; private set; }
+
+        public string? OpenFile(Platform.OpenFileRequest request)
+        {
+            Asked = request;
+            return Answer;
+        }
+
+        public IReadOnlyList<string>? OpenFiles(Platform.OpenFileRequest request) => throw new InvalidOperationException();
+
+        public string? SaveFile(Platform.SaveFileRequest request) => throw new InvalidOperationException();
+
+        public string? PickFolder(string title) => throw new InvalidOperationException();
+    }
+
+    [Theory]
+    [InlineData(LogoKind.Image, "Imagen del logo", "Imágenes", "*.png")]
+    [InlineData(LogoKind.Video, "Video del logo", "Videos", "*.mp4")]
+    public void Browsing_asks_for_a_file_of_the_kind_of_logo_and_sets_it(
+        LogoKind kind, string title, string filter, string first)
+    {
+        using var rig = new Rig(Named("General", 0, kind));
+        var logo = rig.Vm.Items[0];
+
+        Assert.False(rig.Vm.Browse(logo));
+        Assert.True(string.IsNullOrEmpty(logo.Path));
+        Assert.False(rig.Vm.ChangesMade);
+
+        rig.Dialogs.Answer = Path.Combine("carpeta", "fondo.png");
+        Assert.True(rig.Vm.Browse(logo));
+
+        Assert.Equal(rig.Dialogs.Answer, logo.Path);
+        Assert.True(rig.Vm.ChangesMade);
+        Assert.Equal(title, rig.Dialogs.Asked!.Title);
+        var asked = Assert.Single(rig.Dialogs.Asked.Filters);
+        Assert.Equal(filter, asked.Name);
+        Assert.Equal(first, asked.Patterns[0]);
+    }
+
+    [Theory]
+    [InlineData(0, true, false, false)]
+    [InlineData(1, true, false, true)]
+    [InlineData(2, false, true, false)]
+    public void Only_the_fields_of_the_kind_of_logo_show(int kind, bool file, bool text, bool mute)
+    {
+        var form = FormOf(Named("General", 0)) with { KindIndex = kind };
+
+        Assert.Equal(file, form.ShowsFile);
+        Assert.Equal(text, form.ShowsText);
+        Assert.Equal(mute, form.ShowsMute);
+    }
+
+    [Fact]
+    public void Reframing_a_logo_goes_back_to_the_whole_screen()
+    {
+        var form = FormOf(Named("General", 0)) with
+        {
+            ZoomPercent = 150, OffsetXPercent = 4, OffsetYPercent = -2, FixedSize = true, FrameWidth = 800,
+        };
+
+        Assert.Equal(
+            form with { ZoomPercent = 100, OffsetXPercent = 0, OffsetYPercent = 0, FixedSize = false },
+            form.Reframed());
+    }
+
+    [Fact]
+    public void A_fill_that_is_not_offered_shows_as_the_colour()
+    {
+        using var rig = new Rig();
+        var options = rig.Vm.FillOptions(LogoKind.Image);
+
+        Assert.Equal(MediaItem.FillWithSelfId, LogoManagerViewModel.FillOptionFor(options, MediaItem.FillWithSelfId).Id);
+        Assert.Equal(0, LogoManagerViewModel.FillOptionFor(options, 777).Id);
+        Assert.Equal(0, LogoManagerViewModel.FillOptionFor(options, null).Id);
+    }
 
     [Fact]
     public void Lists_the_logos_and_picks_the_one_asked_for_or_the_first()

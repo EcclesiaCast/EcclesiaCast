@@ -83,7 +83,7 @@ internal static class DesignScreens
         var viewModel = new LogoManagerViewModel(
             DesignSamples.Logos(textFirst), Sample.Of<IThumbnailer>(), Sample.Of<IColorPicker>(),
             Sample.Of<IFontCatalog>(("InstalledFamilies", (IReadOnlyList<string>)["Arial", "Segoe UI"])),
-            Sample.Of<IUiTimerFactory>(("Create", Sample.Of<IUiTimer>())));
+            Sample.Of<IUiTimerFactory>(("Create", Sample.Of<IUiTimer>())), Sample.Of<IDialogs>());
         return LibraryScreens.Take(new LogoManagerWindow(viewModel), 640 - TitleBar);
     }
 }

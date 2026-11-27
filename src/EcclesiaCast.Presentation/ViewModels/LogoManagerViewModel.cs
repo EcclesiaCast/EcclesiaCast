@@ -53,6 +53,18 @@ public sealed record LogoForm(
         logo.FrameWidth ?? 1920,
         logo.FrameHeight ?? 1080,
         logo.FillMediaId);
+
+    /// <summary>The kind of logo the «Tipo» list says.</summary>
+    public static LogoKind KindAt(int index) => (LogoKind)Math.Clamp(index, 0, 2);
+
+    // Only the fields that matter for the chosen kind are shown.
+    public bool ShowsFile => KindAt(KindIndex) != LogoKind.Text;
+    public bool ShowsText => KindAt(KindIndex) == LogoKind.Text;
+    public bool ShowsMute => KindAt(KindIndex) == LogoKind.Video;
+
+    /// <summary>«Reencuadrar»: back to 100 %, centred and over the whole screen.</summary>
+    public LogoForm Reframed() =>
+        this with { ZoomPercent = 100, OffsetXPercent = 0, OffsetYPercent = 0, FixedSize = false };
 }
 
 /// <summary>
@@ -67,13 +79,15 @@ public sealed class LogoManagerViewModel
     private readonly ILogoRepository _logos;
     private readonly IThumbnailer _thumbnails;
     private readonly IColorPicker _colorPicker;
+    private readonly IDialogs _dialogs;
     private readonly IUiTimer _saveTimer;
     private Logo? _pendingSave;
 
     public LogoManagerViewModel(
         ILogoRepository logos, IThumbnailer thumbnails, IColorPicker colorPicker,
-        IFontCatalog fonts, IUiTimerFactory timers)
+        IFontCatalog fonts, IUiTimerFactory timers, IDialogs dialogs)
     {
+        _dialogs = dialogs;
         _logos = logos;
         _thumbnails = thumbnails;
         _colorPicker = colorPicker;
@@ -190,10 +204,32 @@ public sealed class LogoManagerViewModel
         return options;
     }
 
+    /// <summary>The one of <paramref name="options"/> in use; the colour alone when it is not there.</summary>
+    public static MediaItem FillOptionFor(IReadOnlyList<MediaItem> options, int? id) =>
+        options.FirstOrDefault(m => m.Id == (id ?? 0)) ?? options[0];
+
     /// <summary>Whether the logo can be moved and zoomed in the preview (an image or a video).</summary>
     public static bool CanFrame(Logo? logo) => logo is { Kind: LogoKind.Image or LogoKind.Video };
 
     // ── File and colours ─────────────────────────────────────────
+
+    /// <summary>
+    /// «Examinar…»: asks for the video or the image of the logo and sets it.
+    /// False when the operator cancelled.
+    /// </summary>
+    public bool Browse(Logo logo)
+    {
+        var request = logo.Kind == LogoKind.Video
+            ? new OpenFileRequest("Video del logo",
+                [new FileFilter("Videos", ["*.mp4", "*.mov", "*.m4v", "*.avi", "*.mkv", "*.wmv", "*.webm"])])
+            : new OpenFileRequest("Imagen del logo",
+                [new FileFilter("Imágenes", ["*.png", "*.jpg", "*.jpeg", "*.bmp", "*.webp", "*.gif"])]);
+        if (_dialogs.OpenFile(request) is not { } file)
+            return false;
+
+        SetFile(logo, file);
+        return true;
+    }
 
     /// <summary>
     /// The operator chose a file for the logo: it is written down, a video gets a
