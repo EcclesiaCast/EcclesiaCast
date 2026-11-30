@@ -3,6 +3,9 @@
 Orden aprobado por Alexis. Una tanda por sesión. Los códigos **F** son los pedidos y fallas del
 formulario de comentarios.
 
+**Instalador de prueba `1.6.0-prueba.1`** (30/11): tandas 1 a 6 juntas, revisadas entre sí sin
+choques; compila y pasan las 1780 pruebas. Queda en `dist\`, no se publicó.
+
 ## Tanda 1: Biblia sin proyectar y correo en comentarios
 
 **Programada el 30/11** (compila y pasan las pruebas). Se tilda cuando Alexis la pruebe.
