@@ -33,12 +33,16 @@ formulario de comentarios.
 
 Decidido por Alexis al programarla (30/11):
 
-- Proyectar otra diapositiva (clic, flechas o «Seguir la canción») saca la placa. También el texto
-  rápido. Un cambio de tema, que sólo redibuja lo que está, la deja. Las imágenes, los videos y las
-  páginas de una presentación también la dejan: no tienen letra que tapar.
+- Proyectar otra diapositiva (clic o flechas) saca la placa.
 - Son dos casillas («Esta placa sólo en la transmisión» y «Todas sólo en la transmisión»). Se sacó
   «Dónde se ve» de «✏ Diseñar…» y no hay más «sólo en el proyector».
 - El texto rápido se esconde igual que la letra.
+
+Resuelto por Claude, a confirmar en la prueba:
+
+- El texto rápido proyectado y el avance de «Seguir la canción» también sacan la placa.
+- La dejan: un cambio de tema (sólo redibuja lo que está), y las imágenes, los videos y las páginas
+  de una presentación (no tienen letra que tapar).
 
 Para la tanda 3: la letra se esconde en cada dirección que dibuja la placa (`/salida` y
 `/salida/anuncios`). Quien arme OBS por capas con `/salida/biblia` y `/salida/anuncios` va a ver las
