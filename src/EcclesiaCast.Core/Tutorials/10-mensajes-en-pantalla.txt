@@ -55,3 +55,9 @@ señalar: LiveView
 abrir: herramienta:TabOverlay
 titulo: Mirá cómo quedó
 texto: El recuadro LIVE muestra lo que está saliendo. El aviso al pie también llega a la pantalla de escenario, en los diseños «Cantantes» y «Predicador».
+
+[paso]
+señalar: OverlayStreamBox
+abrir: herramienta:TabOverlay
+titulo: ¿Y en la transmisión?
+texto: Si transmitís con OBS o vMix, tildá «📡 Sale en la transmisión» para que se vea ahí. El texto rápido tiene la misma casilla en su pestaña. Las dos vienen destildadas.

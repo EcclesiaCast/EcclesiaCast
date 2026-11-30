@@ -210,8 +210,11 @@ public sealed class SlideTheme
     /// </summary>
     public int VerseSplitMaxChars { get; set; }
 
-    // ── Transición entre diapositivas ────────────────────────────
-    /// <summary>How the text arrives when the slide changes.</summary>
+    // ── Transiciones del texto ───────────────────────────────────
+    // Three of them (see Presentation.TextTransitions): the entrance on a
+    // screen without words, the change between slides and the exit.
+
+    /// <summary>How the text arrives when one slide gives way to the next.</summary>
     public SlideTransition Transition { get; set; } = SlideTransition.Fade;
 
     /// <summary>
@@ -219,6 +222,16 @@ public sealed class SlideTheme
     /// anything slow enough to admire is slow enough to lose the singers.
     /// </summary>
     public double TransitionMs { get; set; } = 280;
+
+    /// <summary>How the first slide arrives, when no words were on the screen.</summary>
+    public SlideTransition EnterTransition { get; set; } = SlideTransition.Fade;
+
+    public double EnterTransitionMs { get; set; } = 280;
+
+    /// <summary>How the words leave when nothing takes their place.</summary>
+    public SlideTransition ExitTransition { get; set; } = SlideTransition.Fade;
+
+    public double ExitTransitionMs { get; set; } = 280;
 
     /// <summary>Built-in look used when nothing is configured yet.</summary>
     public static SlideTheme Fallback { get; } = new() { Name = "(integrado)" };

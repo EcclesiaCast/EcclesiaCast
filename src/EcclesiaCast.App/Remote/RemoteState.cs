@@ -145,7 +145,10 @@ public sealed record RemoteOutput(
     string PlateImageKey = "",
     bool PlateImageRight = false,
     string PlateAnimation = "",
-    EcclesiaCast.Core.Presentation.NamePlateStyle? PlateStyle = null);
+    EcclesiaCast.Core.Presentation.NamePlateStyle? PlateStyle = null,
+    bool PlateCover = false,
+    int PlateCoverMs = 0,
+    EcclesiaCast.Core.Remote.BroadcastTransitions? Transitions = null);
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page

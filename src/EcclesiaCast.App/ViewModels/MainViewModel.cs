@@ -428,6 +428,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         LoadSlidesOrderLock();
         LoadNamePlates();
         SyncBibleSplit();
+        LoadPreviewBeforeProject();
         LoadLowPerformance();
         LoadOutputVolume();
         LoadMeetingSections();
@@ -461,6 +462,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         StageNotesText = _settings.Get(StageNotesKey) ?? string.Empty;
         QuickTextFont = _settings.Get(QuickTextFontKey) ?? string.Empty;
         LoadOverlayStyle();
+        LoadBroadcastContent();
         _previewShowsStage = _settings.Get(PreviewShowsStageKey) == "1";
         RestoreRemote();
         _ = RefreshVideoThumbnailsAsync();

@@ -34,6 +34,9 @@ public static class FeedbackCoordinator
         _startedAt = DateTime.Now;
     }
 
+    /// <summary>The previous run did not end on its own; it goes in the usage summary all session long.</summary>
+    public static bool LastRunCrashed { get; set; }
+
     /// <summary>How many times the program has been opened, this one included.</summary>
     public static int Opens => _stats?.Opens ?? 0;
 

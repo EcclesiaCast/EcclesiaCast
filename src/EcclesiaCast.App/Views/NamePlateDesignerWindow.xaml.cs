@@ -23,7 +23,6 @@ public partial class NamePlateDesignerWindow : Window
     {
         InitializeComponent();
         _sample = sample;
-        Preview.Slide = new SlideContent("Cantad alegres al Señor,\nmortales todos por doquier");
         _styles = NamePlateStyleSettings.Current.ToList();
 
         FontBox.ItemsSource = Fonts.SystemFontFamilies.Select(f => f.Source).OrderBy(n => n).ToList();
@@ -125,7 +124,6 @@ public partial class NamePlateDesignerWindow : Window
     {
         _loading = true;
         NameBox.Text = s.Name;
-        TargetBox.SelectedIndex = (int)s.Target;
         BackColorBox.Text = s.BackgroundColor;
         OpacitySlider.Value = s.BackgroundOpacity;
         CornerField.SetSilently(s.CornerRadius);
@@ -157,7 +155,6 @@ public partial class NamePlateDesignerWindow : Window
     private NamePlateStyle ReadControls() => new NamePlateStyle
     {
         Name = NameBox.Text,
-        Target = (NamePlateTarget)Math.Max(0, TargetBox.SelectedIndex),
         BackgroundColor = BackColorBox.Text,
         BackgroundOpacity = (int)Math.Round(OpacitySlider.Value),
         CornerRadius = (int)CornerField.Value,

@@ -471,6 +471,18 @@ namespace EcclesiaCast.Data.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("EnterTransition")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("EnterTransitionMs")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("ExitTransition")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("ExitTransitionMs")
+                        .HasColumnType("REAL");
+
                     b.Property<bool>("FitToWidth")
                         .HasColumnType("INTEGER");
 

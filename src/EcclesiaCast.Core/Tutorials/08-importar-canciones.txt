@@ -1,5 +1,5 @@
 titulo: Importar canciones de otro programa
-resumen: Traé tu biblioteca de ProPresenter, EasyWorship o Holyrics.
+resumen: Traé tus canciones de ProPresenter, EasyWorship, Holyrics o PowerPoint.
 icono: 📥
 orden: 8
 
@@ -32,6 +32,12 @@ abrir: ventana:importar-holyrics
 resaltar: HolyricsFiles
 titulo: Holyrics: sus archivos
 texto: Holyrics guarda las canciones cifradas. En Holyrics: Canción → Exportar → Exportación en lote. Acá tocá «Abrir archivos…» y elegí los .json (o .txt) que guardaste.
+
+[paso]
+abrir: ventana:importar-powerpoint
+resaltar: PowerPointFiles
+titulo: Desde PowerPoint
+texto: Con «Abrir archivos…» elegís una o varias presentaciones: cada una es una canción y cada diapositiva, un párrafo. En la lista, el 👁 muestra cómo quedó cada una y las casillas eligen cuáles importar.
 
 [paso]
 señalar: SongsList

@@ -64,6 +64,11 @@ public sealed partial class MainViewModel
     private void OpenBroadcastStyles() =>
         new Views.BroadcastStyleWindow(_settings) { Owner = Application.Current.MainWindow }.ShowDialog();
 
+    /// <summary>«Transmisión → Transiciones de la transmisión…».</summary>
+    [RelayCommand]
+    private void OpenBroadcastTransitions() =>
+        new Views.BroadcastTransitionsWindow(_settings) { Owner = Application.Current.MainWindow }.ShowDialog();
+
     /// <summary>
     /// Starts listening. Left on between sessions on purpose: whoever set the
     /// phone up on Sunday shouldn't have to do it again next Sunday.
@@ -196,7 +201,10 @@ public sealed partial class MainViewModel
             // A page (or a media) on the air shows as its poster on the phone,
             // not as the words that were up before it.
             LiveMediaId: OnAir is OnAirSource.Presentation or OnAirSource.Media && LiveMediaId > 0 ? LiveMediaId : null,
-            NextMediaId: IsPresentationOpen ? PreviewPageMedia?.Id : null,
+            // The page that follows the live one, not one the operator is only looking at.
+            NextMediaId: !IsPresentationOpen ? null
+                : LiveSlideIndex >= 0 ? Slides.ElementAtOrDefault(LiveSlideIndex + 1)?.Page?.Id
+                : PreviewPageMedia?.Id,
             BibleSplit: IsBibleOpen && CanSplitBibleVerses
                 ? new RemoteBibleSplit(BibleSplitOn, (int)BibleSplitChars)
                 : null);
@@ -276,17 +284,34 @@ public sealed partial class MainViewModel
         var overlays = OutputChannels.ShowsOverlays(channel);
         var style = StyleOf(channel);
 
-        // The name plate goes where the «aviso al pie» goes: the page with
-        // everything and the announcements page.
-        var plate = overlays && IsProjecting && _presentation.NamePlate is { Look.OnStream: true } shown ? shown : null;
+        // What the operator left off the stream goes to none of the pages.
+        var content = StreamContent;
+        var onAir = OnAir;
+        var let = content.Lets(onAir, IsOnAirMediaInStreamTab());
+        var overlayText = content.Overlay ? _presentation.OverlayMessage ?? string.Empty : string.Empty;
+        if (!content.Countdown)
+            countdown = null;
+
+        // The plate has a page of its own (and the one with everything); the
+        // others keep their words back while it is up.
+        var onStream = IsProjecting ? _presentation.NamePlate : null;
+        var plate = OutputChannels.DrawsPlate(channel) ? onStream : null;
         var plateFile = plate is null ? null : ((IRemoteHost)this).GetNamePlateFile();
+        var cover = OutputChannels.CoveredByPlate(channel) ? onStream : null;
+
+        // The page of the plates gets the «aviso al pie» too, unseen: it only
+        // needs to know how high to sit.
+        var liftsPlate = channel == OutputChannel.Plates;
+        var transitions = BroadcastTransitionSettings.Current;
 
         return new RemoteOutput(
-            ShowText: belongs && IsProjecting && _presentation.State == OutputState.Content && slide is not null,
+            // With a picture, a video or a web page alone on the screen the
+            // words are under it: the stream does not bring them back.
+            ShowText: belongs && let && OutputChannels.HasWords(onAir) && slide is not null,
             MainText: slide?.MainText ?? string.Empty,
             SecondaryText: slide?.SecondaryText ?? string.Empty,
             Caption: theme.ShowCaption ? slide?.Caption ?? string.Empty : string.Empty,
-            Overlay: overlays ? _presentation.OverlayMessage ?? string.Empty : string.Empty,
+            Overlay: overlays || liftsPlate ? overlayText : string.Empty,
             Countdown: overlays ? countdown?.Format(DateTimeOffset.Now) ?? string.Empty : string.Empty,
             CountdownHeading: !overlays || countdown is null || countdown.HasFinished(DateTimeOffset.Now)
                 ? string.Empty
@@ -302,8 +327,10 @@ public sealed partial class MainViewModel
             AlignV: (over?.AlignV ?? theme.AlignV).ToString().ToLowerInvariant(),
             MainMarks: Marks(_presentation.Highlight.Resolve(slide?.MainText)),
             SecondaryMarks: Marks(_presentation.Highlight.Resolve(slide?.SecondaryText, includeSpans: false)),
-            Media: channel == OutputChannel.Announcements ? OnAirMedia() : null,
-            Style: style is { FollowProjector: false } ? style with { BackgroundFile = Path.GetFileName(style.BackgroundFile) } : null,
+            Media: channel is OutputChannel.All or OutputChannel.Announcements && let ? OnAirMedia() : null,
+            Style: channel != OutputChannel.Plates && style is { FollowProjector: false }
+                ? style with { BackgroundFile = Path.GetFileName(style.BackgroundFile) }
+                : null,
             Blank: _presentation.State != OutputState.Content,
             Label: OnAir switch
             {
@@ -311,8 +338,6 @@ public sealed partial class MainViewModel
                 OnAirSource.Bible => slide?.Caption ?? string.Empty,
                 _ => string.Empty,
             },
-            // The name plate goes where the «aviso al pie» goes: the page with
-            // everything and the announcements page.
             PlateName: plate?.Name ?? string.Empty,
             PlateRole: plate?.Role ?? string.Empty,
             PlateImage: plateFile is null ? string.Empty : NamePlateMedia.IsVideo(plateFile) ? "video" : "imagen",
@@ -325,7 +350,10 @@ public sealed partial class MainViewModel
                 NamePlateAnimation.Fade => "aparecer",
                 _ => "deslizar",
             },
-            PlateStyle: plate?.Look);
+            PlateStyle: plate?.Look,
+            PlateCover: cover is not null,
+            PlateCoverMs: cover?.Look.ExitMs ?? 0,
+            Transitions: transitions == BroadcastTransitions.Default ? null : transitions);
 
         // The page asks for the picture again only when it is another file.
         static string PlateFileKey(string file) =>

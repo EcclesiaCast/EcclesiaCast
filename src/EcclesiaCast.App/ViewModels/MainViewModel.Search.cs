@@ -187,7 +187,9 @@ public sealed partial class MainViewModel
             _settings.Get(CountdownHeadingKey) ?? CountdownSettings.Default.Heading,
             _settings.Get(CountdownFinishedKey) ?? CountdownSettings.Default.FinishedMessage);
 
-        var choice = _countdownDialog.Show(saved, _presentation.Countdown is not null);
+        // The box of the stream applies as it is clicked, whatever the window ends in.
+        var choice = _countdownDialog.Show(
+            saved, _presentation.Countdown is not null, StreamCountdown, on => StreamCountdown = on);
         if (choice is null)
             return;
 

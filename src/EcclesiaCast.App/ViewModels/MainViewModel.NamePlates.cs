@@ -10,16 +10,18 @@ namespace EcclesiaCast.App.ViewModels;
 /// <summary>
 /// The «Placas» tab (GitHub #37): name plates, the «lower thirds» that say who
 /// is speaking or singing. Each plate shown is kept in a list, so the next
-/// Sunday the pastor's or the worship leader's is one double click away.
+/// Sunday the pastor's or the worship leader's is one double click away. The
+/// list keeps the order the operator gives it.
 /// </summary>
 public sealed partial class MainViewModel
 {
     private const string NamePlateAutoHideKey = "nameplates.autohide";
+    private const string NamePlateAllStreamOnlyKey = "nameplates.allstreamonly";
 
     /// <summary>Seconds after which a plate goes by itself, by the index of the list in the tab (0: it stays).</summary>
     private static readonly int[] NamePlateAutoHideSeconds = [0, 5, 10, 15];
 
-    /// <summary>The plates the church keeps ready, the last one used first.</summary>
+    /// <summary>The plates the church keeps ready, in its own order; a new one goes in at the top.</summary>
     public ObservableCollection<NamePlate> SavedNamePlates { get; } = [];
 
     /// <summary>First line of the plate: the name.</summary>
@@ -30,8 +32,30 @@ public sealed partial class MainViewModel
     [ObservableProperty]
     private string _namePlateRole = string.Empty;
 
+    /// <summary>The saved plate the ✏ opened: showing or saving changes it where it is. Null when writing a new one.</summary>
     [ObservableProperty]
-    private NamePlate? _selectedSavedNamePlate;
+    [NotifyPropertyChangedFor(nameof(IsEditingNamePlate), nameof(EditingNamePlateLabel))]
+    private NamePlate? _editingNamePlate;
+
+    public bool IsEditingNamePlate => EditingNamePlate is not null;
+
+    public string EditingNamePlateLabel => EditingNamePlate is { } plate
+        ? $"✏ Editando «{plate}». «Guardar» la cambia; «Limpiar» la deja como estaba."
+        : string.Empty;
+
+    /// <summary>The plate being written is seen only on the stream (OBS); it is saved with it.</summary>
+    [ObservableProperty]
+    private bool _namePlateStreamOnly;
+
+    /// <summary>Every plate is seen only on the stream, whatever each one says.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanChooseNamePlateStreamOnly))]
+    private bool _allNamePlatesStreamOnly;
+
+    public bool CanChooseNamePlateStreamOnly => !AllNamePlatesStreamOnly;
+
+    /// <summary>What the plate on the screen says of itself, without «todas»: that one can change while it is up.</summary>
+    private bool _shownPlateStreamOnly;
 
     /// <summary>The picture or short video beside the words; null for words only.</summary>
     [ObservableProperty]
@@ -75,6 +99,7 @@ public sealed partial class MainViewModel
 
     private void FillNamePlateFields(NamePlate plate)
     {
+        NamePlateStreamOnly = plate.StreamOnly;
         NamePlateName = plate.Name;
         NamePlateRole = plate.Role;
         NamePlateImagePath = plate.ImagePath;
@@ -89,7 +114,7 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void DesignNamePlateStyles()
     {
-        var sample = NamePlate.Clean(NamePlateName, NamePlateRole, NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName)
+        var sample = WrittenNamePlate()
             ?? new NamePlate("Juan Pérez", "Predicación", NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName);
         var window = new Views.NamePlateDesignerWindow(sample) { Owner = System.Windows.Application.Current.MainWindow };
         if (window.ShowDialog() != true)
@@ -181,6 +206,9 @@ public sealed partial class MainViewModel
         foreach (var plate in NamePlateList.Parse(_settings.Get(NamePlateList.SettingKey)))
             SavedNamePlates.Add(plate);
 
+        MoveStreamOnlyFromStylesToPlates();
+        _allNamePlatesStreamOnly = _settings.Get(NamePlateAllStreamOnlyKey) == "1";
+
         _namePlateAutoHide = int.TryParse(_settings.Get(NamePlateAutoHideKey), out var index)
             ? Math.Clamp(index, 0, NamePlateAutoHideSeconds.Length - 1)
             : 2; // 10 seconds, about what a lower third usually lasts
@@ -201,25 +229,57 @@ public sealed partial class MainViewModel
     partial void OnNamePlateAutoHideChanged(int value) =>
         _settings.Set(NamePlateAutoHideKey, value.ToString());
 
-    /// <summary>A plate chosen in the list fills the two lines, to show it or change it.</summary>
-    partial void OnSelectedSavedNamePlateChanged(NamePlate? value)
+    /// <summary>
+    /// Up to 1.5.0 the style said «sólo en la transmisión»; now each plate does.
+    /// The saved plates of such a style are marked, and the styles are saved
+    /// again without it, so this happens once. It reads the styles from the
+    /// settings itself: <see cref="NamePlateStyleSettings"/> is loaded after
+    /// this view model is built.
+    /// </summary>
+    private void MoveStreamOnlyFromStylesToPlates()
     {
-        if (value is null)
+        var json = _settings.Get(NamePlateStyleList.SettingKey);
+        var streamOnly = NamePlateStyleList.StreamOnlyNames(json);
+        if (streamOnly.Count == 0)
             return;
-        FillNamePlateFields(value);
+
+        var styles = NamePlateStyleList.Parse(json);
+        SetSavedNamePlates(SavedNamePlates
+            .Select(p => streamOnly.Contains(NamePlateStyleList.Find(styles, p.StyleName).Name, StringComparer.CurrentCultureIgnoreCase)
+                ? p with { StreamOnly = true }
+                : p)
+            .ToList());
+        _settings.Set(NamePlateStyleList.SettingKey, NamePlateStyleList.ToSetting(styles));
     }
+
+    partial void OnAllNamePlatesStreamOnlyChanged(bool value)
+    {
+        _settings.Set(NamePlateAllStreamOnlyKey, value ? "1" : "0");
+
+        // A plate on the screen follows the box at once.
+        if (_presentation.NamePlate is { } shown)
+            _presentation.ShowNamePlate(shown with { StreamOnly = value || _shownPlateStreamOnly });
+    }
+
+    private NamePlate? WrittenNamePlate() => NamePlate.Clean(
+        NamePlateName, NamePlateRole, NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName, NamePlateStreamOnly);
 
     /// <summary>«Mostrar»: the plate written in the two lines goes on the screen (and into the list).</summary>
     [RelayCommand]
     private void ShowNamePlate()
     {
-        if (NamePlate.Clean(NamePlateName, NamePlateRole, NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName) is not { } plate)
+        if (WrittenNamePlate() is not { } plate)
         {
             StatusText = "Escribí el nombre (y si querés, el cargo) para mostrar la placa.";
             return;
         }
 
-        PutNamePlate(plate);
+        if (!PutNamePlate(plate))
+            return;
+
+        KeepNamePlate(plate, EditingNamePlate);
+        if (EditingNamePlate is not null)
+            EditingNamePlate = plate;
     }
 
     /// <summary>
@@ -229,46 +289,88 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void SaveNamePlate()
     {
-        if (NamePlate.Clean(NamePlateName, NamePlateRole, NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName) is not { } plate)
+        if (WrittenNamePlate() is not { } plate)
         {
             StatusText = "Escribí el nombre (y si querés, el cargo) para guardar la placa.";
             return;
         }
 
-        KeepNamePlate(plate);
-        SelectedSavedNamePlate = null;
-        NamePlateName = string.Empty;
-        NamePlateRole = string.Empty;
-        NamePlateImagePath = null;
+        KeepNamePlate(plate, EditingNamePlate);
+        EmptyNamePlateFields();
         StatusText = $"Placa «{plate}» guardada en la lista. Doble clic para mostrarla.";
     }
 
-    /// <summary>Double click on a plate of the list: straight to the screen.</summary>
+    /// <summary>«Limpiar»: empties what is written; the saved plates stay as they are.</summary>
     [RelayCommand]
-    private void ShowSavedNamePlate(NamePlate? plate)
+    private void ClearNamePlateFields()
+    {
+        EmptyNamePlateFields();
+        StatusText = "Campos limpios. Las placas guardadas no cambiaron.";
+    }
+
+    private void EmptyNamePlateFields()
+    {
+        EditingNamePlate = null;
+        NamePlateName = string.Empty;
+        NamePlateRole = string.Empty;
+        NamePlateImagePath = null;
+        NamePlateStreamOnly = false;
+    }
+
+    /// <summary>The ✏ of a plate in the list: into the fields, to change it.</summary>
+    [RelayCommand]
+    private void EditSavedNamePlate(NamePlate? plate)
     {
         if (plate is null)
             return;
 
         FillNamePlateFields(plate);
-        PutNamePlate(plate);
+        EditingNamePlate = plate;
+        StatusText = $"Editando la placa «{plate}».";
     }
 
-    private void PutNamePlate(NamePlate plate)
+    /// <summary>Double click on a plate of the list: straight to the screen, without touching what is written.</summary>
+    [RelayCommand]
+    private void ShowSavedNamePlate(NamePlate? plate)
+    {
+        if (plate is not null)
+            PutNamePlate(plate);
+    }
+
+    /// <summary>Drag and drop, or «Subir» and «Bajar»: the plate goes to that place of the list.</summary>
+    public void MoveSavedNamePlate(NamePlate plate, int index) =>
+        SetSavedNamePlates(NamePlateList.Moving(SavedNamePlates.ToList(), plate, index));
+
+    [RelayCommand]
+    private void MoveSavedNamePlateUp(NamePlate? plate)
+    {
+        if (plate is not null)
+            MoveSavedNamePlate(plate, SavedNamePlates.IndexOf(plate) - 1);
+    }
+
+    [RelayCommand]
+    private void MoveSavedNamePlateDown(NamePlate? plate)
+    {
+        if (plate is not null)
+            MoveSavedNamePlate(plate, SavedNamePlates.IndexOf(plate) + 1);
+    }
+
+    private bool PutNamePlate(NamePlate plate)
     {
         if (SelectedDisplay is null)
         {
             StatusText = "No hay pantalla de salida seleccionada.";
-            return;
+            return false;
         }
 
         NoteAction($"Placa: {plate}");
         // The style goes along by name in the list, and whole to the screen.
         var style = NamePlateStyleSettings.Find(plate.StyleName);
-        _presentation.ShowNamePlate(plate with { Style = style });
+        _shownPlateStreamOnly = plate.StreamOnly;
+        var streamOnly = plate.StreamOnly || AllNamePlatesStreamOnly;
+        _presentation.ShowNamePlate(plate with { Style = style, StreamOnly = streamOnly });
         ShowOutputWindow();
         IsProjecting = true;
-        KeepNamePlate(plate);
 
         var seconds = NamePlateAutoHideSeconds[Math.Clamp(NamePlateAutoHide, 0, NamePlateAutoHideSeconds.Length - 1)];
         _namePlateTimer.Stop();
@@ -278,15 +380,11 @@ public sealed partial class MainViewModel
             _namePlateTimer.Start();
         }
 
-        var where = style.Target switch
-        {
-            NamePlateTarget.StreamOnly => "Placa sólo en la transmisión (OBS)",
-            NamePlateTarget.ProjectorOnly => "Placa sólo en el proyector",
-            _ => "Placa en pantalla",
-        };
+        var where = streamOnly ? "Placa sólo en la transmisión (OBS)" : "Placa en pantalla";
         StatusText = seconds > 0
             ? $"{where}: {plate}. Se va sola en {seconds} segundos."
             : $"{where}: {plate}. «Quitar» la saca.";
+        return true;
     }
 
     [RelayCommand]
@@ -304,12 +402,14 @@ public sealed partial class MainViewModel
         if (plate is null)
             return;
 
+        if (Equals(plate, EditingNamePlate))
+            EditingNamePlate = null;
         SetSavedNamePlates(NamePlateList.Removing(SavedNamePlates.ToList(), plate));
         StatusText = $"Placa «{plate}» borrada de la lista.";
     }
 
-    private void KeepNamePlate(NamePlate plate) =>
-        SetSavedNamePlates(NamePlateList.Saving(SavedNamePlates.ToList(), plate));
+    private void KeepNamePlate(NamePlate plate, NamePlate? replacing) =>
+        SetSavedNamePlates(NamePlateList.Saving(SavedNamePlates.ToList(), plate, replacing));
 
     private void SetSavedNamePlates(IReadOnlyList<NamePlate> plates)
     {

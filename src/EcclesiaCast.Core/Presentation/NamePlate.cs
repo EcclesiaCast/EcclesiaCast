@@ -13,13 +13,15 @@ namespace EcclesiaCast.Core.Presentation;
 /// moving logo); null for words only. A video loops with no sound.
 /// </param>
 /// <param name="ImageRight">The picture goes on the right of the words instead of the left.</param>
-/// <param name="StyleName">The name of its <see cref="NamePlateStyle"/> (look, movement, where it is seen).</param>
+/// <param name="StyleName">The name of its <see cref="NamePlateStyle"/> (look and movement).</param>
+/// <param name="StreamOnly">Seen only on the stream (OBS): the projector keeps its words.</param>
 public sealed record NamePlate(
     string Name,
     string Role = "",
     string? ImagePath = null,
     bool ImageRight = false,
-    string StyleName = "")
+    string StyleName = "",
+    bool StreamOnly = false)
 {
     /// <summary>
     /// The style itself, filled in when the plate goes on the screen (the list
@@ -31,6 +33,10 @@ public sealed record NamePlate(
     /// <summary>The style to draw it with: its own, or the classic one.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public NamePlateStyle Look => Style ?? NamePlateStyle.Classic;
+
+    /// <summary>The stream always shows a plate; the projector, unless it is for the stream only.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool OnProjector => !StreamOnly;
 
     public bool IsEmpty => string.IsNullOrWhiteSpace(Name) && string.IsNullOrWhiteSpace(Role);
 
@@ -47,14 +53,16 @@ public sealed record NamePlate(
     public static NamePlate? Clean(string? name, string? role) => Clean(name, role, null, false, null);
 
     /// <inheritdoc cref="Clean(string?, string?)"/>
-    public static NamePlate? Clean(string? name, string? role, string? imagePath, bool imageRight, string? styleName)
+    public static NamePlate? Clean(
+        string? name, string? role, string? imagePath, bool imageRight, string? styleName, bool streamOnly = false)
     {
         var plate = new NamePlate(
             (name ?? "").Trim(),
             (role ?? "").Trim(),
             string.IsNullOrWhiteSpace(imagePath) ? null : imagePath.Trim(),
             imageRight,
-            (styleName ?? "").Trim());
+            (styleName ?? "").Trim(),
+            streamOnly);
         return plate.IsEmpty ? null : plate;
     }
 }
@@ -131,7 +139,9 @@ public static class NamePlateList
         try
         {
             return (JsonSerializer.Deserialize<List<NamePlate>>(json) ?? [])
-                .Select(p => p is null ? null : NamePlate.Clean(p.Name, p.Role, p.ImagePath, p.ImageRight, p.StyleName))
+                .Select(p => p is null
+                    ? null
+                    : NamePlate.Clean(p.Name, p.Role, p.ImagePath, p.ImageRight, p.StyleName, p.StreamOnly))
                 .OfType<NamePlate>()
                 .Take(MaxPlates)
                 .ToList();
@@ -146,14 +156,48 @@ public static class NamePlateList
         JsonSerializer.Serialize(plates.Take(MaxPlates).ToList());
 
     /// <summary>
-    /// The list with this plate saved: the same name and role are not repeated
-    /// (a plate used again moves to the top, where it is found first).
+    /// The list with this plate saved. The order is the church's own: a plate
+    /// already there (the one being edited, <paramref name="replacing"/>, or one
+    /// with the same name and role) changes where it is, and only a new one
+    /// goes in, at the top.
     /// </summary>
-    public static IReadOnlyList<NamePlate> Saving(IReadOnlyList<NamePlate> list, NamePlate plate) =>
-        new[] { plate }
-            .Concat(list.Where(p => !Same(p, plate)))
-            .Take(MaxPlates)
-            .ToList();
+    public static IReadOnlyList<NamePlate> Saving(
+        IReadOnlyList<NamePlate> list, NamePlate plate, NamePlate? replacing = null)
+    {
+        var result = list.ToList();
+        var at = replacing is null ? -1 : result.FindIndex(p => Same(p, replacing));
+        if (at < 0)
+            at = result.FindIndex(p => Same(p, plate));
+
+        if (at < 0)
+        {
+            result.Insert(0, plate);
+        }
+        else
+        {
+            // An edit may turn one plate into another that was already there:
+            // only the edited one stays, in its place.
+            var before = result.Take(at).Where(p => !Same(p, plate)).ToList();
+            var after = result.Skip(at + 1).Where(p => !Same(p, plate)).ToList();
+            result = [.. before, plate, .. after];
+        }
+
+        return result.Take(MaxPlates).ToList();
+    }
+
+    /// <summary>The list with this plate moved to the place <paramref name="index"/> (kept inside the list).</summary>
+    public static IReadOnlyList<NamePlate> Moving(IReadOnlyList<NamePlate> list, NamePlate plate, int index)
+    {
+        var result = list.ToList();
+        var from = result.FindIndex(p => Same(p, plate));
+        if (from < 0)
+            return result;
+
+        var moved = result[from];
+        result.RemoveAt(from);
+        result.Insert(Math.Clamp(index, 0, result.Count), moved);
+        return result;
+    }
 
     public static IReadOnlyList<NamePlate> Removing(IReadOnlyList<NamePlate> list, NamePlate plate) =>
         list.Where(p => !Same(p, plate)).ToList();

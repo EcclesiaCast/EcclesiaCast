@@ -336,7 +336,7 @@ public sealed partial class MainViewModel
         SelectedBibleBook = tile.Info;
     }
 
-    /// <summary>A verse button does what a click on that verse's slide does: it projects it.</summary>
+    /// <summary>A verse button does what a click on that verse's slide does.</summary>
     [RelayCommand]
     private void SelectVerse(VerseOption? option)
     {
@@ -346,6 +346,12 @@ public sealed partial class MainViewModel
         var index = FindVerseSlide(_currentPassage.Chapter, option.Number);
         if (index < 0)
             return;
+
+        if (PreviewBeforeProject)
+        {
+            ShowBeforeProjecting(index);
+            return;
+        }
 
         MarkVerseSelected(Slides[index].Verses);
         GoLiveSlide(index);
@@ -668,7 +674,9 @@ public sealed partial class MainViewModel
         }
 
         PreviewSlide = Slides.FirstOrDefault(s => s.JumpTarget is null)?.Slide;
-        BibleStatusText = $"{verses.Count} versículo(s). Clic en una diapositiva para proyectar.";
+        BibleStatusText = PreviewBeforeProject
+            ? $"{verses.Count} versículo(s). Clic para verlo en PREVIEW; doble clic o Enter lo proyecta."
+            : $"{verses.Count} versículo(s). Clic en una diapositiva para proyectar.";
     }
 
     /// <summary>Previous chapter before a reference: within the book, or the previous book's last chapter.</summary>
@@ -735,7 +743,11 @@ public sealed partial class MainViewModel
 
         PreviewSlideIndex = index;
         if (index >= 0 && index < Slides.Count)
-            PreviewSlide = Slides[index].Slide;
+        {
+            // A page of a presentation is a picture: it goes behind, with no words over it.
+            PreviewPageMedia = Slides[index].Page;
+            PreviewSlide = Slides[index].Page is null ? Slides[index].Slide : null;
+        }
         MarkVerseSelected(index >= 0 && index < Slides.Count ? Slides[index].Verses : null);
     }
 

@@ -1,20 +1,6 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace EcclesiaCast.Core.Presentation;
-
-/// <summary>Where a name plate is seen.</summary>
-public enum NamePlateTarget
-{
-    /// <summary>On the projector and on the stream (OBS).</summary>
-    Everywhere,
-
-    /// <summary>Only on the stream: the room keeps the clean picture.</summary>
-    StreamOnly,
-
-    /// <summary>Only on the projector.</summary>
-    ProjectorOnly,
-}
 
 /// <summary>Which side of the card carries the coloured band.</summary>
 public enum NamePlateAccent
@@ -119,15 +105,6 @@ public sealed record NamePlateStyle
 
     public int ExitMs { get; init; } = 320;
 
-    // ── Dónde ──
-    public NamePlateTarget Target { get; init; } = NamePlateTarget.Everywhere;
-
-    [JsonIgnore]
-    public bool OnProjector => Target != NamePlateTarget.StreamOnly;
-
-    [JsonIgnore]
-    public bool OnStream => Target != NamePlateTarget.ProjectorOnly;
-
     /// <summary>Every value inside the range the designer allows, and colours that are colours.</summary>
     public NamePlateStyle Clamped() => this with
     {
@@ -152,7 +129,6 @@ public sealed record NamePlateStyle
         ExitMs = Math.Clamp(ExitMs, 0, 3000),
         Accent = Enum.IsDefined(Accent) ? Accent : NamePlateAccent.Left,
         Align = Enum.IsDefined(Align) ? Align : NamePlateAlign.Left,
-        Target = Enum.IsDefined(Target) ? Target : NamePlateTarget.Everywhere,
     };
 
     /// <summary>«#RRGGBB» (or «#AARRGGBB») as typed; anything else gives <paramref name="fallback"/>.</summary>
@@ -231,6 +207,37 @@ public static class NamePlateStyleList
         // Names are unique; the first one with a name wins.
         styles = styles.GroupBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).Select(g => g.First()).ToList();
         return styles.Count > 0 ? styles : NamePlateStyle.Presets;
+    }
+
+    /// <summary>
+    /// The styles saved as «only on the stream», from when the style decided it
+    /// (up to 1.5.0). Now each plate does: whoever reads this marks their plates
+    /// and saves the styles again, which drops the old value.
+    /// </summary>
+    public static IReadOnlyList<string> StreamOnlyNames(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+            return [];
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            if (document.RootElement.ValueKind != JsonValueKind.Array)
+                return [];
+
+            return document.RootElement.EnumerateArray()
+                .Where(s => s.ValueKind == JsonValueKind.Object
+                    && s.TryGetProperty("Target", out var target)
+                    && target.ValueKind == JsonValueKind.Number
+                    && target.TryGetInt32(out var value) && value == 1
+                    && s.TryGetProperty("Name", out var name) && name.ValueKind == JsonValueKind.String)
+                .Select(s => s.GetProperty("Name").GetString()!.Trim())
+                .ToList();
+        }
+        catch (JsonException)
+        {
+            return [];
+        }
     }
 
     public static string ToSetting(IEnumerable<NamePlateStyle> styles) =>

@@ -35,7 +35,12 @@ texto: Si no tenés proyector, en «Salida» elegí «📡 Sólo la transmisión
 [paso]
 señalar: ScreenButtons
 titulo: Black, Clear y Logo
-texto: La transmisión sigue lo que proyectás: con Clear, Black o Logo la letra desaparece del video igual que en el proyector. El aviso al pie y la cuenta regresiva también salen.
+texto: La transmisión sigue lo que proyectás: con Clear, Black o Logo la letra desaparece del video igual que en el proyector.
+
+[paso]
+señalar: MediaStreamCheck
+titulo: Elegí qué anuncios salen
+texto: Al principio ningún anuncio sale. Tildá «📡» en cada pestaña de medios que quieras ver en OBS. El texto rápido, el aviso al pie y la cuenta regresiva tienen la suya donde se escriben.
 
 [paso]
 señalar: LivePanel

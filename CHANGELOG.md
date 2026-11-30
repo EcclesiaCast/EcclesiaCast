@@ -5,11 +5,75 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- **Importar canciones desde PowerPoint**, varias presentaciones a la vez (Canciones → Importar
+  canciones desde PowerPoint…, o ➕ Agregar). Cada presentación es una canción y cada diapositiva
+  un párrafo; el nombre del archivo queda como título. Antes de importar ves la lista, con un 👁
+  para mirar cómo quedó cada una y casillas para elegir. Se trae la letra, no el diseño. Los
+  `.pptx` y `.ppsx` no necesitan PowerPoint instalado; los `.ppt` y `.pps` viejos, sí.
+- **Tres transiciones por tema, cada una por separado:** la **entrada** (la primera diapositiva,
+  cuando no había letra en pantalla), el cambio **entre diapositivas** y la **salida**. Cada una con
+  su tipo y su duración, en los temas de Biblia y en los de canciones (🎨 Temas → Transición). Tus
+  temas quedan como estaban: arrancan con las tres iguales a la que tenían.
+- **«Ver antes de proyectar»**, una opción apagada de fábrica (casilla al pie de las diapositivas,
+  o menú Proyección): un clic en un versículo, una parte de una canción o una página sólo la muestra
+  en PREVIEW, y se proyecta con **doble clic o Enter**. Las flechas siguen pasando lo que está en
+  pantalla. Si el PREVIEW está escondido, al prenderla el programa pregunta si querés mostrarlo.
+- **Dirección `/salida/placas`** para OBS y vMix: las placas de nombre en su propia capa (botón
+  «Copiar: Placas»). En OBS va arriba de las otras.
+- **Transiciones de la transmisión** (Transmisión → «Transiciones de la transmisión…»), aparte de
+  las del proyector: la letra entra con fundido, subiendo o deslizándose, y hay tiempos separados
+  para la letra, las imágenes y videos, y el aviso al pie con la cuenta regresiva. Mientras no
+  cambies nada, la transmisión se ve como antes.
+- **El resumen de uso de los comentarios ayuda más a encontrar las fallas:** ahora lleva el tipo de
+  cada error y en qué parte del programa pasó, también los que lo cierran, avisa si la vez anterior
+  se cerró mal y suma procesador, memoria, placa de video y pantallas. Sigue siendo opcional y se
+  puede leer entero antes de enviar.
+
 ### Cambiado
 
+- **Importante para la transmisión: ahora elegís qué anuncios salen en OBS o vMix, y todos
+  empiezan destildados.** El texto rápido, el aviso al pie, la cuenta regresiva y cada pestaña de
+  medios tienen su casilla «📡», a la vista donde se usan. Si ya los mostrabas en tu
+  transmisión, **tildalos una vez**. Lo destildado no sale en `/salida` ni en `/salida/anuncios`;
+  en el proyector se ve igual que siempre. Los versículos, las canciones y las placas salen siempre.
+- **`/salida/anuncios` ya no muestra las placas:** ahora tienen su dirección, `/salida/placas`.
+  Si en OBS las veías por la de anuncios, agregá la de placas.
+- **En las capas separadas, la placa tampoco se encima con la letra:** mientras hay una placa,
+  `/salida/biblia`, `/salida/canciones` y el texto rápido de `/salida/anuncios` esconden la letra.
+- **Las placas de nombre ya no tapan la Biblia ni las canciones.** Mientras hay una placa, la letra,
+  el versículo o el texto rápido se esconden, y vuelven cuando la placa se va. Pasa en cada salida
+  donde la placa se ve: una placa sólo para la transmisión no cambia el proyector. Si proyectás
+  otra cosa escrita, la placa se va sola para que se vea enseguida.
+- **Clear, Black y Logo sacan la placa** de todas las pantallas, con su animación de salida.
+  Después podés mostrar otra encima, y al irse queda lo que diga el botón.
+- **Placas guardadas en tu orden:** usarlas ya no las mueve. Se ordenan arrastrando (o con clic
+  derecho, «Subir» y «Bajar») y las nuevas entran arriba.
+- **Un clic en una placa guardada ya no la carga en los campos**, y el doble clic la muestra sin
+  tocar lo que estás escribiendo. Para cambiarla está el lápiz **✏**, que la actualiza en su lugar.
+- **«Limpiar»** vacía lo escrito en la placa sin borrar las guardadas.
+- **«Sólo en la transmisión» a la vista:** en la pestaña Placas, una casilla para cada placa y otra
+  para todas. Se sacó de «✏ Diseñar…», que lo decidía por estilo, y ya no está «sólo en el
+  proyector»: esas placas ahora salen también en la transmisión. Las placas de un estilo que era
+  sólo para la transmisión quedan marcadas solas.
 - **Miniaturas al elegir un fondo:** en «Elegir un fondo de la biblioteca» (de las canciones y de
   la Biblia), cada fondo se ve en chico al lado de su nombre. Los videos llevan ▶.
 - Los botones «Fondo: …» y «Biblia: …» muestran la miniatura del fondo elegido.
+- **Las tarjetas «◀ Anterior» y «▶ Siguiente» de la Biblia ya no proyectan:** un clic sólo abre el
+  capítulo, para elegir el versículo. Con las flechas se sigue leyendo de corrido en pantalla.
+- Si mandás un comentario sin correo, el programa pregunta una vez si lo querés dejar para poder
+  responderte. Sigue siendo opcional.
+
+### Corregido
+
+- Traer un PowerPoint como medio ya no cierra el PowerPoint que tuvieras abierto.
+- **La dirección con todo (`/salida`) ahora muestra las imágenes y los videos** que están solos en
+  pantalla (de las pestañas tildadas). Y cuando uno tapa la letra en el proyector, la transmisión
+  ya no deja la letra puesta.
+- **El resumen de uso ya no puede llevar nombres de archivos ni de canciones.** Antes mandaba las
+  líneas de error del registro tal cual, y algunas nombraban el archivo o la canción que había
+  fallado.
 
 ## [1.5.0] - 2026-11-26
 

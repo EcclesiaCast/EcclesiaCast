@@ -22,9 +22,10 @@ EcclesiaCast**.
 
 En la pestaña **Canciones**:
 
-- **➕ Agregar** es el botón para agregar canciones y ofrece cuatro caminos (el primero
+- **➕ Agregar** es el botón para agregar canciones y ofrece cinco caminos (el primero
   también está arriba, en el menú **Canciones → Crear canción desde cero…**):
-  **Crear desde cero**, **Buscar en internet…**, **Traer de otro programa…** e
+  **Crear desde cero**, **Buscar en internet…**, **Traer de otro programa…**,
+  **Importar desde PowerPoint…** e
   **Importar archivo (.txt, .pro)…**. Crear desde cero abre una canción en
   blanco: pegá la letra, y **cada párrafo** (bloque separado por
   una línea en blanco) es una diapositiva. Opcionalmente, una línea `[Coro]` o
@@ -48,6 +49,22 @@ En la pestaña **Canciones**:
   (con [Coro], [Verso 1]… cuando la página los marca); corregila ahí mismo si
   hace falta y apretá **Importar a la biblioteca**. Podés importar varias sin
   cerrar la ventana. Necesita internet, claro.
+- **➕ → Importar desde PowerPoint…** (también en el menú **Canciones**, y en «Traer de otro
+  programa» como **PowerPoint**): **cada presentación es una canción y cada diapositiva, un
+  párrafo**. Tocá **Abrir archivos…** y elegí una o varias. Aparece la lista de canciones: con el
+  **👁** ves cómo quedó cada una, marcás las que querés y apretás **Importar**. Si una ya está en la
+  biblioteca, pregunta qué hacer.
+  - El **nombre del archivo** es el título. «Título - Artista» separa el artista; si antes del guion
+    hay sólo un número (el del himno), queda todo como título.
+  - Se trae **la letra, no el diseño**: la canción usa tu tema. El texto que es una imagen no se
+    puede leer. Las diapositivas ocultas o sin texto se saltean, igual que el pie de página, la
+    fecha y el número de diapositiva.
+  - Si la primera diapositiva es una portada con el título, entra como un párrafo más: se borra
+    después con el editor de canciones.
+  - Una línea `[Coro]` en una diapositiva no se proyecta: le pone nombre a esa y a las que siguen.
+  - Sirven `.pptx`, `.ppsx`, `.pptm` y `.ppsm` sin tener PowerPoint instalado. Los `.ppt` y `.pps`
+    viejos necesitan PowerPoint en esta computadora; si no lo tenés, guardalos como `.pptx` donde sí
+    esté. Las que no se pueden leer quedan en la lista, con el motivo.
 - **➕ → Importar archivo…** trae archivos sueltos `.txt` o `.pro`.
 - El buscador filtra por título, artista o texto de la letra.
 
@@ -57,7 +74,8 @@ de la iglesia, que ya viene con vocabulario bíblico. (Necesita el corrector de
 español de Windows, que viene instalado con el idioma.)
 
 **Proyectar:** clic en una diapositiva, o doble clic en la canción para empezar
-desde la primera. Las flechas **←→** navegan en vivo.
+desde la primera. Las flechas **←→** navegan en vivo. Si preferís mirarla antes,
+prendé **Ver antes de proyectar** (ver *Durante el servicio*).
 
 ### Arriba de las diapositivas de una canción
 
@@ -125,8 +143,10 @@ En la pestaña **Biblia**:
   `jn 3:16-18`, `sal 23`, `1 co 13`. Con una referencia, **Enter** proyecta el
   versículo indicado.
 - Escribir una palabra suelta busca en el texto de la versión activa.
-- Cada capítulo empieza y termina con tarjetas **◀ Anterior / ▶ Siguiente**:
-  con las flechas recorrés la Biblia entera, cruzando de libro.
+- Cada capítulo empieza y termina con tarjetas **◀ Anterior / ▶ Siguiente**. Un
+  **clic** abre ese capítulo **sin proyectar nada**, y elegís el versículo.
+  Con las **flechas**, en cambio, recorrés la Biblia entera en pantalla, cruzando
+  de libro.
 
 ## 4. Fondos (imágenes y videos)
 
@@ -338,11 +358,17 @@ Botón **🎨 Temas** en la barra superior:
 
 - Editás tipografía, tamaño (con **auto-ajuste**: si un versículo no entra, se
   achica solo), negrita/cursiva, color, alineación, márgenes e interlineado.
-- **Transición** («Cómo entra y sale la diapositiva»): sin transición (corte),
-  fundido, de costado (entra por la derecha), hacia arriba (entra por abajo) o
-  se acomoda (zoom), con su duración en segundos. **▶ Ver ejemplo** la muestra
-  en la vista previa. Como es parte del tema, podés tener las canciones con
-  fundido y la Biblia con corte seco.
+- **Transición**: son **tres, cada una por separado**. **Entrada** es cómo
+  aparece la primera diapositiva, cuando no había letra en pantalla (al empezar
+  una lectura o una canción, o al volver de *Clear*, *Black* o *Logo*). **Entre
+  diapositivas** es cómo pasa de un versículo o una parte de la canción a la que
+  sigue. **Salida** es cómo se va la letra con *Clear* o *Logo*. Al pasar de una
+  canción a la Biblia (o al revés), lo que estaba se va con su salida y lo nuevo
+  llega con su entrada. Cada una puede ser sin transición (corte), fundido, de
+  costado, hacia arriba o zoom, con su duración en segundos. **▶ Ver ejemplo**
+  muestra las tres seguidas en la vista previa. Como son parte del tema, podés
+  tener las canciones con fundido y la Biblia con corte seco. *Black* tiene su
+  propio tiempo (**Proyección → Transiciones…**), igual que la transmisión.
 - **Uso de mayúsculas**: como está escrito, TODAS MAYÚSCULAS, Cada Palabra,
   como oración o todas minúsculas — cambia lo proyectado sin tocar el texto
   guardado.
@@ -412,6 +438,25 @@ preferís dos recuadros, uno arriba del otro, tildá **Ver → Separar el PREVIE
 del LIVE** (ahí, PREVIEW sigue teniendo su **Siguiente / Escenario**); el
 programa recuerda lo que elijas.
 
+**Ver antes de proyectar** (la casilla al pie de las diapositivas, o
+**Proyección → Ver antes de proyectar**) viene apagada. Prendida:
+
+- **Un clic** en un versículo, una parte de una canción o una página de una
+  presentación sólo la muestra en **PREVIEW**: en pantalla no cambia nada. La
+  tarjeta queda marcada en azul. Vale también para los botones con el número de
+  versículo y para las páginas tocadas en la barra de medios.
+- **Doble clic o Enter** la proyecta.
+- **Las flechas** siguen como siempre: con una diapositiva en vivo, pasan a la
+  que sigue o a la anterior en pantalla.
+- Lo que ya pedía más que un clic proyecta igual que antes: el doble clic en una
+  canción, la playlist, el historial o un resultado de la Biblia, y el Enter de
+  los buscadores. El celular y «Seguir la canción» tampoco esperan.
+- Si al prenderla el PREVIEW está escondido (es una pestaña junto a LIVE, o está
+  mostrando el escenario), el programa pregunta si querés mostrarlo. Si decís
+  que sí, LIVE y PREVIEW quedan en dos recuadros.
+- El PREVIEW muestra el fondo que está puesto: si al proyectar entra el fondo
+  propio de la canción o de la Biblia, ese cambio se ve recién en pantalla.
+
 | Atajo | Qué hace |
 |---|---|
 | **←→** | Diapositiva anterior / siguiente (y salta al ítem contiguo de la playlist) |
@@ -446,10 +491,23 @@ programa recuerda lo que elijas.
   **Quitar** (Clear no lo saca).
 - **Placas de nombre** («lower third»): escribí el **nombre** y, si querés, el
   **cargo** («Pastor Juan Pérez» / «Predicación») y tocá **Mostrar** (o Enter).
-  Aparece una tarjeta por encima de todo, en el proyector y en la transmisión
-  (dónde y cómo lo dice su **estilo**). En **Dura** elegís cuánto queda: hasta que toques
-  **Quitar**, o 5, 10 o 15 segundos. Cada placa que mostrás queda en la lista de
-  **Guardadas**: el próximo domingo es doble clic y listo; el 🗑 la borra.
+  Aparece una tarjeta en el proyector y en la transmisión. En **Dura** elegís cuánto
+  queda: hasta que toques **Quitar**, o 5, 10 o 15 segundos.
+  La placa **nunca tapa la letra ni el versículo**: mientras está, lo escrito (la
+  canción, la Biblia o el texto rápido) se esconde, y vuelve cuando la placa se va. Si
+  mientras tanto proyectás otra diapositiva o un texto rápido, la placa se va sola y se
+  ve lo que elegiste. **Clear**, **Black** y **Logo** también la sacan de todas las
+  pantallas; después podés mostrar otra encima, y cuando se va queda lo que diga el
+  botón.
+  Con la casilla **Esta placa sólo en la transmisión** sale sólo en OBS o vMix, y el
+  proyector sigue con su letra; se guarda con la placa. **Todas sólo en la
+  transmisión**, arriba de la lista, hace lo mismo con todas.
+  Cada placa que mostrás o guardás queda en la lista de **Guardadas**: el próximo
+  domingo es **doble clic** y listo, sin tocar lo que estés escribiendo. La lista queda
+  **en tu orden**: las nuevas entran arriba, usarlas no las mueve, y las acomodás
+  arrastrándolas (o con clic derecho, «Subir» y «Bajar»). El **✏** carga una placa en
+  los campos para cambiarla (**Guardar** la actualiza en su lugar), el 🗑 la borra y
+  **Limpiar** vacía lo escrito sin borrar ninguna guardada.
   Con **Elegir…** le ponés una **imagen o un video corto** al costado (uno de tus
   logos o cualquier archivo de la computadora; el video va en bucle y sin sonido),
   **a la izquierda o a la derecha** del texto (el botón «◧» / «◨» la cambia de lado; un logo apaisado queda ancho; para OBS el
@@ -458,8 +516,7 @@ programa recuerda lo que elijas.
   solo en un video corto y se mueve.
   En **Estilo** elegís cómo se ve: Clásica, Moderna, Noticias, Vidrio, Mínima, Centrada o
   los que hagas vos. **✏ Diseñar…** abre la ventana «Estilos de placa», con la placa a la
-  vista mientras cambiás: si se ve en el proyector y en la transmisión, **sólo en la
-  transmisión (OBS)** o sólo en el proyector; color, opacidad y esquinas del recuadro;
+  vista mientras cambiás: color, opacidad y esquinas del recuadro;
   **ancho y alto** (0 = que se acomode a las palabras); la franja de color (dónde, color y
   grosor, o el nombre sobre un bloque de ese color); tipografía, tamaños y colores del
   nombre y del cargo; negrita, mayúsculas y sombra; el lugar (abajo a la izquierda, al
@@ -567,11 +624,44 @@ poner encima de la cámara. No hace falta placa capturadora ni otra computadora.
 
 - Se actualiza sola, tres veces por segundo.
 - Respeta el tema: tipografía, color, contorno y alineación.
+- Muestra **todo junto**: los versículos, las canciones, las placas y los
+  anuncios que tengas tildados (ver abajo).
 - Con **Clear**, **Black** o **Logo** la letra desaparece de la transmisión,
   igual que en el proyector.
-- El **aviso al pie** y la **cuenta regresiva** también salen.
 - Si tu programa no maneja transparencia, agregale `&fondo=negro` al final de
   la dirección.
+
+#### Qué anuncios salen en la transmisión
+
+Los versículos, las canciones y las placas de nombre salen siempre. Los
+anuncios los elegís vos, y **al principio están todos destildados**:
+
+| Qué | Dónde está su casilla |
+|---|---|
+| Texto rápido | pestaña **Texto rápido**, «📡 Sale en la transmisión» |
+| Aviso al pie | pestaña **Aviso al pie**, «📡 Sale en la transmisión» |
+| Cuenta regresiva | ventana de la **cuenta regresiva**, «📡 Sale en la transmisión» |
+| Imágenes, videos y presentaciones | barra de medios: «📡 en transmisión», una vez por pestaña (o clic derecho sobre la pestaña) |
+
+- La casilla vale apenas la tocás, aunque la cosa ya esté en pantalla, y queda
+  guardada.
+- Las pestañas de medios que salen llevan un **📡** al lado del nombre.
+- Lo destildado se ve en el proyector como siempre, pero no sale en `/salida`
+  ni en `/salida/anuncios`.
+- Un fondo que queda solo en pantalla (por ejemplo, después de **Clear**) cuenta
+  como imagen o video: sale sólo si su pestaña está tildada. Si querés la
+  transmisión limpia con Clear, dejá destildada la pestaña de los fondos.
+
+#### Transiciones de la transmisión
+
+**Transmisión → Transiciones de la transmisión…** es aparte de las del
+proyector. Elegís **cómo entra la letra** (fundido, subir desde abajo o deslizar
+desde la izquierda) y cuántos segundos tardan, por separado, la **letra**, las
+**imágenes y videos**, y el **aviso al pie con la cuenta regresiva**. Con 0 corta
+de golpe. Mientras no cambies nada queda como siempre: la letra con estilo propio
+se funde en 0,2 s y lo demás corta (apenas guardás otros valores, el tiempo de la
+letra vale también para la que sigue el estilo del proyector). Las placas se
+mueven como dice su estilo. Con `&formato=no` todo corta.
 
 #### Sólo el texto, para darle estilo desde OBS
 
@@ -594,14 +684,20 @@ Los tres párrafos se llaman `#rlabel` (la cita), `#rmain` (el texto) y
 
 La dirección de arriba muestra **todo junto**. Si querés ponerlas en capas
 separadas de la transmisión (y mostrar u ocultar cada una por su cuenta), en la
-misma ventana hay tres botones que copian la dirección de cada una. Se pegan en
+misma ventana hay cuatro botones que copian la dirección de cada una. Se pegan en
 un **Browser Source** distinto cada una:
 
 | Dirección | Qué muestra |
 |---|---|
 | `/salida/biblia` | sólo los versículos |
 | `/salida/canciones` | sólo la letra de las canciones |
-| `/salida/anuncios` | el texto rápido, las **imágenes y videos** que están solos en pantalla (también las páginas de una presentación), el aviso al pie y la cuenta regresiva |
+| `/salida/anuncios` | el texto rápido, las **imágenes y videos** que están solos en pantalla (también las páginas de una presentación), el aviso al pie y la cuenta regresiva; de cada uno, sólo lo que tengas tildado |
+| `/salida/placas` | sólo las **placas de nombre** |
+
+- En OBS, poné la fuente de las **placas arriba** de las otras. Mientras hay una
+  placa, las capas de Biblia, canciones y texto rápido **esconden su letra**,
+  para que no se encimen. Eso pasa aunque no hayas agregado la capa de placas.
+- Si el aviso al pie sale en la transmisión, la placa se acomoda arriba de él.
 
 - Cada página muestra lo suyo sólo cuando eso está al aire en el proyector, y
   queda vacía (transparente) el resto del tiempo.
@@ -613,7 +709,8 @@ un **Browser Source** distinto cada una:
   computadora del proyector. Si lo querés ahí, agregá `&sonido=1` al final.
 - Un video en la transmisión empieza cuando aparece, no necesariamente al mismo
   tiempo que en el proyector: son dos reproducciones separadas.
-- La dirección que no lleva nada atrás (`/salida`) sigue siendo la de siempre.
+- La dirección que no lleva nada atrás (`/salida`) sigue siendo la de siempre,
+  con todo junto.
 
 > El PIN existe porque cualquiera conectado a la wifi podría, si no, manejar la
 > proyección. Cambiá de PIN apagando y volviendo a prender el control remoto.
@@ -627,6 +724,8 @@ Botón **⏱** en la barra de arriba, para el rato antes de empezar.
   la de mañana.
 - El **texto de arriba** («Empezamos en») y el de **cuando llega a cero**
   («¡Bienvenidos!») los escribís vos, y quedan guardados para la próxima.
+- Para que salga en OBS o vMix, tildá **📡 Sale en la transmisión** en esa
+  ventana (viene destildado).
 - Se proyecta **encima del fondo** que tengas puesto, y también aparece en la
   **pantalla de escenario**, para que los músicos sepan cuánto falta.
 - Al llegar a cero se queda con el mensaje final hasta que la detengas: el

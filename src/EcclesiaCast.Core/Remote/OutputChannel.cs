@@ -21,6 +21,9 @@ public enum OutputChannel
 
     /// <summary>Quick text, pictures and videos, pages of a presentation, the lower third and the countdown.</summary>
     Announcements,
+
+    /// <summary>Only the name plates.</summary>
+    Plates,
 }
 
 public static class OutputChannels
@@ -31,6 +34,7 @@ public static class OutputChannels
         OutputChannel.Bible => "/salida/biblia",
         OutputChannel.Songs => "/salida/canciones",
         OutputChannel.Announcements => "/salida/anuncios",
+        OutputChannel.Plates => "/salida/placas",
         _ => "/salida",
     };
 
@@ -44,6 +48,7 @@ public static class OutputChannels
             "/salida/biblia" => OutputChannel.Bible,
             "/salida/canciones" => OutputChannel.Songs,
             "/salida/anuncios" => OutputChannel.Announcements,
+            "/salida/placas" => OutputChannel.Plates,
             _ => null,
         };
     }
@@ -54,6 +59,7 @@ public static class OutputChannels
         "biblia" => OutputChannel.Bible,
         "canciones" => OutputChannel.Songs,
         "anuncios" => OutputChannel.Announcements,
+        "placas" => OutputChannel.Plates,
         _ => OutputChannel.All,
     };
 
@@ -63,6 +69,7 @@ public static class OutputChannels
         OutputChannel.Bible => "biblia",
         OutputChannel.Songs => "canciones",
         OutputChannel.Announcements => "anuncios",
+        OutputChannel.Plates => "placas",
         _ => "todo",
     };
 
@@ -84,4 +91,20 @@ public static class OutputChannels
     /// </summary>
     public static bool ShowsOverlays(OutputChannel channel) =>
         channel is OutputChannel.All or OutputChannel.Announcements;
+
+    /// <summary>True when this page draws the name plate: the one with everything and the one of the plates.</summary>
+    public static bool DrawsPlate(OutputChannel channel) =>
+        channel is OutputChannel.All or OutputChannel.Plates;
+
+    /// <summary>
+    /// True when, with a plate on the stream, this page has to keep its words
+    /// back: it does not draw the plate, but in OBS the layer of the plates
+    /// goes over it, and a plate never lies over the words.
+    /// </summary>
+    public static bool CoveredByPlate(OutputChannel channel) =>
+        channel is OutputChannel.Bible or OutputChannel.Songs or OutputChannel.Announcements;
+
+    /// <summary>True when what is on air is words: a picture, a video or a web page alone on the screen hides them.</summary>
+    public static bool HasWords(OnAirSource source) =>
+        source is OnAirSource.Song or OnAirSource.Bible or OnAirSource.QuickText;
 }
