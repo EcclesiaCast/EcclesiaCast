@@ -15,6 +15,7 @@ using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Performance;
 using EcclesiaCast.Core.Playlists;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Remote;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
@@ -398,6 +399,7 @@ public sealed partial class MainViewModel
         FilterMediaByTab();
         SyncMediaTabOptions();
         RefreshMutedMediaTabs();
+        RefreshStreamMediaTabs();
 
         // A presentation open in the grid follows what the tab holds now.
         RefreshPresentationTabs();
@@ -421,6 +423,7 @@ public sealed partial class MainViewModel
     {
         _loadingMediaTab = true;
         ContinuousPlayback = IsContinuousTab(SelectedMediaTab);
+        StreamMediaTab = IsStreamTab(SelectedMediaTab);
         // The box is ticked only on the tab the draw actually takes from, so
         // walking the tabs shows at a glance where the backgrounds come from.
         RandomBackgroundPerSong = _settings.Get(RandomEnabledKey) == "1"
@@ -582,6 +585,11 @@ public sealed partial class MainViewModel
             _settings.Set(ContinuousKey(name), continuous);
             _settings.Set(ContinuousKey(tab), "0");
         }
+        if (IsStreamTab(tab))
+        {
+            _settings.Set(BroadcastContent.MediaTabKey(name), "1");
+            _settings.Set(BroadcastContent.MediaTabKey(tab), "0");
+        }
         if (_settings.Get(RuleKey(tab)) is { } rule)
         {
             _settings.Set(RuleKey(name), rule);
@@ -635,6 +643,7 @@ public sealed partial class MainViewModel
             RemoveMediaCore(item);
 
         _settings.Set(ContinuousKey(tab), "0");
+        _settings.Set(BroadcastContent.MediaTabKey(tab), "0");
         _settings.Set(RuleKey(tab), MediaTabRule.Default.ToSetting());
         _settings.Set(PresentationKey(tab), "0");
         SaveMediaTabs(MediaTabs.Where(t => !string.Equals(t, tab, StringComparison.OrdinalIgnoreCase)));

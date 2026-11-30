@@ -13,9 +13,13 @@ namespace EcclesiaCast.App.Views;
 /// </summary>
 public partial class CountdownWindow : Window
 {
-    public CountdownWindow(CountdownSettings settings, bool isRunning)
+    private readonly Action<bool> _onStreamChanged;
+
+    public CountdownWindow(CountdownSettings settings, bool isRunning, bool onStream, Action<bool> onStreamChanged)
     {
         InitializeComponent();
+        _onStreamChanged = onStreamChanged;
+        StreamBox.IsChecked = onStream;
 
         MinutesBox.Text = settings.Minutes.ToString(CultureInfo.InvariantCulture);
         ClockBox.Text = settings.Clock;
@@ -35,6 +39,8 @@ public partial class CountdownWindow : Window
 
     /// <summary>True when the operator pressed "stop" instead of starting one.</summary>
     public bool StopRequested { get; private set; }
+
+    private void Stream_Click(object sender, RoutedEventArgs e) => _onStreamChanged(StreamBox.IsChecked == true);
 
     private void Preset_Click(object sender, RoutedEventArgs e)
     {

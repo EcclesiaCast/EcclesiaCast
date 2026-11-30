@@ -4,9 +4,10 @@ namespace EcclesiaCast.App.Services;
 
 public sealed class CountdownDialogService : ICountdownDialog
 {
-    public CountdownChoice? Show(CountdownSettings settings, bool isRunning)
+    public CountdownChoice? Show(
+        CountdownSettings settings, bool isRunning, bool onStream, Action<bool> onStreamChanged)
     {
-        var window = new CountdownWindow(settings, isRunning)
+        var window = new CountdownWindow(settings, isRunning, onStream, onStreamChanged)
         {
             Owner = System.Windows.Application.Current.MainWindow,
         };

@@ -216,6 +216,7 @@ public partial class App : Application
         ColorPickerHelper.Settings = settings;
         TransitionSettings.Load(settings);
         BroadcastStyleSettings.Load(settings);
+        BroadcastTransitionSettings.Load(settings);
         FloatingOutputSettings.Load(settings);
         NamePlateStyleSettings.Load(settings);
         mainWindow.AttachLayoutPersistence(settings);

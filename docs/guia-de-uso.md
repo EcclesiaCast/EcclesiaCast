@@ -581,11 +581,44 @@ poner encima de la cámara. No hace falta placa capturadora ni otra computadora.
 
 - Se actualiza sola, tres veces por segundo.
 - Respeta el tema: tipografía, color, contorno y alineación.
+- Muestra **todo junto**: los versículos, las canciones, las placas y los
+  anuncios que tengas tildados (ver abajo).
 - Con **Clear**, **Black** o **Logo** la letra desaparece de la transmisión,
   igual que en el proyector.
-- El **aviso al pie** y la **cuenta regresiva** también salen.
 - Si tu programa no maneja transparencia, agregale `&fondo=negro` al final de
   la dirección.
+
+#### Qué anuncios salen en la transmisión
+
+Los versículos, las canciones y las placas de nombre salen siempre. Los
+anuncios los elegís vos, y **al principio están todos destildados**:
+
+| Qué | Dónde está su casilla |
+|---|---|
+| Texto rápido | pestaña **Texto rápido**, «📡 Sale en la transmisión» |
+| Aviso al pie | pestaña **Aviso al pie**, «📡 Sale en la transmisión» |
+| Cuenta regresiva | ventana de la **cuenta regresiva**, «📡 Sale en la transmisión» |
+| Imágenes, videos y presentaciones | barra de medios: «📡 en transmisión», una vez por pestaña (o clic derecho sobre la pestaña) |
+
+- La casilla vale apenas la tocás, aunque la cosa ya esté en pantalla, y queda
+  guardada.
+- Las pestañas de medios que salen llevan un **📡** al lado del nombre.
+- Lo destildado se ve en el proyector como siempre, pero no sale en `/salida`
+  ni en `/salida/anuncios`.
+- Un fondo que queda solo en pantalla (por ejemplo, después de **Clear**) cuenta
+  como imagen o video: sale sólo si su pestaña está tildada. Si querés la
+  transmisión limpia con Clear, dejá destildada la pestaña de los fondos.
+
+#### Transiciones de la transmisión
+
+**Transmisión → Transiciones de la transmisión…** es aparte de las del
+proyector. Elegís **cómo entra la letra** (fundido, subir desde abajo o deslizar
+desde la izquierda) y cuántos segundos tardan, por separado, la **letra**, las
+**imágenes y videos**, y el **aviso al pie con la cuenta regresiva**. Con 0 corta
+de golpe. Mientras no cambies nada queda como siempre: la letra con estilo propio
+se funde en 0,2 s y lo demás corta (apenas guardás otros valores, el tiempo de la
+letra vale también para la que sigue el estilo del proyector). Las placas se
+mueven como dice su estilo. Con `&formato=no` todo corta.
 
 #### Sólo el texto, para darle estilo desde OBS
 
@@ -608,14 +641,20 @@ Los tres párrafos se llaman `#rlabel` (la cita), `#rmain` (el texto) y
 
 La dirección de arriba muestra **todo junto**. Si querés ponerlas en capas
 separadas de la transmisión (y mostrar u ocultar cada una por su cuenta), en la
-misma ventana hay tres botones que copian la dirección de cada una. Se pegan en
+misma ventana hay cuatro botones que copian la dirección de cada una. Se pegan en
 un **Browser Source** distinto cada una:
 
 | Dirección | Qué muestra |
 |---|---|
 | `/salida/biblia` | sólo los versículos |
 | `/salida/canciones` | sólo la letra de las canciones |
-| `/salida/anuncios` | el texto rápido, las **imágenes y videos** que están solos en pantalla (también las páginas de una presentación), el aviso al pie y la cuenta regresiva |
+| `/salida/anuncios` | el texto rápido, las **imágenes y videos** que están solos en pantalla (también las páginas de una presentación), el aviso al pie y la cuenta regresiva; de cada uno, sólo lo que tengas tildado |
+| `/salida/placas` | sólo las **placas de nombre** |
+
+- En OBS, poné la fuente de las **placas arriba** de las otras. Mientras hay una
+  placa, las capas de Biblia, canciones y texto rápido **esconden su letra**,
+  para que no se encimen. Eso pasa aunque no hayas agregado la capa de placas.
+- Si el aviso al pie sale en la transmisión, la placa se acomoda arriba de él.
 
 - Cada página muestra lo suyo sólo cuando eso está al aire en el proyector, y
   queda vacía (transparente) el resto del tiempo.
@@ -627,7 +666,8 @@ un **Browser Source** distinto cada una:
   computadora del proyector. Si lo querés ahí, agregá `&sonido=1` al final.
 - Un video en la transmisión empieza cuando aparece, no necesariamente al mismo
   tiempo que en el proyector: son dos reproducciones separadas.
-- La dirección que no lleva nada atrás (`/salida`) sigue siendo la de siempre.
+- La dirección que no lleva nada atrás (`/salida`) sigue siendo la de siempre,
+  con todo junto.
 
 > El PIN existe porque cualquiera conectado a la wifi podría, si no, manejar la
 > proyección. Cambiá de PIN apagando y volviendo a prender el control remoto.
@@ -641,6 +681,8 @@ Botón **⏱** en la barra de arriba, para el rato antes de empezar.
   la de mañana.
 - El **texto de arriba** («Empezamos en») y el de **cuando llega a cero**
   («¡Bienvenidos!») los escribís vos, y quedan guardados para la próxima.
+- Para que salga en OBS o vMix, tildá **📡 Sale en la transmisión** en esa
+  ventana (viene destildado).
 - Se proyecta **encima del fondo** que tengas puesto, y también aparece en la
   **pantalla de escenario**, para que los músicos sepan cuánto falta.
 - Al llegar a cero se queda con el mensaje final hasta que la detengas: el

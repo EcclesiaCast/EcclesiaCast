@@ -1189,6 +1189,7 @@ public partial class MainWindow : Window
         }
 
         var muteEntry = Entry("🔇 Silenciar la pestaña", (vm, tab) => vm.ToggleMediaTabMuteCommand.Execute(tab));
+        var streamEntry = Entry("📡 Sacar en la transmisión", (vm, tab) => vm.ToggleMediaTabStreamCommand.Execute(tab));
         var openPresentation = Entry("📑 Abrir como presentación", (vm, tab) => vm.OpenPresentationTabCommand.Execute(tab));
         var presentationToPlaylist = Entry("Agregar a la playlist como presentación",
             (vm, tab) => vm.AddPresentationToPlaylistCommand.Execute(tab));
@@ -1203,6 +1204,7 @@ public partial class MainWindow : Window
                 Entry("Cambiar nombre…", (vm, tab) => vm.RenameMediaTabCommand.Execute(tab)),
                 Entry("Configurar…", (vm, tab) => vm.ConfigureMediaTabCommand.Execute(tab)),
                 muteEntry,
+                streamEntry,
                 new Separator(),
                 Entry("Eliminar…", (vm, tab) => vm.DeleteMediaTabCommand.Execute(tab)),
             },
@@ -1219,6 +1221,9 @@ public partial class MainWindow : Window
             muteEntry.Header = vm is not null && vm.IsMediaTabMuted(tab)
                 ? "🔊 Quitar el silencio"
                 : "🔇 Silenciar la pestaña";
+            streamEntry.Header = vm is not null && vm.IsStreamMediaTab(tab)
+                ? "📡 No sacar en la transmisión"
+                : "📡 Sacar en la transmisión";
             var marked = vm is not null && tab is not null && vm.IsPresentationTab(tab);
             openPresentation.Header = marked ? "📑 Abrir como presentación" : "📑 Usar como presentación y abrirla";
             presentationToPlaylist.Visibility = marked ? Visibility.Visible : Visibility.Collapsed;

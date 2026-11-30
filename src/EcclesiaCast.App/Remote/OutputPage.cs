@@ -36,8 +36,10 @@ public static class OutputPage
             #canvas.centro { justify-content: center; }
             #canvas.abajo  { justify-content: flex-end; }
 
-            /* The picture or video of the announcements page, behind the words
-               (the words ride over it, as on the projector). */
+            /* The picture or video that is alone on the screen, behind the words
+               (the words ride over it, as on the projector). Each one comes in
+               its own layer, so two can cross-fade. */
+            .mlayer { position: absolute; inset: 0; }
             #media {
               position: absolute; inset: 0; width: 100%; height: 100%;
               background: transparent;
@@ -103,7 +105,8 @@ public static class OutputPage
                draws no plate, like «?formato=no», keeps its words.) */
             #stage, #canvas, #caption { transition: opacity .2s; }
             body.tapado #stage, body.tapado #sgrad, body.tapado #canvas,
-            body.tapado #caption { opacity: 0 !important; }
+            body.tapado #caption, body.cubierto #stage, body.cubierto #sgrad,
+            body.cubierto #canvas, body.cubierto #caption { opacity: 0 !important; }
             #nplate.mov-lado.fuera { transform: translateX(var(--dx)); }
             #nplate.mov-abajo.fuera { transform: translateY(8.3vh); }
             #nplate.mov-persiana.fuera { clip-path: inset(0 100% 0 0); }
@@ -120,6 +123,9 @@ public static class OutputPage
             #countdownClock { font-size: 18vh; font-weight: 600; line-height: 1; }
 
             .oculto { display: none !important; }
+
+            /* The page of the plates gets the «aviso al pie» only to sit above it. */
+            body.placas #overlay { visibility: hidden; }
 
             /* ── Sin formato (?formato=no) ───────────────────────────────────
                Only the words, white and unadorned, in three paragraphs the
@@ -298,9 +304,11 @@ public static class OutputPage
             if (params.get('fondo') === 'negro') document.body.classList.add('opaco');
 
             // The page has one address per channel: /salida (everything),
-            // /salida/biblia, /salida/canciones and /salida/anuncios. The server
-            // does the choosing; the page only says which one it is.
+            // /salida/biblia, /salida/canciones, /salida/anuncios and
+            // /salida/placas. The server does the choosing; the page only says
+            // which one it is.
             var canal = (location.pathname.replace(/\/+$/, '').split('/')[2] || '').toLowerCase();
+            if (canal === 'placas') document.body.classList.add('placas');
             var sound = params.get('sonido') === '1';
             // «&formato=no»: the text alone, to be styled from OBS itself.
             var raw = params.get('formato') === 'no';
@@ -318,6 +326,51 @@ public static class OutputPage
             var countdownClock = document.getElementById('countdownClock');
 
             function show(el, on) { el.classList.toggle('oculto', !on); }
+
+            // «Transmisión → Transiciones de la transmisión…». The computer says
+            // nothing while they are as they come: the words of a styled layer
+            // cross-fade in 0.2 s and everything else cuts.
+            var transitions = null;
+            function msOf(name) { return transitions ? Math.round((transitions[name] || 0) * 1000) : 0; }
+            // Where the words come from: from below, from the left, or nowhere.
+            function textOffset() {
+              var effect = transitions ? transitions.textEffect : 'fade';
+              return effect === 'rise' ? 'translateY(4vh)' : effect === 'slide' ? 'translateX(-6vw)' : 'none';
+            }
+            function fadeIn(el, ms, from) {
+              el.animate([{ opacity: 0, transform: from || 'none' }, { opacity: 1, transform: 'none' }],
+                { duration: ms, easing: 'ease-out' });
+            }
+            // A copy of what was there, fading out on top while the new one comes
+            // in. («body.tapado» and «body.cubierto» hide it too: it keeps its id.)
+            function leaveGhost(el, ms) {
+              var ghost = el.cloneNode(true);
+              el.parentNode.insertBefore(ghost, el.nextSibling);
+              var out = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'forwards' });
+              out.onfinish = function () { ghost.remove(); };
+              setTimeout(function () { ghost.remove(); }, ms + 500);
+            }
+
+            // Shows or hides with a fade of «ms» (0 cuts). While it is on its way
+            // out it keeps what it said: «fill» only writes while it is on.
+            function fadeShow(el, on, ms, fill) {
+              if (on) {
+                var entering = el.classList.contains('oculto') || !!el.leaving;
+                if (el.leaving) { el.leaving.cancel(); el.leaving = null; }
+                fill();
+                show(el, true);
+                if (entering && ms > 0) fadeIn(el, ms);
+              } else if (!el.classList.contains('oculto') && !el.leaving) {
+                if (ms <= 0) { show(el, false); fill(); return; }
+                var out = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'forwards' });
+                el.leaving = out;
+                out.onfinish = function () {
+                  show(el, false);
+                  out.cancel();
+                  el.leaving = null;
+                };
+              }
+            }
 
             // Writes the text with the highlighted stretches ([start, length]
             // pairs, in order) wrapped in <mark>.
@@ -343,14 +396,27 @@ public static class OutputPage
               var key = media ? media.kind + ':' + media.id + ':' + media.fit + ':' + media.loop + ':' + !!media.backdrop : '';
               if (key === mediaKey) return;
               mediaKey = key;
-              mediaBox.textContent = '';
+              var ms = msOf('mediaSeconds');
+              Array.prototype.slice.call(mediaBox.children).forEach(function (old) {
+                if (ms <= 0) { old.remove(); return; }
+                if (old.leaving) return;
+                // What is leaving stops being heard at once.
+                Array.prototype.forEach.call(old.querySelectorAll('video'), function (v) { v.muted = true; });
+                old.leaving = old.animate([{ opacity: getComputedStyle(old).opacity }, { opacity: 0 }],
+                  { duration: ms, fill: 'forwards' });
+                old.leaving.onfinish = function () { old.remove(); };
+              });
               if (!media) return;
+              var layer = document.createElement('div');
+              layer.className = 'mlayer';
+              mediaBox.appendChild(layer);
+              if (ms > 0) fadeIn(layer, ms);
 
               var src = '/api/media?pin=' + encodeURIComponent(pin) + '&id=' + media.id;
               var el = document.createElement(media.kind === 'video' ? 'video' : 'img');
               el.id = 'media';
               el.src = src;
-              if (media.backdrop) paintBackdrop(media, el, src);
+              if (media.backdrop) paintBackdrop(layer, media, el, src);
               el.style.objectFit = media.fit || 'cover';
               if (media.kind === 'video') {
                 el.autoplay = true;
@@ -359,25 +425,25 @@ public static class OutputPage
                 el.playsInline = true;
                 el.addEventListener('canplay', function () { el.play().catch(function () {}); });
               }
-              mediaBox.appendChild(el);
+              layer.appendChild(el);
             }
 
             // The bars of a fitted picture or video, filled with itself, blurred.
             // A picture: the same file again, blurred once by the browser. A
             // video: each of its frames drawn into a canvas of 128 pixels, with
             // no second copy of the video playing.
-            function paintBackdrop(media, el, src) {
+            function paintBackdrop(layer, media, el, src) {
               if (media.kind !== 'video') {
                 var img = document.createElement('img');
                 img.id = 'mediaBackdrop';
                 img.src = src;
-                mediaBox.appendChild(img);
+                layer.appendChild(img);
                 return;
               }
 
               var canvas = document.createElement('canvas');
               canvas.id = 'mediaBackdrop';
-              mediaBox.appendChild(canvas);
+              layer.appendChild(canvas);
               var ctx = canvas.getContext('2d');
               function frame() {
                 if (!el.isConnected) return;
@@ -401,19 +467,44 @@ public static class OutputPage
             // it is drawn as the projector draws it.
             function paint(s) {
               if (raw) { paintRaw(s); return; }
+              transitions = s.transitions || null;
+              paintCover(s);
               paintMedia(s.media);
               document.body.classList.toggle('estilo', !!s.style);
               paintBackground(s);
               if (s.style) paintStyled(s); else paintLegacy(s);
 
-              show(countdown, !!s.countdown);
-              countdownHeading.textContent = s.countdownHeading || '';
-              show(countdownHeading, !!s.countdownHeading);
-              countdownClock.textContent = s.countdown || '';
+              var ms = msOf('overlaySeconds');
+              fadeShow(countdown, !!s.countdown, ms, function () {
+                countdownHeading.textContent = s.countdownHeading || '';
+                show(countdownHeading, !!s.countdownHeading);
+                countdownClock.textContent = s.countdown || '';
+              });
 
-              show(overlay, !!s.overlay);
-              overlay.textContent = s.overlay || '';
+              // On the page of the plates the «aviso» is there only to be measured.
+              fadeShow(overlay, !!s.overlay, canal === 'placas' ? 0 : ms, function () {
+                overlay.textContent = s.overlay || '';
+              });
               paintPlate(s);
+            }
+
+            // A layer that does not draw the plate (Bible, songs, announcements)
+            // keeps its words back while the plate is up on the stream, and
+            // until it has had time to leave.
+            var coverTimer = 0;
+            var coverMs = 0;
+            function paintCover(s) {
+              if (s.plateCover) {
+                clearTimeout(coverTimer);
+                coverTimer = 0;
+                coverMs = s.plateCoverMs || 0;
+                document.body.classList.add('cubierto');
+              } else if (document.body.classList.contains('cubierto') && !coverTimer) {
+                coverTimer = setTimeout(function () {
+                  coverTimer = 0;
+                  document.body.classList.remove('cubierto');
+                }, coverMs + 30);
+              }
             }
 
             // The name plate, with its style (the same options as on the
@@ -655,8 +746,10 @@ public static class OutputPage
               contentKey = cKey;
               styleKey = sKey;
 
+              var tms = transitions ? msOf('textSeconds') : 200;
+              var fading = 'opacity ' + tms + 'ms ease, transform ' + tms + 'ms ease-out';
               if (!text) {
-                swrap.style.transition = 'opacity .2s';
+                swrap.style.transition = fading;
                 swrap.style.opacity = '0';
                 sgrad.style.opacity = '0';
                 return;
@@ -666,16 +759,10 @@ public static class OutputPage
                 // One text to the next is a cross-fade: the old one stays as a
                 // copy that fades out while the new one fades in, so there is
                 // never a moment with nothing on the screen.
-                if (swrap.style.opacity === '1' && smain.textContent) {
-                  var ghost = stage.cloneNode(true);
-                  ghost.style.transition = 'opacity .2s';
-                  stage.parentNode.insertBefore(ghost, stage.nextSibling);
-                  void ghost.offsetWidth;
-                  ghost.style.opacity = '0';
-                  setTimeout(function () { ghost.remove(); }, 300);
-                }
+                if (tms > 0 && swrap.style.opacity === '1' && smain.textContent) leaveGhost(stage, tms);
                 swrap.style.transition = 'none';
                 swrap.style.opacity = '0';
+                swrap.style.transform = textOffset();
                 void swrap.offsetWidth;
               }
 
@@ -745,12 +832,27 @@ public static class OutputPage
 
               if (textChanged) {
                 void swrap.offsetWidth;
-                swrap.style.transition = 'opacity .2s';
+                swrap.style.transition = tms > 0 ? fading : 'none';
                 swrap.style.opacity = '1';
+                swrap.style.transform = 'none';
               }
             }
 
+            var legacyKey = null;
             function paintLegacy(s) {
+              // With transitions set, a new text cross-fades with the one before.
+              // It is written again at every poll, so only a change of words counts.
+              var key = s.showText
+                ? JSON.stringify([s.mainText, s.secondaryText, s.caption, s.mainMarks && s.mainMarks.length]) : '';
+              var changed = legacyKey !== null && key !== legacyKey;
+              var tms = msOf('textSeconds');
+              var animate = changed && tms > 0;
+              if (animate && legacyKey) {
+                leaveGhost(canvas, tms);
+                if (!caption.classList.contains('oculto')) leaveGhost(caption, tms);
+              }
+              legacyKey = key;
+
               // Sizes come over as points on the 1080-high canvas the
               // projector renders to, so they are turned into viewport
               // units and the stream can be any resolution.
@@ -782,6 +884,11 @@ public static class OutputPage
               // The lower third owns the bottom of the screen while it is up,
               // so the caption steps out of its way instead of under it.
               caption.style.bottom = s.overlay ? '13vh' : '4vh';
+
+              if (animate && key) {
+                fadeIn(canvas, tms, textOffset());
+                if (s.caption) fadeIn(caption, tms, textOffset());
+              }
             }
 
             // Se pregunta tres veces por segundo mientras todo va bien. Si la

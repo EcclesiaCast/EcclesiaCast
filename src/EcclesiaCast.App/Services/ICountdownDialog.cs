@@ -15,5 +15,7 @@ public sealed record CountdownChoice(Countdown? Countdown, CountdownSettings Set
 public interface ICountdownDialog
 {
     /// <summary>Returns null when the operator closed the window without deciding.</summary>
-    CountdownChoice? Show(CountdownSettings settings, bool isRunning);
+    /// <param name="onStream">The box «sale en la transmisión», as it is now.</param>
+    /// <param name="onStreamChanged">Called each time the operator clicks that box.</param>
+    CountdownChoice? Show(CountdownSettings settings, bool isRunning, bool onStream, Action<bool> onStreamChanged);
 }

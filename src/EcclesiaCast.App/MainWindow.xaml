@@ -364,6 +364,8 @@
                           ToolTip="Las direcciones para pegar en OBS o vMix: la Biblia, las canciones y los anuncios, cada uno en su capa."/>
                 <MenuItem Header="Estilos de la transmisión…" Command="{Binding OpenBroadcastStylesCommand}"
                           ToolTip="El diseño de cada capa de la transmisión: dónde va la letra, la placa, los colores y el fondo."/>
+                <MenuItem Header="Transiciones de la transmisión…" Command="{Binding OpenBroadcastTransitionsCommand}"
+                          ToolTip="Cómo entra la letra en OBS o vMix, y cuánto tardan las imágenes, los videos y los avisos. Aparte de las del proyector."/>
             </MenuItem>
 
             <MenuItem x:Name="HelpMenu" Header="A_yuda" SubmenuOpened="HelpMenu_SubmenuOpened">
@@ -2256,6 +2258,12 @@
                                         Command="{Binding GoLiveCommand}"
                                         Margin="12,8,12,12" Padding="10,8"
                                         ToolTip="Manda lo escrito a la pantalla, con el tema de las canciones (teclas Ctrl+Enter)"/>
+                                <CheckBox x:Name="QuickTextStreamBox" DockPanel.Dock="Bottom"
+                                          Content="📡 Sale en la transmisión (OBS / vMix)"
+                                          IsChecked="{Binding StreamQuickText}"
+                                          Foreground="White" FontSize="12" Margin="12,8,12,0"
+                                          VerticalContentAlignment="Center"
+                                          ToolTip="Destildado, el texto rápido se ve en el proyector y no en OBS ni vMix"/>
                                 <StackPanel DockPanel.Dock="Top" Margin="12,0,12,10">
                                     <TextBlock Text="Tipografía" Foreground="{StaticResource MutedBrush}"
                                                FontSize="11" Margin="0,0,0,4"/>
@@ -2327,6 +2335,12 @@
                                             Command="{Binding HideOverlayCommand}"
                                             ToolTip="Saca la franja del aviso"/>
                                 </StackPanel>
+                                <CheckBox x:Name="OverlayStreamBox" DockPanel.Dock="Bottom"
+                                          Content="📡 Sale en la transmisión (OBS / vMix)"
+                                          IsChecked="{Binding StreamOverlay}"
+                                          Foreground="White" FontSize="12" Margin="12,8,12,0"
+                                          VerticalContentAlignment="Center"
+                                          ToolTip="Destildado, el aviso se ve en el proyector y no en OBS ni vMix"/>
                                 <TextBox x:Name="OverlayTextBox" AcceptsReturn="True" TextWrapping="Wrap"
                                          VerticalScrollBarVisibility="Auto"
                                          Text="{Binding OverlayText, UpdateSourceTrigger=PropertyChanged}"
@@ -3228,6 +3242,10 @@
                               VerticalAlignment="Center" Margin="12,0,0,0"
                               IsChecked="{Binding ContinuousPlayback}"
                               ToolTip="En esta pestaña, al terminar un video arranca el siguiente, y al final vuelve al primero. Sirve para dejar un bucle de avisos antes de la reunión."/>
+                    <CheckBox x:Name="MediaStreamCheck" Content="📡 en transmisión" FontSize="11" Foreground="White"
+                              VerticalAlignment="Center" Margin="12,0,0,0"
+                              IsChecked="{Binding StreamMediaTab}"
+                              ToolTip="Tildado, las imágenes y videos de esta pestaña salen en OBS y vMix cuando están solos en pantalla (en «todo» y en «anuncios»). Destildado, se ven sólo en el proyector."/>
                     <CheckBox x:Name="MediaRandomCheck" Content="🎲 al azar por canción" FontSize="11" Foreground="{StaticResource MutedBrush}"
                               VerticalAlignment="Center" Margin="10,0,0,0"
                               IsChecked="{Binding RandomBackgroundPerSong}"
@@ -3313,6 +3331,19 @@
                                             <Border x:Name="bd" CornerRadius="4" Margin="0,1" Padding="10,5" Background="Transparent"
                                                     BorderBrush="Transparent" BorderThickness="1">
                                                 <DockPanel>
+                                                    <!-- Sus imágenes y videos salen en OBS y vMix -->
+                                                    <TextBlock DockPanel.Dock="Right" Text="📡" FontSize="11"
+                                                               Margin="4,0,0,0" VerticalAlignment="Center"
+                                                               Foreground="{StaticResource MutedBrush}"
+                                                               ToolTip="Esta pestaña sale en la transmisión">
+                                                        <TextBlock.Visibility>
+                                                            <MultiBinding Converter="{StaticResource TabMutedToVis}">
+                                                                <Binding/>
+                                                                <Binding Path="DataContext.StreamMediaTabs"
+                                                                         RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Visibility>
+                                                    </TextBlock>
                                                     <!-- Pestaña silenciada: sus medios se proyectan sin sonido -->
                                                     <TextBlock x:Name="muteIcon" DockPanel.Dock="Right" Text="🔇" FontSize="11"
                                                                Margin="4,0,0,0" VerticalAlignment="Center"

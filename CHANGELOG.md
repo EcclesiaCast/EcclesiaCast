@@ -5,8 +5,26 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- **Dirección `/salida/placas`** para OBS y vMix: las placas de nombre en su propia capa (botón
+  «Copiar: Placas»). En OBS va arriba de las otras.
+- **Transiciones de la transmisión** (Transmisión → «Transiciones de la transmisión…»), aparte de
+  las del proyector: la letra entra con fundido, subiendo o deslizándose, y hay tiempos separados
+  para la letra, las imágenes y videos, y el aviso al pie con la cuenta regresiva. Mientras no
+  cambies nada, la transmisión se ve como antes.
+
 ### Cambiado
 
+- **Importante para la transmisión: ahora elegís qué anuncios salen en OBS o vMix, y todos
+  empiezan destildados.** El texto rápido, el aviso al pie, la cuenta regresiva y cada pestaña de
+  medios tienen su casilla «📡», a la vista donde se usan. Si ya los mostrabas en tu
+  transmisión, **tildalos una vez**. Lo destildado no sale en `/salida` ni en `/salida/anuncios`;
+  en el proyector se ve igual que siempre. Los versículos, las canciones y las placas salen siempre.
+- **`/salida/anuncios` ya no muestra las placas:** ahora tienen su dirección, `/salida/placas`.
+  Si en OBS las veías por la de anuncios, agregá la de placas.
+- **En las capas separadas, la placa tampoco se encima con la letra:** mientras hay una placa,
+  `/salida/biblia`, `/salida/canciones` y el texto rápido de `/salida/anuncios` esconden la letra.
 - **Las placas de nombre ya no tapan la Biblia ni las canciones.** Mientras hay una placa, la letra,
   el versículo o el texto rápido se esconden, y vuelven cuando la placa se va. Pasa en cada salida
   donde la placa se ve: una placa sólo para la transmisión no cambia el proyector. Si proyectás
@@ -29,6 +47,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   capítulo, para elegir el versículo. Con las flechas se sigue leyendo de corrido en pantalla.
 - Si mandás un comentario sin correo, el programa pregunta una vez si lo querés dejar para poder
   responderte. Sigue siendo opcional.
+
+### Corregido
+
+- **La dirección con todo (`/salida`) ahora muestra las imágenes y los videos** que están solos en
+  pantalla (de las pestañas tildadas). Y cuando uno tapa la letra en el proyector, la transmisión
+  ya no deja la letra puesta.
 
 ## [1.5.0] - 2026-11-26
 

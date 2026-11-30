@@ -51,6 +51,9 @@ canciones también se esconden.
 
 ## Tanda 3: transmisión (OBS y vMix)
 
+**Programada el 30/11** (compila y pasan las pruebas; la página de OBS se probó con estados de
+ejemplo en Edge sin ventana, sin abrir el programa). Se tilda cuando Alexis la pruebe.
+
 - [ ] **La dirección con todo (`/salida`) no muestra imágenes ni videos.** En
       `MainViewModel.Remote.cs`, `Media` sólo se manda al canal de anuncios. La guía dice que
       muestra todo junto. (Visto en el código; falta reproducirlo.)
@@ -60,9 +63,23 @@ canciones también se esconden.
       regresiva, cada uno por separado.
 - [ ] Transiciones configurables en la transmisión, distintas de las del proyector.
 
-Propuesta para los valores de entrada (confirmar al empezar): texto rápido destildado (antes pidió
-que saliera sólo en la pantalla principal); aviso, cuenta regresiva y carpetas tildados, para no
-cambiarle la transmisión a quien ya la tiene armada. Lo destildado tampoco sale en `/salida`.
+Decidido por Alexis al programarla (30/11):
+
+- Las casillas empiezan **todas destildadas** (texto rápido, aviso, cuenta regresiva y carpetas),
+  y el tilde se tiene que ver fácil. Lo destildado tampoco sale en `/salida`. Reemplaza la
+  propuesta anterior. A quien ya transmite le cambia: está avisado en el CHANGELOG.
+- Con una placa, `/salida/biblia` y `/salida/canciones` esconden la letra.
+- Las transiciones llevan tiempos de fundido y tipo (fundido, subir o deslizar).
+
+Resuelto por Claude, a confirmar en la prueba:
+
+- El texto rápido de `/salida/anuncios` también se esconde bajo la placa; sus imágenes, no.
+- El tipo se elige sólo para la letra. Imágenes y videos, y aviso con cuenta, sólo se funden.
+- Mientras no se cambien las transiciones, la transmisión se ve como antes.
+- Con una imagen o un video solo en pantalla, la transmisión ya no deja la letra tapada.
+- Un fondo que queda solo después de Clear sale en la transmisión sólo si su carpeta está
+  tildada.
+
 
 ## Tanda 4: reportes y fallas
 

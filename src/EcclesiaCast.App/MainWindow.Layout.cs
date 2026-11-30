@@ -302,6 +302,7 @@ public partial class MainWindow
         MediaNewTabButton.Visibility = mediaVisibility;
         MediaContinuousCheck.Visibility = mediaVisibility;
         MediaRandomCheck.Visibility = mediaVisibility;
+        MediaStreamCheck.Visibility = mediaVisibility;
         MediaSplitter.Visibility = mediaVisibility;
         MediaTitle.Text = _mediaCollapsed ? "▸  MEDIOS" : "▾  MEDIOS";
 
