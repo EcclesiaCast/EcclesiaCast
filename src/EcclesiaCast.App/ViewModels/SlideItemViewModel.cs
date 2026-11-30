@@ -112,8 +112,8 @@ public sealed partial class SlideItemViewModel(
                 return "Clic: proyectar esta página · Clic derecho: Propiedades";
             if (JumpTarget != null)
                 return JumpToEnd
-                    ? "Clic: abre el capítulo anterior en su último versículo"
-                    : "Clic: abre el capítulo siguiente en su primer versículo";
+                    ? "Clic: abre el capítulo anterior sin proyectar"
+                    : "Clic: abre el capítulo siguiente sin proyectar";
             if (Verses != null)
                 return "Clic: proyectar · Clic derecho: agregar a la playlist";
             if (SectionId != 0)

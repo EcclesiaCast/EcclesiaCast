@@ -29,7 +29,30 @@ public sealed partial class MainViewModel
     // ── Proyección de slides ─────────────────────────────────────
 
     [RelayCommand]
-    private void ProjectSlide(SlideItemViewModel item) => GoLiveSlide(item.Index);
+    private void ProjectSlide(SlideItemViewModel item)
+    {
+        // A click on «◀ Anterior» or «▶ Siguiente» only opens that chapter: the
+        // operator may be looking for another passage with the screen cleared,
+        // and picks the verse. The arrows still read straight across chapters.
+        if (item.JumpTarget is { } jump)
+        {
+            // Like the chapter buttons: an old reference left in the search box
+            // would send the next Enter back to it.
+            BibleQuery = string.Empty;
+            OpenJumpChapter(jump);
+            return;
+        }
+
+        GoLiveSlide(item.Index);
+    }
+
+    private void OpenJumpChapter(BibleReference chapter)
+    {
+        if (SelectedBibleBook?.Number != chapter.BookNumber)
+            SelectedBibleBook = BibleBooksAvailable.FirstOrDefault(b => b.Number == chapter.BookNumber);
+
+        LoadBiblePassage(chapter);
+    }
 
     [RelayCommand]
     private void ProjectFirstSlide() => GoLiveSlide(0);
@@ -245,17 +268,15 @@ public sealed partial class MainViewModel
             Log.Debug("Fondo de primer plano «{Name}» retirado al proyectar texto", foreground.Name);
         }
 
-        // Chapter jump cards never project themselves: they load the target
-        // passage and go live on its first verse (next) or its last verse
-        // (previous, so backward reading is continuous) in one motion.
+        // Chapter jump cards never project themselves. Reached by the arrows
+        // (a click goes through ProjectSlide), they load the target passage and
+        // go live on its first verse (next) or its last verse (previous, so
+        // backward reading is continuous) in one motion.
         if (item.JumpTarget is { } jump)
         {
             var jumpToEnd = item.JumpToEnd;
 
-            if (SelectedBibleBook?.Number != jump.BookNumber)
-                SelectedBibleBook = BibleBooksAvailable.FirstOrDefault(b => b.Number == jump.BookNumber);
-
-            LoadBiblePassage(jump);
+            OpenJumpChapter(jump);
 
             var landing = jumpToEnd
                 ? Slides.LastOrDefault(s => s.JumpTarget is null)

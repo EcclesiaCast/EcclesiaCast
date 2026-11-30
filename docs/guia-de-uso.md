@@ -125,8 +125,10 @@ En la pestaña **Biblia**:
   `jn 3:16-18`, `sal 23`, `1 co 13`. Con una referencia, **Enter** proyecta el
   versículo indicado.
 - Escribir una palabra suelta busca en el texto de la versión activa.
-- Cada capítulo empieza y termina con tarjetas **◀ Anterior / ▶ Siguiente**:
-  con las flechas recorrés la Biblia entera, cruzando de libro.
+- Cada capítulo empieza y termina con tarjetas **◀ Anterior / ▶ Siguiente**. Un
+  **clic** abre ese capítulo **sin proyectar nada**, y elegís el versículo.
+  Con las **flechas**, en cambio, recorrés la Biblia entera en pantalla, cruzando
+  de libro.
 
 ## 4. Fondos (imágenes y videos)
 

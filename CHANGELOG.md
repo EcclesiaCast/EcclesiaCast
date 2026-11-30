@@ -10,6 +10,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **Miniaturas al elegir un fondo:** en «Elegir un fondo de la biblioteca» (de las canciones y de
   la Biblia), cada fondo se ve en chico al lado de su nombre. Los videos llevan ▶.
 - Los botones «Fondo: …» y «Biblia: …» muestran la miniatura del fondo elegido.
+- **Las tarjetas «◀ Anterior» y «▶ Siguiente» de la Biblia ya no proyectan:** un clic sólo abre el
+  capítulo, para elegir el versículo. Con las flechas se sigue leyendo de corrido en pantalla.
+- Si mandás un comentario sin correo, el programa pregunta una vez si lo querés dejar para poder
+  responderte. Sigue siendo opcional.
 
 ## [1.5.0] - 2026-11-26
 

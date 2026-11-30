@@ -38,6 +38,7 @@ public partial class FeedbackWindow : Window
     private readonly string _summary;
     private bool _sent;
     private bool _sending;
+    private bool _askedForEmail;
 
     public FeedbackWindow(
         ISettingsStore settings, UsageStats stats, string dataDir, FeedbackReason reason, int sessionMinutes)
@@ -125,6 +126,15 @@ public partial class FeedbackWindow : Window
             return;
         }
 
+        // Without an address nobody can answer: ask once, then send as it is.
+        if (message.Email.Length == 0 && !_askedForEmail)
+        {
+            _askedForEmail = true;
+            ShowEmailAsk(true);
+            return;
+        }
+
+        ShowEmailAsk(false);
         _sending = true;
         SendButton.IsEnabled = false;
         SkipButton.IsEnabled = false;
@@ -147,6 +157,23 @@ public partial class FeedbackWindow : Window
         ShowStatus("¡Gracias! Recibimos tu comentario.");
         await Task.Delay(1100);
         Finish();
+    }
+
+    private void AddEmail_Click(object sender, RoutedEventArgs e)
+    {
+        ShowEmailAsk(false);
+        EmailBox.Focus();
+    }
+
+    /// <summary>The question takes the place of the buttons, and Enter then means «Agregar correo».</summary>
+    private void ShowEmailAsk(bool show)
+    {
+        EmailAsk.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        BottomButtons.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        SendButton.IsDefault = !show;
+        AddEmailButton.IsDefault = show;
+        if (show)
+            AddEmailButton.Focus();
     }
 
     private void Finish() => DialogResult = _sent;

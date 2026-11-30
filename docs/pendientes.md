@@ -619,7 +619,9 @@ iglesia (11:22–12:53): ningún error ni cierre.
   - El error de importar el XML de Beblia (marca BOM al principio del archivo) ya está arreglado
     (commit `68f6030`).
 
-- **Importar Biblias de e-Sword (.bblx)** (pedido del formulario, 20/11/2026). Que cada iglesia
+- **Descartado el 30/11/2026 (Alexis: no se va a hacer).** Los pedidos nuevos del formulario y su
+  orden están en [plan-tandas-formulario.md](plan-tandas-formulario.md).
+  **Importar Biblias de e-Sword (.bblx)** (pedido del formulario, 20/11/2026). Que cada iglesia
   pueda traer las Biblias que ya tiene en e-Sword. Ojo: muchas de esas versiones tienen derechos
   de autor, así que **no se ofrecen para bajar** en «Bajar Biblias»; sólo las importa cada uno
   con su archivo, como pasa hoy con el JSON y el XML.
