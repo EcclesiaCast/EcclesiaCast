@@ -17,6 +17,8 @@ formulario de comentarios.
 
 ## Tanda 2: placas de nombre
 
+**Programada el 30/11** (compila y pasan las pruebas). Se tilda cuando Alexis la pruebe.
+
 - [ ] La placa no tapa la Biblia ni las canciones: es una cosa o la otra, en cada salida donde se
       vea (una placa sólo para la transmisión no cambia el proyector). Cuando la placa se va, vuelve
       el versículo o la letra. Reemplaza lo decidido el 19/11.
@@ -24,10 +26,24 @@ formulario de comentarios.
 - [ ] Doble clic muestra la placa sin cargarla en los campos (un solo clic tampoco). Un lápiz para
       editar.
 - [ ] Botón para limpiar lo escrito, sin borrar la guardada.
-- [ ] Elegir a la vista, para una placa o para todas, que salgan sólo en la transmisión (hoy está
+- [ ] Elegir a la vista, para una placa o para todas, que salgan sólo en la transmisión (estaba
       en «✏ Diseñar…», por estilo).
 - [ ] Clear, Black y Logo sacan la placa, con su animación de salida, de todos lados. Después se
       puede mostrar otra encima de Black, Clear o Logo. En ese caso queda lo que diga el botón.
+
+Decidido por Alexis al programarla (30/11):
+
+- Proyectar otra diapositiva (clic, flechas o «Seguir la canción») saca la placa. También el texto
+  rápido. Un cambio de tema, que sólo redibuja lo que está, la deja. Las imágenes, los videos y las
+  páginas de una presentación también la dejan: no tienen letra que tapar.
+- Son dos casillas («Esta placa sólo en la transmisión» y «Todas sólo en la transmisión»). Se sacó
+  «Dónde se ve» de «✏ Diseñar…» y no hay más «sólo en el proyector».
+- El texto rápido se esconde igual que la letra.
+
+Para la tanda 3: la letra se esconde en cada dirección que dibuja la placa (`/salida` y
+`/salida/anuncios`). Quien arme OBS por capas con `/salida/biblia` y `/salida/anuncios` va a ver las
+dos cosas juntas hasta que se resuelva con `/salida/placas`: decidir ahí si las capas de Biblia y
+canciones también se esconden.
 
 ## Tanda 3: transmisión (OBS y vMix)
 

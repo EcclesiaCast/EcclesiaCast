@@ -105,8 +105,8 @@ Para no mezclarlo con lo que falta. Lo probaste vos, salvo donde dice «Claude»
     - la Biblia XML de prueba.
   - **Decidido (19/11):** la placa no se ve sobre un YouTube en la salida (el video la tapa; en el
     EN VIVO y en OBS sí se ve). Se deja así.
-  - **Decidido:** placa y letra a la vez se deja así; cada uno la acomoda con «Desde abajo» del
-    estilo o con el diseño de la letra.
+  - ~~**Decidido:** placa y letra a la vez se deja así.~~ Reemplazado el 30/11: la placa ya no tapa
+    la letra ni la Biblia (tanda 2 de `plan-tandas-formulario.md`).
 - **Pedidos de GitHub #32 y #37 (Claude, 19/11):**
   - orden trabado y destrabado;
   - Ctrl+Z / Ctrl+Y;

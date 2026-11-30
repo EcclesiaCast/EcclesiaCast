@@ -2374,6 +2374,7 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
 
                                     <TextBlock Text="Nombre" Style="{StaticResource PlateLabel}"/>
@@ -2432,12 +2433,12 @@
                                                 Style="{StaticResource DarkButton}"
                                                 Command="{Binding DesignNamePlateStylesCommand}"
                                                 AutomationProperties.Name="Diseñar los estilos de placa"
-                                                ToolTip="Colores, tamaño del recuadro, letras, lugar, cómo entra y cómo sale, y si se ve sólo en la transmisión (OBS)"/>
+                                                ToolTip="Colores, tamaño del recuadro, letras, lugar, y cómo entra y cómo sale"/>
                                         <ComboBox FontSize="12"
                                                   ItemsSource="{Binding NamePlateStyleNames}"
                                                   SelectedItem="{Binding NamePlateStyleName}"
                                                   AutomationProperties.Name="Estilo de la placa"
-                                                  ToolTip="Cómo se ve la placa y dónde sale. Se diseñan con «✏ Diseñar…»"/>
+                                                  ToolTip="Cómo se ve la placa y cómo se mueve. Se diseñan con «✏ Diseñar…»"/>
                                     </DockPanel>
 
                                     <TextBlock Grid.Row="4" Text="Dura" Style="{StaticResource PlateLabel}" Margin="0,8,8,0"/>
@@ -2451,8 +2452,22 @@
                                         <ComboBoxItem Content="Se va sola a los 15 s"/>
                                     </ComboBox>
 
+                                    <!-- Dónde sale esta placa, y «Limpiar» lo escrito -->
+                                    <DockPanel Grid.Row="5" Grid.ColumnSpan="2" Margin="0,10,0,0">
+                                        <Button DockPanel.Dock="Right" Content="Limpiar" FontSize="11" Padding="9,3" Margin="6,0,0,0"
+                                                Style="{StaticResource DarkButton}"
+                                                Command="{Binding ClearNamePlateFieldsCommand}"
+                                                AutomationProperties.Name="Limpiar lo escrito en la placa"
+                                                ToolTip="Vacía el nombre, el cargo y la imagen. Las placas guardadas no cambian"/>
+                                        <CheckBox Content="Esta placa sólo en la transmisión" Foreground="White" FontSize="12"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="{Binding NamePlateStreamOnly}"
+                                                  IsEnabled="{Binding CanChooseNamePlateStreamOnly}"
+                                                  ToolTip="Se ve sólo en OBS o vMix: el proyector no cambia. Se guarda con la placa"/>
+                                    </DockPanel>
+
                                     <!-- Mostrar, Guardar y Quitar, anchos y a la par -->
-                                    <UniformGrid Grid.Row="5" Grid.ColumnSpan="2" Rows="1" Margin="0,12,0,0">
+                                    <UniformGrid Grid.Row="6" Grid.ColumnSpan="2" Rows="1" Margin="0,10,0,0">
                                         <Button Content="Mostrar" Command="{Binding ShowNamePlateCommand}" Padding="14,8" Margin="0,0,4,0"
                                                 ToolTip="Pone la placa en pantalla (Enter en el nombre hace lo mismo)">
                                             <Button.Style>
@@ -2474,25 +2489,63 @@
                                                 ToolTip="Saca la placa de la pantalla"/>
                                     </UniformGrid>
                                 </Grid>
+                                <TextBlock DockPanel.Dock="Top" Text="{Binding EditingNamePlateLabel}"
+                                           Visibility="{Binding IsEditingNamePlate, Converter={StaticResource BoolToVis}}"
+                                           FontSize="11" Foreground="#E8C34A" TextWrapping="Wrap" Margin="12,6,12,0"/>
                                 <TextBlock DockPanel.Dock="Top" Text="Guardadas · doble clic para mostrar" Foreground="{StaticResource MutedBrush}"
-                                           FontSize="11" Margin="12,14,12,4"/>
+                                           FontSize="11" Margin="12,14,12,4"
+                                           ToolTip="Arrastralas para ordenarlas. Las nuevas entran arriba"/>
+                                <CheckBox DockPanel.Dock="Top" Content="Todas sólo en la transmisión" Foreground="White" FontSize="12"
+                                          Margin="12,0,12,6" HorizontalAlignment="Left"
+                                          IsChecked="{Binding AllNamePlatesStreamOnly}"
+                                          ToolTip="Ninguna placa sale en el proyector: sólo en OBS o vMix, diga lo que diga cada una"/>
                                 <Grid Margin="12,0,12,12">
                                     <ListBox x:Name="SavedPlatesList" ItemsSource="{Binding SavedNamePlates}"
                                              HorizontalContentAlignment="Stretch"
-                                             SelectedItem="{Binding SelectedSavedNamePlate}"
                                              MouseDoubleClick="SavedPlatesList_MouseDoubleClick"
+                                             PreviewMouseLeftButtonDown="SavedPlatesList_PreviewMouseLeftButtonDown"
+                                             PreviewMouseMove="SavedPlatesList_PreviewMouseMove"
+                                             AllowDrop="True" DragOver="SavedPlatesList_DragOver" Drop="SavedPlatesList_Drop"
                                              Background="Transparent" BorderThickness="0"
                                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                              AutomationProperties.Name="Placas guardadas">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate>
-                                                <DockPanel>
+                                                <DockPanel Background="Transparent"
+                                                           Tag="{Binding DataContext, ElementName=SavedPlatesList}">
+                                                    <DockPanel.ContextMenu>
+                                                        <ContextMenu>
+                                                            <MenuItem Header="Mostrar"
+                                                                      Command="{Binding PlacementTarget.Tag.ShowSavedNamePlateCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                            <MenuItem Header="Editar"
+                                                                      Command="{Binding PlacementTarget.Tag.EditSavedNamePlateCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                            <Separator/>
+                                                            <MenuItem Header="Subir"
+                                                                      Command="{Binding PlacementTarget.Tag.MoveSavedNamePlateUpCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                            <MenuItem Header="Bajar"
+                                                                      Command="{Binding PlacementTarget.Tag.MoveSavedNamePlateDownCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                        </ContextMenu>
+                                                    </DockPanel.ContextMenu>
                                                     <Button DockPanel.Dock="Right" Content="🗑" FontSize="10" Padding="5,1"
                                                             Style="{StaticResource DarkButton}"
                                                             Command="{Binding DataContext.RemoveSavedNamePlateCommand, ElementName=SavedPlatesList}"
                                                             CommandParameter="{Binding}"
                                                             AutomationProperties.Name="Borrar de la lista"
                                                             ToolTip="Borrar esta placa de la lista"/>
+                                                    <Button DockPanel.Dock="Right" Content="✏" FontSize="10" Padding="5,1" Margin="0,0,4,0"
+                                                            Style="{StaticResource DarkButton}"
+                                                            Command="{Binding DataContext.EditSavedNamePlateCommand, ElementName=SavedPlatesList}"
+                                                            CommandParameter="{Binding}"
+                                                            AutomationProperties.Name="Editar la placa"
+                                                            ToolTip="Cargar esta placa arriba para cambiarla"/>
+                                                    <TextBlock DockPanel.Dock="Right" Text="sólo OBS" FontSize="10"
+                                                               Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center"
+                                                               Margin="0,0,6,0"
+                                                               Visibility="{Binding StreamOnly, Converter={StaticResource BoolToVis}}"/>
                                                     <StackPanel Margin="0,1,6,1">
                                                         <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"
                                                                    TextTrimming="CharacterEllipsis"/>

@@ -1821,10 +1821,87 @@ public partial class MainWindow : Window
     /// <summary>Double click on a saved name plate: it goes on the screen.</summary>
     private void SavedPlatesList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
-        if (DataContext is MainViewModel vm
-            && e.OriginalSource is DependencyObject source
-            && ItemsControl.ContainerFromElement(SavedPlatesList, source) is ListBoxItem { DataContext: EcclesiaCast.Core.Presentation.NamePlate plate })
+        if (DataContext is MainViewModel vm && SavedPlateUnder(e.OriginalSource) is { } plate)
             vm.ShowSavedNamePlateCommand.Execute(plate);
+    }
+
+    /// <summary>
+    /// The saved plate under the mouse; null off the list's rows and on their
+    /// buttons (two quick clicks on ✏ must not put the plate on the screen).
+    /// </summary>
+    private EcclesiaCast.Core.Presentation.NamePlate? SavedPlateUnder(object source)
+    {
+        for (var node = source as DependencyObject; node is not null && node != SavedPlatesList; node = ParentOf(node))
+        {
+            if (node is System.Windows.Controls.Primitives.ButtonBase or System.Windows.Controls.Primitives.ScrollBar)
+                return null;
+            if (node is ListBoxItem { DataContext: EcclesiaCast.Core.Presentation.NamePlate plate })
+                return plate;
+        }
+
+        return null;
+
+        static DependencyObject? ParentOf(DependencyObject node) =>
+            node is System.Windows.Media.Visual
+                ? System.Windows.Media.VisualTreeHelper.GetParent(node)
+                : LogicalTreeHelper.GetParent(node);
+    }
+
+    // ── Ordenar las placas arrastrando ───────────────────────────
+
+    private Point? _plateDragStart;
+    private EcclesiaCast.Core.Presentation.NamePlate? _plateDragItem;
+
+    private void SavedPlatesList_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        _plateDragItem = SavedPlateUnder(e.OriginalSource);
+        _plateDragStart = _plateDragItem is null ? null : e.GetPosition(this);
+    }
+
+    private void SavedPlatesList_PreviewMouseMove(object sender, MouseEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed)
+        {
+            _plateDragStart = null;
+            return;
+        }
+
+        if (_plateDragStart is not Point start || _plateDragItem is not { } plate)
+            return;
+
+        var moved = e.GetPosition(this) - start;
+        if (Math.Abs(moved.X) < SystemParameters.MinimumHorizontalDragDistance * 2
+            && Math.Abs(moved.Y) < SystemParameters.MinimumVerticalDragDistance * 2)
+            return;
+
+        _plateDragStart = null;
+        DragDrop.DoDragDrop(SavedPlatesList,
+            new DataObject(typeof(EcclesiaCast.Core.Presentation.NamePlate), plate), DragDropEffects.Move);
+    }
+
+    private void SavedPlatesList_DragOver(object sender, DragEventArgs e)
+    {
+        e.Effects = e.Data.GetDataPresent(typeof(EcclesiaCast.Core.Presentation.NamePlate))
+            ? DragDropEffects.Move
+            : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    /// <summary>Dropped on a plate it takes its place; below the last one it goes to the end.</summary>
+    private void SavedPlatesList_Drop(object sender, DragEventArgs e)
+    {
+        e.Handled = true;
+        if (DataContext is not MainViewModel vm
+            || e.Data.GetData(typeof(EcclesiaCast.Core.Presentation.NamePlate)) is not EcclesiaCast.Core.Presentation.NamePlate plate)
+            return;
+
+        var target = e.OriginalSource is DependencyObject source
+            ? ItemsControl.ContainerFromElement(SavedPlatesList, source) as ListBoxItem
+            : null;
+        var index = target?.DataContext is EcclesiaCast.Core.Presentation.NamePlate over
+            ? vm.SavedNamePlates.IndexOf(over)
+            : vm.SavedNamePlates.Count - 1;
+        vm.MoveSavedNamePlate(plate, index);
     }
 
     /// <summary>Two quick blinks of the lock, to show where it is.</summary>

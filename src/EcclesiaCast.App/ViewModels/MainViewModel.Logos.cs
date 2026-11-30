@@ -96,9 +96,14 @@ public sealed partial class MainViewModel
 
         // Already on the logo? Switching one for the other is the whole point.
         if (!IsLogoActive)
+        {
             ToggleLogo();
+        }
         else
+        {
+            _presentation.HideNamePlate();
             StatusText = $"Logo: {logo.Name}.";
+        }
     }
 
     /// <summary>

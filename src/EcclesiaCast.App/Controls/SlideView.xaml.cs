@@ -630,7 +630,7 @@ public partial class SlideView : UserControl
     private (int Start, int End)? SpanBetween(Point from, Point to)
     {
         var text = MainTextShown;
-        if (text.Length == 0)
+        if (text.Length == 0 || _wordsCovered)
             return null;
 
         // Painting a selection rebuilds the text, and finding the letter
@@ -1204,6 +1204,7 @@ public partial class SlideView : UserControl
     private FrameworkElement? CopyOfText()
     {
         if (TextLayer.Visibility != Visibility.Visible
+            || _wordsCovered // nobody sees them leave from under a name plate
             || MainText.Inlines.Count == 0
             || EffectiveTransition == SlideTransition.None
             || EffectiveTransitionMs <= 0)
@@ -1236,10 +1237,10 @@ public partial class SlideView : UserControl
         var duration = TimeSpan.FromMilliseconds(EffectiveTransitionMs);
         var ease = new QuadraticEase { EasingMode = EasingMode.EaseIn };
 
-        RootCanvas.Children.Insert(RootCanvas.Children.IndexOf(TextLayer) + 1, copy);
+        WordsLayer.Children.Insert(WordsLayer.Children.IndexOf(TextLayer) + 1, copy);
 
         var fade = new DoubleAnimation(copy.Opacity, 0, duration) { EasingFunction = ease };
-        fade.Completed += (_, _) => RootCanvas.Children.Remove(copy);
+        fade.Completed += (_, _) => WordsLayer.Children.Remove(copy);
 
         copy.RenderTransformOrigin = new Point(0.5, 0.5);
         switch (EffectiveTransition)

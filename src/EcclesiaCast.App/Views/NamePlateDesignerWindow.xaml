@@ -76,7 +76,6 @@
                        Text="Así se ve la placa sobre la pantalla. Los cambios se ven al instante; «Guardar» los deja para todas las placas que usan este estilo."/>
             <Border Background="#0B0D12" CornerRadius="6" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
                 <controls:AspectFitBox AspectRatio="1.7777" MaxBoxHeight="2000" VerticalAlignment="Center" Margin="10">
-                    <!-- Con una letra de ejemplo detrás, como en el proyector -->
                     <controls:SlideView x:Name="Preview"/>
                 </controls:AspectFitBox>
             </Border>
@@ -88,13 +87,6 @@
                 <StackPanel>
                     <TextBlock Text="NOMBRE DEL ESTILO" Style="{StaticResource Section}" Margin="0,8,0,6"/>
                     <TextBox x:Name="NameBox" Style="{StaticResource Field}" TextChanged="Any_Changed"/>
-
-                    <TextBlock Text="DÓNDE SE VE" Style="{StaticResource Section}"/>
-                    <ComboBox x:Name="TargetBox" SelectionChanged="Any_Changed" FontSize="12">
-                        <ComboBoxItem Content="En el proyector y en la transmisión"/>
-                        <ComboBoxItem Content="Sólo en la transmisión (OBS)"/>
-                        <ComboBoxItem Content="Sólo en el proyector"/>
-                    </ComboBox>
 
                     <TextBlock Text="RECUADRO" Style="{StaticResource Section}"/>
                     <DockPanel>

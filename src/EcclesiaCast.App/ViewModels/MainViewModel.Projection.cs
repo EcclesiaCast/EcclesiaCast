@@ -228,7 +228,11 @@ public sealed partial class MainViewModel
         return (lastPart ? matches.LastOrDefault() : matches.FirstOrDefault())?.Index ?? -1;
     }
 
-    private void GoLiveSlide(int index)
+    /// <param name="keepNamePlate">
+    /// True when the live slide is only drawn again (a theme change). Whatever
+    /// the operator projects takes the name plate off, so it is seen at once.
+    /// </param>
+    private void GoLiveSlide(int index, bool keepNamePlate = false)
     {
         if (SelectedDisplay is null)
         {
@@ -282,9 +286,12 @@ public sealed partial class MainViewModel
                 ? Slides.LastOrDefault(s => s.JumpTarget is null)
                 : Slides.FirstOrDefault(s => s.JumpTarget is null);
             if (landing is not null)
-                GoLiveSlide(landing.Index);
+                GoLiveSlide(landing.Index, keepNamePlate);
             return;
         }
+
+        if (!keepNamePlate)
+            _presentation.HideNamePlate();
 
         var cameFromBible = _liveSlideOrigin == SlideOrigin.Bible;
         _liveSlideOrigin = item.Verses is not null ? SlideOrigin.Bible
@@ -375,6 +382,7 @@ public sealed partial class MainViewModel
 
         _liveSlideOrigin = SlideOrigin.QuickText;
         _textLiveTitle = "Texto rápido";
+        _presentation.HideNamePlate();
         _presentation.GoLive(QuickSlide(QuickText.Trim()));
         SyncHighlightBox();
         ShowOutputWindow();
@@ -556,6 +564,8 @@ public sealed partial class MainViewModel
         // With the output off the key turns it on showing what it names; it
         // must not «toggle back» from a state left over from before.
         if (IsProjecting) _presentation.ToggleClear(); else _presentation.ShowState(OutputState.Clear);
+        // Clear, Black and Logo take the name plate off too, from every screen.
+        _presentation.HideNamePlate();
         EnsureOutputOn();
     }
 
@@ -564,6 +574,7 @@ public sealed partial class MainViewModel
     {
         NoteAction("Pantalla negra (Black)");
         if (IsProjecting) _presentation.ToggleBlack(); else _presentation.ShowState(OutputState.Black);
+        _presentation.HideNamePlate();
         EnsureOutputOn();
     }
 
@@ -571,6 +582,7 @@ public sealed partial class MainViewModel
     private void ToggleLogo()
     {
         if (IsProjecting) _presentation.ToggleLogo(); else _presentation.ShowState(OutputState.Logo);
+        _presentation.HideNamePlate();
         EnsureOutputOn();
     }
 

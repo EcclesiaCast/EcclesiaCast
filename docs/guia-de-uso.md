@@ -448,10 +448,23 @@ programa recuerda lo que elijas.
   **Quitar** (Clear no lo saca).
 - **Placas de nombre** («lower third»): escribí el **nombre** y, si querés, el
   **cargo** («Pastor Juan Pérez» / «Predicación») y tocá **Mostrar** (o Enter).
-  Aparece una tarjeta por encima de todo, en el proyector y en la transmisión
-  (dónde y cómo lo dice su **estilo**). En **Dura** elegís cuánto queda: hasta que toques
-  **Quitar**, o 5, 10 o 15 segundos. Cada placa que mostrás queda en la lista de
-  **Guardadas**: el próximo domingo es doble clic y listo; el 🗑 la borra.
+  Aparece una tarjeta en el proyector y en la transmisión. En **Dura** elegís cuánto
+  queda: hasta que toques **Quitar**, o 5, 10 o 15 segundos.
+  La placa **nunca tapa la letra ni el versículo**: mientras está, lo escrito (la
+  canción, la Biblia o el texto rápido) se esconde, y vuelve cuando la placa se va. Si
+  mientras tanto proyectás otra diapositiva o un texto rápido, la placa se va sola y se
+  ve lo que elegiste. **Clear**, **Black** y **Logo** también la sacan de todas las
+  pantallas; después podés mostrar otra encima, y cuando se va queda lo que diga el
+  botón.
+  Con la casilla **Esta placa sólo en la transmisión** sale sólo en OBS o vMix, y el
+  proyector sigue con su letra; se guarda con la placa. **Todas sólo en la
+  transmisión**, arriba de la lista, hace lo mismo con todas.
+  Cada placa que mostrás o guardás queda en la lista de **Guardadas**: el próximo
+  domingo es **doble clic** y listo, sin tocar lo que estés escribiendo. La lista queda
+  **en tu orden**: las nuevas entran arriba, usarlas no las mueve, y las acomodás
+  arrastrándolas (o con clic derecho, «Subir» y «Bajar»). El **✏** carga una placa en
+  los campos para cambiarla (**Guardar** la actualiza en su lugar), el 🗑 la borra y
+  **Limpiar** vacía lo escrito sin borrar ninguna guardada.
   Con **Elegir…** le ponés una **imagen o un video corto** al costado (uno de tus
   logos o cualquier archivo de la computadora; el video va en bucle y sin sonido),
   **a la izquierda o a la derecha** del texto (el botón «◧» / «◨» la cambia de lado; un logo apaisado queda ancho; para OBS el
@@ -460,8 +473,7 @@ programa recuerda lo que elijas.
   solo en un video corto y se mueve.
   En **Estilo** elegís cómo se ve: Clásica, Moderna, Noticias, Vidrio, Mínima, Centrada o
   los que hagas vos. **✏ Diseñar…** abre la ventana «Estilos de placa», con la placa a la
-  vista mientras cambiás: si se ve en el proyector y en la transmisión, **sólo en la
-  transmisión (OBS)** o sólo en el proyector; color, opacidad y esquinas del recuadro;
+  vista mientras cambiás: color, opacidad y esquinas del recuadro;
   **ancho y alto** (0 = que se acomode a las palabras); la franja de color (dónde, color y
   grosor, o el nombre sobre un bloque de ese color); tipografía, tamaños y colores del
   nombre y del cargo; negrita, mayúsculas y sombra; el lugar (abajo a la izquierda, al

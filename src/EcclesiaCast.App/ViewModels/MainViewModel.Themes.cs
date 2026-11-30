@@ -177,7 +177,7 @@ public sealed partial class MainViewModel
         }
 
         if (index >= 0)
-            GoLiveSlide(index);
+            GoLiveSlide(index, keepNamePlate: true);
     }
 
     /// <summary>Where a song slide sits: the place of its section among the song's and the piece of that section it is.</summary>

@@ -98,6 +98,12 @@ public static class OutputPage
             /* The card's height, and the width its shape asks for (a wide logo stays wide). */
             #nplateMedia img, #nplateMedia video { height: 13.7vh; width: auto; max-width: 48vh; object-fit: contain; }
             #nplate.fuera { opacity: 0; }
+            /* A plate never lies over the words: a page that draws it keeps them
+               back while it is up and until it has finished leaving. (A page that
+               draws no plate, like «?formato=no», keeps its words.) */
+            #stage, #canvas, #caption { transition: opacity .2s; }
+            body.tapado #stage, body.tapado #sgrad, body.tapado #canvas,
+            body.tapado #caption { opacity: 0 !important; }
             #nplate.mov-lado.fuera { transform: translateX(var(--dx)); }
             #nplate.mov-abajo.fuera { transform: translateY(8.3vh); }
             #nplate.mov-persiana.fuera { clip-path: inset(0 100% 0 0); }
@@ -495,6 +501,7 @@ public static class OutputPage
               if (on) {
                 clearTimeout(nplateTimer);
                 nplateTimer = 0;
+                document.body.classList.add('tapado');
                 if (st) { nplateStyle = st; stylePlate(st); }
                 nplateName.textContent = s.plateName || '';
                 nplateRole.textContent = s.plateRole || '';
@@ -521,6 +528,7 @@ public static class OutputPage
                   nplateTimer = 0;
                   nplateMedia.innerHTML = '';
                   nplateMediaKey = '';
+                  document.body.classList.remove('tapado');
                 }, ms + 30);
               }
             }

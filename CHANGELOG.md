@@ -7,6 +7,21 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Cambiado
 
+- **Las placas de nombre ya no tapan la Biblia ni las canciones.** Mientras hay una placa, la letra,
+  el versículo o el texto rápido se esconden, y vuelven cuando la placa se va. Pasa en cada salida
+  donde la placa se ve: una placa sólo para la transmisión no cambia el proyector. Si proyectás
+  otra cosa escrita, la placa se va sola para que se vea enseguida.
+- **Clear, Black y Logo sacan la placa** de todas las pantallas, con su animación de salida.
+  Después podés mostrar otra encima, y al irse queda lo que diga el botón.
+- **Placas guardadas en tu orden:** usarlas ya no las mueve. Se ordenan arrastrando (o con clic
+  derecho, «Subir» y «Bajar») y las nuevas entran arriba.
+- **Un clic en una placa guardada ya no la carga en los campos**, y el doble clic la muestra sin
+  tocar lo que estás escribiendo. Para cambiarla está el lápiz **✏**, que la actualiza en su lugar.
+- **«Limpiar»** vacía lo escrito en la placa sin borrar las guardadas.
+- **«Sólo en la transmisión» a la vista:** en la pestaña Placas, una casilla para cada placa y otra
+  para todas. Se sacó de «✏ Diseñar…», que lo decidía por estilo, y ya no está «sólo en el
+  proyector»: esas placas ahora salen también en la transmisión. Las placas de un estilo que era
+  sólo para la transmisión quedan marcadas solas.
 - **Miniaturas al elegir un fondo:** en «Elegir un fondo de la biblioteca» (de las canciones y de
   la Biblia), cada fondo se ve en chico al lado de su nombre. Los videos llevan ▶.
 - Los botones «Fondo: …» y «Biblia: …» muestran la miniatura del fondo elegido.

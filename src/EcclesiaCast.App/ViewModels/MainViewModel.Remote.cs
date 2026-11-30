@@ -278,7 +278,7 @@ public sealed partial class MainViewModel
 
         // The name plate goes where the «aviso al pie» goes: the page with
         // everything and the announcements page.
-        var plate = overlays && IsProjecting && _presentation.NamePlate is { Look.OnStream: true } shown ? shown : null;
+        var plate = overlays && IsProjecting ? _presentation.NamePlate : null;
         var plateFile = plate is null ? null : ((IRemoteHost)this).GetNamePlateFile();
 
         return new RemoteOutput(
@@ -311,8 +311,6 @@ public sealed partial class MainViewModel
                 OnAirSource.Bible => slide?.Caption ?? string.Empty,
                 _ => string.Empty,
             },
-            // The name plate goes where the «aviso al pie» goes: the page with
-            // everything and the announcements page.
             PlateName: plate?.Name ?? string.Empty,
             PlateRole: plate?.Role ?? string.Empty,
             PlateImage: plateFile is null ? string.Empty : NamePlateMedia.IsVideo(plateFile) ? "video" : "imagen",
