@@ -13,6 +13,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   las del proyector: la letra entra con fundido, subiendo o deslizándose, y hay tiempos separados
   para la letra, las imágenes y videos, y el aviso al pie con la cuenta regresiva. Mientras no
   cambies nada, la transmisión se ve como antes.
+- **El resumen de uso de los comentarios ayuda más a encontrar las fallas:** ahora lleva el tipo de
+  cada error y en qué parte del programa pasó, también los que lo cierran, avisa si la vez anterior
+  se cerró mal y suma procesador, memoria, placa de video y pantallas. Sigue siendo opcional y se
+  puede leer entero antes de enviar.
 
 ### Cambiado
 
@@ -53,6 +57,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **La dirección con todo (`/salida`) ahora muestra las imágenes y los videos** que están solos en
   pantalla (de las pestañas tildadas). Y cuando uno tapa la letra en el proyector, la transmisión
   ya no deja la letra puesta.
+- **El resumen de uso ya no puede llevar nombres de archivos ni de canciones.** Antes mandaba las
+  líneas de error del registro tal cual, y algunas nombraban el archivo o la canción que había
+  fallado.
 
 ## [1.5.0] - 2026-11-26
 

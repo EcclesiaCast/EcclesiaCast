@@ -83,13 +83,32 @@ Resuelto por Claude, a confirmar en la prueba:
 
 ## Tanda 4: reportes y fallas
 
-- [ ] **F36.** El resumen de uso guarda sólo la primera línea del error (`RecentErrors.cs`): sumar
-      el tipo de error y dónde ocurrió, sin datos personales.
-- [ ] **F35.** El resumen sólo toma `[ERR]`, así que los fatales (`[FTL]`) no viajan. Incluirlos y
-      avisar si la vez anterior se cerró mal.
+**Programada el 30/11** salvo F23 (compila y pasan las pruebas; la lectura de la computadora y la
+anotación de errores se probaron en esta PC con un banco sin ventanas). Se tilda cuando Alexis la
+pruebe.
+
+- [ ] **F36.** El resumen de uso guardaba sólo la primera línea del error: sumar el tipo de error y
+      dónde ocurrió, sin datos personales.
+- [ ] **F35.** El resumen sólo tomaba `[ERR]`, así que los fatales (`[FTL]`) no viajaban.
+      Incluirlos y avisar si la vez anterior se cerró mal.
 - [ ] **F33 y F34.** Sumar al resumen procesador, memoria, placa de video y pantallas.
-- [ ] **F23.** Control remoto en iPhone. Alexis cree que no estaban en la misma red y lo va a
-      probar. Según salga, mostrar en la ventana del celular qué revisar.
+- [ ] **F23. Pendiente:** control remoto en iPhone. Alexis cree que no estaban en la misma red; al
+      30/11 todavía no lo había probado. Según salga, mostrar en la ventana del celular qué revisar.
+
+Resuelto por Claude, a confirmar en la prueba:
+
+- El resumen ya no copia líneas del registro (algunas nombraban archivos o canciones). Los errores
+  se anotan aparte, en `logs\errores-resumen.jsonl`: la frase fija del código, con los huecos sin
+  llenar (`{Path}`, `{Title}`; sólo se completan números y sí/no), el tipo, las causas y los
+  métodos. El mensaje de la excepción no va. `RecentErrors.cs` se borró.
+- Un error repetido ocupa un lugar y dice cuántas veces. Van los 5 últimos y siempre el último
+  fatal. Cada uno lleva fecha y versión.
+- Los errores que quedaron en el registro con versiones anteriores no viajan: la lista empieza
+  vacía al actualizar.
+- «La vez anterior se cerró mal» también queda anotado en el registro. Una caída del motor de
+  video puede no dejar error fatal: ahí sólo queda este aviso.
+- Se actualizaron `docs/privacidad.md` (no tenía la fila de comentarios) y
+  `sitio/privacidad.html`.
 
 ## Tanda 5: Biblia
 

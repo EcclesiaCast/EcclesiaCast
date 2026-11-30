@@ -1,4 +1,3 @@
-using System.IO;
 using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -47,10 +46,10 @@ public partial class FeedbackWindow : Window
         _settings = settings;
         _reason = reason;
 
-        var errors = RecentErrors.Read(
-            Path.Combine(dataDir, "logs"),
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
-        _summary = stats.BuildSummary(AppInfo.Version, RuntimeInformation.OSDescription, sessionMinutes, errors);
+        var errors = new ErrorJournal(ErrorJournalSink.FilePath(dataDir)).Latest();
+        _summary = stats.BuildSummary(
+            AppInfo.Version, RuntimeInformation.OSDescription, ComputerInfoReader.Read(), sessionMinutes,
+            FeedbackCoordinator.LastRunCrashed, errors);
         SummaryBox.Text = _summary;
 
         foreach (var kind in FeedbackForm.Kinds)

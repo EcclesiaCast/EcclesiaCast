@@ -47,7 +47,7 @@
 
         <CheckBox x:Name="AttachCheck" Foreground="White" FontSize="13" Margin="0,16,0,0"
                   Content="Adjuntar el resumen de uso"
-                  ToolTip="Cuántas veces abriste el programa, la versión y los últimos errores. No incluye canciones, nombres ni archivos tuyos."/>
+                  ToolTip="Cuántas veces abriste el programa, la versión, datos de la computadora y los últimos errores. No incluye canciones, nombres ni archivos tuyos."/>
         <TextBlock FontSize="12" Foreground="{StaticResource FaintBrush}" TextWrapping="Wrap" Margin="22,2,0,0">
             <Run Text="Nos ayuda a entender cuánto y cómo se usa. "/>
             <Hyperlink x:Name="PreviewLink" Click="Preview_Click" Foreground="{StaticResource AccentBrush}">Ver qué se envía</Hyperlink>
