@@ -428,6 +428,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         LoadSlidesOrderLock();
         LoadNamePlates();
         SyncBibleSplit();
+        LoadPreviewBeforeProject();
         LoadLowPerformance();
         LoadOutputVolume();
         LoadMeetingSections();

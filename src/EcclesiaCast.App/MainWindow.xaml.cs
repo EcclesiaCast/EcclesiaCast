@@ -696,7 +696,7 @@ public partial class MainWindow : Window
         if (vm.ClickMedia(media,
                 ctrl: modifiers.HasFlag(ModifierKeys.Control),
                 shift: modifiers.HasFlag(ModifierKeys.Shift)))
-            vm.ApplyBackgroundCommand.Execute(media);
+            vm.ClickMediaCard(media);
     }
 
     /// <summary>Right click on a card that is not picked picks only it, so the menu acts on what was clicked.</summary>
@@ -1535,6 +1535,17 @@ public partial class MainWindow : Window
     private void SlideCard_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         _slideDragItem = (sender as FrameworkElement)?.DataContext as SlideItemViewModel;
+
+        // «Ver antes de proyectar»: the second click of a double click projects.
+        if (e.ClickCount == 2 && _slideDragItem is { } twice
+            && DataContext is MainViewModel vm && vm.ConfirmSlide(twice))
+        {
+            _slideDragItem = null;
+            _slideDragStart = null;
+            e.Handled = true;
+            return;
+        }
+
         _slideDragStart = e.GetPosition(this);
     }
 
@@ -2112,12 +2123,84 @@ public partial class MainWindow : Window
         }, DispatcherPriority.Background);
     }
 
+    /// <summary>The same double click on the verse buttons of the Bible.</summary>
+    private void VerseButton_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ClickCount == 2
+            && DataContext is MainViewModel vm
+            && sender is FrameworkElement { DataContext: VerseOption verse }
+            && vm.ConfirmVerse(verse))
+            e.Handled = true;
+    }
+
+    // ── Ver antes de proyectar ───────────────────────────────────
+
+    /// <summary>
+    /// Turned on (menu or box under the slides) with the PREVIEW out of sight:
+    /// without it the option shows nothing, so the operator is asked.
+    /// </summary>
+    private void PreviewFirst_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel { PreviewBeforeProject: true } vm)
+            return;
+
+        // Merged, it is a tab that is not on show; split, its box can be showing the stage.
+        var hidden = _outputSplit ? vm.PreviewShowsStage : vm.MergedTab != 1;
+        if (!hidden)
+            return;
+
+        var question = new Views.ChoiceWindow(
+            "Ver antes de proyectar",
+            _outputSplit
+                ? "El PREVIEW está mostrando el escenario, así que no vas a ver las diapositivas antes de proyectarlas. ¿Querés mostrarlas?"
+                : "El PREVIEW está escondido: comparte el recuadro con LIVE. ¿Querés mostrarlo? Quedan separados en dos recuadros y se ven a la vez (se vuelve atrás en Ver → Separar el PREVIEW del LIVE).",
+            [_outputSplit ? "Sí, mostrar las diapositivas" : "Sí, mostrar el PREVIEW", "No, dejarlo como está"])
+        {
+            Owner = this,
+        };
+        if (question.ShowDialog() != true || question.Chosen != 0)
+            return;
+
+        vm.PreviewShowsStage = false;
+        if (!_outputSplit)
+            ChangeLayout(() => _outputSplit = true);
+    }
+
+    /// <summary>
+    /// Enter, with «Ver antes de proyectar» on: projects what the PREVIEW
+    /// shows. Only from the slides themselves; in a box, a list or on any other
+    /// button, Enter keeps doing what it does there.
+    /// </summary>
+    private bool ConfirmPreviewWithEnter(KeyEventArgs e, MainViewModel vm)
+    {
+        if (!vm.PreviewBeforeProject || Keyboard.Modifiers != ModifierKeys.None || e.IsRepeat)
+            return false;
+
+        return e.OriginalSource switch
+        {
+            // On the marked card, or on the one the focus was left on after projecting it.
+            System.Windows.Controls.Button { DataContext: SlideItemViewModel card } =>
+                card.IsLive ? vm.ConfirmPreviewedSlide() : vm.ConfirmSlide(card),
+            System.Windows.Controls.Button { DataContext: VerseOption verse } => vm.ConfirmVerse(verse),
+            var source when ReferenceEquals(source, this) || ReferenceEquals(source, SlidesScroll) =>
+                vm.ConfirmPreviewedSlide(),
+            _ => false,
+        };
+    }
+
     // Arrow keys must be intercepted before WPF's directional focus
     // navigation consumes them (it moves focus between slide cards and
     // the event never reaches the window's input bindings).
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
         base.OnPreviewKeyDown(e);
+
+        if (!e.Handled && e.Key == Key.Enter && DataContext is MainViewModel enterVm
+            && ConfirmPreviewWithEnter(e, enterVm))
+        {
+            e.Handled = true;
+            return;
+        }
 
         if (e.Handled || (e.Key != Key.Left && e.Key != Key.Right))
             return;

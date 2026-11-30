@@ -7,6 +7,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Tres transiciones por tema, cada una por separado:** la **entrada** (la primera diapositiva,
+  cuando no había letra en pantalla), el cambio **entre diapositivas** y la **salida**. Cada una con
+  su tipo y su duración, en los temas de Biblia y en los de canciones (🎨 Temas → Transición). Tus
+  temas quedan como estaban: arrancan con las tres iguales a la que tenían.
+- **«Ver antes de proyectar»**, una opción apagada de fábrica (casilla al pie de las diapositivas,
+  o menú Proyección): un clic en un versículo, una parte de una canción o una página sólo la muestra
+  en PREVIEW, y se proyecta con **doble clic o Enter**. Las flechas siguen pasando lo que está en
+  pantalla. Si el PREVIEW está escondido, al prenderla el programa pregunta si querés mostrarlo.
 - **Dirección `/salida/placas`** para OBS y vMix: las placas de nombre en su propia capa (botón
   «Copiar: Placas»). En OBS va arriba de las otras.
 - **Transiciones de la transmisión** (Transmisión → «Transiciones de la transmisión…»), aparte de

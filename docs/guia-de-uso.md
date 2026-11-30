@@ -57,7 +57,8 @@ de la iglesia, que ya viene con vocabulario bíblico. (Necesita el corrector de
 español de Windows, que viene instalado con el idioma.)
 
 **Proyectar:** clic en una diapositiva, o doble clic en la canción para empezar
-desde la primera. Las flechas **←→** navegan en vivo.
+desde la primera. Las flechas **←→** navegan en vivo. Si preferís mirarla antes,
+prendé **Ver antes de proyectar** (ver *Durante el servicio*).
 
 ### Arriba de las diapositivas de una canción
 
@@ -340,11 +341,17 @@ Botón **🎨 Temas** en la barra superior:
 
 - Editás tipografía, tamaño (con **auto-ajuste**: si un versículo no entra, se
   achica solo), negrita/cursiva, color, alineación, márgenes e interlineado.
-- **Transición** («Cómo entra y sale la diapositiva»): sin transición (corte),
-  fundido, de costado (entra por la derecha), hacia arriba (entra por abajo) o
-  se acomoda (zoom), con su duración en segundos. **▶ Ver ejemplo** la muestra
-  en la vista previa. Como es parte del tema, podés tener las canciones con
-  fundido y la Biblia con corte seco.
+- **Transición**: son **tres, cada una por separado**. **Entrada** es cómo
+  aparece la primera diapositiva, cuando no había letra en pantalla (al empezar
+  una lectura o una canción, o al volver de *Clear*, *Black* o *Logo*). **Entre
+  diapositivas** es cómo pasa de un versículo o una parte de la canción a la que
+  sigue. **Salida** es cómo se va la letra con *Clear* o *Logo*. Al pasar de una
+  canción a la Biblia (o al revés), lo que estaba se va con su salida y lo nuevo
+  llega con su entrada. Cada una puede ser sin transición (corte), fundido, de
+  costado, hacia arriba o zoom, con su duración en segundos. **▶ Ver ejemplo**
+  muestra las tres seguidas en la vista previa. Como son parte del tema, podés
+  tener las canciones con fundido y la Biblia con corte seco. *Black* tiene su
+  propio tiempo (**Proyección → Transiciones…**), igual que la transmisión.
 - **Uso de mayúsculas**: como está escrito, TODAS MAYÚSCULAS, Cada Palabra,
   como oración o todas minúsculas — cambia lo proyectado sin tocar el texto
   guardado.
@@ -413,6 +420,25 @@ Con un video en pantalla, sus botones se ven tanto en LIVE como en PREVIEW. Si
 preferís dos recuadros, uno arriba del otro, tildá **Ver → Separar el PREVIEW
 del LIVE** (ahí, PREVIEW sigue teniendo su **Siguiente / Escenario**); el
 programa recuerda lo que elijas.
+
+**Ver antes de proyectar** (la casilla al pie de las diapositivas, o
+**Proyección → Ver antes de proyectar**) viene apagada. Prendida:
+
+- **Un clic** en un versículo, una parte de una canción o una página de una
+  presentación sólo la muestra en **PREVIEW**: en pantalla no cambia nada. La
+  tarjeta queda marcada en azul. Vale también para los botones con el número de
+  versículo y para las páginas tocadas en la barra de medios.
+- **Doble clic o Enter** la proyecta.
+- **Las flechas** siguen como siempre: con una diapositiva en vivo, pasan a la
+  que sigue o a la anterior en pantalla.
+- Lo que ya pedía más que un clic proyecta igual que antes: el doble clic en una
+  canción, la playlist, el historial o un resultado de la Biblia, y el Enter de
+  los buscadores. El celular y «Seguir la canción» tampoco esperan.
+- Si al prenderla el PREVIEW está escondido (es una pestaña junto a LIVE, o está
+  mostrando el escenario), el programa pregunta si querés mostrarlo. Si decís
+  que sí, LIVE y PREVIEW quedan en dos recuadros.
+- El PREVIEW muestra el fondo que está puesto: si al proyectar entra el fondo
+  propio de la canción o de la Biblia, ese cambio se ve recién en pantalla.
 
 | Atajo | Qué hace |
 |---|---|

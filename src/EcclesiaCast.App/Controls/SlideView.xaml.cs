@@ -315,9 +315,13 @@ public partial class SlideView : UserControl
     {
         _selection = null;
 
-        // The words on screen leave the way the new ones arrive; a copy of
-        // them is taken before the new slide overwrites the text.
-        var leaving = AnimateTransitions && State == OutputState.Content ? CopyOfText() : null;
+        // Which of the theme's three transitions this is depends on what was
+        // written before. The copy of those words is taken before the new
+        // slide overwrites them.
+        var change = TextTransitions.Between(_renderedSlide, Slide);
+        _renderedSlide = Slide;
+        var leaveWith = change.Leave ?? default;
+        var leaving = AnimateTransitions && State == OutputState.Content ? CopyOfText(leaveWith) : null;
 
         ApplyTheme();
         RenderText();
@@ -325,12 +329,16 @@ public partial class SlideView : UserControl
 
         if (AnimateTransitions && State == OutputState.Content)
         {
-            TransitionIn(TextLayer);
-            TransitionIn(ExtraBoxLayer);
+            var arriveWith = change.Arrive ?? default;
+            TransitionIn(TextLayer, arriveWith);
+            TransitionIn(ExtraBoxLayer, arriveWith);
             if (leaving is not null)
-                TransitionOut(leaving);
+                TransitionOut(leaving, leaveWith);
         }
     }
+
+    /// <summary>The slide whose words were drawn last: what the next change starts from.</summary>
+    private SlideContent? _renderedSlide;
 
     // ── Tema ─────────────────────────────────────────────────────
 
@@ -885,11 +893,12 @@ public partial class SlideView : UserControl
     private void OnStateChanged(OutputState previous)
     {
         // Clearing the words (or covering them with the logo) takes them off
-        // the way they would leave for the next slide. Black has its own fade.
+        // with the theme's exit. Black has its own fade.
+        var exit = TextTransitions.Exit(CurrentTheme);
         var leaving = AnimateTransitions
             && previous == OutputState.Content
             && State is OutputState.Clear or OutputState.Logo
-                ? CopyOfText()
+                ? CopyOfText(exit)
                 : null;
 
         var contentVisible = State == OutputState.Content ? Visibility.Visible : Visibility.Hidden;
@@ -914,11 +923,13 @@ public partial class SlideView : UserControl
 
             if (State == OutputState.Content)
             {
-                TransitionIn(TextLayer);
-                TransitionIn(ExtraBoxLayer);
+                // Back from Clear, Black or Logo: no words were in sight.
+                var entrance = TextTransitions.Entrance(CurrentTheme);
+                TransitionIn(TextLayer, entrance);
+                TransitionIn(ExtraBoxLayer, entrance);
             }
             if (leaving is not null)
-                TransitionOut(leaving);
+                TransitionOut(leaving, exit);
         }
         else
         {
@@ -1129,22 +1140,17 @@ public partial class SlideView : UserControl
         element.BeginAnimation(OpacityProperty, fade);
     }
 
-    // ── Transición entre diapositivas ────────────────────────────
-
-    private SlideTransition EffectiveTransition => CurrentTheme.Transition;
-
-    /// <summary>Clamped: a transition longer than five seconds outlasts the change it covers.</summary>
-    private double EffectiveTransitionMs => Math.Clamp(CurrentTheme.TransitionMs, 0, 5000);
+    // ── Transiciones del texto ───────────────────────────────────
 
     /// <summary>
     /// Brings the words in the way the theme asks. Each theme carries its own,
     /// so a church can have the songs fade and the Bible cut — reading a verse
     /// is a different act from following a lyric.
     /// </summary>
-    private void TransitionIn(FrameworkElement element)
+    private void TransitionIn(FrameworkElement element, TextMove how)
     {
-        var duration = TimeSpan.FromMilliseconds(EffectiveTransitionMs);
-        var transition = EffectiveTransition;
+        var duration = TimeSpan.FromMilliseconds(how.Milliseconds);
+        var transition = how.Kind;
 
         // Whatever an earlier transition left behind has to go, or a theme
         // switched mid-service would keep sliding a slide that should cut.
@@ -1152,7 +1158,7 @@ public partial class SlideView : UserControl
         element.RenderTransform = System.Windows.Media.Transform.Identity;
         element.Opacity = 1;
 
-        if (transition == SlideTransition.None || EffectiveTransitionMs <= 0)
+        if (how.IsCut)
             return;
 
         var ease = new QuadraticEase { EasingMode = EasingMode.EaseOut };
@@ -1197,17 +1203,16 @@ public partial class SlideView : UserControl
     }
 
     /// <summary>
-    /// A still copy of the words on screen, to take them off with the same
-    /// movement the next ones arrive with. Null when there is nothing to see
-    /// leave, or when the theme cuts.
+    /// A still copy of the words on screen, to take them off with
+    /// <paramref name="how"/>. Null when there is nothing to see leave, or
+    /// when it is a cut.
     /// </summary>
-    private FrameworkElement? CopyOfText()
+    private FrameworkElement? CopyOfText(TextMove how)
     {
         if (TextLayer.Visibility != Visibility.Visible
             || _wordsCovered // nobody sees them leave from under a name plate
             || MainText.Inlines.Count == 0
-            || EffectiveTransition == SlideTransition.None
-            || EffectiveTransitionMs <= 0)
+            || how.IsCut)
             return null;
 
         try
@@ -1232,9 +1237,9 @@ public partial class SlideView : UserControl
     /// opposite way to the arrival (out to the left, up, or shrinking a
     /// little), then goes away.
     /// </summary>
-    private void TransitionOut(FrameworkElement copy)
+    private void TransitionOut(FrameworkElement copy, TextMove how)
     {
-        var duration = TimeSpan.FromMilliseconds(EffectiveTransitionMs);
+        var duration = TimeSpan.FromMilliseconds(how.Milliseconds);
         var ease = new QuadraticEase { EasingMode = EasingMode.EaseIn };
 
         WordsLayer.Children.Insert(WordsLayer.Children.IndexOf(TextLayer) + 1, copy);
@@ -1243,7 +1248,7 @@ public partial class SlideView : UserControl
         fade.Completed += (_, _) => WordsLayer.Children.Remove(copy);
 
         copy.RenderTransformOrigin = new Point(0.5, 0.5);
-        switch (EffectiveTransition)
+        switch (how.Kind)
         {
             case SlideTransition.SlideLeft:
             {

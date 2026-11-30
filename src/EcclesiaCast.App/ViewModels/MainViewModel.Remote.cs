@@ -201,7 +201,10 @@ public sealed partial class MainViewModel
             // A page (or a media) on the air shows as its poster on the phone,
             // not as the words that were up before it.
             LiveMediaId: OnAir is OnAirSource.Presentation or OnAirSource.Media && LiveMediaId > 0 ? LiveMediaId : null,
-            NextMediaId: IsPresentationOpen ? PreviewPageMedia?.Id : null,
+            // The page that follows the live one, not one the operator is only looking at.
+            NextMediaId: !IsPresentationOpen ? null
+                : LiveSlideIndex >= 0 ? Slides.ElementAtOrDefault(LiveSlideIndex + 1)?.Page?.Id
+                : PreviewPageMedia?.Id,
             BibleSplit: IsBibleOpen && CanSplitBibleVerses
                 ? new RemoteBibleSplit(BibleSplitOn, (int)BibleSplitChars)
                 : null);

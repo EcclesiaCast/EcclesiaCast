@@ -327,6 +327,10 @@
             <MenuItem x:Name="MenuProjection" Header="_Proyección">
                 <MenuItem Header="Poner en vivo / apagar la salida" Command="{Binding ToggleOutputCommand}"/>
                 <Separator/>
+                <MenuItem Header="Ver antes de proyectar" IsCheckable="True"
+                          IsChecked="{Binding PreviewBeforeProject}" Click="PreviewFirst_Click"
+                          ToolTip="Un clic en una diapositiva sólo la muestra en PREVIEW; se proyecta con doble clic o Enter."/>
+                <Separator/>
                 <MenuItem Header="Black" InputGestureText="F1" Command="{Binding ToggleBlackCommand}"/>
                 <MenuItem Header="Clear" InputGestureText="F2" Command="{Binding ToggleClearCommand}"/>
                 <MenuItem Header="Logo" InputGestureText="F3" Command="{Binding ToggleLogoCommand}"/>
@@ -1414,7 +1418,8 @@
                                                                         Padding="0" FontSize="11"
                                                                         Command="{Binding DataContext.SelectVerseCommand, ElementName=BibleGridHost}"
                                                                         CommandParameter="{Binding}"
-                                                                        ToolTip="Proyecta este versículo">
+                                                                        PreviewMouseLeftButtonDown="VerseButton_PreviewMouseLeftButtonDown"
+                                                                        ToolTip="{Binding DataContext.VerseButtonHint, ElementName=BibleGridHost}">
                                                                     <Button.Style>
                                                                         <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
                                                                             <Style.Triggers>
@@ -1885,11 +1890,15 @@
                             BorderBrush="{StaticResource LineBrush}"
                             BorderThickness="0,1,0,0">
                         <Grid>
-                            <TextBlock Text="Elegí una canción o buscá un pasaje bíblico (ej. &quot;Juan 3:16&quot;)&#10;y sus diapositivas aparecen acá.&#10;&#10;Clic en una diapositiva la proyecta · doble clic en la lista arranca desde la primera&#10;· flechas ←→ navegan en vivo.">
+                            <TextBlock>
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock" BasedOn="{StaticResource PlaceholderText}">
                                         <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Setter Property="Text" Value="Elegí una canción o buscá un pasaje bíblico (ej. &quot;Juan 3:16&quot;)&#10;y sus diapositivas aparecen acá.&#10;&#10;Clic en una diapositiva la proyecta · doble clic en la lista arranca desde la primera&#10;· flechas ←→ navegan en vivo."/>
                                         <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PreviewBeforeProject}" Value="True">
+                                                <Setter Property="Text" Value="Elegí una canción o buscá un pasaje bíblico (ej. &quot;Juan 3:16&quot;)&#10;y sus diapositivas aparecen acá.&#10;&#10;Clic en una diapositiva la muestra en PREVIEW · doble clic o Enter la proyecta&#10;· flechas ←→ navegan en vivo."/>
+                                            </DataTrigger>
                                             <DataTrigger Binding="{Binding HasSlides}" Value="False">
                                                 <Setter Property="Visibility" Value="Visible"/>
                                             </DataTrigger>
@@ -2065,15 +2074,20 @@
                          vivo y cerrada sigue ahí, invisible: ver SyncWebPanel. -->
                     <!-- Tamaño de las diapositivas: al pie de la grilla. Sólo cambia cómo se
                          ven las tarjetas; Ctrl + rueda del mouse hace lo mismo. -->
-                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right"
-                                Margin="12,0,12,8">
-                        <TextBlock Text="🔍" FontSize="12" Foreground="{StaticResource MutedBrush}"
-                                   VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <Slider Width="110" Minimum="0.6" Maximum="1.8" TickFrequency="0.1"
-                                IsSnapToTickEnabled="True" Value="{Binding SlideCardScale}"
-                                AutomationProperties.Name="Tamaño de las diapositivas"
-                                ToolTip="Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla."/>
-                    </StackPanel>
+                    <DockPanel Grid.Row="2" Margin="12,0,12,8" LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <TextBlock Text="🔍" FontSize="12" Foreground="{StaticResource MutedBrush}"
+                                       VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <Slider Width="110" Minimum="0.6" Maximum="1.8" TickFrequency="0.1"
+                                    IsSnapToTickEnabled="True" Value="{Binding SlideCardScale}"
+                                    AutomationProperties.Name="Tamaño de las diapositivas"
+                                    ToolTip="Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla."/>
+                        </StackPanel>
+                        <CheckBox x:Name="PreviewFirstCheck" DockPanel.Dock="Left" Content="Ver antes de proyectar"
+                                  FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                                  IsChecked="{Binding PreviewBeforeProject}" Click="PreviewFirst_Click"
+                                  ToolTip="Prendido: un clic en una diapositiva sólo la muestra en PREVIEW, y se proyecta con doble clic o Enter. Las flechas siguen pasando lo que está en pantalla."/>
+                    </DockPanel>
                     <controls:WebPanel x:Name="WebPanelView" Grid.RowSpan="3" Visibility="Collapsed"/>
                 </Grid>
             </Border>

@@ -775,30 +775,70 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <!-- 4 · Transición -->
+                        <!-- 4 · Transición: tres por separado -->
                         <StackPanel Visibility="{Binding SectionIndex, Converter={StaticResource IndexToVis}, ConverterParameter=4}">
-                            <TextBlock Text="Cómo entra y sale la diapositiva" Style="{StaticResource FieldLabel}" Margin="0,4,0,4"/>
-                            <ComboBox SelectedIndex="{Binding TransitionIndex}" FontSize="12"
-                                      ToolTip="Cada tema tiene la suya: las canciones pueden fundir y la Biblia cortar">
+                            <TextBlock Text="Entrada" Style="{StaticResource GroupTitle}"/>
+                            <ComboBox SelectedIndex="{Binding EnterTransitionIndex}" FontSize="12"
+                                      AutomationProperties.Name="Entrada: cómo"
+                                      ToolTip="Cómo aparece la letra cuando no había nada escrito: al empezar, o al volver de Clear, Black o Logo">
                                 <ComboBoxItem Content="Sin transición (corte)"/>
                                 <ComboBoxItem Content="Fundido"/>
                                 <ComboBoxItem Content="De costado (entra por la derecha)"/>
                                 <ComboBoxItem Content="Hacia arriba (entra por abajo)"/>
                                 <ComboBoxItem Content="Se acomoda (zoom)"/>
                             </ComboBox>
-                            <TextBlock Text="Cuánto dura" Style="{StaticResource FieldLabel}"/>
-                            <StackPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                                 <controls:NumericField Minimum="0" Maximum="5" Step="0.1" Decimals="2"
-                                                       Value="{Binding TransitionSeconds}"
-                                                       ToolTip="En segundos. 0,28 es el fundido de siempre; más de 0,5 se siente lento"/>
+                                                       Value="{Binding EnterTransitionSeconds}"
+                                                       AutomationProperties.Name="Entrada: cuánto dura"
+                                                       ToolTip="Cuánto dura, en segundos. 0,28 es el fundido de siempre; más de 0,5 se siente lento"/>
                                 <TextBlock Text="segundos" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"
                                            Foreground="{StaticResource MutedBrush}"/>
                             </StackPanel>
+
+                            <TextBlock Text="Entre diapositivas" Style="{StaticResource GroupTitle}"/>
+                            <ComboBox SelectedIndex="{Binding TransitionIndex}" FontSize="12"
+                                      AutomationProperties.Name="Entre diapositivas: cómo"
+                                      ToolTip="Cómo pasa de un versículo (o una parte de la canción) al siguiente">
+                                <ComboBoxItem Content="Sin transición (corte)"/>
+                                <ComboBoxItem Content="Fundido"/>
+                                <ComboBoxItem Content="De costado (de derecha a izquierda)"/>
+                                <ComboBoxItem Content="Hacia arriba (de abajo hacia arriba)"/>
+                                <ComboBoxItem Content="Se acomoda (zoom)"/>
+                            </ComboBox>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <controls:NumericField Minimum="0" Maximum="5" Step="0.1" Decimals="2"
+                                                       Value="{Binding TransitionSeconds}"
+                                                       AutomationProperties.Name="Entre diapositivas: cuánto dura"
+                                                       ToolTip="Cuánto dura, en segundos. 0,28 es el fundido de siempre; más de 0,5 se siente lento"/>
+                                <TextBlock Text="segundos" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                            </StackPanel>
+
+                            <TextBlock Text="Salida" Style="{StaticResource GroupTitle}"/>
+                            <ComboBox SelectedIndex="{Binding ExitTransitionIndex}" FontSize="12"
+                                      AutomationProperties.Name="Salida: cómo"
+                                      ToolTip="Cómo se va la letra cuando no la sigue otra igual: con Clear o Logo, o al pasar entre la Biblia y las canciones">
+                                <ComboBoxItem Content="Sin transición (corte)"/>
+                                <ComboBoxItem Content="Fundido"/>
+                                <ComboBoxItem Content="De costado (sale por la izquierda)"/>
+                                <ComboBoxItem Content="Hacia arriba (sale por arriba)"/>
+                                <ComboBoxItem Content="Se achica (zoom)"/>
+                            </ComboBox>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <controls:NumericField Minimum="0" Maximum="5" Step="0.1" Decimals="2"
+                                                       Value="{Binding ExitTransitionSeconds}"
+                                                       AutomationProperties.Name="Salida: cuánto dura"
+                                                       ToolTip="Cuánto dura, en segundos. 0,28 es el fundido de siempre; más de 0,5 se siente lento"/>
+                                <TextBlock Text="segundos" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                            </StackPanel>
+
                             <Button Content="▶ Ver ejemplo" FontSize="12" Padding="12,6" Margin="0,14,0,0"
                                     HorizontalAlignment="Left"
                                     Style="{StaticResource DarkButton}"
                                     Command="{Binding PlayTransitionSampleCommand}"
-                                    ToolTip="Muestra en la vista previa cómo entra y sale la letra"/>
+                                    ToolTip="Muestra en la vista previa la entrada, el cambio y la salida"/>
                             <TextBlock Text="Corta es mejor: una transición lenta hace que la gente llegue tarde a la letra."
                                        Style="{StaticResource Hint}"/>
                         </StackPanel>

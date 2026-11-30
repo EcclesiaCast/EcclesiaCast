@@ -43,7 +43,10 @@ public sealed partial class MainViewModel
             return;
         }
 
-        GoLiveSlide(item.Index);
+        if (PreviewBeforeProject)
+            ShowBeforeProjecting(item.Index);
+        else
+            GoLiveSlide(item.Index);
     }
 
     private void OpenJumpChapter(BibleReference chapter)

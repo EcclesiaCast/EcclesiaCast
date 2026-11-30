@@ -170,7 +170,9 @@ public sealed partial class MainViewModel
         }
 
         var start = Slides.FirstOrDefault(s => s.Page?.Id == startMediaId) ?? Slides.FirstOrDefault();
-        if (!alreadyOpen || LiveSlideIndex < 0)
+        // A page marked to be seen before projecting stays on the PREVIEW: it is what Enter puts up.
+        var marked = alreadyOpen && Slides.Any(s => s.IsPreviewed);
+        if (!marked && (!alreadyOpen || LiveSlideIndex < 0))
             PreviewPageMedia = start?.Page;
         return true;
     }
@@ -227,6 +229,7 @@ public sealed partial class MainViewModel
         var liveId = LiveSlideIndex >= 0 && LiveSlideIndex < Slides.Count ? Slides[LiveSlideIndex].Page?.Id : null;
         _presentationSignature = signature;
         BuildPageCards(pages);
+        PreviewSlideIndex = -1; // the new cards carry no mark
 
         var live = liveId is null ? null : Slides.FirstOrDefault(s => s.Page?.Id == liveId);
         LiveSlideIndex = live?.Index ?? -1;
@@ -248,7 +251,12 @@ public sealed partial class MainViewModel
             return;
 
         var card = Slides.FirstOrDefault(s => s.Page?.Id == media.Id);
-        if (card is not null)
+        if (card is null)
+            return;
+
+        if (PreviewBeforeProject && _mediaCardClicked)
+            ShowBeforeProjecting(card.Index);
+        else
             GoLiveSlide(card.Index);
     }
 

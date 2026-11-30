@@ -267,8 +267,8 @@ public sealed partial class MainViewModel
         if (_lyricsMatchIndex < 0 || _lyricsMatchIndex >= _lyricsMatches.Count)
             return;
 
-        var slide = _lyricsMatches[_lyricsMatchIndex];
-        ProjectSlideCommand.Execute(slide);
+        // Enter is already the confirmation «Ver antes de proyectar» asks for.
+        GoLiveSlide(_lyricsMatches[_lyricsMatchIndex].Index);
     }
 
     /// <summary>Esc in the box: the search is cleared.</summary>

@@ -112,10 +112,36 @@ Resuelto por Claude, a confirmar en la prueba:
 
 ## Tanda 5: Biblia
 
+**Programada el 30/11** (compila y pasan las pruebas; sin abrir el programa, así que no se vio
+nada en pantalla). Se tilda cuando Alexis la pruebe.
+
 - [ ] **F22.** Tres animaciones por separado: entrada del primer versículo, entre versículos y
       salida.
 - [ ] **F21.** Ver antes de proyectar, como opción que se prende. Al prenderla, si el PREVIEW de la
       derecha está escondido, preguntar si quiere mostrarlo.
+
+Decidido por Alexis al programarla (30/11):
+
+- Las tres animaciones van en **todos los temas**, de Biblia y de canciones.
+- Con «Ver antes de proyectar», se proyecta con **doble clic o Enter**. Las flechas, con una
+  diapositiva en vivo, siguen cambiando lo proyectado.
+- Vale para **todas las diapositivas**: versículos, canciones y páginas de presentaciones.
+- Al mostrar el PREVIEW escondido, se **separan LIVE y PREVIEW** en dos recuadros.
+
+Resuelto por Claude, a confirmar en la prueba:
+
+- «Entrada» es cuando no había letra en pantalla (también al volver de Clear, Black o Logo, y
+  después de una diapositiva en blanco). Otro pasaje u otra canción con letra en pantalla cuenta
+  como cambio. De la Biblia a una canción, o al revés: salida de uno y entrada del otro.
+- Black sigue con su propio tiempo. Los temas guardados arrancan con las tres iguales a la que
+  tenían. La leyenda (la cita) sigue apareciendo y desapareciendo de golpe, como antes.
+- La casilla está al pie de las diapositivas y en el menú Proyección.
+- No esperan confirmación: el doble clic de la lista de canciones, la playlist, el historial y los
+  resultados de la Biblia, el Enter de los buscadores, el celular y «Seguir la canción». En la
+  barra de medios, sólo las páginas de presentaciones esperan; los fondos y anuncios no.
+- En una grilla nueva sin nada en vivo, → proyecta la marcada (como antes con el versículo
+  buscado).
+- El PREVIEW no adelanta el fondo propio de la canción o de la Biblia.
 
 ## Tanda 6: canciones
 

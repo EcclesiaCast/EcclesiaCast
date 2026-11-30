@@ -108,6 +108,18 @@ public sealed partial class SlideItemViewModel(
     {
         get
         {
+            const string Wait = "Clic: verla en PREVIEW · Doble clic o Enter: proyectar";
+            if (PreviewFirst && JumpTarget == null)
+            {
+                if (Page != null)
+                    return Wait + " · Clic derecho: Propiedades";
+                if (Verses != null)
+                    return Wait + " · Clic derecho: agregar a la playlist";
+                if (SectionId != 0)
+                    return Wait + " · Arrastrar (con el orden destrabado 🔓): cambiarla de lugar · Clic derecho: más opciones";
+                return Wait;
+            }
+
             if (Page != null)
                 return "Clic: proyectar esta página · Clic derecho: Propiedades";
             if (JumpTarget != null)
@@ -121,6 +133,11 @@ public sealed partial class SlideItemViewModel(
             return "Clic: proyectar";
         }
     }
+
+    /// <summary>«Ver antes de proyectar» is on: a click only previews, and the tooltip says so.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CardToolTip))]
+    private bool _previewFirst;
 
     /// <summary>The card last projected from this grid; it may no longer be on the air.</summary>
     [ObservableProperty]
