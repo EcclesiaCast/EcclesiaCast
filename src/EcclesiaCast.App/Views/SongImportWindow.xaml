@@ -1,7 +1,7 @@
 ﻿<Window x:Class="EcclesiaCast.App.Views.SongImportWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Traer canciones de otro programa"
+        Title="Traer canciones"
         Width="640" Height="600"
         MinWidth="520" MinHeight="480"
         WindowStartupLocation="CenterOwner"
@@ -22,7 +22,7 @@
         <Style x:Key="SourceChoice" TargetType="RadioButton">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Margin" Value="0,0,8,6"/>
             <Setter Property="Padding" Value="14,7"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -58,17 +58,19 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="¿De qué programa querés traer las canciones?"
+        <TextBlock Grid.Row="0" Text="¿De dónde querés traer las canciones?"
                    FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8"/>
 
-        <StackPanel x:Name="SourceChoices" Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,14">
+        <WrapPanel x:Name="SourceChoices" Grid.Row="1" Margin="0,0,0,8">
             <RadioButton x:Name="ProPresenterChoice" Content="ProPresenter" GroupName="Source"
                          Style="{StaticResource SourceChoice}" Checked="Source_Checked"/>
             <RadioButton x:Name="EasyWorshipChoice" Content="EasyWorship" GroupName="Source"
                          Style="{StaticResource SourceChoice}" Checked="Source_Checked"/>
             <RadioButton x:Name="HolyricsChoice" Content="Holyrics" GroupName="Source"
                          Style="{StaticResource SourceChoice}" Checked="Source_Checked"/>
-        </StackPanel>
+            <RadioButton x:Name="PowerPointChoice" Content="PowerPoint" GroupName="Source"
+                         Style="{StaticResource SourceChoice}" Checked="Source_Checked"/>
+        </WrapPanel>
 
         <StackPanel Grid.Row="2">
             <TextBlock x:Name="HeaderText" Text="Buscando…"
@@ -89,6 +91,22 @@
                             ToolTip="Elegí los archivos .json o .txt que guardaste desde Holyrics"/>
                     <TextBlock Text="Los archivos .json o .txt que guardaste desde Holyrics."
                                FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
+                               VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+
+            <!-- PowerPoint: the operator picks the presentations, one song each. -->
+            <Border x:Name="PowerPointPanel" Visibility="Collapsed"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                    CornerRadius="4" Padding="12,10" Margin="0,0,0,10">
+                <DockPanel>
+                    <Button x:Name="PowerPointFiles" DockPanel.Dock="Right" Content="Abrir archivos…" FontSize="12"
+                            Padding="14,4" Margin="8,0,0,0" VerticalAlignment="Center"
+                            Style="{StaticResource DarkButton}" Click="PowerPointFiles_Click"
+                            ToolTip="Podés elegir varias presentaciones a la vez"/>
+                    <TextBlock Text="Cada presentación es una canción y cada diapositiva, un párrafo. Se trae la letra, no el diseño."
+                               FontSize="12" Foreground="White" TextWrapping="Wrap"
                                VerticalAlignment="Center"/>
                 </DockPanel>
             </Border>
@@ -115,14 +133,23 @@
                     <ItemsControl x:Name="LibrariesList" Margin="12,0,12,10">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <CheckBox IsChecked="{Binding Selected}" Margin="0,5">
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"/>
-                                        <TextBlock Text="{Binding Detail}" FontSize="10"
-                                                   Foreground="{StaticResource MutedBrush}"
-                                                   TextTrimming="CharacterEllipsis"/>
-                                    </StackPanel>
-                                </CheckBox>
+                                <DockPanel Margin="0,5">
+                                    <Button DockPanel.Dock="Right" Content="👁" FontSize="14" Padding="10,2"
+                                            Margin="8,0,0,0" VerticalAlignment="Center"
+                                            Style="{StaticResource DarkButton}" Click="Preview_Click"
+                                            Visibility="{Binding PreviewVisibility}"
+                                            ToolTip="Ver cómo quedó la canción"
+                                            AutomationProperties.Name="Ver cómo quedó la canción"/>
+                                    <CheckBox IsChecked="{Binding Selected}" IsEnabled="{Binding CanSelect}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"/>
+                                            <TextBlock Text="{Binding Detail}" FontSize="10"
+                                                       Foreground="{StaticResource MutedBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       ToolTip="{Binding Detail}"/>
+                                        </StackPanel>
+                                    </CheckBox>
+                                </DockPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

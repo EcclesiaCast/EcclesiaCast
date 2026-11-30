@@ -254,6 +254,7 @@
                 <Separator/>
                 <MenuItem Header="Buscar canciones en internet…" Command="{Binding SearchSongsOnlineCommand}"/>
                 <MenuItem Header="Traer canciones de otro programa…" Command="{Binding ImportFromOtherProgramCommand}"/>
+                <MenuItem Header="Importar canciones desde PowerPoint…" Command="{Binding ImportFromPowerPointCommand}"/>
                 <MenuItem Header="Importar canciones (.txt, .pro)…" Command="{Binding ImportSongsCommand}"/>
             </MenuItem>
 

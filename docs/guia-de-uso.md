@@ -22,9 +22,10 @@ EcclesiaCast**.
 
 En la pestaña **Canciones**:
 
-- **➕ Agregar** es el botón para agregar canciones y ofrece cuatro caminos (el primero
+- **➕ Agregar** es el botón para agregar canciones y ofrece cinco caminos (el primero
   también está arriba, en el menú **Canciones → Crear canción desde cero…**):
-  **Crear desde cero**, **Buscar en internet…**, **Traer de otro programa…** e
+  **Crear desde cero**, **Buscar en internet…**, **Traer de otro programa…**,
+  **Importar desde PowerPoint…** e
   **Importar archivo (.txt, .pro)…**. Crear desde cero abre una canción en
   blanco: pegá la letra, y **cada párrafo** (bloque separado por
   una línea en blanco) es una diapositiva. Opcionalmente, una línea `[Coro]` o
@@ -48,6 +49,22 @@ En la pestaña **Canciones**:
   (con [Coro], [Verso 1]… cuando la página los marca); corregila ahí mismo si
   hace falta y apretá **Importar a la biblioteca**. Podés importar varias sin
   cerrar la ventana. Necesita internet, claro.
+- **➕ → Importar desde PowerPoint…** (también en el menú **Canciones**, y en «Traer de otro
+  programa» como **PowerPoint**): **cada presentación es una canción y cada diapositiva, un
+  párrafo**. Tocá **Abrir archivos…** y elegí una o varias. Aparece la lista de canciones: con el
+  **👁** ves cómo quedó cada una, marcás las que querés y apretás **Importar**. Si una ya está en la
+  biblioteca, pregunta qué hacer.
+  - El **nombre del archivo** es el título. «Título - Artista» separa el artista; si antes del guion
+    hay sólo un número (el del himno), queda todo como título.
+  - Se trae **la letra, no el diseño**: la canción usa tu tema. El texto que es una imagen no se
+    puede leer. Las diapositivas ocultas o sin texto se saltean, igual que el pie de página, la
+    fecha y el número de diapositiva.
+  - Si la primera diapositiva es una portada con el título, entra como un párrafo más: se borra
+    después con el editor de canciones.
+  - Una línea `[Coro]` en una diapositiva no se proyecta: le pone nombre a esa y a las que siguen.
+  - Sirven `.pptx`, `.ppsx`, `.pptm` y `.ppsm` sin tener PowerPoint instalado. Los `.ppt` y `.pps`
+    viejos necesitan PowerPoint en esta computadora; si no lo tenés, guardalos como `.pptx` donde sí
+    esté. Las que no se pueden leer quedan en la lista, con el motivo.
 - **➕ → Importar archivo…** trae archivos sueltos `.txt` o `.pro`.
 - El buscador filtra por título, artista o texto de la letra.
 

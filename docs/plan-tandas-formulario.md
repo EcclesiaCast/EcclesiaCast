@@ -145,11 +145,30 @@ Resuelto por Claude, a confirmar en la prueba:
 
 ## Tanda 6: canciones
 
+**F18 programado el 30/11** (compila y pasan las pruebas; la lectura se probó en esta PC, con un
+banco sin ventanas, sobre un `.pptx` hecho con PowerPoint. No se pudo fabricar un `.ppt` de verdad
+y no se vio nada en pantalla). Se tilda cuando Alexis lo pruebe.
+
 - [ ] **F18.** Importar canciones desde PowerPoint, varios archivos a la vez. Avisar que cada
       presentación es una canción y cada diapositiva un párrafo. Al elegir, mostrar la lista de
       canciones, con un ojito para ver cómo quedó cada una y elegir cuáles importar.
 - [ ] **F16.** Himnarios: espera un ejemplo. Se le pidió por correo a quien lo reclamó (borrador
       del 30/11, lo envía Alexis). El pedido del 28/11 (PDF con MP3) no dejó correo.
+
+Resuelto por Claude en F18, a confirmar en la prueba:
+
+- Es una cuarta opción de «Traer canciones», con entrada propia en el menú Canciones y en
+  ➕ Agregar. La ventana pasó a llamarse «Traer canciones».
+- El nombre del archivo es el título; «Título - Artista» separa el artista, salvo que antes del
+  guion haya sólo un número.
+- Entran todas las diapositivas con texto, también una portada con el título (se borra después en
+  el editor). Se saltean las ocultas, las vacías, el pie de página, la fecha y el número.
+- Las líneas en blanco dentro de una diapositiva se sacan, para que siga siendo un párrafo. Una
+  línea `[Coro]` nombra esa diapositiva y las siguientes, como en el editor.
+- El 👁 sólo muestra: para corregir la letra hay que importar y usar el editor.
+- Las presentaciones sin letra o que no se pueden leer quedan en la lista, con el motivo.
+- `.ppt` y `.pps` se convierten con el PowerPoint instalado. De paso: traer un PDF o PowerPoint
+  como medio ya no cierra un PowerPoint que estuviera abierto.
 
 ## No se hace o queda para después
 

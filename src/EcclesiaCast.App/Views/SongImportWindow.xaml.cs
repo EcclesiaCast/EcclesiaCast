@@ -16,10 +16,12 @@ namespace EcclesiaCast.App.Views;
 /// what it found with the song count, and imports the ticked ones in one go.
 /// Holyrics encrypts its library, so its songs come from the .json or .txt
 /// files that Holyrics itself saves (Canción → Exportar), which work on its free plan.
+/// PowerPoint presentations are picked the same way: one song each
+/// (<see cref="PowerPointSongImporter"/>), with a preview of how it came out.
 /// </summary>
 public partial class SongImportWindow : Window
 {
-    private enum Source { ProPresenter, EasyWorship, Holyrics }
+    private enum Source { ProPresenter, EasyWorship, Holyrics, PowerPoint }
 
     /// <summary>One song to bring over; <paramref name="Path"/> is its file, when it has one.</summary>
     private sealed record Item(string Label, string? Path, Func<Song> Load);
@@ -28,6 +30,13 @@ public partial class SongImportWindow : Window
     public sealed partial class Row(string title, string detail, int songCount, int cloudOnlyCount, Func<List<object>> items, bool single = false)
         : ObservableObject
     {
+        /// <summary>The song as it came out, for the eye button; null when the row has none to show.</summary>
+        public Song? Preview { get; init; }
+
+        public Visibility PreviewVisibility => Preview is null ? Visibility.Collapsed : Visibility.Visible;
+
+        public bool CanSelect => songCount > 0;
+
         public string Name => single ? title : cloudOnlyCount > 0
             ? $"{title}  ·  {songCount} canción(es)  ·  ☁ {cloudOnlyCount} sin descargar"
             : $"{title}  ·  {songCount} canción(es)";
@@ -54,12 +63,14 @@ public partial class SongImportWindow : Window
         [Source.ProPresenter] = [],
         [Source.EasyWorship] = [],
         [Source.Holyrics] = [],
+        [Source.PowerPoint] = [],
     };
     private readonly Dictionary<Source, string> _roots = new()
     {
         [Source.ProPresenter] = string.Empty,
         [Source.EasyWorship] = string.Empty,
         [Source.Holyrics] = string.Empty,
+        [Source.PowerPoint] = string.Empty,
     };
 
     /// <summary>Why the last Holyrics file could not be read; empty when it could.</summary>
@@ -82,6 +93,9 @@ public partial class SongImportWindow : Window
     /// <summary>Opens on the Holyrics choice (the Importar canciones tutorial shows its «Abrir archivos…»).</summary>
     public void ChooseHolyrics() => HolyricsChoice.IsChecked = true;
 
+    /// <summary>Opens on the PowerPoint choice (the menu entry for presentations, and the tutorial).</summary>
+    public void ChoosePowerPoint() => PowerPointChoice.IsChecked = true;
+
     /// <summary>How many songs were actually added (0 if cancelled).</summary>
     public int Imported { get; private set; }
 
@@ -94,7 +108,8 @@ public partial class SongImportWindow : Window
     {
         Source.ProPresenter => "ProPresenter",
         Source.EasyWorship => "EasyWorship",
-        _ => "Holyrics",
+        Source.Holyrics => "Holyrics",
+        _ => "PowerPoint",
     };
 
     // ── Descubrimiento ───────────────────────────────────────────
@@ -117,7 +132,8 @@ public partial class SongImportWindow : Window
     {
         Source.ProPresenter => ProPresenterChoice,
         Source.EasyWorship => EasyWorshipChoice,
-        _ => HolyricsChoice,
+        Source.Holyrics => HolyricsChoice,
+        _ => PowerPointChoice,
     };
 
     private void RefreshLabels()
@@ -125,6 +141,7 @@ public partial class SongImportWindow : Window
         ProPresenterChoice.Content = Label("ProPresenter", Source.ProPresenter);
         EasyWorshipChoice.Content = Label("EasyWorship", Source.EasyWorship);
         HolyricsChoice.Content = Label("Holyrics", Source.Holyrics);
+        PowerPointChoice.Content = Label("PowerPoint", Source.PowerPoint);
     }
 
     private int Total(Source source) => _rows[source].Sum(r => r.SongCount);
@@ -200,6 +217,7 @@ public partial class SongImportWindow : Window
 
         _source = ReferenceEquals(sender, EasyWorshipChoice) ? Source.EasyWorship
             : ReferenceEquals(sender, HolyricsChoice) ? Source.Holyrics
+            : ReferenceEquals(sender, PowerPointChoice) ? Source.PowerPoint
             : Source.ProPresenter;
         ShowSource();
     }
@@ -211,14 +229,21 @@ public partial class SongImportWindow : Window
         LibrariesList.ItemsSource = Rows;
 
         var holyrics = _source == Source.Holyrics;
-        ListTitle.Text = holyrics ? "CANCIONES ENCONTRADAS" : "BIBLIOTECAS ENCONTRADAS";
+        var powerPoint = _source == Source.PowerPoint;
+        var fromFiles = holyrics || powerPoint;
+        ListTitle.Text = fromFiles ? "CANCIONES ENCONTRADAS" : "BIBLIOTECAS ENCONTRADAS";
         HolyricsPanel.Visibility = holyrics ? Visibility.Visible : Visibility.Collapsed;
-        BrowseButton.Visibility = holyrics ? Visibility.Collapsed : Visibility.Visible;
+        PowerPointPanel.Visibility = powerPoint ? Visibility.Visible : Visibility.Collapsed;
+        BrowseButton.Visibility = fromFiles ? Visibility.Collapsed : Visibility.Visible;
 
         var total = Total(_source);
         if (holyrics)
         {
             ShowHolyrics(total);
+        }
+        else if (powerPoint)
+        {
+            ShowPowerPoint(total);
         }
         else if (Rows.Count == 0)
         {
@@ -270,6 +295,25 @@ public partial class SongImportWindow : Window
             + "3. Acá abajo tocá «Abrir archivos…» y elegí ese archivo.\n"
             + "También sirven los .json y .txt de una sola canción (Archivo → Guardar → Canción).";
         ImportButton.IsEnabled = false;
+    }
+
+    private void ShowPowerPoint(int total)
+    {
+        if (Rows.Count == 0)
+        {
+            HeaderText.Text = "Elegí las presentaciones con las canciones.";
+            RootText.Text = "Tocá «Abrir archivos…» y elegí una o varias. El nombre de cada archivo queda como "
+                + "título de la canción. Antes de importar vas a ver la lista, y con el 👁 cómo quedó cada una.";
+        }
+        else
+        {
+            HeaderText.Text = total > 0
+                ? $"Encontré {total} canción(es). Marcá las que querés importar; con el 👁 ves cómo quedó cada una."
+                : "En esos archivos no encontré letra.";
+            RootText.Text = _roots[Source.PowerPoint];
+        }
+
+        ImportButton.IsEnabled = total > 0 && !_importing;
     }
 
     /// <summary>
@@ -396,6 +440,105 @@ public partial class SongImportWindow : Window
         ShowSource();
     }
 
+    /// <summary>
+    /// Reads the chosen presentations and lists one song for each, so the
+    /// operator can look at them before importing. The ones that gave no song
+    /// stay in the list too, saying why, so none goes missing in silence.
+    /// </summary>
+    private async void PowerPointFiles_Click(object sender, RoutedEventArgs e)
+    {
+        if (_importing)
+            return;
+
+        var all = string.Join(";", PowerPointSongImporter.OpenXmlExtensions
+            .Concat(PowerPointSongImporter.OldExtensions)
+            .Select(extension => "*" + extension));
+        var dialog = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Presentaciones con canciones (podés elegir varias)",
+            Filter = $"Presentaciones de PowerPoint|{all}",
+            Multiselect = true,
+        };
+        if (dialog.ShowDialog() != true)
+            return;
+
+        var paths = dialog.FileNames.Order(StringComparer.CurrentCultureIgnoreCase).ToList();
+
+        SetBusy(true);
+        ProgressText.Text = paths.Count == 1
+            ? "Leyendo la presentación…"
+            : $"Leyendo {paths.Count} presentaciones…";
+        Progress.IsIndeterminate = true;
+
+        try
+        {
+            // Off the UI thread: PowerPoint, needed for the old .ppt, is slow to answer.
+            var found = await Task.Run(() => PowerPointSongReader.Read(paths));
+
+            _rows[Source.PowerPoint].Clear();
+            _rows[Source.PowerPoint].AddRange(found.Select(PowerPointRow));
+            _roots[Source.PowerPoint] = paths.Count == 1 ? paths[0] : $"{paths.Count} presentaciones";
+            Log.Information("PowerPoint: {Count} presentaciones, {Songs} con letra",
+                found.Count, Total(Source.PowerPoint));
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "No se pudieron leer las presentaciones");
+            Notice.Show("No se pudieron leer las presentaciones. El detalle está en el registro de la aplicación.",
+                "No se pudo leer", NoticeKind.Warning);
+        }
+        finally
+        {
+            SetBusy(false);
+        }
+
+        RefreshLabels();
+        ShowSource();
+    }
+
+    private static Row PowerPointRow(PowerPointSong found)
+    {
+        var file = Path.GetFileName(found.Path);
+        if (found.Song is not { Sections.Count: > 0 } song)
+        {
+            var problem = found.Problem ?? "No tiene texto (si la letra es una imagen, no se puede leer)";
+            return new Row(file, problem, 0, 0, () => [], single: true);
+        }
+
+        var title = song.Artist.Length > 0 ? $"{song.Title}  ·  {song.Artist}" : song.Title;
+        return new Row(
+            title, $"{file}  ·  {song.Sections.Count} diapositiva(s)", 1, 0,
+            () => [new Item(song.Title, found.Path, () => song)],
+            single: true)
+        {
+            Preview = song,
+        };
+    }
+
+    private void Preview_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: Row { Preview: { } song } row })
+            new SongPreviewWindow(song, row.Detail) { Owner = this }.ShowDialog();
+    }
+
+    /// <summary>While files are being read or songs imported, nothing can be changed.</summary>
+    private void SetBusy(bool busy)
+    {
+        _importing = busy;
+        ImportButton.IsEnabled = !busy;
+        CancelButton.IsEnabled = !busy;
+        BrowseButton.IsEnabled = !busy;
+        ProPresenterChoice.IsEnabled = !busy;
+        EasyWorshipChoice.IsEnabled = !busy;
+        HolyricsChoice.IsEnabled = !busy;
+        PowerPointChoice.IsEnabled = !busy;
+        HolyricsFiles.IsEnabled = !busy;
+        PowerPointFiles.IsEnabled = !busy;
+        LibrariesList.IsEnabled = !busy;
+        Progress.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
+        ProgressText.Visibility = Progress.Visibility;
+    }
+
     private void Browse_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new Microsoft.Win32.OpenFolderDialog
@@ -486,20 +629,13 @@ public partial class SongImportWindow : Window
         var chosen = Rows.Where(r => r.Selected).ToList();
         if (chosen.Count == 0)
         {
-            Notice.Show(_source == Source.Holyrics ? "Marcá al menos una canción." : "Marcá al menos una biblioteca.");
+            Notice.Show(_source is Source.Holyrics or Source.PowerPoint
+                ? "Marcá al menos una canción."
+                : "Marcá al menos una biblioteca.");
             return;
         }
 
-        _importing = true;
-        ImportButton.IsEnabled = false;
-        CancelButton.IsEnabled = false;
-        BrowseButton.IsEnabled = false;
-        ProPresenterChoice.IsEnabled = false;
-        EasyWorshipChoice.IsEnabled = false;
-        HolyricsChoice.IsEnabled = false;
-        HolyricsFiles.IsEnabled = false;
-        Progress.Visibility = Visibility.Visible;
-        ProgressText.Visibility = Visibility.Visible;
+        SetBusy(true);
         ProgressText.Text = $"Leyendo las bibliotecas de {SourceName}…";
         Progress.IsIndeterminate = true;
 

@@ -7,6 +7,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Importar canciones desde PowerPoint**, varias presentaciones a la vez (Canciones → Importar
+  canciones desde PowerPoint…, o ➕ Agregar). Cada presentación es una canción y cada diapositiva
+  un párrafo; el nombre del archivo queda como título. Antes de importar ves la lista, con un 👁
+  para mirar cómo quedó cada una y casillas para elegir. Se trae la letra, no el diseño. Los
+  `.pptx` y `.ppsx` no necesitan PowerPoint instalado; los `.ppt` y `.pps` viejos, sí.
 - **Tres transiciones por tema, cada una por separado:** la **entrada** (la primera diapositiva,
   cuando no había letra en pantalla), el cambio **entre diapositivas** y la **salida**. Cada una con
   su tipo y su duración, en los temas de Biblia y en los de canciones (🎨 Temas → Transición). Tus
@@ -62,6 +67,7 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- Traer un PowerPoint como medio ya no cierra el PowerPoint que tuvieras abierto.
 - **La dirección con todo (`/salida`) ahora muestra las imágenes y los videos** que están solos en
   pantalla (de las pestañas tildadas). Y cuando uno tapa la letra en el proyector, la transmisión
   ya no deja la letra puesta.

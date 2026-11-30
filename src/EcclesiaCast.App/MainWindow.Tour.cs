@@ -226,7 +226,8 @@ public partial class MainWindow
             return false;
 
         var opensSongWindow = step.Open is { } open && TourActions.TryGetWindow(open, out var window)
-            && window is TourActions.SongEditor or TourActions.SongSearch or TourActions.SongImport or TourActions.SongImportHolyrics;
+            && window is TourActions.SongEditor or TourActions.SongSearch or TourActions.SongImport or TourActions.SongImportHolyrics
+                or TourActions.SongImportPowerPoint;
         if (step.Open is TourActions.AddMenu || opensSongWindow)
             return false;
 
