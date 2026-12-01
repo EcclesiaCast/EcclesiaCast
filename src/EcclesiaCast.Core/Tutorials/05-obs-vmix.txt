@@ -40,7 +40,7 @@ texto: La transmisión sigue lo que proyectás: con Clear, Black o Logo la letra
 [paso]
 señalar: MediaStreamCheck
 titulo: Elegí qué anuncios salen
-texto: Al principio ningún anuncio sale. Tildá «📡» en cada pestaña de medios que quieras ver en OBS. El texto rápido, el aviso al pie y la cuenta regresiva tienen la suya donde se escriben.
+texto: Al principio ningún anuncio sale. Tildá «📡» en cada pestaña de medios que quieras ver en OBS. El texto rápido y el aviso al pie tienen la suya donde se escriben; la cuenta regresiva, en «Dónde sale» de su ventana.
 
 [paso]
 señalar: LivePanel

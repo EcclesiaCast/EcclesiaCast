@@ -46,7 +46,7 @@
                     <Button Content="Copiar: Placas" Tag="Plates" Style="{StaticResource DarkButton}"
                             FontSize="11" Padding="10,4" Click="CopyChannel_Click"/>
                 </WrapPanel>
-                <TextBlock Text="Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie, en la ventana de la cuenta regresiva y en cada pestaña de medios."
+                <TextBlock Text="Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie, en «Dónde sale» de la ventana de la cuenta regresiva y en cada pestaña de medios."
                            FontSize="11" Foreground="White"
                            TextWrapping="Wrap" Margin="0,6,0,0"/>
                 <TextBlock x:Name="ChannelCopied" FontSize="11" Foreground="{StaticResource AccentSoftBrush}" Margin="0,6,0,0"/>

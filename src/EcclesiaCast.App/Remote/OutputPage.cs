@@ -124,6 +124,11 @@ public static class OutputPage
             }
             #countdownHeading { font-size: 5vh; font-weight: 300; opacity: .9; }
             #countdownClock { font-size: 18vh; font-weight: 600; line-height: 1; }
+            /* Its background, when the operator gave it one (otherwise the camera shows through). */
+            #countdownBack { position: absolute; inset: 0; z-index: 0; }
+            #countdownBack img, #countdownBack video { width: 100%; height: 100%; object-fit: cover; display: block; }
+            #countdownWords { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+            #countdownWords.panel { background: rgba(12,16,24,.72); border-radius: 3.3vh; padding: 4.6vh 8.3vh 5.5vh; }
 
             .oculto { display: none !important; }
 
@@ -287,8 +292,11 @@ public static class OutputPage
           </div>
           <div id="caption" class="oculto"></div>
           <div id="countdown" class="oculto">
-            <div id="countdownHeading"></div>
-            <div id="countdownClock"></div>
+            <div id="countdownBack" class="oculto"></div>
+            <div id="countdownWords">
+              <div id="countdownHeading"></div>
+              <div id="countdownClock"></div>
+            </div>
           </div>
           <div id="nplate" class="oculto fuera">
             <div id="nplateMedia" class="oculto"></div>
@@ -327,6 +335,9 @@ public static class OutputPage
             var countdown = document.getElementById('countdown');
             var countdownHeading = document.getElementById('countdownHeading');
             var countdownClock = document.getElementById('countdownClock');
+            var countdownBack = document.getElementById('countdownBack');
+            var countdownWords = document.getElementById('countdownWords');
+            var countdownBackKey = '';
 
             function show(el, on) { el.classList.toggle('oculto', !on); }
 
@@ -558,6 +569,8 @@ public static class OutputPage
                 countdownHeading.textContent = s.countdownHeading || '';
                 show(countdownHeading, !!s.countdownHeading);
                 countdownClock.textContent = s.countdown || '';
+                paintCountdownStyle(s.countdownStyle);
+                paintCountdownBack(s);
               });
 
               // On the page of the plates the «aviso» is there only to be measured.
@@ -565,6 +578,42 @@ public static class OutputPage
                 overlay.textContent = s.overlay || '';
               });
               paintPlate(s);
+            }
+
+            // The countdown's style («Cuenta regresiva…» on the computer): the
+            // typeface and colour of each line, the glow and the dark box.
+            function paintCountdownStyle(st) {
+              st = st || {};
+              var glow = st.glowColor || '#000000';
+              countdownHeading.style.fontFamily = st.headingFont ? "'" + st.headingFont + "', 'Segoe UI', sans-serif" : '';
+              countdownHeading.style.color = st.headingColor || '';
+              countdownHeading.style.textTransform = st.uppercase ? 'uppercase' : '';
+              countdownClock.style.fontFamily = st.clockFont ? "'" + st.clockFont + "', 'Segoe UI', sans-serif" : '';
+              countdownClock.style.color = st.clockColor || '';
+              countdownClock.style.fontWeight = st.clockBold === false ? '300' : '';
+              countdownClock.style.fontSize = (18 * (st.clockScale || 1)) + 'vh';
+              var shadow = '0 0 1.2vh ' + glow + ', 0 0 2.4vh ' + glow;
+              countdownHeading.style.textShadow = shadow;
+              countdownClock.style.textShadow = shadow;
+              countdownWords.classList.toggle('panel', !!st.panel);
+            }
+
+            // The picture or looping video behind the countdown, asked for again
+            // only when it is another file.
+            function paintCountdownBack(s) {
+              var key = s.countdownBackdrop ? s.countdownBackdrop + ':' + s.countdownBackdropKey : '';
+              show(countdownBack, !!key);
+              if (key === countdownBackKey) return;
+              countdownBackKey = key;
+              countdownBack.innerHTML = '';
+              if (!key) return;
+              var el = document.createElement(s.countdownBackdrop === 'video' ? 'video' : 'img');
+              if (s.countdownBackdrop === 'video') {
+                el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true;
+              }
+              el.addEventListener('error', function () { show(countdownBack, false); });
+              el.src = '/api/cuenta-fondo?pin=' + encodeURIComponent(pin) + '&k=' + encodeURIComponent(s.countdownBackdropKey);
+              countdownBack.appendChild(el);
             }
 
             // A layer that does not draw the plate (Bible, songs, announcements)

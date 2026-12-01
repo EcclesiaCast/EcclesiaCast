@@ -346,6 +346,28 @@ public sealed class RemoteControlServer : IDisposable
             return;
         }
 
+        // The picture or video behind the countdown, when it carries one. The
+        // request names nothing: only the file chosen on the computer comes out.
+        if (path == "/api/cuenta-fondo" && method == "GET")
+        {
+            var check = CheckPin(QueryValue(target, "pin"), caller, stream: true);
+            if (!check.Ok)
+            {
+                await WriteDeniedAsync(stream, check, cancellation);
+                return;
+            }
+
+            var file = await OnUiThread(() => _host.GetCountdownBackdropFile());
+            if (file is null)
+            {
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+                return;
+            }
+
+            await WriteFileAsync(stream, file, range, cancellation);
+            return;
+        }
+
         // The picture or video of the name plate on the screen. The request
         // names nothing: only the current plate's own file can come out.
         if (path == "/api/placa" && method == "GET")

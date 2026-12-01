@@ -229,10 +229,46 @@ Resuelto por Claude, a confirmar en la prueba:
 
 ### Tanda 8: cuenta regresiva
 
-- [ ] Elegir dónde sale: sólo OBS, sólo la pantalla principal, o las dos.
-- [ ] Fondo elegible (o dejar el logo) y estilos listos, como el resto.
-- [ ] Que aparezca abajo a la derecha (a confirmar: ¿la cuenta en pantalla o sus controles?).
-- [ ] Pausar y sumar segundos mientras corre.
+**Programada el 30/11** (compila y pasan las 1798 pruebas; sin abrir el programa. La ventana y la
+cuenta en el proyector se dibujaron con un banco sin ventanas; la página de OBS sólo se revisó que
+el código se lea bien, no se vio en un navegador). Se tilda cuando Alexis la pruebe.
+
+- [x] Elegir dónde sale: sólo OBS, sólo la pantalla principal, o las dos.
+- [x] Fondo elegible (o dejar el logo) y estilos listos, como el resto.
+- [x] Abajo a la derecha: los controles de la cuenta en el programa.
+- [x] Pausar y sumar segundos mientras corre.
+
+Decidido por Alexis al programarla (30/11):
+
+- «Abajo a la derecha» son **los controles en el programa**: una barrita abajo a la derecha
+  mientras corre, con lo que falta, pausar, sumar tiempo y detener. En pantalla la cuenta sigue
+  grande en el centro.
+- Fondo: **el que esté puesto, el logo o uno de la biblioteca** (con miniatura), y se recuerda.
+- En OBS, el fondo es **elegible** con una casilla («En la transmisión, también con el fondo»);
+  destildada, va transparente sobre la cámara.
+- Estilos: **estilos listos con vista previa, más letra y color** del texto y del número.
+
+Resuelto por Claude, a confirmar en la prueba:
+
+- La casilla 📡 de la cuenta sólo estaba en su ventana: «Dónde sale» la reemplaza y guarda lo mismo
+  (`broadcast.include.countdown`), así que la tanda 3 sigue igual para quien la tenía tildada. Vale
+  al proyectar, ya no apenas se toca. Sin elegir nada, queda en la pantalla y en OBS sólo si la
+  casilla estaba tildada (como antes).
+- «Sólo en la transmisión»: el proyector y la copia del proyector en el escenario no la muestran, y
+  el escenario sigue con la letra; el recuadro «Cuenta regresiva» del escenario la muestra igual.
+- Seis estilos: Clásico (el de siempre), Grande, Elegante, Moderno (con recuadro oscuro), Neón y
+  Sobrio. En OBS el número conserva su tamaño de antes (más chico que en el proyector) y el estilo
+  le cambia la letra, el color, el brillo, el recuadro y el tamaño relativo.
+- El fondo «el logo» pone el estado Logo (como el botón). «Uno de la biblioteca» lo pone de fondo
+  como cualquier fondo, y al detener la cuenta queda puesto. «El que esté puesto» no toca nada. En
+  OBS, «con el fondo» manda el archivo elegido, el del logo o el fondo puesto (si es una imagen o
+  un video que el navegador puede mostrar).
+- La barrita: ⏸ Pausar / ▶ Seguir, −10 s, +10 s, +30 s, +1 min, ⚙ (abre la ventana) y ✕. Sumar
+  tiempo funciona también en pausa; si ya había llegado a cero, vuelve a contar desde ese tiempo.
+  Restar nunca baja de cero. Al pasar el mouse sobre el número dice dónde sale.
+- En la ventana, con una cuenta corriendo, **«Cambiar sin reiniciar»** le cambia el texto, el
+  estilo, el fondo y el lugar sin tocar el tiempo (o la pausa). «Proyectar» arranca una nueva.
+- Pausar, sumar o cambiar el estilo no la hace aparecer de nuevo con fundido: cambia en el lugar.
 
 ### Tanda 9: varios
 

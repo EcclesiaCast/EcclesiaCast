@@ -97,6 +97,13 @@ public interface IRemoteHost
     /// </summary>
     string? GetNamePlateFile();
 
+    /// <summary>
+    /// The picture or video behind the countdown on the stream, when the operator
+    /// asked for it to carry one; null when it goes transparent. The path is the
+    /// one chosen on the computer, never one taken from the request.
+    /// </summary>
+    string? GetCountdownBackdropFile();
+
     /// <summary>Runs one action; <paramref name="index"/> is used by the ones that take a target.</summary>
     void Execute(string action, int? index);
 }
@@ -114,7 +121,9 @@ public interface IRemoteHost
 /// projector) and <paramref name="Label"/> the small tag over the plate: the part
 /// of a song or the reference of a verse. <paramref name="Blank"/> is true on Clear,
 /// Black and Logo, when the layer is emptied whole (its fixed background too). The style travels with the file name of
-/// its background, never the full path.
+/// its background, never the full path. <paramref name="CountdownStyle"/> is the look of the
+/// countdown while one is up, and <paramref name="CountdownBackdrop"/> («imagen», «video» or empty)
+/// says whether it carries a background, asked for at /api/cuenta-fondo.
 /// </summary>
 public sealed record RemoteOutput(
     bool ShowText,
@@ -149,7 +158,10 @@ public sealed record RemoteOutput(
     bool PlateCover = false,
     int PlateCoverMs = 0,
     EcclesiaCast.Core.Remote.BroadcastTransitions? Transitions = null,
-    string Layer = "");
+    string Layer = "",
+    EcclesiaCast.Core.Presentation.CountdownStyle? CountdownStyle = null,
+    string CountdownBackdrop = "",
+    string CountdownBackdropKey = "");
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page

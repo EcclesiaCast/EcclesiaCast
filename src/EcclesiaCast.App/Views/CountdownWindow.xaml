@@ -3,83 +3,198 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:services="clr-namespace:EcclesiaCast.App.Services"
         Title="Cuenta regresiva"
-        Width="520" SizeToContent="Height"
+        Width="900" SizeToContent="Height"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner"
         Background="{StaticResource BgBrush}"
         FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="Margin" Value="0,16,0,6"/>
+        </Style>
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+    </Window.Resources>
+
     <StackPanel Margin="18">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="400"/>
+                <ColumnDefinition Width="24"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <TextBlock Text="Se proyecta sobre el fondo que tengas puesto, hasta que la detengas."
-                   FontSize="12" Foreground="{StaticResource MutedBrush}"
-                   TextWrapping="Wrap" Margin="0,0,0,14"/>
+            <!-- ── Cuándo, qué dice y dónde sale ── -->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="CUÁNTO FALTA" Style="{StaticResource Section}" Margin="0,0,0,8"/>
 
-        <!-- Cuánto falta: minutos desde ahora, o una hora del reloj -->
-        <RadioButton x:Name="ByMinutes" GroupName="Modo" IsChecked="True"
-                     Foreground="White" VerticalContentAlignment="Center">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Empezar en" VerticalAlignment="Center" Foreground="White"/>
-                <TextBox x:Name="MinutesBox" Text="5" Width="56" Margin="8,0"
-                         Background="{StaticResource SurfaceAltBrush}" Foreground="White"
-                         BorderBrush="{StaticResource LineBrush}" CaretBrush="White"
-                         Padding="8,5" TextAlignment="Center"
-                         PreviewTextInput="Digits_Only"/>
-                <TextBlock Text="minutos" VerticalAlignment="Center" Foreground="White"/>
+                <!-- Cuánto falta: minutos desde ahora, o una hora del reloj -->
+                <RadioButton x:Name="ByMinutes" GroupName="Modo" IsChecked="True">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Empezar en" VerticalAlignment="Center" Foreground="White"/>
+                        <TextBox x:Name="MinutesBox" Text="5" Width="56" Margin="8,0"
+                                 Style="{StaticResource Field}" TextAlignment="Center"
+                                 PreviewTextInput="Digits_Only"/>
+                        <TextBlock Text="minutos" VerticalAlignment="Center" Foreground="White"/>
+                    </StackPanel>
+                </RadioButton>
+
+                <StackPanel Orientation="Horizontal" Margin="24,2,0,0">
+                    <Button Content="5" Width="44" Style="{StaticResource DarkButton}" Click="Preset_Click" Tag="5"/>
+                    <Button Content="10" Width="44" Style="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="10"/>
+                    <Button Content="15" Width="44" Style="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="15"/>
+                    <Button Content="30" Width="44" Style="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="30"/>
+                </StackPanel>
+
+                <RadioButton x:Name="ByClock" GroupName="Modo" Margin="0,12,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Empezar a las" VerticalAlignment="Center" Foreground="White"/>
+                        <TextBox x:Name="ClockBox" Text="10:30" Width="76" Margin="8,0"
+                                 Style="{StaticResource Field}" TextAlignment="Center"
+                                 GotFocus="Clock_GotFocus"
+                                 ToolTip="Hora del reloj, en 24 horas: 10:30, 19:00"/>
+                        <TextBlock Text="(hora del reloj)" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                    </StackPanel>
+                </RadioButton>
+
+                <TextBlock Text="TEXTO DE ARRIBA" Style="{StaticResource Section}"/>
+                <TextBox x:Name="HeadingBox" Style="{StaticResource Field}" Padding="10,7" FontSize="14"
+                         TextChanged="Look_Changed"
+                         services:SpellChecking.Enabled="True"/>
+
+                <TextBlock Text="CUANDO LLEGA A CERO" Style="{StaticResource Section}"/>
+                <TextBox x:Name="FinishedBox" Style="{StaticResource Field}" Padding="10,7" FontSize="14"
+                         services:SpellChecking.Enabled="True"
+                         ToolTip="Queda en pantalla hasta que la detengas. Vacío deja el 0:00."/>
+
+                <TextBlock Text="DÓNDE SALE" Style="{StaticResource Section}"/>
+                <RadioButton x:Name="PlaceBoth" GroupName="Lugar" Checked="Place_Changed"
+                             Content="En la pantalla principal y en la transmisión (OBS / vMix)"/>
+                <RadioButton x:Name="PlaceScreen" GroupName="Lugar" Checked="Place_Changed"
+                             Content="Sólo en la pantalla principal"/>
+                <RadioButton x:Name="PlaceStream" GroupName="Lugar" Checked="Place_Changed"
+                             Content="📡 Sólo en la transmisión (OBS / vMix)"/>
+                <TextBlock Text="Reemplaza la casilla «📡 Sale en la transmisión»: lo que elijas vale al proyectar y queda guardado."
+                           FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,0"/>
             </StackPanel>
-        </RadioButton>
 
-        <StackPanel Orientation="Horizontal" Margin="24,8,0,0">
-            <Button Content="5" Width="44" Style="{StaticResource DarkButton}" Click="Preset_Click" Tag="5"/>
-            <Button Content="10" Width="44" Style="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="10"/>
-            <Button Content="15" Width="44" Style="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="15"/>
-            <Button Content="30" Width="44" Style="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="30"/>
-        </StackPanel>
+            <!-- ── Cómo se ve ── -->
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="CÓMO SE VE" Style="{StaticResource Section}" Margin="0,0,0,8"/>
 
-        <RadioButton x:Name="ByClock" GroupName="Modo" Margin="0,14,0,0"
-                     Foreground="White" VerticalContentAlignment="Center">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Empezar a las" VerticalAlignment="Center" Foreground="White"/>
-                <TextBox x:Name="ClockBox" Text="10:30" Width="76" Margin="8,0"
-                         Background="{StaticResource SurfaceAltBrush}" Foreground="White"
-                         BorderBrush="{StaticResource LineBrush}" CaretBrush="White"
-                         Padding="8,5" TextAlignment="Center"
-                         GotFocus="Clock_GotFocus"
-                         ToolTip="Hora del reloj, en 24 horas: 10:30, 19:00"/>
-                <TextBlock Text="(hora del reloj)" VerticalAlignment="Center"
-                           Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                <!-- Vista previa, a escala de 1920×1080 -->
+                <Border Height="248" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Background="Black"
+                        ClipToBounds="True">
+                    <Grid>
+                        <Image x:Name="PreviewBackdrop" Stretch="UniformToFill"/>
+                        <TextBlock x:Name="PreviewBackdropNote" Foreground="{StaticResource MutedBrush}" FontSize="11"
+                                   HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8,0,0,6"/>
+                        <Viewbox>
+                            <Grid Width="1920" Height="1080">
+                                <Border x:Name="PreviewPanel" CornerRadius="36"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <StackPanel>
+                                        <TextBlock x:Name="PreviewHeading" FontSize="72" TextAlignment="Center"
+                                                   HorizontalAlignment="Center" FontWeight="Light">
+                                            <TextBlock.Effect>
+                                                <DropShadowEffect BlurRadius="18" ShadowDepth="0" Opacity="0.85"/>
+                                            </TextBlock.Effect>
+                                        </TextBlock>
+                                        <TextBlock x:Name="PreviewClock" Text="5:00" FontSize="260" TextAlignment="Center"
+                                                   HorizontalAlignment="Center" Margin="0,10,0,0">
+                                            <TextBlock.Effect>
+                                                <DropShadowEffect BlurRadius="26" ShadowDepth="0" Opacity="0.9"/>
+                                            </TextBlock.Effect>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Viewbox>
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="ESTILOS LISTOS" Style="{StaticResource Section}"/>
+                <WrapPanel x:Name="PresetPanel"/>
+
+                <TextBlock Text="LETRA Y COLOR" Style="{StaticResource Section}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="70"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Texto" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="HeadingFontBox" Grid.Column="1" IsEditable="True" FontSize="12"
+                              SelectionChanged="Look_Changed" LostFocus="Look_Changed"/>
+                    <Button x:Name="HeadingSwatch" Grid.Column="2" Width="30" Height="26" Margin="6,0,0,0"
+                            BorderBrush="{StaticResource LineBrush}" Click="HeadingColor_Click"
+                            ToolTip="Color del texto de arriba"/>
+                    <TextBlock Grid.Row="1" Text="Número" Foreground="White" FontSize="12" VerticalAlignment="Center"
+                               Margin="0,6,0,0"/>
+                    <ComboBox x:Name="ClockFontBox" Grid.Row="1" Grid.Column="1" IsEditable="True" FontSize="12"
+                              Margin="0,6,0,0" SelectionChanged="Look_Changed" LostFocus="Look_Changed"/>
+                    <Button x:Name="ClockSwatch" Grid.Row="1" Grid.Column="2" Width="30" Height="26" Margin="6,6,0,0"
+                            BorderBrush="{StaticResource LineBrush}" Click="ClockColor_Click"
+                            ToolTip="Color del número"/>
+                </Grid>
+
+                <TextBlock Text="FONDO" Style="{StaticResource Section}"/>
+                <RadioButton x:Name="BackdropCurrent" GroupName="Fondo" Checked="Backdrop_Changed"
+                             Content="El fondo que esté puesto"/>
+                <RadioButton x:Name="BackdropLogo" GroupName="Fondo" Checked="Backdrop_Changed"
+                             Content="El logo (como el botón Logo)"/>
+                <DockPanel>
+                    <Button x:Name="ChooseBackdropButton" DockPanel.Dock="Right" Content="Elegir…"
+                            Style="{StaticResource DarkButton}" Padding="12,4" Click="ChooseBackdrop_Click"/>
+                    <RadioButton x:Name="BackdropLibrary" GroupName="Fondo" Checked="Backdrop_Changed">
+                        <TextBlock x:Name="BackdropLibraryText" Text="Uno de la biblioteca" Foreground="White"
+                                   TextTrimming="CharacterEllipsis" MaxWidth="330"/>
+                    </RadioButton>
+                </DockPanel>
+                <CheckBox x:Name="StreamBackdropBox" Content="En la transmisión, también con el fondo"
+                          Foreground="White" FontSize="13" Margin="0,8,0,0" VerticalContentAlignment="Center"
+                          ToolTip="Destildado, en OBS o vMix sale sólo el texto y el número, transparente sobre la cámara."/>
             </StackPanel>
-        </RadioButton>
-
-        <TextBlock Text="Texto de arriba" Margin="0,18,0,4" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
-        <TextBox x:Name="HeadingBox"
-                 Background="{StaticResource SurfaceAltBrush}" Foreground="White"
-                 BorderBrush="{StaticResource LineBrush}" CaretBrush="White"
-                 Padding="10,7" FontSize="14"
-                 services:SpellChecking.Enabled="True"/>
-
-        <TextBlock Text="Cuando llega a cero" Margin="0,14,0,4" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
-        <TextBox x:Name="FinishedBox"
-                 Background="{StaticResource SurfaceAltBrush}" Foreground="White"
-                 BorderBrush="{StaticResource LineBrush}" CaretBrush="White"
-                 Padding="10,7" FontSize="14"
-                 services:SpellChecking.Enabled="True"
-                 ToolTip="Queda en pantalla hasta que la detengas. Vacío deja el 0:00."/>
-
-        <CheckBox x:Name="StreamBox" Content="📡 Sale en la transmisión (OBS / vMix)"
-                  Foreground="White" FontSize="13" Margin="0,16,0,0" VerticalContentAlignment="Center"
-                  Click="Stream_Click"
-                  ToolTip="Destildado, la cuenta regresiva se ve en el proyector y no en OBS ni vMix. Vale apenas lo tocás."/>
+        </Grid>
 
         <TextBlock x:Name="ErrorText" Foreground="#E86A6A" FontSize="12"
-                   Margin="0,10,0,0" Visibility="Collapsed" TextWrapping="Wrap"/>
+                   Margin="0,12,0,0" Visibility="Collapsed" TextWrapping="Wrap"/>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
-            <Button x:Name="StopButton" Content="Detener la que corre" Style="{StaticResource DarkButton}"
-                    Padding="16,8" Margin="0,0,8,0" Visibility="Collapsed" Click="Stop_Click"/>
-            <Button Content="Proyectar" Style="{StaticResource AccentButton}" Padding="22,8"
-                    IsDefault="True" Click="Start_Click"/>
-            <Button Content="Cancelar" Style="{StaticResource DarkButton}" Padding="20,8"
-                    Margin="8,0,0,0" IsCancel="True"/>
-        </StackPanel>
+        <DockPanel Margin="0,18,0,0">
+            <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="11" TextWrapping="Wrap" MaxWidth="330"
+                       Foreground="{StaticResource MutedBrush}"
+                       Text="Mientras corre, abajo a la derecha del programa se puede pausar, sumar tiempo y detenerla."/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="StopButton" Content="Detener la que corre" Style="{StaticResource DarkButton}"
+                        Padding="16,8" Margin="0,0,8,0" Visibility="Collapsed" Click="Stop_Click"/>
+                <Button x:Name="KeepButton" Content="Cambiar sin reiniciar" Style="{StaticResource DarkButton}"
+                        Padding="16,8" Margin="0,0,8,0" Visibility="Collapsed" Click="Keep_Click"
+                        ToolTip="La que corre toma los textos, el estilo, el fondo y el lugar nuevos, y sigue con su tiempo."/>
+                <Button Content="Proyectar" Style="{StaticResource AccentButton}" Padding="22,8"
+                        IsDefault="True" Click="Start_Click"/>
+                <Button Content="Cancelar" Style="{StaticResource DarkButton}" Padding="20,8"
+                        Margin="8,0,0,0" IsCancel="True"/>
+            </StackPanel>
+        </DockPanel>
     </StackPanel>
 </Window>

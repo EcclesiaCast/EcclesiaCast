@@ -79,7 +79,8 @@
             <!-- Cuenta regresiva: sobre el fondo y sobre la letra, porque
                  mientras corre es lo único que la congregación mira -->
             <Grid x:Name="CountdownLayer" Visibility="Collapsed" IsHitTestVisible="False">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border x:Name="CountdownPanel" CornerRadius="36" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
                     <TextBlock x:Name="CountdownHeading"
                                FontFamily="Segoe UI"
                                FontSize="72" FontWeight="Light"
@@ -102,6 +103,7 @@
                         </TextBlock.Effect>
                     </TextBlock>
                 </StackPanel>
+                </Border>
             </Grid>
 
             <!-- Capa de negro -->

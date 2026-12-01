@@ -303,6 +303,7 @@ public sealed partial class MainViewModel
         // needs to know how high to sit.
         var liftsPlate = channel == OutputChannel.Plates;
         var transitions = BroadcastTransitionSettings.Current;
+        var countdownFile = overlays && countdown is not null ? CountdownBackdropFile() : null;
 
         return new RemoteOutput(
             // With a picture, a video or a web page alone on the screen the
@@ -356,7 +357,11 @@ public sealed partial class MainViewModel
             Transitions: transitions == BroadcastTransitions.Default ? null : transitions,
             // Whose transitions the words take: the page with everything takes
             // the ones of what is on the screen.
-            Layer: LayerName(LayerOf(channel)));
+            Layer: LayerName(LayerOf(channel)),
+            // The countdown's look, and its background when it carries one.
+            CountdownStyle: overlays && countdown is not null ? countdown.Style.Normalized() : null,
+            CountdownBackdrop: countdownFile is null ? string.Empty : NamePlateMedia.IsVideo(countdownFile) ? "video" : "imagen",
+            CountdownBackdropKey: countdownFile is null ? string.Empty : PlateFileKey(countdownFile));
 
         // The page asks for the picture again only when it is another file.
         static string PlateFileKey(string file) =>
@@ -441,6 +446,8 @@ public sealed partial class MainViewModel
     {
         ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".mp4", ".m4v", ".webm", ".mov",
     };
+
+    string? IRemoteHost.GetCountdownBackdropFile() => CountdownBackdropFile();
 
     string? IRemoteHost.GetNamePlateFile() =>
         _presentation.NamePlate?.ImagePath is { } path

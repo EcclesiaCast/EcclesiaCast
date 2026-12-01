@@ -1771,7 +1771,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>The little box with a background's picture in the «choose a background» menus.</summary>
-    private static FrameworkElement ChoiceThumbnail(Image picture, bool isVideo)
+    internal static FrameworkElement ChoiceThumbnail(Image picture, bool isVideo)
     {
         var content = new Grid { ClipToBounds = true };
         content.Children.Add(picture);

@@ -38,6 +38,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   cada error y en qué parte del programa pasó, también los que lo cierran, avisa si la vez anterior
   se cerró mal y suma procesador, memoria, placa de video y pantallas. Sigue siendo opcional y se
   puede leer entero antes de enviar.
+- **Cuenta regresiva con más opciones** (Proyección → Cuenta regresiva…):
+  - **Dónde sale:** en la pantalla principal y en la transmisión, sólo en la pantalla principal o
+    sólo en OBS / vMix. Reemplaza la casilla «📡 Sale en la transmisión» de esa ventana.
+  - **Estilos listos** con vista previa (Clásico, Grande, Elegante, Moderno, Neón y Sobrio), y la
+    letra y el color del texto y del número a gusto. El estilo también llega a OBS.
+  - **Fondo:** el que esté puesto, el logo o una imagen o video de la biblioteca (con miniatura). En
+    la transmisión va transparente, salvo que tildes «En la transmisión, también con el fondo».
+  - **Controles mientras corre, abajo a la derecha del programa:** pausar y seguir, −10 s, +10 s,
+    +30 s y +1 min, abrir la ventana y detener. Con «Cambiar sin reiniciar» se cambian el texto, el
+    estilo, el fondo o dónde sale sin perder el tiempo.
 
 ### Cambiado
 

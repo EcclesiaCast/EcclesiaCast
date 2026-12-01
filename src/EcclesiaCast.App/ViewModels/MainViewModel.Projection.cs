@@ -614,7 +614,7 @@ public sealed partial class MainViewModel
         IsBlackActive = _presentation.State == OutputState.Black;
         IsLogoActive = _presentation.State == OutputState.Logo;
         IsOverlayActive = _presentation.OverlayMessage is not null;
-        IsCountdownRunning = _presentation.Countdown is not null;
+        UpdateCountdownBar();
         IsStageNotesActive = _presentation.StageNotes is not null;
         HasBackground = _presentation.Background is not null;
         UpdateBackgroundSoundFlags();

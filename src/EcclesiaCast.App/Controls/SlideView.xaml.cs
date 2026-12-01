@@ -997,7 +997,8 @@ public partial class SlideView : UserControl
     /// The countdown redraws once a second while it is up, and the timer is
     /// only alive during that time — every preview box on the operator's
     /// screen is one of these controls, and none of them should be waking up
-    /// every second for a screen nobody asked for.
+    /// every second for a screen nobody asked for. One that goes only to the
+    /// stream («Sólo OBS») is drawn here as if there were none.
     /// </summary>
     private void OnCountdownChanged()
     {
@@ -1006,7 +1007,7 @@ public partial class SlideView : UserControl
 
         var version = ++_countdownVersion;
 
-        if (Countdown is null)
+        if (Countdown is not { OnScreen: true })
         {
             _countdownTicker.Stop();
 
@@ -1028,13 +1029,18 @@ public partial class SlideView : UserControl
             return;
         }
 
+        // Paused, extended or restyled while it is up: it changes in place,
+        // without fading in again.
+        var wasUp = CountdownLayer.Visibility == Visibility.Visible && CountdownLayer.Opacity > 0.99;
+
         // Quarter-second ticks rather than one-second ones: on a full second
         // the displayed number and the clock drift apart just enough to make
         // the last seconds stutter.
         _countdownTicker.Start();
+        ApplyCountdownStyle(Countdown.Style);
         RenderCountdown();
 
-        if (AnimateTransitions)
+        if (AnimateTransitions && !wasUp)
         {
             FadeIn(CountdownLayer);
         }
@@ -1047,9 +1053,48 @@ public partial class SlideView : UserControl
 
     private int _countdownVersion;
 
+    /// <summary>Typefaces, colours, glow and box of the countdown's style.</summary>
+    private void ApplyCountdownStyle(CountdownStyle style)
+    {
+        style = style.Normalized();
+        CountdownHeading.FontFamily = new FontFamily(style.HeadingFont);
+        CountdownHeading.Foreground = Brush(style.HeadingColor, Brushes.White);
+        CountdownClock.FontFamily = new FontFamily(style.ClockFont);
+        CountdownClock.Foreground = Brush(style.ClockColor, Brushes.White);
+        CountdownClock.FontWeight = style.ClockBold ? FontWeights.SemiBold : FontWeights.Light;
+
+        var glow = ColorOf(style.GlowColor, Colors.Black);
+        if (CountdownHeading.Effect is DropShadowEffect headingGlow)
+            headingGlow.Color = glow;
+        if (CountdownClock.Effect is DropShadowEffect clockGlow)
+            clockGlow.Color = glow;
+
+        CountdownPanel.Background = style.Panel
+            ? new SolidColorBrush(Color.FromArgb(0xB8, 0x0C, 0x10, 0x18))
+            : Brushes.Transparent;
+        CountdownPanel.Padding = style.Panel ? new Thickness(90, 50, 90, 60) : new Thickness(0);
+        _countdownScale = style.ClockScale;
+        _countdownUppercase = style.Uppercase;
+
+        static Color ColorOf(string hex, Color fallback)
+        {
+            try { return (Color)ColorConverter.ConvertFromString(hex); }
+            catch (FormatException) { return fallback; }
+        }
+
+        static Brush Brush(string hex, Brush fallback)
+        {
+            try { return new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)); }
+            catch (FormatException) { return fallback; }
+        }
+    }
+
+    private double _countdownScale = 1;
+    private bool _countdownUppercase;
+
     private void RenderCountdown()
     {
-        if (Countdown is not { } countdown)
+        if (Countdown is not { OnScreen: true } countdown)
             return;
 
         CountdownLayer.Visibility = Visibility.Visible;
@@ -1058,7 +1103,8 @@ public partial class SlideView : UserControl
 
         // Once it hits zero the heading has nothing left to introduce, and
         // leaving it up reads as one sentence: "Empezamos en ¡Bienvenidos!".
-        CountdownHeading.Text = countdown.Heading ?? string.Empty;
+        var heading = countdown.Heading ?? string.Empty;
+        CountdownHeading.Text = _countdownUppercase ? heading.ToUpper(CultureInfo.CurrentCulture) : heading;
         CountdownHeading.Visibility = finished || string.IsNullOrWhiteSpace(countdown.Heading)
             ? Visibility.Collapsed
             : Visibility.Visible;
@@ -1069,7 +1115,7 @@ public partial class SlideView : UserControl
 
         // A closing message ("¡Bienvenidos!") is words, not digits: at the
         // clock's size it would run off both sides of the screen.
-        CountdownClock.FontSize = finished ? 150 : 260;
+        CountdownClock.FontSize = finished ? 150 : 260 * _countdownScale;
         CountdownClock.TextWrapping = finished ? TextWrapping.Wrap : TextWrapping.NoWrap;
         CountdownClock.MaxWidth = finished ? CanvasWidth - 220 : double.PositiveInfinity;
     }

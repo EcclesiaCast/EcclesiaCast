@@ -45,8 +45,11 @@ public sealed partial class MainViewModel
     partial void OnStreamOverlayChanged(bool value) =>
         SaveStreamBox(BroadcastContent.OverlayKey, value, "El aviso al pie");
 
-    partial void OnStreamCountdownChanged(bool value) =>
+    partial void OnStreamCountdownChanged(bool value)
+    {
         SaveStreamBox(BroadcastContent.CountdownKey, value, "La cuenta regresiva");
+        UpdateCountdownBar();
+    }
 
     private void SaveStreamBox(string key, bool value, string what)
     {

@@ -3563,6 +3563,58 @@
                     <TextBlock Text="📡 EN VIVO SÓLO EN LA TRANSMISIÓN · sin ventana de salida"
                                FontSize="12" FontWeight="SemiBold" Foreground="White"/>
                 </Border>
+                <!-- Cuenta regresiva en marcha: abajo a la derecha, para pausarla, darle
+                     más tiempo o detenerla sin abrir su ventana -->
+                <Border DockPanel.Dock="Right" Background="{StaticResource SurfaceAltBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="4"
+                        Margin="4,3,6,3" Padding="8,2,4,2" VerticalAlignment="Center"
+                        AutomationProperties.Name="Controles de la cuenta regresiva"
+                        Visibility="{Binding IsCountdownRunning, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⏱" FontSize="13" Foreground="White" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="{Binding CountdownRemaining}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="White" VerticalAlignment="Center" MinWidth="44"
+                                   ToolTip="{Binding CountdownPlaceText}"/>
+                        <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                                   Margin="4,0,8,0" Text="en pausa"
+                                   Visibility="{Binding IsCountdownPaused, Converter={StaticResource BoolToVis}}"/>
+                        <Button Command="{Binding ToggleCountdownPauseCommand}" Padding="8,2" Margin="0,0,4,0"
+                                FontSize="12" AutomationProperties.Name="Pausar o seguir la cuenta regresiva">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                    <Setter Property="Content" Value="⏸ Pausar"/>
+                                    <Setter Property="ToolTip" Value="Congela el número en pantalla hasta que la sigas."/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsCountdownPaused}" Value="True">
+                                            <Setter Property="Content" Value="▶ Seguir"/>
+                                            <Setter Property="ToolTip" Value="Sigue contando desde donde quedó."/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="−10 s" Style="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,2,0" FontSize="12"
+                                Command="{Binding AddCountdownTimeCommand}" CommandParameter="-10"
+                                ToolTip="Le saca 10 segundos"/>
+                        <Button Content="+10 s" Style="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,2,0" FontSize="12"
+                                Command="{Binding AddCountdownTimeCommand}" CommandParameter="10"
+                                ToolTip="Le suma 10 segundos"/>
+                        <Button Content="+30 s" Style="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,2,0" FontSize="12"
+                                Command="{Binding AddCountdownTimeCommand}" CommandParameter="30"
+                                ToolTip="Le suma 30 segundos"/>
+                        <Button Content="+1 min" Style="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,4,0" FontSize="12"
+                                Command="{Binding AddCountdownTimeCommand}" CommandParameter="60"
+                                ToolTip="Le suma un minuto. Si ya había llegado a cero, vuelve a contar desde ahí."/>
+                        <Button Content="⚙" Style="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,2,0" FontSize="12"
+                                Command="{Binding OpenCountdownCommand}"
+                                AutomationProperties.Name="Cambiar la cuenta regresiva"
+                                ToolTip="Abre la cuenta regresiva para cambiar el texto, el estilo, el fondo o dónde sale."/>
+                        <Button Content="✕" Style="{StaticResource DarkButton}" Padding="6,2" FontSize="12"
+                                Command="{Binding StopCountdownCommand}"
+                                AutomationProperties.Name="Detener la cuenta regresiva"
+                                ToolTip="Detener la cuenta regresiva"/>
+                    </StackPanel>
+                </Border>
                 <!-- Seguir la canción (beta): mientras escucha, se ve acá qué está haciendo -->
                 <Button DockPanel.Dock="Right"
                         Margin="4,4,6,4" Padding="8,2" VerticalAlignment="Center"

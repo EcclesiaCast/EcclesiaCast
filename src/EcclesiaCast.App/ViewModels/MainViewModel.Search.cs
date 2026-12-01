@@ -172,47 +172,6 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>
-    /// The screen that counts down to the start of the service. What the
-    /// operator typed is remembered, because a church starts at the same time
-    /// every Sunday and nobody should retype "Empezamos en" every week.
-    /// </summary>
-    [RelayCommand]
-    private void OpenCountdown()
-    {
-        var saved = new CountdownSettings(
-            int.TryParse(_settings.Get(CountdownMinutesKey), out var minutes) && minutes > 0
-                ? minutes
-                : CountdownSettings.Default.Minutes,
-            _settings.Get(CountdownClockKey) ?? CountdownSettings.Default.Clock,
-            _settings.Get(CountdownHeadingKey) ?? CountdownSettings.Default.Heading,
-            _settings.Get(CountdownFinishedKey) ?? CountdownSettings.Default.FinishedMessage);
-
-        // The box of the stream applies as it is clicked, whatever the window ends in.
-        var choice = _countdownDialog.Show(
-            saved, _presentation.Countdown is not null, StreamCountdown, on => StreamCountdown = on);
-        if (choice is null)
-            return;
-
-        if (choice.Stop)
-        {
-            _presentation.StopCountdown();
-            StatusText = "Cuenta regresiva detenida.";
-            return;
-        }
-
-        _settings.Set(CountdownMinutesKey, choice.Settings.Minutes.ToString());
-        _settings.Set(CountdownClockKey, choice.Settings.Clock);
-        _settings.Set(CountdownHeadingKey, choice.Settings.Heading);
-        _settings.Set(CountdownFinishedKey, choice.Settings.FinishedMessage);
-
-        if (choice.Countdown is not { } countdown)
-            return;
-
-        _presentation.StartCountdown(countdown);
-        StatusText = $"Cuenta regresiva: {countdown.Format(DateTimeOffset.Now)}.";
-    }
-
-    /// <summary>
     /// The whole library is one file, so a backup is one file too. Volunteers
     /// were being told to go find it in AppData; now it is a menu item.
     /// </summary>

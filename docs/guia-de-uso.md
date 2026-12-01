@@ -643,11 +643,12 @@ anuncios los elegís vos, y **al principio están todos destildados**:
 |---|---|
 | Texto rápido | pestaña **Texto rápido**, «📡 Sale en la transmisión» |
 | Aviso al pie | pestaña **Aviso al pie**, «📡 Sale en la transmisión» |
-| Cuenta regresiva | ventana de la **cuenta regresiva**, «📡 Sale en la transmisión» |
+| Cuenta regresiva | ventana de la **cuenta regresiva**, «Dónde sale» (las opciones con transmisión) |
 | Imágenes, videos y presentaciones | barra de medios: «📡 en transmisión», una vez por pestaña (o clic derecho sobre la pestaña) |
 
 - La casilla vale apenas la tocás, aunque la cosa ya esté en pantalla, y queda
-  guardada.
+  guardada. La de la cuenta regresiva vale al proyectar o con «Cambiar sin
+  reiniciar».
 - Las pestañas de medios que salen llevan un **📡** al lado del nombre.
 - Lo destildado se ve en el proyector como siempre, pero no sale en `/salida`
   ni en `/salida/anuncios`.
@@ -737,20 +738,38 @@ un **Browser Source** distinto cada una:
 
 ## 11. Cuenta regresiva
 
-Botón **⏱** en la barra de arriba, para el rato antes de empezar.
+Menú **Proyección → Cuenta regresiva…**, para el rato antes de empezar.
 
 - Elegís **en cuántos minutos** empieza (con atajos de 5, 10, 15 y 30) o **a
   qué hora del reloj** (10:30, 19:00). Si la hora ya pasó, se entiende que es
   la de mañana.
 - El **texto de arriba** («Empezamos en») y el de **cuando llega a cero**
   («¡Bienvenidos!») los escribís vos, y quedan guardados para la próxima.
-- Para que salga en OBS o vMix, tildá **📡 Sale en la transmisión** en esa
-  ventana (viene destildado).
-- Se proyecta **encima del fondo** que tengas puesto, y también aparece en la
-  **pantalla de escenario**, para que los músicos sepan cuánto falta.
-- Al llegar a cero se queda con el mensaje final hasta que la detengas: el
-  botón ⏱ queda encendido mientras corre, y adentro está **Detener la que
-  corre**.
+- **Dónde sale:** en la pantalla principal y en la transmisión (OBS / vMix),
+  sólo en la pantalla principal, o sólo en la transmisión. Reemplaza la casilla
+  «📡 Sale en la transmisión»: vale al proyectar (o al «Cambiar sin
+  reiniciar») y queda guardado.
+- **Cómo se ve:** a la derecha hay una vista previa y **estilos listos**
+  (Clásico, Grande, Elegante, Moderno, Neón y Sobrio). Después de elegir uno
+  podés cambiar la **letra y el color** del texto y del número.
+- **Fondo:** el que esté puesto (como antes), **el logo** (como el botón Logo)
+  o **uno de la biblioteca**, que se elige con su miniatura en «Elegir…». En
+  la transmisión sale transparente sobre la cámara, salvo que tildes **«En la
+  transmisión, también con el fondo»**.
+- También aparece en la **pantalla de escenario**, para que los músicos sepan
+  cuánto falta (si sale sólo en la transmisión, el escenario sigue con la
+  letra; el recuadro «Cuenta regresiva» del escenario la muestra igual).
+
+Mientras corre, **abajo a la derecha** del programa aparece una barrita con lo
+que falta y sus controles:
+
+- **⏸ Pausar** congela el número en pantalla; **▶ Seguir** sigue desde ahí.
+- **−10 s**, **+10 s**, **+30 s** y **+1 min** le sacan o suman tiempo, también
+  en pausa. Si ya había llegado a cero, vuelve a contar desde ese tiempo.
+- **⚙** abre la ventana: con **«Cambiar sin reiniciar»** cambiás el texto, el
+  estilo, el fondo o dónde sale, y sigue con su tiempo.
+- **✕** la detiene. Al llegar a cero se queda con el mensaje final hasta que la
+  detengas.
 
 ## 12. Copia de seguridad
 

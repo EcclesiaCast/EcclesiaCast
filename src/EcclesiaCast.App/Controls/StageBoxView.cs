@@ -144,8 +144,9 @@ public sealed class StageBoxView : Border
 
         // While a countdown runs it is what the congregation sees, so it is
         // what the band and whoever is preaching need to see too: they are
-        // the ones who have to be in place when it hits zero.
-        if (vm.Countdown is { } countdown)
+        // the ones who have to be in place when it hits zero. One that goes
+        // only to the stream («Sólo OBS») leaves them their words.
+        if (vm.Countdown is { OnScreen: true } countdown)
         {
             switch (Box.Kind)
             {
