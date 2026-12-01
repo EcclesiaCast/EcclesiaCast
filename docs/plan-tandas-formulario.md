@@ -244,6 +244,18 @@ Resuelto por Claude, a confirmar en la prueba:
       Actualización son el mismo; escribirlo en uno lo completa en el otro.
 - [ ] **Paneles de la derecha con altura ajustable** (LIVE/PREVIEW y las pestañas de abajo).
 
+### Tanda 10: sugerencias del issue #52 (GitHub, 30/11)
+
+Sin decidir con Alexis todavía; cada punto necesita definirse antes de programarlo.
+
+- [ ] **Multivista:** ver a la vez la pantalla del público, el escenario y OBS. Se apoya en la
+      pestaña TRANSMISIÓN de la tanda 7: una opción que ponga las tres juntas en vez de pestañas.
+- [ ] **La Biblia en una sección aparte** («como Holyrics»), porque falta espacio. A definir: ¿un
+      panel propio o una ventana que se pueda separar?
+- [ ] **Atajos de teclado asignables:** por ejemplo, a plantillas del escenario o a temporizadores.
+- [ ] **Escenario: bordes en cada recuadro**, para separar la diapositiva actual de la siguiente
+      y que no se vea todo pegado.
+
 ## No se hace o queda para después
 
 - **No:** F20 (e-Sword), F24 (varias pantallas: se resuelve con un duplicador de señal), F25 (NDI,
