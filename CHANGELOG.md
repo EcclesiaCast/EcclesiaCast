@@ -22,10 +22,18 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   pantalla. Si el PREVIEW está escondido, al prenderla el programa pregunta si querés mostrarlo.
 - **Dirección `/salida/placas`** para OBS y vMix: las placas de nombre en su propia capa (botón
   «Copiar: Placas»). En OBS va arriba de las otras.
-- **Transiciones de la transmisión** (Transmisión → «Transiciones de la transmisión…»), aparte de
-  las del proyector: la letra entra con fundido, subiendo o deslizándose, y hay tiempos separados
-  para la letra, las imágenes y videos, y el aviso al pie con la cuenta regresiva. Mientras no
-  cambies nada, la transmisión se ve como antes.
+- **Transiciones de la transmisión**, aparte de las del proyector, en Transmisión → «Estilos de la
+  transmisión…» → pestaña **Transiciones**. Biblia, Canciones y Anuncios tienen cada una la suya,
+  con la **entrada**, el **cambio** y la **salida** por separado (fundido, subir, deslizar, acercar
+  o corte, con sus segundos), y **plantillas listas** (Ágil, Suave, Elegante, Ascenso, Noticiero,
+  Cine y Al corte) que se ven en la vista previa con «▶ Ver cómo queda». En Anuncios van también
+  los tiempos de fundido de las imágenes y videos, y del aviso al pie con la cuenta regresiva.
+  Mientras no cambies nada, la transmisión se ve como antes.
+- **Pestaña TRANSMISIÓN** al lado de LIVE, PREVIEW y ESCENARIO: muestra lo que sale en OBS o vMix,
+  la misma página de `/salida`, con sus estilos, sus transiciones y las placas que van sólo a la
+  transmisión. LIVE sigue mostrando el proyector. Con los recuadros separados, está en el PREVIEW
+  («Siguiente · Escenario · Transmisión»). Al abrirla se prende la salida para OBS si estaba
+  apagada.
 - **El resumen de uso de los comentarios ayuda más a encontrar las fallas:** ahora lleva el tipo de
   cada error y en qué parte del programa pasó, también los que lo cierran, avisa si la vez anterior
   se cerró mal y suma procesador, memoria, placa de video y pantallas. Sigue siendo opcional y se
@@ -68,6 +76,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 ### Corregido
 
 - Traer un PowerPoint como medio ya no cierra el PowerPoint que tuvieras abierto.
+- **Una imagen o un video se ven igual en OBS que en el proyector:** la transmisión ahora respeta
+  el zoom, el desplazamiento y el tamaño fijo de sus Propiedades. Antes, un medio agrandado salía
+  entero en OBS, con los costados borrosos.
 - **La dirección con todo (`/salida`) ahora muestra las imágenes y los videos** que están solos en
   pantalla (de las pestañas tildadas). Y cuando uno tapa la letra en el proyector, la transmisión
   ya no deja la letra puesta.

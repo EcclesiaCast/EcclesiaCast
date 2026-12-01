@@ -4,8 +4,8 @@ using EcclesiaCast.Core.Remote;
 namespace EcclesiaCast.App.Services;
 
 /// <summary>
-/// The transitions of the stream («Transmisión → Transiciones de la
-/// transmisión…»), in one place for the window that sets them and the server
+/// The transitions of the stream («Transmisión → Estilos de la transmisión… →
+/// Transiciones»), in one place for the window that sets them and the server
 /// that tells OBS.
 /// </summary>
 public static class BroadcastTransitionSettings

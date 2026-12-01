@@ -148,7 +148,8 @@ public sealed record RemoteOutput(
     EcclesiaCast.Core.Presentation.NamePlateStyle? PlateStyle = null,
     bool PlateCover = false,
     int PlateCoverMs = 0,
-    EcclesiaCast.Core.Remote.BroadcastTransitions? Transitions = null);
+    EcclesiaCast.Core.Remote.BroadcastTransitions? Transitions = null,
+    string Layer = "");
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page
@@ -156,5 +157,11 @@ public sealed record RemoteOutput(
 /// Rellenar, Ajustar and Estirar); the page asks for the file by <paramref name="Id"/>.
 /// <paramref name="Backdrop"/>: the bars «Ajustar» leaves are filled with the
 /// same picture or video, enlarged and blurred, as on the projector.
+/// <paramref name="Zoom"/>, <paramref name="OffsetX"/>, <paramref name="OffsetY"/>,
+/// <paramref name="FrameWidth"/> and <paramref name="FrameHeight"/> are the framing of
+/// its «Propiedades» (the shifts in screens, the fixed size over 1920×1080; 0 when
+/// it has none), so the stream frames it as the projector does.
 /// </summary>
-public sealed record RemoteOutputMedia(int Id, string Kind, string Fit, bool Loop, bool Backdrop = false);
+public sealed record RemoteOutputMedia(
+    int Id, string Kind, string Fit, bool Loop, bool Backdrop = false,
+    double Zoom = 1, double OffsetX = 0, double OffsetY = 0, int FrameWidth = 0, int FrameHeight = 0);

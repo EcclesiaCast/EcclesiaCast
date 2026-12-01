@@ -179,18 +179,53 @@ Salieron al probar `1.6.0-prueba.1`. Orden propuesto, a aprobar por Alexis.
 
 ### Tanda 7: ver y ajustar la transmisión
 
-- [ ] **Ver lo que sale en OBS.** Hoy, con una placa «sólo en la transmisión», LIVE no la muestra.
-      Propuesta: una pestaña **TRANSMISIÓN** al lado de LIVE, PREVIEW y ESCENARIO que muestre
-      `/salida` tal cual (la misma página que ve OBS). LIVE sigue siendo el proyector.
-- [ ] **La foto se ve distinta en OBS que en el proyector.** Visto en el código: a OBS le llega
-      sólo «Ajustar / Rellenar / Estirar» (`OnAirMedia`, `MainViewModel.Remote.cs`), pero no el
-      zoom, el desplazamiento ni el tamaño fijo de las Propiedades del medio (`MediaFraming`). Con
-      un medio en «Ajustar» y agrandado, el proyector lo muestra agrandado y OBS lo muestra entero
-      con los costados borrosos. Mandar esos valores a la página.
-- [ ] **Transiciones dentro de «Estilos de la transmisión».** Debajo de Biblia, Canciones y
-      Anuncios, dos pestañas: el formato (lo que hay hoy) y Transiciones. Con plantillas lindas
-      listas y, como en los temas, entrada, cambio y salida por separado. Reemplaza la ventana
-      «Transiciones de la transmisión…» de la tanda 3.
+**Programada el 30/11** (compila y pasan las 1783 pruebas; sin abrir el programa. La página de OBS
+se probó en esta PC con un servidor de ejemplo: el encuadre con capturas de Edge sin ventana, y las
+transiciones en el navegador integrado). Se tilda cuando Alexis la pruebe.
+
+- [x] **Ver lo que sale en OBS.** Pestaña **TRANSMISIÓN** al lado de LIVE, PREVIEW y ESCENARIO que
+      muestra `/salida` tal cual (la misma página que ve OBS). LIVE sigue siendo el proyector.
+- [x] **La foto se ve distinta en OBS que en el proyector.** A la página ahora le llegan el zoom,
+      el desplazamiento y el tamaño fijo de las Propiedades del medio, y los aplica con las mismas
+      cuentas que el proyector (`MediaFraming` / `FillFraming`).
+- [x] **Transiciones dentro de «Estilos de la transmisión».** Debajo de Biblia, Canciones y
+      Anuncios, dos pestañas: Formato (lo que había) y Transiciones, con plantillas listas y
+      entrada, cambio y salida por separado. Se borró la ventana «Transiciones de la transmisión…»
+      y su entrada del menú.
+
+Decidido por Alexis al programarla (30/11):
+
+- Cada capa (Biblia, Canciones, Anuncios) tiene sus transiciones. En `/salida` se usan las de lo
+  que está en pantalla.
+- Imágenes, videos, aviso al pie y cuenta regresiva siguen con un solo tiempo de fundido (en la
+  pestaña de Anuncios). Sólo la letra lleva entrada, cambio y salida con tipo.
+- La pestaña TRANSMISIÓN prende sola la salida para OBS si estaba apagada, y queda prendida.
+- Con los recuadros separados, TRANSMISIÓN es un tercer botón del PREVIEW: Siguiente · Escenario ·
+  Transmisión.
+
+Resuelto por Claude, a confirmar en la prueba:
+
+- **Lo ya configurado no se pierde:** lo que se guardó en la ventana de la tanda 3 pasa a las tres
+  capas (su efecto y tiempo a la entrada y al cambio; la salida, fundido con el mismo tiempo, que es
+  lo que hacía). Se guarda en el mismo ajuste, con el formato nuevo.
+- Movimientos: fundido, subir (entra desde abajo, sale hacia arriba), deslizar (entra desde la
+  izquierda, sale hacia la derecha), acercar (se acomoda desde un poco más grande) y corte.
+- Plantillas: Ágil (la de fábrica), Suave, Elegante, Ascenso, Noticiero, Cine y Al corte. Un clic
+  las pone y las muestra en la vista previa; «▶ Ver cómo queda» repite la entrada, el cambio y la
+  salida. «Volver a los de fábrica» vuelve lo que esté abierto (formato o transiciones).
+- En `/salida`, pasar de una canción a la Biblia (o al revés) es la salida de una capa y la entrada
+  de la otra, como en los temas. El cambio: el texto anterior se va con el mismo movimiento con el
+  que llega el nuevo.
+- El texto rápido y lo que no es Biblia ni canción usan las transiciones de Anuncios.
+- La pestaña TRANSMISIÓN muestra la página sobre el oscuro del recuadro (como OBS la pone sobre la
+  cámara), a 960×540 achicada al recuadro, sin poder tocarla. Mientras no se ve, queda en una página
+  vacía: no consulta a la computadora ni reproduce videos. Recuerda si estaba elegida en el PREVIEW
+  separado. Si se apaga el control remoto con ella abierta, queda en blanco hasta volver a elegirla.
+- Con cuatro pestañas, la fila pasa a la línea de abajo si el panel es angosto.
+- Encuadre: con tamaño fijo, sólo «Rellenar» recorta a la caja (en «Ajustar» y «Estirar» el zoom
+  puede pasarse de la caja, como en el proyector). Lo que queda fuera de la caja sigue
+  transparente en OBS, no del color de relleno; un medio que rellena con **otro** medio tampoco lo
+  lleva a OBS.
 
 ### Tanda 8: cuenta regresiva
 

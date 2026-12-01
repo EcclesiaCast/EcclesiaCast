@@ -464,6 +464,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         LoadOverlayStyle();
         LoadBroadcastContent();
         _previewShowsStage = _settings.Get(PreviewShowsStageKey) == "1";
+        _previewShowsBroadcast = _settings.Get(PreviewShowsBroadcastKey) == "1";
         RestoreRemote();
         _ = RefreshVideoThumbnailsAsync();
 

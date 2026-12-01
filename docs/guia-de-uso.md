@@ -430,13 +430,16 @@ versículo se carga en la pestaña Biblia y el medio se aplica de fondo.
 
 ## 8. Durante el servicio
 
-**LIVE, PREVIEW y ESCENARIO** son las tres pestañas del recuadro de arriba a la
-derecha: *LIVE* es lo que se está proyectando, *PREVIEW* la diapositiva que
-sigue y *ESCENARIO* lo que ven los músicos, esté prendida o no esa pantalla.
-Con un video en pantalla, sus botones se ven tanto en LIVE como en PREVIEW. Si
-preferís dos recuadros, uno arriba del otro, tildá **Ver → Separar el PREVIEW
-del LIVE** (ahí, PREVIEW sigue teniendo su **Siguiente / Escenario**); el
-programa recuerda lo que elijas.
+**LIVE, PREVIEW, ESCENARIO y TRANSMISIÓN** son las pestañas del recuadro de
+arriba a la derecha: *LIVE* es lo que se está proyectando, *PREVIEW* la
+diapositiva que sigue, *ESCENARIO* lo que ven los músicos, esté prendida o no
+esa pantalla, y *TRANSMISIÓN* lo que sale en OBS o vMix: la misma página de
+`/salida`, con los estilos y las transiciones de la transmisión y las placas que
+van sólo ahí (LIVE no las muestra). Al abrir TRANSMISIÓN se prende la salida
+para OBS si estaba apagada. Con un video en pantalla, sus botones se ven tanto
+en LIVE como en PREVIEW. Si preferís dos recuadros, uno arriba del otro, tildá
+**Ver → Separar el PREVIEW del LIVE** (ahí, PREVIEW tiene **Siguiente /
+Escenario / Transmisión**); el programa recuerda lo que elijas.
 
 **Ver antes de proyectar** (la casilla al pie de las diapositivas, o
 **Proyección → Ver antes de proyectar**) viene apagada. Prendida:
@@ -654,14 +657,30 @@ anuncios los elegís vos, y **al principio están todos destildados**:
 
 #### Transiciones de la transmisión
 
-**Transmisión → Transiciones de la transmisión…** es aparte de las del
-proyector. Elegís **cómo entra la letra** (fundido, subir desde abajo o deslizar
-desde la izquierda) y cuántos segundos tardan, por separado, la **letra**, las
-**imágenes y videos**, y el **aviso al pie con la cuenta regresiva**. Con 0 corta
-de golpe. Mientras no cambies nada queda como siempre: la letra con estilo propio
-se funde en 0,2 s y lo demás corta (apenas guardás otros valores, el tiempo de la
-letra vale también para la que sigue el estilo del proyector). Las placas se
-mueven como dice su estilo. Con `&formato=no` todo corta.
+Están en **Transmisión → Estilos de la transmisión…**, pestaña **Transiciones**
+(debajo de Biblia, Canciones y Anuncios; la otra pestaña, **Formato**, es el
+diseño). Son aparte de las del proyector, y cada capa tiene las suyas, como los
+temas:
+
+- **Entrada:** cuando aparece letra donde no había.
+- **Cambio:** de un versículo, una estrofa o un texto al siguiente.
+- **Salida:** cuando la letra se va y no viene otra (Clear, Black, Logo, una
+  imagen).
+
+Cada una con su movimiento (fundido, subir, deslizar, acercar o corte) y sus
+segundos; con 0 corta de golpe. Las **plantillas listas** (Ágil, Suave,
+Elegante, Ascenso, Noticiero, Cine y Al corte) ponen las tres de un clic, y
+**▶ Ver cómo queda** las muestra en la vista previa. En la dirección con todo,
+pasar de una canción a la Biblia (o al revés) es la salida de una capa y la
+entrada de la otra. En **Anuncios** están además los segundos de fundido de las
+**imágenes y videos** y del **aviso al pie con la cuenta regresiva**.
+
+Mientras no cambies nada queda como siempre: la letra con estilo propio se funde
+en 0,2 s y lo demás corta (apenas guardás otros valores, las transiciones valen
+también para la letra que sigue el estilo del proyector). Lo que se había
+elegido en la ventana anterior, «Transiciones de la transmisión…», pasó a las
+tres capas. Las placas se mueven como dice su estilo. Con `&formato=no` todo
+corta.
 
 #### Sólo el texto, para darle estilo desde OBS
 
@@ -703,8 +722,9 @@ un **Browser Source** distinto cada una:
   queda vacía (transparente) el resto del tiempo.
 - Las imágenes y los videos se ajustan como en el proyector (Rellenar, Ajustar o
   Estirar), y si los bordes llevan la misma imagen o el mismo video
-  desenfocado, también. El zoom y el corrimiento de Propiedades **no** se
-  aplican.
+  desenfocado, también. El zoom, el desplazamiento y el tamaño fijo de sus
+  Propiedades también se respetan: la foto sale encuadrada igual que en el
+  proyector.
 - El video **va sin sonido** en la transmisión, porque el sonido ya sale por la
   computadora del proyector. Si lo querés ahí, agregá `&sonido=1` al final.
 - Un video en la transmisión empieza cuando aparece, no necesariamente al mismo

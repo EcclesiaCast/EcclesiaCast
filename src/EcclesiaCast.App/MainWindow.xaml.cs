@@ -2150,15 +2150,15 @@ public partial class MainWindow : Window
         if (DataContext is not MainViewModel { PreviewBeforeProject: true } vm)
             return;
 
-        // Merged, it is a tab that is not on show; split, its box can be showing the stage.
-        var hidden = _outputSplit ? vm.PreviewShowsStage : vm.MergedTab != 1;
+        // Merged, it is a tab that is not on show; split, its box can be showing the stage or the stream.
+        var hidden = _outputSplit ? !vm.PreviewIsNext : vm.MergedTab != 1;
         if (!hidden)
             return;
 
         var question = new Views.ChoiceWindow(
             "Ver antes de proyectar",
             _outputSplit
-                ? "El PREVIEW está mostrando el escenario, así que no vas a ver las diapositivas antes de proyectarlas. ¿Querés mostrarlas?"
+                ? $"El PREVIEW está mostrando {(vm.PreviewShowsBroadcast ? "la transmisión" : "el escenario")}, así que no vas a ver las diapositivas antes de proyectarlas. ¿Querés mostrarlas?"
                 : "El PREVIEW está escondido: comparte el recuadro con LIVE. ¿Querés mostrarlo? Quedan separados en dos recuadros y se ven a la vez (se vuelve atrás en Ver → Separar el PREVIEW del LIVE).",
             [_outputSplit ? "Sí, mostrar las diapositivas" : "Sí, mostrar el PREVIEW", "No, dejarlo como está"])
         {
@@ -2167,7 +2167,7 @@ public partial class MainWindow : Window
         if (question.ShowDialog() != true || question.Chosen != 0)
             return;
 
-        vm.PreviewShowsStage = false;
+        vm.SplitPreviewMode = 0;
         if (!_outputSplit)
             ChangeLayout(() => _outputSplit = true);
     }

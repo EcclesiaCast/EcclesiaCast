@@ -30,7 +30,7 @@ texto: «✏ Diseñar…» cambia colores, tamaño, letras, lugar y cómo entra 
 señalar: ToolsPanel
 abrir: herramienta:TabPlates
 titulo: Sólo para la transmisión
-texto: Tildá «Esta placa sólo en la transmisión» para que salga en OBS y no en el proyector. «Todas sólo en la transmisión», arriba de la lista, lo hace con todas.
+texto: Tildá «Esta placa sólo en la transmisión» para que salga en OBS y no en el proyector. «Todas sólo en la transmisión», arriba de la lista, lo hace con todas. Se ve en la pestaña TRANSMISIÓN, al lado de LIVE.
 
 [paso]
 señalar: ToolsPanel

@@ -40,9 +40,12 @@ public static class OutputPage
                (the words ride over it, as on the projector). Each one comes in
                its own layer, so two can cross-fade. */
             .mlayer { position: absolute; inset: 0; }
+            /* The box it is framed in (frameMedia): the whole screen, or the
+               fixed size of its «Propiedades», always in the middle. */
+            .mbox { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; }
             #media {
-              position: absolute; inset: 0; width: 100%; height: 100%;
-              background: transparent;
+              position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+              background: transparent; transform-origin: 50% 50%;
             }
 
             /* «Ajustar» with the same picture or video, enlarged and blurred, in
@@ -327,26 +330,45 @@ public static class OutputPage
 
             function show(el, on) { el.classList.toggle('oculto', !on); }
 
-            // «Transmisión → Transiciones de la transmisión…». The computer says
-            // nothing while they are as they come: the words of a styled layer
-            // cross-fade in 0.2 s and everything else cuts.
+            // «Transmisión → Estilos de la transmisión… → Transiciones». Each
+            // layer (bible, songs, announcements) has the entrance, the change and
+            // the exit of its words. The computer says nothing while they are as
+            // they come: the words of a styled layer fade in 0.2 s, those that
+            // follow the projector cut, and so does everything else.
             var transitions = null;
+            var textLayer = 'announcements';
             function msOf(name) { return transitions ? Math.round((transitions[name] || 0) * 1000) : 0; }
-            // Where the words come from: from below, from the left, or nowhere.
-            function textOffset() {
-              var effect = transitions ? transitions.textEffect : 'fade';
-              return effect === 'rise' ? 'translateY(4vh)' : effect === 'slide' ? 'translateX(-6vw)' : 'none';
+            var CUT = { effect: 'cut', seconds: 0 };
+            var SOFT = { effect: 'fade', seconds: 0.2 };
+            // One of the three movements («enter», «change», «exit») of a layer.
+            // «styled»: the default of a layer with its own design is the soft fade.
+            function moveOf(which, styled, of) {
+              var set = transitions && transitions[of || textLayer];
+              return set && set[which] ? set[which] : styled ? SOFT : CUT;
+            }
+            function moveMs(m) { return !m || m.effect === 'cut' ? 0 : Math.round((m.seconds || 0) * 1000); }
+            // Where the words come from, or go to: from below and on up, from the
+            // left and on to the right, from a little bigger, or nowhere.
+            function offsetOf(m, leaving) {
+              var effect = m ? m.effect : 'fade';
+              if (effect === 'rise') return leaving ? 'translateY(-4vh)' : 'translateY(4vh)';
+              if (effect === 'slide') return leaving ? 'translateX(6vw)' : 'translateX(-6vw)';
+              if (effect === 'zoom') return leaving ? 'scale(1.06)' : 'scale(1.08)';
+              return 'none';
             }
             function fadeIn(el, ms, from) {
               el.animate([{ opacity: 0, transform: from || 'none' }, { opacity: 1, transform: 'none' }],
                 { duration: ms, easing: 'ease-out' });
             }
-            // A copy of what was there, fading out on top while the new one comes
+            // A copy of what was there, going away on top while the new one comes
             // in. («body.tapado» and «body.cubierto» hide it too: it keeps its id.)
-            function leaveGhost(el, ms) {
+            function leaveGhost(el, m) {
+              var ms = moveMs(m);
+              if (ms <= 0) return;
               var ghost = el.cloneNode(true);
               el.parentNode.insertBefore(ghost, el.nextSibling);
-              var out = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'forwards' });
+              var out = ghost.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: offsetOf(m, true) }],
+                { duration: ms, easing: 'ease-in', fill: 'forwards' });
               out.onfinish = function () { ghost.remove(); };
               setTimeout(function () { ghost.remove(); }, ms + 500);
             }
@@ -394,7 +416,13 @@ public static class OutputPage
             // it in the stream would be an echo (add «&sonido=1» to hear it).
             function paintMedia(media) {
               var key = media ? media.kind + ':' + media.id + ':' + media.fit + ':' + media.loop + ':' + !!media.backdrop : '';
-              if (key === mediaKey) return;
+              if (key === mediaKey) {
+                // The same picture with another framing (its «Propiedades» were
+                // changed while it was on): moved where it goes, without starting over.
+                var shown = mediaBox.lastElementChild;
+                if (media && shown && !shown.leaving) frameMedia(shown, media);
+                return;
+              }
               mediaKey = key;
               var ms = msOf('mediaSeconds');
               Array.prototype.slice.call(mediaBox.children).forEach(function (old) {
@@ -417,7 +445,9 @@ public static class OutputPage
               el.id = 'media';
               el.src = src;
               if (media.backdrop) paintBackdrop(layer, media, el, src);
-              el.style.objectFit = media.fit || 'cover';
+              // The box it is framed in: the whole screen, or its fixed size.
+              var box = document.createElement('div');
+              box.className = 'mbox';
               if (media.kind === 'video') {
                 el.autoplay = true;
                 el.loop = !!media.loop;
@@ -425,7 +455,55 @@ public static class OutputPage
                 el.playsInline = true;
                 el.addEventListener('canplay', function () { el.play().catch(function () {}); });
               }
-              layer.appendChild(el);
+              box.appendChild(el);
+              layer.appendChild(box);
+              layer.media = media;
+              frameMedia(layer, media);
+              // «Rellenar» needs the shape of the picture: framed again when it is known.
+              el.addEventListener(media.kind === 'video' ? 'loadedmetadata' : 'load', function () {
+                if (layer.media) frameMedia(layer, layer.media);
+              });
+            }
+
+            // Frames the picture as the projector does with its «Propiedades»: a
+            // fixed size (over the 1920×1080 screen) centred, the zoom around the
+            // middle of the screen and the shift in screens. «Rellenar» is done over
+            // the WHOLE picture (drawn at the size that covers its box, centred),
+            // so zooming out or shifting shows what the cover cut; with a fixed
+            // size the box is a window that stays still while the picture moves.
+            function frameMedia(layer, media) {
+              layer.media = media;
+              var box = layer.querySelector('.mbox');
+              var el = box && box.firstElementChild;
+              if (!el) return;
+              var framed = media.frameWidth > 0 && media.frameHeight > 0;
+              box.style.width = framed ? 'min(100vw, ' + (media.frameWidth / 19.2).toFixed(3) + 'vw)' : '100%';
+              box.style.height = framed ? 'min(100vh, ' + (media.frameHeight / 10.8).toFixed(3) + 'vh)' : '100%';
+              var fit = media.fit || 'cover';
+              // Only the fixed window of «Rellenar» cuts the picture; the other modes
+              // keep growing past their box when zoomed, as on the projector.
+              box.style.overflow = framed && fit === 'cover' ? 'hidden' : 'visible';
+              var zoom = media.zoom > 0 ? media.zoom : 1;
+              var move = 'translate(' + ((media.offsetX || 0) * 100).toFixed(3) + 'vw, ' + ((media.offsetY || 0) * 100).toFixed(3) + 'vh) scale(' + zoom + ')';
+
+              var sw = el.naturalWidth || el.videoWidth || 0;
+              var sh = el.naturalHeight || el.videoHeight || 0;
+              var bw = box.clientWidth, bh = box.clientHeight;
+              if (fit === 'cover' && sw > 0 && sh > 0 && bw > 0 && bh > 0) {
+                var cover = Math.max(bw / sw, bh / sh);
+                var w = sw * cover / bw * 100, h = sh * cover / bh * 100;
+                el.style.objectFit = 'fill';
+                el.style.width = w.toFixed(4) + '%';
+                el.style.height = h.toFixed(4) + '%';
+                el.style.left = ((100 - w) / 2).toFixed(4) + '%';
+                el.style.top = ((100 - h) / 2).toFixed(4) + '%';
+              } else {
+                // «Ajustar», «Estirar», or a «Rellenar» whose picture is still on its way.
+                el.style.objectFit = fit;
+                el.style.width = el.style.height = '100%';
+                el.style.left = el.style.top = '0';
+              }
+              el.style.transform = move === 'translate(0.000vw, 0.000vh) scale(1)' ? 'none' : move;
             }
 
             // The bars of a fitted picture or video, filled with itself, blurred.
@@ -468,6 +546,7 @@ public static class OutputPage
             function paint(s) {
               if (raw) { paintRaw(s); return; }
               transitions = s.transitions || null;
+              textLayer = s.layer || 'announcements';
               paintCover(s);
               paintMedia(s.media);
               document.body.classList.toggle('estilo', !!s.style);
@@ -672,6 +751,8 @@ public static class OutputPage
             var sbg = document.getElementById('sbg');
             var bgKey = '';
             var contentKey = '';
+            // The layer of the words on show, for their exit (and to tell a change from a switch of layer).
+            var styledLayer = '';
             var styleKey = '';
 
             // «r,g,b» of a colour, for the shadows that take the plate's colour.
@@ -746,23 +827,38 @@ public static class OutputPage
               contentKey = cKey;
               styleKey = sKey;
 
-              var tms = transitions ? msOf('textSeconds') : 200;
-              var fading = 'opacity ' + tms + 'ms ease, transform ' + tms + 'ms ease-out';
+              var shown = swrap.style.opacity === '1' && !!smain.textContent;
               if (!text) {
-                swrap.style.transition = fading;
+                // The exit: the words go the way the layer they belong to says.
+                var out = moveOf('exit', true, styledLayer);
+                var oms = moveMs(out);
+                swrap.style.transition = oms > 0 ? 'opacity ' + oms + 'ms ease-in, transform ' + oms + 'ms ease-in' : 'none';
                 swrap.style.opacity = '0';
+                if (shown && oms > 0) swrap.style.transform = offsetOf(out, true);
                 sgrad.style.opacity = '0';
                 return;
               }
 
+              var arrive = null;
               if (textChanged) {
-                // One text to the next is a cross-fade: the old one stays as a
-                // copy that fades out while the new one fades in, so there is
-                // never a moment with nothing on the screen.
-                if (tms > 0 && swrap.style.opacity === '1' && smain.textContent) leaveGhost(stage, tms);
+                // One text to the next is the change: the old one stays as a copy
+                // that goes away while the new one comes in, so there is never a
+                // moment with nothing on the screen. From one layer to another
+                // (a verse after a song, on the page with everything) it is the
+                // exit of the one and the entrance of the other.
+                if (!shown) {
+                  arrive = moveOf('enter', true);
+                } else if (styledLayer !== textLayer) {
+                  leaveGhost(stage, moveOf('exit', true, styledLayer));
+                  arrive = moveOf('enter', true);
+                } else {
+                  arrive = moveOf('change', true);
+                  leaveGhost(stage, arrive);
+                }
+                styledLayer = textLayer;
                 swrap.style.transition = 'none';
                 swrap.style.opacity = '0';
-                swrap.style.transform = textOffset();
+                swrap.style.transform = moveMs(arrive) > 0 ? offsetOf(arrive, false) : 'none';
                 void swrap.offsetWidth;
               }
 
@@ -832,26 +928,36 @@ public static class OutputPage
 
               if (textChanged) {
                 void swrap.offsetWidth;
-                swrap.style.transition = tms > 0 ? fading : 'none';
+                var ams = moveMs(arrive);
+                swrap.style.transition = ams > 0 ? 'opacity ' + ams + 'ms ease-out, transform ' + ams + 'ms ease-out' : 'none';
                 swrap.style.opacity = '1';
                 swrap.style.transform = 'none';
               }
             }
 
             var legacyKey = null;
+            var legacyLayer = '';
             function paintLegacy(s) {
-              // With transitions set, a new text cross-fades with the one before.
-              // It is written again at every poll, so only a change of words counts.
+              // With transitions set, the words come in, change and go with the
+              // movements of their layer. It is written again at every poll, so
+              // only a change of words counts.
               var key = s.showText
                 ? JSON.stringify([s.mainText, s.secondaryText, s.caption, s.mainMarks && s.mainMarks.length]) : '';
               var changed = legacyKey !== null && key !== legacyKey;
-              var tms = msOf('textSeconds');
-              var animate = changed && tms > 0;
-              if (animate && legacyKey) {
-                leaveGhost(canvas, tms);
-                if (!caption.classList.contains('oculto')) leaveGhost(caption, tms);
+              var arrive = null;
+              if (changed) {
+                var leave = null;
+                if (legacyKey && !key) leave = moveOf('exit', false, legacyLayer);
+                else if (legacyKey && legacyLayer !== textLayer) { leave = moveOf('exit', false, legacyLayer); arrive = moveOf('enter', false); }
+                else if (legacyKey) { arrive = moveOf('change', false); leave = arrive; }
+                else arrive = moveOf('enter', false);
+                if (leave) {
+                  leaveGhost(canvas, leave);
+                  if (!caption.classList.contains('oculto')) leaveGhost(caption, leave);
+                }
               }
               legacyKey = key;
+              if (key) legacyLayer = textLayer;
 
               // Sizes come over as points on the 1080-high canvas the
               // projector renders to, so they are turned into viewport
@@ -885,9 +991,10 @@ public static class OutputPage
               // so the caption steps out of its way instead of under it.
               caption.style.bottom = s.overlay ? '13vh' : '4vh';
 
-              if (animate && key) {
-                fadeIn(canvas, tms, textOffset());
-                if (s.caption) fadeIn(caption, tms, textOffset());
+              var ams = moveMs(arrive);
+              if (key && ams > 0) {
+                fadeIn(canvas, ams, offsetOf(arrive, false));
+                if (s.caption) fadeIn(caption, ams, offsetOf(arrive, false));
               }
             }
 

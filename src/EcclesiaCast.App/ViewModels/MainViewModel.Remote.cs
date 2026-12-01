@@ -57,17 +57,15 @@ public sealed partial class MainViewModel
         }
 
         new Views.BroadcastWindow(_remote!, _settings, newPin => _settings.Set(RemoteObsPinKey, newPin)) { Owner = Application.Current.MainWindow }.ShowDialog();
+
+        // A new PIN for OBS changes the address the TRANSMISIÓN view loads.
+        UpdateBroadcastPreview();
     }
 
-    /// <summary>«Transmisión → Estilos de la transmisión…».</summary>
+    /// <summary>«Transmisión → Estilos de la transmisión…»: the design and the transitions of each layer.</summary>
     [RelayCommand]
     private void OpenBroadcastStyles() =>
         new Views.BroadcastStyleWindow(_settings) { Owner = Application.Current.MainWindow }.ShowDialog();
-
-    /// <summary>«Transmisión → Transiciones de la transmisión…».</summary>
-    [RelayCommand]
-    private void OpenBroadcastTransitions() =>
-        new Views.BroadcastTransitionsWindow(_settings) { Owner = Application.Current.MainWindow }.ShowDialog();
 
     /// <summary>
     /// Starts listening. Left on between sessions on purpose: whoever set the
@@ -146,6 +144,8 @@ public sealed partial class MainViewModel
             _remote!.Stop();
             _settings.Set(RemoteEnabledKey, "0");
             IsRemoteRunning = false;
+            // The TRANSMISIÓN view goes blank; showing it again turns the server back on.
+            BroadcastPreviewAddress = null;
             StatusText = "Control desde el celular apagado.";
         }
         else
@@ -353,7 +353,10 @@ public sealed partial class MainViewModel
             PlateStyle: plate?.Look,
             PlateCover: cover is not null,
             PlateCoverMs: cover?.Look.ExitMs ?? 0,
-            Transitions: transitions == BroadcastTransitions.Default ? null : transitions);
+            Transitions: transitions == BroadcastTransitions.Default ? null : transitions,
+            // Whose transitions the words take: the page with everything takes
+            // the ones of what is on the screen.
+            Layer: LayerName(LayerOf(channel)));
 
         // The page asks for the picture again only when it is another file.
         static string PlateFileKey(string file) =>
@@ -387,27 +390,38 @@ public sealed partial class MainViewModel
                 _ => "cover",
             },
             Loop: media.Type == MediaType.Video && media.EndBehavior == VideoEndBehavior.Loop,
-            Backdrop: media.Scaling == MediaScaling.Fit && (media.FillsWithSelf || media.FillsWithOwnVideo));
+            Backdrop: media.Scaling == MediaScaling.Fit && (media.FillsWithSelf || media.FillsWithOwnVideo),
+            // The framing of its «Propiedades», with the limits the projector puts on it.
+            Zoom: Math.Clamp(media.Zoom <= 0 ? 1 : media.Zoom, 0.1, 4),
+            OffsetX: Math.Clamp(media.OffsetX, -MediaFraming.MaxOffset, MediaFraming.MaxOffset),
+            OffsetY: Math.Clamp(media.OffsetY, -MediaFraming.MaxOffset, MediaFraming.MaxOffset),
+            FrameWidth: media.HasFrame ? media.FrameWidth!.Value : 0,
+            FrameHeight: media.HasFrame ? media.FrameHeight!.Value : 0);
     }
 
     /// <summary>
     /// The design a layer of the stream is drawn with. The page with everything
     /// takes the one of whatever is on air (the Bible, a song, or the rest).
     /// </summary>
-    private BroadcastStyle StyleOf(OutputChannel channel)
-    {
-        if (channel == OutputChannel.All)
-        {
-            channel = OnAir switch
-            {
-                OnAirSource.Bible => OutputChannel.Bible,
-                OnAirSource.Song => OutputChannel.Songs,
-                _ => OutputChannel.Announcements,
-            };
-        }
+    private BroadcastStyle StyleOf(OutputChannel channel) => BroadcastStyleSettings.Current.For(LayerOf(channel));
 
-        return BroadcastStyleSettings.Current.For(channel);
-    }
+    /// <summary>The layer a page is: the page with everything is the one of whatever is on air (the Bible, a song, or the rest).</summary>
+    private OutputChannel LayerOf(OutputChannel channel) => channel != OutputChannel.All
+        ? channel
+        : OnAir switch
+        {
+            OnAirSource.Bible => OutputChannel.Bible,
+            OnAirSource.Song => OutputChannel.Songs,
+            _ => OutputChannel.Announcements,
+        };
+
+    /// <summary>How the page names a layer in the transitions it is sent.</summary>
+    private static string LayerName(OutputChannel layer) => layer switch
+    {
+        OutputChannel.Bible => "bible",
+        OutputChannel.Songs => "songs",
+        _ => "announcements",
+    };
 
     string? IRemoteHost.GetBackgroundFile(OutputChannel channel)
     {

@@ -7,7 +7,7 @@ orden: 5
 señalar: MenuBroadcast
 abrir: menu:MenuBroadcast
 titulo: Menú Transmisión
-texto: Todo lo de la transmisión está acá. «Salida para OBS o vMix…» te da las direcciones, y «Estilos de la transmisión…» cambia cómo se ve la letra en el video.
+texto: Todo lo de la transmisión está acá. «Salida para OBS o vMix…» te da las direcciones, y «Estilos de la transmisión…» cambia cómo se ve la letra en el video, con sus transiciones.
 
 [paso]
 abrir: ventana:obs
@@ -45,4 +45,4 @@ texto: Al principio ningún anuncio sale. Tildá «📡» en cada pestaña de me
 [paso]
 señalar: LivePanel
 titulo: Probalo antes del culto
-texto: Proyectá una canción y mirá en OBS o vMix que aparezca la letra. Lo que ves acá, en LIVE, es lo que va a salir en la transmisión.
+texto: Proyectá una canción y mirá en OBS o vMix que aparezca la letra. LIVE es el proyector; la pestaña TRANSMISIÓN, al lado, muestra lo mismo que ve OBS.

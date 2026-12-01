@@ -42,7 +42,22 @@ public partial class BroadcastStyleWindow : Window
     /// <summary>What was saved when the window opened. The stream shows the draft while editing, and goes back to this on Cancelar.</summary>
     private readonly BroadcastStyles _saved = BroadcastStyleSettings.Current;
     private BroadcastStyles _draft = BroadcastStyleSettings.Current;
+    private readonly BroadcastTransitions _savedTransitions = BroadcastTransitionSettings.Current;
+    private BroadcastTransitions _transitions = BroadcastTransitionSettings.Current;
     private OutputChannel _channel = OutputChannel.Bible;
+
+    /// <summary>The movements the lists offer, in their order.</summary>
+    private static readonly (BroadcastTextEffect Effect, string Name)[] Effects =
+    [
+        (BroadcastTextEffect.Fade, "Fundido"),
+        (BroadcastTextEffect.Rise, "Subir"),
+        (BroadcastTextEffect.Slide, "Deslizar"),
+        (BroadcastTextEffect.Zoom, "Acercar"),
+        (BroadcastTextEffect.Cut, "Corte (sin movimiento)"),
+    ];
+
+    /// <summary>Counts the runs of «Ver cómo queda», so a new one stops the one before.</summary>
+    private int _demo;
 
     /// <summary>True while the controls are being filled from a style, so filling does not count as editing.</summary>
     private bool _loading = true;
@@ -77,9 +92,30 @@ public partial class BroadcastStyleWindow : Window
             PresetPanel.Children.Add(button);
         }
 
+        foreach (var list in new[] { EnterEffect, ChangeEffect, ExitEffect })
+        {
+            foreach (var (effect, name) in Effects)
+                list.Items.Add(new ComboBoxItem { Content = name, Tag = effect });
+        }
+
+        foreach (var preset in BroadcastTransitionPresets.All)
+        {
+            var button = new RadioButton
+            {
+                Content = preset.Name,
+                ToolTip = preset.Description,
+                Tag = preset,
+                GroupName = "TransitionPreset",
+                Style = (Style)FindResource("Choice"),
+            };
+            button.Click += TransitionPreset_Click;
+            TransitionPresetPanel.Children.Add(button);
+        }
+
         Loaded += async (_, _) => await StartPreviewAsync();
         Closed += (_, _) =>
         {
+            _demo++;
             _web?.Dispose();
             // Closed without saving: the stream goes back to what was saved.
             if (DialogResult != true)
@@ -87,6 +123,7 @@ public partial class BroadcastStyleWindow : Window
         };
 
         Fill();
+        FillTransitions();
         _ready = true;
     }
 
@@ -217,6 +254,129 @@ public partial class BroadcastStyleWindow : Window
 
         _channel = channel;
         Fill();
+        FillTransitions();
+    }
+
+    /// <summary>«Formato» or «Transiciones», under the three layers.</summary>
+    private void Part_Checked(object sender, RoutedEventArgs e)
+    {
+        if (FormatPart is null || TransitionsPart is null)
+            return;
+
+        var transitions = PartTransitions.IsChecked == true;
+        FormatPart.Visibility = transitions ? Visibility.Collapsed : Visibility.Visible;
+        TransitionsPart.Visibility = transitions ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    // ── Transiciones ─────────────────────────────────────────────
+
+    private BroadcastLayerTransitions CurrentMoves => _transitions.For(_channel);
+
+    /// <summary>Shows the transitions of the open layer in the controls.</summary>
+    private void FillTransitions()
+    {
+        var moves = CurrentMoves;
+        _loading = true;
+        PickEffect(EnterEffect, moves.Enter.Effect);
+        PickEffect(ChangeEffect, moves.Change.Effect);
+        PickEffect(ExitEffect, moves.Exit.Effect);
+        EnterSeconds.SetSilently(moves.Enter.Seconds);
+        ChangeSeconds.SetSilently(moves.Change.Seconds);
+        ExitSeconds.SetSilently(moves.Exit.Seconds);
+        MediaSeconds.SetSilently(_transitions.MediaSeconds);
+        OverlaySeconds.SetSilently(_transitions.OverlaySeconds);
+        _loading = false;
+
+        AnnouncementsTimes.Visibility = _channel == OutputChannel.Announcements ? Visibility.Visible : Visibility.Collapsed;
+        TransitionsHint.Text = _channel switch
+        {
+            OutputChannel.Bible => "En la dirección con todo, de una canción a un versículo es la salida de la canción y la entrada de la Biblia.",
+            OutputChannel.Songs => "En la dirección con todo, de un versículo a una canción es la salida de la Biblia y la entrada de la canción.",
+            _ => "Valen para el texto rápido y para lo que no es Biblia ni canción.",
+        };
+        RefreshTransitions();
+    }
+
+    private static void PickEffect(ComboBox list, BroadcastTextEffect effect) =>
+        list.SelectedItem = list.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (BroadcastTextEffect)i.Tag == effect)
+                            ?? list.Items[0];
+
+    private static BroadcastTextEffect EffectOf(ComboBox list) =>
+        list.SelectedItem is ComboBoxItem { Tag: BroadcastTextEffect effect } ? effect : BroadcastTextEffect.Fade;
+
+    private void Transition_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loading || !_ready)
+            return;
+
+        var moves = new BroadcastLayerTransitions(
+            new(EffectOf(EnterEffect), EnterSeconds.Value),
+            new(EffectOf(ChangeEffect), ChangeSeconds.Value),
+            new(EffectOf(ExitEffect), ExitSeconds.Value));
+        _transitions = _transitions.With(_channel, moves) with
+        {
+            MediaSeconds = MediaSeconds.Value,
+            OverlaySeconds = OverlaySeconds.Value,
+        };
+        _transitions = _transitions.Clamp();
+        RefreshTransitions();
+    }
+
+    /// <summary>Marks the ready-made set the layer wears, and leaves the times of a cut out of the way.</summary>
+    private void RefreshTransitions()
+    {
+        var moves = CurrentMoves;
+        foreach (var button in TransitionPresetPanel.Children.OfType<RadioButton>())
+            button.IsChecked = button.Tag is BroadcastTransitionPreset preset && preset.Matches(moves);
+
+        EnterSeconds.IsEnabled = moves.Enter.Effect != BroadcastTextEffect.Cut;
+        ChangeSeconds.IsEnabled = moves.Change.Effect != BroadcastTextEffect.Cut;
+        ExitSeconds.IsEnabled = moves.Exit.Effect != BroadcastTextEffect.Cut;
+    }
+
+    private void TransitionPreset_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: BroadcastTransitionPreset preset })
+            return;
+
+        _transitions = _transitions.With(_channel, preset.Moves).Clamp();
+        FillTransitions();
+        _ = PlayTransitionsAsync();
+    }
+
+    private void PlayTransitions_Click(object sender, RoutedEventArgs e) => _ = PlayTransitionsAsync();
+
+    /// <summary>
+    /// «Ver cómo queda»: on the preview, the words go, come in, change to the
+    /// next text and go again, with the transitions of the open layer; then
+    /// the first text comes back and stays.
+    /// </summary>
+    private async Task PlayTransitionsAsync()
+    {
+        var run = ++_demo;
+        var moves = CurrentMoves;
+        int Ms(BroadcastMove move) => move.IsCutMove() ? 0 : (int)(move.Seconds * 1000);
+
+        var (main, label) = Sample();
+        var (next, nextLabel) = NextSample();
+        var steps = new (string Main, string Label, int Wait)[]
+        {
+            (string.Empty, string.Empty, Ms(moves.Exit) + 500),
+            (main, label, Ms(moves.Enter) + 1300),
+            (next, nextLabel, Ms(moves.Change) + 1300),
+            (string.Empty, string.Empty, Ms(moves.Exit) + 600),
+            (main, label, 0),
+        };
+
+        foreach (var (text, tag, wait) in steps)
+        {
+            if (run != _demo)
+                return;
+
+            PushPreview(text, tag);
+            if (wait > 0)
+                await Task.Delay(wait);
+        }
     }
 
     /// <summary>Updates what depends on the style (readouts, which rows show) and redraws the preview.</summary>
@@ -344,6 +504,16 @@ public partial class BroadcastStyleWindow : Window
 
     private void Defaults_Click(object sender, RoutedEventArgs e)
     {
+        if (PartTransitions.IsChecked == true)
+        {
+            // The movements of this layer; on Anuncios, also the fades of the rest.
+            _transitions = _transitions.With(_channel, BroadcastLayerTransitions.Default);
+            if (_channel == OutputChannel.Announcements)
+                _transitions = _transitions with { MediaSeconds = 0, OverlaySeconds = 0 };
+            FillTransitions();
+            return;
+        }
+
         _draft = _draft.With(_channel, BroadcastStyle.Default(_channel));
         Fill();
     }
@@ -356,6 +526,9 @@ public partial class BroadcastStyleWindow : Window
             if (_draft.For(channel) != _saved.For(channel))
                 BroadcastStyleSettings.Set(channel, _draft.For(channel), _settings);
         }
+
+        if (_transitions.Clamp() != _savedTransitions.Clamp())
+            BroadcastTransitionSettings.Set(_transitions, _settings);
 
         DialogResult = true;
     }
@@ -422,8 +595,21 @@ public partial class BroadcastStyleWindow : Window
             "JUAN 3:16 · RV1909"),
     };
 
-    /// <summary>Draws the open style on the preview with the sample text of its layer.</summary>
-    private void PushPreview()
+    /// <summary>The text that follows the sample, to show the change.</summary>
+    private (string Main, string Label) NextSample() => _channel switch
+    {
+        OutputChannel.Songs => ("Digno es el Cordero que fue inmolado", "ESTROFA"),
+        OutputChannel.Announcements => ("Santa Cena · Domingo 10 h", string.Empty),
+        _ => ("Porque no envió Dios á su Hijo al mundo, para que condene al mundo, mas para que el mundo sea salvo por él.",
+            "JUAN 3:17 · RV1909"),
+    };
+
+    /// <summary>
+    /// Draws the open style on the preview with the sample text of its layer
+    /// (or <paramref name="main"/>; empty takes the words away), and the
+    /// transitions being edited, as the server would send them.
+    /// </summary>
+    private void PushPreview(string? main = null, string? label = null)
     {
         if (_web?.CoreWebView2 is not { } core || !_pageLoaded)
             return;
@@ -431,15 +617,24 @@ public partial class BroadcastStyleWindow : Window
         try
         {
             var style = Current.Clamp();
-            var (main, label) = Sample();
+            if (main is null)
+                (main, label) = Sample();
 
+            var transitions = _transitions.Clamp();
             var output = new JsonObject
             {
-                ["showText"] = true,
+                ["transitions"] = transitions == BroadcastTransitions.Default ? null : JsonSerializer.SerializeToNode(transitions, Json),
+                ["layer"] = _channel switch
+                {
+                    OutputChannel.Bible => "bible",
+                    OutputChannel.Songs => "songs",
+                    _ => "announcements",
+                },
+                ["showText"] = main.Length > 0,
                 ["mainText"] = main,
                 ["secondaryText"] = string.Empty,
                 ["caption"] = string.Empty,
-                ["label"] = label,
+                ["label"] = label ?? string.Empty,
                 ["blank"] = false,
                 ["mainMarks"] = new JsonArray(),
                 ["secondaryMarks"] = new JsonArray(),
