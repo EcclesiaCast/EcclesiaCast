@@ -1,0 +1,79 @@
+<Window x:Class="EcclesiaCast.App.Views.MultiviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:EcclesiaCast.App.Controls"
+        Title="Multivista · público, escenario y transmisión"
+        Width="1100" Height="560" MinWidth="520" MinHeight="300"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource BgBrush}"
+        FontFamily="Segoe UI">
+    <!-- Sólo para mirar: lo que se proyecta, el escenario y lo que sale en OBS, a la vez.
+         El público va grande a la izquierda; el escenario y la transmisión, a la derecha. -->
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Pantalla del público: lo mismo que el LIVE -->
+        <DockPanel Grid.Row="0" Grid.RowSpan="3" Grid.Column="0">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="2,0,0,6">
+                <Ellipse Width="9" Height="9" Fill="{StaticResource LiveBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="PÚBLICO · LO QUE SE PROYECTA" Style="{StaticResource PanelTitle}" Margin="7,0,0,0"/>
+            </StackPanel>
+            <controls:AspectFitBox FitsHeight="True" AspectRatio="{Binding OutputAspectRatio}" VerticalAlignment="Top">
+                <Border Background="#0B0D12" CornerRadius="4" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        ClipToBounds="True" IsHitTestVisible="False">
+                    <controls:ProjectedView Slide="{Binding Projection.Slide}"
+                                            State="{Binding Projection.State}"
+                                            Overlay="{Binding Projection.Overlay}"
+                                            NamePlate="{Binding Projection.NamePlate}"
+                                            OverlayFontFamily="{Binding Projection.OverlayFontFamily}"
+                                            OverlayFontSize="{Binding Projection.OverlayFontSize}"
+                                            Countdown="{Binding Projection.Countdown}"
+                                            Highlight="{Binding Projection.Highlight}"
+                                            BackgroundMedia="{Binding Projection.Background}"
+                                            FillMedia="{Binding Projection.BackgroundFill}"
+                                            BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                            LiveVideoFrame="{Binding Projection.LiveFrame}"
+                                            LogoVideoFrame="{Binding Projection.LiveLogoFrame}"
+                                            Logo="{Binding Projection.ActiveLogo}"/>
+                </Border>
+            </controls:AspectFitBox>
+        </DockPanel>
+
+        <!-- Escenario: lo que ven los músicos, aunque la pantalla esté apagada -->
+        <DockPanel Grid.Row="0" Grid.Column="2">
+            <TextBlock DockPanel.Dock="Top" Text="ESCENARIO" Style="{StaticResource PanelTitle}" Margin="2,0,0,6"
+                       ToolTip="Lo que ven los músicos y quien predica, aunque la pantalla de escenario no esté prendida"/>
+            <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777777777777" VerticalAlignment="Top">
+                <Border Background="Black" CornerRadius="4" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        ClipToBounds="True" IsHitTestVisible="False">
+                    <Viewbox Stretch="Uniform">
+                        <controls:StageView Width="1920" Height="1080"
+                                            DataContext="{Binding Projection}"
+                                            Layout="{Binding DataContext.ActiveStageLayout, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                    </Viewbox>
+                </Border>
+            </controls:AspectFitBox>
+        </DockPanel>
+
+        <!-- Transmisión: la página que carga OBS («/salida»), sobre el oscuro como sobre la cámara -->
+        <DockPanel Grid.Row="2" Grid.Column="2">
+            <TextBlock DockPanel.Dock="Top" Text="TRANSMISIÓN · OBS" Style="{StaticResource PanelTitle}" Margin="2,0,0,6"
+                       ToolTip="Lo que sale en OBS o vMix: la misma página de la dirección «/salida»"/>
+            <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777777777777" VerticalAlignment="Top">
+                <Border Background="#0B0D12" CornerRadius="4" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        ClipToBounds="True">
+                    <controls:BroadcastView Address="{Binding MultiviewBroadcastAddress}"/>
+                </Border>
+            </controls:AspectFitBox>
+        </DockPanel>
+    </Grid>
+</Window>

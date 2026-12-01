@@ -104,6 +104,17 @@ prendé **Ver antes de proyectar** (ver *Durante el servicio*).
 
 ## 3. Biblia
 
+La Biblia tiene **su propia sección**: con la pestaña **Biblia** abierta, el
+panel de la izquierda se ensancha (para los libros, capítulos y versículos) y el
+centro muestra el **capítulo para leer**, una fila por versículo, con las dos
+versiones lado a lado si usás dos, y el nombre de cada una arriba. El versículo
+que está en pantalla se marca en rojo. Se usa igual que las tarjetas: un clic
+lo proyecta (o lo marca en PREVIEW, con «Ver antes de proyectar»), doble clic o
+Enter, y las flechas. El botón **📖 Lectura ⇄** de arriba de los versículos
+vuelve a las tarjetas (y **▦ Tarjetas ⇄** a la lectura); también en **Ver → La
+Biblia en su propia sección**. Al volver a Canciones, el panel recupera su
+ancho.
+
 En la pestaña **Biblia**:
 
 - **Fondo de la Biblia**: con la pestaña **Biblia** abierta, clic derecho en una imagen o video de
@@ -441,6 +452,13 @@ en LIVE como en PREVIEW. Si preferís dos recuadros, uno arriba del otro, tildá
 **Ver → Separar el PREVIEW del LIVE** (ahí, PREVIEW tiene **Siguiente /
 Escenario / Transmisión**); el programa recuerda lo que elijas.
 
+**Multivista**: para ver las tres cosas a la vez, el botón **⧉** al lado de las
+pestañas (o **Ver → Multivista**) abre una ventana con la pantalla del público
+grande a la izquierda y, a la derecha, el escenario y lo que sale en OBS. Es
+sólo para mirar: se puede agrandar o llevar a otro monitor, y la próxima vez se
+abre en el mismo lugar. Como la pestaña TRANSMISIÓN, prende la salida para OBS
+si estaba apagada.
+
 El **alto** de esos recuadros también se ajusta: arrastrá la línea que hay entre
 el recuadro y las pestañas de abajo (texto rápido, aviso, placas…) para darle
 más lugar a uno o a las otras, y con los recuadros separados, la línea entre
@@ -485,6 +503,17 @@ programa recuerda las alturas; **Ver → Volver al diseño original** las vuelve
 | **F4** | Quita el fondo, dejando la letra |
 | **Esc** dos veces | Apaga la salida (el primer toque sólo avisa) |
 | **Ctrl+Enter** | Proyecta el texto rápido |
+
+**Atajos propios**: en **Ajustes → Atajos** le das una tecla a lo que usás
+seguido: poner cada escenario, prender o apagar la pantalla de escenario, el
+cronómetro (arrancar o pausar, volver a cero), el temporizador de la sección
+(arrancar o pausar, la siguiente, sumar o restar un minuto) y la cuenta
+regresiva (pausar o seguir, sumar 30 segundos o 1 minuto, detener). Tocá el
+botón de la acción y apretá la tecla: **F5 a F12**, o **Ctrl** (con o sin
+**Shift**) y una letra o un número. Las que ya usa el programa (F1 a F4, Esc,
+Enter, las flechas, Ctrl+K, Ctrl+Z, Ctrl+C…) no se pueden elegir, ni una que ya
+tenga otra acción: el programa dice con cuál choca. La **✕** se lo saca. Vienen
+todos vacíos y andan con la ventana principal adelante.
 
 - **Logos**: la flecha **▾** al lado de *Logo (F3)* elige cuál se muestra —
   podés tener uno para la reunión general, otro para jóvenes, otro para
@@ -601,7 +630,11 @@ En el editor, cada **recuadro** se mueve arrastrándolo y se agranda con las
 manijas de los bordes; en el panel de la derecha elegís **qué muestra** (letra
 en vivo, próxima diapositiva, hora, cronómetro, temporizador de la sección,
 cuenta regresiva, notas, nombre de lo que está en vivo, texto fijo, aviso al pie o igual a la pantalla principal),
-el tamaño de letra, el color y la alineación. Con **＋** hacés un escenario
+el tamaño de letra, el color y la alineación, y si lleva **borde**, con su
+grosor y color, para que la letra y la próxima diapositiva no se vean pegadas.
+**Poner este borde a todos** copia el borde del recuadro elegido a los demás
+(o se los saca, si ese no tiene). Los escenarios Cantantes y Predicador de
+fábrica traen un borde gris suave; los que ya tenías no cambian. Con **＋** hacés un escenario
 nuevo, con ⧉ lo duplicás y con **Usar este escenario** elegís cuál se ve. Lo
 que tenías configurado antes (hora, cronómetro, siguiente, notas) quedó
 guardado como un escenario llamado **Mi escenario**.

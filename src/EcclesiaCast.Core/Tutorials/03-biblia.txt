@@ -39,8 +39,8 @@ texto: Guarda los versículos que ya proyectaste. Un clic en uno lo carga y lo m
 
 [paso]
 señalar: SlidesPanel
-titulo: Los versículos, en el recuadro principal
-texto: El pasaje aparece repartido en diapositivas en este recuadro. Un clic pone una en pantalla (la ves en LIVE), y con las flechas ← → pasás de versículo en versículo.
+titulo: El capítulo, en el centro
+texto: El capítulo aparece acá para leer: una fila por versículo, con las dos versiones lado a lado. Un clic pone uno en pantalla (lo ves en LIVE) y las flechas ← → pasan de versículo. «📖 Lectura ⇄» cambia a tarjetas.
 
 [paso]
 señalar: PreviewFirstCheck

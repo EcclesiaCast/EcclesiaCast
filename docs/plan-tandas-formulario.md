@@ -327,15 +327,54 @@ Resuelto por Claude, a confirmar en la prueba:
 
 ### Tanda 10: sugerencias del issue #52 (GitHub, 30/11)
 
-Sin decidir con Alexis todavía; cada punto necesita definirse antes de programarlo.
+**Programada el 1/12** (compila y pasan las 1851 pruebas; sin abrir el programa, así que nada de
+esto se vio en pantalla: ni la lectura de la Biblia, ni la Multivista, ni Ajustes → Atajos, ni los
+bordes). Se tilda cuando Alexis la pruebe.
 
-- [ ] **Multivista:** ver a la vez la pantalla del público, el escenario y OBS. Se apoya en la
-      pestaña TRANSMISIÓN de la tanda 7: una opción que ponga las tres juntas en vez de pestañas.
-- [ ] **La Biblia en una sección aparte** («como Holyrics»), porque falta espacio. A definir: ¿un
-      panel propio o una ventana que se pueda separar?
-- [ ] **Atajos de teclado asignables:** por ejemplo, a plantillas del escenario o a temporizadores.
-- [ ] **Escenario: bordes en cada recuadro**, para separar la diapositiva actual de la siguiente
-      y que no se vea todo pegado.
+- [x] **Multivista:** ver a la vez la pantalla del público, el escenario y OBS.
+- [x] **La Biblia en una sección aparte** («como Holyrics»), porque falta espacio.
+- [x] **Atajos de teclado asignables:** a los escenarios y a los temporizadores.
+- [x] **Escenario: bordes en cada recuadro**, para separar la diapositiva actual de la siguiente.
+
+Decidido por Alexis al programarla (1/12):
+
+- **Multivista en una ventana aparte** (Ver → Multivista y un botón ⧉ junto a las pestañas), que se
+  puede agrandar o llevar a otro monitor y recuerda dónde quedó. No como pestaña del recuadro: ahí
+  las tres quedarían muy chicas.
+- **Biblia: opción A, una sección en la misma ventana**, tomando de modelo la imagen que mandó
+  Alexis: a la izquierda libros, capítulos y versículos; en el centro el capítulo para leer con las
+  dos versiones lado a lado; a la derecha lo que está en pantalla. Se descartaron la ventana que se
+  separa (en una notebook con proyector no hay dónde ponerla) y sólo ensanchar el panel.
+- **Atajos en Ajustes → Atajos**: F5 a F12, o Ctrl (con o sin Shift) y una letra o un número. No
+  deja elegir los que ya existen ni Alt (abre los menús), dice con qué choca, y vienen vacíos.
+  Andan con la ventana principal adelante, no con otro programa activo.
+- **Bordes por recuadro** en el editor del escenario (color y grosor) y «Poner este borde a todos».
+  Los escenarios de fábrica traen un borde gris; los guardados no cambian.
+
+Resuelto por Claude, a confirmar en la prueba:
+
+- **Multivista:** el público grande a la izquierda; a la derecha el escenario arriba y la
+  transmisión abajo. Sólo para mirar (no se hace clic). La transmisión es la misma página que la
+  pestaña TRANSMISIÓN: abrir la ventana prende la salida para OBS si estaba apagada, y al cerrarla
+  la página queda en blanco (deja de consultar). Una sola a la vez: pedirla de nuevo la trae
+  adelante. Si el monitor donde quedó ya no está, se abre en el medio.
+- **Biblia:** viene **prendida** (se apaga con «📖 Lectura ⇄» arriba de los versículos o en Ver →
+  «La Biblia en su propia sección», y se recuerda). Con la pestaña Biblia, el panel usa el ancho de
+  la grilla de la Biblia (420 de fábrica, ajustable), también en la vista Lista; al volver a
+  Canciones recupera el suyo. La lectura usa las mismas diapositivas que las tarjetas: un versículo
+  dividido sale en varias filas, y las filas «◀ Anterior / ▶ Siguiente» siguen al principio y al
+  final. Con dos versiones se proyectan las dos, como antes (en la imagen había «Proyectar KJV» para
+  una sola versión: no se hizo). En la lectura no está el menú de clic derecho de las tarjetas.
+  El versículo en el aire se marca en rojo; el marcado en PREVIEW, en azul.
+- **Atajos:** las acciones son poner cada escenario (uno por escenario guardado), prender o apagar
+  la pantalla de escenario, el cronómetro (arrancar o pausar, a cero), el temporizador (arrancar o
+  pausar, siguiente sección, +1 y −1 minuto) y la cuenta regresiva (pausar o seguir, +30 s, +1 min,
+  detener). F10 tampoco se deja (abre el menú en Windows), ni Ctrl+C/V/X/A ni Ctrl+Shift+Z. Un
+  escenario borrado o renombrado pierde su atajo. Mantener apretada la tecla no repite la acción, y
+  mientras se escribe en una página web no andan.
+- **Bordes:** el grosor va de 1 a 30 (en el lienzo de 1920×1080), gris #4A5266 de fábrica. En
+  Cantantes lo llevan la letra en vivo y la próxima; en Predicador, las notas. Un aviso al pie con
+  borde propio deja de mostrar su línea azul de arriba.
 
 ## No se hace o queda para después
 

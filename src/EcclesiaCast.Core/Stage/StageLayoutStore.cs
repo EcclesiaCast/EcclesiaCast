@@ -89,6 +89,11 @@ public static class StageLayoutStore
             box.Id = Guid.NewGuid().ToString("N")[..8];
         if (string.IsNullOrWhiteSpace(box.Color))
             box.Color = "#FFFFFF";
+        box.BorderWidth = double.IsFinite(box.BorderWidth)
+            ? Math.Clamp(box.BorderWidth, 0, StageBox.MaxBorderWidth)
+            : 0;
+        if (string.IsNullOrWhiteSpace(box.BorderColor))
+            box.BorderColor = StageBox.DefaultBorderColor;
     }
 
     // ── Settings ─────────────────────────────────────────────────
@@ -159,8 +164,8 @@ public static class StageLayoutStore
 
     private static StageBox Box(
         StageBoxKind kind, double x, double y, double w, double h, double size,
-        string color = "#FFFFFF", StageAlign align = StageAlign.Center, bool bold = false, string text = "") =>
-        new() { Kind = kind, X = x, Y = y, Width = w, Height = h, FontSize = size, Color = color, Align = align, Bold = bold, Text = text };
+        string color = "#FFFFFF", StageAlign align = StageAlign.Center, bool bold = false, string text = "", double border = 0) =>
+        new() { Kind = kind, X = x, Y = y, Width = w, Height = h, FontSize = size, Color = color, Align = align, Bold = bold, Text = text, BorderWidth = border };
 
     /// <summary>Big live words and what comes next: what the band reads.</summary>
     private static StageLayout Singers() => new()
@@ -169,9 +174,9 @@ public static class StageLayoutStore
         Boxes =
         [
             Box(StageBoxKind.LiveName, 60, 24, 1800, 64, 36, Blue, bold: true),
-            Box(StageBoxKind.LiveText, 60, 100, 1800, 640, 120, bold: true),
+            Box(StageBoxKind.LiveText, 60, 100, 1800, 640, 120, bold: true, border: StageBox.DefaultBorderWidth),
             Box(StageBoxKind.FixedText, 60, 760, 400, 44, 24, Faint, StageAlign.Left, bold: true, text: "SIGUIENTE"),
-            Box(StageBoxKind.NextSlide, 60, 806, 1800, 170, 48, Soft),
+            Box(StageBoxKind.NextSlide, 60, 806, 1800, 170, 48, Soft, border: StageBox.DefaultBorderWidth),
             Box(StageBoxKind.Overlay, 60, 990, 1800, 70, 36),
         ],
     };
@@ -185,7 +190,7 @@ public static class StageLayoutStore
             Box(StageBoxKind.Clock, 60, 40, 480, 160, 130, Dim, StageAlign.Left),
             Box(StageBoxKind.Countdown, 600, 40, 720, 160, 130, Blue),
             Box(StageBoxKind.Timer, 1380, 40, 480, 160, 130, Dim, StageAlign.Right),
-            Box(StageBoxKind.Notes, 60, 230, 1800, 740, 64, Paper, StageAlign.Left),
+            Box(StageBoxKind.Notes, 60, 230, 1800, 740, 64, Paper, StageAlign.Left, border: StageBox.DefaultBorderWidth),
             Box(StageBoxKind.Overlay, 60, 990, 1800, 70, 36),
         ],
     };

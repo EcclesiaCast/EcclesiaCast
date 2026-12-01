@@ -79,6 +79,27 @@ public sealed class StageBox
     /// <summary>The text of a <see cref="StageBoxKind.FixedText"/> box.</summary>
     public string Text { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Width of the frame around the box, in pixels over the virtual canvas.
+    /// Zero (the default, and what older layouts read as) draws no frame.
+    /// </summary>
+    public double BorderWidth { get; set; }
+
+    /// <summary>Colour of the frame as #RRGGBB.</summary>
+    public string BorderColor { get; set; } = DefaultBorderColor;
+
+    /// <summary>A soft grey that separates the boxes without drawing the eye.</summary>
+    public const string DefaultBorderColor = "#4A5266";
+
+    /// <summary>The width «Poner borde a todos» and a new frame start with.</summary>
+    public const double DefaultBorderWidth = 3;
+
+    /// <summary>Thickest frame the designer allows.</summary>
+    public const double MaxBorderWidth = 30;
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool HasBorder => BorderWidth > 0;
+
     public StageBox Clone() => (StageBox)MemberwiseClone();
 
     /// <summary>The name the operator sees in lists and menus.</summary>

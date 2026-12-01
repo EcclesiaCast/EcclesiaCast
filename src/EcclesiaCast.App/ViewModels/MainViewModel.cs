@@ -438,6 +438,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
             HasSlides = Slides.Count > 0;
             IsSongOpen = Slides.Any(s => s.SectionId != 0);
             IsBibleOpen = Slides.Any(s => s.Verses is not null);
+            UpdateBibleReadingNames();
             UpdateBibleBackgroundLabel();
         };
         UpdateStateFlags();
@@ -445,6 +446,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         LoadSongs();
         IsBibleVersionsExpanded = _settings.Get(BibleVersionsExpandedKey) == "1";
         IsBibleGridView = _settings.Get(BibleGridViewKey) == "1";
+        LoadBibleSection();
         LoadBibleGridFormat();
 
         // The Bibles the installer left, before anything reads the library:

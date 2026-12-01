@@ -318,6 +318,7 @@ public partial class StageDesignerWindow : Window
             AlignCenter.IsChecked = box.Align == StageAlign.Center;
             AlignRight.IsChecked = box.Align == StageAlign.Right;
             BoldBox.IsChecked = box.Bold;
+            ShowBorder(box);
             ShowGeometry(box);
             ShowKindSpecifics(box);
         }
@@ -470,6 +471,81 @@ public partial class StageDesignerWindow : Window
             return;
 
         box.Bold = BoldBox.IsChecked == true;
+        Touch();
+    }
+
+    // ── Borde ────────────────────────────────────────────────────
+
+    /// <summary>The width the frame comes back with when it is turned on again.</summary>
+    private double _lastBorderWidth = StageBox.DefaultBorderWidth;
+
+    private void ShowBorder(StageBox box)
+    {
+        BorderBox.IsChecked = box.HasBorder;
+        BorderOptions.IsEnabled = box.HasBorder;
+        BorderWidthField.SetSilently(box.HasBorder ? box.BorderWidth : _lastBorderWidth);
+        try
+        {
+            BorderSwatch.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(box.BorderColor));
+        }
+        catch (FormatException)
+        {
+            BorderSwatch.Background = Brushes.Gray;
+        }
+    }
+
+    private void Border_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selected is not { } box)
+            return;
+
+        if (BorderBox.IsChecked == true)
+            box.BorderWidth = Math.Clamp(_lastBorderWidth, 1, StageBox.MaxBorderWidth);
+        else
+        {
+            if (box.HasBorder)
+                _lastBorderWidth = box.BorderWidth;
+            box.BorderWidth = 0;
+        }
+
+        ShowBorder(box);
+        Touch();
+    }
+
+    private void BorderWidth_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loading || _selected is not { HasBorder: true } box)
+            return;
+
+        box.BorderWidth = Math.Clamp(BorderWidthField.Value, 1, StageBox.MaxBorderWidth);
+        _lastBorderWidth = box.BorderWidth;
+        Touch();
+    }
+
+    private void BorderColor_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selected is not { } box || ColorPickerHelper.Pick(box.BorderColor) is not { } hex)
+            return;
+
+        box.BorderColor = hex;
+        ShowBorder(box);
+        Touch();
+    }
+
+    /// <summary>The selected box's frame (or none) on every box of this layout.</summary>
+    private void BorderAll_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selected is not { } chosen)
+            return;
+
+        foreach (var box in _current.Boxes)
+        {
+            box.BorderWidth = chosen.BorderWidth;
+            box.BorderColor = chosen.BorderColor;
+            if (_views.TryGetValue(box, out var view))
+                view.Apply();
+        }
+
         Touch();
     }
 

@@ -197,15 +197,19 @@ public sealed partial class MainViewModel
     /// </summary>
     private void UpdateBroadcastPreview()
     {
-        if (!(ShowPreviewPanel && PreviewIsBroadcast))
+        // The Multivista window (tanda 10) shows the same page, with its own view.
+        var inBox = ShowPreviewPanel && PreviewIsBroadcast;
+        if (!inBox && !IsMultiviewOpen)
         {
             BroadcastPreviewAddress = null;
+            MultiviewBroadcastAddress = null;
             return;
         }
 
         if (!StartRemote())
         {
             BroadcastPreviewAddress = null;
+            MultiviewBroadcastAddress = null;
             Notice.Show(
                 "Puede que otro programa los esté usando.",
                 "No se pudo abrir ningún puerto para ver la transmisión",
@@ -214,7 +218,8 @@ public sealed partial class MainViewModel
         }
 
         // «localhost»: the same address OBS on this computer uses.
-        BroadcastPreviewAddress = _remote!.BroadcastAddress;
+        BroadcastPreviewAddress = inBox ? _remote!.BroadcastAddress : null;
+        MultiviewBroadcastAddress = IsMultiviewOpen ? _remote!.BroadcastAddress : null;
     }
 
     /// <summary>

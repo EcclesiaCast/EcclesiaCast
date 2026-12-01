@@ -44,6 +44,7 @@ public partial class MainWindow : Window
             vm.IsOutputMerged = !_outputSplit;
             vm.MediaSelectionChanged += (_, _) => RefreshMediaSelectionVisuals();
             vm.LyricsMatchFocused += (_, slide) => BringSlideIntoView(slide);
+            vm.MultiviewRequested += (_, _) => OpenMultiview(vm);
 
             // The grid of the Bible scrolls to the book picked or typed.
             vm.BibleBookTileFocusRequested += (_, tile) => Dispatcher.BeginInvoke(
@@ -63,7 +64,8 @@ public partial class MainWindow : Window
             // Bible as a list share the other one.
             vm.PropertyChanged += (_, args) =>
             {
-                if (args.PropertyName is nameof(MainViewModel.IsBibleTabActive) or nameof(MainViewModel.IsBibleGridView))
+                if (args.PropertyName is nameof(MainViewModel.IsBibleTabActive) or nameof(MainViewModel.IsBibleGridView)
+                    or nameof(MainViewModel.IsBibleSection))
                     SyncLibraryWidth();
             };
             WebPanelView.KeyboardFocusChanged += (_, _) => SyncShortcutsWithWebFocus();
@@ -837,6 +839,36 @@ public partial class MainWindow : Window
     /// (or did not notice).
     /// </summary>
     private void Transitions_Click(object sender, RoutedEventArgs e) => OpenTransitions(this);
+
+    private Views.MultiviewWindow? _multiview;
+
+    /// <summary>
+    /// Ver → Multivista and the ⧉ of the box (tanda 10): one window with the
+    /// congregation's screen, the stage and the stream. A second request
+    /// brings the open one forward.
+    /// </summary>
+    private void OpenMultiview(MainViewModel vm)
+    {
+        if (_settings is null)
+            return;
+
+        if (_multiview is { } open)
+        {
+            if (open.WindowState == WindowState.Minimized)
+                open.WindowState = WindowState.Normal;
+            open.Activate();
+            return;
+        }
+
+        _multiview = new Views.MultiviewWindow(_settings) { Owner = this, DataContext = vm };
+        _multiview.Closed += (_, _) =>
+        {
+            _multiview = null;
+            vm.IsMultiviewOpen = false;
+        };
+        vm.IsMultiviewOpen = true;
+        _multiview.Show();
+    }
 
     /// <summary>Opens the transitions window over <paramref name="owner"/> (the menu and the Ajustes window share it).</summary>
     internal void OpenTransitions(Window owner)
@@ -2216,6 +2248,18 @@ public partial class MainWindow : Window
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
         base.OnPreviewKeyDown(e);
+
+        // The keys the operator gave to actions (Ajustes → Atajos). They can
+        // never be one the program already uses, so they go first; not while
+        // the web page has the keyboard, and a held key does not repeat them.
+        if (!e.Handled && !e.IsRepeat && !WebHasKeyboard
+            && DataContext is MainViewModel shortcutVm
+            && Services.ShortcutKeys.Gesture(e) is { } gesture
+            && shortcutVm.RunShortcut(gesture))
+        {
+            e.Handled = true;
+            return;
+        }
 
         if (!e.Handled && e.Key == Key.Enter && DataContext is MainViewModel enterVm
             && ConfirmPreviewWithEnter(e, enterVm))

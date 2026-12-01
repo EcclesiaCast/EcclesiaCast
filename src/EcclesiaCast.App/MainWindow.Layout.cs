@@ -92,9 +92,13 @@ public partial class MainWindow
     /// <summary>Which of the two widths the library column holds right now.</summary>
     private bool _libraryShowsGrid;
 
-    /// <summary>The library is showing the Bible as a grid (and not the songs, or the Bible as a list).</summary>
+    /// <summary>
+    /// The library is showing the Bible as a grid, or the Bible in its own
+    /// section (tanda 10): both want the wide column, not the songs' one.
+    /// </summary>
     private bool LibraryWantsGrid =>
-        DataContext is ViewModels.MainViewModel { IsBibleTabActive: true, IsBibleGridView: true };
+        DataContext is ViewModels.MainViewModel { IsBibleTabActive: true } vm
+        && (vm.IsBibleGridView || vm.IsBibleSection);
 
     /// <summary>
     /// Switches the library column to the width of what it shows now: the

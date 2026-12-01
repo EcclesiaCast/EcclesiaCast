@@ -46,7 +46,7 @@ public sealed class StageBoxView : Border
         _text = null;
         Child = null;
         Background = null;
-        BorderThickness = new Thickness(0);
+        ApplyFrame();
 
         if (Box.Kind == StageBoxKind.Mirror)
         {
@@ -120,8 +120,12 @@ public sealed class StageBoxView : Border
         {
             var visible = !string.IsNullOrWhiteSpace(text);
             Background = visible ? new SolidColorBrush(Color.FromRgb(0x1B, 0x24, 0x36)) : null;
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x2F, 0x63, 0xC9));
-            BorderThickness = visible ? new Thickness(0, 3, 0, 0) : new Thickness(0);
+            // A box with its own frame keeps it; the band line is only for the bare box.
+            if (!Box.HasBorder)
+            {
+                BorderBrush = new SolidColorBrush(Color.FromRgb(0x2F, 0x63, 0xC9));
+                BorderThickness = visible ? new Thickness(0, 3, 0, 0) : new Thickness(0);
+            }
         }
     }
 
@@ -199,6 +203,25 @@ public sealed class StageBoxView : Border
         StageBoxKind.FixedText => string.IsNullOrEmpty(Box.Text) ? "Texto fijo" : Box.Text,
         _ => string.Empty,
     };
+
+    /// <summary>
+    /// The frame the operator chose for this box (tanda 10): it separates the
+    /// live words from the next slide so the stage does not look all stuck
+    /// together. Without one, the box has no frame, as before.
+    /// </summary>
+    private void ApplyFrame()
+    {
+        if (Box.HasBorder)
+        {
+            BorderBrush = ParseBrush(Box.BorderColor);
+            BorderThickness = new Thickness(Box.BorderWidth);
+        }
+        else
+        {
+            BorderBrush = null;
+            BorderThickness = new Thickness(0);
+        }
+    }
 
     private UIElement BuildMirror()
     {

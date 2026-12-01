@@ -44,6 +44,7 @@
             <RadioButton x:Name="TransitionsPill" Content="Transiciones" Style="{StaticResource SectionItem}"/>
             <RadioButton x:Name="VideosPill" Content="Videos" Style="{StaticResource SectionItem}"/>
             <RadioButton x:Name="PhonePill" Content="Celular" Style="{StaticResource SectionItem}"/>
+            <RadioButton x:Name="ShortcutsPill" Content="Atajos" Style="{StaticResource SectionItem}" Checked="ShortcutsPill_Checked"/>
             <RadioButton x:Name="PerformancePill" Content="Rendimiento" Style="{StaticResource SectionItem}"/>
             <RadioButton x:Name="UpdatesPill" Content="Actualizaciones" Style="{StaticResource SectionItem}"/>
             <RadioButton x:Name="LookPill" Content="Aspecto" Style="{StaticResource SectionItem}"/>
@@ -143,6 +144,41 @@
                                Text="Controlar la proyección desde un celular conectado a la misma red de la iglesia."/>
                     <Button Content="Controlar desde el celular…" Command="{Binding OpenRemoteCommand}"
                             Style="{StaticResource DarkButton}" Padding="14,7" HorizontalAlignment="Left"/>
+                </StackPanel>
+
+                <!-- Atajos asignables (tanda 10, issue #52) -->
+                <StackPanel Visibility="{Binding IsChecked, ElementName=ShortcutsPill, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="Atajos" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Style="{StaticResource SectionText}"
+                               Text="Dale una tecla a lo que usás seguido. Tocá el botón de la acción y apretá la tecla: F5 a F12, o Ctrl con una letra o un número (también con Shift). Las que ya usa el programa (F1 a F4, Esc, Enter, las flechas, Ctrl+K, Ctrl+Z…) no se pueden elegir. Andan con la ventana principal adelante."/>
+                    <TextBlock x:Name="ShortcutMessage" Style="{StaticResource SectionText}" Foreground="#FFD27A"
+                               Visibility="Collapsed"/>
+                    <ItemsControl x:Name="ShortcutList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Action.Group}" Style="{StaticResource FieldTitle}" Margin="0,12,0,4"
+                                               Visibility="{Binding StartsGroup, Converter={StaticResource BoolToVis}}"/>
+                                    <Grid Margin="0,0,0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Action.Name}" Foreground="White" FontSize="12"
+                                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                                        <Button Grid.Column="1" Content="{Binding KeyText}" Tag="{Binding}" Click="ShortcutKey_Click"
+                                                Style="{StaticResource DarkButton}" Padding="8,4" FontSize="12"
+                                                ToolTip="Tocá y apretá la tecla que quieras (Esc cancela)"/>
+                                        <Button Grid.Column="2" Content="✕" Tag="{Binding}" Click="ShortcutClear_Click"
+                                                Style="{StaticResource DarkButton}" Padding="8,4" Margin="4,0,0,0" FontSize="11"
+                                                Visibility="{Binding HasKey, Converter={StaticResource BoolToVis}}"
+                                                ToolTip="Sacarle el atajo"/>
+                                    </Grid>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </StackPanel>
 
                 <!-- Rendimiento -->

@@ -56,6 +56,21 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **Alto ajustable de LIVE, PREVIEW y las pestañas de abajo:** arrastrá la línea entre el recuadro
   y las pestañas (y, con los recuadros separados, la que hay entre LIVE y PREVIEW). El cuadro crece
   sin deformarse y el programa recuerda las alturas.
+- **La Biblia en su propia sección:** con la pestaña Biblia abierta, el panel de la izquierda se
+  ensancha y el centro muestra el capítulo para leer, una fila por versículo, con las dos versiones
+  lado a lado. Se proyecta igual que con las tarjetas (clic, doble clic, Enter, flechas). El botón
+  «📖 Lectura ⇄» vuelve a las tarjetas; también en Ver → «La Biblia en su propia sección».
+- **Multivista:** el botón ⧉ al lado de las pestañas (o Ver → Multivista) abre una ventana con la
+  pantalla del público, el escenario y lo que sale en OBS a la vez. Se puede agrandar o llevar a
+  otro monitor, y recuerda dónde quedó.
+- **Atajos de teclado propios** (Ajustes → Atajos): una tecla para cada escenario, para prender o
+  apagar la pantalla de escenario, el cronómetro, el temporizador de la sección y la cuenta
+  regresiva. F5 a F12, o Ctrl (con o sin Shift) y una letra o un número; no deja elegir las que ya
+  usa el programa ni repetir una. Vienen todos vacíos.
+- **Bordes en los recuadros del escenario:** en el editor, cada recuadro puede llevar un borde con
+  su grosor y color, y «Poner este borde a todos» lo copia a los demás. Así la letra y la próxima
+  diapositiva no se ven pegadas. Los escenarios de fábrica traen uno gris suave; los tuyos no
+  cambian.
 
 ### Cambiado
 

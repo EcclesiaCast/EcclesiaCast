@@ -51,7 +51,78 @@
                              Margin="2,0,0,0"
                              IsChecked="{Binding MergedTab, Converter={StaticResource IndexIs}, ConverterParameter=3}"
                              ToolTip="Lo que sale en OBS o vMix: la misma página de la dirección «/salida», con sus estilos, sus transiciones y las placas que van sólo a la transmisión"/>
+                <!-- Multivista (tanda 10): las tres a la vez, en una ventana aparte -->
+                <Button Content="⧉" Style="{StaticResource DarkButton}" Padding="8,3" FontSize="11" Margin="4,0,0,0"
+                        Command="{Binding OpenMultiviewCommand}"
+                        AutomationProperties.Name="Multivista"
+                        ToolTip="Multivista: el público, el escenario y la transmisión (OBS) a la vez, en una ventana que se puede agrandar o llevar a otro monitor"/>
             </WrapPanel>
+        </DataTemplate>
+
+        <!-- Un versículo en la lectura del capítulo (Biblia en su sección, tanda 10): el
+             número, el texto de la primera versión y, si hay, el de la segunda al lado.
+             Los mismos clics que la tarjeta: clic proyecta (o marca, con «Ver antes de
+             proyectar»), doble clic proyecta lo marcado, Enter también. -->
+        <DataTemplate x:Key="BibleReadingTemplate">
+            <Button Command="{Binding DataContext.ProjectSlideCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    CommandParameter="{Binding}"
+                    Cursor="Hand"
+                    PreviewMouseLeftButtonDown="SlideCard_PreviewMouseLeftButtonDown"
+                    AutomationProperties.Name="{Binding Label}"
+                    AutomationProperties.HelpText="{Binding PreviewText}"
+                    ToolTip="{Binding CardToolTip}">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="row" Margin="2,1" Padding="10,7" CornerRadius="4"
+                                Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="18"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Label}" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{StaticResource MutedBrush}" Margin="0,2,6,0"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="first" Grid.Column="1" Text="{Binding Slide.MainText}" FontSize="15"
+                                           Foreground="#D9DEE8" TextWrapping="Wrap" LineHeight="21"/>
+                                <Border Grid.Column="2" Width="1" Background="{StaticResource LineBrush}" HorizontalAlignment="Center"
+                                        Visibility="{Binding DataContext.HasBibleReadingSecondary, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BoolToVis}}"/>
+                                <TextBlock x:Name="second" Grid.Column="3" Text="{Binding Slide.SecondaryText}" FontSize="15"
+                                           Foreground="#D9DEE8" TextWrapping="Wrap" LineHeight="21"
+                                           Visibility="{Binding DataContext.HasBibleReadingSecondary, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BoolToVis}}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- Con una sola versión, el texto ocupa todo el ancho -->
+                            <DataTrigger Binding="{Binding DataContext.HasBibleReadingSecondary, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="False">
+                                <Setter TargetName="first" Property="Grid.ColumnSpan" Value="3"/>
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="row" Property="Background" Value="#1A2030"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="row" Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsPreviewed}" Value="True">
+                                <Setter TargetName="row" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                <Setter TargetName="row" Property="Background" Value="#16223A"/>
+                            </DataTrigger>
+                            <!-- El último proyectado: apagado; en el aire, rojo y con el texto en blanco -->
+                            <DataTrigger Binding="{Binding IsLive}" Value="True">
+                                <Setter TargetName="row" Property="BorderBrush" Value="#7A4048"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsOnAir}" Value="True">
+                                <Setter TargetName="row" Property="BorderBrush" Value="{StaticResource LiveBrush}"/>
+                                <Setter TargetName="row" Property="Background" Value="#2A1A20"/>
+                                <Setter TargetName="first" Property="Foreground" Value="White"/>
+                                <Setter TargetName="second" Property="Foreground" Value="White"/>
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
         </DataTemplate>
 
         <!-- Controls of the video on screen. Used under LIVE and, while the
@@ -284,6 +355,12 @@
             </MenuItem>
 
             <MenuItem Header="_Ver" SubmenuOpened="ViewMenu_SubmenuOpened">
+                <MenuItem Header="Multivista (público, escenario y OBS)…" Command="{Binding OpenMultiviewCommand}"
+                          ToolTip="Una ventana con lo que se proyecta, la pantalla de escenario y lo que sale en OBS, a la vez"/>
+                <MenuItem Header="La Biblia en su propia sección (más ancha, con lectura)" IsCheckable="True"
+                          IsChecked="{Binding IsBibleSection, Mode=TwoWay}"
+                          ToolTip="Con la pestaña Biblia abierta, el panel de la izquierda se ensancha y el centro muestra el capítulo para leer, con las dos versiones lado a lado"/>
+                <Separator/>
                 <MenuItem x:Name="LibraryRightItem" Header="Canciones y playlist a la derecha"
                           IsCheckable="True" Click="LibraryRight_Click"/>
                 <MenuItem x:Name="PlaylistTopItem" Header="Playlist arriba de las canciones"
@@ -1707,6 +1784,23 @@
                         <WrapPanel x:Name="BibleGridTools" DockPanel.Dock="Right" HorizontalAlignment="Right"
                                    Visibility="{Binding IsBibleOpen, Converter={StaticResource BoolToVis}}"
                                    IsVisibleChanged="BibleGridTools_IsVisibleChanged">
+                            <!-- La Biblia en su sección (tanda 10): el botón dice cómo se ve AHORA el centro -->
+                            <Button FontSize="11" Padding="8,4" Margin="10,0,0,0" VerticalAlignment="Center"
+                                    Command="{Binding ToggleBibleSectionCommand}"
+                                    AutomationProperties.Name="Cambiar cómo se ven los versículos">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                        <Setter Property="Content" Value="▦ Tarjetas ⇄"/>
+                                        <Setter Property="ToolTip" Value="Los versículos como tarjetas. Tocá para leer el capítulo: una fila por versículo, con las dos versiones lado a lado y la Biblia más ancha a la izquierda."/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsBibleSection}" Value="True">
+                                                <Setter Property="Content" Value="📖 Lectura ⇄"/>
+                                                <Setter Property="ToolTip" Value="El capítulo para leer, con las dos versiones lado a lado. Tocá para volver a las tarjetas. Clic en un versículo lo proyecta, igual que en las tarjetas."/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                             <!-- «Dividir versículos largos» del tema de la Biblia en uso, sin abrir el editor -->
                             <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center"
                                         IsEnabled="{Binding CanSplitBibleVerses}">
@@ -1912,17 +2006,50 @@
                                     </Style>
                                 </TextBlock.Style>
                             </TextBlock>
+                            <!-- Lectura de la Biblia (tanda 10): el nombre de cada versión sobre su columna -->
+                            <Grid VerticalAlignment="Top" Height="30" Margin="19,0,25,0"
+                                  Visibility="{Binding IsBibleReading, Converter={StaticResource BoolToVis}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="18"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="1" Text="{Binding BibleReadingPrimaryName}" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Grid.Column="3" Text="{Binding BibleReadingSecondaryName}" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </Grid>
                             <ScrollViewer x:Name="SlidesScroll" VerticalScrollBarVisibility="Auto" Padding="6" Background="Transparent"
                                           AllowDrop="True" DragOver="SlidesScroll_DragOver"
                                           DragLeave="SlidesScroll_DragLeave" Drop="SlidesScroll_Drop"
                                           PreviewMouseWheel="SlidesScroll_PreviewMouseWheel">
+                                <!-- En la lectura de la Biblia, la lista baja para dejar lugar a los nombres de las versiones -->
+                                <ScrollViewer.Style>
+                                    <Style TargetType="ScrollViewer">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsBibleReading}" Value="True">
+                                                <Setter Property="Margin" Value="0,30,0,0"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ScrollViewer.Style>
                                 <ItemsControl x:Name="SlideGrid" ItemsSource="{Binding Slides}">
-                                    <ItemsControl.ItemsPanel>
+                                    <!-- Tarjetas en filas; con la Biblia en su sección (tanda 10), el capítulo para leer:
+                                         una fila por versículo y una columna por versión. Mismos clics que las tarjetas. -->
+                                    <ItemsControl.Style>
+                                    <Style TargetType="ItemsControl">
+                                    <Setter Property="ItemsPanel">
+                                    <Setter.Value>
                                         <ItemsPanelTemplate>
                                             <WrapPanel/>
                                         </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
+                                    </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="ItemTemplate">
+                                    <Setter.Value>
                                         <DataTemplate>
                                             <Button Command="{Binding DataContext.ProjectSlideCommand, ElementName=SlideGrid}"
                                                     CommandParameter="{Binding}"
@@ -2040,7 +2167,22 @@
                                                 </Button.Template>
                                             </Button>
                                         </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
+                                    </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsBibleReading}" Value="True">
+                                            <Setter Property="ItemsPanel">
+                                                <Setter.Value>
+                                                    <ItemsPanelTemplate>
+                                                        <StackPanel/>
+                                                    </ItemsPanelTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Setter Property="ItemTemplate" Value="{StaticResource BibleReadingTemplate}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                    </Style>
+                                    </ItemsControl.Style>
                                 </ItemsControl>
                             </ScrollViewer>
 

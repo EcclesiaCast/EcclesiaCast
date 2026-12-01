@@ -184,6 +184,26 @@
                     </StackPanel>
                     <CheckBox x:Name="BoldBox" Content="Negrita" Click="Bold_Click"/>
 
+                    <!-- Borde: separa la letra de la próxima diapositiva (pedido del issue #52) -->
+                    <TextBlock Text="Borde" Style="{StaticResource FieldLabel}"/>
+                    <CheckBox x:Name="BorderBox" Content="Con borde" Click="Border_Click"
+                              ToolTip="Un marco alrededor del recuadro, para que no se vea todo pegado"/>
+                    <StackPanel x:Name="BorderOptions" Orientation="Horizontal" Margin="0,6,0,0">
+                        <controls:NumericField x:Name="BorderWidthField" Minimum="1" Maximum="30" Step="1" Decimals="0"
+                                               ValueChanged="BorderWidth_Changed"
+                                               ToolTip="Grosor del borde"/>
+                        <Button x:Name="BorderColorButton" Style="{StaticResource DarkButton}" Padding="10,5" Margin="8,0,0,0"
+                                Click="BorderColor_Click" ToolTip="Elegir el color del borde">
+                            <StackPanel Orientation="Horizontal">
+                                <Border x:Name="BorderSwatch" Width="16" Height="16" CornerRadius="3" BorderBrush="White" BorderThickness="1"/>
+                                <TextBlock Text="Color" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <Button Content="Poner este borde a todos" Style="{StaticResource DarkButton}" FontSize="11" Padding="10,5"
+                            Margin="0,6,0,0" HorizontalAlignment="Left" Click="BorderAll_Click"
+                            ToolTip="Pone el mismo borde (grosor y color) en todos los recuadros de este escenario. Si este recuadro no tiene borde, se lo saca a todos."/>
+
                     <TextBlock Text="Lugar y tamaño del recuadro" Style="{StaticResource FieldLabel}" Margin="0,18,0,3"/>
                     <Grid>
                         <Grid.ColumnDefinitions>
