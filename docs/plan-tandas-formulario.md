@@ -8,30 +8,30 @@ choques; compila y pasan las 1780 pruebas. Queda en `dist\`, no se publicó.
 
 ## Tanda 1: Biblia sin proyectar y correo en comentarios
 
-**Programada el 30/11** (compila y pasan las pruebas). Se tilda cuando Alexis la pruebe.
+**Programada el 30/11** (compila y pasan las pruebas). Probada por Alexis el 30/11 con el instalador `1.6.0-prueba.1`: todo bien.
 
-- [ ] **Cambiar de capítulo sin proyectar.** Hacer clic en la tarjeta «Anterior» o «Siguiente» sólo
+- [x] **Cambiar de capítulo sin proyectar.** Hacer clic en la tarjeta «Anterior» o «Siguiente» sólo
       muestra el capítulo; el operador elige qué versículo proyectar. Hoy lo pone en vivo
       (`MainViewModel.Projection.cs`, `JumpTarget`). Las flechas, con un versículo en vivo, siguen
       pasando de capítulo sin cortarse.
-- [ ] **Pedir el correo.** Al enviar un comentario sin correo, avisar que con el correo se puede
+- [x] **Pedir el correo.** Al enviar un comentario sin correo, avisar que con el correo se puede
       contestar, con «Agregar correo» y «Enviar sin correo». Sigue siendo opcional, se pregunta una
       vez por envío y no se borra lo escrito.
 
 ## Tanda 2: placas de nombre
 
-**Programada el 30/11** (compila y pasan las pruebas). Se tilda cuando Alexis la pruebe.
+**Programada el 30/11** (compila y pasan las pruebas). Probada por Alexis el 30/11 con el instalador `1.6.0-prueba.1`: todo bien.
 
-- [ ] La placa no tapa la Biblia ni las canciones: es una cosa o la otra, en cada salida donde se
+- [x] La placa no tapa la Biblia ni las canciones: es una cosa o la otra, en cada salida donde se
       vea (una placa sólo para la transmisión no cambia el proyector). Cuando la placa se va, vuelve
       el versículo o la letra. Reemplaza lo decidido el 19/11.
-- [ ] El orden no cambia con el uso: se ordenan a gusto y las nuevas entran arriba.
-- [ ] Doble clic muestra la placa sin cargarla en los campos (un solo clic tampoco). Un lápiz para
+- [x] El orden no cambia con el uso: se ordenan a gusto y las nuevas entran arriba.
+- [x] Doble clic muestra la placa sin cargarla en los campos (un solo clic tampoco). Un lápiz para
       editar.
-- [ ] Botón para limpiar lo escrito, sin borrar la guardada.
-- [ ] Elegir a la vista, para una placa o para todas, que salgan sólo en la transmisión (estaba
+- [x] Botón para limpiar lo escrito, sin borrar la guardada.
+- [x] Elegir a la vista, para una placa o para todas, que salgan sólo en la transmisión (estaba
       en «✏ Diseñar…», por estilo).
-- [ ] Clear, Black y Logo sacan la placa, con su animación de salida, de todos lados. Después se
+- [x] Clear, Black y Logo sacan la placa, con su animación de salida, de todos lados. Después se
       puede mostrar otra encima de Black, Clear o Logo. En ese caso queda lo que diga el botón.
 
 Decidido por Alexis al programarla (30/11):
@@ -55,16 +55,16 @@ canciones también se esconden.
 ## Tanda 3: transmisión (OBS y vMix)
 
 **Programada el 30/11** (compila y pasan las pruebas; la página de OBS se probó con estados de
-ejemplo en Edge sin ventana, sin abrir el programa). Se tilda cuando Alexis la pruebe.
+ejemplo en Edge sin ventana, sin abrir el programa). Probada por Alexis el 30/11 con el instalador `1.6.0-prueba.1`: todo bien.
 
-- [ ] **La dirección con todo (`/salida`) no muestra imágenes ni videos.** En
+- [x] **La dirección con todo (`/salida`) no muestra imágenes ni videos.** En
       `MainViewModel.Remote.cs`, `Media` sólo se manda al canal de anuncios. La guía dice que
       muestra todo junto. (Visto en el código; falta reproducirlo.)
-- [ ] Dirección nueva **`/salida/placas`**. `/salida/anuncios` se queda, sin las placas.
-- [ ] Marcar qué carpetas de medios salen en los anuncios de OBS.
-- [ ] Casilla «sale en anuncios de OBS» para el texto rápido, el aviso al pie y la cuenta
+- [x] Dirección nueva **`/salida/placas`**. `/salida/anuncios` se queda, sin las placas.
+- [x] Marcar qué carpetas de medios salen en los anuncios de OBS.
+- [x] Casilla «sale en anuncios de OBS» para el texto rápido, el aviso al pie y la cuenta
       regresiva, cada uno por separado.
-- [ ] Transiciones configurables en la transmisión, distintas de las del proyector.
+- [x] Transiciones configurables en la transmisión, distintas de las del proyector.
 
 Decidido por Alexis al programarla (30/11):
 
@@ -90,11 +90,11 @@ Resuelto por Claude, a confirmar en la prueba:
 anotación de errores se probaron en esta PC con un banco sin ventanas). Se tilda cuando Alexis la
 pruebe.
 
-- [ ] **F36.** El resumen de uso guardaba sólo la primera línea del error: sumar el tipo de error y
+- [x] **F36.** El resumen de uso guardaba sólo la primera línea del error: sumar el tipo de error y
       dónde ocurrió, sin datos personales.
-- [ ] **F35.** El resumen sólo tomaba `[ERR]`, así que los fatales (`[FTL]`) no viajaban.
+- [x] **F35.** El resumen sólo tomaba `[ERR]`, así que los fatales (`[FTL]`) no viajaban.
       Incluirlos y avisar si la vez anterior se cerró mal.
-- [ ] **F33 y F34.** Sumar al resumen procesador, memoria, placa de video y pantallas.
+- [x] **F33 y F34.** Sumar al resumen procesador, memoria, placa de video y pantallas.
 - [ ] **F23. Pendiente:** control remoto en iPhone. Alexis cree que no estaban en la misma red; al
       30/11 todavía no lo había probado. Según salga, mostrar en la ventana del celular qué revisar.
 
@@ -116,11 +116,11 @@ Resuelto por Claude, a confirmar en la prueba:
 ## Tanda 5: Biblia
 
 **Programada el 30/11** (compila y pasan las pruebas; sin abrir el programa, así que no se vio
-nada en pantalla). Se tilda cuando Alexis la pruebe.
+nada en pantalla). Probada por Alexis el 30/11 con el instalador `1.6.0-prueba.1`: todo bien.
 
-- [ ] **F22.** Tres animaciones por separado: entrada del primer versículo, entre versículos y
+- [x] **F22.** Tres animaciones por separado: entrada del primer versículo, entre versículos y
       salida.
-- [ ] **F21.** Ver antes de proyectar, como opción que se prende. Al prenderla, si el PREVIEW de la
+- [x] **F21.** Ver antes de proyectar, como opción que se prende. Al prenderla, si el PREVIEW de la
       derecha está escondido, preguntar si quiere mostrarlo.
 
 Decidido por Alexis al programarla (30/11):
@@ -150,12 +150,12 @@ Resuelto por Claude, a confirmar en la prueba:
 
 **F18 programado el 30/11** (compila y pasan las pruebas; la lectura se probó en esta PC, con un
 banco sin ventanas, sobre un `.pptx` hecho con PowerPoint. No se pudo fabricar un `.ppt` de verdad
-y no se vio nada en pantalla). Se tilda cuando Alexis lo pruebe.
+y no se vio nada en pantalla). Probado por Alexis el 30/11: bien.
 
-- [ ] **F18.** Importar canciones desde PowerPoint, varios archivos a la vez. Avisar que cada
+- [x] **F18.** Importar canciones desde PowerPoint, varios archivos a la vez. Avisar que cada
       presentación es una canción y cada diapositiva un párrafo. Al elegir, mostrar la lista de
       canciones, con un ojito para ver cómo quedó cada una y elegir cuáles importar.
-- [ ] **F16.** Himnarios: espera un ejemplo. Se le pidió por correo a quien lo reclamó (borrador
+- [x] **F16.** Himnarios: espera un ejemplo. Se le pidió por correo a quien lo reclamó (borrador
       del 30/11, lo envía Alexis). El pedido del 28/11 (PDF con MP3) no dejó correo.
 
 Resuelto por Claude en F18, a confirmar en la prueba:
@@ -172,6 +172,42 @@ Resuelto por Claude en F18, a confirmar en la prueba:
 - Las presentaciones sin letra o que no se pueden leer quedan en la lista, con el motivo.
 - `.ppt` y `.pps` se convierten con el PowerPoint instalado. De paso: traer un PDF o PowerPoint
   como medio ya no cierra un PowerPoint que estuviera abierto.
+
+## Pedidos de la prueba del 30/11 (sin programar)
+
+Salieron al probar `1.6.0-prueba.1`. Orden propuesto, a aprobar por Alexis.
+
+### Tanda 7: ver y ajustar la transmisión
+
+- [ ] **Ver lo que sale en OBS.** Hoy, con una placa «sólo en la transmisión», LIVE no la muestra.
+      Propuesta: una pestaña **TRANSMISIÓN** al lado de LIVE, PREVIEW y ESCENARIO que muestre
+      `/salida` tal cual (la misma página que ve OBS). LIVE sigue siendo el proyector.
+- [ ] **La foto se ve distinta en OBS que en el proyector.** Visto en el código: a OBS le llega
+      sólo «Ajustar / Rellenar / Estirar» (`OnAirMedia`, `MainViewModel.Remote.cs`), pero no el
+      zoom, el desplazamiento ni el tamaño fijo de las Propiedades del medio (`MediaFraming`). Con
+      un medio en «Ajustar» y agrandado, el proyector lo muestra agrandado y OBS lo muestra entero
+      con los costados borrosos. Mandar esos valores a la página.
+- [ ] **Transiciones dentro de «Estilos de la transmisión».** Debajo de Biblia, Canciones y
+      Anuncios, dos pestañas: el formato (lo que hay hoy) y Transiciones. Con plantillas lindas
+      listas y, como en los temas, entrada, cambio y salida por separado. Reemplaza la ventana
+      «Transiciones de la transmisión…» de la tanda 3.
+
+### Tanda 8: cuenta regresiva
+
+- [ ] Elegir dónde sale: sólo OBS, sólo la pantalla principal, o las dos.
+- [ ] Fondo elegible (o dejar el logo) y estilos listos, como el resto.
+- [ ] Que aparezca abajo a la derecha (a confirmar: ¿la cuenta en pantalla o sus controles?).
+- [ ] Pausar y sumar segundos mientras corre.
+
+### Tanda 9: varios
+
+- [ ] **Texto rápido sobre una imagen o un video de primer plano:** hoy no se ve. Mientras está
+      el texto rápido, el fondo pasa a negro; al sacarlo vuelve el medio.
+- [ ] **«Ver antes de proyectar» también para los medios:** elegir un fondo lo muestra en PREVIEW
+      con la diapositiva marcada, para ver cómo queda una canción con ese fondo antes de ponerlo.
+- [ ] **Nombre de la iglesia en un solo lugar:** el de «Enviar comentarios» y el de Ajustes →
+      Actualización son el mismo; escribirlo en uno lo completa en el otro.
+- [ ] **Paneles de la derecha con altura ajustable** (LIVE/PREVIEW y las pestañas de abajo).
 
 ## No se hace o queda para después
 
