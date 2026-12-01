@@ -48,8 +48,22 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - **Controles mientras corre, abajo a la derecha del programa:** pausar y seguir, −10 s, +10 s,
     +30 s y +1 min, abrir la ventana y detener. Con «Cambiar sin reiniciar» se cambian el texto, el
     estilo, el fondo o dónde sale sin perder el tiempo.
+- **«Ver antes de proyectar» también para las imágenes y los videos:** con la opción prendida, un
+  clic en un fondo de la barra de medios lo muestra en PREVIEW detrás de la diapositiva marcada,
+  para ver cómo queda la canción con ese fondo antes de ponerlo. Un medio de primer plano se ve
+  solo. Se pone con doble clic o Enter (un fondo, también al proyectar la diapositiva), y la ✕ de
+  abajo del PREVIEW lo deja sin poner.
+- **Alto ajustable de LIVE, PREVIEW y las pestañas de abajo:** arrastrá la línea entre el recuadro
+  y las pestañas (y, con los recuadros separados, la que hay entre LIVE y PREVIEW). El cuadro crece
+  sin deformarse y el programa recuerda las alturas.
 
 ### Cambiado
+
+- **Texto rápido sobre una imagen o un video de primer plano:** antes no se veía. Ahora, mientras
+  está el texto rápido, el fondo queda negro (en la pantalla y en OBS), y al sacarlo con Clear
+  vuelve el medio.
+- **Un solo nombre de la iglesia:** el de «Enviar comentarios» y el de Ajustes → Actualizaciones
+  son el mismo; escribirlo en uno lo completa en el otro.
 
 - **Importante para la transmisión: ahora elegís qué anuncios salen en OBS o vMix, y todos
   empiezan destildados.** El texto rápido, el aviso al pie, la cuenta regresiva y cada pestaña de

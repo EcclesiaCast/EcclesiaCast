@@ -441,6 +441,13 @@ en LIVE como en PREVIEW. Si preferís dos recuadros, uno arriba del otro, tildá
 **Ver → Separar el PREVIEW del LIVE** (ahí, PREVIEW tiene **Siguiente /
 Escenario / Transmisión**); el programa recuerda lo que elijas.
 
+El **alto** de esos recuadros también se ajusta: arrastrá la línea que hay entre
+el recuadro y las pestañas de abajo (texto rápido, aviso, placas…) para darle
+más lugar a uno o a las otras, y con los recuadros separados, la línea entre
+LIVE y PREVIEW. El cuadro de adentro crece con el alto sin deformarse. El
+programa recuerda las alturas; **Ver → Volver al diseño original** las vuelve a las de fábrica
+(cada recuadro tan alto como su imagen).
+
 **Ver antes de proyectar** (la casilla al pie de las diapositivas, o
 **Proyección → Ver antes de proyectar**) viene apagada. Prendida:
 
@@ -457,8 +464,17 @@ Escenario / Transmisión**); el programa recuerda lo que elijas.
 - Si al prenderla el PREVIEW está escondido (es una pestaña junto a LIVE, o está
   mostrando el escenario), el programa pregunta si querés mostrarlo. Si decís
   que sí, LIVE y PREVIEW quedan en dos recuadros.
-- El PREVIEW muestra el fondo que está puesto: si al proyectar entra el fondo
-  propio de la canción o de la Biblia, ese cambio se ve recién en pantalla.
+- **Las imágenes y los videos de la barra de medios también esperan.** Un clic
+  en un fondo lo muestra en PREVIEW **detrás de la diapositiva marcada**, para
+  ver cómo queda la canción con ese fondo antes de ponerlo; un medio de primer
+  plano (un anuncio) se ve solo, como va a salir. Abajo del PREVIEW dice qué
+  medio espera, con una **✕** para dejarlo sin poner. Se pone con **doble clic**
+  en su tarjeta o **Enter**; un fondo también entra al proyectar una
+  diapositiva. Los PDF y PowerPoint son páginas: esperan como diapositivas. Las
+  páginas web, las ventanas y YouTube salen al primer clic, como siempre.
+- Fuera de eso, el PREVIEW muestra el fondo que está puesto: si al proyectar
+  entra el fondo propio de la canción o de la Biblia, ese cambio se ve recién en
+  pantalla.
 
 | Atajo | Qué hace |
 |---|---|
@@ -489,7 +505,11 @@ Escenario / Transmisión**); el programa recuerda lo que elijas.
   Texto rápido y Aviso al pie se usan parecido (escribís y mandás, con **Ctrl+Enter**);
   lo que cambia es la pantalla principal. El texto rápido la ocupa entera, con el tema de
   las canciones, en lugar de la letra o el versículo, se ve antes en PREVIEW y se saca con
-  **Clear** o proyectando otra cosa. El aviso es una franja abajo que no reemplaza nada,
+  **Clear** o proyectando otra cosa. Si había una imagen o un video **en primer plano**
+  (que tapa la letra), mientras está el texto rápido el fondo queda **negro**, en la
+  pantalla y en OBS; al sacarlo con **Clear** vuelve ese medio (un video, desde el
+  principio). Si en cambio proyectás una canción o un versículo, el medio no vuelve,
+  como pasa siempre que entra la letra. El aviso es una franja abajo que no reemplaza nada,
   sale incluso con **Black** puesto, tiene su propia letra y tamaño, y sólo se va con
   **Quitar** (Clear no lo saca).
 - **Placas de nombre** («lower third»): escribí el **nombre** y, si querés, el
@@ -890,6 +910,12 @@ En el menú **Ayuda**:
   versión».
 - **Buscar actualizaciones al abrir** (con tilde de entrada) apaga la búsqueda
   automática. Podés seguir buscando a mano.
+
+En **Ajustes → Actualizaciones** está también la cuenta anónima de uso y, si
+querés, el **nombre de tu iglesia**. Es el mismo nombre que el de **Ayuda →
+Enviar comentarios**: escribirlo en un lugar lo completa en el otro (en la
+ventana de comentarios, se guarda al enviar). Si apagás la cuenta, el nombre se
+borra de los dos.
 
 Antes de cada actualización queda una copia de la biblioteca en
 `%APPDATA%\EcclesiaCast\respaldos` (se guardan las tres últimas), por si la

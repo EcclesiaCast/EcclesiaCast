@@ -164,6 +164,7 @@ public partial class MainWindow : Window
             _playlistHeight = playlist;
         if (ReadDouble(LayoutMediaKey) is double media)
             _mediaHeight = media;
+        RestoreOutputHeights();
         RestoreLayoutOptions();
         RestoreUiMode();
 
@@ -198,6 +199,7 @@ public partial class MainWindow : Window
             _settings.Set(LayoutPreviewKey, _rightWidth.ToString("0"));
             _settings.Set(LayoutPlaylistKey, _playlistHeight.ToString("0"));
             _settings.Set(LayoutMediaKey, _mediaHeight.ToString("0"));
+            SaveOutputHeights();
 
             var size = WindowState == WindowState.Maximized
                 ? $"{RestoreBounds.Width:0};{RestoreBounds.Height:0};max"
@@ -746,6 +748,18 @@ public partial class MainWindow : Window
 
     private void MediaCard_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
+        // With «Ver antes de proyectar» on, the double click on the media that
+        // waits on the PREVIEW puts it on (its second click must not choose it again).
+        if (e.ClickCount == 2 && CardMedia(sender) is { } twice
+            && Keyboard.Modifiers == ModifierKeys.None
+            && DataContext is MainViewModel vm && vm.ConfirmMedia(twice))
+        {
+            e.Handled = true;
+            _mediaDragItem = null;
+            _mediaDragStart = null;
+            return;
+        }
+
         _mediaDragItem = CardMedia(sender);
         _mediaDragStart = e.GetPosition(this);
     }
@@ -2188,6 +2202,8 @@ public partial class MainWindow : Window
             System.Windows.Controls.Button { DataContext: SlideItemViewModel card } =>
                 card.IsLive ? vm.ConfirmPreviewedSlide() : vm.ConfirmSlide(card),
             System.Windows.Controls.Button { DataContext: VerseOption verse } => vm.ConfirmVerse(verse),
+            // On the card of the picture or video waiting on the PREVIEW.
+            System.Windows.Controls.Button { DataContext: MediaItem media } => vm.ConfirmMedia(media),
             var source when ReferenceEquals(source, this) || ReferenceEquals(source, SlidesScroll) =>
                 vm.ConfirmPreviewedSlide(),
             _ => false,

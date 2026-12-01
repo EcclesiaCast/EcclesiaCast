@@ -6,7 +6,7 @@ orden: 7
 [paso]
 señalar: ToolsTabs
 titulo: Las herramientas de texto
-texto: Abajo a la derecha están las herramientas para escribir en pantalla: texto rápido, aviso al pie, placas, resaltar, notas, música y tiempos. Cada una es una pestaña.
+texto: Abajo a la derecha están las herramientas para escribir en pantalla: texto rápido, aviso al pie, placas, resaltar, notas, música y tiempos. Cada una es una pestaña. La línea de arriba se arrastra para darles más o menos alto.
 
 [paso]
 señalar: TabPlates

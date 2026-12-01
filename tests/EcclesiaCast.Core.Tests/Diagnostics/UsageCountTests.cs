@@ -51,6 +51,24 @@ public class UsageCountTests
     }
 
     [Fact]
+    public void The_church_name_is_one_with_the_one_of_the_comments()
+    {
+        // Written before they were one, only in «Enviar comentarios».
+        var settings = new Settings();
+        settings.Set(UsageCount.FeedbackChurchKey, " Iglesia  Bautista ");
+        Assert.Equal("Iglesia Bautista", UsageCount.ChurchName(settings));
+
+        // Written in either box, both read it.
+        UsageCount.SetChurchName(settings, "Iglesia del Centro");
+        Assert.Equal("Iglesia del Centro", settings.Get(UsageCount.ChurchKey));
+        Assert.Equal("Iglesia del Centro", settings.Get(UsageCount.FeedbackChurchKey));
+
+        // Turning the count off forgets it everywhere.
+        UsageCount.Forget(settings);
+        Assert.Equal("", UsageCount.ChurchName(settings));
+    }
+
+    [Fact]
     public void A_development_build_never_counts()
     {
         Assert.False(UsageCount.ShouldSend(new Settings(), Sunday, isDevelopmentBuild: true));

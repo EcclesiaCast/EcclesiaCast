@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Core.Presentation;
 
 namespace EcclesiaCast.App.ViewModels;
 
@@ -39,9 +41,11 @@ public sealed partial class MainViewModel
         _settings.Set(PreviewBeforeProjectKey, value ? "1" : "0");
         foreach (var slide in Slides)
             slide.PreviewFirst = value;
+        if (!value)
+            ForgetPreviewChosenMedia();
 
         StatusText = value
-            ? "Ver antes de proyectar: prendido. Un clic muestra la diapositiva en PREVIEW; doble clic o Enter la proyecta."
+            ? "Ver antes de proyectar: prendido. Un clic muestra la diapositiva, la imagen o el video en PREVIEW; doble clic o Enter lo proyecta."
             : "Ver antes de proyectar: apagado. Un clic proyecta la diapositiva.";
     }
 
@@ -73,8 +77,18 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>Enter with nothing in particular picked: projects the card on the PREVIEW, if there is one.</summary>
-    public bool ConfirmPreviewedSlide() =>
-        PreviewSlideIndex >= 0 && PreviewSlideIndex < Slides.Count && ConfirmSlide(Slides[PreviewSlideIndex]);
+    public bool ConfirmPreviewedSlide()
+    {
+        if (PreviewSlideIndex >= 0 && PreviewSlideIndex < Slides.Count && ConfirmSlide(Slides[PreviewSlideIndex]))
+            return true;
+
+        // No card marked, but a picture or a video waits on the PREVIEW: it goes on.
+        if (!PreviewBeforeProject || _previewChosenSource is null)
+            return false;
+
+        ProjectPreviewChosenMedia();
+        return true;
+    }
 
     /// <summary><see cref="ConfirmSlide"/> from the verse buttons of the Bible.</summary>
     public bool ConfirmVerse(VerseOption verse)
@@ -96,6 +110,13 @@ public sealed partial class MainViewModel
     /// </summary>
     public void ClickMediaCard(MediaItem media)
     {
+        // With the option on, a picture or a video waits on the PREVIEW too.
+        if (PreviewBeforeProject && CanWaitOnPreview(media))
+        {
+            ChooseMediaForPreview(media);
+            return;
+        }
+
         _mediaCardClicked = true;
         try
         {
@@ -105,5 +126,110 @@ public sealed partial class MainViewModel
         {
             _mediaCardClicked = false;
         }
+    }
+
+    // ── Un medio en PREVIEW antes de ponerlo (tanda 9) ──
+    // With «Ver antes de proyectar» on, a click on a picture or a video of the
+    // media bar shows it on the PREVIEW: a background behind the marked slide
+    // (to see how a song looks on it), a foreground alone. A double click, or
+    // Enter, puts it on; projecting a slide takes the background along.
+
+    /// <summary>The media waiting on the PREVIEW, as it would go on screen.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewShownSlide), nameof(HasPreviewChosenMedia), nameof(PreviewChosenMediaText))]
+    private MediaItem? _previewChosenMedia;
+
+    /// <summary>What would fill the screen behind <see cref="PreviewChosenMedia"/>.</summary>
+    [ObservableProperty]
+    private MediaItem? _previewChosenFill;
+
+    /// <summary>The library's card behind <see cref="PreviewChosenMedia"/>: what gets projected.</summary>
+    private MediaItem? _previewChosenSource;
+
+    public bool HasPreviewChosenMedia => PreviewChosenMedia is not null;
+
+    public string PreviewChosenMediaText => PreviewChosenMedia is not { } media
+        ? string.Empty
+        : media.Behavior == MediaBehavior.Foreground
+            ? $"Sin poner: «{media.Name}». Doble clic o Enter lo pone."
+            : $"Fondo sin poner: «{media.Name}». Doble clic, Enter o proyectar la diapositiva lo pone.";
+
+    /// <summary>The slide the PREVIEW draws: none over a foreground, which goes alone.</summary>
+    public SlideContent? PreviewShownSlide =>
+        PreviewChosenMedia is { Behavior: MediaBehavior.Foreground } ? null : PreviewSlide;
+
+    /// <summary>
+    /// Only a picture or a video of the library: a page of a presentation is a
+    /// slide (it already waits as one), and a web page, a window or YouTube are
+    /// feeds the PREVIEW cannot play.
+    /// </summary>
+    private bool CanWaitOnPreview(MediaItem media) =>
+        media.Type is MediaType.Image or MediaType.Video && !IsPresentationTab(media.Category);
+
+    private void ChooseMediaForPreview(MediaItem media)
+    {
+        media = CurrentMedia(media);
+        var shown = Resolved(media);
+
+        _previewChosenSource = media;
+        PreviewChosenFill = ResolveFill(shown);
+        PreviewChosenMedia = shown;
+
+        // The PREVIEW has to be the one on show, and showing what comes next.
+        if (IsOutputMerged)
+            MergedTab = 1;
+        else
+            SplitPreviewMode = 0;
+
+        StatusText = shown.Behavior == MediaBehavior.Foreground
+            ? $"En PREVIEW, sin poner: «{shown.Name}». Doble clic o Enter lo pone."
+            : $"En PREVIEW, sin poner: el fondo «{shown.Name}» con la diapositiva marcada. Doble clic o Enter lo pone; proyectar la diapositiva también.";
+    }
+
+    /// <summary>Takes the waiting media off the PREVIEW, leaving the screen as it is.</summary>
+    [RelayCommand]
+    private void ForgetPreviewChosenMedia()
+    {
+        _previewChosenSource = null;
+        PreviewChosenMedia = null;
+        PreviewChosenFill = null;
+    }
+
+    /// <summary>
+    /// The double click, or Enter, on the card waiting on the PREVIEW: it goes
+    /// on screen. False when that card is not the one waiting.
+    /// </summary>
+    public bool ConfirmMedia(MediaItem media)
+    {
+        if (!PreviewBeforeProject || _previewChosenSource is not { } source || source.Id != media.Id)
+            return false;
+
+        ProjectPreviewChosenMedia();
+        return true;
+    }
+
+    private void ProjectPreviewChosenMedia()
+    {
+        if (_previewChosenSource is not { } source)
+            return;
+
+        ForgetPreviewChosenMedia();
+        ApplyBackgroundCommand.Execute(source);
+    }
+
+    /// <summary>
+    /// A slide goes on screen while a media waits on the PREVIEW: a background
+    /// goes along with it (that is what was being tried); a foreground would
+    /// come off at once under the words, so it is dropped.
+    /// </summary>
+    private void TakePreviewChosenMediaAlong()
+    {
+        if (PreviewChosenMedia is not { } chosen)
+            return;
+
+        if (chosen.Behavior == MediaBehavior.Foreground)
+            ForgetPreviewChosenMedia();
+        else
+            ProjectPreviewChosenMedia();
     }
 }

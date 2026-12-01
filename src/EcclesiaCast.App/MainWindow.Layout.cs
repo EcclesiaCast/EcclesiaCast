@@ -264,6 +264,8 @@ public partial class MainWindow
             if (playlistRow.ActualHeight > 0)
                 _playlistHeight = playlistRow.ActualHeight;
         }
+
+        CaptureOutputHeights();
     }
 
     private void ApplyLayout()
@@ -384,14 +386,121 @@ public partial class MainWindow
             : Visibility.Visible;
 
         // ── Live and preview ──
-        // Merged, both sit in the first row (only one is visible at a time, the
-        // view model decides which) and the gap that would separate them goes.
+        // Split, the first box sits in row 0 and the second in row 2, with a
+        // divider between them. Merged, both sit in row 2 (only one is visible
+        // at a time, the view model decides which) and rows 0 and 1 go. The
+        // divider in row 3 shares the height with the tabs under them. A box
+        // nobody has sized follows its picture, as always.
         var rightRows = RightPanel.RowDefinitions;
-        rightRows[3].Height = new GridLength(_outputSplit ? 10 : 0);
-        Grid.SetRow(LivePanel, _outputSplit && _liveAtBottom ? 2 : 0);
-        Grid.SetRow(PreviewPanel, !_outputSplit ? 0 : _liveAtBottom ? 0 : 2);
+        if (_outputSplit)
+        {
+            var (first, second) = _liveAtBottom ? (PreviewPanel, LivePanel) : (LivePanel, PreviewPanel);
+            Grid.SetRow(first, 0);
+            Grid.SetRow(second, 2);
+            SetBoxRow(rightRows[0], HeightOf(first));
+            SetBoxRow(rightRows[2], HeightOf(second));
+            rightRows[1].Height = new GridLength(10);
+        }
+        else
+        {
+            Grid.SetRow(LivePanel, 2);
+            Grid.SetRow(PreviewPanel, 2);
+            rightRows[0].Height = new GridLength(0);
+            rightRows[0].MinHeight = 0;
+            rightRows[1].Height = new GridLength(0);
+            SetBoxRow(rightRows[2], _mergedBoxHeight);
+        }
+
+        rightRows[3].Height = new GridLength(10);
+        OutputBoxesSplitter.Visibility = _outputSplit ? Visibility.Visible : Visibility.Collapsed;
+        // Folded, the tabs are a strip of icons: nothing to share with them.
+        OutputToolsSplitter.Visibility = _toolsCollapsed ? Visibility.Collapsed : Visibility.Visible;
+
         if (DataContext is ViewModels.MainViewModel vm)
             vm.IsOutputMerged = !_outputSplit;
+    }
+
+    // ── Alto de LIVE, PREVIEW y las pestañas de abajo (tanda 9) ──
+
+    private const double OutputBoxMinHeight = 90;
+
+    /// <summary>
+    /// The heights the operator gave the boxes with the dividers; null while
+    /// they follow their picture. Each block keeps its own, in whichever slot
+    /// it sits: the LIVE and the PREVIEW apart, and the single box when merged.
+    /// </summary>
+    private double? _liveBoxHeight;
+    private double? _previewBoxHeight;
+    private double? _mergedBoxHeight;
+
+    private double? HeightOf(Border box) => ReferenceEquals(box, LivePanel) ? _liveBoxHeight : _previewBoxHeight;
+
+    private static void SetBoxRow(RowDefinition row, double? height)
+    {
+        row.Height = height is > 0 and var h ? new GridLength(h) : GridLength.Auto;
+        row.MinHeight = height is > 0 ? OutputBoxMinHeight : 0;
+    }
+
+    /// <summary>
+    /// A divider turns the rows it moves into fixed heights: those are the
+    /// ones the operator chose. A row still automatic keeps following its picture.
+    /// </summary>
+    private void CaptureOutputHeights()
+    {
+        var rows = RightPanel.RowDefinitions;
+        static double? Chosen(RowDefinition row) =>
+            row.Height.IsAbsolute && row.ActualHeight > 0 ? row.ActualHeight : null;
+
+        if (_outputSplit)
+        {
+            var (first, second) = _liveAtBottom ? (PreviewPanel, LivePanel) : (LivePanel, PreviewPanel);
+            Keep(first, Chosen(rows[0]));
+            Keep(second, Chosen(rows[2]));
+        }
+        else if (Chosen(rows[2]) is double merged)
+        {
+            _mergedBoxHeight = merged;
+        }
+
+        void Keep(Border box, double? height)
+        {
+            if (height is null)
+                return;
+            if (ReferenceEquals(box, LivePanel))
+                _liveBoxHeight = height;
+            else
+                _previewBoxHeight = height;
+        }
+    }
+
+    /// <summary>Remembers the heights as soon as a divider is let go.</summary>
+    private void RightSplitter_DragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
+    {
+        CaptureOutputHeights();
+        SaveOutputHeights();
+    }
+
+    private const string LiveBoxHeightKey = "layout.live.height";
+    private const string PreviewBoxHeightKey = "layout.preview.height";
+    private const string MergedBoxHeightKey = "layout.output.height";
+
+    private void RestoreOutputHeights()
+    {
+        _liveBoxHeight = ReadDouble(LiveBoxHeightKey);
+        _previewBoxHeight = ReadDouble(PreviewBoxHeightKey);
+        _mergedBoxHeight = ReadDouble(MergedBoxHeightKey);
+    }
+
+    private void SaveOutputHeights()
+    {
+        if (_settings is null)
+            return;
+
+        // Empty: the box follows its picture (what «Restablecer» leaves).
+        static string Text(double? height) => height is > 0 and var h ? h.ToString("0") : string.Empty;
+        _settings.Set(LiveBoxHeightKey, Text(_liveBoxHeight));
+        _settings.Set(PreviewBoxHeightKey, Text(_previewBoxHeight));
+        _settings.Set(MergedBoxHeightKey, Text(_mergedBoxHeight));
     }
 
     private void ChangeLayout(Action change)
@@ -558,8 +667,10 @@ public partial class MainWindow
         _rightWidth = 320;
         _playlistHeight = 240;
         _mediaHeight = 170;
+        _liveBoxHeight = _previewBoxHeight = _mergedBoxHeight = null;
         ApplyLayout();
         SaveLayoutOptions();
+        SaveOutputHeights();
 
         // Vuelve también al diseño de aprendizaje: es el que trae el programa.
         SetUiMode(advanced: false);

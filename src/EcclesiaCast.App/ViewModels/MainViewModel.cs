@@ -175,6 +175,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
 
     /// <summary>What is being prepared; the Preview box binds to it.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewShownSlide))]
     private SlideContent? _previewSlide;
 
     [ObservableProperty]

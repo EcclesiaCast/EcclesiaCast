@@ -24,7 +24,7 @@ texto: Sale con el tema de las canciones. Si querés otra letra sólo para el te
 señalar: QuickTextButton
 abrir: herramienta:TabQuick
 titulo: Proyectalo
-texto: Con «Proyectar ▶» (o Ctrl+Enter) va a la pantalla en lugar de la letra o el versículo. Para sacarlo, usá Clear (F2) o proyectá otra cosa.
+texto: Con «Proyectar ▶» (o Ctrl+Enter) va a la pantalla en lugar de la letra o el versículo. Sobre una imagen o un video en primer plano, el fondo queda negro. Clear (F2) lo saca y vuelve lo que había.
 
 [paso]
 señalar: OverlayTextBox

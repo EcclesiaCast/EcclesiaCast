@@ -45,7 +45,7 @@ texto: El pasaje aparece repartido en diapositivas en este recuadro. Un clic pon
 [paso]
 señalar: PreviewFirstCheck
 titulo: Ver antes de proyectar
-texto: Si querés revisar antes de mostrar, tildá esta casilla: un clic deja el versículo en PREVIEW, y con doble clic o Enter sale a pantalla. Sirve también para las canciones.
+texto: Si querés revisar antes de mostrar, tildá esta casilla: un clic deja el versículo en PREVIEW, y con doble clic o Enter sale a pantalla. Sirve también para las canciones, las imágenes y los videos.
 
 [paso]
 señalar: MediaPanel

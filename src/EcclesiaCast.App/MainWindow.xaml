@@ -2106,14 +2106,32 @@
                     <RowDefinition Height="*" MinHeight="130"/>
                 </Grid.RowDefinitions>
 
+                <!-- Alturas ajustables (tanda 9): entre los dos recuadros separados, y entre
+                     el recuadro de abajo (o el único) y las pestañas. Se recuerdan. -->
+                <GridSplitter x:Name="OutputBoxesSplitter" Grid.Row="1" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                              Background="Transparent" DragCompleted="RightSplitter_DragCompleted"
+                              ToolTip="Arrastrá para cambiar el alto de los recuadros"/>
+                <GridSplitter x:Name="OutputToolsSplitter" Grid.Row="3" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                              Background="Transparent" DragCompleted="RightSplitter_DragCompleted"
+                              ToolTip="Arrastrá para repartir el alto entre la vista y las pestañas de abajo"/>
+
                 <Border x:Name="PreviewPanel" Grid.Row="2" Style="{StaticResource Panel}"
                         Visibility="{Binding ShowPreviewPanel, Converter={StaticResource BoolToVis}}">
-                    <StackPanel>
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
+                    <Grid>
+                        <!-- Con una altura elegida (divisores), el cuadro ocupa la que queda -->
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <ContentControl Grid.Row="0" Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
                                         Visibility="{Binding IsOutputMerged, Converter={StaticResource BoolToVis}}"/>
                         <!-- Qué muestra: la diapositiva que sigue, o la pantalla
                              de escenario tal como la ven los músicos -->
-                        <DockPanel Visibility="{Binding IsOutputSplit, Converter={StaticResource BoolToVis}}">
+                        <DockPanel Grid.Row="1" Visibility="{Binding IsOutputSplit, Converter={StaticResource BoolToVis}}">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,6,10,4">
                                 <RadioButton Content="Siguiente" Style="{StaticResource TabButton}"
                                              GroupName="PreviewMode" Padding="8,3" FontSize="11"
@@ -2132,25 +2150,47 @@
                         </DockPanel>
                         <!-- Los dos cuadros (este y el LIVE) llevan siempre la proporción de la
                              pantalla de salida: no se estiran con el panel -->
-                        <controls:AspectFitBox Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
+                        <controls:AspectFitBox Grid.Row="2" FitsHeight="True" Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
                         <Border Background="#0B0D12" CornerRadius="4" ClipToBounds="True">
                             <Grid>
                                 <!-- El próximo texto va sobre el fondo que va a quedar: un
                                      anuncio en primer plano sale al proyectar la diapositiva -->
-                                <controls:ProjectedView Slide="{Binding PreviewSlide}"
-                                                        FillMedia="{Binding Projection.PreviewBackgroundFill}"
+                                <controls:ProjectedView Slide="{Binding PreviewShownSlide}"
                                                         BackgroundBlur="{Binding Projection.BackgroundBlur}"
                                                         Logo="{Binding Projection.ActiveLogo}"
                                                         Visibility="{Binding PreviewIsNext, Converter={StaticResource BoolToVis}}">
-                                    <!-- La página que sigue en una presentación va primero; si no hay, el
+                                    <!-- Un medio elegido con «Ver antes de proyectar» va primero (tanda 9);
+                                         después la página que sigue en una presentación; si no hay, el
                                          fondo que va a quedar -->
                                     <controls:ProjectedView.BackgroundMedia>
                                         <MultiBinding Converter="{StaticResource FirstNonNull}">
+                                            <Binding Path="PreviewChosenMedia"/>
                                             <Binding Path="PreviewPageMedia"/>
                                             <Binding Path="Projection.PreviewBackground"/>
                                         </MultiBinding>
                                     </controls:ProjectedView.BackgroundMedia>
+                                    <controls:ProjectedView.FillMedia>
+                                        <MultiBinding Converter="{StaticResource ChosenOrDefault}">
+                                            <Binding Path="PreviewChosenMedia"/>
+                                            <Binding Path="PreviewChosenFill"/>
+                                            <Binding Path="Projection.PreviewBackgroundFill"/>
+                                        </MultiBinding>
+                                    </controls:ProjectedView.FillMedia>
                                 </controls:ProjectedView>
+                                <!-- El medio que espera en PREVIEW, sin poner: qué es y una ✕ para dejarlo -->
+                                <Border VerticalAlignment="Bottom" Background="#D90B0D12" Padding="8,3"
+                                        Visibility="{Binding HasPreviewChosenMedia, Converter={StaticResource BoolToVis}}">
+                                    <DockPanel Visibility="{Binding PreviewIsNext, Converter={StaticResource BoolToVis}}">
+                                        <Button DockPanel.Dock="Right" Content="✕" Padding="6,0" Margin="6,0,0,0"
+                                                Style="{StaticResource DarkButton}" FontSize="11"
+                                                Command="{Binding ForgetPreviewChosenMediaCommand}"
+                                                ToolTip="Dejarlo sin poner"
+                                                AutomationProperties.Name="Dejar el medio sin poner"/>
+                                        <TextBlock Text="{Binding PreviewChosenMediaText}" Foreground="White" FontSize="11"
+                                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding PreviewChosenMediaText}"/>
+                                    </DockPanel>
+                                </Border>
                                 <Viewbox Stretch="Uniform"
                                          Visibility="{Binding PreviewIsStage, Converter={StaticResource BoolToVis}}">
                                     <controls:StageView Width="1920" Height="1080"
@@ -2163,17 +2203,24 @@
                             </Grid>
                         </Border>
                         </controls:AspectFitBox>
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
+                        <ContentControl Grid.Row="3" Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
                                         Margin="12,-4,12,12"
                                         Visibility="{Binding ShowTransportInPreview, Converter={StaticResource BoolToVis}}"/>
-                    </StackPanel>
+                    </Grid>
                 </Border>
 
                 <Border x:Name="LivePanel" Grid.Row="0" Style="{StaticResource Panel}"
                         Visibility="{Binding ShowLivePanel, Converter={StaticResource BoolToVis}}">
-                    <StackPanel>
+                    <Grid>
+                        <!-- Con una altura elegida (divisores), el cuadro ocupa la que queda -->
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
                         <!-- Con los recuadros separados, el título; fusionados, las pestañas -->
-                        <StackPanel Orientation="Horizontal"
+                        <StackPanel Grid.Row="0" Orientation="Horizontal"
                                     Visibility="{Binding IsOutputSplit, Converter={StaticResource BoolToVis}}">
                             <Ellipse Width="9" Height="9"
                                      Fill="{StaticResource LiveBrush}"
@@ -2181,9 +2228,9 @@
                                      Margin="12,1,0,0"/>
                             <TextBlock Text="LIVE · PROYECTADO" Style="{StaticResource PanelTitle}" Margin="7,10,12,8"/>
                         </StackPanel>
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
+                        <ContentControl Grid.Row="1" Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
                                         Visibility="{Binding IsOutputMerged, Converter={StaticResource BoolToVis}}"/>
-                        <controls:AspectFitBox Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
+                        <controls:AspectFitBox Grid.Row="2" FitsHeight="True" Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
                         <Border Background="#0B0D12" CornerRadius="4">
                             <Border.Style>
                                 <Style TargetType="Border">
@@ -2222,10 +2269,10 @@
 
                         <!-- Transporte del video que está en pantalla, pegado a
                              lo que muestra: sólo con video (archivo o YouTube) -->
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
+                        <ContentControl Grid.Row="3" Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
                                         Margin="12,-4,12,12"
                                         Visibility="{Binding HasVideoPlayback, Converter={StaticResource BoolToVis}}"/>
-                    </StackPanel>
+                    </Grid>
                 </Border>
 
                 <!-- Las tres formas de escribir sobre lo proyectado, en pestañas -->

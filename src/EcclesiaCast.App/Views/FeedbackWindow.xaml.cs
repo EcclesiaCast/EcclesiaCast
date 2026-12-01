@@ -27,7 +27,6 @@ public enum FeedbackReason
 /// </summary>
 public partial class FeedbackWindow : Window
 {
-    private const string ChurchKey = "feedback.church";
     private const string EmailKey = "feedback.email";
 
     private static readonly HttpClient Client = CreateClient();
@@ -56,7 +55,8 @@ public partial class FeedbackWindow : Window
             KindBox.Items.Add(kind);
         KindBox.SelectedIndex = 0;
 
-        ChurchBox.Text = settings.Get(ChurchKey) ?? "";
+        // One name with Ajustes → Actualizaciones.
+        ChurchBox.Text = EcclesiaCast.Core.Diagnostics.UsageCount.ChurchName(settings);
         EmailBox.Text = settings.Get(EmailKey) ?? "";
 
         switch (reason)
@@ -151,7 +151,7 @@ public partial class FeedbackWindow : Window
         }
 
         _sent = true;
-        _settings.Set(ChurchKey, message.Church);
+        EcclesiaCast.Core.Diagnostics.UsageCount.SetChurchName(_settings, message.Church);
         _settings.Set(EmailKey, message.Email);
         ShowStatus("¡Gracias! Recibimos tu comentario.");
         await Task.Delay(1100);

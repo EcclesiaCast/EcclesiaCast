@@ -1275,6 +1275,11 @@ public sealed partial class MainViewModel
     /// <summary>Puts a media on the output, whatever it is (also what the web panel projects).</summary>
     private void ApplyBackgroundCore(MediaItem item)
     {
+        // Another media takes the screen: the one the quick text sent away
+        // does not come back over it, and nothing waits on the PREVIEW any more.
+        _mediaUnderQuickText = null;
+        ForgetPreviewChosenMedia();
+
         // A saved window card is only the name of a window: it has to be found
         // among the open ones and captured before there is anything to show.
         if (item.Type == MediaType.Window && item.Id != WindowLiveId)
@@ -1392,6 +1397,7 @@ public sealed partial class MainViewModel
     {
         NoteAction("Sacar el fondo");
         StopAfterImageTimer();
+        _mediaUnderQuickText = null;
         _presentation.SetBackground(null);
 
         if (_presentation.State == OutputState.Clear && _presentation.CurrentSlide is not null)

@@ -272,13 +272,58 @@ Resuelto por Claude, a confirmar en la prueba:
 
 ### Tanda 9: varios
 
-- [ ] **Texto rápido sobre una imagen o un video de primer plano:** hoy no se ve. Mientras está
+**Programada el 1/12** (compila y pasan las 1805 pruebas; sin abrir el programa, así que nada de
+esto se vio en pantalla: ni el PREVIEW con el fondo elegido, ni los divisores, ni OBS. Lo de OBS se
+revisó leyendo el código). Se tilda cuando Alexis la pruebe.
+
+- [x] **Texto rápido sobre una imagen o un video de primer plano:** hoy no se ve. Mientras está
       el texto rápido, el fondo pasa a negro; al sacarlo vuelve el medio.
-- [ ] **«Ver antes de proyectar» también para los medios:** elegir un fondo lo muestra en PREVIEW
+- [x] **«Ver antes de proyectar» también para los medios:** elegir un fondo lo muestra en PREVIEW
       con la diapositiva marcada, para ver cómo queda una canción con ese fondo antes de ponerlo.
-- [ ] **Nombre de la iglesia en un solo lugar:** el de «Enviar comentarios» y el de Ajustes →
+- [x] **Nombre de la iglesia en un solo lugar:** el de «Enviar comentarios» y el de Ajustes →
       Actualización son el mismo; escribirlo en uno lo completa en el otro.
-- [ ] **Paneles de la derecha con altura ajustable** (LIVE/PREVIEW y las pestañas de abajo).
+- [x] **Paneles de la derecha con altura ajustable** (LIVE/PREVIEW y las pestañas de abajo), y que
+      se recuerde.
+
+Decidido por Alexis al programarla (1/12):
+
+- El texto rápido sobre un medio de primer plano deja el fondo **negro**; al sacarlo **vuelve el
+  medio**. Revisar cómo queda en OBS.
+- Los medios esperan en PREVIEW **sólo con «Ver antes de proyectar» prendido**; apagado, un clic
+  los pone como siempre.
+- Se ponen con **doble clic o Enter**, y proyectar la diapositiva marcada **también lleva el fondo**.
+- Los de **primer plano también esperan en PREVIEW**, solos (sin la letra), y doble clic los pone.
+- Las alturas de los paneles **se recuerdan**.
+
+Resuelto por Claude, a confirmar en la prueba:
+
+- **Texto rápido:** «sacarlo» es **Clear (F2)** (también desde el celular). Si después de eso se
+  vuelve a apretar F2, el texto vuelve y el medio se aparta otra vez. Proyectar una canción o un
+  versículo, poner otro medio o F4 olvidan el medio: no vuelve. Black y Logo lo dejan esperando.
+- El medio vuelve **desde el principio** (un video arranca de nuevo; una imagen con segundos vuelve
+  a contarlos). Sólo vuelven las **imágenes y videos de la biblioteca**: una página web, una ventana
+  o YouTube se apartan igual, pero no vuelven (se cortaron al salir). Una página de una
+  presentación ya volvía a lo que había antes, como hasta ahora.
+- **En OBS:** con el medio apartado, a `/salida` le llega sólo el texto rápido (si su casilla 📡
+  está tildada) sobre transparente, igual que el negro del proyector; sin la casilla, no sale nada.
+  Al volver el medio, sale como antes (si su pestaña está tildada).
+- **Medios en PREVIEW:** esperan las imágenes y los videos. Los PDF y PowerPoint ya esperaban como
+  páginas; las páginas web, ventanas y YouTube salen al primer clic (el PREVIEW no los puede
+  reproducir). Al elegir uno, el recuadro pasa a PREVIEW (o a «Siguiente» con los recuadros
+  separados). Abajo del PREVIEW una franja dice qué espera, con una **✕** para dejarlo sin poner.
+  Poner cualquier otro medio, o apagar la opción, lo olvida. Con un fondo esperando, Enter sin
+  diapositiva marcada lo pone solo.
+- **Nombre de la iglesia:** se guarda en los dos ajustes a la vez. Un nombre escrito antes sólo en
+  los comentarios aparece ahora en Ajustes, y **por eso también sale con la cuenta anónima** (si
+  está prendida). En la ventana de comentarios se guarda al enviar, como antes. Apagar la cuenta
+  borra el nombre de los dos. Ambos campos admiten 60 letras y avisan que es el mismo nombre.
+  Se actualizó `docs/privacidad.md`.
+- **Alturas:** hay un divisor entre el recuadro (o el de abajo, si están separados) y las
+  pestañas, y otro entre LIVE y PREVIEW cuando están separados. Hasta que se arrastra uno, los
+  recuadros quedan como siempre (tan altos como la imagen). Con una altura elegida, la imagen crece
+  o se achica para entrar, centrada y sin deformarse. Se guardan aparte la altura del recuadro
+  único, la del LIVE y la del PREVIEW. Con las pestañas achicadas no hay divisor hacia ellas.
+  «Volver al diseño original» las vuelve a automáticas.
 
 ### Tanda 10: sugerencias del issue #52 (GitHub, 30/11)
 
