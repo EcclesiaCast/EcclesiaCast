@@ -2287,6 +2287,11 @@
                                              GroupName="PreviewMode" Padding="8,3" FontSize="11" Margin="2,0,0,0"
                                              IsChecked="{Binding SplitPreviewMode, Converter={StaticResource IndexIs}, ConverterParameter=2}"
                                              ToolTip="Lo que sale en OBS o vMix: la misma página de la dirección «/salida», con sus estilos, sus transiciones y las placas que van sólo a la transmisión"/>
+                                <!-- Multivista (tanda 10): también con los recuadros separados -->
+                                <Button Content="⧉" Style="{StaticResource DarkButton}" Padding="8,3" FontSize="11" Margin="4,0,0,0"
+                                        Command="{Binding OpenMultiviewCommand}"
+                                        AutomationProperties.Name="Multivista"
+                                        ToolTip="Multivista: el público, el escenario y la transmisión (OBS) a la vez, en una ventana que se puede agrandar o llevar a otro monitor"/>
                             </StackPanel>
                             <TextBlock Text="PREVIEW" Style="{StaticResource PanelTitle}"/>
                         </DockPanel>
