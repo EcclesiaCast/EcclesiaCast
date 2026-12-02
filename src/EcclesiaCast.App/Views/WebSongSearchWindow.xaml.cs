@@ -2,6 +2,8 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.App.Services;
 using EcclesiaCast.Core.Abstractions;
@@ -32,9 +34,7 @@ public partial class WebSongSearchWindow : Window
         /// <summary>Order of the source in the list: musica.com first, the fallback last.</summary>
         public int Rank { get; } = rank;
 
-        public string Detail => Hit.Artist.Length > 0
-            ? $"{Hit.Artist} · {Hit.SourceName}"
-            : Hit.SourceName;
+        public string Detail => Hit.Detail;
 
         [ObservableProperty]
         private bool _imported;
@@ -202,6 +202,7 @@ public partial class WebSongSearchWindow : Window
         var cancel = (_previewCancel = new CancellationTokenSource()).Token;
 
         _previewRow = row;
+        HideBanner(null, EventArgs.Empty);
         ImportButton.IsEnabled = false;
         TitleBox.Text = row.Hit.Title;
         ArtistBox.Text = row.Hit.Artist;
@@ -262,7 +263,9 @@ public partial class WebSongSearchWindow : Window
 
         var info = slides == 1 ? "1 diapositiva." : $"{slides} diapositivas.";
         var artist = ArtistBox.Text.Trim();
-        if (title.Length > 0 && SongTitles.FindSame(_libraryTitles, title, artist) is not null)
+        if (_previewRow is { Imported: true })
+            info = "✓ Ya está importada en tu biblioteca.  " + info;
+        else if (title.Length > 0 && SongTitles.FindSame(_libraryTitles, title, artist) is not null)
             info += $"  Ojo: ya tenés una canción llamada «{title}» en la biblioteca; al importar te pregunto qué hacer.";
 
         PreviewInfoText.Text = info;
@@ -279,6 +282,25 @@ public partial class WebSongSearchWindow : Window
         SourceLink.Visibility = Visibility.Collapsed;
         PreviewInfoText.Text = "Elegí un resultado para ver la letra.";
         ImportButton.IsEnabled = false;
+    }
+
+    private readonly DispatcherTimer _bannerTimer = new() { Interval = TimeSpan.FromSeconds(2.5) };
+
+    /// <summary>A big, short-lived confirmation in the middle of the preview: the line at the bottom alone went unnoticed.</summary>
+    private void ShowImportedBanner(string title)
+    {
+        ImportedBannerText.Text = $"«{title}» ya está en tu biblioteca.";
+        ImportedBanner.Visibility = Visibility.Visible;
+        _bannerTimer.Tick -= HideBanner;
+        _bannerTimer.Tick += HideBanner;
+        _bannerTimer.Stop();
+        _bannerTimer.Start();
+    }
+
+    private void HideBanner(object? sender, EventArgs e)
+    {
+        _bannerTimer.Stop();
+        ImportedBanner.Visibility = Visibility.Collapsed;
     }
 
     private void OpenSource_Click(object sender, RoutedEventArgs e)
@@ -319,7 +341,8 @@ public partial class WebSongSearchWindow : Window
 
             if (outcome.Song is not { } song)
             {
-                StatusText.Text = $"«{title}» no se importó: ya estaba en tu biblioteca.";
+                StatusText.Foreground = (Brush)FindResource("MutedBrush");
+            StatusText.Text = $"«{title}» no se importó: ya estaba en tu biblioteca.";
                 return;
             }
 
@@ -337,6 +360,8 @@ public partial class WebSongSearchWindow : Window
             StatusText.Text = _imported.Count == 1
                 ? $"«{title}» ya está en tu biblioteca. Podés buscar otra o cerrar."
                 : $"«{title}» ya está en tu biblioteca ({_imported.Count} importadas). Podés buscar otra o cerrar.";
+            StatusText.Foreground = new SolidColorBrush(Color.FromRgb(0x4C, 0xC3, 0x8A));
+            ShowImportedBanner(title);
             UpdatePreviewInfo();
             QueryBox.Focus();
             QueryBox.SelectAll();

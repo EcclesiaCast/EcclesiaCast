@@ -64,7 +64,7 @@ public sealed class WebSongClient : IDisposable
     {
         var index = await HymnalIndexAsync(cancel);
         return HymnalParser.Filter(index, query)
-            .Select(e => new WebSongHit(WebSongSource.Himnario, e.Title, HymnalParser.BookName, e.Url))
+            .Select(e => new WebSongHit(WebSongSource.Himnario, e.Title, HymnalParser.Describe(e), e.Url))
             .ToList();
     }
 

@@ -67,6 +67,26 @@ public class HymnalParserTests
     }
 
     [Fact]
+    public void Results_say_whether_they_are_a_hymn_or_a_chorus()
+    {
+        var hits = Entries.Where(e => e.Number == 49)
+            .Select(e => new WebSongHit(WebSongSource.Himnario, e.Title, HymnalParser.Describe(e), e.Url))
+            .ToList();
+
+        Assert.Equal(
+            ["Himno · Himnos y Cánticos del Evangelio", "Coro · Himnos y Cánticos del Evangelio"],
+            hits.OrderBy(h => h.Url.Contains("/coros/")).Select(h => h.Detail));
+    }
+
+    [Fact]
+    public void Other_sources_keep_artist_and_site_in_the_detail()
+    {
+        Assert.Equal("Marcos Witt · musica.com",
+            new WebSongHit(WebSongSource.MusicaCom, "Renuévame", "Marcos Witt", "u").Detail);
+        Assert.Equal("lrclib.net", new WebSongHit(WebSongSource.Lrclib, "x", "", "u").Detail);
+    }
+
+    [Fact]
     public void A_number_does_not_match_inside_other_numbers()
     {
         Assert.Empty(HymnalParser.Filter(Entries, "4"));

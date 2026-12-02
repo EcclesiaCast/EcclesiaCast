@@ -53,8 +53,8 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <DockPanel Margin="4,4">
-                                    <TextBlock DockPanel.Dock="Right" Text="✓"
-                                               Foreground="{StaticResource AccentBrush}" FontSize="14"
+                                    <TextBlock DockPanel.Dock="Right" Text="✓ Importada"
+                                               Foreground="#4CC38A" FontSize="12" FontWeight="SemiBold"
                                                VerticalAlignment="Center" Margin="6,0,0,0"
                                                ToolTip="Ya la importaste"
                                                Visibility="{Binding Imported, Converter={StaticResource BoolToVis}}"/>
@@ -122,6 +122,19 @@
                          Padding="10,8" FontSize="14"
                          TextChanged="Preview_Changed"
                          services:SpellChecking.Enabled="True"/>
+
+                <Border Grid.Row="2" x:Name="ImportedBanner" Visibility="Collapsed"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="#1E3A2C" BorderBrush="#4CC38A" BorderThickness="2"
+                        CornerRadius="8" Padding="28,18" IsHitTestVisible="False">
+                    <StackPanel>
+                        <TextBlock Text="✓ Importada" FontSize="26" FontWeight="SemiBold"
+                                   Foreground="#4CC38A" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="ImportedBannerText" FontSize="14" Foreground="White"
+                                   HorizontalAlignment="Center" TextAlignment="Center"
+                                   TextWrapping="Wrap" MaxWidth="360" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
 
                 <TextBlock Grid.Row="3" x:Name="PreviewInfoText" FontSize="11"
                            Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"

@@ -119,6 +119,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+
+- **Buscar canciones en internet:** los resultados del himnario ahora dicen si son «Himno» o «Coro»
+  (por ejemplo «Himno · Himnos y Cánticos del Evangelio»). Al importar una canción se ve claro que
+  salió bien: aparece un cartel verde «✓ Importada» en el centro de la letra, la fila queda marcada
+  con «✓ Importada» y el mensaje de abajo se pone verde. Antes sólo cambiaba un texto al pie.
 - Traer un PowerPoint como medio ya no cierra el PowerPoint que tuvieras abierto.
 - **Una imagen o un video se ven igual en OBS que en el proyector:** la transmisión ahora respeta
   el zoom, el desplazamiento y el tamaño fijo de sus Propiedades. Antes, un medio agrandado salía
