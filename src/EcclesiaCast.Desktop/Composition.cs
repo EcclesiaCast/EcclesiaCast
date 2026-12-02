@@ -186,7 +186,7 @@ public static class Composition
         services.AddSingleton<ILogoManagerDialog, AvaloniaLogoManagerDialog>();
         services.AddSingleton<ISongImportDialog, AvaloniaSongImportDialog>();
         services.AddSingleton<IWebSongSearchDialog, AvaloniaWebSongSearchDialog>();
-        services.AddSingleton(_ => NotOnMacYet.For<IStageDesigner>());
+        services.AddSingleton<IStageDesigner, AvaloniaStageDesigner>();
         services.AddSingleton<IBackupDialog>(sp => new BackupDialog(
             dbPath,
             sp.GetRequiredService<IDialogs>(),
