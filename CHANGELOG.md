@@ -5,172 +5,88 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [1.6.0] - 2026-12-02
+
+### Antes de actualizar, si transmitís con OBS o vMix
+
+- **Ahora elegís qué anuncios salen en la transmisión, y todos empiezan destildados.** El texto
+  rápido, el aviso al pie, la cuenta regresiva y cada pestaña de medios tienen su casilla «📡», a la
+  vista donde se usan. Si ya los mostrabas en tu transmisión, **tildalos una vez**. Los versículos,
+  las canciones y las placas salen siempre, y en el proyector se ve todo igual que antes.
+- **Las placas de nombre tienen su propia dirección, `/salida/placas`** (botón «Copiar: Placas»).
+  Si en OBS las veías por `/salida/anuncios`, agregá la de placas arriba de las otras.
+
 ### Agregado
 
-- **Biblia en lectura: ↑ y ↓ cambian de versículo**, como ← y → (no se tocan si estás en una lista,
-  un desplegable o una caja de texto).
-- **Libros con colores en la lista** (Ver → «Libros de la Biblia con colores»), como la grilla;
-  queda recordado.
-- **Ocultar la grilla de Versículos con la lectura abierta** (Ver, opcional, apagado de fábrica):
-  el centro ya los lista, así que a la izquierda quedan los libros y los capítulos, con más lugar.
-- **Pestaña «Cuenta regresiva» abajo a la derecha**, junto a Texto rápido y Tiempos: empieza con
-  un clic (1, 3, 5, 10, 15 o 30 minutos, los que escribas, o hasta una hora del reloj) y ahí
-  mismo se cambian los textos, qué pasa al llegar a cero, el estilo, el fondo y dónde sale. Arriba
-  de todo, un botón abre la ventana completa de la cuenta regresiva.
-- **La barra de arriba se puede achicar** (la flechita ▴ a la izquierda, o Ver → «Achicar la barra
-  de arriba»): queda finita, con los mismos botones más chicos. Queda recordado.
-- **La cuenta regresiva y la letra ya no se pisan:** al empezar la cuenta se saca la letra de la
-  canción o el versículo, y si proyectás letra mientras corre, la cuenta se saca. Si va sólo a la
-  transmisión, el proyector sigue con la letra y en la transmisión se ve la cuenta sola.
-- **Al pasar de la pestaña Canciones a Biblia (y al revés), el centro cambia solo** a la última
-  canción o al último capítulo que tenías abierto.
-- **Relleno en los recuadros del escenario** (Proyección → Editar los escenarios…). Además del
-  borde, cada recuadro puede llevar un color sólido, un degradé (de arriba a abajo) o «el mismo
-  color del borde», con su opacidad. Si la letra casi no se lee sobre el relleno (por ejemplo
-  letra blanca sobre fondo blanco, o del mismo color que el borde), el editor avisa con el
-  contraste y ofrece «Ajustar el color de la letra» (blanco o negro, el que mejor se lea). Los
-  escenarios ya guardados quedan igual: sin relleno.
-- **Qué pasa cuando la cuenta regresiva llega a cero.** En la ventana de la cuenta regresiva, bajo
-  «Cuando llega a cero», se elige: poner un video, un fondo, un anuncio (de la biblioteca), el
-  logo, ir a negro, o no hacer nada (queda el mensaje de cierre, como hasta ahora). Se recuerda
-  para la próxima vez. La cuenta se detiene al llegar a cero y sale lo elegido; si se le suma
-  tiempo después, la acción espera al nuevo cero. Si el video o fondo elegido ya no está en la
-  biblioteca, no pasa nada raro: queda el mensaje de cierre.
-- **Importar canciones desde PowerPoint**, varias presentaciones a la vez (Canciones → Importar
-  canciones desde PowerPoint…, o ➕ Agregar). Cada presentación es una canción y cada diapositiva
-  un párrafo; el nombre del archivo queda como título. Antes de importar ves la lista, con un 👁
-  para mirar cómo quedó cada una y casillas para elegir. Se trae la letra, no el diseño. Los
-  `.pptx` y `.ppsx` no necesitan PowerPoint instalado; los `.ppt` y `.pps` viejos, sí.
-- **Tres transiciones por tema, cada una por separado:** la **entrada** (la primera diapositiva,
-  cuando no había letra en pantalla), el cambio **entre diapositivas** y la **salida**. Cada una con
-  su tipo y su duración, en los temas de Biblia y en los de canciones (🎨 Temas → Transición). Tus
-  temas quedan como estaban: arrancan con las tres iguales a la que tenían.
-- **«Ver antes de proyectar»**, una opción apagada de fábrica (casilla al pie de las diapositivas,
-  o menú Proyección): un clic en un versículo, una parte de una canción o una página sólo la muestra
-  en PREVIEW, y se proyecta con **doble clic o Enter**. Las flechas siguen pasando lo que está en
-  pantalla. Si el PREVIEW está escondido, al prenderla el programa pregunta si querés mostrarlo.
-- **Dirección `/salida/placas`** para OBS y vMix: las placas de nombre en su propia capa (botón
-  «Copiar: Placas»). En OBS va arriba de las otras.
-- **Transiciones de la transmisión**, aparte de las del proyector, en Transmisión → «Estilos de la
-  transmisión…» → pestaña **Transiciones**. Biblia, Canciones y Anuncios tienen cada una la suya,
-  con la **entrada**, el **cambio** y la **salida** por separado (fundido, subir, deslizar, acercar
-  o corte, con sus segundos), y **plantillas listas** (Ágil, Suave, Elegante, Ascenso, Noticiero,
-  Cine y Al corte) que se ven en la vista previa con «▶ Ver cómo queda». En Anuncios van también
-  los tiempos de fundido de las imágenes y videos, y del aviso al pie con la cuenta regresiva.
-  Mientras no cambies nada, la transmisión se ve como antes.
-- **Pestaña TRANSMISIÓN** al lado de LIVE, PREVIEW y ESCENARIO: muestra lo que sale en OBS o vMix,
-  la misma página de `/salida`, con sus estilos, sus transiciones y las placas que van sólo a la
-  transmisión. LIVE sigue mostrando el proyector. Con los recuadros separados, está en el PREVIEW
-  («Siguiente · Escenario · Transmisión»). Al abrirla se prende la salida para OBS si estaba
-  apagada.
-- **El resumen de uso de los comentarios ayuda más a encontrar las fallas:** ahora lleva el tipo de
-  cada error y en qué parte del programa pasó, también los que lo cierran, avisa si la vez anterior
-  se cerró mal y suma procesador, memoria, placa de video y pantallas. Sigue siendo opcional y se
-  puede leer entero antes de enviar.
-- **Cuenta regresiva con más opciones** (Proyección → Cuenta regresiva…):
-  - **Dónde sale:** en la pantalla principal y en la transmisión, sólo en la pantalla principal o
-    sólo en OBS / vMix. Reemplaza la casilla «📡 Sale en la transmisión» de esa ventana.
-  - **Estilos listos** con vista previa (Clásico, Grande, Elegante, Moderno, Neón y Sobrio), y la
-    letra y el color del texto y del número a gusto. El estilo también llega a OBS.
-  - **Fondo:** el que esté puesto, el logo o una imagen o video de la biblioteca (con miniatura). En
-    la transmisión va transparente, salvo que tildes «En la transmisión, también con el fondo».
-  - **Controles mientras corre, abajo a la derecha del programa:** pausar y seguir, −10 s, +10 s,
-    +30 s y +1 min, abrir la ventana y detener. Con «Cambiar sin reiniciar» se cambian el texto, el
-    estilo, el fondo o dónde sale sin perder el tiempo.
-- **«Ver antes de proyectar» también para las imágenes y los videos:** con la opción prendida, un
-  clic en un fondo de la barra de medios lo muestra en PREVIEW detrás de la diapositiva marcada,
-  para ver cómo queda la canción con ese fondo antes de ponerlo. Un medio de primer plano se ve
-  solo. Se pone con doble clic o Enter (un fondo, también al proyectar la diapositiva), y la ✕ de
-  abajo del PREVIEW lo deja sin poner.
-- **Alto ajustable de LIVE, PREVIEW y las pestañas de abajo:** arrastrá la línea entre el recuadro
-  y las pestañas (y, con los recuadros separados, la que hay entre LIVE y PREVIEW). El cuadro crece
-  sin deformarse y el programa recuerda las alturas.
-- **La Biblia en su propia sección:** con la pestaña Biblia abierta, el panel de la izquierda se
-  ensancha y el centro muestra el capítulo para leer, una fila por versículo, con las dos versiones
-  lado a lado. Se proyecta igual que con las tarjetas (clic, doble clic, Enter, flechas). El botón
-  «📖 Lectura ⇄» vuelve a las tarjetas; también en Ver → «La Biblia en su propia sección».
-- **Multivista:** el botón ⧉ al lado de las pestañas (o Ver → Multivista) abre una ventana con la
-  pantalla del público, el escenario y lo que sale en OBS a la vez. Se puede agrandar o llevar a
-  otro monitor, y recuerda dónde quedó.
-- **Atajos de teclado propios** (Ajustes → Atajos): una tecla para cada escenario, para prender o
-  apagar la pantalla de escenario, el cronómetro, el temporizador de la sección y la cuenta
-  regresiva. F5 a F12, o Ctrl (con o sin Shift) y una letra o un número; no deja elegir las que ya
-  usa el programa ni repetir una. Vienen todos vacíos.
-- **Bordes en los recuadros del escenario:** en el editor, cada recuadro puede llevar un borde con
-  su grosor y color, y «Poner este borde a todos» lo copia a los demás. Así la letra y la próxima
-  diapositiva no se ven pegadas. Los escenarios de fábrica traen uno gris suave; los tuyos no
-  cambian.
-- **Himnario «Himnos y Cánticos del Evangelio» en «Buscar en internet».** Se busca por **número**
-  (escribir `15` trae el himno 15 y el coro 15) o por palabras del nombre, sin importar tildes ni
-  mayúsculas. Son 517 himnos y 49 coros. La letra llega ya en diapositivas, con el coro marcado, y el
-  título lleva el número («015 - Cantaré a Cristo»). No se guarda nada del sitio: se lee al elegir
-  cada himno y se agrega a tu biblioteca. (Pedido del formulario.)
+**Canciones**
+- **Himnario «Himnos y Cánticos del Evangelio» en «Buscar en internet»:** buscá por **número** (`15`
+  trae el himno 15 y el coro 15) o por palabras del nombre. Son 517 himnos y 49 coros. La letra llega
+  ya en diapositivas, con el coro marcado.
+- **Importar canciones desde PowerPoint,** varias presentaciones a la vez (Canciones → Importar
+  canciones desde PowerPoint…, o ➕ Agregar). Cada presentación es una canción y cada diapositiva un
+  párrafo; antes de importar las mirás y elegís. Se trae la letra, no el diseño. Los `.pptx` y
+  `.ppsx` no necesitan PowerPoint instalado; los `.ppt` y `.pps` viejos, sí.
+
+**Biblia**
+- **La Biblia en su propia sección:** con la pestaña Biblia abierta, el centro muestra el capítulo
+  para leer, una fila por versículo, con las dos versiones lado a lado. «📖 Lectura ⇄» vuelve a las
+  tarjetas. Las flechas, también ↑ y ↓, cambian de versículo.
+- **Libros con colores en la lista** y **ocultar la grilla de Versículos** con la lectura abierta
+  (los dos en Ver).
+- Al pasar de la pestaña Canciones a Biblia (y al revés), el centro vuelve a lo último que tenías
+  abierto.
+
+**En pantalla**
+- **Tres transiciones por tema:** entrada, cambio entre diapositivas y salida, cada una con su tipo y
+  su duración. Tus temas quedan como estaban.
+- **«Ver antes de proyectar»** (opcional): un clic sólo muestra en PREVIEW, y se proyecta con doble
+  clic o Enter. También para las imágenes y los videos.
+- **Cuenta regresiva con más opciones:** una **pestaña abajo a la derecha** para empezarla con un
+  clic; estilos listos, letra, colores y fondo; dónde sale (proyector, transmisión o los dos);
+  pausar, seguir y sumar o restar tiempo mientras corre; y **qué pasa al llegar a cero** (un video,
+  un fondo, un anuncio, el logo o negro).
+
+**Transmisión**
+- **Transiciones propias de la transmisión** para Biblia, Canciones y Anuncios, con plantillas listas
+  y vista previa (Transmisión → «Estilos de la transmisión…» → Transiciones).
+- **Pestaña TRANSMISIÓN** al lado de LIVE, PREVIEW y ESCENARIO: muestra lo que sale en OBS o vMix.
+- **Multivista:** el botón ⧉ (o Ver → Multivista) abre una ventana con la pantalla del público, el
+  escenario y la transmisión a la vez.
+
+**Escenario**
+- **Bordes y relleno en los recuadros** (color, degradé o el color del borde), con aviso si la letra
+  casi no se lee. Los escenarios que armaste vos no cambian.
+
+**El programa**
+- **Atajos de teclado propios** (Ajustes → Atajos) para los escenarios, el cronómetro, el
+  temporizador y la cuenta regresiva.
+- **La barra de arriba se puede achicar** (la flechita ▴, o Ver → «Achicar la barra de arriba»).
+- **Alto ajustable** de LIVE, PREVIEW y las pestañas de abajo: arrastrá la línea que los separa.
 
 ### Cambiado
 
-- **Texto rápido sobre una imagen o un video de primer plano:** antes no se veía. Ahora, mientras
-  está el texto rápido, el fondo queda negro (en la pantalla y en OBS), y al sacarlo con Clear
-  vuelve el medio.
-- **Un solo nombre de la iglesia:** el de «Enviar comentarios» y el de Ajustes → Actualizaciones
-  son el mismo; escribirlo en uno lo completa en el otro.
-
-- **Importante para la transmisión: ahora elegís qué anuncios salen en OBS o vMix, y todos
-  empiezan destildados.** El texto rápido, el aviso al pie, la cuenta regresiva y cada pestaña de
-  medios tienen su casilla «📡», a la vista donde se usan. Si ya los mostrabas en tu
-  transmisión, **tildalos una vez**. Lo destildado no sale en `/salida` ni en `/salida/anuncios`;
-  en el proyector se ve igual que siempre. Los versículos, las canciones y las placas salen siempre.
-- **`/salida/anuncios` ya no muestra las placas:** ahora tienen su dirección, `/salida/placas`.
-  Si en OBS las veías por la de anuncios, agregá la de placas.
-- **En las capas separadas, la placa tampoco se encima con la letra:** mientras hay una placa,
-  `/salida/biblia`, `/salida/canciones` y el texto rápido de `/salida/anuncios` esconden la letra.
-- **Las placas de nombre ya no tapan la Biblia ni las canciones.** Mientras hay una placa, la letra,
-  el versículo o el texto rápido se esconden, y vuelven cuando la placa se va. Pasa en cada salida
-  donde la placa se ve: una placa sólo para la transmisión no cambia el proyector. Si proyectás
-  otra cosa escrita, la placa se va sola para que se vea enseguida.
-- **Clear, Black y Logo sacan la placa** de todas las pantallas, con su animación de salida.
-  Después podés mostrar otra encima, y al irse queda lo que diga el botón.
-- **Placas guardadas en tu orden:** usarlas ya no las mueve. Se ordenan arrastrando (o con clic
-  derecho, «Subir» y «Bajar») y las nuevas entran arriba.
-- **Un clic en una placa guardada ya no la carga en los campos**, y el doble clic la muestra sin
-  tocar lo que estás escribiendo. Para cambiarla está el lápiz **✏**, que la actualiza en su lugar.
-- **«Limpiar»** vacía lo escrito en la placa sin borrar las guardadas.
-- **«Sólo en la transmisión» a la vista:** en la pestaña Placas, una casilla para cada placa y otra
-  para todas. Se sacó de «✏ Diseñar…», que lo decidía por estilo, y ya no está «sólo en el
-  proyector»: esas placas ahora salen también en la transmisión. Las placas de un estilo que era
-  sólo para la transmisión quedan marcadas solas.
-- **Miniaturas al elegir un fondo:** en «Elegir un fondo de la biblioteca» (de las canciones y de
-  la Biblia), cada fondo se ve en chico al lado de su nombre. Los videos llevan ▶.
-- Los botones «Fondo: …» y «Biblia: …» muestran la miniatura del fondo elegido.
-- **Las tarjetas «◀ Anterior» y «▶ Siguiente» de la Biblia ya no proyectan:** un clic sólo abre el
-  capítulo, para elegir el versículo. Con las flechas se sigue leyendo de corrido en pantalla.
-- Si mandás un comentario sin correo, el programa pregunta una vez si lo querés dejar para poder
-  responderte. Sigue siendo opcional.
+- **La cuenta regresiva y la letra ya no se pisan:** al empezar la cuenta se saca la letra, y si
+  proyectás letra mientras corre, se saca la cuenta. Si la cuenta va sólo a la transmisión, el
+  proyector sigue con la letra.
+- **Placas de nombre:** ya no tapan la Biblia ni las canciones (la letra se esconde y vuelve después);
+  Clear, Black y Logo las sacan; las guardadas quedan en tu orden (arrastrando) y se cambian con el
+  lápiz ✏; «Sólo en la transmisión» es una casilla a la vista.
+- **Las tarjetas «◀ Anterior» y «▶ Siguiente» de la Biblia ya no proyectan:** abren el capítulo para
+  elegir el versículo. Con las flechas se sigue leyendo de corrido.
+- **Miniaturas al elegir un fondo,** y en los botones «Fondo: …» y «Biblia: …».
+- **Texto rápido sobre una imagen o un video de primer plano:** ahora se ve, sobre fondo negro.
+- El nombre de la iglesia es uno solo en «Enviar comentarios» y en Ajustes. Si mandás un comentario
+  sin correo, el programa pregunta una vez si lo querés dejar.
+- El resumen de uso de los comentarios ayuda más a encontrar fallas (tipo de error, equipo y
+  pantallas). Sigue siendo opcional y se puede leer antes de enviar.
 
 ### Corregido
 
-- **La pestaña TRANSMISIÓN y el cuadro «TRANSMISIÓN · OBS» de la Multivista se veían vacíos:** la
-  página `/salida`, dentro del programa, nunca le preguntaba nada a la computadora (se creía la vista
-  previa del editor de estilos), así que mostraba negro aunque OBS recibiera bien. Ahora las dos
-  vistas muestran lo mismo que OBS.
-- **El botón ⧉ de la Multivista** también está con LIVE y PREVIEW separados (junto a Siguiente ·
-  Escenario · Transmisión).
-- **Biblia en lectura, arreglos:** con «Dividir versículos largos» el número ya no se corta («6:14 (1/2)»
-  se lee entero); en el final de un capítulo, el primer versículo ya no aparece después de la fila
-  «SIGUIENTE» (el centro cambiaba de forma justo al cargar el primero y WPF lo dejaba al final).
-- **Buscar canciones en internet:** los resultados del himnario ahora dicen si son «Himno» o «Coro»
-  (por ejemplo «Himno · Himnos y Cánticos del Evangelio»). Al importar una canción se ve claro que
-  salió bien: aparece un cartel verde «✓ Importada» en el centro de la letra, la fila queda marcada
-  con «✓ Importada» y el mensaje de abajo se pone verde. Antes sólo cambiaba un texto al pie.
+- Una imagen o un video se ven en OBS con el mismo zoom, posición y tamaño que en el proyector.
+- La dirección `/salida` muestra las imágenes y los videos que están solos en pantalla, y ya no deja
+  la letra puesta cuando uno la tapa.
 - Traer un PowerPoint como medio ya no cierra el PowerPoint que tuvieras abierto.
-- **Una imagen o un video se ven igual en OBS que en el proyector:** la transmisión ahora respeta
-  el zoom, el desplazamiento y el tamaño fijo de sus Propiedades. Antes, un medio agrandado salía
-  entero en OBS, con los costados borrosos.
-- **La dirección con todo (`/salida`) ahora muestra las imágenes y los videos** que están solos en
-  pantalla (de las pestañas tildadas). Y cuando uno tapa la letra en el proyector, la transmisión
-  ya no deja la letra puesta.
-- **El resumen de uso ya no puede llevar nombres de archivos ni de canciones.** Antes mandaba las
-  líneas de error del registro tal cual, y algunas nombraban el archivo o la canción que había
-  fallado.
+- El resumen de uso ya no puede llevar nombres de archivos ni de canciones.
 
 ## [1.5.0] - 2026-11-26
 

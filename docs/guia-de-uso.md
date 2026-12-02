@@ -12,6 +12,9 @@ también la apaga.
 
 La pantalla elegida se recuerda para la próxima vez.
 
+Si la barra de arriba te ocupa mucho lugar, la flechita **▴** de la izquierda (o
+**Ver → Achicar la barra de arriba**) la deja finita, con los mismos botones.
+
 Al abrir el programa aparece una pantalla de carga con el logo y la versión,
 que se va sola cuando carga la ventana principal. La **primera vez** que se
 abre, además, se muestra **Acerca de EcclesiaCast**: tocá **Aceptar** y sigue.
@@ -48,7 +51,11 @@ En la pestaña **Canciones**:
   lrclib.net. Al elegir un resultado ves la letra ya separada en diapositivas
   (con [Coro], [Verso 1]… cuando la página los marca); corregila ahí mismo si
   hace falta y apretá **Importar a la biblioteca**. Podés importar varias sin
-  cerrar la ventana. Necesita internet, claro.
+  cerrar la ventana. Necesita internet, claro; una vez importada, la canción
+  funciona sin internet. También busca en el himnario **Himnos y Cánticos del
+  Evangelio**: escribí el **número** (`15` trae el himno 15 y el coro 15) o
+  palabras del nombre. Cada resultado dice si es «Himno» o «Coro», y al importar
+  aparece «✓ Importada».
 - **➕ → Importar desde PowerPoint…** (también en el menú **Canciones**, y en «Traer de otro
   programa» como **PowerPoint**): **cada presentación es una canción y cada diapositiva, un
   párrafo**. Tocá **Abrir archivos…** y elegí una o varias. Aparece la lista de canciones: con el
@@ -114,6 +121,12 @@ Enter, y las flechas. El botón **📖 Lectura ⇄** de arriba de los versículo
 vuelve a las tarjetas (y **▦ Tarjetas ⇄** a la lectura); también en **Ver → La
 Biblia en su propia sección**. Al volver a Canciones, el panel recupera su
 ancho.
+
+Con el capítulo en lectura, **↑ ↓** cambian de versículo, igual que **← →**.
+En **Ver** tenés **Libros de la Biblia con colores** (la lista toma los colores
+de la grilla) y **Ocultar la grilla de Versículos con la lectura abierta**:
+quedan los libros y los capítulos, con más lugar. Al pasar de la pestaña
+Canciones a Biblia, y al revés, el centro vuelve a lo último que tenías abierto.
 
 En la pestaña **Biblia**:
 
@@ -639,6 +652,10 @@ nuevo, con ⧉ lo duplicás y con **Usar este escenario** elegís cuál se ve. L
 que tenías configurado antes (hora, cronómetro, siguiente, notas) quedó
 guardado como un escenario llamado **Mi escenario**.
 
+Cada recuadro puede llevar además un **relleno**: color sólido, degradé o «el
+mismo color del borde», con su opacidad. Si la letra casi no se lee, el editor
+avisa y ofrece **Ajustar el color de la letra**.
+
 ## 10. Controlar desde el celular
 
 Botón **📱** en la barra superior. Abre una ventana con un **código QR**, la
@@ -793,11 +810,22 @@ un **Browser Source** distinto cada una:
 
 Menú **Proyección → Cuenta regresiva…**, para el rato antes de empezar.
 
+Lo más rápido es la pestaña **Cuenta regresiva**, abajo a la derecha: un clic en
+**1, 3, 5, 10, 15 o 30 min** la empieza, o escribís los minutos o la hora. Ahí
+mismo se cambian los textos, el estilo, el fondo, dónde sale y qué pasa al final;
+arriba, un botón abre la ventana completa.
+
+La cuenta y la letra **no se pisan**: al empezarla se saca la letra, y si
+proyectás una canción o un versículo, se saca la cuenta. Si va sólo a la
+transmisión, el proyector sigue con la letra.
+
 - Elegís **en cuántos minutos** empieza (con atajos de 5, 10, 15 y 30) o **a
   qué hora del reloj** (10:30, 19:00). Si la hora ya pasó, se entiende que es
   la de mañana.
 - El **texto de arriba** («Empezamos en») y el de **cuando llega a cero**
   («¡Bienvenidos!») los escribís vos, y quedan guardados para la próxima.
+- **Cuando llega a cero**, además del mensaje, podés elegir que se ponga un
+  video, un fondo, un anuncio o el logo, o ir a negro.
 - **Dónde sale:** en la pantalla principal y en la transmisión (OBS / vMix),
   sólo en la pantalla principal, o sólo en la transmisión. Reemplaza la casilla
   «📡 Sale en la transmisión»: vale al proyectar (o al «Cambiar sin
