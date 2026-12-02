@@ -77,14 +77,14 @@
                                 Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="76"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="18"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{Binding Label}" FontSize="12" FontWeight="SemiBold"
                                            Foreground="{StaticResource MutedBrush}" Margin="0,2,6,0"
-                                           TextTrimming="CharacterEllipsis"/>
+                                           TextWrapping="Wrap" ToolTip="{Binding Label}"/>
                                 <TextBlock x:Name="first" Grid.Column="1" Text="{Binding Slide.MainText}" FontSize="15"
                                            Foreground="#D9DEE8" TextWrapping="Wrap" LineHeight="21"/>
                                 <Border Grid.Column="2" Width="1" Background="{StaticResource LineBrush}" HorizontalAlignment="Center"
@@ -360,6 +360,12 @@
                 <MenuItem Header="La Biblia en su propia sección (más ancha, con lectura)" IsCheckable="True"
                           IsChecked="{Binding IsBibleSection, Mode=TwoWay}"
                           ToolTip="Con la pestaña Biblia abierta, el panel de la izquierda se ensancha y el centro muestra el capítulo para leer, con las dos versiones lado a lado"/>
+                <MenuItem Header="Libros de la Biblia con colores (en la lista)" IsCheckable="True"
+                          IsChecked="{Binding IsBibleListColored, Mode=TwoWay}"
+                          ToolTip="La lista de libros lleva el color de su grupo (Ley, Historia, Poesía…), como las fichas de la grilla"/>
+                <MenuItem Header="Ocultar Capítulos y Versículos con la lectura abierta" IsCheckable="True"
+                          IsChecked="{Binding HideBibleNumberGrids, Mode=TwoWay}"
+                          ToolTip="Con el capítulo en lectura, el centro ya lista todos los versículos: la grilla de la izquierda deja el lugar a los libros. Sin tildar, siguen a la vista para saltar de capítulo."/>
                 <Separator/>
                 <MenuItem x:Name="LibraryRightItem" Header="Canciones y playlist a la derecha"
                           IsCheckable="True" Click="LibraryRight_Click"/>
@@ -1239,7 +1245,18 @@
                                         </ListBox.ItemContainerStyle>
                                         <ListBox.ItemTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"/>
+                                                <!-- Con «Libros con colores», la barra y el fondo del grupo, como la grilla -->
+                                                <Border x:Name="bookRow" Margin="-10,-4" Padding="10,4"
+                                                        BorderThickness="3,0,0,0" CornerRadius="3"
+                                                        Background="Transparent" BorderBrush="Transparent">
+                                                    <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"/>
+                                                </Border>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.IsBibleListColored, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+                                                        <Setter TargetName="bookRow" Property="Background" Value="{Binding Converter={StaticResource BookBrush}, ConverterParameter=Fill}"/>
+                                                        <Setter TargetName="bookRow" Property="BorderBrush" Value="{Binding Converter={StaticResource BookBrush}, ConverterParameter=Accent}"/>
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
                                     </ListBox>
@@ -1310,6 +1327,10 @@
                                                                 <Setter Property="MinHeight" Value="0"/>
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding SelectedBibleBook}" Value="{x:Null}">
+                                                                <Setter Property="Height" Value="0"/>
+                                                                <Setter Property="MinHeight" Value="0"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding ShowBibleNumberGrids}" Value="False">
                                                                 <Setter Property="Height" Value="0"/>
                                                                 <Setter Property="MinHeight" Value="0"/>
                                                             </DataTrigger>
@@ -1433,6 +1454,9 @@
                                                             <Setter Property="Visibility" Value="Collapsed"/>
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding SelectedBibleBook}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding ShowBibleNumberGrids}" Value="False">
                                                             <Setter Property="Visibility" Value="Collapsed"/>
                                                         </DataTrigger>
                                                     </Style.Triggers>
@@ -2010,7 +2034,7 @@
                             <Grid VerticalAlignment="Top" Height="30" Margin="19,0,25,0"
                                   Visibility="{Binding IsBibleReading, Converter={StaticResource BoolToVis}}">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="76"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="18"/>
                                     <ColumnDefinition Width="*"/>

@@ -7,6 +7,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Biblia en lectura: ↑ y ↓ cambian de versículo**, como ← y → (no se tocan si estás en una lista,
+  un desplegable o una caja de texto).
+- **Libros con colores en la lista** (Ver → «Libros de la Biblia con colores»), como la grilla;
+  queda recordado.
+- **Ocultar Capítulos y Versículos con la lectura abierta** (Ver, opcional, apagado de fábrica): la
+  grilla de la izquierda deja el lugar a los libros mientras el centro lista los versículos.
+- **Al pasar de la pestaña Canciones a Biblia (y al revés), el centro cambia solo** a la última
+  canción o al último capítulo que tenías abierto.
 - **Importar canciones desde PowerPoint**, varias presentaciones a la vez (Canciones → Importar
   canciones desde PowerPoint…, o ➕ Agregar). Cada presentación es una canción y cada diapositiva
   un párrafo; el nombre del archivo queda como título. Antes de importar ves la lista, con un 👁
@@ -125,6 +133,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   vistas muestran lo mismo que OBS.
 - **El botón ⧉ de la Multivista** también está con LIVE y PREVIEW separados (junto a Siguiente ·
   Escenario · Transmisión).
+- **Biblia en lectura, arreglos:** con «Dividir versículos largos» el número ya no se corta («6:14 (1/2)»
+  se lee entero); en el final de un capítulo, el primer versículo ya no aparece después de la fila
+  «SIGUIENTE» (el centro cambiaba de forma justo al cargar el primero y WPF lo dejaba al final).
 - Traer un PowerPoint como medio ya no cierra el PowerPoint que tuvieras abierto.
 - **Una imagen o un video se ven igual en OBS que en el proyector:** la transmisión ahora respeta
   el zoom, el desplazamiento y el tamaño fijo de sus Propiedades. Antes, un medio agrandado salía

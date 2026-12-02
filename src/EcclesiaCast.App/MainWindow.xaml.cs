@@ -2268,11 +2268,31 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (e.Handled || (e.Key != Key.Left && e.Key != Key.Right))
+        if (e.Handled || e.Key is not (Key.Left or Key.Right or Key.Up or Key.Down))
             return;
 
         if (DataContext is not MainViewModel vm)
             return;
+
+        // En la lectura de la Biblia (una fila por versículo) ↑ y ↓ también
+        // cambian de versículo. Se dejan en paz cuando están moviendo algo:
+        // una lista, un desplegable, un cuadro.
+        if (e.Key is Key.Up or Key.Down)
+        {
+            if (!vm.IsBibleReading || Keyboard.Modifiers != ModifierKeys.None || WebHasKeyboard
+                || e.OriginalSource is TextBox or System.Windows.Controls.Primitives.Selector
+                    or System.Windows.Controls.Primitives.TextBoxBase or ListBoxItem or ComboBoxItem
+                    or TreeViewItem or Slider)
+                return;
+
+            if (BibleCenterRules.ArrowStep(e.Key.ToString(), vm.IsBibleReading) is int step)
+            {
+                vm.Navigate(step, e.IsRepeat);
+                e.Handled = true;
+            }
+
+            return;
+        }
 
         // Leave the arrows alone while the operator is typing — in a box, or in
         // the web page, whose arrows scroll it and move its cursor. The one

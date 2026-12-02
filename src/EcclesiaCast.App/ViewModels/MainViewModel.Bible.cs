@@ -556,9 +556,35 @@ public sealed partial class MainViewModel
         // it: otherwise clicking that same song again changes nothing and the
         // chapter stays on screen.
         if (SelectedSong is not null)
+        {
+            _lastOpenSongId = SelectedSong.Id;
             SelectedSong = null;
+        }
 
         _currentPassage = reference;
+        _lastOpenPassage = reference;
+        _slidesBatch = true;
+        try
+        {
+            FillBibleSlides(reference, primary, secondary, verses, secondaryTexts, showSelah);
+        }
+        finally
+        {
+            _slidesBatch = false;
+            RefreshSlideFlags();
+        }
+
+        FinishBiblePassage(reference, verses);
+    }
+
+    private void FillBibleSlides(
+        BibleReference reference,
+        BibleVersionInfo primary,
+        BibleVersionInfo? secondary,
+        IReadOnlyList<BibleVerseResult> verses,
+        Dictionary<(int Chapter, int Verse), string>? secondaryTexts,
+        bool showSelah)
+    {
         Slides.Clear();
         LiveSlideIndex = -1;
         PreviewSlideIndex = -1;
@@ -664,7 +690,10 @@ public sealed partial class MainViewModel
                 new SlideContent($"▶  {nextName} {nextChapter}", "Pasar al siguiente capítulo", Theme: theme),
                 new BibleReference(nextBook, nextChapter, null, null)));
         }
+    }
 
+    private void FinishBiblePassage(BibleReference reference, IReadOnlyList<BibleVerseResult> verses)
+    {
         if (SelectedBibleBook?.Number == reference.BookNumber)
         {
             MarkChapterSelected(reference.Chapter);

@@ -47,13 +47,13 @@ public sealed partial class MainViewModel
         switch (hit.Kind)
         {
             case SearchHitKind.Song when Songs.FirstOrDefault(s => s.Id == hit.Id) is { } song:
-                IsBibleTabActive = false;
+                SetTabFromNavigation(false);
                 SelectedSong = song;
                 StatusText = $"«{song.Title}» cargada. Doble clic o Enter para proyectar.";
                 break;
 
             case SearchHitKind.Verse:
-                IsBibleTabActive = true;
+                SetTabFromNavigation(true);
                 // The verse opens in the version it was found in, not in
                 // whichever one happened to be selected.
                 if (BibleVersionOptions.FirstOrDefault(o => o.Info.Id == hit.Id) is { } found)

@@ -435,11 +435,8 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         LoadMeetingSections();
         Slides.CollectionChanged += (_, _) =>
         {
-            HasSlides = Slides.Count > 0;
-            IsSongOpen = Slides.Any(s => s.SectionId != 0);
-            IsBibleOpen = Slides.Any(s => s.Verses is not null);
-            UpdateBibleReadingNames();
-            UpdateBibleBackgroundLabel();
+            if (!_slidesBatch)
+                RefreshSlideFlags();
         };
         UpdateStateFlags();
         RefreshDisplays();
