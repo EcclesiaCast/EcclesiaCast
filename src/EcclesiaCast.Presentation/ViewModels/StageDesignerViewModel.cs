@@ -336,6 +336,59 @@ public sealed class StageDesignerViewModel
         Current.Boxes.LastOrDefault(b =>
             x >= b.X && x <= b.X + b.Width && y >= b.Y && y <= b.Y + b.Height);
 
+    // ── Dragging and the keys ────────────────────────────────────
+
+    /// <summary>Where a drag started: the pointer and the corner of the box, on the canvas.</summary>
+    private (double X, double Y, double BoxX, double BoxY)? _drag;
+
+    /// <summary>
+    /// The mouse goes down on the canvas: the topmost box under it is chosen (none, on
+    /// an empty spot) and starts to follow the pointer. Returns the box chosen.
+    /// </summary>
+    public StageBox? PressAt(double x, double y)
+    {
+        var hit = BoxAt(x, y);
+        Selected = hit;
+        _drag = hit is null ? null : (x, y, hit.X, hit.Y);
+        return hit;
+    }
+
+    /// <summary>True between <see cref="PressAt"/> on a box and <see cref="EndDrag"/>.</summary>
+    public bool IsDragging => _drag is not null;
+
+    /// <summary>The pointer is now here: the box moves as much as it did. False when nothing is being dragged.</summary>
+    public bool DragTo(double x, double y)
+    {
+        if (_drag is not { } start || Selected is null)
+            return false;
+
+        MoveTo(start.BoxX + x - start.X, start.BoxY + y - start.Y);
+        return true;
+    }
+
+    /// <summary>The mouse goes up. False when nothing was being dragged.</summary>
+    public bool EndDrag()
+    {
+        var was = _drag is not null;
+        _drag = null;
+        return was;
+    }
+
+    /// <summary>How far an arrow moves the box: 1 pixel, or 10 with Shift held.</summary>
+    public static int NudgeStep(bool shift) => shift ? 10 : 1;
+
+    /// <summary>The kinds of box, in the order of the kind box and of «➕ Recuadro ▾».</summary>
+    public static IReadOnlyList<StageBoxKind> Kinds { get; } = Enum.GetValues<StageBoxKind>();
+
+    /// <summary>The font a box without one of its own is drawn with, as the font box shows it.</summary>
+    public const string DefaultFont = "Segoe UI";
+
+    /// <summary>What the font box shows for a box.</summary>
+    public static string FontOf(StageBox box) => box.FontFamily ?? DefaultFont;
+
+    /// <summary>The «Texto» field only means something for a fixed text.</summary>
+    public static bool ShowsText(StageBoxKind kind) => kind == StageBoxKind.FixedText;
+
     /// <summary>What a kind of box shows, for the hint under the kind box.</summary>
     public static string KindHint(StageBoxKind kind) => kind switch
     {

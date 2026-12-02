@@ -292,6 +292,52 @@ public sealed class StageDesignerViewModelTests
         Assert.Null(vm.BoxAt(900, 900));
     }
 
+    [Fact]
+    public void A_press_chooses_the_box_under_it_and_drags_it_by_what_the_pointer_moved()
+    {
+        var vm = New([Layout("A", Box(0, 0, 500, 500), Box(100, 100, 100, 100))], "A");
+        var top = vm.Current.Boxes[1];
+
+        Assert.Same(top, vm.PressAt(150, 150));
+        Assert.Same(top, vm.Selected);
+        Assert.True(vm.IsDragging);
+
+        Assert.True(vm.DragTo(180.4, 130.6));
+        Assert.Equal((130d, 81d), (top.X, top.Y));
+        Assert.True(vm.DragTo(-500, 150));
+        Assert.Equal((0d, 100d), (top.X, top.Y));
+
+        Assert.True(vm.EndDrag());
+        Assert.False(vm.IsDragging);
+        Assert.False(vm.DragTo(400, 400));
+        Assert.False(vm.EndDrag());
+    }
+
+    [Fact]
+    public void A_press_on_an_empty_spot_chooses_nothing_and_drags_nothing()
+    {
+        var vm = New([Layout("A", Box(0, 0, 100, 100))], "A");
+        vm.Selected = vm.Current.Boxes[0];
+
+        Assert.Null(vm.PressAt(900, 900));
+        Assert.Null(vm.Selected);
+        Assert.False(vm.IsDragging);
+        Assert.False(vm.DragTo(950, 950));
+    }
+
+    [Fact]
+    public void The_small_rules_of_the_panel()
+    {
+        Assert.Equal(1, StageDesignerViewModel.NudgeStep(shift: false));
+        Assert.Equal(10, StageDesignerViewModel.NudgeStep(shift: true));
+        Assert.Equal(Enum.GetValues<StageBoxKind>(), StageDesignerViewModel.Kinds);
+        Assert.Equal("Segoe UI", StageDesignerViewModel.FontOf(new StageBox()));
+        Assert.Equal("Arial", StageDesignerViewModel.FontOf(new StageBox { FontFamily = "Arial" }));
+        Assert.True(StageDesignerViewModel.ShowsText(StageBoxKind.FixedText));
+        Assert.All(Enum.GetValues<StageBoxKind>().Where(k => k != StageBoxKind.FixedText),
+            k => Assert.False(StageDesignerViewModel.ShowsText(k)));
+    }
+
     // ── Properties ───────────────────────────────────────────────
 
     private static (StageDesignerViewModel Vm, StageBox Box) WithBox(Action<StageBox>? setup = null)

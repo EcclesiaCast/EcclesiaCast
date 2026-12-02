@@ -25,7 +25,7 @@ public partial class StageDesignerWindow : Window
     private readonly StageDesignerViewModel _vm;
     private readonly Dictionary<StageBox, StageBoxView> _views = [];
     private readonly List<KindChoice> _kinds =
-        [.. Enum.GetValues<StageBoxKind>().Select(k => new KindChoice(k, StageBox.KindName(k)))];
+        [.. StageDesignerViewModel.Kinds.Select(k => new KindChoice(k, StageBox.KindName(k)))];
 
     /// <summary>The box chosen: the view model keeps it.</summary>
     private StageBox? _selected
@@ -36,11 +36,6 @@ public partial class StageDesignerWindow : Window
 
     /// <summary>True while the panels are being filled in, so that does not count as an edit.</summary>
     private bool _loading;
-
-    // Moving a box with the mouse.
-    private bool _dragging;
-    private Point _dragStart;
-    private Point _boxStart;
 
     public StageDesignerWindow(StageDesignerViewModel viewModel)
     {
@@ -229,7 +224,7 @@ public partial class StageDesignerWindow : Window
         {
             KindBox.SelectedItem = _kinds.First(k => k.Kind == box.Kind);
             FixedTextBox.Text = box.Text;
-            FontBox.Text = box.FontFamily ?? "Segoe UI";
+            FontBox.Text = StageDesignerViewModel.FontOf(box);
             FontSizeField.SetSilently(box.FontSize);
             ShowColor(box.Color);
             AlignLeft.IsChecked = box.Align == StageAlign.Left;
@@ -268,7 +263,7 @@ public partial class StageDesignerWindow : Window
     /// <summary>Text only means something for a fixed text; the mirror has no font at all.</summary>
     private void ShowKindSpecifics(StageBox box)
     {
-        var fixedText = box.Kind == StageBoxKind.FixedText;
+        var fixedText = StageDesignerViewModel.ShowsText(box.Kind);
         TextLabel.Visibility = fixedText ? Visibility.Visible : Visibility.Collapsed;
         FixedTextBox.Visibility = fixedText ? Visibility.Visible : Visibility.Collapsed;
 
@@ -389,37 +384,33 @@ public partial class StageDesignerWindow : Window
         var p = e.GetPosition(Overlay);
 
         // The topmost box under the pointer wins: later boxes are drawn on top.
-        var hit = _vm.BoxAt(p.X, p.Y);
+        var before = _selected;
+        var hit = _vm.PressAt(p.X, p.Y);
 
-        if (!ReferenceEquals(hit, _selected))
+        if (!ReferenceEquals(hit, before))
             Select(hit);
         if (hit is null)
             return;
 
-        _dragging = true;
-        _dragStart = p;
-        _boxStart = new Point(hit.X, hit.Y);
         Overlay.CaptureMouse();
         Overlay.Cursor = Cursors.SizeAll;
     }
 
     private void Overlay_MouseMove(object sender, MouseEventArgs e)
     {
-        if (!_dragging || _selected is not { } box)
+        var p = e.GetPosition(Overlay);
+        if (_selected is not { } box || !_vm.DragTo(p.X, p.Y))
             return;
 
-        var p = e.GetPosition(Overlay);
-        _vm.MoveTo(_boxStart.X + p.X - _dragStart.X, _boxStart.Y + p.Y - _dragStart.Y);
         ShowGeometryWhileLoading(box);
         Touch();
     }
 
     private void Overlay_MouseUp(object sender, MouseButtonEventArgs e)
     {
-        if (!_dragging)
+        if (!_vm.EndDrag())
             return;
 
-        _dragging = false;
         Overlay.ReleaseMouseCapture();
         Overlay.Cursor = Cursors.Arrow;
     }
@@ -436,7 +427,7 @@ public partial class StageDesignerWindow : Window
         if (_selected is not { } box)
             return;
 
-        var step = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? 10 : 1;
+        var step = StageDesignerViewModel.NudgeStep(Keyboard.Modifiers.HasFlag(ModifierKeys.Shift));
         switch (e.Key)
         {
             case Key.Left: _vm.Nudge(-1, 0, step); break;
