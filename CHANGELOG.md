@@ -11,8 +11,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   un desplegable o una caja de texto).
 - **Libros con colores en la lista** (Ver → «Libros de la Biblia con colores»), como la grilla;
   queda recordado.
-- **Ocultar Capítulos y Versículos con la lectura abierta** (Ver, opcional, apagado de fábrica): la
-  grilla de la izquierda deja el lugar a los libros mientras el centro lista los versículos.
+- **Ocultar la grilla de Versículos con la lectura abierta** (Ver, opcional, apagado de fábrica):
+  el centro ya los lista, así que a la izquierda quedan los libros y los capítulos, con más lugar.
+- **Pestaña «Cuenta regresiva» abajo a la derecha**, junto a Texto rápido y Tiempos: empieza con
+  un clic (1, 3, 5, 10, 15 o 30 minutos, los que escribas, o hasta una hora del reloj) y ahí
+  mismo se cambian los textos, qué pasa al llegar a cero, el estilo, el fondo y dónde sale.
+- **La cuenta regresiva y la letra ya no se pisan:** al empezar la cuenta se saca la letra de la
+  canción o el versículo, y si proyectás letra mientras corre, la cuenta se saca. Si va sólo a la
+  transmisión, el proyector sigue con la letra y en la transmisión se ve la cuenta sola.
 - **Al pasar de la pestaña Canciones a Biblia (y al revés), el centro cambia solo** a la última
   canción o al último capítulo que tenías abierto.
 - **Relleno en los recuadros del escenario** (Proyección → Editar los escenarios…). Además del

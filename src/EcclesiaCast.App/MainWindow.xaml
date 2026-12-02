@@ -363,9 +363,9 @@
                 <MenuItem Header="Libros de la Biblia con colores (en la lista)" IsCheckable="True"
                           IsChecked="{Binding IsBibleListColored, Mode=TwoWay}"
                           ToolTip="La lista de libros lleva el color de su grupo (Ley, Historia, Poesía…), como las fichas de la grilla"/>
-                <MenuItem Header="Ocultar Capítulos y Versículos con la lectura abierta" IsCheckable="True"
+                <MenuItem Header="Ocultar la grilla de Versículos con la lectura abierta" IsCheckable="True"
                           IsChecked="{Binding HideBibleNumberGrids, Mode=TwoWay}"
-                          ToolTip="Con el capítulo en lectura, el centro ya lista todos los versículos: la grilla de la izquierda deja el lugar a los libros. Sin tildar, siguen a la vista para saltar de capítulo."/>
+                          ToolTip="Con el capítulo en lectura, el centro ya lista todos los versículos: a la izquierda quedan los libros y los capítulos, con más lugar."/>
                 <Separator/>
                 <MenuItem x:Name="LibraryRightItem" Header="Canciones y playlist a la derecha"
                           IsCheckable="True" Click="LibraryRight_Click"/>
@@ -1322,15 +1322,15 @@
                                                         <Setter Property="Height" Value="*"/>
                                                         <Setter Property="MinHeight" Value="120"/>
                                                         <Style.Triggers>
+                                                            <!-- Sólo capítulos: les alcanza con menos alto -->
+                                                            <DataTrigger Binding="{Binding ShowBibleVerseGrid}" Value="False">
+                                                                <Setter Property="Height" Value="0.6*"/>
+                                                            </DataTrigger>
                                                             <DataTrigger Binding="{Binding BibleChaptersOpen}" Value="False">
                                                                 <Setter Property="Height" Value="0"/>
                                                                 <Setter Property="MinHeight" Value="0"/>
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding SelectedBibleBook}" Value="{x:Null}">
-                                                                <Setter Property="Height" Value="0"/>
-                                                                <Setter Property="MinHeight" Value="0"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding ShowBibleNumberGrids}" Value="False">
                                                                 <Setter Property="Height" Value="0"/>
                                                                 <Setter Property="MinHeight" Value="0"/>
                                                             </DataTrigger>
@@ -1456,9 +1456,6 @@
                                                         <DataTrigger Binding="{Binding SelectedBibleBook}" Value="{x:Null}">
                                                             <Setter Property="Visibility" Value="Collapsed"/>
                                                         </DataTrigger>
-                                                        <DataTrigger Binding="{Binding ShowBibleNumberGrids}" Value="False">
-                                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                                        </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
                                             </Grid.Style>
@@ -1469,6 +1466,15 @@
                                             </Grid.ColumnDefinitions>
 
                                             <DockPanel Grid.Column="0">
+                                                <DockPanel.Style>
+                                                    <Style TargetType="DockPanel">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding ShowBibleVerseGrid}" Value="False">
+                                                                <Setter Property="Grid.ColumnSpan" Value="3"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </DockPanel.Style>
                                                 <TextBlock DockPanel.Dock="Top" Text="{Binding ChaptersTitle}"
                                                            FontSize="11" FontWeight="SemiBold" Foreground="White"
                                                            Margin="2,0,0,3" TextTrimming="CharacterEllipsis"/>
@@ -1504,7 +1510,8 @@
                                                 </ScrollViewer>
                                             </DockPanel>
 
-                                            <DockPanel Grid.Column="2">
+                                            <DockPanel Grid.Column="2"
+                                                       Visibility="{Binding ShowBibleVerseGrid, Converter={StaticResource BoolToVis}}">
                                                 <TextBlock DockPanel.Dock="Top" Text="Versículos"
                                                            FontSize="11" FontWeight="SemiBold" Foreground="White"
                                                            Margin="2,0,0,3"/>
@@ -2488,6 +2495,11 @@
                                          Style="{StaticResource TabButton}" GroupName="WriteTab" Margin="4,0,0,0"
                                          AutomationProperties.Name="Tiempos"
                                          ToolTip="Cuánto dura cada parte de la reunión (alabanza, anuncios, prédica) y un cronómetro; el escenario muestra lo que queda"/>
+                            <RadioButton x:Name="TabCountdown" Content="Cuenta regresiva"
+                                         Style="{StaticResource TabButton}" GroupName="WriteTab" Margin="4,0,0,0"
+                                         Checked="TabCountdown_Checked"
+                                         AutomationProperties.Name="Cuenta regresiva"
+                                         ToolTip="La cuenta regresiva antes de la reunión: empezarla con un clic y elegir qué pasa al llegar a cero"/>
                         </WrapPanel>
                         </DockPanel>
 
@@ -3233,6 +3245,96 @@
                                                Text="Muestra y maneja lo que suene en esta computadora (Spotify o el reproductor que esté abierto). El volumen es el de toda la computadora, el mismo que sale por el proyector."
                                                FontSize="10.5" Foreground="{StaticResource FaintBrush}"
                                                TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <!-- ── Cuenta regresiva ── -->
+                            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                          Visibility="{Binding IsChecked, ElementName=TabCountdown, Converter={StaticResource BoolToVis}}">
+                                <StackPanel Margin="12,0,12,10">
+                                    <!-- La que está en marcha -->
+                                    <StackPanel Margin="0,0,0,10"
+                                                Visibility="{Binding IsCountdownRunning, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Text="{Binding CountdownRemaining}" FontSize="34" FontWeight="SemiBold" Foreground="White"/>
+                                        <TextBlock Text="{Binding CountdownPlaceText}" FontSize="11" TextWrapping="Wrap"
+                                                   Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/>
+                                        <WrapPanel>
+                                            <Button Content="⏸ / ▶" Style="{StaticResource DarkButton}" Padding="10,5" Margin="0,0,4,4"
+                                                    Command="{Binding ToggleCountdownPauseCommand}" ToolTip="Pausar o seguir"/>
+                                            <Button Content="−10 s" Style="{StaticResource DarkButton}" Padding="8,5" Margin="0,0,4,4"
+                                                    Command="{Binding AddCountdownTimeCommand}" CommandParameter="-10"/>
+                                            <Button Content="+30 s" Style="{StaticResource DarkButton}" Padding="8,5" Margin="0,0,4,4"
+                                                    Command="{Binding AddCountdownTimeCommand}" CommandParameter="30"/>
+                                            <Button Content="+1 min" Style="{StaticResource DarkButton}" Padding="8,5" Margin="0,0,4,4"
+                                                    Command="{Binding AddCountdownTimeCommand}" CommandParameter="60"/>
+                                            <Button Content="✕ Detener" Style="{StaticResource DarkButton}" Padding="8,5" Margin="0,0,0,4"
+                                                    Command="{Binding StopCountdownCommand}"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+
+                                    <TextBlock Text="EMPEZAR EN (un clic y sale)" FontSize="10" FontWeight="SemiBold"
+                                               Foreground="{StaticResource FaintBrush}" Margin="0,0,0,4"/>
+                                    <WrapPanel x:Name="CountdownPresets">
+                                        <WrapPanel.Resources>
+                                            <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                                <Setter Property="Padding" Value="10,6"/>
+                                                <Setter Property="Margin" Value="0,0,4,4"/>
+                                            </Style>
+                                        </WrapPanel.Resources>
+                                        <Button Content="1 min" CommandParameter="1" Command="{Binding StartPanelCountdownCommand}"/>
+                                        <Button Content="3 min" CommandParameter="3" Command="{Binding StartPanelCountdownCommand}"/>
+                                        <Button Content="5 min" CommandParameter="5" Command="{Binding StartPanelCountdownCommand}"/>
+                                        <Button Content="10 min" CommandParameter="10" Command="{Binding StartPanelCountdownCommand}"/>
+                                        <Button Content="15 min" CommandParameter="15" Command="{Binding StartPanelCountdownCommand}"/>
+                                        <Button Content="30 min" CommandParameter="30" Command="{Binding StartPanelCountdownCommand}"/>
+                                    </WrapPanel>
+                                    <WrapPanel Margin="0,2,0,0">
+                                        <TextBox Text="{Binding PanelCountdownMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="44" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                 Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                                                 BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="2,4" FontSize="12"
+                                                 AutomationProperties.Name="Minutos de la cuenta regresiva"/>
+                                        <Button Content="min ▶" Style="{StaticResource DarkButton}" Padding="8,5" Margin="4,0,12,0"
+                                                Command="{Binding StartPanelCountdownCommand}" ToolTip="Empezar con esos minutos"/>
+                                        <TextBox Text="{Binding PanelCountdownClock, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="54" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                 Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                                                 BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="2,4" FontSize="12"
+                                                 AutomationProperties.Name="Hora de la cuenta regresiva"/>
+                                        <Button Content="hora ▶" Style="{StaticResource DarkButton}" Padding="8,5" Margin="4,0,0,0"
+                                                Command="{Binding StartPanelCountdownAtClockCommand}" ToolTip="Contar hasta esa hora del reloj"/>
+                                    </WrapPanel>
+
+                                    <TextBlock Text="Texto de arriba" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,10,0,3"/>
+                                    <TextBox Text="{Binding PanelCountdownHeading, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                                             BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="6,4" FontSize="12"
+                                             AutomationProperties.Name="Texto de arriba de la cuenta regresiva"/>
+                                    <TextBlock Text="Mensaje al llegar a cero" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+                                    <TextBox Text="{Binding PanelCountdownFinished, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                                             BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="6,4" FontSize="12"
+                                             AutomationProperties.Name="Mensaje al llegar a cero"/>
+                                    <TextBlock Text="Y además, al llegar a cero" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+                                    <ComboBox FontSize="12" ItemsSource="{Binding PanelCountdownEnds}"
+                                              SelectedItem="{Binding PanelCountdownEnd}"
+                                              AutomationProperties.Name="Qué hacer al llegar a cero"/>
+                                    <TextBlock Text="Estilo" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+                                    <ComboBox FontSize="12" ItemsSource="{Binding PanelCountdownStyles}"
+                                              SelectedItem="{Binding PanelCountdownStyle}"
+                                              AutomationProperties.Name="Estilo de la cuenta regresiva"/>
+                                    <TextBlock Text="Fondo" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+                                    <ComboBox FontSize="12" ItemsSource="{Binding PanelCountdownBackdrops}"
+                                              SelectedItem="{Binding PanelCountdownBackdrop}"
+                                              AutomationProperties.Name="Fondo de la cuenta regresiva"/>
+                                    <TextBlock Text="Dónde sale" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+                                    <ComboBox FontSize="12" ItemsSource="{Binding PanelCountdownPlaces}"
+                                              SelectedItem="{Binding PanelCountdownPlace}"
+                                              AutomationProperties.Name="Dónde sale la cuenta regresiva"/>
+
+                                    <Button Content="Todas las opciones… (videos, fondos, letra y color)"
+                                            Style="{StaticResource DarkButton}" Padding="10,6" Margin="0,10,0,0" FontSize="12"
+                                            Command="{Binding OpenCountdownCommand}"/>
                                 </StackPanel>
                             </ScrollViewer>
 

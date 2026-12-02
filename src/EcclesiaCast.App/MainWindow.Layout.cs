@@ -192,7 +192,12 @@ public partial class MainWindow
         (TabNotes, "📝"),
         (TabMusic, "🎵"),
         (TabTimes, "⏱"),
+        (TabCountdown, "⏳"),
     ];
+
+    /// <summary>The countdown tab shows what was chosen last time, here or in its window.</summary>
+    private void TabCountdown_Checked(object sender, RoutedEventArgs e) =>
+        (DataContext as ViewModels.MainViewModel)?.LoadCountdownPanel();
 
     private Fold FoldOf(string key) => Folds.First(f => f.Key == key);
 

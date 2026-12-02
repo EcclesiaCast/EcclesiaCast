@@ -308,7 +308,10 @@ public sealed partial class MainViewModel
         return new RemoteOutput(
             // With a picture, a video or a web page alone on the screen the
             // words are under it: the stream does not bring them back.
-            ShowText: belongs && let && OutputChannels.HasWords(onAir) && slide is not null,
+            // Nor under a countdown that goes only to the stream, while the
+            // projector keeps them.
+            ShowText: belongs && let && OutputChannels.HasWords(onAir) && slide is not null
+                      && !(overlays && countdown is not null),
             MainText: slide?.MainText ?? string.Empty,
             SecondaryText: slide?.SecondaryText ?? string.Empty,
             Caption: theme.ShowCaption ? slide?.Caption ?? string.Empty : string.Empty,

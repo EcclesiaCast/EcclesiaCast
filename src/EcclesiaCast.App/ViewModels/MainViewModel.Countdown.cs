@@ -73,6 +73,13 @@ public sealed partial class MainViewModel
             return;
         }
 
+        ApplyCountdownChoice(choice, running);
+        LoadCountdownPanel();
+    }
+
+    /// <summary>Remembers what was chosen and puts the countdown up: from its window or from its tab.</summary>
+    private void ApplyCountdownChoice(CountdownChoice choice, Countdown? running)
+    {
         SaveCountdownSettings(choice.Settings);
 
         // «📡 Sale en la transmisión» is the same box: the place sets it.
@@ -107,6 +114,13 @@ public sealed partial class MainViewModel
 
         if (countdown.OnScreen && backdropChanged)
             PutCountdownBackdrop(choice.Settings);
+
+        // The countdown takes the words off: they stop counting as «live».
+        if (countdown.OnScreen && _presentation.CurrentSlide is not null)
+        {
+            _liveSlideOrigin = SlideOrigin.None;
+            _textLiveTitle = null;
+        }
 
         _presentation.StartCountdown(countdown);
         StatusText = choice.KeepTime

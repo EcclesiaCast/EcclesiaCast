@@ -17,7 +17,7 @@ public sealed partial class MainViewModel
     /// <summary>On unless the operator turned it off (Ver menu or the 📖 button).</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsBibleReading))]
-    [NotifyPropertyChangedFor(nameof(ShowBibleNumberGrids))]
+    [NotifyPropertyChangedFor(nameof(ShowBibleVerseGrid))]
     private bool _isBibleSection = true;
 
     partial void OnIsBibleSectionChanged(bool value) => _settings.Set(BibleSectionKey, value ? "1" : "0");
@@ -25,7 +25,7 @@ public sealed partial class MainViewModel
     partial void OnIsBibleOpenChanged(bool value)
     {
         OnPropertyChanged(nameof(IsBibleReading));
-        OnPropertyChanged(nameof(ShowBibleNumberGrids));
+        OnPropertyChanged(nameof(ShowBibleVerseGrid));
     }
 
     /// <summary>The middle shows the chapter as text to read (verses in it, and the section on).</summary>
@@ -70,24 +70,23 @@ public sealed partial class MainViewModel
 
     partial void OnIsBibleListColoredChanged(bool value) => _settings.Set(BibleListColoredKey, value ? "1" : "0");
 
-    // ── Capítulos y versículos de la izquierda, con la lectura abierta ─
+    // ── La grilla de versículos de la izquierda, con la lectura abierta ─
 
     private const string HideNumberGridsKey = "bible.grids.hideInReading";
 
     /// <summary>
     /// Opt-in: with the chapter in reading mode the middle already lists
-    /// every verse, so the «Capítulos / Versículos» grids can step aside and
-    /// leave the books the whole column. Off by default: the chapter buttons
-    /// are how one jumps to another chapter without going through «SIGUIENTE».
+    /// every verse, so the «Versículos» grid can step aside. The chapters
+    /// stay: they are how one jumps to another chapter. Off by default.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowBibleNumberGrids))]
+    [NotifyPropertyChangedFor(nameof(ShowBibleVerseGrid))]
     private bool _hideBibleNumberGrids;
 
     partial void OnHideBibleNumberGridsChanged(bool value) => _settings.Set(HideNumberGridsKey, value ? "1" : "0");
 
-    /// <summary>The chapter and verse grids under the book tiles are shown.</summary>
-    public bool ShowBibleNumberGrids => !(HideBibleNumberGrids && IsBibleReading);
+    /// <summary>The verse grid under the book tiles is shown; the chapters always stay.</summary>
+    public bool ShowBibleVerseGrid => !(HideBibleNumberGrids && IsBibleReading);
 
     // ── Cambiar de pestaña cambia el centro ─────────────────────────
 
