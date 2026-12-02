@@ -158,14 +158,11 @@ public sealed partial class MainViewModel
             return;
         }
 
-        foreach (var number in _bibles.GetAvailableBookNumbers(PrimaryVersion.Id))
+        // Each version's own names: an Italian Bible lists «Genesi», not «Génesis».
+        foreach (var info in BibleBookNames.ForVersion(_bibles.GetBookNames(PrimaryVersion.Id)))
         {
-            var info = BibleBookCatalog.FindByNumber(number);
-            if (info is not null)
-            {
-                BibleBooksAvailable.Add(info);
-                BibleBookTiles.Add(new BibleBookTile(info) { Format = BibleGridFormat });
-            }
+            BibleBooksAvailable.Add(info);
+            BibleBookTiles.Add(new BibleBookTile(info) { Format = BibleGridFormat });
         }
 
         if (keepNumber is int n)
@@ -428,7 +425,7 @@ public sealed partial class MainViewModel
             return;
         }
 
-        var reference = BibleReferenceParser.TryParse(BibleQuery);
+        var reference = ParseReference(BibleQuery);
         if (reference is not null)
         {
             FilterBooks(null);
@@ -461,7 +458,7 @@ public sealed partial class MainViewModel
         if (System.Text.RegularExpressions.Regex.IsMatch(query, @"\p{L}.*\d"))
         {
             var bookPart = System.Text.RegularExpressions.Regex.Match(query, @"^\s*(\d\s*)?\p{L}[\p{L}\s.]*").Value;
-            BibleStatusText = BibleBookCatalog.FindByName(bookPart) is null
+            BibleStatusText = BibleBookCatalog.FindByName(bookPart, BibleBooksAvailable) is null
                 ? $"No reconozco el libro «{bookPart.Trim()}»."
                 : "Seguí escribiendo: «juan 3 16» o «juan 3:16».";
             UpdateBibleViewState();
@@ -535,7 +532,7 @@ public sealed partial class MainViewModel
         if (primary is null)
             return;
 
-        NoteAction($"Abrir el capítulo {BibleBookCatalog.FindByNumber(reference.BookNumber)?.Name} {reference.Chapter} ({primary.Abbreviation})");
+        NoteAction($"Abrir el capítulo {BookName(reference.BookNumber)} {reference.Chapter} ({primary.Abbreviation})");
         var showSelah = ShowSelahAndTitles;
         var verses = BibleTextCleaner.WithoutHiddenTitles(_bibles.GetPassage(primary.Id, reference), showSelah);
         if (verses.Count == 0)
@@ -708,6 +705,20 @@ public sealed partial class MainViewModel
             : $"{verses.Count} versículo(s). Clic en una diapositiva para proyectar.";
     }
 
+    /// <summary>A book's name in the version in use («Giovanni» in an Italian Bible).</summary>
+    private string BookName(int number) =>
+        BibleBooksAvailable.FirstOrDefault(b => b.Number == number)?.Name
+        ?? BibleBookCatalog.FindByNumber(number)?.Name
+        ?? $"Libro {number}";
+
+    /// <summary>A typed reference, read with the names of the version in use as well as the Spanish ones.</summary>
+    private BibleReference? ParseReference(string? text) =>
+        BibleReferenceParser.TryParse(text, BibleBooksAvailable);
+
+    /// <summary>A reference written with the names of the version in use.</summary>
+    private string FormatReference(BibleReference reference) =>
+        BibleReferenceFormatter.Format(reference, BibleBooksAvailable);
+
     /// <summary>Previous chapter before a reference: within the book, or the previous book's last chapter.</summary>
     private (int Book, int Chapter, string Name)? GetPreviousChapter(BibleReference current)
     {
@@ -720,7 +731,7 @@ public sealed partial class MainViewModel
             .Cast<int?>()
             .LastOrDefault();
         if (previousInBook is int chapter)
-            return (current.BookNumber, chapter, BibleBookCatalog.FindByNumber(current.BookNumber)?.Name ?? string.Empty);
+            return (current.BookNumber, chapter, BookName(current.BookNumber));
 
         var previousBook = _bibles.GetAvailableBookNumbers(primary.Id)
             .Where(n => n < current.BookNumber)
@@ -730,7 +741,7 @@ public sealed partial class MainViewModel
         {
             var lastChapter = _bibles.GetChapterNumbers(primary.Id, book).Cast<int?>().LastOrDefault();
             if (lastChapter is int last)
-                return (book, last, BibleBookCatalog.FindByNumber(book)?.Name ?? string.Empty);
+                return (book, last, BookName(book));
         }
 
         return null;
@@ -748,7 +759,7 @@ public sealed partial class MainViewModel
             .Cast<int?>()
             .FirstOrDefault();
         if (nextInBook is int chapter)
-            return (current.BookNumber, chapter, BibleBookCatalog.FindByNumber(current.BookNumber)?.Name ?? string.Empty);
+            return (current.BookNumber, chapter, BookName(current.BookNumber));
 
         var nextBook = _bibles.GetAvailableBookNumbers(primary.Id)
             .Where(n => n > current.BookNumber)
@@ -758,7 +769,7 @@ public sealed partial class MainViewModel
         {
             var firstChapter = _bibles.GetChapterNumbers(primary.Id, book).Cast<int?>().FirstOrDefault();
             if (firstChapter is int first)
-                return (book, first, BibleBookCatalog.FindByNumber(book)?.Name ?? string.Empty);
+                return (book, first, BookName(book));
         }
 
         return null;
@@ -820,7 +831,7 @@ public sealed partial class MainViewModel
 
         // Only part of a book typed ("ju"): Enter opens the first book that
         // fits and leaves its name in the box, ready for the chapter number.
-        if (query.Length > 0 && BibleReferenceParser.TryParse(query) is null)
+        if (query.Length > 0 && ParseReference(query) is null)
         {
             var book = BibleBooksAvailable.FirstOrDefault(b => BibleBookCatalog.StartsWith(b, query));
             if (book is not null)
@@ -831,7 +842,7 @@ public sealed partial class MainViewModel
         // The box can still hold a reference while the grid shows a song the
         // operator went to since. Typing the same text again doesn't reload
         // it, so Enter would have projected a slide of the song.
-        if (BibleReferenceParser.TryParse(BibleQuery ?? string.Empty) is { } typed
+        if (ParseReference(BibleQuery ?? string.Empty) is { } typed
             && (_currentPassage is null
                 || _currentPassage.BookNumber != typed.BookNumber
                 || _currentPassage.Chapter != typed.Chapter))
@@ -846,7 +857,7 @@ public sealed partial class MainViewModel
         // Going live consumed the preview, so a second Enter lands here.
         // Re-derive the verse from the typed reference: without this it fell
         // back to the chapter's first verse (Enter, Enter projected 3:1).
-        var reference = BibleReferenceParser.TryParse(BibleQuery ?? string.Empty);
+        var reference = ParseReference(BibleQuery ?? string.Empty);
         if (reference?.VerseStart is int verse)
         {
             var index = FindVerseSlide(reference.Chapter, verse);
@@ -947,7 +958,7 @@ public sealed partial class MainViewModel
             || Slides[LiveSlideIndex].Verses is not { } group)
             return;
 
-        var typed = BibleReferenceParser.TryParse(BibleQuery ?? string.Empty);
+        var typed = ParseReference(BibleQuery ?? string.Empty);
         if (typed is { VerseStart: int start }
             && typed.BookNumber == _currentPassage.BookNumber
             && typed.Chapter == group.Chapter
@@ -991,7 +1002,7 @@ public sealed partial class MainViewModel
         RestoreHistoryVersions(entry);
 
         // Typing the same text again would not reload anything.
-        var text = BibleReferenceFormatter.Format(entry.ToReference());
+        var text = FormatReference(entry.ToReference());
         if (BibleQuery == text)
             RunBibleQuery();
         else

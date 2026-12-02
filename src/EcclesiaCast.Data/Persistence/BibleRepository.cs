@@ -141,6 +141,18 @@ public sealed class BibleRepository(string dbPath) : IBibleRepository
             .ToList();
     }
 
+    public IReadOnlyList<(int Number, string Name)> GetBookNames(int versionId)
+    {
+        using var db = new AppDbContext(dbPath);
+        return db.BibleBooks.AsNoTracking()
+            .Where(b => b.VersionId == versionId)
+            .OrderBy(b => b.Number)
+            .Select(b => new { b.Number, b.Name })
+            .AsEnumerable()
+            .Select(b => (b.Number, b.Name))
+            .ToList();
+    }
+
     public IReadOnlyList<int> GetChapterNumbers(int versionId, int bookNumber)
     {
         using var db = new AppDbContext(dbPath);

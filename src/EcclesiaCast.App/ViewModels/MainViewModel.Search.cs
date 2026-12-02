@@ -146,7 +146,7 @@ public sealed partial class MainViewModel
     /// </summary>
     private SearchHit? ReferenceHit(string query)
     {
-        var reference = BibleReferenceParser.TryParse(query);
+        var reference = ParseReference(query);
         var version = PrimaryVersion ?? BibleVersionOptions.FirstOrDefault()?.Info;
         if (reference is null || version is null)
             return null;

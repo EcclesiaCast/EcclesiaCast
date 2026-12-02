@@ -82,6 +82,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **Biblias en otros idiomas:** una Biblia importada en italiano, inglés u otro idioma muestra los
+  libros con sus propios nombres («Genesi», «Giovanni») en la lista, la grilla, los títulos y la
+  lista del culto, en lugar de los nombres en español. La cita se puede escribir en su idioma
+  («Giovanni 3:16», «Giov 3 16») o en español («Juan 3:16»). Las Biblias en español siguen igual.
 - Una imagen o un video se ven en OBS con el mismo zoom, posición y tamaño que en el proyector.
 - La dirección `/salida` muestra las imágenes y los videos que están solos en pantalla, y ya no deja
   la letra puesta cuando uno la tapa.
