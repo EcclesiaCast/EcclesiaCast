@@ -173,4 +173,54 @@ public class BibleHistoryTests
         Assert.Equal(entry.ToReference(), parsed);
         Assert.Equal("1 Corintios 13:4-7", entry.Reference);
     }
+
+    private static IReadOnlyList<BibleBookInfo> Italian() => BibleBookNames.ForVersion(
+        BibleBookCatalog.Books.Select(b => (b.Number, b.Number switch
+        {
+            1 => "Genesi",
+            19 => "Salmi",
+            43 => "Giovanni",
+            46 => "1 Corinzi",
+            _ => $"Libro italiano {b.Number}",
+        })));
+
+    [Fact]
+    public void Una_entrada_de_una_Biblia_en_otro_idioma_muestra_el_libro_en_ese_idioma()
+    {
+        var named = BibleHistoryList.WithBookNames(
+            [Entry(version: 7, abbreviation: "NR06"), Entry(book: 46, chapter: 13, verse: 4, end: 7, version: 7, abbreviation: "NR06")],
+            id => id == 7 ? Italian() : []);
+
+        Assert.Equal(["Giovanni 3:16 · NR06", "1 Corinzi 13:4-7 · NR06"], named.Select(e => e.Display));
+    }
+
+    [Fact]
+    public void Cada_entrada_usa_los_nombres_de_su_propia_version()
+    {
+        var spanish = BibleBookNames.ForVersion(BibleBookCatalog.Books.Select(b => (b.Number, b.Name)));
+        var named = BibleHistoryList.WithBookNames(
+            [Entry(version: 7, abbreviation: "NR06"), Entry(verse: 17, version: 1, abbreviation: "NTV")],
+            id => id == 7 ? Italian() : spanish);
+
+        Assert.Equal(["Giovanni 3:16 · NR06", "Juan 3:17 · NTV"], named.Select(e => e.Display));
+    }
+
+    [Fact]
+    public void Si_la_version_ya_no_esta_instalada_queda_el_nombre_en_espanol()
+    {
+        var named = BibleHistoryList.WithBookNames([Entry(version: 7, abbreviation: "NR06")], _ => []);
+
+        Assert.Equal("Juan 3:16 · NR06", named[0].Display);
+    }
+
+    [Fact]
+    public void El_nombre_del_libro_no_se_guarda_y_al_leer_vuelve_sin_nombre()
+    {
+        var named = BibleHistoryList.WithBookNames([Entry(version: 7)], _ => Italian());
+
+        var text = BibleHistoryList.Serialize(named);
+
+        Assert.DoesNotContain("Giovanni", text);
+        Assert.Equal("Juan 3:16", BibleHistoryList.Parse(text)[0].Reference);
+    }
 }

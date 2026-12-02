@@ -5,6 +5,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Corregido
+
+- **El historial de versículos muestra los libros en el idioma de cada Biblia.** Un versículo leído
+  en una Biblia italiana aparece como «Giovanni 3:16», no «Juan 3:16». Si esa Biblia ya no está
+  instalada, se muestra el nombre en español.
+
 ## [1.6.0] - 2026-12-02
 
 ### Antes de actualizar, si transmitís con OBS o vMix
