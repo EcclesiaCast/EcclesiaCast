@@ -2,7 +2,7 @@
 
 Para las tandas 15 a 21 de la versión de Mac. Se escribió en la tanda 14
 (26/11/2026), con Avalonia 12.1.6, y se corrigió con lo que dejaron las tandas
-15, 16 y 17a.
+15, 16, 17a y 17b.
 Antes de leerla hay que leer las reglas
 ([plan-mac-reglas.md](plan-mac-reglas.md)), que siguen valiendo todas.
 
@@ -115,7 +115,12 @@ atrapa a mano (`TrashWindow`); `SettingsWindow` (tanda 16) todavía lo hace a
 mano para pastillas, casillas y desplegables, y se puede pasar a `WpfEnter`.
 La prueba del teclado (sección 5) prueba Enter **con el foco en cada clase** de
 control, no sólo en las cajas de texto. La 17a se olvidó de los `ToggleButton`
-y se encontró en la revisión.
+y se encontró en la revisión. En la 17b, la lista de recuadros del diseñador
+del escenario se quedaba con Enter: `StageDesignerWindow` la atrapa con su
+propio `KeyDown` en `Tunnel` y guarda, como WPF. Un `NumericField` **sí** se
+queda con Enter (reescribe el número y nada más), igual que en WPF: se prueba
+aparte que ahí Enter no guarda. Un `TextBox` con `AcceptsReturn` también se
+queda con Enter (nuevo renglón).
 
 **Mover el cursor de una caja sin foco corre el formulario.** Poner
 `CaretIndex` (o `SelectAll`) en un `TextBox` le pide a su `ScrollViewer` que lo
@@ -132,8 +137,15 @@ Value="Segoe UI Symbol, Apple Symbols"/></Style>`) o `FontFamily` en el
 `TextBlock`. Si el signo va dentro de un texto («Centrar ↕»), va en su propio
 `Run` con esa letra. No sale idéntico: WPF dibuja algunos con otra letra (en la
 lista de logos los ve casi negros, el calendario dice «15»), y un signo finito
-de 11 puntos se ve con bordes de color por el suavizado. Se acepta; lo que no
-va es el emoji de colores.
+de 11 puntos se ve con bordes de color por el suavizado. En los diseñadores
+(17b), el lápiz ✏ sale acostado y el tacho 🗑 más chico que en WPF, que usa el
+dibujo de contorno de la letra de emoji. Se acepta; lo que no va es el emoji de
+colores.
+
+**Transformaciones con nombre.** Un `ScaleTransform` o `TranslateTransform` con
+`x:Name` dentro de `RenderTransform` no queda como campo de la ventana o del
+control (en WPF sí). Si el código las anima, se crean en el código y se ponen
+juntas en un `TransformGroup` (`SlideView.NamePlate.cs`).
 
 **Desplegables con títulos de grupo.** El `ComboBox` de Avalonia no tiene
 grupos (`GroupStyle`). Cada título es una fila más, apagada
@@ -583,7 +595,20 @@ Windows y con ⌘ en la Mac. `IShell.OpenFile`, que pedía el plan, no hizo falt
 «Abrir ubicación del archivo» muestra el archivo en su carpeta
 (`IShell.ShowInFolder`), como hacía WPF.
 
+**Ya está (tanda 17b):** los diseñadores de canciones, del escenario y de
+placas de nombre, con sus servicios en `Composition.cs`. El plan daba por hecho
+que la diapositiva de Avalonia ya dibujaba todo, pero le faltaban las placas de
+nombre: ahora `SlideView` las muestra (`SlideView.NamePlate.cs`, con la misma
+entrada y salida que WPF) y la vista previa del diseñador las anima. Las placas
+con video salen sin el video hasta que la Mac tenga reproductor en la
+diapositiva. `IUiDispatcher` tiene `UiPriority.Background` (para esperar a que
+la vista previa se dibuje) y en las pruebas hay `HandTimers`, relojes que se
+disparan a mano. `StageDesignerViewModel` ya arrastra, mueve con las flechas y
+decide el panel (`PressAt`, `DragTo`, `EndDrag`, `NudgeStep`, `ShowsText`).
+
 **Falta, y lo necesita la primera tanda que lo use:**
+
+- El video en las placas de nombre de la diapositiva de Mac.
 
 - Corrector de ortografía en las cajas de texto (`Feature.SpellCheck`): fase 5.
 - El menú global de la Mac (`NativeMenu`), Cmd en vez de Ctrl en las teclas y

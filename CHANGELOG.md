@@ -99,6 +99,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden el selector de
   colores, la caja de texto del editor de temas, las propiedades de un medio, la configuración
   de una pestaña de medios y los logos pasó a la parte común (con pruebas).
+- En la versión de Mac ya están los tres diseñadores, con el mismo aspecto que en Windows: el de
+  canciones, el del escenario (los recuadros se arrastran con el mouse, se estiran desde las
+  esquinas y se mueven con las flechas, de a 10 con Mayúsculas; Supr borra el elegido) y el de
+  placas de nombre, con su vista previa animada. Se van a poder abrir cuando esté la ventana
+  principal de Mac.
+- En la versión de Mac la diapositiva ya muestra las placas de nombre, con la misma entrada y
+  salida que en Windows. Las placas con video todavía salen sin el video.
+- Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden el diseñador de
+  placas de nombre y el arrastre y las flechas del diseñador del escenario pasó a la parte común
+  (con pruebas).
 
 ## [1.5.0] - 2026-11-26
 

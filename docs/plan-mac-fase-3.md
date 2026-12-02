@@ -13,7 +13,7 @@ Windows**.
 
 | Falta | Hoy en Mac | De dónde copiarlo |
 |---|---|---|
-| **Placas de nombre en la salida de Avalonia** (la tarjeta, su imagen o video, cómo entra y sale, «sólo proyector» o «sólo transmisión») | No se dibujan en la salida. La página de OBS sí las muestra (es común) | `App/Controls/SlideView.NamePlate.cs`, la capa en `SlideView.xaml` y `PlaceNamePlate` en `ProjectedView.xaml.cs` |
+| **Placas de nombre en la salida de Avalonia** (la tarjeta, su imagen o video, cómo entra y sale, «sólo proyector» o «sólo transmisión») | Desde la 17b, `SlideView` de Avalonia dibuja la tarjeta con su imagen, la entrada, la salida y el lugar sobre el aviso al pie (`Desktop/Controls/SlideView.NamePlate.cs`; la usa la vista previa del diseñador). Falta el video de la placa, conectar la salida de Mac a `NamePlate` («sólo proyector» o «sólo transmisión») y los casos del banco de render. La página de OBS sí las muestra (es común) | `App/Controls/SlideView.NamePlate.cs`, la capa en `SlideView.xaml` y `PlaceNamePlate` en `ProjectedView.xaml.cs` |
 | **Salida en una ventana** («⧉ En una ventana»), con 16:9, 4:3 y 9:16 | No aparece en la lista de pantallas (`Feature.FloatingOutput` da falso en `AvaloniaPlatformInfo`). La cuenta del tamaño ya es común (`Core/Displays/FloatingOutput.cs`) | `App/Views/OutputWindow.Floating.cs` |
 | **YouTube rechazado** (pantalla en negro y ofrecer la descarga) | La salida de Mac no tiene reproductor de YouTube: `YouTubeRefused` nunca avisa | `App/Controls/YouTubeSurface` (va con la fase 6, YouTube en Mac) |
 
@@ -24,7 +24,7 @@ se comparan contra WPF como la letra.
 
 | Falta | Interfaz común que ya existe | Tanda |
 |---|---|---|
-| Diseñador de placas («✏ Diseñar…») | `INamePlateDesigner` (en Mac responde «todavía no está») | 17 |
+| Diseñador de placas («✏ Diseñar…») | Hecho en la 17b (`AvaloniaNamePlateDesigner`); se abre cuando esté la ventana principal | 17 |
 | Importar canciones de **Holyrics** | `SongImportViewModel.ReadHolyricsFiles`. Falta pedir los archivos (varios a la vez) en la pantalla; en Mac la carpeta `C:\Holyrics` no existe: empezar en Documentos | 16 |
 | **Diapositiva nueva vacía** en el diseñador de canciones | `SongDesignerViewModel.InsertSlideAfter` | 17 |
 | **Cambiar el PIN** del celular y el **PIN de OBS** | `IRemoteControlDialog.Show(server, pinChanged)` y `IBroadcastDialog.ShowPages(server, obsPinChanged)`. La ventana de Mac recibe `pinChanged` y todavía no lo usa | 18 |
