@@ -941,8 +941,16 @@ public sealed partial class MainViewModel
 
     private void LoadBibleHistory()
     {
+        ShowBibleHistory(BibleHistoryList.Parse(_settings.Get(BibleHistoryKey)));
+    }
+
+    /// <summary>The history with each book named in its own version's language («Giovanni 3:16 · NR06»).</summary>
+    private void ShowBibleHistory(IEnumerable<BibleHistoryEntry> entries)
+    {
+        var named = BibleHistoryList.WithBookNames(
+            entries, id => BibleBookNames.ForVersion(_bibles.GetBookNames(id)));
         BibleHistory.Clear();
-        foreach (var entry in BibleHistoryList.Parse(_settings.Get(BibleHistoryKey)))
+        foreach (var entry in named)
             BibleHistory.Add(entry);
     }
 
@@ -981,10 +989,7 @@ public sealed partial class MainViewModel
             primary?.Id, primary?.Abbreviation ?? string.Empty,
             SecondaryVersion?.Id, DateTimeOffset.Now);
 
-        var updated = BibleHistoryList.Add(BibleHistory, entry);
-        BibleHistory.Clear();
-        foreach (var kept in updated)
-            BibleHistory.Add(kept);
+        ShowBibleHistory(BibleHistoryList.Add(BibleHistory, entry));
 
         _settings.Set(BibleHistoryKey, BibleHistoryList.Serialize(BibleHistory));
     }
@@ -1087,6 +1092,10 @@ public sealed partial class MainViewModel
         _suppressVersionEvents = false;
         UpdateVersionBadges();
         LoadBibleBooksAvailable();
+
+        // A version installed or removed changes how its history entries are named.
+        if (BibleHistory.Count > 0)
+            ShowBibleHistory(BibleHistory.ToList());
     }
 
     /// <summary>Added to the messages of an import that did not work: where the formats are explained.</summary>
