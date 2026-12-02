@@ -145,6 +145,8 @@ public sealed partial class MainViewModel
 
     partial void OnSelectedSongChanged(Song? value)
     {
+        if (value is not null)
+            _lastOpenSongId = value.Id;
         BuildSongSlides();
         AfterSongSlidesBuilt();
     }
