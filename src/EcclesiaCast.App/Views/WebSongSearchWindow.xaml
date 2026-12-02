@@ -28,7 +28,7 @@
 
         <TextBlock Grid.Row="1" FontSize="11" Foreground="{StaticResource FaintBrush}"
                    Margin="2,6,0,10" TextWrapping="Wrap"
-                   Text="Escribí el nombre, el artista o una frase de la letra y apretá Enter. Busca en musica.com y, como respaldo, en lrclib.net."/>
+                   Text="Escribí el nombre, el artista, una frase de la letra o el número de un himno y apretá Enter. Busca en musica.com, en el himnario «Himnos y Cánticos del Evangelio» y, como respaldo, en lrclib.net."/>
 
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>

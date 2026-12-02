@@ -71,6 +71,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   su grosor y color, y «Poner este borde a todos» lo copia a los demás. Así la letra y la próxima
   diapositiva no se ven pegadas. Los escenarios de fábrica traen uno gris suave; los tuyos no
   cambian.
+- **Himnario «Himnos y Cánticos del Evangelio» en «Buscar en internet».** Se busca por **número**
+  (escribir `15` trae el himno 15 y el coro 15) o por palabras del nombre, sin importar tildes ni
+  mayúsculas. Son 517 himnos y 49 coros. La letra llega ya en diapositivas, con el coro marcado, y el
+  título lleva el número («015 - Cantaré a Cristo»). No se guarda nada del sitio: se lee al elegir
+  cada himno y se agrega a tu biblioteca. (Pedido del formulario.)
 
 ### Cambiado
 

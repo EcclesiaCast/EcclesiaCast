@@ -5,6 +5,7 @@ public enum WebSongSource
 {
     MusicaCom,
     Lrclib,
+    Himnario,
 }
 
 /// <summary>
@@ -23,6 +24,7 @@ public sealed record WebSongHit(
     {
         WebSongSource.MusicaCom => "musica.com",
         WebSongSource.Lrclib => "lrclib.net",
+        WebSongSource.Himnario => "himnosycanticosdelevangelio.org",
         _ => Source.ToString(),
     };
 }

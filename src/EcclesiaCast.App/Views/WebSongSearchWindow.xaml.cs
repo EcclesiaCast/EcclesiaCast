@@ -18,8 +18,9 @@ namespace EcclesiaCast.App.Views;
 ///
 /// One box covers the three ways people remember a song: its name, who sings
 /// it, or a line of the lyrics. musica.com is asked first, both through the
-/// quick search (names) and its full search (lines of lyrics); LRCLIB fills in
-/// for what musica.com does not have.
+/// quick search (names) and its full search (lines of lyrics); the hymnal
+/// "Himnos y Cánticos del Evangelio" answers to a hymn's name or number;
+/// LRCLIB fills in for what the others do not have.
 /// </summary>
 public partial class WebSongSearchWindow : Window
 {
@@ -39,9 +40,12 @@ public partial class WebSongSearchWindow : Window
         private bool _imported;
     }
 
+    /// <summary>A number typed alone is a hymn of the hymnal: it goes above everything else.</summary>
+    private const int HymnNumberRank = -1;
     private const int QuickRank = 0;
-    private const int FullRank = 1;
-    private const int FallbackRank = 2;
+    private const int HymnalRank = 1;
+    private const int FullRank = 2;
+    private const int FallbackRank = 3;
 
     private readonly SongSaver _songSaver;
     private readonly WebSongClient _client = new();
@@ -100,7 +104,8 @@ public partial class WebSongSearchWindow : Window
     private async void Search()
     {
         var query = QueryBox.Text.Trim();
-        if (query.Length < 2)
+        var isNumber = query.Length > 0 && query.All(char.IsAsciiDigit);
+        if (query.Length < 2 && !isNumber)
         {
             SearchStatusText.Text = "Escribí al menos un par de letras.";
             return;
@@ -111,7 +116,7 @@ public partial class WebSongSearchWindow : Window
 
         _results.Clear();
         ShowEmptyPreview();
-        SearchStatusText.Text = "Buscando en musica.com…";
+        SearchStatusText.Text = "Buscando en musica.com y en el himnario…";
 
         var failures = new List<string>();
 
@@ -135,6 +140,7 @@ public partial class WebSongSearchWindow : Window
 
         var searches = new List<Task>
         {
+            Collect(isNumber ? HymnNumberRank : HymnalRank, "el himnario", () => _client.SearchHymnalAsync(query, cancel)),
             Collect(QuickRank, "musica.com", () => _client.SearchMusicaComAsync(query, cancel)),
             Collect(FallbackRank, "lrclib.net", () => _client.SearchLrclibAsync(query, cancel)),
         };

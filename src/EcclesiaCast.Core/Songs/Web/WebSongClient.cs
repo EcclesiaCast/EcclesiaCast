@@ -54,6 +54,60 @@ public sealed class WebSongClient : IDisposable
         }
     }
 
+    // The hymnal's list is about 570 short lines: read once and kept, so every
+    // search after the first is instant and the site is not asked again.
+    private static readonly SemaphoreSlim HymnalLock = new(1, 1);
+    private static IReadOnlyList<HymnalEntry>? _hymnalIndex;
+
+    /// <summary>Hymns and choruses of "Himnos y Cánticos del Evangelio" by number or by words of the title.</summary>
+    public async Task<IReadOnlyList<WebSongHit>> SearchHymnalAsync(string query, CancellationToken cancel = default)
+    {
+        var index = await HymnalIndexAsync(cancel);
+        return HymnalParser.Filter(index, query)
+            .Select(e => new WebSongHit(WebSongSource.Himnario, e.Title, HymnalParser.BookName, e.Url))
+            .ToList();
+    }
+
+    private async Task<IReadOnlyList<HymnalEntry>> HymnalIndexAsync(CancellationToken cancel)
+    {
+        if (_hymnalIndex is { } cached)
+            return cached;
+
+        await HymnalLock.WaitAsync(cancel);
+        try
+        {
+            if (_hymnalIndex is { } again)
+                return again;
+
+            var all = new List<HymnalEntry>();
+            for (var page = 1; page <= 10; page++)
+            {
+                // Past the last page the site answers 400; that ends the list.
+                using var response = await _http.GetAsync(HymnalParser.IndexUrl(page), cancel);
+                if (!response.IsSuccessStatusCode)
+                {
+                    if (page == 1)
+                        response.EnsureSuccessStatusCode();
+                    break;
+                }
+
+                var entries = HymnalParser.ParseIndex(await response.Content.ReadAsStringAsync(cancel));
+                all.AddRange(entries);
+                if (entries.Count < 100)
+                    break;
+            }
+
+            // An empty list means the site changed: do not keep it, try again next time.
+            if (all.Count > 0)
+                _hymnalIndex = all;
+            return all;
+        }
+        finally
+        {
+            HymnalLock.Release();
+        }
+    }
+
     /// <summary>The song behind a result, or null if its page has no lyrics.</summary>
     public async Task<WebSong?> GetSongAsync(WebSongHit hit, CancellationToken cancel = default)
     {
@@ -61,6 +115,13 @@ public sealed class WebSongClient : IDisposable
             return new WebSong(hit.Title, hit.Artist, hit.Lyrics);
 
         var html = await _http.GetStringAsync(hit.Url, cancel);
+
+        if (hit.Source == WebSongSource.Himnario)
+        {
+            var hymn = HymnalParser.ParseHymnPage(html);
+            return hymn is null ? null : hymn with { Title = hymn.Title.Length > 0 ? hymn.Title : hit.Title };
+        }
+
         var song = MusicaComParser.ParseLyricsPage(html);
         if (song is null)
             return null;
