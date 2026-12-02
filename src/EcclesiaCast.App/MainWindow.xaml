@@ -29,7 +29,7 @@
              this strip, so whichever one is on show has it in the same place.
              The radio buttons need no group name: each strip is its own group. -->
         <DataTemplate x:Key="OutputTabsTemplate">
-            <StackPanel Orientation="Horizontal" Margin="8,6,10,4">
+            <WrapPanel Orientation="Horizontal" Margin="8,6,10,4">
                 <RadioButton Style="{StaticResource TabButton}" Padding="9,4" FontSize="11"
                              IsChecked="{Binding MergedTab, Converter={StaticResource IndexIs}, ConverterParameter=0}"
                              ToolTip="Lo que se está proyectando ahora">
@@ -47,7 +47,82 @@
                              Margin="2,0,0,0"
                              IsChecked="{Binding MergedTab, Converter={StaticResource IndexIs}, ConverterParameter=2}"
                              ToolTip="Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida"/>
-            </StackPanel>
+                <RadioButton Content="TRANSMISIÓN" Style="{StaticResource TabButton}" Padding="9,4" FontSize="11"
+                             Margin="2,0,0,0"
+                             IsChecked="{Binding MergedTab, Converter={StaticResource IndexIs}, ConverterParameter=3}"
+                             ToolTip="Lo que sale en OBS o vMix: la misma página de la dirección «/salida», con sus estilos, sus transiciones y las placas que van sólo a la transmisión"/>
+                <!-- Multivista (tanda 10): las tres a la vez, en una ventana aparte -->
+                <Button Content="⧉" Style="{StaticResource DarkButton}" Padding="8,3" FontSize="11" Margin="4,0,0,0"
+                        Command="{Binding OpenMultiviewCommand}"
+                        AutomationProperties.Name="Multivista"
+                        ToolTip="Multivista: el público, el escenario y la transmisión (OBS) a la vez, en una ventana que se puede agrandar o llevar a otro monitor"/>
+            </WrapPanel>
+        </DataTemplate>
+
+        <!-- Un versículo en la lectura del capítulo (Biblia en su sección, tanda 10): el
+             número, el texto de la primera versión y, si hay, el de la segunda al lado.
+             Los mismos clics que la tarjeta: clic proyecta (o marca, con «Ver antes de
+             proyectar»), doble clic proyecta lo marcado, Enter también. -->
+        <DataTemplate x:Key="BibleReadingTemplate">
+            <Button Command="{Binding DataContext.ProjectSlideCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    CommandParameter="{Binding}"
+                    Cursor="Hand"
+                    PreviewMouseLeftButtonDown="SlideCard_PreviewMouseLeftButtonDown"
+                    AutomationProperties.Name="{Binding Label}"
+                    AutomationProperties.HelpText="{Binding PreviewText}"
+                    ToolTip="{Binding CardToolTip}">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="row" Margin="2,1" Padding="10,7" CornerRadius="4"
+                                Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="76"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="18"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Label}" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{StaticResource MutedBrush}" Margin="0,2,6,0"
+                                           TextWrapping="Wrap" ToolTip="{Binding Label}"/>
+                                <TextBlock x:Name="first" Grid.Column="1" Text="{Binding Slide.MainText}" FontSize="15"
+                                           Foreground="#D9DEE8" TextWrapping="Wrap" LineHeight="21"/>
+                                <Border Grid.Column="2" Width="1" Background="{StaticResource LineBrush}" HorizontalAlignment="Center"
+                                        Visibility="{Binding DataContext.HasBibleReadingSecondary, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BoolToVis}}"/>
+                                <TextBlock x:Name="second" Grid.Column="3" Text="{Binding Slide.SecondaryText}" FontSize="15"
+                                           Foreground="#D9DEE8" TextWrapping="Wrap" LineHeight="21"
+                                           Visibility="{Binding DataContext.HasBibleReadingSecondary, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BoolToVis}}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- Con una sola versión, el texto ocupa todo el ancho -->
+                            <DataTrigger Binding="{Binding DataContext.HasBibleReadingSecondary, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="False">
+                                <Setter TargetName="first" Property="Grid.ColumnSpan" Value="3"/>
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="row" Property="Background" Value="#1A2030"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="row" Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsPreviewed}" Value="True">
+                                <Setter TargetName="row" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                <Setter TargetName="row" Property="Background" Value="#16223A"/>
+                            </DataTrigger>
+                            <!-- El último proyectado: apagado; en el aire, rojo y con el texto en blanco -->
+                            <DataTrigger Binding="{Binding IsLive}" Value="True">
+                                <Setter TargetName="row" Property="BorderBrush" Value="#7A4048"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsOnAir}" Value="True">
+                                <Setter TargetName="row" Property="BorderBrush" Value="{StaticResource LiveBrush}"/>
+                                <Setter TargetName="row" Property="Background" Value="#2A1A20"/>
+                                <Setter TargetName="first" Property="Foreground" Value="White"/>
+                                <Setter TargetName="second" Property="Foreground" Value="White"/>
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
         </DataTemplate>
 
         <!-- Controls of the video on screen. Used under LIVE and, while the
@@ -254,6 +329,7 @@
                 <Separator/>
                 <MenuItem Header="Buscar canciones en internet…" Command="{Binding SearchSongsOnlineCommand}"/>
                 <MenuItem Header="Traer canciones de otro programa…" Command="{Binding ImportFromOtherProgramCommand}"/>
+                <MenuItem Header="Importar canciones desde PowerPoint…" Command="{Binding ImportFromPowerPointCommand}"/>
                 <MenuItem Header="Importar canciones (.txt, .pro)…" Command="{Binding ImportSongsCommand}"/>
             </MenuItem>
 
@@ -279,6 +355,18 @@
             </MenuItem>
 
             <MenuItem Header="_Ver" SubmenuOpened="ViewMenu_SubmenuOpened">
+                <MenuItem Header="Multivista (público, escenario y OBS)…" Command="{Binding OpenMultiviewCommand}"
+                          ToolTip="Una ventana con lo que se proyecta, la pantalla de escenario y lo que sale en OBS, a la vez"/>
+                <MenuItem Header="La Biblia en su propia sección (más ancha, con lectura)" IsCheckable="True"
+                          IsChecked="{Binding IsBibleSection, Mode=TwoWay}"
+                          ToolTip="Con la pestaña Biblia abierta, el panel de la izquierda se ensancha y el centro muestra el capítulo para leer, con las dos versiones lado a lado"/>
+                <MenuItem Header="Libros de la Biblia con colores (en la lista)" IsCheckable="True"
+                          IsChecked="{Binding IsBibleListColored, Mode=TwoWay}"
+                          ToolTip="La lista de libros lleva el color de su grupo (Ley, Historia, Poesía…), como las fichas de la grilla"/>
+                <MenuItem Header="Ocultar la grilla de Versículos con la lectura abierta" IsCheckable="True"
+                          IsChecked="{Binding HideBibleNumberGrids, Mode=TwoWay}"
+                          ToolTip="Con el capítulo en lectura, el centro ya lista todos los versículos: a la izquierda quedan los libros y los capítulos, con más lugar."/>
+                <Separator/>
                 <MenuItem x:Name="LibraryRightItem" Header="Canciones y playlist a la derecha"
                           IsCheckable="True" Click="LibraryRight_Click"/>
                 <MenuItem x:Name="PlaylistTopItem" Header="Playlist arriba de las canciones"
@@ -298,6 +386,9 @@
                 <MenuItem x:Name="MediaCollapsedItem" Header="Achicar la barra de medios"
                           IsCheckable="True" Click="MediaCollapsedItem_Click"
                           ToolTip="Deja sólo la cabecera de la barra de medios (con sus botones) y le da el lugar a las diapositivas."/>
+                <MenuItem x:Name="TopBarCompactItem" Header="Achicar la barra de arriba"
+                          IsCheckable="True" Click="TopBarCompactItem_Click"
+                          ToolTip="Black, Clear, Logo, Temas, Escenario, la salida y «Poner en vivo» quedan más chicos, en una barra finita. Todo se sigue pudiendo tocar."/>
                 <MenuItem x:Name="ToolsCollapsedItem" Header="Achicar las herramientas de texto"
                           IsCheckable="True" Click="ToolsCollapsedItem_Click"
                           ToolTip="Texto rápido, aviso al pie, resaltar, notas, música y tiempos quedan como una tira de íconos."/>
@@ -326,6 +417,10 @@
 
             <MenuItem x:Name="MenuProjection" Header="_Proyección">
                 <MenuItem Header="Poner en vivo / apagar la salida" Command="{Binding ToggleOutputCommand}"/>
+                <Separator/>
+                <MenuItem Header="Ver antes de proyectar" IsCheckable="True"
+                          IsChecked="{Binding PreviewBeforeProject}" Click="PreviewFirst_Click"
+                          ToolTip="Un clic en una diapositiva sólo la muestra en PREVIEW; se proyecta con doble clic o Enter."/>
                 <Separator/>
                 <MenuItem Header="Black" InputGestureText="F1" Command="{Binding ToggleBlackCommand}"/>
                 <MenuItem Header="Clear" InputGestureText="F2" Command="{Binding ToggleClearCommand}"/>
@@ -363,7 +458,7 @@
                 <MenuItem Header="Salida para OBS o vMix…" Command="{Binding OpenBroadcastCommand}"
                           ToolTip="Las direcciones para pegar en OBS o vMix: la Biblia, las canciones y los anuncios, cada uno en su capa."/>
                 <MenuItem Header="Estilos de la transmisión…" Command="{Binding OpenBroadcastStylesCommand}"
-                          ToolTip="El diseño de cada capa de la transmisión: dónde va la letra, la placa, los colores y el fondo."/>
+                          ToolTip="El diseño de cada capa de la transmisión (dónde va la letra, la placa, los colores y el fondo) y sus transiciones: cómo entra, cambia y se va la letra en OBS o vMix, aparte de las del proyector."/>
             </MenuItem>
 
             <MenuItem x:Name="HelpMenu" Header="A_yuda" SubmenuOpened="HelpMenu_SubmenuOpened">
@@ -401,13 +496,19 @@
                 ToolTip="{Binding UpdateToolTip}"/>
 
         <!-- ══ Barra superior ══ -->
-        <Border Grid.Row="1"
+        <Border x:Name="TopBar" Grid.Row="1"
                 Background="{StaticResource SurfaceBrush}"
                 BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="14,9">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Left"
+                <Button x:Name="TopBarCompactButton" DockPanel.Dock="Left" Content="▴"
+                        FontSize="11" Padding="7,3" Margin="-8,0,8,0" VerticalAlignment="Center"
+                        Style="{StaticResource FoldButton}"
+                        AutomationProperties.Name="Achicar o agrandar la barra de arriba"
+                        Click="TopBarCompact_Click"
+                        ToolTip="Achicar la barra de arriba (o volver a agrandarla); los botones se siguen pudiendo tocar"/>
+                <TextBlock x:Name="TopBarTitle" DockPanel.Dock="Left"
                            Text="EcclesiaCast"
                            FontSize="17" FontWeight="SemiBold" Foreground="White"
                            VerticalAlignment="Center"/>
@@ -1153,7 +1254,18 @@
                                         </ListBox.ItemContainerStyle>
                                         <ListBox.ItemTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"/>
+                                                <!-- Con «Libros con colores», la barra y el fondo del grupo, como la grilla -->
+                                                <Border x:Name="bookRow" Margin="-10,-4" Padding="10,4"
+                                                        BorderThickness="3,0,0,0" CornerRadius="3"
+                                                        Background="Transparent" BorderBrush="Transparent">
+                                                    <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"/>
+                                                </Border>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.IsBibleListColored, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+                                                        <Setter TargetName="bookRow" Property="Background" Value="{Binding Converter={StaticResource BookBrush}, ConverterParameter=Fill}"/>
+                                                        <Setter TargetName="bookRow" Property="BorderBrush" Value="{Binding Converter={StaticResource BookBrush}, ConverterParameter=Accent}"/>
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
                                     </ListBox>
@@ -1219,6 +1331,10 @@
                                                         <Setter Property="Height" Value="*"/>
                                                         <Setter Property="MinHeight" Value="120"/>
                                                         <Style.Triggers>
+                                                            <!-- Sólo capítulos: les alcanza con menos alto -->
+                                                            <DataTrigger Binding="{Binding ShowBibleVerseGrid}" Value="False">
+                                                                <Setter Property="Height" Value="0.6*"/>
+                                                            </DataTrigger>
                                                             <DataTrigger Binding="{Binding BibleChaptersOpen}" Value="False">
                                                                 <Setter Property="Height" Value="0"/>
                                                                 <Setter Property="MinHeight" Value="0"/>
@@ -1359,6 +1475,15 @@
                                             </Grid.ColumnDefinitions>
 
                                             <DockPanel Grid.Column="0">
+                                                <DockPanel.Style>
+                                                    <Style TargetType="DockPanel">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding ShowBibleVerseGrid}" Value="False">
+                                                                <Setter Property="Grid.ColumnSpan" Value="3"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </DockPanel.Style>
                                                 <TextBlock DockPanel.Dock="Top" Text="{Binding ChaptersTitle}"
                                                            FontSize="11" FontWeight="SemiBold" Foreground="White"
                                                            Margin="2,0,0,3" TextTrimming="CharacterEllipsis"/>
@@ -1394,7 +1519,8 @@
                                                 </ScrollViewer>
                                             </DockPanel>
 
-                                            <DockPanel Grid.Column="2">
+                                            <DockPanel Grid.Column="2"
+                                                       Visibility="{Binding ShowBibleVerseGrid, Converter={StaticResource BoolToVis}}">
                                                 <TextBlock DockPanel.Dock="Top" Text="Versículos"
                                                            FontSize="11" FontWeight="SemiBold" Foreground="White"
                                                            Margin="2,0,0,3"/>
@@ -1412,7 +1538,8 @@
                                                                         Padding="0" FontSize="11"
                                                                         Command="{Binding DataContext.SelectVerseCommand, ElementName=BibleGridHost}"
                                                                         CommandParameter="{Binding}"
-                                                                        ToolTip="Proyecta este versículo">
+                                                                        PreviewMouseLeftButtonDown="VerseButton_PreviewMouseLeftButtonDown"
+                                                                        ToolTip="{Binding DataContext.VerseButtonHint, ElementName=BibleGridHost}">
                                                                     <Button.Style>
                                                                         <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
                                                                             <Style.Triggers>
@@ -1697,6 +1824,23 @@
                         <WrapPanel x:Name="BibleGridTools" DockPanel.Dock="Right" HorizontalAlignment="Right"
                                    Visibility="{Binding IsBibleOpen, Converter={StaticResource BoolToVis}}"
                                    IsVisibleChanged="BibleGridTools_IsVisibleChanged">
+                            <!-- La Biblia en su sección (tanda 10): el botón dice cómo se ve AHORA el centro -->
+                            <Button FontSize="11" Padding="8,4" Margin="10,0,0,0" VerticalAlignment="Center"
+                                    Command="{Binding ToggleBibleSectionCommand}"
+                                    AutomationProperties.Name="Cambiar cómo se ven los versículos">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                        <Setter Property="Content" Value="▦ Tarjetas ⇄"/>
+                                        <Setter Property="ToolTip" Value="Los versículos como tarjetas. Tocá para leer el capítulo: una fila por versículo, con las dos versiones lado a lado y la Biblia más ancha a la izquierda."/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsBibleSection}" Value="True">
+                                                <Setter Property="Content" Value="📖 Lectura ⇄"/>
+                                                <Setter Property="ToolTip" Value="El capítulo para leer, con las dos versiones lado a lado. Tocá para volver a las tarjetas. Clic en un versículo lo proyecta, igual que en las tarjetas."/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                             <!-- «Dividir versículos largos» del tema de la Biblia en uso, sin abrir el editor -->
                             <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center"
                                         IsEnabled="{Binding CanSplitBibleVerses}">
@@ -1883,11 +2027,15 @@
                             BorderBrush="{StaticResource LineBrush}"
                             BorderThickness="0,1,0,0">
                         <Grid>
-                            <TextBlock Text="Elegí una canción o buscá un pasaje bíblico (ej. &quot;Juan 3:16&quot;)&#10;y sus diapositivas aparecen acá.&#10;&#10;Clic en una diapositiva la proyecta · doble clic en la lista arranca desde la primera&#10;· flechas ←→ navegan en vivo.">
+                            <TextBlock>
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock" BasedOn="{StaticResource PlaceholderText}">
                                         <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Setter Property="Text" Value="Elegí una canción o buscá un pasaje bíblico (ej. &quot;Juan 3:16&quot;)&#10;y sus diapositivas aparecen acá.&#10;&#10;Clic en una diapositiva la proyecta · doble clic en la lista arranca desde la primera&#10;· flechas ←→ navegan en vivo."/>
                                         <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PreviewBeforeProject}" Value="True">
+                                                <Setter Property="Text" Value="Elegí una canción o buscá un pasaje bíblico (ej. &quot;Juan 3:16&quot;)&#10;y sus diapositivas aparecen acá.&#10;&#10;Clic en una diapositiva la muestra en PREVIEW · doble clic o Enter la proyecta&#10;· flechas ←→ navegan en vivo."/>
+                                            </DataTrigger>
                                             <DataTrigger Binding="{Binding HasSlides}" Value="False">
                                                 <Setter Property="Visibility" Value="Visible"/>
                                             </DataTrigger>
@@ -1898,17 +2046,50 @@
                                     </Style>
                                 </TextBlock.Style>
                             </TextBlock>
+                            <!-- Lectura de la Biblia (tanda 10): el nombre de cada versión sobre su columna -->
+                            <Grid VerticalAlignment="Top" Height="30" Margin="19,0,25,0"
+                                  Visibility="{Binding IsBibleReading, Converter={StaticResource BoolToVis}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="76"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="18"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="1" Text="{Binding BibleReadingPrimaryName}" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Grid.Column="3" Text="{Binding BibleReadingSecondaryName}" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </Grid>
                             <ScrollViewer x:Name="SlidesScroll" VerticalScrollBarVisibility="Auto" Padding="6" Background="Transparent"
                                           AllowDrop="True" DragOver="SlidesScroll_DragOver"
                                           DragLeave="SlidesScroll_DragLeave" Drop="SlidesScroll_Drop"
                                           PreviewMouseWheel="SlidesScroll_PreviewMouseWheel">
+                                <!-- En la lectura de la Biblia, la lista baja para dejar lugar a los nombres de las versiones -->
+                                <ScrollViewer.Style>
+                                    <Style TargetType="ScrollViewer">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsBibleReading}" Value="True">
+                                                <Setter Property="Margin" Value="0,30,0,0"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ScrollViewer.Style>
                                 <ItemsControl x:Name="SlideGrid" ItemsSource="{Binding Slides}">
-                                    <ItemsControl.ItemsPanel>
+                                    <!-- Tarjetas en filas; con la Biblia en su sección (tanda 10), el capítulo para leer:
+                                         una fila por versículo y una columna por versión. Mismos clics que las tarjetas. -->
+                                    <ItemsControl.Style>
+                                    <Style TargetType="ItemsControl">
+                                    <Setter Property="ItemsPanel">
+                                    <Setter.Value>
                                         <ItemsPanelTemplate>
                                             <WrapPanel/>
                                         </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
+                                    </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="ItemTemplate">
+                                    <Setter.Value>
                                         <DataTemplate>
                                             <Button Command="{Binding DataContext.ProjectSlideCommand, ElementName=SlideGrid}"
                                                     CommandParameter="{Binding}"
@@ -2026,7 +2207,22 @@
                                                 </Button.Template>
                                             </Button>
                                         </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
+                                    </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsBibleReading}" Value="True">
+                                            <Setter Property="ItemsPanel">
+                                                <Setter.Value>
+                                                    <ItemsPanelTemplate>
+                                                        <StackPanel/>
+                                                    </ItemsPanelTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Setter Property="ItemTemplate" Value="{StaticResource BibleReadingTemplate}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                    </Style>
+                                    </ItemsControl.Style>
                                 </ItemsControl>
                             </ScrollViewer>
 
@@ -2063,15 +2259,20 @@
                          vivo y cerrada sigue ahí, invisible: ver SyncWebPanel. -->
                     <!-- Tamaño de las diapositivas: al pie de la grilla. Sólo cambia cómo se
                          ven las tarjetas; Ctrl + rueda del mouse hace lo mismo. -->
-                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right"
-                                Margin="12,0,12,8">
-                        <TextBlock Text="🔍" FontSize="12" Foreground="{StaticResource MutedBrush}"
-                                   VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <Slider Width="110" Minimum="0.6" Maximum="1.8" TickFrequency="0.1"
-                                IsSnapToTickEnabled="True" Value="{Binding SlideCardScale}"
-                                AutomationProperties.Name="Tamaño de las diapositivas"
-                                ToolTip="Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla."/>
-                    </StackPanel>
+                    <DockPanel Grid.Row="2" Margin="12,0,12,8" LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <TextBlock Text="🔍" FontSize="12" Foreground="{StaticResource MutedBrush}"
+                                       VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <Slider Width="110" Minimum="0.6" Maximum="1.8" TickFrequency="0.1"
+                                    IsSnapToTickEnabled="True" Value="{Binding SlideCardScale}"
+                                    AutomationProperties.Name="Tamaño de las diapositivas"
+                                    ToolTip="Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla."/>
+                        </StackPanel>
+                        <CheckBox x:Name="PreviewFirstCheck" DockPanel.Dock="Left" Content="Ver antes de proyectar"
+                                  FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                                  IsChecked="{Binding PreviewBeforeProject}" Click="PreviewFirst_Click"
+                                  ToolTip="Prendido: un clic en una diapositiva sólo la muestra en PREVIEW, y se proyecta con doble clic o Enter. Las flechas siguen pasando lo que está en pantalla."/>
+                    </DockPanel>
                     <controls:WebPanel x:Name="WebPanelView" Grid.RowSpan="3" Visibility="Collapsed"/>
                 </Grid>
             </Border>
@@ -2087,67 +2288,126 @@
                     <RowDefinition Height="*" MinHeight="130"/>
                 </Grid.RowDefinitions>
 
+                <!-- Alturas ajustables (tanda 9): entre los dos recuadros separados, y entre
+                     el recuadro de abajo (o el único) y las pestañas. Se recuerdan. -->
+                <GridSplitter x:Name="OutputBoxesSplitter" Grid.Row="1" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                              Background="Transparent" DragCompleted="RightSplitter_DragCompleted"
+                              ToolTip="Arrastrá para cambiar el alto de los recuadros"/>
+                <GridSplitter x:Name="OutputToolsSplitter" Grid.Row="3" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                              Background="Transparent" DragCompleted="RightSplitter_DragCompleted"
+                              ToolTip="Arrastrá para repartir el alto entre la vista y las pestañas de abajo"/>
+
                 <Border x:Name="PreviewPanel" Grid.Row="2" Style="{StaticResource Panel}"
                         Visibility="{Binding ShowPreviewPanel, Converter={StaticResource BoolToVis}}">
-                    <StackPanel>
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
+                    <Grid>
+                        <!-- Con una altura elegida (divisores), el cuadro ocupa la que queda -->
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <ContentControl Grid.Row="0" Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
                                         Visibility="{Binding IsOutputMerged, Converter={StaticResource BoolToVis}}"/>
                         <!-- Qué muestra: la diapositiva que sigue, o la pantalla
                              de escenario tal como la ven los músicos -->
-                        <DockPanel Visibility="{Binding IsOutputSplit, Converter={StaticResource BoolToVis}}">
+                        <DockPanel Grid.Row="1" Visibility="{Binding IsOutputSplit, Converter={StaticResource BoolToVis}}">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,6,10,4">
                                 <RadioButton Content="Siguiente" Style="{StaticResource TabButton}"
                                              GroupName="PreviewMode" Padding="8,3" FontSize="11"
-                                             IsChecked="{Binding PreviewShowsStage, Converter={StaticResource InverseBool}}"
+                                             IsChecked="{Binding SplitPreviewMode, Converter={StaticResource IndexIs}, ConverterParameter=0}"
                                              ToolTip="La diapositiva que va a salir después"/>
                                 <RadioButton Content="Escenario" Style="{StaticResource TabButton}"
                                              GroupName="PreviewMode" Padding="8,3" FontSize="11" Margin="2,0,0,0"
-                                             IsChecked="{Binding PreviewShowsStage}"
+                                             IsChecked="{Binding SplitPreviewMode, Converter={StaticResource IndexIs}, ConverterParameter=1}"
                                              ToolTip="Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida"/>
+                                <RadioButton Content="Transmisión" Style="{StaticResource TabButton}"
+                                             GroupName="PreviewMode" Padding="8,3" FontSize="11" Margin="2,0,0,0"
+                                             IsChecked="{Binding SplitPreviewMode, Converter={StaticResource IndexIs}, ConverterParameter=2}"
+                                             ToolTip="Lo que sale en OBS o vMix: la misma página de la dirección «/salida», con sus estilos, sus transiciones y las placas que van sólo a la transmisión"/>
+                                <!-- Multivista (tanda 10): también con los recuadros separados -->
+                                <Button Content="⧉" Style="{StaticResource DarkButton}" Padding="8,3" FontSize="11" Margin="4,0,0,0"
+                                        Command="{Binding OpenMultiviewCommand}"
+                                        AutomationProperties.Name="Multivista"
+                                        ToolTip="Multivista: el público, el escenario y la transmisión (OBS) a la vez, en una ventana que se puede agrandar o llevar a otro monitor"/>
                             </StackPanel>
                             <TextBlock Text="PREVIEW" Style="{StaticResource PanelTitle}"/>
                         </DockPanel>
                         <!-- Los dos cuadros (este y el LIVE) llevan siempre la proporción de la
                              pantalla de salida: no se estiran con el panel -->
-                        <controls:AspectFitBox Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
+                        <controls:AspectFitBox Grid.Row="2" FitsHeight="True" Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
                         <Border Background="#0B0D12" CornerRadius="4" ClipToBounds="True">
                             <Grid>
                                 <!-- El próximo texto va sobre el fondo que va a quedar: un
                                      anuncio en primer plano sale al proyectar la diapositiva -->
-                                <controls:ProjectedView Slide="{Binding PreviewSlide}"
-                                                        FillMedia="{Binding Projection.PreviewBackgroundFill}"
+                                <controls:ProjectedView Slide="{Binding PreviewShownSlide}"
                                                         BackgroundBlur="{Binding Projection.BackgroundBlur}"
                                                         Logo="{Binding Projection.ActiveLogo}"
-                                                        Visibility="{Binding PreviewIsStage, Converter={StaticResource InverseBoolToVis}}">
-                                    <!-- La página que sigue en una presentación va primero; si no hay, el
+                                                        Visibility="{Binding PreviewIsNext, Converter={StaticResource BoolToVis}}">
+                                    <!-- Un medio elegido con «Ver antes de proyectar» va primero (tanda 9);
+                                         después la página que sigue en una presentación; si no hay, el
                                          fondo que va a quedar -->
                                     <controls:ProjectedView.BackgroundMedia>
                                         <MultiBinding Converter="{StaticResource FirstNonNull}">
+                                            <Binding Path="PreviewChosenMedia"/>
                                             <Binding Path="PreviewPageMedia"/>
                                             <Binding Path="Projection.PreviewBackground"/>
                                         </MultiBinding>
                                     </controls:ProjectedView.BackgroundMedia>
+                                    <controls:ProjectedView.FillMedia>
+                                        <MultiBinding Converter="{StaticResource ChosenOrDefault}">
+                                            <Binding Path="PreviewChosenMedia"/>
+                                            <Binding Path="PreviewChosenFill"/>
+                                            <Binding Path="Projection.PreviewBackgroundFill"/>
+                                        </MultiBinding>
+                                    </controls:ProjectedView.FillMedia>
                                 </controls:ProjectedView>
+                                <!-- El medio que espera en PREVIEW, sin poner: qué es y una ✕ para dejarlo -->
+                                <Border VerticalAlignment="Bottom" Background="#D90B0D12" Padding="8,3"
+                                        Visibility="{Binding HasPreviewChosenMedia, Converter={StaticResource BoolToVis}}">
+                                    <DockPanel Visibility="{Binding PreviewIsNext, Converter={StaticResource BoolToVis}}">
+                                        <Button DockPanel.Dock="Right" Content="✕" Padding="6,0" Margin="6,0,0,0"
+                                                Style="{StaticResource DarkButton}" FontSize="11"
+                                                Command="{Binding ForgetPreviewChosenMediaCommand}"
+                                                ToolTip="Dejarlo sin poner"
+                                                AutomationProperties.Name="Dejar el medio sin poner"/>
+                                        <TextBlock Text="{Binding PreviewChosenMediaText}" Foreground="White" FontSize="11"
+                                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding PreviewChosenMediaText}"/>
+                                    </DockPanel>
+                                </Border>
                                 <Viewbox Stretch="Uniform"
                                          Visibility="{Binding PreviewIsStage, Converter={StaticResource BoolToVis}}">
                                     <controls:StageView Width="1920" Height="1080"
                                                         DataContext="{Binding Projection}"
                                                         Layout="{Binding DataContext.ActiveStageLayout, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                 </Viewbox>
+                                <!-- La página que carga OBS («/salida»), sobre el oscuro del recuadro -->
+                                <controls:BroadcastView Address="{Binding BroadcastPreviewAddress}"
+                                                        Visibility="{Binding PreviewIsBroadcast, Converter={StaticResource BoolToVis}}"/>
                             </Grid>
                         </Border>
                         </controls:AspectFitBox>
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
+                        <ContentControl Grid.Row="3" Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
                                         Margin="12,-4,12,12"
                                         Visibility="{Binding ShowTransportInPreview, Converter={StaticResource BoolToVis}}"/>
-                    </StackPanel>
+                    </Grid>
                 </Border>
 
                 <Border x:Name="LivePanel" Grid.Row="0" Style="{StaticResource Panel}"
                         Visibility="{Binding ShowLivePanel, Converter={StaticResource BoolToVis}}">
-                    <StackPanel>
+                    <Grid>
+                        <!-- Con una altura elegida (divisores), el cuadro ocupa la que queda -->
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
                         <!-- Con los recuadros separados, el título; fusionados, las pestañas -->
-                        <StackPanel Orientation="Horizontal"
+                        <StackPanel Grid.Row="0" Orientation="Horizontal"
                                     Visibility="{Binding IsOutputSplit, Converter={StaticResource BoolToVis}}">
                             <Ellipse Width="9" Height="9"
                                      Fill="{StaticResource LiveBrush}"
@@ -2155,9 +2415,9 @@
                                      Margin="12,1,0,0"/>
                             <TextBlock Text="LIVE · PROYECTADO" Style="{StaticResource PanelTitle}" Margin="7,10,12,8"/>
                         </StackPanel>
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
+                        <ContentControl Grid.Row="1" Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
                                         Visibility="{Binding IsOutputMerged, Converter={StaticResource BoolToVis}}"/>
-                        <controls:AspectFitBox Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
+                        <controls:AspectFitBox Grid.Row="2" FitsHeight="True" Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
                         <Border Background="#0B0D12" CornerRadius="4">
                             <Border.Style>
                                 <Style TargetType="Border">
@@ -2196,10 +2456,10 @@
 
                         <!-- Transporte del video que está en pantalla, pegado a
                              lo que muestra: sólo con video (archivo o YouTube) -->
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
+                        <ContentControl Grid.Row="3" Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
                                         Margin="12,-4,12,12"
                                         Visibility="{Binding HasVideoPlayback, Converter={StaticResource BoolToVis}}"/>
-                    </StackPanel>
+                    </Grid>
                 </Border>
 
                 <!-- Las tres formas de escribir sobre lo proyectado, en pestañas -->
@@ -2244,6 +2504,11 @@
                                          Style="{StaticResource TabButton}" GroupName="WriteTab" Margin="4,0,0,0"
                                          AutomationProperties.Name="Tiempos"
                                          ToolTip="Cuánto dura cada parte de la reunión (alabanza, anuncios, prédica) y un cronómetro; el escenario muestra lo que queda"/>
+                            <RadioButton x:Name="TabCountdown" Content="Cuenta regresiva"
+                                         Style="{StaticResource TabButton}" GroupName="WriteTab" Margin="4,0,0,0"
+                                         Checked="TabCountdown_Checked"
+                                         AutomationProperties.Name="Cuenta regresiva"
+                                         ToolTip="La cuenta regresiva antes de la reunión: empezarla con un clic y elegir qué pasa al llegar a cero"/>
                         </WrapPanel>
                         </DockPanel>
 
@@ -2256,6 +2521,12 @@
                                         Command="{Binding GoLiveCommand}"
                                         Margin="12,8,12,12" Padding="10,8"
                                         ToolTip="Manda lo escrito a la pantalla, con el tema de las canciones (teclas Ctrl+Enter)"/>
+                                <CheckBox x:Name="QuickTextStreamBox" DockPanel.Dock="Bottom"
+                                          Content="📡 Sale en la transmisión (OBS / vMix)"
+                                          IsChecked="{Binding StreamQuickText}"
+                                          Foreground="White" FontSize="12" Margin="12,8,12,0"
+                                          VerticalContentAlignment="Center"
+                                          ToolTip="Destildado, el texto rápido se ve en el proyector y no en OBS ni vMix"/>
                                 <StackPanel DockPanel.Dock="Top" Margin="12,0,12,10">
                                     <TextBlock Text="Tipografía" Foreground="{StaticResource MutedBrush}"
                                                FontSize="11" Margin="0,0,0,4"/>
@@ -2327,6 +2598,12 @@
                                             Command="{Binding HideOverlayCommand}"
                                             ToolTip="Saca la franja del aviso"/>
                                 </StackPanel>
+                                <CheckBox x:Name="OverlayStreamBox" DockPanel.Dock="Bottom"
+                                          Content="📡 Sale en la transmisión (OBS / vMix)"
+                                          IsChecked="{Binding StreamOverlay}"
+                                          Foreground="White" FontSize="12" Margin="12,8,12,0"
+                                          VerticalContentAlignment="Center"
+                                          ToolTip="Destildado, el aviso se ve en el proyector y no en OBS ni vMix"/>
                                 <TextBox x:Name="OverlayTextBox" AcceptsReturn="True" TextWrapping="Wrap"
                                          VerticalScrollBarVisibility="Auto"
                                          Text="{Binding OverlayText, UpdateSourceTrigger=PropertyChanged}"
@@ -2368,6 +2645,7 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
@@ -2432,12 +2710,12 @@
                                                 Style="{StaticResource DarkButton}"
                                                 Command="{Binding DesignNamePlateStylesCommand}"
                                                 AutomationProperties.Name="Diseñar los estilos de placa"
-                                                ToolTip="Colores, tamaño del recuadro, letras, lugar, cómo entra y cómo sale, y si se ve sólo en la transmisión (OBS)"/>
+                                                ToolTip="Colores, tamaño del recuadro, letras, lugar, y cómo entra y cómo sale"/>
                                         <ComboBox FontSize="12"
                                                   ItemsSource="{Binding NamePlateStyleNames}"
                                                   SelectedItem="{Binding NamePlateStyleName}"
                                                   AutomationProperties.Name="Estilo de la placa"
-                                                  ToolTip="Cómo se ve la placa y dónde sale. Se diseñan con «✏ Diseñar…»"/>
+                                                  ToolTip="Cómo se ve la placa y cómo se mueve. Se diseñan con «✏ Diseñar…»"/>
                                     </DockPanel>
 
                                     <TextBlock Grid.Row="4" Text="Dura" Style="{StaticResource PlateLabel}" Margin="0,8,8,0"/>
@@ -2451,8 +2729,22 @@
                                         <ComboBoxItem Content="Se va sola a los 15 s"/>
                                     </ComboBox>
 
+                                    <!-- Dónde sale esta placa, y «Limpiar» lo escrito -->
+                                    <DockPanel Grid.Row="5" Grid.ColumnSpan="2" Margin="0,10,0,0">
+                                        <Button DockPanel.Dock="Right" Content="Limpiar" FontSize="11" Padding="9,3" Margin="6,0,0,0"
+                                                Style="{StaticResource DarkButton}"
+                                                Command="{Binding ClearNamePlateFieldsCommand}"
+                                                AutomationProperties.Name="Limpiar lo escrito en la placa"
+                                                ToolTip="Vacía el nombre, el cargo y la imagen. Las placas guardadas no cambian"/>
+                                        <CheckBox Content="Esta placa sólo en la transmisión" Foreground="White" FontSize="12"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="{Binding NamePlateStreamOnly}"
+                                                  IsEnabled="{Binding CanChooseNamePlateStreamOnly}"
+                                                  ToolTip="Se ve sólo en OBS o vMix: el proyector no cambia. Se guarda con la placa"/>
+                                    </DockPanel>
+
                                     <!-- Mostrar, Guardar y Quitar, anchos y a la par -->
-                                    <UniformGrid Grid.Row="5" Grid.ColumnSpan="2" Rows="1" Margin="0,12,0,0">
+                                    <UniformGrid Grid.Row="6" Grid.ColumnSpan="2" Rows="1" Margin="0,10,0,0">
                                         <Button Content="Mostrar" Command="{Binding ShowNamePlateCommand}" Padding="14,8" Margin="0,0,4,0"
                                                 ToolTip="Pone la placa en pantalla (Enter en el nombre hace lo mismo)">
                                             <Button.Style>
@@ -2474,25 +2766,63 @@
                                                 ToolTip="Saca la placa de la pantalla"/>
                                     </UniformGrid>
                                 </Grid>
+                                <TextBlock DockPanel.Dock="Top" Text="{Binding EditingNamePlateLabel}"
+                                           Visibility="{Binding IsEditingNamePlate, Converter={StaticResource BoolToVis}}"
+                                           FontSize="11" Foreground="#E8C34A" TextWrapping="Wrap" Margin="12,6,12,0"/>
                                 <TextBlock DockPanel.Dock="Top" Text="Guardadas · doble clic para mostrar" Foreground="{StaticResource MutedBrush}"
-                                           FontSize="11" Margin="12,14,12,4"/>
+                                           FontSize="11" Margin="12,14,12,4"
+                                           ToolTip="Arrastralas para ordenarlas. Las nuevas entran arriba"/>
+                                <CheckBox DockPanel.Dock="Top" Content="Todas sólo en la transmisión" Foreground="White" FontSize="12"
+                                          Margin="12,0,12,6" HorizontalAlignment="Left"
+                                          IsChecked="{Binding AllNamePlatesStreamOnly}"
+                                          ToolTip="Ninguna placa sale en el proyector: sólo en OBS o vMix, diga lo que diga cada una"/>
                                 <Grid Margin="12,0,12,12">
                                     <ListBox x:Name="SavedPlatesList" ItemsSource="{Binding SavedNamePlates}"
                                              HorizontalContentAlignment="Stretch"
-                                             SelectedItem="{Binding SelectedSavedNamePlate}"
                                              MouseDoubleClick="SavedPlatesList_MouseDoubleClick"
+                                             PreviewMouseLeftButtonDown="SavedPlatesList_PreviewMouseLeftButtonDown"
+                                             PreviewMouseMove="SavedPlatesList_PreviewMouseMove"
+                                             AllowDrop="True" DragOver="SavedPlatesList_DragOver" Drop="SavedPlatesList_Drop"
                                              Background="Transparent" BorderThickness="0"
                                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                              AutomationProperties.Name="Placas guardadas">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate>
-                                                <DockPanel>
+                                                <DockPanel Background="Transparent"
+                                                           Tag="{Binding DataContext, ElementName=SavedPlatesList}">
+                                                    <DockPanel.ContextMenu>
+                                                        <ContextMenu>
+                                                            <MenuItem Header="Mostrar"
+                                                                      Command="{Binding PlacementTarget.Tag.ShowSavedNamePlateCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                            <MenuItem Header="Editar"
+                                                                      Command="{Binding PlacementTarget.Tag.EditSavedNamePlateCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                            <Separator/>
+                                                            <MenuItem Header="Subir"
+                                                                      Command="{Binding PlacementTarget.Tag.MoveSavedNamePlateUpCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                            <MenuItem Header="Bajar"
+                                                                      Command="{Binding PlacementTarget.Tag.MoveSavedNamePlateDownCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                        </ContextMenu>
+                                                    </DockPanel.ContextMenu>
                                                     <Button DockPanel.Dock="Right" Content="🗑" FontSize="10" Padding="5,1"
                                                             Style="{StaticResource DarkButton}"
                                                             Command="{Binding DataContext.RemoveSavedNamePlateCommand, ElementName=SavedPlatesList}"
                                                             CommandParameter="{Binding}"
                                                             AutomationProperties.Name="Borrar de la lista"
                                                             ToolTip="Borrar esta placa de la lista"/>
+                                                    <Button DockPanel.Dock="Right" Content="✏" FontSize="10" Padding="5,1" Margin="0,0,4,0"
+                                                            Style="{StaticResource DarkButton}"
+                                                            Command="{Binding DataContext.EditSavedNamePlateCommand, ElementName=SavedPlatesList}"
+                                                            CommandParameter="{Binding}"
+                                                            AutomationProperties.Name="Editar la placa"
+                                                            ToolTip="Cargar esta placa arriba para cambiarla"/>
+                                                    <TextBlock DockPanel.Dock="Right" Text="sólo OBS" FontSize="10"
+                                                               Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center"
+                                                               Margin="0,0,6,0"
+                                                               Visibility="{Binding StreamOnly, Converter={StaticResource BoolToVis}}"/>
                                                     <StackPanel Margin="0,1,6,1">
                                                         <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"
                                                                    TextTrimming="CharacterEllipsis"/>
@@ -2927,6 +3257,97 @@
                                 </StackPanel>
                             </ScrollViewer>
 
+                            <!-- ── Cuenta regresiva ── -->
+                            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                          Visibility="{Binding IsChecked, ElementName=TabCountdown, Converter={StaticResource BoolToVis}}">
+                                <StackPanel Margin="12,0,12,10">
+                                    <Button Content="⚙ Abrir la ventana de la cuenta regresiva…"
+                                            Style="{StaticResource DarkButton}" Padding="10,6" Margin="0,0,0,10" FontSize="12"
+                                            Command="{Binding OpenCountdownCommand}"
+                                            ToolTip="La ventana completa: vista previa, videos y fondos, letra y color"/>
+
+                                    <!-- La que está en marcha -->
+                                    <StackPanel Margin="0,0,0,10"
+                                                Visibility="{Binding IsCountdownRunning, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Text="{Binding CountdownRemaining}" FontSize="34" FontWeight="SemiBold" Foreground="White"/>
+                                        <TextBlock Text="{Binding CountdownPlaceText}" FontSize="11" TextWrapping="Wrap"
+                                                   Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/>
+                                        <WrapPanel>
+                                            <Button Content="⏸ / ▶" Style="{StaticResource DarkButton}" Padding="10,5" Margin="0,0,4,4"
+                                                    Command="{Binding ToggleCountdownPauseCommand}" ToolTip="Pausar o seguir"/>
+                                            <Button Content="−10 s" Style="{StaticResource DarkButton}" Padding="8,5" Margin="0,0,4,4"
+                                                    Command="{Binding AddCountdownTimeCommand}" CommandParameter="-10"/>
+                                            <Button Content="+30 s" Style="{StaticResource DarkButton}" Padding="8,5" Margin="0,0,4,4"
+                                                    Command="{Binding AddCountdownTimeCommand}" CommandParameter="30"/>
+                                            <Button Content="+1 min" Style="{StaticResource DarkButton}" Padding="8,5" Margin="0,0,4,4"
+                                                    Command="{Binding AddCountdownTimeCommand}" CommandParameter="60"/>
+                                            <Button Content="✕ Detener" Style="{StaticResource DarkButton}" Padding="8,5" Margin="0,0,0,4"
+                                                    Command="{Binding StopCountdownCommand}"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+
+                                    <TextBlock Text="EMPEZAR EN (un clic y sale)" FontSize="10" FontWeight="SemiBold"
+                                               Foreground="{StaticResource FaintBrush}" Margin="0,0,0,4"/>
+                                    <WrapPanel x:Name="CountdownPresets">
+                                        <WrapPanel.Resources>
+                                            <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                                <Setter Property="Padding" Value="10,6"/>
+                                                <Setter Property="Margin" Value="0,0,4,4"/>
+                                            </Style>
+                                        </WrapPanel.Resources>
+                                        <Button Content="1 min" CommandParameter="1" Command="{Binding StartPanelCountdownCommand}"/>
+                                        <Button Content="3 min" CommandParameter="3" Command="{Binding StartPanelCountdownCommand}"/>
+                                        <Button Content="5 min" CommandParameter="5" Command="{Binding StartPanelCountdownCommand}"/>
+                                        <Button Content="10 min" CommandParameter="10" Command="{Binding StartPanelCountdownCommand}"/>
+                                        <Button Content="15 min" CommandParameter="15" Command="{Binding StartPanelCountdownCommand}"/>
+                                        <Button Content="30 min" CommandParameter="30" Command="{Binding StartPanelCountdownCommand}"/>
+                                    </WrapPanel>
+                                    <WrapPanel Margin="0,2,0,0">
+                                        <TextBox Text="{Binding PanelCountdownMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="44" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                 Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                                                 BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="2,4" FontSize="12"
+                                                 AutomationProperties.Name="Minutos de la cuenta regresiva"/>
+                                        <Button Content="min ▶" Style="{StaticResource DarkButton}" Padding="8,5" Margin="4,0,12,0"
+                                                Command="{Binding StartPanelCountdownCommand}" ToolTip="Empezar con esos minutos"/>
+                                        <TextBox Text="{Binding PanelCountdownClock, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="54" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                 Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                                                 BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="2,4" FontSize="12"
+                                                 AutomationProperties.Name="Hora de la cuenta regresiva"/>
+                                        <Button Content="hora ▶" Style="{StaticResource DarkButton}" Padding="8,5" Margin="4,0,0,0"
+                                                Command="{Binding StartPanelCountdownAtClockCommand}" ToolTip="Contar hasta esa hora del reloj"/>
+                                    </WrapPanel>
+
+                                    <TextBlock Text="Texto de arriba" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,10,0,3"/>
+                                    <TextBox Text="{Binding PanelCountdownHeading, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                                             BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="6,4" FontSize="12"
+                                             AutomationProperties.Name="Texto de arriba de la cuenta regresiva"/>
+                                    <TextBlock Text="Mensaje al llegar a cero" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+                                    <TextBox Text="{Binding PanelCountdownFinished, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                                             BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="6,4" FontSize="12"
+                                             AutomationProperties.Name="Mensaje al llegar a cero"/>
+                                    <TextBlock Text="Y además, al llegar a cero" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+                                    <ComboBox FontSize="12" ItemsSource="{Binding PanelCountdownEnds}"
+                                              SelectedItem="{Binding PanelCountdownEnd}"
+                                              AutomationProperties.Name="Qué hacer al llegar a cero"/>
+                                    <TextBlock Text="Estilo" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+                                    <ComboBox FontSize="12" ItemsSource="{Binding PanelCountdownStyles}"
+                                              SelectedItem="{Binding PanelCountdownStyle}"
+                                              AutomationProperties.Name="Estilo de la cuenta regresiva"/>
+                                    <TextBlock Text="Fondo" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+                                    <ComboBox FontSize="12" ItemsSource="{Binding PanelCountdownBackdrops}"
+                                              SelectedItem="{Binding PanelCountdownBackdrop}"
+                                              AutomationProperties.Name="Fondo de la cuenta regresiva"/>
+                                    <TextBlock Text="Dónde sale" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+                                    <ComboBox FontSize="12" ItemsSource="{Binding PanelCountdownPlaces}"
+                                              SelectedItem="{Binding PanelCountdownPlace}"
+                                              AutomationProperties.Name="Dónde sale la cuenta regresiva"/>
+                                </StackPanel>
+                            </ScrollViewer>
+
                             <!-- ── Tiempos: secciones de la reunión y cronómetro ── -->
                             <ScrollViewer VerticalScrollBarVisibility="Auto"
                                           Visibility="{Binding IsChecked, ElementName=TabTimes, Converter={StaticResource BoolToVis}}">
@@ -3175,6 +3596,10 @@
                               VerticalAlignment="Center" Margin="12,0,0,0"
                               IsChecked="{Binding ContinuousPlayback}"
                               ToolTip="En esta pestaña, al terminar un video arranca el siguiente, y al final vuelve al primero. Sirve para dejar un bucle de avisos antes de la reunión."/>
+                    <CheckBox x:Name="MediaStreamCheck" Content="📡 en transmisión" FontSize="11" Foreground="White"
+                              VerticalAlignment="Center" Margin="12,0,0,0"
+                              IsChecked="{Binding StreamMediaTab}"
+                              ToolTip="Tildado, las imágenes y videos de esta pestaña salen en OBS y vMix cuando están solos en pantalla (en «todo» y en «anuncios»). Destildado, se ven sólo en el proyector."/>
                     <CheckBox x:Name="MediaRandomCheck" Content="🎲 al azar por canción" FontSize="11" Foreground="{StaticResource MutedBrush}"
                               VerticalAlignment="Center" Margin="10,0,0,0"
                               IsChecked="{Binding RandomBackgroundPerSong}"
@@ -3260,6 +3685,19 @@
                                             <Border x:Name="bd" CornerRadius="4" Margin="0,1" Padding="10,5" Background="Transparent"
                                                     BorderBrush="Transparent" BorderThickness="1">
                                                 <DockPanel>
+                                                    <!-- Sus imágenes y videos salen en OBS y vMix -->
+                                                    <TextBlock DockPanel.Dock="Right" Text="📡" FontSize="11"
+                                                               Margin="4,0,0,0" VerticalAlignment="Center"
+                                                               Foreground="{StaticResource MutedBrush}"
+                                                               ToolTip="Esta pestaña sale en la transmisión">
+                                                        <TextBlock.Visibility>
+                                                            <MultiBinding Converter="{StaticResource TabMutedToVis}">
+                                                                <Binding/>
+                                                                <Binding Path="DataContext.StreamMediaTabs"
+                                                                         RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Visibility>
+                                                    </TextBlock>
                                                     <!-- Pestaña silenciada: sus medios se proyectan sin sonido -->
                                                     <TextBlock x:Name="muteIcon" DockPanel.Dock="Right" Text="🔇" FontSize="11"
                                                                Margin="4,0,0,0" VerticalAlignment="Center"
@@ -3454,6 +3892,58 @@
                         Visibility="{Binding IsBroadcastOnlyLive, Converter={StaticResource BoolToVis}}">
                     <TextBlock Text="📡 EN VIVO SÓLO EN LA TRANSMISIÓN · sin ventana de salida"
                                FontSize="12" FontWeight="SemiBold" Foreground="White"/>
+                </Border>
+                <!-- Cuenta regresiva en marcha: abajo a la derecha, para pausarla, darle
+                     más tiempo o detenerla sin abrir su ventana -->
+                <Border DockPanel.Dock="Right" Background="{StaticResource SurfaceAltBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="4"
+                        Margin="4,3,6,3" Padding="8,2,4,2" VerticalAlignment="Center"
+                        AutomationProperties.Name="Controles de la cuenta regresiva"
+                        Visibility="{Binding IsCountdownRunning, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⏱" FontSize="13" Foreground="White" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="{Binding CountdownRemaining}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="White" VerticalAlignment="Center" MinWidth="44"
+                                   ToolTip="{Binding CountdownPlaceText}"/>
+                        <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                                   Margin="4,0,8,0" Text="en pausa"
+                                   Visibility="{Binding IsCountdownPaused, Converter={StaticResource BoolToVis}}"/>
+                        <Button Command="{Binding ToggleCountdownPauseCommand}" Padding="8,2" Margin="0,0,4,0"
+                                FontSize="12" AutomationProperties.Name="Pausar o seguir la cuenta regresiva">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                    <Setter Property="Content" Value="⏸ Pausar"/>
+                                    <Setter Property="ToolTip" Value="Congela el número en pantalla hasta que la sigas."/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsCountdownPaused}" Value="True">
+                                            <Setter Property="Content" Value="▶ Seguir"/>
+                                            <Setter Property="ToolTip" Value="Sigue contando desde donde quedó."/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="−10 s" Style="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,2,0" FontSize="12"
+                                Command="{Binding AddCountdownTimeCommand}" CommandParameter="-10"
+                                ToolTip="Le saca 10 segundos"/>
+                        <Button Content="+10 s" Style="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,2,0" FontSize="12"
+                                Command="{Binding AddCountdownTimeCommand}" CommandParameter="10"
+                                ToolTip="Le suma 10 segundos"/>
+                        <Button Content="+30 s" Style="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,2,0" FontSize="12"
+                                Command="{Binding AddCountdownTimeCommand}" CommandParameter="30"
+                                ToolTip="Le suma 30 segundos"/>
+                        <Button Content="+1 min" Style="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,4,0" FontSize="12"
+                                Command="{Binding AddCountdownTimeCommand}" CommandParameter="60"
+                                ToolTip="Le suma un minuto. Si ya había llegado a cero, vuelve a contar desde ahí."/>
+                        <Button Content="⚙" Style="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,2,0" FontSize="12"
+                                Command="{Binding OpenCountdownCommand}"
+                                AutomationProperties.Name="Cambiar la cuenta regresiva"
+                                ToolTip="Abre la cuenta regresiva para cambiar el texto, el estilo, el fondo o dónde sale."/>
+                        <Button Content="✕" Style="{StaticResource DarkButton}" Padding="6,2" FontSize="12"
+                                Command="{Binding StopCountdownCommand}"
+                                AutomationProperties.Name="Detener la cuenta regresiva"
+                                ToolTip="Detener la cuenta regresiva"/>
+                    </StackPanel>
                 </Border>
                 <!-- Seguir la canción (beta): mientras escucha, se ve acá qué está haciendo -->
                 <Button DockPanel.Dock="Right"

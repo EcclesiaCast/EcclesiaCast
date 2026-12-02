@@ -145,6 +145,8 @@ public sealed partial class MainViewModel
 
     partial void OnSelectedSongChanged(Song? value)
     {
+        if (value is not null)
+            _lastOpenSongId = value.Id;
         BuildSongSlides();
         AfterSongSlidesBuilt();
     }
@@ -551,9 +553,15 @@ public sealed partial class MainViewModel
 
     /// <summary>Brings the libraries of another program (ProPresenter, EasyWorship) over, on the window's own choice.</summary>
     [RelayCommand]
-    private void ImportFromOtherProgram()
+    private void ImportFromOtherProgram() => ShowSongImport(powerPoint: false);
+
+    /// <summary>The same window, straight on the PowerPoint choice.</summary>
+    [RelayCommand]
+    private void ImportFromPowerPoint() => ShowSongImport(powerPoint: true);
+
+    private void ShowSongImport(bool powerPoint)
     {
-        if (_songImport.Show() is not { } summary)
+        if (_songImport.Show(powerPoint) is not { } summary)
             return;
 
         LoadSongs();

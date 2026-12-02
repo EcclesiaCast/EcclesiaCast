@@ -129,9 +129,25 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
     partial void OnTransitionIndexChanged(int value) => PlayTransitionSampleCommand.Execute(null);
 
+    partial void OnEnterTransitionIndexChanged(int value) => PlayTransitionSampleCommand.Execute(null);
+
+    partial void OnExitTransitionIndexChanged(int value) => PlayTransitionSampleCommand.Execute(null);
+
     partial void OnTransitionMsChanged(double value)
     {
         OnPropertyChanged(nameof(TransitionSeconds));
+        PlayTransitionSampleCommand.Execute(null);
+    }
+
+    partial void OnEnterTransitionMsChanged(double value)
+    {
+        OnPropertyChanged(nameof(EnterTransitionSeconds));
+        PlayTransitionSampleCommand.Execute(null);
+    }
+
+    partial void OnExitTransitionMsChanged(double value)
+    {
+        OnPropertyChanged(nameof(ExitTransitionSeconds));
         PlayTransitionSampleCommand.Execute(null);
     }
 
@@ -143,15 +159,31 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
     public double TransitionSeconds
     {
         get => TransitionMs / 1000.0;
-        set => TransitionMs = Math.Round(Math.Clamp(value, 0, MaxTransitionMs / 1000.0) * 1000);
+        set => TransitionMs = ToMilliseconds(value);
     }
 
+    public double EnterTransitionSeconds
+    {
+        get => EnterTransitionMs / 1000.0;
+        set => EnterTransitionMs = ToMilliseconds(value);
+    }
+
+    public double ExitTransitionSeconds
+    {
+        get => ExitTransitionMs / 1000.0;
+        set => ExitTransitionMs = ToMilliseconds(value);
+    }
+
+    private static double ToMilliseconds(double seconds) =>
+        Math.Round(Math.Clamp(seconds, 0, MaxTransitionMs / 1000.0) * 1000);
+
     /// <summary>The longest a transition may take; also the most the slide view will play.</summary>
-    private const double MaxTransitionMs = 5000;
+    private const double MaxTransitionMs = TextMove.MaxMilliseconds;
 
     /// <summary>
-    /// Shows the chosen transition on the preview: the next text comes in and
-    /// the first one goes out, then back again, so both directions are seen.
+    /// Shows the three transitions on the preview, in the order of a service:
+    /// from a screen without words the first text comes in, the next one takes
+    /// its place and then it leaves.
     /// </summary>
     [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task PlayTransitionSample()
@@ -160,22 +192,41 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
             return;
 
         var run = ++_sampleRun;
-        var pause = TimeSpan.FromMilliseconds(Math.Clamp(TransitionMs, 0, MaxTransitionMs) + 900);
+        var theme = BuildTheme(0);
+        var blank = new SlideContent(string.Empty, Theme: theme);
+
+        // Off the preview without a movement: the example starts with no words.
+        AnimatePreview = false;
+        _showingNextSample = false;
+        PreviewSlide = blank;
+        if (!await StillPlaying(run, 300))
+            return;
 
         AnimatePreview = true;
+        PreviewSlide = Sample(theme, next: false, LongSample);
+        if (!await StillPlaying(run, theme.EnterTransitionMs + 900))
+            return;
+
         _showingNextSample = true;
         UpdatePreview();
-
-        await Task.Delay(pause);
-        if (run != _sampleRun)
+        if (!await StillPlaying(run, theme.TransitionMs + 900))
             return;
 
         _showingNextSample = false;
-        UpdatePreview();
+        PreviewSlide = blank;
+        if (!await StillPlaying(run, theme.ExitTransitionMs + 600))
+            return;
 
-        await Task.Delay(pause);
-        if (run == _sampleRun)
-            AnimatePreview = false;
+        // Back to the text the preview normally shows, at once.
+        AnimatePreview = false;
+        UpdatePreview();
+    }
+
+    /// <summary>Waits; false when another example (or another theme) took over meanwhile.</summary>
+    private async Task<bool> StillPlaying(int run, double milliseconds)
+    {
+        await Task.Delay(TimeSpan.FromMilliseconds(milliseconds));
+        return run == _sampleRun;
     }
 
     [ObservableProperty]
@@ -198,7 +249,11 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
     [ObservableProperty] private bool _italic;
     [ObservableProperty] private int _caseIndex;                       // orden de TextCase
     [ObservableProperty] private int _transitionIndex = 1;             // orden de SlideTransition
+    [ObservableProperty] private int _enterTransitionIndex = 1;        // ídem
+    [ObservableProperty] private int _exitTransitionIndex = 1;         // ídem
     [ObservableProperty] private double _transitionMs = 280;
+    [ObservableProperty] private double _enterTransitionMs = 280;
+    [ObservableProperty] private double _exitTransitionMs = 280;
     [ObservableProperty] private bool _shadow = true;
     [ObservableProperty] private double _shadowOpacityPercent = 75;    // 0–100
     [ObservableProperty] private double _shadowBlur = 18;
@@ -382,6 +437,13 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         nameof(SongThemeNote), nameof(SelectedSongThemeOption), nameof(IsMainSongTheme),
     ];
 
+    private static readonly HashSet<string> TransitionFields =
+    [
+        nameof(TransitionIndex), nameof(TransitionMs), nameof(TransitionSeconds),
+        nameof(EnterTransitionIndex), nameof(EnterTransitionMs), nameof(EnterTransitionSeconds),
+        nameof(ExitTransitionIndex), nameof(ExitTransitionMs), nameof(ExitTransitionSeconds),
+    ];
+
     protected override void OnPropertyChanged(PropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
@@ -404,7 +466,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
         // Any change of a field redraws the preview. The transition plays
         // its own example instead (PlayTransitionSample).
-        if (e.PropertyName is not (nameof(TransitionIndex) or nameof(TransitionMs) or nameof(TransitionSeconds)))
+        if (!TransitionFields.Contains(e.PropertyName))
             UpdatePreview();
 
         IsDirty = SelectedRow is not null && Fingerprint() != _baseline;
@@ -472,6 +534,8 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
     private void LoadEditorFrom(SlideTheme theme)
     {
+        _sampleRun++;
+        AnimatePreview = false;
         _loading = true;
         ThemeName = theme.Name;
         KindIndex = theme.Kind == ThemeKind.Bible ? 1 : 0;
@@ -483,6 +547,10 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         CaseIndex = (int)theme.TextCase;
         TransitionIndex = (int)theme.Transition;
         TransitionMs = theme.TransitionMs;
+        EnterTransitionIndex = (int)theme.EnterTransition;
+        EnterTransitionMs = theme.EnterTransitionMs;
+        ExitTransitionIndex = (int)theme.ExitTransition;
+        ExitTransitionMs = theme.ExitTransitionMs;
         Shadow = theme.Shadow;
         ShadowOpacityPercent = theme.ShadowOpacity * 100;
         ShadowBlur = theme.ShadowBlur;
@@ -573,6 +641,10 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         TextCase = (TextCase)Math.Clamp(CaseIndex, 0, 4),
         Transition = (SlideTransition)Math.Clamp(TransitionIndex, 0, 4),
         TransitionMs = Math.Clamp(TransitionMs, 0, MaxTransitionMs),
+        EnterTransition = (SlideTransition)Math.Clamp(EnterTransitionIndex, 0, 4),
+        EnterTransitionMs = Math.Clamp(EnterTransitionMs, 0, MaxTransitionMs),
+        ExitTransition = (SlideTransition)Math.Clamp(ExitTransitionIndex, 0, 4),
+        ExitTransitionMs = Math.Clamp(ExitTransitionMs, 0, MaxTransitionMs),
         Shadow = Shadow,
         ShadowOpacity = Math.Clamp(ShadowOpacityPercent / 100, 0, 1),
         ShadowBlur = Math.Clamp(ShadowBlur, 0, 80),

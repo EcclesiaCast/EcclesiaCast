@@ -47,13 +47,13 @@ public sealed partial class MainViewModel
         switch (hit.Kind)
         {
             case SearchHitKind.Song when Songs.FirstOrDefault(s => s.Id == hit.Id) is { } song:
-                IsBibleTabActive = false;
+                SetTabFromNavigation(false);
                 SelectedSong = song;
                 StatusText = $"«{song.Title}» cargada. Doble clic o Enter para proyectar.";
                 break;
 
             case SearchHitKind.Verse:
-                IsBibleTabActive = true;
+                SetTabFromNavigation(true);
                 // The verse opens in the version it was found in, not in
                 // whichever one happened to be selected.
                 if (BibleVersionOptions.FirstOrDefault(o => o.Info.Id == hit.Id) is { } found)
@@ -169,45 +169,6 @@ public sealed partial class MainViewModel
         return new SearchHit(
             SearchHitKind.Verse, version.Id, "†", $"{place} · {version.Abbreviation}", detail,
             reference.BookNumber, reference.Chapter, reference.VerseStart ?? 0, place);
-    }
-
-    /// <summary>
-    /// The screen that counts down to the start of the service. What the
-    /// operator typed is remembered, because a church starts at the same time
-    /// every Sunday and nobody should retype "Empezamos en" every week.
-    /// </summary>
-    [RelayCommand]
-    private void OpenCountdown()
-    {
-        var saved = new CountdownSettings(
-            int.TryParse(_settings.Get(CountdownMinutesKey), out var minutes) && minutes > 0
-                ? minutes
-                : CountdownSettings.Default.Minutes,
-            _settings.Get(CountdownClockKey) ?? CountdownSettings.Default.Clock,
-            _settings.Get(CountdownHeadingKey) ?? CountdownSettings.Default.Heading,
-            _settings.Get(CountdownFinishedKey) ?? CountdownSettings.Default.FinishedMessage);
-
-        var choice = _countdownDialog.Show(saved, _presentation.Countdown is not null);
-        if (choice is null)
-            return;
-
-        if (choice.Stop)
-        {
-            _presentation.StopCountdown();
-            StatusText = "Cuenta regresiva detenida.";
-            return;
-        }
-
-        _settings.Set(CountdownMinutesKey, choice.Settings.Minutes.ToString());
-        _settings.Set(CountdownClockKey, choice.Settings.Clock);
-        _settings.Set(CountdownHeadingKey, choice.Settings.Heading);
-        _settings.Set(CountdownFinishedKey, choice.Settings.FinishedMessage);
-
-        if (choice.Countdown is not { } countdown)
-            return;
-
-        _presentation.StartCountdown(countdown);
-        StatusText = $"Cuenta regresiva: {countdown.Format(DateTimeOffset.Now)}.";
     }
 
     /// <summary>

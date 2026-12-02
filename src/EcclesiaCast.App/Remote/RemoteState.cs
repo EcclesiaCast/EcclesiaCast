@@ -97,6 +97,13 @@ public interface IRemoteHost
     /// </summary>
     string? GetNamePlateFile();
 
+    /// <summary>
+    /// The picture or video behind the countdown on the stream, when the operator
+    /// asked for it to carry one; null when it goes transparent. The path is the
+    /// one chosen on the computer, never one taken from the request.
+    /// </summary>
+    string? GetCountdownBackdropFile();
+
     /// <summary>Runs one action; <paramref name="index"/> is used by the ones that take a target.</summary>
     void Execute(string action, int? index);
 }
@@ -114,7 +121,9 @@ public interface IRemoteHost
 /// projector) and <paramref name="Label"/> the small tag over the plate: the part
 /// of a song or the reference of a verse. <paramref name="Blank"/> is true on Clear,
 /// Black and Logo, when the layer is emptied whole (its fixed background too). The style travels with the file name of
-/// its background, never the full path.
+/// its background, never the full path. <paramref name="CountdownStyle"/> is the look of the
+/// countdown while one is up, and <paramref name="CountdownBackdrop"/> («imagen», «video» or empty)
+/// says whether it carries a background, asked for at /api/cuenta-fondo.
 /// </summary>
 public sealed record RemoteOutput(
     bool ShowText,
@@ -145,7 +154,14 @@ public sealed record RemoteOutput(
     string PlateImageKey = "",
     bool PlateImageRight = false,
     string PlateAnimation = "",
-    EcclesiaCast.Core.Presentation.NamePlateStyle? PlateStyle = null);
+    EcclesiaCast.Core.Presentation.NamePlateStyle? PlateStyle = null,
+    bool PlateCover = false,
+    int PlateCoverMs = 0,
+    EcclesiaCast.Core.Remote.BroadcastTransitions? Transitions = null,
+    string Layer = "",
+    EcclesiaCast.Core.Presentation.CountdownStyle? CountdownStyle = null,
+    string CountdownBackdrop = "",
+    string CountdownBackdropKey = "");
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page
@@ -153,5 +169,11 @@ public sealed record RemoteOutput(
 /// Rellenar, Ajustar and Estirar); the page asks for the file by <paramref name="Id"/>.
 /// <paramref name="Backdrop"/>: the bars «Ajustar» leaves are filled with the
 /// same picture or video, enlarged and blurred, as on the projector.
+/// <paramref name="Zoom"/>, <paramref name="OffsetX"/>, <paramref name="OffsetY"/>,
+/// <paramref name="FrameWidth"/> and <paramref name="FrameHeight"/> are the framing of
+/// its «Propiedades» (the shifts in screens, the fixed size over 1920×1080; 0 when
+/// it has none), so the stream frames it as the projector does.
 /// </summary>
-public sealed record RemoteOutputMedia(int Id, string Kind, string Fit, bool Loop, bool Backdrop = false);
+public sealed record RemoteOutputMedia(
+    int Id, string Kind, string Fit, bool Loop, bool Backdrop = false,
+    double Zoom = 1, double OffsetX = 0, double OffsetY = 0, int FrameWidth = 0, int FrameHeight = 0);

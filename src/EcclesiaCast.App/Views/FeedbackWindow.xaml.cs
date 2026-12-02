@@ -1,4 +1,3 @@
-using System.IO;
 using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -28,7 +27,6 @@ public enum FeedbackReason
 /// </summary>
 public partial class FeedbackWindow : Window
 {
-    private const string ChurchKey = "feedback.church";
     private const string EmailKey = "feedback.email";
 
     private static readonly HttpClient Client = CreateClient();
@@ -38,6 +36,7 @@ public partial class FeedbackWindow : Window
     private readonly string _summary;
     private bool _sent;
     private bool _sending;
+    private bool _askedForEmail;
 
     public FeedbackWindow(
         ISettingsStore settings, UsageStats stats, string dataDir, FeedbackReason reason, int sessionMinutes)
@@ -46,17 +45,18 @@ public partial class FeedbackWindow : Window
         _settings = settings;
         _reason = reason;
 
-        var errors = RecentErrors.Read(
-            Path.Combine(dataDir, "logs"),
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
-        _summary = stats.BuildSummary(AppInfo.Version, RuntimeInformation.OSDescription, sessionMinutes, errors);
+        var errors = new ErrorJournal(ErrorJournalSink.FilePath(dataDir)).Latest();
+        _summary = stats.BuildSummary(
+            AppInfo.Version, RuntimeInformation.OSDescription, ComputerInfoReader.Read(), sessionMinutes,
+            FeedbackCoordinator.LastRunCrashed, errors);
         SummaryBox.Text = _summary;
 
         foreach (var kind in FeedbackForm.Kinds)
             KindBox.Items.Add(kind);
         KindBox.SelectedIndex = 0;
 
-        ChurchBox.Text = settings.Get(ChurchKey) ?? "";
+        // One name with Ajustes → Actualizaciones.
+        ChurchBox.Text = EcclesiaCast.Core.Diagnostics.UsageCount.ChurchName(settings);
         EmailBox.Text = settings.Get(EmailKey) ?? "";
 
         switch (reason)
@@ -125,6 +125,15 @@ public partial class FeedbackWindow : Window
             return;
         }
 
+        // Without an address nobody can answer: ask once, then send as it is.
+        if (message.Email.Length == 0 && !_askedForEmail)
+        {
+            _askedForEmail = true;
+            ShowEmailAsk(true);
+            return;
+        }
+
+        ShowEmailAsk(false);
         _sending = true;
         SendButton.IsEnabled = false;
         SkipButton.IsEnabled = false;
@@ -142,11 +151,28 @@ public partial class FeedbackWindow : Window
         }
 
         _sent = true;
-        _settings.Set(ChurchKey, message.Church);
+        EcclesiaCast.Core.Diagnostics.UsageCount.SetChurchName(_settings, message.Church);
         _settings.Set(EmailKey, message.Email);
         ShowStatus("¡Gracias! Recibimos tu comentario.");
         await Task.Delay(1100);
         Finish();
+    }
+
+    private void AddEmail_Click(object sender, RoutedEventArgs e)
+    {
+        ShowEmailAsk(false);
+        EmailBox.Focus();
+    }
+
+    /// <summary>The question takes the place of the buttons, and Enter then means «Agregar correo».</summary>
+    private void ShowEmailAsk(bool show)
+    {
+        EmailAsk.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        BottomButtons.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        SendButton.IsDefault = !show;
+        AddEmailButton.IsDefault = show;
+        if (show)
+            AddEmailButton.Focus();
     }
 
     private void Finish() => DialogResult = _sent;

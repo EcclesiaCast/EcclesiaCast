@@ -48,3 +48,8 @@ texto: Cargá una canción y, en la barra de medios, clic derecho sobre un fondo
 señalar: ScreenButtons
 titulo: Sacarlo cuando haga falta
 texto: «Sin fondo» (F4) saca el fondo. Clear saca la letra y deja el fondo; Black tapa todo; Logo muestra el logo. Se manejan en vivo con F1, F2 y F3.
+
+[paso]
+señalar: PreviewFirstCheck
+titulo: Probá un fondo antes de ponerlo
+texto: Con «Ver antes de proyectar» tildado, un clic en un fondo lo muestra en PREVIEW detrás de la diapositiva marcada, sin cambiar la pantalla. Doble clic o Enter lo pone; proyectar la diapositiva, también.

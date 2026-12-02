@@ -15,6 +15,8 @@ namespace EcclesiaCast.App.Controls;
 /// one, a picture or a short looping video beside it. How it looks, where it
 /// sits and how it comes and goes all come from its style
 /// (<see cref="NamePlateStyle"/>). With the «aviso al pie» on, it sits above it.
+/// It never lies over the words: while it is up the slide's text is hidden, and
+/// it comes back once the card has gone.
 /// </summary>
 public partial class SlideView
 {
@@ -48,6 +50,7 @@ public partial class SlideView
             ApplyPlateStyle(plate, style);
             ShowPlateMedia(plate, style);
             PlaceNamePlate();
+            CoverWords(true, Math.Min(200, style.EnterMs));
 
             var wasHidden = NamePlateLayer.Visibility != Visibility.Visible;
             NamePlateLayer.Visibility = Visibility.Visible;
@@ -66,12 +69,31 @@ public partial class SlideView
             ResetPlateMotion();
             NamePlateLayer.Visibility = Visibility.Collapsed;
             StopPlateMedia();
+            CoverWords(false, (int)MessageFade.TotalMilliseconds);
         }
 
         if (AnimateTransitions && NamePlateLayer.Visibility == Visibility.Visible && _plateStyle.ExitMs > 0)
             AnimatePlateOut(_plateStyle, Remove);
         else
             Remove();
+    }
+
+    private bool _wordsCovered;
+
+    /// <summary>Takes the slide's words off while a plate is up, and gives them back after it.</summary>
+    private void CoverWords(bool cover, int milliseconds)
+    {
+        if (cover == _wordsCovered)
+            return;
+
+        _wordsCovered = cover;
+        var from = WordsLayer.Opacity; // halfway through a fade, it goes on from there
+        var to = cover ? 0d : 1d;
+        WordsLayer.BeginAnimation(OpacityProperty, null);
+        WordsLayer.Opacity = to;
+        if (AnimateTransitions && milliseconds > 0)
+            WordsLayer.BeginAnimation(OpacityProperty,
+                new DoubleAnimation(from, to, TimeSpan.FromMilliseconds(milliseconds)) { FillBehavior = FillBehavior.Stop });
     }
 
     // ── El aspecto ───────────────────────────────────────────────

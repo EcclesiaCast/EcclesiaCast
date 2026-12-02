@@ -32,7 +32,7 @@
                 <TextBlock x:Name="StableNote" FontSize="11" Foreground="{StaticResource FaintBrush}"
                            TextWrapping="Wrap" Margin="0,8,0,0"/>
 
-                <TextBlock Text="¿Querés cada cosa en su propia capa de la transmisión? Hay una dirección para cada una: la Biblia, las canciones y los anuncios (texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva). Así podés mostrar u ocultar cada una por separado."
+                <TextBlock Text="¿Querés cada cosa en su propia capa de la transmisión? Hay una dirección para cada una: la Biblia, las canciones, los anuncios (texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva) y las placas de nombre. Así podés mostrar u ocultar cada una por separado. En OBS, poné la capa de las placas arriba de las otras."
                            FontSize="11" Foreground="{StaticResource FaintBrush}"
                            TextWrapping="Wrap" Margin="0,12,0,6"/>
                 <WrapPanel>
@@ -41,9 +41,14 @@
                     <Button Content="Copiar: Canciones" Tag="Songs" Style="{StaticResource DarkButton}"
                             FontSize="11" Padding="10,4" Margin="0,0,6,0" Click="CopyChannel_Click"/>
                     <Button Content="Copiar: Anuncios" Tag="Announcements" Style="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Click="CopyChannel_Click"
+                            FontSize="11" Padding="10,4" Margin="0,0,6,0" Click="CopyChannel_Click"
                             ToolTip="Con el video se oye el sonido en la transmisión sólo si agregás «&amp;sonido=1» al final: por defecto va sin sonido para no repetir el que sale por el proyector."/>
+                    <Button Content="Copiar: Placas" Tag="Plates" Style="{StaticResource DarkButton}"
+                            FontSize="11" Padding="10,4" Click="CopyChannel_Click"/>
                 </WrapPanel>
+                <TextBlock Text="Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie, en «Dónde sale» de la ventana de la cuenta regresiva y en cada pestaña de medios."
+                           FontSize="11" Foreground="White"
+                           TextWrapping="Wrap" Margin="0,6,0,0"/>
                 <TextBlock x:Name="ChannelCopied" FontSize="11" Foreground="{StaticResource AccentSoftBrush}" Margin="0,6,0,0"/>
             </StackPanel>
         </Border>

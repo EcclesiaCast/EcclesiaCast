@@ -315,9 +315,13 @@ public partial class SlideView : UserControl
     {
         _selection = null;
 
-        // The words on screen leave the way the new ones arrive; a copy of
-        // them is taken before the new slide overwrites the text.
-        var leaving = AnimateTransitions && State == OutputState.Content ? CopyOfText() : null;
+        // Which of the theme's three transitions this is depends on what was
+        // written before. The copy of those words is taken before the new
+        // slide overwrites them.
+        var change = TextTransitions.Between(_renderedSlide, Slide);
+        _renderedSlide = Slide;
+        var leaveWith = change.Leave ?? default;
+        var leaving = AnimateTransitions && State == OutputState.Content ? CopyOfText(leaveWith) : null;
 
         ApplyTheme();
         RenderText();
@@ -325,12 +329,16 @@ public partial class SlideView : UserControl
 
         if (AnimateTransitions && State == OutputState.Content)
         {
-            TransitionIn(TextLayer);
-            TransitionIn(ExtraBoxLayer);
+            var arriveWith = change.Arrive ?? default;
+            TransitionIn(TextLayer, arriveWith);
+            TransitionIn(ExtraBoxLayer, arriveWith);
             if (leaving is not null)
-                TransitionOut(leaving);
+                TransitionOut(leaving, leaveWith);
         }
     }
+
+    /// <summary>The slide whose words were drawn last: what the next change starts from.</summary>
+    private SlideContent? _renderedSlide;
 
     // ── Tema ─────────────────────────────────────────────────────
 
@@ -630,7 +638,7 @@ public partial class SlideView : UserControl
     private (int Start, int End)? SpanBetween(Point from, Point to)
     {
         var text = MainTextShown;
-        if (text.Length == 0)
+        if (text.Length == 0 || _wordsCovered)
             return null;
 
         // Painting a selection rebuilds the text, and finding the letter
@@ -885,11 +893,12 @@ public partial class SlideView : UserControl
     private void OnStateChanged(OutputState previous)
     {
         // Clearing the words (or covering them with the logo) takes them off
-        // the way they would leave for the next slide. Black has its own fade.
+        // with the theme's exit. Black has its own fade.
+        var exit = TextTransitions.Exit(CurrentTheme);
         var leaving = AnimateTransitions
             && previous == OutputState.Content
             && State is OutputState.Clear or OutputState.Logo
-                ? CopyOfText()
+                ? CopyOfText(exit)
                 : null;
 
         var contentVisible = State == OutputState.Content ? Visibility.Visible : Visibility.Hidden;
@@ -914,11 +923,13 @@ public partial class SlideView : UserControl
 
             if (State == OutputState.Content)
             {
-                TransitionIn(TextLayer);
-                TransitionIn(ExtraBoxLayer);
+                // Back from Clear, Black or Logo: no words were in sight.
+                var entrance = TextTransitions.Entrance(CurrentTheme);
+                TransitionIn(TextLayer, entrance);
+                TransitionIn(ExtraBoxLayer, entrance);
             }
             if (leaving is not null)
-                TransitionOut(leaving);
+                TransitionOut(leaving, exit);
         }
         else
         {
@@ -986,7 +997,8 @@ public partial class SlideView : UserControl
     /// The countdown redraws once a second while it is up, and the timer is
     /// only alive during that time — every preview box on the operator's
     /// screen is one of these controls, and none of them should be waking up
-    /// every second for a screen nobody asked for.
+    /// every second for a screen nobody asked for. One that goes only to the
+    /// stream («Sólo OBS») is drawn here as if there were none.
     /// </summary>
     private void OnCountdownChanged()
     {
@@ -995,7 +1007,7 @@ public partial class SlideView : UserControl
 
         var version = ++_countdownVersion;
 
-        if (Countdown is null)
+        if (Countdown is not { OnScreen: true })
         {
             _countdownTicker.Stop();
 
@@ -1017,13 +1029,18 @@ public partial class SlideView : UserControl
             return;
         }
 
+        // Paused, extended or restyled while it is up: it changes in place,
+        // without fading in again.
+        var wasUp = CountdownLayer.Visibility == Visibility.Visible && CountdownLayer.Opacity > 0.99;
+
         // Quarter-second ticks rather than one-second ones: on a full second
         // the displayed number and the clock drift apart just enough to make
         // the last seconds stutter.
         _countdownTicker.Start();
+        ApplyCountdownStyle(Countdown.Style);
         RenderCountdown();
 
-        if (AnimateTransitions)
+        if (AnimateTransitions && !wasUp)
         {
             FadeIn(CountdownLayer);
         }
@@ -1036,9 +1053,48 @@ public partial class SlideView : UserControl
 
     private int _countdownVersion;
 
+    /// <summary>Typefaces, colours, glow and box of the countdown's style.</summary>
+    private void ApplyCountdownStyle(CountdownStyle style)
+    {
+        style = style.Normalized();
+        CountdownHeading.FontFamily = new FontFamily(style.HeadingFont);
+        CountdownHeading.Foreground = Brush(style.HeadingColor, Brushes.White);
+        CountdownClock.FontFamily = new FontFamily(style.ClockFont);
+        CountdownClock.Foreground = Brush(style.ClockColor, Brushes.White);
+        CountdownClock.FontWeight = style.ClockBold ? FontWeights.SemiBold : FontWeights.Light;
+
+        var glow = ColorOf(style.GlowColor, Colors.Black);
+        if (CountdownHeading.Effect is DropShadowEffect headingGlow)
+            headingGlow.Color = glow;
+        if (CountdownClock.Effect is DropShadowEffect clockGlow)
+            clockGlow.Color = glow;
+
+        CountdownPanel.Background = style.Panel
+            ? new SolidColorBrush(Color.FromArgb(0xB8, 0x0C, 0x10, 0x18))
+            : Brushes.Transparent;
+        CountdownPanel.Padding = style.Panel ? new Thickness(90, 50, 90, 60) : new Thickness(0);
+        _countdownScale = style.ClockScale;
+        _countdownUppercase = style.Uppercase;
+
+        static Color ColorOf(string hex, Color fallback)
+        {
+            try { return (Color)ColorConverter.ConvertFromString(hex); }
+            catch (FormatException) { return fallback; }
+        }
+
+        static Brush Brush(string hex, Brush fallback)
+        {
+            try { return new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)); }
+            catch (FormatException) { return fallback; }
+        }
+    }
+
+    private double _countdownScale = 1;
+    private bool _countdownUppercase;
+
     private void RenderCountdown()
     {
-        if (Countdown is not { } countdown)
+        if (Countdown is not { OnScreen: true } countdown)
             return;
 
         CountdownLayer.Visibility = Visibility.Visible;
@@ -1047,7 +1103,8 @@ public partial class SlideView : UserControl
 
         // Once it hits zero the heading has nothing left to introduce, and
         // leaving it up reads as one sentence: "Empezamos en ¡Bienvenidos!".
-        CountdownHeading.Text = countdown.Heading ?? string.Empty;
+        var heading = countdown.Heading ?? string.Empty;
+        CountdownHeading.Text = _countdownUppercase ? heading.ToUpper(CultureInfo.CurrentCulture) : heading;
         CountdownHeading.Visibility = finished || string.IsNullOrWhiteSpace(countdown.Heading)
             ? Visibility.Collapsed
             : Visibility.Visible;
@@ -1058,7 +1115,7 @@ public partial class SlideView : UserControl
 
         // A closing message ("¡Bienvenidos!") is words, not digits: at the
         // clock's size it would run off both sides of the screen.
-        CountdownClock.FontSize = finished ? 150 : 260;
+        CountdownClock.FontSize = finished ? 150 : 260 * _countdownScale;
         CountdownClock.TextWrapping = finished ? TextWrapping.Wrap : TextWrapping.NoWrap;
         CountdownClock.MaxWidth = finished ? CanvasWidth - 220 : double.PositiveInfinity;
     }
@@ -1129,22 +1186,17 @@ public partial class SlideView : UserControl
         element.BeginAnimation(OpacityProperty, fade);
     }
 
-    // ── Transición entre diapositivas ────────────────────────────
-
-    private SlideTransition EffectiveTransition => CurrentTheme.Transition;
-
-    /// <summary>Clamped: a transition longer than five seconds outlasts the change it covers.</summary>
-    private double EffectiveTransitionMs => Math.Clamp(CurrentTheme.TransitionMs, 0, 5000);
+    // ── Transiciones del texto ───────────────────────────────────
 
     /// <summary>
     /// Brings the words in the way the theme asks. Each theme carries its own,
     /// so a church can have the songs fade and the Bible cut — reading a verse
     /// is a different act from following a lyric.
     /// </summary>
-    private void TransitionIn(FrameworkElement element)
+    private void TransitionIn(FrameworkElement element, TextMove how)
     {
-        var duration = TimeSpan.FromMilliseconds(EffectiveTransitionMs);
-        var transition = EffectiveTransition;
+        var duration = TimeSpan.FromMilliseconds(how.Milliseconds);
+        var transition = how.Kind;
 
         // Whatever an earlier transition left behind has to go, or a theme
         // switched mid-service would keep sliding a slide that should cut.
@@ -1152,7 +1204,7 @@ public partial class SlideView : UserControl
         element.RenderTransform = System.Windows.Media.Transform.Identity;
         element.Opacity = 1;
 
-        if (transition == SlideTransition.None || EffectiveTransitionMs <= 0)
+        if (how.IsCut)
             return;
 
         var ease = new QuadraticEase { EasingMode = EasingMode.EaseOut };
@@ -1197,16 +1249,16 @@ public partial class SlideView : UserControl
     }
 
     /// <summary>
-    /// A still copy of the words on screen, to take them off with the same
-    /// movement the next ones arrive with. Null when there is nothing to see
-    /// leave, or when the theme cuts.
+    /// A still copy of the words on screen, to take them off with
+    /// <paramref name="how"/>. Null when there is nothing to see leave, or
+    /// when it is a cut.
     /// </summary>
-    private FrameworkElement? CopyOfText()
+    private FrameworkElement? CopyOfText(TextMove how)
     {
         if (TextLayer.Visibility != Visibility.Visible
+            || _wordsCovered // nobody sees them leave from under a name plate
             || MainText.Inlines.Count == 0
-            || EffectiveTransition == SlideTransition.None
-            || EffectiveTransitionMs <= 0)
+            || how.IsCut)
             return null;
 
         try
@@ -1231,18 +1283,18 @@ public partial class SlideView : UserControl
     /// opposite way to the arrival (out to the left, up, or shrinking a
     /// little), then goes away.
     /// </summary>
-    private void TransitionOut(FrameworkElement copy)
+    private void TransitionOut(FrameworkElement copy, TextMove how)
     {
-        var duration = TimeSpan.FromMilliseconds(EffectiveTransitionMs);
+        var duration = TimeSpan.FromMilliseconds(how.Milliseconds);
         var ease = new QuadraticEase { EasingMode = EasingMode.EaseIn };
 
-        RootCanvas.Children.Insert(RootCanvas.Children.IndexOf(TextLayer) + 1, copy);
+        WordsLayer.Children.Insert(WordsLayer.Children.IndexOf(TextLayer) + 1, copy);
 
         var fade = new DoubleAnimation(copy.Opacity, 0, duration) { EasingFunction = ease };
-        fade.Completed += (_, _) => RootCanvas.Children.Remove(copy);
+        fade.Completed += (_, _) => WordsLayer.Children.Remove(copy);
 
         copy.RenderTransformOrigin = new Point(0.5, 0.5);
-        switch (EffectiveTransition)
+        switch (how.Kind)
         {
             case SlideTransition.SlideLeft:
             {

@@ -24,7 +24,7 @@ texto: Sale con el tema de las canciones. Si querés otra letra sólo para el te
 señalar: QuickTextButton
 abrir: herramienta:TabQuick
 titulo: Proyectalo
-texto: Con «Proyectar ▶» (o Ctrl+Enter) va a la pantalla en lugar de la letra o el versículo. Para sacarlo, usá Clear (F2) o proyectá otra cosa.
+texto: Con «Proyectar ▶» (o Ctrl+Enter) va a la pantalla en lugar de la letra o el versículo. Sobre una imagen o un video en primer plano, el fondo queda negro. Clear (F2) lo saca y vuelve lo que había.
 
 [paso]
 señalar: OverlayTextBox
@@ -55,3 +55,9 @@ señalar: LiveView
 abrir: herramienta:TabOverlay
 titulo: Mirá cómo quedó
 texto: El recuadro LIVE muestra lo que está saliendo. El aviso al pie también llega a la pantalla de escenario, en los diseños «Cantantes» y «Predicador».
+
+[paso]
+señalar: OverlayStreamBox
+abrir: herramienta:TabOverlay
+titulo: ¿Y en la transmisión?
+texto: Si transmitís con OBS o vMix, tildá «📡 Sale en la transmisión» para que se vea ahí. El texto rápido tiene la misma casilla en su pestaña. Las dos vienen destildadas.

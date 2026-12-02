@@ -11,8 +11,10 @@
         <converters:InverseBooleanConverter x:Key="InverseBool"/>
         <converters:NonZeroToBooleanConverter x:Key="NonZeroToBool"/>
         <converters:IndexMatchConverter x:Key="IndexIs"/>
+        <converters:BibleBookBrushConverter x:Key="BookBrush"/>
         <converters:TabMutedToVisibilityConverter x:Key="TabMutedToVis"/>
         <converters:FirstNonNullConverter x:Key="FirstNonNull"/>
+        <converters:ChosenOrDefaultConverter x:Key="ChosenOrDefault"/>
 
         <!-- Diseño de aprendizaje o avanzado (MainWindow.Hints.cs cambia estos
              dos al elegirlo): con los atajos a la vista, o sin ellos y con menos

@@ -15,7 +15,7 @@ Hay cuatro tipos de cosas, cada una en su sección:
 ## 1. Para probar (lo prueba Alexis)
 
 Una sola lista numerada con **todo lo que todavía no probaste o de lo que no diste tu opinión**,
-sea de la versión que sea. Va primero lo más nuevo (lo de la 1.5.0), después lo de versiones
+sea de la versión que sea. Va primero lo más nuevo (lo de la 1.6.0), después lo de versiones
 anteriores. Cuando pruebes algo, decile a Claude el número («el 7 anduvo, el 12 falla así…») y
 pasa a **Ya probado**, más abajo.
 
@@ -35,6 +35,9 @@ probarlos.
 - (Hecho al publicar) La página `sitio/cargar-canciones.html` ya dice «➕ Agregar».
 
 ### Ya probado
+
+- **1.6.0, probada por Alexis entre el 30/11 y el 2/12** con los instaladores `1.6.0-prueba.1` a
+  `.6`: tandas 1 a 10, himnario, importación de PowerPoint, cuenta regresiva y barra achicable.
 
 - **Prueba.13, probada por Alexis el 26/11:** tutoriales, ícono de las carpetas que van encima de todo
   y «Dividir» en la computadora y el celular: perfecto.
@@ -105,8 +108,8 @@ Para no mezclarlo con lo que falta. Lo probaste vos, salvo donde dice «Claude»
     - la Biblia XML de prueba.
   - **Decidido (19/11):** la placa no se ve sobre un YouTube en la salida (el video la tapa; en el
     EN VIVO y en OBS sí se ve). Se deja así.
-  - **Decidido:** placa y letra a la vez se deja así; cada uno la acomoda con «Desde abajo» del
-    estilo o con el diseño de la letra.
+  - ~~**Decidido:** placa y letra a la vez se deja así.~~ Reemplazado el 30/11: la placa ya no tapa
+    la letra ni la Biblia (tanda 2 de `plan-tandas-formulario.md`).
 - **Pedidos de GitHub #32 y #37 (Claude, 19/11):**
   - orden trabado y destrabado;
   - Ctrl+Z / Ctrl+Y;
@@ -619,7 +622,9 @@ iglesia (11:22–12:53): ningún error ni cierre.
   - El error de importar el XML de Beblia (marca BOM al principio del archivo) ya está arreglado
     (commit `68f6030`).
 
-- **Importar Biblias de e-Sword (.bblx)** (pedido del formulario, 20/11/2026). Que cada iglesia
+- **Descartado el 30/11/2026 (Alexis: no se va a hacer).** Los pedidos nuevos del formulario y su
+  orden están en [plan-tandas-formulario.md](plan-tandas-formulario.md).
+  **Importar Biblias de e-Sword (.bblx)** (pedido del formulario, 20/11/2026). Que cada iglesia
   pueda traer las Biblias que ya tiene en e-Sword. Ojo: muchas de esas versiones tienen derechos
   de autor, así que **no se ofrecen para bajar** en «Bajar Biblias»; sólo las importa cada uno
   con su archivo, como pasa hoy con el JSON y el XML.

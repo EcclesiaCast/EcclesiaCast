@@ -102,11 +102,41 @@ public sealed partial class MainViewModel
     /// screen as the band sees it (true). Remembered between services.
     /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(PreviewIsStage))]
+    [NotifyPropertyChangedFor(nameof(PreviewIsStage), nameof(PreviewIsNext), nameof(SplitPreviewMode))]
     private bool _previewShowsStage;
 
     partial void OnPreviewShowsStageChanged(bool value) =>
         _settings.Set(PreviewShowsStageKey, value ? "1" : "0");
+
+    private const string PreviewShowsBroadcastKey = "layout.preview.broadcast";
+
+    /// <summary>
+    /// With the boxes split, the PREVIEW box shows the stream (the page OBS
+    /// loads) instead of the next slide or the stage. Wins over
+    /// <see cref="PreviewShowsStage"/>. Remembered between services.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewIsStage), nameof(PreviewIsBroadcast), nameof(PreviewIsNext), nameof(SplitPreviewMode))]
+    private bool _previewShowsBroadcast;
+
+    partial void OnPreviewShowsBroadcastChanged(bool value)
+    {
+        _settings.Set(PreviewShowsBroadcastKey, value ? "1" : "0");
+        UpdateBroadcastPreview();
+    }
+
+    /// <summary>What the split PREVIEW box shows: 0 = Siguiente, 1 = Escenario, 2 = Transmisión.</summary>
+    public int SplitPreviewMode
+    {
+        get => PreviewShowsBroadcast ? 2 : PreviewShowsStage ? 1 : 0;
+        set
+        {
+            PreviewShowsBroadcast = value == 2;
+            if (value != 2)
+                PreviewShowsStage = value == 1;
+            OnPropertyChanged();
+        }
+    }
 
     // ── LIVE, PREVIEW and stage in one box ──
     // The operator window can show the three as tabs of a single box (the
@@ -117,13 +147,18 @@ public sealed partial class MainViewModel
     /// <summary>LIVE, PREVIEW and the stage view are tabs of one box.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsOutputSplit), nameof(ShowLivePanel), nameof(ShowPreviewPanel),
-        nameof(PreviewIsStage), nameof(ShowTransportInPreview))]
+        nameof(PreviewIsStage), nameof(PreviewIsBroadcast), nameof(PreviewIsNext), nameof(ShowTransportInPreview))]
     private bool _isOutputMerged = true;
 
-    /// <summary>The tab on show while merged: 0 = LIVE, 1 = PREVIEW, 2 = ESCENARIO.</summary>
+    /// <summary>The tab on show while merged: 0 = LIVE, 1 = PREVIEW, 2 = ESCENARIO, 3 = TRANSMISIÓN.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowLivePanel), nameof(ShowPreviewPanel), nameof(PreviewIsStage))]
+    [NotifyPropertyChangedFor(nameof(ShowLivePanel), nameof(ShowPreviewPanel), nameof(PreviewIsStage),
+        nameof(PreviewIsBroadcast), nameof(PreviewIsNext))]
     private int _mergedTab;
+
+    partial void OnMergedTabChanged(int value) => UpdateBroadcastPreview();
+
+    partial void OnIsOutputMergedChanged(bool value) => UpdateBroadcastPreview();
 
     public bool IsOutputSplit => !IsOutputMerged;
 
@@ -136,7 +171,56 @@ public sealed partial class MainViewModel
     /// The PREVIEW box shows the stage screen instead of the next slide: the
     /// ESCENARIO tab when merged, the Siguiente / Escenario toggle when split.
     /// </summary>
-    public bool PreviewIsStage => IsOutputMerged ? MergedTab == 2 : PreviewShowsStage;
+    public bool PreviewIsStage => IsOutputMerged ? MergedTab == 2 : PreviewShowsStage && !PreviewShowsBroadcast;
+
+    /// <summary>
+    /// The PREVIEW box shows the stream as OBS sees it (the page of
+    /// «/salida»): the TRANSMISIÓN tab when merged, the Transmisión toggle when split.
+    /// </summary>
+    public bool PreviewIsBroadcast => IsOutputMerged ? MergedTab == 3 : PreviewShowsBroadcast;
+
+    /// <summary>The PREVIEW box shows the slide that comes next.</summary>
+    public bool PreviewIsNext => !PreviewIsStage && !PreviewIsBroadcast;
+
+    /// <summary>
+    /// The address the TRANSMISIÓN view loads: the page with everything, as
+    /// OBS loads it. Null while the view is not on show, so the page stops
+    /// asking the server (three times a second) and its videos stop.
+    /// </summary>
+    [ObservableProperty]
+    private string? _broadcastPreviewAddress;
+
+    /// <summary>
+    /// Points the TRANSMISIÓN view at the stream, or away from it. Showing it
+    /// turns the server on if it was off and leaves it on, as «Salida para OBS
+    /// o vMix…» does: without it there is no page to show.
+    /// </summary>
+    private void UpdateBroadcastPreview()
+    {
+        // The Multivista window (tanda 10) shows the same page, with its own view.
+        var inBox = ShowPreviewPanel && PreviewIsBroadcast;
+        if (!inBox && !IsMultiviewOpen)
+        {
+            BroadcastPreviewAddress = null;
+            MultiviewBroadcastAddress = null;
+            return;
+        }
+
+        if (!StartRemote())
+        {
+            BroadcastPreviewAddress = null;
+            MultiviewBroadcastAddress = null;
+            Notice.Show(
+                "Puede que otro programa los esté usando.",
+                "No se pudo abrir ningún puerto para ver la transmisión",
+                NoticeKind.Warning);
+            return;
+        }
+
+        // «localhost»: the same address OBS on this computer uses.
+        BroadcastPreviewAddress = inBox ? _remote!.BroadcastAddress : null;
+        MultiviewBroadcastAddress = IsMultiviewOpen ? _remote!.BroadcastAddress : null;
+    }
 
     /// <summary>
     /// The video controls follow the video, not the LIVE tab: with the box

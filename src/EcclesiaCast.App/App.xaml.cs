@@ -63,6 +63,10 @@ public partial class App : Application
                 Path.Combine(appDataDir, "logs", "ecclesiacast-.log"),
                 rollingInterval: RollingInterval.Day,
                 retainedFileCountLimit: 14)
+            // Errors also go, without names of files or songs, to what the usage summary reads.
+            .WriteTo.Sink(
+                new ErrorJournalSink(new ErrorJournal(ErrorJournalSink.FilePath(appDataDir)), AppInfo.Version),
+                Serilog.Events.LogEventLevel.Error)
             .CreateLogger();
 
         // The loading screen goes up first, before the slow parts (database,
@@ -216,6 +220,7 @@ public partial class App : Application
         ColorPickerHelper.Settings = settings;
         TransitionSettings.Load(settings);
         BroadcastStyleSettings.Load(settings);
+        BroadcastTransitionSettings.Load(settings);
         FloatingOutputSettings.Load(settings);
         NamePlateStyleSettings.Load(settings);
         mainWindow.AttachLayoutPersistence(settings);
@@ -226,6 +231,9 @@ public partial class App : Application
         var crashMarker = new CrashMarker(appDataDir);
         var lastRunCrashed = crashMarker.Begin();
         _crashMarker = crashMarker;
+        FeedbackCoordinator.LastRunCrashed = lastRunCrashed;
+        if (lastRunCrashed)
+            Log.Warning("La vez anterior el programa no se cerró bien");
         SessionEnding += (_, _) => crashMarker.End();
 
         // The splash was the first window opened, so WPF took it for the main

@@ -175,6 +175,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
 
     /// <summary>What is being prepared; the Preview box binds to it.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewShownSlide))]
     private SlideContent? _previewSlide;
 
     [ObservableProperty]
@@ -428,21 +429,21 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         LoadSlidesOrderLock();
         LoadNamePlates();
         SyncBibleSplit();
+        LoadPreviewBeforeProject();
         LoadLowPerformance();
         LoadOutputVolume();
         LoadMeetingSections();
         Slides.CollectionChanged += (_, _) =>
         {
-            HasSlides = Slides.Count > 0;
-            IsSongOpen = Slides.Any(s => s.SectionId != 0);
-            IsBibleOpen = Slides.Any(s => s.Verses is not null);
-            UpdateBibleBackgroundLabel();
+            if (!_slidesBatch)
+                RefreshSlideFlags();
         };
         UpdateStateFlags();
         RefreshDisplays();
         LoadSongs();
         IsBibleVersionsExpanded = _settings.Get(BibleVersionsExpandedKey) == "1";
         IsBibleGridView = _settings.Get(BibleGridViewKey) == "1";
+        LoadBibleSection();
         LoadBibleGridFormat();
 
         // The Bibles the installer left, before anything reads the library:
@@ -461,7 +462,9 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         StageNotesText = _settings.Get(StageNotesKey) ?? string.Empty;
         QuickTextFont = _settings.Get(QuickTextFontKey) ?? string.Empty;
         LoadOverlayStyle();
+        LoadBroadcastContent();
         _previewShowsStage = _settings.Get(PreviewShowsStageKey) == "1";
+        _previewShowsBroadcast = _settings.Get(PreviewShowsBroadcastKey) == "1";
         RestoreRemote();
         _ = RefreshVideoThumbnailsAsync();
 

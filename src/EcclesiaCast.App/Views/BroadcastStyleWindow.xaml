@@ -1,6 +1,7 @@
 <Window x:Class="EcclesiaCast.App.Views.BroadcastStyleWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:EcclesiaCast.App.Controls"
         Title="Estilos de la transmisión"
         Width="1120" Height="740" MinWidth="900" MinHeight="600"
         ShowInTaskbar="False"
@@ -83,8 +84,108 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Controles -->
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+            <!-- Controles: el formato de la capa o sus transiciones -->
+            <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                <RadioButton x:Name="PartFormat" Content="Formato" GroupName="Part" IsChecked="True"
+                             Style="{StaticResource TabButton}" Padding="12,4" FontSize="12" Checked="Part_Checked"
+                             ToolTip="Dónde va la letra, la placa, los colores y el fondo de esta capa"/>
+                <RadioButton x:Name="PartTransitions" Content="Transiciones" GroupName="Part" Margin="2,0,0,0"
+                             Style="{StaticResource TabButton}" Padding="12,4" FontSize="12" Checked="Part_Checked"
+                             ToolTip="Cómo entra, cambia y se va la letra de esta capa en OBS o vMix"/>
+            </StackPanel>
+            <Grid>
+            <ScrollViewer x:Name="TransitionsPart" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0"
+                          Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource FieldLabel}" TextWrapping="Wrap"
+                               Text="Cómo entra, cambia y se va la letra de esta capa en OBS o vMix, en segundos. Con 0 corta de golpe. Son aparte de las del proyector. Las placas de nombre usan el movimiento de su estilo."/>
+
+                    <!-- Plantillas listas: un clic las pone en las tres y las muestra en la vista previa -->
+                    <TextBlock Style="{StaticResource Section}" Text="Plantillas listas" Margin="0,14,0,2"/>
+                    <TextBlock Style="{StaticResource FieldLabel}" TextWrapping="Wrap" Margin="0,0,0,6"
+                               Text="Un clic pone la entrada, el cambio y la salida, y las muestra en la vista previa. Después se retocan abajo."/>
+                    <UniformGrid x:Name="TransitionPresetPanel" Columns="3"/>
+
+                    <TextBlock Style="{StaticResource Section}" Text="Letra"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="70"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Entrada" FontSize="12" Foreground="White"
+                                   ToolTip="Cuando aparece letra donde no había"/>
+                        <ComboBox x:Name="EnterEffect" Grid.Column="1" FontSize="12" Margin="0,3,8,3"
+                                  SelectionChanged="Transition_Changed"/>
+                        <controls:NumericField x:Name="EnterSeconds" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                               ValueChanged="Transition_Changed"/>
+                        <TextBlock Grid.Column="3" Text="s" Margin="6,0,0,0" Style="{StaticResource FieldLabel}"/>
+
+                        <TextBlock Grid.Row="1" Style="{StaticResource FieldLabel}" Text="Cambio" FontSize="12" Foreground="White"
+                                   ToolTip="De un versículo, una estrofa o un texto al siguiente"/>
+                        <ComboBox x:Name="ChangeEffect" Grid.Row="1" Grid.Column="1" FontSize="12" Margin="0,3,8,3"
+                                  SelectionChanged="Transition_Changed"/>
+                        <controls:NumericField x:Name="ChangeSeconds" Grid.Row="1" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                               ValueChanged="Transition_Changed"/>
+                        <TextBlock Grid.Row="1" Grid.Column="3" Text="s" Margin="6,0,0,0" Style="{StaticResource FieldLabel}"/>
+
+                        <TextBlock Grid.Row="2" Style="{StaticResource FieldLabel}" Text="Salida" FontSize="12" Foreground="White"
+                                   ToolTip="Cuando la letra se va y no viene otra (Clear, Black, Logo, una imagen)"/>
+                        <ComboBox x:Name="ExitEffect" Grid.Row="2" Grid.Column="1" FontSize="12" Margin="0,3,8,3"
+                                  SelectionChanged="Transition_Changed"/>
+                        <controls:NumericField x:Name="ExitSeconds" Grid.Row="2" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                               ValueChanged="Transition_Changed"/>
+                        <TextBlock Grid.Row="2" Grid.Column="3" Text="s" Margin="6,0,0,0" Style="{StaticResource FieldLabel}"/>
+                    </Grid>
+                    <TextBlock x:Name="TransitionsHint" Style="{StaticResource FieldLabel}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+
+                    <!-- Sólo en Anuncios: lo que no es letra se funde con un solo tiempo -->
+                    <StackPanel x:Name="AnnouncementsTimes">
+                        <TextBlock Style="{StaticResource Section}" Text="Imágenes, videos y avisos"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Imágenes y videos" FontSize="12" Foreground="White"/>
+                            <controls:NumericField x:Name="MediaSeconds" Grid.Column="1" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                                   ValueChanged="Transition_Changed"/>
+                            <TextBlock Grid.Column="2" Text="s" Margin="6,0,0,0" Style="{StaticResource FieldLabel}"/>
+                        </Grid>
+                        <TextBlock Style="{StaticResource FieldLabel}" TextWrapping="Wrap" Margin="0,2,0,8"
+                                   Text="Se funden al aparecer, al cambiar y al irse."/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Aviso al pie y cuenta regresiva" FontSize="12" Foreground="White"/>
+                            <controls:NumericField x:Name="OverlaySeconds" Grid.Column="1" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                                   ValueChanged="Transition_Changed"/>
+                            <TextBlock Grid.Column="2" Text="s" Margin="6,0,0,0" Style="{StaticResource FieldLabel}"/>
+                        </Grid>
+                        <TextBlock Style="{StaticResource FieldLabel}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                   Text="Se funden al aparecer y al irse. Salen en la capa de anuncios y en la dirección con todo."/>
+                    </StackPanel>
+
+                    <Button Content="▶  Ver cómo queda" Style="{StaticResource DarkButton}" Padding="14,7" Margin="0,16,0,0"
+                            HorizontalAlignment="Left" Click="PlayTransitions_Click"
+                            ToolTip="Muestra en la vista previa la entrada, el cambio y la salida"/>
+                    <TextBlock Style="{StaticResource FieldLabel}" TextWrapping="Wrap" Margin="0,12,0,0"
+                               Text="Al guardar, OBS y vMix las toman solos. Con «&amp;formato=no» en la dirección todo corta de golpe."/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer x:Name="FormatPart" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
                 <StackPanel>
                     <CheckBox x:Name="FollowCheck" Content="Igual que en el proyector"
                               ToolTip="Esta capa usa el diseño de la diapositiva, como antes. Apaga todo lo demás."
@@ -332,6 +433,8 @@
                     </StackPanel>
                 </StackPanel>
             </ScrollViewer>
+            </Grid>
+            </DockPanel>
 
             <!-- Vista previa -->
             <Grid Grid.Column="2">
@@ -356,7 +459,7 @@
         <DockPanel Grid.Row="2" Margin="0,14,0,0">
             <Button DockPanel.Dock="Left" Content="Volver a los de fábrica" Style="{StaticResource DarkButton}"
                     Padding="14,8" Click="Defaults_Click"
-                    ToolTip="Sólo de la pestaña que tenés abierta"/>
+                    ToolTip="Sólo de lo que tenés abierto: el formato o las transiciones de esta capa"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="Cancelar" Style="{StaticResource DarkButton}" IsCancel="True" Padding="20,8"/>
                 <Button Content="Guardar" Style="{StaticResource AccentButton}" IsDefault="True"

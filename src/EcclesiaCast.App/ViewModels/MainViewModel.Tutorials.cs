@@ -26,6 +26,10 @@ public sealed partial class MainViewModel
                 var import = new Views.SongImportWindow(_songSaver, _settings) { Owner = owner };
                 import.Loaded += (_, _) => import.ChooseHolyrics();
                 return import;
+            case TourActions.SongImportPowerPoint:
+                var presentations = new Views.SongImportWindow(_songSaver, _settings) { Owner = owner };
+                presentations.Loaded += (_, _) => presentations.ChoosePowerPoint();
+                return presentations;
             case TourActions.Broadcast when StartRemote():
                 return new Views.BroadcastWindow(_remote!, _settings, newPin => _settings.Set(RemoteObsPinKey, newPin)) { Owner = owner };
             case TourActions.Remote when StartRemote():

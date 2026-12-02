@@ -557,7 +557,7 @@ public sealed partial class MainViewModel
         switch (item.Type)
         {
             case PlaylistItemType.Song:
-                IsBibleTabActive = false;
+                SetTabFromNavigation(false);
                 var song = Songs.FirstOrDefault(s => s.Id == item.SongId);
 
                 // The song list may be filtered by whatever was searched last;
@@ -584,7 +584,7 @@ public sealed partial class MainViewModel
                 break;
 
             case PlaylistItemType.BiblePassage:
-                IsBibleTabActive = true;
+                SetTabFromNavigation(true);
                 var option = BibleVersionOptions.FirstOrDefault(o => o.Info.Id == item.BibleVersionId);
                 if (option is not null && PrimaryVersion?.Id != option.Info.Id)
                     SelectSoloVersion(option);

@@ -11,6 +11,7 @@ public class OutputChannelTests
     [InlineData("/salida/biblia", OutputChannel.Bible)]
     [InlineData("/salida/canciones", OutputChannel.Songs)]
     [InlineData("/salida/anuncios", OutputChannel.Announcements)]
+    [InlineData("/salida/placas", OutputChannel.Plates)]
     [InlineData("/SALIDA/Biblia/", OutputChannel.Bible)]
     [InlineData("/salida/biblia?pin=1234", OutputChannel.Bible)]
     public void Every_page_of_the_stream_belongs_to_its_channel(string path, OutputChannel expected)
@@ -39,7 +40,7 @@ public class OutputChannelTests
     [Fact]
     public void The_name_of_a_channel_in_the_query_reads_back_as_the_same_channel()
     {
-        foreach (var channel in new[] { OutputChannel.Bible, OutputChannel.Songs, OutputChannel.Announcements })
+        foreach (var channel in Enum.GetValues<OutputChannel>().Where(c => c != OutputChannel.All))
             Assert.Equal(channel, OutputChannels.FromName(OutputChannels.Name(channel)));
 
         Assert.Equal(OutputChannel.All, OutputChannels.FromName(null));
@@ -90,5 +91,39 @@ public class OutputChannelTests
         Assert.True(OutputChannels.ShowsOverlays(OutputChannel.Announcements));
         Assert.False(OutputChannels.ShowsOverlays(OutputChannel.Bible));
         Assert.False(OutputChannels.ShowsOverlays(OutputChannel.Songs));
+        Assert.False(OutputChannels.ShowsOverlays(OutputChannel.Plates));
+    }
+
+    [Theory]
+    [InlineData(OutputChannel.All, true, false)]
+    [InlineData(OutputChannel.Plates, true, false)]
+    [InlineData(OutputChannel.Bible, false, true)]
+    [InlineData(OutputChannel.Songs, false, true)]
+    [InlineData(OutputChannel.Announcements, false, true)]
+    public void A_page_either_draws_the_plate_or_keeps_its_words_back_under_it(
+        OutputChannel channel, bool draws, bool covered)
+    {
+        Assert.Equal(draws, OutputChannels.DrawsPlate(channel));
+        Assert.Equal(covered, OutputChannels.CoveredByPlate(channel));
+    }
+
+    [Fact]
+    public void The_page_of_the_plates_shows_nothing_else()
+    {
+        foreach (var source in Enum.GetValues<OnAirSource>())
+            Assert.False(OutputChannels.Shows(OutputChannel.Plates, source));
+    }
+
+    [Theory]
+    [InlineData(OnAirSource.Song, true)]
+    [InlineData(OnAirSource.Bible, true)]
+    [InlineData(OnAirSource.QuickText, true)]
+    [InlineData(OnAirSource.Media, false)]
+    [InlineData(OnAirSource.Presentation, false)]
+    [InlineData(OnAirSource.Web, false)]
+    [InlineData(OnAirSource.None, false)]
+    public void Something_alone_on_the_screen_brings_no_words_with_it(OnAirSource source, bool words)
+    {
+        Assert.Equal(words, OutputChannels.HasWords(source));
     }
 }

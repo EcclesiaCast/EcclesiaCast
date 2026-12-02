@@ -6,7 +6,7 @@ orden: 7
 [paso]
 señalar: ToolsTabs
 titulo: Las herramientas de texto
-texto: Abajo a la derecha están las herramientas para escribir en pantalla: texto rápido, aviso al pie, placas, resaltar, notas, música y tiempos. Cada una es una pestaña.
+texto: Abajo a la derecha están las herramientas para escribir en pantalla: texto rápido, aviso al pie, placas, resaltar, notas, música y tiempos. Cada una es una pestaña. La línea de arriba se arrastra para darles más o menos alto.
 
 [paso]
 señalar: TabPlates
@@ -24,16 +24,22 @@ texto: Escribí el nombre, por ejemplo «Pastor Juan Pérez», y si querés un c
 señalar: ToolsPanel
 abrir: herramienta:TabPlates
 titulo: Diseñá su estilo
-texto: «✏ Diseñar…» cambia colores, tamaño, letras, lugar y cómo entra y sale. Hay una opción para que se vea sólo en la transmisión (OBS), no en el proyector.
+texto: «✏ Diseñar…» cambia colores, tamaño, letras, lugar y cómo entra y sale.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Sólo para la transmisión
+texto: Tildá «Esta placa sólo en la transmisión» para que salga en OBS y no en el proyector. «Todas sólo en la transmisión», arriba de la lista, lo hace con todas. Se ve en la pestaña TRANSMISIÓN, al lado de LIVE.
 
 [paso]
 señalar: ToolsPanel
 abrir: herramienta:TabPlates
 titulo: Cuánto dura
-texto: En «Dura» elegís si queda hasta quitarla o se va sola a los 5, 10 o 15 segundos. Con «Mostrar» (o Enter en el nombre) sale; con «Quitar» se va.
+texto: En «Dura» elegís cuánto queda. «Mostrar» (o Enter en el nombre) la saca a pantalla y la letra se esconde hasta que se va: con «Quitar», Clear, Black, Logo o al proyectar otra cosa.
 
 [paso]
 señalar: ToolsPanel
 abrir: herramienta:TabPlates
 titulo: Guardadas para la próxima
-texto: Cada placa que mostrás queda en la lista «Guardadas». La próxima vez, doble clic y sale al instante. Con 🗑 borrás las que ya no uses.
+texto: Quedan en «Guardadas», en tu orden: arrastralas para acomodarlas. Doble clic la muestra, ✏ la cambia y 🗑 la borra. «Limpiar» vacía los campos sin borrar ninguna.

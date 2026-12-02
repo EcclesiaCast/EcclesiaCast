@@ -1,4 +1,5 @@
 using System.Net;
+using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Core.Feedback;
 using EcclesiaCast.Core.Tests.Updates;
 
@@ -103,6 +104,16 @@ public class FeedbackTests : IDisposable
         Assert.Equal("2026-11-02", settings.Values["usage.first"]);
     }
 
+    private static readonly ComputerInfo Computer = new(
+        "Intel Core i5-8250U  ",
+        8,
+        8L * 1024 * 1024 * 1024,
+        ["Intel UHD Graphics 620 (controlador 31.0.101.2111)"],
+        [
+            new DisplayInfo(@"\.\DISPLAY1", 0, 0, 1920, 1080, true),
+            new DisplayInfo(@"\.\DISPLAY2", 1920, 0, 1280, 720, false),
+        ]);
+
     [Fact]
     public void Summary_has_the_numbers_and_nothing_of_the_library()
     {
@@ -111,23 +122,48 @@ public class FeedbackTests : IDisposable
         stats.RecordStart();
         stats.AddMinutes(30);
 
-        var text = stats.BuildSummary("1.1.0", "Windows 11", 12, ["[ERR] algo falló"]);
+        var error = new ErrorEntry(new DateTime(2026, 11, 2, 10, 5, 0), false, "1.1.0", "algo falló", ["Tipo: System.Exception"]);
+        var text = stats.BuildSummary("1.1.0", "Windows 11", Computer, 12, false, [error]);
 
         Assert.Contains("Versión: 1.1.0", text);
         Assert.Contains("Veces que se abrió: 1", text);
         Assert.Contains("Minutos de uso (sin contar esta sesión): 30", text);
         Assert.Contains("Minutos de esta sesión: 12", text);
+        Assert.Contains("La vez anterior se cerró mal: no", text);
         Assert.Contains("Errores recientes (1):", text);
-        Assert.Contains("[ERR] algo falló", text);
+        Assert.Contains("2026-11-02 10:05 [ERR] algo falló · versión 1.1.0", text);
+        Assert.Contains("Tipo: System.Exception", text);
     }
 
     [Fact]
-    public void Summary_says_so_when_there_are_no_errors()
+    public void Summary_describes_the_computer_without_device_names()
     {
-        var text = new UsageStats(new MemorySettings()).BuildSummary("1.1.0", "Windows 11", 0, []);
+        var text = new UsageStats(new MemorySettings()).BuildSummary("1.1.0", "Windows 11", Computer, 0, true, []);
 
+        Assert.Contains("Procesador: Intel Core i5-8250U (8 hilos)", text);
+        Assert.Contains("Memoria: 8 GB", text);
+        Assert.Contains("Placa de video: Intel UHD Graphics 620 (controlador 31.0.101.2111)", text);
+        Assert.Contains("Pantallas (2): 1920×1080 (principal), 1280×720", text);
+        Assert.DoesNotContain("DISPLAY", text);
+        Assert.Contains("La vez anterior se cerró mal: SÍ", text);
         Assert.Contains("Errores recientes: ninguno", text);
     }
+
+    [Fact]
+    public void Summary_says_so_when_the_computer_could_not_be_read()
+    {
+        var lines = new ComputerInfo("", 4, 0, [], []).Lines().ToList();
+
+        Assert.Equal(
+            [
+                "Procesador: no se pudo saber (4 hilos)",
+                "Memoria: no se pudo saber",
+                "Placa de video: no se pudo saber",
+                "Pantallas: no se pudo saber",
+            ],
+            lines);
+    }
+
 
     [Fact]
     public void The_notice_waits_for_a_real_session_and_asks_once_per_version()
@@ -173,33 +209,106 @@ public class FeedbackTests : IDisposable
         Assert.False(new CrashMarker(_folder).Begin());
     }
 
+    private static ErrorEntry Entry(string message, bool fatal = false) =>
+        new(new DateTime(2026, 11, 2, 9, 0, 0), fatal, "1.5.0", message, ["Tipo: System.Exception"]);
+
+    private string JournalFile => Path.Combine(_folder, "logs", "errores.jsonl");
+
+    private ErrorJournal Journal() => new(JournalFile);
+
     [Fact]
-    public void Recent_errors_come_newest_first_without_the_users_folder()
+    public void Journal_gives_the_newest_errors_first_and_keeps_them_between_runs()
     {
-        Directory.CreateDirectory(_folder);
-        File.WriteAllLines(Path.Combine(_folder, "ecclesiacast-20261101.log"),
-        [
-            "2026-11-01 10:00:00 [INF] todo bien",
-            "2026-11-01 10:01:00 [ERR] viejo C:\\Users\\Ana\\Videos\\a.mp4",
-        ]);
-        File.WriteAllLines(Path.Combine(_folder, "ecclesiacast-20261102.log"),
-        [
-            "2026-11-02 09:00:00 [ERR] nuevo en C:\\Users\\Ana\\Documents",
-            "   at Algo.Metodo()",
-            "2026-11-02 09:05:00 [DBG] ruido",
-        ]);
+        Journal().Add(Entry("viejo"));
+        Journal().Add(Entry("nuevo"));
 
-        var errors = RecentErrors.Read(_folder, "C:\\Users\\Ana");
-
-        Assert.Equal(2, errors.Count);
-        Assert.Contains("nuevo en %USERPROFILE%\\Documents", errors[0]);
-        Assert.Contains("viejo %USERPROFILE%\\Videos", errors[1]);
-        Assert.DoesNotContain(errors, e => e.Contains("Ana"));
+        Assert.Equal(["nuevo", "viejo"], Journal().Latest().Select(e => e.Message));
     }
 
     [Fact]
-    public void Recent_errors_of_a_missing_folder_is_empty()
+    public void Journal_counts_a_repeated_error_instead_of_filling_up_with_it()
     {
-        Assert.Empty(RecentErrors.Read(Path.Combine(_folder, "no-existe"), "C:\\Users\\Ana"));
+        var journal = Journal();
+        journal.Add(Entry("otro"));
+        for (var i = 0; i < 30; i++)
+            journal.Add(Entry("repetido"));
+
+        var latest = journal.Latest();
+
+        Assert.Equal(["repetido", "otro"], latest.Select(e => e.Message));
+        Assert.Equal(30, latest[0].Times);
+        Assert.Contains("repetido (×30)", ErrorJournal.Format(latest[0]).First());
+    }
+
+    [Fact]
+    public void Journal_does_not_let_newer_errors_hide_the_fatal_one()
+    {
+        var journal = Journal();
+        journal.Add(Entry("el que cerró", fatal: true));
+        for (var i = 0; i < 8; i++)
+            journal.Add(Entry($"error {i}"));
+
+        var latest = journal.Latest(5);
+
+        Assert.Equal(5, latest.Count);
+        Assert.Equal("error 7", latest[0].Message);
+        Assert.Contains("[FTL] el que cerró", ErrorJournal.Format(latest[^1]).First());
+    }
+
+    [Fact]
+    public void Journal_skips_a_broken_line_and_a_missing_file_is_empty()
+    {
+        Assert.Empty(Journal().Latest());
+
+        Journal().Add(Entry("entero"));
+        File.AppendAllText(JournalFile, "{\"At\":\"2026-11");
+
+        Assert.Equal("entero", Assert.Single(Journal().Latest()).Message);
+    }
+
+    [Fact]
+    public void Origin_says_the_type_and_the_place_but_never_the_message()
+    {
+        Exception caught;
+        try
+        {
+            try { throw new FileNotFoundException(@"No está C:\Users\Ana\Videos\Sublime gracia.mp4"); }
+            catch (Exception inner) { throw new InvalidOperationException("Falló Sublime gracia", inner); }
+        }
+        catch (Exception ex) { caught = ex; }
+
+        var lines = ErrorOrigin.Describe(caught);
+        var text = string.Join("\n", lines);
+
+        Assert.Equal("Tipo: System.InvalidOperationException", lines[0]);
+        Assert.Contains("Causa: System.IO.FileNotFoundException", lines);
+        Assert.Contains(nameof(Origin_says_the_type_and_the_place_but_never_the_message), text);
+        Assert.DoesNotContain("Sublime", text);
+        Assert.DoesNotContain(@"Users\", text);
+    }
+
+    [Fact]
+    public void Origin_keeps_the_line_that_threw_and_our_own_without_their_folders()
+    {
+        var where = ErrorOrigin.Where(string.Join("\r\n",
+            "   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value)",
+            "   at System.Linq.Enumerable.ToDictionary(IEnumerable`1 source)",
+            @"   at EcclesiaCast.App.ViewModels.MainViewModel.LoadBiblePassage(BibleReference reference) in C:\Users\Ana\repo\MainViewModel.Bible.cs:line 441",
+            "--- End of stack trace from previous location ---",
+            "   at EcclesiaCast.App.ViewModels.MainViewModel.SelectChapter(ChapterOption option)",
+            "   at System.Windows.Controls.Button.OnClick()"));
+
+        Assert.Equal(
+            "System.Collections.Generic.Dictionary`2.TryInsert < "
+            + "App.ViewModels.MainViewModel.LoadBiblePassage (MainViewModel.Bible.cs:441) < "
+            + "App.ViewModels.MainViewModel.SelectChapter",
+            where);
+    }
+
+    [Fact]
+    public void Origin_of_an_error_without_exception_is_empty()
+    {
+        Assert.Empty(ErrorOrigin.Describe(null));
+        Assert.Equal("", ErrorOrigin.Where(null));
     }
 }

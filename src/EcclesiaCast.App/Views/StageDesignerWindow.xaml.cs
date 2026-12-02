@@ -318,6 +318,8 @@ public partial class StageDesignerWindow : Window
             AlignCenter.IsChecked = box.Align == StageAlign.Center;
             AlignRight.IsChecked = box.Align == StageAlign.Right;
             BoldBox.IsChecked = box.Bold;
+            ShowBorder(box);
+            ShowFill(box);
             ShowGeometry(box);
             ShowKindSpecifics(box);
         }
@@ -396,6 +398,9 @@ public partial class StageDesignerWindow : Window
         if (_views.TryGetValue(box, out var view))
             view.Apply();
 
+        // The letter colour, the frame and the fill decide together whether it reads.
+        UpdateContrast(box);
+
         if (listChanged)
             ReloadBoxList();
 
@@ -470,6 +475,186 @@ public partial class StageDesignerWindow : Window
             return;
 
         box.Bold = BoldBox.IsChecked == true;
+        Touch();
+    }
+
+    // ── Borde ────────────────────────────────────────────────────
+
+    /// <summary>The width the frame comes back with when it is turned on again.</summary>
+    private double _lastBorderWidth = StageBox.DefaultBorderWidth;
+
+    private void ShowBorder(StageBox box)
+    {
+        BorderBox.IsChecked = box.HasBorder;
+        BorderOptions.IsEnabled = box.HasBorder;
+        BorderWidthField.SetSilently(box.HasBorder ? box.BorderWidth : _lastBorderWidth);
+        try
+        {
+            BorderSwatch.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(box.BorderColor));
+        }
+        catch (FormatException)
+        {
+            BorderSwatch.Background = Brushes.Gray;
+        }
+    }
+
+    private void Border_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selected is not { } box)
+            return;
+
+        if (BorderBox.IsChecked == true)
+            box.BorderWidth = Math.Clamp(_lastBorderWidth, 1, StageBox.MaxBorderWidth);
+        else
+        {
+            if (box.HasBorder)
+                _lastBorderWidth = box.BorderWidth;
+            box.BorderWidth = 0;
+        }
+
+        ShowBorder(box);
+        Touch();
+    }
+
+    private void BorderWidth_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loading || _selected is not { HasBorder: true } box)
+            return;
+
+        box.BorderWidth = Math.Clamp(BorderWidthField.Value, 1, StageBox.MaxBorderWidth);
+        _lastBorderWidth = box.BorderWidth;
+        Touch();
+    }
+
+    private void BorderColor_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selected is not { } box || ColorPickerHelper.Pick(box.BorderColor) is not { } hex)
+            return;
+
+        box.BorderColor = hex;
+        ShowBorder(box);
+        Touch();
+    }
+
+    /// <summary>The selected box's frame (or none) on every box of this layout.</summary>
+    private void BorderAll_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selected is not { } chosen)
+            return;
+
+        foreach (var box in _current.Boxes)
+        {
+            box.BorderWidth = chosen.BorderWidth;
+            box.BorderColor = chosen.BorderColor;
+            if (_views.TryGetValue(box, out var view))
+                view.Apply();
+        }
+
+        Touch();
+    }
+
+    // ── Relleno ──────────────────────────────────────────────────
+
+    private sealed record FillChoice(StageFill Fill, string Text);
+
+    private static readonly FillChoice[] FillChoices =
+    [
+        new(StageFill.None, "Sin relleno"),
+        new(StageFill.Solid, "Color sólido"),
+        new(StageFill.Gradient, "Degradé (de arriba a abajo)"),
+        new(StageFill.Border, "El mismo color del borde"),
+    ];
+
+    private void ShowFill(StageBox box)
+    {
+        FillBox.ItemsSource ??= FillChoices;
+        FillBox.SelectedItem = FillChoices.First(c => c.Fill == box.Fill);
+        FillOptions.Visibility = box.Fill is StageFill.Solid or StageFill.Gradient ? Visibility.Visible : Visibility.Collapsed;
+        FillColor2Button.Visibility = box.Fill == StageFill.Gradient ? Visibility.Visible : Visibility.Collapsed;
+        FillColorLabel.Text = box.Fill == StageFill.Gradient ? "Arriba" : "Color";
+        FillOpacityField.SetSilently(Math.Round(box.FillOpacity * 100));
+        FillSwatch.Background = SwatchBrush(box.FillColor);
+        FillSwatch2.Background = SwatchBrush(box.FillColor2);
+        UpdateContrast(box);
+    }
+
+    private static Brush SwatchBrush(string hex)
+    {
+        try
+        {
+            return new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+        }
+        catch (FormatException)
+        {
+            return Brushes.Gray;
+        }
+    }
+
+    /// <summary>
+    /// Warns when the letters are hard to read over the fill (or the fill takes
+    /// a border colour that is not there) and offers to fix the letter colour.
+    /// </summary>
+    private void UpdateContrast(StageBox box)
+    {
+        string? note = null;
+        if (box.Fill == StageFill.Border && !box.HasBorder)
+            note = "Este recuadro no tiene borde, así que no hay color que tomar: se ve sin relleno. Ponele borde arriba.";
+        else if (StageContrast.IsHardToRead(box))
+            note = $"⚠ La letra casi no se lee sobre este relleno (contraste {StageContrast.Ratio(box):0.0} de {StageContrast.Required(box):0.#} como mínimo).";
+
+        ContrastNote.Text = note ?? string.Empty;
+        ContrastNote.Visibility = note is null ? Visibility.Collapsed : Visibility.Visible;
+        FixContrastButton.Visibility = StageContrast.SuggestedText(box) is null ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void Fill_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loading || _selected is not { } box || FillBox.SelectedItem is not FillChoice choice)
+            return;
+
+        box.Fill = choice.Fill;
+        ShowFill(box);
+        Touch();
+    }
+
+    private void FillColor_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selected is not { } box || ColorPickerHelper.Pick(box.FillColor) is not { } hex || hex == ColorPickerHelper.Transparent)
+            return;
+
+        box.FillColor = hex;
+        ShowFill(box);
+        Touch();
+    }
+
+    private void FillColor2_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selected is not { } box || ColorPickerHelper.Pick(box.FillColor2) is not { } hex || hex == ColorPickerHelper.Transparent)
+            return;
+
+        box.FillColor2 = hex;
+        ShowFill(box);
+        Touch();
+    }
+
+    private void FillOpacity_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loading || _selected is not { } box)
+            return;
+
+        box.FillOpacity = Math.Clamp(FillOpacityField.Value / 100, 0.05, 1);
+        UpdateContrast(box);
+        Touch();
+    }
+
+    private void FixContrast_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selected is not { } box || StageContrast.SuggestedText(box) is not { } hex)
+            return;
+
+        box.Color = hex;
+        ShowColor(hex);
+        UpdateContrast(box);
         Touch();
     }
 

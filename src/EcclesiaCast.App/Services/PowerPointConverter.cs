@@ -1,12 +1,13 @@
 using System.IO;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using Serilog;
 
 namespace EcclesiaCast.App.Services;
 
 /// <summary>
-/// Saves a PowerPoint deck as PDF using the copy of PowerPoint the church
-/// already has.
+/// Saves PowerPoint decks as something else (a PDF, or a .pptx from an old
+/// .ppt) using the copy of PowerPoint the church already has.
 ///
 /// Nothing else in EcclesiaCast needs Office, and nothing here installs it:
 /// if PowerPoint is not on the machine this says so and the operator exports
@@ -19,8 +20,23 @@ public static class PowerPointConverter
     /// <summary>PowerPoint's own "save as PDF" format id.</summary>
     private const int PpSaveAsPdf = 32;
 
+    /// <summary>PowerPoint's own "save as .pptx" format id.</summary>
+    private const int PpSaveAsOpenXml = 24;
+
     /// <summary>Returns the PDF's path, or null when PowerPoint is not installed.</summary>
-    public static string? ToPdf(string deckPath)
+    public static string? ToPdf(string deckPath) =>
+        Convert([deckPath], PpSaveAsPdf, ".pdf")?[0];
+
+    /// <summary>
+    /// Turns old decks (.ppt, .pps) into .pptx in one go, with a single
+    /// PowerPoint. One path per deck, null for the ones it could not convert;
+    /// null altogether when PowerPoint is not installed. The files are
+    /// temporary: whoever asked for them deletes them.
+    /// </summary>
+    public static IReadOnlyList<string?>? ToPptx(IReadOnlyList<string> deckPaths) =>
+        Convert(deckPaths, PpSaveAsOpenXml, ".pptx");
+
+    private static string?[]? Convert(IReadOnlyList<string> deckPaths, int format, string extension)
     {
         var type = Type.GetTypeFromProgID("PowerPoint.Application");
         if (type is null)
@@ -31,7 +47,7 @@ public static class PowerPointConverter
 
         object? application = null;
         object? presentations = null;
-        object? presentation = null;
+        var converted = new string?[deckPaths.Count];
 
         try
         {
@@ -39,28 +55,50 @@ public static class PowerPointConverter
             if (application is null)
                 return null;
 
-            var target = Path.Combine(Path.GetTempPath(),
-                $"ecclesiacast-{Path.GetFileNameWithoutExtension(deckPath)}-{Guid.NewGuid():N}.pdf");
+            presentations = Get(application, "Presentations");
+            if (presentations is null)
+                return null;
 
-            presentations = application.GetType().InvokeMember(
-                "Presentations", System.Reflection.BindingFlags.GetProperty, null, application, null);
+            for (var i = 0; i < deckPaths.Count; i++)
+                converted[i] = SaveAs(presentations, deckPaths[i], format, extension);
+
+            return converted;
+        }
+        catch (Exception ex) when (IsPowerPointFailure(ex))
+        {
+            Log.Warning(ex, "No se pudo usar PowerPoint");
+            return converted;
+        }
+        finally
+        {
+            if (application is not null)
+                QuitIfIdle(application, presentations);
+
+            Release(presentations);
+            Release(application);
+        }
+    }
+
+    private static string? SaveAs(object presentations, string deckPath, int format, string extension)
+    {
+        object? presentation = null;
+        try
+        {
+            var target = Path.Combine(Path.GetTempPath(),
+                $"ecclesiacast-{Path.GetFileNameWithoutExtension(deckPath)}-{Guid.NewGuid():N}{extension}");
 
             // ReadOnly, no window: the operator should never see PowerPoint
             // flash open in the middle of a service.
-            presentation = presentations?.GetType().InvokeMember(
-                "Open", System.Reflection.BindingFlags.InvokeMethod, null, presentations,
-                [deckPath, true, false, false]);
+            presentation = Call(presentations, "Open", deckPath, true, false, false);
+            if (presentation is null)
+                return null;
 
-            presentation?.GetType().InvokeMember(
-                "SaveAs", System.Reflection.BindingFlags.InvokeMethod, null, presentation,
-                [target, PpSaveAsPdf, 0]);
-
-            presentation?.GetType().InvokeMember(
-                "Close", System.Reflection.BindingFlags.InvokeMethod, null, presentation, null);
+            Call(presentation, "SaveAs", target, format, 0);
+            Call(presentation, "Close");
 
             return File.Exists(target) ? target : null;
         }
-        catch (Exception ex) when (ex is COMException or MissingMethodException or InvalidCastException)
+        catch (Exception ex) when (IsPowerPointFailure(ex))
         {
             Log.Warning(ex, "PowerPoint no pudo convertir {Path}", deckPath);
             return null;
@@ -68,21 +106,38 @@ public static class PowerPointConverter
         finally
         {
             Release(presentation);
-            Release(presentations);
-
-            if (application is not null)
-            {
-                try
-                {
-                    application.GetType().InvokeMember(
-                        "Quit", System.Reflection.BindingFlags.InvokeMethod, null, application, null);
-                }
-                catch (COMException) { /* ya se fue */ }
-
-                Release(application);
-            }
         }
     }
+
+    /// <summary>
+    /// PowerPoint runs only once: the one that answers may be the one the
+    /// operator already has open, with their work in it. It is closed only
+    /// when no presentation is left open.
+    /// </summary>
+    private static void QuitIfIdle(object application, object? presentations)
+    {
+        try
+        {
+            if (presentations is not null && Get(presentations, "Count") is int open && open > 0)
+                return;
+
+            Call(application, "Quit");
+        }
+        catch (Exception ex) when (IsPowerPointFailure(ex))
+        {
+            /* ya se fue */
+        }
+    }
+
+    /// <summary>Called by name, PowerPoint's own errors arrive wrapped in a TargetInvocationException.</summary>
+    private static bool IsPowerPointFailure(Exception ex) =>
+        ex is COMException or TargetInvocationException or MissingMethodException or InvalidCastException;
+
+    private static object? Get(object target, string name) =>
+        target.GetType().InvokeMember(name, BindingFlags.GetProperty, null, target, null);
+
+    private static object? Call(object target, string name, params object[] arguments) =>
+        target.GetType().InvokeMember(name, BindingFlags.InvokeMethod, null, target, arguments);
 
     private static void Release(object? com)
     {
