@@ -1068,9 +1068,12 @@ public static class OutputPage
                 .then(function () { setTimeout(poll, espera); });
             }
 
-            // The style editor's preview (WebView2) calls paint() itself and has
-            // no server to ask.
-            if (!(window.chrome && window.chrome.webview)) poll();
+            // The style editor's preview loads the page from a string (about:blank),
+            // calls paint() itself and has no server to ask. Any page served over
+            // http polls, also inside the app's own WebView2 (the TRANSMISIÓN tab
+            // and the Multivista): window.chrome.webview exists there too, so it
+            // cannot be what tells them apart.
+            if (/^https?:$/.test(location.protocol)) poll();
           </script>
         </body>
         </html>

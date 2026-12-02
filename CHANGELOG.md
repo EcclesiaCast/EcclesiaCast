@@ -119,6 +119,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **La pestaña TRANSMISIÓN y el cuadro «TRANSMISIÓN · OBS» de la Multivista se veían vacíos:** la
+  página `/salida`, dentro del programa, nunca le preguntaba nada a la computadora (se creía la vista
+  previa del editor de estilos), así que mostraba negro aunque OBS recibiera bien. Ahora las dos
+  vistas muestran lo mismo que OBS.
+- **El botón ⧉ de la Multivista** también está con LIVE y PREVIEW separados (junto a Siguiente ·
+  Escenario · Transmisión).
 - Traer un PowerPoint como medio ya no cierra el PowerPoint que tuvieras abierto.
 - **Una imagen o un video se ven igual en OBS que en el proyector:** la transmisión ahora respeta
   el zoom, el desplazamiento y el tamaño fijo de sus Propiedades. Antes, un medio agrandado salía
