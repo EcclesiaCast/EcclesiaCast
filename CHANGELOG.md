@@ -7,6 +7,18 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Relleno en los recuadros del escenario** (Proyección → Editar los escenarios…). Además del
+  borde, cada recuadro puede llevar un color sólido, un degradé (de arriba a abajo) o «el mismo
+  color del borde», con su opacidad. Si la letra casi no se lee sobre el relleno (por ejemplo
+  letra blanca sobre fondo blanco, o del mismo color que el borde), el editor avisa con el
+  contraste y ofrece «Ajustar el color de la letra» (blanco o negro, el que mejor se lea). Los
+  escenarios ya guardados quedan igual: sin relleno.
+- **Qué pasa cuando la cuenta regresiva llega a cero.** En la ventana de la cuenta regresiva, bajo
+  «Cuando llega a cero», se elige: poner un video, un fondo, un anuncio (de la biblioteca), el
+  logo, ir a negro, o no hacer nada (queda el mensaje de cierre, como hasta ahora). Se recuerda
+  para la próxima vez. La cuenta se detiene al llegar a cero y sale lo elegido; si se le suma
+  tiempo después, la acción espera al nuevo cero. Si el video o fondo elegido ya no está en la
+  biblioteca, no pasa nada raro: queda el mensaje de cierre.
 - **Importar canciones desde PowerPoint**, varias presentaciones a la vez (Canciones → Importar
   canciones desde PowerPoint…, o ➕ Agregar). Cada presentación es una canción y cada diapositiva
   un párrafo; el nombre del archivo queda como título. Antes de importar ves la lista, con un 👁

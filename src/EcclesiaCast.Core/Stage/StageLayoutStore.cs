@@ -94,6 +94,13 @@ public static class StageLayoutStore
             : 0;
         if (string.IsNullOrWhiteSpace(box.BorderColor))
             box.BorderColor = StageBox.DefaultBorderColor;
+        if (!Enum.IsDefined(box.Fill))
+            box.Fill = StageFill.None;
+        if (string.IsNullOrWhiteSpace(box.FillColor))
+            box.FillColor = StageBox.DefaultFillColor;
+        if (string.IsNullOrWhiteSpace(box.FillColor2))
+            box.FillColor2 = StageBox.DefaultFillColor2;
+        box.FillOpacity = double.IsFinite(box.FillOpacity) ? Math.Clamp(box.FillOpacity, 0, 1) : 1;
     }
 
     // ── Settings ─────────────────────────────────────────────────
