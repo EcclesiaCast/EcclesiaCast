@@ -1,0 +1,503 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:conv="using:EcclesiaCast.Desktop.Converters"
+        xmlns:views="using:EcclesiaCast.Desktop.Views"
+        x:Class="EcclesiaCast.Desktop.Views.SongDesignerWindow"
+        Title="Diseño de la canción"
+        Width="1320" Height="780"
+        MinWidth="1120" MinHeight="640">
+    <Window.Resources>
+        <!-- Botón de dos estados (B/I/U/S) -->
+        <ControlTheme x:Key="Seg" TargetType="ToggleButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:checked">
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+            </Style>
+            <Style Selector="^:pointerover">
+                <Setter Property="Opacity" Value="0.85"/>
+            </Style>
+            <!-- Apagados se ven igual que prendidos, como en WPF (su plantilla no los cambia) -->
+            <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Foreground" Value="White"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Botón de alineación (de los que se elige uno) -->
+        <ControlTheme x:Key="SegRadio" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="MinWidth" Value="34"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:checked">
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Las dos secciones del panel derecho (Texto, Caja): una pastilla por sección -->
+        <ControlTheme x:Key="SectionPill" TargetType="RadioButton" BasedOn="{StaticResource TabButton}">
+            <Setter Property="Margin" Value="0,0,4,4"/>
+        </ControlTheme>
+
+        <!-- Una diapositiva de la lista: su nombre y su miniatura -->
+        <ControlTheme x:Key="SlideItem" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border CornerRadius="4" Margin="4,3"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:selected">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            </Style>
+        </ControlTheme>
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="TextBlock.fieldLabel">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="Margin" Value="0,12,0,3"/>
+        </Style>
+        <Style Selector="TextBlock.sideLabel">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+        </Style>
+        <Style Selector="CheckBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,4,14,4"/>
+        </Style>
+        <Style Selector="TextBox.field">
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="Button.small">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="10,4"/>
+        </Style>
+        <Style Selector="Button.place">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="10,6"/>
+        </Style>
+        <!-- WPF dibuja estos signos de una sola tinta; sin la letra por nombre
+             Avalonia toma el emoji de colores. -->
+        <Style Selector="Run.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <Style Selector="Button.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <!-- Escribir sobre la diapositiva: sin caja ni fondo, sólo las letras -->
+        <Style Selector="TextBox#InlineEditor">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+        <Style Selector="TextBox#InlineEditor /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="TextBox#InlineEditor:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="TextBox#InlineEditor:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="14" ColumnDefinitions="180,12,*,12,310" RowDefinitions="*,Auto">
+
+        <!-- ── Lista de diapositivas ── -->
+        <Border Grid.Row="0" Grid.Column="0" Theme="{StaticResource Panel}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="DIAPOSITIVAS" Theme="{StaticResource PanelTitle}"/>
+                <Button DockPanel.Dock="Bottom" Name="NewSlideButton" Margin="8,6,8,8" Padding="8,6"
+                        Theme="{StaticResource DarkButton}" FontSize="12" HorizontalAlignment="Stretch"
+                        Click="NewSlide_Click"
+                        ToolTip.Tip="Agrega una diapositiva vacía después de la elegida, lista para escribir. Si queda vacía, no se guarda.">
+                    <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" Nueva diapositiva"/></TextBlock>
+                </Button>
+                <ListBox Name="SlidesList" Background="Transparent" BorderThickness="0"
+                         ItemContainerTheme="{StaticResource SlideItem}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="views:SongDesignerThumb">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Label}" FontSize="10" FontWeight="SemiBold"
+                                           Foreground="{StaticResource MutedBrush}" Margin="2,0,0,3"/>
+                                <Border Width="150" Height="84" CornerRadius="4" ClipToBounds="True"
+                                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                                    <controls:SlideView Slide="{Binding Slide}" IsHitTestVisible="False"/>
+                                </Border>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- ── Lienzo de edición ── -->
+        <DockPanel Grid.Row="0" Grid.Column="2">
+            <Border DockPanel.Dock="Top" Theme="{StaticResource Panel}" Padding="8,6" Margin="0,0,0,8">
+                <TextBlock Text="Clic en un cuadro para elegirlo · doble clic para escribir · Tab pasa al siguiente · arrastrá la caja para moverla y las esquinas para el tamaño · el panel derecho da formato."
+                           FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- Barra de zoom -->
+            <Border DockPanel.Dock="Bottom" Padding="0,6,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Ajustar" Theme="{StaticResource DarkButton}" FontSize="11" Padding="10,4"
+                            Click="ZoomFit_Click"/>
+                    <Button Content="−" Theme="{StaticResource DarkButton}" FontSize="13" Width="30" Padding="0,4" Margin="6,0,0,0"
+                            Click="ZoomOut_Click"/>
+                    <TextBlock Name="ZoomLabel" Text="100%" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                               VerticalAlignment="Center" Width="46" TextAlignment="Center"/>
+                    <Button Content="+" Theme="{StaticResource DarkButton}" FontSize="13" Width="30" Padding="0,4"
+                            Click="ZoomIn_Click"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#0B0D12" CornerRadius="6"
+                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                <ScrollViewer Name="CanvasScroll"
+                              HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <LayoutTransformControl Name="ZoomBox">
+                            <Grid Name="CanvasRoot" Width="960" Height="540" ClipToBounds="True"
+                                  Background="{StaticResource CheckerBrush}">
+                                <controls:SlideView Name="Preview"/>
+                                <Canvas Name="Overlay" Background="Transparent">
+                                    <!-- Contornos punteados de los cuadros que no están elegidos -->
+                                    <Canvas Name="GhostLayer" IsHitTestVisible="False"/>
+                                    <Border Name="BoxBorder"
+                                            BorderBrush="{StaticResource AccentBrush}" BorderThickness="1.5"
+                                            Background="#11FFFFFF" Cursor="SizeAll"
+                                            Focusable="True"
+                                            ToolTip.Tip="Doble clic para escribir · flechas para ajustar fino">
+                                        <Grid>
+                                            <TextBox Name="InlineEditor"
+                                                     IsVisible="False"
+                                                     AcceptsReturn="True" TextWrapping="Wrap"
+                                                     Foreground="White" CaretBrush="White"/>
+                                            <Thumb Theme="{StaticResource BoxHandle}" Tag="NW" Cursor="TopLeftCorner"
+                                                   HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-6" DragDelta="Handle_DragDelta"/>
+                                            <Thumb Theme="{StaticResource BoxHandle}" Tag="N" Cursor="SizeNorthSouth"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,-6,0,0" DragDelta="Handle_DragDelta"/>
+                                            <Thumb Theme="{StaticResource BoxHandle}" Tag="NE" Cursor="TopRightCorner"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Top" Margin="-6" DragDelta="Handle_DragDelta"/>
+                                            <Thumb Theme="{StaticResource BoxHandle}" Tag="W" Cursor="SizeWestEast"
+                                                   HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-6,0,0,0" DragDelta="Handle_DragDelta"/>
+                                            <Thumb Theme="{StaticResource BoxHandle}" Tag="E" Cursor="SizeWestEast"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-6,0" DragDelta="Handle_DragDelta"/>
+                                            <Thumb Theme="{StaticResource BoxHandle}" Tag="SW" Cursor="BottomLeftCorner"
+                                                   HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-6" DragDelta="Handle_DragDelta"/>
+                                            <Thumb Theme="{StaticResource BoxHandle}" Tag="S" Cursor="SizeNorthSouth"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-6" DragDelta="Handle_DragDelta"/>
+                                            <Thumb Theme="{StaticResource BoxHandle}" Tag="SE" Cursor="BottomRightCorner"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="-6" DragDelta="Handle_DragDelta"/>
+                                        </Grid>
+                                    </Border>
+                                </Canvas>
+                            </Grid>
+                        </LayoutTransformControl>
+                    </Grid>
+                </ScrollViewer>
+            </Border>
+        </DockPanel>
+
+        <!-- ── Panel de formato ── -->
+        <Border Grid.Row="0" Grid.Column="4" Theme="{StaticResource Panel}">
+            <DockPanel Margin="10">
+                <TextBlock DockPanel.Dock="Top" Name="FormatTitle" Text="FORMATO — "
+                           Theme="{StaticResource PanelTitle}" Margin="2,0,0,6"/>
+
+                <!-- Qué se está editando: la letra o uno de los cuadros extra -->
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                    <ComboBox Name="BoxPicker"
+                              ToolTip.Tip="Lo que edita la caja del lienzo: la letra de la canción o uno de los cuadros agregados"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Classes="small" Theme="{StaticResource DarkButton}" Click="AddTextBox_Click"
+                                ToolTip.Tip="Agrega otro cuadro a esta diapositiva: un título, una referencia, una traducción">
+                            <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" Cuadro de texto"/></TextBlock>
+                        </Button>
+                        <Button Name="RemoveBoxButton" Content="🗑" Classes="small sign" Theme="{StaticResource DarkButton}"
+                                Margin="6,0,0,0" IsEnabled="False" Click="RemoveTextBox_Click"
+                                ToolTip.Tip="Quita el cuadro elegido"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Name="BringForwardButton" Classes="small" Theme="{StaticResource DarkButton}"
+                                IsEnabled="False" Click="BringForward_Click"
+                                ToolTip.Tip="Dibuja el cuadro elegido encima de los demás, un lugar">
+                            <TextBlock><Run Classes="sign" Text="▲"/><Run Text=" Traer adelante"/></TextBlock>
+                        </Button>
+                        <Button Name="SendBackButton" Classes="small" Theme="{StaticResource DarkButton}"
+                                Margin="6,0,0,0" IsEnabled="False" Click="SendBack_Click"
+                                ToolTip.Tip="Dibuja el cuadro elegido debajo de los demás, un lugar">
+                            <TextBlock><Run Classes="sign" Text="▼"/><Run Text=" Enviar atrás"/></TextBlock>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+                <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                    <RadioButton Name="TextSectionPill" Content="Texto" IsChecked="True"
+                                 Theme="{StaticResource SectionPill}"/>
+                    <RadioButton Name="BoxSectionPill" Content="Caja" Theme="{StaticResource SectionPill}"/>
+                </WrapPanel>
+                <!-- Los dos paneles siguen dentro de la ventana aunque uno esté oculto: el código usa sus controles por nombre -->
+                <Grid DockPanel.Dock="Top">
+                    <Grid IsVisible="{Binding #TextSectionPill.IsChecked}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,6,0">
+                            <StackPanel>
+                                <TextBlock Classes="fieldLabel" Text="Tipografía"/>
+                                <ComboBox Name="FontCombo" IsEditable="True"/>
+
+                                <TextBlock Classes="fieldLabel" Text="Tamaño de letra (puntos)"/>
+                                <controls:NumericField Name="SizeField" HorizontalAlignment="Left"
+                                                       Minimum="8" Maximum="400" Step="1" Decimals="0"/>
+
+                                <TextBlock Classes="fieldLabel" Text="Estilo"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <ToggleButton Name="BoldToggle" Content="B" FontWeight="Bold" Theme="{StaticResource Seg}"/>
+                                    <ToggleButton Name="ItalicToggle" Content="I" FontStyle="Italic" Theme="{StaticResource Seg}"/>
+                                    <ToggleButton Name="UnderlineToggle" Content="U" Theme="{StaticResource Seg}"/>
+                                    <ToggleButton Name="StrikeToggle" Content="S" Theme="{StaticResource Seg}"/>
+                                </StackPanel>
+
+                                <TextBlock Classes="fieldLabel" Text="Uso de mayúscula"/>
+                                <ComboBox Name="CaseCombo">
+                                    <ComboBoxItem Content="Ninguno"/>
+                                    <ComboBoxItem Content="Todas mayúsculas"/>
+                                    <ComboBoxItem Content="Mayúscula en cada palabra"/>
+                                    <ComboBoxItem Content="Mayúscula inicial"/>
+                                    <ComboBoxItem Content="Todas minúsculas"/>
+                                </ComboBox>
+
+                                <TextBlock Classes="fieldLabel" Text="Color del texto"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
+                                            Theme="{StaticResource DarkButton}"
+                                            Click="PickColor_Click" ToolTip.Tip="Elegir de una paleta">
+                                        <Border Name="ColorSwatch" Width="16" Height="16" CornerRadius="3"
+                                                Background="White" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
+                                    </Button>
+                                    <TextBox Name="ColorBox" Classes="field"/>
+                                </DockPanel>
+
+                                <TextBlock Classes="fieldLabel" Text="Alineación horizontal"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Name="HLeft" Theme="{StaticResource SegRadio}">
+                                        <TextBlock><Run Classes="sign" Text="◧"/><Run Text=" Izq"/></TextBlock>
+                                    </RadioButton>
+                                    <RadioButton Name="HCenter" Theme="{StaticResource SegRadio}">
+                                        <TextBlock><Run Classes="sign" Text="▣"/><Run Text=" Centro"/></TextBlock>
+                                    </RadioButton>
+                                    <RadioButton Name="HRight" Theme="{StaticResource SegRadio}">
+                                        <TextBlock><Run Classes="sign" Text="◨"/><Run Text=" Der"/></TextBlock>
+                                    </RadioButton>
+                                </StackPanel>
+
+                                <TextBlock Classes="fieldLabel" Text="Alineación vertical"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Name="VTop" Theme="{StaticResource SegRadio}">
+                                        <TextBlock><Run Classes="sign" Text="⬒"/><Run Text=" Arriba"/></TextBlock>
+                                    </RadioButton>
+                                    <RadioButton Name="VCenter" Theme="{StaticResource SegRadio}">
+                                        <TextBlock><Run Classes="sign" Text="▤"/><Run Text=" Centro"/></TextBlock>
+                                    </RadioButton>
+                                    <RadioButton Name="VBottom" Theme="{StaticResource SegRadio}">
+                                        <TextBlock><Run Classes="sign" Text="⬓"/><Run Text=" Abajo"/></TextBlock>
+                                    </RadioButton>
+                                </StackPanel>
+
+                                <TextBlock Classes="fieldLabel" Text="Interlineado (1,00 = normal)"/>
+                                <controls:NumericField Name="LineField" HorizontalAlignment="Left"
+                                                       Minimum="0.5" Maximum="3" Step="0.05" Decimals="2"
+                                                       Value="1"/>
+
+                                <CheckBox Name="ShadowCheck" Content="Sombra" Margin="0,12,0,0"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0"
+                                            IsEnabled="{Binding #ShadowCheck.IsChecked}">
+                                    <TextBlock Classes="sideLabel" Text="Intensidad" Width="66"/>
+                                    <controls:NumericField Name="ShadowField"
+                                                           Minimum="0" Maximum="100" Step="5" Decimals="0"
+                                                           Value="75"/>
+                                    <TextBlock Text="%" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"
+                                               Foreground="{StaticResource FaintBrush}"/>
+                                </StackPanel>
+
+                                <TextBlock Classes="fieldLabel" Text="Contorno de la letra"
+                                           ToolTip.Tip="Un borde alrededor de cada letra: sirve cuando la letra blanca cae sobre un fondo blanco"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Classes="sideLabel" Text="Grosor" Width="66"/>
+                                    <controls:NumericField Name="OutlineField"
+                                                           Minimum="0" Maximum="40" Step="1" Decimals="0"
+                                                           Value="0"
+                                                           ToolTip.Tip="0 = sin contorno"/>
+                                </StackPanel>
+                                <DockPanel Margin="0,6,0,0"
+                                           IsEnabled="{Binding #OutlineField.Value, Converter={x:Static conv:Converters.NonZero}}">
+                                    <TextBlock DockPanel.Dock="Left" Classes="sideLabel" Text="Color" Width="66"/>
+                                    <Button DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
+                                            Theme="{StaticResource DarkButton}"
+                                            Click="PickOutlineColor_Click" ToolTip.Tip="Elegir el color del contorno">
+                                        <Border Name="OutlineSwatch" Width="16" Height="16" CornerRadius="3"
+                                                Background="Black" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
+                                    </Button>
+                                    <TextBox Name="OutlineColorBox" Classes="field" Text="#000000"/>
+                                </DockPanel>
+
+                                <CheckBox Name="FitWidthCheck" Content="Ajustar a una línea" Margin="0,12,0,0"
+                                          ToolTip.Tip="Achica el texto hasta que cada renglón entre en una sola línea"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+
+                    <Grid IsVisible="{Binding #BoxSectionPill.IsChecked}">
+                        <StackPanel Margin="0,4,6,0">
+                            <TextBlock Classes="fieldLabel" Text="Tamaño de la caja (% de la pantalla)"/>
+                            <StackPanel Orientation="Horizontal">
+                                <controls:NumericField Name="BoxPercentField"
+                                                       Minimum="10" Maximum="100" Step="1" Decimals="0"
+                                                       Value="100"/>
+                                <TextBlock Text="%  · aplica al instante" FontSize="11" VerticalAlignment="Center"
+                                           Foreground="{StaticResource FaintBrush}" Margin="8,0,0,0"/>
+                            </StackPanel>
+
+                            <TextBlock Classes="fieldLabel">
+                                <Run Text="Posición horizontal (izquierda "/><Run Classes="sign" Text="↔"/><Run Text=" derecha)"/>
+                            </TextBlock>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Classes="place" Theme="{StaticResource DarkButton}"
+                                        Tag="HL" Click="AlignBox_Click" ToolTip.Tip="Pegar la caja al borde izquierdo">
+                                    <TextBlock><Run Classes="sign" Text="⭰"/><Run Text="  Izquierda"/></TextBlock>
+                                </Button>
+                                <Button Classes="place" Theme="{StaticResource DarkButton}" Margin="4,0,0,0"
+                                        Tag="HC" Click="AlignBox_Click" ToolTip.Tip="Centrar la caja entre los bordes izquierdo y derecho">
+                                    <TextBlock><Run Classes="sign" Text="⭤"/><Run Text="  Centro"/></TextBlock>
+                                </Button>
+                                <Button Classes="place" Theme="{StaticResource DarkButton}" Margin="4,0,0,0"
+                                        Tag="HR" Click="AlignBox_Click" ToolTip.Tip="Pegar la caja al borde derecho">
+                                    <TextBlock><Run Classes="sign" Text="⭲"/><Run Text="  Derecha"/></TextBlock>
+                                </Button>
+                            </StackPanel>
+
+                            <TextBlock Classes="fieldLabel">
+                                <Run Text="Posición vertical (arriba "/><Run Classes="sign" Text="↕"/><Run Text=" abajo)"/>
+                            </TextBlock>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Classes="place" Theme="{StaticResource DarkButton}"
+                                        Tag="VT" Click="AlignBox_Click" ToolTip.Tip="Pegar la caja al borde de arriba">
+                                    <TextBlock><Run Classes="sign" Text="⭱"/><Run Text="  Arriba"/></TextBlock>
+                                </Button>
+                                <Button Classes="place" Theme="{StaticResource DarkButton}" Margin="4,0,0,0"
+                                        Tag="VC" Click="AlignBox_Click" ToolTip.Tip="Centrar la caja entre arriba y abajo">
+                                    <TextBlock><Run Classes="sign" Text="⭥"/><Run Text="  Centro"/></TextBlock>
+                                </Button>
+                                <Button Classes="place" Theme="{StaticResource DarkButton}" Margin="4,0,0,0"
+                                        Tag="VB" Click="AlignBox_Click" ToolTip.Tip="Pegar la caja al borde de abajo">
+                                    <TextBlock><Run Classes="sign" Text="⭳"/><Run Text="  Abajo"/></TextBlock>
+                                </Button>
+                            </StackPanel>
+
+                            <Button Content="Centrar en toda la pantalla" Theme="{StaticResource DarkButton}"
+                                    Tag="CC" Click="AlignBox_Click" Margin="0,12,0,0" HorizontalAlignment="Left" Padding="12,6"
+                                    ToolTip.Tip="Centra la caja horizontal y verticalmente de una vez"/>
+
+                            <TextBlock Classes="fieldLabel" Text="Posición y tamaño exactos (px sobre 1920×1080)"/>
+                            <UniformGrid Columns="2" Rows="2">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,8,6">
+                                    <TextBlock Classes="sideLabel" Text="X" Width="34"/>
+                                    <controls:NumericField Name="BoxXField" Minimum="0" Maximum="1920" Step="1"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                    <TextBlock Classes="sideLabel" Text="Y" Width="34"/>
+                                    <controls:NumericField Name="BoxYField" Minimum="0" Maximum="1080" Step="1"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
+                                    <TextBlock Classes="sideLabel" Text="Ancho" Width="34"/>
+                                    <controls:NumericField Name="BoxWField" Minimum="100" Maximum="1920" Step="1"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Classes="sideLabel" Text="Alto" Width="34"/>
+                                    <controls:NumericField Name="BoxHField" Minimum="60" Maximum="1080" Step="1"/>
+                                </StackPanel>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <!-- ── Barra de acciones ── -->
+        <DockPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                <Button Content="Aplicar formato a todas" Theme="{StaticResource DarkButton}"
+                        Click="ApplyToAll_Click" Padding="14,8"
+                        ToolTip.Tip="Copia el formato (y la caja) de esta diapositiva al resto de la canción"/>
+                <Button Content="Restablecer diapositiva" Theme="{StaticResource DarkButton}" Margin="8,0,0,0"
+                        Click="ResetSlide_Click" Padding="14,8"
+                        ToolTip.Tip="Esta diapositiva vuelve a seguir el tema"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" Click="Save_Click" Padding="22,8"/>
+                <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True"
+                        Padding="22,8" Margin="8,0,0,0" Click="Cancel_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

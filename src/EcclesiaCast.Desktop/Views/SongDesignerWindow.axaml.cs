@@ -1,0 +1,788 @@
+using System.Collections.ObjectModel;
+using Avalonia;
+using Avalonia.Collections;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Shapes;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Themes;
+using EcclesiaCast.Desktop.Platform;
+using EcclesiaCast.Presentation.ViewModels;
+
+namespace EcclesiaCast.Desktop.Views;
+
+/// <summary>A slide of the designer's list: its name and its thumbnail.</summary>
+public sealed class SongDesignerThumb(string label, SlideContent slide) : ObservableObject
+{
+    private SlideContent _slide = slide;
+
+    public string Label { get; } = label;
+
+    public SlideContent Slide
+    {
+        get => _slide;
+        set => SetProperty(ref _slide, value);
+    }
+}
+
+/// <summary>
+/// The song designer: the slide list on the left, the box over the 960 × 540
+/// canvas in the middle and the format panel on the right. What it decides is
+/// in <see cref="SongDesignerViewModel"/>; here only the mouse, the keys and
+/// the drawing.
+/// </summary>
+public sealed partial class SongDesignerWindow : Window
+{
+    private const double Scale = SongDesignerViewModel.Scale;
+
+    private readonly SongDesignerViewModel _vm;
+    private readonly ObservableCollection<SongDesignerThumb> _thumbs = [];
+
+    private bool _loading;
+    private bool _dragging;
+    private Point _dragOffset;
+    private double _zoom = 1;
+    private bool _fitMode = true;
+    private bool _editing;
+    private int _editingIndex = -1;
+
+    /// <summary>True while the box fields are being written from the canvas.</summary>
+    private bool _syncingBox;
+
+    public SongDesignerWindow(SongDesignerViewModel viewModel, int selectIndex)
+    {
+        InitializeComponent();
+        _vm = viewModel;
+
+        FontCombo.ItemsSource = _vm.FontNames;
+
+        for (var i = 0; i < _vm.SlideCount; i++)
+            _thumbs.Add(new SongDesignerThumb(_vm.SlideLabel(i), _vm.BuildSlide(i)));
+        SlidesList.ItemsSource = _thumbs;
+
+        SlidesList.SelectionChanged += (_, _) => SlideChanged();
+        BoxPicker.SelectionChanged += (_, _) => BoxPickerChanged();
+
+        // The format panel: whatever is touched is written to the chosen box.
+        FontCombo.SelectionChanged += (_, _) => StyleChanged(FontCombo.SelectedItem as string);
+        FontCombo.LostFocus += (_, _) => StyleChanged();
+        SizeField.ValueChanged += (_, _) => StyleChanged();
+        foreach (var toggle in new[] { BoldToggle, ItalicToggle, UnderlineToggle, StrikeToggle })
+            toggle.Click += (_, _) => StyleChanged();
+        CaseCombo.SelectionChanged += (_, _) => StyleChanged();
+        foreach (var radio in new[] { HLeft, HCenter, HRight, VTop, VCenter, VBottom })
+            radio.IsCheckedChanged += (_, _) =>
+            {
+                if (radio.IsChecked == true)
+                    StyleChanged();
+            };
+        LineField.ValueChanged += (_, _) => StyleChanged();
+        ShadowCheck.IsCheckedChanged += (_, _) => StyleChanged();
+        ShadowField.ValueChanged += (_, _) => StyleChanged();
+        OutlineField.ValueChanged += (_, _) => StyleChanged();
+        FitWidthCheck.IsCheckedChanged += (_, _) => StyleChanged();
+
+        // The text property changes on the spot (TextChanged comes later, when the
+        // panel is no longer loading, and would count a look as an edit).
+        ColorBox.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == TextBox.TextProperty)
+                StyleChanged();
+        };
+        OutlineColorBox.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == TextBox.TextProperty)
+                StyleChanged();
+        };
+
+        BoxPercentField.ValueChanged += (_, _) => SizePercentChanged();
+        foreach (var field in new[] { BoxXField, BoxYField, BoxWField, BoxHField })
+            field.ValueChanged += (_, _) => BoxFieldChanged();
+
+        Overlay.PointerPressed += Overlay_PointerPressed;
+        BoxBorder.PointerPressed += Box_PointerPressed;
+        BoxBorder.PointerMoved += Box_PointerMoved;
+        BoxBorder.PointerReleased += Box_PointerReleased;
+        BoxBorder.PointerCaptureLost += (_, _) => EndDrag();
+        BoxBorder.AddHandler(KeyDownEvent, Box_KeyDown, RoutingStrategies.Tunnel);
+
+        InlineEditor.LostFocus += (_, _) => CommitEdit();
+        InlineEditor.AddHandler(KeyDownEvent, InlineEditor_KeyDown, RoutingStrategies.Tunnel);
+
+        CanvasScroll.SizeChanged += (_, _) =>
+        {
+            if (_fitMode)
+                FitZoom();
+        };
+
+        // No default button here: Enter does nothing on a toggle, an option or a closed list.
+        WpfEnter.IgnoredByTogglesAndLists(this);
+
+        SlidesList.SelectedIndex = _vm.StartSlide(selectIndex);
+    }
+
+    private int Selected => SlidesList.SelectedIndex;
+
+    // ── Selección de diapositiva ─────────────────────────────────
+
+    private void SlideChanged()
+    {
+        if (_editing)
+            CommitEdit();
+
+        if (Selected < 0)
+            return;
+
+        FormatTitle.Text = $"FORMATO — {_thumbs[Selected].Label}";
+        var over = _vm.SelectSlide(Selected);
+        RebuildBoxPicker();
+        LoadControls(over);
+        RefreshSelected();
+    }
+
+    private void LoadControls(SlideOverride over)
+    {
+        _loading = true;
+        var panel = _vm.Panel(over);
+
+        FontCombo.Text = panel.FontFamily;
+        SizeField.SetSilently(panel.FontSize);
+        BoldToggle.IsChecked = panel.Bold;
+        ItalicToggle.IsChecked = panel.Italic;
+        ColorBox.Text = panel.Color;
+        ShowAlign(panel);
+
+        // An extra box shows its own few settings; the rest of the panel is the song's.
+        if (!panel.IsExtraBox)
+        {
+            UnderlineToggle.IsChecked = panel.Underline;
+            StrikeToggle.IsChecked = panel.Strikethrough;
+            ShadowCheck.IsChecked = panel.Shadow;
+            ShadowField.SetSilently(panel.ShadowPercent);
+            OutlineField.SetSilently(panel.OutlineWidth);
+            OutlineColorBox.Text = panel.OutlineColor;
+            CaseCombo.SelectedIndex = panel.CaseIndex;
+            LineField.SetSilently(panel.LineSpacing);
+            FitWidthCheck.IsChecked = panel.FitToWidth;
+        }
+
+        EnableSongOnlyControls(!panel.IsExtraBox);
+        PlaceBox(over);
+        UpdateColorSwatch();
+        _loading = false;
+    }
+
+    private void ShowAlign(SongStylePanel panel)
+    {
+        HLeft.IsChecked = panel.AlignH == HAlign.Left;
+        HCenter.IsChecked = panel.AlignH == HAlign.Center;
+        HRight.IsChecked = panel.AlignH == HAlign.Right;
+        VTop.IsChecked = panel.AlignV == VAlign.Top;
+        VCenter.IsChecked = panel.AlignV == VAlign.Center;
+        VBottom.IsChecked = panel.AlignV == VAlign.Bottom;
+    }
+
+    /// <summary>Greys out the settings that belong to the song's words alone, while an extra box is chosen.</summary>
+    private void EnableSongOnlyControls(bool enabled)
+    {
+        UnderlineToggle.IsEnabled = enabled;
+        StrikeToggle.IsEnabled = enabled;
+        CaseCombo.IsEnabled = enabled;
+        LineField.IsEnabled = enabled;
+        ShadowCheck.IsEnabled = enabled;
+        ShadowField.IsEnabled = enabled;
+        OutlineField.IsEnabled = enabled;
+        OutlineColorBox.IsEnabled = enabled;
+        FitWidthCheck.IsEnabled = enabled;
+    }
+
+    // ── Escritura de cambios de formato ──────────────────────────
+
+    /// <param name="font">The typeface just chosen in the list, when that is what changed.</param>
+    private void StyleChanged(string? font = null)
+    {
+        if (_loading || Selected < 0)
+            return;
+
+        var alignH = HRight.IsChecked == true ? HAlign.Right
+            : HLeft.IsChecked == true ? HAlign.Left : HAlign.Center;
+        var alignV = VTop.IsChecked == true ? VAlign.Top
+            : VBottom.IsChecked == true ? VAlign.Bottom : VAlign.Center;
+
+        _vm.ApplyStyle(Selected, new SongStyleForm(
+            font ?? FontCombo.Text ?? string.Empty,
+            SizeField.Value,
+            BoldToggle.IsChecked == true,
+            ItalicToggle.IsChecked == true,
+            ColorBox.Text ?? string.Empty,
+            alignH,
+            alignV,
+            UnderlineToggle.IsChecked == true,
+            StrikeToggle.IsChecked == true,
+            ShadowCheck.IsChecked == true,
+            ShadowField.Value,
+            OutlineField.Value,
+            OutlineColorBox.Text ?? string.Empty,
+            CaseCombo.SelectedIndex,
+            LineField.Value,
+            FitWidthCheck.IsChecked == true));
+
+        RefreshSelected();
+    }
+
+    private void RefreshSelected()
+    {
+        if (Selected < 0)
+            return;
+
+        Preview.Slide = _vm.BuildSlide(Selected);
+        _thumbs[Selected].Slide = _vm.BuildSlide(Selected);
+        UpdateColorSwatch();
+        UpdateBoxInfo();
+        DrawGhosts();
+    }
+
+    private void UpdateColorSwatch()
+    {
+        ColorSwatch.Background = BrushFromHex(ColorBox.Text);
+        OutlineSwatch.Background = BrushFromHex(OutlineColorBox.Text);
+    }
+
+    private static IBrush BrushFromHex(string? hex) =>
+        Color.TryParse((hex ?? string.Empty).Trim(), out var color) ? new SolidColorBrush(color) : Brushes.White;
+
+    private void PickColor_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_vm.PickColor(ColorBox.Text ?? string.Empty) is { } picked)
+            ColorBox.Text = picked; // the panel takes it
+    }
+
+    private void PickOutlineColor_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_vm.PickColor(OutlineColorBox.Text ?? string.Empty) is { } picked)
+            OutlineColorBox.Text = picked;
+    }
+
+    // ── Diapositiva nueva ────────────────────────────────────────
+
+    /// <summary>«➕ Nueva diapositiva»: an empty slide after the chosen one, ready to write on.</summary>
+    private void NewSlide_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_editing)
+            CommitEdit();
+
+        var at = _vm.InsertSlideAfter(Selected);
+        _thumbs.Insert(at, new SongDesignerThumb(_vm.SlideLabel(at), _vm.BuildSlide(at)));
+        SlidesList.SelectedIndex = at;
+        SlidesList.ScrollIntoView(at);
+
+        // Straight into writing, as a double click on the box would.
+        Dispatcher.UIThread.Post(EnterEdit, DispatcherPriority.Input);
+    }
+
+    // ── Edición del texto sobre la propia diapositiva ────────────
+
+    private void EnterEdit()
+    {
+        if (Selected < 0)
+            return;
+
+        _editing = true;
+        _editingIndex = Selected;
+
+        var edit = _vm.BeginEdit(Selected);
+        InlineEditor.Text = edit.Text;
+        InlineEditor.FontFamily = AvaloniaFontCatalog.Current.Resolve(edit.FontFamily);
+        InlineEditor.FontSize = Math.Max(8, edit.FontSize * Scale);
+        InlineEditor.FontWeight = edit.Bold ? FontWeight.SemiBold : FontWeight.Normal;
+        InlineEditor.FontStyle = edit.Italic ? FontStyle.Italic : FontStyle.Normal;
+        InlineEditor.Foreground = BrushFromHex(edit.Color);
+        InlineEditor.TextAlignment = edit.AlignH switch
+        {
+            HAlign.Left => TextAlignment.Left,
+            HAlign.Right => TextAlignment.Right,
+            _ => TextAlignment.Center,
+        };
+        InlineEditor.VerticalContentAlignment = edit.AlignV switch
+        {
+            VAlign.Top => VerticalAlignment.Top,
+            VAlign.Bottom => VerticalAlignment.Bottom,
+            _ => VerticalAlignment.Center,
+        };
+
+        Preview.Slide = edit.PreviewMeanwhile;
+        InlineEditor.IsVisible = true;
+        InlineEditor.Focus();
+        InlineEditor.SelectAll();
+    }
+
+    private void CommitEdit()
+    {
+        if (!_editing)
+            return;
+
+        _editing = false;
+        var index = _editingIndex;
+        _editingIndex = -1;
+        InlineEditor.IsVisible = false;
+
+        if (_vm.CommitEdit(index, InlineEditor.Text ?? string.Empty))
+            _thumbs[index].Slide = _vm.BuildSlide(index);
+
+        RefreshSelected();
+    }
+
+    private void InlineEditor_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Escape)
+            return;
+
+        // Esc ends the writing, not the window.
+        e.Handled = true;
+        BoxBorder.Focus(); // the editor loses the focus and its words are kept
+    }
+
+    // ── Cuadros de texto extra ───────────────────────────────────
+
+    private void AddTextBox_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected < 0)
+            return;
+
+        if (_editing)
+            CommitEdit();
+
+        _vm.AddTextBox(Selected);
+        ShowBoxes();
+    }
+
+    private void RemoveTextBox_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected < 0 || _vm.SelectedBox < 0)
+            return;
+
+        if (_editing)
+            CommitEdit();
+
+        if (_vm.RemoveTextBox(Selected))
+            ShowBoxes();
+    }
+
+    private void BringForward_Click(object? sender, RoutedEventArgs e) => MoveBoxOrder(+1);
+
+    private void SendBack_Click(object? sender, RoutedEventArgs e) => MoveBoxOrder(-1);
+
+    private void MoveBoxOrder(int direction)
+    {
+        if (Selected < 0 || _vm.SelectedBox < 0)
+            return;
+
+        if (_editing)
+            CommitEdit();
+
+        if (_vm.MoveBoxOrder(Selected, direction))
+            ShowBoxes();
+    }
+
+    /// <summary>The boxes of the slide changed: the picker, the panel and the canvas show them again.</summary>
+    private void ShowBoxes()
+    {
+        RebuildBoxPicker();
+        LoadControls(_vm.OverrideOf(Selected)!);
+        RefreshSelected();
+    }
+
+    /// <summary>Fills the picker with the song's words plus one entry per extra box.</summary>
+    private void RebuildBoxPicker()
+    {
+        var previous = _loading;
+        _loading = true;
+
+        BoxPicker.Items.Clear();
+        var names = _vm.BoxNames(Selected);
+        foreach (var name in names)
+            BoxPicker.Items.Add(name);
+
+        BoxPicker.SelectedIndex = Math.Clamp(_vm.SelectedBox + 1, 0, BoxPicker.Items.Count - 1);
+        UpdateBoxButtons(names.Count - 1);
+
+        _loading = previous;
+    }
+
+    private void UpdateBoxButtons(int extraCount)
+    {
+        var (remove, bringForward, sendBack) = _vm.BoxButtons(extraCount);
+        RemoveBoxButton.IsEnabled = remove;
+        BringForwardButton.IsEnabled = bringForward;
+        SendBackButton.IsEnabled = sendBack;
+    }
+
+    private void BoxPickerChanged()
+    {
+        if (_loading || Selected < 0 || BoxPicker.SelectedIndex < 0)
+            return;
+
+        if (_editing)
+            CommitEdit();
+
+        // A typeface typed but not confirmed yet belongs to the box being left.
+        CommitPendingFont();
+
+        _vm.SelectedBox = BoxPicker.SelectedIndex - 1;
+        var over = _vm.OverrideOf(Selected)!;
+        UpdateBoxButtons(over.TextBoxes.Count);
+        LoadControls(over);
+        RefreshSelected();
+    }
+
+    /// <summary>A typeface written in the box but not confirmed goes to the box being left, only when it differs.</summary>
+    private void CommitPendingFont()
+    {
+        if (_loading || Selected < 0)
+            return;
+
+        if (_vm.FontDiffers(Selected, FontCombo.Text ?? string.Empty))
+            StyleChanged();
+    }
+
+    // ── Zoom ─────────────────────────────────────────────────────
+
+    private void FitZoom()
+    {
+        var availW = CanvasScroll.Viewport.Width > 0 ? CanvasScroll.Viewport.Width : CanvasScroll.Bounds.Width;
+        var availH = CanvasScroll.Viewport.Height > 0 ? CanvasScroll.Viewport.Height : CanvasScroll.Bounds.Height;
+        if (SongDesignerViewModel.FitZoom(availW, availH) is not { } zoom)
+            return;
+
+        _zoom = zoom;
+        ApplyZoom();
+    }
+
+    private void ApplyZoom()
+    {
+        ZoomBox.LayoutTransform = new ScaleTransform(_zoom, _zoom);
+        ZoomLabel.Text = SongDesignerViewModel.ZoomText(_zoom);
+    }
+
+    private void ZoomFit_Click(object? sender, RoutedEventArgs e)
+    {
+        _fitMode = true;
+        FitZoom();
+    }
+
+    private void ZoomIn_Click(object? sender, RoutedEventArgs e)
+    {
+        _fitMode = false;
+        _zoom = SongDesignerViewModel.ZoomIn(_zoom);
+        ApplyZoom();
+    }
+
+    private void ZoomOut_Click(object? sender, RoutedEventArgs e)
+    {
+        _fitMode = false;
+        _zoom = SongDesignerViewModel.ZoomOut(_zoom);
+        ApplyZoom();
+    }
+
+    // ── Caja: colocar, arrastrar, redimensionar ──────────────────
+
+    private void PlaceBox(SlideOverride over)
+    {
+        Show(_vm.PreviewBox(over));
+        UpdateBoxInfo();
+        DrawGhosts();
+    }
+
+    /// <summary>The box where the canvas has it now.</summary>
+    private ThemePreviewBox CurrentBox() => new(
+        Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height);
+
+    private void Show(ThemePreviewBox box)
+    {
+        Canvas.SetLeft(BoxBorder, box.X);
+        Canvas.SetTop(BoxBorder, box.Y);
+        BoxBorder.Width = Math.Max(0, box.Width);
+        BoxBorder.Height = Math.Max(0, box.Height);
+    }
+
+    /// <summary>Dotted outlines and a small name for every box that is not the chosen one.</summary>
+    private void DrawGhosts()
+    {
+        GhostLayer.Children.Clear();
+        foreach (var ghost in _vm.Ghosts(Selected))
+        {
+            var outline = new Rectangle
+            {
+                Width = ghost.Width * Scale,
+                Height = ghost.Height * Scale,
+                Stroke = new SolidColorBrush(Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF)),
+                StrokeThickness = 1,
+                StrokeDashArray = new AvaloniaList<double> { 4, 3 },
+            };
+            Canvas.SetLeft(outline, ghost.X * Scale);
+            Canvas.SetTop(outline, ghost.Y * Scale);
+            GhostLayer.Children.Add(outline);
+
+            var tag = new Border
+            {
+                Background = new SolidColorBrush(Color.FromArgb(0x99, 0x00, 0x00, 0x00)),
+                Padding = new Thickness(3, 0, 3, 0),
+                Child = new TextBlock
+                {
+                    Text = ghost.Label,
+                    FontSize = 9,
+                    Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)),
+                },
+            };
+            Canvas.SetLeft(tag, ghost.X * Scale);
+            Canvas.SetTop(tag, ghost.Y * Scale);
+            GhostLayer.Children.Add(tag);
+        }
+    }
+
+    /// <summary>The box was moved or stretched on the canvas: its place is handed to the view model.</summary>
+    private void CommitBox()
+    {
+        if (Selected < 0)
+            return;
+
+        _vm.CommitBox(Selected, CurrentBox());
+        RefreshSelected();
+    }
+
+    /// <summary>Makes the box under the pointer the one being edited; true when it changed.</summary>
+    private bool SelectBoxAt(Point p)
+    {
+        if (_vm.BoxAt(Selected, p.X, p.Y) is not { } index || index == _vm.SelectedBox)
+            return false;
+
+        // Writing on one box and clicking another ends the writing.
+        if (_editing)
+            CommitEdit();
+        CommitPendingFont();
+
+        SelectBox(index);
+        return true;
+    }
+
+    /// <summary>Makes <paramref name="index"/> (-1 the words, 0 and up the extra boxes) the one being edited.</summary>
+    private void SelectBox(int index)
+    {
+        _vm.SelectedBox = index;
+        ShowBoxes();
+    }
+
+    private void Overlay_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        // Only the empty canvas lands here; the chosen box handles its own clicks.
+        if (!ReferenceEquals(e.Source, Overlay) || !e.GetCurrentPoint(Overlay).Properties.IsLeftButtonPressed)
+            return;
+
+        if (_editing)
+            CommitEdit();
+
+        if (SelectBoxAt(e.GetPosition(Overlay)) && e.ClickCount == 2)
+            EnterEdit();
+
+        e.Handled = true;
+    }
+
+    private static bool OnHandle(PointerEventArgs e) =>
+        (e.Source as Visual)?.FindAncestorOfType<Thumb>(includeSelf: true) is not null;
+
+    private void Box_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        // While writing, the text box handles the mouse.
+        if (_editing || !e.GetCurrentPoint(BoxBorder).Properties.IsLeftButtonPressed)
+            return;
+
+        // The chosen box may sit over a smaller one: the clicked box is the one to move.
+        var onHandle = OnHandle(e);
+        if (!onHandle)
+            SelectBoxAt(e.GetPosition(Overlay));
+
+        // Double click writes directly on the slide.
+        if (e.ClickCount == 2)
+        {
+            EnterEdit();
+            e.Handled = true;
+            return;
+        }
+
+        if (onHandle)
+            return;
+
+        BoxBorder.Focus(); // the arrows move it from here on
+        _dragging = true;
+        var p = e.GetPosition(Overlay);
+        _dragOffset = new Point(p.X - Canvas.GetLeft(BoxBorder), p.Y - Canvas.GetTop(BoxBorder));
+        e.Pointer.Capture(BoxBorder);
+        e.Handled = true;
+    }
+
+    private void Box_PointerMoved(object? sender, PointerEventArgs e)
+    {
+        if (!_dragging)
+            return;
+
+        var p = e.GetPosition(Overlay);
+        Show(CurrentBox().MovedTo(p.X - _dragOffset.X, p.Y - _dragOffset.Y));
+        UpdateBoxInfo();
+    }
+
+    private void Box_PointerReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        if (!_dragging)
+            return;
+
+        EndDrag();
+        e.Pointer.Capture(null);
+    }
+
+    private void EndDrag()
+    {
+        if (!_dragging)
+            return;
+
+        _dragging = false;
+        CommitBox();
+    }
+
+    private void Handle_DragDelta(object? sender, VectorEventArgs e)
+    {
+        if (sender is not Control { Tag: string handle })
+            return;
+
+        Show(CurrentBox().Resized(handle, e.Vector.X, e.Vector.Y));
+        UpdateBoxInfo();
+        CommitBox();
+    }
+
+    private void Box_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (_editing)
+            return;
+
+        // Tab walks through the boxes of the slide (the words first), Shift+Tab backwards.
+        if (e.Key == Key.Tab && Selected >= 0)
+        {
+            var next = _vm.NextBox(Selected, e.KeyModifiers.HasFlag(KeyModifiers.Shift));
+
+            CommitPendingFont();
+            SelectBox(next);
+            BoxBorder.Focus();
+            e.Handled = true;
+            return;
+        }
+
+        int right = 0, down = 0;
+        switch (e.Key)
+        {
+            case Key.Left: right = -1; break;
+            case Key.Right: right = 1; break;
+            case Key.Up: down = -1; break;
+            case Key.Down: down = 1; break;
+            default: return;
+        }
+
+        // The fine step goes with Ctrl; with ⌘ on a Mac.
+        var command = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+        Show(CurrentBox().Nudged(right, down, fine: e.KeyModifiers.HasFlag(command)));
+        UpdateBoxInfo();
+        CommitBox();
+        e.Handled = true;
+    }
+
+    /// <summary>Mirrors the box the canvas shows into the numeric fields.</summary>
+    private void UpdateBoxInfo()
+    {
+        var (x, y, w, h, percent) = SongDesignerViewModel.BoxInfo(
+            Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height);
+
+        _syncingBox = true;
+        BoxXField.SetSilently(x);
+        BoxYField.SetSilently(y);
+        BoxWField.SetSilently(w);
+        BoxHField.SetSilently(h);
+        BoxPercentField.SetSilently(percent);
+        _syncingBox = false;
+    }
+
+    // ── Tamaño porcentual y alineación de la caja ────────────────
+
+    private void SizePercentChanged()
+    {
+        if (_loading || _syncingBox || Selected < 0)
+            return;
+
+        var (left, top, w, h) = SongDesignerViewModel.ResizeToPercent(
+            Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height,
+            BoxPercentField.Value);
+        Show(new ThemePreviewBox(left, top, w, h));
+        CommitBox();
+    }
+
+    /// <summary>Typing an exact X / Y / width / height moves the box on the canvas.</summary>
+    private void BoxFieldChanged()
+    {
+        if (_loading || _syncingBox || Selected < 0)
+            return;
+
+        var (left, top, w, h) = SongDesignerViewModel.FromTypedFields(
+            BoxXField.Value, BoxYField.Value, BoxWField.Value, BoxHField.Value);
+        Show(new ThemePreviewBox(left, top, w, h));
+        CommitBox();
+    }
+
+    private void AlignBox_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected < 0 || sender is not Control control)
+            return;
+
+        var box = CurrentBox();
+        var (x, y) = SongDesignerViewModel.AlignBox(control.Tag as string, box.X, box.Y, box.Width, box.Height);
+        Show(box with { X = x, Y = y });
+        CommitBox();
+    }
+
+    // ── Acciones ─────────────────────────────────────────────────
+
+    private void ApplyToAll_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected < 0)
+            return;
+
+        _vm.ApplyToAll(Selected);
+        for (var i = 0; i < _thumbs.Count; i++)
+            _thumbs[i].Slide = _vm.BuildSlide(i);
+        RefreshSelected();
+    }
+
+    /// <summary>Puts the slide back under the theme's control, dropping its own design.</summary>
+    private void ResetSlide_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected < 0)
+            return;
+
+        LoadControls(_vm.ResetSlide(Selected));
+        RefreshSelected();
+    }
+
+    private void Save_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_editing)
+            CommitEdit();
+
+        _vm.Save();
+        Close();
+    }
+
+    private void Cancel_Click(object? sender, RoutedEventArgs e) => Close();
+}

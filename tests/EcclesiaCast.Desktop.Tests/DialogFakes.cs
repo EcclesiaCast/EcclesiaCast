@@ -24,6 +24,22 @@ internal sealed class RecordingShell : IShell
     public void ShowInFolder(string file) => Opened.Add(file);
 }
 
+/// <summary>A colour picker that answers what the test says (null: cancelled) and writes down what it was opened on.</summary>
+internal sealed class FakeColorPicker : EcclesiaCast.Presentation.Services.IColorPicker
+{
+    public string? Answer { get; set; }
+
+    public string? AskedWith { get; private set; }
+
+    public string Transparent => "transparent";
+
+    public string? Pick(string? currentHex, bool allowTransparent = false)
+    {
+        AskedWith = currentHex;
+        return Answer;
+    }
+}
+
 /// <summary>A timer that only fires when the test says so.</summary>
 internal sealed class HandTimer : IUiTimer
 {
