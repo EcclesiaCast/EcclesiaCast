@@ -21,6 +21,12 @@ pestaña), relleno del escenario y acción al llegar a cero de la cuenta regresi
 aviso al importar en el buscador de internet; compila y pasan las 1908 pruebas (más 3 de WPF sin
 ventana). Queda en `dist\`, no se publicó. Qué probar: `docs/pruebas-1.6.0-prueba.md`, sección 0.
 
+**Instalador de prueba `1.6.0-prueba.5`** (2/12): la prueba.4 (probada el 2/12) más lo que Alexis marcó
+en ella: al ocultar la grilla quedan los capítulos (sólo se van los versículos), la cuenta regresiva y la
+letra ya no se pisan, y la cuenta tiene su pestaña abajo a la derecha. Compila y pasan las 1912 pruebas
+(más 3 de WPF sin ventana). Queda en `dist\`, no se publicó. Qué probar:
+`docs/pruebas-1.6.0-prueba.md`, sección 0.
+
 ## Tanda 1: Biblia sin proyectar y correo en comentarios
 
 **Programada el 30/11** (compila y pasan las pruebas). Probada por Alexis el 30/11 con el instalador `1.6.0-prueba.1`: todo bien.
