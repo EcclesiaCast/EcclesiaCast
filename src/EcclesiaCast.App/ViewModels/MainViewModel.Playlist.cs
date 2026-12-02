@@ -209,7 +209,7 @@ public sealed partial class MainViewModel
     /// </summary>
     private BibleReference? DefaultPassageToAdd()
     {
-        var typed = BibleReferenceParser.TryParse(BibleQuery);
+        var typed = ParseReference(BibleQuery);
         if (typed is { VerseStart: int start, VerseEnd: int end } && end > start)
             return typed;
 
@@ -236,7 +236,7 @@ public sealed partial class MainViewModel
         var proposal = DefaultPassageToAdd();
         // Setting the same text again would not refresh the preview (the
         // version may have changed since the box was last open).
-        AddPassageText = proposal is null ? string.Empty : BibleReferenceFormatter.Format(proposal);
+        AddPassageText = proposal is null ? string.Empty : FormatReference(proposal);
         UpdateAddPassagePreview();
         IsAddPassageOpen = true;
     }
@@ -252,7 +252,7 @@ public sealed partial class MainViewModel
             return;
         }
 
-        var reference = BibleReferenceParser.TryParse(AddPassageText);
+        var reference = ParseReference(AddPassageText);
         if (reference is null)
         {
             AddPassageHeading = "No se entiende la cita. Probá con «juan 8 del 5 al 10» o «sal 23».";
@@ -263,7 +263,7 @@ public sealed partial class MainViewModel
         if (version is null)
             return;
 
-        var heading = $"{BibleReferenceFormatter.Format(reference)} · {version.Abbreviation}";
+        var heading = $"{FormatReference(reference)} · {version.Abbreviation}";
         var verses = BibleTextCleaner.ForList(_bibles.GetPassage(version.Id, reference), ShowSelahAndTitles);
         if (verses.Count == 0)
         {
@@ -284,7 +284,7 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void ConfirmAddPassage()
     {
-        var reference = BibleReferenceParser.TryParse(AddPassageText);
+        var reference = ParseReference(AddPassageText);
         if (reference is null || !CanAddPassage)
             return;
 
@@ -330,7 +330,7 @@ public sealed partial class MainViewModel
     /// <summary>A passage's name as the playlist shows it: «Juan 8:5-10 (RVR1960)».</summary>
     private string PassageCaption(BibleReference reference)
     {
-        var bookName = BibleBookCatalog.FindByNumber(reference.BookNumber)?.Name ?? $"Libro {reference.BookNumber}";
+        var bookName = BookName(reference.BookNumber);
         var verses = reference.VerseStart is int vs
             ? reference.VerseEnd is int ve && ve != vs ? $":{vs}-{ve}" : $":{vs}"
             : string.Empty;
