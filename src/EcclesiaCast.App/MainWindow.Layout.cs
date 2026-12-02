@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using EcclesiaCast.App.Services;
 
 namespace EcclesiaCast.App;
@@ -30,6 +31,7 @@ public partial class MainWindow
     private const string ToolsCollapsedKey = "layout.tools.collapsed";
     private const string LeftRailKey = "layout.left.rail";
     private const string AudioListCollapsedKey = "layout.audiolist.collapsed";
+    private const string TopBarCompactKey = "layout.topbar.compact";
 
     private const double LibraryMinWidth = 200;
     private const double RightMinWidth = 260;
@@ -74,6 +76,9 @@ public partial class MainWindow
 
     /// <summary>The Music tab without its list of audios: only the players are left.</summary>
     private bool _audioListCollapsed;
+
+    /// <summary>The top bar as a thin strip: the same buttons, smaller.</summary>
+    private bool _topBarCompact;
 
     // Sizes of the blocks themselves, whichever slot they sit in.
     private double _libraryWidth = 270;
@@ -180,6 +185,7 @@ public partial class MainWindow
         new(ToolsCollapsedKey, () => _toolsCollapsed, v => _toolsCollapsed = v, () => ToolsCollapsedItem),
         new(LeftRailKey, () => _leftRail, v => _leftRail = v, () => LeftRailItem),
         new(AudioListCollapsedKey, () => _audioListCollapsed, v => _audioListCollapsed = v, () => AudioListCollapsedItem),
+        new(TopBarCompactKey, () => _topBarCompact, v => _topBarCompact = v, () => TopBarCompactItem),
     ];
 
     /// <summary>The tabs of the text tools and the icon each one shrinks to.</summary>
@@ -332,6 +338,16 @@ public partial class MainWindow
             else
                 tab.ClearValue(Control.FontSizeProperty);
         }
+
+        // ── The top bar: the same buttons in a thinner strip ──
+        // Shrunk as a whole, so each one stays where the hand expects it.
+        Transform shrink = _topBarCompact ? new ScaleTransform(0.74, 0.74) : Transform.Identity;
+        ScreenButtons.LayoutTransform = shrink;
+        OutputControls.LayoutTransform = shrink;
+        ScreenButtons.Margin = new Thickness(_topBarCompact ? 4 : 24, 0, 0, 0);
+        TopBar.Padding = new Thickness(14, _topBarCompact ? 2 : 9, 14, _topBarCompact ? 2 : 9);
+        TopBarTitle.Visibility = _topBarCompact ? Visibility.Collapsed : Visibility.Visible;
+        TopBarCompactButton.Content = _topBarCompact ? "▾" : "▴";
 
         // ── Music tab: the list of audios folds to its title ──
         AudioListBox.Visibility = _audioListCollapsed ? Visibility.Collapsed : Visibility.Visible;
@@ -535,6 +551,10 @@ public partial class MainWindow
     private void AudioListCollapsedItem_Click(object sender, RoutedEventArgs e) => ToggleFold(AudioListCollapsedKey);
 
     private void ToolsCollapse_Click(object sender, RoutedEventArgs e) => ToggleFold(ToolsCollapsedKey);
+
+    private void TopBarCompact_Click(object sender, RoutedEventArgs e) => ToggleFold(TopBarCompactKey);
+
+    private void TopBarCompactItem_Click(object sender, RoutedEventArgs e) => ToggleFold(TopBarCompactKey);
 
     /// <summary>
     /// A click on any tab of the folded tools opens them again, on that tab:

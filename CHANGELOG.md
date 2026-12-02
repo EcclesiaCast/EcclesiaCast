@@ -15,7 +15,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   el centro ya los lista, así que a la izquierda quedan los libros y los capítulos, con más lugar.
 - **Pestaña «Cuenta regresiva» abajo a la derecha**, junto a Texto rápido y Tiempos: empieza con
   un clic (1, 3, 5, 10, 15 o 30 minutos, los que escribas, o hasta una hora del reloj) y ahí
-  mismo se cambian los textos, qué pasa al llegar a cero, el estilo, el fondo y dónde sale.
+  mismo se cambian los textos, qué pasa al llegar a cero, el estilo, el fondo y dónde sale. Arriba
+  de todo, un botón abre la ventana completa de la cuenta regresiva.
+- **La barra de arriba se puede achicar** (la flechita ▴ a la izquierda, o Ver → «Achicar la barra
+  de arriba»): queda finita, con los mismos botones más chicos. Queda recordado.
 - **La cuenta regresiva y la letra ya no se pisan:** al empezar la cuenta se saca la letra de la
   canción o el versículo, y si proyectás letra mientras corre, la cuenta se saca. Si va sólo a la
   transmisión, el proyector sigue con la letra y en la transmisión se ve la cuenta sola.

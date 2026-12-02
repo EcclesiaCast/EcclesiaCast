@@ -386,6 +386,9 @@
                 <MenuItem x:Name="MediaCollapsedItem" Header="Achicar la barra de medios"
                           IsCheckable="True" Click="MediaCollapsedItem_Click"
                           ToolTip="Deja sólo la cabecera de la barra de medios (con sus botones) y le da el lugar a las diapositivas."/>
+                <MenuItem x:Name="TopBarCompactItem" Header="Achicar la barra de arriba"
+                          IsCheckable="True" Click="TopBarCompactItem_Click"
+                          ToolTip="Black, Clear, Logo, Temas, Escenario, la salida y «Poner en vivo» quedan más chicos, en una barra finita. Todo se sigue pudiendo tocar."/>
                 <MenuItem x:Name="ToolsCollapsedItem" Header="Achicar las herramientas de texto"
                           IsCheckable="True" Click="ToolsCollapsedItem_Click"
                           ToolTip="Texto rápido, aviso al pie, resaltar, notas, música y tiempos quedan como una tira de íconos."/>
@@ -493,13 +496,19 @@
                 ToolTip="{Binding UpdateToolTip}"/>
 
         <!-- ══ Barra superior ══ -->
-        <Border Grid.Row="1"
+        <Border x:Name="TopBar" Grid.Row="1"
                 Background="{StaticResource SurfaceBrush}"
                 BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="14,9">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Left"
+                <Button x:Name="TopBarCompactButton" DockPanel.Dock="Left" Content="▴"
+                        FontSize="11" Padding="7,3" Margin="-8,0,8,0" VerticalAlignment="Center"
+                        Style="{StaticResource FoldButton}"
+                        AutomationProperties.Name="Achicar o agrandar la barra de arriba"
+                        Click="TopBarCompact_Click"
+                        ToolTip="Achicar la barra de arriba (o volver a agrandarla); los botones se siguen pudiendo tocar"/>
+                <TextBlock x:Name="TopBarTitle" DockPanel.Dock="Left"
                            Text="EcclesiaCast"
                            FontSize="17" FontWeight="SemiBold" Foreground="White"
                            VerticalAlignment="Center"/>
@@ -3252,6 +3261,11 @@
                             <ScrollViewer VerticalScrollBarVisibility="Auto"
                                           Visibility="{Binding IsChecked, ElementName=TabCountdown, Converter={StaticResource BoolToVis}}">
                                 <StackPanel Margin="12,0,12,10">
+                                    <Button Content="⚙ Abrir la ventana de la cuenta regresiva…"
+                                            Style="{StaticResource DarkButton}" Padding="10,6" Margin="0,0,0,10" FontSize="12"
+                                            Command="{Binding OpenCountdownCommand}"
+                                            ToolTip="La ventana completa: vista previa, videos y fondos, letra y color"/>
+
                                     <!-- La que está en marcha -->
                                     <StackPanel Margin="0,0,0,10"
                                                 Visibility="{Binding IsCountdownRunning, Converter={StaticResource BoolToVis}}">
@@ -3331,10 +3345,6 @@
                                     <ComboBox FontSize="12" ItemsSource="{Binding PanelCountdownPlaces}"
                                               SelectedItem="{Binding PanelCountdownPlace}"
                                               AutomationProperties.Name="Dónde sale la cuenta regresiva"/>
-
-                                    <Button Content="Todas las opciones… (videos, fondos, letra y color)"
-                                            Style="{StaticResource DarkButton}" Padding="10,6" Margin="0,10,0,0" FontSize="12"
-                                            Command="{Binding OpenCountdownCommand}"/>
                                 </StackPanel>
                             </ScrollViewer>
 

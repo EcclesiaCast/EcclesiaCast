@@ -25,6 +25,12 @@ ventana). Queda en `dist\`, no se publicó. Qué probar: `docs/pruebas-1.6.0-pru
 en ella: al ocultar la grilla quedan los capítulos (sólo se van los versículos), la cuenta regresiva y la
 letra ya no se pisan, y la cuenta tiene su pestaña abajo a la derecha. Compila y pasan las 1912 pruebas
 (más 3 de WPF sin ventana). Queda en `dist\`, no se publicó. Qué probar:
+`docs/pruebas-1.6.0-prueba.md`, sección 0. **Probada por Alexis el 2/12: todo bien** (capítulos,
+cuenta regresiva y letra, la pestaña nueva y la importación de `.pptx` y `.ppt`).
+
+**Instalador de prueba `1.6.0-prueba.6`** (2/12): la prueba.5 más un botón en la pestaña «Cuenta
+regresiva» que abre la ventana completa, y la barra de arriba achicable (a prueba). Compila y pasan las
+1912 pruebas (más 3 de WPF sin ventana). Queda en `dist\`, no se publicó. Qué probar:
 `docs/pruebas-1.6.0-prueba.md`, sección 0.
 
 ## Tanda 1: Biblia sin proyectar y correo en comentarios
