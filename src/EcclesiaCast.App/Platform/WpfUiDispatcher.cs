@@ -10,7 +10,13 @@ public sealed class WpfUiDispatcher(Dispatcher dispatcher) : IUiDispatcher
     public void Post(Action action) => dispatcher.BeginInvoke(action);
 
     public void Post(Action action, UiPriority priority) => dispatcher.BeginInvoke(
-        priority == UiPriority.Loaded ? DispatcherPriority.Loaded : DispatcherPriority.Normal, action);
+        priority switch
+        {
+            UiPriority.Loaded => DispatcherPriority.Loaded,
+            UiPriority.Background => DispatcherPriority.Background,
+            _ => DispatcherPriority.Normal,
+        },
+        action);
 
     public Task InvokeAsync(Action action) => dispatcher.InvokeAsync(action).Task;
 

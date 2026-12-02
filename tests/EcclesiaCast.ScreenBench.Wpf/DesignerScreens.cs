@@ -56,5 +56,5 @@ internal static class DesignerScreens
     }
 
     private static FrameworkElement Plates() =>
-        LibraryScreens.Take(new NamePlateDesignerWindow(DesignerSamples.Plate()), 780 - TitleBar);
+        LibraryScreens.Take(new NamePlateDesignerWindow(DesignerSamples.PlateDesigner(Fonts())), 780 - TitleBar);
 }

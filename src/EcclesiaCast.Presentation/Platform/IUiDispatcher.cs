@@ -8,6 +8,9 @@ public enum UiPriority
 
     /// <summary>Not before the screen has finished building and drawing what it is showing (WPF's <c>Loaded</c>).</summary>
     Loaded,
+
+    /// <summary>Once the screen has drawn what changed and is idle (WPF's <c>Background</c>).</summary>
+    Background,
 }
 
 /// <summary>

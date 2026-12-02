@@ -2,6 +2,9 @@ using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Themes;
+using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.ScreenSamples;
 
@@ -66,4 +69,12 @@ internal static class DesignerSamples
 
     /// <summary>The plate written in the «Placas» tab, to see each style with it.</summary>
     public static NamePlate Plate() => new("Juan Pérez", "Pastor", StyleName: "Moderna");
+
+    /// <summary>
+    /// The name plate designer over <see cref="Plate"/> and the ready styles. Its clock
+    /// and its «after drawing» never run: the bench does not press «Ver cómo entra».
+    /// </summary>
+    public static NamePlateDesignerViewModel PlateDesigner(IFontCatalog fonts, IColorPicker? colorPicker = null) =>
+        new(Plate(), NamePlateStyle.Presets, colorPicker ?? LibrarySamples.Sample.Of<IColorPicker>(), fonts,
+            LibrarySamples.Sample.Of<IUiTimerFactory>(), LibrarySamples.Sample.Of<IUiDispatcher>());
 }

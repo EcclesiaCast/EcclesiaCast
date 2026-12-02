@@ -1,67 +1,58 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using EcclesiaCast.App.Services;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.App.Views;
 
 /// <summary>
 /// «✏ Diseñar…» of the «Placas» tab: the church's name plate styles, with
 /// every option and a preview that changes as they are touched. Nothing is
-/// kept until «Guardar».
+/// kept until «Guardar». What it decides is in <see cref="NamePlateDesignerViewModel"/>;
+/// the window only moves the fields to and from a style and draws the preview.
 /// </summary>
 public partial class NamePlateDesignerWindow : Window
 {
-    private readonly List<NamePlateStyle> _styles;
-    private readonly NamePlate _sample;
-    private int _index = -1;
+    private readonly NamePlateDesignerViewModel _vm;
     private bool _loading;
 
-    /// <param name="sample">The plate written in the tab, to see each style with it.</param>
-    public NamePlateDesignerWindow(NamePlate sample)
+    public NamePlateDesignerWindow(NamePlateDesignerViewModel viewModel)
     {
         InitializeComponent();
-        _sample = sample;
-        Preview.Slide = new SlideContent("Cantad alegres al Señor,\nmortales todos por doquier");
-        _styles = NamePlateStyleSettings.Current.ToList();
+        _vm = viewModel;
+        Preview.Slide = new SlideContent(NamePlateDesignerViewModel.SampleLyric);
 
-        FontBox.ItemsSource = Fonts.SystemFontFamilies.Select(f => f.Source).OrderBy(n => n).ToList();
-        EnterBox.ItemsSource = NamePlateMedia.Animations.Select(a => a.Label).ToList();
-        ExitBox.ItemsSource = NamePlateMedia.Exits.Select(a => a.Label).ToList();
+        FontBox.ItemsSource = _vm.FontNames;
+        EnterBox.ItemsSource = NamePlateDesignerViewModel.EnterNames;
+        ExitBox.ItemsSource = NamePlateDesignerViewModel.ExitNames;
 
-        RefreshList();
-        var start = _styles.FindIndex(s => string.Equals(s.Name, sample.StyleName, StringComparison.CurrentCultureIgnoreCase));
-        StyleList.SelectedIndex = Math.Max(0, start);
+        _vm.PreviewChanged += PreviewChanged;
+        Closed += (_, _) => _vm.PreviewChanged -= PreviewChanged;
+        Load();
     }
 
-    /// <summary>The styles as they were left (read after «Guardar»).</summary>
-    public IReadOnlyList<NamePlateStyle> Styles => _styles;
-
-    /// <summary>The style selected when the window closed: the tab chooses it.</summary>
-    public string ChosenStyle => _index >= 0 && _index < _styles.Count ? _styles[_index].Name : NamePlateStyle.Classic.Name;
-
-    private NamePlateStyle Selected => _styles[_index];
+    /// <summary>What «Guardar» hands back.</summary>
+    public NamePlateDesign Design => _vm.Design;
 
     // ── La lista ─────────────────────────────────────────────────
 
-    private void RefreshList()
+    /// <summary>The list, the options and the preview, as the view model has them.</summary>
+    private void Load()
     {
-        var keep = _index;
-        _loading = true;
-        StyleList.ItemsSource = _styles.Select(s => s.Name).ToList();
-        StyleList.SelectedIndex = Math.Clamp(keep, -1, _styles.Count - 1);
-        _loading = false;
-        DeleteButton.IsEnabled = _styles.Count > 1;
+        RefreshList();
+        if (_vm.Index >= 0)
+            LoadControls(_vm.Selected);
+        ShowPreview();
     }
 
-    /// <summary>Shows style <paramref name="index"/> in the list, the options and the preview.</summary>
-    private void Select(int index)
+    private void RefreshList()
     {
-        _index = index;
-        RefreshList();
-        LoadControls(Selected);
-        ShowPreview(animate: false);
+        _loading = true;
+        StyleList.ItemsSource = _vm.StyleNames;
+        StyleList.SelectedIndex = _vm.Index;
+        _loading = false;
+        DeleteButton.IsEnabled = _vm.CanDelete;
     }
 
     private void StyleList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -69,54 +60,39 @@ public partial class NamePlateDesignerWindow : Window
         if (_loading || StyleList.SelectedIndex < 0)
             return;
 
-        _index = StyleList.SelectedIndex;
-        LoadControls(Selected);
-        ShowPreview(animate: false);
+        _vm.Select(StyleList.SelectedIndex);
+        LoadControls(_vm.Selected);
     }
 
-    private void Add(NamePlateStyle style)
+    private void Added()
     {
-        _styles.Add(style with { Name = NamePlateStyleList.FreeName(_styles, style.Name) });
-        Select(_styles.Count - 1);
+        Load();
         NameBox.Focus();
         NameBox.SelectAll();
     }
 
-    private void New_Click(object sender, RoutedEventArgs e) => Add(NamePlateStyle.Classic with { Name = "Estilo nuevo" });
+    private void New_Click(object sender, RoutedEventArgs e)
+    {
+        _vm.New();
+        Added();
+    }
 
     private void Duplicate_Click(object sender, RoutedEventArgs e)
     {
-        if (_index >= 0)
-            Add(Selected);
+        _vm.Duplicate();
+        Added();
     }
 
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
-        if (_index < 0 || _styles.Count <= 1)
-            return;
-
-        if (!Notice.Confirm($"¿Borrar el estilo «{Selected.Name}»? Las placas que lo usan pasan a «{_styles.First(s => s != Selected).Name}».",
-                "Borrar", title: "Borrar estilo", destructive: true))
-            return;
-
-        _styles.RemoveAt(_index);
-        Select(Math.Min(_index, _styles.Count - 1));
+        if (_vm.Delete())
+            Load();
     }
 
-    /// <summary>Brings back the ready styles that were deleted (or renamed), next to the church's own.</summary>
     private void Restore_Click(object sender, RoutedEventArgs e)
     {
-        var missing = NamePlateStyle.Presets
-            .Where(p => _styles.All(s => !string.Equals(s.Name, p.Name, StringComparison.CurrentCultureIgnoreCase)))
-            .ToList();
-        if (missing.Count == 0)
-        {
-            Notice.Show("Ya están todos los estilos listos.", "Estilos de placa");
-            return;
-        }
-
-        _styles.AddRange(missing);
-        Select(_styles.Count - missing.Count);
+        if (_vm.Restore())
+            Load();
     }
 
     // ── Los controles ────────────────────────────────────────────
@@ -146,24 +122,24 @@ public partial class NamePlateDesignerWindow : Window
         AlignBox.SelectedIndex = (int)s.Align;
         BottomField.SetSilently(s.MarginBottom);
         SideField.SetSilently(s.MarginSide);
-        EnterBox.SelectedIndex = NamePlateMedia.Animations.ToList().FindIndex(a => a.Animation == s.Enter);
+        EnterBox.SelectedIndex = NamePlateDesignerViewModel.EnterIndex(s.Enter);
         EnterMsField.SetSilently(s.EnterMs);
-        ExitBox.SelectedIndex = NamePlateMedia.Exits.ToList().FindIndex(a => a.Exit == s.Exit);
+        ExitBox.SelectedIndex = NamePlateDesignerViewModel.ExitIndex(s.Exit);
         ExitMsField.SetSilently(s.ExitMs);
         _loading = false;
         PaintSwatches();
     }
 
-    private NamePlateStyle ReadControls() => new NamePlateStyle
+    private NamePlateStyle ReadControls() => new()
     {
         Name = NameBox.Text,
-        Target = (NamePlateTarget)Math.Max(0, TargetBox.SelectedIndex),
+        Target = (NamePlateTarget)NamePlateDesignerViewModel.Option(TargetBox.SelectedIndex),
         BackgroundColor = BackColorBox.Text,
         BackgroundOpacity = (int)Math.Round(OpacitySlider.Value),
         CornerRadius = (int)CornerField.Value,
         Width = (int)WidthField.Value,
         Height = (int)HeightField.Value,
-        Accent = (NamePlateAccent)Math.Max(0, AccentBox.SelectedIndex),
+        Accent = (NamePlateAccent)NamePlateDesignerViewModel.Option(AccentBox.SelectedIndex),
         AccentColor = AccentColorBox.Text,
         AccentThickness = (int)AccentField.Value,
         NameOnAccent = NameOnAccentCheck.IsChecked == true,
@@ -175,31 +151,24 @@ public partial class NamePlateDesignerWindow : Window
         NameBold = BoldCheck.IsChecked == true,
         Uppercase = UpperCheck.IsChecked == true,
         TextShadow = ShadowCheck.IsChecked == true,
-        Align = (NamePlateAlign)Math.Max(0, AlignBox.SelectedIndex),
+        Align = (NamePlateAlign)NamePlateDesignerViewModel.Option(AlignBox.SelectedIndex),
         MarginBottom = (int)BottomField.Value,
         MarginSide = (int)SideField.Value,
-        Enter = NamePlateMedia.Animations[Math.Max(0, EnterBox.SelectedIndex)].Animation,
+        Enter = NamePlateDesignerViewModel.EnterAt(EnterBox.SelectedIndex),
         EnterMs = (int)EnterMsField.Value,
-        Exit = NamePlateMedia.Exits[Math.Max(0, ExitBox.SelectedIndex)].Exit,
+        Exit = NamePlateDesignerViewModel.ExitAt(ExitBox.SelectedIndex),
         ExitMs = (int)ExitMsField.Value,
-    }.Clamped();
+    };
 
     /// <summary>Any option touched: the style takes it and the preview shows it.</summary>
     private void Any_Changed(object sender, RoutedEventArgs e)
     {
-        if (_loading || _index < 0)
+        if (_loading || _vm.Index < 0)
             return;
 
-        var style = ReadControls();
-        var renamed = style.Name != Selected.Name;
-        if (renamed && _styles.Where((_, i) => i != _index).Any(s => string.Equals(s.Name, style.Name, StringComparison.CurrentCultureIgnoreCase)))
-            style = style with { Name = Selected.Name }; // two styles cannot share a name
-
-        _styles[_index] = style;
-        if (renamed)
+        if (_vm.Apply(ReadControls()))
             RefreshList();
         PaintSwatches();
-        ShowPreview(animate: false);
     }
 
     private void Pick_Click(object sender, RoutedEventArgs e)
@@ -207,17 +176,17 @@ public partial class NamePlateDesignerWindow : Window
         if (sender is not FrameworkElement { Tag: string boxName } || FindName(boxName) is not TextBox box)
             return;
 
-        if (ColorPickerHelper.Pick(box.Text.Trim()) is { } picked)
+        if (_vm.PickColor(box.Text) is { } picked)
             box.Text = picked; // runs Any_Changed
     }
 
     private void PaintSwatches()
     {
-        static Brush Of(string hex)
+        static Brush Of(string? typed)
         {
             try
             {
-                return new SolidColorBrush((Color)ColorConverter.ConvertFromString(NamePlateStyle.Hex(hex, "#000000")));
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString(NamePlateDesignerViewModel.Swatch(typed)));
             }
             catch (FormatException)
             {
@@ -233,35 +202,18 @@ public partial class NamePlateDesignerWindow : Window
 
     // ── La vista previa ──────────────────────────────────────────
 
-    private void ShowPreview(bool animate)
-    {
-        if (_index < 0)
-            return;
+    private void PreviewChanged(object? sender, EventArgs e) => ShowPreview();
 
-        Preview.AnimateTransitions = animate;
-        Preview.NamePlate = _sample with { Style = Selected };
+    private void ShowPreview()
+    {
+        var preview = _vm.Preview;
+        Preview.AnimateTransitions = preview.Animate;
+        Preview.NamePlate = preview.Plate;
     }
 
-    private void PlayIn_Click(object sender, RoutedEventArgs e)
-    {
-        Preview.AnimateTransitions = false;
-        Preview.NamePlate = null;
-        Dispatcher.BeginInvoke(() => ShowPreview(animate: true), System.Windows.Threading.DispatcherPriority.Background);
-    }
+    private void PlayIn_Click(object sender, RoutedEventArgs e) => _vm.PlayIn();
 
-    private void PlayOut_Click(object sender, RoutedEventArgs e)
-    {
-        Preview.AnimateTransitions = true;
-        Preview.NamePlate = null;
-        // And back, after it has gone, so the style stays in sight.
-        var back = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(Selected.ExitMs + 900) };
-        back.Tick += (_, _) =>
-        {
-            back.Stop();
-            ShowPreview(animate: false);
-        };
-        back.Start();
-    }
+    private void PlayOut_Click(object sender, RoutedEventArgs e) => _vm.PlayOut();
 
     private void Save_Click(object sender, RoutedEventArgs e)
     {

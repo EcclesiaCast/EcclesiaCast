@@ -1,14 +1,18 @@
 using System.Windows;
 using EcclesiaCast.App.Views;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.App.Services;
 
-public sealed class NamePlateDesignerService : INamePlateDesigner
+public sealed class NamePlateDesignerService(
+    IColorPicker colorPicker, IFontCatalog fonts, IUiTimerFactory timers, IUiDispatcher dispatcher) : INamePlateDesigner
 {
     public NamePlateDesign? Design(NamePlate sample)
     {
-        var window = new NamePlateDesignerWindow(sample) { Owner = Application.Current.MainWindow };
-        return window.ShowDialog() == true ? new NamePlateDesign(window.Styles, window.ChosenStyle) : null;
+        var viewModel = new NamePlateDesignerViewModel(
+            sample, NamePlateStyleSettings.Current, colorPicker, fonts, timers, dispatcher);
+        var window = new NamePlateDesignerWindow(viewModel) { Owner = Application.Current.MainWindow };
+        return window.ShowDialog() == true ? window.Design : null;
     }
 }

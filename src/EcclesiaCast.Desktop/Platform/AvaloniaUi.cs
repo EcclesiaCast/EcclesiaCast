@@ -10,7 +10,13 @@ public sealed class AvaloniaUiDispatcher : IUiDispatcher
     public void Post(Action action) => Dispatcher.UIThread.Post(action);
 
     public void Post(Action action, UiPriority priority) => Dispatcher.UIThread.Post(
-        action, priority == UiPriority.Loaded ? DispatcherPriority.Loaded : DispatcherPriority.Normal);
+        action,
+        priority switch
+        {
+            UiPriority.Loaded => DispatcherPriority.Loaded,
+            UiPriority.Background => DispatcherPriority.Background,
+            _ => DispatcherPriority.Normal,
+        });
 
     public Task InvokeAsync(Action action) => Dispatcher.UIThread.InvokeAsync(action).GetTask();
 
