@@ -55,3 +55,16 @@ internal sealed class HandTimer : IUiTimer
 
     public void Fire() => Tick?.Invoke(this, EventArgs.Empty);
 }
+
+/// <summary>Makes <see cref="HandTimer"/>s and keeps them, for the test to fire.</summary>
+internal sealed class HandTimers : IUiTimerFactory
+{
+    public List<HandTimer> Made { get; } = [];
+
+    public IUiTimer Create(TimeSpan interval)
+    {
+        var timer = new HandTimer { Interval = interval };
+        Made.Add(timer);
+        return timer;
+    }
+}

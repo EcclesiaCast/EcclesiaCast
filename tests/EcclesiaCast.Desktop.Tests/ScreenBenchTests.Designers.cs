@@ -29,6 +29,11 @@ public sealed partial class ScreenBenchTests
 
         Assert.Equal(1320, DrawWindow(window, name, 780 - 39).Width);
     }
+
+    [AvaloniaFact]
+    public void The_name_plate_designer_is_drawn() =>
+        Assert.Equal(1180, DrawWindow(new NamePlateDesignerWindow(DesignerSamples.PlateDesigner(SampleFonts.Two())),
+            "disenador-placas", 780 - 39).Width);
 }
 
 /// <summary>Fonts of a computer that only has two.</summary>

@@ -198,7 +198,7 @@ public static class Composition
         services.AddSingleton<ILightCopyDialog, AvaloniaLightCopyDialog>();
         services.AddSingleton<IColorPicker, AvaloniaColorPicker>();
         services.AddSingleton<IBibleFormatHelpDialog, AvaloniaBibleFormatHelpDialog>();
-        services.AddSingleton(_ => NotOnMacYet.For<INamePlateDesigner>());
+        services.AddSingleton<INamePlateDesigner, AvaloniaNamePlateDesigner>();
         // No browser with a YouTube account here: yt-dlp goes without one.
         services.AddSingleton<IYouTubeSession, NoYouTubeSession>();
         services.AddSingleton<IBiblePackageDialog>(_ => new BiblePackageDialog(list =>
