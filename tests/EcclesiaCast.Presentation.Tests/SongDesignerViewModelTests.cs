@@ -582,4 +582,76 @@ public sealed class SongDesignerViewModelTests
         Assert.Equal("Georgia", over.FontFamily);
         Assert.True(vm.Saved);
     }
+
+    [Theory]
+    [InlineData(-3, 0)]
+    [InlineData(1, 1)]
+    [InlineData(9, 1)]
+    public void The_window_opens_on_the_slide_asked_for_kept_inside_the_list(int asked, int opened) =>
+        Assert.Equal(opened, New(TwoSlides()).StartSlide(asked));
+
+    [Fact]
+    public void The_canvas_draws_the_chosen_box_at_half_its_size()
+    {
+        var vm = New(TwoSlides());
+        var over = vm.SelectSlide(0);
+
+        Assert.Equal(new ThemePreviewBox(55, 40, 850, 460), vm.PreviewBox(over));
+    }
+
+    [Fact]
+    public void A_box_left_on_the_canvas_is_written_in_whole_pixels_of_the_slide_and_counts_as_an_edit()
+    {
+        var song = TwoSlides();
+        var vm = New(song);
+        var over = vm.SelectSlide(0);
+
+        // Dragged to the right edge: it cannot leave the canvas.
+        var dragged = vm.PreviewBox(over).MovedTo(2000, 10.3);
+        vm.CommitBox(0, dragged);
+        vm.Save();
+
+        var saved = song.Sections[0].GetOverride()!;
+        Assert.Equal((220d, 21d, 1700d, 920d), (saved.BoxX, saved.BoxY, saved.BoxWidth, saved.BoxHeight));
+    }
+
+    [Fact]
+    public void The_arrows_move_the_chosen_extra_box_four_pixels_of_the_canvas_or_one_with_ctrl()
+    {
+        var vm = New(TwoSlides());
+        vm.SelectSlide(1);
+        vm.AddTextBox(1);
+        var over = vm.OverrideOf(1)!;
+        var start = vm.PreviewBox(over);
+
+        vm.CommitBox(1, start.Nudged(1, 0, fine: false).Nudged(0, -1, fine: true));
+
+        var box = vm.OverrideOf(1)!.TextBoxes[0];
+        Assert.Equal((over.TextBoxes[0].X + 8, over.TextBoxes[0].Y - 2), (box.X, box.Y));
+        Assert.Equal(over.BoxX, vm.OverrideOf(1)!.BoxX); // the words stay where they were
+    }
+
+    [Theory]
+    [InlineData(800, 600, 0.8083)]
+    [InlineData(1920, 400, 0.7185)]
+    [InlineData(10, 10, 0.1)]
+    public void Fitting_the_canvas_uses_the_side_that_is_short_with_a_small_margin(double width, double height, double zoom) =>
+        Assert.Equal(zoom, SongDesignerViewModel.FitZoom(width, height)!.Value, 4);
+
+    [Fact]
+    public void There_is_nothing_to_fit_before_the_canvas_has_its_size()
+    {
+        Assert.Null(SongDesignerViewModel.FitZoom(0, 300));
+        Assert.Null(SongDesignerViewModel.FitZoom(300, 0));
+    }
+
+    [Fact]
+    public void The_zoom_buttons_step_ten_points_between_20_and_300_percent()
+    {
+        Assert.Equal(1.1, SongDesignerViewModel.ZoomIn(1), 6);
+        Assert.Equal(3, SongDesignerViewModel.ZoomIn(2.95));
+        Assert.Equal(0.9, SongDesignerViewModel.ZoomOut(1), 6);
+        Assert.Equal(0.2, SongDesignerViewModel.ZoomOut(0.25));
+        Assert.Equal("78%", SongDesignerViewModel.ZoomText(0.7812));
+    }
 }

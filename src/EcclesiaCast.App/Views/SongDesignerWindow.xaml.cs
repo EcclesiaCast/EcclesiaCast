@@ -22,8 +22,6 @@ namespace EcclesiaCast.App.Views;
 public partial class SongDesignerWindow : Window
 {
     private const double Scale = SongDesignerViewModel.Scale;
-    private const double CanvasW = SongDesignerViewModel.CanvasW;
-    private const double CanvasH = SongDesignerViewModel.CanvasH;
 
     /// <summary>A thumbnail row bound to the slide list.</summary>
     public sealed partial class Thumb(string label, SlideContent slide) : ObservableObject
@@ -63,7 +61,7 @@ public partial class SongDesignerWindow : Window
             _thumbs.Add(new Thumb(_vm.SlideLabel(i), _vm.BuildSlide(i)));
         SlidesList.ItemsSource = _thumbs;
 
-        SlidesList.SelectedIndex = Math.Clamp(selectIndex, 0, Math.Max(0, _thumbs.Count - 1));
+        SlidesList.SelectedIndex = _vm.StartSlide(selectIndex);
     }
 
     private int Selected => SlidesList.SelectedIndex;
@@ -450,10 +448,10 @@ public partial class SongDesignerWindow : Window
     {
         var availW = CanvasScroll.ViewportWidth > 0 ? CanvasScroll.ViewportWidth : CanvasScroll.ActualWidth;
         var availH = CanvasScroll.ViewportHeight > 0 ? CanvasScroll.ViewportHeight : CanvasScroll.ActualHeight;
-        if (availW <= 0 || availH <= 0)
+        if (SongDesignerViewModel.FitZoom(availW, availH) is not { } zoom)
             return;
 
-        _zoom = Math.Max(0.1, Math.Min(availW / CanvasW, availH / CanvasH) * 0.97);
+        _zoom = zoom;
         ApplyZoom();
     }
 
@@ -461,7 +459,7 @@ public partial class SongDesignerWindow : Window
     {
         ZoomTransform.ScaleX = _zoom;
         ZoomTransform.ScaleY = _zoom;
-        ZoomLabel.Text = $"{_zoom * 100:0}%";
+        ZoomLabel.Text = SongDesignerViewModel.ZoomText(_zoom);
     }
 
     private void ZoomFit_Click(object sender, RoutedEventArgs e)
@@ -473,14 +471,14 @@ public partial class SongDesignerWindow : Window
     private void ZoomIn_Click(object sender, RoutedEventArgs e)
     {
         _fitMode = false;
-        _zoom = Math.Min(3, _zoom + 0.1);
+        _zoom = SongDesignerViewModel.ZoomIn(_zoom);
         ApplyZoom();
     }
 
     private void ZoomOut_Click(object sender, RoutedEventArgs e)
     {
         _fitMode = false;
-        _zoom = Math.Max(0.2, _zoom - 0.1);
+        _zoom = SongDesignerViewModel.ZoomOut(_zoom);
         ApplyZoom();
     }
 
@@ -488,14 +486,21 @@ public partial class SongDesignerWindow : Window
 
     private void PlaceBox(SlideOverride over)
     {
-        var (x, y, w, h) = _vm.BoxRect(over);
-
-        Canvas.SetLeft(BoxBorder, x * Scale);
-        Canvas.SetTop(BoxBorder, y * Scale);
-        BoxBorder.Width = w * Scale;
-        BoxBorder.Height = h * Scale;
+        Show(_vm.PreviewBox(over));
         UpdateBoxInfo();
         DrawGhosts();
+    }
+
+    /// <summary>The box where the canvas has it now.</summary>
+    private ThemePreviewBox CurrentBox() => new(
+        Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height);
+
+    private void Show(ThemePreviewBox box)
+    {
+        Canvas.SetLeft(BoxBorder, box.X);
+        Canvas.SetTop(BoxBorder, box.Y);
+        BoxBorder.Width = box.Width;
+        BoxBorder.Height = box.Height;
     }
 
     /// <summary>
@@ -546,13 +551,7 @@ public partial class SongDesignerWindow : Window
         if (Selected < 0)
             return;
 
-        _vm.SetBoxGeometry(
-            Selected,
-            Math.Round(Canvas.GetLeft(BoxBorder) / Scale),
-            Math.Round(Canvas.GetTop(BoxBorder) / Scale),
-            Math.Round(BoxBorder.Width / Scale),
-            Math.Round(BoxBorder.Height / Scale));
-
+        _vm.CommitBox(Selected, CurrentBox());
         RefreshSelected();
     }
 
@@ -633,8 +632,7 @@ public partial class SongDesignerWindow : Window
         if (!_dragging)
             return;
         var p = e.GetPosition(Overlay);
-        Canvas.SetLeft(BoxBorder, Math.Clamp(p.X - _dragOffset.X, 0, CanvasW - BoxBorder.Width));
-        Canvas.SetTop(BoxBorder, Math.Clamp(p.Y - _dragOffset.Y, 0, CanvasH - BoxBorder.Height));
+        Show(CurrentBox().MovedTo(p.X - _dragOffset.X, p.Y - _dragOffset.Y));
         UpdateBoxInfo();
     }
 
@@ -652,14 +650,7 @@ public partial class SongDesignerWindow : Window
         if (sender is not FrameworkElement { Tag: string handle })
             return;
 
-        var (x, y, w, h) = BoxGeometry.Resize(handle,
-            Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height,
-            e.HorizontalChange, e.VerticalChange, CanvasW, CanvasH);
-
-        Canvas.SetLeft(BoxBorder, x);
-        Canvas.SetTop(BoxBorder, y);
-        BoxBorder.Width = w;
-        BoxBorder.Height = h;
+        Show(CurrentBox().Resized(handle, e.HorizontalChange, e.VerticalChange));
         UpdateBoxInfo();
         CommitBox();
     }
@@ -681,19 +672,17 @@ public partial class SongDesignerWindow : Window
             return;
         }
 
-        var step = (Keyboard.Modifiers & ModifierKeys.Control) != 0 ? 1 : 4;
-        double dx = 0, dy = 0;
+        int right = 0, down = 0;
         switch (e.Key)
         {
-            case Key.Left: dx = -step; break;
-            case Key.Right: dx = step; break;
-            case Key.Up: dy = -step; break;
-            case Key.Down: dy = step; break;
+            case Key.Left: right = -1; break;
+            case Key.Right: right = 1; break;
+            case Key.Up: down = -1; break;
+            case Key.Down: down = 1; break;
             default: return;
         }
 
-        Canvas.SetLeft(BoxBorder, Math.Clamp(Canvas.GetLeft(BoxBorder) + dx, 0, CanvasW - BoxBorder.Width));
-        Canvas.SetTop(BoxBorder, Math.Clamp(Canvas.GetTop(BoxBorder) + dy, 0, CanvasH - BoxBorder.Height));
+        Show(CurrentBox().Nudged(right, down, fine: (Keyboard.Modifiers & ModifierKeys.Control) != 0));
         UpdateBoxInfo();
         CommitBox();
         e.Handled = true;

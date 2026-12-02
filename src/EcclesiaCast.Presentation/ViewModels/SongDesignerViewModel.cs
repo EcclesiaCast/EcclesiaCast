@@ -68,8 +68,9 @@ public sealed record SongGhostBox(string Label, double X, double Y, double Width
 /// Backs the song designer: the slide list, the box on the canvas and the format
 /// panel. It works on copies of the slides' texts and designs; the song is
 /// written only by <see cref="Save"/>, so cancelling leaves it untouched.
-/// Dragging, the handles, the zoom and the on-slide editor stay in the window,
-/// which hands the box's final place to <see cref="SetBoxGeometry"/>.
+/// The windows (WPF and Avalonia) only read the mouse and draw: where the box
+/// may go is <see cref="PreviewBox"/>, and its final place is handed to
+/// <see cref="CommitBox"/>.
 /// </summary>
 public sealed class SongDesignerViewModel
 {
@@ -136,6 +137,9 @@ public sealed class SongDesignerViewModel
     public int SlideCount => _working.Count;
 
     public string SlideLabel(int slide) => _working[slide].Label;
+
+    /// <summary>The slide chosen when the window opens: the one asked for, kept inside the list.</summary>
+    public int StartSlide(int selectIndex) => Math.Clamp(selectIndex, 0, Math.Max(0, SlideCount - 1));
 
     /// <summary>
     /// «➕ Nueva diapositiva»: an empty slide after the selected one (-1: at
@@ -498,6 +502,43 @@ public sealed class SongDesignerViewModel
             ? over with { BoxX = x, BoxY = y, BoxWidth = width, BoxHeight = height }
             : ReplaceBox(over, SelectedBox, b => b with { X = x, Y = y, Width = width, Height = height });
     }
+
+    /// <summary>
+    /// The chosen box as the canvas draws it. The canvas is the theme editor's
+    /// (960 × 540, half the slide), so dragging, the arrows (4 pixels, 1 with
+    /// Ctrl or ⌘) and the handles are those of <see cref="ThemePreviewBox"/>.
+    /// </summary>
+    public ThemePreviewBox PreviewBox(SlideOverride over)
+    {
+        var (x, y, w, h) = BoxRect(over);
+        return new ThemePreviewBox(x * Scale, y * Scale, w * Scale, h * Scale);
+    }
+
+    /// <summary>The box was left there on the canvas: its place, in whole pixels of the slide, is written.</summary>
+    public void CommitBox(int slide, ThemePreviewBox box) =>
+        SetBoxGeometry(
+            slide,
+            Math.Round(box.X / Scale),
+            Math.Round(box.Y / Scale),
+            Math.Round(box.Width / Scale),
+            Math.Round(box.Height / Scale));
+
+    // ── Zoom of the canvas ───────────────────────────────────────
+
+    /// <summary>The zoom that fits the whole canvas in the space there is, with a small margin; null when there is no space yet.</summary>
+    public static double? FitZoom(double availableWidth, double availableHeight) =>
+        availableWidth <= 0 || availableHeight <= 0
+            ? null
+            : Math.Max(0.1, Math.Min(availableWidth / CanvasW, availableHeight / CanvasH) * 0.97);
+
+    /// <summary>«+»: ten points more, up to 300 %.</summary>
+    public static double ZoomIn(double zoom) => Math.Min(3, zoom + 0.1);
+
+    /// <summary>«−»: ten points less, down to 20 %.</summary>
+    public static double ZoomOut(double zoom) => Math.Max(0.2, zoom - 0.1);
+
+    /// <summary>What the label beside the zoom buttons says.</summary>
+    public static string ZoomText(double zoom) => $"{zoom * 100:0}%";
 
     /// <summary>The numbers the box fields show for a box on the canvas (left, top, width, height in canvas pixels).</summary>
     public static (double X, double Y, double Width, double Height, double Percent) BoxInfo(
