@@ -5,6 +5,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Arreglado
+
+- **Biblias en otros idiomas:** una Biblia importada en italiano, inglés u otro idioma muestra los
+  libros con sus propios nombres («Genesi», «Giovanni») en la lista, la grilla, los títulos y la
+  lista del culto, en lugar de los nombres en español. La cita se puede escribir en su idioma
+  («Giovanni 3:16», «Giov 3 16») o en español («Juan 3:16»). Las Biblias en español siguen igual.
+
 ## [1.6.0] - 2026-12-02
 
 ### Antes de actualizar, si transmitís con OBS o vMix
@@ -87,13 +94,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   la letra puesta cuando uno la tapa.
 - Traer un PowerPoint como medio ya no cierra el PowerPoint que tuvieras abierto.
 - El resumen de uso ya no puede llevar nombres de archivos ni de canciones.
-
-### Arreglado
-
-- **Biblias en otros idiomas:** una Biblia importada en italiano, inglés u otro idioma muestra los
-  libros con sus propios nombres («Genesi», «Giovanni») en la lista, la grilla, los títulos y la
-  lista del culto, en lugar de los nombres en español. La cita se puede escribir en su idioma
-  («Giovanni 3:16», «Giov 3 16») o en español («Juan 3:16»). Las Biblias en español siguen igual.
 
 ## [1.5.0] - 2026-11-26
 
