@@ -24,6 +24,10 @@ public static partial class HymnalParser
     /// <summary>The artist shown for every hymn: it is the name of the book.</summary>
     public const string BookName = "Himnos y Cánticos del Evangelio";
 
+    /// <summary>What a result says about itself: "Himno · Himnos y Cánticos del Evangelio" or "Coro · …".</summary>
+    public static string Describe(HymnalEntry entry) =>
+        $"{(entry.IsChorus ? "Coro" : "Himno")} · {BookName}";
+
     /// <summary>The site's own list of pages, 100 at a time (hymns and choruses).</summary>
     public static string IndexUrl(int page) =>
         $"{BaseUrl}wp-json/wp/v2/posts?per_page=100&page={page}&_fields=link,title";
