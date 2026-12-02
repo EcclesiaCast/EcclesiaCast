@@ -9,6 +9,11 @@ choques; compila y pasan las 1780 pruebas. Queda en `dist\`, no se publicó.
 **Instalador de prueba `1.6.0-prueba.2`** (1/12): tandas 7 a 10; compila y pasan las 1851
 pruebas. Queda en `dist\`, no se publicó. Qué probar: `docs/pruebas-1.6.0-prueba.md`.
 
+**Instalador de prueba `1.6.0-prueba.3`** (2/12): lo mismo que la prueba.2 más el **himnario
+«Himnos y Cánticos del Evangelio»** en «Buscar en internet» (por número o nombre; pedido del
+formulario); compila y pasan las 1859 pruebas. Queda en `dist\`, no se publicó. Qué probar:
+`docs/pruebas-1.6.0-prueba.md`, sección 0.
+
 ## Tanda 1: Biblia sin proyectar y correo en comentarios
 
 **Programada el 30/11** (compila y pasan las pruebas). Probada por Alexis el 30/11 con el instalador `1.6.0-prueba.1`: todo bien.

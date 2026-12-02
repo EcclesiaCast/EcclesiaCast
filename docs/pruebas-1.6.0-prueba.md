@@ -1,9 +1,10 @@
-# Qué probar en la 1.6.0 de prueba (1/12/2026)
+# Qué probar en la 1.6.0 de prueba (2/12/2026)
 
-Instalador: `dist\EcclesiaCast-1.6.0-prueba.2-setup.exe`. No está publicado en
-ningún lado. Se instala encima de la `1.6.0-prueba.1` (o de la 1.5.0).
+Instalador: `dist\EcclesiaCast-1.6.0-prueba.3-setup.exe`. No está publicado en
+ningún lado. Se instala encima de la `1.6.0-prueba.2`, la `.1` o la 1.5.0.
 
-Trae las **tandas 7 a 10** del plan (`docs/plan-tandas-formulario.md`). Las
+Trae las **tandas 7 a 10** del plan (`docs/plan-tandas-formulario.md`) y, nuevo
+en la prueba.3, el **himnario** en «Buscar en internet» (sección 0). Las
 tandas 1 a 6 ya las probaste con la prueba.1.
 
 **Nada de esto se probó con el programa abierto.** Compila y pasan las 1851
@@ -16,6 +17,38 @@ encontrar detalles: anotá lo que veas raro, con una foto si se puede.
    biblioteca…».
 2. Si usás OBS, tenelo abierto con la fuente de `/salida`: varias pruebas
    comparan lo que se ve ahí.
+
+## 0. Nuevo en la prueba.3: himnario «Himnos y Cánticos del Evangelio»
+
+Pedido del formulario (la iglesia de República Dominicana, más de 400 himnos).
+Los himnos no vienen con el programa: se leen del sitio
+himnosycanticosdelevangelio.org al elegirlos. **Hace falta internet.**
+
+1. **Canciones → ➕ → «Buscar en internet…»**. El texto de arriba tiene que
+   nombrar también el himnario y el número.
+2. Escribí **`15`** y Enter: arriba de todo salen el **himno 15** y el **coro 15**,
+   con «Himnos y Cánticos del Evangelio · himnosycanticosdelevangelio.org» abajo
+   del título. Con un solo número (`7`) también tiene que buscar.
+3. Escribí **`santo`**: salen varios himnos («279 - ¡Santo! ¡Santo! ¡Santo!»…)
+   y, más abajo, lo de musica.com. Probá **`fidelidad grande`** (otro orden,
+   sin tildes ni mayúsculas): tiene que encontrar «Es tu fidelidad tan grande».
+4. Elegí un himno: a la derecha aparece **la letra en diapositivas** y el
+   título lleva el número («500 - Señor, yo he prometido»). Un himno con
+   **coro** (el 1, «A casa vete») tiene que traer el coro marcado como `[Coro]`.
+5. **Importá** uno y proyectalo: ¿las diapositivas se leen bien? Mirá que no
+   quede el «Coro:» escrito en la letra.
+6. La **primera búsqueda** del himnario tarda un poco más (baja la lista de
+   himnos); las siguientes, no. Sin internet tiene que decir que no pudo
+   conectarse, sin trabar el programa.
+7. Escribí algo que no es un himno (`renuévame`): el himnario no aporta nada y
+   siguen saliendo los resultados de musica.com.
+
+**De paso, un caso que escribió Yisaira (RD):** en un tema de la Biblia con
+transición «fundido», el **primer** versículo entraba con fundido pero **al
+pasar al siguiente** el cambio era brusco. Con las tres transiciones por tema
+(entrada, entre diapositivas y salida) tendría que andar: poné un tema de Biblia
+con fundido en las tres, proyectá un versículo y pasá al siguiente con →.
+¿Hace fundido los dos? Si no, anotalo.
 
 ## 1. Tanda 10: Biblia en su propia sección
 
