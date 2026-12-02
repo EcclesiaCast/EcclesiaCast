@@ -22,6 +22,7 @@ public partial class CountdownWindow : Window
     private readonly IReadOnlyList<(string Tab, bool TabOnTop, IReadOnlyList<(MediaItem Media, bool OnTop)> Items)> _backgrounds;
     private CountdownStyle _style;
     private MediaItem? _backdropMedia;
+    private MediaItem? _endMedia;
     private bool _loading = true;
 
     public CountdownWindow(
@@ -33,6 +34,7 @@ public partial class CountdownWindow : Window
         _backgrounds = backgrounds;
         _style = settings.Style.Normalized();
         _backdropMedia = settings.BackdropMedia;
+        _endMedia = settings.EndMedia;
 
         MinutesBox.Text = settings.Minutes.ToString(CultureInfo.InvariantCulture);
         ClockBox.Text = settings.Clock;
@@ -62,6 +64,7 @@ public partial class CountdownWindow : Window
         BuildPresets();
         ShowStyle();
         ShowBackdropChoice();
+        ShowEndAction(settings.EndAction);
         UpdatePlace();
         _loading = false;
         UpdatePreview();
@@ -277,16 +280,39 @@ public partial class CountdownWindow : Window
     }
 
     /// <summary>«Elegir…»: the backgrounds of the library by folder, with their pictures, like the songs' «Fondo».</summary>
-    private void ChooseBackdrop_Click(object sender, RoutedEventArgs e)
+    private void ChooseBackdrop_Click(object sender, RoutedEventArgs e) =>
+        ShowMediaMenu(
+            ChooseBackdropButton,
+            _ => true,
+            media =>
+            {
+                _backdropMedia = media;
+                BackdropLibrary.IsChecked = true;
+                ShowBackdropChoice();
+            },
+            () =>
+            {
+                // Closed without choosing: «Uno de la biblioteca» without one goes back to the background on screen.
+                if (_backdropMedia is null && BackdropLibrary.IsChecked == true)
+                    BackdropCurrent.IsChecked = true;
+            });
+
+    /// <summary>The library by folder, with pictures; only the media that pass <paramref name="accepts"/>.</summary>
+    private void ShowMediaMenu(Button anchor, Func<MediaItem, bool> accepts, Action<MediaItem> picked, Action closedWithoutChoice)
     {
         var menu = new ContextMenu
         {
-            PlacementTarget = ChooseBackdropButton,
+            PlacementTarget = anchor,
             Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
         };
+        var chose = false;
 
-        foreach (var (tab, _, items) in _backgrounds)
+        foreach (var (tab, _, allItems) in _backgrounds)
         {
+            var items = allItems.Where(i => accepts(i.Media)).ToList();
+            if (items.Count == 0)
+                continue;
+
             var tabItem = new MenuItem { Header = string.IsNullOrWhiteSpace(tab) ? "(sin carpeta)" : tab.Replace("_", "__") };
             var pending = new List<(MediaItem Media, Image Picture)>();
             foreach (var (media, _) in items.Take(60))
@@ -302,9 +328,8 @@ public partial class CountdownWindow : Window
                 System.Windows.Automation.AutomationProperties.SetName(item, media.Name);
                 item.Click += (_, _) =>
                 {
-                    _backdropMedia = media;
-                    BackdropLibrary.IsChecked = true;
-                    ShowBackdropChoice();
+                    chose = true;
+                    picked(media);
                 };
                 tabItem.Items.Add(item);
             }
@@ -321,15 +346,84 @@ public partial class CountdownWindow : Window
         }
 
         if (menu.Items.Count == 0)
-            menu.Items.Add(new MenuItem { Header = "No hay imágenes ni videos en la biblioteca todavía", IsEnabled = false });
+            menu.Items.Add(new MenuItem { Header = "No hay nada de este tipo en la biblioteca todavía", IsEnabled = false });
 
-        // Closed without choosing: «Uno de la biblioteca» without one goes back to the background on screen.
-        menu.Closed += (_, _) =>
+        // Click handlers run after Closed would otherwise be seen, so look at it a moment later.
+        menu.Closed += (_, _) => Dispatcher.BeginInvoke(() =>
         {
-            if (_backdropMedia is null && BackdropLibrary.IsChecked == true)
-                BackdropCurrent.IsChecked = true;
-        };
+            if (!chose)
+                closedWithoutChoice();
+        });
         menu.IsOpen = true;
+    }
+
+    // ── Al llegar a cero ─────────────────────────────────────────
+
+    private sealed record EndChoice(CountdownEndAction Action, string Text);
+
+    private static readonly EndChoice[] EndChoices =
+        [.. Enum.GetValues<CountdownEndAction>().Select(a => new EndChoice(a, CountdownEnd.Name(a)))];
+
+    private void ShowEndAction(CountdownEndAction action)
+    {
+        var loading = _loading;
+        _loading = true;
+        EndActionBox.ItemsSource ??= EndChoices;
+        EndActionBox.SelectedItem = EndChoices.First(c => c.Action == action);
+        _loading = loading;
+        UpdateEndMedia();
+    }
+
+    private CountdownEndAction EndAction =>
+        (EndActionBox.SelectedItem as EndChoice)?.Action ?? CountdownEndAction.Nothing;
+
+    private void UpdateEndMedia()
+    {
+        var needs = EndAction.NeedsMedia();
+        ChooseEndButton.Visibility = needs ? Visibility.Visible : Visibility.Collapsed;
+        EndMediaText.Visibility = Visibility.Visible;
+        EndMediaText.Text = EndAction switch
+        {
+            CountdownEndAction.Nothing => "Queda el mensaje de cierre en la pantalla hasta que detengas la cuenta.",
+            CountdownEndAction.Logo => "La cuenta se detiene y sale el logo.",
+            CountdownEndAction.Black => "La cuenta se detiene y la pantalla queda en negro.",
+            _ when _endMedia is null => "Todavía no elegiste cuál: apretá «Elegir…». Sin eso no pasa nada al llegar a cero.",
+            CountdownEndAction.Background => $"La cuenta se detiene y se pone de fondo «{_endMedia.Name}».",
+            _ => $"La cuenta se detiene y sale «{_endMedia.Name}» a pantalla completa.",
+        };
+    }
+
+    private void EndAction_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loading || EndActionBox.SelectedItem is not EndChoice choice)
+            return;
+
+        // A picture chosen for the background does not do as a video.
+        if (choice.Action == CountdownEndAction.Video && _endMedia is { Type: not MediaType.Video })
+            _endMedia = null;
+
+        UpdateEndMedia();
+        // «Poner un video» without one chosen yet opens the list, like the library background does.
+        if (choice.Action.NeedsMedia() && _endMedia is null)
+            ChooseEnd_Click(ChooseEndButton, e);
+    }
+
+    private void ChooseEnd_Click(object sender, RoutedEventArgs e)
+    {
+        var action = EndAction;
+        ShowMediaMenu(
+            ChooseEndButton,
+            media => action switch
+            {
+                CountdownEndAction.Video => media.Type == MediaType.Video,
+                _ => media.Type is MediaType.Image or MediaType.Video,
+            },
+            media =>
+            {
+                _endMedia = media;
+                UpdateEndMedia();
+            },
+            UpdateEndMedia);
     }
 
     // ── Lugar ────────────────────────────────────────────────────
@@ -416,6 +510,8 @@ public partial class CountdownWindow : Window
             BackdropMedia = _backdropMedia,
             StreamBackdrop = StreamBackdropBox.IsChecked == true,
             Style = _style,
+            EndAction = EndAction,
+            EndMedia = _endMedia,
         };
 
         DialogResult = true;

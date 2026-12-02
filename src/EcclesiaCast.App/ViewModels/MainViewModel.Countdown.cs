@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.App.Services;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
+using Serilog;
 
 namespace EcclesiaCast.App.ViewModels;
 
@@ -31,6 +32,14 @@ public sealed partial class MainViewModel
     private bool _countdownStreamBackdrop;
 
     private DispatcherTimer? _countdownBarTimer;
+
+    /// <summary>What to do at zero, as it was chosen when the countdown started.</summary>
+    private CountdownEndAction _countdownEndAction;
+
+    private MediaItem? _countdownEndMedia;
+
+    /// <summary>True once the action at zero has run, so it happens once per countdown (more time re-arms it).</summary>
+    private bool _countdownEndRan;
 
     /// <summary>What is left, for the bar at the bottom right («4:59», or the closing words).</summary>
     [ObservableProperty]
@@ -80,6 +89,11 @@ public sealed partial class MainViewModel
         _countdownBackdrop = choice.Settings.Backdrop;
         _countdownBackdropMedia = choice.Settings.BackdropMedia;
         _countdownStreamBackdrop = choice.Settings.StreamBackdrop;
+        _countdownEndAction = choice.Settings.EndAction;
+        _countdownEndMedia = choice.Settings.EndMedia;
+        // A countdown that is only being changed and had already run its action does not run it twice.
+        if (!choice.KeepTime || running is null)
+            _countdownEndRan = false;
 
         var countdown = choice.KeepTime && running is not null
             ? running with
@@ -200,9 +214,64 @@ public sealed partial class MainViewModel
             return;
 
         var now = DateTimeOffset.Now;
+
+        // Time was added after it reached zero: the action waits for the new zero.
+        if (_countdownEndRan && !countdown.HasFinished(now))
+            _countdownEndRan = false;
+
+        if (CountdownEnd.ShouldFire(countdown, now, _countdownEndRan))
+        {
+            _countdownEndRan = true;
+            if (RunCountdownEnd())
+                return;
+        }
+
         CountdownRemaining = countdown.HasFinished(now) && !string.IsNullOrWhiteSpace(countdown.FinishedMessage)
             ? "0:00"
             : countdown.Format(now);
+    }
+
+    /// <summary>
+    /// What the operator chose for the moment the countdown reaches zero. The
+    /// countdown comes off first, or it would stay drawn over whatever goes up.
+    /// False when there was nothing to do (the closing words stay).
+    /// </summary>
+    private bool RunCountdownEnd()
+    {
+        var action = CountdownEnd.Effective(_countdownEndAction, _countdownEndMedia is not null);
+        if (action == CountdownEndAction.Nothing)
+            return false;
+
+        _presentation.StopCountdown();
+
+        var media = _countdownEndMedia is { } chosen ? CurrentMedia(chosen) : null;
+        switch (action)
+        {
+            case CountdownEndAction.Video or CountdownEndAction.Announcement when media is not null:
+            {
+                var onTop = media.Clone();
+                onTop.Behavior = MediaBehavior.Foreground;
+                ApplyBackgroundCore(onTop);
+                break;
+            }
+            case CountdownEndAction.Background when media is not null:
+            {
+                var behind = media.Clone();
+                behind.Behavior = MediaBehavior.Background;
+                ApplyBackgroundCore(behind);
+                break;
+            }
+            case CountdownEndAction.Logo:
+                _presentation.ShowState(OutputState.Logo);
+                break;
+            case CountdownEndAction.Black:
+                _presentation.ShowState(OutputState.Black);
+                break;
+        }
+
+        Log.Information("La cuenta regresiva llegó a cero: {Action}", action);
+        StatusText = $"Cuenta regresiva en cero: {CountdownEnd.Name(action).ToLowerInvariant()}.";
+        return true;
     }
 
     partial void OnIsCountdownRunningChanged(bool value)
@@ -224,6 +293,10 @@ public sealed partial class MainViewModel
         var media = mediaId > 0 ? _allMedia.FirstOrDefault(m => m.Id == mediaId) : null;
         var backdrop = Enum.TryParse<CountdownBackdrop>(_settings.Get(CountdownBackdropKey), out var b) ? b : CountdownBackdrop.Current;
 
+        var endMediaId = int.TryParse(_settings.Get(CountdownEnd.MediaKey), out var endId) ? endId : 0;
+        var endMedia = endMediaId > 0 ? _allMedia.FirstOrDefault(m => m.Id == endMediaId) : null;
+        var endAction = CountdownEnd.Effective(CountdownEnd.Parse(_settings.Get(CountdownEnd.ActionKey)), endMedia is not null);
+
         return new CountdownSettings(
             int.TryParse(_settings.Get(CountdownMinutesKey), out var minutes) && minutes > 0
                 ? minutes
@@ -239,6 +312,8 @@ public sealed partial class MainViewModel
             BackdropMedia = media,
             StreamBackdrop = _settings.Get(CountdownStreamBackdropKey) == "1",
             Style = CountdownStyle.Parse(_settings.Get(CountdownStyle.SettingKey)),
+            EndAction = endAction,
+            EndMedia = endAction.NeedsMedia() ? endMedia : null,
         };
     }
 
@@ -253,6 +328,8 @@ public sealed partial class MainViewModel
         _settings.Set(CountdownBackdropMediaKey, settings.BackdropMedia?.Id.ToString(CultureInfo.InvariantCulture) ?? string.Empty);
         _settings.Set(CountdownStreamBackdropKey, settings.StreamBackdrop ? "1" : "0");
         _settings.Set(CountdownStyle.SettingKey, settings.Style.ToSetting());
+        _settings.Set(CountdownEnd.ActionKey, settings.EndAction.ToString());
+        _settings.Set(CountdownEnd.MediaKey, settings.EndMedia?.Id.ToString(CultureInfo.InvariantCulture) ?? string.Empty);
     }
 
     /// <summary>

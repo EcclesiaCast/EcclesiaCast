@@ -21,6 +21,12 @@ public sealed record CountdownSettings(int Minutes, string Clock, string Heading
     public bool StreamBackdrop { get; init; }
 
     public CountdownStyle Style { get; init; } = CountdownStyle.Classic;
+
+    /// <summary>What happens when it reaches zero. Remembered, like everything else here.</summary>
+    public CountdownEndAction EndAction { get; init; } = CountdownEndAction.Nothing;
+
+    /// <summary>The picture or video of the library for the video, background and announcement actions.</summary>
+    public MediaItem? EndMedia { get; init; }
 }
 
 /// <summary>
