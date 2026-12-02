@@ -6,6 +6,9 @@ formulario de comentarios.
 **Instalador de prueba `1.6.0-prueba.1`** (30/11): tandas 1 a 6 juntas, revisadas entre sí sin
 choques; compila y pasan las 1780 pruebas. Queda en `dist\`, no se publicó.
 
+**Instalador de prueba `1.6.0-prueba.2`** (1/12): tandas 7 a 10; compila y pasan las 1851
+pruebas. Queda en `dist\`, no se publicó. Qué probar: `docs/pruebas-1.6.0-prueba.md`.
+
 ## Tanda 1: Biblia sin proyectar y correo en comentarios
 
 **Programada el 30/11** (compila y pasan las pruebas). Probada por Alexis el 30/11 con el instalador `1.6.0-prueba.1`: todo bien.
