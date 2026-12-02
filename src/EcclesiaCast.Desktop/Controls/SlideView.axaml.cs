@@ -234,6 +234,10 @@ public partial class SlideView : UserControl
             OnCountdownChanged();
         else if (change.Property == HighlightProperty)
             RenderText();
+        else if (change.Property == NamePlateProperty)
+            OnNamePlateChanged();
+        else if (change.Property == PlateBlindProperty)
+            NamePlateLayer.Clip = PlateBlind < 0 ? null : new RectangleGeometry(new Rect(0, 0, PlateBlind, 2000));
     }
 
     private SlideStyle Style => new(Slide);
@@ -867,6 +871,8 @@ public partial class SlideView : UserControl
         {
             OverlayText.Text = Overlay;
             OverlayLayer.IsVisible = true;
+            if (NamePlateLayer.IsVisible)
+                PlaceNamePlate();
             _ = AnimateTransitions
                 ? Fades.Fade(OverlayLayer, 0, 1, MessageFade, Fades.EaseOut)
                 : Fades.Fade(OverlayLayer, 1, TimeSpan.Zero);
@@ -882,6 +888,8 @@ public partial class SlideView : UserControl
             OverlayLayer.IsVisible = false;
             OverlayLayer.Opacity = 1;
             OverlayText.Text = string.Empty;
+            if (NamePlateLayer.IsVisible)
+                PlaceNamePlate();
         }
     }
 
