@@ -36,6 +36,7 @@ public sealed partial class ColorPickerWindow : Window
         HexBox.TextChanged += Hex_Changed;
         foreach (var slider in new[] { HueSlider, SatSlider, ValSlider })
             slider.PropertyChanged += Slider_Changed;
+        WpfEnter.ReachesTheDefaultButton(this, Accept);
     }
 
     /// <summary>True when the operator chose a colour (WPF's DialogResult).</summary>
@@ -94,12 +95,14 @@ public sealed partial class ColorPickerWindow : Window
             _viewModel.Type(HexBox.Text ?? string.Empty);
     }
 
-    private void Accept_Click(object? sender, RoutedEventArgs e)
+    private void Accept()
     {
         _viewModel.Accept(HexBox.Text ?? string.Empty);
         Accepted = true;
         Close();
     }
+
+    private void Accept_Click(object? sender, RoutedEventArgs e) => Accept();
 
     private void Cancel_Click(object? sender, RoutedEventArgs e) => Close();
 

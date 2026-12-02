@@ -29,6 +29,7 @@ public sealed partial class DialogKeyTests
     [InlineData(null)]
     [InlineData("HexBox")]
     [InlineData("HueSlider")]
+    [InlineData("FineToggle")]
     public void The_colour_picker_enter_accepts(string? focused)
     {
         var window = Picker();
@@ -45,6 +46,10 @@ public sealed partial class DialogKeyTests
         Assert.True(closed());
         Assert.True(window.Accepted);
         Assert.Equal("#2F63C9", window.Result);
+
+        // As in WPF, Enter on the toggle goes to «Aceptar» and leaves it as it was.
+        if (focused == "FineToggle")
+            Assert.True(Named<ToggleButton>(window, "FineToggle").IsChecked);
     }
 
     [AvaloniaTheory]
@@ -226,10 +231,13 @@ public sealed partial class DialogKeyTests
     [InlineData("FitToWidthBox")]
     [InlineData("BibleKindRadio")]
     [InlineData("BoxBorder")]
+    [InlineData("BoldToggle")]
+    [InlineData("ShowBoxToggle")]
     public void Enter_does_nothing_on_the_fields_of_the_theme_editor(string focused)
     {
         var (window, vm, closed) = Themes();
         var row = vm.SelectedRow;
+        var showBox = Named<ToggleButton>(window, "ShowBoxToggle").IsChecked;
         FocusOn(Target(window, focused));
 
         Hit(window, PhysicalKey.Enter);
@@ -238,6 +246,7 @@ public sealed partial class DialogKeyTests
         Assert.False(vm.IsDirty);
         Assert.Same(row, vm.SelectedRow);
         Assert.False(Named<ComboBox>(window, "CaseCombo").IsDropDownOpen);
+        Assert.Equal(showBox, Named<ToggleButton>(window, "ShowBoxToggle").IsChecked);
         window.Close();
     }
 

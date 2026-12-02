@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 
@@ -36,6 +37,10 @@ internal static class WpfEnter
             e.Handled = true;
     }
 
+    /// <summary>
+    /// Any button that stays pressed (a tick, an option, a pill like «Negrita»
+    /// or «Ajuste fino»): in WPF only a plain button takes Enter.
+    /// </summary>
     private static bool IsEnterOnToggleOrList(KeyEventArgs e) =>
-        e.Key == Key.Enter && e.Source is CheckBox or RadioButton or ComboBox { IsDropDownOpen: false };
+        e.Key == Key.Enter && e.Source is ToggleButton or ComboBox { IsDropDownOpen: false };
 }
