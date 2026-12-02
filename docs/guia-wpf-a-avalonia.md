@@ -2,7 +2,7 @@
 
 Para las tandas 15 a 21 de la versión de Mac. Se escribió en la tanda 14
 (26/11/2026), con Avalonia 12.1.6, y se corrigió con lo que dejaron las tandas
-15 y 16.
+15, 16 y 17a.
 Antes de leerla hay que leer las reglas
 ([plan-mac-reglas.md](plan-mac-reglas.md)), que siguen valiendo todas.
 
@@ -92,15 +92,74 @@ WPF del banco. Para que un botón ocupe todo el ancho,
 
 **Enter se queda en listas, casillas, opciones y desplegables.** En WPF, Enter
 con el foco en una `ListBox`, una `CheckBox`, un `RadioButton` (también las
-pastillas, que son `RadioButton`) o un `ComboBox` cerrado llega al botón
-`IsDefault`. En Avalonia esos controles se lo quedan y **el botón principal no
-responde**. Si en WPF Enter hace algo con el foco ahí, la ventana lo atrapa
-antes, con `AddHandler(KeyDownEvent, …, RoutingStrategies.Tunnel)`, y hace lo
-mismo que el botón: `TrashWindow` (la lista) y `SettingsWindow` (pastillas,
-casillas y desplegables cerrados; con el desplegable abierto, Enter elige la
-opción). Si en WPF no hay botón `IsDefault`, no se hace nada. La prueba del
-teclado (sección 5) prueba Enter **con el foco en cada uno** de esos controles,
-no sólo en las cajas de texto.
+pastillas, que son `RadioButton`), un `ToggleButton` (los botones que quedan
+apretados, como «Negrita» o «Ajuste fino») o un `ComboBox` cerrado **no los
+toca**: llega al botón `IsDefault` y, si no hay, no hace nada. En WPF sólo un
+`Button` común se queda con Enter (el que tiene el foco se aprieta). En
+Avalonia esos controles se lo quedan: tildan, eligen, se prenden o abren la
+lista, y **el botón principal no responde**. Para eso está
+`Desktop/Views/WpfEnter.cs`, que atrapa Enter antes (`Tunnel`) cuando sale de
+cualquier `ToggleButton` (casillas y opciones incluidas, porque lo son) o de un
+desplegable cerrado:
+
+- `WpfEnter.ReachesTheDefaultButton(this, Aceptar)` en una ventana con botón
+  principal: Enter hace lo mismo que ese botón (`ColorPickerWindow`,
+  `MediaTabRuleWindow`);
+- `WpfEnter.IgnoredByTogglesAndLists(this)` en una ventana sin botón principal:
+  Enter no hace nada (`ThemeManagerWindow`, `MediaInspectorWindow`,
+  `LogoManagerWindow`).
+
+Con el desplegable abierto, Enter elige la opción, como en los dos. Las listas
+van aparte: si en WPF Enter hace algo con el foco en una lista, la ventana lo
+atrapa a mano (`TrashWindow`); `SettingsWindow` (tanda 16) todavía lo hace a
+mano para pastillas, casillas y desplegables, y se puede pasar a `WpfEnter`.
+La prueba del teclado (sección 5) prueba Enter **con el foco en cada clase** de
+control, no sólo en las cajas de texto. La 17a se olvidó de los `ToggleButton`
+y se encontró en la revisión.
+
+**Mover el cursor de una caja sin foco corre el formulario.** Poner
+`CaretIndex` (o `SelectAll`) en un `TextBox` le pide a su `ScrollViewer` que lo
+muestre: si el formulario se está llenando, la ventana abre corrida hacia
+abajo (pasaba en los logos). Al escribir en una caja desde el
+código, el cursor se mueve **sólo si la caja tiene el foco** (`if
+(Entry.IsFocused)`, como en `NumericField`).
+
+**Íconos sin color.** Los signos de los botones y las filas (➕ ⧉ 🗑 🖼 📅 ↔ ↕)
+en WPF salen de una sola tinta. En Avalonia, sin decir la letra, salen como
+emoji de colores. Se les pone la letra por nombre: una clase en
+`Window.Styles` (`<Style Selector="Button.sign"><Setter Property="FontFamily"
+Value="Segoe UI Symbol, Apple Symbols"/></Style>`) o `FontFamily` en el
+`TextBlock`. Si el signo va dentro de un texto («Centrar ↕»), va en su propio
+`Run` con esa letra. No sale idéntico: WPF dibuja algunos con otra letra (en la
+lista de logos los ve casi negros, el calendario dice «15»), y un signo finito
+de 11 puntos se ve con bordes de color por el suavizado. Se acepta; lo que no
+va es el emoji de colores.
+
+**Desplegables con títulos de grupo.** El `ComboBox` de Avalonia no tiene
+grupos (`GroupStyle`). Cada título es una fila más, apagada
+(`ComboBoxItem { IsEnabled = false }`), y las opciones son `ComboBoxItem` con
+el dato en `Tag`; el orden y los títulos salen de la parte común
+(`FillOptionGroups`), así los dos programas listan igual. Ejemplo:
+`Desktop/Services/FillOptionsBox.cs`, con `Selected` y `Select` para leer y
+elegir sin tropezar con los títulos.
+
+**Calendario.** El `DatePicker` de WPF es `CalendarDatePicker` en Avalonia
+(`FirstDayOfWeek="Monday"`, `SelectedDateFormat="Custom"`,
+`CustomDateFormatString="d/M/yyyy"`). Para que la fecha no se escriba a mano y
+un clic en cualquier parte abra el calendario, la caja de adentro va
+`IsReadOnly` (estilo `CalendarDatePicker /template/ TextBox#PART_TextBox`) y la
+ventana abre la lista en `PointerReleased`. Los colores de la caja van como
+recursos `CalendarDatePickerBackground` y `CalendarDatePickerBorderBrush`.
+Ejemplo: `MediaInspectorWindow.axaml`.
+
+**Vista previa para encuadrar.** La imagen o el video con el rectángulo de la
+pantalla es `Desktop/Controls/FramedMediaPreview` (con `ScreenWidth` y
+`ScreenHeight`), dentro de `AspectFitBox`, que le da la proporción. Lo que
+hacen el arrastre, la ruedita y las flechas está en `FramingGestures` (común):
+la pantalla sólo lee el mouse y escribe en los campos «Correr» y «Zoom». El
+cuadro va `Focusable="True"` y toma el foco al abrir (`Opened`) y al hacerle
+clic, para que las flechas anden enseguida. Ejemplos: `MediaInspectorWindow` y
+`LogoManagerWindow`.
 
 **Las filas de una lista salen más altas.** El `ListBoxItem` de Avalonia trae
 más relleno y un alto mínimo que el de WPF no tiene: con la misma plantilla de
@@ -279,6 +338,15 @@ de la sección 2). **No se copian** de la ventana de WPF `Background`,
 `CountdownWindow.axaml`). Si otro control no se parece, se arregla en el tema,
 no ventana por ventana.
 
+**Barras deslizantes y cajas apagadas** (tanda 17a, también en el tema). El
+`Slider` ya sale como el de WPF: una línea fina clara y una manija cuadrada
+(`SliderHandle`), con pasos de 0,1 con las flechas y apagado a media luz. Una
+caja de texto apagada queda **oscura y con la letra gris**, como las cajas con
+estilo de WPF (recursos `TextControl…Disabled`). Ojo: en WPF, una caja sin
+estilo propio se ve blanca y, apagada, gris claro (`SecondsBox` de
+`MediaTabRuleWindow`); en Avalonia toma el aspecto oscuro del resto. Se acepta
+esa diferencia: no se copia la caja blanca.
+
 **Ventanas que trabajan solas** (copia liviana, descarga). El trabajo, su avance
 y su cancelación van en el ViewModel; la ventana sólo lo arranca y se cierra
 cuando se lo piden. En Avalonia **se arranca con `Dispatcher.UIThread.Post`**
@@ -446,7 +514,22 @@ alguien agrega una fila al menú de Windows y no al de Mac, falla.
 WPF, con la ventana mostrada en memoria y teclas de verdad
 (`KeyPressQwerty`), no apretando el botón desde el código: así se encontró lo de
 `HolderRadioButton`. El ejemplo está en `DialogKeyTests.cs`. Probá Enter con el
-cursor en cada caja de texto.
+cursor en cada caja de texto, y también con el foco en una casilla, una opción,
+una pastilla, un botón que queda apretado (`ToggleButton`), una lista y un
+desplegable.
+
+**Dónde poner el foco en la prueba.** `control.Focus()` sobre una `ListBox` o un
+`ComboBox` editable no deja el foco donde lo deja la persona:
+
+- en una lista, el foco va a **la fila elegida**:
+  `list.ContainerFromIndex(list.SelectedIndex)`;
+- en un desplegable editable (`IsEditable`, como la tipografía), va a **su caja
+  de texto de adentro**: `combo.GetVisualDescendants().OfType<TextBox>().Single()`.
+
+Así lo hace `Target(ventana, "nombre")` en `DialogKeyTests.Design.cs`. Después
+de enfocar, `Dispatcher.UIThread.RunJobs()`, y comprobá que `Focus()` devolvió
+`true` (`FocusOn`): si el control está escondido o apagado, devuelve `false` y
+la prueba pasaría sin probar nada.
 
 ## 6. Lo que no se hace
 
@@ -487,6 +570,18 @@ WPF también la usa) pasa a `SuggestedStartLocation`, esperando la respuesta com
 el resto. `SaveFileRequest` todavía no tiene carpeta de inicio: si una tanda la
 necesita, se suma igual. `UiModeChoice` guarda y aplica el diseño de
 aprendizaje o avanzado en los dos programas.
+
+**Ya está (tanda 17a):** el selector de colores (`AvaloniaColorPicker`; abre
+encima de la ventana activa y Ajustes ya lo usa; sin «Gotero» en la Mac), el
+editor de temas, las propiedades de un medio, la configuración de una pestaña
+de medios y los logos, con sus servicios en `Composition.cs`. Para la 17b sirven:
+`ColorPickerViewModel`, `ThemePreviewBox` (la caja de texto sobre la vista
+previa, con flechas, centrar y manijas), `FramingGestures`,
+`FramedMediaPreview`, `AspectFitBox`, `FillOptionsBox`, `WpfEnter` y, en el
+tema, el `Slider`. La caja del editor de temas se mueve más fino con Ctrl en
+Windows y con ⌘ en la Mac. `IShell.OpenFile`, que pedía el plan, no hizo falta:
+«Abrir ubicación del archivo» muestra el archivo en su carpeta
+(`IShell.ShowInFolder`), como hacía WPF.
 
 **Falta, y lo necesita la primera tanda que lo use:**
 
