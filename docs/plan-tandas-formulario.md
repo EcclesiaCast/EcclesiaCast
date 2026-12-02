@@ -14,6 +14,13 @@ pruebas. Queda en `dist\`, no se publicó. Qué probar: `docs/pruebas-1.6.0-prue
 formulario); compila y pasan las 1859 pruebas. Queda en `dist\`, no se publicó. Qué probar:
 `docs/pruebas-1.6.0-prueba.md`, sección 0.
 
+**Instalador de prueba `1.6.0-prueba.4`** (2/12): la prueba.3 más cuatro sesiones fusionadas: ver la
+transmisión (pestaña TRANSMISIÓN y Multivista vacías, botón ⧉), Biblia en lectura y panel (número
+cortado, 2:1 tras «SIGUIENTE», flechas ↑↓, libros con colores, ocultar grillas, el centro sigue a la
+pestaña), relleno del escenario y acción al llegar a cero de la cuenta regresiva, y «Himno»/«Coro» más
+aviso al importar en el buscador de internet; compila y pasan las 1908 pruebas (más 3 de WPF sin
+ventana). Queda en `dist\`, no se publicó. Qué probar: `docs/pruebas-1.6.0-prueba.md`, sección 0.
+
 ## Tanda 1: Biblia sin proyectar y correo en comentarios
 
 **Programada el 30/11** (compila y pasan las pruebas). Probada por Alexis el 30/11 con el instalador `1.6.0-prueba.1`: todo bien.
