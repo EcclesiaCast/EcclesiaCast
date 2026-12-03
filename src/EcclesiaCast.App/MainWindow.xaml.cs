@@ -1925,19 +1925,18 @@ public partial class MainWindow : Window, Views.ISettingsHost
         if (DataContext is not MainViewModel vm)
             return;
 
-        // Leave the arrows alone while the operator is typing — in a box, or in
-        // the web page, whose arrows scroll it and move its cursor. The one
-        // exception is the Bible search box right after Enter projected a
-        // verse: there the arrows go on to the next verse until a key is typed.
-        var searchDrivesSlides = ReferenceEquals(e.OriginalSource, BibleQueryBox)
-            && vm.ArrowsDriveSlidesFromSearch
-            && Keyboard.Modifiers == ModifierKeys.None;
-        if ((e.OriginalSource is TextBox && !searchDrivesSlides) || WebHasKeyboard)
+        // When the arrows belong to a box or the web page is SlideArrows'.
+        if (!SlideArrows.MoveSlides(
+                focusInTextBox: e.OriginalSource is TextBox,
+                focusInBibleSearch: ReferenceEquals(e.OriginalSource, BibleQueryBox),
+                vm.ArrowsDriveSlidesFromSearch,
+                withModifiers: Keyboard.Modifiers != ModifierKeys.None,
+                WebHasKeyboard))
             return;
 
         // IsRepeat tells a held key from a new press: the view model stops the
         // held one at the edge of a playlist item.
-        vm.Navigate(e.Key == Key.Right ? +1 : -1, e.IsRepeat);
+        vm.Navigate(SlideArrows.Step(e.Key == Key.Right), e.IsRepeat);
 
         e.Handled = true;
     }

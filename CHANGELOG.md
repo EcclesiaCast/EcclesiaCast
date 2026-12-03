@@ -138,6 +138,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   color y el punto rojo.
 - En la versión de Mac, a la derecha están el LIVE y el PREVIEW, separados o juntos como pestañas,
   con el borde rojo mientras se proyecta y, si hay un video, sus botones y un solo volumen.
+- En la versión de Mac funcionan las teclas de Windows: F1 a F4, Esc, las flechas para pasar de
+  diapositiva y ⌘K, ⌘F, ⌘Z y ⌘Y (en Windows siguen siendo con Ctrl). Cuándo las flechas pasan
+  de diapositiva y cuándo son de la caja de texto lo decide ahora una parte común.
 
 ## [1.5.0] - 2026-11-26
 

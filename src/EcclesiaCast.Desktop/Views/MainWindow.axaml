@@ -118,7 +118,14 @@
             </StackPanel>
         </DataTemplate>
     </Window.Resources>
+    <!-- The keys of WPF's Window.InputBindings. Ctrl+K, F, Z and Y are added in
+         MainWindow.axaml.cs, with ⌘ on the Mac. On a Mac keyboard F1 to F4 are
+         brightness and sound unless fn is held (tanda 22). -->
     <Window.KeyBindings>
+        <KeyBinding Gesture="F1" Command="{Binding ToggleBlackCommand}"/>
+        <KeyBinding Gesture="F2" Command="{Binding ToggleClearCommand}"/>
+        <KeyBinding Gesture="F3" Command="{Binding ToggleLogoCommand}"/>
+        <KeyBinding Gesture="F4" Command="{Binding ClearBackgroundCommand}"/>
         <KeyBinding Gesture="Escape" Command="{Binding EscapeOutputCommand}"/>
     </Window.KeyBindings>
     <Window.Styles>

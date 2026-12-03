@@ -1,5 +1,7 @@
 using System.ComponentModel;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
@@ -26,6 +28,7 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         OperatorMenu.Requested += OnMenuRequested;
+        AddHandler(KeyDownEvent, OnArrowKey, RoutingStrategies.Tunnel);
         DataContextChanged += (_, _) => Attach(DataContext as MainViewModel);
 
         // The small copy of the projector's video is written in place: it is
@@ -54,6 +57,62 @@ public sealed partial class MainWindow : Window
         vm.IsOutputMerged = _layout.Plan().OutputMerged;
         vm.PropertyChanged += OnViewModelChanged;
         LibraryBody.Children.Add(new ProvisionalLibrary(vm));
+        AddCommandKeys(vm);
+    }
+
+    // ── Las teclas ───────────────────────────────────────────────
+
+    private readonly List<KeyBinding> _commandKeys = new();
+
+    /// <summary>
+    /// Ctrl+K and Ctrl+F search everything; Ctrl+Z and Ctrl+Y undo and redo
+    /// the change of the song. On the Mac the same keys go with ⌘ (the
+    /// system's command key). Inside a text box Ctrl+Z is the box's own: the
+    /// box takes it before the window.
+    /// </summary>
+    private void AddCommandKeys(MainViewModel vm)
+    {
+        foreach (var old in _commandKeys)
+            KeyBindings.Remove(old);
+        _commandKeys.Clear();
+
+        var command = Application.Current?.PlatformSettings?.HotkeyConfiguration.CommandModifiers
+                      ?? KeyModifiers.Control;
+        void Add(Key key, System.Windows.Input.ICommand target)
+        {
+            var binding = new KeyBinding { Gesture = new KeyGesture(key, command), Command = target };
+            _commandKeys.Add(binding);
+            KeyBindings.Add(binding);
+        }
+
+        Add(Key.K, vm.SearchEverythingCommand);
+        Add(Key.F, vm.SearchEverythingCommand);
+        Add(Key.Z, vm.UndoSongChangeCommand);
+        Add(Key.Y, vm.RedoSongChangeCommand);
+    }
+
+    /// <summary>
+    /// ← and → move the slides, as in WPF's OnPreviewKeyDown; when they belong
+    /// to a box instead is SlideArrows'. Tunnelling, so a list or a button
+    /// does not take them first to move its own focus.
+    /// </summary>
+    private void OnArrowKey(object? sender, KeyEventArgs e)
+    {
+        if (e.Handled || (e.Key != Key.Left && e.Key != Key.Right) || _vm is not { } vm)
+            return;
+
+        if (!SlideArrows.MoveSlides(
+                focusInTextBox: e.Source is TextBox,
+                focusInBibleSearch: e.Source is TextBox { Name: "BibleQueryBox" },
+                vm.ArrowsDriveSlidesFromSearch,
+                withModifiers: e.KeyModifiers != KeyModifiers.None,
+                webHasKeyboard: false))
+            return;
+
+        // Avalonia says nothing of a held key: every press counts as new, so
+        // a held arrow is not stopped at the edge of a playlist item.
+        vm.Navigate(SlideArrows.Step(e.Key == Key.Right), isRepeat: false);
+        e.Handled = true;
     }
 
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
