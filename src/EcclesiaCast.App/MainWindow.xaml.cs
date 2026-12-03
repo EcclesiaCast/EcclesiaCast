@@ -39,7 +39,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
             if (DataContext is not MainViewModel vm)
                 return;
 
-            vm.IsOutputMerged = !_outputSplit;
+            vm.IsOutputMerged = !_layout.OutputSplit;
             vm.MediaSelectionChanged += (_, _) => RefreshMediaSelectionVisuals();
             vm.LyricsMatchFocused += (_, slide) => BringSlideIntoView(slide);
 
@@ -153,16 +153,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
         // The sizes belong to the blocks, not to the slots: a library moved to
         // the right keeps the width it had on the left.
-        if (settings.ReadSize(MainWindowSettings.LibraryWidthKey) is double library)
-            _libraryWidth = library;
-        if (settings.ReadSize(MainWindowSettings.BibleGridWidthKey) is double bibleGrid)
-            _bibleGridWidth = bibleGrid;
-        if (settings.ReadSize(MainWindowSettings.PreviewWidthKey) is double preview)
-            _rightWidth = preview;
-        if (settings.ReadSize(MainWindowSettings.PlaylistHeightKey) is double playlist)
-            _playlistHeight = playlist;
-        if (settings.ReadSize(MainWindowSettings.MediaHeightKey) is double media)
-            _mediaHeight = media;
+        _layout.RestoreSizes(settings);
         RestoreLayoutOptions();
         RestoreUiMode();
 
@@ -188,11 +179,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
         try
         {
             CaptureSizes();
-            _settings.WriteSize(MainWindowSettings.LibraryWidthKey, _libraryWidth);
-            _settings.WriteSize(MainWindowSettings.BibleGridWidthKey, _bibleGridWidth);
-            _settings.WriteSize(MainWindowSettings.PreviewWidthKey, _rightWidth);
-            _settings.WriteSize(MainWindowSettings.PlaylistHeightKey, _playlistHeight);
-            _settings.WriteSize(MainWindowSettings.MediaHeightKey, _mediaHeight);
+            _layout.SaveSizes(_settings);
 
             _settings.WriteWindow(WindowState == WindowState.Maximized
                 ? new WindowBounds(RestoreBounds.Width, RestoreBounds.Height, Maximized: true)

@@ -127,6 +127,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   búsqueda anterior, así las nuevas aparecen antes con internet lento. «Ver más resultados» no
   corta nada. Los botones que muestran sólo un dibujo o un color tienen nombre para el lector de
   pantalla (VoiceOver).
+- Por dentro: dónde va cada bloque de la ventana principal (y qué se achica) lo decide ahora una
+  parte común que van a usar Windows y Mac. En Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 

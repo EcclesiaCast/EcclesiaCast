@@ -64,8 +64,8 @@ public partial class MainWindow
 
         _tourWasOnBible = (DataContext as MainViewModel)?.IsBibleTabActive;
         _viewBefore = DataContext is MainViewModel before
-            ? new(_toolsCollapsed, _libraryCollapsed, _playlistCollapsed, _playlistFoldedByGrid,
-                _mediaCollapsed, _leftRail, before.MergedTab)
+            ? new(_layout.ToolsCollapsed, _layout.LibraryCollapsed, _layout.PlaylistCollapsed, _layout.PlaylistFoldedByGrid,
+                _layout.MediaCollapsed, _layout.LeftRail, before.MergedTab)
             : null;
         PreviewKeyDown += TourKeys;
         Tour.Finished += TourFinished;
@@ -162,25 +162,25 @@ public partial class MainWindow
         bool Needs(params DependencyObject[] sections) =>
             parts.Any(part => sections.Any(section => IsInside(part, section)));
 
-        var tools = _toolsCollapsed && Needs(ToolsPanel);
-        var rail = _leftRail && Needs(LibraryPanel, PlaylistPanel);
-        var library = _libraryCollapsed && (Needs(LibraryBody) || parts.Contains(LibraryPanel));
-        var playlist = _playlistCollapsed && Needs(PlaylistPanel);
-        var media = _mediaCollapsed && Needs(MediaPanel);
+        var tools = _layout.ToolsCollapsed && Needs(ToolsPanel);
+        var rail = _layout.LeftRail && Needs(LibraryPanel, PlaylistPanel);
+        var library = _layout.LibraryCollapsed && (Needs(LibraryBody) || parts.Contains(LibraryPanel));
+        var playlist = _layout.PlaylistCollapsed && Needs(PlaylistPanel);
+        var media = _layout.MediaCollapsed && Needs(MediaPanel);
 
         if (tools || rail || library || playlist || media)
         {
             CaptureSizes();
             if (tools)
-                _toolsCollapsed = false;
+                _layout.ToolsCollapsed = false;
             if (rail)
-                _leftRail = false;
+                _layout.LeftRail = false;
             if (library)
-                _libraryCollapsed = false;
+                _layout.LibraryCollapsed = false;
             if (playlist)
-                _playlistCollapsed = _playlistFoldedByGrid = false;
+                _layout.PlaylistCollapsed = _layout.PlaylistFoldedByGrid = false;
             if (media)
-                _mediaCollapsed = false;
+                _layout.MediaCollapsed = false;
             ApplyLayout();
         }
 
@@ -206,12 +206,12 @@ public partial class MainWindow
         _viewBefore = null;
 
         CaptureSizes();
-        _toolsCollapsed = before.Tools;
-        _libraryCollapsed = before.Library;
-        _playlistCollapsed = before.Playlist;
-        _playlistFoldedByGrid = before.PlaylistByGrid;
-        _mediaCollapsed = before.Media;
-        _leftRail = before.Rail;
+        _layout.ToolsCollapsed = before.Tools;
+        _layout.LibraryCollapsed = before.Library;
+        _layout.PlaylistCollapsed = before.Playlist;
+        _layout.PlaylistFoldedByGrid = before.PlaylistByGrid;
+        _layout.MediaCollapsed = before.Media;
+        _layout.LeftRail = before.Rail;
         ApplyLayout();
         // The Bible grid, shown by a step, may have saved the layout opened up.
         SaveLayoutOptions();

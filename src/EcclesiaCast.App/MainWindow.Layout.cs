@@ -9,89 +9,12 @@ namespace EcclesiaCast.App;
 
 /// <summary>
 /// Where each part of the operator window sits, and which parts are folded
-/// away. Every church sets up its desk differently, so the big blocks can
-/// trade places (Ver menu) and the library and the playlist fold down to
-/// their title (the media bar and the text tools too, and the library and the
-/// playlist can shrink together to a rail of icons); all of it is remembered
-/// for the next service. The blocks move
-/// between fixed slots instead of floating free: floating windows get lost
-/// behind the projector mid-service, and the usual docking library (MS-PL)
-/// can't be combined with the GPL.
+/// away: <see cref="MainLayout"/> decides it (it is shared with the Mac);
+/// this window keeps one and puts its plan on the grids.
 /// </summary>
 public partial class MainWindow
 {
-    private const string MirroredKey = MainWindowSettings.MirroredKey;
-    private const string PlaylistTopKey = MainWindowSettings.PlaylistTopKey;
-    private const string MediaTopKey = MainWindowSettings.MediaTopKey;
-    private const string LiveBottomKey = MainWindowSettings.LiveBottomKey;
-    private const string OutputSplitKey = MainWindowSettings.OutputSplitKey;
-    private const string LibraryCollapsedKey = MainWindowSettings.LibraryCollapsedKey;
-    private const string PlaylistCollapsedKey = MainWindowSettings.PlaylistCollapsedKey;
-    private const string MediaCollapsedKey = MainWindowSettings.MediaCollapsedKey;
-    private const string ToolsCollapsedKey = MainWindowSettings.ToolsCollapsedKey;
-    private const string LeftRailKey = MainWindowSettings.LeftRailKey;
-    private const string AudioListCollapsedKey = MainWindowSettings.AudioListCollapsedKey;
-
-    private const double LibraryMinWidth = 200;
-    private const double RightMinWidth = 260;
-    private const double PlaylistMinHeight = 120;
-    private const double MediaMinHeight = 86;
-    private const double ToolsMinHeight = 130;
-
-    /// <summary>Wide enough for the 36 px buttons of the rail plus its border.</summary>
-    private const double RailWidth = 44;
-
-    /// <summary>Library and playlist on the right, live and preview on the left.</summary>
-    private bool _mirrored;
-
-    /// <summary>Playlist above the song and Bible library instead of below it.</summary>
-    private bool _playlistOnTop;
-
-    /// <summary>Media bar above the slide grid instead of below it.</summary>
-    private bool _mediaOnTop;
-
-    /// <summary>Preview above Live instead of below it.</summary>
-    private bool _liveAtBottom;
-
-    /// <summary>
-    /// LIVE and PREVIEW as two boxes. Off (the default) they, and the stage
-    /// view, are the tabs of a single box: the right column is narrow, and one
-    /// box leaves the rest of it to the text panels under it.
-    /// </summary>
-    private bool _outputSplit;
-
-    // The sections that fold down: see Folds.
-    private bool _libraryCollapsed;
-    private bool _playlistCollapsed;
-
-    /// <summary>Only the header (title and buttons) of the media bar is left.</summary>
-    private bool _mediaCollapsed;
-
-    /// <summary>The text tools (quick text, footer notice...) as a strip of icons.</summary>
-    private bool _toolsCollapsed;
-
-    /// <summary>Library and playlist shrunk to a narrow column of icons.</summary>
-    private bool _leftRail;
-
-    /// <summary>The Music tab without its list of audios: only the players are left.</summary>
-    private bool _audioListCollapsed;
-
-    // Sizes of the blocks themselves, whichever slot they sit in.
-    private double _libraryWidth = 270;
-    private double _rightWidth = 320;
-
-    /// <summary>
-    /// The library's width while the Bible shows its grid: the coloured tiles
-    /// want more room than the lists, and widening the column for them must
-    /// not leave the songs (or the Bible as a list) that wide too.
-    /// </summary>
-    private double _bibleGridWidth = DefaultBibleGridWidth;
-
-    /// <summary>Six book tiles a row, with the scroll bar.</summary>
-    private const double DefaultBibleGridWidth = 420;
-
-    /// <summary>Which of the two widths the library column holds right now.</summary>
-    private bool _libraryShowsGrid;
+    private readonly MainLayout _layout = new();
 
     /// <summary>The library is showing the Bible as a grid (and not the songs, or the Bible as a list).</summary>
     private bool LibraryWantsGrid =>
@@ -103,81 +26,25 @@ public partial class MainWindow
     /// </summary>
     private void SyncLibraryWidth()
     {
-        if (LibraryWantsGrid == _libraryShowsGrid)
+        if (LibraryWantsGrid == _layout.LibraryShowsGrid)
             return;
 
         CaptureSizes();
-        _libraryShowsGrid = LibraryWantsGrid;
-        FoldPlaylistForGrid();
+        _layout.ShowGrid(LibraryWantsGrid);
         ApplyLayout();
         SaveLayoutOptions();
     }
 
-    /// <summary>
-    /// True while the playlist is folded only because the Bible grid needed
-    /// its height: leaving the grid opens it again. The operator folding or
-    /// opening it by hand in the meantime takes that over.
-    /// </summary>
-    private bool _playlistFoldedByGrid;
-
-    /// <summary>
-    /// The grid wants all the height it can get: entering it folds an open
-    /// playlist, and leaving it opens the playlist the grid had folded.
-    /// </summary>
-    private void FoldPlaylistForGrid()
+    /// <summary>The Ver menu entry that mirrors each fold.</summary>
+    private MenuItem FoldItem(string key) => key switch
     {
-        if (_libraryShowsGrid)
-        {
-            if (!_playlistCollapsed)
-            {
-                _playlistCollapsed = true;
-                _playlistFoldedByGrid = true;
-            }
-        }
-        else if (_playlistFoldedByGrid)
-        {
-            _playlistCollapsed = false;
-            _playlistFoldedByGrid = false;
-        }
-    }
-
-    /// <summary>The playlist as the operator left it, without the fold the grid put on it.</summary>
-    private bool PlaylistCollapsedByOperator => _playlistCollapsed && !_playlistFoldedByGrid;
-
-    /// <summary>The width the library has for what it shows: the list or the Bible grid.</summary>
-    private double LibraryWidth
-    {
-        get => _libraryShowsGrid ? _bibleGridWidth : _libraryWidth;
-        set
-        {
-            if (_libraryShowsGrid)
-                _bibleGridWidth = value;
-            else
-                _libraryWidth = value;
-        }
-    }
-    private double _playlistHeight = 240;
-    private double _mediaHeight = 170;
-
-    /// <summary>
-    /// One section that can fold away: the setting that remembers it, how to
-    /// read and write its flag, and the Ver menu entry that mirrors it.
-    /// Restoring, saving, ticking the menu and resetting all walk this list, so
-    /// a new foldable section is one line here and its look in ApplyLayout.
-    /// </summary>
-    private sealed record Fold(string Key, Func<bool> Get, Action<bool> Set, Func<MenuItem> Item);
-
-    private IReadOnlyList<Fold>? _folds;
-
-    private IReadOnlyList<Fold> Folds => _folds ??=
-    [
-        new(LibraryCollapsedKey, () => _libraryCollapsed, v => _libraryCollapsed = v, () => LibraryCollapsedItem),
-        new(PlaylistCollapsedKey, () => _playlistCollapsed, v => _playlistCollapsed = v, () => PlaylistCollapsedItem),
-        new(MediaCollapsedKey, () => _mediaCollapsed, v => _mediaCollapsed = v, () => MediaCollapsedItem),
-        new(ToolsCollapsedKey, () => _toolsCollapsed, v => _toolsCollapsed = v, () => ToolsCollapsedItem),
-        new(LeftRailKey, () => _leftRail, v => _leftRail = v, () => LeftRailItem),
-        new(AudioListCollapsedKey, () => _audioListCollapsed, v => _audioListCollapsed = v, () => AudioListCollapsedItem),
-    ];
+        MainWindowSettings.LibraryCollapsedKey => LibraryCollapsedItem,
+        MainWindowSettings.PlaylistCollapsedKey => PlaylistCollapsedItem,
+        MainWindowSettings.MediaCollapsedKey => MediaCollapsedItem,
+        MainWindowSettings.ToolsCollapsedKey => ToolsCollapsedItem,
+        MainWindowSettings.LeftRailKey => LeftRailItem,
+        _ => AudioListCollapsedItem,
+    };
 
     /// <summary>The tabs of the text tools and the icon each one shrinks to.</summary>
     private IEnumerable<(RadioButton Tab, string Icon)> ToolTabIcons =>
@@ -191,207 +58,137 @@ public partial class MainWindow
         (TabTimes, "⏱"),
     ];
 
-    private Fold FoldOf(string key) => Folds.First(f => f.Key == key);
-
-    private void ToggleFold(string key)
-    {
-        var fold = FoldOf(key);
-        ChangeLayout(() =>
-        {
-            fold.Set(!fold.Get());
-            // Folded or opened by hand: from now on it stays as the operator left it.
-            if (key == PlaylistCollapsedKey)
-                _playlistFoldedByGrid = false;
-        });
-    }
+    private void Toggle(string key) => ChangeLayout(() => _layout.Toggle(key));
 
     private void RestoreLayoutOptions()
     {
-        _mirrored = _settings?.ReadFlag(MirroredKey) == true;
-        _playlistOnTop = _settings?.ReadFlag(PlaylistTopKey) == true;
-        _mediaOnTop = _settings?.ReadFlag(MediaTopKey) == true;
-        _liveAtBottom = _settings?.ReadFlag(LiveBottomKey) == true;
-        _outputSplit = _settings?.ReadFlag(OutputSplitKey) == true;
-        foreach (var fold in Folds)
-            fold.Set(_settings?.ReadFlag(fold.Key) == true);
-        _libraryShowsGrid = LibraryWantsGrid;
-        _playlistFoldedByGrid = false;
-        FoldPlaylistForGrid();
+        _layout.RestoreOptions(_settings, LibraryWantsGrid);
         ApplyLayout();
     }
 
     private void SaveLayoutOptions()
     {
-        if (_settings is null)
-            return;
-
-        _settings.WriteFlag(MirroredKey, _mirrored);
-        _settings.WriteFlag(PlaylistTopKey, _playlistOnTop);
-        _settings.WriteFlag(MediaTopKey, _mediaOnTop);
-        _settings.WriteFlag(LiveBottomKey, _liveAtBottom);
-        _settings.WriteFlag(OutputSplitKey, _outputSplit);
-        foreach (var fold in Folds)
-        {
-            // The grid's own fold is not saved: the next session opens the
-            // playlist again when it leaves the grid.
-            var folded = fold.Key == PlaylistCollapsedKey ? PlaylistCollapsedByOperator : fold.Get();
-            _settings.WriteFlag(fold.Key, folded);
-        }
+        if (_settings is not null)
+            _layout.SaveOptions(_settings);
     }
 
     /// <summary>
     /// Reads the sizes the operator dragged the splitters to back into the
     /// blocks, before the blocks move to other slots.
     /// </summary>
-    private void CaptureSizes()
+    private void CaptureSizes() =>
+        _layout.Capture(
+            i => MainArea.ColumnDefinitions[i].ActualWidth,
+            i => MainArea.RowDefinitions[i].ActualHeight,
+            i => LeftPanel.RowDefinitions[i].ActualHeight);
+
+    private static GridLength ToGrid(LayoutLength length) => length.Kind switch
     {
-        var columns = MainArea.ColumnDefinitions;
+        LengthKind.Auto => GridLength.Auto,
+        LengthKind.Fill => new GridLength(length.Value, GridUnitType.Star),
+        _ => new GridLength(length.Value),
+    };
 
-        // A folded block is as big as its header (or its rail): that is not
-        // the size the operator chose, so it must not overwrite it.
-        if (!_leftRail)
-            LibraryWidth = columns[_mirrored ? 4 : 0].ActualWidth is > 0 and var lw ? lw : LibraryWidth;
-        _rightWidth = columns[_mirrored ? 0 : 4].ActualWidth is > 0 and var rw ? rw : _rightWidth;
-
-        var mediaRow = MainArea.RowDefinitions[_mediaOnTop ? 0 : 2];
-        if (!_mediaCollapsed && mediaRow.ActualHeight > 0)
-            _mediaHeight = mediaRow.ActualHeight;
-
-        // The playlist only has a size of its own while it is open and
-        // sharing the column with an open library.
-        if (!_leftRail && !_playlistCollapsed && !_libraryCollapsed)
-        {
-            var playlistRow = LeftPanel.RowDefinitions[_playlistOnTop ? 0 : 2];
-            if (playlistRow.ActualHeight > 0)
-                _playlistHeight = playlistRow.ActualHeight;
-        }
-    }
+    private static Visibility Shown(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
 
     private void ApplyLayout()
     {
-        // ── Columns: library block | slides | live block ──
-        var leftColumn = _mirrored ? 4 : 0;
-        var rightColumn = _mirrored ? 0 : 4;
-        var columns = MainArea.ColumnDefinitions;
-        columns[leftColumn].Width = new GridLength(_leftRail ? RailWidth : LibraryWidth);
-        columns[leftColumn].MinWidth = _leftRail ? RailWidth : LibraryMinWidth;
-        columns[rightColumn].Width = new GridLength(_rightWidth);
-        columns[rightColumn].MinWidth = RightMinWidth;
+        var plan = _layout.Plan();
 
-        Grid.SetColumn(LeftPanel, leftColumn);
-        Grid.SetColumn(LeftRail, leftColumn);
-        Grid.SetColumn(RightPanel, rightColumn);
+        // ── Columns: library block | slides | live block ──
+        var columns = MainArea.ColumnDefinitions;
+        columns[plan.LeftColumn].Width = new GridLength(plan.LeftWidth);
+        columns[plan.LeftColumn].MinWidth = plan.LeftMinWidth;
+        columns[plan.RightColumn].Width = new GridLength(plan.RightWidth);
+        columns[plan.RightColumn].MinWidth = plan.RightMinWidth;
+
+        Grid.SetColumn(LeftPanel, plan.LeftColumn);
+        Grid.SetColumn(LeftRail, plan.LeftColumn);
+        Grid.SetColumn(RightPanel, plan.RightColumn);
 
         // ── Rows: slides and media; the live block runs the full height ──
-        var contentRow = _mediaOnTop ? 2 : 0;
-        var mediaRow = _mediaOnTop ? 0 : 2;
         var rows = MainArea.RowDefinitions;
-        rows[contentRow].Height = new GridLength(1, GridUnitType.Star);
-        rows[contentRow].MinHeight = 0;
-        rows[mediaRow].Height = _mediaCollapsed ? GridLength.Auto : new GridLength(_mediaHeight);
-        rows[mediaRow].MinHeight = _mediaCollapsed ? 0 : MediaMinHeight;
+        rows[plan.ContentRow].Height = new GridLength(1, GridUnitType.Star);
+        rows[plan.ContentRow].MinHeight = 0;
+        rows[plan.MediaRow].Height = ToGrid(plan.MediaHeight);
+        rows[plan.MediaRow].MinHeight = plan.MediaMinHeight;
 
-        Grid.SetRow(LeftPanel, contentRow);
-        Grid.SetRow(LeftRail, contentRow);
-        Grid.SetRow(SlidesPanel, contentRow);
-        Grid.SetRow(MediaPanel, mediaRow);
+        Grid.SetRow(LeftPanel, plan.ContentRow);
+        Grid.SetRow(LeftRail, plan.ContentRow);
+        Grid.SetRow(SlidesPanel, plan.ContentRow);
+        Grid.SetRow(MediaPanel, plan.MediaRow);
 
-        // Folded, the media bar is its header: tabs, cards, the blur bar and
-        // the playback checkboxes go; the buttons stay.
-        var mediaVisibility = _mediaCollapsed ? Visibility.Collapsed : Visibility.Visible;
+        var mediaVisibility = Shown(plan.MediaOpen);
         MediaBody.Visibility = mediaVisibility;
         MediaNewTabButton.Visibility = mediaVisibility;
         MediaContinuousCheck.Visibility = mediaVisibility;
         MediaRandomCheck.Visibility = mediaVisibility;
         MediaSplitter.Visibility = mediaVisibility;
-        MediaTitle.Text = _mediaCollapsed ? "▸  MEDIOS" : "▾  MEDIOS";
+        MediaTitle.Text = plan.MediaTitle;
 
         // ── The text tools: a strip of icons, or the tabs with their bodies ──
         var toolsRow = RightPanel.RowDefinitions[4];
-        toolsRow.Height = _toolsCollapsed ? GridLength.Auto : new GridLength(1, GridUnitType.Star);
-        toolsRow.MinHeight = _toolsCollapsed ? 0 : ToolsMinHeight;
-        ToolsBody.Visibility = _toolsCollapsed ? Visibility.Collapsed : Visibility.Visible;
-        ToolsCollapseButton.Content = _toolsCollapsed ? "▸" : "▾";
+        toolsRow.Height = ToGrid(plan.ToolsHeight);
+        toolsRow.MinHeight = plan.ToolsMinHeight;
+        ToolsBody.Visibility = Shown(plan.ToolsOpen);
+        ToolsCollapseButton.Content = plan.ToolsFoldSign;
         foreach (var (tab, icon) in ToolTabIcons)
         {
             // The name stays reachable (screen readers and the tooltip).
-            tab.Content = _toolsCollapsed ? icon : AutomationProperties.GetName(tab);
-            if (_toolsCollapsed)
-                tab.FontSize = 15;
-            else
+            tab.Content = plan.ToolsOpen ? AutomationProperties.GetName(tab) : icon;
+            if (plan.ToolsOpen)
                 tab.ClearValue(Control.FontSizeProperty);
+            else
+                tab.FontSize = 15;
         }
 
         // ── Music tab: the list of audios folds to its title ──
-        AudioListBox.Visibility = _audioListCollapsed ? Visibility.Collapsed : Visibility.Visible;
-        AudioButtons.Visibility = _audioListCollapsed ? Visibility.Collapsed : Visibility.Visible;
-        AudioPlayerPanel.Visibility = _audioListCollapsed ? Visibility.Collapsed : Visibility.Visible;
-        AudioTitle.Text = _audioListCollapsed ? "▸  AUDIOS" : "▾  AUDIOS";
+        AudioListBox.Visibility = Shown(plan.AudioListOpen);
+        AudioButtons.Visibility = Shown(plan.AudioListOpen);
+        AudioPlayerPanel.Visibility = Shown(plan.AudioListOpen);
+        AudioTitle.Text = plan.AudioTitle;
 
-        // The media bar sits under (or over) the library and the slides.
-        var mediaStart = _mirrored ? 2 : 0;
-        Grid.SetColumn(MediaPanel, mediaStart);
-        Grid.SetColumn(MediaSplitter, mediaStart);
+        Grid.SetColumn(MediaPanel, plan.MediaColumn);
+        Grid.SetColumn(MediaSplitter, plan.MediaColumn);
 
-        // The splitter beside the live block runs its full height; the other
-        // one only spans the row the slides are in.
-        var fullSplitter = _mirrored ? LeftSplitter : RightSplitter;
-        var shortSplitter = _mirrored ? RightSplitter : LeftSplitter;
+        var fullSplitter = plan.LeftSplitterFull ? LeftSplitter : RightSplitter;
+        var shortSplitter = plan.LeftSplitterFull ? RightSplitter : LeftSplitter;
         Grid.SetRow(fullSplitter, 0);
         Grid.SetRowSpan(fullSplitter, 3);
-        Grid.SetRow(shortSplitter, contentRow);
+        Grid.SetRow(shortSplitter, plan.ContentRow);
         Grid.SetRowSpan(shortSplitter, 1);
+        LeftSplitter.IsEnabled = plan.LeftSplitterEnabled;
+        RightSplitter.IsEnabled = plan.RightSplitterEnabled;
 
         // ── The rail of icons stands in for the library and the playlist ──
-        LeftPanel.Visibility = _leftRail ? Visibility.Collapsed : Visibility.Visible;
-        LeftRail.Visibility = _leftRail ? Visibility.Visible : Visibility.Collapsed;
-
-        // The splitter beside the library has nothing to drag while it is a
-        // fixed rail; which one that is depends on the side it sits on.
-        var libraryNeighbor = _mirrored ? RightSplitter : LeftSplitter;
-        var liveNeighbor = _mirrored ? LeftSplitter : RightSplitter;
-        libraryNeighbor.IsEnabled = !_leftRail;
-        liveNeighbor.IsEnabled = true;
+        LeftPanel.Visibility = Shown(plan.LeftPanelVisible);
+        LeftRail.Visibility = Shown(plan.RailVisible);
 
         // ── Library and playlist, stacked ──
-        var libraryIndex = _playlistOnTop ? 2 : 0;
-        var playlistIndex = _playlistOnTop ? 0 : 2;
-        Grid.SetRow(LibraryPanel, libraryIndex);
-        Grid.SetRow(PlaylistPanel, playlistIndex);
+        Grid.SetRow(LibraryPanel, plan.LibraryRow);
+        Grid.SetRow(PlaylistPanel, plan.PlaylistRow);
 
-        var libraryRow = LeftPanel.RowDefinitions[libraryIndex];
-        var playlistRow = LeftPanel.RowDefinitions[playlistIndex];
-
-        libraryRow.Height = _libraryCollapsed ? GridLength.Auto : new GridLength(1, GridUnitType.Star);
+        var libraryRow = LeftPanel.RowDefinitions[plan.LibraryRow];
+        var playlistRow = LeftPanel.RowDefinitions[plan.PlaylistRow];
+        libraryRow.Height = ToGrid(plan.LibraryHeight);
         libraryRow.MinHeight = 0;
-        playlistRow.Height = _playlistCollapsed
-            ? GridLength.Auto
-            : _libraryCollapsed
-                ? new GridLength(1, GridUnitType.Star)
-                : new GridLength(_playlistHeight);
-        playlistRow.MinHeight = _playlistCollapsed || _libraryCollapsed ? 0 : PlaylistMinHeight;
+        playlistRow.Height = ToGrid(plan.PlaylistHeight);
+        playlistRow.MinHeight = plan.PlaylistMinHeight;
 
-        LibraryBody.Visibility = _libraryCollapsed ? Visibility.Collapsed : Visibility.Visible;
-        LibraryCollapseButton.Content = _libraryCollapsed ? "▸" : "▾";
+        LibraryBody.Visibility = Shown(plan.LibraryOpen);
+        LibraryCollapseButton.Content = plan.LibraryFoldSign;
 
-        PlaylistPicker.Visibility = _playlistCollapsed ? Visibility.Collapsed : Visibility.Visible;
-        PlaylistBody.Visibility = _playlistCollapsed ? Visibility.Collapsed : Visibility.Visible;
-        PlaylistTitle.Text = _playlistCollapsed ? "▸  PLAYLIST" : "▾  PLAYLIST";
-
-        // Nothing to drag between them while either one is folded.
-        PlaylistSplitter.Visibility = _libraryCollapsed || _playlistCollapsed
-            ? Visibility.Collapsed
-            : Visibility.Visible;
+        PlaylistPicker.Visibility = Shown(plan.PlaylistOpen);
+        PlaylistBody.Visibility = Shown(plan.PlaylistOpen);
+        PlaylistTitle.Text = plan.PlaylistTitle;
+        PlaylistSplitter.Visibility = Shown(plan.PlaylistSplitterVisible);
 
         // ── Live and preview ──
-        // Merged, both sit in the first row (only one is visible at a time, the
-        // view model decides which) and the gap that would separate them goes.
-        var rightRows = RightPanel.RowDefinitions;
-        rightRows[3].Height = new GridLength(_outputSplit ? 10 : 0);
-        Grid.SetRow(LivePanel, _outputSplit && _liveAtBottom ? 2 : 0);
-        Grid.SetRow(PreviewPanel, !_outputSplit ? 0 : _liveAtBottom ? 0 : 2);
+        RightPanel.RowDefinitions[3].Height = new GridLength(plan.OutputGap);
+        Grid.SetRow(LivePanel, plan.LiveRow);
+        Grid.SetRow(PreviewPanel, plan.PreviewRow);
         if (DataContext is Presentation.ViewModels.MainViewModel vm)
-            vm.IsOutputMerged = !_outputSplit;
+            vm.IsOutputMerged = plan.OutputMerged;
     }
 
     private void ChangeLayout(Action change)
@@ -404,19 +201,19 @@ public partial class MainWindow
 
     // ── Achicar secciones ────────────────────────────────────────
 
-    private void LibraryCollapse_Click(object sender, RoutedEventArgs e) => ToggleFold(LibraryCollapsedKey);
+    private void LibraryCollapse_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.LibraryCollapsedKey);
 
-    private void LibraryTitle_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => ToggleFold(LibraryCollapsedKey);
+    private void LibraryTitle_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => Toggle(MainWindowSettings.LibraryCollapsedKey);
 
-    private void PlaylistTitle_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => ToggleFold(PlaylistCollapsedKey);
+    private void PlaylistTitle_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => Toggle(MainWindowSettings.PlaylistCollapsedKey);
 
-    private void MediaTitle_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => ToggleFold(MediaCollapsedKey);
+    private void MediaTitle_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => Toggle(MainWindowSettings.MediaCollapsedKey);
 
-    private void AudioTitle_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => ToggleFold(AudioListCollapsedKey);
+    private void AudioTitle_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => Toggle(MainWindowSettings.AudioListCollapsedKey);
 
-    private void AudioListCollapsedItem_Click(object sender, RoutedEventArgs e) => ToggleFold(AudioListCollapsedKey);
+    private void AudioListCollapsedItem_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.AudioListCollapsedKey);
 
-    private void ToolsCollapse_Click(object sender, RoutedEventArgs e) => ToggleFold(ToolsCollapsedKey);
+    private void ToolsCollapse_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.ToolsCollapsedKey);
 
     /// <summary>
     /// A click on any tab of the folded tools opens them again, on that tab:
@@ -424,89 +221,67 @@ public partial class MainWindow
     /// </summary>
     private void ToolsTab_Click(object sender, RoutedEventArgs e)
     {
-        if (_toolsCollapsed && e.OriginalSource is RadioButton)
-            ToggleFold(ToolsCollapsedKey);
+        if (_layout.ToolsCollapsed && e.OriginalSource is RadioButton)
+            Toggle(MainWindowSettings.ToolsCollapsedKey);
     }
 
     // ── El riel de íconos de canciones, Biblia y playlist ────────
 
-    private void LeftRail_Enter_Click(object sender, RoutedEventArgs e) => ToggleFold(LeftRailKey);
+    private void LeftRail_Enter_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.LeftRailKey);
 
-    private void LeftRail_Exit_Click(object sender, RoutedEventArgs e) => ToggleFold(LeftRailKey);
+    private void LeftRail_Exit_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.LeftRailKey);
 
     private void LeftRail_Songs_Click(object sender, RoutedEventArgs e) =>
-        LeaveRail(() =>
+        ChangeLayout(() =>
         {
-            _libraryCollapsed = false;
+            _layout.LeaveRail(RailTarget.Library);
             (DataContext as Presentation.ViewModels.MainViewModel)?.ShowSongsTabCommand.Execute(null);
         });
 
     private void LeftRail_Bible_Click(object sender, RoutedEventArgs e) =>
-        LeaveRail(() =>
+        ChangeLayout(() =>
         {
-            _libraryCollapsed = false;
+            _layout.LeaveRail(RailTarget.Library);
             (DataContext as Presentation.ViewModels.MainViewModel)?.ShowBibleTabCommand.Execute(null);
         });
 
     private void LeftRail_Playlist_Click(object sender, RoutedEventArgs e) =>
-        LeaveRail(() =>
-        {
-            _playlistCollapsed = false;
-            _playlistFoldedByGrid = false;
-        });
-
-    /// <summary>
-    /// Takes the panel off the rail and opens just the part whose icon was
-    /// pressed; the other part stays as it was before the rail.
-    /// </summary>
-    private void LeaveRail(Action open) =>
-        ChangeLayout(() =>
-        {
-            _leftRail = false;
-            open();
-        });
+        ChangeLayout(() => _layout.LeaveRail(RailTarget.Playlist));
 
     // ── Menú Ver ─────────────────────────────────────────────────
 
     /// <summary>Ticks the Ver menu's entries to match the layout as it is now.</summary>
     private void ViewMenu_SubmenuOpened(object sender, RoutedEventArgs e)
     {
-        LibraryRightItem.IsChecked = _mirrored;
-        PlaylistTopItem.IsChecked = _playlistOnTop;
-        MediaTopItem.IsChecked = _mediaOnTop;
-        SplitOutputItem.IsChecked = _outputSplit;
-        LiveBottomItem.IsChecked = _liveAtBottom;
-
-        // Which of the two goes on top only means something with two boxes.
-        LiveBottomItem.IsEnabled = _outputSplit;
-        foreach (var fold in Folds)
-            fold.Item().IsChecked = fold.Get();
+        LibraryRightItem.IsChecked = _layout.Mirrored;
+        PlaylistTopItem.IsChecked = _layout.PlaylistOnTop;
+        MediaTopItem.IsChecked = _layout.MediaOnTop;
+        SplitOutputItem.IsChecked = _layout.OutputSplit;
+        LiveBottomItem.IsChecked = _layout.LiveAtBottom;
+        LiveBottomItem.IsEnabled = _layout.IsEnabled(MainWindowSettings.LiveBottomKey);
+        foreach (var key in MainLayout.FoldKeys)
+            FoldItem(key).IsChecked = _layout.IsOn(key);
     }
 
-    private void LibraryRight_Click(object sender, RoutedEventArgs e) =>
-        ChangeLayout(() => _mirrored = !_mirrored);
+    private void LibraryRight_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.MirroredKey);
 
-    private void PlaylistTop_Click(object sender, RoutedEventArgs e) =>
-        ChangeLayout(() => _playlistOnTop = !_playlistOnTop);
+    private void PlaylistTop_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.PlaylistTopKey);
 
-    private void MediaTop_Click(object sender, RoutedEventArgs e) =>
-        ChangeLayout(() => _mediaOnTop = !_mediaOnTop);
+    private void MediaTop_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.MediaTopKey);
 
-    private void SplitOutput_Click(object sender, RoutedEventArgs e) =>
-        ChangeLayout(() => _outputSplit = !_outputSplit);
+    private void SplitOutput_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.OutputSplitKey);
 
-    private void LiveBottom_Click(object sender, RoutedEventArgs e) =>
-        ChangeLayout(() => _liveAtBottom = !_liveAtBottom);
+    private void LiveBottom_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.LiveBottomKey);
 
-    private void LibraryCollapsedItem_Click(object sender, RoutedEventArgs e) => ToggleFold(LibraryCollapsedKey);
+    private void LibraryCollapsedItem_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.LibraryCollapsedKey);
 
-    private void PlaylistCollapsedItem_Click(object sender, RoutedEventArgs e) => ToggleFold(PlaylistCollapsedKey);
+    private void PlaylistCollapsedItem_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.PlaylistCollapsedKey);
 
-    private void MediaCollapsedItem_Click(object sender, RoutedEventArgs e) => ToggleFold(MediaCollapsedKey);
+    private void MediaCollapsedItem_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.MediaCollapsedKey);
 
-    private void ToolsCollapsedItem_Click(object sender, RoutedEventArgs e) => ToggleFold(ToolsCollapsedKey);
+    private void ToolsCollapsedItem_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.ToolsCollapsedKey);
 
-    private void LeftRailItem_Click(object sender, RoutedEventArgs e) => ToggleFold(LeftRailKey);
+    private void LeftRailItem_Click(object sender, RoutedEventArgs e) => Toggle(MainWindowSettings.LeftRailKey);
 
     // ── Archivo y Ayuda ──────────────────────────────────────────
 
@@ -548,16 +323,7 @@ public partial class MainWindow
     /// <summary>Everything back where it comes out of the box.</summary>
     private void ResetLayout_Click(object sender, RoutedEventArgs e)
     {
-        _mirrored = _playlistOnTop = _mediaOnTop = _liveAtBottom = _outputSplit = false;
-        foreach (var fold in Folds)
-            fold.Set(false);
-        _playlistFoldedByGrid = false;
-        FoldPlaylistForGrid();
-        _libraryWidth = 270;
-        _bibleGridWidth = DefaultBibleGridWidth;
-        _rightWidth = 320;
-        _playlistHeight = 240;
-        _mediaHeight = 170;
+        _layout.Reset();
         ApplyLayout();
         SaveLayoutOptions();
 
