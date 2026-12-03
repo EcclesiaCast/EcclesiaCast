@@ -41,7 +41,42 @@ public sealed partial class SlidesBlock : UserControl
         AddSearchShortcut(new KeyGesture(Key.F3, KeyModifiers.Shift), LyricsSearchKey.F3, KeyModifiers.Shift);
         AddSearchShortcut(new KeyGesture(Key.Escape), LyricsSearchKey.Escape, KeyModifiers.None);
         SetUpSlideDrag();
+        // The Bible's tools are placed once they are drawn and each time the bar changes width.
+        GridHeader.SizeChanged += (_, e) =>
+        {
+            if (e.WidthChanged)
+                PlaceBibleGridTools();
+        };
+        BibleGridTools.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == IsVisibleProperty)
+                Dispatcher.UIThread.Post(PlaceBibleGridTools, DispatcherPriority.Loaded);
+        };
         DataContextChanged += (_, _) => Follow(DataContext as MainViewModel);
+    }
+
+    /// <summary>
+    /// The Bible's controls sit at the right of the bar over the slides; when
+    /// they would crowd the title out (<see cref="MainLayout.BibleToolsGoBelowTitle"/>),
+    /// they take a row of their own under it.
+    /// </summary>
+    private void PlaceBibleGridTools()
+    {
+        if (!BibleGridTools.IsVisible)
+            return;
+
+        // What they would take in one line.
+        var wanted = BibleGridTools.Children.Sum(child =>
+        {
+            child.Measure(Size.Infinity);
+            return child.DesiredSize.Width;
+        });
+        var dock = MainLayout.BibleToolsGoBelowTitle(GridHeader.Bounds.Width, wanted) ? Dock.Bottom : Dock.Right;
+        if (DockPanel.GetDock(BibleGridTools) == dock)
+            return;
+
+        DockPanel.SetDock(BibleGridTools, dock);
+        BibleGridTools.Margin = new Thickness(0, dock == Dock.Bottom ? 6 : 0, 0, 0);
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
@@ -198,5 +233,12 @@ public sealed partial class SlidesBlock : UserControl
     {
         if (_vm is not null)
             MainWindow.OpenRows(SongBackgroundButton, LibraryMenus.SongBackground(_vm));
+    }
+
+    /// <summary>The button «🖼 Biblia: …» over the slides: the Bible's own background.</summary>
+    private void BibleBackground_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_vm is not null)
+            MainWindow.OpenRows(BibleBackgroundButton, LibraryMenus.BibleBackground(_vm));
     }
 }

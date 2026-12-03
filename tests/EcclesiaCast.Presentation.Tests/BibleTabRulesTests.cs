@@ -33,4 +33,14 @@ public sealed class BibleTabRulesTests
     [InlineData(246, "🕘 Hist.")]
     public void The_history_button_loses_its_word_in_a_narrow_row(double width, string label) =>
         Assert.Equal(label, MainLayout.BibleHistoryLabel(width));
+
+    [Theory]
+    // At the window's first size (the centre column of 658) the tools of about 320 go under the title.
+    [InlineData(634, 320, true)]
+    [InlineData(660, 320, false)]
+    [InlineData(659.9, 320, true)]
+    [InlineData(1000, 320, false)]
+    public void The_tools_of_the_Bible_go_under_the_title_when_they_would_crowd_it(
+        double header, double wanted, bool below) =>
+        Assert.Equal(below, MainLayout.BibleToolsGoBelowTitle(header, wanted));
 }

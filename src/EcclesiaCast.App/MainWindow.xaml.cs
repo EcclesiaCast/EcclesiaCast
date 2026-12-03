@@ -1507,9 +1507,6 @@ public partial class MainWindow : Window, Views.ISettingsHost
             OpenRows(anchor, LibraryMenus.BibleBackground(vm));
     }
 
-    /// <summary>Room the title and the «EN VIVO» badge keep beside the Bible's controls.</summary>
-    private const double GridTitleRoom = 340;
-
     private void GridHeader_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         if (e.WidthChanged)
@@ -1534,7 +1531,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
             child.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             return child.DesiredSize.Width;
         });
-        var dock = GridHeader.ActualWidth < wanted + GridTitleRoom ? Dock.Bottom : Dock.Right;
+        var dock = MainLayout.BibleToolsGoBelowTitle(GridHeader.ActualWidth, wanted) ? Dock.Bottom : Dock.Right;
         if (DockPanel.GetDock(BibleGridTools) == dock)
             return;
 

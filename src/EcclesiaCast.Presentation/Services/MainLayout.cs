@@ -115,6 +115,18 @@ public sealed class MainLayout
     public static string BibleHistoryLabel(double rowWidth) =>
         rowWidth >= BibleHistoryWordWidth ? "🕘 Historial" : "🕘 Hist.";
 
+    /// <summary>Room the title and the «EN VIVO» badge keep beside the Bible's tools over the slides.</summary>
+    public const double GridTitleRoom = 340;
+
+    /// <summary>
+    /// The Bible's tools («Dividir» and «🖼 Biblia: …») sit at the right of the
+    /// bar over the slides; when they would crowd the title out, they take a
+    /// row of their own under it. <paramref name="wanted"/> is what they take
+    /// in one line.
+    /// </summary>
+    public static bool BibleToolsGoBelowTitle(double headerWidth, double wanted) =>
+        headerWidth < wanted + GridTitleRoom;
+
     /// <summary>Six book tiles a row, with the scroll bar.</summary>
     public const double DefaultBibleGridWidth = 420;
 

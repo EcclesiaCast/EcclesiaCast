@@ -87,6 +87,36 @@
             <!-- Qué hay en la grilla y, si es otra cosa, qué está en pantalla -->
             <DockPanel Name="GridHeader" Margin="12,8,12,8" LastChildFill="False"
                        IsVisible="{Binding HasGridTitle}">
+                <!-- Sólo con la Biblia en la grilla. A la derecha del título o, si no
+                     entran, en una fila propia debajo (MainLayout.BibleToolsGoBelowTitle). -->
+                <WrapPanel Name="BibleGridTools" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                           IsVisible="{Binding IsBibleOpen}">
+                    <!-- «Dividir versículos largos» del tema de la Biblia en uso, sin abrir el editor -->
+                    <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center"
+                                IsEnabled="{Binding CanSplitBibleVerses}">
+                        <CheckBox Name="BibleSplitCheck" Content="Dividir" FontSize="11"
+                                  Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                                  IsChecked="{Binding BibleSplitOn}"
+                                  AutomationProperties.Name="Dividir versículos largos"
+                                  ToolTip.Tip="Dividir versículos largos: un versículo que pasa el máximo de caracteres sale en varias diapositivas. Queda guardado en el tema de la Biblia (🎨 Temas → Biblia)."/>
+                        <controls:NumericField Name="BibleSplitBox" Minimum="50" Maximum="500" Step="10"
+                                               Width="112" Margin="6,0,0,0" VerticalAlignment="Center"
+                                               Value="{Binding BibleSplitChars}"
+                                               IsEnabled="{Binding BibleSplitOn}"
+                                               AutomationProperties.Name="Máximo de caracteres por diapositiva"
+                                               ToolTip.Tip="Máximo de caracteres por diapositiva, de 50 a 500"/>
+                    </StackPanel>
+                    <!-- El fondo propio de la Biblia, en el mismo lugar que el de las canciones
+                         (también: clic derecho en un medio) -->
+                    <Button Name="BibleBackgroundButton" FontSize="11" Padding="8,3" Margin="10,0,0,0"
+                            MaxWidth="200"
+                            Theme="{StaticResource DarkButton}"
+                            Click="BibleBackground_Click"
+                            AutomationProperties.Name="Fondo de la Biblia"
+                            ToolTip.Tip="{Binding BibleBackgroundHint}">
+                        <controls:SignedLabel Text="{Binding BibleBackgroundLabel}" MaxWidth="182"/>
+                    </Button>
+                </WrapPanel>
                 <!-- Sólo con una canción en la grilla: cuántas líneas lleva cada diapositiva -->
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0"
                             Background="Transparent"
