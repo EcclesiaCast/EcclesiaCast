@@ -129,7 +129,9 @@ internal sealed class MainWindowSamples : IDisposable
 
         var video = Path.Combine(_folder, "Olas.mp4");
         File.Copy(Path.Combine(TestMediaFolder(), "prueba-3s.mp4"), video);
-        var media = new MediaRepository(Database).Add(new MediaItem { Name = "Olas", Path = video, Type = MediaType.Video });
+        var mediaRepository = new MediaRepository(Database);
+        var media = mediaRepository.Add(new MediaItem { Name = "Olas", Path = video, Type = MediaType.Video });
+        FillMediaBar(mediaRepository);
 
         var playlists = new PlaylistRepository(Database);
         playlists.Save(new Playlist
@@ -158,6 +160,75 @@ internal sealed class MainWindowSamples : IDisposable
             ],
         });
         playlists.Save(new Playlist { Name = EmptyPlaylistName });
+    }
+
+    // ── La barra de medios y la música (tanda 21b) ─────────────────
+
+    /// <summary>The tab with the backgrounds: three videos.</summary>
+    public const string BackgroundsTab = "Fondos";
+
+    /// <summary>The tab marked «everything goes on top», with one video.</summary>
+    public const string OnTopTab = "Anuncios";
+
+    /// <summary>A tab with nothing in it (one of the three every library starts with).</summary>
+    public const string EmptyMediaTab = "YouTube";
+
+    /// <summary>The three audios of the Music tab; the second is the one loaded.</summary>
+    public static readonly IReadOnlyList<string> AudioNames = ["Pad en Re", "Preludio de piano", "Música de ofrenda"];
+
+    /// <summary>The time of the loaded audio, under its name.</summary>
+    public const string AudioTime = "1:12 / 4:05";
+
+    /// <summary>
+    /// Two more backgrounds beside «Olas», a video in the announcements tab
+    /// (marked to go on top of everything, as Configurar… leaves it) and three
+    /// audios. The videos are copies of the bench's; the audios are only rows:
+    /// nothing plays, so their files are never read (tests/medios has no audio).
+    /// </summary>
+    private void FillMediaBar(MediaRepository media)
+    {
+        foreach (var (name, tab) in new[] { ("Montañas", BackgroundsTab), ("Atardecer", BackgroundsTab), ("Bienvenida", OnTopTab) })
+        {
+            var copy = Path.Combine(_folder, name + ".mp4");
+            File.Copy(Path.Combine(TestMediaFolder(), "prueba-3s.mp4"), copy);
+            media.Add(new MediaItem { Name = name, Path = copy, Type = MediaType.Video, Category = tab });
+        }
+
+        Settings.Set($"media.tab.{OnTopTab.ToLowerInvariant()}.rule",
+            new MediaTabRule(MediaTabMode.Foreground, LogoAtEnd: false).ToSetting());
+
+        var audios = new AudioRepository(Database);
+        foreach (var name in AudioNames)
+            audios.Add(new EcclesiaCast.Core.Audio.AudioTrack { Name = name, Path = Path.Combine(_folder, name + ".mp3") });
+    }
+
+    /// <summary>
+    /// The backgrounds tab with «Olas» alone on the output (the words cleared,
+    /// so the bar and its card are the ones on the air, and its controls under
+    /// the cards show) and the other two picked. The output is said to be on
+    /// by hand, as PlayVideo does: no window is opened.
+    /// </summary>
+    public static void OpenMediaBar(MainViewModel vm)
+    {
+        vm.SelectedMediaTab = BackgroundsTab;
+        vm.IsProjecting = true;
+        vm.ToggleClearCommand.Execute(null);
+        vm.ApplyBackgroundCommand.Execute(vm.MediaItems.Single(m => m.Name == "Olas"));
+        vm.SelectMediaIn(vm.MediaItems.Where(m => m.Name != "Olas"), additive: false);
+    }
+
+    /// <summary>A tab without media.</summary>
+    public static void OpenEmptyMediaTab(MainViewModel vm) => vm.SelectedMediaTab = EmptyMediaTab;
+
+    /// <summary>The second audio chosen and loaded in the player, paused at 1:12.</summary>
+    public static void LoadAudio(MainViewModel vm)
+    {
+        var track = vm.AudioTracks[1];
+        vm.SelectedAudio = track;
+        vm.CurrentAudio = track;
+        vm.AudioDurationSeconds = 245;
+        vm.AudioPositionSeconds = 72;
+        vm.AudioTimeText = AudioTime;
     }
 
     private static string TestMediaFolder()
@@ -201,7 +272,7 @@ internal sealed class MainWindowSamples : IDisposable
     /// boxes (Ver → «LIVE y PREVIEW separados»), as the operator would;
     /// <paramref name="keyboard"/> says which keys are held (none by default).
     /// </summary>
-    public MainViewModel Build(bool split = false, IKeyboardState? keyboard = null)
+    public MainViewModel Build(bool split = false, IKeyboardState? keyboard = null, IPlatformInfo? platform = null)
     {
         if (split)
             WindowSettings.WriteFlag(MainWindowSettings.OutputSplitKey, true);
@@ -277,7 +348,7 @@ internal sealed class MainWindowSamples : IDisposable
             namePlateDesigner: Nothing.Of<INamePlateDesigner>(),
             youTubeSession: Nothing.Of<IYouTubeSession>(),
             clipboardText: Nothing.Of<IClipboardText>(),
-            platformInfo: new AllFeatures());
+            platformInfo: platform ?? new AllFeatures());
         _vm = vm;
 
         if (_hasSongs)

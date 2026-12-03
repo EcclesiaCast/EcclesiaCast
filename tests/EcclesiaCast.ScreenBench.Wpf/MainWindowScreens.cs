@@ -6,6 +6,7 @@ using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using EcclesiaCast.App;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
 
@@ -59,6 +60,71 @@ internal static class MainWindowScreens
         yield return ("principal-biblia-busqueda", () => Library(MainWindowSamples.SearchBible), LeftWidth);
         yield return ("principal-biblia-versiones", () => Library(MainWindowSamples.OpenBibleVersions), LeftWidth);
         yield return ("principal-diapositivas-biblia", () => Slides(MainWindowSamples.OpenBibleList), SlidesWidth);
+        // Batch 21b: the media bar (under the library and the slides) and the
+        // text tools with the Music tab, or folded to their icons.
+        yield return ("principal-medios", () => Media(MainWindowSamples.OpenMediaBar), MediaWidth);
+        yield return ("principal-medios-vacia", () => Media(MainWindowSamples.OpenEmptyMediaTab), MediaWidth);
+        yield return ("principal-herramientas-musica", () => Tools(folded: false), RightWidth);
+        yield return ("principal-herramientas-iconos", () => Tools(folded: true), RightWidth);
+    }
+
+    /// <summary>The media bar spans the library and the slides (270 + 6 + 658), at this height.</summary>
+    private const double MediaWidth = 934;
+
+    private const double MediaHeight = 200;
+
+    /// <summary>The right column, and the height the text tools are drawn at (the same in Avalonia).</summary>
+    private const double RightWidth = 320;
+
+    private const double ToolsHeight = 520;
+
+    /// <summary>
+    /// The media bar. The cards take their picked and live frames on Loaded
+    /// (MediaCard_Loaded), which a window never shown does not get: it is
+    /// raised by hand on each card once they exist, as the guide says (5).
+    /// The 🔇 and «on top» marks of each tab look for the window
+    /// (AncestorType=Window), which the content taken out of it no longer has:
+    /// they are put as the program puts them, from the same two sets.
+    /// </summary>
+    private static FrameworkElement Media(Action<MainViewModel> set) =>
+        Block("MediaPanel", MediaHeight, set, songs: true, laidOut: window =>
+        {
+            var cards = (ItemsControl)window.FindName("MediaCards");
+            foreach (var card in VisualDescendants<Button>(cards))
+                card.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent, card));
+
+            var vm = (MainViewModel)window.DataContext;
+            var tabs = (ListBox)window.FindName("MediaTabsList");
+            foreach (var row in VisualDescendants<ListBoxItem>(tabs))
+            {
+                var tab = (string)row.DataContext;
+                if (row.Template.FindName("muteIcon", row) is FrameworkElement mute)
+                    mute.Visibility = vm.MutedMediaTabs.Contains(tab) ? Visibility.Visible : Visibility.Collapsed;
+                if (row.Template.FindName("onTopIcon", row) is FrameworkElement onTop)
+                    onTop.Visibility = vm.OnTopMediaTabs.Contains(tab) ? Visibility.Visible : Visibility.Collapsed;
+            }
+        });
+
+    /// <summary>
+    /// The text tools with the Music tab chosen (the audio list, one loaded),
+    /// or folded to their strip of icons as Ver leaves them: then only as tall
+    /// as the strip, as the window gives it (NaN: its own height).
+    /// </summary>
+    private static FrameworkElement Tools(bool folded) =>
+        Block("ToolsPanel", folded ? double.NaN : ToolsHeight, MainWindowSamples.LoadAudio, songs: true,
+            settings: folded ? s => s.WriteFlag(MainWindowSettings.ToolsCollapsedKey, true) : null,
+            window: w => ((RadioButton)w.FindName("TabMusic")).IsChecked = true);
+
+    private static IEnumerable<T> VisualDescendants<T>(DependencyObject root) where T : DependencyObject
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is T found)
+                yield return found;
+            foreach (var deeper in VisualDescendants<T>(child))
+                yield return deeper;
+        }
     }
 
     private const double BibleGridWidth = 420;
@@ -95,10 +161,17 @@ internal static class MainWindowScreens
     /// of the library (options with a GroupName) come out unticked (guide, 5).
     /// </summary>
     private static FrameworkElement Block(
-        string name, double height, Action<MainViewModel>? set, bool songs, Action<MainViewModel>? before = null)
+        string name, double height, Action<MainViewModel>? set, bool songs, Action<MainViewModel>? before = null,
+        Action<MainWindowSettings>? settings = null, Action<MainWindow>? window = null, Action<MainWindow>? laidOut = null)
     {
-        var window = Window(songs: songs, before: before);
-        set?.Invoke((MainViewModel)window.DataContext);
+        var whole = Window(songs: songs, before: before, settings: settings);
+        set?.Invoke((MainViewModel)whole.DataContext);
+        window?.Invoke(whole);
+        return Cut(whole, name, height, laidOut);
+    }
+
+    private static FrameworkElement Cut(MainWindow window, string name, double height, Action<MainWindow>? laidOut)
+    {
         var part = (FrameworkElement)window.FindName(name);
         part.Height = height;
         part.VerticalAlignment = VerticalAlignment.Top;
@@ -118,6 +191,11 @@ internal static class MainWindowScreens
         host.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         host.Arrange(new Rect(host.DesiredSize));
         host.UpdateLayout();
+        if (laidOut is not null)
+        {
+            laidOut(window);
+            host.UpdateLayout();
+        }
 
         // Out of their window, the options of one GroupName untick those of
         // the windows drawn before and can be left all unticked: here each
@@ -161,10 +239,12 @@ internal static class MainWindowScreens
     }
 
     private static MainWindow Window(
-        bool split = false, bool video = false, bool songs = true, Action<MainViewModel>? before = null)
+        bool split = false, bool video = false, bool songs = true, Action<MainViewModel>? before = null,
+        Action<MainWindowSettings>? settings = null)
     {
         var sample = new MainWindowSamples(songs);
         Samples.Add(sample);
+        settings?.Invoke(sample.WindowSettings);
         var vm = sample.Build(split);
         if (video)
             MainWindowSamples.PlayVideo(vm);
