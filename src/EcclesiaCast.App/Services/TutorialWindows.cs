@@ -20,7 +20,10 @@ public sealed class TutorialWindows(
     ISettingsStore settings,
     IColorPicker colorPicker,
     IPlatformInfo platform,
-    IClipboardText clipboard)
+    IClipboardText clipboard,
+    IFontCatalog fonts,
+    IDialogs dialogs,
+    IShell shell)
 {
     /// <summary>
     /// The window, built but not shown. Null if it cannot be opened (the phone
@@ -46,7 +49,8 @@ public sealed class TutorialWindows(
                 return import;
             case TourActions.Broadcast when main.RemoteForTutorial() is { } server:
                 return new BroadcastWindow(new BroadcastPagesViewModel(server, main.KeepObsPin, clipboard),
-                    over => new BroadcastStyleWindow(new BroadcastStyleViewModel(settings, colorPicker))
+                    over => new BroadcastStyleWindow(
+                        new BroadcastStyleViewModel(settings, colorPicker, fonts, dialogs, shell, server))
                     {
                         Owner = over,
                     }.ShowDialog())

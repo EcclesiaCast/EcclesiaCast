@@ -60,7 +60,7 @@ public sealed partial class MainViewModel
 
     /// <summary>«Transmisión → Estilos de la transmisión…».</summary>
     [RelayCommand]
-    private void OpenBroadcastStyles() => _broadcastDialog.ShowStyles();
+    private void OpenBroadcastStyles() => _broadcastDialog.ShowStyles(_remote is { IsRunning: true } ? _remote : null);
 
     /// <summary>
     /// Starts listening. Left on between sessions on purpose: whoever set the

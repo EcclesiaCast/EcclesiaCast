@@ -11,6 +11,10 @@ public interface IBroadcastDialog
     /// </summary>
     void ShowPages(RemoteControlServer server, Action<string> obsPinChanged);
 
-    /// <summary>«Transmisión → Estilos de la transmisión…». Returns when it closes.</summary>
-    void ShowStyles();
+    /// <summary>
+    /// «Transmisión → Estilos de la transmisión…». Returns when it closes.
+    /// <paramref name="stream"/> is the server when the stream is on (the Mac
+    /// opens the page of a layer in the browser with it), null when it is off.
+    /// </summary>
+    void ShowStyles(IRemoteAccess? stream);
 }

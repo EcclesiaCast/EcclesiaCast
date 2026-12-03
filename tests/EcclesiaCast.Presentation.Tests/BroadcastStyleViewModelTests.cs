@@ -1,4 +1,6 @@
 using EcclesiaCast.Core.Remote;
+using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Remote;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -18,8 +20,199 @@ public sealed class BroadcastStyleViewModelTests : IDisposable
         _world.Dispose();
     }
 
-    private BroadcastStyleViewModel New(string? pickedColor = "#ABCDEF") =>
-        new(_world.Settings, new FixedColorPicker(pickedColor));
+    private readonly OneFile _dialogs = new();
+    private readonly OpenedUrls _shell = new();
+
+    private BroadcastStyleViewModel New(string? pickedColor = "#ABCDEF", IRemoteAccess? stream = null) =>
+        new(_world.Settings, new FixedColorPicker(pickedColor), new NoFonts(), _dialogs, _shell, stream);
+
+    /// <summary>The file dialog: answers <see cref="Path"/> and writes down what it was asked.</summary>
+    private sealed class OneFile : IDialogs
+    {
+        public string? Path { get; set; }
+
+        public List<OpenFileRequest> Asked { get; } = [];
+
+        public string? OpenFile(OpenFileRequest request)
+        {
+            Asked.Add(request);
+            return Path;
+        }
+
+        public IReadOnlyList<string>? OpenFiles(OpenFileRequest request) => throw new NotSupportedException();
+
+        public string? SaveFile(SaveFileRequest request) => throw new NotSupportedException();
+
+        public string? PickFolder(string title) => throw new NotSupportedException();
+    }
+
+    private sealed class OpenedUrls : IShell
+    {
+        public List<string> Urls { get; } = [];
+
+        public void OpenUrl(string url) => Urls.Add(url);
+
+        public void OpenFolder(string folder) => throw new NotSupportedException();
+
+        public void ShowInFolder(string file) => throw new NotSupportedException();
+    }
+
+    [Fact]
+    public void The_fonts_are_the_installed_ones_plus_the_one_a_layer_uses_if_missing()
+    {
+        var vm = New();
+        Assert.Equal(["Arial"], vm.Fonts);
+
+        vm.Edit(vm.Current with { FontFamily = "Montserrat" });
+        Assert.True(vm.ListCurrentFont());
+        Assert.False(vm.ListCurrentFont());
+        Assert.Equal(["Montserrat", "Arial"], vm.Fonts);
+    }
+
+    [Fact]
+    public void The_readout_says_the_numbers_and_which_rows_show()
+    {
+        var vm = New();
+        vm.Edit(vm.Current with
+        {
+            FontSize = 61.7, PlateOpacity = 40, EdgeGradient = false, Box = BroadcastBox.Gradient, BoxAngle = 90,
+            BoxBorderWidth = 0, Background = BroadcastBackground.File, BackgroundFile = @"C:\fondos\luz.mp4",
+            FollowProjector = true,
+        });
+
+        var shown = vm.Readout();
+
+        Assert.Equal("61", shown.Size);
+        Assert.Equal("40 %", shown.Opacity);
+        Assert.False(shown.EdgeGradientEnabled);
+        Assert.Equal("90°", shown.BoxAngle);
+        Assert.True(shown.ShowsBoxOptions);
+        Assert.True(shown.ShowsBoxAngle);
+        Assert.False(shown.ShowsBoxBorderColor);
+        Assert.False(shown.ControlsEnabled);
+        Assert.False(shown.ShowsBackgroundColor);
+        Assert.True(shown.ShowsBackgroundFile);
+        Assert.Equal("luz.mp4", shown.BackgroundFileName);
+        Assert.True(vm.OpensBoxPanel);
+    }
+
+    [Fact]
+    public void A_layer_without_a_file_reads_ninguno_and_keeps_the_box_panel_closed()
+    {
+        var vm = New();
+
+        Assert.Equal("Ninguno", vm.Readout().BackgroundFileName);
+        Assert.False(vm.Readout().ShowsBoxOptions);
+        Assert.False(vm.OpensBoxPanel);
+        Assert.Equal("▸  Configuración extra del recuadro", BroadcastStyleViewModel.BoxToggleText(false));
+        Assert.Equal("▾  Configuración extra del recuadro", BroadcastStyleViewModel.BoxToggleText(true));
+    }
+
+    [Fact]
+    public void Choosing_a_file_background_without_a_file_asks_for_one()
+    {
+        var vm = New();
+        _dialogs.Path = @"C:\fondos\cruz.png";
+
+        Assert.False(vm.Edit(vm.Current with { Background = BroadcastBackground.File }, fileChosen: true));
+
+        var asked = Assert.Single(_dialogs.Asked);
+        Assert.Equal("Fondo de la transmisión", asked.Title);
+        var filter = Assert.Single(asked.Filters);
+        Assert.Equal("Imágenes y videos", filter.Name);
+        Assert.Equal(["*.jpg", "*.jpeg", "*.png", "*.gif", "*.webp", "*.bmp", "*.mp4", "*.m4v", "*.webm", "*.mov"],
+            filter.Patterns);
+        Assert.Equal(BroadcastBackground.File, vm.Current.Background);
+        Assert.Equal(@"C:\fondos\cruz.png", vm.Current.BackgroundFile);
+    }
+
+    [Fact]
+    public void Cancelling_the_file_puts_the_background_back_to_transparent()
+    {
+        var vm = New();
+
+        Assert.True(vm.Edit(vm.Current with { Background = BroadcastBackground.File }, fileChosen: true));
+
+        Assert.Single(_dialogs.Asked);
+        Assert.Equal(BroadcastBackground.None, vm.Current.Background);
+    }
+
+    [Fact]
+    public void A_layer_that_already_has_a_file_does_not_ask_again()
+    {
+        var vm = New();
+        vm.SetBackgroundFile(@"C:\fondos\luz.mp4");
+
+        Assert.False(vm.Edit(vm.Current with { Background = BroadcastBackground.File }, fileChosen: true));
+        Assert.False(vm.Edit(vm.Current with { Background = BroadcastBackground.File }));
+
+        Assert.Empty(_dialogs.Asked);
+    }
+
+    [Fact]
+    public void Each_layer_has_its_own_sample_text()
+    {
+        var vm = New();
+        Assert.Equal("JUAN 3:16 · RV1909", vm.Sample().Label);
+        vm.Channel = OutputChannel.Songs;
+        Assert.Equal(("Santo, santo, santo, Señor omnipotente", "CORO"), vm.Sample());
+        vm.Channel = OutputChannel.Announcements;
+        Assert.Equal(("Reunión de jóvenes · Sábado 19 h", string.Empty), vm.Sample());
+    }
+
+    [Fact]
+    public void The_preview_paints_the_sample_with_the_style_and_where_its_file_is()
+    {
+        var vm = New();
+        vm.SetBackgroundFile(@"C:\fondos\luz.mp4");
+
+        var script = vm.PreviewScript(_ => "https://fondo.ecclesiacast.local/luz.mp4");
+
+        Assert.StartsWith("paint(", script);
+        Assert.EndsWith(");", script);
+        var json = System.Text.Json.Nodes.JsonNode.Parse(script["paint(".Length..^2])!;
+        Assert.Equal("JUAN 3:16 · RV1909", (string?)json["label"]);
+        Assert.Equal("Segoe UI", (string?)json["fontFamily"]);
+        Assert.Equal("file", (string?)json["style"]!["background"]);
+        Assert.Equal("luz.mp4", (string?)json["style"]!["backgroundFile"]);
+        Assert.Equal("https://fondo.ecclesiacast.local/luz.mp4", (string?)json["style"]!["backgroundUrl"]);
+    }
+
+    [Fact]
+    public void A_layer_that_follows_the_projector_sends_no_style()
+    {
+        var vm = New();
+        vm.Edit(vm.Current with { FollowProjector = true });
+
+        var json = System.Text.Json.Nodes.JsonNode.Parse(vm.PreviewScript(_ => null)["paint(".Length..^2])!;
+
+        Assert.Null(json["style"]);
+    }
+
+    [Fact]
+    public void With_the_stream_on_the_browser_opens_the_page_of_the_open_layer()
+    {
+        var vm = New(stream: new FakeRemoteAccess());
+        vm.Channel = OutputChannel.Songs;
+
+        Assert.True(vm.CanOpenInBrowser);
+        Assert.Equal(BroadcastStyleViewModel.BrowserNote, vm.PreviewNote);
+        vm.OpenInBrowser();
+
+        Assert.Equal([new FakeRemoteAccess().BroadcastAddressFor(OutputChannel.Songs)], _shell.Urls);
+    }
+
+    [Fact]
+    public void With_the_stream_off_it_says_how_to_turn_it_on()
+    {
+        var vm = New();
+
+        Assert.False(vm.CanOpenInBrowser);
+        Assert.Contains("Salida para OBS o vMix", vm.PreviewNote);
+        vm.OpenInBrowser();
+
+        Assert.Empty(_shell.Urls);
+    }
 
     [Fact]
     public void Starts_on_the_bible_layer_with_what_is_saved()

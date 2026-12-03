@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using EcclesiaCast.App.Platform;
 using EcclesiaCast.App.Views;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
@@ -48,7 +49,9 @@ internal static class TransmissionScreens
 
     private static FrameworkElement Styles()
     {
-        var window = new BroadcastStyleWindow(new BroadcastStyleViewModel(new DesignSamples.Settings(),Sample.Of<IColorPicker>()));
+        var viewModel = new BroadcastStyleViewModel(new DesignSamples.Settings(), Sample.Of<IColorPicker>(),
+            new WpfFontCatalog(), Sample.Of<IDialogs>(), Sample.Of<IShell>());
+        var window = new BroadcastStyleWindow(viewModel);
         return LibraryScreens.Take(window, 740 - TitleBar);
     }
 

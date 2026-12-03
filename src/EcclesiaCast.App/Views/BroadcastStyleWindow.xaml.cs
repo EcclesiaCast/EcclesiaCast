@@ -1,7 +1,4 @@
 using System.IO;
-using System.Text.Json;
-using System.Text.Json.Nodes;
-using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -24,12 +21,6 @@ namespace EcclesiaCast.App.Views;
 public partial class BroadcastStyleWindow : Window
 {
     private const string FileHost = "fondo.ecclesiacast.local";
-
-    private static readonly JsonSerializerOptions Json = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
-    };
 
     /// <summary>A stage-like backdrop (violet and dark blue with lights) so the plates can be judged against something.</summary>
     private const string FakeCamera =
@@ -54,10 +45,7 @@ public partial class BroadcastStyleWindow : Window
         InitializeComponent();
         _vm = viewModel;
 
-        FontCombo.ItemsSource = System.Windows.Media.Fonts.SystemFontFamilies
-            .Select(f => f.Source)
-            .OrderBy(name => name)
-            .ToList();
+        FontCombo.ItemsSource = _vm.Fonts;
 
         foreach (var preset in BroadcastPresets.All)
         {
@@ -103,8 +91,7 @@ public partial class BroadcastStyleWindow : Window
         EdgeGradientSlider.Value = s.EdgeGradientIntensity;
         Pick(s.Background.ToString(), BgNone, BgColor, BgFile);
 
-        if (!FontCombo.Items.Contains(s.FontFamily))
-            ((List<string>)FontCombo.ItemsSource).Insert(0, s.FontFamily);
+        _vm.ListCurrentFont();
         FontCombo.Items.Refresh();
         FontCombo.SelectedItem = s.FontFamily;
 
@@ -127,7 +114,7 @@ public partial class BroadcastStyleWindow : Window
         BoxBlurSlider.Value = s.BoxBlur;
 
         // A layer that already has its own box opens the extra settings.
-        if (s.Box != BroadcastBox.Auto)
+        if (_vm.OpensBoxPanel)
             SetBoxPanel(true);
 
         _loading = false;
@@ -180,7 +167,7 @@ public partial class BroadcastStyleWindow : Window
     private void SetBoxPanel(bool open)
     {
         BoxPanel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-        BoxToggle.Text = (open ? "▾" : "▸") + "  Configuración extra del recuadro";
+        BoxToggle.Text = BroadcastStyleViewModel.BoxToggleText(open);
     }
 
     private void Control_Changed(object sender, RoutedEventArgs e)
@@ -188,13 +175,10 @@ public partial class BroadcastStyleWindow : Window
         if (_loading)
             return;
 
-        _vm.Edit(Read());
-
         // Choosing «Imagen o video…» with no file yet asks for one right away;
         // if none is picked the background goes back to transparent.
-        if (ReferenceEquals(sender, BgFile) && string.IsNullOrEmpty(Current.BackgroundFile) && !AskForFile())
+        if (_vm.Edit(Read(), fileChosen: ReferenceEquals(sender, BgFile)))
         {
-            _vm.ClearBackground();
             _loading = true;
             Pick("None", BgNone, BgColor, BgFile);
             _loading = false;
@@ -219,28 +203,29 @@ public partial class BroadcastStyleWindow : Window
     private void Refresh()
     {
         var s = Current;
-        SizeText.Text = ((int)s.FontSize).ToString();
-        OpacityText.Text = s.PlateOpacity + " %";
-        EdgeGradientText.Text = s.EdgeGradientIntensity + " %";
-        EdgeGradientSlider.IsEnabled = s.EdgeGradient;
-        WidthText.Text = s.WidthPercent + " %";
-        MarginText.Text = s.MarginPercent + " %";
-        LabelSizeText.Text = s.LabelSize + " %";
-        BoxAngleText.Text = s.BoxAngle + "°";
-        BoxBorderText.Text = s.BoxBorderWidth.ToString();
-        BoxRadiusText.Text = s.BoxRadius.ToString();
-        BoxPaddingText.Text = s.BoxPadding + " %";
-        BoxBlurText.Text = s.BoxBlur.ToString();
-        BoxOptions.Visibility = s.Box == BroadcastBox.Auto ? Visibility.Collapsed : Visibility.Visible;
-        BoxAngleRow.Visibility = s.Box == BroadcastBox.Gradient ? Visibility.Visible : Visibility.Collapsed;
-        BoxBorderColorRow.Visibility = s.BoxBorderWidth > 0 ? Visibility.Visible : Visibility.Collapsed;
+        var shown = _vm.Readout();
+        SizeText.Text = shown.Size;
+        OpacityText.Text = shown.Opacity;
+        EdgeGradientText.Text = shown.EdgeGradient;
+        EdgeGradientSlider.IsEnabled = shown.EdgeGradientEnabled;
+        WidthText.Text = shown.Width;
+        MarginText.Text = shown.Margin;
+        LabelSizeText.Text = shown.LabelSize;
+        BoxAngleText.Text = shown.BoxAngle;
+        BoxBorderText.Text = shown.BoxBorder;
+        BoxRadiusText.Text = shown.BoxRadius;
+        BoxPaddingText.Text = shown.BoxPadding;
+        BoxBlurText.Text = shown.BoxBlur;
+        BoxOptions.Visibility = Seen(shown.ShowsBoxOptions);
+        BoxAngleRow.Visibility = Seen(shown.ShowsBoxAngle);
+        BoxBorderColorRow.Visibility = Seen(shown.ShowsBoxBorderColor);
         SetSwatch(BoxBorderColorButton, s.BoxBorderColor);
 
-        Controls.IsEnabled = !s.FollowProjector;
-        Controls.Opacity = s.FollowProjector ? 0.4 : 1;
-        BgColorRow.Visibility = s.Background == BroadcastBackground.Color ? Visibility.Visible : Visibility.Collapsed;
-        BgFileRow.Visibility = s.Background == BroadcastBackground.File ? Visibility.Visible : Visibility.Collapsed;
-        BgFileName.Text = string.IsNullOrEmpty(s.BackgroundFile) ? "Ninguno" : Path.GetFileName(s.BackgroundFile);
+        Controls.IsEnabled = shown.ControlsEnabled;
+        Controls.Opacity = shown.ControlsEnabled ? 1 : 0.4;
+        BgColorRow.Visibility = Seen(shown.ShowsBackgroundColor);
+        BgFileRow.Visibility = Seen(shown.ShowsBackgroundFile);
+        BgFileName.Text = shown.BackgroundFileName;
 
         SetSwatch(TextColorButton, s.TextColor);
         SetSwatch(AccentButton, s.AccentColor);
@@ -249,12 +234,14 @@ public partial class BroadcastStyleWindow : Window
 
         // The look the layer wears is marked; none is once it has been touched up.
         foreach (var button in PresetPanel.Children.OfType<RadioButton>())
-            button.IsChecked = button.Tag is BroadcastPreset preset && preset.Matches(s);
+            button.IsChecked = button.Tag is BroadcastPreset preset && _vm.Wears(preset);
 
         // Only the preview of this window changes: the stream keeps the saved
         // design until Guardar (15/11: editing during a service changed it live).
         PushPreview();
     }
+
+    private static Visibility Seen(bool shown) => shown ? Visibility.Visible : Visibility.Collapsed;
 
     private static void SetSwatch(Button button, string hex)
     {
@@ -289,23 +276,8 @@ public partial class BroadcastStyleWindow : Window
 
     private void PickFile_Click(object sender, RoutedEventArgs e)
     {
-        if (AskForFile())
+        if (_vm.AskForBackground())
             Refresh();
-    }
-
-    /// <summary>Lets the operator choose the picture or video; true when one was chosen.</summary>
-    private bool AskForFile()
-    {
-        var dialog = new Microsoft.Win32.OpenFileDialog
-        {
-            Title = "Fondo de la transmisión",
-            Filter = "Imágenes y videos|*.jpg;*.jpeg;*.png;*.gif;*.webp;*.bmp;*.mp4;*.m4v;*.webm;*.mov",
-        };
-        if (dialog.ShowDialog(this) != true)
-            return false;
-
-        _vm.SetBackgroundFile(dialog.FileName);
-        return true;
     }
 
     private void Preset_Click(object sender, RoutedEventArgs e)
@@ -383,14 +355,6 @@ public partial class BroadcastStyleWindow : Window
         _web.Height = height;
     }
 
-    private (string Main, string Label) Sample() => _vm.Channel switch
-    {
-        OutputChannel.Songs => ("Santo, santo, santo, Señor omnipotente", "CORO"),
-        OutputChannel.Announcements => ("Reunión de jóvenes · Sábado 19 h", string.Empty),
-        _ => ("Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
-            "JUAN 3:16 · RV1909"),
-    };
-
     /// <summary>Draws the open style on the preview with the sample text of its layer.</summary>
     private void PushPreview()
     {
@@ -399,40 +363,7 @@ public partial class BroadcastStyleWindow : Window
 
         try
         {
-            var style = Current.Clamp();
-            var (main, label) = Sample();
-
-            var output = new JsonObject
-            {
-                ["showText"] = true,
-                ["mainText"] = main,
-                ["secondaryText"] = string.Empty,
-                ["caption"] = string.Empty,
-                ["label"] = label,
-                ["blank"] = false,
-                ["mainMarks"] = new JsonArray(),
-                ["secondaryMarks"] = new JsonArray(),
-                // What the projector would give when the layer follows it.
-                ["fontFamily"] = "Segoe UI",
-                ["fontSize"] = 54,
-                ["bold"] = true,
-                ["italic"] = false,
-                ["color"] = "#FFFFFF",
-                ["outlineColor"] = "#000000",
-                ["outlineWidth"] = 2,
-                ["alignH"] = "center",
-                ["alignV"] = "bottom",
-            };
-
-            if (!style.FollowProjector)
-            {
-                var node = JsonSerializer.SerializeToNode(style, Json)!.AsObject();
-                node["backgroundFile"] = Path.GetFileName(style.BackgroundFile);
-                node["backgroundUrl"] = PreviewFileUrl(core, style);
-                output["style"] = node;
-            }
-
-            _ = core.ExecuteScriptAsync("paint(" + output.ToJsonString(Json) + ");");
+            _ = core.ExecuteScriptAsync(_vm.PreviewScript(style => PreviewFileUrl(core, style)));
         }
         catch (Exception ex)
         {

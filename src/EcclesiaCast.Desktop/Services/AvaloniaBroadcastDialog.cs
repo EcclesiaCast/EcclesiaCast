@@ -10,8 +10,8 @@ namespace EcclesiaCast.Desktop.Services;
 public sealed class AvaloniaBroadcastDialog(IClipboardText clipboard) : IBroadcastDialog
 {
     public void ShowPages(RemoteControlServer server, Action<string> obsPinChanged) =>
-        Modal.Run(new BroadcastWindow(new BroadcastPagesViewModel(server, obsPinChanged, clipboard), ShowStyles));
+        Modal.Run(new BroadcastWindow(new BroadcastPagesViewModel(server, obsPinChanged, clipboard), () => ShowStyles(server)));
 
     // The styles window comes with the next window of batch 18.
-    public void ShowStyles() => Notice.Show(NotOnMacYet.Message, "Todavía no", NoticeKind.Info);
+    public void ShowStyles(IRemoteAccess? stream) => Notice.Show(NotOnMacYet.Message, "Todavía no", NoticeKind.Info);
 }
