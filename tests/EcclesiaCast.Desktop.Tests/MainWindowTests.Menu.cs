@@ -35,6 +35,61 @@ public sealed partial class MainWindowTests
         public void ShowFeedback() => Asked.Add("Comentarios");
 
         public void OpenUrl(string url) => Asked.Add(url);
+
+        /// <summary>What happens while the question of the closing is up (the operator's answer).</summary>
+        public Action? WhileAsking { get; set; }
+
+        public void AskOnClosing()
+        {
+            Asked.Add("Al cerrar");
+            WhileAsking?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// The question before closing is asked from inside Closing in WPF; here
+    /// the window holds the close, asks and then closes (batch 19b).
+    /// </summary>
+    [AvaloniaFact]
+    public void Closing_waits_for_the_question_asks_once_and_then_closes()
+    {
+        using var open = new OpenWindow();
+        var dialogs = new RecordingDialogs();
+        open.Window.AttachDialogs(dialogs);
+        var closed = false;
+        open.Window.Closed += (_, _) => closed = true;
+        var openWhileAsking = false;
+        dialogs.WhileAsking = () =>
+        {
+            // A second «Salir» (or the window's ✕) while the question is up.
+            open.Choose(MenuRequest.Exit);
+            open.Window.Close();
+            openWhileAsking = open.Window.IsVisible && !closed;
+        };
+
+        open.Choose(MenuRequest.Exit);
+
+        Assert.True(openWhileAsking);
+        Assert.Equal(new[] { "Al cerrar" }, dialogs.Asked);
+        Assert.True(closed);
+    }
+
+    [AvaloniaFact]
+    public void Closing_is_held_until_the_question_comes_out_of_the_queue()
+    {
+        using var open = new OpenWindow();
+        var dialogs = new RecordingDialogs();
+        open.Window.AttachDialogs(dialogs);
+
+        open.Window.Close();
+
+        Assert.True(open.Window.IsVisible);
+        Assert.Empty(dialogs.Asked);
+
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.False(open.Window.IsVisible);
+        Assert.Equal(new[] { "Al cerrar" }, dialogs.Asked);
     }
 
     [AvaloniaFact]
@@ -183,6 +238,8 @@ public sealed partial class MainWindowTests
             foreach (var shown in opened)
                 shown.Close();
             window.Close();
+            Dispatcher.UIThread.RunJobs(); // the question of the closing, then the close
+            Assert.False(window.IsVisible);
         }
     }
 

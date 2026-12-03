@@ -36,6 +36,35 @@ public sealed class ProgramRunTests
     }
 
     [Fact]
+    public void Ending_adds_the_minutes_once_and_takes_the_mark_away()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "ecclesiacast-run-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var settings = new MemorySettings();
+            var clock = new DateTime(2026, 12, 6, 10, 0, 0);
+            using var services = new ServiceCollection()
+                .AddSingleton(new FeedbackSession(settings, folder, "Mac", () => clock))
+                .AddSingleton<FeedbackDialogs>()
+                .BuildServiceProvider();
+
+            var run = ProgramRun.Begin(services, folder);
+            clock = clock.AddMinutes(90);
+
+            run.End();
+            run.End(); // the window and the system ending both say so: counted once
+
+            Assert.Equal("90", settings.Get("usage.minutes"));
+            Assert.False(File.Exists(Path.Combine(folder, Marker)));
+            Assert.False(ProgramRun.Begin(services, folder).LastRunCrashed);
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [Fact]
     public void Acerca_de_goes_first_and_only_the_first_time_then_the_package_then_the_crash()
     {
         var settings = new MemorySettings();

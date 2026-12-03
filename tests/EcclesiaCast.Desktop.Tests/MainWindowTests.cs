@@ -66,6 +66,8 @@ public sealed partial class MainWindowTests
         public void Dispose()
         {
             Window.Close();
+            // With dialogs attached the close waits for its question in the queue.
+            Dispatcher.UIThread.RunJobs();
             Sample.Dispose();
         }
     }

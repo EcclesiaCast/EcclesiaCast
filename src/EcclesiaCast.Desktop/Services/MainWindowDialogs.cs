@@ -28,6 +28,12 @@ public interface IMainWindowDialogs
 
     /// <summary>The guide or the page to chip in, in the browser.</summary>
     void OpenUrl(string url);
+
+    /// <summary>
+    /// Before the window closes: the comments, when it is their turn
+    /// (<see cref="FeedbackSession.TakeClosingTurn"/>). Returns when answered.
+    /// </summary>
+    void AskOnClosing();
 }
 
 /// <summary>The real ones: the windows of batches 15 to 18.</summary>
@@ -49,4 +55,6 @@ public sealed class MainWindowDialogs(
     public void ShowFeedback() => feedback.ShowFromMenu();
 
     public void OpenUrl(string url) => shell.OpenUrl(url);
+
+    public void AskOnClosing() => feedback.AskOnClosing();
 }

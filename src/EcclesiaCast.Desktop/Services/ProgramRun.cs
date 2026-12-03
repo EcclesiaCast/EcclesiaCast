@@ -12,9 +12,15 @@ namespace EcclesiaCast.Desktop.Services;
 /// </summary>
 public sealed class ProgramRun
 {
-    private ProgramRun(FeedbackDialogs feedback, bool lastRunCrashed)
+    private readonly FeedbackSession _session;
+    private readonly CrashMarker _marker;
+    private bool _ended;
+
+    private ProgramRun(FeedbackDialogs feedback, FeedbackSession session, CrashMarker marker, bool lastRunCrashed)
     {
         Feedback = feedback;
+        _session = session;
+        _marker = marker;
         LastRunCrashed = lastRunCrashed;
     }
 
@@ -33,7 +39,23 @@ public sealed class ProgramRun
     public static ProgramRun Begin(IServiceProvider services, string dataFolder)
     {
         var feedback = services.GetRequiredService<FeedbackDialogs>();
-        var crashed = new CrashMarker(dataFolder).Begin();
-        return new ProgramRun(feedback, crashed);
+        var marker = new CrashMarker(dataFolder);
+        var crashed = marker.Begin();
+        return new ProgramRun(feedback, services.GetRequiredService<FeedbackSession>(), marker, crashed);
+    }
+
+    /// <summary>
+    /// On the way out (the system shutting down too): the minutes of this
+    /// session added to the total and the mark taken away, so the next start
+    /// knows this run ended on its own. Only the first call counts.
+    /// </summary>
+    public void End()
+    {
+        if (_ended)
+            return;
+
+        _ended = true;
+        _session.RecordEnd();
+        _marker.End();
     }
 }

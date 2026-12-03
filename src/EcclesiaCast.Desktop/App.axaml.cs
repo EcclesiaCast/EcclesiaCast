@@ -102,6 +102,10 @@ public sealed partial class App : Application
 
     private void ShutDown()
     {
+        // First the end of the session, as WPF's OnExit: the minutes once and
+        // the mark of a run in progress taken away.
+        _run?.End();
+
         if (_services is null)
             return;
 

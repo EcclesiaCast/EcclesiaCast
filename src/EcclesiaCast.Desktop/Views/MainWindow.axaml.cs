@@ -37,8 +37,10 @@ public sealed partial class MainWindow : Window
         EventHandler logo = (_, _) => LiveView.RedrawLogoVideo();
         LiveFrames.VideoWritten += video;
         LiveFrames.LogoWritten += logo;
+        Closing += OnClosing;
         Closed += (_, _) =>
         {
+            _isClosed = true;
             LiveFrames.VideoWritten -= video;
             LiveFrames.LogoWritten -= logo;
             Attach(null);
