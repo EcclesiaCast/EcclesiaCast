@@ -210,7 +210,7 @@ public static class Composition
         services.AddSingleton(_ => NotOnMacYet.For<IWindowPickerDialog>());
         services.AddSingleton<IYouTubeDownloadDialog, AvaloniaYouTubeDownloadDialog>();
         services.AddSingleton<ITrashDialog, AvaloniaTrashDialog>();
-        services.AddSingleton(_ => NotOnMacYet.For<IBroadcastDialog>());
+        services.AddSingleton<IBroadcastDialog, AvaloniaBroadcastDialog>();
         services.AddSingleton<IGlobalSearchDialog, AvaloniaGlobalSearchDialog>();
 
         // Functions the Avalonia program never offers (IPlatformInfo says

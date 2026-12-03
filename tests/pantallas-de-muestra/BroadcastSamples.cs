@@ -32,15 +32,19 @@ internal static class BroadcastSamples
 
         public string NameAddress => BroadcastSamples.NameAddress;
 
-        public string BroadcastAddress => BroadcastSamples.BroadcastAddress;
+        public string ObsPin { get; private set; } = BroadcastSamples.ObsPin;
 
-        public string NetworkBroadcastAddress => BroadcastSamples.NetworkBroadcastAddress;
+        public string BroadcastAddress => BroadcastSamples.BroadcastAddress.Replace(BroadcastSamples.ObsPin, ObsPin);
 
-        public string BroadcastAddressFor(OutputChannel channel) => BroadcastSamples.BroadcastAddressFor(channel);
+        public string NetworkBroadcastAddress =>
+            BroadcastSamples.NetworkBroadcastAddress.Replace(BroadcastSamples.ObsPin, ObsPin);
+
+        public string BroadcastAddressFor(OutputChannel channel) =>
+            BroadcastSamples.BroadcastAddressFor(channel).Replace(BroadcastSamples.ObsPin, ObsPin);
 
         public string ChangePin() => Pin = "5930";
 
-        public string ChangeObsPin() => "2648";
+        public string ChangeObsPin() => ObsPin = "2648";
     }
 
     /// <summary>What was typed in the search box of the Pixabay window.</summary>
