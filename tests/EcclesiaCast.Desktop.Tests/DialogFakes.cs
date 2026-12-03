@@ -12,6 +12,54 @@ internal sealed class MemorySettings : ISettingsStore
     public void Set(string key, string value) => _values[key] = value;
 }
 
+/// <summary>
+/// Answers every question «yes» (the last button) or «no» (the first) and
+/// writes down the titles. Set while it lives, as <c>PlatformServices.Notices</c>.
+/// </summary>
+internal sealed class AnsweringNotices : INotices, IDisposable
+{
+    private readonly INotices? _before = PlatformServices.Notices;
+    private readonly bool _yes;
+
+    public AnsweringNotices(bool yes)
+    {
+        _yes = yes;
+        PlatformServices.Notices = this;
+    }
+
+    public List<string?> Titles { get; } = [];
+
+    public int Ask(string message, string? title, NoticeKind kind, IReadOnlyList<string> buttons,
+        int defaultIndex, int cancelIndex, bool destructive)
+    {
+        Titles.Add(title);
+        return _yes ? buttons.Count - 1 : 0;
+    }
+
+    public void Dispose() => PlatformServices.Notices = _before;
+}
+
+/// <summary>A clipboard that keeps what was copied, or fails as one taken by another program.</summary>
+internal sealed class RecordingClipboard(bool fails = false) : IClipboardText
+{
+    public List<string> Copied { get; } = [];
+
+    public void SetText(string text)
+    {
+        if (fails)
+            throw new InvalidOperationException("El portapapeles está tomado");
+        Copied.Add(text);
+    }
+}
+
+/// <summary>The system each test says, with every function.</summary>
+internal sealed class OnSystem(PlatformSystem system) : IPlatformInfo
+{
+    public PlatformSystem System => system;
+
+    public bool IsAvailable(Feature feature) => true;
+}
+
 /// <summary>A shell that only writes down what it was asked to open.</summary>
 internal sealed class RecordingShell : IShell
 {

@@ -154,7 +154,7 @@ public static class Composition
         services.AddSingleton<IAudioPlayer>(_ => new VlcAudioPlayer(() => videoEngine.Instance));
         services.AddSingleton<SongSaver>();
 
-        services.AddSingleton<IRemoteControlDialog, RemoteControlDialog>();
+        services.AddSingleton<IRemoteControlDialog, AvaloniaRemoteControlDialog>();
         services.AddSingleton<IDialogs, AvaloniaDialogs>();
         services.AddSingleton<MenuDialogs>();
         // Making the session counts one opening of the program: the operator's

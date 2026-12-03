@@ -26,6 +26,8 @@ public sealed class WindowTextTests
     [InlineData("WebSongSearchWindow", "o una frase de la letra y apretá Enter")]
     // The text of the sound names the system: SettingsViewModel.SoundText.
     [InlineData("SettingsWindow", "Si no suena nada después de cambiar")]
+    // The note of the network names the system: RemoteControlViewModel.NetworkNote.
+    [InlineData("RemoteControlWindow", "La primera vez, Windows puede preguntar")]
     public void The_avalonia_window_says_what_the_wpf_one_says(string window, string? movedToTheViewModel = null)
     {
         var wpf = Texts(Path.Combine("src", "EcclesiaCast.App", "Views", window + ".xaml"));

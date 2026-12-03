@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        x:Class="EcclesiaCast.Desktop.Views.RemoteControlWindow"
+        x:DataType="vm:RemoteControlViewModel"
+        Title="Controlar desde el celular"
+        Width="460" SizeToContent="Height" CanResize="False">
+    <StackPanel Margin="22">
+        <TextBlock Text="Control desde el celular"
+                   FontSize="17" FontWeight="SemiBold" Foreground="White"/>
+        <TextBlock Text="El celular tiene que estar en la misma red wifi que esta computadora."
+                   FontSize="12" Foreground="{StaticResource MutedBrush}"
+                   TextWrapping="Wrap" Margin="0,6,0,0"/>
+
+        <Border Name="QrFrame" Background="White" CornerRadius="8" Padding="12"
+                HorizontalAlignment="Center" Margin="0,16,0,0">
+            <Image Name="QrImage" Width="200" Height="200"
+                   RenderOptions.BitmapInterpolationMode="None"/>
+        </Border>
+
+        <TextBlock Text="Escaneá el código, o escribí esta dirección en el navegador del celular:"
+                   FontSize="12" Foreground="{StaticResource MutedBrush}"
+                   TextWrapping="Wrap" Margin="0,14,0,6" TextAlignment="Center"/>
+
+        <TextBox Name="AddressBox" IsReadOnly="True" Text="{Binding Address, Mode=OneWay}"
+                 FontSize="18" Padding="10,8" TextAlignment="Center"
+                 HorizontalAlignment="Center" MinWidth="240"
+                 ToolTip.Tip="Podés copiarla y mandársela por mensaje a quien vaya a manejar"/>
+
+        <Border Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                CornerRadius="6" Padding="14,10" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="PIN" FontSize="11" Foreground="{StaticResource FaintBrush}"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Name="PinText" Text="{Binding Pin}"
+                           FontSize="34" FontWeight="SemiBold" Foreground="White"
+                           HorizontalAlignment="Center"
+                           FontFamily="Consolas, Menlo"/>
+                <TextBlock Text="Se pide una sola vez en cada celular."
+                           FontSize="11" Foreground="{StaticResource FaintBrush}"
+                           HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                <Button Name="ChangePinButton" Content="Cambiar el PIN" Theme="{StaticResource DarkButton}"
+                        Padding="12,5" Margin="0,8,0,0" HorizontalAlignment="Center"
+                        Click="ChangePin_Click"
+                        ToolTip.Tip="Genera un PIN nuevo: los celulares que tenían el anterior tienen que escribir el nuevo"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Text="{Binding NameNote}" FontSize="11" Foreground="{StaticResource FaintBrush}"
+                   TextWrapping="Wrap" Margin="0,14,0,0"/>
+
+        <TextBlock FontSize="11" Foreground="{StaticResource FaintBrush}"
+                   TextWrapping="Wrap" Margin="0,14,0,0"><Run Text="La salida para OBS o vMix ahora está en el menú "/><Run Text="Transmisión" FontWeight="SemiBold"/><Run Text="."/></TextBlock>
+
+        <TextBlock Text="{Binding NetworkNote}"
+                   FontSize="11" Foreground="{StaticResource FaintBrush}"
+                   TextWrapping="Wrap" Margin="0,14,0,0"/>
+
+        <DockPanel Margin="0,18,0,0">
+            <Button Name="StopButton" DockPanel.Dock="Left" Content="Apagar el control remoto"
+                    Theme="{StaticResource DarkButton}" Padding="14,8"
+                    Click="Stop_Click"
+                    ToolTip.Tip="Deja de escuchar en la red hasta que lo vuelvas a prender"/>
+            <Button Name="DoneButton" HorizontalAlignment="Right" Content="Listo"
+                    Theme="{StaticResource AccentButton}" Padding="24,8"
+                    IsDefault="True" Click="Done_Click"/>
+        </DockPanel>
+    </StackPanel>
+</Window>
