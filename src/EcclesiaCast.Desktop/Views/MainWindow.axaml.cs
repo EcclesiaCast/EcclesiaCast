@@ -35,6 +35,8 @@ public sealed partial class MainWindow : Window
         // Una canción arrastrada y abandonada sobre la playlist no deja la línea puesta.
         Songs.DragEnded += (_, _) => Playlist.HideDropLine();
         MediaBody.DragEnded += (_, _) => Playlist.HideDropLine();
+        // Clic en el título «AUDIOS» de Música: achica la lista, como su fila de Ver.
+        MusicBody.FoldRequested += (_, _) => Toggle(Presentation.Services.MainWindowSettings.AudioListCollapsedKey);
         // Achicadas las herramientas, un clic en una pestaña las vuelve a abrir.
         ToolsTabs.AddHandler(Button.ClickEvent, ToolsTab_Click);
         AddHandler(KeyDownEvent, OnArrowKey, RoutingStrategies.Tunnel);

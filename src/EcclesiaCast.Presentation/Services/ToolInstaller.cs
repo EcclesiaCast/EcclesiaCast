@@ -19,36 +19,49 @@ public sealed class ToolDownloadException(string message, Exception? inner = nul
 /// them at a local server instead of GitHub. The names and addresses of each
 /// system come from <see cref="HelperTools"/>.
 /// </summary>
-public sealed class ToolInstaller(string folder)
+public sealed class ToolInstaller(string folder, HelperTools? tools)
 {
-    private static readonly HelperTools Tools = HelperTools.Current;
+    /// <summary>The helpers of this system (none outside Windows, for now).</summary>
+    public ToolInstaller(string folder)
+        : this(folder, HelperTools.Current)
+    {
+    }
+
+    /// <summary>False where this system has no helpers: nothing is downloaded and no path is given.</summary>
+    public bool HasTools => tools is not null;
 
     /// <summary>The official yt-dlp release; "latest/download" always serves the newest.</summary>
-    public string YtDlpUrl { get; init; } = Tools.YtDlpUrl;
+    public string YtDlpUrl { get; init; } = tools?.YtDlpUrl ?? string.Empty;
 
     /// <summary>
     /// Deno is the runtime yt-dlp uses by default to solve YouTube's
     /// JavaScript challenges. It is a single executable inside a zip.
     /// </summary>
-    public string DenoUrl { get; init; } = Tools.DenoUrl;
+    public string DenoUrl { get; init; } = tools?.DenoUrl ?? string.Empty;
 
-    public string YtDlpPath => Path.Combine(folder, Tools.YtDlpFile);
+    public string? YtDlpPath => tools is null ? null : Path.Combine(folder, tools.YtDlpFile);
 
-    public string DenoPath => Path.Combine(folder, Tools.DenoFile);
+    public string? DenoPath => tools is null ? null : Path.Combine(folder, tools.DenoFile);
+
+    /// <summary>Stops a download on a system without helpers, before anything is fetched.</summary>
+    private HelperTools Tools =>
+        tools ?? throw new ToolDownloadException("Esto todavía no está en esta versión del programa.");
 
     public async Task DownloadYtDlpAsync(
         IProgress<(double Percent, string Message)> progress, CancellationToken cancellation)
     {
+        var target = Path.Combine(folder, Tools.YtDlpFile);
         Directory.CreateDirectory(folder);
-        var partial = YtDlpPath + ".part";
+        var partial = target + ".part";
         await DownloadAsync(YtDlpUrl, partial, "Bajando el descargador de videos", progress, cancellation);
-        File.Move(partial, YtDlpPath, overwrite: true);
-        Log.Information("yt-dlp instalado en {Path}", YtDlpPath);
+        File.Move(partial, target, overwrite: true);
+        Log.Information("yt-dlp instalado en {Path}", target);
     }
 
     public async Task DownloadDenoAsync(
         IProgress<(double Percent, string Message)> progress, CancellationToken cancellation)
     {
+        var target = Path.Combine(folder, Tools.DenoFile);
         Directory.CreateDirectory(folder);
         var zip = Path.Combine(folder, "deno.zip.part");
         try
@@ -59,10 +72,10 @@ public sealed class ToolInstaller(string folder)
             using var archive = ZipFile.OpenRead(zip);
             var entry = archive.GetEntry(Tools.DenoFile)
                 ?? throw new ToolDownloadException("El componente de YouTube bajado no es el esperado.");
-            var partial = DenoPath + ".part";
+            var partial = target + ".part";
             entry.ExtractToFile(partial, overwrite: true);
-            File.Move(partial, DenoPath, overwrite: true);
-            Log.Information("deno instalado en {Path}", DenoPath);
+            File.Move(partial, target, overwrite: true);
+            Log.Information("deno instalado en {Path}", target);
         }
         catch (InvalidDataException ex)
         {

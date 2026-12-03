@@ -670,7 +670,9 @@
                                              ToolTip.Tip="Cuánto dura cada parte de la reunión (alabanza, anuncios, prédica) y un cronómetro; el escenario muestra lo que queda"/>
                             </WrapPanel>
                         </DockPanel>
-                        <Panel Name="ToolsBody"/>
+                        <Panel Name="ToolsBody">
+                            <controls:MusicTab Name="MusicBody" IsVisible="{Binding #TabMusic.IsChecked}"/>
+                        </Panel>
                     </DockPanel>
                 </Border>
             </Grid>

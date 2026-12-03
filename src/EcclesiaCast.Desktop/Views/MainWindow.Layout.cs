@@ -180,6 +180,9 @@ public sealed partial class MainWindow
                 };
         }
 
+        // ── Music tab: the list of audios folds to its title ──
+        MusicBody.ShowList(plan.AudioListOpen, plan.AudioTitle);
+
         var fullSplitter = plan.LeftSplitterFull ? LeftSplitter : RightSplitter;
         var shortSplitter = plan.LeftSplitterFull ? RightSplitter : LeftSplitter;
         Grid.SetRow(fullSplitter, 0);

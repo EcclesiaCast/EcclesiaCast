@@ -35,6 +35,8 @@ public sealed class ViewModelWorld : IDisposable
 
     public IMediaRepository Media { get; }
 
+    public IAudioRepository Audios { get; }
+
     public ViewModelWorld()
     {
         Directory.CreateDirectory(_root);
@@ -47,6 +49,7 @@ public sealed class ViewModelWorld : IDisposable
         Songs = new SongRepository(_dbPath);
         Bibles = new BibleRepository(_dbPath);
         Media = new MediaRepository(_dbPath);
+        Audios = new AudioRepository(_dbPath);
         Logos = new LogoRepository(_dbPath);
         Themes = new ThemeRepository(_dbPath);
         ThemeSeeder.EnsureDefaults(Themes, Settings);

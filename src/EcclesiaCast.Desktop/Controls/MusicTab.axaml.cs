@@ -1,0 +1,92 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
+using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.ViewModels;
+
+namespace EcclesiaCast.Desktop.Controls;
+
+/// <summary>
+/// The Music tab of the text tools: the list of audios and its player. What
+/// each key and the double click do is <see cref="AudioListKeys"/>'; the menu
+/// of each audio is <see cref="MediaMenus.Audio"/>; the fold of the list is
+/// the window's (<see cref="FoldRequested"/>, then <see cref="ShowList"/>).
+/// </summary>
+public sealed partial class MusicTab : UserControl
+{
+    public MusicTab()
+    {
+        InitializeComponent();
+        // On the way down: the list moves its choice with the keys, and takes the press.
+        AudioList.AddHandler(KeyDownEvent, OnListKey, RoutingStrategies.Tunnel);
+        AudioList.AddHandler(PointerPressedEvent, OnListPressed, RoutingStrategies.Tunnel, handledEventsToo: true);
+        AudioList.AddHandler(ContextRequestedEvent, OnListMenu);
+    }
+
+    /// <summary>The menu of an audio that is open, for the tests.</summary>
+    internal ContextMenu? OpenMenu { get; private set; }
+
+    /// <summary>A click on the title «AUDIOS»: the window folds the list.</summary>
+    public event EventHandler? FoldRequested;
+
+    /// <summary>The list, its buttons and the player show only while the list is open.</summary>
+    public void ShowList(bool open, string title)
+    {
+        AudioListBox.IsVisible = open;
+        AudioButtons.IsVisible = open;
+        AudioPlayerPanel.IsVisible = open;
+        AudioTitle.Text = title;
+    }
+
+    private void AudioTitle_PointerReleased(object? sender, PointerReleasedEventArgs e) =>
+        FoldRequested?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>Enter plays the chosen audio; Supr (fn + borrar on a Mac) takes it out.</summary>
+    private void OnListKey(object? sender, KeyEventArgs e)
+    {
+        if (DataContext is not MainViewModel vm || e.KeyModifiers != KeyModifiers.None)
+            return;
+
+        AudioListKey? key = e.Key switch
+        {
+            Key.Enter => AudioListKey.Enter,
+            Key.Delete => AudioListKey.Delete,
+            _ => null,
+        };
+        if (key is { } pressed && AudioListKeys.Press(vm, pressed))
+            e.Handled = true;
+    }
+
+    /// <summary>The second press of a double click on an audio plays it.</summary>
+    private void OnListPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.ClickCount != 2 || DataContext is not MainViewModel vm
+            || !e.GetCurrentPoint(AudioList).Properties.IsLeftButtonPressed
+            || TrackAt(e.Source) is not { } track)
+            return;
+
+        AudioListKeys.DoubleClick(vm, track);
+        e.Handled = true;
+    }
+
+    private void OnListMenu(object? sender, ContextRequestedEventArgs e)
+    {
+        if (DataContext is not MainViewModel vm || (e.Source as Visual)?.FindAncestorOfType<ListBoxItem>(includeSelf: true) is not
+            { DataContext: AudioTrackItem track } row)
+            return;
+
+        e.Handled = true;
+        OpenMenu?.Close();
+        OpenMenu = MainWindow.MenuOf(MediaMenus.Audio(vm, track));
+        OpenMenu.Placement = e.TryGetPosition(row, out _) ? PlacementMode.Pointer : PlacementMode.Bottom;
+        OpenMenu.PlacementTarget = row;
+        OpenMenu.Open(row);
+    }
+
+    private static AudioTrackItem? TrackAt(object? source) =>
+        (source as Visual)?.FindAncestorOfType<ListBoxItem>(includeSelf: true)?.DataContext as AudioTrackItem;
+}

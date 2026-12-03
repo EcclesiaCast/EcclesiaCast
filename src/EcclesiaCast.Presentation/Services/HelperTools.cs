@@ -1,3 +1,5 @@
+using EcclesiaCast.Presentation.Platform;
+
 namespace EcclesiaCast.Presentation.Services;
 
 /// <summary>
@@ -14,8 +16,16 @@ public sealed record HelperTools(
     string FfmpegFile,
     string FfprobeFile)
 {
-    /// <summary>The ones of this system. For now, only Windows.</summary>
-    public static HelperTools Current { get; } = Windows;
+    /// <summary>
+    /// The ones of this system, or null where there are none yet: only Windows
+    /// has them. Outside Windows nothing is downloaded or run (a Windows
+    /// <c>.exe</c> would never work there); the Mac's come in batch 24.
+    /// </summary>
+    public static HelperTools? Current { get; } =
+        For(OperatingSystem.IsWindows() ? PlatformSystem.Windows : PlatformSystem.Mac);
+
+    /// <summary>The helpers of <paramref name="system"/>; null for the Mac, for now.</summary>
+    public static HelperTools? For(PlatformSystem system) => system == PlatformSystem.Windows ? Windows : null;
 
     public static HelperTools Windows => new(
         YtDlpFile: "yt-dlp.exe",

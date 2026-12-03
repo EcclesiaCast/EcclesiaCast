@@ -366,26 +366,36 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
         if (ItemsControl.ContainerFromElement(AudioList, source) is ListBoxItem { DataContext: AudioTrackItem track })
         {
-            vm.PlayAudioCommand.Execute(track);
+            AudioListKeys.DoubleClick(vm, track);
             e.Handled = true;
         }
     }
 
+    /// <summary>Enter plays the chosen audio, Supr takes it out: the part the Mac shares (AudioListKeys).</summary>
     private void AudioList_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (DataContext is not MainViewModel vm)
             return;
 
-        if (e.Key == Key.Enter && vm.SelectedAudio is { } track)
+        AudioListKey? key = e.Key switch
         {
-            vm.PlayAudioCommand.Execute(track);
+            Key.Enter => AudioListKey.Enter,
+            Key.Delete => AudioListKey.Delete,
+            _ => null,
+        };
+        if (key is { } pressed && AudioListKeys.Press(vm, pressed))
             e.Handled = true;
-        }
-        else if (e.Key == Key.Delete)
-        {
-            vm.RemoveAudioCommand.Execute(null);
-            e.Handled = true;
-        }
+    }
+
+    /// <summary>The menu of an audio, filled as it opens from the shared rows (MediaMenus.Audio).</summary>
+    private void AudioItem_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (sender is not FrameworkElement { ContextMenu: { } menu, DataContext: AudioTrackItem track }
+            || DataContext is not MainViewModel vm)
+            return;
+
+        menu.Items.Clear();
+        AddRows(menu, MediaMenus.Audio(vm, track));
     }
 
     /// <summary>Audio files dragged in from Explorer; anything else is refused with the "no" cursor.</summary>

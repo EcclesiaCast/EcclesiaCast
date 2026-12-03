@@ -1,0 +1,220 @@
+<!--
+  La pestaña Música de las herramientas de texto (App/MainWindow.xaml, «Música:
+  la lista de audios propia…»): la lista de audios con sus botones y el
+  reproductor. Lo de Windows no está: buscar en YouTube sólo el audio necesita
+  yt-dlp, que la Mac todavía no tiene (tanda 24), y «Spotify u otro
+  reproductor» usa las teclas multimedia de Windows (Feature.NowPlaying).
+  Qué suena y qué hace cada botón es de MainViewModel; el menú de cada audio
+  es de MediaMenus.Audio y las teclas de la lista, de AudioListKeys.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             x:Class="EcclesiaCast.Desktop.Controls.MusicTab"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <Style Selector="Button.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+
+        <!-- Cada audio: con el mouse encima y elegido -->
+        <Style Selector="ListBox#AudioList ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="ListBox#AudioList ListBoxItem Border.row">
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="Padding" Value="6,5"/>
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="ListBox#AudioList ListBoxItem:pointerover Border.row">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+        </Style>
+        <Style Selector="ListBox#AudioList ListBoxItem:selected Border.row">
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+        </Style>
+        <!-- El que está cargado en el reproductor: el ▶ guarda su lugar aunque no se vea -->
+        <Style Selector="TextBlock.marker">
+            <Setter Property="Opacity" Value="0"/>
+        </Style>
+        <Style Selector="TextBlock.marker.current">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+        <Style Selector="TextBlock.trackname">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="TextBlock.trackname.current">
+            <Setter Property="Foreground" Value="{StaticResource AccentSoftBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Repetir: apagado se ve a media luz -->
+        <Style Selector="Button#AudioRepeatButton">
+            <Setter Property="Opacity" Value="0.5"/>
+        </Style>
+        <Style Selector="Button#AudioRepeatButton.on">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentSoftBrush}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12,0,12,10">
+            <!-- Título y botones de la lista -->
+            <DockPanel Margin="0,0,0,6">
+                <StackPanel Name="AudioButtons" DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Classes="sign" Content="➕" FontSize="11" Padding="7,3" Theme="{StaticResource DarkButton}"
+                            Command="{Binding ImportAudioCommand}"
+                            AutomationProperties.Name="Agregar audios"
+                            ToolTip.Tip="Agregar audios (mp3, wav, m4a, ogg o flac)."/>
+                    <Button Classes="sign" Content="↑" FontSize="11" Padding="8,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
+                            Command="{Binding MoveAudioUpCommand}"
+                            AutomationProperties.Name="Subir el audio elegido"
+                            ToolTip.Tip="Subir el audio elegido en la lista"/>
+                    <Button Classes="sign" Content="↓" FontSize="11" Padding="8,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
+                            Command="{Binding MoveAudioDownCommand}"
+                            AutomationProperties.Name="Bajar el audio elegido"
+                            ToolTip.Tip="Bajar el audio elegido en la lista"/>
+                    <Button Content="A–Z" FontSize="11" Padding="7,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
+                            Command="{Binding SortAudioByNameCommand}"
+                            ToolTip.Tip="Ordenar toda la lista por nombre"/>
+                    <!-- Sin yt-dlp (la Mac, por ahora) no se puede guardar lo de YouTube -->
+                    <Button Name="AudioSaveButton" FontSize="11" Padding="7,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
+                            Command="{Binding SaveSelectedAudioCommand}"
+                            IsVisible="{Binding HasYouTubeTools}"
+                            AutomationProperties.Name="Guardar el audio de YouTube elegido"
+                            ToolTip.Tip="Guardar en la computadora el audio de YouTube elegido (🌐), para que funcione sin internet">
+                        <PathIcon Data="{StaticResource DiskSign}" Width="12" Height="12"/>
+                    </Button>
+                    <Button FontSize="11" Padding="7,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
+                            Command="{Binding RemoveAudioCommand}"
+                            AutomationProperties.Name="Quitar el audio elegido"
+                            ToolTip.Tip="Quitar el audio elegido de la lista (el archivo no se borra)">
+                        <PathIcon Data="{StaticResource TrashSign}" Width="12" Height="12"/>
+                    </Button>
+                </StackPanel>
+                <TextBlock Name="AudioTitle" Text="▾  AUDIOS" Theme="{StaticResource PanelTitle}" Margin="0"
+                           VerticalAlignment="Center" Cursor="Hand" Background="Transparent"
+                           PointerReleased="AudioTitle_PointerReleased"
+                           ToolTip.Tip="Clic: achicar la lista de audios (o volver a agrandarla)"/>
+            </DockPanel>
+
+            <!-- La lista: doble clic o Enter reproduce, Supr quita -->
+            <Border Name="AudioListBox" Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}"
+                    BorderThickness="1" CornerRadius="4" MinHeight="110" MaxHeight="210">
+                <Panel>
+                    <ListBox Name="AudioList" ItemsSource="{Binding AudioTracks}"
+                             SelectedItem="{Binding SelectedAudio}"
+                             Background="Transparent" BorderThickness="0" Padding="2"
+                             MaxHeight="206"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             AutomationProperties.Name="Lista de audios"
+                             ToolTip.Tip="Doble clic o Enter: reproducir · Supr: quitar de la lista">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AudioTrackItem">
+                                <Border Classes="row">
+                                    <DockPanel>
+                                        <!-- El que está cargado en el reproductor -->
+                                        <TextBlock Name="CurrentMark" Classes="sign marker" Classes.current="{Binding IsCurrent}"
+                                                   DockPanel.Dock="Left" Text="▶" FontSize="10" Width="16"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{StaticResource AccentSoftBrush}"/>
+                                        <!-- De YouTube, suena por internet (💾 lo guarda) -->
+                                        <PathIcon DockPanel.Dock="Right" Data="{StaticResource GlobeSign}" Width="10" Height="10"
+                                                  Margin="6,0,0,0" VerticalAlignment="Center"
+                                                  Foreground="{StaticResource MutedBrush}"
+                                                  ToolTip.Tip="De YouTube: suena por internet. Con 💾 queda guardado en la computadora."
+                                                  IsVisible="{Binding IsYouTube}"/>
+                                        <TextBlock Classes="trackname" Classes.current="{Binding IsCurrent}"
+                                                   Text="{Binding Name}" FontSize="12"
+                                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <!-- Lista vacía: dice qué hacer (soltar audios desde el Finder llega en la tanda 22) -->
+                    <StackPanel Name="AudioEmptyText" Orientation="Horizontal" HorizontalAlignment="Center"
+                                VerticalAlignment="Center" IsHitTestVisible="False"
+                                IsVisible="{Binding !HasAudios}">
+                        <TextBlock Text="Tocá " Theme="{StaticResource PlaceholderText}"/>
+                        <TextBlock Classes="sign" Text="➕" Theme="{StaticResource PlaceholderText}"/>
+                        <TextBlock Text=" para agregar tus audios (mp3, wav, m4a, ogg, flac)" Theme="{StaticResource PlaceholderText}"/>
+                    </StackPanel>
+                </Panel>
+            </Border>
+
+            <!-- El reproductor: se esconde junto con la lista al achicar AUDIOS -->
+            <StackPanel Name="AudioPlayerPanel">
+                <DockPanel Margin="0,10,0,0">
+                    <!-- Repetir: sin repetir → la lista → ésta (para un pad) -->
+                    <Button Name="AudioRepeatButton" DockPanel.Dock="Right" FontSize="11" Padding="7,2" Margin="6,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Classes.on="{Binding IsAudioRepeatOn}"
+                            Command="{Binding CycleAudioRepeatCommand}"
+                            AutomationProperties.Name="Repetir"
+                            ToolTip.Tip="{Binding AudioRepeatTip}">
+                        <StackPanel Orientation="Horizontal">
+                            <PathIcon Data="{StaticResource RepeatSign}" Width="12" Height="12"/>
+                            <!-- «🔁 1»: repite sólo éste -->
+                            <TextBlock Text="1" Margin="3,0,0,0" VerticalAlignment="Center"
+                                       IsVisible="{Binding AudioRepeatGlyph, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter=🔁}"/>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Text="{Binding AudioNowPlayingText}" FontSize="12" FontWeight="SemiBold"
+                               Foreground="White" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                </DockPanel>
+                <DockPanel Margin="0,4,0,0">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding AudioTimeText}" FontSize="11"
+                               Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                               Margin="8,0,0,0"/>
+                    <!-- Un clic lleva la manija al lugar (en WPF, IsMoveToPointEnabled; Avalonia lo hace solo) -->
+                    <Slider Name="AudioPositionSlider" Minimum="0" Maximum="{Binding AudioDurationSeconds}"
+                            Value="{Binding AudioPositionSeconds}" VerticalAlignment="Center"
+                            AutomationProperties.Name="Posición del audio"
+                            ToolTip.Tip="Arrastrá para moverte dentro del audio"/>
+                </DockPanel>
+                <DockPanel Margin="0,6,0,0">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                                ToolTip.Tip="Volumen de los audios: no cambia el del video ni el de la computadora">
+                        <PathIcon Data="{StaticResource SpeakerSign}" Width="12" Height="12"
+                                  Foreground="{StaticResource MutedBrush}"
+                                  VerticalAlignment="Center" Margin="0,0,4,0"/>
+                        <Slider Name="AudioVolumeSlider" Minimum="0" Maximum="100" Width="76" VerticalAlignment="Center"
+                                Value="{Binding AudioVolume}"
+                                AutomationProperties.Name="Volumen de los audios"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Classes="sign" Content="⏮" FontSize="12" Padding="8,4" Theme="{StaticResource DarkButton}"
+                                Command="{Binding PreviousAudioCommand}"
+                                AutomationProperties.Name="Audio anterior"
+                                ToolTip.Tip="Audio anterior (si ya pasaron unos segundos, vuelve al principio de éste)"/>
+                        <Button Classes="sign" Content="⏪" FontSize="12" Padding="7,4" Margin="3,0,0,0" Theme="{StaticResource DarkButton}"
+                                Command="{Binding SkipAudioBackCommand}"
+                                AutomationProperties.Name="Atrasar 10 segundos"
+                                ToolTip.Tip="Atrasar 10 segundos"/>
+                        <Button Name="AudioPlayButton" Classes="sign playpause" Classes.playing="{Binding IsAudioPlaying}"
+                                FontSize="12" Padding="11,4" Margin="3,0,0,0"
+                                Theme="{StaticResource AccentButton}"
+                                Command="{Binding ToggleAudioPlayPauseCommand}"
+                                AutomationProperties.Name="Reproducir o pausar el audio"
+                                ToolTip.Tip="Reproducir o pausar"/>
+                        <Button Classes="sign" Content="⏩" FontSize="12" Padding="7,4" Margin="3,0,0,0" Theme="{StaticResource DarkButton}"
+                                Command="{Binding SkipAudioForwardCommand}"
+                                AutomationProperties.Name="Adelantar 10 segundos"
+                                ToolTip.Tip="Adelantar 10 segundos"/>
+                        <Button Classes="sign" Content="⏭" FontSize="12" Padding="8,4" Margin="3,0,0,0" Theme="{StaticResource DarkButton}"
+                                Command="{Binding NextAudioCommand}"
+                                AutomationProperties.Name="Audio siguiente"
+                                ToolTip.Tip="Audio siguiente"/>
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

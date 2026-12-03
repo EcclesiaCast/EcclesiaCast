@@ -218,6 +218,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   Por ahora sólo Música tiene contenido; las otras llegan en la próxima tanda.
 - Por dentro: la lista de las pestañas de las herramientas con su ícono es ahora una sola para
   Windows y Mac. En Windows no cambia nada.
+- En la versión de Mac está la pestaña Música: la lista de audios con ➕, ↑, ↓, A–Z y 🗑, el ▶ del
+  que está cargado, el menú de cada audio, y el reproductor (repetir, posición, volumen, ⏮ ⏪ ⏯ ⏩
+  ⏭). Doble clic o Enter reproduce y Supr (fn + borrar) quita de la lista. Un clic en «AUDIOS»
+  achica la lista. Buscar en YouTube sólo el audio, 💾 y «Spotify u otro reproductor» todavía no
+  van en la Mac, y soltar audios desde el Finder llega más adelante.
+- En la versión de Mac nunca se baja ni se abre el descargador de videos de Windows.
+- Por dentro: las teclas y el doble clic de la lista de audios y el menú de cada audio los
+  decide ahora una parte común. En Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 

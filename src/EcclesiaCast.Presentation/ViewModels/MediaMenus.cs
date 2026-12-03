@@ -135,6 +135,45 @@ public static class MediaMenus
     }
 
     /// <summary>
+    /// The menu of an audio of the Music tab (WPF's menu of each row, before).
+    /// What comes from YouTube can be saved, where yt-dlp is there, and its
+    /// link copied; a file can be shown in its folder.
+    /// </summary>
+    public static IReadOnlyList<MenuRow> Audio(MainViewModel vm, AudioTrackItem track)
+    {
+        MenuRow Row(string header, System.Windows.Input.ICommand command, string? tip = null) =>
+            new(MenuRowKind.Item, header, Command: command, CommandParameter: track, ToolTip: tip);
+
+        var rows = new List<MenuRow>
+        {
+            Row("Reproducir ahora", vm.PlayAudioCommand),
+            Row("Reproducir en bucle sólo este", vm.PlayAudioLoopingCommand),
+        };
+        if (track.IsYouTube)
+        {
+            rows.Add(MenuRow.Separator);
+            if (vm.HasYouTubeTools)
+            {
+                rows.Add(Row("Guardar para usar sin internet", vm.SaveAudioItemCommand,
+                    "Baja el audio a la computadora: queda en su mismo lugar de la lista y funciona sin internet."));
+            }
+
+            rows.Add(Row("Copiar el link de YouTube", vm.CopyAudioLinkCommand));
+        }
+        else
+        {
+            rows.Add(Row("Mostrar en la carpeta", vm.ShowAudioInFolderCommand));
+        }
+
+        rows.Add(MenuRow.Separator);
+        rows.Add(Row("Subir", vm.MoveAudioItemUpCommand));
+        rows.Add(Row("Bajar", vm.MoveAudioItemDownCommand));
+        rows.Add(MenuRow.Separator);
+        rows.Add(Row("Eliminar de la lista", vm.RemoveAudioItemCommand));
+        return rows;
+    }
+
+    /// <summary>
     /// «Mover a la pestaña…»: every tab but the one the media is in, each moving
     /// what the card acts on; a dimmed row when there is no other.
     /// </summary>
