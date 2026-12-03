@@ -10,6 +10,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:conv="using:EcclesiaCast.Desktop.Converters"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
         x:Class="EcclesiaCast.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
@@ -17,6 +18,106 @@
         Width="1280" Height="800"
         MinWidth="1000" MinHeight="640"
         WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <!-- LIVE · PREVIEW · ESCENARIO as the tabs of one box. Both boxes carry
+             this strip, so whichever one is on show has it in the same place.
+             Each strip is its own group of options. -->
+        <DataTemplate x:Key="OutputTabsTemplate" x:DataType="vm:MainViewModel">
+            <StackPanel Orientation="Horizontal" Margin="8,6,10,4">
+                <RadioButton Theme="{StaticResource TabButton}" Padding="9,4" FontSize="11"
+                             IsChecked="{Binding MergedTab, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0}"
+                             ToolTip.Tip="Lo que se está proyectando ahora">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="7" Height="7" Fill="{StaticResource LiveBrush}" Margin="0,0,6,0"
+                                 VerticalAlignment="Center"/>
+                        <TextBlock Text="LIVE"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton Content="PREVIEW" Theme="{StaticResource TabButton}" Padding="9,4" FontSize="11"
+                             Margin="2,0,0,0"
+                             IsChecked="{Binding MergedTab, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1}"
+                             ToolTip.Tip="La diapositiva que va a salir después"/>
+                <RadioButton Content="ESCENARIO" Theme="{StaticResource TabButton}" Padding="9,4" FontSize="11"
+                             Margin="2,0,0,0"
+                             IsChecked="{Binding MergedTab, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"
+                             ToolTip.Tip="Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- Controls of the video on screen. Used under LIVE and, while the
+             boxes are merged, under PREVIEW too. One volume for everything
+             that sounds (videos, YouTube and the music). -->
+        <DataTemplate x:Key="VideoTransportTemplate" x:DataType="vm:MainViewModel">
+            <StackPanel>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding PlaybackTimeText}" FontSize="11"
+                               VerticalAlignment="Center" TextAlignment="Right"
+                               Foreground="{StaticResource MutedBrush}" Margin="8,0,0,0"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Classes="sign" Content="⏮" FontSize="12" Padding="8,3"
+                                Theme="{StaticResource DarkButton}"
+                                AutomationProperties.Name="Volver al principio"
+                                Command="{Binding RestartVideoCommand}"
+                                ToolTip.Tip="Volver al principio del video"/>
+                        <Button Classes="sign" Content="⏪ 10s" FontSize="11" Padding="7,3" Margin="4,0,0,0"
+                                Theme="{StaticResource DarkButton}"
+                                Command="{Binding SkipBackwardCommand}"
+                                ToolTip.Tip="Retroceder 10 segundos"/>
+                        <Button Classes="sign playpause" Classes.playing="{Binding IsVideoPlaying}"
+                                FontSize="12" Padding="10,3" Margin="4,0,0,0"
+                                Theme="{StaticResource DarkButton}"
+                                AutomationProperties.Name="Reproducir o pausar"
+                                Command="{Binding TogglePlayPauseCommand}"
+                                ToolTip.Tip="Reproducir o pausar el video que está en pantalla"/>
+                        <Button Classes="sign" Content="10s ⏩" FontSize="11" Padding="7,3" Margin="4,0,0,0"
+                                Theme="{StaticResource DarkButton}"
+                                Command="{Binding SkipForwardCommand}"
+                                ToolTip.Tip="Adelantar 10 segundos"/>
+                    </StackPanel>
+                </DockPanel>
+                <!-- Barra de progreso, arrastrable. Un clic lleva la manija al
+                     lugar (en WPF, IsMoveToPointEnabled; Avalonia lo hace solo). -->
+                <Slider Minimum="0" Maximum="{Binding PlaybackDurationSeconds}"
+                        Value="{Binding PlaybackPositionSeconds}"
+                        Margin="0,6,0,0"
+                        ToolTip.Tip="Arrastrá para moverte dentro del video"/>
+                <Grid Margin="0,6,0,0" ColumnDefinitions="Auto,*,Auto,Auto">
+                    <TextBlock Text="Volumen" FontSize="11" VerticalAlignment="Center"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0"/>
+                    <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding OutputVolume}"
+                            VerticalAlignment="Center"
+                            SmallChange="1" LargeChange="5"
+                            AutomationProperties.Name="Volumen"
+                            ToolTip.Tip="Volumen de todo lo que suena en EcclesiaCast: videos, YouTube y la música. No toca el volumen de Windows. El de un video solo se cambia en sus Propiedades."/>
+                    <TextBlock Grid.Column="2" Text="{Binding OutputVolume, StringFormat='{}{0} %'}" FontSize="11"
+                               VerticalAlignment="Center" TextAlignment="Right" Margin="6,0,0,0" MinWidth="34"
+                               Foreground="{StaticResource MutedBrush}"/>
+                    <Button Grid.Column="3" FontSize="11" Padding="6,2" Margin="6,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding ToggleBackgroundSoundCommand}"
+                            IsVisible="{Binding IsBackgroundMuted}"
+                            AutomationProperties.Name="Dar sonido al video"
+                            ToolTip.Tip="Este video está silenciado. Clic: que suene.">
+                        <StackPanel Orientation="Horizontal">
+                            <PathIcon Data="{StaticResource MutedSign}" Width="11" Height="11"/>
+                            <TextBlock Text="Sin sonido" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="3" FontSize="11" Padding="6,2" Margin="6,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding ToggleBackgroundSoundCommand}"
+                            IsVisible="{Binding !IsBackgroundMuted}"
+                            AutomationProperties.Name="Silenciar el video"
+                            ToolTip.Tip="Este video suena. Clic: silenciarlo.">
+                        <StackPanel Orientation="Horizontal">
+                            <PathIcon Data="{StaticResource SpeakerSign}" Width="11" Height="11"/>
+                            <TextBlock Text="Suena" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
     <Window.KeyBindings>
         <KeyBinding Gesture="Escape" Command="{Binding EscapeOutputCommand}"/>
     </Window.KeyBindings>
@@ -27,6 +128,24 @@
         </Style>
         <Style Selector="Run.sign">
             <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+
+        <!-- The LIVE box: a fine line, red and thicker while it is projected -->
+        <Style Selector="Border.live">
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Border.live.on">
+            <Setter Property="BorderBrush" Value="{StaticResource LiveBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <!-- ▶ while paused, ⏸ while it plays -->
+        <Style Selector="Button.playpause">
+            <Setter Property="Content" Value="▶"/>
+        </Style>
+        <Style Selector="Button.playpause.playing">
+            <Setter Property="Content" Value="⏸"/>
         </Style>
 
         <!-- A button of the top bar that is on (black, clear, logo, stage, phone) -->
@@ -344,12 +463,95 @@
 
                 <Border Name="PreviewPanel" Grid.Row="2" Theme="{StaticResource Panel}"
                         IsVisible="{Binding ShowPreviewPanel}">
-                    <TextBlock Text="PREVIEW" Theme="{StaticResource PanelTitle}"/>
+                    <StackPanel>
+                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
+                                        IsVisible="{Binding IsOutputMerged}"/>
+                        <!-- Qué muestra: la diapositiva que sigue, o la pantalla
+                             de escenario tal como la ven los músicos -->
+                        <DockPanel IsVisible="{Binding IsOutputSplit}">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,6,10,4">
+                                <RadioButton Content="Siguiente" Theme="{StaticResource TabButton}"
+                                             Padding="8,3" FontSize="11"
+                                             IsChecked="{Binding !PreviewShowsStage}"
+                                             ToolTip.Tip="La diapositiva que va a salir después"/>
+                                <RadioButton Content="Escenario" Theme="{StaticResource TabButton}"
+                                             Padding="8,3" FontSize="11" Margin="2,0,0,0"
+                                             IsChecked="{Binding PreviewShowsStage}"
+                                             ToolTip.Tip="Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida"/>
+                            </StackPanel>
+                            <TextBlock Text="PREVIEW" Theme="{StaticResource PanelTitle}"/>
+                        </DockPanel>
+                        <!-- Los dos cuadros (este y el LIVE) llevan siempre la proporción de la
+                             pantalla de salida: no se estiran con el panel -->
+                        <controls:AspectFitBox Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
+                            <Border Background="#0B0D12" CornerRadius="4" ClipToBounds="True">
+                                <Panel>
+                                    <!-- El próximo texto va sobre el fondo que va a quedar; la
+                                         página que sigue en una presentación va primero -->
+                                    <controls:ProjectedView Slide="{Binding PreviewSlide}"
+                                                            FillMedia="{Binding Projection.PreviewBackgroundFill}"
+                                                            BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                                            Logo="{Binding Projection.ActiveLogo}"
+                                                            IsVisible="{Binding !PreviewIsStage}">
+                                        <controls:ProjectedView.BackgroundMedia>
+                                            <MultiBinding Converter="{x:Static conv:Converters.FirstNonNull}">
+                                                <Binding Path="PreviewPageMedia"/>
+                                                <Binding Path="Projection.PreviewBackground"/>
+                                            </MultiBinding>
+                                        </controls:ProjectedView.BackgroundMedia>
+                                    </controls:ProjectedView>
+                                    <controls:StageView DataContext="{Binding Projection}"
+                                                        Layout="{Binding $parent[Window].((vm:MainViewModel)DataContext).ActiveStageLayout}"
+                                                        IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).PreviewIsStage}"/>
+                                </Panel>
+                            </Border>
+                        </controls:AspectFitBox>
+                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
+                                        Margin="12,-4,12,12"
+                                        IsVisible="{Binding ShowTransportInPreview}"/>
+                    </StackPanel>
                 </Border>
 
                 <Border Name="LivePanel" Grid.Row="0" Theme="{StaticResource Panel}"
                         IsVisible="{Binding ShowLivePanel}">
-                    <TextBlock Text="LIVE · PROYECTADO" Theme="{StaticResource PanelTitle}"/>
+                    <StackPanel>
+                        <!-- Con los recuadros separados, el título; fusionados, las pestañas -->
+                        <StackPanel Orientation="Horizontal" IsVisible="{Binding IsOutputSplit}">
+                            <Ellipse Width="9" Height="9"
+                                     Fill="{StaticResource LiveBrush}"
+                                     VerticalAlignment="Center"
+                                     Margin="12,1,0,0"/>
+                            <TextBlock Text="LIVE · PROYECTADO" Theme="{StaticResource PanelTitle}" Margin="7,10,12,8"/>
+                        </StackPanel>
+                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
+                                        IsVisible="{Binding IsOutputMerged}"/>
+                        <controls:AspectFitBox Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
+                            <!-- Borde rojo mientras se proyecta -->
+                            <Border Name="LiveFrame" Classes="live" Classes.on="{Binding IsProjecting}"
+                                    Background="#0B0D12" CornerRadius="4">
+                                <controls:ProjectedView Name="LiveView"
+                                                        Slide="{Binding Projection.Slide}"
+                                                        State="{Binding Projection.State}"
+                                                        Overlay="{Binding Projection.Overlay}"
+                                                        OverlayFontFamily="{Binding Projection.OverlayFontFamily}"
+                                                        OverlayFontSize="{Binding Projection.OverlayFontSize}"
+                                                        Countdown="{Binding Projection.Countdown}"
+                                                        Highlight="{Binding Projection.Highlight}"
+                                                        BackgroundMedia="{Binding Projection.Background}"
+                                                        FillMedia="{Binding Projection.BackgroundFill}"
+                                                        BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                                        LiveVideoFrame="{Binding Projection.LiveFrame}"
+                                                        LogoVideoFrame="{Binding Projection.LiveLogoFrame}"
+                                                        Logo="{Binding Projection.ActiveLogo}"/>
+                            </Border>
+                        </controls:AspectFitBox>
+
+                        <!-- Transporte del video que está en pantalla, pegado a
+                             lo que muestra: sólo con video (archivo o YouTube) -->
+                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
+                                        Margin="12,-4,12,12"
+                                        IsVisible="{Binding HasVideoPlayback}"/>
+                    </StackPanel>
                 </Border>
 
                 <!-- Las herramientas de texto (texto rápido, aviso al pie, placas,

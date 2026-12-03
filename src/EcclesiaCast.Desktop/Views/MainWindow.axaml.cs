@@ -4,6 +4,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -26,6 +27,19 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         OperatorMenu.Requested += OnMenuRequested;
         DataContextChanged += (_, _) => Attach(DataContext as MainViewModel);
+
+        // The small copy of the projector's video is written in place: it is
+        // drawn again on every frame the output window says it wrote.
+        EventHandler video = (_, _) => LiveView.RedrawLiveVideo();
+        EventHandler logo = (_, _) => LiveView.RedrawLogoVideo();
+        LiveFrames.VideoWritten += video;
+        LiveFrames.LogoWritten += logo;
+        Closed += (_, _) =>
+        {
+            LiveFrames.VideoWritten -= video;
+            LiveFrames.LogoWritten -= logo;
+            Attach(null);
+        };
     }
 
     private void Attach(MainViewModel? vm)

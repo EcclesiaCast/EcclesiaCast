@@ -42,7 +42,7 @@ se comparan contra WPF como la letra.
 | «Dividir versículos largos» y «🖼 Fondo de la Biblia» | `MainViewModel.VerseSplit` y `.BibleBackground` | 21 |
 | Pestaña **Placas** | `MainViewModel.NamePlates` | 21 |
 | **Música de YouTube**, repetir y el menú de la lista de audios | `MainViewModel.YouTubeMusic` y `.Audio`, `YtDlp.Music`, `RangedHttpStream`. Falta además yt-dlp y su programa de apoyo **para Mac** (hoy son los de Windows) | 21 |
-| Un solo volumen debajo del EN VIVO | `PlayerSound`, `MainViewModel.OutputVolume` | 19 |
+| Un solo volumen debajo del EN VIVO | Hecho en la 19a: un solo control (`MainViewModel.OutputVolume`, con Sin sonido y Suena) debajo del LIVE de Mac. Que suene bien en una Mac no se pudo comprobar acá (ver «Volumen general») | 19 |
 | **Tutoriales** (menú, tarjetas, marco que titila, dibujos del celular y abrir ventanas reales al lado) | Los pasos y el recorrido (`Core/Ui`). Las ventanas las arma cada interfaz: en Windows, `App/Services/TutorialWindows.cs`, con `RemoteForTutorial`, `KeepRemotePin` y `KeepObsPin` | 21 |
 
 Los textos de los tutoriales nombran botones de Windows y atajos con Ctrl:

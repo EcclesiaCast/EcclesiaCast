@@ -136,6 +136,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la versión de Mac, la barra de arriba es la de Windows: Black, Clear, Logo, Sin fondo, Temas,
   Escenario, Celular, Buscar, la pantalla de salida y «Poner en vivo», con sus signos de un solo
   color y el punto rojo.
+- En la versión de Mac, a la derecha están el LIVE y el PREVIEW, separados o juntos como pestañas,
+  con el borde rojo mientras se proyecta y, si hay un video, sus botones y un solo volumen.
 
 ## [1.5.0] - 2026-11-26
 
