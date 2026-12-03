@@ -133,6 +133,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   de verdad, con la misma forma que la de Windows. Por ahora tiene vacíos los lugares de la
   playlist, las diapositivas, los medios y las herramientas; las listas de prueba quedan en el
   lugar de canciones y Biblia. Las filas del menú Ver ya mueven y achican los bloques.
+- En la versión de Mac, la barra de arriba es la de Windows: Black, Clear, Logo, Sin fondo, Temas,
+  Escenario, Celular, Buscar, la pantalla de salida y «Poner en vivo», con sus signos de un solo
+  color y el punto rojo.
 
 ## [1.5.0] - 2026-11-26
 

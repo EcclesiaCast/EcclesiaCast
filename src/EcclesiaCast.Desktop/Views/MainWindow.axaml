@@ -28,6 +28,47 @@
         <Style Selector="Run.sign">
             <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
         </Style>
+
+        <!-- A button of the top bar that is on (black, clear, logo, stage, phone) -->
+        <Style Selector="Button.lit">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <!-- «Poner en vivo» and its three states (WPF's DataTriggers) -->
+        <Style Selector="Button.golive">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.golive TextBlock#GoLiveText">
+            <Setter Property="Text" Value="Poner en vivo"/>
+        </Style>
+        <Style Selector="Button.golive.broadcast TextBlock#GoLiveText">
+            <Setter Property="Text" Value="Salir al aire en la transmisión"/>
+        </Style>
+        <Style Selector="Button.golive.broadcast Ellipse#LiveDot">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+        <Style Selector="Button.golive.broadcast PathIcon#DishIcon">
+            <Setter Property="IsVisible" Value="True"/>
+        </Style>
+        <Style Selector="Button.golive.projecting">
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="controls:ShortcutHint.Text" Value="Esc ×2"/>
+        </Style>
+        <Style Selector="Button.golive.projecting TextBlock#GoLiveText">
+            <Setter Property="Text" Value="Apagar salida"/>
+        </Style>
+        <Style Selector="Button.golive.projecting.broadcast TextBlock#GoLiveText">
+            <Setter Property="Text" Value="Apagar la transmisión"/>
+        </Style>
+        <Style Selector="Button.golive.projecting Ellipse#LiveDot">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+        <Style Selector="Button.golive.projecting PathIcon#DishIcon">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
     </Window.Styles>
 
     <Grid Name="WindowContent" RowDefinitions="Auto,Auto,*,Auto">
@@ -45,6 +86,130 @@
                            Text="EcclesiaCast"
                            FontSize="17" FontWeight="SemiBold" Foreground="White"
                            VerticalAlignment="Center"/>
+
+                <StackPanel Name="ScreenButtons" DockPanel.Dock="Left" Orientation="Horizontal"
+                            VerticalAlignment="Center" Margin="24,0,0,0">
+                    <Button Content="Black" controls:ShortcutHint.Text="F1" Theme="{StaticResource DarkButton}"
+                            Classes.lit="{Binding IsBlackActive}"
+                            Command="{Binding ToggleBlackCommand}"
+                            ToolTip.Tip="Pantalla en negro (tecla F1): tapa todo (letra y fondo) sin apagar la salida."/>
+                    <Button Content="Clear" controls:ShortcutHint.Text="F2" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
+                            Classes.lit="{Binding IsClearActive}"
+                            Command="{Binding ToggleClearCommand}"
+                            ToolTip.Tip="Saca la letra de la pantalla y deja el fondo (imagen o video) a la vista (tecla F2). Se vuelve a apretar para traer la letra de nuevo."/>
+                    <!-- Logo: el botón lo prende/apaga, la flecha elige cuál -->
+                    <Button Content="Logo" controls:ShortcutHint.Text="F3" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
+                            Classes.lit="{Binding IsLogoActive}"
+                            Command="{Binding ToggleLogoCommand}"
+                            ToolTip.Tip="{Binding ActiveLogoName, StringFormat='Muestra el logo a pantalla completa (tecla F3). Ahora está elegido: {0}'}"/>
+                    <!-- Los botones que son sólo un ícono llevan su nombre escrito:
+                         un lector de pantalla, si no, anuncia el nombre del emoji. -->
+                    <Button Name="LogoPickerButton" Content="▾" Padding="8,7" Margin="2,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Elegir logo"
+                            Click="LogoPicker_Click"
+                            ToolTip.Tip="Elegir qué logo se muestra (general, jóvenes, mujeres…)"/>
+                    <Button Padding="8,7" Margin="2,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Logo de fondo"
+                            Command="{Binding UseLogoAsBackgroundCommand}"
+                            IsEnabled="{Binding CanUseLogoAsBackground}"
+                            ToolTip.Tip="Poner el logo de fondo, detrás de la letra, con el desenfoque que tenga configurado">
+                        <StackPanel Orientation="Horizontal">
+                            <PathIcon Data="{StaticResource PictureSign}" Width="13" Height="13"/>
+                            <TextBlock Text="▦" FontFamily="Segoe UI Symbol, Apple Symbols" Margin="1,0,0,0"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Content="Sin fondo" controls:ShortcutHint.Text="F4" Margin="6,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding ClearBackgroundCommand}"
+                            IsEnabled="{Binding HasBackground}"
+                            ToolTip.Tip="Quita la imagen o el video de fondo y deja la letra sola sobre el fondo del tema (tecla F4)"/>
+                    <Button Name="ThemesButton" Margin="14,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding OpenThemesCommand}"
+                            ToolTip.Tip="Tipografía, colores, márgenes y fondos">
+                        <StackPanel Orientation="Horizontal">
+                            <PathIcon Data="{StaticResource PaletteSign}" Width="13" Height="13"/>
+                            <TextBlock Text="Temas" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Escenario: la pantalla que miran los músicos -->
+                    <Button Name="StageButton" Margin="14,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Classes.lit="{Binding IsStageVisible}"
+                            Command="{Binding ToggleStageCommand}"
+                            ToolTip.Tip="Prende la pantalla de escenario para los músicos y quien predica, con el escenario elegido en el ▾">
+                        <StackPanel Orientation="Horizontal">
+                            <PathIcon Data="{StaticResource MaskSign}" Width="13" Height="13"/>
+                            <TextBlock Text="Escenario" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Name="StageOptionsButton" Content="▾" Padding="8,7" Margin="2,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Ajustes del escenario"
+                            Click="StageOptions_Click"
+                            ToolTip.Tip="Cambiar de escenario (cantantes, predicador…), editarlos y elegir en qué pantalla va"/>
+
+                    <!-- Celular: control remoto por la red de la iglesia -->
+                    <Button Name="RemoteButton" Padding="9,7" Margin="8,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Classes.lit="{Binding IsRemoteRunning}"
+                            AutomationProperties.Name="Controlar desde el celular"
+                            Command="{Binding OpenRemoteCommand}"
+                            ToolTip.Tip="Controlar la proyección desde el celular, por la red de la iglesia">
+                        <PathIcon Data="{StaticResource PhoneSign}" Width="17" Height="13"/>
+                    </Button>
+
+                    <!-- Buscar en todo: canciones, versículos y medios -->
+                    <Button Padding="9,7" Margin="8,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Buscar en canciones, versículos y medios"
+                            Command="{Binding SearchEverythingCommand}"
+                            ToolTip.Tip="Buscar en canciones, versículos y medios a la vez (Ctrl+K)">
+                        <PathIcon Data="{StaticResource SearchSign}" Width="17" Height="13"/>
+                    </Button>
+                </StackPanel>
+
+                <StackPanel Name="OutputControls" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Salida:" Foreground="{StaticResource MutedBrush}"
+                               FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox Name="OutputCombo" Width="260"
+                              ItemsSource="{Binding Displays}"
+                              SelectedItem="{Binding SelectedDisplay}"
+                              VerticalAlignment="Center"
+                              ToolTip.Tip="Monitor o proyector donde sale la imagen; también «En una ventana» (para compartirla por Discord o con una sola pantalla) o sólo la transmisión">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DisplayOption">
+                                <TextBlock Text="{Binding Label}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Content="↻"
+                            Theme="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Actualizar pantallas"
+                            Command="{Binding RefreshDisplaysCommand}"
+                            ToolTip.Tip="Actualizar pantallas"
+                            Padding="9,6" Margin="6,0,14,0"/>
+                    <!-- Tres estados: poner en vivo, salir al aire sólo en la
+                         transmisión, y apagar (la salida o la transmisión) -->
+                    <Button Name="GoLiveButton" Classes="golive" Theme="{StaticResource DarkButton}"
+                            Classes.projecting="{Binding IsProjecting}"
+                            Classes.broadcast="{Binding IsBroadcastOnly}"
+                            Command="{Binding ToggleOutputCommand}"
+                            ToolTip.Tip="Prende o apaga la ventana de salida en la pantalla elegida. Con la salida prendida, Esc también la apaga.">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Name="LiveDot" Width="11" Height="11" Fill="{StaticResource LiveBrush}"
+                                     VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <PathIcon Name="DishIcon" Data="{StaticResource DishSign}" Width="13" Height="13"
+                                      Margin="0,0,8,0" IsVisible="False"/>
+                            <TextBlock Name="GoLiveText" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
                 <Panel/>
             </DockPanel>
         </Border>

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using EcclesiaCast.Desktop.Controls;
@@ -103,6 +104,70 @@ public sealed partial class MainWindow : Window
         {
             // El layout es cosmético: nunca debe impedir cerrar la app.
         }
+    }
+
+    // ── Los dos ▾ de la barra superior ───────────────────────────
+
+    private void LogoPicker_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_vm is not null && sender is Control anchor)
+            OpenRows(anchor, TopBarMenus.Logos(_vm));
+    }
+
+    private void StageOptions_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_vm is not null && sender is Control anchor)
+            OpenRows(anchor, TopBarMenus.Stage(_vm));
+    }
+
+    /// <summary>The menu that opens under a ▾: the rows the shared part gives.</summary>
+    internal static ContextMenu MenuOf(IReadOnlyList<MenuRow> rows)
+    {
+        var menu = new ContextMenu { Placement = PlacementMode.Bottom };
+        foreach (var row in rows)
+        {
+            switch (row.Kind)
+            {
+                case MenuRowKind.Separator:
+                    menu.Items.Add(new Separator());
+                    break;
+                case MenuRowKind.Title:
+                    // A dimmed, bold row that names the group of entries under it.
+                    menu.Items.Add(new MenuItem
+                    {
+                        Header = row.Header, IsEnabled = false, FontWeight = FontWeight.SemiBold, FontSize = 11,
+                    });
+                    break;
+                default:
+                    var item = new MenuItem
+                    {
+                        Header = row.Header,
+                        Command = row.Command,
+                        CommandParameter = row.CommandParameter,
+                    };
+                    if (row.Checkable)
+                    {
+                        item.ToggleType = MenuItemToggleType.CheckBox;
+                        item.IsChecked = row.IsChecked;
+                    }
+
+                    if (!row.IsEnabled)
+                        item.IsEnabled = false;
+                    if (row.Click is { } click)
+                        item.Click += (_, _) => click();
+                    menu.Items.Add(item);
+                    break;
+            }
+        }
+
+        return menu;
+    }
+
+    private static void OpenRows(Control anchor, IReadOnlyList<MenuRow> rows)
+    {
+        var menu = MenuOf(rows);
+        menu.PlacementTarget = anchor;
+        menu.Open(anchor);
     }
 
     // ── Errores que se ven ───────────────────────────────────────

@@ -201,33 +201,46 @@ public partial class MainWindow : Window, Views.ISettingsHost
         if (DataContext is not MainViewModel vm || sender is not FrameworkElement anchor)
             return;
 
+        OpenRows(anchor, TopBarMenus.Logos(vm));
+    }
+
+    /// <summary>A menu under <paramref name="anchor"/> with the rows the shared part gives.</summary>
+    private static void OpenRows(FrameworkElement anchor, IReadOnlyList<MenuRow> rows)
+    {
         var menu = new ContextMenu
         {
             PlacementTarget = anchor,
             Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
         };
 
-        foreach (var logo in vm.Logos)
+        foreach (var row in rows)
         {
-            menu.Items.Add(new MenuItem
+            if (row.Kind == MenuRowKind.Separator)
             {
-                Header = logo.Name,
-                IsCheckable = true,
-                IsChecked = logo.Id == vm.SelectedLogo?.Id,
-                Command = vm.SelectLogoCommand,
-                CommandParameter = logo,
-            });
+                menu.Items.Add(new Separator());
+                continue;
+            }
+
+            if (row.Kind == MenuRowKind.Title)
+            {
+                menu.Items.Add(SectionTitle(row.Header));
+                continue;
+            }
+
+            var item = new MenuItem
+            {
+                Header = row.Header,
+                IsCheckable = row.Checkable,
+                IsChecked = row.IsChecked,
+                Command = row.Command,
+                CommandParameter = row.CommandParameter,
+            };
+            if (!row.IsEnabled)
+                item.IsEnabled = false;
+            if (row.Click is { } click)
+                item.Click += (_, _) => click();
+            menu.Items.Add(item);
         }
-
-        if (vm.Logos.Count == 0)
-            menu.Items.Add(new MenuItem { Header = "(todavía no hay logos)", IsEnabled = false });
-
-        menu.Items.Add(new Separator());
-        menu.Items.Add(new MenuItem
-        {
-            Header = "Administrar logos…",
-            Command = vm.OpenLogosCommand,
-        });
 
         menu.IsOpen = true;
     }
@@ -469,50 +482,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
         if (DataContext is not MainViewModel vm || sender is not FrameworkElement anchor)
             return;
 
-        var menu = new ContextMenu
-        {
-            PlacementTarget = anchor,
-            Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
-        };
-
-        // Quick switch between the saved arrangements; the one in use is ticked.
-        menu.Items.Add(SectionTitle("Escenario"));
-        foreach (var layout in vm.StageLayouts)
-        {
-            var item = new MenuItem
-            {
-                Header = layout.Name,
-                IsCheckable = true,
-                IsChecked = ReferenceEquals(layout, vm.ActiveStageLayout),
-            };
-            item.Click += (_, _) => vm.SelectStageLayoutCommand.Execute(layout);
-            menu.Items.Add(item);
-        }
-
-        menu.Items.Add(new MenuItem { Header = "✏️  Editar los escenarios…", Command = vm.EditStageCommand });
-
-        menu.Items.Add(new Separator());
-        menu.Items.Add(SectionTitle("Pantalla del escenario"));
-        foreach (var display in vm.StageDisplays)
-        {
-            var item = new MenuItem
-            {
-                Header = display.Label,
-                IsCheckable = true,
-                IsChecked = display.Info.DeviceName == vm.SelectedStageDisplay?.Info.DeviceName,
-            };
-            item.Click += (_, _) => vm.SelectedStageDisplay = display;
-            menu.Items.Add(item);
-        }
-
-        menu.Items.Add(new Separator());
-        menu.Items.Add(new MenuItem
-        {
-            Header = "⟲  Poner el cronómetro en cero",
-            Command = vm.ResetStageTimerCommand,
-        });
-
-        menu.IsOpen = true;
+        OpenRows(anchor, TopBarMenus.Stage(vm));
     }
 
     /// <summary>
