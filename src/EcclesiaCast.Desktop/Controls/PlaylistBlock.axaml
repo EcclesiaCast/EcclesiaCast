@@ -58,7 +58,7 @@
                 </DataTemplate>
             </ComboBox.ItemTemplate>
         </ComboBox>
-        <Grid Name="PlaylistDrop" Background="Transparent">
+        <Grid Name="PlaylistDrop" Background="Transparent" DragDrop.AllowDrop="True">
             <!-- El ➕ va en su propio tramo, con la letra de los signos: si no,
                  en la Mac sale como emoji de colores -->
             <TextBlock Name="PlaylistEmpty" Theme="{StaticResource PlaceholderText}" FontSize="10"
@@ -104,6 +104,11 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
+            <!-- Dónde cae lo que se está arrastrando -->
+            <Rectangle Name="PlaylistDropLine" Height="3" RadiusX="1.5" RadiusY="1.5"
+                       VerticalAlignment="Top" Margin="10,0,10,0"
+                       Fill="{StaticResource AccentBrush}" IsHitTestVisible="False"
+                       IsVisible="False"/>
         </Grid>
     </DockPanel>
 </UserControl>

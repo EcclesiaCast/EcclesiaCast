@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
+using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
@@ -24,7 +25,14 @@ public sealed partial class SongsTab : UserControl
         // Enter, before a handler on the way back would see either.
         SongsList.AddHandler(PointerPressedEvent, OnRowPressed, RoutingStrategies.Tunnel);
         SongsList.AddHandler(KeyDownEvent, OnListKey, RoutingStrategies.Tunnel);
+        var drag = new RowDrag(SongsList, row => row is Song song
+            ? (PlaylistDrag.Carrying(PlaylistDrag.Song, song), DragDropEffects.Copy)
+            : null);
+        drag.Ended += (_, _) => DragEnded?.Invoke(this, EventArgs.Empty);
     }
+
+    /// <summary>A song that was being dragged was dropped, or the drag was given up.</summary>
+    public event EventHandler? DragEnded;
 
     /// <summary>A click on the title «CANCIONES»: the window folds the panel.</summary>
     public event EventHandler? FoldRequested;

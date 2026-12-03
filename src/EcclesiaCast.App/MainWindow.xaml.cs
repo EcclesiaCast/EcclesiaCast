@@ -1148,7 +1148,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
         e.Effects = reordering ? DragDropEffects.Move : DragDropEffects.Copy;
         var (_, lineY) = PlaylistDropPoint(e);
-        PlaylistDropLine.Margin = new Thickness(10, Math.Max(0, lineY - 1.5), 10, 0);
+        PlaylistDropLine.Margin = new Thickness(10, PlaylistGestures.DropLineTop(lineY), 10, 0);
         PlaylistDropLine.Visibility = Visibility.Visible;
     }
 
@@ -1179,29 +1179,18 @@ public partial class MainWindow : Window, Views.ISettingsHost
     }
 
     /// <summary>
-    /// Where a drop lands: before the row whose upper half is under the
-    /// pointer, or after the last one. Returns that position in the list and
-    /// the height (within the playlist) where the line marking it goes.
+    /// Where a drop lands (<see cref="PlaylistGestures.DropPoint"/>), with the
+    /// rows as they are within the playlist.
     /// </summary>
     private (int Index, double LineY) PlaylistDropPoint(DragEventArgs e)
     {
-        var pointer = e.GetPosition(PlaylistBody).Y;
-        var count = PlaylistList.Items.Count;
-        var lineY = 0d;
+        var rows = Enumerable.Range(0, PlaylistList.Items.Count)
+            .Select(i => PlaylistList.ItemContainerGenerator.ContainerFromIndex(i) is ListBoxItem { IsVisible: true } row
+                ? (row.TranslatePoint(new Point(0, 0), PlaylistBody).Y, row.ActualHeight)
+                : ((double Top, double Height)?)null)
+            .ToList();
 
-        for (var i = 0; i < count; i++)
-        {
-            if (PlaylistList.ItemContainerGenerator.ContainerFromIndex(i) is not ListBoxItem row
-                || !row.IsVisible)
-                continue;
-
-            var top = row.TranslatePoint(new Point(0, 0), PlaylistBody).Y;
-            if (pointer < top + row.ActualHeight / 2)
-                return (i, top);
-            lineY = top + row.ActualHeight;
-        }
-
-        return (count, lineY);
+        return PlaylistGestures.DropPoint(rows, e.GetPosition(PlaylistBody).Y);
     }
 
     /// <summary>

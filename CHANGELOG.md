@@ -162,6 +162,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   doble clic o Enter proyecta, Supr quita y deja elegido el que quedó en su lugar (en el teclado
   de la Mac es fn + borrar), y con el clic derecho se sube, se baja o se quita. Los signos de
   cada fila van dibujados de un solo color.
+- En la versión de Mac, una canción se arrastra a la playlist y las filas se cambian de lugar
+  arrastrándolas, con la línea que marca dónde caen. Cuando esté la barra de medios, también se
+  van a poder arrastrar sus medios. Soltar archivos desde el Finder todavía no.
+- Por dentro: dónde cae lo que se suelta en la playlist y cuál queda elegido al quitar una fila
+  lo decide ahora una parte común. En Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 

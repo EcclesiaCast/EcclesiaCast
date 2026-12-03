@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -24,6 +25,76 @@ public sealed partial class PlaylistBlock : UserControl
         // the keys, before a handler on the way back would see them.
         PlaylistList.AddHandler(PointerPressedEvent, OnRowPressed, RoutingStrategies.Tunnel);
         PlaylistList.AddHandler(KeyDownEvent, OnListKey, RoutingStrategies.Tunnel);
+
+        var drag = new RowDrag(PlaylistList, row => row is PlaylistItem item
+            ? (PlaylistDrag.Carrying(PlaylistDrag.Row, item), DragDropEffects.Move)
+            : null);
+        drag.Ended += (_, _) => HideDropLine();
+
+        DragDrop.AddDragOverHandler(PlaylistDrop, OnDragOver);
+        DragDrop.AddDragLeaveHandler(PlaylistDrop, OnDragLeave);
+        DragDrop.AddDropHandler(PlaylistDrop, OnDrop);
+    }
+
+    /// <summary>The window calls it too when a drag that started elsewhere is given up.</summary>
+    public void HideDropLine() => PlaylistDropLine.IsVisible = false;
+
+    /// <summary>
+    /// A row of the playlist moves; songs and media are copied in. Anything
+    /// else (files from the Finder, batch 22) is not taken.
+    /// </summary>
+    private static DragDropEffects EffectOf(DragEventArgs e) =>
+        e.DataTransfer.Contains(PlaylistDrag.Row) ? DragDropEffects.Move
+        : e.DataTransfer.Contains(PlaylistDrag.Song) || e.DataTransfer.Contains(PlaylistDrag.Media) ? DragDropEffects.Copy
+        : DragDropEffects.None;
+
+    private void OnDragOver(object? sender, DragEventArgs e)
+    {
+        e.Handled = true;
+        e.DragEffects = EffectOf(e);
+        if (e.DragEffects == DragDropEffects.None)
+            return;
+
+        var (_, lineY) = DropPoint(e);
+        PlaylistDropLine.Margin = new Thickness(10, PlaylistGestures.DropLineTop(lineY), 10, 0);
+        PlaylistDropLine.IsVisible = true;
+    }
+
+    private void OnDragLeave(object? sender, DragEventArgs e)
+    {
+        // Leaving for a child (a row) can raise it too: only hide the line when
+        // the pointer really left the playlist.
+        if (!new Rect(PlaylistDrop.Bounds.Size).Contains(e.GetPosition(PlaylistDrop)))
+            HideDropLine();
+    }
+
+    private void OnDrop(object? sender, DragEventArgs e)
+    {
+        HideDropLine();
+        e.Handled = true;
+        e.DragEffects = EffectOf(e);
+        if (DataContext is not MainViewModel vm)
+            return;
+
+        var (index, _) = DropPoint(e);
+        if (e.DataTransfer.TryGetValue(PlaylistDrag.Row) is { } moving)
+            vm.MovePlaylistItemBefore(moving, index);
+        else if (e.DataTransfer.TryGetValue(PlaylistDrag.Song) is { } song)
+            vm.InsertSongInPlaylist(song, index);
+        else if (e.DataTransfer.TryGetValue(PlaylistDrag.Media) is { Count: > 0 } media)
+            vm.InsertMediaInPlaylist(media, index);
+    }
+
+    /// <summary>Where a drop lands, with the rows as they are within the playlist.</summary>
+    private (int Index, double LineY) DropPoint(DragEventArgs e)
+    {
+        var rows = Enumerable.Range(0, PlaylistList.ItemCount)
+            .Select(i => PlaylistList.ContainerFromIndex(i) is { IsVisible: true } row
+                ? (row.TranslatePoint(default, PlaylistDrop)!.Value.Y, row.Bounds.Height)
+                : ((double Top, double Height)?)null)
+            .ToList();
+
+        return PlaylistGestures.DropPoint(rows, e.GetPosition(PlaylistDrop).Y);
     }
 
     /// <summary>The playlist row a press or a drag started on, if any.</summary>
