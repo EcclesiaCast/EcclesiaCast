@@ -59,9 +59,26 @@ public sealed class WindowTextTests
 
         return attributes.Concat(inside)
             .Select(text => string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)))
+            .Select(WithoutDrawnSign)
             .Where(text => !text.StartsWith('{') && text.Any(char.IsLetter))
             .Distinct()
             .ToList();
+    }
+
+    /// <summary>
+    /// The signs the Mac draws (the theme's *Sign drawings) go apart from the
+    /// text there: «📋 Copiar…» in WPF is a drawing and «Copiar…» in Avalonia.
+    /// </summary>
+    private static readonly string[] DrawnSigns = ["📋", "📂", "🗑", "✏", "🔇", "📑", "🎨"];
+
+    private static string WithoutDrawnSign(string text)
+    {
+        foreach (var sign in DrawnSigns)
+        {
+            if (text.StartsWith(sign + " ", StringComparison.Ordinal))
+                return text[(sign.Length + 1)..];
+        }
+        return text;
     }
 
     private static string Root

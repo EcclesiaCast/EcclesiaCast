@@ -243,8 +243,13 @@
                     <Slider Name="VolSlider" Minimum="0" Maximum="100"/>
                 </StackPanel>
 
-                <Button Name="LocationButton" Content="📂 Abrir ubicación del archivo" Theme="{StaticResource DarkButton}"
-                        Click="OpenLocation_Click" Margin="0,16,0,0" HorizontalAlignment="Left" Padding="12,6"/>
+                <Button Name="LocationButton" Theme="{StaticResource DarkButton}"
+                        Click="OpenLocation_Click" Margin="0,16,0,0" HorizontalAlignment="Left" Padding="12,6">
+                    <StackPanel Orientation="Horizontal">
+                        <PathIcon Data="{StaticResource FolderSign}" Width="13" Height="13" VerticalAlignment="Center"/>
+                        <TextBlock Text="Abrir ubicación del archivo" Margin="4,0,0,0"/>
+                    </StackPanel>
+                </Button>
             </StackPanel>
 
         </Grid>

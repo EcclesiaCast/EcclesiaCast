@@ -76,8 +76,13 @@
                     <TextBlock Classes="text" Margin="0,4,0,0"
                                Text="Una IA (ChatGPT, Claude, Gemini…) te puede armar un programita que la convierta. Copiá estas instrucciones, pegalas en el chat y contale cómo es tu archivo."/>
                     <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                        <Button Name="CopyButton" Content="📋 Copiar instrucciones para una IA"
-                                Theme="{StaticResource AccentButton}" Padding="14,7" Click="CopyInstructions_Click"/>
+                        <Button Name="CopyButton" Theme="{StaticResource AccentButton}" Padding="14,7"
+                                Click="CopyInstructions_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <PathIcon Data="{StaticResource ClipboardSign}" Width="13" Height="13" VerticalAlignment="Center"/>
+                                <TextBlock Text="Copiar instrucciones para una IA" Margin="4,0,0,0"/>
+                            </StackPanel>
+                        </Button>
                         <TextBlock Name="CopiedText" Text="{Binding Status}" VerticalAlignment="Center"
                                    Margin="12,0,0,0" FontSize="12" Foreground="{StaticResource AccentSoftBrush}"/>
                     </StackPanel>

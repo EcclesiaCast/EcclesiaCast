@@ -120,6 +120,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden el diseñador de
   placas de nombre y el arrastre y las flechas del diseñador del escenario pasó a la parte común
   (con pruebas).
+- En la versión de Mac, «Copiar instrucciones para una IA» (ayuda de formatos de Biblias) y
+  «Abrir ubicación del archivo» (propiedades de un medio) llevan su signo dibujado de un solo
+  color, como en Windows, y no el emoji de colores de la Mac.
 
 ## [1.5.0] - 2026-11-26
 

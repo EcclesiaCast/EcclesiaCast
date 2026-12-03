@@ -199,7 +199,7 @@ public sealed partial class DialogKeyTests
         Named<ComboBox>(window, "EndBox").SelectedIndex = 0;
         Assert.False(Named<StackPanel>(window, "NextPanel").IsVisible);
 
-        DialogWindowTests.Press(window, "📂 Abrir ubicación del archivo");
+        Named<Button>(window, "LocationButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
         Assert.Equal([item.Path], shell.Opened);
         window.Close();
