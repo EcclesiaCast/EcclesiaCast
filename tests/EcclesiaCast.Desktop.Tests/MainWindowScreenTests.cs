@@ -77,7 +77,28 @@ public sealed class MainWindowScreenTests
         Assert.Equal((int)LeftWidth, DrawBlock(open, "PlaylistPanel", PlaylistHeight, name));
     }
 
-    /// <summary>A block of the left column at the size of the WPF picture; returns its width.</summary>
+    /// <summary>The width of the centre column in a window of 1280, and the height the grid is drawn at (as in WPF).</summary>
+    private const double SlidesWidth = 658;
+
+    private const double SlidesHeight = 480;
+
+    [AvaloniaTheory]
+    [InlineData("principal-diapositivas", true, false)]
+    [InlineData("principal-diapositivas-busqueda", true, true)]
+    [InlineData("principal-diapositivas-vacia", false, false)]
+    public void The_slide_grid_is_drawn(string name, bool songs, bool searching)
+    {
+        using var open = new MainWindowTests.OpenWindow(songs: songs);
+        if (searching)
+        {
+            open.Vm.SlidesOrderLocked = false;
+            open.Vm.LyricsSearchText = ScreenSamples.MainWindowSamples.LyricsWords;
+        }
+
+        Assert.Equal((int)SlidesWidth, DrawBlock(open, "SlidesPanel", SlidesHeight, name));
+    }
+
+    /// <summary>A block of the window at the size of the WPF picture; returns its width.</summary>
     private static int DrawBlock(MainWindowTests.OpenWindow open, string block, double height, string name)
     {
         open.Window.Height = Height;

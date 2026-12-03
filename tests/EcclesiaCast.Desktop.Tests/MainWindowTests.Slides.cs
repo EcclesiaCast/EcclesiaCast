@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -219,6 +220,32 @@ public sealed partial class MainWindowTests
         open.Vm.SelectChapterCommand.Execute(open.Vm.BibleChapters.Single());
         ScreenBenchTests.Settle();
         Assert.False(InGrid<DockPanel>(open, "SongToolsBar").IsVisible);
+    }
+
+    /// <summary>
+    /// Every button, text and tooltip of WPF's slide grid and the bar over it
+    /// is in the Mac's. The Bible's own controls are the Bible tab's (batch 21).
+    /// </summary>
+    [AvaloniaFact]
+    public void The_slide_grid_has_every_text_of_the_WPF_one()
+    {
+        XNamespace wpfSpace = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
+        XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+        var panel = WpfWindow().Descendants(wpfSpace + "Border").First(b => (string?)b.Attribute(x + "Name") == "SlidesPanel");
+        panel.Descendants().Where(e => (string?)e.Attribute(x + "Name") == "BibleGridTools").Remove();
+        var wpf = WrittenTexts(panel)
+            // The lock says its tooltips in the setters of its style.
+            .Concat(panel.Descendants(wpfSpace + "Setter")
+                .Where(s => (string?)s.Attribute("Property") == "ToolTip")
+                .Select(s => (string)s.Attribute("Value")!))
+            .ToList();
+        Assert.True(wpf.Count >= 20, "No se pudo leer la grilla de MainWindow.xaml.");
+
+        using var open = new OpenWindow();
+        var ours = TextsOf(open.Named<Border>("SlidesPanel")).Select(Plain).ToHashSet();
+
+        var missing = wpf.Where(t => !ours.Contains(Plain(t))).ToList();
+        Assert.True(missing.Count == 0, "Faltan: " + string.Join(" | ", missing));
     }
 
     [AvaloniaFact]
