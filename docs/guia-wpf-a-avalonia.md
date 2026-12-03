@@ -148,7 +148,8 @@ clase `sign`, caen en la letra de emoji y salen de color, como una mancha gris
 o como una rayita (y en la Mac, con el emoji de Apple). Esos van como dibujo,
 del color del texto que los rodea. Los dibujos están en un solo lugar, el tema
 (`TrashSign`, `PencilSign`, `MutedSign`, `PresentationSign` y `PaletteSign`
-para 🎨, en una caja de 16 × 16), y se usan así:
+para 🎨, en una caja de 16 × 16; desde la 20a también `NoteSign`, `BookSign` y
+`FilmSign` para 🎵 📖 🎞), y se usan así:
 
 ```xml
 <!-- un botón con sólo el signo -->
@@ -615,6 +616,21 @@ Así lo hace `Target(ventana, "nombre")` en `DialogKeyTests.Design.cs`. Después
 de enfocar, `Dispatcher.UIThread.RunJobs()`, y comprobá que `Focus()` devolvió
 `true` (`FocusOn`): si el control está escondido o apagado, devuelve `false` y
 la prueba pasaría sin probar nada.
+
+**Arrastrar** (tanda 20a, `Controls/RowDrag.cs` y `MainWindowTests.Drag.cs`).
+`DragDrop.DoDragDropAsync` pide el `PointerPressedEventArgs` del apretón: se
+guarda al apretar y se usa cuando el puntero viajó lo suficiente. El objeto va
+en un formato que no sale del programa (`DataFormat.CreateInProcessFormat`). El
+que recibe lleva `DragDrop.AllowDrop="True"` y los manejadores por código
+(`DragDrop.AddDropHandler`…). En memoria se prueba un arrastre entero con
+`MouseDown`, `MouseMove` con `RawInputModifiers.LeftMouseButton` y `MouseUp`;
+lo que llega sin que haya empezado en la ventana se simula con
+`Window.DragDrop(...)`. Cómo arrastra la Mac de verdad se ve en una Mac.
+
+**Un trozo de la ventana principal en el banco de WPF.** No se saca de la
+ventana para dibujarlo: se acomoda adentro de la ventana entera y se recorta, y
+a las opciones con `GroupName` se les da un grupo propio por imagen (si no,
+salen todas sin marcar). Está en `MainWindowScreens.Block`.
 
 ## 6. Lo que no se hace
 
