@@ -1,6 +1,11 @@
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Threading;
+using EcclesiaCast.Core.Remote;
+using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.ViewModels;
+using EcclesiaCast.ScreenSamples;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -149,6 +154,165 @@ public sealed partial class DialogKeyTests
         Assert.Equal(yes ? ["2648"] : [], kept);
         Assert.Equal(yes ? "http://localhost:8090/salida?pin=2648" : "http://localhost:8090/salida?pin=7315",
             Named<TextBox>(window, "BroadcastBox").Text);
+        window.Close();
+    }
+
+    /// <summary>Enter saves from every kind of control, as WPF's «Guardar» (IsDefault) does.</summary>
+    [AvaloniaTheory]
+    [InlineData(null)]
+    [InlineData("FollowCheck")]
+    [InlineData("PosTop")]
+    [InlineData("TabSongs")]
+    [InlineData("FontCombo")]
+    [InlineData("SizeSlider")]
+    [InlineData("SaveButton")]
+    public void The_styles_enter_saves_and_closes(string? focused)
+    {
+        using var sample = new StylesSample();
+        var (window, _) = sample.Make();
+        var closed = Open(window);
+        Named<Slider>(window, "SizeSlider").Value = 70;
+        if (focused is not null)
+            FocusOn(Named<Control>(window, focused));
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.True(closed());
+        Assert.Equal(70, BroadcastStyles.Load(sample.Settings).Bible.FontSize);
+        Assert.Equal(70, BroadcastStyleSettings.Current.Bible.FontSize);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(null)]
+    [InlineData("FollowCheck")]
+    [InlineData("PlGlass")]
+    [InlineData("FontCombo")]
+    [InlineData("SizeSlider")]
+    [InlineData("SaveButton")]
+    public void The_styles_escape_closes_without_saving(string? focused)
+    {
+        using var sample = new StylesSample();
+        var (window, _) = sample.Make();
+        var closed = Open(window);
+        Named<Slider>(window, "SizeSlider").Value = 70;
+        if (focused is not null)
+            FocusOn(Named<Control>(window, focused));
+
+        Hit(window, PhysicalKey.Escape);
+
+        Assert.True(closed());
+        Assert.Null(sample.Settings.Get(BroadcastStyles.SettingKey(OutputChannel.Bible)));
+        Assert.Equal(BroadcastStyle.Default(OutputChannel.Bible), BroadcastStyleSettings.Current.Bible);
+    }
+
+    [AvaloniaFact]
+    public void Enter_on_cancel_closes_the_styles_without_saving()
+    {
+        using var sample = new StylesSample();
+        var (window, _) = sample.Make();
+        var closed = Open(window);
+        Named<Slider>(window, "SizeSlider").Value = 70;
+        FocusOn(Named<Button>(window, "CancelButton"));
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.True(closed());
+        Assert.Null(sample.Settings.Get(BroadcastStyles.SettingKey(OutputChannel.Bible)));
+    }
+
+    [AvaloniaFact]
+    public void With_the_stream_on_the_browser_shows_the_open_layer()
+    {
+        using var sample = new StylesSample();
+        var (window, _) = sample.Make();
+        var closed = Open(window);
+        Named<RadioButton>(window, "TabSongs").IsChecked = true;
+        FocusOn(Named<Button>(window, "BrowserButton"));
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.False(closed());
+        Assert.Equal([BroadcastSamples.BroadcastAddressFor(OutputChannel.Songs)], sample.Shell.Opened);
+        Assert.Equal(BroadcastStyleViewModel.BrowserNote, Named<TextBlock>(window, "PreviewNote").Text);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void With_the_stream_off_it_says_how_to_turn_it_on()
+    {
+        using var sample = new StylesSample();
+        var (window, _) = sample.Make(streamOn: false);
+        Open(window);
+
+        Assert.False(Named<Button>(window, "BrowserButton").IsVisible);
+        Assert.Equal(BroadcastStyleViewModel.StreamOffNote, Named<TextBlock>(window, "PreviewNote").Text);
+        window.Close();
+    }
+
+    [AvaloniaTheory]
+    [InlineData(null)]
+    [InlineData("/fondos/cruz.png")]
+    public void Choosing_a_picture_background_asks_for_the_file(string? file)
+    {
+        using var sample = new StylesSample { File = file };
+        var (window, viewModel) = sample.Make();
+        Open(window);
+
+        Named<RadioButton>(window, "BgFile").IsChecked = true;
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal(file is null ? "None" : "File", viewModel.Current.Background.ToString());
+        Assert.Equal(file is null, Named<RadioButton>(window, "BgNone").IsChecked);
+        Assert.Equal(file is not null, Named<Control>(window, "BgFileRow").IsVisible);
+        if (file is not null)
+            Assert.Equal("cruz.png", Named<TextBlock>(window, "BgFileName").Text);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void Each_layer_tab_shows_its_own_style()
+    {
+        using var sample = new StylesSample();
+        var (window, viewModel) = sample.Make();
+        Open(window);
+        Named<Slider>(window, "SizeSlider").Value = 70;
+
+        Named<RadioButton>(window, "TabSongs").IsChecked = true;
+        Assert.Equal(OutputChannel.Songs, viewModel.Channel);
+        Assert.Equal(BroadcastStyle.Default(OutputChannel.Songs).FontSize, Named<Slider>(window, "SizeSlider").Value);
+
+        Named<RadioButton>(window, "TabBible").IsChecked = true;
+        Assert.Equal(70, Named<Slider>(window, "SizeSlider").Value);
+        Assert.Equal("70", Named<TextBlock>(window, "SizeText").Text);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void Following_the_projector_turns_the_rest_off()
+    {
+        using var sample = new StylesSample();
+        var (window, _) = sample.Make();
+        Open(window);
+
+        Named<CheckBox>(window, "FollowCheck").IsChecked = true;
+
+        Assert.False(Named<Control>(window, "Controls").IsEnabled);
+        Assert.Equal(0.4, Named<Control>(window, "Controls").Opacity);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void A_colour_goes_to_its_swatch()
+    {
+        using var sample = new StylesSample();
+        sample.Colors.Answer = "#ABCDEF";
+        var (window, viewModel) = sample.Make();
+        Open(window);
+        FocusOn(Named<Button>(window, "AccentButton"));
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.Equal("#ABCDEF", viewModel.Current.AccentColor);
         window.Close();
     }
 }

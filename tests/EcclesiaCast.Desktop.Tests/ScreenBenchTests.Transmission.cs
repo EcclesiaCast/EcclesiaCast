@@ -1,8 +1,11 @@
 using Avalonia.Headless.XUnit;
+using EcclesiaCast.Core.Remote;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
+using Sample = EcclesiaCast.ScreenSamples.LibrarySamples.Sample;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -20,6 +23,43 @@ public sealed partial class ScreenBenchTests
     [AvaloniaFact]
     public void The_obs_output_is_drawn() =>
         Assert.Equal(480, DrawWindow(BroadcastSample.Make().Window, "transmision-obs").Width);
+
+    /// <summary>With the stream on: where WPF has its preview, the Mac offers the browser.</summary>
+    [AvaloniaFact]
+    public void The_styles_of_the_stream_are_drawn()
+    {
+        using var styles = new StylesSample();
+        Assert.Equal(1120, DrawWindow(styles.Make().Window, "transmision-estilos", 740 - 39).Width);
+    }
+}
+
+/// <summary>
+/// The styles of the stream over a sample server (or none: the stream is off).
+/// Saving changes the styles every window reads, so they go back to what they
+/// were when the sample is disposed.
+/// </summary>
+internal sealed class StylesSample : IDisposable
+{
+    private readonly BroadcastStyles _before = BroadcastStyleSettings.Current;
+
+    public MemorySettings Settings { get; } = new();
+
+    public RecordingShell Shell { get; } = new();
+
+    public FakeColorPicker Colors { get; } = new();
+
+    /// <summary>What the file dialog answers; null is «Cancelar».</summary>
+    public string? File { get; set; }
+
+    public (BroadcastStyleWindow Window, BroadcastStyleViewModel ViewModel) Make(bool streamOn = true)
+    {
+        var dialogs = Sample.Of<IDialogs>(("OpenFile", File));
+        var viewModel = new BroadcastStyleViewModel(Settings, Colors, SampleFonts.Two(), dialogs, Shell,
+            streamOn ? new BroadcastSamples.Access() : null);
+        return (new BroadcastStyleWindow(viewModel), viewModel);
+    }
+
+    public void Dispose() => BroadcastStyleSettings.Preview(_before);
 }
 
 /// <summary>The OBS output over the sample server; it writes down what it copied and when it opened the styles.</summary>

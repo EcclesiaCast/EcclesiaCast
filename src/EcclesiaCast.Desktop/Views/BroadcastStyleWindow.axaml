@@ -1,0 +1,301 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="EcclesiaCast.Desktop.Views.BroadcastStyleWindow"
+        Title="Estilos de la transmisión"
+        Width="1120" Height="740" MinWidth="900" MinHeight="600"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+    <!-- Copia de BroadcastStyleWindow.xaml de WPF; lo que decide está en
+         BroadcastStyleViewModel. La Mac no tiene la vista previa con WebView2:
+         en su lugar, un texto y «Ver en el navegador» (plan-mac.md). Los botones
+         de opción no llevan GroupName: cada grupo va solo en su panel (guía, 5). -->
+    <Window.Resources>
+        <!-- Botón de elección única (posición, placa, fondo) -->
+        <ControlTheme x:Key="Choice" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4"
+                            Background="{StaticResource SurfaceAltBrush}"
+                            BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#bd">
+                <Setter Property="BorderBrush" Value="{StaticResource AccentSoftBrush}"/>
+            </Style>
+            <Style Selector="^:checked /template/ Border#bd">
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentSoftBrush}"/>
+            </Style>
+        </ControlTheme>
+        <ControlTheme x:Key="Swatch" TargetType="Button" BasedOn="{StaticResource DarkButton}">
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="FontSize" Value="11"/>
+        </ControlTheme>
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="TextBlock.section">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,16,0,6"/>
+        </Style>
+        <Style Selector="TextBlock.field">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,4,14,4"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="16" RowDefinitions="Auto,*,Auto">
+
+        <!-- Las tres capas -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <RadioButton Name="TabBible" Content="Biblia" Tag="Bible" IsChecked="True"
+                         Theme="{StaticResource TabButton}" Padding="16,6" IsCheckedChanged="Layer_Checked"/>
+            <RadioButton Name="TabSongs" Content="Canciones" Tag="Songs"
+                         Theme="{StaticResource TabButton}" Padding="16,6" IsCheckedChanged="Layer_Checked"/>
+            <RadioButton Name="TabAnnouncements" Content="Anuncios" Tag="Announcements"
+                         Theme="{StaticResource TabButton}" Padding="16,6" IsCheckedChanged="Layer_Checked"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="400,18,*">
+
+            <!-- Controles -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+                <StackPanel>
+                    <CheckBox Name="FollowCheck" Content="Igual que en el proyector"
+                              ToolTip.Tip="Esta capa usa el diseño de la diapositiva, como antes. Apaga todo lo demás."
+                              IsCheckedChanged="Check_Changed"/>
+
+                    <!-- Plantillas listas: un clic y después se retoca abajo -->
+                    <TextBlock Classes="section" Text="Plantillas listas" Margin="0,10,0,2"/>
+                    <TextBlock Classes="field" TextWrapping="Wrap" Margin="0,0,0,6"
+                               Text="Un clic cambia la placa, los colores y la letra. La posición, las mayúsculas y el fondo quedan como están."/>
+                    <UniformGrid Name="PresetPanel" Columns="3"/>
+
+                    <StackPanel Name="Controls">
+                        <TextBlock Classes="section" Text="1 · Posición" Margin="0,10,0,6"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Name="PosTop" Content="Superior" Tag="Top"
+                                         Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="PosCenter" Content="Centro" Tag="Center"
+                                         Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="PosBottom" Content="Inferior" Tag="Bottom"
+                                         Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                        </StackPanel>
+
+                        <TextBlock Classes="section" Text="2 · Placa"/>
+                        <UniformGrid Columns="4">
+                            <RadioButton Name="PlNone" Content="Ninguna" Tag="None" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="PlTab" Content="Pestaña" Tag="Tab" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="PlGlass" Content="Vidrio" Tag="Glass" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="PlSolid" Content="Sólida" Tag="Solid" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="PlGradient" Content="Degradé" Tag="Gradient" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="PlHalo" Content="Halo" Tag="Halo" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="PlFillet" Content="Filete" Tag="Fillet" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="PlLine" Content="Línea" Tag="Line" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                        </UniformGrid>
+                        <CheckBox Name="EdgeGradientCheck" Content="Degradé oscuro desde el borde, detrás de la placa" Margin="0,10,0,0"
+                                  ToolTip.Tip="El mismo degradé de «Clásica», sumado a cualquier placa. Usa el color y la opacidad de la placa."
+                                  IsCheckedChanged="Check_Changed"/>
+                        <Grid Margin="0,6,0,0" ColumnDefinitions="80,*,40">
+                            <TextBlock Classes="field" Text="Intensidad"
+                                       ToolTip.Tip="Qué tan oscuro se ve el degradé desde el borde. 100 % es como lo dibuja la placa; menos, más suave."/>
+                            <Slider Name="EdgeGradientSlider" Grid.Column="1" Minimum="0" Maximum="100" SmallChange="1" LargeChange="10"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Slider_Changed"/>
+                            <TextBlock Name="EdgeGradientText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                        </Grid>
+
+                        <TextBlock Classes="section" Text="3 · Letra"/>
+                        <Grid ColumnDefinitions="80,*">
+                            <TextBlock Classes="field" Text="Tipografía"/>
+                            <ComboBox Name="FontCombo" Grid.Column="1" HorizontalAlignment="Stretch"
+                                      SelectionChanged="Font_Changed"/>
+                        </Grid>
+                        <Grid Margin="0,8,0,0" ColumnDefinitions="80,*,40">
+                            <TextBlock Classes="field" Text="Tamaño"/>
+                            <Slider Name="SizeSlider" Grid.Column="1" Minimum="20" Maximum="120" SmallChange="1" LargeChange="5"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Slider_Changed"/>
+                            <TextBlock Name="SizeText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                        </Grid>
+                        <WrapPanel Margin="0,6,0,0">
+                            <CheckBox Name="BoldCheck" Content="Negrita" IsCheckedChanged="Check_Changed"/>
+                            <CheckBox Name="UpperCheck" Content="MAYÚSCULAS" IsCheckedChanged="Check_Changed"/>
+                        </WrapPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock Classes="field" Text="Color del texto" Width="80"/>
+                            <Button Name="TextColorButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Text"/>
+                        </StackPanel>
+
+                        <TextBlock Classes="section" Text="Colores"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Classes="field" Text="Acento" Width="80"/>
+                            <Button Name="AccentButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Accent"
+                                    ToolTip.Tip="La pestaña, el filete y la línea"/>
+                            <TextBlock Classes="field" Text="Placa" Width="50" Margin="18,0,0,0"/>
+                            <Button Name="PlateButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Plate"/>
+                        </StackPanel>
+                        <Grid Margin="0,8,0,0" ColumnDefinitions="80,*,40">
+                            <TextBlock Classes="field" Text="Opacidad"
+                                       ToolTip.Tip="Cuánto se ve la placa (o su sombra, su halo o su degradé). Con «Ninguna» no hay nada que atenuar"/>
+                            <Slider Name="OpacitySlider" Grid.Column="1" Minimum="0" Maximum="100" SmallChange="1" LargeChange="10"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Slider_Changed"/>
+                            <TextBlock Name="OpacityText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                        </Grid>
+
+                        <TextBlock Classes="section" Text="Tamaño de la placa"/>
+                        <Grid ColumnDefinitions="80,*,40">
+                            <TextBlock Classes="field" Text="Ancho"/>
+                            <Slider Name="WidthSlider" Grid.Column="1" Minimum="30" Maximum="100" SmallChange="1" LargeChange="5"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Slider_Changed"/>
+                            <TextBlock Name="WidthText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                        </Grid>
+                        <Grid Margin="0,8,0,0" ColumnDefinitions="80,*,40">
+                            <TextBlock Classes="field" Text="Margen" ToolTip.Tip="Distancia que se deja libre desde el borde de la pantalla"/>
+                            <Slider Name="MarginSlider" Grid.Column="1" Minimum="0" Maximum="15" SmallChange="1" LargeChange="2"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Slider_Changed"/>
+                            <TextBlock Name="MarginText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                        </Grid>
+                        <CheckBox Name="LabelCheck" Content="Mostrar la etiqueta (CORO / la cita)" Margin="0,10,0,0"
+                                  IsCheckedChanged="Check_Changed"/>
+                        <Grid Margin="0,8,0,0" ColumnDefinitions="80,*,40">
+                            <TextBlock Classes="field" Text="Etiqueta"
+                                       ToolTip.Tip="Tamaño de la etiqueta (CORO / la cita). 100 % es el tamaño de siempre"/>
+                            <Slider Name="LabelSizeSlider" Grid.Column="1" Minimum="50" Maximum="300" SmallChange="5" LargeChange="25"
+                                    IsSnapToTickEnabled="True" TickFrequency="5" ValueChanged="Slider_Changed"/>
+                            <TextBlock Name="LabelSizeText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <RadioButton Name="LabLeft" Content="Izquierda" Tag="Left" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="LabCenter" Content="Centro" Tag="Center" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="LabRight" Content="Derecha" Tag="Right" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Name="LabAbove" Content="Arriba de la letra" Tag="Above" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="LabBelow" Content="Abajo de la letra" Tag="Below" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                        </StackPanel>
+
+                        <!-- Escondido hasta que se toca: la libertad total del recuadro -->
+                        <TextBlock Name="BoxToggle" Classes="section" Text="▸  Configuración extra del recuadro"
+                                   Cursor="Hand" Background="Transparent"
+                                   PointerReleased="BoxToggle_PointerReleased"
+                                   ToolTip.Tip="Fondo, degradé, borde, esquinas y desenfoque del recuadro, con todo lo que quieras"/>
+                        <StackPanel Name="BoxPanel" IsVisible="False">
+                            <TextBlock Classes="field" TextWrapping="Wrap" Margin="0,0,0,6"
+                                       Text="«Según la placa» deja el recuadro como lo dibuja la placa elegida. Cualquier otra opción lo reemplaza por el tuyo, con el color y la opacidad de «Colores»."/>
+                            <WrapPanel>
+                                <RadioButton Name="BoxAuto" Content="Según la placa" Tag="Auto" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                                <RadioButton Name="BoxNone" Content="Sin recuadro" Tag="None" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                                <RadioButton Name="BoxColor" Content="Color liso" Tag="Color" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                                <RadioButton Name="BoxGradient" Content="Degradé a transparente" Tag="Gradient" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            </WrapPanel>
+                            <StackPanel Name="BoxOptions">
+                                <Grid Name="BoxAngleRow" Margin="0,4,0,0" ColumnDefinitions="110,*,40">
+                                    <TextBlock Classes="field" Text="Dirección"
+                                               ToolTip.Tip="Hacia dónde se desvanece el degradé: 0° hacia arriba, 90° hacia la derecha, 180° hacia abajo, 270° hacia la izquierda"/>
+                                    <Slider Name="BoxAngleSlider" Grid.Column="1" Minimum="0" Maximum="345" SmallChange="15" LargeChange="45"
+                                            IsSnapToTickEnabled="True" TickFrequency="15" ValueChanged="Slider_Changed"/>
+                                    <TextBlock Name="BoxAngleText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,8,0,0" ColumnDefinitions="110,*,40">
+                                    <TextBlock Classes="field" Text="Grosor del borde"/>
+                                    <Slider Name="BoxBorderSlider" Grid.Column="1" Minimum="0" Maximum="20" SmallChange="1" LargeChange="2"
+                                            IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Slider_Changed"/>
+                                    <TextBlock Name="BoxBorderText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                                </Grid>
+                                <StackPanel Name="BoxBorderColorRow" Orientation="Horizontal" Margin="0,6,0,0">
+                                    <TextBlock Classes="field" Text="Color del borde" Width="110"/>
+                                    <Button Name="BoxBorderColorButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="BoxBorder"/>
+                                </StackPanel>
+                                <Grid Margin="0,8,0,0" ColumnDefinitions="110,*,40">
+                                    <TextBlock Classes="field" Text="Esquinas"/>
+                                    <Slider Name="BoxRadiusSlider" Grid.Column="1" Minimum="0" Maximum="80" SmallChange="1" LargeChange="10"
+                                            IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Slider_Changed"/>
+                                    <TextBlock Name="BoxRadiusText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,8,0,0" ColumnDefinitions="110,*,40">
+                                    <TextBlock Classes="field" Text="Espacio adentro"
+                                               ToolTip.Tip="Aire entre el borde del recuadro y la letra. 100 % es el de siempre"/>
+                                    <Slider Name="BoxPaddingSlider" Grid.Column="1" Minimum="0" Maximum="250" SmallChange="5" LargeChange="25"
+                                            IsSnapToTickEnabled="True" TickFrequency="5" ValueChanged="Slider_Changed"/>
+                                    <TextBlock Name="BoxPaddingText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,8,0,0" ColumnDefinitions="110,*,40">
+                                    <TextBlock Classes="field" Text="Desenfoque"
+                                               ToolTip.Tip="Desenfoca lo que hay detrás del recuadro (la cámara). Se nota con una opacidad baja"/>
+                                    <Slider Name="BoxBlurSlider" Grid.Column="1" Minimum="0" Maximum="40" SmallChange="1" LargeChange="5"
+                                            IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Slider_Changed"/>
+                                    <TextBlock Name="BoxBlurText" Grid.Column="2" Classes="field" TextAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock Classes="section" Text="Fondo fijo"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Name="BgNone" Content="Transparente" Tag="None" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="BgColor" Content="Color" Tag="Color" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                            <RadioButton Name="BgFile" Content="Imagen o video…" Tag="File" Theme="{StaticResource Choice}" IsCheckedChanged="Choice_Changed"/>
+                        </StackPanel>
+                        <StackPanel Name="BgColorRow" Orientation="Horizontal">
+                            <TextBlock Classes="field" Text="Color del fondo" Width="100"/>
+                            <Button Name="BgColorButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Background"/>
+                        </StackPanel>
+                        <StackPanel Name="BgFileRow" Orientation="Horizontal">
+                            <Button Name="PickFileButton" Content="Elegir archivo…" Theme="{StaticResource DarkButton}" Padding="10,5" FontSize="11"
+                                    Click="PickFile_Click"/>
+                            <TextBlock Name="BgFileName" Classes="field" Margin="10,0,0,0"
+                                       MaxWidth="240" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <TextBlock Classes="field" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Text="El fondo queda fijo detrás de la letra mientras la transmisión esté prendida. Un video va en bucle y sin sonido."/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Vista previa: en la Mac, en el navegador -->
+            <Grid Grid.Column="2" RowDefinitions="Auto,*">
+                <TextBlock Classes="field" Text="Vista previa" Margin="0,0,0,6"/>
+                <Border Grid.Row="1" Background="#0B0D12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        CornerRadius="6">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420" Margin="20">
+                        <TextBlock Name="PreviewNote" Foreground="{StaticResource MutedBrush}" FontSize="13"
+                                   TextAlignment="Center" TextWrapping="Wrap"/>
+                        <Button Name="BrowserButton" Content="Ver en el navegador" Theme="{StaticResource DarkButton}"
+                                Padding="14,8" Margin="0,14,0,0" HorizontalAlignment="Center"
+                                Click="Browser_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Botones -->
+        <DockPanel Grid.Row="2" Margin="0,14,0,0">
+            <Button Name="DefaultsButton" DockPanel.Dock="Left" Content="Volver a los de fábrica" Theme="{StaticResource DarkButton}"
+                    Padding="14,8" Click="Defaults_Click"
+                    ToolTip.Tip="Sólo de la pestaña que tenés abierta"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True" Padding="20,8"
+                        Click="Cancel_Click"/>
+                <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" IsDefault="True"
+                        Click="Save_Click" Padding="20,8" Margin="8,0,0,0"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
