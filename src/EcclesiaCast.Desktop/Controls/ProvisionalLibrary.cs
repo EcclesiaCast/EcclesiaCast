@@ -3,32 +3,26 @@ using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using EcclesiaCast.Core.Bible;
-using EcclesiaCast.Core.Media;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Controls;
 
 /// <summary>
-/// PROVISORIO. What is left of the lists of the old test window (batch 13),
-/// inside the Bible tab of the library so the Mac can still be tried out: the
-/// Bible, the slides and the background videos. The songs have their real tab
-/// since batch 20a. Every button is a command of <see cref="MainViewModel"/>
-/// and every list one of its collections, with no logic of its own; its look
-/// does not matter. Nothing is added to it: the slides leave with the real
-/// grid (20b) and the rest with the Bible tab and the media bar (21).
+/// PROVISORIO. The Bible of the old test window (batch 13), inside the Bible
+/// tab of the library so the Mac can still be tried out. The songs and the
+/// slides have their real blocks since batch 20. Every button is a command of
+/// <see cref="MainViewModel"/> and every list one of its collections, with no
+/// logic of its own; its look does not matter. Nothing is added to it: it
+/// leaves with the real Bible tab (21).
 /// </summary>
 public sealed class ProvisionalLibrary : UserControl
 {
     private readonly MainViewModel _vm;
-    private readonly ListBox _slides;
     private readonly ListBox _books;
-    private readonly ListBox _videos;
     private readonly ComboBox _versions;
-    private readonly ComboBox _mediaTabs;
     private readonly WrapPanel _chapters = new();
     private readonly WrapPanel _verses = new();
 
@@ -36,7 +30,6 @@ public sealed class ProvisionalLibrary : UserControl
     {
         _vm = vm;
 
-        // ── Biblia ───────────────────────────────────────────────
         _versions = new ComboBox
         {
             ItemsSource = vm.BibleVersionOptions,
@@ -66,49 +59,6 @@ public sealed class ProvisionalLibrary : UserControl
         vm.BibleChapters.CollectionChanged += (_, _) => FillChapters();
         vm.BibleVerses.CollectionChanged += (_, _) => FillVerses();
 
-        // ── Diapositivas ─────────────────────────────────────────
-        _slides = new ListBox
-        {
-            Height = 200,
-            ItemsSource = vm.Slides,
-            ItemTemplate = new FuncDataTemplate<SlideItemViewModel>((slide, _) => new TextBlock
-            {
-                Text = slide is null ? "" : $"{slide.Label}  {slide.PreviewText}",
-                TextWrapping = TextWrapping.Wrap,
-                MaxHeight = 60,
-            }),
-        };
-        _slides.DoubleTapped += (_, _) => ProjectSelectedSlide();
-        _slides.KeyDown += (_, e) =>
-        {
-            if (e.Key == Key.Enter)
-                ProjectSelectedSlide();
-        };
-
-        var slideButtons = new WrapPanel();
-        slideButtons.Children.Add(Command("◀ Anterior", vm.PreviousSlideCommand));
-        slideButtons.Children.Add(Command("Siguiente ▶", vm.NextSlideCommand));
-        slideButtons.Children.Add(Command("Proyectar la elegida", null, ProjectSelectedSlide));
-
-        // ── Videos de fondo (las pestañas de la biblioteca) ──────
-        _mediaTabs = new ComboBox { ItemsSource = vm.MediaTabs, HorizontalAlignment = HorizontalAlignment.Stretch };
-        _mediaTabs.SelectionChanged += (_, _) =>
-        {
-            if (_mediaTabs.SelectedItem is string tab && tab != vm.SelectedMediaTab)
-                vm.SelectedMediaTab = tab;
-        };
-        _videos = new ListBox
-        {
-            Height = 140,
-            ItemTemplate = new FuncDataTemplate<MediaItem>((item, _) => new TextBlock { Text = item?.Name }),
-        };
-        FillVideos();
-        vm.MediaItems.CollectionChanged += (_, _) => FillVideos();
-
-        var backgroundButtons = new WrapPanel();
-        backgroundButtons.Children.Add(Command("Usar de fondo", null, () => Run(vm.ApplyBackgroundCommand, _videos.SelectedItem)));
-        backgroundButtons.Children.Add(Command("Sacar el fondo", vm.ClearBackgroundCommand));
-
         var all = new StackPanel { Margin = new Thickness(10, 0, 10, 10) };
         all.Children.Add(Label("Biblia"));
         all.Children.Add(_versions);
@@ -117,13 +67,6 @@ public sealed class ProvisionalLibrary : UserControl
         all.Children.Add(_chapters);
         all.Children.Add(Label("Versículo"));
         all.Children.Add(_verses);
-        all.Children.Add(Label("Diapositivas (doble clic o Enter para proyectar)"));
-        all.Children.Add(slideButtons);
-        all.Children.Add(_slides);
-        all.Children.Add(Label("Video de fondo (de la biblioteca)"));
-        all.Children.Add(_mediaTabs);
-        all.Children.Add(_videos);
-        all.Children.Add(backgroundButtons);
         Content = new ScrollViewer { Content = all };
 
         vm.PropertyChanged += OnViewModelChanged;
@@ -133,23 +76,13 @@ public sealed class ProvisionalLibrary : UserControl
 
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e) => SyncFromViewModel();
 
-    /// <summary>What the view model says, shown back: the choices made and the slide that is live.</summary>
+    /// <summary>What the view model says, shown back: the choices made.</summary>
     private void SyncFromViewModel()
     {
         if (!Equals(_books.SelectedItem, _vm.SelectedBibleBook))
             _books.SelectedItem = _vm.SelectedBibleBook;
-        if (!Equals(_mediaTabs.SelectedItem, _vm.SelectedMediaTab))
-            _mediaTabs.SelectedItem = _vm.SelectedMediaTab;
         if (!ReferenceEquals(_versions.SelectedItem, _vm.SelectedBibleVersionOption))
             _versions.SelectedItem = _vm.SelectedBibleVersionOption;
-        if (_vm.LiveSlideIndex >= 0 && _vm.LiveSlideIndex < _vm.Slides.Count)
-            _slides.SelectedIndex = _vm.LiveSlideIndex;
-    }
-
-    private void ProjectSelectedSlide()
-    {
-        if (_slides.SelectedItem is SlideItemViewModel slide)
-            Run(_vm.ProjectSlideCommand, slide);
     }
 
     private void FillChapters()
@@ -166,31 +99,12 @@ public sealed class ProvisionalLibrary : UserControl
             _verses.Children.Add(Small(verse.Number.ToString(), () => Run(_vm.SelectVerseCommand, verse)));
     }
 
-    private void FillVideos()
-    {
-        var keep = _videos.SelectedItem;
-        _videos.ItemsSource = _vm.MediaItems.Where(m => m.Type == MediaType.Video).ToList();
-        _videos.SelectedItem = keep;
-    }
-
     // ── Piezas ───────────────────────────────────────────────────
 
     private static void Run(ICommand command, object? parameter)
     {
         if (command.CanExecute(parameter))
             command.Execute(parameter);
-    }
-
-    private static Button Command(string text, ICommand? command, Action? action = null)
-    {
-        var button = new Button { Content = text, Margin = new Thickness(0, 0, 6, 6) };
-        button.Click += (_, _) =>
-        {
-            if (command is not null)
-                Run(command, null);
-            action?.Invoke();
-        };
-        return button;
     }
 
     private static Button Small(string text, Action action)

@@ -59,12 +59,14 @@ public sealed partial class MainWindow : Window
             _vm.PropertyChanged -= OnViewModelChanged;
         _vm = vm;
         BibleHost.Children.Clear();
+        MediaBody.Children.Clear();
         if (vm is null)
             return;
 
         vm.IsOutputMerged = _layout.Plan().OutputMerged;
         vm.PropertyChanged += OnViewModelChanged;
         BibleHost.Children.Add(new ProvisionalLibrary(vm));
+        MediaBody.Children.Add(new ProvisionalMedia(vm));
         AddCommandKeys(vm);
     }
 

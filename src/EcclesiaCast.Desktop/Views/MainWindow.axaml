@@ -4,9 +4,10 @@
   splitters and the row of the media bar) and the status bar. Where each block
   goes is decided by MainLayout (shared with Windows); this window only puts
   the plan on its grids (MainWindow.Layout.cs). The songs tab and the playlist
-  are here since batch 20a. The places still to come are their panels with
-  their titles, empty; the Bible tab holds what is left of the provisional
-  lists (Controls/ProvisionalLibrary) until batches 20b and 21.
+  are here since batch 20a and the slide grid since 20b. The places still to
+  come (batch 21) hold what is left of the provisional lists: the Bible in its
+  tab (Controls/ProvisionalLibrary) and the background videos in the media bar
+  (Controls/ProvisionalMedia).
 -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
