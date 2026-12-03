@@ -123,6 +123,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la versión de Mac, «Copiar instrucciones para una IA» (ayuda de formatos de Biblias) y
   «Abrir ubicación del archivo» (propiedades de un medio) llevan su signo dibujado de un solo
   color, como en Windows, y no el emoji de colores de la Mac.
+- En la versión de Mac, al buscar otra cosa en Pixabay se dejan de bajar las miniaturas de la
+  búsqueda anterior, así las nuevas aparecen antes con internet lento. «Ver más resultados» no
+  corta nada. Los botones que muestran sólo un dibujo o un color tienen nombre para el lector de
+  pantalla (VoiceOver).
 
 ## [1.5.0] - 2026-11-26
 
