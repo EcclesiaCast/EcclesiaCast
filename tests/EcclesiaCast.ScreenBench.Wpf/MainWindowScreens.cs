@@ -52,7 +52,16 @@ internal static class MainWindowScreens
             vm.LyricsSearchText = MainWindowSamples.LyricsWords;
         }), SlidesWidth);
         yield return ("principal-diapositivas-vacia", () => Slides(songs: false), SlidesWidth);
+        // Batch 21a: the Bible tab and its tools over the grid. The grid of
+        // books takes a library width of its own (MainLayout.BibleGridWidth).
+        yield return ("principal-biblia", () => Library(MainWindowSamples.OpenBibleList), LeftWidth);
+        yield return ("principal-biblia-grilla", () => Library(MainWindowSamples.OpenBibleGrid), BibleGridWidth);
+        yield return ("principal-biblia-busqueda", () => Library(MainWindowSamples.SearchBible), LeftWidth);
+        yield return ("principal-biblia-versiones", () => Library(MainWindowSamples.OpenBibleVersions), LeftWidth);
+        yield return ("principal-diapositivas-biblia", () => Slides(MainWindowSamples.OpenBibleList), SlidesWidth);
     }
+
+    private const double BibleGridWidth = 420;
 
     /// <summary>The width of the centre column in a window of 1280, and the height the grid is drawn at (the same in Avalonia).</summary>
     private const double SlidesWidth = 658;

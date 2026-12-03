@@ -44,6 +44,15 @@ internal sealed class MainWindowSamples : IDisposable
     /// <summary>The time of the sample video, for the controls under LIVE.</summary>
     public const string VideoTime = "0:42 / 3:10";
 
+    /// <summary>The second Bible of the sample (batch 21a).</summary>
+    public const string SecondVersionName = "Sagradas Escrituras 1569";
+
+    /// <summary>Words of two verses of the toy Bible, for the search by text (batch 21a).</summary>
+    public const string BibleWords = "?mundo";
+
+    /// <summary>Where the program keeps the history of the Bible (MainViewModel's «bible.history»).</summary>
+    private const string BibleHistoryKey = "bible.history";
+
     private readonly string _folder;
     private readonly IPlatformPaths? _pathsBefore;
     private readonly IVideoEngine? _videoBefore;
@@ -86,14 +95,36 @@ internal sealed class MainWindowSamples : IDisposable
         Songs.Save(Song("Sublime gracia", "John Newton",
             ("Estrofa", "Sublime gracia del Señor\nque a mí, pecador, salvó")));
 
-        var bible = new BibleRepository(Database).Import("Reina-Valera 1909", "RV1909", "es", new ParsedBible(
+        var bibles = new BibleRepository(Database);
+        var bible = bibles.Import("Reina-Valera 1909", "RV1909", "es", new ParsedBible(
         [
+            new ParsedBook(1, "Génesis",
+            [
+                new ParsedVerse(1, 1, "En el principio crió Dios los cielos y la tierra."),
+                new ParsedVerse(1, 2, "Y la tierra estaba desadornada y vacía."),
+                new ParsedVerse(2, 1, "Y fueron acabados los cielos y la tierra."),
+            ]),
             new ParsedBook(43, "Juan",
             [
+                new ParsedVerse(1, 1, "En el principio era el Verbo."),
                 new ParsedVerse(3, 16, "Porque de tal manera amó Dios al mundo."),
                 new ParsedVerse(3, 17, "Porque no envió Dios á su Hijo para que condene al mundo."),
                 new ParsedVerse(3, 18, "El que en él cree, no es condenado."),
             ]),
+        ]));
+        // A second version, for the opened list with two of them active (batch 21a).
+        bibles.Import(SecondVersionName, "SE1569", "es", new ParsedBible(
+        [
+            new ParsedBook(43, "Juan",
+            [
+                new ParsedVerse(3, 16, "Porque de tal manera amó Dios al mundo."),
+            ]),
+        ]));
+        // Two verses projected before, newest first (the history of the Bible).
+        Settings.Set(BibleHistoryKey, BibleHistoryList.Serialize(
+        [
+            new BibleHistoryEntry(43, 3, 16, null, bible.Id, "RV1909", null, new DateTimeOffset(2026, 12, 6, 10, 30, 0, TimeSpan.Zero)),
+            new BibleHistoryEntry(1, 1, 1, 2, bible.Id, "RV1909", null, new DateTimeOffset(2026, 12, 6, 10, 20, 0, TimeSpan.Zero)),
         ]));
 
         var video = Path.Combine(_folder, "Olas.mp4");
@@ -269,6 +300,48 @@ internal sealed class MainWindowSamples : IDisposable
         vm.PlaybackPositionSeconds = 42;
         vm.PlaybackTimeText = VideoTime;
         vm.OutputVolume = 80;
+    }
+
+    // ── La Biblia (tanda 21a): lo mismo en los dos bancos ─────────
+
+    /// <summary>The Bible tab with the books as a list, Juan and its chapter 3 chosen.</summary>
+    public static void OpenBibleList(MainViewModel vm)
+    {
+        vm.ShowBibleTabCommand.Execute(null);
+        ChooseJohnThree(vm);
+    }
+
+    /// <summary>The same with the books as coloured tiles and the chapters open.</summary>
+    public static void OpenBibleGrid(MainViewModel vm)
+    {
+        vm.ShowBibleTabCommand.Execute(null);
+        if (!vm.IsBibleGridView)
+            vm.ToggleBibleViewCommand.Execute(null);
+        vm.BibleChaptersOpen = true;
+        ChooseJohnThree(vm);
+    }
+
+    /// <summary>A search by text with two verses found.</summary>
+    public static void SearchBible(MainViewModel vm)
+    {
+        vm.ShowBibleTabCommand.Execute(null);
+        vm.BibleQuery = BibleWords;
+    }
+
+    /// <summary>The versions opened, one row each, with both active.</summary>
+    public static void OpenBibleVersions(MainViewModel vm)
+    {
+        vm.ShowBibleTabCommand.Execute(null);
+        vm.IsBibleVersionsExpanded = true;
+        foreach (var option in vm.BibleVersionOptions)
+            option.IsSelected = true;
+    }
+
+    /// <summary>Juan 3 in the first version: the chapter the pictures and the tests show.</summary>
+    public static void ChooseJohnThree(MainViewModel vm)
+    {
+        vm.SelectedBibleBook = vm.BibleBooksAvailable.First(b => b.Number == 43);
+        vm.SelectChapterCommand.Execute(vm.BibleChapters.First(c => c.Number == 3));
     }
 
     public void Dispose()

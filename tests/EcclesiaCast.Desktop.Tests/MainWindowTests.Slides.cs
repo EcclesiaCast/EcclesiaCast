@@ -13,6 +13,7 @@ using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.ViewModels;
+using EcclesiaCast.ScreenSamples;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -216,8 +217,7 @@ public sealed partial class MainWindowTests
         Assert.True(InGrid<StackPanel>(open, "UnlockedFace").IsVisible);
         Assert.False(InGrid<StackPanel>(open, "LockedFace").IsVisible);
 
-        open.Vm.SelectedBibleBook = open.Vm.BibleBooksAvailable.Single();
-        open.Vm.SelectChapterCommand.Execute(open.Vm.BibleChapters.Single());
+        MainWindowSamples.ChooseJohnThree(open.Vm);
         ScreenBenchTests.Settle();
         Assert.False(InGrid<DockPanel>(open, "SongToolsBar").IsVisible);
     }
@@ -274,8 +274,7 @@ public sealed partial class MainWindowTests
     public void A_verse_offers_the_playlist_and_the_menu_key_opens_it_too()
     {
         using var open = new OpenWindow();
-        open.Vm.SelectedBibleBook = open.Vm.BibleBooksAvailable.Single();
-        open.Vm.SelectChapterCommand.Execute(open.Vm.BibleChapters.Single());
+        MainWindowSamples.ChooseJohnThree(open.Vm);
         var index = open.Vm.Slides.ToList().FindIndex(s => s.Label == "3:17");
 
         CardOf(open, index).RaiseEvent(new ContextRequestedEventArgs());
