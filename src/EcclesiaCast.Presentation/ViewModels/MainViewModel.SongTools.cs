@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Presentation.Services;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -278,6 +279,28 @@ public sealed partial class MainViewModel
     /// <summary>Esc in the box: the search is cleared.</summary>
     [RelayCommand]
     private void ClearLyricsSearch() => LyricsSearchText = string.Empty;
+
+    /// <summary>A key typed in the box (see <see cref="LyricsSearchKeys"/>); true when the box took it.</summary>
+    public bool PressLyricsSearchKey(LyricsSearchKey key, bool withoutModifiers, bool onlyShift)
+    {
+        switch (LyricsSearchKeys.For(key, withoutModifiers, onlyShift, LyricsSearchText.Length == 0))
+        {
+            case LyricsSearchAction.Project:
+                ProjectLyricsMatch();
+                return true;
+            case LyricsSearchAction.Next:
+                NextLyricsMatch();
+                return true;
+            case LyricsSearchAction.Previous:
+                PreviousLyricsMatch();
+                return true;
+            case LyricsSearchAction.Clear:
+                ClearLyricsSearch();
+                return true;
+            default:
+                return false;
+        }
+    }
 
     /// <summary>
     /// After the grid is filled again: a new song starts with an empty box; the

@@ -33,6 +33,8 @@ public sealed class ViewModelWorld : IDisposable
 
     public IBibleRepository Bibles { get; }
 
+    public IMediaRepository Media { get; }
+
     public ViewModelWorld()
     {
         Directory.CreateDirectory(_root);
@@ -44,6 +46,7 @@ public sealed class ViewModelWorld : IDisposable
         Settings = new SqliteSettingsStore(_dbPath);
         Songs = new SongRepository(_dbPath);
         Bibles = new BibleRepository(_dbPath);
+        Media = new MediaRepository(_dbPath);
         Logos = new LogoRepository(_dbPath);
         Themes = new ThemeRepository(_dbPath);
         ThemeSeeder.EnsureDefaults(Themes, Settings);
@@ -80,7 +83,7 @@ public sealed class ViewModelWorld : IDisposable
             themeManager: Stub.Of<IThemeManagerDialog>(),
             songDesigner: Stub.Of<ISongDesigner>(),
             quickTextEditor: Stub.Of<IQuickTextEditor>(),
-            media: new MediaRepository(_dbPath),
+            media: Media,
             mediaInspector: Stub.Of<IMediaInspector>(),
             playlists: new PlaylistRepository(_dbPath),
             youTube: Stub.Of<IYouTubeBrowser>(),

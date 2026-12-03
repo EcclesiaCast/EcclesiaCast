@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Media;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Presentation.Tests;
@@ -27,5 +28,59 @@ public sealed class LibraryMenusTests
              "Elegir archivos sueltos de texto o de ProPresenter"],
             items.Select(r => r.ToolTip));
         Assert.All(items, r => Assert.True(r.IsEnabled && !r.Checkable));
+    }
+
+    [Fact]
+    public void With_no_backgrounds_the_background_menu_says_where_to_get_them()
+    {
+        using var world = new ViewModelWorld();
+        var vm = world.Build();
+
+        var rows = LibraryMenus.SongBackground(vm);
+
+        Assert.Equal(
+            ["Usar el fondo que está en pantalla", "Quitar el fondo propio", "",
+             "No hay fondos en la biblioteca todavía (Fondos → Bajar más fondos…)"],
+            rows.Select(r => r.Header));
+        Assert.Same(vm.UseCurrentBackgroundForSongCommand, rows[0].Command);
+        Assert.Equal("La imagen o el video que se ve ahora pasa a ser el fondo de esta canción", rows[0].ToolTip);
+        Assert.Same(vm.RemoveSongBackgroundCommand, rows[1].Command);
+        Assert.False(rows[1].IsEnabled);
+        Assert.False(rows[3].IsEnabled);
+        Assert.Null(rows[3].Rows);
+    }
+
+    [Fact]
+    public void The_backgrounds_are_listed_by_tab_with_what_goes_on_top_marked()
+    {
+        using var world = new ViewModelWorld();
+        var loop = world.Media.Add(new MediaItem { Name = "Cielo_azul", Type = MediaType.Image, Category = "Fondos" });
+        world.Media.Add(new MediaItem
+        {
+            Name = "Aviso", Type = MediaType.Video, Category = "Fondos", Behavior = MediaBehavior.Foreground,
+        });
+        for (var i = 0; i < LibraryMenus.BackgroundsPerTab + 5; i++)
+            world.Media.Add(new MediaItem { Name = $"Anuncio {i:00}", Type = MediaType.Image, Category = "Anuncios" });
+        world.Settings.Set("media.tab.anuncios.rule", new MediaTabRule(MediaTabMode.Foreground, false).ToSetting());
+        var vm = world.Build();
+
+        var choices = LibraryMenus.BibleBackground(vm)[^1];
+
+        Assert.Equal("Elegir un fondo de la biblioteca", choices.Header);
+        var tabs = choices.Rows!;
+        Assert.Equal(["Anuncios", "Fondos"], tabs.Select(t => t.Header).Order());
+        var ads = tabs.Single(t => t.Header == "Anuncios");
+        Assert.True(ads.OnTop && ads.IsName);
+        // The tab is marked, so its media are not; and the list has a limit.
+        Assert.Equal(LibraryMenus.BackgroundsPerTab, ads.Rows!.Count);
+        Assert.All(ads.Rows!, r => Assert.False(r.OnTop));
+
+        var backgrounds = tabs.Single(t => t.Header == "Fondos");
+        Assert.False(backgrounds.OnTop);
+        var sky = backgrounds.Rows!.Single(r => r.Header == "Cielo_azul");
+        Assert.True(sky.IsName && !sky.OnTop);
+        Assert.Same(vm.UseMediaAsBibleBackgroundCommand, sky.Command);
+        Assert.Equal(loop.Id, Assert.IsType<MediaItem>(sky.CommandParameter).Id);
+        Assert.True(backgrounds.Rows!.Single(r => r.Header == "Aviso").OnTop);
     }
 }

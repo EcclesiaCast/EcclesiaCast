@@ -1879,44 +1879,15 @@
                                             <Button Command="{Binding DataContext.ProjectSlideCommand, ElementName=SlideGrid}"
                                                     CommandParameter="{Binding}"
                                                     Cursor="Hand"
-                                                    Tag="{Binding DataContext, ElementName=SlideGrid}"
                                                     ContextMenuOpening="SlideCard_ContextMenuOpening"
                                                     PreviewMouseLeftButtonDown="SlideCard_PreviewMouseLeftButtonDown"
                                                     PreviewMouseMove="SlideCard_PreviewMouseMove"
                                                     AutomationProperties.Name="{Binding Label}"
                                                     AutomationProperties.HelpText="{Binding PreviewText}"
                                                     ToolTip="{Binding CardToolTip}">
+                                                <!-- Sus filas las pone el código al abrirse (SlideMenus) -->
                                                 <Button.ContextMenu>
-                                                    <ContextMenu>
-                                                        <MenuItem Header="Editar canción (diseño)"
-                                                                  Command="{Binding PlacementTarget.Tag.EditSongDesignCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                        <MenuItem Header="Edición rápida (solo texto)"
-                                                                  Command="{Binding PlacementTarget.Tag.QuickEditSlideCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                        <MenuItem Header="Editar como texto plano (canción)"
-                                                                  Command="{Binding PlacementTarget.Tag.EditSongAsTextCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                        <MenuItem Header="Tema de esta canción…"
-                                                                  Command="{Binding PlacementTarget.Tag.EditSongThemeCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                        <Separator/>
-                                                        <MenuItem Header="Copiar"
-                                                                  Command="{Binding PlacementTarget.Tag.CopySlideCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                        <MenuItem Header="Pegar"
-                                                                  Command="{Binding PlacementTarget.Tag.PasteSlideCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                        <MenuItem Header="Duplicar"
-                                                                  Command="{Binding PlacementTarget.Tag.DuplicateSlideCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                        <MenuItem Header="Nueva diapositiva después de esta…"
-                                                                  Command="{Binding PlacementTarget.Tag.NewSlideCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                        <Separator/>
-                                                        <MenuItem Header="Eliminar"
-                                                                  Command="{Binding PlacementTarget.Tag.DeleteSlideCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                    </ContextMenu>
+                                                    <ContextMenu/>
                                                 </Button.ContextMenu>
                                                 <Button.Template>
                                                     <ControlTemplate TargetType="Button">

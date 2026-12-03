@@ -217,6 +217,12 @@ public partial class MainWindow : Window, Views.ISettingsHost
             Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
         };
 
+        AddRows(menu, rows);
+        return menu;
+    }
+
+    private static void AddRows(ItemsControl menu, IReadOnlyList<MenuRow> rows)
+    {
         foreach (var row in rows)
         {
             if (row.Kind == MenuRowKind.Separator)
@@ -233,7 +239,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
             var item = new MenuItem
             {
-                Header = row.Header,
+                Header = HeaderOf(row),
                 IsCheckable = row.Checkable,
                 IsChecked = row.IsChecked,
                 Command = row.Command,
@@ -245,10 +251,26 @@ public partial class MainWindow : Window, Views.ISettingsHost
                 item.Click += (_, _) => click();
             if (row.ToolTip is { } tip)
                 item.ToolTip = tip;
+            if (row.Rows is { } inside)
+                AddRows(item, inside);
             menu.Items.Add(item);
         }
+    }
 
-        return menu;
+    /// <summary>
+    /// What a row shows: what goes on top of everything carries the same icon
+    /// as its tab, and the <c>_</c> of a name is doubled so it is not taken for
+    /// the row's key.
+    /// </summary>
+    private static object HeaderOf(MenuRow row)
+    {
+        if (!row.OnTop)
+            return row.IsName ? row.Header.Replace("_", "__") : row.Header;
+
+        var header = new StackPanel { Orientation = Orientation.Horizontal, ToolTip = Core.Media.OnTopIcon.Explanation };
+        header.Children.Add(new TextBlock { Text = row.Header, Margin = new Thickness(0, 0, 6, 0) });
+        header.Children.Add(Controls.OnTopMark.Create(11));
+        return header;
     }
 
     // ── Errores que se ven ───────────────────────────────────────
@@ -1463,7 +1485,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
         var layer = AdornerLayer.GetAdornerLayer(SlidesScroll);
         _slideDragAdorner = new SlideDragAdorner(SlidesScroll, card, (Brush)FindResource("AccentBrush"));
         layer?.Add(_slideDragAdorner);
-        card.Opacity = 0.35;
+        card.Opacity = SlideGestures.CarriedCardOpacity;
 
         try
         {
@@ -1478,64 +1500,18 @@ public partial class MainWindow : Window, Views.ISettingsHost
         }
     }
 
-    /// <summary>
-    /// «🖼 Fondo» over the slides: use the background on the screen as the
-    /// song's own, or take it away. Choosing one from the media bar is a right
-    /// click on its card, which the last line says.
-    /// </summary>
+    /// <summary>«🖼 Fondo» over the slides: the song's own background.</summary>
     private void SongBackgroundButton_Click(object sender, RoutedEventArgs e)
     {
-        if (DataContext is not MainViewModel vm || sender is not FrameworkElement anchor)
-            return;
-
-        var menu = new ContextMenu
-        {
-            PlacementTarget = anchor,
-            Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
-        };
-        menu.Items.Add(new MenuItem
-        {
-            Header = "Usar el fondo que está en pantalla",
-            Command = vm.UseCurrentBackgroundForSongCommand,
-            ToolTip = "La imagen o el video que se ve ahora pasa a ser el fondo de esta canción",
-        });
-        menu.Items.Add(new MenuItem
-        {
-            Header = "Quitar el fondo propio",
-            Command = vm.RemoveSongBackgroundCommand,
-            IsEnabled = vm.SongHasOwnBackground,
-        });
-        menu.Items.Add(new Separator());
-        AddBackgroundChoices(menu, vm, vm.UseMediaAsSongBackgroundCommand);
-        menu.IsOpen = true;
+        if (DataContext is MainViewModel vm && sender is FrameworkElement anchor)
+            OpenRows(anchor, LibraryMenus.SongBackground(vm));
     }
 
     /// <summary>The button «🖼 Biblia: …» over the slides: the Bible's own background.</summary>
     private void BibleBackgroundButton_Click(object sender, RoutedEventArgs e)
     {
-        if (DataContext is not MainViewModel vm || sender is not FrameworkElement anchor)
-            return;
-
-        var menu = new ContextMenu
-        {
-            PlacementTarget = anchor,
-            Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
-        };
-        menu.Items.Add(new MenuItem
-        {
-            Header = "Usar el fondo que está en pantalla",
-            Command = vm.UseCurrentBackgroundForBibleCommand,
-            ToolTip = "La imagen o el video que se ve ahora pasa a ser el fondo de la Biblia",
-        });
-        menu.Items.Add(new MenuItem
-        {
-            Header = "Quitar el fondo propio",
-            Command = vm.RemoveBibleBackgroundCommand,
-            IsEnabled = vm.BibleHasOwnBackground,
-        });
-        menu.Items.Add(new Separator());
-        AddBackgroundChoices(menu, vm, vm.UseMediaAsBibleBackgroundCommand);
-        menu.IsOpen = true;
+        if (DataContext is MainViewModel vm && sender is FrameworkElement anchor)
+            OpenRows(anchor, LibraryMenus.BibleBackground(vm));
     }
 
     /// <summary>Room the title and the «EN VIVO» badge keep beside the Bible's controls.</summary>
@@ -1571,47 +1547,6 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
         DockPanel.SetDock(BibleGridTools, dock);
         BibleGridTools.Margin = new Thickness(0, dock == Dock.Bottom ? 6 : 0, 0, 0);
-    }
-
-    /// <summary>«Elegir un fondo de la biblioteca»: a submenu per tab with its backgrounds, each one picks it.</summary>
-    private static void AddBackgroundChoices(ContextMenu menu, MainViewModel vm, System.Windows.Input.ICommand pick)
-    {
-        var choose = new MenuItem { Header = "Elegir un fondo de la biblioteca" };
-        // What goes on top of everything carries the same icon as its tab.
-        static object Marked(string name, bool onTop)
-        {
-            if (!onTop)
-                return name.Replace("_", "__");
-
-            var row = new StackPanel { Orientation = Orientation.Horizontal, ToolTip = Core.Media.OnTopIcon.Explanation };
-            row.Children.Add(new TextBlock { Text = name, Margin = new Thickness(0, 0, 6, 0) });
-            row.Children.Add(Controls.OnTopMark.Create(11));
-            return row;
-        }
-
-        foreach (var (tab, tabOnTop, items) in vm.BackgroundChoicesByTab())
-        {
-            var tabItem = new MenuItem { Header = Marked(tab, tabOnTop) };
-            foreach (var (media, onTop) in items.Take(60))
-            {
-                tabItem.Items.Add(new MenuItem
-                {
-                    Header = Marked(media.Name, onTop && !tabOnTop),
-                    Command = pick,
-                    CommandParameter = media,
-                });
-            }
-
-            choose.Items.Add(tabItem);
-        }
-
-        if (choose.Items.Count == 0)
-        {
-            choose.Header = "No hay fondos en la biblioteca todavía (Fondos → Bajar más fondos…)";
-            choose.IsEnabled = false;
-        }
-
-        menu.Items.Add(choose);
     }
 
     /// <summary>
@@ -1677,38 +1612,26 @@ public partial class MainWindow : Window, Views.ISettingsHost
     // ── Buscar en la letra ───────────────────────────────────────
 
     /// <summary>
-    /// Enter projects the slide found, ↓ / F3 go to the next one, ↑ to the
-    /// previous one, Esc clears the box. Handled here so F3 (Logo) and the
-    /// arrows do not reach the window while typing.
+    /// What each key does is LyricsSearchKeys'. Taken here, on the way down, so
+    /// F3 (Logo) and the arrows do not reach the window while typing.
     /// </summary>
     private void LyricsSearchBox_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (DataContext is not MainViewModel vm)
             return;
 
-        switch (e.Key)
+        LyricsSearchKey? key = e.Key switch
         {
-            case Key.Enter:
-                vm.ProjectLyricsMatchCommand.Execute(null);
-                break;
-            case Key.Down:
-            case Key.F3 when Keyboard.Modifiers == ModifierKeys.None:
-                vm.NextLyricsMatchCommand.Execute(null);
-                break;
-            case Key.Up:
-            case Key.F3 when Keyboard.Modifiers == ModifierKeys.Shift:
-                vm.PreviousLyricsMatchCommand.Execute(null);
-                break;
-            case Key.Escape:
-                if (vm.LyricsSearchText.Length == 0)
-                    return; // an empty box lets Esc do what it always does
-                vm.ClearLyricsSearchCommand.Execute(null);
-                break;
-            default:
-                return;
-        }
-
-        e.Handled = true;
+            Key.Enter => LyricsSearchKey.Enter,
+            Key.Down => LyricsSearchKey.Down,
+            Key.Up => LyricsSearchKey.Up,
+            Key.F3 => LyricsSearchKey.F3,
+            Key.Escape => LyricsSearchKey.Escape,
+            _ => null,
+        };
+        if (key is { } pressed && vm.PressLyricsSearchKey(
+                pressed, Keyboard.Modifiers == ModifierKeys.None, Keyboard.Modifiers == ModifierKeys.Shift))
+            e.Handled = true;
     }
 
     /// <summary>Scrolls the grid so the slide found is in sight.</summary>
@@ -1737,11 +1660,9 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
         // Near the top or bottom edge the grid scrolls, so a slide can be
         // carried to a place that is not in sight.
-        const double edge = 36;
-        if (pointer.Y < edge)
-            SlidesScroll.ScrollToVerticalOffset(SlidesScroll.VerticalOffset - 12);
-        else if (pointer.Y > SlidesScroll.ActualHeight - edge)
-            SlidesScroll.ScrollToVerticalOffset(SlidesScroll.VerticalOffset + 12);
+        var scroll = SlideGestures.EdgeScroll(pointer.Y, SlidesScroll.ActualHeight);
+        if (scroll != 0)
+            SlidesScroll.ScrollToVerticalOffset(SlidesScroll.VerticalOffset + scroll);
     }
 
     private void SlidesScroll_DragLeave(object sender, DragEventArgs e) =>
@@ -1756,101 +1677,42 @@ public partial class MainWindow : Window, Views.ISettingsHost
     }
 
     /// <summary>
-    /// The gap a dragged card would fall into: before the card under the
-    /// pointer when it is on that card's left half, after it on the right
-    /// half, after the last card on empty space. Also where to draw the bar
-    /// that marks it, in the grid's scroll viewer coordinates.
+    /// The gap a dragged card would fall into and the bar that marks it, in
+    /// the grid's scroll viewer coordinates (SlideGestures). This window only
+    /// says where the cards are and which one is under the pointer.
     /// </summary>
     private (int Index, Rect Bar)? SlideDropGap(DragEventArgs e)
     {
-        var count = SlideGrid.Items.Count;
-        if (count == 0)
-            return null;
+        int? hovered = e.OriginalSource is DependencyObject source
+            && ItemsControl.ContainerFromElement(SlideGrid, source) is FrameworkElement under
+                ? SlideGrid.ItemContainerGenerator.IndexFromContainer(under)
+                : null;
 
-        var index = count - 1;
-        var after = true;
-        if (e.OriginalSource is DependencyObject source
-            && ItemsControl.ContainerFromElement(SlideGrid, source) is FrameworkElement hovered)
+        var gap = SlideGestures.DropGap(SlideGrid.Items.Count, hovered, e.GetPosition(SlidesScroll).X, index =>
         {
-            index = SlideGrid.ItemContainerGenerator.IndexFromContainer(hovered);
-            after = e.GetPosition(hovered).X > hovered.ActualWidth / 2;
-        }
+            if (SlideGrid.ItemContainerGenerator.ContainerFromIndex(index) is not FrameworkElement container)
+                return null;
 
-        if (SlideGrid.ItemContainerGenerator.ContainerFromIndex(index) is not FrameworkElement container)
-            return null;
-
-        // The cards carry a 6 px margin, so the edge of the container is the
-        // middle of the gap between two cards.
-        var topLeft = container.TranslatePoint(new Point(0, 0), SlidesScroll);
-        var x = after ? topLeft.X + container.ActualWidth : topLeft.X;
-        var bar = new Rect(x - 2, topLeft.Y + 8, 4, Math.Max(0, container.ActualHeight - 16));
-        return (after ? index + 1 : index, bar);
-    }
-
-    // The card's own menu is about songs: a verse gets its own, and the
-    // chapter jump cards none.
-    private void SlideCard_ContextMenuOpening(object sender, ContextMenuEventArgs e)
-    {
-        if (sender is not FrameworkElement { DataContext: SlideItemViewModel slide } card)
-            return;
-
-        // A page of a presentation has no text to edit: only its properties.
-        if (slide.Page is { } page)
-        {
-            e.Handled = true;
-            if (DataContext is MainViewModel pageVm)
-            {
-                var pageMenu = new ContextMenu { PlacementTarget = card };
-                pageMenu.Items.Add(new MenuItem
-                {
-                    Header = "Propiedades…",
-                    Command = pageVm.InspectMediaCommand,
-                    CommandParameter = page,
-                });
-                pageMenu.IsOpen = true;
-            }
-            return;
-        }
-
-        if (slide.Verses is not null)
-        {
-            e.Handled = true;
-            if (DataContext is MainViewModel vm)
-                ShowVerseMenu(vm, card, slide);
-            return;
-        }
-
-        if (slide.SectionId == 0)
-            e.Handled = true;
-    }
-
-    /// <summary>
-    /// Right click on a verse: add it to the playlist, or add everything from
-    /// the verse on screen (or marked as next) up to this one («Juan 8:5-10»).
-    /// </summary>
-    private static void ShowVerseMenu(MainViewModel vm, FrameworkElement card, SlideItemViewModel slide)
-    {
-        var verses = slide.Verses!;
-        var menu = new ContextMenu { PlacementTarget = card };
-
-        menu.Items.Add(new MenuItem
-        {
-            Header = $"Agregar {verses.Chapter}:{verses.Numbers} a la playlist",
-            Command = vm.AddVerseSlideToPlaylistCommand,
-            CommandParameter = slide,
+            var topLeft = container.TranslatePoint(new Point(0, 0), SlidesScroll);
+            return new SlideBox(topLeft.X, topLeft.Y, container.ActualWidth, container.ActualHeight);
         });
 
-        if (vm.RangeFromLive(slide) is var (first, last))
-        {
-            menu.Items.Add(new MenuItem
-            {
-                Header = $"Agregar {verses.Chapter}:{first}-{last} a la playlist",
-                Command = vm.AddRangeToSlideToPlaylistCommand,
-                CommandParameter = slide,
-            });
-        }
+        return gap is { } found
+            ? (found.Index, new Rect(found.Bar.Left, found.Bar.Top, found.Bar.Width, found.Bar.Height))
+            : null;
+    }
 
-        menu.IsOpen = true;
+    // Which menu a card gets, if any, is SlideMenus'.
+    private void SlideCard_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: SlideItemViewModel slide, ContextMenu: { } menu })
+            return;
+
+        menu.Items.Clear();
+        if (DataContext is MainViewModel vm)
+            AddRows(menu, SlideMenus.Card(vm, slide));
+        if (menu.Items.Count == 0)
+            e.Handled = true;
     }
 
     private void ScrollSlideIntoView(int index)

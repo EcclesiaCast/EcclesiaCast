@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using EcclesiaCast.Presentation.Services;
 
 namespace EcclesiaCast.App.Controls;
 
@@ -12,8 +13,6 @@ namespace EcclesiaCast.App.Controls;
 /// </summary>
 public static class TextFit
 {
-    private const double MinFontSize = 7;
-
     /// <summary>The size the text starts from; setting it turns fitting on.</summary>
     public static readonly DependencyProperty MaxFontSizeProperty =
         DependencyProperty.RegisterAttached("MaxFontSize", typeof(double), typeof(TextFit),
@@ -98,19 +97,11 @@ public static class TextFit
         var typeface = new Typeface(text.FontFamily, text.FontStyle, text.FontWeight, text.FontStretch);
         var dpi = VisualTreeHelper.GetDpi(text).PixelsPerDip;
 
-        var size = max;
-        for (; size > MinFontSize; size -= 0.5)
+        text.FontSize = CardTextFit.Size(max, height, size => new FormattedText(
+            text.Text, CultureInfo.CurrentCulture, text.FlowDirection, typeface, size, Brushes.White, dpi)
         {
-            var formatted = new FormattedText(text.Text, CultureInfo.CurrentCulture, text.FlowDirection,
-                typeface, size, Brushes.White, dpi)
-            {
-                MaxTextWidth = width,
-                Trimming = TextTrimming.None,
-            };
-            if (formatted.Height <= height)
-                break;
-        }
-
-        text.FontSize = size;
+            MaxTextWidth = width,
+            Trimming = TextTrimming.None,
+        }.Height);
     }
 }
