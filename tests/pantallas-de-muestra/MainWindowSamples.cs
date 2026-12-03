@@ -1,7 +1,10 @@
 using System.IO;
 using System.Reflection;
 using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Displays;
+using EcclesiaCast.Core.Media;
+using EcclesiaCast.Core.Playlists;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
@@ -29,6 +32,12 @@ internal sealed class MainWindowSamples : IDisposable
     /// <summary>The song that is open, with its first slide on the output.</summary>
     public const string SongTitle = "Cuán grande es Él";
 
+    /// <summary>The playlist with one item of each kind (batch 20); it is the one chosen.</summary>
+    public const string PlaylistName = "Domingo 7 de diciembre";
+
+    /// <summary>A playlist with nothing in it.</summary>
+    public const string EmptyPlaylistName = "Reunión de jóvenes";
+
     /// <summary>The time of the sample video, for the controls under LIVE.</summary>
     public const string VideoTime = "0:42 / 3:10";
 
@@ -37,7 +46,8 @@ internal sealed class MainWindowSamples : IDisposable
     private readonly IVideoEngine? _videoBefore;
     private MainViewModel? _vm;
 
-    public MainWindowSamples()
+    /// <param name="library">False for a program with no songs and no playlist yet.</param>
+    public MainWindowSamples(bool library = true)
     {
         var (folder, database) = DesignSamples.NewLibrary();
         _folder = folder;
@@ -46,8 +56,25 @@ internal sealed class MainWindowSamples : IDisposable
         Songs = new SongRepository(database);
         Themes = new ThemeRepository(database);
         ThemeSeeder.EnsureDefaults(Themes, Settings);
+        _hasSongs = library;
 
-        Songs.Save(Song(SongTitle, "Carl Boberg",
+        if (library)
+            FillLibrary();
+
+        _pathsBefore = PathsBefore();
+        _videoBefore = PlatformServices.Video;
+    }
+
+    private readonly bool _hasSongs;
+
+    /// <summary>
+    /// Three songs, a Bible of toy with three verses, one video (a copy of the
+    /// bench's, in the temporary folder) and two playlists: one with an item of
+    /// each kind and an empty one.
+    /// </summary>
+    private void FillLibrary()
+    {
+        var song = Songs.Save(Song(SongTitle, "Carl Boberg",
             ("Estrofa 1", "Señor, mi Dios, al contemplar los cielos\nel firmamento y las estrellas mil"),
             ("Coro", "Mi corazón entona la canción:\n¡cuán grande es Él, cuán grande es Él!"),
             ("Estrofa 2", "Al recorrer los montes y los valles\ny ver las bellas flores al pasar")));
@@ -56,8 +83,58 @@ internal sealed class MainWindowSamples : IDisposable
         Songs.Save(Song("Sublime gracia", "John Newton",
             ("Estrofa", "Sublime gracia del Señor\nque a mí, pecador, salvó")));
 
-        _pathsBefore = PathsBefore();
-        _videoBefore = PlatformServices.Video;
+        var bible = new BibleRepository(Database).Import("Reina-Valera 1909", "RV1909", "es", new ParsedBible(
+        [
+            new ParsedBook(43, "Juan",
+            [
+                new ParsedVerse(3, 16, "Porque de tal manera amó Dios al mundo."),
+                new ParsedVerse(3, 17, "Porque no envió Dios á su Hijo para que condene al mundo."),
+                new ParsedVerse(3, 18, "El que en él cree, no es condenado."),
+            ]),
+        ]));
+
+        var video = Path.Combine(_folder, "Olas.mp4");
+        File.Copy(Path.Combine(TestMediaFolder(), "prueba-3s.mp4"), video);
+        var media = new MediaRepository(Database).Add(new MediaItem { Name = "Olas", Path = video, Type = MediaType.Video });
+
+        var playlists = new PlaylistRepository(Database);
+        playlists.Save(new Playlist
+        {
+            Name = PlaylistName,
+            Items =
+            [
+                new PlaylistItem
+                {
+                    Order = 0, Type = PlaylistItemType.Song, SongId = song.Id,
+                    Caption = $"{SongTitle} — Carl Boberg",
+                },
+                new PlaylistItem
+                {
+                    Order = 1, Type = PlaylistItemType.BiblePassage, Caption = "Juan 3:16-18 (RV1909)",
+                    BibleVersionId = bible.Id, BookNumber = 43, Chapter = 3, VerseStart = 16, VerseEnd = 18,
+                },
+                new PlaylistItem { Order = 2, Type = PlaylistItemType.Media, Caption = "Olas", MediaId = media.Id },
+                // A presentation is the name of its tab and its first page: the
+                // list only needs the entry, so no pages are made up.
+                new PlaylistItem
+                {
+                    Order = 3, Type = PlaylistItemType.Presentation, MediaId = media.Id,
+                    Caption = "Anuncios de la semana, con un nombre largo que no entra",
+                },
+            ],
+        });
+        playlists.Save(new Playlist { Name = EmptyPlaylistName });
+    }
+
+    private static string TestMediaFolder()
+    {
+        for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
+        {
+            if (File.Exists(Path.Combine(folder.FullName, "EcclesiaCast.slnx")))
+                return Path.Combine(folder.FullName, "tests", "medios");
+        }
+
+        throw new DirectoryNotFoundException("EcclesiaCast.slnx was not found above " + AppContext.BaseDirectory);
     }
 
     /// <summary>The folders the program had set before the sample (none in a test that never set them).</summary>
@@ -168,8 +245,12 @@ internal sealed class MainWindowSamples : IDisposable
             platformInfo: new AllFeatures());
         _vm = vm;
 
-        vm.SelectedSong = vm.Songs.First(s => s.Title == SongTitle);
-        vm.ProjectSlideCommand.Execute(vm.Slides[0]);
+        if (_hasSongs)
+        {
+            vm.SelectedSong = vm.Songs.First(s => s.Title == SongTitle);
+            vm.ProjectSlideCommand.Execute(vm.Slides[0]);
+        }
+
         return vm;
     }
 

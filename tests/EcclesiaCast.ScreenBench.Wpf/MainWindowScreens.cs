@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using EcclesiaCast.App;
+using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
 
 namespace EcclesiaCast.ScreenBench.Wpf;
@@ -30,6 +31,37 @@ internal static class MainWindowScreens
         yield return ("principal-barra", TopBar, 1440);
         yield return ("principal-salida-juntos", () => Output(split: false), 320);
         yield return ("principal-salida-separados", () => Output(split: true), 320);
+        // Batch 20a: the library with the songs tab, and the playlist.
+        yield return ("principal-canciones", () => Library(), LeftWidth);
+        yield return ("principal-canciones-busqueda", () => Library(vm => vm.SearchText = "cuan"), LeftWidth);
+        yield return ("principal-canciones-vacia", () => Library(songs: false), LeftWidth);
+        yield return ("principal-playlist", () => Playlist(vm => vm.SelectedPlaylistItem = vm.PlaylistItems[1]), LeftWidth);
+        yield return ("principal-playlist-vacia",
+            () => Playlist(vm => vm.SelectedPlaylist = vm.Playlists.Single(p => p.Name == MainWindowSamples.EmptyPlaylistName)),
+            LeftWidth);
+    }
+
+    /// <summary>The width of the left column and the heights the two blocks are drawn at (the same in Avalonia).</summary>
+    private const double LeftWidth = 270;
+
+    private const double LibraryHeight = 420;
+
+    private const double PlaylistHeight = 240;
+
+    private static FrameworkElement Library(Action<MainViewModel>? set = null, bool songs = true) =>
+        Block("LibraryPanel", LibraryHeight, set, songs);
+
+    private static FrameworkElement Playlist(Action<MainViewModel>? set = null) =>
+        Block("PlaylistPanel", PlaylistHeight, set, songs: true);
+
+    private static FrameworkElement Block(string name, double height, Action<MainViewModel>? set, bool songs)
+    {
+        var window = Window(songs: songs);
+        set?.Invoke((MainViewModel)window.DataContext);
+        var part = Detach(window, (FrameworkElement)window.FindName(name));
+        part.Width = LeftWidth;
+        part.Height = height;
+        return part;
     }
 
     /// <summary>After drawing: the temporary libraries of the samples go away.</summary>
@@ -40,9 +72,9 @@ internal static class MainWindowScreens
         Samples.Clear();
     }
 
-    private static MainWindow Window(bool split = false, bool video = false)
+    private static MainWindow Window(bool split = false, bool video = false, bool songs = true)
     {
-        var sample = new MainWindowSamples();
+        var sample = new MainWindowSamples(songs);
         Samples.Add(sample);
         var vm = sample.Build(split);
         if (video)
