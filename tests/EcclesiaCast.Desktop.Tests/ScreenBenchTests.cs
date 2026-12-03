@@ -164,7 +164,7 @@ public sealed partial class ScreenBenchTests
 
     // ── Drawing ──────────────────────────────────────────────────
 
-    private static Window Host(Control content, double? width = null)
+    internal static Window Host(Control content, double? width = null)
     {
         var window = new Window
         {
@@ -186,7 +186,7 @@ public sealed partial class ScreenBenchTests
         return size;
     }
 
-    private static void Settle()
+    internal static void Settle()
     {
         Dispatcher.UIThread.RunJobs();
         AvaloniaHeadlessPlatform.ForceRenderTimerTick();
@@ -197,7 +197,7 @@ public sealed partial class ScreenBenchTests
     /// A control that floats over the window (an opened menu): drawn on its
     /// own, at its own size, as the WPF bench draws it.
     /// </summary>
-    private static WriteableBitmap CaptureOf(Control control)
+    internal static WriteableBitmap CaptureOf(Control control)
     {
         var size = control.Bounds.Size;
         var target = new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height)));
@@ -208,7 +208,7 @@ public sealed partial class ScreenBenchTests
         return WriteableBitmap.Decode(stream);
     }
 
-    private static PixelSize Save(Bitmap picture, string name)
+    internal static PixelSize Save(Bitmap picture, string name)
     {
         var folder = Folder(Path.Combine("avalonia", RenderBenchTests.System));
         var path = Path.Combine(folder, name + ".png");
