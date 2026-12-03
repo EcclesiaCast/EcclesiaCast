@@ -816,6 +816,37 @@ Lo aprendido:
   estilos escritos en el mismo orden; gana el de más abajo.
 - La ayuda de un botón apagado se ve con `ToolTip.ShowOnDisabled="True"`.
 
+**Ya está (tanda 21a):** la pestaña Biblia entera (`Controls/BibleTab`) y las
+herramientas de la Biblia sobre la grilla (`BibleGridTools` en `SlidesBlock`:
+«Dividir» y «🖼 Biblia: …»). `ProvisionalLibrary` ya no existe; queda
+`ProvisionalMedia` hasta la 21b. Lo común que usa también WPF:
+`BibleSearchKeys` (`MainViewModel.PressBibleQueryKey`),
+`MainLayout.BibleHistoryLabel` y `MainLayout.BibleToolsGoBelowTitle`. Signos
+nuevos del tema: `ClockSign` (🕘) y `TraySign` (📥).
+`AvaloniaKeyboardState` también lee las teclas apretadas al hacer clic (⌘+clic)
+y se le puede dar la tecla de comando, para probar la de la Mac en Windows.
+Lo aprendido:
+
+- **Un valor escrito en la plantilla le gana al estilo con clase.** En la ficha
+  de un libro, `Background` puesto en el `Border` de la `ControlTemplate` no lo
+  cambiaba `Button.tile.chosen Border#bd`. Lo que un estado cambia va en un
+  estilo de base (`Button.tile Border#bd`, con `x:DataType` si usa enlaces) y
+  no en la plantilla.
+- **La espera de 250 ms de WPF no hace falta.** En WPF, un clic en 🕘 con el
+  historial abierto lo cerraba y lo volvía a abrir. El `Popup` de Avalonia con
+  `IsLightDismissEnabled` se queda con el clic que lo cierra y el botón no lo
+  ve (hay prueba).
+- El doble clic se lee en el túnel con `e.ClickCount == 2`; en las pruebas
+  bastan dos `MouseDown`/`MouseUp` seguidos en el mismo punto.
+- Una ventana de prueba que tiene que ver ⌘+clic se abre con
+  `new OpenWindow(keyboard: new AvaloniaKeyboardState(KeyModifiers.Meta))` y
+  el clic lleva el modificador (`MouseDown(punto, botón, RawInputModifiers.Meta)`).
+- El banco de WPF no ubica las herramientas de la Biblia (la ventana no se
+  muestra y `PlaceBibleGridTools` sale enseguida): en su foto quedan al lado del
+  título. El programa de verdad, y la Mac, las bajan a una fila a 658 de ancho.
+- En las fotos, un «+» chico puede verse amarillo: es el suavizado de la letra
+  en la raya vertical, no un color.
+
 **Falta, y lo necesita la primera tanda que lo use:**
 
 - El video en las placas de nombre de la diapositiva de Mac.

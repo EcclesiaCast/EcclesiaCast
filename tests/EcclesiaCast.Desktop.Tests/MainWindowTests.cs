@@ -3,6 +3,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
@@ -21,16 +22,17 @@ public sealed partial class MainWindowTests
     /// <summary>The window over the sample, shown in memory; dispose it to close it.</summary>
     internal sealed class OpenWindow : IDisposable
     {
-        public OpenWindow(bool split = false, bool video = false, bool songs = true)
+        public OpenWindow(bool split = false, bool video = false, bool songs = true, AvaloniaKeyboardState? keyboard = null)
         {
             Sample = new MainWindowSamples(songs);
-            Vm = Sample.Build(split);
+            Vm = Sample.Build(split, keyboard);
             if (video)
                 MainWindowSamples.PlayVideo(Vm);
             Settings = Sample.WindowSettings;
             UiMode = new UiModeChoice(() => Settings, _ => { });
             Window = new MainWindow { DataContext = Vm };
             Window.AttachLayoutPersistence(Settings, UiMode);
+            keyboard?.Track(Window);
             Window.Show();
             Dispatcher.UIThread.RunJobs();
         }

@@ -198,9 +198,10 @@ internal sealed class MainWindowSamples : IDisposable
     /// <summary>
     /// The program with <see cref="SongTitle"/> open and its first slide on
     /// the output. <paramref name="split"/> leaves LIVE and PREVIEW as two
-    /// boxes (Ver → «LIVE y PREVIEW separados»), as the operator would.
+    /// boxes (Ver → «LIVE y PREVIEW separados»), as the operator would;
+    /// <paramref name="keyboard"/> says which keys are held (none by default).
     /// </summary>
-    public MainViewModel Build(bool split = false)
+    public MainViewModel Build(bool split = false, IKeyboardState? keyboard = null)
     {
         if (split)
             WindowSettings.WriteFlag(MainWindowSettings.OutputSplitKey, true);
@@ -269,7 +270,7 @@ internal sealed class MainWindowSamples : IDisposable
             soundInput: Nothing.Of<ISoundInput>(),
             speechEar: Nothing.Of<ISpeechEar>(),
             biblePackageDialog: Nothing.Of<IBiblePackageDialog>(),
-            keyboard: new NoKeys(),
+            keyboard: keyboard ?? new NoKeys(),
             listFilter: new UnfilteredLists(),
             textMeasurer: new FitsInOneSlide(),
             bibleFormatHelp: Nothing.Of<IBibleFormatHelpDialog>(),

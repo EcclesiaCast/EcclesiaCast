@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Layout;
+using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -96,6 +97,39 @@ public sealed class MainWindowScreenTests
         }
 
         Assert.Equal((int)SlidesWidth, DrawBlock(open, "SlidesPanel", SlidesHeight, name));
+    }
+
+    /// <summary>The grid of books takes a library width of its own (MainLayout.DefaultBibleGridWidth).</summary>
+    private const double BibleGridWidth = 420;
+
+    [AvaloniaTheory]
+    [InlineData("principal-biblia")]
+    [InlineData("principal-biblia-grilla")]
+    [InlineData("principal-biblia-busqueda")]
+    [InlineData("principal-biblia-versiones")]
+    public void The_Bible_tab_is_drawn(string name)
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        Action<MainViewModel> state = name switch
+        {
+            "principal-biblia" => ScreenSamples.MainWindowSamples.OpenBibleList,
+            "principal-biblia-grilla" => ScreenSamples.MainWindowSamples.OpenBibleGrid,
+            "principal-biblia-busqueda" => ScreenSamples.MainWindowSamples.SearchBible,
+            _ => ScreenSamples.MainWindowSamples.OpenBibleVersions,
+        };
+        state(open.Vm);
+
+        var width = name == "principal-biblia-grilla" ? BibleGridWidth : LeftWidth;
+        Assert.Equal((int)width, DrawBlock(open, "LibraryPanel", LibraryHeight, name));
+    }
+
+    [AvaloniaFact]
+    public void The_slide_grid_with_a_chapter_is_drawn()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        ScreenSamples.MainWindowSamples.OpenBibleList(open.Vm);
+
+        Assert.Equal((int)SlidesWidth, DrawBlock(open, "SlidesPanel", SlidesHeight, "principal-diapositivas-biblia"));
     }
 
     /// <summary>A block of the window at the size of the WPF picture; returns its width.</summary>

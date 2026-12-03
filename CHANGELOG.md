@@ -184,6 +184,18 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Por dentro: el menú de las diapositivas, el de los fondos, las teclas del buscador de la letra,
   dónde cae una diapositiva arrastrada y cómo se achica la letra de las tarjetas los decide ahora
   una parte común. En Windows no cambia nada.
+- En la versión de Mac, la pestaña «Biblia» ya es la de Windows: las versiones (en fila o en
+  lista, con ⌘+clic para sumar una segunda), «➕ Playlist» y «📥 Biblias», la caja de la cita
+  (Enter proyecta, ↓ con la caja vacía abre el historial), el historial de versículos («🕘
+  Historial», un clic abre el capítulo y doble clic lo proyecta), los libros en lista o en
+  fichas de colores, capítulos, versículos y la búsqueda por palabras con «?». Ya no queda nada
+  provisorio de la Biblia.
+- En la versión de Mac, arriba de la grilla, con un capítulo abierto, están «Dividir» (los
+  versículos largos en varias diapositivas) y el fondo propio de la Biblia; si no entran al lado
+  del título, bajan a una fila propia, como en Windows.
+- Por dentro: qué hace cada tecla en la caja de la Biblia y en el historial, cuándo el botón
+  del historial se achica a «🕘 Hist.» y cuándo las herramientas de la Biblia bajan bajo el
+  título los decide ahora una parte común. En Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 
