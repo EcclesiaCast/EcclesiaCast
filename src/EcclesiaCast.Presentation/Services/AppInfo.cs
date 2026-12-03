@@ -33,6 +33,12 @@ public static class AppInfo
     /// </summary>
     public const string DonateUrl = "https://paypal.me/ecclesiacast";
 
+    /// <summary>
+    /// Set once the «Acerca de» of the very first start has been shown
+    /// (<c>OneTimeNotice</c>), in both programs.
+    /// </summary>
+    public const string AboutSeenKey = "app.about.seen";
+
     /// <summary>Ayuda → «Guía de uso (en internet)», in both programs.</summary>
     public const string GuideUrl = "https://github.com/EcclesiaCast/EcclesiaCast/blob/main/docs/guia-de-uso.md";
 

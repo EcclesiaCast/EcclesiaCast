@@ -26,7 +26,7 @@ public partial class App : Application
     private readonly EcclesiaCast.Core.Diagnostics.ErrorNoticeGate _errorGate = new(TimeSpan.FromSeconds(30));
 
     /// <summary>Set once the "Acerca de" of the very first start has been shown.</summary>
-    private const string AboutSeenKey = "app.about.seen";
+    private const string AboutSeenKey = EcclesiaCast.Presentation.Services.AppInfo.AboutSeenKey;
 
     // The platform services, made first: the static helpers (Notice, the
     // importers, the sound watcher) and App.DataDir reach them from here on.

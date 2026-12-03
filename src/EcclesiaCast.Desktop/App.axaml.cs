@@ -21,6 +21,7 @@ namespace EcclesiaCast.Desktop;
 public sealed partial class App : Application
 {
     private ServiceProvider? _services;
+    private ProgramRun? _run;
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
@@ -57,6 +58,11 @@ public sealed partial class App : Application
         var vm = _services.GetRequiredService<MainViewModel>();
         Composition.Start(_services);
 
+        // This opening counted and the clock of the session started, then
+        // the mark of a run in progress (fase 3, points 3 and 4).
+        var run = ProgramRun.Begin(_services, platform.Paths.DataFolder);
+        _run = run;
+
         var main = new MainWindow { DataContext = vm };
         main.AttachLayoutPersistence(
             _services.GetRequiredService<Presentation.Services.MainWindowSettings>(),
@@ -66,7 +72,20 @@ public sealed partial class App : Application
         operatorScreen.Window = main;
         _services.GetRequiredService<AvaloniaClipboardText>().Window = main;
         _services.GetRequiredService<AvaloniaKeyboardState>().Track(main);
-        main.Opened += (_, _) => splash.Close();
+        var settings = _services.GetRequiredService<EcclesiaCast.Core.Abstractions.ISettingsStore>();
+        var menus = _services.GetRequiredService<MenuDialogs>();
+        main.Opened += (_, _) =>
+        {
+            splash.Close();
+
+            // With the window on screen, and after it is drawn: what opens by
+            // itself waits for the operator, as WPF's ContentRendered does.
+            Dispatcher.UIThread.Post(() => StartupNotices.Show(
+                settings,
+                () => menus.ShowAbout(firstRun: true),
+                vm.OfferInstalledBiblePackageAsync,
+                () => run.Feedback.AskAfterCrash(run.LastRunCrashed)));
+        };
 
         // An error while the program is in use: a line in the status bar and
         // in the log, and the program goes on (as in WPF).
