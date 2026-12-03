@@ -1,6 +1,8 @@
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
@@ -158,12 +160,25 @@ public sealed partial class MainWindow
         Grid.SetColumn(MediaPanel, plan.MediaColumn);
         Grid.SetColumn(MediaSplitter, plan.MediaColumn);
 
-        // ── The text tools (their tabs and icons come in batch 21) ──
+        // ── The text tools: a strip of icons, or the tabs with their bodies ──
         var toolsRow = RightPanel.RowDefinitions[4];
         toolsRow.Height = ToGrid(plan.ToolsHeight);
         toolsRow.MinHeight = plan.ToolsMinHeight;
         ToolsBody.IsVisible = plan.ToolsOpen;
         ToolsCollapseButton.Content = plan.ToolsFoldSign;
+        foreach (var (tab, sign) in ToolTabIcons())
+        {
+            // The name stays reachable (screen readers and the tooltip). The
+            // icon goes drawn: written, the Mac paints it as a coloured emoji.
+            tab.Content = plan.ToolsOpen
+                ? AutomationProperties.GetName(tab)
+                : new PathIcon
+                {
+                    Data = (Geometry)this.FindResource(sign)!,
+                    Width = MainLayout.ToolTabIconSize,
+                    Height = MainLayout.ToolTabIconSize,
+                };
+        }
 
         var fullSplitter = plan.LeftSplitterFull ? LeftSplitter : RightSplitter;
         var shortSplitter = plan.LeftSplitterFull ? RightSplitter : LeftSplitter;
@@ -213,6 +228,32 @@ public sealed partial class MainWindow
         Toggle(MainWindowSettings.MediaCollapsedKey);
 
     private void ToolsCollapse_Click(object? sender, RoutedEventArgs e) => Toggle(MainWindowSettings.ToolsCollapsedKey);
+
+    /// <summary>The drawing of each icon of <see cref="MainLayout.ToolTabs"/>, in the theme.</summary>
+    private static readonly IReadOnlyDictionary<string, string> ToolTabDrawings = new Dictionary<string, string>
+    {
+        ["✍"] = "WritingSign",
+        ["📢"] = "MegaphoneSign",
+        ["👤"] = "PersonSign",
+        ["🖍"] = "HighlighterSign",
+        ["📝"] = "MemoSign",
+        ["🎵"] = "NoteSign",
+        ["⏱"] = "StopwatchSign",
+    };
+
+    /// <summary>The tabs of the text tools and the drawing each one shrinks to.</summary>
+    private IEnumerable<(RadioButton Tab, string Sign)> ToolTabIcons() =>
+        MainLayout.ToolTabs.Select(t => (this.FindControl<RadioButton>(t.Name)!, ToolTabDrawings[t.Icon]));
+
+    /// <summary>
+    /// A click on any tab of the folded tools opens them again, on that tab:
+    /// the radio button has already taken the check by the time Click arrives.
+    /// </summary>
+    private void ToolsTab_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_layout.ToolsCollapsed && e.Source is RadioButton)
+            Toggle(MainWindowSettings.ToolsCollapsedKey);
+    }
 
     // ── El riel de íconos de canciones, Biblia y playlist ────────
 

@@ -35,6 +35,8 @@ public sealed partial class MainWindow : Window
         // Una canción arrastrada y abandonada sobre la playlist no deja la línea puesta.
         Songs.DragEnded += (_, _) => Playlist.HideDropLine();
         MediaBody.DragEnded += (_, _) => Playlist.HideDropLine();
+        // Achicadas las herramientas, un clic en una pestaña las vuelve a abrir.
+        ToolsTabs.AddHandler(Button.ClickEvent, ToolsTab_Click);
         AddHandler(KeyDownEvent, OnArrowKey, RoutingStrategies.Tunnel);
         DataContextChanged += (_, _) => Attach(DataContext as MainViewModel);
 
@@ -65,7 +67,15 @@ public sealed partial class MainWindow : Window
         vm.IsOutputMerged = _layout.Plan().OutputMerged;
         vm.PropertyChanged += OnViewModelChanged;
         AddCommandKeys(vm);
+        // Windows' help of «Música» speaks of Spotify: where it is missing,
+        // say what the tab has.
+        if (!vm.HasNowPlaying)
+            ToolTip.SetTip(TabMusic, MusicTabTipWithoutPlayer);
     }
+
+    /// <summary>The help of «Música» where the music of other programs can't be handled (the Mac).</summary>
+    internal const string MusicTabTipWithoutPlayer =
+        "Una lista de audios propia, con su reproductor, que suena en esta computadora";
 
     // ── Las teclas ───────────────────────────────────────────────
 

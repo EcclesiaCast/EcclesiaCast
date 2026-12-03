@@ -46,17 +46,9 @@ public partial class MainWindow
         _ => AudioListCollapsedItem,
     };
 
-    /// <summary>The tabs of the text tools and the icon each one shrinks to.</summary>
+    /// <summary>The tabs of the text tools and the icon each one shrinks to (the list the Mac shares).</summary>
     private IEnumerable<(RadioButton Tab, string Icon)> ToolTabIcons =>
-    [
-        (TabQuick, "✍"),
-        (TabOverlay, "📢"),
-        (TabPlates, "👤"),
-        (TabHighlight, "🖍"),
-        (TabNotes, "📝"),
-        (TabMusic, "🎵"),
-        (TabTimes, "⏱"),
-    ];
+        MainLayout.ToolTabs.Select(t => ((RadioButton)FindName(t.Name), t.Icon));
 
     private void Toggle(string key) => ChangeLayout(() => _layout.Toggle(key));
 
@@ -139,7 +131,7 @@ public partial class MainWindow
             if (plan.ToolsOpen)
                 tab.ClearValue(Control.FontSizeProperty);
             else
-                tab.FontSize = 15;
+                tab.FontSize = MainLayout.ToolTabIconSize;
         }
 
         // ── Music tab: the list of audios folds to its title ──

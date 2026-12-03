@@ -624,8 +624,10 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Las herramientas de texto (texto rápido, aviso al pie, placas,
-                     resaltar, notas, música, tiempos): tanda 21 -->
+                <!-- Las herramientas de texto, en pestañas. Achicadas, las pestañas
+                     quedan en su ícono (el código cambia el contenido) y un clic en
+                     cualquiera las vuelve a abrir. Sin GroupName: las agrupa el panel
+                     (guía 7, 20a). En la 21b sólo Música tiene cuerpo; las otras, en la 21c. -->
                 <Border Name="ToolsPanel" Grid.Row="4" Theme="{StaticResource Panel}">
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top" Margin="10,10,10,8">
@@ -635,8 +637,38 @@
                                     AutomationProperties.Name="Achicar o agrandar las herramientas de texto"
                                     Click="ToolsCollapse_Click"
                                     ToolTip.Tip="Achicar las herramientas de texto a una tira de íconos (o volver a agrandarlas)"/>
-                            <TextBlock Text="HERRAMIENTAS DE TEXTO" Theme="{StaticResource PanelTitle}"
-                                       Margin="2,0,0,0" VerticalAlignment="Center"/>
+                            <WrapPanel Name="ToolsTabs" Orientation="Horizontal">
+                                <RadioButton Name="TabQuick" Content="Texto rápido"
+                                             Theme="{StaticResource TabButton}" IsChecked="True"
+                                             AutomationProperties.Name="Texto rápido"
+                                             ToolTip.Tip="Un anuncio a pantalla completa, con el tema de las canciones"/>
+                                <RadioButton Name="TabOverlay" Content="Aviso al pie"
+                                             Theme="{StaticResource TabButton}" Margin="4,0,0,0"
+                                             AutomationProperties.Name="Aviso al pie"
+                                             ToolTip.Tip="Una franja al pie de la pantalla, encima de todo lo demás"/>
+                                <RadioButton Name="TabPlates" Content="Placas"
+                                             Theme="{StaticResource TabButton}" Margin="4,0,0,0"
+                                             AutomationProperties.Name="Placas de nombre"
+                                             ToolTip.Tip="Placas de nombre («lower third»): quién predica o canta, en una tarjeta abajo a la izquierda, en el proyector y en la transmisión"/>
+                                <RadioButton Name="TabHighlight" Content="Resaltar"
+                                             Theme="{StaticResource TabButton}" Margin="4,0,0,0"
+                                             AutomationProperties.Name="Resaltar"
+                                             ToolTip.Tip="Pinta una palabra como con marcador sobre lo que está proyectado"/>
+                                <RadioButton Name="TabNotes" Content="Notas"
+                                             Theme="{StaticResource TabButton}" Margin="4,0,0,0"
+                                             AutomationProperties.Name="Notas"
+                                             ToolTip.Tip="Notas para quien predica: se ven sólo en la pantalla de escenario"/>
+                                <!-- La ayuda de Windows habla del Spotify, que en la Mac no va:
+                                     el código la cambia por una que diga lo que hay (MusicTabTip) -->
+                                <RadioButton Name="TabMusic" Content="Música"
+                                             Theme="{StaticResource TabButton}" Margin="4,0,0,0"
+                                             AutomationProperties.Name="Música"
+                                             ToolTip.Tip="Pasar, pausar y bajar o subir la música del Spotify (o el reproductor) que esté abierto en esta computadora"/>
+                                <RadioButton Name="TabTimes" Content="Tiempos"
+                                             Theme="{StaticResource TabButton}" Margin="4,0,0,0"
+                                             AutomationProperties.Name="Tiempos"
+                                             ToolTip.Tip="Cuánto dura cada parte de la reunión (alabanza, anuncios, prédica) y un cronómetro; el escenario muestra lo que queda"/>
+                            </WrapPanel>
                         </DockPanel>
                         <Panel Name="ToolsBody"/>
                     </DockPanel>

@@ -212,6 +212,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   otra pestaña para pasarlas ahí. Si se arrastra una de las elegidas, van todas juntas.
 - Por dentro: qué tarjetas toca el rectángulo de selección lo decide ahora una parte común. En
   Windows no cambia nada.
+- En la versión de Mac, las herramientas de texto tienen sus siete pestañas (Texto rápido, Aviso
+  al pie, Placas de nombre, Resaltar, Notas, Música y Tiempos) con sus ayudas. Achicadas, quedan
+  en una tira de íconos dibujados, y un clic en cualquiera las vuelve a abrir en esa pestaña.
+  Por ahora sólo Música tiene contenido; las otras llegan en la próxima tanda.
+- Por dentro: la lista de las pestañas de las herramientas con su ícono es ahora una sola para
+  Windows y Mac. En Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 

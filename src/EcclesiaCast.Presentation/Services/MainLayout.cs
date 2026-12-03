@@ -130,6 +130,25 @@ public sealed class MainLayout
     /// <summary>Six book tiles a row, with the scroll bar.</summary>
     public const double DefaultBibleGridWidth = 420;
 
+    /// <summary>
+    /// The seven tabs of the text tools, in order: the name each window gives
+    /// it (the tutorials point at it by that name) and the icon it shrinks to
+    /// when the tools are folded to a strip.
+    /// </summary>
+    public static readonly IReadOnlyList<(string Name, string Icon)> ToolTabs =
+    [
+        ("TabQuick", "✍"),
+        ("TabOverlay", "📢"),
+        ("TabPlates", "👤"),
+        ("TabHighlight", "🖍"),
+        ("TabNotes", "📝"),
+        ("TabMusic", "🎵"),
+        ("TabTimes", "⏱"),
+    ];
+
+    /// <summary>The size of the icon each tab of the text tools shrinks to.</summary>
+    public const double ToolTabIconSize = 15;
+
     public const double DefaultRightWidth = 320;
     public const double DefaultPlaylistHeight = 240;
     public const double DefaultMediaHeight = 170;
