@@ -1,5 +1,10 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using EcclesiaCast.App;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
@@ -54,14 +59,66 @@ internal static class MainWindowScreens
     private static FrameworkElement Playlist(Action<MainViewModel>? set = null) =>
         Block("PlaylistPanel", PlaylistHeight, set, songs: true);
 
+    /// <summary>
+    /// A block of the left column, at the size asked for. It is laid out inside
+    /// the whole window and then cut out of it: taken out on its own, the tabs
+    /// of the library (options with a GroupName) come out unticked (guide, 5).
+    /// </summary>
     private static FrameworkElement Block(string name, double height, Action<MainViewModel>? set, bool songs)
     {
         var window = Window(songs: songs);
         set?.Invoke((MainViewModel)window.DataContext);
-        var part = Detach(window, (FrameworkElement)window.FindName(name));
-        part.Width = LeftWidth;
+        var part = (FrameworkElement)window.FindName(name);
         part.Height = height;
-        return part;
+        part.VerticalAlignment = VerticalAlignment.Top;
+        // The block takes the whole left column, so its height fits.
+        Grid.SetRow(part, 0);
+        Grid.SetRowSpan(part, 3);
+
+        var content = DialogScreens.Take(window, 800 - TitleBar);
+        var host = new Border
+        {
+            Width = 1280,
+            Child = content,
+            Background = (Brush)Application.Current.Resources["BgBrush"],
+        };
+        TextElement.SetFontFamily(host, new FontFamily("Segoe UI"));
+        TextElement.SetFontSize(host, 12);
+        host.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        host.Arrange(new Rect(host.DesiredSize));
+        host.UpdateLayout();
+
+        // Out of their window, the options of one GroupName untick those of
+        // the windows drawn before and can be left all unticked: here each
+        // picture gets its own group and reads the program's value again.
+        foreach (var option in Descendants<RadioButton>(part).Where(o => o.GroupName.Length > 0))
+        {
+            option.GroupName += Samples.Count;
+            BindingOperations.GetBindingExpression(option, ToggleButton.IsCheckedProperty)?.UpdateTarget();
+        }
+
+        host.UpdateLayout();
+
+        var size = new Size(part.ActualWidth, part.ActualHeight);
+        var drawing = new DrawingVisual();
+        using (var context = drawing.RenderOpen())
+            context.DrawRectangle(new VisualBrush(part), null, new Rect(size));
+        var picture = new RenderTargetBitmap(
+            (int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height), 96, 96, PixelFormats.Pbgra32);
+        picture.Render(drawing);
+        picture.Freeze();
+        return new Image { Source = picture, Width = size.Width, Height = size.Height, Stretch = Stretch.None };
+    }
+
+    private static IEnumerable<T> Descendants<T>(DependencyObject root)
+    {
+        foreach (var child in LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>())
+        {
+            if (child is T found)
+                yield return found;
+            foreach (var deeper in Descendants<T>(child))
+                yield return deeper;
+        }
     }
 
     /// <summary>After drawing: the temporary libraries of the samples go away.</summary>
