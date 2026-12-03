@@ -90,8 +90,11 @@ public sealed partial class MainWindowTests
         box.Text = "hola";
         box.Focus();
         box.CaretIndex = 4;
+        // The first box is the search of the songs: what it found changed the grid.
+        Dispatcher.UIThread.RunJobs();
+        var live = open.Vm.LiveSlideIndex;
         Press(open, PhysicalKey.ArrowLeft);
-        Assert.Equal(start + 1, open.Vm.LiveSlideIndex);
+        Assert.Equal(live, open.Vm.LiveSlideIndex);
         Assert.Equal(3, box.CaretIndex);
     }
 }

@@ -152,6 +152,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   dejar un comentario, igual que en Windows. Si la computadora se está apagando no pregunta.
 - Por dentro: la dirección de la guía de uso y la marca de «Acerca de» de la primera vez quedan
   en la parte común. En Windows no cambia nada.
+- En la versión de Mac, la ventana principal ya tiene las pestañas «Canciones» y «Biblia» arriba
+  a la izquierda, con el punto rojo de lo que está en vivo. La de Canciones está completa como en
+  Windows: buscar, agregar (el mismo menú), editar y mandar a la papelera, la lista con su clic
+  derecho y los botones para empezar cuando no hay canciones. Un clic abre la canción y el doble
+  clic o Enter la proyecta.
 
 ## [1.5.0] - 2026-11-26
 

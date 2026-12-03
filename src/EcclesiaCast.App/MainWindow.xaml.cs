@@ -205,7 +205,11 @@ public partial class MainWindow : Window, Views.ISettingsHost
     }
 
     /// <summary>A menu under <paramref name="anchor"/> with the rows the shared part gives.</summary>
-    private static void OpenRows(FrameworkElement anchor, IReadOnlyList<MenuRow> rows)
+    private static void OpenRows(FrameworkElement anchor, IReadOnlyList<MenuRow> rows) =>
+        MenuOf(anchor, rows).IsOpen = true;
+
+    /// <summary>The same menu, built but not open.</summary>
+    private static ContextMenu MenuOf(FrameworkElement anchor, IReadOnlyList<MenuRow> rows)
     {
         var menu = new ContextMenu
         {
@@ -239,10 +243,12 @@ public partial class MainWindow : Window, Views.ISettingsHost
                 item.IsEnabled = false;
             if (row.Click is { } click)
                 item.Click += (_, _) => click();
+            if (row.ToolTip is { } tip)
+                item.ToolTip = tip;
             menu.Items.Add(item);
         }
 
-        menu.IsOpen = true;
+        return menu;
     }
 
     // ── Errores que se ven ───────────────────────────────────────
@@ -418,59 +424,18 @@ public partial class MainWindow : Window, Views.ISettingsHost
         MediaPanel.ClearValue(Border.BorderThicknessProperty);
     }
 
-    /// <summary>
-    /// Every way of getting a song into the library behind the one ➕: writing
-    /// it, finding it online, bringing a whole ProPresenter library or loose
-    /// files. They used to be two buttons, and the operator had to guess which
-    /// of them held the one they wanted.
-    /// </summary>
     private void AddSongMenu_Click(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement anchor && BuildAddSongMenu(anchor) is { } menu)
             menu.IsOpen = true;
     }
 
-    /// <summary>The ➕ Agregar menu, built but not open (the Nueva canción tutorial opens it too).</summary>
-    private ContextMenu? BuildAddSongMenu(FrameworkElement anchor)
-    {
-        if (DataContext is not MainViewModel vm)
-            return null;
-
-        var menu = new ContextMenu
-        {
-            PlacementTarget = anchor,
-            Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
-        };
-
-        menu.Items.Add(new MenuItem
-        {
-            Header = "Crear desde cero",
-            Command = vm.NewSongCommand,
-            ToolTip = "Una canción nueva en blanco, para escribir la letra",
-        });
-        menu.Items.Add(new Separator());
-        menu.Items.Add(new MenuItem
-        {
-            Header = "Buscar en internet…",
-            Command = vm.SearchSongsOnlineCommand,
-            ToolTip = "Por nombre, artista o una frase de la letra, en musica.com y lrclib.net",
-        });
-        menu.Items.Add(new Separator());
-        menu.Items.Add(new MenuItem
-        {
-            Header = "Traer de otro programa…",
-            Command = vm.ImportFromOtherProgramCommand,
-            ToolTip = "ProPresenter o EasyWorship: busca solo dónde están instaladas sus bibliotecas y las trae enteras",
-        });
-        menu.Items.Add(new MenuItem
-        {
-            Header = "Importar archivo (.txt, .pro)…",
-            Command = vm.ImportSongsCommand,
-            ToolTip = "Elegir archivos sueltos de texto o de ProPresenter",
-        });
-
-        return menu;
-    }
+    /// <summary>
+    /// The ➕ Agregar menu, built but not open (the Nueva canción tutorial opens
+    /// it too). Its rows are the shared <see cref="LibraryMenus.AddSong"/>.
+    /// </summary>
+    private ContextMenu? BuildAddSongMenu(FrameworkElement anchor) =>
+        DataContext is MainViewModel vm ? MenuOf(anchor, LibraryMenus.AddSong(vm)) : null;
 
     /// <summary>A dimmed, bold row that names the group of entries under it.</summary>
     private static MenuItem SectionTitle(string text) =>
@@ -1302,7 +1267,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
         if (!e.WidthChanged)
             return;
 
-        SongsAddButton.Content = e.NewSize.Width >= 260 ? "➕ Agregar" : "➕";
+        SongsAddButton.Content = e.NewSize.Width >= MainLayout.SongsAddWordWidth ? "➕ Agregar" : "➕";
     }
 
     private void BibleHistoryButton_Click(object sender, RoutedEventArgs e)

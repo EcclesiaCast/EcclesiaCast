@@ -203,9 +203,6 @@ public sealed partial class MainWindow
 
     private void LibraryCollapse_Click(object? sender, RoutedEventArgs e) => Toggle(MainWindowSettings.LibraryCollapsedKey);
 
-    private void LibraryTitle_PointerReleased(object? sender, PointerReleasedEventArgs e) =>
-        Toggle(MainWindowSettings.LibraryCollapsedKey);
-
     private void PlaylistTitle_PointerReleased(object? sender, PointerReleasedEventArgs e) =>
         Toggle(MainWindowSettings.PlaylistCollapsedKey);
 

@@ -15,6 +15,7 @@ public enum MenuRowKind
 /// into its own menu: a ticked row when <see cref="Checkable"/>, a dimmed bold
 /// row for a <see cref="MenuRowKind.Title"/>. A row does what its
 /// <see cref="Command"/> says, or else what <see cref="Click"/> does.
+/// <see cref="ToolTip"/>, when there is one, is shown over the row.
 /// </summary>
 public sealed record MenuRow(
     MenuRowKind Kind,
@@ -24,7 +25,8 @@ public sealed record MenuRow(
     bool IsEnabled = true,
     ICommand? Command = null,
     object? CommandParameter = null,
-    Action? Click = null)
+    Action? Click = null,
+    string? ToolTip = null)
 {
     public static MenuRow Separator { get; } = new(MenuRowKind.Separator);
 

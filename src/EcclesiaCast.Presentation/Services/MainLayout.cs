@@ -98,6 +98,12 @@ public sealed class MainLayout
 
     public const double DefaultLibraryWidth = 270;
 
+    /// <summary>
+    /// From this width of the songs' header on, «➕ Agregar» keeps its word;
+    /// narrower, it is just ➕, so the buttons leave room for the title.
+    /// </summary>
+    public const double SongsAddWordWidth = 260;
+
     /// <summary>Six book tiles a row, with the scroll bar.</summary>
     public const double DefaultBibleGridWidth = 420;
 

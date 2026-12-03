@@ -440,9 +440,9 @@ tutorías las carga en `MainMenu.Tutorials` (tanda 21).
 
 Se escribe igual que en WPF (`ContextMenu` con `MenuItem` y `Separator`) y
 toma solo el aspecto del programa. Lo que cambia son los enlaces que buscaban
-`PlacementTarget`. Esta forma todavía no se usó en el proyecto: la primera
-tanda que la use, que la confirme con una prueba y corrija este ejemplo si
-hace falta.
+`PlacementTarget`. Esta forma está confirmada con prueba (tanda 20a, lista de
+canciones): el `ContextMenu` va en el borde de arriba del `DataTemplate` de la
+fila, no en el `ListBoxItem`.
 
 ```xml
 <!-- WPF -->

@@ -21,9 +21,9 @@ public sealed partial class MainWindowTests
     /// <summary>The window over the sample, shown in memory; dispose it to close it.</summary>
     internal sealed class OpenWindow : IDisposable
     {
-        public OpenWindow(bool split = false, bool video = false)
+        public OpenWindow(bool split = false, bool video = false, bool songs = true)
         {
-            Sample = new MainWindowSamples();
+            Sample = new MainWindowSamples(songs);
             Vm = Sample.Build(split);
             if (video)
                 MainWindowSamples.PlayVideo(Vm);

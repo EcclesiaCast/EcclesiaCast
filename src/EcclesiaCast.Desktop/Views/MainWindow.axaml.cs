@@ -28,6 +28,8 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         OperatorMenu.Requested += OnMenuRequested;
+        // Clic en el título «CANCIONES»: achica el panel, como su flecha.
+        Songs.FoldRequested += (_, _) => Toggle(Presentation.Services.MainWindowSettings.LibraryCollapsedKey);
         AddHandler(KeyDownEvent, OnArrowKey, RoutingStrategies.Tunnel);
         DataContextChanged += (_, _) => Attach(DataContext as MainViewModel);
 
@@ -52,13 +54,13 @@ public sealed partial class MainWindow : Window
         if (_vm is not null)
             _vm.PropertyChanged -= OnViewModelChanged;
         _vm = vm;
-        LibraryBody.Children.Clear();
+        BibleHost.Children.Clear();
         if (vm is null)
             return;
 
         vm.IsOutputMerged = _layout.Plan().OutputMerged;
         vm.PropertyChanged += OnViewModelChanged;
-        LibraryBody.Children.Add(new ProvisionalLibrary(vm));
+        BibleHost.Children.Add(new ProvisionalLibrary(vm));
         AddCommandKeys(vm);
     }
 
@@ -230,6 +232,8 @@ public sealed partial class MainWindow : Window
                         item.IsEnabled = false;
                     if (row.Click is { } click)
                         item.Click += (_, _) => click();
+                    if (row.ToolTip is { } tip)
+                        ToolTip.SetTip(item, tip);
                     menu.Items.Add(item);
                     break;
             }
@@ -238,7 +242,7 @@ public sealed partial class MainWindow : Window
         return menu;
     }
 
-    private static void OpenRows(Control anchor, IReadOnlyList<MenuRow> rows)
+    internal static void OpenRows(Control anchor, IReadOnlyList<MenuRow> rows)
     {
         var menu = MenuOf(rows);
         menu.PlacementTarget = anchor;

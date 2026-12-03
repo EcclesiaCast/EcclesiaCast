@@ -369,9 +369,11 @@
                               Height="6" Background="Transparent"
                               ResizeDirection="Rows"/>
 
-                <!-- Canciones y Biblia: la biblioteca de verdad es de la tanda 20 -->
+                <!-- Canciones y Biblia. La pestaña Biblia de verdad es de la tanda 21:
+                     mientras tanto va ahí un control provisorio. -->
                 <Border Name="LibraryPanel" Grid.Row="0" Theme="{StaticResource Panel}">
                     <DockPanel>
+                        <!-- Selector de pestaña, y la flecha que achica el panel -->
                         <DockPanel DockPanel.Dock="Top" Margin="10,10,10,8">
                             <Button Name="LibraryCollapseButton" DockPanel.Dock="Right"
                                     Content="▾" FontSize="11" Padding="7,2"
@@ -384,12 +386,34 @@
                                     AutomationProperties.Name="Achicar canciones y playlist a una columna de íconos"
                                     Click="LeftRail_Enter_Click"
                                     ToolTip.Tip="Achicar canciones, Biblia y playlist a una columna de íconos, para darle lugar a las diapositivas"/>
-                            <TextBlock Name="LibraryTitle" Text="CANCIONES Y BIBLIA" Theme="{StaticResource PanelTitle}"
-                                       Margin="2,0,0,0" VerticalAlignment="Center"
-                                       Cursor="Hand" Background="Transparent"
-                                       PointerReleased="LibraryTitle_PointerReleased"/>
+                            <StackPanel Orientation="Horizontal">
+                                <!-- El punto rojo dice que lo que está en pantalla viene de esa sección -->
+                                <RadioButton Name="SongsTabButton" Theme="{StaticResource TabButton}"
+                                             IsChecked="{Binding !IsBibleTabActive, Mode=OneWay}"
+                                             Command="{Binding ShowSongsTabCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Canciones"/>
+                                        <Ellipse Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                 Fill="{StaticResource LiveBrush}" ToolTip.Tip="En vivo"
+                                                 IsVisible="{Binding IsSongsOnAir}"/>
+                                    </StackPanel>
+                                </RadioButton>
+                                <RadioButton Name="BibleTabButton" Theme="{StaticResource TabButton}" Margin="4,0,0,0"
+                                             IsChecked="{Binding IsBibleTabActive, Mode=OneWay}"
+                                             Command="{Binding ShowBibleTabCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Biblia"/>
+                                        <Ellipse Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                 Fill="{StaticResource LiveBrush}" ToolTip.Tip="En vivo"
+                                                 IsVisible="{Binding IsBibleOnAir}"/>
+                                    </StackPanel>
+                                </RadioButton>
+                            </StackPanel>
                         </DockPanel>
-                        <Panel Name="LibraryBody"/>
+                        <Panel Name="LibraryBody">
+                            <controls:SongsTab Name="Songs" IsVisible="{Binding !IsBibleTabActive}"/>
+                            <Panel Name="BibleHost" IsVisible="{Binding IsBibleTabActive}"/>
+                        </Panel>
                     </DockPanel>
                 </Border>
 

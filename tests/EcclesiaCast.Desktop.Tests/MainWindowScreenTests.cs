@@ -43,6 +43,37 @@ public sealed class MainWindowScreenTests
         Assert.Equal(1440, size.Width);
     }
 
+    /// <summary>The width of the left column and the height the library block is drawn at (as in WPF).</summary>
+    private const double LeftWidth = 270;
+
+    private const double LibraryHeight = 420;
+
+    [AvaloniaTheory]
+    [InlineData("principal-canciones", true, "")]
+    [InlineData("principal-canciones-busqueda", true, "cuan")]
+    [InlineData("principal-canciones-vacia", false, "")]
+    public void The_songs_tab_is_drawn(string name, bool songs, string search)
+    {
+        using var open = new MainWindowTests.OpenWindow(songs: songs);
+        open.Vm.SearchText = search;
+
+        Assert.Equal((int)LeftWidth, DrawBlock(open, "LibraryPanel", LibraryHeight, name));
+    }
+
+    /// <summary>A block of the left column at the size of the WPF picture; returns its width.</summary>
+    private static int DrawBlock(MainWindowTests.OpenWindow open, string block, double height, string name)
+    {
+        open.Window.Height = Height;
+        var part = open.Named<Border>(block);
+        part.Height = height;
+        part.VerticalAlignment = VerticalAlignment.Top;
+        // The block may span the row the layout gives it: the other ones go.
+        Grid.SetRow(part, 0);
+        Grid.SetRowSpan(part, 3);
+        ScreenBenchTests.Settle();
+        return ScreenBenchTests.Save(ScreenBenchTests.CaptureOf(part), name).Width;
+    }
+
     [AvaloniaTheory]
     [InlineData("principal-salida-juntos", false)]
     [InlineData("principal-salida-separados", true)]

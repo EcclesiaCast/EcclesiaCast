@@ -1,0 +1,159 @@
+<!--
+  La pestaña Canciones de la biblioteca (App/MainWindow.xaml, «Pestaña
+  Canciones»). Lo que se muestra y lo que hace cada botón es de MainViewModel;
+  acá sólo se lee el mouse y el teclado. Clic elige, doble clic y Enter
+  proyectan la primera diapositiva.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:songs="using:EcclesiaCast.Core.Songs"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             x:Class="EcclesiaCast.Desktop.Controls.SongsTab"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Resources>
+        <!-- La fila de WPF: un recuadro redondeado que se aclara al pasar y al
+             elegirla. El relleno lo pone la plantilla de la canción, que ocupa
+             toda la fila y lleva el menú del botón derecho. -->
+        <ControlTheme x:Key="SongRow" TargetType="ListBoxItem" x:DataType="songs:Song">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="AutomationProperties.Name" Value="{ReflectionBinding Title}"/>
+            <Setter Property="AutomationProperties.HelpText" Value="{ReflectionBinding Artist}"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4" Margin="6,1" Background="{TemplateBinding Background}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#20242F"/>
+            </Style>
+            <Style Selector="^:selected">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            </Style>
+        </ControlTheme>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <!-- Signs in one ink, as WPF draws them (guía 2.1, «Íconos sin color») -->
+        <Style Selector="TextBlock.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+        <DockPanel Name="SongsHeaderRow" DockPanel.Dock="Top">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                        VerticalAlignment="Center" Margin="0,0,10,8">
+                <!-- Con la palabra, como «➕ Playlist» en Biblia: el ➕ solo no se
+                     encontraba -->
+                <Button Name="SongsAddButton" FontSize="11" Padding="7,4"
+                        Theme="{StaticResource DarkButton}"
+                        AutomationProperties.Name="Agregar canciones"
+                        Click="AddSongMenu_Click"
+                        ToolTip.Tip="Agregar canciones: escribir una nueva desde cero, buscarla en internet, traerlas de ProPresenter o EasyWorship, o importar archivos">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
+                        <TextBlock Name="AddWord" Text=" Agregar" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button FontSize="11" Padding="7,4" Margin="4,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding EditSongCommand}"
+                        AutomationProperties.Name="Editar canción"
+                        ToolTip.Tip="Editar canción">
+                    <PathIcon Data="{StaticResource PencilSign}" Width="15" Height="11"/>
+                </Button>
+                <Button FontSize="11" Padding="7,4" Margin="4,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding DeleteSongCommand}"
+                        AutomationProperties.Name="Eliminar canción"
+                        ToolTip.Tip="Eliminar canción">
+                    <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
+                </Button>
+            </StackPanel>
+            <TextBlock Name="SongsTitle" Text="CANCIONES" Theme="{StaticResource PanelTitle}" Margin="12,0,6,0"
+                       TextTrimming="CharacterEllipsis"
+                       Cursor="Hand" Background="Transparent"
+                       PointerReleased="SongsTitle_PointerReleased"
+                       ToolTip.Tip="Clic: achicar este panel para darle lugar a la playlist"/>
+        </DockPanel>
+
+        <TextBox Name="SongSearchBox" DockPanel.Dock="Top"
+                 Margin="12,0,12,8" Padding="8,6" FontSize="13"
+                 Text="{Binding SearchText}"
+                 ToolTip.Tip="Buscar por título, artista o letra"/>
+
+        <Grid>
+            <ListBox Name="SongsList" ItemsSource="{Binding Songs}"
+                     SelectedItem="{Binding SelectedSong}"
+                     ItemContainerTheme="{StaticResource SongRow}"
+                     Background="Transparent" BorderThickness="0" Padding="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ToolTip.Tip="Doble clic proyecta · arrastrala a la playlist · clic derecho: más opciones">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="songs:Song">
+                        <Border Padding="10,6" Background="Transparent">
+                            <Border.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Editar canción (diseño)"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).EditSongDesignForCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <MenuItem Header="Editar como texto plano"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).EditSongTextForCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <MenuItem Header="Tema de esta canción…"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).EditSongThemeForCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <Separator/>
+                                    <MenuItem Header="Agregar a la playlist"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).AddSongToPlaylistCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <Separator/>
+                                    <MenuItem Header="Duplicar canción"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).DuplicateSongCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <Separator/>
+                                    <MenuItem Header="Eliminar canción"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).DeleteSongForCommand}"
+                                              CommandParameter="{Binding}"/>
+                                </ContextMenu>
+                            </Border.ContextMenu>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}" FontSize="13"
+                                           Foreground="White" TextTrimming="CharacterEllipsis"/>
+                                <!-- Sin artista, el renglón no ocupa lugar -->
+                                <TextBlock Text="{Binding Artist}" FontSize="11"
+                                           Foreground="{StaticResource MutedBrush}"
+                                           TextTrimming="CharacterEllipsis"
+                                           IsVisible="{Binding Artist, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Lista vacía: dice qué hacer (biblioteca sin canciones) -->
+            <StackPanel Name="EmptyLibrary" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16"
+                        IsVisible="{Binding IsSongLibraryEmpty}">
+                <TextBlock Text="Todavía no hay canciones." Theme="{StaticResource PlaceholderText}"
+                           Margin="0,0,0,8"/>
+                <Button Content="Buscar en internet" Padding="10,6" Theme="{StaticResource DarkButton}"
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding SearchSongsOnlineCommand}"/>
+                <Button Content="Traer de otro programa" Padding="10,6" Margin="0,6,0,0"
+                        Theme="{StaticResource DarkButton}" HorizontalAlignment="Stretch"
+                        Command="{Binding ImportFromOtherProgramCommand}"/>
+                <Button Content="Escribir una nueva" Padding="10,6" Margin="0,6,0,0"
+                        Theme="{StaticResource DarkButton}" HorizontalAlignment="Stretch"
+                        Command="{Binding NewSongCommand}"/>
+            </StackPanel>
+            <!-- El buscador no encontró nada -->
+            <TextBlock Name="NoMatches" Text="Ninguna canción con eso." IsHitTestVisible="False"
+                       Theme="{StaticResource PlaceholderText}"
+                       IsVisible="{Binding IsSongSearchEmpty}"/>
+        </Grid>
+    </DockPanel>
+</UserControl>
