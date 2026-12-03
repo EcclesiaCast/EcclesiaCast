@@ -23,6 +23,7 @@ namespace EcclesiaCast.Desktop.Controls;
 /// </summary>
 public sealed partial class SlidesBlock : UserControl
 {
+    // Dragging a slide to another place is in SlidesBlock.Drag.cs.
     private MainViewModel? _vm;
 
     public SlidesBlock()
@@ -39,6 +40,7 @@ public sealed partial class SlidesBlock : UserControl
         AddSearchShortcut(new KeyGesture(Key.F3), LyricsSearchKey.F3, KeyModifiers.None);
         AddSearchShortcut(new KeyGesture(Key.F3, KeyModifiers.Shift), LyricsSearchKey.F3, KeyModifiers.Shift);
         AddSearchShortcut(new KeyGesture(Key.Escape), LyricsSearchKey.Escape, KeyModifiers.None);
+        SetUpSlideDrag();
         DataContextChanged += (_, _) => Follow(DataContext as MainViewModel);
     }
 

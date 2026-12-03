@@ -15,11 +15,11 @@
         <!-- La tarjeta es el botón entero: el recuadro lo dibuja su contenido,
              que es quien sabe cómo está la diapositiva -->
         <ControlTheme x:Key="SlideCard" TargetType="Button">
-            <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <ControlTemplate>
-                    <ContentPresenter Name="PART_ContentPresenter" Background="{TemplateBinding Background}"
+                    <!-- Sin fondo propio: el margen alrededor del recuadro no es la tarjeta -->
+                    <ContentPresenter Name="PART_ContentPresenter"
                                       Content="{TemplateBinding Content}"
                                       ContentTemplate="{TemplateBinding ContentTemplate}"/>
                 </ControlTemplate>
@@ -237,6 +237,7 @@
                 </TextBlock>
 
                 <ScrollViewer Name="SlidesScroll" Padding="6" Background="Transparent"
+                              DragDrop.AllowDrop="True"
                               HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                     <ItemsControl Name="SlideGrid" ItemsSource="{Binding Slides}">
                         <ItemsControl.ItemsPanel>
@@ -293,6 +294,14 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </ScrollViewer>
+
+                <!-- La diapositiva que se está arrastrando: una copia que sigue al
+                     puntero y la barra del lugar donde caería. Nunca fuera de la grilla -->
+                <Canvas IsHitTestVisible="False" ClipToBounds="True">
+                    <Rectangle Name="DropBar" RadiusX="2" RadiusY="2" Fill="{StaticResource AccentBrush}"
+                               IsVisible="False"/>
+                    <Image Name="DragGhost" Opacity="0.8" IsVisible="False"/>
+                </Canvas>
 
                 <!-- Un medio de la playlist abierto con un clic: se ve acá y
                      recién el doble clic (o el botón) lo pone en pantalla -->
