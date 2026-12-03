@@ -22,7 +22,7 @@ namespace EcclesiaCast.Presentation.Remote;
 /// going to set up. Only a handful of fixed routes exist, every one of them
 /// behind a PIN.
 /// </summary>
-public sealed class RemoteControlServer : IDisposable
+public sealed class RemoteControlServer : IDisposable, IRemoteAccess
 {
     private static readonly JsonSerializerOptions Json = new()
     {

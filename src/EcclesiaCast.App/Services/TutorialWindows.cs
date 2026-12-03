@@ -18,7 +18,8 @@ public sealed class TutorialWindows(
     ISongRepository songs,
     IPlatformPaths paths,
     ISettingsStore settings,
-    IColorPicker colorPicker)
+    IColorPicker colorPicker,
+    IPlatformInfo platform)
 {
     /// <summary>
     /// The window, built but not shown. Null if it cannot be opened (the phone
@@ -53,7 +54,10 @@ public sealed class TutorialWindows(
                     Owner = owner,
                 };
             case TourActions.Remote when main.RemoteForTutorial() is { } server:
-                return new RemoteControlWindow(server, main.KeepRemotePin) { Owner = owner };
+                return new RemoteControlWindow(new RemoteControlViewModel(server, main.KeepRemotePin, platform))
+                {
+                    Owner = owner,
+                };
             default:
                 return null;
         }

@@ -1,16 +1,13 @@
-using System.Collections.ObjectModel;
-using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media.Imaging;
 using EcclesiaCast.App.Views;
+using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Remote;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
-using QRCoder;
 using Sample = EcclesiaCast.ScreenSamples.LibrarySamples.Sample;
 
 namespace EcclesiaCast.ScreenBench.Wpf;
@@ -42,29 +39,8 @@ internal static class TransmissionScreens
 
     private static FrameworkElement Remote()
     {
-        var window = new RemoteControlWindow(StoppedServer(), _ => { });
-        Named<TextBox>(window, "AddressBox").Text = BroadcastSamples.Address;
-        Named<TextBlock>(window, "PinText").Text = BroadcastSamples.Pin;
-        Named<TextBlock>(window, "NameNote").Text =
-            "Si el celular deja de encontrar la computadora (el router le cambió la dirección), volvé a escanear este código. " +
-            $"También podés probar con el nombre de la PC: {BroadcastSamples.NameAddress} (suele funcionar en iPhone y en Android recientes).";
-        Named<System.Windows.Controls.Image>(window, "QrImage").Source = Qr(BroadcastSamples.Address);
-        return DialogScreens.Take(window);
-    }
-
-    /// <summary>The code of the sample address, made as the window makes it.</summary>
-    private static BitmapImage Qr(string address)
-    {
-        using var generator = new QRCodeGenerator();
-        using var data = generator.CreateQrCode(address, QRCodeGenerator.ECCLevel.M);
-        var png = new PngByteQRCode(data).GetGraphic(10);
-        var bitmap = new BitmapImage();
-        bitmap.BeginInit();
-        bitmap.StreamSource = new MemoryStream(png);
-        bitmap.CacheOption = BitmapCacheOption.OnLoad;
-        bitmap.EndInit();
-        bitmap.Freeze();
-        return bitmap;
+        var viewModel = new RemoteControlViewModel(new BroadcastSamples.Access(), _ => { }, Sample.Of<IPlatformInfo>());
+        return DialogScreens.Take(new RemoteControlWindow(viewModel));
     }
 
     private static FrameworkElement Broadcast()

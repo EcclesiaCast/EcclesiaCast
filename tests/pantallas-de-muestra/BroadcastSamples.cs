@@ -1,5 +1,6 @@
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Remote;
+using EcclesiaCast.Presentation.Remote;
 
 namespace EcclesiaCast.ScreenSamples;
 
@@ -21,6 +22,26 @@ internal static class BroadcastSamples
 
     public static string BroadcastAddressFor(OutputChannel channel) =>
         $"http://localhost:8090{OutputChannels.Path(channel)}?pin={ObsPin}";
+
+    /// <summary>The server as the windows read it, written by hand: nothing listens.</summary>
+    public sealed class Access : IRemoteAccess
+    {
+        public string Address => BroadcastSamples.Address;
+
+        public string Pin { get; private set; } = BroadcastSamples.Pin;
+
+        public string NameAddress => BroadcastSamples.NameAddress;
+
+        public string BroadcastAddress => BroadcastSamples.BroadcastAddress;
+
+        public string NetworkBroadcastAddress => BroadcastSamples.NetworkBroadcastAddress;
+
+        public string BroadcastAddressFor(OutputChannel channel) => BroadcastSamples.BroadcastAddressFor(channel);
+
+        public string ChangePin() => Pin = "5930";
+
+        public string ChangeObsPin() => "2648";
+    }
 
     /// <summary>What was typed in the search box of the Pixabay window.</summary>
     public const string Query = "cruz";
