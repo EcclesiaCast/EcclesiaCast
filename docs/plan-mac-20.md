@@ -6,8 +6,8 @@ entera antes de empezar**: se corrigió con lo que dejaron las tandas 19a y
 19b). Contexto: [plan-mac-fase-3.md](plan-mac-fase-3.md) (tabla «Ventana
 principal», las filas de la tanda 20).
 
-**Rama:** la de esta sesión, cortada de `claude/tanda-19b-mac-630012` (la 19b
-revisada, con este plan). **Tamaño:** grande. **Dos sesiones**, como la 19:
+**Rama:** la de esta sesión, cortada de `claude/tanda-20-mac-encargo-294d66`
+(la 19b revisada, con este plan). **Tamaño:** grande. **Dos sesiones**, como la 19:
 la **20a** (de «Antes de tocar nada» al punto 4: canciones y playlist) y la
 **20b** (puntos 5 a 9: la grilla de diapositivas). La 20b sale de la rama de
 la 20a ya revisada. No arranques la tanda 21.
@@ -352,7 +352,7 @@ Para la 20a:
 
 ```text
 Hacé la tanda 20a de la versión de Mac. Hablame siempre en español, simple.
-Tu rama sale de claude/tanda-19b-mac-630012. Si tu rama salió de main y no tiene commits propios, adelantala hasta claude/tanda-19b-mac-630012.
+Tu rama sale de claude/tanda-20-mac-encargo-294d66. Si tu rama salió de main y no tiene commits propios, adelantala hasta claude/tanda-20-mac-encargo-294d66.
 Leé enteros antes de empezar: docs/plan-mac-reglas.md (cumplí todas las reglas), docs/plan-mac-20.md, docs/guia-wpf-a-avalonia.md y docs/plan-mac-fase-3.md.
 Empezá por «Antes de tocar nada» y hacé hasta el punto 4, con sus imágenes y pruebas. No hagas la 20b.
 No abras el programa ni ninguna ventana. Antes de correr el banco de WPF, revisá que no corra el dispatcher. Nada de internet ni de puertos abiertos en las pruebas. No toques mi biblioteca.
