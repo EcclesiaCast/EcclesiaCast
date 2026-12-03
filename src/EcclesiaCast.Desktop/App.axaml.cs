@@ -36,7 +36,7 @@ public sealed partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    private TestOperatorWindow Open()
+    private MainWindow Open()
     {
         // The loading screen goes up first. Avalonia lists the screens
         // through a window, and the view model reads them when it is made.
@@ -57,7 +57,10 @@ public sealed partial class App : Application
         var vm = _services.GetRequiredService<MainViewModel>();
         Composition.Start(_services);
 
-        var main = new TestOperatorWindow(vm);
+        var main = new MainWindow { DataContext = vm };
+        main.AttachLayoutPersistence(
+            _services.GetRequiredService<Presentation.Services.MainWindowSettings>(),
+            _services.GetRequiredService<Presentation.Services.UiModeChoice>());
         screens.Attach(main);
         operatorScreen.Window = main;
         _services.GetRequiredService<AvaloniaClipboardText>().Window = main;

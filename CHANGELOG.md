@@ -129,6 +129,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   pantalla (VoiceOver).
 - Por dentro: dónde va cada bloque de la ventana principal (y qué se achica) lo decide ahora una
   parte común que van a usar Windows y Mac. En Windows no cambia nada.
+- En la versión de Mac (en preparación), la ventana de prueba deja su lugar a la ventana principal
+  de verdad, con la misma forma que la de Windows. Por ahora tiene vacíos los lugares de la
+  playlist, las diapositivas, los medios y las herramientas; las listas de prueba quedan en el
+  lugar de canciones y Biblia. Las filas del menú Ver ya mueven y achican los bloques.
 
 ## [1.5.0] - 2026-11-26
 

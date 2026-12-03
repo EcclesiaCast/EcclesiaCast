@@ -100,11 +100,14 @@ public sealed class ProgramTests
     }
 
     [AvaloniaFact]
-    public void The_test_operator_window_drives_the_view_model_and_Esc_switches_the_output_off()
+    public void The_main_window_drives_the_view_model_and_Esc_switches_the_output_off()
     {
         using var program = new TestProgram();
         var vm = program.Services.GetRequiredService<MainViewModel>();
-        var window = new Views.TestOperatorWindow(vm);
+        var window = new Views.MainWindow { DataContext = vm };
+        window.AttachLayoutPersistence(
+            program.Services.GetRequiredService<MainWindowSettings>(),
+            program.Services.GetRequiredService<UiModeChoice>());
         window.Show();
         try
         {

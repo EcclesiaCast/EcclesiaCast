@@ -1,0 +1,241 @@
+<!--
+  The operator's window: App/MainWindow.xaml in its outer shape (batch 19).
+  Four rows: the menu, the top bar, the middle (five columns with their
+  splitters and the row of the media bar) and the status bar. Where each block
+  goes is decided by MainLayout (shared with Windows); this window only puts
+  the plan on its grids (MainWindow.Layout.cs). The places of batches 20 and
+  21 are their panels with their titles, empty; the library's place holds the
+  provisional lists (Controls/ProvisionalLibrary) until batch 20.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        x:Class="EcclesiaCast.Desktop.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="EcclesiaCast — Operador"
+        Width="1280" Height="800"
+        MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Escape" Command="{Binding EscapeOutputCommand}"/>
+    </Window.KeyBindings>
+    <Window.Styles>
+        <!-- Signs in one ink, as WPF draws them (guía 2.1, «Íconos sin color») -->
+        <Style Selector="Button.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <Style Selector="Run.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Name="WindowContent" RowDefinitions="Auto,Auto,*,Auto">
+
+        <controls:MainMenu Name="OperatorMenu" Grid.Row="0"/>
+
+        <!-- ══ Barra superior ══ -->
+        <Border Name="TopBar" Grid.Row="1"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="14,9">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left"
+                           Text="EcclesiaCast"
+                           FontSize="17" FontWeight="SemiBold" Foreground="White"
+                           VerticalAlignment="Center"/>
+                <Panel/>
+            </DockPanel>
+        </Border>
+
+        <!-- ══ Zona central: biblioteca | slides | preview/live ══
+             La barra de medios va abajo de las dos primeras columnas; la
+             columna derecha (preview, live y texto rápido) baja entera. -->
+        <Grid Name="MainArea" Grid.Row="2" Margin="10,10,10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="8"/>
+                <RowDefinition Height="170" MinHeight="86"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="270" MinWidth="200"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*" MinWidth="360"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="320" MinWidth="260"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Panel izquierdo: biblioteca + playlist -->
+            <Grid Name="LeftPanel" Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="240" MinHeight="120"/>
+                </Grid.RowDefinitions>
+                <GridSplitter Name="PlaylistSplitter" Grid.Row="1"
+                              HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                              Height="6" Background="Transparent"
+                              ResizeDirection="Rows"/>
+
+                <!-- Canciones y Biblia: la biblioteca de verdad es de la tanda 20 -->
+                <Border Name="LibraryPanel" Grid.Row="0" Theme="{StaticResource Panel}">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="10,10,10,8">
+                            <Button Name="LibraryCollapseButton" DockPanel.Dock="Right"
+                                    Content="▾" FontSize="11" Padding="7,2"
+                                    Theme="{StaticResource FoldButton}"
+                                    AutomationProperties.Name="Achicar o agrandar canciones y Biblia"
+                                    Click="LibraryCollapse_Click"
+                                    ToolTip.Tip="Achicar este panel para darle lugar a la playlist (o volver a agrandarlo)"/>
+                            <Button DockPanel.Dock="Right" Content="⇤" FontSize="11" Padding="7,2"
+                                    Theme="{StaticResource FoldButton}"
+                                    AutomationProperties.Name="Achicar canciones y playlist a una columna de íconos"
+                                    Click="LeftRail_Enter_Click"
+                                    ToolTip.Tip="Achicar canciones, Biblia y playlist a una columna de íconos, para darle lugar a las diapositivas"/>
+                            <TextBlock Name="LibraryTitle" Text="CANCIONES Y BIBLIA" Theme="{StaticResource PanelTitle}"
+                                       Margin="2,0,0,0" VerticalAlignment="Center"
+                                       Cursor="Hand" Background="Transparent"
+                                       PointerReleased="LibraryTitle_PointerReleased"/>
+                        </DockPanel>
+                        <Panel Name="LibraryBody"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- La playlist: tanda 20 -->
+                <Border Name="PlaylistPanel" Grid.Row="2" Theme="{StaticResource Panel}">
+                    <DockPanel>
+                        <!-- Clic en el título: achica la playlist a sólo esta línea -->
+                        <TextBlock Name="PlaylistTitle" DockPanel.Dock="Top" Text="▾  PLAYLIST"
+                                   Theme="{StaticResource PanelTitle}"
+                                   Cursor="Hand" Background="Transparent"
+                                   PointerReleased="PlaylistTitle_PointerReleased"
+                                   ToolTip.Tip="Clic: achicar la playlist (o volver a agrandarla)"/>
+                        <Panel Name="PlaylistBody"/>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <!-- La misma celda que el panel izquierdo: cuando éste se achica a
+                 íconos, queda esta columna. Cada botón saca el panel del riel
+                 y abre lo suyo. -->
+            <Border Name="LeftRail" Grid.Column="0" Theme="{StaticResource Panel}" IsVisible="False">
+                <StackPanel Margin="3,8,3,8">
+                    <Button Classes="sign" Content="🎵" FontSize="16" Width="36" Height="36" Padding="0"
+                            Theme="{StaticResource FoldButton}"
+                            AutomationProperties.Name="Canciones"
+                            Click="LeftRail_Songs_Click"
+                            ToolTip.Tip="Canciones: sacar el panel del riel y ver la lista"/>
+                    <Button Classes="sign" Content="📖" FontSize="16" Width="36" Height="36" Padding="0" Margin="0,4,0,0"
+                            Theme="{StaticResource FoldButton}"
+                            AutomationProperties.Name="Biblia"
+                            Click="LeftRail_Bible_Click"
+                            ToolTip.Tip="Biblia: sacar el panel del riel y buscar un versículo"/>
+                    <Button Width="36" Height="36" Padding="0" Margin="0,4,0,0"
+                            Theme="{StaticResource FoldButton}"
+                            AutomationProperties.Name="Playlist"
+                            Click="LeftRail_Playlist_Click"
+                            ToolTip.Tip="Playlist: sacar el panel del riel y ver el orden de la reunión">
+                        <PathIcon Data="{StaticResource ClipboardSign}" Width="16" Height="16"/>
+                    </Button>
+                    <Border Height="1" Background="{StaticResource LineBrush}" Margin="6,8,6,8"/>
+                    <Button Content="⇥" FontSize="12" Width="36" Height="28" Padding="0"
+                            Theme="{StaticResource FoldButton}"
+                            AutomationProperties.Name="Volver a mostrar canciones y playlist"
+                            Click="LeftRail_Exit_Click"
+                            ToolTip.Tip="Volver a mostrar canciones, Biblia y playlist"/>
+                </StackPanel>
+            </Border>
+
+            <GridSplitter Name="LeftSplitter" Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent"
+                          ResizeDirection="Columns"/>
+            <GridSplitter Name="RightSplitter" Grid.Column="3" Grid.RowSpan="3" HorizontalAlignment="Stretch" Background="Transparent"
+                          ResizeDirection="Columns"/>
+
+            <!-- Alto de la barra de medios, ajustable por el operador -->
+            <GridSplitter Name="MediaSplitter" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                          Height="8" Background="Transparent" ResizeDirection="Rows"
+                          ToolTip.Tip="Arrastrá para agrandar o achicar la barra de medios"/>
+
+            <!-- Panel central: la grilla de diapositivas (tanda 20) -->
+            <Border Name="SlidesPanel" Grid.Column="2" Theme="{StaticResource Panel}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="DIAPOSITIVAS" Theme="{StaticResource PanelTitle}"/>
+                    <Panel/>
+                </DockPanel>
+            </Border>
+
+            <!-- Panel derecho: live, preview y texto rápido (llega hasta abajo).
+                 Lo que está en pantalla va primero: es lo que más se mira. -->
+            <Grid Name="RightPanel" Grid.Column="4" Grid.RowSpan="3">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="*" MinHeight="130"/>
+                </Grid.RowDefinitions>
+
+                <Border Name="PreviewPanel" Grid.Row="2" Theme="{StaticResource Panel}"
+                        IsVisible="{Binding ShowPreviewPanel}">
+                    <TextBlock Text="PREVIEW" Theme="{StaticResource PanelTitle}"/>
+                </Border>
+
+                <Border Name="LivePanel" Grid.Row="0" Theme="{StaticResource Panel}"
+                        IsVisible="{Binding ShowLivePanel}">
+                    <TextBlock Text="LIVE · PROYECTADO" Theme="{StaticResource PanelTitle}"/>
+                </Border>
+
+                <!-- Las herramientas de texto (texto rápido, aviso al pie, placas,
+                     resaltar, notas, música, tiempos): tanda 21 -->
+                <Border Name="ToolsPanel" Grid.Row="4" Theme="{StaticResource Panel}">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="10,10,10,8">
+                            <Button Name="ToolsCollapseButton" DockPanel.Dock="Right" VerticalAlignment="Top"
+                                    Content="▾" FontSize="11" Padding="7,5"
+                                    Theme="{StaticResource FoldButton}"
+                                    AutomationProperties.Name="Achicar o agrandar las herramientas de texto"
+                                    Click="ToolsCollapse_Click"
+                                    ToolTip.Tip="Achicar las herramientas de texto a una tira de íconos (o volver a agrandarlas)"/>
+                            <TextBlock Text="HERRAMIENTAS DE TEXTO" Theme="{StaticResource PanelTitle}"
+                                       Margin="2,0,0,0" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Panel Name="ToolsBody"/>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <!-- La barra de medios: tanda 21 -->
+            <Border Name="MediaPanel" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Theme="{StaticResource Panel}">
+                <DockPanel>
+                    <!-- Clic en el título: achica la barra a sólo esta línea -->
+                    <TextBlock Name="MediaTitle" DockPanel.Dock="Top" Text="▾  MEDIOS" Theme="{StaticResource PanelTitle}"
+                               Margin="12,8,6,4" HorizontalAlignment="Left"
+                               Cursor="Hand" Background="Transparent"
+                               PointerReleased="MediaTitle_PointerReleased"
+                               ToolTip.Tip="Clic: achicar la barra de medios a esta línea (o volver a agrandarla)"/>
+                    <Panel Name="MediaBody"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- ══ Barra de estado ══ -->
+        <!-- Un error (por ejemplo una imagen que no se pudo bajar) la hace
+             parpadear en rojo unos segundos: ver FlashStatusBar -->
+        <Border Name="StatusBorder" Grid.Row="3" Background="Transparent" CornerRadius="4" Margin="8,2,8,4">
+            <DockPanel>
+                <!-- Sin ventana de salida: lo único que está en vivo es la transmisión -->
+                <Border DockPanel.Dock="Left" Background="{StaticResource LiveBrush}" CornerRadius="3"
+                        Margin="6,6,4,6" Padding="8,2" VerticalAlignment="Center"
+                        IsVisible="{Binding IsBroadcastOnlyLive}">
+                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White"><Run Classes="sign" Text="📡"/><Run Text=" EN VIVO SÓLO EN LA TRANSMISIÓN · sin ventana de salida"/></TextBlock>
+                </Border>
+                <TextBlock Name="StatusLine"
+                           Text="{Binding StatusText}"
+                           FontSize="12" Foreground="{StaticResource MutedBrush}"
+                           Margin="6,6,6,8" TextWrapping="Wrap"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
