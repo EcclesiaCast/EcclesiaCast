@@ -104,8 +104,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   esquinas y se mueven con las flechas, de a 10 con Mayúsculas; Supr borra el elegido) y el de
   placas de nombre, con su vista previa animada. Se van a poder abrir cuando esté la ventana
   principal de Mac.
-- En la versión de Mac la diapositiva ya muestra las placas de nombre, con la misma entrada y
-  salida que en Windows. Las placas con video todavía salen sin el video.
+- En la versión de Mac el diseñador de placas de nombre muestra la placa con su entrada y su
+  salida, como en Windows. La salida de la Mac todavía no las proyecta, y las placas con video
+  salen sin el video.
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden el diseñador de
   placas de nombre y el arrastre y las flechas del diseñador del escenario pasó a la parte común
   (con pruebas).
