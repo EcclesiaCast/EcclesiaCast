@@ -175,6 +175,8 @@ public sealed partial class MainWindowTests
         Assert.True(bible.IsChecked);
         Assert.False(SongsOf(open).IsVisible);
         Assert.True(open.Named<Panel>("BibleHost").IsVisible);
+        // Until their batches, the lists that are left of the test window live there.
+        Assert.IsType<ProvisionalLibrary>(Assert.Single(open.Named<Panel>("BibleHost").Children));
 
         Click(open, songs);
         Assert.False(open.Vm.IsBibleTabActive);

@@ -8,24 +8,22 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Media;
-using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Controls;
 
 /// <summary>
-/// PROVISORIO. The lists of the old test window (batch 13), moved as they
-/// were into the library's place of the main window (batch 19) so the Mac
-/// can still be tried out: songs, the Bible, the slides and the background
-/// videos. Every button is a command of <see cref="MainViewModel"/> and every
-/// list one of its collections, with no logic of its own; its look does not
-/// matter. Nothing is added to it: the batch that brings the real library
-/// (20) deletes it.
+/// PROVISORIO. What is left of the lists of the old test window (batch 13),
+/// inside the Bible tab of the library so the Mac can still be tried out: the
+/// Bible, the slides and the background videos. The songs have their real tab
+/// since batch 20a. Every button is a command of <see cref="MainViewModel"/>
+/// and every list one of its collections, with no logic of its own; its look
+/// does not matter. Nothing is added to it: the slides leave with the real
+/// grid (20b) and the rest with the Bible tab and the media bar (21).
 /// </summary>
 public sealed class ProvisionalLibrary : UserControl
 {
     private readonly MainViewModel _vm;
-    private readonly ListBox _songs;
     private readonly ListBox _slides;
     private readonly ListBox _books;
     private readonly ListBox _videos;
@@ -37,24 +35,6 @@ public sealed class ProvisionalLibrary : UserControl
     public ProvisionalLibrary(MainViewModel vm)
     {
         _vm = vm;
-
-        // ── Canciones ────────────────────────────────────────────
-        var search = new TextBox { PlaceholderText = "Buscar canción…", Text = vm.SearchText };
-        search.TextChanged += (_, _) => vm.SearchText = search.Text ?? string.Empty;
-        _songs = new ListBox
-        {
-            Height = 160,
-            ItemsSource = vm.Songs,
-            ItemTemplate = new FuncDataTemplate<Song>((song, _) => new TextBlock { Text = song?.Title }),
-        };
-        _songs.SelectionChanged += (_, _) =>
-        {
-            if (_songs.SelectedItem is Song song && !ReferenceEquals(song, vm.SelectedSong))
-            {
-                vm.SelectedSong = song;
-                vm.ShowSongsTabCommand.Execute(null);
-            }
-        };
 
         // ── Biblia ───────────────────────────────────────────────
         _versions = new ComboBox
@@ -130,9 +110,6 @@ public sealed class ProvisionalLibrary : UserControl
         backgroundButtons.Children.Add(Command("Sacar el fondo", vm.ClearBackgroundCommand));
 
         var all = new StackPanel { Margin = new Thickness(10, 0, 10, 10) };
-        all.Children.Add(Label("Canciones"));
-        all.Children.Add(search);
-        all.Children.Add(_songs);
         all.Children.Add(Label("Biblia"));
         all.Children.Add(_versions);
         all.Children.Add(_books);
@@ -159,8 +136,6 @@ public sealed class ProvisionalLibrary : UserControl
     /// <summary>What the view model says, shown back: the choices made and the slide that is live.</summary>
     private void SyncFromViewModel()
     {
-        if (!ReferenceEquals(_songs.SelectedItem, _vm.SelectedSong))
-            _songs.SelectedItem = _vm.SelectedSong;
         if (!Equals(_books.SelectedItem, _vm.SelectedBibleBook))
             _books.SelectedItem = _vm.SelectedBibleBook;
         if (!Equals(_mediaTabs.SelectedItem, _vm.SelectedMediaTab))

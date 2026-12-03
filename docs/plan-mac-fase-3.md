@@ -38,7 +38,7 @@ se comparan contra WPF como la letra.
 | Falta | Qué ya está en la parte común | Tanda |
 |---|---|---|
 | Barra de las diapositivas: candado 🔒, buscar en la letra, deshacer y rehacer, fondo de la canción | `MainViewModel.SongTools` y `.SongBackground` | 20 |
-| Playlist y buscadores sin fijarse en tildes | Común | 20 |
+| Playlist y buscadores sin fijarse en tildes | Hecho en la 20a: la playlist y la pestaña Canciones con su buscador, en la ventana de Mac. Supr (en la Mac, fn + borrar) y F3 quedan para la 22 | 20 |
 | «Dividir versículos largos» y «🖼 Fondo de la Biblia» | `MainViewModel.VerseSplit` y `.BibleBackground` | 21 |
 | Pestaña **Placas** | `MainViewModel.NamePlates` | 21 |
 | **Música de YouTube**, repetir y el menú de la lista de audios | `MainViewModel.YouTubeMusic` y `.Audio`, `YtDlp.Music`, `RangedHttpStream`. Falta además yt-dlp y su programa de apoyo **para Mac** (hoy son los de Windows) | 21 |

@@ -167,6 +167,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   van a poder arrastrar sus medios. Soltar archivos desde el Finder todavía no.
 - Por dentro: dónde cae lo que se suelta en la playlist y cuál queda elegido al quitar una fila
   lo decide ahora una parte común. En Windows no cambia nada.
+- En la versión de Mac (en preparación), lo que queda provisorio (Biblia, diapositivas y videos
+  de fondo) pasó adentro de la pestaña «Biblia».
 
 ## [1.5.0] - 2026-11-26
 
