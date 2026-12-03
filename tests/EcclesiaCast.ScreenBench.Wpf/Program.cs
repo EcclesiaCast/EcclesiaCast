@@ -80,6 +80,7 @@ public static class Program
                 }
             }
 
+            MainWindowScreens.CleanUp();
             report.AppendLine($"Pantallas dibujadas: {drawn}");
         }
         catch (Exception ex)
@@ -139,6 +140,8 @@ public static class Program
         foreach (var screen in DesignerScreens.All())
             yield return screen;
         foreach (var screen in TransmissionScreens.All())
+            yield return screen;
+        foreach (var screen in MainWindowScreens.All())
             yield return screen;
     }
 
