@@ -206,6 +206,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   van en la Mac: sin el navegador de adentro ni el descargador de videos no podrían terminar bien.
 - Por dentro: el menú de las pestañas y de las tarjetas de medios y las teclas de la barra los
   decide ahora una parte común. En Windows no cambia nada.
+- En la versión de Mac, en la barra de medios se puede arrastrar un rectángulo sobre el espacio
+  vacío para elegir varias tarjetas (con ⌘ se suman a las que ya estaban; un clic en el vacío
+  las suelta), y las tarjetas se arrastran a la lista del culto, justo donde marca la línea, o a
+  otra pestaña para pasarlas ahí. Si se arrastra una de las elegidas, van todas juntas.
+- Por dentro: qué tarjetas toca el rectángulo de selección lo decide ahora una parte común. En
+  Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 

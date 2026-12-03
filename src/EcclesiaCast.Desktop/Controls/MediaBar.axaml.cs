@@ -47,6 +47,7 @@ public sealed partial class MediaBar : UserControl
         AddBarKey(Key.A, CommandModifiers, MediaBarKey.SelectAll);
         AddBarKey(Key.Delete, KeyModifiers.None, MediaBarKey.Delete);
         AddBarKey(Key.Escape, KeyModifiers.None, MediaBarKey.Escape);
+        SetUpBandAndDrag();
         DataContextChanged += (_, _) => Follow(DataContext as MainViewModel);
     }
 
@@ -127,8 +128,11 @@ public sealed partial class MediaBar : UserControl
 
     private void OnCardPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (CardAt(e.Source) is not null)
-            _pressModifiers = e.KeyModifiers;
+        if (CardAt(e.Source) is not { DataContext: MediaItem media })
+            return;
+
+        _pressModifiers = e.KeyModifiers;
+        RememberCardPress(e, media);
     }
 
     /// <summary>

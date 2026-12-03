@@ -34,6 +34,7 @@ public sealed partial class MainWindow : Window
         Songs.FoldRequested += (_, _) => Toggle(Presentation.Services.MainWindowSettings.LibraryCollapsedKey);
         // Una canción arrastrada y abandonada sobre la playlist no deja la línea puesta.
         Songs.DragEnded += (_, _) => Playlist.HideDropLine();
+        MediaBody.DragEnded += (_, _) => Playlist.HideDropLine();
         AddHandler(KeyDownEvent, OnArrowKey, RoutingStrategies.Tunnel);
         DataContextChanged += (_, _) => Attach(DataContext as MainViewModel);
 

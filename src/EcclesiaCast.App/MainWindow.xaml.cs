@@ -831,12 +831,12 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
     // ── Rectángulo de selección en el espacio vacío ──────────────
 
-    private Point? _bandStart;
-    private bool _bandActive;
-    private bool _bandAdditive;
-    private List<MediaItem> _bandBase = [];
-    private List<(MediaItem Item, Rect Bounds)> _bandCards = [];
-    private HashSet<int> _bandLastHits = [];
+    /// <summary>
+    /// Which cards the rectangle picks, and when a press clears what was
+    /// picked: the part the Mac shares (<see cref="Presentation.Services.MediaBand"/>).
+    /// </summary>
+    private readonly Presentation.Services.MediaBand _band = new(
+        Math.Max(SystemParameters.MinimumHorizontalDragDistance, SystemParameters.MinimumVerticalDragDistance));
 
     private bool IsInsideCardOrScrollBar(DependencyObject? source)
     {
@@ -864,56 +864,28 @@ public partial class MainWindow : Window, Views.ISettingsHost
             return;
 
         MediaScroll.Focus();
-        _bandStart = e.GetPosition(MediaCards);
-        _bandActive = false;
-        _bandAdditive = Keyboard.Modifiers.HasFlag(ModifierKeys.Control);
-        _bandBase = _bandAdditive ? vm.SelectedMedia.ToList() : [];
+        var at = e.GetPosition(MediaCards);
+        _band.Press(at.X, at.Y, Keyboard.Modifiers.HasFlag(ModifierKeys.Control), vm.SelectedMedia);
         MediaScroll.CaptureMouse();
         e.Handled = true;
     }
 
     private void MediaScroll_PreviewMouseMove(object sender, MouseEventArgs e)
     {
-        if (_bandStart is not Point start || !MediaScroll.IsMouseCaptured || DataContext is not MainViewModel vm)
+        if (!_band.IsPressed || !MediaScroll.IsMouseCaptured || DataContext is not MainViewModel vm)
             return;
 
         var now = e.GetPosition(MediaCards);
-        if (!_bandActive)
-        {
-            if (Math.Abs(now.X - start.X) < SystemParameters.MinimumHorizontalDragDistance
-                && Math.Abs(now.Y - start.Y) < SystemParameters.MinimumVerticalDragDistance)
-                return;
-
-            // Where every card is, taken once: the rectangle is compared with
-            // these on each move instead of asking the layout again.
-            _bandActive = true;
-            _bandCards = [];
-            for (var i = 0; i < MediaCards.Items.Count; i++)
-            {
-                if (MediaCards.Items[i] is MediaItem item
-                    && MediaCards.ItemContainerGenerator.ContainerFromIndex(i) is FrameworkElement holder)
-                {
-                    var origin = holder.TranslatePoint(new Point(0, 0), MediaCards);
-                    _bandCards.Add((item, new Rect(origin, holder.RenderSize)));
-                }
-            }
-
-            _bandLastHits = [];
-        }
-
-        var rect = new Rect(start, now);
-        var hits = _bandCards.Where(c => c.Bounds.IntersectsWith(rect)).Select(c => c.Item).ToList();
-        var ids = hits.Select(m => m.Id).ToHashSet();
-        if (!ids.SetEquals(_bandLastHits))
-        {
-            _bandLastHits = ids;
-            vm.SelectMediaIn(hits.Concat(_bandBase), additive: false);
-        }
+        var (pick, rectangle) = _band.Move(now.X, now.Y, MediaCardBoxes);
+        if (pick is not null)
+            vm.SelectMediaIn(pick, additive: false);
+        if (rectangle is not { } box)
+            return;
 
         // Drawn in the scroll's own coordinates, so it follows the content
         // when the bar is scrolled and is cut at the edges of what is visible.
-        var topLeft = MediaCards.TranslatePoint(rect.TopLeft, MediaScroll);
-        var bottomRight = MediaCards.TranslatePoint(rect.BottomRight, MediaScroll);
+        var topLeft = MediaCards.TranslatePoint(new Point(box.Left, box.Top), MediaScroll);
+        var bottomRight = MediaCards.TranslatePoint(new Point(box.Left + box.Width, box.Top + box.Height), MediaScroll);
         var left = Math.Max(0, topLeft.X);
         var top = Math.Max(0, topLeft.Y);
         var right = Math.Min(MediaScroll.ActualWidth, bottomRight.X);
@@ -933,22 +905,40 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
     private void MediaScroll_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
     {
-        if (_bandStart is null)
+        if (!_band.IsPressed)
             return;
 
-        var wasClick = !_bandActive;
-        _bandStart = null;
+        var clears = _band.Release();
         MediaScroll.ReleaseMouseCapture();
 
-        if (wasClick && !_bandAdditive && DataContext is MainViewModel vm)
+        if (clears && DataContext is MainViewModel vm)
             vm.ClearMediaSelection();
     }
 
     private void MediaScroll_LostMouseCapture(object sender, MouseEventArgs e)
     {
-        _bandStart = null;
-        _bandActive = false;
+        _band.Cancel();
         MediaBand.Visibility = Visibility.Collapsed;
+    }
+
+    /// <summary>
+    /// Where every card is, taken once when the rectangle starts: it is
+    /// compared with these on each move instead of asking the layout again.
+    /// </summary>
+    private IReadOnlyList<(MediaItem Item, SlideBox Box)> MediaCardBoxes()
+    {
+        var cards = new List<(MediaItem, SlideBox)>();
+        for (var i = 0; i < MediaCards.Items.Count; i++)
+        {
+            if (MediaCards.Items[i] is MediaItem item
+                && MediaCards.ItemContainerGenerator.ContainerFromIndex(i) is FrameworkElement holder)
+            {
+                var origin = holder.TranslatePoint(new Point(0, 0), MediaCards);
+                cards.Add((item, new SlideBox(origin.X, origin.Y, holder.RenderSize.Width, holder.RenderSize.Height)));
+            }
+        }
+
+        return cards;
     }
 
     private static MediaItem? DraggedMedia(DragEventArgs e) =>
