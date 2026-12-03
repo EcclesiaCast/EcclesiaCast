@@ -44,7 +44,28 @@ internal static class MainWindowScreens
         yield return ("principal-playlist-vacia",
             () => Playlist(vm => vm.SelectedPlaylist = vm.Playlists.Single(p => p.Name == MainWindowSamples.EmptyPlaylistName)),
             LeftWidth);
+        // Batch 20b: the centre panel with the slide grid.
+        yield return ("principal-diapositivas", () => Slides(), SlidesWidth);
+        yield return ("principal-diapositivas-busqueda", () => Slides(vm =>
+        {
+            vm.SlidesOrderLocked = false;
+            vm.LyricsSearchText = MainWindowSamples.LyricsWords;
+        }), SlidesWidth);
+        yield return ("principal-diapositivas-vacia", () => Slides(songs: false), SlidesWidth);
     }
+
+    /// <summary>The width of the centre column in a window of 1280, and the height the grid is drawn at (the same in Avalonia).</summary>
+    private const double SlidesWidth = 658;
+
+    private const double SlidesHeight = 480;
+
+    /// <summary>
+    /// The centre panel. What is set goes into the program before the window
+    /// gets it: the window never hears of a search, so it has no slide to bring
+    /// into view.
+    /// </summary>
+    private static FrameworkElement Slides(Action<MainViewModel>? set = null, bool songs = true) =>
+        Block("SlidesPanel", SlidesHeight, set: null, songs, before: set);
 
     /// <summary>The width of the left column and the heights the two blocks are drawn at (the same in Avalonia).</summary>
     private const double LeftWidth = 270;
@@ -64,9 +85,10 @@ internal static class MainWindowScreens
     /// the whole window and then cut out of it: taken out on its own, the tabs
     /// of the library (options with a GroupName) come out unticked (guide, 5).
     /// </summary>
-    private static FrameworkElement Block(string name, double height, Action<MainViewModel>? set, bool songs)
+    private static FrameworkElement Block(
+        string name, double height, Action<MainViewModel>? set, bool songs, Action<MainViewModel>? before = null)
     {
-        var window = Window(songs: songs);
+        var window = Window(songs: songs, before: before);
         set?.Invoke((MainViewModel)window.DataContext);
         var part = (FrameworkElement)window.FindName(name);
         part.Height = height;
@@ -129,13 +151,15 @@ internal static class MainWindowScreens
         Samples.Clear();
     }
 
-    private static MainWindow Window(bool split = false, bool video = false, bool songs = true)
+    private static MainWindow Window(
+        bool split = false, bool video = false, bool songs = true, Action<MainViewModel>? before = null)
     {
         var sample = new MainWindowSamples(songs);
         Samples.Add(sample);
         var vm = sample.Build(split);
         if (video)
             MainWindowSamples.PlayVideo(vm);
+        before?.Invoke(vm);
 
         var window = new MainWindow { DataContext = vm };
         window.AttachLayoutPersistence(sample.WindowSettings, _ => { });

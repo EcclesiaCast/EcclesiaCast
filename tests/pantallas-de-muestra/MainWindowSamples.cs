@@ -32,6 +32,9 @@ internal sealed class MainWindowSamples : IDisposable
     /// <summary>The song that is open, with its first slide on the output.</summary>
     public const string SongTitle = "Cuán grande es Él";
 
+    /// <summary>Words of two slides of that song, for «Buscar en la letra» (batch 20).</summary>
+    public const string LyricsWords = "las";
+
     /// <summary>The playlist with one item of each kind (batch 20); it is the one chosen.</summary>
     public const string PlaylistName = "Domingo 7 de diciembre";
 
