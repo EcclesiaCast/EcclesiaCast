@@ -1,0 +1,631 @@
+<!--
+  La pestaña Biblia de la biblioteca (App/MainWindow.xaml, «Pestaña Biblia»):
+  las versiones, la caja de la cita con el historial y la vista, los libros en
+  lista o en fichas, los capítulos y versículos, los resultados por texto y el
+  texto de estado. Lo que se muestra y lo que hace cada botón es de
+  MainViewModel; qué hace cada tecla es de BibleSearchKeys. Acá sólo se leen
+  el mouse y el teclado.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:abstractions="using:EcclesiaCast.Core.Abstractions"
+             xmlns:bible="using:EcclesiaCast.Core.Bible"
+             xmlns:conv="using:EcclesiaCast.Desktop.Converters"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             x:Class="EcclesiaCast.Desktop.Controls.BibleTab"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Resources>
+        <!-- La fila de las listas de WPF: un recuadro redondeado que se aclara al
+             pasar y al elegirla (libros, historial y resultados) -->
+        <ControlTheme x:Key="BibleRow" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4" Margin="6,0" Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#20242F"/>
+            </Style>
+            <Style Selector="^:selected">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            </Style>
+        </ControlTheme>
+        <ControlTheme x:Key="HistoryRow" TargetType="ListBoxItem" BasedOn="{StaticResource BibleRow}">
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4" Margin="0,1" Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+        <ControlTheme x:Key="ResultRow" TargetType="ListBoxItem" BasedOn="{StaticResource BibleRow}">
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4" Margin="6,1" Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <!-- Signs in one ink, as WPF draws them (guía 2.1, «Íconos sin color») -->
+        <Style Selector="TextBlock.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+
+        <!-- Capítulos y versículos: el elegido, azul -->
+        <Style Selector="Button.number.chosen">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Las fichas de los libros (los disparadores de WPF, en el mismo orden) -->
+        <Style Selector="Button.tile Border#bd" x:DataType="vm:BibleBookTile">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="{Binding FillColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
+            <Setter Property="BorderBrush" Value="{Binding $parent[Button].Tag}"/>
+        </Style>
+        <Style Selector="Button.tile TextBlock#abbr">
+            <Setter Property="Foreground" Value="{Binding $parent[Button].Tag}"/>
+        </Style>
+        <Style Selector="Button.tile TextBlock#full">
+            <Setter Property="FontSize" Value="8.5"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+        </Style>
+        <Style Selector="Button.tile.abbr TextBlock#full">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+        <Style Selector="Button.tile.names TextBlock#abbr">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+        <Style Selector="Button.tile.names TextBlock#full">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{Binding $parent[Button].Tag}"/>
+        </Style>
+        <Style Selector="Button.tile:pointerover Border#bd">
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        <Style Selector="Button.tile.chosen Border#bd">
+            <Setter Property="Background" Value="{Binding $parent[Button].Tag}"/>
+        </Style>
+        <Style Selector="Button.tile.chosen TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BgBrush}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+        <!-- Versiones: una fila de botones con la abreviatura. Clic = usar sólo
+             esa; ⌘+clic (Ctrl en Windows) = sumar o sacar la segunda. El botón ▸
+             abre la lista con los nombres completos. -->
+        <DockPanel Name="VersionsHeader" DockPanel.Dock="Top" Margin="12,0,12,4">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Name="AddPassageButton" FontSize="11" Padding="7,4" Margin="0,0,4,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding OpenAddPassageCommand}"
+                        AutomationProperties.Name="Agregar a la playlist"
+                        ToolTip.Tip="Abre una cajita para agregar un pasaje a la playlist: ya trae el tramo escrito en el buscador, o el versículo que está en pantalla, o el capítulo; se puede escribir otro («juan 8 del 5 al 10»). También: clic derecho sobre un versículo.">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
+                        <TextBlock Text=" Playlist" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <!-- Agregar Biblias: bajarlas, un paquete o un archivo suelto -->
+                <Button Name="BibleDownloadButton" FontSize="11" Padding="7,4"
+                        Theme="{StaticResource DarkButton}"
+                        Click="AddBiblesMenu_Click"
+                        AutomationProperties.Name="Agregar Biblias"
+                        ToolTip.Tip="Agregar Biblias: bajarlas de internet, abrir un paquete (.ecbiblias) o importar una Biblia. Una versión instalada se exporta con el clic derecho sobre ella.">
+                    <StackPanel Orientation="Horizontal">
+                        <PathIcon Data="{StaticResource TraySign}" Width="11" Height="11" VerticalAlignment="Center"/>
+                        <TextBlock Text=" Biblias" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button.ContextMenu>
+                        <ContextMenu Name="AddBiblesMenu" Placement="Bottom">
+                            <MenuItem Header="Bajar Biblias de internet…" Command="{Binding DownloadBiblePackCommand}"
+                                      ToolTip.Tip="Baja el paquete de Biblias sólo a esta computadora y elegís cuáles agregar."/>
+                            <MenuItem Header="Importar paquete de Biblias (.ecbiblias)…" Command="{Binding ImportBiblePackageCommand}"/>
+                            <MenuItem Header="Importar una Biblia (JSON o XML)…" Command="{Binding ImportBibleCommand}"/>
+                            <Separator/>
+                            <MenuItem Header="Cómo preparar una Biblia para importar…" Command="{Binding ShowBibleFormatHelpCommand}"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+            </StackPanel>
+            <ToggleButton Name="VersionsExpander" DockPanel.Dock="Left"
+                          IsChecked="{Binding IsBibleVersionsExpanded}"
+                          Theme="{StaticResource VersionsExpanderStyle}"
+                          AutomationProperties.Name="Mostrar los nombres completos de las versiones"
+                          ToolTip.Tip="Abrir la lista con los nombres completos de las versiones"/>
+            <TextBlock Text="VERSIONES"
+                       ToolTip.Tip="Clic: usar sólo esa versión · Ctrl+clic: sumar o sacar la segunda · Clic derecho: editar, exportar o eliminar"
+                       FontSize="10" Foreground="{StaticResource FaintBrush}" Background="Transparent"
+                       Margin="4,0,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <!-- La cajita del ➕ Playlist: una cita, el texto del pasaje y Agregar -->
+        <Popup Name="AddPassagePopup"
+               IsOpen="{Binding IsAddPassageOpen, Mode=TwoWay}"
+               PlacementTarget="{Binding #VersionsHeader}"
+               Placement="Bottom" VerticalOffset="2"
+               IsLightDismissEnabled="True">
+            <Border Name="AddPassageCard" Width="300" Padding="12" Margin="0,0,8,8"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                    CornerRadius="6"
+                    BoxShadow="0 2 12 0 #80000000">
+                <StackPanel>
+                    <TextBlock Text="Agregar a la playlist" FontSize="12"
+                               FontWeight="SemiBold" Foreground="White"/>
+                    <TextBox Name="AddPassageBox" Margin="0,8,0,0" Padding="8,6"
+                             FontSize="13"
+                             Text="{Binding AddPassageText}"
+                             AutomationProperties.Name="Cita a agregar"
+                             ToolTip.Tip="Por ejemplo: juan 8 del 5 al 10, sal 23, 1 co 13">
+                        <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding ConfirmAddPassageCommand}"/>
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                    <TextBlock Text="{Binding AddPassageHeading}" Margin="0,8,0,0"
+                               FontSize="11" FontWeight="SemiBold"
+                               Foreground="{StaticResource MutedBrush}"
+                               TextWrapping="Wrap"/>
+                    <ScrollViewer MaxHeight="150" Margin="0,4,0,0"
+                                  VerticalScrollBarVisibility="Auto">
+                        <TextBlock Name="AddPassagePreview" Text="{Binding AddPassagePreview}" FontSize="12"
+                                   Foreground="White" TextWrapping="Wrap"/>
+                    </ScrollViewer>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                Margin="0,10,0,0">
+                        <Button Content="Cancelar" Margin="0,0,6,0" Padding="10,5" FontSize="12"
+                                Theme="{StaticResource DarkButton}"
+                                Click="AddPassageCancel_Click"/>
+                        <Button Name="AddPassageConfirm" Content="Agregar" Padding="12,5" FontSize="12"
+                                Theme="{StaticResource AccentButton}"
+                                IsEnabled="{Binding CanAddPassage}"
+                                Command="{Binding ConfirmAddPassageCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Popup>
+
+        <!-- Cerrada: sólo las abreviaturas -->
+        <ItemsControl Name="VersionsRow" DockPanel.Dock="Top"
+                      Margin="12,0,12,2"
+                      ItemsSource="{Binding BibleVersionOptions}"
+                      IsVisible="{Binding !IsBibleVersionsExpanded}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:BibleVersionOption">
+                    <Button Theme="{StaticResource VersionChip}"
+                            Margin="0,0,4,4"
+                            Content="{Binding Info.Abbreviation}"
+                            Classes.primary="{Binding IsPrimary}" Classes.secondary="{Binding IsSecondary}"
+                            Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ChooseVersionCommand}"
+                            CommandParameter="{Binding}"
+                            AutomationProperties.Name="{Binding Info.Name}"
+                            ToolTip.Tip="{Binding Info.Name, StringFormat='{}{0}&#10;Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión'}">
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Editar nombre y abreviatura…"
+                                          Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).RenameBibleVersionCommand}"
+                                          CommandParameter="{Binding}"/>
+                                <MenuItem Header="Exportar a un archivo…"
+                                          Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ExportBibleVersionCommand}"
+                                          CommandParameter="{Binding}"/>
+                                <MenuItem Header="Exportar un paquete de Biblias…"
+                                          Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ExportBiblePackageCommand}"/>
+                                <Separator/>
+                                <MenuItem Header="Eliminar versión…"
+                                          Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).DeleteBibleVersionCommand}"
+                                          CommandParameter="{Binding}"/>
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Que el Ctrl+clic no quede escondido en el globito -->
+        <TextBlock DockPanel.Dock="Top" Margin="12,0,12,6"
+                   Theme="{StaticResource LearningHint}"
+                   Text="Ctrl+clic: sumar una segunda versión"
+                   FontSize="10" Foreground="{StaticResource FaintBrush}"/>
+
+        <!-- Abierta: una fila por versión, con el nombre completo -->
+        <Border DockPanel.Dock="Top" Margin="12,0,12,6"
+                Background="{StaticResource SurfaceAltBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                CornerRadius="4" MaxHeight="130"
+                IsVisible="{Binding IsBibleVersionsExpanded}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl Name="VersionsList"
+                              ItemsSource="{Binding BibleVersionOptions}" Margin="3">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BibleVersionOption">
+                            <Button Theme="{StaticResource VersionRow}"
+                                    HorizontalAlignment="Stretch"
+                                    Classes.primary="{Binding IsPrimary}" Classes.secondary="{Binding IsSecondary}"
+                                    ToolTip.Tip="Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión"
+                                    Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ChooseVersionCommand}"
+                                    CommandParameter="{Binding}"
+                                    AutomationProperties.Name="{Binding Info.Name}">
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Editar nombre y abreviatura…"
+                                                  Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).RenameBibleVersionCommand}"
+                                                  CommandParameter="{Binding}"/>
+                                        <MenuItem Header="Exportar a un archivo…"
+                                                  Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ExportBibleVersionCommand}"
+                                                  CommandParameter="{Binding}"/>
+                                        <MenuItem Header="Exportar un paquete de Biblias…"
+                                                  Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ExportBiblePackageCommand}"/>
+                                        <Separator/>
+                                        <MenuItem Header="Eliminar versión…"
+                                                  Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).DeleteBibleVersionCommand}"
+                                                  CommandParameter="{Binding}"/>
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                                <DockPanel LastChildFill="True">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Info.Abbreviation}"
+                                               FontSize="11" Margin="8,0,0,0"
+                                               Foreground="{StaticResource MutedBrush}"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Info.Name}" FontSize="12"
+                                               Foreground="White"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- La caja de búsqueda y, a su derecha, el historial 🕘 de lo proyectado -->
+        <DockPanel Name="BibleQueryRow" DockPanel.Dock="Top" Margin="12,0,12,6">
+            <!-- «🕘 Historial» con la palabra; con el panel angosto, «🕘 Hist.»
+                 (MainLayout.BibleHistoryLabel) -->
+            <Button Name="BibleHistoryButton" DockPanel.Dock="Right"
+                    FontSize="12" Padding="8,5" Margin="6,0,0,0"
+                    Theme="{StaticResource DarkButton}"
+                    Click="BibleHistoryButton_Click"
+                    AutomationProperties.Name="Historial de versículos"
+                    ToolTip.Tip="Historial de los versículos que proyectaste: clic carga y marca el versículo, doble clic lo proyecta. También: flecha ↓ en la caja vacía.">
+                <StackPanel Orientation="Horizontal">
+                    <PathIcon Data="{StaticResource ClockSign}" Width="12" Height="12" VerticalAlignment="Center"/>
+                    <TextBlock Name="HistoryWord" Text=" Hist." VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <!-- Un solo botón que dice el modo ACTUAL (☰ Lista ⇄ / ▦ Grilla ⇄); al tocarlo pasa al otro. -->
+            <Button Name="BibleViewToggleButton" DockPanel.Dock="Right"
+                    FontSize="11" Padding="8,6" Margin="6,0,0,0"
+                    Theme="{StaticResource DarkButton}"
+                    Classes.grid="{Binding IsBibleGridView}"
+                    Command="{Binding ToggleBibleViewCommand}"
+                    AutomationProperties.Name="Cambiar la vista de la Biblia">
+                <Button.Styles>
+                    <Style Selector="Button#BibleViewToggleButton">
+                        <Setter Property="ToolTip.Tip" Value="Vista: Lista. Tocá para pasar a Grilla (los libros como fichas de colores). Escribir una cita («jn 3 16») + Enter funciona en las dos."/>
+                    </Style>
+                    <Style Selector="Button#BibleViewToggleButton.grid">
+                        <Setter Property="ToolTip.Tip" Value="Vista: Grilla. Tocá para pasar a Lista. Escribir una cita («jn 3 16») + Enter funciona en las dos."/>
+                    </Style>
+                </Button.Styles>
+                <Panel>
+                    <TextBlock Name="ListWords" IsVisible="{Binding !IsBibleGridView}" VerticalAlignment="Center">
+                        <Run Classes="sign" Text="☰"/><Run Text=" Lista ⇄"/>
+                    </TextBlock>
+                    <TextBlock Name="GridWords" IsVisible="{Binding IsBibleGridView}" VerticalAlignment="Center">
+                        <Run Classes="sign" Text="▦"/><Run Text=" Grilla ⇄"/>
+                    </TextBlock>
+                </Panel>
+            </Button>
+            <TextBox Name="BibleQueryBox"
+                     Padding="8,6"
+                     FontSize="13"
+                     Text="{Binding BibleQuery}"
+                     ToolTip.Tip="Escribí el libro y se filtra la lista («ju» → Jueces, Juan, Judas; Enter abre el primero). «juan 3» abre el capítulo, «juan 3 16» marca el versículo y Enter lo proyecta. Con ? adelante busca palabras en los versículos (?paz). Ctrl+K busca en canciones, Biblia y medios a la vez."/>
+        </DockPanel>
+
+        <!-- El historial: lo más reciente arriba -->
+        <Popup Name="BibleHistoryPopup"
+               PlacementTarget="{Binding #BibleQueryRow}"
+               Placement="Bottom" VerticalOffset="2"
+               IsLightDismissEnabled="True">
+            <Border Name="BibleHistoryCard" Width="300" Padding="8" Margin="0,0,8,8"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                    CornerRadius="6"
+                    BoxShadow="0 2 12 0 #80000000">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Versículos proyectados" Margin="4,0,0,6"
+                               FontSize="12" FontWeight="SemiBold" Foreground="White"/>
+                    <Button DockPanel.Dock="Bottom" Content="Borrar historial"
+                            HorizontalAlignment="Right" Margin="0,8,0,0"
+                            Padding="10,4" FontSize="11"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding ClearBibleHistoryCommand}"/>
+                    <Panel>
+                        <ListBox Name="HistoryListBox"
+                                 ItemsSource="{Binding BibleHistory}"
+                                 ItemContainerTheme="{StaticResource HistoryRow}"
+                                 MaxHeight="280"
+                                 Background="Transparent" BorderThickness="0" Padding="0"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 AutomationProperties.Name="Versículos proyectados">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="bible:BibleHistoryEntry">
+                                    <TextBlock Text="{Binding Display}" FontSize="13" Foreground="White"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Name="EmptyHistory" Text="Todavía no proyectaste ningún versículo desde el buscador."
+                                   Margin="4" FontSize="11" TextWrapping="Wrap"
+                                   Foreground="{StaticResource FaintBrush}"
+                                   IsVisible="{Binding !BibleHistory.Count}"/>
+                    </Panel>
+                </DockPanel>
+            </Border>
+        </Popup>
+        <TextBlock Name="BibleStatus" DockPanel.Dock="Bottom"
+                   Text="{Binding BibleStatusText}"
+                   FontSize="10" Foreground="{StaticResource FaintBrush}"
+                   TextWrapping="Wrap"
+                   Margin="12,4,12,10"/>
+
+        <Panel>
+            <!-- Lista de libros, en orden bíblico -->
+            <ListBox Name="BooksList" ItemsSource="{Binding BibleBooksAvailable}"
+                     SelectedItem="{Binding SelectedBibleBook}"
+                     ItemContainerTheme="{StaticResource BibleRow}"
+                     IsVisible="{Binding ShowBooksList}"
+                     Background="Transparent" BorderThickness="0" Padding="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="bible:BibleBookInfo">
+                        <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Capítulos del libro elegido, como grilla numérica -->
+            <DockPanel Name="ChaptersView" IsVisible="{Binding ShowChaptersView}">
+                <DockPanel DockPanel.Dock="Top" Margin="10,0,10,6">
+                    <Button DockPanel.Dock="Left" Content="◀ Libros"
+                            Theme="{StaticResource DarkButton}"
+                            FontSize="11" Padding="8,4"
+                            Command="{Binding BackToBooksCommand}"/>
+                    <TextBlock Text="{Binding ChaptersTitle}"
+                               FontSize="13" FontWeight="SemiBold" Foreground="White"
+                               Margin="10,0,0,0" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+                <ScrollViewer Name="ChaptersScroll" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl Name="ChaptersGrid"
+                                  ItemsSource="{Binding BibleChapters}"
+                                  Margin="8,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ChapterOption">
+                                <Button Classes="number" Classes.chosen="{Binding IsSelected}"
+                                        Content="{Binding Number}"
+                                        Width="40" Height="32" Margin="2"
+                                        Padding="0" FontSize="12"
+                                        Theme="{StaticResource DarkButton}"
+                                        Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SelectChapterCommand}"
+                                        CommandParameter="{Binding}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+
+            <!-- Vista en grilla: los libros como fichas de colores por grupo,
+                 y al pie los capítulos y los versículos del libro elegido -->
+            <Grid Name="BibleGridHost" IsVisible="{Binding ShowBibleGrid}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*" MinHeight="120"/>
+                </Grid.RowDefinitions>
+                <!-- Cómo se ven las fichas, y capítulos abiertos o cerrados -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="8,0,4,4">
+                    <!-- Un solo botón: cada toque pasa a la forma siguiente de las fichas -->
+                    <Button Name="TileFormatButton" FontSize="11" Padding="8,3" MinWidth="96"
+                            Theme="{StaticResource DarkButton}"
+                            Classes.both="{Binding IsBibleGridBoth}" Classes.names="{Binding IsBibleGridNames}"
+                            Command="{Binding CycleBibleGridFormatCommand}"
+                            AutomationProperties.Name="Forma de las fichas"
+                            ToolTip.Tip="Cambia cómo se ven las fichas: sólo la abreviatura, abreviatura y nombre, o el nombre. Cada toque pasa a la siguiente.">
+                        <Button.Styles>
+                            <Style Selector="Button#TileFormatButton">
+                                <Setter Property="Content" Value="Fichas: Gn"/>
+                            </Style>
+                            <Style Selector="Button#TileFormatButton.both">
+                                <Setter Property="Content" Value="Fichas: Gn + nombre"/>
+                            </Style>
+                            <Style Selector="Button#TileFormatButton.names">
+                                <Setter Property="Content" Value="Fichas: Nombre"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                    <Button Name="ChaptersToggleButton" FontSize="11" Padding="8,3" Margin="10,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Classes.closed="{Binding !BibleChaptersOpen}"
+                            Command="{Binding ToggleBibleChaptersCommand}"
+                            AutomationProperties.Name="Mostrar u ocultar capítulos y versículos"
+                            ToolTip.Tip="Oculta los capítulos y versículos para ver todos los libros más grandes">
+                        <Button.Styles>
+                            <Style Selector="Button#ChaptersToggleButton">
+                                <Setter Property="Content" Value="▾ Ocultar capítulos"/>
+                            </Style>
+                            <Style Selector="Button#ChaptersToggleButton.closed">
+                                <Setter Property="Content" Value="▴ Mostrar capítulos"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl Name="BibleTilesControl" ItemsSource="{Binding BibleBookTiles}" Margin="8,0,4,4">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BibleBookTile">
+                                <Button Classes="tile"
+                                        Classes.abbr="{Binding #BibleGridHost.((vm:MainViewModel)DataContext).IsBibleGridAbbreviation}"
+                                        Classes.names="{Binding #BibleGridHost.((vm:MainViewModel)DataContext).IsBibleGridNames}"
+                                        Classes.chosen="{Binding IsSelected}"
+                                        Tag="{Binding AccentColor, Converter={x:Static conv:Converters.HexToBrush}}"
+                                        Width="{Binding #BibleGridHost.((vm:MainViewModel)DataContext).BibleTileWidth}"
+                                        Height="{Binding #BibleGridHost.((vm:MainViewModel)DataContext).BibleTileHeight}" Margin="2"
+                                        Padding="0"
+                                        Command="{Binding #BibleGridHost.((vm:MainViewModel)DataContext).SelectBibleBookTileCommand}"
+                                        CommandParameter="{Binding}"
+                                        AutomationProperties.Name="{Binding Name}">
+                                    <ToolTip.Tip>
+                                        <TextBlock>
+                                            <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/>
+                                            <Run Text=" · "/>
+                                            <Run Text="{Binding GroupName, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </ToolTip.Tip>
+                                    <Button.Template>
+                                        <ControlTemplate>
+                                            <!-- The colours and sizes the styles change are in the
+                                                 styles: a value written here would win over them. -->
+                                            <Border Name="bd" CornerRadius="4">
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Name="abbr" Text="{Binding Abbreviation}"
+                                                               FontSize="{Binding #BibleGridHost.((vm:MainViewModel)DataContext).BibleTileAbbrSize}" FontWeight="Bold"
+                                                               HorizontalAlignment="Center"/>
+                                                    <TextBlock Name="full" Text="{Binding Name}"
+                                                               HorizontalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               Margin="3,0"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Capítulos y versículos, uno al lado del otro -->
+                <Grid Name="ChaptersAndVerses" Grid.Row="2" Margin="8,4,8,0" ColumnDefinitions="*,6,*">
+                    <DockPanel Grid.Column="0">
+                        <TextBlock DockPanel.Dock="Top" Text="{Binding ChaptersTitle}"
+                                   FontSize="11" FontWeight="SemiBold" Foreground="White"
+                                   Margin="2,0,0,3" TextTrimming="CharacterEllipsis"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding BibleChapters}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ChapterOption">
+                                        <Button Classes="number" Classes.chosen="{Binding IsSelected}"
+                                                Content="{Binding Number}"
+                                                Width="31" Height="26" Margin="1"
+                                                Padding="0" FontSize="11"
+                                                Theme="{StaticResource DarkButton}"
+                                                Command="{Binding #BibleGridHost.((vm:MainViewModel)DataContext).SelectChapterCommand}"
+                                                CommandParameter="{Binding}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+
+                    <DockPanel Grid.Column="2">
+                        <TextBlock DockPanel.Dock="Top" Text="Versículos"
+                                   FontSize="11" FontWeight="SemiBold" Foreground="White"
+                                   Margin="2,0,0,3"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding BibleVerses}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:VerseOption">
+                                        <Button Classes="number" Classes.chosen="{Binding IsSelected}"
+                                                Content="{Binding Number}"
+                                                Width="31" Height="26" Margin="1"
+                                                Padding="0" FontSize="11"
+                                                Theme="{StaticResource DarkButton}"
+                                                Command="{Binding #BibleGridHost.((vm:MainViewModel)DataContext).SelectVerseCommand}"
+                                                CommandParameter="{Binding}"
+                                                ToolTip.Tip="Proyecta este versículo"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Grid>
+            </Grid>
+
+            <!-- Resultados de búsqueda por texto -->
+            <ListBox Name="BibleResultsList"
+                     ItemsSource="{Binding BibleSearchResults}"
+                     ItemContainerTheme="{StaticResource ResultRow}"
+                     IsVisible="{Binding ShowBibleResults}"
+                     Background="Transparent" BorderThickness="0" Padding="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ToolTip.Tip="Doble clic proyecta el versículo y carga el capítulo">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="abstractions:BibleVerseResult">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Reference}" FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="White" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding Text}" FontSize="11"
+                                       Foreground="{StaticResource MutedBrush}"
+                                       TextWrapping="Wrap" MaxHeight="32"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Panel>
+    </DockPanel>
+</UserControl>

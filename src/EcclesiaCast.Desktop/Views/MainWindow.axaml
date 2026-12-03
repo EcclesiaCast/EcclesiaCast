@@ -420,7 +420,7 @@
                         </DockPanel>
                         <Panel Name="LibraryBody">
                             <controls:SongsTab Name="Songs" IsVisible="{Binding !IsBibleTabActive}"/>
-                            <Panel Name="BibleHost" IsVisible="{Binding IsBibleTabActive}"/>
+                            <controls:BibleTab Name="Bible" IsVisible="{Binding IsBibleTabActive}"/>
                         </Panel>
                     </DockPanel>
                 </Border>

@@ -174,10 +174,9 @@ public sealed partial class MainWindowTests
         Assert.True(open.Vm.IsBibleTabActive);
         Assert.True(bible.IsChecked);
         Assert.False(SongsOf(open).IsVisible);
-        Assert.True(open.Named<Panel>("BibleHost").IsVisible);
-        // Until their batches, the lists that are left of the test window live
-        // there and in the media bar.
-        Assert.IsType<ProvisionalLibrary>(Assert.Single(open.Named<Panel>("BibleHost").Children));
+        Assert.True(open.Named<BibleTab>("Bible").IsVisible);
+        // Until batch 21b, the list of background videos that is left of the
+        // test window lives in the media bar.
         Assert.IsType<ProvisionalMedia>(Assert.Single(open.Named<Panel>("MediaBody").Children));
 
         Click(open, songs);

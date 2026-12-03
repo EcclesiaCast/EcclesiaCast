@@ -1258,18 +1258,12 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
     private DateTime _historyClosedAt = DateTime.MinValue;
 
-    /// <summary>
-    /// Below this width of the row, «🕘 Historial» goes back to just 🕘: the box
-    /// for the reference keeps about 150 px, enough for «1 co 13 4-7».
-    /// </summary>
-    private const double BibleHistoryWordWidth = 360;
-
     private void BibleQueryRow_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         if (!e.WidthChanged)
             return;
 
-        BibleHistoryButton.Content = e.NewSize.Width >= BibleHistoryWordWidth ? "🕘 Historial" : "🕘 Hist.";
+        BibleHistoryButton.Content = MainLayout.BibleHistoryLabel(e.NewSize.Width);
     }
 
     /// <summary>With a narrow panel «➕ Agregar» becomes «➕», so the buttons leave room for the title.</summary>
@@ -1295,10 +1289,9 @@ public partial class MainWindow : Window, Views.ISettingsHost
     /// <summary>↓ in the empty box opens the history, as a list of what was projected comes to hand there.</summary>
     private void BibleQueryBox_PreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key != Key.Down
-            || BibleQueryBox.Text.Length > 0
-            || Keyboard.Modifiers != ModifierKeys.None
-            || DataContext is not MainViewModel { BibleHistory.Count: > 0 })
+        // Enter is the box's own shortcut (ProjectReferenceCommand); ↓ is read here.
+        if (e.Key != Key.Down || DataContext is not MainViewModel vm
+            || vm.PressBibleQueryKey(BibleBoxKey.Down, Keyboard.Modifiers == ModifierKeys.None) != BibleBoxAction.OpenHistory)
             return;
 
         BibleHistoryPopup.IsOpen = true;

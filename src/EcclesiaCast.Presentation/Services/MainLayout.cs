@@ -104,6 +104,17 @@ public sealed class MainLayout
     /// </summary>
     public const double SongsAddWordWidth = 260;
 
+    /// <summary>
+    /// From this width of the row of the Bible's box on, «🕘 Historial» keeps its
+    /// word; narrower, it is «🕘 Hist.», so the box for the reference keeps
+    /// about 150 px, enough for «1 co 13 4-7».
+    /// </summary>
+    public const double BibleHistoryWordWidth = 360;
+
+    /// <summary>The words of the history button for a row of the Bible's box that wide.</summary>
+    public static string BibleHistoryLabel(double rowWidth) =>
+        rowWidth >= BibleHistoryWordWidth ? "🕘 Historial" : "🕘 Hist.";
+
     /// <summary>Six book tiles a row, with the scroll bar.</summary>
     public const double DefaultBibleGridWidth = 420;
 

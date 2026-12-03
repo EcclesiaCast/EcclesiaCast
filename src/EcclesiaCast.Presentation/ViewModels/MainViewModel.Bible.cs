@@ -18,6 +18,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Services;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -751,6 +752,20 @@ public sealed partial class MainViewModel
         // Set after the whole thing: the book name written into the box above
         // fires OnBibleQueryChanged, which turns it off.
         ArrowsDriveSlidesFromSearch = projected && LiveSlideIndex >= 0;
+    }
+
+    /// <summary>
+    /// A key typed in the box of the Bible (see <see cref="BibleSearchKeys"/>).
+    /// Enter projects here; opening the history is the window's, so it is
+    /// returned for the window to do.
+    /// </summary>
+    public BibleBoxAction PressBibleQueryKey(BibleBoxKey key, bool withoutModifiers)
+    {
+        var action = BibleSearchKeys.ForBox(
+            key, withoutModifiers, string.IsNullOrEmpty(BibleQuery), BibleHistory.Count > 0);
+        if (action == BibleBoxAction.Project)
+            ProjectReferenceCommand.Execute(null);
+        return action;
     }
 
     /// <summary>

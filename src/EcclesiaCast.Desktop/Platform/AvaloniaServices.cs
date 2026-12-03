@@ -23,16 +23,31 @@ namespace EcclesiaCast.Desktop.Platform;
 /// </summary>
 public sealed class AvaloniaKeyboardState : IKeyboardState
 {
+    private readonly KeyModifiers _command;
     private KeyModifiers _modifiers;
 
-    public bool IsControlDown =>
-        _modifiers.HasFlag(OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control);
+    /// <summary>The command key is ⌘ on the Mac and Ctrl elsewhere.</summary>
+    public AvaloniaKeyboardState()
+        : this(OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control)
+    {
+    }
 
-    /// <summary>Listens to every key of this window, before its controls.</summary>
+    /// <summary>With the command key given, so the Mac's can be tried on any computer.</summary>
+    public AvaloniaKeyboardState(KeyModifiers command) => _command = command;
+
+    public bool IsControlDown => _modifiers.HasFlag(_command);
+
+    /// <summary>
+    /// Listens to every key and every press of this window, before its
+    /// controls: ⌘+clic on a version is read at the click, even when the key
+    /// went down while another program had the focus.
+    /// </summary>
     public void Track(TopLevel window)
     {
         window.AddHandler(InputElement.KeyDownEvent, (_, e) => _modifiers = e.KeyModifiers, RoutingStrategies.Tunnel, true);
         window.AddHandler(InputElement.KeyUpEvent, (_, e) => _modifiers = e.KeyModifiers, RoutingStrategies.Tunnel, true);
+        window.AddHandler(InputElement.PointerPressedEvent, (_, e) => _modifiers = e.KeyModifiers, RoutingStrategies.Tunnel, true);
+        window.AddHandler(InputElement.PointerReleasedEvent, (_, e) => _modifiers = e.KeyModifiers, RoutingStrategies.Tunnel, true);
     }
 }
 

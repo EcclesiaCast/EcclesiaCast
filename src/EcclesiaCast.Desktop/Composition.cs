@@ -129,7 +129,7 @@ public static class Composition
         services.AddSingleton<IWebEngine, NoWebEngine>();
         services.AddSingleton<IShell, DesktopShell>();
         services.AddSingleton<IPlatformInfo, AvaloniaPlatformInfo>();
-        services.AddSingleton<AvaloniaKeyboardState>();
+        services.AddSingleton(_ => new AvaloniaKeyboardState());
         services.AddSingleton<IKeyboardState>(sp => sp.GetRequiredService<AvaloniaKeyboardState>());
         services.AddSingleton<AvaloniaListFilter>();
         services.AddSingleton<IListFilter>(sp => sp.GetRequiredService<AvaloniaListFilter>());
