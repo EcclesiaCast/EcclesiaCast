@@ -6,10 +6,11 @@ using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.App.Services;
 
-public sealed class BroadcastDialogService(ISettingsStore settings, IColorPicker colorPicker) : IBroadcastDialog
+public sealed class BroadcastDialogService(ISettingsStore settings, IColorPicker colorPicker, IClipboardText clipboard)
+    : IBroadcastDialog
 {
     public void ShowPages(RemoteControlServer server, Action<string> obsPinChanged) =>
-        new BroadcastWindow(server, owner => ShowStylesOver(owner), obsPinChanged)
+        new BroadcastWindow(new BroadcastPagesViewModel(server, obsPinChanged, clipboard), owner => ShowStylesOver(owner))
         {
             Owner = Application.Current.MainWindow,
         }.ShowDialog();

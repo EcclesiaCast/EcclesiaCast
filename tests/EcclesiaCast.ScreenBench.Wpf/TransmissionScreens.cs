@@ -4,7 +4,6 @@ using System.Windows;
 using System.Windows.Controls;
 using EcclesiaCast.App.Views;
 using EcclesiaCast.Presentation.Platform;
-using EcclesiaCast.Presentation.Remote;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
@@ -33,8 +32,6 @@ internal static class TransmissionScreens
         yield return ("pixabay", Pixabay, 1040);
     }
 
-    private static RemoteControlServer StoppedServer() => new(Sample.Of<IRemoteHost>());
-
     private static T Named<T>(Window window, string name) => (T)window.FindName(name);
 
     private static FrameworkElement Remote()
@@ -45,12 +42,8 @@ internal static class TransmissionScreens
 
     private static FrameworkElement Broadcast()
     {
-        var window = new BroadcastWindow(StoppedServer(), _ => { }, _ => { });
-        Named<TextBox>(window, "BroadcastBox").Text = BroadcastSamples.BroadcastAddress;
-        Named<TextBlock>(window, "StableNote").Text =
-            "Esta dirección no cambia al reiniciar la PC: se pega una sola vez en OBS o vMix. " +
-            $"Si OBS está en otra PC de la red, usá esta: {BroadcastSamples.NetworkBroadcastAddress}";
-        return DialogScreens.Take(window);
+        var viewModel = new BroadcastPagesViewModel(new BroadcastSamples.Access(), _ => { }, Sample.Of<IClipboardText>());
+        return DialogScreens.Take(new BroadcastWindow(viewModel, _ => { }));
     }
 
     private static FrameworkElement Styles()

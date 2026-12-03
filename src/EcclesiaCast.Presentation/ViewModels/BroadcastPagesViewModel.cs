@@ -1,0 +1,99 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.Core.Remote;
+using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Remote;
+using EcclesiaCast.Presentation.Services;
+using Serilog;
+
+namespace EcclesiaCast.Presentation.ViewModels;
+
+/// <summary>
+/// Backs «Transmisión → Salida para OBS o vMix…»: the address of the page for
+/// OBS, the note that it does not change, copying it and the address of each
+/// layer, and changing the PIN of OBS. The window only shows what is here.
+/// </summary>
+public sealed partial class BroadcastPagesViewModel : ObservableObject
+{
+    private readonly IRemoteAccess _access;
+    private readonly Action<string> _obsPinChanged;
+    private readonly IClipboardText _clipboard;
+
+    public BroadcastPagesViewModel(IRemoteAccess access, Action<string> obsPinChanged, IClipboardText clipboard)
+    {
+        _access = access;
+        _obsPinChanged = obsPinChanged;
+        _clipboard = clipboard;
+        _broadcastAddress = access.BroadcastAddress;
+        _stableNote = StableNoteFor(access);
+    }
+
+    /// <summary>The page with every layer, to paste in OBS or vMix.</summary>
+    [ObservableProperty]
+    private string _broadcastAddress;
+
+    /// <summary>That the address does not change, and the one to use from another computer.</summary>
+    [ObservableProperty]
+    private string _stableNote;
+
+    /// <summary>The line under the layer buttons: what was copied, or that it could not be.</summary>
+    [ObservableProperty]
+    private string _copiedMessage = string.Empty;
+
+    private static string StableNoteFor(IRemoteAccess access) =>
+        "Esta dirección no cambia al reiniciar la PC: se pega una sola vez en OBS o vMix. " +
+        $"Si OBS está en otra PC de la red, usá esta: {access.NetworkBroadcastAddress}";
+
+    /// <summary>«Copiar la dirección». If the clipboard is taken nothing is said, as before.</summary>
+    public void CopyBroadcast()
+    {
+        try
+        {
+            _clipboard.SetText(BroadcastAddress);
+        }
+        catch (Exception ex)
+        {
+            // The clipboard may be held by another program.
+            Log.Debug(ex, "No se pudo copiar la dirección de transmisión");
+        }
+    }
+
+    /// <summary>«Copiar: Biblia», «Canciones» or «Anuncios»: the page of that layer (the button gives its name).</summary>
+    public void CopyChannel(string channelName)
+    {
+        if (!Enum.TryParse<OutputChannel>(channelName, out var channel))
+            return;
+
+        try
+        {
+            _clipboard.SetText(_access.BroadcastAddressFor(channel));
+            CopiedMessage = "✓ Copiada. Pegala en un «Browser Source» nuevo de OBS.";
+        }
+        catch (Exception ex)
+        {
+            Log.Debug(ex, "No se pudo copiar la dirección del canal {Channel}", channelName);
+            CopiedMessage = "No se pudo copiar ahora: probá de nuevo.";
+        }
+    }
+
+    /// <summary>
+    /// «Cambiar el PIN de OBS»: asks first; a new PIN is made and kept
+    /// (obsPinChanged), and the addresses are shown again. False when the
+    /// operator said no.
+    /// </summary>
+    public bool ChangeObsPin()
+    {
+        var confirmed = Notice.Confirm(
+            "Se genera un PIN nuevo para OBS y vMix. Las direcciones que ya pegaste dejan de funcionar " +
+            "hasta que copies las nuevas.\n\nEl PIN del celular no cambia.",
+            yes: "Cambiar el PIN de OBS",
+            title: "Cambiar el PIN de OBS");
+        if (!confirmed)
+            return false;
+
+        _obsPinChanged(_access.ChangeObsPin());
+        BroadcastAddress = _access.BroadcastAddress;
+        StableNote = StableNoteFor(_access);
+        CopiedMessage = "✓ PIN de OBS cambiado. Copiá las direcciones nuevas.";
+        return true;
+    }
+}

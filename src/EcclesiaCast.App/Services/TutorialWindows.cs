@@ -19,7 +19,8 @@ public sealed class TutorialWindows(
     IPlatformPaths paths,
     ISettingsStore settings,
     IColorPicker colorPicker,
-    IPlatformInfo platform)
+    IPlatformInfo platform,
+    IClipboardText clipboard)
 {
     /// <summary>
     /// The window, built but not shown. Null if it cannot be opened (the phone
@@ -44,12 +45,11 @@ public sealed class TutorialWindows(
                 import.Loaded += (_, _) => import.ChooseHolyrics();
                 return import;
             case TourActions.Broadcast when main.RemoteForTutorial() is { } server:
-                return new BroadcastWindow(server,
+                return new BroadcastWindow(new BroadcastPagesViewModel(server, main.KeepObsPin, clipboard),
                     over => new BroadcastStyleWindow(new BroadcastStyleViewModel(settings, colorPicker))
                     {
                         Owner = over,
-                    }.ShowDialog(),
-                    main.KeepObsPin)
+                    }.ShowDialog())
                 {
                     Owner = owner,
                 };
