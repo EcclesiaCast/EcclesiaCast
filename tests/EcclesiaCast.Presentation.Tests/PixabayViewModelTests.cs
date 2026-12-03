@@ -287,4 +287,55 @@ public sealed class PixabayViewModelTests
         Assert.All(waiting, reading => Assert.True(reading.Task.IsCanceled));
         Assert.All(vm.Cards, card => Assert.Null(card.Thumbnail));
     }
+
+    [Fact]
+    public async Task A_new_search_stops_the_small_pictures_of_the_last_one_and_more_results_does_not()
+    {
+        var waiting = new List<(string Url, TaskCompletionSource<byte[]> Reading)>();
+        var thumbnails = new PixabayThumbnails(new BytesAsPictures(), (url, cancel) =>
+        {
+            // A reader that never ends, as with the slow internet of a church.
+            var reading = new TaskCompletionSource<byte[]>();
+            cancel.Register(() => reading.TrySetCanceled(cancel));
+            lock (waiting)
+                waiting.Add((url, reading));
+            return reading.Task;
+        });
+        var hits = Enumerable.Range(1, 6).Select(i => Video(i)).ToArray();
+        var vm = new PixabayViewModel(new FakeLibrary(hits), Welcome, new UrlsOpened(), thumbnails);
+
+        await vm.SearchAsync("cruz", photos: false, newSearch: true);
+        var first = Readings(waiting);
+        Assert.Equal(PixabayThumbnails.AtOnce, first.Count);
+
+        // «Ver más resultados» adds cards: what was being read goes on.
+        await vm.SearchAsync("cruz", photos: false, newSearch: false);
+        await Task.Yield();
+        Assert.All(first, reading => Assert.False(reading.Task.IsCompleted));
+        Assert.Equal(PixabayThumbnails.AtOnce, Readings(waiting).Count);
+
+        // Another search: the old ones stop and the new ones start.
+        await vm.SearchAsync("luz", photos: false, newSearch: true);
+        await Until(() => Readings(waiting).Count == 2 * PixabayThumbnails.AtOnce);
+
+        Assert.All(first, reading => Assert.True(reading.Task.IsCanceled));
+        var news = Readings(waiting).Skip(PixabayThumbnails.AtOnce).ToList();
+        Assert.All(news, reading => Assert.False(reading.Task.IsCompleted));
+        Assert.Equal(hits.Length, vm.Cards.Count);
+
+        vm.Cancel();
+    }
+
+    private static List<TaskCompletionSource<byte[]>> Readings(List<(string Url, TaskCompletionSource<byte[]> Reading)> waiting)
+    {
+        lock (waiting)
+            return waiting.Select(w => w.Reading).ToList();
+    }
+
+    private static async Task Until(Func<bool> done)
+    {
+        for (var i = 0; i < 200 && !done(); i++)
+            await Task.Delay(10);
+        Assert.True(done());
+    }
 }

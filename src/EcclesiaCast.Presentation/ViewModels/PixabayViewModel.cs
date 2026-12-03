@@ -49,6 +49,11 @@ public sealed partial class PixabayViewModel : ObservableObject
     private readonly PixabayThumbnails? _thumbnails;
     private readonly CancellationTokenSource _closing = new();
     private CancellationTokenSource? _work;
+
+    // The small pictures of the current search: a new search stops them, so
+    // the old ones do not keep the turns while the new ones wait. Closing the
+    // window stops them too (it is linked to _closing).
+    private CancellationTokenSource _pictures;
     private string _query = string.Empty;
     private bool _photos;
     private int _page;
@@ -67,6 +72,7 @@ public sealed partial class PixabayViewModel : ObservableObject
         _welcomeText = welcomeText;
         _shell = shell;
         _thumbnails = thumbnails;
+        _pictures = CancellationTokenSource.CreateLinkedTokenSource(_closing.Token);
         Cards.CollectionChanged += (_, e) =>
         {
             foreach (PixabayCardViewModel card in e.NewItems ?? Array.Empty<object>())
@@ -74,7 +80,7 @@ public sealed partial class PixabayViewModel : ObservableObject
                 // A card chosen or let go changes the button to download.
                 card.PropertyChanged += (_, _) => RefreshDerived();
                 if (_thumbnails is not null)
-                    _ = _thumbnails.LoadAsync(card, _closing.Token);
+                    _ = _thumbnails.LoadAsync(card, _pictures.Token);
             }
 
             RefreshDerived();
@@ -150,6 +156,13 @@ public sealed partial class PixabayViewModel : ObservableObject
             _query = query;
             _photos = photos;
             _page = 0;
+
+            // The pictures of the cards that go away stop; «Ver más
+            // resultados» (not a new search) adds cards and stops nothing.
+            // The old source is not disposed: a picture still finishing may
+            // look at its token.
+            _pictures.Cancel();
+            _pictures = CancellationTokenSource.CreateLinkedTokenSource(_closing.Token);
             Cards.Clear();
             ResultsCleared?.Invoke(this, EventArgs.Empty);
         }
