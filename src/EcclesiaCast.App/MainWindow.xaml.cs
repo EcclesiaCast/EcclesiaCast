@@ -1222,7 +1222,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
         if (PlaylistList.Items.Count == 0)
             return;
 
-        PlaylistList.SelectedIndex = Math.Min(index, PlaylistList.Items.Count - 1);
+        PlaylistList.SelectedIndex = PlaylistGestures.SelectedAfterRemoving(index, PlaylistList.Items.Count);
 
         // Saving rebuilds the list, so the keyboard focus has to be put back
         // on the new row once it exists.

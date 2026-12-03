@@ -157,6 +157,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   Windows: buscar, agregar (el mismo menú), editar y mandar a la papelera, la lista con su clic
   derecho y los botones para empezar cuando no hay canciones. Un clic abre la canción y el doble
   clic o Enter la proyecta.
+- En la versión de Mac está la playlist como en Windows: elegir cuál, crear, renombrar,
+  duplicar y eliminar, y la lista de lo que se va a usar. Un clic muestra sin proyectar, el
+  doble clic o Enter proyecta, Supr quita y deja elegido el que quedó en su lugar (en el teclado
+  de la Mac es fn + borrar), y con el clic derecho se sube, se baja o se quita. Los signos de
+  cada fila van dibujados de un solo color.
 
 ## [1.5.0] - 2026-11-26
 

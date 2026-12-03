@@ -417,16 +417,44 @@
                     </DockPanel>
                 </Border>
 
-                <!-- La playlist: tanda 20 -->
                 <Border Name="PlaylistPanel" Grid.Row="2" Theme="{StaticResource Panel}">
                     <DockPanel>
-                        <!-- Clic en el título: achica la playlist a sólo esta línea -->
-                        <TextBlock Name="PlaylistTitle" DockPanel.Dock="Top" Text="▾  PLAYLIST"
-                                   Theme="{StaticResource PanelTitle}"
-                                   Cursor="Hand" Background="Transparent"
-                                   PointerReleased="PlaylistTitle_PointerReleased"
-                                   ToolTip.Tip="Clic: achicar la playlist (o volver a agrandarla)"/>
-                        <Panel Name="PlaylistBody"/>
+                        <DockPanel DockPanel.Dock="Top">
+                            <StackPanel Name="PlaylistTools" DockPanel.Dock="Right" Orientation="Horizontal"
+                                        VerticalAlignment="Center" Margin="0,8,10,4">
+                                <Button Classes="sign" Content="➕" FontSize="11" Padding="6,3" MinWidth="29"
+                                        HorizontalContentAlignment="Center"
+                                        Theme="{StaticResource DarkButton}"
+                                        Command="{Binding NewPlaylistCommand}"
+                                        AutomationProperties.Name="Nueva playlist" ToolTip.Tip="Nueva playlist"/>
+                                <Button FontSize="11" Padding="6,3" Margin="4,0,0,0"
+                                        Theme="{StaticResource DarkButton}"
+                                        Command="{Binding RenamePlaylistCommand}"
+                                        AutomationProperties.Name="Renombrar playlist" ToolTip.Tip="Renombrar">
+                                    <PathIcon Data="{StaticResource PencilSign}" Width="15" Height="11"/>
+                                </Button>
+                                <Button Classes="sign" Content="⧉" FontSize="11" Padding="6,3" Margin="4,0,0,0"
+                                        Theme="{StaticResource DarkButton}"
+                                        Command="{Binding DuplicatePlaylistCommand}"
+                                        AutomationProperties.Name="Duplicar playlist"
+                                        ToolTip.Tip="Duplicar (ej. el domingo pasado)"/>
+                                <Button FontSize="11" Padding="6,3" Margin="4,0,0,0"
+                                        Theme="{StaticResource DarkButton}"
+                                        Command="{Binding DeletePlaylistCommand}"
+                                        AutomationProperties.Name="Eliminar playlist" ToolTip.Tip="Eliminar">
+                                    <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
+                                </Button>
+                            </StackPanel>
+                            <!-- Clic en el título: achica la playlist a sólo esta línea -->
+                            <TextBlock Name="PlaylistTitle" Text="▾  PLAYLIST"
+                                       Theme="{StaticResource PanelTitle}"
+                                       Cursor="Hand" Background="Transparent"
+                                       PointerReleased="PlaylistTitle_PointerReleased"
+                                       ToolTip.Tip="Clic: achicar la playlist (o volver a agrandarla)"/>
+                        </DockPanel>
+                        <Panel Name="PlaylistBody">
+                            <controls:PlaylistBlock Name="Playlist"/>
+                        </Panel>
                     </DockPanel>
                 </Border>
             </Grid>

@@ -60,6 +60,23 @@ public sealed class MainWindowScreenTests
         Assert.Equal((int)LeftWidth, DrawBlock(open, "LibraryPanel", LibraryHeight, name));
     }
 
+    private const double PlaylistHeight = 240;
+
+    [AvaloniaTheory]
+    [InlineData("principal-playlist", false)]
+    [InlineData("principal-playlist-vacia", true)]
+    public void The_playlist_is_drawn(string name, bool empty)
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        // As in WPF: the passage chosen, or the playlist with nothing.
+        if (empty)
+            open.Vm.SelectedPlaylist = open.Vm.Playlists.Single(p => p.Name == ScreenSamples.MainWindowSamples.EmptyPlaylistName);
+        else
+            open.Vm.SelectedPlaylistItem = open.Vm.PlaylistItems[1];
+
+        Assert.Equal((int)LeftWidth, DrawBlock(open, "PlaylistPanel", PlaylistHeight, name));
+    }
+
     /// <summary>A block of the left column at the size of the WPF picture; returns its width.</summary>
     private static int DrawBlock(MainWindowTests.OpenWindow open, string block, double height, string name)
     {

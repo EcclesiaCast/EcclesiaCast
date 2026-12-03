@@ -77,6 +77,11 @@
             <StreamGeometry x:Key="SpeakerSign">F1 M0,5 H3 L7.5,1 V15 L3,11 H0 Z M9.5,5.2 C10.6,6.3 10.6,9.7 9.5,10.8 L10.4,11.7 C12,10.1 12,5.9 10.4,4.3 Z M11.8,3.2 C13.8,5.2 13.8,10.8 11.8,12.8 L12.7,13.7 C15.2,11.2 15.2,4.8 12.7,2.3 Z</StreamGeometry>
             <StreamGeometry x:Key="DishSign">M1.5,5 L11,14.5 C6,14.5 1.5,10 1.5,5 Z M7.2,10.4 L12,5.6 L12.8,6.4 L8,11.2 Z M12,4.6 A1.4,1.4 0 1 0 14.8,4.6 A1.4,1.4 0 1 0 12,4.6 Z</StreamGeometry>
 
+            <!-- The rows of the playlist (batch 20a): 🎵 📖 🎞. -->
+            <StreamGeometry x:Key="NoteSign">F1 M5,2 L14,1 V11.7 H12.6 V4.2 L6.4,4.9 V13.4 H5 Z M1.9,13.4 A2.4,1.9 0 1 1 6.7,13.4 A2.4,1.9 0 1 1 1.9,13.4 Z M9.2,11.7 A2.4,1.9 0 1 1 14,11.7 A2.4,1.9 0 1 1 9.2,11.7 Z</StreamGeometry>
+            <StreamGeometry x:Key="BookSign">M0.5,2.5 H7 L8,3.5 L9,2.5 H15.5 V13 H9 L8,14 L7,13 H0.5 Z M1.9,3.9 H6.5 L7.3,4.7 V12 L6.8,11.6 H1.9 Z M14.1,3.9 H9.5 L8.7,4.7 V12 L9.2,11.6 H14.1 Z M3,5.7 H6 V6.8 H3 Z M3,8.4 H6 V9.5 H3 Z M10,5.7 H13 V6.8 H10 Z M10,8.4 H13 V9.5 H10 Z</StreamGeometry>
+            <StreamGeometry x:Key="FilmSign">M0.5,2.5 H15.5 V13.5 H0.5 Z M2,3.7 H3.8 V5 H2 Z M5.4,3.7 H7.2 V5 H5.4 Z M8.8,3.7 H10.6 V5 H8.8 Z M12.2,3.7 H14 V5 H12.2 Z M2,11 H3.8 V12.3 H2 Z M5.4,11 H7.2 V12.3 H5.4 Z M8.8,11 H10.6 V12.3 H8.8 Z M12.2,11 H14 V12.3 H12.2 Z M2,6.3 H7.3 V9.7 H2 Z M8.7,6.3 H14 V9.7 H8.7 Z</StreamGeometry>
+
             <!-- The program's logo, as vectors: the same drawing as
                  sitio/img/logo.svg in a 100 x 100 box. -->
             <DrawingImage x:Key="AppLogoImage">

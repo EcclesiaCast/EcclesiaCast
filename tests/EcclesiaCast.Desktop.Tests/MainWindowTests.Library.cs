@@ -229,6 +229,9 @@ public sealed partial class MainWindowTests
                 yield return name;
             if (control is TextBlock { Text: { } text })
                 yield return text;
+            // A text written in runs (a sign with its own font) reads as one.
+            if (control is TextBlock { Inlines.Count: > 0 } block)
+                yield return string.Concat(block.Inlines.OfType<Avalonia.Controls.Documents.Run>().Select(r => r.Text));
             if (control is Button { Content: string content })
                 yield return content;
             // A button written as a sign and a word reads as one text.
