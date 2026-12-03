@@ -8,6 +8,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.ViewModels;
@@ -152,6 +153,72 @@ public sealed partial class MainWindowTests
         Assert.True(InGrid<Grid>(open, "PreviewMediaView").IsVisible);
         Assert.False(InGrid<TextBlock>(open, "SlidesEmpty").IsVisible);
         Assert.Same(open.Vm.ProjectPreviewMediaCommand, InGrid<Button>(open, "ProjectPreviewButton").Command);
+    }
+
+    [AvaloniaFact]
+    public void The_keys_of_the_search_box_stay_in_it_and_an_empty_one_lets_Escape_through()
+    {
+        using var open = new OpenWindow();
+        var box = InGrid<TextBox>(open, "LyricsSearchBox");
+        Assert.True(InGrid<StackPanel>(open, "LyricsHint").IsVisible);
+        box.Focus();
+
+        open.Window.KeyTextInput("las");
+        ScreenBenchTests.Settle();
+
+        Assert.Equal("las", open.Vm.LyricsSearchText);
+        Assert.False(InGrid<StackPanel>(open, "LyricsHint").IsVisible);
+        Assert.Equal("1 de 2", InGrid<TextBlock>(open, "LyricsStatus").Text);
+
+        Press(open, PhysicalKey.ArrowDown);
+        Assert.Equal("2 de 2", open.Vm.LyricsSearchStatus);
+        Press(open, PhysicalKey.ArrowUp);
+        Assert.Equal("1 de 2", open.Vm.LyricsSearchStatus);
+        // F3 is the logo's everywhere else.
+        Press(open, PhysicalKey.F3);
+        Assert.Equal("2 de 2", open.Vm.LyricsSearchStatus);
+        Press(open, PhysicalKey.F3, RawInputModifiers.Shift);
+        Assert.Equal("1 de 2", open.Vm.LyricsSearchStatus);
+        Assert.NotEqual(OutputState.Logo, open.Vm.Projection.State);
+
+        Press(open, PhysicalKey.ArrowDown);
+        Press(open, PhysicalKey.Enter);
+        Assert.Equal(2, open.Vm.LiveSlideIndex);
+
+        // Esc with text clears the box and leaves the output on; with it empty
+        // it is the window's, which turns the output off.
+        open.Vm.IsProjecting = true;
+        Press(open, PhysicalKey.Escape);
+        Assert.Equal(string.Empty, open.Vm.LyricsSearchText);
+        Assert.True(open.Vm.IsProjecting);
+        Press(open, PhysicalKey.Escape);
+        Assert.False(open.Vm.IsProjecting);
+    }
+
+    [AvaloniaFact]
+    public void The_lock_turns_yellow_when_open_and_undo_says_why_it_is_off()
+    {
+        using var open = new OpenWindow();
+        var button = InGrid<Button>(open, "SlidesLockButton");
+        Assert.True(InGrid<StackPanel>(open, "LockedFace").IsEffectivelyVisible);
+        var undo = InGrid<Button>(open, "UndoButton");
+        Assert.False(undo.IsEffectivelyEnabled);
+        Assert.Equal(open.Vm.UndoSongHint, ToolTip.GetTip(undo));
+        Assert.True(ToolTip.GetShowOnDisabled(undo));
+
+        Click(open, button);
+        ScreenBenchTests.Settle();
+
+        Assert.False(open.Vm.SlidesOrderLocked);
+        Assert.Contains("unlocked", button.Classes);
+        Assert.Equal("#E8B931", ColorOf(button.Background));
+        Assert.True(InGrid<StackPanel>(open, "UnlockedFace").IsVisible);
+        Assert.False(InGrid<StackPanel>(open, "LockedFace").IsVisible);
+
+        open.Vm.SelectedBibleBook = open.Vm.BibleBooksAvailable.Single();
+        open.Vm.SelectChapterCommand.Execute(open.Vm.BibleChapters.Single());
+        ScreenBenchTests.Settle();
+        Assert.False(InGrid<DockPanel>(open, "SongToolsBar").IsVisible);
     }
 
     [AvaloniaFact]

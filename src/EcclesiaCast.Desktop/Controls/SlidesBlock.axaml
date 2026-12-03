@@ -33,6 +33,12 @@
             <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
         </Style>
 
+        <!-- El candado del orden: trabado como los demás; destrabado, amarillo -->
+        <Style Selector="Button.lock.unlocked">
+            <Setter Property="Background" Value="#E8B931"/>
+            <Setter Property="Foreground" Value="#1A1A1A"/>
+        </Style>
+
         <!-- Como está la diapositiva. Si vale más de una, gana la de más abajo,
              en el mismo orden que en WPF -->
         <Style Selector="Border.card">
@@ -149,6 +155,72 @@
                         IsVisible="{Binding ShowGridLiveBadge}">
                     <TextBlock Text="EN VIVO" FontSize="10" FontWeight="SemiBold" Foreground="White"/>
                 </Border>
+            </DockPanel>
+
+            <!-- Herramientas de la canción abierta (pedidos de GitHub #32): buscar en la
+                 letra, diapositiva nueva, deshacer/rehacer y el candado del orden. -->
+            <DockPanel Name="SongToolsBar" Margin="12,0,12,8" IsVisible="{Binding IsSongOpen}">
+                <!-- El candado: trabado no deja arrastrar; destrabado se ve amarillo -->
+                <Button Name="SlidesLockButton" DockPanel.Dock="Right" FontSize="11" Padding="9,4" Margin="6,0,0,0"
+                        Classes="lock" Classes.unlocked="{Binding !SlidesOrderLocked}"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding ToggleSlidesOrderLockCommand}"
+                        AutomationProperties.Name="Trabar o destrabar el orden de las diapositivas">
+                    <Panel>
+                        <StackPanel Name="LockedFace" Orientation="Horizontal" Background="Transparent"
+                                    IsVisible="{Binding SlidesOrderLocked}"
+                                    ToolTip.Tip="El orden de las diapositivas está trabado: arrastrarlas no las mueve (así no se desacomodan sin querer). Clic para destrabarlo y poder moverlas.">
+                            <PathIcon Data="{StaticResource LockSign}" Width="11" Height="12" Margin="0,0,5,0"/>
+                            <TextBlock Text="Orden trabado" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Name="UnlockedFace" Orientation="Horizontal" Background="Transparent"
+                                    IsVisible="{Binding !SlidesOrderLocked}"
+                                    ToolTip.Tip="Ahora se pueden arrastrar las diapositivas para cambiarlas de lugar. Clic para trabar el orden otra vez.">
+                            <PathIcon Data="{StaticResource UnlockSign}" Width="11" Height="12" Margin="0,0,5,0"/>
+                            <TextBlock Text="Orden destrabado" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Panel>
+                </Button>
+                <Button Name="RedoButton" DockPanel.Dock="Right" Classes="sign" Content="↷" FontSize="13" Padding="8,2"
+                        Margin="4,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding RedoSongChangeCommand}"
+                        IsEnabled="{Binding CanRedoSongChange}"
+                        AutomationProperties.Name="Rehacer"
+                        ToolTip.Tip="{Binding RedoSongHint}" ToolTip.ShowOnDisabled="True"/>
+                <Button Name="UndoButton" DockPanel.Dock="Right" Classes="sign" Content="↶" FontSize="13" Padding="8,2"
+                        Margin="6,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding UndoSongChangeCommand}"
+                        IsEnabled="{Binding CanUndoSongChange}"
+                        AutomationProperties.Name="Deshacer"
+                        ToolTip.Tip="{Binding UndoSongHint}" ToolTip.ShowOnDisabled="True"/>
+                <Button Name="NewSlideButton" DockPanel.Dock="Right" FontSize="11" Padding="8,4" Margin="6,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding NewSlideCommand}"
+                        AutomationProperties.Name="Diapositiva nueva"
+                        ToolTip.Tip="Escribir una diapositiva nueva al final de la canción. Para ponerla en otro lugar: clic derecho sobre una diapositiva → «Nueva diapositiva después de esta».">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
+                        <TextBlock Text=" Diapositiva" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <TextBlock Name="LyricsStatus" DockPanel.Dock="Right" Text="{Binding LyricsSearchStatus}" FontSize="11"
+                           Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                <Panel>
+                    <TextBox Name="LyricsSearchBox" Text="{Binding LyricsSearchText}"
+                             Padding="6,3" FontSize="12"
+                             AutomationProperties.Name="Buscar en la letra"
+                             ToolTip.Tip="Buscar en la letra de esta canción: marca las diapositivas que tienen esas palabras. Enter la proyecta · ↓ o F3 la siguiente · ↑ la anterior · Esc borra."/>
+                    <StackPanel Name="LyricsHint" Orientation="Horizontal" IsHitTestVisible="False"
+                                Margin="9,0,0,0" VerticalAlignment="Center"
+                                IsVisible="{Binding !LyricsSearchText.Length}">
+                        <PathIcon Data="{StaticResource SearchSign}" Width="11" Height="11"
+                                  Foreground="{StaticResource FaintBrush}" Margin="0,0,5,0"/>
+                        <TextBlock Text="Buscar en la letra…" FontSize="12" Foreground="{StaticResource FaintBrush}"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Panel>
             </DockPanel>
         </StackPanel>
 

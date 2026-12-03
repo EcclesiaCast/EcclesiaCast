@@ -6,8 +6,10 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Controls;
@@ -30,6 +32,13 @@ public sealed partial class SlidesBlock : UserControl
         SlidesScroll.AddHandler(PointerWheelChangedEvent, OnWheel, RoutingStrategies.Tunnel);
         // The right button, or the menu key on a card with the keyboard.
         SlideGrid.AddHandler(ContextRequestedEvent, OnCardMenu);
+        // Tunnelling: the box takes its keys before it moves its own caret.
+        LyricsSearchBox.AddHandler(KeyDownEvent, OnSearchKey, RoutingStrategies.Tunnel);
+        // F3 (Logo) and Esc are shortcuts of the window, and shortcuts run
+        // before any handler of the key: the box needs its own, found first.
+        AddSearchShortcut(new KeyGesture(Key.F3), LyricsSearchKey.F3, KeyModifiers.None);
+        AddSearchShortcut(new KeyGesture(Key.F3, KeyModifiers.Shift), LyricsSearchKey.F3, KeyModifiers.Shift);
+        AddSearchShortcut(new KeyGesture(Key.Escape), LyricsSearchKey.Escape, KeyModifiers.None);
         DataContextChanged += (_, _) => Follow(DataContext as MainViewModel);
     }
 
@@ -112,6 +121,40 @@ public sealed partial class SlidesBlock : UserControl
 
         _vm.SlideCardScale = CardZoom.Nudge(_vm.SlideCardScale, Math.Sign(e.Delta.Y), CardZoom.SlidesMin, CardZoom.SlidesMax);
         e.Handled = true;
+    }
+
+    // ── Buscar en la letra ───────────────────────────────────────
+
+    /// <summary>What each key does is <see cref="LyricsSearchKeys"/>'.</summary>
+    private void OnSearchKey(object? sender, KeyEventArgs e)
+    {
+        LyricsSearchKey? key = e.Key switch
+        {
+            Key.Enter => LyricsSearchKey.Enter,
+            Key.Down => LyricsSearchKey.Down,
+            Key.Up => LyricsSearchKey.Up,
+            _ => null,
+        };
+
+        if (key is { } known && PressSearchKey(known, e.KeyModifiers))
+            e.Handled = true;
+    }
+
+    private bool PressSearchKey(LyricsSearchKey key, KeyModifiers modifiers) =>
+        _vm?.PressLyricsSearchKey(key, modifiers == KeyModifiers.None, modifiers == KeyModifiers.Shift) == true;
+
+    /// <summary>
+    /// A shortcut of the search box. While the box has nothing to do with the
+    /// key (Esc with it empty) the shortcut is off and the key goes on to the window.
+    /// </summary>
+    private void AddSearchShortcut(KeyGesture gesture, LyricsSearchKey key, KeyModifiers modifiers)
+    {
+        var command = new RelayCommand(
+            () => PressSearchKey(key, modifiers),
+            () => _vm is not null && LyricsSearchKeys.For(
+                key, modifiers == KeyModifiers.None, modifiers == KeyModifiers.Shift,
+                _vm.LyricsSearchText.Length == 0) != LyricsSearchAction.LeaveIt);
+        LyricsSearchBox.KeyBindings.Add(new KeyBinding { Gesture = gesture, Command = command });
     }
 
     // ── Los menús ────────────────────────────────────────────────
