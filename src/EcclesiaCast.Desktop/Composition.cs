@@ -211,6 +211,7 @@ public static class Composition
         services.AddSingleton<IYouTubeDownloadDialog, AvaloniaYouTubeDownloadDialog>();
         services.AddSingleton<ITrashDialog, AvaloniaTrashDialog>();
         services.AddSingleton<IBroadcastDialog, AvaloniaBroadcastDialog>();
+        services.AddSingleton<IPixabayWindow, AvaloniaPixabayWindow>();
         services.AddSingleton<IGlobalSearchDialog, AvaloniaGlobalSearchDialog>();
 
         // Functions the Avalonia program never offers (IPlatformInfo says

@@ -1,5 +1,7 @@
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
+using Avalonia.VisualTree;
 using Avalonia.Input;
 using Avalonia.Threading;
 using EcclesiaCast.Core.Remote;
@@ -298,6 +300,96 @@ public sealed partial class DialogKeyTests
 
         Assert.False(Named<Control>(window, "Controls").IsEnabled);
         Assert.Equal(0.4, Named<Control>(window, "Controls").Opacity);
+        window.Close();
+    }
+
+    /// <summary>Enter searches from the box and from every other control, as WPF's «Buscar» (IsDefault).</summary>
+    [AvaloniaTheory]
+    [InlineData(null)]
+    [InlineData("QueryBox")]
+    [InlineData("VideosRadio")]
+    [InlineData("TabCombo")]
+    [InlineData("SearchButton")]
+    public void Pixabay_enter_searches(string? focused)
+    {
+        var (window, library, _) = PixabaySample.Make(withCards: false);
+        var closed = Open(window);
+        Named<TextBox>(window, "QueryBox").Text = "cielo";
+        if (focused is not null)
+            FocusOn(Named<Control>(window, focused));
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.False(closed());
+        Assert.Equal([("cielo", false, 1)], library.Searched);
+        Assert.Equal(4, window.ViewModel.Cards.Count);
+        Assert.All(window.ViewModel.Cards, card => Assert.NotNull(card.Thumbnail));
+        Assert.True(Named<Button>(window, "MoreButton").IsVisible);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void Enter_on_a_card_searches_and_photos_search_photos()
+    {
+        var (window, library, _) = PixabaySample.Make();
+        Open(window);
+        FocusOn(Named<RadioButton>(window, "PhotosRadio"));
+        Named<RadioButton>(window, "PhotosRadio").IsChecked = true;
+        FocusOn(window.GetVisualDescendants().OfType<ToggleButton>().First(b => b is not RadioButton));
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.Equal([("cruz", true, 1)], library.Searched);
+        window.Close();
+    }
+
+    [AvaloniaTheory]
+    [InlineData(null)]
+    [InlineData("QueryBox")]
+    [InlineData("TabCombo")]
+    [InlineData("AddButton")]
+    public void Pixabay_escape_closes_although_it_is_not_modal(string? focused)
+    {
+        var (window, library, _) = PixabaySample.Make();
+        var closed = Open(window);
+        if (focused is not null)
+            FocusOn(Named<Control>(window, focused));
+
+        Hit(window, PhysicalKey.Escape);
+
+        Assert.True(closed());
+        Assert.Empty(library.Searched);
+        Assert.Empty(library.Added);
+    }
+
+    [AvaloniaFact]
+    public void Pixabay_downloads_the_chosen_ones_into_the_open_tab()
+    {
+        var (window, library, _) = PixabaySample.Make();
+        Open(window);
+        Assert.Equal("Bajar 1", Named<Button>(window, "AddButton").Content);
+        Named<ComboBox>(window, "TabCombo").SelectedItem = "Anuncios";
+        FocusOn(Named<Button>(window, "AddButton"));
+
+        Hit(window, PhysicalKey.Enter);
+
+        var (hits, query, tab) = Assert.Single(library.Added);
+        Assert.Equal([BroadcastSamples.ChosenId], hits.Select(h => h.Id));
+        Assert.Equal("Anuncios", tab);
+        Assert.Equal("Listo: 1 en la pestaña «Anuncios».", Named<TextBlock>(window, "StatusLine").Text);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void The_pixabay_credit_opens_its_site()
+    {
+        var (window, _, shell) = PixabaySample.Make();
+        Open(window);
+        FocusOn(Named<Control>(window, "CreditLink"));
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.Equal(["https://pixabay.com"], shell.Opened);
         window.Close();
     }
 

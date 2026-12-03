@@ -1,5 +1,7 @@
+using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using EcclesiaCast.Core.Remote;
+using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
@@ -30,6 +32,41 @@ public sealed partial class ScreenBenchTests
     {
         using var styles = new StylesSample();
         Assert.Equal(1120, DrawWindow(styles.Make().Window, "transmision-estilos", 740 - 39).Width);
+    }
+
+    [AvaloniaFact]
+    public void The_pixabay_search_is_drawn() =>
+        Assert.Equal(1040, DrawWindow(PixabaySample.Make().Window, "pixabay", 760 - 39).Width);
+}
+
+/// <summary>
+/// The Pixabay window over the sample library, with the results the WPF bench
+/// shows: their small pictures are read from a file of the disk, never from
+/// the internet, and right away (so the picture is ready to be drawn).
+/// </summary>
+internal static class PixabaySample
+{
+    public static (PixabayWindow Window, BroadcastSamples.Library Library, RecordingShell Shell) Make(bool withCards = true)
+    {
+        var library = new BroadcastSamples.Library();
+        var shell = new RecordingShell();
+        var thumbnails = new PixabayThumbnails(new AvaloniaImageFactory(),
+            (path, _) => Task.FromResult(System.IO.File.ReadAllBytes(path)));
+        var window = new PixabayWindow(library, shell, thumbnails);
+        if (!withCards)
+            return (window, library, shell);
+
+        window.FindControl<TextBox>("QueryBox")!.Text = BroadcastSamples.Query;
+        foreach (var hit in BroadcastSamples.Hits())
+        {
+            window.ViewModel.Cards.Add(new PixabayCardViewModel(hit, hit.Id == BroadcastSamples.AlreadyHaveId)
+            {
+                IsSelected = hit.Id == BroadcastSamples.ChosenId,
+            });
+        }
+
+        window.ViewModel.HasMore = true;
+        return (window, library, shell);
     }
 }
 

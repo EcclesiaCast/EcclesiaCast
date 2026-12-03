@@ -1,0 +1,160 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svc="using:EcclesiaCast.Presentation.Services"
+        xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        x:Class="EcclesiaCast.Desktop.Views.PixabayWindow"
+        x:DataType="svc:IPixabayLibrary"
+        Title="Buscar fondos en Pixabay"
+        Width="1040" Height="760" MinWidth="760" MinHeight="520"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+    <!-- Copia de PixabayWindow.xaml de WPF; lo que decide está en PixabayViewModel.
+         Las miniaturas llegan ya leídas (PixabayThumbnails): una imagen de
+         Avalonia no se baja sola de una dirección. -->
+    <Window.Resources>
+        <ControlTheme x:Key="SegRadio" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4" Background="{StaticResource SurfaceAltBrush}"
+                            BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:checked /template/ Border#bd">
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Una tarjeta de resultado: se elige con un clic -->
+        <ControlTheme x:Key="Card" TargetType="ToggleButton">
+            <Setter Property="Width" Value="232"/>
+            <Setter Property="Margin" Value="0,0,12,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="8" Padding="4" Background="Transparent"
+                            BorderBrush="Transparent" BorderThickness="2">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#bd">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            </Style>
+            <Style Selector="^:checked /template/ Border#bd">
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="Background" Value="#1B2A4A"/>
+            </Style>
+        </ControlTheme>
+    </Window.Resources>
+
+    <DockPanel Margin="16">
+        <!-- Búsqueda -->
+        <DockPanel DockPanel.Dock="Top">
+            <Button Name="SearchButton" DockPanel.Dock="Right" Content="Buscar" Theme="{StaticResource AccentButton}"
+                    Padding="18,7" Margin="8,0,0,0" Click="Search_Click" IsDefault="True"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,0,0">
+                <RadioButton Name="VideosRadio" Content="Videos" Theme="{StaticResource SegRadio}"
+                             IsChecked="True" Click="Kind_Click"/>
+                <RadioButton Name="PhotosRadio" Content="Fotos" Theme="{StaticResource SegRadio}"
+                             Click="Kind_Click"/>
+            </StackPanel>
+            <Grid>
+                <TextBox Name="QueryBox" FontSize="15" Padding="10,6" VerticalContentAlignment="Center"/>
+                <TextBlock Text="Qué fondo buscás: cruz, cielo, luces, montañas, partículas…" IsHitTestVisible="False"
+                           Margin="13,0,0,0" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource FaintBrush}"
+                           IsVisible="{Binding #QueryBox.Text, Converter={x:Static StringConverters.IsNullOrEmpty}}"/>
+            </Grid>
+        </DockPanel>
+
+        <TextBlock DockPanel.Dock="Top" Margin="0,8,0,0" FontSize="11" TextWrapping="Wrap"
+                   Foreground="{StaticResource FaintBrush}"
+                   Text="Ojo: esta búsqueda es lenta (puede tardar unos segundos) y es un servicio de terceros: Pixabay es de ellos, no de EcclesiaCast."/>
+
+        <!-- Abajo: a qué pestaña, bajar, estado y crédito -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <HyperlinkButton Name="CreditLink" DockPanel.Dock="Left" Classes="inline" VerticalAlignment="Center"
+                             Foreground="{StaticResource AccentSoftBrush}" Click="Credit_Click"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <TextBlock Text="Agregar a" Foreground="{StaticResource MutedBrush}" FontSize="12"
+                           VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox Name="TabCombo" Width="180" FontSize="12" VerticalAlignment="Center"
+                          ItemsSource="{Binding MediaTabs}" SelectedItem="{Binding SelectedMediaTab}"/>
+                <Button Name="AddButton" Content="Bajar los elegidos" Theme="{StaticResource AccentButton}"
+                        Padding="18,8" Margin="10,0,0,0" Click="Add_Click" IsEnabled="False"/>
+                <Button Name="CloseButton" Content="Cerrar" Theme="{StaticResource DarkButton}" Padding="18,8" Margin="8,0,0,0"
+                        IsCancel="True" Click="Close_Click"/>
+            </StackPanel>
+            <TextBlock Name="StatusLine" Foreground="{StaticResource AccentSoftBrush}" FontSize="12"
+                       VerticalAlignment="Center" TextAlignment="Right" Margin="12,0,14,0"
+                       TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+
+        <!-- Resultados -->
+        <Border Theme="{StaticResource Panel}" Margin="0,12,0,0">
+            <Grid>
+                <ScrollViewer Name="Scroller" VerticalScrollBarVisibility="Auto" Padding="12,12,0,4">
+                    <StackPanel>
+                        <ItemsControl Name="Results">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PixabayCardViewModel">
+                                    <ToggleButton Theme="{StaticResource Card}" IsChecked="{Binding IsSelected}"
+                                                  ToolTip.Tip="{Binding Tip}">
+                                        <StackPanel>
+                                            <Grid Height="126" ClipToBounds="True">
+                                                <Border CornerRadius="5" Background="#0B0D12"/>
+                                                <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"/>
+                                                <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="6"
+                                                        Background="#CC08142A" CornerRadius="4" Padding="6,2"
+                                                        IsVisible="{Binding HasDuration}">
+                                                    <TextBlock Text="{Binding Hit.DurationText}" Foreground="White" FontSize="11"/>
+                                                </Border>
+                                                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6"
+                                                        Width="22" Height="22" CornerRadius="11" Background="{StaticResource AccentBrush}"
+                                                        IsVisible="{Binding IsSelected}">
+                                                    <TextBlock Text="✓" Foreground="White" FontSize="13" FontWeight="Bold"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="6"
+                                                        Background="#CCF4B942" CornerRadius="4" Padding="6,2"
+                                                        IsVisible="{Binding AlreadyHave}">
+                                                    <TextBlock Text="Ya está en tus medios" Foreground="#101826" FontSize="11" FontWeight="SemiBold"/>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Text="{Binding AuthorLine}" Foreground="{StaticResource MutedBrush}"
+                                                       FontSize="11" Margin="2,6,2,2" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </ToggleButton>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Name="MoreButton" Content="Ver más resultados" Theme="{StaticResource DarkButton}"
+                                HorizontalAlignment="Center" Padding="18,8" Margin="0,4,0,12"
+                                IsVisible="False" Click="More_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+                <TextBlock Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextAlignment="Center" TextWrapping="Wrap" MaxWidth="520" FontSize="14"
+                           Foreground="{StaticResource MutedBrush}"
+                           Text="Buscá un fondo arriba. Los videos y fotos de Pixabay se pueden usar gratis en la iglesia. Elegí los que quieras con un clic y tocá «Bajar los elegidos»."/>
+            </Grid>
+        </Border>
+    </DockPanel>
+</Window>
