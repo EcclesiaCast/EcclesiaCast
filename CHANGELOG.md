@@ -141,6 +141,17 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la versión de Mac funcionan las teclas de Windows: F1 a F4, Esc, las flechas para pasar de
   diapositiva y ⌘K, ⌘F, ⌘Z y ⌘Y (en Windows siguen siendo con Ctrl). Cuándo las flechas pasan
   de diapositiva y cuándo son de la caja de texto lo decide ahora una parte común.
+- En la versión de Mac, el menú ya abre todo lo que estaba hecho: Ajustes, Pixabay, el celular,
+  la salida para OBS, los estilos de la transmisión, las transiciones, «Acerca de», enviar
+  comentarios, la guía y «Colaborar». También eligen el diseño de aprendizaje o avanzado,
+  reinician el sonido y «Salir» cierra el programa.
+- En la versión de Mac, al abrir el programa por primera vez aparece «Acerca de», después el
+  paquete de Biblias elegido al instalar y, si la vez anterior el programa se cerró mal, la
+  pregunta para contarnos qué pasó, como en Windows.
+- En la versión de Mac, al cerrar el programa aparece, cuando corresponde, la pregunta para
+  dejar un comentario, igual que en Windows. Si la computadora se está apagando no pregunta.
+- Por dentro: la dirección de la guía de uso y la marca de «Acerca de» de la primera vez quedan
+  en la parte común. En Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 

@@ -48,10 +48,21 @@ se comparan contra WPF como la letra.
 Los textos de los tutoriales nombran botones de Windows y atajos con Ctrl:
 revisarlos para Mac (Cmd).
 
-## Para la tanda 19: conectar `MenuDialogs` y `FeedbackDialogs`
+## Para la tanda 19: conectar `MenuDialogs` y `FeedbackDialogs` — hecho
+
+**Hecho en la 19b (3/12/2026).** El menú abre todo por `IMainWindowDialogs`
+(`Desktop/Services/MainWindowDialogs.cs`); el arranque y el fin de la sesión
+van por `ProgramRun` (cuenta la apertura, `CrashMarker`, `RecordEnd` una sola
+vez) y `StartupNotices` (Acerca de, paquete de Biblias, pregunta tras un
+cierre malo), y la pregunta del cierre por `ClosingQuestion` (común): la
+ventana frena el cierre, pregunta desde la cola y después se cierra. La clave
+`app.about.seen` es `AppInfo.AboutSeenKey`. Lo de abajo queda como registro.
+Sin comprobar en una Mac: que `Exit` del programa llegue cuando la Mac se
+apaga, y «Salir» del menú del programa (⌘Q, tanda 22), que cierra sin
+preguntar.
 
 La tanda 15 dejó hechos y registrados en `Composition.cs` los dos servicios, y
-**todavía no los llama nadie**. El modelo es `App/App.xaml.cs` (arranque y
+**todavía no los llamaba nadie**. El modelo es `App/App.xaml.cs` (arranque y
 `OnExit`) y `App/MainWindow*.cs`.
 
 1. **Del menú:** `MenuRequest.About` → `MenuDialogs.ShowAbout()`,

@@ -642,13 +642,13 @@ principal y los dos bancos de pantallas.
 (`AvaloniaDialogs`, abrir y guardar archivos y elegir carpeta); `NumericField`; el ícono de «va
 encima de todo» (`OnTopMark`); `HolderRadioButton`; y en el tema, cajas de
 texto, casillas, opciones, enlaces y barra de progreso. `MenuDialogs` (Acerca
-de y transiciones) y `FeedbackDialogs` (comentarios) están hechos y **todavía no
-los llama nadie**: los conecta la tanda 19.
+de y transiciones) y `FeedbackDialogs` (comentarios) están hechos; los conectó la
+tanda 19b.
 
 **Ya está (tanda 16):** el editor de canción, importar canciones (con
 Holyrics), el buscador, la papelera, buscar letra en internet, importar
 Biblias, los paquetes de Biblias, la ayuda de formato, Ajustes
-(`SettingsDialog`: no modal y una sola; la conecta la tanda 19) y las copias de
+(`SettingsDialog`: no modal y una sola; la conectó la tanda 19b) y las copias de
 seguridad (`BackupDialog`, común a los dos programas). **`AvaloniaDialogs` ahora
 sí puede empezar en una carpeta**: `OpenFileRequest.InitialDirectory` (común;
 WPF también la usa) pasa a `SuggestedStartLocation`, esperando la respuesta como
@@ -681,8 +681,8 @@ decide el panel (`PressAt`, `DragTo`, `EndDrag`, `NudgeStep`, `ShowsText`).
 
 **Ya está (tanda 18):** el control desde el celular, la salida para OBS o
 vMix, los estilos de la transmisión y Pixabay, con sus servicios en
-`Composition.cs`; **todavía no los abre nadie**: los conecta el menú de la
-tanda 19 (`IPixabayWindow.Show()` es nueva y la usa también WPF). Los estilos
+`Composition.cs`; los abre el menú desde la tanda 19b
+(`IPixabayWindow.Show()` es nueva y la usa también WPF). Los estilos
 de la Mac no tienen vista previa adentro: «Ver en el navegador» abre con
 `IShell.OpenUrl` la página de la capa si la transmisión está prendida
 (`IBroadcastDialog.ShowStyles` recibe el servidor prendido, o nada); muestra
@@ -716,6 +716,34 @@ Lo aprendido:
 - Para la imagen de una parte de la ventana se dibuja la parte **dentro** de la
   ventana (`ScreenBenchTests.CaptureOf`): sacada a otra ventana pierde los
   estilos de `Window.Styles`.
+
+**Ya está (tanda 19b):** el menú conectado, el arranque y el cierre como en
+WPF. Lo que la ventana principal abre por su cuenta (Ajustes, Pixabay, Acerca
+de, transiciones, comentarios, la guía, «Colaborar» y la pregunta del cierre)
+pasa por `IMainWindowDialogs` (`MainWindowDialogs` en `Composition.cs`); la
+ventana lo recibe con `AttachDialogs`. El arranque y el fin de la sesión son de
+`ProgramRun` y `StartupNotices`. Lo aprendido:
+
+- **Un diálogo antes de cerrar no se abre dentro de `Closing`.** La ventana
+  cancela el cierre (`e.Cancel = true`), pregunta desde la cola
+  (`Dispatcher.UIThread.Post`) y después llama a `Close()` otra vez. Qué hacer
+  con cada pedido (preguntar, esperar o cerrar) lo decide `ClosingQuestion`,
+  común. `WindowClosingEventArgs.CloseReason` dice quién cierra: con
+  `OSShutdown` o `ApplicationShutdown` no se pregunta ni se frena.
+- **Para probar una ventana que espera (`Modal.Run`)** sin quedarse colgado:
+  `Window.WindowOpenedEvent.AddClassHandler<Window>(…)` ve cada ventana que se
+  abre y la cierra con `Dispatcher.UIThread.Post(w.Close)`; el bucle de
+  `Modal.Run` lo corre y sigue. Así se prueba que cada fila abre su ventana
+  real (`MainWindowTests.Over_the_real_program_each_row_opens_its_window`).
+- Una fila de menú con `ToggleType="CheckBox"` se tilda o destilda sola al
+  hacerle clic: si el tilde depende de otra cosa (aprendizaje o avanzado), la
+  ventana lo vuelve a poner después (`SetChecked`).
+- «Colaborar…» se ve en WPF cuando hay página (`AppInfo.HasDonateUrl`, hoy
+  sí): en la Mac igual, no escondida.
+- El celular y la salida para OBS prenden el servidor dentro del comando de
+  `MainViewModel` (`StartRemote`): una prueba no puede apretarlos sin abrir un
+  puerto. Se prueba que la fila lleve ese comando y que `Composition` dé las
+  ventanas de la tanda 18.
 
 **Falta, y lo necesita la primera tanda que lo use:**
 
