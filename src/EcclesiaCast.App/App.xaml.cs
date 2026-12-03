@@ -258,6 +258,7 @@ public partial class App : Application
         services.AddSingleton<IYouTubeDownloadDialog, YouTubeDownloadDialogService>();
         services.AddSingleton<ITrashDialog, TrashDialogService>();
         services.AddSingleton<IBroadcastDialog, BroadcastDialogService>();
+        services.AddSingleton<IPixabayWindow, PixabayWindowService>();
         services.AddSingleton<IRemoteControlDialog, RemoteControlDialogService>();
         services.AddSingleton<INamePlateDesigner, NamePlateDesignerService>();
         services.AddSingleton<IYouTubeSession, WpfYouTubeSession>();
@@ -286,6 +287,7 @@ public partial class App : Application
             new MainWindowSettings(settings),
             owner => new Views.TransitionsWindow(settings) { Owner = owner }.ShowDialog());
         mainWindow.AttachTutorialWindows(_services.GetRequiredService<TutorialWindows>().Create);
+        mainWindow.AttachPixabay(_services.GetRequiredService<IPixabayWindow>());
 
         // How much the program is used, and whether the last run ended badly:
         // both only ever leave the computer inside a comment the person sends.

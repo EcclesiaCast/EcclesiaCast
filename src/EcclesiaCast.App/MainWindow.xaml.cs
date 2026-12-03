@@ -818,24 +818,13 @@ public partial class MainWindow : Window, Views.ISettingsHost
         _openTransitions?.Invoke(owner);
     }
 
-    private Views.PixabayWindow? _pixabayWindow;
+    private IPixabayWindow? _pixabay;
+
+    /// <summary>Who opens «Buscar fondos en Pixabay» (App.xaml.cs hands it over).</summary>
+    internal void AttachPixabay(IPixabayWindow pixabay) => _pixabay = pixabay;
 
     /// <summary>«Buscar fondos en Pixabay»: one window, beside this one, that keeps its results.</summary>
-    private void Pixabay_Click(object sender, RoutedEventArgs e)
-    {
-        if (DataContext is not MainViewModel vm)
-            return;
-
-        if (_pixabayWindow is { IsLoaded: true })
-        {
-            _pixabayWindow.Activate();
-            return;
-        }
-
-        _pixabayWindow = new Views.PixabayWindow(vm) { Owner = this };
-        _pixabayWindow.Closed += (_, _) => _pixabayWindow = null;
-        _pixabayWindow.Show();
-    }
+    private void Pixabay_Click(object sender, RoutedEventArgs e) => _pixabay?.Show();
 
     private Views.ListeningWindow? _listeningWindow;
 

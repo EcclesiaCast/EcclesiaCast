@@ -100,7 +100,7 @@ internal sealed class NoImages : IImageFactory
 {
     public object? FromFile(string path, int? decodeWidth = null) => null;
 
-    public object? FromBytes(byte[] bytes) => null;
+    public object? FromBytes(byte[] bytes, int? decodeWidth = null) => null;
 
     public (int Width, int Height)? ReadSize(byte[] bytes) => null;
 }

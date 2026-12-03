@@ -87,12 +87,12 @@ public sealed class AvaloniaImageFactory : IImageFactory
         }
     }
 
-    public object? FromBytes(byte[] bytes)
+    public object? FromBytes(byte[] bytes, int? decodeWidth = null)
     {
         try
         {
             using var stream = new MemoryStream(bytes);
-            return new Bitmap(stream);
+            return decodeWidth is { } width ? Bitmap.DecodeToWidth(stream, width) : new Bitmap(stream);
         }
         catch (Exception ex)
         {

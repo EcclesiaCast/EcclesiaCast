@@ -15,8 +15,11 @@ public interface IImageFactory
     /// </summary>
     object? FromFile(string path, int? decodeWidth = null);
 
-    /// <summary>The picture in <paramref name="bytes"/>, or null when it cannot be read.</summary>
-    object? FromBytes(byte[] bytes);
+    /// <summary>
+    /// The picture in <paramref name="bytes"/>, or null when it cannot be read.
+    /// <paramref name="decodeWidth"/> reads it at that width, as in <see cref="FromFile"/>.
+    /// </summary>
+    object? FromBytes(byte[] bytes, int? decodeWidth = null);
 
     /// <summary>Width and height of a picture, or null when the system cannot read it (a format it has no codec for).</summary>
     (int Width, int Height)? ReadSize(byte[] bytes);

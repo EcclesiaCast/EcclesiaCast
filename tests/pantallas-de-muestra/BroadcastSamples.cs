@@ -1,6 +1,9 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Remote;
 using EcclesiaCast.Presentation.Remote;
+using EcclesiaCast.Presentation.Services;
 
 namespace EcclesiaCast.ScreenSamples;
 
@@ -72,4 +75,53 @@ internal static class BroadcastSamples
     /// <summary>Which of <see cref="Hits"/> is already in the library, and which one is chosen.</summary>
     public const long AlreadyHaveId = 2;
     public const long ChosenId = 1;
+
+    /// <summary>
+    /// The media library as the Pixabay window reads it, written by hand: every
+    /// search answers <see cref="Hits"/> (or what the test says) and nothing
+    /// reaches the internet. It writes down what was searched and downloaded.
+    /// </summary>
+    public sealed class Library : IPixabayLibrary
+    {
+        private string _selectedMediaTab = "Fondos";
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        public ObservableCollection<string> MediaTabs { get; } = new(BroadcastSamples.MediaTabs());
+
+        public string SelectedMediaTab
+        {
+            get => _selectedMediaTab;
+            set
+            {
+                _selectedMediaTab = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedMediaTab)));
+            }
+        }
+
+        /// <summary>What a search answers; by default, <see cref="Hits"/> with more pages to ask for.</summary>
+        public Func<string, bool, int, Task<PixabayPage>> Answer { get; set; } =
+            (_, _, _) => Task.FromResult(new PixabayPage(Hits(), HasMore: true));
+
+        public List<(string Query, bool Photos, int Page)> Searched { get; } = [];
+
+        public List<(IReadOnlyList<PixabayHit> Hits, string Query, string Tab)> Added { get; } = [];
+
+        public Task<PixabayPage> SearchPixabayAsync(string query, bool photos, int page, CancellationToken cancel)
+        {
+            Searched.Add((query, photos, page));
+            return Answer(query, photos, page);
+        }
+
+        public bool HasMediaFile(string path) => path == AlreadyHaveId.ToString();
+
+        public string PixabayFilePath(PixabayHit hit, string query) => hit.Id.ToString();
+
+        public Task<(int Added, int Failed)> AddPixabayAsync(
+            IReadOnlyList<PixabayHit> hits, string query, IProgress<string> progress, CancellationToken cancel)
+        {
+            Added.Add((hits, query, SelectedMediaTab));
+            return Task.FromResult((hits.Count, 0));
+        }
+    }
 }

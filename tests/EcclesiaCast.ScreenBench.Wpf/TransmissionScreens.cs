@@ -1,5 +1,4 @@
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using EcclesiaCast.App.Platform;
@@ -57,16 +56,12 @@ internal static class TransmissionScreens
 
     private static FrameworkElement Pixabay()
     {
-        // The window still asks for the whole program; the parts it reads
-        // here are set by hand, so an empty one (not even built) is enough.
-        var main = (MainViewModel)RuntimeHelpers.GetUninitializedObject(typeof(MainViewModel));
-        var window = new PixabayWindow(main);
+        // The sample library never searches: the cards are added by hand.
+        // «Agregar a» is bound to the sample library and shows «Fondos»;
+        // before batch 18 the window read an empty program and the box was
+        // drawn empty (the only change of this picture).
+        var window = new PixabayWindow(new BroadcastSamples.Library(), Sample.Of<IShell>());
         Named<TextBox>(window, "QueryBox").Text = BroadcastSamples.Query;
-        var tabs = Named<ComboBox>(window, "TabCombo");
-        tabs.ItemsSource = BroadcastSamples.MediaTabs();
-        // WPF makes the rows of the list later, on the dispatcher, which never
-        // runs here: the closed box is drawn empty.
-        tabs.SelectedIndex = 0;
 
         var viewModel = (PixabayViewModel)typeof(PixabayWindow)
             .GetField("_viewModel", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window)!;

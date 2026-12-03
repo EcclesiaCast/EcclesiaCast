@@ -29,7 +29,7 @@ public sealed class WpfImageFactory : IImageFactory
         }
     }
 
-    public object? FromBytes(byte[] bytes)
+    public object? FromBytes(byte[] bytes, int? decodeWidth = null)
     {
         try
         {
@@ -38,6 +38,8 @@ public sealed class WpfImageFactory : IImageFactory
             bitmap.BeginInit();
             bitmap.StreamSource = stream;
             bitmap.CacheOption = BitmapCacheOption.OnLoad;
+            if (decodeWidth is { } width)
+                bitmap.DecodePixelWidth = width;
             bitmap.EndInit();
             bitmap.Freeze();
             return bitmap;

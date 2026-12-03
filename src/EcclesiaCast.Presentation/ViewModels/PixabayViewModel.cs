@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Services;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -11,6 +13,13 @@ public sealed partial class PixabayCardViewModel(PixabayHit hit, bool alreadyHav
 
     /// <summary>The small picture, read from Pixabay in the background.</summary>
     public string ThumbnailUrl => Hit.Thumbnail;
+
+    /// <summary>
+    /// The small picture already read (by <see cref="Services.PixabayThumbnails"/>), for the
+    /// screens that cannot read one from an address by themselves; null until it arrives.
+    /// </summary>
+    [ObservableProperty]
+    private object? _thumbnail;
 
     public bool AlreadyHave { get; } = alreadyHave;
 
@@ -34,8 +43,11 @@ public sealed partial class PixabayCardViewModel(PixabayHit hit, bool alreadyHav
 /// </summary>
 public sealed partial class PixabayViewModel : ObservableObject
 {
-    private readonly MainViewModel _main;
+    private readonly IPixabayLibrary _main;
     private readonly string _welcomeText;
+    private readonly IShell _shell;
+    private readonly PixabayThumbnails? _thumbnails;
+    private readonly CancellationTokenSource _closing = new();
     private CancellationTokenSource? _work;
     private string _query = string.Empty;
     private bool _photos;
@@ -45,18 +57,35 @@ public sealed partial class PixabayViewModel : ObservableObject
     // the search is not available yet): the welcome text when nothing was searched.
     private string? _centerMessage;
 
-    public PixabayViewModel(MainViewModel main, string welcomeText)
+    /// <param name="thumbnails">
+    /// Who brings the small pictures to the cards; null when the screen reads
+    /// them from <see cref="PixabayCardViewModel.ThumbnailUrl"/> by itself (WPF).
+    /// </param>
+    public PixabayViewModel(IPixabayLibrary main, string welcomeText, IShell shell, PixabayThumbnails? thumbnails = null)
     {
         _main = main;
         _welcomeText = welcomeText;
+        _shell = shell;
+        _thumbnails = thumbnails;
         Cards.CollectionChanged += (_, e) =>
         {
-            // A card chosen or let go changes the button to download.
             foreach (PixabayCardViewModel card in e.NewItems ?? Array.Empty<object>())
+            {
+                // A card chosen or let go changes the button to download.
                 card.PropertyChanged += (_, _) => RefreshDerived();
+                if (_thumbnails is not null)
+                    _ = _thumbnails.LoadAsync(card, _closing.Token);
+            }
+
             RefreshDerived();
         };
     }
+
+    /// <summary>The credit at the bottom, which opens <see cref="PixabayBackgrounds.Site"/>.</summary>
+    public string Credit => PixabayBackgrounds.Credit;
+
+    /// <summary>The credit was clicked: Pixabay's site, in the browser.</summary>
+    public void OpenCredit() => _shell.OpenUrl(PixabayBackgrounds.Site);
 
     public ObservableCollection<PixabayCardViewModel> Cards { get; } = [];
 
@@ -198,8 +227,12 @@ public sealed partial class PixabayViewModel : ObservableObject
         }
     }
 
-    /// <summary>The window was closed: a search or download in the middle stops.</summary>
-    public void Cancel() => _work?.Cancel();
+    /// <summary>The window was closed: a search or download in the middle stops, and so do the small pictures.</summary>
+    public void Cancel()
+    {
+        _work?.Cancel();
+        _closing.Cancel();
+    }
 
     private void Busy(string status)
     {

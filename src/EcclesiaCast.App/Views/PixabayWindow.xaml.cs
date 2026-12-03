@@ -1,8 +1,7 @@
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
-using EcclesiaCast.Core.Media;
 
 namespace EcclesiaCast.App.Views;
 
@@ -15,14 +14,14 @@ public partial class PixabayWindow : Window
 {
     private readonly PixabayViewModel _viewModel;
 
-    public PixabayWindow(MainViewModel vm)
+    public PixabayWindow(IPixabayLibrary library, IShell shell)
     {
         InitializeComponent();
         // The tab list and the chosen tab are the main program's.
-        DataContext = vm;
-        _viewModel = new PixabayViewModel(vm, EmptyText.Text);
+        DataContext = library;
+        _viewModel = new PixabayViewModel(library, EmptyText.Text, shell);
         Results.ItemsSource = _viewModel.Cards;
-        CreditText.Text = PixabayBackgrounds.Credit;
+        CreditText.Text = _viewModel.Credit;
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
         _viewModel.ResultsCleared += (_, _) => Scroller.ScrollToTop();
         ShowState();
@@ -57,8 +56,7 @@ public partial class PixabayWindow : Window
 
     private async void Add_Click(object sender, RoutedEventArgs e) => await _viewModel.AddSelectedAsync();
 
-    private void Credit_Click(object sender, RoutedEventArgs e) =>
-        Process.Start(new ProcessStartInfo(PixabayBackgrounds.Site) { UseShellExecute = true });
+    private void Credit_Click(object sender, RoutedEventArgs e) => _viewModel.OpenCredit();
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
 }

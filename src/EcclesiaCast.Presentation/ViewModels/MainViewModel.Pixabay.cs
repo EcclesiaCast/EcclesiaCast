@@ -11,7 +11,7 @@ namespace EcclesiaCast.Presentation.ViewModels;
 /// searched through our own service (it keeps the Pixabay key) and downloaded
 /// straight from Pixabay into the open media tab.
 /// </summary>
-public sealed partial class MainViewModel
+public sealed partial class MainViewModel : Services.IPixabayLibrary
 {
     private static readonly HttpClient PixabayHttp = CreatePixabayClient();
 
