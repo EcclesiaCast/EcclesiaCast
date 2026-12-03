@@ -257,7 +257,8 @@
                                 ToolTip.Tip="Duplicar: una copia de lo que se ve, para probar sin tocar el original"/>
                         <Button FontSize="11" Padding="6,3" Margin="4,0,0,0"
                                 Theme="{StaticResource DarkButton}"
-                                Command="{Binding DeleteThemeCommand}" ToolTip.Tip="Eliminar tema">
+                                Command="{Binding DeleteThemeCommand}" ToolTip.Tip="Eliminar tema"
+                                AutomationProperties.Name="Eliminar tema">
                             <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
                         </Button>
                     </StackPanel>
@@ -539,7 +540,8 @@
                             <DockPanel>
                                 <Button Name="TextColorButton" DockPanel.Dock="Left" Classes="swatch"
                                         Theme="{StaticResource DarkButton}"
-                                        Command="{Binding PickTextColorCommand}" ToolTip.Tip="Elegir el color">
+                                        Command="{Binding PickTextColorCommand}" ToolTip.Tip="Elegir el color"
+                                        AutomationProperties.Name="Color de la letra">
                                     <Border Theme="{StaticResource ColorChip}"
                                             Background="{Binding TextColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
                                 </Button>
@@ -613,7 +615,8 @@
                                        IsEnabled="{Binding OutlineWidth, Converter={x:Static conv:Converters.NonZero}}">
                                 <TextBlock DockPanel.Dock="Left" Classes="sideLabel" Text="Color"/>
                                 <Button DockPanel.Dock="Left" Classes="swatch" Theme="{StaticResource DarkButton}"
-                                        Command="{Binding PickOutlineColorCommand}" ToolTip.Tip="Elegir el color">
+                                        Command="{Binding PickOutlineColorCommand}" ToolTip.Tip="Elegir el color"
+                                        AutomationProperties.Name="Color del contorno">
                                     <Border Theme="{StaticResource ColorChip}"
                                             Background="{Binding OutlineColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
                                 </Button>
@@ -639,7 +642,8 @@
                                        IsEnabled="{Binding LineBandIndex, Converter={x:Static conv:Converters.NonZero}}">
                                 <TextBlock DockPanel.Dock="Left" Classes="sideLabel" Text="Color"/>
                                 <Button DockPanel.Dock="Left" Classes="swatch" Theme="{StaticResource DarkButton}"
-                                        Command="{Binding PickLineBandColorCommand}" ToolTip.Tip="Elegir el color">
+                                        Command="{Binding PickLineBandColorCommand}" ToolTip.Tip="Elegir el color"
+                                        AutomationProperties.Name="Color de la franja">
                                     <Border Theme="{StaticResource ColorChip}"
                                             Background="{Binding LineBandColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
                                 </Button>
@@ -665,7 +669,8 @@
                                 <TextBlock Classes="fieldLabel" Text="Color de fondo"/>
                                 <DockPanel>
                                     <Button DockPanel.Dock="Left" Classes="swatch" Theme="{StaticResource DarkButton}"
-                                            Command="{Binding PickBackgroundColorCommand}" ToolTip.Tip="Elegir el color">
+                                            Command="{Binding PickBackgroundColorCommand}" ToolTip.Tip="Elegir el color"
+                                            AutomationProperties.Name="Color de fondo">
                                         <Border Theme="{StaticResource ColorChip}"
                                                 Background="{Binding BackgroundColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
                                     </Button>
@@ -745,7 +750,8 @@
                                 <TextBlock Classes="fieldLabel" Text="Color"/>
                                 <DockPanel>
                                     <Button DockPanel.Dock="Left" Classes="swatch" Theme="{StaticResource DarkButton}"
-                                            Command="{Binding PickCaptionColorCommand}" ToolTip.Tip="Elegir el color">
+                                            Command="{Binding PickCaptionColorCommand}" ToolTip.Tip="Elegir el color"
+                                            AutomationProperties.Name="Color de la leyenda">
                                         <Border Theme="{StaticResource ColorChip}"
                                                 Background="{Binding CaptionColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
                                     </Button>
@@ -807,7 +813,8 @@
                                 <TextBlock Classes="fieldLabel" Text="Color de la segunda"/>
                                 <DockPanel>
                                     <Button DockPanel.Dock="Left" Classes="swatch" Theme="{StaticResource DarkButton}"
-                                            Command="{Binding PickSecondaryColorCommand}" ToolTip.Tip="Elegir el color">
+                                            Command="{Binding PickSecondaryColorCommand}" ToolTip.Tip="Elegir el color"
+                                            AutomationProperties.Name="Color de la segunda">
                                         <Border Theme="{StaticResource ColorChip}"
                                                 Background="{Binding SecondaryColor, Converter={x:Static conv:Converters.HexToBrush}}"/>
                                     </Button>

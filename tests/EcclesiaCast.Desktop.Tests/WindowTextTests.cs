@@ -43,6 +43,46 @@ public sealed class WindowTextTests
         Assert.True(missing.Count == 0, "Faltan en Avalonia:\n" + string.Join("\n", missing));
     }
 
+    /// <summary>
+    /// A button with only a drawing (the theme's *Sign) says nothing to the
+    /// screen reader (VoiceOver) unless it has a name: every button of the
+    /// Mac screens has a text or AutomationProperties.Name.
+    /// </summary>
+    [Fact]
+    public void No_avalonia_button_is_left_without_a_text_or_a_name()
+    {
+        var desktop = Path.Combine(Root, "src", "EcclesiaCast.Desktop");
+        var files = Directory.GetFiles(Path.Combine(desktop, "Views"), "*.axaml")
+            .Concat(Directory.GetFiles(Path.Combine(desktop, "Controls"), "*.axaml"));
+        var mute = new List<string>();
+        foreach (var file in files)
+        {
+            var document = XDocument.Load(file, LoadOptions.SetLineInfo);
+            mute.AddRange(document.Descendants()
+                .Where(e => e.Name.LocalName is "Button" or "ToggleButton" or "RepeatButton" or "SplitButton" or "DropDownButton")
+                .Where(button => !Speaks(button))
+                .Select(button => $"{Path.GetFileName(file)}, renglón {((System.Xml.IXmlLineInfo)button).LineNumber}"));
+        }
+
+        Assert.NotEmpty(files);
+        Assert.True(mute.Count == 0, "Botones sin texto ni nombre:\n" + string.Join("\n", mute));
+    }
+
+    /// <summary>Buttons whose text the window writes from the code.</summary>
+    private static readonly string[] TextFromTheCode =
+    [
+        "OpenFolderButton", // SongImportWindow: SongImportViewModel.OpenFolderText, it names the system.
+    ];
+
+    private static bool Speaks(XElement button) =>
+        button.Attributes().Any(a => a.Name.LocalName is "Content" or "AutomationProperties.Name"
+                                     && !string.IsNullOrWhiteSpace(a.Value))
+        || TextFromTheCode.Contains(button.Attribute("Name")?.Value)
+        // A text written there, or a TextBlock with a name that the code fills.
+        || button.Descendants().Any(e => e.Name.LocalName is "TextBlock" or "Run" or "AccessText"
+                                         && (!string.IsNullOrWhiteSpace(e.Attribute("Text")?.Value ?? e.Value)
+                                             || e.Attribute("Name") is not null));
+
     /// <summary>The texts written in a window, as attributes or inside an element.</summary>
     private static List<string> Texts(string relativePath)
     {

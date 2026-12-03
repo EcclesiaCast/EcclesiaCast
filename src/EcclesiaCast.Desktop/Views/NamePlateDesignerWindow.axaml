@@ -139,7 +139,8 @@
                     <DockPanel>
                         <TextBlock Text="Color" Classes="label" Width="92"/>
                         <Button DockPanel.Dock="Right" Name="BackSwatch" Theme="{StaticResource Swatch}" Click="Pick_Click"
-                                Tag="BackColorBox" ToolTip.Tip="Elegir de una paleta"/>
+                                Tag="BackColorBox" ToolTip.Tip="Elegir de una paleta"
+                                AutomationProperties.Name="Color del recuadro"/>
                         <TextBox Name="BackColorBox" Classes="field"/>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
@@ -180,7 +181,8 @@
                     <DockPanel Margin="0,6,0,0">
                         <TextBlock Text="Color" Classes="label" Width="92"/>
                         <Button DockPanel.Dock="Right" Name="AccentSwatch" Theme="{StaticResource Swatch}" Click="Pick_Click"
-                                Tag="AccentColorBox" ToolTip.Tip="Elegir de una paleta"/>
+                                Tag="AccentColorBox" ToolTip.Tip="Elegir de una paleta"
+                                AutomationProperties.Name="Color de la franja"/>
                         <TextBox Name="AccentColorBox" Classes="field"/>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
@@ -200,7 +202,7 @@
                         <controls:NumericField DockPanel.Dock="Left" Width="104" Name="NameSizeField" Minimum="20" Maximum="160" Step="2"
                                                ToolTip.Tip="Tamaño del nombre"/>
                         <Button DockPanel.Dock="Right" Name="NameSwatch" Theme="{StaticResource Swatch}" Click="Pick_Click"
-                                Tag="NameColorBox" ToolTip.Tip="Color del nombre"/>
+                                Tag="NameColorBox" ToolTip.Tip="Color del nombre" AutomationProperties.Name="Color del nombre"/>
                         <TextBox Name="NameColorBox" Classes="field" Margin="6,0,0,0" ToolTip.Tip="Color del nombre"/>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
@@ -208,7 +210,7 @@
                         <controls:NumericField DockPanel.Dock="Left" Width="104" Name="RoleSizeField" Minimum="14" Maximum="120" Step="2"
                                                ToolTip.Tip="Tamaño del cargo"/>
                         <Button DockPanel.Dock="Right" Name="RoleSwatch" Theme="{StaticResource Swatch}" Click="Pick_Click"
-                                Tag="RoleColorBox" ToolTip.Tip="Color del cargo"/>
+                                Tag="RoleColorBox" ToolTip.Tip="Color del cargo" AutomationProperties.Name="Color del cargo"/>
                         <TextBox Name="RoleColorBox" Classes="field" Margin="6,0,0,0" ToolTip.Tip="Color del cargo"/>
                     </DockPanel>
                     <WrapPanel Margin="0,8,0,0">

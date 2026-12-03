@@ -141,16 +141,18 @@
                         </WrapPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                             <TextBlock Classes="field" Text="Color del texto" Width="80"/>
-                            <Button Name="TextColorButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Text"/>
+                            <Button Name="TextColorButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Text"
+                                    AutomationProperties.Name="Color del texto"/>
                         </StackPanel>
 
                         <TextBlock Classes="section" Text="Colores"/>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Classes="field" Text="Acento" Width="80"/>
                             <Button Name="AccentButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Accent"
-                                    ToolTip.Tip="La pestaña, el filete y la línea"/>
+                                    ToolTip.Tip="La pestaña, el filete y la línea" AutomationProperties.Name="Acento"/>
                             <TextBlock Classes="field" Text="Placa" Width="50" Margin="18,0,0,0"/>
-                            <Button Name="PlateButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Plate"/>
+                            <Button Name="PlateButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Plate"
+                                    AutomationProperties.Name="Placa"/>
                         </StackPanel>
                         <Grid Margin="0,8,0,0" ColumnDefinitions="80,*,40">
                             <TextBlock Classes="field" Text="Opacidad"
@@ -222,7 +224,8 @@
                                 </Grid>
                                 <StackPanel Name="BoxBorderColorRow" Orientation="Horizontal" Margin="0,6,0,0">
                                     <TextBlock Classes="field" Text="Color del borde" Width="110"/>
-                                    <Button Name="BoxBorderColorButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="BoxBorder"/>
+                                    <Button Name="BoxBorderColorButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="BoxBorder"
+                                            AutomationProperties.Name="Color del borde"/>
                                 </StackPanel>
                                 <Grid Margin="0,8,0,0" ColumnDefinitions="110,*,40">
                                     <TextBlock Classes="field" Text="Esquinas"/>
@@ -255,7 +258,8 @@
                         </StackPanel>
                         <StackPanel Name="BgColorRow" Orientation="Horizontal">
                             <TextBlock Classes="field" Text="Color del fondo" Width="100"/>
-                            <Button Name="BgColorButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Background"/>
+                            <Button Name="BgColorButton" Theme="{StaticResource Swatch}" Click="PickColor_Click" Tag="Background"
+                                    AutomationProperties.Name="Color del fondo"/>
                         </StackPanel>
                         <StackPanel Name="BgFileRow" Orientation="Horizontal">
                             <Button Name="PickFileButton" Content="Elegir archivo…" Theme="{StaticResource DarkButton}" Padding="10,5" FontSize="11"

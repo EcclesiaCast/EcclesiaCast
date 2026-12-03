@@ -278,7 +278,7 @@
                         </Button>
                         <Button Name="RemoveBoxButton" Classes="small" Theme="{StaticResource DarkButton}"
                                 Margin="6,0,0,0" IsEnabled="False" Click="RemoveTextBox_Click"
-                                ToolTip.Tip="Quita el cuadro elegido">
+                                ToolTip.Tip="Quita el cuadro elegido" AutomationProperties.Name="Quita el cuadro elegido">
                             <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
                         </Button>
                     </StackPanel>
@@ -333,7 +333,8 @@
                                 <DockPanel>
                                     <Button DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
                                             Theme="{StaticResource DarkButton}"
-                                            Click="PickColor_Click" ToolTip.Tip="Elegir de una paleta">
+                                            Click="PickColor_Click" ToolTip.Tip="Elegir de una paleta"
+                                            AutomationProperties.Name="Elegir de una paleta">
                                         <Border Name="ColorSwatch" Width="16" Height="16" CornerRadius="3"
                                                 Background="White" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
                                     </Button>
@@ -396,7 +397,8 @@
                                     <TextBlock DockPanel.Dock="Left" Classes="sideLabel" Text="Color" Width="66"/>
                                     <Button DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
                                             Theme="{StaticResource DarkButton}"
-                                            Click="PickOutlineColor_Click" ToolTip.Tip="Elegir el color del contorno">
+                                            Click="PickOutlineColor_Click" ToolTip.Tip="Elegir el color del contorno"
+                                            AutomationProperties.Name="Elegir el color del contorno">
                                         <Border Name="OutlineSwatch" Width="16" Height="16" CornerRadius="3"
                                                 Background="Black" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
                                     </Button>
