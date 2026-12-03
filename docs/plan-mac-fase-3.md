@@ -102,6 +102,11 @@ La tanda 15 dejó hechos y registrados en `Composition.cs` los dos servicios, y
   así, pero hay que probarlo, también abriéndolo desde la terminal.
 - **Submenús para zurdos** (`SubmenuPlacement`): es un arreglo propio de WPF;
   no hace falta.
+- **Las ayudas que nombran teclas de Windows** (visto en la revisión de la
+  20b): «Ctrl + rueda del mouse» del tamaño de las diapositivas, «(Ctrl+K)» del
+  buscador de arriba y «F3» de buscar en la letra salen iguales en la Mac. Hoy
+  son el mismo texto que WPF a propósito (las pruebas de contenido lo piden);
+  en la 22, que digan ⌘ (y fn + F3) en la Mac, sin cambiar las de Windows.
 
 ## Cosas que dependen de la máquina y nadie probó en una Mac
 
