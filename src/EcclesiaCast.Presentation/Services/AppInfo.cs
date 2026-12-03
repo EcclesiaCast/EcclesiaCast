@@ -33,6 +33,9 @@ public static class AppInfo
     /// </summary>
     public const string DonateUrl = "https://paypal.me/ecclesiacast";
 
+    /// <summary>Ayuda → «Guía de uso (en internet)», in both programs.</summary>
+    public const string GuideUrl = "https://github.com/EcclesiaCast/EcclesiaCast/blob/main/docs/guia-de-uso.md";
+
     /// <summary>
     /// The pack of extra backgrounds, an asset of a GitHub release that is not a
     /// version of the program, and its SHA-256: only that exact file is accepted.

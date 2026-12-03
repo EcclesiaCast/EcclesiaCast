@@ -51,6 +51,13 @@ public sealed class ProgramTests
         Assert.IsType<AvaloniaWebSongSearchDialog>(program.Services.GetRequiredService<IWebSongSearchDialog>());
         Assert.IsType<BackupDialog>(program.Services.GetRequiredService<IBackupDialog>());
 
+        // What the menu opens (batch 19b): the phone and OBS go through the
+        // view model's commands to the windows of batch 18.
+        Assert.IsType<MainWindowDialogs>(program.Services.GetRequiredService<IMainWindowDialogs>());
+        Assert.IsType<AvaloniaRemoteControlDialog>(program.Services.GetRequiredService<IRemoteControlDialog>());
+        Assert.IsType<AvaloniaBroadcastDialog>(program.Services.GetRequiredService<IBroadcastDialog>());
+        Assert.IsType<AvaloniaPixabayWindow>(program.Services.GetRequiredService<IPixabayWindow>());
+
         // The real services, not stand-ins, behind the projection.
         Assert.IsType<ProjectionWindowService>(program.Services.GetRequiredService<IProjectionWindowService>());
         Assert.IsType<StageWindowService>(program.Services.GetRequiredService<IStageWindowService>());

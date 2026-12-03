@@ -61,6 +61,7 @@ public sealed partial class App : Application
         main.AttachLayoutPersistence(
             _services.GetRequiredService<Presentation.Services.MainWindowSettings>(),
             _services.GetRequiredService<Presentation.Services.UiModeChoice>());
+        main.AttachDialogs(_services.GetRequiredService<IMainWindowDialogs>());
         screens.Attach(main);
         operatorScreen.Window = main;
         _services.GetRequiredService<AvaloniaClipboardText>().Window = main;

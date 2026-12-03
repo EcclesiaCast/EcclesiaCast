@@ -1,0 +1,52 @@
+using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Services;
+
+namespace EcclesiaCast.Desktop.Services;
+
+/// <summary>
+/// What the operator's window opens from its menu without a command of the
+/// view model, where WPF's MainWindow does it in its own code
+/// (Settings_Click, Pixabay_Click, About_Click…). Behind an interface so the
+/// window's tests can see what was asked without opening anything.
+/// </summary>
+public interface IMainWindowDialogs
+{
+    /// <summary>Archivo → «Ajustes…»: not modal, and only one.</summary>
+    void ShowSettings();
+
+    /// <summary>Fondos → «Buscar fondos en Pixabay…»: not modal, and only one.</summary>
+    void ShowPixabay();
+
+    /// <summary>Ayuda → «Acerca de EcclesiaCast».</summary>
+    void ShowAbout();
+
+    /// <summary>Proyección → «Transiciones…».</summary>
+    void ShowTransitions();
+
+    /// <summary>Ayuda → «Enviar comentarios…».</summary>
+    void ShowFeedback();
+
+    /// <summary>The guide or the page to chip in, in the browser.</summary>
+    void OpenUrl(string url);
+}
+
+/// <summary>The real ones: the windows of batches 15 to 18.</summary>
+public sealed class MainWindowDialogs(
+    SettingsDialog settings,
+    IPixabayWindow pixabay,
+    MenuDialogs menus,
+    FeedbackDialogs feedback,
+    IShell shell) : IMainWindowDialogs
+{
+    public void ShowSettings() => settings.Show();
+
+    public void ShowPixabay() => pixabay.Show();
+
+    public void ShowAbout() => menus.ShowAbout();
+
+    public void ShowTransitions() => menus.ShowTransitions();
+
+    public void ShowFeedback() => feedback.ShowFromMenu();
+
+    public void OpenUrl(string url) => shell.OpenUrl(url);
+}

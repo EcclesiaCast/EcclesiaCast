@@ -287,7 +287,7 @@ public partial class MainWindow
 
     private void Exit_Click(object sender, RoutedEventArgs e) => Close();
 
-    private const string GuideUrl = "https://github.com/EcclesiaCast/EcclesiaCast/blob/main/docs/guia-de-uso.md";
+    private const string GuideUrl = EcclesiaCast.Presentation.Services.AppInfo.GuideUrl;
 
     private void Guide_Click(object sender, RoutedEventArgs e)
     {

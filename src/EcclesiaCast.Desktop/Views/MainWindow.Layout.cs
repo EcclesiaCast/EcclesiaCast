@@ -67,11 +67,14 @@ public sealed partial class MainWindow
                     if (OperatorMenu.Row(row) is { } item)
                         item.IsEnabled = _layout.IsEnabled(rowKey);
                 }
+                TickUiMode();
                 break;
             case MenuRequest.ResetLayout:
                 ResetLayout();
                 break;
-            // The rest of the menu is connected in batch 19b.
+            default:
+                OnMenuRow(request);
+                break;
         }
     }
 
@@ -109,7 +112,7 @@ public sealed partial class MainWindow
         _layout.Reset();
         ApplyLayout();
         SaveLayoutOptions();
-        _uiMode?.Set(false);
+        SetUiMode(advanced: false);
     }
 
     private static GridLength ToGrid(LayoutLength length) => length.Kind switch

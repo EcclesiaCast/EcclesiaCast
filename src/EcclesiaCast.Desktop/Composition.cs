@@ -173,6 +173,8 @@ public static class Composition
                     Styles.EcclesiaCastTheme.ShowHints(app, !advanced);
             }));
         services.AddSingleton<SettingsDialog>();
+        // What the operator's menu opens by itself (Ajustes, Pixabay, Acerca de…).
+        services.AddSingleton<IMainWindowDialogs, MainWindowDialogs>();
 
         // Every other dialog: «Esto todavía no está en la versión de Mac».
         services.AddSingleton<ISongEditor, AvaloniaSongEditor>();
