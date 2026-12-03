@@ -155,6 +155,44 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
+    public void A_right_click_on_a_card_opens_its_menu_without_projecting_it()
+    {
+        using var open = new OpenWindow();
+        var card = CardOf(open, 1);
+
+        Click(open, card, MouseButton.Right);
+
+        var menu = GridOf(open).CardMenu!;
+        Assert.True(menu.IsOpen);
+        var shared = SlideMenus.Card(open.Vm, open.Vm.Slides[1]);
+        Assert.Equal(
+            shared.Where(r => r.Kind == MenuRowKind.Item).Select(r => r.Header),
+            menu.Items.OfType<MenuItem>().Select(m => (string)m.Header!));
+        Assert.Equal(2, menu.Items.OfType<Separator>().Count());
+        var duplicate = menu.Items.OfType<MenuItem>().Single(m => (string)m.Header! == "Duplicar");
+        Assert.Same(open.Vm.DuplicateSlideCommand, duplicate.Command);
+        Assert.Same(open.Vm.Slides[1], duplicate.CommandParameter);
+        Assert.Equal(0, open.Vm.LiveSlideIndex);
+        menu.Close();
+    }
+
+    [AvaloniaFact]
+    public void A_verse_offers_the_playlist_and_the_menu_key_opens_it_too()
+    {
+        using var open = new OpenWindow();
+        open.Vm.SelectedBibleBook = open.Vm.BibleBooksAvailable.Single();
+        open.Vm.SelectChapterCommand.Execute(open.Vm.BibleChapters.Single());
+        var index = open.Vm.Slides.ToList().FindIndex(s => s.Label == "3:17");
+
+        CardOf(open, index).RaiseEvent(new ContextRequestedEventArgs());
+        Dispatcher.UIThread.RunJobs();
+
+        var menu = GridOf(open).CardMenu!;
+        Assert.Equal("Agregar 3:17 a la playlist", (string)Assert.Single(menu.Items.OfType<MenuItem>()).Header!);
+        menu.Close();
+    }
+
+    [AvaloniaFact]
     public void A_background_menu_has_its_submenus_with_names_as_written_and_the_mark_of_what_goes_on_top()
     {
         using var open = new OpenWindow();

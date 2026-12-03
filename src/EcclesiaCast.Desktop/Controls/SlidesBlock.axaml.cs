@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.ViewModels;
@@ -27,6 +28,8 @@ public sealed partial class SlidesBlock : UserControl
         InitializeComponent();
         // Tunnelling: the scroll viewer would take the wheel to scroll first.
         SlidesScroll.AddHandler(PointerWheelChangedEvent, OnWheel, RoutingStrategies.Tunnel);
+        // The right button, or the menu key on a card with the keyboard.
+        SlideGrid.AddHandler(ContextRequestedEvent, OnCardMenu);
         DataContextChanged += (_, _) => Follow(DataContext as MainViewModel);
     }
 
@@ -110,6 +113,41 @@ public sealed partial class SlidesBlock : UserControl
         _vm.SlideCardScale = CardZoom.Nudge(_vm.SlideCardScale, Math.Sign(e.Delta.Y), CardZoom.SlidesMin, CardZoom.SlidesMax);
         e.Handled = true;
     }
+
+    // ── Los menús ────────────────────────────────────────────────
+
+    /// <summary>The menu last opened over a card.</summary>
+    internal ContextMenu? CardMenu { get; private set; }
+
+    /// <summary>
+    /// The menu of a card, made when it is asked for from the rows of
+    /// <see cref="SlideMenus"/>: what it offers depends on how things are now.
+    /// A card with no rows opens nothing.
+    /// </summary>
+    private void OnCardMenu(object? sender, ContextRequestedEventArgs e)
+    {
+        if (_vm is null || CardAt(e.Source) is not { DataContext: SlideItemViewModel slide } card)
+            return;
+
+        e.Handled = true;
+        CardMenu?.Close();
+        var rows = SlideMenus.Card(_vm, slide);
+        if (rows.Count == 0)
+        {
+            CardMenu = null;
+            return;
+        }
+
+        CardMenu = MainWindow.MenuOf(rows);
+        CardMenu.Placement = e.TryGetPosition(card, out _) ? PlacementMode.Pointer : PlacementMode.Bottom;
+        CardMenu.PlacementTarget = card;
+        CardMenu.Open(card);
+    }
+
+    /// <summary>The card an event comes from, null from anywhere else of the grid.</summary>
+    private static Button? CardAt(object? source) =>
+        (source as Visual)?.GetSelfAndVisualAncestors().OfType<Button>()
+            .FirstOrDefault(b => b.Classes.Contains("slide"));
 
     private void SongBackground_Click(object? sender, RoutedEventArgs e)
     {
