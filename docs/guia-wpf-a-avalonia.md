@@ -690,10 +690,40 @@ lo guardado, no el borrador. Sirven para las próximas: `IRemoteAccess`,
 `IPixabayLibrary`, `PixabayThumbnails`, `IImageFactory.FromBytes` con ancho y
 los signos dibujados del tema.
 
+**Ya está (tanda 19a):** la ventana principal de la Mac
+(`Desktop/Views/MainWindow.axaml`) en lugar de la de prueba, con la barra de
+arriba, el LIVE y el PREVIEW (juntos o separados), la barra de estado y las
+teclas. Lo que decide queda en lo común y WPF lo usa igual: `MainLayout` (dónde
+va cada bloque, qué se pliega y los tamaños; cada ventana sólo aplica
+`Plan()`), `TopBarMenus` con `MenuRow` (las filas de los dos ▾: cada ventana
+las convierte en su menú) y `SlideArrows` (cuándo ← y → pasan de diapositiva).
+Lo aprendido:
+
+- `Slider` de Avalonia no tiene `IsMoveToPointEnabled`: no hace falta, la
+  manija ya va adonde se hace clic.
+- Una ayuda con un dato adentro va en `ToolTip.Tip` con `Binding` y
+  `StringFormat`; un `TextBlock` puesto ahí no se actualiza.
+- El menú de un ▾ se arma con `ContextMenu` y se abre con `menu.Open(anchor)`;
+  los títulos de grupo van como `MenuItem` apagado.
+- Las teclas con Ctrl se arman en el código con
+  `PlatformSettings.HotkeyConfiguration.CommandModifiers` (Ctrl en Windows, ⌘
+  en la Mac). Las flechas se leen en el túnel (`RoutingStrategies.Tunnel`) para
+  que una lista o un desplegable no se las quede.
+- Avalonia no dice si una tecla viene repetida (no hay `IsRepeat`): en la Mac
+  una flecha apretada no frena al final de un elemento de la playlist.
+- Signos nuevos del tema: `MaskSign`, `PhoneSign`, `SearchSign`,
+  `PictureSign`, `SpeakerSign` y `DishSign`.
+- Para la imagen de una parte de la ventana se dibuja la parte **dentro** de la
+  ventana (`ScreenBenchTests.CaptureOf`): sacada a otra ventana pierde los
+  estilos de `Window.Styles`.
+
 **Falta, y lo necesita la primera tanda que lo use:**
 
 - El video en las placas de nombre de la diapositiva de Mac.
 
 - Corrector de ortografía en las cajas de texto (`Feature.SpellCheck`): fase 5.
-- El menú global de la Mac (`NativeMenu`), Cmd en vez de Ctrl en las teclas y
-  «Salir» en el menú del programa: tanda 22.
+- El menú global de la Mac (`NativeMenu`), Cmd en vez de Ctrl en los textos de
+  los atajos y «Salir» en el menú del programa: tanda 22. Ojo: en un teclado de
+  Mac, F1 a F4 son de brillo y sonido salvo con la tecla fn.
+- Que una flecha apretada frene al final de un elemento de la playlist en la
+  Mac (Avalonia no avisa la tecla repetida).
