@@ -144,6 +144,10 @@
             <Setter Property="BorderBrush" Value="{StaticResource LiveBrush}"/>
             <Setter Property="BorderThickness" Value="2"/>
         </Style>
+        <Style Selector="Border#MediaPanel.onair">
+            <Setter Property="BorderBrush" Value="{StaticResource LiveBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
 
         <!-- The LIVE box: a fine line, red and thicker while it is projected -->
         <Style Selector="Border.live">
@@ -639,16 +643,120 @@
                 </Border>
             </Grid>
 
-            <!-- La barra de medios: tanda 21 -->
-            <Border Name="MediaPanel" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Theme="{StaticResource Panel}">
+            <!-- La barra de medios. Borde rojo mientras lo que está en pantalla es
+                 un medio de la barra. Lo que va debajo de la cabecera es
+                 Controls/MediaBar. -->
+            <Border Name="MediaPanel" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Theme="{StaticResource Panel}"
+                    Classes.onair="{Binding IsMediaOnAir}">
                 <DockPanel>
-                    <!-- Clic en el título: achica la barra a sólo esta línea -->
-                    <TextBlock Name="MediaTitle" DockPanel.Dock="Top" Text="▾  MEDIOS" Theme="{StaticResource PanelTitle}"
-                               Margin="12,8,6,4" HorizontalAlignment="Left"
-                               Cursor="Hand" Background="Transparent"
-                               PointerReleased="MediaTitle_PointerReleased"
-                               ToolTip.Tip="Clic: achicar la barra de medios a esta línea (o volver a agrandarla)"/>
-                    <Panel Name="MediaBody"/>
+                    <DockPanel DockPanel.Dock="Top">
+                        <!-- ▶ YouTube, 🌐 Web, 🖼 Imágenes, 🖥 Ventana y 🔗 sólo donde
+                             existen: en la Mac todavía no (no hay navegador adentro,
+                             ni captura de ventanas, ni yt-dlp) -->
+                        <StackPanel Name="MediaButtons" DockPanel.Dock="Right" Orientation="Horizontal"
+                                    VerticalAlignment="Center" Margin="0,6,10,2">
+                            <Button Name="MediaAddButton" FontSize="11" Padding="8,4"
+                                    Theme="{StaticResource DarkButton}"
+                                    Command="{Binding ImportMediaCommand}"
+                                    AutomationProperties.Name="Agregar"
+                                    ToolTip.Tip="Agregar imágenes o videos a la pestaña actual">
+                                <StackPanel Orientation="Horizontal">
+                                    <PathIcon Data="{StaticResource TraySign}" Width="11" Height="11" VerticalAlignment="Center"/>
+                                    <TextBlock Text=" Agregar" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Name="MediaYouTubeButton" FontSize="11" Padding="8,4" Margin="6,0,0,0"
+                                    Theme="{StaticResource DarkButton}"
+                                    Command="{Binding OpenYouTubeCommand}"
+                                    IsVisible="{Binding HasYouTubeBrowser}"
+                                    ToolTip.Tip="Buscar en YouTube e iniciar sesión con tu cuenta (Premium: sin anuncios)">
+                                <TextBlock><Run Classes="sign" Text="▶"/><Run Text=" YouTube"/></TextBlock>
+                            </Button>
+                            <Button Name="MediaWebButton" FontSize="11" Padding="8,4" Margin="6,0,0,0"
+                                    Theme="{StaticResource DarkButton}"
+                                    Command="{Binding OpenWebCommand}"
+                                    IsVisible="{Binding HasWebPanel}"
+                                    ToolTip.Tip="Abrir una página web en el cuadro central y proyectarla: como foto o en vivo">
+                                <StackPanel Orientation="Horizontal">
+                                    <PathIcon Data="{StaticResource GlobeSign}" Width="11" Height="11" VerticalAlignment="Center"/>
+                                    <TextBlock Text=" Web" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Name="MediaImagesButton" FontSize="11" Padding="8,4" Margin="6,0,0,0"
+                                    Theme="{StaticResource DarkButton}"
+                                    Command="{Binding OpenImageSearchCommand}"
+                                    IsVisible="{Binding HasWebPanel}"
+                                    ToolTip.Tip="Buscar imágenes y GIF en Google Imágenes y agregarlos a la pestaña actual con clic derecho → Agregar a medios">
+                                <StackPanel Orientation="Horizontal">
+                                    <PathIcon Data="{StaticResource PictureSign}" Width="11" Height="11" VerticalAlignment="Center"/>
+                                    <TextBlock Text=" Imágenes" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Name="MediaPixabayButton" FontSize="11" Padding="8,4" Margin="6,0,0,0"
+                                    Theme="{StaticResource DarkButton}"
+                                    Click="Pixabay_Click"
+                                    AutomationProperties.Name="Buscar fondos en Pixabay"
+                                    ToolTip.Tip="Buscar videos y fotos de fondo en Pixabay, que se pueden usar gratis, y bajarlos a una pestaña">
+                                <StackPanel Orientation="Horizontal">
+                                    <PathIcon Data="{StaticResource FilmSign}" Width="11" Height="11" VerticalAlignment="Center"/>
+                                    <TextBlock Text=" Fondos" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Name="MediaWindowButton" FontSize="11" Padding="8,4" Margin="6,0,0,0"
+                                    Theme="{StaticResource DarkButton}"
+                                    Command="{Binding OpenWindowPickerCommand}"
+                                    IsVisible="{Binding HasWindowCapture}"
+                                    ToolTip.Tip="Proyectar otra ventana de esta computadora (un PowerPoint, un reproductor, un navegador) en vivo, tal como se ve">
+                                <TextBlock><Run Classes="sign" Text="🖥"/><Run Text=" Ventana"/></TextBlock>
+                            </Button>
+                            <!-- Pegar un link de YouTube: sin yt-dlp ni el reproductor de
+                                 YouTube (la Mac, por ahora) no se puede ni reproducir ni bajar -->
+                            <Button Name="MediaLinkButton" Classes="sign" Content="🔗" FontSize="11" Padding="8,4" Margin="4,0,0,0"
+                                    Theme="{StaticResource DarkButton}"
+                                    Command="{Binding AddYouTubeLinkCommand}"
+                                    IsVisible="{Binding HasYouTubeTools}"
+                                    ToolTip.Tip="Agregar un video de YouTube pegando el link"/>
+                            <Button Name="MediaDiceButton" FontSize="12" Padding="8,4" Margin="6,0,0,0"
+                                    Theme="{StaticResource DarkButton}"
+                                    Command="{Binding RandomBackgroundCommand}"
+                                    AutomationProperties.Name="Fondo al azar"
+                                    ToolTip.Tip="Poner un fondo al azar de esta pestaña. No repite ninguno hasta haberlos usado a todos.">
+                                <PathIcon Data="{StaticResource DiceSign}" Width="12" Height="12"/>
+                            </Button>
+                        </StackPanel>
+                        <!-- Clic en el título: achica la barra a sólo esta línea -->
+                        <TextBlock Name="MediaTitle" Text="▾  MEDIOS" Theme="{StaticResource PanelTitle}"
+                                   Margin="12,8,6,4" VerticalAlignment="Center"
+                                   Cursor="Hand" Background="Transparent"
+                                   PointerReleased="MediaTitle_PointerReleased"
+                                   ToolTip.Tip="Clic: achicar la barra de medios a esta línea (o volver a agrandarla)"/>
+                        <!-- Nueva pestaña: junto al título, para que la lista de pestañas
+                             use todo el alto de la barra -->
+                        <Button Name="MediaNewTabButton" Content="＋" FontSize="12" Padding="7,2"
+                                VerticalAlignment="Center"
+                                Theme="{StaticResource DarkButton}"
+                                Command="{Binding NewMediaTabCommand}"
+                                AutomationProperties.Name="Nueva pestaña de medios"
+                                ToolTip.Tip="Nueva pestaña (categoría)"/>
+                        <CheckBox Name="MediaContinuousCheck" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                                  VerticalAlignment="Center" Margin="12,0,0,0"
+                                  IsChecked="{Binding ContinuousPlayback}"
+                                  ToolTip.Tip="En esta pestaña, al terminar un video arranca el siguiente, y al final vuelve al primero. Sirve para dejar un bucle de avisos antes de la reunión.">
+                            <TextBlock><Run Classes="sign" Text="▶▶"/><Run Text=" continua"/></TextBlock>
+                        </CheckBox>
+                        <CheckBox Name="MediaRandomCheck" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                                  VerticalAlignment="Center" Margin="10,0,0,0"
+                                  IsChecked="{Binding RandomBackgroundPerSong}"
+                                  ToolTip.Tip="Cada canción que proyectás se lleva un fondo distinto de esta pestaña, sin repetir hasta usarlos todos. Si elegís un fondo a mano, se respeta: el sorteo sólo elige cuando no hay fondo o cuando el que está salió sorteado.">
+                            <StackPanel Orientation="Horizontal">
+                                <PathIcon Data="{StaticResource DiceSign}" Width="11" Height="11" VerticalAlignment="Center"/>
+                                <TextBlock Text=" al azar por canción" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </CheckBox>
+                    </DockPanel>
+
+                    <!-- Todo lo que está debajo de la cabecera: achicada la barra, sólo queda ésta -->
+                    <controls:MediaBar Name="MediaBody"/>
                 </DockPanel>
             </Border>
         </Grid>

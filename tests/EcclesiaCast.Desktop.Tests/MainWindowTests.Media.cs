@@ -1,0 +1,208 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Headless.XUnit;
+using Avalonia.Input;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using EcclesiaCast.Core.Media;
+using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Desktop.Platform;
+using EcclesiaCast.Presentation.ViewModels;
+using EcclesiaCast.ScreenSamples;
+
+namespace EcclesiaCast.Desktop.Tests;
+
+/// <summary>The media bar (batch 21b), pressed with a mouse and keys in memory.</summary>
+public sealed partial class MainWindowTests
+{
+    private static MediaBar BarOf(OpenWindow open) => open.Named<MediaBar>("MediaBody");
+
+    private static T InBar<T>(OpenWindow open, string name) where T : Control =>
+        BarOf(open).FindControl<T>(name) ?? throw new InvalidOperationException(name + " is not in the media bar");
+
+    /// <summary>The sample's media bar on «Fondos», with two cards picked and one on the screen.</summary>
+    private static OpenWindow WithMediaBar(Presentation.Platform.IPlatformInfo? platform = null)
+    {
+        var open = new OpenWindow(platform: platform);
+        MainWindowSamples.OpenMediaBar(open.Vm);
+        ScreenBenchTests.Settle();
+        return open;
+    }
+
+    /// <summary>The card of a media of the open tab.</summary>
+    private static Button MediaCardOf(OpenWindow open, string name)
+    {
+        Dispatcher.UIThread.RunJobs();
+        return InBar<ItemsControl>(open, "MediaCards").GetVisualDescendants().OfType<Button>()
+            .Single(b => b.Classes.Contains("media") && b.DataContext is MediaItem m && m.Name == name);
+    }
+
+    [AvaloniaFact]
+    public void On_the_Mac_the_bar_has_no_YouTube_web_pictures_window_or_link_buttons()
+    {
+        using var open = WithMediaBar(new AvaloniaPlatformInfo());
+
+        foreach (var name in new[] { "MediaYouTubeButton", "MediaWebButton", "MediaImagesButton", "MediaWindowButton", "MediaLinkButton" })
+            Assert.False(open.Named<Button>(name).IsVisible, name + " se ve en la Mac.");
+        foreach (var name in new[] { "MediaAddButton", "MediaPixabayButton", "MediaDiceButton", "MediaNewTabButton" })
+            Assert.True(open.Named<Button>(name).IsVisible, name + " no se ve.");
+    }
+
+    [AvaloniaFact]
+    public void Where_everything_exists_every_button_of_the_bar_shows()
+    {
+        using var open = WithMediaBar();
+
+        foreach (var name in new[] { "MediaAddButton", "MediaYouTubeButton", "MediaWebButton", "MediaImagesButton",
+                     "MediaPixabayButton", "MediaWindowButton", "MediaLinkButton", "MediaDiceButton" })
+            Assert.True(open.Named<Button>(name).IsVisible, name + " no se ve.");
+    }
+
+    [AvaloniaFact]
+    public void The_cards_show_which_are_picked_and_which_is_on_the_screen()
+    {
+        using var open = WithMediaBar();
+
+        var live = MediaCardOf(open, "Olas");
+        Assert.Contains("live", live.Classes);
+        Assert.DoesNotContain("selected", live.Classes);
+        foreach (var name in new[] { "Montañas", "Atardecer" })
+        {
+            Assert.Contains("selected", MediaCardOf(open, name).Classes);
+            Assert.DoesNotContain("live", MediaCardOf(open, name).Classes);
+        }
+
+        Assert.Contains("onair", open.Named<Border>("MediaPanel").Classes);
+
+        // They look again when what is picked changes.
+        open.Vm.ClearMediaSelection();
+        Dispatcher.UIThread.RunJobs();
+        Assert.DoesNotContain("selected", MediaCardOf(open, "Montañas").Classes);
+    }
+
+    [AvaloniaFact]
+    public void A_click_on_a_card_projects_it_and_leaves_only_it_picked()
+    {
+        using var open = WithMediaBar();
+
+        Click(open, MediaCardOf(open, "Montañas"));
+
+        Assert.Equal("Montañas", open.Vm.Projection.Background?.Name);
+        Assert.Equal([open.Vm.MediaItems.Single(m => m.Name == "Montañas")], open.Vm.SelectedMedia);
+        Assert.Contains("live", MediaCardOf(open, "Montañas").Classes);
+    }
+
+    [AvaloniaFact]
+    public void The_menu_of_a_card_has_the_shared_rows_and_picks_the_card_first()
+    {
+        using var open = WithMediaBar();
+        var olas = open.Vm.MediaItems.Single(m => m.Name == "Olas");
+
+        Click(open, MediaCardOf(open, "Olas"), MouseButton.Right);
+
+        Assert.Equal([olas], open.Vm.SelectedMedia);
+        var menu = BarOf(open).OpenMenu!;
+        Assert.True(menu.IsOpen);
+        var shared = MediaMenus.Card(open.Vm, olas);
+        Assert.Equal(
+            shared.Where(r => r.Kind == MenuRowKind.Item).Select(r => r.Header),
+            menu.Items.OfType<MenuItem>().Select(m => m.Header as string ?? ((TextBlock)m.Header!).Text));
+        Assert.Equal(shared.Count(r => r.Kind == MenuRowKind.Separator), menu.Items.OfType<Separator>().Count());
+        var inspect = menu.Items.OfType<MenuItem>().Single(m => m.Header as string == "Propiedades (Inspector)…");
+        Assert.Same(open.Vm.InspectMediaCommand, inspect.Command);
+        Assert.Same(olas, inspect.CommandParameter);
+        menu.Close();
+    }
+
+    [AvaloniaFact]
+    public void The_menu_of_a_tab_draws_its_signs_and_says_what_it_will_do()
+    {
+        using var open = WithMediaBar();
+        var list = InBar<ListBox>(open, "MediaTabsList");
+        var index = open.Vm.MediaTabs.IndexOf(MainWindowSamples.BackgroundsTab);
+
+        RowOf(list, index).RaiseEvent(new ContextRequestedEventArgs());
+        Dispatcher.UIThread.RunJobs();
+
+        var menu = BarOf(open).OpenMenu!;
+        var items = menu.Items.OfType<MenuItem>().ToList();
+        Assert.Equal(
+            MediaMenus.Tab(open.Vm, MainWindowSamples.BackgroundsTab).Where(r => r.Kind == MenuRowKind.Item).Select(r => r.Header),
+            items.Select(m => m.Header is SignedLabel signed ? signed.Text : (string)m.Header!));
+        // The signs go drawn in the ink of the words, not as coloured emoji.
+        Assert.IsType<SignedLabel>(items[0].Header);
+        Assert.IsType<SignedLabel>(items.Single(m => m.Command == open.Vm.ToggleMediaTabMuteCommand).Header);
+        Assert.All(items, m => Assert.Equal(MainWindowSamples.BackgroundsTab, m.CommandParameter));
+        menu.Close();
+    }
+
+    [AvaloniaFact]
+    public void The_tabs_mark_the_one_that_goes_on_top_of_everything()
+    {
+        using var open = WithMediaBar();
+        var list = InBar<ListBox>(open, "MediaTabsList");
+
+        Avalonia.Controls.Shapes.Path OnTop(string tab) =>
+            RowOf(list, open.Vm.MediaTabs.IndexOf(tab)).GetVisualDescendants()
+                .OfType<Avalonia.Controls.Shapes.Path>().Single(p => p.Name == "OnTopIcon");
+        PathIcon Muted(string tab) =>
+            RowOf(list, open.Vm.MediaTabs.IndexOf(tab)).GetVisualDescendants().OfType<PathIcon>().Single(p => p.Name == "MuteIcon");
+
+        Assert.True(OnTop(MainWindowSamples.OnTopTab).IsVisible);
+        Assert.False(OnTop(MainWindowSamples.BackgroundsTab).IsVisible);
+        Assert.False(Muted(MainWindowSamples.BackgroundsTab).IsVisible);
+
+        open.Vm.ToggleMediaTabMuteCommand.Execute(MainWindowSamples.BackgroundsTab);
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(Muted(MainWindowSamples.BackgroundsTab).IsVisible);
+    }
+
+    [AvaloniaFact]
+    public void Ctrl_and_the_wheel_change_the_size_of_the_media_cards()
+    {
+        using var open = WithMediaBar();
+        var at = Middle(open, MediaCardOf(open, "Montañas"));
+        var before = open.Vm.MediaCardScale;
+
+        open.Window.MouseWheel(at, new Vector(0, 1), RawInputModifiers.None);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(before, open.Vm.MediaCardScale);
+
+        open.Window.MouseWheel(at, new Vector(0, 1), RawInputModifiers.Control);
+        ScreenBenchTests.Settle();
+        Assert.True(open.Vm.MediaCardScale > before);
+        Assert.Equal(open.Vm.MediaCardScale, InBar<Slider>(open, "MediaScaleSlider").Value, 3);
+        Assert.Equal(open.Vm.MediaCardWidth,
+            MediaCardOf(open, "Montañas").GetVisualDescendants().OfType<Border>().First(b => b.Classes.Contains("card")).Bounds.Width, 1.0);
+    }
+
+    [AvaloniaFact]
+    public void The_background_controls_show_with_a_background_and_its_sound()
+    {
+        using var open = WithMediaBar();
+
+        Assert.True(InBar<Border>(open, "BackgroundControls").IsVisible);
+        Assert.True(open.Vm.IsBackgroundVideo);
+        Assert.Equal(open.Vm.IsBackgroundMuted, InBar<Button>(open, "BackgroundSoundOnButton").IsVisible);
+        Assert.Equal(!open.Vm.IsBackgroundMuted, InBar<Button>(open, "BackgroundSoundOffButton").IsVisible);
+
+        open.Vm.ClearBackgroundCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(InBar<Border>(open, "BackgroundControls").IsVisible);
+    }
+
+    [AvaloniaFact]
+    public void Folding_the_bar_leaves_only_the_title_and_the_buttons()
+    {
+        using var open = WithMediaBar();
+
+        Click(open, open.Named<TextBlock>("MediaTitle"));
+
+        Assert.False(BarOf(open).IsVisible);
+        Assert.False(open.Named<Button>("MediaNewTabButton").IsVisible);
+        Assert.False(open.Named<CheckBox>("MediaContinuousCheck").IsVisible);
+        Assert.False(open.Named<CheckBox>("MediaRandomCheck").IsVisible);
+        Assert.True(open.Named<Button>("MediaAddButton").IsVisible);
+    }
+}

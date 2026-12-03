@@ -58,13 +58,11 @@ public sealed partial class MainWindow : Window
         if (_vm is not null)
             _vm.PropertyChanged -= OnViewModelChanged;
         _vm = vm;
-        MediaBody.Children.Clear();
         if (vm is null)
             return;
 
         vm.IsOutputMerged = _layout.Plan().OutputMerged;
         vm.PropertyChanged += OnViewModelChanged;
-        MediaBody.Children.Add(new ProvisionalMedia(vm));
         AddCommandKeys(vm);
     }
 
@@ -259,6 +257,11 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private static object HeaderOf(MenuRow row)
     {
+        // «📑 Abrir como presentación», «🔇 Silenciar la pestaña»: the sign
+        // drawn in the ink of the words, not as a coloured emoji.
+        if (!row.IsName && !row.OnTop && SignedLabel.HasSign(row.Header))
+            return new SignedLabel { Text = row.Header };
+
         if (!row.IsName && !row.OnTop)
             return row.Header;
 

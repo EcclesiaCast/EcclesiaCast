@@ -31,6 +31,19 @@ public enum Feature
 
     /// <summary>The program looking for a new version and installing it.</summary>
     Updates,
+
+    /// <summary>
+    /// The browser of YouTube inside the program («▶ YouTube» of the media
+    /// bar: signing in and picking videos). It needs the web engine.
+    /// </summary>
+    YouTubeBrowser,
+
+    /// <summary>
+    /// yt-dlp and its helper (<see cref="Services.HelperTools"/>): bringing a
+    /// YouTube video by its link, downloading it for local use, and the sound
+    /// of YouTube in the Music tab. The Mac gets its own in batch 24.
+    /// </summary>
+    YouTubeTools,
 }
 
 /// <summary>

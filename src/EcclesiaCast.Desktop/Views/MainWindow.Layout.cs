@@ -150,6 +150,9 @@ public sealed partial class MainWindow
         Grid.SetRow(MediaPanel, plan.MediaRow);
 
         MediaBody.IsVisible = plan.MediaOpen;
+        MediaNewTabButton.IsVisible = plan.MediaOpen;
+        MediaContinuousCheck.IsVisible = plan.MediaOpen;
+        MediaRandomCheck.IsVisible = plan.MediaOpen;
         MediaSplitter.IsVisible = plan.MediaOpen;
         MediaTitle.Text = plan.MediaTitle;
         Grid.SetColumn(MediaPanel, plan.MediaColumn);

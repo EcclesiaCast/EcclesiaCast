@@ -27,6 +27,9 @@ public sealed partial class MainWindow
     }
 
     /// <summary>A row of the menu that the layout does not handle.</summary>
+    /// <summary>«🎞 Fondos» of the media bar: the same window as the menu's «Buscar fondos en Pixabay».</summary>
+    private void Pixabay_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => OnMenuRow(MenuRequest.Pixabay);
+
     private void OnMenuRow(MenuRequest request)
     {
         switch (request)

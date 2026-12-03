@@ -130,78 +130,10 @@
             </StackPanel>
         </DataTemplate>
         <!-- Menú de clic derecho de las tarjetas de la barra de medios. Es uno solo,
-             compartido: se arma al abrirse (MediaMenu_Opened) según qué tarjeta lo
-             abrió y cuántas hay elegidas. -->
-        <ContextMenu x:Key="MediaCardMenu" Opened="MediaMenu_Opened">
-            <MenuItem Header="Agregar a la playlist"
-                      Command="{Binding PlacementTarget.Tag.AddMediaToPlaylistCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-            <!-- Sólo en una imagen o un video de archivo, con una sola tarjeta elegida -->
-            <MenuItem x:Name="UseAsLogoItem" Header="Usar como logo"
-                      Command="{Binding PlacementTarget.Tag.UseMediaAsLogoCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      ToolTip="Lo suma a la lista de logos para mostrarlo con F3. No cambia el logo que está en pantalla."/>
-            <!-- Sólo con una canción abierta y una sola tarjeta elegida (imagen, video o YouTube);
-                 el nombre de la canción se pone al abrirse -->
-            <MenuItem x:Name="UseAsSongBackgroundItem" Header="Usar como fondo de la canción"
-                      Command="{Binding PlacementTarget.Tag.UseMediaAsSongBackgroundCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      ToolTip="Cada vez que proyectes esa canción, este fondo se pone solo (le gana al «al azar por canción»)."/>
-            <!-- Lo mismo para la Biblia, con la pestaña Biblia abierta (en lugar del de la canción) -->
-            <MenuItem x:Name="UseAsBibleBackgroundItem" Header="Usar como fondo de la Biblia" Visibility="Collapsed"
-                      Command="{Binding PlacementTarget.Tag.UseMediaAsBibleBackgroundCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-            <!-- Con la pestaña Biblia abierta y un fondo propio puesto: dice cuál es -->
-            <MenuItem x:Name="RemoveBibleBackgroundItem" Header="Quitar el fondo de la Biblia" Visibility="Collapsed"
-                      Command="{Binding PlacementTarget.Tag.RemoveBibleBackgroundCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-            <!-- Sus pestañas se llenan al abrirse -->
-            <MenuItem x:Name="MoveToTabItem" Header="Mover a la pestaña…" SubmenuOpened="MoveToTab_SubmenuOpened">
-                <MenuItem Header="(cargando)" IsEnabled="False"/>
-            </MenuItem>
-            <!-- Sólo en las páginas web guardadas: no tienen Propiedades de encuadre,
-                 así que el nombre se cambia desde acá -->
-            <MenuItem x:Name="RenameMediaItem" Header="Cambiar nombre…" Visibility="Collapsed"
-                      Command="{Binding PlacementTarget.Tag.RenameMediaCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-            <Separator Visibility="{Binding PlacementTarget.DataContext.IsYouTube, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolToVis}}"/>
-            <MenuItem Header="Descargar para uso local"
-                      Visibility="{Binding PlacementTarget.DataContext.IsYouTube, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolToVis}}"
-                      Command="{Binding PlacementTarget.Tag.DownloadYouTubeCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      ToolTip="Guarda el video en la computadora para no depender de internet durante la reunión"/>
-            <Separator x:Name="InspectSeparator"/>
-            <MenuItem x:Name="InspectItem" Header="Propiedades (Inspector)…"
-                      Command="{Binding PlacementTarget.Tag.InspectMediaCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-            <!-- Sólo en los videos de archivo (los de YouTube no tienen qué aliviar) -->
-            <MenuItem Header="Hacer una copia liviana…"
-                      Command="{Binding PlacementTarget.Tag.MakeLightCopyOfCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      ToolTip="Para un video de 4K o de 50 cuadros o más que anda a los saltos: se hace una copia más liviana para proyectar. El original queda donde está y la biblioteca guarda los dos.">
-                <MenuItem.Style>
-                    <Style TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}">
-                        <Setter Property="Visibility" Value="Collapsed"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding PlacementTarget.DataContext.Type, RelativeSource={RelativeSource AncestorType=ContextMenu}}" Value="Video">
-                                <Setter Property="Visibility" Value="Visible"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </MenuItem.Style>
-            </MenuItem>
-            <!-- Sólo en las páginas que el programa dibujó de un PDF o una presentación -->
-            <MenuItem x:Name="ReimportItem" Header="Volver a importar en alta calidad…" Visibility="Collapsed"
-                      Command="{Binding PlacementTarget.Tag.ReimportDocumentPageCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      ToolTip="Dibuja de nuevo todas las páginas de este documento al doble de tamaño, para que no se pixelen con zoom."/>
-            <MenuItem x:Name="OpenLocationItem" Header="Abrir ubicación del archivo"
-                      Command="{Binding PlacementTarget.Tag.OpenMediaLocationCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-            <Separator/>
-            <MenuItem x:Name="RemoveMediaItem" Header="Quitar de la biblioteca"
-                      Command="{Binding PlacementTarget.Tag.DeleteMediaCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
-                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-        </ContextMenu>
+             compartido: se llena antes de abrirse (MediaCard_ContextMenuOpening) con
+             las filas de la parte común (MediaMenus.Card), según qué tarjeta lo abrió
+             y cuántas hay elegidas. La Mac arma el suyo con las mismas filas. -->
+        <ContextMenu x:Key="MediaCardMenu"/>
     </Window.Resources>
 
     <!-- Afuera, sólo la ventana y el recorrido de bienvenida encima: el
@@ -3291,6 +3223,7 @@
                                             Tag="{Binding DataContext, ElementName=MediaScroll}"
                                             AutomationProperties.Name="{Binding Name}"
                                             ContextMenu="{StaticResource MediaCardMenu}"
+                                            ContextMenuOpening="MediaCard_ContextMenuOpening"
                                             Loaded="MediaCard_Loaded"
                                             MouseEnter="MediaCard_MouseEnter"
                                             PreviewMouseLeftButtonDown="MediaCard_PreviewMouseLeftButtonDown"

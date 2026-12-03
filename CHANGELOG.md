@@ -196,6 +196,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Por dentro: qué hace cada tecla en la caja de la Biblia y en el historial, cuándo el botón
   del historial se achica a «🕘 Hist.» y cuándo las herramientas de la Biblia bajan bajo el
   título los decide ahora una parte común. En Windows no cambia nada.
+- En la versión de Mac está la barra de medios de Windows: las pestañas a la izquierda (con el
+  🔇 de las silenciadas y la marca de lo que va encima de todo), «＋», «▶▶ continua», «🎲 al azar
+  por canción», 📥 Agregar, 🎞 Fondos y 🎲, las tarjetas con su encuadre (elegidas en azul, la que
+  está en pantalla en rojo), el tamaño de las tarjetas (también con ⌘ + rueda), el desenfoque y
+  el sonido del fondo. Un clic proyecta, ⌘+clic o Mayús+clic sólo eligen, el clic derecho abre
+  el menú de la tarjeta o de la pestaña, y ⌘A, Supr (fn + borrar) y Esc funcionan como en
+  Windows. ▶ YouTube, 🌐 Web, 🖼 Imágenes, 🖥 Ventana y 🔗 (pegar un link de YouTube) todavía no
+  van en la Mac: sin el navegador de adentro ni el descargador de videos no podrían terminar bien.
+- Por dentro: el menú de las pestañas y de las tarjetas de medios y las teclas de la barra los
+  decide ahora una parte común. En Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 

@@ -18,7 +18,13 @@ public sealed class SignedLabel : DockPanel
         ("🖼", "PictureSign"),
         ("🎨", "PaletteSign"),
         ("📑", "PresentationSign"),
+        ("🔇", "MutedSign"),
+        ("🔊", "SpeakerSign"),
     ];
+
+    /// <summary>True when the text starts with one of the signs this draws.</summary>
+    public static bool HasSign(string? text) =>
+        text is not null && Signs.Any(s => text.StartsWith(s.Sign, StringComparison.Ordinal));
 
     public static readonly StyledProperty<string?> TextProperty =
         AvaloniaProperty.Register<SignedLabel, string?>(nameof(Text));

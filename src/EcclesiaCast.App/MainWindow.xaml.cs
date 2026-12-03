@@ -723,32 +723,35 @@ public partial class MainWindow : Window, Views.ISettingsHost
         if (DataContext is not MainViewModel vm || e.OriginalSource is TextBox)
             return;
 
-        if (e.Key == Key.A && Keyboard.Modifiers == ModifierKeys.Control)
+        MediaBarKey? key = e.Key switch
         {
-            vm.SelectAllMedia();
+            Key.A when Keyboard.Modifiers == ModifierKeys.Control => MediaBarKey.SelectAll,
+            Key.Delete => MediaBarKey.Delete,
+            Key.Escape => MediaBarKey.Escape,
+            _ => null,
+        };
+        if (key is { } pressed && MediaBarKeys.Press(vm, pressed))
             e.Handled = true;
-        }
-        else if (e.Key == Key.Delete && vm.MediaSelection.Count > 0)
-        {
-            vm.DeleteSelectedMedia();
-            e.Handled = true;
-        }
-        else if (e.Key == Key.Escape && vm.MediaSelection.Count > 1)
-        {
-            // Only with several picked: a lone card stays picked after a click
-            // that projected it, and Esc there must still switch the output off.
-            vm.ClearMediaSelection();
-            e.Handled = true;
-        }
     }
 
     // ── El menú de clic derecho de las tarjetas ──────────────────
 
     /// <summary>
-    /// Fits the one shared menu to the card that opened it: the words say how
-    /// many it acts on, and «Volver a importar» only shows on a page the
-    /// program drew itself.
+    /// Fills the one shared menu for the card about to open it, with the rows
+    /// of the shared part (the Mac builds its menu from the same rows): the
+    /// words say how many it acts on, and each row shows only where it makes
+    /// sense for that media.
     /// </summary>
+    private void MediaCard_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (sender is not FrameworkElement { ContextMenu: { } menu, DataContext: MediaItem media }
+            || DataContext is not MainViewModel vm)
+            return;
+
+        menu.Items.Clear();
+        AddRows(menu, MediaMenus.Card(vm, media));
+    }
+
     /// <summary>
     /// «Reiniciar el sonido»: the escape hatch for when Windows' audio device
     /// changed and nothing is heard even though the automatic reopening ran
@@ -825,105 +828,6 @@ public partial class MainWindow : Window, Views.ISettingsHost
     }
 
     private Views.SettingsWindow? _settingsWindow;
-
-    private void MediaMenu_Opened(object sender, RoutedEventArgs e)
-    {
-        if (sender is not ContextMenu menu
-            || (menu.PlacementTarget as FrameworkElement)?.DataContext is not MediaItem media
-            || DataContext is not MainViewModel vm)
-            return;
-
-        var count = vm.MediaTargets(media).Count;
-        var suffix = count > 1 ? $" ({count})" : string.Empty;
-
-        // A saved web page (or window) has no file and no framing: only what
-        // makes sense for it stays (rename, move, playlist, remove).
-        var isWeb = media.IsWeb || media.IsWindow;
-        foreach (var separator in menu.Items.OfType<Separator>().Where(s => s.Name == "InspectSeparator"))
-            separator.Visibility = isWeb ? Visibility.Collapsed : Visibility.Visible;
-
-        foreach (var item in menu.Items.OfType<MenuItem>())
-        {
-            switch (item.Name)
-            {
-                case "ReimportItem":
-                    item.Visibility = !isWeb && DocumentImporter.IsRenderedPage(media.Path) ? Visibility.Visible : Visibility.Collapsed;
-                    break;
-                case "RenameMediaItem":
-                    item.Visibility = isWeb && count == 1 ? Visibility.Visible : Visibility.Collapsed;
-                    break;
-                case "InspectItem":
-                case "OpenLocationItem":
-                    item.Visibility = isWeb ? Visibility.Collapsed : Visibility.Visible;
-                    break;
-                case "UseAsSongBackgroundItem":
-                    item.Visibility = !vm.IsBibleTabActive && count == 1 && vm.SongForBackground is not null
-                        && media.Type is MediaType.Image or MediaType.Video or MediaType.YouTube
-                        ? Visibility.Visible : Visibility.Collapsed;
-                    item.Header = vm.SongForBackground is { } open
-                        ? $"Usar como fondo de «{open.Title.Replace("_", "__")}»"
-                        : "Usar como fondo de la canción";
-                    break;
-                case "UseAsBibleBackgroundItem":
-                    // Not on the one that already is: there «Quitar» takes its place.
-                    item.Visibility = vm.IsBibleTabActive && count == 1
-                        && media.Type is MediaType.Image or MediaType.Video or MediaType.YouTube
-                        && vm.BibleBackgroundMedia?.Id != media.Id
-                        ? Visibility.Visible : Visibility.Collapsed;
-                    item.ToolTip = vm.BibleBackgroundMedia is { } previous
-                        ? $"Reemplaza a «{previous.Name}». Se pone solo cada vez que proyectes un versículo después de otra cosa."
-                        : "Se pone solo cada vez que proyectes un versículo después de otra cosa.";
-                    break;
-                case "RemoveBibleBackgroundItem":
-                    item.Visibility = vm.IsBibleTabActive && vm.BibleBackgroundMedia is not null
-                        ? Visibility.Visible : Visibility.Collapsed;
-                    item.Header = vm.BibleBackgroundMedia is { } bible
-                        ? $"Quitar el fondo de la Biblia («{bible.Name.Replace("_", "__")}»)"
-                        : "Quitar el fondo de la Biblia";
-                    break;
-                case "UseAsLogoItem":
-                    // A page drawn from a PDF or presentation, or the video made
-                    // from a GIF, is deleted with its media, and the logo would
-                    // be left pointing at nothing.
-                    item.Visibility = count == 1
-                        && media.Type is MediaType.Image or MediaType.Video
-                        && !DocumentImporter.IsRenderedPage(media.Path)
-                        && !GifImporter.IsConverted(media.Path)
-                        ? Visibility.Visible : Visibility.Collapsed;
-                    break;
-                case "RemoveMediaItem":
-                    item.Header = "Quitar de la biblioteca" + suffix;
-                    break;
-                case "MoveToTabItem":
-                    item.Header = "Mover a la pestaña…" + suffix;
-                    break;
-            }
-        }
-
-        if (menu.Items.OfType<MenuItem>().FirstOrDefault(i => i.Command == vm.AddMediaToPlaylistCommand) is { } add)
-            add.Header = "Agregar a la playlist" + suffix;
-    }
-
-    /// <summary>The tabs to move to, without the one the media is already in.</summary>
-    private void MoveToTab_SubmenuOpened(object sender, RoutedEventArgs e)
-    {
-        if (sender is not MenuItem submenu
-            || submenu.Parent is not ContextMenu { PlacementTarget: FrameworkElement { DataContext: MediaItem media } }
-            || DataContext is not MainViewModel vm)
-            return;
-
-        submenu.Items.Clear();
-        foreach (var tab in vm.MediaTabs.Where(t => !string.Equals(t, media.Category, StringComparison.OrdinalIgnoreCase)))
-        {
-            var target = tab;
-            var entry = new MenuItem { Header = tab.Replace("_", "__") };
-            entry.Click += (_, _) => vm.MoveMediaToTab(vm.MediaTargets(media), target);
-            submenu.Items.Add(entry);
-        }
-
-        if (submenu.Items.Count == 0)
-            submenu.Items.Add(new MenuItem { Header = "(no hay otras pestañas)", IsEnabled = false });
-    }
 
     // ── Rectángulo de selección en el espacio vacío ──────────────
 
@@ -1093,62 +997,32 @@ public partial class MainWindow : Window, Views.ISettingsHost
     // ── Clic derecho sobre una pestaña de medios ─────────────────
 
     /// <summary>
-    /// Builds the menu of a tab when its row appears. It is made
-    /// here and not in the XAML because a Click inside a style setter breaks
-    /// the loading of the window.
+    /// Gives a tab its menu when its row appears. It is set here and not in
+    /// the XAML because a Click inside a style setter breaks the loading of
+    /// the window. Its rows come from the shared part when it opens.
     /// </summary>
     private void MediaTab_Loaded(object sender, RoutedEventArgs e)
     {
         if (sender is not ListBoxItem tabItem || tabItem.ContextMenu is not null)
             return;
 
-        MenuItem Entry(string header, Action<MainViewModel, string> run)
-        {
-            var entry = new MenuItem { Header = header };
-            entry.Click += (_, _) =>
-            {
-                if (DataContext is MainViewModel vm && tabItem.DataContext is string tab)
-                    run(vm, tab);
-            };
-            return entry;
-        }
+        tabItem.ContextMenu = new ContextMenu();
+        tabItem.ContextMenuOpening += MediaTab_ContextMenuOpening;
+    }
 
-        var muteEntry = Entry("🔇 Silenciar la pestaña", (vm, tab) => vm.ToggleMediaTabMuteCommand.Execute(tab));
-        var openPresentation = Entry("📑 Abrir como presentación", (vm, tab) => vm.OpenPresentationTabCommand.Execute(tab));
-        var presentationToPlaylist = Entry("Agregar a la playlist como presentación",
-            (vm, tab) => vm.AddPresentationToPlaylistCommand.Execute(tab));
+    /// <summary>
+    /// The wording follows the state of the tab at the moment of opening: it
+    /// can change from «Configurar…» or from these very rows (the Mac builds
+    /// its menu from the same rows).
+    /// </summary>
+    private void MediaTab_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (sender is not ListBoxItem { ContextMenu: { } menu, DataContext: string tab }
+            || DataContext is not MainViewModel vm)
+            return;
 
-        var menu = new ContextMenu
-        {
-            Items =
-            {
-                openPresentation,
-                presentationToPlaylist,
-                new Separator(),
-                Entry("Cambiar nombre…", (vm, tab) => vm.RenameMediaTabCommand.Execute(tab)),
-                Entry("Configurar…", (vm, tab) => vm.ConfigureMediaTabCommand.Execute(tab)),
-                muteEntry,
-                new Separator(),
-                Entry("Eliminar…", (vm, tab) => vm.DeleteMediaTabCommand.Execute(tab)),
-            },
-        };
-
-        // The wording follows the state of the tab at the moment of opening:
-        // it can change from «Configurar…» or from these very entries.
-        // Marked presentation tabs just open; the others are marked by the
-        // same click.
-        menu.Opened += (_, _) =>
-        {
-            var vm = DataContext as MainViewModel;
-            var tab = tabItem.DataContext as string;
-            muteEntry.Header = vm is not null && vm.IsMediaTabMuted(tab)
-                ? "🔊 Quitar el silencio"
-                : "🔇 Silenciar la pestaña";
-            var marked = vm is not null && tab is not null && vm.IsPresentationTab(tab);
-            openPresentation.Header = marked ? "📑 Abrir como presentación" : "📑 Usar como presentación y abrirla";
-            presentationToPlaylist.Visibility = marked ? Visibility.Visible : Visibility.Collapsed;
-        };
-        tabItem.ContextMenu = menu;
+        menu.Items.Clear();
+        AddRows(menu, MediaMenus.Tab(vm, tab));
     }
 
     private void ClearTabDropHighlights()

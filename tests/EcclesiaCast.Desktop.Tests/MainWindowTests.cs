@@ -5,6 +5,7 @@ using Avalonia.Threading;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
@@ -22,10 +23,12 @@ public sealed partial class MainWindowTests
     /// <summary>The window over the sample, shown in memory; dispose it to close it.</summary>
     internal sealed class OpenWindow : IDisposable
     {
-        public OpenWindow(bool split = false, bool video = false, bool songs = true, AvaloniaKeyboardState? keyboard = null)
+        public OpenWindow(
+            bool split = false, bool video = false, bool songs = true, AvaloniaKeyboardState? keyboard = null,
+            IPlatformInfo? platform = null)
         {
             Sample = new MainWindowSamples(songs);
-            Vm = Sample.Build(split, keyboard);
+            Vm = Sample.Build(split, keyboard, platform);
             if (video)
                 MainWindowSamples.PlayVideo(Vm);
             Settings = Sample.WindowSettings;
@@ -121,7 +124,7 @@ public sealed partial class MainWindowTests
 
         Assert.False(open.Named<Panel>("LibraryBody").IsVisible);
         Assert.Equal("▸", open.Named<Button>("LibraryCollapseButton").Content);
-        Assert.False(open.Named<Panel>("MediaBody").IsVisible);
+        Assert.False(open.Named<MediaBar>("MediaBody").IsVisible);
         Assert.Equal("▸  MEDIOS", open.Named<TextBlock>("MediaTitle").Text);
         Assert.False(open.Named<Panel>("ToolsBody").IsVisible);
 

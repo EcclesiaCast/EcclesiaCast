@@ -88,6 +88,11 @@
             <StreamGeometry x:Key="ClockSign">M1,8 A7,7 0 1 0 15,8 A7,7 0 1 0 1,8 Z M2.4,8 A5.6,5.6 0 1 0 13.6,8 A5.6,5.6 0 1 0 2.4,8 Z M7.3,3.6 H8.7 V8.7 H7.3 Z M4.2,7.3 H7.3 V8.7 H4.2 Z</StreamGeometry>
             <StreamGeometry x:Key="TraySign">M1,9 H5 L6,11 H10 L11,9 H15 V15 H1 Z M2.3,10.3 V13.7 H13.7 V10.3 H11.8 L10.8,12.3 H5.2 L4.2,10.3 Z M7.3,1 H8.7 V5.6 L10.6,3.7 L11.6,4.7 L8,8.3 L4.4,4.7 L5.4,3.7 L7.3,5.6 Z</StreamGeometry>
 
+            <!-- The media bar (batch 21b): 🎲 of the random background and 🌐 of
+                 what plays over the internet. -->
+            <StreamGeometry x:Key="DiceSign">M1.5,1.5 H14.5 V14.5 H1.5 Z M2.9,2.9 V13.1 H13.1 V2.9 Z M3.8,5 A1.2,1.2 0 1 0 6.2,5 A1.2,1.2 0 1 0 3.8,5 Z M9.8,5 A1.2,1.2 0 1 0 12.2,5 A1.2,1.2 0 1 0 9.8,5 Z M6.8,8 A1.2,1.2 0 1 0 9.2,8 A1.2,1.2 0 1 0 6.8,8 Z M3.8,11 A1.2,1.2 0 1 0 6.2,11 A1.2,1.2 0 1 0 3.8,11 Z M9.8,11 A1.2,1.2 0 1 0 12.2,11 A1.2,1.2 0 1 0 9.8,11 Z</StreamGeometry>
+            <StreamGeometry x:Key="GlobeSign">F1 M1,8 A7,7 0 1 0 15,8 A7,7 0 1 0 1,8 Z M2.4,8 A5.6,5.6 0 1 1 13.6,8 A5.6,5.6 0 1 1 2.4,8 Z M4.8,8 A3.2,7 0 1 0 11.2,8 A3.2,7 0 1 0 4.8,8 Z M6.2,8 A1.8,5.6 0 1 1 9.8,8 A1.8,5.6 0 1 1 6.2,8 Z M2.4,7.35 V8.65 H13.6 V7.35 Z</StreamGeometry>
+
             <!-- The program's logo, as vectors: the same drawing as
                  sitio/img/logo.svg in a 100 x 100 box. -->
             <DrawingImage x:Key="AppLogoImage">

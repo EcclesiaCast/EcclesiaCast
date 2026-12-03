@@ -1,0 +1,324 @@
+<!--
+  Lo que va debajo de la cabecera de la barra de medios (App/MainWindow.xaml,
+  «Barra de medios»): las pestañas apiladas a la izquierda con el tamaño de los
+  medios, las tarjetas y los controles del fondo que está en pantalla. La
+  cabecera (el título, ＋, las casillas y los botones) está en MainWindow.axaml.
+  Qué se muestra y qué hace cada cosa es de MainViewModel; los menús son de
+  MediaMenus y las teclas de MediaBarKeys. Acá sólo se leen el mouse y el teclado.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+             xmlns:conv="using:EcclesiaCast.Desktop.Converters"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:media="using:EcclesiaCast.Core.Media"
+             x:Class="EcclesiaCast.Desktop.Controls.MediaBar"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Resources>
+        <!-- La tarjeta es el botón entero: el recuadro lo dibuja su contenido -->
+        <ControlTheme x:Key="MediaCard" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Background="{TemplateBinding Background}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <Style Selector="Run.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <Style Selector="Button.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+
+        <!-- Las pestañas: elegida, con el mouse encima y con un medio arrastrado encima -->
+        <Style Selector="ListBox#MediaTabsList ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="ListBox#MediaTabsList ListBoxItem Border.tab">
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="ListBox#MediaTabsList ListBoxItem TextBlock.tabname">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+        </Style>
+        <Style Selector="ListBox#MediaTabsList ListBoxItem:pointerover Border.tab">
+            <Setter Property="Background" Value="#20242F"/>
+        </Style>
+        <Style Selector="ListBox#MediaTabsList ListBoxItem:selected Border.tab">
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+        </Style>
+        <Style Selector="ListBox#MediaTabsList ListBoxItem:selected TextBlock.tabname">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="ListBox#MediaTabsList ListBoxItem.drop Border.tab">
+            <Setter Property="Background" Value="#442F63C9"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+        </Style>
+        <Style Selector="ListBox#MediaTabsList ListBoxItem.drop TextBlock.tabname">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- Las tarjetas. Si vale más de un estado, gana el de más abajo, en el
+             mismo orden que en WPF: mouse encima, elegida, en pantalla -->
+        <Style Selector="Border.card">
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Background" Value="#10141E"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="ClipToBounds" Value="True"/>
+        </Style>
+        <Style Selector="Button.media:pointerover Border.card">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+        </Style>
+        <Style Selector="Button.media.selected Border.card">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+        </Style>
+        <Style Selector="Button.media.selected Border.picked">
+            <Setter Property="IsVisible" Value="True"/>
+        </Style>
+        <Style Selector="Button.media.live Border.onair">
+            <Setter Property="IsVisible" Value="True"/>
+        </Style>
+        <!-- Las marcas de arriba a la izquierda: 🌐 internet, 🌐 página, 🖥 ventana -->
+        <Style Selector="Border.badge">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Padding" Value="4,1"/>
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="Background" Value="#B3000000"/>
+        </Style>
+        <Style Selector="Border.badge TextBlock">
+            <Setter Property="FontSize" Value="8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Border.badge PathIcon">
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="Height" Value="8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+        <!-- ── Controles del fondo que está en pantalla ── -->
+        <Border Name="BackgroundControls" DockPanel.Dock="Bottom"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0"
+                Padding="12,6,12,8"
+                IsVisible="{Binding HasBackground}">
+            <DockPanel>
+                <!-- Desenfoque: sirve para imágenes y para videos -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                            Margin="14,0,0,0">
+                    <TextBlock Text="Desenfoque" FontSize="11" VerticalAlignment="Center"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0"/>
+                    <controls:NumericField Name="BlurBox" Minimum="0" Maximum="100" Step="5" Decimals="0"
+                                           Value="{Binding BackgroundBlur}"
+                                           ToolTip.Tip="Difumina el fondo en vivo para que la letra se lea. 0 = nítido."/>
+                    <Button Name="ClearBlurButton" Classes="sign" Content="✕" FontSize="11" Padding="7,3" Margin="4,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding ClearBlurCommand}"
+                            ToolTip.Tip="Volver el fondo nítido"/>
+                </StackPanel>
+
+                <!-- Sonido del video en pantalla: los videos entran sin sonido -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                            Margin="14,0,0,0"
+                            IsVisible="{Binding IsBackgroundVideo}">
+                    <Button Name="BackgroundSoundOnButton" FontSize="11" Padding="8,3"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding ToggleBackgroundSoundCommand}"
+                            IsVisible="{Binding IsBackgroundMuted}"
+                            AutomationProperties.Name="Dar sonido al video"
+                            ToolTip.Tip="Este video se proyecta sin sonido. Clic: que suene (queda guardado en sus Propiedades).">
+                        <StackPanel Orientation="Horizontal">
+                            <PathIcon Data="{StaticResource MutedSign}" Width="11" Height="11" VerticalAlignment="Center"/>
+                            <TextBlock Text=" Sin sonido" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Name="BackgroundSoundOffButton" FontSize="11" Padding="8,3"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding ToggleBackgroundSoundCommand}"
+                            IsVisible="{Binding !IsBackgroundMuted}"
+                            AutomationProperties.Name="Silenciar el video"
+                            ToolTip.Tip="Este video suena. Clic: silenciarlo (queda guardado en sus Propiedades).">
+                        <StackPanel Orientation="Horizontal">
+                            <PathIcon Data="{StaticResource SpeakerSign}" Width="11" Height="11" VerticalAlignment="Center"/>
+                            <TextBlock Text=" Con sonido" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <TextBlock Text="FONDO EN PANTALLA" FontSize="10" FontWeight="SemiBold"
+                           Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <!-- ── Pestañas por categoría, apiladas a la izquierda ──
+             Una lista en vez de una fila: entran más nombres, y se lee cuál
+             está elegida de un vistazo. -->
+        <DockPanel DockPanel.Dock="Left" Width="118" Margin="10,2,0,6">
+            <!-- Tamaño de los medios: abajo de las pestañas (⌘ + rueda también) -->
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
+                <PathIcon Data="{StaticResource SearchSign}" Width="11" Height="11"
+                          Foreground="{StaticResource MutedBrush}"
+                          VerticalAlignment="Center" Margin="0,0,4,0"/>
+                <Slider Name="MediaScaleSlider" Width="92" Minimum="0.7" Maximum="2.5" TickFrequency="0.1"
+                        IsSnapToTickEnabled="True" Value="{Binding MediaCardScale}"
+                        AutomationProperties.Name="Tamaño de los medios"
+                        ToolTip.Tip="Tamaño de las tarjetas de medios. También: Ctrl + rueda del mouse sobre la barra."/>
+            </StackPanel>
+            <ListBox Name="MediaTabsList" ItemsSource="{Binding MediaTabs}" SelectedItem="{Binding SelectedMediaTab}"
+                     Background="Transparent" BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <!-- Un medio arrastrado desde la barra se suelta sobre una pestaña
+                             para mudarlo a ella; la clase «drop» la resalta mientras pasa -->
+                        <Border Classes="tab" DragDrop.AllowDrop="True">
+                            <DockPanel>
+                                <!-- Pestaña silenciada: sus medios se proyectan sin sonido -->
+                                <PathIcon Name="MuteIcon" DockPanel.Dock="Right" Data="{StaticResource MutedSign}"
+                                          Width="11" Height="11" Margin="4,0,0,0" VerticalAlignment="Center"
+                                          Foreground="{StaticResource MutedBrush}"
+                                          ToolTip.Tip="Esta pestaña está silenciada">
+                                    <PathIcon.IsVisible>
+                                        <MultiBinding Converter="{x:Static conv:Converters.InSet}">
+                                            <Binding/>
+                                            <Binding Path="$parent[ListBox].((vm:MainViewModel)DataContext).MutedMediaTabs"/>
+                                        </MultiBinding>
+                                    </PathIcon.IsVisible>
+                                </PathIcon>
+                                <!-- «Todo va en primer plano» (o presentación): va encima de todo.
+                                     El dibujo es el de OnTopIcon (Core) -->
+                                <Path Name="OnTopIcon" DockPanel.Dock="Right" Width="11" Height="11"
+                                      Margin="4,0,0,0" VerticalAlignment="Center" Stretch="Uniform"
+                                      Data="{x:Static controls:OnTopMark.Geometry}"
+                                      Fill="{StaticResource OnTopBrush}"
+                                      ToolTip.Tip="{x:Static media:OnTopIcon.Explanation}">
+                                    <Path.IsVisible>
+                                        <MultiBinding Converter="{x:Static conv:Converters.InSet}">
+                                            <Binding/>
+                                            <Binding Path="$parent[ListBox].((vm:MainViewModel)DataContext).OnTopMediaTabs"/>
+                                        </MultiBinding>
+                                    </Path.IsVisible>
+                                </Path>
+                                <TextBlock Classes="tabname" Text="{Binding}" FontSize="12" FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <Panel>
+            <!-- El 📥 dibujado, como en el botón. En una fila y no dentro del
+                 texto: un dibujo metido en un TextBlock rompe el dibujado de
+                 Avalonia («Visual was invalidated during the render pass»). -->
+            <StackPanel Name="MediaEmptyText" Orientation="Horizontal" Margin="16,0,16,8"
+                        IsVisible="{Binding !MediaItems.Count}">
+                <TextBlock Theme="{StaticResource PlaceholderText}" FontSize="11" Margin="0"
+                           Text="Agregá imágenes o videos con "/>
+                <PathIcon Data="{StaticResource TraySign}" Width="10" Height="10"
+                          Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                <TextBlock Theme="{StaticResource PlaceholderText}" FontSize="11" Margin="0"
+                           Text=" y aplicalos con un clic."/>
+            </StackPanel>
+            <!-- Fondo transparente: así el espacio vacío recibe el clic y se puede
+                 arrastrar un rectángulo para elegir varias tarjetas -->
+            <ScrollViewer Name="MediaScroll" Background="Transparent" Focusable="True"
+                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                <ItemsControl Name="MediaCards" ItemsSource="{Binding MediaItems}" Margin="0,0,0,6">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <!-- Un clic proyecta y deja elegida sólo esta tarjeta; con ⌘ (Ctrl)
+                             o Mayús el clic suma a la selección y no proyecta. -->
+                        <DataTemplate x:DataType="media:MediaItem">
+                            <Button Classes="media" Theme="{StaticResource MediaCard}" Margin="6,2"
+                                    AutomationProperties.Name="{Binding Name}"
+                                    ToolTip.Tip="{Binding Name}">
+                                <Border Classes="card"
+                                        Width="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).MediaCardWidth}"
+                                        Height="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).MediaCardHeight}">
+                                    <Panel>
+                                        <!-- Con el encuadre real: escala, zoom, corrimiento, tamaño fijo,
+                                             relleno, brillo y tinte, igual que en la pantalla -->
+                                        <controls:FramedMediaPreview Name="Preview" Media="{Binding}" DecodeWidth="320"/>
+                                        <Border Background="#66000000" VerticalAlignment="Bottom" Padding="4,1">
+                                            <TextBlock Text="{Binding Name}" Foreground="White"
+                                                       FontSize="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).MediaNameFontSize}"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                        </Border>
+                                        <PathIcon Data="{StaticResource FilmSign}" Width="20" Height="20"
+                                                  Foreground="White"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                  IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static media:MediaType.Video}}"/>
+                                        <!-- Elegida: borde y fondo de acento (distinto del borde fino del mouse encima) -->
+                                        <Border Classes="picked" IsVisible="False" IsHitTestVisible="False"
+                                                CornerRadius="3" Background="#552F63C9"
+                                                BorderBrush="{StaticResource AccentBrush}" BorderThickness="2"/>
+                                        <!-- En pantalla ahora: borde rojo -->
+                                        <Border Classes="onair" IsVisible="False" IsHitTestVisible="False"
+                                                CornerRadius="3"
+                                                BorderBrush="{StaticResource LiveBrush}" BorderThickness="2"/>
+                                        <!-- Se reproduce por internet: sin conexión no anda -->
+                                        <Border Classes="badge" IsVisible="{Binding IsYouTube}"
+                                                ToolTip.Tip="Se reproduce por internet. Clic derecho → Descargar para uso local, para no depender de la conexión.">
+                                            <StackPanel Orientation="Horizontal">
+                                                <PathIcon Data="{StaticResource GlobeSign}"/>
+                                                <TextBlock Text=" internet"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <!-- Una página web guardada: un clic la abre en el panel web -->
+                                        <Border Classes="badge" IsVisible="{Binding IsWeb}"
+                                                ToolTip.Tip="Una página web. Un clic la abre en el panel web; se proyecta con sus botones.">
+                                            <StackPanel Orientation="Horizontal">
+                                                <PathIcon Data="{StaticResource GlobeSign}"/>
+                                                <TextBlock Text=" página"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <!-- Una ventana de otro programa guardada: un clic la busca y la proyecta -->
+                                        <Border Classes="badge" IsVisible="{Binding IsWindow}"
+                                                ToolTip.Tip="Una ventana de otro programa. Un clic la proyecta en vivo, si el programa está abierto.">
+                                            <TextBlock><Run Classes="sign" Text="🖥"/><Run Text=" ventana"/></TextBlock>
+                                        </Border>
+                                    </Panel>
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+            <!-- El rectángulo de selección al arrastrar en el espacio vacío -->
+            <Canvas IsHitTestVisible="False" ClipToBounds="True">
+                <Border Name="MediaBand" IsVisible="False"
+                        Background="#332F63C9" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1"/>
+            </Canvas>
+        </Panel>
+    </DockPanel>
+</UserControl>
