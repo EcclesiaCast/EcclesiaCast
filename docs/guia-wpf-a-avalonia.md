@@ -761,6 +761,27 @@ ventana lo recibe con `AttachDialogs`. El arranque y el fin de la sesión son de
   puerto. Se prueba que la fila lleve ese comando y que `Composition` dé las
   ventanas de la tanda 18.
 
+**Ya está (tanda 20a):** las pestañas «Canciones» y «Biblia», la pestaña
+Canciones (`Controls/SongsTab`) y la playlist (`Controls/PlaylistBlock`), con
+arrastrar canciones a la playlist y cambiar el orden de sus filas
+(`Controls/RowDrag`, que sirve para cualquier `ListBox`: la 20b lo puede usar
+para las diapositivas si la grilla es una). Lo común que
+usa también WPF: `LibraryMenus.AddSong` (las filas de «➕ Agregar»; `MenuRow`
+ahora tiene `ToolTip`), `MainLayout.SongsAddWordWidth` y `PlaylistGestures`
+(dónde cae lo que se suelta, la línea, cuándo un apretón es arrastre y qué fila
+queda elegida al quitar). Lo aprendido:
+
+- **El doble clic se lee en el túnel**, con `ClickCount == 2` en
+  `PointerPressed` (`RoutingStrategies.Tunnel`): la fila se queda con el
+  apretón antes de que lo vea un manejador de vuelta. Es el `Preview…` de WPF.
+  Enter y Supr de una lista, igual.
+- **Las pestañas** son `RadioButton` sueltos en el mismo panel, sin
+  `GroupName`, con `IsChecked` enlazado `Mode=OneWay` y el comando: el enlace
+  sigue andando después de los clics (comprobado en la revisión).
+- **La pestaña Biblia** tiene por ahora lo que queda del control provisorio:
+  para ver las diapositivas de una canción en la Mac hay que pasar a esa
+  pestaña, hasta que la 20b ponga la grilla.
+
 **Falta, y lo necesita la primera tanda que lo use:**
 
 - El video en las placas de nombre de la diapositiva de Mac.
