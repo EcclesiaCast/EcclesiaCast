@@ -439,7 +439,15 @@ tutorías las carga en `MainMenu.Tutorials` (tanda 21).
 
 ### 3.5 Un menú del botón derecho
 
-Se escribe igual que en WPF (`ContextMenu` con `MenuItem` y `Separator`) y
+Cuando las filas dependen de cómo están las cosas al abrirlo (la tarjeta de una
+diapositiva), no se escribe en la plantilla: las filas son `MenuRow` de la parte
+común, el control escucha `ContextRequestedEvent` (sirve para el botón derecho y
+la tecla de menú), arma `MainWindow.MenuOf(filas)` y lo abre con
+`menu.Open(tarjeta)` (`SlidesBlock.OnCardMenu`). `MenuOf` hace submenús
+(`MenuRow.Rows`), pone el ícono de «va encima de todo» (`OnTop`) y muestra tal
+cual los nombres puestos por la persona (`IsName`: un «_» no es atajo).
+
+Un menú fijo se escribe igual que en WPF (`ContextMenu` con `MenuItem` y `Separator`) y
 toma solo el aspecto del programa. Lo que cambia son los enlaces que buscaban
 `PlacementTarget`. Esta forma está confirmada con prueba (tanda 20a, lista de
 canciones): el `ContextMenu` va en el borde de arriba del `DataTemplate` de la
@@ -781,6 +789,32 @@ queda elegida al quitar). Lo aprendido:
 - **La pestaña Biblia** tiene por ahora lo que queda del control provisorio:
   para ver las diapositivas de una canción en la Mac hay que pasar a esa
   pestaña, hasta que la 20b ponga la grilla.
+
+**Ya está (tanda 20b):** la grilla de diapositivas (`Controls/SlidesBlock`):
+cabecera, herramientas de la canción, tarjetas, menú, arrastre, vista del medio
+de la playlist y tamaño. Lo común que usa también WPF: `SlideMenus.Card`,
+`LibraryMenus.SongBackground` y `.BibleBackground`, `LyricsSearchKeys`
+(`MainViewModel.PressLyricsSearchKey`), `SlideGestures` y `CardTextFit`. Sirven
+para la 21: `FittedText` (letra que se achica hasta entrar), `SignedLabel` (un
+texto del ViewModel que empieza con un signo, dibujado), el convertidor
+`PathToImage` y los signos `LockSign` y `UnlockSign`. Quedan provisorios la
+Biblia (`ProvisionalLibrary`) y los videos de fondo (`ProvisionalMedia`).
+Lo aprendido:
+
+- **Los `KeyBindings` corren antes que cualquier manejador de la tecla**, aun
+  del túnel. Si una caja necesita una tecla que la ventana usa de atajo (F3,
+  Esc), tiene sus propios `KeyBindings`, que se miran primero; con el comando
+  apagado (`CanExecute` falso) la tecla sigue hasta la ventana. Enter y las
+  flechas, que la ventana no ata, sí se leen en el túnel.
+- Un `ContentPresenter` con `Background="Transparent"` hace que el margen de la
+  tarjeta reciba clics: sin fondo, el margen es lugar vacío, como en WPF.
+- **Arrastrar algo que es un botón:** al pasar la distancia se suelta la captura
+  (`e.Pointer.Capture(null)`), así al soltar no cuenta como clic. La copia que
+  sigue al puntero es un `Image` con `RenderTargetBitmap` en un `Canvas` encima,
+  sin `IsHitTestVisible` y recortado.
+- Estados que se pisan (los `Trigger` de WPF): `Classes.x="{Binding …}"` y los
+  estilos escritos en el mismo orden; gana el de más abajo.
+- La ayuda de un botón apagado se ve con `ToolTip.ShowOnDisabled="True"`.
 
 **Falta, y lo necesita la primera tanda que lo use:**
 

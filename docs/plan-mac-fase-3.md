@@ -37,7 +37,7 @@ se comparan contra WPF como la letra.
 
 | Falta | Qué ya está en la parte común | Tanda |
 |---|---|---|
-| Barra de las diapositivas: candado 🔒, buscar en la letra, deshacer y rehacer, fondo de la canción | `MainViewModel.SongTools` y `.SongBackground` | 20 |
+| Barra de las diapositivas: candado 🔒, buscar en la letra, deshacer y rehacer, fondo de la canción | Hecho en la 20b (`Controls/SlidesBlock`). Probar en una Mac: el arrastre de diapositivas y F3 (en su teclado, sin fn abre Mission Control; tanda 22) | 20 |
 | Playlist y buscadores sin fijarse en tildes | Hecho en la 20a: la playlist y la pestaña Canciones con su buscador, en la ventana de Mac. Supr (en la Mac, fn + borrar) y F3 quedan para la 22 | 20 |
 | «Dividir versículos largos» y «🖼 Fondo de la Biblia» | `MainViewModel.VerseSplit` y `.BibleBackground` | 21 |
 | Pestaña **Placas** | `MainViewModel.NamePlates` | 21 |

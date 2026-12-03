@@ -169,6 +169,21 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   lo decide ahora una parte común. En Windows no cambia nada.
 - En la versión de Mac (en preparación), lo que queda provisorio (Biblia, diapositivas y videos
   de fondo) pasó adentro de la pestaña «Biblia».
+- En la versión de Mac, en el medio ya está la grilla de diapositivas como en Windows: el título
+  de lo abierto, las líneas por diapositiva, el tema y el fondo de la canción, las tarjetas (con
+  el borde rojo de lo que está en pantalla y la letra que se achica hasta entrar), el medio de la
+  playlist que se mira antes de proyectarlo y el tamaño de las tarjetas, también con ⌘ + rueda.
+- En la versión de Mac, el clic derecho en una diapositiva ofrece lo mismo que en Windows
+  (editar, copiar, duplicar, eliminar, o agregar versículos a la playlist).
+- En la versión de Mac están las herramientas de la canción: buscar en la letra (Enter, flechas,
+  F3 y Esc), diapositiva nueva, deshacer y rehacer, y el candado del orden. Con el candado abierto
+  las diapositivas se arrastran para cambiarlas de lugar; con el candado cerrado parpadea y no se
+  mueve nada.
+- En la versión de Mac (en preparación), lo provisorio que queda es la Biblia (en su pestaña) y
+  los videos de fondo (en el lugar de la barra de medios).
+- Por dentro: el menú de las diapositivas, el de los fondos, las teclas del buscador de la letra,
+  dónde cae una diapositiva arrastrada y cómo se achica la letra de las tarjetas los decide ahora
+  una parte común. En Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 
