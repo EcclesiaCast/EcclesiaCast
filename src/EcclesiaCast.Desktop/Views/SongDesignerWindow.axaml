@@ -276,9 +276,11 @@
                                 ToolTip.Tip="Agrega otro cuadro a esta diapositiva: un título, una referencia, una traducción">
                             <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" Cuadro de texto"/></TextBlock>
                         </Button>
-                        <Button Name="RemoveBoxButton" Content="🗑" Classes="small sign" Theme="{StaticResource DarkButton}"
+                        <Button Name="RemoveBoxButton" Classes="small" Theme="{StaticResource DarkButton}"
                                 Margin="6,0,0,0" IsEnabled="False" Click="RemoveTextBox_Click"
-                                ToolTip.Tip="Quita el cuadro elegido"/>
+                                ToolTip.Tip="Quita el cuadro elegido">
+                            <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
+                        </Button>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                         <Button Name="BringForwardButton" Classes="small" Theme="{StaticResource DarkButton}"

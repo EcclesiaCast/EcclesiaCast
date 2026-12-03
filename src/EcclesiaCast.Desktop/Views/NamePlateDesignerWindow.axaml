@@ -85,7 +85,10 @@
                     <Button Name="DeleteButton" Theme="{StaticResource DarkButton}" Padding="8,6" Margin="0,6,0,0"
                             HorizontalAlignment="Stretch" Click="Delete_Click"
                             ToolTip.Tip="Borra el estilo elegido. Las placas que lo usaban pasan al primero de la lista.">
-                        <TextBlock><Run Classes="sign" Text="🗑"/><Run Text=" Borrar"/></TextBlock>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <PathIcon Data="{StaticResource TrashSign}" Width="12" Height="12" VerticalAlignment="Center"/>
+                            <TextBlock Text="Borrar" Margin="4,0,0,0"/>
+                        </StackPanel>
                     </Button>
                     <Button Theme="{StaticResource DarkButton}" Padding="8,6" Margin="0,14,0,0" HorizontalAlignment="Stretch"
                             FontSize="11" Click="Restore_Click"

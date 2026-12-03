@@ -67,9 +67,11 @@
                         <Button Name="DuplicateButton" Classes="sign" Content="⧉" FontSize="11" Padding="6,3" Margin="4,0,0,0"
                                 Theme="{StaticResource DarkButton}" Click="Duplicate_Click"
                                 ToolTip.Tip="Duplicar el logo elegido" AutomationProperties.Name="Duplicar el logo elegido"/>
-                        <Button Name="DeleteButton" Classes="sign" Content="🗑" FontSize="11" Padding="6,3" Margin="4,0,0,0"
+                        <Button Name="DeleteButton" FontSize="11" Padding="6,3" Margin="4,0,0,0"
                                 Theme="{StaticResource DarkButton}" Click="Delete_Click"
-                                ToolTip.Tip="Eliminar el logo elegido" AutomationProperties.Name="Eliminar el logo elegido"/>
+                                ToolTip.Tip="Eliminar el logo elegido" AutomationProperties.Name="Eliminar el logo elegido">
+                            <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
+                        </Button>
                     </StackPanel>
                     <TextBlock Text="LOGOS" Theme="{StaticResource PanelTitle}"/>
                 </DockPanel>

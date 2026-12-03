@@ -82,10 +82,14 @@
                             Click="NewLayout_Click" ToolTip.Tip="Un escenario nuevo, en blanco"/>
                     <Button Content="⧉" Classes="sign" Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
                             Click="DuplicateLayout_Click" ToolTip.Tip="Duplicar este escenario para armar uno parecido"/>
-                    <Button Content="✏" Classes="sign" Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
-                            Click="RenameLayout_Click" ToolTip.Tip="Cambiarle el nombre"/>
-                    <Button Content="🗑" Classes="sign" Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
-                            Click="DeleteLayout_Click" ToolTip.Tip="Eliminar este escenario"/>
+                    <Button Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
+                            Click="RenameLayout_Click" ToolTip.Tip="Cambiarle el nombre">
+                        <PathIcon Data="{StaticResource PencilSign}" Width="16" Height="12"/>
+                    </Button>
+                    <Button Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
+                            Click="DeleteLayout_Click" ToolTip.Tip="Eliminar este escenario">
+                        <PathIcon Data="{StaticResource TrashSign}" Width="16" Height="12"/>
+                    </Button>
                 </StackPanel>
                 <Button DockPanel.Dock="Top" Name="UseButton" Content="Usar este escenario" Theme="{StaticResource DarkButton}"
                         FontSize="11" Padding="10,5" Margin="0,6,0,0" HorizontalAlignment="Left"
@@ -100,8 +104,10 @@
                     </Button>
                     <Button Content="⧉" Classes="sign" Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
                             Click="DuplicateBox_Click" ToolTip.Tip="Duplicar el recuadro elegido"/>
-                    <Button Content="🗑" Classes="sign" Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
-                            Click="DeleteBox_Click" ToolTip.Tip="Quitar el recuadro elegido (Suprimir)"/>
+                    <Button Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
+                            Click="DeleteBox_Click" ToolTip.Tip="Quitar el recuadro elegido (Suprimir)">
+                        <PathIcon Data="{StaticResource TrashSign}" Width="16" Height="12"/>
+                    </Button>
                 </StackPanel>
                 <ListBox Name="BoxList" Background="Transparent" BorderThickness="0"
                          ItemContainerTheme="{StaticResource BoxItem}"

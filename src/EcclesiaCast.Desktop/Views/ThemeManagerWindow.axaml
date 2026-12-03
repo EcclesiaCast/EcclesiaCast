@@ -255,9 +255,11 @@
                                 Theme="{StaticResource DarkButton}"
                                 Command="{Binding DuplicateThemeCommand}"
                                 ToolTip.Tip="Duplicar: una copia de lo que se ve, para probar sin tocar el original"/>
-                        <Button Classes="sign" Content="🗑" FontSize="11" Padding="6,3" Margin="4,0,0,0"
+                        <Button FontSize="11" Padding="6,3" Margin="4,0,0,0"
                                 Theme="{StaticResource DarkButton}"
-                                Command="{Binding DeleteThemeCommand}" ToolTip.Tip="Eliminar tema"/>
+                                Command="{Binding DeleteThemeCommand}" ToolTip.Tip="Eliminar tema">
+                            <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
+                        </Button>
                     </StackPanel>
                     <TextBlock Text="TEMAS" Theme="{StaticResource PanelTitle}"/>
                 </DockPanel>

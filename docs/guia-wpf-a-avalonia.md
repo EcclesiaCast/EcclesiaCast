@@ -142,6 +142,34 @@ de 11 puntos se ve con bordes de color por el suavizado. En los diseñadores
 dibujo de contorno de la letra de emoji. Se acepta; lo que no va es el emoji de
 colores.
 
+**Signos que ninguna de las dos letras tiene: van dibujados** (tanda 18). 🗑, ✏,
+🔇 y 📑 no están en «Segoe UI Symbol» ni en «Apple Symbols»: aunque lleven la
+clase `sign`, caen en la letra de emoji y salen de color, como una mancha gris
+o como una rayita (y en la Mac, con el emoji de Apple). Esos van como dibujo,
+del color del texto que los rodea. Los dibujos están en un solo lugar, el tema
+(`TrashSign`, `PencilSign`, `MutedSign` y `PresentationSign`, en una caja de
+16 × 16), y se usan así:
+
+```xml
+<!-- un botón con sólo el signo -->
+<Button Theme="{StaticResource DarkButton}" FontSize="11" Padding="6,3" ToolTip.Tip="Eliminar tema">
+    <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
+</Button>
+<!-- signo y texto -->
+<StackPanel Orientation="Horizontal">
+    <PathIcon Data="{StaticResource PresentationSign}" Width="13" Height="13" VerticalAlignment="Center"/>
+    <TextBlock Text="Usar como presentación" Margin="4,0,0,0"/>
+</StackPanel>
+<!-- dentro de un párrafo, en un solo renglón del .axaml -->
+<TextBlock><Run Text="… con un "/><InlineUIContainer BaselineAlignment="Center"><PathIcon Data="{StaticResource MutedSign}" Width="11" Height="11"/></InlineUIContainer><Run Text="."/></TextBlock>
+```
+
+El alto es el tamaño de la letra de al lado. En un botón que sólo tiene el
+signo, el ancho es un tercio más (el emoji de WPF es más ancho que alto: así el
+botón mide lo mismo); el dibujo queda centrado. Si una pantalla nueva
+trae otro signo que en la imagen sale de color, se dibuja igual y se suma ahí.
+Windows sigue con sus signos de letra.
+
 **Transformaciones con nombre.** Un `ScaleTransform` o `TranslateTransform` con
 `x:Name` dentro de `RenderTransform` no queda como campo de la ventana o del
 control (en WPF sí). Si el código las anima, se crean en el código y se ponen
