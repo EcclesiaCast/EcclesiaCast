@@ -4,6 +4,7 @@ using Avalonia.Data;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
+using EcclesiaCast.Desktop.Platform;
 
 namespace EcclesiaCast.Desktop.Converters;
 
@@ -20,6 +21,22 @@ public static class Converters
     public static readonly IValueConverter NonZero = new NonZeroConverter();
     public static readonly IMultiValueConverter FirstNonNull = new FirstNonNullConverter();
     public static readonly IMultiValueConverter InSet = new InSetConverter();
+    public static readonly IValueConverter PathToImage = new PathToImageConverter();
+}
+
+/// <summary>
+/// A picture's file as the picture, which WPF does by itself on an Image's
+/// Source. A file that cannot be read shows nothing.
+/// </summary>
+public sealed class PathToImageConverter : IValueConverter
+{
+    private static readonly AvaloniaImageFactory Images = new();
+
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is string { Length: > 0 } path ? Images.FromFile(path) : null;
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        BindingOperations.DoNothing;
 }
 
 /// <summary>

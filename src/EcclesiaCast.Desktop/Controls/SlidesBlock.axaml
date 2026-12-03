@@ -1,0 +1,269 @@
+<!--
+  La grilla de diapositivas, la columna del medio (App/MainWindow.xaml,
+  «SlidesPanel»): qué hay en la grilla, las tarjetas, el medio de la playlist
+  que se está mirando y el tamaño de las tarjetas. Qué se muestra y qué hace
+  cada cosa es de MainViewModel; acá sólo se leen el mouse y el teclado.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+             xmlns:conv="using:EcclesiaCast.Desktop.Converters"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             x:Class="EcclesiaCast.Desktop.Controls.SlidesBlock"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Resources>
+        <!-- La tarjeta es el botón entero: el recuadro lo dibuja su contenido,
+             que es quien sabe cómo está la diapositiva -->
+        <ControlTheme x:Key="SlideCard" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Name="PART_ContentPresenter" Background="{TemplateBinding Background}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <!-- Signs in one ink, as WPF draws them (guía 2.1, «Íconos sin color») -->
+        <Style Selector="TextBlock.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+
+        <!-- Como está la diapositiva. Si vale más de una, gana la de más abajo,
+             en el mismo orden que en WPF -->
+        <Style Selector="Border.card">
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Background" Value="#10141E"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+        <Style Selector="Button.slide:pointerover Border.card">
+            <Setter Property="Background" Value="#1A2030"/>
+        </Style>
+        <Style Selector="Border.card.page">
+            <Setter Property="Padding" Value="4"/>
+        </Style>
+        <!-- Buscar en la letra: las que tienen las palabras en amarillo; la que
+             proyecta Enter, más marcada -->
+        <Style Selector="Border.card.match">
+            <Setter Property="BorderBrush" Value="#B8932A"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        <Style Selector="Border.card.current">
+            <Setter Property="BorderBrush" Value="#E8B931"/>
+            <Setter Property="BorderThickness" Value="3"/>
+            <Setter Property="Background" Value="#2A2818"/>
+        </Style>
+        <Style Selector="Border.card.previewed">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        <!-- El último proyectado de esta grilla, aunque ya no esté en el aire:
+             borde apagado; en el aire, rojo -->
+        <Style Selector="Border.card.live">
+            <Setter Property="BorderBrush" Value="#7A4048"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        <Style Selector="Border.card.onair">
+            <Setter Property="BorderBrush" Value="{StaticResource LiveBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Name="SlidesTop" Grid.Row="0">
+            <!-- Qué hay en la grilla y, si es otra cosa, qué está en pantalla -->
+            <DockPanel Name="GridHeader" Margin="12,8,12,8" LastChildFill="False"
+                       IsVisible="{Binding HasGridTitle}">
+                <!-- Sólo con una canción en la grilla: cuántas líneas lleva cada diapositiva -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0"
+                            Background="Transparent"
+                            IsVisible="{Binding IsSongOpen}"
+                            ToolTip.Tip="Cuántas líneas como máximo muestra cada diapositiva. Un párrafo largo se parte en varias; la canción guardada no cambia.">
+                    <TextBlock Text="Líneas por diapositiva:" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                               VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <ComboBox Name="SongLinesBox" Width="68" FontSize="11" SelectedIndex="{Binding SongMaxLines}"
+                              AutomationProperties.Name="Líneas por diapositiva">
+                        <ComboBoxItem Content="Todas"/>
+                        <ComboBoxItem Content="1"/>
+                        <ComboBoxItem Content="2"/>
+                        <ComboBoxItem Content="3"/>
+                        <ComboBoxItem Content="4"/>
+                    </ComboBox>
+                </StackPanel>
+                <!-- Sólo con una canción en la grilla: qué tema usa (el principal, uno
+                     propio u otro elegido); clic abre el tema de esta canción. -->
+                <Button Name="SongThemeButton" DockPanel.Dock="Right" FontSize="11" Padding="8,3" Margin="10,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding EditSongThemeCommand}"
+                        IsVisible="{Binding IsSongOpen}"
+                        AutomationProperties.Name="Tema de esta canción"
+                        ToolTip.Tip="{Binding SongThemeHint}">
+                    <controls:SignedLabel Text="{Binding SongThemeLabel}"/>
+                </Button>
+                <!-- Sólo con una canción: su fondo propio, que se pone solo al proyectarla -->
+                <Button Name="SongBackgroundButton" DockPanel.Dock="Right" FontSize="11" Padding="8,3" Margin="10,0,0,0"
+                        MaxWidth="200"
+                        Theme="{StaticResource DarkButton}"
+                        Click="SongBackground_Click"
+                        IsVisible="{Binding IsSongOpen}"
+                        AutomationProperties.Name="Fondo de esta canción"
+                        ToolTip.Tip="{Binding SongBackgroundHint}">
+                    <controls:SignedLabel Text="{Binding SongBackgroundLabel}" MaxWidth="182"/>
+                </Button>
+                <!-- Sólo con una presentación en la grilla -->
+                <Button Name="PresentationAddButton" DockPanel.Dock="Right" FontSize="11" Padding="8,3" Margin="10,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding AddPresentationToPlaylistCommand}"
+                        IsVisible="{Binding IsPresentationOpen}"
+                        AutomationProperties.Name="➕ Playlist"
+                        ToolTip.Tip="Agregar la presentación entera a la playlist: las flechas pasan por sus páginas y siguen con lo que viene después">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
+                        <TextBlock Text=" Playlist" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <StackPanel Name="OtherLive" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                            Background="Transparent"
+                            IsVisible="{Binding ShowOtherLive}"
+                            ToolTip.Tip="Lo que se está viendo en la pantalla ahora">
+                    <Ellipse Width="8" Height="8" Fill="{StaticResource LiveBrush}" Margin="0,0,6,0"
+                             VerticalAlignment="Center"/>
+                    <TextBlock Text="En vivo: " FontSize="12" Foreground="{StaticResource MutedBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Name="OtherLiveTitle" Text="{Binding LiveTitle}" FontSize="12" FontWeight="SemiBold"
+                               Foreground="White" MaxWidth="320" TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                <controls:SignedLabel Name="GridTitleLabel" DockPanel.Dock="Left" Text="{Binding GridTitle}"
+                                      TextElement.FontSize="15" TextElement.FontWeight="SemiBold"
+                                      TextElement.Foreground="White" VerticalAlignment="Center"/>
+                <Border Name="GridLiveBadge" DockPanel.Dock="Left" Margin="10,0,0,0" Padding="6,1" CornerRadius="3"
+                        Background="{StaticResource LiveBrush}" VerticalAlignment="Center"
+                        IsVisible="{Binding ShowGridLiveBadge}">
+                    <TextBlock Text="EN VIVO" FontSize="10" FontWeight="SemiBold" Foreground="White"/>
+                </Border>
+            </DockPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0">
+            <Panel>
+                <TextBlock Name="SlidesEmpty" Theme="{StaticResource PlaceholderText}"
+                           Text="Elegí una canción o buscá un pasaje bíblico (ej. &quot;Juan 3:16&quot;)&#10;y sus diapositivas aparecen acá.&#10;&#10;Clic en una diapositiva la proyecta · doble clic en la lista arranca desde la primera&#10;· flechas ←→ navegan en vivo.">
+                    <TextBlock.IsVisible>
+                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                            <Binding Path="!HasSlides"/>
+                            <Binding Path="!HasPreviewMedia"/>
+                        </MultiBinding>
+                    </TextBlock.IsVisible>
+                </TextBlock>
+
+                <ScrollViewer Name="SlidesScroll" Padding="6" Background="Transparent"
+                              HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl Name="SlideGrid" ItemsSource="{Binding Slides}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SlideItemViewModel">
+                                <Button Classes="slide" Theme="{StaticResource SlideCard}"
+                                        Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ProjectSlideCommand}"
+                                        CommandParameter="{Binding}"
+                                        AutomationProperties.Name="{Binding Label}"
+                                        AutomationProperties.HelpText="{Binding PreviewText}"
+                                        ToolTip.Tip="{Binding CardToolTip}">
+                                    <Border Classes="card"
+                                            Classes.page="{Binding IsPage}"
+                                            Classes.match="{Binding IsSearchMatch}"
+                                            Classes.current="{Binding IsSearchCurrent}"
+                                            Classes.previewed="{Binding IsPreviewed}"
+                                            Classes.live="{Binding IsLive}"
+                                            Classes.onair="{Binding IsOnAir}"
+                                            Width="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardWidth}"
+                                            Height="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardHeight}">
+                                        <Panel>
+                                            <!-- Todas las tarjetas del mismo tamaño: la letra se
+                                                 achica hasta que entra entera -->
+                                            <controls:FittedText IsVisible="{Binding !IsPage}" ClipToBounds="True"
+                                                                 MaxFontSize="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardFontSize}">
+                                                <TextBlock Name="CardText" Text="{Binding PreviewText}" Foreground="White"
+                                                           TextWrapping="Wrap" VerticalAlignment="Top"/>
+                                            </controls:FittedText>
+                                            <!-- Una página de presentación: la miniatura, no el texto -->
+                                            <PathIcon Data="{StaticResource FilmSign}" Width="32" Height="28"
+                                                      Foreground="{StaticResource MutedBrush}"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                      IsVisible="{Binding IsPage}"/>
+                                            <Image Source="{Binding PageImage}" Stretch="Uniform"
+                                                   IsVisible="{Binding IsPage}"/>
+                                            <!-- El rótulo va en la esquina, encima del texto,
+                                                 para no robarle un renglón arriba -->
+                                            <Border HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                                    Margin="0,0,-6,-6" Padding="5,1"
+                                                    CornerRadius="4" Background="#E6262D3D">
+                                                <TextBlock Name="CardLabel" Text="{Binding Label}"
+                                                           FontSize="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideLabelFontSize}"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{StaticResource MutedBrush}"/>
+                                            </Border>
+                                        </Panel>
+                                    </Border>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Un medio de la playlist abierto con un clic: se ve acá y
+                     recién el doble clic (o el botón) lo pone en pantalla -->
+                <Grid Name="PreviewMediaView" Margin="24,16" RowDefinitions="*,Auto"
+                      IsVisible="{Binding HasPreviewMedia}">
+                    <Border CornerRadius="6" Background="#10141E" ClipToBounds="True"
+                            BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                        <Panel>
+                            <Image Name="PreviewMediaPicture" Stretch="Uniform"
+                                   Source="{Binding PreviewMediaImage, Converter={x:Static conv:Converters.PathToImage}}"
+                                   IsVisible="{Binding HasPreviewMediaImage}"/>
+                            <PathIcon Data="{StaticResource FilmSign}" Width="76" Height="64"
+                                      Foreground="{StaticResource MutedBrush}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      IsVisible="{Binding !HasPreviewMediaImage}"/>
+                        </Panel>
+                    </Border>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0">
+                        <TextBlock Text="Doble clic en la playlist o este botón lo pone en pantalla."
+                                   FontSize="12" Foreground="{StaticResource MutedBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <Button Name="ProjectPreviewButton" Theme="{StaticResource AccentButton}" Padding="16,7"
+                                Command="{Binding ProjectPreviewMediaCommand}"
+                                AutomationProperties.Name="▶  Proyectar">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Classes="sign" Text="▶" VerticalAlignment="Center"/>
+                                <TextBlock Text="  Proyectar" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Panel>
+        </Border>
+
+        <!-- Tamaño de las diapositivas: al pie de la grilla. Sólo cambia cómo se
+             ven las tarjetas; Ctrl (⌘ en la Mac) + rueda del mouse hace lo mismo. -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="12,0,12,8">
+            <PathIcon Data="{StaticResource SearchSign}" Width="12" Height="12"
+                      Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <Slider Name="SlideSizeSlider" Width="110" Minimum="0.6" Maximum="1.8" TickFrequency="0.1"
+                    IsSnapToTickEnabled="True" Value="{Binding SlideCardScale}"
+                    AutomationProperties.Name="Tamaño de las diapositivas"
+                    ToolTip.Tip="Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla."/>
+        </StackPanel>
+    </Grid>
+</UserControl>

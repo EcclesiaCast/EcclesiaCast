@@ -3,8 +3,10 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using EcclesiaCast.Core.Media;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
@@ -203,16 +205,22 @@ public sealed partial class MainWindow : Window
     internal static ContextMenu MenuOf(IReadOnlyList<MenuRow> rows)
     {
         var menu = new ContextMenu { Placement = PlacementMode.Bottom };
+        AddRows(menu.Items, rows);
+        return menu;
+    }
+
+    private static void AddRows(ItemCollection items, IReadOnlyList<MenuRow> rows)
+    {
         foreach (var row in rows)
         {
             switch (row.Kind)
             {
                 case MenuRowKind.Separator:
-                    menu.Items.Add(new Separator());
+                    items.Add(new Separator());
                     break;
                 case MenuRowKind.Title:
                     // A dimmed, bold row that names the group of entries under it.
-                    menu.Items.Add(new MenuItem
+                    items.Add(new MenuItem
                     {
                         Header = row.Header, IsEnabled = false, FontWeight = FontWeight.SemiBold, FontSize = 11,
                     });
@@ -220,7 +228,7 @@ public sealed partial class MainWindow : Window
                 default:
                     var item = new MenuItem
                     {
-                        Header = row.Header,
+                        Header = HeaderOf(row),
                         Command = row.Command,
                         CommandParameter = row.CommandParameter,
                     };
@@ -236,12 +244,33 @@ public sealed partial class MainWindow : Window
                         item.Click += (_, _) => click();
                     if (row.ToolTip is { } tip)
                         ToolTip.SetTip(item, tip);
-                    menu.Items.Add(item);
+                    if (row.Rows is { } inside)
+                        AddRows(item.Items, inside);
+                    items.Add(item);
                     break;
             }
         }
+    }
 
-        return menu;
+    /// <summary>
+    /// The words of a row. A name the user gave (a tab, a media) goes in a text
+    /// of its own, so a «_» in it is not read as the mark of an access key; what
+    /// goes on top of everything carries its icon beside it.
+    /// </summary>
+    private static object HeaderOf(MenuRow row)
+    {
+        if (!row.IsName && !row.OnTop)
+            return row.Header;
+
+        var words = new TextBlock { Text = row.Header, VerticalAlignment = VerticalAlignment.Center };
+        if (!row.OnTop)
+            return words;
+
+        var header = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Background = Brushes.Transparent };
+        header.Children.Add(words);
+        header.Children.Add(OnTopMark.Create(11));
+        ToolTip.SetTip(header, OnTopIcon.Explanation);
+        return header;
     }
 
     internal static void OpenRows(Control anchor, IReadOnlyList<MenuRow> rows)

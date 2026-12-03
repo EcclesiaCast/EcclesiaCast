@@ -138,6 +138,12 @@
             <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
         </Style>
 
+        <!-- The slide grid, while what is on the screen is its own -->
+        <Style Selector="Border#SlidesPanel.onair">
+            <Setter Property="BorderBrush" Value="{StaticResource LiveBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
         <!-- The LIVE box: a fine line, red and thicker while it is projected -->
         <Style Selector="Border.live">
             <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
@@ -502,12 +508,11 @@
                           Height="8" Background="Transparent" ResizeDirection="Rows"
                           ToolTip.Tip="Arrastrá para agrandar o achicar la barra de medios"/>
 
-            <!-- Panel central: la grilla de diapositivas (tanda 20) -->
-            <Border Name="SlidesPanel" Grid.Column="2" Theme="{StaticResource Panel}">
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="DIAPOSITIVAS" Theme="{StaticResource PanelTitle}"/>
-                    <Panel/>
-                </DockPanel>
+            <!-- Panel central: la grilla de diapositivas. Borde rojo mientras lo
+                 que está en pantalla es lo de esta grilla -->
+            <Border Name="SlidesPanel" Grid.Column="2" Theme="{StaticResource Panel}"
+                    Classes.onair="{Binding IsGridOnAir}">
+                <controls:SlidesBlock Name="SlideView"/>
             </Border>
 
             <!-- Panel derecho: live, preview y texto rápido (llega hasta abajo).
