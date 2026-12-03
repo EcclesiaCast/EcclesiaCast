@@ -184,10 +184,29 @@ public sealed partial class DialogKeyTests
         Assert.Equal(70, BroadcastStyleSettings.Current.Bible.FontSize);
     }
 
+    /// <summary>The ready templates are built in the code (PresetPanel); Enter on one saves, as on any option.</summary>
+    [AvaloniaFact]
+    public void The_styles_enter_on_a_ready_template_saves_and_closes()
+    {
+        using var sample = new StylesSample();
+        var (window, viewModel) = sample.Make();
+        var closed = Open(window);
+        Named<Slider>(window, "SizeSlider").Value = 70;
+        var template = Named<UniformGrid>(window, "PresetPanel").Children.OfType<RadioButton>().First();
+        FocusOn(template);
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.True(closed());
+        Assert.Equal(70, BroadcastStyles.Load(sample.Settings).Bible.FontSize);
+        Assert.Equal(70, viewModel.Current.FontSize);
+    }
+
     [AvaloniaTheory]
     [InlineData(null)]
     [InlineData("FollowCheck")]
     [InlineData("PlGlass")]
+    [InlineData("TabSongs")]
     [InlineData("FontCombo")]
     [InlineData("SizeSlider")]
     [InlineData("SaveButton")]
@@ -354,6 +373,24 @@ public sealed partial class DialogKeyTests
         var closed = Open(window);
         if (focused is not null)
             FocusOn(Named<Control>(window, focused));
+
+        Hit(window, PhysicalKey.Escape);
+
+        Assert.True(closed());
+        Assert.Empty(library.Searched);
+        Assert.Empty(library.Added);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("PhotosRadio")]
+    [InlineData("card")]
+    public void Pixabay_escape_on_photos_or_on_a_card_closes(string focused)
+    {
+        var (window, library, _) = PixabaySample.Make();
+        var closed = Open(window);
+        FocusOn(focused == "card"
+            ? window.GetVisualDescendants().OfType<ToggleButton>().First(b => b is not RadioButton)
+            : Named<Control>(window, focused));
 
         Hit(window, PhysicalKey.Escape);
 
