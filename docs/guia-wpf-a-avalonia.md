@@ -147,8 +147,8 @@ colores.
 clase `sign`, caen en la letra de emoji y salen de color, como una mancha gris
 o como una rayita (y en la Mac, con el emoji de Apple). Esos van como dibujo,
 del color del texto que los rodea. Los dibujos están en un solo lugar, el tema
-(`TrashSign`, `PencilSign`, `MutedSign` y `PresentationSign`, en una caja de
-16 × 16), y se usan así:
+(`TrashSign`, `PencilSign`, `MutedSign`, `PresentationSign` y `PaletteSign`
+para 🎨, en una caja de 16 × 16), y se usan así:
 
 ```xml
 <!-- un botón con sólo el signo -->
@@ -168,6 +168,30 @@ El alto es el tamaño de la letra de al lado. En un botón que sólo tiene el
 signo, el ancho es un tercio más (el emoji de WPF es más ancho que alto: así el
 botón mide lo mismo); el dibujo queda centrado. Si una pantalla nueva
 trae otro signo que en la imagen sale de color, se dibuja igual y se suma ahí.
+
+**Opciones: `Checked` de WPF es `IsCheckedChanged` en Avalonia, y avisa dos
+veces** (tanda 18). En WPF, `Checked` sólo llega a la opción que se marca. En
+Avalonia, `IsCheckedChanged` llega también a la que se desmarca: el manejador
+mira `sender is RadioButton { IsChecked: true }` y deja pasar la otra
+(`BroadcastStyleWindow`). Para las casillas sí cuentan los dos cambios, como
+`Checked` y `Unchecked` juntos. **Ojo:** dentro de ese manejador, marcar otra
+opción del mismo grupo no queda: Avalonia termina de marcar la primera después
+y la desmarca. Si hay que volver atrás (los estilos vuelven a «Transparente»
+cuando no se elige archivo), se hace con `Dispatcher.UIThread.Post`.
+
+**Una imagen que se agranda para llenar (`UniformToFill`) se recorta distinto.**
+WPF la deja arriba a la izquierda y corta lo que sobra abajo; Avalonia la
+centra y corta arriba y abajo. Con una foto de 4:3 en una tarjeta de 16:9 se
+nota (Pixabay, en el banco). Se acepta: las miniaturas de Pixabay casi siempre
+son de 16:9.
+
+**Una imagen no se baja sola de una dirección.** En WPF, `Source` con una
+dirección de internet (o un convertidor, como `ThumbnailUrlConverter`) baja la
+imagen. En Avalonia no: la baja la parte común y la tarjeta ya la tiene. Así lo
+hace `PixabayThumbnails` (de a cuatro, leídas a 320 de ancho con
+`IImageFactory.FromBytes(bytes, decodeWidth)`, y se cortan al cerrar), con
+`PixabayCardViewModel.Thumbnail`. En las pruebas y en el banco se le pasa quien
+lee los bytes de un archivo, nunca de internet.
 Windows sigue con sus signos de letra.
 
 **Transformaciones con nombre.** Un `ScaleTransform` o `TranslateTransform` con
@@ -499,6 +523,24 @@ WPF al lado.
    toque archivos), en el banco va con un **trabajo falso** que no termina
    (`new TaskCompletionSource<bool>().Task`). Con el de verdad, la prueba
    copiaría o bajaría cosas.
+
+   **Una ventana que lee un servidor o el programa entero** (tanda 18): no se
+   le pasa el servidor ni `MainViewModel`, sino una interfaz con lo que lee.
+   El celular y OBS leen `IRemoteAccess` (dirección, PIN, cambiar el PIN), que
+   `RemoteControlServer` cumple; en el banco y en las pruebas va
+   `BroadcastSamples.Access`, escrita a mano: no se prende nada ni se abre un
+   puerto. Pixabay lee `IPixabayLibrary` (la búsqueda y las pestañas), que
+   cumple `MainViewModel`; en el banco va `BroadcastSamples.Library`, que
+   nunca sale a internet. Ojo: al pasar de leer el programa vacío a leer la
+   muestra, algún enlace que salía vacío en la imagen de WPF se llena («Agregar
+   a» de Pixabay pasó a decir «Fondos»): es la muestra, no un cambio de
+   Windows. Se anota en el informe, con la zona que cambió.
+
+   **Una ventana no modal, una sola, que se trae al frente** (Pixabay, Ajustes):
+   su servicio guarda la ventana abierta; si ya está, `Activate()`; si no, la
+   arma, la muestra con `Show(Modal.Owner)` y la olvida en `Closed`
+   (`AvaloniaPixabayWindow`). Esc la cierra con un botón `IsCancel`, igual que
+   en un diálogo.
 3. Corré los dos:
 
    ```powershell
@@ -549,6 +591,9 @@ una ventana sola sale cortada, dale tamaño fijo en la prueba en vez de
 leer el `.xaml` de WPF y comprobar que cada texto y cada ayuda está en la de
 Avalonia. `The_menu_has_every_row_of_the_WPF_one` lo hace con el menú: si
 alguien agrega una fila al menú de Windows y no al de Mac, falla.
+`WindowTextTests` compara los textos de cada ventana, pero no sirve para una
+ventana cuyo texto va partido en `Run` (la salida para OBS, con su ➕): ahí se
+compara con la imagen.
 
 **Y una prueba del teclado.** Cada diálogo comprueba **Enter** y **Esc** como en
 WPF, con la ventana mostrada en memoria y teclas de verdad
@@ -633,6 +678,17 @@ diapositiva. `IUiDispatcher` tiene `UiPriority.Background` (para esperar a que
 la vista previa se dibuje) y en las pruebas hay `HandTimers`, relojes que se
 disparan a mano. `StageDesignerViewModel` ya arrastra, mueve con las flechas y
 decide el panel (`PressAt`, `DragTo`, `EndDrag`, `NudgeStep`, `ShowsText`).
+
+**Ya está (tanda 18):** el control desde el celular, la salida para OBS o
+vMix, los estilos de la transmisión y Pixabay, con sus servicios en
+`Composition.cs`; **todavía no los abre nadie**: los conecta el menú de la
+tanda 19 (`IPixabayWindow.Show()` es nueva y la usa también WPF). Los estilos
+de la Mac no tienen vista previa adentro: «Ver en el navegador» abre con
+`IShell.OpenUrl` la página de la capa si la transmisión está prendida
+(`IBroadcastDialog.ShowStyles` recibe el servidor prendido, o nada); muestra
+lo guardado, no el borrador. Sirven para las próximas: `IRemoteAccess`,
+`IPixabayLibrary`, `PixabayThumbnails`, `IImageFactory.FromBytes` con ancho y
+los signos dibujados del tema.
 
 **Falta, y lo necesita la primera tanda que lo use:**
 

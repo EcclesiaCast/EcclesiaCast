@@ -12,12 +12,12 @@ using Sample = EcclesiaCast.ScreenSamples.LibrarySamples.Sample;
 namespace EcclesiaCast.ScreenBench.Wpf;
 
 /// <summary>
-/// The phone and stream windows (batch 18), as they are before batch 18
-/// touches them: the windows still read a server, so they get one that is
-/// never started (no port is opened) and the bench writes the sample
-/// addresses and PIN into them by hand. Nothing here runs the dispatcher
-/// (see Program.Main): the styles window builds its WebView2 on Loaded, and
-/// Pixabay searches only when asked, and neither happens here.
+/// The phone and stream windows (batch 18). They read what the sample data
+/// writes by hand (BroadcastSamples): the phone and OBS windows an
+/// IRemoteAccess (no server is started, no port is opened), Pixabay an
+/// IPixabayLibrary that never reaches the internet. Nothing here runs the
+/// dispatcher (see Program.Main): the styles window builds its WebView2 on
+/// Loaded, and Pixabay searches only when asked, and neither happens here.
 /// </summary>
 internal static class TransmissionScreens
 {

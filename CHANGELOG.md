@@ -107,6 +107,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la versión de Mac el diseñador de placas de nombre muestra la placa con su entrada y su
   salida, como en Windows. La salida de la Mac todavía no las proyecta, y las placas con video
   salen sin el video.
+- En la versión de Mac ya están el control desde el celular (con «Cambiar el PIN»), la salida
+  para OBS o vMix (con «Cambiar el PIN de OBS»), los estilos de la transmisión y la búsqueda de
+  fondos en Pixabay, con el mismo aspecto que en Windows. Los estilos no tienen vista previa
+  adentro: «Ver en el navegador» abre la página de cada capa cuando la transmisión está prendida.
+  Se van a poder abrir cuando esté el menú de la Mac. Los signos de borrar, editar, sin sonido y
+  presentación de las ventanas de la Mac se ven dibujados de un solo color, como en Windows, y no
+  como emoji de colores.
+- Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden las ventanas del
+  celular, de la salida para OBS, de los estilos de la transmisión y de Pixabay pasó a la parte
+  común (con pruebas), y «Buscar fondos en Pixabay» se abre por medio de un servicio.
 - Por dentro, sin cambios para quien usa el programa en Windows: lo que deciden el diseñador de
   placas de nombre y el arrastre y las flechas del diseñador del escenario pasó a la parte común
   (con pruebas).

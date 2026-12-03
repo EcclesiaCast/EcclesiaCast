@@ -27,8 +27,8 @@ se comparan contra WPF como la letra.
 | Diseñador de placas («✏ Diseñar…») | Hecho en la 17b (`AvaloniaNamePlateDesigner`); se abre cuando esté la ventana principal | 17 |
 | Importar canciones de **Holyrics** | `SongImportViewModel.ReadHolyricsFiles`. Falta pedir los archivos (varios a la vez) en la pantalla; en Mac la carpeta `C:\Holyrics` no existe: empezar en Documentos | 16 |
 | **Diapositiva nueva vacía** en el diseñador de canciones | `SongDesignerViewModel.InsertSlideAfter` | 17 |
-| **Cambiar el PIN** del celular y el **PIN de OBS** | `IRemoteControlDialog.Show(server, pinChanged)` y `IBroadcastDialog.ShowPages(server, obsPinChanged)`. La ventana de Mac recibe `pinChanged` y todavía no lo usa | 18 |
-| Aviso de la dirección fija de OBS y vMix (`StableNote`) | `RemoteControlServer` | 18 |
+| **Cambiar el PIN** del celular y el **PIN de OBS** | Hecho en la 18: `RemoteControlViewModel.ChangePin` y `BroadcastPagesViewModel.ChangeObsPin`, comunes, en las dos ventanas de Mac; se abren cuando esté el menú (tanda 19) | 18 |
+| Aviso de la dirección fija de OBS y vMix (`StableNote`) | Hecho en la 18: `BroadcastPagesViewModel.StableNote`, en la salida para OBS de Mac | 18 |
 | Importar Biblias XML de OpenSong y la ayuda de formato nueva | El importador es común | 16 |
 | El ícono de «va encima de todo» en los avisos (`Notice.OnTopIconMark`) y en las pestañas de medios | La marca viaja en el texto del aviso: la ventana de avisos de Mac tiene que cambiarla por el ícono (hoy se vería escrita) | 15 y 21 |
 | Comentarios: ahora el texto es obligatorio | — | 15 |
