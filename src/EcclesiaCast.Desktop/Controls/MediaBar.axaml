@@ -237,6 +237,7 @@
                  texto: un dibujo metido en un TextBlock rompe el dibujado de
                  Avalonia («Visual was invalidated during the render pass»). -->
             <StackPanel Name="MediaEmptyText" Orientation="Horizontal" Margin="16,0,16,8"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
                         IsVisible="{Binding !MediaItems.Count}">
                 <TextBlock Theme="{StaticResource PlaceholderText}" FontSize="11" Margin="0"
                            Text="Agregá imágenes o videos con "/>
