@@ -847,6 +847,42 @@ Lo aprendido:
 - En las fotos, un «+» chico puede verse amarillo: es el suavizado de la letra
   en la raya vertical, no un color.
 
+**Ya está (tanda 21b):** la barra de medios (`Controls/MediaBar`, con el
+rectángulo y el arrastre en `MediaBar.Drag.cs`), el marco de las herramientas
+de texto con sus siete pestañas y la pestaña Música (`Controls/MusicTab`).
+`ProvisionalMedia` ya no existe: no queda nada provisorio. Lo común que usa
+también WPF: `MediaMenus.Tab`, `.Card` y `.Audio`, `MediaBarKeys`,
+`AudioListKeys`, `MediaBand` (qué tarjetas toca el rectángulo) y
+`MainLayout.ToolTabs`. Lo que la Mac todavía no tiene se esconde con
+`Feature.YouTubeBrowser`, `.WebPanel`, `.WindowCapture`, `.YouTubeTools` y
+`.NowPlaying` (`MainViewModel.Has…`); `HelperTools.Current` es nulo fuera de
+Windows, así que ahí nunca se baja ni se corre un `.exe`. Signos nuevos del
+tema: `DiceSign` 🎲, `GlobeSign` 🌐, `RepeatSign` 🔁, `DiskSign` 💾 y los de
+las pestañas achicadas (`WritingSign` ✍, `MegaphoneSign` 📢, `PersonSign` 👤,
+`HighlighterSign` 🖍, `MemoSign` 📝, `StopwatchSign` ⏱). Lo aprendido:
+
+- **Un `PathIcon` dentro de un `InlineUIContainer` en un `TextBlock` rompe
+  todo:** al dibujar, Avalonia corta con «Visual was invalidated during the
+  render pass» y la ventana no abre (se vio en todas las pruebas a la vez). Un
+  texto con un signo dibujado en el medio va como `StackPanel` horizontal:
+  `TextBlock`, `PathIcon`, `TextBlock`.
+- **Los estados de una tarjeta que no son del dato** (elegida, en pantalla) se
+  ponen desde el código con `Classes.Set("selected", …)` cuando cambian la
+  elección o lo que está en pantalla, y al aparecer cada tarjeta
+  (`ContainerPrepared`, con `Dispatcher.Post`). `MediaItem` no sabe si está
+  elegido, así que no hay `Classes.x="{Binding}"` posible.
+- **El `ScrollViewer` puede quedarse con el movimiento del mouse.** El
+  rectángulo de selección escucha `PointerMoved` y `PointerReleased` con
+  `handledEventsToo: true`; si no, puede no enterarse del arrastre.
+- Un rectángulo sin alto (arrastre en línea recta) no se dibuja: en las
+  pruebas, el mouse se mueve también un poco para arriba o abajo.
+- **Las ayudas que hablan de Windows** («Spotify», «el Explorador», «el volumen
+  de Windows») se cambian en la Mac por lo que de verdad hay; se nombran en la
+  prueba de contenido.
+- El menú de un renglón de una lista en WPF puede ser un `ContextMenu` vacío en
+  el estilo del `ListBoxItem` con un `EventSetter` de `ContextMenuOpening` que
+  lo llena con las filas comunes: así las dos ventanas muestran lo mismo.
+
 **Falta, y lo necesita la primera tanda que lo use:**
 
 - El video en las placas de nombre de la diapositiva de Mac.
@@ -857,3 +893,8 @@ Lo aprendido:
   Mac, F1 a F4 son de brillo y sonido salvo con la tecla fn.
 - Que una flecha apretada frene al final de un elemento de la playlist en la
   Mac (Avalonia no avisa la tecla repetida).
+- Soltar audios y medios desde el Finder (tanda 22). Supr es fn + borrar en un
+  teclado de Mac: ver en la 22 si también se quita con ⌘ + borrar.
+- yt-dlp para Mac (nombres, direcciones y dónde va dentro del `.app`): tanda 24.
+  Con eso vuelven 🔗, «Descargar para uso local», 💾 y buscar en YouTube sólo
+  el audio. El navegador de YouTube, la web y la captura de ventanas: fase 6.

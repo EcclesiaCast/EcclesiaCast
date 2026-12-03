@@ -132,6 +132,48 @@ public sealed class MainWindowScreenTests
         Assert.Equal((int)SlidesWidth, DrawBlock(open, "SlidesPanel", SlidesHeight, "principal-diapositivas-biblia"));
     }
 
+    /// <summary>The media bar spans the library and the slides (270 + 6 + 658), at this height (as in WPF).</summary>
+    private const double MediaWidth = 934;
+
+    private const double MediaHeight = 200;
+
+    [AvaloniaTheory]
+    [InlineData("principal-medios")]
+    [InlineData("principal-medios-vacia")]
+    public void The_media_bar_is_drawn(string name)
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        if (name == "principal-medios")
+            ScreenSamples.MainWindowSamples.OpenMediaBar(open.Vm);
+        else
+            ScreenSamples.MainWindowSamples.OpenEmptyMediaTab(open.Vm);
+
+        Assert.Equal((int)MediaWidth, DrawBlock(open, "MediaPanel", MediaHeight, name));
+    }
+
+    /// <summary>The right column, and the height the text tools are drawn at (as in WPF).</summary>
+    private const double RightWidth = 320;
+
+    private const double ToolsHeight = 520;
+
+    /// <summary>
+    /// The text tools with the Music tab chosen (one audio loaded), or folded
+    /// to their strip of icons: then only as tall as the strip.
+    /// </summary>
+    [AvaloniaTheory]
+    [InlineData("principal-herramientas-musica", false)]
+    [InlineData("principal-herramientas-iconos", true)]
+    public void The_text_tools_are_drawn(string name, bool folded)
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        ScreenSamples.MainWindowSamples.LoadAudio(open.Vm);
+        open.Named<RadioButton>("TabMusic").IsChecked = true;
+        if (folded)
+            open.Named<Button>("ToolsCollapseButton").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+
+        Assert.Equal((int)RightWidth, DrawBlock(open, "ToolsPanel", folded ? double.NaN : ToolsHeight, name));
+    }
+
     /// <summary>A block of the window at the size of the WPF picture; returns its width.</summary>
     private static int DrawBlock(MainWindowTests.OpenWindow open, string block, double height, string name)
     {

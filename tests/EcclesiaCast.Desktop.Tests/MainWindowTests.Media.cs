@@ -192,6 +192,73 @@ public sealed partial class MainWindowTests
         Assert.False(InBar<Border>(open, "BackgroundControls").IsVisible);
     }
 
+    // ── Con teclas y modificadores de verdad ─────────────────────
+    // In these tests the command key is Ctrl (they run on Windows); on the Mac
+    // it is ⌘: the bar asks the system which one (HotkeyConfiguration).
+
+    [AvaloniaFact]
+    public void Ctrl_click_and_Shift_click_only_pick_and_do_not_project()
+    {
+        using var open = WithMediaBar();
+        open.Vm.ClearMediaSelection();
+        var cards = open.Vm.MediaItems.Where(m => m.Category == MainWindowSamples.BackgroundsTab)
+            .OrderBy(m => Middle(open, MediaCardOf(open, m.Name)).X).ToList();
+        var first = Middle(open, MediaCardOf(open, cards[0].Name));
+        var last = Middle(open, MediaCardOf(open, cards[^1].Name));
+
+        open.Window.MouseDown(first, MouseButton.Left, RawInputModifiers.Control);
+        open.Window.MouseUp(first, MouseButton.Left, RawInputModifiers.Control);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal([cards[0]], open.Vm.SelectedMedia);
+
+        open.Window.MouseDown(last, MouseButton.Left, RawInputModifiers.Shift);
+        open.Window.MouseUp(last, MouseButton.Left, RawInputModifiers.Shift);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(cards.Select(m => m.Name).Order(), open.Vm.SelectedMedia.Select(m => m.Name).Order());
+
+        // Ctrl+click on a picked one takes it out.
+        open.Window.MouseDown(first, MouseButton.Left, RawInputModifiers.Control);
+        open.Window.MouseUp(first, MouseButton.Left, RawInputModifiers.Control);
+        Dispatcher.UIThread.RunJobs();
+        Assert.DoesNotContain(cards[0], open.Vm.SelectedMedia);
+
+        Assert.Equal("Olas", open.Vm.Projection.Background?.Name);
+    }
+
+    [AvaloniaFact]
+    public void Ctrl_A_picks_every_card_Esc_lets_go_and_Supr_asks_before_taking_them_out()
+    {
+        using var open = WithMediaBar();
+        var count = open.Vm.MediaItems.Count;
+        var playlist = Captions(open);
+        // A Ctrl+click on the empty space gives the bar the keys and keeps what was picked.
+        var space = EmptySpaceOfBar(open);
+        open.Window.MouseDown(space, MouseButton.Left, RawInputModifiers.Control);
+        open.Window.MouseUp(space, MouseButton.Left, RawInputModifiers.Control);
+        Dispatcher.UIThread.RunJobs();
+
+        Press(open, PhysicalKey.A, RawInputModifiers.Control);
+        var all = open.Vm.MediaItems.Where(m => m.Category == MainWindowSamples.BackgroundsTab).Select(m => m.Name).Order();
+        Assert.Equal(all, open.Vm.SelectedMedia.Select(m => m.Name).Order());
+
+        // Esc lets go of the cards, and the output stays on: the window's Esc waits.
+        Press(open, PhysicalKey.Escape);
+        Assert.Empty(open.Vm.SelectedMedia);
+        Assert.True(open.Vm.IsProjecting);
+
+        // With nothing picked, Esc goes on to the window, as always.
+        Press(open, PhysicalKey.Escape);
+        Assert.False(open.Vm.IsProjecting);
+
+        // Supr asks first (in these tests the answer is «Quitar»): the picked
+        // cards go from the library, and the playlist is not touched.
+        Press(open, PhysicalKey.A, RawInputModifiers.Control);
+        Press(open, PhysicalKey.Delete);
+        Assert.DoesNotContain(open.Vm.MediaItems, m => m.Category == MainWindowSamples.BackgroundsTab);
+        Assert.True(open.Vm.MediaItems.Count < count);
+        Assert.Equal(playlist, Captions(open));
+    }
+
     [AvaloniaFact]
     public void Folding_the_bar_leaves_only_the_title_and_the_buttons()
     {

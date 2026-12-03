@@ -226,6 +226,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la versión de Mac nunca se baja ni se abre el descargador de videos de Windows.
 - Por dentro: las teclas y el doble clic de la lista de audios y el menú de cada audio los
   decide ahora una parte común. En Windows no cambia nada.
+- Por dentro: en la ventana principal de la Mac ya no queda nada provisorio. La barra de medios,
+  las herramientas y Música tienen sus imágenes de comparación con Windows y pruebas de que
+  están todos los textos y ayudas, y de que las teclas funcionan.
 
 ## [1.5.0] - 2026-11-26
 

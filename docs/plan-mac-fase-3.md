@@ -30,7 +30,7 @@ se comparan contra WPF como la letra.
 | **Cambiar el PIN** del celular y el **PIN de OBS** | Hecho en la 18: `RemoteControlViewModel.ChangePin` y `BroadcastPagesViewModel.ChangeObsPin`, comunes, en las dos ventanas de Mac; se abren cuando esté el menú (tanda 19) | 18 |
 | Aviso de la dirección fija de OBS y vMix (`StableNote`) | Hecho en la 18: `BroadcastPagesViewModel.StableNote`, en la salida para OBS de Mac | 18 |
 | Importar Biblias XML de OpenSong y la ayuda de formato nueva | El importador es común | 16 |
-| El ícono de «va encima de todo» en los avisos (`Notice.OnTopIconMark`) y en las pestañas de medios | La marca viaja en el texto del aviso: la ventana de avisos de Mac tiene que cambiarla por el ícono (hoy se vería escrita) | 15 y 21 |
+| El ícono de «va encima de todo» en los avisos (`Notice.OnTopIconMark`) y en las pestañas de medios | Hecho: la ventana de avisos de Mac cambia la marca por el ícono (`NoticeWindow`), y desde la 21b las pestañas de la barra de medios lo dibujan (`OnTopMark.Geometry`, el mismo dibujo de `OnTopIcon`) | 15 y 21 |
 | Comentarios: ahora el texto es obligatorio | — | 15 |
 
 ## Ventana principal
@@ -41,7 +41,7 @@ se comparan contra WPF como la letra.
 | Playlist y buscadores sin fijarse en tildes | Hecho en la 20a: la playlist y la pestaña Canciones con su buscador, en la ventana de Mac. Supr (en la Mac, fn + borrar) y F3 quedan para la 22 | 20 |
 | «Dividir versículos largos» y «🖼 Fondo de la Biblia» | `MainViewModel.VerseSplit` y `.BibleBackground` | 21 |
 | Pestaña **Placas** | `MainViewModel.NamePlates` | 21 |
-| **Música de YouTube**, repetir y el menú de la lista de audios | `MainViewModel.YouTubeMusic` y `.Audio`, `YtDlp.Music`, `RangedHttpStream`. Falta además yt-dlp y su programa de apoyo **para Mac** (hoy son los de Windows) | 21 |
+| **Música de YouTube**, repetir y el menú de la lista de audios | Repetir y el menú de la lista (`MediaMenus.Audio`), hechos en la 21b (`Controls/MusicTab`). La música de YouTube espera yt-dlp y su programa de apoyo **para Mac**: hasta entonces `HelperTools.Current` es nulo fuera de Windows y esa parte no se muestra (`Feature.YouTubeTools`) | 21 y 24 |
 | Un solo volumen debajo del EN VIVO | Hecho en la 19a: un solo control (`MainViewModel.OutputVolume`, con Sin sonido y Suena) debajo del LIVE de Mac. Que suene bien en una Mac no se pudo comprobar acá (ver «Volumen general») | 19 |
 | **Tutoriales** (menú, tarjetas, marco que titila, dibujos del celular y abrir ventanas reales al lado) | Los pasos y el recorrido (`Core/Ui`). Las ventanas las arma cada interfaz: en Windows, `App/Services/TutorialWindows.cs`, con `RemoteForTutorial`, `KeepRemotePin` y `KeepObsPin` | 21 |
 
