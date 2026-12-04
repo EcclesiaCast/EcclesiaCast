@@ -10,7 +10,7 @@ out=sitio/sitemap.xml
 {
   echo '<?xml version="1.0" encoding="UTF-8"?>'
   echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-  for page in index ayuda cargar-canciones biblias control-desde-el-celular videos-y-powerpoint pantallas-extra privacidad; do
+  for page in index novedades ayuda cargar-canciones biblias control-desde-el-celular videos-y-powerpoint pantallas-extra privacidad; do
     file="sitio/$page.html"
     [ -f "$file" ] || continue
     date=$(git log -1 --format=%cs -- "$file")
