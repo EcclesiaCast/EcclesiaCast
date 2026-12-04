@@ -83,6 +83,23 @@ public static class WelcomeTour
     }
 
     /// <summary>
+    /// The room the card keeps to when another window sits over this one (a
+    /// window a step opened): the side of the window it left free, never
+    /// narrower than the card and its gaps.
+    /// </summary>
+    public static TourBox CardArea(TourBox area, TourBox busy, double cardWidth, double gap)
+    {
+        if (busy.IsEmpty)
+            return area;
+
+        if (busy.X + busy.Width / 2 > area.Width / 2)
+            return new TourBox(0, 0, Math.Max(cardWidth + 2 * gap, busy.X), area.Height);
+
+        var left = Math.Min(busy.Right, area.Width - cardWidth - 2 * gap);
+        return new TourBox(left, 0, area.Width - left, area.Height);
+    }
+
+    /// <summary>
     /// Where the card goes: beside the lit part (right, then left), else
     /// under or over it, never on top of it while there is room. With no lit
     /// part, or no room anywhere, it goes in the middle of the window (a lit

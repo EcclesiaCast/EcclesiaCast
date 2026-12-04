@@ -108,26 +108,31 @@ public partial class WelcomeTourOverlay : UserControl
         if (!IsRunning || e.Handled)
             return;
 
-        switch (e.Key)
+        var key = e.Key switch
         {
-            case Key.Escape:
+            Key.Escape => TourKey.Escape,
+            Key.Enter => TourKey.Enter,
+            Key.Space => TourKey.Space,
+            Key.Right => TourKey.Right,
+            Key.Left => TourKey.Left,
+            Key.Tab => TourKey.Tab,
+            _ => TourKey.Other,
+        };
+        var onCardButton = Keyboard.FocusedElement is Button button && Card.IsAncestorOf(button);
+
+        switch (TourKeys.For(key, onCardButton))
+        {
+            case TourKeyAction.LeaveIt:
+                return;
+            case TourKeyAction.Stop:
                 Stop();
                 break;
-            case Key.Enter:
-            case Key.Space:
-                // On «Atrás» or «Saltar», the button itself answers.
-                if (Keyboard.FocusedElement is Button button && Card.IsAncestorOf(button))
-                    return;
+            case TourKeyAction.Next:
                 Move(1);
                 break;
-            case Key.Right:
-                Move(1);
-                break;
-            case Key.Left:
+            case TourKeyAction.Back:
                 Move(-1);
                 break;
-            case Key.Tab:
-                return; // moves between the card's buttons
         }
 
         e.Handled = true;
@@ -212,14 +217,9 @@ public partial class WelcomeTourOverlay : UserControl
         }
 
         // The card keeps to the side of the window that another window left free.
-        var cardArea = area;
-        if (KeepClear?.Invoke(step) is { IsEmpty: false } busy)
-        {
-            cardArea = busy.X + busy.Width / 2 > area.Width / 2
-                ? new TourBox(0, 0, Math.Max(Card.Width + 2 * CardGap, busy.X), area.Height)
-                : new TourBox(Math.Min(busy.Right, area.Width - Card.Width - 2 * CardGap), 0,
-                    area.Width - Math.Min(busy.Right, area.Width - Card.Width - 2 * CardGap), area.Height);
-        }
+        var cardArea = KeepClear?.Invoke(step) is { IsEmpty: false } busy
+            ? WelcomeTour.CardArea(area, new TourBox(busy.X, busy.Y, busy.Width, busy.Height), Card.Width, CardGap)
+            : area;
 
         var target = spot.IsEmpty ? Rect.Empty : new Rect(spot.X, spot.Y, spot.Width, spot.Height);
         if (onlyIfMoved && target == (_gliding ? _glideTo : _spot))
@@ -238,21 +238,17 @@ public partial class WelcomeTourOverlay : UserControl
 
     private void FillCard(int index, TourStep step)
     {
-        var first = _run.IsFirst(index);
-        var last = _run.IsLast(index);
-
-        // «3 de 9», with the total fixed since the tour started.
-        var count = _run.Count(_steps, index);
-        StepCount.Text = count is { } c ? $"{c.Number} de {c.Total}" : string.Empty;
-        StepCount.Visibility = count is null ? Visibility.Collapsed : Visibility.Visible;
+        var card = TourCard.Of(_run, _steps, index, _isWelcome);
+        StepCount.Text = card.Count ?? string.Empty;
+        StepCount.Visibility = card.Count is null ? Visibility.Collapsed : Visibility.Visible;
 
         TitleText.Text = step.Title;
         BodyText.Text = step.Text;
         PictureHost.Content = step.Picture is { } picture ? TutorialPicture.Create(picture) : null;
-        NextButton.Content = _isWelcome && first ? "Empezar el recorrido" : last ? "Terminar" : "Siguiente";
-        BackButton.Visibility = first || (_isWelcome && last) ? Visibility.Collapsed : Visibility.Visible;
-        SkipButton.Content = _isWelcome && first ? "Ahora no" : _isWelcome ? "Saltar el recorrido" : "Salir del tutorial";
-        SkipButton.Visibility = last ? Visibility.Collapsed : Visibility.Visible;
+        NextButton.Content = card.Next;
+        BackButton.Visibility = card.ShowBack ? Visibility.Visible : Visibility.Collapsed;
+        SkipButton.Content = card.Skip;
+        SkipButton.Visibility = card.ShowSkip ? Visibility.Visible : Visibility.Collapsed;
     }
 
     // ── El foco: se desliza de una parte a la otra ────────────────

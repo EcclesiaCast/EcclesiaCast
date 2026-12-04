@@ -1,0 +1,19 @@
+using EcclesiaCast.Core.Ui;
+
+namespace EcclesiaCast.Presentation.ViewModels;
+
+/// <summary>
+/// Ayuda → «Tutoriales ▸» as rows (see <see cref="MenuRow"/>): both windows
+/// fill it when Ayuda opens, so a file dropped in the folder shows up at once.
+/// </summary>
+public static class TutorialMenus
+{
+    public static IReadOnlyList<MenuRow> Rows(MainViewModel vm, Action<Tutorial> start)
+    {
+        ArgumentNullException.ThrowIfNull(vm);
+        ArgumentNullException.ThrowIfNull(start);
+        return [.. vm.LoadTutorials().Select(tutorial => new MenuRow(MenuRowKind.Item,
+            $"{tutorial.Icon}  {tutorial.Title}", ToolTip: tutorial.Summary,
+            Click: () => start(tutorial), IsName: true))];
+    }
+}

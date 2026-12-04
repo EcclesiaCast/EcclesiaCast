@@ -243,6 +243,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   salida de la Mac.
 - Por dentro: el menú «Elegir…» de la imagen de una placa lo decide ahora una parte común.
   En Windows no cambia nada.
+- Por dentro: lo que hacen en cada paso los tutoriales y el recorrido (qué se ilumina, qué
+  pestaña o menú se abre, qué dice la tarjeta, las teclas y cómo queda todo al terminar) lo
+  decide ahora una parte común. En Windows se ven igual.
 
 ## [1.5.0] - 2026-11-26
 
