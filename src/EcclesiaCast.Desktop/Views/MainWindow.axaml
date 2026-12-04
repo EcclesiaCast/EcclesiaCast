@@ -6,8 +6,9 @@
   the plan on its grids (MainWindow.Layout.cs). The songs tab and the playlist
   are here since batch 20a, the slide grid since 20b, the Bible tab
   (Controls/BibleTab) since 21a, and the media bar (Controls/MediaBar) and the
-  text tools with their Music tab (Controls/MusicTab) since 21b. Nothing
-  provisional is left; the other tabs of the tools come in 21c.
+  text tools with their Music tab (Controls/MusicTab) since 21b. The other six
+  tabs of the tools, and the welcome tour and tutorials drawn over the window
+  (Controls/WelcomeTourOverlay), since 21c.
 -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"

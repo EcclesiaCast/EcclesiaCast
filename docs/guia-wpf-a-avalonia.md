@@ -883,9 +883,45 @@ las pestañas achicadas (`WritingSign` ✍, `MegaphoneSign` 📢, `PersonSign` �
   el estilo del `ListBoxItem` con un `EventSetter` de `ContextMenuOpening` que
   lo llena con las filas comunes: así las dos ventanas muestran lo mismo.
 
+**Ya está (tanda 21c):** las pestañas Texto rápido, Aviso al pie, Placas de
+nombre, Resaltar, Notas y Tiempos (`Controls/…Tab`), señalar palabras sobre el
+LIVE (`MainWindow.Pointing.cs`, `SlideView.Pointing.cs`), el recorrido de
+bienvenida y los tutoriales (`Controls/WelcomeTourOverlay`, `TourPulse`,
+`TutorialPicture`, `MainWindow.Tour.cs`, `Services/TutorialWindows.cs`). Lo común
+que usa también WPF: `PointedWords`, `NamePlateMenus`, `TourDirector` (con
+`ITourStage`), `TourParts`, `TourCard`, `TourKeys`, `WelcomeTour.CardArea` y
+`TutorialMenus`. Lo aprendido:
+
+- **Dos manejadores de teclas de la misma ventana en el túnel no corren en el
+  orden en que se agregaron.** Si uno tiene que ir antes, van en un solo
+  manejador (`OnWindowKey`). Se vio con las flechas: las tomaba la diapositiva y
+  el recorrido no se enteraba.
+- **Para tapar todas las teclas** no alcanza el túnel: los `KeyBindings` de la
+  ventana corren antes. El recorrido los guarda al empezar y los devuelve al
+  terminar.
+- **Un menú o una lista que se abre sola y hay que poder clickear afuera** (el
+  paso de un tutorial): con `IsLightDismissEnabled` el primer clic sólo la cierra
+  y se pierde. Se apaga en su `Popup` mientras dura, antes de abrirlo.
+- **Buscar un elemento por nombre en toda la ventana:** `FindControl` no entra en
+  los `UserControl`. Se recorre `GetLogicalDescendants()`
+  (`MainWindow.ElementNamed`). Una prueba lee todos los tutoriales y comprueba
+  que cada nombre exista.
+- Los nombres de WPF que nadie usaba en la Mac pueden faltar (los menús de arriba,
+  `SourceChoices`): se ponen iguales.
+- Un `ContentControl` vacío con margen ocupa ese margen, como en WPF: esconderlo
+  deja la tarjeta distinta.
+- En las pruebas sin pantalla, lo que está debajo del alto de la ventana no existe
+  en una lista: agrandar la ventana antes de buscarlo o clickearlo.
+- **Una palabra resaltada y un renglón cortado a mano:** lo resaltado se busca
+  en el texto escrito, no en el ya cortado por `BreakWhereWrapped`
+  (`SlideView.RenderWithHighlight`). Miden lo mismo, así que las posiciones
+  sirven en los dos.
+
 **Falta, y lo necesita la primera tanda que lo use:**
 
 - El video en las placas de nombre de la diapositiva de Mac.
+- Los textos de los tutoriales y del recorrido para Mac (tanda 22; el detalle,
+  en plan-mac-fase-3.md).
 
 - Corrector de ortografía en las cajas de texto (`Feature.SpellCheck`): fase 5.
 - El menú global de la Mac (`NativeMenu`), Cmd en vez de Ctrl en los textos de

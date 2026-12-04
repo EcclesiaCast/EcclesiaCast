@@ -39,14 +39,21 @@ se comparan contra WPF como la letra.
 |---|---|---|
 | Barra de las diapositivas: candado 🔒, buscar en la letra, deshacer y rehacer, fondo de la canción | Hecho en la 20b (`Controls/SlidesBlock`). Probar en una Mac: el arrastre de diapositivas y F3 (en su teclado, sin fn abre Mission Control; tanda 22) | 20 |
 | Playlist y buscadores sin fijarse en tildes | Hecho en la 20a: la playlist y la pestaña Canciones con su buscador, en la ventana de Mac. Supr (en la Mac, fn + borrar) y F3 quedan para la 22 | 20 |
-| «Dividir versículos largos» y «🖼 Fondo de la Biblia» | `MainViewModel.VerseSplit` y `.BibleBackground` | 21 |
-| Pestaña **Placas** | `MainViewModel.NamePlates` | 21 |
-| **Música de YouTube**, repetir y el menú de la lista de audios | Repetir y el menú de la lista (`MediaMenus.Audio`), hechos en la 21b (`Controls/MusicTab`). La música de YouTube espera yt-dlp y su programa de apoyo **para Mac**: hasta entonces `HelperTools.Current` es nulo fuera de Windows y esa parte no se muestra (`Feature.YouTubeTools`) | 21 y 24 |
+| «Dividir versículos largos» y «🖼 Fondo de la Biblia» | Hecho en la 21a (`BibleGridTools` en `Controls/SlidesBlock`) | 21 |
+| Pestaña **Placas** | Hecho en la 21c (`Controls/PlatesTab`). Falta que la salida de la Mac muestre el video de una placa con video | 21 |
+| **Música de YouTube**, repetir y el menú de la lista de audios | Repetir y el menú de la lista (`MediaMenus.Audio`), hechos en la 21b (`Controls/MusicTab`). La música de YouTube espera yt-dlp y su programa de apoyo **para Mac**: hasta entonces `HelperTools.Current` es nulo fuera de Windows y esa parte no se muestra (`Feature.YouTubeTools`) | 24 |
 | Un solo volumen debajo del EN VIVO | Hecho en la 19a: un solo control (`MainViewModel.OutputVolume`, con Sin sonido y Suena) debajo del LIVE de Mac. Que suene bien en una Mac no se pudo comprobar acá (ver «Volumen general») | 19 |
-| **Tutoriales** (menú, tarjetas, marco que titila, dibujos del celular y abrir ventanas reales al lado) | Los pasos y el recorrido (`Core/Ui`). Las ventanas las arma cada interfaz: en Windows, `App/Services/TutorialWindows.cs`, con `RemoteForTutorial`, `KeepRemotePin` y `KeepObsPin` | 21 |
+| **Tutoriales** (menú, tarjetas, marco que titila, dibujos del celular y abrir ventanas reales al lado) | Hecho en la 21c, con el recorrido de bienvenida. Lo que decide cada paso es común (`TourDirector`, `TourParts`, `TourCard`) y cada interfaz arma sus ventanas (`Services/TutorialWindows.cs`). En Mac se saltean los pasos de lo que no está | 21 |
 
-Los textos de los tutoriales nombran botones de Windows y atajos con Ctrl:
-revisarlos para Mac (Cmd).
+Falta para la **tanda 22**: los textos de los tutoriales y del recorrido nombran
+cosas de Windows. Los archivos 03, 04, 06, 10 y 11 dicen «Ctrl», «Explorador» o
+«Windows»; el paso de entrada del 09 nombra YouTube, la web y las ventanas, que en
+la Mac no están; y el paso de Medios del recorrido nombra PowerPoint. En Mac
+tienen que decir lo que hay (⌘), sin cambiar los de Windows.
+
+Sin comprobar en una Mac: que las teclas del recorrido lleguen con un menú
+abierto como ventana propia del sistema, que las ventanas que abre un tutorial
+queden a la derecha de la principal, y el marco que titila.
 
 ## Para la tanda 19: conectar `MenuDialogs` y `FeedbackDialogs` — hecho
 
