@@ -1,0 +1,175 @@
+<!--
+  La pestaña «Placas» (App/MainWindow.xaml, «lower third»): los datos de la
+  placa (un renglón cada uno), su estilo y cuánto dura, y las guardadas
+  (doble clic para mostrar). Qué hace cada cosa es de MainViewModel; las filas
+  de «Elegir…» son de NamePlateMenus.Image. En la Mac una placa con video
+  todavía no lo muestra en la salida.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:core="using:EcclesiaCast.Core.Presentation"
+             x:Class="EcclesiaCast.Desktop.Controls.PlatesTab"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.plate">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style Selector="TextBlock.plate.below">
+            <Setter Property="Margin" Value="0,8,8,0"/>
+        </Style>
+        <Style Selector="Button.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <Style Selector="Button.lit">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="ListBox#SavedPlatesList ListBoxItem">
+            <Setter Property="Padding" Value="4,1"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top"
+                   Theme="{StaticResource LearningHint}"
+                   Text="Una tarjeta con el nombre de quien habla o canta. Su estilo dice cómo se ve y dónde sale; queda guardada en la lista para la próxima."
+                   FontSize="11" Foreground="{StaticResource FaintBrush}"
+                   TextWrapping="Wrap" Margin="12,0,12,8"/>
+
+        <Grid DockPanel.Dock="Top" Margin="12,0,12,0" ColumnDefinitions="Auto,*"
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+            <TextBlock Text="Nombre" Classes="plate"/>
+            <TextBox Name="PlateNameBox" Grid.Column="1" Text="{Binding NamePlateName}"
+                     Padding="8,5" FontSize="14"
+                     AutomationProperties.Name="Nombre de la placa"
+                     ToolTip.Tip="Ej: «Pastor Juan Pérez» · Enter la muestra">
+                <TextBox.KeyBindings>
+                    <KeyBinding Gesture="Enter" Command="{Binding ShowNamePlateCommand}"/>
+                </TextBox.KeyBindings>
+            </TextBox>
+
+            <TextBlock Grid.Row="1" Text="Cargo" Classes="plate below"/>
+            <TextBox Name="PlateRoleBox" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0"
+                     Text="{Binding NamePlateRole}"
+                     Padding="8,5" FontSize="13"
+                     AutomationProperties.Name="Cargo de la placa"
+                     ToolTip.Tip="Opcional. Ej: «Predicación», «Alabanza», «Iglesia invitada» · Enter la muestra">
+                <TextBox.KeyBindings>
+                    <KeyBinding Gesture="Enter" Command="{Binding ShowNamePlateCommand}"/>
+                </TextBox.KeyBindings>
+            </TextBox>
+
+            <!-- Imagen o video al costado del texto (opcional), y de qué lado -->
+            <TextBlock Grid.Row="2" Text="Imagen" Classes="plate below"/>
+            <DockPanel Grid.Row="2" Grid.Column="1" Margin="0,8,0,0">
+                <Button Name="PlateClearImageButton" DockPanel.Dock="Right" Classes="sign" Content="✕" FontSize="10" Padding="7,3" Margin="4,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding ClearNamePlateImageCommand}"
+                        IsEnabled="{Binding NamePlateHasImage}"
+                        AutomationProperties.Name="Sacar la imagen de la placa"
+                        ToolTip.Tip="La placa queda sólo con el texto"/>
+                <Button Name="PlateImageButton" DockPanel.Dock="Right" Content="Elegir…" FontSize="11" Padding="9,3" Margin="4,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Click="ChooseImage_Click"
+                        AutomationProperties.Name="Elegir la imagen de la placa"
+                        ToolTip.Tip="Opcional: uno de tus logos, o una imagen, un GIF o un video corto de la computadora (el video va en bucle y sin sonido)"/>
+                <Button Name="PlateSideButton" DockPanel.Dock="Right" Classes="sign" Content="{Binding NamePlateImageSideLabel}" FontSize="13" Padding="6,0" Margin="6,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding ToggleNamePlateImageSideCommand}"
+                        IsEnabled="{Binding NamePlateHasImage}"
+                        AutomationProperties.Name="Lado de la imagen"
+                        ToolTip.Tip="De qué lado del texto va la imagen (◧ a la izquierda, ◨ a la derecha): un clic la cambia de lado"/>
+                <TextBlock Text="{Binding NamePlateImageLabel}" FontSize="12" Foreground="White"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+
+            <!-- El estilo: colores, tamaño, lugar, entrada y salida, y si va sólo a OBS -->
+            <TextBlock Grid.Row="3" Text="Estilo" Classes="plate below"/>
+            <DockPanel Grid.Row="3" Grid.Column="1" Margin="0,8,0,0">
+                <Button Name="PlateDesignButton" DockPanel.Dock="Right" FontSize="11" Padding="9,3" Margin="6,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        Command="{Binding DesignNamePlateStylesCommand}"
+                        AutomationProperties.Name="Diseñar los estilos de placa"
+                        ToolTip.Tip="Colores, tamaño del recuadro, letras, lugar, cómo entra y cómo sale, y si se ve sólo en la transmisión (OBS)">
+                    <StackPanel Orientation="Horizontal">
+                        <PathIcon Data="{StaticResource PencilSign}" Width="11" Height="11" Margin="0,0,4,0"/>
+                        <TextBlock Text="Diseñar…" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <ComboBox Name="PlateStyleBox" FontSize="12" HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding NamePlateStyleNames}"
+                          SelectedItem="{Binding NamePlateStyleName, Mode=TwoWay}"
+                          AutomationProperties.Name="Estilo de la placa"
+                          ToolTip.Tip="Cómo se ve la placa y dónde sale. Se diseñan con «✏ Diseñar…»"/>
+            </DockPanel>
+
+            <TextBlock Grid.Row="4" Text="Dura" Classes="plate below"/>
+            <ComboBox Name="PlateTimeBox" Grid.Row="4" Grid.Column="1" Margin="0,8,0,0" FontSize="12" HorizontalAlignment="Stretch"
+                      SelectedIndex="{Binding NamePlateAutoHide, Mode=TwoWay}"
+                      AutomationProperties.Name="Cuánto dura la placa"
+                      ToolTip.Tip="Cuánto queda la placa en pantalla">
+                <ComboBoxItem Content="Hasta quitarla"/>
+                <ComboBoxItem Content="Se va sola a los 5 s"/>
+                <ComboBoxItem Content="Se va sola a los 10 s"/>
+                <ComboBoxItem Content="Se va sola a los 15 s"/>
+            </ComboBox>
+
+            <!-- Mostrar, Guardar y Quitar, anchos y a la par -->
+            <UniformGrid Grid.Row="5" Grid.ColumnSpan="2" Rows="1" Columns="3" Margin="0,12,0,0">
+                <Button Name="PlateShowButton" Content="Mostrar" Command="{Binding ShowNamePlateCommand}" Padding="14,8" Margin="0,0,4,0"
+                        Theme="{StaticResource DarkButton}" Classes.lit="{Binding IsNamePlateActive}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        ToolTip.Tip="Pone la placa en pantalla (Enter en el nombre hace lo mismo)"/>
+                <Button Name="PlateSaveButton" Content="Guardar" Theme="{StaticResource DarkButton}" Padding="14,8" Margin="4,0,4,0"
+                        Command="{Binding SaveNamePlateCommand}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        ToolTip.Tip="Guarda la placa en la lista sin mostrarla y deja los campos limpios para la próxima"/>
+                <Button Name="PlateHideButton" Content="Quitar" Theme="{StaticResource DarkButton}" Padding="14,8" Margin="4,0,0,0"
+                        Command="{Binding HideNamePlateCommand}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        ToolTip.Tip="Saca la placa de la pantalla"/>
+            </UniformGrid>
+        </Grid>
+
+        <TextBlock DockPanel.Dock="Top" Text="Guardadas · doble clic para mostrar" Foreground="{StaticResource MutedBrush}"
+                   FontSize="11" Margin="12,14,12,4"/>
+        <Panel Margin="12,0,12,12">
+            <ListBox Name="SavedPlatesList" ItemsSource="{Binding SavedNamePlates}"
+                     SelectedItem="{Binding SelectedSavedNamePlate, Mode=TwoWay}"
+                     Background="Transparent" BorderThickness="0" Padding="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     AutomationProperties.Name="Placas guardadas">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="core:NamePlate">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Padding="5,1"
+                                    Theme="{StaticResource DarkButton}"
+                                    Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).RemoveSavedNamePlateCommand}"
+                                    CommandParameter="{Binding}"
+                                    AutomationProperties.Name="Borrar de la lista"
+                                    ToolTip.Tip="Borrar esta placa de la lista">
+                                <PathIcon Data="{StaticResource TrashSign}" Width="10" Height="11"/>
+                            </Button>
+                            <StackPanel Margin="0,1,6,1">
+                                <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Role}" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Name="NoPlatesText" Text="Las placas que muestres quedan acá." IsHitTestVisible="False"
+                       Theme="{StaticResource PlaceholderText}"
+                       IsVisible="{Binding !SavedNamePlates.Count}"/>
+        </Panel>
+    </DockPanel>
+</UserControl>

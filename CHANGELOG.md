@@ -236,6 +236,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   diapositiva la corta en dos renglones.
 - Por dentro: qué palabras se marcan al señalar sobre el LIVE lo decide ahora una parte común.
   En Windows no cambia nada.
+- En la versión de Mac están las pestañas Placas de nombre y Tiempos, como en Windows: los datos
+  de la placa (Enter la muestra), «Elegir…» con tus logos o un archivo, «Diseñar…», cuánto dura,
+  las guardadas (doble clic para mostrar), la sección en marcha con su reloj, las secciones que
+  se editan ahí mismo y el cronómetro. Una placa con video todavía no muestra el video en la
+  salida de la Mac.
+- Por dentro: el menú «Elegir…» de la imagen de una placa lo decide ahora una parte común.
+  En Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 

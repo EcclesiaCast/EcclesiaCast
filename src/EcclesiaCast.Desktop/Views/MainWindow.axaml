@@ -632,7 +632,7 @@
                 <!-- Las herramientas de texto, en pestañas. Achicadas, las pestañas
                      quedan en su ícono (el código cambia el contenido) y un clic en
                      cualquiera las vuelve a abrir. Sin GroupName: las agrupa el panel
-                     (guía 7, 20a). En la 21b sólo Música tiene cuerpo; las otras, en la 21c. -->
+                     (guía 7, 20a). El cuerpo de cada una es un control de Controls/. -->
                 <Border Name="ToolsPanel" Grid.Row="4" Theme="{StaticResource Panel}">
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top" Margin="10,10,10,8">
@@ -680,6 +680,8 @@
                             <controls:OverlayTab Name="OverlayBody" IsVisible="{Binding #TabOverlay.IsChecked}"/>
                             <controls:HighlightTab Name="HighlightBody" IsVisible="{Binding #TabHighlight.IsChecked}"/>
                             <controls:NotesTab Name="NotesBody" IsVisible="{Binding #TabNotes.IsChecked}"/>
+                            <controls:PlatesTab Name="PlatesBody" IsVisible="{Binding #TabPlates.IsChecked}"/>
+                            <controls:TimesTab Name="TimesBody" IsVisible="{Binding #TabTimes.IsChecked}"/>
                             <controls:MusicTab Name="MusicBody" IsVisible="{Binding #TabMusic.IsChecked}"/>
                         </Panel>
                     </DockPanel>

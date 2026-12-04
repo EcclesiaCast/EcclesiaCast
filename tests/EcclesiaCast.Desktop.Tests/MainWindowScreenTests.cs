@@ -165,6 +165,8 @@ public sealed class MainWindowScreenTests
     [InlineData("principal-herramientas-aviso", "TabOverlay", false)]
     [InlineData("principal-herramientas-resaltar", "TabHighlight", false)]
     [InlineData("principal-herramientas-notas", "TabNotes", false)]
+    [InlineData("principal-herramientas-placas", "TabPlates", false)]
+    [InlineData("principal-herramientas-tiempos", "TabTimes", false)]
     [InlineData("principal-herramientas-musica", "TabMusic", false)]
     [InlineData("principal-herramientas-iconos", "TabMusic", true)]
     public void The_text_tools_are_drawn(string name, string tab, bool folded)
@@ -183,6 +185,12 @@ public sealed class MainWindowScreenTests
                 break;
             case "TabNotes":
                 ScreenSamples.MainWindowSamples.ShowNotes(open.Vm);
+                break;
+            case "TabPlates":
+                ScreenSamples.MainWindowSamples.WritePlate(open.Vm);
+                break;
+            case "TabTimes":
+                ScreenSamples.MainWindowSamples.RunTimes(open.Vm);
                 break;
             default:
                 ScreenSamples.MainWindowSamples.LoadAudio(open.Vm);

@@ -16,6 +16,7 @@ public sealed class SignedLabel : DockPanel
     private static readonly (string Sign, string Drawing)[] Signs =
     [
         ("🖼", "PictureSign"),
+        ("🎞", "FilmSign"),
         ("🎨", "PaletteSign"),
         ("📑", "PresentationSign"),
         ("🔇", "MutedSign"),

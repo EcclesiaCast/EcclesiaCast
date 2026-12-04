@@ -271,9 +271,10 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private static object HeaderOf(MenuRow row)
     {
-        // «📑 Abrir como presentación», «🔇 Silenciar la pestaña»: the sign
-        // drawn in the ink of the words, not as a coloured emoji.
-        if (!row.IsName && !row.OnTop && SignedLabel.HasSign(row.Header))
+        // «📑 Abrir como presentación», «🖼 Mi logo»: the sign drawn in the ink
+        // of the words, not as a coloured emoji. Its words are a text of their
+        // own, so a «_» in a name shows too.
+        if (!row.OnTop && SignedLabel.HasSign(row.Header))
             return new SignedLabel { Text = row.Header };
 
         if (!row.IsName && !row.OnTop)
