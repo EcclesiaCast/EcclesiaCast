@@ -209,6 +209,7 @@
         </Style>
     </Window.Styles>
 
+    <Panel>
     <Grid Name="WindowContent" RowDefinitions="Auto,Auto,*,Auto">
 
         <controls:MainMenu Name="OperatorMenu" Grid.Row="0"/>
@@ -824,4 +825,8 @@
             </DockPanel>
         </Border>
     </Grid>
+
+    <!-- ══ Recorrido de bienvenida y tutoriales ══ (la primera vez, y desde Ayuda) -->
+    <controls:WelcomeTourOverlay Name="Tour" IsVisible="False"/>
+    </Panel>
 </Window>

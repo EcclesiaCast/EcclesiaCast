@@ -39,7 +39,7 @@ public sealed partial class MainWindow : Window
         MusicBody.FoldRequested += (_, _) => Toggle(Presentation.Services.MainWindowSettings.AudioListCollapsedKey);
         // Achicadas las herramientas, un clic en una pestaña las vuelve a abrir.
         ToolsTabs.AddHandler(Button.ClickEvent, ToolsTab_Click);
-        AddHandler(KeyDownEvent, OnArrowKey, RoutingStrategies.Tunnel);
+        AddHandler(KeyDownEvent, OnWindowKey, RoutingStrategies.Tunnel);
         AttachLivePointing();
         DataContextChanged += (_, _) => Attach(DataContext as MainViewModel);
 
@@ -112,12 +112,20 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>
-    /// ← and → move the slides, as in WPF's OnPreviewKeyDown; when they belong
-    /// to a box instead is SlideArrows'. Tunnelling, so a list or a button
-    /// does not take them first to move its own focus.
+    /// The keys the window takes before anything under it. While the tour is
+    /// on they are all its own. Otherwise ← and → move the slides, as in WPF's
+    /// OnPreviewKeyDown; when they belong to a box instead is SlideArrows'.
+    /// Tunnelling, so a list or a button does not take them first to move its
+    /// own focus. One handler for both: the order between two is not ours.
     /// </summary>
-    private void OnArrowKey(object? sender, KeyEventArgs e)
+    private void OnWindowKey(object? sender, KeyEventArgs e)
     {
+        if (Tour.IsRunning)
+        {
+            Tour.HandleKey(e);
+            return;
+        }
+
         if (e.Handled || (e.Key != Key.Left && e.Key != Key.Right) || _vm is not { } vm)
             return;
 

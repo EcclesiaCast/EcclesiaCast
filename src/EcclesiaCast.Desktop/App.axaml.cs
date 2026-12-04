@@ -68,6 +68,7 @@ public sealed partial class App : Application
             _services.GetRequiredService<Presentation.Services.MainWindowSettings>(),
             _services.GetRequiredService<Presentation.Services.UiModeChoice>());
         main.AttachDialogs(_services.GetRequiredService<IMainWindowDialogs>());
+        main.AttachTutorialWindows(_services.GetRequiredService<TutorialWindows>().Create);
         screens.Attach(main);
         operatorScreen.Window = main;
         _services.GetRequiredService<AvaloniaClipboardText>().Window = main;
@@ -80,10 +81,11 @@ public sealed partial class App : Application
 
             // With the window on screen, and after it is drawn: what opens by
             // itself waits for the operator, as WPF's ContentRendered does.
-            Dispatcher.UIThread.Post(() => StartupNotices.Show(
+            Dispatcher.UIThread.Post(() => _ = StartupNotices.ShowAsync(
                 settings,
                 () => menus.ShowAbout(firstRun: true),
                 vm.OfferInstalledBiblePackageAsync,
+                main.StartWelcomeTour,
                 () => run.Feedback.AskAfterCrash(run.LastRunCrashed)));
         };
 

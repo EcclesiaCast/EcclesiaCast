@@ -65,28 +65,50 @@ public sealed class ProgramRunTests
     }
 
     [Fact]
-    public void Acerca_de_goes_first_and_only_the_first_time_then_the_package_then_the_crash()
+    public async Task Acerca_de_goes_first_and_only_the_first_time_then_the_package_the_tour_and_the_crash()
     {
         var settings = new MemorySettings();
         var said = new List<string>();
+        var package = new TaskCompletionSource();
 
-        void Start() => StartupNotices.Show(
+        Task Start() => StartupNotices.ShowAsync(
             settings,
             () => said.Add("Acerca de"),
             () =>
             {
                 said.Add("Paquete de Biblias");
-                return new TaskCompletionSource().Task; // never ends: nothing waits for it
+                return package.Task;
             },
+            () => said.Add("Recorrido"),
             () => said.Add("Se cerró mal"));
 
-        Start();
-        Assert.Equal(new[] { "Acerca de", "Paquete de Biblias", "Se cerró mal" }, said);
+        // The first time the tour waits for what the package opens.
+        var first = Start();
+        Assert.Equal(new[] { "Acerca de", "Paquete de Biblias" }, said);
+        package.SetResult();
+        await first.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+        Assert.Equal(new[] { "Acerca de", "Paquete de Biblias", "Recorrido", "Se cerró mal" }, said);
         Assert.Equal("1", settings.Get(AppInfo.AboutSeenKey));
 
+        // After that nothing waits for the package, and there is no tour.
         said.Clear();
-        Start();
+        package = new TaskCompletionSource();
+        Assert.True(Start().IsCompleted);
         Assert.Equal(new[] { "Paquete de Biblias", "Se cerró mal" }, said);
+    }
+
+    [Fact]
+    public void A_tour_that_cannot_start_does_not_stand_in_the_way()
+    {
+        var said = new List<string>();
+
+        var start = StartupNotices.ShowAsync(
+            new MemorySettings(), () => { }, () => Task.CompletedTask,
+            () => throw new InvalidOperationException("sin recorrido"),
+            () => said.Add("Se cerró mal"));
+
+        Assert.True(start.IsCompletedSuccessfully);
+        Assert.Equal(new[] { "Se cerró mal" }, said);
     }
 
     private sealed class MemorySettings : ISettingsStore

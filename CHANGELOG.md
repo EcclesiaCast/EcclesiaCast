@@ -246,6 +246,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Por dentro: lo que hacen en cada paso los tutoriales y el recorrido (qué se ilumina, qué
   pestaña o menú se abre, qué dice la tarjeta, las teclas y cómo queda todo al terminar) lo
   decide ahora una parte común. En Windows se ven igual.
+- La versión de Mac tiene el recorrido de bienvenida (se abre solo la primera vez, y desde
+  Ayuda) y los tutoriales de Ayuda → «Tutoriales», también los tuyos puestos en la carpeta
+  «Tutoriales». Se saltean los pasos sobre lo que en la Mac todavía no está (YouTube, páginas
+  web, imágenes de internet y otra ventana). Algunos textos todavía hablan como en Windows
+  (por ejemplo «Ctrl»).
 
 ## [1.5.0] - 2026-11-26
 

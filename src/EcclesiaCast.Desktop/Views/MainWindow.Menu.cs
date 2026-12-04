@@ -1,6 +1,7 @@
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
 
@@ -72,11 +73,27 @@ public sealed partial class MainWindow
             // «Seguir la canción» is only offered where it can listen
             // (IsListeningAvailable), and the Mac has no ear yet: nothing to open.
             case MenuRequest.Listening:
-            // The tour and the tutorials come in batch 21.
+                break;
             case MenuRequest.WelcomeTour:
+                StartWelcomeTour();
+                break;
             case MenuRequest.HelpMenuOpening:
+                FillTutorials();
                 break;
         }
+    }
+
+    /// <summary>
+    /// Ayuda → «Tutoriales ▸» (<see cref="TutorialMenus"/>), filled when Ayuda
+    /// opens, so a file dropped in the folder shows up at once.
+    /// </summary>
+    private void FillTutorials()
+    {
+        if (_vm is not { } vm)
+            return;
+
+        OperatorMenu.Tutorials.Items.Clear();
+        AddRows(OperatorMenu.Tutorials.Items, TutorialMenus.Rows(vm, StartTutorial));
     }
 
     private void SetUiMode(bool advanced)

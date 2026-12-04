@@ -40,7 +40,7 @@
                       Command="{Binding SearchEverythingCommand}"/>
         </MenuItem>
 
-        <MenuItem Header="_Canciones">
+        <MenuItem Name="MenuSongs" Header="_Canciones">
             <MenuItem Header="Crear canción desde cero…" Command="{Binding NewSongCommand}"
                       ToolTip.Tip="Una canción nueva en blanco, para escribir o pegar la letra"/>
             <Separator/>
@@ -49,7 +49,7 @@
             <MenuItem Header="Importar canciones (.txt, .pro)…" Command="{Binding ImportSongsCommand}"/>
         </MenuItem>
 
-        <MenuItem Header="_Biblias">
+        <MenuItem Name="MenuBibles" Header="_Biblias">
             <MenuItem Header="Bajar Biblias de internet…" Command="{Binding DownloadBiblePackCommand}"
                       ToolTip.Tip="Baja el paquete de Biblias sólo a esta computadora y elegís cuáles agregar."/>
             <Separator/>
@@ -62,7 +62,7 @@
             <MenuItem Header="Importar paquete de Biblias…" Command="{Binding ImportBiblePackageCommand}"/>
         </MenuItem>
 
-        <MenuItem Header="_Fondos">
+        <MenuItem Name="MenuBackgrounds" Header="_Fondos">
             <MenuItem Header="Agregar imágenes, videos, PDF o PowerPoint…" Command="{Binding ImportMediaCommand}"/>
             <Separator/>
             <MenuItem Header="Bajar más fondos de internet…" Command="{Binding DownloadBackgroundPackCommand}"/>
@@ -152,7 +152,7 @@
             <MenuItem Header="Actualizar la lista de pantallas" Command="{Binding RefreshDisplaysCommand}"/>
         </MenuItem>
 
-        <MenuItem Header="_Transmisión">
+        <MenuItem Name="MenuBroadcast" Header="_Transmisión">
             <MenuItem Header="Salida para OBS o vMix…" Command="{Binding OpenBroadcastCommand}"
                       ToolTip.Tip="Las direcciones para pegar en OBS o vMix: la Biblia, las canciones y los anuncios, cada uno en su capa."/>
             <MenuItem Header="Estilos de la transmisión…" Command="{Binding OpenBroadcastStylesCommand}"

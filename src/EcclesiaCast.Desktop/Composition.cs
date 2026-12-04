@@ -175,6 +175,8 @@ public static class Composition
         services.AddSingleton<SettingsDialog>();
         // What the operator's menu opens by itself (Ajustes, Pixabay, Acerca de…).
         services.AddSingleton<IMainWindowDialogs, MainWindowDialogs>();
+        // The windows a tutorial opens beside its card.
+        services.AddSingleton<TutorialWindows>();
 
         // Every other dialog: «Esto todavía no está en la versión de Mac».
         services.AddSingleton<ISongEditor, AvaloniaSongEditor>();
