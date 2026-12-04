@@ -123,7 +123,7 @@ public partial class SlideView : UserControl
     /// <summary>The blue of a text selection, for the words being dragged over on the Live preview.</summary>
     private static readonly Brush SelectionBrush = new SolidColorBrush(Color.FromArgb(0xB0, 0x2F, 0x63, 0xC9));
 
-    private (int Start, int End)? _selection;
+    private TextSpan? _selection;
 
     private const double CanvasWidth = SlideTextFit.CanvasWidth;
     private const double CanvasHeight = SlideTextFit.CanvasHeight;
@@ -586,17 +586,8 @@ public partial class SlideView : UserControl
     /// </summary>
     public TextSpan? PhraseBetween(Point from, Point to)
     {
-        if (SpanBetween(from, to) is not var (start, end))
-            return null;
-
-        var phrase = MainTextShown[start..end];
-        if (!phrase.Any(char.IsLetterOrDigit))
-            return null;
-
-        // The edges are trimmed so a drag that took a space marks the words only.
-        var lead = phrase.Length - phrase.TrimStart().Length;
-        var length = phrase.Trim().Length;
-        return new TextSpan(start + lead, length);
+        var (a, b) = OffsetsAt(from, to);
+        return PointedWords.Marked(MainTextShown, a, b);
     }
 
     /// <summary>
@@ -607,7 +598,8 @@ public partial class SlideView : UserControl
     /// </summary>
     public void ShowSelection(Point from, Point to)
     {
-        var span = SpanBetween(from, to);
+        var (a, b) = OffsetsAt(from, to);
+        var span = PointedWords.Swept(MainTextShown, a, b);
         if (span == _selection)
             return;
 
@@ -628,41 +620,18 @@ public partial class SlideView : UserControl
     private string MainTextShown => string.Concat(MainText.Inlines.OfType<Run>().Select(r => r.Text));
 
     /// <summary>
-    /// Where in the main text the words between two points start and end,
-    /// widened to whole words. Null when neither point is on the text.
+    /// The places of the main text under two points; which words they take is
+    /// <see cref="PointedWords"/>'.
     /// </summary>
-    private (int Start, int End)? SpanBetween(Point from, Point to)
+    private (int? From, int? To) OffsetsAt(Point from, Point to)
     {
-        var text = MainTextShown;
-        if (text.Length == 0)
-            return null;
+        if (MainTextShown.Length == 0)
+            return (null, null);
 
         // Painting a selection rebuilds the text, and finding the letter
         // under the mouse refuses to work until it has been laid out again.
         MainText.UpdateLayout();
-
-        var a = OffsetAt(from);
-        var b = OffsetAt(to);
-        if (a is null && b is null)
-            return null;
-
-        var start = Math.Min(a ?? b!.Value, b ?? a!.Value);
-        var end = Math.Max(a ?? b!.Value, b ?? a!.Value);
-        start = Math.Clamp(start, 0, text.Length);
-        end = Math.Clamp(end, 0, text.Length);
-
-        // A click lands between two letters, or just after the last one.
-        if (start == end && start > 0 && (start == text.Length || !IsWordChar(text[start])))
-            start = end = start - 1;
-
-        while (start > 0 && IsWordChar(text[start - 1]))
-            start--;
-        while (end < text.Length && IsWordChar(text[end]))
-            end++;
-
-        return start < end ? (start, end) : null;
-
-        static bool IsWordChar(char c) => char.IsLetterOrDigit(c) || c is '\'' or '’' or '-';
+        return (OffsetAt(from), OffsetAt(to));
     }
 
     /// <summary>Character offset in the main text under a point, or null off the text.</summary>
@@ -700,8 +669,8 @@ public partial class SlideView : UserControl
 
         // A selection being dragged on the Live preview wins over the marks
         // under it: it shows exactly the words under the mouse.
-        TextSpan? selection = isMain && _selection is var (from, to) && to <= text.Length
-            ? new TextSpan(from, to - from)
+        TextSpan? selection = isMain && _selection is { } swept && swept.End <= text.Length
+            ? swept
             : null;
 
         if (marked.Count == 0 && selection is null)

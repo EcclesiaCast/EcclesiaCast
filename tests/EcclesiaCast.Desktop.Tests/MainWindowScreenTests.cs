@@ -161,13 +161,35 @@ public sealed class MainWindowScreenTests
     /// to their strip of icons: then only as tall as the strip.
     /// </summary>
     [AvaloniaTheory]
-    [InlineData("principal-herramientas-musica", false)]
-    [InlineData("principal-herramientas-iconos", true)]
-    public void The_text_tools_are_drawn(string name, bool folded)
+    [InlineData("principal-herramientas-texto", "TabQuick", false)]
+    [InlineData("principal-herramientas-aviso", "TabOverlay", false)]
+    [InlineData("principal-herramientas-resaltar", "TabHighlight", false)]
+    [InlineData("principal-herramientas-notas", "TabNotes", false)]
+    [InlineData("principal-herramientas-musica", "TabMusic", false)]
+    [InlineData("principal-herramientas-iconos", "TabMusic", true)]
+    public void The_text_tools_are_drawn(string name, string tab, bool folded)
     {
         using var open = new MainWindowTests.OpenWindow();
-        ScreenSamples.MainWindowSamples.LoadAudio(open.Vm);
-        open.Named<RadioButton>("TabMusic").IsChecked = true;
+        switch (tab)
+        {
+            case "TabQuick":
+                ScreenSamples.MainWindowSamples.WriteQuickText(open.Vm);
+                break;
+            case "TabOverlay":
+                ScreenSamples.MainWindowSamples.ShowFootNotice(open.Vm);
+                break;
+            case "TabHighlight":
+                ScreenSamples.MainWindowSamples.WriteHighlight(open.Vm);
+                break;
+            case "TabNotes":
+                ScreenSamples.MainWindowSamples.ShowNotes(open.Vm);
+                break;
+            default:
+                ScreenSamples.MainWindowSamples.LoadAudio(open.Vm);
+                break;
+        }
+
+        open.Named<RadioButton>(tab).IsChecked = true;
         if (folded)
             open.Named<Button>("ToolsCollapseButton").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
 

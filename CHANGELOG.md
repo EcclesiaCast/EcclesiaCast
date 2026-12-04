@@ -229,6 +229,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Por dentro: en la ventana principal de la Mac ya no queda nada provisorio. La barra de medios,
   las herramientas y Música tienen sus imágenes de comparación con Windows y pruebas de que
   están todos los textos y ayudas, y de que las teclas funcionan.
+- En la versión de Mac están las pestañas Texto rápido, Aviso al pie, Resaltar y Notas, como en
+  Windows (⌘+Enter proyecta o muestra lo escrito), y se puede resaltar señalando con el mouse
+  sobre el LIVE: un clic marca la palabra, arrastrar marca la frase, Shift suma otra marca y un
+  clic sobre lo resaltado la saca. Una frase escrita en Resaltar también se pinta cuando la
+  diapositiva la corta en dos renglones.
+- Por dentro: qué palabras se marcan al señalar sobre el LIVE lo decide ahora una parte común.
+  En Windows no cambia nada.
 
 ## [1.5.0] - 2026-11-26
 

@@ -1,0 +1,41 @@
+<!--
+  La pestaña «Texto rápido» de las herramientas de texto (App/MainWindow.xaml):
+  un anuncio a pantalla completa, con el tema de las canciones. Lo que se
+  escribe y lo que hace el botón son de MainViewModel. Ctrl+Enter (⌘+Enter en
+  la Mac) proyecta; Enter solo hace un renglón nuevo.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             x:Class="EcclesiaCast.Desktop.Controls.QuickTextTab"
+             x:DataType="vm:MainViewModel">
+    <DockPanel>
+        <Button Name="QuickTextButton" DockPanel.Dock="Bottom"
+                Content="Proyectar ▶" controls:ShortcutHint.Text="Ctrl+Enter"
+                Theme="{StaticResource AccentButton}"
+                Command="{Binding GoLiveCommand}"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                Margin="12,8,12,12" Padding="10,8"
+                ToolTip.Tip="Manda lo escrito a la pantalla, con el tema de las canciones (teclas Ctrl+Enter)"/>
+        <StackPanel DockPanel.Dock="Top" Margin="12,0,12,10">
+            <TextBlock Text="Tipografía" Foreground="{StaticResource MutedBrush}"
+                       FontSize="11" Margin="0,0,0,4"/>
+            <ComboBox Name="QuickTextFontBox" IsEditable="True" FontSize="12" HorizontalAlignment="Stretch"
+                      ItemsSource="{Binding SystemFonts}"
+                      Text="{Binding QuickTextFont, Mode=TwoWay}"
+                      ToolTip.Tip="Letra del texto rápido. Vacía: la del tema de las canciones."/>
+        </StackPanel>
+        <TextBox Name="QuickTextBox" AcceptsReturn="True" TextWrapping="Wrap"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 Text="{Binding QuickText}"
+                 VerticalContentAlignment="Top"
+                 Margin="12,0,12,0"
+                 Padding="8,6" FontSize="14"
+                 ToolTip.Tip="Escribí un aviso y proyectalo al instante · Enter hace un renglón nuevo, Ctrl+Enter proyecta">
+            <TextBox.KeyBindings>
+                <KeyBinding Gesture="{OnPlatform Ctrl+Enter, macOS=Meta+Enter}" Command="{Binding GoLiveCommand}"/>
+            </TextBox.KeyBindings>
+        </TextBox>
+    </DockPanel>
+</UserControl>

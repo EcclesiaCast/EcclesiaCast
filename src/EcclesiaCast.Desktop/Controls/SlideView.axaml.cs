@@ -24,9 +24,9 @@ namespace EcclesiaCast.Desktop.Controls;
 /// letters comes from the shared <see cref="SlideTextFit"/>, measured with
 /// Avalonia's own engine (<see cref="AvaloniaTextMetrics"/>).
 ///
-/// Left out on purpose, for phase 3 (they belong to the operator): the
-/// selection drawn while dragging over the Live preview (<c>ShowSelection</c>,
-/// <c>PhraseBetween</c>). The logo is framed and filled like a background
+/// The operator points at words over the Live preview with
+/// <c>ShowSelection</c> and <c>PhraseBetween</c>
+/// (SlideView.Pointing.cs). The logo is framed and filled like a background
 /// (<see cref="MediaFraming"/>); a video logo's moving picture comes from the
 /// output's hidden player (<see cref="ProjectedView"/>).
 /// </summary>
@@ -295,6 +295,8 @@ public partial class SlideView : UserControl
 
     private void OnSlideChanged()
     {
+        _selection = null;
+
         // The words on screen leave the way the new ones arrive; a copy of
         // them is taken before the new slide overwrites the text.
         var leaving = AnimateTransitions && State == OutputState.Content ? CopyOfText() : null;
@@ -464,6 +466,12 @@ public partial class SlideView : UserControl
         MainText.TextWrapping = wrapping;
         SecondaryText.TextWrapping = wrapping;
 
+        // The words as written (with their casing): the marks are looked up
+        // in these, even where a wrapped line is broken by hand below. Both
+        // are the same length, so a position means the same letter in either.
+        var writtenMain = main;
+        var writtenSecondary = secondary;
+
         var fit = SlideTextFit.Fit(AvaloniaTextMetrics.Current, Slide, main, secondary, 1.0);
         TextLayer.Margin = new Thickness(fit.Margin.Left, fit.Margin.Top, fit.Margin.Right, fit.Margin.Bottom);
         MainText.FontSize = fit.FontSize;
@@ -493,8 +501,9 @@ public partial class SlideView : UserControl
                     SecondaryText.FontSize, fit.Width, null);
         }
 
-        RenderWithHighlight(MainText, main, isMain: true);
-        RenderWithHighlight(SecondaryText, secondary, isMain: false);
+        _mainText = (writtenMain, main);
+        RenderWithHighlight(MainText, main, writtenMain, isMain: true);
+        RenderWithHighlight(SecondaryText, secondary, writtenSecondary, isMain: false);
 
         // The holder goes too, not just the text: its top margin would leave
         // a gap under every single-version verse.
@@ -512,7 +521,7 @@ public partial class SlideView : UserControl
     private string? Transform(string? text) => SlideTextFit.ApplyCase(text, Style.Case);
 
     /// <summary>The text, with the words of the highlight painted as with a marker pen.</summary>
-    private void RenderWithHighlight(TextBlock target, string? text, bool isMain)
+    private void RenderWithHighlight(TextBlock target, string? text, string? written, bool isMain)
     {
         target.Inlines?.Clear();
         target.Text = null;
@@ -521,8 +530,15 @@ public partial class SlideView : UserControl
 
         // Pointed-at appearances belong to the main text only: their
         // position means nothing in the second version below it.
-        var marked = (Highlight ?? HighlightSet.None).Resolve(text, includeSpans: isMain);
-        if (marked.Count == 0)
+        var marked = (Highlight ?? HighlightSet.None).Resolve(written, includeSpans: isMain);
+
+        // A selection being dragged on the Live preview wins over the marks
+        // under it: it shows exactly the words under the mouse.
+        TextSpan? selection = isMain && _selection is { } swept && swept.End <= text.Length
+            ? swept
+            : null;
+
+        if (marked.Count == 0 && selection is null)
         {
             target.Text = text;
             return;
@@ -535,13 +551,23 @@ public partial class SlideView : UserControl
             cuts.Add(Math.Min(mark.End, text.Length));
         }
 
+        if (selection is { } picked)
+        {
+            cuts.Add(picked.Start);
+            cuts.Add(picked.End);
+        }
+
         var inlines = new InlineCollection();
         var edges = cuts.ToList();
         for (var i = 0; i + 1 < edges.Count; i++)
         {
             var piece = new TextSpan(edges[i], edges[i + 1] - edges[i]);
             var run = new Run(text.Substring(piece.Start, piece.Length));
-            if (marked.Any(m => m.Contains(piece)))
+            if (selection is { } chosen && chosen.Contains(piece))
+            {
+                run.Background = SelectionBrush;
+            }
+            else if (marked.Any(m => m.Contains(piece)))
             {
                 run.Background = HighlightBrush;
                 run.Foreground = Brushes.Black;

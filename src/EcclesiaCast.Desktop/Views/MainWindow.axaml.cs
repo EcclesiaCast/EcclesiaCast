@@ -40,6 +40,7 @@ public sealed partial class MainWindow : Window
         // Achicadas las herramientas, un clic en una pestaña las vuelve a abrir.
         ToolsTabs.AddHandler(Button.ClickEvent, ToolsTab_Click);
         AddHandler(KeyDownEvent, OnArrowKey, RoutingStrategies.Tunnel);
+        AttachLivePointing();
         DataContextChanged += (_, _) => Attach(DataContext as MainViewModel);
 
         // The small copy of the projector's video is written in place: it is

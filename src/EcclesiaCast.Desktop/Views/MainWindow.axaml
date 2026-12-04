@@ -597,8 +597,13 @@
                                         IsVisible="{Binding IsOutputMerged}"/>
                         <controls:AspectFitBox Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
                             <!-- Borde rojo mientras se proyecta -->
+                            <!-- Señalar palabras sobre el LIVE las resalta en la pantalla
+                                 (MainWindow.Pointing.cs); el marco toma el mouse porque
+                                 tiene fondo, esté lo que esté dibujado adentro -->
                             <Border Name="LiveFrame" Classes="live" Classes.on="{Binding IsProjecting}"
-                                    Background="#0B0D12" CornerRadius="4">
+                                    Background="#0B0D12" CornerRadius="4"
+                                    Cursor="Ibeam"
+                                    ToolTip.Tip="Clic en una palabra: se resalta esa en la pantalla · Arrastrá sobre varias: se resalta la frase · Shift: suma otra marca sin sacar las anteriores · Clic otra vez sobre lo resaltado: se quita">
                                 <controls:ProjectedView Name="LiveView"
                                                         Slide="{Binding Projection.Slide}"
                                                         State="{Binding Projection.State}"
@@ -671,6 +676,10 @@
                             </WrapPanel>
                         </DockPanel>
                         <Panel Name="ToolsBody">
+                            <controls:QuickTextTab Name="QuickTextBody" IsVisible="{Binding #TabQuick.IsChecked}"/>
+                            <controls:OverlayTab Name="OverlayBody" IsVisible="{Binding #TabOverlay.IsChecked}"/>
+                            <controls:HighlightTab Name="HighlightBody" IsVisible="{Binding #TabHighlight.IsChecked}"/>
+                            <controls:NotesTab Name="NotesBody" IsVisible="{Binding #TabNotes.IsChecked}"/>
                             <controls:MusicTab Name="MusicBody" IsVisible="{Binding #TabMusic.IsChecked}"/>
                         </Panel>
                     </DockPanel>

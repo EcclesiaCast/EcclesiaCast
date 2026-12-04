@@ -1,0 +1,42 @@
+<!--
+  La pestaña «Notas» (App/MainWindow.xaml): lo que se escribe sale sólo en la
+  pantalla de escenario. Mostrar queda prendido mientras las notas están.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             x:Class="EcclesiaCast.Desktop.Controls.NotesTab"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Styles>
+        <Style Selector="Button.lit">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </UserControl.Styles>
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top"
+                   Theme="{StaticResource LearningHint}"
+                   Text="Sólo se ven en la pantalla de escenario: el guion del predicador, un aviso para la banda. La congregación nunca las ve."
+                   FontSize="11" Foreground="{StaticResource FaintBrush}"
+                   TextWrapping="Wrap" Margin="12,0,12,8"/>
+        <StackPanel Name="StageNotesButtons" DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="12,8,12,12">
+            <Button Name="StageNotesShowButton" Content="Mostrar" Command="{Binding ShowStageNotesCommand}" Padding="16,8"
+                    Theme="{StaticResource DarkButton}" Classes.lit="{Binding IsStageNotesActive}"
+                    ToolTip.Tip="Manda las notas a la pantalla de escenario"/>
+            <Button Content="Quitar" Theme="{StaticResource DarkButton}" Padding="16,8" Margin="6,0,0,0"
+                    Command="{Binding HideStageNotesCommand}"
+                    ToolTip.Tip="Saca las notas del escenario"/>
+        </StackPanel>
+        <TextBox Name="StageNotesBox" AcceptsReturn="True" TextWrapping="Wrap"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 Text="{Binding StageNotesText}"
+                 VerticalContentAlignment="Top"
+                 Margin="12,0,12,0"
+                 Padding="8,6" FontSize="14"
+                 ToolTip.Tip="Ej: los puntos del mensaje, o «cantamos el coro dos veces»">
+            <TextBox.KeyBindings>
+                <KeyBinding Gesture="{OnPlatform Ctrl+Enter, macOS=Meta+Enter}" Command="{Binding ShowStageNotesCommand}"/>
+            </TextBox.KeyBindings>
+        </TextBox>
+    </DockPanel>
+</UserControl>

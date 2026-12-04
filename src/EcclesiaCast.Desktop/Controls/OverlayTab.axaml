@@ -1,0 +1,61 @@
+<!--
+  La pestaña «Aviso al pie» (App/MainWindow.xaml): una franja al pie de la
+  pantalla, encima de todo, con su letra y su tamaño. Mostrar queda prendido
+  mientras la franja está puesta.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             x:Class="EcclesiaCast.Desktop.Controls.OverlayTab"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Styles>
+        <Style Selector="Button.lit">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </UserControl.Styles>
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top"
+                   Theme="{StaticResource LearningHint}"
+                   Text="Aparece en una franja abajo, por encima de todo — incluso con Black puesto."
+                   FontSize="11" Foreground="{StaticResource FaintBrush}"
+                   TextWrapping="Wrap" Margin="12,0,12,8"/>
+        <Grid Name="OverlayStyleRow" DockPanel.Dock="Top" Margin="12,0,12,8" ColumnDefinitions="*,Auto">
+            <StackPanel>
+                <TextBlock Text="Tipografía" Foreground="{StaticResource MutedBrush}"
+                           FontSize="11" Margin="0,0,0,4"/>
+                <ComboBox Name="OverlayFontBox" IsEditable="True" FontSize="12" HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding SystemFonts}"
+                          Text="{Binding OverlayFont, Mode=TwoWay}"
+                          ToolTip.Tip="Letra del aviso. Vacía: Segoe UI."/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                <TextBlock Text="Tamaño" Foreground="{StaticResource MutedBrush}"
+                           FontSize="11" Margin="0,0,0,4"/>
+                <controls:NumericField Name="OverlaySizeField" Minimum="20" Maximum="160" Step="2"
+                                       Value="{Binding OverlayFontSize}"
+                                       ToolTip.Tip="Tamaño de la letra del aviso, de 20 a 160. El de siempre es 54."/>
+            </StackPanel>
+        </Grid>
+        <StackPanel Name="OverlayButtons" DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="12,8,12,12">
+            <Button Name="OverlayShowButton" Content="Mostrar" Command="{Binding ShowOverlayCommand}" Padding="16,8"
+                    Theme="{StaticResource DarkButton}" Classes.lit="{Binding IsOverlayActive}"
+                    ToolTip.Tip="Pone la franja en pantalla"/>
+            <Button Content="Quitar" Theme="{StaticResource DarkButton}" Padding="16,8" Margin="6,0,0,0"
+                    Command="{Binding HideOverlayCommand}"
+                    ToolTip.Tip="Saca la franja del aviso"/>
+        </StackPanel>
+        <TextBox Name="OverlayTextBox" AcceptsReturn="True" TextWrapping="Wrap"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 Text="{Binding OverlayText}"
+                 VerticalContentAlignment="Top"
+                 Margin="12,0,12,0"
+                 Padding="8,6" FontSize="14"
+                 ToolTip.Tip="Ej: «el auto ABC 123 está con las luces prendidas»">
+            <TextBox.KeyBindings>
+                <KeyBinding Gesture="{OnPlatform Ctrl+Enter, macOS=Meta+Enter}" Command="{Binding ShowOverlayCommand}"/>
+            </TextBox.KeyBindings>
+        </TextBox>
+    </DockPanel>
+</UserControl>
