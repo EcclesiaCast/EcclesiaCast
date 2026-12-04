@@ -284,8 +284,8 @@ public sealed partial class WelcomeTourOverlay : UserControl
 
         TitleText.Text = step.Title;
         BodyText.Text = step.Text;
+        // Empty, it keeps its margin: the card is spaced as in Windows.
         PictureHost.Content = step.Picture is { } picture ? TutorialPicture.Create(picture) : null;
-        PictureHost.IsVisible = PictureHost.Content is not null;
         NextButton.Content = card.Next;
         BackButton.IsVisible = card.ShowBack;
         SkipButton.Content = card.Skip;

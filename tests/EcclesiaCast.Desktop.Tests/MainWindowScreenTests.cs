@@ -31,6 +31,22 @@ public sealed class MainWindowScreenTests
         Assert.Equal(1280, size.Width);
     }
 
+    /// <summary>The whole window with the greeting of the welcome tour over it.</summary>
+    [AvaloniaFact]
+    public void The_welcome_tour_is_drawn()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        open.Window.Width = 1280;
+        open.Window.Height = Height;
+        ScreenBenchTests.Settle();
+
+        open.Window.StartWelcomeTour();
+        ScreenBenchTests.Settle();
+
+        var size = ScreenBenchTests.Save(open.Window.CaptureRenderedFrame()!, "principal-recorrido");
+        Assert.Equal(1280, size.Width);
+    }
+
     [AvaloniaFact]
     public void The_top_bar_is_drawn()
     {
