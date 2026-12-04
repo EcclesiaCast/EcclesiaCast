@@ -90,6 +90,11 @@
         <Style Selector="Button.media.selected Border.card">
             <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
         </Style>
+        <!-- Escondidas desde acá y no en el elemento: un valor puesto en el
+             elemento le gana a los estilos y no se verían nunca -->
+        <Style Selector="Border.picked, Border.onair">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
         <Style Selector="Button.media.selected Border.picked">
             <Setter Property="IsVisible" Value="True"/>
         </Style>
@@ -280,11 +285,11 @@
                                                   HorizontalAlignment="Center" VerticalAlignment="Center"
                                                   IsVisible="{Binding Type, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static media:MediaType.Video}}"/>
                                         <!-- Elegida: borde y fondo de acento (distinto del borde fino del mouse encima) -->
-                                        <Border Classes="picked" IsVisible="False" IsHitTestVisible="False"
+                                        <Border Classes="picked" IsHitTestVisible="False"
                                                 CornerRadius="3" Background="#552F63C9"
                                                 BorderBrush="{StaticResource AccentBrush}" BorderThickness="2"/>
                                         <!-- En pantalla ahora: borde rojo -->
-                                        <Border Classes="onair" IsVisible="False" IsHitTestVisible="False"
+                                        <Border Classes="onair" IsHitTestVisible="False"
                                                 CornerRadius="3"
                                                 BorderBrush="{StaticResource LiveBrush}" BorderThickness="2"/>
                                         <!-- Se reproduce por internet: sin conexión no anda -->

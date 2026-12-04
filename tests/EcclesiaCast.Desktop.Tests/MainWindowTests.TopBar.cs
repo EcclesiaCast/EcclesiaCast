@@ -75,7 +75,20 @@ public sealed partial class MainWindowTests
         Dispatcher.UIThread.RunJobs();
         Assert.False(open.Vm.IsProjecting);
         Assert.Equal("Poner en vivo", text.Text);
-        Assert.True(goLive.GetLogicalDescendants().OfType<Avalonia.Controls.Shapes.Ellipse>().Single().IsVisible);
+        var dot = goLive.GetLogicalDescendants().OfType<Avalonia.Controls.Shapes.Ellipse>().Single();
+        var dish = goLive.GetLogicalDescendants().OfType<PathIcon>().Single(i => i.Name == "DishIcon");
+        Assert.True(dot.IsVisible);
+        Assert.False(dish.IsVisible);
+
+        // With «only the stream» the dish takes the place of the red dot.
+        var screen = open.Vm.SelectedDisplay;
+        open.Vm.SelectedDisplay = open.Vm.Displays.Single(d => d.BroadcastOnly);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal("Salir al aire en la transmisión", text.Text);
+        Assert.False(dot.IsVisible);
+        Assert.True(dish.IsVisible);
+        open.Vm.SelectedDisplay = screen;
+        Dispatcher.UIThread.RunJobs();
 
         var black = open.Named<Border>("TopBar").GetLogicalDescendants().OfType<Button>().First(b => Equals(b.Content, "Black"));
         Assert.DoesNotContain("lit", black.Classes);

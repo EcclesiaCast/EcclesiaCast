@@ -910,6 +910,10 @@ que usa también WPF: `PointedWords`, `NamePlateMenus`, `TourDirector` (con
   `SourceChoices`): se ponen iguales.
 - Un `ContentControl` vacío con margen ocupa ese margen, como en WPF: esconderlo
   deja la tarjeta distinta.
+- **Un valor puesto en el elemento le gana a los estilos.** Si un estilo lo tiene
+  que cambiar (`IsVisible` según una clase), el valor de arranque va en otro
+  estilo, no en el elemento. Pasaba con las marcas de las tarjetas de Medios y
+  con la antena de «Salir al aire»: las pruebas miraban la clase y no si se veía.
 - En las pruebas sin pantalla, lo que está debajo del alto de la ventana no existe
   en una lista: agrandar la ventana antes de buscarlo o clickearlo.
 - **Una palabra resaltada y un renglón cortado a mano:** lo resaltado se busca

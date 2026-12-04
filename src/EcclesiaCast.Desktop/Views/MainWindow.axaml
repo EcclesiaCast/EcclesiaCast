@@ -185,6 +185,11 @@
         <Style Selector="Button.golive.broadcast TextBlock#GoLiveText">
             <Setter Property="Text" Value="Salir al aire en la transmisión"/>
         </Style>
+        <!-- La antena se esconde desde acá: puesto en el elemento le ganaría
+             a los estilos y no se vería nunca -->
+        <Style Selector="Button.golive PathIcon#DishIcon">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
         <Style Selector="Button.golive.broadcast Ellipse#LiveDot">
             <Setter Property="IsVisible" Value="False"/>
         </Style>
@@ -344,7 +349,7 @@
                             <Ellipse Name="LiveDot" Width="11" Height="11" Fill="{StaticResource LiveBrush}"
                                      VerticalAlignment="Center" Margin="0,0,8,0"/>
                             <PathIcon Name="DishIcon" Data="{StaticResource DishSign}" Width="13" Height="13"
-                                      Margin="0,0,8,0" IsVisible="False"/>
+                                      Margin="0,0,8,0"/>
                             <TextBlock Name="GoLiveText" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>

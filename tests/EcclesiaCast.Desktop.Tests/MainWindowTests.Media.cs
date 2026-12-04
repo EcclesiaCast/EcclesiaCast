@@ -75,10 +75,21 @@ public sealed partial class MainWindowTests
 
         Assert.Contains("onair", open.Named<Border>("MediaPanel").Classes);
 
+        // And it is seen: the red frame on the one on the screen, the accent
+        // fill on the picked ones.
+        Assert.True(Mark("Olas", "onair"));
+        Assert.False(Mark("Olas", "picked"));
+        Assert.True(Mark("Montañas", "picked"));
+        Assert.False(Mark("Montañas", "onair"));
+
         // They look again when what is picked changes.
         open.Vm.ClearMediaSelection();
         Dispatcher.UIThread.RunJobs();
         Assert.DoesNotContain("selected", MediaCardOf(open, "Montañas").Classes);
+        Assert.False(Mark("Montañas", "picked"));
+
+        bool Mark(string card, string mark) => MediaCardOf(open, card).GetVisualDescendants()
+            .OfType<Border>().Single(b => b.Classes.Contains(mark)).IsVisible;
     }
 
     [AvaloniaFact]

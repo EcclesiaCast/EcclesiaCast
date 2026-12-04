@@ -250,6 +250,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   «Tutoriales». Se saltean los pasos sobre lo que en la Mac todavía no está (YouTube, páginas
   web, imágenes de internet y otra ventana). Algunos textos todavía hablan como en Windows
   (por ejemplo «Ctrl»).
+- En la versión de Mac, las tarjetas de Medios ahora muestran el borde rojo en la que está en
+  pantalla y el relleno azul en las elegidas, y el botón «Salir al aire en la transmisión»
+  muestra su antena.
 
 ## [1.5.0] - 2026-11-26
 
