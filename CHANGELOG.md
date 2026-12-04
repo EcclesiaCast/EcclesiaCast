@@ -5,8 +5,20 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- **Buscar archivos que faltan** (Archivo → Buscar archivos que faltan…): si la biblioteca no
+  encuentra imágenes, videos o música, elegís una carpeta o un pendrive y EcclesiaCast los busca
+  por su nombre, también en las carpetas que tenga adentro. Sirve para las copias viejas y para
+  cuando movés tus archivos de lugar.
+
 ### Corregido
 
+- **La copia de seguridad ahora lleva las imágenes, los videos y la música.** Antes guardaba sólo
+  la lista: restaurada en otra computadora, los medios aparecían con su nombre pero vacíos. Al
+  guardar elegís qué pestañas de medios van (y logos, música y fondos de los temas), con lo que
+  pesa cada una. Al restaurar, los archivos quedan en la carpeta «medios» de EcclesiaCast. Si
+  falta alguno, el programa avisa y ofrece buscarlo. Las copias hechas antes se siguen abriendo.
 - **El historial de versículos muestra los libros en el idioma de cada Biblia.** Un versículo leído
   en una Biblia italiana aparece como «Giovanni 3:16», no «Juan 3:16». Si esa Biblia ya no está
   instalada, se muestra el nombre en español.

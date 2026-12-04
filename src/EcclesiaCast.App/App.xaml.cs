@@ -139,6 +139,12 @@ public partial class App : Application
         using (var db = new AppDbContext(dbPath))
             db.Database.Migrate();
 
+        // A copy made on another computer may point at pictures and videos
+        // that are not here (an old copy without its files, or tabs left out
+        // of it): say so now, while nothing is showing them yet.
+        if (restore.Restored)
+            BackupDialogService.FindMissingFiles(dbPath, afterRestore: true);
+
         // Temas iniciales (Canciones y Biblia) en la primera ejecución.
         // What has been in the trash for more than 30 days goes for good.
         var purgeLimit = EcclesiaCast.Core.Songs.TrashPolicy.PurgeLimit(DateTime.UtcNow);
