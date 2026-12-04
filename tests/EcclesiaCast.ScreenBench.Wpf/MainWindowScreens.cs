@@ -66,6 +66,45 @@ internal static class MainWindowScreens
         yield return ("principal-medios-vacia", () => Media(MainWindowSamples.OpenEmptyMediaTab), MediaWidth);
         yield return ("principal-herramientas-musica", () => Tools(folded: false), RightWidth);
         yield return ("principal-herramientas-iconos", () => Tools(folded: true), RightWidth);
+        // Batch 21c: the other six tabs of the text tools, and the welcome tour.
+        yield return ("principal-herramientas-texto", () => Tool("TabQuick", MainWindowSamples.WriteQuickText), RightWidth);
+        yield return ("principal-herramientas-aviso", () => Tool("TabOverlay", MainWindowSamples.ShowFootNotice), RightWidth);
+        yield return ("principal-herramientas-placas", () => Tool("TabPlates", MainWindowSamples.WritePlate), RightWidth);
+        yield return ("principal-herramientas-resaltar", () => Tool("TabHighlight", MainWindowSamples.WriteHighlight), RightWidth);
+        yield return ("principal-herramientas-notas", () => Tool("TabNotes", MainWindowSamples.ShowNotes), RightWidth);
+        yield return ("principal-herramientas-tiempos", () => Tool("TabTimes", MainWindowSamples.RunTimes), RightWidth);
+        yield return ("principal-recorrido", Tour, 1280);
+    }
+
+    /// <summary>One tab of the text tools, with what the sample writes in it.</summary>
+    private static FrameworkElement Tool(string tab, Action<MainViewModel> set) =>
+        Block("ToolsPanel", ToolsHeight, set, songs: true,
+            window: w => ((RadioButton)w.FindName(tab)).IsChecked = true);
+
+    /// <summary>
+    /// The whole window with the greeting of the welcome tour over it. The
+    /// content is laid out first (the tour measures it) and the tour is then
+    /// started as the program does: what it leaves in the queue (the keyboard,
+    /// a second look) is never run here.
+    /// </summary>
+    private static FrameworkElement Tour()
+    {
+        var window = Window();
+        var content = DialogScreens.Take(window, 800 - TitleBar);
+        var host = new Border
+        {
+            Width = 1280,
+            Child = content,
+            Background = (Brush)Application.Current.Resources["BgBrush"],
+        };
+        TextElement.SetFontFamily(host, new FontFamily("Segoe UI"));
+        TextElement.SetFontSize(host, 12);
+        host.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        host.Arrange(new Rect(host.DesiredSize));
+        host.UpdateLayout();
+        window.StartWelcomeTour();
+        host.UpdateLayout();
+        return host;
     }
 
     /// <summary>The media bar spans the library and the slides (270 + 6 + 658), at this height.</summary>

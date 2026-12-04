@@ -133,6 +133,8 @@ internal sealed class MainWindowSamples : IDisposable
         var media = mediaRepository.Add(new MediaItem { Name = "Olas", Path = video, Type = MediaType.Video });
         FillMediaBar(mediaRepository);
 
+        FillTextTools();
+
         var playlists = new PlaylistRepository(Database);
         playlists.Save(new Playlist
         {
@@ -229,6 +231,71 @@ internal sealed class MainWindowSamples : IDisposable
         vm.AudioDurationSeconds = 245;
         vm.AudioPositionSeconds = 72;
         vm.AudioTimeText = AudioTime;
+    }
+
+    // ── Las herramientas de texto (tanda 21c) ──────────────────────
+
+    /// <summary>The two name plates kept in the list.</summary>
+    public static readonly IReadOnlyList<NamePlate> Plates =
+    [
+        new NamePlate("Pastor Juan Pérez", "Predicación"),
+        new NamePlate("María González", "Alabanza"),
+    ];
+
+    /// <summary>The parts of the meeting: three sections.</summary>
+    public static readonly IReadOnlyList<MeetingSection> Sections =
+    [
+        new MeetingSection("Alabanza", 25),
+        new MeetingSection("Anuncios", 5),
+        new MeetingSection("Prédica", 40),
+    ];
+
+    /// <summary>The clocks of the picture: written by hand, so both benches say the same.</summary>
+    public const string SectionTime = "3:42";
+
+    public const string StopwatchTime = "28:17";
+
+    private void FillTextTools()
+    {
+        Settings.Set(NamePlateList.SettingKey, NamePlateList.ToSetting(Plates));
+        Settings.Set("times.sections", MeetingPlan.Serialize(Sections));
+    }
+
+    /// <summary>A notice written in «Texto rápido».</summary>
+    public static void WriteQuickText(MainViewModel vm) =>
+        vm.QuickText = "Reunión de oración\nmiércoles a las 20";
+
+    /// <summary>An announcement on the screen, so «Mostrar» is lit.</summary>
+    public static void ShowFootNotice(MainViewModel vm)
+    {
+        vm.OverlayText = "El auto ABC 123 está con las luces prendidas";
+        vm.ShowOverlayCommand.Execute(null);
+    }
+
+    /// <summary>A name written in the two lines of «Placas», ready to show.</summary>
+    public static void WritePlate(MainViewModel vm)
+    {
+        vm.NamePlateName = "Ana Ruiz";
+        vm.NamePlateRole = "Anuncios";
+    }
+
+    /// <summary>Two words to paint over what is projected.</summary>
+    public static void WriteHighlight(MainViewModel vm) => vm.HighlightText = "Dios; cielos";
+
+    /// <summary>Notes on the stage screen, so their «Mostrar» is lit.</summary>
+    public static void ShowNotes(MainViewModel vm)
+    {
+        vm.StageNotesText = "Cantamos el coro dos veces\nDespués, la ofrenda";
+        vm.ShowStageNotesCommand.Execute(null);
+    }
+
+    /// <summary>The first section counting and the stopwatch of the service too.</summary>
+    public static void RunTimes(MainViewModel vm)
+    {
+        vm.IsSectionRunning = true;
+        vm.SectionClockText = SectionTime;
+        vm.IsStopwatchRunning = true;
+        vm.StopwatchText = StopwatchTime;
     }
 
     private static string TestMediaFolder()
