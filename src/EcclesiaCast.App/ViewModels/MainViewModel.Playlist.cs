@@ -708,6 +708,7 @@ public sealed partial class MainViewModel
                 GoLiveSlide(PreviewSlideIndex);
             else if (Slides.FirstOrDefault(s => s.JumpTarget is null) is { } first)
                 GoLiveSlide(first.Index);
+            RememberLiveVerse(LiveSlideIndex);
         }
     }
 }

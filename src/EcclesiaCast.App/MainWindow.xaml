@@ -3196,7 +3196,7 @@
                                                                 <DockPanel>
                                                                     <Image DockPanel.Dock="Left" Width="64" Height="36" Stretch="UniformToFill"
                                                                            Margin="0,0,6,0" VerticalAlignment="Center"
-                                                                           Source="{Binding ThumbnailUrl}"/>
+                                                                           services:WebPictures.Url="{Binding ThumbnailUrl}"/>
                                                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                                                         <Button Content="▶" FontSize="11" Padding="7,3" Style="{StaticResource AccentButton}"
                                                                                 Command="{Binding DataContext.ListenYouTubeResultCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"

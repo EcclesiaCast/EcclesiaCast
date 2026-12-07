@@ -2,8 +2,8 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
-using System.Windows.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.App.Services;
 using EcclesiaCast.App.ViewModels;
 using EcclesiaCast.Core.Media;
 
@@ -17,20 +17,9 @@ public sealed partial class PixabayCard : ObservableObject
         Hit = hit;
         AlreadyHave = alreadyHave;
 
-        // The picture is read from Pixabay in the background; the card is
-        // there at once and fills in when it arrives.
-        var thumb = new BitmapImage();
-        thumb.BeginInit();
-        thumb.UriSource = new Uri(hit.Thumbnail);
-        thumb.DecodePixelWidth = 320;
-        thumb.CacheOption = BitmapCacheOption.OnLoad;
-        thumb.EndInit();
-        Thumb = thumb;
     }
 
     public PixabayHit Hit { get; }
-
-    public BitmapImage Thumb { get; }
 
     public bool AlreadyHave { get; }
 
@@ -158,6 +147,12 @@ public partial class PixabayWindow : Window
         if (chosen.Count == 0 || _busy)
             return;
 
+        if (DiskSpaceWarning.Check() is { } lowSpace)
+        {
+            Notice.Show(lowSpace, "Queda poco espacio en el disco", NoticeKind.Warning);
+            return;
+        }
+
         SetBusy(true, "Bajando…");
         _work = new CancellationTokenSource();
         try
@@ -171,7 +166,7 @@ public partial class PixabayWindow : Window
             {
                 (0, 0) => "Ya los tenías todos.",
                 (_, 0) => $"Listo: {added} en la pestaña «{_vm.SelectedMediaTab}».",
-                (0, _) => "No se pudo bajar. Revisá la conexión y probá de nuevo.",
+                (0, _) => "No se pudo bajar. Revisá la conexión y el espacio en el disco.",
                 _ => $"Se agregaron {added}; {failed} no se pudieron bajar.",
             };
         }

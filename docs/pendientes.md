@@ -253,7 +253,7 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
 
 ### Fallas del formulario para arreglar (7/12/2026)
 
-- [ ] **Se cierra al buscar fondos en Pixabay** (1.6.0, dos respuestas de la misma PC). Muy
+- [x] **Se cierra al buscar fondos en Pixabay** (hecho el 7/12, falta probar) (1.6.0, dos respuestas de la misma PC). Muy
   probablemente el disco lleno (no reproducido; un antivirus o un permiso darían lo mismo): las
   miniaturas las baja WPF (`BitmapImage` con dirección de internet) a un archivo temporal, y si no
   puede escribirlo el error no lo atrapa nadie. Arreglo:
@@ -262,18 +262,18 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
   - `FeedbackCoordinator.Start` cortado a la mitad deja `_startedAt` vacío y al salir suma unos
     1.065 millones de minutos de uso.
 
-- [ ] **No entra en una pantalla de 1366×768** (formulario 4/12, 1.6.0; el código de instalación es
+- [x] **No entra en una pantalla de 1366×768** (hecho el 7/12, falta probar) (formulario 4/12, 1.6.0; el código de instalación es
   el de la Iglesia de Cristo en Sevilla). La ventana abre en 1280×800 centrada y la barra con
   minimizar, maximizar y cerrar queda afuera. Si no entra (también un tamaño guardado en otro
   monitor), abrir maximizada; revisar el alto mínimo de 640 para Windows al 125 %. No probado en
   una pantalla así. Mientras tanto: Windows + flecha arriba.
-- [ ] **La playlist se vuelve a plegar** cada vez que se entra a la Biblia en grilla o en su
+- [x] **La playlist se vuelve a plegar** (hecho el 7/12, falta probar) cada vez que se entra a la Biblia en grilla o en su
   sección (misma respuesta). Recordar lo que elige el operador: si la reabre, que no se pliegue
   más sola.
   - En el mismo resumen hay «VLC no pudo reproducir el video de fondo» (×2): falta el registro
     del 4/12 para saber cuál.
 
-- [ ] **El historial de versículos no guarda todos** (una amiga de Alexis). Hoy es a propósito:
+- [x] **El historial de versículos no guarda todos** (hecho el 7/12, falta probar) (una amiga de Alexis). Hoy es a propósito:
   los clics en las tarjetas y las flechas no entran (`RememberVerse`). Que un clic entre siempre, y
   con las flechas sólo el que queda unos segundos en pantalla.
 

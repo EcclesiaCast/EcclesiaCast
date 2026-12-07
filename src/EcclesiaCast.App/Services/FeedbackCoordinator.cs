@@ -17,7 +17,8 @@ public static class FeedbackCoordinator
     private static ISettingsStore? _settings;
     private static UsageStats? _stats;
     private static string _dataDir = "";
-    private static DateTime _startedAt;
+    // Never empty: a Start cut short must not count the minutes since year 1.
+    private static DateTime _startedAt = DateTime.Now;
 
     /// <summary>
     /// Set before the program closes itself to update or to restore a copy:
@@ -30,8 +31,8 @@ public static class FeedbackCoordinator
         _settings = settings;
         _dataDir = dataDir;
         _stats = new UsageStats(settings);
-        _stats.RecordStart();
         _startedAt = DateTime.Now;
+        _stats.RecordStart();
     }
 
     /// <summary>The previous run did not end on its own; it goes in the usage summary all session long.</summary>

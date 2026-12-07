@@ -243,6 +243,9 @@ public partial class App : Application
         {
             splash.Close();
 
+            if (DiskSpaceWarning.Check() is { } lowSpace)
+                Notice.Show(lowSpace, "Queda poco espacio en el disco", NoticeKind.Warning);
+
             // Once, the first time the program ever opens.
             var firstRun = OneTimeNotice.ShouldShow(settings, AboutSeenKey);
             if (firstRun)

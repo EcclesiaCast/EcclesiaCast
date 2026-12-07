@@ -179,10 +179,25 @@ public partial class MainWindow : Window
                 WindowState = WindowState.Maximized;
         }
 
+        FitToScreen();
+
         Closing += (_, _) => SaveLayout();
 
         // After the layout is saved, so a long answer cannot lose it.
         Closing += (_, _) => Services.FeedbackCoordinator.AskOnClosing(this);
+    }
+
+    /// <summary>The default size, or one saved on a bigger monitor, may not fit this screen.</summary>
+    private void FitToScreen()
+    {
+        var area = SystemParameters.WorkArea;
+        var fit = Core.Displays.WindowFit.For(Width, Height, MinWidth, MinHeight, area.Width, area.Height);
+        MinWidth = fit.MinWidth;
+        MinHeight = fit.MinHeight;
+        Width = fit.Width;
+        Height = fit.Height;
+        if (fit.Maximize)
+            WindowState = WindowState.Maximized;
     }
 
     private double? ReadDouble(string key) =>

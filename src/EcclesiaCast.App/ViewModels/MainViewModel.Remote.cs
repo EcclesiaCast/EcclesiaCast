@@ -491,7 +491,7 @@ public sealed partial class MainViewModel
                 // A background or an announcement picked on the phone goes on screen like a click on its card.
                 ProjectMedia(chosen);
                 break;
-            case "slide" when index is int slide: GoLiveSlide(slide); break;
+            case "slide" when index is int slide: GoLiveSlide(slide); RememberLiveVerse(slide); break;
             case "presentation" when index is int shown:
                 // The phone opens it on the computer: the pages come back with the next poll.
                 if (PresentationsForRemote() is var offered && shown >= 0 && shown < offered.Count)

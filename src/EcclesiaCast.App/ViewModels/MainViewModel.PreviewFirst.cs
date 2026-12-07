@@ -73,6 +73,7 @@ public sealed partial class MainViewModel
             return false;
 
         GoLiveSlide(slide.Index);
+        RememberLiveVerse(slide.Index);
         return true;
     }
 

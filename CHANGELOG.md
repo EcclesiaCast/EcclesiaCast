@@ -11,6 +11,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   en una Biblia italiana aparece como «Giovanni 3:16», no «Juan 3:16». Si esa Biblia ya no está
   instalada, se muestra el nombre en español.
 - **El botón «Apagar salida» dice «Esc»,** no «Esc ×2»: alcanza con un toque.
+- **Ya no se cierra al buscar fondos en Pixabay** cuando no puede escribir en el disco: las
+  miniaturas (también las de YouTube) se bajan a memoria. Si queda poco espacio, el programa avisa
+  al abrirse y antes de bajar un fondo.
+- **En pantallas chicas (1366×768, o con Windows al 125 %) la ventana abre maximizada,** con
+  minimizar y cerrar a la vista.
+- **La playlist no se vuelve a plegar sola** si la abrís con la Biblia en grilla.
+- **El historial de versículos guarda también los que proyectás con un clic.** Con las flechas,
+  entran los que quedan en pantalla unos segundos.
 
 ## [1.6.0] - 2026-12-02
 

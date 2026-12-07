@@ -1,4 +1,5 @@
 <Window x:Class="EcclesiaCast.App.Views.PixabayWindow"
+        xmlns:services="clr-namespace:EcclesiaCast.App.Services"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Buscar fondos en Pixabay"
@@ -134,7 +135,7 @@
                                         <StackPanel>
                                             <Grid Height="126" ClipToBounds="True">
                                                 <Border CornerRadius="5" Background="#0B0D12"/>
-                                                <Image Source="{Binding Thumb}" Stretch="UniformToFill"/>
+                                                <Image services:WebPictures.Url="{Binding Hit.Thumbnail}" Stretch="UniformToFill"/>
                                                 <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="6"
                                                         Background="#CC08142A" CornerRadius="4" Padding="6,2"
                                                         Visibility="{Binding HasDuration, Converter={StaticResource BoolToVis}}">

@@ -158,16 +158,17 @@ public sealed class FramedMediaPreview : Grid
         _picture.Source = PreviewBitmaps.Get(path, decode);
         _picture.Visibility = _picture.Source is null ? Visibility.Collapsed : Visibility.Visible;
 
-        // A poster still downloading has no shape yet; it is laid out again
-        // when it arrives.
-        if (_picture.Source is BitmapSource { IsDownloading: true } downloading)
-            downloading.DownloadCompleted += (_, _) =>
-            {
-                if (ReferenceEquals(_picture.Source, downloading))
-                    Reframe();
-            };
-
         Reframe();
+
+        // A poster from the internet (YouTube) is drawn when it arrives.
+        if (_picture.Source is null && path is not null && WebPictures.IsWeb(path))
+            _ = RefreshWhenDownloaded(path);
+    }
+
+    private async Task RefreshWhenDownloaded(string url)
+    {
+        if (await WebPictures.LoadAsync(url) is not null && PathFor(Media, UseOriginal) == url)
+            Refresh();
     }
 
     /// <summary>Everything that depends on the size or on the framing numbers, not on which file it is.</summary>
@@ -372,21 +373,17 @@ internal static class PreviewBitmaps
         if (string.IsNullOrWhiteSpace(path))
             return null;
 
-        // YouTube posters are remote: WPF downloads and caches them itself,
-        // and they cannot be frozen until they arrive.
-        var remote = path.StartsWith("http", StringComparison.OrdinalIgnoreCase);
+        // YouTube posters are remote: only what has been downloaded already.
+        if (WebPictures.IsWeb(path))
+            return WebPictures.Get(path);
 
-        long stamp = 0;
-        if (!remote)
-        {
-            // One stat gives both "is it there" and "did it change": an
-            // imported page that is drawn again at a better quality keeps its
-            // name but must not keep its old picture.
-            var info = new FileInfo(path);
-            if (!info.Exists)
-                return null;
-            stamp = info.LastWriteTimeUtc.Ticks;
-        }
+        // One stat gives both "is it there" and "did it change": an imported
+        // page that is drawn again at a better quality keeps its name but must
+        // not keep its old picture.
+        var info = new FileInfo(path);
+        if (!info.Exists)
+            return null;
+        var stamp = info.LastWriteTimeUtc.Ticks;
 
         var key = (path, stamp, decodeWidth);
         if (Cache.TryGetValue(key, out var weak) && weak.TryGetTarget(out var cached))
@@ -397,7 +394,7 @@ internal static class PreviewBitmaps
             var bitmap = new BitmapImage();
             bitmap.BeginInit();
             bitmap.UriSource = new Uri(path);
-            bitmap.CacheOption = remote ? BitmapCacheOption.Default : BitmapCacheOption.OnLoad;
+            bitmap.CacheOption = BitmapCacheOption.OnLoad;
             if (decodeWidth > 0)
                 bitmap.DecodePixelWidth = decodeWidth;
             bitmap.EndInit();
