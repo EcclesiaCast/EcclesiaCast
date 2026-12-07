@@ -134,6 +134,8 @@ Se ven en el [panel](#el-panel). La dirección de antes sigue funcionando:
   Es el número que más se parece a «iglesias que lo usaron en el culto».
 - **Toda la semana:** las que proyectaron algún día.
 - **Nuevas:** las que proyectaron por primera vez esa semana.
+- **Volvieron:** de las que proyectaron el fin de semana anterior, cuántas
+  proyectaron también este (número y porcentaje).
 
 También **por país**: cuántas instalaciones avisaron desde cada uno, en las
 últimas 4 semanas y desde el principio (cada una cuenta en el último país

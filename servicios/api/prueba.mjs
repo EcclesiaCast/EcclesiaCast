@@ -104,8 +104,8 @@ for (const [dia, inst] of filas)
   sqlite.prepare("INSERT INTO uso (dia, instalacion, version, pais) VALUES (?, ?, '1.4.0', ?)").run(dia, inst, inst === uno ? "UY" : "MX");
 const datos = await (await ver("?clave=secreto&formato=json")).json();
 assert.deepEqual(datos.semanas, [
-  { semana: "2026-11-16", en_la_semana: 2, en_el_fin_de_semana: 1, nuevas: 0 },
-  { semana: "2026-11-09", en_la_semana: 2, en_el_fin_de_semana: 2, nuevas: 2 },
+  { semana: "2026-11-16", en_la_semana: 2, en_el_fin_de_semana: 1, nuevas: 0, volvieron: 1, volvieron_porcentaje: 50 },
+  { semana: "2026-11-09", en_la_semana: 2, en_el_fin_de_semana: 2, nuevas: 2, volvieron: null, volvieron_porcentaje: null },
 ]);
 // Por país: cada instalación cuenta una vez. Las fechas de la prueba son
 // fijas, así que «últimas 4 semanas» depende del día en que se corre.
@@ -130,6 +130,7 @@ assert.deepEqual(datos.paises.map((p) => [p.pais, p.nombre, p.instalaciones]),
 
 const html = await (await ver("?clave=secreto")).text();
 assert.match(html, /Sábado o domingo/);
+assert.match(html, /<td>1 \(50 %\)<\/td>/);
 assert.match(html, /Por país/);
 assert.match(html, /Uruguay/);
 
