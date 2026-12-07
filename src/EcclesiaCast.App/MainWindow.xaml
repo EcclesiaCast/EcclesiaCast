@@ -303,6 +303,8 @@
             <MenuItem Header="_Archivo">
                 <MenuItem Header="Guardar una copia de la biblioteca…" Command="{Binding SaveBackupCommand}"/>
                 <MenuItem Header="Restaurar desde una copia…" Command="{Binding RestoreBackupCommand}"/>
+                <MenuItem Header="Buscar archivos que faltan…" Command="{Binding FindMissingFilesCommand}"
+                          ToolTip="Imágenes, videos o música que la biblioteca no encuentra: se buscan por su nombre en la carpeta que elijas."/>
                 <Separator/>
                 <MenuItem Header="Ajustes…" InputGestureText="Ctrl+," Click="Settings_Click"
                           ToolTip="Pantallas, sonido, transiciones, celular, rendimiento, actualizaciones y aspecto, todo en una ventana."/>

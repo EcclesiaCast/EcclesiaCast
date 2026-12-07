@@ -181,6 +181,23 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void RestoreBackup() => _backup.RestoreBackup();
 
+    /// <summary>
+    /// Pictures, videos or music the library points at but that are not where
+    /// it says: after a copy from another computer, or files moved to another
+    /// folder. Found by name in a folder the operator picks.
+    /// </summary>
+    [RelayCommand]
+    private void FindMissingFiles()
+    {
+        if (!_backup.FindMissingFiles())
+            return;
+
+        LoadMedia(SelectedMediaTab);
+        LoadLogos(SelectedLogo?.Id);
+        LoadAudioTracks();
+        StatusText = "Se encontraron archivos que faltaban.";
+    }
+
     [RelayCommand]
     private void OpenLogos()
     {

@@ -857,15 +857,27 @@ que falta y sus controles:
 
 Botón **💾** en la barra de arriba:
 
-- **Guardar una copia de la biblioteca…** escribe un archivo `.ecbackup` con
-  **todo**: canciones, Biblias, temas, medios y playlists. Se puede hacer con
-  el programa abierto, incluso proyectando. Guardalo fuera de la computadora
-  (un pendrive, la nube): si se rompe el disco, la copia se va con él.
+- **Guardar una copia de la biblioteca…** escribe un archivo `.ecbackup`.
+  Las canciones, Biblias, temas, playlists y la lista de medios van siempre.
+  Antes de guardar elegís qué **archivos** van adentro: cada pestaña de
+  medios, los logos, la música y los fondos de los temas, con lo que pesa
+  cada uno. Lo que no marques queda sólo con su nombre: en otra computadora
+  no se va a ver. Con videos la copia puede pesar varios GB. Se puede hacer
+  con el programa abierto, incluso proyectando. Guardala fuera de la
+  computadora (un pendrive, la nube): si se rompe el disco, la copia se va
+  con él.
 - **Restaurar desde una copia…** te muestra qué trae la copia (cuántas
-  canciones, Biblias, medios y playlists) antes de tocar nada. Si aceptás,
-  EcclesiaCast se cierra y se vuelve a abrir solo, y arranca con esa
-  biblioteca. La que tenías queda guardada al lado, como
+  canciones, Biblias, medios, playlists y archivos) antes de tocar nada. Si
+  aceptás, EcclesiaCast se cierra y se vuelve a abrir solo, y arranca con
+  esa biblioteca. Los archivos de la copia quedan en la carpeta `medios`
+  de EcclesiaCast. La biblioteca que tenías queda guardada al lado, como
   `ecclesiacast.db.before-restore`, por si te arrepentís.
+- **Buscar archivos que faltan…** sirve cuando un medio aparece con su
+  nombre pero sin imagen: una copia vieja (de antes de que llevara los
+  archivos), una pestaña que no marcaste o archivos que moviste de carpeta.
+  Elegís una carpeta o un pendrive y EcclesiaCast busca cada archivo por su
+  nombre, también en las carpetas que tenga adentro. Después de restaurar,
+  si falta algo, el programa te lo ofrece solo.
 
 > Restaurar **reemplaza todo** lo que tengas ahora, no lo mezcla.
 
