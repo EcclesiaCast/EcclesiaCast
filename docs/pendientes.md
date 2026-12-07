@@ -251,6 +251,41 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
 
 ## 3. Para hacer después de la 1.0
 
+### Fallas del formulario para arreglar (7/12/2026)
+
+- [ ] **Se cierra al buscar fondos en Pixabay** (1.6.0, dos respuestas de la misma PC). Muy
+  probablemente el disco lleno (no reproducido; un antivirus o un permiso darían lo mismo): las
+  miniaturas las baja WPF (`BitmapImage` con dirección de internet) a un archivo temporal, y si no
+  puede escribirlo el error no lo atrapa nadie. Arreglo:
+  - bajar las miniaturas a memoria desde el programa (revisar también las de YouTube);
+  - avisar claro si queda poco espacio, al abrir y antes de bajar;
+  - `FeedbackCoordinator.Start` cortado a la mitad deja `_startedAt` vacío y al salir suma unos
+    1.065 millones de minutos de uso.
+
+- [ ] **No entra en una pantalla de 1366×768** (formulario 4/12, 1.6.0; el código de instalación es
+  el de la Iglesia de Cristo en Sevilla). La ventana abre en 1280×800 centrada y la barra con
+  minimizar, maximizar y cerrar queda afuera. Si no entra (también un tamaño guardado en otro
+  monitor), abrir maximizada; revisar el alto mínimo de 640 para Windows al 125 %. No probado en
+  una pantalla así. Mientras tanto: Windows + flecha arriba.
+- [ ] **La playlist se vuelve a plegar** cada vez que se entra a la Biblia en grilla o en su
+  sección (misma respuesta). Recordar lo que elige el operador: si la reabre, que no se pliegue
+  más sola.
+  - En el mismo resumen hay «VLC no pudo reproducir el video de fondo» (×2): falta el registro
+    del 4/12 para saber cuál.
+
+### Pedidos prometidos por mensaje y por correo (7/12/2026)
+
+A los tres se les contestó que se van a hacer, sin fecha.
+
+- [ ] **Botón para congelar la pantalla** (pedido por mensaje, 3/12): la proyección queda quieta
+  mientras el operador hace otras cosas en el programa. No es lo mismo que «Ver antes de proyectar».
+- [ ] **Cámara como entrada de video** (Iglesia de Cristo en Sevilla): elegir una cámara o
+  capturadora, proyectarla desde el programa y poder ponerle texto, versículos o placas encima. No
+  sirve resolverlo capturando la ventana de otra aplicación. Falta ver si sale por OBS y cuánto
+  pesa en una PC modesta.
+- [ ] **Grabar el audio de la predicación y exportarlo a MP3** (Iglesia de Cristo en Sevilla), para
+  subirlo a su web.
+
 ### Pedidos de la prueba de la 1.4.0 prueba.11 (17/11/2026)
 
 - [ ] **Para próximas versiones (pedidos del 17/11/2026):**

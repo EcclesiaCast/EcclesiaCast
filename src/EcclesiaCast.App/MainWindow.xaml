@@ -656,7 +656,7 @@
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding IsProjecting}" Value="True">
                                         <Setter Property="Content" Value="Apagar salida"/>
-                                        <Setter Property="controls:ShortcutHint.Text" Value="Esc ×2"/>
+                                        <Setter Property="controls:ShortcutHint.Text" Value="Esc"/>
                                         <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
                                         <Setter Property="BorderThickness" Value="1"/>
                                     </DataTrigger>

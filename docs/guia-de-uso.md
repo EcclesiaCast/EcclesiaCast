@@ -514,7 +514,7 @@ programa recuerda las alturas; **Ver → Volver al diseño original** las vuelve
 | **F2** | *Clear* — oculta el texto, deja el fondo |
 | **F3** | *Logo* |
 | **F4** | Quita el fondo, dejando la letra |
-| **Esc** dos veces | Apaga la salida (el primer toque sólo avisa) |
+| **Esc** | Apaga la salida |
 | **Ctrl+Enter** | Proyecta el texto rápido |
 
 **Atajos propios**: en **Ajustes → Atajos** le das una tecla a lo que usás
