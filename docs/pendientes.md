@@ -273,12 +273,27 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
   - En el mismo resumen hay «VLC no pudo reproducir el video de fondo» (×2): falta el registro
     del 4/12 para saber cuál.
 
+- [ ] **El historial de versículos no guarda todos** (una amiga de Alexis). Hoy es a propósito:
+  los clics en las tarjetas y las flechas no entran (`RememberVerse`). Que un clic entre siempre, y
+  con las flechas sólo el que queda unos segundos en pantalla.
+
+### También entra en la 1.6.1 (decidido por Alexis el 7/12/2026)
+
+- [ ] **Presentación o sermón** (formulario 6/12 y una amiga de Alexis; unas dos tandas):
+  - «Nueva presentación / Sermón»: pide un nombre y abre directo el editor de diseño;
+  - al agregar una diapositiva, elegir formato: título; título y puntos; título, puntos y texto;
+    versículo; en blanco (cuadros ya acomodados, sin animaciones);
+  - guardarlas aparte de las canciones;
+  - de paso: viñetas cómodas para los puntos, y quizá sacar un punto como placa.
+
 ### Pedidos prometidos por mensaje y por correo (7/12/2026)
 
-A los tres se les contestó que se van a hacer, sin fecha.
+A los tres se les contestó que se van a hacer, sin fecha. La cámara y la grabación quedan para
+más adelante.
 
-- [ ] **Botón para congelar la pantalla** (pedido por mensaje, 3/12): la proyección queda quieta
-  mientras el operador hace otras cosas en el programa. No es lo mismo que «Ver antes de proyectar».
+- **En espera: botón para congelar la pantalla** (pedido por mensaje, 3/12). Se le sugiere probar
+  «Ver antes de proyectar»; se hace sólo si contesta que no le alcanza. Lo único que sumaría es
+  editar lo que está en vivo sin que se vea.
 - [ ] **Cámara como entrada de video** (Iglesia de Cristo en Sevilla): elegir una cámara o
   capturadora, proyectarla desde el programa y poder ponerle texto, versículos o placas encima. No
   sirve resolverlo capturando la ventana de otra aplicación. Falta ver si sale por OBS y cuánto
