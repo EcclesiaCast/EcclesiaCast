@@ -38,7 +38,10 @@ public sealed partial class SlideItemViewModel(
     /// </summary>
     public bool JumpToEnd { get; } = jumpToEnd;
 
-    public string PreviewText => Slide.MainText;
+    public string PreviewText => CardText ?? Slide.MainText;
+
+    /// <summary>What the card says when it is more than the main text: a sermon's slide with its boxes.</summary>
+    public string? CardText { get; init; }
 
     /// <summary>
     /// The media behind a card of a presentation (a page of a PDF, a picture,

@@ -212,7 +212,10 @@ public sealed partial class MainViewModel
                     Slides.Count,
                     section.Label,
                     new SlideContent(piece, sermon ? null : caption, Theme: theme, Override: section.GetOverride()),
-                    sectionId: section.Id));
+                    sectionId: section.Id)
+                {
+                    CardText = sermon ? SermonSlides.CardText(piece, section.GetOverride()) : null,
+                });
             }
         }
 

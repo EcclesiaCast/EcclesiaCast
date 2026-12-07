@@ -109,6 +109,25 @@ prendé **Ver antes de proyectar** (ver *Durante el servicio*).
   por canción**). Si en medio de la canción cambiás el fondo a mano, se respeta
   hasta la canción siguiente. **🖼 → Quitar el fondo propio** lo saca.
 
+## Presentaciones y sermones
+
+Van en la pestaña **Sermones**, aparte de las canciones. **➕ Nuevo** pide un nombre
+y abre el editor, ya con la diapositiva del título.
+
+- **Agregar diapositivas:** **➕ Nueva diapositiva** en el editor, **➕ Diapositiva**
+  arriba de la grilla, o clic derecho sobre una → **Nueva diapositiva después de
+  esta**. Elegís el formato: título; título y puntos; título, puntos y texto;
+  versículo; o en blanco. Escribí encima de los textos de muestra con doble clic:
+  lo que dejes sin cambiar sale en pantalla.
+- **Viñetas:** **• Viñetas** las pone o las saca en los renglones elegidos.
+  Escribiendo, **Enter** agrega la siguiente y **Enter** en una vacía termina la
+  lista.
+- **Un punto como placa:** clic derecho en la diapositiva → **Mostrar un punto como
+  placa**. Sale el punto con el nombre del sermón abajo, con el estilo y la
+  duración elegidos en la pestaña **Placas**.
+- En la transmisión (OBS o vMix) sale el texto principal (los puntos, el
+  versículo); los cuadros de título y de cita se ven sólo en el proyector.
+
 ## 3. Biblia
 
 La Biblia tiene **su propia sección**: con la pestaña **Biblia** abierta, el

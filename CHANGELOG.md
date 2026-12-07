@@ -11,6 +11,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   Con «➕ Nuevo» le ponés un nombre y se abre el editor de diseño, ya con la diapositiva del título.
   Se proyectan, van a la playlist, tienen su tema y su fondo, y entran en la papelera y en las
   copias de seguridad como las canciones, sin mezclarse con ellas.
+  - **Formatos al agregar una diapositiva** (en el editor y arriba de la grilla): título; título y
+    puntos; título, puntos y texto; versículo; o en blanco. Los cuadros ya vienen acomodados.
+  - **Viñetas:** el botón «• Viñetas» las pone o las saca; escribiendo, Enter agrega la siguiente.
+  - **Un punto como placa:** clic derecho en la diapositiva → «Mostrar un punto como placa».
 - **Buscar archivos que faltan** (Archivo → Buscar archivos que faltan…): si la biblioteca no
   encuentra imágenes, videos o música, elegís una carpeta o un pendrive y EcclesiaCast los busca
   por su nombre, también en las carpetas que tenga adentro. Sirve para las copias viejas y para

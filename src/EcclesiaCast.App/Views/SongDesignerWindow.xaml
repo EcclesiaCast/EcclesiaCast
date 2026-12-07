@@ -256,6 +256,11 @@
                                 Padding="10,4" Margin="6,0,0,0" IsEnabled="False" Click="SendBack_Click"
                                 ToolTip="Dibuja el cuadro elegido debajo de los demás, un lugar"/>
                     </StackPanel>
+                    <!-- Sin foco: así el editor sigue abierto, con su selección -->
+                    <Button x:Name="BulletsButton" Content="• Viñetas" Style="{StaticResource DarkButton}" FontSize="11"
+                            Padding="10,4" Margin="0,6,0,0" HorizontalAlignment="Left" Focusable="False"
+                            Visibility="Collapsed" Click="Bullets_Click"
+                            ToolTip="Pone o quita la viñeta de los renglones elegidos. Escribiendo, Enter agrega la siguiente; Enter en una viñeta vacía termina la lista."/>
                 </StackPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                     <RadioButton x:Name="TextSectionPill" Content="Texto" IsChecked="True"

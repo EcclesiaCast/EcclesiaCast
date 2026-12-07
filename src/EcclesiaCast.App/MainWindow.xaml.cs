@@ -2145,7 +2145,88 @@ public partial class MainWindow : Window
         }
 
         if (slide.SectionId == 0)
+        {
             e.Handled = true;
+            return;
+        }
+
+        if (DataContext is MainViewModel { SelectedSong.IsSermon: true } sermonVm)
+        {
+            e.Handled = true;
+            ShowSermonSlideMenu(sermonVm, card, slide);
+        }
+    }
+
+    /// <summary>Right click on a sermon's slide: the formats for a new one, and its points as plates.</summary>
+    private static void ShowSermonSlideMenu(MainViewModel vm, FrameworkElement card, SlideItemViewModel slide)
+    {
+        var menu = new ContextMenu { PlacementTarget = card };
+
+        void Add(string header, ICommand command) =>
+            menu.Items.Add(new MenuItem { Header = header, Command = command, CommandParameter = slide });
+
+        Add("Editar sermón (diseño)", vm.EditSongDesignCommand);
+        Add("Edición rápida (texto principal)", vm.QuickEditSlideCommand);
+        menu.Items.Add(new MenuItem { Header = "Tema de este sermón…", Command = vm.EditSongThemeCommand });
+
+        var points = Bullets.Points(slide.Slide.MainText);
+        if (points.Count > 0)
+        {
+            var plates = new MenuItem { Header = "Mostrar un punto como placa" };
+            foreach (var point in points)
+            {
+                // A TextBlock, so an underscore in the words is not read as a shortcut.
+                var item = new MenuItem { Header = new TextBlock { Text = point } };
+                item.Click += (_, _) => vm.ShowPointAsPlate(point);
+                plates.Items.Add(item);
+            }
+
+            plates.Items.Add(new Separator());
+            plates.Items.Add(new MenuItem { Header = "Quitar la placa", Command = vm.HideNamePlateCommand });
+            menu.Items.Add(plates);
+        }
+
+        menu.Items.Add(new Separator());
+        Add("Copiar", vm.CopySlideCommand);
+        Add("Pegar", vm.PasteSlideCommand);
+        Add("Duplicar", vm.DuplicateSlideCommand);
+        var added = new MenuItem { Header = "Nueva diapositiva después de esta" };
+        AddSermonFormats(added, vm, slide);
+        menu.Items.Add(added);
+        menu.Items.Add(new Separator());
+        Add("Eliminar", vm.DeleteSlideCommand);
+        menu.IsOpen = true;
+    }
+
+    private static void AddSermonFormats(ItemsControl menu, MainViewModel vm, SlideItemViewModel? after)
+    {
+        foreach (var (format, name) in SermonSlides.Formats)
+        {
+            var item = new MenuItem { Header = name };
+            item.Click += (_, _) => vm.NewSermonSlide(format, after);
+            menu.Items.Add(item);
+        }
+    }
+
+    /// <summary>«➕ Diapositiva»: a song asks for the words, a sermon for the format.</summary>
+    private void NewSlideButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel vm)
+            return;
+
+        if (vm.SelectedSong is not { IsSermon: true })
+        {
+            vm.NewSlideCommand.Execute(null);
+            return;
+        }
+
+        var menu = new ContextMenu
+        {
+            PlacementTarget = (UIElement)sender,
+            Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
+        };
+        AddSermonFormats(menu, vm, null);
+        menu.IsOpen = true;
     }
 
     /// <summary>

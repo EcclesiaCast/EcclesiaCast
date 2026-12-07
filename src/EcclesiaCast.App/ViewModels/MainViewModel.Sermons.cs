@@ -91,12 +91,9 @@ public sealed partial class MainViewModel
         // Saved before the editor opens, so closing it never loses the name.
         // The first slide is the title.
         NoteAction($"Guardar el sermón «{name}»");
-        var saved = _songs.Save(new Song
-        {
-            Title = name,
-            IsSermon = true,
-            Sections = [new SongSection { Order = 0, Label = "Título", Text = name }],
-        });
+        var sermon = new Song { Title = name, IsSermon = true };
+        sermon.Sections = [SermonSlides.Create(SermonFormat.Title, ResolveSongTheme(sermon).TextColor, name)];
+        var saved = _songs.Save(sermon);
 
         ShowSermon(saved.Id);
         EditSongDesign(null);
@@ -116,6 +113,47 @@ public sealed partial class MainViewModel
         NoteAction($"Guardar el sermón «{name}»");
         _songs.Save(stored);
         ShowSermon(stored.Id);
+    }
+
+    /// <summary>
+    /// A new slide of the chosen format after <paramref name="after"/> (or at
+    /// the end), opened in the editor to write on it. «Cancelar» takes it back.
+    /// </summary>
+    public void NewSermonSlide(SermonFormat format, SlideItemViewModel? after)
+    {
+        if (SelectedSong is not { IsSermon: true } song)
+            return;
+
+        var theme = ResolveSongTheme(song);
+        var before = SongSnapshot.Of(song);
+        var previous = song.Sections.ToList();
+        var at = SectionOf(after) is { } section
+            ? song.Sections.FindIndex(s => s.Id == section.Id) + 1
+            : song.Sections.Count;
+        at = Math.Clamp(at, 0, song.Sections.Count);
+        song.Sections.Insert(at, SermonSlides.Create(format, theme.TextColor));
+
+        if (!_songDesigner.Edit(song, theme, at))
+        {
+            song.Sections = previous;
+            return;
+        }
+
+        RememberSongChange(before, "agregar una diapositiva nueva");
+        NoteAction($"Guardar el sermón «{song.Title}»");
+        var saved = _songs.Save(song);
+        ReloadSongKeepingPlace(saved.Id);
+        StatusText = "Sermón guardado.";
+    }
+
+    /// <summary>One point of a slide as a name plate, with the sermon's name under it.</summary>
+    public void ShowPointAsPlate(string point)
+    {
+        if (SelectedSong is not { IsSermon: true } song)
+            return;
+
+        if (NamePlate.Clean(point, song.Title, null, false, NamePlateStyleName) is { } plate)
+            PutNamePlate(plate);
     }
 
     private void ShowSermon(int id)

@@ -723,10 +723,11 @@
                                     AutomationProperties.Name="Achicar canciones y playlist a una columna de íconos"
                                     Click="LeftRail_Enter_Click"
                                     ToolTip="Achicar canciones, Biblia y playlist a una columna de íconos, para darle lugar a las diapositivas"/>
-                            <StackPanel Orientation="Horizontal">
+                            <!-- Con el panel angosto, la pestaña que no entra baja a otro renglón -->
+                            <WrapPanel>
                                 <!-- El punto rojo dice que lo que está en pantalla viene de esa sección -->
                                 <RadioButton Style="{StaticResource TabButton}"
-                                             GroupName="LibraryTab"
+                                             GroupName="LibraryTab" Padding="6,5"
                                              IsChecked="{Binding IsSongsTabChecked}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Canciones"/>
@@ -736,7 +737,7 @@
                                     </StackPanel>
                                 </RadioButton>
                                 <RadioButton Style="{StaticResource TabButton}"
-                                             GroupName="LibraryTab" Margin="4,0,0,0"
+                                             GroupName="LibraryTab" Margin="2,0,0,0" Padding="6,5"
                                              IsChecked="{Binding IsBibleTabActive}"
                                              Command="{Binding ShowBibleTabCommand}">
                                     <StackPanel Orientation="Horizontal">
@@ -747,7 +748,7 @@
                                     </StackPanel>
                                 </RadioButton>
                                 <RadioButton Style="{StaticResource TabButton}"
-                                             GroupName="LibraryTab" Margin="4,0,0,0"
+                                             GroupName="LibraryTab" Margin="2,0,0,0" Padding="6,5"
                                              IsChecked="{Binding IsSermonTabChecked}"
                                              ToolTip="Presentaciones y sermones: diapositivas armadas en el editor de diseño">
                                     <StackPanel Orientation="Horizontal">
@@ -757,7 +758,7 @@
                                                  Visibility="{Binding IsSermonsOnAir, Converter={StaticResource BoolToVis}}"/>
                                     </StackPanel>
                                 </RadioButton>
-                            </StackPanel>
+                            </WrapPanel>
                         </DockPanel>
 
                         <Grid x:Name="LibraryBody">
@@ -2050,9 +2051,9 @@
                                 ToolTip="{Binding UndoSongHint}" ToolTipService.ShowOnDisabled="True"/>
                         <Button DockPanel.Dock="Right" Content="➕ Diapositiva" FontSize="11" Padding="8,4" Margin="6,0,0,0"
                                 Style="{StaticResource DarkButton}"
-                                Command="{Binding NewSlideCommand}"
+                                Click="NewSlideButton_Click"
                                 AutomationProperties.Name="Diapositiva nueva"
-                                ToolTip="Escribir una diapositiva nueva al final de la canción. Para ponerla en otro lugar: clic derecho sobre una diapositiva → «Nueva diapositiva después de esta»."/>
+                                ToolTip="Agregar una diapositiva al final (en un sermón, eligiendo el formato). Para ponerla en otro lugar: clic derecho sobre una diapositiva → «Nueva diapositiva después de esta»."/>
                         <TextBlock DockPanel.Dock="Right" Text="{Binding LyricsSearchStatus}" FontSize="11"
                                    Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
                         <Grid>

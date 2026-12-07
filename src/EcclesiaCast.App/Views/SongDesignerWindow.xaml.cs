@@ -81,7 +81,10 @@ public partial class SongDesignerWindow : Window
         _texts = song.Sections.Select(s => s.Text).ToList();
         _working = song.Sections.ToList();
         if (song.IsSermon)
+        {
             Title = $"Sermón: {song.Title}";
+            BulletsButton.Visibility = Visibility.Visible;
+        }
 
         FontCombo.ItemsSource = Fonts.SystemFontFamilies.Select(f => f.Source).OrderBy(n => n).ToList();
 
@@ -299,23 +302,65 @@ public partial class SongDesignerWindow : Window
         if (_editing)
             CommitEdit();
 
+        // A sermon chooses its arrangement first.
+        if (_song.IsSermon)
+        {
+            var menu = new ContextMenu { PlacementTarget = (UIElement)sender, Placement = PlacementMode.Top };
+            foreach (var (format, name) in SermonSlides.Formats)
+            {
+                var item = new MenuItem { Header = name };
+                item.Click += (_, _) => InsertSlide(
+                    SermonSlides.Create(format, _theme.TextColor), write: format == SermonFormat.Blank);
+                menu.Items.Add(item);
+            }
+
+            menu.IsOpen = true;
+            return;
+        }
+
+        InsertSlide(new SongSection { Label = "Nueva" }, write: true);
+    }
+
+    private void InsertSlide(SongSection section, bool write)
+    {
         var at = Selected < 0 ? _working.Count : Selected + 1;
-        var label = _song.IsSermon ? "Diapositiva" : "Nueva";
-        _working.Insert(at, new SongSection { Label = label });
-        _texts.Insert(at, string.Empty);
-        _overrides.Insert(at, null);
+        _working.Insert(at, section);
+        _texts.Insert(at, section.Text);
+        _overrides.Insert(at, section.GetOverride());
 
         // Slides after it move one place: so do their «edited» marks.
         var shifted = _touched.Select(i => i >= at ? i + 1 : i).ToList();
         _touched.Clear();
         _touched.UnionWith(shifted);
 
-        _thumbs.Insert(at, new Thumb(label, BuildSlide(at)));
+        _thumbs.Insert(at, new Thumb(section.Label, BuildSlide(at)));
         SlidesList.SelectedIndex = at;
         SlidesList.ScrollIntoView(SlidesList.SelectedItem);
 
-        // Straight into writing, as a double click on the box would.
-        Dispatcher.BeginInvoke(EnterEdit, System.Windows.Threading.DispatcherPriority.Input);
+        // An empty slide goes straight into writing, as a double click on the box would.
+        if (write)
+            Dispatcher.BeginInvoke(EnterEdit, System.Windows.Threading.DispatcherPriority.Input);
+    }
+
+    // ── Viñetas ──────────────────────────────────────────────────
+
+    /// <summary>While writing, the lines of the selection; otherwise the whole box.</summary>
+    private void Bullets_Click(object sender, RoutedEventArgs e)
+    {
+        if (Selected < 0)
+            return;
+
+        var wasWriting = _editing;
+        if (!wasWriting)
+            EnterEdit(); // selects everything
+
+        // SelectionStart counts «\r\n» as two: measured on the text without «\r».
+        var raw = InlineEditor.Text;
+        var from = raw[..InlineEditor.SelectionStart].Replace("\r", "").Length;
+        var length = InlineEditor.SelectedText.Replace("\r", "").Length;
+        var (text, start, changed) = Bullets.Toggle(raw.Replace("\r", ""), from, length);
+        InlineEditor.Text = text;
+        InlineEditor.Select(wasWriting ? start + changed : text.Length, 0);
     }
 
     // ── Edición del texto sobre la propia diapositiva ────────────
@@ -571,6 +616,13 @@ public partial class SongDesignerWindow : Window
         {
             e.Handled = true;
             BoxBorder.Focus(); // dispara LostFocus → CommitEdit
+        }
+        else if (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.None && InlineEditor.SelectionLength == 0
+                 && Bullets.Enter(InlineEditor.Text, InlineEditor.CaretIndex) is var (text, caret))
+        {
+            e.Handled = true;
+            InlineEditor.Text = text;
+            InlineEditor.CaretIndex = caret;
         }
     }
 
@@ -1060,10 +1112,14 @@ public partial class SongDesignerWindow : Window
         {
             var section = _working[i];
             var text = _texts[i].Trim();
-            if (text.Length > 0)
-                section.Text = text;
-            else if (section.Id == 0 && (_overrides[i]?.TextBoxes.All(b => string.IsNullOrWhiteSpace(b.Text)) ?? true))
+            if (text.Length == 0 && section.Id == 0
+                && (_overrides[i]?.TextBoxes.All(b => string.IsNullOrWhiteSpace(b.Text)) ?? true))
                 continue; // a new slide left empty is not kept
+
+            // A song keeps its words when its box is left empty; a sermon's
+            // slide may well end up with none.
+            if (text.Length > 0 || _song.IsSermon)
+                section.Text = text;
 
             // Slides the operator worked on keep exactly what the panel shows;
             // the rest are left alone so they keep following the theme.

@@ -286,9 +286,12 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
   - guardarlas aparte de las canciones;
   - de paso: viñetas cómodas para los puntos, y quizá sacar un punto como placa.
   - **Tanda 1 hecha (7/12), sin probar en pantalla:** pestaña «Sermones», nombre y editor directo,
-    guardado aparte (columna `Songs.IsSermon`). **Falta la tanda 2:** formatos al agregar una
-    diapositiva (en el editor y en la grilla), viñetas y la placa. Revisar de paso que las tres
-    pestañas entren con el panel angosto. Sin versión ni instalador hasta que estén las dos.
+    guardado aparte (columna `Songs.IsSermon`).
+  - **Tanda 2 hecha (7/12), sin probar en pantalla:** formatos al agregar una diapositiva (editor,
+    botón de la grilla y clic derecho), viñetas, un punto como placa y las pestañas que bajan de
+    renglón si el panel es angosto. Falta probar y decidir la versión.
+  - Quedó afuera: la transmisión (OBS) no dibuja los cuadros de texto extra, así que el título y
+    la cita de un formato se ven sólo en el proyector (ya pasaba con los cuadros de las canciones).
 
 ### Pedidos prometidos por mensaje y por correo (7/12/2026)
 
