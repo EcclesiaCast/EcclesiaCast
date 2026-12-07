@@ -165,7 +165,9 @@ public sealed partial class MainViewModel
         var text = _quickTextEditor.Edit(
             string.Empty,
             "Nueva diapositiva",
-            "Escribí la letra de la diapositiva nueva. Un renglón en blanco no la parte: queda todo en esta.");
+            song.IsSermon
+                ? "Escribí el texto de la diapositiva nueva."
+                : "Escribí la letra de la diapositiva nueva. Un renglón en blanco no la parte: queda todo en esta.");
         if (string.IsNullOrWhiteSpace(text))
             return;
 
@@ -174,7 +176,7 @@ public sealed partial class MainViewModel
             ? song.Sections.FindIndex(s => s.Id == section.Id) + 1
             : song.Sections.Count;
         song.Sections.Insert(Math.Clamp(at, 0, song.Sections.Count),
-            new SongSection { Label = "Nueva", Text = text.Trim() });
+            new SongSection { Label = song.IsSermon ? "Diapositiva" : "Nueva", Text = text.Trim() });
         ReindexAndSaveSong("Diapositiva nueva agregada.", before, "agregar una diapositiva nueva");
     }
 

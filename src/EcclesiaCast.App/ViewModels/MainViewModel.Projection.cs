@@ -320,6 +320,7 @@ public sealed partial class MainViewModel
         _liveSlideOrigin = item.Verses is not null ? SlideOrigin.Bible
             : item.SectionId != 0 ? SlideOrigin.Song
             : SlideOrigin.None;
+        _liveIsSermon = item.SectionId != 0 && SelectedSong?.IsSermon == true;
         _textLiveTitle = GridTitle;
         _presentation.GoLive(item.Slide);
         SyncHighlightBox();

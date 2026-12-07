@@ -7,6 +7,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Presentaciones y sermones**, en su propia pestaña («Sermones», al lado de Canciones y Biblia).
+  Con «➕ Nuevo» le ponés un nombre y se abre el editor de diseño, ya con la diapositiva del título.
+  Se proyectan, van a la playlist, tienen su tema y su fondo, y entran en la papelera y en las
+  copias de seguridad como las canciones, sin mezclarse con ellas.
 - **Buscar archivos que faltan** (Archivo → Buscar archivos que faltan…): si la biblioteca no
   encuentra imágenes, videos o música, elegís una carpeta o un pendrive y EcclesiaCast los busca
   por su nombre, también en las carpetas que tenga adentro. Sirve para las copias viejas y para

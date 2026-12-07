@@ -55,6 +55,7 @@ public sealed partial class MainViewModel
     {
         HasSlides = Slides.Count > 0;
         IsSongOpen = Slides.Any(s => s.SectionId != 0);
+        ShowSongLines = IsSongOpen && SelectedSong?.IsSermon != true;
         IsBibleOpen = Slides.Any(s => s.Verses is not null);
         UpdateBibleReadingNames();
         UpdateBibleBackgroundLabel();
@@ -122,7 +123,8 @@ public sealed partial class MainViewModel
     /// </summary>
     internal void ShowCenterOfTab(bool bible)
     {
-        var song = _lastOpenSongId is int id ? Songs.FirstOrDefault(s => s.Id == id) : null;
+        var lastId = IsSermonTab ? _lastOpenSermonId : _lastOpenSongId;
+        var song = lastId is int id ? Songs.FirstOrDefault(s => s.Id == id) : null;
         var action = BibleCenterRules.OnTabChosen(
             bible, IsBibleOpen, IsSongOpen, IsPresentationOpen,
             hasLastPassage: _lastOpenPassage is not null && PrimaryVersion is not null,

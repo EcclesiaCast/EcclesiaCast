@@ -80,6 +80,8 @@ public partial class SongDesignerWindow : Window
         _overrides = song.Sections.Select(s => s.GetOverride()).ToList();
         _texts = song.Sections.Select(s => s.Text).ToList();
         _working = song.Sections.ToList();
+        if (song.IsSermon)
+            Title = $"Sermón: {song.Title}";
 
         FontCombo.ItemsSource = Fonts.SystemFontFamilies.Select(f => f.Source).OrderBy(n => n).ToList();
 
@@ -298,7 +300,8 @@ public partial class SongDesignerWindow : Window
             CommitEdit();
 
         var at = Selected < 0 ? _working.Count : Selected + 1;
-        _working.Insert(at, new SongSection { Label = "Nueva" });
+        var label = _song.IsSermon ? "Diapositiva" : "Nueva";
+        _working.Insert(at, new SongSection { Label = label });
         _texts.Insert(at, string.Empty);
         _overrides.Insert(at, null);
 
@@ -307,7 +310,7 @@ public partial class SongDesignerWindow : Window
         _touched.Clear();
         _touched.UnionWith(shifted);
 
-        _thumbs.Insert(at, new Thumb("Nueva", BuildSlide(at)));
+        _thumbs.Insert(at, new Thumb(label, BuildSlide(at)));
         SlidesList.SelectedIndex = at;
         SlidesList.ScrollIntoView(SlidesList.SelectedItem);
 
@@ -474,7 +477,7 @@ public partial class SongDesignerWindow : Window
         _loading = true;
 
         BoxPicker.Items.Clear();
-        BoxPicker.Items.Add("Letra de la canción");
+        BoxPicker.Items.Add(_song.IsSermon ? "Texto principal" : "Letra de la canción");
 
         var count = Selected >= 0 ? _overrides[Selected]?.TextBoxes.Count ?? 0 : 0;
         for (var i = 0; i < count; i++)
@@ -705,7 +708,7 @@ public partial class SongDesignerWindow : Window
         }
 
         if (over.HasBox)
-            Ghost(-1, "Letra", over.BoxX ?? 0, over.BoxY ?? 0, over.BoxWidth ?? 1920, over.BoxHeight ?? 1080);
+            Ghost(-1, _song.IsSermon ? "Texto" : "Letra", over.BoxX ?? 0, over.BoxY ?? 0, over.BoxWidth ?? 1920, over.BoxHeight ?? 1080);
 
         for (var i = 0; i < over.TextBoxes.Count; i++)
         {
@@ -1059,7 +1062,7 @@ public partial class SongDesignerWindow : Window
             var text = _texts[i].Trim();
             if (text.Length > 0)
                 section.Text = text;
-            else if (section.Id == 0)
+            else if (section.Id == 0 && (_overrides[i]?.TextBoxes.All(b => string.IsNullOrWhiteSpace(b.Text)) ?? true))
                 continue; // a new slide left empty is not kept
 
             // Slides the operator worked on keep exactly what the panel shows;

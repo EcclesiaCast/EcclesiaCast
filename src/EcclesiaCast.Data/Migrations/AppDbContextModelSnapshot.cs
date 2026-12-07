@@ -371,6 +371,9 @@ namespace EcclesiaCast.Data.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsSermon")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime?>("LastProjectedAt")
                         .HasColumnType("TEXT");
 

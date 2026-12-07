@@ -315,6 +315,7 @@
             <MenuItem Header="_Edición">
                 <MenuItem Header="Nueva canción" Command="{Binding NewSongCommand}"/>
                 <MenuItem Header="Editar la canción elegida" Command="{Binding EditSongCommand}"/>
+                <MenuItem Header="Nueva presentación o sermón…" Command="{Binding NewSermonCommand}"/>
                 <Separator/>
                 <MenuItem Header="Nueva playlist" Command="{Binding NewPlaylistCommand}"/>
                 <Separator/>
@@ -726,8 +727,7 @@
                                 <!-- El punto rojo dice que lo que está en pantalla viene de esa sección -->
                                 <RadioButton Style="{StaticResource TabButton}"
                                              GroupName="LibraryTab"
-                                             IsChecked="{Binding IsBibleTabActive, Converter={StaticResource InverseBool}}"
-                                             Command="{Binding ShowSongsTabCommand}">
+                                             IsChecked="{Binding IsSongsTabChecked}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Canciones"/>
                                         <Ellipse Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
@@ -746,6 +746,17 @@
                                                  Visibility="{Binding IsBibleOnAir, Converter={StaticResource BoolToVis}}"/>
                                     </StackPanel>
                                 </RadioButton>
+                                <RadioButton Style="{StaticResource TabButton}"
+                                             GroupName="LibraryTab" Margin="4,0,0,0"
+                                             IsChecked="{Binding IsSermonTabChecked}"
+                                             ToolTip="Presentaciones y sermones: diapositivas armadas en el editor de diseño">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Sermones"/>
+                                        <Ellipse Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                 Fill="{StaticResource LiveBrush}" ToolTip="En vivo"
+                                                 Visibility="{Binding IsSermonsOnAir, Converter={StaticResource BoolToVis}}"/>
+                                    </StackPanel>
+                                </RadioButton>
                             </StackPanel>
                         </DockPanel>
 
@@ -760,20 +771,27 @@
                                         <Button x:Name="SongsAddButton" Content="➕ Agregar" FontSize="11" Padding="7,4"
                                                 Style="{StaticResource DarkButton}"
                                                 AutomationProperties.Name="Agregar canciones"
+                                                Visibility="{Binding IsSermonTab, Converter={StaticResource InverseBoolToVis}}"
                                                 Click="AddSongMenu_Click"
                                                 ToolTip="Agregar canciones: escribir una nueva desde cero, buscarla en internet, traerlas de ProPresenter o EasyWorship, o importar archivos"/>
+                                        <Button Content="➕ Nuevo" FontSize="11" Padding="7,4"
+                                                Style="{StaticResource DarkButton}"
+                                                AutomationProperties.Name="Nueva presentación o sermón"
+                                                Visibility="{Binding IsSermonTab, Converter={StaticResource BoolToVis}}"
+                                                Command="{Binding NewSermonCommand}"
+                                                ToolTip="Nueva presentación o sermón: le ponés un nombre y se abre el editor"/>
                                         <Button Content="✏️" FontSize="11" Padding="7,4" Margin="4,0,0,0"
                                                 Style="{StaticResource DarkButton}"
                                                 Command="{Binding EditSongCommand}"
-                                                AutomationProperties.Name="Editar canción"
-                                                ToolTip="Editar canción"/>
+                                                AutomationProperties.Name="Editar lo elegido"
+                                                ToolTip="Editar lo elegido"/>
                                         <Button Content="🗑" FontSize="11" Padding="7,4" Margin="4,0,0,0"
                                                 Style="{StaticResource DarkButton}"
                                                 Command="{Binding DeleteSongCommand}"
-                                                AutomationProperties.Name="Eliminar canción"
-                                                ToolTip="Eliminar canción"/>
+                                                AutomationProperties.Name="Eliminar lo elegido"
+                                                ToolTip="Eliminar lo elegido"/>
                                     </StackPanel>
-                                    <TextBlock Text="CANCIONES" Style="{StaticResource PanelTitle}" Margin="12,0,6,0"
+                                    <TextBlock Text="{Binding LibraryTitle}" Style="{StaticResource PanelTitle}" Margin="12,0,6,0"
                                                TextTrimming="CharacterEllipsis"
                                                Cursor="Hand" MouseLeftButtonUp="LibraryTitle_MouseLeftButtonUp"
                                                ToolTip="Clic: achicar este panel para darle lugar a la playlist"/>
@@ -786,7 +804,7 @@
                                          CaretBrush="White"
                                          FontSize="13"
                                          Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTip="Buscar por título, artista o letra"/>
+                                         ToolTip="Buscar por título, artista o texto"/>
                                 <Grid>
                                 <ListBox x:Name="SongsList" ItemsSource="{Binding Songs}"
                                          PreviewMouseLeftButtonDown="SongsList_PreviewMouseLeftButtonDown"
@@ -855,6 +873,37 @@
                                                     </ControlTemplate>
                                                 </Setter.Value>
                                             </Setter>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSermon}" Value="True">
+                                                    <Setter Property="ContextMenu">
+                                                        <Setter.Value>
+                                                            <ContextMenu>
+                                                                <MenuItem Header="Editar diapositivas"
+                                                                          Command="{Binding PlacementTarget.Tag.EditSongDesignForCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <MenuItem Header="Cambiar el nombre…"
+                                                                          Command="{Binding PlacementTarget.Tag.RenameSermonCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <MenuItem Header="Tema de este sermón…"
+                                                                          Command="{Binding PlacementTarget.Tag.EditSongThemeForCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <Separator/>
+                                                                <MenuItem Header="Agregar a la playlist"
+                                                                          Command="{Binding PlacementTarget.Tag.AddSongToPlaylistCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <Separator/>
+                                                                <MenuItem Header="Duplicar"
+                                                                          Command="{Binding PlacementTarget.Tag.DuplicateSongCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <Separator/>
+                                                                <MenuItem Header="Eliminar"
+                                                                          Command="{Binding PlacementTarget.Tag.DeleteSongForCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                            </ContextMenu>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </DataTrigger>
+                                            </Style.Triggers>
                                         </Style>
                                     </ListBox.ItemContainerStyle>
                                     <ListBox.ItemTemplate>
@@ -897,8 +946,15 @@
                                             Style="{StaticResource DarkButton}"
                                             Command="{Binding NewSongCommand}"/>
                                 </StackPanel>
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16"
+                                            Visibility="{Binding IsSermonLibraryEmpty, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Text="Todavía no hay sermones." Style="{StaticResource PlaceholderText}"
+                                               Margin="0,0,0,8"/>
+                                    <Button Content="Nueva presentación o sermón" Padding="10,6" Style="{StaticResource DarkButton}"
+                                            Command="{Binding NewSermonCommand}"/>
+                                </StackPanel>
                                 <!-- El buscador no encontró nada -->
-                                <TextBlock Text="Ninguna canción con eso." IsHitTestVisible="False"
+                                <TextBlock Text="Nada con eso." IsHitTestVisible="False"
                                            Style="{StaticResource PlaceholderText}"
                                            Visibility="{Binding IsSongSearchEmpty, Converter={StaticResource BoolToVis}}"/>
                                 </Grid>
@@ -1886,7 +1942,7 @@
                         </WrapPanel>
                         <!-- Sólo con una canción en la grilla: cuántas líneas lleva cada diapositiva -->
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0"
-                                    Visibility="{Binding IsSongOpen, Converter={StaticResource BoolToVis}}"
+                                    Visibility="{Binding ShowSongLines, Converter={StaticResource BoolToVis}}"
                                     ToolTip="Cuántas líneas como máximo muestra cada diapositiva. Un párrafo largo se parte en varias; la canción guardada no cambia.">
                             <TextBlock Text="Líneas por diapositiva:" FontSize="11" Foreground="{StaticResource MutedBrush}"
                                        VerticalAlignment="Center" Margin="0,0,6,0"/>

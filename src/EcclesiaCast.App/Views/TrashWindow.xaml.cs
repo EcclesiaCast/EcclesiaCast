@@ -29,7 +29,7 @@ public partial class TrashWindow : Window
         var entries = new List<(DateTime When, Entry Entry)>();
 
         foreach (var song in _songs.GetDeleted())
-            entries.Add((song.DeletedAt ?? now, new Entry(true, song.Id, "Canción: " + song.Title, Describe(song.DeletedAt, now))));
+            entries.Add((song.DeletedAt ?? now, new Entry(true, song.Id, (song.IsSermon ? "Sermón: " : "Canción: ") + song.Title, Describe(song.DeletedAt, now))));
         foreach (var theme in _themes.GetDeleted())
             entries.Add((theme.DeletedAt ?? now, new Entry(false, theme.Id, "Tema: " + theme.Name, Describe(theme.DeletedAt, now))));
 

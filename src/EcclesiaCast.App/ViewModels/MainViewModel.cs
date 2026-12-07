@@ -297,6 +297,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
     };
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSongsTabChecked), nameof(IsSermonTabChecked))]
     private bool _isBibleTabActive;
 
     [ObservableProperty]

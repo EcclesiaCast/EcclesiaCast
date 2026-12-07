@@ -46,7 +46,7 @@ public sealed partial class MainViewModel
     {
         switch (hit.Kind)
         {
-            case SearchHitKind.Song when Songs.FirstOrDefault(s => s.Id == hit.Id) is { } song:
+            case SearchHitKind.Song when FindInLibrary(hit.Id) is { } song:
                 SetTabFromNavigation(false);
                 SelectedSong = song;
                 StatusText = $"«{song.Title}» cargada. Doble clic o Enter para proyectar.";
@@ -93,7 +93,7 @@ public sealed partial class MainViewModel
             var rank = SongMatchRank(song, query);
             hits.Add(new SearchHit(
                 SearchHitKind.Song, song.Id, "♪", song.Title,
-                rank >= 3 ? "En la letra" : string.IsNullOrWhiteSpace(song.Artist) ? "Canción" : song.Artist));
+                song.IsSermon ? "Sermón" : rank >= 3 ? "En la letra" : string.IsNullOrWhiteSpace(song.Artist) ? "Canción" : song.Artist));
         }
 
         // Every installed version is searched, and each result says which one

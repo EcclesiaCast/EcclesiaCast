@@ -8,6 +8,13 @@ public sealed class Song
     public string? Copyright { get; set; }
 
     /// <summary>
+    /// A sermon or talk made in the design editor, not a song: it is stored the
+    /// same way (slides, theme, background, playlist, trash, copies) but listed
+    /// in its own tab, and its slides are never cut by lines.
+    /// </summary>
+    public bool IsSermon { get; set; }
+
+    /// <summary>
     /// The theme this song uses: null follows the main song theme; otherwise a
     /// shared theme chosen for it, or the song's own theme (one whose
     /// <see cref="Themes.SlideTheme.OwnerSongId"/> is this song).

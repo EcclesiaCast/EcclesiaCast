@@ -34,7 +34,7 @@ public sealed class SongRepository(string dbPath) : ISongRepository
     {
         using var db = new AppDbContext(dbPath);
         return db.Songs.AsNoTracking()
-            .Where(s => s.DeletedAt == null)
+            .Where(s => s.DeletedAt == null && !s.IsSermon)
             .Select(s => new SongTitle(s.Id, s.Title, s.Artist))
             .ToList();
     }

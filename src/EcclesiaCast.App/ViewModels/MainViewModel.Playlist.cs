@@ -558,16 +558,7 @@ public sealed partial class MainViewModel
         {
             case PlaylistItemType.Song:
                 SetTabFromNavigation(false);
-                var song = Songs.FirstOrDefault(s => s.Id == item.SongId);
-
-                // The song list may be filtered by whatever was searched last;
-                // the playlist is what the operator is following now, so drop
-                // the filter rather than report the song as missing.
-                if (song is null && !string.IsNullOrEmpty(SearchText))
-                {
-                    SearchText = string.Empty;
-                    song = Songs.FirstOrDefault(s => s.Id == item.SongId);
-                }
+                var song = item.SongId is int songId ? FindInLibrary(songId) : null;
 
                 if (song is null)
                 {

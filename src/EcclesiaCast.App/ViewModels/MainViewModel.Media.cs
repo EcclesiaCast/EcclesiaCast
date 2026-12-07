@@ -265,7 +265,7 @@ public sealed partial class MainViewModel
 
     private void ApplyRandomBackgroundForSong()
     {
-        if (!RandomBackgroundPerSong || SelectedSong is not { } song)
+        if (!RandomBackgroundPerSong || SelectedSong is not { IsSermon: false } song)
             return;
 
         if (song.Id == _randomBackgroundSongId)
