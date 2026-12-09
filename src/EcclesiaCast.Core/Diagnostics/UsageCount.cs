@@ -72,7 +72,24 @@ public static class UsageCount
     public const string FeedbackChurchKey = "feedback.church";
     public const int MaxChurchLength = 60;
 
+    /// <summary>
+    /// Value (in the registry key the installer uses, see
+    /// <c>LowPerformance.InstallerRegistryKey</c>) where the installer leaves
+    /// its answer to «Contar en forma anónima que se usó»: 0 when the box was
+    /// unticked, 1 when ticked.
+    /// </summary>
+    public const string InstallerValueName = "UsageCount";
+
     public static bool IsEnabled(ISettingsStore settings) => settings.Get(EnabledKey) != "0";
+
+    /// <summary>
+    /// What to store at start-up, or null to store nothing. Only a «no» from
+    /// the installer matters (the count is on unless turned off), and only
+    /// while nothing was decided in the program: an update that runs the
+    /// installer again never undoes a choice made in Ajustes.
+    /// </summary>
+    public static string? InitialSetting(string? savedSetting, string? installerValue) =>
+        savedSetting is null && installerValue?.Trim() == "0" ? "0" : null;
 
     public static void SetEnabled(ISettingsStore settings, bool enabled) =>
         settings.Set(EnabledKey, enabled ? "1" : "0");

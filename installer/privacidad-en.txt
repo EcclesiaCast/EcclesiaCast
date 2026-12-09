@@ -1,0 +1,9 @@
+﻿Privacy
+
+EcclesiaCast has no accounts and sends nothing of yours to anyone. Everything you create (songs, Bibles, media, playlists and settings) stays on your PC, in %APPDATA%\EcclesiaCast.
+
+The program connects to the internet only when you use a feature that needs it, and only to the sites listed in the full policy: https://ecclesiacast.org/privacidad.html
+
+The only thing it counts by itself is how many installations are in use, anonymously: the first time you project something each day it sends a random number for this installation, the day and the program version. Only the country is noted from the location. Your IP address and what you project are not stored. On the next page you can choose not to be counted, and you can change it later in Ajustes → Actualizaciones.
+
+Once a day, when opened, the program asks GitHub for the latest version (it can be turned off in Ayuda).

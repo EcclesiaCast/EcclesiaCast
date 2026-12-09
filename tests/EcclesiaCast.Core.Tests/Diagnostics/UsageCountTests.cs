@@ -195,4 +195,27 @@ public class UsageCountTests
     {
         Assert.Equal(expected, UsageCount.IsInstallNumber(value));
     }
+
+    [Fact]
+    public void A_no_from_the_installer_turns_the_count_off_when_nothing_was_decided_yet()
+    {
+        Assert.Equal("0", UsageCount.InitialSetting(savedSetting: null, installerValue: "0"));
+    }
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("1")]
+    public void The_installer_never_overrides_a_choice_made_in_the_program(string saved)
+    {
+        Assert.Null(UsageCount.InitialSetting(saved, installerValue: "0"));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("1")]
+    [InlineData("")]
+    public void Without_a_no_from_the_installer_the_count_stays_on(string? installerValue)
+    {
+        Assert.Null(UsageCount.InitialSetting(savedSetting: null, installerValue: installerValue));
+    }
 }

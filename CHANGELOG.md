@@ -5,6 +5,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- **El instalador muestra la política de privacidad y deja elegir si se cuenta el uso.** Una página
+  explica qué manda el programa a internet, y una casilla («Contar en forma anónima que se usó el
+  programa») viene tildada: si la destildás, el programa arranca con el conteo apagado. Se sigue
+  cambiando en Ajustes → Actualizaciones, y una actualización no pisa lo que ya elegiste.
+
 ### Corregido
 
 - **El historial de versículos muestra los libros en el idioma de cada Biblia.** Un versículo leído
