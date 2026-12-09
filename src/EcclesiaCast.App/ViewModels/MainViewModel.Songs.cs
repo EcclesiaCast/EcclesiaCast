@@ -252,7 +252,10 @@ public sealed partial class MainViewModel
 
     /// <summary>Opens the full-song ProPresenter-style designer (right-click → Editar canción / Diseñar).</summary>
     [RelayCommand]
-    private void EditSongDesign(SlideItemViewModel? item)
+    private void EditSongDesign(SlideItemViewModel? item) => EditSongDesignStarting(item, SermonLookStart.None);
+
+    /// <summary>The designer; a sermon's may open its design or theme choice at once.</summary>
+    private void EditSongDesignStarting(SlideItemViewModel? item, SermonLookStart start)
     {
         if (SelectedSong is null || (item is not null && item.SectionId == 0))
         {
@@ -268,10 +271,17 @@ public sealed partial class MainViewModel
 
         var theme = ResolveSongTheme(SelectedSong);
         var before = SongSnapshot.Of(SelectedSong);
-        if (!_songDesigner.Edit(SelectedSong, theme, index))
+        var song = SelectedSong;
+        var look = SermonLookFor(song, start);
+        if (!_songDesigner.Edit(song, theme, index, look))
+        {
+            if (look?.ThemeChanged == true)
+                ReloadSongKeepingPlace(song.Id);
             return;
+        }
 
         RememberSongChange(before, "los cambios del diseño");
+        SaveChosenDesign(song, look);
         NoteAction($"Guardar la canción «{SelectedSong.Title}»");
         var saved = _songs.Save(SelectedSong);
         ReloadSongKeepingPlace(saved.Id);

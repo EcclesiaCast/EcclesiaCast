@@ -10,5 +10,6 @@ public interface ISongDesigner
     /// Edits the song's per-slide design in place (mutates each section's
     /// override). Returns true if the operator saved.
     /// </summary>
-    bool Edit(Song song, SlideTheme resolvedTheme, int selectIndex);
+    /// <param name="look">For a sermon: choosing its design and its theme from the editor.</param>
+    bool Edit(Song song, SlideTheme resolvedTheme, int selectIndex, SermonLook? look = null);
 }

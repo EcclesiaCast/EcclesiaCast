@@ -6,9 +6,9 @@ namespace EcclesiaCast.App.Services;
 
 public sealed class SongDesignerService : ISongDesigner
 {
-    public bool Edit(Song song, SlideTheme resolvedTheme, int selectIndex)
+    public bool Edit(Song song, SlideTheme resolvedTheme, int selectIndex, SermonLook? look = null)
     {
-        var window = new SongDesignerWindow(song, resolvedTheme, selectIndex)
+        var window = new SongDesignerWindow(song, resolvedTheme, selectIndex, look)
         {
             Owner = System.Windows.Application.Current.MainWindow,
         };
