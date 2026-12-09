@@ -290,8 +290,66 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
   - **Tanda 2 hecha (7/12), sin probar en pantalla:** formatos al agregar una diapositiva (editor,
     botón de la grilla y clic derecho), viñetas, un punto como placa y las pestañas que bajan de
     renglón si el panel es angosto. Falta probar y decidir la versión.
-  - Quedó afuera: la transmisión (OBS) no dibuja los cuadros de texto extra, así que el título y
-    la cita de un formato se ven sólo en el proyector (ya pasaba con los cuadros de las canciones).
+  - **Tanda 3 hecha (9/12), probada en la prueba.4:** título y texto, 10 diseños, versículos de la
+    Biblia, números, un punto como título y la transmisión con título y cita. Todo «ok», con
+    los pedidos de abajo.
+
+### Respuestas de Alexis a la 1.6.1-prueba.4 (9/12/2026)
+
+Probado y bien: título y texto, números, versículos de a uno o de a dos, la transmisión con título
+y cita, y todo lo de la prueba.3. Restaurar la copia en un programa desde cero también funcionó
+(9/12). **Todo lo de abajo entra en la 1.6.1** (decidido por Alexis el 9/12).
+
+**Tanda F — Restaurar eligiendo qué y sin borrar lo que hay**
+- [ ] **Elegir qué se restaura:** canciones, sermones, Biblias, temas, playlists y cada pestaña de
+  medios, como al guardar la copia. El resumen cuenta los sermones aparte de las canciones (hoy
+  «44 canciones» los incluye).
+- [ ] **Fusionar o reemplazar:** preguntar si se suma lo de la copia a lo que ya hay, o si pasa
+  todo por arriba. Hoy sólo reemplaza.
+- [ ] **Avisar lo que se pisa y preguntar:** una canción, sermón, Biblia, tema o medio que ya está
+  con el mismo nombre. Si es igual, sugerir no traerlo.
+- [ ] **Los medios con miniatura** y su fecha (de creación o modificación), para comparar el de la
+  copia con el que ya hay.
+
+**Tanda A — Todo dentro del editor del sermón**
+- [ ] **«Diseño del sermón…» y el tema, adentro del editor del sermón.** Hoy el diseño está en el
+  clic derecho de la lista, y «Tema de este sermón…» abre el editor de temas de las canciones.
+- [ ] **Separar un punto respeta el orden de los puntos.** Con 3 puntos: separar el 3 deja
+  puntos → 3; separar después el 2 deja puntos → 2 → 3. Hoy queda «donde le pinta».
+- [ ] **«Restablecer diapositiva» vuelve a su formato** (título a título, versículo a versículo…).
+  Hoy la deja como diapositiva de texto solo.
+- [ ] **Pasaje que no existe: un mensaje claro** (probó «Salmo 170»). Decir qué falta: «El libro
+  de los Salmos tiene 150 capítulos».
+
+**Tanda B — Versículos y formatos dentro del editor del sermón**
+- [ ] **«Versículos de la Biblia…» adentro del editor.** Que muestre qué versículos se agregaron y
+  deje editarlos, sacar, agregar y extender el pasaje que ya está.
+- [ ] Al agregarlos, elegir entre **el formato de la Biblia** (su tema) o **el del sermón**.
+- [ ] **Copiar el formato entre diapositivas del mismo sermón** (letra, tamaño, fondo),
+  respetando el tipo de cada una (el de un título va a otro título).
+
+**Tanda C — La grilla de diapositivas (canciones, sermones y Biblia)**
+- [ ] **La tarjeta se ve igual que la pantalla:** los mismos cortes de renglón y, si corresponde,
+  el fondo. En la captura del 9/12, la tarjeta 1 parte los renglones distinto que el proyector.
+- [ ] **Supr elimina la diapositiva elegida**, y el clic derecho tiene Duplicar y Eliminar, en
+  canciones y en sermones. (Revisar qué hay hoy: el clic derecho ya tiene algunas.)
+- [ ] **Arrastrar para cambiar el orden.**
+- [ ] **El candado del orden va aparte** para canciones y para sermones. Hoy destrabar uno
+  destraba el otro.
+- [ ] Después de mover una diapositiva, **el foco queda en la que se movió**, no vuelve al principio.
+
+**Tanda D — Transmisión**
+- [ ] **Temas para la transmisión de los sermones**, como los que tienen las canciones y la Biblia.
+- [ ] **En la salida general, elegir qué sale** (Biblia, canciones, anuncios, placas, sermones),
+  en vez de tener que usar una dirección para cada cosa. Las direcciones separadas siguen
+  funcionando para quien ya las usa. Al abrir la ventana por primera vez después del cambio, un
+  aviso que explique qué cambió.
+
+**Tanda E — Varios**
+- [ ] **La ventana arranca siempre maximizada**, salvo que el operador la haya dejado sin
+  maximizar la vez anterior.
+- [ ] **Un video bajado de YouTube queda sin sonido.** Tiene que tener sonido.
+- [ ] **Pixabay: al pasar el mouse por un video, que se reproduzca un poco**, como vista previa.
 
 ### Pedidos prometidos por mensaje y por correo (7/12/2026)
 
