@@ -893,10 +893,31 @@ Botón **💾** en la barra de arriba:
   computadora (un pendrive, la nube): si se rompe el disco, la copia se va
   con él.
 - **Restaurar desde una copia…** te muestra qué trae la copia (cuántas
-  canciones, Biblias, medios, playlists y archivos) antes de tocar nada. Si
-  aceptás, EcclesiaCast se cierra y se vuelve a abrir solo, y arranca con
-  esa biblioteca. Los archivos de la copia quedan en la carpeta `medios`
-  de EcclesiaCast. La biblioteca que tenías queda guardada al lado, como
+  canciones, sermones, Biblias, temas, medios, playlists y archivos) antes
+  de tocar nada, y te deja elegir:
+  - **Qué traer:** canciones, sermones, Biblias, temas, playlists y cada
+    pestaña de medios (y los logos y la música), con **Todo** y **Nada**.
+  - **Sumar o reemplazar:**
+    - **Sumar lo de la copia a lo que ya tengo:** no se borra nada de lo
+      tuyo. Si algo de la copia ya está con el mismo nombre (una canción,
+      un sermón, una Biblia, un tema o un medio), te lo muestra antes y
+      elegís qué hacer con cada uno: **traer como copia** (entra con
+      «(copia)» en el nombre), **reemplazar lo que tengo** (queda la de la
+      copia en el mismo lugar, así las playlists la siguen encontrando) o
+      **no traer**. Los que son iguales vienen marcados para no traerlos, y
+      arriba hay botones para hacer lo mismo con todos. En las imágenes y los
+      videos ves las dos miniaturas con su fecha y lo que pesan, para saber
+      cuál es la más nueva. Las playlists de la copia llegan con sus
+      canciones, pasajes y medios; si tenía una con el mismo nombre, la de
+      la copia entra como «(copia)».
+    - **Reemplazar lo que tengo por lo de la copia:** con todo marcado, tu
+      biblioteca pasa a ser la de la copia, como siempre. Con sólo una parte
+      marcada (por ejemplo, las canciones), sólo eso queda como en la copia
+      y lo demás no se toca.
+
+  Al aceptar, EcclesiaCast se cierra y se vuelve a abrir solo. Los archivos
+  de la copia quedan en la carpeta `medios` de EcclesiaCast. Sumes o
+  reemplaces, la biblioteca que tenías queda guardada al lado, como
   `ecclesiacast.db.before-restore`, por si te arrepentís.
 - **Buscar archivos que faltan…** sirve cuando un medio aparece con su
   nombre pero sin imagen: una copia vieja (de antes de que llevara los
@@ -905,7 +926,8 @@ Botón **💾** en la barra de arriba:
   nombre, también en las carpetas que tenga adentro. Después de restaurar,
   si falta algo, el programa te lo ofrece solo.
 
-> Restaurar **reemplaza todo** lo que tengas ahora, no lo mezcla.
+> **Sumar** nunca borra nada de lo que tenés. **Reemplazar** cambia lo que
+> marcaste por lo de la copia: lo que la copia no tiene de eso se va.
 
 ## 13. PC de bajo rendimiento
 

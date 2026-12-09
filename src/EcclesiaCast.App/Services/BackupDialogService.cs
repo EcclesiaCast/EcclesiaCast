@@ -106,21 +106,36 @@ public sealed class BackupDialogService(string dbPath) : IBackupDialog
         var file = dialog.FileName;
         var isPackage = LibraryPackage.IsPackage(file);
 
-        // A package is a zip: its library is read from a temporary copy.
-        var library = file;
-        string? temporary = null;
-        var fileCount = 0;
+        // The copy's library is read from a temporary copy brought up to date
+        // (it may come from an older version): the file the operator chose is
+        // never touched.
+        var temporary = Path.Combine(Path.GetTempPath(), $"ecclesiacast-revisar-{Guid.NewGuid():N}.db");
+        var previews = Path.Combine(Path.GetTempPath(), $"ecclesiacast-vistas-{Guid.NewGuid():N}");
         try
         {
-            if (isPackage)
-            {
-                temporary = Path.Combine(Path.GetTempPath(), $"ecclesiacast-revisar-{Guid.NewGuid():N}.db");
-                library = LibraryPackage.ExtractDatabase(file, temporary) ? temporary : "";
-                fileCount = library.Length > 0 ? LibraryPackage.FileCount(file) : 0;
-            }
+            ChooseAndRestore(file, isPackage, temporary, previews);
+        }
+        finally
+        {
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            foreach (var leftover in new[] { temporary, temporary + "-wal", temporary + "-shm" })
+                try { File.Delete(leftover); } catch (IOException) { }
+            try { if (Directory.Exists(previews)) Directory.Delete(previews, recursive: true); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+    }
 
-            var summary = library.Length > 0 ? DatabaseBackup.Inspect(library) : null;
-            if (summary is null)
+    private void ChooseAndRestore(string file, bool isPackage, string temporary, string previews)
+    {
+        LibraryContents contents;
+        IReadOnlyList<PackageFileInfo> packageFiles = [];
+        try
+        {
+            var readable = isPackage
+                ? LibraryPackage.ExtractDatabase(file, temporary)
+                : CopyTo(file, temporary);
+
+            if (!readable || DatabaseBackup.Inspect(temporary) is null)
             {
                 Notice.Show(
                     "Buscá el que termina en «.ecbackup», o el archivo «ecclesiacast.db».",
@@ -129,7 +144,7 @@ public sealed class BackupDialogService(string dbPath) : IBackupDialog
                 return;
             }
 
-            if (DatabaseBackup.IsFromANewerVersion(library, dbPath))
+            if (DatabaseBackup.IsFromANewerVersion(temporary, dbPath))
             {
                 Notice.Show(
                     "Esa copia la hizo una versión de EcclesiaCast más nueva que la que tenés instalada.\n\n"
@@ -138,25 +153,10 @@ public sealed class BackupDialogService(string dbPath) : IBackupDialog
                 return;
             }
 
-            var files = !isPackage || fileCount == 0
-                ? "\nLa copia no trae los archivos de imágenes, videos ni música: si no están en esta "
-                  + "computadora, después del reinicio podés buscarlos en una carpeta.\n"
-                : $"    • {(fileCount == 1 ? "1 archivo" : $"{fileCount} archivos")} de imágenes, videos y música\n";
-
-            var restoreIt = Notice.Confirm(
-                $"La copia tiene:\n\n"
-                + $"    • {summary.Songs} canciones\n"
-                + $"    • {summary.BibleVersions} versiones de la Biblia\n"
-                + $"    • {summary.MediaItems} medios\n"
-                + $"    • {summary.Playlists} playlists\n"
-                + files + "\n"
-                + "Al restaurarla, TODO lo que tenés ahora (canciones, Biblias, temas, medios y playlists) "
-                + "se reemplaza por lo que hay en la copia.\n\n"
-                + "EcclesiaCast se va a cerrar y volver a abrir solo.",
-                "Restaurar", "Ahora no", "Restaurar la copia", destructive: true);
-
-            if (!restoreIt)
-                return;
+            LibraryMerge.BringUpToDate(temporary);
+            if (isPackage)
+                packageFiles = LibraryPackage.Files(file);
+            contents = LibraryMerge.Describe(temporary, packageFiles.Count(item => !item.Poster));
         }
         catch (Exception ex)
         {
@@ -164,15 +164,124 @@ public sealed class BackupDialogService(string dbPath) : IBackupDialog
             Notice.Show(ex.Message, "No se pudo leer la copia", NoticeKind.Error);
             return;
         }
-        finally
+
+        var choose = new BackupRestoreWindow(contents, contents.Files > 0) { Owner = Application.Current.MainWindow };
+        if (choose.ShowDialog() != true)
+            return;
+
+        var selection = choose.Selection;
+        var mode = choose.Mode;
+
+        // Everything, in place of everything: the whole file, as always.
+        if (mode == RestoreMode.Replace && selection.IsEverything(contents))
         {
-            if (temporary is not null)
+            if (!Notice.Confirm(
+                    "TODO lo que tenés ahora (canciones, sermones, Biblias, temas, medios y playlists) "
+                    + "se reemplaza por lo que hay en la copia.\n\n"
+                    + "La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va a "
+                    + "cerrar y volver a abrir solo.",
+                    "Reemplazar todo", "Ahora no", "Restaurar la copia", destructive: true))
+                return;
+
+            ReplaceEverything(file, isPackage, contents.Files);
+            return;
+        }
+
+        IReadOnlyList<RestoreConflict>? conflicts = null;
+        if (mode == RestoreMode.Replace)
+        {
+            if (!Notice.Confirm(
+                    "Lo que tenés ahora de esto pasa a ser lo de la copia:\n\n"
+                    + string.Join("\n", choose.ChosenTitles.Select(title => $"    • {title}"))
+                    + "\n\nLo que tenga el mismo nombre queda en su lugar con lo de la copia, y lo que la copia "
+                    + "no tiene se va. Lo demás de tu biblioteca queda como está.\n\n"
+                    + "La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va a "
+                    + "cerrar y volver a abrir solo.",
+                    "Reemplazar", "Ahora no", "Restaurar parte de la copia", destructive: true))
+                return;
+        }
+        else
+        {
+            try
             {
-                Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
-                try { File.Delete(temporary); } catch (IOException) { }
+                conflicts = LibraryMerge.FindConflicts(dbPath, temporary, selection, packageFiles);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "No se pudo comparar la copia {Path} con la biblioteca", file);
+                Notice.Show(ex.Message, "No se pudo leer la copia", NoticeKind.Error);
+                return;
+            }
+
+            if (conflicts.Count > 0)
+            {
+                var decide = new BackupConflictsWindow(conflicts, Previews(file, isPackage, conflicts, previews))
+                {
+                    Owner = Application.Current.MainWindow,
+                };
+                if (decide.ShowDialog() != true)
+                    return;
             }
         }
 
+        MergeResult? result = null;
+        var finished = BackupProgressWindow.Run(
+            "Restaurar la copia",
+            mode == RestoreMode.Merge ? "Sumando la copia a la biblioteca…" : "Preparando la biblioteca…",
+            (progress, cancellation) => result = LibraryMerge.StageMerge(
+                isPackage ? file : null, temporary, dbPath, RestoredFilesFolder(dbPath),
+                selection, mode, conflicts, progress, cancellation),
+            out var error);
+
+        if (error is not null)
+        {
+            Log.Error(error, "No se pudo preparar la restauración desde {Path}", file);
+            Notice.Show(error.Message, "No se pudo restaurar la copia", NoticeKind.Error);
+            return;
+        }
+
+        if (!finished || result is null)
+            return;
+
+        Log.Information(
+            "Restauración ({Mode}) preparada desde {Path}: {Added} nuevos, {Replaced} reemplazados, {Skipped} sin traer, {Files} archivos; reiniciando",
+            mode, file, result.Added, result.Replaced, result.Skipped, result.FilesPlaced);
+        Restart();
+    }
+
+    /// <summary>The copy's pictures of the conflicts, taken out to look at them.</summary>
+    private static IReadOnlyDictionary<string, string> Previews(string file, bool isPackage,
+        IReadOnlyList<RestoreConflict> conflicts, string folder)
+    {
+        var wanted = conflicts
+            .Select(conflict => conflict.CopyPreviewOriginal)
+            .OfType<string>()
+            .ToList();
+        try
+        {
+            if (isPackage)
+                return LibraryPackage.ExtractFiles(file, wanted, folder);
+
+            // A bare library: the pictures can only be where it remembers them.
+            return wanted.Where(File.Exists).Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(path => path, path => path, StringComparer.OrdinalIgnoreCase);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            Log.Warning(ex, "No se pudieron sacar las miniaturas de la copia");
+            return new Dictionary<string, string>();
+        }
+    }
+
+    private static bool CopyTo(string file, string destination)
+    {
+        File.Copy(file, destination, overwrite: true);
+        return true;
+    }
+
+    /// <summary>The whole copy in place of the whole library, as restores always did.</summary>
+    private void ReplaceEverything(string file, bool isPackage, int fileCount)
+    {
         if (isPackage)
         {
             var finished = BackupProgressWindow.Run(

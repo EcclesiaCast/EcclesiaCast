@@ -169,7 +169,10 @@ public static class LibraryPackage
                             done = Copy(source, target, done, total, progress, cancellation);
 
                         var poster = posters.Contains(path);
-                        index.Add(new IndexItem(path, name, source.Length, poster));
+                        // The dates let a restore that merges show which of two
+                        // files with the same name is newer.
+                        var info = new FileInfo(path);
+                        index.Add(new IndexItem(path, name, source.Length, poster, info.CreationTime, info.LastWriteTime));
                         if (!poster)
                             included++;
                     }
@@ -255,7 +258,6 @@ public static class LibraryPackage
     {
         var prepared = DatabaseBackup.PendingPath(dbPath) + ".part";
         var written = new List<string>();
-        string? part = null;
 
         try
         {
@@ -266,12 +268,88 @@ public static class LibraryPackage
             DeleteIfThere(prepared);
             dbEntry.ExtractToFile(prepared);
 
-            var index = ReadIndex(zip);
-            var total = Math.Max(1, index.Archivos.Sum(item => item.Bytes));
-            long done = 0;
-            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var map = PlaceFiles(zip, ReadIndex(zip), filesFolder, null, written, progress, cancellation);
+            RewritePaths(prepared, map);
 
-            foreach (var item in index.Archivos)
+            var pending = DatabaseBackup.PendingPath(dbPath);
+            DeleteIfThere(pending);
+            File.Move(prepared, pending);
+            progress?.Report(1);
+            return written.Count;
+        }
+        catch
+        {
+            // Half a restore is worse than none: what this run put in the
+            // folder goes, and the library is left as it was.
+            foreach (var file in written)
+                DeleteIfThere(file);
+            throw;
+        }
+        finally
+        {
+            DeleteIfThere(prepared);
+        }
+    }
+
+    /// <summary>The files the package carries, as its index remembers them (copies before 1.6.1 have no dates).</summary>
+    public static IReadOnlyList<PackageFileInfo> Files(string package)
+    {
+        using var zip = ZipFile.OpenRead(package);
+        return ReadIndex(zip).Archivos
+            .Select(item => new PackageFileInfo(item.Original, item.Bytes, item.Miniatura, item.Creado, item.Modificado))
+            .ToList();
+    }
+
+    /// <summary>
+    /// Takes <paramref name="originals"/> (paths as the copy remembers them)
+    /// out of the package into <paramref name="folder"/>, to look at them
+    /// before restoring. Returns where each one went.
+    /// </summary>
+    public static IReadOnlyDictionary<string, string> ExtractFiles(string package, IEnumerable<string> originals, string folder)
+    {
+        var wanted = originals.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var placed = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        using var zip = ZipFile.OpenRead(package);
+        foreach (var item in ReadIndex(zip).Archivos)
+        {
+            if (!wanted.Contains(item.Original) || placed.ContainsKey(item.Original) || zip.GetEntry(item.Entrada) is not { } entry)
+                continue;
+
+            Directory.CreateDirectory(folder);
+            var target = Path.Combine(folder, $"{placed.Count:0000}-{Path.GetFileName(item.Original)}");
+            entry.ExtractToFile(target, overwrite: true);
+            placed[item.Original] = target;
+        }
+
+        return placed;
+    }
+
+    /// <summary>
+    /// Puts the files of the package that are in <paramref name="needed"/> (all
+    /// of them when null) into <paramref name="filesFolder"/>, and says where
+    /// each one is now. A file that is already where the copy says, with the
+    /// same size, stays there. What is written is added to <paramref name="written"/>
+    /// so a caller that fails later can take it away.
+    /// </summary>
+    public static Dictionary<string, string> PlaceFiles(string package, string filesFolder, IReadOnlySet<string>? needed,
+        List<string> written, IProgress<double>? progress = null, CancellationToken cancellation = default)
+    {
+        using var zip = ZipFile.OpenRead(package);
+        return PlaceFiles(zip, ReadIndex(zip), filesFolder, needed, written, progress, cancellation);
+    }
+
+    private static Dictionary<string, string> PlaceFiles(ZipArchive zip, PackageIndex index, string filesFolder,
+        IReadOnlySet<string>? needed, List<string> written, IProgress<double>? progress, CancellationToken cancellation)
+    {
+        var items = index.Archivos.Where(item => needed is null || needed.Contains(item.Original)).ToList();
+        var total = Math.Max(1, items.Sum(item => item.Bytes));
+        long done = 0;
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        string? part = null;
+
+        try
+        {
+            foreach (var item in items)
             {
                 cancellation.ThrowIfCancellationRequested();
                 var entry = zip.GetEntry(item.Entrada);
@@ -308,25 +386,11 @@ public static class LibraryPackage
                 map[item.Original] = target;
             }
 
-            RewritePaths(prepared, map);
-
-            var pending = DatabaseBackup.PendingPath(dbPath);
-            DeleteIfThere(pending);
-            File.Move(prepared, pending);
             progress?.Report(1);
-            return written.Count;
-        }
-        catch
-        {
-            // Half a restore is worse than none: what this run put in the
-            // folder goes, and the library is left as it was.
-            foreach (var file in written)
-                DeleteIfThere(file);
-            throw;
+            return map;
         }
         finally
         {
-            DeleteIfThere(prepared);
             if (part is not null)
                 DeleteIfThere(part);
         }
@@ -547,5 +611,6 @@ public static class LibraryPackage
     private sealed record PackageIndex(int Formato, List<IndexItem> Archivos);
 
     /// <summary>One file: where it was, its name inside the zip, its size and whether it is a poster.</summary>
-    private sealed record IndexItem(string Original, string Entrada, long Bytes, bool Miniatura = false);
+    private sealed record IndexItem(string Original, string Entrada, long Bytes, bool Miniatura = false,
+        DateTime? Creado = null, DateTime? Modificado = null);
 }

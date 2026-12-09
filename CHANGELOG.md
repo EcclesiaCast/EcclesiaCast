@@ -23,6 +23,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - **Un punto como diapositiva de título:** clic derecho en la diapositiva → «Separar un punto
     como diapositiva de título».
   - **En la transmisión (OBS o vMix)** ahora sale también el título y la cita, no sólo el texto.
+- **Restaurar una copia sin perder lo que tenés.** Al restaurar elegís qué traer (canciones,
+  sermones, Biblias, temas, playlists y cada pestaña de medios) y si se **suma** a tu biblioteca o
+  la **reemplaza**. Sumar no borra nada: si algo de la copia ya está con el mismo nombre, te lo
+  muestra y elegís traerlo como copia, reemplazar el tuyo o no traerlo (los iguales vienen marcados
+  para no traerlos, y hay un botón para todos). Las imágenes y los videos se comparan con su
+  miniatura, su fecha y lo que pesan. Las playlists llegan con sus canciones, pasajes y medios, y
+  las canciones con su tema propio. Antes de cambiar nada, la biblioteca que tenías queda guardada
+  aparte. El resumen de la copia cuenta los sermones aparte de las canciones.
 - **Buscar archivos que faltan** (Archivo → Buscar archivos que faltan…): si la biblioteca no
   encuentra imágenes, videos o música, elegís una carpeta o un pendrive y EcclesiaCast los busca
   por su nombre, también en las carpetas que tenga adentro. Sirve para las copias viejas y para
