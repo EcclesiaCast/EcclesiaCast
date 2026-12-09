@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Themes;
 
@@ -7,6 +8,7 @@ namespace EcclesiaCast.Core.Songs;
 public enum SermonFormat
 {
     Title,
+    TitleAndText,
     TitleAndPoints,
     TitlePointsAndText,
     Verse,
@@ -17,13 +19,16 @@ public enum SermonFormat
 /// Builds the slides of each <see cref="SermonFormat"/>: the main text and the
 /// extra boxes already in place, with words to write over. The main text is
 /// the part that can grow (the points, the verse) because it shrinks to fit
-/// its box; titles and references go in extra boxes.
+/// its box; titles and references go in extra boxes. With a
+/// <see cref="SermonDesign"/> the titles take its colour and lettering and the
+/// words sit where the design puts them.
 /// </summary>
 public static class SermonSlides
 {
     public static readonly IReadOnlyList<(SermonFormat Format, string Name)> Formats =
     [
         (SermonFormat.Title, "Título"),
+        (SermonFormat.TitleAndText, "Título y texto"),
         (SermonFormat.TitleAndPoints, "Título y puntos"),
         (SermonFormat.TitlePointsAndText, "Título, puntos y texto"),
         (SermonFormat.Verse, "Versículo"),
@@ -33,38 +38,54 @@ public static class SermonSlides
     private const string SamplePoints =
         Bullets.Mark + "Primer punto\n" + Bullets.Mark + "Segundo punto\n" + Bullets.Mark + "Tercer punto";
 
-    /// <summary>A new slide. <paramref name="color"/> is the theme's text colour, for the extra boxes.</summary>
-    public static SongSection Create(SermonFormat format, string color, string? title = null)
+    /// <summary>
+    /// A new slide. <paramref name="color"/> is the theme's text colour, for the
+    /// extra boxes that are not titles.
+    /// </summary>
+    public static SongSection Create(SermonFormat format, string color, string? title = null, SermonDesign? design = null)
     {
+        var align = design?.Layout switch
+        {
+            SermonLayout.Centered => HAlign.Center,
+            SermonLayout.Right => HAlign.Right,
+            _ => HAlign.Left,
+        };
         var (label, text, over) = format switch
         {
             SermonFormat.Title => ("Título", title ?? "Título",
-                Main(160, 240, 1600, 600, 120, HAlign.Center, VAlign.Center)),
+                Main(160, 240, 1600, 600, 120, design is null ? HAlign.Center : align, VAlign.Center)),
+
+            SermonFormat.TitleAndText => ("Texto", "Escribí o pegá el texto",
+                Main(120, 300, 1680, 700, 60, align, VAlign.Top) with
+                {
+                    Boxes = [Heading(title ?? "Título", color, design, align)],
+                }),
 
             SermonFormat.TitleAndPoints => ("Puntos", SamplePoints,
-                Main(120, 300, 1680, 700, 68, HAlign.Left, VAlign.Top) with
+                Main(120, 300, 1680, 700, 68, align, VAlign.Top) with
                 {
-                    Boxes = [Heading(title ?? "Título", color)],
+                    Boxes = [Heading(title ?? "Título", color, design, align)],
                 }),
 
             SermonFormat.TitlePointsAndText => ("Puntos y texto", SamplePoints,
-                Main(120, 290, 1680, 460, 60, HAlign.Left, VAlign.Top) with
+                Main(120, 290, 1680, 460, 60, align, VAlign.Top) with
                 {
                     Boxes =
                     [
-                        Heading(title ?? "Título", color),
+                        Heading(title ?? "Título", color, design, align),
                         new SlideTextBox("Texto", 120, 780, 1680, 220, FontSize: 44, Color: color,
-                            AlignH: HAlign.Left, AlignV: VAlign.Top),
+                            AlignH: align, AlignV: VAlign.Top),
                     ],
                 }),
 
             SermonFormat.Verse => ("Versículo", "Escribí o pegá el versículo",
-                Main(180, 140, 1560, 660, 80, HAlign.Center, VAlign.Center) with
+                Main(180, 140, 1560, 660, 80, design is null ? HAlign.Center : align, VAlign.Center) with
                 {
                     Boxes =
                     [
-                        new SlideTextBox("Libro 1:1", 180, 840, 1560, 110, FontSize: 52, Color: color,
-                            Bold: true, AlignH: HAlign.Right),
+                        new SlideTextBox("Libro 1:1", 180, 840, 1560, 110, FontSize: 52,
+                            FontFamily: design?.Font, Color: design?.Accent ?? color, Bold: true,
+                            AlignH: align == HAlign.Right ? HAlign.Left : HAlign.Right),
                     ],
                 }),
 
@@ -75,6 +96,47 @@ public static class SermonSlides
         section.SetOverride(over);
         return section;
     }
+
+    /// <summary>
+    /// One verse slide for every <paramref name="perSlide"/> verses of the
+    /// passage (two or three together make a longer slide), each with its
+    /// reference in the box under the words.
+    /// </summary>
+    public static IReadOnlyList<SongSection> FromVerses(
+        IReadOnlyList<BibleVerseResult> verses, int perSlide, string color, SermonDesign? design = null)
+    {
+        perSlide = Math.Clamp(perSlide, 1, 10);
+        var slides = new List<SongSection>();
+
+        foreach (var group in verses.Chunk(perSlide))
+        {
+            var slide = Create(SermonFormat.Verse, color, design: design);
+            slide.Text = string.Join(' ', group.Select(v => v.Text.Trim()));
+
+            var over = slide.GetOverride()!;
+            var box = over.TextBoxes[0] with { Text = Reference(group) };
+            slide.SetOverride(over with { Boxes = [box] });
+            slides.Add(slide);
+        }
+
+        return slides;
+    }
+
+    /// <summary>«Juan 2:3», «Juan 2:3-4» for neighbours in a chapter, or both ends when it crosses one.</summary>
+    public static string Reference(IReadOnlyList<BibleVerseResult> group)
+    {
+        var first = group[0];
+        var last = group[^1];
+        if (group.Count == 1)
+            return first.Reference;
+        return first.BookNumber == last.BookNumber && first.Chapter == last.Chapter
+            ? $"{first.Reference}-{last.Verse}"
+            : $"{first.Reference} - {last.Reference}";
+    }
+
+    /// <summary>A point lifted out of a slide to be a slide of its own, as a title.</summary>
+    public static SongSection PointAsTitle(string point, string color, SermonDesign? design = null) =>
+        Create(SermonFormat.Title, color, point, design);
 
     /// <summary>
     /// What the card of the slide grid says: the main text and the extra boxes,
@@ -90,10 +152,35 @@ public static class SermonSlides
             .Select(p => p.Text));
     }
 
+    /// <summary>
+    /// Puts a design's colours and lettering on the extra boxes of a slide
+    /// already written: the titles and references take the accent, the rest
+    /// the text colour. The words and places stay as they are.
+    /// </summary>
+    public static SlideOverride? Recolor(SlideOverride? over, SermonDesign design)
+    {
+        if (over is null || over.TextBoxes.Count == 0)
+            return over;
+
+        return over with
+        {
+            Boxes = over.TextBoxes
+                .Select(b => IsTitleOrReference(b)
+                    ? b with { Color = design.Accent, FontFamily = design.Font }
+                    : b with { Color = design.TextColor })
+                .ToList(),
+        };
+    }
+
+    // The titles sit at the top and the references low and bold; the plain
+    // «Texto» box is the only one that is neither.
+    private static bool IsTitleOrReference(SlideTextBox box) => box.Bold;
+
     private static SlideOverride Main(
         double x, double y, double width, double height, double size, HAlign alignH, VAlign alignV) =>
         new(x, y, width, height, FontSize: size, AlignH: alignH, AlignV: alignV);
 
-    private static SlideTextBox Heading(string text, string color) =>
-        new(text, 120, 70, 1680, 200, FontSize: 80, Color: color, Bold: true, AlignH: HAlign.Left);
+    private static SlideTextBox Heading(string text, string color, SermonDesign? design, HAlign align) =>
+        new(text, 120, 70, 1680, 200, FontSize: 80, FontFamily: design?.Font, Color: design?.Accent ?? color,
+            Bold: true, AlignH: align);
 }

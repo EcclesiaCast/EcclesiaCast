@@ -305,6 +305,15 @@ public sealed partial class MainViewModel
         var transitions = BroadcastTransitionSettings.Current;
         var countdownFile = overlays && countdown is not null ? CountdownBackdropFile() : null;
 
+        // A sermon's slide has its title or reference in boxes of their own, which
+        // the stream (a page of text) does not draw: its words go out whole, top
+        // to bottom, with no marks (they count from the start of the main text).
+        var withBoxes = OnAir == OnAirSource.Song && _liveIsSermon
+                        && over?.TextBoxes.Any(b => !string.IsNullOrWhiteSpace(b.Text)) == true;
+        var streamMain = withBoxes
+            ? SermonSlides.CardText(slide?.MainText ?? string.Empty, over)
+            : slide?.MainText ?? string.Empty;
+
         return new RemoteOutput(
             // With a picture, a video or a web page alone on the screen the
             // words are under it: the stream does not bring them back.
@@ -312,7 +321,7 @@ public sealed partial class MainViewModel
             // projector keeps them.
             ShowText: belongs && let && OutputChannels.HasWords(onAir) && slide is not null
                       && !(overlays && countdown is not null),
-            MainText: slide?.MainText ?? string.Empty,
+            MainText: streamMain,
             SecondaryText: slide?.SecondaryText ?? string.Empty,
             Caption: theme.ShowCaption ? slide?.Caption ?? string.Empty : string.Empty,
             Overlay: overlays || liftsPlate ? overlayText : string.Empty,
@@ -329,7 +338,7 @@ public sealed partial class MainViewModel
             OutlineWidth: over?.OutlineWidth ?? theme.OutlineWidth,
             AlignH: (over?.AlignH ?? theme.AlignH).ToString().ToLowerInvariant(),
             AlignV: (over?.AlignV ?? theme.AlignV).ToString().ToLowerInvariant(),
-            MainMarks: Marks(_presentation.Highlight.Resolve(slide?.MainText)),
+            MainMarks: withBoxes ? [] : Marks(_presentation.Highlight.Resolve(slide?.MainText)),
             SecondaryMarks: Marks(_presentation.Highlight.Resolve(slide?.SecondaryText, includeSpans: false)),
             Media: channel is OutputChannel.All or OutputChannel.Announcements && let ? OnAirMedia() : null,
             Style: channel != OutputChannel.Plates && style is { FollowProjector: false }

@@ -12,9 +12,17 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   Se proyectan, van a la playlist, tienen su tema y su fondo, y entran en la papelera y en las
   copias de seguridad como las canciones, sin mezclarse con ellas.
   - **Formatos al agregar una diapositiva** (en el editor y arriba de la grilla): título; título y
-    puntos; título, puntos y texto; versículo; o en blanco. Los cuadros ya vienen acomodados.
-  - **Viñetas:** el botón «• Viñetas» las pone o las saca; escribiendo, Enter agrega la siguiente.
-  - **Un punto como placa:** clic derecho en la diapositiva → «Mostrar un punto como placa».
+    texto; título y puntos; título, puntos y texto; versículo; o en blanco. Los cuadros ya vienen
+    acomodados.
+  - **10 diseños** para todo el sermón (clic derecho en el sermón → «Diseño del sermón…»): letra,
+    colores y dónde va cada título. Las diapositivas que agregues después salen con el mismo diseño.
+  - **Versículos de la Biblia:** «➕ Diapositiva» → «Versículos de la Biblia…». Escribís el pasaje
+    («Juan 2:3-7») y sale una diapositiva por versículo, o de a dos o tres juntos.
+  - **Viñetas y números:** «• Viñetas» y «1. Números» ponen o sacan la marca; escribiendo, Enter
+    agrega la siguiente.
+  - **Un punto como diapositiva de título:** clic derecho en la diapositiva → «Separar un punto
+    como diapositiva de título».
+  - **En la transmisión (OBS o vMix)** ahora sale también el título y la cita, no sólo el texto.
 - **Buscar archivos que faltan** (Archivo → Buscar archivos que faltan…): si la biblioteca no
   encuentra imágenes, videos o música, elegís una carpeta o un pendrive y EcclesiaCast los busca
   por su nombre, también en las carpetas que tenga adentro. Sirve para las copias viejas y para

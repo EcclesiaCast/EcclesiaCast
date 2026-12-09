@@ -2167,23 +2167,25 @@ public partial class MainWindow : Window
 
         Add("Editar sermón (diseño)", vm.EditSongDesignCommand);
         Add("Edición rápida (texto principal)", vm.QuickEditSlideCommand);
+        menu.Items.Add(new MenuItem
+        {
+            Header = "Diseño del sermón…", Command = vm.DesignSermonForCommand, CommandParameter = vm.SelectedSong,
+        });
         menu.Items.Add(new MenuItem { Header = "Tema de este sermón…", Command = vm.EditSongThemeCommand });
 
         var points = Bullets.Points(slide.Slide.MainText);
         if (points.Count > 0)
         {
-            var plates = new MenuItem { Header = "Mostrar un punto como placa" };
+            var separate = new MenuItem { Header = "Separar un punto como diapositiva de título" };
             foreach (var point in points)
             {
                 // A TextBlock, so an underscore in the words is not read as a shortcut.
                 var item = new MenuItem { Header = new TextBlock { Text = point } };
-                item.Click += (_, _) => vm.ShowPointAsPlate(point);
-                plates.Items.Add(item);
+                item.Click += (_, _) => vm.SeparatePointAsTitle(slide, point);
+                separate.Items.Add(item);
             }
 
-            plates.Items.Add(new Separator());
-            plates.Items.Add(new MenuItem { Header = "Quitar la placa", Command = vm.HideNamePlateCommand });
-            menu.Items.Add(plates);
+            menu.Items.Add(separate);
         }
 
         menu.Items.Add(new Separator());
@@ -2206,6 +2208,11 @@ public partial class MainWindow : Window
             item.Click += (_, _) => vm.NewSermonSlide(format, after);
             menu.Items.Add(item);
         }
+
+        menu.Items.Add(new Separator());
+        var verses = new MenuItem { Header = "Versículos de la Biblia…" };
+        verses.Click += (_, _) => vm.AddVersesFromBible(after);
+        menu.Items.Add(verses);
     }
 
     /// <summary>«➕ Diapositiva»: a song asks for the words, a sermon for the format.</summary>

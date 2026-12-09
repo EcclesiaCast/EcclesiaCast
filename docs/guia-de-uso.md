@@ -116,17 +116,24 @@ y abre el editor, ya con la diapositiva del título.
 
 - **Agregar diapositivas:** **➕ Nueva diapositiva** en el editor, **➕ Diapositiva**
   arriba de la grilla, o clic derecho sobre una → **Nueva diapositiva después de
-  esta**. Elegís el formato: título; título y puntos; título, puntos y texto;
-  versículo; o en blanco. Escribí encima de los textos de muestra con doble clic:
-  lo que dejes sin cambiar sale en pantalla.
-- **Viñetas:** **• Viñetas** las pone o las saca en los renglones elegidos.
-  Escribiendo, **Enter** agrega la siguiente y **Enter** en una vacía termina la
-  lista.
-- **Un punto como placa:** clic derecho en la diapositiva → **Mostrar un punto como
-  placa**. Sale el punto con el nombre del sermón abajo, con el estilo y la
-  duración elegidos en la pestaña **Placas**.
-- En la transmisión (OBS o vMix) sale el texto principal (los puntos, el
-  versículo); los cuadros de título y de cita se ven sólo en el proyector.
+  esta**. Elegís el formato: título; título y texto; título y puntos; título,
+  puntos y texto; versículo; o en blanco. Escribí encima de los textos de muestra
+  con doble clic: lo que dejes sin cambiar sale en pantalla.
+- **Diseños:** clic derecho en el sermón → **Diseño del sermón…**. Hay 10 (letra,
+  colores y dónde va cada título). Lo que escribiste no se toca, y las
+  diapositivas que agregues después salen con el mismo diseño.
+- **Versículos de la Biblia:** **➕ Diapositiva** → **Versículos de la Biblia…**.
+  Escribí el pasaje (por ejemplo `Juan 2:3-7`) y cuántos versículos van en cada
+  diapositiva: uno por diapositiva, o de a dos o tres juntos. Cada una lleva la
+  cita abajo.
+- **Viñetas y números:** **• Viñetas** y **1. Números** los ponen o los sacan en
+  los renglones elegidos. Escribiendo, **Enter** agrega el siguiente y **Enter**
+  en uno vacío termina la lista.
+- **Un punto como diapositiva de título:** clic derecho en la diapositiva →
+  **Separar un punto como diapositiva de título**. Queda una diapositiva nueva
+  después de ésa; el punto sigue en la original.
+- En la transmisión (OBS o vMix) salen el texto principal, el título y la cita
+  de cada diapositiva, uno debajo del otro.
 
 ## 3. Biblia
 

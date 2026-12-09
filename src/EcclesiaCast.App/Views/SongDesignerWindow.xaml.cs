@@ -83,7 +83,7 @@ public partial class SongDesignerWindow : Window
         if (song.IsSermon)
         {
             Title = $"Sermón: {song.Title}";
-            BulletsButton.Visibility = Visibility.Visible;
+            MarksPanel.Visibility = Visibility.Visible;
         }
 
         FontCombo.ItemsSource = Fonts.SystemFontFamilies.Select(f => f.Source).OrderBy(n => n).ToList();
@@ -310,7 +310,8 @@ public partial class SongDesignerWindow : Window
             {
                 var item = new MenuItem { Header = name };
                 item.Click += (_, _) => InsertSlide(
-                    SermonSlides.Create(format, _theme.TextColor), write: format == SermonFormat.Blank);
+                    SermonSlides.Create(format, _theme.TextColor, design: SermonDesign.Of(_theme)),
+                    write: format == SermonFormat.Blank);
                 menu.Items.Add(item);
             }
 
@@ -345,7 +346,11 @@ public partial class SongDesignerWindow : Window
     // ── Viñetas ──────────────────────────────────────────────────
 
     /// <summary>While writing, the lines of the selection; otherwise the whole box.</summary>
-    private void Bullets_Click(object sender, RoutedEventArgs e)
+    private void Bullets_Click(object sender, RoutedEventArgs e) => ToggleMarks(numbered: false);
+
+    private void Numbers_Click(object sender, RoutedEventArgs e) => ToggleMarks(numbered: true);
+
+    private void ToggleMarks(bool numbered)
     {
         if (Selected < 0)
             return;
@@ -358,7 +363,7 @@ public partial class SongDesignerWindow : Window
         var raw = InlineEditor.Text;
         var from = raw[..InlineEditor.SelectionStart].Replace("\r", "").Length;
         var length = InlineEditor.SelectedText.Replace("\r", "").Length;
-        var (text, start, changed) = Bullets.Toggle(raw.Replace("\r", ""), from, length);
+        var (text, start, changed) = Bullets.Toggle(raw.Replace("\r", ""), from, length, numbered);
         InlineEditor.Text = text;
         InlineEditor.Select(wasWriting ? start + changed : text.Length, 0);
     }

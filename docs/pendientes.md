@@ -715,6 +715,11 @@ iglesia (11:22–12:53): ningún error ni cierre.
     mano en Ajustes del Sistema → Privacidad y seguridad → «Abrir igual».
     Explicarlo en la página con capturas, como el «Ejecutar de todas formas»
     de Windows.
+- **Versión para Linux** (formulario 7/12/2026, Iglesia Bautista Berea: AppImage o .deb;
+  Alexis, 9/12: pendiente para **después de la Mac**). Avalonia y .NET corren en Linux, así que
+  sale con menos trabajo que empezar de cero, pero no es gratis: las piezas que se reemplazan
+  para la Mac (video, WebView2, pantallas, capturar ventanas, teclas multimedia) hay que
+  revisarlas de nuevo, armar el paquete y probarlo. No hay una PC con Linux para probar.
 - **Ideas tomadas de G-Presenter** (gpresenter.com, mirado el 28/10/2026;
   Alexis dijo que sí a las seis, para más adelante):
   1. **Cámara o capturadora como diapositiva**, o de fondo detrás de la letra
