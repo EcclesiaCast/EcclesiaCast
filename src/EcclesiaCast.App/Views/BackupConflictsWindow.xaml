@@ -1,0 +1,123 @@
+<Window x:Class="EcclesiaCast.App.Views.BackupConflictsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ya tenés cosas con el mismo nombre"
+        Width="760" Height="640" MinWidth="560" MinHeight="380"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BgBrush}"
+        FontFamily="Segoe UI">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock x:Name="HeadingText" FontSize="13" Foreground="White" TextWrapping="Wrap"/>
+            <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Text="Elegí qué hacer con cada una. Las que son iguales vienen marcadas para no traerlas. «Reemplazar» pone lo de la copia en el lugar de lo tuyo, así las playlists lo siguen encontrando."/>
+        </StackPanel>
+
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8" VerticalAlignment="Center">
+            <TextBlock Text="Con todas:" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <Button Content="Traer como copia" FontSize="11" Padding="10,3" Margin="0,0,4,0"
+                    Style="{StaticResource DarkButton}" Click="AllCopy_Click"/>
+            <Button Content="Reemplazar" FontSize="11" Padding="10,3" Margin="0,0,4,0"
+                    Style="{StaticResource DarkButton}" Click="AllReplace_Click"/>
+            <Button Content="No traer" FontSize="11" Padding="10,3" Margin="0,0,4,0"
+                    Style="{StaticResource DarkButton}" Click="AllSkip_Click"/>
+            <Button Content="Lo sugerido" FontSize="11" Padding="10,3"
+                    Style="{StaticResource DarkButton}" Click="AllSuggested_Click"
+                    ToolTip="Las iguales no se traen; las distintas vienen como copia."/>
+        </WrapPanel>
+
+        <Border Grid.Row="2"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="4">
+            <ItemsControl x:Name="ConflictList"
+                          VirtualizingPanel.IsVirtualizing="True"
+                          VirtualizingPanel.ScrollUnit="Pixel"
+                          ScrollViewer.CanContentScroll="True">
+                <ItemsControl.Template>
+                    <ControlTemplate TargetType="ItemsControl">
+                        <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto" Padding="10,4">
+                            <ItemsPresenter/>
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </ItemsControl.Template>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                    <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" Text="{Binding KindName}"/>
+                                    <TextBlock FontSize="13" Foreground="White" Text="{Binding Name}" TextWrapping="Wrap"/>
+                                    <TextBlock FontSize="12" Text="{Binding State}" Foreground="{Binding StateBrush}" Margin="0,2,0,0"/>
+
+                                    <Grid Margin="0,8,0,0" Visibility="{Binding HasFiles, Converter={StaticResource BoolToVis}}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="16"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Lo que tenés" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                                            <Border Width="160" Height="90" HorizontalAlignment="Left" Margin="0,3"
+                                                    Background="#0C0F16" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                                                <Grid>
+                                                    <Image Source="{Binding CurrentImage}" Stretch="Uniform"/>
+                                                    <TextBlock Text="{Binding CurrentGlyph}" FontSize="22" Foreground="{StaticResource MutedBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                            <TextBlock Text="{Binding CurrentInfo}" FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Lo de la copia" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                                            <Border Width="160" Height="90" HorizontalAlignment="Left" Margin="0,3"
+                                                    Background="#0C0F16" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                                                <Grid>
+                                                    <Image Source="{Binding CopyImage}" Stretch="Uniform"/>
+                                                    <TextBlock Text="{Binding CopyGlyph}" FontSize="22" Foreground="{StaticResource MutedBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                            <TextBlock Text="{Binding CopyInfo}" FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" Width="190" VerticalAlignment="Top" FontSize="12"
+                                          SelectedIndex="{Binding ActionIndex, Mode=TwoWay}">
+                                    <ComboBoxItem Content="Traer como copia"/>
+                                    <ComboBoxItem Content="Reemplazar lo que tengo"/>
+                                    <ComboBoxItem Content="No traer"/>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
+        <DockPanel Grid.Row="3" Margin="0,16,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Cancelar" Style="{StaticResource DarkButton}" IsCancel="True" Padding="18,9"/>
+                <Button Content="Sumar a la biblioteca" Style="{StaticResource AccentButton}"
+                        Click="Accept_Click" Padding="18,9" Margin="10,0,0,0" IsDefault="True"/>
+            </StackPanel>
+            <TextBlock x:Name="TallyText" FontSize="12" Foreground="White" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
+        </DockPanel>
+    </Grid>
+</Window>
