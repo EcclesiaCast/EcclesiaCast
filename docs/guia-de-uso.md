@@ -119,19 +119,28 @@ y abre el editor, ya con la diapositiva del título.
   esta**. Elegís el formato: título; título y texto; título y puntos; título,
   puntos y texto; versículo; o en blanco. Escribí encima de los textos de muestra
   con doble clic: lo que dejes sin cambiar sale en pantalla.
-- **Diseños:** clic derecho en el sermón → **Diseño del sermón…**. Hay 10 (letra,
-  colores y dónde va cada título). Lo que escribiste no se toca, y las
-  diapositivas que agregues después salen con el mismo diseño.
+- **Diseños:** en el editor del sermón, abajo, **Diseño del sermón…**. Hay 10
+  (letra, colores y dónde va cada título): las diapositivas se ven enseguida con
+  el diseño elegido y queda al **Guardar**. Lo que escribiste no se toca, y las
+  diapositivas que agregues después salen con el mismo diseño. Al lado,
+  **Tema del sermón…** abre el editor de temas (lo que cambies ahí se guarda al
+  cerrarlo). Los dos están también en el clic derecho del sermón y abren lo mismo.
+- **Restablecer diapositiva** (abajo, en el editor) devuelve la diapositiva a su
+  formato: un título a título, un versículo a versículo, unos puntos a puntos,
+  con los cuadros en su lugar y el diseño del sermón. Lo que escribiste queda.
 - **Versículos de la Biblia:** **➕ Diapositiva** → **Versículos de la Biblia…**.
   Escribí el pasaje (por ejemplo `Juan 2:3-7`) y cuántos versículos van en cada
   diapositiva: uno por diapositiva, o de a dos o tres juntos. Cada una lleva la
-  cita abajo.
+  cita abajo. Si el pasaje no existe, la ventana te dice por qué (por ejemplo
+  «Salmos tiene 150 capítulos: no hay capítulo 170») y te deja corregirlo.
 - **Viñetas y números:** **• Viñetas** y **1. Números** los ponen o los sacan en
   los renglones elegidos. Escribiendo, **Enter** agrega el siguiente y **Enter**
   en uno vacío termina la lista.
 - **Un punto como diapositiva de título:** clic derecho en la diapositiva →
   **Separar un punto como diapositiva de título**. Queda una diapositiva nueva
-  después de ésa; el punto sigue en la original.
+  después de ésa; el punto sigue en la original. Los puntos separados quedan en
+  el orden de la lista aunque los separes salteados: con tres puntos, separar el
+  3 y después el 2 deja puntos → 2 → 3.
 - En la transmisión (OBS o vMix) salen el texto principal, el título y la cita
   de cada diapositiva, uno debajo del otro.
 

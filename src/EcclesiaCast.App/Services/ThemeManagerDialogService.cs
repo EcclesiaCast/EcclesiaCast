@@ -18,7 +18,9 @@ public sealed class ThemeManagerDialogService(
         var viewModel = new ThemeManagerViewModel(themes, settings, songs, song);
         var window = new ThemeManagerWindow(viewModel)
         {
-            Owner = System.Windows.Application.Current.MainWindow,
+            // Over whichever window asked: the sermon editor opens it too.
+            Owner = System.Windows.Application.Current.Windows.OfType<System.Windows.Window>().FirstOrDefault(w => w.IsActive)
+                    ?? System.Windows.Application.Current.MainWindow,
         };
         window.ShowDialog();
         return viewModel.ChangesMade;

@@ -452,12 +452,20 @@
         <!-- ── Barra de acciones ── -->
         <DockPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,12,0,0">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                <Button Content="Aplicar formato a todas" Style="{StaticResource DarkButton}"
+                <Button x:Name="ApplyToAllButton" Content="Aplicar formato a todas" Style="{StaticResource DarkButton}"
                         Click="ApplyToAll_Click" Padding="14,8"
                         ToolTip="Copia el formato (y la caja) de esta diapositiva al resto de la canción"/>
-                <Button Content="Restablecer diapositiva" Style="{StaticResource DarkButton}" Margin="8,0,0,0"
+                <Button x:Name="ResetSlideButton" Content="Restablecer diapositiva" Style="{StaticResource DarkButton}" Margin="8,0,0,0"
                         Click="ResetSlide_Click" Padding="14,8"
                         ToolTip="Esta diapositiva vuelve a seguir el tema"/>
+                <StackPanel x:Name="SermonLookPanel" Orientation="Horizontal" Visibility="Collapsed" Margin="16,0,0,0">
+                    <Button Content="Diseño del sermón…" Style="{StaticResource DarkButton}"
+                            Click="SermonDesign_Click" Padding="14,8"
+                            ToolTip="Uno de los diseños listos: colores, letra y dónde van los títulos. Se ve enseguida y queda al guardar"/>
+                    <Button Content="Tema del sermón…" Style="{StaticResource DarkButton}" Margin="8,0,0,0"
+                            Click="SermonTheme_Click" Padding="14,8"
+                            ToolTip="Abre el editor de temas sobre el tema de este sermón; lo que cambies ahí se guarda al cerrarlo"/>
+                </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="Guardar" Style="{StaticResource AccentButton}" Click="Save_Click" Padding="22,8"/>

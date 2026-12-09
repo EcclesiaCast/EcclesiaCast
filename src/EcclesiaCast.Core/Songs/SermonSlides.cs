@@ -139,6 +139,76 @@ public static class SermonSlides
         Create(SermonFormat.Title, color, point, design);
 
     /// <summary>
+    /// Where a point separated from the slide at <paramref name="pointsIndex"/>
+    /// goes: after that slide and after the points before it that were already
+    /// separated, so the separated slides keep the order of the points. With
+    /// three points, separating the third and then the second leaves
+    /// puntos → 2 → 3.
+    /// </summary>
+    public static int WhereToSeparate(IReadOnlyList<SongSection> sections, int pointsIndex, string point)
+    {
+        if (pointsIndex < 0 || pointsIndex >= sections.Count)
+            return sections.Count;
+
+        var points = Bullets.Points(sections[pointsIndex].Text);
+        var rank = RankOf(points, point);
+        var at = pointsIndex + 1;
+        while (at < sections.Count
+               && FormatOf(sections[at].Label) == SermonFormat.Title
+               && RankOf(points, sections[at].Text) is var earlier and >= 0
+               && earlier <= rank)
+            at++;
+        return at;
+    }
+
+    private static int RankOf(IReadOnlyList<string> points, string text)
+    {
+        var wanted = text.Trim();
+        for (var i = 0; i < points.Count; i++)
+        {
+            if (string.Equals(points[i], wanted, StringComparison.Ordinal))
+                return i;
+        }
+        return -1;
+    }
+
+    /// <summary>
+    /// The format a slide was made with, read from its label: «Título»,
+    /// «Texto», «Puntos», «Puntos y texto» or «Versículo». Null for any other
+    /// (a blank slide, or one renamed by hand).
+    /// </summary>
+    public static SermonFormat? FormatOf(string? label) => label?.Trim() switch
+    {
+        "Título" => SermonFormat.Title,
+        "Texto" => SermonFormat.TitleAndText,
+        "Puntos" => SermonFormat.TitleAndPoints,
+        "Puntos y texto" => SermonFormat.TitlePointsAndText,
+        "Versículo" => SermonFormat.Verse,
+        _ => null,
+    };
+
+    /// <summary>
+    /// «Restablecer diapositiva» on a sermon: the slide goes back to the
+    /// boxes, sizes and places of its format, as when it was new, keeping the
+    /// words. The main text is not part of the result (it stays as it is);
+    /// each box of the format keeps the words of the box that was in its
+    /// place, and boxes added by hand stay after them as they were. Null when
+    /// the label says no format: the slide then follows the theme.
+    /// </summary>
+    public static SlideOverride? Restore(string? label, SlideOverride? current, string color, SermonDesign? design = null)
+    {
+        if (FormatOf(label) is not { } format || Create(format, color, design: design).GetOverride() is not { } fresh)
+            return null;
+
+        var old = current?.TextBoxes ?? [];
+        var boxes = fresh.TextBoxes
+            .Select((box, i) => i < old.Count && !string.IsNullOrWhiteSpace(old[i].Text) ? box with { Text = old[i].Text } : box)
+            .Concat(old.Skip(fresh.TextBoxes.Count))
+            .ToList();
+        return fresh with { Boxes = boxes.Count == 0 ? null : boxes };
+    }
+
+    /// <summary>
     /// What the card of the slide grid says: the main text and the extra boxes,
     /// from top to bottom. The main text alone would leave out the title.
     /// </summary>

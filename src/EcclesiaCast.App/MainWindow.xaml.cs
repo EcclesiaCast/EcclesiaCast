@@ -2171,7 +2171,10 @@ public partial class MainWindow : Window
         {
             Header = "Diseño del sermón…", Command = vm.DesignSermonForCommand, CommandParameter = vm.SelectedSong,
         });
-        menu.Items.Add(new MenuItem { Header = "Tema de este sermón…", Command = vm.EditSongThemeCommand });
+        menu.Items.Add(new MenuItem
+        {
+            Header = "Tema de este sermón…", Command = vm.ThemeSermonForCommand, CommandParameter = vm.SelectedSong,
+        });
 
         var points = Bullets.Points(slide.Slide.MainText);
         if (points.Count > 0)

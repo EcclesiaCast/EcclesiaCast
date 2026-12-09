@@ -14,14 +14,22 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - **Formatos al agregar una diapositiva** (en el editor y arriba de la grilla): título; título y
     texto; título y puntos; título, puntos y texto; versículo; o en blanco. Los cuadros ya vienen
     acomodados.
-  - **10 diseños** para todo el sermón (clic derecho en el sermón → «Diseño del sermón…»): letra,
-    colores y dónde va cada título. Las diapositivas que agregues después salen con el mismo diseño.
+  - **10 diseños** para todo el sermón, desde el editor del sermón («Diseño del sermón…», abajo):
+    letra, colores y dónde va cada título. Las diapositivas se ven enseguida con el diseño nuevo y
+    queda al guardar. Al lado, «Tema del sermón…» abre el editor de temas. Los dos siguen en el clic
+    derecho del sermón y abren lo mismo. Las diapositivas que agregues después salen con el mismo
+    diseño.
   - **Versículos de la Biblia:** «➕ Diapositiva» → «Versículos de la Biblia…». Escribís el pasaje
-    («Juan 2:3-7») y sale una diapositiva por versículo, o de a dos o tres juntos.
+    («Juan 2:3-7») y sale una diapositiva por versículo, o de a dos o tres juntos. Si el pasaje no
+    existe, te dice por qué («Salmos tiene 150 capítulos: no hay capítulo 170») y te deja
+    corregirlo.
   - **Viñetas y números:** «• Viñetas» y «1. Números» ponen o sacan la marca; escribiendo, Enter
     agrega la siguiente.
   - **Un punto como diapositiva de título:** clic derecho en la diapositiva → «Separar un punto
-    como diapositiva de título».
+    como diapositiva de título». Los puntos separados quedan en el orden de la lista, aunque los
+    separes salteados.
+  - **«Restablecer diapositiva»** en un sermón la devuelve a su formato (título, título y texto,
+    puntos, versículo) con el diseño del sermón, sin borrar lo que escribiste.
   - **En la transmisión (OBS o vMix)** ahora sale también el título y la cita, no sólo el texto.
 - **Buscar archivos que faltan** (Archivo → Buscar archivos que faltan…): si la biblioteca no
   encuentra imágenes, videos o música, elegís una carpeta o un pendrive y EcclesiaCast los busca

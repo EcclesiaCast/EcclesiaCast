@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using EcclesiaCast.App.Services;
+using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
@@ -135,13 +137,17 @@ public sealed partial class MainViewModel
         at = Math.Clamp(at, 0, song.Sections.Count);
         song.Sections.Insert(at, SermonSlides.Create(format, theme.TextColor, design: DesignOf(song)));
 
-        if (!_songDesigner.Edit(song, theme, at))
+        var look = SermonLookFor(song);
+        if (!_songDesigner.Edit(song, theme, at, look))
         {
             song.Sections = previous;
+            if (look?.ThemeChanged == true)
+                ReloadSongKeepingPlace(song.Id);
             return;
         }
 
         RememberSongChange(before, "agregar una diapositiva nueva");
+        SaveChosenDesign(song, look);
         NoteAction($"Guardar el sermón «{song.Title}»");
         var saved = _songs.Save(song);
         ReloadSongKeepingPlace(saved.Id);
@@ -152,17 +158,19 @@ public sealed partial class MainViewModel
     private SermonDesign? DesignOf(Song song) => SermonDesign.Of(ResolveSongTheme(song));
 
     /// <summary>
-    /// One point of a slide as a slide of its own, a title, right after it. The
-    /// point stays where it was: the operator takes it out of the list if
-    /// it should not be repeated.
+    /// One point of a slide as a slide of its own, a title, after it and after
+    /// the points before it already separated, so they follow the order of the
+    /// points. The point stays where it was: the operator takes it out of the
+    /// list if it should not be repeated.
     /// </summary>
     public void SeparatePointAsTitle(SlideItemViewModel slide, string point)
     {
-        if (SelectedSong is not { IsSermon: true } song)
+        if (SelectedSong is not { IsSermon: true } song || SectionOf(slide) is not { } section)
             return;
 
         var theme = ResolveSongTheme(song);
-        InsertSermonSlides(song, slide, [SermonSlides.PointAsTitle(point, theme.TextColor, DesignOf(song))],
+        var at = SermonSlides.WhereToSeparate(song.Sections, song.Sections.FindIndex(s => s.Id == section.Id), point);
+        InsertSermonSlidesAt(song, at, [SermonSlides.PointAsTitle(point, theme.TextColor, DesignOf(song))],
             "separar un punto como título");
         StatusText = $"«{point}» quedó como diapositiva de título.";
     }
@@ -181,25 +189,38 @@ public sealed partial class MainViewModel
             return;
         }
 
-        var asked = _textPrompt.AskTwo("Versículos de la Biblia", "Pasaje (por ejemplo Juan 2:3-7 o Salmo 23):", string.Empty,
-            "Versículos por diapositiva (1 = una por versículo, 2 = de a dos…):", "1");
-        if (asked is not { } answer || string.IsNullOrWhiteSpace(answer.First))
-            return;
-
-        if (ParseReference(answer.First) is not { } reference)
+        // A passage that is not there is asked again, saying why, with what was written.
+        const string passageLabel = "Pasaje (por ejemplo Juan 2:3-7 o Salmo 23):";
+        var label = passageLabel;
+        var passage = string.Empty;
+        var perSlideText = "1";
+        IReadOnlyList<BibleVerseResult> verses;
+        while (true)
         {
-            StatusText = "No entendí ese pasaje. Escribilo como «Juan 2:3-7».";
-            return;
+            var asked = _textPrompt.AskTwo("Versículos de la Biblia", label, passage,
+                "Versículos por diapositiva (1 = una por versículo, 2 = de a dos…):", perSlideText);
+            if (asked is not { } answer || string.IsNullOrWhiteSpace(answer.First))
+                return;
+            (passage, perSlideText) = answer;
+
+            string problem;
+            if (ParseReference(passage) is not { } reference)
+            {
+                problem = "No entendí ese pasaje. Escribilo como «Juan 2:3-7».";
+            }
+            else
+            {
+                verses = BibleTextCleaner.WithoutHiddenTitles(_bibles.GetPassage(PrimaryVersion.Id, reference), ShowSelahAndTitles);
+                if (verses.Count > 0)
+                    break;
+                problem = ExplainMissingPassage(PrimaryVersion.Id, reference);
+            }
+
+            StatusText = problem;
+            label = $"{problem}\n\n{passageLabel}";
         }
 
-        var verses = BibleTextCleaner.WithoutHiddenTitles(_bibles.GetPassage(PrimaryVersion.Id, reference), ShowSelahAndTitles);
-        if (verses.Count == 0)
-        {
-            StatusText = "No se encontraron versículos para ese pasaje.";
-            return;
-        }
-
-        var perSlide = int.TryParse(answer.Second.Trim(), out var n) ? n : 1;
+        var perSlide = int.TryParse(perSlideText.Trim(), out var n) ? n : 1;
         var theme = ResolveSongTheme(song);
         var slides = SermonSlides.FromVerses(verses, perSlide, theme.TextColor, DesignOf(song));
         InsertSermonSlides(song, after, slides, "agregar versículos de la Biblia");
@@ -211,10 +232,16 @@ public sealed partial class MainViewModel
     /// <summary>Puts ready-made slides after one (or at the end) and saves the sermon.</summary>
     private void InsertSermonSlides(Song song, SlideItemViewModel? after, IReadOnlyList<SongSection> added, string what)
     {
-        var before = SongSnapshot.Of(song);
         var at = SectionOf(after) is { } section
             ? song.Sections.FindIndex(s => s.Id == section.Id) + 1
             : song.Sections.Count;
+        InsertSermonSlidesAt(song, at, added, what);
+    }
+
+    /// <summary>Puts ready-made slides at a place of the sermon and saves it.</summary>
+    private void InsertSermonSlidesAt(Song song, int at, IReadOnlyList<SongSection> added, string what)
+    {
+        var before = SongSnapshot.Of(song);
         song.Sections.InsertRange(Math.Clamp(at, 0, song.Sections.Count), added);
 
         RememberSongChange(before, what);
@@ -223,31 +250,83 @@ public sealed partial class MainViewModel
         ReloadSongKeepingPlace(saved.Id);
     }
 
-    /// <summary>Right click on a sermon → «Diseño del sermón…»: one of the ready-made looks.</summary>
+    /// <summary>
+    /// Right click on a sermon (in the list or on a slide) → «Diseño del
+    /// sermón…»: the sermon editor, opening its choice of designs, so the
+    /// slides are seen with the new look before saving.
+    /// </summary>
     [RelayCommand]
-    private void DesignSermonFor(Song? song)
+    private void DesignSermonFor(Song? song) => OpenSermonEditor(song, SermonLookStart.Design);
+
+    /// <summary>Right click on a sermon → «Tema de este sermón…»: the sermon editor, opening the theme editor.</summary>
+    [RelayCommand]
+    private void ThemeSermonFor(Song? song) => OpenSermonEditor(song, SermonLookStart.Theme);
+
+    private void OpenSermonEditor(Song? song, SermonLookStart start)
     {
-        if (song is null || _songs.Get(song.Id) is not { IsSermon: true } stored)
+        if (song is null || FindInLibrary(song.Id) is not { IsSermon: true } listed)
             return;
+        if (SelectedSong?.Id != listed.Id)
+            SelectedSong = listed;
+        EditSongDesignStarting(null, start);
+    }
 
-        var names = SermonDesigns.All.Select(d => d.Name).ToList();
-        var message = "Cambia los colores y la letra del sermón, y dónde van los títulos. "
-                      + "Lo que escribiste no se toca.\n\n"
-                      + string.Join('\n', SermonDesigns.All.Select(d => $"• {d.Name}: {d.Description}"));
-        var picked = _textPrompt.Choose("Diseño del sermón", message, names);
-        if (picked < 0)
+    /// <summary>
+    /// The sermon editor's «Diseño del sermón…» and «Tema del sermón…». The
+    /// design waits for «Guardar»; the theme editor saves on its own, as it
+    /// does everywhere.
+    /// </summary>
+    private SermonLook? SermonLookFor(Song song, SermonLookStart start = SermonLookStart.None)
+    {
+        if (!song.IsSermon)
+            return null;
+
+        SermonLook? look = null;
+        look = new SermonLook
+        {
+            StartWith = start,
+            ChooseDesign = () =>
+            {
+                var message = "Cambia los colores y la letra del sermón, y dónde van los títulos. "
+                              + "Lo que escribiste no se toca.\n\n"
+                              + string.Join('\n', SermonDesigns.All.Select(d => $"• {d.Name}: {d.Description}"));
+                return _textPrompt.Choose("Diseño del sermón", message, SermonDesigns.All.Select(d => d.Name).ToList());
+            },
+            EditTheme = pending =>
+            {
+                // A design chosen a moment ago becomes the theme first, so the
+                // theme editor starts from what the operator is looking at.
+                SaveChosenDesign(song, pending);
+                look!.ThemeChanged = true;
+                _themeManager.ShowForSong(song);
+                return ResolveSongTheme(song);
+            },
+        };
+        return look;
+    }
+
+    /// <summary>The design chosen in the sermon editor becomes the sermon's own theme.</summary>
+    private void SaveChosenDesign(Song song, SermonLook? look) => SaveChosenDesign(song, look?.PendingDesign);
+
+    private void SaveChosenDesign(Song song, SermonDesign? design)
+    {
+        if (design is null)
             return;
+        NoteAction($"Cambiar el diseño del sermón «{song.Title}»");
+        new SongThemes(_themes, _songs).SaveOwn(song, design.ApplyTo(ResolveSongTheme(song)));
+    }
 
-        var design = SermonDesigns.All[picked];
-        NoteAction($"Cambiar el diseño del sermón «{stored.Title}»");
-        new SongThemes(_themes, _songs).SaveOwn(stored, design.ApplyTo(ResolveSongTheme(stored)));
-
-        foreach (var section in stored.Sections)
-            section.SetOverride(SermonSlides.Recolor(section.GetOverride(), design));
-
-        var saved = _songs.Save(stored);
-        ShowSermon(saved.Id);
-        StatusText = $"«{stored.Title}» tiene ahora el diseño «{design.Name}».";
+    /// <summary>Why a passage brought no verses, with the chapters and verses this Bible has.</summary>
+    private string ExplainMissingPassage(int versionId, BibleReference reference)
+    {
+        var chapters = _bibles.GetChapterNumbers(versionId, reference.BookNumber);
+        var lastVerse = chapters.Contains(reference.Chapter)
+            ? _bibles.GetPassage(versionId, reference with { VerseStart = null, VerseEnd = null })
+                .Select(v => v.Verse).DefaultIfEmpty(0).Max()
+            : 0;
+        var name = _bibles.GetBookNames(versionId).FirstOrDefault(b => b.Number == reference.BookNumber).Name
+                   ?? BookName(reference.BookNumber);
+        return MissingPassage.Explain(reference, name, chapters, lastVerse);
     }
 
     private void ShowSermon(int id)
