@@ -99,7 +99,8 @@ public sealed partial class MainViewModel
         {
             _media.Add(new MediaItem
             {
-                Name = $"YouTube {id}",
+                // Until its title arrives (FillYouTubeTitlesAsync, just below).
+                Name = YouTubeTitles.Placeholder(id),
                 Path = YouTubeUrl.WatchUrl(id),
                 YouTubeId = id,
                 Type = MediaType.YouTube,
@@ -121,7 +122,8 @@ public sealed partial class MainViewModel
         if (choice == 0)
         {
             StatusText = $"{fresh.Count} video(s) de YouTube agregado(s) {source}, para reproducir por internet. "
-                       + "Renombralos en Propiedades.";
+                       + "En un momento toman el título del video.";
+            _ = FillYouTubeTitlesAsync();
             return;
         }
 
@@ -137,6 +139,71 @@ public sealed partial class MainViewModel
         StatusText = downloaded == fresh.Count
             ? StatusText
             : $"Se bajaron {downloaded} de {fresh.Count}. Los que no, quedaron en «{tab}» para reproducir por internet.";
+    }
+
+    private bool _fillingYouTubeTitles;
+    private bool _fillYouTubeTitlesAgain;
+
+    /// <summary>
+    /// Gives the YouTube videos still named by their id («YouTube DctG4SabK9k»)
+    /// the title of the video (tanda K). Runs after adding videos for the
+    /// internet and once when the program opens, so the ones added before get
+    /// fixed the next time there is internet. A name the operator changed is
+    /// left alone; without internet nothing changes and it is tried next time.
+    /// </summary>
+    private async Task FillYouTubeTitlesAsync()
+    {
+        if (_fillingYouTubeTitles)
+        {
+            // Videos added while it runs: one more pass when it ends.
+            _fillYouTubeTitlesAgain = true;
+            return;
+        }
+
+        _fillingYouTubeTitles = true;
+        try
+        {
+            do
+            {
+                _fillYouTubeTitlesAgain = false;
+                var named = 0;
+                var failures = 0;
+                foreach (var pending in _media.GetAll().Where(YouTubeTitles.NeedsTitle).ToList())
+                {
+                    var title = await YtDlp.TitleAsync(pending.YouTubeId!, CancellationToken.None);
+                    if (title is null)
+                    {
+                        // Two in a row: most likely no internet. Next time.
+                        if (++failures >= 2)
+                            break;
+                        continue;
+                    }
+
+                    failures = 0;
+                    // The library as it is now: the operator may have renamed
+                    // or removed it while the title was on its way.
+                    if (_media.GetAll().FirstOrDefault(m => m.Id == pending.Id) is not { } current
+                        || !YouTubeTitles.NeedsTitle(current))
+                        continue;
+
+                    current.Name = title;
+                    _media.Update(current);
+                    named++;
+                }
+
+                if (named > 0)
+                    LoadMedia();
+            }
+            while (_fillYouTubeTitlesAgain);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "No se pudieron poner los títulos de los videos de YouTube");
+        }
+        finally
+        {
+            _fillingYouTubeTitles = false;
+        }
     }
 
     /// <summary>

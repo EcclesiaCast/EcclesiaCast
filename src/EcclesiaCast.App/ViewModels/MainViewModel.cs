@@ -467,6 +467,8 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         _previewShowsBroadcast = _settings.Get(PreviewShowsBroadcastKey) == "1";
         RestoreRemote();
         _ = RefreshVideoThumbnailsAsync();
+        // YouTube videos still named by their id take their title if there is internet (tanda K).
+        _ = FillYouTubeTitlesAsync();
 
         // Light copies of the heavy videos, made in the background; the
         // status bar says when one is being prepared or is ready.

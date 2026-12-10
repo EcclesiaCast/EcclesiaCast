@@ -11,6 +11,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -18,11 +19,38 @@
         <StackPanel Grid.Row="0" Margin="0,0,0,10">
             <TextBlock x:Name="HeadingText" FontSize="13" Foreground="White" TextWrapping="Wrap"/>
             <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
-                       Text="Elegí qué hacer con cada una. Las que son iguales vienen marcadas para no traerlas. «Reemplazar» pone lo de la copia en el lugar de lo tuyo, así las playlists lo siguen encontrando."/>
+                       Text="Elegí qué hacer con cada una. Las que son iguales vienen marcadas para no traerlas. «Reemplazar» pone lo de la copia en el lugar de lo tuyo, así las playlists lo siguen encontrando. Con los filtros de abajo achicás la lista; los botones «Con…» actúan sólo sobre las que se ven."/>
         </StackPanel>
 
-        <WrapPanel Grid.Row="1" Margin="0,0,0,8" VerticalAlignment="Center">
-            <TextBlock Text="Con todas:" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <!-- Filters: only what is shown changes; the decisions and the tally keep every one. -->
+        <Grid Grid.Row="1" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="KindFilter" Grid.Column="0" Width="170" FontSize="12" Margin="0,0,6,0"
+                      DisplayMemberPath="Text" SelectionChanged="Filter_Changed"
+                      ToolTip="Mostrar sólo un tipo de cosa"/>
+            <ComboBox x:Name="SameFilter" Grid.Column="1" Width="200" FontSize="12" Margin="0,0,6,0"
+                      SelectionChanged="Filter_Changed"
+                      ToolTip="Las distintas son las que hay que decidir; las iguales vienen marcadas para no traerlas">
+                <ComboBoxItem x:Name="SameDifferentItem"/>
+                <ComboBoxItem x:Name="SameIdenticalItem"/>
+                <ComboBoxItem x:Name="SameAllItem"/>
+            </ComboBox>
+            <Grid Grid.Column="2">
+                <TextBox x:Name="SearchBox" FontSize="12" Padding="6,4" VerticalContentAlignment="Center"
+                         Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                         BorderBrush="{StaticResource LineBrush}" CaretBrush="White"
+                         TextChanged="Search_Changed"/>
+                <TextBlock x:Name="SearchHint" Text="Buscar por nombre…" FontSize="12" IsHitTestVisible="False"
+                           Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center" Margin="9,0,0,0"/>
+            </Grid>
+        </Grid>
+
+        <WrapPanel x:Name="ApplyButtons" Grid.Row="2" Margin="0,0,0,8" VerticalAlignment="Center">
+            <TextBlock x:Name="ApplyLabel" Text="Con todas:" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
             <Button Content="Traer como copia" FontSize="11" Padding="10,3" Margin="0,0,4,0"
                     Style="{StaticResource DarkButton}" Click="AllCopy_Click"/>
             <Button Content="Reemplazar" FontSize="11" Padding="10,3" Margin="0,0,4,0"
@@ -34,7 +62,7 @@
                     ToolTip="Las iguales no se traen; las distintas vienen como copia."/>
         </WrapPanel>
 
-        <Border Grid.Row="2"
+        <Border Grid.Row="3"
                 Background="{StaticResource SurfaceBrush}"
                 BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="4">
             <ItemsControl x:Name="ConflictList"
@@ -110,8 +138,10 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </Border>
+        <TextBlock x:Name="EmptyText" Grid.Row="3" Style="{StaticResource PlaceholderText}" Visibility="Collapsed"
+                   Text="Ninguna coincide con lo que elegiste arriba."/>
 
-        <DockPanel Grid.Row="3" Margin="0,16,0,0">
+        <DockPanel Grid.Row="4" Margin="0,16,0,0">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                 <Button Content="Cancelar" Style="{StaticResource DarkButton}" IsCancel="True" Padding="18,9"/>
                 <Button Content="Sumar a la biblioteca" Style="{StaticResource AccentButton}"

@@ -810,6 +810,7 @@
                                 <ListBox x:Name="SongsList" ItemsSource="{Binding Songs}"
                                          PreviewMouseLeftButtonDown="SongsList_PreviewMouseLeftButtonDown"
                                          PreviewMouseMove="SongsList_PreviewMouseMove"
+                                         PreviewKeyDown="SongsList_PreviewKeyDown"
                                          SelectedItem="{Binding SelectedSong}"
                                          Background="Transparent"
                                          BorderThickness="0"

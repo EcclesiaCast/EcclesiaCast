@@ -128,6 +128,9 @@ public partial class BackupConflictsWindow : Window
     }
 
     private readonly List<Row> _rows;
+    private readonly ConflictFilter _filter = new();
+    private List<Row> _shown = [];
+    private bool _ready;
 
     /// <param name="conflicts">What the copy shares by name with the library.</param>
     /// <param name="copyPreviews">Where, on this computer, the copy's pictures were taken out to.</param>
@@ -141,9 +144,27 @@ public partial class BackupConflictsWindow : Window
             .ToList();
         foreach (var row in _rows)
             row.PropertyChanged += (_, _) => UpdateTally();
-        ConflictList.ItemsSource = _rows;
 
         var same = conflicts.Count(conflict => conflict.Identical);
+
+        // Filters (tanda K): the different ones first, they are the ones to decide.
+        _filter = ConflictFilter.Default(conflicts);
+        KindFilter.ItemsSource = ConflictFilter.Groups(conflicts)
+            .Select(group => new KindOption(group.Key, $"{group.Label} ({group.Count})"))
+            .ToList();
+        KindFilter.SelectedIndex = 0;
+        SameDifferentItem.Content = $"Sólo las distintas ({conflicts.Count - same})";
+        SameIdenticalItem.Content = $"Sólo las iguales ({same})";
+        SameAllItem.Content = $"Distintas e iguales ({conflicts.Count})";
+        SameFilter.SelectedIndex = _filter.Sameness switch
+        {
+            ConflictSameness.Different => 0,
+            ConflictSameness.Identical => 1,
+            _ => 2,
+        };
+        _ready = true;
+        ApplyFilter();
+
         HeadingText.Text = (conflicts.Count == 1
                                ? "1 cosa de la copia ya está en tu biblioteca con el mismo nombre"
                                : $"{conflicts.Count} cosas de la copia ya están en tu biblioteca con el mismo nombre")
@@ -167,12 +188,57 @@ public partial class BackupConflictsWindow : Window
             parts.Add(Count(replaced, "1 reemplaza lo tuyo", "reemplazan lo tuyo"));
         if (skipped > 0)
             parts.Add(Count(skipped, "1 no se trae", "no se traen"));
-        TallyText.Text = string.Join(", ", parts) + ". Lo demás de la copia se suma.";
+        // Always every conflict, also the ones the filters hide.
+        TallyText.Text = (_filter.IsNarrowed ? $"De las {_rows.Count}: " : "")
+                         + string.Join(", ", parts) + ". Lo demás de la copia se suma.";
     }
 
+    /// <summary>One entry of the kind filter.</summary>
+    private sealed record KindOption(string? Key, string Text);
+
+    private void Filter_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (!_ready)
+            return;
+        _filter.Group = (KindFilter.SelectedItem as KindOption)?.Key;
+        _filter.Sameness = SameFilter.SelectedIndex switch
+        {
+            0 => ConflictSameness.Different,
+            1 => ConflictSameness.Identical,
+            _ => ConflictSameness.All,
+        };
+        ApplyFilter();
+    }
+
+    private void Search_Changed(object sender, System.Windows.Controls.TextChangedEventArgs e)
+    {
+        SearchHint.Visibility = SearchBox.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (!_ready)
+            return;
+        _filter.Search = SearchBox.Text;
+        ApplyFilter();
+    }
+
+    private void ApplyFilter()
+    {
+        _shown = _rows.Where(row => _filter.Matches(row.Conflict)).ToList();
+        ConflictList.ItemsSource = _shown;
+        EmptyText.Visibility = _shown.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        // The buttons act on what is shown: say so when that is not all of them.
+        ApplyLabel.Text = !_filter.IsNarrowed || _shown.Count == _rows.Count
+            ? $"Con todas ({_rows.Count}):"
+            : _shown.Count == 1
+                ? "Con la que se ve (1):"
+                : $"Con las {_shown.Count} que se ven:";
+        ApplyButtons.IsEnabled = _shown.Count > 0;
+        UpdateTally();
+    }
+
+    /// <summary>Sets the action of every row shown (only those: the filters may hide some).</summary>
     private void SetAll(Func<Row, ConflictAction> action)
     {
-        foreach (var row in _rows)
+        foreach (var row in _shown)
             row.Set(action(row));
     }
 

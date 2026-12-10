@@ -655,6 +655,33 @@ public partial class MainWindow : Window
         e.Handled = true;
     }
 
+    /// <summary>
+    /// Supr on a song (or a sermon, same list) asks to send it to the trash,
+    /// like right click → Eliminar (tanda K). Only with the focus on the list:
+    /// typing in the search box above, the key never gets here.
+    /// </summary>
+    private void SongsList_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Delete || Keyboard.Modifiers != ModifierKeys.None || e.IsRepeat
+            || e.OriginalSource is not (ListBoxItem or ListBox)
+            || DataContext is not MainViewModel vm
+            || SongsList.SelectedItem is not Song song)
+            return;
+
+        e.Handled = true;
+        var index = SongsList.SelectedIndex;
+        vm.DeleteSongForCommand.Execute(song);
+
+        // The one below takes its place, so Supr can go on down the list; if
+        // the question was answered «No», the same one stays.
+        if (SongsList.SelectedItem is null && SongsList.Items.Count > 0)
+        {
+            SongsList.SelectedIndex = Math.Min(index, SongsList.Items.Count - 1);
+            if (SongsList.ItemContainerGenerator.ContainerFromIndex(SongsList.SelectedIndex) is ListBoxItem row)
+                row.Focus();
+        }
+    }
+
     // ── Arrastrar canciones a la playlist ────────────────────────
 
     private Point? _songDragStart;
