@@ -30,6 +30,12 @@
                          IsChecked="True" Content="El del sermón: su diseño, con la cita en un cuadro aparte"/>
             <RadioButton x:Name="BibleLookRadio" GroupName="Look" Foreground="White" FontSize="13" Margin="0,2"
                          Content="El de la Biblia: como se proyecta desde la pestaña Biblia, con su tema"/>
+            <!-- Una segunda Biblia, como las dos versiones juntas de la pestaña Biblia -->
+            <StackPanel x:Name="SecondPanel">
+                <TextBlock Text="Segunda versión (cada versículo en las dos, como en la pestaña Biblia)" FontSize="13"
+                           Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,14,0,6"/>
+                <ComboBox x:Name="SecondCombo" Width="200" HorizontalAlignment="Left" FontSize="13"/>
+            </StackPanel>
             <TextBlock Text="Se puede cambiar después en el editor del sermón, pestaña «Versículos»."
                        FontSize="11" Foreground="{StaticResource FaintBrush}" TextWrapping="Wrap" Margin="0,6,0,0"/>
         </StackPanel>

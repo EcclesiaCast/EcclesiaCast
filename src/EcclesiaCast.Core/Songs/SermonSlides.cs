@@ -31,9 +31,12 @@ public static class SermonSlides
         (SermonFormat.TitleAndText, "Título y texto"),
         (SermonFormat.TitleAndPoints, "Título y puntos"),
         (SermonFormat.TitlePointsAndText, "Título, puntos y texto"),
-        (SermonFormat.Verse, "Versículo"),
+        (SermonFormat.Verse, "Versículos de la Biblia…"),
         (SermonFormat.Blank, "En blanco"),
     ];
+
+    /// <summary>The words a slide of the format «Versículo» has until its verses are chosen.</summary>
+    public const string VerseSample = "Escribí o pegá el versículo";
 
     private const string SamplePoints =
         Bullets.Mark + "Primer punto\n" + Bullets.Mark + "Segundo punto\n" + Bullets.Mark + "Tercer punto";
@@ -78,7 +81,7 @@ public static class SermonSlides
                     ],
                 }),
 
-            SermonFormat.Verse => ("Versículo", "Escribí o pegá el versículo",
+            SermonFormat.Verse => ("Versículo", VerseSample,
                 Main(180, 140, 1560, 660, 80, design is null ? HAlign.Center : align, VAlign.Center) with
                 {
                     Boxes =
@@ -104,11 +107,17 @@ public static class SermonSlides
     /// <paramref name="look"/> they are drawn as the Bible tab draws them
     /// instead. Every slide remembers the passage (<paramref name="passage"/>,
     /// a new one if none is given) so the sermon editor can list and extend it.
+    /// With a <paramref name="secondVersion"/> each slide also carries the
+    /// same verses of <paramref name="secondVerses"/>, shown under the first
+    /// ones as the Bible tab shows two versions.
     /// </summary>
     public static IReadOnlyList<SongSection> FromVerses(
         IReadOnlyList<BibleVerseResult> verses, int perSlide, string color, SermonDesign? design = null,
-        VerseLook look = VerseLook.Sermon, string? version = null, string? passage = null)
+        VerseLook look = VerseLook.Sermon, string? version = null, string? passage = null,
+        string? secondVersion = null, IReadOnlyList<BibleVerseResult>? secondVerses = null)
     {
+        if (string.IsNullOrWhiteSpace(secondVersion))
+            secondVersion = null;
         perSlide = Math.Clamp(perSlide, 1, 10);
         passage ??= SermonVerses.NewKey();
         var slides = new List<SongSection>();
@@ -117,7 +126,8 @@ public static class SermonSlides
         {
             var first = group[0];
             var tag = new SlideVerses(passage, first.BookNumber, first.BookName, first.Chapter,
-                first.Verse, group[^1].Verse, perSlide, look, version);
+                first.Verse, group[^1].Verse, perSlide, look, version,
+                secondVersion, secondVersion is null ? null : SermonVerses.SecondTextOf(group, secondVerses));
 
             var slide = new SongSection { Label = "Versículo", Text = string.Join(' ', group.Select(v => v.Text.Trim())) };
             slide.SetOverride(SermonVerses.Dress(tag, color, design, Reference(group)));
@@ -224,7 +234,12 @@ public static class SermonSlides
     public static string CardText(string main, SlideOverride? over)
     {
         var parts = (over?.TextBoxes ?? []).Select(b => (b.Y, b.Text)).ToList();
-        parts.Add((over?.BoxY ?? 0, main));
+        var (shown, second) = SermonVerses.Shown(main, over);
+        parts.Add((over?.BoxY ?? 0, shown));
+
+        // A second version goes right under the first.
+        if (second is not null)
+            parts.Add(((over?.BoxY ?? 0) + 0.5, second));
 
         // In the Bible's look the reference is the caption, under the words.
         if (over?.Verses is { Look: VerseLook.Bible } verses)

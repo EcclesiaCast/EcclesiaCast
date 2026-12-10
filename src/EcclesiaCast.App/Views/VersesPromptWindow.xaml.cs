@@ -13,7 +13,10 @@ public partial class VersesPromptWindow : Window
 {
     private readonly Func<string, string?> _problemOf;
 
-    public VersesPromptWindow(string title, string message, VersesRequest start, bool withOptions, Func<string, string?> problemOf)
+    private const string NoSecond = "Ninguna";
+
+    public VersesPromptWindow(string title, string message, VersesRequest start, bool withOptions,
+        Func<string, string?> problemOf, IReadOnlyList<string> seconds)
     {
         InitializeComponent();
         _problemOf = problemOf;
@@ -24,6 +27,16 @@ public partial class VersesPromptWindow : Window
         BibleLookRadio.IsChecked = start.Look == VerseLook.Bible;
         SermonLookRadio.IsChecked = start.Look != VerseLook.Bible;
         OptionsPanel.Visibility = withOptions ? Visibility.Visible : Visibility.Collapsed;
+
+        // A second version that is no longer installed still shows, so editing
+        // a passage does not drop it without asking.
+        var choices = new List<string> { NoSecond };
+        choices.AddRange(seconds);
+        if (!string.IsNullOrWhiteSpace(start.Second) && !choices.Contains(start.Second))
+            choices.Add(start.Second);
+        SecondCombo.ItemsSource = choices;
+        SecondCombo.SelectedItem = string.IsNullOrWhiteSpace(start.Second) ? NoSecond : start.Second;
+        SecondPanel.Visibility = choices.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
 
         Loaded += (_, _) =>
         {
@@ -48,7 +61,8 @@ public partial class VersesPromptWindow : Window
         }
 
         Answer = new VersesRequest(passage, (int)Math.Round(PerSlideField.Value),
-            BibleLookRadio.IsChecked == true ? VerseLook.Bible : VerseLook.Sermon);
+            BibleLookRadio.IsChecked == true ? VerseLook.Bible : VerseLook.Sermon,
+            SecondCombo.SelectedItem is string second && second != NoSecond ? second : null);
         DialogResult = true;
     }
 }

@@ -12,8 +12,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   Se proyectan, van a la playlist, tienen su tema y su fondo, y entran en la papelera y en las
   copias de seguridad como las canciones, sin mezclarse con ellas.
   - **Formatos al agregar una diapositiva** (en el editor y arriba de la grilla): título; título y
-    texto; título y puntos; título, puntos y texto; versículo; o en blanco. Los cuadros ya vienen
-    acomodados.
+    texto; título y puntos; título, puntos y texto; versículos de la Biblia; o en blanco. Los
+    cuadros ya vienen acomodados. «Versículos de la Biblia…» te pregunta el pasaje en vez de crear
+    una diapositiva vacía (sólo sin ninguna Biblia instalada queda para escribirlo a mano).
   - **Galería de diseños con vista previa**, como las plantillas listas de Temas: cada tarjeta es
     tu sermón dibujado con ese diseño (letra, colores y de qué lado van los títulos). Pasás el mouse
     y lo ves grande; abajo, otras diapositivas del mismo sermón (título, puntos, versículo) con ese
@@ -28,7 +29,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     («Juan 2:3-7»), cuántos versículos van en cada diapositiva y su formato: **el del sermón** (su
     diseño, con la cita en un cuadro aparte) o **el de la Biblia** (como se proyecta desde la
     pestaña Biblia, con su tema y la cita abajo). Si el pasaje no existe, te dice por qué («Salmos
-    tiene 150 capítulos: no hay capítulo 170») y te deja corregirlo.
+    tiene 150 capítulos: no hay capítulo 170») y te deja corregirlo. Está también en «➕ Nueva
+    diapositiva» del editor.
+  - **Versículos en dos versiones:** en esa misma ventana podés elegir una segunda Biblia, y cada
+    diapositiva muestra el versículo en las dos, como la pestaña Biblia con dos versiones
+    («[RV1909] …» y debajo «[BLM] …»). Funciona con el formato del sermón y con el de la Biblia; la
+    pestaña «Versículos» lo muestra («RV1909 + BLM») y lo conserva al extender o editar el pasaje.
   - **Los versículos, adentro del editor del sermón:** la pestaña «Versículos» (a la derecha, al
     lado de Texto y Caja, sólo cuando la diapositiva elegida es de un versículo) muestra cada pasaje
     con sus diapositivas. Desde ahí sacás un pasaje o una diapositiva, agregás otro pasaje y lo
@@ -38,7 +44,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     tiene queda como está. El formato del pasaje también se cambia ahí mismo, entre el del sermón
     y el de la Biblia. El texto de un versículo no se edita (es el de la Biblia), ni ahí ni en el
     lienzo; la cita y el formato sí. Los versículos agregados con la prueba anterior también
-    aparecen.
+    aparecen. Una diapositiva de versículo todavía sin pasaje también muestra la pestaña, y
+    «➕ Agregar pasaje…» la llena.
   - **Copiar el formato de una diapositiva a otras del mismo tipo** (un título a otro título, un
     versículo a otro versículo, unos puntos a otros puntos): clic derecho → «Copiar formato» y
     después «Pegar formato» o «Pegar formato en todas las de…», en la grilla y en la lista de

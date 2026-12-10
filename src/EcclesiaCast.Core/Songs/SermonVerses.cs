@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Themes;
@@ -20,11 +21,17 @@ public sealed record SermonPassage(
     int PerSlide,
     VerseLook Look,
     string? Version,
-    IReadOnlyList<int> Slides)
+    IReadOnlyList<int> Slides,
+    string? SecondVersion = null)
 {
     public string Reference => First == Last
         ? $"{BookName} {Chapter}:{First}"
         : $"{BookName} {Chapter}:{First}-{Last}";
+
+    /// <summary>«RVR», or «RVR + NTV» with two versions; empty when the version is not known.</summary>
+    public string Versions => string.IsNullOrWhiteSpace(SecondVersion)
+        ? Version ?? string.Empty
+        : $"{Version} + {SecondVersion}";
 
     /// <summary>Where verses added before the passage go: in the place of its first slide.</summary>
     public int StartsAt => Slides[0];
@@ -101,9 +108,61 @@ public static partial class SermonVerses
     {
         if (over?.Verses is not { Look: VerseLook.Bible } verses)
             return null;
-        return showVersion && !string.IsNullOrWhiteSpace(verses.Version)
+
+        // With two versions each text says its own, as in the Bible tab.
+        return showVersion && !string.IsNullOrWhiteSpace(verses.Version) && string.IsNullOrWhiteSpace(verses.SecondVersion)
             ? $"{verses.Reference} · {verses.Version}"
             : verses.Reference;
+    }
+
+    /// <summary>
+    /// What a slide shows: its words and, on a verse in two versions, the
+    /// second version under them, each text marked with its version as the
+    /// Bible tab does: «[RVR] …» and «[NTV] …». Any other slide shows its
+    /// words alone.
+    /// </summary>
+    public static (string Main, string? Secondary) Shown(string text, SlideOverride? over)
+    {
+        if (over?.Verses is not { SecondVersion: { Length: > 0 } second } verses)
+            return (text, null);
+
+        var main = string.IsNullOrWhiteSpace(verses.Version) ? text : $"[{verses.Version}] {text}";
+        return string.IsNullOrWhiteSpace(verses.SecondText)
+            ? (main, null)
+            : (main, $"[{second}] {verses.SecondText}");
+    }
+
+    /// <summary>
+    /// A slide of verses: one that shows a passage, or one made with the
+    /// format «Versículo» that does not have its passage yet (written by
+    /// hand, or added before the format asked for the passage).
+    /// </summary>
+    public static bool IsVerseSlide(string? label, SlideOverride? over) =>
+        over?.Verses is not null || SermonSlides.FormatOf(label) == SermonFormat.Verse;
+
+    /// <summary>
+    /// A slide of the format «Versículo» still waiting for its verses: no
+    /// passage and nothing written but the sample words. Choosing a passage
+    /// on it puts the verses in its place.
+    /// </summary>
+    public static bool IsUnfilled(string? label, string? text, SlideOverride? over) =>
+        over?.Verses is null
+        && SermonSlides.FormatOf(label) == SermonFormat.Verse
+        && (string.IsNullOrWhiteSpace(text) || text.Trim() == SermonSlides.VerseSample);
+
+    /// <summary>
+    /// The words of the second version for a group of verses: the verses of
+    /// <paramref name="second"/> with the same chapter and number, together.
+    /// Null when that Bible does not have them.
+    /// </summary>
+    public static string? SecondTextOf(IEnumerable<BibleVerseResult> group, IReadOnlyList<BibleVerseResult>? second)
+    {
+        if (second is null || second.Count == 0)
+            return null;
+
+        var wanted = group.Select(v => (v.Chapter, v.Verse)).ToHashSet();
+        var texts = second.Where(v => wanted.Contains((v.Chapter, v.Verse))).Select(v => v.Text.Trim()).ToList();
+        return texts.Count == 0 ? null : string.Join(' ', texts);
     }
 
     /// <summary>
@@ -141,7 +200,8 @@ public static partial class SermonVerses
             var all = g.Slides.Select(i => overrides[i]!.Verses!).ToList();
             var first = all[0];
             return new SermonPassage(g.Key, first.BookNumber, first.BookName, first.Chapter,
-                all.Min(v => v.First), all.Max(v => v.Last), first.PerSlide, first.Look, first.Version, g.Slides);
+                all.Min(v => v.First), all.Max(v => v.Last), first.PerSlide, first.Look, first.Version, g.Slides,
+                first.SecondVersion);
         }).ToList();
     }
 

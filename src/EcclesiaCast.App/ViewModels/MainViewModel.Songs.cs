@@ -217,10 +217,12 @@ public sealed partial class MainViewModel
 
             foreach (var piece in SlideSplitter.Split(section.Text, sermon ? 0 : SongMaxLines))
             {
+                // A verse in two versions: the second goes under it, as in the Bible tab.
+                var (main, second) = sermon ? SermonVerses.Shown(piece, over) : (piece, null);
                 Slides.Add(new SlideItemViewModel(
                     Slides.Count,
                     section.Label,
-                    new SlideContent(piece, slideCaption, Theme: slideTheme, Override: over),
+                    new SlideContent(main, slideCaption, second, slideTheme, over),
                     sectionId: section.Id)
                 {
                     CardText = sermon ? SermonSlides.CardText(piece, section.GetOverride()) : null,

@@ -15,6 +15,9 @@ public enum VerseLook
 /// <see cref="Last"/>) and the passage they belong to: every slide added
 /// together («Juan 2:3-7», two verses a slide) shares the same
 /// <see cref="Passage"/> key, how many verses go on each and the look.
+/// With a <see cref="SecondVersion"/> the slide also shows the same verses
+/// in that Bible (<see cref="SecondText"/>), as the Bible tab shows two
+/// versions together: «[RVR] …» and «[NTV] …».
 /// </summary>
 public sealed record SlideVerses(
     string Passage,
@@ -25,7 +28,9 @@ public sealed record SlideVerses(
     int Last,
     int PerSlide = 1,
     VerseLook Look = VerseLook.Sermon,
-    string? Version = null)
+    string? Version = null,
+    string? SecondVersion = null,
+    string? SecondText = null)
 {
     /// <summary>«Juan 2:3» or «Juan 2:3-4».</summary>
     public string Reference => First == Last

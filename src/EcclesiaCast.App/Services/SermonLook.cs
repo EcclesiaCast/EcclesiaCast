@@ -63,6 +63,12 @@ public sealed class SermonLook
     /// <summary>The verses of a passage in the Bible in use, as they are shown (empty when there are none).</summary>
     public Func<BibleReference, IReadOnlyList<BibleVerseResult>>? GetVerses { get; init; }
 
+    /// <summary>
+    /// The verses of a passage in another Bible, by its abbreviation («NTV»),
+    /// for the second version of a passage. Empty when that Bible is not there.
+    /// </summary>
+    public Func<BibleReference, string, IReadOnlyList<BibleVerseResult>>? GetVersesIn { get; init; }
+
     /// <summary>Verses can be added from the editor: there is a Bible to take them from.</summary>
     public bool HasBible => AskVerses is not null && ReadPassage is not null && GetVerses is not null;
 }
