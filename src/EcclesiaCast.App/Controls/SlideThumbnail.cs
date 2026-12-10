@@ -186,7 +186,7 @@ public sealed class SlideThumbnail : Border
         // of the Themes window, not a plain black.
         var picture = Backdrop ?? ThemePicture(theme.BackgroundImagePath);
         _canvas.Background = Backdrop is null && !theme.TransparentBackground
-            ? BrushFromHex(theme.BackgroundColor, DefaultBackground)
+            ? SlideDecor.Background(theme, DefaultBackground)
             : picture is null ? NoBackground : DefaultBackground;
         if (picture is not null)
             _canvas.Children.Add(new Image { Source = picture, Stretch = Stretch.UniformToFill });
@@ -215,8 +215,12 @@ public sealed class SlideThumbnail : Border
         var foreground = BrushFromHex(over?.TextColor ?? theme.TextColor, Brushes.White);
         var wrapping = (over?.FitToWidth ?? theme.FitToWidth) ? TextWrapping.NoWrap : TextWrapping.Wrap;
 
-        var stack = new StackPanel
+        // The words go in a card (a sermon design's box behind them and its
+        // side bar), as on the screen: SlideView's MainCard.
+        var stack = new StackPanel();
+        var card = new Border
         {
+            Child = stack,
             HorizontalAlignment = alignH switch
             {
                 HAlign.Left => HorizontalAlignment.Left,
@@ -230,6 +234,8 @@ public sealed class SlideThumbnail : Border
                 _ => VerticalAlignment.Center,
             },
         };
+        var place = over?.BarPlace ?? BarPlace.None;
+        SlideDecor.Dress(card, over?.Fill, over?.Bar, place, fit.FontSize);
 
         var mainText = new TextBlock
         {
@@ -250,12 +256,15 @@ public sealed class SlideThumbnail : Border
             mainText.LineHeight = fit.FontSize * spacing;
         }
 
-        stack.Children.Add(mainText);
+        stack.Children.Add(WithBands(mainText, theme));
+
+        if (place == BarPlace.Under && SlideDecor.Brush(over?.Bar) is { } rule)
+            stack.Children.Add(SlideDecor.Rule(rule, fit.FontSize, alignH));
 
         if (!string.IsNullOrEmpty(secondary))
         {
             var matches = theme.SecondaryMatchesPrimary;
-            stack.Children.Add(new TextBlock
+            var second = new TextBlock
             {
                 Text = secondary,
                 FontFamily = fontFamily,
@@ -266,55 +275,81 @@ public sealed class SlideThumbnail : Border
                 TextAlignment = textAlignment,
                 TextWrapping = wrapping,
                 HorizontalAlignment = HorizontalAlignment.Center,
-                Margin = new Thickness(0, SlideTextFit.SecondarySpacing, 0, 0),
-            });
+            };
+            var host = WithBands(second, theme);
+            host.Margin = new Thickness(0, SlideTextFit.SecondarySpacing, 0, 0);
+            stack.Children.Add(host);
         }
 
-        _canvas.Children.Add(new Grid { Margin = fit.Margin, Children = { stack } });
+        _canvas.Children.Add(new Grid { Margin = fit.Margin, Children = { card } });
 
         if (over?.TextBoxes is { Count: > 0 } boxes)
-            _canvas.Children.Add(ExtraBoxes(boxes, fontFamily, textCase));
+        {
+            var layer = new Canvas();
+            foreach (var box in boxes)
+            {
+                var holder = SlideDecor.Box(box, fontFamily, textCase);
+                Canvas.SetLeft(holder, box.X);
+                Canvas.SetTop(holder, box.Y);
+                layer.Children.Add(holder);
+            }
+
+            _canvas.Children.Add(layer);
+        }
 
         if (theme.ShowCaption && !string.IsNullOrEmpty(slide.Caption))
             _canvas.Children.Add(Caption(theme, slide.Caption));
     }
 
-    /// <summary>The extra text boxes of a sermon's slide, where and as <see cref="SlideView"/> draws them.</summary>
-    private static Canvas ExtraBoxes(IEnumerable<SlideTextBox> boxes, FontFamily mainFont, TextCase textCase)
+    /// <summary>
+    /// A text with the theme's bands behind each line (Temas → «Franjas»),
+    /// drawn once the text is laid out, as the screen draws them: the card of
+    /// «Franjas blancas» used to show the black letters with no band at all.
+    /// </summary>
+    private Grid WithBands(TextBlock text, SlideTheme theme)
     {
-        var layer = new Canvas();
-        foreach (var box in boxes)
+        var host = new Grid { HorizontalAlignment = HorizontalAlignment.Center };
+        if (theme.LineBand == LineBand.None)
         {
-            var holder = new Grid { Width = Math.Max(20, box.Width), Height = Math.Max(20, box.Height) };
-            holder.Children.Add(new TextBlock
-            {
-                Text = SlideTextFit.ApplyCase(box.Text, textCase) ?? string.Empty,
-                FontFamily = string.IsNullOrWhiteSpace(box.FontFamily) ? mainFont : new FontFamily(box.FontFamily),
-                FontSize = Math.Max(8, box.FontSize),
-                FontWeight = box.Bold ? FontWeights.Bold : FontWeights.Normal,
-                FontStyle = box.Italic ? FontStyles.Italic : FontStyles.Normal,
-                Foreground = BrushFromHex(box.Color, Brushes.White),
-                TextWrapping = TextWrapping.Wrap,
-                TextAlignment = box.AlignH switch
-                {
-                    HAlign.Left => TextAlignment.Left,
-                    HAlign.Right => TextAlignment.Right,
-                    _ => TextAlignment.Center,
-                },
-                VerticalAlignment = box.AlignV switch
-                {
-                    VAlign.Top => VerticalAlignment.Top,
-                    VAlign.Bottom => VerticalAlignment.Bottom,
-                    _ => VerticalAlignment.Center,
-                },
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-            });
-            Canvas.SetLeft(holder, box.X);
-            Canvas.SetTop(holder, box.Y);
-            layer.Children.Add(holder);
+            host.Children.Add(text);
+            return host;
         }
 
-        return layer;
+        var bands = new Canvas { IsHitTestVisible = false };
+        host.Children.Add(bands);
+        host.Children.Add(text);
+        text.SizeChanged += (_, _) => DrawBands(bands, text, theme);
+        return host;
+    }
+
+    private void DrawBands(Canvas canvas, TextBlock text, SlideTheme theme)
+    {
+        canvas.Children.Clear();
+        if (text.ActualWidth <= 0 || string.IsNullOrEmpty(text.Text))
+            return;
+
+        IReadOnlyList<BandBox> lines;
+        try
+        {
+            lines = LineBandLayout.Lines(SlideView.LetterBoxes(text, canvas));
+        }
+        catch (InvalidOperationException)
+        {
+            return; // not laid out yet: SizeChanged comes back
+        }
+
+        // The edges of the screen, in the canvas's coordinates.
+        var origin = canvas.TranslatePoint(new Point(0, 0), _canvas);
+        var brush = BrushFromHex(theme.LineBandColor, Brushes.Black).Clone();
+        brush.Opacity = Math.Clamp(theme.LineBandOpacity, 0, 1);
+        brush.Freeze();
+        foreach (var band in LineBandLayout.Bands(lines, theme.LineBand, text.FontSize, -origin.X, CanvasWidth - origin.X))
+        {
+            var rect = new Rectangle { Width = band.Width, Height = band.Height, Fill = brush };
+            Canvas.SetLeft(rect, band.X);
+            Canvas.SetTop(rect, band.Y);
+            canvas.Children.Add(rect);
+        }
     }
 
     /// <summary>The song's title (or the reference) in its corner, as on the screen.</summary>

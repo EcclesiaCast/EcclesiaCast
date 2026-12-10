@@ -274,6 +274,16 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
     [ObservableProperty] private bool _fitToWidth;
     [ObservableProperty] private string _backgroundColor = "#10141E";
     [ObservableProperty] private bool _transparentBackground;
+
+    // ── Degradé del fondo (tanda I) ──────────────────────────────
+    [ObservableProperty] private bool _gradientBackground;
+    [ObservableProperty] private string _backgroundColor2 = "#2A3550";
+
+    /// <summary>0 = de izquierda a derecha, 1 = de arriba abajo, 2 = en diagonal.</summary>
+    [ObservableProperty] private int _gradientDirectionIndex = 1;
+
+    /// <summary>The sermon design the theme wears: carried along untouched (its own editor changes it).</summary>
+    private string? _designJson;
     [ObservableProperty] private string? _backgroundImagePath;
     [ObservableProperty] private double _backgroundDimPercent;         // 0–100
     [ObservableProperty] private bool _showCaption = true;
@@ -574,6 +584,10 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
         BackgroundColor = theme.BackgroundColor;
         TransparentBackground = theme.TransparentBackground;
+        GradientBackground = !string.IsNullOrWhiteSpace(theme.BackgroundColor2);
+        BackgroundColor2 = theme.BackgroundColor2 ?? "#2A3550";
+        GradientDirectionIndex = theme.BackgroundAngle switch { < 22.5 or > 157.5 => 0, > 67.5 and < 112.5 => 1, _ => 2 };
+        _designJson = theme.DesignJson;
         BackgroundImagePath = theme.BackgroundImagePath;
         BackgroundDimPercent = theme.BackgroundDim * 100;
         ShowCaption = theme.ShowCaption;
@@ -665,6 +679,9 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         FitToWidth = FitToWidth,
         BackgroundColor = BackgroundColor,
         TransparentBackground = TransparentBackground,
+        BackgroundColor2 = GradientBackground && !string.IsNullOrWhiteSpace(BackgroundColor2) ? BackgroundColor2.Trim() : null,
+        BackgroundAngle = GradientDirectionIndex switch { 0 => 0, 2 => 45, _ => 90 },
+        DesignJson = _designJson,
         BackgroundImagePath = string.IsNullOrWhiteSpace(BackgroundImagePath) ? null : BackgroundImagePath,
         BackgroundDim = Math.Clamp(BackgroundDimPercent / 100, 0, 1),
         ShowCaption = ShowCaption,
@@ -1128,6 +1145,16 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         var picked = ColorPickerHelper.Pick(TextColor);
         if (picked is not null)
             TextColor = picked;
+    }
+
+    [RelayCommand]
+    private void PickBackgroundColor2()
+    {
+        if (ColorPickerHelper.Pick(BackgroundColor2) is { } picked && picked != ColorPickerHelper.Transparent)
+        {
+            BackgroundColor2 = picked;
+            GradientBackground = true;
+        }
     }
 
     [RelayCommand]

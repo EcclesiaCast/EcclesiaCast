@@ -23,8 +23,10 @@ public partial class SongDesignerWindow
             _savedOverrides[_working[i]] = _overrides[i];
 
         SermonLookPanel.Visibility = Visibility.Visible;
+        if (_song.IsSermon)
+            RetouchButton.Content = "✏ Retocar el diseño…";
         RetouchButton.ToolTip = _song.IsSermon
-            ? "Abre el editor de temas sobre el tema de este sermón (letra, colores, fondo); lo que cambies ahí se guarda al cerrarlo"
+            ? "Abre el editor del diseño del sermón: el título, los puntos y el versículo, uno por uno (letra, tamaño, color, lugar y fondo)"
             : "Abre el editor de temas sobre el tema de esta canción (letra, colores, fondo); lo que cambies ahí se guarda al cerrarlo";
         LookButton.ToolTip = _song.IsSermon
             ? "Elegí entre los diseños listos viendo el sermón con cada uno. Se ve enseguida y queda al guardar"
@@ -78,6 +80,7 @@ public partial class SongDesignerWindow
             Slides = slides,
             Focus = Math.Max(0, picked.ToList().IndexOf(Math.Max(0, Selected))),
             InEditor = true,
+            Backdrop = _look.Backdrop,
         });
         if (answer is null)
             return;
@@ -111,13 +114,45 @@ public partial class SongDesignerWindow
         UpdateLookButton();
     }
 
-    /// <summary>The theme editor on the theme of the song or the sermon; the slides are drawn again with what it leaves.</summary>
+    /// <summary>
+    /// «✏ Retocar»: on a sermon, its design editor (tanda I) over the title,
+    /// points and verse as they are here, and the slides are dressed with the
+    /// design it leaves; on a song, the theme editor on its theme. Either way
+    /// the slides are drawn again with what it leaves.
+    /// </summary>
     private void EditTheme()
     {
         if (_look is null)
             return;
         if (_editing)
             CommitEdit();
+
+        if (_song.IsSermon && _look.EditDesign is { } editDesign)
+        {
+            var labels = _working.Select(s => (string?)s.Label).ToList();
+            var slides = GallerySlidesForDesign.Pick(labels, BuildSlide, _theme, _song.Title);
+            var pending = _look.PendingChoice;
+            var theme = editDesign(pending, slides);
+            if (pending is not null)
+                _look.PendingChoice = null; // saved as the theme before the design editor opened
+            if (theme is null)
+            {
+                UpdateLookButton();
+                return;
+            }
+
+            _theme = theme;
+            _design = SermonDesign.Of(theme);
+            if (_design is not null)
+            {
+                for (var i = 0; i < _overrides.Count; i++)
+                    _overrides[i] = SermonSlides.Restyle(_overrides[i], _working[i].Label, _design);
+            }
+
+            RedrawAll();
+            UpdateLookButton();
+            return;
+        }
 
         _theme = _look.EditTheme(_look.PendingChoice);
         _look.PendingChoice = null; // saved as the theme before the theme editor opened

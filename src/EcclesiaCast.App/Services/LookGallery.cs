@@ -43,6 +43,13 @@ public sealed class LookGalleryRequest
     /// Otherwise it is saved as soon as it is applied.
     /// </summary>
     public bool InEditor { get; init; }
+
+    /// <summary>
+    /// The song's (or the sermon's) own background, as a picture (a frame of
+    /// it, if it is a video): on the screen it goes behind the words whatever
+    /// the look, so the gallery shows it too. Null: it has none.
+    /// </summary>
+    public System.Windows.Media.ImageSource? Backdrop { get; init; }
 }
 
 /// <summary>The card chosen in the gallery, and whether the theme editor opens on it afterwards.</summary>
@@ -64,5 +71,54 @@ public static class GallerySlides
             slides.Add(new GallerySlide(example.Label, new SlideContent(example.Text, Theme: theme, Override: over),
                 over, IsExample: true));
         }
+    }
+}
+
+/// <summary>What the sermon design editor starts from (tanda I, 10/12/2026).</summary>
+public sealed class SermonDesignRequest
+{
+    /// <summary>The window's title: «Diseño del sermón «…»».</summary>
+    public required string Title { get; init; }
+
+    /// <summary>The design to retouch.</summary>
+    public required SermonDesign Design { get; init; }
+
+    /// <summary>The sermon's theme, which the design is put on (its transitions and the rest stay).</summary>
+    public required Core.Themes.SlideTheme Theme { get; init; }
+
+    /// <summary>
+    /// A title, a slide of points and a verse of the sermon (one of example
+    /// where it has none), in <see cref="LookSamples.DesignKinds"/>'s order.
+    /// </summary>
+    public required IReadOnlyList<GallerySlide> Slides { get; init; }
+
+    /// <summary>The sermon's own background, as in <see cref="LookGalleryRequest.Backdrop"/>.</summary>
+    public System.Windows.Media.ImageSource? Backdrop { get; init; }
+}
+
+public static partial class GallerySlidesForDesign
+{
+    /// <summary>
+    /// The three slides the sermon design editor shows: the sermon's first
+    /// title, points and verse, or a slide of example for a kind it lacks.
+    /// <paramref name="slideAt"/> gives a slide of the sermon as it is drawn now.
+    /// </summary>
+    public static IReadOnlyList<GallerySlide> Pick(
+        IReadOnlyList<string?> labels, Func<int, SlideContent> slideAt, Core.Themes.SlideTheme theme, string title)
+    {
+        var picked = LookSamples.ForDesign(labels, i => slideAt(i).Override?.Verses is { Look: VerseLook.Bible });
+        return picked.Select((index, n) =>
+        {
+            if (index >= 0)
+            {
+                var content = slideAt(index);
+                return new GallerySlide(labels[index] ?? string.Empty, content, content.Override);
+            }
+
+            var example = LookSamples.Example(LookSamples.DesignKinds[n], theme.TextColor, title);
+            var over = example.GetOverride();
+            return new GallerySlide(example.Label, new SlideContent(example.Text, Theme: theme, Override: over),
+                over, IsExample: true);
+        }).ToList();
     }
 }

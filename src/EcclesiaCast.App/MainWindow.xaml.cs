@@ -2253,7 +2253,7 @@ public partial class MainWindow : Window
         });
         menu.Items.Add(new MenuItem
         {
-            Header = "Tema de este sermón…", Command = vm.ThemeSermonForCommand, CommandParameter = vm.SelectedSong,
+            Header = "Retocar el diseño del sermón…", Command = vm.ThemeSermonForCommand, CommandParameter = vm.SelectedSong,
         });
 
         var points = Bullets.Points(slide.Slide.MainText);

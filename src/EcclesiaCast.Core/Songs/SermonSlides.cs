@@ -93,7 +93,7 @@ public static class SermonSlides
         };
 
         var section = new SongSection { Label = label, Text = text };
-        section.SetOverride(over);
+        section.SetOverride(design is null ? over : Restyle(over, label, design));
         return section;
     }
 
@@ -235,71 +235,132 @@ public static class SermonSlides
             .Select(p => p.Text));
     }
 
+
     /// <summary>
     /// Puts a design's colours and lettering on the extra boxes of a slide
-    /// already written: the titles and references take the accent, the rest
-    /// the text colour. The words and places stay as they are.
+    /// that are not part of its format (added by hand, or on a slide renamed):
+    /// the bold ones (titles, references) take the accent, the rest the text
+    /// colour. The words and places stay as they are.
     /// </summary>
     public static SlideOverride? Recolor(SlideOverride? over, SermonDesign design)
     {
         if (over is null || over.TextBoxes.Count == 0)
             return over;
 
-        return over with
-        {
-            Boxes = over.TextBoxes
-                .Select(b => IsTitleOrReference(b)
-                    ? b with { Color = design.Accent, FontFamily = design.Font }
-                    : b with { Color = design.TextColor })
-                .ToList(),
-        };
+        return over with { Boxes = over.TextBoxes.Select(b => Recolor(b, design)).ToList() };
     }
 
+    private static SlideTextBox Recolor(SlideTextBox box, SermonDesign design) =>
+        IsTitleOrReference(box)
+            ? box with { Color = design.Accent, FontFamily = design.TitleFont ?? design.Font }
+            : box with { Color = design.TextColor };
+
     /// <summary>
-    /// Puts a design on a slide already written: <see cref="Recolor"/>, and
-    /// on the slides made with a format (their label says which) the words
-    /// and the boxes of the format go where the design puts them (left,
-    /// centred or right), as a new slide of that format would come out. The
-    /// words, the sizes and the places of the boxes stay; a verse in the
-    /// Bible's look and the boxes added by hand are left as they are.
+    /// Puts a design on a slide already written. On the slides made with a
+    /// format (their label says which) the words and the boxes of the format
+    /// take what the design says for that kind of slide: their place, size,
+    /// lettering, colour, side, card and accent stroke, as a new slide of that
+    /// format would come out (asked for on 10/12/2026: what is retouched in
+    /// the design goes to every slide of the kind). What is written is not
+    /// touched. A verse in the Bible's look is left as it is, and the boxes
+    /// added by hand only take the colours (<see cref="Recolor"/>).
     /// </summary>
     public static SlideOverride? Restyle(SlideOverride? over, string? label, SermonDesign design)
     {
-        var dressed = Recolor(over, design);
-        if (dressed is null || dressed.Verses is { Look: VerseLook.Bible } || FormatOf(label) is not { } format)
-            return dressed;
+        if (over is null || over.Verses is { Look: VerseLook.Bible })
+            return over;
+        if (FormatOf(label) is not { } format)
+            return Recolor(over, design);
 
-        var align = AlignOf(design.Layout);
-        var boxes = dressed.TextBoxes.ToList();
-
-        // The boxes the format makes, in its order (see Create).
-        var formatBoxes = format switch
+        var boxes = over.TextBoxes.ToList();
+        SermonPart main;
+        var styles = new List<SermonPart>();
+        switch (format)
         {
-            SermonFormat.TitleAndText or SermonFormat.TitleAndPoints or SermonFormat.Verse => 1,
-            SermonFormat.TitlePointsAndText => 2,
-            _ => 0,
-        };
-        for (var i = 0; i < Math.Min(formatBoxes, boxes.Count); i++)
-        {
-            boxes[i] = boxes[i] with
+            case SermonFormat.Title:
+                main = design.Part(SermonPartKind.Title);
+                break;
+            case SermonFormat.TitleAndText or SermonFormat.TitleAndPoints:
+                main = design.Part(SermonPartKind.Body);
+                styles.Add(design.Part(SermonPartKind.Heading));
+                break;
+            case SermonFormat.TitlePointsAndText:
             {
-                // The reference of a verse goes on the other side from the words.
-                AlignH = format == SermonFormat.Verse ? (align == HAlign.Right ? HAlign.Left : HAlign.Right) : align,
-            };
+                var body = design.Part(SermonPartKind.Body);
+                main = body with { Height = Math.Round(body.Height * 0.66) };
+                styles.Add(design.Part(SermonPartKind.Heading));
+                var noteY = body.Y + Math.Round(body.Height * 0.70);
+                styles.Add(body with
+                {
+                    Y = noteY,
+                    Height = Math.Max(80, Math.Min(body.Y + body.Height, 1060) - noteY),
+                    Size = Math.Round(body.Size * 0.7),
+                    Color = design.TextColor,
+                    Bold = false,
+                    Fill = null,
+                    Bar = null,
+                    BarPlace = BarPlace.None,
+                });
+                break;
+            }
+            default:
+                main = design.Part(SermonPartKind.Verse);
+                styles.Add(design.Part(SermonPartKind.Reference));
+                break;
         }
 
-        return dressed with
-        {
-            AlignH = dressed.AlignH is null ? null : align,
-            Boxes = dressed.Boxes is null ? null : boxes,
-        };
+        for (var i = 0; i < boxes.Count; i++)
+            boxes[i] = i < styles.Count ? Dress(boxes[i], styles[i], design) : Recolor(boxes[i], design);
+
+        return Dress(over, main) with { Boxes = over.Boxes is null ? null : boxes };
     }
 
+    /// <summary>The main words of a slide wearing a block of a design; the words themselves are elsewhere.</summary>
+    private static SlideOverride Dress(SlideOverride over, SermonPart part) => over with
+    {
+        BoxX = part.X,
+        BoxY = part.Y,
+        BoxWidth = part.Width,
+        BoxHeight = part.Height,
+        FontSize = part.Size,
+        FontFamily = part.Font,
+        Bold = part.Bold,
+        Italic = part.Italic,
+        TextColor = part.Color,
+        AlignH = part.Align,
+        AlignV = part.AlignV,
+        Case = part.Case == TextCase.None ? null : part.Case,
+        Fill = part.Fill,
+        Bar = part.BarPlace == BarPlace.None ? null : part.Bar,
+        BarPlace = part.BarPlace == BarPlace.None ? null : part.BarPlace,
+    };
+
+    /// <summary>A box of a format wearing a block of a design, with its words.</summary>
+    private static SlideTextBox Dress(SlideTextBox box, SermonPart part, SermonDesign design) => box with
+    {
+        X = part.X,
+        Y = part.Y,
+        Width = part.Width,
+        Height = part.Height,
+        FontSize = part.Size,
+        FontFamily = part.Font ?? design.Font,
+        Color = part.Color,
+        Bold = part.Bold,
+        Italic = part.Italic,
+        AlignH = part.Align,
+        AlignV = part.AlignV,
+        Fill = part.Fill,
+        Bar = part.BarPlace == BarPlace.None ? null : part.Bar,
+        BarPlace = part.BarPlace,
+        Case = part.Case == TextCase.None ? null : part.Case,
+    };
+
     /// <summary>
-    /// The colours, lettering and sides of the titles and references of
-    /// <paramref name="original"/> (the slide as it was saved) back on the
-    /// slide as it is now, box by box; the words and the places stay as they
-    /// are now. A slide that did not exist before keeps its look.
+    /// The slide's look as it was saved (<paramref name="original"/>) back on
+    /// the slide as it is now: places, sizes, lettering, colours, cards and
+    /// strokes of the main words and of each box, box by box; the words
+    /// written now stay, and so do the boxes added since. A slide that did
+    /// not exist before keeps its look.
     /// </summary>
     public static SlideOverride? TakeLookFrom(SlideOverride? now, SlideOverride? original)
     {
@@ -308,23 +369,14 @@ public static class SermonSlides
 
         var before = original.TextBoxes;
         var boxes = now.TextBoxes
-            .Select((box, i) => i < before.Count
-                ? box with { Color = before[i].Color, FontFamily = before[i].FontFamily, AlignH = before[i].AlignH }
-                : box)
+            .Select((box, i) => i < before.Count ? before[i] with { Text = box.Text } : box)
             .ToList();
-        return now with
+        return original with
         {
-            AlignH = original.AlignH ?? now.AlignH,
-            Boxes = now.Boxes is null ? null : boxes,
+            Boxes = boxes.Count == 0 ? null : boxes,
+            Verses = now.Verses,
         };
     }
-
-    private static HAlign AlignOf(SermonLayout layout) => layout switch
-    {
-        SermonLayout.Centered => HAlign.Center,
-        SermonLayout.Right => HAlign.Right,
-        _ => HAlign.Left,
-    };
 
     // The titles sit at the top and the references low and bold; the plain
     // «Texto» box is the only one that is neither.

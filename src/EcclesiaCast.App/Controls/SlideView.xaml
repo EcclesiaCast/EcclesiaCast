@@ -14,7 +14,9 @@
             <Grid x:Name="WordsLayer">
                 <!-- Capa de texto -->
                 <Grid x:Name="TextLayer" Margin="110,80">
-                    <StackPanel x:Name="TextStack" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <!-- El cuadro y la barra de acento de un diseño de sermón (tanda I) abrazan la letra -->
+                    <Border x:Name="MainCard" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel x:Name="TextStack">
                         <!-- Cada texto va dentro de un Grid porque WPF admite un solo
                              efecto por elemento: el contenedor lleva la sombra y el
                              TextBlock el contorno (halo), así se pueden usar juntos. -->
@@ -29,6 +31,8 @@
                                        TextWrapping="Wrap" TextAlignment="Center"/>
                         </Grid>
                         </Grid>
+                        <!-- La raya de acento debajo de la letra (diseños de sermón) -->
+                        <Rectangle x:Name="MainRule" Visibility="Collapsed"/>
                         <!-- Segunda versión bíblica, cuando hay dos seleccionadas -->
                         <Grid x:Name="SecondaryTextHost" HorizontalAlignment="Center">
                         <Canvas x:Name="SecondaryBands" IsHitTestVisible="False"/>
@@ -42,6 +46,7 @@
                         </Grid>
                         </Grid>
                     </StackPanel>
+                    </Border>
                 </Grid>
 
                 <!-- Cuadros de texto extra del diseño de esta diapositiva -->

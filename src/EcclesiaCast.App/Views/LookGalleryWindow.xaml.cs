@@ -28,7 +28,7 @@ namespace EcclesiaCast.App.Views;
 public partial class LookGalleryWindow : Window
 {
     /// <summary>A card of the gallery.</summary>
-    public sealed partial class Card(LookChoice choice) : ObservableObject
+    public sealed partial class Card(LookChoice choice, ImageSource? backdrop) : ObservableObject
     {
         public LookChoice Choice { get; } = choice;
 
@@ -43,7 +43,11 @@ public partial class LookGalleryWindow : Window
 
         public bool HasNote => Note.Length > 0;
 
-        public ImageSource? Backdrop => Choice.Theme.TransparentBackground ? PhotoBackdrop : null;
+        /// <summary>
+        /// The song's own background, as on the screen; without one the card
+        /// shows the look as it is (a look without background, the checkerboard).
+        /// </summary>
+        public ImageSource? Backdrop { get; } = backdrop;
 
         [ObservableProperty]
         private SlideContent? _preview;
@@ -83,9 +87,15 @@ public partial class LookGalleryWindow : Window
         SamplesHint.Text = request.IsSermon
             ? "Otras diapositivas del sermón con el mismo diseño: clic en una para verla grande y en todas las tarjetas."
             : "Otras partes de la canción con el mismo tema: clic en una para verla grande y en todas las tarjetas.";
+        RetouchButton.Content = request.IsSermon ? "✏ Retocar el diseño…" : "✏ Retocar letra, colores y fondo…";
         RetouchButton.ToolTip = request.IsSermon
-            ? "Pone el diseño elegido y abre el editor de temas sobre el tema del sermón, para cambiar la letra, los colores o el fondo"
+            ? "Pone el diseño elegido y abre el editor del diseño del sermón: el título, los puntos y el versículo, uno por uno"
             : "Pone el elegido y abre el editor de temas sobre el tema de la canción, para cambiar la letra, los colores o el fondo";
+
+        // The big preview shows the song's own background, as the screen does
+        // (it covers the theme's colour there); without one, the look as it is.
+        BigBackdrop.Source = request.Backdrop;
+        BigView.IsOverMedia = request.Backdrop is not null;
 
         foreach (var slide in request.Slides)
             _samples.Add(new Sample(slide));
@@ -93,7 +103,7 @@ public partial class LookGalleryWindow : Window
         SamplesHint.Visibility = SamplesList.Visibility = _samples.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
 
         foreach (var choice in request.Choices)
-            _cards.Add(new Card(choice));
+            _cards.Add(new Card(choice, request.Backdrop));
         var view = CollectionViewSource.GetDefaultView(_cards);
         view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(Card.Group)));
         CardsList.ItemsSource = view;
@@ -140,7 +150,7 @@ public partial class LookGalleryWindow : Window
         foreach (var sample in _samples)
         {
             sample.Preview = sample.Slide.For(card.Choice);
-            sample.Backdrop = sample.Slide.KeepsTheme ? null : card.Backdrop;
+            sample.Backdrop = card.Backdrop;
         }
 
         BigView.Slide = _samples.Count > 0 ? _samples[_focus].Preview : null;
@@ -159,10 +169,11 @@ public partial class LookGalleryWindow : Window
             return;
         }
 
-        ApplyButton.IsEnabled = !card.IsOn;
+        var putNow = card.IsOn && !ChangedHere(card);
+        ApplyButton.IsEnabled = !putNow;
         RetouchButton.IsEnabled = true;
-        ApplyButton.Content = card.IsOn ? "Ya está puesto" : $"Usar «{card.Name}»";
-        ApplyNote.Text = card.IsOn
+        ApplyButton.Content = putNow ? "Ya está puesto" : $"Usar «{card.Name}»";
+        ApplyNote.Text = putNow
             ? "Es el que tiene ahora. Elegí otro a la derecha, o «Retocar» para cambiar la letra, los colores o el fondo."
             : _request.InEditor
                 ? "Se ve enseguida en el editor y queda al tocar «Guardar»."
@@ -205,7 +216,7 @@ public partial class LookGalleryWindow : Window
 
     private void Card_DoubleClick(object sender, MouseButtonEventArgs e)
     {
-        if (sender is ListBoxItem { DataContext: Card card } && !card.IsOn)
+        if (sender is ListBoxItem { DataContext: Card card } && (!card.IsOn || ChangedHere(card)))
             Finish(card, retouch: false);
     }
 
@@ -220,7 +231,7 @@ public partial class LookGalleryWindow : Window
 
     private void Apply_Click(object sender, RoutedEventArgs e)
     {
-        if (Chosen is { IsOn: false } card)
+        if (Chosen is { } card && (!card.IsOn || ChangedHere(card)))
             Finish(card, retouch: false);
     }
 
@@ -236,25 +247,29 @@ public partial class LookGalleryWindow : Window
         DialogResult = true;
     }
 
-    // ── La «foto» detrás de los temas transparentes ──────────────
+    // ── «Sin fondo» ──────────────────────────────────────────────
 
     /// <summary>
-    /// The dark «photo» of Temas as a picture, for the cards of the looks with
-    /// a transparent background (the card's own background would hide it).
+    /// «Sin fondo» (asked for on 10/12/2026): every card without its
+    /// background, to go over the camera or a video. The card chosen stays
+    /// chosen.
     /// </summary>
-    private static readonly ImageSource PhotoBackdrop = MakePhoto();
-
-    private static ImageSource MakePhoto()
+    private void WithoutBackground_Changed(object sender, RoutedEventArgs e)
     {
-        var brush = new LinearGradientBrush(
-            [
-                new GradientStop(Color.FromRgb(0x16, 0x22, 0x3F), 0),
-                new GradientStop(Color.FromRgb(0x3B, 0x2A, 0x5C), 0.55),
-                new GradientStop(Color.FromRgb(0xB8, 0x64, 0x3A), 1),
-            ],
-            new Point(0, 0), new Point(1, 1));
-        var picture = new DrawingImage(new GeometryDrawing(brush, null, new RectangleGeometry(new Rect(0, 0, 16, 9))));
-        picture.Freeze();
-        return picture;
+        if (!IsInitialized || _cards.Count == 0)
+            return;
+
+        var chosen = Chosen is { } card ? _cards.IndexOf(card) : -1;
+        var looks = LookChoices.WithoutBackground(_request.Choices, WithoutBackgroundCheck.IsChecked == true);
+        _hovered = null;
+        for (var i = 0; i < _cards.Count && i < looks.Count; i++)
+            _cards[i] = new Card(looks[i], _request.Backdrop);
+        DrawCards();
+        CardsList.SelectedItem = chosen >= 0 && chosen < _cards.Count ? _cards[chosen] : _cards.FirstOrDefault(c => c.IsOn);
+        ShowLook();
+        UpdateApply();
     }
+
+    /// <summary>The card was changed here («Sin fondo»): it is not what is on, even if it is that card.</summary>
+    private bool ChangedHere(Card card) => !_request.Choices.Contains(card.Choice);
 }

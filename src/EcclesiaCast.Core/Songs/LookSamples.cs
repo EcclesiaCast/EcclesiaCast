@@ -70,6 +70,33 @@ public static class LookSamples
         return slide;
     }
 
+    /// <summary>
+    /// The three kinds of slide the sermon design editor retouches, in its
+    /// order: a title, a slide of points (or of text) and a verse.
+    /// </summary>
+    public static IReadOnlyList<SermonFormat> DesignKinds { get; } =
+        [SermonFormat.Title, SermonFormat.TitleAndPoints, SermonFormat.Verse];
+
+    /// <summary>
+    /// For each of <see cref="DesignKinds"/>, the first slide of the sermon
+    /// of that kind, or -1 when it has none (the editor then shows one of
+    /// example). <paramref name="inBibleLook"/> says which slides are verses in
+    /// the Bible's look: they keep the Bible theme, so they do not show a design.
+    /// </summary>
+    public static IReadOnlyList<int> ForDesign(IReadOnlyList<string?> labels, Func<int, bool>? inBibleLook = null)
+    {
+        return DesignKinds.Select(kind =>
+        {
+            for (var i = 0; i < labels.Count; i++)
+            {
+                if (SermonSlides.FormatOf(labels[i]) is { } format && KindOf(format) == KindOf(kind)
+                    && !(inBibleLook?.Invoke(i) ?? false))
+                    return i;
+            }
+            return -1;
+        }).ToList();
+    }
+
     private static string KindOf(string? label, bool sermon)
     {
         if (sermon && SermonSlides.FormatOf(label) is { } format)

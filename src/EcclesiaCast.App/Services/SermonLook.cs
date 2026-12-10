@@ -33,6 +33,17 @@ public sealed class SermonLook
     /// </summary>
     public required Func<LookChoice?, SlideTheme> EditTheme { get; init; }
 
+    /// <summary>
+    /// A sermon's design editor (tanda I), over the slides given (a title,
+    /// points and a verse as they are in the editor), saving first the look
+    /// passed, if one is still waiting. The sermon's theme afterwards, or null
+    /// when it was cancelled. Null for a song.
+    /// </summary>
+    public Func<LookChoice?, IReadOnlyList<GallerySlide>, SlideTheme?>? EditDesign { get; init; }
+
+    /// <summary>The song's own background as a picture, for the gallery (null: none).</summary>
+    public System.Windows.Media.ImageSource? Backdrop { get; init; }
+
     /// <summary>What the editor opens as soon as it is on screen (the right click on the list asks for this).</summary>
     public SermonLookStart StartWith { get; init; }
 

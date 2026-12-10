@@ -253,43 +253,13 @@ public partial class SlideView : UserControl
     {
         ExtraBoxLayer.Children.Clear();
 
+        var mainFont = new FontFamily(EffectiveFontFamily);
         foreach (var box in Slide?.Override?.TextBoxes ?? [])
         {
-            var text = new TextBlock
-            {
-                Text = Transform(box.Text) ?? string.Empty,
-                FontFamily = new FontFamily(string.IsNullOrWhiteSpace(box.FontFamily)
-                    ? EffectiveFontFamily
-                    : box.FontFamily),
-                FontSize = Math.Max(8, box.FontSize),
-                FontWeight = box.Bold ? FontWeights.Bold : FontWeights.Normal,
-                FontStyle = box.Italic ? FontStyles.Italic : FontStyles.Normal,
-                Foreground = BrushFrom(box.Color, Brushes.White),
-                TextWrapping = TextWrapping.Wrap,
-                TextAlignment = box.AlignH switch
-                {
-                    HAlign.Left => TextAlignment.Left,
-                    HAlign.Right => TextAlignment.Right,
-                    _ => TextAlignment.Center,
-                },
-            };
-
             // The box is a frame the text sits inside, exactly like the main
-            // one: the vertical alignment decides where within it.
-            var holder = new Grid
-            {
-                Width = Math.Max(20, box.Width),
-                Height = Math.Max(20, box.Height),
-            };
-            text.VerticalAlignment = box.AlignV switch
-            {
-                VAlign.Top => VerticalAlignment.Top,
-                VAlign.Bottom => VerticalAlignment.Bottom,
-                _ => VerticalAlignment.Center,
-            };
-            text.HorizontalAlignment = HorizontalAlignment.Stretch;
-            holder.Children.Add(text);
-
+            // one: the vertical alignment decides where within it. Its card
+            // and accent stroke are drawn as the cards draw them (SlideDecor).
+            var holder = SlideDecor.Box(box, mainFont, EffectiveCase);
             Canvas.SetLeft(holder, box.X);
             Canvas.SetTop(holder, box.Y);
             ExtraBoxLayer.Children.Add(holder);
@@ -348,17 +318,17 @@ public partial class SlideView : UserControl
 
         RootCanvas.Background = theme.TransparentBackground || _overMedia
             ? Brushes.Transparent
-            : BrushFromHex(theme.BackgroundColor, "#10141E");
+            : SlideDecor.Background(theme, BrushFromHex(theme.BackgroundColor, "#10141E"));
         ApplyBackgroundImage(theme.BackgroundImagePath);
         ApplyThemeBackdrop();
 
-        TextStack.HorizontalAlignment = EffectiveAlignH switch
+        MainCard.HorizontalAlignment = EffectiveAlignH switch
         {
             HAlign.Left => HorizontalAlignment.Left,
             HAlign.Right => HorizontalAlignment.Right,
             _ => HorizontalAlignment.Center,
         };
-        TextStack.VerticalAlignment = EffectiveAlignV switch
+        MainCard.VerticalAlignment = EffectiveAlignV switch
         {
             VAlign.Top => VerticalAlignment.Top,
             VAlign.Bottom => VerticalAlignment.Bottom,
@@ -545,6 +515,7 @@ public partial class SlideView : UserControl
         MainText.FontSize = fit.FontSize;
         var secondaryScale = theme.SecondaryMatchesPrimary ? 1.0 : theme.SecondaryScale;
         SecondaryText.FontSize = Math.Max(20, fit.FontSize * secondaryScale);
+        DressMainCard(fit.FontSize);
 
         if (EffectiveLineSpacing is double spacing && spacing > 0)
         {
@@ -576,6 +547,33 @@ public partial class SlideView : UserControl
         if (theme.LineBand != LineBand.None)
             MainText.UpdateLayout();
         UpdateBands();
+    }
+
+    /// <summary>
+    /// The card behind the main words and their accent stroke (a bar down
+    /// their side or a rule under them), from the slide's own design: what a
+    /// sermon design puts on its titles. Sized by the letter, as on the cards.
+    /// </summary>
+    private void DressMainCard(double fontSize)
+    {
+        var over = Slide?.Override;
+        var place = over?.BarPlace ?? BarPlace.None;
+        SlideDecor.Dress(MainCard, over?.Fill, over?.Bar, place, fontSize);
+
+        if (place == BarPlace.Under && SlideDecor.Brush(over?.Bar) is { } rule)
+        {
+            var model = SlideDecor.Rule(rule, fontSize, EffectiveAlignH);
+            MainRule.Fill = rule;
+            MainRule.Width = model.Width;
+            MainRule.Height = model.Height;
+            MainRule.Margin = model.Margin;
+            MainRule.HorizontalAlignment = model.HorizontalAlignment;
+            MainRule.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            MainRule.Visibility = Visibility.Collapsed;
+        }
     }
 
     private string? Transform(string? text) => SlideTextFit.ApplyCase(text, EffectiveCase);

@@ -149,8 +149,10 @@ y abre el editor, ya con la diapositiva del título.
 - **Diseños:** en el editor del sermón, abajo, **🎨 Diseño** (el botón dice cuál
   tiene puesto), o clic derecho en el sermón → **Diseño del sermón…**. Se abre una
   galería, como las plantillas listas de Temas: cada tarjeta es **tu sermón**
-  dibujado con uno de los 10 diseños (letra, colores y de qué lado van los
-  títulos).
+  dibujado con uno de los 10 diseños: Amanecer, Cartel, Mar profundo, Bosque,
+  Vino, Alto contraste, Atardecer, Pizarra, Pergamino y Luz. Cada uno tiene su
+  fondo (casi todos en degradé), su letra y su forma de destacar los títulos (una
+  raya, una barra, un cuadro o un bloque de color).
   - **Pasá el mouse** por una tarjeta y la ves grande a la izquierda. **Un clic**
     la elige; **doble clic** (o **Usar «…»**) la pone.
   - Debajo de la vista grande hay otras diapositivas del sermón (un título, unos
@@ -162,13 +164,30 @@ y abre el editor, ya con la diapositiva del título.
   - Desde el editor, el diseño se ve enseguida en las diapositivas y queda al
     **Guardar** (**Cancelar** lo deja como estaba). Desde el clic derecho, se
     guarda al tocar **Usar**.
-  - Lo que escribiste no se toca: cambian los colores, la letra y el lado de los
-    títulos y las citas. Las diapositivas que agregues después salen con el mismo
+  - Lo que escribiste no se toca: cambian los colores, la letra, el tamaño y el
+    lugar de los títulos, los puntos, los versículos y las citas. Las diapositivas que agregues después salen con el mismo
     diseño.
-  - **✏ Retocar letra, colores y fondo…** (en la galería y al lado de 🎨 Diseño
-    en el editor) abre el editor de temas sobre el tema del sermón, para cambiar
-    el tamaño, el fondo o lo que haga falta. Lo que cambies ahí se guarda al
-    cerrarlo. También está en el clic derecho → **Tema de este sermón…**.
+  - **Sin fondo** (abajo en la galería): todos los diseños sin su fondo, para
+    usar el sermón sobre la cámara o un video.
+  - Si el sermón tiene un fondo propio, la galería lo muestra detrás de cada diseño.
+- **Retocar el diseño:** **✏ Retocar el diseño…** (en la galería y al lado de
+  🎨 Diseño en el editor) o clic derecho en el sermón → **Retocar el diseño del
+  sermón…**. Abajo de la vista grande elegís qué diapositiva retocar: **Título**,
+  **Puntos** o **Versículo**. A la derecha:
+  - **Fondo de todas las diapositivas:** el color, un **degradé** hacia un segundo
+    color (de costado, de arriba abajo o en diagonal) o **Sin fondo** (para la
+    cámara o un video).
+  - **El bloque que retocás:** en Puntos se elige entre **El título** y **Los
+    puntos**; en Versículo, entre **El versículo** y **La cita**. Para cada uno:
+    letra, tamaño, negrita, cursiva, mayúsculas, color, alineación y lugar
+    (**Arriba ↕ abajo**, **Ancho** y **Alto**).
+  - **Para que se destaque:** un **cuadro de color detrás** (un color
+    semitransparente deja ver el fondo) y una **barra al costado** o una **raya
+    debajo**, con su color.
+  - **Guardar el diseño** lo deja como diseño del sermón y lo pone en todas sus
+    diapositivas de cada tipo, sin tocar lo escrito. **Volver a «…»** deshace lo
+    que cambiaste en la ventana. En la galería aparece primero, con el nombre del
+    diseño y «(retocado)».
 - **Restablecer diapositiva** (abajo, en el editor) devuelve la diapositiva a su
   formato: un título a título, un versículo a versículo, unos puntos a puntos,
   con los cuadros en su lugar y el diseño del sermón. Lo que escribiste queda.
@@ -523,6 +542,9 @@ Botón **🎨 Temas** en la barra superior:
   guardado.
 - **Sombra** con intensidad y difusión, y **contorno** de la letra con grosor y
   color: es lo que salva la letra blanca sobre un fondo blanco.
+- **Fondo en degradé** (sección **Fondo**): tildá «Degradé hacia un segundo
+  color», elegí ese color y para dónde va (de costado, de arriba abajo o en
+  diagonal).
 - Los tamaños se escriben como número y se ajustan de a un punto con **−** y
   **+** (con Shift, de a diez).
 - La **caja de texto** se arrastra sobre el lienzo, se redimensiona desde
@@ -565,6 +587,12 @@ galería con la canción dibujada en cada opción:
 - **Plantillas listas:** las mismas de Temas (Clásico, Claro, Sobre video, Tercio
   inferior, Elegante, Alto contraste, Franjas…). Elegir una la pone como **tema
   propio** de la canción: el tema principal no cambia y ya no la toca.
+  Vienen sin la leyenda del nombre y el autor (si la querés, Temas → Leyenda).
+- **Sin fondo** (abajo): todas las opciones sin su fondo, para la cámara o un
+  video. Si elegís así el tema principal u otro tuyo, queda como tema propio.
+- Si la canción tiene **fondo propio** (una imagen o un video), la galería lo
+  muestra detrás de cada opción, como va a salir. Sin fondo propio, lo que no
+  tiene fondo se ve a cuadros.
 - Se usa igual que la galería de los sermones: pasar el mouse para verla grande,
   clic para elegir, **Usar «…»** o doble clic para ponerla. Abajo de la vista
   grande, otras partes de la canción (verso, coro, puente). La marca **✓ Puesto**

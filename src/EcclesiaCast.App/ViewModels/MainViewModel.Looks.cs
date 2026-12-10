@@ -35,6 +35,15 @@ public partial class MainViewModel
             return;
 
         var themes = new SongThemes(_themes, _songs);
+        if (choice.Retouched)
+        {
+            // «Sin fondo» on the main theme, a shared one or the look it has:
+            // a theme of its own, since the shared theme itself is not changed.
+            NoteAction($"Poner «{choice.Name}» sin fondo en «{song.Title}»");
+            themes.SaveOwn(song, choice.Theme);
+            return;
+        }
+
         switch (choice.Kind)
         {
             case LookKind.MainTheme:
@@ -55,10 +64,44 @@ public partial class MainViewModel
     }
 
     /// <summary>
+    /// The sermon design editor (tanda I) on the sermon's design: the one it
+    /// wears, or else the first of the program. What is left is saved as the
+    /// sermon's own theme; the slides are dressed by whoever asked. Null when
+    /// it was cancelled.
+    /// </summary>
+    private SermonDesign? EditSermonDesign(Song song, IReadOnlyList<GallerySlide> slides)
+    {
+        var theme = ResolveSongTheme(song);
+        var start = SermonDesign.Of(theme) ?? SermonDesigns.All[0];
+        var design = _songDesigner.EditSermonDesign(new SermonDesignRequest
+        {
+            Title = $"Diseño del sermón «{song.Title}»",
+            Design = start,
+            Theme = theme,
+            Slides = slides,
+            Backdrop = SongBackdropFor(song),
+        });
+        if (design is null)
+            return null;
+
+        NoteAction($"Retocar el diseño del sermón «{song.Title}»");
+        new SongThemes(_themes, _songs).SaveOwn(song, design.ApplyTo(theme));
+        return design;
+    }
+
+    /// <summary>The title, points and verse of a sermon on the grid, for the design editor.</summary>
+    private IReadOnlyList<GallerySlide> DesignSlidesOnGrid(Song song)
+    {
+        var onGrid = Slides.Where(s => s.SectionId != 0 && !s.IsPage && !s.IsJump).ToList();
+        return GallerySlidesForDesign.Pick(onGrid.Select(s => (string?)s.Label).ToList(), i => onGrid[i].Slide,
+            ResolveSongTheme(song), song.Title);
+    }
+
+    /// <summary>
     /// The gallery from the main window (the song's «🎨 Tema» button, the
     /// right click): what is chosen is saved at once. A sermon's design also
     /// recolours and places the titles already written. «Retocar» opens the
-    /// theme editor on it afterwards.
+    /// theme editor on it afterwards (on a sermon, its design editor).
     /// </summary>
     private void ChooseLookFor(Song song)
     {
@@ -69,14 +112,16 @@ public partial class MainViewModel
             Choices = LookChoicesFor(song, null),
             Slides = GallerySlidesOnGrid(song, out var focus),
             Focus = focus,
+            Backdrop = SongBackdropFor(song),
         };
         if (_songDesigner.ChooseLook(request) is not { } answer)
             return;
 
         var choice = answer.Choice;
+        var before = SongSnapshot.Of(song);
+        var dressed = false;
         if (!choice.IsSaved)
         {
-            var before = SongSnapshot.Of(song);
             SaveChosenLook(song, choice);
             if (song.IsSermon && choice.Design is not null)
             {
@@ -86,18 +131,34 @@ public partial class MainViewModel
                     section.SetOverride(choice.Dress(over, over, section.Label));
                 }
 
-                RememberSongChange(before, "cambiar el diseño");
-                NoteAction($"Guardar el sermón «{song.Title}»");
-                _songs.Save(song);
+                dressed = true;
             }
         }
 
-        if (answer.Retouch)
+        if (answer.Retouch && song.IsSermon)
+        {
+            if (EditSermonDesign(song, DesignSlidesOnGrid(song)) is { } design)
+            {
+                foreach (var section in song.Sections)
+                    section.SetOverride(SermonSlides.Restyle(section.GetOverride(), section.Label, design));
+                dressed = true;
+            }
+        }
+        else if (answer.Retouch)
+        {
             _themeManager.ShowForSong(song);
+        }
+
+        if (dressed)
+        {
+            RememberSongChange(before, "cambiar el diseño");
+            NoteAction($"Guardar el sermón «{song.Title}»");
+            _songs.Save(song);
+        }
 
         ReloadSongKeepingPlace(song.Id);
         StatusText = answer.Retouch || choice.IsSaved
-            ? song.IsSermon ? "Tema del sermón actualizado." : "Tema de la canción actualizado."
+            ? song.IsSermon ? "Diseño del sermón actualizado." : "Tema de la canción actualizado."
             : choice.Kind switch
             {
                 LookKind.Design => $"El sermón tiene ahora el diseño «{choice.Name}».",

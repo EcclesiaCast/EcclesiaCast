@@ -18,4 +18,10 @@ public interface ISongDesigner
     /// looks) over whichever window asked. Null when it is closed without choosing.
     /// </summary>
     LookGalleryAnswer? ChooseLook(LookGalleryRequest request);
+
+    /// <summary>
+    /// The sermon design editor (tanda I): the title, points and verse slides
+    /// retouched one by one. The design as it was left, or null if cancelled.
+    /// </summary>
+    SermonDesign? EditSermonDesign(SermonDesignRequest request);
 }
