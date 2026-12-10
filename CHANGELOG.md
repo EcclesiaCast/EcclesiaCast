@@ -31,6 +31,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - **«Restablecer diapositiva»** en un sermón la devuelve a su formato (título, título y texto,
     puntos, versículo) con el diseño del sermón, sin borrar lo que escribiste.
   - **En la transmisión (OBS o vMix)** ahora sale también el título y la cita, no sólo el texto.
+  - **Estilo propio en la transmisión:** en Transmisión → Estilos de la transmisión… hay una
+    pestaña **Sermones**, como las de la Biblia y las canciones (las transiciones son las mismas
+    que las de las canciones). Y tienen su propia dirección para OBS, `/salida/sermones`.
+- **Elegir qué sale en la dirección general de la transmisión** (`/salida`). En Transmisión →
+  Salida para OBS o vMix… tildás qué querés ahí: Biblia, canciones, sermones, anuncios (texto
+  rápido, imágenes, videos, aviso al pie y cuenta regresiva) y placas. Así no hace falta pegar una
+  dirección para cada cosa. Al principio sale todo, como antes, y las direcciones separadas siguen
+  igual. La primera vez que abrís esa ventana, un aviso cuenta el cambio.
 - **Restaurar una copia sin perder lo que tenés.** Al restaurar elegís qué traer (canciones,
   sermones, Biblias, temas, playlists y cada pestaña de medios) y si se **suma** a tu biblioteca o
   la **reemplaza**. Sumar no borra nada: si algo de la copia ya está con el mismo nombre, te lo

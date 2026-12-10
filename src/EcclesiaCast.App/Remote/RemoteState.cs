@@ -124,6 +124,9 @@ public interface IRemoteHost
 /// its background, never the full path. <paramref name="CountdownStyle"/> is the look of the
 /// countdown while one is up, and <paramref name="CountdownBackdrop"/> («imagen», «video» or empty)
 /// says whether it carries a background, asked for at /api/cuenta-fondo.
+/// <paramref name="OverlayHidden"/>: the «aviso al pie» is sent only to be measured
+/// (the plate sits over it), not drawn: the page of the plates, or the one with
+/// everything when its announcements are unticked.
 /// </summary>
 public sealed record RemoteOutput(
     bool ShowText,
@@ -161,7 +164,8 @@ public sealed record RemoteOutput(
     string Layer = "",
     EcclesiaCast.Core.Presentation.CountdownStyle? CountdownStyle = null,
     string CountdownBackdrop = "",
-    string CountdownBackdropKey = "");
+    string CountdownBackdropKey = "",
+    bool OverlayHidden = false);
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page

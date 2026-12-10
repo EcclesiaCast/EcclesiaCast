@@ -25,6 +25,43 @@ public partial class BroadcastWindow : Window
         _settings = settings;
         _obsPinChanged = obsPinChanged;
         ShowAddresses();
+        ShowGeneral();
+
+        // 1.6.1: the first time after the update, what changed here.
+        Loaded += (_, _) =>
+        {
+            if (OneTimeNotice.ShouldShow(_settings, GeneralOutput.NoticeSeenKey))
+            {
+                Notice.Show(
+                    "Ahora podés elegir qué sale en la dirección general (/salida): la Biblia, las canciones, " +
+                    "los sermones, los anuncios y las placas. Se marca acá mismo, en «Qué sale en esta dirección», " +
+                    "y no hace falta pegar una dirección para cada cosa. Por defecto sale todo, como antes.\n\n" +
+                    "Las direcciones separadas siguen funcionando igual. Los sermones tienen la suya " +
+                    "(/salida/sermones) y su propio estilo en «Editar los estilos…».",
+                    "Novedades de la salida para OBS o vMix");
+            }
+        };
+    }
+
+    /// <summary>Ticks the boxes of what goes out at the general address.</summary>
+    private void ShowGeneral()
+    {
+        var general = GeneralOutputSettings.Current;
+        foreach (var box in GeneralPanel.Children.OfType<System.Windows.Controls.CheckBox>())
+        {
+            if (box.Tag is string name && Enum.TryParse<OutputChannel>(name, out var kind))
+                box.IsChecked = general.Includes(kind);
+        }
+    }
+
+    /// <summary>A box of «Qué sale en esta dirección»: saved at once, OBS shows it on its next poll.</summary>
+    private void General_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.CheckBox { Tag: string name } box
+            || !Enum.TryParse<OutputChannel>(name, out var kind))
+            return;
+
+        GeneralOutputSettings.Set(GeneralOutputSettings.Current.With(kind, box.IsChecked == true), _settings);
     }
 
     private void ShowAddresses()
