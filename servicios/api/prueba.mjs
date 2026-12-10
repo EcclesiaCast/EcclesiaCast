@@ -3,7 +3,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import contador, { validar, paisDe, nombreDePais, pedidoDeFondos, mejorArchivo, resumirPixabay, esVersionDePrueba,
+import contador, { validar, paisDe, nombreDePais, pedidoDeFondos, mejorArchivo, vistaPrevia, resumirPixabay, esVersionDePrueba,
   leerReleases, resumirWeb, descargasPorSemana, lunesDe, ultimoFinDeSemana, panelDatos, claveDelPedido } from "./worker.js";
 import { RELEASES, HITS, REFERENCIAS, ejemplo } from "./ejemplos.mjs";
 
@@ -154,6 +154,15 @@ assert.equal(mejorArchivo({ large: { url: "4k", width: 3840, height: 2160 }, med
 assert.equal(mejorArchivo({}), null);
 assert.equal(mejorArchivo(undefined), null);
 
+// La vista previa: el más chico que venga, nunca uno vacío.
+assert.equal(vistaPrevia({
+  large: { url: "4k", width: 3840, height: 2160 },
+  small: { url: "720", width: 1280, height: 720 },
+  tiny: { url: "360", width: 640, height: 360 },
+}), "360");
+assert.equal(vistaPrevia({ medium: { url: "hd", width: 1920 }, tiny: { url: "", width: 0 } }), "hd");
+assert.equal(vistaPrevia(undefined), undefined);
+
 const videos = resumirPixabay("videos", { totalHits: 100, hits: [
   { id: 1, duration: 12, pageURL: "p", user: "Ana", user_id: 7,
     videos: { medium: { url: "hd", width: 1920, height: 1080, thumbnail: "m.jpg" } } },
@@ -161,6 +170,7 @@ const videos = resumirPixabay("videos", { totalHits: 100, hits: [
 ]}, 1);
 assert.equal(videos.resultados.length, 1);
 assert.equal(videos.resultados[0].autor, "Ana");
+assert.equal(videos.resultados[0].vistaPrevia, "hd");
 assert.equal(videos.resultados[0].autorUrl, "https://pixabay.com/users/Ana-7/");
 assert.equal(videos.hayMas, true);
 

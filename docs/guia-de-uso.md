@@ -16,7 +16,8 @@ Si la barra de arriba te ocupa mucho lugar, la flechita **▴** de la izquierda 
 **Ver → Achicar la barra de arriba**) la deja finita, con los mismos botones.
 
 Al abrir el programa aparece una pantalla de carga con el logo y la versión,
-que se va sola cuando carga la ventana principal. La **primera vez** que se
+que se va sola cuando carga la ventana principal. La ventana abre **maximizada**;
+si la última vez la dejaste sin maximizar, abre con ese tamaño y en ese lugar. La **primera vez** que se
 abre, además, se muestra **Acerca de EcclesiaCast**: tocá **Aceptar** y sigue.
 No vuelve a aparecer, pero lo podés abrir cuando quieras en **Ayuda → Acerca de
 EcclesiaCast**.
@@ -281,8 +282,15 @@ En la barra **MEDIOS**, abajo:
 > el mismo dos canciones seguidas. Si en medio de una canción aplicás un fondo
 > a mano, se respeta hasta la canción siguiente. Sólo entran los medios
 > marcados como *Fondo*: los de *Primer plano* taparían la letra.
-- Un video de **YouTube** recién agregado **entra sin sonido**, para que nada suene de golpe:
-  tocá **🔇 Sin sonido** debajo del EN VIVO para que suene (el video lo recuerda).
+- Un video de **YouTube** recién agregado para reproducir por internet **entra sin sonido**,
+  para que nada suene de golpe: tocá **🔇 Sin sonido** debajo del EN VIVO para que suene (el
+  video lo recuerda). La copia **descargada** sí entra con sonido (salvo que la pestaña esté
+  silenciada).
+- **Buscar fondos en Pixabay.** El botón **🎞 Fondos** de la barra de medios (o el menú
+  Fondos → «Buscar fondos en Pixabay…») busca videos y fotos de fondo que se pueden usar
+  gratis. **Dejá el mouse sobre un video** y se reproduce un poco, sin sonido, para ver cómo
+  se mueve; al sacarlo vuelve la miniatura. Elegís los que quieras con un clic y **Bajar los
+  elegidos** los trae a la pestaña que digas. Los que ya tenés aparecen marcados.
 - **Videos de YouTube.** Con **▶ YouTube** los buscás dentro del programa, y con **🔗**
   pegás el link de uno. Al sumarlos elegís **🌐 Reproducir por internet** o
   **💾 Descargar para usar sin internet**. Ojo: un video pasado por internet **puede mostrar

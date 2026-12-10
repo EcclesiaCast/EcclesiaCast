@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -22,7 +23,8 @@ public sealed record PixabayHit(
     [property: JsonPropertyName("autor")] string? Author,
     [property: JsonPropertyName("autorUrl")] string? AuthorUrl,
     [property: JsonPropertyName("paginaUrl")] string? PageUrl,
-    [property: JsonPropertyName("archivo")] PixabayFile? File)
+    [property: JsonPropertyName("archivo")] PixabayFile? File,
+    [property: JsonPropertyName("vistaPrevia")] string? Preview = null)
 {
     public bool IsVideo => Kind == "video";
 
@@ -41,7 +43,7 @@ public sealed record PixabayPage(
 /// addresses the program accepts to download from, and the file name each
 /// one gets in the library.
 /// </summary>
-public static class PixabayBackgrounds
+public static partial class PixabayBackgrounds
 {
     /// <summary>What the search window shows under the results, as Pixabay asks.</summary>
     public const string Credit = "Fotos y videos de Pixabay";
@@ -87,6 +89,26 @@ public static class PixabayBackgrounds
             return null;
         }
     }
+
+    /// <summary>
+    /// The small video played while the mouse is on a result: the one our service
+    /// names, or else the same file at Pixabay's smallest size («…_tiny.mp4»;
+    /// answers kept 24 hours by the service do not name it yet). Null for a
+    /// photo, or when the address is not Pixabay's. Never the file that is
+    /// downloaded: a few seconds of preview must not cost the whole video.
+    /// </summary>
+    public static string? PreviewUrl(PixabayHit hit)
+    {
+        if (!hit.IsVideo || hit.File?.Url is not { } file || !IsPixabayAddress(file))
+            return null;
+
+        var preview = IsPixabayAddress(hit.Preview) ? hit.Preview! : SizeSuffix().Replace(file, "_tiny.mp4");
+        return string.Equals(preview, file, StringComparison.OrdinalIgnoreCase) ? null : preview;
+    }
+
+    /// <summary>«…-12345_large.mp4»: the size Pixabay puts at the end of its video files.</summary>
+    [GeneratedRegex(@"_(large|medium|small)\.mp4(?=$|\?)", RegexOptions.IgnoreCase)]
+    private static partial Regex SizeSuffix();
 
     /// <summary>
     /// Only files from Pixabay are downloaded, over https: an answer that

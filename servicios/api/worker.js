@@ -185,6 +185,17 @@ export function mejorArchivo(tamanos) {
   return a ? { url: a.url, ancho: a.width, alto: a.height, miniatura: a.thumbnail } : null;
 }
 
+/**
+ * El video chico para la vista previa al pasar el mouse por un resultado: el
+ * más angosto que venga (casi siempre «tiny», 640 o 960 de ancho). Así el
+ * programa no baja el archivo grande sólo para mostrar unos segundos.
+ */
+export function vistaPrevia(tamanos) {
+  const todos = Object.values(tamanos ?? {}).filter((a) => a && a.url && a.width);
+  todos.sort((a, b) => a.width - b.width);
+  return todos[0]?.url;
+}
+
 const autorUrl = (x) => (x.user && x.user_id ? `https://pixabay.com/users/${encodeURIComponent(x.user)}-${x.user_id}/` : undefined);
 
 /** Lo que devuelve Pixabay, con sólo lo que el programa necesita. */
@@ -203,6 +214,7 @@ export function resumirPixabay(tipo, datos, pagina = 1) {
       return {
         id: x.id, tipo: "video", ancho: archivo?.ancho ?? 0, alto: archivo?.alto ?? 0, duracion: x.duration,
         miniatura: archivo?.miniatura, autor: x.user, autorUrl: autorUrl(x), paginaUrl: x.pageURL,
+        vistaPrevia: vistaPrevia(x.videos),
         archivo: archivo ? { url: archivo.url, ancho: archivo.ancho, alto: archivo.alto } : null,
       };
     })

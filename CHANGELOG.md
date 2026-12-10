@@ -43,6 +43,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   encuentra imágenes, videos o música, elegís una carpeta o un pendrive y EcclesiaCast los busca
   por su nombre, también en las carpetas que tenga adentro. Sirve para las copias viejas y para
   cuando movés tus archivos de lugar.
+- **Pixabay: vista previa de los videos.** Al dejar el mouse sobre un video encontrado, se
+  reproduce sin sonido en la misma tarjeta; al sacarlo vuelve la miniatura. Usa la versión chica
+  que da Pixabay (unos pocos MB, no el video entero) y no escribe nada en el disco. Con internet
+  lento queda la miniatura hasta que llega.
 
 ### Corregido
 
@@ -58,8 +62,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **Ya no se cierra al buscar fondos en Pixabay** cuando no puede escribir en el disco: las
   miniaturas (también las de YouTube) se bajan a memoria. Si queda poco espacio, el programa avisa
   al abrirse y antes de bajar un fondo.
-- **En pantallas chicas (1366×768, o con Windows al 125 %) la ventana abre maximizada,** con
-  minimizar y cerrar a la vista.
+- **La ventana principal abre maximizada.** Si la última vez la dejaste sin maximizar, abre con
+  el tamaño y en el lugar que tenía (si sigue entrando en la pantalla; si no, centrada o
+  maximizada). En pantallas chicas (1366×768, o con Windows al 125 %) minimizar y cerrar quedan
+  siempre a la vista.
+- **Un video bajado de YouTube ahora suena.** El video de YouTube por internet entra sin sonido
+  (para que nada suene de golpe), y la copia descargada heredaba ese silencio. Ahora la copia
+  entra con sonido; si la pestaña está silenciada, sigue sin sonar. Los que bajaste antes se
+  arreglan con **🔇 Sin sonido** debajo del EN VIVO o en sus Propiedades.
 - **La playlist no se vuelve a plegar sola** si la abrís con la Biblia en grilla.
 - **El historial de versículos guarda también los que proyectás con un clic.** Con las flechas,
   entran los que quedan en pantalla unos segundos.
