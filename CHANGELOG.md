@@ -20,9 +20,23 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     derecho del sermón y abren lo mismo. Las diapositivas que agregues después salen con el mismo
     diseño.
   - **Versículos de la Biblia:** «➕ Diapositiva» → «Versículos de la Biblia…». Escribís el pasaje
-    («Juan 2:3-7») y sale una diapositiva por versículo, o de a dos o tres juntos. Si el pasaje no
-    existe, te dice por qué («Salmos tiene 150 capítulos: no hay capítulo 170») y te deja
-    corregirlo.
+    («Juan 2:3-7»), cuántos versículos van en cada diapositiva y su formato: **el del sermón** (su
+    diseño, con la cita en un cuadro aparte) o **el de la Biblia** (como se proyecta desde la
+    pestaña Biblia, con su tema y la cita abajo). Si el pasaje no existe, te dice por qué («Salmos
+    tiene 150 capítulos: no hay capítulo 170») y te deja corregirlo.
+  - **Los versículos, adentro del editor del sermón:** la pestaña «Versículos» (a la derecha, al
+    lado de Texto y Caja) muestra cada pasaje con sus diapositivas. Desde ahí corregís el texto de
+    uno, sacás un pasaje o una diapositiva, agregás otro pasaje y lo extendés: «＋1 antes»,
+    «＋1 después» o «Extender…», donde escribís el pasaje como lo querés (de «Juan 2:3-7» a
+    «Juan 2:1-10»). El formato del pasaje se cambia ahí mismo, entre el del sermón y el de la
+    Biblia, sin perder el texto que corregiste. Los versículos agregados con la prueba anterior
+    también aparecen.
+  - **Copiar el formato de una diapositiva a otras del mismo tipo** (un título a otro título, un
+    versículo a otro versículo, unos puntos a otros puntos): clic derecho → «Copiar formato» y
+    después «Pegar formato» o «Pegar formato en todas las de…», en la grilla y en la lista de
+    diapositivas del editor. Pasan los cuadros, la letra, los colores y los lugares; lo escrito no
+    se toca. En el editor del sermón, «Aplicar formato a las de este tipo» hace lo mismo con la
+    diapositiva elegida.
   - **Viñetas y números:** «• Viñetas» y «1. Números» ponen o sacan la marca; escribiendo, Enter
     agrega la siguiente.
   - **Un punto como diapositiva de título:** clic derecho en la diapositiva → «Separar un punto

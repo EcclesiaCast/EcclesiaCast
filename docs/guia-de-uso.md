@@ -147,10 +147,35 @@ y abre el editor, ya con la diapositiva del título.
   formato: un título a título, un versículo a versículo, unos puntos a puntos,
   con los cuadros en su lugar y el diseño del sermón. Lo que escribiste queda.
 - **Versículos de la Biblia:** **➕ Diapositiva** → **Versículos de la Biblia…**.
-  Escribí el pasaje (por ejemplo `Juan 2:3-7`) y cuántos versículos van en cada
-  diapositiva: uno por diapositiva, o de a dos o tres juntos. Cada una lleva la
-  cita abajo. Si el pasaje no existe, la ventana te dice por qué (por ejemplo
-  «Salmos tiene 150 capítulos: no hay capítulo 170») y te deja corregirlo.
+  Escribí el pasaje (por ejemplo `Juan 2:3-7`), cuántos versículos van en cada
+  diapositiva (uno por diapositiva, o de a dos o tres juntos) y su formato:
+  - **El del sermón:** con el diseño del sermón y la cita en un cuadro aparte,
+    abajo.
+  - **El de la Biblia:** como se proyecta desde la pestaña Biblia, con el tema de
+    la Biblia (letra, fondo y la cita donde la pone ese tema).
+
+  Si el pasaje no existe, la ventana te dice por qué (por ejemplo «Salmos tiene
+  150 capítulos: no hay capítulo 170») y te deja corregirlo.
+- **Los versículos en el editor del sermón:** la pestaña **Versículos** (a la
+  derecha, al lado de **Texto** y **Caja**) lista cada pasaje y, debajo, sus
+  diapositivas. Elegí una para verla en el lienzo.
+  - **✏ Corregir el texto** (o doble clic en el lienzo) para cambiar lo que dice.
+  - **🗑 Sacar** saca el pasaje entero, o sólo la diapositiva si elegiste una.
+  - **➕ Agregar pasaje…** suma otro, después de la diapositiva elegida.
+  - **＋1 antes** y **＋1 después** suman un versículo de cada lado. **Extender…**
+    te deja escribir el pasaje como lo querés: de `Juan 2:3-7` a `Juan 2:1-10`
+    suma dos antes y tres después (y si lo achicás, saca las diapositivas que
+    quedan afuera). Los versículos nuevos salen como el resto del pasaje.
+  - **Formato del pasaje:** **El del sermón** o **El de la Biblia**. Se rehacen
+    las diapositivas del pasaje; el texto que corregiste queda.
+- **Copiar el formato** de una diapositiva a otras del mismo tipo: un título a
+  otro título, un versículo a otro versículo, unos puntos a otros puntos. Clic
+  derecho → **Copiar formato**, y en la otra **Pegar formato** (o **Pegar formato
+  en todas las de…**). Está en la grilla y en la lista de diapositivas del
+  editor, y se puede copiar en uno y pegar en el otro. Pasan los cuadros, la
+  letra, los colores y los lugares; lo escrito no se toca. En el editor,
+  **Aplicar formato a las de este tipo** (abajo) pasa el de la diapositiva
+  elegida a todas las de su tipo.
 - **Viñetas y números:** **• Viñetas** y **1. Números** los ponen o los sacan en
   los renglones elegidos. Escribiendo, **Enter** agrega el siguiente y **Enter**
   en uno vacío termina la lista.

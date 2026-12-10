@@ -26,4 +26,12 @@ public interface ITextPrompt
     /// </summary>
     (string First, string Second)? AskTwo(
         string title, string firstLabel, string firstValue, string secondLabel, string secondValue);
+
+    /// <summary>
+    /// «Versículos de la Biblia…»: a passage and, with
+    /// <paramref name="withOptions"/>, how many verses on each slide and their
+    /// look. <paramref name="problemOf"/> says why a passage cannot be used
+    /// (null when it can); the window stays open until it can. Null if cancelled.
+    /// </summary>
+    VersesRequest? AskVerses(string title, string message, VersesRequest start, bool withOptions, Func<string, string?> problemOf);
 }

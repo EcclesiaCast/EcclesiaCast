@@ -1,0 +1,217 @@
+using System.Text.RegularExpressions;
+using EcclesiaCast.Core.Bible;
+using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Themes;
+
+namespace EcclesiaCast.Core.Songs;
+
+/// <summary>
+/// One passage of a sermon as the editor lists it: «Juan 2:3-7», the slides
+/// that show it (their places in the sermon, in order), how many verses go
+/// on each and how they look.
+/// </summary>
+public sealed record SermonPassage(
+    string Key,
+    int BookNumber,
+    string BookName,
+    int Chapter,
+    int First,
+    int Last,
+    int PerSlide,
+    VerseLook Look,
+    string? Version,
+    IReadOnlyList<int> Slides)
+{
+    public string Reference => First == Last
+        ? $"{BookName} {Chapter}:{First}"
+        : $"{BookName} {Chapter}:{First}-{Last}";
+
+    /// <summary>Where verses added before the passage go: in the place of its first slide.</summary>
+    public int StartsAt => Slides[0];
+
+    /// <summary>Where verses added after the passage go: right after its last slide.</summary>
+    public int EndsAfter => Slides[^1] + 1;
+
+    /// <summary>The same chapter with <paramref name="before"/> verses more at the start and <paramref name="after"/> at the end.</summary>
+    public BibleReference Widened(int before, int after) =>
+        new(BookNumber, Chapter, Math.Max(1, First - Math.Max(0, before)), Last + Math.Max(0, after));
+}
+
+/// <summary>
+/// What changing a passage to another range of the same chapter means: the
+/// verses to fetch and put before it and after it, and the slides left with
+/// no verse inside the new range.
+/// </summary>
+public sealed record PassageChange(BibleReference? Before, BibleReference? After, IReadOnlyList<int> Remove)
+{
+    public bool IsNothing => Before is null && After is null && Remove.Count == 0;
+}
+
+/// <summary>
+/// The verses of a sermon as passages: making their slides in one look or the
+/// other, listing them, changing a passage's range and changing its look
+/// without losing what was written on them.
+/// </summary>
+public static partial class SermonVerses
+{
+    /// <summary>The verse number used for «to the end of the chapter».</summary>
+    public const int EndOfChapter = 999;
+
+    /// <summary>A key for a new passage, shared by all its slides.</summary>
+    public static string NewKey() => Guid.NewGuid().ToString("N")[..10];
+
+    /// <summary>
+    /// The design of one verse slide: in the sermon's look, the format
+    /// «Versículo» with <paramref name="reference"/> (or the verses') in its
+    /// box; in the Bible's look, nothing but the verses, since the Bible
+    /// theme draws it and the reference goes as its caption.
+    /// </summary>
+    public static SlideOverride Dress(SlideVerses verses, string color, SermonDesign? design = null, string? reference = null)
+    {
+        if (verses.Look == VerseLook.Bible)
+            return new SlideOverride(Verses: verses);
+
+        var over = SermonSlides.Create(SermonFormat.Verse, color, design: design).GetOverride()!;
+        var box = over.TextBoxes[0] with { Text = string.IsNullOrWhiteSpace(reference) ? verses.Reference : reference };
+        return over with { Boxes = [box], Verses = verses };
+    }
+
+    /// <summary>
+    /// The caption a verse slide in the Bible's look carries, as the Bible
+    /// tab writes it: «Juan 2:3-4», and the version after it when the Bible
+    /// theme shows it. Null for any other slide.
+    /// </summary>
+    public static string? CaptionOf(SlideOverride? over, bool showVersion)
+    {
+        if (over?.Verses is not { Look: VerseLook.Bible } verses)
+            return null;
+        return showVersion && !string.IsNullOrWhiteSpace(verses.Version)
+            ? $"{verses.Reference} · {verses.Version}"
+            : verses.Reference;
+    }
+
+    /// <summary>
+    /// A verse slide in the other look. Its words are not here (they are the
+    /// slide's text, which stays); a reference corrected by hand goes along
+    /// into the sermon's box. Anything that is not a verse slide, or is
+    /// already in that look, comes back as it was.
+    /// </summary>
+    public static SlideOverride? Relook(SlideOverride? current, VerseLook look, string color, SermonDesign? design = null)
+    {
+        if (current?.Verses is not { } verses || verses.Look == look)
+            return current;
+
+        var reference = current.TextBoxes.FirstOrDefault()?.Text;
+        return Dress(verses with { Look = look }, color, design, reference);
+    }
+
+    /// <summary>The passages of a sermon, in the order their first slides come.</summary>
+    public static IReadOnlyList<SermonPassage> Passages(IReadOnlyList<SlideOverride?> overrides)
+    {
+        var groups = new List<(string Key, List<int> Slides)>();
+        for (var i = 0; i < overrides.Count; i++)
+        {
+            if (overrides[i]?.Verses is not { } verses)
+                continue;
+            var group = groups.FirstOrDefault(g => g.Key == verses.Passage);
+            if (group.Slides is null)
+                groups.Add((verses.Passage, [i]));
+            else
+                group.Slides.Add(i);
+        }
+
+        return groups.Select(g =>
+        {
+            var all = g.Slides.Select(i => overrides[i]!.Verses!).ToList();
+            var first = all[0];
+            return new SermonPassage(g.Key, first.BookNumber, first.BookName, first.Chapter,
+                all.Min(v => v.First), all.Max(v => v.Last), first.PerSlide, first.Look, first.Version, g.Slides);
+        }).ToList();
+    }
+
+    /// <summary>
+    /// Going from a passage to <paramref name="wanted"/>: null when it is
+    /// another book or chapter (that is a new passage, not this one).
+    /// «Juan 2» alone means the whole chapter.
+    /// </summary>
+    public static PassageChange? Change(SermonPassage passage, IReadOnlyList<SlideOverride?> overrides, BibleReference wanted)
+    {
+        if (wanted.BookNumber != passage.BookNumber || wanted.Chapter != passage.Chapter)
+            return null;
+
+        var start = wanted.VerseStart ?? 1;
+        var end = wanted.VerseStart is null ? EndOfChapter : wanted.VerseEnd ?? start;
+
+        var before = start < passage.First
+            ? new BibleReference(passage.BookNumber, passage.Chapter, start, passage.First - 1)
+            : null;
+        var after = end > passage.Last
+            ? new BibleReference(passage.BookNumber, passage.Chapter, passage.Last + 1, end)
+            : null;
+
+        // A slide goes only when none of its verses is left; one half inside stays.
+        var remove = passage.Slides
+            .Where(i => overrides[i]?.Verses is { } v && (v.Last < start || v.First > end))
+            .ToList();
+
+        return new PassageChange(before, after, remove);
+    }
+
+    /// <summary>
+    /// Verse slides made before the passages were kept (the 1.6.1 tests) only
+    /// have their reference written in the box: «Juan 2:3-4». They are read
+    /// back from it, and the ones in a row of the same chapter, one after the
+    /// other, become one passage. Anything else is left as it was.
+    /// </summary>
+    public static IReadOnlyList<SlideOverride?> Adopt(IReadOnlyList<string> labels, IReadOnlyList<SlideOverride?> overrides)
+    {
+        var result = overrides.ToList();
+        SlideVerses? previous = null;
+        var previousIndex = -2;
+
+        for (var i = 0; i < result.Count; i++)
+        {
+            var over = result[i];
+            if (over is null || over.Verses is not null || SermonSlides.FormatOf(labels[i]) != SermonFormat.Verse
+                || ReadReference(over.TextBoxes.FirstOrDefault()?.Text) is not { } read)
+            {
+                continue;
+            }
+
+            var count = read.Last - read.First + 1;
+            var joins = previous is not null && previousIndex == i - 1
+                        && previous.BookNumber == read.BookNumber && previous.Chapter == read.Chapter
+                        && read.First == previous.Last + 1;
+            var verses = joins
+                ? previous! with { First = read.First, Last = read.Last }
+                : read with { Passage = NewKey(), PerSlide = count };
+
+            result[i] = over with { Verses = verses };
+            previous = verses;
+            previousIndex = i;
+        }
+
+        return result;
+    }
+
+    [GeneratedRegex(@"^\s*(?<book>.+?)\s+(?<chapter>\d{1,3})\s*:\s*(?<first>\d{1,3})(?:\s*-\s*(?<last>\d{1,3}))?\s*$")]
+    private static partial Regex WrittenReference();
+
+    private static SlideVerses? ReadReference(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text) || WrittenReference().Match(text) is not { Success: true } match)
+            return null;
+
+        var name = match.Groups["book"].Value.Trim();
+        if (BibleBookCatalog.FindByName(name) is not { } book)
+            return null;
+
+        var chapter = int.Parse(match.Groups["chapter"].Value);
+        var first = int.Parse(match.Groups["first"].Value);
+        var last = match.Groups["last"].Success ? int.Parse(match.Groups["last"].Value) : first;
+        if (chapter <= 0 || first <= 0 || last < first)
+            return null;
+
+        return new SlideVerses(string.Empty, book.Number, name, chapter, first, last);
+    }
+}

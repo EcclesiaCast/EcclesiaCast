@@ -38,4 +38,13 @@ public sealed class TextPromptService : ITextPrompt
         window.AddSecondField(secondLabel, secondValue);
         return window.ShowDialog() == true ? (window.Value, window.SecondValue) : null;
     }
+
+    public VersesRequest? AskVerses(string title, string message, VersesRequest start, bool withOptions, Func<string, string?> problemOf)
+    {
+        // Over the sermon editor when it is asked from there.
+        var app = System.Windows.Application.Current;
+        var owner = app.Windows.OfType<System.Windows.Window>().FirstOrDefault(w => w.IsActive) ?? app.MainWindow;
+        var window = new VersesPromptWindow(title, message, start, withOptions, problemOf) { Owner = owner };
+        return window.ShowDialog() == true ? window.Answer : null;
+    }
 }

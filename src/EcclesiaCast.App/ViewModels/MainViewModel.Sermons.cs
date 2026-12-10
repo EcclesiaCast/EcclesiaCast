@@ -176,8 +176,9 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>
-    /// Asks for a passage («Juan 2:3-7») and how many verses go on each slide,
-    /// and adds the slides after <paramref name="after"/> (or at the end).
+    /// Asks for a passage («Juan 2:3-7»), how many verses go on each slide and
+    /// their look (the sermon's or the Bible's), and adds the slides after
+    /// <paramref name="after"/> (or at the end).
     /// </summary>
     public void AddVersesFromBible(SlideItemViewModel? after)
     {
@@ -189,45 +190,43 @@ public sealed partial class MainViewModel
             return;
         }
 
-        // A passage that is not there is asked again, saying why, with what was written.
-        const string passageLabel = "Pasaje (por ejemplo Juan 2:3-7 o Salmo 23):";
-        var label = passageLabel;
-        var passage = string.Empty;
-        var perSlideText = "1";
-        IReadOnlyList<BibleVerseResult> verses;
-        while (true)
+        if (_textPrompt.AskVerses("Versículos de la Biblia", PassageQuestion, _lastVersesRequest, true, PassageProblem)
+            is not { } asked
+            || ParseReference(asked.Passage) is not { } reference)
         {
-            var asked = _textPrompt.AskTwo("Versículos de la Biblia", label, passage,
-                "Versículos por diapositiva (1 = una por versículo, 2 = de a dos…):", perSlideText);
-            if (asked is not { } answer || string.IsNullOrWhiteSpace(answer.First))
-                return;
-            (passage, perSlideText) = answer;
-
-            string problem;
-            if (ParseReference(passage) is not { } reference)
-            {
-                problem = "No entendí ese pasaje. Escribilo como «Juan 2:3-7».";
-            }
-            else
-            {
-                verses = BibleTextCleaner.WithoutHiddenTitles(_bibles.GetPassage(PrimaryVersion.Id, reference), ShowSelahAndTitles);
-                if (verses.Count > 0)
-                    break;
-                problem = ExplainMissingPassage(PrimaryVersion.Id, reference);
-            }
-
-            StatusText = problem;
-            label = $"{problem}\n\n{passageLabel}";
+            return;
         }
 
-        var perSlide = int.TryParse(perSlideText.Trim(), out var n) ? n : 1;
+        _lastVersesRequest = asked with { Passage = string.Empty };
         var theme = ResolveSongTheme(song);
-        var slides = SermonSlides.FromVerses(verses, perSlide, theme.TextColor, DesignOf(song));
+        var slides = SermonSlides.FromVerses(VersesOf(reference), asked.PerSlide, theme.TextColor, DesignOf(song),
+            asked.Look, PrimaryVersion.Abbreviation);
         InsertSermonSlides(song, after, slides, "agregar versículos de la Biblia");
         StatusText = slides.Count == 1
             ? "Se agregó 1 diapositiva con el versículo."
             : $"Se agregaron {slides.Count} diapositivas con los versículos.";
     }
+
+    private const string PassageQuestion = "Pasaje (por ejemplo Juan 2:3-7 o Salmo 23):";
+
+    /// <summary>What the last «Versículos de la Biblia…» chose, so the next one starts there.</summary>
+    private VersesRequest _lastVersesRequest = new(string.Empty);
+
+    /// <summary>Why a typed passage cannot be used («Salmos tiene 150 capítulos…»), or null when it can.</summary>
+    private string? PassageProblem(string passage)
+    {
+        if (PrimaryVersion is null)
+            return "No hay una Biblia instalada.";
+        if (ParseReference(passage) is not { } reference)
+            return "No entendí ese pasaje. Escribilo como «Juan 2:3-7».";
+        return VersesOf(reference).Count > 0 ? null : ExplainMissingPassage(PrimaryVersion.Id, reference);
+    }
+
+    /// <summary>The verses of a passage in the Bible in use, cleaned as the Bible tab shows them.</summary>
+    private IReadOnlyList<BibleVerseResult> VersesOf(BibleReference reference) =>
+        PrimaryVersion is null
+            ? []
+            : BibleTextCleaner.WithoutHiddenTitles(_bibles.GetPassage(PrimaryVersion.Id, reference), ShowSelahAndTitles);
 
     /// <summary>Puts ready-made slides after one (or at the end) and saves the sermon.</summary>
     private void InsertSermonSlides(Song song, SlideItemViewModel? after, IReadOnlyList<SongSection> added, string what)
@@ -302,6 +301,31 @@ public sealed partial class MainViewModel
                 return ResolveSongTheme(song);
             },
         };
+
+        if (PrimaryVersion is not null)
+        {
+            look = new SermonLook
+            {
+                StartWith = look.StartWith,
+                ChooseDesign = look.ChooseDesign,
+                EditTheme = look.EditTheme,
+                BibleTheme = DefaultBibleTheme,
+                Version = PrimaryVersion.Abbreviation,
+                AskVerses = (title, message, start, withOptions) =>
+                {
+                    // A new passage starts with what the last one chose.
+                    if (withOptions && string.IsNullOrEmpty(start.Passage))
+                        start = _lastVersesRequest;
+                    var asked = _textPrompt.AskVerses(title, message, start, withOptions, PassageProblem);
+                    if (asked is not null && withOptions)
+                        _lastVersesRequest = asked with { Passage = string.Empty };
+                    return asked;
+                },
+                ReadPassage = ParseReference,
+                GetVerses = VersesOf,
+            };
+        }
+
         return look;
     }
 

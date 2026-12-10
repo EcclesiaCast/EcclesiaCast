@@ -1,3 +1,5 @@
+using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
 
@@ -35,4 +37,28 @@ public sealed class SermonLook
 
     /// <summary>The theme editor was opened: the sermon's theme may have changed even if the editor is cancelled.</summary>
     public bool ThemeChanged { get; set; }
+
+    // ── Versículos de la Biblia ──────────────────────────────────
+
+    /// <summary>The Bible's theme, for the verses in the Bible's look. Null when there is no Bible.</summary>
+    public SlideTheme? BibleTheme { get; init; }
+
+    /// <summary>The abbreviation of the Bible in use («RVR»), for the caption of the verses in the Bible's look.</summary>
+    public string? Version { get; init; }
+
+    /// <summary>
+    /// Asks for a passage (title, message, what the window starts with, and
+    /// whether it also asks the verses per slide and the look). It does not
+    /// close on a passage that is not there: it says why. Null if cancelled.
+    /// </summary>
+    public Func<string, string, VersesRequest, bool, VersesRequest?>? AskVerses { get; init; }
+
+    /// <summary>A passage as typed, read with the names of the Bible in use; null if it is not one.</summary>
+    public Func<string, BibleReference?>? ReadPassage { get; init; }
+
+    /// <summary>The verses of a passage in the Bible in use, as they are shown (empty when there are none).</summary>
+    public Func<BibleReference, IReadOnlyList<BibleVerseResult>>? GetVerses { get; init; }
+
+    /// <summary>Verses can be added from the editor: there is a Bible to take them from.</summary>
+    public bool HasBible => AskVerses is not null && ReadPassage is not null && GetVerses is not null;
 }

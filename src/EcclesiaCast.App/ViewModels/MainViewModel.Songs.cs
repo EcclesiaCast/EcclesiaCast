@@ -203,15 +203,27 @@ public sealed partial class MainViewModel
             : $"{SelectedSong.Title} — {SelectedSong.Artist}";
         GridTitle = caption;
         var sermon = SelectedSong.IsSermon;
+        SlideTheme? bibleTheme = null;
 
         foreach (var section in SelectedSong.Sections)
         {
+            // A sermon's verse in the Bible's look is drawn as the Bible tab
+            // draws it: the Bible theme, with the reference as its caption.
+            var over = section.GetOverride();
+            var slideTheme = theme;
+            var slideCaption = sermon ? null : caption;
+            if (sermon && over?.Verses is { Look: VerseLook.Bible })
+            {
+                slideTheme = bibleTheme ??= DefaultBibleTheme;
+                slideCaption = SermonVerses.CaptionOf(over, slideTheme.ShowVersionName);
+            }
+
             foreach (var piece in SlideSplitter.Split(section.Text, sermon ? 0 : SongMaxLines))
             {
                 Slides.Add(new SlideItemViewModel(
                     Slides.Count,
                     section.Label,
-                    new SlideContent(piece, sermon ? null : caption, Theme: theme, Override: section.GetOverride()),
+                    new SlideContent(piece, slideCaption, Theme: slideTheme, Override: over),
                     sectionId: section.Id)
                 {
                     CardText = sermon ? SermonSlides.CardText(piece, section.GetOverride()) : null,

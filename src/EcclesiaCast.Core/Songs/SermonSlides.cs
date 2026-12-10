@@ -100,22 +100,27 @@ public static class SermonSlides
     /// <summary>
     /// One verse slide for every <paramref name="perSlide"/> verses of the
     /// passage (two or three together make a longer slide), each with its
-    /// reference in the box under the words.
+    /// reference in the box under the words. In the Bible's
+    /// <paramref name="look"/> they are drawn as the Bible tab draws them
+    /// instead. Every slide remembers the passage (<paramref name="passage"/>,
+    /// a new one if none is given) so the sermon editor can list and extend it.
     /// </summary>
     public static IReadOnlyList<SongSection> FromVerses(
-        IReadOnlyList<BibleVerseResult> verses, int perSlide, string color, SermonDesign? design = null)
+        IReadOnlyList<BibleVerseResult> verses, int perSlide, string color, SermonDesign? design = null,
+        VerseLook look = VerseLook.Sermon, string? version = null, string? passage = null)
     {
         perSlide = Math.Clamp(perSlide, 1, 10);
+        passage ??= SermonVerses.NewKey();
         var slides = new List<SongSection>();
 
         foreach (var group in verses.Chunk(perSlide))
         {
-            var slide = Create(SermonFormat.Verse, color, design: design);
-            slide.Text = string.Join(' ', group.Select(v => v.Text.Trim()));
+            var first = group[0];
+            var tag = new SlideVerses(passage, first.BookNumber, first.BookName, first.Chapter,
+                first.Verse, group[^1].Verse, perSlide, look, version);
 
-            var over = slide.GetOverride()!;
-            var box = over.TextBoxes[0] with { Text = Reference(group) };
-            slide.SetOverride(over with { Boxes = [box] });
+            var slide = new SongSection { Label = "Versículo", Text = string.Join(' ', group.Select(v => v.Text.Trim())) };
+            slide.SetOverride(SermonVerses.Dress(tag, color, design, Reference(group)));
             slides.Add(slide);
         }
 
@@ -197,6 +202,10 @@ public static class SermonSlides
     /// </summary>
     public static SlideOverride? Restore(string? label, SlideOverride? current, string color, SermonDesign? design = null)
     {
+        // A verse in the Bible's look goes back to the Bible theme as it is.
+        if (current?.Verses is { Look: VerseLook.Bible } bible)
+            return new SlideOverride(Verses: bible);
+
         if (FormatOf(label) is not { } format || Create(format, color, design: design).GetOverride() is not { } fresh)
             return null;
 
@@ -205,7 +214,7 @@ public static class SermonSlides
             .Select((box, i) => i < old.Count && !string.IsNullOrWhiteSpace(old[i].Text) ? box with { Text = old[i].Text } : box)
             .Concat(old.Skip(fresh.TextBoxes.Count))
             .ToList();
-        return fresh with { Boxes = boxes.Count == 0 ? null : boxes };
+        return fresh with { Boxes = boxes.Count == 0 ? null : boxes, Verses = current?.Verses };
     }
 
     /// <summary>
@@ -216,6 +225,10 @@ public static class SermonSlides
     {
         var parts = (over?.TextBoxes ?? []).Select(b => (b.Y, b.Text)).ToList();
         parts.Add((over?.BoxY ?? 0, main));
+
+        // In the Bible's look the reference is the caption, under the words.
+        if (over?.Verses is { Look: VerseLook.Bible } verses)
+            parts.Add((double.MaxValue, verses.Reference));
         return string.Join('\n', parts
             .Where(p => !string.IsNullOrWhiteSpace(p.Text))
             .OrderBy(p => p.Y)

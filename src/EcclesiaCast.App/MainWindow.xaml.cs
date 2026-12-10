@@ -2271,6 +2271,31 @@ public partial class MainWindow : Window
             menu.Items.Add(separate);
         }
 
+        // The format goes only to a slide of the same kind: a title to a title, a verse to a verse.
+        menu.Items.Add(new Separator());
+        Add("Copiar formato", vm.CopySlideFormatCommand);
+        var fits = vm.CanPasteFormatOn(slide);
+        var kind = SlideFormatClipboard.KindName;
+        menu.Items.Add(new MenuItem
+        {
+            Header = new TextBlock
+            {
+                Text = kind is null ? "Pegar formato" : fits ? $"Pegar formato de «{kind}»" : $"Pegar formato (es de «{kind}»)",
+            },
+            Command = vm.PasteSlideFormatCommand,
+            CommandParameter = slide,
+            IsEnabled = fits,
+        });
+        if (kind is not null)
+        {
+            menu.Items.Add(new MenuItem
+            {
+                Header = new TextBlock { Text = $"Pegar formato en todas las de «{kind}»" },
+                Command = vm.PasteSlideFormatToKindCommand,
+                CommandParameter = slide,
+            });
+        }
+
         menu.Items.Add(new Separator());
         Add("Copiar", vm.CopySlideCommand);
         Add("Pegar", vm.PasteSlideCommand);
