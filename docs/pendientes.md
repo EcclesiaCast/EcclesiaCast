@@ -294,6 +294,41 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
     Biblia, números, un punto como título y la transmisión con título y cita. Todo «ok», con
     los pedidos de abajo.
 
+### Respuestas de Alexis a la 1.6.1-prueba.6 (10/12/2026)
+
+Probado y bien: toda la galería de sermones (1–7), la de canciones salvo «Sobre video» (9, 11–13),
+puntos separados, versículos no editables, todo el editor (Supr, duplicar, arrastrar), sin
+pestañeo, cuadrícula de «sin fondo» («perfecto»), casillas de OBS y toda la restauración (25–28).
+
+**Diseño del sermón**
+- [ ] «Retocar» abre el editor de temas de canciones. Hace falta un editor propio del diseño del
+  sermón, donde se retoquen por lo menos los tres tipos: título, puntos y versículo.
+- [ ] Casilla para dejar el fondo **transparente** en el diseño del sermón.
+- [ ] Los diseños «les faltan ganas»: sólo cambian letra y color de fondo. Quiere degradés y algo
+  distinto. Preguntó si hay una skill que ayude a diseñar presentaciones.
+
+**Galería de canciones**
+- [ ] «Sobre video» no se pudo poner.
+- [ ] Mejorar los diseños. En las plantillas de canciones, por defecto sin la leyenda del nombre de
+  la canción y el autor (no se usa).
+- [ ] A veces la tarjeta y la vista grande no coinciden (texto al centro en una, a la derecha en la
+  otra; «Franjas blancas» se ve tenue en la tarjeta y con franja en la grande).
+- [ ] «Tema principal» sin fondo se muestra con fondo: está mal.
+- [ ] Casilla «sin fondo», como en el sermón.
+- [ ] Muestra el fondo del tema, pero la canción puede tener otro: mostrar el de la canción.
+- [ ] La 14 no se entendió: al pedir opinión, decir «la galería» y qué mirar.
+
+**Versículos**
+- [ ] Al agregar una diapositiva de formato «Versículo» no pregunta qué versículo buscar. Y que se
+  puedan elegir **dos versiones** de la Biblia a la vez.
+- [ ] No pudo agregar versículos, así que no probó los huecos (17), editar el pasaje (18) ni la
+  pestaña «Versículos» (21: no aparece). Revisar por qué.
+
+**Otros**
+- [ ] Restaurar, lista de choques: poder **filtrar** (141 cosas es una lista interminable).
+- [ ] Los videos de YouTube «por internet» aparecen como «YouTube DctG4SabK9k»: poner el título.
+- [ ] Supr sobre una canción de la lista: ofrecer eliminarla.
+
 ### Respuestas de Alexis a la 1.6.1-prueba.5 (10/12/2026)
 
 Probado y bien: error de pasaje claro, restablecer, formato de versículos, sacar y agregar
