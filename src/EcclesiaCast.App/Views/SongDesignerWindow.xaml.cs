@@ -120,7 +120,8 @@ public partial class SongDesignerWindow : Window
     {
         // Caption omitted in the editor so the box uses the full canvas; a
         // verse in the Bible's look keeps its reference, which is its caption.
-        return new SlideContent(_texts[index], CaptionAt(index), null, ThemeAt(index), _overrides[index]);
+        var (main, second) = SermonVerses.Shown(_texts[index], _overrides[index]);
+        return new SlideContent(main, CaptionAt(index), second, ThemeAt(index), _overrides[index]);
     }
 
     /// <summary>
@@ -347,6 +348,16 @@ public partial class SongDesignerWindow : Window
             foreach (var (format, name) in SermonSlides.Formats)
             {
                 var item = new MenuItem { Header = name };
+
+                // «Versículos de la Biblia…» asks for the passage; with no
+                // Bible installed it is a slide to write the verse by hand.
+                if (format == SermonFormat.Verse && _look?.HasBible == true)
+                {
+                    item.Click += (_, _) => AskForPassage();
+                    menu.Items.Add(item);
+                    continue;
+                }
+
                 item.Click += (_, _) => InsertSlide(
                     SermonSlides.Create(format, _theme.TextColor, design: SermonDesign.Of(_theme)),
                     write: format == SermonFormat.Blank);
@@ -450,7 +461,8 @@ public partial class SongDesignerWindow : Window
 
             // The box being edited is blanked on the preview behind, so the
             // editable copy is the only one showing.
-            Preview.Slide = new SlideContent(_texts[Selected], CaptionAt(Selected), null, ThemeHere,
+            var (main, second) = SermonVerses.Shown(_texts[Selected], over);
+            Preview.Slide = new SlideContent(main, CaptionAt(Selected), second, ThemeHere,
                 ReplaceBox(over, _selectedBox, b => b with { Text = string.Empty }));
             InlineEditor.Visibility = Visibility.Visible;
             InlineEditor.Focus();

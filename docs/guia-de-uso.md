@@ -144,8 +144,11 @@ y abre el editor, ya con la diapositiva del título.
 - **Agregar diapositivas:** **➕ Nueva diapositiva** en el editor, **➕ Diapositiva**
   arriba de la grilla, o clic derecho sobre una → **Nueva diapositiva después de
   esta**. Elegís el formato: título; título y texto; título y puntos; título,
-  puntos y texto; versículo; o en blanco. Escribí encima de los textos de muestra
-  con doble clic: lo que dejes sin cambiar sale en pantalla.
+  puntos y texto; versículos de la Biblia; o en blanco. Escribí encima de los
+  textos de muestra con doble clic: lo que dejes sin cambiar sale en pantalla.
+  **Versículos de la Biblia…** no crea una diapositiva vacía: te pregunta el
+  pasaje (ver más abajo). Sólo si no tenés ninguna Biblia instalada crea una
+  diapositiva de versículo para escribirlo a mano.
 - **Diseños:** en el editor del sermón, abajo, **🎨 Diseño** (el botón dice cuál
   tiene puesto), o clic derecho en el sermón → **Diseño del sermón…**. Se abre una
   galería, como las plantillas listas de Temas: cada tarjeta es **tu sermón**
@@ -191,7 +194,8 @@ y abre el editor, ya con la diapositiva del título.
 - **Restablecer diapositiva** (abajo, en el editor) devuelve la diapositiva a su
   formato: un título a título, un versículo a versículo, unos puntos a puntos,
   con los cuadros en su lugar y el diseño del sermón. Lo que escribiste queda.
-- **Versículos de la Biblia:** **➕ Diapositiva** → **Versículos de la Biblia…**.
+- **Versículos de la Biblia:** **➕ Diapositiva** (arriba de la grilla) o
+  **➕ Nueva diapositiva** (en el editor) → **Versículos de la Biblia…**.
   Escribí el pasaje (por ejemplo `Juan 2:3-7`), cuántos versículos van en cada
   diapositiva (uno por diapositiva, o de a dos o tres juntos) y su formato:
   - **El del sermón:** con el diseño del sermón y la cita en un cuadro aparte,
@@ -199,12 +203,23 @@ y abre el editor, ya con la diapositiva del título.
   - **El de la Biblia:** como se proyecta desde la pestaña Biblia, con el tema de
     la Biblia (letra, fondo y la cita donde la pone ese tema).
 
+  **Segunda versión:** si tenés más de una Biblia instalada, podés elegir otra
+  para que cada diapositiva muestre el versículo en las dos, como la pestaña
+  Biblia con dos versiones: `[RV1909] …` arriba y `[BLM] …` debajo. Funciona
+  con los dos formatos. Con **Ninguna** sale sólo la Biblia que estás usando.
+  La ventana se acuerda de lo último que elegiste.
+
   Si el pasaje no existe, la ventana te dice por qué (por ejemplo «Salmos tiene
   150 capítulos: no hay capítulo 170») y te deja corregirlo.
 - **Los versículos en el editor del sermón:** la pestaña **Versículos** (a la
   derecha, al lado de **Texto** y **Caja**) aparece cuando la diapositiva
-  elegida es de un versículo. Lista cada pasaje y, debajo, sus diapositivas.
-  Elegí una para verla en el lienzo.
+  elegida es de un versículo. Lista cada pasaje (con su versión, o las dos:
+  «Juan 2:3-7 · RV1909 + BLM · formato del sermón») y, debajo, sus
+  diapositivas. Elegí una para verla en el lienzo; al elegir un versículo en la
+  lista de la izquierda, la pestaña también lo marca.
+  - Una diapositiva de versículo **sin pasaje** (hecha a mano, o con una prueba
+    anterior en la que «Versículo» la creaba vacía) también muestra la pestaña:
+    **➕ Agregar pasaje…** pone los versículos en su lugar.
   - El **texto de un versículo no se cambia** (es el de la Biblia), ni ahí ni en
     el lienzo. La cita (su cuadro) y el formato sí.
   - **🗑 Sacar** saca el pasaje entero, o sólo la diapositiva si elegiste una.
@@ -220,8 +235,10 @@ y abre el editor, ya con la diapositiva del título.
     formato. Escribí el pasaje como lo querés: de `Juan 2:3-7` a `Juan 2:1-10`
     suma dos antes y tres después, rellena los que falten en el medio, y si lo
     achicás saca las diapositivas que quedan afuera. Lo que ya tiene queda como
-    está. Si cambiás cuántos van en cada diapositiva, las del pasaje se hacen de
-    nuevo.
+    está. Si cambiás cuántos van en cada diapositiva o la segunda versión
+    (sumarla, cambiarla o sacarla con **Ninguna**), las del pasaje se hacen de
+    nuevo. Los versículos que se suman con **＋1** o al editar el pasaje salen
+    con las mismas versiones que el resto.
   - **Formato del pasaje:** **El del sermón** o **El de la Biblia**. Se rehacen
     las diapositivas del pasaje; el texto queda.
 - **Copiar el formato** de una diapositiva a otras del mismo tipo: un título a

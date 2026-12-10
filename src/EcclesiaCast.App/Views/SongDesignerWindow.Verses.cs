@@ -65,10 +65,20 @@ public partial class SongDesignerWindow
             keepSlide = chosen.Slide;
 
         var rows = new List<VerseRow>();
+
+        // A slide of the format «Versículo» still without its passage says how to fill it.
+        if (Selected >= 0 && Selected < _working.Count
+            && SermonVerses.IsUnfilled(_working[Selected].Label, _texts[Selected], _overrides[Selected]))
+        {
+            rows.Add(new VerseRow("Esta diapositiva de versículo todavía no tiene pasaje. «➕ Agregar pasaje…» "
+                                  + "pone los versículos en su lugar.", string.Empty, -1, false));
+        }
+
         foreach (var passage in CurrentPassages())
         {
             var look = passage.Look == VerseLook.Bible ? "formato de la Biblia" : "formato del sermón";
-            rows.Add(new VerseRow($"{passage.Reference}  ·  {look}", passage.Key, passage.StartsAt, true));
+            var versions = passage.Versions.Length > 0 ? $"  ·  {passage.Versions}" : string.Empty;
+            rows.Add(new VerseRow($"{passage.Reference}{versions}  ·  {look}", passage.Key, passage.StartsAt, true));
             foreach (var slide in passage.Slides)
             {
                 var verses = _overrides[slide]!.Verses!;
@@ -123,18 +133,24 @@ public partial class SongDesignerWindow
     }
 
     /// <summary>
-    /// The «Versículos» tab is there only on a verse slide; leaving one for
-    /// another kind goes back to «Texto».
+    /// The «Versículos» tab is there only on a verse slide: one with its
+    /// passage, or one of the format «Versículo» still waiting for it (to
+    /// fill it from the tab). Leaving one for another kind goes back to
+    /// «Texto». On a verse, the list goes to that slide.
     /// </summary>
     private void ShowVersesTabFor(int index)
     {
         if (!_song.IsSermon)
             return;
 
-        var verse = index >= 0 && index < _overrides.Count && _overrides[index]?.Verses is not null;
+        var here = index >= 0 && index < _overrides.Count;
+        var verse = here && SermonVerses.IsVerseSlide(_working[index].Label, _overrides[index]);
         if (!verse && VersesSectionPill.IsChecked == true)
             TextSectionPill.IsChecked = true;
         VersesSectionPill.Visibility = verse ? Visibility.Visible : Visibility.Collapsed;
+
+        if (verse && !_listingVerses && !_followingVerses)
+            ListVerses(_overrides[index]?.Verses?.Passage, _overrides[index]?.Verses is null ? -1 : index);
     }
 
     private void VersesList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -145,17 +161,38 @@ public partial class SongDesignerWindow
         UpdateVerseButtons();
         if (VersesList.SelectedItem is VerseRow { Slide: >= 0 } row && row.Slide < _thumbs.Count)
         {
-            SlidesList.SelectedIndex = row.Slide;
+            // The line chosen here stays chosen (a passage stays the passage).
+            _followingVerses = true;
+            try
+            {
+                SlidesList.SelectedIndex = row.Slide;
+            }
+            finally
+            {
+                _followingVerses = false;
+            }
             SlidesList.ScrollIntoView(SlidesList.SelectedItem);
         }
     }
 
+    /// <summary>The slide list is following a line chosen in «Versículos».</summary>
+    private bool _followingVerses;
+
     // ── Agregar, sacar, extender ─────────────────────────────────
 
-    private void AddPassage_Click(object sender, RoutedEventArgs e)
+    private void AddPassage_Click(object sender, RoutedEventArgs e) => AskForPassage();
+
+    /// <summary>
+    /// «➕ Agregar pasaje…», and «Versículos de la Biblia…» of «➕ Nueva
+    /// diapositiva»: asks for the passage (also how many a slide, the look
+    /// and a second version) and puts its slides after the chosen one. On a
+    /// slide of the format «Versículo» still without its passage, they go in
+    /// its place. False when nothing was added.
+    /// </summary>
+    private bool AskForPassage()
     {
         if (_look is not { HasBible: true } look)
-            return;
+            return false;
         if (_editing)
             CommitEdit();
 
@@ -163,18 +200,38 @@ public partial class SongDesignerWindow
                 new VersesRequest(string.Empty), true) is not { } asked
             || look.ReadPassage!(asked.Passage) is not { } reference)
         {
-            return;
+            return false;
         }
 
         var verses = look.GetVerses!(reference);
         if (verses.Count == 0)
-            return;
+            return false;
 
-        var slides = SermonSlides.FromVerses(verses, asked.PerSlide, _theme.TextColor, SermonDesign.Of(_theme),
-            asked.Look, look.Version);
-        var at = Selected < 0 ? _working.Count : Selected + 1;
+        var slides = MakeVerseSlides(reference, verses, asked.PerSlide, asked.Look, look.Version, null, asked.Second);
+        var fills = Selected >= 0 && Selected < _working.Count
+                    && SermonVerses.IsUnfilled(_working[Selected].Label, _texts[Selected], _overrides[Selected]);
+        var at = Selected < 0 ? _working.Count : fills ? Selected : Selected + 1;
+        if (fills)
+            RemoveSlides([Selected]);
         InsertSlides(at, slides);
-        ListVerses(slides[0].GetOverride()!.Verses!.Passage);
+        ListVerses(slides[0].GetOverride()!.Verses!.Passage, at);
+        return true;
+    }
+
+    /// <summary>
+    /// The slides of some verses, in the sermon's design, with the same
+    /// verses of a <paramref name="second"/> version when one is given and
+    /// that Bible has them.
+    /// </summary>
+    private IReadOnlyList<SongSection> MakeVerseSlides(
+        Core.Bible.BibleReference reference, IReadOnlyList<Core.Abstractions.BibleVerseResult> verses, int perSlide,
+        VerseLook look, string? version, string? passage, string? second)
+    {
+        var secondVerses = !string.IsNullOrWhiteSpace(second) && _look?.GetVersesIn is { } getIn
+            ? getIn(reference, second)
+            : [];
+        return SermonSlides.FromVerses(verses, perSlide, _theme.TextColor, SermonDesign.Of(_theme), look, version,
+            passage, secondVerses.Count > 0 ? second : null, secondVerses);
     }
 
     /// <summary>The whole passage, or only the slide chosen under it.</summary>
@@ -215,7 +272,7 @@ public partial class SongDesignerWindow
             $"Escribí el pasaje como lo querés. Hoy es {passage.Reference}: por ejemplo "
             + $"«{passage.BookName} {passage.Chapter}:{Math.Max(1, passage.First - 2)}-{passage.Last + 2}» suma dos versículos antes y dos después. "
             + "Lo que ya tiene queda como está.",
-            new VersesRequest(passage.Reference, passage.PerSlide, passage.Look), true);
+            new VersesRequest(passage.Reference, passage.PerSlide, passage.Look, passage.SecondVersion), true);
         if (asked is null || look.ReadPassage!(asked.Passage) is not { } wanted)
             return;
 
@@ -226,15 +283,16 @@ public partial class SongDesignerWindow
             return;
         }
 
-        // Another number of verses a slide: the slides are made again, in the look asked.
-        if (asked.PerSlide != passage.PerSlide)
+        // Another number of verses a slide or another second version: the
+        // slides are made again, in the look asked.
+        if (asked.PerSlide != passage.PerSlide || !SameVersion(asked.Second, passage.SecondVersion))
         {
             var verses = look.GetVerses!(wanted);
             if (verses.Count == 0)
                 return;
             var sample = _overrides[passage.StartsAt]!.Verses!;
-            var slides = SermonSlides.FromVerses(verses, asked.PerSlide, _theme.TextColor, SermonDesign.Of(_theme),
-                asked.Look, sample.Version ?? look.Version, passage.Key);
+            var slides = MakeVerseSlides(wanted, verses, asked.PerSlide, asked.Look, sample.Version ?? look.Version,
+                passage.Key, asked.Second);
             var at = passage.StartsAt;
             RemoveSlides(passage.Slides);
             InsertSlides(at, slides);
@@ -249,6 +307,10 @@ public partial class SongDesignerWindow
             Relook(now, asked.Look);
         ListVerses(passage.Key);
     }
+
+    private static bool SameVersion(string? a, string? b) =>
+        string.Equals(string.IsNullOrWhiteSpace(a) ? null : a, string.IsNullOrWhiteSpace(b) ? null : b,
+            StringComparison.Ordinal);
 
     private void OneBefore_Click(object sender, RoutedEventArgs e) => Widen(after: false);
 
@@ -321,8 +383,8 @@ public partial class SongDesignerWindow
             var verses = look.GetVerses!(step.Gap!.Verses);
             if (verses.Count == 0)
                 continue;
-            InsertSlides(step.At, SermonSlides.FromVerses(verses, passage.PerSlide, _theme.TextColor,
-                SermonDesign.Of(_theme), passage.Look, sample.Version ?? look.Version, passage.Key));
+            InsertSlides(step.At, MakeVerseSlides(step.Gap.Verses, verses, passage.PerSlide, passage.Look,
+                sample.Version ?? look.Version, passage.Key, passage.SecondVersion));
             changed = true;
         }
 

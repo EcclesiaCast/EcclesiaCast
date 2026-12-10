@@ -2310,17 +2310,13 @@ public partial class MainWindow : Window
 
     private static void AddSermonFormats(ItemsControl menu, MainViewModel vm, SlideItemViewModel? after)
     {
+        // «Versículos de la Biblia…» is one of the formats: it asks for the passage.
         foreach (var (format, name) in SermonSlides.Formats)
         {
             var item = new MenuItem { Header = name };
             item.Click += (_, _) => vm.NewSermonSlide(format, after);
             menu.Items.Add(item);
         }
-
-        menu.Items.Add(new Separator());
-        var verses = new MenuItem { Header = "Versículos de la Biblia…" };
-        verses.Click += (_, _) => vm.AddVersesFromBible(after);
-        menu.Items.Add(verses);
     }
 
     /// <summary>«➕ Diapositiva»: a song asks for the words, a sermon for the format.</summary>

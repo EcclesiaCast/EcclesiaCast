@@ -128,6 +128,14 @@ public sealed partial class MainViewModel
         if (SelectedSong is not { IsSermon: true } song)
             return;
 
+        // «Versículos de la Biblia…» asks for the passage and brings its
+        // verses. Only with no Bible installed is it a slide to write by hand.
+        if (format == SermonFormat.Verse && PrimaryVersion is not null)
+        {
+            AddVersesFromBible(after);
+            return;
+        }
+
         var theme = ResolveSongTheme(song);
         var before = SongSnapshot.Of(song);
         var previous = song.Sections.ToList();
@@ -190,7 +198,8 @@ public sealed partial class MainViewModel
             return;
         }
 
-        if (_textPrompt.AskVerses("Versículos de la Biblia", PassageQuestion, _lastVersesRequest, true, PassageProblem)
+        if (_textPrompt.AskVerses("Versículos de la Biblia", PassageQuestion, _lastVersesRequest, true, PassageProblem,
+                SecondChoices())
             is not { } asked
             || ParseReference(asked.Passage) is not { } reference)
         {
@@ -199,8 +208,12 @@ public sealed partial class MainViewModel
 
         _lastVersesRequest = asked with { Passage = string.Empty };
         var theme = ResolveSongTheme(song);
+
+        // A second Bible without these verses is left out rather than shown empty.
+        var secondVerses = asked.Second is { } second ? VersesIn(reference, second) : [];
         var slides = SermonSlides.FromVerses(VersesOf(reference), asked.PerSlide, theme.TextColor, DesignOf(song),
-            asked.Look, PrimaryVersion.Abbreviation);
+            asked.Look, PrimaryVersion.Abbreviation, secondVersion: secondVerses.Count > 0 ? asked.Second : null,
+            secondVerses: secondVerses);
         InsertSermonSlides(song, after, slides, "agregar versículos de la Biblia");
         StatusText = slides.Count == 1
             ? "Se agregó 1 diapositiva con el versículo."
@@ -227,6 +240,20 @@ public sealed partial class MainViewModel
         PrimaryVersion is null
             ? []
             : BibleTextCleaner.WithoutHiddenTitles(_bibles.GetPassage(PrimaryVersion.Id, reference), ShowSelahAndTitles);
+
+    /// <summary>The verses of a passage in another installed Bible, by its abbreviation; empty when it is not there.</summary>
+    private IReadOnlyList<BibleVerseResult> VersesIn(BibleReference reference, string abbreviation) =>
+        BibleVersionOptions.FirstOrDefault(o => o.Info.Abbreviation == abbreviation)?.Info is { } version
+            ? BibleTextCleaner.WithoutHiddenTitles(_bibles.GetPassage(version.Id, reference), ShowSelahAndTitles)
+            : [];
+
+    /// <summary>The Bibles a passage can be shown in besides the one in use: their abbreviations.</summary>
+    private IReadOnlyList<string> SecondChoices() =>
+        BibleVersionOptions.Select(o => o.Info)
+            .Where(v => v.Id != PrimaryVersion?.Id)
+            .Select(v => v.Abbreviation)
+            .Distinct()
+            .ToList();
 
     /// <summary>Puts ready-made slides after one (or at the end) and saves the sermon.</summary>
     private void InsertSermonSlides(Song song, SlideItemViewModel? after, IReadOnlyList<SongSection> added, string what)
@@ -332,13 +359,14 @@ public sealed partial class MainViewModel
                     // A new passage starts with what the last one chose.
                     if (withOptions && string.IsNullOrEmpty(start.Passage))
                         start = _lastVersesRequest;
-                    var asked = _textPrompt.AskVerses(title, message, start, withOptions, PassageProblem);
+                    var asked = _textPrompt.AskVerses(title, message, start, withOptions, PassageProblem, SecondChoices());
                     if (asked is not null && withOptions)
                         _lastVersesRequest = asked with { Passage = string.Empty };
                     return asked;
                 },
                 ReadPassage = ParseReference,
                 GetVerses = VersesOf,
+                GetVersesIn = VersesIn,
             };
         }
 
