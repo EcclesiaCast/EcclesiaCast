@@ -75,6 +75,9 @@ En la pestaña **Canciones**:
     esté. Las que no se pueden leer quedan en la lista, con el motivo.
 - **➕ → Importar archivo…** trae archivos sueltos `.txt` o `.pro`.
 - El buscador filtra por título, artista o texto de la letra.
+- **Supr** sobre una canción de la lista (o un sermón, en la pestaña Sermones) pregunta si
+  mandarla a la papelera, igual que clic derecho → **Eliminar**. Después queda elegida la de
+  abajo. Mientras escribís en el buscador, Supr borra letras.
 
 Al escribir la letra, las palabras dudosas se **subrayan en rojo**. El clic
 derecho ofrece las correcciones y también **agregar la palabra al diccionario**
@@ -374,7 +377,9 @@ En la barra **MEDIOS**, abajo:
   elegidos** los trae a la pestaña que digas. Los que ya tenés aparecen marcados.
 - **Videos de YouTube.** Con **▶ YouTube** los buscás dentro del programa, y con **🔗**
   pegás el link de uno. Al sumarlos elegís **🌐 Reproducir por internet** o
-  **💾 Descargar para usar sin internet**. Ojo: un video pasado por internet **puede mostrar
+  **💾 Descargar para usar sin internet**. Los que quedan por internet toman solos el **título
+  del video** (los agregados antes con un código, como «YouTube DctG4SabK9k», se arreglan la
+  próxima vez que abras el programa con internet; un nombre que les pusiste vos no se toca). Ojo: un video pasado por internet **puede mostrar
   anuncios en la pantalla** (con cuenta Premium, no); la copia descargada no los tiene. Para
   buscar no hace falta cuenta. Uno que quedó por internet se baja después con
   **clic derecho → Descargar para uso local**: así no dependés de internet durante el
@@ -1045,7 +1050,13 @@ Botón **💾** en la barra de arriba:
       «(copia)» en el nombre), **reemplazar lo que tengo** (queda la de la
       copia en el mismo lugar, así las playlists la siguen encontrando) o
       **no traer**. Los que son iguales vienen marcados para no traerlos, y
-      arriba hay botones para hacer lo mismo con todos. En las imágenes y los
+      arriba hay botones para hacer lo mismo con todos. Si la lista es larga,
+      los **filtros** de arriba la achican: el tipo (canciones, sermones,
+      Biblias, temas, cada pestaña de medios…), «Sólo las distintas», «Sólo
+      las iguales» o las dos, y un buscador por nombre. Arranca mostrando sólo
+      las distintas, que son las que hay que decidir. Con un filtro puesto, los
+      botones dicen «Con las 4 que se ven:» y cambian sólo esas; el resumen de
+      abajo sigue contando todas. En las imágenes y los
       videos ves las dos miniaturas con su fecha y lo que pesan, para saber
       cuál es la más nueva. Las playlists de la copia llegan con sus
       canciones, pasajes y medios; si tenía una con el mismo nombre, la de

@@ -77,6 +77,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   miniatura, su fecha y lo que pesan. Las playlists llegan con sus canciones, pasajes y medios, y
   las canciones con su tema propio. Antes de cambiar nada, la biblioteca que tenías queda guardada
   aparte. El resumen de la copia cuenta los sermones aparte de las canciones.
+  - **Filtros en la lista de lo que ya tenés.** Arriba de la lista elegís el tipo (canciones,
+    sermones, Biblias, temas, cada pestaña de medios, logos, música, con cuántas hay de cada uno),
+    «Sólo las distintas», «Sólo las iguales» o las dos, y buscás por nombre (sin importar tildes ni
+    mayúsculas). Arranca mostrando sólo las distintas, que son las que hay que decidir. Los botones
+    dicen sobre cuántas actúan («Con todas (141):» o «Con las 4 que se ven:») y cambian sólo las que
+    se ven; el resumen de abajo sigue contando todas.
 - **Buscar archivos que faltan** (Archivo → Buscar archivos que faltan…): si la biblioteca no
   encuentra imágenes, videos o música, elegís una carpeta o un pendrive y EcclesiaCast los busca
   por su nombre, también en las carpetas que tenga adentro. Sirve para las copias viejas y para
@@ -86,6 +92,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   siempre. **También adentro del editor** de canciones y de sermones: en su lista de diapositivas,
   Supr borra, el clic derecho tiene «Duplicar» y «Eliminar», y se arrastra una diapositiva a otro
   lugar. Nada queda hasta «Guardar».
+- **Supr sobre una canción o un sermón de la lista** de la izquierda pregunta si mandarlo a la
+  papelera, como clic derecho → «Eliminar». Después queda elegida la de abajo. Mientras escribís en
+  el buscador, Supr borra letras como siempre.
 - **Un candado del orden para las canciones y otro para los sermones.** Destrabar un sermón para
   acomodarlo ya no deja destrabadas las canciones. La primera vez, los sermones arrancan como
   estaba el candado.
@@ -96,6 +105,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **Los videos de YouTube «por internet» llevan su título**, no «YouTube DctG4SabK9k». Al
+  agregarlos, en un momento toman el nombre del video. Los que ya estaban con el código se arreglan
+  solos la próxima vez que abras el programa con internet; sin internet quedan como estaban. Un
+  nombre que le pusiste vos no se toca.
 - **Las tarjetas de la grilla se ven como la pantalla.** Cada una es una miniatura de lo que sale
   en el proyector: los renglones se cortan en los mismos lugares (antes una línea larga se partía
   en la tarjeta y en la pantalla entraba entera) y atrás va el fondo de la canción o el del tema.
