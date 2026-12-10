@@ -67,11 +67,13 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Las tres capas -->
+        <!-- Las capas, cada una con su estilo -->
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
             <RadioButton x:Name="TabBible" Content="Biblia" Tag="Bible" GroupName="Layer" IsChecked="True"
                          Style="{StaticResource TabButton}" Padding="16,6" Checked="Layer_Checked"/>
             <RadioButton x:Name="TabSongs" Content="Canciones" Tag="Songs" GroupName="Layer"
+                         Style="{StaticResource TabButton}" Padding="16,6" Checked="Layer_Checked"/>
+            <RadioButton x:Name="TabSermons" Content="Sermones" Tag="Sermons" GroupName="Layer"
                          Style="{StaticResource TabButton}" Padding="16,6" Checked="Layer_Checked"/>
             <RadioButton x:Name="TabAnnouncements" Content="Anuncios" Tag="Announcements" GroupName="Layer"
                          Style="{StaticResource TabButton}" Padding="16,6" Checked="Layer_Checked"/>

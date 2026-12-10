@@ -278,10 +278,12 @@ public sealed partial class MainViewModel
         var countdown = _presentation.Countdown;
 
         // Each page of the stream shows only its own kind of thing: the words
-        // of a verse go to the Bible page and nowhere else, and so on. The page
-        // with everything keeps showing what it always did.
-        var belongs = channel == OutputChannel.All || OutputChannels.Shows(channel, OnAir);
-        var overlays = OutputChannels.ShowsOverlays(channel);
+        // of a verse go to the Bible page and nowhere else, a sermon to its own
+        // page, and so on. The page with everything shows what is ticked in
+        // «Salida para OBS o vMix» (all of it unless the operator unticked some).
+        var parts = OutputChannels.Parts(channel, OnAir, _liveIsSermon, GeneralOutputSettings.Current);
+        var belongs = parts.Words;
+        var overlays = parts.Overlays;
         var style = StyleOf(channel);
 
         // What the operator left off the stream goes to none of the pages.
@@ -295,13 +297,15 @@ public sealed partial class MainViewModel
         // The plate has a page of its own (and the one with everything); the
         // others keep their words back while it is up.
         var onStream = IsProjecting ? _presentation.NamePlate : null;
-        var plate = OutputChannels.DrawsPlate(channel) ? onStream : null;
+        var plate = parts.DrawsPlate ? onStream : null;
         var plateFile = plate is null ? null : ((IRemoteHost)this).GetNamePlateFile();
-        var cover = OutputChannels.CoveredByPlate(channel) ? onStream : null;
+        var cover = parts.CoveredByPlate ? onStream : null;
 
         // The page of the plates gets the «aviso al pie» too, unseen: it only
         // needs to know how high to sit.
-        var liftsPlate = channel == OutputChannel.Plates;
+        // So does the page with everything when it draws the plate but the
+        // announcements go on a layer of their own.
+        var liftsPlate = channel == OutputChannel.Plates || (parts.DrawsPlate && !overlays);
         var transitions = BroadcastTransitionSettings.Current;
         var countdownFile = overlays && countdown is not null ? CountdownBackdropFile() : null;
 
@@ -325,6 +329,7 @@ public sealed partial class MainViewModel
             SecondaryText: slide?.SecondaryText ?? string.Empty,
             Caption: theme.ShowCaption ? slide?.Caption ?? string.Empty : string.Empty,
             Overlay: overlays || liftsPlate ? overlayText : string.Empty,
+            OverlayHidden: !overlays && liftsPlate,
             Countdown: overlays ? countdown?.Format(DateTimeOffset.Now) ?? string.Empty : string.Empty,
             CountdownHeading: !overlays || countdown is null || countdown.HasFinished(DateTimeOffset.Now)
                 ? string.Empty
@@ -340,7 +345,7 @@ public sealed partial class MainViewModel
             AlignV: (over?.AlignV ?? theme.AlignV).ToString().ToLowerInvariant(),
             MainMarks: withBoxes ? [] : Marks(_presentation.Highlight.Resolve(slide?.MainText)),
             SecondaryMarks: Marks(_presentation.Highlight.Resolve(slide?.SecondaryText, includeSpans: false)),
-            Media: channel is OutputChannel.All or OutputChannel.Announcements && let ? OnAirMedia() : null,
+            Media: parts.Media && let ? OnAirMedia() : null,
             Style: channel != OutputChannel.Plates && style is { FollowProjector: false }
                 ? style with { BackgroundFile = Path.GetFileName(style.BackgroundFile) }
                 : null,
@@ -422,21 +427,16 @@ public sealed partial class MainViewModel
     /// </summary>
     private BroadcastStyle StyleOf(OutputChannel channel) => BroadcastStyleSettings.Current.For(LayerOf(channel));
 
-    /// <summary>The layer a page is: the page with everything is the one of whatever is on air (the Bible, a song, or the rest).</summary>
+    /// <summary>The layer a page is: the page with everything is the one of whatever is on air (the Bible, a song, a sermon or the rest).</summary>
     private OutputChannel LayerOf(OutputChannel channel) => channel != OutputChannel.All
         ? channel
-        : OnAir switch
-        {
-            OnAirSource.Bible => OutputChannel.Bible,
-            OnAirSource.Song => OutputChannel.Songs,
-            _ => OutputChannel.Announcements,
-        };
+        : OutputChannels.LayerOf(OnAir, _liveIsSermon);
 
-    /// <summary>How the page names a layer in the transitions it is sent.</summary>
+    /// <summary>How the page names a layer in the transitions it is sent (the sermons move as the songs).</summary>
     private static string LayerName(OutputChannel layer) => layer switch
     {
         OutputChannel.Bible => "bible",
-        OutputChannel.Songs => "songs",
+        OutputChannel.Songs or OutputChannel.Sermons => "songs",
         _ => "announcements",
     };
 

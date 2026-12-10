@@ -32,19 +32,36 @@
                 <TextBlock x:Name="StableNote" FontSize="11" Foreground="{StaticResource FaintBrush}"
                            TextWrapping="Wrap" Margin="0,8,0,0"/>
 
-                <TextBlock Text="¿Querés cada cosa en su propia capa de la transmisión? Hay una dirección para cada una: la Biblia, las canciones, los anuncios (texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva) y las placas de nombre. Así podés mostrar u ocultar cada una por separado. En OBS, poné la capa de las placas arriba de las otras."
+                <TextBlock Text="Qué sale en esta dirección"
+                           FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,12,0,0"/>
+                <TextBlock Text="Destildá lo que no quieras en la transmisión. El cambio se ve en OBS en un segundo, sin tocar nada allá."
+                           FontSize="11" Foreground="{StaticResource FaintBrush}"
+                           TextWrapping="Wrap" Margin="0,4,0,4"/>
+                <WrapPanel x:Name="GeneralPanel">
+                    <CheckBox Content="Biblia" Tag="Bible" Margin="0,4,14,0" Click="General_Click"/>
+                    <CheckBox Content="Canciones" Tag="Songs" Margin="0,4,14,0" Click="General_Click"/>
+                    <CheckBox Content="Sermones" Tag="Sermons" Margin="0,4,14,0" Click="General_Click"/>
+                    <CheckBox Content="Anuncios" Tag="Announcements" Margin="0,4,14,0" Click="General_Click"
+                              ToolTip="Texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva"/>
+                    <CheckBox Content="Placas" Tag="Plates" Margin="0,4,14,0" Click="General_Click"
+                              ToolTip="Las placas de nombre"/>
+                </WrapPanel>
+
+                <TextBlock Text="¿Querés cada cosa en su propia capa de la transmisión? También hay una dirección para cada una: la Biblia, las canciones, los sermones, los anuncios (texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva) y las placas de nombre. Así podés mostrar u ocultar cada una por separado en OBS. Poné la capa de las placas arriba de las otras."
                            FontSize="11" Foreground="{StaticResource FaintBrush}"
                            TextWrapping="Wrap" Margin="0,12,0,6"/>
                 <WrapPanel>
                     <Button Content="Copiar: Biblia" Tag="Bible" Style="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,0" Click="CopyChannel_Click"/>
+                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
                     <Button Content="Copiar: Canciones" Tag="Songs" Style="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,0" Click="CopyChannel_Click"/>
+                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
+                    <Button Content="Copiar: Sermones" Tag="Sermons" Style="{StaticResource DarkButton}"
+                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
                     <Button Content="Copiar: Anuncios" Tag="Announcements" Style="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,0" Click="CopyChannel_Click"
+                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"
                             ToolTip="Con el video se oye el sonido en la transmisión sólo si agregás «&amp;sonido=1» al final: por defecto va sin sonido para no repetir el que sale por el proyector."/>
                     <Button Content="Copiar: Placas" Tag="Plates" Style="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Click="CopyChannel_Click"/>
+                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
                 </WrapPanel>
                 <TextBlock Text="Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie, en «Dónde sale» de la ventana de la cuenta regresiva y en cada pestaña de medios."
                            FontSize="11" Foreground="White"
@@ -58,7 +75,7 @@
                 Click="ChangeObsPin_Click"
                 ToolTip="Es distinto del PIN del celular: sólo abre estas páginas de salida"/>
 
-        <TextBlock Text="Cada dirección usa su estilo de Transmisión → Estilos de la transmisión…"
+        <TextBlock Text="La Biblia, las canciones, los sermones y los anuncios salen cada uno con su estilo de Transmisión → Estilos de la transmisión…, en la dirección general y en la suya."
                    FontSize="11" Foreground="{StaticResource MutedBrush}"
                    TextWrapping="Wrap" Margin="0,14,0,0"/>
         <Button Content="🎨 Editar los estilos…" Style="{StaticResource DarkButton}"

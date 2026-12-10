@@ -159,7 +159,9 @@ y abre el editor, ya con la diapositiva del título.
   el orden de la lista aunque los separes salteados: con tres puntos, separar el
   3 y después el 2 deja puntos → 2 → 3.
 - En la transmisión (OBS o vMix) salen el texto principal, el título y la cita
-  de cada diapositiva, uno debajo del otro.
+  de cada diapositiva, uno debajo del otro, con el estilo de la pestaña
+  **Sermones** de Transmisión → Estilos de la transmisión…. Tienen su propia
+  dirección, `/salida/sermones` (ver el capítulo 10).
 
 ## 3. Biblia
 
@@ -750,17 +752,39 @@ poner encima de la cámara. No hace falta placa capturadora ni otra computadora.
 
 - Se actualiza sola, tres veces por segundo.
 - Respeta el tema: tipografía, color, contorno y alineación.
-- Muestra **todo junto**: los versículos, las canciones, las placas y los
-  anuncios que tengas tildados (ver abajo).
+- Muestra **todo junto**: los versículos, las canciones, los sermones, las
+  placas y los anuncios que tengas tildados (ver abajo). Lo que no quieras ahí
+  lo destildás en la misma ventana (ver «Qué sale en la dirección general»).
 - Con **Clear**, **Black** o **Logo** la letra desaparece de la transmisión,
   igual que en el proyector.
 - Si tu programa no maneja transparencia, agregale `&fondo=negro` al final de
   la dirección.
 
+#### Qué sale en la dirección general
+
+En **Transmisión → Salida para OBS o vMix…**, debajo de la dirección, está
+**Qué sale en esta dirección**, con una casilla para cada cosa: **Biblia**,
+**Canciones**, **Sermones**, **Anuncios** (texto rápido, imágenes, videos, el
+aviso al pie y la cuenta regresiva) y **Placas**. Al principio están todas
+tildadas, así que la dirección muestra lo mismo que antes.
+
+- Lo que destildás deja de salir en `/salida` enseguida, sin tocar nada en OBS.
+  En el proyector se sigue viendo como siempre.
+- Así no hace falta pegar una dirección para cada cosa: por ejemplo, si sólo
+  querés la Biblia y las canciones en la transmisión, destildás lo demás y usás
+  una sola fuente en OBS.
+- Las direcciones separadas (ver «Cada cosa en su propia capa») **no miran estas
+  casillas**: siguen mostrando cada una lo suyo, igual que antes.
+- Si destildás las placas, la letra se esconde mientras hay una placa, como en
+  las capas separadas: así podés poner `/salida/placas` arriba sin que se
+  encimen.
+- La primera vez que abrís la ventana después de actualizar, un aviso cuenta
+  este cambio.
+
 #### Qué anuncios salen en la transmisión
 
-Los versículos, las canciones y las placas de nombre salen siempre. Los
-anuncios los elegís vos, y **al principio están todos destildados**:
+Los versículos, las canciones, los sermones y las placas de nombre salen
+siempre (salvo que los destildes en la dirección general). Los anuncios los elegís vos, y **al principio están todos destildados**:
 
 | Qué | Dónde está su casilla |
 |---|---|
@@ -782,7 +806,7 @@ anuncios los elegís vos, y **al principio están todos destildados**:
 #### Transiciones de la transmisión
 
 Están en **Transmisión → Estilos de la transmisión…**, pestaña **Transiciones**
-(debajo de Biblia, Canciones y Anuncios; la otra pestaña, **Formato**, es el
+(debajo de Biblia, Canciones, Sermones y Anuncios; la otra pestaña, **Formato**, es el
 diseño). Son aparte de las del proyector, y cada capa tiene las suyas, como los
 temas:
 
@@ -796,7 +820,8 @@ segundos; con 0 corta de golpe. Las **plantillas listas** (Ágil, Suave,
 Elegante, Ascenso, Noticiero, Cine y Al corte) ponen las tres de un clic, y
 **▶ Ver cómo queda** las muestra en la vista previa. En la dirección con todo,
 pasar de una canción a la Biblia (o al revés) es la salida de una capa y la
-entrada de la otra. En **Anuncios** están además los segundos de fundido de las
+entrada de la otra. Los **sermones** usan las mismas transiciones que las
+canciones: cambiarlas en una pestaña las cambia en la otra. En **Anuncios** están además los segundos de fundido de las
 **imágenes y videos** y del **aviso al pie con la cuenta regresiva**.
 
 Mientras no cambies nada queda como siempre: la letra con estilo propio se funde
@@ -827,18 +852,19 @@ Los tres párrafos se llaman `#rlabel` (la cita), `#rmain` (el texto) y
 
 La dirección de arriba muestra **todo junto**. Si querés ponerlas en capas
 separadas de la transmisión (y mostrar u ocultar cada una por su cuenta), en la
-misma ventana hay cuatro botones que copian la dirección de cada una. Se pegan en
+misma ventana hay cinco botones que copian la dirección de cada una. Se pegan en
 un **Browser Source** distinto cada una:
 
 | Dirección | Qué muestra |
 |---|---|
 | `/salida/biblia` | sólo los versículos |
 | `/salida/canciones` | sólo la letra de las canciones |
+| `/salida/sermones` | sólo las diapositivas de los **sermones** (con el título y la cita), con su propio estilo |
 | `/salida/anuncios` | el texto rápido, las **imágenes y videos** que están solos en pantalla (también las páginas de una presentación), el aviso al pie y la cuenta regresiva; de cada uno, sólo lo que tengas tildado |
 | `/salida/placas` | sólo las **placas de nombre** |
 
 - En OBS, poné la fuente de las **placas arriba** de las otras. Mientras hay una
-  placa, las capas de Biblia, canciones y texto rápido **esconden su letra**,
+  placa, las capas de Biblia, canciones, sermones y texto rápido **esconden su letra**,
   para que no se encimen. Eso pasa aunque no hayas agregado la capa de placas.
 - Si el aviso al pie sale en la transmisión, la placa se acomoda arriba de él.
 
@@ -854,7 +880,7 @@ un **Browser Source** distinto cada una:
 - Un video en la transmisión empieza cuando aparece, no necesariamente al mismo
   tiempo que en el proyector: son dos reproducciones separadas.
 - La dirección que no lleva nada atrás (`/salida`) sigue siendo la de siempre,
-  con todo junto.
+  con todo junto, salvo lo que destildes en «Qué sale en esta dirección».
 
 > El PIN existe porque cualquiera conectado a la wifi podría, si no, manejar la
 > proyección. Cambiá de PIN apagando y volviendo a prender el control remoto.

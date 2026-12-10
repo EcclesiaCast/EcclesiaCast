@@ -227,6 +227,7 @@ public partial class App : Application
         TransitionSettings.Load(settings);
         BroadcastStyleSettings.Load(settings);
         BroadcastTransitionSettings.Load(settings);
+        GeneralOutputSettings.Load(settings);
         FloatingOutputSettings.Load(settings);
         NamePlateStyleSettings.Load(settings);
         mainWindow.AttachLayoutPersistence(settings);
