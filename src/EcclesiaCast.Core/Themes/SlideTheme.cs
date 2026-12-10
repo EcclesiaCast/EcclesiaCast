@@ -170,6 +170,27 @@ public sealed class SlideTheme
     /// <summary>0–1: black layer over the background to keep text readable.</summary>
     public double BackgroundDim { get; set; }
 
+    /// <summary>
+    /// The second colour of a gradient background (asked for on 10/12/2026,
+    /// tanda I): the background goes from <see cref="BackgroundColor"/> to this
+    /// one. Null, the default, is a plain colour.
+    /// </summary>
+    public string? BackgroundColor2 { get; set; }
+
+    /// <summary>
+    /// Which way the gradient runs, in degrees: 0 from left to right, 90 from
+    /// top to bottom, 45 from the top-left corner to the bottom-right one.
+    /// </summary>
+    public double BackgroundAngle { get; set; } = 90;
+
+    /// <summary>
+    /// The sermon design this theme wears, written out (see
+    /// <see cref="Songs.SermonDesign"/>): how each kind of slide places and
+    /// letters its title and its words. Null on the themes of songs and the
+    /// Bible, and on a sermon that never had a design.
+    /// </summary>
+    public string? DesignJson { get; set; }
+
     // ── Leyenda (canciones: título/artista · Biblia: referencia) ─
     public bool ShowCaption { get; set; } = true;
     public CaptionPosition CaptionPosition { get; set; } = CaptionPosition.BottomRight;

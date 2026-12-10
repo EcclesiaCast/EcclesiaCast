@@ -433,8 +433,14 @@ namespace EcclesiaCast.Data.Migrations
                     b.Property<int>("AlignV")
                         .HasColumnType("INTEGER");
 
+                    b.Property<double>("BackgroundAngle")
+                        .HasColumnType("REAL");
+
                     b.Property<string>("BackgroundColor")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("BackgroundColor2")
                         .HasColumnType("TEXT");
 
                     b.Property<double>("BackgroundDim")
@@ -472,6 +478,9 @@ namespace EcclesiaCast.Data.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DesignJson")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("EnterTransition")

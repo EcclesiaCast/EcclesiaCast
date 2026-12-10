@@ -37,10 +37,24 @@ public sealed partial class MainViewModel
     /// which the card cannot know).
     /// </summary>
     public System.Windows.Media.ImageSource? SlideCardBackdrop =>
-        IsSongOpen ? SongBackgroundPicture : IsBibleOpen ? BibleBackgroundPicture : null;
+        IsSongOpen ? _songCardBackdrop : IsBibleOpen ? BibleBackgroundPicture : null;
 
-    partial void OnSongBackgroundPictureChanged(System.Windows.Media.Imaging.BitmapImage? value) =>
+    /// <summary>
+    /// The open song's own background for the cards: the picture, or a frame of
+    /// the video taken a little into it (tanda I: with only the poster, often
+    /// missing or black, the cards of a song with a video came out black).
+    /// </summary>
+    private System.Windows.Media.ImageSource? _songCardBackdrop;
+
+    private void SetSongCardBackdrop(System.Windows.Media.ImageSource? picture)
+    {
+        _songCardBackdrop = picture;
         OnPropertyChanged(nameof(SlideCardBackdrop));
+    }
+
+    /// <summary>The picture of a song's own background (null without one), for the gallery of looks.</summary>
+    private System.Windows.Media.ImageSource? SongBackdropFor(Song song) =>
+        OwnBackgroundOf(song) is { } media ? Services.SongBackdrops.Picture(media) : null;
 
     partial void OnBibleBackgroundPictureChanged(System.Windows.Media.Imaging.BitmapImage? value) =>
         OnPropertyChanged(nameof(SlideCardBackdrop));
@@ -58,6 +72,13 @@ public sealed partial class MainViewModel
         {
             SongHasOwnBackground = true;
             SongBackgroundPicture = Services.MediaThumbnails.LoadSmall(media);
+            var songId = song!.Id;
+            SetSongCardBackdrop(Services.SongBackdrops.Picture(media, frame =>
+            {
+                // The frame of the video is ready: only if the same song is still open.
+                if (SelectedSong?.Id == songId && OwnBackgroundOf(SelectedSong)?.Id == media.Id)
+                    SetSongCardBackdrop(frame);
+            }));
             SongBackgroundLabel = SongBackgroundPicture is null ? $"🖼 Fondo: {media.Name}" : $"Fondo: {media.Name}";
             SongBackgroundHint = $"Cuando proyectás esta canción se pone sola de fondo «{media.Name}». Clic para cambiarlo o quitarlo.";
         }
@@ -65,6 +86,7 @@ public sealed partial class MainViewModel
         {
             SongHasOwnBackground = false;
             SongBackgroundPicture = null;
+            SetSongCardBackdrop(null);
             SongBackgroundLabel = "🖼 Sin fondo propio";
             SongBackgroundHint = "Esta canción no tiene un fondo propio: se queda el que esté puesto. Clic para elegir uno de la biblioteca o usar el que está en pantalla (también: clic derecho en una imagen o video de Medios → «Usar como fondo de…»).";
         }

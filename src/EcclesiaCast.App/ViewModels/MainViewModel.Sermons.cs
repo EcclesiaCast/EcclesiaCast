@@ -264,7 +264,7 @@ public sealed partial class MainViewModel
             ChooseLookFor(open);
     }
 
-    /// <summary>Right click on a sermon → «Tema de este sermón…»: the sermon editor, opening the theme editor.</summary>
+    /// <summary>Right click on a sermon → «Retocar el diseño del sermón…»: the sermon editor, opening its design editor.</summary>
     [RelayCommand]
     private void ThemeSermonFor(Song? song) => OpenSermonEditor(song, SermonLookStart.Theme);
 
@@ -300,6 +300,19 @@ public sealed partial class MainViewModel
                 _themeManager.ShowForSong(song);
                 return ResolveSongTheme(song);
             },
+            EditDesign = !song.IsSermon
+                ? null
+                : (pending, slides) =>
+                {
+                    // The design chosen a moment ago is the one retouched.
+                    SaveChosenLook(song, pending);
+                    look!.ThemeChanged |= pending is { IsSaved: false };
+                    if (EditSermonDesign(song, slides) is null)
+                        return null;
+                    look!.ThemeChanged = true;
+                    return ResolveSongTheme(song);
+                },
+            Backdrop = SongBackdropFor(song),
         };
 
         if (song.IsSermon && PrimaryVersion is not null)
@@ -310,6 +323,8 @@ public sealed partial class MainViewModel
                 Choices = look.Choices,
                 ChooseLook = look.ChooseLook,
                 EditTheme = look.EditTheme,
+                EditDesign = look.EditDesign,
+                Backdrop = look.Backdrop,
                 BibleTheme = DefaultBibleTheme,
                 Version = PrimaryVersion.Abbreviation,
                 AskVerses = (title, message, start, withOptions) =>

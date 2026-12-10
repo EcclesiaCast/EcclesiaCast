@@ -141,11 +141,16 @@ public class LookChoicesTests
 
         Assert.Equal(HAlign.Right, dressedPoints.AlignH);
         Assert.All(dressedPoints.TextBoxes, b => Assert.Equal(HAlign.Right, b.AlignH));
-        Assert.Equal(right.Accent, dressedPoints.TextBoxes[0].Color);
+        Assert.Equal(right.Part(SermonPartKind.Heading).Color, dressedPoints.TextBoxes[0].Color);
         Assert.Equal(HAlign.Right, dressedVerse.AlignH);
         Assert.Equal(HAlign.Left, dressedVerse.TextBoxes[0].AlignH);
-        Assert.Equal(points.GetOverride()!.TextBoxes.Select(b => (b.Text, b.X, b.Y, b.FontSize)),
-            dressedPoints.TextBoxes.Select(b => (b.Text, b.X, b.Y, b.FontSize)));
+
+        // Since tanda I the design also places and letters each block; what is written stays.
+        var heading = right.Part(SermonPartKind.Heading);
+        Assert.Equal(["La fe", "Texto"], dressedPoints.TextBoxes.Select(b => b.Text));
+        Assert.Equal((heading.X, heading.Y, heading.Size, heading.Fill),
+            (dressedPoints.TextBoxes[0].X, dressedPoints.TextBoxes[0].Y, dressedPoints.TextBoxes[0].FontSize,
+                dressedPoints.TextBoxes[0].Fill));
     }
 
     [Fact]
@@ -188,7 +193,7 @@ public class LookChoicesTests
         var design = cards.First(c => c.Kind == LookKind.Design);
         var song = LookChoices.ForSong(SongThemeState.FollowsMain, Theme(1, "P"), Theme(1, "P"), []);
 
-        Assert.Equal(design.Design!.Accent, design.Dress(over, over, "Texto")!.TextBoxes[0].Color);
+        Assert.Equal(design.Design!.Part(SermonPartKind.Heading).Color, design.Dress(over, over, "Texto")!.TextBoxes[0].Color);
         Assert.Same(over, cards[0].Dress(over, over, "Texto"));
         Assert.All(song, c => Assert.Same(over, c.Dress(over, null, "Coro")));
     }

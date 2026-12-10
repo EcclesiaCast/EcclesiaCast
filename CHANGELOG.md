@@ -22,8 +22,20 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     queda marcado «Como estaba» para volver. Se abre con **🎨 Diseño** (abajo en el editor del
     sermón, con el nombre del que está puesto) o con clic derecho → «Diseño del sermón…». Desde el
     editor se ve enseguida en las diapositivas y queda al guardar; desde el clic derecho se guarda
-    al tocar «Usar». «✏ Retocar letra, colores y fondo…» abre el editor de temas sobre el elegido.
+    al tocar «Usar». «✏ Retocar el diseño…» abre el editor del diseño del sermón (abajo).
     Las diapositivas que agregues después salen con el mismo diseño.
+  - **Diez diseños nuevos** (Amanecer, Cartel, Mar profundo, Bosque, Vino, Alto contraste, Atardecer,
+    Pizarra, Pergamino y Luz): fondos en degradé, títulos con una raya o una barra de color, sobre
+    un cuadro semitransparente o en un bloque de color, letras con carácter y buen contraste para
+    leer de lejos. El diseño ahora decide también dónde va y de qué tamaño es cada cosa.
+  - **Editor del diseño del sermón** («✏ Retocar el diseño…» en la galería y en el editor, o clic
+    derecho → «Retocar el diseño del sermón…»). Se retocan uno por uno los tres tipos de
+    diapositiva (título, puntos y versículo), cada uno con su vista previa: para el título, los
+    puntos, el versículo y la cita, la letra, el tamaño, el color, la alineación, el lugar (más
+    arriba o más abajo, ancho y alto), un cuadro de color detrás y una raya al costado o debajo. Y
+    para todo el sermón el fondo: un color, un degradé o **sin fondo** (para usarlo sobre la cámara
+    o un video). Lo retocado queda como diseño del sermón y se pone en todas sus diapositivas de
+    cada tipo, sin tocar lo escrito.
   - **Versículos de la Biblia:** «➕ Diapositiva» → «Versículos de la Biblia…». Escribís el pasaje
     («Juan 2:3-7»), cuántos versículos van en cada diapositiva y su formato: **el del sermón** (su
     diseño, con la cita en un cuadro aparte) o **el de la Biblia** (como se proyecta desde la
@@ -64,6 +76,15 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   coro…) abajo. «Tema principal» la deja siguiendo al principal, como hasta ahora; una plantilla
   pasa a ser su tema propio. «✏ Retocar letra, colores y fondo…» abre el editor de temas, como
   antes.
+  - **Las plantillas vienen sin la leyenda** del nombre de la canción y el autor (se vuelve a poner
+    en Temas → Leyenda) y varias tienen ahora un fondo en degradé. Se agregó «Aurora».
+  - **«Sin fondo»** abajo en la galería (de canciones y de sermones): todas las opciones sin su
+    fondo, para usarlas sobre la cámara o un video. Si la elegida es el tema principal u otro tema
+    tuyo, queda como tema propio de la canción (el tema en sí no cambia).
+  - **La galería muestra el fondo propio de la canción** (la imagen, o un cuadro del video) detrás
+    de cada opción, como va a salir. Sin fondo propio, lo que no tiene fondo se ve a cuadros.
+- **Degradé en el fondo de los temas:** Temas → Fondo → «Degradé hacia un segundo color», de
+  costado, de arriba abajo o en diagonal.
 - **Elegir qué sale en la dirección general de la transmisión** (`/salida`). En Transmisión →
   Salida para OBS o vMix… tildás qué querés ahí: Biblia, canciones, sermones, anuncios (texto
   rápido, imágenes, videos, aviso al pie y cuenta regresiva) y placas. Así no hace falta pegar una
@@ -96,6 +117,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **Galería de temas y diseños: la tarjeta y la vista grande coinciden.** Las tarjetas no dibujaban
+  las franjas («Franjas blancas» se veía tenue y sin franja) y ahora usan el mismo dibujo que la
+  pantalla para el fondo, los cuadros y las rayas. «Tema principal» sin fondo ya no aparece con una
+  foto de fondo inventada: se ve como es.
+- **Una canción con un video de fondo propio** mostraba las tarjetas de la grilla en negro
+  mientras EN VIVO se veía el video. Ahora se saca un cuadro del video (un poco después del
+  comienzo, que suele ser negro) y va detrás de las tarjetas.
 - **Las tarjetas de la grilla se ven como la pantalla.** Cada una es una miniatura de lo que sale
   en el proyector: los renglones se cortan en los mismos lugares (antes una línea larga se partía
   en la tarjeta y en la pantalla entraba entera) y atrás va el fondo de la canción o el del tema.

@@ -888,7 +888,7 @@
                                                                 <MenuItem Header="Diseño del sermón…"
                                                                           Command="{Binding PlacementTarget.Tag.DesignSermonForCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                                                           CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                                <MenuItem Header="Tema de este sermón…"
+                                                                <MenuItem Header="Retocar el diseño del sermón…"
                                                                           Command="{Binding PlacementTarget.Tag.ThemeSermonForCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                                                           CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                                                                 <Separator/>

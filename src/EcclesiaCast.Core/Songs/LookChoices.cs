@@ -46,6 +46,12 @@ public sealed record LookChoice(
     /// </summary>
     public bool IsOn { get; init; }
 
+    /// <summary>
+    /// The card's look was changed in the gallery («Sin fondo»): it is saved
+    /// as a theme of the song's (or the sermon's) own, whatever the card was.
+    /// </summary>
+    public bool Retouched { get; init; }
+
     /// <summary>The heading the card goes under.</summary>
     public string Group => Kind switch
     {
@@ -96,6 +102,12 @@ public static class LookChoices
                     : "Su tema, retocado a mano",
                 saved) { IsSaved = true });
         }
+        else if (!SermonDesigns.All.Contains(wearing))
+        {
+            // A design retouched in the sermon design editor: its own card, first.
+            list.Add(new LookChoice(LookKind.AsItIs, wearing.Name,
+                "Tu diseño, retocado en el editor de diseño del sermón", saved, wearing) { IsSaved = true });
+        }
 
         foreach (var design in SermonDesigns.All)
         {
@@ -104,7 +116,9 @@ public static class LookChoices
                 isSaved ? saved : design.ApplyTo(saved), design) { IsSaved = isSaved });
         }
 
-        return MarkOn(list, pending is null ? null : c => c.Design == pending);
+        return MarkOn(list, pending is null
+            ? null
+            : c => c.Kind == LookKind.Design && c.Design is { } d && (d == pending || d.Name == pending.Name));
     }
 
     /// <summary>
@@ -150,6 +164,38 @@ public static class LookChoices
         }
 
         return MarkOn(list, pending is null ? null : pending.SameAs);
+    }
+
+    /// <summary>
+    /// The cards with «Sin fondo» ticked (asked for on 10/12/2026): every look
+    /// without its background, to go over the camera or a video. A card
+    /// already without one stays as it is; the rest lose theirs, and a design
+    /// remembers it. A card that changes is no longer the one saved, so it
+    /// can be used; the main theme or a shared one becomes then a theme of
+    /// the song's own (<see cref="LookChoice.Retouched"/>), since the theme
+    /// itself is not changed.
+    /// </summary>
+    public static IReadOnlyList<LookChoice> WithoutBackground(IReadOnlyList<LookChoice> cards, bool on)
+    {
+        if (!on)
+            return cards;
+
+        return cards.Select(card =>
+        {
+            if (card.Theme.TransparentBackground)
+                return card;
+
+            var retouched = card.Kind is not (LookKind.Preset or LookKind.Design);
+            if (card.Design is { } design)
+            {
+                var clear = design with { Transparent = true };
+                return card with { Design = clear, Theme = clear.ApplyTo(card.Theme), IsSaved = false, Retouched = retouched };
+            }
+
+            var theme = card.Theme.Clone();
+            theme.TransparentBackground = true;
+            return card with { Theme = theme, IsSaved = false, Retouched = retouched };
+        }).ToList();
     }
 
     /// <summary>

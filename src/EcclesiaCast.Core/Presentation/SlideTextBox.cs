@@ -23,7 +23,22 @@ public sealed record SlideTextBox(
     bool Bold = false,
     bool Italic = false,
     HAlign AlignH = HAlign.Center,
-    VAlign AlignV = VAlign.Center)
+    VAlign AlignV = VAlign.Center,
+
+    /// <summary>
+    /// A colour that fills the whole box behind its words («#AARRGGBB» lets
+    /// the background show through): a card behind a title, or a band from
+    /// one side of the screen to the other. Null: nothing behind.
+    /// </summary>
+    string? Fill = null,
+
+    /// <summary>The colour of the accent stroke (see <see cref="BarPlace"/>); null: none.</summary>
+    string? Bar = null,
+
+    BarPlace BarPlace = BarPlace.None,
+
+    /// <summary>Casing of this box alone; null follows the slide's.</summary>
+    TextCase? Case = null)
 {
     /// <summary>A new box low on the canvas, out of the way of centred lyrics.</summary>
     public static SlideTextBox Fresh(string text = "Texto") =>

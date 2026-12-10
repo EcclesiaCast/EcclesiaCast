@@ -9,12 +9,6 @@
         Background="{StaticResource BgBrush}"
         FontFamily="Segoe UI">
     <Window.Resources>
-        <!-- Detrás de los temas de fondo transparente, la misma «foto» oscura que en Temas -->
-        <LinearGradientBrush x:Key="PhotoDarkBrush" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#16223F" Offset="0"/>
-            <GradientStop Color="#3B2A5C" Offset="0.55"/>
-            <GradientStop Color="#B8643A" Offset="1"/>
-        </LinearGradientBrush>
         <SolidColorBrush x:Key="OnBrush" Color="#2E9E6A"/>
 
         <!-- Una tarjeta de la galería: borde azul la elegida, fondo al pasar el mouse -->
@@ -132,7 +126,7 @@
                                         AutomationProperties.Name="{Binding Label}">
                                     <StackPanel>
                                         <controls:AspectFitBox AspectRatio="1.7777777" MaxBoxHeight="160">
-                                            <Border Background="{StaticResource PhotoDarkBrush}" CornerRadius="3" ClipToBounds="True">
+                                            <Border CornerRadius="3" ClipToBounds="True">
                                                 <controls:SlideThumbnail Slide="{Binding Preview}" Backdrop="{Binding Backdrop}"
                                                                          IsHitTestVisible="False"/>
                                             </Border>
@@ -147,10 +141,13 @@
                 </StackPanel>
 
                 <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
-                    <Border Background="{StaticResource PhotoDarkBrush}" BorderBrush="{StaticResource LineBrush}"
-                            BorderThickness="1" ClipToBounds="True">
+                    <Grid ClipToBounds="True">
+                        <!-- Sin fondo propio, lo que no tiene fondo se ve a cuadros, como en Temas -->
+                        <Border Background="{StaticResource CheckerBrush}"/>
+                        <Image x:Name="BigBackdrop" Stretch="UniformToFill"/>
                         <controls:SlideView x:Name="BigView" IsHitTestVisible="False"/>
-                    </Border>
+                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
+                    </Grid>
                 </controls:AspectFitBox>
             </DockPanel>
         </Border>
@@ -186,7 +183,7 @@
                         <DataTemplate>
                             <StackPanel Width="186">
                                 <Grid Height="104.6">
-                                    <Border Background="{StaticResource PhotoDarkBrush}" CornerRadius="3" ClipToBounds="True">
+                                    <Border CornerRadius="3" ClipToBounds="True">
                                         <controls:SlideThumbnail Slide="{Binding Preview}" Backdrop="{Binding Backdrop}"
                                                                  IsHitTestVisible="False"/>
                                     </Border>
@@ -220,7 +217,11 @@
             <StackPanel Orientation="Horizontal">
                 <Button x:Name="RetouchButton" Content="✏ Retocar letra, colores y fondo…" Style="{StaticResource DarkButton}"
                         Padding="14,8" Click="Retouch_Click"/>
-                <TextBlock x:Name="ApplyNote" Style="{StaticResource Hint}" Margin="14,0,14,0" MaxWidth="440"/>
+                <CheckBox x:Name="WithoutBackgroundCheck" Content="Sin fondo" Foreground="White" FontSize="12"
+                          VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="14,0,0,0"
+                          Checked="WithoutBackground_Changed" Unchecked="WithoutBackground_Changed"
+                          ToolTip="Todos los diseños sin su fondo, para usarlos sobre la cámara o un video"/>
+                <TextBlock x:Name="ApplyNote" Style="{StaticResource Hint}" Margin="14,0,14,0" MaxWidth="360"/>
             </StackPanel>
         </DockPanel>
     </Grid>

@@ -122,7 +122,8 @@ public class SermonSlidesTests
             Assert.True(over.BoxX + over.BoxWidth <= 1920 && over.BoxY + over.BoxHeight <= 1080);
             Assert.All(over.TextBoxes, b => Assert.True(b.X + b.Width <= 1920 && b.Y + b.Height <= 1080));
             if (format != SermonFormat.Title)
-                Assert.Equal(design.Accent, over.TextBoxes.First().Color);
+                Assert.Equal(design.Part(format == SermonFormat.Verse ? SermonPartKind.Reference : SermonPartKind.Heading).Color,
+                    over.TextBoxes.First().Color);
         }
     }
 
