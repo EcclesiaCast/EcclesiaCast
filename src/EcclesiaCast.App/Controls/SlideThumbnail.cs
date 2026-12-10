@@ -54,14 +54,103 @@ public sealed class SlideThumbnail : Border
 
     private static readonly Brush DefaultBackground = Frozen(new SolidColorBrush(Color.FromRgb(0x10, 0x14, 0x1E)));
 
+    /// <summary>
+    /// The «CheckerBrush» of the Themes window («Probar sobre: Tablero»), with
+    /// the squares as big for the slide as they look there: 24 across.
+    /// </summary>
+    private static readonly Brush NoBackground = Frozen(new DrawingBrush
+    {
+        TileMode = TileMode.Tile,
+        Viewport = new Rect(0, 0, 80, 80),
+        ViewportUnits = BrushMappingMode.Absolute,
+        Stretch = Stretch.None,
+        Drawing = new DrawingGroup
+        {
+            Children =
+            {
+                new GeometryDrawing(new SolidColorBrush(Color.FromRgb(0x19, 0x1C, 0x24)), null, new RectangleGeometry(new Rect(0, 0, 80, 80))),
+                new GeometryDrawing(new SolidColorBrush(Color.FromRgb(0x20, 0x24, 0x2E)), null, new GeometryGroup
+                {
+                    Children = { new RectangleGeometry(new Rect(0, 0, 40, 40)), new RectangleGeometry(new Rect(40, 40, 40, 40)) },
+                }),
+            },
+        },
+    });
+
     private readonly Grid _canvas = new() { Width = CanvasWidth, Height = CanvasHeight, ClipToBounds = true };
     private bool _queued;
 
     public SlideThumbnail()
     {
         Child = new Viewbox { Stretch = Stretch.Uniform, Child = _canvas };
-        Loaded += (_, _) => QueueRender();
+        Loaded += (_, _) => DrawNowOrQueue();
         IsVisibleChanged += (_, _) => QueueRender();
+    }
+
+    // ── Sin pestañeo ─────────────────────────────────────────────
+
+    /// <summary>What the cards drawn lately showed (bounded): a card made again with the same is drawn at once.</summary>
+    private static readonly HashSet<string> Drawn = [];
+
+    private static int _drawNowLeft;
+    private static bool _drawNowReset;
+
+    /// <summary>
+    /// After moving, duplicating or deleting a slide the grid is made again
+    /// and every card is new: drawn later, each one showed empty for an
+    /// instant and the grid blinked (prueba 16, 10/12/2026). A card that shows
+    /// exactly what a card drawn before showed is drawn right away, before the
+    /// screen is painted; only a few each time, so a long chapter opened again
+    /// does not hold the program up. The rest fill in as before.
+    /// </summary>
+    private void DrawNowOrQueue()
+    {
+        if (!IsVisible || KeyOf(Slide, Backdrop) is not { } key || !Drawn.Contains(key) || !TakeDrawNow())
+        {
+            QueueRender();
+            return;
+        }
+
+        DrawSlide();
+    }
+
+    private bool TakeDrawNow()
+    {
+        if (!_drawNowReset)
+        {
+            _drawNowReset = true;
+            _drawNowLeft = 48;
+            Dispatcher.BeginInvoke(() => _drawNowReset = false, DispatcherPriority.Background);
+        }
+
+        if (_drawNowLeft <= 0)
+            return false;
+        _drawNowLeft--;
+        return true;
+    }
+
+    private static void Remember(string? key)
+    {
+        if (key is null)
+            return;
+        if (Drawn.Count > 3000)
+            Drawn.Clear();
+        Drawn.Add(key);
+    }
+
+    /// <summary>Everything that changes the drawing of a card, as text; null when it cannot be read.</summary>
+    private static string? KeyOf(SlideContent? slide, ImageSource? backdrop)
+    {
+        if (slide is null)
+            return null;
+        try
+        {
+            return System.Text.Json.JsonSerializer.Serialize(slide) + "|" + backdrop;
+        }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 
     /// <summary>
@@ -86,15 +175,19 @@ public sealed class SlideThumbnail : Border
     {
         _canvas.Children.Clear();
         var slide = Slide;
+        Remember(KeyOf(slide, Backdrop));
         var theme = slide?.Theme ?? SlideTheme.Fallback;
         var over = slide?.Override;
 
         // Behind the words: the song's own background (on the screen it covers
         // the theme's picture and colour), or the theme's picture, or its colour.
+        // With nothing of its own (a song without a background, on a
+        // transparent theme) the card shows the checkerboard of «sin fondo»
+        // of the Themes window, not a plain black.
         var picture = Backdrop ?? ThemePicture(theme.BackgroundImagePath);
         _canvas.Background = Backdrop is null && !theme.TransparentBackground
             ? BrushFromHex(theme.BackgroundColor, DefaultBackground)
-            : DefaultBackground;
+            : picture is null ? NoBackground : DefaultBackground;
         if (picture is not null)
             _canvas.Children.Add(new Image { Source = picture, Stretch = Stretch.UniformToFill });
         if (theme.BackgroundDim > 0)

@@ -35,12 +35,9 @@ public partial class SongDesignerWindow
         if (!_song.IsSermon)
             return;
 
-        VersesSectionPill.Visibility = Visibility.Visible;
         AddPassageButton.IsEnabled = _look?.HasBible == true;
         if (_look?.HasBible != true)
             AddPassageButton.ToolTip = "No hay una Biblia instalada";
-
-        SlidesList.PreviewMouseRightButtonUp += SlidesList_RightClick;
 
         // Verse slides made before the passages were kept are read back from
         // their reference. Copies: the song is only touched on «Guardar».
@@ -114,9 +111,8 @@ public partial class SongDesignerWindow
         var bible = _look?.HasBible == true;
         RemoveVersesButton.IsEnabled = has;
         ChangePassageButton.IsEnabled = has && bible;
-        OneBeforeButton.IsEnabled = has && bible && passage!.First > 1;
+        OneBeforeButton.IsEnabled = has && bible;
         OneAfterButton.IsEnabled = has && bible;
-        EditVerseButton.IsEnabled = has;
         SermonLookRadio.IsEnabled = has;
         BibleLookRadio.IsEnabled = has && _look?.BibleTheme is not null;
 
@@ -124,6 +120,21 @@ public partial class SongDesignerWindow
         SermonLookRadio.IsChecked = passage?.Look == VerseLook.Sermon;
         BibleLookRadio.IsChecked = passage?.Look == VerseLook.Bible;
         _listingVerses = false;
+    }
+
+    /// <summary>
+    /// The «Versículos» tab is there only on a verse slide; leaving one for
+    /// another kind goes back to «Texto».
+    /// </summary>
+    private void ShowVersesTabFor(int index)
+    {
+        if (!_song.IsSermon)
+            return;
+
+        var verse = index >= 0 && index < _overrides.Count && _overrides[index]?.Verses is not null;
+        if (!verse && VersesSectionPill.IsChecked == true)
+            TextSectionPill.IsChecked = true;
+        VersesSectionPill.Visibility = verse ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void VersesList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -178,95 +189,144 @@ public partial class SongDesignerWindow
         ListVerses(passage.Key);
     }
 
-    /// <summary>The passage written as it should be: the verses before and after are added, those left out go.</summary>
-    private void ChangePassage_Click(object sender, RoutedEventArgs e)
+    /// <summary>
+    /// «✏ Editar pasaje…» (or a double click on the passage): its reference,
+    /// how many verses go on each slide and its look, as when it was added.
+    /// The slides already there stay as they are; the verses missing from the
+    /// new range are added (also the ones whose slide was taken out) and the
+    /// ones left outside go. Another number of verses a slide makes them again.
+    /// </summary>
+    private void ChangePassage_Click(object sender, RoutedEventArgs e) => EditPassage();
+
+    private void VersesList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (VersesList.SelectedItem is VerseRow { IsPassage: true, Key.Length: > 0 })
+            EditPassage();
+    }
+
+    private void EditPassage()
     {
         if (_look is not { HasBible: true } look || ChosenPassage is not { } passage)
             return;
         if (_editing)
             CommitEdit();
 
-        var asked = look.AskVerses!("Extender el pasaje",
-            $"Escribí el pasaje completo como lo querés. Hoy es {passage.Reference}: por ejemplo "
-            + $"«{passage.BookName} {passage.Chapter}:{Math.Max(1, passage.First - 2)}-{passage.Last + 2}» suma dos versículos antes y dos después.",
-            new VersesRequest(passage.Reference, passage.PerSlide, passage.Look), false);
+        var asked = look.AskVerses!("Editar el pasaje",
+            $"Escribí el pasaje como lo querés. Hoy es {passage.Reference}: por ejemplo "
+            + $"«{passage.BookName} {passage.Chapter}:{Math.Max(1, passage.First - 2)}-{passage.Last + 2}» suma dos versículos antes y dos después. "
+            + "Lo que ya tiene queda como está.",
+            new VersesRequest(passage.Reference, passage.PerSlide, passage.Look), true);
         if (asked is null || look.ReadPassage!(asked.Passage) is not { } wanted)
             return;
 
-        if (SermonVerses.Change(passage, _overrides, wanted) is not { } change)
+        if (wanted.BookNumber != passage.BookNumber || wanted.Chapter != passage.Chapter)
         {
             Notice.Show($"«{asked.Passage}» es de otro capítulo. Para sumarlo usá «➕ Agregar pasaje…».",
-                "Extender el pasaje");
+                "Editar el pasaje");
             return;
         }
 
-        ApplyChange(passage, change);
+        // Another number of verses a slide: the slides are made again, in the look asked.
+        if (asked.PerSlide != passage.PerSlide)
+        {
+            var verses = look.GetVerses!(wanted);
+            if (verses.Count == 0)
+                return;
+            var sample = _overrides[passage.StartsAt]!.Verses!;
+            var slides = SermonSlides.FromVerses(verses, asked.PerSlide, _theme.TextColor, SermonDesign.Of(_theme),
+                asked.Look, sample.Version ?? look.Version, passage.Key);
+            var at = passage.StartsAt;
+            RemoveSlides(passage.Slides);
+            InsertSlides(at, slides);
+            ListVerses(passage.Key);
+            return;
+        }
+
+        if (SermonVerses.Reshape(passage, _overrides, wanted) is { IsNothing: false } edit)
+            ApplyEdit(passage, edit);
+
+        if (asked.Look != passage.Look && CurrentPassages().FirstOrDefault(p => p.Key == passage.Key) is { } now)
+            Relook(now, asked.Look);
+        ListVerses(passage.Key);
     }
 
-    private void OneBefore_Click(object sender, RoutedEventArgs e) => Widen(1, 0);
+    private void OneBefore_Click(object sender, RoutedEventArgs e) => Widen(after: false);
 
-    private void OneAfter_Click(object sender, RoutedEventArgs e) => Widen(0, 1);
+    private void OneAfter_Click(object sender, RoutedEventArgs e) => Widen(after: true);
 
-    private void Widen(int before, int after)
+    /// <summary>
+    /// One verse more: the closest one missing inside the passage on that
+    /// side of the chosen slide (a slide taken out comes back), and only when
+    /// none is missing, the next one outside the passage.
+    /// </summary>
+    private void Widen(bool after)
     {
-        if (_look is not { HasBible: true } || ChosenPassage is not { } passage)
+        if (_look is not { HasBible: true } look || ChosenPassage is not { } passage)
             return;
         if (_editing)
             CommitEdit();
 
-        if (SermonVerses.Change(passage, _overrides, passage.Widened(before, after)) is { } change)
-            ApplyChange(passage, change);
-    }
-
-    /// <summary>
-    /// Adds the verses before and after a passage (made like the rest of it:
-    /// as many on each slide and in the same look) and takes out the slides
-    /// left with none. Says so when the chapter has no more verses.
-    /// </summary>
-    private void ApplyChange(SermonPassage passage, PassageChange change)
-    {
-        var look = _look!;
-        var before = change.Before is { } b ? look.GetVerses!(b) : [];
-        var after = change.After is { } a ? look.GetVerses!(a) : [];
-
-        if (before.Count == 0 && after.Count == 0 && change.Remove.Count == 0)
+        var from = VersesList.SelectedItem is VerseRow { IsPassage: false } row ? row.Slide : -1;
+        if (SermonVerses.NearestGap(passage, _overrides, from, after) is { } gap
+            && look.GetVerses!(gap.Verses).Count > 0)
         {
-            Notice.Show(change.IsNothing
-                    ? $"El pasaje ya es {passage.Reference}."
-                    : $"{passage.BookName} {passage.Chapter} no tiene más versículos de ese lado.",
-                "Extender el pasaje");
+            ApplyEdit(passage, new PassageEdit([gap], []));
+            ListVerses(passage.Key, gap.At);
             return;
         }
 
-        var sample = _overrides[passage.StartsAt]!.Verses!;
-        IReadOnlyList<SongSection> Make(IReadOnlyList<Core.Abstractions.BibleVerseResult> verses) =>
-            verses.Count == 0
-                ? []
-                : SermonSlides.FromVerses(verses, passage.PerSlide, _theme.TextColor, SermonDesign.Of(_theme),
-                    passage.Look, sample.Version ?? look.Version, passage.Key);
-
-        // From the end, so the places counted before stay right.
-        var added = Make(after);
-        if (added.Count > 0)
-            InsertSlides(passage.EndsAfter, added);
-        if (change.Remove.Count > 0)
-            RemoveSlides(change.Remove);
-        var first = Make(before);
-        if (first.Count > 0)
-            InsertSlides(passage.StartsAt, first);
+        // Only the verse outside: a hole on the other side is not this button's.
+        var wanted = passage.Widened(after ? 0 : 1, after ? 1 : 0);
+        if (SermonVerses.Reshape(passage, _overrides, wanted) is not { } edit
+            || !ApplyEdit(passage, edit with
+            {
+                Add = edit.Add.Where(g => after ? g.Verses.VerseStart > passage.Last : g.Verses.VerseEnd < passage.First).ToList(),
+            }))
+        {
+            Notice.Show($"{passage.BookName} {passage.Chapter} no tiene más versículos de ese lado.", "Extender el pasaje");
+            return;
+        }
 
         ListVerses(passage.Key);
     }
 
-    private void EditVerse_Click(object sender, RoutedEventArgs e)
+    /// <summary>
+    /// Puts in the verses missing (made like the rest of the passage: as many
+    /// on each slide and in the same look) and takes out the slides left with
+    /// none. False when nothing changed: the chapter has no such verses.
+    /// </summary>
+    private bool ApplyEdit(SermonPassage passage, PassageEdit edit)
     {
-        if (VersesList.SelectedItem is not VerseRow { Slide: >= 0 } row || row.Slide >= _thumbs.Count)
-            return;
+        var look = _look!;
+        var sample = _overrides[passage.StartsAt]!.Verses!;
 
-        SlidesList.SelectedIndex = row.Slide;
-        if (_selectedBox != -1)
-            SelectBox(-1);
-        EnterEdit();
+        // From the end, so the places counted before stay right; on the same
+        // place the slide taken out goes first, so the new one lands there.
+        var steps = edit.Remove.Select(i => (At: i, Remove: true, Gap: (VerseGap?)null))
+            .Concat(edit.Add.Select(g => (At: g.At, Remove: false, Gap: (VerseGap?)g)))
+            .OrderByDescending(s => s.At)
+            .ThenByDescending(s => s.Remove)
+            .ToList();
+
+        var changed = false;
+        foreach (var step in steps)
+        {
+            if (step.Remove)
+            {
+                RemoveSlides([step.At]);
+                changed = true;
+                continue;
+            }
+
+            var verses = look.GetVerses!(step.Gap!.Verses);
+            if (verses.Count == 0)
+                continue;
+            InsertSlides(step.At, SermonSlides.FromVerses(verses, passage.PerSlide, _theme.TextColor,
+                SermonDesign.Of(_theme), passage.Look, sample.Version ?? look.Version, passage.Key));
+            changed = true;
+        }
+
+        return changed;
     }
 
     // ── Formato del pasaje ───────────────────────────────────────
@@ -287,29 +347,25 @@ public partial class SongDesignerWindow
         if (_editing)
             CommitEdit();
 
+        Relook(passage, look);
+        ListVerses(passage.Key);
+    }
+
+    private void Relook(SermonPassage passage, VerseLook look)
+    {
         var design = SermonDesign.Of(_theme);
         foreach (var i in passage.Slides)
             SetSlideDesign(i, SermonVerses.Relook(_overrides[i], look, _theme.TextColor, design));
 
         ReloadSelected();
-        ListVerses(passage.Key);
     }
 
     // ── Copiar y pegar formato ───────────────────────────────────
 
-    private void SlidesList_RightClick(object sender, MouseButtonEventArgs e)
+    /// <summary>A sermon's right click on a slide of the list: «Copiar formato» and «Pegar formato».</summary>
+    private void AddFormatItems(ContextMenu menu)
     {
-        if (ItemsControl.ContainerFromElement(SlidesList, (DependencyObject)e.OriginalSource) is not ListBoxItem item)
-            return;
-
-        SlidesList.SelectedItem = item.DataContext;
-        if (Selected < 0)
-            return;
-        e.Handled = true;
-
         var label = _working[Selected].Label;
-        var menu = new ContextMenu { PlacementTarget = item };
-
         var copy = new MenuItem { Header = new TextBlock { Text = $"Copiar formato de «{label}»" } };
         copy.Click += (_, _) => CopyFormat();
         menu.Items.Add(copy);
@@ -334,8 +390,6 @@ public partial class SongDesignerWindow
                 .Where(i => SlideFormatClipboard.FitsOn(_working[i].Label)).ToList());
             menu.Items.Add(all);
         }
-
-        menu.IsOpen = true;
     }
 
     private void CopyFormat()

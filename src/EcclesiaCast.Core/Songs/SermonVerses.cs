@@ -48,6 +48,22 @@ public sealed record PassageChange(BibleReference? Before, BibleReference? After
 }
 
 /// <summary>
+/// Verses of a passage that no slide shows (<see cref="Verses"/>) and where
+/// their slides go: before the slide at <see cref="At"/> of the sermon.
+/// </summary>
+public sealed record VerseGap(BibleReference Verses, int At);
+
+/// <summary>
+/// Changing a passage to another range of the same chapter: the verses to
+/// fetch and put in (before it, in the holes left by slides taken out, and
+/// after it) and the slides left with no verse inside the new range.
+/// </summary>
+public sealed record PassageEdit(IReadOnlyList<VerseGap> Add, IReadOnlyList<int> Remove)
+{
+    public bool IsNothing => Add.Count == 0 && Remove.Count == 0;
+}
+
+/// <summary>
 /// The verses of a sermon as passages: making their slides in one look or the
 /// other, listing them, changing a passage's range and changing its look
 /// without losing what was written on them.
@@ -155,6 +171,102 @@ public static partial class SermonVerses
             .ToList();
 
         return new PassageChange(before, after, remove);
+    }
+
+    /// <summary>
+    /// Going from a passage to <paramref name="wanted"/>, filling every verse
+    /// of the new range that no slide shows: the ones before and after it and
+    /// also the holes left by slides taken out (Salmos 23:1-6 without the
+    /// slide of 23:2 gets it back). The slides already there stay as they are.
+    /// Null when it is another book or chapter.
+    /// </summary>
+    public static PassageEdit? Reshape(SermonPassage passage, IReadOnlyList<SlideOverride?> overrides, BibleReference wanted)
+    {
+        if (wanted.BookNumber != passage.BookNumber || wanted.Chapter != passage.Chapter)
+            return null;
+
+        var start = wanted.VerseStart ?? 1;
+        var end = wanted.VerseStart is null ? EndOfChapter : wanted.VerseEnd ?? start;
+
+        var remove = passage.Slides
+            .Where(i => overrides[i]?.Verses is { } v && (v.Last < start || v.First > end))
+            .ToList();
+        var covered = Covered(passage, overrides, remove);
+
+        var add = new List<VerseGap>();
+        for (var verse = start; verse <= end; verse++)
+        {
+            if (covered.Contains(verse))
+                continue;
+            var last = verse;
+            while (last < end && !covered.Contains(last + 1))
+                last++;
+            add.Add(new VerseGap(new BibleReference(passage.BookNumber, passage.Chapter, verse, last),
+                PlaceFor(passage, overrides, verse)));
+            verse = last;
+        }
+
+        return new PassageEdit(add, remove);
+    }
+
+    /// <summary>
+    /// «＋1 antes» / «＋1 después» from one slide of the passage (or from the
+    /// passage itself, <paramref name="fromSlide"/> -1): the closest verse of
+    /// the passage that no slide shows, on that side. Null when there is no
+    /// hole on that side: then the verse comes from outside the passage.
+    /// </summary>
+    public static VerseGap? NearestGap(SermonPassage passage, IReadOnlyList<SlideOverride?> overrides, int fromSlide, bool after)
+    {
+        var covered = Covered(passage, overrides, []);
+        var anchor = passage.Slides.Contains(fromSlide) ? overrides[fromSlide]?.Verses : null;
+
+        if (after)
+        {
+            for (var verse = (anchor?.Last ?? passage.First - 1) + 1; verse <= passage.Last; verse++)
+            {
+                if (!covered.Contains(verse))
+                    return Gap(verse);
+            }
+        }
+        else
+        {
+            for (var verse = (anchor?.First ?? passage.Last + 1) - 1; verse >= passage.First; verse--)
+            {
+                if (!covered.Contains(verse))
+                    return Gap(verse);
+            }
+        }
+
+        return null;
+
+        VerseGap Gap(int verse) =>
+            new(new BibleReference(passage.BookNumber, passage.Chapter, verse, verse), PlaceFor(passage, overrides, verse));
+    }
+
+    /// <summary>The verses the slides of a passage show, leaving out the ones in <paramref name="leaving"/>.</summary>
+    private static HashSet<int> Covered(SermonPassage passage, IReadOnlyList<SlideOverride?> overrides, IReadOnlyCollection<int> leaving)
+    {
+        var covered = new HashSet<int>();
+        foreach (var i in passage.Slides.Where(i => !leaving.Contains(i)))
+        {
+            if (overrides[i]?.Verses is { } v)
+            {
+                for (var verse = v.First; verse <= v.Last; verse++)
+                    covered.Add(verse);
+            }
+        }
+        return covered;
+    }
+
+    /// <summary>Where the slide of a verse goes: before the first slide of the passage with later verses, or after its last.</summary>
+    private static int PlaceFor(SermonPassage passage, IReadOnlyList<SlideOverride?> overrides, int verse)
+    {
+        foreach (var i in passage.Slides)
+        {
+            if (overrides[i]?.Verses is { } v && v.First > verse)
+                return i;
+        }
+        return passage.EndsAfter;
     }
 
     /// <summary>

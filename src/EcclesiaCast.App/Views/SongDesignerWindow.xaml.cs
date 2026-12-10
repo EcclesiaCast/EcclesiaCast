@@ -115,6 +115,7 @@ public partial class SongDesignerWindow : Window
         for (var i = 0; i < song.Sections.Count; i++)
             _thumbs.Add(new Thumb(song.Sections[i].Label, BuildSlide(i)));
         SlidesList.ItemsSource = _thumbs;
+        SetUpSlideList();
         SetUpVerses();
 
         SlidesList.SelectedIndex = Math.Clamp(selectIndex, 0, Math.Max(0, _thumbs.Count - 1));
@@ -184,6 +185,7 @@ public partial class SongDesignerWindow : Window
         RebuildBoxPicker();
         LoadControls(_overrides[Selected]!);
         RefreshSelected();
+        ShowVersesTabFor(Selected);
     }
 
     private void LoadControls(SlideOverride over)
@@ -406,6 +408,8 @@ public partial class SongDesignerWindow : Window
         var wasWriting = _editing;
         if (!wasWriting)
             EnterEdit(); // selects everything
+        if (!_editing)
+            return; // the words of a verse are not written here
 
         // SelectionStart counts «\r\n» as two: measured on the text without «\r».
         var raw = InlineEditor.Text;
@@ -423,10 +427,14 @@ public partial class SongDesignerWindow : Window
         if (Selected < 0)
             return;
 
+        var over = _overrides[Selected]!;
+
+        // The words of a verse are the Bible's: only its reference and its format change.
+        if (_selectedBox < 0 && over.Verses is not null)
+            return;
+
         _editing = true;
         _editingIndex = Selected;
-
-        var over = _overrides[Selected]!;
 
         // An extra box edits its own words, on the spot, with its own look.
         if (_selectedBox >= 0 && _selectedBox < over.TextBoxes.Count)

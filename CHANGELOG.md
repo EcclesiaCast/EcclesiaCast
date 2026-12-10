@@ -25,12 +25,15 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     pestaña Biblia, con su tema y la cita abajo). Si el pasaje no existe, te dice por qué («Salmos
     tiene 150 capítulos: no hay capítulo 170») y te deja corregirlo.
   - **Los versículos, adentro del editor del sermón:** la pestaña «Versículos» (a la derecha, al
-    lado de Texto y Caja) muestra cada pasaje con sus diapositivas. Desde ahí corregís el texto de
-    uno, sacás un pasaje o una diapositiva, agregás otro pasaje y lo extendés: «＋1 antes»,
-    «＋1 después» o «Extender…», donde escribís el pasaje como lo querés (de «Juan 2:3-7» a
-    «Juan 2:1-10»). El formato del pasaje se cambia ahí mismo, entre el del sermón y el de la
-    Biblia, sin perder el texto que corregiste. Los versículos agregados con la prueba anterior
-    también aparecen.
+    lado de Texto y Caja, sólo cuando la diapositiva elegida es de un versículo) muestra cada pasaje
+    con sus diapositivas. Desde ahí sacás un pasaje o una diapositiva, agregás otro pasaje y lo
+    extendés: «＋1 antes» y «＋1 después» primero rellenan lo que falta adentro del pasaje (si
+    sacaste el 23:2, vuelve) y después suman el de afuera. «✏ Editar pasaje…» (o doble clic en el
+    pasaje) cambia la cita, cuántos versículos van en cada diapositiva y el formato; lo que ya
+    tiene queda como está. El formato del pasaje también se cambia ahí mismo, entre el del sermón
+    y el de la Biblia. El texto de un versículo no se edita (es el de la Biblia), ni ahí ni en el
+    lienzo; la cita y el formato sí. Los versículos agregados con la prueba anterior también
+    aparecen.
   - **Copiar el formato de una diapositiva a otras del mismo tipo** (un título a otro título, un
     versículo a otro versículo, unos puntos a otros puntos): clic derecho → «Copiar formato» y
     después «Pegar formato» o «Pegar formato en todas las de…», en la grilla y en la lista de
@@ -67,7 +70,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   cuando movés tus archivos de lugar.
 - **Supr borra la diapositiva elegida** en canciones y sermones, como clic derecho → «Eliminar».
   Con el orden trabado (🔒) pregunta antes. Mientras escribís en un cuadro, Supr borra letras como
-  siempre.
+  siempre. **También adentro del editor** de canciones y de sermones: en su lista de diapositivas,
+  Supr borra, el clic derecho tiene «Duplicar» y «Eliminar», y se arrastra una diapositiva a otro
+  lugar. Nada queda hasta «Guardar».
 - **Un candado del orden para las canciones y otro para los sermones.** Destrabar un sermón para
   acomodarlo ya no deja destrabadas las canciones. La primera vez, los sermones arrancan como
   estaba el candado.
@@ -84,7 +89,15 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   Vale para canciones, sermones (con sus cuadros) y la Biblia. Las tarjetas se dibujan a medida
   que el equipo está libre, así un capítulo largo no frena la grilla.
 - **Después de mover, duplicar, pegar o borrar una diapositiva, la grilla se queda en esa** (o en
-  la de al lado, si la borraste), en vez de volver al principio.
+  la de al lado, si la borraste), en vez de volver al principio. Y ya no pestañea: las tarjetas
+  que no cambiaron se dibujan enseguida.
+- **Los puntos separados de un sermón quedan justo después de la diapositiva de puntos**, en el
+  orden de la lista. Iban a parar arriba de todo: al guardar, las diapositivas agregadas en el
+  medio (también los versículos) tomaban el lugar del principio.
+- **Una canción sin fondo muestra en su tarjeta la cuadrícula de «sin fondo»** (la del
+  «Tablero» de la ventana Temas), no un negro liso.
+- **En «Salida para OBS o vMix» se leen las casillas** (Biblia, Canciones, Sermones, Anuncios,
+  Placas): el texto salía oscuro sobre el fondo oscuro.
 - **La copia de seguridad ahora lleva las imágenes, los videos y la música.** Antes guardaba sólo
   la lista: restaurada en otra computadora, los medios aparecían con su nombre pero vacíos. Al
   guardar elegís qué pestañas de medios van (y logos, música y fondos de los temas), con lo que

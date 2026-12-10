@@ -8,6 +8,13 @@
         WindowStartupLocation="CenterOwner"
         Background="{StaticResource BgBrush}"
         FontFamily="Segoe UI">
+    <Window.Resources>
+        <!-- Como en las otras ventanas: sin esto el texto de las casillas sale negro sobre el fondo oscuro -->
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
     <StackPanel Margin="22">
         <TextBlock Text="Salida para la transmisión"
                    FontSize="17" FontWeight="SemiBold" Foreground="White"/>

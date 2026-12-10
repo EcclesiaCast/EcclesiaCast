@@ -269,4 +269,87 @@ public class SermonVersesTests
         Assert.Equal("Nota", pasted.TextBoxes.Single().Text);
         Assert.Null(SlideFormats.CopyFormat(null, new SlideOverride(FontSize: 20)));
     }
+
+    // ── Huecos del pasaje ────────────────────────────────────────
+
+    /// <summary>Juan 2:1-6, one verse a slide, after a title, without the slides of <paramref name="without"/>.</summary>
+    private static List<SlideOverride?> WithHoles(params int[] without)
+    {
+        var all = new List<SongSection> { SermonSlides.Create(SermonFormat.Title, "#FFFFFF", "Bodas") };
+        all.AddRange(SermonSlides.FromVerses(John2(1, 6), 1, "#FFFFFF")
+            .Where(s => !without.Contains(s.GetOverride()!.Verses!.First)));
+        return Overrides(all);
+    }
+
+    [Fact]
+    public void One_after_fills_the_hole_next_to_the_chosen_slide()
+    {
+        // 1, 3, 5, 6 at places 1 to 4: Alexis took out 2 and 4 and stands on 1.
+        var overrides = WithHoles(2, 4);
+        var passage = SermonVerses.Passages(overrides)[0];
+
+        var gap = SermonVerses.NearestGap(passage, overrides, fromSlide: 1, after: true)!;
+
+        Assert.Equal(new BibleReference(43, 2, 2, 2), gap.Verses);
+        Assert.Equal(2, gap.At); // before the slide of 3
+    }
+
+    [Fact]
+    public void One_before_fills_the_closest_hole_before_the_chosen_slide()
+    {
+        var overrides = WithHoles(2, 4);
+        var passage = SermonVerses.Passages(overrides)[0];
+
+        // On 6 (place 4): the closest hole before it is 4, which goes before 5 (place 3).
+        var gap = SermonVerses.NearestGap(passage, overrides, fromSlide: 4, after: false)!;
+
+        Assert.Equal(new BibleReference(43, 2, 4, 4), gap.Verses);
+        Assert.Equal(3, gap.At);
+    }
+
+    [Fact]
+    public void With_no_hole_on_that_side_the_verse_comes_from_outside()
+    {
+        var overrides = WithHoles(2);
+        var passage = SermonVerses.Passages(overrides)[0];
+
+        Assert.Null(SermonVerses.NearestGap(passage, overrides, fromSlide: 2, after: true)); // from 3: 4, 5, 6 are there
+        Assert.NotNull(SermonVerses.NearestGap(passage, overrides, fromSlide: -1, after: true)); // the passage: 2 is missing
+    }
+
+    [Fact]
+    public void Reshaping_fills_the_holes_and_keeps_the_slides_there()
+    {
+        var overrides = WithHoles(2, 4);
+        var passage = SermonVerses.Passages(overrides)[0];
+
+        var edit = SermonVerses.Reshape(passage, overrides, new BibleReference(43, 2, 1, 8))!;
+
+        Assert.Equal(
+            [(new BibleReference(43, 2, 2, 2), 2), (new BibleReference(43, 2, 4, 4), 3), (new BibleReference(43, 2, 7, 8), 5)],
+            edit.Add.Select(g => (g.Verses, g.At)));
+        Assert.Empty(edit.Remove);
+    }
+
+    [Fact]
+    public void Reshaping_to_a_shorter_passage_takes_out_the_slides_left_outside()
+    {
+        var overrides = WithHoles(2);
+        var passage = SermonVerses.Passages(overrides)[0];
+
+        var edit = SermonVerses.Reshape(passage, overrides, new BibleReference(43, 2, 1, 4))!;
+
+        Assert.Equal([4, 5], edit.Remove); // 5 and 6
+        Assert.Equal(new BibleReference(43, 2, 2, 2), Assert.Single(edit.Add).Verses);
+        Assert.Null(SermonVerses.Reshape(passage, overrides, new BibleReference(43, 3, 1, 4)));
+    }
+
+    [Fact]
+    public void The_same_passage_with_no_holes_changes_nothing()
+    {
+        var overrides = WithHoles();
+        var passage = SermonVerses.Passages(overrides)[0];
+
+        Assert.True(SermonVerses.Reshape(passage, overrides, new BibleReference(43, 2, 1, 6))!.IsNothing);
+    }
 }
