@@ -68,22 +68,24 @@ public sealed partial class MainViewModel
         {
             case SongThemeState.Own:
                 SongThemeLabel = "🎨 Tema propio";
-                SongThemeHint = "Esta canción tiene su propio tema: cambiar el tema principal no la toca. Clic para cambiarlo o volver al principal.";
+                SongThemeHint = "Esta canción tiene su propio tema: cambiar el tema principal no la toca. Clic para elegir otro viéndola con cada uno, o volver al principal.";
                 break;
             case SongThemeState.Chosen:
                 SongThemeLabel = $"🎨 Tema: {ResolveSongTheme(song).Name}";
-                SongThemeHint = "Esta canción usa otro tema, no el principal. Clic para cambiarlo o volver al principal.";
+                SongThemeHint = "Esta canción usa otro tema, no el principal. Clic para elegir otro viéndola con cada uno, o volver al principal.";
                 break;
             default:
                 SongThemeLabel = "🎨 Tema principal";
-                SongThemeHint = "Esta canción sigue al tema principal. Clic para darle un tema propio.";
+                SongThemeHint = "Esta canción sigue al tema principal. Clic para elegirle otro viéndola con cada uno: tus temas o una plantilla lista.";
                 break;
         }
     }
 
     /// <summary>
-    /// Opens the theme editor on the open song's theme. A change made there
-    /// becomes the song's own theme, which the main theme no longer reaches.
+    /// The song's «🎨 Tema» button and «Tema de esta canción…»: the gallery of
+    /// its looks (the main theme, the other themes and the ready-made looks,
+    /// each drawn with the song), and from it the theme editor to touch up.
+    /// A look of its own is a theme the main theme no longer reaches.
     /// </summary>
     [RelayCommand]
     private void EditSongTheme()
@@ -91,18 +93,13 @@ public sealed partial class MainViewModel
         if (SelectedSong is null)
             return;
 
-        var song = _songs.Get(SelectedSong.Id) ?? SelectedSong;
-        if (!_themeManager.ShowForSong(song))
-            return;
-
-        NoteAction($"Cambiar el tema de la canción «{song.Title}»");
-        ReloadSongKeepingPlace(song.Id);
-        StatusText = new SongThemes(_themes, _songs).StateOf(song) switch
+        if (SelectedSong.IsSermon)
         {
-            SongThemeState.Own => $"«{song.Title}» tiene ahora su propio tema.",
-            SongThemeState.Chosen => $"«{song.Title}» usa ahora el tema «{ResolveSongTheme(song).Name}».",
-            _ => $"«{song.Title}» sigue al tema principal.",
-        };
+            ChooseLookFor(SelectedSong);
+            return;
+        }
+
+        ChooseLookFor(_songs.Get(SelectedSong.Id) ?? SelectedSong);
     }
 
     [RelayCommand]
@@ -293,7 +290,7 @@ public sealed partial class MainViewModel
         }
 
         RememberSongChange(before, "los cambios del diseño");
-        SaveChosenDesign(song, look);
+        SaveChosenLook(song, look.PendingChoice);
         NoteAction($"Guardar la canción «{SelectedSong.Title}»");
         var saved = _songs.Save(SelectedSong);
         ReloadSongKeepingPlace(saved.Id);

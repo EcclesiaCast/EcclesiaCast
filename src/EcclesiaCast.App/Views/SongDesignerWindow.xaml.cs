@@ -81,7 +81,7 @@ public partial class SongDesignerWindow : Window
         InitializeComponent();
         _song = song;
         _theme = theme;
-        _look = song.IsSermon ? look : null;
+        _look = look;
         _overrides = song.Sections.Select(s => s.GetOverride()).ToList();
         _texts = song.Sections.Select(s => s.Text).ToList();
         _working = song.Sections.ToList();
@@ -97,18 +97,7 @@ public partial class SongDesignerWindow : Window
         }
 
         if (_look is not null)
-        {
-            SermonLookPanel.Visibility = Visibility.Visible;
-
-            // From the right click on the list: the choice opens over the editor, on the slides.
-            ContentRendered += (_, _) =>
-            {
-                if (_look.StartWith == SermonLookStart.Design)
-                    ChooseDesign();
-                else if (_look.StartWith == SermonLookStart.Theme)
-                    EditTheme();
-            };
-        }
+            SetUpLook();
 
         FontCombo.ItemsSource = Fonts.SystemFontFamilies.Select(f => f.Source).OrderBy(n => n).ToList();
 
@@ -1207,49 +1196,6 @@ public partial class SongDesignerWindow : Window
         RefreshSelected();
     }
 
-    // ── Diseño y tema del sermón ─────────────────────────────────
-
-    private void SermonDesign_Click(object sender, RoutedEventArgs e) => ChooseDesign();
-
-    private void SermonTheme_Click(object sender, RoutedEventArgs e) => EditTheme();
-
-    /// <summary>
-    /// One of the ready-made designs: the slides are drawn with it at once,
-    /// titles and references recoloured. It becomes the sermon's theme on «Guardar».
-    /// </summary>
-    private void ChooseDesign()
-    {
-        if (_look is null)
-            return;
-        if (_editing)
-            CommitEdit();
-
-        var picked = _look.ChooseDesign();
-        if (picked < 0 || picked >= SermonDesigns.All.Count)
-            return;
-
-        var design = SermonDesigns.All[picked];
-        _design = design;
-        _look.PendingDesign = design;
-        _theme = design.ApplyTo(_theme);
-        for (var i = 0; i < _overrides.Count; i++)
-            _overrides[i] = SermonSlides.Recolor(_overrides[i], design);
-        RedrawAll();
-    }
-
-    /// <summary>The theme editor on the sermon's theme; the slides are drawn again with what it leaves.</summary>
-    private void EditTheme()
-    {
-        if (_look is null)
-            return;
-        if (_editing)
-            CommitEdit();
-
-        _theme = _look.EditTheme(_look.PendingDesign);
-        _look.PendingDesign = null; // saved as the theme before the theme editor opened
-        RedrawAll();
-    }
-
     private void RedrawAll()
     {
         for (var i = 0; i < _thumbs.Count; i++)
@@ -1288,7 +1234,7 @@ public partial class SongDesignerWindow : Window
             if (_touched.Contains(i))
                 section.SetOverride(Clean(_overrides[i]));
             else if (_design is not null)
-                section.SetOverride(SermonSlides.Recolor(section.GetOverride(), _design));
+                section.SetOverride(SermonSlides.Restyle(section.GetOverride(), section.Label, _design));
             keep.Add(section);
         }
 

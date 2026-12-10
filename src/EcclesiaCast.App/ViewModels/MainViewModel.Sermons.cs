@@ -147,7 +147,7 @@ public sealed partial class MainViewModel
         }
 
         RememberSongChange(before, "agregar una diapositiva nueva");
-        SaveChosenDesign(song, look);
+        SaveChosenLook(song, look.PendingChoice);
         NoteAction($"Guardar el sermón «{song.Title}»");
         var saved = _songs.Save(song);
         ReloadSongKeepingPlace(saved.Id);
@@ -251,11 +251,18 @@ public sealed partial class MainViewModel
 
     /// <summary>
     /// Right click on a sermon (in the list or on a slide) → «Diseño del
-    /// sermón…»: the sermon editor, opening its choice of designs, so the
-    /// slides are seen with the new look before saving.
+    /// sermón…»: the gallery of designs, with the sermon drawn in each one.
     /// </summary>
     [RelayCommand]
-    private void DesignSermonFor(Song? song) => OpenSermonEditor(song, SermonLookStart.Design);
+    private void DesignSermonFor(Song? song)
+    {
+        if (song is null || FindInLibrary(song.Id) is not { IsSermon: true } listed)
+            return;
+        if (SelectedSong?.Id != listed.Id)
+            SelectedSong = listed;
+        if (SelectedSong is { } open)
+            ChooseLookFor(open);
+    }
 
     /// <summary>Right click on a sermon → «Tema de este sermón…»: the sermon editor, opening the theme editor.</summary>
     [RelayCommand]
@@ -271,43 +278,37 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>
-    /// The sermon editor's «Diseño del sermón…» and «Tema del sermón…». The
-    /// design waits for «Guardar»; the theme editor saves on its own, as it
-    /// does everywhere.
+    /// The editor's look: the gallery («🎨 Diseño…» in a sermon, «🎨 Tema…»
+    /// in a song) and the theme editor. What is chosen in the gallery waits
+    /// for «Guardar»; the theme editor saves on its own, as it does everywhere.
+    /// A sermon's also carries the verses of the Bible.
     /// </summary>
-    private SermonLook? SermonLookFor(Song song, SermonLookStart start = SermonLookStart.None)
+    private SermonLook SermonLookFor(Song song, SermonLookStart start = SermonLookStart.None)
     {
-        if (!song.IsSermon)
-            return null;
-
         SermonLook? look = null;
         look = new SermonLook
         {
             StartWith = start,
-            ChooseDesign = () =>
-            {
-                var message = "Cambia los colores y la letra del sermón, y dónde van los títulos. "
-                              + "Lo que escribiste no se toca.\n\n"
-                              + string.Join('\n', SermonDesigns.All.Select(d => $"• {d.Name}: {d.Description}"));
-                return _textPrompt.Choose("Diseño del sermón", message, SermonDesigns.All.Select(d => d.Name).ToList());
-            },
+            Choices = pending => LookChoicesFor(song, pending),
+            ChooseLook = _songDesigner.ChooseLook,
             EditTheme = pending =>
             {
-                // A design chosen a moment ago becomes the theme first, so the
+                // A look chosen a moment ago becomes the theme first, so the
                 // theme editor starts from what the operator is looking at.
-                SaveChosenDesign(song, pending);
+                SaveChosenLook(song, pending);
                 look!.ThemeChanged = true;
                 _themeManager.ShowForSong(song);
                 return ResolveSongTheme(song);
             },
         };
 
-        if (PrimaryVersion is not null)
+        if (song.IsSermon && PrimaryVersion is not null)
         {
             look = new SermonLook
             {
                 StartWith = look.StartWith,
-                ChooseDesign = look.ChooseDesign,
+                Choices = look.Choices,
+                ChooseLook = look.ChooseLook,
                 EditTheme = look.EditTheme,
                 BibleTheme = DefaultBibleTheme,
                 Version = PrimaryVersion.Abbreviation,
@@ -327,17 +328,6 @@ public sealed partial class MainViewModel
         }
 
         return look;
-    }
-
-    /// <summary>The design chosen in the sermon editor becomes the sermon's own theme.</summary>
-    private void SaveChosenDesign(Song song, SermonLook? look) => SaveChosenDesign(song, look?.PendingDesign);
-
-    private void SaveChosenDesign(Song song, SermonDesign? design)
-    {
-        if (design is null)
-            return;
-        NoteAction($"Cambiar el diseño del sermón «{song.Title}»");
-        new SongThemes(_themes, _songs).SaveOwn(song, design.ApplyTo(ResolveSongTheme(song)));
     }
 
     /// <summary>Why a passage brought no verses, with the chapters and verses this Bible has.</summary>

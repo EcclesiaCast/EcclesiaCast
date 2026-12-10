@@ -15,4 +15,16 @@ public sealed class SongDesignerService : ISongDesigner
         window.ShowDialog();
         return window.Saved;
     }
+
+    public LookGalleryAnswer? ChooseLook(LookGalleryRequest request)
+    {
+        var window = new LookGalleryWindow(request)
+        {
+            // Over whichever window asked: the editor opens it too.
+            Owner = System.Windows.Application.Current.Windows.OfType<System.Windows.Window>().FirstOrDefault(w => w.IsActive)
+                    ?? System.Windows.Application.Current.MainWindow,
+        };
+        window.ShowDialog();
+        return window.Answer;
+    }
 }

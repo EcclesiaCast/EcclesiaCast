@@ -5,37 +5,41 @@ using EcclesiaCast.Core.Themes;
 
 namespace EcclesiaCast.App.Services;
 
-/// <summary>What the sermon editor opens first, besides the slides.</summary>
+/// <summary>What the editor opens first, besides the slides.</summary>
 public enum SermonLookStart
 {
     None,
-    Design,
     Theme,
 }
 
 /// <summary>
-/// «Diseño del sermón…» and «Tema del sermón…» from inside the sermon editor.
-/// The editor asks through these and draws its slides with the answer.
+/// The look of a song or a sermon from inside its editor: the gallery of looks
+/// («🎨 Diseño…» in a sermon, «🎨 Tema…» in a song) and the theme editor. The
+/// editor asks through these and draws its slides with the answer. For a
+/// sermon it also carries what the verses of the Bible need.
 /// </summary>
 public sealed class SermonLook
 {
-    /// <summary>Offers the ready-made designs: the index in <see cref="SermonDesigns.All"/>, or -1.</summary>
-    public required Func<int> ChooseDesign { get; init; }
+    /// <summary>The cards of the gallery, with the one waiting for «Guardar» (if any) marked as on.</summary>
+    public required Func<LookChoice?, IReadOnlyList<LookChoice>> Choices { get; init; }
+
+    /// <summary>Shows the gallery of looks; null when it is closed without choosing.</summary>
+    public required Func<LookGalleryRequest, LookGalleryAnswer?> ChooseLook { get; init; }
 
     /// <summary>
-    /// Opens the theme editor on the sermon's theme (saving first the design
-    /// passed, if one is still waiting) and gives back the theme the sermon
-    /// has afterwards.
+    /// Opens the theme editor on the theme of the song or the sermon (saving
+    /// first the look passed, if one is still waiting) and gives back the
+    /// theme it has afterwards.
     /// </summary>
-    public required Func<SermonDesign?, SlideTheme> EditTheme { get; init; }
+    public required Func<LookChoice?, SlideTheme> EditTheme { get; init; }
 
     /// <summary>What the editor opens as soon as it is on screen (the right click on the list asks for this).</summary>
     public SermonLookStart StartWith { get; init; }
 
-    /// <summary>The design chosen in the editor, still to become the sermon's theme when it is saved.</summary>
-    public SermonDesign? PendingDesign { get; set; }
+    /// <summary>The look chosen in the editor, still to be saved on «Guardar».</summary>
+    public LookChoice? PendingChoice { get; set; }
 
-    /// <summary>The theme editor was opened: the sermon's theme may have changed even if the editor is cancelled.</summary>
+    /// <summary>The theme editor was opened: the theme may have changed even if the editor is cancelled.</summary>
     public bool ThemeChanged { get; set; }
 
     // ── Versículos de la Biblia ──────────────────────────────────

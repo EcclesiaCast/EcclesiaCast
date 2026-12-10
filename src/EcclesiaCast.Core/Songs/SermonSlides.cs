@@ -255,6 +255,77 @@ public static class SermonSlides
         };
     }
 
+    /// <summary>
+    /// Puts a design on a slide already written: <see cref="Recolor"/>, and
+    /// on the slides made with a format (their label says which) the words
+    /// and the boxes of the format go where the design puts them (left,
+    /// centred or right), as a new slide of that format would come out. The
+    /// words, the sizes and the places of the boxes stay; a verse in the
+    /// Bible's look and the boxes added by hand are left as they are.
+    /// </summary>
+    public static SlideOverride? Restyle(SlideOverride? over, string? label, SermonDesign design)
+    {
+        var dressed = Recolor(over, design);
+        if (dressed is null || dressed.Verses is { Look: VerseLook.Bible } || FormatOf(label) is not { } format)
+            return dressed;
+
+        var align = AlignOf(design.Layout);
+        var boxes = dressed.TextBoxes.ToList();
+
+        // The boxes the format makes, in its order (see Create).
+        var formatBoxes = format switch
+        {
+            SermonFormat.TitleAndText or SermonFormat.TitleAndPoints or SermonFormat.Verse => 1,
+            SermonFormat.TitlePointsAndText => 2,
+            _ => 0,
+        };
+        for (var i = 0; i < Math.Min(formatBoxes, boxes.Count); i++)
+        {
+            boxes[i] = boxes[i] with
+            {
+                // The reference of a verse goes on the other side from the words.
+                AlignH = format == SermonFormat.Verse ? (align == HAlign.Right ? HAlign.Left : HAlign.Right) : align,
+            };
+        }
+
+        return dressed with
+        {
+            AlignH = dressed.AlignH is null ? null : align,
+            Boxes = dressed.Boxes is null ? null : boxes,
+        };
+    }
+
+    /// <summary>
+    /// The colours, lettering and sides of the titles and references of
+    /// <paramref name="original"/> (the slide as it was saved) back on the
+    /// slide as it is now, box by box; the words and the places stay as they
+    /// are now. A slide that did not exist before keeps its look.
+    /// </summary>
+    public static SlideOverride? TakeLookFrom(SlideOverride? now, SlideOverride? original)
+    {
+        if (now is null || original is null || ReferenceEquals(now, original))
+            return now;
+
+        var before = original.TextBoxes;
+        var boxes = now.TextBoxes
+            .Select((box, i) => i < before.Count
+                ? box with { Color = before[i].Color, FontFamily = before[i].FontFamily, AlignH = before[i].AlignH }
+                : box)
+            .ToList();
+        return now with
+        {
+            AlignH = original.AlignH ?? now.AlignH,
+            Boxes = now.Boxes is null ? null : boxes,
+        };
+    }
+
+    private static HAlign AlignOf(SermonLayout layout) => layout switch
+    {
+        SermonLayout.Centered => HAlign.Center,
+        SermonLayout.Right => HAlign.Right,
+        _ => HAlign.Left,
+    };
+
     // The titles sit at the top and the references low and bold; the plain
     // «Texto» box is the only one that is neither.
     private static bool IsTitleOrReference(SlideTextBox box) => box.Bold;

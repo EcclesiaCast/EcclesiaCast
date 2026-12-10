@@ -1,0 +1,167 @@
+using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Themes;
+
+namespace EcclesiaCast.Core.Songs;
+
+/// <summary>What a card of the gallery of looks puts on a song or a sermon.</summary>
+public enum LookKind
+{
+    /// <summary>
+    /// The look as it is saved, when no other card is it: a song's own theme,
+    /// a sermon whose theme was touched up by hand or that never had a design.
+    /// </summary>
+    AsItIs,
+
+    /// <summary>The main song theme: the song follows it (it has no theme of its own).</summary>
+    MainTheme,
+
+    /// <summary>One of the shared song themes: the song uses it and follows its changes.</summary>
+    SharedTheme,
+
+    /// <summary>One of the sermon designs: the theme and the colours of its titles.</summary>
+    Design,
+
+    /// <summary>One of the ready-made looks of the theme editor: it becomes the song's own theme.</summary>
+    Preset,
+}
+
+/// <summary>
+/// One card of the gallery of looks: its name, what it does, and the theme the
+/// song or the sermon is drawn with if it is chosen.
+/// </summary>
+public sealed record LookChoice(
+    LookKind Kind,
+    string Name,
+    string Description,
+    SlideTheme Theme,
+    SermonDesign? Design = null,
+    int? ThemeId = null)
+{
+    /// <summary>The look the song or the sermon has saved.</summary>
+    public bool IsSaved { get; init; }
+
+    /// <summary>
+    /// The look the editor shows now: the saved one, or the one chosen a
+    /// moment ago that is waiting for «Guardar».
+    /// </summary>
+    public bool IsOn { get; init; }
+
+    /// <summary>The heading the card goes under.</summary>
+    public string Group => Kind switch
+    {
+        LookKind.Design => "Diseños para sermones",
+        LookKind.Preset => "Plantillas listas",
+        _ => "Tus temas",
+    };
+
+    /// <summary>The same card, whatever was marked on it.</summary>
+    public bool SameAs(LookChoice? other) =>
+        other is not null && other.Kind == Kind && other.ThemeId == ThemeId
+        && string.Equals(other.Name, Name, StringComparison.Ordinal);
+
+    /// <summary>
+    /// A slide's own design as this look leaves it. A sermon design recolours
+    /// and places its titles and references; going back to the sermon as it
+    /// was takes their colours and places from <paramref name="original"/>
+    /// (the slide as it was saved). Songs keep their slides as they are: only
+    /// the theme changes.
+    /// </summary>
+    public SlideOverride? Dress(SlideOverride? now, SlideOverride? original, string? label) => Kind switch
+    {
+        LookKind.Design when Design is not null => SermonSlides.Restyle(now, label, Design),
+        LookKind.AsItIs => SermonSlides.TakeLookFrom(now, original),
+        _ => now,
+    };
+}
+
+/// <summary>The cards of the gallery of looks, for a sermon and for a song.</summary>
+public static class LookChoices
+{
+    /// <summary>
+    /// A sermon's cards: the ten designs, and before them the sermon as it is
+    /// when it wears none of them (touched up by hand, or never given one).
+    /// <paramref name="saved"/> is the theme it has saved; <paramref name="pending"/>
+    /// the design chosen in the editor and not saved yet.
+    /// </summary>
+    public static IReadOnlyList<LookChoice> ForSermon(SlideTheme saved, bool followsMain, SermonDesign? pending = null)
+    {
+        var wearing = SermonDesign.Of(saved);
+        var list = new List<LookChoice>();
+        if (wearing is null)
+        {
+            list.Add(new LookChoice(LookKind.AsItIs,
+                followsMain ? "Tema principal" : "Como está ahora",
+                followsMain
+                    ? "Todavía no tiene diseño: usa el tema principal de las canciones"
+                    : "Su tema, retocado a mano",
+                saved) { IsSaved = true });
+        }
+
+        foreach (var design in SermonDesigns.All)
+        {
+            var isSaved = design == wearing;
+            list.Add(new LookChoice(LookKind.Design, design.Name, design.Description,
+                isSaved ? saved : design.ApplyTo(saved), design) { IsSaved = isSaved });
+        }
+
+        return MarkOn(list, pending is null ? null : c => c.Design == pending);
+    }
+
+    /// <summary>
+    /// A song's cards: its own theme (when it has one), the main theme, the
+    /// other shared song themes and the ready-made looks. <paramref name="saved"/>
+    /// is the theme the song is drawn with today; <paramref name="pending"/>
+    /// the card chosen in the editor and not saved yet.
+    /// </summary>
+    public static IReadOnlyList<LookChoice> ForSong(
+        SongThemeState state, SlideTheme saved, SlideTheme main, IEnumerable<SlideTheme> shared,
+        LookChoice? pending = null)
+    {
+        var list = new List<LookChoice>();
+        if (state == SongThemeState.Own)
+        {
+            list.Add(new LookChoice(LookKind.AsItIs, "Su tema propio",
+                "Como la dejaste: es sólo de esta canción y cambiar el tema principal no la toca",
+                saved, ThemeId: saved.Id) { IsSaved = true });
+        }
+
+        list.Add(new LookChoice(LookKind.MainTheme, "Tema principal",
+            $"«{main.Name}»: la canción lo sigue, y si cambiás el tema principal cambia también acá",
+            main) { IsSaved = state == SongThemeState.FollowsMain });
+
+        foreach (var theme in shared)
+        {
+            var chosen = state == SongThemeState.Chosen && theme.Id == saved.Id;
+            if (theme.Id == main.Id || theme.OwnerSongId is not null || (theme.Kind != ThemeKind.Song && !chosen))
+                continue;
+            list.Add(new LookChoice(LookKind.SharedTheme, theme.Name,
+                "Uno de tus temas: la canción lo usa y sigue sus cambios", theme, ThemeId: theme.Id)
+            {
+                IsSaved = chosen,
+            });
+        }
+
+        foreach (var preset in ThemePresets.All)
+        {
+            var look = preset.ApplyTo(saved);
+            look.Kind = ThemeKind.Song;
+            list.Add(new LookChoice(LookKind.Preset, preset.Name,
+                preset.Description + ". Queda como tema propio de la canción", look));
+        }
+
+        return MarkOn(list, pending is null ? null : pending.SameAs);
+    }
+
+    /// <summary>
+    /// Marks the card the editor shows now: the one chosen and waiting, or
+    /// else the saved one. A pending choice that is no longer offered falls
+    /// back to the saved one.
+    /// </summary>
+    private static IReadOnlyList<LookChoice> MarkOn(List<LookChoice> list, Func<LookChoice, bool>? isPending)
+    {
+        var on = isPending is null ? -1 : list.FindIndex(c => isPending(c));
+        if (on < 0)
+            on = list.FindIndex(c => c.IsSaved);
+        return list.Select((c, i) => c with { IsOn = i == on }).ToList();
+    }
+}

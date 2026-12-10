@@ -516,12 +516,14 @@
                         Click="ResetSlide_Click" Padding="14,8"
                         ToolTip="Esta diapositiva vuelve a seguir el tema"/>
                 <StackPanel x:Name="SermonLookPanel" Orientation="Horizontal" Visibility="Collapsed" Margin="16,0,0,0">
-                    <Button Content="Diseño del sermón…" Style="{StaticResource DarkButton}"
-                            Click="SermonDesign_Click" Padding="14,8"
-                            ToolTip="Uno de los diseños listos: colores, letra y dónde van los títulos. Se ve enseguida y queda al guardar"/>
-                    <Button Content="Tema del sermón…" Style="{StaticResource DarkButton}" Margin="8,0,0,0"
-                            Click="SermonTheme_Click" Padding="14,8"
-                            ToolTip="Abre el editor de temas sobre el tema de este sermón; lo que cambies ahí se guarda al cerrarlo"/>
+                    <!-- La galería de diseños (sermón) o de temas (canción), con miniaturas;
+                         el botón dice cuál está puesto. -->
+                    <Button x:Name="LookButton" Content="🎨 Diseño…" Style="{StaticResource DarkButton}"
+                            Click="Look_Click" Padding="14,8" MaxWidth="260"
+                            BorderBrush="{StaticResource AccentBrush}"
+                            AutomationProperties.Name="Elegir el diseño"/>
+                    <Button x:Name="RetouchButton" Content="✏ Retocar letra y colores…" Style="{StaticResource DarkButton}"
+                            Margin="8,0,0,0" Click="Retouch_Click" Padding="14,8"/>
                 </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
