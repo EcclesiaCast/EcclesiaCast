@@ -44,6 +44,7 @@ public partial class MainWindow : Window
             vm.IsOutputMerged = !_outputSplit;
             vm.MediaSelectionChanged += (_, _) => RefreshMediaSelectionVisuals();
             vm.LyricsMatchFocused += (_, slide) => BringSlideIntoView(slide);
+            vm.SlideFocusRequested += (_, slide) => FocusSlideCard(slide);
             vm.MultiviewRequested += (_, _) => OpenMultiview(vm);
 
             // The grid of the Bible scrolls to the book picked or typed.
@@ -2042,6 +2043,53 @@ public partial class MainWindow : Window
             if (SlideGrid.ItemContainerGenerator.ContainerFromItem(slide) is FrameworkElement card)
                 card.BringIntoView();
         }, System.Windows.Threading.DispatcherPriority.Loaded);
+
+    /// <summary>
+    /// After moving, duplicating or deleting a slide the grid is built again:
+    /// the card moved (or the one beside the deleted one) is brought into
+    /// sight and takes the keyboard focus, so Supr, Enter or another drag go
+    /// on from there instead of from the first slide.
+    /// </summary>
+    private void FocusSlideCard(SlideItemViewModel slide) =>
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (SlideGrid.ItemContainerGenerator.ContainerFromItem(slide) is not FrameworkElement container)
+                return;
+
+            container.BringIntoView();
+            if (FindCardButton(container) is { } card)
+                card.Focus();
+        }, System.Windows.Threading.DispatcherPriority.Loaded);
+
+    private static System.Windows.Controls.Button? FindCardButton(DependencyObject parent)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is System.Windows.Controls.Button { DataContext: SlideItemViewModel } button)
+                return button;
+            if (FindCardButton(child) is { } found)
+                return found;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Supr on a card of a song or a sermon deletes that slide. Only from the
+    /// card itself: while typing in a box the key never reaches here, and a
+    /// verse or a page has nothing to delete.
+    /// </summary>
+    private void SlidesScroll_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Delete || Keyboard.Modifiers != ModifierKeys.None || e.IsRepeat
+            || DataContext is not MainViewModel vm
+            || e.OriginalSource is not System.Windows.Controls.Button { DataContext: SlideItemViewModel slide })
+            return;
+
+        if (vm.DeleteSlideWithKey(slide))
+            e.Handled = true;
+    }
 
     private static SlideItemViewModel? DraggedSlide(DragEventArgs e) =>
         e.Data.GetData(typeof(SlideItemViewModel)) as SlideItemViewModel;

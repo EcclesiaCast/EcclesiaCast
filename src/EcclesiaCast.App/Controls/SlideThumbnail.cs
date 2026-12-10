@@ -1,0 +1,329 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+using System.Windows.Threading;
+using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Themes;
+
+namespace EcclesiaCast.App.Controls;
+
+/// <summary>
+/// The card of a slide in the grid, drawn the way the screen shows it (asked
+/// for on 9/12/2026): the words go on the same 1920×1080 canvas, in the same
+/// box, letter and size <see cref="SlideTextFit"/> picks for the projector, so
+/// the lines break in the same places; and behind them the song's own
+/// background, or the theme's picture or colour.
+/// <para>
+/// It is not a whole <see cref="SlideView"/>: that one carries the logo, the
+/// countdown, the name plate and its video, and a chapter of 150 verses would
+/// build all of that 150 times on a modest notebook. This draws only the
+/// words, the extra boxes of a sermon and the caption, without the shadow and
+/// the outline (blur effects the graphics card redoes for every card). Each
+/// card is drawn when the computer is free, so a long song or chapter appears
+/// at once and the cards fill in.
+/// </para>
+/// </summary>
+public sealed class SlideThumbnail : Border
+{
+    public static readonly DependencyProperty SlideProperty =
+        DependencyProperty.Register(nameof(Slide), typeof(SlideContent), typeof(SlideThumbnail),
+            new PropertyMetadata(null, (d, _) => ((SlideThumbnail)d).QueueRender()));
+
+    /// <summary>The song's (or the Bible's) own background, when it has one: it goes behind the words instead of the theme's.</summary>
+    public static readonly DependencyProperty BackdropProperty =
+        DependencyProperty.Register(nameof(Backdrop), typeof(ImageSource), typeof(SlideThumbnail),
+            new PropertyMetadata(null, (d, _) => ((SlideThumbnail)d).QueueRender()));
+
+    public SlideContent? Slide
+    {
+        get => (SlideContent?)GetValue(SlideProperty);
+        set => SetValue(SlideProperty, value);
+    }
+
+    public ImageSource? Backdrop
+    {
+        get => (ImageSource?)GetValue(BackdropProperty);
+        set => SetValue(BackdropProperty, value);
+    }
+
+    private const double CanvasWidth = SlideTextFit.CanvasWidth;
+    private const double CanvasHeight = SlideTextFit.CanvasHeight;
+
+    private static readonly Brush DefaultBackground = Frozen(new SolidColorBrush(Color.FromRgb(0x10, 0x14, 0x1E)));
+
+    private readonly Grid _canvas = new() { Width = CanvasWidth, Height = CanvasHeight, ClipToBounds = true };
+    private bool _queued;
+
+    public SlideThumbnail()
+    {
+        Child = new Viewbox { Stretch = Stretch.Uniform, Child = _canvas };
+        Loaded += (_, _) => QueueRender();
+        IsVisibleChanged += (_, _) => QueueRender();
+    }
+
+    /// <summary>
+    /// One drawing per change, when the computer has nothing more urgent. A
+    /// hidden card (a page of a presentation shows its picture instead) is
+    /// not drawn at all.
+    /// </summary>
+    private void QueueRender()
+    {
+        if (_queued || !IsLoaded || !IsVisible)
+            return;
+
+        _queued = true;
+        Dispatcher.BeginInvoke(() =>
+        {
+            _queued = false;
+            DrawSlide();
+        }, DispatcherPriority.Background);
+    }
+
+    private void DrawSlide()
+    {
+        _canvas.Children.Clear();
+        var slide = Slide;
+        var theme = slide?.Theme ?? SlideTheme.Fallback;
+        var over = slide?.Override;
+
+        // Behind the words: the song's own background (on the screen it covers
+        // the theme's picture and colour), or the theme's picture, or its colour.
+        var picture = Backdrop ?? ThemePicture(theme.BackgroundImagePath);
+        _canvas.Background = Backdrop is null && !theme.TransparentBackground
+            ? BrushFromHex(theme.BackgroundColor, DefaultBackground)
+            : DefaultBackground;
+        if (picture is not null)
+            _canvas.Children.Add(new Image { Source = picture, Stretch = Stretch.UniformToFill });
+        if (theme.BackgroundDim > 0)
+            _canvas.Children.Add(new Rectangle { Fill = Brushes.Black, Opacity = Math.Clamp(theme.BackgroundDim, 0, 1) });
+
+        if (slide is null)
+            return;
+
+        var textCase = over?.Case ?? theme.TextCase;
+        var main = SlideTextFit.ApplyCase(slide.MainText, textCase);
+        var secondary = SlideTextFit.ApplyCase(slide.SecondaryText, textCase);
+        var fit = SlideTextFit.Fit(slide, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip);
+
+        var alignH = over?.AlignH ?? theme.AlignH;
+        var alignV = over?.AlignV ?? theme.AlignV;
+        var textAlignment = alignH switch
+        {
+            HAlign.Left => TextAlignment.Left,
+            HAlign.Right => TextAlignment.Right,
+            _ => TextAlignment.Center,
+        };
+        var fontFamily = new FontFamily(over?.FontFamily ?? theme.FontFamily);
+        var bold = over?.Bold ?? theme.Bold;
+        var italic = over?.Italic ?? theme.Italic;
+        var foreground = BrushFromHex(over?.TextColor ?? theme.TextColor, Brushes.White);
+        var wrapping = (over?.FitToWidth ?? theme.FitToWidth) ? TextWrapping.NoWrap : TextWrapping.Wrap;
+
+        var stack = new StackPanel
+        {
+            HorizontalAlignment = alignH switch
+            {
+                HAlign.Left => HorizontalAlignment.Left,
+                HAlign.Right => HorizontalAlignment.Right,
+                _ => HorizontalAlignment.Center,
+            },
+            VerticalAlignment = alignV switch
+            {
+                VAlign.Top => VerticalAlignment.Top,
+                VAlign.Bottom => VerticalAlignment.Bottom,
+                _ => VerticalAlignment.Center,
+            },
+        };
+
+        var mainText = new TextBlock
+        {
+            Text = main ?? string.Empty,
+            FontFamily = fontFamily,
+            FontSize = fit.FontSize,
+            FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal,
+            FontStyle = italic ? FontStyles.Italic : FontStyles.Normal,
+            Foreground = foreground,
+            TextAlignment = textAlignment,
+            TextWrapping = wrapping,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            TextDecorations = Decorations(over),
+        };
+        if (over?.LineSpacing is double spacing && spacing > 0)
+        {
+            mainText.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
+            mainText.LineHeight = fit.FontSize * spacing;
+        }
+
+        stack.Children.Add(mainText);
+
+        if (!string.IsNullOrEmpty(secondary))
+        {
+            var matches = theme.SecondaryMatchesPrimary;
+            stack.Children.Add(new TextBlock
+            {
+                Text = secondary,
+                FontFamily = fontFamily,
+                FontSize = Math.Max(20, fit.FontSize * (matches ? 1.0 : theme.SecondaryScale)),
+                FontWeight = matches && bold ? FontWeights.SemiBold : FontWeights.Normal,
+                FontStyle = (matches ? italic : theme.SecondaryItalic) ? FontStyles.Italic : FontStyles.Normal,
+                Foreground = matches ? foreground : BrushFromHex(theme.SecondaryColor, Brushes.LightSteelBlue),
+                TextAlignment = textAlignment,
+                TextWrapping = wrapping,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(0, SlideTextFit.SecondarySpacing, 0, 0),
+            });
+        }
+
+        _canvas.Children.Add(new Grid { Margin = fit.Margin, Children = { stack } });
+
+        if (over?.TextBoxes is { Count: > 0 } boxes)
+            _canvas.Children.Add(ExtraBoxes(boxes, fontFamily, textCase));
+
+        if (theme.ShowCaption && !string.IsNullOrEmpty(slide.Caption))
+            _canvas.Children.Add(Caption(theme, slide.Caption));
+    }
+
+    /// <summary>The extra text boxes of a sermon's slide, where and as <see cref="SlideView"/> draws them.</summary>
+    private static Canvas ExtraBoxes(IEnumerable<SlideTextBox> boxes, FontFamily mainFont, TextCase textCase)
+    {
+        var layer = new Canvas();
+        foreach (var box in boxes)
+        {
+            var holder = new Grid { Width = Math.Max(20, box.Width), Height = Math.Max(20, box.Height) };
+            holder.Children.Add(new TextBlock
+            {
+                Text = SlideTextFit.ApplyCase(box.Text, textCase) ?? string.Empty,
+                FontFamily = string.IsNullOrWhiteSpace(box.FontFamily) ? mainFont : new FontFamily(box.FontFamily),
+                FontSize = Math.Max(8, box.FontSize),
+                FontWeight = box.Bold ? FontWeights.Bold : FontWeights.Normal,
+                FontStyle = box.Italic ? FontStyles.Italic : FontStyles.Normal,
+                Foreground = BrushFromHex(box.Color, Brushes.White),
+                TextWrapping = TextWrapping.Wrap,
+                TextAlignment = box.AlignH switch
+                {
+                    HAlign.Left => TextAlignment.Left,
+                    HAlign.Right => TextAlignment.Right,
+                    _ => TextAlignment.Center,
+                },
+                VerticalAlignment = box.AlignV switch
+                {
+                    VAlign.Top => VerticalAlignment.Top,
+                    VAlign.Bottom => VerticalAlignment.Bottom,
+                    _ => VerticalAlignment.Center,
+                },
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+            });
+            Canvas.SetLeft(holder, box.X);
+            Canvas.SetTop(holder, box.Y);
+            layer.Children.Add(holder);
+        }
+
+        return layer;
+    }
+
+    /// <summary>The song's title (or the reference) in its corner, as on the screen.</summary>
+    private static Grid Caption(SlideTheme theme, string caption) => new()
+    {
+        Margin = new Thickness(theme.MarginHorizontal, theme.MarginVertical * 0.5,
+            theme.MarginHorizontal, theme.MarginVertical * 0.5),
+        Children =
+        {
+            new TextBlock
+            {
+                Text = caption,
+                FontFamily = new FontFamily(theme.CaptionFontFamily ?? theme.FontFamily),
+                FontSize = theme.CaptionFontSize,
+                Foreground = BrushFromHex(theme.CaptionColor, Brushes.LightSteelBlue),
+                HorizontalAlignment = theme.CaptionPosition switch
+                {
+                    CaptionPosition.TopLeft or CaptionPosition.BottomLeft => HorizontalAlignment.Left,
+                    CaptionPosition.TopCenter or CaptionPosition.BottomCenter => HorizontalAlignment.Center,
+                    _ => HorizontalAlignment.Right,
+                },
+                VerticalAlignment = SlideTextFit.IsCaptionOnTop(theme.CaptionPosition)
+                    ? VerticalAlignment.Top
+                    : VerticalAlignment.Bottom,
+            },
+        },
+    };
+
+    private static TextDecorationCollection? Decorations(SlideOverride? over)
+    {
+        var underline = over?.Underline ?? false;
+        var strikethrough = over?.Strikethrough ?? false;
+        if (!underline && !strikethrough)
+            return null;
+
+        var decorations = new TextDecorationCollection();
+        if (underline)
+            decorations.Add(TextDecorations.Underline);
+        if (strikethrough)
+            decorations.Add(TextDecorations.Strikethrough);
+        return decorations;
+    }
+
+    // ── La imagen del tema, leída una vez y chica ────────────────
+
+    private static readonly Dictionary<string, ImageSource?> ThemePictures = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The theme's picture at the width of a big card, read once for every
+    /// card that shows it: a chapter of 150 verses does not read the 4K file
+    /// 150 times.
+    /// </summary>
+    private static ImageSource? ThemePicture(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+            return null;
+        if (ThemePictures.TryGetValue(path, out var known))
+            return known;
+
+        ImageSource? picture = null;
+        if (File.Exists(path))
+        {
+            try
+            {
+                var bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.UriSource = new Uri(path);
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.DecodePixelWidth = 480;
+                bitmap.EndInit();
+                if (bitmap.CanFreeze)
+                    bitmap.Freeze();
+                picture = bitmap;
+            }
+            catch
+            {
+                // An unreadable file: the theme's colour, as on the screen.
+            }
+        }
+
+        ThemePictures[path] = picture;
+        return picture;
+    }
+
+    private static Brush BrushFromHex(string? hex, Brush fallback)
+    {
+        if (string.IsNullOrWhiteSpace(hex))
+            return fallback;
+
+        try
+        {
+            return Frozen(new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)));
+        }
+        catch (FormatException)
+        {
+            return fallback;
+        }
+    }
+
+    private static Brush Frozen(Brush brush)
+    {
+        brush.Freeze();
+        return brush;
+    }
+}

@@ -84,7 +84,15 @@ español de Windows, que viene instalado con el idioma.)
 desde la primera. Las flechas **←→** navegan en vivo. Si preferís mirarla antes,
 prendé **Ver antes de proyectar** (ver *Durante el servicio*).
 
+Cada tarjeta de la grilla es una **miniatura de la pantalla**: los renglones se
+cortan donde se cortan en el proyector y atrás va el fondo (el propio de la
+canción, o el del tema). Vale para canciones, sermones (con sus cuadros) y la
+Biblia. Lo que no se ve en la tarjeta es la sombra y el contorno de la letra, para
+que la grilla no se ponga lenta.
+
 ### Arriba de las diapositivas de una canción
+
+Lo mismo vale para las diapositivas de un sermón.
 
 - **🔍 Buscar en la letra…**: escribí unas palabras y se marcan en amarillo las
   diapositivas que las tienen («1 de 2»). **Enter** proyecta la marcada, **↓** o
@@ -101,7 +109,16 @@ prendé **Ver antes de proyectar** (ver *Durante el servicio*).
 - **🔒 Orden trabado**: así arranca, para que las diapositivas no se desacomoden
   sin querer al hacer clic. Si arrastrás una, no se mueve y abajo te dice cómo
   destrabarlo. Tocá el candado y queda **🔓 Orden destrabado** (en amarillo):
-  ahí sí se arrastran. Tocalo otra vez para trabarlo. El programa se acuerda.
+  ahí sí se arrastran a otro lugar (una raya marca dónde va a caer). Tocalo otra
+  vez para trabarlo. El programa se acuerda. Las canciones y los sermones tienen
+  **un candado cada uno**: destrabar un sermón para acomodarlo no deja
+  destrabadas las canciones.
+- **Supr** borra la diapositiva elegida (la última que tocaste, que tiene el borde
+  más claro), igual que clic derecho → **Eliminar**. Con el orden trabado pregunta
+  antes. Mientras escribís en un cuadro, Supr borra letras como siempre. El clic
+  derecho también tiene **Duplicar**, **Copiar** y **Pegar**.
+- Después de mover, duplicar, pegar o borrar una diapositiva, la grilla se queda
+  en esa (o en la de al lado, si la borraste), no vuelve al principio.
 - **🖼 Fondo**: el fondo propio de la canción. Poné una imagen o un video de
   fondo y tocá **🖼 → Usar el fondo que está en pantalla**, o hacé clic derecho
   en una imagen o video de Medios → **Usar como fondo de «…»**. Desde ahí, cada

@@ -43,8 +43,22 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   encuentra imágenes, videos o música, elegís una carpeta o un pendrive y EcclesiaCast los busca
   por su nombre, también en las carpetas que tenga adentro. Sirve para las copias viejas y para
   cuando movés tus archivos de lugar.
+- **Supr borra la diapositiva elegida** en canciones y sermones, como clic derecho → «Eliminar».
+  Con el orden trabado (🔒) pregunta antes. Mientras escribís en un cuadro, Supr borra letras como
+  siempre.
+- **Un candado del orden para las canciones y otro para los sermones.** Destrabar un sermón para
+  acomodarlo ya no deja destrabadas las canciones. La primera vez, los sermones arrancan como
+  estaba el candado.
 
 ### Corregido
+
+- **Las tarjetas de la grilla se ven como la pantalla.** Cada una es una miniatura de lo que sale
+  en el proyector: los renglones se cortan en los mismos lugares (antes una línea larga se partía
+  en la tarjeta y en la pantalla entraba entera) y atrás va el fondo de la canción o el del tema.
+  Vale para canciones, sermones (con sus cuadros) y la Biblia. Las tarjetas se dibujan a medida
+  que el equipo está libre, así un capítulo largo no frena la grilla.
+- **Después de mover, duplicar, pegar o borrar una diapositiva, la grilla se queda en esa** (o en
+  la de al lado, si la borraste), en vez de volver al principio.
 
 - **La copia de seguridad ahora lleva las imágenes, los videos y la música.** Antes guardaba sólo
   la lista: restaurada en otra computadora, los medios aparecían con su nombre pero vacíos. Al

@@ -26,6 +26,7 @@ public sealed partial class MainViewModel
     {
         OnPropertyChanged(nameof(IsBibleReading));
         OnPropertyChanged(nameof(ShowBibleVerseGrid));
+        OnPropertyChanged(nameof(SlideCardBackdrop));
     }
 
     /// <summary>The middle shows the chapter as text to read (verses in it, and the section on).</summary>

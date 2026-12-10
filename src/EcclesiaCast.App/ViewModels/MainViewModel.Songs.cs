@@ -351,7 +351,7 @@ public sealed partial class MainViewModel
         var before = SongSnapshot.Of(SelectedSong);
         SelectedSong.Sections.Insert(at,
             new SongSection { Label = c.Label, Text = c.Text, StyleJson = c.StyleJson });
-        ReindexAndSaveSong("Diapositiva pegada.", before, $"pegar «{c.Label}»");
+        ReindexAndSaveSong("Diapositiva pegada.", before, $"pegar «{c.Label}»", focusSection: at);
     }
 
     [RelayCommand]
@@ -365,7 +365,7 @@ public sealed partial class MainViewModel
         var before = SongSnapshot.Of(SelectedSong);
         SelectedSong.Sections.Insert(at,
             new SongSection { Label = section.Label, Text = section.Text, StyleJson = section.StyleJson });
-        ReindexAndSaveSong("Diapositiva duplicada.", before, $"duplicar «{section.Label}»");
+        ReindexAndSaveSong("Diapositiva duplicada.", before, $"duplicar «{section.Label}»", focusSection: at);
     }
 
     [RelayCommand]
@@ -382,15 +382,58 @@ public sealed partial class MainViewModel
         }
 
         var before = SongSnapshot.Of(SelectedSong);
+        var removed = SelectedSong.Sections.FindIndex(s => s.Id == section.Id);
+        var focus = SlidePlaces.AfterDelete(SelectedSong.Sections.Count, removed);
         SelectedSong.Sections.RemoveAll(s => s.Id == section.Id);
-        ReindexAndSaveSong("Diapositiva eliminada. Ctrl+Z la trae de vuelta.", before, $"eliminar «{section.Label}»");
+        var undo = SlidesOrderLocked
+            ? "Para traerla de vuelta: destrabá el candado (🔒) y apretá Ctrl+Z."
+            : "Ctrl+Z la trae de vuelta.";
+        ReindexAndSaveSong($"Diapositiva eliminada. {undo}", before, $"eliminar «{section.Label}»", focusSection: focus);
     }
 
     /// <summary>
-    /// Drag and drop in the slide grid: the dragged slide takes the place of
-    /// the one it was dropped on, and the song keeps the new order. Only song
-    /// slides move — a chapter's verses have an order of their own.
+    /// Supr on a slide of the grid (asked for on 9/12/2026): deletes it, as
+    /// «Eliminar» of its right click does. With the order locked (🔒) it asks
+    /// first, because a stray Supr in the middle of the service could not be
+    /// taken back with Ctrl+Z until the lock is opened. False when the card is
+    /// not a slide of a song or a sermon (a verse, a page): nothing happens.
     /// </summary>
+    public bool DeleteSlideWithKey(SlideItemViewModel? item)
+    {
+        var section = SectionOf(item);
+        if (section is null || SelectedSong is null)
+            return false;
+
+        if (SlidesOrderLocked && SelectedSong.Sections.Count > 1
+            && !Notice.Confirm(
+                $"¿Eliminar la diapositiva «{section.Label}»?\n\n"
+                + "El orden está trabado (🔒): para deshacerlo después hay que destrabar el candado y apretar Ctrl+Z.",
+                "Eliminar"))
+            return true;
+
+        DeleteSlide(item);
+        return true;
+    }
+
+    /// <summary>
+    /// Raised after a slide was moved, duplicated, pasted or deleted, with the
+    /// card that should keep the focus: the one moved, the copy, or the one
+    /// beside the deleted one. The grid scrolls to it and focuses it, instead
+    /// of going back to the first slide.
+    /// </summary>
+    public event EventHandler<SlideItemViewModel>? SlideFocusRequested;
+
+    /// <summary>The first card of the block at <paramref name="section"/> of the open song, once the grid was rebuilt.</summary>
+    private void RequestSlideFocus(int section)
+    {
+        if (SelectedSong is null || section < 0 || section >= SelectedSong.Sections.Count)
+            return;
+
+        var id = SelectedSong.Sections[section].Id;
+        if (Slides.FirstOrDefault(s => s.SectionId == id) is { } card)
+            SlideFocusRequested?.Invoke(this, card);
+    }
+
     /// <summary>
     /// Puts a dragged slide in the gap before the slide at <paramref name="gap"/>
     /// (0 = first, the number of slides = after the last), the way a word is
@@ -407,16 +450,14 @@ public sealed partial class MainViewModel
         if (fromIndex < 0)
             return;
 
-        // Taking it out shifts every gap after it one place to the left.
-        var toIndex = Math.Clamp(gap > fromIndex ? gap - 1 : gap, 0, sections.Count - 1);
-        if (toIndex == fromIndex)
+        if (SlidePlaces.MoveTarget(sections.Count, fromIndex, gap) is not int toIndex)
             return;
 
         var before = SongSnapshot.Of(SelectedSong);
         sections.RemoveAt(fromIndex);
         sections.Insert(toIndex, from);
         ReindexAndSaveSong($"«{from.Label}» pasó al lugar {toIndex + 1}. Ctrl+Z lo deshace.", before,
-            $"mover «{from.Label}» al lugar {toIndex + 1}");
+            $"mover «{from.Label}» al lugar {toIndex + 1}", focusSection: toIndex);
     }
 
     /// <summary>
@@ -425,7 +466,7 @@ public sealed partial class MainViewModel
     /// </summary>
     public bool CanMoveSlide(SlideItemViewModel? item) => SectionOf(item) is not null && !SlidesOrderLocked;
 
-    private void ReindexAndSaveSong(string status, SongSnapshot before, string what)
+    private void ReindexAndSaveSong(string status, SongSnapshot before, string what, int focusSection = -1)
     {
         if (SelectedSong is null)
             return;
@@ -440,6 +481,7 @@ public sealed partial class MainViewModel
         LoadSongs();
         SelectedSong = Songs.FirstOrDefault(s => s.Id == saved.Id);
         StatusText = status;
+        RequestSlideFocus(focusSection);
     }
 
     // ── Menú contextual de la lista de canciones ─────────────────

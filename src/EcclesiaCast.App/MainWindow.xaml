@@ -2127,6 +2127,7 @@
                             <ScrollViewer x:Name="SlidesScroll" VerticalScrollBarVisibility="Auto" Padding="6" Background="Transparent"
                                           AllowDrop="True" DragOver="SlidesScroll_DragOver"
                                           DragLeave="SlidesScroll_DragLeave" Drop="SlidesScroll_Drop"
+                                          PreviewKeyDown="SlidesScroll_PreviewKeyDown"
                                           PreviewMouseWheel="SlidesScroll_PreviewMouseWheel">
                                 <!-- En la lectura de la Biblia, la lista baja para dejar lugar a los nombres de las versiones -->
                                 <ScrollViewer.Style>
@@ -2202,11 +2203,16 @@
                                                                 Height="{Binding DataContext.SlideCardHeight, ElementName=SlideGrid}"
                                                                 CornerRadius="6" Background="#10141E"
                                                                 BorderBrush="{StaticResource LineBrush}"
-                                                                BorderThickness="1" Padding="10">
+                                                                BorderThickness="1" Padding="1">
                                                             <Grid>
-                                                                <!-- Todas las tarjetas del mismo tamaño: la letra
-                                                                     se achica hasta que entra entera -->
-                                                                <TextBlock x:Name="cardText" Text="{Binding PreviewText}"
+                                                                <!-- La diapositiva como sale en la pantalla (tanda C de la
+                                                                     1.6.1): los mismos cortes de renglón y el fondo -->
+                                                                <controls:SlideThumbnail x:Name="cardSlide"
+                                                                                         Slide="{Binding Slide}"
+                                                                                         Backdrop="{Binding DataContext.SlideCardBackdrop, ElementName=SlideGrid}"/>
+                                                                <!-- Las tarjetas de capítulo anterior/siguiente: sólo el texto -->
+                                                                <TextBlock x:Name="cardText" Text="{Binding PreviewText}" Margin="9"
+                                                                           Visibility="Collapsed"
                                                                            FontSize="{Binding DataContext.SlideCardFontSize, ElementName=SlideGrid}"
                                                                            Foreground="White"
                                                                            TextWrapping="Wrap"
@@ -2220,7 +2226,7 @@
                                                                 <!-- El rótulo va en la esquina, encima del texto,
                                                                      para no robarle un renglón arriba -->
                                                                 <Border HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                                                        Margin="0,0,-6,-6" Padding="5,1"
+                                                                        Margin="0,0,3,3" Padding="5,1"
                                                                         CornerRadius="4" Background="#E6262D3D">
                                                                     <TextBlock Text="{Binding Label}"
                                                                                FontSize="{Binding DataContext.SlideLabelFontSize, ElementName=SlideGrid}"
@@ -2232,8 +2238,18 @@
                                                         <ControlTemplate.Triggers>
                                                             <Trigger Property="IsMouseOver" Value="True">
                                                                 <Setter TargetName="card" Property="Background" Value="#1A2030"/>
+                                                                <Setter TargetName="card" Property="BorderBrush" Value="#5A6478"/>
                                                             </Trigger>
+                                                            <!-- La tarjeta con el foco del teclado (la que borra Supr) -->
+                                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                <Setter TargetName="card" Property="BorderBrush" Value="#8A94A8"/>
+                                                            </Trigger>
+                                                            <DataTrigger Binding="{Binding IsJump}" Value="True">
+                                                                <Setter TargetName="cardSlide" Property="Visibility" Value="Collapsed"/>
+                                                                <Setter TargetName="cardText" Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
                                                             <DataTrigger Binding="{Binding IsPage}" Value="True">
+                                                                <Setter TargetName="cardSlide" Property="Visibility" Value="Collapsed"/>
                                                                 <Setter TargetName="cardText" Property="Visibility" Value="Collapsed"/>
                                                                 <Setter TargetName="pageIcon" Property="Visibility" Value="Visible"/>
                                                                 <Setter TargetName="pageImage" Property="Visibility" Value="Visible"/>

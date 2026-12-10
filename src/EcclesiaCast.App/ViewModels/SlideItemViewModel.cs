@@ -55,6 +55,13 @@ public sealed partial class SlideItemViewModel(
 
     public bool IsPage => Page is not null;
 
+    /// <summary>
+    /// The previous/next chapter card: it only says where it goes, in plain
+    /// text. Every other card that projects words is drawn as the screen
+    /// shows it (<see cref="Controls.SlideThumbnail"/>); a page shows its picture.
+    /// </summary>
+    public bool IsJump => JumpTarget is not null;
+
     private System.Windows.Media.ImageSource? _pageImage;
     private bool _pageImageLoaded;
 

@@ -30,6 +30,23 @@ public sealed partial class MainViewModel
     [ObservableProperty]
     private bool _songHasOwnBackground;
 
+    /// <summary>
+    /// What the cards of the grid show behind the words: the open song's own
+    /// background, or the Bible's, as the screen will. Null leaves the theme's
+    /// picture or colour (a song without its own keeps whatever is on screen,
+    /// which the card cannot know).
+    /// </summary>
+    public System.Windows.Media.ImageSource? SlideCardBackdrop =>
+        IsSongOpen ? SongBackgroundPicture : IsBibleOpen ? BibleBackgroundPicture : null;
+
+    partial void OnSongBackgroundPictureChanged(System.Windows.Media.Imaging.BitmapImage? value) =>
+        OnPropertyChanged(nameof(SlideCardBackdrop));
+
+    partial void OnBibleBackgroundPictureChanged(System.Windows.Media.Imaging.BitmapImage? value) =>
+        OnPropertyChanged(nameof(SlideCardBackdrop));
+
+    partial void OnIsSongOpenChanged(bool value) => OnPropertyChanged(nameof(SlideCardBackdrop));
+
     /// <summary>The media a song's own background points at, if it is still in the library.</summary>
     private MediaItem? OwnBackgroundOf(Song? song) =>
         song?.BackgroundMediaId is int id ? _allMedia.FirstOrDefault(m => m.Id == id) : null;
