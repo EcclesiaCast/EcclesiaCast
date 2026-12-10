@@ -294,6 +294,34 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
     Biblia, números, un punto como título y la transmisión con título y cita. Todo «ok», con
     los pedidos de abajo.
 
+### Respuestas de Alexis a la 1.6.1-prueba.5 (10/12/2026)
+
+Probado y bien: error de pasaje claro, restablecer, formato de versículos, sacar y agregar
+pasajes, versículos de la prueba.4, copiar y pegar formato, tarjetas iguales a la pantalla (fluido
+en su PC), candado aparte, toda la transmisión (estilo y dirección de sermones, aviso, elegir qué
+sale) y la ventana maximizada («tremendo»). Restaurar (24–28) queda para después. Todo entra en la
+1.6.1.
+
+**Tanda G — Diseños con vistas previas, para sermones y canciones (Opus, pensado a fondo)**
+- [ ] Lo del diseño del sermón «está pero no me gusta». Quiere algo como la ventana Temas de
+  proyección («Plantillas listas»: miniaturas con nombre, un clic la pone, después se retoca):
+  intuitivo, con vistas previas y buena interfaz, **para sermones y para canciones**.
+
+**Tanda H — Arreglos de la prueba.5**
+- [ ] **Puntos separados:** tienen que quedar justo después de la diapositiva de puntos, no
+  arriba del todo.
+- [ ] **Un versículo no se edita nunca:** sacar la edición del texto de un versículo.
+- [ ] **Extender con huecos:** borró 23:2, se paró en 23:1 y «＋1» dijo que Salmos 23 no tiene
+  más versículos; esperaba que agregue el 2. Además, el encabezado del pasaje («Salmos 23:1-6 ·
+  formato del sermón») tiene que poder editarse y recargar con la misma configuración.
+- [ ] **Supr, Duplicar/Eliminar y arrastrar adentro de los editores** de sermones y de
+  canciones (en la grilla ya funciona).
+- [ ] **Pestañeo** de un instante después de mover, duplicar o borrar en la grilla: evitarlo.
+- [ ] La pestaña «Versículos» del editor sólo aparece si la diapositiva es de versículo.
+- [ ] Una canción sin fondo muestra en la tarjeta la cuadrícula de «sin fondo» (como en Temas).
+- [ ] «Salida para OBS o vMix»: el texto de las casillas (Biblia, Canciones…) sale oscuro sobre
+  fondo oscuro; que se lea.
+
 ### Respuestas de Alexis a la 1.6.1-prueba.4 (9/12/2026)
 
 Probado y bien: título y texto, números, versículos de a uno o de a dos, la transmisión con título
