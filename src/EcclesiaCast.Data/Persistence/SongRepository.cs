@@ -53,6 +53,11 @@ public sealed class SongRepository(string dbPath) : ISongRepository
     {
         using var db = new AppDbContext(dbPath);
 
+        // The list is the order: a slide inserted in the middle (a point
+        // separated, verses added) still has the Order it was made with.
+        for (var i = 0; i < song.Sections.Count; i++)
+            song.Sections[i].Order = i;
+
         if (song.Id == 0)
         {
             db.Songs.Add(song);

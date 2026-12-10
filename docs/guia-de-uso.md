@@ -103,6 +103,12 @@ Lo mismo vale para las diapositivas de un sermón.
   lugar: clic derecho sobre una diapositiva → **Nueva diapositiva después de
   esta…**. En **Editar canción (diseño)** también está **➕ Nueva diapositiva**,
   debajo de la lista.
+- **Adentro del editor** (de canciones y de sermones), la lista de diapositivas
+  de la izquierda hace lo mismo que la grilla: **Supr** borra la elegida, el clic
+  derecho tiene **Duplicar** y **Eliminar**, y se arrastra una diapositiva a otro
+  lugar (una raya marca dónde va a caer). Ahí no hace falta destrabar el
+  candado: nada queda hasta que tocás **Guardar**, y **Cancelar** lo deja como
+  estaba. Mientras escribís en un cuadro, Supr borra letras.
 - **↶ / ↷** (o **Ctrl+Z** / **Ctrl+Y**) deshacen y rehacen los cambios de la
   canción: mover, agregar, borrar, duplicar o pegar diapositivas, la edición
   rápida, el diseño y el editor de la letra. Cada canción tiene los suyos y se
@@ -120,6 +126,9 @@ Lo mismo vale para las diapositivas de un sermón.
   derecho también tiene **Duplicar**, **Copiar** y **Pegar**.
 - Después de mover, duplicar, pegar o borrar una diapositiva, la grilla se queda
   en esa (o en la de al lado, si la borraste), no vuelve al principio.
+- Una canción **sin fondo** (con un tema sin imagen ni color de fondo) muestra
+  en su tarjeta la cuadrícula gris de «sin fondo», la misma del **Tablero** de la
+  ventana Temas.
 - **🖼 Fondo**: el fondo propio de la canción. Poné una imagen o un video de
   fondo y tocá **🖼 → Usar el fondo que está en pantalla**, o hacé clic derecho
   en una imagen o video de Medios → **Usar como fondo de «…»**. Desde ahí, cada
@@ -174,17 +183,28 @@ y abre el editor, ya con la diapositiva del título.
   Si el pasaje no existe, la ventana te dice por qué (por ejemplo «Salmos tiene
   150 capítulos: no hay capítulo 170») y te deja corregirlo.
 - **Los versículos en el editor del sermón:** la pestaña **Versículos** (a la
-  derecha, al lado de **Texto** y **Caja**) lista cada pasaje y, debajo, sus
-  diapositivas. Elegí una para verla en el lienzo.
-  - **✏ Corregir el texto** (o doble clic en el lienzo) para cambiar lo que dice.
+  derecha, al lado de **Texto** y **Caja**) aparece cuando la diapositiva
+  elegida es de un versículo. Lista cada pasaje y, debajo, sus diapositivas.
+  Elegí una para verla en el lienzo.
+  - El **texto de un versículo no se cambia** (es el de la Biblia), ni ahí ni en
+    el lienzo. La cita (su cuadro) y el formato sí.
   - **🗑 Sacar** saca el pasaje entero, o sólo la diapositiva si elegiste una.
   - **➕ Agregar pasaje…** suma otro, después de la diapositiva elegida.
-  - **＋1 antes** y **＋1 después** suman un versículo de cada lado. **Extender…**
-    te deja escribir el pasaje como lo querés: de `Juan 2:3-7` a `Juan 2:1-10`
-    suma dos antes y tres después (y si lo achicás, saca las diapositivas que
-    quedan afuera). Los versículos nuevos salen como el resto del pasaje.
+  - **＋1 antes** y **＋1 después** suman un versículo de ese lado de la
+    diapositiva elegida. Primero rellenan lo que falta adentro del pasaje (si
+    sacaste la de Salmos 23:2 y estás en la del 23:1, **＋1 después** la trae de
+    vuelta); cuando no falta nada, suman el anterior o el siguiente al pasaje.
+    Sólo avisa «no tiene más versículos de ese lado» cuando de verdad no hay más.
+  - **✏ Editar pasaje…** (o doble clic en el renglón del pasaje, el de
+    «Salmos 23:1-6 · formato del sermón») abre la misma ventana de cuando lo
+    agregaste, con la cita, cuántos versículos van en cada diapositiva y el
+    formato. Escribí el pasaje como lo querés: de `Juan 2:3-7` a `Juan 2:1-10`
+    suma dos antes y tres después, rellena los que falten en el medio, y si lo
+    achicás saca las diapositivas que quedan afuera. Lo que ya tiene queda como
+    está. Si cambiás cuántos van en cada diapositiva, las del pasaje se hacen de
+    nuevo.
   - **Formato del pasaje:** **El del sermón** o **El de la Biblia**. Se rehacen
-    las diapositivas del pasaje; el texto que corregiste queda.
+    las diapositivas del pasaje; el texto queda.
 - **Copiar el formato** de una diapositiva a otras del mismo tipo: un título a
   otro título, un versículo a otro versículo, unos puntos a otros puntos. Clic
   derecho → **Copiar formato**, y en la otra **Pegar formato** (o **Pegar formato
