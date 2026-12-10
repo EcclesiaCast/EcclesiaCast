@@ -137,12 +137,29 @@ y abre el editor, ya con la diapositiva del título.
   esta**. Elegís el formato: título; título y texto; título y puntos; título,
   puntos y texto; versículo; o en blanco. Escribí encima de los textos de muestra
   con doble clic: lo que dejes sin cambiar sale en pantalla.
-- **Diseños:** en el editor del sermón, abajo, **Diseño del sermón…**. Hay 10
-  (letra, colores y dónde va cada título): las diapositivas se ven enseguida con
-  el diseño elegido y queda al **Guardar**. Lo que escribiste no se toca, y las
-  diapositivas que agregues después salen con el mismo diseño. Al lado,
-  **Tema del sermón…** abre el editor de temas (lo que cambies ahí se guarda al
-  cerrarlo). Los dos están también en el clic derecho del sermón y abren lo mismo.
+- **Diseños:** en el editor del sermón, abajo, **🎨 Diseño** (el botón dice cuál
+  tiene puesto), o clic derecho en el sermón → **Diseño del sermón…**. Se abre una
+  galería, como las plantillas listas de Temas: cada tarjeta es **tu sermón**
+  dibujado con uno de los 10 diseños (letra, colores y de qué lado van los
+  títulos).
+  - **Pasá el mouse** por una tarjeta y la ves grande a la izquierda. **Un clic**
+    la elige; **doble clic** (o **Usar «…»**) la pone.
+  - Debajo de la vista grande hay otras diapositivas del sermón (un título, unos
+    puntos, un versículo) con el mismo diseño. **Clic en una** para verla grande
+    y en todas las tarjetas. Si al sermón todavía le falta alguna, aparece una de
+    ejemplo.
+  - La marca verde **✓ Puesto** dice cuál tiene. Si elegiste otro, el que tenía
+    queda marcado **Como estaba**: elegilo para volver.
+  - Desde el editor, el diseño se ve enseguida en las diapositivas y queda al
+    **Guardar** (**Cancelar** lo deja como estaba). Desde el clic derecho, se
+    guarda al tocar **Usar**.
+  - Lo que escribiste no se toca: cambian los colores, la letra y el lado de los
+    títulos y las citas. Las diapositivas que agregues después salen con el mismo
+    diseño.
+  - **✏ Retocar letra, colores y fondo…** (en la galería y al lado de 🎨 Diseño
+    en el editor) abre el editor de temas sobre el tema del sermón, para cambiar
+    el tamaño, el fondo o lo que haga falta. Lo que cambies ahí se guarda al
+    cerrarlo. También está en el clic derecho → **Tema de este sermón…**.
 - **Restablecer diapositiva** (abajo, en el editor) devuelve la diapositiva a su
   formato: un título a título, un versículo a versículo, unos puntos a puntos,
   con los cuadros en su lugar y el diseño del sermón. Lo que escribiste queda.
@@ -516,6 +533,24 @@ quita.
 
 Cada **canción puede tener su propio tema**, y cada **diapositiva** su propio
 diseño (clic derecho sobre la canción → *Editar canción (diseño)*).
+
+**El tema de una canción, con vista previa.** El botón **🎨 Tema** de la canción
+(arriba de la grilla, dice qué tema usa), el clic derecho → **Tema de esta
+canción…** y el botón **🎨 Tema** abajo en el editor de la canción abren una
+galería con la canción dibujada en cada opción:
+
+- **Tus temas:** **Tema principal** (la canción lo sigue: si cambiás el principal,
+  cambia también ella; es lo que tienen todas al principio), los otros temas de
+  canciones que hiciste, y **Su tema propio** si ya tiene uno.
+- **Plantillas listas:** las mismas de Temas (Clásico, Claro, Sobre video, Tercio
+  inferior, Elegante, Alto contraste, Franjas…). Elegir una la pone como **tema
+  propio** de la canción: el tema principal no cambia y ya no la toca.
+- Se usa igual que la galería de los sermones: pasar el mouse para verla grande,
+  clic para elegir, **Usar «…»** o doble clic para ponerla. Abajo de la vista
+  grande, otras partes de la canción (verso, coro, puente). La marca **✓ Puesto**
+  dice cuál tiene.
+- **✏ Retocar letra, colores y fondo…** abre el editor de temas de la canción,
+  como antes, para cambiar lo que haga falta.
 
 ## 6. Playlist del servicio
 

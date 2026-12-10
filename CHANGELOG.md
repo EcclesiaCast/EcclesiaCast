@@ -14,11 +14,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - **Formatos al agregar una diapositiva** (en el editor y arriba de la grilla): título; título y
     texto; título y puntos; título, puntos y texto; versículo; o en blanco. Los cuadros ya vienen
     acomodados.
-  - **10 diseños** para todo el sermón, desde el editor del sermón («Diseño del sermón…», abajo):
-    letra, colores y dónde va cada título. Las diapositivas se ven enseguida con el diseño nuevo y
-    queda al guardar. Al lado, «Tema del sermón…» abre el editor de temas. Los dos siguen en el clic
-    derecho del sermón y abren lo mismo. Las diapositivas que agregues después salen con el mismo
-    diseño.
+  - **Galería de diseños con vista previa**, como las plantillas listas de Temas: cada tarjeta es
+    tu sermón dibujado con ese diseño (letra, colores y de qué lado van los títulos). Pasás el mouse
+    y lo ves grande; abajo, otras diapositivas del mismo sermón (título, puntos, versículo) con ese
+    diseño, y un clic en una la muestra en todas las tarjetas. Si al sermón le falta un título, unos
+    puntos o un versículo, aparecen de ejemplo. Una marca verde dice cuál está puesto, y el que tenía
+    queda marcado «Como estaba» para volver. Se abre con **🎨 Diseño** (abajo en el editor del
+    sermón, con el nombre del que está puesto) o con clic derecho → «Diseño del sermón…». Desde el
+    editor se ve enseguida en las diapositivas y queda al guardar; desde el clic derecho se guarda
+    al tocar «Usar». «✏ Retocar letra, colores y fondo…» abre el editor de temas sobre el elegido.
+    Las diapositivas que agregues después salen con el mismo diseño.
   - **Versículos de la Biblia:** «➕ Diapositiva» → «Versículos de la Biblia…». Escribís el pasaje
     («Juan 2:3-7»), cuántos versículos van en cada diapositiva y su formato: **el del sermón** (su
     diseño, con la cita en un cuadro aparte) o **el de la Biblia** (como se proyecta desde la
@@ -48,6 +53,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - **Estilo propio en la transmisión:** en Transmisión → Estilos de la transmisión… hay una
     pestaña **Sermones**, como las de la Biblia y las canciones (las transiciones son las mismas
     que las de las canciones). Y tienen su propia dirección para OBS, `/salida/sermones`.
+- **El tema de una canción, eligiéndolo con vista previa.** El botón **🎨 Tema** de la canción
+  (arriba de la grilla), el clic derecho → «Tema de esta canción…» y el botón nuevo **🎨 Tema**
+  del editor de la canción abren una galería con la canción dibujada en cada opción: el tema
+  principal, tus otros temas y las plantillas listas de Temas (Clásico, Claro, Sobre video, Tercio
+  inferior, Franjas…). Pasás el mouse y la ves grande, con otras partes de la canción (verso,
+  coro…) abajo. «Tema principal» la deja siguiendo al principal, como hasta ahora; una plantilla
+  pasa a ser su tema propio. «✏ Retocar letra, colores y fondo…» abre el editor de temas, como
+  antes.
 - **Elegir qué sale en la dirección general de la transmisión** (`/salida`). En Transmisión →
   Salida para OBS o vMix… tildás qué querés ahí: Biblia, canciones, sermones, anuncios (texto
   rápido, imágenes, videos, aviso al pie y cuenta regresiva) y placas. Así no hace falta pegar una
