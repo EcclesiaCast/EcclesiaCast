@@ -176,20 +176,10 @@ public sealed partial class MainViewModel
             return false;
         }
 
-        var name = Path.GetFileNameWithoutExtension(path);
-        var downloaded = new MediaItem
-        {
-            Name = name,
-            Path = path,
-            Type = MediaType.Video,
-            ThumbnailPath = MediaThumbnails.Create(path, MediaType.Video, App.VideoEngine),
-            Category = targetTab,
-            // A downloaded announcement behaves like the YouTube one did.
-            Behavior = item.Behavior,
-            EndBehavior = item.EndBehavior,
-            Muted = item.Muted,
-            Volume = item.Volume,
-        };
+        // Behaves like the YouTube entry did, but with its sound (see LocalCopyOf).
+        var downloaded = YouTubeDownloadFiles.LocalCopyOf(item, path, targetTab);
+        downloaded.ThumbnailPath = MediaThumbnails.Create(path, MediaType.Video, App.VideoEngine);
+        var name = downloaded.Name;
         // Now a file like any other: fitted as Ajustes → Videos says (a Short is vertical).
         ApplyNewVideoFit(downloaded);
         _media.Add(downloaded);

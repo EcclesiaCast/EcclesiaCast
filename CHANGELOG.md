@@ -57,6 +57,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **Un candado del orden para las canciones y otro para los sermones.** Destrabar un sermón para
   acomodarlo ya no deja destrabadas las canciones. La primera vez, los sermones arrancan como
   estaba el candado.
+- **Pixabay: vista previa de los videos.** Al dejar el mouse sobre un video encontrado, se
+  reproduce sin sonido en la misma tarjeta; al sacarlo vuelve la miniatura. Usa la versión chica
+  que da Pixabay (unos pocos MB, no el video entero) y no escribe nada en el disco. Con internet
+  lento queda la miniatura hasta que llega.
 
 ### Corregido
 
@@ -67,7 +71,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   que el equipo está libre, así un capítulo largo no frena la grilla.
 - **Después de mover, duplicar, pegar o borrar una diapositiva, la grilla se queda en esa** (o en
   la de al lado, si la borraste), en vez de volver al principio.
-
 - **La copia de seguridad ahora lleva las imágenes, los videos y la música.** Antes guardaba sólo
   la lista: restaurada en otra computadora, los medios aparecían con su nombre pero vacíos. Al
   guardar elegís qué pestañas de medios van (y logos, música y fondos de los temas), con lo que
@@ -80,8 +83,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **Ya no se cierra al buscar fondos en Pixabay** cuando no puede escribir en el disco: las
   miniaturas (también las de YouTube) se bajan a memoria. Si queda poco espacio, el programa avisa
   al abrirse y antes de bajar un fondo.
-- **En pantallas chicas (1366×768, o con Windows al 125 %) la ventana abre maximizada,** con
-  minimizar y cerrar a la vista.
+- **La ventana principal abre maximizada.** Si la última vez la dejaste sin maximizar, abre con
+  el tamaño y en el lugar que tenía (si sigue entrando en la pantalla; si no, centrada o
+  maximizada). En pantallas chicas (1366×768, o con Windows al 125 %) minimizar y cerrar quedan
+  siempre a la vista.
+- **Un video bajado de YouTube ahora suena.** El video de YouTube por internet entra sin sonido
+  (para que nada suene de golpe), y la copia descargada heredaba ese silencio. Ahora la copia
+  entra con sonido; si la pestaña está silenciada, sigue sin sonar. Los que bajaste antes se
+  arreglan con **🔇 Sin sonido** debajo del EN VIVO o en sus Propiedades.
 - **La playlist no se vuelve a plegar sola** si la abrís con la Biblia en grilla.
 - **El historial de versículos guarda también los que proyectás con un clic.** Con las flechas,
   entran los que quedan en pantalla unos segundos.

@@ -40,4 +40,32 @@ public class YouTubeDownloadFilesTests
         Assert.Null(YouTubeDownloadFiles.AlreadyDownloaded(files, "DctG4SabK9k"));
         Assert.Null(YouTubeDownloadFiles.AlreadyDownloaded(files, ""));
     }
+
+    [Fact]
+    public void A_downloaded_video_has_sound_though_the_YouTube_entry_came_in_silent()
+    {
+        var online = new MediaItem
+        {
+            Type = MediaType.YouTube,
+            YouTubeId = "DctG4SabK9k",
+            Behavior = MediaBehavior.Foreground,
+            EndBehavior = VideoEndBehavior.Logo,
+            Muted = true,
+            Volume = 0,
+        };
+
+        var copy = YouTubeDownloadFiles.LocalCopyOf(online, Path.Combine(Folder, "Rescate [DctG4SabK9k].mp4"), "Anuncios");
+
+        Assert.False(copy.Muted);
+        Assert.Equal(100, copy.Volume);
+        Assert.Equal(MediaType.Video, copy.Type);
+        Assert.Equal("Rescate [DctG4SabK9k]", copy.Name);
+        Assert.Equal("Anuncios", copy.Category);
+        Assert.Equal((MediaBehavior.Foreground, VideoEndBehavior.Logo), (copy.Behavior, copy.EndBehavior));
+    }
+
+    [Fact]
+    public void A_downloaded_video_keeps_the_volume_chosen_for_the_YouTube_one() =>
+        Assert.Equal(60, YouTubeDownloadFiles.LocalCopyOf(
+            new MediaItem { Type = MediaType.YouTube, Volume = 60 }, Path.Combine(Folder, "x [id].mp4"), "Videos").Volume);
 }

@@ -171,16 +171,7 @@ public partial class MainWindow : Window
         RestoreLayoutOptions();
         RestoreUiMode();
 
-        if (settings.Get(LayoutWindowKey)?.Split(';') is [var w, var h, var state]
-            && double.TryParse(w, out var width) && double.TryParse(h, out var height))
-        {
-            Width = Math.Max(MinWidth, width);
-            Height = Math.Max(MinHeight, height);
-            if (state == "max")
-                WindowState = WindowState.Maximized;
-        }
-
-        FitToScreen();
+        FitToScreen(settings.Get(LayoutWindowKey));
 
         Closing += (_, _) => SaveLayout();
 
@@ -188,17 +179,55 @@ public partial class MainWindow : Window
         Closing += (_, _) => Services.FeedbackCoordinator.AskOnClosing(this);
     }
 
-    /// <summary>The default size, or one saved on a bigger monitor, may not fit this screen.</summary>
-    private void FitToScreen()
+    /// <summary>
+    /// Maximized, unless the operator left it not maximized last time: then at
+    /// that size and place, if they still fit (see <see cref="Core.Displays.WindowStart"/>).
+    /// </summary>
+    private void FitToScreen(string? saved)
     {
         var area = SystemParameters.WorkArea;
-        var fit = Core.Displays.WindowFit.For(Width, Height, MinWidth, MinHeight, area.Width, area.Height);
+        var start = Core.Displays.WindowStart.For(
+            saved, Width, Height, MinWidth, MinHeight,
+            new Core.Displays.WindowArea(area.Left, area.Top, area.Width, area.Height),
+            ScreensInWpfUnits());
+        var fit = start.Fit;
         MinWidth = fit.MinWidth;
         MinHeight = fit.MinHeight;
         Width = fit.Width;
         Height = fit.Height;
+        if (start is { Left: double left, Top: double top })
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = left;
+            Top = top;
+        }
         if (fit.Maximize)
             WindowState = WindowState.Maximized;
+    }
+
+    /// <summary>
+    /// The working area of every monitor, in the units of <see cref="Window.Left"/>.
+    /// Windows gives pixels; the main screen's scaling turns them into WPF units.
+    /// </summary>
+    private static List<Core.Displays.WindowArea> ScreensInWpfUnits()
+    {
+        try
+        {
+            var primary = System.Windows.Forms.Screen.PrimaryScreen;
+            var scale = primary is null || SystemParameters.WorkArea.Width <= 0
+                ? 1.0
+                : primary.WorkingArea.Width / SystemParameters.WorkArea.Width;
+            return System.Windows.Forms.Screen.AllScreens
+                .Select(s => new Core.Displays.WindowArea(
+                    s.WorkingArea.Left / scale, s.WorkingArea.Top / scale,
+                    s.WorkingArea.Width / scale, s.WorkingArea.Height / scale))
+                .ToList();
+        }
+        catch
+        {
+            var area = SystemParameters.WorkArea;
+            return [new(area.Left, area.Top, area.Width, area.Height)];
+        }
     }
 
     private double? ReadDouble(string key) =>
@@ -219,10 +248,13 @@ public partial class MainWindow : Window
             _settings.Set(LayoutMediaKey, _mediaHeight.ToString("0"));
             SaveOutputHeights();
 
-            var size = WindowState == WindowState.Maximized
-                ? $"{RestoreBounds.Width:0};{RestoreBounds.Height:0};max"
-                : $"{Width:0};{Height:0};normal";
-            _settings.Set(LayoutWindowKey, size);
+            // Minimized counts as "not maximized" at the size and place it had; RestoreBounds
+            // holds them while the window is not Normal.
+            var bounds = WindowState == WindowState.Normal
+                ? new Rect(Left, Top, Width, Height)
+                : RestoreBounds;
+            _settings.Set(LayoutWindowKey, Core.Displays.WindowStart.Format(
+                bounds.Width, bounds.Height, WindowState == WindowState.Maximized, bounds.Left, bounds.Top));
         }
         catch
         {

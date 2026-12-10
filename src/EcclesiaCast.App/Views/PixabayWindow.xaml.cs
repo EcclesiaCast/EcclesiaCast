@@ -16,7 +16,7 @@ public sealed partial class PixabayCard : ObservableObject
     {
         Hit = hit;
         AlreadyHave = alreadyHave;
-
+        PreviewUrl = PixabayBackgrounds.PreviewUrl(hit);
     }
 
     public PixabayHit Hit { get; }
@@ -33,6 +33,13 @@ public sealed partial class PixabayCard : ObservableObject
 
     [ObservableProperty]
     private bool _isSelected;
+
+    /// <summary>The small video to play while the mouse is on it; null for a photo.</summary>
+    public string? PreviewUrl { get; }
+
+    /// <summary>The picture of that video now playing; null shows the thumbnail.</summary>
+    [ObservableProperty]
+    private System.Windows.Media.ImageSource? _previewFrame;
 }
 
 /// <summary>
@@ -53,6 +60,7 @@ public partial class PixabayWindow : Window
     private bool _photos;
     private int _page;
     private bool _busy;
+    private readonly WebVideoPreview _preview;
 
     public PixabayWindow(MainViewModel vm)
     {
@@ -63,7 +71,8 @@ public partial class PixabayWindow : Window
         Results.ItemsSource = _cards;
         CreditText.Text = PixabayBackgrounds.Credit;
         Loaded += (_, _) => QueryBox.Focus();
-        Closed += (_, _) => _work?.Cancel();
+        _preview = new WebVideoPreview(Dispatcher);
+        Closed += (_, _) => { _work?.Cancel(); _preview.Stop(); };
     }
 
     private void Search_Click(object sender, RoutedEventArgs e) => _ = SearchAsync(newSearch: true);
@@ -93,6 +102,7 @@ public partial class PixabayWindow : Window
             _query = query;
             _photos = PhotosRadio.IsChecked == true;
             _page = 0;
+            _preview.Stop();
             _cards.Clear();
             Scroller.ScrollToTop();
         }
@@ -204,6 +214,16 @@ public partial class PixabayWindow : Window
             _ => $"Bajar {count}",
         };
     }
+
+    // ── Vista previa al pasar el mouse por un video ─────────────────
+
+    private void Card_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: PixabayCard { PreviewUrl: { } url } card })
+            _preview.Start(url, frame => card.PreviewFrame = frame);
+    }
+
+    private void Card_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e) => _preview.Stop();
 
     private void Credit_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo(PixabayBackgrounds.Site) { UseShellExecute = true });
