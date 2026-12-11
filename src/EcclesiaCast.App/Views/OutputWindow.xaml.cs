@@ -42,7 +42,8 @@ public partial class OutputWindow : Window
         // until the new picture is up, then fades away.
         // • Image to video: the image (kept by the projected view) goes when the
         //   video draws its first picture.
-        Video.FirstFrame += (_, _) => Projected.ReleaseHeldImage(MediaFade);
+        //   In a step of a carrusel it cuts: the copy on top is the animation.
+        Video.FirstFrame += (_, _) => Projected.ReleaseHeldImage(CarouselCuts ? TimeSpan.Zero : MediaFade);
 
         // The video logo's frames are drawn by the logo layer, not by its player.
         LogoVideo.FrameSourceChanged += (_, frame) =>
@@ -320,6 +321,10 @@ public partial class OutputWindow : Window
             oldVm.PropertyChanged -= OnProjectionChanged;
         if (e.NewValue is INotifyPropertyChanged newVm)
             newVm.PropertyChanged += OnProjectionChanged;
+        if (e.OldValue is ProjectionViewModel oldProjection)
+            oldProjection.MediaTransitionStarting -= OnMediaTransitionStarting;
+        if (e.NewValue is ProjectionViewModel newProjection)
+            newProjection.MediaTransitionStarting += OnMediaTransitionStarting;
         UpdateVideo();
         UpdateLogoVideo();
         UpdateLogoCover();
@@ -328,7 +333,11 @@ public partial class OutputWindow : Window
     private void OnProjectionChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName is nameof(ProjectionViewModel.Background) or nameof(ProjectionViewModel.BackgroundFill))
+        {
+            if (e.PropertyName == nameof(ProjectionViewModel.Background))
+                AbortCarouselStepIfOther((DataContext as ProjectionViewModel)?.Background);
             UpdateVideo();
+        }
         else if (e.PropertyName == nameof(ProjectionViewModel.BackgroundBlur))
             SetBlur((DataContext as ProjectionViewModel)?.BackgroundBlur ?? 0);
         else if (e.PropertyName is nameof(ProjectionViewModel.ActiveLogo) or nameof(ProjectionViewModel.State))

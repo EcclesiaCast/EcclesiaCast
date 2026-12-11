@@ -3764,6 +3764,19 @@
                                             <Border x:Name="bd" CornerRadius="4" Margin="0,1" Padding="10,5" Background="Transparent"
                                                     BorderBrush="Transparent" BorderThickness="1">
                                                 <DockPanel>
+                                                    <!-- Carrusel: pasa sus imágenes y videos solo («Pasar los medios solos») -->
+                                                    <TextBlock DockPanel.Dock="Right" Text="▶" FontSize="10"
+                                                               Margin="4,0,0,0" VerticalAlignment="Center"
+                                                               Foreground="{StaticResource AccentBrush}"
+                                                               ToolTip="Carrusel: con un clic en un medio, pasa solo todas sus imágenes y videos. Clic derecho → Configurar… para los segundos y la animación.">
+                                                        <TextBlock.Visibility>
+                                                            <MultiBinding Converter="{StaticResource TabMutedToVis}">
+                                                                <Binding/>
+                                                                <Binding Path="DataContext.SlideshowMediaTabs"
+                                                                         RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Visibility>
+                                                    </TextBlock>
                                                     <!-- Sus imágenes y videos salen en OBS y vMix -->
                                                     <TextBlock DockPanel.Dock="Right" Text="📡" FontSize="11"
                                                                Margin="4,0,0,0" VerticalAlignment="Center"
@@ -3833,8 +3846,8 @@
                 </DockPanel>
 
                 <Grid>
-                    <TextBlock Margin="16,0,16,8"
-                               Text="Agregá imágenes o videos con 📥 y aplicalos con un clic.">
+                    <TextBlock Margin="16,0,16,8" TextWrapping="Wrap"
+                               Text="{Binding MediaEmptyHint}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource PlaceholderText}">
                                 <Setter Property="FontSize" Value="11"/>
