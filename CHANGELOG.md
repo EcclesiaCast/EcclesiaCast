@@ -175,6 +175,18 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   es un velo negro o blanco por encima del medio y por debajo de la letra. En la transmisión (OBS,
   vMix) no se usa: ahí los fondos no salen, y los medios que salen lo hacen solos, sin letra encima.
   El desenfoque, en cambio, sigue quedando en cada medio.
+- **Fondo de color o degradé** para la Biblia, cada sermón y cada canción. En el botón del fondo,
+  arriba de la grilla, **«Color o degradé…»** abre un selector chico: un color liso o un degradé de
+  dos colores con su dirección (de arriba hacia abajo, de izquierda a derecha o en diagonal), con
+  vista previa. Trae colores pensados para el proyector (oscuros y profundos, para que la letra
+  blanca resalte, y además crema y blanco para temas de letra oscura), degradés listos, y «Otro
+  color…» para cualquier otro. Queda como su fondo propio, igual que una imagen o un video de
+  Medios: le gana al fondo del tema y, al proyectar, saca la imagen o el video que esté en pantalla
+  para que se vea. Se ve igual en la pantalla, la vista previa, el EN VIVO, las tarjetas de la
+  grilla y la galería de diseños. El botón dice **🎨 Fondo: color** o **🎨 Fondo: degradé** (en la
+  Biblia, **🎨 Biblia: color** o **🎨 Biblia: degradé**). Elegir una imagen o un video lo
+  reemplaza, y **«Quitar el fondo propio»** lo saca. Entra en la copia de seguridad, y al duplicar
+  una canción o un sermón la copia sale con su fondo propio.
 
 ### Corregido
 

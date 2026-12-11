@@ -138,6 +138,15 @@ Lo mismo vale para las diapositivas de un sermón.
   vez que proyectes esa canción su fondo se pone solo (le gana al **🎲 al azar
   por canción**). Si en medio de la canción cambiás el fondo a mano, se respeta
   hasta la canción siguiente. **🖼 → Quitar el fondo propio** lo saca.
+- **🖼 → Color o degradé…**: en vez de una imagen o un video, el fondo propio puede ser un
+  **color liso** o un **degradé** de dos colores (sirve igual para canciones y sermones). Elegís
+  «Color liso» o «Degradé», tocás un color de la paleta (son colores que se ven bien en un
+  proyector) o **Otro color…** para cualquiera, y en el degradé el segundo color y la dirección, o
+  uno de los **degradés listos**. Arriba ves cómo queda con la letra. **Usar este fondo** lo deja
+  guardado: el botón pasa a decir **🎨 Fondo: color** o **🎨 Fondo: degradé**, y las tarjetas de la
+  grilla, la vista previa y la galería de diseños ya lo muestran. Al proyectar la canción le gana
+  al fondo del tema y saca la imagen o el video que hubiera en pantalla, para que se vea. Si elegís
+  después una imagen o un video propio, lo reemplaza; **Quitar el fondo propio** lo saca.
 - Sin una imagen o un video propio, el botón dice qué fondo trae su look: un
   sermón con un diseño de color o degradé dice **🎨 Fondo del diseño: degradé**
   (o «color», o «imagen»), y una canción con tema propio con fondo, **🎨 Fondo de
@@ -327,6 +336,9 @@ En la pestaña **Biblia**:
   fondo que está en pantalla, elegir uno de la biblioteca por pestaña o quitarlo (también: clic
   derecho en un medio → **Quitar el fondo de la Biblia**). Las carpetas de medios que van encima de
   todo llevan un ícono de dos cuadros superpuestos, en amarillo: lo que hay ahí no sirve de fondo.
+  En ese botón, **Color o degradé…** le pone a la Biblia un color liso o un degradé en vez de una
+  imagen (el mismo selector de las canciones); el botón dice **🎨 Biblia: color** o **🎨 Biblia:
+  degradé**, y al proyectar un versículo después de otra cosa saca la imagen o el video que hubiera.
 - **Dividir**: al lado del botón **🖼**, la casilla **Dividir** y su número (máximo de caracteres por
   diapositiva) parten los versículos largos en varias diapositivas, sin abrir el editor de temas. Es
   la misma opción del tema de la Biblia (ver **Temas**): queda guardada ahí, y el pasaje abierto se

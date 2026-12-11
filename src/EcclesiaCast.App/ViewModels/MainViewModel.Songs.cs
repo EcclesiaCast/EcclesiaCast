@@ -193,7 +193,9 @@ public sealed partial class MainViewModel
         if (SelectedSong is null)
             return;
 
-        var theme = ResolveSongTheme(SelectedSong);
+        // Its own colour or gradient (tanda R) goes in the slides' theme.
+        var theme = ShownSongTheme(SelectedSong);
+        var fill = FillOf(SelectedSong);
         UpdateSongThemeLabel(SelectedSong);
         var caption = string.IsNullOrWhiteSpace(SelectedSong.Artist)
             ? SelectedSong.Title
@@ -211,7 +213,8 @@ public sealed partial class MainViewModel
             var slideCaption = sermon ? null : caption;
             if (sermon && over?.Verses is { Look: VerseLook.Bible })
             {
-                slideTheme = bibleTheme ??= DefaultBibleTheme;
+                // The sermon's own colour covers these too, as it covers the screen.
+                slideTheme = bibleTheme ??= fill?.Over(DefaultBibleTheme) ?? DefaultBibleTheme;
                 slideCaption = SermonVerses.CaptionOf(over, slideTheme.ShowVersionName);
             }
 
@@ -528,6 +531,9 @@ public sealed partial class MainViewModel
             Artist = source.Artist,
             IsSermon = source.IsSermon,
             Copyright = source.Copyright,
+            // Its own background travels with the copy (tanda R).
+            BackgroundMediaId = source.BackgroundMediaId,
+            BackgroundFill = source.BackgroundFill,
             Sections = source.Sections
                 .Select(s => new SongSection { Order = s.Order, Label = s.Label, Text = s.Text, StyleJson = s.StyleJson })
                 .ToList(),

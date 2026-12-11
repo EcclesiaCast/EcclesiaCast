@@ -157,6 +157,22 @@ public class LibraryMergeTests : IDisposable
     }
 
     [Fact]
+    public void A_song_and_a_sermon_come_with_their_own_colour_or_gradient()
+    {
+        // Tanda R: the background of colour of its own travels with the copy.
+        var song = AddSong(_copy.Path, "De la copia", "Letra");
+        var sermon = AddSong(_copy.Path, "El buen pastor", "Juan 10", sermon: true);
+        new SongRepository(_copy.Path).SetBackgroundFill(song.Id, "#5B1A2B");
+        new SongRepository(_copy.Path).SetBackgroundFill(sermon.Id, "#0B1A33;#1E3A8A;45");
+
+        LibraryMerge.Merge(_here.Path, _copy.Path, Everything(_copy.Path));
+
+        var songs = Songs(_here.Path);
+        Assert.Equal("#5B1A2B", songs.Single(s => s.Title == "De la copia").BackgroundFill);
+        Assert.Equal("#0B1A33;#1E3A8A;45", songs.Single(s => s.Title == "El buen pastor").BackgroundFill);
+    }
+
+    [Fact]
     public void Something_with_the_same_name_is_a_conflict_and_when_equal_the_suggestion_is_to_leave_it()
     {
         AddSong(_here.Path, "Sublime gracia", "Sublime gracia del Señor");

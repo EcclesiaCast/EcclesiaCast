@@ -49,6 +49,29 @@ public static class SongBackgroundText
             + $"que lo tapa. {choose}");
     }
 
+    /// <summary>
+    /// The label and the tooltip for a song or a sermon whose own background
+    /// is a colour or a gradient (tanda R): «🎨 Fondo: color» / «🎨 Fondo: degradé».
+    /// </summary>
+    public static (string Label, string Hint) WithFill(BackgroundFill fill, bool isSermon)
+    {
+        var what = isSermon ? "este sermón" : "esta canción";
+        return ($"🎨 Fondo: {fill.Kind}",
+            $"Cuando proyectás {what} se pone sola de fondo {Described(fill)} (le gana al fondo del tema "
+            + "y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.");
+    }
+
+    /// <summary>The same for the Bible's button: «🎨 Biblia: color» / «🎨 Biblia: degradé».</summary>
+    public static (string Label, string Hint) BibleWithFill(BackgroundFill fill) =>
+        ($"🎨 Biblia: {fill.Kind}",
+            $"Cuando proyectás un versículo después de otra cosa, se pone solo de fondo {Described(fill)} "
+            + "(le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.");
+
+    /// <summary>«un color (#0B1A33)» or «un degradé (#0B1A33 → #1E3A8A)», for the tooltips.</summary>
+    public static string Described(BackgroundFill fill) => fill.Color2 is { } second
+        ? $"un degradé ({fill.Color} → {second})"
+        : $"un color ({fill.Color})";
+
     /// <summary>True for a colour that cannot be seen (fully transparent) or that is not a colour.</summary>
     private static bool IsClear(string? hex)
     {
