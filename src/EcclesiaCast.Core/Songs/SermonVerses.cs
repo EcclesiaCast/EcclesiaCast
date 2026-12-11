@@ -89,15 +89,98 @@ public static partial class SermonVerses
     /// box; in the Bible's look, nothing but the verses, since the Bible
     /// theme draws it and the reference goes as its caption.
     /// </summary>
-    public static SlideOverride Dress(SlideVerses verses, string color, SermonDesign? design = null, string? reference = null)
+    public static SlideOverride Dress(SlideVerses verses, string color, SermonDesign? design = null, string? reference = null,
+        string? secondText = null)
     {
         if (verses.Look == VerseLook.Bible)
-            return new SlideOverride(Verses: verses);
+            return WithSecond(new SlideOverride(Verses: verses), color, secondText);
 
         var over = SermonSlides.Create(SermonFormat.Verse, color, design: design).GetOverride()!;
         var box = over.TextBoxes[0] with { Text = string.IsNullOrWhiteSpace(reference) ? verses.Reference : reference };
-        return over with { Boxes = [box], Verses = verses };
+        return WithSecond(over with { Boxes = [box], Verses = verses }, color, secondText);
     }
+
+    /// <summary>The colour of the second version in the Bible's look, as the Bible theme draws it by default.</summary>
+    public const string BibleSecondColor = "#C9D4E8";
+
+    /// <summary>The box with the second version of a verse, or null.</summary>
+    public static SlideTextBox? SecondBoxOf(SlideOverride? over) =>
+        over?.TextBoxes.FirstOrDefault(b => b.SecondVersion);
+
+    /// <summary>
+    /// A verse slide with its second version in a box of its own (tanda N),
+    /// so each version can have its own letter. The box is laid out from the
+    /// main words' box: they keep the top part and the second version takes
+    /// the bottom part, a little smaller and in italics, as the Bible tab
+    /// draws it. With no main box (the Bible's look as it comes) the box goes
+    /// low in the middle and the main words keep clear of it. A box already
+    /// there is replaced; <paramref name="text"/> keeps the words it had
+    /// (null: «[NTV] …» from the verses). Without a second version only the
+    /// box goes, if there was one.
+    /// </summary>
+    public static SlideOverride WithSecond(SlideOverride over, string color, string? text = null)
+    {
+        var others = over.TextBoxes.Where(b => !b.SecondVersion).ToList();
+        if (over.Verses is not { SecondVersion: { Length: > 0 } second } verses
+            || string.IsNullOrWhiteSpace(verses.SecondText))
+        {
+            return over.TextBoxes.Count == others.Count
+                ? over
+                : over with { Boxes = others.Count == 0 ? null : others };
+        }
+
+        text = string.IsNullOrWhiteSpace(text) ? $"[{second}] {verses.SecondText}" : text;
+        SlideTextBox box;
+        var main = over;
+        if (over.HasBox)
+        {
+            var (x, y, w, h) = (over.BoxX!.Value, over.BoxY!.Value, over.BoxWidth!.Value, over.BoxHeight!.Value);
+            var mainHeight = Math.Round(h * 0.56);
+            var gap = Math.Round(h * 0.04);
+            box = new SlideTextBox(text, x, y + mainHeight + gap, w, Math.Max(60, h - mainHeight - gap),
+                FontSize: Math.Round((over.FontSize ?? 80) * 0.7), FontFamily: over.FontFamily,
+                Color: over.TextColor ?? (verses.Look == VerseLook.Bible ? BibleSecondColor : color),
+                Italic: true, AlignH: over.AlignH ?? HAlign.Center, AlignV: VAlign.Top, SecondVersion: true);
+            main = over with { BoxHeight = mainHeight, AlignV = VAlign.Bottom };
+        }
+        else
+        {
+            box = new SlideTextBox(text, 160, 600, 1600, 300, FontSize: 60,
+                Color: verses.Look == VerseLook.Bible ? BibleSecondColor : color, Italic: true,
+                AlignH: HAlign.Center, AlignV: VAlign.Top, SecondVersion: true);
+        }
+
+        others.Add(box);
+        return main with { Boxes = others, Verses = verses with { SecondInBox = true } };
+    }
+
+    /// <summary>
+    /// How the editor calls a block of a verse in two versions, so each one is
+    /// found by its version: the main words (<paramref name="box"/> -1) are
+    /// «Versión RVR» and the box of the second «Versión NTV». Null for any
+    /// other block (it keeps its usual name).
+    /// </summary>
+    public static string? VersionNameOf(SlideOverride? over, int box)
+    {
+        if (over?.Verses is not { SecondInBox: true } verses)
+            return null;
+        if (box < 0)
+            return string.IsNullOrWhiteSpace(verses.Version) ? "Versión principal" : $"Versión {verses.Version}";
+        return box < over.TextBoxes.Count && over.TextBoxes[box].SecondVersion
+            ? $"Versión {verses.SecondVersion}"
+            : null;
+    }
+
+    /// <summary>
+    /// A verse in two versions made before the tanda N (the second drawn
+    /// under the first, in its letter) with its second version moved to a box
+    /// of its own, as the new ones come. Anything else comes back as it was.
+    /// The sermon editor does it on opening: «Guardar» keeps it.
+    /// </summary>
+    public static SlideOverride? Unfold(SlideOverride? over, string color) =>
+        over?.Verses is { SecondInBox: false, SecondVersion.Length: > 0, SecondText.Length: > 0 }
+            ? WithSecond(over, color)
+            : over;
 
     /// <summary>
     /// The caption a verse slide in the Bible's look carries, as the Bible
@@ -127,7 +210,9 @@ public static partial class SermonVerses
             return (text, null);
 
         var main = string.IsNullOrWhiteSpace(verses.Version) ? text : $"[{verses.Version}] {text}";
-        return string.IsNullOrWhiteSpace(verses.SecondText)
+
+        // In a box of its own (tanda N) the second version is drawn by the box.
+        return verses.SecondInBox || string.IsNullOrWhiteSpace(verses.SecondText)
             ? (main, null)
             : (main, $"[{second}] {verses.SecondText}");
     }
@@ -176,8 +261,10 @@ public static partial class SermonVerses
         if (current?.Verses is not { } verses || verses.Look == look)
             return current;
 
-        var reference = current.TextBoxes.FirstOrDefault()?.Text;
-        return Dress(verses with { Look = look }, color, design, reference);
+        // The reference is the first box that is not the second version; the
+        // second version keeps its words.
+        var reference = current.TextBoxes.FirstOrDefault(b => !b.SecondVersion)?.Text;
+        return Dress(verses with { Look = look }, color, design, reference, SecondBoxOf(current)?.Text);
     }
 
     /// <summary>The passages of a sermon, in the order their first slides come.</summary>

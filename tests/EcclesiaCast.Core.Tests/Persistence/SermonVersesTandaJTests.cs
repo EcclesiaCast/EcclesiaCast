@@ -33,7 +33,10 @@ public class SermonVersesTandaJTests
         var (main, second) = SermonVerses.Shown(slide.Text, slide.GetOverride());
 
         Assert.Equal("[RV1909] texto 3", main);
-        Assert.Equal("[BLM] otra 3", second);
+
+        // Since the tanda N the second version has its own box.
+        Assert.Null(second);
+        Assert.Equal("[BLM] otra 3", SermonVerses.SecondBoxOf(slide.GetOverride())!.Text);
     }
 
     [Fact]
@@ -52,7 +55,7 @@ public class SermonVersesTandaJTests
             secondVersion: "BLM", secondVerses: John2(3, 4, "otra"))[0];
         var over = slide.GetOverride()!;
 
-        Assert.Equal("[BLM] otra 3 otra 4", SermonVerses.Shown(slide.Text, over).Secondary);
+        Assert.Equal("[BLM] otra 3 otra 4", SermonVerses.SecondBoxOf(over)!.Text);
         Assert.Equal("Juan 2:3-4", SermonVerses.CaptionOf(over, showVersion: true));
     }
 
@@ -65,7 +68,7 @@ public class SermonVersesTandaJTests
 
         Assert.Equal("otra 3", again!.Verses!.SecondText);
         var bible = SermonVerses.Relook(again, VerseLook.Bible, "#FFFFFF")!;
-        Assert.Equal("[BLM] otra 3", SermonVerses.Shown(slide.Text, bible).Secondary);
+        Assert.Equal("[BLM] otra 3", SermonVerses.SecondBoxOf(bible)!.Text);
         var back = SermonVerses.Relook(bible, VerseLook.Sermon, "#FFFFFF")!;
         Assert.Equal("BLM", back.Verses!.SecondVersion);
     }
@@ -88,7 +91,8 @@ public class SermonVersesTandaJTests
         var slides = SermonSlides.FromVerses(John2(3, 4), 1, "#FFFFFF", version: "RV1909",
             secondVersion: "BLM", secondVerses: John2(3, 3, "otra"));
 
-        Assert.Equal("[BLM] otra 3", SermonVerses.Shown(slides[0].Text, slides[0].GetOverride()).Secondary);
+        Assert.Equal("[BLM] otra 3", SermonVerses.SecondBoxOf(slides[0].GetOverride())!.Text);
+        Assert.Null(SermonVerses.SecondBoxOf(slides[1].GetOverride()));
         Assert.Null(SermonVerses.Shown(slides[1].Text, slides[1].GetOverride()).Secondary);
     }
 

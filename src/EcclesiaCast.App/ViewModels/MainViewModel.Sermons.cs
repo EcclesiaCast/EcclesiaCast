@@ -198,21 +198,22 @@ public sealed partial class MainViewModel
             return;
         }
 
-        if (_textPrompt.AskVerses("Versículos de la Biblia", PassageQuestion, _lastVersesRequest, true, PassageProblem,
-                SecondChoices())
+        if (_textPrompt.AskVerses("Versículos de la Biblia", PassageQuestion, LastVersesRequest(), true, PassageProblem,
+                VersionChoices())
             is not { } asked
             || ParseReference(asked.Passage) is not { } reference)
         {
             return;
         }
 
-        _lastVersesRequest = asked with { Passage = string.Empty };
+        RememberVersesRequest(asked);
         var theme = ResolveSongTheme(song);
+        var version = string.IsNullOrWhiteSpace(asked.Version) ? PrimaryVersion.Abbreviation : asked.Version;
 
         // A second Bible without these verses is left out rather than shown empty.
-        var secondVerses = asked.Second is { } second ? VersesIn(reference, second) : [];
-        var slides = SermonSlides.FromVerses(VersesOf(reference), asked.PerSlide, theme.TextColor, DesignOf(song),
-            asked.Look, PrimaryVersion.Abbreviation, secondVersion: secondVerses.Count > 0 ? asked.Second : null,
+        var secondVerses = asked.Second is { } second && second != version ? VersesIn(reference, second) : [];
+        var slides = SermonSlides.FromVerses(VersesOf(reference, version), asked.PerSlide, theme.TextColor, DesignOf(song),
+            asked.Look, version, secondVersion: secondVerses.Count > 0 ? asked.Second : null,
             secondVerses: secondVerses);
         InsertSermonSlides(song, after, slides, "agregar versículos de la Biblia");
         StatusText = slides.Count == 1
@@ -222,18 +223,53 @@ public sealed partial class MainViewModel
 
     private const string PassageQuestion = "Pasaje (por ejemplo Juan 2:3-7 o Salmo 23):";
 
-    /// <summary>What the last «Versículos de la Biblia…» chose, so the next one starts there.</summary>
-    private VersesRequest _lastVersesRequest = new(string.Empty);
+    private const string VersesVersionKey = "sermon.verses.version";
+    private const string VersesSecondKey = "sermon.verses.second";
 
-    /// <summary>Why a typed passage cannot be used («Salmos tiene 150 capítulos…»), or null when it can.</summary>
-    private string? PassageProblem(string passage)
+    /// <summary>What the last «Versículos de la Biblia…» chose, so the next one starts there.</summary>
+    private VersesRequest? _lastVersesRequest;
+
+    /// <summary>
+    /// How the next «Versículos de la Biblia…» starts: as the last one, and
+    /// its version and second version also after closing the program (tanda N).
+    /// A Bible no longer installed is left out.
+    /// </summary>
+    private VersesRequest LastVersesRequest()
+    {
+        var last = _lastVersesRequest ?? new VersesRequest(string.Empty,
+            Version: _settings.Get(VersesVersionKey), Second: _settings.Get(VersesSecondKey));
+        var installed = VersionChoices();
+        return last with
+        {
+            Passage = string.Empty,
+            Version = last.Version is { } v && installed.Contains(v) ? v : PrimaryVersion?.Abbreviation,
+            Second = last.Second is { } s && installed.Contains(s) ? s : null,
+        };
+    }
+
+    private void RememberVersesRequest(VersesRequest asked)
+    {
+        _lastVersesRequest = asked with { Passage = string.Empty };
+        _settings.Set(VersesVersionKey, asked.Version ?? string.Empty);
+        _settings.Set(VersesSecondKey, asked.Second ?? string.Empty);
+    }
+
+    /// <summary>Why a typed passage cannot be used in a version («Salmos tiene 150 capítulos…»), or null when it can.</summary>
+    private string? PassageProblem(string passage, string? version)
     {
         if (PrimaryVersion is null)
             return "No hay una Biblia instalada.";
         if (ParseReference(passage) is not { } reference)
             return "No entendí ese pasaje. Escribilo como «Juan 2:3-7».";
-        return VersesOf(reference).Count > 0 ? null : ExplainMissingPassage(PrimaryVersion.Id, reference);
+        var info = InstalledVersion(version) ?? PrimaryVersion;
+        return VersesOf(reference, info.Abbreviation).Count > 0 ? null : ExplainMissingPassage(info.Id, reference);
     }
+
+    /// <summary>An installed Bible by its abbreviation, or null.</summary>
+    private BibleVersionInfo? InstalledVersion(string? abbreviation) =>
+        string.IsNullOrWhiteSpace(abbreviation)
+            ? null
+            : BibleVersionOptions.FirstOrDefault(o => o.Info.Abbreviation == abbreviation)?.Info;
 
     /// <summary>The verses of a passage in the Bible in use, cleaned as the Bible tab shows them.</summary>
     private IReadOnlyList<BibleVerseResult> VersesOf(BibleReference reference) =>
@@ -241,16 +277,22 @@ public sealed partial class MainViewModel
             ? []
             : BibleTextCleaner.WithoutHiddenTitles(_bibles.GetPassage(PrimaryVersion.Id, reference), ShowSelahAndTitles);
 
+    /// <summary>The verses of a passage in a version (the Bible in use when it is not installed).</summary>
+    private IReadOnlyList<BibleVerseResult> VersesOf(BibleReference reference, string? version) =>
+        InstalledVersion(version) is { } info && info.Id != PrimaryVersion?.Id
+            ? VersesIn(reference, info.Abbreviation)
+            : VersesOf(reference);
+
     /// <summary>The verses of a passage in another installed Bible, by its abbreviation; empty when it is not there.</summary>
     private IReadOnlyList<BibleVerseResult> VersesIn(BibleReference reference, string abbreviation) =>
-        BibleVersionOptions.FirstOrDefault(o => o.Info.Abbreviation == abbreviation)?.Info is { } version
+        InstalledVersion(abbreviation) is { } version
             ? BibleTextCleaner.WithoutHiddenTitles(_bibles.GetPassage(version.Id, reference), ShowSelahAndTitles)
             : [];
 
-    /// <summary>The Bibles a passage can be shown in besides the one in use: their abbreviations.</summary>
-    private IReadOnlyList<string> SecondChoices() =>
+    /// <summary>The Bibles a passage can be taken from: their abbreviations, the one in use first.</summary>
+    private IReadOnlyList<string> VersionChoices() =>
         BibleVersionOptions.Select(o => o.Info)
-            .Where(v => v.Id != PrimaryVersion?.Id)
+            .OrderBy(v => v.Id == PrimaryVersion?.Id ? 0 : 1)
             .Select(v => v.Abbreviation)
             .Distinct()
             .ToList();
@@ -358,10 +400,10 @@ public sealed partial class MainViewModel
                 {
                     // A new passage starts with what the last one chose.
                     if (withOptions && string.IsNullOrEmpty(start.Passage))
-                        start = _lastVersesRequest;
-                    var asked = _textPrompt.AskVerses(title, message, start, withOptions, PassageProblem, SecondChoices());
+                        start = LastVersesRequest();
+                    var asked = _textPrompt.AskVerses(title, message, start, withOptions, PassageProblem, VersionChoices());
                     if (asked is not null && withOptions)
-                        _lastVersesRequest = asked with { Passage = string.Empty };
+                        RememberVersesRequest(asked);
                     return asked;
                 },
                 ReadPassage = ParseReference,

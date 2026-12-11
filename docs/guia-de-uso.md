@@ -206,11 +206,28 @@ y abre el editor, ya con la diapositiva del título.
   - **El de la Biblia:** como se proyecta desde la pestaña Biblia, con el tema de
     la Biblia (letra, fondo y la cita donde la pone ese tema).
 
+  **Versión:** de qué Biblia salen los versículos. Arranca en la que estás
+  usando, pero podés elegir cualquier otra instalada sin cambiar la de la
+  pestaña Biblia.
+
   **Segunda versión:** si tenés más de una Biblia instalada, podés elegir otra
   para que cada diapositiva muestre el versículo en las dos, como la pestaña
   Biblia con dos versiones: `[RV1909] …` arriba y `[BLM] …` debajo. Funciona
-  con los dos formatos. Con **Ninguna** sale sólo la Biblia que estás usando.
-  La ventana se acuerda de lo último que elegiste.
+  con los dos formatos. Con **Ninguna** sale sólo la versión elegida arriba. En
+  la lista no aparece la que elegiste como versión principal.
+
+  Cada versión va en **su propio cuadro**, así le cambiás a cada una la letra,
+  el tamaño, el color y el estilo por separado. En el editor, en la lista de
+  cuadros (el selector arriba del panel de formato, a la derecha) se llaman
+  por su versión: **Versión RV1909** es la principal y **Versión BLM** la segunda. La segunda arranca
+  debajo de la primera, en cursiva y un poco más chica, y se achica sola si el
+  versículo es largo para que entre en su cuadro. Los versículos con dos
+  versiones hechos con la 1.6.1-prueba.8 se siguen viendo igual. Si abrís el
+  sermón en el editor y tocás **Guardar**, pasan a tener cada versión en su
+  cuadro.
+
+  La ventana se acuerda de la versión y de la segunda versión que elegiste la
+  última vez, también después de cerrar el programa.
 
   Si el pasaje no existe, la ventana te dice por qué (por ejemplo «Salmos tiene
   150 capítulos: no hay capítulo 170») y te deja corregirlo.
@@ -238,10 +255,12 @@ y abre el editor, ya con la diapositiva del título.
     formato. Escribí el pasaje como lo querés: de `Juan 2:3-7` a `Juan 2:1-10`
     suma dos antes y tres después, rellena los que falten en el medio, y si lo
     achicás saca las diapositivas que quedan afuera. Lo que ya tiene queda como
-    está. Si cambiás cuántos van en cada diapositiva o la segunda versión
-    (sumarla, cambiarla o sacarla con **Ninguna**), las del pasaje se hacen de
-    nuevo. Los versículos que se suman con **＋1** o al editar el pasaje salen
-    con las mismas versiones que el resto.
+    está. Si cambiás cuántos van en cada diapositiva, la **versión** o la
+    segunda versión (sumarla, cambiarla o sacarla con **Ninguna**), las del
+    pasaje se hacen de nuevo, con la letra que les habías puesto a cada versión.
+    Los versículos que se suman con **＋1** o al editar el pasaje salen con las
+    mismas versiones que el resto y con la misma letra, tamaño, color y lugar
+    de cada versión que la primera diapositiva del pasaje.
   - **Formato del pasaje:** **El del sermón** o **El de la Biblia**. Se rehacen
     las diapositivas del pasaje; el texto queda.
 - **Copiar el formato** de una diapositiva a otras del mismo tipo: un título a

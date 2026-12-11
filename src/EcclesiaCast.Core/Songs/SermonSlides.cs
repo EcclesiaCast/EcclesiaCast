@@ -213,18 +213,21 @@ public static class SermonSlides
     public static SlideOverride? Restore(string? label, SlideOverride? current, string color, SermonDesign? design = null)
     {
         // A verse in the Bible's look goes back to the Bible theme as it is.
+        // The second version of a verse goes back under the words, keeping its words.
+        var second = SermonVerses.SecondBoxOf(current)?.Text;
         if (current?.Verses is { Look: VerseLook.Bible } bible)
-            return new SlideOverride(Verses: bible);
+            return SermonVerses.WithSecond(new SlideOverride(Verses: bible), color, second);
 
         if (FormatOf(label) is not { } format || Create(format, color, design: design).GetOverride() is not { } fresh)
             return null;
 
-        var old = current?.TextBoxes ?? [];
+        var old = (current?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
         var boxes = fresh.TextBoxes
             .Select((box, i) => i < old.Count && !string.IsNullOrWhiteSpace(old[i].Text) ? box with { Text = old[i].Text } : box)
             .Concat(old.Skip(fresh.TextBoxes.Count))
             .ToList();
-        return fresh with { Boxes = boxes.Count == 0 ? null : boxes, Verses = current?.Verses };
+        var restored = fresh with { Boxes = boxes.Count == 0 ? null : boxes, Verses = current?.Verses };
+        return restored.Verses is null ? restored : SermonVerses.WithSecond(restored, color, second);
     }
 
     /// <summary>
@@ -284,6 +287,17 @@ public static class SermonSlides
     {
         if (over is null || over.Verses is { Look: VerseLook.Bible })
             return over;
+
+        // A verse with its second version in a box: the rest as always, and
+        // the box laid out again under the words, in their letter (tanda N).
+        if (over.Verses is not null && SermonVerses.SecondBoxOf(over) is { } second
+            && FormatOf(label) == SermonFormat.Verse)
+        {
+            var others = over.TextBoxes.Where(b => !b.SecondVersion).ToList();
+            var plain = Restyle(over with { Boxes = others.Count == 0 ? null : others }, label, design)!;
+            return SermonVerses.WithSecond(plain, design.TextColor, second.Text);
+        }
+
         if (FormatOf(label) is not { } format)
             return Recolor(over, design);
 

@@ -586,11 +586,12 @@ public partial class SongDesignerWindow : Window
         _loading = true;
 
         BoxPicker.Items.Clear();
-        BoxPicker.Items.Add(_song.IsSermon ? "Texto principal" : "Letra de la canción");
+        var here = Selected >= 0 ? _overrides[Selected] : null;
+        BoxPicker.Items.Add(SermonVerses.VersionNameOf(here, -1) ?? (_song.IsSermon ? "Texto principal" : "Letra de la canción"));
 
         var count = Selected >= 0 ? _overrides[Selected]?.TextBoxes.Count ?? 0 : 0;
         for (var i = 0; i < count; i++)
-            BoxPicker.Items.Add($"Cuadro {i + 1}");
+            BoxPicker.Items.Add(SermonVerses.VersionNameOf(here, i) ?? $"Cuadro {i + 1}");
 
         BoxPicker.SelectedIndex = Math.Clamp(_selectedBox + 1, 0, BoxPicker.Items.Count - 1);
         UpdateBoxButtons(count);
@@ -824,12 +825,12 @@ public partial class SongDesignerWindow : Window
         }
 
         if (over.HasBox)
-            Ghost(-1, _song.IsSermon ? "Texto" : "Letra", over.BoxX ?? 0, over.BoxY ?? 0, over.BoxWidth ?? 1920, over.BoxHeight ?? 1080);
+            Ghost(-1, SermonVerses.VersionNameOf(over, -1) ?? (_song.IsSermon ? "Texto" : "Letra"), over.BoxX ?? 0, over.BoxY ?? 0, over.BoxWidth ?? 1920, over.BoxHeight ?? 1080);
 
         for (var i = 0; i < over.TextBoxes.Count; i++)
         {
             var b = over.TextBoxes[i];
-            Ghost(i, $"Cuadro {i + 1}", b.X, b.Y, b.Width, b.Height);
+            Ghost(i, SermonVerses.VersionNameOf(over, i) ?? $"Cuadro {i + 1}", b.X, b.Y, b.Width, b.Height);
         }
     }
 
