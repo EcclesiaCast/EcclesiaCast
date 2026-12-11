@@ -5,6 +5,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Cambiado
+
+- **«Colaborar con EcclesiaCast…» abre la parte de donar de la página web**, con todas las formas
+  de donar: PayPal desde cualquier país y Mercado Pago desde Uruguay.
+
 ### Corregido
 
 - **El historial de versículos muestra los libros en el idioma de cada Biblia.** Un versículo leído
