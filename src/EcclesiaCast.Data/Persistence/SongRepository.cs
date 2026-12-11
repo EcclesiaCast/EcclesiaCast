@@ -160,6 +160,17 @@ public sealed class SongRepository(string dbPath) : ISongRepository
         db.SaveChanges();
     }
 
+    public void SetBackgroundFill(int songId, string? fill)
+    {
+        using var db = new AppDbContext(dbPath);
+        var song = db.Songs.FirstOrDefault(s => s.Id == songId);
+        if (song is null)
+            return;
+
+        song.BackgroundFill = string.IsNullOrWhiteSpace(fill) ? null : fill;
+        db.SaveChanges();
+    }
+
     public void SetTheme(int songId, int? themeId)
     {
         using var db = new AppDbContext(dbPath);

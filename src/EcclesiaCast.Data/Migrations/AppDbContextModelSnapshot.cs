@@ -362,6 +362,9 @@ namespace EcclesiaCast.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("BackgroundFill")
+                        .HasColumnType("TEXT");
+
                     b.Property<int?>("BackgroundMediaId")
                         .HasColumnType("INTEGER");
 

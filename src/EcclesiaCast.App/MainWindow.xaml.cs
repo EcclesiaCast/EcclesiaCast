@@ -1750,6 +1750,14 @@ public partial class MainWindow : Window
             Command = vm.UseCurrentBackgroundForSongCommand,
             ToolTip = "La imagen o el video que se ve ahora pasa a ser el fondo de esta canción",
         });
+        menu.Items.Add(FillMenuItem(() =>
+        {
+            if (vm.SongForBackground is not { } song)
+                return;
+            var forWhat = song.IsSermon ? $"el sermón «{song.Title}»" : $"la canción «{song.Title}»";
+            if (PickFill(forWhat, vm.SongFill, vm.SongTextColor) is { } fill)
+                vm.SetSongFill(fill);
+        }));
         menu.Items.Add(new MenuItem
         {
             Header = "Quitar el fondo propio",
@@ -1778,6 +1786,11 @@ public partial class MainWindow : Window
             Command = vm.UseCurrentBackgroundForBibleCommand,
             ToolTip = "La imagen o el video que se ve ahora pasa a ser el fondo de la Biblia",
         });
+        menu.Items.Add(FillMenuItem(() =>
+        {
+            if (PickFill("la Biblia", vm.BibleFill, vm.BibleTextColor) is { } fill)
+                vm.SetBibleFill(fill);
+        }));
         menu.Items.Add(new MenuItem
         {
             Header = "Quitar el fondo propio",
@@ -1787,6 +1800,25 @@ public partial class MainWindow : Window
         menu.Items.Add(new Separator());
         AddBackgroundChoices(menu, vm, vm.UseMediaAsBibleBackgroundCommand);
         menu.IsOpen = true;
+    }
+
+    /// <summary>«Color o degradé…» in the menus of the background buttons (tanda R).</summary>
+    private static MenuItem FillMenuItem(Action open)
+    {
+        var item = new MenuItem
+        {
+            Header = "Color o degradé…",
+            ToolTip = "Un color liso o un degradé de dos colores como fondo propio, en lugar de una imagen o un video",
+        };
+        item.Click += (_, _) => open();
+        return item;
+    }
+
+    /// <summary>The colour or gradient picker; null when it was closed without choosing.</summary>
+    private Core.Themes.BackgroundFill? PickFill(string forWhat, Core.Themes.BackgroundFill? current, string? textColor)
+    {
+        var window = new Views.BackgroundFillWindow(forWhat, current, textColor) { Owner = this };
+        return window.ShowDialog() == true ? window.Fill : null;
     }
 
     /// <summary>Room the title and the «EN VIVO» badge keep beside the Bible's controls.</summary>

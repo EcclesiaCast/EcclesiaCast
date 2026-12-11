@@ -595,7 +595,8 @@ public sealed partial class MainViewModel
         if (!_openingPlaylistItem)
             _currentPlaylistIndex = -1;
 
-        var theme = DefaultBibleTheme;
+        // With the Bible's own colour or gradient, if it has one (tanda R).
+        var theme = ShownBibleTheme;
         SyncBibleSplit();
 
         // Opening card: jump back to the previous chapter (crossing into the

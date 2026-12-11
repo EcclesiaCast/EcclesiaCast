@@ -1,7 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Core.Themes;
 using Serilog;
 
 namespace EcclesiaCast.App.ViewModels;
@@ -53,8 +55,23 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>The picture of a song's own background (null without one), for the gallery of looks.</summary>
+    /// <remarks>A colour or a gradient of its own (tanda R) goes as a picture of it too.</remarks>
     private System.Windows.Media.ImageSource? SongBackdropFor(Song song) =>
-        OwnBackgroundOf(song) is { } media ? Services.SongBackdrops.Picture(media) : null;
+        OwnBackgroundOf(song) is { } media ? Services.SongBackdrops.Picture(media)
+        : FillOf(song) is { } fill ? Services.FillPicture.Of(fill)
+        : null;
+
+    /// <summary>A song's own colour or gradient (tanda R), if it has one.</summary>
+    private static BackgroundFill? FillOf(Song? song) => BackgroundFill.Parse(song?.BackgroundFill);
+
+    /// <summary>
+    /// The theme a song's slides are drawn with: its theme, with its own
+    /// colour or gradient in place of the theme's background when it has one
+    /// (the screen, the preview, EN VIVO and the cards of the grid all draw
+    /// the slides). The theme itself keeps its background.
+    /// </summary>
+    private SlideTheme ShownSongTheme(Song song) =>
+        FillOf(song) is { } fill ? fill.Over(ResolveSongTheme(song)) : ResolveSongTheme(song);
 
     partial void OnBibleBackgroundPictureChanged(System.Windows.Media.Imaging.BitmapImage? value) =>
         OnPropertyChanged(nameof(SlideCardBackdrop));
@@ -81,6 +98,14 @@ public sealed partial class MainViewModel
             }));
             SongBackgroundLabel = SongBackgroundPicture is null ? $"🖼 Fondo: {media.Name}" : $"Fondo: {media.Name}";
             SongBackgroundHint = $"Cuando proyectás esta canción se pone sola de fondo «{media.Name}». Clic para cambiarlo o quitarlo.";
+        }
+        else if (song is not null && FillOf(song) is { } fill)
+        {
+            // Tanda R: the cards draw the colour from the slides' theme.
+            SongHasOwnBackground = true;
+            SongBackgroundPicture = null;
+            SetSongCardBackdrop(null);
+            (SongBackgroundLabel, SongBackgroundHint) = SongBackgroundText.WithFill(fill, song.IsSermon);
         }
         else
         {
@@ -147,12 +172,16 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void RemoveSongBackground()
     {
-        if (SongForBackground is not { } song || song.BackgroundMediaId is null)
+        if (SongForBackground is not { } song || (song.BackgroundMediaId is null && song.BackgroundFill is null))
             return;
 
+        NoteAction($"Quitar el fondo propio de «{song.Title}»");
         _songs.SetBackground(song.Id, null);
         song.BackgroundMediaId = null;
+        var hadFill = DropSongFill(song);
         UpdateSongBackgroundLabel();
+        if (hadFill)
+            ReloadSongKeepingPlace(song.Id);
         StatusText = $"«{song.Title}» ya no tiene un fondo propio.";
     }
 
@@ -161,7 +190,10 @@ public sealed partial class MainViewModel
         NoteAction($"Fondo propio de «{song.Title}»: {media.Name}");
         _songs.SetBackground(song.Id, media.Id);
         song.BackgroundMediaId = media.Id;
+        var hadFill = DropSongFill(song);
         UpdateSongBackgroundLabel();
+        if (hadFill)
+            ReloadSongKeepingPlace(song.Id);
         StatusText = $"«{song.Title}» va a usar el fondo «{media.Name}» cada vez que la proyectes.";
 
         // The song is on the screen right now: the background changes now too.
@@ -191,7 +223,20 @@ public sealed partial class MainViewModel
         _songBackgroundRunId = song.Id;
 
         if (OwnBackgroundOf(song) is not { } media)
-            return false;
+        {
+            // Tanda R: a colour or a gradient of its own is in the slides;
+            // it shows once the background of Medios is taken off.
+            if (FillOf(song) is null)
+                return false;
+            if (firstSlide)
+            {
+                Log.Information("Fondo propio de color de «{Song}»: {Fill}", song.Title, song.BackgroundFill);
+                TakeMediaOffForOwnFill();
+            }
+
+            return true;
+        }
+
         if (!firstSlide)
             return true;
 
@@ -205,5 +250,72 @@ public sealed partial class MainViewModel
         // when the next song (without one of its own) comes.
         _randomBackgroundId = media.Id;
         return true;
+    }
+
+    // ── Fondo de color o degradé (tanda R) ───────────────────────
+
+    /// <summary>The open song's or sermon's own colour or gradient, for the picker to start from.</summary>
+    public BackgroundFill? SongFill => FillOf(SongForBackground);
+
+    /// <summary>The colour of the letters of the open song, for the picker's preview.</summary>
+    public string? SongTextColor => SongForBackground is { } song ? ResolveSongTheme(song).TextColor : null;
+
+    /// <summary>
+    /// «Color o degradé…» of the button over the slides: the colour or the
+    /// gradient becomes the song's own background, in place of a picture or a
+    /// video of its own. When the song is on the screen it shows at once.
+    /// </summary>
+    public void SetSongFill(BackgroundFill fill)
+    {
+        if (SongForBackground is not { } song)
+            return;
+
+        var text = fill.Format();
+        NoteAction($"Fondo propio de «{song.Title}»: {fill.Kind} {text}");
+        _songs.SetBackground(song.Id, null);
+        song.BackgroundMediaId = null;
+        _songs.SetBackgroundFill(song.Id, text);
+        song.BackgroundFill = text;
+
+        var onAir = IsGridOnAir && _liveSlideOrigin == SlideOrigin.Song;
+        ReloadSongKeepingPlace(song.Id);
+        UpdateSongBackgroundLabel();
+        if (onAir)
+        {
+            _songBackgroundRunId = song.Id;
+            TakeMediaOffForOwnFill();
+        }
+
+        var when = song.IsSermon ? "proyectes este sermón" : "la proyectes";
+        StatusText = $"«{song.Title}» va a usar de fondo {SongBackgroundText.Described(fill)} cada vez que {when}.";
+    }
+
+    /// <summary>Takes a song's own colour or gradient away; true when it had one.</summary>
+    private bool DropSongFill(Song song)
+    {
+        if (song.BackgroundFill is null)
+            return false;
+
+        _songs.SetBackgroundFill(song.Id, null);
+        song.BackgroundFill = null;
+        return true;
+    }
+
+    /// <summary>
+    /// A colour or a gradient of its own (a song's, a sermon's or the
+    /// Bible's) goes on the screen: the picture or the video of Medios that
+    /// covers it is taken off, as «Sacar el fondo» does, so it shows.
+    /// </summary>
+    private void TakeMediaOffForOwnFill()
+    {
+        if (_presentation.Background is null)
+            return;
+
+        StopAfterImageTimer();
+        _mediaUnderQuickText = null;
+        _presentation.SetBackground(null);
+        _randomBackgroundId = 0;
+        if (_presentation.State == OutputState.Clear && _presentation.CurrentSlide is not null)
+            _presentation.ToggleClear();
     }
 }
