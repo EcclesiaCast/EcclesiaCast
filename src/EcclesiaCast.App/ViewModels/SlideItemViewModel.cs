@@ -38,7 +38,10 @@ public sealed partial class SlideItemViewModel(
     /// </summary>
     public bool JumpToEnd { get; } = jumpToEnd;
 
-    public string PreviewText => Slide.MainText;
+    public string PreviewText => CardText ?? Slide.MainText;
+
+    /// <summary>What the card says when it is more than the main text: a sermon's slide with its boxes.</summary>
+    public string? CardText { get; init; }
 
     /// <summary>
     /// The media behind a card of a presentation (a page of a PDF, a picture,
@@ -51,6 +54,13 @@ public sealed partial class SlideItemViewModel(
     public MediaItem? Page { get; set; }
 
     public bool IsPage => Page is not null;
+
+    /// <summary>
+    /// The previous/next chapter card: it only says where it goes, in plain
+    /// text. Every other card that projects words is drawn as the screen
+    /// shows it (<see cref="Controls.SlideThumbnail"/>); a page shows its picture.
+    /// </summary>
+    public bool IsJump => JumpTarget is not null;
 
     private System.Windows.Media.ImageSource? _pageImage;
     private bool _pageImageLoaded;

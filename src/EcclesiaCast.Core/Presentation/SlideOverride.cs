@@ -35,7 +35,25 @@ public sealed record SlideOverride(
     /// slide, which is why they hang off the slide's own design rather than
     /// off the theme.
     /// </summary>
-    IReadOnlyList<SlideTextBox>? Boxes = null)
+    IReadOnlyList<SlideTextBox>? Boxes = null,
+
+    /// <summary>
+    /// On a sermon's verse slide, the verses it shows and the passage they
+    /// came from, so the sermon editor can list, extend and redo them. Not
+    /// part of the look: copying a format never carries it.
+    /// </summary>
+    SlideVerses? Verses = null,
+
+    /// <summary>
+    /// A card behind the main words, hugging them («#AARRGGBB» lets the
+    /// background show through). Null: nothing behind.
+    /// </summary>
+    string? Fill = null,
+
+    /// <summary>The colour of the accent stroke of the main words; null: none.</summary>
+    string? Bar = null,
+
+    BarPlace? BarPlace = null)
 {
     public bool HasBox => BoxX is not null && BoxY is not null && BoxWidth is not null && BoxHeight is not null;
 

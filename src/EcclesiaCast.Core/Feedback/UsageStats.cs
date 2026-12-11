@@ -21,7 +21,11 @@ public sealed class UsageStats(ISettingsStore settings, Func<DateTime>? now = nu
 
     public int Opens => ReadInt(OpensKey);
 
-    public int Minutes => ReadInt(MinutesKey);
+    /// <summary>
+    /// A total of more than ten years is the leftover of a failure of 1.6.0
+    /// (some 1.065 million minutes added at once), so it starts again.
+    /// </summary>
+    public int Minutes => ReadInt(MinutesKey) is var total and <= 10 * 365 * 24 * 60 ? total : 0;
 
     public void RecordStart()
     {

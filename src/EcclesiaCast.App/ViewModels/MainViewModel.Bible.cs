@@ -1,3 +1,4 @@
+using System.Windows.Threading;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Text;
@@ -352,6 +353,7 @@ public sealed partial class MainViewModel
 
         MarkVerseSelected(Slides[index].Verses);
         GoLiveSlide(index);
+        RememberLiveVerse(index);
     }
 
     private void MarkVerseSelected(VerseGroup? group)
@@ -593,7 +595,8 @@ public sealed partial class MainViewModel
         if (!_openingPlaylistItem)
             _currentPlaylistIndex = -1;
 
-        var theme = DefaultBibleTheme;
+        // With the Bible's own colour or gradient, if it has one (tanda R).
+        var theme = ShownBibleTheme;
         SyncBibleSplit();
 
         // Opening card: jump back to the previous chapter (crossing into the
@@ -976,7 +979,52 @@ public sealed partial class MainViewModel
             RememberVerse(new BibleReference(_currentPassage.BookNumber, group.Chapter, group.FirstVerse, group.LastVerse));
     }
 
-    /// <summary>Puts a projected verse on top of the history. Arrow steps and card clicks do not come through here.</summary>
+    /// <summary>A verse the operator picked (a card, a verse button, the phone) enters the history at once.</summary>
+    private void RememberLiveVerse(int index)
+    {
+        if (_currentPassage is not null && LiveSlideIndex == index && index >= 0 && index < Slides.Count
+            && Slides[index].Verses is { } group)
+            RememberVerse(new BibleReference(_currentPassage.BookNumber, group.Chapter, group.FirstVerse, group.LastVerse));
+    }
+
+    private static readonly TimeSpan VerseDwell = TimeSpan.FromSeconds(5);
+    private DispatcherTimer? _verseDwellTimer;
+    private Action? _rememberDwelledVerse;
+
+    /// <summary>
+    /// A verse reached with the arrows enters the history only if it stays on
+    /// screen for a while: the ones passed on the way do not.
+    /// </summary>
+    private void RememberLiveVerseAfterDwell()
+    {
+        if (_currentPassage is null || LiveSlideIndex < 0 || LiveSlideIndex >= Slides.Count
+            || Slides[LiveSlideIndex] is not { Verses: { } group, Slide: var slide })
+            return;
+
+        var reference = new BibleReference(_currentPassage.BookNumber, group.Chapter, group.FirstVerse, group.LastVerse);
+        _rememberDwelledVerse = () =>
+        {
+            // Still what the congregation sees: not covered, off or replaced.
+            if (IsProjecting && _presentation.State == OutputState.Content
+                && ReferenceEquals(_presentation.CurrentSlide, slide))
+                RememberVerse(reference);
+        };
+
+        if (_verseDwellTimer is null)
+        {
+            _verseDwellTimer = new DispatcherTimer { Interval = VerseDwell };
+            _verseDwellTimer.Tick += (_, _) =>
+            {
+                _verseDwellTimer.Stop();
+                _rememberDwelledVerse?.Invoke();
+            };
+        }
+
+        _verseDwellTimer.Stop();
+        _verseDwellTimer.Start();
+    }
+
+    /// <summary>Puts a projected verse on top of the history.</summary>
     private void RememberVerse(BibleReference reference)
     {
         if (reference.VerseStart is not int start)

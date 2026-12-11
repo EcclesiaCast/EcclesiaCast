@@ -12,11 +12,287 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   programa») viene tildada: si la destildás, el programa arranca con el conteo apagado. Se sigue
   cambiando en Ajustes → Actualizaciones, y una actualización no pisa lo que ya elegiste.
 
+## [1.6.1] - 2026-12-11
+
+### Agregado
+
+- **Presentaciones y sermones**, en su propia pestaña («Sermones», al lado de Canciones y Biblia).
+  Con «➕ Nuevo» le ponés un nombre y se abre el editor de diseño, ya con la diapositiva del título.
+  Se proyectan, van a la playlist, tienen su tema y su fondo, y entran en la papelera y en las
+  copias de seguridad como las canciones, sin mezclarse con ellas.
+  - **Formatos al agregar una diapositiva** (en el editor y arriba de la grilla): título; título y
+    texto; título y puntos; título, puntos y texto; versículos de la Biblia; o en blanco. Los
+    cuadros ya vienen acomodados. «Versículos de la Biblia…» te pregunta el pasaje en vez de crear
+    una diapositiva vacía (sólo sin ninguna Biblia instalada queda para escribirlo a mano).
+  - **Galería de diseños con vista previa**, como las plantillas listas de Temas: cada tarjeta es
+    tu sermón dibujado con ese diseño (letra, colores y de qué lado van los títulos). Pasás el mouse
+    y lo ves grande; abajo, otras diapositivas del mismo sermón (título, puntos, versículo) con ese
+    diseño, y un clic en una la muestra en todas las tarjetas. Si al sermón le falta un título, unos
+    puntos o un versículo, aparecen de ejemplo. Una marca verde dice cuál está puesto, y el que tenía
+    queda marcado «Como estaba» para volver. Se abre con **🎨 Diseño** (abajo en el editor del
+    sermón, con el nombre del que está puesto) o con clic derecho → «Diseño del sermón…». Desde el
+    editor se ve enseguida en las diapositivas y queda al guardar; desde el clic derecho se guarda
+    al tocar «Usar». «✏ Retocar el diseño…» abre el editor del diseño del sermón (abajo).
+    Las diapositivas que agregues después salen con el mismo diseño.
+  - **Diez diseños nuevos** (Amanecer, Cartel, Mar profundo, Bosque, Vino, Alto contraste, Atardecer,
+    Pizarra, Pergamino y Luz): fondos en degradé, títulos con una raya o una barra de color, sobre
+    un cuadro semitransparente o en un bloque de color, letras con carácter y buen contraste para
+    leer de lejos. El diseño ahora decide también dónde va y de qué tamaño es cada cosa.
+  - **Editor del diseño del sermón** («✏ Retocar el diseño…» en la galería y en el editor, o clic
+    derecho → «Retocar el diseño del sermón…»). Se retocan uno por uno los tres tipos de
+    diapositiva (título, puntos y versículo), cada uno con su vista previa: para el título, los
+    puntos, el versículo y la cita, la letra, el tamaño, el color, la alineación, el lugar (más
+    arriba o más abajo, ancho y alto), un cuadro de color detrás y una raya al costado o debajo. Y
+    para todo el sermón el fondo: un color, un degradé o **sin fondo** (para usarlo sobre la cámara
+    o un video). Lo retocado se pone en todas sus diapositivas de cada tipo, sin tocar lo escrito.
+    Una **línea punteada** marca en la vista grande dónde empieza y termina cada cuadro (el que
+    estás tocando, resaltado), así se ve qué cambia con el ancho, el alto o «Arriba ↕ abajo»; no
+    sale en la pantalla ni en las miniaturas.
+  - **Diseños propios:** al terminar de retocar elegís **Usar sólo en este sermón** («(retocado)»)
+    o **Guardar como diseño nuevo…**: con un nombre, queda en la galería de todos los sermones, en
+    «Tus diseños», donde se puede renombrar o borrar. Se guardan en la biblioteca y entran en la
+    copia de seguridad; borrar uno no cambia los sermones que ya lo tienen.
+  - **El botón del fondo** arriba de la grilla ya no dice «Sin fondo propio» en un sermón cuyo
+    diseño trae color o degradé: dice «🎨 Fondo del diseño: degradé» (o color, o imagen). Lo mismo
+    una canción con tema propio con fondo («🎨 Fondo de su tema: …»).
+  - **Plantilla «Tercio superior»** en Temas y en la galería de canciones: la letra en una franja
+    arriba, sin fondo y con contorno, para dejar libre la parte de abajo de la imagen. Sin la
+    leyenda del nombre y el autor, como las demás.
+  - **Versículos de la Biblia:** «➕ Diapositiva» → «Versículos de la Biblia…». Escribís el pasaje
+    («Juan 2:3-7»), cuántos versículos van en cada diapositiva y su formato: **el del sermón** (su
+    diseño, con la cita en un cuadro aparte) o **el de la Biblia** (como se proyecta desde la
+    pestaña Biblia, con su tema y la cita abajo). Si el pasaje no existe, te dice por qué («Salmos
+    tiene 150 capítulos: no hay capítulo 170») y te deja corregirlo. Está también en «➕ Nueva
+    diapositiva» del editor.
+  - **Versículos en dos versiones:** en esa misma ventana podés elegir una segunda Biblia, y cada
+    diapositiva muestra el versículo en las dos, como la pestaña Biblia con dos versiones
+    («[RV1909] …» y debajo «[BLM] …»). Funciona con el formato del sermón y con el de la Biblia; la
+    pestaña «Versículos» lo muestra («RV1909 + BLM») y lo conserva al extender o editar el pasaje.
+  - **Elegir la versión principal** de los versículos: la ventana tiene **«Versión»** además de la
+    segunda, con todas las Biblias instaladas, sin cambiar la de la pestaña Biblia. La segunda no
+    puede ser la misma. Se acuerda de las dos que elegiste la última vez, también al volver a abrir
+    el programa, y se cambia después con «✏ Editar pasaje…» (rehace las diapositivas del pasaje).
+  - **Cada versión en su cuadro, con su letra:** con dos versiones, la segunda va en un cuadro
+    propio debajo de la primera, así se les cambia la letra, el tamaño, el color y el estilo por
+    separado. En el editor se llaman «Versión RV1909» y «Versión BLM». La segunda se achica sola
+    para entrar en su cuadro. Se conserva al extender, rellenar o editar el pasaje (las
+    diapositivas nuevas salen con la letra de la primera), al cambiar de formato, al poner un
+    diseño y al restablecer. «Copiar formato / Pegar formato» y «Aplicar formato a las de este
+    tipo» pasan la letra de cada versión a su versión. Los versículos con dos versiones de la
+    1.6.1-prueba.8 se siguen viendo igual; al abrir el sermón en el editor y guardar, pasan a tener
+    cada versión en su cuadro.
+  - **Los versículos, adentro del editor del sermón:** la pestaña «Versículos» (a la derecha, al
+    lado de Texto y Caja, sólo cuando la diapositiva elegida es de un versículo) muestra cada pasaje
+    con sus diapositivas. Desde ahí sacás un pasaje o una diapositiva, agregás otro pasaje y lo
+    extendés: «＋1 antes» y «＋1 después» primero rellenan lo que falta adentro del pasaje (si
+    sacaste el 23:2, vuelve) y después suman el de afuera. «✏ Editar pasaje…» (o doble clic en el
+    pasaje) cambia la cita, cuántos versículos van en cada diapositiva y el formato; lo que ya
+    tiene queda como está. El formato del pasaje también se cambia ahí mismo, entre el del sermón
+    y el de la Biblia. El texto de un versículo no se edita (es el de la Biblia), ni ahí ni en el
+    lienzo; la cita y el formato sí. Los versículos agregados con la prueba anterior también
+    aparecen. Una diapositiva de versículo todavía sin pasaje también muestra la pestaña, y
+    «➕ Agregar pasaje…» la llena.
+  - **Copiar el formato de una diapositiva a otras del mismo tipo** (un título a otro título, un
+    versículo a otro versículo, unos puntos a otros puntos): clic derecho → «Copiar formato» y
+    después «Pegar formato» o «Pegar formato en todas las de…», en la grilla y en la lista de
+    diapositivas del editor. Pasan los cuadros, la letra, los colores y los lugares; lo escrito no
+    se toca. En el editor del sermón, «Aplicar formato a las de este tipo» hace lo mismo con la
+    diapositiva elegida.
+  - **Viñetas y números:** «• Viñetas» y «1. Números» ponen o sacan la marca; escribiendo, Enter
+    agrega la siguiente.
+  - **Un punto como diapositiva de título:** clic derecho en la diapositiva → «Separar un punto
+    como diapositiva de título». Los puntos separados quedan en el orden de la lista, aunque los
+    separes salteados.
+  - **«Restablecer diapositiva»** en un sermón la devuelve a su formato (título, título y texto,
+    puntos, versículo) con el diseño del sermón, sin borrar lo que escribiste.
+  - **En la transmisión (OBS o vMix)** ahora sale también el título y la cita, no sólo el texto.
+  - **Estilo propio en la transmisión:** en Transmisión → Estilos de la transmisión… hay una
+    pestaña **Sermones**, como las de la Biblia y las canciones (las transiciones son las mismas
+    que las de las canciones). Y tienen su propia dirección para OBS, `/salida/sermones`.
+- **El tema de una canción, eligiéndolo con vista previa.** El botón **🎨 Tema** de la canción
+  (arriba de la grilla), el clic derecho → «Tema de esta canción…» y el botón nuevo **🎨 Tema**
+  del editor de la canción abren una galería con la canción dibujada en cada opción: el tema
+  principal, tus otros temas y las plantillas listas de Temas (Clásico, Claro, Sobre video, Tercio
+  inferior, Franjas…). Pasás el mouse y la ves grande, con otras partes de la canción (verso,
+  coro…) abajo. «Tema principal» la deja siguiendo al principal, como hasta ahora; una plantilla
+  pasa a ser su tema propio. «✏ Retocar letra, colores y fondo…» abre el editor de temas, como
+  antes.
+  - **Las plantillas vienen sin la leyenda** del nombre de la canción y el autor (se vuelve a poner
+    en Temas → Leyenda) y varias tienen ahora un fondo en degradé. Se agregó «Aurora».
+  - **«Sin fondo»** abajo en la galería (de canciones y de sermones): todas las opciones sin su
+    fondo, para usarlas sobre la cámara o un video. Si la elegida es el tema principal u otro tema
+    tuyo, queda como tema propio de la canción (el tema en sí no cambia).
+  - **La galería muestra el fondo propio de la canción** (la imagen, o un cuadro del video) detrás
+    de cada opción, como va a salir. Sin fondo propio, lo que no tiene fondo se ve a cuadros.
+- **Degradé en el fondo de los temas:** Temas → Fondo → «Degradé hacia un segundo color», de
+  costado, de arriba abajo o en diagonal.
+- **Elegir qué sale en la dirección general de la transmisión** (`/salida`). En Transmisión →
+  Salida para OBS o vMix… tildás qué querés ahí: Biblia, canciones, sermones, anuncios (texto
+  rápido, imágenes, videos, aviso al pie y cuenta regresiva) y placas. Así no hace falta pegar una
+  dirección para cada cosa. Al principio sale todo, como antes, y las direcciones separadas siguen
+  igual. La primera vez que abrís esa ventana, un aviso cuenta el cambio.
+- **Restaurar una copia sin perder lo que tenés.** Al restaurar elegís qué traer (canciones,
+  sermones, Biblias, temas, playlists y cada pestaña de medios) y si se **suma** a tu biblioteca o
+  la **reemplaza**. Sumar no borra nada: si algo de la copia ya está con el mismo nombre, te lo
+  muestra y elegís traerlo como copia, reemplazar el tuyo o no traerlo (los iguales vienen marcados
+  para no traerlos, y hay un botón para todos). Las imágenes y los videos se comparan con su
+  miniatura, su fecha y lo que pesan. Las playlists llegan con sus canciones, pasajes y medios, y
+  las canciones con su tema propio. Antes de cambiar nada, la biblioteca que tenías queda guardada
+  aparte. El resumen de la copia cuenta los sermones aparte de las canciones.
+  - **Filtros en la lista de lo que ya tenés.** Arriba de la lista elegís el tipo (canciones,
+    sermones, Biblias, temas, cada pestaña de medios, logos, música, con cuántas hay de cada uno),
+    «Sólo las distintas», «Sólo las iguales» o las dos, y buscás por nombre (sin importar tildes ni
+    mayúsculas). Arranca mostrando sólo las distintas, que son las que hay que decidir. Los botones
+    dicen sobre cuántas actúan («Con todas (141):» o «Con las 4 que se ven:») y cambian sólo las que
+    se ven; el resumen de abajo sigue contando todas.
+- **Buscar archivos que faltan** (Archivo → Buscar archivos que faltan…): si la biblioteca no
+  encuentra imágenes, videos o música, elegís una carpeta o un pendrive y EcclesiaCast los busca
+  por su nombre, también en las carpetas que tenga adentro. Sirve para las copias viejas y para
+  cuando movés tus archivos de lugar.
+- **Supr borra la diapositiva elegida** en canciones y sermones, como clic derecho → «Eliminar».
+  Con el orden trabado (🔒) pregunta antes. Mientras escribís en un cuadro, Supr borra letras como
+  siempre. **También adentro del editor** de canciones y de sermones: en su lista de diapositivas,
+  Supr borra, el clic derecho tiene «Duplicar» y «Eliminar», y se arrastra una diapositiva a otro
+  lugar. Nada queda hasta «Guardar».
+- **Supr sobre una canción o un sermón de la lista** de la izquierda pregunta si mandarlo a la
+  papelera, como clic derecho → «Eliminar». Después queda elegida la de abajo. Mientras escribís en
+  el buscador, Supr borra letras como siempre.
+- **Un candado del orden para las canciones y otro para los sermones.** Destrabar un sermón para
+  acomodarlo ya no deja destrabadas las canciones. La primera vez, los sermones arrancan como
+  estaba el candado.
+- **Pixabay: vista previa de los videos.** Al dejar el mouse sobre un video encontrado, se
+  reproduce sin sonido en la misma tarjeta; al sacarlo vuelve la miniatura. Usa la versión chica
+  que da Pixabay (unos pocos MB, no el video entero) y no escribe nada en el disco. Con internet
+  lento queda la miniatura hasta que llega.
+- **Carrusel de medios.** Una pestaña nueva, **«Carrusel»**, ya armada para pasar sola sus imágenes
+  y videos: arrastrás los anuncios, hacés clic en uno y siguen solos, en orden, 10 segundos cada
+  imagen (los videos hasta que terminan), con un fundido entre uno y otro, a pantalla completa.
+  Aparece una sola vez, también en los programas que se actualizan; si ya tenías una pestaña con ese
+  nombre no se toca, y si la borrás no vuelve. Vacía, dice qué hacer. Cualquier pestaña puede ser un
+  carrusel: clic derecho → **Configurar…** → **▶ Carrusel: pasar los medios solos** (en orden o al
+  azar), y la pestaña lo muestra con un **▶**.
+  - **Animación entre un medio y el siguiente**, elegida en esa misma ventana: ninguna (corte),
+    fundido, deslizar o acercar suave, y cuánto dura (de 0,3 a 3 segundos). Funciona igual con
+    imágenes y con videos. Con «bajo rendimiento» prendido es un corte, para no cargar la máquina.
+  - **Con «Apagar salida» (Esc) el carrusel se para.** Ya no vuelve solo con el siguiente al
+    cumplirse el tiempo de la imagen: queda parado hasta que pongas de nuevo un medio de la pestaña,
+    y desde ahí sigue. Lo mismo si proyectás otra cosa o sacás el fondo (F4).
+- **La ventana «Configurar…» de cada pestaña de medios, ordenada.** Clic derecho en la pestaña →
+  **Configurar…**: ahora en dos columnas de recuadros, sin barra para desplazarse (entra en una
+  pantalla de 1366×768). A la izquierda, **Dónde va** (fondo, primer plano o como diga cada medio),
+  **Sonido y transmisión** y **Brillo**; a la derecha, **Carrusel** y **Presentación**. Cada opción
+  trae una explicación corta. Se suma **«📡 Sale en la transmisión (OBS o vMix)»**, que es la misma
+  casilla «📡 en transmisión» de arriba de Medios y del clic derecho en la pestaña: lo que cambies
+  en un lugar se ve en los otros.
+- **Brillo de los medios, por pestaña**, para que resalte la letra. Abajo de Medios, al lado del
+  desenfoque, **«Brillo − 0 + ✕»**: menos de 0 oscurece el medio que está en pantalla y más de 0 lo
+  aclara (de −100 a +100). Queda guardado en la **pestaña**, no en el medio: todos los medios de
+  «Fondos», por ejemplo, salen igual de oscuros. También se cambia en clic derecho en la pestaña →
+  **Configurar…** → «Brillo de todos sus medios». Funciona igual con imágenes, videos y YouTube, y
+  se ve en la vista previa, en el EN VIVO, en la multivista, en el escenario y en las tarjetas de
+  la grilla que muestran el fondo propio de la canción o de la Biblia. No cuesta nada a la máquina:
+  es un velo negro o blanco por encima del medio y por debajo de la letra. En la transmisión (OBS,
+  vMix) no se usa: ahí los fondos no salen, y los medios que salen lo hacen solos, sin letra encima.
+  El desenfoque, en cambio, sigue quedando en cada medio.
+- **Logo de EcclesiaCast de fábrica.** Todas las instalaciones, nuevas y las que se actualizan,
+  reciben **una sola vez** el logo de EcclesiaCast con el nombre (el ícono y la palabra), como
+  opción nueva **al final de la lista**, aunque ya tengan logos propios. No cambia el logo que
+  tenías elegido: sólo queda elegido si no había ninguno, así **Logo (F3)** muestra algo prolijo
+  desde el primer día. Si lo borrás en *Administrar logos…*, no vuelve.
+- **La ventana de YouTube arranca sin sonido.** Mientras buscás un video no suena encima de lo
+  que se proyecta. Arriba, el botón **🔇 Sin sonido** la prende (**🔊 Con sonido**) si querés
+  escuchar.
+- **Fondo de color o degradé** para la Biblia, cada sermón y cada canción. En el botón del fondo,
+  arriba de la grilla, **«Color o degradé…»** abre un selector chico: un color liso o un degradé de
+  dos colores con su dirección (de arriba hacia abajo, de izquierda a derecha o en diagonal), con
+  vista previa. Trae colores pensados para el proyector (oscuros y profundos, para que la letra
+  blanca resalte, y además crema y blanco para temas de letra oscura), degradés listos, y «Otro
+  color…» para cualquier otro. Queda como su fondo propio, igual que una imagen o un video de
+  Medios: le gana al fondo del tema y, al proyectar, saca la imagen o el video que esté en pantalla
+  para que se vea. Se ve igual en la pantalla, la vista previa, el EN VIVO, las tarjetas de la
+  grilla y la galería de diseños. El botón dice **🎨 Fondo: color** o **🎨 Fondo: degradé** (en la
+  Biblia, **🎨 Biblia: color** o **🎨 Biblia: degradé**). Elegir una imagen o un video lo
+  reemplaza, y **«Quitar el fondo propio»** lo saca. Entra en la copia de seguridad, y al duplicar
+  una canción o un sermón la copia sale con su fondo propio.
+  La ventana va en **dos columnas** (la vista previa a la izquierda y los colores a la derecha) con
+  **Cancelar** y **Usar este fondo** siempre abajo: al elegir «Degradé» ya no se sale de la pantalla,
+  ni en una de 1366×768. Si crece, se acomoda sola; si aun así no alcanza, sólo la columna de los
+  colores se desplaza.
+- **Arrastrar para ordenar los medios de una pestaña.** En la barra de medios, arrastrás una tarjeta
+  (o varias elegidas) a otro lugar de la misma pestaña: una **raya de color** marca entre qué dos
+  tarjetas cae, y al soltar queda ahí. Ese orden queda guardado y es el que sigue el **carrusel «en
+  orden»**. Lo nuevo que agregás entra al final de su pestaña, y un medio que llevás a otra pestaña
+  también queda al final de esa. Arrastrar archivos desde el Explorador, a la playlist o a otra
+  pestaña sigue igual.
+
+### Cambiado
+
+- **La lista de pestañas de Medios se puede ensanchar o angostar** arrastrando su borde derecho,
+  así entran los nombres largos. Queda guardado; doble clic en el borde vuelve al ancho de siempre.
+- **Los controles del video debajo del LIVE quedan siempre en su lugar.** Antes desaparecían al
+  proyectar la Biblia o una letra sin fondo y el cuadro LIVE se agrandaba de golpe; ahora quedan
+  apagados (grises) mientras no hay video y el cuadro no cambia de tamaño. Son más bajos y ocupan
+  dos filas: arriba ⏮ ⏪ ▶/⏸ ⏩, el botón **🔊/🔇** (suena o silenciado) y la barra del
+  volumen, que ocupa lo que sobra; abajo, sola, la **barra de avance** de punta a punta, con el
+  tiempo. Entran también en monitores chicos: el «100 %» se esconde solo si no hay lugar. El botón **▾** achica todo a una sola fila: esconde
+  el volumen y deja los botones, la barra de avance y el tiempo; **▸** lo vuelve a mostrar y
+  queda guardado. El volumen sigue andando sin video, porque es también el de la música.
+- **Un video de YouTube agregado «por internet» entra con sonido** (desde el 19/11 entraba
+  silenciado). Si su pestaña está silenciada a propósito, sigue sin sonar. Los que ya estaban
+  silenciados quedan como estaban: se les da sonido con el botón **🔇** debajo del LIVE.
+- **«Colaborar con EcclesiaCast…» abre la parte de donar de la página web**, con todas las formas
+  de donar: PayPal desde cualquier país y Mercado Pago desde Uruguay.
+
 ### Corregido
 
+- **Galería de temas y diseños: la tarjeta y la vista grande coinciden.** Las tarjetas no dibujaban
+  las franjas («Franjas blancas» se veía tenue y sin franja) y ahora usan el mismo dibujo que la
+  pantalla para el fondo, los cuadros y las rayas. «Tema principal» sin fondo ya no aparece con una
+  foto de fondo inventada: se ve como es.
+- **Una canción con un video de fondo propio** mostraba las tarjetas de la grilla en negro
+  mientras EN VIVO se veía el video. Ahora se saca un cuadro del video (un poco después del
+  comienzo, que suele ser negro) y va detrás de las tarjetas.
+- **Los videos de YouTube «por internet» llevan su título**, no «YouTube DctG4SabK9k». Al
+  agregarlos, en un momento toman el nombre del video. Los que ya estaban con el código se arreglan
+  solos la próxima vez que abras el programa con internet; sin internet quedan como estaban. Un
+  nombre que le pusiste vos no se toca.
+- **Las tarjetas de la grilla se ven como la pantalla.** Cada una es una miniatura de lo que sale
+  en el proyector: los renglones se cortan en los mismos lugares (antes una línea larga se partía
+  en la tarjeta y en la pantalla entraba entera) y atrás va el fondo de la canción o el del tema.
+  Vale para canciones, sermones (con sus cuadros) y la Biblia. Las tarjetas se dibujan a medida
+  que el equipo está libre, así un capítulo largo no frena la grilla.
+- **Después de mover, duplicar, pegar o borrar una diapositiva, la grilla se queda en esa** (o en
+  la de al lado, si la borraste), en vez de volver al principio. Y ya no pestañea: las tarjetas
+  que no cambiaron se dibujan enseguida.
+- **Los puntos separados de un sermón quedan justo después de la diapositiva de puntos**, en el
+  orden de la lista. Iban a parar arriba de todo: al guardar, las diapositivas agregadas en el
+  medio (también los versículos) tomaban el lugar del principio.
+- **Una canción sin fondo muestra en su tarjeta la cuadrícula de «sin fondo»** (la del
+  «Tablero» de la ventana Temas), no un negro liso.
+- **En «Salida para OBS o vMix» se leen las casillas** (Biblia, Canciones, Sermones, Anuncios,
+  Placas): el texto salía oscuro sobre el fondo oscuro.
+- **La copia de seguridad ahora lleva las imágenes, los videos y la música.** Antes guardaba sólo
+  la lista: restaurada en otra computadora, los medios aparecían con su nombre pero vacíos. Al
+  guardar elegís qué pestañas de medios van (y logos, música y fondos de los temas), con lo que
+  pesa cada una. Al restaurar, los archivos quedan en la carpeta «medios» de EcclesiaCast. Si
+  falta alguno, el programa avisa y ofrece buscarlo. Las copias hechas antes se siguen abriendo.
 - **El historial de versículos muestra los libros en el idioma de cada Biblia.** Un versículo leído
   en una Biblia italiana aparece como «Giovanni 3:16», no «Juan 3:16». Si esa Biblia ya no está
   instalada, se muestra el nombre en español.
+- **El botón «Apagar salida» dice «Esc»,** no «Esc ×2»: alcanza con un toque.
+- **Ya no se cierra al buscar fondos en Pixabay** cuando no puede escribir en el disco: las
+  miniaturas (también las de YouTube) se bajan a memoria. Si queda poco espacio, el programa avisa
+  al abrirse y antes de bajar un fondo.
+- **La ventana principal abre maximizada.** Si la última vez la dejaste sin maximizar, abre con
+  el tamaño y en el lugar que tenía (si sigue entrando en la pantalla; si no, centrada o
+  maximizada). En pantallas chicas (1366×768, o con Windows al 125 %) minimizar y cerrar quedan
+  siempre a la vista.
+- **Un video bajado de YouTube ahora suena.** La copia descargada heredaba el silencio del video
+  por internet. Ahora entra con sonido; si la pestaña está silenciada, sigue sin sonar. Los que
+  bajaste antes se arreglan con el botón **🔇** debajo del EN VIVO o en sus Propiedades.
+- **La playlist no se vuelve a plegar sola** si la abrís con la Biblia en grilla.
+- **El historial de versículos guarda también los que proyectás con un clic.** Con las flechas,
+  entran los que quedan en pantalla unos segundos.
 
 ## [1.6.0] - 2026-12-02
 

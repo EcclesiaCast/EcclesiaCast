@@ -126,83 +126,152 @@
         </DataTemplate>
 
         <!-- Controls of the video on screen. Used under LIVE and, while the
-             boxes are merged, under PREVIEW too. -->
+             boxes are merged, under PREVIEW too. They are always there (greyed
+             out with no video), so the LIVE box never changes size.
+             Prueba.12 (11/12, pedido de Alexis): arriba los botones y el volumen
+             en la misma fila; abajo sola la barra de avance, de punta a punta.
+             ▾ esconde el volumen y baja los botones a la fila del avance. -->
         <DataTemplate x:Key="VideoTransportTemplate">
-            <StackPanel>
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Right" Text="{Binding PlaybackTimeText}" FontSize="11"
-                               VerticalAlignment="Center" TextAlignment="Right"
-                               Foreground="{StaticResource MutedBrush}" Margin="8,0,0,0"/>
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="⏮" FontSize="12" Padding="8,3"
-                                Style="{StaticResource DarkButton}"
-                                AutomationProperties.Name="Volver al principio"
-                                Command="{Binding RestartVideoCommand}"
-                                ToolTip="Volver al principio del video"/>
-                        <Button Content="⏪ 10s" FontSize="11" Padding="7,3" Margin="4,0,0,0"
-                                Style="{StaticResource DarkButton}"
-                                Command="{Binding SkipBackwardCommand}"
-                                ToolTip="Retroceder 10 segundos"/>
-                        <Button FontSize="12" Padding="10,3" Margin="4,0,0,0"
-                                AutomationProperties.Name="Reproducir o pausar"
-                                Command="{Binding TogglePlayPauseCommand}"
-                                ToolTip="Reproducir o pausar el video que está en pantalla">
-                            <Button.Style>
-                                <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
-                                    <Setter Property="Content" Value="▶"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsVideoPlaying}" Value="True">
-                                            <Setter Property="Content" Value="⏸"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>
-                        <Button Content="10s ⏩" FontSize="11" Padding="7,3" Margin="4,0,0,0"
-                                Style="{StaticResource DarkButton}"
-                                Command="{Binding SkipForwardCommand}"
-                                ToolTip="Adelantar 10 segundos"/>
-                    </StackPanel>
-                </DockPanel>
-                <!-- Barra de progreso, arrastrable -->
-                <Slider Minimum="0" Maximum="{Binding PlaybackDurationSeconds}"
-                        Value="{Binding PlaybackPositionSeconds}"
-                        IsMoveToPointEnabled="True" Margin="0,6,0,0"
-                        ToolTip="Arrastrá para moverte dentro del video"/>
-                <!-- Sonido: un solo volumen para todo lo que suena (videos, YouTube y la
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <!-- Botones: arriba junto al volumen; plegado, a la izquierda del avance.
+                     Sin video quedan apagados. -->
+                <StackPanel Orientation="Horizontal" IsEnabled="{Binding HasVideoPlayback}">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Grid.Row" Value="0"/>
+                            <Setter Property="Margin" Value="0,0,0,4"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsTransportFolded}" Value="True">
+                                    <Setter Property="Grid.Row" Value="1"/>
+                                    <Setter Property="Margin" Value="0"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Button Content="⏮" FontSize="11" Padding="6,1"
+                            Style="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Volver al principio"
+                            Command="{Binding RestartVideoCommand}"
+                            ToolTip="Volver al principio del video"/>
+                    <Button Content="⏪" FontSize="11" Padding="6,1" Margin="3,0,0,0"
+                            Style="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Retroceder 10 segundos"
+                            Command="{Binding SkipBackwardCommand}"
+                            ToolTip="Retroceder 10 segundos"/>
+                    <Button FontSize="11" Padding="8,1" Margin="3,0,0,0"
+                            AutomationProperties.Name="Reproducir o pausar"
+                            Command="{Binding TogglePlayPauseCommand}"
+                            ToolTip="Reproducir o pausar el video que está en pantalla">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                <Setter Property="Content" Value="▶"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsVideoPlaying}" Value="True">
+                                        <Setter Property="Content" Value="⏸"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Content="⏩" FontSize="11" Padding="6,1" Margin="3,0,0,0"
+                            Style="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Adelantar 10 segundos"
+                            Command="{Binding SkipForwardCommand}"
+                            ToolTip="Adelantar 10 segundos"/>
+                </StackPanel>
+                <!-- Volumen: un solo volumen para todo lo que suena (videos, YouTube y la
                      música), y si el video en pantalla suena o está silenciado. El volumen
-                     propio de cada video está en sus Propiedades (19/11: dos barras confundían). -->
-                <Grid Margin="0,6,0,0">
+                     propio de cada video está en sus Propiedades (19/11: dos barras confundían).
+                     El volumen sigue andando sin video: también es el de la música.
+                     Prueba.13 (11/12): compacto para monitores chicos. Sin las palabras
+                     «Volumen» y «Suena»: un botón 🔊/🔇 y la barra, que ocupa lo que sobra
+                     (nunca menos de 50); el % se esconde solo si no hay lugar
+                     (VolumeRow_SizeChanged). -->
+                <Grid Grid.Column="1" Grid.ColumnSpan="3" Margin="8,0,0,4"
+                      SizeChanged="VolumeRow_SizeChanged"
+                      Visibility="{Binding IsTransportFolded, Converter={StaticResource InverseBoolToVis}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*" MinWidth="50"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="Volumen" FontSize="11" VerticalAlignment="Center"
-                               Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0"/>
+                    <Grid IsEnabled="{Binding HasVideoPlayback}">
+                        <Button Content="🔇" FontSize="11" Padding="6,1"
+                                Style="{StaticResource DarkButton}"
+                                Command="{Binding ToggleBackgroundSoundCommand}"
+                                Visibility="{Binding IsBackgroundMuted, Converter={StaticResource BoolToVis}}"
+                                AutomationProperties.Name="Dar sonido al video"
+                                ToolTip="Este video está silenciado. Clic: que suene."/>
+                        <Button Content="🔊" FontSize="11" Padding="6,1"
+                                Style="{StaticResource DarkButton}"
+                                Command="{Binding ToggleBackgroundSoundCommand}"
+                                Visibility="{Binding IsBackgroundMuted, Converter={StaticResource InverseBoolToVis}}"
+                                AutomationProperties.Name="Silenciar el video"
+                                ToolTip="Este video suena. Clic: silenciarlo."/>
+                    </Grid>
                     <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding OutputVolume}"
-                            IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                            IsMoveToPointEnabled="True" VerticalAlignment="Center" Margin="6,0,0,0"
                             SmallChange="1" LargeChange="5"
                             AutomationProperties.Name="Volumen"
                             ToolTip="Volumen de todo lo que suena en EcclesiaCast: videos, YouTube y la música. No toca el volumen de Windows. El de un video solo se cambia en sus Propiedades."/>
                     <TextBlock Grid.Column="2" Text="{Binding OutputVolume, StringFormat={}{0} %}" FontSize="11"
                                VerticalAlignment="Center" TextAlignment="Right" Margin="6,0,0,0" MinWidth="34"
                                Foreground="{StaticResource MutedBrush}"/>
-                    <Button Grid.Column="3" Content="🔇 Sin sonido" FontSize="11" Padding="6,2" Margin="6,0,0,0"
-                            Style="{StaticResource DarkButton}"
-                            Command="{Binding ToggleBackgroundSoundCommand}"
-                            Visibility="{Binding IsBackgroundMuted, Converter={StaticResource BoolToVis}}"
-                            AutomationProperties.Name="Dar sonido al video"
-                            ToolTip="Este video está silenciado. Clic: que suene."/>
-                    <Button Grid.Column="3" Content="🔊 Suena" FontSize="11" Padding="6,2" Margin="6,0,0,0"
-                            Style="{StaticResource DarkButton}"
-                            Command="{Binding ToggleBackgroundSoundCommand}"
-                            Visibility="{Binding IsBackgroundMuted, Converter={StaticResource InverseBoolToVis}}"
-                            AutomationProperties.Name="Silenciar el video"
-                            ToolTip="Este video suena. Clic: silenciarlo."/>
                 </Grid>
-            </StackPanel>
+                <!-- Barra de avance, arrastrable: desplegada va de punta a punta;
+                     plegada queda después de los botones -->
+                <Slider Grid.Row="1" Minimum="0" Maximum="{Binding PlaybackDurationSeconds}"
+                        Value="{Binding PlaybackPositionSeconds}"
+                        IsEnabled="{Binding HasVideoPlayback}"
+                        IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                        AutomationProperties.Name="Avance del video"
+                        ToolTip="Arrastrá para moverte dentro del video">
+                    <Slider.Style>
+                        <Style TargetType="Slider">
+                            <Setter Property="Grid.Column" Value="0"/>
+                            <Setter Property="Grid.ColumnSpan" Value="2"/>
+                            <Setter Property="Margin" Value="0"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsTransportFolded}" Value="True">
+                                    <Setter Property="Grid.Column" Value="1"/>
+                                    <Setter Property="Grid.ColumnSpan" Value="1"/>
+                                    <Setter Property="Margin" Value="8,0,0,0"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Slider.Style>
+                </Slider>
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding PlaybackTimeText}" FontSize="11"
+                           VerticalAlignment="Center" TextAlignment="Right"
+                           Foreground="{StaticResource MutedBrush}" Margin="8,0,0,0"/>
+                <!-- Plegar o desplegar el volumen (queda guardado) -->
+                <Button Grid.Row="1" Grid.Column="3" FontSize="10" Padding="5,1" Margin="6,0,0,0"
+                        Command="{Binding ToggleTransportFoldedCommand}"
+                        AutomationProperties.Name="Mostrar u ocultar el volumen">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource FoldButton}">
+                            <Setter Property="Content" Value="▾"/>
+                            <Setter Property="ToolTip" Value="Achicar los controles a una sola fila (esconde el volumen)"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsTransportFolded}" Value="True">
+                                    <Setter Property="Content" Value="▸"/>
+                                    <Setter Property="ToolTip" Value="Mostrar el volumen y «Sin sonido»"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
         </DataTemplate>
         <!-- Menú de clic derecho de las tarjetas de la barra de medios. Es uno solo,
              compartido: se arma al abrirse (MediaMenu_Opened) según qué tarjeta lo
@@ -303,6 +372,8 @@
             <MenuItem Header="_Archivo">
                 <MenuItem Header="Guardar una copia de la biblioteca…" Command="{Binding SaveBackupCommand}"/>
                 <MenuItem Header="Restaurar desde una copia…" Command="{Binding RestoreBackupCommand}"/>
+                <MenuItem Header="Buscar archivos que faltan…" Command="{Binding FindMissingFilesCommand}"
+                          ToolTip="Imágenes, videos o música que la biblioteca no encuentra: se buscan por su nombre en la carpeta que elijas."/>
                 <Separator/>
                 <MenuItem Header="Ajustes…" InputGestureText="Ctrl+," Click="Settings_Click"
                           ToolTip="Pantallas, sonido, transiciones, celular, rendimiento, actualizaciones y aspecto, todo en una ventana."/>
@@ -313,6 +384,7 @@
             <MenuItem Header="_Edición">
                 <MenuItem Header="Nueva canción" Command="{Binding NewSongCommand}"/>
                 <MenuItem Header="Editar la canción elegida" Command="{Binding EditSongCommand}"/>
+                <MenuItem Header="Nueva presentación o sermón…" Command="{Binding NewSermonCommand}"/>
                 <Separator/>
                 <MenuItem Header="Nueva playlist" Command="{Binding NewPlaylistCommand}"/>
                 <Separator/>
@@ -656,7 +728,7 @@
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding IsProjecting}" Value="True">
                                         <Setter Property="Content" Value="Apagar salida"/>
-                                        <Setter Property="controls:ShortcutHint.Text" Value="Esc ×2"/>
+                                        <Setter Property="controls:ShortcutHint.Text" Value="Esc"/>
                                         <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
                                         <Setter Property="BorderThickness" Value="1"/>
                                     </DataTrigger>
@@ -720,12 +792,12 @@
                                     AutomationProperties.Name="Achicar canciones y playlist a una columna de íconos"
                                     Click="LeftRail_Enter_Click"
                                     ToolTip="Achicar canciones, Biblia y playlist a una columna de íconos, para darle lugar a las diapositivas"/>
-                            <StackPanel Orientation="Horizontal">
+                            <!-- Con el panel angosto, la pestaña que no entra baja a otro renglón -->
+                            <WrapPanel>
                                 <!-- El punto rojo dice que lo que está en pantalla viene de esa sección -->
                                 <RadioButton Style="{StaticResource TabButton}"
-                                             GroupName="LibraryTab"
-                                             IsChecked="{Binding IsBibleTabActive, Converter={StaticResource InverseBool}}"
-                                             Command="{Binding ShowSongsTabCommand}">
+                                             GroupName="LibraryTab" Padding="6,5"
+                                             IsChecked="{Binding IsSongsTabChecked}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Canciones"/>
                                         <Ellipse Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
@@ -734,7 +806,7 @@
                                     </StackPanel>
                                 </RadioButton>
                                 <RadioButton Style="{StaticResource TabButton}"
-                                             GroupName="LibraryTab" Margin="4,0,0,0"
+                                             GroupName="LibraryTab" Margin="2,0,0,0" Padding="6,5"
                                              IsChecked="{Binding IsBibleTabActive}"
                                              Command="{Binding ShowBibleTabCommand}">
                                     <StackPanel Orientation="Horizontal">
@@ -744,7 +816,18 @@
                                                  Visibility="{Binding IsBibleOnAir, Converter={StaticResource BoolToVis}}"/>
                                     </StackPanel>
                                 </RadioButton>
-                            </StackPanel>
+                                <RadioButton Style="{StaticResource TabButton}"
+                                             GroupName="LibraryTab" Margin="2,0,0,0" Padding="6,5"
+                                             IsChecked="{Binding IsSermonTabChecked}"
+                                             ToolTip="Presentaciones y sermones: diapositivas armadas en el editor de diseño">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Sermones"/>
+                                        <Ellipse Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                 Fill="{StaticResource LiveBrush}" ToolTip="En vivo"
+                                                 Visibility="{Binding IsSermonsOnAir, Converter={StaticResource BoolToVis}}"/>
+                                    </StackPanel>
+                                </RadioButton>
+                            </WrapPanel>
                         </DockPanel>
 
                         <Grid x:Name="LibraryBody">
@@ -758,20 +841,27 @@
                                         <Button x:Name="SongsAddButton" Content="➕ Agregar" FontSize="11" Padding="7,4"
                                                 Style="{StaticResource DarkButton}"
                                                 AutomationProperties.Name="Agregar canciones"
+                                                Visibility="{Binding IsSermonTab, Converter={StaticResource InverseBoolToVis}}"
                                                 Click="AddSongMenu_Click"
                                                 ToolTip="Agregar canciones: escribir una nueva desde cero, buscarla en internet, traerlas de ProPresenter o EasyWorship, o importar archivos"/>
+                                        <Button Content="➕ Nuevo" FontSize="11" Padding="7,4"
+                                                Style="{StaticResource DarkButton}"
+                                                AutomationProperties.Name="Nueva presentación o sermón"
+                                                Visibility="{Binding IsSermonTab, Converter={StaticResource BoolToVis}}"
+                                                Command="{Binding NewSermonCommand}"
+                                                ToolTip="Nueva presentación o sermón: le ponés un nombre y se abre el editor"/>
                                         <Button Content="✏️" FontSize="11" Padding="7,4" Margin="4,0,0,0"
                                                 Style="{StaticResource DarkButton}"
                                                 Command="{Binding EditSongCommand}"
-                                                AutomationProperties.Name="Editar canción"
-                                                ToolTip="Editar canción"/>
+                                                AutomationProperties.Name="Editar lo elegido"
+                                                ToolTip="Editar lo elegido"/>
                                         <Button Content="🗑" FontSize="11" Padding="7,4" Margin="4,0,0,0"
                                                 Style="{StaticResource DarkButton}"
                                                 Command="{Binding DeleteSongCommand}"
-                                                AutomationProperties.Name="Eliminar canción"
-                                                ToolTip="Eliminar canción"/>
+                                                AutomationProperties.Name="Eliminar lo elegido"
+                                                ToolTip="Eliminar lo elegido"/>
                                     </StackPanel>
-                                    <TextBlock Text="CANCIONES" Style="{StaticResource PanelTitle}" Margin="12,0,6,0"
+                                    <TextBlock Text="{Binding LibraryTitle}" Style="{StaticResource PanelTitle}" Margin="12,0,6,0"
                                                TextTrimming="CharacterEllipsis"
                                                Cursor="Hand" MouseLeftButtonUp="LibraryTitle_MouseLeftButtonUp"
                                                ToolTip="Clic: achicar este panel para darle lugar a la playlist"/>
@@ -784,11 +874,12 @@
                                          CaretBrush="White"
                                          FontSize="13"
                                          Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTip="Buscar por título, artista o letra"/>
+                                         ToolTip="Buscar por título, artista o texto"/>
                                 <Grid>
                                 <ListBox x:Name="SongsList" ItemsSource="{Binding Songs}"
                                          PreviewMouseLeftButtonDown="SongsList_PreviewMouseLeftButtonDown"
                                          PreviewMouseMove="SongsList_PreviewMouseMove"
+                                         PreviewKeyDown="SongsList_PreviewKeyDown"
                                          SelectedItem="{Binding SelectedSong}"
                                          Background="Transparent"
                                          BorderThickness="0"
@@ -853,6 +944,40 @@
                                                     </ControlTemplate>
                                                 </Setter.Value>
                                             </Setter>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSermon}" Value="True">
+                                                    <Setter Property="ContextMenu">
+                                                        <Setter.Value>
+                                                            <ContextMenu>
+                                                                <MenuItem Header="Editar diapositivas"
+                                                                          Command="{Binding PlacementTarget.Tag.EditSongDesignForCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <MenuItem Header="Cambiar el nombre…"
+                                                                          Command="{Binding PlacementTarget.Tag.RenameSermonCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <MenuItem Header="Diseño del sermón…"
+                                                                          Command="{Binding PlacementTarget.Tag.DesignSermonForCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <MenuItem Header="Retocar el diseño del sermón…"
+                                                                          Command="{Binding PlacementTarget.Tag.ThemeSermonForCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <Separator/>
+                                                                <MenuItem Header="Agregar a la playlist"
+                                                                          Command="{Binding PlacementTarget.Tag.AddSongToPlaylistCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <Separator/>
+                                                                <MenuItem Header="Duplicar"
+                                                                          Command="{Binding PlacementTarget.Tag.DuplicateSongCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                                <Separator/>
+                                                                <MenuItem Header="Eliminar"
+                                                                          Command="{Binding PlacementTarget.Tag.DeleteSongForCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                          CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                            </ContextMenu>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </DataTrigger>
+                                            </Style.Triggers>
                                         </Style>
                                     </ListBox.ItemContainerStyle>
                                     <ListBox.ItemTemplate>
@@ -895,8 +1020,15 @@
                                             Style="{StaticResource DarkButton}"
                                             Command="{Binding NewSongCommand}"/>
                                 </StackPanel>
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16"
+                                            Visibility="{Binding IsSermonLibraryEmpty, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Text="Todavía no hay sermones." Style="{StaticResource PlaceholderText}"
+                                               Margin="0,0,0,8"/>
+                                    <Button Content="Nueva presentación o sermón" Padding="10,6" Style="{StaticResource DarkButton}"
+                                            Command="{Binding NewSermonCommand}"/>
+                                </StackPanel>
                                 <!-- El buscador no encontró nada -->
-                                <TextBlock Text="Ninguna canción con eso." IsHitTestVisible="False"
+                                <TextBlock Text="Nada con eso." IsHitTestVisible="False"
                                            Style="{StaticResource PlaceholderText}"
                                            Visibility="{Binding IsSongSearchEmpty, Converter={StaticResource BoolToVis}}"/>
                                 </Grid>
@@ -1884,7 +2016,7 @@
                         </WrapPanel>
                         <!-- Sólo con una canción en la grilla: cuántas líneas lleva cada diapositiva -->
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0"
-                                    Visibility="{Binding IsSongOpen, Converter={StaticResource BoolToVis}}"
+                                    Visibility="{Binding ShowSongLines, Converter={StaticResource BoolToVis}}"
                                     ToolTip="Cuántas líneas como máximo muestra cada diapositiva. Un párrafo largo se parte en varias; la canción guardada no cambia.">
                             <TextBlock Text="Líneas por diapositiva:" FontSize="11" Foreground="{StaticResource MutedBrush}"
                                        VerticalAlignment="Center" Margin="0,0,6,0"/>
@@ -1992,9 +2124,9 @@
                                 ToolTip="{Binding UndoSongHint}" ToolTipService.ShowOnDisabled="True"/>
                         <Button DockPanel.Dock="Right" Content="➕ Diapositiva" FontSize="11" Padding="8,4" Margin="6,0,0,0"
                                 Style="{StaticResource DarkButton}"
-                                Command="{Binding NewSlideCommand}"
+                                Click="NewSlideButton_Click"
                                 AutomationProperties.Name="Diapositiva nueva"
-                                ToolTip="Escribir una diapositiva nueva al final de la canción. Para ponerla en otro lugar: clic derecho sobre una diapositiva → «Nueva diapositiva después de esta»."/>
+                                ToolTip="Agregar una diapositiva al final (en un sermón, eligiendo el formato). Para ponerla en otro lugar: clic derecho sobre una diapositiva → «Nueva diapositiva después de esta»."/>
                         <TextBlock DockPanel.Dock="Right" Text="{Binding LyricsSearchStatus}" FontSize="11"
                                    Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
                         <Grid>
@@ -2065,6 +2197,7 @@
                             <ScrollViewer x:Name="SlidesScroll" VerticalScrollBarVisibility="Auto" Padding="6" Background="Transparent"
                                           AllowDrop="True" DragOver="SlidesScroll_DragOver"
                                           DragLeave="SlidesScroll_DragLeave" Drop="SlidesScroll_Drop"
+                                          PreviewKeyDown="SlidesScroll_PreviewKeyDown"
                                           PreviewMouseWheel="SlidesScroll_PreviewMouseWheel">
                                 <!-- En la lectura de la Biblia, la lista baja para dejar lugar a los nombres de las versiones -->
                                 <ScrollViewer.Style>
@@ -2140,11 +2273,17 @@
                                                                 Height="{Binding DataContext.SlideCardHeight, ElementName=SlideGrid}"
                                                                 CornerRadius="6" Background="#10141E"
                                                                 BorderBrush="{StaticResource LineBrush}"
-                                                                BorderThickness="1" Padding="10">
+                                                                BorderThickness="1" Padding="1">
                                                             <Grid>
-                                                                <!-- Todas las tarjetas del mismo tamaño: la letra
-                                                                     se achica hasta que entra entera -->
-                                                                <TextBlock x:Name="cardText" Text="{Binding PreviewText}"
+                                                                <!-- La diapositiva como sale en la pantalla (tanda C de la
+                                                                     1.6.1): los mismos cortes de renglón y el fondo -->
+                                                                <controls:SlideThumbnail x:Name="cardSlide"
+                                                                                         Slide="{Binding Slide}"
+                                                                                         Backdrop="{Binding DataContext.SlideCardBackdrop, ElementName=SlideGrid}"
+                                                                                         BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"/>
+                                                                <!-- Las tarjetas de capítulo anterior/siguiente: sólo el texto -->
+                                                                <TextBlock x:Name="cardText" Text="{Binding PreviewText}" Margin="9"
+                                                                           Visibility="Collapsed"
                                                                            FontSize="{Binding DataContext.SlideCardFontSize, ElementName=SlideGrid}"
                                                                            Foreground="White"
                                                                            TextWrapping="Wrap"
@@ -2158,7 +2297,7 @@
                                                                 <!-- El rótulo va en la esquina, encima del texto,
                                                                      para no robarle un renglón arriba -->
                                                                 <Border HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                                                        Margin="0,0,-6,-6" Padding="5,1"
+                                                                        Margin="0,0,3,3" Padding="5,1"
                                                                         CornerRadius="4" Background="#E6262D3D">
                                                                     <TextBlock Text="{Binding Label}"
                                                                                FontSize="{Binding DataContext.SlideLabelFontSize, ElementName=SlideGrid}"
@@ -2170,8 +2309,18 @@
                                                         <ControlTemplate.Triggers>
                                                             <Trigger Property="IsMouseOver" Value="True">
                                                                 <Setter TargetName="card" Property="Background" Value="#1A2030"/>
+                                                                <Setter TargetName="card" Property="BorderBrush" Value="#5A6478"/>
                                                             </Trigger>
+                                                            <!-- La tarjeta con el foco del teclado (la que borra Supr) -->
+                                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                <Setter TargetName="card" Property="BorderBrush" Value="#8A94A8"/>
+                                                            </Trigger>
+                                                            <DataTrigger Binding="{Binding IsJump}" Value="True">
+                                                                <Setter TargetName="cardSlide" Property="Visibility" Value="Collapsed"/>
+                                                                <Setter TargetName="cardText" Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
                                                             <DataTrigger Binding="{Binding IsPage}" Value="True">
+                                                                <Setter TargetName="cardSlide" Property="Visibility" Value="Collapsed"/>
                                                                 <Setter TargetName="cardText" Property="Visibility" Value="Collapsed"/>
                                                                 <Setter TargetName="pageIcon" Property="Visibility" Value="Visible"/>
                                                                 <Setter TargetName="pageImage" Property="Visibility" Value="Visible"/>
@@ -2344,6 +2493,7 @@
                                      anuncio en primer plano sale al proyectar la diapositiva -->
                                 <controls:ProjectedView Slide="{Binding PreviewShownSlide}"
                                                         BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                                        BackgroundBrightness="{Binding Projection.BackgroundBrightness}"
                                                         Logo="{Binding Projection.ActiveLogo}"
                                                         Visibility="{Binding PreviewIsNext, Converter={StaticResource BoolToVis}}">
                                     <!-- Un medio elegido con «Ver antes de proyectar» va primero (tanda 9);
@@ -2391,7 +2541,7 @@
                         </Border>
                         </controls:AspectFitBox>
                         <ContentControl Grid.Row="3" Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
-                                        Margin="12,-4,12,12"
+                                        Margin="12,-6,12,8"
                                         Visibility="{Binding ShowTransportInPreview, Converter={StaticResource BoolToVis}}"/>
                     </Grid>
                 </Border>
@@ -2448,17 +2598,18 @@
                                                     BackgroundMedia="{Binding Projection.Background}"
                                                     FillMedia="{Binding Projection.BackgroundFill}"
                                                     BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                                    BackgroundBrightness="{Binding Projection.BackgroundBrightness}"
                                                     LiveVideoFrame="{Binding Projection.LiveFrame}"
                                                     LogoVideoFrame="{Binding Projection.LiveLogoFrame}"
                                                     Logo="{Binding Projection.ActiveLogo}"/>
                         </Border>
                         </controls:AspectFitBox>
 
-                        <!-- Transporte del video que está en pantalla, pegado a
-                             lo que muestra: sólo con video (archivo o YouTube) -->
+                        <!-- Transporte del video que está en pantalla, pegado a lo que
+                             muestra. Siempre en su lugar (apagado sin video): así el cuadro
+                             LIVE no cambia de tamaño al pasar a la Biblia o a una letra (tanda Q). -->
                         <ContentControl Grid.Row="3" Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
-                                        Margin="12,-4,12,12"
-                                        Visibility="{Binding HasVideoPlayback, Converter={StaticResource BoolToVis}}"/>
+                                        Margin="12,-6,12,8"/>
                     </Grid>
                 </Border>
 
@@ -3196,7 +3347,7 @@
                                                                 <DockPanel>
                                                                     <Image DockPanel.Dock="Left" Width="64" Height="36" Stretch="UniformToFill"
                                                                            Margin="0,0,6,0" VerticalAlignment="Center"
-                                                                           Source="{Binding ThumbnailUrl}"/>
+                                                                           services:WebPictures.Url="{Binding ThumbnailUrl}"/>
                                                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                                                         <Button Content="▶" FontSize="11" Padding="7,3" Style="{StaticResource AccentButton}"
                                                                                 Command="{Binding DataContext.ListenYouTubeResultCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -3628,6 +3779,23 @@
                                     ToolTip="Volver el fondo nítido"/>
                         </StackPanel>
 
+                        <!-- Brillo (tanda O de la 1.6.1): queda en la pestaña del medio,
+                             no en el medio, así todos los de «Fondos» salen igual -->
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                                    Margin="14,0,0,0"
+                                    Visibility="{Binding CanSetBrightness, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Brillo" FontSize="11" VerticalAlignment="Center"
+                                       Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0"/>
+                            <controls:NumericField Minimum="-100" Maximum="100" Step="10" Decimals="0"
+                                                   Value="{Binding BackgroundBrightness}"
+                                                   AutomationProperties.Name="Brillo de los medios de la pestaña"
+                                                   ToolTip="Oscurece (menos) o aclara (más) el medio para que resalte la letra. 0 = como es. Queda guardado en la pestaña: todos sus medios salen con este brillo."/>
+                            <Button Content="✕" FontSize="11" Padding="7,3" Margin="4,0,0,0"
+                                    Style="{StaticResource DarkButton}"
+                                    Command="{Binding ClearBrightnessCommand}"
+                                    ToolTip="Volver al brillo de siempre (0) en esta pestaña"/>
+                        </StackPanel>
+
                         <!-- Sonido del video en pantalla: los videos entran sin sonido -->
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
                                     Margin="14,0,0,0"
@@ -3654,7 +3822,7 @@
                 <!-- ── Pestañas por categoría, apiladas a la izquierda ──
                      Una lista en vez de una fila: entran más nombres, y se
                      lee cuál está elegida de un vistazo. -->
-                <DockPanel DockPanel.Dock="Left" Width="118" Margin="10,2,0,6">
+                <DockPanel x:Name="MediaTabsPanel" DockPanel.Dock="Left" Width="118" Margin="10,2,0,6">
                     <!-- Tamaño de los medios: abajo de las pestañas (Ctrl + rueda también) -->
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
                         <TextBlock Text="🔍" FontSize="11" Foreground="{StaticResource MutedBrush}"
@@ -3685,6 +3853,19 @@
                                             <Border x:Name="bd" CornerRadius="4" Margin="0,1" Padding="10,5" Background="Transparent"
                                                     BorderBrush="Transparent" BorderThickness="1">
                                                 <DockPanel>
+                                                    <!-- Carrusel: pasa sus imágenes y videos solo («Pasar los medios solos») -->
+                                                    <TextBlock DockPanel.Dock="Right" Text="▶" FontSize="10"
+                                                               Margin="4,0,0,0" VerticalAlignment="Center"
+                                                               Foreground="{StaticResource AccentBrush}"
+                                                               ToolTip="Carrusel: con un clic en un medio, pasa solo todas sus imágenes y videos. Clic derecho → Configurar… para los segundos y la animación.">
+                                                        <TextBlock.Visibility>
+                                                            <MultiBinding Converter="{StaticResource TabMutedToVis}">
+                                                                <Binding/>
+                                                                <Binding Path="DataContext.SlideshowMediaTabs"
+                                                                         RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Visibility>
+                                                    </TextBlock>
                                                     <!-- Sus imágenes y videos salen en OBS y vMix -->
                                                     <TextBlock DockPanel.Dock="Right" Text="📡" FontSize="11"
                                                                Margin="4,0,0,0" VerticalAlignment="Center"
@@ -3752,10 +3933,38 @@
                         </ListBox.ItemContainerStyle>
                     </ListBox>
                 </DockPanel>
+                <!-- Borde para cambiar el ancho de la lista de pestañas (11/12, pedido de
+                     Alexis en la prueba.11). Queda guardado; doble clic vuelve al de siempre. -->
+                <Thumb x:Name="MediaTabsSplitter" DockPanel.Dock="Left" Width="6" Margin="0,2,0,6"
+                       Cursor="SizeWE" Background="Transparent"
+                       DragDelta="MediaTabsSplitter_DragDelta"
+                       DragCompleted="MediaTabsSplitter_DragCompleted"
+                       MouseDoubleClick="MediaTabsSplitter_MouseDoubleClick"
+                       AutomationProperties.Name="Ancho de las pestañas de medios"
+                       ToolTip="Arrastrá para cambiar el ancho de las pestañas. Doble clic: el de siempre.">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <Border Background="Transparent">
+                                <Border x:Name="line" Width="1" HorizontalAlignment="Center"
+                                        Background="{StaticResource LineBrush}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="line" Property="Width" Value="2"/>
+                                    <Setter TargetName="line" Property="Background" Value="{StaticResource AccentBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsDragging" Value="True">
+                                    <Setter TargetName="line" Property="Width" Value="2"/>
+                                    <Setter TargetName="line" Property="Background" Value="{StaticResource AccentBrush}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
 
                 <Grid>
-                    <TextBlock Margin="16,0,16,8"
-                               Text="Agregá imágenes o videos con 📥 y aplicalos con un clic.">
+                    <TextBlock Margin="16,0,16,8" TextWrapping="Wrap"
+                               Text="{Binding MediaEmptyHint}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource PlaceholderText}">
                                 <Setter Property="FontSize" Value="11"/>
@@ -3772,6 +3981,8 @@
                          arrastrar un rectángulo para elegir varias tarjetas -->
                     <ScrollViewer x:Name="MediaScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
                                   Background="Transparent" Focusable="True" FocusVisualStyle="{x:Null}"
+                                  AllowDrop="True" DragOver="MediaScroll_DragOver"
+                                  DragLeave="MediaScroll_DragLeave" Drop="MediaScroll_Drop"
                                   PreviewMouseLeftButtonDown="MediaScroll_PreviewMouseLeftButtonDown"
                                   PreviewMouseMove="MediaScroll_PreviewMouseMove"
                                   PreviewMouseLeftButtonUp="MediaScroll_PreviewMouseLeftButtonUp"

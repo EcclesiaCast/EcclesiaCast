@@ -30,7 +30,11 @@ public sealed partial class MainViewModel
     // ── Pestañas de biblioteca ───────────────────────────────────
 
     [RelayCommand]
-    private void ShowSongsTab() => IsBibleTabActive = false;
+    private void ShowSongsTab()
+    {
+        IsSermonTab = false;
+        IsBibleTabActive = false;
+    }
 
     [RelayCommand]
     private void ShowBibleTab() => IsBibleTabActive = true;
@@ -64,22 +68,24 @@ public sealed partial class MainViewModel
         {
             case SongThemeState.Own:
                 SongThemeLabel = "🎨 Tema propio";
-                SongThemeHint = "Esta canción tiene su propio tema: cambiar el tema principal no la toca. Clic para cambiarlo o volver al principal.";
+                SongThemeHint = "Esta canción tiene su propio tema: cambiar el tema principal no la toca. Clic para elegir otro viéndola con cada uno, o volver al principal.";
                 break;
             case SongThemeState.Chosen:
                 SongThemeLabel = $"🎨 Tema: {ResolveSongTheme(song).Name}";
-                SongThemeHint = "Esta canción usa otro tema, no el principal. Clic para cambiarlo o volver al principal.";
+                SongThemeHint = "Esta canción usa otro tema, no el principal. Clic para elegir otro viéndola con cada uno, o volver al principal.";
                 break;
             default:
                 SongThemeLabel = "🎨 Tema principal";
-                SongThemeHint = "Esta canción sigue al tema principal. Clic para darle un tema propio.";
+                SongThemeHint = "Esta canción sigue al tema principal. Clic para elegirle otro viéndola con cada uno: tus temas o una plantilla lista.";
                 break;
         }
     }
 
     /// <summary>
-    /// Opens the theme editor on the open song's theme. A change made there
-    /// becomes the song's own theme, which the main theme no longer reaches.
+    /// The song's «🎨 Tema» button and «Tema de esta canción…»: the gallery of
+    /// its looks (the main theme, the other themes and the ready-made looks,
+    /// each drawn with the song), and from it the theme editor to touch up.
+    /// A look of its own is a theme the main theme no longer reaches.
     /// </summary>
     [RelayCommand]
     private void EditSongTheme()
@@ -87,18 +93,13 @@ public sealed partial class MainViewModel
         if (SelectedSong is null)
             return;
 
-        var song = _songs.Get(SelectedSong.Id) ?? SelectedSong;
-        if (!_themeManager.ShowForSong(song))
-            return;
-
-        NoteAction($"Cambiar el tema de la canción «{song.Title}»");
-        ReloadSongKeepingPlace(song.Id);
-        StatusText = new SongThemes(_themes, _songs).StateOf(song) switch
+        if (SelectedSong.IsSermon)
         {
-            SongThemeState.Own => $"«{song.Title}» tiene ahora su propio tema.",
-            SongThemeState.Chosen => $"«{song.Title}» usa ahora el tema «{ResolveSongTheme(song).Name}».",
-            _ => $"«{song.Title}» sigue al tema principal.",
-        };
+            ChooseLookFor(SelectedSong);
+            return;
+        }
+
+        ChooseLookFor(_songs.Get(SelectedSong.Id) ?? SelectedSong);
     }
 
     [RelayCommand]
@@ -145,7 +146,9 @@ public sealed partial class MainViewModel
 
     partial void OnSelectedSongChanged(Song? value)
     {
-        if (value is not null)
+        if (value is { IsSermon: true })
+            _lastOpenSermonId = value.Id;
+        else if (value is not null)
             _lastOpenSongId = value.Id;
         BuildSongSlides();
         AfterSongSlidesBuilt();
@@ -155,12 +158,13 @@ public sealed partial class MainViewModel
     {
         var keepId = SelectedSong?.Id;
         Songs.Clear();
-        foreach (var song in _songs.Search(SearchText))
+        foreach (var song in _songs.Search(SearchText).Where(s => s.IsSermon == IsSermonTab))
             Songs.Add(song);
         SelectedSong = Songs.FirstOrDefault(s => s.Id == keepId) ?? SelectedSong;
         var none = Songs.Count == 0;
         var filtering = !string.IsNullOrWhiteSpace(SearchText);
-        IsSongLibraryEmpty = none && !filtering;
+        IsSongLibraryEmpty = none && !filtering && !IsSermonTab;
+        IsSermonLibraryEmpty = none && !filtering && IsSermonTab;
         IsSongSearchEmpty = none && filtering;
     }
 
@@ -189,22 +193,43 @@ public sealed partial class MainViewModel
         if (SelectedSong is null)
             return;
 
-        var theme = ResolveSongTheme(SelectedSong);
+        // Its own colour or gradient (tanda R) goes in the slides' theme.
+        var theme = ShownSongTheme(SelectedSong);
+        var fill = FillOf(SelectedSong);
         UpdateSongThemeLabel(SelectedSong);
         var caption = string.IsNullOrWhiteSpace(SelectedSong.Artist)
             ? SelectedSong.Title
             : $"{SelectedSong.Title} — {SelectedSong.Artist}";
         GridTitle = caption;
+        var sermon = SelectedSong.IsSermon;
+        SlideTheme? bibleTheme = null;
 
         foreach (var section in SelectedSong.Sections)
         {
-            foreach (var piece in SlideSplitter.Split(section.Text, SongMaxLines))
+            // A sermon's verse in the Bible's look is drawn as the Bible tab
+            // draws it: the Bible theme, with the reference as its caption.
+            var over = section.GetOverride();
+            var slideTheme = theme;
+            var slideCaption = sermon ? null : caption;
+            if (sermon && over?.Verses is { Look: VerseLook.Bible })
             {
+                // The sermon's own colour covers these too, as it covers the screen.
+                slideTheme = bibleTheme ??= fill?.Over(DefaultBibleTheme) ?? DefaultBibleTheme;
+                slideCaption = SermonVerses.CaptionOf(over, slideTheme.ShowVersionName);
+            }
+
+            foreach (var piece in SlideSplitter.Split(section.Text, sermon ? 0 : SongMaxLines))
+            {
+                // A verse in two versions: the second goes under it, as in the Bible tab.
+                var (main, second) = sermon ? SermonVerses.Shown(piece, over) : (piece, null);
                 Slides.Add(new SlideItemViewModel(
                     Slides.Count,
                     section.Label,
-                    new SlideContent(piece, caption, Theme: theme, Override: section.GetOverride()),
-                    sectionId: section.Id));
+                    new SlideContent(main, slideCaption, second, slideTheme, over),
+                    sectionId: section.Id)
+                {
+                    CardText = sermon ? SermonSlides.CardText(piece, section.GetOverride()) : null,
+                });
             }
         }
 
@@ -241,7 +266,10 @@ public sealed partial class MainViewModel
 
     /// <summary>Opens the full-song ProPresenter-style designer (right-click → Editar canción / Diseñar).</summary>
     [RelayCommand]
-    private void EditSongDesign(SlideItemViewModel? item)
+    private void EditSongDesign(SlideItemViewModel? item) => EditSongDesignStarting(item, SermonLookStart.None);
+
+    /// <summary>The designer; a sermon's may open its design or theme choice at once.</summary>
+    private void EditSongDesignStarting(SlideItemViewModel? item, SermonLookStart start)
     {
         if (SelectedSong is null || (item is not null && item.SectionId == 0))
         {
@@ -257,14 +285,21 @@ public sealed partial class MainViewModel
 
         var theme = ResolveSongTheme(SelectedSong);
         var before = SongSnapshot.Of(SelectedSong);
-        if (!_songDesigner.Edit(SelectedSong, theme, index))
+        var song = SelectedSong;
+        var look = SermonLookFor(song, start);
+        if (!_songDesigner.Edit(song, theme, index, look))
+        {
+            if (look?.ThemeChanged == true)
+                ReloadSongKeepingPlace(song.Id);
             return;
+        }
 
         RememberSongChange(before, "los cambios del diseño");
+        SaveChosenLook(song, look.PendingChoice);
         NoteAction($"Guardar la canción «{SelectedSong.Title}»");
         var saved = _songs.Save(SelectedSong);
         ReloadSongKeepingPlace(saved.Id);
-        StatusText = "Diseño de la canción guardado.";
+        StatusText = SelectedSong?.IsSermon == true ? "Sermón guardado." : "Diseño de la canción guardado.";
     }
 
     /// <summary>Right-click → "Editar como texto plano": the lyrics editor.</summary>
@@ -330,7 +365,7 @@ public sealed partial class MainViewModel
         var before = SongSnapshot.Of(SelectedSong);
         SelectedSong.Sections.Insert(at,
             new SongSection { Label = c.Label, Text = c.Text, StyleJson = c.StyleJson });
-        ReindexAndSaveSong("Diapositiva pegada.", before, $"pegar «{c.Label}»");
+        ReindexAndSaveSong("Diapositiva pegada.", before, $"pegar «{c.Label}»", focusSection: at);
     }
 
     [RelayCommand]
@@ -344,7 +379,7 @@ public sealed partial class MainViewModel
         var before = SongSnapshot.Of(SelectedSong);
         SelectedSong.Sections.Insert(at,
             new SongSection { Label = section.Label, Text = section.Text, StyleJson = section.StyleJson });
-        ReindexAndSaveSong("Diapositiva duplicada.", before, $"duplicar «{section.Label}»");
+        ReindexAndSaveSong("Diapositiva duplicada.", before, $"duplicar «{section.Label}»", focusSection: at);
     }
 
     [RelayCommand]
@@ -356,20 +391,63 @@ public sealed partial class MainViewModel
 
         if (SelectedSong.Sections.Count <= 1)
         {
-            StatusText = "La canción debe tener al menos una diapositiva.";
+            StatusText = "Tiene que quedar al menos una diapositiva.";
             return;
         }
 
         var before = SongSnapshot.Of(SelectedSong);
+        var removed = SelectedSong.Sections.FindIndex(s => s.Id == section.Id);
+        var focus = SlidePlaces.AfterDelete(SelectedSong.Sections.Count, removed);
         SelectedSong.Sections.RemoveAll(s => s.Id == section.Id);
-        ReindexAndSaveSong("Diapositiva eliminada. Ctrl+Z la trae de vuelta.", before, $"eliminar «{section.Label}»");
+        var undo = SlidesOrderLocked
+            ? "Para traerla de vuelta: destrabá el candado (🔒) y apretá Ctrl+Z."
+            : "Ctrl+Z la trae de vuelta.";
+        ReindexAndSaveSong($"Diapositiva eliminada. {undo}", before, $"eliminar «{section.Label}»", focusSection: focus);
     }
 
     /// <summary>
-    /// Drag and drop in the slide grid: the dragged slide takes the place of
-    /// the one it was dropped on, and the song keeps the new order. Only song
-    /// slides move — a chapter's verses have an order of their own.
+    /// Supr on a slide of the grid (asked for on 9/12/2026): deletes it, as
+    /// «Eliminar» of its right click does. With the order locked (🔒) it asks
+    /// first, because a stray Supr in the middle of the service could not be
+    /// taken back with Ctrl+Z until the lock is opened. False when the card is
+    /// not a slide of a song or a sermon (a verse, a page): nothing happens.
     /// </summary>
+    public bool DeleteSlideWithKey(SlideItemViewModel? item)
+    {
+        var section = SectionOf(item);
+        if (section is null || SelectedSong is null)
+            return false;
+
+        if (SlidesOrderLocked && SelectedSong.Sections.Count > 1
+            && !Notice.Confirm(
+                $"¿Eliminar la diapositiva «{section.Label}»?\n\n"
+                + "El orden está trabado (🔒): para deshacerlo después hay que destrabar el candado y apretar Ctrl+Z.",
+                "Eliminar"))
+            return true;
+
+        DeleteSlide(item);
+        return true;
+    }
+
+    /// <summary>
+    /// Raised after a slide was moved, duplicated, pasted or deleted, with the
+    /// card that should keep the focus: the one moved, the copy, or the one
+    /// beside the deleted one. The grid scrolls to it and focuses it, instead
+    /// of going back to the first slide.
+    /// </summary>
+    public event EventHandler<SlideItemViewModel>? SlideFocusRequested;
+
+    /// <summary>The first card of the block at <paramref name="section"/> of the open song, once the grid was rebuilt.</summary>
+    private void RequestSlideFocus(int section)
+    {
+        if (SelectedSong is null || section < 0 || section >= SelectedSong.Sections.Count)
+            return;
+
+        var id = SelectedSong.Sections[section].Id;
+        if (Slides.FirstOrDefault(s => s.SectionId == id) is { } card)
+            SlideFocusRequested?.Invoke(this, card);
+    }
+
     /// <summary>
     /// Puts a dragged slide in the gap before the slide at <paramref name="gap"/>
     /// (0 = first, the number of slides = after the last), the way a word is
@@ -386,16 +464,14 @@ public sealed partial class MainViewModel
         if (fromIndex < 0)
             return;
 
-        // Taking it out shifts every gap after it one place to the left.
-        var toIndex = Math.Clamp(gap > fromIndex ? gap - 1 : gap, 0, sections.Count - 1);
-        if (toIndex == fromIndex)
+        if (SlidePlaces.MoveTarget(sections.Count, fromIndex, gap) is not int toIndex)
             return;
 
         var before = SongSnapshot.Of(SelectedSong);
         sections.RemoveAt(fromIndex);
         sections.Insert(toIndex, from);
         ReindexAndSaveSong($"«{from.Label}» pasó al lugar {toIndex + 1}. Ctrl+Z lo deshace.", before,
-            $"mover «{from.Label}» al lugar {toIndex + 1}");
+            $"mover «{from.Label}» al lugar {toIndex + 1}", focusSection: toIndex);
     }
 
     /// <summary>
@@ -404,7 +480,7 @@ public sealed partial class MainViewModel
     /// </summary>
     public bool CanMoveSlide(SlideItemViewModel? item) => SectionOf(item) is not null && !SlidesOrderLocked;
 
-    private void ReindexAndSaveSong(string status, SongSnapshot before, string what)
+    private void ReindexAndSaveSong(string status, SongSnapshot before, string what, int focusSection = -1)
     {
         if (SelectedSong is null)
             return;
@@ -419,6 +495,7 @@ public sealed partial class MainViewModel
         LoadSongs();
         SelectedSong = Songs.FirstOrDefault(s => s.Id == saved.Id);
         StatusText = status;
+        RequestSlideFocus(focusSection);
     }
 
     // ── Menú contextual de la lista de canciones ─────────────────
@@ -452,7 +529,11 @@ public sealed partial class MainViewModel
         {
             Title = $"{source.Title} (copia)",
             Artist = source.Artist,
+            IsSermon = source.IsSermon,
             Copyright = source.Copyright,
+            // Its own background travels with the copy (tanda R).
+            BackgroundMediaId = source.BackgroundMediaId,
+            BackgroundFill = source.BackgroundFill,
             Sections = source.Sections
                 .Select(s => new SongSection { Order = s.Order, Label = s.Label, Text = s.Text, StyleJson = s.StyleJson })
                 .ToList(),
@@ -466,7 +547,7 @@ public sealed partial class MainViewModel
             new SongThemes(_themes, _songs).CopyTheme(source, saved);
         LoadSongs();
         SelectedSong = Songs.FirstOrDefault(s => s.Id == saved.Id);
-        StatusText = $"Canción duplicada: \"{saved.Title}\".";
+        StatusText = $"{(saved.IsSermon ? "Sermón duplicado" : "Canción duplicada")}: \"{saved.Title}\".";
     }
 
     [RelayCommand]
@@ -493,6 +574,7 @@ public sealed partial class MainViewModel
             return;
         }
 
+        ShowSongsTab();
         LoadSongs();
         SelectedSong = Songs.FirstOrDefault(s => s.Id == saved.Id);
         StatusText = outcome.Result switch
@@ -508,6 +590,13 @@ public sealed partial class MainViewModel
     {
         if (SelectedSong is null)
             return;
+
+        // A sermon has no lyrics to retype: it is edited on its slides.
+        if (SelectedSong.IsSermon)
+        {
+            EditSongDesign(null);
+            return;
+        }
 
         var before = SongSnapshot.Of(SelectedSong);
         var edited = _songEditor.Edit(SelectedSong);
@@ -535,10 +624,11 @@ public sealed partial class MainViewModel
         if (!confirm)
             return;
 
+        var sermon = SelectedSong.IsSermon;
         _songs.Delete(SelectedSong.Id);
         SelectedSong = null;
         LoadSongs();
-        StatusText = "Canción enviada a la papelera (se guarda 30 días).";
+        StatusText = sermon ? "Sermón enviado a la papelera (se guarda 30 días)." : "Canción enviada a la papelera (se guarda 30 días).";
     }
 
     /// <summary>Edición → «Papelera…»: lo borrado en los últimos 30 días, para recuperarlo.</summary>
@@ -577,6 +667,7 @@ public sealed partial class MainViewModel
             return;
 
         // Clear the filter so the new song is in the list to be selected.
+        ShowSongsTab();
         SearchText = string.Empty;
         LoadSongs();
         SelectedSong = Songs.FirstOrDefault(s => s.Id == imported[^1].Id) ?? SelectedSong;

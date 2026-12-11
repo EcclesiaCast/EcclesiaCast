@@ -23,14 +23,19 @@ public sealed partial class MainViewModel
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(
-        nameof(IsSongsOnAir), nameof(IsBibleOnAir), nameof(IsMediaOnAir), nameof(IsGridOnAir), nameof(ShowGridLiveBadge))]
+        nameof(IsSongsOnAir), nameof(IsSermonsOnAir), nameof(IsBibleOnAir), nameof(IsMediaOnAir), nameof(IsGridOnAir), nameof(ShowGridLiveBadge))]
     private OnAirSource _onAir;
 
     /// <summary>The media on screen (or the page of a presentation), 0 when none: its card in the bar is marked.</summary>
     [ObservableProperty]
     private int _liveMediaId;
 
-    public bool IsSongsOnAir => OnAir == OnAirSource.Song;
+    public bool IsSongsOnAir => OnAir == OnAirSource.Song && !_liveIsSermon;
+
+    public bool IsSermonsOnAir => OnAir == OnAirSource.Song && _liveIsSermon;
+
+    /// <summary>The slide on screen is a sermon's: its tab carries the red dot.</summary>
+    private bool _liveIsSermon;
 
     public bool IsBibleOnAir => OnAir == OnAirSource.Bible;
 
@@ -50,6 +55,10 @@ public sealed partial class MainViewModel
 
     private void UpdateOnAir()
     {
+        // OnAir may stay «Song» while what is live changes from a song to a sermon.
+        OnPropertyChanged(nameof(IsSongsOnAir));
+        OnPropertyChanged(nameof(IsSermonsOnAir));
+
         OnAir = OnAirResolver.Resolve(
             IsProjecting, _presentation.State, _liveSlideOrigin, _presentation.Background, IsPresentationPageOnAir);
         LiveMediaId = OnAir is OnAirSource.Media or OnAirSource.Presentation ? _presentation.Background?.Id ?? 0 : 0;

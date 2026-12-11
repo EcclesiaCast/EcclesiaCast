@@ -684,6 +684,30 @@
                                     </Button>
                                     <TextBox Style="{StaticResource Field}" Text="{Binding BackgroundColor, UpdateSourceTrigger=PropertyChanged}"/>
                                 </DockPanel>
+
+                                <!-- Degradé (tanda I): del color de fondo a un segundo color -->
+                                <CheckBox Content="Degradé hacia un segundo color" IsChecked="{Binding GradientBackground}" Margin="0,10,0,0"
+                                          ToolTip="El fondo pasa de a poco del color de fondo a este otro"/>
+                                <StackPanel IsEnabled="{Binding GradientBackground}">
+                                    <DockPanel Margin="0,4,0,0">
+                                        <Button DockPanel.Dock="Left" Padding="4" Margin="0,0,6,0"
+                                                Style="{StaticResource DarkButton}"
+                                                Command="{Binding PickBackgroundColor2Command}" ToolTip="Elegir el segundo color">
+                                            <Border Width="38" Height="18" CornerRadius="3"
+                                                    Background="{Binding BackgroundColor2, Converter={StaticResource HexToBrush}}"
+                                                    BorderBrush="#66FFFFFF" BorderThickness="1"/>
+                                        </Button>
+                                        <TextBox Style="{StaticResource Field}" Text="{Binding BackgroundColor2, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DockPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                        <RadioButton Content="→ De costado" Style="{StaticResource SegRadio}" GroupName="GradientWay"
+                                                     IsChecked="{Binding GradientDirectionIndex, Converter={StaticResource IndexIs}, ConverterParameter=0}"/>
+                                        <RadioButton Content="↓ De arriba abajo" Style="{StaticResource SegRadio}" GroupName="GradientWay"
+                                                     IsChecked="{Binding GradientDirectionIndex, Converter={StaticResource IndexIs}, ConverterParameter=1}"/>
+                                        <RadioButton Content="↘ En diagonal" Style="{StaticResource SegRadio}" GroupName="GradientWay"
+                                                     IsChecked="{Binding GradientDirectionIndex, Converter={StaticResource IndexIs}, ConverterParameter=2}"/>
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
 
                             <TextBlock Text="Imagen de fondo propia del tema" Style="{StaticResource FieldLabel}"/>

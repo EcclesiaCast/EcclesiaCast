@@ -81,18 +81,21 @@ public sealed record BroadcastTransitions(
     public static BroadcastTransitions Default { get; } = new(
         BroadcastLayerTransitions.Default, BroadcastLayerTransitions.Default, BroadcastLayerTransitions.Default);
 
-    /// <summary>The words of a layer. The page with everything and the plates count as announcements.</summary>
+    /// <summary>
+    /// The words of a layer. The page with everything and the plates count as
+    /// announcements; the sermons move as the songs do (they share the setting).
+    /// </summary>
     public BroadcastLayerTransitions For(OutputChannel channel) => channel switch
     {
         OutputChannel.Bible => Bible,
-        OutputChannel.Songs => Songs,
+        OutputChannel.Songs or OutputChannel.Sermons => Songs,
         _ => Announcements,
     };
 
     public BroadcastTransitions With(OutputChannel channel, BroadcastLayerTransitions layer) => channel switch
     {
         OutputChannel.Bible => this with { Bible = layer },
-        OutputChannel.Songs => this with { Songs = layer },
+        OutputChannel.Songs or OutputChannel.Sermons => this with { Songs = layer },
         _ => this with { Announcements = layer },
     };
 

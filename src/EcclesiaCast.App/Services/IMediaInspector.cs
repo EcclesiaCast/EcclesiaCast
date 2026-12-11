@@ -16,7 +16,8 @@ public interface IMediaInspector
     /// Asks what the tab decides for all its media (right click on a tab →
     /// Configurar). Null when the operator cancelled. <paramref name="presentation"/>
     /// says whether the tab opens as a presentation in the central grid, and
-    /// comes back with the operator's answer.
+    /// comes back with the operator's answer; <paramref name="stream"/> the same
+    /// for «📡 Sale en la transmisión».
     /// </summary>
-    MediaTabRule? EditTabRule(string tab, MediaTabRule current, ref bool presentation);
+    MediaTabRule? EditTabRule(string tab, MediaTabRule current, ref bool presentation, ref bool stream);
 }

@@ -1,0 +1,228 @@
+using EcclesiaCast.Core.Audio;
+using EcclesiaCast.Core.Media;
+using EcclesiaCast.Data.Persistence;
+
+namespace EcclesiaCast.Core.Tests.Persistence;
+
+/// <summary>
+/// The «.ecbackup» that carries the files along with the library, so a copy
+/// restored on another computer shows its pictures and videos. Always on
+/// throwaway folders, never the real library.
+/// </summary>
+public class LibraryPackageTests : IDisposable
+{
+    private readonly TempDatabase _database = new();
+    private readonly string _root = Path.Combine(Path.GetTempPath(), $"ecclesiacast-package-test-{Guid.NewGuid():N}");
+
+    public LibraryPackageTests() => Directory.CreateDirectory(_root);
+
+    public void Dispose()
+    {
+        _database.Dispose();
+        foreach (var leftover in new[] { DatabaseBackup.PendingPath(TargetDb) })
+            try { File.Delete(leftover); } catch (IOException) { }
+        try { Directory.Delete(_root, recursive: true); } catch (IOException) { }
+    }
+
+    private string TargetDb => Path.Combine(_root, "otra-pc", "ecclesiacast.db");
+
+    private string MakeFile(string folder, string name, int size)
+    {
+        var dir = Path.Combine(_root, folder);
+        Directory.CreateDirectory(dir);
+        var path = Path.Combine(dir, name);
+        File.WriteAllBytes(path, Enumerable.Range(0, size).Select(i => (byte)(i % 251)).ToArray());
+        return path;
+    }
+
+    private MediaItem AddMedia(string path, string category, MediaType type = MediaType.Image, string? thumbnail = null) =>
+        new MediaRepository(_database.Path).Add(new MediaItem
+        {
+            Name = Path.GetFileNameWithoutExtension(path),
+            Path = path,
+            Type = type,
+            Category = category,
+            ThumbnailPath = thumbnail,
+        });
+
+    private static IReadOnlyList<MediaItem> MediaIn(string dbPath) => new MediaRepository(dbPath).GetAll();
+
+    [Fact]
+    public void The_files_of_the_library_are_listed_by_tab_with_their_size()
+    {
+        var fondo = MakeFile("imagenes", "fondo.jpg", 100);
+        var anuncio = MakeFile("videos", "anuncio.mp4", 300);
+        var cancion = MakeFile("musica", "ofrenda.mp3", 50);
+        AddMedia(fondo, "Fondos");
+        AddMedia(anuncio, "Anuncios", MediaType.Video);
+        AddMedia("https://www.youtube.com/watch?v=abc", "Fondos", MediaType.YouTube);
+        new AudioRepository(_database.Path).Add(new AudioTrack { Name = "ofrenda", Path = cancion });
+
+        var files = LibraryPackage.ReferencedFiles(_database.Path);
+
+        Assert.Equal(3, files.Count);
+        Assert.Contains(files, f => f.Path == fondo && f.Group == "Fondos" && f.Size == 100);
+        Assert.Contains(files, f => f.Path == anuncio && f.Group == "Anuncios" && f.Size == 300);
+        Assert.Contains(files, f => f.Path == cancion && f.Group == LibraryPackage.MusicGroup);
+    }
+
+    [Fact]
+    public void A_file_that_is_not_on_this_computer_is_not_offered_but_counted_as_missing()
+    {
+        AddMedia(Path.Combine(_root, "no-esta", "perdido.jpg"), "Fondos");
+
+        Assert.Empty(LibraryPackage.ReferencedFiles(_database.Path));
+        Assert.Single(LibraryPackage.MissingFiles(_database.Path));
+    }
+
+    [Fact]
+    public void A_package_opens_on_another_computer_with_its_files_in_one_folder_of_ours()
+    {
+        var fondo = MakeFile("imagenes", "fondo.jpg", 100);
+        var poster = MakeFile("miniaturas", "fondo-poster.png", 10);
+        var video = MakeFile("videos", "anuncio.mp4", 300);
+        AddMedia(fondo, "Fondos", thumbnail: poster);
+        AddMedia(video, "Anuncios", MediaType.Video);
+
+        var package = Path.Combine(_root, "copia.ecbackup");
+        var result = LibraryPackage.Create(_database.Path, package, LibraryPackage.ReferencedFiles(_database.Path));
+
+        Assert.Equal(2, result.FilesIncluded);
+        Assert.True(LibraryPackage.IsPackage(package));
+        Assert.Equal(2, LibraryPackage.FileCount(package));
+
+        // The other computer has none of these files.
+        File.Delete(fondo);
+        File.Delete(poster);
+        File.Delete(video);
+
+        var folder = Path.Combine(_root, "otra-pc", "medios");
+        Directory.CreateDirectory(Path.GetDirectoryName(TargetDb)!);
+        var placed = LibraryPackage.StageRestore(package, TargetDb, folder);
+        Assert.Equal(3, placed);
+
+        DatabaseBackup.ApplyPendingRestore(TargetDb);
+        var media = MediaIn(TargetDb);
+
+        Assert.All(media, m => Assert.Equal(folder, Path.GetDirectoryName(m.Path)));
+        Assert.All(media, m => Assert.True(File.Exists(m.Path)));
+        Assert.Equal(Path.Combine(folder, "fondo-poster.png"), media.Single(m => m.Name == "fondo").ThumbnailPath);
+        Assert.Empty(Directory.GetDirectories(folder));
+    }
+
+    [Fact]
+    public void Only_the_chosen_tabs_travel_and_the_rest_keep_their_old_path()
+    {
+        var fondo = MakeFile("imagenes", "fondo.jpg", 100);
+        var anuncio = MakeFile("videos", "anuncio.mp4", 300);
+        AddMedia(fondo, "Fondos");
+        AddMedia(anuncio, "Anuncios", MediaType.Video);
+
+        var package = Path.Combine(_root, "copia.ecbackup");
+        var chosen = LibraryPackage.ReferencedFiles(_database.Path).Where(f => f.Group == "Fondos").ToList();
+        LibraryPackage.Create(_database.Path, package, chosen);
+
+        Assert.Equal(1, LibraryPackage.FileCount(package));
+
+        File.Delete(fondo);
+        var folder = Path.Combine(_root, "otra-pc", "medios");
+        Directory.CreateDirectory(Path.GetDirectoryName(TargetDb)!);
+        LibraryPackage.StageRestore(package, TargetDb, folder);
+        DatabaseBackup.ApplyPendingRestore(TargetDb);
+
+        var media = MediaIn(TargetDb);
+        Assert.Equal(Path.Combine(folder, "fondo.jpg"), media.Single(m => m.Name == "fondo").Path);
+        Assert.Equal(anuncio, media.Single(m => m.Name == "anuncio").Path);
+    }
+
+    [Fact]
+    public void Restoring_on_the_same_computer_leaves_the_files_where_they_are()
+    {
+        var fondo = MakeFile("imagenes", "fondo.jpg", 100);
+        AddMedia(fondo, "Fondos");
+
+        var package = Path.Combine(_root, "copia.ecbackup");
+        LibraryPackage.Create(_database.Path, package, LibraryPackage.ReferencedFiles(_database.Path));
+
+        var folder = Path.Combine(_root, "otra-pc", "medios");
+        Directory.CreateDirectory(Path.GetDirectoryName(TargetDb)!);
+        Assert.Equal(0, LibraryPackage.StageRestore(package, TargetDb, folder));
+        DatabaseBackup.ApplyPendingRestore(TargetDb);
+
+        Assert.Equal(fondo, MediaIn(TargetDb).Single().Path);
+        Assert.False(Directory.Exists(folder));
+    }
+
+    [Fact]
+    public void Two_files_with_the_same_name_do_not_overwrite_each_other()
+    {
+        var uno = MakeFile("iglesia", "fondo.jpg", 100);
+        var otro = MakeFile("jovenes", "fondo.jpg", 200);
+        AddMedia(uno, "Fondos");
+        AddMedia(otro, "Jóvenes");
+
+        var package = Path.Combine(_root, "copia.ecbackup");
+        LibraryPackage.Create(_database.Path, package, LibraryPackage.ReferencedFiles(_database.Path));
+        File.Delete(uno);
+        File.Delete(otro);
+
+        var folder = Path.Combine(_root, "otra-pc", "medios");
+        Directory.CreateDirectory(Path.GetDirectoryName(TargetDb)!);
+        LibraryPackage.StageRestore(package, TargetDb, folder);
+        DatabaseBackup.ApplyPendingRestore(TargetDb);
+
+        var media = MediaIn(TargetDb);
+        Assert.Equal(100, new FileInfo(media.Single(m => m.Category == "Fondos").Path).Length);
+        Assert.Equal(200, new FileInfo(media.Single(m => m.Category == "Jóvenes").Path).Length);
+    }
+
+    [Fact]
+    public void A_cancelled_restore_leaves_nothing_behind()
+    {
+        AddMedia(MakeFile("videos", "grande.mp4", 3 * 1024 * 1024), "Fondos", MediaType.Video);
+        var package = Path.Combine(_root, "copia.ecbackup");
+        LibraryPackage.Create(_database.Path, package, LibraryPackage.ReferencedFiles(_database.Path));
+        File.Delete(Path.Combine(_root, "videos", "grande.mp4"));
+
+        var folder = Path.Combine(_root, "otra-pc", "medios");
+        Directory.CreateDirectory(Path.GetDirectoryName(TargetDb)!);
+        using var cancel = new CancellationTokenSource();
+        var progress = new SyncProgress(_ => cancel.Cancel());
+
+        Assert.ThrowsAny<OperationCanceledException>(() =>
+            LibraryPackage.StageRestore(package, TargetDb, folder, progress, cancel.Token));
+
+        Assert.False(File.Exists(DatabaseBackup.PendingPath(TargetDb)));
+        Assert.Empty(Directory.GetFiles(folder));
+    }
+
+    [Fact]
+    public void An_old_copy_is_still_a_bare_database_and_not_a_package()
+    {
+        var old = Path.Combine(_root, "vieja.ecbackup");
+        DatabaseBackup.Create(_database.Path, old);
+
+        Assert.False(LibraryPackage.IsPackage(old));
+        Assert.NotNull(DatabaseBackup.Inspect(old));
+    }
+
+    [Fact]
+    public void Missing_files_are_found_by_name_in_a_folder_and_its_subfolders()
+    {
+        AddMedia(@"C:\Users\Otra\Imágenes\fondo.jpg", "Fondos");
+        AddMedia(@"C:\Users\Otra\Videos\nada.mp4", "Fondos", MediaType.Video);
+        var moved = MakeFile(Path.Combine("pendrive", "fotos"), "fondo.jpg", 100);
+
+        var result = LibraryPackage.Relink(_database.Path, Path.Combine(_root, "pendrive"));
+
+        Assert.Equal(new RelinkResult(1, 1), result);
+        Assert.Equal(moved, MediaIn(_database.Path).Single(m => m.Name == "fondo").Path);
+        Assert.Single(LibraryPackage.MissingFiles(_database.Path));
+    }
+
+    /// <summary>Progress that reports on the spot, not through the thread pool.</summary>
+    private sealed class SyncProgress(Action<double> report) : IProgress<double>
+    {
+        public void Report(double value) => report(value);
+    }
+}

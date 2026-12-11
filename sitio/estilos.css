@@ -427,6 +427,28 @@ details p { color: var(--suave); padding-right: 2rem; }
 .ayudas li::marker { color: var(--oro-texto); }
 .ayudas strong { color: var(--texto); }
 @media (max-width: 760px) { .dos-columnas { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+/* Donar */
+.donar { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--linea); }
+.donar > p { color: var(--suave); max-width: 46rem; }
+.donar-opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.donar-opcion {
+  display: flex; flex-direction: column; gap: .4rem; padding: 1.4rem;
+  background: var(--superficie); border: 1px solid var(--linea); border-top: 3px solid var(--oro); border-radius: var(--radio);
+}
+.donar-opcion[hidden] { display: none; }
+.donar-opcion h4 { margin: 0; font-size: 1.2rem; }
+.donar-opcion p { margin: 0 0 .6rem; color: var(--suave); }
+.donar-opcion .boton { margin-top: auto; align-self: flex-start; padding: .7em 1.2em; }
+
+/* Donar en el cabezal: hueco dorado al lado de «Descargar»; en pantallas angostas pasa al menú */
+.boton-donar { background: transparent; color: var(--oro); box-shadow: inset 0 0 0 1.5px var(--oro); }
+.boton-donar:hover { background: rgba(244, 185, 66, .14); color: var(--oro-claro); box-shadow: inset 0 0 0 1.5px var(--oro); }
+.menu .solo-angosto { display: none; }
+@media (max-width: 520px) {
+  .menu ~ .boton-donar { display: none; }
+  .js .menu .solo-angosto { display: block; }
+}
 .cierre {
   margin-top: 4rem; padding: 2.5rem 1.5rem; text-align: center;
   background: radial-gradient(70% 120% at 50% 0%, rgba(244, 185, 66, .2), transparent 70%), var(--noche);
@@ -599,6 +621,8 @@ details p { color: var(--suave); padding-right: 2rem; }
   width: 100%; margin-top: .8rem; padding: .6em .8em; border: 1px solid var(--linea); border-radius: 10px;
   background: var(--fondo); color: var(--suave); font: inherit; font-size: .9rem; text-align: center;
 }
+.cartel-celular .cartel-aca { margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linea); font-size: .9rem; text-align: center; }
+.cartel-aca a { color: var(--texto); font-weight: 700; }
 .cartel-cerrar { position: absolute; top: .7rem; right: .7rem; margin: 0; }
 .cartel-cerrar button {
   display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px;

@@ -1,0 +1,94 @@
+using EcclesiaCast.Core.Presentation;
+
+namespace EcclesiaCast.Core.Songs;
+
+/// <summary>
+/// «Copiar formato» and «Pegar formato» on a sermon's slides: the boxes,
+/// lettering, colours and places of one slide go to another of the same kind
+/// (a title to a title, a verse to a verse, points to points), and the words
+/// of the one receiving them stay as they were.
+/// </summary>
+public static class SlideFormats
+{
+    /// <summary>
+    /// What kind of slide it is, read from its label: the format it was made
+    /// with, or the label itself for a slide renamed by hand.
+    /// </summary>
+    public static string KindOf(string? label) =>
+        SermonSlides.FormatOf(label)?.ToString() ?? (label ?? string.Empty).Trim();
+
+    public static bool SameKind(string? one, string? other) =>
+        string.Equals(KindOf(one), KindOf(other), StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// <paramref name="target"/> with the look of <paramref name="source"/>:
+    /// the main box and its lettering, and each extra box in its place and
+    /// with its letter, keeping the words of the box it replaces. Boxes the
+    /// source does not have stay as they were; a box of the source with no
+    /// words to take on the target is not added, except the reference of a
+    /// verse, which the target always has. The verses of the target stay its
+    /// own, in the look of the source.
+    /// </summary>
+    public static SlideOverride? CopyFormat(SlideOverride? source, SlideOverride? target)
+    {
+        var verses = target?.Verses is { } own && source?.Verses is { } theirs
+            ? own with { Look = theirs.Look }
+            : target?.Verses;
+
+        // The second version of a verse goes to the other's second version,
+        // whatever their places in the list of boxes (tanda N).
+        var theirBoxes = (source?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
+        var ownBoxes = (target?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
+        var theirSecond = SermonVerses.SecondBoxOf(source);
+        var ownSecond = SermonVerses.SecondBoxOf(target);
+        var boxes = new List<SlideTextBox>();
+        for (var i = 0; i < theirBoxes.Count; i++)
+        {
+            if (i < ownBoxes.Count)
+                boxes.Add(theirBoxes[i] with { Text = ownBoxes[i].Text });
+            else if (i == 0 && verses is { Look: VerseLook.Sermon })
+                boxes.Add(theirBoxes[i] with { Text = verses.Reference });
+        }
+
+        // In the Bible's look the reference is the caption: the box that held it goes.
+        var keepOwn = !(verses?.Look == VerseLook.Bible && target?.Verses?.Look != VerseLook.Bible);
+        if (keepOwn)
+            boxes.AddRange(ownBoxes.Skip(theirBoxes.Count));
+
+        // The letter of the second version on the target's own words. A verse
+        // of before the tanda N (its second version still under the first)
+        // takes the box of the source with its own words.
+        var second = ownSecond is not null
+            ? theirSecond is null ? ownSecond : theirSecond with { Text = ownSecond.Text }
+            : theirSecond is not null && verses is { SecondInBox: false, SecondVersion.Length: > 0, SecondText.Length: > 0 }
+                ? theirSecond with { Text = $"[{verses.SecondVersion}] {verses.SecondText}" }
+                : null;
+        if (second is not null)
+        {
+            boxes.Add(second);
+            verses = verses is null ? null : verses with { SecondInBox = true };
+        }
+
+        var result = (source ?? new SlideOverride()) with
+        {
+            Boxes = boxes.Count == 0 ? null : boxes,
+            Verses = verses,
+        };
+
+        // A verse in one version does not take the place the source leaves to
+        // its second (nor the other way round): its words keep their own box.
+        if ((theirSecond is null) != (second is null) && target is not null)
+        {
+            result = result with
+            {
+                BoxX = target.BoxX,
+                BoxY = target.BoxY,
+                BoxWidth = target.BoxWidth,
+                BoxHeight = target.BoxHeight,
+                AlignV = target.AlignV,
+            };
+        }
+
+        return result.IsEmpty ? null : result;
+    }
+}

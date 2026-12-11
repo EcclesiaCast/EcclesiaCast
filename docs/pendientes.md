@@ -21,9 +21,9 @@ pasa a **Ya probado**, más abajo.
 
 ### Falta probar
 
-Nada por ahora. Tras la prueba.13 Alexis pidió tres arreglos (búsqueda sin tildes ni mayúsculas,
-aviso de anuncios de YouTube y el número de «Dividir» cortado) y dijo que los da por buenos sin
-probarlos.
+Nada. La **1.6.1** se probó con los instaladores `1.6.1-prueba.1` a `.14` y el 11/12/2026 quedó
+lista para publicar (CHANGELOG con su sección y bloque en `sitio/novedades.html`). Falta sólo la
+etiqueta `v1.6.1`, que la pone Alexis.
 
 ### Al publicar la 1.5.0 (no es para probar antes)
 
@@ -250,6 +250,271 @@ no escribirle antes de esa fecha. **5/11/2026: no contestó nadie** (aparte de
 las respuestas automáticas de la tabla); toca dar estos pasos.
 
 ## 3. Para hacer después de la 1.0
+
+### Fallas del formulario para arreglar (7/12/2026)
+
+- [x] **Se cierra al buscar fondos en Pixabay** (hecho el 7/12, falta probar) (1.6.0, dos respuestas de la misma PC). Muy
+  probablemente el disco lleno (no reproducido; un antivirus o un permiso darían lo mismo): las
+  miniaturas las baja WPF (`BitmapImage` con dirección de internet) a un archivo temporal, y si no
+  puede escribirlo el error no lo atrapa nadie. Arreglo:
+  - bajar las miniaturas a memoria desde el programa (revisar también las de YouTube);
+  - avisar claro si queda poco espacio, al abrir y antes de bajar;
+  - `FeedbackCoordinator.Start` cortado a la mitad deja `_startedAt` vacío y al salir suma unos
+    1.065 millones de minutos de uso.
+
+- [x] **No entra en una pantalla de 1366×768** (hecho el 7/12, falta probar) (formulario 4/12, 1.6.0; el código de instalación es
+  el de la Iglesia de Cristo en Sevilla). La ventana abre en 1280×800 centrada y la barra con
+  minimizar, maximizar y cerrar queda afuera. Si no entra (también un tamaño guardado en otro
+  monitor), abrir maximizada; revisar el alto mínimo de 640 para Windows al 125 %. No probado en
+  una pantalla así. Mientras tanto: Windows + flecha arriba.
+- [x] **La playlist se vuelve a plegar** (hecho el 7/12, falta probar) cada vez que se entra a la Biblia en grilla o en su
+  sección (misma respuesta). Recordar lo que elige el operador: si la reabre, que no se pliegue
+  más sola.
+  - En el mismo resumen hay «VLC no pudo reproducir el video de fondo» (×2): falta el registro
+    del 4/12 para saber cuál.
+
+- [x] **El historial de versículos no guarda todos** (hecho el 7/12, falta probar) (una amiga de Alexis). Hoy es a propósito:
+  los clics en las tarjetas y las flechas no entran (`RememberVerse`). Que un clic entre siempre, y
+  con las flechas sólo el que queda unos segundos en pantalla.
+
+### También entra en la 1.6.1 (decidido por Alexis el 7/12/2026)
+
+- [x] **Presentación o sermón** (formulario 6/12 y una amiga de Alexis; unas dos tandas):
+  - «Nueva presentación / Sermón»: pide un nombre y abre directo el editor de diseño;
+  - al agregar una diapositiva, elegir formato: título; título y puntos; título, puntos y texto;
+    versículo; en blanco (cuadros ya acomodados, sin animaciones);
+  - guardarlas aparte de las canciones;
+  - de paso: viñetas cómodas para los puntos, y quizá sacar un punto como placa.
+  - **Tanda 1 hecha (7/12), sin probar en pantalla:** pestaña «Sermones», nombre y editor directo,
+    guardado aparte (columna `Songs.IsSermon`).
+  - **Tanda 2 hecha (7/12), sin probar en pantalla:** formatos al agregar una diapositiva (editor,
+    botón de la grilla y clic derecho), viñetas, un punto como placa y las pestañas que bajan de
+    renglón si el panel es angosto. Falta probar y decidir la versión.
+  - **Tanda 3 hecha (9/12), probada en la prueba.4:** título y texto, 10 diseños, versículos de la
+    Biblia, números, un punto como título y la transmisión con título y cita. Todo «ok», con
+    los pedidos de abajo.
+
+### Respuestas de Alexis a la 1.6.1-prueba.11 a .14 (11/12/2026)
+
+- **Prueba.11:** todo bien. Pidió invertir las filas de los controles del LIVE (volumen arriba,
+  avance abajo) y poder ensanchar la lista de pestañas de Medios: salió en la prueba.12.
+- **Prueba.12 y .13:** con el dibujo aprobado, arriba los botones y el volumen, abajo sólo el
+  avance; achicado, todo menos el volumen.
+- **Prueba.14:** en monitores chicos la barra del volumen desaparecía; quedó un botón 🔊/🔇 en vez
+  de las palabras, y el «100 %» se esconde si no hay lugar. La probó la esposa de Alexis: «lo
+  damos por bueno». Con eso la 1.6.1 quedó lista.
+
+### Respuestas de Alexis a la 1.6.1-prueba.10 (11/12/2026)
+
+Todo bien (carrusel parado con la salida apagada, «Configurar…» en dos columnas, controles fijos
+del LIVE, YouTube sin sonido al buscar y con sonido por internet, fondo de color o degradé), salvo
+el logo.
+
+**Tanda S — Arreglos de la prueba.10**
+- [x] **Logo de EcclesiaCast:** no apareció porque Alexis ya tenía logos propios. Tiene que
+  aparecer igual, **una sola vez**, como opción nueva **al final de la lista** (sin elegirlo si ya
+  hay otro elegido). Si lo borran, no vuelve.
+- [x] **Arrastrar para ordenar los medios** de una pestaña (sirve para el orden del carrusel).
+- [x] Debajo del LIVE, la **barra de avance más larga** que la del volumen.
+- [x] Ventana «Fondo de color o degradé»: al elegir degradé, el botón de aceptar queda fuera de la
+  pantalla. Que entre sola (más ancha, en dos columnas o con desplazamiento), sin que la persona
+  tenga que moverla.
+
+### Respuestas de Alexis a la 1.6.1-prueba.9 (11/12/2026)
+
+Todo bien del 1 al 52 (carrusel, diseños propios, Tercio superior, botón del fondo, versión
+principal, cada versión en su cuadro y brillo por pestaña), salvo el punto 4.
+
+**Tanda P — Carrusel y configuración de pestañas**
+- [x] Con «Apagar salida» (Esc), el carrusel sale de la pantalla, pero al cumplirse el tiempo
+  vuelve solo con el siguiente. Si no se está proyectando, tiene que pararse; al ponerlo de nuevo,
+  arranca otra vez.
+- [x] La ventana «Configurar…» de la pestaña: mejor orden y, si se puede, sin barra de desplazamiento.
+- [x] Llevar a esa ventana «Silenciar la pestaña» y «Sale en la transmisión» (📡), cada uno con una
+  explicación corta.
+
+**Tanda Q — EN VIVO, YouTube y logo**
+- [x] El cuadro LIVE no puede cambiar de tamaño al proyectar Biblia o letra sin fondo: dejar los
+  controles (barra de avance, volumen, etc.) apagados en vez de esconderlos, y compactarlos (una
+  opción, como la barra de título).
+- [x] La ventana de YouTube para buscar arranca **sin sonido** (un botón grande arriba para
+  prenderlo), así no suenan dos cosas mientras se busca.
+- [x] Un video de YouTube agregado «por internet» tiene que entrar **con sonido** (hoy entra sin
+  sonido; cambia lo decidido el 19/11).
+- [x] **Logo por defecto:** el de EcclesiaCast con el nombre, en todas las instalaciones (nuevas y
+  las que actualizan, si no tienen logo). Se puede borrar.
+
+**Tanda R — Fondo de color o degradé**
+- [x] En el fondo de la Biblia, de cada sermón y de cada canción, poder poner un **color** o un
+  **degradé** (hoy el menú del fondo sólo ofrece medios de la biblioteca).
+
+### Respuestas de Alexis a la 1.6.1-prueba.8 (11/12/2026)
+
+Probado y bien del 1 al 32 (diseños nuevos «se leen bien, me gustan», editor del diseño, galería
+de canciones, «Sobre video», degradé, versículos con dos versiones, huecos, editar pasaje,
+filtros al restaurar, YouTube con título, Supr en la lista). El carrusel (33–45) falta probar.
+
+**Tanda M — Diseño del sermón y plantillas**
+- [x] Al guardar un diseño retocado: elegir **guardarlo como diseño nuevo** (queda en la galería
+  para otros sermones) o **sólo para este sermón**.
+- [x] En el editor del diseño, una **línea punteada** que marque el borde de cada cuadro, para ver
+  qué cambia al tocar ancho, alto o arriba/abajo.
+- [x] Una plantilla de canciones con la letra en el **tercio de arriba** (como «Tercio inferior»,
+  pero arriba).
+- [x] Un sermón con fondo de color o degradé no puede decir «Sin fondo propio» arriba de la grilla.
+
+**Tanda N — Versículos**
+- [x] En la ventana del pasaje, elegir también la **versión principal** (como la segunda).
+- [x] Con dos versiones, poder cambiar la **letra de cada versión por separado**; si hace falta,
+  cada versión en su cuadro.
+
+**Tanda O — Brillo de los medios**
+- [x] Como el «Desenfoque» de un medio, poder **oscurecer o aclarar** el fondo para que resalte la
+  letra. Queda guardado por pestaña.
+
+### Carrusel (pedido el 10/12/2026, entra en la 1.6.1)
+
+**Tanda L.** Ya se podía hacer que una pestaña de medios pase sola (en orden o al azar, con
+segundos por imagen), pero estaba escondido en las reglas de la pestaña.
+- [x] Una pestaña **«Carrusel»** de fábrica, ya configurada para pasar sola, así la gente sabe
+  que existe. Cualquier otra pestaña puede hacer lo mismo. «Carpeta» = pestaña de medios, no una
+  carpeta de Windows.
+- [x] **Animación entre un medio y el siguiente** (fundido y otras), a elegir, con su duración.
+
+### Respuestas de Alexis a la 1.6.1-prueba.6 (10/12/2026)
+
+Probado y bien: toda la galería de sermones (1–7), la de canciones salvo «Sobre video» (9, 11–13),
+puntos separados, versículos no editables, todo el editor (Supr, duplicar, arrastrar), sin
+pestañeo, cuadrícula de «sin fondo» («perfecto»), casillas de OBS y toda la restauración (25–28).
+
+**Diseño del sermón**
+- [x] «Retocar» abre el editor de temas de canciones. Hace falta un editor propio del diseño del
+  sermón, donde se retoquen por lo menos los tres tipos: título, puntos y versículo.
+- [x] Casilla para dejar el fondo **transparente** en el diseño del sermón.
+- [x] Los diseños «les faltan ganas»: sólo cambian letra y color de fondo. Quiere degradés y algo
+  distinto. Preguntó si hay una skill que ayude a diseñar presentaciones.
+
+**Galería de canciones**
+- [x] «Sobre video» no se pudo poner.
+- [x] Mejorar los diseños. En las plantillas de canciones, por defecto sin la leyenda del nombre de
+  la canción y el autor (no se usa).
+- [x] A veces la tarjeta y la vista grande no coinciden (texto al centro en una, a la derecha en la
+  otra; «Franjas blancas» se ve tenue en la tarjeta y con franja en la grande).
+- [x] «Tema principal» sin fondo se muestra con fondo: está mal.
+- [x] Casilla «sin fondo», como en el sermón.
+- [x] Muestra el fondo del tema, pero la canción puede tener otro: mostrar el de la canción.
+- [x] La 14 no se entendió: al pedir opinión, decir «la galería» y qué mirar.
+
+**Versículos**
+- [x] Al agregar una diapositiva de formato «Versículo» no pregunta qué versículo buscar. Y que se
+  puedan elegir **dos versiones** de la Biblia a la vez.
+- [x] No pudo agregar versículos, así que no probó los huecos (17), editar el pasaje (18) ni la
+  pestaña «Versículos» (21: no aparece). Revisar por qué.
+
+**Otros**
+- [x] Restaurar, lista de choques: poder **filtrar** (141 cosas es una lista interminable).
+- [x] Los videos de YouTube «por internet» aparecen como «YouTube DctG4SabK9k»: poner el título.
+- [x] Supr sobre una canción de la lista: ofrecer eliminarla.
+
+### Respuestas de Alexis a la 1.6.1-prueba.5 (10/12/2026)
+
+Probado y bien: error de pasaje claro, restablecer, formato de versículos, sacar y agregar
+pasajes, versículos de la prueba.4, copiar y pegar formato, tarjetas iguales a la pantalla (fluido
+en su PC), candado aparte, toda la transmisión (estilo y dirección de sermones, aviso, elegir qué
+sale) y la ventana maximizada («tremendo»). Restaurar (24–28) queda para después. Todo entra en la
+1.6.1.
+
+**Tanda G — Diseños con vistas previas, para sermones y canciones (Opus, pensado a fondo)**
+- [x] Lo del diseño del sermón «está pero no me gusta». Quiere algo como la ventana Temas de
+  proyección («Plantillas listas»: miniaturas con nombre, un clic la pone, después se retoca):
+  intuitivo, con vistas previas y buena interfaz, **para sermones y para canciones**.
+
+**Tanda H — Arreglos de la prueba.5**
+- [x] **Puntos separados:** tienen que quedar justo después de la diapositiva de puntos, no
+  arriba del todo.
+- [x] **Un versículo no se edita nunca:** sacar la edición del texto de un versículo.
+- [x] **Extender con huecos:** borró 23:2, se paró en 23:1 y «＋1» dijo que Salmos 23 no tiene
+  más versículos; esperaba que agregue el 2. Además, el encabezado del pasaje («Salmos 23:1-6 ·
+  formato del sermón») tiene que poder editarse y recargar con la misma configuración.
+- [x] **Supr, Duplicar/Eliminar y arrastrar adentro de los editores** de sermones y de
+  canciones (en la grilla ya funciona).
+- [x] **Pestañeo** de un instante después de mover, duplicar o borrar en la grilla: evitarlo.
+- [x] La pestaña «Versículos» del editor sólo aparece si la diapositiva es de versículo.
+- [x] Una canción sin fondo muestra en la tarjeta la cuadrícula de «sin fondo» (como en Temas).
+- [x] «Salida para OBS o vMix»: el texto de las casillas (Biblia, Canciones…) sale oscuro sobre
+  fondo oscuro; que se lea.
+
+### Respuestas de Alexis a la 1.6.1-prueba.4 (9/12/2026)
+
+Probado y bien: título y texto, números, versículos de a uno o de a dos, la transmisión con título
+y cita, y todo lo de la prueba.3. Restaurar la copia en un programa desde cero también funcionó
+(9/12). **Todo lo de abajo entra en la 1.6.1** (decidido por Alexis el 9/12).
+
+**Tanda F — Restaurar eligiendo qué y sin borrar lo que hay**
+- [x] **Elegir qué se restaura:** canciones, sermones, Biblias, temas, playlists y cada pestaña de
+  medios, como al guardar la copia. El resumen cuenta los sermones aparte de las canciones (hoy
+  «44 canciones» los incluye).
+- [x] **Fusionar o reemplazar:** preguntar si se suma lo de la copia a lo que ya hay, o si pasa
+  todo por arriba. Hoy sólo reemplaza.
+- [x] **Avisar lo que se pisa y preguntar:** una canción, sermón, Biblia, tema o medio que ya está
+  con el mismo nombre. Si es igual, sugerir no traerlo.
+- [x] **Los medios con miniatura** y su fecha (de creación o modificación), para comparar el de la
+  copia con el que ya hay.
+
+**Tanda A — Todo dentro del editor del sermón**
+- [x] **«Diseño del sermón…» y el tema, adentro del editor del sermón.** Hoy el diseño está en el
+  clic derecho de la lista, y «Tema de este sermón…» abre el editor de temas de las canciones.
+- [x] **Separar un punto respeta el orden de los puntos.** Con 3 puntos: separar el 3 deja
+  puntos → 3; separar después el 2 deja puntos → 2 → 3. Hoy queda «donde le pinta».
+- [x] **«Restablecer diapositiva» vuelve a su formato** (título a título, versículo a versículo…).
+  Hoy la deja como diapositiva de texto solo.
+- [x] **Pasaje que no existe: un mensaje claro** (probó «Salmo 170»). Decir qué falta: «El libro
+  de los Salmos tiene 150 capítulos».
+
+**Tanda B — Versículos y formatos dentro del editor del sermón**
+- [x] **«Versículos de la Biblia…» adentro del editor.** Que muestre qué versículos se agregaron y
+  deje editarlos, sacar, agregar y extender el pasaje que ya está.
+- [x] Al agregarlos, elegir entre **el formato de la Biblia** (su tema) o **el del sermón**.
+- [x] **Copiar el formato entre diapositivas del mismo sermón** (letra, tamaño, fondo),
+  respetando el tipo de cada una (el de un título va a otro título).
+
+**Tanda C — La grilla de diapositivas (canciones, sermones y Biblia)**
+- [x] **La tarjeta se ve igual que la pantalla:** los mismos cortes de renglón y, si corresponde,
+  el fondo. En la captura del 9/12, la tarjeta 1 parte los renglones distinto que el proyector.
+- [x] **Supr elimina la diapositiva elegida**, y el clic derecho tiene Duplicar y Eliminar, en
+  canciones y en sermones. (Revisar qué hay hoy: el clic derecho ya tiene algunas.)
+- [x] **Arrastrar para cambiar el orden.**
+- [x] **El candado del orden va aparte** para canciones y para sermones. Hoy destrabar uno
+  destraba el otro.
+- [x] Después de mover una diapositiva, **el foco queda en la que se movió**, no vuelve al principio.
+
+**Tanda D — Transmisión**
+- [x] **Temas para la transmisión de los sermones**, como los que tienen las canciones y la Biblia.
+- [x] **En la salida general, elegir qué sale** (Biblia, canciones, anuncios, placas, sermones),
+  en vez de tener que usar una dirección para cada cosa. Las direcciones separadas siguen
+  funcionando para quien ya las usa. Al abrir la ventana por primera vez después del cambio, un
+  aviso que explique qué cambió.
+
+**Tanda E — Varios**
+- [x] **La ventana arranca siempre maximizada**, salvo que el operador la haya dejado sin
+  maximizar la vez anterior.
+- [x] **Un video bajado de YouTube queda sin sonido.** Tiene que tener sonido.
+- [x] **Pixabay: al pasar el mouse por un video, que se reproduzca un poco**, como vista previa.
+
+### Pedidos prometidos por mensaje y por correo (7/12/2026)
+
+A los tres se les contestó que se van a hacer, sin fecha. La cámara y la grabación quedan para
+más adelante.
+
+- **En espera: botón para congelar la pantalla** (pedido por mensaje, 3/12). Se le sugiere probar
+  «Ver antes de proyectar»; se hace sólo si contesta que no le alcanza. Lo único que sumaría es
+  editar lo que está en vivo sin que se vea.
+- [ ] **Cámara como entrada de video** (Iglesia de Cristo en Sevilla): elegir una cámara o
+  capturadora, proyectarla desde el programa y poder ponerle texto, versículos o placas encima. No
+  sirve resolverlo capturando la ventana de otra aplicación. Falta ver si sale por OBS y cuánto
+  pesa en una PC modesta.
+- [ ] **Grabar el audio de la predicación y exportarlo a MP3** (Iglesia de Cristo en Sevilla), para
+  subirlo a su web.
 
 ### Pedidos de la prueba de la 1.4.0 prueba.11 (17/11/2026)
 
@@ -490,6 +755,8 @@ Con una copia de la biblioteca (la real no cambió) y la grabación del 13/11:
 - [x] **Botón «Donar» con PayPal** (28/10/2026). **Hecho el 30/10/2026:** el enlace es
       <https://paypal.me/ecclesiacast> (cargado en `AppInfo.DonateUrl` y en la
       web; sale con la próxima versión) y Alexis ya vinculó su tarjeta para retirar.
+      **11/12/2026:** el programa abre `ecclesiacast.org/#donar` (PayPal Business con link de
+      pago + Mercado Pago).
       **Antes, el lado del programa:**
       Ayuda → «Colaborar con EcclesiaCast…» y una línea en «Acerca de», que
       **no aparecen mientras `AppInfo.DonateUrl`
@@ -658,6 +925,11 @@ iglesia (11:22–12:53): ningún error ni cierre.
     mano en Ajustes del Sistema → Privacidad y seguridad → «Abrir igual».
     Explicarlo en la página con capturas, como el «Ejecutar de todas formas»
     de Windows.
+- **Versión para Linux** (formulario 7/12/2026, Iglesia Bautista Berea: AppImage o .deb;
+  Alexis, 9/12: pendiente para **después de la Mac**). Avalonia y .NET corren en Linux, así que
+  sale con menos trabajo que empezar de cero, pero no es gratis: las piezas que se reemplazan
+  para la Mac (video, WebView2, pantallas, capturar ventanas, teclas multimedia) hay que
+  revisarlas de nuevo, armar el paquete y probarlo. No hay una PC con Linux para probar.
 - **Ideas tomadas de G-Presenter** (gpresenter.com, mirado el 28/10/2026;
   Alexis dijo que sí a las seis, para más adelante):
   1. **Cámara o capturadora como diapositiva**, o de fondo detrás de la letra

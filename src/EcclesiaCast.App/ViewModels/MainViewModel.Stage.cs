@@ -225,8 +225,10 @@ public sealed partial class MainViewModel
     /// <summary>
     /// The video controls follow the video, not the LIVE tab: with the box
     /// merged, someone looking at PREVIEW still needs to pause what is playing.
+    /// Like under LIVE they stay in place, greyed out with no video, so the box
+    /// keeps its size when switching tabs (tanda Q de la 1.6.1).
     /// </summary>
-    public bool ShowTransportInPreview => IsOutputMerged && HasVideoPlayback;
+    public bool ShowTransportInPreview => IsOutputMerged;
 
     /// <summary>
     /// Turns the stage display on or off. It must not land on the same screen

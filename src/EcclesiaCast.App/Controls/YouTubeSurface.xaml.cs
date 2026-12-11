@@ -236,6 +236,18 @@ public partial class YouTubeSurface : UserControl
         Run($"blur({(_blur * 0.6).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)})");
     }
 
+    /// <summary>
+    /// Darkens or lightens the video, −100 to +100: a black or white veil
+    /// inside the page, the same the output draws over pictures and VLC videos.
+    /// </summary>
+    public void SetBrightness(double amount)
+    {
+        _brightness = Math.Clamp(amount, MediaTabRule.MinBrightness, MediaTabRule.MaxBrightness);
+        var opacity = MediaTabRule.VeilOpacity(_brightness).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+        Run($"veil('{(_brightness < 0 ? "#000" : "#fff")}', {opacity})");
+    }
+
+    private double _brightness;
     private double _blur;
     private bool _blurApplied;
     private string? _hint;
@@ -296,6 +308,7 @@ public partial class YouTubeSurface : UserControl
             {
                 _blurApplied = true;
                 SetBlur(_blur);
+                SetBrightness(_brightness);
             }
 
             if (_hint is { } hint)
@@ -447,6 +460,19 @@ public partial class YouTubeSurface : UserControl
                   var box = document.getElementById('player');
                   box.style.filter = px > 0 ? 'blur(' + px + 'px)' : '';
                   box.style.transform = px > 0 ? 'scale(1.08)' : '';
+                },
+                // The «Brillo» of the tab: a black or white veil over the video.
+                veil: function (color, opacity) {
+                  var v = document.getElementById('ecveil');
+                  if (!v) {
+                    v = document.createElement('div');
+                    v.id = 'ecveil';
+                    v.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:5';
+                    document.body.appendChild(v);
+                  }
+                  v.style.background = color;
+                  v.style.opacity = opacity;
+                  v.style.display = opacity > 0 ? 'block' : 'none';
                 },
                 // The way back to the program, as the output shows it over
                 // anything else: on top, for six seconds, then it fades.

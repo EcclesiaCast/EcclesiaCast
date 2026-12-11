@@ -34,7 +34,7 @@ public sealed class SongRepository(string dbPath) : ISongRepository
     {
         using var db = new AppDbContext(dbPath);
         return db.Songs.AsNoTracking()
-            .Where(s => s.DeletedAt == null)
+            .Where(s => s.DeletedAt == null && !s.IsSermon)
             .Select(s => new SongTitle(s.Id, s.Title, s.Artist))
             .ToList();
     }
@@ -52,6 +52,11 @@ public sealed class SongRepository(string dbPath) : ISongRepository
     public Song Save(Song song)
     {
         using var db = new AppDbContext(dbPath);
+
+        // The list is the order: a slide inserted in the middle (a point
+        // separated, verses added) still has the Order it was made with.
+        for (var i = 0; i < song.Sections.Count; i++)
+            song.Sections[i].Order = i;
 
         if (song.Id == 0)
         {
@@ -152,6 +157,17 @@ public sealed class SongRepository(string dbPath) : ISongRepository
             return;
 
         song.BackgroundMediaId = mediaId;
+        db.SaveChanges();
+    }
+
+    public void SetBackgroundFill(int songId, string? fill)
+    {
+        using var db = new AppDbContext(dbPath);
+        var song = db.Songs.FirstOrDefault(s => s.Id == songId);
+        if (song is null)
+            return;
+
+        song.BackgroundFill = string.IsNullOrWhiteSpace(fill) ? null : fill;
         db.SaveChanges();
     }
 
