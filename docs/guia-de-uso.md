@@ -450,13 +450,12 @@ En la barra **MEDIOS**, abajo:
     video** de la biblioteca detrás. El video desenfocado sale de los mismos
     cuadros que ya se están dibujando: no abre un segundo reproductor.
 - **Sin fondo (F4)**, arriba, lo quita **sin sacar la letra**.
-- Debajo del EN VIVO está la **barra de reproducción**, en dos filas bajas: arriba el
-  **Volumen** (una barra corta) y **Sin sonido / Suena**; abajo **⏮** (volver al
-  principio), **⏪ ⏩** (±10 segundos), **▶/⏸** y una barra para moverte, con el
-  tiempo. Queda
+- Debajo del EN VIVO está la **barra de reproducción**, en dos filas bajas: arriba **⏮** (volver al
+  principio), **⏪ ⏩** (±10 segundos), **▶/⏸**, el **Volumen** y **Sin sonido / Suena**;
+  abajo, sola, la barra para moverte por el video, con el tiempo. Queda
   siempre en su lugar, **apagada (gris) mientras no hay video**, así el cuadro
   EN VIVO no cambia de tamaño al pasar a la Biblia o a una letra. El **▾** de la
-  punta la achica a una sola fila (esconde el volumen y queda la del avance) y **▸**
+  punta la achica a una sola fila (esconde el volumen y deja los botones con la barra de avance) y **▸**
   lo vuelve a mostrar.
   En la barra de medios, abajo, está el **desenfoque**, que se ajusta en vivo y
   queda guardado en ese medio.

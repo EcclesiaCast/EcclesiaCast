@@ -126,27 +126,84 @@
         </DataTemplate>
 
         <!-- Controls of the video on screen. Used under LIVE and, while the
-             boxes are merged, under PREVIEW too. Tanda Q de la 1.6.1: they are
-             always there (greyed out with no video), so the LIVE box never
-             changes size, and they take two low rows; ▾ folds the volume row. -->
+             boxes are merged, under PREVIEW too. They are always there (greyed
+             out with no video), so the LIVE box never changes size.
+             Prueba.12 (11/12, pedido de Alexis): arriba los botones y el volumen
+             en la misma fila; abajo sola la barra de avance, de punta a punta.
+             ▾ esconde el volumen y baja los botones a la fila del avance. -->
         <DataTemplate x:Key="VideoTransportTemplate">
-            <StackPanel>
-                <!-- Fila de arriba (11/12, pedido de Alexis en la prueba.11): un solo volumen para todo lo que suena (videos, YouTube y la
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <!-- Botones: arriba junto al volumen; plegado, a la izquierda del avance.
+                     Sin video quedan apagados. -->
+                <StackPanel Orientation="Horizontal" IsEnabled="{Binding HasVideoPlayback}">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Grid.Row" Value="0"/>
+                            <Setter Property="Margin" Value="0,0,0,4"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsTransportFolded}" Value="True">
+                                    <Setter Property="Grid.Row" Value="1"/>
+                                    <Setter Property="Margin" Value="0"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Button Content="⏮" FontSize="11" Padding="6,1"
+                            Style="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Volver al principio"
+                            Command="{Binding RestartVideoCommand}"
+                            ToolTip="Volver al principio del video"/>
+                    <Button Content="⏪" FontSize="11" Padding="6,1" Margin="3,0,0,0"
+                            Style="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Retroceder 10 segundos"
+                            Command="{Binding SkipBackwardCommand}"
+                            ToolTip="Retroceder 10 segundos"/>
+                    <Button FontSize="11" Padding="8,1" Margin="3,0,0,0"
+                            AutomationProperties.Name="Reproducir o pausar"
+                            Command="{Binding TogglePlayPauseCommand}"
+                            ToolTip="Reproducir o pausar el video que está en pantalla">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                <Setter Property="Content" Value="▶"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsVideoPlaying}" Value="True">
+                                        <Setter Property="Content" Value="⏸"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Content="⏩" FontSize="11" Padding="6,1" Margin="3,0,0,0"
+                            Style="{StaticResource DarkButton}"
+                            AutomationProperties.Name="Adelantar 10 segundos"
+                            Command="{Binding SkipForwardCommand}"
+                            ToolTip="Adelantar 10 segundos"/>
+                </StackPanel>
+                <!-- Volumen: un solo volumen para todo lo que suena (videos, YouTube y la
                      música), y si el video en pantalla suena o está silenciado. El volumen
                      propio de cada video está en sus Propiedades (19/11: dos barras confundían).
-                     El volumen sigue andando sin video: también es el de la música. -->
-                <Grid Margin="0,0,0,4"
+                     El volumen sigue andando sin video: también es el de la música.
+                     La barra ocupa lo que sobra de la fila, así no quedan huecos. -->
+                <Grid Grid.Column="1" Grid.ColumnSpan="3" Margin="0,0,0,4"
                       Visibility="{Binding IsTransportFolded, Converter={StaticResource InverseBoolToVis}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
-                        <!-- Tanda S: la barra del volumen, corta y fija, así la de avance de arriba queda más larga -->
-                        <ColumnDefinition Width="96"/>
-                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="Volumen" FontSize="11" VerticalAlignment="Center"
-                               Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0"/>
+                               Foreground="{StaticResource MutedBrush}" Margin="12,0,6,0"/>
                     <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding OutputVolume}"
                             IsMoveToPointEnabled="True" VerticalAlignment="Center"
                             SmallChange="1" LargeChange="5"
@@ -155,7 +212,7 @@
                     <TextBlock Grid.Column="2" Text="{Binding OutputVolume, StringFormat={}{0} %}" FontSize="11"
                                VerticalAlignment="Center" TextAlignment="Right" Margin="6,0,0,0" MinWidth="34"
                                Foreground="{StaticResource MutedBrush}"/>
-                    <Grid Grid.Column="4" IsEnabled="{Binding HasVideoPlayback}">
+                    <Grid Grid.Column="3" IsEnabled="{Binding HasVideoPlayback}">
                         <Button Content="🔇 Sin sonido" FontSize="11" Padding="6,1" Margin="6,0,0,0"
                                 Style="{StaticResource DarkButton}"
                                 Command="{Binding ToggleBackgroundSoundCommand}"
@@ -170,75 +227,50 @@
                                 ToolTip="Este video suena. Clic: silenciarlo."/>
                     </Grid>
                 </Grid>
-                <!-- Fila de abajo: botones, barra de avance y tiempo. Sin video quedan apagados; plegado queda sola. -->
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding HasVideoPlayback}">
-                        <Button Content="⏮" FontSize="11" Padding="6,1"
-                                Style="{StaticResource DarkButton}"
-                                AutomationProperties.Name="Volver al principio"
-                                Command="{Binding RestartVideoCommand}"
-                                ToolTip="Volver al principio del video"/>
-                        <Button Content="⏪" FontSize="11" Padding="6,1" Margin="3,0,0,0"
-                                Style="{StaticResource DarkButton}"
-                                AutomationProperties.Name="Retroceder 10 segundos"
-                                Command="{Binding SkipBackwardCommand}"
-                                ToolTip="Retroceder 10 segundos"/>
-                        <Button FontSize="11" Padding="8,1" Margin="3,0,0,0"
-                                AutomationProperties.Name="Reproducir o pausar"
-                                Command="{Binding TogglePlayPauseCommand}"
-                                ToolTip="Reproducir o pausar el video que está en pantalla">
-                            <Button.Style>
-                                <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
-                                    <Setter Property="Content" Value="▶"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsVideoPlaying}" Value="True">
-                                            <Setter Property="Content" Value="⏸"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>
-                        <Button Content="⏩" FontSize="11" Padding="6,1" Margin="3,0,0,0"
-                                Style="{StaticResource DarkButton}"
-                                AutomationProperties.Name="Adelantar 10 segundos"
-                                Command="{Binding SkipForwardCommand}"
-                                ToolTip="Adelantar 10 segundos"/>
-                    </StackPanel>
-                    <!-- Barra de progreso, arrastrable -->
-                    <Slider Grid.Column="1" Minimum="0" Maximum="{Binding PlaybackDurationSeconds}"
-                            Value="{Binding PlaybackPositionSeconds}"
-                            IsEnabled="{Binding HasVideoPlayback}"
-                            IsMoveToPointEnabled="True" Margin="8,0,0,0" VerticalAlignment="Center"
-                            AutomationProperties.Name="Avance del video"
-                            ToolTip="Arrastrá para moverte dentro del video"/>
-                    <TextBlock Grid.Column="2" Text="{Binding PlaybackTimeText}" FontSize="11"
-                               VerticalAlignment="Center" TextAlignment="Right"
-                               Foreground="{StaticResource MutedBrush}" Margin="8,0,0,0"/>
-                    <!-- Plegar o desplegar la fila del volumen (queda guardado) -->
-                    <Button Grid.Column="3" FontSize="10" Padding="5,1" Margin="6,0,0,0"
-                            Command="{Binding ToggleTransportFoldedCommand}"
-                            AutomationProperties.Name="Mostrar u ocultar el volumen">
-                        <Button.Style>
-                            <Style TargetType="Button" BasedOn="{StaticResource FoldButton}">
-                                <Setter Property="Content" Value="▾"/>
-                                <Setter Property="ToolTip" Value="Achicar los controles a una sola fila (esconde el volumen)"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsTransportFolded}" Value="True">
-                                        <Setter Property="Content" Value="▸"/>
-                                        <Setter Property="ToolTip" Value="Mostrar el volumen y «Sin sonido» arriba"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Button.Style>
-                    </Button>
-                </Grid>
-            </StackPanel>
+                <!-- Barra de avance, arrastrable: desplegada va de punta a punta;
+                     plegada queda después de los botones -->
+                <Slider Grid.Row="1" Minimum="0" Maximum="{Binding PlaybackDurationSeconds}"
+                        Value="{Binding PlaybackPositionSeconds}"
+                        IsEnabled="{Binding HasVideoPlayback}"
+                        IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                        AutomationProperties.Name="Avance del video"
+                        ToolTip="Arrastrá para moverte dentro del video">
+                    <Slider.Style>
+                        <Style TargetType="Slider">
+                            <Setter Property="Grid.Column" Value="0"/>
+                            <Setter Property="Grid.ColumnSpan" Value="2"/>
+                            <Setter Property="Margin" Value="0"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsTransportFolded}" Value="True">
+                                    <Setter Property="Grid.Column" Value="1"/>
+                                    <Setter Property="Grid.ColumnSpan" Value="1"/>
+                                    <Setter Property="Margin" Value="8,0,0,0"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Slider.Style>
+                </Slider>
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding PlaybackTimeText}" FontSize="11"
+                           VerticalAlignment="Center" TextAlignment="Right"
+                           Foreground="{StaticResource MutedBrush}" Margin="8,0,0,0"/>
+                <!-- Plegar o desplegar el volumen (queda guardado) -->
+                <Button Grid.Row="1" Grid.Column="3" FontSize="10" Padding="5,1" Margin="6,0,0,0"
+                        Command="{Binding ToggleTransportFoldedCommand}"
+                        AutomationProperties.Name="Mostrar u ocultar el volumen">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource FoldButton}">
+                            <Setter Property="Content" Value="▾"/>
+                            <Setter Property="ToolTip" Value="Achicar los controles a una sola fila (esconde el volumen)"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsTransportFolded}" Value="True">
+                                    <Setter Property="Content" Value="▸"/>
+                                    <Setter Property="ToolTip" Value="Mostrar el volumen y «Sin sonido»"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
         </DataTemplate>
         <!-- Menú de clic derecho de las tarjetas de la barra de medios. Es uno solo,
              compartido: se arma al abrirse (MediaMenu_Opened) según qué tarjeta lo

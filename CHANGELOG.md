@@ -224,11 +224,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **Los controles del video debajo del LIVE quedan siempre en su lugar.** Antes desaparecían al
   proyectar la Biblia o una letra sin fondo y el cuadro LIVE se agrandaba de golpe; ahora quedan
   apagados (grises) mientras no hay video y el cuadro no cambia de tamaño. Son más bajos y ocupan
-  dos filas: arriba **Volumen** y **Sin sonido**; abajo ⏮ ⏪ ▶/⏸ ⏩, la barra de avance y el
-  tiempo. El botón **▾** achica todo a una sola fila (esconde el volumen y queda sólo la del
-  avance) y **▸** lo vuelve a mostrar; queda guardado. El volumen sigue andando sin video, porque es también el de la música.
-  La **barra de avance** es más larga que la del volumen: la del volumen quedó corta y fija, y la
-  de avance toma el resto del ancho, sin agrandar el cuadro.
+  dos filas: arriba ⏮ ⏪ ▶/⏸ ⏩, **Volumen** y **Sin sonido**; abajo, sola, la **barra de
+  avance** de punta a punta, con el tiempo. El botón **▾** achica todo a una sola fila: esconde
+  el volumen y deja los botones, la barra de avance y el tiempo; **▸** lo vuelve a mostrar y
+  queda guardado. El volumen sigue andando sin video, porque es también el de la música.
 - **Un video de YouTube agregado «por internet» entra con sonido** (desde el 19/11 entraba
   silenciado). Si su pestaña está silenciada a propósito, sigue sin sonar. Los que ya estaban
   silenciados quedan como estaban: se les da sonido con **🔇 Sin sonido** debajo del LIVE.
