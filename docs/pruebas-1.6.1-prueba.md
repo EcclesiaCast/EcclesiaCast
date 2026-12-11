@@ -1,11 +1,10 @@
-# Qué probar en la 1.6.1 de prueba.13 (11/12/2026)
+# Qué probar en la 1.6.1 de prueba.14 (11/12/2026)
 
-Instalador: `dist\EcclesiaCast-1.6.1-prueba.13-setup.exe`. No está publicado.
-Trae la prueba.12 con los controles del LIVE reordenados como en el dibujo aprobado.
+Instalador: `dist\EcclesiaCast-1.6.1-prueba.14-setup.exe`. No está publicado.
+Trae la prueba.13 con la fila del volumen compacta, para que entre en monitores chicos.
 
-1. Proyectá un video: debajo del LIVE, arriba van ⏮ ⏪ ⏸ ⏩, «Volumen» con su barra y el %, y «🔊 Suena / 🔇 Sin sonido», sin huecos en el medio.
-2. Abajo queda sola la barra de avance, de punta a punta, con el tiempo y ▾ al final. Arrastrala: el video se mueve.
-3. Tocá ▾: se esconde sólo el volumen y queda una fila con ⏮ ⏪ ⏸ ⏩, la barra de avance y el tiempo. Los botones andan así achicados. ▸ vuelve a mostrar el volumen.
-4. Cerrá y abrí el programa achicado: sigue en una sola fila. El cuadro LIVE no cambia de tamaño en ningún caso.
-5. Con la Biblia o una letra sin video, los controles quedan grises en su lugar.
-6. En Medios, el borde derecho de la lista de pestañas se sigue arrastrando para cambiar el ancho (lo de la prueba.12).
+1. Proyectá un video: arriba van ⏮ ⏪ ⏸ ⏩, un botón 🔊 y la barra del volumen con el «100 %». Ya no dicen «Volumen» ni «Suena».
+2. Tocá 🔊: el video se silencia y el botón pasa a 🔇. Otro clic, vuelve a sonar. Al pasar el mouse, un cartelito explica qué hace.
+3. En tu laptop, la barra del volumen queda más larga que en la prueba.13.
+4. En el monitor chico (o achicando la ventana), la barra del volumen no desaparece nunca; si falta lugar se esconde el «100 %».
+5. Abajo sigue sola la barra de avance; ▾ esconde el volumen y deja los botones con el avance, como en la prueba.13.

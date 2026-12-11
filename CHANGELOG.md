@@ -224,8 +224,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **Los controles del video debajo del LIVE quedan siempre en su lugar.** Antes desaparecían al
   proyectar la Biblia o una letra sin fondo y el cuadro LIVE se agrandaba de golpe; ahora quedan
   apagados (grises) mientras no hay video y el cuadro no cambia de tamaño. Son más bajos y ocupan
-  dos filas: arriba ⏮ ⏪ ▶/⏸ ⏩, **Volumen** y **Sin sonido**; abajo, sola, la **barra de
-  avance** de punta a punta, con el tiempo. El botón **▾** achica todo a una sola fila: esconde
+  dos filas: arriba ⏮ ⏪ ▶/⏸ ⏩, el botón **🔊/🔇** (suena o silenciado) y la barra del
+  volumen, que ocupa lo que sobra; abajo, sola, la **barra de avance** de punta a punta, con el
+  tiempo. Entran también en monitores chicos: el «100 %» se esconde solo si no hay lugar. El botón **▾** achica todo a una sola fila: esconde
   el volumen y deja los botones, la barra de avance y el tiempo; **▸** lo vuelve a mostrar y
   queda guardado. El volumen sigue andando sin video, porque es también el de la música.
 - **Un video de YouTube agregado «por internet» entra con sonido** (desde el 19/11 entraba

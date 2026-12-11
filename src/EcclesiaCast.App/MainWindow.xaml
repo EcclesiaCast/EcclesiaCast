@@ -193,39 +193,40 @@
                      música), y si el video en pantalla suena o está silenciado. El volumen
                      propio de cada video está en sus Propiedades (19/11: dos barras confundían).
                      El volumen sigue andando sin video: también es el de la música.
-                     La barra ocupa lo que sobra de la fila, así no quedan huecos. -->
-                <Grid Grid.Column="1" Grid.ColumnSpan="3" Margin="0,0,0,4"
+                     Prueba.13 (11/12): compacto para monitores chicos. Sin las palabras
+                     «Volumen» y «Suena»: un botón 🔊/🔇 y la barra, que ocupa lo que sobra
+                     (nunca menos de 50); el % se esconde solo si no hay lugar
+                     (VolumeRow_SizeChanged). -->
+                <Grid Grid.Column="1" Grid.ColumnSpan="3" Margin="8,0,0,4"
+                      SizeChanged="VolumeRow_SizeChanged"
                       Visibility="{Binding IsTransportFolded, Converter={StaticResource InverseBoolToVis}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*" MinWidth="50"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="Volumen" FontSize="11" VerticalAlignment="Center"
-                               Foreground="{StaticResource MutedBrush}" Margin="12,0,6,0"/>
-                    <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding OutputVolume}"
-                            IsMoveToPointEnabled="True" VerticalAlignment="Center"
-                            SmallChange="1" LargeChange="5"
-                            AutomationProperties.Name="Volumen"
-                            ToolTip="Volumen de todo lo que suena en EcclesiaCast: videos, YouTube y la música. No toca el volumen de Windows. El de un video solo se cambia en sus Propiedades."/>
-                    <TextBlock Grid.Column="2" Text="{Binding OutputVolume, StringFormat={}{0} %}" FontSize="11"
-                               VerticalAlignment="Center" TextAlignment="Right" Margin="6,0,0,0" MinWidth="34"
-                               Foreground="{StaticResource MutedBrush}"/>
-                    <Grid Grid.Column="3" IsEnabled="{Binding HasVideoPlayback}">
-                        <Button Content="🔇 Sin sonido" FontSize="11" Padding="6,1" Margin="6,0,0,0"
+                    <Grid IsEnabled="{Binding HasVideoPlayback}">
+                        <Button Content="🔇" FontSize="11" Padding="6,1"
                                 Style="{StaticResource DarkButton}"
                                 Command="{Binding ToggleBackgroundSoundCommand}"
                                 Visibility="{Binding IsBackgroundMuted, Converter={StaticResource BoolToVis}}"
                                 AutomationProperties.Name="Dar sonido al video"
                                 ToolTip="Este video está silenciado. Clic: que suene."/>
-                        <Button Content="🔊 Suena" FontSize="11" Padding="6,1" Margin="6,0,0,0"
+                        <Button Content="🔊" FontSize="11" Padding="6,1"
                                 Style="{StaticResource DarkButton}"
                                 Command="{Binding ToggleBackgroundSoundCommand}"
                                 Visibility="{Binding IsBackgroundMuted, Converter={StaticResource InverseBoolToVis}}"
                                 AutomationProperties.Name="Silenciar el video"
                                 ToolTip="Este video suena. Clic: silenciarlo."/>
                     </Grid>
+                    <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding OutputVolume}"
+                            IsMoveToPointEnabled="True" VerticalAlignment="Center" Margin="6,0,0,0"
+                            SmallChange="1" LargeChange="5"
+                            AutomationProperties.Name="Volumen"
+                            ToolTip="Volumen de todo lo que suena en EcclesiaCast: videos, YouTube y la música. No toca el volumen de Windows. El de un video solo se cambia en sus Propiedades."/>
+                    <TextBlock Grid.Column="2" Text="{Binding OutputVolume, StringFormat={}{0} %}" FontSize="11"
+                               VerticalAlignment="Center" TextAlignment="Right" Margin="6,0,0,0" MinWidth="34"
+                               Foreground="{StaticResource MutedBrush}"/>
                 </Grid>
                 <!-- Barra de avance, arrastrable: desplegada va de punta a punta;
                      plegada queda después de los botones -->

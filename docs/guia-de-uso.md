@@ -451,8 +451,8 @@ En la barra **MEDIOS**, abajo:
     cuadros que ya se están dibujando: no abre un segundo reproductor.
 - **Sin fondo (F4)**, arriba, lo quita **sin sacar la letra**.
 - Debajo del EN VIVO está la **barra de reproducción**, en dos filas bajas: arriba **⏮** (volver al
-  principio), **⏪ ⏩** (±10 segundos), **▶/⏸**, el **Volumen** y **Sin sonido / Suena**;
-  abajo, sola, la barra para moverte por el video, con el tiempo. Queda
+  principio), **⏪ ⏩** (±10 segundos), **▶/⏸**, el botón **🔊/🔇** (clic: silenciar el video
+  o darle sonido) y la barra del volumen (en pantallas chicas el «100 %» se esconde); abajo, sola, la barra para moverte por el video, con el tiempo. Queda
   siempre en su lugar, **apagada (gris) mientras no hay video**, así el cuadro
   EN VIVO no cambia de tamaño al pasar a la Biblia o a una letra. El **▾** de la
   punta la achica a una sola fila (esconde el volumen y deja los botones con la barra de avance) y **▸**
