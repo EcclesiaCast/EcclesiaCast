@@ -112,8 +112,38 @@ public sealed partial class ProjectionViewModel : ObservableObject
         Sync(presentation);
     }
 
+    private EcclesiaCast.Core.Media.MediaTransition _pendingTransition;
+
+    private TimeSpan _pendingTransitionLength;
+
+    /// <summary>
+    /// The next change of background is a step of a carrusel and is animated
+    /// this way (<see cref="EcclesiaCast.Core.Media.MediaTransition.None"/>
+    /// with zero clears it: any other change keeps the usual fade).
+    /// </summary>
+    public void PrepareMediaTransition(EcclesiaCast.Core.Media.MediaTransition transition, TimeSpan length)
+    {
+        _pendingTransition = transition;
+        _pendingTransitionLength = length;
+    }
+
+    /// <summary>
+    /// Raised right before <see cref="Background"/> changes for a step of a
+    /// carrusel, while everything bound still shows the old media: the output
+    /// window takes its picture of the screen now, to animate it away.
+    /// </summary>
+    public event EventHandler<MediaTransitionEventArgs>? MediaTransitionStarting;
+
     private void Sync(IPresentationService presentation)
     {
+        if (!ReferenceEquals(presentation.Background, Background) && presentation.Background is not null
+            && Background is not null && _pendingTransitionLength > TimeSpan.Zero)
+        {
+            var transition = new MediaTransitionEventArgs(_pendingTransition, _pendingTransitionLength, presentation.Background);
+            _pendingTransitionLength = TimeSpan.Zero;
+            MediaTransitionStarting?.Invoke(this, transition);
+        }
+
         Slide = presentation.CurrentSlide;
         State = presentation.State;
         Overlay = presentation.OverlayMessage;
@@ -129,4 +159,17 @@ public sealed partial class ProjectionViewModel : ObservableObject
         Countdown = presentation.Countdown;
         StageNotes = presentation.StageNotes;
     }
+}
+
+/// <summary>A step of a carrusel: how the screen goes to <see cref="Next"/>, and for how long.</summary>
+public sealed class MediaTransitionEventArgs(
+    EcclesiaCast.Core.Media.MediaTransition transition,
+    TimeSpan length,
+    EcclesiaCast.Core.Media.MediaItem next) : EventArgs
+{
+    public EcclesiaCast.Core.Media.MediaTransition Transition { get; } = transition;
+
+    public TimeSpan Length { get; } = length;
+
+    public EcclesiaCast.Core.Media.MediaItem Next { get; } = next;
 }

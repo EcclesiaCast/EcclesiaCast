@@ -53,7 +53,7 @@ public sealed partial class MainViewModel
 
     private const string MediaTabsKey = "media.tabs";
 
-    private static string RuleKey(string tab) => $"media.tab.{tab.ToLowerInvariant()}.rule";
+    private static string RuleKey(string tab) => MediaTabRule.SettingKey(tab);
 
     /// <summary>What the tab decides for its media (everything a foreground, say); each media's own setting when it decides nothing.</summary>
     private MediaTabRule TabRule(string? tab) =>
@@ -88,10 +88,36 @@ public sealed partial class MainViewModel
     [ObservableProperty]
     private HashSet<string> _onTopMediaTabs = new(StringComparer.OrdinalIgnoreCase);
 
-    private void RefreshOnTopMediaTabs() =>
+    private void RefreshOnTopMediaTabs()
+    {
         OnTopMediaTabs = new HashSet<string>(
             MediaTabs.Where(t => IsPresentationTab(t) || TabRule(t).Mode == MediaTabMode.Foreground),
             StringComparer.OrdinalIgnoreCase);
+        SlideshowMediaTabs = new HashSet<string>(
+            MediaTabs.Where(t => !IsPresentationTab(t) && TabRule(t).IsSlideshow),
+            StringComparer.OrdinalIgnoreCase);
+        UpdateMediaEmptyHint();
+    }
+
+    /// <summary>
+    /// Names of the tabs that pass their media by themselves (a carrusel): the
+    /// list of tabs shows a ▶ on each. Replaced, never edited, like <see cref="MutedMediaTabs"/>.
+    /// </summary>
+    [ObservableProperty]
+    private HashSet<string> _slideshowMediaTabs = new(StringComparer.OrdinalIgnoreCase);
+
+    private const string PlainEmptyHint = "Agregá imágenes o videos con 📥 y aplicalos con un clic.";
+
+    /// <summary>What an empty tab says: a carrusel explains how it starts.</summary>
+    [ObservableProperty]
+    private string _mediaEmptyHint = PlainEmptyHint;
+
+    private void UpdateMediaEmptyHint() =>
+        MediaEmptyHint = SlideshowMediaTabs.Contains(SelectedMediaTab ?? string.Empty)
+            ? "▶ Esta pestaña es un carrusel: arrastrá acá imágenes y videos (o agregalos con 📥) "
+              + "y hacé clic en uno para empezar. Después pasan solos, uno tras otro; para cambiar "
+              + "los segundos o la animación: clic derecho en la pestaña → Configurar…"
+            : PlainEmptyHint;
 
     /// <summary>True when everything in the tab goes on top of everything.</summary>
     public bool IsOnTopMediaTab(string? tab) =>
@@ -326,14 +352,34 @@ public sealed partial class MainViewModel
         return pool[(index + 1) % pool.Count];
     }
 
+    private static string TransitionWord(MediaTransition transition) => transition switch
+    {
+        MediaTransition.None => "corte directo",
+        MediaTransition.Slide => "deslizamiento",
+        MediaTransition.Zoom => "acercamiento suave",
+        _ => "fundido",
+    };
+
     /// <summary>Goes on with the slideshow of the tab of <paramref name="finished"/>; false when it is not one.</summary>
     private bool GoToNextInSlideshow(MediaItem finished)
     {
         if (NextInSlideshow(finished) is not { } next)
             return false;
 
-        ApplyBackground(next);
-        StatusText = $"Presentación de «{finished.Category}» → {next.Name}.";
+        // The screen animates this change as the tab says (fundido,
+        // deslizar…); any other change keeps the usual fade.
+        var rule = TabRule(finished.Category);
+        Projection.PrepareMediaTransition(rule.Transition, TimeSpan.FromMilliseconds(rule.TransitionMs));
+        try
+        {
+            ApplyBackground(next);
+        }
+        finally
+        {
+            Projection.PrepareMediaTransition(MediaTransition.None, TimeSpan.Zero);
+        }
+
+        StatusText = $"Carrusel «{finished.Category}» → {next.Name}.";
         return true;
     }
 
@@ -389,6 +435,10 @@ public sealed partial class MainViewModel
         var keepTab = selectTab ?? SelectedMediaTab;
         var saved = MediaTabNames.Deserialize(_settings.Get(MediaTabsKey));
         var tabs = MediaTabNames.Merge(saved, _allMedia.Select(m => m.Category));
+        // «Carrusel» comes once, in new libraries and in the ones updated to
+        // this version; a tab already called so is not touched, and a deleted
+        // one does not come back.
+        CarouselTab.AddOnce(tabs, _settings);
         MediaTabs.Clear();
         foreach (var tab in tabs)
             MediaTabs.Add(tab);
@@ -411,6 +461,7 @@ public sealed partial class MainViewModel
     {
         FilterMediaByTab();
         SyncMediaTabOptions();
+        UpdateMediaEmptyHint();
     }
 
     /// <summary>
@@ -678,8 +729,9 @@ public sealed partial class MainViewModel
         _slideshowBag.Reset();
         if (rule.IsSlideshow)
         {
-            StatusText = $"«{tab}» es una presentación {(rule.Slideshow == MediaSlideshow.Random ? "al azar" : "continua")}: "
-                + $"clic en un medio para empezar; las imágenes duran {rule.SlideSeconds} s (o lo que digan sus Propiedades).";
+            StatusText = $"▶ «{tab}» es un carrusel {(rule.Slideshow == MediaSlideshow.Random ? "al azar" : "en orden")}: "
+                + $"clic en un medio para empezar; las imágenes duran {rule.SlideSeconds} s (o lo que digan sus Propiedades)"
+                + $", con {TransitionWord(rule.Transition)} entre uno y otro.";
             return;
         }
 

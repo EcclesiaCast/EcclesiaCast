@@ -130,6 +130,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   reproduce sin sonido en la misma tarjeta; al sacarlo vuelve la miniatura. Usa la versión chica
   que da Pixabay (unos pocos MB, no el video entero) y no escribe nada en el disco. Con internet
   lento queda la miniatura hasta que llega.
+- **Carrusel de medios.** Una pestaña nueva, **«Carrusel»**, ya armada para pasar sola sus imágenes
+  y videos: arrastrás los anuncios, hacés clic en uno y siguen solos, en orden, 10 segundos cada
+  imagen (los videos hasta que terminan), con un fundido entre uno y otro, a pantalla completa.
+  Aparece una sola vez, también en los programas que se actualizan; si ya tenías una pestaña con ese
+  nombre no se toca, y si la borrás no vuelve. Vacía, dice qué hacer. Cualquier pestaña puede ser un
+  carrusel: clic derecho → **Configurar…** → **▶ Carrusel: pasar los medios solos** (en orden o al
+  azar), y la pestaña lo muestra con un **▶**.
+  - **Animación entre un medio y el siguiente**, elegida en esa misma ventana: ninguna (corte),
+    fundido, deslizar o acercar suave, y cuánto dura (de 0,3 a 3 segundos). Funciona igual con
+    imágenes y con videos. Con «bajo rendimiento» prendido es un corte, para no cargar la máquina.
 
 ### Corregido
 

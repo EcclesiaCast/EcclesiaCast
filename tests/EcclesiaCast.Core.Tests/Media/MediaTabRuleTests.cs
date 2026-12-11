@@ -183,7 +183,7 @@ public class MediaTabRuleTests
             Assert.Equal(rule, MediaTabRule.Parse(rule.ToSetting()));
         }
 
-        Assert.Equal("item+show+secs10", new MediaTabRule(MediaTabMode.PerItem, false, false, MediaSlideshow.Sequential).ToSetting());
+        Assert.Equal("item+show+secs10+fx-fade+fxms800", new MediaTabRule(MediaTabMode.PerItem, false, false, MediaSlideshow.Sequential).ToSetting());
         Assert.Equal("item", MediaTabRule.Default.ToSetting());
     }
 

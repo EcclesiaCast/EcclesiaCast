@@ -1,7 +1,7 @@
 <Window x:Class="EcclesiaCast.App.Views.MediaTabRuleWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="440" SizeToContent="Height"
+        Width="470" SizeToContent="Height"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner"
@@ -22,6 +22,7 @@
             <Setter Property="Margin" Value="22,2,0,0"/>
         </Style>
     </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="20">
         <TextBlock x:Name="Heading" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
 
@@ -50,20 +51,58 @@
         <TextBlock Style="{StaticResource Hint}"
                    Text="Los videos de esta pestaña se proyectan sin sonido, aunque en sus Propiedades lo tengan prendido. Se nota en la pestaña con un 🔇."/>
 
-        <TextBlock Text="Pasar los medios solos" Margin="0,18,0,0" FontSize="13" Foreground="White"/>
-        <RadioButton x:Name="ShowOffRadio" Content="No, uno por clic" GroupName="show"
-                     Margin="22,6,0,0" Checked="Show_Changed"/>
-        <RadioButton x:Name="ShowSequentialRadio" Content="En orden, de forma continua" GroupName="show"
-                     Margin="22,4,0,0" Checked="Show_Changed"/>
-        <RadioButton x:Name="ShowRandomRadio" Content="Al azar, sin repetir hasta que salgan todos" GroupName="show"
-                     Margin="22,4,0,0" Checked="Show_Changed"/>
-        <StackPanel x:Name="SecondsPanel" Orientation="Horizontal" Margin="22,8,0,0">
-            <TextBlock Text="Cada imagen dura" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
-            <TextBox x:Name="SecondsBox" Width="52" Margin="8,0" Padding="4,2" HorizontalContentAlignment="Center"/>
-            <TextBlock Text="segundos" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
-        </StackPanel>
-        <TextBlock Style="{StaticResource Hint}"
-                   Text="Hacé clic en un medio para empezar: los videos siguen hasta que terminan y las imágenes pasan solas. Si una imagen tiene sus propios segundos en Propiedades, usa esos. Termina al elegir otra cosa o al sacar el fondo."/>
+        <!-- El carrusel, en un recuadro aparte para que se vea que es otra cosa -->
+        <Border Margin="0,18,0,0" Padding="12,10,12,12" CornerRadius="6"
+                Background="{StaticResource SurfaceAltBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="▶" FontSize="13" Foreground="{StaticResource AccentBrush}"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="Carrusel: pasar los medios solos" FontSize="14" FontWeight="SemiBold"
+                               Foreground="White" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
+                           Text="Con un clic en un medio, la pestaña pasa sola todas sus imágenes y videos, uno tras otro, hasta que elijas otra cosa. La pestaña lo muestra con un ▶."/>
+                <RadioButton x:Name="ShowOffRadio" Content="No, uno por clic" GroupName="show"
+                             Margin="0,10,0,0" Checked="Show_Changed"/>
+                <RadioButton x:Name="ShowSequentialRadio" Content="Sí, en orden" GroupName="show"
+                             Margin="0,6,0,0" Checked="Show_Changed"/>
+                <RadioButton x:Name="ShowRandomRadio" Content="Sí, al azar (sin repetir hasta que salgan todos)" GroupName="show"
+                             Margin="0,6,0,0" Checked="Show_Changed"/>
+
+                <StackPanel x:Name="SlideshowOptions" Margin="22,0,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="Cada imagen dura" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
+                        <TextBox x:Name="SecondsBox" Width="52" Margin="8,0" Padding="4,2" HorizontalContentAlignment="Center"
+                                 AutomationProperties.Name="Segundos que dura cada imagen"/>
+                        <TextBlock Text="segundos" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0"
+                               Text="Los videos siguen hasta que terminan. Si una imagen tiene sus propios segundos en Propiedades, usa esos."/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="Animación entre uno y otro" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="TransitionCombo" Width="130" Margin="8,0,0,0"
+                                  AutomationProperties.Name="Animación entre uno y otro"
+                                  SelectionChanged="Transition_Changed">
+                            <ComboBoxItem Content="Ninguna (corte)"/>
+                            <ComboBoxItem Content="Fundido"/>
+                            <ComboBoxItem Content="Deslizar"/>
+                            <ComboBoxItem Content="Acercar suave"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel x:Name="TransitionLengthPanel" Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="La animación dura" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="TransitionLengthCombo" Width="80" Margin="8,0,0,0"
+                                  AutomationProperties.Name="Cuánto dura la animación"/>
+                        <TextBlock Text="segundos" FontSize="12" Foreground="White" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0"
+                               Text="Se ve en la pantalla al pasar de un medio al siguiente, con imágenes y con videos. Con «bajo rendimiento» prendido es un corte."/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
 
         <CheckBox x:Name="PresentationCheck" Content="📑 Usar como presentación" Margin="0,16,0,0"
                   Foreground="White" FontSize="13"/>
@@ -77,4 +116,5 @@
                     Padding="20,8" Margin="8,0,0,0"/>
         </StackPanel>
     </StackPanel>
+    </ScrollViewer>
 </Window>

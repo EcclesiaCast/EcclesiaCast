@@ -333,7 +333,7 @@ En la pestaña **Biblia**:
 
 En la barra **MEDIOS**, abajo:
 
-- Las **pestañas** (Fondos, Anuncios, y las que agregues con **＋**) van en
+- Las **pestañas** (Fondos, Anuncios, Carrusel, y las que agregues con **＋**) van en
   una lista a la izquierda y organizan los medios. Con **clic derecho** sobre
   una: **Cambiar nombre…** (sirven los emojis), **Configurar…** (todo lo de la
   pestaña va como *fondo*, como *primer plano* o *como diga cada medio*; para
@@ -393,6 +393,23 @@ En la barra **MEDIOS**, abajo:
 - **▶▶ continua** hace que la pestaña funcione como playlist: al terminar un
   video arranca el siguiente, y al final vuelve al primero. Ideal para dejar un
   bucle de avisos antes de la reunión.
+- **▶ Carrusel.** La pestaña **Carrusel** viene lista para pasar sola sus
+  imágenes y videos: arrastrá ahí los anuncios, hacé **clic en uno** y siguen
+  solos, en orden, a pantalla completa, **10 segundos cada imagen** (los videos
+  hasta que terminan; una imagen con sus propios segundos en Propiedades usa
+  esos) y con un **fundido** entre uno y otro. Al llegar al último vuelve al
+  primero. Se corta cuando elegís otra cosa: una canción, otro medio o **Sin
+  fondo (F4)**. Va en primer plano porque los anuncios se leen solos: como
+  fondo quedarían tapados por la letra.
+  - **Cualquier pestaña puede ser un carrusel**: clic derecho → **Configurar…**
+    → recuadro **▶ Carrusel: pasar los medios solos**, *en orden* o *al azar*
+    (sin repetir hasta que salgan todos). Ahí elegís cuántos segundos dura cada
+    imagen, la **animación entre uno y otro** (ninguna, fundido, deslizar o
+    acercar suave) y cuánto dura la animación. Las pestañas que son carrusel
+    llevan un **▶** en la lista.
+  - Con **bajo rendimiento** prendido la animación es un corte directo.
+  - Si borrás la pestaña Carrusel no vuelve a aparecer; si ya tenías una con
+    ese nombre, el programa no la toca.
 - **🎲** pone un fondo al azar de la pestaña que estés viendo, en el momento.
 - **🎲 al azar por canción** hace que **cada canción que proyectás se lleve un
   fondo distinto** de esa pestaña. Marcalo en *Fondos* y esa pasa a ser la

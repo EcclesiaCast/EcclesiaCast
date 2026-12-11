@@ -28,6 +28,22 @@ public enum MediaSlideshow
     Random,
 }
 
+/// <summary>How a slideshow tab goes from one media to the next on the screen.</summary>
+public enum MediaTransition
+{
+    /// <summary>A plain cut.</summary>
+    None,
+
+    /// <summary>The old one fades away over the new one.</summary>
+    Fade,
+
+    /// <summary>The new one comes in from the right and pushes the old one out to the left.</summary>
+    Slide,
+
+    /// <summary>The old one grows a little as it fades away, as if the camera went through it.</summary>
+    Zoom,
+}
+
 /// <summary>
 /// The rule of one tab: «everything here is a foreground», for a tab of
 /// announcements, or «everything here is a background», for a tab of loops.
@@ -37,18 +53,32 @@ public enum MediaSlideshow
 /// the same way (the tab is for announcements read by someone, say).
 /// <paramref name="Slideshow"/> makes the tab play on by itself, in order or at
 /// random: each video until it ends, each image for <paramref name="SlideSeconds"/>
-/// unless its own Propiedades say otherwise.
+/// unless its own Propiedades say otherwise, going from one to the next with
+/// <paramref name="Transition"/> over <paramref name="TransitionMs"/>.
 /// </summary>
 public sealed record MediaTabRule(
     MediaTabMode Mode,
     bool LogoAtEnd,
     bool Muted = false,
     MediaSlideshow Slideshow = MediaSlideshow.Off,
-    int SlideSeconds = MediaTabRule.DefaultSlideSeconds)
+    int SlideSeconds = MediaTabRule.DefaultSlideSeconds,
+    MediaTransition Transition = MediaTransition.Fade,
+    int TransitionMs = MediaTabRule.DefaultTransitionMs)
 {
     public const int DefaultSlideSeconds = 10;
 
     public const int MaxSlideSeconds = 3600;
+
+    /// <summary>The animation between two media of a slideshow, when nothing else was chosen.</summary>
+    public const int DefaultTransitionMs = 800;
+
+    public const int MinTransitionMs = 200;
+
+    /// <summary>Longer than this and a picture of 10 seconds would spend a third of its time animating.</summary>
+    public const int MaxTransitionMs = 3000;
+
+    /// <summary>The settings key that keeps the rule of <paramref name="tab"/>.</summary>
+    public static string SettingKey(string tab) => $"media.tab.{tab.ToLowerInvariant()}.rule";
 
     public static MediaTabRule Default { get; } = new(MediaTabMode.PerItem, false);
 
@@ -121,7 +151,11 @@ public sealed record MediaTabRule(
         if (Muted)
             mode += "+mute";
         if (IsSlideshow)
+        {
             mode += (Slideshow == MediaSlideshow.Random ? "+random" : "+show") + $"+secs{SlideSeconds}";
+            mode += $"+fx-{TransitionName(Transition)}+fxms{TransitionMs}";
+        }
+
         return mode;
     }
 
@@ -153,16 +187,48 @@ public sealed record MediaTabRule(
         if (secs is not null && int.TryParse(secs.AsSpan(4), out var parsed))
             seconds = ClampSeconds(parsed);
 
+        // Saved before there was a choice of animation: a fade, as the screen did.
+        var transition = MediaTransition.Fade;
+        var fx = extras.FirstOrDefault(e => e.StartsWith("fx-", StringComparison.Ordinal));
+        if (fx is not null)
+        {
+            transition = fx[3..] switch
+            {
+                "none" => MediaTransition.None,
+                "slide" => MediaTransition.Slide,
+                "zoom" => MediaTransition.Zoom,
+                _ => MediaTransition.Fade,
+            };
+        }
+
+        var transitionMs = DefaultTransitionMs;
+        var fxms = extras.FirstOrDefault(e => e.StartsWith("fxms", StringComparison.Ordinal));
+        if (fxms is not null && int.TryParse(fxms.AsSpan(4), out var parsedMs))
+            transitionMs = ClampTransitionMs(parsedMs);
+
         return new MediaTabRule(
             mode.Value,
             mode == MediaTabMode.Foreground && extras.Contains("logo"),
             extras.Contains("mute"),
             slideshow,
-            seconds);
+            seconds,
+            transition,
+            transitionMs);
     }
+
+    private static string TransitionName(MediaTransition transition) => transition switch
+    {
+        MediaTransition.None => "none",
+        MediaTransition.Slide => "slide",
+        MediaTransition.Zoom => "zoom",
+        _ => "fade",
+    };
 
     /// <summary>Seconds a picture stays in a slideshow, kept to something that makes sense.</summary>
     public static int ClampSeconds(int seconds) => Math.Clamp(seconds, 1, MaxSlideSeconds);
+
+    /// <summary>The length of the animation between two media, between a blink and three seconds.</summary>
+    public static int ClampTransitionMs(int milliseconds) => Math.Clamp(milliseconds, MinTransitionMs, MaxTransitionMs);
 }
 
 /// <summary>
@@ -246,5 +312,54 @@ public static class MediaTabNames
         {
             return null;
         }
+    }
+}
+
+/// <summary>
+/// The «Carrusel» tab every library gets once: a slideshow of announcements
+/// ready to fill, so people find out that a tab can pass its media by itself.
+/// </summary>
+public static class CarouselTab
+{
+    public const string Name = "Carrusel";
+
+    /// <summary>Set once the tab has been offered: deleting it afterwards is the operator's choice, and it stays deleted.</summary>
+    public const string OfferedKey = "media.tabs.carousel.offered";
+
+    /// <summary>
+    /// The whole screen, one after another, ten seconds each, with a fade.
+    /// Foreground because announcements are meant to be seen alone and read:
+    /// behind the lyrics they would be covered, and the next slide takes a
+    /// foreground off the screen by itself.
+    /// </summary>
+    public static MediaTabRule Rule { get; } = new(
+        MediaTabMode.Foreground,
+        LogoAtEnd: false,
+        Muted: false,
+        MediaSlideshow.Sequential,
+        MediaTabRule.DefaultSlideSeconds,
+        MediaTransition.Fade,
+        MediaTabRule.DefaultTransitionMs);
+
+    /// <summary>
+    /// Adds the tab to <paramref name="tabs"/> the first time a library is
+    /// opened with this version (new or updated), right after «Anuncios» when
+    /// there is one, and gives it its rule. A tab already called so is left
+    /// as it is, rule and all. Never again after that first time. True when
+    /// <paramref name="tabs"/> changed and has to be saved.
+    /// </summary>
+    public static bool AddOnce(List<string> tabs, Abstractions.ISettingsStore settings)
+    {
+        if (settings.Get(OfferedKey) == "1")
+            return false;
+
+        settings.Set(OfferedKey, "1");
+        if (tabs.Contains(Name, StringComparer.OrdinalIgnoreCase))
+            return false;
+
+        var announcements = tabs.FindIndex(t => string.Equals(t, "Anuncios", StringComparison.OrdinalIgnoreCase));
+        tabs.Insert(announcements >= 0 ? announcements + 1 : tabs.Count, Name);
+        settings.Set(MediaTabRule.SettingKey(Name), Rule.ToSetting());
+        return true;
     }
 }
