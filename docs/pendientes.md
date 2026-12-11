@@ -294,6 +294,22 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
     Biblia, números, un punto como título y la transmisión con título y cita. Todo «ok», con
     los pedidos de abajo.
 
+### Respuestas de Alexis a la 1.6.1-prueba.10 (11/12/2026)
+
+Todo bien (carrusel parado con la salida apagada, «Configurar…» en dos columnas, controles fijos
+del LIVE, YouTube sin sonido al buscar y con sonido por internet, fondo de color o degradé), salvo
+el logo.
+
+**Tanda S — Arreglos de la prueba.10**
+- [ ] **Logo de EcclesiaCast:** no apareció porque Alexis ya tenía logos propios. Tiene que
+  aparecer igual, **una sola vez**, como opción nueva **al final de la lista** (sin elegirlo si ya
+  hay otro elegido). Si lo borran, no vuelve.
+- [ ] **Arrastrar para ordenar los medios** de una pestaña (sirve para el orden del carrusel).
+- [ ] Debajo del LIVE, la **barra de avance más larga** que la del volumen.
+- [ ] Ventana «Fondo de color o degradé»: al elegir degradé, el botón de aceptar queda fuera de la
+  pantalla. Que entre sola (más ancha, en dos columnas o con desplazamiento), sin que la persona
+  tenga que moverla.
+
 ### Respuestas de Alexis a la 1.6.1-prueba.9 (11/12/2026)
 
 Todo bien del 1 al 52 (carrusel, diseños propios, Tercio superior, botón del fondo, versión
