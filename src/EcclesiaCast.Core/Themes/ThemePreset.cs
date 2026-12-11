@@ -55,6 +55,23 @@ public static class ThemePresets
                 return look;
             }),
 
+        // Asked for on 11/12/2026 (tanda M): the same strip, at the top, to leave
+        // free the bottom of the picture (the preacher, the band, a caption of its own).
+        new("Tercio superior", "Sólo una franja arriba, para dejar libre la parte de abajo de la imagen",
+            t =>
+            {
+                var look = Look(t, "Segoe UI", 64, bold: true, "#FFFFFF", "#000000",
+                    outline: 3, shadow: 0.85, transparent: true);
+                look.AlignV = VAlign.Top;
+                look.BoxX = 160;
+                look.BoxY = 80;
+                look.BoxWidth = 1600;
+                look.BoxHeight = 280;
+                look.MinFontSize = 28;
+                look.CaptionPosition = CaptionPosition.BottomRight;
+                return look;
+            }),
+
         new("Elegante", "Serifa clara y delgada sobre un degradé casi negro con un toque ciruela",
             t => Look(t, "Georgia", 84, bold: false, "#F5EFE0", "#0D0F14",
                 outline: 0, shadow: 0.6, caption: "#C8B98A", to: "#2C2032", angle: 135)),

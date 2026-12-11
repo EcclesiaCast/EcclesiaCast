@@ -230,6 +230,7 @@ public partial class App : Application
         GeneralOutputSettings.Load(settings);
         FloatingOutputSettings.Load(settings);
         NamePlateStyleSettings.Load(settings);
+        OwnSermonDesignSettings.Load(settings);
         mainWindow.AttachLayoutPersistence(settings);
 
         // How much the program is used, and whether the last run ended badly:

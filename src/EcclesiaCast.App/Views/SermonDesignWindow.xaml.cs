@@ -60,8 +60,8 @@ public partial class SermonDesignWindow : Window
         TitleTab.IsChecked = true;
     }
 
-    /// <summary>The design as it was left, once saved.</summary>
-    public SermonDesign? Result { get; private set; }
+    /// <summary>The design as it was left, once saved, and whether as a design of its own.</summary>
+    public SermonDesignAnswer? Answer { get; private set; }
 
     // ── Dibujo ───────────────────────────────────────────────────
 
@@ -85,6 +85,55 @@ public partial class SermonDesignWindow : Window
         VerseThumb.Slide = Dressed(2);
         BigView.Slide = Dressed(_kind);
         SaveButton.IsEnabled = true;
+        DrawBoxes();
+    }
+
+    /// <summary>
+    /// A dashed line around each block of the slide shown big (asked for on
+    /// 11/12/2026, tanda M), so it shows what the width, the height and
+    /// «Arriba ↕ abajo» change; the block being retouched, brighter and with
+    /// its name. It is drawn over the preview only: neither the screen nor
+    /// the thumbnails have it.
+    /// </summary>
+    private void DrawBoxes()
+    {
+        BoxesCanvas.Children.Clear();
+        foreach (var (kind, name) in Kinds[_kind].Parts)
+        {
+            var part = _design.Part(kind);
+            var on = kind == _part;
+            var color = on ? Color.FromRgb(0xFF, 0xC8, 0x3D) : Color.FromArgb(0xB0, 0xFF, 0xFF, 0xFF);
+            var box = new System.Windows.Shapes.Rectangle
+            {
+                Width = Math.Max(1, part.Width),
+                Height = Math.Max(1, part.Height),
+                Stroke = new SolidColorBrush(color),
+                StrokeThickness = on ? 5 : 3,
+                StrokeDashArray = [4, 3],
+                Fill = on ? new SolidColorBrush(Color.FromArgb(0x14, 0xFF, 0xC8, 0x3D)) : Brushes.Transparent,
+            };
+            Canvas.SetLeft(box, part.X);
+            Canvas.SetTop(box, part.Y);
+            BoxesCanvas.Children.Add(box);
+
+            // Its name on a dark tab over its top corner, so it reads on any background.
+            var tab = new Border
+            {
+                Background = new SolidColorBrush(Color.FromArgb(0xCC, 0x10, 0x12, 0x18)),
+                CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(10, 2, 10, 4),
+                Child = new TextBlock
+                {
+                    Text = name,
+                    FontSize = 26,
+                    FontWeight = on ? FontWeights.SemiBold : FontWeights.Normal,
+                    Foreground = new SolidColorBrush(color),
+                },
+            };
+            Canvas.SetLeft(tab, part.X);
+            Canvas.SetTop(tab, part.Y >= 44 ? part.Y - 42 : part.Y + 4);
+            BoxesCanvas.Children.Add(tab);
+        }
     }
 
     // ── Fondo ────────────────────────────────────────────────────
@@ -171,6 +220,7 @@ public partial class SermonDesignWindow : Window
         var parts = Kinds[_kind].Parts;
         _part = sender == PartB && parts.Length > 1 ? parts[1].Kind : parts[0].Kind;
         LoadPart();
+        DrawBoxes();
     }
 
     private void LoadPart()
@@ -314,6 +364,7 @@ public partial class SermonDesignWindow : Window
         Redraw();
     }
 
+    /// <summary>«Usar sólo en este sermón»: as before, «(retocado)» and only here.</summary>
     private void Save_Click(object sender, RoutedEventArgs e)
     {
         var design = _design.Complete();
@@ -326,7 +377,47 @@ public partial class SermonDesignWindow : Window
             };
         }
 
-        Result = design == _start ? _request.Design : design;
+        Answer = new SermonDesignAnswer(design == _start ? _request.Design : design);
+        DialogResult = true;
+    }
+
+    /// <summary>
+    /// «Guardar como diseño nuevo…» (tanda M): with a name, in the gallery of
+    /// every sermon. A name already used by a design of its own asks whether
+    /// to replace it.
+    /// </summary>
+    private void SaveNew_Click(object sender, RoutedEventArgs e)
+    {
+        var suggested = _request.IsOwn
+            ? _request.Design.Name
+            : OwnSermonDesigns.UniqueName("Mi diseño", _request.OwnNames);
+        var name = suggested;
+        while (true)
+        {
+            var prompt = new TextPromptWindow("Guardar como diseño nuevo",
+                "Nombre del diseño (queda en la galería para todos los sermones):", name) { Owner = this };
+            if (prompt.ShowDialog() != true)
+                return;
+            name = string.IsNullOrWhiteSpace(prompt.Value) ? suggested : prompt.Value.Trim();
+
+            var taken = _request.OwnNames.Any(n => string.Equals(n.Trim(), name, StringComparison.CurrentCultureIgnoreCase));
+            if (!taken)
+                break;
+            var reply = MessageBox.Show(this,
+                $"Ya tenés un diseño que se llama «{name}». ¿Lo reemplazo por este?\n\nSí: lo reemplaza.  No: elegir otro nombre.",
+                "Guardar como diseño nuevo", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
+            if (reply == MessageBoxResult.Yes)
+            {
+                Answer = new SermonDesignAnswer(_design.Complete() with { Name = name }, name, Replace: true);
+                DialogResult = true;
+                return;
+            }
+
+            if (reply != MessageBoxResult.No)
+                return;
+        }
+
+        Answer = new SermonDesignAnswer(_design.Complete() with { Name = name }, name);
         DialogResult = true;
     }
 

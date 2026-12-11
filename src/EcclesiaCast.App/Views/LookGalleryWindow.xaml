@@ -108,6 +108,15 @@
                         <TextBlock x:Name="ShownHovering" Text="· sólo mirando: clic para elegirlo" FontSize="12"
                                    Foreground="{StaticResource FaintBrush}" Margin="10,3,0,0"
                                    VerticalAlignment="Center" Visibility="Collapsed"/>
+                        <!-- Un diseño propio (tanda M): se renombra o se borra acá -->
+                        <StackPanel x:Name="OwnDesignButtons" Orientation="Horizontal" Margin="14,0,0,0"
+                                    VerticalAlignment="Center" Visibility="Collapsed">
+                            <Button Content="✎ Renombrar…" Style="{StaticResource DarkButton}" Padding="10,3"
+                                    Click="RenameOwn_Click" ToolTip="Cambia el nombre de este diseño tuyo"/>
+                            <Button Content="🗑 Borrar" Style="{StaticResource DarkButton}" Padding="10,3" Margin="6,0,0,0"
+                                    Click="DeleteOwn_Click"
+                                    ToolTip="Lo saca de la galería; los sermones que ya lo tienen no cambian"/>
+                        </StackPanel>
                     </StackPanel>
                     <TextBlock x:Name="ShownDescription" FontSize="12.5" Foreground="{StaticResource MutedBrush}"
                                TextWrapping="Wrap" Margin="0,3,0,0"/>

@@ -71,6 +71,9 @@ public partial class LookGalleryWindow : Window
     }
 
     private readonly LookGalleryRequest _request;
+
+    /// <summary>The cards as offered, less the designs of its own renamed or deleted here.</summary>
+    private List<LookChoice> _choices;
     private readonly ObservableCollection<Card> _cards = [];
     private readonly ObservableCollection<Sample> _samples = [];
     private int _focus;
@@ -80,6 +83,7 @@ public partial class LookGalleryWindow : Window
     {
         InitializeComponent();
         _request = request;
+        _choices = request.Choices.ToList();
         Title = request.Title;
 
         CardsTitle.Text = request.IsSermon ? "DISEÑOS" : "TEMAS Y PLANTILLAS";
@@ -158,6 +162,10 @@ public partial class LookGalleryWindow : Window
         ShownDescription.Text = card.Choice.Description;
         ShownOnBadge.Visibility = card.IsOn ? Visibility.Visible : Visibility.Collapsed;
         ShownHovering.Visibility = _hovered is not null && _hovered != Chosen ? Visibility.Visible : Visibility.Collapsed;
+        OwnDesignButtons.Visibility = _hovered is null && card.Choice.Kind == LookKind.OwnDesign
+                                      && OwnSermonDesignSettings.Current is not null
+            ? Visibility.Visible
+            : Visibility.Collapsed;
     }
 
     /// <summary>The button and the note at the bottom, for the card chosen.</summary>
@@ -185,7 +193,7 @@ public partial class LookGalleryWindow : Window
         LookKind.MainTheme => "La canción vuelve a seguir el tema principal.",
         LookKind.SharedTheme => "La canción usa ese tema y sigue sus cambios.",
         LookKind.Preset => "Pasa a ser el tema propio de la canción; el tema principal no cambia.",
-        LookKind.Design => "Se guarda enseguida: cambian los colores y la letra, lo escrito no se toca.",
+        LookKind.Design or LookKind.OwnDesign => "Se guarda enseguida: cambian los colores y la letra, lo escrito no se toca.",
         _ => "Vuelve a como estaba.",
     };
 
@@ -260,7 +268,7 @@ public partial class LookGalleryWindow : Window
             return;
 
         var chosen = Chosen is { } card ? _cards.IndexOf(card) : -1;
-        var looks = LookChoices.WithoutBackground(_request.Choices, WithoutBackgroundCheck.IsChecked == true);
+        var looks = LookChoices.WithoutBackground(_choices, WithoutBackgroundCheck.IsChecked == true);
         _hovered = null;
         for (var i = 0; i < _cards.Count && i < looks.Count; i++)
             _cards[i] = new Card(looks[i], _request.Backdrop);
@@ -271,5 +279,81 @@ public partial class LookGalleryWindow : Window
     }
 
     /// <summary>The card was changed here («Sin fondo»): it is not what is on, even if it is that card.</summary>
-    private bool ChangedHere(Card card) => !_request.Choices.Contains(card.Choice);
+    private bool ChangedHere(Card card) => !_choices.Contains(card.Choice);
+
+    // ── Diseños propios (tanda M) ────────────────────────────────
+
+    private void RenameOwn_Click(object sender, RoutedEventArgs e)
+    {
+        if (Chosen is not { Choice: { Kind: LookKind.OwnDesign } choice } card
+            || OwnSermonDesignSettings.Current is not { } store)
+            return;
+
+        var prompt = new TextPromptWindow("Renombrar el diseño", "Nombre nuevo del diseño:", choice.Name) { Owner = this };
+        if (prompt.ShowDialog() != true || string.IsNullOrWhiteSpace(prompt.Value) || prompt.Value == choice.Name)
+            return;
+        if (!store.Rename(choice.Name, prompt.Value))
+        {
+            MessageBox.Show(this, $"Ya tenés un diseño que se llama «{prompt.Value}». Elegí otro nombre.",
+                "Renombrar el diseño", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        Swap(card, Renamed(choice, prompt.Value.Trim()));
+    }
+
+    private void DeleteOwn_Click(object sender, RoutedEventArgs e)
+    {
+        if (Chosen is not { Choice: { Kind: LookKind.OwnDesign } choice } card
+            || OwnSermonDesignSettings.Current is not { } store)
+            return;
+
+        var reply = MessageBox.Show(this,
+            $"¿Borrar el diseño «{choice.Name}» de la galería?\n\nLos sermones que ya lo tienen puesto lo conservan.",
+            "Borrar el diseño", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (reply != MessageBoxResult.Yes || !store.Delete(choice.Name))
+            return;
+        Swap(card, null);
+    }
+
+    /// <summary>A card of a design of its own with its new name (the look it puts, too, unless it is the one saved).</summary>
+    private static LookChoice Renamed(LookChoice choice, string name)
+    {
+        var design = choice.Design! with { Name = name };
+        return choice with
+        {
+            Name = name,
+            Design = design,
+            Theme = choice.IsSaved ? choice.Theme : design.ApplyTo(choice.Theme),
+        };
+    }
+
+    /// <summary>A card renamed (or taken away, with null), here and in what «Sin fondo» starts from.</summary>
+    private void Swap(Card card, LookChoice? now)
+    {
+        var at = _cards.IndexOf(card);
+        var original = _choices.FindIndex(c => c.SameAs(card.Choice));
+        if (now is null)
+        {
+            if (original >= 0)
+                _choices.RemoveAt(original);
+            _cards.RemoveAt(at);
+            CardsList.SelectedItem = _cards.FirstOrDefault(c => c.IsOn) ?? _cards.FirstOrDefault();
+        }
+        else
+        {
+            if (original >= 0)
+            {
+                // The card comes from the list again, so it is still «the same» as the one offered.
+                _choices[original] = Renamed(_choices[original], now.Name);
+                now = LookChoices.WithoutBackground([_choices[original]], WithoutBackgroundCheck.IsChecked == true)[0];
+            }
+
+            _cards[at] = new Card(now, _request.Backdrop) { Preview = card.Preview };
+            CardsList.SelectedItem = _cards[at];
+        }
+
+        ShowLook();
+        UpdateApply();
+    }
 }

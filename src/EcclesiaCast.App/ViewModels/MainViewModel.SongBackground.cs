@@ -87,8 +87,14 @@ public sealed partial class MainViewModel
             SongHasOwnBackground = false;
             SongBackgroundPicture = null;
             SetSongCardBackdrop(null);
-            SongBackgroundLabel = "🖼 Sin fondo propio";
-            SongBackgroundHint = "Esta canción no tiene un fondo propio: se queda el que esté puesto. Clic para elegir uno de la biblioteca o usar el que está en pantalla (también: clic derecho en una imagen o video de Medios → «Usar como fondo de…»).";
+            // Tanda M: a sermon whose design (or a song whose own theme) brings
+            // a colour, a gradient or a picture says so, not «Sin fondo propio».
+            var (label, hint) = song is null
+                ? ("🖼 Sin fondo propio", string.Empty)
+                : SongBackgroundText.WithoutMedia(ResolveSongTheme(song), song.IsSermon,
+                    new Core.Themes.SongThemes(_themes, _songs).StateOf(song));
+            SongBackgroundLabel = label;
+            SongBackgroundHint = hint;
         }
     }
 

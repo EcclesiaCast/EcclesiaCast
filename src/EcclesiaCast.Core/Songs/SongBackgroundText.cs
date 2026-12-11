@@ -1,0 +1,60 @@
+using EcclesiaCast.Core.Themes;
+
+namespace EcclesiaCast.Core.Songs;
+
+/// <summary>
+/// What the button over the slides says about the background of the open
+/// song or sermon (tanda M, 11/12/2026). It used to say «Sin fondo propio»
+/// whenever no picture or video of Medios was chosen, even on a sermon whose
+/// design brings a colour or a gradient. Now it tells apart three cases: a
+/// background of Medios of its own (as before); the background of its design
+/// or its theme (a colour, a gradient or a picture), which shows while no
+/// background of Medios is on the screen; and none at all.
+/// </summary>
+public static class SongBackgroundText
+{
+    /// <summary>The kind of background a theme brings: «color», «degradé», «imagen», or null when it has none.</summary>
+    public static string? KindOf(SlideTheme theme)
+    {
+        if (theme.TransparentBackground)
+            return null;
+        if (!string.IsNullOrWhiteSpace(theme.BackgroundImagePath))
+            return "imagen";
+        if (IsClear(theme.BackgroundColor) && (theme.BackgroundColor2 is null || IsClear(theme.BackgroundColor2)))
+            return null;
+        return string.IsNullOrWhiteSpace(theme.BackgroundColor2) ? "color" : "degradé";
+    }
+
+    /// <summary>
+    /// The label and the tooltip for a song or a sermon without a background
+    /// of Medios of its own, from the theme it is drawn with.
+    /// </summary>
+    public static (string Label, string Hint) WithoutMedia(SlideTheme theme, bool isSermon, SongThemeState state)
+    {
+        var what = isSermon ? "Este sermón" : "Esta canción";
+        var choose = "Clic para elegir un fondo propio de la biblioteca o usar el que está en pantalla "
+                     + "(también: clic derecho en una imagen o video de Medios → «Usar como fondo de…»).";
+        // Only a look of its own counts: one that follows the main theme or a
+        // shared one has no background of its own, whatever that theme brings.
+        if (state != SongThemeState.Own || KindOf(theme) is not { } kind)
+        {
+            return ("🖼 Sin fondo propio",
+                $"{what} no tiene un fondo propio: se queda el que esté puesto. {choose}");
+        }
+
+        var whose = isSermon ? "del diseño" : "de su tema";
+        var source = isSermon ? "su diseño" : "su tema propio";
+        return ($"🎨 Fondo {whose}: {kind}",
+            $"{what} lleva el fondo de {source} ({kind}): se ve mientras no haya un fondo de Medios en pantalla, "
+            + $"que lo tapa. {choose}");
+    }
+
+    /// <summary>True for a colour that cannot be seen (fully transparent) or that is not a colour.</summary>
+    private static bool IsClear(string? hex)
+    {
+        hex = hex?.Trim();
+        if (string.IsNullOrEmpty(hex) || hex[0] != '#')
+            return true;
+        return hex.Length == 9 && hex[1..3] == "00";
+    }
+}

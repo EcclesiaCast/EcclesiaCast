@@ -19,7 +19,8 @@ public partial class MainViewModel
         var saved = ResolveSongTheme(song);
         var state = new SongThemes(_themes, _songs).StateOf(song);
         return song.IsSermon
-            ? LookChoices.ForSermon(saved, state == SongThemeState.FollowsMain, pending?.Design)
+            ? LookChoices.ForSermon(saved, state == SongThemeState.FollowsMain, pending?.Design,
+                OwnSermonDesignSettings.All)
             : LookChoices.ForSong(state, saved, DefaultSongTheme, _themes.GetAll(), pending);
     }
 
@@ -54,7 +55,7 @@ public partial class MainViewModel
                 NoteAction($"Usar el tema «{choice.Name}» en «{song.Title}»");
                 themes.Use(song, id);
                 break;
-            case LookKind.Design or LookKind.Preset:
+            case LookKind.Design or LookKind.OwnDesign or LookKind.Preset:
                 NoteAction(song.IsSermon
                     ? $"Cambiar el diseño del sermón «{song.Title}»"
                     : $"Poner la plantilla «{choice.Name}» en «{song.Title}»");
@@ -73,16 +74,28 @@ public partial class MainViewModel
     {
         var theme = ResolveSongTheme(song);
         var start = SermonDesign.Of(theme) ?? SermonDesigns.All[0];
-        var design = _songDesigner.EditSermonDesign(new SermonDesignRequest
+        var own = OwnSermonDesignSettings.All;
+        var isOwn = !SermonDesigns.All.Contains(start) && OwnSermonDesigns.Find(own, start) is not null;
+        var answer = _songDesigner.EditSermonDesign(new SermonDesignRequest
         {
             Title = $"Diseño del sermón «{song.Title}»",
-            Design = start,
+            Design = isOwn ? OwnSermonDesigns.Find(own, start)! : start,
             Theme = theme,
             Slides = slides,
             Backdrop = SongBackdropFor(song),
+            OwnNames = own.Select(d => d.Name).ToList(),
+            IsOwn = isOwn,
         });
-        if (design is null)
+        if (answer is null)
             return null;
+
+        var design = answer.Design;
+        if (answer.NewName is { } name && OwnSermonDesignSettings.Current is { } store)
+        {
+            // «Guardar como diseño nuevo» (tanda M): in the gallery of every sermon.
+            NoteAction($"Guardar el diseño «{name}»");
+            design = store.Add(design, name, answer.Replace);
+        }
 
         NoteAction($"Retocar el diseño del sermón «{song.Title}»");
         new SongThemes(_themes, _songs).SaveOwn(song, design.ApplyTo(theme));
@@ -161,7 +174,7 @@ public partial class MainViewModel
             ? song.IsSermon ? "Diseño del sermón actualizado." : "Tema de la canción actualizado."
             : choice.Kind switch
             {
-                LookKind.Design => $"El sermón tiene ahora el diseño «{choice.Name}».",
+                LookKind.Design or LookKind.OwnDesign => $"El sermón tiene ahora el diseño «{choice.Name}».",
                 LookKind.MainTheme => $"«{song.Title}» sigue al tema principal.",
                 LookKind.SharedTheme => $"«{song.Title}» usa ahora el tema «{choice.Name}».",
                 _ => $"«{song.Title}» tiene ahora su propio tema («{choice.Name}»).",

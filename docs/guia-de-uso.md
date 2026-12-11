@@ -138,6 +138,11 @@ Lo mismo vale para las diapositivas de un sermón.
   vez que proyectes esa canción su fondo se pone solo (le gana al **🎲 al azar
   por canción**). Si en medio de la canción cambiás el fondo a mano, se respeta
   hasta la canción siguiente. **🖼 → Quitar el fondo propio** lo saca.
+- Sin una imagen o un video propio, el botón dice qué fondo trae su look: un
+  sermón con un diseño de color o degradé dice **🎨 Fondo del diseño: degradé**
+  (o «color», o «imagen»), y una canción con tema propio con fondo, **🎨 Fondo de
+  su tema: …**. Ese fondo se ve mientras no haya un fondo de Medios en pantalla,
+  que lo tapa. Sólo si no tiene ninguno de los dos dice **🖼 Sin fondo propio**.
 
 ## Presentaciones y sermones
 
@@ -186,14 +191,25 @@ y abre el editor, ya con la diapositiva del título.
   - **El bloque que retocás:** en Puntos se elige entre **El título** y **Los
     puntos**; en Versículo, entre **El versículo** y **La cita**. Para cada uno:
     letra, tamaño, negrita, cursiva, mayúsculas, color, alineación y lugar
-    (**Arriba ↕ abajo**, **Ancho** y **Alto**).
+    (**Arriba ↕ abajo**, **Ancho** y **Alto**). En la vista grande, una línea
+    punteada marca dónde empieza y termina cada cuadro, con su nombre; el que
+    estás tocando va resaltado en amarillo. Esa línea es sólo del editor: no sale
+    en la pantalla ni en las miniaturas.
   - **Para que se destaque:** un **cuadro de color detrás** (un color
     semitransparente deja ver el fondo) y una **barra al costado** o una **raya
     debajo**, con su color.
-  - **Guardar el diseño** lo deja como diseño del sermón y lo pone en todas sus
-    diapositivas de cada tipo, sin tocar lo escrito. **Volver a «…»** deshace lo
-    que cambiaste en la ventana. En la galería aparece primero, con el nombre del
-    diseño y «(retocado)».
+  - Al terminar, dos botones (los dos lo ponen en todas las diapositivas del
+    sermón, sin tocar lo escrito):
+    - **Usar sólo en este sermón:** queda como diseño de este sermón. En la
+      galería aparece primero, con el nombre del diseño y «(retocado)».
+    - **Guardar como diseño nuevo…:** le ponés un nombre y queda en la galería de
+      **todos** los sermones, en el grupo **Tus diseños**, con su vista previa. Si
+      ya tenés uno con ese nombre, te pregunta si lo reemplaza.
+  - **Volver a «…»** deshace lo que cambiaste en la ventana.
+- **Tus diseños** (en la galería): al elegir uno aparecen **✎ Renombrar…** y
+  **🗑 Borrar**. Borrarlo lo saca de la galería; los sermones que ya lo tienen
+  puesto lo conservan. Se guardan en la biblioteca, así que entran en la copia
+  de seguridad.
 - **Restablecer diapositiva** (abajo, en el editor) devuelve la diapositiva a su
   formato: un título a título, un versículo a versículo, unos puntos a puntos,
   con los cuadros en su lugar y el diseño del sermón. Lo que escribiste queda.
@@ -624,7 +640,7 @@ galería con la canción dibujada en cada opción:
   cambia también ella; es lo que tienen todas al principio), los otros temas de
   canciones que hiciste, y **Su tema propio** si ya tiene uno.
 - **Plantillas listas:** las mismas de Temas (Clásico, Claro, Sobre video, Tercio
-  inferior, Elegante, Alto contraste, Franjas…). Elegir una la pone como **tema
+  inferior, Tercio superior (la letra en una franja arriba), Elegante, Alto contraste, Franjas…). Elegir una la pone como **tema
   propio** de la canción: el tema principal no cambia y ya no la toca.
   Vienen sin la leyenda del nombre y el autor (si la querés, Temas → Leyenda).
 - **Sin fondo** (abajo): todas las opciones sin su fondo, para la cámara o un

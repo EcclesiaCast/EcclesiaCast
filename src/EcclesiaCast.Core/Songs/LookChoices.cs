@@ -23,6 +23,9 @@ public enum LookKind
 
     /// <summary>One of the ready-made looks of the theme editor: it becomes the song's own theme.</summary>
     Preset,
+
+    /// <summary>A sermon design the church saved itself (tanda M): put like <see cref="Design"/>.</summary>
+    OwnDesign,
 }
 
 /// <summary>
@@ -56,6 +59,7 @@ public sealed record LookChoice(
     public string Group => Kind switch
     {
         LookKind.Design => "Diseños para sermones",
+        LookKind.OwnDesign => "Tus diseños",
         LookKind.Preset => "Plantillas listas",
         _ => "Tus temas",
     };
@@ -74,7 +78,7 @@ public sealed record LookChoice(
     /// </summary>
     public SlideOverride? Dress(SlideOverride? now, SlideOverride? original, string? label) => Kind switch
     {
-        LookKind.Design when Design is not null => SermonSlides.Restyle(now, label, Design),
+        LookKind.Design or LookKind.OwnDesign when Design is not null => SermonSlides.Restyle(now, label, Design),
         LookKind.AsItIs => SermonSlides.TakeLookFrom(now, original),
         _ => now,
     };
@@ -89,9 +93,12 @@ public static class LookChoices
     /// <paramref name="saved"/> is the theme it has saved; <paramref name="pending"/>
     /// the design chosen in the editor and not saved yet.
     /// </summary>
-    public static IReadOnlyList<LookChoice> ForSermon(SlideTheme saved, bool followsMain, SermonDesign? pending = null)
+    public static IReadOnlyList<LookChoice> ForSermon(
+        SlideTheme saved, bool followsMain, SermonDesign? pending = null, IReadOnlyList<SermonDesign>? own = null)
     {
+        own ??= [];
         var wearing = SermonDesign.Of(saved);
+        var wearingOwn = wearing is null || SermonDesigns.All.Contains(wearing) ? null : OwnSermonDesigns.Find(own, wearing);
         var list = new List<LookChoice>();
         if (wearing is null)
         {
@@ -102,11 +109,20 @@ public static class LookChoices
                     : "Su tema, retocado a mano",
                 saved) { IsSaved = true });
         }
-        else if (!SermonDesigns.All.Contains(wearing))
+        else if (!SermonDesigns.All.Contains(wearing) && wearingOwn is null)
         {
             // A design retouched in the sermon design editor: its own card, first.
             list.Add(new LookChoice(LookKind.AsItIs, wearing.Name,
                 "Tu diseño, retocado en el editor de diseño del sermón", saved, wearing) { IsSaved = true });
+        }
+
+        // The designs of the church's own (tanda M), before the program's.
+        foreach (var design in own)
+        {
+            var isSaved = design == wearingOwn;
+            list.Add(new LookChoice(LookKind.OwnDesign, design.Name,
+                "Tu diseño, guardado desde el editor del diseño del sermón",
+                isSaved ? saved : design.ApplyTo(saved), design) { IsSaved = isSaved });
         }
 
         foreach (var design in SermonDesigns.All)
@@ -118,7 +134,8 @@ public static class LookChoices
 
         return MarkOn(list, pending is null
             ? null
-            : c => c.Kind == LookKind.Design && c.Design is { } d && (d == pending || d.Name == pending.Name));
+            : c => c.Kind is LookKind.Design or LookKind.OwnDesign && c.Design is { } d
+                   && (d == pending || d.Name == pending.Name));
     }
 
     /// <summary>
@@ -185,7 +202,7 @@ public static class LookChoices
             if (card.Theme.TransparentBackground)
                 return card;
 
-            var retouched = card.Kind is not (LookKind.Preset or LookKind.Design);
+            var retouched = card.Kind is not (LookKind.Preset or LookKind.Design or LookKind.OwnDesign);
             if (card.Design is { } design)
             {
                 var clear = design with { Transparent = true };

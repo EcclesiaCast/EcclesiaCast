@@ -23,5 +23,5 @@ public interface ISongDesigner
     /// The sermon design editor (tanda I): the title, points and verse slides
     /// retouched one by one. The design as it was left, or null if cancelled.
     /// </summary>
-    SermonDesign? EditSermonDesign(SermonDesignRequest request);
+    SermonDesignAnswer? EditSermonDesign(SermonDesignRequest request);
 }

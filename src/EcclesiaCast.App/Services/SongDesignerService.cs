@@ -28,13 +28,13 @@ public sealed class SongDesignerService : ISongDesigner
         return window.Answer;
     }
 
-    public SermonDesign? EditSermonDesign(SermonDesignRequest request)
+    public SermonDesignAnswer? EditSermonDesign(SermonDesignRequest request)
     {
         var window = new SermonDesignWindow(request)
         {
             Owner = System.Windows.Application.Current.Windows.OfType<System.Windows.Window>().FirstOrDefault(w => w.IsActive)
                     ?? System.Windows.Application.Current.MainWindow,
         };
-        return window.ShowDialog() == true ? window.Result : null;
+        return window.ShowDialog() == true ? window.Answer : null;
     }
 }

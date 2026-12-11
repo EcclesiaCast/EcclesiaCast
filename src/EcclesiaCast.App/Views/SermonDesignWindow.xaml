@@ -206,6 +206,10 @@
                         <Border Background="{StaticResource CheckerBrush}"/>
                         <Image x:Name="BigBackdrop" Stretch="UniformToFill"/>
                         <controls:SlideView x:Name="BigView" IsHitTestVisible="False"/>
+                        <!-- Dónde empieza y termina cada cuadro (tanda M): sólo en el editor -->
+                        <Viewbox Stretch="Fill" IsHitTestVisible="False">
+                            <Canvas x:Name="BoxesCanvas" Width="1920" Height="1080"/>
+                        </Viewbox>
                         <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
                     </Grid>
                 </controls:AspectFitBox>
@@ -362,8 +366,12 @@
         <!-- ── Barra de abajo ── -->
         <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,12,0,0">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                <Button x:Name="SaveButton" Content="Guardar el diseño" Style="{StaticResource AccentButton}" Padding="22,8"
-                        IsDefault="True" Click="Save_Click"/>
+                <Button x:Name="SaveNewButton" Content="Guardar como diseño nuevo…" Style="{StaticResource DarkButton}"
+                        Padding="16,8" Margin="0,0,8,0" Click="SaveNew_Click"
+                        ToolTip="Le ponés un nombre y queda en la galería, para usarlo en cualquier sermón"/>
+                <Button x:Name="SaveButton" Content="Usar sólo en este sermón" Style="{StaticResource AccentButton}" Padding="22,8"
+                        IsDefault="True" Click="Save_Click"
+                        ToolTip="Queda como diseño de este sermón; los otros sermones no cambian"/>
                 <Button Content="Cancelar" Style="{StaticResource DarkButton}" Padding="22,8" Margin="8,0,0,0"
                         IsCancel="True" ToolTip="Cierra sin cambiar nada"/>
             </StackPanel>
@@ -371,7 +379,7 @@
                 <Button x:Name="ResetButton" Style="{StaticResource DarkButton}" Padding="14,8" Click="Reset_Click"/>
                 <TextBlock x:Name="SaveNote" Style="{StaticResource Hint}" Margin="14,0,14,0" MaxWidth="460"
                            VerticalAlignment="Center"
-                           Text="Queda como diseño de este sermón y se pone en todas sus diapositivas, sin tocar lo escrito."/>
+                           Text="Se pone en todas las diapositivas del sermón, sin tocar lo escrito. Como diseño nuevo, queda además en la galería para los otros sermones."/>
             </StackPanel>
         </DockPanel>
     </Grid>

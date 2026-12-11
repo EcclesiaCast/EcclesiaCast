@@ -35,8 +35,20 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     puntos, el versículo y la cita, la letra, el tamaño, el color, la alineación, el lugar (más
     arriba o más abajo, ancho y alto), un cuadro de color detrás y una raya al costado o debajo. Y
     para todo el sermón el fondo: un color, un degradé o **sin fondo** (para usarlo sobre la cámara
-    o un video). Lo retocado queda como diseño del sermón y se pone en todas sus diapositivas de
-    cada tipo, sin tocar lo escrito.
+    o un video). Lo retocado se pone en todas sus diapositivas de cada tipo, sin tocar lo escrito.
+    Una **línea punteada** marca en la vista grande dónde empieza y termina cada cuadro (el que
+    estás tocando, resaltado), así se ve qué cambia con el ancho, el alto o «Arriba ↕ abajo»; no
+    sale en la pantalla ni en las miniaturas.
+  - **Diseños propios:** al terminar de retocar elegís **Usar sólo en este sermón** («(retocado)»)
+    o **Guardar como diseño nuevo…**: con un nombre, queda en la galería de todos los sermones, en
+    «Tus diseños», donde se puede renombrar o borrar. Se guardan en la biblioteca y entran en la
+    copia de seguridad; borrar uno no cambia los sermones que ya lo tienen.
+  - **El botón del fondo** arriba de la grilla ya no dice «Sin fondo propio» en un sermón cuyo
+    diseño trae color o degradé: dice «🎨 Fondo del diseño: degradé» (o color, o imagen). Lo mismo
+    una canción con tema propio con fondo («🎨 Fondo de su tema: …»).
+  - **Plantilla «Tercio superior»** en Temas y en la galería de canciones: la letra en una franja
+    arriba, sin fondo y con contorno, para dejar libre la parte de abajo de la imagen. Sin la
+    leyenda del nombre y el autor, como las demás.
   - **Versículos de la Biblia:** «➕ Diapositiva» → «Versículos de la Biblia…». Escribís el pasaje
     («Juan 2:3-7»), cuántos versículos van en cada diapositiva y su formato: **el del sermón** (su
     diseño, con la cita en un cuadro aparte) o **el de la Biblia** (como se proyecta desde la

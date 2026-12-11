@@ -94,6 +94,22 @@ public sealed class SermonDesignRequest
 
     /// <summary>The sermon's own background, as in <see cref="LookGalleryRequest.Backdrop"/>.</summary>
     public System.Windows.Media.ImageSource? Backdrop { get; init; }
+
+    /// <summary>The designs of the church's own (tanda M): their names, to offer replacing one.</summary>
+    public IReadOnlyList<string> OwnNames { get; init; } = [];
+
+    /// <summary>The design retouched is one of the church's own: «Guardar como diseño nuevo» starts on its name.</summary>
+    public bool IsOwn { get; init; }
+}
+
+/// <summary>
+/// What the sermon design editor left (tanda M): the design, and whether it
+/// was saved as a design of its own for every sermon (with its name, and
+/// whether it replaces one of the same name) or only for this sermon.
+/// </summary>
+public sealed record SermonDesignAnswer(SermonDesign Design, string? NewName = null, bool Replace = false)
+{
+    public bool SaveAsNew => NewName is not null;
 }
 
 public static partial class GallerySlidesForDesign
