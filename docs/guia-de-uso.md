@@ -422,9 +422,14 @@ En la barra **MEDIOS**, abajo:
     video** de la biblioteca detrás. El video desenfocado sale de los mismos
     cuadros que ya se están dibujando: no abre un segundo reproductor.
 - **Sin fondo (F4)**, arriba, lo quita **sin sacar la letra**.
-- Con un video en pantalla aparece la **barra de reproducción**: volver al
-  principio, ±10 segundos, reproducir/pausar y una barra para moverte. Al lado
-  está el **desenfoque**, que se ajusta en vivo y queda guardado en ese medio.
+- Debajo del EN VIVO está la **barra de reproducción**, en dos filas bajas: arriba
+  **⏮** (volver al principio), **⏪ ⏩** (±10 segundos), **▶/⏸** y una barra para
+  moverte, con el tiempo; abajo el **Volumen** y **Sin sonido / Suena**. Queda
+  siempre en su lugar, **apagada (gris) mientras no hay video**, así el cuadro
+  EN VIVO no cambia de tamaño al pasar a la Biblia o a una letra. El **▾** de la
+  punta la achica a una sola fila (esconde el volumen) y **▸** lo vuelve a mostrar.
+  En la barra de medios, abajo, está el **desenfoque**, que se ajusta en vivo y
+  queda guardado en ese medio.
 - Al lado del desenfoque está el **Brillo** (de −100 a +100): menos de 0
   oscurece el medio y más de 0 lo aclara, para que resalte la letra; 0 lo deja
   como es y la **✕** vuelve a 0. A diferencia del desenfoque, queda guardado en
@@ -463,10 +468,13 @@ En la barra **MEDIOS**, abajo:
 > el mismo dos canciones seguidas. Si en medio de una canción aplicás un fondo
 > a mano, se respeta hasta la canción siguiente. Sólo entran los medios
 > marcados como *Fondo*: los de *Primer plano* taparían la letra.
-- Un video de **YouTube** recién agregado para reproducir por internet **entra sin sonido**,
-  para que nada suene de golpe: tocá **🔇 Sin sonido** debajo del EN VIVO para que suene (el
-  video lo recuerda). La copia **descargada** sí entra con sonido (salvo que la pestaña esté
-  silenciada).
+- Un video de **YouTube** recién agregado, para reproducir por internet o descargado, **entra
+  con sonido** (salvo que su pestaña esté silenciada en *Configurar…*). Los agregados antes de
+  la 1.6.1 que entraron silenciados siguen así: tocá **🔇 Sin sonido** debajo del EN VIVO para
+  que suenen (el video lo recuerda).
+- La **ventana de ▶ YouTube** para buscar abre **sin sonido**, así no suena encima de lo que se
+  proyecta. Si querés escuchar un video antes de agregarlo, tocá **🔇 Sin sonido** arriba (pasa
+  a **🔊 Con sonido**).
 - **Buscar fondos en Pixabay.** El botón **🎞 Fondos** de la barra de medios (o el menú
   Fondos → «Buscar fondos en Pixabay…») busca videos y fotos de fondo que se pueden usar
   gratis. **Dejá el mouse sobre un video** y se reproduce un poco, sin sonido, para ver cómo
@@ -793,6 +801,9 @@ todos vacíos y andan con la ventana principal adelante.
   previa se arrastra para correrlo y la ruedita hace zoom. El botón **🖼▦** de
   al lado pone el logo **de fondo**, detrás de la letra, con el desenfoque que
   le hayas puesto.
+  De fábrica viene el logo de **EcclesiaCast** (el ícono con el nombre), elegido, para que F3
+  muestre algo desde el primer día. Al actualizar llega una sola vez, si no tenías ningún logo
+  con imagen o video. Si lo borrás en *Administrar logos…*, no vuelve.
 
 - **Texto rápido**: escribí un anuncio y proyectalo al momento.
 - **Aviso al pie**: un mensaje que aparece sobre todo lo demás (ideal para

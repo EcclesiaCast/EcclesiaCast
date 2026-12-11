@@ -102,8 +102,28 @@ public sealed partial class MainViewModel
         timer.Start();
     }
 
+    private const string TransportFoldedKey = "layout.transport.folded";
+
+    /// <summary>
+    /// The video controls under LIVE down to one row (tanda Q de la 1.6.1): the
+    /// volume row goes away. They are always on show, greyed out with nothing
+    /// playing, so the LIVE box keeps its size; folding them is the operator's call.
+    /// </summary>
+    [ObservableProperty]
+    private bool _isTransportFolded;
+
+    partial void OnIsTransportFoldedChanged(bool value)
+    {
+        if (!_startingUp)
+            _settings.Set(TransportFoldedKey, value ? "1" : "0");
+    }
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void ToggleTransportFolded() => IsTransportFolded = !IsTransportFolded;
+
     private void LoadOutputVolume()
     {
+        IsTransportFolded = _settings.Get(TransportFoldedKey) == "1";
         OutputVolume = int.TryParse(_settings.Get(OutputVolumeKey), out var volume)
             ? Math.Clamp(volume, 0, 100)
             : 100;

@@ -175,6 +175,26 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   es un velo negro o blanco por encima del medio y por debajo de la letra. En la transmisión (OBS,
   vMix) no se usa: ahí los fondos no salen, y los medios que salen lo hacen solos, sin letra encima.
   El desenfoque, en cambio, sigue quedando en cada medio.
+- **Logo de EcclesiaCast de fábrica.** Todas las instalaciones traen como logo el de EcclesiaCast
+  con el nombre (el ícono y la palabra), primero en la lista y elegido, así **Logo (F3)** muestra
+  algo prolijo desde el primer día. Las que se actualizan lo reciben **una sola vez**, si no tienen
+  ningún logo propio con imagen o video (el de texto «Bienvenidos» que viene de fábrica no
+  cuenta). Si lo borrás en *Administrar logos…*, no vuelve.
+- **La ventana de YouTube arranca sin sonido.** Mientras buscás un video no suena encima de lo
+  que se proyecta. Arriba, el botón **🔇 Sin sonido** la prende (**🔊 Con sonido**) si querés
+  escuchar.
+
+### Cambiado
+
+- **Los controles del video debajo del LIVE quedan siempre en su lugar.** Antes desaparecían al
+  proyectar la Biblia o una letra sin fondo y el cuadro LIVE se agrandaba de golpe; ahora quedan
+  apagados (grises) mientras no hay video y el cuadro no cambia de tamaño. Son más bajos y ocupan
+  dos filas: arriba ⏮ ⏪ ▶/⏸ ⏩, la barra de avance y el tiempo; abajo **Volumen** y **Sin sonido**.
+  El botón **▾** de la punta achica todo a una sola fila (esconde el volumen) y **▸** lo vuelve a
+  mostrar; queda guardado. El volumen sigue andando sin video, porque es también el de la música.
+- **Un video de YouTube agregado «por internet» entra con sonido** (desde el 19/11 entraba
+  silenciado). Si su pestaña está silenciada a propósito, sigue sin sonar. Los que ya estaban
+  silenciados quedan como estaban: se les da sonido con **🔇 Sin sonido** debajo del LIVE.
 
 ### Corregido
 
