@@ -39,10 +39,10 @@ public static partial class YouTubeDownloadFiles
     /// <summary>
     /// The library entry for the file downloaded from <paramref name="online"/>:
     /// a video like any other, in <paramref name="tab"/>, that behaves like the
-    /// YouTube entry did except for the sound. The YouTube entry comes in silent
-    /// (pedido del 19/11, so nothing blares out by surprise) and the copy used to
-    /// inherit that, so a downloaded video never sounded (pedido del 9/12). A tab
-    /// silenced on purpose still silences it when it plays.
+    /// YouTube entry did except for the sound. YouTube entries came in silent
+    /// from 19/11 until tanda Q of 1.6.1, and the copy used to inherit that, so a
+    /// downloaded video never sounded (pedido del 9/12): the copy always sounds,
+    /// even from an old silent entry. A tab silenced on purpose still silences it.
     /// </summary>
     public static MediaItem LocalCopyOf(MediaItem online, string path, string tab) => new()
     {

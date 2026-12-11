@@ -68,11 +68,63 @@ public sealed partial class MainViewModel
             }
         }
 
+        // The EcclesiaCast logo with its name (tanda Q de la 1.6.1): once, when
+        // the church has no picture or video logo of its own. Deleted, it stays
+        // deleted. It comes in first and chosen, so F3 shows it.
+        if (AddDefaultLogo() is { } added)
+            keepId = added.Id;
+
         Logos.Clear();
         foreach (var logo in _logos.GetAll())
             Logos.Add(logo);
 
         SelectedLogo = Logos.FirstOrDefault(l => l.Id == keepId) ?? Logos.FirstOrDefault();
+    }
+
+    /// <summary>Where the picture of the default logo is copied: outside the program's folder, which every update replaces.</summary>
+    private static string DefaultLogoPath => Path.Combine(App.DataDir, "logos", DefaultLogo.FileName);
+
+    /// <summary>
+    /// Adds the EcclesiaCast logo when it is due (<see cref="DefaultLogo.ShouldAdd"/>).
+    /// If the picture cannot be written it is tried again next time.
+    /// </summary>
+    private Logo? AddDefaultLogo()
+    {
+        if (!string.IsNullOrEmpty(_settings.Get(DefaultLogo.OfferedKey)))
+            return null;
+
+        var existing = _logos.GetAll();
+        if (!DefaultLogo.ShouldAdd(null, existing))
+        {
+            _settings.Set(DefaultLogo.OfferedKey, "1");
+            return null;
+        }
+
+        try
+        {
+            var path = DefaultLogoPath;
+            if (!File.Exists(path))
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                var resource = Application.GetResourceStream(
+                    new Uri("pack://application:,,,/Assets/logo-ecclesiacast.png", UriKind.Absolute));
+                if (resource is null)
+                    return null;
+                using var source = resource.Stream;
+                using var target = File.Create(path);
+                source.CopyTo(target);
+            }
+
+            var logo = _logos.Save(DefaultLogo.Create(path, existing));
+            _settings.Set(DefaultLogo.OfferedKey, "1");
+            Log.Information("Logo de EcclesiaCast agregado por defecto");
+            return logo;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Log.Warning(ex, "No se pudo agregar el logo de EcclesiaCast");
+            return null;
+        }
     }
 
     partial void OnSelectedLogoChanged(Logo? value)

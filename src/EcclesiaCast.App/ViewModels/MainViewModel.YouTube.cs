@@ -95,26 +95,10 @@ public sealed partial class MainViewModel
         var openTab = SelectedMediaTab;
         const string tab = "YouTube";
 
+        // With its sound (tanda Q de la 1.6.1); named by its id until its title
+        // arrives (FillYouTubeTitlesAsync, just below).
         foreach (var id in fresh)
-        {
-            _media.Add(new MediaItem
-            {
-                // Until its title arrives (FillYouTubeTitlesAsync, just below).
-                Name = YouTubeTitles.Placeholder(id),
-                Path = YouTubeUrl.WatchUrl(id),
-                YouTubeId = id,
-                Type = MediaType.YouTube,
-                ThumbnailPath = YouTubeUrl.ThumbnailUrl(id),
-                Category = tab,
-                // Announcement videos play full screen, but they come in silent
-                // (pedido del 19/11): nothing blares out of the speakers by
-                // surprise. «🔇 Sin sonido» under EN VIVO gives it its sound,
-                // and the video remembers it.
-                Behavior = MediaBehavior.Foreground,
-                EndBehavior = VideoEndBehavior.Logo,
-                Muted = true,
-            });
-        }
+            _media.Add(YouTubeEntries.Online(id, tab));
 
         LoadMedia();
         SelectedMediaTab = tab;
