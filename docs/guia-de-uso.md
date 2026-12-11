@@ -370,10 +370,18 @@ En la barra **MEDIOS**, abajo:
 
 - Las **pestañas** (Fondos, Anuncios, Carrusel, y las que agregues con **＋**) van en
   una lista a la izquierda y organizan los medios. Con **clic derecho** sobre
-  una: **Cambiar nombre…** (sirven los emojis), **Configurar…** (todo lo de la
-  pestaña va como *fondo*, como *primer plano* o *como diga cada medio*; para
-  primer plano, «Al terminar, mostrar el logo») y **Eliminar…** (los medios
-  dejan de verse en el programa; los archivos no se borran).
+  una: **Cambiar nombre…** (sirven los emojis), **Configurar…** y **Eliminar…**
+  (los medios dejan de verse en el programa; los archivos no se borran).
+- **Configurar…** abre una ventana con dos columnas de recuadros; cada opción
+  trae una explicación corta:
+  - **Dónde va**: todo lo de la pestaña como *fondo*, como *primer plano* o
+    *como diga cada medio*; para primer plano, «Al terminar, mostrar el logo».
+  - **Sonido y transmisión**: **🔇 Silenciar los medios de la pestaña** y
+    **📡 Sale en la transmisión (OBS o vMix)**. Esta última es la misma casilla
+    «📡 en transmisión» de arriba de Medios y del clic derecho en la pestaña:
+    cambiada en un lugar, cambia en todos.
+  - **Brillo** de todos sus medios (más abajo se explica).
+  - **Carrusel** y **Presentación** (más abajo).
 - **Fondos de ejemplo.** Si en el instalador dejaste tildado «Agregar 10 fondos
   en video», la primera vez que abrís el programa aparecen en una pestaña
   **Fondos de ejemplo**: videos que se mueven en bucle, sin sonido (luces que
@@ -443,7 +451,9 @@ En la barra **MEDIOS**, abajo:
   hasta que terminan; una imagen con sus propios segundos en Propiedades usa
   esos) y con un **fundido** entre uno y otro. Al llegar al último vuelve al
   primero. Se corta cuando elegís otra cosa: una canción, otro medio o **Sin
-  fondo (F4)**. Va en primer plano porque los anuncios se leen solos: como
+  fondo (F4)**, y también con **Apagar salida (Esc)**: con la salida apagada
+  queda parado y no vuelve solo; al poner de nuevo un medio de la pestaña,
+  sigue desde ahí. Va en primer plano porque los anuncios se leen solos: como
   fondo quedarían tapados por la letra.
   - **Cualquier pestaña puede ser un carrusel**: clic derecho → **Configurar…**
     → recuadro **▶ Carrusel: pasar los medios solos**, *en orden* o *al azar*
@@ -990,7 +1000,7 @@ siempre (salvo que los destildes en la dirección general). Los anuncios los ele
 | Texto rápido | pestaña **Texto rápido**, «📡 Sale en la transmisión» |
 | Aviso al pie | pestaña **Aviso al pie**, «📡 Sale en la transmisión» |
 | Cuenta regresiva | ventana de la **cuenta regresiva**, «Dónde sale» (las opciones con transmisión) |
-| Imágenes, videos y presentaciones | barra de medios: «📡 en transmisión», una vez por pestaña (o clic derecho sobre la pestaña) |
+| Imágenes, videos y presentaciones | barra de medios: «📡 en transmisión», una vez por pestaña (o clic derecho sobre la pestaña, también en «Configurar…») |
 
 - La casilla vale apenas la tocás, aunque la cosa ya esté en pantalla, y queda
   guardada. La de la cuenta regresiva vale al proyectar o con «Cambiar sin

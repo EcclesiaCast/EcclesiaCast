@@ -10,12 +10,13 @@ namespace EcclesiaCast.App.Views;
 /// </summary>
 public partial class MediaTabRuleWindow : Window
 {
-    public MediaTabRuleWindow(string tab, MediaTabRule current, bool presentation = false)
+    public MediaTabRuleWindow(string tab, MediaTabRule current, bool presentation = false, bool stream = false)
     {
         InitializeComponent();
         // On the small screen of a notebook it scrolls instead of going off the bottom.
         MaxHeight = SystemParameters.WorkArea.Height - 20;
         PresentationCheck.IsChecked = presentation;
+        StreamCheck.IsChecked = stream;
         TransitionCombo.SelectedIndex = (int)current.Transition;
         FillTransitionLengths(current.TransitionMs);
         Title = $"Configurar «{tab}»";
@@ -89,6 +90,9 @@ public partial class MediaTabRuleWindow : Window
     /// <summary>Whether the tab opens as a presentation in the central grid.</summary>
     public bool Presentation { get; private set; }
 
+    /// <summary>Whether its media go out on OBS / vMix (the 📡 of the tab).</summary>
+    public bool Stream { get; private set; }
+
     /// <summary>The logo at the end only makes sense for a foreground.</summary>
     private void Mode_Changed(object sender, RoutedEventArgs e)
     {
@@ -125,6 +129,7 @@ public partial class MediaTabRuleWindow : Window
                 : MediaTabRule.DefaultTransitionMs,
             MediaTabRule.ClampBrightness((int)Math.Round(BrightnessField.Value)));
         Presentation = PresentationCheck.IsChecked == true;
+        Stream = StreamCheck.IsChecked == true;
         DialogResult = true;
     }
 }

@@ -165,6 +165,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - **Animación entre un medio y el siguiente**, elegida en esa misma ventana: ninguna (corte),
     fundido, deslizar o acercar suave, y cuánto dura (de 0,3 a 3 segundos). Funciona igual con
     imágenes y con videos. Con «bajo rendimiento» prendido es un corte, para no cargar la máquina.
+  - **Con «Apagar salida» (Esc) el carrusel se para.** Ya no vuelve solo con el siguiente al
+    cumplirse el tiempo de la imagen: queda parado hasta que pongas de nuevo un medio de la pestaña,
+    y desde ahí sigue. Lo mismo si proyectás otra cosa o sacás el fondo (F4).
+- **La ventana «Configurar…» de cada pestaña de medios, ordenada.** Clic derecho en la pestaña →
+  **Configurar…**: ahora en dos columnas de recuadros, sin barra para desplazarse (entra en una
+  pantalla de 1366×768). A la izquierda, **Dónde va** (fondo, primer plano o como diga cada medio),
+  **Sonido y transmisión** y **Brillo**; a la derecha, **Carrusel** y **Presentación**. Cada opción
+  trae una explicación corta. Se suma **«📡 Sale en la transmisión (OBS o vMix)»**, que es la misma
+  casilla «📡 en transmisión» de arriba de Medios y del clic derecho en la pestaña: lo que cambies
+  en un lugar se ve en los otros.
 - **Brillo de los medios, por pestaña**, para que resalte la letra. Abajo de Medios, al lado del
   desenfoque, **«Brillo − 0 + ✕»**: menos de 0 oscurece el medio que está en pantalla y más de 0 lo
   aclara (de −100 a +100). Queda guardado en la **pestaña**, no en el medio: todos los medios de

@@ -364,6 +364,13 @@ public sealed partial class MainViewModel
         _ => "fundido",
     };
 
+    /// <summary>Whether the tab of <paramref name="media"/> is a carrusel with something to show (draws nothing).</summary>
+    private bool IsSlideshowOf(MediaItem media) =>
+        TabRule(media.Category).IsSlideshow
+        && !IsPresentationTab(media.Category)
+        && _allMedia.Any(m => string.Equals(m.Category, media.Category, StringComparison.OrdinalIgnoreCase)
+                              && m.Type is MediaType.Image or MediaType.Video);
+
     /// <summary>Goes on with the slideshow of the tab of <paramref name="finished"/>; false when it is not one.</summary>
     private bool GoToNextInSlideshow(MediaItem finished)
     {
@@ -716,10 +723,19 @@ public sealed partial class MainViewModel
             return;
 
         var presentation = IsPresentationTab(tab);
-        if (_mediaInspector.EditTabRule(tab, TabRule(tab), ref presentation) is not { } rule)
+        var stream = IsStreamTab(tab);
+        if (_mediaInspector.EditTabRule(tab, TabRule(tab), ref presentation, ref stream) is not { } rule)
             return;
 
         SaveMediaTabRule(tab, rule);
+
+        // «📡 Sale en la transmisión» is the same switch as the box above the
+        // media and the tab's right-click menu: one setting, three places.
+        if (stream != IsStreamTab(tab))
+        {
+            SetStreamTab(tab, stream);
+            SyncMediaTabOptions();
+        }
         if (presentation != IsPresentationTab(tab))
         {
             SetPresentationTab(tab, presentation);
@@ -1412,30 +1428,71 @@ public sealed partial class MainViewModel
     {
         StopAfterImageTimer();
         NoteAction($"Pasar de la imagen «{item.Name}» a lo que sigue");
-        if (item.EndBehavior == VideoEndBehavior.NextMedia && GoToNextMedia(item))
+        FollowUp(item, isImage: true);
+    }
+
+    /// <summary>
+    /// What follows a media that ran out (see <see cref="AfterMedia"/>). With
+    /// the output off nothing follows: the carrusel stops until a media is put
+    /// on again, instead of coming back by itself with the next one and
+    /// turning the output on.
+    /// </summary>
+    private void FollowUp(MediaItem media, bool isImage)
+    {
+        var next = AfterMedia.Decide(
+            IsProjecting,
+            isImage,
+            media.EndBehavior,
+            () => NamedNext(media) is not null,
+            () => IsSlideshowOf(media),
+            () => IsContinuousTab(media.Category) && NextInTab(media) is not null);
+
+        if (next == MediaFollowUp.NamedNext && GoToNextMedia(media))
             return;
 
-        if (GoToNextInSlideshow(item))
+        if (next == MediaFollowUp.SlideshowNext && GoToNextInSlideshow(media))
             return;
 
-        if (item.EndBehavior == VideoEndBehavior.Logo)
+        if (next == MediaFollowUp.ContinuousNext && NextInTab(media) is { } following)
         {
-            _presentation.SetBackground(null);
-            if (!IsLogoActive)
-                _presentation.ToggleLogo();
-            StatusText = $"\"{item.Name}\" terminó → logo.";
+            ApplyBackground(following);
+            StatusText = $"Reproducción continua en «{media.Category}» → {following.Name}.";
+            return;
         }
-        else
+
+        switch (next)
         {
-            ClearBackground();
+            case MediaFollowUp.Logo:
+                _presentation.SetBackground(null);
+                if (!IsLogoActive)
+                    _presentation.ToggleLogo();
+                StatusText = $"\"{media.Name}\" terminó → logo.";
+                break;
+            case MediaFollowUp.TakeOff:
+                ClearBackground();
+                break;
+            case MediaFollowUp.Nothing when !IsProjecting:
+                StatusText = IsSlideshowOf(media)
+                    ? $"Carrusel «{media.Category}» parado: la salida está apagada. Poné un medio para que siga."
+                    : $"\"{media.Name}\" terminó con la salida apagada.";
+                break;
+            default:
+                if (!isImage)
+                    StatusText = $"\"{media.Name}\" terminó.";
+                break;
         }
     }
+
+    /// <summary>The media named in the Propiedades of <paramref name="media"/> as its next one, if it is still there.</summary>
+    private MediaItem? NamedNext(MediaItem media) =>
+        media.NextMediaId is int id && id != media.Id
+            ? _allMedia.FirstOrDefault(m => m.Id == id)
+            : null;
 
     /// <summary>Puts on the media that follows <paramref name="media"/>; false when none is chosen or it is gone.</summary>
     private bool GoToNextMedia(MediaItem media)
     {
-        if (media.NextMediaId is not int id || id == media.Id
-            || _allMedia.FirstOrDefault(m => m.Id == id) is not { } next)
+        if (NamedNext(media) is not { } next)
             return false;
 
         ApplyBackground(next);
@@ -1502,36 +1559,9 @@ public sealed partial class MainViewModel
     /// <summary>A non-looping video finished: honour its end behaviour.</summary>
     private void OnProjectedVideoEnded()
     {
-        var background = _presentation.Background;
-        if (background is null || background.EndBehavior == VideoEndBehavior.Loop)
-            return;
-
-        // A media that names what follows it goes there before anything else.
-        if (background.EndBehavior == VideoEndBehavior.NextMedia && GoToNextMedia(background))
-            return;
-
-        // A slideshow tab goes on with its next picture or video, in order or at random.
-        if (GoToNextInSlideshow(background))
-            return;
-
-        // The tab plays through: hand over to the next item in it.
-        if (IsContinuousTab(background.Category) && NextInTab(background) is { } next)
-        {
-            ApplyBackground(next);
-            StatusText = $"Reproducción continua en «{background.Category}» → {next.Name}.";
-            return;
-        }
-
-        if (background.EndBehavior == VideoEndBehavior.Logo)
-        {
-            _presentation.SetBackground(null);
-            if (!IsLogoActive)
-                _presentation.ToggleLogo();
-            StatusText = $"\"{background.Name}\" terminó → logo.";
-        }
-        else
-        {
-            StatusText = $"\"{background.Name}\" terminó.";
-        }
+        // In order: the media its Propiedades name, the carrusel of its tab,
+        // the tab that plays through, the logo; nothing with the output off.
+        if (_presentation.Background is { EndBehavior: not VideoEndBehavior.Loop } background)
+            FollowUp(background, isImage: false);
     }
 }
