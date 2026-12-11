@@ -621,6 +621,8 @@ details p { color: var(--suave); padding-right: 2rem; }
   width: 100%; margin-top: .8rem; padding: .6em .8em; border: 1px solid var(--linea); border-radius: 10px;
   background: var(--fondo); color: var(--suave); font: inherit; font-size: .9rem; text-align: center;
 }
+.cartel-celular .cartel-aca { margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linea); font-size: .9rem; text-align: center; }
+.cartel-aca a { color: var(--texto); font-weight: 700; }
 .cartel-cerrar { position: absolute; top: .7rem; right: .7rem; margin: 0; }
 .cartel-cerrar button {
   display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px;

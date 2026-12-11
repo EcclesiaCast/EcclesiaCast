@@ -15,7 +15,9 @@
 
   // ?ref=celular: cuando lo abra en la compu, el contador muestra que llegó así.
   var enlace = 'https://ecclesiacast.org/?ref=celular';
-  var mensaje = 'EcclesiaCast, el programa gratis para proyectar en la iglesia. Bajalo en la compu (Windows): ' + enlace;
+  var datoTamano = document.querySelector('[data-release="size"]');
+  var tamano = datoTamano ? datoTamano.textContent.trim() : '';
+  var mensaje ='EcclesiaCast, el programa gratis para proyectar en la iglesia. Bajalo en la compu (Windows): ' + enlace;
 
   function contar(ruta, titulo) {
     if (window.goatcounter && window.goatcounter.count)
@@ -41,8 +43,15 @@
         : '<a class="boton boton-hueco cartel-correo" href="mailto:?subject=' + encodeURIComponent('EcclesiaCast para la compu') + '&body=' + encodeURIComponent(mensaje) + '">Por correo</a>') +
       '<button type="button" class="boton boton-hueco cartel-copiar">Copiar enlace</button>' +
     '</div>' +
-    '<input class="cartel-enlace" type="text" readonly value="' + enlace + '" aria-label="Enlace para abrir en la compu">';
+    '<input class="cartel-enlace" type="text" readonly value="' + enlace + '" aria-label="Enlace para abrir en la compu">' +
+    '<p class="cartel-aca">¿Preferís bajarlo en el celular y pasarlo a la compu con un cable o un pendrive? ' +
+      '<a class="cartel-bajar-aca" href="' + botones[0].href + '">Bajar el instalador acá' +
+      (tamano ? ' (' + tamano + ')' : '') + '</a></p>';
   document.body.appendChild(cartel);
+
+  cartel.querySelector('.cartel-bajar-aca').addEventListener('click', function () {
+    contar('descargar-en-celular', 'Bajó el instalador en el celular');
+  });
 
   cartel.querySelector('.cartel-whatsapp').addEventListener('click', function () {
     contar('mandar-whatsapp', 'Se lo mandó por WhatsApp');
