@@ -1,6 +1,7 @@
 <Window x:Class="EcclesiaCast.App.Views.MediaTabRuleWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:EcclesiaCast.App.Controls"
         Width="470" SizeToContent="Height"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
@@ -50,6 +51,16 @@
                   Foreground="White" FontSize="12"/>
         <TextBlock Style="{StaticResource Hint}"
                    Text="Los videos de esta pestaña se proyectan sin sonido, aunque en sus Propiedades lo tengan prendido. Se nota en la pestaña con un 🔇."/>
+
+        <!-- Brillo (tanda O de la 1.6.1) -->
+        <StackPanel Orientation="Horizontal" Margin="22,14,0,0">
+            <TextBlock Text="Brillo de todos sus medios" FontSize="12" Foreground="White" VerticalAlignment="Center"
+                       Margin="0,0,8,0"/>
+            <controls:NumericField x:Name="BrightnessField" Minimum="-100" Maximum="100" Step="10" Decimals="0"
+                                   AutomationProperties.Name="Brillo de todos los medios de la pestaña"/>
+        </StackPanel>
+        <TextBlock Style="{StaticResource Hint}"
+                   Text="Menos de 0 los oscurece y más de 0 los aclara, para que resalte la letra (por ejemplo −30 para los fondos). 0 = como son. También se cambia en vivo con «Brillo», abajo de Medios."/>
 
         <!-- El carrusel, en un recuadro aparte para que se vea que es otra cosa -->
         <Border Margin="0,18,0,0" Padding="12,10,12,12" CornerRadius="6"

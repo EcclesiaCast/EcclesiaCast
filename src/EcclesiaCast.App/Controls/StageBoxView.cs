@@ -292,6 +292,7 @@ public sealed class StageBoxView : Border
         Bind(view, ProjectedView.BackgroundMediaProperty, nameof(ProjectionViewModel.Background), vm);
         Bind(view, ProjectedView.FillMediaProperty, nameof(ProjectionViewModel.BackgroundFill), vm);
         Bind(view, ProjectedView.BackgroundBlurProperty, nameof(ProjectionViewModel.BackgroundBlur), vm);
+        Bind(view, ProjectedView.BackgroundBrightnessProperty, nameof(ProjectionViewModel.BackgroundBrightness), vm);
         Bind(view, ProjectedView.LiveVideoFrameProperty, nameof(ProjectionViewModel.LiveFrame), vm);
         Bind(view, ProjectedView.LogoProperty, nameof(ProjectionViewModel.ActiveLogo), vm);
 

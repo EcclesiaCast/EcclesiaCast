@@ -701,6 +701,9 @@ public sealed partial class MainViewModel
         if (Math.Abs(BackgroundBlur - blur) > 0.01)
             BackgroundBlur = blur;
 
+        // And the brightness of its tab (darker «Fondos», say).
+        SyncBackgroundBrightness();
+
         SyncPlaybackTimer();
     }
 }

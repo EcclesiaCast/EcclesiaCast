@@ -37,6 +37,20 @@ public sealed class SlideThumbnail : Border
         DependencyProperty.Register(nameof(Backdrop), typeof(ImageSource), typeof(SlideThumbnail),
             new PropertyMetadata(null, (d, _) => ((SlideThumbnail)d).QueueRender()));
 
+    /// <summary>
+    /// «Brillo» of the tab of <see cref="Backdrop"/>, −100 to +100: the same
+    /// black or white veil the screen draws over it.
+    /// </summary>
+    public static readonly DependencyProperty BackdropBrightnessProperty =
+        DependencyProperty.Register(nameof(BackdropBrightness), typeof(double), typeof(SlideThumbnail),
+            new PropertyMetadata(0d, (d, _) => ((SlideThumbnail)d).QueueRender()));
+
+    public double BackdropBrightness
+    {
+        get => (double)GetValue(BackdropBrightnessProperty);
+        set => SetValue(BackdropBrightnessProperty, value);
+    }
+
     public SlideContent? Slide
     {
         get => (SlideContent?)GetValue(SlideProperty);
@@ -190,6 +204,16 @@ public sealed class SlideThumbnail : Border
             : picture is null ? NoBackground : DefaultBackground;
         if (picture is not null)
             _canvas.Children.Add(new Image { Source = picture, Stretch = Stretch.UniformToFill });
+        if (Backdrop is not null && EcclesiaCast.Core.Media.MediaTabRule.VeilOpacity(BackdropBrightness) > 0.001)
+        {
+            _canvas.Children.Add(new Rectangle
+            {
+                Width = CanvasWidth,
+                Height = CanvasHeight,
+                Fill = BackdropBrightness < 0 ? Brushes.Black : Brushes.White,
+                Opacity = EcclesiaCast.Core.Media.MediaTabRule.VeilOpacity(BackdropBrightness),
+            });
+        }
         if (theme.BackgroundDim > 0)
             _canvas.Children.Add(new Rectangle { Fill = Brushes.Black, Opacity = Math.Clamp(theme.BackgroundDim, 0, 1) });
 

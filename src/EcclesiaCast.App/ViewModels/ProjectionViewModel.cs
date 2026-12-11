@@ -38,6 +38,14 @@ public sealed partial class ProjectionViewModel : ObservableObject
     private double _backgroundBlur;
 
     /// <summary>
+    /// Brightness of the media on screen, −100 (darker) to +100 (lighter):
+    /// the «Brillo» of the rule of its tab, set by the main window (which
+    /// reads the settings), drawn as a veil over the media and under the text.
+    /// </summary>
+    [ObservableProperty]
+    private double _backgroundBrightness;
+
+    /// <summary>
     /// The picture the projector is drawing right now, shared with the
     /// operator's Live panel so the video moves there too. Null for images,
     /// for YouTube and when nothing is playing.

@@ -63,8 +63,33 @@ public sealed record MediaTabRule(
     MediaSlideshow Slideshow = MediaSlideshow.Off,
     int SlideSeconds = MediaTabRule.DefaultSlideSeconds,
     MediaTransition Transition = MediaTransition.Fade,
-    int TransitionMs = MediaTabRule.DefaultTransitionMs)
+    int TransitionMs = MediaTabRule.DefaultTransitionMs,
+    int Brightness = 0)
 {
+    /// <summary>
+    /// Brightness of every media of the tab on the output, from −100 (black)
+    /// to +100 (white); 0 leaves it as it is. Meant to be drawn as a black or
+    /// white veil over the media and under the text, so it works for videos too.
+    /// </summary>
+    public const int MinBrightness = -100;
+
+    public const int MaxBrightness = 100;
+
+    public static int ClampBrightness(int value) => Math.Clamp(value, MinBrightness, MaxBrightness);
+
+    /// <summary>
+    /// How opaque the veil is at the far end: a little of the media always
+    /// shows through, so −100 is very dark but never a plain black screen.
+    /// </summary>
+    public const double MaxVeilOpacity = 0.9;
+
+    /// <summary>
+    /// The opacity of the veil for <paramref name="brightness"/>: black below
+    /// zero, white above, nothing at zero.
+    /// </summary>
+    public static double VeilOpacity(double brightness) =>
+        Math.Abs(Math.Clamp(brightness, MinBrightness, MaxBrightness)) / MaxBrightness * MaxVeilOpacity;
+
     public const int DefaultSlideSeconds = 10;
 
     public const int MaxSlideSeconds = 3600;
@@ -156,6 +181,9 @@ public sealed record MediaTabRule(
             mode += $"+fx-{TransitionName(Transition)}+fxms{TransitionMs}";
         }
 
+        if (Brightness != 0)
+            mode += $"+bright{ClampBrightness(Brightness)}";
+
         return mode;
     }
 
@@ -206,6 +234,12 @@ public sealed record MediaTabRule(
         if (fxms is not null && int.TryParse(fxms.AsSpan(4), out var parsedMs))
             transitionMs = ClampTransitionMs(parsedMs);
 
+        // Saved before there was a brightness: as it is.
+        var brightness = 0;
+        var bright = extras.FirstOrDefault(e => e.StartsWith("bright", StringComparison.Ordinal));
+        if (bright is not null && int.TryParse(bright.AsSpan(6), out var parsedBright))
+            brightness = ClampBrightness(parsedBright);
+
         return new MediaTabRule(
             mode.Value,
             mode == MediaTabMode.Foreground && extras.Contains("logo"),
@@ -213,7 +247,8 @@ public sealed record MediaTabRule(
             slideshow,
             seconds,
             transition,
-            transitionMs);
+            transitionMs,
+            brightness);
     }
 
     private static string TransitionName(MediaTransition transition) => transition switch

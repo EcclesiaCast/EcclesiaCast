@@ -425,6 +425,15 @@ En la barra **MEDIOS**, abajo:
 - Con un video en pantalla aparece la **barra de reproducción**: volver al
   principio, ±10 segundos, reproducir/pausar y una barra para moverte. Al lado
   está el **desenfoque**, que se ajusta en vivo y queda guardado en ese medio.
+- Al lado del desenfoque está el **Brillo** (de −100 a +100): menos de 0
+  oscurece el medio y más de 0 lo aclara, para que resalte la letra; 0 lo deja
+  como es y la **✕** vuelve a 0. A diferencia del desenfoque, queda guardado en
+  la **pestaña**: todos sus medios salen con ese brillo (por ejemplo, «Fondos»
+  en −30). También se pone en clic derecho en la pestaña → **Configurar…** →
+  «Brillo de todos sus medios». Se ve igual en imágenes, videos y YouTube, en
+  la vista previa y en las tarjetas de la grilla. No aparece cuando el fondo
+  es un logo o una página web en vivo, que no son de ninguna pestaña. En la
+  transmisión no se aplica.
 - **▶▶ continua** hace que la pestaña funcione como playlist: al terminar un
   video arranca el siguiente, y al final vuelve al primero. Ideal para dejar un
   bucle de avisos antes de la reunión.

@@ -2210,7 +2210,8 @@
                                                                      1.6.1): los mismos cortes de renglón y el fondo -->
                                                                 <controls:SlideThumbnail x:Name="cardSlide"
                                                                                          Slide="{Binding Slide}"
-                                                                                         Backdrop="{Binding DataContext.SlideCardBackdrop, ElementName=SlideGrid}"/>
+                                                                                         Backdrop="{Binding DataContext.SlideCardBackdrop, ElementName=SlideGrid}"
+                                                                                         BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"/>
                                                                 <!-- Las tarjetas de capítulo anterior/siguiente: sólo el texto -->
                                                                 <TextBlock x:Name="cardText" Text="{Binding PreviewText}" Margin="9"
                                                                            Visibility="Collapsed"
@@ -2423,6 +2424,7 @@
                                      anuncio en primer plano sale al proyectar la diapositiva -->
                                 <controls:ProjectedView Slide="{Binding PreviewShownSlide}"
                                                         BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                                        BackgroundBrightness="{Binding Projection.BackgroundBrightness}"
                                                         Logo="{Binding Projection.ActiveLogo}"
                                                         Visibility="{Binding PreviewIsNext, Converter={StaticResource BoolToVis}}">
                                     <!-- Un medio elegido con «Ver antes de proyectar» va primero (tanda 9);
@@ -2527,6 +2529,7 @@
                                                     BackgroundMedia="{Binding Projection.Background}"
                                                     FillMedia="{Binding Projection.BackgroundFill}"
                                                     BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                                    BackgroundBrightness="{Binding Projection.BackgroundBrightness}"
                                                     LiveVideoFrame="{Binding Projection.LiveFrame}"
                                                     LogoVideoFrame="{Binding Projection.LiveLogoFrame}"
                                                     Logo="{Binding Projection.ActiveLogo}"/>
@@ -3705,6 +3708,23 @@
                                     Style="{StaticResource DarkButton}"
                                     Command="{Binding ClearBlurCommand}"
                                     ToolTip="Volver el fondo nítido"/>
+                        </StackPanel>
+
+                        <!-- Brillo (tanda O de la 1.6.1): queda en la pestaña del medio,
+                             no en el medio, así todos los de «Fondos» salen igual -->
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                                    Margin="14,0,0,0"
+                                    Visibility="{Binding CanSetBrightness, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Brillo" FontSize="11" VerticalAlignment="Center"
+                                       Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0"/>
+                            <controls:NumericField Minimum="-100" Maximum="100" Step="10" Decimals="0"
+                                                   Value="{Binding BackgroundBrightness}"
+                                                   AutomationProperties.Name="Brillo de los medios de la pestaña"
+                                                   ToolTip="Oscurece (menos) o aclara (más) el medio para que resalte la letra. 0 = como es. Queda guardado en la pestaña: todos sus medios salen con este brillo."/>
+                            <Button Content="✕" FontSize="11" Padding="7,3" Margin="4,0,0,0"
+                                    Style="{StaticResource DarkButton}"
+                                    Command="{Binding ClearBrightnessCommand}"
+                                    ToolTip="Volver al brillo de siempre (0) en esta pestaña"/>
                         </StackPanel>
 
                         <!-- Sonido del video en pantalla: los videos entran sin sonido -->
