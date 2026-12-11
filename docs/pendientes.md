@@ -745,6 +745,8 @@ Con una copia de la biblioteca (la real no cambió) y la grabación del 13/11:
 - [x] **Botón «Donar» con PayPal** (28/10/2026). **Hecho el 30/10/2026:** el enlace es
       <https://paypal.me/ecclesiacast> (cargado en `AppInfo.DonateUrl` y en la
       web; sale con la próxima versión) y Alexis ya vinculó su tarjeta para retirar.
+      **11/12/2026:** el programa abre `ecclesiacast.org/#donar` (PayPal Business con link de
+      pago + Mercado Pago).
       **Antes, el lado del programa:**
       Ayuda → «Colaborar con EcclesiaCast…» y una línea en «Acerca de», que
       **no aparecen mientras `AppInfo.DonateUrl`

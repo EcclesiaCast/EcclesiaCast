@@ -12,11 +12,12 @@ public static class AppInfo
             ?.InformationalVersion.Split('+')[0] ?? "?";
 
     /// <summary>
-    /// The page where people can chip in (the PayPal link). Empty until Alexis
-    /// creates it: while it is empty the «Colaborar» entries stay hidden, so
+    /// The page where people can chip in: the «Donar» block of the website,
+    /// which lists every option (PayPal, Mercado Pago), so new options need no
+    /// program update. While it is empty the «Colaborar» entries stay hidden, so
     /// there is never a button that leads nowhere.
     /// </summary>
-    public const string DonateUrl = "https://paypal.me/ecclesiacast";
+    public const string DonateUrl = "https://ecclesiacast.org/#donar";
 
     /// <summary>
     /// The pack of extra backgrounds, an asset of a GitHub release that is not a

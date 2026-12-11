@@ -232,6 +232,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **Un video de YouTube agregado «por internet» entra con sonido** (desde el 19/11 entraba
   silenciado). Si su pestaña está silenciada a propósito, sigue sin sonar. Los que ya estaban
   silenciados quedan como estaban: se les da sonido con **🔇 Sin sonido** debajo del LIVE.
+- **«Colaborar con EcclesiaCast…» abre la parte de donar de la página web**, con todas las formas
+  de donar: PayPal desde cualquier país y Mercado Pago desde Uruguay.
 
 ### Corregido
 
