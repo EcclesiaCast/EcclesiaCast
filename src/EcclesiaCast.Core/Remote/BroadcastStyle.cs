@@ -262,22 +262,30 @@ public sealed record BroadcastStyle
     }
 }
 
-/// <summary>The three designs, one per layer of the stream, and where each one is saved.</summary>
+/// <summary>The designs, one per layer of the stream (the sermons' since 1.6.1), and where each one is saved.</summary>
 public sealed record BroadcastStyles(BroadcastStyle Bible, BroadcastStyle Songs, BroadcastStyle Announcements)
 {
+    /// <summary>The design of the sermons; the factory one until it is saved.</summary>
+    public BroadcastStyle Sermons { get; init; } = BroadcastStyle.Default(OutputChannel.Sermons);
+
     public static BroadcastStyles Default => new(
         BroadcastStyle.Default(OutputChannel.Bible),
         BroadcastStyle.Default(OutputChannel.Songs),
         BroadcastStyle.Default(OutputChannel.Announcements));
 
-    /// <summary>Setting that holds the style of a layer: «broadcast.style.biblia», «…canciones», «…anuncios».</summary>
+    /// <summary>The layers that have a design of their own, in the order of the window.</summary>
+    public static IReadOnlyList<OutputChannel> Layers { get; } =
+        [OutputChannel.Bible, OutputChannel.Songs, OutputChannel.Sermons, OutputChannel.Announcements];
+
+    /// <summary>Setting that holds the style of a layer: «broadcast.style.biblia», «…canciones», «…sermones», «…anuncios».</summary>
     public static string SettingKey(OutputChannel channel) =>
-        "broadcast.style." + (channel == OutputChannel.All ? "anuncios" : OutputChannels.Name(channel));
+        "broadcast.style." + (channel is OutputChannel.All or OutputChannel.Plates ? "anuncios" : OutputChannels.Name(channel));
 
     public BroadcastStyle For(OutputChannel channel) => channel switch
     {
         OutputChannel.Bible => Bible,
         OutputChannel.Songs => Songs,
+        OutputChannel.Sermons => Sermons,
         _ => Announcements,
     };
 
@@ -285,12 +293,16 @@ public sealed record BroadcastStyles(BroadcastStyle Bible, BroadcastStyle Songs,
     {
         OutputChannel.Bible => this with { Bible = style },
         OutputChannel.Songs => this with { Songs = style },
+        OutputChannel.Sermons => this with { Sermons = style },
         _ => this with { Announcements = style },
     };
 
-    /// <summary>Reads the three saved designs; the factory one for any that was never saved.</summary>
+    /// <summary>Reads the saved designs; the factory one for any that was never saved.</summary>
     public static BroadcastStyles Load(ISettingsStore settings) => new(
         BroadcastStyle.Parse(settings.Get(SettingKey(OutputChannel.Bible)), OutputChannel.Bible),
         BroadcastStyle.Parse(settings.Get(SettingKey(OutputChannel.Songs)), OutputChannel.Songs),
-        BroadcastStyle.Parse(settings.Get(SettingKey(OutputChannel.Announcements)), OutputChannel.Announcements));
+        BroadcastStyle.Parse(settings.Get(SettingKey(OutputChannel.Announcements)), OutputChannel.Announcements))
+    {
+        Sermons = BroadcastStyle.Parse(settings.Get(SettingKey(OutputChannel.Sermons)), OutputChannel.Sermons),
+    };
 }

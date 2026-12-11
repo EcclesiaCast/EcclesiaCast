@@ -46,7 +46,10 @@ public sealed partial class MainViewModel
         if (PreviewBeforeProject)
             ShowBeforeProjecting(item.Index);
         else
+        {
             GoLiveSlide(item.Index);
+            RememberLiveVerse(item.Index);
+        }
     }
 
     private void OpenJumpChapter(BibleReference chapter)
@@ -109,7 +112,10 @@ public sealed partial class MainViewModel
 
             default:
                 if (!CurrentPlaylistItemIsMedia)
+                {
                     GoLiveSlide(target);
+                    RememberLiveVerseAfterDwell();
+                }
                 return;
         }
     }
@@ -195,7 +201,10 @@ public sealed partial class MainViewModel
                     ? (direction > 0 ? projectable[0].Index : projectable[^1].Index)
                     : null);
             if (landing is int index)
+            {
                 GoLiveSlide(index);
+                RememberLiveVerseAfterDwell();
+            }
         }
 
         StatusText = $"Playlist: {item.Caption}";
@@ -249,6 +258,9 @@ public sealed partial class MainViewModel
             Log.Debug("GoLiveSlide({Index}) fuera de rango (slides: {Count})", index, Slides.Count);
             return;
         }
+
+        // Whatever goes up now, the verse waiting to enter the history is gone.
+        _verseDwellTimer?.Stop();
 
         var item = Slides[index];
 
@@ -308,6 +320,7 @@ public sealed partial class MainViewModel
         _liveSlideOrigin = item.Verses is not null ? SlideOrigin.Bible
             : item.SectionId != 0 ? SlideOrigin.Song
             : SlideOrigin.None;
+        _liveIsSermon = item.SectionId != 0 && SelectedSong?.IsSermon == true;
         _textLiveTitle = GridTitle;
         _presentation.GoLive(item.Slide);
         SyncHighlightBox();
@@ -687,6 +700,9 @@ public sealed partial class MainViewModel
         var blur = _presentation.Background?.Blur ?? 0;
         if (Math.Abs(BackgroundBlur - blur) > 0.01)
             BackgroundBlur = blur;
+
+        // And the brightness of its tab (darker «Fondos», say).
+        SyncBackgroundBrightness();
 
         SyncPlaybackTimer();
     }

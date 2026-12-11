@@ -111,6 +111,20 @@ public partial class ProjectedView : UserControl
         DependencyProperty.Register(nameof(BackgroundBlur), typeof(double), typeof(ProjectedView),
             new PropertyMetadata(0d, (d, e) => ((ProjectedView)d).ApplyBlur((double)e.NewValue)));
 
+    /// <summary>
+    /// Brightness of the media, −100 (darker) to +100 (lighter), as the rule
+    /// of its tab says: a veil over the media and under the text.
+    /// </summary>
+    public static readonly DependencyProperty BackgroundBrightnessProperty =
+        DependencyProperty.Register(nameof(BackgroundBrightness), typeof(double), typeof(ProjectedView),
+            new PropertyMetadata(0d, (d, e) => BrightnessVeil.Apply(((ProjectedView)d).MediaVeil, (double)e.NewValue)));
+
+    public double BackgroundBrightness
+    {
+        get => (double)GetValue(BackgroundBrightnessProperty);
+        set => SetValue(BackgroundBrightnessProperty, value);
+    }
+
     private string? _lastImagePath;
 
     /// <summary>Bumped on every change of background: the answer of an older read must be ignored.</summary>
@@ -444,6 +458,15 @@ public partial class ProjectedView : UserControl
             return;
         }
 
+        // A picture from the internet is downloaded first, the same way.
+        if (path is not null && WebPictures.IsWeb(path)
+            && path != _lastImagePath && path != _loadFailedPath && WebPictures.Get(path) is null)
+        {
+            _loadPending = true;
+            _ = LoadWebThenShow(path, loadVersion);
+            return;
+        }
+
         // The fill on screen now is about to change: it is kept for the old
         // picture, which may stay underneath while the new one fades in.
         NoteOutgoingFill();
@@ -472,7 +495,11 @@ public partial class ProjectedView : UserControl
                 var previousMedia = _shownMedia;
 
                 BitmapImage bitmap;
-                if (!isRemote && stamp != 0)
+                if (isRemote)
+                {
+                    bitmap = WebPictures.Get(path) ?? throw new IOException("No se pudo bajar la imagen");
+                }
+                else if (stamp != 0)
                 {
                     // Already read (on another thread, or ahead of time) in nearly
                     // every case; if not, it is read here as it always was.
@@ -492,9 +519,6 @@ public partial class ProjectedView : UserControl
                     if (changedOnDisk)
                         bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
                     bitmap.EndInit();
-                    // A remote poster (YouTube) is still downloading here, and
-                    // freezing it would throw and drop us into the black fallback.
-                    // WPF fills the Image in once the download finishes.
                     if (bitmap.CanFreeze)
                         bitmap.Freeze();
                 }
@@ -826,6 +850,17 @@ public partial class ProjectedView : UserControl
         ApplyLiveVideo();
     }
 
+
+    private async Task LoadWebThenShow(string url, int loadVersion)
+    {
+        var arrived = await WebPictures.LoadAsync(url) is not null;
+        if (loadVersion != _loadVersion)
+            return;
+
+        if (!arrived)
+            _loadFailedPath = url;
+        OnBackgroundChanged();
+    }
 
     private static BitmapImage? LoadBitmap(string? path)
     {

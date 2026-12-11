@@ -53,7 +53,7 @@ public sealed partial class MainViewModel
 
     private const string MediaTabsKey = "media.tabs";
 
-    private static string RuleKey(string tab) => $"media.tab.{tab.ToLowerInvariant()}.rule";
+    private static string RuleKey(string tab) => MediaTabRule.SettingKey(tab);
 
     /// <summary>What the tab decides for its media (everything a foreground, say); each media's own setting when it decides nothing.</summary>
     private MediaTabRule TabRule(string? tab) =>
@@ -88,10 +88,36 @@ public sealed partial class MainViewModel
     [ObservableProperty]
     private HashSet<string> _onTopMediaTabs = new(StringComparer.OrdinalIgnoreCase);
 
-    private void RefreshOnTopMediaTabs() =>
+    private void RefreshOnTopMediaTabs()
+    {
         OnTopMediaTabs = new HashSet<string>(
             MediaTabs.Where(t => IsPresentationTab(t) || TabRule(t).Mode == MediaTabMode.Foreground),
             StringComparer.OrdinalIgnoreCase);
+        SlideshowMediaTabs = new HashSet<string>(
+            MediaTabs.Where(t => !IsPresentationTab(t) && TabRule(t).IsSlideshow),
+            StringComparer.OrdinalIgnoreCase);
+        UpdateMediaEmptyHint();
+    }
+
+    /// <summary>
+    /// Names of the tabs that pass their media by themselves (a carrusel): the
+    /// list of tabs shows a ▶ on each. Replaced, never edited, like <see cref="MutedMediaTabs"/>.
+    /// </summary>
+    [ObservableProperty]
+    private HashSet<string> _slideshowMediaTabs = new(StringComparer.OrdinalIgnoreCase);
+
+    private const string PlainEmptyHint = "Agregá imágenes o videos con 📥 y aplicalos con un clic.";
+
+    /// <summary>What an empty tab says: a carrusel explains how it starts.</summary>
+    [ObservableProperty]
+    private string _mediaEmptyHint = PlainEmptyHint;
+
+    private void UpdateMediaEmptyHint() =>
+        MediaEmptyHint = SlideshowMediaTabs.Contains(SelectedMediaTab ?? string.Empty)
+            ? "▶ Esta pestaña es un carrusel: arrastrá acá imágenes y videos (o agregalos con 📥) "
+              + "y hacé clic en uno para empezar. Después pasan solos, uno tras otro; para cambiar "
+              + "los segundos o la animación: clic derecho en la pestaña → Configurar…"
+            : PlainEmptyHint;
 
     /// <summary>True when everything in the tab goes on top of everything.</summary>
     public bool IsOnTopMediaTab(string? tab) =>
@@ -119,6 +145,10 @@ public sealed partial class MainViewModel
             && _allMedia.FirstOrDefault(m => m.Id == onScreen.Id) is { } original
             && string.Equals(original.Category, tab, StringComparison.OrdinalIgnoreCase))
             _presentation.RefreshBackground(Resolved(original).Clone(), ResolveFill(original));
+
+        // A brightness changed from «Configurar…» shows on the screen at once.
+        SyncBackgroundBrightness();
+        RefreshSlideCardBrightness();
     }
 
     /// <summary>Right click on a tab → «Silenciar la pestaña» / «Quitar el silencio».</summary>
@@ -265,7 +295,7 @@ public sealed partial class MainViewModel
 
     private void ApplyRandomBackgroundForSong()
     {
-        if (!RandomBackgroundPerSong || SelectedSong is not { } song)
+        if (!RandomBackgroundPerSong || SelectedSong is not { IsSermon: false } song)
             return;
 
         if (song.Id == _randomBackgroundSongId)
@@ -326,14 +356,41 @@ public sealed partial class MainViewModel
         return pool[(index + 1) % pool.Count];
     }
 
+    private static string TransitionWord(MediaTransition transition) => transition switch
+    {
+        MediaTransition.None => "corte directo",
+        MediaTransition.Slide => "deslizamiento",
+        MediaTransition.Zoom => "acercamiento suave",
+        _ => "fundido",
+    };
+
+    /// <summary>Whether the tab of <paramref name="media"/> is a carrusel with something to show (draws nothing).</summary>
+    private bool IsSlideshowOf(MediaItem media) =>
+        TabRule(media.Category).IsSlideshow
+        && !IsPresentationTab(media.Category)
+        && _allMedia.Any(m => string.Equals(m.Category, media.Category, StringComparison.OrdinalIgnoreCase)
+                              && m.Type is MediaType.Image or MediaType.Video);
+
     /// <summary>Goes on with the slideshow of the tab of <paramref name="finished"/>; false when it is not one.</summary>
     private bool GoToNextInSlideshow(MediaItem finished)
     {
         if (NextInSlideshow(finished) is not { } next)
             return false;
 
-        ApplyBackground(next);
-        StatusText = $"Presentación de «{finished.Category}» → {next.Name}.";
+        // The screen animates this change as the tab says (fundido,
+        // deslizar…); any other change keeps the usual fade.
+        var rule = TabRule(finished.Category);
+        Projection.PrepareMediaTransition(rule.Transition, TimeSpan.FromMilliseconds(rule.TransitionMs));
+        try
+        {
+            ApplyBackground(next);
+        }
+        finally
+        {
+            Projection.PrepareMediaTransition(MediaTransition.None, TimeSpan.Zero);
+        }
+
+        StatusText = $"Carrusel «{finished.Category}» → {next.Name}.";
         return true;
     }
 
@@ -389,6 +446,10 @@ public sealed partial class MainViewModel
         var keepTab = selectTab ?? SelectedMediaTab;
         var saved = MediaTabNames.Deserialize(_settings.Get(MediaTabsKey));
         var tabs = MediaTabNames.Merge(saved, _allMedia.Select(m => m.Category));
+        // «Carrusel» comes once, in new libraries and in the ones updated to
+        // this version; a tab already called so is not touched, and a deleted
+        // one does not come back.
+        CarouselTab.AddOnce(tabs, _settings);
         MediaTabs.Clear();
         foreach (var tab in tabs)
             MediaTabs.Add(tab);
@@ -411,6 +472,7 @@ public sealed partial class MainViewModel
     {
         FilterMediaByTab();
         SyncMediaTabOptions();
+        UpdateMediaEmptyHint();
     }
 
     /// <summary>
@@ -661,10 +723,19 @@ public sealed partial class MainViewModel
             return;
 
         var presentation = IsPresentationTab(tab);
-        if (_mediaInspector.EditTabRule(tab, TabRule(tab), ref presentation) is not { } rule)
+        var stream = IsStreamTab(tab);
+        if (_mediaInspector.EditTabRule(tab, TabRule(tab), ref presentation, ref stream) is not { } rule)
             return;
 
         SaveMediaTabRule(tab, rule);
+
+        // «📡 Sale en la transmisión» is the same switch as the box above the
+        // media and the tab's right-click menu: one setting, three places.
+        if (stream != IsStreamTab(tab))
+        {
+            SetStreamTab(tab, stream);
+            SyncMediaTabOptions();
+        }
         if (presentation != IsPresentationTab(tab))
         {
             SetPresentationTab(tab, presentation);
@@ -678,8 +749,9 @@ public sealed partial class MainViewModel
         _slideshowBag.Reset();
         if (rule.IsSlideshow)
         {
-            StatusText = $"«{tab}» es una presentación {(rule.Slideshow == MediaSlideshow.Random ? "al azar" : "continua")}: "
-                + $"clic en un medio para empezar; las imágenes duran {rule.SlideSeconds} s (o lo que digan sus Propiedades).";
+            StatusText = $"▶ «{tab}» es un carrusel {(rule.Slideshow == MediaSlideshow.Random ? "al azar" : "en orden")}: "
+                + $"clic en un medio para empezar; las imágenes duran {rule.SlideSeconds} s (o lo que digan sus Propiedades)"
+                + $", con {TransitionWord(rule.Transition)} entre uno y otro.";
             return;
         }
 
@@ -1356,30 +1428,71 @@ public sealed partial class MainViewModel
     {
         StopAfterImageTimer();
         NoteAction($"Pasar de la imagen «{item.Name}» a lo que sigue");
-        if (item.EndBehavior == VideoEndBehavior.NextMedia && GoToNextMedia(item))
+        FollowUp(item, isImage: true);
+    }
+
+    /// <summary>
+    /// What follows a media that ran out (see <see cref="AfterMedia"/>). With
+    /// the output off nothing follows: the carrusel stops until a media is put
+    /// on again, instead of coming back by itself with the next one and
+    /// turning the output on.
+    /// </summary>
+    private void FollowUp(MediaItem media, bool isImage)
+    {
+        var next = AfterMedia.Decide(
+            IsProjecting,
+            isImage,
+            media.EndBehavior,
+            () => NamedNext(media) is not null,
+            () => IsSlideshowOf(media),
+            () => IsContinuousTab(media.Category) && NextInTab(media) is not null);
+
+        if (next == MediaFollowUp.NamedNext && GoToNextMedia(media))
             return;
 
-        if (GoToNextInSlideshow(item))
+        if (next == MediaFollowUp.SlideshowNext && GoToNextInSlideshow(media))
             return;
 
-        if (item.EndBehavior == VideoEndBehavior.Logo)
+        if (next == MediaFollowUp.ContinuousNext && NextInTab(media) is { } following)
         {
-            _presentation.SetBackground(null);
-            if (!IsLogoActive)
-                _presentation.ToggleLogo();
-            StatusText = $"\"{item.Name}\" terminó → logo.";
+            ApplyBackground(following);
+            StatusText = $"Reproducción continua en «{media.Category}» → {following.Name}.";
+            return;
         }
-        else
+
+        switch (next)
         {
-            ClearBackground();
+            case MediaFollowUp.Logo:
+                _presentation.SetBackground(null);
+                if (!IsLogoActive)
+                    _presentation.ToggleLogo();
+                StatusText = $"\"{media.Name}\" terminó → logo.";
+                break;
+            case MediaFollowUp.TakeOff:
+                ClearBackground();
+                break;
+            case MediaFollowUp.Nothing when !IsProjecting:
+                StatusText = IsSlideshowOf(media)
+                    ? $"Carrusel «{media.Category}» parado: la salida está apagada. Poné un medio para que siga."
+                    : $"\"{media.Name}\" terminó con la salida apagada.";
+                break;
+            default:
+                if (!isImage)
+                    StatusText = $"\"{media.Name}\" terminó.";
+                break;
         }
     }
+
+    /// <summary>The media named in the Propiedades of <paramref name="media"/> as its next one, if it is still there.</summary>
+    private MediaItem? NamedNext(MediaItem media) =>
+        media.NextMediaId is int id && id != media.Id
+            ? _allMedia.FirstOrDefault(m => m.Id == id)
+            : null;
 
     /// <summary>Puts on the media that follows <paramref name="media"/>; false when none is chosen or it is gone.</summary>
     private bool GoToNextMedia(MediaItem media)
     {
-        if (media.NextMediaId is not int id || id == media.Id
-            || _allMedia.FirstOrDefault(m => m.Id == id) is not { } next)
+        if (NamedNext(media) is not { } next)
             return false;
 
         ApplyBackground(next);
@@ -1446,36 +1559,9 @@ public sealed partial class MainViewModel
     /// <summary>A non-looping video finished: honour its end behaviour.</summary>
     private void OnProjectedVideoEnded()
     {
-        var background = _presentation.Background;
-        if (background is null || background.EndBehavior == VideoEndBehavior.Loop)
-            return;
-
-        // A media that names what follows it goes there before anything else.
-        if (background.EndBehavior == VideoEndBehavior.NextMedia && GoToNextMedia(background))
-            return;
-
-        // A slideshow tab goes on with its next picture or video, in order or at random.
-        if (GoToNextInSlideshow(background))
-            return;
-
-        // The tab plays through: hand over to the next item in it.
-        if (IsContinuousTab(background.Category) && NextInTab(background) is { } next)
-        {
-            ApplyBackground(next);
-            StatusText = $"Reproducción continua en «{background.Category}» → {next.Name}.";
-            return;
-        }
-
-        if (background.EndBehavior == VideoEndBehavior.Logo)
-        {
-            _presentation.SetBackground(null);
-            if (!IsLogoActive)
-                _presentation.ToggleLogo();
-            StatusText = $"\"{background.Name}\" terminó → logo.";
-        }
-        else
-        {
-            StatusText = $"\"{background.Name}\" terminó.";
-        }
+        // In order: the media its Propiedades name, the carrusel of its tab,
+        // the tab that plays through, the logo; nothing with the output off.
+        if (_presentation.Background is { EndBehavior: not VideoEndBehavior.Loop } background)
+            FollowUp(background, isImage: false);
     }
 }

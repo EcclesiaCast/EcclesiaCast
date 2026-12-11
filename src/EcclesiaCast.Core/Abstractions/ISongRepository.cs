@@ -12,7 +12,7 @@ public interface ISongRepository
 
     Song? Get(int id);
 
-    /// <summary>Id and title of every song, without their lyrics: the cheap way to ask whether a title is taken.</summary>
+    /// <summary>Id and title of every song (not the sermons), without their lyrics: the cheap way to ask whether a title is taken.</summary>
     IReadOnlyList<SongTitle> GetTitles();
 
     /// <summary>Inserts (Id 0) or updates a song, replacing its sections.</summary>
@@ -45,6 +45,12 @@ public interface ISongRepository
 
     /// <summary>Gives a song a background of its own (a media id), or takes it away (null).</summary>
     void SetBackground(int songId, int? mediaId);
+
+    /// <summary>
+    /// Gives a song a background of its own of colour or gradient (as
+    /// <see cref="Themes.BackgroundFill.Format"/> writes it), or takes it away (null).
+    /// </summary>
+    void SetBackgroundFill(int songId, string? fill);
 
     /// <summary>
     /// Notes that a song went on the projector. Called every time a slide of

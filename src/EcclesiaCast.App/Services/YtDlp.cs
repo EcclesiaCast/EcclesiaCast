@@ -355,10 +355,14 @@ public static partial class YtDlp
             "-P", targetFolder,
             "-o", "%(title)s [%(id)s].%(ext)s",
         };
-        if (!audioOnly && HasFfmpeg())
+        if (!audioOnly && FindFfmpeg() is { } ffmpeg)
         {
             arguments.Add("--merge-output-format");
             arguments.Add("mp4");
+            // The same ffmpeg found here: if yt-dlp missed it, it would leave the
+            // picture and the sound in two files and hand back the silent one.
+            arguments.Add("--ffmpeg-location");
+            arguments.Add(ffmpeg);
         }
 
         if (FindRuntime() is { } runtime)

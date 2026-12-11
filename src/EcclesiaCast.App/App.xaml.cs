@@ -139,6 +139,12 @@ public partial class App : Application
         using (var db = new AppDbContext(dbPath))
             db.Database.Migrate();
 
+        // A copy made on another computer may point at pictures and videos
+        // that are not here (an old copy without its files, or tabs left out
+        // of it): say so now, while nothing is showing them yet.
+        if (restore.Restored)
+            BackupDialogService.FindMissingFiles(dbPath, afterRestore: true);
+
         // Temas iniciales (Canciones y Biblia) en la primera ejecución.
         // What has been in the trash for more than 30 days goes for good.
         var purgeLimit = EcclesiaCast.Core.Songs.TrashPolicy.PurgeLimit(DateTime.UtcNow);
@@ -221,8 +227,10 @@ public partial class App : Application
         TransitionSettings.Load(settings);
         BroadcastStyleSettings.Load(settings);
         BroadcastTransitionSettings.Load(settings);
+        GeneralOutputSettings.Load(settings);
         FloatingOutputSettings.Load(settings);
         NamePlateStyleSettings.Load(settings);
+        OwnSermonDesignSettings.Load(settings);
         mainWindow.AttachLayoutPersistence(settings);
 
         // How much the program is used, and whether the last run ended badly:
@@ -242,6 +250,9 @@ public partial class App : Application
         mainWindow.ContentRendered += async (_, _) =>
         {
             splash.Close();
+
+            if (DiskSpaceWarning.Check() is { } lowSpace)
+                Notice.Show(lowSpace, "Queda poco espacio en el disco", NoticeKind.Warning);
 
             // Once, the first time the program ever opens.
             var firstRun = OneTimeNotice.ShouldShow(settings, AboutSeenKey);

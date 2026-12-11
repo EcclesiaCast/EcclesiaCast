@@ -28,6 +28,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- El logo de EcclesiaCast con el nombre: el logo por defecto (tanda Q de la 1.6.1) -->
+    <Resource Include="Assets\logo-ecclesiacast.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\EcclesiaCast.Core\EcclesiaCast.Core.csproj" />
     <ProjectReference Include="..\EcclesiaCast.Data\EcclesiaCast.Data.csproj" />
   </ItemGroup>

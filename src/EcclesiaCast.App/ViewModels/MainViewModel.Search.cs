@@ -46,7 +46,7 @@ public sealed partial class MainViewModel
     {
         switch (hit.Kind)
         {
-            case SearchHitKind.Song when Songs.FirstOrDefault(s => s.Id == hit.Id) is { } song:
+            case SearchHitKind.Song when FindInLibrary(hit.Id) is { } song:
                 SetTabFromNavigation(false);
                 SelectedSong = song;
                 StatusText = $"«{song.Title}» cargada. Doble clic o Enter para proyectar.";
@@ -93,7 +93,7 @@ public sealed partial class MainViewModel
             var rank = SongMatchRank(song, query);
             hits.Add(new SearchHit(
                 SearchHitKind.Song, song.Id, "♪", song.Title,
-                rank >= 3 ? "En la letra" : string.IsNullOrWhiteSpace(song.Artist) ? "Canción" : song.Artist));
+                song.IsSermon ? "Sermón" : rank >= 3 ? "En la letra" : string.IsNullOrWhiteSpace(song.Artist) ? "Canción" : song.Artist));
         }
 
         // Every installed version is searched, and each result says which one
@@ -180,6 +180,23 @@ public sealed partial class MainViewModel
 
     [RelayCommand]
     private void RestoreBackup() => _backup.RestoreBackup();
+
+    /// <summary>
+    /// Pictures, videos or music the library points at but that are not where
+    /// it says: after a copy from another computer, or files moved to another
+    /// folder. Found by name in a folder the operator picks.
+    /// </summary>
+    [RelayCommand]
+    private void FindMissingFiles()
+    {
+        if (!_backup.FindMissingFiles())
+            return;
+
+        LoadMedia(SelectedMediaTab);
+        LoadLogos(SelectedLogo?.Id);
+        LoadAudioTracks();
+        StatusText = "Se encontraron archivos que faltaban.";
+    }
 
     [RelayCommand]
     private void OpenLogos()

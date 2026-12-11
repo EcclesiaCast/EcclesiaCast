@@ -16,7 +16,11 @@
          mismo; en la ventana flotante («En una ventana») Stage queda con la forma
          elegida, centrada, y lo que sobra son bandas negras. -->
     <Grid x:Name="Frame" Background="Black" SizeChanged="Frame_SizeChanged">
-    <Grid x:Name="Stage">
+    <Grid x:Name="Stage" ClipToBounds="True">
+        <!-- Todo lo que se proyecta. Sólo se mueve en un paso de un carrusel con
+             «Deslizar»: entra desde la derecha mientras la foto del medio
+             anterior (CarouselSnapshot) se va por la izquierda. -->
+        <Grid x:Name="MediaLayers">
         <!-- Relleno: se ve donde el fondo no llega (zoom hacia afuera, un
              tamaño fijo más chico, o barras por la proporción) -->
         <Rectangle x:Name="FillColorLayer" Visibility="Collapsed"/>
@@ -51,6 +55,14 @@
                                 Logo="{Binding ActiveLogo}"
                                 IsLiveOutput="True"
                                 AnimateTransitions="True"/>
+        </Grid>
+
+        <!-- Carrusel: una foto de la pantalla tomada justo antes de pasar al
+             medio siguiente, que se funde, se desliza o se acerca encima del
+             nuevo. Es una imagen quieta: anima igual sobre imágenes y videos
+             (el video de LibVLC no hace falta tocarlo). -->
+        <Image x:Name="CarouselSnapshot" Visibility="Collapsed" IsHitTestVisible="False"
+               Stretch="Fill" RenderTransformOrigin="0.5,0.5"/>
 
         <!-- Cortina negra: al apagar la salida se funde por encima de todo
              antes de cerrar la ventana (Proyección → Transiciones…) -->

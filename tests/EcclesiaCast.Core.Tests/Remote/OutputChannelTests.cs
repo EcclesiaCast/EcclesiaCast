@@ -12,6 +12,7 @@ public class OutputChannelTests
     [InlineData("/salida/canciones", OutputChannel.Songs)]
     [InlineData("/salida/anuncios", OutputChannel.Announcements)]
     [InlineData("/salida/placas", OutputChannel.Plates)]
+    [InlineData("/salida/sermones", OutputChannel.Sermons)]
     [InlineData("/SALIDA/Biblia/", OutputChannel.Bible)]
     [InlineData("/salida/biblia?pin=1234", OutputChannel.Bible)]
     public void Every_page_of_the_stream_belongs_to_its_channel(string path, OutputChannel expected)
@@ -100,6 +101,7 @@ public class OutputChannelTests
     [InlineData(OutputChannel.Bible, false, true)]
     [InlineData(OutputChannel.Songs, false, true)]
     [InlineData(OutputChannel.Announcements, false, true)]
+    [InlineData(OutputChannel.Sermons, false, true)]
     public void A_page_either_draws_the_plate_or_keeps_its_words_back_under_it(
         OutputChannel channel, bool draws, bool covered)
     {

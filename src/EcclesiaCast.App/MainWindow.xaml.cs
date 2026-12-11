@@ -44,6 +44,7 @@ public partial class MainWindow : Window
             vm.IsOutputMerged = !_outputSplit;
             vm.MediaSelectionChanged += (_, _) => RefreshMediaSelectionVisuals();
             vm.LyricsMatchFocused += (_, slide) => BringSlideIntoView(slide);
+            vm.SlideFocusRequested += (_, slide) => FocusSlideCard(slide);
             vm.MultiviewRequested += (_, _) => OpenMultiview(vm);
 
             // The grid of the Bible scrolls to the book picked or typed.
@@ -167,22 +168,67 @@ public partial class MainWindow : Window
         if (ReadDouble(LayoutMediaKey) is double media)
             _mediaHeight = media;
         RestoreOutputHeights();
+        RestoreMediaTabsWidth();
         RestoreLayoutOptions();
         RestoreUiMode();
 
-        if (settings.Get(LayoutWindowKey)?.Split(';') is [var w, var h, var state]
-            && double.TryParse(w, out var width) && double.TryParse(h, out var height))
-        {
-            Width = Math.Max(MinWidth, width);
-            Height = Math.Max(MinHeight, height);
-            if (state == "max")
-                WindowState = WindowState.Maximized;
-        }
+        FitToScreen(settings.Get(LayoutWindowKey));
 
         Closing += (_, _) => SaveLayout();
 
         // After the layout is saved, so a long answer cannot lose it.
         Closing += (_, _) => Services.FeedbackCoordinator.AskOnClosing(this);
+    }
+
+    /// <summary>
+    /// Maximized, unless the operator left it not maximized last time: then at
+    /// that size and place, if they still fit (see <see cref="Core.Displays.WindowStart"/>).
+    /// </summary>
+    private void FitToScreen(string? saved)
+    {
+        var area = SystemParameters.WorkArea;
+        var start = Core.Displays.WindowStart.For(
+            saved, Width, Height, MinWidth, MinHeight,
+            new Core.Displays.WindowArea(area.Left, area.Top, area.Width, area.Height),
+            ScreensInWpfUnits());
+        var fit = start.Fit;
+        MinWidth = fit.MinWidth;
+        MinHeight = fit.MinHeight;
+        Width = fit.Width;
+        Height = fit.Height;
+        if (start is { Left: double left, Top: double top })
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = left;
+            Top = top;
+        }
+        if (fit.Maximize)
+            WindowState = WindowState.Maximized;
+    }
+
+    /// <summary>
+    /// The working area of every monitor, in the units of <see cref="Window.Left"/>.
+    /// Windows gives pixels; the main screen's scaling turns them into WPF units.
+    /// </summary>
+    private static List<Core.Displays.WindowArea> ScreensInWpfUnits()
+    {
+        try
+        {
+            var primary = System.Windows.Forms.Screen.PrimaryScreen;
+            var scale = primary is null || SystemParameters.WorkArea.Width <= 0
+                ? 1.0
+                : primary.WorkingArea.Width / SystemParameters.WorkArea.Width;
+            return System.Windows.Forms.Screen.AllScreens
+                .Select(s => new Core.Displays.WindowArea(
+                    s.WorkingArea.Left / scale, s.WorkingArea.Top / scale,
+                    s.WorkingArea.Width / scale, s.WorkingArea.Height / scale))
+                .ToList();
+        }
+        catch
+        {
+            var area = SystemParameters.WorkArea;
+            return [new(area.Left, area.Top, area.Width, area.Height)];
+        }
     }
 
     private double? ReadDouble(string key) =>
@@ -203,10 +249,13 @@ public partial class MainWindow : Window
             _settings.Set(LayoutMediaKey, _mediaHeight.ToString("0"));
             SaveOutputHeights();
 
-            var size = WindowState == WindowState.Maximized
-                ? $"{RestoreBounds.Width:0};{RestoreBounds.Height:0};max"
-                : $"{Width:0};{Height:0};normal";
-            _settings.Set(LayoutWindowKey, size);
+            // Minimized counts as "not maximized" at the size and place it had; RestoreBounds
+            // holds them while the window is not Normal.
+            var bounds = WindowState == WindowState.Normal
+                ? new Rect(Left, Top, Width, Height)
+                : RestoreBounds;
+            _settings.Set(LayoutWindowKey, Core.Displays.WindowStart.Format(
+                bounds.Width, bounds.Height, WindowState == WindowState.Maximized, bounds.Left, bounds.Top));
         }
         catch
         {
@@ -607,6 +656,33 @@ public partial class MainWindow : Window
         e.Handled = true;
     }
 
+    /// <summary>
+    /// Supr on a song (or a sermon, same list) asks to send it to the trash,
+    /// like right click → Eliminar (tanda K). Only with the focus on the list:
+    /// typing in the search box above, the key never gets here.
+    /// </summary>
+    private void SongsList_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Delete || Keyboard.Modifiers != ModifierKeys.None || e.IsRepeat
+            || e.OriginalSource is not (ListBoxItem or ListBox)
+            || DataContext is not MainViewModel vm
+            || SongsList.SelectedItem is not Song song)
+            return;
+
+        e.Handled = true;
+        var index = SongsList.SelectedIndex;
+        vm.DeleteSongForCommand.Execute(song);
+
+        // The one below takes its place, so Supr can go on down the list; if
+        // the question was answered «No», the same one stays.
+        if (SongsList.SelectedItem is null && SongsList.Items.Count > 0)
+        {
+            SongsList.SelectedIndex = Math.Min(index, SongsList.Items.Count - 1);
+            if (SongsList.ItemContainerGenerator.ContainerFromIndex(SongsList.SelectedIndex) is ListBoxItem row)
+                row.Focus();
+        }
+    }
+
     // ── Arrastrar canciones a la playlist ────────────────────────
 
     private Point? _songDragStart;
@@ -770,7 +846,8 @@ public partial class MainWindow : Window
     /// A press that travels a few pixels becomes a drag, like the song list's:
     /// a plain click still applies the media. Dragging one of the picked cards
     /// takes all the picked ones; any other takes just itself. It can be
-    /// dropped on the playlist (into the exact place) or on another tab.
+    /// dropped on the playlist (into the exact place), on another tab, or in
+    /// another place of the same bar to change the order (tanda S de la 1.6.1).
     /// </summary>
     private void MediaCard_PreviewMouseMove(object sender, MouseEventArgs e)
     {
@@ -789,16 +866,108 @@ public partial class MainWindow : Window
         _mediaDragStart = null;
         var data = new DataObject(typeof(MediaItem), media);
         data.SetData(typeof(MediaItem[]), vm.MediaTargets(media).ToArray());
+
+        // Inside the bar: a copy of the card under the mouse and a bar in the
+        // gap where it will land, like the slides grid.
+        var layer = AdornerLayer.GetAdornerLayer(MediaScroll);
+        _mediaDragAdorner = new SlideDragAdorner(MediaScroll, card, (Brush)FindResource("AccentBrush"));
+        layer?.Add(_mediaDragAdorner);
+        card.Opacity = 0.35;
         try
         {
             DragDrop.DoDragDrop(card, data, DragDropEffects.Copy | DragDropEffects.Move);
         }
         finally
         {
+            card.Opacity = 1;
+            layer?.Remove(_mediaDragAdorner);
+            _mediaDragAdorner = null;
             _mediaDragItem = null;
             PlaylistDropLine.Visibility = Visibility.Collapsed;
             ClearTabDropHighlights();
         }
+    }
+
+    private SlideDragAdorner? _mediaDragAdorner;
+
+    /// <summary>
+    /// The cards being dragged when they all belong to the tab that is open:
+    /// only then can they be dropped in another place of the bar. Files from
+    /// Explorer are left to <see cref="MediaPanel_DragOver"/>.
+    /// </summary>
+    private IReadOnlyList<MediaItem>? MediaReorderDrag(DragEventArgs e) =>
+        DataContext is MainViewModel vm
+        && DraggedMediaList(e) is { Count: > 0 } media
+        && media.All(m => string.Equals(m.Category, vm.SelectedMediaTab, StringComparison.OrdinalIgnoreCase))
+            ? media
+            : null;
+
+    private void MediaScroll_DragOver(object sender, DragEventArgs e)
+    {
+        if (MediaReorderDrag(e) is null)
+        {
+            _mediaDragAdorner?.Update(null, null);
+            return;
+        }
+
+        e.Handled = true;
+        e.Effects = DragDropEffects.Move;
+        var pointer = e.GetPosition(MediaScroll);
+        _mediaDragAdorner?.Update(pointer, MediaDropGap(e)?.Bar);
+
+        // Near the top or bottom edge the bar scrolls, so a card can be carried
+        // to a place that is not in sight.
+        const double edge = 28;
+        if (pointer.Y < edge)
+            MediaScroll.ScrollToVerticalOffset(MediaScroll.VerticalOffset - 10);
+        else if (pointer.Y > MediaScroll.ActualHeight - edge)
+            MediaScroll.ScrollToVerticalOffset(MediaScroll.VerticalOffset + 10);
+    }
+
+    private void MediaScroll_DragLeave(object sender, DragEventArgs e) =>
+        _mediaDragAdorner?.Update(null, null);
+
+    private void MediaScroll_Drop(object sender, DragEventArgs e)
+    {
+        _mediaDragAdorner?.Update(null, null);
+        if (MediaReorderDrag(e) is not { } media)
+            return;
+
+        e.Handled = true;
+        if (DataContext is MainViewModel vm && MediaDropGap(e) is { } gap)
+            vm.MoveMediaWithinTab(media, gap.Index);
+    }
+
+    /// <summary>
+    /// The gap the dragged cards would fall into: before the card under the
+    /// pointer on its left half, after it on the right half, after the last
+    /// card on empty space. Also where to draw the bar that marks it, in the
+    /// bar's scroll viewer coordinates.
+    /// </summary>
+    private (int Index, Rect Bar)? MediaDropGap(DragEventArgs e)
+    {
+        var count = MediaCards.Items.Count;
+        if (count == 0)
+            return null;
+
+        var index = count - 1;
+        var after = true;
+        if (e.OriginalSource is DependencyObject source
+            && ItemsControl.ContainerFromElement(MediaCards, source) is FrameworkElement hovered)
+        {
+            index = MediaCards.ItemContainerGenerator.IndexFromContainer(hovered);
+            after = e.GetPosition(hovered).X > hovered.ActualWidth / 2;
+        }
+
+        if (index < 0 || MediaCards.ItemContainerGenerator.ContainerFromIndex(index) is not FrameworkElement container)
+            return null;
+
+        // The cards carry a 6 px side margin, so the edge of the container is
+        // the middle of the gap between two cards.
+        var topLeft = container.TranslatePoint(new Point(0, 0), MediaScroll);
+        var x = after ? topLeft.X + container.ActualWidth : topLeft.X;
+        var bar = new Rect(x - 2, topLeft.Y + 4, 4, Math.Max(0, container.ActualHeight - 8));
+        return (after ? index + 1 : index, bar);
     }
 
     /// <summary>Ctrl+A, Supr and Esc on the bar, once the focus is on one of its cards (or its empty space).</summary>
@@ -1675,6 +1844,14 @@ public partial class MainWindow : Window
             Command = vm.UseCurrentBackgroundForSongCommand,
             ToolTip = "La imagen o el video que se ve ahora pasa a ser el fondo de esta canción",
         });
+        menu.Items.Add(FillMenuItem(() =>
+        {
+            if (vm.SongForBackground is not { } song)
+                return;
+            var forWhat = song.IsSermon ? $"el sermón «{song.Title}»" : $"la canción «{song.Title}»";
+            if (PickFill(forWhat, vm.SongFill, vm.SongTextColor) is { } fill)
+                vm.SetSongFill(fill);
+        }));
         menu.Items.Add(new MenuItem
         {
             Header = "Quitar el fondo propio",
@@ -1703,6 +1880,11 @@ public partial class MainWindow : Window
             Command = vm.UseCurrentBackgroundForBibleCommand,
             ToolTip = "La imagen o el video que se ve ahora pasa a ser el fondo de la Biblia",
         });
+        menu.Items.Add(FillMenuItem(() =>
+        {
+            if (PickFill("la Biblia", vm.BibleFill, vm.BibleTextColor) is { } fill)
+                vm.SetBibleFill(fill);
+        }));
         menu.Items.Add(new MenuItem
         {
             Header = "Quitar el fondo propio",
@@ -1712,6 +1894,25 @@ public partial class MainWindow : Window
         menu.Items.Add(new Separator());
         AddBackgroundChoices(menu, vm, vm.UseMediaAsBibleBackgroundCommand);
         menu.IsOpen = true;
+    }
+
+    /// <summary>«Color o degradé…» in the menus of the background buttons (tanda R).</summary>
+    private static MenuItem FillMenuItem(Action open)
+    {
+        var item = new MenuItem
+        {
+            Header = "Color o degradé…",
+            ToolTip = "Un color liso o un degradé de dos colores como fondo propio, en lugar de una imagen o un video",
+        };
+        item.Click += (_, _) => open();
+        return item;
+    }
+
+    /// <summary>The colour or gradient picker; null when it was closed without choosing.</summary>
+    private Core.Themes.BackgroundFill? PickFill(string forWhat, Core.Themes.BackgroundFill? current, string? textColor)
+    {
+        var window = new Views.BackgroundFillWindow(forWhat, current, textColor) { Owner = this };
+        return window.ShowDialog() == true ? window.Fill : null;
     }
 
     /// <summary>Room the title and the «EN VIVO» badge keep beside the Bible's controls.</summary>
@@ -2028,6 +2229,53 @@ public partial class MainWindow : Window
                 card.BringIntoView();
         }, System.Windows.Threading.DispatcherPriority.Loaded);
 
+    /// <summary>
+    /// After moving, duplicating or deleting a slide the grid is built again:
+    /// the card moved (or the one beside the deleted one) is brought into
+    /// sight and takes the keyboard focus, so Supr, Enter or another drag go
+    /// on from there instead of from the first slide.
+    /// </summary>
+    private void FocusSlideCard(SlideItemViewModel slide) =>
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (SlideGrid.ItemContainerGenerator.ContainerFromItem(slide) is not FrameworkElement container)
+                return;
+
+            container.BringIntoView();
+            if (FindCardButton(container) is { } card)
+                card.Focus();
+        }, System.Windows.Threading.DispatcherPriority.Loaded);
+
+    private static System.Windows.Controls.Button? FindCardButton(DependencyObject parent)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is System.Windows.Controls.Button { DataContext: SlideItemViewModel } button)
+                return button;
+            if (FindCardButton(child) is { } found)
+                return found;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Supr on a card of a song or a sermon deletes that slide. Only from the
+    /// card itself: while typing in a box the key never reaches here, and a
+    /// verse or a page has nothing to delete.
+    /// </summary>
+    private void SlidesScroll_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Delete || Keyboard.Modifiers != ModifierKeys.None || e.IsRepeat
+            || DataContext is not MainViewModel vm
+            || e.OriginalSource is not System.Windows.Controls.Button { DataContext: SlideItemViewModel slide })
+            return;
+
+        if (vm.DeleteSlideWithKey(slide))
+            e.Handled = true;
+    }
+
     private static SlideItemViewModel? DraggedSlide(DragEventArgs e) =>
         e.Data.GetData(typeof(SlideItemViewModel)) as SlideItemViewModel;
 
@@ -2130,7 +2378,119 @@ public partial class MainWindow : Window
         }
 
         if (slide.SectionId == 0)
+        {
             e.Handled = true;
+            return;
+        }
+
+        if (DataContext is MainViewModel { SelectedSong.IsSermon: true } sermonVm)
+        {
+            e.Handled = true;
+            ShowSermonSlideMenu(sermonVm, card, slide);
+        }
+    }
+
+    /// <summary>Right click on a sermon's slide: the formats for a new one, and its points as plates.</summary>
+    private static void ShowSermonSlideMenu(MainViewModel vm, FrameworkElement card, SlideItemViewModel slide)
+    {
+        var menu = new ContextMenu { PlacementTarget = card };
+
+        void Add(string header, ICommand command) =>
+            menu.Items.Add(new MenuItem { Header = header, Command = command, CommandParameter = slide });
+
+        Add("Editar sermón (diseño)", vm.EditSongDesignCommand);
+        Add("Edición rápida (texto principal)", vm.QuickEditSlideCommand);
+        menu.Items.Add(new MenuItem
+        {
+            Header = "Diseño del sermón…", Command = vm.DesignSermonForCommand, CommandParameter = vm.SelectedSong,
+        });
+        menu.Items.Add(new MenuItem
+        {
+            Header = "Retocar el diseño del sermón…", Command = vm.ThemeSermonForCommand, CommandParameter = vm.SelectedSong,
+        });
+
+        var points = Bullets.Points(slide.Slide.MainText);
+        if (points.Count > 0)
+        {
+            var separate = new MenuItem { Header = "Separar un punto como diapositiva de título" };
+            foreach (var point in points)
+            {
+                // A TextBlock, so an underscore in the words is not read as a shortcut.
+                var item = new MenuItem { Header = new TextBlock { Text = point } };
+                item.Click += (_, _) => vm.SeparatePointAsTitle(slide, point);
+                separate.Items.Add(item);
+            }
+
+            menu.Items.Add(separate);
+        }
+
+        // The format goes only to a slide of the same kind: a title to a title, a verse to a verse.
+        menu.Items.Add(new Separator());
+        Add("Copiar formato", vm.CopySlideFormatCommand);
+        var fits = vm.CanPasteFormatOn(slide);
+        var kind = SlideFormatClipboard.KindName;
+        menu.Items.Add(new MenuItem
+        {
+            Header = new TextBlock
+            {
+                Text = kind is null ? "Pegar formato" : fits ? $"Pegar formato de «{kind}»" : $"Pegar formato (es de «{kind}»)",
+            },
+            Command = vm.PasteSlideFormatCommand,
+            CommandParameter = slide,
+            IsEnabled = fits,
+        });
+        if (kind is not null)
+        {
+            menu.Items.Add(new MenuItem
+            {
+                Header = new TextBlock { Text = $"Pegar formato en todas las de «{kind}»" },
+                Command = vm.PasteSlideFormatToKindCommand,
+                CommandParameter = slide,
+            });
+        }
+
+        menu.Items.Add(new Separator());
+        Add("Copiar", vm.CopySlideCommand);
+        Add("Pegar", vm.PasteSlideCommand);
+        Add("Duplicar", vm.DuplicateSlideCommand);
+        var added = new MenuItem { Header = "Nueva diapositiva después de esta" };
+        AddSermonFormats(added, vm, slide);
+        menu.Items.Add(added);
+        menu.Items.Add(new Separator());
+        Add("Eliminar", vm.DeleteSlideCommand);
+        menu.IsOpen = true;
+    }
+
+    private static void AddSermonFormats(ItemsControl menu, MainViewModel vm, SlideItemViewModel? after)
+    {
+        // «Versículos de la Biblia…» is one of the formats: it asks for the passage.
+        foreach (var (format, name) in SermonSlides.Formats)
+        {
+            var item = new MenuItem { Header = name };
+            item.Click += (_, _) => vm.NewSermonSlide(format, after);
+            menu.Items.Add(item);
+        }
+    }
+
+    /// <summary>«➕ Diapositiva»: a song asks for the words, a sermon for the format.</summary>
+    private void NewSlideButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel vm)
+            return;
+
+        if (vm.SelectedSong is not { IsSermon: true })
+        {
+            vm.NewSlideCommand.Execute(null);
+            return;
+        }
+
+        var menu = new ContextMenu
+        {
+            PlacementTarget = (UIElement)sender,
+            Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
+        };
+        AddSermonFormats(menu, vm, null);
+        menu.IsOpen = true;
     }
 
     /// <summary>

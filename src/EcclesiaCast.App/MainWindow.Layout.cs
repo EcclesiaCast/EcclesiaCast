@@ -32,6 +32,7 @@ public partial class MainWindow
     private const string LeftRailKey = "layout.left.rail";
     private const string AudioListCollapsedKey = "layout.audiolist.collapsed";
     private const string TopBarCompactKey = "layout.topbar.compact";
+    private const string PlaylistKeepOpenKey = "layout.playlist.keepopen";
 
     private const double LibraryMinWidth = 200;
     private const double RightMinWidth = 260;
@@ -128,6 +129,9 @@ public partial class MainWindow
     /// </summary>
     private bool _playlistFoldedByGrid;
 
+    /// <summary>The operator opened it again with the grid up: it is never folded by itself after that.</summary>
+    private bool _playlistKeepOpen;
+
     /// <summary>
     /// The grid wants all the height it can get: entering it folds an open
     /// playlist, and leaving it opens the playlist the grid had folded.
@@ -136,7 +140,7 @@ public partial class MainWindow
     {
         if (_libraryShowsGrid)
         {
-            if (!_playlistCollapsed)
+            if (!_playlistCollapsed && !_playlistKeepOpen)
             {
                 _playlistCollapsed = true;
                 _playlistFoldedByGrid = true;
@@ -215,8 +219,15 @@ public partial class MainWindow
             fold.Set(!fold.Get());
             // Folded or opened by hand: from now on it stays as the operator left it.
             if (key == PlaylistCollapsedKey)
-                _playlistFoldedByGrid = false;
+                PlaylistChosenByHand();
         });
+    }
+
+    private void PlaylistChosenByHand()
+    {
+        _playlistFoldedByGrid = false;
+        if (_libraryShowsGrid && !_playlistCollapsed)
+            _playlistKeepOpen = true;
     }
 
     private void RestoreLayoutOptions()
@@ -230,6 +241,7 @@ public partial class MainWindow
             fold.Set(_settings?.Get(fold.Key) == "1");
         _libraryShowsGrid = LibraryWantsGrid;
         _playlistFoldedByGrid = false;
+        _playlistKeepOpen = _settings?.Get(PlaylistKeepOpenKey) == "1";
         FoldPlaylistForGrid();
         ApplyLayout();
     }
@@ -244,6 +256,7 @@ public partial class MainWindow
         _settings.Set(MediaTopKey, _mediaOnTop ? "1" : "0");
         _settings.Set(LiveBottomKey, _liveAtBottom ? "1" : "0");
         _settings.Set(OutputSplitKey, _outputSplit ? "1" : "0");
+        _settings.Set(PlaylistKeepOpenKey, _playlistKeepOpen ? "1" : "0");
         foreach (var fold in Folds)
         {
             // The grid's own fold is not saved: the next session opens the
@@ -590,7 +603,7 @@ public partial class MainWindow
         LeaveRail(() =>
         {
             _playlistCollapsed = false;
-            _playlistFoldedByGrid = false;
+            PlaylistChosenByHand();
         });
 
     /// <summary>
@@ -690,6 +703,7 @@ public partial class MainWindow
         foreach (var fold in Folds)
             fold.Set(false);
         _playlistFoldedByGrid = false;
+        _playlistKeepOpen = false;
         FoldPlaylistForGrid();
         _libraryWidth = 270;
         _bibleGridWidth = DefaultBibleGridWidth;

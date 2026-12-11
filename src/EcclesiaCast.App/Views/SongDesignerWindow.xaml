@@ -256,11 +256,23 @@
                                 Padding="10,4" Margin="6,0,0,0" IsEnabled="False" Click="SendBack_Click"
                                 ToolTip="Dibuja el cuadro elegido debajo de los demás, un lugar"/>
                     </StackPanel>
+                    <!-- Sin foco: así el editor sigue abierto, con su selección -->
+                    <StackPanel x:Name="MarksPanel" Orientation="Horizontal" Margin="0,6,0,0" Visibility="Collapsed">
+                        <Button x:Name="BulletsButton" Content="• Viñetas" Style="{StaticResource DarkButton}" FontSize="11"
+                                Padding="10,4" HorizontalAlignment="Left" Focusable="False" Click="Bullets_Click"
+                                ToolTip="Pone o quita la viñeta de los renglones elegidos. Escribiendo, Enter agrega la siguiente; Enter en una viñeta vacía termina la lista."/>
+                        <Button x:Name="NumbersButton" Content="1. Números" Style="{StaticResource DarkButton}" FontSize="11"
+                                Padding="10,4" Margin="6,0,0,0" HorizontalAlignment="Left" Focusable="False" Click="Numbers_Click"
+                                ToolTip="Numera o quita la numeración de los renglones elegidos. Escribiendo, Enter agrega el número siguiente; Enter en uno vacío termina la lista."/>
+                    </StackPanel>
                 </StackPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                     <RadioButton x:Name="TextSectionPill" Content="Texto" IsChecked="True"
                                  Style="{StaticResource SectionPill}"/>
                     <RadioButton x:Name="BoxSectionPill" Content="Caja" Style="{StaticResource SectionPill}"/>
+                    <RadioButton x:Name="VersesSectionPill" Content="Versículos" Style="{StaticResource SectionPill}"
+                                 Visibility="Collapsed"
+                                 ToolTip="Los versículos de la Biblia de este sermón: verlos, sacarlos, agregar y editar pasajes"/>
                 </WrapPanel>
                 <!-- Los dos paneles siguen dentro de la ventana aunque uno esté oculto: el código usa sus controles por nombre -->
                 <Grid DockPanel.Dock="Top">
@@ -436,6 +448,57 @@
                             </UniformGrid>
                         </StackPanel>
                     </Grid>
+
+                    <!-- Versículos de la Biblia del sermón, por pasaje -->
+                    <Grid Visibility="{Binding IsChecked, ElementName=VersesSectionPill, Converter={StaticResource BoolToVis}}">
+                        <DockPanel Margin="0,4,6,0">
+                            <TextBlock DockPanel.Dock="Top" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                                       TextWrapping="Wrap" Margin="0,0,0,6"
+                                       Text="Cada pasaje y sus diapositivas. Elegí una para verla en el lienzo. El texto de un versículo no se cambia: la cita y el formato sí."/>
+                            <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="AddPassageButton" Content="➕ Agregar pasaje…" Style="{StaticResource DarkButton}"
+                                            FontSize="11" Padding="10,4" Click="AddPassage_Click"
+                                            ToolTip="Agrega los versículos de otro pasaje después de la diapositiva elegida"/>
+                                    <Button x:Name="RemoveVersesButton" Content="🗑 Sacar" Style="{StaticResource DarkButton}"
+                                            FontSize="11" Padding="10,4" Margin="6,0,0,0" Click="RemoveVerses_Click"
+                                            ToolTip="Saca el pasaje entero, o sólo la diapositiva si elegiste una"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <Button x:Name="ChangePassageButton" Content="✏ Editar pasaje…" Style="{StaticResource DarkButton}"
+                                            FontSize="11" Padding="10,4" Click="ChangePassage_Click"
+                                            ToolTip="Cambiá la cita (por ejemplo de Juan 2:3-7 a Juan 2:1-10), cuántos versículos van en cada diapositiva y el formato. Lo que ya tiene queda como está. También con doble clic en el pasaje"/>
+                                    <Button x:Name="OneBeforeButton" Content="＋1 antes" Style="{StaticResource DarkButton}"
+                                            FontSize="11" Padding="10,4" Margin="6,0,0,0" Click="OneBefore_Click"
+                                            ToolTip="Suma un versículo antes de la diapositiva elegida: primero el que falte adentro del pasaje, después el anterior al pasaje"/>
+                                    <Button x:Name="OneAfterButton" Content="＋1 después" Style="{StaticResource DarkButton}"
+                                            FontSize="11" Padding="10,4" Margin="6,0,0,0" Click="OneAfter_Click"
+                                            ToolTip="Suma un versículo después de la diapositiva elegida: primero el que falte adentro del pasaje, después el siguiente al pasaje"/>
+                                </StackPanel>
+                                <TextBlock Text="Formato del pasaje" Style="{StaticResource FieldLabel}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="SermonLookRadio" GroupName="VerseLook" Content="El del sermón"
+                                                 Style="{StaticResource SegRadio}" Checked="VerseLook_Checked"
+                                                 ToolTip="Con el diseño del sermón y la cita en un cuadro aparte"/>
+                                    <RadioButton x:Name="BibleLookRadio" GroupName="VerseLook" Content="El de la Biblia"
+                                                 Style="{StaticResource SegRadio}" Checked="VerseLook_Checked"
+                                                 ToolTip="Como se proyecta desde la pestaña Biblia, con su tema y la cita abajo"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <ListBox x:Name="VersesList" Background="Transparent" BorderThickness="0"
+                                     Foreground="White" FontSize="12"
+                                     SelectionChanged="VersesList_SelectionChanged"
+                                     MouseDoubleClick="VersesList_MouseDoubleClick"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Text}" Margin="{Binding Indent}" FontWeight="{Binding Weight}"
+                                                   Foreground="{Binding Brush}" TextWrapping="Wrap"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </Grid>
                 </Grid>
             </DockPanel>
         </Border>
@@ -443,12 +506,22 @@
         <!-- ── Barra de acciones ── -->
         <DockPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,12,0,0">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                <Button Content="Aplicar formato a todas" Style="{StaticResource DarkButton}"
+                <Button x:Name="ApplyToAllButton" Content="Aplicar formato a todas" Style="{StaticResource DarkButton}"
                         Click="ApplyToAll_Click" Padding="14,8"
                         ToolTip="Copia el formato (y la caja) de esta diapositiva al resto de la canción"/>
-                <Button Content="Restablecer diapositiva" Style="{StaticResource DarkButton}" Margin="8,0,0,0"
+                <Button x:Name="ResetSlideButton" Content="Restablecer diapositiva" Style="{StaticResource DarkButton}" Margin="8,0,0,0"
                         Click="ResetSlide_Click" Padding="14,8"
                         ToolTip="Esta diapositiva vuelve a seguir el tema"/>
+                <StackPanel x:Name="SermonLookPanel" Orientation="Horizontal" Visibility="Collapsed" Margin="16,0,0,0">
+                    <!-- La galería de diseños (sermón) o de temas (canción), con miniaturas;
+                         el botón dice cuál está puesto. -->
+                    <Button x:Name="LookButton" Content="🎨 Diseño…" Style="{StaticResource DarkButton}"
+                            Click="Look_Click" Padding="14,8" MaxWidth="260"
+                            BorderBrush="{StaticResource AccentBrush}"
+                            AutomationProperties.Name="Elegir el diseño"/>
+                    <Button x:Name="RetouchButton" Content="✏ Retocar letra y colores…" Style="{StaticResource DarkButton}"
+                            Margin="8,0,0,0" Click="Retouch_Click" Padding="14,8"/>
+                </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="Guardar" Style="{StaticResource AccentButton}" Click="Save_Click" Padding="22,8"/>

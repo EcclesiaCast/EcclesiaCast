@@ -133,7 +133,7 @@ public static class OutputPage
             .oculto { display: none !important; }
 
             /* The page of the plates gets the «aviso al pie» only to sit above it. */
-            body.placas #overlay { visibility: hidden; }
+            body.placas #overlay, body.avisoMedido #overlay { visibility: hidden; }
 
             /* ── Sin formato (?formato=no) ───────────────────────────────────
                Only the words, white and unadorned, in three paragraphs the
@@ -314,9 +314,9 @@ public static class OutputPage
             var pin = params.get('pin') || '';
             if (params.get('fondo') === 'negro') document.body.classList.add('opaco');
 
-            // The page has one address per channel: /salida (everything),
-            // /salida/biblia, /salida/canciones, /salida/anuncios and
-            // /salida/placas. The server does the choosing; the page only says
+            // The page has one address per channel: /salida (everything, or what
+            // is ticked on the computer), /salida/biblia, /salida/canciones,
+            // /salida/sermones, /salida/anuncios and /salida/placas. The server does the choosing; the page only says
             // which one it is.
             var canal = (location.pathname.replace(/\/+$/, '').split('/')[2] || '').toLowerCase();
             if (canal === 'placas') document.body.classList.add('placas');
@@ -573,8 +573,11 @@ public static class OutputPage
                 paintCountdownBack(s);
               });
 
-              // On the page of the plates the «aviso» is there only to be measured.
-              fadeShow(overlay, !!s.overlay, canal === 'placas' ? 0 : ms, function () {
+              // On the page of the plates the «aviso» is there only to be measured,
+              // and so on the one with everything when its announcements are off.
+              var measured = canal === 'placas' || !!s.overlayHidden;
+              document.body.classList.toggle('avisoMedido', !!s.overlayHidden);
+              fadeShow(overlay, !!s.overlay, measured ? 0 : ms, function () {
                 overlay.textContent = s.overlay || '';
               });
               paintPlate(s);

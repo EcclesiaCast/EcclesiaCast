@@ -291,7 +291,8 @@ public partial class BroadcastStyleWindow : Window
         TransitionsHint.Text = _channel switch
         {
             OutputChannel.Bible => "En la dirección con todo, de una canción a un versículo es la salida de la canción y la entrada de la Biblia.",
-            OutputChannel.Songs => "En la dirección con todo, de un versículo a una canción es la salida de la Biblia y la entrada de la canción.",
+            OutputChannel.Songs => "En la dirección con todo, de un versículo a una canción es la salida de la Biblia y la entrada de la canción. Los sermones usan estas mismas transiciones.",
+            OutputChannel.Sermons => "Los sermones se mueven igual que las canciones: cambiarlas acá las cambia también allá.",
             _ => "Valen para el texto rápido y para lo que no es Biblia ni canción.",
         };
         RefreshTransitions();
@@ -520,7 +521,7 @@ public partial class BroadcastStyleWindow : Window
 
     private void Save_Click(object sender, RoutedEventArgs e)
     {
-        foreach (var channel in new[] { OutputChannel.Bible, OutputChannel.Songs, OutputChannel.Announcements })
+        foreach (var channel in BroadcastStyles.Layers)
         {
             // The stream already shows the draft, so it is compared with what was saved.
             if (_draft.For(channel) != _saved.For(channel))
@@ -590,6 +591,7 @@ public partial class BroadcastStyleWindow : Window
     private (string Main, string Label) Sample() => _channel switch
     {
         OutputChannel.Songs => ("Santo, santo, santo, Señor omnipotente", "CORO"),
+        OutputChannel.Sermons => ("La gracia que nos alcanza\nNo depende de lo que hacemos, sino de lo que Él hizo.", "PUNTO 1"),
         OutputChannel.Announcements => ("Reunión de jóvenes · Sábado 19 h", string.Empty),
         _ => ("Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
             "JUAN 3:16 · RV1909"),
@@ -599,6 +601,7 @@ public partial class BroadcastStyleWindow : Window
     private (string Main, string Label) NextSample() => _channel switch
     {
         OutputChannel.Songs => ("Digno es el Cordero que fue inmolado", "ESTROFA"),
+        OutputChannel.Sermons => ("Una fe que se ve\nLa fe sin obras está muerta.", "PUNTO 2"),
         OutputChannel.Announcements => ("Santa Cena · Domingo 10 h", string.Empty),
         _ => ("Porque no envió Dios á su Hijo al mundo, para que condene al mundo, mas para que el mundo sea salvo por él.",
             "JUAN 3:17 · RV1909"),
@@ -627,7 +630,7 @@ public partial class BroadcastStyleWindow : Window
                 ["layer"] = _channel switch
                 {
                     OutputChannel.Bible => "bible",
-                    OutputChannel.Songs => "songs",
+                    OutputChannel.Songs or OutputChannel.Sermons => "songs",
                     _ => "announcements",
                 },
                 ["showText"] = main.Length > 0,

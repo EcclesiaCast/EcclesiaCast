@@ -6,13 +6,35 @@ namespace EcclesiaCast.App.Services;
 
 public sealed class SongDesignerService : ISongDesigner
 {
-    public bool Edit(Song song, SlideTheme resolvedTheme, int selectIndex)
+    public bool Edit(Song song, SlideTheme resolvedTheme, int selectIndex, SermonLook? look = null)
     {
-        var window = new SongDesignerWindow(song, resolvedTheme, selectIndex)
+        var window = new SongDesignerWindow(song, resolvedTheme, selectIndex, look)
         {
             Owner = System.Windows.Application.Current.MainWindow,
         };
         window.ShowDialog();
         return window.Saved;
+    }
+
+    public LookGalleryAnswer? ChooseLook(LookGalleryRequest request)
+    {
+        var window = new LookGalleryWindow(request)
+        {
+            // Over whichever window asked: the editor opens it too.
+            Owner = System.Windows.Application.Current.Windows.OfType<System.Windows.Window>().FirstOrDefault(w => w.IsActive)
+                    ?? System.Windows.Application.Current.MainWindow,
+        };
+        window.ShowDialog();
+        return window.Answer;
+    }
+
+    public SermonDesignAnswer? EditSermonDesign(SermonDesignRequest request)
+    {
+        var window = new SermonDesignWindow(request)
+        {
+            Owner = System.Windows.Application.Current.Windows.OfType<System.Windows.Window>().FirstOrDefault(w => w.IsActive)
+                    ?? System.Windows.Application.Current.MainWindow,
+        };
+        return window.ShowDialog() == true ? window.Answer : null;
     }
 }

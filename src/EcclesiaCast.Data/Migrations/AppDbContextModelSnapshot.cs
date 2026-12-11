@@ -255,6 +255,9 @@ namespace EcclesiaCast.Data.Migrations
                     b.Property<int>("ShowSeconds")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("ThumbnailPath")
                         .HasColumnType("TEXT");
 
@@ -362,6 +365,9 @@ namespace EcclesiaCast.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("BackgroundFill")
+                        .HasColumnType("TEXT");
+
                     b.Property<int?>("BackgroundMediaId")
                         .HasColumnType("INTEGER");
 
@@ -370,6 +376,9 @@ namespace EcclesiaCast.Data.Migrations
 
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsSermon")
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime?>("LastProjectedAt")
                         .HasColumnType("TEXT");
@@ -430,8 +439,14 @@ namespace EcclesiaCast.Data.Migrations
                     b.Property<int>("AlignV")
                         .HasColumnType("INTEGER");
 
+                    b.Property<double>("BackgroundAngle")
+                        .HasColumnType("REAL");
+
                     b.Property<string>("BackgroundColor")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("BackgroundColor2")
                         .HasColumnType("TEXT");
 
                     b.Property<double>("BackgroundDim")
@@ -469,6 +484,9 @@ namespace EcclesiaCast.Data.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DesignJson")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("EnterTransition")

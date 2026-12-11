@@ -42,7 +42,8 @@ public partial class OutputWindow : Window
         // until the new picture is up, then fades away.
         // • Image to video: the image (kept by the projected view) goes when the
         //   video draws its first picture.
-        Video.FirstFrame += (_, _) => Projected.ReleaseHeldImage(MediaFade);
+        //   In a step of a carrusel it cuts: the copy on top is the animation.
+        Video.FirstFrame += (_, _) => Projected.ReleaseHeldImage(CarouselCuts ? TimeSpan.Zero : MediaFade);
 
         // The video logo's frames are drawn by the logo layer, not by its player.
         LogoVideo.FrameSourceChanged += (_, frame) =>
@@ -320,6 +321,10 @@ public partial class OutputWindow : Window
             oldVm.PropertyChanged -= OnProjectionChanged;
         if (e.NewValue is INotifyPropertyChanged newVm)
             newVm.PropertyChanged += OnProjectionChanged;
+        if (e.OldValue is ProjectionViewModel oldProjection)
+            oldProjection.MediaTransitionStarting -= OnMediaTransitionStarting;
+        if (e.NewValue is ProjectionViewModel newProjection)
+            newProjection.MediaTransitionStarting += OnMediaTransitionStarting;
         UpdateVideo();
         UpdateLogoVideo();
         UpdateLogoCover();
@@ -328,9 +333,15 @@ public partial class OutputWindow : Window
     private void OnProjectionChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName is nameof(ProjectionViewModel.Background) or nameof(ProjectionViewModel.BackgroundFill))
+        {
+            if (e.PropertyName == nameof(ProjectionViewModel.Background))
+                AbortCarouselStepIfOther((DataContext as ProjectionViewModel)?.Background);
             UpdateVideo();
+        }
         else if (e.PropertyName == nameof(ProjectionViewModel.BackgroundBlur))
             SetBlur((DataContext as ProjectionViewModel)?.BackgroundBlur ?? 0);
+        else if (e.PropertyName == nameof(ProjectionViewModel.BackgroundBrightness))
+            SetBrightness((DataContext as ProjectionViewModel)?.BackgroundBrightness ?? 0);
         else if (e.PropertyName is nameof(ProjectionViewModel.ActiveLogo) or nameof(ProjectionViewModel.State))
         {
             UpdateLogoVideo();
@@ -497,6 +508,7 @@ public partial class OutputWindow : Window
 
         UpdateFill();
         SetBlur((DataContext as ProjectionViewModel)?.BackgroundBlur ?? 0);
+        SetBrightness((DataContext as ProjectionViewModel)?.BackgroundBrightness ?? 0);
 
         // A video put on while the logo is up stays paused under it.
         UpdateLogoCover();
@@ -634,6 +646,17 @@ public partial class OutputWindow : Window
         Video.SetBlur(amount);
         YouTube.SetBlur(amount);
         Projected.BackgroundBlur = amount;
+    }
+
+    /// <summary>
+    /// Darkens or lightens the media, −100 to +100: the veil of the projected
+    /// view covers the picture and the VLC video behind it; YouTube is a
+    /// window of its own on top, so it draws the same veil inside its page.
+    /// </summary>
+    public void SetBrightness(double amount)
+    {
+        YouTube.SetBrightness(amount);
+        Projected.BackgroundBrightness = amount;
     }
 
     // ── Posición en el monitor de salida ─────────────────────────
