@@ -5,6 +5,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [1.6.1] - 2026-12-11
+
 ### Agregado
 
 - **Presentaciones y sermones**, en su propia pestaña («Sermones», al lado de Canciones y Biblia).
@@ -189,8 +191,7 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   reciben **una sola vez** el logo de EcclesiaCast con el nombre (el ícono y la palabra), como
   opción nueva **al final de la lista**, aunque ya tengan logos propios. No cambia el logo que
   tenías elegido: sólo queda elegido si no había ninguno, así **Logo (F3)** muestra algo prolijo
-  desde el primer día. Si lo borrás en *Administrar logos…*, no vuelve. Las que ya lo recibieron
-  en una prueba anterior no lo reciben de nuevo.
+  desde el primer día. Si lo borrás en *Administrar logos…*, no vuelve.
 - **La ventana de YouTube arranca sin sonido.** Mientras buscás un video no suena encima de lo
   que se proyecta. Arriba, el botón **🔇 Sin sonido** la prende (**🔊 Con sonido**) si querés
   escuchar.
@@ -231,7 +232,7 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   queda guardado. El volumen sigue andando sin video, porque es también el de la música.
 - **Un video de YouTube agregado «por internet» entra con sonido** (desde el 19/11 entraba
   silenciado). Si su pestaña está silenciada a propósito, sigue sin sonar. Los que ya estaban
-  silenciados quedan como estaban: se les da sonido con **🔇 Sin sonido** debajo del LIVE.
+  silenciados quedan como estaban: se les da sonido con el botón **🔇** debajo del LIVE.
 - **«Colaborar con EcclesiaCast…» abre la parte de donar de la página web**, con todas las formas
   de donar: PayPal desde cualquier país y Mercado Pago desde Uruguay.
 
@@ -279,10 +280,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   el tamaño y en el lugar que tenía (si sigue entrando en la pantalla; si no, centrada o
   maximizada). En pantallas chicas (1366×768, o con Windows al 125 %) minimizar y cerrar quedan
   siempre a la vista.
-- **Un video bajado de YouTube ahora suena.** El video de YouTube por internet entra sin sonido
-  (para que nada suene de golpe), y la copia descargada heredaba ese silencio. Ahora la copia
-  entra con sonido; si la pestaña está silenciada, sigue sin sonar. Los que bajaste antes se
-  arreglan con **🔇 Sin sonido** debajo del EN VIVO o en sus Propiedades.
+- **Un video bajado de YouTube ahora suena.** La copia descargada heredaba el silencio del video
+  por internet. Ahora entra con sonido; si la pestaña está silenciada, sigue sin sonar. Los que
+  bajaste antes se arreglan con el botón **🔇** debajo del EN VIVO o en sus Propiedades.
 - **La playlist no se vuelve a plegar sola** si la abrís con la Biblia en grilla.
 - **El historial de versículos guarda también los que proyectás con un clic.** Con las flechas,
   entran los que quedan en pantalla unos segundos.
