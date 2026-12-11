@@ -185,11 +185,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   es un velo negro o blanco por encima del medio y por debajo de la letra. En la transmisión (OBS,
   vMix) no se usa: ahí los fondos no salen, y los medios que salen lo hacen solos, sin letra encima.
   El desenfoque, en cambio, sigue quedando en cada medio.
-- **Logo de EcclesiaCast de fábrica.** Todas las instalaciones traen como logo el de EcclesiaCast
-  con el nombre (el ícono y la palabra), primero en la lista y elegido, así **Logo (F3)** muestra
-  algo prolijo desde el primer día. Las que se actualizan lo reciben **una sola vez**, si no tienen
-  ningún logo propio con imagen o video (el de texto «Bienvenidos» que viene de fábrica no
-  cuenta). Si lo borrás en *Administrar logos…*, no vuelve.
+- **Logo de EcclesiaCast de fábrica.** Todas las instalaciones, nuevas y las que se actualizan,
+  reciben **una sola vez** el logo de EcclesiaCast con el nombre (el ícono y la palabra), como
+  opción nueva **al final de la lista**, aunque ya tengan logos propios. No cambia el logo que
+  tenías elegido: sólo queda elegido si no había ninguno, así **Logo (F3)** muestra algo prolijo
+  desde el primer día. Si lo borrás en *Administrar logos…*, no vuelve. Las que ya lo recibieron
+  en una prueba anterior no lo reciben de nuevo.
 - **La ventana de YouTube arranca sin sonido.** Mientras buscás un video no suena encima de lo
   que se proyecta. Arriba, el botón **🔇 Sin sonido** la prende (**🔊 Con sonido**) si querés
   escuchar.
@@ -205,6 +206,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   Biblia, **🎨 Biblia: color** o **🎨 Biblia: degradé**). Elegir una imagen o un video lo
   reemplaza, y **«Quitar el fondo propio»** lo saca. Entra en la copia de seguridad, y al duplicar
   una canción o un sermón la copia sale con su fondo propio.
+  La ventana va en **dos columnas** (la vista previa a la izquierda y los colores a la derecha) con
+  **Cancelar** y **Usar este fondo** siempre abajo: al elegir «Degradé» ya no se sale de la pantalla,
+  ni en una de 1366×768. Si crece, se acomoda sola; si aun así no alcanza, sólo la columna de los
+  colores se desplaza.
+- **Arrastrar para ordenar los medios de una pestaña.** En la barra de medios, arrastrás una tarjeta
+  (o varias elegidas) a otro lugar de la misma pestaña: una **raya de color** marca entre qué dos
+  tarjetas cae, y al soltar queda ahí. Ese orden queda guardado y es el que sigue el **carrusel «en
+  orden»**. Lo nuevo que agregás entra al final de su pestaña, y un medio que llevás a otra pestaña
+  también queda al final de esa. Arrastrar archivos desde el Explorador, a la playlist o a otra
+  pestaña sigue igual.
 
 ### Cambiado
 
@@ -214,6 +225,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   dos filas: arriba ⏮ ⏪ ▶/⏸ ⏩, la barra de avance y el tiempo; abajo **Volumen** y **Sin sonido**.
   El botón **▾** de la punta achica todo a una sola fila (esconde el volumen) y **▸** lo vuelve a
   mostrar; queda guardado. El volumen sigue andando sin video, porque es también el de la música.
+  La **barra de avance** es más larga que la del volumen: la del volumen quedó corta y fija, y la
+  de avance toma el resto del ancho, sin agrandar el cuadro.
 - **Un video de YouTube agregado «por internet» entra con sonido** (desde el 19/11 entraba
   silenciado). Si su pestaña está silenciada a propósito, sigue sin sonar. Los que ya estaban
   silenciados quedan como estaban: se les da sonido con **🔇 Sin sonido** debajo del LIVE.

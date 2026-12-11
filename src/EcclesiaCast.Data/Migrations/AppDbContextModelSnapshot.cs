@@ -255,6 +255,9 @@ namespace EcclesiaCast.Data.Migrations
                     b.Property<int>("ShowSeconds")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("ThumbnailPath")
                         .HasColumnType("TEXT");
 

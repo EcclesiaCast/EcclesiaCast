@@ -147,6 +147,9 @@ Lo mismo vale para las diapositivas de un sermón.
   grilla, la vista previa y la galería de diseños ya lo muestran. Al proyectar la canción le gana
   al fondo del tema y saca la imagen o el video que hubiera en pantalla, para que se vea. Si elegís
   después una imagen o un video propio, lo reemplaza; **Quitar el fondo propio** lo saca.
+  La ventana tiene dos columnas, la vista previa a la izquierda y los colores a la derecha, y los
+  botones siempre abajo: entra entera aun en una pantalla chica (si no alcanza, sólo la parte de
+  los colores se desplaza).
 - Sin una imagen o un video propio, el botón dice qué fondo trae su look: un
   sermón con un diseño de color o degradé dice **🎨 Fondo del diseño: degradé**
   (o «color», o «imagen»), y una canción con tema propio con fondo, **🎨 Fondo de
@@ -407,6 +410,11 @@ En la barra **MEDIOS**, abajo:
   tenés PowerPoint, exportá la presentación a PDF y entra igual).
 - También podés **arrastrar archivos desde el Explorador** a la barra: se
   agregan a la pestaña elegida (el borde se marca mientras arrastrás).
+- **Ordenar las tarjetas:** arrastrá una tarjeta (o varias elegidas) a otro lugar
+  de la misma pestaña; una **raya de color** marca entre qué dos tarjetas va a
+  caer. Ese orden queda guardado y es el que sigue el carrusel *en orden*. Lo
+  que agregás entra al final de la pestaña, y lo que llevás a otra pestaña
+  (soltándolo sobre su nombre) queda al final de ésa.
 - **Clic** en una miniatura la aplica al instante. El fondo **persiste entre
   diapositivas**: cambiar de verso no reinicia el video.
 - **Clic derecho → Propiedades** abre el Inspector:
@@ -444,7 +452,8 @@ En la barra **MEDIOS**, abajo:
 - **Sin fondo (F4)**, arriba, lo quita **sin sacar la letra**.
 - Debajo del EN VIVO está la **barra de reproducción**, en dos filas bajas: arriba
   **⏮** (volver al principio), **⏪ ⏩** (±10 segundos), **▶/⏸** y una barra para
-  moverte, con el tiempo; abajo el **Volumen** y **Sin sonido / Suena**. Queda
+  moverte, con el tiempo; abajo el **Volumen** (una barra corta, así la de avance
+  queda más larga) y **Sin sonido / Suena**. Queda
   siempre en su lugar, **apagada (gris) mientras no hay video**, así el cuadro
   EN VIVO no cambia de tamaño al pasar a la Biblia o a una letra. El **▾** de la
   punta la achica a una sola fila (esconde el volumen) y **▸** lo vuelve a mostrar.
@@ -823,9 +832,10 @@ todos vacíos y andan con la ventana principal adelante.
   previa se arrastra para correrlo y la ruedita hace zoom. El botón **🖼▦** de
   al lado pone el logo **de fondo**, detrás de la letra, con el desenfoque que
   le hayas puesto.
-  De fábrica viene el logo de **EcclesiaCast** (el ícono con el nombre), elegido, para que F3
-  muestre algo desde el primer día. Al actualizar llega una sola vez, si no tenías ningún logo
-  con imagen o video. Si lo borrás en *Administrar logos…*, no vuelve.
+  De fábrica viene el logo de **EcclesiaCast** (el ícono con el nombre), **al final de la lista**.
+  Llega una sola vez a todas las instalaciones, también a las que ya tienen logos propios, y no
+  cambia el que tenías elegido: sólo queda elegido si no había ninguno, para que F3 muestre algo
+  desde el primer día. Si lo borrás en *Administrar logos…*, no vuelve.
 
 - **Texto rápido**: escribí un anuncio y proyectalo al momento.
 - **Aviso al pie**: un mensaje que aparece sobre todo lo demás (ideal para

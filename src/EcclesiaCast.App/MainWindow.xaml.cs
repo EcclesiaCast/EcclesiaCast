@@ -845,7 +845,8 @@ public partial class MainWindow : Window
     /// A press that travels a few pixels becomes a drag, like the song list's:
     /// a plain click still applies the media. Dragging one of the picked cards
     /// takes all the picked ones; any other takes just itself. It can be
-    /// dropped on the playlist (into the exact place) or on another tab.
+    /// dropped on the playlist (into the exact place), on another tab, or in
+    /// another place of the same bar to change the order (tanda S de la 1.6.1).
     /// </summary>
     private void MediaCard_PreviewMouseMove(object sender, MouseEventArgs e)
     {
@@ -864,16 +865,108 @@ public partial class MainWindow : Window
         _mediaDragStart = null;
         var data = new DataObject(typeof(MediaItem), media);
         data.SetData(typeof(MediaItem[]), vm.MediaTargets(media).ToArray());
+
+        // Inside the bar: a copy of the card under the mouse and a bar in the
+        // gap where it will land, like the slides grid.
+        var layer = AdornerLayer.GetAdornerLayer(MediaScroll);
+        _mediaDragAdorner = new SlideDragAdorner(MediaScroll, card, (Brush)FindResource("AccentBrush"));
+        layer?.Add(_mediaDragAdorner);
+        card.Opacity = 0.35;
         try
         {
             DragDrop.DoDragDrop(card, data, DragDropEffects.Copy | DragDropEffects.Move);
         }
         finally
         {
+            card.Opacity = 1;
+            layer?.Remove(_mediaDragAdorner);
+            _mediaDragAdorner = null;
             _mediaDragItem = null;
             PlaylistDropLine.Visibility = Visibility.Collapsed;
             ClearTabDropHighlights();
         }
+    }
+
+    private SlideDragAdorner? _mediaDragAdorner;
+
+    /// <summary>
+    /// The cards being dragged when they all belong to the tab that is open:
+    /// only then can they be dropped in another place of the bar. Files from
+    /// Explorer are left to <see cref="MediaPanel_DragOver"/>.
+    /// </summary>
+    private IReadOnlyList<MediaItem>? MediaReorderDrag(DragEventArgs e) =>
+        DataContext is MainViewModel vm
+        && DraggedMediaList(e) is { Count: > 0 } media
+        && media.All(m => string.Equals(m.Category, vm.SelectedMediaTab, StringComparison.OrdinalIgnoreCase))
+            ? media
+            : null;
+
+    private void MediaScroll_DragOver(object sender, DragEventArgs e)
+    {
+        if (MediaReorderDrag(e) is null)
+        {
+            _mediaDragAdorner?.Update(null, null);
+            return;
+        }
+
+        e.Handled = true;
+        e.Effects = DragDropEffects.Move;
+        var pointer = e.GetPosition(MediaScroll);
+        _mediaDragAdorner?.Update(pointer, MediaDropGap(e)?.Bar);
+
+        // Near the top or bottom edge the bar scrolls, so a card can be carried
+        // to a place that is not in sight.
+        const double edge = 28;
+        if (pointer.Y < edge)
+            MediaScroll.ScrollToVerticalOffset(MediaScroll.VerticalOffset - 10);
+        else if (pointer.Y > MediaScroll.ActualHeight - edge)
+            MediaScroll.ScrollToVerticalOffset(MediaScroll.VerticalOffset + 10);
+    }
+
+    private void MediaScroll_DragLeave(object sender, DragEventArgs e) =>
+        _mediaDragAdorner?.Update(null, null);
+
+    private void MediaScroll_Drop(object sender, DragEventArgs e)
+    {
+        _mediaDragAdorner?.Update(null, null);
+        if (MediaReorderDrag(e) is not { } media)
+            return;
+
+        e.Handled = true;
+        if (DataContext is MainViewModel vm && MediaDropGap(e) is { } gap)
+            vm.MoveMediaWithinTab(media, gap.Index);
+    }
+
+    /// <summary>
+    /// The gap the dragged cards would fall into: before the card under the
+    /// pointer on its left half, after it on the right half, after the last
+    /// card on empty space. Also where to draw the bar that marks it, in the
+    /// bar's scroll viewer coordinates.
+    /// </summary>
+    private (int Index, Rect Bar)? MediaDropGap(DragEventArgs e)
+    {
+        var count = MediaCards.Items.Count;
+        if (count == 0)
+            return null;
+
+        var index = count - 1;
+        var after = true;
+        if (e.OriginalSource is DependencyObject source
+            && ItemsControl.ContainerFromElement(MediaCards, source) is FrameworkElement hovered)
+        {
+            index = MediaCards.ItemContainerGenerator.IndexFromContainer(hovered);
+            after = e.GetPosition(hovered).X > hovered.ActualWidth / 2;
+        }
+
+        if (index < 0 || MediaCards.ItemContainerGenerator.ContainerFromIndex(index) is not FrameworkElement container)
+            return null;
+
+        // The cards carry a 6 px side margin, so the edge of the container is
+        // the middle of the gap between two cards.
+        var topLeft = container.TranslatePoint(new Point(0, 0), MediaScroll);
+        var x = after ? topLeft.X + container.ActualWidth : topLeft.X;
+        var bar = new Rect(x - 2, topLeft.Y + 4, 4, Math.Max(0, container.ActualHeight - 8));
+        return (after ? index + 1 : index, bar);
     }
 
     /// <summary>Ctrl+A, Supr and Esc on the bar, once the focus is on one of its cards (or its empty space).</summary>

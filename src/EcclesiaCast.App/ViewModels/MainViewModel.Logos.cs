@@ -50,6 +50,10 @@ public sealed partial class MainViewModel
         keepId ??= SelectedLogo?.Id
             ?? (int.TryParse(_settings.Get(ActiveLogoKey), out var saved) ? saved : null);
 
+        // What the church had chosen before this load; the starter logo below
+        // does not count as a choice.
+        var chosenBefore = keepId;
+
         // First run: leave one text logo in place so F3 shows something, and
         // so the manager opens with an example instead of an empty list.
         if (_settings.Get(LogosSeededKey) is null)
@@ -68,10 +72,10 @@ public sealed partial class MainViewModel
             }
         }
 
-        // The EcclesiaCast logo with its name (tanda Q de la 1.6.1): once, when
-        // the church has no picture or video logo of its own. Deleted, it stays
-        // deleted. It comes in first and chosen, so F3 shows it.
-        if (AddDefaultLogo() is { } added)
+        // The EcclesiaCast logo with its name (tanda Q, rule changed in tanda S
+        // de la 1.6.1): once in every installation, last in the list. It is
+        // chosen only when no logo had been chosen. Deleted, it stays deleted.
+        if (AddDefaultLogo(chosenBefore) is { } added)
             keepId = added.Id;
 
         Logos.Clear();
@@ -88,17 +92,19 @@ public sealed partial class MainViewModel
     /// Adds the EcclesiaCast logo when it is due (<see cref="DefaultLogo.ShouldAdd"/>).
     /// If the picture cannot be written it is tried again next time.
     /// </summary>
-    private Logo? AddDefaultLogo()
+    /// <returns>The logo when it came in and has to be chosen; otherwise null.</returns>
+    private Logo? AddDefaultLogo(int? chosenBefore)
     {
-        if (!string.IsNullOrEmpty(_settings.Get(DefaultLogo.OfferedKey)))
-            return null;
-
-        var existing = _logos.GetAll();
-        if (!DefaultLogo.ShouldAdd(null, existing))
+        // Tanda Q copied the picture only when it added the logo: if the file
+        // is there, this installation already got it (and maybe deleted it).
+        if (!DefaultLogo.ShouldAdd(_settings.Get(DefaultLogo.OfferedKey), File.Exists(DefaultLogoPath)))
         {
-            _settings.Set(DefaultLogo.OfferedKey, "1");
+            if (string.IsNullOrEmpty(_settings.Get(DefaultLogo.OfferedKey)))
+                _settings.Set(DefaultLogo.OfferedKey, "1");
             return null;
         }
+
+        var existing = _logos.GetAll();
 
         try
         {
@@ -117,8 +123,8 @@ public sealed partial class MainViewModel
 
             var logo = _logos.Save(DefaultLogo.Create(path, existing));
             _settings.Set(DefaultLogo.OfferedKey, "1");
-            Log.Information("Logo de EcclesiaCast agregado por defecto");
-            return logo;
+            Log.Information("Logo de EcclesiaCast agregado al final de la lista");
+            return DefaultLogo.ShouldSelect(chosenBefore, existing) ? logo : null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

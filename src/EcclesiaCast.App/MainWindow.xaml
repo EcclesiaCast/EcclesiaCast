@@ -207,8 +207,10 @@
                       Visibility="{Binding IsTransportFolded, Converter={StaticResource InverseBoolToVis}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
+                        <!-- Tanda S: la barra del volumen, corta y fija, así la de avance de arriba queda más larga -->
+                        <ColumnDefinition Width="96"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="Volumen" FontSize="11" VerticalAlignment="Center"
@@ -221,7 +223,7 @@
                     <TextBlock Grid.Column="2" Text="{Binding OutputVolume, StringFormat={}{0} %}" FontSize="11"
                                VerticalAlignment="Center" TextAlignment="Right" Margin="6,0,0,0" MinWidth="34"
                                Foreground="{StaticResource MutedBrush}"/>
-                    <Grid Grid.Column="3" IsEnabled="{Binding HasVideoPlayback}">
+                    <Grid Grid.Column="4" IsEnabled="{Binding HasVideoPlayback}">
                         <Button Content="🔇 Sin sonido" FontSize="11" Padding="6,1" Margin="6,0,0,0"
                                 Style="{StaticResource DarkButton}"
                                 Command="{Binding ToggleBackgroundSoundCommand}"
@@ -3918,6 +3920,8 @@
                          arrastrar un rectángulo para elegir varias tarjetas -->
                     <ScrollViewer x:Name="MediaScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
                                   Background="Transparent" Focusable="True" FocusVisualStyle="{x:Null}"
+                                  AllowDrop="True" DragOver="MediaScroll_DragOver"
+                                  DragLeave="MediaScroll_DragLeave" Drop="MediaScroll_Drop"
                                   PreviewMouseLeftButtonDown="MediaScroll_PreviewMouseLeftButtonDown"
                                   PreviewMouseMove="MediaScroll_PreviewMouseMove"
                                   PreviewMouseLeftButtonUp="MediaScroll_PreviewMouseLeftButtonUp"

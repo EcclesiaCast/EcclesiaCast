@@ -45,6 +45,8 @@ public partial class BackgroundFillWindow : Window
                 Content = name,
                 GroupName = "Direction",
                 Style = (Style)FindResource("SegRadio"),
+                // They wrap in the column of the colours: one row did not fit.
+                Margin = new Thickness(0, 0, 6, 6),
                 IsChecked = i == BackgroundFill.DirectionIndex(_angle),
             };
             radio.Checked += (_, _) =>
@@ -189,6 +191,62 @@ public partial class BackgroundFillWindow : Window
         };
         template.Seal();
         return template;
+    }
+
+    // ── Siempre entera en la pantalla (tanda S de la 1.6.1) ─────
+
+    private void Window_Loaded(object sender, RoutedEventArgs e) => KeepOnScreen();
+
+    /// <summary>
+    /// Choosing «Degradé» makes it taller: it moves up by itself so the buttons
+    /// never end up below the edge, without the person having to drag it.
+    /// </summary>
+    private void Window_SizeChanged(object sender, SizeChangedEventArgs e) => KeepOnScreen();
+
+    private void KeepOnScreen()
+    {
+        if (WorkAreaHere() is not { } area)
+            return;
+
+        // Never taller or wider than the screen: past that, the column of the
+        // colours scrolls and the buttons stay in sight.
+        MaxHeight = Math.Max(300, area.Height - 16);
+        MaxWidth = Math.Max(500, area.Width - 16);
+
+        var height = ActualHeight > 0 ? ActualHeight : Height;
+        var width = ActualWidth > 0 ? ActualWidth : Width;
+        if (double.IsNaN(height) || double.IsNaN(width))
+            return;
+
+        if (Top + height > area.Bottom)
+            Top = Math.Max(area.Top, area.Bottom - height);
+        if (Top < area.Top)
+            Top = area.Top;
+        if (Left + width > area.Right)
+            Left = Math.Max(area.Left, area.Right - width);
+        if (Left < area.Left)
+            Left = area.Left;
+    }
+
+    /// <summary>The usable part (without the taskbar) of the screen the window is on, in WPF units.</summary>
+    private Rect? WorkAreaHere()
+    {
+        try
+        {
+            var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            if (handle == IntPtr.Zero)
+                return SystemParameters.WorkArea;
+
+            var screen = System.Windows.Forms.Screen.FromHandle(handle).WorkingArea;
+            var dpi = VisualTreeHelper.GetDpi(this);
+            return new Rect(
+                screen.Left / dpi.DpiScaleX, screen.Top / dpi.DpiScaleY,
+                screen.Width / dpi.DpiScaleX, screen.Height / dpi.DpiScaleY);
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            return SystemParameters.WorkArea;
+        }
     }
 
     private void Accept_Click(object sender, RoutedEventArgs e)

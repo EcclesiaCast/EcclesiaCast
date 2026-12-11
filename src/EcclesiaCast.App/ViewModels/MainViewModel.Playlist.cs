@@ -425,9 +425,12 @@ public sealed partial class MainViewModel
         NoteAction(moving.Count == 1
             ? $"Mover el medio «{moving[0].Name}» a la pestaña «{tab}»"
             : $"Mover {moving.Count} medios a la pestaña «{tab}»");
+        // They go to the end of the tab they land in, in the order they had.
+        var next = Core.Media.MediaOrder.Next(_allMedia);
         foreach (var item in moving)
         {
             item.Category = tab;
+            item.SortOrder = next++;
             _media.Update(item);
         }
 
@@ -435,6 +438,41 @@ public sealed partial class MainViewModel
         StatusText = moving.Count == 1
             ? $"«{moving[0].Name}» pasó a la pestaña «{tab}»."
             : $"{moving.Count} medios pasaron a la pestaña «{tab}».";
+    }
+
+    /// <summary>
+    /// Drops cards of the open tab into another place of the same tab (tanda S
+    /// de la 1.6.1). <paramref name="gap"/> counts the cards as the bar shows
+    /// them before the move: 0 is before the first. The new order is saved and
+    /// is the one the carousel «en orden» follows.
+    /// </summary>
+    public void MoveMediaWithinTab(IReadOnlyList<MediaItem> dragged, int gap)
+    {
+        var order = MediaOrder();
+        var moving = dragged.Select(m => m.Id).Where(order.Contains).ToHashSet();
+        if (Core.Media.MediaOrder.Move(order, moving, gap) is not { } reordered)
+            return;
+
+        NoteAction(moving.Count == 1
+            ? $"Mover el medio «{dragged[0].Name}» dentro de «{SelectedMediaTab}»"
+            : $"Mover {moving.Count} medios dentro de «{SelectedMediaTab}»");
+
+        // Only this tab's cards are numbered again; the others keep theirs,
+        // since the order only counts among the cards of one tab.
+        var place = 1;
+        foreach (var id in reordered)
+        {
+            if (_allMedia.FirstOrDefault(m => m.Id == id) is not { } item)
+                continue;
+            item.SortOrder = place++;
+            _media.Update(item);
+        }
+
+        LoadMedia();
+        var first = reordered.ToList().FindIndex(moving.Contains) + 1;
+        StatusText = moving.Count == 1
+            ? $"«{dragged[0].Name}» pasó al lugar {first} de «{SelectedMediaTab}»."
+            : $"{moving.Count} medios pasaron al lugar {first} de «{SelectedMediaTab}».";
     }
 
     [RelayCommand]

@@ -3,55 +3,52 @@ using EcclesiaCast.Core.Media;
 
 namespace EcclesiaCast.Core.Tests.Logos;
 
-/// <summary>Tanda Q de la 1.6.1: every installation brings the EcclesiaCast logo, once.</summary>
+/// <summary>
+/// Tanda Q de la 1.6.1, rule changed in tanda S: every installation gets the
+/// EcclesiaCast logo once, last in the list, without changing the chosen logo.
+/// </summary>
 public class DefaultLogoTests
 {
     private const string Picture = @"C:\datos\logos\logo-ecclesiacast.png";
 
-    private static Logo Text(int order = 0) => new()
+    private static Logo Text(int id = 1, int order = 0) => new()
     {
-        Id = 1, Name = "Reunión general", Kind = LogoKind.Text, Text = "Bienvenidos", Order = order,
+        Id = id, Name = "Reunión general", Kind = LogoKind.Text, Text = "Bienvenidos", Order = order,
     };
 
-    private static Logo Image(int order = 0) => new()
+    private static Logo Image(int id = 2, int order = 0) => new()
     {
-        Id = 2, Name = "Iglesia", Kind = LogoKind.Image, Path = @"C:\fotos\iglesia.png", Order = order,
+        Id = id, Name = "Jóvenes", Kind = LogoKind.Image, Path = @"C:\fotos\jovenes.png", Order = order,
     };
 
     [Fact]
     public void A_new_installation_gets_it()
     {
-        Assert.True(DefaultLogo.ShouldAdd(null, []));
+        Assert.True(DefaultLogo.ShouldAdd(null, pictureAlreadyCopied: false));
     }
 
     [Fact]
-    public void An_update_with_only_the_starter_text_logo_gets_it()
+    public void A_church_with_its_own_logos_gets_it_too()
     {
-        Assert.True(DefaultLogo.ShouldAdd(null, [Text()]));
+        // The old rule left it out here and still wrote its mark: that mark
+        // is a different key, so it does not stop it now.
+        Assert.NotEqual(DefaultLogo.OldOfferedKey, DefaultLogo.OfferedKey);
+        Assert.True(DefaultLogo.ShouldAdd(null, pictureAlreadyCopied: false));
     }
 
     [Fact]
-    public void A_church_with_its_own_picture_or_video_logo_does_not()
+    public void Once_added_it_never_comes_back_even_if_deleted()
     {
-        var video = new Logo { Kind = LogoKind.Video, Path = @"C:\videos\intro.mp4" };
-
-        Assert.False(DefaultLogo.ShouldAdd(null, [Text(), Image()]));
-        Assert.False(DefaultLogo.ShouldAdd(null, [video]));
+        Assert.False(DefaultLogo.ShouldAdd("1", pictureAlreadyCopied: false));
+        Assert.False(DefaultLogo.ShouldAdd("1", pictureAlreadyCopied: true));
     }
 
     [Fact]
-    public void Once_offered_it_never_comes_back_even_if_deleted()
+    public void One_that_got_it_with_the_old_rule_does_not_get_it_twice()
     {
-        Assert.False(DefaultLogo.ShouldAdd("1", []));
-        Assert.False(DefaultLogo.ShouldAdd("1", [Text()]));
-    }
-
-    [Fact]
-    public void A_picture_logo_without_a_file_does_not_count_as_one()
-    {
-        var empty = new Logo { Kind = LogoKind.Image, Path = " " };
-
-        Assert.True(DefaultLogo.ShouldAdd(null, [empty]));
+        // The old rule copied the picture only when it added the logo; the
+        // file stays even if the logo was deleted afterwards.
+        Assert.False(DefaultLogo.ShouldAdd(null, pictureAlreadyCopied: true));
     }
 
     [Fact]
@@ -68,10 +65,29 @@ public class DefaultLogoTests
     }
 
     [Fact]
-    public void It_goes_first_in_the_list()
+    public void It_goes_last_in_the_list()
     {
         var logo = DefaultLogo.Create(Picture, [Text(order: 0), Image(order: 3)]);
 
-        Assert.Equal(-1, logo.Order);
+        Assert.Equal(4, logo.Order);
+    }
+
+    [Fact]
+    public void It_does_not_replace_the_chosen_logo()
+    {
+        Assert.False(DefaultLogo.ShouldSelect(2, [Text(), Image()]));
+    }
+
+    [Fact]
+    public void It_is_chosen_when_none_was()
+    {
+        Assert.True(DefaultLogo.ShouldSelect(null, [Text(), Image()]));
+        Assert.True(DefaultLogo.ShouldSelect(null, []));
+    }
+
+    [Fact]
+    public void It_is_chosen_when_the_chosen_logo_no_longer_exists()
+    {
+        Assert.True(DefaultLogo.ShouldSelect(9, [Text(), Image()]));
     }
 }
