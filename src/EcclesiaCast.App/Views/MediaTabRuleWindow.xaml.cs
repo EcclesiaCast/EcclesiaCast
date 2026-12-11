@@ -30,6 +30,7 @@ public partial class MediaTabRuleWindow : Window
 
         LogoCheck.IsChecked = current.LogoAtEnd;
         MuteCheck.IsChecked = current.Muted;
+        BrightnessField.SetSilently(current.Brightness);
         SecondsBox.Text = current.SlideSeconds.ToString();
         switch (current.Slideshow)
         {
@@ -121,7 +122,8 @@ public partial class MediaTabRuleWindow : Window
             TransitionCombo.SelectedIndex >= 0 ? (MediaTransition)TransitionCombo.SelectedIndex : MediaTransition.Fade,
             (TransitionLengthCombo.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Tag is int ms
                 ? MediaTabRule.ClampTransitionMs(ms)
-                : MediaTabRule.DefaultTransitionMs);
+                : MediaTabRule.DefaultTransitionMs,
+            MediaTabRule.ClampBrightness((int)Math.Round(BrightnessField.Value)));
         Presentation = PresentationCheck.IsChecked == true;
         DialogResult = true;
     }

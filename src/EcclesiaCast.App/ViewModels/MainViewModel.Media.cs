@@ -145,6 +145,10 @@ public sealed partial class MainViewModel
             && _allMedia.FirstOrDefault(m => m.Id == onScreen.Id) is { } original
             && string.Equals(original.Category, tab, StringComparison.OrdinalIgnoreCase))
             _presentation.RefreshBackground(Resolved(original).Clone(), ResolveFill(original));
+
+        // A brightness changed from «Configurar…» shows on the screen at once.
+        SyncBackgroundBrightness();
+        RefreshSlideCardBrightness();
     }
 
     /// <summary>Right click on a tab → «Silenciar la pestaña» / «Quitar el silencio».</summary>

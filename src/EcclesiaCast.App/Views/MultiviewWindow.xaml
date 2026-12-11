@@ -41,6 +41,7 @@
                                             BackgroundMedia="{Binding Projection.Background}"
                                             FillMedia="{Binding Projection.BackgroundFill}"
                                             BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                            BackgroundBrightness="{Binding Projection.BackgroundBrightness}"
                                             LiveVideoFrame="{Binding Projection.LiveFrame}"
                                             LogoVideoFrame="{Binding Projection.LiveLogoFrame}"
                                             Logo="{Binding Projection.ActiveLogo}"/>

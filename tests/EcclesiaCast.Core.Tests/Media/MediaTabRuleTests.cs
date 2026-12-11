@@ -4,6 +4,46 @@ namespace EcclesiaCast.Core.Tests.Media;
 
 public class MediaTabRuleTests
 {
+    [Theory]
+    [InlineData(-40)]
+    [InlineData(25)]
+    [InlineData(100)]
+    public void Brightness_IsSavedAndReadBack(int brightness)
+    {
+        var rule = new MediaTabRule(MediaTabMode.Background, false, Brightness: brightness);
+        Assert.Equal(rule, MediaTabRule.Parse(rule.ToSetting()));
+    }
+
+    [Theory]
+    [InlineData("background")]
+    [InlineData("foreground+logo+mute")]
+    [InlineData("item+show+secs10+fx-fade+fxms800")]
+    public void OldRules_ReadWithNoBrightness(string setting) =>
+        Assert.Equal(0, MediaTabRule.Parse(setting).Brightness);
+
+    [Fact]
+    public void Brightness_ZeroAddsNothingAndOutOfRangeIsClamped()
+    {
+        Assert.Equal("background", new MediaTabRule(MediaTabMode.Background, false).ToSetting());
+        Assert.Equal(-100, MediaTabRule.Parse("background+bright-500").Brightness);
+    }
+
+    [Fact]
+    public void Brightness_KeepsTheOtherExtras()
+    {
+        var rule = new MediaTabRule(MediaTabMode.Foreground, true, true, MediaSlideshow.Random, 7, MediaTransition.Zoom, 1500, -30);
+        Assert.Equal(rule, MediaTabRule.Parse(rule.ToSetting()));
+    }
+
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(-50, 0.45)]
+    [InlineData(50, 0.45)]
+    [InlineData(-100, 0.9)]
+    [InlineData(300, 0.9)]
+    public void VeilOpacity_GrowsWithTheDistanceFromZero(double brightness, double opacity) =>
+        Assert.Equal(opacity, MediaTabRule.VeilOpacity(brightness), 3);
+
     private static MediaItem Video(MediaBehavior behavior = MediaBehavior.Background, VideoEndBehavior end = VideoEndBehavior.Loop) =>
         new() { Id = 1, Name = "Aviso", Type = MediaType.Video, Behavior = behavior, EndBehavior = end };
 

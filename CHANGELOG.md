@@ -140,6 +140,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - **Animación entre un medio y el siguiente**, elegida en esa misma ventana: ninguna (corte),
     fundido, deslizar o acercar suave, y cuánto dura (de 0,3 a 3 segundos). Funciona igual con
     imágenes y con videos. Con «bajo rendimiento» prendido es un corte, para no cargar la máquina.
+- **Brillo de los medios, por pestaña**, para que resalte la letra. Abajo de Medios, al lado del
+  desenfoque, **«Brillo − 0 + ✕»**: menos de 0 oscurece el medio que está en pantalla y más de 0 lo
+  aclara (de −100 a +100). Queda guardado en la **pestaña**, no en el medio: todos los medios de
+  «Fondos», por ejemplo, salen igual de oscuros. También se cambia en clic derecho en la pestaña →
+  **Configurar…** → «Brillo de todos sus medios». Funciona igual con imágenes, videos y YouTube, y
+  se ve en la vista previa, en el EN VIVO, en la multivista, en el escenario y en las tarjetas de
+  la grilla que muestran el fondo propio de la canción o de la Biblia. No cuesta nada a la máquina:
+  es un velo negro o blanco por encima del medio y por debajo de la letra. En la transmisión (OBS,
+  vMix) no se usa: ahí los fondos no salen, y los medios que salen lo hacen solos, sin letra encima.
+  El desenfoque, en cambio, sigue quedando en cada medio.
 
 ### Corregido
 

@@ -111,6 +111,20 @@ public partial class ProjectedView : UserControl
         DependencyProperty.Register(nameof(BackgroundBlur), typeof(double), typeof(ProjectedView),
             new PropertyMetadata(0d, (d, e) => ((ProjectedView)d).ApplyBlur((double)e.NewValue)));
 
+    /// <summary>
+    /// Brightness of the media, −100 (darker) to +100 (lighter), as the rule
+    /// of its tab says: a veil over the media and under the text.
+    /// </summary>
+    public static readonly DependencyProperty BackgroundBrightnessProperty =
+        DependencyProperty.Register(nameof(BackgroundBrightness), typeof(double), typeof(ProjectedView),
+            new PropertyMetadata(0d, (d, e) => BrightnessVeil.Apply(((ProjectedView)d).MediaVeil, (double)e.NewValue)));
+
+    public double BackgroundBrightness
+    {
+        get => (double)GetValue(BackgroundBrightnessProperty);
+        set => SetValue(BackgroundBrightnessProperty, value);
+    }
+
     private string? _lastImagePath;
 
     /// <summary>Bumped on every change of background: the answer of an older read must be ignored.</summary>
