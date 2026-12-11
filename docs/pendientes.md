@@ -294,6 +294,15 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
     Biblia, números, un punto como título y la transmisión con título y cita. Todo «ok», con
     los pedidos de abajo.
 
+### Carrusel (pedido el 10/12/2026, entra en la 1.6.1)
+
+**Tanda L.** Ya se podía hacer que una pestaña de medios pase sola (en orden o al azar, con
+segundos por imagen), pero estaba escondido en las reglas de la pestaña.
+- [ ] Una pestaña **«Carrusel»** de fábrica, ya configurada para pasar sola, así la gente sabe
+  que existe. Cualquier otra pestaña puede hacer lo mismo. «Carpeta» = pestaña de medios, no una
+  carpeta de Windows.
+- [ ] **Animación entre un medio y el siguiente** (fundido y otras), a elegir, con su duración.
+
 ### Respuestas de Alexis a la 1.6.1-prueba.6 (10/12/2026)
 
 Probado y bien: toda la galería de sermones (1–7), la de canciones salvo «Sobre video» (9, 11–13),
