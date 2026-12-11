@@ -35,8 +35,12 @@ public static class SlideFormats
             ? own with { Look = theirs.Look }
             : target?.Verses;
 
-        var theirBoxes = source?.TextBoxes ?? [];
-        var ownBoxes = target?.TextBoxes ?? [];
+        // The second version of a verse goes to the other's second version,
+        // whatever their places in the list of boxes (tanda N).
+        var theirBoxes = (source?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
+        var ownBoxes = (target?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
+        var theirSecond = SermonVerses.SecondBoxOf(source);
+        var ownSecond = SermonVerses.SecondBoxOf(target);
         var boxes = new List<SlideTextBox>();
         for (var i = 0; i < theirBoxes.Count; i++)
         {
@@ -51,11 +55,40 @@ public static class SlideFormats
         if (keepOwn)
             boxes.AddRange(ownBoxes.Skip(theirBoxes.Count));
 
+        // The letter of the second version on the target's own words. A verse
+        // of before the tanda N (its second version still under the first)
+        // takes the box of the source with its own words.
+        var second = ownSecond is not null
+            ? theirSecond is null ? ownSecond : theirSecond with { Text = ownSecond.Text }
+            : theirSecond is not null && verses is { SecondInBox: false, SecondVersion.Length: > 0, SecondText.Length: > 0 }
+                ? theirSecond with { Text = $"[{verses.SecondVersion}] {verses.SecondText}" }
+                : null;
+        if (second is not null)
+        {
+            boxes.Add(second);
+            verses = verses is null ? null : verses with { SecondInBox = true };
+        }
+
         var result = (source ?? new SlideOverride()) with
         {
             Boxes = boxes.Count == 0 ? null : boxes,
             Verses = verses,
         };
+
+        // A verse in one version does not take the place the source leaves to
+        // its second (nor the other way round): its words keep their own box.
+        if ((theirSecond is null) != (second is null) && target is not null)
+        {
+            result = result with
+            {
+                BoxX = target.BoxX,
+                BoxY = target.BoxY,
+                BoxWidth = target.BoxWidth,
+                BoxHeight = target.BoxHeight,
+                AlignV = target.AlignV,
+            };
+        }
+
         return result.IsEmpty ? null : result;
     }
 }

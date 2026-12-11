@@ -107,10 +107,18 @@ public static class SlideDecor
     {
         var size = Math.Max(8, box.FontSize);
         var align = box.AlignH;
+        var shown = SlideTextFit.ApplyCase(box.Text, box.Case ?? textCase) ?? string.Empty;
+        var family = string.IsNullOrWhiteSpace(box.FontFamily) ? mainFont : new FontFamily(box.FontFamily);
+
+        // The second version of a verse is as long as the verse: it shrinks to
+        // fit its box, as the main words do, instead of spilling out of it.
+        if (box.SecondVersion)
+            size = FittingSize(shown, family, box, size);
+
         var text = new TextBlock
         {
-            Text = SlideTextFit.ApplyCase(box.Text, box.Case ?? textCase) ?? string.Empty,
-            FontFamily = string.IsNullOrWhiteSpace(box.FontFamily) ? mainFont : new FontFamily(box.FontFamily),
+            Text = shown,
+            FontFamily = family,
             FontSize = size,
             FontWeight = box.Bold ? FontWeights.Bold : FontWeights.Normal,
             FontStyle = box.Italic ? FontStyles.Italic : FontStyles.Normal,
@@ -170,5 +178,33 @@ public static class SlideDecor
             Padding = fill is null ? new Thickness(0) : new Thickness(size * 0.5, 0, size * 0.5, 0),
             Child = words,
         };
+    }
+
+    /// <summary>
+    /// The biggest letter, up to <paramref name="size"/>, at which the words
+    /// fit the box: its width (less the card's sides, if it has one) and its
+    /// height. Never under 16.
+    /// </summary>
+    private static double FittingSize(string text, FontFamily family, SlideTextBox box, double size)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return size;
+
+        var typeface = new Typeface(family, box.Italic ? FontStyles.Italic : FontStyles.Normal,
+            box.Bold ? FontWeights.Bold : FontWeights.Normal, FontStretches.Normal);
+        while (size > 16)
+        {
+            var sides = string.IsNullOrWhiteSpace(box.Fill) ? 0 : size;
+            var measured = new FormattedText(text, System.Globalization.CultureInfo.CurrentCulture,
+                FlowDirection.LeftToRight, typeface, size, Brushes.White, 1.0)
+            {
+                MaxTextWidth = Math.Max(20, box.Width - sides),
+            };
+            if (measured.Height <= Math.Max(20, box.Height))
+                break;
+            size = Math.Max(16, size * 0.94);
+        }
+
+        return size;
     }
 }

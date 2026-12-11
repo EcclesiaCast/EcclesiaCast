@@ -17,7 +17,10 @@ public enum VerseLook
 /// <see cref="Passage"/> key, how many verses go on each and the look.
 /// With a <see cref="SecondVersion"/> the slide also shows the same verses
 /// in that Bible (<see cref="SecondText"/>), as the Bible tab shows two
-/// versions together: «[RVR] …» and «[NTV] …».
+/// versions together: «[RVR] …» and «[NTV] …». Since the tanda N (1.6.1)
+/// the second version goes in a box of its own (<see cref="SecondInBox"/>,
+/// the box marked <see cref="SlideTextBox.SecondVersion"/>), so each version
+/// has its own letter; the slides made before it draw it under the first.
 /// </summary>
 public sealed record SlideVerses(
     string Passage,
@@ -30,7 +33,8 @@ public sealed record SlideVerses(
     VerseLook Look = VerseLook.Sermon,
     string? Version = null,
     string? SecondVersion = null,
-    string? SecondText = null)
+    string? SecondText = null,
+    bool SecondInBox = false)
 {
     /// <summary>«Juan 2:3» or «Juan 2:3-4».</summary>
     public string Reference => First == Last

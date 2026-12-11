@@ -30,11 +30,12 @@ public interface ITextPrompt
     /// <summary>
     /// «Versículos de la Biblia…»: a passage and, with
     /// <paramref name="withOptions"/>, how many verses on each slide and their
-    /// look, and a second Bible among <paramref name="seconds"/> (their
-    /// abbreviations) to show each verse in both. <paramref name="problemOf"/>
-    /// says why a passage cannot be used (null when it can); the window stays
-    /// open until it can. Null if cancelled.
+    /// look, the Bible to take them from and a second one, both among
+    /// <paramref name="versions"/> (their abbreviations, the one in use first)
+    /// to show each verse in both. <paramref name="problemOf"/> says why a
+    /// passage cannot be used in a version (null when it can); the window
+    /// stays open until it can. Null if cancelled.
     /// </summary>
     VersesRequest? AskVerses(string title, string message, VersesRequest start, bool withOptions,
-        Func<string, string?> problemOf, IReadOnlyList<string>? seconds = null);
+        Func<string, string?, string?> problemOf, IReadOnlyList<string>? versions = null);
 }

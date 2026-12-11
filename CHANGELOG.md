@@ -59,6 +59,19 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     diapositiva muestra el versículo en las dos, como la pestaña Biblia con dos versiones
     («[RV1909] …» y debajo «[BLM] …»). Funciona con el formato del sermón y con el de la Biblia; la
     pestaña «Versículos» lo muestra («RV1909 + BLM») y lo conserva al extender o editar el pasaje.
+  - **Elegir la versión principal** de los versículos: la ventana tiene **«Versión»** además de la
+    segunda, con todas las Biblias instaladas, sin cambiar la de la pestaña Biblia. La segunda no
+    puede ser la misma. Se acuerda de las dos que elegiste la última vez, también al volver a abrir
+    el programa, y se cambia después con «✏ Editar pasaje…» (rehace las diapositivas del pasaje).
+  - **Cada versión en su cuadro, con su letra:** con dos versiones, la segunda va en un cuadro
+    propio debajo de la primera, así se les cambia la letra, el tamaño, el color y el estilo por
+    separado. En el editor se llaman «Versión RV1909» y «Versión BLM». La segunda se achica sola
+    para entrar en su cuadro. Se conserva al extender, rellenar o editar el pasaje (las
+    diapositivas nuevas salen con la letra de la primera), al cambiar de formato, al poner un
+    diseño y al restablecer. «Copiar formato / Pegar formato» y «Aplicar formato a las de este
+    tipo» pasan la letra de cada versión a su versión. Los versículos con dos versiones de la
+    1.6.1-prueba.8 se siguen viendo igual; al abrir el sermón en el editor y guardar, pasan a tener
+    cada versión en su cuadro.
   - **Los versículos, adentro del editor del sermón:** la pestaña «Versículos» (a la derecha, al
     lado de Texto y Caja, sólo cuando la diapositiva elegida es de un versículo) muestra cada pasaje
     con sus diapositivas. Desde ahí sacás un pasaje o una diapositiva, agregás otro pasaje y lo
