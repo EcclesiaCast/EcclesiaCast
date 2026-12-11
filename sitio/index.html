@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EcclesiaCast · Canciones y Biblia en un solo programa, gratis</title>
-<meta name="description" content="Programa libre y gratuito para proyectar en la iglesia: letras de canciones, la Biblia en una o dos versiones, fondos con video y avisos. Para Windows, en español.">
+<title>EcclesiaCast · Programa gratis para proyectar en la iglesia</title>
+<meta name="description" content="Programa gratis y libre para proyectar en la iglesia: letras de canciones, la Biblia en una o dos versiones, fondos con video, avisos y control desde el celular. Para Windows, en español, funciona sin internet.">
 <link rel="canonical" href="https://ecclesiacast.org/">
 <meta name="theme-color" content="#0B1A33">
 <meta name="google-site-verification" content="B9b6A0eGc6BTN_kn1SrFvEAGkx9QzVlEUR5BRmTF2sQ">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_LA">
 <meta property="og:site_name" content="EcclesiaCast">
-<meta property="og:title" content="EcclesiaCast · Canciones y Biblia en un solo programa, gratis">
+<meta property="og:title" content="EcclesiaCast · Programa gratis para proyectar en la iglesia">
 <meta property="og:description" content="Programa libre para proyectar en la iglesia: canciones, la Biblia en dos versiones a la vez, fondos con video y control desde el celular. Para Windows.">
 <meta property="og:url" content="https://ecclesiacast.org/">
 <meta property="og:image" content="https://ecclesiacast.org/img/tarjeta.png">
@@ -25,6 +25,52 @@
 <link rel="preload" href="fuentes/anton.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="estilos.css">
 <script>document.documentElement.classList.add('js')</script>
+<!-- Ficha para buscadores (Google, Gemini): qué es el programa, para qué sistema y que es gratis -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ecclesiacast.org/#organizacion",
+      "name": "EcclesiaCast",
+      "url": "https://ecclesiacast.org/",
+      "logo": "https://ecclesiacast.org/img/icono-512.png",
+      "email": "somos.ecclesiacast@gmail.com",
+      "sameAs": [
+        "https://github.com/EcclesiaCast/EcclesiaCast",
+        "https://www.instagram.com/somos.ecclesiacast/",
+        "https://www.tiktok.com/@somos.ecclesiacast"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ecclesiacast.org/#sitio",
+      "name": "EcclesiaCast",
+      "url": "https://ecclesiacast.org/",
+      "inLanguage": "es",
+      "publisher": { "@id": "https://ecclesiacast.org/#organizacion" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "EcclesiaCast",
+      "description": "Programa gratis y libre para proyectar en la iglesia: letras de canciones, la Biblia en una o dos versiones a la vez, fondos con video, avisos, PowerPoint y control desde el celular. Funciona sin internet.",
+      "url": "https://ecclesiacast.org/",
+      "downloadUrl": "https://github.com/EcclesiaCast/EcclesiaCast/releases/latest",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Programa de proyección para iglesias",
+      "operatingSystem": "Windows 10, Windows 11",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "image": "https://ecclesiacast.org/img/tarjeta.png",
+      "screenshot": "https://ecclesiacast.org/img/operador.webp",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://ecclesiacast.org/#organizacion" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -46,7 +92,9 @@
       <a href="novedades.html">Novedades</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#colaborar">Colaborar</a>
+      <a href="#donar" class="solo-angosto">Donar</a>
     </nav>
+    <a class="boton boton-chico boton-donar" href="#donar" data-goatcounter-click="donar-cabezal" data-goatcounter-title="Botón Donar del cabezal">Donar</a>
     <a class="boton boton-chico" href="https://github.com/EcclesiaCast/EcclesiaCast/releases/download/v1.0.0/EcclesiaCast-1.0.0-setup.exe" data-release="url" data-goatcounter-click="descargar" data-goatcounter-title="Descargar el programa">Descargar</a>
   </div>
 </header>
@@ -378,10 +426,28 @@
         <ul class="ayudas">
           <li><strong>¿Encontraste una falla o tenés una idea?</strong> Contala en <a href="https://github.com/EcclesiaCast/EcclesiaCast/issues">GitHub</a>: queda a la vista de todos y otra iglesia con el mismo problema la encuentra. Hace falta una cuenta de GitHub, que es gratis.</li>
           <li><strong>Contale a otra iglesia.</strong> Es la mejor ayuda.</li>
-          <li><strong>¿Querés ayudar a que siga?</strong> Podés <a href="https://paypal.me/ecclesiacast" data-goatcounter-click="donar" data-goatcounter-title="Donar por PayPal">colaborar con lo que quieras por PayPal</a>. Es opcional: el programa es y seguirá siendo gratis.</li>
+          <li><strong>¿Querés ayudar a que siga?</strong> Podés <a href="#donar">donar lo que quieras</a>. Es opcional: el programa es y seguirá siendo gratis.</li>
           <li><strong>Marcalo con una estrella en <a href="https://github.com/EcclesiaCast/EcclesiaCast">GitHub</a>.</strong> Ayuda a que más iglesias lo encuentren y a conseguir la firma digital del instalador.</li>
           <li><strong>¿Sabés programar?</strong> El <a href="https://github.com/EcclesiaCast/EcclesiaCast">código está en GitHub</a> y las mejoras son bienvenidas.</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="donar revelar" id="donar">
+      <h3>Donar</h3>
+      <p>Lo que des ayuda a pagar el dominio, la firma digital del instalador y el tiempo para seguir mejorándolo. Es opcional: el programa es y seguirá siendo gratis.</p>
+      <div class="donar-opciones">
+        <div class="donar-opcion">
+          <h4>PayPal</h4>
+          <p>Desde cualquier país, con tu cuenta de PayPal o con tarjeta.</p>
+          <a class="boton" href="https://paypal.me/ecclesiacast" data-goatcounter-click="donar" data-goatcounter-title="Donar por PayPal">Donar por PayPal</a>
+        </div>
+        <!-- FALTA: el link de pago de Mercado Pago. Al tenerlo, cambiar el href y sacar «hidden». -->
+        <div class="donar-opcion" hidden>
+          <h4>Mercado Pago</h4>
+          <p>Desde Uruguay, con tu cuenta de Mercado Pago o con tarjeta.</p>
+          <a class="boton" href="#" data-goatcounter-click="donar-mercadopago" data-goatcounter-title="Donar por Mercado Pago">Donar por Mercado Pago</a>
+        </div>
       </div>
     </div>
 
