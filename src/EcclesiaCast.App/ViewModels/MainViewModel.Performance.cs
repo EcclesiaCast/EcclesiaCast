@@ -53,20 +53,25 @@ public sealed partial class MainViewModel
     {
         // The installer asks once and leaves its answer in the registry; it
         // only counts until the operator has chosen something here.
-        var initial = LowPerformance.InitialSetting(_settings.Get(LowPerformance.SettingKey), ReadInstallerChoice());
+        var initial = LowPerformance.InitialSetting(_settings.Get(LowPerformance.SettingKey), ReadInstallerChoice(LowPerformance.InstallerValueName));
         if (initial is not null)
             _settings.Set(LowPerformance.SettingKey, initial);
+
+        // The installer also asks whether to count (anonymously) that the program is used.
+        var usage = UsageCount.InitialSetting(_settings.Get(UsageCount.EnabledKey), ReadInstallerChoice(UsageCount.InstallerValueName));
+        if (usage is not null)
+            _settings.Set(UsageCount.EnabledKey, usage);
 
         IsLowPerformance = LowPerformance.IsOn(_settings.Get(LowPerformance.SettingKey));
         _startingUp = false;
     }
 
-    private static string? ReadInstallerChoice()
+    private static string? ReadInstallerChoice(string valueName)
     {
         try
         {
             using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(LowPerformance.InstallerRegistryKey);
-            return key?.GetValue(LowPerformance.InstallerValueName)?.ToString();
+            return key?.GetValue(valueName)?.ToString();
         }
         catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
         {
