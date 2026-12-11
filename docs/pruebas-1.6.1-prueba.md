@@ -1,69 +1,53 @@
-# Qué probar en la 1.6.1 de prueba.9 (11/12/2026)
+# Qué probar en la 1.6.1 de prueba.10 (11/12/2026)
 
-Instalador: `dist\EcclesiaCast-1.6.1-prueba.9-setup.exe`. No está publicado.
-Trae la prueba.8 más las tandas M (diseños propios y plantillas), N (versiones de la Biblia) y
-O (brillo de los medios). Antes de probar, guardá una copia de la biblioteca (💾).
+Instalador: `dist\EcclesiaCast-1.6.1-prueba.10-setup.exe`. No está publicado.
+Trae la prueba.9 más las tandas P (carrusel y «Configurar…»), Q (EN VIVO, YouTube y logo) y
+R (fondo de color o degradé). Antes de probar, guardá una copia de la biblioteca (💾).
 
-## Carrusel (de la prueba.8, sin probar)
+## Carrusel y «Configurar…» de las pestañas (tanda P)
 
-1. En la lista de pestañas de medios (abajo a la izquierda) aparece «Carrusel», después de Anuncios, con un ▶ azul.
-2. Clic en «Carrusel» estando vacía: un texto explica que es un carrusel, que arrastres imágenes y videos y que hagas clic en uno.
-3. Arrastrá 3 imágenes y 1 video corto desde el Explorador. Clic en la primera imagen: ocupa toda la pantalla, a los 10 segundos pasa a la siguiente con un fundido, y después del último vuelve al primero.
-4. El paso de imagen a video y de video a imagen: sin negro en el medio, con el mismo fundido.
-5. Con el carrusel andando, proyectá una canción: el carrusel se va y no vuelve solo.
-6. Clic derecho en «Carrusel» → «Configurar…»: está el recuadro «▶ Carrusel: pasar los medios solos», con «Sí, en orden», 10 segundos, Fundido y 0,8.
-7. Probá las animaciones: «Deslizar» con 1 segundo, «Acercar suave» y «Ninguna (corte)» (la duración queda gris).
-8. Mientras pasa una animación, hacé clic en un medio de otra pestaña: entra enseguida y no queda pegada la imagen del carrusel.
-9. Con «bajo rendimiento» prendido, los cambios del carrusel son cortes directos.
-10. En otra pestaña (por ejemplo Fondos), «Configurar…» → «Sí, al azar»: aparece el ▶ y pasan todos sin repetirse.
-11. Borrá la pestaña «Carrusel», cerrá y abrí el programa: no vuelve.
-12. En la notebook, si la ventana de «Configurar…» no entra entera, se baja con la rueda del mouse.
+1. Pestaña «Carrusel» con 3 imágenes: clic en una. Pasan solas cada 10 segundos.
+2. Con el carrusel andando, «Apagar salida» (Esc) y esperá 20 segundos: la salida sigue apagada y abajo dice que el carrusel está parado porque la salida está apagada.
+3. Después, clic en una imagen del Carrusel: se prende la salida y el carrusel sigue solo.
+4. Carrusel con un video: durante el video, Esc, y esperá más de lo que dura. No vuelve solo.
+5. Con el carrusel andando, proyectá una canción, y después probá «Sin fondo» (F4): en los dos casos el carrusel se corta, como antes.
+6. Un video con «Qué sigue después → otro medio» y una pestaña «▶▶ continua»: con la salida prendida siguen pasando como antes.
+7. Clic derecho en una pestaña de medios → «Configurar…»: la ventana se ve entera, sin barra de desplazamiento, en dos columnas («Dónde va», «Sonido y transmisión», «Brillo» a la izquierda; «Carrusel» y «Presentación» a la derecha).
+8. En «Sonido y transmisión», tildá «📡 Sale en la transmisión» y Guardar: arriba de Medios, la casilla «📡 en transmisión» de esa pestaña queda tildada y la pestaña muestra la 📡.
+9. Al revés: destildá «📡 en transmisión» arriba de Medios (o clic derecho en la pestaña) y abrí «Configurar…»: aparece destildada.
+10. «🔇 Silenciar los medios de la pestaña» y Guardar: la pestaña muestra el 🔇 y sus videos salen sin sonido.
+11. Brillo en −30 y Guardar: los medios de la pestaña salen más oscuros.
+12. Con «Sí, en orden» en Carrusel, «Usar como presentación» se apaga; con «No, uno por clic» se puede tildar.
+13. Cambiá algo y tocá «Cancelar»: no cambia nada, tampoco la 📡.
 
-## Diseños propios del sermón y plantillas (tanda M)
+## EN VIVO, YouTube y logo (tanda Q)
 
-13. Clic derecho en un sermón → «Retocar el diseño del sermón…». Cada cuadro (título, puntos, versículo, cita) tiene un borde punteado con su nombre. Cambiá el ancho del título: la línea punteada amarilla se achica o agranda.
-14. En la pestaña «Puntos», tocá «El título» y después «Los puntos»: se resalta en amarillo el cuadro que corresponde. Con «Arriba ↕ abajo» el cuadro baja.
-15. Proyectá ese sermón y mirá la grilla: no aparece ninguna línea punteada.
-16. «Usar sólo en este sermón»: en la galería aparece primero «… (retocado)», como antes.
-17. «Guardar como diseño nuevo…» con el nombre «Domingo». Abrí la galería de **otro** sermón: está en «Tus diseños», dibujado con ese sermón.
-18. Guardá otro diseño también como «Domingo»: pregunta si lo reemplaza. «No» te deja poner otro nombre; «Sí» lo reemplaza.
-19. En la galería, «Domingo» → «✎ Renombrar…» → «Culto»: cambia y queda así.
-20. «🗑 Borrar» sobre «Culto»: desaparece de la galería, pero el sermón que lo tenía puesto se sigue viendo igual.
-21. Hacé una copia de seguridad, borrá un diseño propio y restaurá la copia: el diseño vuelve.
-22. Temas → Plantillas listas, y en la galería de una canción: está «Tercio superior», con la letra arriba y sin la leyenda.
-23. Un sermón con un diseño de degradé (por ejemplo «Amanecer»): arriba de la grilla el botón dice «🎨 Fondo del diseño: degradé», no «Sin fondo propio».
-24. Un sermón con diseño «Sin fondo» y una canción que sigue el tema principal: los dos dicen «🖼 Sin fondo propio».
-25. Una canción con la plantilla «Clásico»: dice «🎨 Fondo de su tema: degradé». Con una imagen propia de Medios, vuelve a decir «Fondo: (nombre)».
+14. Proyectá un video de fondo: debajo del LIVE hay dos filas bajas con ⏮ ⏪ ⏸ ⏩, la barra de avance, el tiempo, Volumen y «Sin sonido / Suena». Todo funciona.
+15. Con ese video en pantalla, proyectá un versículo o una letra sin fondo: los controles quedan en gris y el cuadro LIVE **no cambia de tamaño**.
+16. Sin video, la barra de Volumen sigue andando (es también la de la música).
+17. El botón ▾ a la derecha de la barra de avance deja una sola fila, sin el volumen. Cerrá y abrí el programa: sigue así. ▸ lo vuelve a mostrar.
+18. En la pestaña PREVIEW, los controles están en el mismo lugar y el cuadro no salta al cambiar de pestaña.
+19. Barra de medios → ▶ YouTube: la ventana abre sin sonido. Arriba, «🔇 Sin sonido» pasa a «🔊 Con sonido» y suena; otro clic lo vuelve a silenciar.
+20. Agregá un video con 🔗 (o desde la ventana de YouTube, «Agregar este video») eligiendo «🌐 Reproducir por internet»: al proyectarlo suena, y debajo del LIVE dice «🔊 Suena».
+21. Un video de YouTube que ya tenías silenciado sigue sin sonar. Con la pestaña YouTube silenciada en «Configurar…», uno nuevo tampoco suena.
+22. **Logo:** la flecha ▾ al lado de «Logo (F3)» muestra «EcclesiaCast» primero y elegido. F3 lo proyecta centrado, con el ícono y el nombre. ¿Te gusta cómo quedó?
+23. Borralo en «Administrar logos…», cerrá y abrí el programa: no vuelve.
+24. En una instalación que ya tenía un logo con imagen propia, no aparece el de EcclesiaCast.
 
-## Versión principal y letra de cada versión (tanda N)
+## Fondo de color o degradé (tanda R)
 
-26. «➕ Diapositiva» → «Versículos de la Biblia…»: aparece «Versión», arrancando en la Biblia que estás usando.
-27. Elegí otra versión (por ejemplo NVI) con «Salmo 1»: las diapositivas salen con «[NVI] …» y la pestaña Biblia sigue con la de antes.
-28. «Segunda versión» no muestra la elegida arriba. Si pasás a principal la que estaba de segunda, la segunda vuelve a «Ninguna».
-29. Cerrá y abrí el programa: la ventana arranca con las versiones que elegiste la última vez.
-30. Agregá un pasaje con dos versiones (por ejemplo NTV y PDT). En el editor, el selector de cuadros dice «Versión NTV» y «Versión PDT». La segunda está debajo, en cursiva y más chica.
-31. Elegí «Versión PDT» y cambiale la letra, el tamaño, el color y la negrita o cursiva: cambia sólo esa. Después cambiale la letra a «Versión NTV»: cambia sólo la principal.
-32. Con un versículo largo, la segunda versión se achica para entrar en su cuadro.
-33. «＋1 antes», «＋1 después» y «✏ Editar pasaje…» (agrandando la cita): los nuevos salen con la letra de cada versión.
-34. «✏ Editar pasaje…» cambiando «Versión» (por ejemplo a RV1960): se rehacen las diapositivas y se conserva la letra de cada versión.
-35. Pasá el pasaje al formato de la Biblia y de vuelta al del sermón: las dos versiones siguen en sus cuadros.
-36. «Copiar formato» de un versículo con dos versiones y «Pegar formato» en otro: toma la letra de cada versión y conserva sus palabras. «Aplicar formato a las de este tipo» hace lo mismo con todos.
-37. Pegá ese formato sobre un versículo de una sola versión: su texto no se achica ni se mueve.
-38. Con un diseño puesto, «Restablecer diapositiva» en un versículo con dos versiones: vuelve a su lugar y la segunda conserva su texto.
-39. Un sermón con dos versiones hecho en la prueba.8 se ve igual que antes. Al abrirlo en el editor, cada versión aparece en su cuadro: con «Guardar» queda así, con «Cancelar» como estaba.
-40. Proyectá un versículo con dos versiones en los dos formatos: se ven las dos y no se pisan con la cita.
-
-## Brillo de los medios (tanda O)
-
-41. Medios → Fondos → clic en una imagen. Al lado de «Desenfoque» aparece «Brillo». Bajalo a −30: la imagen se oscurece en la pantalla, la vista previa y el EN VIVO; la letra no cambia.
-42. Poné otra imagen de Fondos: sale también con −30.
-43. Un video de Fondos y un video de YouTube de esa pestaña: se oscurecen igual.
-44. Subí el brillo a +40: se aclara con un velo blanco. La ✕ lo vuelve a 0.
-45. Un medio de otra pestaña (por ejemplo Anuncios) sale con su propio brillo, 0 si nunca lo tocaste.
-46. Clic derecho en Fondos → «Configurar…» → «Brillo de todos sus medios»: dice −30. Cambialo a −50 con un fondo de esa pestaña en pantalla: se oscurece al instante.
-47. Cerrá y abrí el programa: Fondos sigue en −50.
-48. Una canción con fondo propio sacado de Fondos: las tarjetas de la grilla se ven oscurecidas igual que la pantalla. Probalo también con el fondo de la Biblia.
-49. La multivista (⧉) y el escenario muestran el fondo con el mismo brillo.
-50. Con un logo de fondo o una página web en vivo, «Brillo» no aparece.
-51. Un carrusel con brillo −40: al pasar de un medio a otro, la animación mantiene el oscurecido.
-52. Una pestaña sin tocar se ve igual que antes, con «Configurar…» en 0.
+25. Abrí una canción. Arriba de la grilla, el botón del fondo («🖼 Sin fondo propio») tiene «Color o degradé…».
+26. Se abre una ventana chica con «Color liso», una vista previa («Santo, santo, santo») y una fila de colores. Tocá varios: la vista previa cambia y el elegido queda con borde.
+27. «Otro color…»: elegí cualquiera; aparece al final de la fila y en la vista previa.
+28. «Degradé (dos colores)»: aparecen «Segundo color», «Dirección» y «Degradés listos». Probá las tres direcciones y algún degradé listo.
+29. «Usar este fondo»: el botón dice «🎨 Fondo: degradé» (o «color») y las tarjetas de la grilla lo muestran.
+30. Con una imagen de Medios en pantalla, proyectá esa canción: la imagen se va y se ve el color o degradé detrás de la letra, también en la vista previa y el EN VIVO.
+31. Con la canción proyectada, cambiá el color: cambia enseguida y no se corre la diapositiva.
+32. «Elegir un fondo de la biblioteca» → una imagen: el botón dice «Fondo: (nombre)» y las tarjetas muestran la imagen.
+33. Volvé a poner un color y «Quitar el fondo propio»: el botón vuelve a lo que traiga el tema.
+34. En un sermón, lo mismo (25, 29 y 30): el botón dice «🎨 Fondo: …». En su galería de diseños, cada tarjeta muestra el diseño sobre tu color.
+35. Un versículo con el formato de la Biblia dentro de ese sermón también sale con el color del sermón.
+36. En la pestaña Biblia, botón del fondo → «Color o degradé…»: el botón dice «🎨 Biblia: color» y los versículos de la grilla lo muestran. Proyectá una canción con imagen y después un versículo: se ve el color de la Biblia. «Quitar el fondo propio» vuelve a «Biblia: sin fondo propio».
+37. Duplicá una canción con color propio: la copia sale con el mismo fondo.
+38. Copia de seguridad y restaurar sólo «Canciones»: las canciones y sermones mantienen su color o degradé.
+39. Cerrá y abrí el programa: los fondos de color siguen en la canción, el sermón y la Biblia.
