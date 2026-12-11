@@ -294,6 +294,34 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
     Biblia, números, un punto como título y la transmisión con título y cita. Todo «ok», con
     los pedidos de abajo.
 
+### Respuestas de Alexis a la 1.6.1-prueba.9 (11/12/2026)
+
+Todo bien del 1 al 52 (carrusel, diseños propios, Tercio superior, botón del fondo, versión
+principal, cada versión en su cuadro y brillo por pestaña), salvo el punto 4.
+
+**Tanda P — Carrusel y configuración de pestañas**
+- [ ] Con «Apagar salida» (Esc), el carrusel sale de la pantalla, pero al cumplirse el tiempo
+  vuelve solo con el siguiente. Si no se está proyectando, tiene que pararse; al ponerlo de nuevo,
+  arranca otra vez.
+- [ ] La ventana «Configurar…» de la pestaña: mejor orden y, si se puede, sin barra de desplazamiento.
+- [ ] Llevar a esa ventana «Silenciar la pestaña» y «Sale en la transmisión» (📡), cada uno con una
+  explicación corta.
+
+**Tanda Q — EN VIVO, YouTube y logo**
+- [ ] El cuadro LIVE no puede cambiar de tamaño al proyectar Biblia o letra sin fondo: dejar los
+  controles (barra de avance, volumen, etc.) apagados en vez de esconderlos, y compactarlos (una
+  opción, como la barra de título).
+- [ ] La ventana de YouTube para buscar arranca **sin sonido** (un botón grande arriba para
+  prenderlo), así no suenan dos cosas mientras se busca.
+- [ ] Un video de YouTube agregado «por internet» tiene que entrar **con sonido** (hoy entra sin
+  sonido; cambia lo decidido el 19/11).
+- [ ] **Logo por defecto:** el de EcclesiaCast con el nombre, en todas las instalaciones (nuevas y
+  las que actualizan, si no tienen logo). Se puede borrar.
+
+**Tanda R — Fondo de color o degradé**
+- [ ] En el fondo de la Biblia, de cada sermón y de cada canción, poder poner un **color** o un
+  **degradé** (hoy el menú del fondo sólo ofrece medios de la biblioteca).
+
 ### Respuestas de Alexis a la 1.6.1-prueba.8 (11/12/2026)
 
 Probado y bien del 1 al 32 (diseños nuevos «se leen bien, me gustan», editor del diseño, galería
