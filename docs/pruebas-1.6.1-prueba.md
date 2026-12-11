@@ -1,7 +1,7 @@
-# Qué probar en la 1.6.1 de prueba.7 (10/12/2026)
+# Qué probar en la 1.6.1 de prueba.8 (10/12/2026)
 
-Instalador: `dist\EcclesiaCast-1.6.1-prueba.7-setup.exe`. No está publicado.
-Trae la prueba.6 más las tandas I (diseños), J (versículos) y K (varios). Antes de probar,
+Instalador: `dist\EcclesiaCast-1.6.1-prueba.8-setup.exe`. No está publicado.
+Trae la prueba.6 más las tandas I (diseños), J (versículos), K (varios) y L (carrusel). Antes de probar,
 guardá una copia de la biblioteca (💾).
 
 1. **Diseños nuevos del sermón:** clic derecho en un sermón → «Diseño del sermón…». Hay 10 nuevos (Amanecer, Cartel, Mar profundo, Bosque, Vino, Alto contraste, Atardecer, Pizarra, Pergamino y Luz), con degradés y títulos destacados con una raya, una barra o un cuadro. ¿Te gustan? ¿Se leen bien en el proyector?
@@ -40,3 +40,15 @@ guardá una copia de la biblioteca (💾).
 31. Los videos que ya estaban como «YouTube …» toman su título al abrir el programa con internet. Uno que renombraste a mano conserva tu nombre.
 32. **Supr en la lista de canciones:** elegí una canción y apretá Supr. Pregunta si mandarla a la papelera; «Sí» la manda y queda elegida la de abajo. Lo mismo en la pestaña Sermones.
 33. Escribiendo en el buscador de canciones, Supr borra letras y no pregunta nada. En la grilla, Supr sigue borrando la diapositiva.
+34. **Carrusel:** en la lista de pestañas de medios (abajo a la izquierda) aparece «Carrusel», después de Anuncios, con un ▶ azul.
+35. Clic en «Carrusel» estando vacía: un texto explica que es un carrusel, que arrastres imágenes y videos y que hagas clic en uno.
+36. Arrastrá 3 imágenes y 1 video corto desde el Explorador a esa pestaña. Clic en la primera imagen: ocupa toda la pantalla, a los 10 segundos pasa a la siguiente con un fundido, y después del último vuelve al primero.
+37. El paso de imagen a video y de video a imagen: sin negro en el medio, con el mismo fundido.
+38. Con el carrusel andando, proyectá una canción: el carrusel se va y no vuelve solo.
+39. Clic derecho en «Carrusel» → «Configurar…»: está el recuadro «▶ Carrusel: pasar los medios solos», con «Sí, en orden», 10 segundos, Fundido y 0,8.
+40. En esa ventana probá las animaciones: «Deslizar» con 1 segundo (el nuevo entra desde la derecha empujando al anterior), «Acercar suave» (el anterior se agranda un poco mientras desaparece) y «Ninguna (corte)» (cambio instantáneo; la duración queda gris).
+41. Mientras pasa una animación, hacé clic en un medio de otra pestaña: entra enseguida y no queda pegada la imagen del carrusel.
+42. Con «bajo rendimiento» prendido, los cambios del carrusel son cortes directos.
+43. En otra pestaña (por ejemplo Fondos), clic derecho → «Configurar…» → «Sí, al azar» → Guardar: aparece el ▶, y al hacer clic en un medio pasan todos sin repetirse hasta que salieron todos.
+44. Borrá la pestaña «Carrusel», cerrá y abrí el programa: no vuelve.
+45. En la notebook del servicio, la ventana de «Configurar…»: si no entra entera, se baja con la rueda del mouse.
