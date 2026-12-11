@@ -131,7 +131,46 @@
              changes size, and they take two low rows; ▾ folds the volume row. -->
         <DataTemplate x:Key="VideoTransportTemplate">
             <StackPanel>
-                <!-- Fila 1: botones, barra de avance y tiempo. Sin video quedan apagados. -->
+                <!-- Fila de arriba (11/12, pedido de Alexis en la prueba.11): un solo volumen para todo lo que suena (videos, YouTube y la
+                     música), y si el video en pantalla suena o está silenciado. El volumen
+                     propio de cada video está en sus Propiedades (19/11: dos barras confundían).
+                     El volumen sigue andando sin video: también es el de la música. -->
+                <Grid Margin="0,0,0,4"
+                      Visibility="{Binding IsTransportFolded, Converter={StaticResource InverseBoolToVis}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Tanda S: la barra del volumen, corta y fija, así la de avance de arriba queda más larga -->
+                        <ColumnDefinition Width="96"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Volumen" FontSize="11" VerticalAlignment="Center"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0"/>
+                    <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding OutputVolume}"
+                            IsMoveToPointEnabled="True" VerticalAlignment="Center"
+                            SmallChange="1" LargeChange="5"
+                            AutomationProperties.Name="Volumen"
+                            ToolTip="Volumen de todo lo que suena en EcclesiaCast: videos, YouTube y la música. No toca el volumen de Windows. El de un video solo se cambia en sus Propiedades."/>
+                    <TextBlock Grid.Column="2" Text="{Binding OutputVolume, StringFormat={}{0} %}" FontSize="11"
+                               VerticalAlignment="Center" TextAlignment="Right" Margin="6,0,0,0" MinWidth="34"
+                               Foreground="{StaticResource MutedBrush}"/>
+                    <Grid Grid.Column="4" IsEnabled="{Binding HasVideoPlayback}">
+                        <Button Content="🔇 Sin sonido" FontSize="11" Padding="6,1" Margin="6,0,0,0"
+                                Style="{StaticResource DarkButton}"
+                                Command="{Binding ToggleBackgroundSoundCommand}"
+                                Visibility="{Binding IsBackgroundMuted, Converter={StaticResource BoolToVis}}"
+                                AutomationProperties.Name="Dar sonido al video"
+                                ToolTip="Este video está silenciado. Clic: que suene."/>
+                        <Button Content="🔊 Suena" FontSize="11" Padding="6,1" Margin="6,0,0,0"
+                                Style="{StaticResource DarkButton}"
+                                Command="{Binding ToggleBackgroundSoundCommand}"
+                                Visibility="{Binding IsBackgroundMuted, Converter={StaticResource InverseBoolToVis}}"
+                                AutomationProperties.Name="Silenciar el video"
+                                ToolTip="Este video suena. Clic: silenciarlo."/>
+                    </Grid>
+                </Grid>
+                <!-- Fila de abajo: botones, barra de avance y tiempo. Sin video quedan apagados; plegado queda sola. -->
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -192,51 +231,12 @@
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsTransportFolded}" Value="True">
                                         <Setter Property="Content" Value="▸"/>
-                                        <Setter Property="ToolTip" Value="Mostrar el volumen y «Sin sonido» debajo"/>
+                                        <Setter Property="ToolTip" Value="Mostrar el volumen y «Sin sonido» arriba"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </Button.Style>
                     </Button>
-                </Grid>
-                <!-- Fila 2: un solo volumen para todo lo que suena (videos, YouTube y la
-                     música), y si el video en pantalla suena o está silenciado. El volumen
-                     propio de cada video está en sus Propiedades (19/11: dos barras confundían).
-                     El volumen sigue andando sin video: también es el de la música. -->
-                <Grid Margin="0,4,0,0"
-                      Visibility="{Binding IsTransportFolded, Converter={StaticResource InverseBoolToVis}}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <!-- Tanda S: la barra del volumen, corta y fija, así la de avance de arriba queda más larga -->
-                        <ColumnDefinition Width="96"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="Volumen" FontSize="11" VerticalAlignment="Center"
-                               Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0"/>
-                    <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding OutputVolume}"
-                            IsMoveToPointEnabled="True" VerticalAlignment="Center"
-                            SmallChange="1" LargeChange="5"
-                            AutomationProperties.Name="Volumen"
-                            ToolTip="Volumen de todo lo que suena en EcclesiaCast: videos, YouTube y la música. No toca el volumen de Windows. El de un video solo se cambia en sus Propiedades."/>
-                    <TextBlock Grid.Column="2" Text="{Binding OutputVolume, StringFormat={}{0} %}" FontSize="11"
-                               VerticalAlignment="Center" TextAlignment="Right" Margin="6,0,0,0" MinWidth="34"
-                               Foreground="{StaticResource MutedBrush}"/>
-                    <Grid Grid.Column="4" IsEnabled="{Binding HasVideoPlayback}">
-                        <Button Content="🔇 Sin sonido" FontSize="11" Padding="6,1" Margin="6,0,0,0"
-                                Style="{StaticResource DarkButton}"
-                                Command="{Binding ToggleBackgroundSoundCommand}"
-                                Visibility="{Binding IsBackgroundMuted, Converter={StaticResource BoolToVis}}"
-                                AutomationProperties.Name="Dar sonido al video"
-                                ToolTip="Este video está silenciado. Clic: que suene."/>
-                        <Button Content="🔊 Suena" FontSize="11" Padding="6,1" Margin="6,0,0,0"
-                                Style="{StaticResource DarkButton}"
-                                Command="{Binding ToggleBackgroundSoundCommand}"
-                                Visibility="{Binding IsBackgroundMuted, Converter={StaticResource InverseBoolToVis}}"
-                                AutomationProperties.Name="Silenciar el video"
-                                ToolTip="Este video suena. Clic: silenciarlo."/>
-                    </Grid>
                 </Grid>
             </StackPanel>
         </DataTemplate>
@@ -3789,7 +3789,7 @@
                 <!-- ── Pestañas por categoría, apiladas a la izquierda ──
                      Una lista en vez de una fila: entran más nombres, y se
                      lee cuál está elegida de un vistazo. -->
-                <DockPanel DockPanel.Dock="Left" Width="118" Margin="10,2,0,6">
+                <DockPanel x:Name="MediaTabsPanel" DockPanel.Dock="Left" Width="118" Margin="10,2,0,6">
                     <!-- Tamaño de los medios: abajo de las pestañas (Ctrl + rueda también) -->
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
                         <TextBlock Text="🔍" FontSize="11" Foreground="{StaticResource MutedBrush}"
@@ -3900,6 +3900,34 @@
                         </ListBox.ItemContainerStyle>
                     </ListBox>
                 </DockPanel>
+                <!-- Borde para cambiar el ancho de la lista de pestañas (11/12, pedido de
+                     Alexis en la prueba.11). Queda guardado; doble clic vuelve al de siempre. -->
+                <Thumb x:Name="MediaTabsSplitter" DockPanel.Dock="Left" Width="6" Margin="0,2,0,6"
+                       Cursor="SizeWE" Background="Transparent"
+                       DragDelta="MediaTabsSplitter_DragDelta"
+                       DragCompleted="MediaTabsSplitter_DragCompleted"
+                       MouseDoubleClick="MediaTabsSplitter_MouseDoubleClick"
+                       AutomationProperties.Name="Ancho de las pestañas de medios"
+                       ToolTip="Arrastrá para cambiar el ancho de las pestañas. Doble clic: el de siempre.">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <Border Background="Transparent">
+                                <Border x:Name="line" Width="1" HorizontalAlignment="Center"
+                                        Background="{StaticResource LineBrush}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="line" Property="Width" Value="2"/>
+                                    <Setter TargetName="line" Property="Background" Value="{StaticResource AccentBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsDragging" Value="True">
+                                    <Setter TargetName="line" Property="Width" Value="2"/>
+                                    <Setter TargetName="line" Property="Background" Value="{StaticResource AccentBrush}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
 
                 <Grid>
                     <TextBlock Margin="16,0,16,8" TextWrapping="Wrap"

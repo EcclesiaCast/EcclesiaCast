@@ -168,6 +168,7 @@ public partial class MainWindow : Window
         if (ReadDouble(LayoutMediaKey) is double media)
             _mediaHeight = media;
         RestoreOutputHeights();
+        RestoreMediaTabsWidth();
         RestoreLayoutOptions();
         RestoreUiMode();
 

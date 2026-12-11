@@ -219,12 +219,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Cambiado
 
+- **La lista de pestañas de Medios se puede ensanchar o angostar** arrastrando su borde derecho,
+  así entran los nombres largos. Queda guardado; doble clic en el borde vuelve al ancho de siempre.
 - **Los controles del video debajo del LIVE quedan siempre en su lugar.** Antes desaparecían al
   proyectar la Biblia o una letra sin fondo y el cuadro LIVE se agrandaba de golpe; ahora quedan
   apagados (grises) mientras no hay video y el cuadro no cambia de tamaño. Son más bajos y ocupan
-  dos filas: arriba ⏮ ⏪ ▶/⏸ ⏩, la barra de avance y el tiempo; abajo **Volumen** y **Sin sonido**.
-  El botón **▾** de la punta achica todo a una sola fila (esconde el volumen) y **▸** lo vuelve a
-  mostrar; queda guardado. El volumen sigue andando sin video, porque es también el de la música.
+  dos filas: arriba **Volumen** y **Sin sonido**; abajo ⏮ ⏪ ▶/⏸ ⏩, la barra de avance y el
+  tiempo. El botón **▾** achica todo a una sola fila (esconde el volumen y queda sólo la del
+  avance) y **▸** lo vuelve a mostrar; queda guardado. El volumen sigue andando sin video, porque es también el de la música.
   La **barra de avance** es más larga que la del volumen: la del volumen quedó corta y fija, y la
   de avance toma el resto del ancho, sin agrandar el cuadro.
 - **Un video de YouTube agregado «por internet» entra con sonido** (desde el 19/11 entraba
