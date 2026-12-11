@@ -294,6 +294,30 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
     Biblia, números, un punto como título y la transmisión con título y cita. Todo «ok», con
     los pedidos de abajo.
 
+### Respuestas de Alexis a la 1.6.1-prueba.8 (11/12/2026)
+
+Probado y bien del 1 al 32 (diseños nuevos «se leen bien, me gustan», editor del diseño, galería
+de canciones, «Sobre video», degradé, versículos con dos versiones, huecos, editar pasaje,
+filtros al restaurar, YouTube con título, Supr en la lista). El carrusel (33–45) falta probar.
+
+**Tanda M — Diseño del sermón y plantillas**
+- [ ] Al guardar un diseño retocado: elegir **guardarlo como diseño nuevo** (queda en la galería
+  para otros sermones) o **sólo para este sermón**.
+- [ ] En el editor del diseño, una **línea punteada** que marque el borde de cada cuadro, para ver
+  qué cambia al tocar ancho, alto o arriba/abajo.
+- [ ] Una plantilla de canciones con la letra en el **tercio de arriba** (como «Tercio inferior»,
+  pero arriba).
+- [ ] Un sermón con fondo de color o degradé no puede decir «Sin fondo propio» arriba de la grilla.
+
+**Tanda N — Versículos**
+- [ ] En la ventana del pasaje, elegir también la **versión principal** (como la segunda).
+- [ ] Con dos versiones, poder cambiar la **letra de cada versión por separado**; si hace falta,
+  cada versión en su cuadro.
+
+**Tanda O — Brillo de los medios**
+- [ ] Como el «Desenfoque» de un medio, poder **oscurecer o aclarar** el fondo para que resalte la
+  letra. Queda guardado por pestaña.
+
 ### Carrusel (pedido el 10/12/2026, entra en la 1.6.1)
 
 **Tanda L.** Ya se podía hacer que una pestaña de medios pase sola (en orden o al azar, con
