@@ -410,7 +410,8 @@ como versión normal.
 | **20** | Ventana principal, parte 2: grilla de diapositivas, playlist, arrastrar | Sonnet | G |
 | **21** | Ventana principal, parte 3: Biblia, medios, audio, recorrido de bienvenida | Sonnet | G |
 | **22** | Cosas de Mac: menú global, Cmd, cerrar y salir, una sola copia, soltar desde Finder | Opus | M |
-| **23** | Revisión cruzada de toda la fase | Opus | M |
+| **23** | Revisión cruzada de toda la fase (hecha el 12/12) | Opus | M |
+| **23b** | PDF en la Mac (`IDocumentRenderer` de Mac; lo encontró la 23: ninguna tanda lo tenía). Propuesta: el lector que ya trae macOS (CoreGraphics, como `MacOtherCopy` llama a la Mac), sin sumar nada al `.app`; si no alcanza, PDFium en la 24 | Opus | M |
 
 - **Orden:** 14 primero; 15 a 21 en fila, **un solo Sonnet por vez**; 22 y 23
   al final.
@@ -524,23 +525,93 @@ cambie el corte se les avisa una vez al abrirlas.
 
 ### 7.3 Lo que sólo se prueba en una Mac real
 
-Pantalla completa sobre la barra de menú y el Dock. Proyector extendido, en
-espejo, desenchufar y enchufar. Sonido por HDMI. Pantalla Retina junto a un
-proyector común. El aviso de «Abrir igualmente». El firewall y el celular.
-Teclas F1 a F4 con y sin Fn. Con el teclado de la Mac (tanda 22a): ⌘1 a ⌘4
-(Black, Clear, Logo, Sin fondo), ⌘ + borrar en la playlist, los audios, la barra
-de medios y el diseñador del escenario, ⌘G y ⇧⌘G al buscar en la letra, ⇧⌘Z, ⌘ + rueda
-y ⌘ + clic; y cómo se ve «⌘1» en la barra de menú de arriba. De la tanda 22b: el menú
-arriba de la pantalla (todas las filas, sus atajos y tildes; que ⌘1 o ⌘K no se hagan dos
-veces, por el menú y por la ventana), ⌘Q y «Salir» del Dock preguntan como cerrar la ventana,
-apagar la Mac con el programa abierto no frena, una segunda copia abierta desde la terminal
-trae al frente la primera (macOS 14 en adelante puede no dejar que un programa traiga a otro
-al frente), restaurar una copia de seguridad y que el programa vuelva a abrirse solo (la copia
-nueva espera 1,5 segundos a que se suelte la traba de la carpeta), el clic en el Dock con la
-ventana minimizada. Arrastrar desde
-Finder a la barra de medios y a la lista de audios. Que no se frene con otro
-programa adelante. Que no se duerma en un culto de dos horas. Rendimiento con
-video 1080p y 4K.
+Juntado en la tanda 23 (12/12/2026) de las notas «Sin comprobar en una Mac» de
+[plan-mac-fase-3.md](plan-mac-fase-3.md), de la guía y de esta sección. Está
+ordenado como **un culto entero de mentira** (la tercera visita): se sigue de
+arriba abajo y se anota al lado de cada punto «bien», «mal» (con foto del
+celular) o «no se pudo». Lo de la salida y el proyector que ya se probó en la
+segunda visita está en [pruebas-mac-2.md](pruebas-mac-2.md): acá se repite sólo
+lo que la fase 3 cambió.
+
+**1. Abrir el programa (sin proyector)**
+
+1. El aviso de «Abrir igualmente» la primera vez.
+2. La primera vez sale «Acerca de» sola, una vez; después el recorrido de
+   bienvenida.
+3. El recorrido: la luz se desliza de una parte a otra; **detrás de la tarjeta
+   la ventana se ve borrosa y oscura** (en la foto en memoria sale sólo
+   oscura: confirmar que en la Mac se desenfoca); los pasos de los menús de
+   arriba (03, 04, 05 y 08) muestran la tarjeta sola; se saltean YouTube, web,
+   imágenes de internet y otra ventana.
+4. Ayuda → «Tutoriales»: las ventanas que abre un tutorial quedan a la derecha
+   de la principal y el marco titila.
+5. El menú arriba de la pantalla: todas las filas, con sus atajos y tildes;
+   cómo se ve «⌘1»; que **no** estén «Buscar actualizaciones…», «Buscar
+   actualizaciones al abrir» ni «Seguir la canción»; que diga «Modo de bajo
+   rendimiento» (sin «PC»).
+6. Con el programa abierto, abrir otra copia desde la terminal: trae al frente
+   la primera (desde macOS 14 puede que la Mac no deje: entonces tiene que
+   avisar que ya está abierto).
+
+**2. Preparar el culto (sin proyector)**
+
+1. Canciones: «➕ Agregar → Buscar en internet…» por nombre (no por frase);
+   «Traer de otro programa…» con ProPresenter (la Mac pide permiso para
+   Documentos: aceptar) y con archivos de Holyrics.
+2. Biblia: buscar «juan 3 16», ⌘ + clic suma una segunda versión.
+3. Playlist: arrastrar canciones, versículos y medios; cambiar el orden
+   arrastrando; ⌘ + borrar saca la fila elegida.
+4. Diapositivas: arrastrar para cambiar el orden; buscar en la letra con ⌘G
+   (siguiente) y ⇧⌘G (anterior); ⇧⌘Z rehace; ⌘ + rueda cambia el tamaño.
+5. Medios: soltar imágenes y videos **desde el Finder** sobre la barra (se
+   marca el borde) y audios sobre la lista de Música; ⌘ + borrar quita una
+   tarjeta y un audio; ⌘ + rueda cambia el tamaño de las tarjetas.
+6. Sumar un **PDF**: tiene que avisar enseguida que en la Mac todavía no se
+   puede, sin preguntar dónde poner las páginas (ver «Falta para la puerta 4»).
+7. Temas y diseñador de canciones: mover la caja con las flechas; con ⌘ va de
+   a poco. Diseñador del escenario: ⌘ + borrar quita un recuadro.
+8. Mirar con los ojos: los signos de los botones (🗑 ✏ 🎵 📖 🎞 y los demás)
+   salen de un solo color, no como emoji de Apple; la letra de la interfaz se
+   lee bien; las ayudas (tooltips) aparecen y se quedan mientras el mouse está
+   encima.
+
+**3. Conectar el proyector**
+
+1. Como pantalla separada (extendido): la salida tapa la barra de menú y el
+   Dock de esa pantalla; no se va al cambiar de escritorio (Spaces).
+2. En espejo: la salida tapa al operador y Esc vuelve.
+3. Desenchufar y volver a enchufar con la salida prendida: se apaga prolijo y
+   avisa; al volver, se puede proyectar de nuevo.
+4. Pantalla Retina de la Mac junto a un proyector común: la letra del
+   proyector se ve del tamaño correcto.
+
+**4. El culto (unas dos horas, con la Mac enchufada)**
+
+1. F1 a F4 con y sin Fn; ⌘1 a ⌘4 (Black, Clear, Logo, Sin fondo). Que ⌘1 o ⌘K
+   no se hagan dos veces (por el menú de arriba y por la ventana).
+2. Video de fondo de 1080p y de 4K: anda suave y el procesador no se dispara.
+3. Sonido por HDMI. El volumen de debajo del LIVE con un video y la música de
+   la pestaña Música sonando a la vez: los dos bajan parejo.
+4. Con otro programa adelante (un navegador) la salida no se frena.
+5. Dejar la Mac sin tocar más de lo que tarda en apagar la pantalla: no se
+   duerme mientras la salida está prendida.
+6. El celular: la primera vez la Mac pregunta si deja recibir conexiones
+   («Permitir»); con el firewall prendido, el celular entra con el código o
+   con «el nombre de la Mac». La salida para OBS en otra computadora.
+
+**5. Cerrar**
+
+1. Con la ventana minimizada, un clic en el ícono del Dock la vuelve a mostrar.
+2. ⌘Q y «Salir» del Dock preguntan como la ✕ de la ventana.
+3. Archivo → «Restaurar desde una copia…»: el programa se cierra y se vuelve a
+   abrir solo (la copia nueva espera 1,5 segundos a que se suelte la traba).
+4. Apagar la Mac con el programa abierto: no frena el apagado ni pregunta.
+
+**6. Lo que no se prueba porque todavía no está en la Mac** (no se anota como
+falla): YouTube directo y su navegador, bajar de YouTube y la música de
+YouTube, el panel web, otra ventana, Spotify y las teclas multimedia, seguir la
+canción, el corrector, ponerse al día solo y los PDF. Las cookies de YouTube
+y el contador anónimo de uso se deciden en la fase 4.
 
 ### 7.4 Probadores
 
@@ -725,7 +796,7 @@ búsqueda y la elección (`Core/Updates`) sirven igual. Cambia el final:
 | Función | En Mac | Qué ve la persona |
 |---|---|---|
 | PowerPoint | No se puede manejar PowerPoint como en Windows | Al elegir un `.pptx`: «En Mac hay que pasarlo a PDF: en PowerPoint o Keynote, Archivo → Exportar → PDF, y cargá ese archivo» |
-| PDF | Funciona, con otro motor (PDFium) | Nada distinto |
+| PDF | **Todavía no** (lo encontró la revisión de la tanda 23: ninguna tanda lo tenía). Va en la tanda 23b, con el lector de PDF que trae la Mac (o PDFium) | Hoy: al sumar un PDF avisa que en la Mac todavía no se puede y cómo pasar las páginas a imágenes. Cuando esté: nada distinto |
 | Capturar otra ventana | Todavía no | No aparece. Cuando esté: pide el permiso de «Grabación de pantalla» y se explica con capturas |
 | Panel web 🌐 | Todavía no | No aparece |
 | YouTube | Sólo descargado | «Bajar de YouTube» funciona igual; «Reproducir directo» no aparece |
