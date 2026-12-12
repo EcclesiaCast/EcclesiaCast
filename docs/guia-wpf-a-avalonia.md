@@ -958,17 +958,55 @@ extensión `{controls:Keys '…'}`. Lo aprendido:
   ⌘ + borrar con el teclado real, y cómo muestra la barra de menú de la Mac el
   `InputGesture` `Meta+D1` (⌘1).
 
+**Ya está (tanda 22b):** lo que le habla al sistema de la Mac. El menú arriba
+de la pantalla (`Controls/MacMenuBar`, armado desde las filas de `MainMenu`),
+⌘Q y «Salir» del Dock (`MainWindow.HoldQuit`, `ClosingQuestion.QuitRequested`,
+`Services/SystemEnding`), una sola copia por biblioteca (`DataFolderLock` común
+y `Platform.Mac/MacOtherCopy`), soltar archivos desde el Finder
+(`Controls/DroppedFiles`, `FileDrops` común, que WPF también usa,
+`MainWindow.FileDrop.cs`) y el clic en el Dock (`MainWindow.Dock.cs`). Textos
+nuevos: `SystemTexts.MacQuitRow` y `SystemTexts.AlreadyOpen`. Lo aprendido:
+
+- **El menú de la Mac se arma de las filas de la ventana, no se escribe dos
+  veces.** `MacMenuBar` copia título (sin el `_`), atajo, tilde, si está
+  prendida y si se ve; un clic arriba es un clic en la fila de la ventana. En
+  cada `NativeMenu.NeedsUpdate` primero se le hace a la fila de la ventana lo
+  que hace abrir ese menú (`SubmenuOpenedEvent`: los tildes de Ver, los
+  tutoriales de Ayuda) y después se vuelve a leer. El menú de la ventana queda
+  escondido (`IsVisible = false`) pero vivo.
+- **`RaiseEvent(MenuItem.ClickEvent)` llama a los `Click`, pero no tilda ni
+  corre el `Command`**: eso lo hace el menú sólo con el mouse o una tecla.
+  `MacMenuBar.Click` lo hace a mano, en el mismo orden.
+- **`IsEffectivelyEnabled` de una fila de un submenú cerrado no está al día:**
+  se mira `IsEnabled` y `Command.CanExecute`.
+- **Avalonia pone en el menú del programa «Hide», «Show All» y «Quit» en
+  inglés**, sin forma de traducirlos: se apagan con
+  `MacOSPlatformOptions.DisableDefaultApplicationMenuItems` (`Program.cs`) y
+  van las tres filas propias. No hay «Ocultar» (⌘H).
+- **⌘Q de nuestro menú es la fila «Salir»** (cierra la ventana y pregunta).
+  «Salir» del Dock llega como `ShutdownRequested`: se cancela y se cierra la
+  ventana como el operador. `Shutdown()` desde el código (restaurar una copia)
+  no pasa por ahí.
+- **`ShutdownRequestedEventArgs.IsOSShutdown` no es pública en 12.1.6**: se lee
+  por nombre (`SystemEnding`), y si un día no está, todo cuenta como apagado
+  (nunca frena). Hay una prueba que avisa si desaparece.
+- **Mientras una ventana espera (`Modal.IsRunning`)**, las tres filas del menú
+  del programa se apagan y «Salir» del Dock no hace nada.
+- **`IStorageFile` no se puede escribir a mano** (Avalonia lo prohíbe). Para
+  simular un archivo soltado: `window.StorageProvider.TryGetFileFromPathAsync(ruta)`
+  y `DataTransferItem.CreateFile(archivo)`, con `Window.DragDrop(...)`.
+- **`Border.IsSet(BorderThickness)` es verdadero también por el tema**: para
+  saber si la ventana marcó el borde, una marca propia (`IsMediaDropLit`).
+- **Los pasos de un tutorial que abren un menú de arriba** se muestran en la
+  Mac sin abrir ni iluminar (`TourParts.MenuBarParts`, en `ForSystem`).
+
 **Falta, y lo necesita la primera tanda que lo use:**
 
 - El video en las placas de nombre de la diapositiva de Mac.
 
 - Corrector de ortografía en las cajas de texto (`Feature.SpellCheck`): fase 5.
-- El menú global de la Mac (`NativeMenu`) y «Salir» en el menú del programa:
-  tanda 22b. (Los textos con ⌘ y ⌘1 a ⌘4 en lugar de F1 a F4 ya están: 22a.)
 - Que una flecha apretada frene al final de un elemento de la playlist en la
   Mac (Avalonia no avisa la tecla repetida).
-- Soltar audios y medios desde el Finder (tanda 22b). Quitar con ⌘ + borrar ya
-  está (22a).
 - yt-dlp para Mac (nombres, direcciones y dónde va dentro del `.app`): tanda 24.
   Con eso vuelven 🔗, «Descargar para uso local», 💾 y buscar en YouTube sólo
   el audio. El navegador de YouTube, la web y la captura de ventanas: fase 6.

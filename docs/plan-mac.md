@@ -530,7 +530,12 @@ proyector común. El aviso de «Abrir igualmente». El firewall y el celular.
 Teclas F1 a F4 con y sin Fn. Con el teclado de la Mac (tanda 22a): ⌘1 a ⌘4
 (Black, Clear, Logo, Sin fondo), ⌘ + borrar en la playlist, los audios, la barra
 de medios y el diseñador del escenario, ⌘G y ⇧⌘G al buscar en la letra, ⇧⌘Z, ⌘ + rueda
-y ⌘ + clic; y cómo se ve «⌘1» en la barra de menú de arriba. Arrastrar desde Finder. Que no se frene con otro
+y ⌘ + clic; y cómo se ve «⌘1» en la barra de menú de arriba. De la tanda 22b: el menú
+arriba de la pantalla (todas las filas, sus atajos y tildes; que ⌘1 o ⌘K no se hagan dos
+veces, por el menú y por la ventana), ⌘Q y «Salir» del Dock preguntan como cerrar la ventana,
+apagar la Mac con el programa abierto no frena, una segunda copia abierta desde la terminal
+trae al frente la primera, el clic en el Dock con la ventana minimizada. Arrastrar desde
+Finder a la barra de medios y a la lista de audios. Que no se frene con otro
 programa adelante. Que no se duerma en un culto de dos horas. Rendimiento con
 video 1080p y 4K.
 
@@ -732,7 +737,7 @@ búsqueda y la elección (`Core/Updates`) sirven igual. Cambia el final:
 | Barra de título oscura | La maneja macOS | Nada |
 | Modo PC de bajo rendimiento | Sólo desde Ajustes | Nada |
 | Sonido y micrófono | El sonido del video sale por la salida elegida en macOS. El micrófono no se usa todavía | Nada |
-| Atajos | Cmd en vez de Ctrl; F1–F4 y además ⌘1–⌘4 | Los textos de los botones dicen el atajo de cada sistema |
+| Atajos | Cmd en vez de Ctrl; F1–F4 y además ⌘1–⌘4; ⌘ + borrar quita (Supr con fn); ⌘G y ⇧⌘G buscan en la letra; ⇧⌘Z rehace; ⌘, Ajustes y ⌘Q salir, en el menú de arriba (hecho en la 22) | Los textos, las ayudas y los tutoriales dicen el atajo de cada sistema |
 
 ## 13. Cosas propias de macOS que se escapan fácil
 

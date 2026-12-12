@@ -37,23 +37,22 @@ se comparan contra WPF como la letra.
 
 | Falta | Qué ya está en la parte común | Tanda |
 |---|---|---|
-| Barra de las diapositivas: candado 🔒, buscar en la letra, deshacer y rehacer, fondo de la canción | Hecho en la 20b (`Controls/SlidesBlock`). Probar en una Mac: el arrastre de diapositivas y F3 (en su teclado, sin fn abre Mission Control; tanda 22) | 20 |
-| Playlist y buscadores sin fijarse en tildes | Hecho en la 20a: la playlist y la pestaña Canciones con su buscador, en la ventana de Mac. Supr (en la Mac, fn + borrar) y F3 quedan para la 22 | 20 |
+| Barra de las diapositivas: candado 🔒, buscar en la letra, deshacer y rehacer, fondo de la canción | Hecho en la 20b (`Controls/SlidesBlock`); ⌘G y ⇧⌘G en la 22a. Probar en una Mac: el arrastre de diapositivas | 20 |
+| Playlist y buscadores sin fijarse en tildes | Hecho en la 20a: la playlist y la pestaña Canciones con su buscador, en la ventana de Mac. ⌘ + borrar, en la 22a | 20 |
 | «Dividir versículos largos» y «🖼 Fondo de la Biblia» | Hecho en la 21a (`BibleGridTools` en `Controls/SlidesBlock`) | 21 |
 | Pestaña **Placas** | Hecho en la 21c (`Controls/PlatesTab`). Falta que la salida de la Mac muestre el video de una placa con video | 21 |
 | **Música de YouTube**, repetir y el menú de la lista de audios | Repetir y el menú de la lista (`MediaMenus.Audio`), hechos en la 21b (`Controls/MusicTab`). La música de YouTube espera yt-dlp y su programa de apoyo **para Mac**: hasta entonces `HelperTools.Current` es nulo fuera de Windows y esa parte no se muestra (`Feature.YouTubeTools`) | 24 |
 | Un solo volumen debajo del EN VIVO | Hecho en la 19a: un solo control (`MainViewModel.OutputVolume`, con Sin sonido y Suena) debajo del LIVE de Mac. Que suene bien en una Mac no se pudo comprobar acá (ver «Volumen general») | 19 |
 | **Tutoriales** (menú, tarjetas, marco que titila, dibujos del celular y abrir ventanas reales al lado) | Hecho en la 21c, con el recorrido de bienvenida. Lo que decide cada paso es común (`TourDirector`, `TourParts`, `TourCard`) y cada interfaz arma sus ventanas (`Services/TutorialWindows.cs`). En Mac se saltean los pasos de lo que no está | 21 |
 
-Falta para la **tanda 22**: los textos de los tutoriales y del recorrido nombran
-cosas de Windows. Los archivos 03, 04, 06, 10 y 11 dicen «Ctrl», «Explorador» o
-«Windows»; el paso de entrada del 09 nombra YouTube, la web y las ventanas, que en
-la Mac no están; y el paso de Medios del recorrido nombra PowerPoint. En Mac
-tienen que decir lo que hay (⌘), sin cambiar los de Windows.
+~~Falta para la **tanda 22**: los textos de los tutoriales y del recorrido~~ —
+**hecho en la 22a**: en la Mac dicen ⌘, Finder y lo que hay (`texto-mac:`,
+`titulo-mac:`), sin cambiar los de Windows. En la 22b, los pasos que abren un
+menú de arriba (03, 04, 05 y 08) muestran en la Mac la tarjeta sola, sin abrir
+ni iluminar el menú (`TourParts.ForSystem`).
 
-Sin comprobar en una Mac: que las teclas del recorrido lleguen con un menú
-abierto como ventana propia del sistema, que las ventanas que abre un tutorial
-queden a la derecha de la principal, y el marco que titila.
+Sin comprobar en una Mac: que las ventanas que abre un tutorial queden a la
+derecha de la principal, y el marco que titila.
 
 ## Para la tanda 19: conectar `MenuDialogs` y `FeedbackDialogs` — hecho
 
@@ -65,8 +64,11 @@ cierre malo), y la pregunta del cierre por `ClosingQuestion` (común): la
 ventana frena el cierre, pregunta desde la cola y después se cierra. La clave
 `app.about.seen` es `AppInfo.AboutSeenKey`. Lo de abajo queda como registro.
 Sin comprobar en una Mac: que `Exit` del programa llegue cuando la Mac se
-apaga, y «Salir» del menú del programa (⌘Q, tanda 22), que cierra sin
-preguntar.
+apaga. **⌘Q, hecho en la 22b:** «Salir de EcclesiaCast» (⌘Q) del menú del
+programa cierra la ventana y pregunta como su ✕, y «Salir» del Dock también
+(`MainWindow.HoldQuit`, `ClosingQuestion.QuitRequested`). El apagado de la Mac
+no pregunta ni frena; Avalonia lo dice en una propiedad que no es pública
+(`IsOSShutdown`) y se lee por nombre (`SystemEnding`).
 
 La tanda 15 dejó hechos y registrados en `Composition.cs` los dos servicios, y
 **todavía no los llamaba nadie**. El modelo es `App/App.xaml.cs` (arranque y
@@ -102,18 +104,26 @@ La tanda 15 dejó hechos y registrados en `Composition.cs` los dos servicios, y
 8. El portapapeles (`AvaloniaClipboardText.Window`) hoy lo apunta `App.axaml.cs`
    a la ventana de prueba: la ventana del operador tiene que seguir haciéndolo.
 
-## Cosas de Mac (tanda 22)
+## Cosas de Mac (tanda 22) — hecho
 
-- **Una sola copia del programa.** En Windows es `App/Services/SingleInstance.cs`
-  (usa piezas de Windows). Un `.app` abierto desde el Finder ya se comporta
-  así, pero hay que probarlo, también abriéndolo desde la terminal.
+**Hecho en la 22a y la 22b (11 y 12/12/2026).**
+
+- **Una sola copia del programa:** hecho en la 22b. Una traba en la carpeta de
+  datos (`DataFolderLock`, común) que toma `Program.cs` antes del registro y de
+  la biblioteca; la segunda copia trae al frente a la primera
+  (`MacOtherCopy`, con `NSRunningApplication`) o avisa y se va. Windows sigue
+  con su `SingleInstance`.
 - **Submenús para zurdos** (`SubmenuPlacement`): es un arreglo propio de WPF;
   no hace falta.
-- **Las ayudas que nombran teclas de Windows** (visto en la revisión de la
-  20b): «Ctrl + rueda del mouse» del tamaño de las diapositivas, «(Ctrl+K)» del
-  buscador de arriba y «F3» de buscar en la letra salen iguales en la Mac. Hoy
-  son el mismo texto que WPF a propósito (las pruebas de contenido lo piden);
-  en la 22, que digan ⌘ (y fn + F3) en la Mac, sin cambiar las de Windows.
+- **Las ayudas que nombran teclas de Windows:** hecho en la 22a (`KeyNames`).
+- **El menú arriba de la pantalla, soltar desde el Finder y el Dock:** hecho en
+  la 22b (`MacMenuBar`, `FileDrops`, `MainWindow.ComeBackFromDock`).
+
+Sin comprobar en una Mac (va a la lista de la visita, plan, sección 7.3): que
+el menú se vea arriba con sus atajos y tildes, que ⌘Q y «Salir» del Dock
+pregunten y que el apagado no frene, que una segunda copia abierta desde la
+terminal traiga al frente la primera, soltar desde el Finder y el clic en el
+Dock con la ventana minimizada.
 
 ## Cosas que dependen de la máquina y nadie probó en una Mac
 
