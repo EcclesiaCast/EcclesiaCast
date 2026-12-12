@@ -121,7 +121,7 @@ pedidos sin clave, y los de Cloudflare salen de direcciones compartidas): en
 GitHub, tu foto → *Settings → Developer settings → Personal access tokens →
 Fine-grained tokens → Generate new token*, con *Repository access: Public
 repositories* y **sin agregar ningún permiso**. Guardala en el Worker como el
-secreto `GITHUB_TOKEN`. Cuando venza, hay que crear otra.
+secreto `GITHUB_TOKEN`. **La organización EcclesiaCast no acepta tokens que duren más de 366 días**: poné un vencimiento propio (*Custom*) de menos de un año, o GitHub contesta 403 con ese motivo (el panel lo muestra). Cuando venza, hay que crear otra y cambiar el secreto. La de hoy (12/2026) vence el **10/12/2027**.
 
 ## Mirar los números de uso
 
