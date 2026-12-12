@@ -59,6 +59,19 @@ internal static class ObjC
     [DllImport(Library, EntryPoint = "objc_msgSend")]
     private static extern IntPtr MsgPtrULongPtr(IntPtr receiver, IntPtr selector, ulong options, IntPtr argument);
 
+    [DllImport(Library, EntryPoint = "objc_msgSend")]
+    private static extern IntPtr MsgPtrInt(IntPtr receiver, IntPtr selector, int argument);
+
+    [DllImport(Library, EntryPoint = "objc_msgSend")]
+    [return: MarshalAs(UnmanagedType.I1)]
+    private static extern bool MsgBoolULong(IntPtr receiver, IntPtr selector, ulong argument);
+
+    public static IntPtr SendPtrInt(IntPtr receiver, string selector, int argument) =>
+        MsgPtrInt(receiver, sel_registerName(selector), argument);
+
+    public static bool SendBoolULong(IntPtr receiver, string selector, ulong argument) =>
+        MsgBoolULong(receiver, sel_registerName(selector), argument);
+
     public static IntPtr SendPtr(IntPtr receiver, string selector) => MsgPtr(receiver, sel_registerName(selector));
     public static long SendLong(IntPtr receiver, string selector) => MsgLong(receiver, sel_registerName(selector));
     public static ulong SendULong(IntPtr receiver, string selector) => MsgULong(receiver, sel_registerName(selector));

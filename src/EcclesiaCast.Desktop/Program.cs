@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Avalonia;
+using EcclesiaCast.Presentation.Services;
 using Serilog;
 
 namespace EcclesiaCast.Desktop;
@@ -15,6 +16,20 @@ internal static class Program
     public static int Main(string[] args)
     {
         var paths = DesktopPlatform.SystemPaths;
+
+        // One copy per library, before the log and the library are touched
+        // (plan, section 13). A second one brings the first to the front and
+        // goes; if it cannot, it says where the first one is.
+        using var folderLock = DataFolderLock.TryTake(paths.DataFolder, TimeSpan.FromSeconds(1.5), Environment.ProcessId);
+        if (folderLock is null)
+        {
+            if (DataFolderLock.Owner(paths.DataFolder) is { } first && EcclesiaCast.Platform.Mac.MacOtherCopy.BringToFront(first))
+                return 0;
+
+            App.AlreadyOpen = true;
+            return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        }
+
         Directory.CreateDirectory(Path.Combine(paths.DataFolder, "logs"));
 
         Log.Logger = new LoggerConfiguration()

@@ -25,11 +25,26 @@ public sealed partial class App : Application
     private ServiceProvider? _services;
     private ProgramRun? _run;
 
+    /// <summary>Another copy holds this library (Program.cs): this one only says so and ends.</summary>
+    public static bool AlreadyOpen { get; set; }
+
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
     public override void OnFrameworkInitializationCompleted()
     {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime alone && AlreadyOpen)
+        {
+            // Another copy has this library and could not be brought to the
+            // front: say where it is, and open nothing.
+            alone.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            Dispatcher.UIThread.Post(() =>
+            {
+                PlatformServices.Notices = new AvaloniaNotices();
+                Notice.Show(SystemTexts.AlreadyOpen(CommandKey.System), "EcclesiaCast");
+                alone.Shutdown();
+            });
+        }
+        else if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             var main = Open();

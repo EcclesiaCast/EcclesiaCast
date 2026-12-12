@@ -269,6 +269,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la versión de Mac, ⌘Q y «Salir» del Dock hacen lo mismo que cerrar la ventana: si toca,
   preguntan primero, y después el programa se cierra. Mientras una ventana espera una
   respuesta no hacen nada. Cuando la Mac se apaga, el programa se cierra sin preguntar.
+- En la versión de Mac, no se abren dos copias del programa sobre la misma biblioteca: si ya
+  hay una abierta, la segunda la trae al frente y se va (si no puede, avisa que ya está
+  abierto y dónde buscarlo). En Windows sigue como siempre.
 - Por dentro, sin cambios para quien usa Windows: el nombre de cada tecla según el sistema
   vive en un solo lugar (`KeyNames`), con pruebas, y las ventanas de Windows no cambian ni un
   texto ni una tecla.
