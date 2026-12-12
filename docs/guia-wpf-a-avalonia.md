@@ -1009,8 +1009,59 @@ nuevos: `SystemTexts.MacQuitRow` y `SystemTexts.AlreadyOpen`. Lo aprendido:
   (el suavizado de la letra del LIVE). Para comparar dos ramas byte a byte,
   dibujar cada imagen sola (`--filter` con el nombre de la prueba).
 
+**Ya está (tanda 23):** la revisión cruzada de toda la fase 3. Se miraron las
+100 imágenes lado a lado y las dos de la Mac, el código de cada pantalla y todo
+lo que la fase cambió en `App` (sólo mudanzas a lo común: el banco de render y
+las 100 pantallas de WPF dan idéntico). Lo que arregló: Ayuda ya no ofrece las
+actualizaciones donde no las hay (`MainViewModel.HasUpdates`); «Seguir la
+canción» mira también `Feature.FollowSong` (`HasFollowSong`); un PDF o un
+PowerPoint en la Mac avisa antes de preguntar nada (`DocumentImporter.CannotBringIn`);
+la Mac ya no se llama «PC» (frases nuevas en `KeyNames`, y `MacTextsTests`
+prohíbe «PC»); «Buscar en internet…» promete la frase sólo con navegador
+(`HasWebPanel`); el paso fino de las flechas de los diseñadores usa
+`CommandKey`; y la salida y el LIVE de la Mac muestran las placas de nombre
+(`ProjectedView.NamePlate`). Lo aprendido:
+
+- **Una función que falta se esconde en todos los lugares que la ofrecen**, no
+  sólo en el primero que se tradujo: Ajustes escondía las actualizaciones y
+  «Seguir la canción», y el menú no. Al sumar `Feature.X`, buscá cada fila,
+  botón y ayuda que lleve a esa función.
+- **Que la parte común calcule algo no quiere decir que la pantalla lo
+  muestre.** `ProjectionViewModel.NamePlate` y la placa de `SlideView` estaban
+  desde la 17b, pero nadie las unía en la salida de la Mac: hay que probar el
+  camino entero (apretar «Mostrar» y mirar la diapositiva del LIVE).
+- **Una tecla según el sistema se pregunta siempre a `CommandKey`**, nunca con
+  `OperatingSystem.IsMacOS()`: así la prueba puede hacer de Mac en Windows.
+- **Un texto común con el nombre de la computadora** (la dirección del celular)
+  pasa por `KeyNames` sólo en la parte escrita a mano; la dirección va aparte.
+
+Diferencias de las imágenes que se esperan y no hay que perseguir (sumadas en
+la revisión):
+
+- Una barra que corre sin porcentaje (copia liviana, descarga) sale llena en
+  WPF y vacía en la Mac: cada banco la fotografía en otro momento de la
+  animación.
+- La fila elegida de una lista sin estilo propio (buscador, buscar letra,
+  estilos de placas) sale gris con borde en WPF porque la ventana del banco no
+  está activa; Windows de verdad la pinta celeste. En la Mac es la azul del tema.
+- El borde azul alrededor de la pestaña de medios elegida en la Mac es el marco
+  del foco del teclado: la prueba deja el foco ahí. Con un clic del mouse no
+  aparece.
+- Una casilla apagada (Sombra con un cuadro extra en el diseñador) se ve gris en
+  la Mac y blanca en WPF: WPF no la pinta distinto, las dos están apagadas.
+- Los signos del buscador (🎵 📖 🎞) salen negros en WPF (no dibuja emoji de
+  color y casi no se ven sobre el fondo) y de colores en la Mac. Queda así
+  hasta que Alexis decida (la regla dice «sin emoji de color»; cambiarlo en la
+  Mac sería usar `NoteSign`, `BookSign` y `FilmSign`).
+- En la imagen `principal` de WPF las marcas de las pestañas de medios salen en
+  las tres; en `principal-medios` (que el banco arregla a mano) coinciden con la
+  Mac.
+- El recorrido de la Mac sale oscurecido pero no borroso en la foto en memoria;
+  el desenfoque está hecho (`BlurEffect`): se mira en la visita.
+
 **Falta, y lo necesita la primera tanda que lo use:**
 
+- El PDF en la Mac (`IDocumentRenderer`): tanda 23b. Mientras tanto se avisa.
 - El video en las placas de nombre de la diapositiva de Mac.
 
 - Corrector de ortografía en las cajas de texto (`Feature.SpellCheck`): fase 5.

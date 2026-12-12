@@ -1,5 +1,9 @@
 # Fase 3: lo que la 1.5.0 le dejó pendiente a la versión de Mac
 
+> **Fase 3 revisada (tanda 23, 12/12/2026).** Lo que encontró la revisión
+> cruzada, lo que se arregló y lo que falta para la puerta 4 está al final,
+> en «Revisión de la tanda 23».
+
 Se escribió el 26/11/2026, al traer la 1.5.0 a `mac`. Las tandas de la
 fase 3 están en [plan-mac.md](plan-mac.md), sección 6. Acá va sólo **lo que
 sumó la 1.5.0**, para que ninguna tanda se lo olvide.
@@ -13,7 +17,7 @@ Windows**.
 
 | Falta | Hoy en Mac | De dónde copiarlo |
 |---|---|---|
-| **Placas de nombre en la salida de Avalonia** (la tarjeta, su imagen o video, cómo entra y sale, «sólo proyector» o «sólo transmisión») | Desde la 17b, `SlideView` de Avalonia dibuja la tarjeta con su imagen, la entrada, la salida y el lugar sobre el aviso al pie (`Desktop/Controls/SlideView.NamePlate.cs`; la usa la vista previa del diseñador). Falta el video de la placa, conectar la salida de Mac a `NamePlate` («sólo proyector» o «sólo transmisión») y los casos del banco de render. La página de OBS sí las muestra (es común) | `App/Controls/SlideView.NamePlate.cs`, la capa en `SlideView.xaml` y `PlaceNamePlate` en `ProjectedView.xaml.cs` |
+| **Placas de nombre en la salida de Avalonia** (la tarjeta, su imagen o video, cómo entra y sale, «sólo proyector» o «sólo transmisión») | Desde la 17b, `SlideView` de Avalonia dibuja la tarjeta con su imagen, la entrada, la salida y el lugar sobre el aviso al pie (`Desktop/Controls/SlideView.NamePlate.cs`; la usa la vista previa del diseñador). Desde la 23, la salida y el LIVE de la Mac reciben la placa (`ProjectedView.NamePlate`; la de «sólo transmisión» no llega al proyector, lo decide `ProjectionViewModel`). Falta el video de la placa y los casos del banco de render. La página de OBS sí las muestra (es común) | `App/Controls/SlideView.NamePlate.cs`, la capa en `SlideView.xaml` y `PlaceNamePlate` en `ProjectedView.xaml.cs` |
 | **Salida en una ventana** («⧉ En una ventana»), con 16:9, 4:3 y 9:16 | No aparece en la lista de pantallas (`Feature.FloatingOutput` da falso en `AvaloniaPlatformInfo`). La cuenta del tamaño ya es común (`Core/Displays/FloatingOutput.cs`) | `App/Views/OutputWindow.Floating.cs` |
 | **YouTube rechazado** (pantalla en negro y ofrecer la descarga) | La salida de Mac no tiene reproductor de YouTube: `YouTubeRefused` nunca avisa | `App/Controls/YouTubeSurface` (va con la fase 6, YouTube en Mac) |
 
@@ -142,3 +146,47 @@ Dock con la ventana minimizada.
   `~/Library/Caches/EcclesiaCast/audio-youtube` (`MacPlatformPaths`).
 - **Audio de YouTube mientras se baja** (`PlayStream`): probar que LibVLC.Mac
   lo reproduzca.
+
+## Revisión de la tanda 23 (12/12/2026)
+
+Revisión cruzada de las tandas 14 a 22b. Al empezar: 1785, 715 y 656 pruebas
+en verde; banco de render de WPF idéntico a la referencia; Avalonia 195 de 195;
+banco de pantallas de los dos lados (100 pares). Detalle de lo aprendido y de
+las diferencias de imagen que se esperan: guía, sección 7, «Ya está (tanda 23)».
+
+**Qué está bien.** Las 100 pantallas se parecen a las de WPF; las diferencias
+que quedan están explicadas en la guía. El código de las pantallas de la Mac
+sólo guarda estado de la pantalla (si se edita, qué se arrastra) y le pregunta
+lo demás al ViewModel. Windows no cambió en toda la fase: los 46 commits que
+tocaron `App` son mudanzas a lo común, y los bancos de WPF dan idéntico antes y
+después de esta revisión. Lo que la Mac no tiene (YouTube, web, otra ventana,
+Spotify, seguir la canción, actualizaciones) no aparece.
+
+**Qué se arregló** (un commit cada uno, con pruebas):
+
+1. Ayuda ya no muestra «Buscar actualizaciones…» ni «… al abrir» en la Mac.
+2. «Seguir la canción» del menú mira también si el sistema puede escuchar.
+3. PDF y PowerPoint en la Mac: avisa enseguida, sin preguntar dónde poner las
+   páginas ni dejar una copia en la carpeta del programa.
+4. Los textos de la Mac no dicen «PC» (bajo rendimiento, celular, OBS).
+5. «Buscar en internet…» no promete buscar por una frase de la letra en la Mac.
+6. El paso fino de las flechas del editor de temas y del diseñador de
+   canciones usa la tecla de comando común (se puede probar la Mac en Windows).
+7. La salida y el LIVE de la Mac muestran las placas de nombre (antes
+   «Mostrar» no ponía nada en el proyector).
+
+**Falta para la puerta 4** («el programa entero funciona en Mac, con las faltas
+avisadas»):
+
+- **PDF en la Mac** (tanda 23b, nueva). Hoy está avisado; para la puerta
+  conviene que funcione: los anuncios en PDF son de uso común.
+- **La visita con un culto entero de mentira** (plan, sección 7.3): todo lo
+  que dice «sin comprobar en una Mac» de esta hoja está ahí, en orden.
+- **El video de las placas de nombre** en la salida de la Mac: se puede dejar
+  avisado para la beta (la placa sale con su texto, sin el video).
+- Decidir con Alexis los signos de colores del buscador (guía, sección 7).
+
+Lo demás que falta en la Mac ya está escondido o avisado y tiene su tanda:
+yt-dlp y la música de YouTube (24), actualizarse sola (25), panel web, YouTube
+directo, otra ventana y teclas multimedia (fase 5 y 6), corrector (fase 5),
+«⧉ En una ventana» (`Feature.FloatingOutput`, sin tanda: anotarla en la fase 6).
