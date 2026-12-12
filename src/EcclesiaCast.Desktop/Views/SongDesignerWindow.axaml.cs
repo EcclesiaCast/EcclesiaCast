@@ -14,6 +14,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Desktop.Platform;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -692,9 +693,8 @@ public sealed partial class SongDesignerWindow : Window
             default: return;
         }
 
-        // The fine step goes with Ctrl; with ⌘ on a Mac.
-        var command = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
-        Show(CurrentBox().Nudged(right, down, fine: e.KeyModifiers.HasFlag(command)));
+        // The fine step goes with the command key: Ctrl, or ⌘ on a Mac.
+        Show(CurrentBox().Nudged(right, down, fine: e.KeyModifiers.HasFlag(CommandKey.Modifiers)));
         UpdateBoxInfo();
         CommitBox();
         e.Handled = true;

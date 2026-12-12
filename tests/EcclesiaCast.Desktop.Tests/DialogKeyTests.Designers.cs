@@ -8,6 +8,7 @@ using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -126,6 +127,20 @@ public sealed partial class DialogKeyTests
         Assert.Equal((start.BoxX + dx, start.BoxY + dy, start.BoxWidth), (moved.BoxX, moved.BoxY, moved.BoxWidth));
         Assert.Equal(moved.BoxX / 2, Canvas.GetLeft(box));
         Assert.Equal(moved.BoxX!.Value, Named<NumericField>(window, "BoxXField").Value);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void On_a_Mac_the_fine_step_of_the_chosen_box_goes_with_cmd()
+    {
+        using var mac = CommandKey.Simulate(KeyModifiers.Meta);
+        var (window, vm, _, _) = SongDesigner();
+        var start = vm.OverrideOf(1)!;
+        FocusOn(Named<Border>(window, "BoxBorder"));
+
+        Press(window, PhysicalKey.ArrowUp, RawInputModifiers.Meta);
+
+        Assert.Equal(start.BoxY - 2, vm.OverrideOf(1)!.BoxY);
         window.Close();
     }
 

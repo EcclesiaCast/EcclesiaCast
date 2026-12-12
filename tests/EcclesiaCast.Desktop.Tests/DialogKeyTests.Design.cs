@@ -7,6 +7,7 @@ using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
@@ -293,6 +294,25 @@ public sealed partial class DialogKeyTests
         Assert.Equal(vm.BoxX / 2, Canvas.GetLeft(box));
         Assert.Equal(vm.BoxY / 2, Canvas.GetTop(box));
         Assert.True(vm.IsDirty);
+        vm.AskToSave = _ => false;
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void On_a_Mac_the_fine_step_of_the_text_box_goes_with_cmd()
+    {
+        // The window asks CommandKey (batch 23), so the Mac is tried here too.
+        using var mac = CommandKey.Simulate(KeyModifiers.Meta);
+        var (window, vm, _) = Themes();
+        var x = vm.BoxX;
+        FocusOn(Named<Border>(window, "BoxBorder"));
+
+        Press(window, PhysicalKey.ArrowLeft, RawInputModifiers.Meta);
+        Assert.Equal(x - 2, vm.BoxX);
+
+        // Ctrl is no fine step on a Mac: the ordinary one.
+        Press(window, PhysicalKey.ArrowLeft, RawInputModifiers.Control);
+        Assert.Equal(x - 10, vm.BoxX);
         vm.AskToSave = _ => false;
         window.Close();
     }

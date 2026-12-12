@@ -8,6 +8,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using EcclesiaCast.Desktop.Platform;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Rendering;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -166,9 +167,8 @@ public sealed partial class ThemeManagerWindow : Window
             default: return;
         }
 
-        // The fine step goes with Ctrl; with ⌘ on a Mac.
-        var command = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
-        Commit(CurrentBox().Nudged(right, down, fine: e.KeyModifiers.HasFlag(command)));
+        // The fine step goes with the command key: Ctrl, or ⌘ on a Mac.
+        Commit(CurrentBox().Nudged(right, down, fine: e.KeyModifiers.HasFlag(CommandKey.Modifiers)));
         e.Handled = true;
     }
 }
