@@ -103,6 +103,11 @@ public static class OutputPage
             /* The card's height, and the width its shape asks for (a wide logo stays wide). */
             #nplateMedia img, #nplateMedia video { height: 13.7vh; width: auto; max-width: 48vh; object-fit: contain; }
             #nplate.fuera { opacity: 0; }
+            /* A ready design comes as one picture: no box, text or padding of the page's own. */
+            #nplate.arte { max-width: none; }
+            #nplate.arte #nplateText { display: none; }
+            #nplate.arte #nplateMedia { background: none !important; padding: 0; margin: 0 !important; min-height: 0; zoom: 1 !important; }
+            #nplate.arte #nplateMedia img { max-width: none; }
             /* A plate never lies over the words: a page that draws it keeps them
                back while it is up and until it has finished leaving. (A page that
                draws no plate, like «?formato=no», keeps its words.) */
@@ -714,6 +719,7 @@ public static class OutputPage
               nplate.style.setProperty('--dx', (st.align === 'right' ? '' : '-') + '11vh');
               // Without a box, the picture keeps a little room from the words.
               nplateMedia.style.margin = st.backgroundOpacity > 0 ? '0' : '0 1.7vh';
+              nplateText.style.zoom = nplateMedia.style.zoom = (st.scale || 100) / 100;
             }
             function paintPlate(s) {
               var on = !!(s.plateName || s.plateRole);
@@ -730,6 +736,7 @@ public static class OutputPage
                 show(nplateName, !!s.plateName);
                 show(nplateRole, !!s.plateRole);
                 nplate.classList.toggle('derecha', !!s.plateImageRight);
+                nplate.classList.toggle('arte', s.plateImage === 'arte');
                 paintPlateMedia(s);
                 if (nplate.classList.contains('oculto')) {
                   // Starts outside (or closed) with its own way in, then comes in.
@@ -759,7 +766,7 @@ public static class OutputPage
             // it is another file.
             var nplateMediaOk = true;
             function paintPlateMedia(s) {
-              var key = s.plateImage ? s.plateImage + ':' + s.plateImageKey : '';
+              var key = s.plateImage ? s.plateImage + ':' + s.plateImageKey + ':' + (nplateStyle && nplateStyle.scale) : '';
               if (key !== nplateMediaKey) nplateMediaOk = true;
               show(nplateMedia, !!key && nplateMediaOk);
               if (key === nplateMediaKey) return;
@@ -776,6 +783,10 @@ public static class OutputPage
                 el.addEventListener('loadedmetadata', function () { if (!el.videoWidth) fail(); });
               }
               el.addEventListener('error', fail);
+              if (s.plateImage === 'arte') {
+                var scale = (nplateStyle && nplateStyle.scale || 100) / 100;
+                el.addEventListener('load', function () { el.style.height = platePx(el.naturalHeight * scale); });
+              }
               el.src = src;
               nplateMedia.appendChild(el);
             }

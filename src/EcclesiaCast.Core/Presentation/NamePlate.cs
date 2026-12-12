@@ -23,6 +23,12 @@ public sealed record NamePlate(
     string StyleName = "",
     bool StreamOnly = false)
 {
+    /// <summary>A small third line the ready designs show («El mensaje de hoy», a ministry).</summary>
+    public string Tag { get; init; } = "";
+
+    /// <summary>What the QR code of the «Redes con QR» design opens; empty, no code.</summary>
+    public string Link { get; init; } = "";
+
     /// <summary>
     /// The style itself, filled in when the plate goes on the screen (the list
     /// keeps only its name, so changing a style changes every plate that uses it).
@@ -54,7 +60,8 @@ public sealed record NamePlate(
 
     /// <inheritdoc cref="Clean(string?, string?)"/>
     public static NamePlate? Clean(
-        string? name, string? role, string? imagePath, bool imageRight, string? styleName, bool streamOnly = false)
+        string? name, string? role, string? imagePath, bool imageRight, string? styleName, bool streamOnly = false,
+        string? tag = null, string? link = null)
     {
         var plate = new NamePlate(
             (name ?? "").Trim(),
@@ -62,7 +69,11 @@ public sealed record NamePlate(
             string.IsNullOrWhiteSpace(imagePath) ? null : imagePath.Trim(),
             imageRight,
             (styleName ?? "").Trim(),
-            streamOnly);
+            streamOnly)
+        {
+            Tag = (tag ?? "").Trim(),
+            Link = (link ?? "").Trim(),
+        };
         return plate.IsEmpty ? null : plate;
     }
 }
@@ -141,7 +152,7 @@ public static class NamePlateList
             return (JsonSerializer.Deserialize<List<NamePlate>>(json) ?? [])
                 .Select(p => p is null
                     ? null
-                    : NamePlate.Clean(p.Name, p.Role, p.ImagePath, p.ImageRight, p.StyleName, p.StreamOnly))
+                    : NamePlate.Clean(p.Name, p.Role, p.ImagePath, p.ImageRight, p.StyleName, p.StreamOnly, p.Tag, p.Link))
                 .OfType<NamePlate>()
                 .Take(MaxPlates)
                 .ToList();

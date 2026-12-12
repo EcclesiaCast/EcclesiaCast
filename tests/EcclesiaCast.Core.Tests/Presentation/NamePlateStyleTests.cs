@@ -10,7 +10,10 @@ public class NamePlateStyleTests
         var styles = NamePlateStyleList.Parse(null);
 
         Assert.Equal(NamePlateStyle.Presets, styles);
-        Assert.Equal(["Clásica", "Moderna", "Noticias", "Vidrio", "Mínima", "Centrada"], styles.Select(s => s.Name));
+        Assert.Equal(
+            ["Clásica", "Moderna", "Noticias", "Vidrio", "Mínima", "Centrada", "Foto y degradé", "Bloques",
+             "Tarjeta con foto", "Evento", "Mensaje de hoy", "Canción", "Redes con QR", "Elegante"],
+            styles.Select(s => s.Name));
         Assert.Equal(styles.Count, styles.Select(s => s.Name).Distinct().Count());
     }
 

@@ -134,6 +134,8 @@
                 </Grid.ColumnDefinitions>
                 <!-- La imagen o el video de la placa, al costado del texto: con la altura de la
                      tarjeta y el ancho que pida su forma (un logo apaisado queda ancho) -->
+                <!-- Los diseños listos (NamePlateArt) van enteros acá, en lugar de las piezas -->
+                <Border x:Name="NamePlateArtHost" Grid.ColumnSpan="4" Visibility="Collapsed"/>
                 <Border x:Name="NamePlateMediaBox" MaxWidth="520" Background="#E8101420" Padding="14"
                         Visibility="Collapsed">
                     <Grid Height="148">

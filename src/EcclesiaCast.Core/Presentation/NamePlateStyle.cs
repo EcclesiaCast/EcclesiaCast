@@ -35,6 +35,34 @@ public enum NamePlateExit
     Wipe,
 }
 
+/// <summary>Which drawing a plate is: the classic card, or one of the ready designs.</summary>
+public enum NamePlateDesign
+{
+    /// <summary>The card with a coloured band, the one the designer builds piece by piece.</summary>
+    Classic,
+    GradientPhoto,
+    Blocks,
+    PhotoCard,
+    Event,
+    Message,
+    Song,
+    Social,
+    Elegant,
+}
+
+/// <summary>The drawing inside the circle or square of a design, when the plate has no picture.</summary>
+public enum NamePlateIcon
+{
+    None,
+    Book,
+    Music,
+    Christmas,
+    Cross,
+    Heart,
+    Star,
+    Calendar,
+}
+
 /// <summary>
 /// The look of a name plate, saved with a name («Prédica», «Alabanza»…) so
 /// several plates can share it: change the style and every plate that uses it
@@ -95,6 +123,32 @@ public sealed record NamePlateStyle
     /// <summary>Distance from the side edge (canvas units).</summary>
     public int MarginSide { get; init; } = 90;
 
+    // ── Diseño ──
+    public NamePlateDesign Design { get; init; }
+
+    /// <summary>The second colour of a design (end of a gradient, second block, circle).</summary>
+    public string AccentColor2 { get; init; } = "#5B1CAE";
+
+    /// <summary>The third colour of a design (small tag, event circle).</summary>
+    public string ExtraColor { get; init; } = "#FFFFFF";
+
+    /// <summary>Typeface of the second line; empty, the same as the name's.</summary>
+    public string RoleFontFamily { get; init; } = "";
+
+    public NamePlateIcon Icon { get; init; }
+
+    /// <summary>The small line a design shows when the plate brings none of its own.</summary>
+    public string DefaultTag { get; init; } = "";
+
+    /// <summary>The picture cut in a circle.</summary>
+    public bool RoundPhoto { get; init; }
+
+    /// <summary>The corner shapes and dots of the card.</summary>
+    public bool Decorations { get; init; } = true;
+
+    /// <summary>Size of the whole plate, in percent.</summary>
+    public int Scale { get; init; } = 100;
+
     // ── Movimiento ──
     public NamePlateAnimation Enter { get; init; } = NamePlateAnimation.Slide;
 
@@ -128,6 +182,13 @@ public sealed record NamePlateStyle
         EnterMs = Math.Clamp(EnterMs, 0, 3000),
         ExitMs = Math.Clamp(ExitMs, 0, 3000),
         Accent = Enum.IsDefined(Accent) ? Accent : NamePlateAccent.Left,
+        Design = Enum.IsDefined(Design) ? Design : NamePlateDesign.Classic,
+        Icon = Enum.IsDefined(Icon) ? Icon : NamePlateIcon.None,
+        AccentColor2 = Hex(AccentColor2, "#5B1CAE"),
+        ExtraColor = Hex(ExtraColor, "#FFFFFF"),
+        RoleFontFamily = (RoleFontFamily ?? "").Trim(),
+        DefaultTag = (DefaultTag ?? "").Trim(),
+        Scale = Math.Clamp(Scale, 40, 200),
         Align = Enum.IsDefined(Align) ? Align : NamePlateAlign.Left,
     };
 
@@ -178,7 +239,62 @@ public sealed record NamePlateStyle
             BackgroundColor = "#141821", BackgroundOpacity = 88, Enter = NamePlateAnimation.Rise,
             Exit = NamePlateExit.Drop, MarginBottom = 90,
         },
+        new()
+        {
+            Name = "Foto y degradé", Design = NamePlateDesign.GradientPhoto, AccentColor = "#C3177F",
+            AccentColor2 = "#5B1CAE", BackgroundColor = "#FFFFFF", BackgroundOpacity = 100, NameColor = "#FFFFFF",
+            RoleColor = "#6A1B9A", NameSize = 76, RoleSize = 42, MarginBottom = 120,
+        },
+        new()
+        {
+            Name = "Bloques", Design = NamePlateDesign.Blocks, AccentColor = "#8B3CF7", AccentColor2 = "#F29AC9",
+            NameColor = "#FFFFFF", RoleColor = "#14101C", NameSize = 112, RoleSize = 98, Enter = NamePlateAnimation.Wipe,
+        },
+        new()
+        {
+            Name = "Tarjeta con foto", Design = NamePlateDesign.PhotoCard, AccentColor = "#7B35D6",
+            AccentColor2 = "#C9A6F5", BackgroundColor = "#F7F6FB", BackgroundOpacity = 100, NameColor = "#241640",
+            RoleColor = "#6C5F86", NameSize = 64, RoleSize = 36, CornerRadius = 34, RoundPhoto = true,
+            Enter = NamePlateAnimation.Rise, Exit = NamePlateExit.Drop, MarginBottom = 100,
+        },
+        new()
+        {
+            Name = "Evento", Design = NamePlateDesign.Event, AccentColor = "#B3121F", AccentColor2 = "#7D0B16",
+            BackgroundColor = "#000000", BackgroundOpacity = 72, ExtraColor = "#FFFFFF", FontFamily = "Georgia",
+            RoleFontFamily = "Segoe UI", NameColor = "#FFFFFF", RoleColor = "#FFFFFF", NameSize = 80, RoleSize = 38,
+            NameBold = false, CornerRadius = 24, Icon = NamePlateIcon.Christmas, RoundPhoto = true,
+        },
+        new()
+        {
+            Name = "Mensaje de hoy", Design = NamePlateDesign.Message, AccentColor = "#D99A1E",
+            BackgroundColor = "#111A2E", BackgroundOpacity = 94, ExtraColor = "#F0B842", NameColor = "#FFFFFF",
+            RoleColor = "#CDD6EA", RoleFontFamily = "Georgia", NameSize = 76, RoleSize = 40, CornerRadius = 22,
+            Icon = NamePlateIcon.Book, DefaultTag = "El mensaje de hoy",
+        },
+        new()
+        {
+            Name = "Canción", Design = NamePlateDesign.Song, AccentColor = "#1FC8A9", AccentColor2 = "#2560D8",
+            BackgroundColor = "#0D1117", BackgroundOpacity = 95, NameColor = "#FFFFFF", RoleColor = "#8FE3D0",
+            NameSize = 64, RoleSize = 36, Icon = NamePlateIcon.Music, RoundPhoto = true,
+        },
+        new()
+        {
+            Name = "Redes con QR", Design = NamePlateDesign.Social, AccentColor = "#E4572E",
+            BackgroundColor = "#FFFFFF", BackgroundOpacity = 100, NameColor = "#141821", RoleColor = "#4A5468",
+            NameSize = 72, RoleSize = 38, CornerRadius = 30, Align = NamePlateAlign.Right, DefaultTag = "Seguinos",
+            Enter = NamePlateAnimation.Rise, Exit = NamePlateExit.Drop, MarginBottom = 100,
+        },
+        new()
+        {
+            Name = "Elegante", Design = NamePlateDesign.Elegant, AccentColor = "#E9C46A", BackgroundColor = "#000000",
+            BackgroundOpacity = 80, FontFamily = "Georgia", RoleFontFamily = "Segoe UI", NameColor = "#FFFFFF",
+            RoleColor = "#F2DCA0", NameSize = 86, RoleSize = 34, NameBold = false, Uppercase = false, TextShadow = true,
+            Align = NamePlateAlign.Center, Enter = NamePlateAnimation.Fade, MarginBottom = 0, MarginSide = 0,
+        },
     ];
+
+    /// <summary>The ready designs that came after the first styles.</summary>
+    public static IEnumerable<NamePlateStyle> Designs => Presets.Where(p => p.Design != NamePlateDesign.Classic);
 }
 
 /// <summary>The church's styles, kept in the settings. It always has at least the ready ones.</summary>
