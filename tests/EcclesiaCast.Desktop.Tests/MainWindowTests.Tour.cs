@@ -73,6 +73,33 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
+    public void On_the_Mac_the_welcome_tour_says_cmd_and_leaves_out_PowerPoint_and_on_Windows_it_does_not()
+    {
+        string Bible(OpenWindow open)
+        {
+            open.Choose(MenuRequest.WelcomeTour);
+            Settle();
+            var text = string.Join(' ', open.Window.TourLayer.Steps.Select(s => s.Text));
+            open.Window.TourLayer.Stop();
+            return text;
+        }
+
+        using (var mac = new OpenWindow(mac: true))
+        {
+            var text = Bible(mac);
+            Assert.Contains("⌘+clic", text, StringComparison.Ordinal);
+            Assert.DoesNotContain("Ctrl", text, StringComparison.Ordinal);
+            Assert.DoesNotContain("PowerPoint", text, StringComparison.Ordinal);
+        }
+
+        using var windows = new OpenWindow();
+        var onWindows = Bible(windows);
+        Assert.Contains("Ctrl+clic", onWindows, StringComparison.Ordinal);
+        Assert.Contains("PowerPoint", onWindows, StringComparison.Ordinal);
+        Assert.DoesNotContain('⌘', onWindows);
+    }
+
+    [AvaloniaFact]
     public void Every_part_the_tour_and_the_tutorials_name_is_in_the_window()
     {
         var (open, _) = TourWindow();

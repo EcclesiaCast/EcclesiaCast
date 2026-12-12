@@ -37,6 +37,7 @@ señalar: StageNotesButtons
 abrir: herramienta:TabNotes
 titulo: Mandalas al escenario
 texto: «Mostrar» (o Ctrl+Enter) las manda; si las cambiás, tocalo otra vez. «Quitar» las saca. Se ven en un diseño de escenario con notas, como «Predicador».
+texto-mac: «Mostrar» (o ⌘+Enter) las manda; si las cambiás, tocalo otra vez. «Quitar» las saca. Se ven en un diseño de escenario con notas, como «Predicador».
 
 [paso]
 señalar: StageButton

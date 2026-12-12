@@ -12,8 +12,11 @@ public static class TutorialMenus
     {
         ArgumentNullException.ThrowIfNull(vm);
         ArgumentNullException.ThrowIfNull(start);
-        return [.. vm.LoadTutorials().Select(tutorial => new MenuRow(MenuRowKind.Item,
-            $"{tutorial.Icon}  {tutorial.Title}", ToolTip: tutorial.Summary,
-            Click: () => start(tutorial), IsName: true))];
+        return [.. vm.LoadTutorials().Select(tutorial =>
+        {
+            var (title, summary) = vm.CardOfTutorial(tutorial);
+            return new MenuRow(MenuRowKind.Item, $"{tutorial.Icon}  {title}", ToolTip: summary,
+                Click: () => start(tutorial), IsName: true);
+        })];
     }
 }

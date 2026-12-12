@@ -8,7 +8,9 @@ namespace EcclesiaCast.Core.Ui;
 /// in the list, and 5 to 8 steps that reuse the welcome tour's engine
 /// (<see cref="TourStep"/>: what to light, and what the card says).
 /// </summary>
-public sealed record Tutorial(string Id, string Title, string Summary, string Icon, int Order, IReadOnlyList<TourStep> Steps);
+public sealed record Tutorial(
+    string Id, string Title, string Summary, string Icon, int Order, IReadOnlyList<TourStep> Steps,
+    string? MacTitle = null, string? MacSummary = null);
 
 /// <summary>
 /// Reads tutorials from plain text files, so a new one is a new file and no
@@ -30,6 +32,9 @@ public sealed record Tutorial(string Id, string Title, string Summary, string Ic
 /// it out and the card goes in the middle of the window. «abrir» (optional)
 /// opens something before the card shows (see <see cref="TourActions"/>) and
 /// «resaltar» points at an element of the window that «abrir» opened.
+/// «titulo-mac:» and «texto-mac:» (in a step), «titulo-mac:» and «resumen-mac:»
+/// (at the top) are what the Mac reads instead, where the text names a key or a
+/// program it does not have.
 /// </summary>
 public static class TutorialFile
 {
@@ -66,7 +71,8 @@ public static class TutorialFile
 
             var colon = line.IndexOf(':');
             var key = colon > 0 ? Normalize(line[..colon]) : null;
-            if (key is "titulo" or "resumen" or "icono" or "orden" or "senalar" or "texto" or "abrir" or "resaltar" or "dibujo")
+            if (key is "titulo" or "resumen" or "icono" or "orden" or "senalar" or "texto" or "abrir" or "resaltar" or "dibujo"
+                or "titulo-mac" or "texto-mac" or "resumen-mac")
             {
                 current[key] = line[(colon + 1)..].Trim();
                 lastKey = key;
@@ -80,6 +86,8 @@ public static class TutorialFile
         if (!head.TryGetValue("titulo", out var title) || title.Length == 0)
             return Fail("falta «titulo:» al principio.", out error);
         head.TryGetValue("resumen", out var summary);
+        head.TryGetValue("resumen-mac", out var macSummary);
+        head.TryGetValue("titulo-mac", out var macTitle);
         head.TryGetValue("icono", out var icon);
         var order = head.TryGetValue("orden", out var o) && int.TryParse(o, out var n) ? n : 1000;
 
@@ -96,6 +104,11 @@ public static class TutorialFile
             if (body.Length > WelcomeTour.MaxTextLength)
                 return Fail($"el texto del paso {i + 1} tiene {body.Length} letras y el máximo es {WelcomeTour.MaxTextLength}.", out error);
 
+            b.TryGetValue("texto-mac", out var macBody);
+            b.TryGetValue("titulo-mac", out var macStepTitle);
+            if (macBody is { Length: > WelcomeTour.MaxTextLength })
+                return Fail($"el «texto-mac:» del paso {i + 1} tiene {macBody.Length} letras y el máximo es {WelcomeTour.MaxTextLength}.", out error);
+
             b.TryGetValue("senalar", out var target);
             b.TryGetValue("abrir", out var open);
             if (!string.IsNullOrWhiteSpace(open) && !TourActions.IsKnown(open.Trim()))
@@ -108,10 +121,14 @@ public static class TutorialFile
                 string.IsNullOrWhiteSpace(target) ? null : target, stepTitle, body,
                 string.IsNullOrWhiteSpace(open) ? null : open.Trim(),
                 string.IsNullOrWhiteSpace(highlight) ? null : highlight.Trim(),
-                picture is { Length: > 0 } ? picture.Trim() : null));
+                picture is { Length: > 0 } ? picture.Trim() : null,
+                string.IsNullOrWhiteSpace(macStepTitle) ? null : macStepTitle,
+                string.IsNullOrWhiteSpace(macBody) ? null : macBody));
         }
 
-        tutorial = new Tutorial(id, title, summary ?? string.Empty, string.IsNullOrWhiteSpace(icon) ? "📘" : icon!, order, steps);
+        tutorial = new Tutorial(id, title, summary ?? string.Empty, string.IsNullOrWhiteSpace(icon) ? "📘" : icon!, order, steps,
+            string.IsNullOrWhiteSpace(macTitle) ? null : macTitle,
+            string.IsNullOrWhiteSpace(macSummary) ? null : macSummary);
         return true;
     }
 

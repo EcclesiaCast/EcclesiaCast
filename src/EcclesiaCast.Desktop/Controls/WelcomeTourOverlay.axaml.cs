@@ -29,6 +29,9 @@ public sealed partial class WelcomeTourOverlay : UserControl
 
     private IReadOnlyList<TourStep> _steps = WelcomeTour.Steps;
     private bool _isWelcome = true;
+
+    /// <summary>The welcome tour as this system reads it; null shows it as the file has it.</summary>
+    internal IReadOnlyList<TourStep>? WelcomeSteps { get; set; }
     private Func<string, Control?> _find = _ => null;
     private Action<TourStep?>? _prepare;
     private TourRun _run = TourRun.ForTutorial([]);
@@ -92,7 +95,7 @@ public sealed partial class WelcomeTourOverlay : UserControl
         IReadOnlyList<TourStep>? steps = null)
     {
         _isWelcome = steps is null;
-        _steps = steps ?? WelcomeTour.Steps;
+        _steps = steps ?? WelcomeSteps ?? WelcomeTour.Steps;
         _content = content;
         _find = find;
         _prepare = prepare;

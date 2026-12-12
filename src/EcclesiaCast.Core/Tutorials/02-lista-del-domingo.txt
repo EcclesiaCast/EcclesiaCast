@@ -22,6 +22,7 @@ texto: En la pestaña Biblia, cargá el pasaje y tocá «➕ Playlist». Queda e
 señalar: MediaPanel
 titulo: Sumá videos e imágenes
 texto: Clic derecho sobre un video, una imagen, un PDF o un PowerPoint de la barra de medios, y «Agregar a la playlist». Sirve para los avisos o un video de testimonio.
+texto-mac: Clic derecho sobre un video, una imagen o un PDF de la barra de medios, y «Agregar a la playlist». Sirve para los avisos o un video de testimonio.
 
 [paso]
 señalar: PlaylistList

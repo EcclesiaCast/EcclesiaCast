@@ -65,6 +65,7 @@ public sealed partial class MainWindow : ITourStage
         _keysPutAway = [.. KeyBindings];
         KeyBindings.Clear();
         Tour.Finished += TourFinished;
+        Tour.WelcomeSteps = _vm?.WelcomeStepsHere();
         Tour.ExtraSpot = TourExtraSpot;
         Tour.KeepClear = TourKeepClear;
         Tour.Start(WindowContent, FindTourPart, step => _tourDirector?.Prepare(step), steps);

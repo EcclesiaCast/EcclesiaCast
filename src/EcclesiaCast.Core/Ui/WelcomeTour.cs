@@ -8,9 +8,13 @@ namespace EcclesiaCast.Core.Ui;
 /// a tab: see <see cref="TourActions"/>) and <paramref name="Highlight"/> the
 /// <c>x:Name</c> of an element of the window it opened, to point at;
 /// <paramref name="Picture"/> is a drawing for the card (see <see cref="TourActions.Pictures"/>).
+/// <paramref name="MacTitle"/> and <paramref name="MacText"/>, when there are,
+/// are what the Mac shows instead (a key it does not have, a program it does
+/// not run); Windows never reads them.
 /// </summary>
 public sealed record TourStep(
-    string? Target, string Title, string Text, string? Open = null, string? Highlight = null, string? Picture = null);
+    string? Target, string Title, string Text, string? Open = null, string? Highlight = null, string? Picture = null,
+    string? MacTitle = null, string? MacText = null);
 
 /// <summary>A rectangle in window units, without WPF (Core has none).</summary>
 public readonly record struct TourBox(double X, double Y, double Width, double Height)
@@ -49,13 +53,15 @@ public static class WelcomeTour
         new(Songs, "Canciones",
             "Buscá por el título o por un pedazo de la letra. Doble clic la proyecta. Con «➕ Agregar» creás una, la buscás en internet o traés las de otro programa."),
         new(Bible, "Biblia",
-            "Escribí «juan 3:16» o «sal 23» y Enter. Clic en una versión la elige; Ctrl+clic suma una segunda, que sale debajo. Con 📥 Biblias bajás más versiones."),
+            "Escribí «juan 3:16» o «sal 23» y Enter. Clic en una versión la elige; Ctrl+clic suma una segunda, que sale debajo. Con 📥 Biblias bajás más versiones.",
+            MacText: "Escribí «juan 3:16» o «sal 23» y Enter. Clic en una versión la elige; ⌘+clic suma una segunda, que sale debajo. Con 📥 Biblias bajás más versiones."),
         new(Playlist, "La playlist del culto",
             "Arrastrá acá canciones, pasajes y medios en el orden de la reunión. Con las flechas pasás de uno al siguiente sin buscar nada."),
         new(Slides, "Diapositivas",
             "Las partes de lo que elegiste. Un clic pone una en pantalla, y las flechas avanzan y retroceden."),
         new(Media, "Medios",
-            "Imágenes, videos, PDF y PowerPoint, ordenados en pestañas. Van de fondo detrás de la letra o solos en pantalla. Arrastrá archivos acá para sumarlos."),
+            "Imágenes, videos, PDF y PowerPoint, ordenados en pestañas. Van de fondo detrás de la letra o solos en pantalla. Arrastrá archivos acá para sumarlos.",
+            MacText: "Imágenes, videos y PDF, ordenados en pestañas. Van de fondo detrás de la letra o solos en pantalla. Arrastrá archivos acá para sumarlos."),
         new(Tools, "Herramientas",
             "Texto rápido para escribir algo al momento, aviso al pie, resaltar palabras, notas para quien predica, música y los tiempos de la reunión."),
         new(Output, "LIVE y PREVIEW",

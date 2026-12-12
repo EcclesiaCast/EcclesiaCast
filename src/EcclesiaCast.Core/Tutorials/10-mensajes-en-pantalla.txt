@@ -25,6 +25,7 @@ señalar: QuickTextButton
 abrir: herramienta:TabQuick
 titulo: Proyectalo
 texto: Con «Proyectar ▶» (o Ctrl+Enter) va a la pantalla en lugar de la letra o el versículo. Para sacarlo, usá Clear (F2) o proyectá otra cosa.
+texto-mac: Con «Proyectar ▶» (o ⌘+Enter) va a la pantalla en lugar de la letra o el versículo. Para sacarlo, usá Clear (⌘2) o proyectá otra cosa.
 
 [paso]
 señalar: OverlayTextBox
@@ -43,6 +44,7 @@ señalar: OverlayButtons
 abrir: herramienta:TabOverlay
 titulo: Mostrar y Quitar
 texto: «Mostrar» (o Ctrl+Enter) pone la franja y se queda hasta que toques «Quitar». Si después cambiás el texto, tocá «Mostrar» otra vez.
+texto-mac: «Mostrar» (o ⌘+Enter) pone la franja y se queda hasta que toques «Quitar». Si después cambiás el texto, tocá «Mostrar» otra vez.
 
 [paso]
 señalar: LiveView

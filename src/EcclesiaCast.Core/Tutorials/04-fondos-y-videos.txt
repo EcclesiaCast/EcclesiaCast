@@ -7,11 +7,13 @@ orden: 4
 señalar: MediaPanel
 titulo: La barra de medios
 texto: Acá están tus imágenes, videos, PDF y PowerPoint, ordenados en pestañas («carpetas»). Van de fondo detrás de la letra o solos en pantalla.
+texto-mac: Acá están tus imágenes, videos y PDF, ordenados en pestañas («carpetas»). Van de fondo detrás de la letra o solos en pantalla.
 
 [paso]
 señalar: MediaAddButton
 titulo: Agregá tus archivos
 texto: «📥 Agregar» suma imágenes o videos a la pestaña actual. También podés arrastrar los archivos desde el Explorador hasta esta barra y soltarlos.
+texto-mac: «📥 Agregar» suma imágenes o videos a la pestaña actual. También podés arrastrar los archivos desde el Finder hasta esta barra y soltarlos.
 
 [paso]
 señalar: MenuBackgrounds
@@ -48,3 +50,4 @@ texto: Cargá una canción y, en la barra de medios, clic derecho sobre un fondo
 señalar: ScreenButtons
 titulo: Sacarlo cuando haga falta
 texto: «Sin fondo» (F4) saca el fondo. Clear saca la letra y deja el fondo; Black tapa todo; Logo muestra el logo. Se manejan en vivo con F1, F2 y F3.
+texto-mac: «Sin fondo» (⌘4) saca el fondo. Clear saca la letra y deja el fondo; Black tapa todo; Logo muestra el logo. Se manejan en vivo con ⌘1, ⌘2 y ⌘3.

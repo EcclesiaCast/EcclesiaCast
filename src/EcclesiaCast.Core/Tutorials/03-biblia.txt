@@ -30,6 +30,7 @@ texto: Ahora el botón dice «Grilla»: los libros se ven como fichas de colores
 señalar: VersionsRow
 titulo: Varias versiones a la vez
 texto: Un clic en una versión la elige. Con Ctrl+clic sumás otra, y salen una debajo de la otra en la misma pantalla: sirve para leer dos o tres versiones juntas.
+texto-mac: Un clic en una versión la elige. Con ⌘+clic sumás otra, y salen una debajo de la otra en la misma pantalla: sirve para leer dos o tres versiones juntas.
 
 [paso]
 señalar: BibleHistoryButton

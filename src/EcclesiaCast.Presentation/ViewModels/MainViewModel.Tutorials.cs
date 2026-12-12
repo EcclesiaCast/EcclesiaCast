@@ -15,6 +15,12 @@ public sealed partial class MainViewModel
     public IReadOnlyList<Tutorial> LoadTutorials() =>
         TutorialFile.LoadAll(Path.Combine(_paths.DataFolder, "Tutoriales"));
 
+    /// <summary>The welcome tour as this system reads it (see <see cref="TourParts.ForSystem"/>).</summary>
+    public IReadOnlyList<TourStep> WelcomeStepsHere() => TourParts.ForSystem(WelcomeTour.Steps, _platformInfo.System);
+
+    /// <summary>The title and summary of a tutorial for its row in Ayuda.</summary>
+    public (string Title, string Summary) CardOfTutorial(Tutorial tutorial) => TourParts.CardOf(tutorial, _platformInfo.System);
+
     /// <summary>The steps of a tutorial there are on this system (see <see cref="TourParts.StepsHere"/>).</summary>
     public IReadOnlyList<TourStep> StepsOfTutorial(Tutorial tutorial)
     {

@@ -115,7 +115,32 @@ public static class TourParts
     {
         ArgumentNullException.ThrowIfNull(steps);
         ArgumentNullException.ThrowIfNull(platform);
-        return [.. steps.Where(step => ElementsOf(step)
-            .All(element => NeededFeature(element) is not { } feature || platform.IsAvailable(feature)))];
+        return ForSystem([.. steps.Where(step => ElementsOf(step)
+            .All(element => NeededFeature(element) is not { } feature || platform.IsAvailable(feature)))], platform.System);
+    }
+
+    /// <summary>
+    /// The steps as this system reads them: on the Mac a step that has its own
+    /// title or text (a key or a program the Mac does not have) says that
+    /// instead; on Windows the steps come back exactly as they are.
+    /// </summary>
+    public static IReadOnlyList<TourStep> ForSystem(IReadOnlyList<TourStep> steps, PlatformSystem system)
+    {
+        ArgumentNullException.ThrowIfNull(steps);
+        if (system != PlatformSystem.Mac)
+            return steps;
+
+        return [.. steps.Select(step => step.MacTitle is null && step.MacText is null
+            ? step
+            : step with { Title = step.MacTitle ?? step.Title, Text = step.MacText ?? step.Text })];
+    }
+
+    /// <summary>What the card of a tutorial says in the menu: its Mac title and summary on the Mac.</summary>
+    public static (string Title, string Summary) CardOf(Tutorial tutorial, PlatformSystem system)
+    {
+        ArgumentNullException.ThrowIfNull(tutorial);
+        return system == PlatformSystem.Mac
+            ? (tutorial.MacTitle ?? tutorial.Title, tutorial.MacSummary ?? tutorial.Summary)
+            : (tutorial.Title, tutorial.Summary);
     }
 }

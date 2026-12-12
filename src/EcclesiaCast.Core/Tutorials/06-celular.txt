@@ -25,6 +25,7 @@ abrir: ventana:celular
 resaltar: PinText
 titulo: El PIN
 texto: El PIN protege que nadie más lo use. Se escribe una sola vez en el celular, que lo recuerda para la próxima. La primera vez, Windows puede preguntar por la red: aceptá «redes privadas».
+texto-mac: El PIN protege que nadie más lo use. Se escribe una sola vez en el celular, que lo recuerda para la próxima. La primera vez, la Mac puede preguntar si permitís conexiones: tocá «Permitir».
 
 [paso]
 dibujo: celular-pin
