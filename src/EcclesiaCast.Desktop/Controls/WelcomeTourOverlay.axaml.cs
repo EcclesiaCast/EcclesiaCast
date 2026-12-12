@@ -72,6 +72,9 @@ public sealed partial class WelcomeTourOverlay : UserControl
     /// <summary>Where the light is, or is going to; empty when nothing is lit.</summary>
     internal Rect Light => _frames.IsEnabled ? _glideTo : _spot;
 
+    /// <summary>The light is still on its way to the part (for the pictures of the bench).</summary>
+    internal bool IsGliding => _frames.IsEnabled;
+
     /// <summary>
     /// Something that opens next to the lit part (a menu's drop-down): the lit
     /// rectangle grows to hold it, in this overlay's coordinates.
