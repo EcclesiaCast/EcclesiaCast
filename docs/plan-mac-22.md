@@ -460,8 +460,9 @@ Para la 22b (Opus, después de revisar la 22a):
 ```text
 Hacé la tanda 22b de la versión de Mac. Hablame siempre en español, simple.
 Tu rama sale de la rama de la 22a revisada (te la digo yo).
-Leé enteros antes de empezar: docs/plan-mac-reglas.md (cumplí todas las reglas), docs/plan-mac-22.md, docs/guia-wpf-a-avalonia.md y docs/plan-mac-fase-3.md.
+Leé enteros antes de empezar: docs/plan-mac-reglas.md (cumplí todas las reglas), docs/plan-mac-22.md, docs/guia-wpf-a-avalonia.md, docs/plan-mac-fase-3.md y docs/plan-idiomas.md (aprobado el 11/12).
 Hacé «Antes de tocar nada» y los puntos 7 a 12 (el menú de arriba, ⌘Q, una sola copia, soltar desde el Finder y el cierre de la tanda). No arranques la tanda 23.
+Todo texto nuevo que escribas (menús, avisos, preguntas) dejalo concentrado en pocos lugares, completo y sin armar frases con pedazos sueltos, como se hizo con KeyNames y SystemTexts en la 22a: así la tanda I1 de idiomas lo migra fácil. No agregues texto repartido por el código. Anotá en el informe qué archivos tienen los textos nuevos.
 En Windows no puede cambiar nada: el menú, el cierre y la copia única de WPF quedan como están.
 No abras el programa ni ninguna ventana. Antes de correr el banco de WPF, revisá que no corra el dispatcher. Nada de internet ni de puertos abiertos en las pruebas. No toques mi biblioteca.
 No hagas push ni fusiones: lo reviso yo.
