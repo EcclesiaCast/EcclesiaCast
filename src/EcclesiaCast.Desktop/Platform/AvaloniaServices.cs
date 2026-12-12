@@ -35,6 +35,9 @@ public sealed class AvaloniaKeyboardState : IKeyboardState
     /// <summary>With the command key given, so the Mac's can be tried on any computer.</summary>
     public AvaloniaKeyboardState(KeyModifiers command) => _command = command;
 
+    /// <summary>The key that counts as «Ctrl»: ⌘ (Meta) on a Mac, Control elsewhere.</summary>
+    public KeyModifiers Command => _command;
+
     public bool IsControlDown => _modifiers.HasFlag(_command);
 
     /// <summary>

@@ -26,7 +26,7 @@
                    Text="Cuánto tarda en aparecer o desaparecer cada cosa, en segundos. Con 0 corta de golpe. La transición de la letra se elige en cada tema (Proyección → Temas…)."/>
 
         <Grid Margin="0,16,0,0" ColumnDefinitions="*,Auto,Auto">
-            <TextBlock Classes="row" Text="Logo (F3)"/>
+            <TextBlock Classes="row" Text="{controls:Keys 'Logo (F3)'}"/>
             <controls:NumericField Name="LogoField" Grid.Column="1" Minimum="0" Maximum="10" Step="0.1" Decimals="1"/>
             <TextBlock Grid.Column="2" Text="s" Margin="6,0,0,0" Classes="row unit"/>
         </Grid>
@@ -42,7 +42,7 @@
                    Text="Cuánto tarda la imagen nueva en reemplazar a la anterior. Con un video pesado conviene dejarlo corto."/>
 
         <Grid ColumnDefinitions="*,Auto,Auto">
-            <TextBlock Classes="row" Text="Pantalla negra (F1)"/>
+            <TextBlock Classes="row" Text="{controls:Keys 'Pantalla negra (F1)'}"/>
             <controls:NumericField Name="BlackField" Grid.Column="1" Minimum="0" Maximum="10" Step="0.1" Decimals="1"/>
             <TextBlock Grid.Column="2" Text="s" Margin="6,0,0,0" Classes="row unit"/>
         </Grid>

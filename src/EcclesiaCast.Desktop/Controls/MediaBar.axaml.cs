@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -52,8 +53,7 @@ public sealed partial class MediaBar : UserControl
     }
 
     /// <summary>Ctrl in Windows, ⌘ on the Mac.</summary>
-    private static KeyModifiers CommandModifiers =>
-        Application.Current?.PlatformSettings?.HotkeyConfiguration.CommandModifiers ?? KeyModifiers.Control;
+    private static KeyModifiers CommandModifiers => CommandKey.Modifiers;
 
     private void Follow(MainViewModel? vm)
     {

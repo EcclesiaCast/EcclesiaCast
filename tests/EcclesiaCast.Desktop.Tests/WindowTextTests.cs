@@ -92,7 +92,7 @@ public sealed class WindowTextTests
             .Where(e => e.Name.LocalName != "Setter")
             .SelectMany(e => e.Attributes())
             .Where(a => Says.Contains(a.Name.LocalName))
-            .Select(a => a.Value);
+            .Select(a => KeysText.Unwrap(a.Value));
         var inside = document.Descendants()
             .Where(e => !e.HasElements && e.Name.LocalName is "TextBlock" or "Run" or "TextBox")
             .Select(e => e.Value);

@@ -273,8 +273,10 @@ public sealed partial class MainWindowTests
         {
             foreach (var attribute in element.Attributes())
             {
-                if (names.Contains(attribute.Name.LocalName) && Written(attribute.Value))
-                    yield return attribute.Value;
+                // {controls:Keys '…'} is a written text: what is inside the quotes.
+                var text = KeysText.Unwrap(attribute.Value);
+                if (names.Contains(attribute.Name.LocalName) && Written(text))
+                    yield return text;
             }
 
             if (element.Name.LocalName == "Setter"

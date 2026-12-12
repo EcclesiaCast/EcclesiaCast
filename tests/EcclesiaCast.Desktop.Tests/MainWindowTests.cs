@@ -4,6 +4,7 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Platform;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
@@ -23,10 +24,24 @@ public sealed partial class MainWindowTests
     /// <summary>The window over the sample, shown in memory; dispose it to close it.</summary>
     internal sealed class OpenWindow : IDisposable
     {
+        private readonly IDisposable? _command;
+
+        /// <param name="mac">
+        /// Behave as on a Mac: ⌘ is the command key, the system is the Mac's and
+        /// the texts say what that keyboard has (the window is made while it lasts).
+        /// </param>
         public OpenWindow(
             bool split = false, bool video = false, bool songs = true, AvaloniaKeyboardState? keyboard = null,
-            IPlatformInfo? platform = null)
+            IPlatformInfo? platform = null, bool mac = false)
         {
+            if (mac)
+            {
+                keyboard ??= new AvaloniaKeyboardState(Avalonia.Input.KeyModifiers.Meta);
+                platform ??= new MacLikePlatform();
+            }
+
+            if (keyboard?.Command == Avalonia.Input.KeyModifiers.Meta)
+                _command = CommandKey.Simulate(Avalonia.Input.KeyModifiers.Meta);
             Sample = new MainWindowSamples(songs);
             Vm = Sample.Build(split, keyboard, platform);
             if (video)
@@ -74,6 +89,7 @@ public sealed partial class MainWindowTests
             // With dialogs attached the close waits for its question in the queue.
             Dispatcher.UIThread.RunJobs();
             Sample.Dispose();
+            _command?.Dispose();
         }
     }
 

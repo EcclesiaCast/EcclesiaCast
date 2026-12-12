@@ -234,19 +234,19 @@
 
                 <StackPanel Name="ScreenButtons" DockPanel.Dock="Left" Orientation="Horizontal"
                             VerticalAlignment="Center" Margin="24,0,0,0">
-                    <Button Content="Black" controls:ShortcutHint.Text="F1" Theme="{StaticResource DarkButton}"
+                    <Button Content="Black" controls:ShortcutHint.Text="{controls:Keys 'F1'}" Theme="{StaticResource DarkButton}"
                             Classes.lit="{Binding IsBlackActive}"
                             Command="{Binding ToggleBlackCommand}"
-                            ToolTip.Tip="Pantalla en negro (tecla F1): tapa todo (letra y fondo) sin apagar la salida."/>
-                    <Button Content="Clear" controls:ShortcutHint.Text="F2" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
+                            ToolTip.Tip="{controls:Keys 'Pantalla en negro (tecla F1): tapa todo (letra y fondo) sin apagar la salida.'}"/>
+                    <Button Content="Clear" controls:ShortcutHint.Text="{controls:Keys 'F2'}" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
                             Classes.lit="{Binding IsClearActive}"
                             Command="{Binding ToggleClearCommand}"
-                            ToolTip.Tip="Saca la letra de la pantalla y deja el fondo (imagen o video) a la vista (tecla F2). Se vuelve a apretar para traer la letra de nuevo."/>
+                            ToolTip.Tip="{controls:Keys 'Saca la letra de la pantalla y deja el fondo (imagen o video) a la vista (tecla F2). Se vuelve a apretar para traer la letra de nuevo.'}"/>
                     <!-- Logo: el botón lo prende/apaga, la flecha elige cuál -->
-                    <Button Content="Logo" controls:ShortcutHint.Text="F3" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
+                    <Button Content="Logo" controls:ShortcutHint.Text="{controls:Keys 'F3'}" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
                             Classes.lit="{Binding IsLogoActive}"
                             Command="{Binding ToggleLogoCommand}"
-                            ToolTip.Tip="{Binding ActiveLogoName, StringFormat='Muestra el logo a pantalla completa (tecla F3). Ahora está elegido: {0}'}"/>
+                            ToolTip.Tip="{Binding ActiveLogoName, StringFormat={controls:Keys 'Muestra el logo a pantalla completa (tecla F3). Ahora está elegido: {0}'}}"/>
                     <!-- Los botones que son sólo un ícono llevan su nombre escrito:
                          un lector de pantalla, si no, anuncia el nombre del emoji. -->
                     <Button Name="LogoPickerButton" Content="▾" Padding="8,7" Margin="2,0,0,0"
@@ -266,11 +266,11 @@
                                        VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Content="Sin fondo" controls:ShortcutHint.Text="F4" Margin="6,0,0,0"
+                    <Button Content="Sin fondo" controls:ShortcutHint.Text="{controls:Keys 'F4'}" Margin="6,0,0,0"
                             Theme="{StaticResource DarkButton}"
                             Command="{Binding ClearBackgroundCommand}"
                             IsEnabled="{Binding HasBackground}"
-                            ToolTip.Tip="Quita la imagen o el video de fondo y deja la letra sola sobre el fondo del tema (tecla F4)"/>
+                            ToolTip.Tip="{controls:Keys 'Quita la imagen o el video de fondo y deja la letra sola sobre el fondo del tema (tecla F4)'}"/>
                     <Button Name="ThemesButton" Margin="14,0,0,0"
                             Theme="{StaticResource DarkButton}"
                             Command="{Binding OpenThemesCommand}"

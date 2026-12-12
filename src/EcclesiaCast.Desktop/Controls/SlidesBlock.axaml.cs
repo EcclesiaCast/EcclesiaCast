@@ -9,6 +9,7 @@ using Avalonia.VisualTree;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -151,8 +152,7 @@ public sealed partial class SlidesBlock : UserControl
     /// <summary>Ctrl (⌘ on the Mac) and the wheel over the grid: bigger or smaller cards.</summary>
     private void OnWheel(object? sender, PointerWheelEventArgs e)
     {
-        var command = Application.Current?.PlatformSettings?.HotkeyConfiguration.CommandModifiers
-                      ?? KeyModifiers.Control;
+        var command = CommandKey.Modifiers;
         if (_vm is null || e.Delta.Y == 0 || (e.KeyModifiers & command) == 0)
             return;
 

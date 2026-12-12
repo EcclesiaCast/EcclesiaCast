@@ -96,11 +96,10 @@ public sealed partial class MainWindow : Window
             KeyBindings.Remove(old);
         _commandKeys.Clear();
 
-        var command = Application.Current?.PlatformSettings?.HotkeyConfiguration.CommandModifiers
-                      ?? KeyModifiers.Control;
-        void Add(Key key, System.Windows.Input.ICommand target)
+        var command = CommandKey.Modifiers;
+        void Add(Key key, System.Windows.Input.ICommand target, KeyModifiers extra = KeyModifiers.None)
         {
-            var binding = new KeyBinding { Gesture = new KeyGesture(key, command), Command = target };
+            var binding = new KeyBinding { Gesture = new KeyGesture(key, command | extra), Command = target };
             _commandKeys.Add(binding);
             KeyBindings.Add(binding);
         }
@@ -109,6 +108,17 @@ public sealed partial class MainWindow : Window
         Add(Key.F, vm.SearchEverythingCommand);
         Add(Key.Z, vm.UndoSongChangeCommand);
         Add(Key.Y, vm.RedoSongChangeCommand);
+        if (!CommandKey.IsMac)
+            return;
+
+        // Only on a Mac. Redo there is ⇧⌘Z (⌘Y keeps working too). And without
+        // fn, F1 to F4 are the screen's brightness and Mission Control, so the
+        // screen buttons also go with ⌘1 to ⌘4. On Windows Ctrl+1 to Ctrl+4 do not exist.
+        Add(Key.Z, vm.RedoSongChangeCommand, KeyModifiers.Shift);
+        Add(Key.D1, vm.ToggleBlackCommand);
+        Add(Key.D2, vm.ToggleClearCommand);
+        Add(Key.D3, vm.ToggleLogoCommand);
+        Add(Key.D4, vm.ClearBackgroundCommand);
     }
 
     /// <summary>

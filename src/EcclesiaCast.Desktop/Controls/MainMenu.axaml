@@ -121,10 +121,11 @@
         <MenuItem Header="_Proyección">
             <MenuItem Header="Poner en vivo / apagar la salida" Command="{Binding ToggleOutputCommand}"/>
             <Separator/>
-            <MenuItem Header="Black" InputGesture="F1" Command="{Binding ToggleBlackCommand}"/>
-            <MenuItem Header="Clear" InputGesture="F2" Command="{Binding ToggleClearCommand}"/>
-            <MenuItem Header="Logo" InputGesture="F3" Command="{Binding ToggleLogoCommand}"/>
-            <MenuItem Header="Sin fondo" InputGesture="F4" Command="{Binding ClearBackgroundCommand}"/>
+            <!-- On a Mac the keys are ⌘1 to ⌘4 (without fn, F1 to F4 are brightness and the like) -->
+            <MenuItem Header="Black" InputGesture="{OnPlatform F1, macOS=Meta+D1}" Command="{Binding ToggleBlackCommand}"/>
+            <MenuItem Header="Clear" InputGesture="{OnPlatform F2, macOS=Meta+D2}" Command="{Binding ToggleClearCommand}"/>
+            <MenuItem Header="Logo" InputGesture="{OnPlatform F3, macOS=Meta+D3}" Command="{Binding ToggleLogoCommand}"/>
+            <MenuItem Header="Sin fondo" InputGesture="{OnPlatform F4, macOS=Meta+D4}" Command="{Binding ClearBackgroundCommand}"/>
             <Separator/>
             <MenuItem Header="Pantalla de escenario" Command="{Binding ToggleStageCommand}"/>
             <MenuItem Header="Editar los escenarios…" Command="{Binding EditStageCommand}"/>
