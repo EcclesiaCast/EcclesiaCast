@@ -18,14 +18,20 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
     private readonly Action<string> _obsPinChanged;
     private readonly IClipboardText _clipboard;
 
-    public BroadcastPagesViewModel(IRemoteAccess access, Action<string> obsPinChanged, IClipboardText clipboard)
+    /// <param name="system">Whose words the notes use («la PC» or «la Mac»); Windows when not said.</param>
+    public BroadcastPagesViewModel(
+        IRemoteAccess access, Action<string> obsPinChanged, IClipboardText clipboard,
+        PlatformSystem system = PlatformSystem.Windows)
     {
         _access = access;
         _obsPinChanged = obsPinChanged;
         _clipboard = clipboard;
+        _system = system;
         _broadcastAddress = access.BroadcastAddress;
-        _stableNote = StableNoteFor(access);
+        _stableNote = StableNoteFor(access, system);
     }
+
+    private readonly PlatformSystem _system;
 
     /// <summary>The page with every layer, to paste in OBS or vMix.</summary>
     [ObservableProperty]
@@ -39,9 +45,11 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
     [ObservableProperty]
     private string _copiedMessage = string.Empty;
 
-    private static string StableNoteFor(IRemoteAccess access) =>
-        "Esta dirección no cambia al reiniciar la PC: se pega una sola vez en OBS o vMix. " +
-        $"Si OBS está en otra PC de la red, usá esta: {access.NetworkBroadcastAddress}";
+    /// <summary>The note, with the system's words; the address (with the computer's name) as it is.</summary>
+    private static string StableNoteFor(IRemoteAccess access, PlatformSystem system) =>
+        KeyNames.Text(system,
+            "Esta dirección no cambia al reiniciar la PC: se pega una sola vez en OBS o vMix. " +
+            "Si OBS está en otra PC de la red, usá esta: ") + access.NetworkBroadcastAddress;
 
     /// <summary>«Copiar la dirección». If the clipboard is taken nothing is said, as before.</summary>
     public void CopyBroadcast()
@@ -92,7 +100,7 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
 
         _obsPinChanged(_access.ChangeObsPin());
         BroadcastAddress = _access.BroadcastAddress;
-        StableNote = StableNoteFor(_access);
+        StableNote = StableNoteFor(_access, _system);
         CopiedMessage = "✓ PIN de OBS cambiado. Copiá las direcciones nuevas.";
         return true;
     }

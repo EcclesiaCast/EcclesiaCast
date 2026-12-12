@@ -210,7 +210,7 @@ public sealed partial class MainWindowTests
 
         // A row that ticks and is bound to the view model.
         var low = open.Vm.IsLowPerformance;
-        Press(RowOf(Top(bar, "Ver"), "Modo PC de bajo rendimiento"));
+        Press(RowOf(Top(bar, "Ver"), "Modo de bajo rendimiento"));
         Assert.Equal(!low, open.Vm.IsLowPerformance);
 
         // «Salir de EcclesiaCast» asks as closing the window does, then closes.

@@ -71,6 +71,15 @@ public sealed class RemoteControlViewModelTests
     }
 
     [Fact]
+    public void On_a_Mac_the_name_note_says_Mac_and_keeps_the_computer_s_own_name()
+    {
+        var note = new RemoteControlViewModel(new FakeRemoteAccess(), _ => { }, new OnMac()).NameNote;
+
+        Assert.Contains("También podés probar con el nombre de la Mac: http://IGLESIA-PC.local:8090 (suele", note);
+        Assert.DoesNotContain("de la PC", note);
+    }
+
+    [Fact]
     public void Changing_the_pin_asks_keeps_it_and_shows_it()
     {
         var access = new FakeRemoteAccess();

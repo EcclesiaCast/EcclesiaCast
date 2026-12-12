@@ -12,8 +12,8 @@ namespace EcclesiaCast.Desktop.Tests;
 /// </summary>
 public sealed partial class MacTextsTests
 {
-    /// <summary>Words that give a Windows computer away.</summary>
-    [GeneratedRegex(@"\bCtrl\b|\bSupr|\bF[1-4]\b|Windows|Explorador|PowerPoint", RegexOptions.CultureInvariant)]
+    /// <summary>Words that give a Windows computer away (and «PC», which a Mac is not called: batch 23).</summary>
+    [GeneratedRegex(@"\bCtrl\b|\bSupr|\bF[1-4]\b|Windows|Explorador|PowerPoint|\bPC\b", RegexOptions.CultureInvariant)]
     private static partial Regex Forbidden();
 
     [GeneratedRegex(@"Keys '(?<text>(?:[^']|'')*)'", RegexOptions.Singleline)]

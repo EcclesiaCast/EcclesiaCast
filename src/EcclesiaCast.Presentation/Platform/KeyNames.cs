@@ -36,6 +36,14 @@ public static class KeyNames
         ("desde el Explorador", "desde el Finder"),
         ("del Explorador", "del Finder"),
         ("el Explorador", "el Finder"),
+
+        // Nobody calls a Mac «la PC» (batch 23).
+        ("Modo PC de bajo rendimiento", "Modo de bajo rendimiento"),
+        ("modo PC de bajo rendimiento", "modo de bajo rendimiento"),
+        ("el nombre de la PC", "el nombre de la Mac"),
+        ("al reiniciar la PC", "al reiniciar la Mac"),
+        ("en otra PC de la red", "en otra computadora de la red"),
+        ("esta PC", "esta Mac"),
     ];
 
     /// <summary>

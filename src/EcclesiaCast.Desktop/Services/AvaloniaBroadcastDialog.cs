@@ -21,7 +21,8 @@ public sealed class AvaloniaBroadcastDialog(
     IShell shell) : IBroadcastDialog
 {
     public void ShowPages(RemoteControlServer server, Action<string> obsPinChanged) =>
-        Modal.Run(new BroadcastWindow(new BroadcastPagesViewModel(server, obsPinChanged, clipboard), () => ShowStyles(server)));
+        Modal.Run(new BroadcastWindow(
+            new BroadcastPagesViewModel(server, obsPinChanged, clipboard, CommandKey.System), () => ShowStyles(server)));
 
     public void ShowStyles(IRemoteAccess? stream) =>
         Modal.Run(new BroadcastStyleWindow(

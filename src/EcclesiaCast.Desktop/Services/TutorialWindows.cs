@@ -48,7 +48,7 @@ public sealed class TutorialWindows(
                 import.Opened += (_, _) => import.ChooseHolyrics();
                 return import;
             case TourActions.Broadcast when main.RemoteForTutorial() is { } server:
-                return new BroadcastWindow(new BroadcastPagesViewModel(server, main.KeepObsPin, clipboard),
+                return new BroadcastWindow(new BroadcastPagesViewModel(server, main.KeepObsPin, clipboard, platform.System),
                     () => broadcast.ShowStyles(server));
             case TourActions.Remote when main.RemoteForTutorial() is { } server:
                 return new RemoteControlWindow(new RemoteControlViewModel(server, main.KeepRemotePin, platform));

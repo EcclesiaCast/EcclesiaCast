@@ -58,7 +58,7 @@
                    Text="Al apagar la proyección, la pantalla se funde a negro antes de cerrarse. Con 0 se apaga de golpe."/>
 
         <TextBlock Foreground="{StaticResource FaintBrush}" FontSize="11" TextWrapping="Wrap"
-                   Text="Con el modo PC de bajo rendimiento todo corta de golpe, sin importar estos tiempos."/>
+                   Text="{controls:Keys 'Con el modo PC de bajo rendimiento todo corta de golpe, sin importar estos tiempos.'}"/>
 
         <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
             <Button Content="Valores de fábrica" Theme="{StaticResource DarkButton}" Padding="14,8"

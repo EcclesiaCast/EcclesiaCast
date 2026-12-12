@@ -32,6 +32,17 @@ public sealed class BroadcastPagesViewModelTests
     }
 
     [Fact]
+    public void On_a_Mac_the_note_says_Mac_and_keeps_the_address_as_it_is()
+    {
+        var vm = new BroadcastPagesViewModel(new FakeRemoteAccess(), _ => { }, new Clipboard(), PlatformSystem.Mac);
+
+        Assert.Equal(
+            "Esta dirección no cambia al reiniciar la Mac: se pega una sola vez en OBS o vMix. " +
+            "Si OBS está en otra computadora de la red, usá esta: http://IGLESIA-PC:8090/salida?pin=7315",
+            vm.StableNote);
+    }
+
+    [Fact]
     public void Copies_the_address_and_says_nothing()
     {
         var clipboard = new Clipboard();

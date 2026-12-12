@@ -40,9 +40,9 @@ public sealed partial class MainViewModel
 
         // The message is for a change the operator makes, not for starting up.
         if (!_startingUp)
-            StatusText = value
+            StatusText = Keys(value
                 ? "Modo PC de bajo rendimiento: prendido."
-                : "Modo PC de bajo rendimiento: apagado.";
+                : "Modo PC de bajo rendimiento: apagado.");
     }
 
     private bool _startingUp = true;

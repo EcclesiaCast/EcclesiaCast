@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         x:Class="EcclesiaCast.Desktop.Views.SettingsWindow"
         x:DataType="vm:MainViewModel"
         Title="Ajustes"
@@ -108,7 +109,7 @@
                 <StackPanel IsVisible="{Binding #ListeningPill.IsChecked}">
                     <TextBlock Text="Seguir la canción (beta)" Theme="{StaticResource SectionTitle}"/>
                     <TextBlock Theme="{StaticResource SectionText}"
-                               Text="El programa escucha el micrófono o la entrada de línea y sugiere o pasa las diapositivas de la canción abierta. Está en prueba: anda mejor con canciones lentas y voces claras. Lo que escucha no se graba ni sale de esta PC."/>
+                               Text="{controls:Keys 'El programa escucha el micrófono o la entrada de línea y sugiere o pasa las diapositivas de la canción abierta. Está en prueba: anda mejor con canciones lentas y voces claras. Lo que escucha no se graba ni sale de esta PC.'}"/>
                     <Button Content="Abrir «Seguir la canción»…" Click="Listening_Click"
                             Theme="{StaticResource DarkButton}" Padding="14,7" HorizontalAlignment="Left"
                             ToolTip.Tip="Ahí se elige de dónde escucha, qué hace con lo que escucha, y se prende y se apaga"/>
@@ -155,7 +156,7 @@
                 <!-- Rendimiento -->
                 <StackPanel IsVisible="{Binding #PerformancePill.IsChecked}">
                     <TextBlock Text="Rendimiento" Theme="{StaticResource SectionTitle}"/>
-                    <CheckBox Name="LowPerformanceBox" Content="Modo PC de bajo rendimiento" Foreground="White"
+                    <CheckBox Name="LowPerformanceBox" Content="{controls:Keys 'Modo PC de bajo rendimiento'}" Foreground="White"
                               IsChecked="{Binding IsLowPerformance, Mode=TwoWay}"/>
                     <TextBlock Theme="{StaticResource SectionText}" Margin="22,4,0,0"
                                Text="Para computadoras viejas o sin placa de video: las transiciones cortan, el panel LIVE muestra la imagen fija del video y las vistas previas se dibujan sin sombra ni contorno. Lo que ve la congregación conserva su diseño."/>

@@ -102,7 +102,7 @@
                       Tag="{x:Static local:MenuRequest.LeftRail}"
                       ToolTip.Tip="Achica canciones, Biblia y playlist a una columna angosta de íconos."/>
             <Separator/>
-            <MenuItem Header="Modo PC de bajo rendimiento" ToggleType="CheckBox"
+            <MenuItem Header="{local:Keys 'Modo PC de bajo rendimiento'}" ToggleType="CheckBox"
                       IsChecked="{Binding IsLowPerformance, Mode=TwoWay}"
                       ToolTip.Tip="Para computadoras viejas o sin placa de video: las transiciones cortan, el panel LIVE muestra la imagen fija del video y las vistas previas se dibujan sin sombra ni contorno. Lo que ve la congregación conserva su diseño."/>
             <MenuItem Header="Reiniciar el sonido" Tag="{x:Static local:MenuRequest.RestartSound}"

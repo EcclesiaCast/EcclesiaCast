@@ -33,6 +33,13 @@ public sealed class KeyNamesTests
     [InlineData("Imágenes, videos, PDF y PowerPoint, ordenados", "Imágenes, videos y PDF, ordenados")]
     [InlineData("Agregar imágenes, videos, PDF o PowerPoint…", "Agregar imágenes, videos o PDF…")]
     [InlineData("un video, una imagen, un PDF o un PowerPoint de la barra", "un video, una imagen, un PDF de la barra")]
+    // Nobody calls a Mac «la PC» (batch 23).
+    [InlineData("Modo PC de bajo rendimiento", "Modo de bajo rendimiento")]
+    [InlineData("Con el modo PC de bajo rendimiento todo corta", "Con el modo de bajo rendimiento todo corta")]
+    [InlineData("También podés probar con el nombre de la PC: ", "También podés probar con el nombre de la Mac: ")]
+    [InlineData("Esta dirección no cambia al reiniciar la PC: se pega", "Esta dirección no cambia al reiniciar la Mac: se pega")]
+    [InlineData("Si OBS está en otra PC de la red, usá esta: ", "Si OBS está en otra computadora de la red, usá esta: ")]
+    [InlineData("no se graba ni sale de esta PC.", "no se graba ni sale de esta Mac.")]
     public void On_a_Mac_the_text_says_what_that_keyboard_has(string windows, string mac) =>
         Assert.Equal(mac, KeyNames.Text(PlatformSystem.Mac, windows));
 

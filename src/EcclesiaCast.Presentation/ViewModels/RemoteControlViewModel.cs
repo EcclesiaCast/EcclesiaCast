@@ -22,6 +22,7 @@ public sealed partial class RemoteControlViewModel : ObservableObject
         _access = access;
         _pinChanged = pinChanged;
         _pin = access.Pin;
+        _system = platform.System;
         NetworkNote = platform.System == PlatformSystem.Mac ? MacNetworkNote : WindowsNetworkNote;
         QrPng = QrCode(access.Address);
     }
@@ -39,10 +40,17 @@ public sealed partial class RemoteControlViewModel : ObservableObject
     [ObservableProperty]
     private string _pin;
 
-    /// <summary>What to do when the phone stops finding the computer.</summary>
+    private readonly PlatformSystem _system;
+
+    /// <summary>
+    /// What to do when the phone stops finding the computer. Only the words
+    /// go through <see cref="KeyNames"/> («la PC» is «la Mac» there), never
+    /// the address, which carries the computer's own name.
+    /// </summary>
     public string NameNote =>
         "Si el celular deja de encontrar la computadora (el router le cambió la dirección), volvé a escanear este código. " +
-        $"También podés probar con el nombre de la PC: {_access.NameAddress} (suele funcionar en iPhone y en Android recientes).";
+        KeyNames.Text(_system, "También podés probar con el nombre de la PC: ") + _access.NameAddress +
+        " (suele funcionar en iPhone y en Android recientes).";
 
     /// <summary>What the system may ask the first time, said as each system says it.</summary>
     public string NetworkNote { get; }
