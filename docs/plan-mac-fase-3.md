@@ -184,7 +184,8 @@ avisadas»):
   que dice «sin comprobar en una Mac» de esta hoja está ahí, en orden.
 - **El video de las placas de nombre** en la salida de la Mac: se puede dejar
   avisado para la beta (la placa sale con su texto, sin el video).
-- Decidir con Alexis los signos de colores del buscador (guía, sección 7).
+- ~~Decidir con Alexis los signos de colores del buscador~~: decidido y hecho
+  el 12/12, dibujos de un solo color (guía, sección 7).
 
 Lo demás que falta en la Mac ya está escondido o avisado y tiene su tanda:
 yt-dlp y la música de YouTube (24), actualizarse sola (25), panel web, YouTube

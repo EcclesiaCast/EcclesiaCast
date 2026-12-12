@@ -1,5 +1,6 @@
 using System.Globalization;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
@@ -22,6 +23,39 @@ public static class Converters
     public static readonly IMultiValueConverter FirstNonNull = new FirstNonNullConverter();
     public static readonly IMultiValueConverter InSet = new InSetConverter();
     public static readonly IValueConverter PathToImage = new PathToImageConverter();
+    public static readonly IValueConverter SearchSign = new SearchSignConverter();
+}
+
+/// <summary>
+/// The sign of a result of «Buscar en todo» (SearchHit.Icon: ♪ † ▣ ▶ 🌐) as
+/// the theme's drawing, in one ink. Written, the Mac paints them as coloured
+/// emoji, and WPF draws them black (batch 23: Alexis chose the drawings).
+/// </summary>
+public sealed class SearchSignConverter : IValueConverter
+{
+    /// <summary>Each sign of the search and the drawing of the theme that stands for it.</summary>
+    internal static readonly IReadOnlyDictionary<string, string> Drawings = new Dictionary<string, string>
+    {
+        ["♪"] = "NoteSign",
+        ["†"] = "BookSign",
+        ["▣"] = "PictureSign",
+        ["▶"] = "FilmSign",
+        ["🌐"] = "GlobeSign",
+
+        // The ones the samples of the benches write (LibrarySamples.SearchHits).
+        ["🎵"] = "NoteSign",
+        ["📖"] = "BookSign",
+        ["🎞"] = "FilmSign",
+    };
+
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is string sign && Drawings.TryGetValue(sign, out var key)
+        && Application.Current?.TryFindResource(key, out var found) == true && found is Geometry drawing
+            ? drawing
+            : null;
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        BindingOperations.DoNothing;
 }
 
 /// <summary>

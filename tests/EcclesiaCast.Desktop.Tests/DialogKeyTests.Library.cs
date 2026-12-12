@@ -136,6 +136,32 @@ public sealed partial class DialogKeyTests
     }
 
     [AvaloniaFact]
+    public void Each_result_of_the_search_shows_its_drawn_sign_never_an_emoji()
+    {
+        var window = ScreenBenchTests.SearchWindow();
+        var closed = Open(window);
+        window.SearchNow();
+        Dispatcher.UIThread.RunJobs();
+
+        var signs = window.GetVisualDescendants().OfType<PathIcon>().Where(p => p.Name == "HitSign").ToList();
+        Assert.Equal(3, signs.Count);
+        Assert.All(signs, s => Assert.NotNull(s.Data));
+        // Nothing written with the emoji typeface is left in the rows.
+        Assert.DoesNotContain(window.GetVisualDescendants().OfType<TextBlock>(),
+            t => t.FontFamily.Name.Contains("Emoji", StringComparison.Ordinal));
+
+        // Every sign the program's search writes (MainViewModel.Search) has its drawing.
+        foreach (var sign in new[] { "♪", "†", "▣", "▶", "🌐" })
+        {
+            Assert.IsAssignableFrom<Avalonia.Media.Geometry>(
+                Converters.Converters.SearchSign.Convert(sign, typeof(object), null, System.Globalization.CultureInfo.InvariantCulture));
+        }
+
+        Hit(window, PhysicalKey.Escape);
+        Assert.True(closed());
+    }
+
+    [AvaloniaFact]
     public void The_search_enter_in_the_list_loads_the_chosen_one()
     {
         var window = ScreenBenchTests.SearchWindow();

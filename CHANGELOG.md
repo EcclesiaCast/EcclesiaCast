@@ -294,6 +294,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   sale en el proyector y en el LIVE (antes no aparecía). Una placa con estilo «sólo en la
   transmisión» no sale en el proyector, como en Windows. La imagen de la placa sale; el video
   de una placa todavía no.
+- En la versión de Mac, los resultados de «Buscar en todo» llevan su signo (canción, versículo,
+  imagen, video, página) dibujado en blanco, en lugar de un emoji de colores.
 - Por dentro, sin cambios para quien usa Windows: qué archivos soltados se aceptan en la barra
   de medios y en la lista de audios pasó a la parte común (`FileDrops`), y la ventana de
   Windows la usa igual que antes.

@@ -1049,10 +1049,11 @@ la revisión):
   aparece.
 - Una casilla apagada (Sombra con un cuadro extra en el diseñador) se ve gris en
   la Mac y blanca en WPF: WPF no la pinta distinto, las dos están apagadas.
-- Los signos del buscador (🎵 📖 🎞) salen negros en WPF (no dibuja emoji de
-  color y casi no se ven sobre el fondo) y de colores en la Mac. Queda así
-  hasta que Alexis decida (la regla dice «sin emoji de color»; cambiarlo en la
-  Mac sería usar `NoteSign`, `BookSign` y `FilmSign`).
+- Los signos del buscador salen negros en WPF (no dibuja emoji de color y casi
+  no se ven sobre el fondo). En la Mac, por decisión de Alexis (12/12), son los
+  dibujos del tema en blanco, como en la playlist
+  (`Converters.SearchSign`: ♪ † ▣ ▶ 🌐 → `NoteSign`, `BookSign`, `PictureSign`,
+  `FilmSign`, `GlobeSign`).
 - En la imagen `principal` de WPF las marcas de las pestañas de medios salen en
   las tres; en `principal-medios` (que el banco arregla a mano) coinciden con la
   Mac.

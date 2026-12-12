@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:svc="using:EcclesiaCast.Presentation.Services"
+        xmlns:conv="using:EcclesiaCast.Desktop.Converters"
         x:Class="EcclesiaCast.Desktop.Views.GlobalSearchWindow"
         Title="Buscar"
         Width="720" Height="520">
@@ -24,11 +25,14 @@
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="svc:SearchHit">
                     <DockPanel Margin="0,4">
-                        <!-- The emoji typeface goes by name: taking the one of the
-                             window, the book and the film come out as empty boxes. -->
-                        <TextBlock DockPanel.Dock="Left" Text="{Binding Icon}" FontSize="18"
-                                   FontFamily="Segoe UI Emoji, Apple Color Emoji"
-                                   Width="34" VerticalAlignment="Top" Margin="0,2,6,0"/>
+                        <!-- The sign of each kind, drawn in one ink as the
+                             playlist's (written, the Mac paints a coloured emoji).
+                             The column is as wide as WPF's emoji. -->
+                        <Panel DockPanel.Dock="Left" Width="34" Margin="0,2,6,0" VerticalAlignment="Top">
+                            <PathIcon Name="HitSign" Data="{Binding Icon, Converter={x:Static conv:Converters.SearchSign}}"
+                                      Width="18" Height="16" Foreground="White"
+                                      HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,3,0,0"/>
+                        </Panel>
                         <StackPanel>
                             <TextBlock Text="{Binding Title}" Foreground="White" FontSize="14"
                                        TextTrimming="CharacterEllipsis"/>
