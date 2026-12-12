@@ -366,8 +366,12 @@ async function pedirReleases(env) {
   const todos = [];
   for (let pagina = 1; pagina <= 10; pagina++) {
     const respuesta = await fetch(`${GITHUB_RELEASES}?per_page=100&page=${pagina}`, { headers });
-    if (respuesta.status === 403 || respuesta.status === 429)
-      throw new Aviso("GitHub rechazó la consulta (suele ser por demasiados pedidos). Probá en una hora; si sigue, cargá GITHUB_TOKEN (ver LEEME.md).");
+    if (respuesta.status === 403 || respuesta.status === 429) {
+      // Qué contestó GitHub y si el Worker tiene la clave: sin esto no se sabe por qué rechaza.
+      const motivo = String(await respuesta.json().then((j) => j?.message, () => "")).slice(0, 160);
+      const clave = env.GITHUB_TOKEN ? "con la clave GITHUB_TOKEN" : "sin clave (el Worker no ve GITHUB_TOKEN)";
+      throw new Aviso(`GitHub rechazó la consulta (${respuesta.status}, ${clave}${motivo ? `: ${motivo}` : ""}). Si es por demasiados pedidos, probá en una hora; si sigue, cargá GITHUB_TOKEN (ver LEEME.md).`);
+    }
     if (respuesta.status === 401)
       throw new Aviso("GitHub no aceptó la clave GITHUB_TOKEN. Puede estar vencida.");
     if (!respuesta.ok) throw new Aviso(`GitHub respondió con un error (${respuesta.status}).`);
