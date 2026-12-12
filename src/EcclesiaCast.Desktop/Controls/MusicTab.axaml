@@ -9,6 +9,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:EcclesiaCast.Desktop.Controls"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
              x:Class="EcclesiaCast.Desktop.Controls.MusicTab"
              x:DataType="vm:MainViewModel">
@@ -114,7 +115,7 @@
                              MaxHeight="206"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                              AutomationProperties.Name="Lista de audios"
-                             ToolTip.Tip="Doble clic o Enter: reproducir · Supr: quitar de la lista">
+                             ToolTip.Tip="{controls:Keys 'Doble clic o Enter: reproducir · Supr: quitar de la lista'}">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:AudioTrackItem">
                                 <Border Classes="row">

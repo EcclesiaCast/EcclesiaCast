@@ -190,7 +190,7 @@
                 <Slider Name="MediaScaleSlider" Width="92" Minimum="0.7" Maximum="2.5" TickFrequency="0.1"
                         IsSnapToTickEnabled="True" Value="{Binding MediaCardScale}"
                         AutomationProperties.Name="Tamaño de los medios"
-                        ToolTip.Tip="Tamaño de las tarjetas de medios. También: Ctrl + rueda del mouse sobre la barra."/>
+                        ToolTip.Tip="{controls:Keys 'Tamaño de las tarjetas de medios. También: Ctrl + rueda del mouse sobre la barra.'}"/>
             </StackPanel>
             <ListBox Name="MediaTabsList" ItemsSource="{Binding MediaTabs}" SelectedItem="{Binding SelectedMediaTab}"
                      Background="Transparent" BorderThickness="0"

@@ -107,8 +107,8 @@
                     <Button Content="⧉" Classes="sign" Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
                             Click="DuplicateBox_Click" ToolTip.Tip="Duplicar el recuadro elegido"/>
                     <Button Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
-                            Click="DeleteBox_Click" ToolTip.Tip="Quitar el recuadro elegido (Suprimir)"
-                            AutomationProperties.Name="Quitar el recuadro elegido (Suprimir)">
+                            Click="DeleteBox_Click" ToolTip.Tip="{controls:Keys 'Quitar el recuadro elegido (Suprimir)'}"
+                            AutomationProperties.Name="{controls:Keys 'Quitar el recuadro elegido (Suprimir)'}">
                         <PathIcon Data="{StaticResource TrashSign}" Width="16" Height="12"/>
                     </Button>
                 </StackPanel>
@@ -129,7 +129,7 @@
         <Border Grid.Row="0" Grid.Column="2" Theme="{StaticResource Panel}" Padding="10">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Bottom" FontSize="11" Foreground="{StaticResource FaintBrush}" Margin="0,8,0,0" TextWrapping="Wrap"
-                           Text="Arrastrá un recuadro para moverlo y sus manijas para agrandarlo. Flechas: mover de a 1 (con Mayús, de a 10). Suprimir lo quita. El tamaño de letra se achica solo si el texto no entra."/>
+                           Text="{controls:Keys 'Arrastrá un recuadro para moverlo y sus manijas para agrandarlo. Flechas: mover de a 1 (con Mayús, de a 10). Suprimir lo quita. El tamaño de letra se achica solo si el texto no entra.'}"/>
                 <Viewbox Stretch="Uniform">
                     <Grid Width="1920" Height="1080" Background="Black" ClipToBounds="True">
                         <Canvas Name="Surface" Width="1920" Height="1080"/>

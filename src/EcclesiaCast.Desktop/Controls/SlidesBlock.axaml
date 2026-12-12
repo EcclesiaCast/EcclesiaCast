@@ -241,7 +241,7 @@
                     <TextBox Name="LyricsSearchBox" Text="{Binding LyricsSearchText}"
                              Padding="6,3" FontSize="12"
                              AutomationProperties.Name="Buscar en la letra"
-                             ToolTip.Tip="Buscar en la letra de esta canción: marca las diapositivas que tienen esas palabras. Enter la proyecta · ↓ o F3 la siguiente · ↑ la anterior · Esc borra."/>
+                             ToolTip.Tip="{controls:Keys 'Buscar en la letra de esta canción: marca las diapositivas que tienen esas palabras. Enter la proyecta · ↓ o F3 la siguiente · ↑ la anterior · Esc borra.'}"/>
                     <StackPanel Name="LyricsHint" Orientation="Horizontal" IsHitTestVisible="False"
                                 Margin="9,0,0,0" VerticalAlignment="Center"
                                 IsVisible="{Binding !LyricsSearchText.Length}">
@@ -374,7 +374,7 @@
             <Slider Name="SlideSizeSlider" Width="110" Minimum="0.6" Maximum="1.8" TickFrequency="0.1"
                     IsSnapToTickEnabled="True" Value="{Binding SlideCardScale}"
                     AutomationProperties.Name="Tamaño de las diapositivas"
-                    ToolTip.Tip="Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla."/>
+                    ToolTip.Tip="{controls:Keys 'Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla.'}"/>
         </StackPanel>
     </Grid>
 </UserControl>

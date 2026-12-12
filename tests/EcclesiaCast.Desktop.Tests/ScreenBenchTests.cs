@@ -13,6 +13,7 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Presentation.Platform;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -110,7 +111,10 @@ public sealed partial class ScreenBenchTests
                 missing.Add($"falta «{header}»");
                 continue;
             }
-            if (tip is not null && !Equals(ToolTip.GetTip(row), tip))
+            // The help of «Reiniciar el sonido» names the system's sound: the view
+            // model writes it (MainViewModel.RestartSoundHint), and on Windows it is WPF's.
+            var ourTip = header == "Reiniciar el sonido" ? SystemTexts.RestartSound(PlatformSystem.Windows) : ToolTip.GetTip(row);
+            if (tip is not null && !Equals(ourTip, tip))
                 missing.Add($"«{header}»: la ayuda no es la misma");
             if (hasShortcut != (row.InputGesture is not null))
                 missing.Add($"«{header}»: el atajo no coincide");

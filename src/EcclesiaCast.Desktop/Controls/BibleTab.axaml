@@ -10,6 +10,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:abstractions="using:EcclesiaCast.Core.Abstractions"
              xmlns:bible="using:EcclesiaCast.Core.Bible"
+             xmlns:controls="using:EcclesiaCast.Desktop.Controls"
              xmlns:conv="using:EcclesiaCast.Desktop.Converters"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
              x:Class="EcclesiaCast.Desktop.Controls.BibleTab"
@@ -157,7 +158,7 @@
                           AutomationProperties.Name="Mostrar los nombres completos de las versiones"
                           ToolTip.Tip="Abrir la lista con los nombres completos de las versiones"/>
             <TextBlock Text="VERSIONES"
-                       ToolTip.Tip="Clic: usar sólo esa versión · Ctrl+clic: sumar o sacar la segunda · Clic derecho: editar, exportar o eliminar"
+                       ToolTip.Tip="{controls:Keys 'Clic: usar sólo esa versión · Ctrl+clic: sumar o sacar la segunda · Clic derecho: editar, exportar o eliminar'}"
                        FontSize="10" Foreground="{StaticResource FaintBrush}" Background="Transparent"
                        Margin="4,0,0,0" VerticalAlignment="Center"/>
         </DockPanel>
@@ -227,7 +228,7 @@
                             Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ChooseVersionCommand}"
                             CommandParameter="{Binding}"
                             AutomationProperties.Name="{Binding Info.Name}"
-                            ToolTip.Tip="{Binding Info.Name, StringFormat='{}{0}&#10;Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión'}">
+                            ToolTip.Tip="{Binding Info.Name, StringFormat={controls:Keys '{}{0}&#10;Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión'}}">
                         <Button.ContextMenu>
                             <ContextMenu>
                                 <MenuItem Header="Editar nombre y abreviatura…"
@@ -252,7 +253,7 @@
         <!-- Que el Ctrl+clic no quede escondido en el globito -->
         <TextBlock DockPanel.Dock="Top" Margin="12,0,12,6"
                    Theme="{StaticResource LearningHint}"
-                   Text="Ctrl+clic: sumar una segunda versión"
+                   Text="{controls:Keys 'Ctrl+clic: sumar una segunda versión'}"
                    FontSize="10" Foreground="{StaticResource FaintBrush}"/>
 
         <!-- Abierta: una fila por versión, con el nombre completo -->
@@ -269,7 +270,7 @@
                             <Button Theme="{StaticResource VersionRow}"
                                     HorizontalAlignment="Stretch"
                                     Classes.primary="{Binding IsPrimary}" Classes.secondary="{Binding IsSecondary}"
-                                    ToolTip.Tip="Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión"
+                                    ToolTip.Tip="{controls:Keys 'Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión'}"
                                     Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ChooseVersionCommand}"
                                     CommandParameter="{Binding}"
                                     AutomationProperties.Name="{Binding Info.Name}">
@@ -349,7 +350,7 @@
                      Padding="8,6"
                      FontSize="13"
                      Text="{Binding BibleQuery}"
-                     ToolTip.Tip="Escribí el libro y se filtra la lista («ju» → Jueces, Juan, Judas; Enter abre el primero). «juan 3» abre el capítulo, «juan 3 16» marca el versículo y Enter lo proyecta. Con ? adelante busca palabras en los versículos (?paz). Ctrl+K busca en canciones, Biblia y medios a la vez."/>
+                     ToolTip.Tip="{controls:Keys 'Escribí el libro y se filtra la lista («ju» → Jueces, Juan, Judas; Enter abre el primero). «juan 3» abre el capítulo, «juan 3 16» marca el versículo y Enter lo proyecta. Con ? adelante busca palabras en los versículos (?paz). Ctrl+K busca en canciones, Biblia y medios a la vez.'}"/>
         </DockPanel>
 
         <!-- El historial: lo más reciente arriba -->

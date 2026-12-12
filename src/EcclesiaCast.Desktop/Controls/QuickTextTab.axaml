@@ -12,12 +12,12 @@
              x:DataType="vm:MainViewModel">
     <DockPanel>
         <Button Name="QuickTextButton" DockPanel.Dock="Bottom"
-                Content="Proyectar ▶" controls:ShortcutHint.Text="Ctrl+Enter"
+                Content="Proyectar ▶" controls:ShortcutHint.Text="{controls:Keys 'Ctrl+Enter'}"
                 Theme="{StaticResource AccentButton}"
                 Command="{Binding GoLiveCommand}"
                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                 Margin="12,8,12,12" Padding="10,8"
-                ToolTip.Tip="Manda lo escrito a la pantalla, con el tema de las canciones (teclas Ctrl+Enter)"/>
+                ToolTip.Tip="{controls:Keys 'Manda lo escrito a la pantalla, con el tema de las canciones (teclas Ctrl+Enter)'}"/>
         <StackPanel DockPanel.Dock="Top" Margin="12,0,12,10">
             <TextBlock Text="Tipografía" Foreground="{StaticResource MutedBrush}"
                        FontSize="11" Margin="0,0,0,4"/>
@@ -32,7 +32,7 @@
                  VerticalContentAlignment="Top"
                  Margin="12,0,12,0"
                  Padding="8,6" FontSize="14"
-                 ToolTip.Tip="Escribí un aviso y proyectalo al instante · Enter hace un renglón nuevo, Ctrl+Enter proyecta">
+                 ToolTip.Tip="{controls:Keys 'Escribí un aviso y proyectalo al instante · Enter hace un renglón nuevo, Ctrl+Enter proyecta'}">
             <TextBox.KeyBindings>
                 <KeyBinding Gesture="{OnPlatform Ctrl+Enter, macOS=Meta+Enter}" Command="{Binding GoLiveCommand}"/>
             </TextBox.KeyBindings>

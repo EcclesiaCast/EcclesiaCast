@@ -26,6 +26,19 @@ public sealed partial class MainViewModel
     /// </summary>
     public bool HasYouTubeTools => _platformInfo.IsAvailable(Feature.YouTubeTools);
 
+    /// <summary>
+    /// A text written as Windows says its keys («Ctrl+Z», «F3»), as this
+    /// computer says them: the same on Windows, ⌘ and the like on a Mac. Only
+    /// the words of the program go through it, never a name the person wrote.
+    /// </summary>
+    public string Keys(string windowsText) => KeyNames.Text(_platformInfo.System, windowsText);
+
+    /// <summary>The help of the volume under the LIVE: says what that system's own volume is.</summary>
+    public string OutputVolumeHint => SystemTexts.ProgramVolume(_platformInfo.System);
+
+    /// <summary>The help of «Reiniciar el sonido» in the menu.</summary>
+    public string RestartSoundHint => SystemTexts.RestartSound(_platformInfo.System);
+
     /// <summary>«Spotify u otro reproductor» of the Music tab: the media keys of the system.</summary>
     public bool HasNowPlaying => _platformInfo.IsAvailable(Feature.NowPlaying);
 }

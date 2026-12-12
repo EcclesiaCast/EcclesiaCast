@@ -91,7 +91,7 @@
                             VerticalAlignment="Center"
                             SmallChange="1" LargeChange="5"
                             AutomationProperties.Name="Volumen"
-                            ToolTip.Tip="Volumen de todo lo que suena en EcclesiaCast: videos, YouTube y la música. No toca el volumen de Windows. El de un video solo se cambia en sus Propiedades."/>
+                            ToolTip.Tip="{Binding OutputVolumeHint}"/>
                     <TextBlock Grid.Column="2" Text="{Binding OutputVolume, StringFormat='{}{0} %'}" FontSize="11"
                                VerticalAlignment="Center" TextAlignment="Right" Margin="6,0,0,0" MinWidth="34"
                                Foreground="{StaticResource MutedBrush}"/>
@@ -313,7 +313,7 @@
                             Theme="{StaticResource DarkButton}"
                             AutomationProperties.Name="Buscar en canciones, versículos y medios"
                             Command="{Binding SearchEverythingCommand}"
-                            ToolTip.Tip="Buscar en canciones, versículos y medios a la vez (Ctrl+K)">
+                            ToolTip.Tip="{controls:Keys 'Buscar en canciones, versículos y medios a la vez (Ctrl+K)'}">
                         <PathIcon Data="{StaticResource SearchSign}" Width="17" Height="13"/>
                     </Button>
                 </StackPanel>

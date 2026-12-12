@@ -23,12 +23,7 @@ public sealed class SettingsViewModel(MainViewModel main, IPlatformInfo platform
     /// <summary>The name of that section: its pill and its title.</summary>
     public string UpdatesTitle => ShowUpdateCheck ? "Actualizaciones" : "Contador de uso";
 
-    public string SoundText => IsMac
-        ? "Si no suena nada después de cambiar la salida de audio de la Mac (parlantes, auriculares, "
-          + "Bluetooth): vuelve a abrir el sonido de la música y de los videos, en el mismo lugar."
-        : "Si no suena nada después de cambiar la salida de audio de Windows (parlantes, auriculares, "
-          + "Bluetooth): vuelve a abrir el sonido de la música y de los videos, en el mismo lugar. "
-          + "Los videos de YouTube siguen solos la salida de Windows.";
+    public string SoundText => SystemTexts.RestartSound(platform.System);
 
     /// <summary>«Color de fondo…» of the new videos.</summary>
     public void PickNewVideoColor(IColorPicker colors)

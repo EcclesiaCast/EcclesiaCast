@@ -63,7 +63,7 @@
         </MenuItem>
 
         <MenuItem Name="MenuBackgrounds" Header="_Fondos">
-            <MenuItem Header="Agregar imágenes, videos, PDF o PowerPoint…" Command="{Binding ImportMediaCommand}"/>
+            <MenuItem Header="{local:Keys 'Agregar imágenes, videos, PDF o PowerPoint…'}" Command="{Binding ImportMediaCommand}"/>
             <Separator/>
             <MenuItem Header="Bajar más fondos de internet…" Command="{Binding DownloadBackgroundPackCommand}"/>
             <MenuItem Header="Buscar fondos en Pixabay…" Tag="{x:Static local:MenuRequest.Pixabay}"
@@ -106,7 +106,7 @@
                       IsChecked="{Binding IsLowPerformance, Mode=TwoWay}"
                       ToolTip.Tip="Para computadoras viejas o sin placa de video: las transiciones cortan, el panel LIVE muestra la imagen fija del video y las vistas previas se dibujan sin sombra ni contorno. Lo que ve la congregación conserva su diseño."/>
             <MenuItem Header="Reiniciar el sonido" Tag="{x:Static local:MenuRequest.RestartSound}"
-                      ToolTip.Tip="Si no suena nada después de cambiar la salida de audio de Windows (parlantes, auriculares, Bluetooth): vuelve a abrir el sonido de la música y de los videos, en el mismo lugar. Los videos de YouTube siguen solos la salida de Windows."/>
+                      ToolTip.Tip="{Binding RestartSoundHint}"/>
             <Separator/>
             <!-- With the shortcuts in sight (F1, Esc…) or without them and with
                  less text. It only changes what is read: the shortcuts work in both. -->
