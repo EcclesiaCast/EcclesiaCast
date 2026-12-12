@@ -619,6 +619,7 @@
                                                         OverlayFontSize="{Binding Projection.OverlayFontSize}"
                                                         Countdown="{Binding Projection.Countdown}"
                                                         Highlight="{Binding Projection.Highlight}"
+                                                        NamePlate="{Binding Projection.NamePlate}"
                                                         BackgroundMedia="{Binding Projection.Background}"
                                                         FillMedia="{Binding Projection.BackgroundFill}"
                                                         BackgroundBlur="{Binding Projection.BackgroundBlur}"

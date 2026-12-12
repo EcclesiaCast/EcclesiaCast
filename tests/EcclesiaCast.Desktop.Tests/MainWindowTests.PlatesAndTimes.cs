@@ -44,6 +44,22 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
+    public void A_plate_shown_from_the_tab_is_on_the_LIVE_and_leaves_with_Quitar()
+    {
+        // Batch 23: the Mac's LIVE (and output) never got the plate.
+        using var open = new OpenWindow();
+        ChooseTool(open, "TabPlates");
+        var live = open.Named<ProjectedView>("LiveView").SlideView;
+        open.Vm.NamePlateName = "Ana Ruiz";
+
+        Click(open, InTool<Button>(open, "PlatesBody", "PlateShowButton"));
+        Assert.Equal("Ana Ruiz", live.NamePlate?.Name);
+
+        Click(open, InTool<Button>(open, "PlatesBody", "PlateHideButton"));
+        Assert.Null(live.NamePlate);
+    }
+
+    [AvaloniaFact]
     public void The_style_and_the_time_of_a_plate_are_the_ones_chosen_in_the_boxes()
     {
         using var open = new OpenWindow();

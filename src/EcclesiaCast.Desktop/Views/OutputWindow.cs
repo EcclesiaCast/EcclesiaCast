@@ -119,6 +119,7 @@ public sealed class OutputWindow : FullScreenWindow
         Projected.OverlayFontSize = _vm.OverlayFontSize;
         Projected.Countdown = _vm.Countdown;
         Projected.Highlight = _vm.Highlight;
+        Projected.NamePlate = _vm.NamePlate;
         Projected.BackgroundMedia = _vm.Background;
         Projected.FillMedia = _vm.BackgroundFill;
         Projected.BackgroundBlur = _vm.BackgroundBlur;

@@ -69,6 +69,14 @@ public sealed class ProjectedView : UserControl
     public static readonly StyledProperty<HighlightSet?> HighlightProperty =
         AvaloniaProperty.Register<ProjectedView, HighlightSet?>(nameof(Highlight));
 
+    /// <summary>
+    /// The name plate on the screen, as WPF's ProjectedView.NamePlate: the
+    /// slide draws it (SlideView.NamePlate.cs). The common part leaves out
+    /// the ones that go only to the stream (ProjectionViewModel.NamePlate).
+    /// </summary>
+    public static readonly StyledProperty<NamePlate?> NamePlateProperty =
+        AvaloniaProperty.Register<ProjectedView, NamePlate?>(nameof(NamePlate));
+
     public static readonly StyledProperty<bool> AnimateTransitionsProperty =
         AvaloniaProperty.Register<ProjectedView, bool>(nameof(AnimateTransitions));
 
@@ -194,6 +202,7 @@ public sealed class ProjectedView : UserControl
     public string? OverlayFontFamily { get => GetValue(OverlayFontFamilyProperty); set => SetValue(OverlayFontFamilyProperty, value); }
     public double OverlayFontSize { get => GetValue(OverlayFontSizeProperty); set => SetValue(OverlayFontSizeProperty, value); }
     public HighlightSet? Highlight { get => GetValue(HighlightProperty); set => SetValue(HighlightProperty, value); }
+    public NamePlate? NamePlate { get => GetValue(NamePlateProperty); set => SetValue(NamePlateProperty, value); }
     public bool AnimateTransitions { get => GetValue(AnimateTransitionsProperty); set => SetValue(AnimateTransitionsProperty, value); }
     public bool IsLiveOutput { get => GetValue(IsLiveOutputProperty); set => SetValue(IsLiveOutputProperty, value); }
     public Logo? Logo { get => GetValue(LogoProperty); set => SetValue(LogoProperty, value); }
@@ -223,6 +232,8 @@ public sealed class ProjectedView : UserControl
             _slideView.OverlayFontSize = OverlayFontSize;
         else if (change.Property == HighlightProperty)
             _slideView.Highlight = Highlight;
+        else if (change.Property == NamePlateProperty)
+            _slideView.NamePlate = NamePlate;
         else if (change.Property == AnimateTransitionsProperty)
             _slideView.AnimateTransitions = AnimateTransitions;
         else if (change.Property == LogoProperty)

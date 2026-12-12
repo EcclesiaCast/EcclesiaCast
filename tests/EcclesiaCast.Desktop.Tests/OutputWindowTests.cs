@@ -130,15 +130,43 @@ public sealed class OutputWindowTests
     }
 
     /// <summary>The two services over made-up screens.</summary>
+    [AvaloniaFact]
+    public void A_name_plate_reaches_the_output_and_one_only_for_the_stream_does_not()
+    {
+        // Batch 23: the Mac's output never got the plate, so «Mostrar» of the
+        // Placas tab showed nothing on the projector.
+        var world = new World(Mac, Projector);
+        world.Output.EnsureVisible(Projector);
+        var slide = world.Output.Window!.Projected.SlideView;
+
+        world.Presentation.ShowNamePlate(new NamePlate("Ana Ruiz", "Anuncios"));
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal("Ana Ruiz", slide.NamePlate?.Name);
+
+        world.Presentation.ShowNamePlate(new NamePlate("Sólo OBS")
+        {
+            Style = NamePlateStyle.Classic with { Target = NamePlateTarget.StreamOnly },
+        });
+        Dispatcher.UIThread.RunJobs();
+        Assert.Null(slide.NamePlate);
+
+        world.Presentation.ShowNamePlate(new NamePlate("Juan Pérez"));
+        world.Presentation.HideNamePlate();
+        Dispatcher.UIThread.RunJobs();
+        Assert.Null(slide.NamePlate);
+    }
+
     private sealed class World
     {
         public World(params DisplayInfo[] displays)
         {
             Screens.Set(displays);
-            var projection = new ProjectionViewModel(new PresentationService(), new MeetingClocks());
+            var projection = new ProjectionViewModel(Presentation, new MeetingClocks());
             Output = new ProjectionWindowService(projection, new MacNativeOrNothing(), new FirstScreenHoldsTheOperator(), Power, Screens);
             Stage = new StageWindowService(projection, new MacNativeOrNothing(), Screens);
         }
+
+        public PresentationService Presentation { get; } = new();
 
         public FakeScreens Screens { get; } = new();
 

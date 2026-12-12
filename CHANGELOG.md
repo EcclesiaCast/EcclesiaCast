@@ -290,6 +290,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   en la salida para OBS.
 - En la versión de Mac, la ayuda de «➕ Agregar → Buscar en internet…» ya no promete buscar
   por una frase de la letra: en la Mac se busca por nombre o artista, como dice su ventana.
+- En la versión de Mac, una placa de nombre mostrada desde la pestaña «Placas de nombre» ya
+  sale en el proyector y en el LIVE (antes no aparecía). Una placa con estilo «sólo en la
+  transmisión» no sale en el proyector, como en Windows. La imagen de la placa sale; el video
+  de una placa todavía no.
 - Por dentro, sin cambios para quien usa Windows: qué archivos soltados se aceptan en la barra
   de medios y en la lista de audios pasó a la parte común (`FileDrops`), y la ventana de
   Windows la usa igual que antes.
