@@ -30,6 +30,15 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         OperatorMenu.Requested += OnMenuRequested;
+        // On a Mac the menu goes up in the system's bar, made from these same
+        // rows, and the one inside the window goes away. Windows keeps its own.
+        if (CommandKey.IsMac)
+        {
+            MacMenu = new MacMenuBar(OperatorMenu);
+            NativeMenu.SetMenu(this, MacMenu.WindowMenu);
+            OperatorMenu.IsVisible = false;
+        }
+
         // Clic en el título «CANCIONES»: achica el panel, como su flecha.
         Songs.FoldRequested += (_, _) => Toggle(Presentation.Services.MainWindowSettings.LibraryCollapsedKey);
         // Una canción arrastrada y abandonada sobre la playlist no deja la línea puesta.
@@ -70,11 +79,16 @@ public sealed partial class MainWindow : Window
         vm.IsOutputMerged = _layout.Plan().OutputMerged;
         vm.PropertyChanged += OnViewModelChanged;
         AddCommandKeys(vm);
+        // The rows have their commands now: the bar of a Mac reads them again.
+        MacMenu?.Refresh();
         // Windows' help of «Música» speaks of Spotify: where it is missing,
         // say what the tab has.
         if (!vm.HasNowPlaying)
             ToolTip.SetTip(TabMusic, MusicTabTipWithoutPlayer);
     }
+
+    /// <summary>The menu up in the system's bar, on a Mac; null on Windows, where the window has its own.</summary>
+    public MacMenuBar? MacMenu { get; }
 
     /// <summary>The help of «Música» where the music of other programs can't be handled (the Mac).</summary>
     internal const string MusicTabTipWithoutPlayer =

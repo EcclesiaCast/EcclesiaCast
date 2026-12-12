@@ -1,0 +1,225 @@
+using System.Reflection;
+using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
+using Avalonia.Input;
+using Avalonia.Threading;
+using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Presentation.Platform;
+
+namespace EcclesiaCast.Desktop.Tests;
+
+/// <summary>
+/// The menu of a Mac, up in the system's bar (batch 22b), made in memory from
+/// the rows of the window's menu. That it really shows up there is only seen
+/// on a Mac.
+/// </summary>
+public sealed partial class MainWindowTests
+{
+    /// <summary>A row as both menus have it: where it hangs, what it says, its key, if it ticks.</summary>
+    private sealed record MenuLine(string Path, string Header, string? Gesture, bool Ticks);
+
+    private static readonly MenuRequest[] ProgramMenuRows = [MenuRequest.About, MenuRequest.Settings, MenuRequest.Exit];
+
+    private static IEnumerable<MenuLine> LinesOf(string path, IEnumerable<object?> items)
+    {
+        foreach (var item in items.OfType<MenuItem>())
+        {
+            if (item.Tag is MenuRequest request && ProgramMenuRows.Contains(request))
+                continue;
+
+            var header = MacMenuBar.Plain(item.Header);
+            yield return new(path, header, item.InputGesture?.ToString(), item.ToggleType == MenuItemToggleType.CheckBox);
+            foreach (var inside in LinesOf(path + "/" + header, item.Items))
+                yield return inside;
+        }
+    }
+
+    private static IEnumerable<MenuLine> LinesOf(string path, NativeMenu menu)
+    {
+        foreach (var item in RowsOf(menu))
+        {
+            var header = item.Header ?? string.Empty;
+            yield return new(path, header, item.Gesture?.ToString(), item.ToggleType == MenuItemToggleType.CheckBox);
+            if (item.Menu is { } inside)
+            {
+                foreach (var line in LinesOf(path + "/" + header, inside))
+                    yield return line;
+            }
+        }
+    }
+
+    /// <summary>The rows of a menu of the bar, without its lines (a line is a row named «-» there).</summary>
+    private static List<NativeMenuItem> RowsOf(NativeMenu menu) =>
+        [.. menu.Items.OfType<NativeMenuItem>().Where(i => i is not NativeMenuItemSeparator)];
+
+    /// <summary>
+    /// What the Mac does when a row of its bar is chosen: Avalonia raises the
+    /// row's Click from inside (it is not public, so it is reached here).
+    /// </summary>
+    private static void Press(NativeMenuItem row)
+    {
+        var methods = typeof(NativeMenuItem).GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        var raise = methods.FirstOrDefault(m => m.Name.EndsWith("RaiseClicked", StringComparison.Ordinal) && m.GetParameters().Length == 0)
+            ?? methods.FirstOrDefault(m => m.Name.EndsWith("RaiseClick", StringComparison.Ordinal) && m.GetParameters().Length == 0)
+            ?? throw new InvalidOperationException("NativeMenuItem: "
+                + string.Join(", ", methods.Where(m => m.Name.Contains("Click", StringComparison.Ordinal)).Select(m => m.Name)));
+        raise.Invoke(row, null);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    private static NativeMenuItem Top(MacMenuBar bar, string header) =>
+        RowsOf(bar.WindowMenu).Single(i => i.Header == header);
+
+    private static NativeMenuItem RowOf(NativeMenuItem top, string header) =>
+        RowsOf(top.Menu!).Single(i => i.Header == header);
+
+    [AvaloniaFact]
+    public void On_Windows_the_menu_stays_in_the_window()
+    {
+        using var open = new OpenWindow();
+
+        Assert.Null(open.Window.MacMenu);
+        Assert.True(open.Menu.IsVisible);
+        Assert.Null(NativeMenu.GetMenu(open.Window));
+    }
+
+    [AvaloniaFact]
+    public void On_a_Mac_the_menu_goes_up_and_leaves_the_window()
+    {
+        using var open = new OpenWindow(mac: true);
+
+        var bar = open.Window.MacMenu;
+        Assert.NotNull(bar);
+        Assert.False(open.Menu.IsVisible);
+        Assert.Same(bar.WindowMenu, NativeMenu.GetMenu(open.Window));
+    }
+
+    [AvaloniaFact]
+    public void The_bar_of_the_Mac_has_every_row_of_the_window_with_its_key_and_tick()
+    {
+        using var open = new OpenWindow(mac: true);
+        var bar = open.Window.MacMenu!;
+        // The rows that come and go (the tutorials) as they are when Ayuda opens.
+        bar.Opening(Top(bar, "Ayuda"));
+
+        var window = LinesOf(string.Empty, open.Menu.MenuBar.Items).ToList();
+        var mac = LinesOf(string.Empty, bar.WindowMenu).ToList();
+
+        Assert.True(window.Count > 60, "No se pudo leer el menú de la ventana.");
+        Assert.Equal(window, mac);
+        Assert.Equal(
+            new[] { "Archivo", "Edición", "Canciones", "Biblias", "Fondos", "Ver", "Proyección", "Transmisión", "Ayuda" },
+            RowsOf(bar.WindowMenu).Select(i => i.Header));
+        // The keys are the rows' own (⌘K, ⌘1… on a Mac, by OnPlatform in MainMenu.axaml).
+        Assert.Contains(mac, l => l.Header == "Buscar en todo" && l.Gesture is not null);
+        Assert.Contains(mac, l => l.Header == "Black" && l.Gesture is not null);
+        // The tutorials are there, read from Ayuda as it opened.
+        Assert.True(RowsOf(RowOf(Top(bar, "Ayuda"), "Tutoriales").Menu!).Count > 5);
+    }
+
+    [AvaloniaFact]
+    public void The_program_s_menu_has_about_settings_and_quit_and_they_are_nowhere_else()
+    {
+        using var open = new OpenWindow(mac: true);
+        var bar = open.Window.MacMenu!;
+
+        var rows = RowsOf(bar.ProgramMenu);
+        Assert.Equal(new[] { "Acerca de EcclesiaCast", "Ajustes…", SystemTexts.MacQuitRow }, rows.Select(r => r.Header));
+        Assert.Equal(open.Menu.Row(MenuRequest.Settings)!.InputGesture, rows[1].Gesture);
+        Assert.Equal(new KeyGesture(Key.Q, KeyModifiers.Meta), rows[2].Gesture);
+        Assert.IsType<NativeMenuItemSeparator>(bar.ProgramMenu.Items[2]);
+
+        var elsewhere = LinesOf(string.Empty, bar.WindowMenu).Select(l => l.Header).ToList();
+        Assert.DoesNotContain("Salir", elsewhere);
+        Assert.DoesNotContain("Ajustes…", elsewhere);
+        Assert.DoesNotContain("Acerca de EcclesiaCast", elsewhere);
+        // Archivo keeps its two rows, without a loose line under them.
+        Assert.Equal(2, Top(bar, "Archivo").Menu!.Items.Count);
+    }
+
+    [AvaloniaFact]
+    public void A_row_up_in_the_bar_does_what_the_row_of_the_window_does()
+    {
+        using var open = new OpenWindow(mac: true);
+        var dialogs = new RecordingDialogs();
+        open.Window.AttachDialogs(dialogs);
+        var bar = open.Window.MacMenu!;
+        var closed = false;
+        open.Window.Closed += (_, _) => closed = true;
+        var program = RowsOf(bar.ProgramMenu);
+
+        // A request of the window (OnMenuRow), from the program's menu and from Proyección.
+        Press(program[0]);
+        Press(program[1]);
+        Press(RowOf(Top(bar, "Proyección"), "Transiciones…"));
+        Assert.Equal(new[] { "Acerca de", "Ajustes", "Transiciones" }, dialogs.Asked);
+
+        // A command of the view model.
+        Assert.False(open.Vm.IsBlackActive);
+        Assert.True(RowOf(Top(bar, "Proyección"), "Black").IsEnabled);
+        Press(RowOf(Top(bar, "Proyección"), "Black"));
+        Assert.True(open.Vm.IsBlackActive);
+
+        // A row that ticks and is bound to the view model.
+        var low = open.Vm.IsLowPerformance;
+        Press(RowOf(Top(bar, "Ver"), "Modo PC de bajo rendimiento"));
+        Assert.Equal(!low, open.Vm.IsLowPerformance);
+
+        // «Salir de EcclesiaCast» asks as closing the window does, then closes.
+        Press(program[2]);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal("Al cerrar", dialogs.Asked.Last());
+        Assert.True(closed);
+    }
+
+    [AvaloniaFact]
+    public void The_ticks_of_Ver_are_read_again_when_the_system_opens_it()
+    {
+        using var open = new OpenWindow(mac: true);
+        var bar = open.Window.MacMenu!;
+        var view = Top(bar, "Ver");
+        const string libraryRight = "Canciones y playlist a la derecha";
+        bar.Opening(view);
+        var before = RowOf(view, libraryRight).IsChecked;
+
+        Press(RowOf(view, libraryRight));
+        bar.Opening(view);
+
+        Assert.Equal(!before, RowOf(view, libraryRight).IsChecked);
+        Assert.Equal(open.Window.Layout.IsOn(Presentation.Services.MainWindowSettings.MirroredKey),
+            RowOf(view, libraryRight).IsChecked);
+        // One of the two layouts, ticked as in the window.
+        Assert.NotEqual(RowOf(view, "Diseño de aprendizaje (con atajos a la vista)").IsChecked,
+            RowOf(view, "Diseño avanzado (menos texto, sin atajos)").IsChecked);
+    }
+
+    [AvaloniaFact]
+    public void The_countdown_row_says_what_the_window_s_says()
+    {
+        using var open = new OpenWindow(mac: true);
+        var bar = open.Window.MacMenu!;
+
+        Assert.Contains(RowsOf(Top(bar, "Proyección").Menu!), r => r.Header == "Cuenta regresiva…");
+    }
+
+    [AvaloniaFact]
+    public void While_a_dialog_waits_the_program_s_menu_takes_nothing()
+    {
+        using var open = new OpenWindow(mac: true);
+        var bar = open.Window.MacMenu!;
+        bool[]? enabledWhileWaiting = null;
+        var dialog = new Window();
+        dialog.Opened += (_, _) =>
+        {
+            bar.ProgramMenuOpening();
+            enabledWhileWaiting = [.. RowsOf(bar.ProgramMenu).Select(i => i.IsEnabled)];
+            Dispatcher.UIThread.Post(dialog.Close);
+        };
+
+        Views.Modal.Run(dialog);
+        bar.ProgramMenuOpening();
+
+        Assert.Equal(new[] { false, false, false }, enabledWhileWaiting);
+        Assert.All(RowsOf(bar.ProgramMenu), i => Assert.True(i.IsEnabled));
+    }
+}

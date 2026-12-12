@@ -119,20 +119,45 @@ public static class TourParts
             .All(element => NeededFeature(element) is not { } feature || platform.IsAvailable(feature)))], platform.System);
     }
 
+    /// <summary>The menus of the bar at the top, by their name in both windows.</summary>
+    public static IReadOnlySet<string> MenuBarParts { get; } = new HashSet<string>(StringComparer.Ordinal)
+        { "MenuSongs", "MenuBibles", "MenuBackgrounds", "MenuBroadcast", "ViewMenu", "HelpMenu" };
+
     /// <summary>
     /// The steps as this system reads them: on the Mac a step that has its own
     /// title or text (a key or a program the Mac does not have) says that
     /// instead; on Windows the steps come back exactly as they are.
     /// </summary>
+    /// <remarks>
+    /// On a Mac the menu is up in the system's bar: the program can neither
+    /// open it nor light it. A step about one of its menus shows its card
+    /// alone, as the greeting does, and its text («En el menú Biblias…»)
+    /// still holds.
+    /// </remarks>
     public static IReadOnlyList<TourStep> ForSystem(IReadOnlyList<TourStep> steps, PlatformSystem system)
     {
         ArgumentNullException.ThrowIfNull(steps);
         if (system != PlatformSystem.Mac)
             return steps;
 
-        return [.. steps.Select(step => step.MacTitle is null && step.MacText is null
+        return [.. steps.Select(step => WithoutMenuBar(step.MacTitle is null && step.MacText is null
             ? step
-            : step with { Title = step.MacTitle ?? step.Title, Text = step.MacText ?? step.Text })];
+            : step with { Title = step.MacTitle ?? step.Title, Text = step.MacText ?? step.Text }))];
+    }
+
+    private static TourStep WithoutMenuBar(TourStep step)
+    {
+        static bool IsMenuBar(string? part) => part is not null && MenuBarParts.Contains(part);
+        var opensMenu = step.Open?.StartsWith(TourActions.MenuPrefix, StringComparison.Ordinal) == true;
+        if (!opensMenu && !IsMenuBar(step.Target) && !IsMenuBar(step.Highlight))
+            return step;
+
+        return step with
+        {
+            Target = IsMenuBar(step.Target) ? null : step.Target,
+            Highlight = IsMenuBar(step.Highlight) ? null : step.Highlight,
+            Open = opensMenu ? null : step.Open,
+        };
     }
 
     /// <summary>What the card of a tutorial says in the menu: its Mac title and summary on the Mac.</summary>

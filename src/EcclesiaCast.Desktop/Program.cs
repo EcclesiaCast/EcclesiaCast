@@ -62,5 +62,8 @@ internal static class Program
     public static AppBuilder BuildAvaloniaApp() =>
         AppBuilder.Configure<App>()
             .UsePlatformDetect()
+            // Avalonia would add «Hide», «Quit»… in English to the program's
+            // menu of a Mac: the program puts its own rows there (MacMenuBar).
+            .With(new MacOSPlatformOptions { DisableDefaultApplicationMenuItems = true })
             .LogToTrace();
 }

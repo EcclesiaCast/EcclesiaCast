@@ -19,7 +19,25 @@ public static class Modal
               ?? (desktop.MainWindow is { IsVisible: true } main ? main : null)
             : null;
 
+    private static int _running;
+
+    /// <summary>A dialog is waiting for an answer (the program's menu of a Mac and ⌘Q leave it alone).</summary>
+    public static bool IsRunning => _running > 0;
+
     public static void Run(Window dialog)
+    {
+        _running++;
+        try
+        {
+            RunFrame(dialog);
+        }
+        finally
+        {
+            _running--;
+        }
+    }
+
+    private static void RunFrame(Window dialog)
     {
         var frame = new DispatcherFrame();
         dialog.Closed += (_, _) => frame.Continue = false;

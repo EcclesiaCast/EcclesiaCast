@@ -262,6 +262,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la versión de Mac, ⌘ + borrar saca el elemento elegido de la playlist, de la lista de
   audios, de la barra de medios y del diseñador del escenario (en Windows sigue siendo Supr).
   ⌘G va a la siguiente coincidencia al buscar en la letra y ⇧⌘G a la anterior; ⇧⌘Z rehace.
+- En la versión de Mac, el menú va arriba de la pantalla, como en todo programa de Mac, con
+  las mismas filas que en Windows. «Acerca de EcclesiaCast», «Ajustes…» (⌘,) y «Salir de
+  EcclesiaCast» (⌘Q) están en el primer menú, el del programa. Los tutoriales que hablan de un
+  menú muestran su tarjeta sin abrirlo.
 - Por dentro, sin cambios para quien usa Windows: el nombre de cada tecla según el sistema
   vive en un solo lugar (`KeyNames`), con pruebas, y las ventanas de Windows no cambian ni un
   texto ni una tecla.

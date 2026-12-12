@@ -70,6 +70,10 @@ public sealed partial class App : Application
         main.AttachDialogs(_services.GetRequiredService<IMainWindowDialogs>());
         main.AttachTutorialWindows(_services.GetRequiredService<TutorialWindows>().Create);
         screens.Attach(main);
+        // On a Mac, «Acerca de», «Ajustes…» and «Salir» go in the program's
+        // own menu, the first of the bar (with any window in front).
+        if (main.MacMenu is { } macMenu)
+            NativeMenu.SetMenu(this, macMenu.ProgramMenu);
         operatorScreen.Window = main;
         _services.GetRequiredService<AvaloniaClipboardText>().Window = main;
         _services.GetRequiredService<AvaloniaKeyboardState>().Track(main);
