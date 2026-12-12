@@ -47,6 +47,44 @@ public sealed class MainWindowScreenTests
         Assert.Equal(1280, size.Width);
     }
 
+    /// <summary>
+    /// The whole window as the Mac draws it (⌘1 to ⌘4 on the buttons, the
+    /// command key in the helps): there is no WPF twin, so no comparison.
+    /// </summary>
+    [AvaloniaFact]
+    public void The_whole_window_is_drawn_as_on_the_Mac()
+    {
+        using var open = new MainWindowTests.OpenWindow(mac: true);
+        open.Window.Width = 1280;
+        open.Window.Height = Height;
+        ScreenBenchTests.Settle();
+
+        var size = ScreenBenchTests.Save(open.Window.CaptureRenderedFrame()!, "principal-mac");
+        Assert.Equal(1280, size.Width);
+    }
+
+    /// <summary>The card of the welcome tour that talks about the Bible, as the Mac reads it (⌘+clic).</summary>
+    [AvaloniaFact]
+    public void The_Bible_card_of_the_tour_is_drawn_as_on_the_Mac()
+    {
+        using var open = new MainWindowTests.OpenWindow(mac: true);
+        open.Window.Width = 1280;
+        open.Window.Height = Height;
+        ScreenBenchTests.Settle();
+
+        open.Window.StartWelcomeTour();
+        ScreenBenchTests.Settle();
+        var next = open.Window.TourLayer.FindControl<Button>("NextButton")!;
+        for (var i = 0; i < 2; i++)
+        {
+            next.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            ScreenBenchTests.Settle();
+        }
+
+        var size = ScreenBenchTests.Save(open.Window.CaptureRenderedFrame()!, "recorrido-biblia-mac");
+        Assert.Equal(1280, size.Width);
+    }
+
     [AvaloniaFact]
     public void The_top_bar_is_drawn()
     {
