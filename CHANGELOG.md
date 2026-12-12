@@ -5,6 +5,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Cambiado
+
+- **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
+  siempre de golpe, y parecía que el fundido del tema no andaba aunque en la pantalla de proyección
+  sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.
+
 ## [1.6.2] - 2026-12-11
 
 ### Agregado

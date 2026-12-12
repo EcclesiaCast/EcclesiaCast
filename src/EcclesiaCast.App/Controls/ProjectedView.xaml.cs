@@ -178,8 +178,17 @@ public partial class ProjectedView : UserControl
     private void ApplyPerformance()
     {
         SlideRenderer.LowDetail = PerformanceMode.IsLow && !IsLiveOutput;
+        if (MirrorsOutputTransitions)
+            AnimateTransitions = !PerformanceMode.IsLow;
         ApplyLiveVideo();
     }
+
+    /// <summary>
+    /// The operator's LIVE panel: it moves the way the output window does, so
+    /// what the operator sees there is what the congregation sees. Its
+    /// transitions follow the low-performance mode exactly as the output's do.
+    /// </summary>
+    public bool MirrorsOutputTransitions { get; set; }
 
     /// <summary>The underlying slide renderer, so callers can reach its members.</summary>
     public SlideView SlideView => SlideRenderer;
