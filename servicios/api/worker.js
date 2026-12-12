@@ -93,6 +93,7 @@ const VERSIONES_SQL = `
 const PAISES_SQL = `
   SELECT pais,
          COUNT(*)                                                   AS instalaciones,
+         SUM(CASE WHEN ultimo >= date('now', '-7 days') THEN 1 ELSE 0 END)  AS ultima_semana,
          SUM(CASE WHEN ultimo >= date('now', '-28 days') THEN 1 ELSE 0 END) AS ultimas_4_semanas
     FROM (SELECT instalacion, pais, MAX(dia) AS ultimo FROM ${REALES} GROUP BY instalacion)
    GROUP BY pais
@@ -161,7 +162,7 @@ function paginaResumen(datos) {
     .map((v) => `<tr><td>${v.version}</td><td>${v.instalaciones}</td></tr>`)
     .join("");
   const paises = datos.paises
-    .map((p) => `<tr><td>${p.nombre}</td><td>${p.ultimas_4_semanas}</td><td>${p.instalaciones}</td></tr>`)
+    .map((p) => `<tr><td>${p.nombre}</td><td>${p.ultima_semana}</td><td>${p.ultimas_4_semanas}</td><td>${p.instalaciones}</td></tr>`)
     .join("");
   const iglesias = datos.iglesias.length
     ? datos.iglesias.map((i) => `<tr><td>${escapar(i.iglesia)}</td><td>${i.nombre_pais}</td><td>${i.ultimo}</td></tr>`).join("")
@@ -177,7 +178,7 @@ th{color:#F4B942;font-weight:600}td:first-child,th:first-child{text-align:left}h
 <p>Volvieron: de las que proyectaron el fin de semana anterior, cuántas proyectaron también este.</p>
 <h2>Por país</h2>
 <p>Cada instalación cuenta en el último país desde donde avisó.</p>
-<table><tr><th>País</th><th>Últimas 4 semanas</th><th>Desde el principio</th></tr>${paises}</table>
+<table><tr><th>País</th><th>Última semana</th><th>Últimas 4 semanas</th><th>Desde el principio</th></tr>${paises}</table>
 <h2>Versiones (últimas 4 semanas)</h2>
 <table><tr><th>Versión</th><th>Instalaciones</th></tr>${versiones}</table>
 <h2>Iglesias que pusieron su nombre</h2>
@@ -619,8 +620,8 @@ function seccionUso({ error, datos }) {
 ${desplegable("Ver todas las semanas", tabla(["Semana (lunes)", "Sábado o domingo", "Toda la semana", "Nuevas", "Volvieron"],
     datos.semanas.map((s) => [s.semana, s.en_el_fin_de_semana, s.en_la_semana, s.nuevas, textoVolvieron(s)])))}
 <p><small>Volvieron: de las que proyectaron el fin de semana anterior, cuántas proyectaron también este.</small></p>
-<h3>Por país</h3>${tabla(["País", "Últimas 4 semanas", "Desde el principio"],
-    datos.paises.map((p) => [p.nombre, p.ultimas_4_semanas, p.instalaciones]))}
+<h3>Por país</h3>${tabla(["País", "Última semana", "Últimas 4 semanas", "Desde el principio"],
+    datos.paises.map((p) => [p.nombre, p.ultima_semana, p.ultimas_4_semanas, p.instalaciones]))}
 <h3>Versiones en uso (últimas 4 semanas)</h3>${tabla(["Versión", "Instalaciones"],
     datos.versiones_ultimas_4_semanas.map((v) => [v.version, v.instalaciones]))}
 <h3>Iglesias que pusieron su nombre</h3>${tabla(["Iglesia", "País", "Último uso"],
