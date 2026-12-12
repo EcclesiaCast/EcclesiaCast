@@ -178,8 +178,10 @@ Spotify, seguir la canción, actualizaciones) no aparece.
 **Falta para la puerta 4** («el programa entero funciona en Mac, con las faltas
 avisadas»):
 
-- **PDF en la Mac** (tanda 23b, nueva). Hoy está avisado; para la puerta
-  conviene que funcione: los anuncios en PDF son de uso común.
+- ~~**PDF en la Mac** (tanda 23b)~~: hecho el 12/12 con el lector que trae
+  la Mac (`MacPdfRenderer`, CoreGraphics), sin PDFium. Lo que hace la cuenta
+  del tamaño y el giro de cada página (`PdfPageLayout`) se prueba en Windows;
+  el dibujo, sólo en una Mac (plan, sección 7.3, punto 2.6).
 - **La visita con un culto entero de mentira** (plan, sección 7.3): todo lo
   que dice «sin comprobar en una Mac» de esta hoja está ahí, en orden.
 - **El video de las placas de nombre** en la salida de la Mac: se puede dejar

@@ -142,7 +142,7 @@ Esfuerzo: **C** chico (una parte de una sesión), **M** mediano (una sesión),
 | Lista de fuentes del sistema (7 lugares) | WPF | Catálogo de fuentes común + tabla de reemplazos | C |
 | Portapapeles, arrastrar y soltar archivos | WPF | Avalonia | C |
 | `ProcessInstallerLauncher` (ejecuta el instalador como administrador) | Windows | Uno por sistema (sección 10) | M |
-| `DocumentImporter` (dibuja PDF con Windows) | Windows | En Windows queda igual; en Mac, PDFium (motor de PDF libre) | M |
+| `DocumentImporter` (dibuja PDF con Windows) | Windows | En Windows queda igual; en Mac, el lector que trae macOS (CoreGraphics, tanda 23b; PDFium quedó de reserva) | M |
 | `UiWatchdog` (vigila que la ventana responda) | Mensajes de Windows | Hilo de Avalonia | C |
 | Instalador Inno Setup | Windows | En Mac, un `.dmg` (sección 8) | M |
 | `SpellChecking` (corrector en español de WPF) | WPF | Avalonia no trae corrector. Hunspell (libre) para los dos sistemas. **Tiene que estar antes de retirar WPF en Windows** | M |
@@ -305,7 +305,7 @@ Las nuevas van en `Presentation/Platform/`. Las que ya existen se mudan ahí.
 | `IFontCatalog` | Fuentes instaladas, las que vienen con el programa y los reemplazos | Común | Común |
 | `ITextMeasurer` | Medir texto para el ajuste de la letra | WPF / Avalonia | Avalonia |
 | `IWindowCapture` (existe) | Capturar otra ventana | Captura de Windows | «No disponible» → después ScreenCaptureKit |
-| `IDocumentRenderer` | PDF a imágenes | Windows | PDFium |
+| `IDocumentRenderer` | PDF a imágenes | Windows | CoreGraphics (`MacPdfRenderer`, tanda 23b) |
 | `IDeckConverter` | PowerPoint a PDF | COM | «Exportalo a PDF» → después Keynote |
 | `IWebPageHost`, `IYouTubeBrowser` (existen) | Página web y YouTube | WebView2 | «No disponible» → después WebKit |
 | `ISystemMedia` | Lo que suena en la computadora y las teclas multimedia | Windows | «No disponible» → después AppleScript |
@@ -411,7 +411,7 @@ como versión normal.
 | **21** | Ventana principal, parte 3: Biblia, medios, audio, recorrido de bienvenida | Sonnet | G |
 | **22** | Cosas de Mac: menú global, Cmd, cerrar y salir, una sola copia, soltar desde Finder | Opus | M |
 | **23** | Revisión cruzada de toda la fase (hecha el 12/12) | Opus | M |
-| **23b** | PDF en la Mac (`IDocumentRenderer` de Mac; lo encontró la 23: ninguna tanda lo tenía). Propuesta: el lector que ya trae macOS (CoreGraphics, como `MacOtherCopy` llama a la Mac), sin sumar nada al `.app`; si no alcanza, PDFium en la 24 | Opus | M |
+| **23b** | PDF en la Mac (`IDocumentRenderer` de Mac; lo encontró la 23: ninguna tanda lo tenía). **Hecha el 12/12** con el lector que ya trae macOS (CoreGraphics, `Platform.Mac/MacPdfRenderer`), sin sumar nada al `.app`: no hizo falta PDFium. Falta verla dibujar en una Mac (sección 7.3) | Opus | M |
 
 - **Orden:** 14 primero; 15 a 21 en fila, **un solo Sonnet por vez**; 22 y 23
   al final.
@@ -566,8 +566,17 @@ lo que la fase 3 cambió.
 5. Medios: soltar imágenes y videos **desde el Finder** sobre la barra (se
    marca el borde) y audios sobre la lista de Música; ⌘ + borrar quita una
    tarjeta y un audio; ⌘ + rueda cambia el tamaño de las tarjetas.
-6. Sumar un **PDF**: tiene que avisar enseguida que en la Mac todavía no se
-   puede, sin preguntar dónde poner las páginas (ver «Falta para la puerta 4»).
+6. Sumar un **PDF** (tanda 23b) de anuncios de varias páginas, uno con una
+   página acostada y uno con fotos: pregunta en qué pestaña van, entra cada
+   página como imagen, se ven nítidas en el proyector, derechas (ni giradas
+   ni espejadas) y con los colores de Vista Previa. Mirar cuánto tarda uno de
+   20 páginas (en Windows, unos segundos) y que la ventana no se congele
+   mientras tanto. Clic derecho en una página → «Volver a importar en alta
+   calidad…». Un PDF con contraseña: avisa que hay que guardarlo sin ella.
+   Una presentación `.pptx`: avisa enseguida que hay que pasarla a PDF.
+   Si algo de esto sale mal, la otra salida es PDFium en la tanda 24.
+   (La prueba `MacPdfRendererTests` dibuja un PDF de tres páginas en la Mac
+   de GitHub cuando se corre `desktop-mac.yml`: mirar que haya pasado.)
 7. Temas y diseñador de canciones: mover la caja con las flechas; con ⌘ va de
    a poco. Diseñador del escenario: ⌘ + borrar quita un recuadro.
 8. Mirar con los ojos: los signos de los botones (🗑 ✏ 🎵 📖 🎞 y los demás)
@@ -610,7 +619,8 @@ lo que la fase 3 cambió.
 **6. Lo que no se prueba porque todavía no está en la Mac** (no se anota como
 falla): YouTube directo y su navegador, bajar de YouTube y la música de
 YouTube, el panel web, otra ventana, Spotify y las teclas multimedia, seguir la
-canción, el corrector, ponerse al día solo y los PDF. Las cookies de YouTube
+canción, el corrector, ponerse al día solo y las presentaciones de
+PowerPoint sin pasar a PDF. Las cookies de YouTube
 y el contador anónimo de uso se deciden en la fase 4.
 
 ### 7.4 Probadores
@@ -796,7 +806,7 @@ búsqueda y la elección (`Core/Updates`) sirven igual. Cambia el final:
 | Función | En Mac | Qué ve la persona |
 |---|---|---|
 | PowerPoint | No se puede manejar PowerPoint como en Windows | Al elegir un `.pptx`: «En Mac hay que pasarlo a PDF: en PowerPoint o Keynote, Archivo → Exportar → PDF, y cargá ese archivo» |
-| PDF | **Todavía no** (lo encontró la revisión de la tanda 23: ninguna tanda lo tenía). Va en la tanda 23b, con el lector de PDF que trae la Mac (o PDFium) | Hoy: al sumar un PDF avisa que en la Mac todavía no se puede y cómo pasar las páginas a imágenes. Cuando esté: nada distinto |
+| PDF | Funciona (tanda 23b): las páginas las dibuja el lector de PDF que trae la Mac (CoreGraphics, el de Vista Previa) | Nada distinto. Un PDF con contraseña para abrirlo pide guardarlo sin ella desde Vista Previa |
 | Capturar otra ventana | Todavía no | No aparece. Cuando esté: pide el permiso de «Grabación de pantalla» y se explica con capturas |
 | Panel web 🌐 | Todavía no | No aparece |
 | YouTube | Sólo descargado | «Bajar de YouTube» funciona igual; «Reproducir directo» no aparece |
