@@ -59,6 +59,15 @@ public sealed partial class App : Application
                 if (main.HoldQuit(SystemEnding.Of(e)))
                     e.Cancel = true;
             };
+            // A click on the icon in the Mac's Dock brings back a minimized window.
+            if (TryGetFeature(typeof(IActivatableLifetime)) is IActivatableLifetime activatable)
+            {
+                activatable.Activated += (_, e) =>
+                {
+                    if (e.Kind == ActivationKind.Reopen)
+                        main.ComeBackFromDock();
+                };
+            }
         }
 
         base.OnFrameworkInitializationCompleted();

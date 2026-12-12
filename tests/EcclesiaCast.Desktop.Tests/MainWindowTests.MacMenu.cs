@@ -246,6 +246,28 @@ public sealed partial class MainWindowTests
         Assert.True(open.Window.IsVisible);
     }
 
+    /// <summary>A click on the icon of the Dock (batch 22b, point 11).</summary>
+    [AvaloniaFact]
+    public void The_Dock_brings_back_a_minimized_window_as_it_was()
+    {
+        using var open = new OpenWindow(mac: true);
+        open.Window.WindowState = WindowState.Maximized;
+        open.Window.WindowState = WindowState.Minimized;
+        Dispatcher.UIThread.RunJobs();
+
+        open.Window.ComeBackFromDock();
+        Assert.Equal(WindowState.Maximized, open.Window.WindowState);
+
+        open.Window.WindowState = WindowState.Normal;
+        open.Window.WindowState = WindowState.Minimized;
+        open.Window.ComeBackFromDock();
+        Assert.Equal(WindowState.Normal, open.Window.WindowState);
+
+        // Not minimized: it stays as it is.
+        open.Window.ComeBackFromDock();
+        Assert.Equal(WindowState.Normal, open.Window.WindowState);
+    }
+
     [AvaloniaFact]
     public void Avalonia_still_says_whether_the_system_is_ending()
     {

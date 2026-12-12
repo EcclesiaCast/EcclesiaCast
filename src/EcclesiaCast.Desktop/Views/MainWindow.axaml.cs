@@ -51,6 +51,7 @@ public sealed partial class MainWindow : Window
         AddHandler(KeyDownEvent, OnWindowKey, RoutingStrategies.Tunnel);
         AttachLivePointing();
         AttachMediaFileDrop();
+        FollowWindowState();
         DataContextChanged += (_, _) => Attach(DataContext as MainViewModel);
 
         // The small copy of the projector's video is written in place: it is
