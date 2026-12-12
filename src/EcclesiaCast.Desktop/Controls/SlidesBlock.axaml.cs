@@ -40,6 +40,14 @@ public sealed partial class SlidesBlock : UserControl
         // before any handler of the key: the box needs its own, found first.
         AddSearchShortcut(new KeyGesture(Key.F3), LyricsSearchKey.F3, KeyModifiers.None);
         AddSearchShortcut(new KeyGesture(Key.F3, KeyModifiers.Shift), LyricsSearchKey.F3, KeyModifiers.Shift);
+        // On a Mac, F3 without fn opens Mission Control: ⌘G finds the next one
+        // and ⇧⌘G the one before, as every Mac program does. F3 stays.
+        if (CommandKey.IsMac)
+        {
+            AddSearchShortcut(new KeyGesture(Key.G, CommandKey.Modifiers), LyricsSearchKey.F3, KeyModifiers.None);
+            AddSearchShortcut(new KeyGesture(Key.G, CommandKey.Modifiers | KeyModifiers.Shift), LyricsSearchKey.F3, KeyModifiers.Shift);
+        }
+
         AddSearchShortcut(new KeyGesture(Key.Escape), LyricsSearchKey.Escape, KeyModifiers.None);
         SetUpSlideDrag();
         // The Bible's tools are placed once they are drawn and each time the bar changes width.

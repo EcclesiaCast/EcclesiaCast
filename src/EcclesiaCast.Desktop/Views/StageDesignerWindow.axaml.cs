@@ -7,6 +7,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -473,6 +474,7 @@ public sealed partial class StageDesignerWindow : Window
             case Key.Up: _vm.Nudge(0, -1, step); break;
             case Key.Down: _vm.Nudge(0, 1, step); break;
             case Key.Delete:
+            case Key.Back when RemoveKey.IsCommandBackspace(e):
                 DeleteSelected();
                 e.Handled = true;
                 return;

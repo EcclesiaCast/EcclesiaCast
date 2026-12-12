@@ -4,6 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
@@ -48,10 +49,12 @@ public sealed partial class MusicTab : UserControl
     /// <summary>Enter plays the chosen audio; Supr (fn + borrar on a Mac) takes it out.</summary>
     private void OnListKey(object? sender, KeyEventArgs e)
     {
-        if (DataContext is not MainViewModel vm || e.KeyModifiers != KeyModifiers.None)
+        // ⌘ + borrar, on a Mac, takes the audio out like Supr does.
+        var macRemove = RemoveKey.IsCommandBackspace(e);
+        if (DataContext is not MainViewModel vm || (e.KeyModifiers != KeyModifiers.None && !macRemove))
             return;
 
-        AudioListKey? key = e.Key switch
+        AudioListKey? key = macRemove ? AudioListKey.Delete : e.Key switch
         {
             Key.Enter => AudioListKey.Enter,
             Key.Delete => AudioListKey.Delete,

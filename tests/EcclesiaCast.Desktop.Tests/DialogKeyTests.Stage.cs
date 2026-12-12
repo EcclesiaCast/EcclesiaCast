@@ -173,6 +173,36 @@ public sealed partial class DialogKeyTests
         window.Close();
     }
 
+    [AvaloniaFact]
+    public void On_the_Mac_cmd_borrar_takes_the_chosen_box_away_and_borrar_alone_does_not()
+    {
+        using var mac = Services.CommandKey.Simulate(KeyModifiers.Meta);
+        var (window, vm, _) = Stage();
+        var box = Chosen(vm);
+        FocusOn(Named<Canvas>(window, "Overlay"));
+
+        Press(window, PhysicalKey.Backspace, RawInputModifiers.None);
+        Assert.Contains(box, vm.Current.Boxes);
+
+        Press(window, PhysicalKey.Backspace, RawInputModifiers.Meta);
+        Assert.DoesNotContain(box, vm.Current.Boxes);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void On_Windows_borrar_does_not_take_the_chosen_box_away()
+    {
+        var (window, vm, _) = Stage();
+        var box = Chosen(vm);
+        FocusOn(Named<Canvas>(window, "Overlay"));
+
+        Press(window, PhysicalKey.Backspace, RawInputModifiers.None);
+        Press(window, PhysicalKey.Backspace, RawInputModifiers.Control);
+
+        Assert.Contains(box, vm.Current.Boxes);
+        window.Close();
+    }
+
     /// <summary>
     /// Dragging with the mouse keeps in the view model where the box was plus what the
     /// pointer moved on the canvas, rounded and inside it: the same as WPF for the same drag.

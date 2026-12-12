@@ -22,9 +22,9 @@ public sealed partial class MainWindowTests
         BarOf(open).FindControl<T>(name) ?? throw new InvalidOperationException(name + " is not in the media bar");
 
     /// <summary>The sample's media bar on «Fondos», with two cards picked and one on the screen.</summary>
-    private static OpenWindow WithMediaBar(Presentation.Platform.IPlatformInfo? platform = null)
+    private static OpenWindow WithMediaBar(Presentation.Platform.IPlatformInfo? platform = null, bool mac = false)
     {
-        var open = new OpenWindow(platform: platform);
+        var open = new OpenWindow(platform: platform, mac: mac);
         MainWindowSamples.OpenMediaBar(open.Vm);
         ScreenBenchTests.Settle();
         return open;

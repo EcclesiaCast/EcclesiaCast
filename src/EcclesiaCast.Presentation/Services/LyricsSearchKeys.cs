@@ -6,6 +6,8 @@ public enum LyricsSearchKey
     Enter,
     Up,
     Down,
+
+    /// <summary>F3 on Windows; ⌘G (⇧⌘G with Shift) on a Mac, where F3 alone opens Mission Control.</summary>
     F3,
     Escape,
 }

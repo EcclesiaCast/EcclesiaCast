@@ -5,6 +5,7 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Core.Playlists;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -122,7 +123,9 @@ public sealed partial class PlaylistBlock : UserControl
 
     private void OnListKey(object? sender, KeyEventArgs e)
     {
-        if (e.KeyModifiers != KeyModifiers.None
+        // ⌘ + borrar, on a Mac, takes the row out like Supr does.
+        var macRemove = RemoveKey.IsCommandBackspace(e);
+        if ((e.KeyModifiers != KeyModifiers.None && !macRemove)
             || DataContext is not MainViewModel vm
             || PlaylistList.SelectedItem is not PlaylistItem item)
             return;
@@ -132,7 +135,7 @@ public sealed partial class PlaylistBlock : UserControl
             vm.ProjectPlaylistItemCommand.Execute(item);
             e.Handled = true;
         }
-        else if (e.Key == Key.Delete)
+        else if (e.Key == Key.Delete || macRemove)
         {
             var index = PlaylistList.SelectedIndex;
             vm.RemovePlaylistItemCommand.Execute(item);

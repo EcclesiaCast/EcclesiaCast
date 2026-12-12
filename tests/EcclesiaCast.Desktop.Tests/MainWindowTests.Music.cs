@@ -21,9 +21,9 @@ public sealed partial class MainWindowTests
         MusicOf(open).FindControl<T>(name) ?? throw new InvalidOperationException(name + " is not in the Music tab");
 
     /// <summary>The window with the Music tab chosen and the sample's second audio loaded.</summary>
-    private static OpenWindow WithMusic(Presentation.Platform.IPlatformInfo? platform = null)
+    private static OpenWindow WithMusic(Presentation.Platform.IPlatformInfo? platform = null, bool mac = false)
     {
-        var open = new OpenWindow(platform: platform);
+        var open = new OpenWindow(platform: platform, mac: mac);
         MainWindowSamples.LoadAudio(open.Vm);
         Click(open, open.Named<RadioButton>("TabMusic"));
         ScreenBenchTests.Settle();

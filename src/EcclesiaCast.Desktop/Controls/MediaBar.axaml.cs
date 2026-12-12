@@ -47,6 +47,9 @@ public sealed partial class MediaBar : UserControl
             Dispatcher.UIThread.Post(() => Paint(e.Container), DispatcherPriority.Loaded);
         AddBarKey(Key.A, CommandModifiers, MediaBarKey.SelectAll);
         AddBarKey(Key.Delete, KeyModifiers.None, MediaBarKey.Delete);
+        // A Mac keyboard has no Supr: ⌘ + borrar takes out what is picked (fn + borrar is Supr).
+        if (CommandKey.IsMac)
+            AddBarKey(Key.Back, CommandModifiers, MediaBarKey.Delete);
         AddBarKey(Key.Escape, KeyModifiers.None, MediaBarKey.Escape);
         SetUpBandAndDrag();
         DataContextChanged += (_, _) => Follow(DataContext as MainViewModel);
