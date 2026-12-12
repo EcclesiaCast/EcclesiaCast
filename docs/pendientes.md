@@ -21,9 +21,9 @@ pasa a **Ya probado**, más abajo.
 
 ### Falta probar
 
-Nada. La **1.6.1** se probó con los instaladores `1.6.1-prueba.1` a `.14` y el 11/12/2026 quedó
-lista para publicar (CHANGELOG con su sección y bloque en `sitio/novedades.html`). Falta sólo la
-etiqueta `v1.6.1`, que la pone Alexis.
+Nada. La **1.6.1** se probó con los instaladores `1.6.1-prueba.1` a `.14` y se publicó el
+11/12/2026. La **1.6.2** (sólo el instalador con la página de privacidad y la casilla del conteo)
+se probó con `1.6.2-prueba.1` y se publicó el mismo día.
 
 ### Al publicar la 1.5.0 (no es para probar antes)
 

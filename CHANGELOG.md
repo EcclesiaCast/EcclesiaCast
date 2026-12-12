@@ -5,6 +5,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [1.6.2] - 2026-12-11
+
 ### Agregado
 
 - **El instalador muestra la política de privacidad y deja elegir si se cuenta el uso.** Una página
