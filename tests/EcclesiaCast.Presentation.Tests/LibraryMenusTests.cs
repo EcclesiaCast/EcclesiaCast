@@ -1,4 +1,5 @@
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Presentation.Tests;
@@ -28,6 +29,19 @@ public sealed class LibraryMenusTests
              "Elegir archivos sueltos de texto o de ProPresenter"],
             items.Select(r => r.ToolTip));
         Assert.All(items, r => Assert.True(r.IsEnabled && !r.Checkable));
+    }
+
+    [Fact]
+    public void Without_a_browser_the_search_on_the_internet_does_not_promise_a_line_of_the_lyrics()
+    {
+        // The Mac: its search window only looks for names and artists.
+        using var world = new ViewModelWorld();
+        var vm = world.Build(new AllFeatures(Feature.WebPanel));
+
+        var search = LibraryMenus.AddSong(vm).Single(r => r.Header == "Buscar en internet…");
+
+        Assert.Equal("Por nombre o artista, en musica.com y lrclib.net", search.ToolTip);
+        Assert.DoesNotContain("frase", search.ToolTip, StringComparison.Ordinal);
     }
 
     [Fact]
