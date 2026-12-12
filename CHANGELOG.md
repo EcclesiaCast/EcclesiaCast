@@ -248,11 +248,23 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - La versión de Mac tiene el recorrido de bienvenida (se abre solo la primera vez, y desde
   Ayuda) y los tutoriales de Ayuda → «Tutoriales», también los tuyos puestos en la carpeta
   «Tutoriales». Se saltean los pasos sobre lo que en la Mac todavía no está (YouTube, páginas
-  web, imágenes de internet y otra ventana). Algunos textos todavía hablan como en Windows
-  (por ejemplo «Ctrl»).
+  web, imágenes de internet y otra ventana).
 - En la versión de Mac, las tarjetas de Medios ahora muestran el borde rojo en la que está en
   pantalla y el relleno azul en las elegidas, y el botón «Salir al aire en la transmisión»
   muestra su antena.
+- En la versión de Mac, los textos y las ayudas ahora hablan con las teclas de la Mac: dicen ⌘
+  en lugar de Ctrl, «⌘ + borrar» en lugar de Supr, «Finder» en lugar de Explorador, y ya no
+  nombran PowerPoint (en la Mac se abre el PDF). Lo mismo en el recorrido de bienvenida y en
+  los tutoriales, que además dejan de hablar de lo que la Mac no tiene.
+- En la versión de Mac, ⌘1, ⌘2, ⌘3 y ⌘4 hacen lo que en Windows hacen F1, F2, F3 y F4 (Black,
+  Clear, Logo y «Sin fondo»), porque en un teclado de Mac esas teclas
+  son de brillo y sonido. Están escritas en los botones y en la ayuda.
+- En la versión de Mac, ⌘ + borrar saca el elemento elegido de la playlist, de la lista de
+  audios, de la barra de medios y del diseñador del escenario (en Windows sigue siendo Supr).
+  ⌘G va a la siguiente coincidencia al buscar en la letra y ⇧⌘G a la anterior; ⇧⌘Z rehace.
+- Por dentro, sin cambios para quien usa Windows: el nombre de cada tecla según el sistema
+  vive en un solo lugar (`KeyNames`), con pruebas, y las ventanas de Windows no cambian ni un
+  texto ni una tecla.
 
 ## [1.5.0] - 2026-11-26
 

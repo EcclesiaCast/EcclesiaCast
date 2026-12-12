@@ -921,20 +921,54 @@ que usa también WPF: `PointedWords`, `NamePlateMenus`, `TourDirector` (con
   (`SlideView.RenderWithHighlight`). Miden lo mismo, así que las posiciones
   sirven en los dos.
 
+**Ya está (tanda 22a):** las teclas y los textos de la Mac. Lo común:
+`KeyNames.Text(sistema, texto)` (un solo lugar que dice cómo se llama cada tecla
+en la Mac: Ctrl → ⌘, Supr → ⌘ + borrar, F1–F4 → ⌘1–⌘4, Explorador → Finder, sin
+PowerPoint; en Windows devuelve el texto tal cual), `SystemTexts`,
+`RemoveKeys.BackspaceRemoves`, y `TourParts.ForSystem` con `TourStep.MacTitle`
+y `MacText` (en los tutoriales: `titulo-mac:`, `texto-mac:`, `resumen-mac:`).
+En Desktop: `CommandKey` (la tecla de comando del sistema), `RemoveKey` y la
+extensión `{controls:Keys '…'}`. Lo aprendido:
+
+- **Un texto de un `.axaml` se queda como el de WPF** y se envuelve en
+  `{controls:Keys '…'}`: en Windows muestra lo mismo letra por letra y en la
+  Mac lo traduce `KeyNames`. Los textos que arma el ViewModel pasan por
+  `MainViewModel.Keys(...)` (sólo la parte escrita a mano, nunca el nombre de
+  una canción o un archivo del usuario).
+- **Dentro de un `StringFormat={controls:Keys '…'}`, un texto que empieza con
+  `{0}` se escribe `'{}{0}…'`**: el `{}` se saca solo (hay prueba que lo
+  comprueba) y sin él el compilador de enlaces falla (AVLN2000).
+- **Las pruebas de contenido que comparan el `.axaml` con el `.xaml` de WPF**
+  sacan primero la envoltura con `KeysText.Unwrap`.
+- **Para probar la Mac en Windows:** `new OpenWindow(mac: true)` (sistema Mac y
+  ⌘ como tecla de comando) y, si hace falta sólo la tecla,
+  `CommandKey.Simulate(KeyModifiers.Meta)`. Hay un `MacTextsTests` que lee todos
+  los `.axaml` y comprueba que en la Mac no quede Ctrl, Supr, F1–F4, Windows,
+  Explorador ni PowerPoint (con una excepción con nombre: el botón de capturar
+  ventana, que está escondido).
+- **Los atajos de Mac se suman sólo si `CommandKey.IsMac`:** en Windows, ⌘1 a
+  ⌘4 (o Ctrl+1 a 4) no hacen nada. ⌘ + borrar es `Key.Back` con Meta; fn + borrar
+  llega como `Key.Delete`, así que Supr sigue andando. Dentro de una caja de
+  texto ⌘ + borrar borra la línea y no saca nada de la lista.
+- **Una ayuda que antes era un texto fijo y ahora cambia según el sistema** se
+  enlaza (`ToolTip.Tip="{Binding OutputVolumeHint}"`): la prueba del menú de WPF
+  compara con el texto de Windows de `SystemTexts`.
+- Sirve para la 22b: `KeyNames` y `CommandKey` ya están, no hay que armar otro
+  mapa de teclas. Sin comprobar en una Mac de verdad: ⌘1–⌘4, ⌘G, ⇧⌘G, ⇧⌘Z y
+  ⌘ + borrar con el teclado real, y cómo muestra la barra de menú de la Mac el
+  `InputGesture` `Meta+D1` (⌘1).
+
 **Falta, y lo necesita la primera tanda que lo use:**
 
 - El video en las placas de nombre de la diapositiva de Mac.
-- Los textos de los tutoriales y del recorrido para Mac (tanda 22; el detalle,
-  en plan-mac-fase-3.md).
 
 - Corrector de ortografía en las cajas de texto (`Feature.SpellCheck`): fase 5.
-- El menú global de la Mac (`NativeMenu`), Cmd en vez de Ctrl en los textos de
-  los atajos y «Salir» en el menú del programa: tanda 22. Ojo: en un teclado de
-  Mac, F1 a F4 son de brillo y sonido salvo con la tecla fn.
+- El menú global de la Mac (`NativeMenu`) y «Salir» en el menú del programa:
+  tanda 22b. (Los textos con ⌘ y ⌘1 a ⌘4 en lugar de F1 a F4 ya están: 22a.)
 - Que una flecha apretada frene al final de un elemento de la playlist en la
   Mac (Avalonia no avisa la tecla repetida).
-- Soltar audios y medios desde el Finder (tanda 22). Supr es fn + borrar en un
-  teclado de Mac: ver en la 22 si también se quita con ⌘ + borrar.
+- Soltar audios y medios desde el Finder (tanda 22b). Quitar con ⌘ + borrar ya
+  está (22a).
 - yt-dlp para Mac (nombres, direcciones y dónde va dentro del `.app`): tanda 24.
   Con eso vuelven 🔗, «Descargar para uso local», 💾 y buscar en YouTube sólo
   el audio. El navegador de YouTube, la web y la captura de ventanas: fase 6.

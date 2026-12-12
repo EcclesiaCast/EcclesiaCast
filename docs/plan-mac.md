@@ -527,7 +527,10 @@ cambie el corte se les avisa una vez al abrirlas.
 Pantalla completa sobre la barra de menú y el Dock. Proyector extendido, en
 espejo, desenchufar y enchufar. Sonido por HDMI. Pantalla Retina junto a un
 proyector común. El aviso de «Abrir igualmente». El firewall y el celular.
-Teclas F1 a F4 con y sin Fn. Arrastrar desde Finder. Que no se frene con otro
+Teclas F1 a F4 con y sin Fn. Con el teclado de la Mac (tanda 22a): ⌘1 a ⌘4
+(Black, Clear, Logo, Sin fondo), ⌘ + borrar en la playlist, los audios, la barra
+de medios y el diseñador del escenario, ⌘G y ⇧⌘G al buscar en la letra, ⇧⌘Z, ⌘ + rueda
+y ⌘ + clic; y cómo se ve «⌘1» en la barra de menú de arriba. Arrastrar desde Finder. Que no se frene con otro
 programa adelante. Que no se duerma en un culto de dos horas. Rendimiento con
 video 1080p y 4K.
 
