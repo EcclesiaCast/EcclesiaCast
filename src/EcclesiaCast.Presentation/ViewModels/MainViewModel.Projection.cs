@@ -313,7 +313,7 @@ public sealed partial class MainViewModel
             .FirstOrDefault(s => s.JumpTarget is null)?.Slide;
 
         Log.Debug("Slide {Index} en vivo: {Label}", index, item.Label);
-        StatusText = $"En vivo: diapositiva {index + 1} de {Slides.Count}. Flechas ←→ para navegar · F1 Black · F2 Clear · F3 Logo.";
+        StatusText = $"En vivo: diapositiva {index + 1} de {Slides.Count}. Flechas ←→ para navegar · {Keys("F1 Black · F2 Clear · F3 Logo.")}";
     }
 
     // ── Texto rápido ─────────────────────────────────────────────
@@ -368,7 +368,7 @@ public sealed partial class MainViewModel
         LiveTitle = "Texto rápido";
         Projection.NextSlide = null;
 
-        StatusText = "Texto rápido en vivo. F1 Black · F2 Clear · F3 Logo · Esc apaga la salida.";
+        StatusText = Keys("Texto rápido en vivo. F1 Black · F2 Clear · F3 Logo · Esc apaga la salida.");
     }
 
     // ── Notas para la plataforma ─────────────────────────────────

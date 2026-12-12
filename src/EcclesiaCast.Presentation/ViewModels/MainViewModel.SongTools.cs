@@ -36,7 +36,7 @@ public sealed partial class MainViewModel
         _settings.Set(SlidesOrderLockedKey, value ? "1" : "0");
         StatusText = value
             ? "🔒 Orden trabado: las diapositivas ya no se mueven al arrastrarlas."
-            : "🔓 Orden destrabado: arrastrá una diapositiva para cambiarla de lugar, y Ctrl+Z / Ctrl+Y deshacen y rehacen. Tocá el candado otra vez para trabarlo.";
+            : Keys("🔓 Orden destrabado: arrastrá una diapositiva para cambiarla de lugar, y Ctrl+Z / Ctrl+Y deshacen y rehacen. Tocá el candado otra vez para trabarlo.");
         UpdateSongUndoState();
     }
 
@@ -76,18 +76,18 @@ public sealed partial class MainViewModel
         {
             CanUndoSongChange = false;
             CanRedoSongChange = false;
-            UndoSongHint = RedoSongHint = "Con el orden trabado (🔒) no se deshace ni se rehace. Destrabá el candado para usar Ctrl+Z / Ctrl+Y.";
+            UndoSongHint = RedoSongHint = Keys("Con el orden trabado (🔒) no se deshace ni se rehace. Destrabá el candado para usar Ctrl+Z / Ctrl+Y.");
             return;
         }
 
         CanUndoSongChange = _songHistory.CanUndo(id);
         CanRedoSongChange = _songHistory.CanRedo(id);
         UndoSongHint = _songHistory.NextUndo(id) is { } undo
-            ? $"Deshacer: {undo} (Ctrl+Z)"
-            : "No hay cambios para deshacer en esta canción (Ctrl+Z)";
+            ? $"Deshacer: {undo} ({Keys("Ctrl+Z")})"
+            : Keys("No hay cambios para deshacer en esta canción (Ctrl+Z)");
         RedoSongHint = _songHistory.NextRedo(id) is { } redo
-            ? $"Rehacer: {redo} (Ctrl+Y)"
-            : "No hay nada para rehacer (Ctrl+Y)";
+            ? $"Rehacer: {redo} ({Keys("Ctrl+Y")})"
+            : Keys("No hay nada para rehacer (Ctrl+Y)");
     }
 
     /// <summary>
@@ -116,7 +116,7 @@ public sealed partial class MainViewModel
         }
 
         PutSongState(song, step.State);
-        StatusText = $"↶ Se deshizo: {step.What}. Ctrl+Y lo vuelve a hacer.";
+        StatusText = $"↶ Se deshizo: {step.What}. {Keys("Ctrl+Y lo vuelve a hacer.")}";
     }
 
     [RelayCommand]

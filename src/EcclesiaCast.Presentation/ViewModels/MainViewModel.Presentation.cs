@@ -325,7 +325,7 @@ public sealed partial class MainViewModel
         Projection.SlideLabel = $"Página {index + 1} de {Slides.Count}";
         Projection.NextSlide = next?.Slide;
 
-        StatusText = $"En vivo: página {index + 1} de {Slides.Count}. Flechas ←→ para pasar de página · F1 Black · F3 Logo · F4 quita la página.";
+        StatusText = $"En vivo: página {index + 1} de {Slides.Count}. Flechas ←→ para pasar de página · {Keys("F1 Black · F3 Logo · F4 quita la página.")}";
     }
 
     /// <summary>

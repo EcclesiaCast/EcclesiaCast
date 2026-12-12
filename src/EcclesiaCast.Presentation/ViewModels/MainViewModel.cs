@@ -425,6 +425,13 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         IPlatformInfo platformInfo)
     {
         _platformInfo = platformInfo;
+        // The texts that are there from the start say their keys as this system does.
+#pragma warning disable MVVMTK0034
+        _statusText = Keys(_statusText);
+        _bibleStatusText = Keys(_bibleStatusText);
+        _undoSongHint = Keys(_undoSongHint);
+        _redoSongHint = Keys(_redoSongHint);
+#pragma warning restore MVVMTK0034
         _clipboardText = clipboardText;
         _namePlateDesigner = namePlateDesigner;
         _youTubeSession = youTubeSession;

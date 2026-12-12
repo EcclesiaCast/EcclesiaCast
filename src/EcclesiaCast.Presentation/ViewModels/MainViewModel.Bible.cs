@@ -404,7 +404,7 @@ public sealed partial class MainViewModel
         if (string.IsNullOrWhiteSpace(BibleQuery))
         {
             FilterBooks(null);
-            BibleStatusText = BibleHint;
+            BibleStatusText = Keys(BibleHint);
             UpdateBibleViewState();
             return;
         }
@@ -475,7 +475,7 @@ public sealed partial class MainViewModel
         {
             SelectedBibleBook = null;
             BibleStatusText = fits.Count == 0
-                ? $"Ningún libro empieza con «{query}». Para buscar esa palabra en los versículos: ?{query} · Ctrl+K busca en todo."
+                ? $"Ningún libro empieza con «{query}». Para buscar esa palabra en los versículos: ?{query} · {Keys("Ctrl+K busca en todo.")}"
                 : $"{fits.Count} libros · Enter abre {fits[0].Name}.";
         }
 

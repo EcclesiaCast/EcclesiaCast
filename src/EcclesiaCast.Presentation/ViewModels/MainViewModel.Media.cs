@@ -787,7 +787,7 @@ public sealed partial class MainViewModel
 
         LoadMedia();
         var ignored = skipped > 0
-            ? $" {skipped} archivo(s) no se agregaron: sólo entran imágenes, videos, PDF y PowerPoint."
+            ? " " + skipped + " archivo(s) no se agregaron: " + Keys("sólo entran imágenes, videos, PDF y PowerPoint.")
             : string.Empty;
         var gifNote = animatedGifs.Count > 0
             ? $" Convirtiendo {animatedGifs.Count} GIF animado(s) en video…"
@@ -797,7 +797,7 @@ public sealed partial class MainViewModel
         StatusText = documents.Count > 0
             ? $"{added} medio(s) agregado(s). Preparando {documents.Count} documento(s)…{ignored}{gifNote}"
             : added == 0 && skipped > 0 && animatedGifs.Count == 0
-                ? $"No se agregó nada: sólo entran imágenes, videos, PDF y PowerPoint."
+                ? "No se agregó nada: " + Keys("sólo entran imágenes, videos, PDF y PowerPoint.")
                 : $"{added} medio(s) agregado(s) a «{SelectedMediaTab}».{ignored}{gifNote}";
         _ = RefreshVideoThumbnailsAsync();
 

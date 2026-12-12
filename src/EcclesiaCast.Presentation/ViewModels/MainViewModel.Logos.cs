@@ -121,7 +121,7 @@ public sealed partial class MainViewModel
         if (existing is not null)
         {
             SelectedLogo = existing;
-            StatusText = $"«{existing.Name}» ya era un logo; quedó elegido (F3 lo muestra).";
+            StatusText = $"«{existing.Name}» ya era un logo; quedó elegido ({Keys("F3")} lo muestra).";
             return;
         }
 
@@ -146,6 +146,6 @@ public sealed partial class MainViewModel
 
         LoadLogos(created.Id);
         RefreshLightCopies();
-        StatusText = $"«{created.Name}» agregado como logo (F3 lo muestra).";
+        StatusText = $"«{created.Name}» agregado como logo ({Keys("F3")} lo muestra).";
     }
 }

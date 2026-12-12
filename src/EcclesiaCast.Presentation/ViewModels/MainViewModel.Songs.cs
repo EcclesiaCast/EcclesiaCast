@@ -363,7 +363,7 @@ public sealed partial class MainViewModel
 
         var before = SongSnapshot.Of(SelectedSong);
         SelectedSong.Sections.RemoveAll(s => s.Id == section.Id);
-        ReindexAndSaveSong("Diapositiva eliminada. Ctrl+Z la trae de vuelta.", before, $"eliminar «{section.Label}»");
+        ReindexAndSaveSong("Diapositiva eliminada. " + Keys("Ctrl+Z la trae de vuelta."), before, $"eliminar «{section.Label}»");
     }
 
     /// <summary>
@@ -395,7 +395,7 @@ public sealed partial class MainViewModel
         var before = SongSnapshot.Of(SelectedSong);
         sections.RemoveAt(fromIndex);
         sections.Insert(toIndex, from);
-        ReindexAndSaveSong($"«{from.Label}» pasó al lugar {toIndex + 1}. Ctrl+Z lo deshace.", before,
+        ReindexAndSaveSong($"«{from.Label}» pasó al lugar {toIndex + 1}. {Keys("Ctrl+Z lo deshace.")}", before,
             $"mover «{from.Label}» al lugar {toIndex + 1}");
     }
 

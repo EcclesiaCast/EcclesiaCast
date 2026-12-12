@@ -328,3 +328,11 @@ internal sealed class FakeWebSongs : EcclesiaCast.Core.Songs.Web.IWebSongSource
 
     public void Dispose() => Disposed = true;
 }
+
+/// <summary>The same as <see cref="AllFeatures"/>, on a Mac: for the texts that name keys and the system.</summary>
+internal sealed class MacLike(params Feature[] missing) : IPlatformInfo
+{
+    public PlatformSystem System => PlatformSystem.Mac;
+
+    public bool IsAvailable(Feature feature) => !missing.Contains(feature);
+}

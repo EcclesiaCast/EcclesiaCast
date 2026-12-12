@@ -66,7 +66,7 @@ public static class MediaMenus
             && !DocumentImporter.IsRenderedPage(media.Path) && !GifImporter.IsConverted(media.Path))
         {
             rows.Add(Row("Usar como logo", vm.UseMediaAsLogoCommand,
-                "Lo suma a la lista de logos para mostrarlo con F3. No cambia el logo que está en pantalla."));
+                vm.Keys("Lo suma a la lista de logos para mostrarlo con F3. No cambia el logo que está en pantalla.")));
         }
 
         if (!vm.IsBibleTabActive && one && vm.SongForBackground is { } song && isPicture)
