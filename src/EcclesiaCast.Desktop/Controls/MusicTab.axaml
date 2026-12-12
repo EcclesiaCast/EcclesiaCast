@@ -72,7 +72,7 @@
                     <Button Classes="sign" Content="➕" FontSize="11" Padding="7,3" Theme="{StaticResource DarkButton}"
                             Command="{Binding ImportAudioCommand}"
                             AutomationProperties.Name="Agregar audios"
-                            ToolTip.Tip="Agregar audios (mp3, wav, m4a, ogg o flac)."/>
+                            ToolTip.Tip="{controls:Keys 'Agregar audios (mp3, wav, m4a, ogg o flac). También se pueden arrastrar desde el Explorador.'}"/>
                     <Button Classes="sign" Content="↑" FontSize="11" Padding="8,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
                             Command="{Binding MoveAudioUpCommand}"
                             AutomationProperties.Name="Subir el audio elegido"
@@ -139,13 +139,12 @@
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
-                    <!-- Lista vacía: dice qué hacer (soltar audios desde el Finder llega en la tanda 22) -->
+                    <!-- Lista vacía: dice qué hacer (se pueden soltar audios desde el Finder) -->
                     <StackPanel Name="AudioEmptyText" Orientation="Horizontal" HorizontalAlignment="Center"
                                 VerticalAlignment="Center" IsHitTestVisible="False"
                                 IsVisible="{Binding !HasAudios}">
-                        <TextBlock Text="Tocá " Theme="{StaticResource PlaceholderText}"/>
+                        <TextBlock Text="Arrastrá acá tus audios (mp3, wav, m4a, ogg, flac) o tocá " Theme="{StaticResource PlaceholderText}"/>
                         <TextBlock Classes="sign" Text="➕" Theme="{StaticResource PlaceholderText}"/>
-                        <TextBlock Text=" para agregar tus audios (mp3, wav, m4a, ogg, flac)" Theme="{StaticResource PlaceholderText}"/>
                     </StackPanel>
                 </Panel>
             </Border>

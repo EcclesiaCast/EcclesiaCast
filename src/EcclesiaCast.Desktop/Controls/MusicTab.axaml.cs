@@ -26,6 +26,25 @@ public sealed partial class MusicTab : UserControl
         AudioList.AddHandler(KeyDownEvent, OnListKey, RoutingStrategies.Tunnel);
         AudioList.AddHandler(PointerPressedEvent, OnListPressed, RoutingStrategies.Tunnel, handledEventsToo: true);
         AudioList.AddHandler(ContextRequestedEvent, OnListMenu);
+        // Audios dropped from the Finder (WPF's AudioList_DragOver and _Drop).
+        DragDrop.SetAllowDrop(AudioList, true);
+        AudioList.AddHandler(DragDrop.DragEnterEvent, OnFilesOver);
+        AudioList.AddHandler(DragDrop.DragOverEvent, OnFilesOver);
+        AudioList.AddHandler(DragDrop.DropEvent, OnFilesDropped);
+    }
+
+    /// <summary>Audio files are taken; anything else gets the «no» pointer.</summary>
+    private void OnFilesOver(object? sender, DragEventArgs e)
+    {
+        e.DragEffects = FileDrops.AudioListTakes(DroppedFiles.Of(e)) ? DragDropEffects.Copy : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    private void OnFilesDropped(object? sender, DragEventArgs e)
+    {
+        if (DroppedFiles.Of(e) is { } files && DataContext is MainViewModel vm)
+            vm.AddAudioFiles(files);
+        e.Handled = true;
     }
 
     /// <summary>The menu of an audio that is open, for the tests.</summary>

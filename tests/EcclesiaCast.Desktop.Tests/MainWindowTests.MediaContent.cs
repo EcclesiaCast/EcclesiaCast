@@ -22,9 +22,6 @@ public sealed partial class MainWindowTests
         ["BUSCAR EN YOUTUBE (SÓLO EL AUDIO)"] = "yt-dlp",
         // «Spotify u otro reproductor»: las teclas multimedia de Windows (Feature.NowPlaying).
         ["SPOTIFY U OTRO REPRODUCTOR"] = "Windows",
-        // Soltar audios desde el Finder llega en la 22: la Mac no dice «arrastrá».
-        ["Arrastrá acá tus audios (mp3, wav, m4a, ogg, flac) o tocá ➕"] = "22",
-        ["Agregar audios (mp3, wav, m4a, ogg o flac). También se pueden arrastrar desde el Explorador."] = "22",
         // En la Mac no hay «volumen de Windows».
         ["Volumen de los audios: no cambia el del video ni el de Windows"] = "Mac",
         // No es de la Mac: en las dos ventanas el código lo cambia por su nombre, «Placas de nombre».
@@ -94,11 +91,15 @@ public sealed partial class MainWindowTests
     [AvaloniaFact]
     public void The_Mac_does_not_speak_of_Windows_in_the_Music_tab()
     {
-        using var open = new OpenWindow();
+        using var open = new OpenWindow(mac: true);
         var texts = TextsOf(open.Named<MusicTab>("MusicBody")).ToList();
 
-        Assert.DoesNotContain(texts, t => t.Contains("Windows") || t.Contains("Explorador") || t.Contains("Arrastrá acá"));
+        Assert.DoesNotContain(texts, t => t.Contains("Windows") || t.Contains("Explorador"));
         Assert.Contains("Volumen de los audios: no cambia el del video ni el de la computadora", texts);
+        // Audios can be dropped from the Finder (batch 22b), and it says so.
+        Assert.Contains("Agregar audios (mp3, wav, m4a, ogg o flac). También se pueden arrastrar desde el Finder.", texts);
+        // («Arrastrá acá tus audios…», with the list empty, and Windows' words are
+        // checked against WPF in The_media_bar_the_tools_and_Music_have_every_text_of_WPF.)
     }
 
     /// <summary>Letters and numbers with single spaces: the signs and their gaps go.</summary>

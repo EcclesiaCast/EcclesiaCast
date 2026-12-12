@@ -401,7 +401,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
     /// <summary>Audio files dragged in from Explorer; anything else is refused with the "no" cursor.</summary>
     private void AudioList_DragOver(object sender, DragEventArgs e)
     {
-        e.Effects = DroppedFiles(e)?.Any(AudioFiles.IsAudio) == true ? DragDropEffects.Copy : DragDropEffects.None;
+        e.Effects = FileDrops.AudioListTakes(DroppedFiles(e)) ? DragDropEffects.Copy : DragDropEffects.None;
         e.Handled = true;
     }
 
@@ -425,7 +425,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
     private void MediaPanel_DragOver(object sender, DragEventArgs e)
     {
-        if (DroppedFiles(e) is null)
+        if (!FileDrops.MediaBarTakes(DroppedFiles(e)))
             return;
 
         e.Effects = DragDropEffects.Copy;

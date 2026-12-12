@@ -272,6 +272,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la versión de Mac, no se abren dos copias del programa sobre la misma biblioteca: si ya
   hay una abierta, la segunda la trae al frente y se va (si no puede, avisa que ya está
   abierto y dónde buscarlo). En Windows sigue como siempre.
+- En la versión de Mac, se pueden soltar archivos desde el Finder sobre la barra de medios
+  (se marca el borde y se agregan a la pestaña abierta) y audios sobre la lista de Música,
+  como en Windows con el Explorador. Las ayudas lo vuelven a decir.
 - Por dentro, sin cambios para quien usa Windows: el nombre de cada tecla según el sistema
   vive en un solo lugar (`KeyNames`), con pruebas, y las ventanas de Windows no cambian ni un
   texto ni una tecla.
