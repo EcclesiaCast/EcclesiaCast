@@ -277,6 +277,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   como en Windows con el Explorador. Las ayudas lo vuelven a decir.
 - En la versión de Mac, con la ventana minimizada, un clic en el ícono del Dock la vuelve a
   mostrar como estaba (agrandada o no).
+- En la versión de Mac, Ayuda ya no muestra «Buscar actualizaciones…» ni «Buscar
+  actualizaciones al abrir»: la Mac todavía no se actualiza sola, y la búsqueda no decía nada.
 - Por dentro, sin cambios para quien usa Windows: qué archivos soltados se aceptan en la barra
   de medios y en la lista de audios pasó a la parte común (`FileDrops`), y la ventana de
   Windows la usa igual que antes.

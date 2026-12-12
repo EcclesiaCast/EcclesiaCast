@@ -27,6 +27,13 @@ public sealed partial class MainViewModel
     public bool HasYouTubeTools => _platformInfo.IsAvailable(Feature.YouTubeTools);
 
     /// <summary>
+    /// «Buscar actualizaciones…» and «Buscar actualizaciones al abrir» of
+    /// Ayuda: the program looking for a new version (the Mac gets it in batch
+    /// 25). Without it the search would say nothing at all.
+    /// </summary>
+    public bool HasUpdates => _platformInfo.IsAvailable(Feature.Updates);
+
+    /// <summary>
     /// A text written as Windows says its keys («Ctrl+Z», «F3»), as this
     /// computer says them: the same on Windows, ⌘ and the like on a Mac. Only
     /// the words of the program go through it, never a name the person wrote.

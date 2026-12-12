@@ -169,9 +169,13 @@
                 <MenuItem Header="Cargando…" IsEnabled="False"/>
             </MenuItem>
             <MenuItem Header="Guía de uso (en internet)" Tag="{x:Static local:MenuRequest.Guide}"/>
-            <Separator/>
-            <MenuItem Header="Buscar actualizaciones…" Command="{Binding CheckForUpdatesCommand}"/>
+            <!-- Where the program cannot update itself yet (the Mac, until
+                 batch 25) the two rows and their line are not there. -->
+            <Separator IsVisible="{Binding HasUpdates}"/>
+            <MenuItem Header="Buscar actualizaciones…" Command="{Binding CheckForUpdatesCommand}"
+                      IsVisible="{Binding HasUpdates}"/>
             <MenuItem Header="Buscar actualizaciones al abrir" ToggleType="CheckBox"
+                      IsVisible="{Binding HasUpdates}"
                       IsChecked="{Binding CheckForUpdatesOnStartup, Mode=TwoWay}"
                       ToolTip.Tip="Una vez por día, a los pocos segundos de abrir el programa, mira en GitHub si hay una versión nueva. No manda nada tuyo. Nunca interrumpe mientras se proyecta."/>
             <Separator/>

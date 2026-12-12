@@ -138,6 +138,34 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
+    public void Where_the_program_cannot_update_itself_Ayuda_does_not_offer_it()
+    {
+        // The Mac has no updates until batch 25: «Buscar actualizaciones…»
+        // would say «Buscando…» and then nothing.
+        using (var mac = new OpenWindow(mac: true))
+        {
+            var bar = mac.Window.MacMenu!;
+            var ayuda = Top(bar, "Ayuda");
+            bar.Opening(ayuda);
+
+            Assert.False(RowOf(ayuda, "Buscar actualizaciones…").IsVisible);
+            Assert.False(RowOf(ayuda, "Buscar actualizaciones al abrir").IsVisible);
+            Assert.All(WindowRows(mac, "Buscar actualizaciones"), row => Assert.False(row.IsVisible));
+        }
+
+        // Where it can (Windows), they are there as always.
+        using var windows = new OpenWindow();
+        Assert.All(WindowRows(windows, "Buscar actualizaciones"), row => Assert.True(row.IsVisible));
+        Assert.Equal(2, WindowRows(windows, "Buscar actualizaciones").Count);
+    }
+
+    /// <summary>The rows of the window's menu whose words start with <paramref name="start"/>.</summary>
+    private static List<MenuItem> WindowRows(OpenWindow open, string start) =>
+        [.. open.Menu.MenuBar.Items.OfType<MenuItem>()
+            .SelectMany(top => top.Items.OfType<MenuItem>())
+            .Where(row => MacMenuBar.Plain(row.Header).StartsWith(start, StringComparison.Ordinal))];
+
+    [AvaloniaFact]
     public void A_row_up_in_the_bar_does_what_the_row_of_the_window_does()
     {
         using var open = new OpenWindow(mac: true);
