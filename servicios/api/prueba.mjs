@@ -111,6 +111,14 @@ assert.deepEqual(datos.semanas, [
 // fijas, así que «últimas 4 semanas» depende del día en que se corre.
 assert.deepEqual(datos.paises.map((p) => [p.pais, p.nombre, p.instalaciones]),
   [["MX", "México", 1], ["UY", "Uruguay", 1]]);
+// «Última semana»: sólo cuenta a las que avisaron en los últimos 7 días.
+{
+  const reciente = "cccccccccccccccccccccccccccccccc";
+  sqlite.prepare("INSERT INTO uso (dia, instalacion, version, pais) VALUES (?, ?, '1.6.2', 'CL')").run(hoy, reciente);
+  const con = await (await ver("?clave=secreto&formato=json")).json();
+  assert.deepEqual(con.paises.map((p) => [p.pais, p.ultima_semana]).sort(), [["CL", 1], ["MX", 0], ["UY", 0]]);
+  sqlite.prepare("DELETE FROM uso WHERE instalacion = ?").run(reciente);
+}
 // Las filas viejas de versiones de prueba (de antes de rechazarlas) no entran
 // en ninguna tabla: ni semanas, ni nuevas, ni versiones, ni países, ni iglesias.
 {
