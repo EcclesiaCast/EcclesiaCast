@@ -7,8 +7,8 @@ Contexto: [plan-mac-fase-3.md](plan-mac-fase-3.md) («Cosas de Mac (tanda
 22)», el párrafo «Falta para la tanda 22» y lo que dice de ⌘Q) y
 [plan-mac.md](plan-mac.md), secciones 12 y 13 (sólo esas dos tablas).
 
-**Rama:** la de esta sesión, cortada de la rama de este encargo (sale de la
-21c revisada, `claude/tanda-21c-mac-c838f3`). **Tamaño:** mediano, pero con
+**Rama:** la de esta sesión, cortada de `claude/encargo-tanda-22-mac` (la
+21c revisada, `claude/tanda-21c-mac-c838f3`, con este plan). **Tamaño:** mediano, pero con
 dos partes muy distintas. Va en **dos sesiones**:
 
 - **22a** — las teclas y los textos (puntos 1 a 6): todo lo que dice «Ctrl»,
@@ -446,7 +446,7 @@ Para la 22a (Sonnet):
 
 ```text
 Hacé la tanda 22a de la versión de Mac. Hablame siempre en español, simple.
-Tu rama sale de la rama del encargo de la tanda 22 (te la digo yo). Si tu rama salió de main y no tiene commits propios, adelantala hasta esa rama.
+Tu rama sale de claude/encargo-tanda-22-mac. Si tu rama salió de main y no tiene commits propios, adelantala hasta claude/encargo-tanda-22-mac.
 Leé enteros antes de empezar: docs/plan-mac-reglas.md (cumplí todas las reglas), docs/plan-mac-22.md, docs/guia-wpf-a-avalonia.md y docs/plan-mac-fase-3.md.
 Empezá por «Antes de tocar nada» y hacé los puntos 1 a 6 (las teclas y los textos), con sus pruebas y el cierre de la 22a. No hagas la 22b.
 En Windows no puede cambiar nada: ni un texto, ni una tecla.
