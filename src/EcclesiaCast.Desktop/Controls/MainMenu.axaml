@@ -147,7 +147,7 @@
                       ToolTip.Tip="Cuántos segundos tardan en aparecer y desaparecer el logo, los cambios de imagen o video, la pantalla negra y el apagado de la salida."/>
             <MenuItem Header="Controlar desde el celular…" Command="{Binding OpenRemoteCommand}"/>
             <MenuItem Header="Seguir la canción por lo que se escucha (beta)…" Tag="{x:Static local:MenuRequest.Listening}"
-                      IsVisible="{Binding IsListeningAvailable}"
+                      IsVisible="{Binding HasFollowSong}"
                       ToolTip.Tip="El programa escucha el micrófono o la entrada de línea y sugiere o pasa las diapositivas de la canción abierta. Está en prueba."/>
             <Separator/>
             <MenuItem Header="Actualizar la lista de pantallas" Command="{Binding RefreshDisplaysCommand}"/>

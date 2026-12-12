@@ -34,6 +34,13 @@ public sealed partial class MainViewModel
     public bool HasUpdates => _platformInfo.IsAvailable(Feature.Updates);
 
     /// <summary>
+    /// «Seguir la canción por lo que se escucha (beta)…»: turned on by its
+    /// hidden file (<see cref="IsListeningAvailable"/>) and only where this
+    /// system can listen (not the Mac yet), as Ajustes already shows it.
+    /// </summary>
+    public bool HasFollowSong => _platformInfo.IsAvailable(Feature.FollowSong) && IsListeningAvailable;
+
+    /// <summary>
     /// A text written as Windows says its keys («Ctrl+Z», «F3»), as this
     /// computer says them: the same on Windows, ⌘ and the like on a Mac. Only
     /// the words of the program go through it, never a name the person wrote.

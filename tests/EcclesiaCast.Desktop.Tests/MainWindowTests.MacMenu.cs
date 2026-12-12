@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Threading;
+using EcclesiaCast.Core.Diagnostics;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Presentation.Platform;
 
@@ -157,6 +158,25 @@ public sealed partial class MainWindowTests
         using var windows = new OpenWindow();
         Assert.All(WindowRows(windows, "Buscar actualizaciones"), row => Assert.True(row.IsVisible));
         Assert.Equal(2, WindowRows(windows, "Buscar actualizaciones").Count);
+    }
+
+    [AvaloniaFact]
+    public void Seguir_la_cancion_is_offered_only_where_the_system_can_listen()
+    {
+        // Its hidden file is there, but the Mac cannot listen yet: the row
+        // would open a window whose listener does nothing.
+        using (var mac = new OpenWindow(mac: true, hiddenFeature: HiddenFeatures.FollowTheSong))
+        {
+            Assert.True(mac.Vm.IsListeningAvailable);
+            Assert.False(mac.Menu.Row(MenuRequest.Listening)!.IsVisible);
+        }
+
+        using (var windows = new OpenWindow(hiddenFeature: HiddenFeatures.FollowTheSong))
+            Assert.True(windows.Menu.Row(MenuRequest.Listening)!.IsVisible);
+
+        // Without its file, nowhere (as before).
+        using var hidden = new OpenWindow();
+        Assert.False(hidden.Menu.Row(MenuRequest.Listening)!.IsVisible);
     }
 
     /// <summary>The rows of the window's menu whose words start with <paramref name="start"/>.</summary>

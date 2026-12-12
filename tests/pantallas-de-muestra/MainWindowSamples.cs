@@ -334,6 +334,18 @@ internal sealed class MainWindowSamples : IDisposable
     public MainWindowSettings WindowSettings => new(Settings);
 
     /// <summary>
+    /// Turns on a function that is hidden behind its file in the data folder
+    /// (<c>HiddenFeatures</c>, «Seguir la canción»), as a tester would. Before
+    /// <see cref="Build"/>: the program looks once, when it starts.
+    /// </summary>
+    public void TurnOn(string hiddenFeature)
+    {
+        var data = new SamplePaths(_folder).DataFolder;
+        Directory.CreateDirectory(data);
+        File.WriteAllText(Path.Combine(data, hiddenFeature + ".txt"), string.Empty);
+    }
+
+    /// <summary>
     /// The program with <see cref="SongTitle"/> open and its first slide on
     /// the output. <paramref name="split"/> leaves LIVE and PREVIEW as two
     /// boxes (Ver → «LIVE y PREVIEW separados»), as the operator would;

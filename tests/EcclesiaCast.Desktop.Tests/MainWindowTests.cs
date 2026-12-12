@@ -32,7 +32,7 @@ public sealed partial class MainWindowTests
         /// </param>
         public OpenWindow(
             bool split = false, bool video = false, bool songs = true, AvaloniaKeyboardState? keyboard = null,
-            IPlatformInfo? platform = null, bool mac = false)
+            IPlatformInfo? platform = null, bool mac = false, string? hiddenFeature = null)
         {
             if (mac)
             {
@@ -43,6 +43,8 @@ public sealed partial class MainWindowTests
             if (keyboard?.Command == Avalonia.Input.KeyModifiers.Meta)
                 _command = CommandKey.Simulate(Avalonia.Input.KeyModifiers.Meta);
             Sample = new MainWindowSamples(songs);
+            if (hiddenFeature is not null)
+                Sample.TurnOn(hiddenFeature);
             Vm = Sample.Build(split, keyboard, platform);
             if (video)
                 MainWindowSamples.PlayVideo(Vm);
