@@ -108,6 +108,10 @@ public static class Composition
         PlatformServices.Notices = platform.Notices;
         PlatformServices.Paths = platform.Paths;
         PlatformServices.Video = videoEngine;
+        // PDF pages: the Mac's own reader. The Avalonia program on Windows
+        // (only for trying it out) has none and says so when a PDF comes in;
+        // the WPF program keeps its WindowsPdfRenderer.
+        PlatformServices.Documents = MacPdfRenderer.ForThisSystem();
 
         var services = new ServiceCollection();
         services.AddSingleton<IUiDispatcher>(dispatcher);

@@ -1031,7 +1031,7 @@ public sealed partial class MainViewModel
             var name = Path.GetFileNameWithoutExtension(path);
 
             // What this system cannot read is said before asking where its
-            // pages go (on a Mac: no PDF yet, and a deck has to be a PDF).
+            // pages go (on a Mac a deck has to be a PDF first).
             if (DocumentImporter.CannotBringIn(path) is { } why)
             {
                 failure = why;

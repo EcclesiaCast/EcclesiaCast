@@ -281,10 +281,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   actualizaciones al abrir»: la Mac todavía no se actualiza sola, y la búsqueda no decía nada.
   Proyección tampoco muestra «Seguir la canción», aunque esté prendida a mano: en la Mac todavía
   no escucha.
-- En la versión de Mac, al sumar un PDF o una presentación el programa avisa enseguida que
-  todavía no se pueden traer y cómo pasar las páginas a imágenes, en lugar de preguntar dónde
-  ponerlas y después fallar dejando una copia en la carpeta del programa. Una presentación de
-  PowerPoint, cuando la Mac ya lea PDF, pide pasarla a PDF desde PowerPoint o Keynote.
+- En la versión de Mac se pueden sumar PDF, como en Windows: cada página entra como una imagen
+  nítida (4K), en la pestaña que elijas, y «Volver a importar en alta calidad…» también
+  funciona. Las páginas las dibuja el lector de PDF que ya trae la Mac (el mismo de Vista
+  Previa), sin instalar nada. Un PDF con contraseña para abrirlo avisa que hay que guardarlo
+  sin ella desde Vista Previa.
+- En la versión de Mac, una presentación de PowerPoint avisa enseguida que hay que pasarla a
+  PDF desde PowerPoint o Keynote (Archivo → Exportar → PDF), en lugar de preguntar dónde poner
+  las páginas y después fallar dejando una copia en la carpeta del programa.
 - En la versión de Mac, los textos ya no le dicen «PC» a la computadora: «Modo de bajo
   rendimiento», «el nombre de la Mac» en el control desde el celular y «al reiniciar la Mac»
   en la salida para OBS.
