@@ -534,7 +534,10 @@ y ⌘ + clic; y cómo se ve «⌘1» en la barra de menú de arriba. De la tanda
 arriba de la pantalla (todas las filas, sus atajos y tildes; que ⌘1 o ⌘K no se hagan dos
 veces, por el menú y por la ventana), ⌘Q y «Salir» del Dock preguntan como cerrar la ventana,
 apagar la Mac con el programa abierto no frena, una segunda copia abierta desde la terminal
-trae al frente la primera, el clic en el Dock con la ventana minimizada. Arrastrar desde
+trae al frente la primera (macOS 14 en adelante puede no dejar que un programa traiga a otro
+al frente), restaurar una copia de seguridad y que el programa vuelva a abrirse solo (la copia
+nueva espera 1,5 segundos a que se suelte la traba de la carpeta), el clic en el Dock con la
+ventana minimizada. Arrastrar desde
 Finder a la barra de medios y a la lista de audios. Que no se frene con otro
 programa adelante. Que no se duerma en un culto de dos horas. Rendimiento con
 video 1080p y 4K.

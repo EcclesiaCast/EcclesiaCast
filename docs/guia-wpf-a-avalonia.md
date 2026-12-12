@@ -999,6 +999,15 @@ nuevos: `SystemTexts.MacQuitRow` y `SystemTexts.AlreadyOpen`. Lo aprendido:
   saber si la ventana marcó el borde, una marca propia (`IsMediaDropLit`).
 - **Los pasos de un tutorial que abren un menú de arriba** se muestran en la
   Mac sin abrir ni iluminar (`TourParts.MenuBarParts`, en `ForSystem`).
+- (Revisión) **La luz del recorrido se desliza con un reloj de verdad** (un
+  tercio de segundo): una foto sacada enseguida la agarra a mitad de camino y
+  cambia de una corrida a otra. La prueba espera a que llegue
+  (`WelcomeTourOverlay.IsGliding`). En el banco cambian solas, sin que sea un
+  error: `ayuda-formato-biblia` (la barra de desplazamiento), `medio-imagen` y
+  `medio-video` (el calendario muestra el día de hoy), y las de la ventana
+  principal de Windows según qué pruebas corrieron antes en el mismo proceso
+  (el suavizado de la letra del LIVE). Para comparar dos ramas byte a byte,
+  dibujar cada imagen sola (`--filter` con el nombre de la prueba).
 
 **Falta, y lo necesita la primera tanda que lo use:**
 
