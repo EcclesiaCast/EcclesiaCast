@@ -1030,6 +1030,14 @@ public sealed partial class MainViewModel
             var path = paths[n];
             var name = Path.GetFileNameWithoutExtension(path);
 
+            // What this system cannot read is said before asking where its
+            // pages go (on a Mac: no PDF yet, and a deck has to be a PDF).
+            if (DocumentImporter.CannotBringIn(path) is { } why)
+            {
+                failure = why;
+                continue;
+            }
+
             // A document is best kept in a tab of its own, opened as a
             // presentation: its pages then work in the central grid like a
             // song does. The other way leaves them in the tab that is open.

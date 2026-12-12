@@ -281,6 +281,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   actualizaciones al abrir»: la Mac todavía no se actualiza sola, y la búsqueda no decía nada.
   Proyección tampoco muestra «Seguir la canción», aunque esté prendida a mano: en la Mac todavía
   no escucha.
+- En la versión de Mac, al sumar un PDF o una presentación el programa avisa enseguida que
+  todavía no se pueden traer y cómo pasar las páginas a imágenes, en lugar de preguntar dónde
+  ponerlas y después fallar dejando una copia en la carpeta del programa. Una presentación de
+  PowerPoint, cuando la Mac ya lea PDF, pide pasarla a PDF desde PowerPoint o Keynote.
 - Por dentro, sin cambios para quien usa Windows: qué archivos soltados se aceptan en la barra
   de medios y en la lista de audios pasó a la parte común (`FileDrops`), y la ventana de
   Windows la usa igual que antes.

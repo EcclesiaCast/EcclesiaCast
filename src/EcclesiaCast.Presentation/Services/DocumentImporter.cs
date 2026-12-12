@@ -27,6 +27,34 @@ public static class DocumentImporter
         Path.GetExtension(path).ToLowerInvariant() is ".pdf" or ".pptx" or ".ppt";
 
     /// <summary>
+    /// Said when nothing on this system draws the pages of a PDF (the Mac,
+    /// until it has its own; Windows always has one).
+    /// </summary>
+    public const string NoDocumentsHere =
+        "En la versión de Mac todavía no se pueden traer PDF ni presentaciones. Mientras tanto, "
+        + "guardá cada página como imagen (PowerPoint, Keynote y Vista Previa lo hacen desde "
+        + "Archivo → Exportar) y sumá esas imágenes.";
+
+    /// <summary>Said for a deck where nothing converts it (a Mac has no PowerPoint to drive).</summary>
+    public const string DeckAsPdf =
+        "En la Mac, una presentación de PowerPoint hay que pasarla a PDF: abrila en PowerPoint o "
+        + "Keynote, Archivo → Exportar → PDF, y cargá ese archivo.";
+
+    /// <summary>
+    /// Why this system cannot bring <paramref name="path"/> in, or null when
+    /// it can. Asked before anything is copied or the operator is asked where
+    /// the pages go. On Windows both pieces are always there: always null.
+    /// </summary>
+    public static string? CannotBringIn(string path)
+    {
+        if (PlatformServices.Documents is null)
+            return NoDocumentsHere;
+        if (Path.GetExtension(path).ToLowerInvariant() is ".pptx" or ".ppt" && PlatformServices.Decks is null)
+            return DeckAsPdf;
+        return null;
+    }
+
+    /// <summary>
     /// The long edge, in pixels, pages are drawn at: 4K. The output is 1920
     /// wide, so this leaves room to zoom in on a page (the Encuadre) and still
     /// have real detail, instead of enlarging a screen-sized copy.
@@ -43,6 +71,10 @@ public static class DocumentImporter
     /// </summary>
     public static async Task<DocumentPages> ImportAsync(string path, int longEdge = PageLongEdge)
     {
+        // Nothing is copied into the data folder for a document this system cannot read.
+        if (CannotBringIn(path) is { } why)
+            return new DocumentPages([], why);
+
         try
         {
             var folder = Path.Combine(Root, Guid.NewGuid().ToString("N"));
@@ -91,6 +123,10 @@ public static class DocumentImporter
     public static async Task<DocumentPages> ReimportAsync(
         string pagePath, string? source = null, int longEdge = PageLongEdge)
     {
+        // Pages brought from Windows (a backup) cannot be drawn again where nothing reads a PDF.
+        if (CannotBringIn(source ?? pagePath) is { } why)
+            return new DocumentPages([], why);
+
         try
         {
             var folder = Path.GetDirectoryName(pagePath);
