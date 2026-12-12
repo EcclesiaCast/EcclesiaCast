@@ -2582,6 +2582,7 @@
                                 </Style>
                             </Border.Style>
                             <controls:ProjectedView x:Name="LiveView"
+                                                    MirrorsOutputTransitions="True"
                                                     Slide="{Binding Projection.Slide}"
                                                     Cursor="IBeam"
                                                     PreviewMouseLeftButtonDown="LiveView_PreviewMouseLeftButtonDown"
