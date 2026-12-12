@@ -6,6 +6,8 @@ using Avalonia.Threading;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
@@ -30,8 +32,18 @@ public sealed partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
-            desktop.MainWindow = Open();
+            var main = Open();
+            desktop.MainWindow = main;
             desktop.Exit += (_, _) => ShutDown();
+            // ⌘Q and «Salir» of the Mac's Dock come as a request to end the
+            // program, which would close every window without asking: they
+            // close the operator's window instead, as its ✕ does. The system
+            // shutting down is never held up.
+            desktop.ShutdownRequested += (_, e) =>
+            {
+                if (main.HoldQuit(SystemEnding.Of(e)))
+                    e.Cancel = true;
+            };
         }
 
         base.OnFrameworkInitializationCompleted();

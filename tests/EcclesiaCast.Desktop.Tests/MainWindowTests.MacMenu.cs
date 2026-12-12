@@ -202,6 +202,59 @@ public sealed partial class MainWindowTests
         Assert.Contains(RowsOf(Top(bar, "Proyección").Menu!), r => r.Header == "Cuenta regresiva…");
     }
 
+    /// <summary>
+    /// ⌘Q or «Salir» of the Dock (a request to end the program, batch 22b,
+    /// point 8): it asks once, a second one while it asks opens nothing more,
+    /// and then the window closes.
+    /// </summary>
+    [AvaloniaFact]
+    public void Quitting_the_program_asks_like_closing_the_window_and_only_once()
+    {
+        using var open = new OpenWindow(mac: true);
+        var dialogs = new RecordingDialogs();
+        open.Window.AttachDialogs(dialogs);
+        var closed = false;
+        open.Window.Closed += (_, _) => closed = true;
+        bool? heldWhileAsking = null;
+        dialogs.WhileAsking = () => heldWhileAsking = open.Window.HoldQuit(systemEnding: false);
+
+        var held = open.Window.HoldQuit(systemEnding: false);
+        Assert.True(held);
+        Assert.False(closed);
+
+        Dispatcher.UIThread.RunJobs();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.True(heldWhileAsking);
+        Assert.Equal(new[] { "Al cerrar" }, dialogs.Asked);
+        Assert.True(closed);
+        // Once closed, it no longer holds anything up.
+        Assert.False(open.Window.HoldQuit(systemEnding: false));
+    }
+
+    [AvaloniaFact]
+    public void The_system_shutting_down_is_not_held_and_nobody_is_asked()
+    {
+        using var open = new OpenWindow(mac: true);
+        var dialogs = new RecordingDialogs();
+        open.Window.AttachDialogs(dialogs);
+
+        Assert.False(open.Window.HoldQuit(systemEnding: true));
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Empty(dialogs.Asked);
+        Assert.True(open.Window.IsVisible);
+    }
+
+    [AvaloniaFact]
+    public void Avalonia_still_says_whether_the_system_is_ending()
+    {
+        // If an update of Avalonia takes it away, every request would count as
+        // the system ending (never held up) and the Dock's «Salir» would not ask.
+        Assert.True(Services.SystemEnding.CanTell);
+        Assert.False(Services.SystemEnding.Of(new Avalonia.Controls.ApplicationLifetimes.ShutdownRequestedEventArgs()));
+    }
+
     [AvaloniaFact]
     public void While_a_dialog_waits_the_program_s_menu_takes_nothing()
     {

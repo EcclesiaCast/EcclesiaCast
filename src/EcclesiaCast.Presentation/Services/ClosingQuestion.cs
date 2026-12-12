@@ -13,6 +13,19 @@ public enum ClosingStep
     Wait,
 }
 
+/// <summary>What the program does with a request to end it that does not come from its main window.</summary>
+public enum QuitStep
+{
+    /// <summary>Let it end now (the system is shutting down).</summary>
+    Let,
+
+    /// <summary>Hold it, and close the main window as the operator would: it asks first when it is time.</summary>
+    CloseTheWindow,
+
+    /// <summary>Hold it and do nothing: a dialog is waiting for an answer.</summary>
+    Ignore,
+}
+
 /// <summary>
 /// The question before the main window closes (the comments, when it is
 /// their turn), for a window that cannot wait inside its own Closing: it
@@ -35,6 +48,20 @@ public sealed class ClosingQuestion
 
         _asking = true;
         return ClosingStep.AskFirst;
+    }
+
+    /// <summary>
+    /// The program was asked to end from outside the main window: ⌘Q, «Salir»
+    /// of the Mac's Dock, or the system shutting down or logging out. Only the
+    /// system ending goes straight through (it is never held up); anything
+    /// else does what closing the window does, question included, and while a
+    /// dialog is waiting for an answer it is left alone, as a Mac does.
+    /// </summary>
+    public static QuitStep QuitRequested(bool systemEnding, bool dialogWaiting)
+    {
+        if (systemEnding)
+            return QuitStep.Let;
+        return dialogWaiting ? QuitStep.Ignore : QuitStep.CloseTheWindow;
     }
 
     /// <summary>The question was answered (or there was nothing to ask): the next request closes.</summary>

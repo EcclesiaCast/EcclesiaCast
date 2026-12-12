@@ -266,6 +266,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   las mismas filas que en Windows. «Acerca de EcclesiaCast», «Ajustes…» (⌘,) y «Salir de
   EcclesiaCast» (⌘Q) están en el primer menú, el del programa. Los tutoriales que hablan de un
   menú muestran su tarjeta sin abrirlo.
+- En la versión de Mac, ⌘Q y «Salir» del Dock hacen lo mismo que cerrar la ventana: si toca,
+  preguntan primero, y después el programa se cierra. Mientras una ventana espera una
+  respuesta no hacen nada. Cuando la Mac se apaga, el programa se cierra sin preguntar.
 - Por dentro, sin cambios para quien usa Windows: el nombre de cada tecla según el sistema
   vive en un solo lugar (`KeyNames`), con pruebas, y las ventanas de Windows no cambian ni un
   texto ni una tecla.

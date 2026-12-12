@@ -38,6 +38,30 @@ public sealed partial class MainWindow
         }
     }
 
+    /// <summary>
+    /// The program was asked to end from outside this window (⌘Q, «Salir» of
+    /// the Dock, the system shutting down): true when it has to wait. Unless
+    /// the system is ending, the window closes as if the operator closed it,
+    /// so the same question comes first and the program ends after it (what
+    /// to do is <see cref="ClosingQuestion.QuitRequested"/>'s).
+    /// </summary>
+    public bool HoldQuit(bool systemEnding)
+    {
+        if (_isClosed)
+            return false;
+
+        switch (ClosingQuestion.QuitRequested(systemEnding, Modal.IsRunning))
+        {
+            case QuitStep.Let:
+                return false;
+            case QuitStep.CloseTheWindow:
+                Dispatcher.UIThread.Post(Close);
+                return true;
+            default:
+                return true;
+        }
+    }
+
     private void AskThenClose()
     {
         try
