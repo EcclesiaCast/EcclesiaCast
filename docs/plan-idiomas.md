@@ -104,6 +104,51 @@ Escrito el 10/12/2026. **Aprobado por Alexis el 11/12/2026.** Va metido entre la
 - **Página web en otros idiomas:** no entra en estas tandas. Si se quiere, es
   una tanda aparte sobre `sitio/`, después de la I8.
 
+## 5b. Dónde quedan textos escritos a mano (para la I1)
+
+Medido en la tanda 23 (12/12/2026), sobre la rama de la 23, **sin sacar
+nada**. El número es aproximado: renglones con un texto para la gente (en los
+`.axaml`, atributos como `Text`, `Content`, `Header`, `ToolTip.Tip`, `Title`
+que no son un enlace; en los `.cs`, textos entre comillas con palabras en
+español, sin contar los del registro, los comentarios ni las excepciones
+internas). Sirve para la lista de excepciones inicial de la prueba de «textos
+sueltos» (§3) y para repartir el trabajo. Total: unos **1.175** renglones en
+49 `.axaml` de `Desktop`, **unos 30** en 18 `.cs` de `Desktop` y unos
+**1.040** en 83 `.cs` de `Presentation`.
+
+**Desktop, pantallas (`.axaml`) — I4, I5 e I6:**
+
+| Tanda | Archivos (renglones) |
+|---|---|
+| I4 (diálogos simples, Biblia y canciones) | `SettingsWindow` (48), `SongEditorWindow` (19), `BibleFormatHelpWindow` (18), `SongImportWindow` (16), `FeedbackWindow` (14), `CountdownWindow` (14), `TransitionsWindow` (12), `AboutWindow` (12), `WebSongSearchWindow` (9), `BibleImportWindow` (9), `TrashWindow` (7), `BiblePackageWindow` (5), `SplashWindow` (4), `QuickTextWindow` (4), `GlobalSearchWindow` (4), `TextPromptWindow` (3), `LightCopyWindow` (3), `YouTubeDownloadWindow` (2), `NoticeWindow` (2), `ChoiceWindow` (2), `Controls/NumericField` (3) |
+| I5 (diseño, remoto y transmisión) | `ThemeManagerWindow` (153), `BroadcastStyleWindow` (77), `SongDesignerWindow` (74), `MediaInspectorWindow` (68), `NamePlateDesignerWindow` (63), `LogoManagerWindow` (53), `StageDesignerWindow` (29), `MediaTabRuleWindow` (22), `BroadcastWindow` (18), `RemoteControlWindow` (13), `ColorPickerWindow` (13), `PixabayWindow` (12) |
+| I6 (ventana principal y recorrido) | `MainWindow` (91), `Controls/MainMenu` (88), `BibleTab` (35), `PlatesTab` (29), `TimesTab` (24), `SlidesBlock` (20), `SongsTab` (18), `MusicTab` (18), `MediaBar` (16), `OverlayTab` (10), `NotesTab` (6), `PlaylistBlock` (5), `WelcomeTourOverlay` (3), `QuickTextTab` (3), `HighlightTab` (3), `SlideView` (1) |
+
+Ojo: muchos ya van envueltos en `{controls:Keys '…'}` (tanda 22a). La I1 tiene
+que decidir cómo convive esa extensión con la de textos (`{t:T …}`): lo más
+simple es que la de textos devuelva el texto ya pasado por `KeyNames`.
+
+**Desktop, código (`.cs`) — I6, salvo lo marcado:** `Composition.cs` (9: los
+nombres de las funciones que faltan), `Controls/TutorialPicture.cs` (5),
+`Views/StageWindow.cs` (2), `Views/OutputWindow.cs` (2),
+`Views/MainWindow.Layout.cs` (2), `Services/NotOnMacYet.cs` (2: «Esto todavía
+no está en la versión de Mac»), y uno en `WebSongSearchWindow.axaml.cs`,
+`SplashWindow.axaml.cs`, `SongDesignerWindow.axaml.cs`,
+`NoticeWindow.axaml.cs`, `MainWindow.axaml.cs`, `FullScreenWindow.cs`,
+`AboutWindow.axaml.cs`, `Services/VideoReport.cs`,
+`Platform/AvaloniaServices.cs`, `Platform/AvaloniaDisplayProvider.cs`
+(«Pantalla 2 · 1920×1080»), `Controls/StageBoxView.cs` y `App.axaml.cs`.
+
+**Presentation — I2 (ViewModels) e I3 (servicios y `Remote/`):**
+
+| Tanda | Archivos (renglones) |
+|---|---|
+| I2, `MainViewModel.*` | `.Media` (73), `.Songs` (48), `.Bible` (32), `.YouTube` (29), `.Web` (26), `.Projection` (25), `.Playlist` (25), `.Audio` (24), `.YouTubeMusic` (23), `.NamePlates` (21), `.BiblePackages` (21), `.Window` (20), `.BibleDownload` (19), `.WebImages` (18), `.BibleBackground` (18), `.SongTools` (17), `.Listening` (16), `.Search` (13), `.BundledBackgrounds` (12), `.Stage` (11), `.Presentation` (10), `.SongBackground` (9), `.Pixabay` (9), `.Remote` (8), `.Timing` (6), `.BackgroundSound` (4), `.Updates` (3), `.Logos` (3), y 2 en `MainViewModel`, `.VerseSplit`, `.Themes`, `.NewVideoFit` |
+| I2, otros ViewModels | `SongImportViewModel` (52), `ThemeManagerViewModel` (49), `MediaMenus` (34), `WebSongSearchViewModel` (21), `StageDesignerViewModel` (18), `LibraryMenus` (15), `FeedbackViewModel` (13), `BroadcastStyleViewModel` (13), `PixabayViewModel` (11), `RemoteControlViewModel` (9), `LogoManagerViewModel` (9), `BroadcastPagesViewModel` (8), `YouTubeDownloadViewModel` (7), `TrashViewModel` (7), `BibleFormatHelpViewModel` (7), `SongEditorViewModel` (6), `SlideMenus` (6), `TopBarMenus` (5), `SlideItemViewModel` (5), `NamePlateDesignerViewModel` (5), `MediaInspectorViewModel` (5), `LightCopyViewModel` (4), `FramingGestures` (3), y 1 o 2 en `NamePlateMenus`, `MediaTabRuleForm`, `GlobalSearchViewModel`, `CountdownViewModel`, `BiblePackageViewModel`, `BibleImportViewModel`, `SongDesignerViewModel`, `SettingsViewModel` |
+| I3, servicios | `Services/BackupDialog` (25), `YtDlp` (16), `DocumentImporter` (14), `YtDlp.Music` (12), `BiblePackageDialog` (11), `ToolInstaller` (10), `MainLayout` (7), `SongSaver` (6), `LightVideoCache` (3), `VlcAudioPlayer` (2), `RangedHttpStream`, `PlayerSound`, `ICountdownDialog` (1) |
+| I3, `Remote/` y `Rendering/` | `Remote/RemoteControlServer` (8), `Remote/RemotePage` (6: la página del celular, §4), `Rendering/StageBoxText` (10: lo que dicen los recuadros del escenario, «SIGUIENTE») |
+| No se traducen así | `Platform/KeyNames` (13) y `Platform/SystemTexts` (12): son textos por sistema y cada idioma necesita los suyos (I7); `Rendering/RenderCase` (2) es del banco de pruebas; `Platform/PlatformServices` (1) es un error interno |
+
 ## 6. Fechas estimadas
 
 Con el ritmo medido (3 o 4 tandas por semana) y la fase 3 todavía abierta
