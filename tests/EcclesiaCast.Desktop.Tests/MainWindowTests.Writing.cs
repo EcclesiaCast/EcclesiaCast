@@ -35,6 +35,13 @@ public sealed partial class MainWindowTests
         return box;
     }
 
+    /// <summary>
+    /// The key of Ctrl+Enter in these boxes: their bindings are written per
+    /// system (OnPlatform), so on a real Mac it is ⌘ even in the tests.
+    /// </summary>
+    private static RawInputModifiers SystemCommand =>
+        OperatingSystem.IsMacOS() ? RawInputModifiers.Meta : RawInputModifiers.Control;
+
     private static void Type(OpenWindow open, string words)
     {
         open.Window.KeyTextInput(words);
@@ -72,7 +79,7 @@ public sealed partial class MainWindowTests
         Assert.Equal("Reunión" + Environment.NewLine + "a las 20", open.Vm.QuickText);
         Assert.DoesNotContain("Reunión", open.Vm.Projection.Slide?.MainText ?? string.Empty);
 
-        Press(open, PhysicalKey.Enter, RawInputModifiers.Control);
+        Press(open, PhysicalKey.Enter, SystemCommand);
 
         Assert.StartsWith("Reunión", open.Vm.Projection.Slide!.MainText);
         Assert.Equal("Reunión" + Environment.NewLine + "a las 20", box.Text);
@@ -114,7 +121,7 @@ public sealed partial class MainWindowTests
 
         Focused(InTool<TextBox>(open, "OverlayBody", "OverlayTextBox"));
         Type(open, "Luces prendidas");
-        Press(open, PhysicalKey.Enter, RawInputModifiers.Control);
+        Press(open, PhysicalKey.Enter, SystemCommand);
 
         Assert.True(open.Vm.IsOverlayActive);
         Assert.Equal("Luces prendidas", open.Vm.Projection.Overlay);
@@ -136,7 +143,7 @@ public sealed partial class MainWindowTests
 
         Focused(InTool<TextBox>(open, "NotesBody", "StageNotesBox"));
         Type(open, "El coro dos veces");
-        Press(open, PhysicalKey.Enter, RawInputModifiers.Control);
+        Press(open, PhysicalKey.Enter, SystemCommand);
 
         Assert.True(open.Vm.IsStageNotesActive);
         Assert.Contains("lit", show.Classes);

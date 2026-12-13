@@ -214,7 +214,8 @@ public sealed partial class MainWindowTests
                 var step = steps[i];
                 var where = $"{tutorial.Id} paso {i + 1} «{step.Title}»";
                 Assert.True(tour.IsRunning, where);
-                Assert.Same(step, tour.Step);
+                // Equal, not the same object: on a Mac each asking rewords the steps anew.
+                Assert.Equal(step, tour.Step);
                 Assert.Equal($"{i + 1} de {steps.Count}", CardText(open, "StepCount"));
 
                 if (step.Target is { } target)

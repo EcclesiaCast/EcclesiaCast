@@ -287,7 +287,8 @@ public sealed partial class DialogKeyTests
         var (x, y, width, height) = (vm.BoxX, vm.BoxY, vm.BoxWidth, vm.BoxHeight);
         FocusOn(box);
 
-        var command = OperatingSystem.IsMacOS() ? RawInputModifiers.Meta : RawInputModifiers.Control;
+        // What the window itself asks: the headless screen says Ctrl even on a Mac.
+        var command = CommandKey.IsMac ? RawInputModifiers.Meta : RawInputModifiers.Control;
         Press(window, key, fine ? command : RawInputModifiers.None);
 
         Assert.Equal((x + dx, y + dy, width, height), (vm.BoxX, vm.BoxY, vm.BoxWidth, vm.BoxHeight));
