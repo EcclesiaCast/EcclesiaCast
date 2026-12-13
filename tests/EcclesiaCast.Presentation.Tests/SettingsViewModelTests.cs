@@ -26,7 +26,7 @@ public sealed class SettingsViewModelTests : IDisposable
     }
 
     private SettingsViewModel Create(PlatformSystem system, bool everything) =>
-        new(_world.Build(), new Info(system, everything));
+        new(_world.Build(), new Info(system, everything), _world.Settings);
 
     [Fact]
     public void On_windows_the_texts_and_sections_are_the_usual_ones()
@@ -65,6 +65,28 @@ public sealed class SettingsViewModelTests : IDisposable
         settings.PickNewVideoColor(new Colors(picked));
 
         Assert.Equal(expected ?? before, settings.Main.NewVideoFitColor);
+    }
+
+    /// <summary>
+    /// The language is in Spanish while nothing is chosen; choosing one saves
+    /// it and waits for the next opening.
+    /// </summary>
+    [Fact]
+    public void The_chosen_language_is_saved_for_the_next_opening()
+    {
+        var settings = Create(PlatformSystem.Mac, everything: false);
+        Assert.Equal("es", settings.Language.Code);
+        Assert.False(settings.LanguageWaitsForRestart);
+
+        settings.Language = settings.Languages.Single(l => l.Code == "it");
+
+        Assert.Equal("it", _world.Settings.Get(Strings.UiLanguage.SettingKey));
+        Assert.Equal("it", settings.Language.Code);
+        Assert.True(settings.LanguageWaitsForRestart);
+        Assert.Equal("es", Strings.UiLanguage.Current);
+
+        settings.Language = settings.Languages[0];
+        Assert.False(settings.LanguageWaitsForRestart);
     }
 
     [Fact]

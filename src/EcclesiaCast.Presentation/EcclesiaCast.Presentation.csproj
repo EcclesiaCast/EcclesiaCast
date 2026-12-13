@@ -22,6 +22,24 @@
     <InternalsVisibleTo Include="EcclesiaCast.Presentation.Tests" />
   </ItemGroup>
 
+  <!-- The texts of the program (docs/plan-idiomas.md, section 3). Spanish is
+       the base, inside this assembly; every other language is a satellite
+       folder (pt-BR/, en/, it/, and qps-ploc/ for the pseudo-language). The
+       class Textos is written by the build from Textos.resx: one property per
+       key, with the dots turned into «_» (Textos.Ajustes_General_Idioma). -->
+  <PropertyGroup>
+    <NeutralLanguage>es</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Strings\Textos.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>EcclesiaCast.Presentation.Strings</StronglyTypedNamespace>
+      <StronglyTypedClassName>Textos</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Textos.Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\EcclesiaCast.Core\EcclesiaCast.Core.csproj" />
     <ProjectReference Include="..\EcclesiaCast.Data\EcclesiaCast.Data.csproj" />

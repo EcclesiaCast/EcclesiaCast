@@ -42,6 +42,11 @@ public sealed partial class SettingsWindow : Window
         LearningRadio.IsChecked = !uiMode.IsAdvanced;
         AdvancedRadio.IsChecked = uiMode.IsAdvanced;
 
+        LanguageList.ItemsSource = viewModel.Languages;
+        LanguageList.SelectedItem = viewModel.Language;
+        LanguageRestart.IsVisible = viewModel.LanguageWaitsForRestart;
+        LanguageList.SelectionChanged += Language_Changed;
+
         AddHandler(KeyDownEvent, Enter_KeyDown, RoutingStrategies.Tunnel);
     }
 
@@ -57,6 +62,16 @@ public sealed partial class SettingsWindow : Window
 
         e.Handled = true;
         Close();
+    }
+
+    /// <summary>The language is saved for the next opening; a note says so.</summary>
+    private void Language_Changed(object? sender, SelectionChangedEventArgs e)
+    {
+        if (LanguageList.SelectedItem is not Presentation.Strings.UiLanguageOption chosen)
+            return;
+
+        _viewModel.Language = chosen;
+        LanguageRestart.IsVisible = _viewModel.LanguageWaitsForRestart;
     }
 
     private void Close_Click(object? sender, RoutedEventArgs e) => Close();

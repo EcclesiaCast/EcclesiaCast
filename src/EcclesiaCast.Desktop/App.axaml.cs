@@ -91,6 +91,10 @@ public sealed partial class App : Application
 
         var dbPath = Composition.PrepareLibrary(platform.Paths.DataFolder);
         _services = Composition.Build(platform, dbPath);
+        // The language of the program, before any view model or window
+        // writes a text (the loading screen above is still in Spanish).
+        Presentation.Strings.UiLanguage.ApplyAtStart(
+            _services.GetRequiredService<EcclesiaCast.Core.Abstractions.ISettingsStore>());
         var vm = _services.GetRequiredService<MainViewModel>();
         Composition.Start(_services);
 

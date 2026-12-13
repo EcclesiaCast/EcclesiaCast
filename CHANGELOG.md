@@ -306,6 +306,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Por dentro, sin cambios para quien usa Windows: el nombre de cada tecla según el sistema
   vive en un solo lugar (`KeyNames`), con pruebas, y las ventanas de Windows no cambian ni un
   texto ni una tecla.
+- En la versión de Mac, Ajustes tiene una sección nueva, «General», para elegir el idioma del
+  programa: español, português (Brasil), English o italiano. La primera vez usa el de la
+  computadora; el cambio se ve la próxima vez que se abre el programa. Lo que se proyecta no
+  cambia. Por ahora casi todo sigue en español: los textos se van pasando en las próximas tandas.
+- Por dentro, sin cambios para quien usa Windows: la base de los idiomas (archivos de textos
+  por idioma, un pseudo-idioma para encontrar textos cortados y una prueba que no deja escribir
+  textos nuevos a mano en las pantallas de Mac).
 
 ## [1.5.0] - 2026-11-26
 

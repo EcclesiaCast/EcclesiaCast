@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The pseudo-language: made by TextFileTests from Textos.resx. Never edit it by hand. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Ajustes.General" xml:space="preserve">
+    <value>[Ĝëñëŕãľ ~~~]</value>
+  </data>
+  <data name="Ajustes.General.Idioma" xml:space="preserve">
+    <value>[Ïđïõmã đëľ pŕõĝŕãmã ~~~~~~]</value>
+  </data>
+  <data name="Ajustes.General.IdiomaAyuda" xml:space="preserve">
+    <value>[Ľã pŕïmëŕã vëž, ëľ pŕõĝŕãmã üšã ëľ ïđïõmã đë ľã çõmpüţãđõŕã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.General.IdiomaExplicacion" xml:space="preserve">
+    <value>[Ëľ ïđïõmã đë ľõš mëñúš, ľõš ƀõţõñëš ý ľõš ãvïšõš. Ľõ qüë šë pŕõýëçţã (ľãš ľëţŕãš ý ľãš Ɓïƀľïãš) ñõ çãmƀïã: šãľë ţãľ çõmõ ëšţá ëšçŕïţõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.General.IdiomaReiniciar" xml:space="preserve">
+    <value>[Ľïšţõ. Ëľ pŕõĝŕãmã šë vã ã vëŕ ëñ ëšţë ïđïõmã ľã pŕóẋïmã vëž qüë ľõ ãƀŕãš; ñõ ĥãçë fãľţã çëŕŕãŕľõ ãĥõŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+</root>

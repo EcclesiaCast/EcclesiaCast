@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Italian. The same keys as Textos.resx; a missing one shows the Spanish text. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Ajustes.General" xml:space="preserve">
+    <value>Generale</value>
+  </data>
+  <data name="Ajustes.General.Idioma" xml:space="preserve">
+    <value>Lingua del programma</value>
+  </data>
+  <data name="Ajustes.General.IdiomaAyuda" xml:space="preserve">
+    <value>La prima volta, il programma usa la lingua del computer</value>
+  </data>
+  <data name="Ajustes.General.IdiomaExplicacion" xml:space="preserve">
+    <value>La lingua dei menu, dei pulsanti e degli avvisi. Ciò che si proietta (i testi dei canti e le Bibbie) non cambia: appare così com'è scritto.</value>
+  </data>
+  <data name="Ajustes.General.IdiomaReiniciar" xml:space="preserve">
+    <value>Fatto. Il programma apparirà in questa lingua la prossima volta che lo apri; non serve chiuderlo adesso.</value>
+  </data>
+</root>

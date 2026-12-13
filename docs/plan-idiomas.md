@@ -40,7 +40,7 @@ Escrito el 10/12/2026. **Aprobado por Alexis el 11/12/2026.** Va metido entre la
 
 | Tanda | Cuándo | Objetivo | Modelo | Tam. |
 |---|---|---|---|---|
-| **I1** | Después de la 23, antes de la 24 | La base (§3) y la regla nueva en `plan-mac-reglas.md`: ningún texto escrito a mano en `Desktop` ni en `Presentation` | Opus | M |
+| **I1** ✅ 13/12 | Después de la 23, antes de la 24 | La base (§3) y la regla nueva en `plan-mac-reglas.md`: ningún texto escrito a mano en `Desktop` ni en `Presentation` | Opus | M |
 | **I2** | Fase 5, entre la 28 y la 29 | Sacar los textos de `Presentation`: ViewModels | Sonnet | G |
 | **I3** | Fase 5 | Sacar los textos de `Presentation` (servicios, `Remote/`), `Core`, `Data` y `Platform.*` | Sonnet | M |
 | **I4** | Fase 5 | Pantallas: diálogos simples, Biblia y canciones (los grupos de las tandas 15 y 16) | Sonnet | M |
@@ -80,6 +80,32 @@ Escrito el 10/12/2026. **Aprobado por Alexis el 11/12/2026.** Va metido entre la
      cada tanda.
   3. **Pseudo-idioma** (`[Ẽñţřãŕ ţëẋţõ ~~~]`, 30 % más largo): dibuja cada
      pantalla con él para ver textos cortados o que quedaron sin sacar.
+
+### Cómo quedó la I1 (13/12/2026, rama `claude/tanda-i1-mac-idiomas`, sobre la 23b)
+
+- **Textos:** `Presentation/Strings/Textos.resx` y uno por idioma; la clase
+  `Textos` la escribe el build (`Textos.Ajustes_General_Idioma`). El español
+  va dentro del programa; cada idioma es una carpeta aparte (`pt-BR/`, `en/`,
+  `it/`, `qps-ploc/`). Una clave que no existe se ve como ⟦clave⟧.
+- **Pantallas:** `{t:T clave}` (`Desktop/Texts/TExtension.cs`). Ya pasa el
+  texto por `KeyNames`, así que reemplaza a `{controls:Keys …}` cuando el
+  texto se saca; la prueba que compara con WPF lee `{t:T …}` como su texto en
+  español.
+- **Idioma:** Ajustes → **General** (sección nueva, la primera). Se guarda en
+  el ajuste `ui.language`; si no hay, el del sistema (cualquier portugués es
+  el de Brasil); si no, español. Se aplica al abrir, después de preparar la
+  biblioteca y antes de la ventana principal: **la pantalla de carga sale
+  antes y queda en el idioma del sistema** (la I4 puede moverla o dejarla sin
+  texto). Sólo cambia el idioma de los textos; fechas y números siguen al
+  sistema (eso se revisa en la I7).
+- **Pruebas:** `TextFileTests` (claves en todos los idiomas, con aviso si
+  falta una; pseudo-idioma al día), `LooseTextTests` (la lista
+  `tests/EcclesiaCast.Desktop.Tests/textos-sueltos.txt`: **2.388 renglones en
+  150 archivos** al empezar) y `LanguageSettingsTests` (elegir, guardar, abrir
+  en portugués, y Ajustes dibujado en pseudo-idioma).
+- **Para probar en la Mac:** que la primera vez tome el idioma de macOS (en
+  Windows lo da `CurrentUICulture`; en macOS conviene mirarlo con la Mac
+  prestada, con el sistema en portugués o inglés).
 
 ## 4. Lo que no es traducir un texto (I7)
 

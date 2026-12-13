@@ -1,11 +1,15 @@
+using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Presentation.Strings;
+
 namespace EcclesiaCast.Presentation.ViewModels;
 
 /// <summary>
 /// What «Ajustes» needs beyond the main view model, which holds every
-/// preference: which sections and buttons this system has and the texts that
-/// name it. The window is bound to <see cref="Main"/> for everything else.
+/// preference: which sections and buttons this system has, the texts that
+/// name it and the language of the program. The window is bound to
+/// <see cref="Main"/> for everything else.
 /// </summary>
-public sealed class SettingsViewModel(MainViewModel main, IPlatformInfo platform)
+public sealed class SettingsViewModel(MainViewModel main, IPlatformInfo platform, ISettingsStore settings)
 {
     public MainViewModel Main { get; } = main;
 
@@ -31,4 +35,27 @@ public sealed class SettingsViewModel(MainViewModel main, IPlatformInfo platform
         if (colors.Pick(Main.NewVideoFitColor) is { } picked)
             Main.NewVideoFitColor = picked;
     }
+
+    // ── Idioma del programa ──────────────────────────────────────
+
+    /// <summary>The languages of the list, each one named in itself.</summary>
+    public IReadOnlyList<UiLanguageOption> Languages => UiLanguage.Offered;
+
+    /// <summary>
+    /// The language in the list: the one chosen for the next opening, or the
+    /// one the program is in. Choosing one saves it; the program changes the
+    /// next time it opens, never in the middle of a service.
+    /// </summary>
+    public UiLanguageOption Language
+    {
+        get
+        {
+            var code = UiLanguage.Choose(settings.Get(UiLanguage.SettingKey), System.Globalization.CultureInfo.GetCultureInfo(UiLanguage.Current));
+            return Languages.FirstOrDefault(l => l.Code == code) ?? Languages[0];
+        }
+        set => settings.Set(UiLanguage.SettingKey, value.Code);
+    }
+
+    /// <summary>True when the chosen language is not the one the program opened in.</summary>
+    public bool LanguageWaitsForRestart => Language.Code != UiLanguage.Current;
 }

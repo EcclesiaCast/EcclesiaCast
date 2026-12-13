@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English. The same keys as Textos.resx; a missing one shows the Spanish text. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Ajustes.General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Ajustes.General.Idioma" xml:space="preserve">
+    <value>Program language</value>
+  </data>
+  <data name="Ajustes.General.IdiomaAyuda" xml:space="preserve">
+    <value>The first time, the program uses the computer's language</value>
+  </data>
+  <data name="Ajustes.General.IdiomaExplicacion" xml:space="preserve">
+    <value>The language of the menus, the buttons and the messages. What is projected (lyrics and Bibles) does not change: it is shown as it is written.</value>
+  </data>
+  <data name="Ajustes.General.IdiomaReiniciar" xml:space="preserve">
+    <value>Done. The program will be in this language the next time you open it; there is no need to close it now.</value>
+  </data>
+</root>

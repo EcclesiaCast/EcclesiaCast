@@ -2,6 +2,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        xmlns:strings="using:EcclesiaCast.Presentation.Strings"
         x:Class="EcclesiaCast.Desktop.Views.SettingsWindow"
         x:DataType="vm:MainViewModel"
         Title="Ajustes"
@@ -37,7 +39,9 @@
     <DockPanel Margin="18">
         <!-- The sections. To add one: a pill here and a panel in SectionPanels. -->
         <StackPanel DockPanel.Dock="Left" Width="170" Margin="0,0,18,0">
-            <RadioButton Name="ScreensPill" Content="Pantallas" IsChecked="True" GroupName="SettingsSections"
+            <RadioButton Name="GeneralPill" Content="{t:T Ajustes.General}" IsChecked="True" GroupName="SettingsSections"
+                         Theme="{StaticResource SectionItem}"/>
+            <RadioButton Name="ScreensPill" Content="Pantallas" GroupName="SettingsSections"
                          Theme="{StaticResource SectionItem}"/>
             <RadioButton Name="SoundPill" Content="Sonido" GroupName="SettingsSections"
                          Theme="{StaticResource SectionItem}"/>
@@ -64,6 +68,30 @@
             <!-- A long section is not cut: it scrolls. -->
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <Panel Name="SectionPanels" Margin="0,0,12,0">
+
+                <!-- General: the language of the program (docs/plan-idiomas.md, section 3).
+                     The list and the note are filled by the code, from SettingsViewModel. -->
+                <StackPanel IsVisible="{Binding #GeneralPill.IsChecked}">
+                    <TextBlock Text="{t:T Ajustes.General}" Theme="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="{t:T Ajustes.General.Idioma}" Theme="{StaticResource FieldTitle}"/>
+                    <ComboBox Name="LanguageList" HorizontalAlignment="Left" Width="360"
+                              ToolTip.Tip="{t:T Ajustes.General.IdiomaAyuda}"
+                              AutomationProperties.Name="{t:T Ajustes.General.Idioma}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="strings:UiLanguageOption">
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Theme="{StaticResource SectionText}" Margin="0,10,0,0"
+                               Text="{t:T Ajustes.General.IdiomaExplicacion}"/>
+                    <Border Name="LanguageRestart" IsVisible="False" Background="{StaticResource SurfaceAltBrush}"
+                            BorderBrush="{StaticResource AccentBrush}" BorderThickness="3,0,0,0"
+                            CornerRadius="3" Padding="12,8" Margin="0,4,0,0">
+                        <TextBlock Text="{t:T Ajustes.General.IdiomaReiniciar}" Foreground="White"
+                                   FontSize="12" TextWrapping="Wrap"/>
+                    </Border>
+                </StackPanel>
 
                 <!-- Pantallas -->
                 <StackPanel IsVisible="{Binding #ScreensPill.IsChecked}">

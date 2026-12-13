@@ -50,7 +50,8 @@ public sealed class SettingsWindowTests
         }
 
         var window = new Views.SettingsWindow(
-            new SettingsViewModel(vm, program.Services.GetRequiredService<Presentation.Platform.IPlatformInfo>()),
+            new SettingsViewModel(vm, program.Services.GetRequiredService<Presentation.Platform.IPlatformInfo>(),
+                program.Services.GetRequiredService<ISettingsStore>()),
             program.Services.GetRequiredService<UiModeChoice>(),
             program.Services.GetRequiredService<IColorPicker>(),
             program.Services.GetRequiredService<MenuDialogs>());
@@ -86,7 +87,8 @@ public sealed class SettingsWindowTests
     [InlineData(PhysicalKey.Enter, null)]
     [InlineData(PhysicalKey.Escape, null)]
     [InlineData(PhysicalKey.Enter, "ScreensPill")]
-    [InlineData(PhysicalKey.Enter, "OutputScreens")]
+    // A closed list of the section it opens on (General since batch I1).
+    [InlineData(PhysicalKey.Enter, "LanguageList")]
     [InlineData(PhysicalKey.Escape, "ScreensPill")]
     public void Enter_and_escape_close_the_settings(PhysicalKey key, string? focused)
     {

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The texts of the program in Spanish, the base language (docs/plan-idiomas.md).
+  Every text a person reads in Desktop or Presentation lives here, never written
+  by hand in a screen or a view model (docs/plan-mac-reglas.md, rule 14).
+
+  Keys by screen, «Pantalla.Qué»: Ajustes.General.Idioma, Aviso.NoSePudoBorrar.
+  In a screen: {t:T Ajustes.General.Idioma}. In code: Textos.Ajustes_General_Idioma.
+  A new key goes here first; the other languages get it in their own file
+  (Textos.pt-BR.resx, Textos.en.resx, Textos.it.resx). Textos.qps-ploc.resx is
+  the pseudo-language and is made by a test, never by hand.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Ajustes.General" xml:space="preserve">
+    <value>General</value>
+    <comment>Ajustes: the first section, its pill on the left and its title.</comment>
+  </data>
+  <data name="Ajustes.General.Idioma" xml:space="preserve">
+    <value>Idioma del programa</value>
+    <comment>Ajustes → General: the title over the list of languages.</comment>
+  </data>
+  <data name="Ajustes.General.IdiomaAyuda" xml:space="preserve">
+    <value>La primera vez, el programa usa el idioma de la computadora</value>
+    <comment>Ajustes → General: the tip of the list of languages.</comment>
+  </data>
+  <data name="Ajustes.General.IdiomaExplicacion" xml:space="preserve">
+    <value>El idioma de los menús, los botones y los avisos. Lo que se proyecta (las letras y las Biblias) no cambia: sale tal como está escrito.</value>
+    <comment>Ajustes → General: under the list of languages.</comment>
+  </data>
+  <data name="Ajustes.General.IdiomaReiniciar" xml:space="preserve">
+    <value>Listo. El programa se va a ver en este idioma la próxima vez que lo abras; no hace falta cerrarlo ahora.</value>
+    <comment>Ajustes → General: appears after another language is chosen. The change waits for the next opening of the program, never in the middle of a service.</comment>
+  </data>
+</root>
