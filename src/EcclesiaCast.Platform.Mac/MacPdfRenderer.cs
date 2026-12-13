@@ -94,7 +94,11 @@ public sealed class MacPdfRenderer : IDocumentRenderer
             if (page == IntPtr.Zero)
                 throw new InvalidOperationException($"no se pudo leer la página {index + 1}.");
 
-            var box = CGPDFPageGetBoxRect(page, CropBox);
+            var crop = CGPDFPageGetBoxRect(page, CropBox);
+            var media = CGPDFPageGetBoxRect(page, MediaBox);
+            var shown = PdfPageLayout.Visible(
+                (crop.X, crop.Y, crop.Width, crop.Height), (media.X, media.Y, media.Width, media.Height));
+            var box = new CGRect { X = shown.X, Y = shown.Y, Width = shown.Width, Height = shown.Height };
             var layout = PdfPageLayout.For(box.X, box.Y, box.Width, box.Height, CGPDFPageGetRotationAngle(page), longEdge);
 
             var space = Srgb();

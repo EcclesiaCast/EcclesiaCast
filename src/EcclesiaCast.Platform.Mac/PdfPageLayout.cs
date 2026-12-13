@@ -54,6 +54,24 @@ internal readonly record struct PdfPageLayout(
             scale * (ty - b * x - d * y));
     }
 
+    /// <summary>
+    /// The part of the page a reader shows: its crop box cut to its paper (the
+    /// media box), as the PDF standard asks. CoreGraphics gives each box as it
+    /// is written, so a crop box bigger than the paper would add white margins.
+    /// The paper itself when the two do not touch.
+    /// </summary>
+    public static (double X, double Y, double Width, double Height) Visible(
+        (double X, double Y, double Width, double Height) crop,
+        (double X, double Y, double Width, double Height) media)
+    {
+        var left = Math.Max(Math.Min(crop.X, crop.X + crop.Width), Math.Min(media.X, media.X + media.Width));
+        var right = Math.Min(Math.Max(crop.X, crop.X + crop.Width), Math.Max(media.X, media.X + media.Width));
+        var bottom = Math.Max(Math.Min(crop.Y, crop.Y + crop.Height), Math.Min(media.Y, media.Y + media.Height));
+        var top = Math.Min(Math.Max(crop.Y, crop.Y + crop.Height), Math.Max(media.Y, media.Y + media.Height));
+
+        return right > left && top > bottom ? (left, bottom, right - left, top - bottom) : media;
+    }
+
     /// <summary>Where the page's point (<paramref name="x"/>, <paramref name="y"/>) lands, in pixels.</summary>
     public (double X, double Y) Apply(double x, double y) => (A * x + C * y + Tx, B * x + D * y + Ty);
 }

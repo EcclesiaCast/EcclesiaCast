@@ -574,6 +574,11 @@ lo que la fase 3 cambió.
    mientras tanto. Clic derecho en una página → «Volver a importar en alta
    calidad…». Un PDF con contraseña: avisa que hay que guardarlo sin ella.
    Una presentación `.pptx`: avisa enseguida que hay que pasarla a PDF.
+   Un PDF con algo **escrito encima en Vista Previa** (un cuadro de texto):
+   tiene que salir en la imagen, como sale en Windows. Se espera que
+   CoreGraphics no lo dibuje; lo dice el resumen de la corrida de
+   `desktop-mac.yml` («PDF en la Mac: las anotaciones…»). Si no salen, se
+   dibuja con PDFKit.
    Si algo de esto sale mal, la otra salida es PDFium en la tanda 24.
    (La prueba `MacPdfRendererTests` dibuja un PDF de tres páginas en la Mac
    de GitHub cuando se corre `desktop-mac.yml`: mirar que haya pasado.)

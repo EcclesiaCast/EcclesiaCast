@@ -21,6 +21,9 @@ internal static class Quartz
     private const string CoreGraphics = "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics";
     private const string ImageIO = "/System/Library/Frameworks/ImageIO.framework/ImageIO";
 
+    /// <summary>kCGPDFMediaBox: the paper of the page.</summary>
+    public const int MediaBox = 0;
+
     /// <summary>kCGPDFCropBox: the part of the page a reader shows.</summary>
     public const int CropBox = 1;
 
