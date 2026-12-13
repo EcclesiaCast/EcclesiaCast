@@ -142,7 +142,7 @@ Esfuerzo: **C** chico (una parte de una sesión), **M** mediano (una sesión),
 | Lista de fuentes del sistema (7 lugares) | WPF | Catálogo de fuentes común + tabla de reemplazos | C |
 | Portapapeles, arrastrar y soltar archivos | WPF | Avalonia | C |
 | `ProcessInstallerLauncher` (ejecuta el instalador como administrador) | Windows | Uno por sistema (sección 10) | M |
-| `DocumentImporter` (dibuja PDF con Windows) | Windows | En Windows queda igual; en Mac, el lector que trae macOS (CoreGraphics, tanda 23b; PDFium quedó de reserva) | M |
+| `DocumentImporter` (dibuja PDF con Windows) | Windows | En Windows queda igual; en Mac, el lector que trae macOS (PDFKit, tanda 23b; PDFium quedó de reserva) | M |
 | `UiWatchdog` (vigila que la ventana responda) | Mensajes de Windows | Hilo de Avalonia | C |
 | Instalador Inno Setup | Windows | En Mac, un `.dmg` (sección 8) | M |
 | `SpellChecking` (corrector en español de WPF) | WPF | Avalonia no trae corrector. Hunspell (libre) para los dos sistemas. **Tiene que estar antes de retirar WPF en Windows** | M |
@@ -305,7 +305,7 @@ Las nuevas van en `Presentation/Platform/`. Las que ya existen se mudan ahí.
 | `IFontCatalog` | Fuentes instaladas, las que vienen con el programa y los reemplazos | Común | Común |
 | `ITextMeasurer` | Medir texto para el ajuste de la letra | WPF / Avalonia | Avalonia |
 | `IWindowCapture` (existe) | Capturar otra ventana | Captura de Windows | «No disponible» → después ScreenCaptureKit |
-| `IDocumentRenderer` | PDF a imágenes | Windows | CoreGraphics (`MacPdfRenderer`, tanda 23b) |
+| `IDocumentRenderer` | PDF a imágenes | Windows | PDFKit (`MacPdfRenderer`, tanda 23b) |
 | `IDeckConverter` | PowerPoint a PDF | COM | «Exportalo a PDF» → después Keynote |
 | `IWebPageHost`, `IYouTubeBrowser` (existen) | Página web y YouTube | WebView2 | «No disponible» → después WebKit |
 | `ISystemMedia` | Lo que suena en la computadora y las teclas multimedia | Windows | «No disponible» → después AppleScript |
@@ -411,7 +411,7 @@ como versión normal.
 | **21** | Ventana principal, parte 3: Biblia, medios, audio, recorrido de bienvenida | Sonnet | G |
 | **22** | Cosas de Mac: menú global, Cmd, cerrar y salir, una sola copia, soltar desde Finder | Opus | M |
 | **23** | Revisión cruzada de toda la fase (hecha el 12/12) | Opus | M |
-| **23b** | PDF en la Mac (`IDocumentRenderer` de Mac; lo encontró la 23: ninguna tanda lo tenía). **Hecha el 12/12** con el lector que ya trae macOS (CoreGraphics, `Platform.Mac/MacPdfRenderer`), sin sumar nada al `.app`: no hizo falta PDFium. Falta verla dibujar en una Mac (sección 7.3) | Opus | M |
+| **23b** | PDF en la Mac (`IDocumentRenderer` de Mac; lo encontró la 23: ninguna tanda lo tenía). **Hecha el 12/12** con el lector que ya trae macOS (PDFKit, `Platform.Mac/MacPdfRenderer`), sin sumar nada al `.app`: no hizo falta PDFium. Falta verla dibujar en una Mac (sección 7.3) | Opus | M |
 
 - **Orden:** 14 primero; 15 a 21 en fila, **un solo Sonnet por vez**; 22 y 23
   al final.
@@ -576,12 +576,10 @@ lo que la fase 3 cambió.
    calidad…». Un PDF con contraseña: avisa que hay que guardarlo sin ella.
    Una presentación `.pptx`: avisa enseguida que hay que pasarla a PDF.
    Un PDF con algo **escrito encima en Vista Previa** (un cuadro de texto):
-   tiene que salir en la imagen, como sale en Windows. Se espera que
-   CoreGraphics no lo dibuje; lo dice el resumen de la corrida de
-   `desktop-mac.yml` («PDF en la Mac: las anotaciones…»). Si no salen, se
-   dibuja con PDFKit.
+   tiene que salir en la imagen, como sale en Windows. Con CoreGraphics no
+   salía (probado el 13/12 en la Mac de GitHub); por eso dibuja PDFKit.
    Si algo de esto sale mal, la otra salida es PDFium en la tanda 24.
-   (La prueba `MacPdfRendererTests` dibuja un PDF de tres páginas en la Mac
+   (La prueba `MacPdfRendererTests` dibuja un PDF de cuatro páginas en la Mac
    de GitHub cuando se corre `desktop-mac.yml`: mirar que haya pasado.)
 7. Temas y diseñador de canciones: mover la caja con las flechas; con ⌘ va de
    a poco. Diseñador del escenario: ⌘ + borrar quita un recuadro.
@@ -812,7 +810,7 @@ búsqueda y la elección (`Core/Updates`) sirven igual. Cambia el final:
 | Función | En Mac | Qué ve la persona |
 |---|---|---|
 | PowerPoint | No se puede manejar PowerPoint como en Windows | Al elegir un `.pptx`: «En Mac hay que pasarlo a PDF: en PowerPoint o Keynote, Archivo → Exportar → PDF, y cargá ese archivo» |
-| PDF | Funciona (tanda 23b): las páginas las dibuja el lector de PDF que trae la Mac (CoreGraphics, el de Vista Previa) | Nada distinto. Un PDF con contraseña para abrirlo pide guardarlo sin ella desde Vista Previa |
+| PDF | Funciona (tanda 23b): las páginas las dibuja el lector de PDF que trae la Mac (PDFKit, el de Vista Previa) | Nada distinto. Un PDF con contraseña para abrirlo pide guardarlo sin ella desde Vista Previa |
 | Capturar otra ventana | Todavía no | No aparece. Cuando esté: pide el permiso de «Grabación de pantalla» y se explica con capturas |
 | Panel web 🌐 | Todavía no | No aparece |
 | YouTube | Sólo descargado | «Bajar de YouTube» funciona igual; «Reproducir directo» no aparece |

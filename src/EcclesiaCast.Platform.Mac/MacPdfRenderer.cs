@@ -5,11 +5,12 @@ using static EcclesiaCast.Platform.Mac.Quartz;
 namespace EcclesiaCast.Platform.Mac;
 
 /// <summary>
-/// Draws PDF pages with the Mac's own PDF reader (CoreGraphics, the one
-/// Vista Previa uses), which adds nothing to the <c>.app</c>: the twin of
-/// <c>WindowsPdfRenderer</c>. Each page goes on white, with its crop box and
-/// its turn (/Rotate), into a PNG of the size Windows makes. On any other
-/// system it opens nothing.
+/// Draws PDF pages with the Mac's own PDF reader (PDFKit, the one of Vista
+/// Previa), which adds nothing to the <c>.app</c>: the twin of
+/// <c>WindowsPdfRenderer</c>. Each page goes on white, with its crop box, its
+/// turn (/Rotate) and what is written over it (annotations), into a PNG of the
+/// size Windows makes. CoreGraphics alone leaves the annotations out. On any
+/// other system it opens nothing.
 /// </summary>
 public sealed class MacPdfRenderer : IDocumentRenderer
 {
@@ -43,6 +44,8 @@ public sealed class MacPdfRenderer : IDocumentRenderer
 
         public static Document Open(string path)
         {
+            using var pool = new AutoreleasePool();
+
             var url = FileUrl(path);
             if (url == IntPtr.Zero)
                 throw new FileNotFoundException("no se encontró el archivo.", path);
@@ -50,7 +53,8 @@ public sealed class MacPdfRenderer : IDocumentRenderer
             IntPtr document;
             try
             {
-                document = CGPDFDocumentCreateWithURL(url);
+                // A CFURL is an NSURL too. initWithURL: frees what alloc made when it fails.
+                document = SendPtrPtr(SendPtr(PdfDocumentClass(), "alloc"), "initWithURL:", url);
             }
             finally
             {
@@ -60,14 +64,16 @@ public sealed class MacPdfRenderer : IDocumentRenderer
             if (document == IntPtr.Zero)
                 throw new InvalidOperationException("el archivo no es un PDF o está dañado.");
 
-            if (!Unlock(document))
+            // One with a password only to be printed or copied opens with an empty one, as in Vista Previa.
+            if (SendBoolResult(document, "isLocked")
+                && !SendBoolPtr(document, "unlockWithPassword:", NSString(string.Empty)))
             {
-                CGPDFDocumentRelease(document);
+                SendVoid(document, "release");
                 throw new InvalidOperationException(
                     "el PDF tiene contraseña. Abrilo en Vista Previa, escribí la contraseña y guardalo de nuevo sin ella.");
             }
 
-            return new Document(document, (int)CGPDFDocumentGetNumberOfPages(document));
+            return new Document(document, (int)SendULong(document, "pageCount"));
         }
 
         // A 4K page takes a while to draw: off the screen's thread, one page at a time.
@@ -90,16 +96,16 @@ public sealed class MacPdfRenderer : IDocumentRenderer
             ArgumentOutOfRangeException.ThrowIfNegative(index);
             ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, PageCount);
 
-            var page = CGPDFDocumentGetPage(_document, (nuint)(index + 1));
+            // The page belongs to the document and lives at least as long as this pool.
+            using var pool = new AutoreleasePool();
+
+            var page = SendPtrLong(_document, "pageAtIndex:", index);
             if (page == IntPtr.Zero)
                 throw new InvalidOperationException($"no se pudo leer la página {index + 1}.");
 
-            var crop = CGPDFPageGetBoxRect(page, CropBox);
-            var media = CGPDFPageGetBoxRect(page, MediaBox);
-            var shown = PdfPageLayout.Visible(
-                (crop.X, crop.Y, crop.Width, crop.Height), (media.X, media.Y, media.Width, media.Height));
-            var box = new CGRect { X = shown.X, Y = shown.Y, Width = shown.Width, Height = shown.Height };
-            var layout = PdfPageLayout.For(box.X, box.Y, box.Width, box.Height, CGPDFPageGetRotationAngle(page), longEdge);
+            // The crop box, already cut to the paper, before the page is turned.
+            var box = SendRectLong(page, "boundsForBox:", CropBox);
+            var layout = PdfPageLayout.For(box.Width, box.Height, (int)SendLong(page, "rotation"), longEdge);
 
             var space = Srgb();
             var context = IntPtr.Zero;
@@ -115,13 +121,9 @@ public sealed class MacPdfRenderer : IDocumentRenderer
                 CGContextFillRect(context, new CGRect { Width = layout.Width, Height = layout.Height });
 
                 CGContextSetInterpolationQuality(context, InterpolationHigh);
-                CGContextConcatCTM(context, new CGAffineTransform
-                {
-                    A = layout.A, B = layout.B, C = layout.C, D = layout.D, Tx = layout.Tx, Ty = layout.Ty,
-                });
-                // What lies outside the crop box is not part of the page.
-                CGContextClipToRect(context, box);
-                CGContextDrawPDFPage(context, page);
+                CGContextScaleCTM(context, layout.Scale, layout.Scale);
+                // PDFKit turns the page and puts the corner of its box at zero.
+                SendVoidLongPtr(page, "drawWithBox:toContext:", CropBox, context);
 
                 image = CGBitmapContextCreateImage(context);
                 if (image == IntPtr.Zero)
@@ -146,8 +148,11 @@ public sealed class MacPdfRenderer : IDocumentRenderer
         private void Release()
         {
             var document = Interlocked.Exchange(ref _document, IntPtr.Zero);
-            if (document != IntPtr.Zero)
-                CGPDFDocumentRelease(document);
+            if (document == IntPtr.Zero)
+                return;
+
+            using var pool = new AutoreleasePool();
+            SendVoid(document, "release");
         }
     }
 }
