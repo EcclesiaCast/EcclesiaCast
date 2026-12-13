@@ -1068,6 +1068,24 @@ la revisión):
 - Corrector de ortografía en las cajas de texto (`Feature.SpellCheck`): fase 5.
 - Que una flecha apretada frene al final de un elemento de la playlist en la
   Mac (Avalonia no avisa la tecla repetida).
-- yt-dlp para Mac (nombres, direcciones y dónde va dentro del `.app`): tanda 24b.
-  Con eso vuelven 🔗, «Descargar para uso local», 💾 y buscar en YouTube sólo
-  el audio. El navegador de YouTube, la web y la captura de ventanas: fase 6.
+- El navegador de YouTube, la web y la captura de ventanas: fase 6. Sin
+  navegador no hay sesión de YouTube (`NoYouTubeSession`): yt-dlp baja sin
+  cuenta, y un video que pide cuenta no se puede bajar en la Mac.
+
+**Ya está (tanda 24b): yt-dlp para Mac.** `HelperTools.Mac`: `yt-dlp_macos`
+(universal, se actualiza solo con `-U`) y `deno-aarch64-apple-darwin.zip` o
+`deno-x86_64-apple-darwin.zip` según el chip, confirmados en las páginas de
+cada proyecto el 13/12. Van a `~/Library/Application Support/EcclesiaCast/tools`
+(`IPlatformPaths.ToolsFolder`), nunca dentro del `.app` firmado.
+`ToolInstaller.MakeRunnable` los deja en 755 y les saca
+`com.apple.quarantine` (con `/usr/bin/xattr`; si no la tenían, no pasa nada).
+ffmpeg no se baja: se busca también en `/opt/homebrew/bin` y `/usr/local/bin`
+(`HelperTools.ExtraFolders`), porque un programa abierto desde el Finder no
+tiene Homebrew en el PATH, y entonces se le pasa a yt-dlp con
+`--ffmpeg-location`. `AvaloniaPlatformInfo` dice `Feature.YouTubeTools`
+donde hay `HelperTools.Current`; volvieron 🔗, «Descargar para uso local», 💾
+y la búsqueda de YouTube de Música (con `WebThumbnail`, que lee la miniatura
+de internet porque `Image` de Avalonia no lo hace). Como en la Mac no hay
+`Feature.YouTubeLive`, 🔗 no pregunta «¿por internet o descargar?»: baja.
+La prueba `YtDlpOnThisMacTests` baja yt-dlp y deno en la Mac de GitHub y los
+corre con `--version` (sólo con `ECCLESIACAST_PROBAR_YTDLP=1`).

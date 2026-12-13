@@ -32,6 +32,17 @@ jobs:
       - name: Test the Avalonia program
         run: dotnet test tests/EcclesiaCast.Desktop.Tests --configuration Release --verbosity normal
 
+      # yt-dlp and deno for the Mac (batch 24b): the program's own installer
+      # downloads them to a temporary folder and each runs with --version.
+      # No video is downloaded.
+      - name: Download yt-dlp and deno for the Mac and run them
+        env:
+          ECCLESIACAST_PROBAR_YTDLP: "1"
+        run: >
+          dotnet test tests/EcclesiaCast.Desktop.Tests --configuration Release --no-build
+          --filter "FullyQualifiedName~YtDlpOnThisMacTests"
+          --logger "console;verbosity=detailed"
+
       # What the render bench drew on this Mac (pictures and measures) and the
       # comparator's report against the Windows reference in the selawik
       # theme (comparacion/resumen.txt). Kept even when a test failed.
