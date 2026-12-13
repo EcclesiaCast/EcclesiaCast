@@ -56,7 +56,8 @@ public sealed class ViewModelWorld : IDisposable
     }
 
     /// <summary>Call after putting in the songs, Bibles and settings the test needs: the view model reads them when it is built.</summary>
-    public MainViewModel Build(IPlatformInfo? platformInfo = null)
+    public MainViewModel Build(
+        IPlatformInfo? platformInfo = null, ITextPrompt? textPrompt = null, IYouTubeDownloadDialog? youTubeDownload = null)
     {
         var paths = new TempPaths(_root);
 
@@ -69,7 +70,7 @@ public sealed class ViewModelWorld : IDisposable
 
         var presentation = new PresentationService();
         var songs = Songs;
-        var prompt = Stub.Of<ITextPrompt>();
+        var prompt = textPrompt ?? Stub.Of<ITextPrompt>();
 
         return new MainViewModel(
             displayProvider: new TwoScreens(),
@@ -118,7 +119,7 @@ public sealed class ViewModelWorld : IDisposable
             remoteDialog: Stub.Of<IRemoteControlDialog>(),
             trashDialog: Stub.Of<ITrashDialog>(),
             webEngine: Stub.Of<IWebEngine>(),
-            youTubeDownload: Stub.Of<IYouTubeDownloadDialog>(),
+            youTubeDownload: youTubeDownload ?? Stub.Of<IYouTubeDownloadDialog>(),
             shell: Stub.Of<IShell>(),
             newWindowCapture: Stub.Of<IWindowCapture>,
             windowPicker: Stub.Of<IWindowPickerDialog>(),

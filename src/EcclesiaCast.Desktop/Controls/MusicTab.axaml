@@ -1,9 +1,9 @@
 <!--
   La pestaña Música de las herramientas de texto (App/MainWindow.xaml, «Música:
   la lista de audios propia…»): la lista de audios con sus botones y el
-  reproductor. Lo de Windows no está: buscar en YouTube sólo el audio necesita
-  yt-dlp, que la Mac todavía no tiene (tanda 24b), y «Spotify u otro
-  reproductor» usa las teclas multimedia de Windows (Feature.NowPlaying).
+  reproductor, y buscar en YouTube sólo el audio (con yt-dlp, que la Mac tiene
+  desde la tanda 24b). Lo de Windows no está: «Spotify u otro reproductor» usa
+  las teclas multimedia de Windows (Feature.NowPlaying).
   Qué suena y qué hace cada botón es de MainViewModel; el menú de cada audio
   es de MediaMenus.Audio y las teclas de la lista, de AudioListKeys.
 -->
@@ -11,6 +11,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="using:EcclesiaCast.Desktop.Controls"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:media="using:EcclesiaCast.Core.Media"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.MusicTab"
              x:DataType="vm:MainViewModel">
     <UserControl.Styles>
@@ -52,6 +54,14 @@
         <Style Selector="TextBlock.trackname.current">
             <Setter Property="Foreground" Value="{StaticResource AccentSoftBrush}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Cada resultado de YouTube: con el mouse encima -->
+        <Style Selector="Border.result">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="Border.result:pointerover">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
         </Style>
 
         <!-- Repetir: apagado se ve a media luz -->
@@ -214,6 +224,126 @@
                                 ToolTip.Tip="Audio siguiente"/>
                     </StackPanel>
                 </DockPanel>
+            </StackPanel>
+
+            <!-- YouTube, sólo el sonido: buscar, escuchar, sumar a la lista, guardar.
+                 Necesita yt-dlp (en la Mac desde la tanda 24b) -->
+            <StackPanel Name="YouTubeMusicBlock" IsVisible="{Binding HasYouTubeTools}">
+                <Rectangle Height="1" Fill="{StaticResource LineBrush}" Margin="0,14,0,0"/>
+                <TextBlock Text="{t:T Musica.YouTube.Titulo}" Theme="{StaticResource PanelTitle}" Margin="0,10,0,6"/>
+                <DockPanel Name="YouTubeMusicSearch">
+                    <Button DockPanel.Dock="Right" Classes="sign" Content="🔍" FontSize="12" Padding="9,4" Margin="4,0,0,0"
+                            Theme="{StaticResource AccentButton}"
+                            Command="{Binding SearchYouTubeMusicCommand}"
+                            AutomationProperties.Name="{t:T Musica.YouTube.Buscar}"
+                            ToolTip.Tip="{t:T Musica.YouTube.Buscar}"/>
+                    <TextBox Name="YouTubeMusicQueryBox" Padding="8,5" FontSize="12"
+                             Text="{Binding YouTubeMusicQuery}"
+                             AutomationProperties.Name="{t:T Musica.YouTube.Caja}"
+                             ToolTip.Tip="{t:T Musica.YouTube.CajaAyuda}">
+                        <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding SearchYouTubeMusicCommand}"/>
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                </DockPanel>
+
+                <!-- Pads por tono: buscan el pad en YouTube -->
+                <DockPanel Margin="0,6,0,0">
+                    <TextBlock DockPanel.Dock="Left" Text="{t:T Musica.YouTube.Pads}" FontSize="11"
+                               Foreground="{StaticResource MutedBrush}"
+                               VerticalAlignment="Top" Margin="0,3,6,0"/>
+                    <ItemsControl Name="PadKeyButtons" ItemsSource="{Binding PadKeys}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Button Content="{Binding}" FontSize="10.5" Padding="6,2" Margin="0,0,3,3" MinWidth="30"
+                                        Theme="{StaticResource DarkButton}"
+                                        Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SearchPadCommand}"
+                                        CommandParameter="{Binding}"
+                                        ToolTip.Tip="{t:T Musica.YouTube.PadAyuda}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </DockPanel>
+
+                <TextBlock Text="{t:T Musica.YouTube.Buscando}" FontSize="11" Margin="0,6,0,0"
+                           Foreground="{StaticResource AccentSoftBrush}"
+                           IsVisible="{Binding IsSearchingYouTubeMusic}"/>
+
+                <!-- Resultados -->
+                <StackPanel Name="YouTubeMusicResultsPanel" IsVisible="{Binding HasYouTubeMusicResults}">
+                    <DockPanel Margin="0,6,0,4">
+                        <Button DockPanel.Dock="Right" Classes="sign" Content="✕" FontSize="10" Padding="6,2" Margin="4,0,0,0"
+                                Theme="{StaticResource DarkButton}"
+                                Command="{Binding ClearYouTubeMusicResultsCommand}"
+                                AutomationProperties.Name="{t:T Musica.YouTube.Cerrar}"
+                                ToolTip.Tip="{t:T Musica.YouTube.Cerrar}"/>
+                        <Button DockPanel.Dock="Right" FontSize="10.5" Padding="7,2"
+                                Theme="{StaticResource DarkButton}"
+                                Command="{Binding AddAllYouTubeResultsCommand}"
+                                ToolTip.Tip="{t:T Musica.YouTube.SumarTodosAyuda}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
+                                <TextBlock Text="{t:T Musica.YouTube.SumarTodos}" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Text="{t:T Musica.YouTube.Resultados}" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Border Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}"
+                            BorderThickness="1" CornerRadius="4">
+                        <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl Name="YouTubeMusicResultList" ItemsSource="{Binding YouTubeMusicResults}" Margin="2">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="media:YouTubeSearchResult">
+                                        <Border Classes="result" Padding="4" Margin="0,1" CornerRadius="3">
+                                            <DockPanel>
+                                                <controls:WebThumbnail DockPanel.Dock="Left" Width="64" Height="36" Stretch="UniformToFill"
+                                                                       Margin="0,0,6,0" VerticalAlignment="Center"
+                                                                       Url="{Binding ThumbnailUrl}"/>
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Button Classes="sign" Content="▶" FontSize="11" Padding="7,3" Theme="{StaticResource AccentButton}"
+                                                            Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ListenYouTubeResultCommand}"
+                                                            CommandParameter="{Binding}"
+                                                            AutomationProperties.Name="{t:T Musica.YouTube.Escuchar}"
+                                                            ToolTip.Tip="{t:T Musica.YouTube.EscucharAyuda}"/>
+                                                    <Button Classes="sign" Content="➕" FontSize="11" Padding="6,3" Margin="3,0,0,0" Theme="{StaticResource DarkButton}"
+                                                            Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).AddYouTubeResultCommand}"
+                                                            CommandParameter="{Binding}"
+                                                            AutomationProperties.Name="{t:T Musica.YouTube.Sumar}"
+                                                            ToolTip.Tip="{t:T Musica.YouTube.SumarAyuda}"/>
+                                                    <Button FontSize="11" Padding="6,3" Margin="3,0,0,0" Theme="{StaticResource DarkButton}"
+                                                            Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SaveYouTubeResultCommand}"
+                                                            CommandParameter="{Binding}"
+                                                            AutomationProperties.Name="{t:T Musica.YouTube.Guardar}"
+                                                            ToolTip.Tip="{t:T Musica.YouTube.GuardarAyuda}">
+                                                        <PathIcon Data="{StaticResource DiskSign}" Width="12" Height="12"/>
+                                                    </Button>
+                                                </StackPanel>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Title}" FontSize="11.5" Foreground="White"
+                                                               TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Title}"/>
+                                                    <TextBlock FontSize="10.5" Foreground="{StaticResource MutedBrush}"
+                                                               TextTrimming="CharacterEllipsis">
+                                                        <Run Text="{Binding DurationText, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding Channel, Mode=OneWay}"/>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+                </StackPanel>
+                <TextBlock Theme="{StaticResource LearningHint}"
+                           Text="{t:T Musica.YouTube.Explicacion}"
+                           FontSize="10.5" Foreground="{StaticResource FaintBrush}"
+                           TextWrapping="Wrap" Margin="0,8,0,0"/>
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

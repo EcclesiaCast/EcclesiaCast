@@ -13,7 +13,7 @@ namespace EcclesiaCast.Presentation.Tests;
 public class TourMacTextsTests
 {
     private static readonly Feature[] NotOnTheMac =
-        [Feature.YouTubeBrowser, Feature.YouTubeTools, Feature.WebPanel, Feature.WindowCapture];
+        [Feature.YouTubeBrowser, Feature.WebPanel, Feature.WindowCapture];
 
     // What a Mac reader should never meet: the Windows names of keys and things.
     private static readonly Regex WindowsWords = new(
@@ -88,7 +88,7 @@ public class TourMacTextsTests
         var more = all.Single(t => t.Id.StartsWith("09", StringComparison.Ordinal));
 
         Assert.Equal(more.Title, TourParts.CardOf(more, PlatformSystem.Windows).Title);
-        Assert.Equal("Fondos gratis y un fondo al azar", TourParts.CardOf(more, PlatformSystem.Mac).Title);
+        Assert.Equal("YouTube, fondos gratis y un fondo al azar", TourParts.CardOf(more, PlatformSystem.Mac).Title);
 
         var songs = all.Single(t => t.Id.StartsWith("01", StringComparison.Ordinal));
         Assert.Equal(songs.Title, TourParts.CardOf(songs, PlatformSystem.Mac).Title);

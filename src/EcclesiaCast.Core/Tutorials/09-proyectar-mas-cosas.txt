@@ -1,6 +1,6 @@
 titulo: Proyectar YouTube, web, ventanas y más
 resumen: Los botones de abajo a la derecha de la barra de medios.
-titulo-mac: Fondos gratis y un fondo al azar
+titulo-mac: YouTube, fondos gratis y un fondo al azar
 resumen-mac: Los botones de abajo a la derecha de la barra de medios.
 icono: 🌐
 orden: 9
@@ -9,8 +9,7 @@ orden: 9
 señalar: MediaButtons
 titulo: Más cosas para proyectar
 texto: A la derecha de la barra de medios hay botones para proyectar lo que no es un archivo tuyo: YouTube, una página web, imágenes de internet, otra ventana de la computadora. Los vemos uno por uno.
-titulo-mac: Más fondos para proyectar
-texto-mac: A la derecha de la barra de medios hay botones para conseguir fondos: buscar videos y fotos que se pueden usar gratis, o poner uno al azar. Los vemos uno por uno.
+texto-mac: A la derecha de la barra de medios hay botones para conseguir más cosas: traer un video de YouTube por su link, buscar videos y fotos que se pueden usar gratis, o poner un fondo al azar. Los vemos uno por uno.
 
 [paso]
 señalar: MediaYouTubeButton
@@ -21,6 +20,7 @@ texto: Buscá videos (no hace falta cuenta). Por internet pueden salir anuncios 
 señalar: MediaLinkButton
 titulo: 🔗 Pegar un link de YouTube
 texto: Si ya tenés el link, tocá 🔗 y pegalo: también elegís si va por internet o se descarga. El que quedó por internet se baja después con clic derecho → «Descargar para uso local».
+texto-mac: Si tenés el link de un video de YouTube, tocá 🔗 y pegalo: el video se baja a la computadora y funciona sin internet.
 
 [paso]
 señalar: YouTubeMusicSearch

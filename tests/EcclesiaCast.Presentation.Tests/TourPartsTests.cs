@@ -9,7 +9,7 @@ namespace EcclesiaCast.Presentation.Tests;
 public class TourPartsTests
 {
     private static readonly Feature[] NotOnTheMac =
-        [Feature.YouTubeBrowser, Feature.YouTubeTools, Feature.WebPanel, Feature.WindowCapture];
+        [Feature.YouTubeBrowser, Feature.WebPanel, Feature.WindowCapture];
 
     [Theory]
     [InlineData(WelcomeTour.Songs, "LibraryPanel")]
@@ -65,7 +65,11 @@ public class TourPartsTests
 
         var here = TourParts.StepsHere(more.Steps, new AllFeatures(NotOnTheMac));
 
-        Assert.Equal(["MediaButtons", "MediaPixabayButton", "MediaDiceButton"], here.Select(s => s.Target));
+        // 🔗 and YouTube in Música are on the Mac since batch 24b.
+        Assert.Equal(["MediaButtons", "MediaLinkButton", "YouTubeMusicSearch", "MediaPixabayButton", "MediaDiceButton"],
+            here.Select(s => s.Target));
+        Assert.Equal(["MediaButtons", "MediaPixabayButton", "MediaDiceButton"],
+            TourParts.StepsHere(more.Steps, new AllFeatures([.. NotOnTheMac, Feature.YouTubeTools])).Select(s => s.Target));
     }
 
     [Fact]

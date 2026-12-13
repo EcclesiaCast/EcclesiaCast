@@ -60,6 +60,14 @@ internal sealed class OnSystem(PlatformSystem system) : IPlatformInfo
     public bool IsAvailable(Feature feature) => true;
 }
 
+/// <summary>Windows with every function but one.</summary>
+internal sealed class WithoutFeature(Feature missing) : IPlatformInfo
+{
+    public PlatformSystem System => PlatformSystem.Windows;
+
+    public bool IsAvailable(Feature feature) => feature != missing;
+}
+
 /// <summary>A shell that only writes down what it was asked to open.</summary>
 internal sealed class RecordingShell : IShell
 {

@@ -762,8 +762,9 @@
                                     ToolTip.Tip="Proyectar otra ventana de esta computadora (un PowerPoint, un reproductor, un navegador) en vivo, tal como se ve">
                                 <TextBlock><Run Classes="sign" Text="🖥"/><Run Text=" Ventana"/></TextBlock>
                             </Button>
-                            <!-- Pegar un link de YouTube: sin yt-dlp ni el reproductor de
-                                 YouTube (la Mac, por ahora) no se puede ni reproducir ni bajar -->
+                            <!-- Pegar un link de YouTube: hace falta yt-dlp (en la Mac desde
+                                 la tanda 24b; ahí el video se baja, porque no hay
+                                 reproductor de YouTube) -->
                             <Button Name="MediaLinkButton" Classes="sign" Content="🔗" FontSize="11" Padding="8,4" Margin="4,0,0,0"
                                     Theme="{StaticResource DarkButton}"
                                     Command="{Binding AddYouTubeLinkCommand}"

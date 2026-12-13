@@ -318,6 +318,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   instalar nada más, ni siquiera VLC). Dentro del programa van las licencias de EcclesiaCast y
   de VLC, con dónde está su código. Cada versión publicada suma el `.dmg` y un `.zip` (para la
   actualización desde adentro del programa) junto al instalador de Windows, con el mismo número.
+- En la versión de Mac vuelve YouTube sin navegador: 🔗 para traer un video pegando su link (en
+  la Mac se baja enseguida a la computadora, porque todavía no se puede reproducir por
+  internet), «Descargar para uso local» en el clic derecho de un video de YouTube, 💾 para
+  guardar un audio de YouTube, y «Buscar en YouTube (sólo el audio)» en la pestaña Música, con
+  los pads por tono. El programa baja solo la versión de Mac del descargador (yt-dlp) y del
+  componente que necesita para YouTube (deno), los guarda en su carpeta de datos y los
+  mantiene al día; no hay que instalar nada. Si la Mac tiene ffmpeg (de Homebrew), los videos
+  se bajan en 1080p; si no, en la mejor calidad que venga en un solo archivo.
 
 ## [1.5.0] - 2026-11-26
 

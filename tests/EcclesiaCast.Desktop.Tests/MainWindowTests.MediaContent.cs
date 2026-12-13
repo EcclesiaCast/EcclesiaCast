@@ -18,8 +18,6 @@ public sealed partial class MainWindowTests
     /// <summary>The texts of WPF that the Mac leaves out on purpose, and why.</summary>
     private static readonly IReadOnlyDictionary<string, string> NotOnTheMac = new Dictionary<string, string>
     {
-        // Buscar en YouTube sólo el audio: necesita yt-dlp, que la Mac no tiene (tanda 24b).
-        ["BUSCAR EN YOUTUBE (SÓLO EL AUDIO)"] = "yt-dlp",
         // «Spotify u otro reproductor»: las teclas multimedia de Windows (Feature.NowPlaying).
         ["SPOTIFY U OTRO REPRODUCTOR"] = "Windows",
         // En la Mac no hay «volumen de Windows».
@@ -30,13 +28,16 @@ public sealed partial class MainWindowTests
 
     /// <summary>
     /// The texts of the parts of WPF's Music tab the Mac does not have: all
-    /// after the player (AudioPlayerPanel) is YouTube's and Spotify's.
+    /// from «SPOTIFY U OTRO REPRODUCTOR» on. YouTube's search, between the
+    /// player and Spotify, is on the Mac since batch 24b.
     /// </summary>
     private static HashSet<string> WindowsOnlyMusic(XElement music)
     {
         XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
         var player = music.Descendants().First(e => (string?)e.Attribute(x + "Name") == "AudioPlayerPanel");
-        return player.ElementsAfterSelf().SelectMany(WrittenTexts).ToHashSet();
+        return player.ElementsAfterSelf()
+            .SkipWhile(e => (string?)e.Attribute("Text") != "SPOTIFY U OTRO REPRODUCTOR")
+            .SelectMany(WrittenTexts).ToHashSet();
     }
 
     [AvaloniaFact]
@@ -75,8 +76,13 @@ public sealed partial class MainWindowTests
 
         MainWindowSamples.OpenMediaBar(open.Vm);
         MainWindowSamples.LoadAudio(open.Vm);
+        // A result of YouTube in Música, so its row is made (its picture is not read).
+        var read = WebThumbnail.Read;
+        WebThumbnail.Read = (_, _) => Task.FromResult(Array.Empty<byte>());
+        open.Vm.YouTubeMusicResults.Add(new Core.Media.YouTubeSearchResult("abc123def45", "Pad", "Canal", null));
         open.Named<RadioButton>("TabMusic").IsChecked = true;
         Collect();
+        WebThumbnail.Read = read;
         MainWindowSamples.OpenEmptyMediaTab(open.Vm);
         Collect();
 

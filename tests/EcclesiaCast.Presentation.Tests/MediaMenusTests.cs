@@ -229,8 +229,8 @@ public sealed class MediaMenusTests
         Assert.Equal("Guarda el video en la computadora para no depender de internet durante la reunión", download.ToolTip);
         Assert.Equal(MenuRowKind.Separator, rows[rows.IndexOf(download) - 1].Kind);
 
-        var mac = world.Build(new AllFeatures(Feature.YouTubeTools));
-        Assert.DoesNotContain(MediaMenus.Card(mac, mac.FindMedia(clip.Id)!), r => r.Header == "Descargar para uso local");
+        var withoutYtDlp = world.Build(new AllFeatures(Feature.YouTubeTools));
+        Assert.DoesNotContain(MediaMenus.Card(withoutYtDlp, withoutYtDlp.FindMedia(clip.Id)!), r => r.Header == "Descargar para uso local");
     }
 
     // ── Las teclas de la barra ───────────────────────────────────

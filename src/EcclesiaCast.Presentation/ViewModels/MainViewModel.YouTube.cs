@@ -3,7 +3,9 @@ using System.IO;
 using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Remote;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Diagnostics;
@@ -77,7 +79,10 @@ public sealed partial class MainViewModel
         // Played over the internet the video is always YouTube's to serve (and
         // its ads, if the account has no Premium); a copy on this computer
         // depends on nothing. The operator picks, once for the whole batch.
-        var choice = _textPrompt.Choose(
+        // Where YouTube cannot play over the internet (the Mac, until phase
+        // 5) there is nothing to pick: it is downloaded.
+        var canPlayOnline = _platformInfo.IsAvailable(Feature.YouTubeLive);
+        var choice = !canPlayOnline ? 1 : _textPrompt.Choose(
             "Agregar de YouTube",
             fresh.Count == 1
                 ? "¿Cómo querés usar este video?"
@@ -134,7 +139,10 @@ public sealed partial class MainViewModel
 
         StatusText = downloaded == fresh.Count
             ? StatusText
-            : $"Se bajaron {downloaded} de {fresh.Count}. Los que no, quedaron en «{tab}» para reproducir por internet.";
+            : canPlayOnline
+                ? $"Se bajaron {downloaded} de {fresh.Count}. Los que no, quedaron en «{tab}» para reproducir por internet."
+                : string.Format(System.Globalization.CultureInfo.CurrentCulture,
+                    Textos.Medios_YouTube_SinBajarSinReproducir, downloaded, fresh.Count, tab);
     }
 
     /// <summary>

@@ -39,13 +39,14 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
-    public void On_the_Mac_the_bar_has_no_YouTube_web_pictures_window_or_link_buttons()
+    public void On_the_Mac_the_bar_has_no_YouTube_web_pictures_or_window_buttons_but_has_the_link()
     {
         using var open = WithMediaBar(new AvaloniaPlatformInfo());
 
-        foreach (var name in new[] { "MediaYouTubeButton", "MediaWebButton", "MediaImagesButton", "MediaWindowButton", "MediaLinkButton" })
+        foreach (var name in new[] { "MediaYouTubeButton", "MediaWebButton", "MediaImagesButton", "MediaWindowButton" })
             Assert.False(open.Named<Button>(name).IsVisible, name + " se ve en la Mac.");
-        foreach (var name in new[] { "MediaAddButton", "MediaPixabayButton", "MediaDiceButton", "MediaNewTabButton" })
+        // 🔗 came back with yt-dlp (batch 24b).
+        foreach (var name in new[] { "MediaAddButton", "MediaPixabayButton", "MediaDiceButton", "MediaNewTabButton", "MediaLinkButton" })
             Assert.True(open.Named<Button>(name).IsVisible, name + " no se ve.");
     }
 

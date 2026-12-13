@@ -1,7 +1,9 @@
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Desktop.Controls;
@@ -50,13 +52,51 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
-    public void On_the_Mac_nothing_of_YouTube_is_offered_to_be_saved()
+    public void On_the_Mac_YouTube_is_searched_and_saved_as_on_Windows()
     {
+        // With yt-dlp (batch 24b) 💾 and the search of YouTube are there.
         using var mac = WithMusic(new AvaloniaPlatformInfo());
-        Assert.False(InMusic<Button>(mac, "AudioSaveButton").IsVisible);
+        Assert.True(InMusic<Button>(mac, "AudioSaveButton").IsVisible);
+        Assert.True(InMusic<StackPanel>(mac, "YouTubeMusicBlock").IsVisible);
 
         using var windows = WithMusic();
         Assert.True(InMusic<Button>(windows, "AudioSaveButton").IsVisible);
+        Assert.True(InMusic<StackPanel>(windows, "YouTubeMusicBlock").IsVisible);
+    }
+
+    [AvaloniaFact]
+    public void Without_yt_dlp_nothing_of_YouTube_is_offered_in_Music()
+    {
+        using var open = WithMusic(new WithoutFeature(Presentation.Platform.Feature.YouTubeTools));
+        Assert.False(InMusic<Button>(open, "AudioSaveButton").IsVisible);
+        Assert.False(InMusic<StackPanel>(open, "YouTubeMusicBlock").IsVisible);
+    }
+
+    [AvaloniaFact]
+    public void The_results_of_YouTube_show_with_their_buttons_and_the_pads_search()
+    {
+        var read = WebThumbnail.Read;
+        WebThumbnail.Read = (_, _) => Task.FromResult(Array.Empty<byte>());
+        try
+        {
+            using var open = WithMusic();
+            Assert.False(InMusic<StackPanel>(open, "YouTubeMusicResultsPanel").IsVisible);
+            Assert.NotEmpty(InMusic<ItemsControl>(open, "PadKeyButtons").GetLogicalDescendants().OfType<Button>());
+
+            open.Vm.YouTubeMusicResults.Add(new Core.Media.YouTubeSearchResult("abc123def45", "Pad en Re", "Canal", TimeSpan.FromMinutes(4)));
+            ScreenBenchTests.Settle();
+
+            Assert.True(InMusic<StackPanel>(open, "YouTubeMusicResultsPanel").IsVisible);
+            var row = InMusic<ItemsControl>(open, "YouTubeMusicResultList").GetLogicalDescendants().OfType<Button>().ToList();
+            Assert.Equal(["Escuchar", "Sumar a la lista", "Guardar"], row.Select(b => AutomationProperties.GetName(b)));
+            Assert.Same(open.Vm.ListenYouTubeResultCommand, row[0].Command);
+            Assert.Same(open.Vm.SaveYouTubeResultCommand, row[2].Command);
+            Assert.Contains("Pad en Re", TextsOf(InMusic<ItemsControl>(open, "YouTubeMusicResultList")));
+        }
+        finally
+        {
+            WebThumbnail.Read = read;
+        }
     }
 
     [AvaloniaFact]

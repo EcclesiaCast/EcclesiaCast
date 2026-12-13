@@ -12,7 +12,7 @@ namespace EcclesiaCast.Presentation.Tests;
 public class TourMenuBarTests
 {
     private static readonly Feature[] NotOnTheMac =
-        [Feature.YouTubeBrowser, Feature.YouTubeTools, Feature.WebPanel, Feature.WindowCapture];
+        [Feature.YouTubeBrowser, Feature.WebPanel, Feature.WindowCapture];
 
     [Fact]
     public void On_the_Mac_no_step_opens_or_lights_a_menu_of_the_bar()

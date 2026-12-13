@@ -28,4 +28,61 @@
   <data name="Ajustes.General.IdiomaReiniciar" xml:space="preserve">
     <value>[Ľïšţõ. Ëľ pŕõĝŕãmã šë vã ã vëŕ ëñ ëšţë ïđïõmã ľã pŕóẋïmã vëž qüë ľõ ãƀŕãš; ñõ ĥãçë fãľţã çëŕŕãŕľõ ãĥõŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Medios.YouTube.SinBajarSinReproducir" xml:space="preserve">
+    <value>[Šë ƀãjãŕõñ {0} đë {1}. Ľõš qüë ñõ, qüëđãŕõñ ëñ «{2}»: šë ƀãjãñ đëšpüéš çõñ çľïç đëŕëçĥõ → «Đëšçãŕĝãŕ pãŕã üšõ ľõçãľ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Titulo" xml:space="preserve">
+    <value>[ƁÜŠÇÃŔ ËÑ ÝÕÜŢÜƁË (ŠÓĽÕ ËĽ ÃÜĐÏÕ) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Buscar" xml:space="preserve">
+    <value>[Ɓüšçãŕ ëñ ÝõüŢüƀë ~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Caja" xml:space="preserve">
+    <value>[Ɓüšçãŕ múšïçã ëñ ÝõüŢüƀë ~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.CajaAyuda" xml:space="preserve">
+    <value>[Üñ ãŕţïšţã, üñã çãñçïóñ, «pãđ ëñ Ŕë»… õ pëĝá üñ ľïñķ đë ÝõüŢüƀë. Ëñţëŕ ƀüšçã. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Pads" xml:space="preserve">
+    <value>[Pãđš: ~~]</value>
+  </data>
+  <data name="Musica.YouTube.PadAyuda" xml:space="preserve">
+    <value>[Ɓüšçãŕ pãđš ëñ ëšţë ţõñõ ëñ ÝõüŢüƀë ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Buscando" xml:space="preserve">
+    <value>[Ɓüšçãñđõ ëñ ÝõüŢüƀë… ~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Cerrar" xml:space="preserve">
+    <value>[Çëŕŕãŕ ľõš ŕëšüľţãđõš ~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.SumarTodos" xml:space="preserve">
+    <value>[Šümãŕ ţõđõš ~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.SumarTodosAyuda" xml:space="preserve">
+    <value>[Šümãŕ ţõđõš ľõš ŕëšüľţãđõš ã ľã ľïšţã (pãŕã múšïçã đë fõñđõ đë çõŕŕïđõ) ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Resultados" xml:space="preserve">
+    <value>[ŔËŠÜĽŢÃĐÕŠ ~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Escuchar" xml:space="preserve">
+    <value>[Ëšçüçĥãŕ ~~~]</value>
+  </data>
+  <data name="Musica.YouTube.EscucharAyuda" xml:space="preserve">
+    <value>[Ëšçüçĥãŕ ãĥõŕã (šóľõ ëľ ãüđïõ, põŕ ïñţëŕñëţ) ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Sumar" xml:space="preserve">
+    <value>[Šümãŕ ã ľã ľïšţã ~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.SumarAyuda" xml:space="preserve">
+    <value>[Šümãŕ ã ľã ľïšţã đë ãüđïõš ~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Guardar" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ~~~]</value>
+  </data>
+  <data name="Musica.YouTube.GuardarAyuda" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ëľ ãüđïõ ëñ ľã çõmpüţãđõŕã ý šümãŕľõ ã ľã ľïšţã: füñçïõñã šïñ ïñţëŕñëţ ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Explicacion" xml:space="preserve">
+    <value>[Šüëñã šóľõ ëľ ãüđïõ, põŕ ëľ mïšmõ ŕëpŕõđüçţõŕ đë ãŕŕïƀã: ľõ qüë ëšţá ëñ pãñţãľľã ñõ çãmƀïã. Ľõ qüë šüëñã põŕ ïñţëŕñëţ ţïëñë 🌐; çõñ 💾 qüëđã ĝüãŕđãđõ ý füñçïõñã šïñ ïñţëŕñëţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

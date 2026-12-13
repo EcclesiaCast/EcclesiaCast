@@ -209,13 +209,16 @@ public sealed class DesktopShell : IShell
 /// What the Avalonia program has. The functions that live in WPF windows
 /// (the web panel, capturing a window, YouTube live, PowerPoint, the media
 /// keys, «Seguir la canción», the spelling checker) are not here yet, on a
-/// Mac or anywhere: their buttons stay hidden instead of failing.
+/// Mac or anywhere: their buttons stay hidden instead of failing. yt-dlp is
+/// (batch 24b): where this system has its helpers (<see cref="Presentation.Services.HelperTools"/>),
+/// 🔗, «Descargar para uso local», 💾 and YouTube in Música are offered.
 /// </summary>
 public sealed class AvaloniaPlatformInfo : IPlatformInfo
 {
     public PlatformSystem System => OperatingSystem.IsMacOS() ? PlatformSystem.Mac : PlatformSystem.Windows;
 
-    public bool IsAvailable(Feature feature) => false;
+    public bool IsAvailable(Feature feature) =>
+        feature == Feature.YouTubeTools && Presentation.Services.HelperTools.Current is not null;
 }
 
 /// <summary>A Mac has no installer that leaves a choice behind.</summary>
