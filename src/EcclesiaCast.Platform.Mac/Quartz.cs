@@ -4,27 +4,18 @@ using static EcclesiaCast.Platform.Mac.ObjC;
 namespace EcclesiaCast.Platform.Mac;
 
 /// <summary>
-/// The plain C calls of CoreFoundation, CoreGraphics and ImageIO that draw a
-/// PDF page into a PNG. They come with every macOS, so the <c>.app</c> carries
-/// nothing for them. Only ever reached on a Mac.
+/// The plain C calls of CoreFoundation, CoreGraphics and ImageIO around the
+/// picture of a PDF page, and the loading of PDFKit, which draws it. They come
+/// with every macOS, so the <c>.app</c> carries nothing for them. Only ever
+/// reached on a Mac.
 /// </summary>
 internal static class Quartz
 {
-    /// <summary>The 2×3 matrix of CoreGraphics: X = A·x + C·y + Tx, Y = B·x + D·y + Ty.</summary>
-    [StructLayout(LayoutKind.Sequential)]
-    public struct CGAffineTransform
-    {
-        public double A, B, C, D, Tx, Ty;
-    }
-
     private const string CoreFoundation = "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation";
     private const string CoreGraphics = "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics";
     private const string ImageIO = "/System/Library/Frameworks/ImageIO.framework/ImageIO";
 
-    /// <summary>kCGPDFMediaBox: the paper of the page.</summary>
-    public const int MediaBox = 0;
-
-    /// <summary>kCGPDFCropBox: the part of the page a reader shows.</summary>
+    /// <summary>kPDFDisplayBoxCropBox: the part of the page a reader shows.</summary>
     public const int CropBox = 1;
 
     /// <summary>kCGImageAlphaNoneSkipLast: red, green, blue and a fourth byte left out (a page is opaque).</summary>
@@ -44,33 +35,6 @@ internal static class Quartz
 
     [DllImport(CoreFoundation)]
     private static extern IntPtr CFStringCreateWithCString(IntPtr allocator, byte[] text, uint encoding);
-
-    [DllImport(CoreGraphics)]
-    public static extern IntPtr CGPDFDocumentCreateWithURL(IntPtr url);
-
-    [DllImport(CoreGraphics)]
-    public static extern void CGPDFDocumentRelease(IntPtr document);
-
-    [DllImport(CoreGraphics)]
-    public static extern nuint CGPDFDocumentGetNumberOfPages(IntPtr document);
-
-    [DllImport(CoreGraphics)]
-    [return: MarshalAs(UnmanagedType.I1)]
-    public static extern bool CGPDFDocumentIsUnlocked(IntPtr document);
-
-    [DllImport(CoreGraphics)]
-    [return: MarshalAs(UnmanagedType.I1)]
-    private static extern bool CGPDFDocumentUnlockWithPassword(IntPtr document, byte[] password);
-
-    /// <summary>The page, counted from 1; it belongs to the document (not released).</summary>
-    [DllImport(CoreGraphics)]
-    public static extern IntPtr CGPDFDocumentGetPage(IntPtr document, nuint pageNumber);
-
-    [DllImport(CoreGraphics)]
-    public static extern CGRect CGPDFPageGetBoxRect(IntPtr page, int box);
-
-    [DllImport(CoreGraphics)]
-    public static extern int CGPDFPageGetRotationAngle(IntPtr page);
 
     [DllImport(CoreGraphics)]
     private static extern IntPtr CGColorSpaceCreateWithName(IntPtr name);
@@ -98,16 +62,10 @@ internal static class Quartz
     public static extern void CGContextFillRect(IntPtr context, CGRect rect);
 
     [DllImport(CoreGraphics)]
-    public static extern void CGContextConcatCTM(IntPtr context, CGAffineTransform transform);
-
-    [DllImport(CoreGraphics)]
-    public static extern void CGContextClipToRect(IntPtr context, CGRect rect);
+    public static extern void CGContextScaleCTM(IntPtr context, double x, double y);
 
     [DllImport(CoreGraphics)]
     public static extern void CGContextSetInterpolationQuality(IntPtr context, int quality);
-
-    [DllImport(CoreGraphics)]
-    public static extern void CGContextDrawPDFPage(IntPtr context, IntPtr page);
 
     [DllImport(CoreGraphics)]
     public static extern void CGImageRelease(IntPtr image);
@@ -122,19 +80,19 @@ internal static class Quartz
     [return: MarshalAs(UnmanagedType.I1)]
     private static extern bool CGImageDestinationFinalize(IntPtr destination);
 
+    /// <summary>The class PDFDocument, loading PDFKit the first time: nothing else in the program does.</summary>
+    public static IntPtr PdfDocumentClass()
+    {
+        NativeLibrary.Load("/System/Library/Frameworks/PDFKit.framework/PDFKit");
+        return objc_getClass("PDFDocument");
+    }
+
     /// <summary>A file URL for <paramref name="path"/> (released by the caller), or zero.</summary>
     public static IntPtr FileUrl(string path)
     {
         var bytes = System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(path));
         return CFURLCreateFromFileSystemRepresentation(IntPtr.Zero, bytes, bytes.Length, false);
     }
-
-    /// <summary>
-    /// Opens a PDF that has a password only to be printed or copied (an empty
-    /// one opens it, as Vista Previa does). False when it asks for one to be read.
-    /// </summary>
-    public static bool Unlock(IntPtr document) =>
-        CGPDFDocumentIsUnlocked(document) || CGPDFDocumentUnlockWithPassword(document, [0]);
 
     /// <summary>
     /// sRGB, the color of a PDF and of a PNG, so a page looks the same as in

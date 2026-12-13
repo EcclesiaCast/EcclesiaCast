@@ -179,7 +179,7 @@ Spotify, seguir la canción, actualizaciones) no aparece.
 avisadas»):
 
 - ~~**PDF en la Mac** (tanda 23b)~~: hecho el 12/12 con el lector que trae
-  la Mac (`MacPdfRenderer`, CoreGraphics), sin PDFium. Lo que hace la cuenta
+  la Mac (`MacPdfRenderer`, PDFKit), sin PDFium. Lo que hace la cuenta
   del tamaño y el giro de cada página (`PdfPageLayout`) se prueba en Windows;
   el dibujo, sólo en una Mac (plan, sección 7.3, punto 2.6).
 - **La visita con un culto entero de mentira** (plan, sección 7.3): todo lo

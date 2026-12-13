@@ -18,69 +18,34 @@ public sealed class MacPdfRendererTests
     [Fact]
     public void A_landscape_page_is_long_edge_wide_and_a_portrait_one_long_edge_tall()
     {
-        var wide = PdfPageLayout.For(0, 0, 842, 595, 0, 3840);
+        var wide = PdfPageLayout.For(842, 595, 0, 3840);
         Assert.Equal((3840, 2714), (wide.Width, wide.Height));
 
-        var tall = PdfPageLayout.For(0, 0, 595, 842, 0, 3840);
+        var tall = PdfPageLayout.For(595, 842, 0, 3840);
         Assert.Equal((2714, 3840), (tall.Width, tall.Height));
 
-        var square = PdfPageLayout.For(0, 0, 500, 500, 0, 1000);
-        Assert.Equal((1000, 1000), (square.Width, square.Height));
+        var square = PdfPageLayout.For(500, 500, 0, 1000);
+        Assert.Equal((1000, 1000, 2d), (square.Width, square.Height, square.Scale));
     }
 
-    [Fact]
-    public void The_crop_box_fills_the_picture_from_corner_to_corner()
-    {
-        // A crop box that does not start at (0, 0).
-        var layout = PdfPageLayout.For(100, 50, 200, 100, 0, 400);
-
-        Assert.Equal((400, 200), (layout.Width, layout.Height));
-        Assert.Equal((0d, 0d), layout.Apply(100, 50));
-        Assert.Equal((400d, 200d), layout.Apply(300, 150));
-    }
-
-    /// <summary>
-    /// /Rotate turns the page clockwise, as a reader shows it: a portrait
-    /// page turned a quarter is landscape, and its top left corner ends up at
-    /// the top right (pixels with the y going up, as CoreGraphics draws).
-    /// </summary>
     [Theory]
-    [InlineData(90, 400d, 200d, 400d, 0d)]
-    [InlineData(-270, 400d, 200d, 400d, 0d)]
-    [InlineData(450, 400d, 200d, 400d, 0d)]
-    [InlineData(180, 200d, 0d, 0d, 0d)]
-    [InlineData(270, 0d, 0d, 0d, 200d)]
-    [InlineData(0, 0d, 400d, 200d, 400d)]
-    public void A_turned_page_lands_the_way_a_reader_shows_it(
-        int rotation, double topLeftX, double topLeftY, double topRightX, double topRightY)
+    [InlineData(0, 200, 400)]
+    [InlineData(90, 400, 200)]
+    [InlineData(180, 200, 400)]
+    [InlineData(270, 400, 200)]
+    [InlineData(-90, 400, 200)]
+    [InlineData(450, 400, 200)]
+    public void A_quarter_turn_changes_which_side_is_the_long_one(int rotation, int width, int height)
     {
-        // A portrait page, 100 by 200 points, from (10, 20).
-        var layout = PdfPageLayout.For(10, 20, 100, 200, rotation, 400);
+        var layout = PdfPageLayout.For(100, 200, rotation, 400);
 
-        var sideways = rotation is 90 or -270 or 450 or 270;
-        Assert.Equal(sideways ? (400, 200) : (200, 400), (layout.Width, layout.Height));
-        AssertNear((topLeftX, topLeftY), layout.Apply(10, 220));
-        AssertNear((topRightX, topRightY), layout.Apply(110, 220));
-    }
-
-    [Fact]
-    public void The_crop_box_is_cut_to_the_paper()
-    {
-        var paper = (0d, 0d, 200d, 100d);
-
-        Assert.Equal(paper, PdfPageLayout.Visible((-50, -50, 300, 200), paper));
-        Assert.Equal((100d, 0d, 100d, 100d), PdfPageLayout.Visible((100, 0, 200, 100), paper));
-        Assert.Equal((10d, 20d, 30d, 40d), PdfPageLayout.Visible((10, 20, 30, 40), paper));
-        // Written from corner to corner the other way round.
-        Assert.Equal((10d, 20d, 30d, 40d), PdfPageLayout.Visible((40, 60, -30, -40), paper));
-        // A crop box off the paper says nothing: the whole paper.
-        Assert.Equal(paper, PdfPageLayout.Visible((500, 500, 10, 10), paper));
+        Assert.Equal((width, height, 2d), (layout.Width, layout.Height, layout.Scale));
     }
 
     [Fact]
     public void A_page_without_size_is_refused()
     {
-        Assert.Throws<InvalidOperationException>(() => PdfPageLayout.For(0, 0, 0, 100, 0, 400));
+        Assert.Throws<InvalidOperationException>(() => PdfPageLayout.For(0, 100, 0, 400));
     }
 
     [Fact]
@@ -96,7 +61,7 @@ public sealed class MacPdfRendererTests
     /// <summary>
     /// On a Mac: four pages with a red half and a white half. The first is
     /// plain; the second is portrait turned a quarter (its red bottom ends up
-    /// on the left); the third has a crop box that leaves a green strip out;
+    /// on the left quarter); the third has a crop box that leaves a green strip out;
     /// the fourth has a crop box bigger than its paper.
     /// </summary>
     [AvaloniaFact]
@@ -124,8 +89,11 @@ public sealed class MacPdfRendererTests
 
                 using var page = new Bitmap(target);
                 Assert.Equal(new PixelSize(400, 200), page.PixelSize);
-                Assert.False(IsWhite(page, 20, 100), $"página {index + 1}: la izquierda tiene que ser roja");
-                Assert.True(IsWhite(page, 380, 100), $"página {index + 1}: la derecha tiene que ser blanca");
+                // Near the corners: a page not turned, or not moved to its box, differs in one.
+                Assert.True(IsRed(page, 20, 20) && IsRed(page, 20, 180), $"página {index + 1}: la izquierda tiene que ser roja");
+                Assert.True(IsWhite(page, 380, 20) && IsWhite(page, 380, 180), $"página {index + 1}: la derecha tiene que ser blanca");
+                if (index == 1)
+                    Assert.True(IsWhite(page, 150, 100), "página 2: el rojo tiene que llegar sólo a un cuarto");
             }
 
             // Drawn again over the same file, as «Volver a importar» does.
@@ -147,14 +115,11 @@ public sealed class MacPdfRendererTests
     }
 
     /// <summary>
-    /// Asks a Mac whether something written over a page (an annotation: a text
-    /// box, a stamp, a filled field) comes out in the picture. Windows draws it
-    /// (tried with this same PDF). CoreGraphics is expected to leave it out,
-    /// but nothing proves it yet. Either answer passes, so the test program
-    /// still gets packed: the answer goes to the summary of the run in GitHub.
+    /// What is written over a page (an annotation: a text box, a stamp, a
+    /// filled field) comes out in the picture, as on Windows.
     /// </summary>
     [AvaloniaFact]
-    public async Task On_the_Mac_it_is_told_whether_an_annotation_is_drawn()
+    public async Task On_the_Mac_an_annotation_is_drawn()
     {
         if (!OperatingSystem.IsMacOS())
             return;
@@ -171,14 +136,8 @@ public sealed class MacPdfRendererTests
             await document.RenderPageAsync(0, target, 400);
 
             using var page = new Bitmap(target);
+            Assert.True(IsRed(page, 20, 100), "la anotación roja de la izquierda no salió");
             Assert.True(IsWhite(page, 380, 100), "la derecha tiene que ser blanca");
-
-            var answer = IsWhite(page, 20, 100)
-                ? "PDF en la Mac: las anotaciones NO se dibujan (falta pasar a PDFKit)."
-                : "PDF en la Mac: las anotaciones se dibujan.";
-            TestContext.Current.TestOutputHelper?.WriteLine(answer);
-            if (Environment.GetEnvironmentVariable("GITHUB_STEP_SUMMARY") is { Length: > 0 } summary)
-                File.AppendAllText(summary, answer + "\n");
         }
         finally
         {
@@ -186,14 +145,21 @@ public sealed class MacPdfRendererTests
         }
     }
 
-    private static void AssertNear((double X, double Y) expected, (double X, double Y) actual)
-    {
-        Assert.Equal(expected.X, actual.X, 6);
-        Assert.Equal(expected.Y, actual.Y, 6);
-    }
-
     /// <summary>True when every channel of the pixel is close to full, whatever their order.</summary>
     private static bool IsWhite(Bitmap bitmap, int x, int y)
+    {
+        var pixel = Pixel(bitmap, x, y);
+        return pixel[0] > 240 && pixel[1] > 240 && pixel[2] > 240;
+    }
+
+    /// <summary>Red, whether the picture gives it first or third; neither white nor green.</summary>
+    private static bool IsRed(Bitmap bitmap, int x, int y)
+    {
+        var pixel = Pixel(bitmap, x, y);
+        return pixel[1] < 90 && (pixel[0] > 200) != (pixel[2] > 200);
+    }
+
+    private static byte[] Pixel(Bitmap bitmap, int x, int y)
     {
         var pixel = new byte[4];
         var handle = GCHandle.Alloc(pixel, GCHandleType.Pinned);
@@ -205,7 +171,7 @@ public sealed class MacPdfRendererTests
         {
             handle.Free();
         }
-        return pixel[0] > 240 && pixel[1] > 240 && pixel[2] > 240;
+        return pixel;
     }
 
     private const string RedLeftHalf = "1 0 0 rg 0 0 100 100 re f";
@@ -217,9 +183,9 @@ public sealed class MacPdfRendererTests
             // Landscape, 200 by 100, red on the left half.
             "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 100] /Contents 4 0 R >>",
             Stream(RedLeftHalf),
-            // Portrait, 100 by 200, red on the bottom half, turned a quarter clockwise.
+            // Portrait, 100 by 200, red on the bottom quarter, turned a quarter clockwise.
             "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 200] /Rotate 90 /Contents 6 0 R >>",
-            Stream(RedLeftHalf),
+            Stream("1 0 0 rg 0 0 100 50 re f"),
             // 300 by 100 with a green strip on the left that the crop box leaves out.
             "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 100] /CropBox [100 0 300 100] /Contents 8 0 R >>",
             Stream("0 1 0 rg 0 0 100 100 re f 1 0 0 rg 100 0 100 100 re f"),

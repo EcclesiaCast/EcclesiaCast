@@ -66,6 +66,54 @@ internal static class ObjC
     [return: MarshalAs(UnmanagedType.I1)]
     private static extern bool MsgBoolULong(IntPtr receiver, IntPtr selector, ulong argument);
 
+    [DllImport(Library)]
+    private static extern IntPtr objc_autoreleasePoolPush();
+
+    [DllImport(Library)]
+    private static extern void objc_autoreleasePoolPop(IntPtr pool);
+
+    [DllImport(Library, EntryPoint = "objc_msgSend")]
+    private static extern void MsgVoid(IntPtr receiver, IntPtr selector);
+
+    [DllImport(Library, EntryPoint = "objc_msgSend")]
+    private static extern IntPtr MsgPtrLong(IntPtr receiver, IntPtr selector, long argument);
+
+    // Apple chips, the only build there is, return a CGRect through objc_msgSend.
+    [DllImport(Library, EntryPoint = "objc_msgSend")]
+    private static extern CGRect MsgRectLong(IntPtr receiver, IntPtr selector, long argument);
+
+    [DllImport(Library, EntryPoint = "objc_msgSend")]
+    private static extern void MsgVoidLongPtr(IntPtr receiver, IntPtr selector, long first, IntPtr second);
+
+    [DllImport(Library, EntryPoint = "objc_msgSend")]
+    [return: MarshalAs(UnmanagedType.I1)]
+    private static extern bool MsgBoolPtr(IntPtr receiver, IntPtr selector, IntPtr argument);
+
+    public static void SendVoid(IntPtr receiver, string selector) => MsgVoid(receiver, sel_registerName(selector));
+
+    public static IntPtr SendPtrLong(IntPtr receiver, string selector, long argument) =>
+        MsgPtrLong(receiver, sel_registerName(selector), argument);
+
+    public static CGRect SendRectLong(IntPtr receiver, string selector, long argument) =>
+        MsgRectLong(receiver, sel_registerName(selector), argument);
+
+    public static void SendVoidLongPtr(IntPtr receiver, string selector, long first, IntPtr second) =>
+        MsgVoidLongPtr(receiver, sel_registerName(selector), first, second);
+
+    public static bool SendBoolPtr(IntPtr receiver, string selector, IntPtr argument) =>
+        MsgBoolPtr(receiver, sel_registerName(selector), argument);
+
+    /// <summary>
+    /// Where what Objective-C autoreleases goes until disposed: the threads of
+    /// .NET have no pool of their own, as the ones of AppKit do.
+    /// </summary>
+    public readonly struct AutoreleasePool() : IDisposable
+    {
+        private readonly IntPtr _pool = objc_autoreleasePoolPush();
+
+        public void Dispose() => objc_autoreleasePoolPop(_pool);
+    }
+
     public static IntPtr SendPtrInt(IntPtr receiver, string selector, int argument) =>
         MsgPtrInt(receiver, sel_registerName(selector), argument);
 

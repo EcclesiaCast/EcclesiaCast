@@ -2,7 +2,7 @@
 
   <!-- What talks to macOS and does not draw on the screen: the output
        window's level and Spaces, App Nap, «caffeinate», the folders of the
-       program and, since batch 23b, the pages of a PDF (CoreGraphics). Plain
+       program and, since batch 23b, the pages of a PDF (PDFKit). Plain
        net10.0 with calls into the Objective-C runtime (libobjc) and the C
        frameworks every macOS has, taken from the prototype of batch 1. On any
        other system every class here does nothing, so the Avalonia program

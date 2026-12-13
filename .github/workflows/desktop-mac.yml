@@ -30,13 +30,7 @@ jobs:
       # The Avalonia tests (the render bench, the windows, the program put
       # together without a screen) on this Mac before packing anything.
       - name: Test the Avalonia program
-        # What a test wrote in the summary of the run about PDF is also raised
-        # as a notice, which the page of the run shows without signing in.
-        run: |
-          code=0
-          dotnet test tests/EcclesiaCast.Desktop.Tests --configuration Release --verbosity normal || code=$?
-          grep '^PDF en la Mac' "$GITHUB_STEP_SUMMARY" | sed 's/^/::notice::/' || true
-          exit $code
+        run: dotnet test tests/EcclesiaCast.Desktop.Tests --configuration Release --verbosity normal
 
       # What the render bench drew on this Mac (pictures and measures) and the
       # comparator's report against the Windows reference in the selawik
