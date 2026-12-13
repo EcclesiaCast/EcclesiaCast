@@ -429,6 +429,13 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         _projection.TurnOffRequested += (_, _) => HideOutput();
         FloatingOutputSettings.ShapeChanged += (_, _) => OnPropertyChanged(nameof(OutputAspectRatio));
         OutputAreaSettings.Changed += (_, _) => OnPropertyChanged(nameof(OutputAspectRatio));
+        // The slides are laid out on the shape of the output (tanda 2 de pantallas LED).
+        PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(OutputAspectRatio))
+                SyncOutputCanvas();
+        };
+        SyncOutputCanvas();
         _stage.VisibilityChanged += (_, _) => IsStageVisible = _stage.IsVisible;
         LoadStageLayouts();
         LoadSongMaxLines();

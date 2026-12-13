@@ -123,17 +123,76 @@ public partial class SlideView : UserControl
 
     private (int Start, int End)? _selection;
 
-    private const double CanvasWidth = SlideTextFit.CanvasWidth;
-    private const double CanvasHeight = SlideTextFit.CanvasHeight;
     private const double SecondarySpacing = SlideTextFit.SecondarySpacing;
 
     private string? _lastBackgroundImagePath;
     private DispatcherTimer? _countdownTicker;
 
+    /// <summary>The canvas the slide is laid out on: 1920×1080, or the shape of the output.</summary>
+    private SlideCanvas _canvas = SlideCanvas.Design;
+
+    private double CanvasWidth => _canvas.Width;
+    private double CanvasHeight => _canvas.Height;
+
+    private bool _followsOutput;
+
     public SlideView()
     {
         InitializeComponent();
         OnStateChanged(State);
+        Loaded += (_, _) =>
+        {
+            if (!_followsOutput)
+                return;
+            OutputCanvas.Changed -= OnOutputCanvasChanged;
+            OutputCanvas.Changed += OnOutputCanvasChanged;
+            UseCanvas(OutputCanvas.Current);
+        };
+        Unloaded += (_, _) => OutputCanvas.Changed -= OnOutputCanvasChanged;
+    }
+
+    /// <summary>
+    /// Lays the slide out on the shape of the output (an LED area, the
+    /// floating window, the monitor) instead of 1920×1080: what the screen,
+    /// LIVE, PREVIEW and the stage mirror do. The designers leave it off, so
+    /// their boxes are drawn over the 1920×1080 of the designs.
+    /// </summary>
+    public bool FollowsOutput
+    {
+        get => _followsOutput;
+        set
+        {
+            if (_followsOutput == value)
+                return;
+            _followsOutput = value;
+            if (!value)
+                OutputCanvas.Changed -= OnOutputCanvasChanged;
+            else if (IsLoaded)
+                OutputCanvas.Changed += OnOutputCanvasChanged;
+            UseCanvas(value ? OutputCanvas.Current : SlideCanvas.Design);
+        }
+    }
+
+    private void OnOutputCanvasChanged(object? sender, EventArgs e) => UseCanvas(OutputCanvas.Current);
+
+    /// <summary>Takes another canvas and draws everything on it again.</summary>
+    private void UseCanvas(SlideCanvas canvas)
+    {
+        if (canvas == _canvas)
+            return;
+
+        _canvas = canvas;
+        RootCanvas.Width = canvas.Width;
+        RootCanvas.Height = canvas.Height;
+
+        ApplyTheme();
+        RenderText();
+        RenderExtraBoxes();
+        RenderLogo();
+        if (Countdown is { OnScreen: true })
+            RenderCountdown();
+        if (NamePlate is { IsEmpty: false } plate && NamePlateLayer.Visibility == Visibility.Visible)
+            ShowPlateArt(plate, _plateStyle, _plateStyle.Design != NamePlateDesign.Classic);
     }
 
     public SlideContent? Slide
@@ -259,9 +318,11 @@ public partial class SlideView : UserControl
             // The box is a frame the text sits inside, exactly like the main
             // one: the vertical alignment decides where within it. Its card
             // and accent stroke are drawn as the cards draw them (SlideDecor).
-            var holder = SlideDecor.Box(box, mainFont, EffectiveCase);
-            Canvas.SetLeft(holder, box.X);
-            Canvas.SetTop(holder, box.Y);
+            // Drawn over 1920×1080: stretched to the canvas, its letters as they are.
+            var placed = _canvas.Place(box);
+            var holder = SlideDecor.Box(placed, mainFont, EffectiveCase);
+            Canvas.SetLeft(holder, placed.X);
+            Canvas.SetTop(holder, placed.Y);
             ExtraBoxLayer.Children.Add(holder);
         }
     }
@@ -510,7 +571,7 @@ public partial class SlideView : UserControl
         MainText.TextWrapping = wrapping;
         SecondaryText.TextWrapping = wrapping;
 
-        var fit = SlideTextFit.Fit(Slide, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip);
+        var fit = SlideTextFit.Fit(Slide, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip, _canvas);
         TextLayer.Margin = fit.Margin;
         MainText.FontSize = fit.FontSize;
         var secondaryScale = theme.SecondaryMatchesPrimary ? 1.0 : theme.SecondaryScale;

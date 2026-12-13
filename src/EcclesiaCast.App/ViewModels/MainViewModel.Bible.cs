@@ -657,7 +657,7 @@ public sealed partial class MainViewModel
                     new SlideContent(
                         i == 0 && theme.ShowVerseNumbers ? $"{group.Numbers}  {piece.Main}" : piece.Main,
                         measured, piece.Secondary, theme),
-                    label, secondaryLabel))
+                    label, secondaryLabel, canvas: Services.OutputCanvas.Current))
                 .ToList();
 
             for (var part = 0; part < parts.Count; part++)

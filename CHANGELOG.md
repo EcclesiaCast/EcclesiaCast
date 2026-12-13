@@ -22,6 +22,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - **Patrón de prueba:** un borde rojo, las esquinas, una grilla y un círculo, con el tamaño en el
     medio. Si falta un lado, la imagen está cortada o corrida para ese lado; si el círculo se ve
     ovalado, la controladora estira la imagen. En los números, ↑ y ↓ suman o restan 1 (con Shift, 10).
+  - **La letra toma la forma de la pantalla.** La letra, la Biblia, las placas de nombre, la cuenta
+    regresiva y los avisos ya no se arman sobre un 16:9 fijo: en una LED de 3:2 la letra sale más
+    grande, y en una pantalla ancha (2,5:1) el fondo y la letra llegan de punta a punta. Lo mismo
+    con un monitor que no es 16:9 (por ejemplo 16:10) y con la ventana flotante. Las miniaturas de
+    las diapositivas, PREVIEW, LIVE y el espejo de la pantalla de escenario toman la misma forma.
+    Los cuadros que dibujaste en un diseño se estiran a la pantalla sin cambiar el tamaño de su
+    letra. La transmisión (OBS) sigue en 16:9.
 
 ### Cambiado
 
