@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using EcclesiaCast.Presentation.Platform;
 
 namespace EcclesiaCast.Presentation.Services;
@@ -6,7 +7,9 @@ namespace EcclesiaCast.Presentation.Services;
 /// The file names and download addresses of the helper programs (yt-dlp,
 /// the JavaScript runtime it needs for YouTube, ffmpeg), which change from
 /// one system to another. <see cref="ToolInstaller"/> and <see cref="YtDlp"/>
-/// take them only from here.
+/// take them only from here. They are downloaded to the tools folder of the
+/// program's data (<see cref="IPlatformPaths.ToolsFolder"/>), never inside the
+/// program: on a Mac the .app is signed and must not change.
 /// </summary>
 public sealed record HelperTools(
     string YtDlpFile,
@@ -17,15 +20,30 @@ public sealed record HelperTools(
     string FfprobeFile)
 {
     /// <summary>
-    /// The ones of this system, or null where there are none yet: only Windows
-    /// has them. Outside Windows nothing is downloaded or run (a Windows
-    /// <c>.exe</c> would never work there); the Mac's come in batch 24b.
+    /// Folders looked at after the PATH. A program opened from the Finder gets
+    /// a short PATH without Homebrew's folders, where ffmpeg usually is on a
+    /// Mac. None on Windows.
+    /// </summary>
+    public IReadOnlyList<string> ExtraFolders { get; init; } = [];
+
+    /// <summary>
+    /// A downloaded helper must be marked as a program before it runs (chmod
+    /// +x), and on a Mac lose the quarantine mark. Not on Windows.
+    /// </summary>
+    public bool NeedsExecutePermission { get; init; }
+
+    /// <summary>
+    /// The ones of this system: Windows and the Mac (batch 24b). On any other
+    /// system there are none and nothing is downloaded or run.
     /// </summary>
     public static HelperTools? Current { get; } =
-        For(OperatingSystem.IsWindows() ? PlatformSystem.Windows : PlatformSystem.Mac);
+        OperatingSystem.IsWindows() ? Windows
+        : OperatingSystem.IsMacOS() ? Mac(RuntimeInformation.OSArchitecture)
+        : null;
 
-    /// <summary>The helpers of <paramref name="system"/>; null for the Mac, for now.</summary>
-    public static HelperTools? For(PlatformSystem system) => system == PlatformSystem.Windows ? Windows : null;
+    /// <summary>The helpers of <paramref name="system"/>; a Mac with an Apple chip unless told otherwise.</summary>
+    public static HelperTools For(PlatformSystem system, Architecture architecture = Architecture.Arm64) =>
+        system == PlatformSystem.Windows ? Windows : Mac(architecture);
 
     public static HelperTools Windows => new(
         YtDlpFile: "yt-dlp.exe",
@@ -36,4 +54,28 @@ public sealed record HelperTools(
         DenoUrl: "https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip",
         FfmpegFile: "ffmpeg.exe",
         FfprobeFile: "ffprobe.exe");
+
+    /// <summary>
+    /// The Mac's, checked on the projects' own pages on 13/12/2026: yt-dlp's
+    /// README calls <c>yt-dlp_macos</c> the «Universal MacOS (10.15+)
+    /// standalone executable» (Apple chip and Intel in one file, and it updates
+    /// itself with <c>-U</c>; the <c>.zip</c> one does not); deno has one zip
+    /// per chip, <c>deno-aarch64-apple-darwin.zip</c> for an Apple chip and
+    /// <c>deno-x86_64-apple-darwin.zip</c> for Intel. ffmpeg is not downloaded:
+    /// it is used when the Mac has it (Homebrew).
+    /// </summary>
+    public static HelperTools Mac(Architecture architecture) => new(
+        YtDlpFile: "yt-dlp_macos",
+        YtDlpUrl: "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos",
+        DenoFile: "deno",
+        DenoUrl: architecture == Architecture.X64
+            ? "https://github.com/denoland/deno/releases/latest/download/deno-x86_64-apple-darwin.zip"
+            : "https://github.com/denoland/deno/releases/latest/download/deno-aarch64-apple-darwin.zip",
+        FfmpegFile: "ffmpeg",
+        FfprobeFile: "ffprobe")
+    {
+        // Homebrew: /opt/homebrew on an Apple chip, /usr/local on Intel.
+        ExtraFolders = ["/opt/homebrew/bin", "/usr/local/bin"],
+        NeedsExecutePermission = true,
+    };
 }

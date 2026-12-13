@@ -75,6 +75,15 @@ public static partial class YtDlp
             }
         }
 
+        // The folders a program opened from the Finder does not have in its
+        // PATH (Homebrew's, on a Mac). None on Windows.
+        foreach (var folder in HelperTools.Current?.ExtraFolders ?? [])
+        {
+            var candidate = Path.Combine(folder, fileName);
+            if (File.Exists(candidate))
+                return candidate;
+        }
+
         return null;
     }
 
@@ -127,6 +136,12 @@ public static partial class YtDlp
         {
             await Installer.DownloadYtDlpAsync(progress, cancellation);
             WriteCheckStamp(); // a fresh download is the newest by definition
+        }
+        else if (Installer.YtDlpPath is { } existing)
+        {
+            // A copy that lost its execute mark (copied by hand, a backup)
+            // still runs. Nothing on Windows.
+            Installer.MakeRunnable(existing);
         }
 
         if (FindRuntime() is null)
@@ -363,6 +378,15 @@ public static partial class YtDlp
         {
             arguments.Add("--merge-output-format");
             arguments.Add("mp4");
+
+            // yt-dlp only looks in its PATH, which on a Mac opened from the
+            // Finder has no Homebrew: it is told where ffmpeg is. Windows,
+            // with no extra folders, goes as always.
+            if (HelperTools.Current?.ExtraFolders.Count > 0 && FindFfmpeg() is { } ffmpeg)
+            {
+                arguments.Add("--ffmpeg-location");
+                arguments.Add(ffmpeg);
+            }
         }
 
         if (FindRuntime() is { } runtime)

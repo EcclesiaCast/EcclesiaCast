@@ -21,7 +21,7 @@ public sealed class ToolDownloadException(string message, Exception? inner = nul
 /// </summary>
 public sealed class ToolInstaller(string folder, HelperTools? tools)
 {
-    /// <summary>The helpers of this system (none outside Windows, for now).</summary>
+    /// <summary>The helpers of this system (Windows and the Mac; none on another).</summary>
     public ToolInstaller(string folder)
         : this(folder, HelperTools.Current)
     {
@@ -54,6 +54,7 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
         Directory.CreateDirectory(folder);
         var partial = target + ".part";
         await DownloadAsync(YtDlpUrl, partial, "Bajando el descargador de videos", progress, cancellation);
+        MakeRunnable(partial);
         File.Move(partial, target, overwrite: true);
         Log.Information("yt-dlp instalado en {Path}", target);
     }
@@ -74,6 +75,7 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
                 ?? throw new ToolDownloadException("El componente de YouTube bajado no es el esperado.");
             var partial = target + ".part";
             entry.ExtractToFile(partial, overwrite: true);
+            MakeRunnable(partial);
             File.Move(partial, target, overwrite: true);
             Log.Information("deno instalado en {Path}", target);
         }
@@ -84,6 +86,48 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
         finally
         {
             try { File.Delete(zip); } catch (IOException) { /* ya se limpiará */ }
+        }
+    }
+
+    /// <summary>
+    /// Leaves a downloaded helper ready to run where the system asks for it
+    /// (the Mac): marked as a program (rwxr-xr-x, as chmod 755) and without
+    /// the quarantine mark, so Gatekeeper does not stop it the first time. A
+    /// file the program downloads itself usually has no such mark; it is
+    /// taken off anyway, and its absence is not an error. Nothing on Windows.
+    /// </summary>
+    public void MakeRunnable(string path)
+    {
+        if (tools is not { NeedsExecutePermission: true } || OperatingSystem.IsWindows() || !File.Exists(path))
+            return;
+
+        File.SetUnixFileMode(path,
+            UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute
+            | UnixFileMode.GroupRead | UnixFileMode.GroupExecute
+            | UnixFileMode.OtherRead | UnixFileMode.OtherExecute);
+
+        if (!OperatingSystem.IsMacOS())
+            return;
+
+        try
+        {
+            var info = new System.Diagnostics.ProcessStartInfo("/usr/bin/xattr")
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardError = true,
+                RedirectStandardOutput = true,
+            };
+            info.ArgumentList.Add("-d");
+            info.ArgumentList.Add("com.apple.quarantine");
+            info.ArgumentList.Add(path);
+            using var process = System.Diagnostics.Process.Start(info);
+            // xattr ends with an error when there was no mark: that is fine.
+            process?.WaitForExit(5000);
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            Log.Warning(ex, "No se pudo sacar la marca de cuarentena de {Path}", path);
         }
     }
 
