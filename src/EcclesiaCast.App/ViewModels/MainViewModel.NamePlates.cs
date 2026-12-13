@@ -57,6 +57,20 @@ public sealed partial class MainViewModel
     /// <summary>What the plate on the screen says of itself, without «todas»: that one can change while it is up.</summary>
     private bool _shownPlateStreamOnly;
 
+    /// <summary>The small third line of some designs; empty, the style's own.</summary>
+    [ObservableProperty]
+    private string _namePlateTag = string.Empty;
+
+    /// <summary>What the QR code of the «Redes con QR» design opens.</summary>
+    [ObservableProperty]
+    private string _namePlateLink = string.Empty;
+
+    /// <summary>The chosen style draws the small line: its field shows.</summary>
+    public bool NamePlateUsesTag => NamePlateStyleSettings.Find(NamePlateStyleName).Design
+        is NamePlateDesign.PhotoCard or NamePlateDesign.Message or NamePlateDesign.Social;
+
+    public bool NamePlateUsesLink => NamePlateStyleSettings.Find(NamePlateStyleName).Design == NamePlateDesign.Social;
+
     /// <summary>The picture or short video beside the words; null for words only.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(NamePlateImageLabel), nameof(NamePlateHasImage))]
@@ -86,6 +100,7 @@ public sealed partial class MainViewModel
 
     /// <summary>The style of the plate being written (its look, its movement, where it is seen).</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NamePlateUsesTag), nameof(NamePlateUsesLink))]
     private string _namePlateStyleName = NamePlateStyle.Classic.Name;
 
     private void LoadNamePlateStyleNames()
@@ -95,6 +110,8 @@ public sealed partial class MainViewModel
         foreach (var style in NamePlateStyleSettings.Current)
             NamePlateStyleNames.Add(style.Name);
         NamePlateStyleName = NamePlateStyleSettings.Find(keep).Name;
+        OnPropertyChanged(nameof(NamePlateUsesTag));
+        OnPropertyChanged(nameof(NamePlateUsesLink));
     }
 
     private void FillNamePlateFields(NamePlate plate)
@@ -102,6 +119,8 @@ public sealed partial class MainViewModel
         NamePlateStreamOnly = plate.StreamOnly;
         NamePlateName = plate.Name;
         NamePlateRole = plate.Role;
+        NamePlateTag = plate.Tag;
+        NamePlateLink = plate.Link;
         NamePlateImagePath = plate.ImagePath;
         NamePlateImageSide = plate.ImageRight ? 1 : 0;
         NamePlateStyleName = NamePlateStyleSettings.Find(plate.StyleName).Name;
@@ -115,7 +134,11 @@ public sealed partial class MainViewModel
     private void DesignNamePlateStyles()
     {
         var sample = WrittenNamePlate()
-            ?? new NamePlate("Juan Pérez", "Predicación", NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName);
+            ?? new NamePlate("Juan Pérez", "Predicación", NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName)
+            {
+                Tag = NamePlateTag.Trim(),
+                Link = NamePlateLink.Trim(),
+            };
         var window = new Views.NamePlateDesignerWindow(sample) { Owner = System.Windows.Application.Current.MainWindow };
         if (window.ShowDialog() != true)
             return;
@@ -262,7 +285,8 @@ public sealed partial class MainViewModel
     }
 
     private NamePlate? WrittenNamePlate() => NamePlate.Clean(
-        NamePlateName, NamePlateRole, NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName, NamePlateStreamOnly);
+        NamePlateName, NamePlateRole, NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName, NamePlateStreamOnly,
+        NamePlateTag, NamePlateLink);
 
     /// <summary>«Mostrar»: the plate written in the two lines goes on the screen (and into the list).</summary>
     [RelayCommand]
@@ -313,6 +337,8 @@ public sealed partial class MainViewModel
         EditingNamePlate = null;
         NamePlateName = string.Empty;
         NamePlateRole = string.Empty;
+        NamePlateTag = string.Empty;
+        NamePlateLink = string.Empty;
         NamePlateImagePath = null;
         NamePlateStreamOnly = false;
     }

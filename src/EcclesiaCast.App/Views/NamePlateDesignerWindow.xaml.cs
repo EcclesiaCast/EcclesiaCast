@@ -28,6 +28,14 @@ public partial class NamePlateDesignerWindow : Window
         FontBox.ItemsSource = Fonts.SystemFontFamilies.Select(f => f.Source).OrderBy(n => n).ToList();
         EnterBox.ItemsSource = NamePlateMedia.Animations.Select(a => a.Label).ToList();
         ExitBox.ItemsSource = NamePlateMedia.Exits.Select(a => a.Label).ToList();
+        RoleFontBox.ItemsSource = FontBox.ItemsSource;
+        // In the order of the enums: the index is the value.
+        DesignBox.ItemsSource = new[]
+        {
+            "Clásica (pieza por pieza)", "Foto y degradé", "Bloques escalonados", "Tarjeta con foto",
+            "Anuncio de evento", "Mensaje de hoy", "Canción", "Redes con QR", "Elegante sin recuadro",
+        };
+        IconBox.ItemsSource = new[] { "Sin ícono", "Biblia", "Música", "Navidad", "Cruz", "Corazón", "Estrella", "Calendario" };
 
         RefreshList();
         var start = _styles.FindIndex(s => string.Equals(s.Name, sample.StyleName, StringComparison.CurrentCultureIgnoreCase));
@@ -148,7 +156,17 @@ public partial class NamePlateDesignerWindow : Window
         EnterMsField.SetSilently(s.EnterMs);
         ExitBox.SelectedIndex = NamePlateMedia.Exits.ToList().FindIndex(a => a.Exit == s.Exit);
         ExitMsField.SetSilently(s.ExitMs);
+        DesignBox.SelectedIndex = (int)s.Design;
+        ScaleField.SetSilently(s.Scale);
+        Accent2Box.Text = s.AccentColor2;
+        ExtraBox.Text = s.ExtraColor;
+        IconBox.SelectedIndex = (int)s.Icon;
+        TagBox.Text = s.DefaultTag;
+        RoundCheck.IsChecked = s.RoundPhoto;
+        DecorCheck.IsChecked = s.Decorations;
+        RoleFontBox.Text = s.RoleFontFamily;
         _loading = false;
+        ShowOptionsFor(s.Design);
         PaintSwatches();
     }
 
@@ -179,7 +197,27 @@ public partial class NamePlateDesignerWindow : Window
         EnterMs = (int)EnterMsField.Value,
         Exit = NamePlateMedia.Exits[Math.Max(0, ExitBox.SelectedIndex)].Exit,
         ExitMs = (int)ExitMsField.Value,
+        Design = (NamePlateDesign)Math.Max(0, DesignBox.SelectedIndex),
+        Scale = (int)ScaleField.Value,
+        AccentColor2 = Accent2Box.Text,
+        ExtraColor = ExtraBox.Text,
+        Icon = (NamePlateIcon)Math.Max(0, IconBox.SelectedIndex),
+        DefaultTag = TagBox.Text,
+        RoundPhoto = RoundCheck.IsChecked == true,
+        Decorations = DecorCheck.IsChecked == true,
+        RoleFontFamily = RoleFontBox.Text,
     }.Clamped();
+
+    /// <summary>Only the options the design draws.</summary>
+    private void ShowOptionsFor(NamePlateDesign design)
+    {
+        static Visibility If(bool shown) => shown ? Visibility.Visible : Visibility.Collapsed;
+
+        var classic = design == NamePlateDesign.Classic;
+        DesignOptions.Visibility = If(!classic);
+        AccentWhereRow.Visibility = AccentThicknessRow.Visibility = NameOnAccentCheck.Visibility = If(classic);
+        HeightRow.Visibility = If(classic);
+    }
 
     /// <summary>Any option touched: the style takes it and the preview shows it.</summary>
     private void Any_Changed(object sender, RoutedEventArgs e)
@@ -193,6 +231,7 @@ public partial class NamePlateDesignerWindow : Window
             style = style with { Name = Selected.Name }; // two styles cannot share a name
 
         _styles[_index] = style;
+        ShowOptionsFor(style.Design);
         if (renamed)
             RefreshList();
         PaintSwatches();
@@ -226,6 +265,8 @@ public partial class NamePlateDesignerWindow : Window
         AccentSwatch.Background = Of(AccentColorBox.Text);
         NameSwatch.Background = Of(NameColorBox.Text);
         RoleSwatch.Background = Of(RoleColorBox.Text);
+        Accent2Swatch.Background = Of(Accent2Box.Text);
+        ExtraSwatch.Background = Of(ExtraBox.Text);
     }
 
     // ── La vista previa ──────────────────────────────────────────
@@ -236,7 +277,11 @@ public partial class NamePlateDesignerWindow : Window
             return;
 
         Preview.AnimateTransitions = animate;
-        Preview.NamePlate = _sample with { Style = Selected };
+        // A design that draws a QR needs a link to show one.
+        var sample = Selected.Design == NamePlateDesign.Social && _sample.Link.Length == 0
+            ? _sample with { Link = "https://ecclesiacast.org" }
+            : _sample;
+        Preview.NamePlate = sample with { Style = Selected };
     }
 
     private void PlayIn_Click(object sender, RoutedEventArgs e)

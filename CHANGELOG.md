@@ -5,6 +5,17 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
+  foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
+  pestaña Placas, y salen igual en el proyector y en la transmisión.
+  - En «✏ Diseñar…» se les cambian los colores, las letras, el ícono, la forma de la imagen, la
+    etiqueta, la posición, la entrada, la salida y el tamaño de toda la placa (también a las
+    clásicas).
+  - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan.
+  - Llevan imagen (no video). Si ya tenías estilos propios, los nuevos se agregan a tu lista.
+
 ### Cambiado
 
 - **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba

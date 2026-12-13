@@ -358,7 +358,9 @@ public sealed partial class MainViewModel
             },
             PlateName: plate?.Name ?? string.Empty,
             PlateRole: plate?.Role ?? string.Empty,
-            PlateImage: plateFile is null ? string.Empty : NamePlateMedia.IsVideo(plateFile) ? "video" : "imagen",
+            PlateImage: plateFile is null ? string.Empty
+                : plate!.Look.Design != NamePlateDesign.Classic ? "arte"
+                : NamePlateMedia.IsVideo(plateFile) ? "video" : "imagen",
             PlateImageKey: plateFile is null ? string.Empty : PlateFileKey(plateFile),
             PlateImageRight: plate?.ImageRight == true,
             PlateAnimation: plate?.Look.Enter switch
@@ -462,11 +464,44 @@ public sealed partial class MainViewModel
     string? IRemoteHost.GetCountdownBackdropFile() => CountdownBackdropFile();
 
     string? IRemoteHost.GetNamePlateFile() =>
-        _presentation.NamePlate?.ImagePath is { } path
+        _presentation.NamePlate is { } shown && shown.Look.Design != NamePlateDesign.Classic
+            ? NamePlateArtFile(shown)
+            : _presentation.NamePlate?.ImagePath is { } path
         && StreamableExtensions.Contains(Path.GetExtension(path))
         && File.Exists(path)
             ? path
             : null;
+
+    private (string Key, string Path)? _plateArtFile;
+
+    /// <summary>
+    /// The stream page does not draw the ready designs: it gets the projector's
+    /// own drawing as a picture, made again only when the plate or its style change.
+    /// </summary>
+    private string? NamePlateArtFile(NamePlate plate)
+    {
+        var style = plate.Look.Clamped();
+        var picture = plate.HasImage && File.Exists(plate.ImagePath) ? File.GetLastWriteTimeUtc(plate.ImagePath!).Ticks : 0;
+        var key = $"{System.Text.Json.JsonSerializer.Serialize(plate)}{System.Text.Json.JsonSerializer.Serialize(style)}{picture}";
+        if (_plateArtFile is { } made && made.Key == key && File.Exists(made.Path))
+            return made.Path;
+
+        try
+        {
+            var name = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(key)))[..16];
+            var path = Path.Combine(Path.GetTempPath(), $"ecclesiacast-placa-{name}.png");
+            Controls.NamePlateArt.SavePng(plate, style, path);
+            if (_plateArtFile is { } old && old.Path != path)
+                File.Delete(old.Path);
+            _plateArtFile = (key, path);
+            return path;
+        }
+        catch (Exception ex)
+        {
+            Serilog.Log.Warning(ex, "No se pudo armar la imagen de la placa para la transmisión");
+            return null;
+        }
+    }
 
     string? IRemoteHost.GetMediaFile(int mediaId)
     {
