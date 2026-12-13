@@ -98,7 +98,7 @@ public static class MediaMenus
         if (isWeb && one)
             rows.Add(Row("Cambiar nombre…", vm.RenameMediaCommand));
 
-        // Without yt-dlp (the Mac, until batch 24) there is nothing to download with.
+        // Without yt-dlp (the Mac, until batch 24b) there is nothing to download with.
         if (media.IsYouTube && vm.HasYouTubeTools)
         {
             rows.Add(MenuRow.Separator);

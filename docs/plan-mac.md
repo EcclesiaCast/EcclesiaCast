@@ -429,7 +429,8 @@ como versión normal.
 
 | Tanda | Objetivo | Modelo | Tam. |
 |---|---|---|---|
-| **24** | El `.app`, el ícono, el `.dmg`, LibVLC adentro, `release.yml` | Opus | M–G |
+| **24** | El `.app`, el ícono, el `.dmg`, LibVLC adentro, `release.yml`. **Hecha el 13/12**: ícono `.icns` dibujado con el margen de Mac (`installer/make-icns.ps1`), licencias de VLC 3.0.24 dentro del `.app`, `.dmg` con el enlace a Aplicaciones y trabajos `build-mac` y `publish-mac` en `release.yml`. Falta verla armar en GitHub (`desktop-mac.yml`) y abrir el `.dmg` en una Mac (sección 7.3) | Opus | M–G |
+| **24b** | yt-dlp para la Mac (nombres, direcciones, permiso de ejecutar; lo que dejaron anotado las tandas 21 y 22: vuelven 🔗, «Descargar para uso local», 💾 y el sonido de YouTube). La 24 no lo hizo: no estaba en su encargo y pide mirar direcciones en internet y probar en una Mac | Opus | M |
 | **25** | Actualización desde adentro del programa en Mac | Opus | M |
 | **26** | Página: botón según el sistema, guía «Cómo abrirlo en Mac», conteo por sistema | Sonnet | M |
 | **27** | README, guía de uso, privacidad, pendientes, CHANGELOG, textos | Haiku | C |

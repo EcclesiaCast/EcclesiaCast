@@ -18,7 +18,7 @@ public sealed partial class MainWindowTests
     /// <summary>The texts of WPF that the Mac leaves out on purpose, and why.</summary>
     private static readonly IReadOnlyDictionary<string, string> NotOnTheMac = new Dictionary<string, string>
     {
-        // Buscar en YouTube sólo el audio: necesita yt-dlp, que la Mac no tiene (tanda 24).
+        // Buscar en YouTube sólo el audio: necesita yt-dlp, que la Mac no tiene (tanda 24b).
         ["BUSCAR EN YOUTUBE (SÓLO EL AUDIO)"] = "yt-dlp",
         // «Spotify u otro reproductor»: las teclas multimedia de Windows (Feature.NowPlaying).
         ["SPOTIFY U OTRO REPRODUCTOR"] = "Windows",

@@ -313,6 +313,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Por dentro, sin cambios para quien usa Windows: la base de los idiomas (archivos de textos
   por idioma, un pseudo-idioma para encontrar textos cortados y una prueba que no deja escribir
   textos nuevos a mano en las pantallas de Mac).
+- La versión de Mac (beta, para Mac con chip Apple) ya se arma lista para bajar: un `.dmg`
+  con EcclesiaCast para arrastrar a Aplicaciones, con su ícono, y con todo adentro (no hay que
+  instalar nada más, ni siquiera VLC). Dentro del programa van las licencias de EcclesiaCast y
+  de VLC, con dónde está su código. Cada versión publicada suma el `.dmg` y un `.zip` (para la
+  actualización desde adentro del programa) junto al instalador de Windows, con el mismo número.
 
 ## [1.5.0] - 2026-11-26
 

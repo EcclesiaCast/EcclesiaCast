@@ -1068,6 +1068,6 @@ la revisión):
 - Corrector de ortografía en las cajas de texto (`Feature.SpellCheck`): fase 5.
 - Que una flecha apretada frene al final de un elemento de la playlist en la
   Mac (Avalonia no avisa la tecla repetida).
-- yt-dlp para Mac (nombres, direcciones y dónde va dentro del `.app`): tanda 24.
+- yt-dlp para Mac (nombres, direcciones y dónde va dentro del `.app`): tanda 24b.
   Con eso vuelven 🔗, «Descargar para uso local», 💾 y buscar en YouTube sólo
   el audio. El navegador de YouTube, la web y la captura de ventanas: fase 6.

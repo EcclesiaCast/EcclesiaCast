@@ -19,7 +19,7 @@ public sealed record HelperTools(
     /// <summary>
     /// The ones of this system, or null where there are none yet: only Windows
     /// has them. Outside Windows nothing is downloaded or run (a Windows
-    /// <c>.exe</c> would never work there); the Mac's come in batch 24.
+    /// <c>.exe</c> would never work there); the Mac's come in batch 24b.
     /// </summary>
     public static HelperTools? Current { get; } =
         For(OperatingSystem.IsWindows() ? PlatformSystem.Windows : PlatformSystem.Mac);

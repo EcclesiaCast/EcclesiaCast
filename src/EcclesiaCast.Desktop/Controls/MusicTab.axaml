@@ -2,7 +2,7 @@
   La pestaña Música de las herramientas de texto (App/MainWindow.xaml, «Música:
   la lista de audios propia…»): la lista de audios con sus botones y el
   reproductor. Lo de Windows no está: buscar en YouTube sólo el audio necesita
-  yt-dlp, que la Mac todavía no tiene (tanda 24), y «Spotify u otro
+  yt-dlp, que la Mac todavía no tiene (tanda 24b), y «Spotify u otro
   reproductor» usa las teclas multimedia de Windows (Feature.NowPlaying).
   Qué suena y qué hace cada botón es de MainViewModel; el menú de cada audio
   es de MediaMenus.Audio y las teclas de la lista, de AudioListKeys.

@@ -41,7 +41,7 @@ public enum Feature
     /// <summary>
     /// yt-dlp and its helper (<see cref="Services.HelperTools"/>): bringing a
     /// YouTube video by its link, downloading it for local use, and the sound
-    /// of YouTube in the Music tab. The Mac gets its own in batch 24.
+    /// of YouTube in the Music tab. The Mac gets its own in batch 24b.
     /// </summary>
     YouTubeTools,
 }
