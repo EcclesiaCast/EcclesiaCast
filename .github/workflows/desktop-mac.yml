@@ -2,8 +2,8 @@ name: desktop-mac
 
 # The test program for the Mac (docs/plan-mac-11.md): builds EcclesiaCast.app
 # for Apple chips, unsigned by Apple (ad-hoc signature only), and leaves it as
-# a .dmg and a .zip attached to the run, made as release.yml makes them. It publishes nothing: no release, no tag, no
-# page. Runs by hand or on pushes to prueba-mac/** branches; the program's
+# a .dmg and a .zip attached to the run, made as release.yml makes them. It
+# publishes nothing: no release, no tag, no page. Runs by hand or on pushes to prueba-mac/** branches; the program's
 # own build is build.yml. Copied from proto-mac.yml (batch 1).
 on:
   workflow_dispatch:

@@ -194,6 +194,10 @@ jobs:
   build-mac:
     # macos-15 runs on an Apple chip, the Mac this build is for.
     runs-on: macos-15
+    # A Mac failure shows on its own job but leaves the run green: pages.yml
+    # updates the site's download buttons only after a green release, and the
+    # Windows installer must reach the site even when the Mac beta fails.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
 
@@ -265,6 +269,8 @@ jobs:
     needs: [build-installer, build-mac]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    # Same as build-mac: a Mac failure never keeps the site on the old version.
+    continue-on-error: true
     steps:
       - uses: actions/download-artifact@v7
         with:
