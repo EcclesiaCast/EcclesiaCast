@@ -37,6 +37,30 @@ cada encargo dice qué sección mirar.
 13. **Trabajar sólo en la copia de trabajo propia** de la sesión, en la rama
     que indica el encargo. Sin `git stash` suelto (la pila es compartida con
     otras sesiones).
+14. **Ningún texto para la gente escrito a mano en `Desktop` ni en
+    `Presentation`** (desde la tanda I1, [plan-idiomas.md](plan-idiomas.md)).
+    Todo botón, título, ayuda, aviso, pregunta o mensaje de estado nuevo va
+    primero a `src/EcclesiaCast.Presentation/Strings/Textos.resx`, con una
+    clave por pantalla (`Ajustes.General.Idioma`, `Aviso.NoSePudoBorrar`):
+    - en una pantalla `.axaml`: `{t:T Ajustes.General.Idioma}`, con
+      `xmlns:t="using:EcclesiaCast.Desktop.Texts"`. Ya escribe las teclas como
+      las dice cada teclado (no hace falta `{controls:Keys …}`);
+    - en código: `Textos.Ajustes_General_Idioma` (los puntos pasan a `_`).
+    - Las otras lenguas (`Textos.pt-BR.resx`, `.en`, `.it`) pueden quedar sin
+      esa clave: se ve el español y la prueba sólo avisa. El pseudo-idioma
+      (`Textos.qps-ploc.resx`) no se edita a mano: después de agregar o
+      cambiar un texto en español, correr las pruebas con
+      `ECCLESIACAST_REGENERAR_TEXTOS=1`.
+    - Lo que no es para la gente (el registro, las excepciones internas, las
+      claves de ajustes) queda como está. Un texto que no se traduce a
+      propósito (el nombre de un idioma en ese idioma) lleva al final del
+      renglón `// no se traduce`.
+    - La prueba de «textos sueltos» (`LooseTextTests`) falla si un archivo
+      tiene más textos a mano que los de `tests/EcclesiaCast.Desktop.Tests/textos-sueltos.txt`.
+      Esa lista sólo baja: al sacar textos, se escribe de nuevo con
+      `ECCLESIACAST_REGENERAR_TEXTOS=1`. Nunca se suben sus números a mano.
+    - La interfaz de WPF (`EcclesiaCast.App`) no entra en esta regla: no se
+      traduce.
 
 **Informe final**, en español: por cada punto, el commit, qué se hizo y cómo
 se comprobó; lo que no se hizo y por qué; y lo que se encontró distinto de lo
