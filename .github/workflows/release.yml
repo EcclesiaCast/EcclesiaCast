@@ -185,3 +185,95 @@ jobs:
           # A version with a suffix (v1.0.0-beta.1, -rc.2...) is a pre-release,
           # so it doesn't get announced as the latest stable download.
           prerelease: ${{ contains(github.ref_name, '-') }}
+
+  # The Mac beta, with the same number as Windows (docs/plan-mac.md section 8):
+  # the Avalonia program for Apple chips, with .NET and LibVLC inside, signed
+  # locally (no Apple account, section 9), as a .dmg to download and a .zip
+  # for the update from inside the program. It runs beside the Windows job;
+  # if it fails, Windows is still published.
+  build-mac:
+    # macos-15 runs on an Apple chip, the Mac this build is for.
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Resolve version
+        id: version
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            v="${GITHUB_REF#refs/tags/v}"
+          else
+            v="$INPUT_VERSION"
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      # The projects the Mac builds (the app itself is WPF and only builds on
+      # Windows, so the test projects are named one by one, as in build.yml).
+      - name: Test
+        run: dotnet test tests/EcclesiaCast.Core.Tests --configuration Release
+      - name: Test view models
+        run: dotnet test tests/EcclesiaCast.Presentation.Tests --configuration Release
+      - name: Test the Avalonia interface
+        run: dotnet test tests/EcclesiaCast.Desktop.Tests --configuration Release
+
+      - name: Publish for Apple chips
+        run: >
+          dotnet publish src/EcclesiaCast.Desktop/EcclesiaCast.Desktop.csproj
+          --configuration Release --runtime osx-arm64 --self-contained
+          -p:Version=${{ steps.version.outputs.version }}
+          --output "$RUNNER_TEMP/publish"
+
+      - name: Make, sign and pack the app
+        run: |
+          chmod +x src/EcclesiaCast.Desktop/mac/bundle.sh
+          src/EcclesiaCast.Desktop/mac/bundle.sh "$RUNNER_TEMP/publish" dist "${{ steps.version.outputs.version }}"
+
+      # The program out of the .dmg, as whoever downloads it gets it: the
+      # signature holds and LibVLC, the icon and the licenses are inside.
+      - name: Check the app inside the dmg
+        run: |
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" dist/*.dmg
+          APP="$RUNNER_TEMP/check/EcclesiaCast.app"
+          mkdir -p "$RUNNER_TEMP/check"
+          ditto "$RUNNER_TEMP/dmg/EcclesiaCast.app" "$APP"
+          hdiutil detach "$RUNNER_TEMP/dmg"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          test -f "$APP/Contents/MacOS/libvlc/osx-arm64/lib/libvlc.dylib"
+          test -s "$APP/Contents/Resources/EcclesiaCast.icns"
+          ls "$APP/Contents/Resources/licencias"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: EcclesiaCast-mac
+          path: |
+            dist/*.dmg
+            dist/*.zip
+          compression-level: 0
+          if-no-files-found: error
+
+  # The Mac files go to the same release as the Windows installer, once that
+  # job has made it (the release is created only there, so there is never a
+  # second one). Only on a tag, like the Windows release.
+  publish-mac:
+    needs: [build-installer, build-mac]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: EcclesiaCast-mac
+          path: dist
+
+      - name: Add the Mac files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -lh dist
+          gh release upload "$GITHUB_REF_NAME" dist/*.dmg dist/*.zip --repo "$GITHUB_REPOSITORY" --clobber
