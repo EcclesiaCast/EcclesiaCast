@@ -2,7 +2,7 @@ name: desktop-mac
 
 # The test program for the Mac (docs/plan-mac-11.md): builds EcclesiaCast.app
 # for Apple chips, unsigned by Apple (ad-hoc signature only), and leaves it as
-# a .zip attached to the run. It publishes nothing: no release, no tag, no
+# a .dmg and a .zip attached to the run, made as release.yml makes them. It publishes nothing: no release, no tag, no
 # page. Runs by hand or on pushes to prueba-mac/** branches; the program's
 # own build is build.yml. Copied from proto-mac.yml (batch 1).
 on:
@@ -58,31 +58,37 @@ jobs:
           -p:Version=0.0.0-mac.${{ github.run_number }}
           --output "$RUNNER_TEMP/publish"
 
-      - name: Make, sign and zip the app
+      - name: Make, sign and pack the app
         run: |
           chmod +x src/EcclesiaCast.Desktop/mac/bundle.sh
           src/EcclesiaCast.Desktop/mac/bundle.sh "$RUNNER_TEMP/publish" "$RUNNER_TEMP/out" "0.0.0-mac.${{ github.run_number }}"
 
-      # The zip is already made with ditto (it keeps the execute permission
-      # and the signatures); the artifact only carries it.
+      # The .dmg and the .zip are already made (they keep the execute
+      # permission and the signatures); the artifact only carries them.
       - name: Upload the app
         uses: actions/upload-artifact@v7
         with:
           name: EcclesiaCast-mac-prueba
-          path: ${{ runner.temp }}/out/EcclesiaCast-mac-prueba.zip
+          path: |
+            ${{ runner.temp }}/out/*.dmg
+            ${{ runner.temp }}/out/*.zip
           compression-level: 0
           if-no-files-found: error
 
-      # What Alexis will get: unzip the zip the same way the Mac does and
-      # check the signature there.
-      - name: Check the zipped app
+      # What Alexis will get: open the .dmg the way the Mac does, copy the
+      # program out of it and check the signature, the icon and LibVLC there.
+      - name: Check the app inside the dmg
         run: |
           mkdir -p "$RUNNER_TEMP/check"
-          ditto -x -k "$RUNNER_TEMP/out/EcclesiaCast-mac-prueba.zip" "$RUNNER_TEMP/check"
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" "$RUNNER_TEMP"/out/*.dmg
+          ls -la "$RUNNER_TEMP/dmg"
+          ditto "$RUNNER_TEMP/dmg/EcclesiaCast.app" "$RUNNER_TEMP/check/EcclesiaCast.app"
+          hdiutil detach "$RUNNER_TEMP/dmg"
           APP="$RUNNER_TEMP/check/EcclesiaCast.app"
           codesign --verify --deep --strict --verbose=2 "$APP"
           ls -l "$APP/Contents/MacOS/EcclesiaCast.Desktop"
-          ls "$APP/Contents/Resources/bibles" "$APP/Contents/Resources/fondos"
+          ls "$APP/Contents/Resources/bibles" "$APP/Contents/Resources/fondos" "$APP/Contents/Resources/licencias"
+          test -s "$APP/Contents/Resources/EcclesiaCast.icns"
           spctl --assess --type execute --verbose "$APP" || echo "Gatekeeper no lo acepta sin «Abrir igualmente» (esperado: no tiene firma de Apple)"
 
       # GitHub's Macs have a desktop session: open the unzipped app for 30
