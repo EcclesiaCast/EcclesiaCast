@@ -107,7 +107,40 @@ public partial class MediaInspectorWindow : Window
 
         // Opens with the picture's frame picked, so the arrow keys work at once.
         Loaded += (_, _) => PreviewFrame.Focus();
+
+        // The box around the screen follows the shape of the output: a wide
+        // LED gets a wide box, so its screen is not drawn as a thin strip.
+        PreviewBox.AspectRatio = Math.Max(1.66, OutputCanvas.Current.Width / OutputCanvas.Current.Height * 1.08);
+
+        // Only a video file plays here (YouTube has its own player).
+        PlayPreviewButton.Visibility = item.Type == MediaType.Video && App.VideoEngine is not null
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        Closed += (_, _) => Preview.StopVideo();
+
         RefreshPreview();
+    }
+
+    private void PlayPreview_Click(object sender, RoutedEventArgs e)
+    {
+        if (Preview.IsPlayingVideo)
+            Preview.StopVideo();
+        else
+            Preview.PlayVideo();
+
+        PlayPreviewButton.Content = Preview.IsPlayingVideo ? "⏹ Detener" : "▶ Reproducir";
+        PreviewFrame.Focus();
+    }
+
+    /// <summary>A new cut starts the playing preview again from its new beginning.</summary>
+    private void Trim_Changed(object sender, RoutedEventArgs e)
+    {
+        RefreshPreview();
+        if (!Preview.IsPlayingVideo)
+            return;
+
+        Preview.StopVideo();
+        Preview.PlayVideo();
     }
 
     public bool Saved { get; private set; }
@@ -210,6 +243,8 @@ public partial class MediaInspectorWindow : Window
         shown.FrameWidth = FixedSizeCheck.IsChecked == true ? (int)Math.Clamp(FrameWidthField.Value, 16, 1920) : null;
         shown.FrameHeight = FixedSizeCheck.IsChecked == true ? (int)Math.Clamp(FrameHeightField.Value, 16, 1080) : null;
         shown.FillColor = _fillColor;
+        shown.TrimStart = TrimStartField.Value;
+        shown.TrimEnd = TrimEndField.Value;
 
         var chosenFill = FillMediaBox.SelectedItem as MediaItem;
         shown.FillMediaId = chosenFill is { Id: not 0 } ? chosenFill.Id : null;

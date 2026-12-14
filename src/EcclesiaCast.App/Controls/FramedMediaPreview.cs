@@ -68,14 +68,20 @@ public sealed class FramedMediaPreview : Grid
         DependencyProperty.Register(nameof(ShowOutside), typeof(bool), typeof(FramedMediaPreview),
             new PropertyMetadata(false, (d, _) => ((FramedMediaPreview)d).ShowOutsideChanged()));
 
-    /// <summary>The canvas the framing numbers are expressed over.</summary>
-    private const double CanvasWidth = 1920;
-    private const double CanvasHeight = 1080;
+    /// <summary>
+    /// The screen the framing is drawn over. With <see cref="ShowOutside"/>
+    /// (the properties window) it has the shape of the output — a 3:2 LED
+    /// shows a 3:2 rectangle — so what is seen there is what comes out. The
+    /// cards keep the 16:9 they always had.
+    /// </summary>
+    private double CanvasWidth => ShowOutside ? OutputCanvas.Current.Width : 1920;
+    private double CanvasHeight => ShowOutside ? OutputCanvas.Current.Height : 1080;
 
     // Layers, bottom to top. The picture is always there; the rest are made
     // the first time they are needed.
     private const int FillLayer = 0;
     private const int PictureLayer = 1;
+    private const int VideoLayer = 2;
 
     private readonly Image _picture = new()
     {
@@ -104,6 +110,66 @@ public sealed class FramedMediaPreview : Grid
         // The framing is expressed over a 1920×1080 canvas, so it has to be
         // redone for whatever size the preview ends up with.
         SizeChanged += (_, _) => Reframe();
+
+        // The output can change shape while the window is open (an LED area
+        // set in Ajustes, a floating window resized). Only while loaded, so a
+        // closed window is not kept alive by the static event.
+        Loaded += (_, _) =>
+        {
+            OutputCanvas.Changed -= OnCanvasChanged;
+            OutputCanvas.Changed += OnCanvasChanged;
+            Reframe();
+        };
+        Unloaded += (_, _) =>
+        {
+            OutputCanvas.Changed -= OnCanvasChanged;
+            StopVideo();
+        };
+    }
+
+    private void OnCanvasChanged(object? sender, EventArgs e) => Reframe();
+
+    // ── El video moviéndose, sin sonido ──────────────────────────
+
+    private VlcVideoSurface? _video;
+
+    /// <summary>True while a video plays in the preview.</summary>
+    public bool IsPlayingVideo => _video is not null;
+
+    /// <summary>
+    /// Plays the video in the preview, looping and always without sound,
+    /// with the framing being edited. The poster stays under it (and, off the
+    /// screen, darkened). Nothing for an image or a YouTube link.
+    /// </summary>
+    public void PlayVideo()
+    {
+        if (Media is not { Type: MediaType.Video } || App.VideoEngine is null)
+            return;
+
+        _video ??= AddLayer(new VlcVideoSurface(), VideoLayer);
+        ShowVideo();
+    }
+
+    public void StopVideo()
+    {
+        if (_video is null)
+            return;
+
+        _video.Stop();
+        (_stage ?? (Panel)this).Children.Remove(_video);
+        _video = null;
+    }
+
+    private void ShowVideo()
+    {
+        if (_video is null || Media is not { Type: MediaType.Video } media)
+            return;
+
+        var silent = media.Clone();
+        silent.Muted = true;
+        silent.EndBehavior = VideoEndBehavior.Loop;
+        _video.Show(silent);
+        _video.SetBlur(Blur);
     }
 
     public MediaItem? Media
@@ -208,6 +274,7 @@ public sealed class FramedMediaPreview : Grid
         }
 
         ApplyBlur();
+        ShowVideo();
     }
 
     private void ApplyBlur()

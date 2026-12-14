@@ -32,6 +32,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Cambiado
 
+- **La vista previa de «Propiedades del medio» tiene la forma de la pantalla.** El rectángulo
+  blanco ya no es siempre 16:9: en una LED de 3:2 (o una pantalla ancha) se ve con esa forma, así
+  que las barras, el recorte de «Rellenar» y el estirado se ven como van a salir. En un video,
+  **▶ Reproducir** lo muestra moviéndose ahí mismo, siempre sin sonido y con el recorte elegido.
 - **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
   siempre de golpe, y parecía que el fundido del tema no andaba aunque en la pantalla de proyección
   sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.

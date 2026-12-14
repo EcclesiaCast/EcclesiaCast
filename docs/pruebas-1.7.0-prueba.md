@@ -1,6 +1,6 @@
-# Qué probar en la 1.7.0 de prueba.1 (13/12/2026)
+# Qué probar en la 1.7.0 de prueba.2 (14/12/2026)
 
-Instalador: `dist\EcclesiaCast-1.7.0-prueba.1-setup.exe`. No está publicado.
+Instalador: `dist\EcclesiaCast-1.7.0-prueba.2-setup.exe`. No está publicado.
 Trae todo lo que hay en main sin publicar (placas de nombre nuevas y panel LIVE con transiciones)
 más las dos tandas de pantallas LED (rama `claude/led-screen-canvas-aspect-89bbfa`, todavía fuera
 de main).
@@ -53,3 +53,14 @@ de main).
 
 33. Instalá encima de la 1.6.2: canciones, Biblias, fondos, placas y ajustes siguen ahí.
 34. Un servicio completo de punta a punta (canciones, Biblia, video, placas, celular): nada se traba ni se cierra.
+
+## F. Agregado en la prueba.2: vista previa de «Propiedades del medio»
+
+35. Con la LED puesta (1152×768), abrí las propiedades de un video o una foto: el rectángulo blanco tiene la forma de la LED (3:2), no 16:9.
+36. Cambiá «Escala» entre Ajustar, Rellenar y Estirar: la vista previa muestra las barras, el recorte o el estirado tal como sale en la LED.
+37. Con «Ajustar», cambiá el color de los bordes o elegí «(el mismo video, desenfocado)»: la vista previa cambia igual.
+38. En un video, tocá «▶ Reproducir»: se mueve adentro del recuadro, sin sonido aunque el video tenga sonido y «Silenciar audio» esté destildado. «⏹ Detener» lo para.
+39. Con el video reproduciéndose, cambiá zoom, correr, escala y desenfoque: se ve al instante sin que se corte.
+40. Cambiá «Recorte del video»: arranca de nuevo desde el segundo nuevo.
+41. Cerrá la ventana con el video reproduciéndose: no queda ningún sonido ni se traba nada, y el video de la pantalla no se toca.
+42. Sin LED (casilla destildada), el recuadro vuelve a ser 16:9.
