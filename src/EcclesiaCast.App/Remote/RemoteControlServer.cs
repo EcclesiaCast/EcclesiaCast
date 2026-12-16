@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Windows;
+using System.Windows.Threading;
 using EcclesiaCast.Core.Remote;
 using Serilog;
 
@@ -37,6 +38,19 @@ public sealed class RemoteControlServer : IDisposable
     // single-threaded logic — is only ever touched under this lock.
     private readonly PinAttemptLimiter _limiter = new();
     private readonly object _limiterLock = new();
+
+    // Nothing here needs a PIN to open a connection, so everything a connection
+    // can take — how many, how long, how much — has a ceiling.
+    private static readonly TimeSpan RequestDeadline = TimeSpan.FromSeconds(10);
+
+    // Per piece sent, not for the whole answer: a long video keeps downloading
+    // as long as the player keeps taking it.
+    private static readonly TimeSpan SendDeadline = TimeSpan.FromSeconds(60);
+    private const int SendPiece = 81920;
+
+    private readonly ConnectionLimiter _connections = new();
+    private readonly LatestOnlyQueue _searches = new();
+    private readonly string[] _machineNames = MachineNames();
 
     private TcpListener? _listener;
     private CancellationTokenSource? _cancellation;
@@ -193,72 +207,80 @@ public sealed class RemoteControlServer : IDisposable
 
             // One request per connection keeps the parser honest; phones poll
             // often but each poll is tiny.
-            _ = HandleAsync(client, cancellation);
+            var address = (client.Client.RemoteEndPoint as IPEndPoint)?.Address ?? IPAddress.None;
+            if (!_connections.TryEnter(address))
+            {
+                client.Dispose();
+                continue;
+            }
+
+            _ = HandleAsync(client, address, cancellation);
         }
     }
 
-    private async Task HandleAsync(TcpClient client, CancellationToken cancellation)
+    private async Task HandleAsync(TcpClient client, IPAddress address, CancellationToken cancellation)
     {
-        using (client)
+        try
         {
-            try
+            using (client)
             {
-                client.ReceiveTimeout = 5000;
-                client.SendTimeout = 5000;
-
                 // Wrong PINs are counted per phone, so the address has to come
                 // from the socket: anything the request itself claims could be
                 // made up by whoever is guessing.
-                var caller = (client.Client.RemoteEndPoint as IPEndPoint)?.Address.ToString() ?? "?";
+                var caller = address.ToString();
 
                 await using var stream = client.GetStream();
-                using var reader = new StreamReader(stream, Encoding.UTF8, false, 1024, leaveOpen: true);
 
-                var requestLine = await reader.ReadLineAsync(cancellation);
-                if (string.IsNullOrWhiteSpace(requestLine))
-                    return;
-
-                var parts = requestLine.Split(' ');
-                if (parts.Length < 2)
-                    return;
-
-                var method = parts[0];
-                var target = parts[1];
-
-                var contentLength = 0;
-                string? range = null;
-                while (await reader.ReadLineAsync(cancellation) is { } header && header.Length > 0)
+                HttpRequest? request;
+                using (var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellation))
                 {
-                    // A video asks for the piece it needs, and to loop it asks again.
-                    if (header.StartsWith("Range:", StringComparison.OrdinalIgnoreCase))
-                        range = header[6..].Trim();
-
-                    if (header.StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase)
-                        && int.TryParse(header[15..].Trim(), out var length))
-                        contentLength = Math.Clamp(length, 0, 64 * 1024);
+                    // «ReceiveTimeout» does nothing for asynchronous reads.
+                    deadline.CancelAfter(RequestDeadline);
+                    request = await HttpRequestReader.ReadAsync(stream, deadline.Token);
                 }
 
-                var body = string.Empty;
-                if (contentLength > 0)
+                if (request is null)
+                    return;
+
+                if (!RequestGuard.IsAllowedHost(request.Host, _machineNames)
+                    || !RequestGuard.IsSameOrigin(request.Origin, request.Host))
                 {
-                    var buffer = new char[contentLength];
-                    var read = await reader.ReadBlockAsync(buffer, cancellation);
-                    body = new string(buffer, 0, read);
+                    Log.Debug("Control remoto: pedido rechazado (Host {Host}, Origin {Origin})", request.Host, request.Origin);
+                    await WriteAsync(stream, 403, "text/plain; charset=utf-8",
+                        "Dirección no permitida: entrá por la IP o por el nombre de la PC.", cancellation);
+                    return;
                 }
 
-                await RespondAsync(stream, method, target, body, caller, range, cancellation);
+                await RespondAsync(stream, request, caller, cancellation);
             }
-            catch (Exception ex)
-            {
-                Log.Debug(ex, "Error atendiendo una petición del control remoto");
-            }
+        }
+        catch (Exception ex)
+        {
+            Log.Debug(ex, "Error atendiendo una petición del control remoto");
+        }
+        finally
+        {
+            _connections.Leave(address);
+        }
+    }
+
+    /// <summary>The names this PC goes by (the NetBIOS one is cut at 15 letters).</summary>
+    private static string[] MachineNames()
+    {
+        try
+        {
+            return [Environment.MachineName, Dns.GetHostName()];
+        }
+        catch (SocketException)
+        {
+            return [Environment.MachineName];
         }
     }
 
     private async Task RespondAsync(
-        NetworkStream stream, string method, string target, string body, string caller, string? range,
-        CancellationToken cancellation)
+        NetworkStream stream, HttpRequest request, string caller, CancellationToken cancellation)
     {
+        var (method, target, range, body) = (request.Method, request.Target, request.Range, request.Body);
         var path = target.Split('?')[0];
 
         if (method == "GET" && path is "/" or "/index.html")
@@ -448,7 +470,16 @@ public sealed class RemoteControlServer : IDisposable
             }
 
             var query = QueryValue(target, "q") ?? string.Empty;
-            var hits = await OnUiThread(() => _host.Search(query));
+            // One search at a time, and behind the operator's own clicks and keys:
+            // it goes through every Bible on the UI thread.
+            var (ran, hits) = await _searches.RunAsync(
+                caller, () => OnUiThread(() => _host.Search(query), DispatcherPriority.Background), cancellation);
+            if (!ran)
+            {
+                await WriteAsync(stream, 503, "application/json", """{"error":"busy"}""", cancellation);
+                return;
+            }
+
             await WriteAsync(stream, 200, "application/json; charset=utf-8",
                 JsonSerializer.Serialize(hits, Json), cancellation);
             return;
@@ -497,6 +528,12 @@ public sealed class RemoteControlServer : IDisposable
 
         if (path == "/api/cmd" && method == "POST")
         {
+            if (!RequestGuard.IsJson(request.ContentType))
+            {
+                await WriteAsync(stream, 415, "application/json", """{"error":"type"}""", cancellation);
+                return;
+            }
+
             Command? command = null;
             try
             {
@@ -604,9 +641,9 @@ public sealed class RemoteControlServer : IDisposable
     /// The view model lives on the UI thread; every call hops onto it. Without
     /// a WPF application around (tests) the call runs where it stands.
     /// </summary>
-    private static Task<T> OnUiThread<T>(Func<T> function) =>
+    private static Task<T> OnUiThread<T>(Func<T> function, DispatcherPriority priority = DispatcherPriority.Normal) =>
         Application.Current?.Dispatcher is { } dispatcher
-            ? dispatcher.InvokeAsync(function).Task
+            ? dispatcher.InvokeAsync(function, priority).Task
             : Task.FromResult(function());
 
     private static async Task WriteAsync(
@@ -619,6 +656,8 @@ public sealed class RemoteControlServer : IDisposable
             200 => "OK",
             400 => "Bad Request",
             403 => "Forbidden",
+            415 => "Unsupported Media Type",
+            503 => "Service Unavailable",
             429 => "Too Many Requests",
             _ => "Not Found",
         };
@@ -631,9 +670,24 @@ public sealed class RemoteControlServer : IDisposable
             + extraHeaders
             + "Connection: close\r\n\r\n");
 
-        await stream.WriteAsync(header, cancellation);
-        await stream.WriteAsync(payload, cancellation);
-        await stream.FlushAsync(cancellation);
+        await SendAsync(stream, header, cancellation);
+        await SendAsync(stream, payload, cancellation);
+    }
+
+    /// <summary>
+    /// Writes in pieces, each with its own deadline: a receiver that stops
+    /// taking them is let go («SendTimeout» does nothing for asynchronous writes).
+    /// </summary>
+    private static async Task SendAsync(NetworkStream stream, ReadOnlyMemory<byte> data, CancellationToken cancellation)
+    {
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+        while (data.Length > 0)
+        {
+            var piece = data[..Math.Min(data.Length, SendPiece)];
+            deadline.CancelAfter(SendDeadline);
+            await stream.WriteAsync(piece, deadline.Token);
+            data = data[piece.Length..];
+        }
     }
 
     /// <summary>
@@ -664,7 +718,7 @@ public sealed class RemoteControlServer : IDisposable
                     "HTTP/1.1 416 Range Not Satisfiable\r\n"
                     + $"Content-Range: bytes */{length}\r\n"
                     + "Content-Length: 0\r\nConnection: close\r\n\r\n");
-                await stream.WriteAsync(refusal, cancellation);
+                await SendAsync(stream, refusal, cancellation);
                 return;
             }
 
@@ -682,7 +736,7 @@ public sealed class RemoteControlServer : IDisposable
             if (range is not null)
                 header.Append($"Content-Range: bytes {start}-{end}/{length}\r\n");
             header.Append("Connection: close\r\n\r\n");
-            await stream.WriteAsync(Encoding.ASCII.GetBytes(header.ToString()), cancellation);
+            await SendAsync(stream, Encoding.ASCII.GetBytes(header.ToString()), cancellation);
 
             file.Seek(start, SeekOrigin.Begin);
             var buffer = new byte[81920];
@@ -695,11 +749,9 @@ public sealed class RemoteControlServer : IDisposable
 
                 // The player closes the connection whenever it has what it wanted
                 // (every seek): that surfaces as an error here, handled by the caller.
-                await stream.WriteAsync(buffer.AsMemory(0, read), cancellation);
+                await SendAsync(stream, buffer.AsMemory(0, read), cancellation);
                 left -= read;
             }
-
-            await stream.FlushAsync(cancellation);
         }
     }
 
@@ -731,9 +783,8 @@ public sealed class RemoteControlServer : IDisposable
             + "Cache-Control: private, max-age=3600\r\n"
             + "Connection: close\r\n\r\n");
 
-        await stream.WriteAsync(header, cancellation);
-        await stream.WriteAsync(payload, cancellation);
-        await stream.FlushAsync(cancellation);
+        await SendAsync(stream, header, cancellation);
+        await SendAsync(stream, payload, cancellation);
     }
 
     /// <summary>
