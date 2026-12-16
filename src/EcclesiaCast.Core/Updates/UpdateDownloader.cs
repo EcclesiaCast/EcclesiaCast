@@ -17,6 +17,9 @@ public enum UpdateFailure
 
     /// <summary>Windows would not run the installer (the operator said no to the permission).</summary>
     Launch,
+
+    /// <summary>On a Mac: the .zip could not be opened, or the helper could not be started.</summary>
+    Unpack,
 }
 
 /// <summary>

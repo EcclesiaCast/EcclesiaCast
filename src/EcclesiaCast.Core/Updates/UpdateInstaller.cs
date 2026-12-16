@@ -6,6 +6,9 @@ public enum UpdateStep
     Downloading,
     Verifying,
     BackingUp,
+
+    /// <summary>Only on a Mac (<see cref="MacUpdateInstaller"/>): the .zip opened beside itself.</summary>
+    Unpacking,
 }
 
 /// <param name="Percent">0 to 100 while downloading; -1 when there is no way to tell how far along it is.</param>
