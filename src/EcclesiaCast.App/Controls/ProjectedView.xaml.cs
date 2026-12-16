@@ -150,6 +150,10 @@ public partial class ProjectedView : UserControl
     {
         InitializeComponent();
 
+        // Everything that copies the output draws the words on its shape (an
+        // LED area, the floating window, the monitor), not on 16:9.
+        SlideRenderer.FollowsOutput = true;
+
         // The framing is expressed over a 1920×1080 canvas, so it has to be
         // recomputed whenever this control changes size — the same design
         // shows in a small preview box and on the projector.

@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
+using EcclesiaCast.App.Services;
 using EcclesiaCast.App.ViewModels;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Stage;
@@ -296,10 +297,10 @@ public sealed class StageBoxView : Border
         Bind(view, ProjectedView.LiveVideoFrameProperty, nameof(ProjectionViewModel.LiveFrame), vm);
         Bind(view, ProjectedView.LogoProperty, nameof(ProjectionViewModel.ActiveLogo), vm);
 
-        // The slide is laid out on 1920×1080 whatever the size of the box, so
-        // it is drawn at that size and scaled down into the rectangle.
-        view.Width = StageLayout.CanvasWidth;
-        view.Height = StageLayout.CanvasHeight;
+        // The slide is laid out on the output's canvas (1920×1080, or the
+        // shape of an LED screen) whatever the size of the box, so it is drawn
+        // at that size and scaled down into the rectangle.
+        OutputCanvas.SizeToCanvas(view);
         return new Viewbox { Stretch = Stretch.Uniform, Child = view };
     }
 

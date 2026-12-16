@@ -23,6 +23,52 @@ public partial class SettingsWindow : Window
     // La ventana se abre sin ShowDialog: IsCancel sola no la cierra.
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
+    /// <summary>The test pattern is only for while the LED area is being set: it goes with the window.</summary>
+    protected override void OnClosed(EventArgs e)
+    {
+        if (DataContext is ViewModels.MainViewModel { IsTestPatternShown: true } vm)
+            vm.IsTestPatternShown = false;
+        base.OnClosed(e);
+    }
+
+    // ── Pantalla LED ─────────────────────────────────────────────
+
+    private void TestPattern_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is ViewModels.MainViewModel vm)
+            vm.IsTestPatternShown = !vm.IsTestPatternShown;
+    }
+
+    /// <summary>↑ and ↓ move the number by 1 (10 with Shift), so the pattern can be lined up watching the screen.</summary>
+    private void AreaField_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.TextBox box
+            || e.Key is not (System.Windows.Input.Key.Up or System.Windows.Input.Key.Down))
+            return;
+
+        e.Handled = true;
+        if (!int.TryParse(box.Text, out var value))
+            return;
+
+        var step = (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Shift) != 0 ? 10 : 1;
+        box.Text = Math.Max(0, value + (e.Key == System.Windows.Input.Key.Up ? step : -step)).ToString();
+        Commit(box);
+        box.CaretIndex = box.Text.Length;
+    }
+
+    /// <summary>Enter takes the number without leaving the field.</summary>
+    private void AreaField_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key == System.Windows.Input.Key.Enter && sender is System.Windows.Controls.TextBox box)
+        {
+            e.Handled = true;
+            Commit(box);
+        }
+    }
+
+    private static void Commit(System.Windows.Controls.TextBox box) =>
+        box.GetBindingExpression(System.Windows.Controls.TextBox.TextProperty)?.UpdateSource();
+
     private void RestartSound_Click(object sender, RoutedEventArgs e) => _main.RestartSound();
 
     private void Listening_Click(object sender, RoutedEventArgs e)
