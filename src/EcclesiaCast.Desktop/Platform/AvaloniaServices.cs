@@ -212,13 +212,19 @@ public sealed class DesktopShell : IShell
 /// Mac or anywhere: their buttons stay hidden instead of failing. yt-dlp is
 /// (batch 24b): where this system has its helpers (<see cref="Presentation.Services.HelperTools"/>),
 /// 🔗, «Descargar para uso local», 💾 and YouTube in Música are offered.
+/// The updates are on the Mac only (batch 25, <see cref="Services.MacUpdates"/>):
+/// on Windows the program people install is the WPF one, which updates itself.
 /// </summary>
 public sealed class AvaloniaPlatformInfo : IPlatformInfo
 {
     public PlatformSystem System => OperatingSystem.IsMacOS() ? PlatformSystem.Mac : PlatformSystem.Windows;
 
-    public bool IsAvailable(Feature feature) =>
-        feature == Feature.YouTubeTools && Presentation.Services.HelperTools.Current is not null;
+    public bool IsAvailable(Feature feature) => feature switch
+    {
+        Feature.YouTubeTools => Presentation.Services.HelperTools.Current is not null,
+        Feature.Updates => OperatingSystem.IsMacOS(),
+        _ => false,
+    };
 }
 
 /// <summary>A Mac has no installer that leaves a choice behind.</summary>

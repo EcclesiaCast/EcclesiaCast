@@ -119,4 +119,168 @@
     <value>Suena sólo el audio, por el mismo reproductor de arriba: lo que está en pantalla no cambia. Lo que suena por internet tiene 🌐; con 💾 queda guardado y funciona sin internet.</value>
     <comment>Música tab: the small explanation under the results.</comment>
   </data>
+  <data name="Actualizar.Boton" xml:space="preserve">
+    <value>⬆ Versión nueva</value>
+    <comment>Top bar: the discreet button that appears when a newer version was found. Opens the window of the update.</comment>
+  </data>
+  <data name="Actualizar.Ventana" xml:space="preserve">
+    <value>Actualizar EcclesiaCast</value>
+    <comment>Title of the window of the update and of its questions.</comment>
+  </data>
+  <data name="Actualizar.Titulo" xml:space="preserve">
+    <value>Hay una versión nueva de EcclesiaCast</value>
+    <comment>Window of the update: the heading while it offers the new version.</comment>
+  </data>
+  <data name="Actualizar.Versiones" xml:space="preserve">
+    <value>Tenés la {0} · La nueva es la {1}</value>
+    <comment>Window of the update, under the heading. {0} the version installed, {1} the new one.</comment>
+  </data>
+  <data name="Actualizar.SinLista" xml:space="preserve">
+    <value>Esta versión no trae una lista de cambios.</value>
+    <comment>Window of the update: in place of the list of changes when the version has none.</comment>
+  </data>
+  <data name="Actualizar.VerDetalles" xml:space="preserve">
+    <value>Ver los detalles</value>
+    <comment>Window of the update: link under the short list of changes that shows every change explained.</comment>
+  </data>
+  <data name="Actualizar.VerListaCorta" xml:space="preserve">
+    <value>Ver la lista corta</value>
+    <comment>Window of the update: the same link, back to the list of one line per change.</comment>
+  </data>
+  <data name="Actualizar.Ahora" xml:space="preserve">
+    <value>Actualizar ahora</value>
+    <comment>Window of the update: button that downloads the new version. Nothing closes yet.</comment>
+  </data>
+  <data name="Actualizar.MasTarde" xml:space="preserve">
+    <value>Más tarde</value>
+    <comment>Window of the update: closes it; the button of the top bar stays.</comment>
+  </data>
+  <data name="Actualizar.Saltear" xml:space="preserve">
+    <value>Saltar esta versión</value>
+    <comment>Window of the update: this version is not offered again by itself (a newer one is).</comment>
+  </data>
+  <data name="Actualizar.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+    <comment>Window of the update: stops the download.</comment>
+  </data>
+  <data name="Actualizar.Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+    <comment>Window of the update: closes it after an error or an explanation.</comment>
+  </data>
+  <data name="Actualizar.Reintentar" xml:space="preserve">
+    <value>Reintentar</value>
+    <comment>Window of the update: tries the download again after an error.</comment>
+  </data>
+  <data name="Actualizar.Preparando" xml:space="preserve">
+    <value>Preparando la descarga…</value>
+    <comment>Window of the update: status before the download starts.</comment>
+  </data>
+  <data name="Actualizar.Descargando" xml:space="preserve">
+    <value>Descargando la actualización…</value>
+    <comment>Window of the update: status while downloading, when the size is not known.</comment>
+  </data>
+  <data name="Actualizar.DescargandoPorcentaje" xml:space="preserve">
+    <value>Descargando la actualización… {0}%</value>
+    <comment>Window of the update: status while downloading. {0} the percent, without decimals.</comment>
+  </data>
+  <data name="Actualizar.Comprobando" xml:space="preserve">
+    <value>Comprobando que el archivo descargado esté bien…</value>
+    <comment>Window of the update: status while the download is checked against what GitHub announced.</comment>
+  </data>
+  <data name="Actualizar.Abriendo" xml:space="preserve">
+    <value>Abriendo la actualización…</value>
+    <comment>Window of the update (Mac): status while the downloaded file is unpacked.</comment>
+  </data>
+  <data name="Actualizar.Lista.Titulo" xml:space="preserve">
+    <value>La versión nueva está lista</value>
+    <comment>Window of the update (Mac): heading once it was downloaded and checked.</comment>
+  </data>
+  <data name="Actualizar.Lista.Texto" xml:space="preserve">
+    <value>Para ponerla, EcclesiaCast se cierra y se vuelve a abrir solo en unos segundos. Si ahora no es buen momento, seguí trabajando: se pone sola la próxima vez que cierres el programa.</value>
+    <comment>Window of the update (Mac): under that heading. Explains the two buttons below it.</comment>
+  </data>
+  <data name="Actualizar.CerrarYActualizar" xml:space="preserve">
+    <value>Cerrar y actualizar</value>
+    <comment>Window of the update (Mac): closes the program, puts the new version and opens it.</comment>
+  </data>
+  <data name="Actualizar.AlCerrar" xml:space="preserve">
+    <value>Al cerrar el programa</value>
+    <comment>Window of the update (Mac): the new version goes in when the operator closes the program, whenever that is.</comment>
+  </data>
+  <data name="Actualizar.Cambiando" xml:space="preserve">
+    <value>Guardando una copia de tu biblioteca y cerrando para actualizar…</value>
+    <comment>Window of the update (Mac): status right before the program closes to be updated.</comment>
+  </data>
+  <data name="Actualizar.CerrarProyeccion" xml:space="preserve">
+    <value>Se va a cerrar la proyección para actualizar.</value>
+    <comment>Question before closing the program to update while the output is on.</comment>
+  </data>
+  <data name="Actualizar.Si" xml:space="preserve">
+    <value>Actualizar</value>
+    <comment>Answer to that question: close the output and update.</comment>
+  </data>
+  <data name="Actualizar.AhoraNo" xml:space="preserve">
+    <value>Ahora no</value>
+    <comment>Answer to that question: keep projecting.</comment>
+  </data>
+  <data name="Actualizar.Lugar.SoloLectura" xml:space="preserve">
+    <value>EcclesiaCast está abierto desde el disco de instalación o desde la carpeta Descargas, y ahí la Mac no deja cambiarlo. Cerralo, arrastralo a la carpeta Aplicaciones, abrilo desde ahí y volvé a buscar la actualización. La guía lo explica paso a paso.</value>
+    <comment>Window of the update (Mac): the program runs from the .dmg or from Downloads without being moved, where macOS lets nobody write.</comment>
+  </data>
+  <data name="Actualizar.Lugar.SinPermiso" xml:space="preserve">
+    <value>Tu usuario no tiene permiso para cambiar EcclesiaCast en «{0}». Lo puede actualizar quien lo instaló, o podés bajar la versión nueva de la página y copiarla vos a Aplicaciones.</value>
+    <comment>Window of the update (Mac): the folder of the program can not be written by this user. {0} the folder.</comment>
+  </data>
+  <data name="Actualizar.Lugar.SinPaquete" xml:space="preserve">
+    <value>Esta copia de EcclesiaCast no está armada como un programa de Mac, así que no se puede actualizar sola. Bajá la versión nueva de la página.</value>
+    <comment>Window of the update (Mac): the program does not run from an EcclesiaCast.app (a copy made to try it).</comment>
+  </data>
+  <data name="Actualizar.VerGuia" xml:space="preserve">
+    <value>Ver la guía</value>
+    <comment>Window of the update (Mac): opens the page that explains how to put the program in Applications.</comment>
+  </data>
+  <data name="Actualizar.AbrirPagina" xml:space="preserve">
+    <value>Abrir la página de descarga</value>
+    <comment>Window of the update (Mac): opens the site to download the new version by hand.</comment>
+  </data>
+  <data name="Actualizar.Error.Descarga" xml:space="preserve">
+    <value>No se pudo descargar la actualización. Revisá la conexión a internet y probá de nuevo.</value>
+    <comment>Window of the update: the download failed.</comment>
+  </data>
+  <data name="Actualizar.Error.Invalida" xml:space="preserve">
+    <value>La actualización descargada no es válida; no se cambió nada.</value>
+    <comment>Window of the update: the file is not the one announced (size, fingerprint, signature or version).</comment>
+  </data>
+  <data name="Actualizar.Error.Abrir" xml:space="preserve">
+    <value>No se pudo abrir la actualización descargada; no se cambió nada.</value>
+    <comment>Window of the update (Mac): the downloaded file could not be unpacked, or the change could not start.</comment>
+  </data>
+  <data name="Actualizar.Error.Copia" xml:space="preserve">
+    <value>No se pudo hacer la copia de seguridad de la biblioteca; no se cambió nada.</value>
+    <comment>Window of the update: the copy of the library made before every update failed.</comment>
+  </data>
+  <data name="Actualizar.Error.Inesperado" xml:space="preserve">
+    <value>Ocurrió un error inesperado al actualizar y no se cambió nada. Probá de nuevo.</value>
+    <comment>Window of the update: anything else that went wrong.</comment>
+  </data>
+  <data name="Actualizar.Aviso.Titulo" xml:space="preserve">
+    <value>Actualizaciones</value>
+    <comment>Title of the notices of a search the operator asked for (Ayuda → «Buscar actualizaciones…»).</comment>
+  </data>
+  <data name="Actualizar.Aviso.AlDia" xml:space="preserve">
+    <value>Tenés la última versión ({0}).</value>
+    <comment>Notice after a search that found nothing newer. {0} the version installed.</comment>
+  </data>
+  <data name="Actualizar.Aviso.SinVersion" xml:space="preserve">
+    <value>No se pudo saber qué versión de EcclesiaCast tenés, así que no se puede buscar una nueva.</value>
+    <comment>Notice when the program can not read its own version.</comment>
+  </data>
+  <data name="Actualizar.Aviso.SinConexion" xml:space="preserve">
+    <value>No se pudo buscar: revisá la conexión a internet.</value>
+    <comment>Notice when GitHub could not be reached.</comment>
+  </data>
+  <data name="Actualizar.Aviso.GitHub" xml:space="preserve">
+    <value>No se pudo buscar: GitHub no contestó como se esperaba. Probá de nuevo más tarde.</value>
+    <comment>Notice when GitHub answered something else than the list of versions (too many requests, for example).</comment>
+  </data>
 </root>

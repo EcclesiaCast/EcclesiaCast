@@ -222,9 +222,26 @@ public static class Composition
         services.AddSingleton<IPixabayWindow, AvaloniaPixabayWindow>();
         services.AddSingleton<IGlobalSearchDialog, AvaloniaGlobalSearchDialog>();
 
+        // The updates: on a Mac the program updates itself (batch 25); the
+        // Avalonia program on Windows is only for trying it out and does not.
+        if (OperatingSystem.IsMacOS())
+        {
+            services.AddSingleton(sp => new MacUpdates(
+                sp.GetRequiredService<ISettingsStore>(),
+                sp.GetRequiredService<IProjectionWindowService>(),
+                sp.GetRequiredService<IShell>(),
+                sp.GetRequiredService<FeedbackSession>(),
+                platform.Paths.DataFolder,
+                dbPath));
+            services.AddSingleton<IUpdates>(sp => sp.GetRequiredService<MacUpdates>());
+        }
+        else
+        {
+            services.AddSingleton(_ => NotOnMacYet.Silent<IUpdates>());
+        }
+
         // Functions the Avalonia program never offers (IPlatformInfo says
         // so): answered without a notice.
-        services.AddSingleton(_ => NotOnMacYet.Silent<IUpdates>());
         services.AddSingleton(_ => NotOnMacYet.Silent<ISoundInput>());
         services.AddSingleton(_ => NotOnMacYet.Silent<ISpeechEar>());
         services.AddSingleton<Func<ISongListener>>(_ => NotOnMacYet.Silent<ISongListener>);

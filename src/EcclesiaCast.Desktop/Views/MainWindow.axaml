@@ -15,6 +15,7 @@
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         xmlns:conv="using:EcclesiaCast.Desktop.Converters"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Title="EcclesiaCast — Operador"
@@ -317,6 +318,20 @@
                         <PathIcon Data="{StaticResource SearchSign}" Width="17" Height="13"/>
                     </Button>
                 </StackPanel>
+
+                <!-- Hay una versión nueva (only on a Mac, batch 25: the WPF
+                     program has its own in the row of the menu). Discreet:
+                     it opens nothing by itself and stays until the version
+                     is put in or skipped. -->
+                <Button Name="UpdateAvailableButton" DockPanel.Dock="Right"
+                        Content="{t:T Actualizar.Boton}"
+                        VerticalAlignment="Center" Margin="12,0,0,0" Padding="10,4" FontSize="12"
+                        Foreground="{StaticResource AccentSoftBrush}"
+                        BorderBrush="{StaticResource AccentBrush}"
+                        Theme="{StaticResource DarkButton}"
+                        IsVisible="{Binding HasUpdate}"
+                        Command="{Binding ShowUpdateCommand}"
+                        ToolTip.Tip="{Binding UpdateToolTip}"/>
 
                 <StackPanel Name="OutputControls" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="Salida:" Foreground="{StaticResource MutedBrush}"

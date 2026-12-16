@@ -139,25 +139,42 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
-    public void Where_the_program_cannot_update_itself_Ayuda_does_not_offer_it()
+    public void The_Mac_offers_the_search_of_updates_and_a_program_that_does_not_update_itself_does_not()
     {
-        // The Mac has no updates until batch 25: «Buscar actualizaciones…»
-        // would say «Buscando…» and then nothing.
+        // The Mac updates itself since batch 25: the two rows are in its
+        // menu bar, as in Windows' Ayuda.
         using (var mac = new OpenWindow(mac: true))
         {
             var bar = mac.Window.MacMenu!;
             var ayuda = Top(bar, "Ayuda");
             bar.Opening(ayuda);
 
-            Assert.False(RowOf(ayuda, "Buscar actualizaciones…").IsVisible);
-            Assert.False(RowOf(ayuda, "Buscar actualizaciones al abrir").IsVisible);
-            Assert.All(WindowRows(mac, "Buscar actualizaciones"), row => Assert.False(row.IsVisible));
+            Assert.True(RowOf(ayuda, "Buscar actualizaciones…").IsVisible);
+            Assert.True(RowOf(ayuda, "Buscar actualizaciones al abrir").IsVisible);
+            Assert.All(WindowRows(mac, "Buscar actualizaciones"), row => Assert.True(row.IsVisible));
         }
 
-        // Where it can (Windows), they are there as always.
-        using var windows = new OpenWindow();
-        Assert.All(WindowRows(windows, "Buscar actualizaciones"), row => Assert.True(row.IsVisible));
+        // Where the program does not update itself (the Avalonia program on
+        // Windows), «Buscar actualizaciones…» would say «Buscando…» and then
+        // nothing: the rows are not there.
+        using var windows = new OpenWindow(platform: new WithoutFeature(Feature.Updates));
         Assert.Equal(2, WindowRows(windows, "Buscar actualizaciones").Count);
+        Assert.All(WindowRows(windows, "Buscar actualizaciones"), row => Assert.False(row.IsVisible));
+    }
+
+    [AvaloniaFact]
+    public void The_new_version_button_shows_only_while_a_version_is_waiting()
+    {
+        using var mac = new OpenWindow(mac: true);
+        var button = mac.Named<Button>("UpdateAvailableButton");
+        Assert.False(button.IsVisible);
+
+        mac.Vm.HasUpdate = true;
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.True(button.IsVisible);
+        Assert.Equal(Presentation.Strings.Textos.Actualizar_Boton, button.Content);
+        Assert.Same(mac.Vm.ShowUpdateCommand, button.Command);
     }
 
     [AvaloniaFact]

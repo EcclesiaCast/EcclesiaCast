@@ -326,6 +326,15 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   componente que necesita para YouTube (deno), los guarda en su carpeta de datos y los
   mantiene al día; no hay que instalar nada. Si la Mac tiene ffmpeg (de Homebrew), los videos
   se bajan en 1080p; si no, en la mejor calidad que venga en un solo archivo.
+- La versión de Mac se actualiza sola, como la de Windows. Vuelven «Buscar actualizaciones…» y
+  «Buscar actualizaciones al abrir» (en Ayuda y en Ajustes) y el botón «⬆ Versión nueva» arriba.
+  Con «Actualizar ahora» baja la versión nueva mientras seguís trabajando, comprueba que el
+  archivo esté entero y, cuando cerrás el programa (o con «Cerrar y actualizar»), cambia
+  EcclesiaCast por la versión nueva y lo vuelve a abrir, sin pedir «Abrir igualmente» de nuevo.
+  La versión anterior no se borra hasta que la nueva está completa, y antes se guarda una copia
+  de la biblioteca. Nunca aparece sola mientras se proyecta, y se puede saltear una versión. Si
+  el programa está abierto desde el `.dmg` o desde Descargas, o tu usuario no puede escribir en
+  Aplicaciones, lo explica y te manda a la guía o a la página de descarga.
 
 ## [1.5.0] - 2026-11-26
 

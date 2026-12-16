@@ -85,4 +85,127 @@
   <data name="Musica.YouTube.Explicacion" xml:space="preserve">
     <value>[Šüëñã šóľõ ëľ ãüđïõ, põŕ ëľ mïšmõ ŕëpŕõđüçţõŕ đë ãŕŕïƀã: ľõ qüë ëšţá ëñ pãñţãľľã ñõ çãmƀïã. Ľõ qüë šüëñã põŕ ïñţëŕñëţ ţïëñë 🌐; çõñ 💾 qüëđã ĝüãŕđãđõ ý füñçïõñã šïñ ïñţëŕñëţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Actualizar.Boton" xml:space="preserve">
+    <value>[⬆ Vëŕšïóñ ñüëvã ~~~~~]</value>
+  </data>
+  <data name="Actualizar.Ventana" xml:space="preserve">
+    <value>[Ãçţüãľïžãŕ ËççľëšïãÇãšţ ~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Titulo" xml:space="preserve">
+    <value>[Ĥãý üñã vëŕšïóñ ñüëvã đë ËççľëšïãÇãšţ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Versiones" xml:space="preserve">
+    <value>[Ţëñéš ľã {0} · Ľã ñüëvã ëš ľã {1} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.SinLista" xml:space="preserve">
+    <value>[Ëšţã vëŕšïóñ ñõ ţŕãë üñã ľïšţã đë çãmƀïõš. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.VerDetalles" xml:space="preserve">
+    <value>[Vëŕ ľõš đëţãľľëš ~~~~~]</value>
+  </data>
+  <data name="Actualizar.VerListaCorta" xml:space="preserve">
+    <value>[Vëŕ ľã ľïšţã çõŕţã ~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Ahora" xml:space="preserve">
+    <value>[Ãçţüãľïžãŕ ãĥõŕã ~~~~~]</value>
+  </data>
+  <data name="Actualizar.MasTarde" xml:space="preserve">
+    <value>[Máš ţãŕđë ~~~]</value>
+  </data>
+  <data name="Actualizar.Saltear" xml:space="preserve">
+    <value>[Šãľţãŕ ëšţã vëŕšïóñ ~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="Actualizar.Cerrar" xml:space="preserve">
+    <value>[Çëŕŕãŕ ~~]</value>
+  </data>
+  <data name="Actualizar.Reintentar" xml:space="preserve">
+    <value>[Ŕëïñţëñţãŕ ~~~]</value>
+  </data>
+  <data name="Actualizar.Preparando" xml:space="preserve">
+    <value>[Pŕëpãŕãñđõ ľã đëšçãŕĝã… ~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Descargando" xml:space="preserve">
+    <value>[Đëšçãŕĝãñđõ ľã ãçţüãľïžãçïóñ… ~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.DescargandoPorcentaje" xml:space="preserve">
+    <value>[Đëšçãŕĝãñđõ ľã ãçţüãľïžãçïóñ… {0}% ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Comprobando" xml:space="preserve">
+    <value>[Çõmpŕõƀãñđõ qüë ëľ ãŕçĥïvõ đëšçãŕĝãđõ ëšţé ƀïëñ… ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Abriendo" xml:space="preserve">
+    <value>[Ãƀŕïëñđõ ľã ãçţüãľïžãçïóñ… ~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Lista.Titulo" xml:space="preserve">
+    <value>[Ľã vëŕšïóñ ñüëvã ëšţá ľïšţã ~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Lista.Texto" xml:space="preserve">
+    <value>[Pãŕã põñëŕľã, ËççľëšïãÇãšţ šë çïëŕŕã ý šë vüëľvë ã ãƀŕïŕ šõľõ ëñ üñõš šëĝüñđõš. Šï ãĥõŕã ñõ ëš ƀüëñ mõmëñţõ, šëĝüí ţŕãƀãjãñđõ: šë põñë šõľã ľã pŕóẋïmã vëž qüë çïëŕŕëš ëľ pŕõĝŕãmã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.CerrarYActualizar" xml:space="preserve">
+    <value>[Çëŕŕãŕ ý ãçţüãľïžãŕ ~~~~~~]</value>
+  </data>
+  <data name="Actualizar.AlCerrar" xml:space="preserve">
+    <value>[Ãľ çëŕŕãŕ ëľ pŕõĝŕãmã ~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Cambiando" xml:space="preserve">
+    <value>[Ĝüãŕđãñđõ üñã çõpïã đë ţü ƀïƀľïõţëçã ý çëŕŕãñđõ pãŕã ãçţüãľïžãŕ… ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.CerrarProyeccion" xml:space="preserve">
+    <value>[Šë vã ã çëŕŕãŕ ľã pŕõýëççïóñ pãŕã ãçţüãľïžãŕ. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Si" xml:space="preserve">
+    <value>[Ãçţüãľïžãŕ ~~~]</value>
+  </data>
+  <data name="Actualizar.AhoraNo" xml:space="preserve">
+    <value>[Ãĥõŕã ñõ ~~~]</value>
+  </data>
+  <data name="Actualizar.Lugar.SoloLectura" xml:space="preserve">
+    <value>[ËççľëšïãÇãšţ ëšţá ãƀïëŕţõ đëšđë ëľ đïšçõ đë ïñšţãľãçïóñ õ đëšđë ľã çãŕpëţã Đëšçãŕĝãš, ý ãĥí ľã Mãç ñõ đëjã çãmƀïãŕľõ. Çëŕŕãľõ, ãŕŕãšţŕãľõ ã ľã çãŕpëţã Ãpľïçãçïõñëš, ãƀŕïľõ đëšđë ãĥí ý võľvé ã ƀüšçãŕ ľã ãçţüãľïžãçïóñ. Ľã ĝüíã ľõ ëẋpľïçã pãšõ ã pãšõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Lugar.SinPermiso" xml:space="preserve">
+    <value>[Ţü üšüãŕïõ ñõ ţïëñë pëŕmïšõ pãŕã çãmƀïãŕ ËççľëšïãÇãšţ ëñ «{0}». Ľõ püëđë ãçţüãľïžãŕ qüïëñ ľõ ïñšţãľó, õ põđéš ƀãjãŕ ľã vëŕšïóñ ñüëvã đë ľã páĝïñã ý çõpïãŕľã võš ã Ãpľïçãçïõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Lugar.SinPaquete" xml:space="preserve">
+    <value>[Ëšţã çõpïã đë ËççľëšïãÇãšţ ñõ ëšţá ãŕmãđã çõmõ üñ pŕõĝŕãmã đë Mãç, ãší qüë ñõ šë püëđë ãçţüãľïžãŕ šõľã. Ɓãjá ľã vëŕšïóñ ñüëvã đë ľã páĝïñã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.VerGuia" xml:space="preserve">
+    <value>[Vëŕ ľã ĝüíã ~~~~]</value>
+  </data>
+  <data name="Actualizar.AbrirPagina" xml:space="preserve">
+    <value>[Ãƀŕïŕ ľã páĝïñã đë đëšçãŕĝã ~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Error.Descarga" xml:space="preserve">
+    <value>[Ñõ šë püđõ đëšçãŕĝãŕ ľã ãçţüãľïžãçïóñ. Ŕëvïšá ľã çõñëẋïóñ ã ïñţëŕñëţ ý pŕõƀá đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Error.Invalida" xml:space="preserve">
+    <value>[Ľã ãçţüãľïžãçïóñ đëšçãŕĝãđã ñõ ëš váľïđã; ñõ šë çãmƀïó ñãđã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Error.Abrir" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãƀŕïŕ ľã ãçţüãľïžãçïóñ đëšçãŕĝãđã; ñõ šë çãmƀïó ñãđã. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Error.Copia" xml:space="preserve">
+    <value>[Ñõ šë püđõ ĥãçëŕ ľã çõpïã đë šëĝüŕïđãđ đë ľã ƀïƀľïõţëçã; ñõ šë çãmƀïó ñãđã. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Error.Inesperado" xml:space="preserve">
+    <value>[Õçüŕŕïó üñ ëŕŕõŕ ïñëšpëŕãđõ ãľ ãçţüãľïžãŕ ý ñõ šë çãmƀïó ñãđã. Pŕõƀá đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Aviso.Titulo" xml:space="preserve">
+    <value>[Ãçţüãľïžãçïõñëš ~~~~~]</value>
+  </data>
+  <data name="Actualizar.Aviso.AlDia" xml:space="preserve">
+    <value>[Ţëñéš ľã úľţïmã vëŕšïóñ ({0}). ~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Aviso.SinVersion" xml:space="preserve">
+    <value>[Ñõ šë püđõ šãƀëŕ qüé vëŕšïóñ đë ËççľëšïãÇãšţ ţëñéš, ãší qüë ñõ šë püëđë ƀüšçãŕ üñã ñüëvã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Aviso.SinConexion" xml:space="preserve">
+    <value>[Ñõ šë püđõ ƀüšçãŕ: ŕëvïšá ľã çõñëẋïóñ ã ïñţëŕñëţ. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Aviso.GitHub" xml:space="preserve">
+    <value>[Ñõ šë püđõ ƀüšçãŕ: ĜïţĤüƀ ñõ çõñţëšţó çõmõ šë ëšpëŕãƀã. Pŕõƀá đë ñüëvõ máš ţãŕđë. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

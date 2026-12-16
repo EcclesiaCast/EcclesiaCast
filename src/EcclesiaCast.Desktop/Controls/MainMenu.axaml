@@ -169,8 +169,9 @@
                 <MenuItem Header="Cargando…" IsEnabled="False"/>
             </MenuItem>
             <MenuItem Header="Guía de uso (en internet)" Tag="{x:Static local:MenuRequest.Guide}"/>
-            <!-- Where the program cannot update itself yet (the Mac, until
-                 batch 25) the two rows and their line are not there. -->
+            <!-- Where the program does not update itself (the Avalonia
+                 program on Windows, only for trying it out) the two rows and
+                 their line are not there. The Mac has them since batch 25. -->
             <Separator IsVisible="{Binding HasUpdates}"/>
             <MenuItem Header="Buscar actualizaciones…" Command="{Binding CheckForUpdatesCommand}"
                       IsVisible="{Binding HasUpdates}"/>

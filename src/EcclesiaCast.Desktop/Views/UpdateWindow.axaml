@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        x:Class="EcclesiaCast.Desktop.Views.UpdateWindow"
+        Title="{t:T Actualizar.Ventana}"
+        Width="520" SizeToContent="Height"
+        CanResize="False" ShowInTaskbar="False">
+    <!-- The update of the Mac (batch 25), the same steps as WPF's UpdateWindow
+         plus two: «lista» (downloaded and checked, it goes in when the program
+         closes) and the explanation when the program can not be replaced
+         where it is (the .dmg, Descargas, a folder without permission). -->
+    <StackPanel Margin="24,20,24,18">
+        <TextBlock Name="TitleText" Foreground="White" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Name="VersionsText" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,4,0,0"/>
+
+        <StackPanel Name="NotesPanel" Margin="0,14,0,0">
+            <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}"
+                    BorderThickness="1" CornerRadius="4">
+                <ScrollViewer Name="NotesScroll" MaxHeight="260" Padding="12,10">
+                    <SelectableTextBlock Name="NotesText" Foreground="White" FontSize="13" TextWrapping="Wrap"/>
+                </ScrollViewer>
+            </Border>
+            <HyperlinkButton Name="DetailsToggle" Classes="inline" Margin="0,6,0,0" Click="DetailsToggle_Click"/>
+        </StackPanel>
+
+        <TextBlock Name="MessageText" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap"
+                   Margin="0,14,0,0" IsVisible="False"/>
+
+        <StackPanel Name="WorkPanel" Margin="0,14,0,0" IsVisible="False">
+            <TextBlock Name="StatusText" Foreground="White" FontSize="13" TextWrapping="Wrap"/>
+            <ProgressBar Name="Progress" Minimum="0" Maximum="100" Height="6" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <TextBlock Name="ErrorText" Foreground="{StaticResource LiveBrush}" FontSize="13" TextWrapping="Wrap"
+                   Margin="0,14,0,0" IsVisible="False"/>
+
+        <DockPanel Margin="0,20,0,0" LastChildFill="False">
+            <Button Name="SkipButton" DockPanel.Dock="Left" Content="{t:T Actualizar.Saltear}"
+                    Theme="{StaticResource DarkButton}" Padding="14,7" Click="Skip_Click"/>
+            <!-- What the two buttons say changes with each step (UpdateWindow.axaml.cs). -->
+            <Button Name="MainButton" DockPanel.Dock="Right" Content="{t:T Actualizar.Ahora}"
+                    Theme="{StaticResource AccentButton}"
+                    Padding="18,8" Margin="8,0,0,0" IsDefault="True" Click="Main_Click"/>
+            <Button Name="SecondButton" DockPanel.Dock="Right" Content="{t:T Actualizar.MasTarde}"
+                    Theme="{StaticResource DarkButton}"
+                    Padding="18,8" Click="Second_Click"/>
+        </DockPanel>
+    </StackPanel>
+</Window>

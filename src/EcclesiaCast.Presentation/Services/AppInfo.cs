@@ -43,6 +43,17 @@ public static class AppInfo
     public const string GuideUrl = "https://github.com/EcclesiaCast/EcclesiaCast/blob/main/docs/guia-de-uso.md";
 
     /// <summary>
+    /// The site's guide «Cómo abrirlo en Mac» (moving it to Aplicaciones,
+    /// «Abrir igualmente»). The update of the Mac sends there whoever runs the
+    /// program from the .dmg or from Descargas. Batch 26 makes the page at
+    /// exactly this address.
+    /// </summary>
+    public const string MacGuideUrl = "https://ecclesiacast.org/mac.html";
+
+    /// <summary>The site's home, with the download buttons.</summary>
+    public const string DownloadPageUrl = "https://ecclesiacast.org/";
+
+    /// <summary>
     /// The pack of extra backgrounds, an asset of a GitHub release that is not a
     /// version of the program, and its SHA-256: only that exact file is accepted.
     /// A new pack means a new release, a new address and a new hash here.

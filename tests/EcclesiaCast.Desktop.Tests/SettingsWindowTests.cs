@@ -144,9 +144,11 @@ public sealed class SettingsWindowTests
         var vm = program.Services.GetRequiredService<MainViewModel>();
         var window = OpenSettings(program);
 
-        // Where the program does not update itself, only the count of use is left.
-        Assert.False(Named<StackPanel>(window, "UpdateCheck").IsVisible);
-        Assert.Equal("Contador de uso", Named<RadioButton>(window, "UpdatesPill").Content);
+        // The Avalonia program updates itself only on a Mac (batch 25);
+        // elsewhere only the count of use is left.
+        Assert.Equal(OperatingSystem.IsMacOS(), Named<StackPanel>(window, "UpdateCheck").IsVisible);
+        Assert.Equal(OperatingSystem.IsMacOS() ? "Actualizaciones" : "Contador de uso",
+            Named<RadioButton>(window, "UpdatesPill").Content);
         Assert.False(Named<RadioButton>(window, "ListeningPill").IsVisible);
 
         Choose(window, "PerformancePill");

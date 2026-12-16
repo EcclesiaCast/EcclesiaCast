@@ -131,6 +131,9 @@ public sealed partial class App : Application
                 vm.OfferInstalledBiblePackageAsync,
                 main.StartWelcomeTour,
                 () => run.Feedback.AskAfterCrash(run.LastRunCrashed)));
+
+            // The quiet search of a new version (only on a Mac, batch 25).
+            _services?.GetService<MacUpdates>()?.StartAutomaticCheck();
         };
 
         // An error while the program is in use: a line in the status bar and
@@ -161,6 +164,9 @@ public sealed partial class App : Application
         vm?.StopAudio();
         vm?.ShutDownListening();
         _services.GetService<IPowerGuard>()?.EndProjecting();
+        // A new version downloaded and waiting goes in now that the program
+        // closes: the helper waits for this process to end (batch 25).
+        _services.GetService<MacUpdates>()?.HandOverOnExit();
         _services.Dispose();
         _services = null;
     }
