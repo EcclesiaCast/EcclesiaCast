@@ -220,7 +220,8 @@ más adelante.
       iglesia», «alternativa gratis a ProPresenter / EasyWorship», «letra en
       OBS»). 4) Contarlo en grupos de iglesias. 5) ~~Ver si conviene un
       dominio propio~~ (decidido el 30/10/2026: se queda la dirección de
-      GitHub).
+      GitHub). La de «alternativa gratis a ProPresenter y EasyWorship» está hecha
+      (`sitio/alternativa-propresenter-easyworship.html`, 16/12/2026).
 
 - [ ] **Biblias: cómo distribuirlas, al menos en Uruguay.** Lo averiguado el
       7/10/2026: las versiones con derechos (RVR1960, NVI, NTV, TLA, y
