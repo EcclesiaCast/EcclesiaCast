@@ -22,6 +22,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   siempre de golpe, y parecía que el fundido del tema no andaba aunque en la pantalla de proyección
   sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.
 
+### Corregido
+
+- **Control desde el celular y salida para OBS: más difícil adivinar el PIN.** Ahora se bloquea al
+  quinto PIN distinto equivocado, aunque lleguen todos seguidos, y hay un tope entre todos los
+  equipos (los que ya habían entrado siguen funcionando). Acertar el PIN de OBS ya no borra los fallos
+  del PIN del celular.
+
 ## [1.6.2] - 2026-12-11
 
 ### Agregado

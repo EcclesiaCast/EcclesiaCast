@@ -547,23 +547,25 @@ public sealed class RemoteControlServer : IDisposable
 
         lock (_limiterLock)
         {
-            if (_limiter.RetryAfter(caller, now) is { } wait)
+            if (_limiter.RetryAfter(caller, now, candidate) is { } wait)
                 return new PinCheck(false, (int)Math.Ceiling(wait.TotalSeconds));
 
             // Constant-time-ish comparison; the PIN is short and the network is local.
-            var ok = Matches(candidate, Pin) || (stream && Matches(candidate, ObsPin));
-            if (ok)
+            var phone = Matches(candidate, Pin);
+            if (phone || (stream && Matches(candidate, ObsPin)))
             {
-                _limiter.RecordSuccess(caller);
+                // Only the phone's PIN wipes the misses: the OBS one must not
+                // buy more guesses at it.
+                _limiter.RecordSuccess(caller, candidate!, forgetFailures: phone);
                 return new PinCheck(true, 0);
             }
 
-            _limiter.RecordFailure(caller, now);
+            _limiter.RecordFailure(caller, candidate, now);
 
-            if (_limiter.RetryAfter(caller, now) is { } lockout)
+            if (_limiter.RetryAfter(caller, now, candidate) is { } lockout)
             {
                 Log.Warning(
-                    "Control remoto: {Caller} erró el PIN demasiadas veces; bloqueado por {Minutes} minutos",
+                    "Control remoto: demasiados PIN equivocados (el último, de {Caller}); se rechazan por {Minutes} minutos",
                     caller, Math.Ceiling(lockout.TotalMinutes));
                 return new PinCheck(false, (int)Math.Ceiling(lockout.TotalSeconds));
             }
