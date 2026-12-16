@@ -24,6 +24,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **Control desde el celular y salida para OBS: una página web ajena ya no puede mandar órdenes.** El
+  servidor sólo responde si se lo llama por una dirección IP, por «localhost» o por el nombre de la PC,
+  y sólo acepta órdenes de sus propias páginas. Si usabas otra dirección (por ejemplo un nombre puesto
+  en el router), cambiala por la IP o por el nombre de la PC.
+- **Control desde el celular y salida para OBS: es mucho más difícil frenar el programa desde la red.**
+  Tienen tope el tamaño de cada pedido, el tiempo para recibirlo y para entregar la respuesta, y la
+  cantidad de conexiones a la vez; las búsquedas desde el celular se hacen de a una.
 - **Control desde el celular y salida para OBS: más difícil adivinar el PIN.** Ahora se bloquea al
   quinto PIN distinto equivocado, aunque lleguen todos seguidos, y hay un tope entre todos los
   equipos (los que ya habían entrado siguen funcionando). Acertar el PIN de OBS ya no borra los fallos
