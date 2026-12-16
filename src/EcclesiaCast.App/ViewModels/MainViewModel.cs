@@ -126,6 +126,8 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(OutputAspectRatio), nameof(IsBroadcastOnly), nameof(IsBroadcastOnlyLive))]
+    [NotifyPropertyChangedFor(nameof(IsOutputAreaAvailable), nameof(IsOutputAreaOn), nameof(OutputAreaWidth),
+        nameof(OutputAreaHeight), nameof(OutputAreaX), nameof(OutputAreaY), nameof(OutputAreaSummary))]
     private DisplayOption? _selectedDisplay;
 
     /// <summary>The output is set to «only the stream»: no window opens, the pages for OBS carry the words.</summary>
@@ -139,6 +141,8 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
     {
         // The floating window has the shape chosen on it, and it can change while live.
         { Floating: true } => FloatingOutput.RatioOf(FloatingOutputSettings.Current.Shape),
+        // An LED screen shows only its area of the output: LIVE takes its shape.
+        { Info: var info } when OutputAreaSettings.For(info) is { } area => area.Ratio,
         { Info: var info } => AspectFit.RatioOf(info.Width, info.Height),
         _ => AspectFit.DefaultRatio,
     };
@@ -424,6 +428,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         // Closing the floating window too: the same as «Apagar salida».
         _projection.TurnOffRequested += (_, _) => HideOutput();
         FloatingOutputSettings.ShapeChanged += (_, _) => OnPropertyChanged(nameof(OutputAspectRatio));
+        OutputAreaSettings.Changed += (_, _) => OnPropertyChanged(nameof(OutputAspectRatio));
         _stage.VisibilityChanged += (_, _) => IsStageVisible = _stage.IsVisible;
         LoadStageLayouts();
         LoadSongMaxLines();
