@@ -65,6 +65,13 @@ codesign --verify --deep --strict "$INCOMING" || give_up "la firma de la copia n
 # the Mac does not ask «Abrir igualmente» again.
 xattr -dr com.apple.quarantine "$INCOMING" 2>/dev/null || true
 
+# Opened again by hand while the copy was being made: a program in use is
+# not moved from under it. The new version goes in next time.
+if pgrep -f "$TARGET/Contents/MacOS/" >/dev/null 2>&1; then
+  REOPEN=0
+  give_up "el programa se volvió a abrir mientras se preparaba el cambio"
+fi
+
 say "Cambiando el programa"
 mv "$TARGET" "$PREVIOUS" || give_up "no se pudo apartar la versión anterior"
 if ! mv "$INCOMING" "$TARGET"; then

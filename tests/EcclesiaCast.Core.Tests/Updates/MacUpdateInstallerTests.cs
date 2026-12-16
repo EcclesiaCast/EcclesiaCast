@@ -256,11 +256,13 @@ public class MacUpdateInstallerTests : IDisposable
         var waits = At("while kill -0 \"$PID\"");
         var copies = At("ditto \"$NEW\" \"$INCOMING\"");
         var checks = At("codesign --verify --deep --strict \"$INCOMING\"");
+        var notReopened = At("pgrep -f \"$TARGET/Contents/MacOS/\"");
         var setsAside = At("mv \"$TARGET\" \"$PREVIOUS\"");
         var putsInPlace = At("mv \"$INCOMING\" \"$TARGET\"");
         var deletesOld = script.LastIndexOf("rm -rf \"$PREVIOUS\"", StringComparison.Ordinal);
 
-        Assert.True(waits < copies && copies < checks && checks < setsAside && setsAside < putsInPlace && putsInPlace < deletesOld);
+        Assert.True(waits < copies && copies < checks && checks < notReopened && notReopened < setsAside
+                    && setsAside < putsInPlace && putsInPlace < deletesOld);
     }
 
     [Fact]
