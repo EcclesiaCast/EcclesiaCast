@@ -30,6 +30,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     Los cuadros que dibujaste en un diseño se estiran a la pantalla sin cambiar el tamaño de su
     letra. La transmisión (OBS) sigue en 16:9.
 
+### Arreglado
+
+- **El fondo propio de una canción ya no queda en negro** al volver a proyectarla después de un
+  video «encima de todo»: al sacarse el video, la canción vuelve a poner su fondo.
+
 ### Cambiado
 
 - **La vista previa de «Propiedades del medio» tiene la forma de la pantalla.** El rectángulo

@@ -294,6 +294,46 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
     Biblia, números, un punto como título y la transmisión con título y cita. Todo «ok», con
     los pedidos de abajo.
 
+### Respuestas de Alexis a la 1.7.0-prueba.1 y .2 (15/12/2026)
+
+Probó los 42 puntos: todos «ok» (placas nuevas, LIVE con transiciones, LED con área y letra con
+la forma de la pantalla, vista previa de Propiedades del medio). Arreglado ya en la rama de
+prueba: **el fondo propio de una canción quedaba en negro** al volver a proyectarla después de un
+video «encima de todo» (no era por la pantalla de 1920×1200; se veía en el registro del 15/12,
+13:57). Pedidos, agrupados en tandas:
+
+- **Tanda T — Pantallas y transmisión:**
+  - Área LED: botones o combo para el punto de partida (arriba izq., arriba centro, arriba der.,
+    medio…, abajo…) que calculen solos «Desde la izquierda» y «Desde arriba» (punto 14).
+  - La pantalla de escenario NO toma la forma de la LED: cada salida con su propia forma y su
+    propia área, independientes (punto 27). Hoy `OutputCanvas` es uno solo para todo.
+  - Transmisión con forma propia (16:9 horizontal o 9:16 vertical) en la configuración de la
+    transmisión, independiente de las pantallas (puntos 9 y 30).
+  - Pantallas LED verticales (formulario) y la del campamento de 2048×768: revisar que el área
+    sirva y explicarlo en la ayuda.
+- **Tanda U — Diseñar con la forma real:** los editores de diseño (canciones, sermones, temas,
+  placas) hoy dibujan en 16:9 aunque la salida tenga otra forma (punto 29). Preguntar al usuario si
+  diseña en 16:9 o en la forma de la pantalla, guardarlo por canción y mostrar bien a la vista en
+  qué formato está. En el título de la ventana «Diseño de la canción/sermón» poner el nombre de lo
+  que se edita (extra 11).
+- **Tanda V — Placas de nombre:** «Etiqueta» y «Enlace QR» arriba de los botones Mostrar/Guardar
+  (punto 3; se queda «Etiqueta» porque no siempre es un título: es la tercera línea chica); el
+  scroll de la pestaña Placas abarca todo (edición y guardadas, un solo bloque; extra 1); con QR
+  no se pone imagen y al revés (extra 2); vista previa de la placa en la forma de la salida, para
+  ajustar el tamaño de esa placa sin entrar a diseñar el estilo (extra 3).
+- **Tanda W — Propiedades del medio:** botones para llevar la imagen al borde izquierdo/derecho/
+  arriba/abajo además de «Reencuadrar», y al arrastrar un «imán» con líneas guía visibles cuando
+  queda centrada o pegada a un borde (punto 42.1).
+- **Tanda X — Anuncios con QR:** generar un QR grande (por ejemplo «Tiempo de ofrendas» con el QR
+  de la iglesia), con diseños listos y QR guardados para reusar. Dónde: un apartado «Anuncios» o
+  una plantilla de Sermones; decidir con Alexis (extra 4).
+- **Arreglos sueltos:** la cuenta regresiva sólo corre si está en vivo (pantalla o transmisión);
+  con la salida apagada se detiene (extra 10). Al moverse mucho entre Canciones, Biblia y Sermones,
+  a veces el panel del centro no sigue a la pestaña elegida: reproducir y arreglar (extra 7).
+- **Para más adelante:** avisar cuando se sube una versión nueva de una Biblia ya instalada
+  (actualizar desde el catálogo, extra 13). Letras animadas propias y, quizá, paquetes pagos para
+  canciones puntuales (extra 5; ojo con los derechos de cada canción).
+
 ### Respuestas de Alexis a la 1.6.1-prueba.11 a .14 (11/12/2026)
 
 - **Prueba.11:** todo bien. Pidió invertir las filas de los controles del LIVE (volumen arriba,
