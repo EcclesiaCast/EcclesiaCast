@@ -43,6 +43,20 @@ jobs:
           --filter "FullyQualifiedName~YtDlpOnThisMacTests"
           --logger "console;verbosity=detailed"
 
+      # The update from inside the program (batch 25): two small test
+      # programs «EcclesiaCast.app» of different versions are built and
+      # signed here, the new one packed as bundle.sh packs it; the program's
+      # own code opens it and the helper swaps one for the other and opens the
+      # new one. A second case breaks the new one's signature: the old one has
+      # to stay and open. Nothing comes from the internet.
+      - name: Swap the app for a newer one with the update's helper
+        env:
+          ECCLESIACAST_PROBAR_ACTUALIZACION: "1"
+        run: >
+          dotnet test tests/EcclesiaCast.Desktop.Tests --configuration Release --no-build
+          --filter "FullyQualifiedName~MacUpdateOnThisMacTests"
+          --logger "console;verbosity=detailed"
+
       # What the render bench drew on this Mac (pictures and measures) and the
       # comparator's report against the Windows reference in the selawik
       # theme (comparacion/resumen.txt). Kept even when a test failed.
