@@ -87,14 +87,14 @@ public sealed class SlideThumbnail : Border
                 return;
             _followsOutput = value;
             if (!value)
-                OutputCanvas.Changed -= OnOutputCanvasChanged;
+                OutputCanvas.Main.Changed -= OnOutputCanvasChanged;
             else if (IsLoaded)
-                OutputCanvas.Changed += OnOutputCanvasChanged;
-            UseShape(value ? OutputCanvas.Current : SlideCanvas.Design);
+                OutputCanvas.Main.Changed += OnOutputCanvasChanged;
+            UseShape(value ? OutputCanvas.Main.Current : SlideCanvas.Design);
         }
     }
 
-    private void OnOutputCanvasChanged(object? sender, EventArgs e) => UseShape(OutputCanvas.Current);
+    private void OnOutputCanvasChanged(object? sender, EventArgs e) => UseShape(OutputCanvas.Main.Current);
 
     private void UseShape(SlideCanvas shape)
     {
@@ -142,13 +142,13 @@ public sealed class SlideThumbnail : Border
         {
             if (_followsOutput)
             {
-                OutputCanvas.Changed -= OnOutputCanvasChanged;
-                OutputCanvas.Changed += OnOutputCanvasChanged;
-                UseShape(OutputCanvas.Current);
+                OutputCanvas.Main.Changed -= OnOutputCanvasChanged;
+                OutputCanvas.Main.Changed += OnOutputCanvasChanged;
+                UseShape(OutputCanvas.Main.Current);
             }
             DrawNowOrQueue();
         };
-        Unloaded += (_, _) => OutputCanvas.Changed -= OnOutputCanvasChanged;
+        Unloaded += (_, _) => OutputCanvas.Main.Changed -= OnOutputCanvasChanged;
         IsVisibleChanged += (_, _) => QueueRender();
     }
 

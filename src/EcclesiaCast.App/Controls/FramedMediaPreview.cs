@@ -74,8 +74,8 @@ public sealed class FramedMediaPreview : Grid
     /// shows a 3:2 rectangle — so what is seen there is what comes out. The
     /// cards keep the 16:9 they always had.
     /// </summary>
-    private double CanvasWidth => ShowOutside ? OutputCanvas.Current.Width : 1920;
-    private double CanvasHeight => ShowOutside ? OutputCanvas.Current.Height : 1080;
+    private double CanvasWidth => ShowOutside ? OutputCanvas.Main.Current.Width : 1920;
+    private double CanvasHeight => ShowOutside ? OutputCanvas.Main.Current.Height : 1080;
 
     // Layers, bottom to top. The picture is always there; the rest are made
     // the first time they are needed.
@@ -116,13 +116,13 @@ public sealed class FramedMediaPreview : Grid
         // closed window is not kept alive by the static event.
         Loaded += (_, _) =>
         {
-            OutputCanvas.Changed -= OnCanvasChanged;
-            OutputCanvas.Changed += OnCanvasChanged;
+            OutputCanvas.Main.Changed -= OnCanvasChanged;
+            OutputCanvas.Main.Changed += OnCanvasChanged;
             Reframe();
         };
         Unloaded += (_, _) =>
         {
-            OutputCanvas.Changed -= OnCanvasChanged;
+            OutputCanvas.Main.Changed -= OnCanvasChanged;
             StopVideo();
         };
     }

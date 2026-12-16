@@ -28,7 +28,18 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     con un monitor que no es 16:9 (por ejemplo 16:10) y con la ventana flotante. Las miniaturas de
     las diapositivas, PREVIEW, LIVE y el espejo de la pantalla de escenario toman la misma forma.
     Los cuadros que dibujaste en un diseño se estiran a la pantalla sin cambiar el tamaño de su
-    letra. La transmisión (OBS) sigue en 16:9.
+    letra.
+  - **Cada salida con su forma.** La pantalla de escenario ya no copia la forma de la LED: toma la
+    de su monitor, y también puede tener su propia área («Ajustar: La pantalla del escenario»). Sus
+    cuadros se estiran a esa forma, y el cuadro «Igual a la pantalla principal» arma la letra con
+    la forma del cuadro, sin barras.
+  - **Dónde va la LED, de una lista:** arriba a la izquierda, al centro o a la derecha, en el medio
+    o abajo. «Desde la izquierda» y «Desde arriba» se calculan solos, y si después cambiás el
+    tamaño la imagen se queda en ese lugar.
+- **Transmisión horizontal o vertical (Transmisión → Salida para OBS o vMix…).** Elegís
+  «Horizontal 16:9» o «Vertical 9:16», aparte de las pantallas. En vertical la página de OBS
+  (/salida y las demás) arma la letra, las placas, la cuenta regresiva y los medios en un 9:16:
+  en OBS la fuente va en 1080×1920. La pestaña TRANSMISIÓN y la Multivista toman esa forma.
 
 ### Arreglado
 

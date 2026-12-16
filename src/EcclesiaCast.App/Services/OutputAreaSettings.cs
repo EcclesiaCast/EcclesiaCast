@@ -15,8 +15,15 @@ public static class OutputAreaSettings
     /// <summary>Raised on the UI thread when an area changes, or the test pattern comes on or off.</summary>
     public static event EventHandler? Changed;
 
-    /// <summary>The test pattern is on the output instead of the picture.</summary>
-    public static bool IsTestPatternShown { get; private set; }
+    /// <summary>The test pattern is on an output instead of the picture.</summary>
+    public static bool IsTestPatternShown => TestPatternDevice is not null;
+
+    /// <summary>The Windows name of the output the test pattern is on (the main one or the stage), or null.</summary>
+    public static string? TestPatternDevice { get; private set; }
+
+    /// <summary>The test pattern goes on this output.</summary>
+    public static bool ShowsTestPatternOn(DisplayInfo? display) =>
+        display is not null && TestPatternDevice == display.DeviceName;
 
     public static void Load(ISettingsStore settings)
     {
@@ -48,12 +55,14 @@ public static class OutputAreaSettings
         Changed?.Invoke(null, EventArgs.Empty);
     }
 
-    public static void ShowTestPattern(bool show)
+    /// <summary>Puts the test pattern on <paramref name="display"/>, or (with null) takes it away.</summary>
+    public static void ShowTestPattern(DisplayInfo? display)
     {
-        if (IsTestPatternShown == show)
+        var device = display?.DeviceName;
+        if (TestPatternDevice == device)
             return;
 
-        IsTestPatternShown = show;
+        TestPatternDevice = device;
         Changed?.Invoke(null, EventArgs.Empty);
     }
 }

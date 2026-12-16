@@ -4,39 +4,58 @@ using EcclesiaCast.Core.Presentation;
 namespace EcclesiaCast.App.Services;
 
 /// <summary>
-/// The canvas of the projection, with the shape of the output (tanda 2 de
-/// pantallas LED): the LED area of Ajustes → Pantallas, the shape of the
-/// floating window, or the whole monitor. The main window keeps it up to date
-/// (<c>MainViewModel.OutputAspectRatio</c>); the screen, LIVE, PREVIEW, the
-/// stage mirror and the slide cards draw on it. The designers keep the
-/// 1920×1080 of the designs, and the stream (OBS) stays 16:9: its page sizes
-/// everything in parts of its own screen.
+/// The canvas one output is drawn on, with its shape. Each output has its own
+/// (tanda T de pantallas, pedido del 15/12/2026): the screen, LIVE, PREVIEW
+/// and the slide cards follow <see cref="Main"/> (the LED area of Ajustes →
+/// Pantallas, the shape of the floating window, or the whole monitor); the
+/// stage screen follows <see cref="Stage"/> (its own monitor and its own area);
+/// the stream follows <see cref="Broadcast"/> (16:9 or 9:16, chosen in
+/// «Salida para OBS o vMix…»). Before, there was a single one and the stage
+/// mirror copied the shape of the LED. The designers keep the 1920×1080 of
+/// the designs.
 /// </summary>
-public static class OutputCanvas
+public sealed class OutputCanvas
 {
-    /// <summary>The canvas everything that copies the output is drawn on.</summary>
-    public static SlideCanvas Current { get; private set; } = SlideCanvas.Design;
+    /// <summary>The projector or LED screen: what LIVE, PREVIEW and the cards copy.</summary>
+    public static OutputCanvas Main { get; } = new();
 
-    /// <summary>Raised on the UI thread when the shape of the output changes.</summary>
-    public static event EventHandler? Changed;
+    /// <summary>The stage screen, with the shape of its own monitor (or its own area).</summary>
+    public static OutputCanvas Stage { get; } = new();
+
+    /// <summary>The stream (the pages for OBS): horizontal 16:9 or vertical 9:16.</summary>
+    public static OutputCanvas Broadcast { get; } = new();
+
+    public OutputCanvas()
+        : this(SlideCanvas.Design)
+    {
+    }
+
+    /// <summary>A canvas that keeps one shape (a box of the stage screen).</summary>
+    public OutputCanvas(SlideCanvas canvas) => Current = canvas;
+
+    /// <summary>The canvas everything that copies this output is drawn on.</summary>
+    public SlideCanvas Current { get; private set; }
+
+    /// <summary>Raised on the UI thread when the shape of this output changes.</summary>
+    public event EventHandler? Changed;
 
     /// <summary>Takes the shape of the output (width over height).</summary>
-    public static void SetRatio(double ratio)
+    public void SetRatio(double ratio)
     {
         var canvas = SlideCanvas.ForRatio(ratio);
         if (canvas == Current)
             return;
 
         Current = canvas;
-        Changed?.Invoke(null, EventArgs.Empty);
+        Changed?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
     /// Keeps <paramref name="element"/> at the size of the canvas while it is
     /// on screen. Subscribed only while loaded, so a closed window is not kept
-    /// alive by this static event.
+    /// alive by this event.
     /// </summary>
-    public static void SizeToCanvas(FrameworkElement element)
+    public void SizeToCanvas(FrameworkElement element)
     {
         void Apply()
         {

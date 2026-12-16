@@ -330,6 +330,7 @@ public sealed partial class MainViewModel
             Caption: theme.ShowCaption ? slide?.Caption ?? string.Empty : string.Empty,
             Overlay: overlays || liftsPlate ? overlayText : string.Empty,
             OverlayHidden: !overlays && liftsPlate,
+            Vertical: BroadcastShapeSettings.IsVertical,
             Countdown: overlays ? countdown?.Format(DateTimeOffset.Now) ?? string.Empty : string.Empty,
             CountdownHeading: !overlays || countdown is null || countdown.HasFinished(DateTimeOffset.Now)
                 ? string.Empty
@@ -482,7 +483,10 @@ public sealed partial class MainViewModel
     {
         var style = plate.Look.Clamped();
         var picture = plate.HasImage && File.Exists(plate.ImagePath) ? File.GetLastWriteTimeUtc(plate.ImagePath!).Ticks : 0;
-        var key = $"{System.Text.Json.JsonSerializer.Serialize(plate)}{System.Text.Json.JsonSerializer.Serialize(style)}{picture}";
+        // The stream has its own shape (tanda T): a plate from side to side
+        // takes the width of a vertical stream, not the one of a 16:9.
+        var width = OutputCanvas.Broadcast.Current.Width;
+        var key = $"{System.Text.Json.JsonSerializer.Serialize(plate)}{System.Text.Json.JsonSerializer.Serialize(style)}{picture}{width}";
         if (_plateArtFile is { } made && made.Key == key && File.Exists(made.Path))
             return made.Path;
 
@@ -490,7 +494,7 @@ public sealed partial class MainViewModel
         {
             var name = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(key)))[..16];
             var path = Path.Combine(Path.GetTempPath(), $"ecclesiacast-placa-{name}.png");
-            Controls.NamePlateArt.SavePng(plate, style, path);
+            Controls.NamePlateArt.SavePng(plate, style, path, width);
             if (_plateArtFile is { } old && old.Path != path)
                 File.Delete(old.Path);
             _plateArtFile = (key, path);

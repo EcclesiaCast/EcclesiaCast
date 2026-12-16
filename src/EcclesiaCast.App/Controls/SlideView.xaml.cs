@@ -134,7 +134,8 @@ public partial class SlideView : UserControl
     private double CanvasWidth => _canvas.Width;
     private double CanvasHeight => _canvas.Height;
 
-    private bool _followsOutput;
+    /// <summary>The output whose shape the slide follows; null keeps the 1920×1080 of the designs.</summary>
+    private OutputCanvas? _canvasSource;
 
     public SlideView()
     {
@@ -142,38 +143,54 @@ public partial class SlideView : UserControl
         OnStateChanged(State);
         Loaded += (_, _) =>
         {
-            if (!_followsOutput)
+            if (_canvasSource is not { } source)
                 return;
-            OutputCanvas.Changed -= OnOutputCanvasChanged;
-            OutputCanvas.Changed += OnOutputCanvasChanged;
-            UseCanvas(OutputCanvas.Current);
+            source.Changed -= OnOutputCanvasChanged;
+            source.Changed += OnOutputCanvasChanged;
+            UseCanvas(source.Current);
         };
-        Unloaded += (_, _) => OutputCanvas.Changed -= OnOutputCanvasChanged;
+        Unloaded += (_, _) =>
+        {
+            if (_canvasSource is { } source)
+                source.Changed -= OnOutputCanvasChanged;
+        };
     }
 
     /// <summary>
-    /// Lays the slide out on the shape of the output (an LED area, the
-    /// floating window, the monitor) instead of 1920×1080: what the screen,
-    /// LIVE, PREVIEW and the stage mirror do. The designers leave it off, so
-    /// their boxes are drawn over the 1920×1080 of the designs.
+    /// Lays the slide out on the shape of the projector's output (an LED
+    /// area, the floating window, the monitor) instead of 1920×1080: what the
+    /// screen, LIVE and PREVIEW do. The designers leave it off, so their boxes
+    /// are drawn over the 1920×1080 of the designs.
     /// </summary>
     public bool FollowsOutput
     {
-        get => _followsOutput;
+        get => _canvasSource is not null;
+        set => CanvasSource = value ? OutputCanvas.Main : null;
+    }
+
+    /// <summary>
+    /// The output whose shape the slide takes: the projector's
+    /// (<see cref="OutputCanvas.Main"/>), or another one, like a box of the
+    /// stage screen with its own shape. Null: the 1920×1080 of the designs.
+    /// </summary>
+    public OutputCanvas? CanvasSource
+    {
+        get => _canvasSource;
         set
         {
-            if (_followsOutput == value)
+            if (ReferenceEquals(_canvasSource, value))
                 return;
-            _followsOutput = value;
-            if (!value)
-                OutputCanvas.Changed -= OnOutputCanvasChanged;
-            else if (IsLoaded)
-                OutputCanvas.Changed += OnOutputCanvasChanged;
-            UseCanvas(value ? OutputCanvas.Current : SlideCanvas.Design);
+            if (_canvasSource is { } old)
+                old.Changed -= OnOutputCanvasChanged;
+            _canvasSource = value;
+            if (value is not null && IsLoaded)
+                value.Changed += OnOutputCanvasChanged;
+            UseCanvas(value?.Current ?? SlideCanvas.Design);
         }
     }
 
-    private void OnOutputCanvasChanged(object? sender, EventArgs e) => UseCanvas(OutputCanvas.Current);
+    private void OnOutputCanvasChanged(object? sender, EventArgs e) =>
+        UseCanvas(_canvasSource?.Current ?? SlideCanvas.Design);
 
     /// <summary>Takes another canvas and draws everything on it again.</summary>
     private void UseCanvas(SlideCanvas canvas)

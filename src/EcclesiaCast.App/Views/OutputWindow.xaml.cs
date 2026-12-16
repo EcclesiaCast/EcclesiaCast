@@ -749,7 +749,7 @@ public partial class OutputWindow : Window
             Stage.ClearValue(HeightProperty);
         }
 
-        var pattern = OutputAreaSettings.IsTestPatternShown && !IsFloating && _display is not null;
+        var pattern = !IsFloating && OutputAreaSettings.ShowsTestPatternOn(_display);
         TestPattern.Visibility = pattern ? Visibility.Visible : Visibility.Collapsed;
         if (pattern)
         {

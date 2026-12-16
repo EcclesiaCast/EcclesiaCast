@@ -2530,7 +2530,7 @@
                                 </Border>
                                 <Viewbox Stretch="Uniform"
                                          Visibility="{Binding PreviewIsStage, Converter={StaticResource BoolToVis}}">
-                                    <controls:StageView Width="1920" Height="1080"
+                                    <controls:StageView
                                                         DataContext="{Binding Projection}"
                                                         Layout="{Binding DataContext.ActiveStageLayout, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                 </Viewbox>

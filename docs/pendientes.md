@@ -302,7 +302,7 @@ prueba: **el fondo propio de una canción quedaba en negro** al volver a proyect
 video «encima de todo» (no era por la pantalla de 1920×1200; se veía en el registro del 15/12,
 13:57). Pedidos, agrupados en tandas:
 
-- **Tanda T — Pantallas y transmisión:**
+- **Tanda T — Pantallas y transmisión** (hecha el 16/12, en la 1.7.0-prueba.4, falta probar):
   - Área LED: botones o combo para el punto de partida (arriba izq., arriba centro, arriba der.,
     medio…, abajo…) que calculen solos «Desde la izquierda» y «Desde arriba» (punto 14).
   - La pantalla de escenario NO toma la forma de la LED: cada salida con su propia forma y su

@@ -28,14 +28,14 @@ public sealed partial class MainViewModel
     /// card copies: 16:9 usually, lower for a wide LED screen. A vertical
     /// screen keeps the card square, with the slide in the middle.
     /// </summary>
-    public double SlideCardHeight => (SlideCardWidth - 4) / Math.Max(1, OutputCanvas.Current.Ratio) + 4;
+    public double SlideCardHeight => (SlideCardWidth - 4) / Math.Max(1, OutputCanvas.Main.Current.Ratio) + 4;
 
     /// <summary>The canvas of the slides takes the shape of the output; the cards follow it.</summary>
     private void SyncOutputCanvas()
     {
-        var before = OutputCanvas.Current;
-        OutputCanvas.SetRatio(OutputAspectRatio);
-        if (OutputCanvas.Current != before)
+        var before = OutputCanvas.Main.Current;
+        OutputCanvas.Main.SetRatio(OutputAspectRatio);
+        if (OutputCanvas.Main.Current != before)
             OnPropertyChanged(nameof(SlideCardHeight));
     }
 

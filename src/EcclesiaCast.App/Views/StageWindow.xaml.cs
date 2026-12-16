@@ -20,6 +20,60 @@ public partial class StageWindow : Window
     public StageWindow()
     {
         InitializeComponent();
+        OutputAreaSettings.Changed += OnOutputAreaChanged;
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        OutputAreaSettings.Changed -= OnOutputAreaChanged;
+        base.OnClosed(e);
+    }
+
+    private void OnOutputAreaChanged(object? sender, EventArgs e) => ApplyOutputArea();
+
+    protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+    {
+        base.OnDpiChanged(oldDpi, newDpi);
+        ApplyOutputArea();
+    }
+
+    /// <summary>
+    /// The stage screen's own area (tanda T): when it is an LED too, the view
+    /// goes only in the rectangle its controller shows. Same as the output
+    /// window, with its own numbers.
+    /// </summary>
+    private void ApplyOutputArea()
+    {
+        var area = _display is null ? null : OutputAreaSettings.For(_display);
+        foreach (var element in new FrameworkElement[] { View, TestPattern })
+        {
+            if (area is { } a)
+            {
+                var toDip = PresentationSource.FromVisual(this)?.CompositionTarget?.TransformFromDevice
+                            ?? System.Windows.Media.Matrix.Identity;
+                element.HorizontalAlignment = HorizontalAlignment.Left;
+                element.VerticalAlignment = VerticalAlignment.Top;
+                element.Margin = new Thickness(a.X * toDip.M11, a.Y * toDip.M22, 0, 0);
+                element.Width = a.Width * toDip.M11;
+                element.Height = a.Height * toDip.M22;
+            }
+            else
+            {
+                element.ClearValue(HorizontalAlignmentProperty);
+                element.ClearValue(VerticalAlignmentProperty);
+                element.ClearValue(MarginProperty);
+                element.ClearValue(WidthProperty);
+                element.ClearValue(HeightProperty);
+            }
+        }
+
+        var pattern = OutputAreaSettings.ShowsTestPatternOn(_display);
+        TestPattern.Visibility = pattern ? Visibility.Visible : Visibility.Collapsed;
+        if (pattern)
+        {
+            TestPattern.PixelWidth = area?.Width ?? _display!.Width;
+            TestPattern.PixelHeight = area?.Height ?? _display!.Height;
+        }
     }
 
     /// <summary>Which arrangement is drawn; the operator picks it under ▾ Escenario.</summary>
@@ -80,6 +134,7 @@ public partial class StageWindow : Window
         SetWindowPos(hwnd, IntPtr.Zero,
             _display.X, _display.Y, _display.Width, _display.Height,
             SWP_NOZORDER | SWP_FRAMECHANGED | SWP_SHOWWINDOW | SWP_NOACTIVATE);
+        ApplyOutputArea();
     }
 
     private const int GWL_EXSTYLE = -20;

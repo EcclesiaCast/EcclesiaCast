@@ -172,6 +172,16 @@ public partial class ProjectedView : UserControl
         };
     }
 
+    /// <summary>
+    /// Whose shape the words take: the projector's by default; a box of the
+    /// stage screen gives its own (tanda T), so the stage never copies the LED.
+    /// </summary>
+    public OutputCanvas CanvasSource
+    {
+        get => SlideRenderer.CanvasSource ?? OutputCanvas.Main;
+        set => SlideRenderer.CanvasSource = value;
+    }
+
     private void OnPerformanceChanged(object? sender, EventArgs e) => ApplyPerformance();
 
     /// <summary>

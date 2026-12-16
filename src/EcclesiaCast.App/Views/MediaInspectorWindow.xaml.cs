@@ -110,7 +110,7 @@ public partial class MediaInspectorWindow : Window
 
         // The box around the screen follows the shape of the output: a wide
         // LED gets a wide box, so its screen is not drawn as a thin strip.
-        PreviewBox.AspectRatio = Math.Max(1.66, OutputCanvas.Current.Width / OutputCanvas.Current.Height * 1.08);
+        PreviewBox.AspectRatio = Math.Max(1.66, OutputCanvas.Main.Current.Width / OutputCanvas.Main.Current.Height * 1.08);
 
         // Only a video file plays here (YouTube has its own player).
         PlayPreviewButton.Visibility = item.Type == MediaType.Video && App.VideoEngine is not null

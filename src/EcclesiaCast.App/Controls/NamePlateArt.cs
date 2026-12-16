@@ -42,9 +42,10 @@ public static class NamePlateArt
     }
 
     /// <summary>The design as a transparent picture, for the stream page.</summary>
-    public static void SavePng(NamePlate plate, NamePlateStyle style, string path)
+    /// <param name="canvasWidth">The width of the stream's canvas: 1920 horizontal, 1080 vertical (tanda T).</param>
+    public static void SavePng(NamePlate plate, NamePlateStyle style, string path, double canvasWidth = 1920)
     {
-        var art = Build(plate, style);
+        var art = Build(plate, style, canvasWidth);
         art.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         var size = new Size(Math.Ceiling(Math.Max(1, art.DesiredSize.Width)), Math.Ceiling(Math.Max(1, art.DesiredSize.Height)));
         art.Arrange(new Rect(size));
