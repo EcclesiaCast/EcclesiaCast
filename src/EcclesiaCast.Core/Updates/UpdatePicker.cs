@@ -12,6 +12,20 @@ public sealed record UpdateOffer(
     ReleaseAsset Installer,
     string Brief = "");
 
+/// <summary>Which file of a release this system installs.</summary>
+public enum UpdatePackage
+{
+    /// <summary>EcclesiaCast-X.Y.Z-setup.exe: the installer of Windows.</summary>
+    WindowsInstaller,
+
+    /// <summary>
+    /// EcclesiaCast-X.Y.Z-mac-chip-apple.zip: the .app for Apple chips, packed
+    /// with ditto by bundle.sh so it keeps its permissions and its signature.
+    /// The .dmg beside it is the download for people, not for the update.
+    /// </summary>
+    MacAppleChipZip,
+}
+
 /// <summary>
 /// Decides which release, if any, is worth offering. It looks only at the
 /// list GitHub sent, so it needs neither internet nor windows to be tested.
@@ -27,8 +41,13 @@ public static class UpdatePicker
     /// exact version is hidden: skipping 1.0.1 does not hide 1.0.2. Null for a
     /// search the operator asked for by hand, which shows everything.
     /// </param>
+    /// <param name="package">
+    /// The file this system installs. A release without it is not offered
+    /// here (a version published only for Windows says nothing to a Mac).
+    /// </param>
     public static UpdateOffer? Choose(
-        AppVersion installed, IEnumerable<ReleaseInfo> releases, AppVersion? skipped = null)
+        AppVersion installed, IEnumerable<ReleaseInfo> releases, AppVersion? skipped = null,
+        UpdatePackage package = UpdatePackage.WindowsInstaller)
     {
         UpdateOffer? best = null;
         var newer = new List<(AppVersion Version, string Notes, string Brief)>();
@@ -61,7 +80,7 @@ public static class UpdatePicker
                 continue;
             }
 
-            var installer = FindInstaller(release);
+            var installer = FindInstaller(release, package);
             if (installer is null)
                 continue;
 
@@ -100,14 +119,18 @@ public static class UpdatePicker
     }
 
     /// <summary>
-    /// The file to run: EcclesiaCast-&lt;version&gt;-setup.exe. It also has to
+    /// The file to install: EcclesiaCast-&lt;version&gt;-setup.exe on Windows,
+    /// EcclesiaCast-&lt;version&gt;-mac-chip-apple.zip on a Mac. It also has to
     /// be fetched over https, so a damaged answer cannot send the program to
     /// download from somewhere in the clear.
     /// </summary>
-    private static ReleaseAsset? FindInstaller(ReleaseInfo release) =>
-        release.Assets.FirstOrDefault(asset =>
+    private static ReleaseAsset? FindInstaller(ReleaseInfo release, UpdatePackage package)
+    {
+        var ending = package == UpdatePackage.MacAppleChipZip ? "-mac-chip-apple.zip" : "-setup.exe";
+        return release.Assets.FirstOrDefault(asset =>
             asset.Name.StartsWith("EcclesiaCast-", StringComparison.OrdinalIgnoreCase)
-            && asset.Name.EndsWith("-setup.exe", StringComparison.OrdinalIgnoreCase)
+            && asset.Name.EndsWith(ending, StringComparison.OrdinalIgnoreCase)
             && Uri.TryCreate(asset.DownloadUrl, UriKind.Absolute, out var url)
             && url.Scheme == Uri.UriSchemeHttps);
+    }
 }

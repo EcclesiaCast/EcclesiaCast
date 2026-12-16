@@ -213,4 +213,60 @@ public class UpdatePickerTests
     {
         Assert.NotNull(UpdatePicker.Choose(V("1.0.0"), [Release("v1.0.1")], skipped: null));
     }
+
+    // ── Cada sistema, su archivo (tanda 25) ──────────────────────
+
+    /// <summary>A release as release.yml leaves it: the Windows installer, then the Mac .dmg and .zip.</summary>
+    private static ReleaseInfo Both(string tag, bool mac = true)
+    {
+        var version = tag.TrimStart('v');
+        var assets = new List<ReleaseAsset>
+        {
+            new($"EcclesiaCast-{version}-setup.exe", $"https://example.com/{tag}/setup.exe", 1000, null),
+        };
+        if (mac)
+        {
+            assets.Add(new($"EcclesiaCast-{version}-mac-chip-apple.dmg", $"https://example.com/{tag}/mac.dmg", 2000, null));
+            assets.Add(new($"EcclesiaCast-{version}-mac-chip-apple.zip", $"https://example.com/{tag}/mac.zip", 3000, null));
+        }
+
+        return new ReleaseInfo(tag, false, false, string.Empty, assets);
+    }
+
+    [Fact]
+    public void Windows_still_gets_the_setup_exe_when_the_release_also_has_the_mac_files()
+    {
+        var offer = UpdatePicker.Choose(V("1.0.0"), [Both("v1.0.1")]);
+
+        Assert.Equal("EcclesiaCast-1.0.1-setup.exe", offer!.Installer.Name);
+        Assert.Equal(offer.Installer.Name,
+            UpdatePicker.Choose(V("1.0.0"), [Both("v1.0.1")], package: UpdatePackage.WindowsInstaller)!.Installer.Name);
+    }
+
+    [Fact]
+    public void A_mac_gets_the_zip_and_never_the_dmg_or_the_setup_exe()
+    {
+        var offer = UpdatePicker.Choose(V("1.0.0"), [Both("v1.0.1")], package: UpdatePackage.MacAppleChipZip);
+
+        Assert.Equal("EcclesiaCast-1.0.1-mac-chip-apple.zip", offer!.Installer.Name);
+        Assert.Equal(3000, offer.Installer.Size);
+    }
+
+    [Fact]
+    public void A_version_published_only_for_windows_is_not_offered_on_a_mac()
+    {
+        var releases = new[] { Both("v1.0.2", mac: false), Both("v1.0.1") };
+
+        Assert.Equal(V("1.0.1"), UpdatePicker.Choose(V("1.0.0"), releases, package: UpdatePackage.MacAppleChipZip)!.Version);
+        Assert.Equal(V("1.0.2"), UpdatePicker.Choose(V("1.0.0"), releases)!.Version);
+    }
+
+    [Fact]
+    public void A_mac_zip_offered_over_plain_http_is_ignored()
+    {
+        var release = new ReleaseInfo("v1.0.1", false, false, string.Empty,
+            [new ReleaseAsset("EcclesiaCast-1.0.1-mac-chip-apple.zip", "http://example.com/mac.zip", 3000, null)]);
+
+        Assert.Null(UpdatePicker.Choose(V("1.0.0"), [release], package: UpdatePackage.MacAppleChipZip));
+    }
 }
