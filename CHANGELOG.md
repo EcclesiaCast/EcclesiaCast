@@ -5,6 +5,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+- Web: guía «Cómo abrirlo en Mac» (ecclesiacast.org/mac.html): el .dmg, arrastrarlo a
+  Aplicaciones, «Abrir igualmente» la primera vez y qué hacer si no se actualiza.
 - «Importar canciones» ya no se puede cerrar con la X mientras importa: antes las canciones
   se seguían guardando sin que se viera y al terminar aparecía un error en la barra de abajo.
 - La pregunta al bajar o importar una Biblia que ya tenés sale con el mismo estilo que los demás avisos.

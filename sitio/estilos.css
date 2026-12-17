@@ -594,6 +594,11 @@ details p { color: var(--suave); padding-right: 2rem; }
 .texto ol, .texto ul { padding-left: 1.3rem; }
 .texto li { margin: .4rem 0; }
 .texto .llamada { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--linea); }
+/* Guías con pasos numerados (abrir en Mac) */
+.texto .pasos { padding-left: 0; margin-top: 2rem; }
+.texto .pasos li { margin: 0; }
+.texto .pasos h2 { font-size: 1.2rem; margin: 0 0 .3em; }
+.texto .boton { color: var(--noche); }
 
 /* ---------- Cartel del celular: mandarse el enlace a la compu ---------- */
 
