@@ -79,6 +79,7 @@ public partial class MainViewModel
         var answer = _songDesigner.EditSermonDesign(new SermonDesignRequest
         {
             Title = $"Diseño del sermón «{song.Title}»",
+            Song = song,
             Design = isOwn ? OwnSermonDesigns.Find(own, start)! : start,
             Theme = theme,
             Slides = slides,
@@ -125,6 +126,7 @@ public partial class MainViewModel
             Choices = LookChoicesFor(song, null),
             Slides = GallerySlidesOnGrid(song, out var focus),
             Focus = focus,
+            Canvas = DesignShapes.CanvasFor(song.DesignOnScreenShape),
             Backdrop = SongBackdropFor(song),
         };
         if (_songDesigner.ChooseLook(request) is not { } answer)

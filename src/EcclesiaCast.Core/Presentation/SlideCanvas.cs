@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace EcclesiaCast.Core.Presentation;
 
 /// <summary>
@@ -63,6 +65,31 @@ public readonly record struct SlideCanvas(double Width, double Height)
     /// <summary>A rectangle drawn over 1920×1080, stretched to this canvas.</summary>
     public (double X, double Y, double Width, double Height) Place(double x, double y, double width, double height) =>
         IsDesign ? (x, y, width, height) : (x * ScaleX, y * ScaleY, width * ScaleX, height * ScaleY);
+
+    /// <summary>
+    /// The shape as people say it: «16:9», «3:2», «9:16», or «2,5:1» for one
+    /// that has no usual name (what the designers show, tanda U).
+    /// </summary>
+    public string ShapeName
+    {
+        get
+        {
+            var ratio = Ratio;
+            foreach (var (width, height) in UsualShapes)
+            {
+                if (Math.Abs(ratio - (double)width / height) < 0.005)
+                    return $"{width}:{height}";
+            }
+
+            return ratio >= 1 ? $"{Number(ratio)}:1" : $"1:{Number(1 / ratio)}";
+        }
+    }
+
+    private static readonly (int Width, int Height)[] UsualShapes =
+        [(16, 9), (16, 10), (3, 2), (4, 3), (5, 4), (1, 1), (21, 9), (9, 16), (2, 3), (3, 4)];
+
+    private static string Number(double value) =>
+        Math.Round(value, 2).ToString("0.##", CultureInfo.InvariantCulture).Replace('.', ',');
 
     /// <summary>An extra box of a slide, stretched to this canvas (its letters keep their size).</summary>
     public SlideTextBox Place(SlideTextBox box)

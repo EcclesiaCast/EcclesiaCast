@@ -311,7 +311,7 @@ video «encima de todo» (no era por la pantalla de 1920×1200; se veía en el r
     transmisión, independiente de las pantallas (puntos 9 y 30).
   - Pantallas LED verticales (formulario) y la del campamento de 2048×768: revisar que el área
     sirva y explicarlo en la ayuda.
-- **Tanda U — Diseñar con la forma real:** los editores de diseño (canciones, sermones, temas,
+- **Tanda U — Diseñar con la forma real** (hecha el 17/12, falta probar): los editores de diseño (canciones, sermones, temas,
   placas) hoy dibujan en 16:9 aunque la salida tenga otra forma (punto 29). Preguntar al usuario si
   diseña en 16:9 o en la forma de la pantalla, guardarlo por canción y mostrar bien a la vista en
   qué formato está. En el título de la ventana «Diseño de la canción/sermón» poner el nombre de lo

@@ -79,6 +79,7 @@ public partial class SongDesignerWindow
             Choices = _look.Choices(_look.PendingChoice),
             Slides = slides,
             Focus = Math.Max(0, picked.ToList().IndexOf(Math.Max(0, Selected))),
+            Canvas = _canvas,
             InEditor = true,
             Backdrop = _look.Backdrop,
         });
@@ -133,6 +134,7 @@ public partial class SongDesignerWindow
             var slides = GallerySlidesForDesign.Pick(labels, BuildSlide, _theme, _song.Title);
             var pending = _look.PendingChoice;
             var theme = editDesign(pending, slides);
+            ApplyShape(DesignShapes.CanvasFor(_song.DesignOnScreenShape));
             if (pending is not null)
                 _look.PendingChoice = null; // saved as the theme before the design editor opened
             if (theme is null)
@@ -155,6 +157,7 @@ public partial class SongDesignerWindow
         }
 
         _theme = _look.EditTheme(_look.PendingChoice);
+        ApplyShape(DesignShapes.CanvasFor(_song.DesignOnScreenShape));
         _look.PendingChoice = null; // saved as the theme before the theme editor opened
         RedrawAll();
         UpdateLookButton();

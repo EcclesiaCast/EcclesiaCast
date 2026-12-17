@@ -14,15 +14,26 @@ namespace EcclesiaCast.App.Views;
 
 /// <summary>
 /// ProPresenter-style editor for a whole song: the slide list on the left, a
-/// draggable/resizable text box over the 1920×1080 canvas in the center, and
+/// draggable/resizable text box over the canvas in the center (16:9, or the
+/// shape of the screen; the boxes are always kept over 1920×1080), and
 /// a format panel on the right. Each slide keeps its own overrides; anything
 /// left untouched follows the song's theme.
 /// </summary>
 public partial class SongDesignerWindow : Window
 {
     private const double Scale = 0.5;
-    private const double CanvasW = 960;
-    private const double CanvasH = 540;
+
+    /// <summary>The shape being designed in (tanda U), and the same one for every preview here.</summary>
+    private SlideCanvas _canvas;
+    private readonly OutputCanvas _shape = new();
+    private readonly Action<bool> _keepShape;
+
+    private double CanvasW => _canvas.Width * Scale;
+    private double CanvasH => _canvas.Height * Scale;
+
+    /// <summary>From the 1920×1080 the boxes are kept in to the pixels of the canvas here.</summary>
+    private double Sx => _canvas.ScaleX * Scale;
+    private double Sy => _canvas.ScaleY * Scale;
 
     /// <summary>A thumbnail row bound to the slide list.</summary>
     public sealed partial class Thumb(string label, SlideContent slide) : ObservableObject
@@ -76,18 +87,23 @@ public partial class SongDesignerWindow : Window
     private bool _editing;
     private int _editingIndex = -1;
 
-    public SongDesignerWindow(Song song, SlideTheme theme, int selectIndex, SermonLook? look = null)
+    public SongDesignerWindow(Song song, SlideTheme theme, int selectIndex, SlideCanvas canvas,
+        Action<bool> keepShape, SermonLook? look = null)
     {
         InitializeComponent();
+        _keepShape = keepShape;
+        Preview.CanvasSource = _shape;
+        ShapeBar.Chosen += ChooseShape;
+        ApplyShape(canvas);
         _song = song;
         _theme = theme;
         _look = look;
         _overrides = song.Sections.Select(s => s.GetOverride()).ToList();
         _texts = song.Sections.Select(s => s.Text).ToList();
         _working = song.Sections.ToList();
+        Title = song.IsSermon ? $"Diseño del sermón «{song.Title}»" : $"Diseño de la canción «{song.Title}»";
         if (song.IsSermon)
         {
-            Title = $"Sermón: {song.Title}";
             MarksPanel.Visibility = Visibility.Visible;
             ApplyToAllButton.Content = "Aplicar formato a las de este tipo";
             ApplyToAllButton.ToolTip = "Copia el formato (cuadros, letra, colores y lugares) de esta diapositiva a las demás del mismo tipo: "
@@ -113,6 +129,38 @@ public partial class SongDesignerWindow : Window
     public bool Saved { get; private set; }
 
     private int Selected => SlidesList.SelectedIndex;
+
+    // ── Forma del lienzo ─────────────────────────────────────────
+
+    /// <summary>Lays the canvas, the slide list and the previews out in <paramref name="canvas"/>.</summary>
+    private void ApplyShape(SlideCanvas canvas)
+    {
+        _canvas = canvas;
+        _shape.SetRatio(canvas.Ratio);
+        CanvasRoot.Width = CanvasW;
+        CanvasRoot.Height = CanvasH;
+
+        var thumb = DesignShapes.Fit(canvas, 150, 150);
+        Resources["ThumbWidth"] = thumb.Width;
+        Resources["ThumbHeight"] = thumb.Height;
+        ShapeBar.Show(canvas);
+
+        if (Selected >= 0 && _overrides[Selected] is { } over)
+            PlaceBox(over);
+        if (_fitMode)
+            FitZoom();
+    }
+
+    private void ChooseShape(bool onScreenShape)
+    {
+        if (_editing)
+            CommitEdit();
+        _keepShape(onScreenShape);
+        ApplyShape(DesignShapes.CanvasFor(onScreenShape));
+    }
+
+    private void Thumbnail_Loaded(object sender, RoutedEventArgs e) =>
+        ((Controls.SlideView)sender).CanvasSource = _shape;
 
     // ── Construcción de contenido ────────────────────────────────
 
@@ -772,10 +820,10 @@ public partial class SongDesignerWindow : Window
             : (over.TextBoxes[_selectedBox].X, over.TextBoxes[_selectedBox].Y,
                over.TextBoxes[_selectedBox].Width, over.TextBoxes[_selectedBox].Height);
 
-        Canvas.SetLeft(BoxBorder, x * Scale);
-        Canvas.SetTop(BoxBorder, y * Scale);
-        BoxBorder.Width = w * Scale;
-        BoxBorder.Height = h * Scale;
+        Canvas.SetLeft(BoxBorder, x * Sx);
+        Canvas.SetTop(BoxBorder, y * Sy);
+        BoxBorder.Width = w * Sx;
+        BoxBorder.Height = h * Sy;
         UpdateBoxInfo();
         DrawGhosts();
     }
@@ -798,14 +846,14 @@ public partial class SongDesignerWindow : Window
 
             var outline = new System.Windows.Shapes.Rectangle
             {
-                Width = w * Scale,
-                Height = h * Scale,
+                Width = w * Sx,
+                Height = h * Sy,
                 Stroke = new SolidColorBrush(Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF)),
                 StrokeThickness = 1,
                 StrokeDashArray = [4, 3],
             };
-            Canvas.SetLeft(outline, x * Scale);
-            Canvas.SetTop(outline, y * Scale);
+            Canvas.SetLeft(outline, x * Sx);
+            Canvas.SetTop(outline, y * Sy);
             GhostLayer.Children.Add(outline);
 
             var tag = new Border
@@ -819,8 +867,8 @@ public partial class SongDesignerWindow : Window
                     Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)),
                 },
             };
-            Canvas.SetLeft(tag, x * Scale);
-            Canvas.SetTop(tag, y * Scale);
+            Canvas.SetLeft(tag, x * Sx);
+            Canvas.SetTop(tag, y * Sy);
             GhostLayer.Children.Add(tag);
         }
 
@@ -841,10 +889,10 @@ public partial class SongDesignerWindow : Window
 
         _touched.Add(Selected);
 
-        var x = Math.Round(Canvas.GetLeft(BoxBorder) / Scale);
-        var y = Math.Round(Canvas.GetTop(BoxBorder) / Scale);
-        var w = Math.Round(BoxBorder.Width / Scale);
-        var h = Math.Round(BoxBorder.Height / Scale);
+        var x = Math.Round(Canvas.GetLeft(BoxBorder) / Sx);
+        var y = Math.Round(Canvas.GetTop(BoxBorder) / Sy);
+        var w = Math.Round(BoxBorder.Width / Sx);
+        var h = Math.Round(BoxBorder.Height / Sy);
 
         var over = _overrides[Selected]!;
         _overrides[Selected] = _selectedBox < 0
@@ -881,7 +929,7 @@ public partial class SongDesignerWindow : Window
         void Consider(int index, double x, double y, double w, double h)
         {
             var area = w * h;
-            if (p.X >= x * Scale && p.X <= (x + w) * Scale && p.Y >= y * Scale && p.Y <= (y + h) * Scale
+            if (p.X >= x * Sx && p.X <= (x + w) * Sx && p.Y >= y * Sy && p.Y <= (y + h) * Sy
                 && area <= bestArea)
             {
                 best = index;
@@ -1051,17 +1099,17 @@ public partial class SongDesignerWindow : Window
     /// <summary>Mirrors the box the canvas shows into the numeric fields.</summary>
     private void UpdateBoxInfo()
     {
-        var x = Canvas.GetLeft(BoxBorder) / Scale;
-        var y = Canvas.GetTop(BoxBorder) / Scale;
-        var w = BoxBorder.Width / Scale;
-        var h = BoxBorder.Height / Scale;
+        var x = Canvas.GetLeft(BoxBorder) / Sx;
+        var y = Canvas.GetTop(BoxBorder) / Sy;
+        var w = BoxBorder.Width / Sx;
+        var h = BoxBorder.Height / Sy;
 
         _syncingBox = true;
         BoxXField.SetSilently(Math.Round(x));
         BoxYField.SetSilently(Math.Round(y));
         BoxWField.SetSilently(Math.Round(w));
         BoxHField.SetSilently(Math.Round(h));
-        BoxPercentField.SetSilently(Math.Round(w / CanvasW * Scale * 100));
+        BoxPercentField.SetSilently(Math.Round(BoxBorder.Width / CanvasW * 100));
         _syncingBox = false;
     }
 
@@ -1099,10 +1147,10 @@ public partial class SongDesignerWindow : Window
         if (_loading || _syncingBox || Selected < 0)
             return;
 
-        var w = Math.Clamp(BoxWField.Value * Scale, 20, CanvasW);
-        var h = Math.Clamp(BoxHField.Value * Scale, 20, CanvasH);
-        Canvas.SetLeft(BoxBorder, Math.Clamp(BoxXField.Value * Scale, 0, CanvasW - w));
-        Canvas.SetTop(BoxBorder, Math.Clamp(BoxYField.Value * Scale, 0, CanvasH - h));
+        var w = Math.Clamp(BoxWField.Value * Sx, 20, CanvasW);
+        var h = Math.Clamp(BoxHField.Value * Sy, 20, CanvasH);
+        Canvas.SetLeft(BoxBorder, Math.Clamp(BoxXField.Value * Sx, 0, CanvasW - w));
+        Canvas.SetTop(BoxBorder, Math.Clamp(BoxYField.Value * Sy, 0, CanvasH - h));
         BoxBorder.Width = w;
         BoxBorder.Height = h;
         CommitBox();

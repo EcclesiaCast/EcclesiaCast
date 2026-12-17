@@ -139,7 +139,9 @@ public sealed partial class MainViewModel
                 Tag = NamePlateTag.Trim(),
                 Link = NamePlateLink.Trim(),
             };
-        var window = new Views.NamePlateDesignerWindow(sample) { Owner = System.Windows.Application.Current.MainWindow };
+        var owner = System.Windows.Application.Current.MainWindow;
+        var canvas = Services.DesignShapes.CanvasFor(Services.DesignShapes.Ask(owner, "las placas"));
+        var window = new Views.NamePlateDesignerWindow(sample, canvas) { Owner = owner };
         if (window.ShowDialog() != true)
             return;
 

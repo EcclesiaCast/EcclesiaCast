@@ -7,6 +7,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Diseñar con la forma real de la pantalla.** Si la salida principal no es 16:9 (por ejemplo una
+  pantalla LED de 3:2), al abrir un editor de diseño (canciones, sermones, temas o placas) el
+  programa pregunta si querés diseñar en la forma de tu pantalla o en 16:9. En las canciones y los
+  sermones la respuesta queda guardada con cada uno. Arriba del lienzo un aviso dice en qué forma
+  estás diseñando, con un botón para cambiarla. El lienzo, la vista previa, las miniaturas y la
+  galería de diseños usan esa forma. Con una pantalla 16:9 no cambia nada.
+- El título de las ventanas de diseño dice qué canción o qué sermón estás editando.
+
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.

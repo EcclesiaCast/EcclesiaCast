@@ -65,6 +65,17 @@ public sealed class SlideThumbnail : Border
         set => SetValue(BackdropProperty, value);
     }
 
+    public static readonly DependencyProperty CanvasShapeProperty =
+        DependencyProperty.Register(nameof(CanvasShape), typeof(SlideCanvas), typeof(SlideThumbnail),
+            new PropertyMetadata(SlideCanvas.Design, (d, e) => ((SlideThumbnail)d).UseShape((SlideCanvas)e.NewValue)));
+
+    /// <summary>A shape given by a designer (tanda U), instead of following the output.</summary>
+    public SlideCanvas CanvasShape
+    {
+        get => (SlideCanvas)GetValue(CanvasShapeProperty);
+        set => SetValue(CanvasShapeProperty, value);
+    }
+
     /// <summary>The canvas the card is drawn on: 1920×1080, or the shape of the output.</summary>
     private SlideCanvas _shape = SlideCanvas.Design;
 

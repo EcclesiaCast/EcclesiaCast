@@ -167,6 +167,8 @@
                     <TextBlock Text="VISTA PREVIA" Style="{StaticResource PanelTitle}"/>
                 </DockPanel>
 
+                <controls:DesignShapeBar x:Name="ShapeBar" DockPanel.Dock="Top" Margin="14,0,14,8"/>
+
                 <StackPanel DockPanel.Dock="Bottom" Margin="14,12,14,12">
                     <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,6"
                                Text="Elegí qué diapositiva retocar. Lo que cambies va a todas las diapositivas de ese tipo; lo escrito no se toca."/>
@@ -201,7 +203,7 @@
                     </UniformGrid>
                 </StackPanel>
 
-                <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
+                <controls:AspectFitBox x:Name="BigBox" FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
                     <Grid ClipToBounds="True">
                         <Border Background="{StaticResource CheckerBrush}"/>
                         <Image x:Name="BigBackdrop" Stretch="UniformToFill"/>

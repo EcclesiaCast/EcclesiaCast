@@ -36,6 +36,13 @@ public sealed class Song
     /// </summary>
     public string? BackgroundFill { get; set; }
 
+    /// <summary>
+    /// The shape its design editors draw it in when the screen is not 16:9
+    /// (tanda U): true the screen's, false 16:9. Null: not asked yet. It only
+    /// changes what the editors show; the boxes are always kept over 1920×1080.
+    /// </summary>
+    public bool? DesignOnScreenShape { get; set; }
+
     /// <summary>When the song joined the library, for the "recently added" list.</summary>
     public DateTime AddedAt { get; set; } = DateTime.Now;
 
