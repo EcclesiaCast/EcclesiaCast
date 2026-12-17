@@ -211,14 +211,18 @@ public sealed class MediaItem
     /// <summary>Second the video stops at; 0 plays to the end.</summary>
     public double TrimEnd { get; set; }
 
-    // Brightness and tint were taken out of Propiedades on 15/10/2026 and are
-    // no longer drawn. The columns stay so libraries from before still open;
-    // saving a media clears them.
+    // ── Color ─────────────────────────────────────────────────────
 
+    /// <summary>
+    /// The media's own brightness, −100 (darker) to +100 (lighter). It adds to
+    /// the one of its tab: see <see cref="MediaColour"/>.
+    /// </summary>
     public double Brightness { get; set; }
 
+    /// <summary>Colour washed over the media («#RRGGBB»); null for none.</summary>
     public string? Tint { get; set; }
 
+    /// <summary>How much of <see cref="Tint"/>, 0–100.</summary>
     public double TintStrength { get; set; }
 
     /// <summary>True when the picture does not cover the whole output on its own.</summary>

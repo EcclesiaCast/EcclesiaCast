@@ -47,6 +47,17 @@ public sealed class SlideThumbnail : Border
         DependencyProperty.Register(nameof(BackdropBrightness), typeof(double), typeof(SlideThumbnail),
             new PropertyMetadata(0d, (d, _) => ((SlideThumbnail)d).QueueRender()));
 
+    /// <summary>The tint of the picture behind, its opacity already in the brush; null for none.</summary>
+    public static readonly DependencyProperty BackdropTintProperty =
+        DependencyProperty.Register(nameof(BackdropTint), typeof(Brush), typeof(SlideThumbnail),
+            new PropertyMetadata(null, (d, _) => ((SlideThumbnail)d).QueueRender()));
+
+    public Brush? BackdropTint
+    {
+        get => (Brush?)GetValue(BackdropTintProperty);
+        set => SetValue(BackdropTintProperty, value);
+    }
+
     public double BackdropBrightness
     {
         get => (double)GetValue(BackdropBrightnessProperty);
@@ -265,6 +276,8 @@ public sealed class SlideThumbnail : Border
                 Opacity = EcclesiaCast.Core.Media.MediaTabRule.VeilOpacity(BackdropBrightness),
             });
         }
+        if (Backdrop is not null && BackdropTint is { } tint)
+            _canvas.Children.Add(new Rectangle { Width = CanvasWidth, Height = CanvasHeight, Fill = tint });
         if (theme.BackgroundDim > 0)
             _canvas.Children.Add(new Rectangle { Fill = Brushes.Black, Opacity = Math.Clamp(theme.BackgroundDim, 0, 1) });
 

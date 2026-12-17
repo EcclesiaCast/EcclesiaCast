@@ -69,6 +69,14 @@ public sealed class FramedMediaPreview : Grid
             new PropertyMetadata(false, (d, _) => ((FramedMediaPreview)d).ShowOutsideChanged()));
 
     /// <summary>
+    /// Brightness added to the media's own: the one of its tab. The properties
+    /// window passes it so the preview is what goes out; the cards leave it at 0.
+    /// </summary>
+    public static readonly DependencyProperty TabBrightnessProperty =
+        DependencyProperty.Register(nameof(TabBrightness), typeof(double), typeof(FramedMediaPreview),
+            new PropertyMetadata(0d, (d, _) => ((FramedMediaPreview)d).ApplyColour()));
+
+    /// <summary>
     /// The screen the framing is drawn over. With <see cref="ShowOutside"/>
     /// (the properties window) it has the shape of the output — a 3:2 LED
     /// shows a 3:2 rectangle — so what is seen there is what comes out. The
@@ -82,6 +90,8 @@ public sealed class FramedMediaPreview : Grid
     private const int FillLayer = 0;
     private const int PictureLayer = 1;
     private const int VideoLayer = 2;
+    private const int VeilLayer = 3;
+    private const int TintLayer = 4;
 
     private readonly Image _picture = new()
     {
@@ -100,6 +110,12 @@ public sealed class FramedMediaPreview : Grid
 
     private Rectangle? _fillColour;
     private Image? _fillImage;
+    private Rectangle? _veil;
+    private Rectangle? _tint;
+
+    // The guide lines of the magnet, over everything (only with ShowOutside).
+    private System.Windows.Shapes.Line? _guideX;
+    private System.Windows.Shapes.Line? _guideY;
 
     public FramedMediaPreview()
     {
@@ -202,6 +218,16 @@ public sealed class FramedMediaPreview : Grid
         set => SetValue(BlurProperty, value);
     }
 
+    public double TabBrightness
+    {
+        get => (double)GetValue(TabBrightnessProperty);
+        set => SetValue(TabBrightnessProperty, value);
+    }
+
+    /// <summary>The shape of the picture drawn, null while there is none.</summary>
+    public Size? PictureShape =>
+        _picture.Source is { Width: > 0, Height: > 0 } source ? new Size(source.Width, source.Height) : null;
+
     public bool ShowOutside
     {
         get => (bool)GetValue(ShowOutsideProperty);
@@ -274,7 +300,63 @@ public sealed class FramedMediaPreview : Grid
         }
 
         ApplyBlur();
+        ApplyColour();
         ShowVideo();
+    }
+
+    /// <summary>The veils of brightness and tint, over the picture as the output puts them.</summary>
+    private void ApplyColour()
+    {
+        // Made only when a media needs them: most cards never do.
+        var media = Media;
+        var brightness = MediaColour.Brightness(TabBrightness, media);
+        if (_veil is not null || Math.Abs(brightness) > 0.001)
+            BrightnessVeil.Apply(_veil ??= AddLayer(new Rectangle(), VeilLayer), brightness);
+        if (_tint is not null || MediaColour.TintOpacity(media) > 0.001)
+            BrightnessVeil.ApplyTint(_tint ??= AddLayer(new Rectangle(), TintLayer), media);
+    }
+
+    /// <summary>
+    /// The guide lines, at these fractions of the screen's width and height;
+    /// null hides one.
+    /// </summary>
+    public void ShowGuides(double? x, double? y)
+    {
+        if (_stage is null || (_guideX is null && x is null && y is null))
+            return;
+
+        _guideX ??= NewGuide();
+        _guideY ??= NewGuide();
+
+        _guideX.Visibility = x is null ? Visibility.Collapsed : Visibility.Visible;
+        if (x is { } across)
+        {
+            _guideX.X1 = _guideX.X2 = _screen.X + across * _screen.Width;
+            _guideX.Y1 = 0;
+            _guideX.Y2 = ActualHeight;
+        }
+
+        _guideY.Visibility = y is null ? Visibility.Collapsed : Visibility.Visible;
+        if (y is { } down)
+        {
+            _guideY.Y1 = _guideY.Y2 = _screen.Y + down * _screen.Height;
+            _guideY.X1 = 0;
+            _guideY.X2 = ActualWidth;
+        }
+    }
+
+    private System.Windows.Shapes.Line NewGuide()
+    {
+        var line = new System.Windows.Shapes.Line
+        {
+            Stroke = new SolidColorBrush(Color.FromRgb(0xFF, 0x3D, 0xD8)),
+            StrokeThickness = 1,
+            StrokeDashArray = [6, 3],
+            IsHitTestVisible = false,
+        };
+        SetZIndex(line, 4);
+        Children.Add(line);
+        return line;
     }
 
     private void ApplyBlur()
@@ -360,6 +442,8 @@ public sealed class FramedMediaPreview : Grid
             _scrim = null;
             _outline = null;
             _outlineShadow = null;
+            _guideX = null;
+            _guideY = null;
             _screen = default;
         }
 

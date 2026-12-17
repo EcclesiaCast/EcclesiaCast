@@ -247,6 +247,20 @@ public partial class YouTubeSurface : UserControl
         Run($"veil('{(_brightness < 0 ? "#000" : "#fff")}', {opacity})");
     }
 
+    /// <summary>The media's own tint, washed over the video inside the page.</summary>
+    public void SetTint(MediaItem? media)
+    {
+        var colour = BrightnessVeil.TintBrush(media?.Tint)?.Color;
+        _tintColour = colour is { } c ? $"#{c.R:X2}{c.G:X2}{c.B:X2}" : "#000";
+        _tintOpacity = colour is null ? 0 : MediaColour.TintOpacity(media);
+        RunTint();
+    }
+
+    private void RunTint() =>
+        Run($"tint('{_tintColour}', {_tintOpacity.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)})");
+
+    private string _tintColour = "#000";
+    private double _tintOpacity;
     private double _brightness;
     private double _blur;
     private bool _blurApplied;
@@ -309,6 +323,7 @@ public partial class YouTubeSurface : UserControl
                 _blurApplied = true;
                 SetBlur(_blur);
                 SetBrightness(_brightness);
+                RunTint();
             }
 
             if (_hint is { } hint)
@@ -473,6 +488,19 @@ public partial class YouTubeSurface : UserControl
                   v.style.background = color;
                   v.style.opacity = opacity;
                   v.style.display = opacity > 0 ? 'block' : 'none';
+                },
+                // The «Tinte» of the media, over the brightness.
+                tint: function (color, opacity) {
+                  var t = document.getElementById('ectint');
+                  if (!t) {
+                    t = document.createElement('div');
+                    t.id = 'ectint';
+                    t.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:5';
+                    document.body.appendChild(t);
+                  }
+                  t.style.background = color;
+                  t.style.opacity = opacity;
+                  t.style.display = opacity > 0 ? 'block' : 'none';
                 },
                 // The way back to the program, as the output shows it over
                 // anything else: on top, for six seconds, then it fades.

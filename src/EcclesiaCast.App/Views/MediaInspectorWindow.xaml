@@ -124,14 +124,28 @@
                     <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                         <TextBlock Text="Correr" FontSize="11" Width="64" VerticalAlignment="Center"
                                    Foreground="{StaticResource MutedBrush}"/>
-                        <controls:NumericField x:Name="OffsetXField" ValueChanged="Field_Changed" Minimum="-1000" Maximum="1000" Step="2" Decimals="1"
+                        <controls:NumericField x:Name="OffsetXField" ValueChanged="Field_Changed" Minimum="-1000" Maximum="1000" Step="2" Decimals="2"
                                                ToolTip="Hacia los lados, en % de la pantalla"/>
                         <TextBlock Text="↔" FontSize="12" VerticalAlignment="Center" Margin="6,0,10,0"
                                    Foreground="{StaticResource MutedBrush}"/>
-                        <controls:NumericField x:Name="OffsetYField" ValueChanged="Field_Changed" Minimum="-1000" Maximum="1000" Step="2" Decimals="1"
+                        <controls:NumericField x:Name="OffsetYField" ValueChanged="Field_Changed" Minimum="-1000" Maximum="1000" Step="2" Decimals="2"
                                                ToolTip="Hacia arriba y abajo, en % de la pantalla"/>
                         <TextBlock Text="↕" FontSize="12" VerticalAlignment="Center" Margin="6,0,0,0"
                                    Foreground="{StaticResource MutedBrush}"/>
+                    </StackPanel>
+
+                    <!-- Llevar la imagen contra un borde de la pantalla -->
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock Text="Al borde" FontSize="11" Width="64" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedBrush}"/>
+                        <Button Content="← Izq." Tag="Left" Click="Edge_Click" Style="{StaticResource DarkButton}" FontSize="11" Padding="7,3"
+                                ToolTip="El borde izquierdo de la imagen contra el borde izquierdo de la pantalla"/>
+                        <Button Content="Der. →" Tag="Right" Click="Edge_Click" Style="{StaticResource DarkButton}" FontSize="11" Padding="7,3" Margin="4,0,0,0"
+                                ToolTip="El borde derecho de la imagen contra el borde derecho de la pantalla"/>
+                        <Button Content="↑ Arriba" Tag="Top" Click="Edge_Click" Style="{StaticResource DarkButton}" FontSize="11" Padding="7,3" Margin="4,0,0,0"
+                                ToolTip="El borde de arriba de la imagen contra el borde de arriba de la pantalla"/>
+                        <Button Content="↓ Abajo" Tag="Bottom" Click="Edge_Click" Style="{StaticResource DarkButton}" FontSize="11" Padding="7,3" Margin="4,0,0,0"
+                                ToolTip="El borde de abajo de la imagen contra el borde de abajo de la pantalla"/>
                     </StackPanel>
 
                     <CheckBox x:Name="FixedSizeCheck" Content="Tamaño fijo en pantalla" Margin="0,12,0,0"
@@ -188,8 +202,9 @@
                     MouseLeftButtonDown="PreviewFrame_MouseLeftButtonDown"
                     MouseMove="PreviewFrame_MouseMove"
                     MouseLeftButtonUp="PreviewFrame_MouseLeftButtonUp"
+                    LostMouseCapture="PreviewFrame_LostMouseCapture"
                     MouseWheel="PreviewFrame_MouseWheel"
-                    ToolTip="El rectángulo con borde blanco es la pantalla; lo oscurecido queda afuera. Arrastrá para correr la imagen; la ruedita hace zoom. Con el cuadro elegido, las flechas del teclado la corren de a poquito (con Mayús, más).">
+                    ToolTip="El rectángulo con borde blanco es la pantalla; lo oscurecido queda afuera. Arrastrá para correr la imagen (se pega al centro y a los bordes); la ruedita hace zoom. Con el cuadro elegido, las flechas del teclado la corren de a poquito (con Mayús, más).">
                 <Grid>
                     <controls:FramedMediaPreview x:Name="Preview" UseOriginal="True" ShowOutside="True" DecodeWidth="960"/>
                     <!-- Reproducir el video acá mismo, siempre sin sonido, con el encuadre que se está tocando. -->
@@ -200,8 +215,39 @@
                 </Grid>
             </Border>
             </controls:AspectFitBox>
-            <TextBlock Text="Blanco = la pantalla · arrastrá para correr · ruedita = zoom · flechas = ajuste fino (Mayús: más)" FontSize="10"
+            <TextBlock Text="Blanco = la pantalla · arrastrá para correr · ruedita = zoom · flechas = ajuste fino (Mayús: más)" FontSize="10" TextWrapping="Wrap"
                        Foreground="{StaticResource FaintBrush}" Margin="0,4,0,0"/>
+
+            <!-- ── Color: oscurecer, aclarar, teñir ── -->
+            <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="4"
+                    Padding="12,4,12,10" Margin="0,8,0,0">
+                <StackPanel>
+                    <TextBlock Text="Color" Style="{StaticResource L}" Margin="0,4,0,4"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Brillo" FontSize="11" Width="44" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedBrush}"/>
+                        <controls:NumericField x:Name="BrightnessField" ValueChanged="Field_Changed" Minimum="-100" Maximum="100" Step="5" Decimals="0"
+                                               ToolTip="Menos de 0 oscurece (ayuda a leer la letra encima), más de 0 aclara. Se suma al brillo de la pestaña."/>
+                        <TextBlock x:Name="TabBrightnessNote" FontSize="10.5" VerticalAlignment="Center" Margin="8,0,0,0"
+                                   Foreground="{StaticResource FaintBrush}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="Tinte" FontSize="11" Width="44" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedBrush}"/>
+                        <Border x:Name="TintSwatch" Width="28" Height="24" CornerRadius="3"
+                                BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
+                        <Button Content="Color…" Style="{StaticResource DarkButton}" FontSize="11"
+                                Padding="10,3" Margin="8,0,0,0" Click="PickTintColor_Click"/>
+                        <controls:NumericField x:Name="TintField" ValueChanged="Field_Changed" Minimum="0" Maximum="100" Step="5" Decimals="0"
+                                               Margin="8,0,0,0" ToolTip="Cuánto pesa el tinte. 0 = sin tinte."/>
+                        <TextBlock Text="%" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"
+                                   Foreground="{StaticResource MutedBrush}"/>
+                        <Button Content="Sin color" Style="{StaticResource DarkButton}" FontSize="11"
+                                Padding="8,3" Margin="10,0,0,0" Click="ResetColour_Click"
+                                ToolTip="Brillo en 0 y sin tinte"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
 
             <StackPanel x:Name="TrimOptions">
                 <TextBlock Text="Recorte del video (segundos)" Style="{StaticResource L}"/>

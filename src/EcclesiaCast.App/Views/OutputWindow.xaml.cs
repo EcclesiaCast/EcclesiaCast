@@ -652,11 +652,14 @@ public partial class OutputWindow : Window
     /// <summary>
     /// Darkens or lightens the media, −100 to +100: the veil of the projected
     /// view covers the picture and the VLC video behind it; YouTube is a
-    /// window of its own on top, so it draws the same veil inside its page.
+    /// window of its own on top, so it draws the same veil inside its page,
+    /// with the media's own brightness and tint.
     /// </summary>
     public void SetBrightness(double amount)
     {
-        YouTube.SetBrightness(amount);
+        var media = (DataContext as ProjectionViewModel)?.Background;
+        YouTube.SetBrightness(MediaColour.Brightness(amount, media));
+        YouTube.SetTint(media);
         Projected.BackgroundBrightness = amount;
     }
 
