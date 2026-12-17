@@ -21,14 +21,16 @@ public sealed class MacUpdateOnThisMacTests : IDisposable
 {
     private const string AskedFor = "ECCLESIACAST_PROBAR_ACTUALIZACION";
 
-    private readonly string _root = Path.Combine(Path.GetTempPath(), "ecclesiacast-actualizacion-" + Guid.NewGuid().ToString("N"));
+    // With spaces, as the real ones: the data folder is in «Application
+    // Support», and the helper gets every path as an argument.
+    private readonly string _root = Path.Combine(Path.GetTempPath(), "ecclesiacast actualización " + Guid.NewGuid().ToString("N"));
 
     public void Dispose()
     {
         try { Directory.Delete(_root, recursive: true); } catch (IOException) { /* es un temporal */ }
     }
 
-    private string Applications => Path.Combine(_root, "Aplicaciones");
+    private string Applications => Path.Combine(_root, "Mis Aplicaciones");
 
     private string Target => Path.Combine(Applications, "EcclesiaCast.app");
 
