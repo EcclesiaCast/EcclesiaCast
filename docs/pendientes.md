@@ -151,6 +151,36 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
 - En el mismo resumen hay «VLC no pudo reproducir el video de fondo» (×2): falta el registro
   del 4/12 para saber cuál.
 
+### OBS en otra PC de la red (comentario de Instagram, 17/12/2026)
+
+Una usuaria con una PC para proyectar y otra para transmitir pegó el link en OBS, en el mismo wifi,
+y no le salió nada. Lo más probable es que haya copiado el de `localhost`. En **Transmisión →
+Salida para OBS o vMix…** el link para otra PC está en letra gris chica, sin botón para copiarlo.
+
+- [ ] **Link para otra PC a la vista**: ponerlo en su propio recuadro, con su botón
+  «Copiar» y un texto claro de cuál usar en cada caso: misma PC o otra PC.
+- [ ] **Sumar la dirección con la IP** (hoy sólo aparece en la ventana del celular), para cuando
+  el nombre de la PC no se encuentra en la red.
+- [ ] **Aviso del firewall** en esa ventana, igual que en la del celular: aceptar para redes
+  privadas y, si la red está como «pública», cambiarla a «privada».
+- [ ] Actualizar la guía de uso, en «Para la transmisión (OBS o vMix)», con el caso de OBS en otra PC.
+
+### Pedidos nuevos del formulario (12 al 17/12/2026)
+
+- [ ] **Sermones en OBS con su diseño** (Guatemala, lo mandó dos veces el 17/12): hoy
+  `/salida/sermones` saca sólo el texto con el estilo de la transmisión. Pide la diapositiva tal
+  cual se ve en el proyector, con el fondo y el diseño elegidos en la galería.
+- [ ] **Brillo y tinte propios de cada imagen y video** (Keldir, Tierra Fértil, 13/12; se le prometió
+  para la próxima versión). Se sacaron de Propiedades el 15/10 (commit `431da3f`), pero
+  `MediaItem.Brightness` y `MediaItem.Tint` siguen en la base sin dibujarse. Revivirlos en
+  Propiedades y que se sumen al brillo de la pestaña. Ojo: los medios que nunca se volvieron a
+  guardar pueden traer valores viejos; ponerlos en cero con la migración, para que nada cambie solo
+  al actualizar. Sacar también la línea vieja de [guia-de-uso.md](guia-de-uso.md) («Color:
+  brillo… y un tinte», en Propiedades) o reescribirla cuando esté hecho.
+- [ ] **Fondo por parte de la canción, preparado de antemano** (16/12, viene de Holyrics): por
+  ejemplo, un fondo para las estrofas y otro para el coro, que se ponga solo al pasar. Hoy el fondo
+  propio es uno solo para toda la canción.
+
 ### Pedidos prometidos por mensaje y por correo (7/12/2026)
 
 A los tres se les contestó que se van a hacer, sin fecha. La cámara y la grabación quedan para
