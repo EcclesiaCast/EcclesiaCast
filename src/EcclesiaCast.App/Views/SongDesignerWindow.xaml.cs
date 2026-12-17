@@ -68,6 +68,11 @@ public partial class SongDesignerWindow : Window
     /// </summary>
     private int _selectedBox = -1;
 
+    /// <summary>The picture or shape being edited, or -1; with one, <see cref="_selectedBox"/> is -1.</summary>
+    private int _selectedElement = -1;
+
+    private bool OnElement => _selectedElement >= 0;
+
     private bool _loading;
     private bool _dragging;
     private Point _dragOffset;
@@ -175,6 +180,7 @@ public partial class SongDesignerWindow : Window
         // Changing slide always goes back to the words: the extra boxes of
         // the slide you just left mean nothing on this one.
         _selectedBox = -1;
+        _selectedElement = -1;
         _overrides[Selected] = EnsureBox(Selected, _overrides[Selected]);
         RebuildBoxPicker();
         LoadControls(_overrides[Selected]!);
@@ -185,6 +191,13 @@ public partial class SongDesignerWindow : Window
     private void LoadControls(SlideOverride over)
     {
         _loading = true;
+
+        if (LoadElementPanel(over))
+        {
+            PlaceBox(over);
+            _loading = false;
+            return;
+        }
 
         // Editing one of the extra boxes: the panel shows that box's own few
         // settings instead of the song's.
@@ -276,7 +289,7 @@ public partial class SongDesignerWindow : Window
 
     private void Style_Changed(object sender, RoutedEventArgs e)
     {
-        if (_loading || Selected < 0)
+        if (_loading || Selected < 0 || OnElement)
             return;
 
         _touched.Add(Selected);
@@ -454,7 +467,7 @@ public partial class SongDesignerWindow : Window
 
     private void EnterEdit()
     {
-        if (Selected < 0)
+        if (Selected < 0 || OnElement)
             return;
 
         var over = _overrides[Selected]!;
@@ -602,6 +615,7 @@ public partial class SongDesignerWindow : Window
         _touched.Add(Selected);
         _overrides[Selected] = over with { Boxes = boxes };
         _selectedBox = boxes.Count - 1;
+        _selectedElement = -1;
 
         RebuildBoxPicker();
         LoadControls(_overrides[Selected]!);
@@ -610,6 +624,12 @@ public partial class SongDesignerWindow : Window
 
     private void RemoveTextBox_Click(object sender, RoutedEventArgs e)
     {
+        if (Selected >= 0 && OnElement)
+        {
+            RemoveElement();
+            return;
+        }
+
         if (Selected < 0 || _selectedBox < 0)
             return;
 
@@ -645,7 +665,11 @@ public partial class SongDesignerWindow : Window
         for (var i = 0; i < count; i++)
             BoxPicker.Items.Add(BoxName(here, i));
 
-        BoxPicker.SelectedIndex = Math.Clamp(_selectedBox + 1, 0, BoxPicker.Items.Count - 1);
+        var elements = here?.FreeElements ?? [];
+        for (var i = 0; i < elements.Count; i++)
+            BoxPicker.Items.Add(ElementName(elements, i));
+
+        BoxPicker.SelectedIndex = Math.Clamp(Target + 1, 0, BoxPicker.Items.Count - 1);
         UpdateBoxButtons(count);
 
         _loading = previous;
@@ -659,9 +683,12 @@ public partial class SongDesignerWindow : Window
     /// <summary>Remove and order buttons only mean something on an extra box, and the order ones need a neighbour.</summary>
     private void UpdateBoxButtons(int extraCount)
     {
-        RemoveBoxButton.IsEnabled = _selectedBox >= 0;
-        BringForwardButton.IsEnabled = _selectedBox >= 0 && _selectedBox < extraCount - 1;
-        SendBackButton.IsEnabled = _selectedBox > 0;
+        var elements = Selected >= 0 ? _overrides[Selected]?.FreeElements.Count ?? 0 : 0;
+        RemoveBoxButton.IsEnabled = _selectedBox >= 0 || OnElement;
+        BringForwardButton.IsEnabled = OnElement
+            ? _selectedElement < elements - 1
+            : _selectedBox >= 0 && _selectedBox < extraCount - 1;
+        SendBackButton.IsEnabled = OnElement ? _selectedElement > 0 : _selectedBox > 0;
     }
 
     private void BoxPicker_Changed(object sender, SelectionChangedEventArgs e)
@@ -675,7 +702,7 @@ public partial class SongDesignerWindow : Window
         // A typeface typed but not confirmed yet belongs to the box being left.
         CommitPendingFont();
 
-        _selectedBox = BoxPicker.SelectedIndex - 1;
+        SetTarget(BoxPicker.SelectedIndex - 1);
         UpdateBoxButtons(_overrides[Selected]!.TextBoxes.Count);
         LoadControls(_overrides[Selected]!);
         RefreshSelected();
@@ -689,7 +716,7 @@ public partial class SongDesignerWindow : Window
     /// </summary>
     private void CommitPendingFont()
     {
-        if (_loading || Selected < 0 || string.IsNullOrWhiteSpace(FontCombo.Text))
+        if (_loading || Selected < 0 || OnElement || string.IsNullOrWhiteSpace(FontCombo.Text))
             return;
 
         var over = _overrides[Selected]!;
@@ -704,6 +731,12 @@ public partial class SongDesignerWindow : Window
     /// <summary>Moves the chosen extra box one place in the drawing order: later boxes are drawn over earlier ones.</summary>
     private void MoveBoxOrder(int direction)
     {
+        if (Selected >= 0 && OnElement)
+        {
+            MoveElementOrder(direction);
+            return;
+        }
+
         if (Selected < 0 || _selectedBox < 0)
             return;
 
@@ -824,10 +857,7 @@ public partial class SongDesignerWindow : Window
 
     private void PlaceBox(SlideOverride over)
     {
-        var (x, y, w, h) = _selectedBox < 0 || _selectedBox >= over.TextBoxes.Count
-            ? (over.BoxX ?? 0, over.BoxY ?? 0, over.BoxWidth ?? 1920, over.BoxHeight ?? 1080)
-            : (over.TextBoxes[_selectedBox].X, over.TextBoxes[_selectedBox].Y,
-               over.TextBoxes[_selectedBox].Width, over.TextBoxes[_selectedBox].Height);
+        var (x, y, w, h) = RectOf(over, Target);
 
         Canvas.SetLeft(BoxBorder, x * Scale);
         Canvas.SetTop(BoxBorder, y * Scale);
@@ -850,7 +880,7 @@ public partial class SongDesignerWindow : Window
 
         void Ghost(int index, string label, double x, double y, double w, double h)
         {
-            if (index == _selectedBox)
+            if (index == Target)
                 return;
 
             var outline = new System.Windows.Shapes.Rectangle
@@ -889,6 +919,12 @@ public partial class SongDesignerWindow : Window
             var b = over.TextBoxes[i];
             Ghost(i, BoxName(over, i), b.X, b.Y, b.Width, b.Height);
         }
+
+        for (var i = 0; i < over.FreeElements.Count; i++)
+        {
+            var e = over.FreeElements[i];
+            Ghost(over.TextBoxes.Count + i, ElementName(over.FreeElements, i), e.X, e.Y, e.Width, e.Height);
+        }
     }
 
     private void CommitBox()
@@ -904,6 +940,21 @@ public partial class SongDesignerWindow : Window
         var h = Math.Round(BoxBorder.Height / Scale);
 
         var over = _overrides[Selected]!;
+        if (OnElement)
+        {
+            // Not rounded to whole pixels in size: a picture resized little by
+            // little would drift out of its proportion.
+            _overrides[Selected] = ReplaceElement(over, _selectedElement, e => e with
+            {
+                X = x,
+                Y = y,
+                Width = Math.Round(BoxBorder.Width / Scale, 2),
+                Height = Math.Round(BoxBorder.Height / Scale, 2),
+            });
+            RefreshSelected();
+            return;
+        }
+
         _overrides[Selected] = _selectedBox < 0
             ? over with { BoxX = x, BoxY = y, BoxWidth = w, BoxHeight = h }
             : ReplaceBox(over, _selectedBox, b => b with { X = x, Y = y, Width = w, Height = h });
@@ -956,13 +1007,19 @@ public partial class SongDesignerWindow : Window
             Consider(i, b.X, b.Y, b.Width, b.Height);
         }
 
+        for (var i = 0; i < over.FreeElements.Count; i++)
+        {
+            var e = over.FreeElements[i];
+            Consider(over.TextBoxes.Count + i, e.X, e.Y, e.Width, e.Height);
+        }
+
         return best;
     }
 
     /// <summary>Makes the box under the pointer the one being edited; true when it changed.</summary>
     private bool SelectBoxAt(Point p)
     {
-        if (BoxAt(p) is not { } index || index == _selectedBox)
+        if (BoxAt(p) is not { } index || index == Target)
             return false;
 
         // Writing on one box and clicking another used to leave the operator
@@ -975,10 +1032,23 @@ public partial class SongDesignerWindow : Window
         return true;
     }
 
-    /// <summary>Makes <paramref name="index"/> (-1 the words, 0 and up the extra boxes) the one being edited.</summary>
+    /// <summary>
+    /// What is being edited as one number: -1 the words, 0 and up the extra
+    /// boxes and, after them, the pictures and shapes.
+    /// </summary>
+    private int Target => OnElement && Selected >= 0
+        ? (_overrides[Selected]?.TextBoxes.Count ?? 0) + _selectedElement
+        : _selectedBox;
+
+    private void SetTarget(int target)
+    {
+        var boxes = Selected >= 0 ? _overrides[Selected]?.TextBoxes.Count ?? 0 : 0;
+        (_selectedBox, _selectedElement) = target >= boxes ? (-1, target - boxes) : (target, -1);
+    }
+
     private void SelectBox(int index)
     {
-        _selectedBox = index;
+        SetTarget(index);
         RebuildBoxPicker();
         LoadControls(_overrides[Selected]!);
         RefreshSelected();
@@ -1059,6 +1129,19 @@ public partial class SongDesignerWindow : Window
             Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height,
             e.HorizontalChange, e.VerticalChange, CanvasW, CanvasH);
 
+        if (CurrentElement is { KeepsProportion: true } element)
+        {
+            // The opposite side of the handle stays where it was.
+            var right = Canvas.GetLeft(BoxBorder) + BoxBorder.Width;
+            var bottom = Canvas.GetTop(BoxBorder) + BoxBorder.Height;
+            var (pw, ph) = element.Proportional(w / Scale, h / Scale);
+            (w, h) = (pw * Scale, ph * Scale);
+            x = handle.Contains('W') ? right - w : Canvas.GetLeft(BoxBorder);
+            y = handle.Contains('N') ? bottom - h : Canvas.GetTop(BoxBorder);
+            x = Math.Clamp(x, 0, Math.Max(0, CanvasW - w));
+            y = Math.Clamp(y, 0, Math.Max(0, CanvasH - h));
+        }
+
         Canvas.SetLeft(BoxBorder, x);
         Canvas.SetTop(BoxBorder, y);
         BoxBorder.Width = w;
@@ -1075,9 +1158,10 @@ public partial class SongDesignerWindow : Window
         // Tab walks through the boxes of the slide (the words first), Shift+Tab backwards.
         if (e.Key == Key.Tab && Selected >= 0)
         {
-            var count = (_overrides[Selected]?.TextBoxes.Count ?? 0) + 1;
+            var count = (_overrides[Selected]?.TextBoxes.Count ?? 0)
+                        + (_overrides[Selected]?.FreeElements.Count ?? 0) + 1;
             var shift = (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
-            var position = _selectedBox + 1;
+            var position = Target + 1;
             var next = (position + (shift ? count - 1 : 1)) % count - 1;
 
             CommitPendingFont();
@@ -1140,6 +1224,10 @@ public partial class SongDesignerWindow : Window
         var percent = Math.Clamp(BoxPercentField.Value / 100, 0.1, 1);
         var w = CanvasW * percent;
         var h = CanvasH * percent;
+        if (CurrentElement is { KeepsProportion: true } element)
+            h = w * element.Height / element.Width;
+        if (h > CanvasH)
+            (w, h) = (w * CanvasH / h, CanvasH);
         var centerX = Canvas.GetLeft(BoxBorder) + BoxBorder.Width / 2;
         var centerY = Canvas.GetTop(BoxBorder) + BoxBorder.Height / 2;
 
@@ -1158,6 +1246,12 @@ public partial class SongDesignerWindow : Window
 
         var w = Math.Clamp(BoxWField.Value * Scale, 20, CanvasW);
         var h = Math.Clamp(BoxHField.Value * Scale, 20, CanvasH);
+        if (CurrentElement is { KeepsProportion: true } element)
+        {
+            var (pw, ph) = element.Proportional(w / Scale, h / Scale);
+            (w, h) = (pw * Scale, ph * Scale);
+        }
+
         Canvas.SetLeft(BoxBorder, Math.Clamp(BoxXField.Value * Scale, 0, CanvasW - w));
         Canvas.SetTop(BoxBorder, Math.Clamp(BoxYField.Value * Scale, 0, CanvasH - h));
         BoxBorder.Width = w;
@@ -1227,7 +1321,10 @@ public partial class SongDesignerWindow : Window
             // the whole song — so each slide keeps its own.
             // A slide under the theme has no format to hand out; the button
             // then means "put them all back under the theme".
-            _overrides[i] = source is null ? null : source with { Boxes = _overrides[i]?.Boxes };
+            var (boxes, elements) = (_overrides[i]?.Boxes, _overrides[i]?.Elements);
+            _overrides[i] = source is null
+                ? elements is null ? null : new SlideOverride(Elements: elements)
+                : source with { Boxes = boxes, Elements = elements };
             _touched.Add(i);
             _thumbs[i].Slide = BuildSlide(i);
         }
@@ -1269,6 +1366,7 @@ public partial class SongDesignerWindow : Window
         }
 
         _selectedBox = -1;
+        _selectedElement = -1;
         RebuildBoxPicker();
         LoadControls(_overrides[Selected]!);
         RefreshSelected();
@@ -1282,6 +1380,7 @@ public partial class SongDesignerWindow : Window
         if (Selected < 0)
             return;
         _selectedBox = -1;
+        _selectedElement = -1;
         _overrides[Selected] = EnsureBox(Selected, _overrides[Selected]);
         RebuildBoxPicker();
         LoadControls(_overrides[Selected]!);
@@ -1299,7 +1398,8 @@ public partial class SongDesignerWindow : Window
             var section = _working[i];
             var text = _texts[i].Trim();
             if (text.Length == 0 && section.Id == 0
-                && (_overrides[i]?.TextBoxes.All(b => string.IsNullOrWhiteSpace(b.Text)) ?? true))
+                && (_overrides[i]?.TextBoxes.All(b => string.IsNullOrWhiteSpace(b.Text)) ?? true)
+                && (_overrides[i]?.FreeElements.Count ?? 0) == 0)
                 continue; // a new slide left empty is not kept
 
             // A song keeps its words when its box is left empty; a sermon's

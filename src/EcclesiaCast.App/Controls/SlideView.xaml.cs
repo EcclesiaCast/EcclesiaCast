@@ -328,6 +328,7 @@ public partial class SlideView : UserControl
     private void RenderExtraBoxes()
     {
         ExtraBoxLayer.Children.Clear();
+        RenderElements();
 
         var mainFont = new FontFamily(EffectiveFontFamily);
         foreach (var box in Slide?.Override?.TextBoxes ?? [])
@@ -343,6 +344,28 @@ public partial class SlideView : UserControl
             ExtraBoxLayer.Children.Add(holder);
         }
     }
+
+    private void RenderElements()
+    {
+        BehindLayer.Children.Clear();
+        FrontLayer.Children.Clear();
+        var elements = Slide?.Override?.FreeElements ?? [];
+        SlideDecor.AddElements(BehindLayer, elements, behind: true, _canvas);
+        SlideDecor.AddElements(FrontLayer, elements, behind: false, _canvas);
+    }
+
+    /// <summary>The pictures and shapes that come with a change of slide; the same ones stay still.</summary>
+    private void TransitionElements(TextMove arrive)
+    {
+        var now = Slide?.Override?.FreeElements ?? [];
+        if (now.SequenceEqual(_shownElements))
+            return;
+        _shownElements = now;
+        TransitionIn(BehindLayer, arrive);
+        TransitionIn(FrontLayer, arrive);
+    }
+
+    private IReadOnlyList<SlideElement> _shownElements = [];
 
     private static Brush BrushFrom(string? hex, Brush fallback)
     {
@@ -380,6 +403,7 @@ public partial class SlideView : UserControl
             var arriveWith = change.Arrive ?? default;
             TransitionIn(TextLayer, arriveWith);
             TransitionIn(ExtraBoxLayer, arriveWith);
+            TransitionElements(arriveWith);
             if (leaving is not null)
                 TransitionOut(leaving, leaveWith);
         }
@@ -981,6 +1005,8 @@ public partial class SlideView : UserControl
         TextLayer.Visibility = contentVisible;
         CaptionLayer.Visibility = contentVisible;
         ExtraBoxLayer.Visibility = contentVisible;
+        BehindLayer.Visibility = contentVisible;
+        FrontLayer.Visibility = contentVisible;
         ApplyThemeBackdrop();
 
         var blackTarget = State == OutputState.Black ? 1d : 0d;
@@ -1003,6 +1029,8 @@ public partial class SlideView : UserControl
                 var entrance = TextTransitions.Entrance(CurrentTheme);
                 TransitionIn(TextLayer, entrance);
                 TransitionIn(ExtraBoxLayer, entrance);
+                TransitionIn(BehindLayer, entrance);
+                TransitionIn(FrontLayer, entrance);
             }
             if (leaving is not null)
                 TransitionOut(leaving, exit);

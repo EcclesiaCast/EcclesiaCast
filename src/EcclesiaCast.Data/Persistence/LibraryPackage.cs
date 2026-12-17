@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Text.Json;
+using EcclesiaCast.Core.Presentation;
 using Microsoft.Data.Sqlite;
 
 namespace EcclesiaCast.Data.Persistence;
@@ -41,6 +42,7 @@ public static class LibraryPackage
     private const string DatabaseEntry = "biblioteca.db";
     private const string IndexEntry = "archivos.json";
     private const string FilesFolder = "archivos/";
+    private const string ImagesFolder = SlideImages.FolderName + "/";
 
     /// <summary>Tables and columns that hold a path to a file on disk.</summary>
     private static readonly (string Table, string Column)[] PathColumns =
@@ -186,6 +188,28 @@ public static class LibraryPackage
                     }
                 }
 
+                // The pictures put on slides are the library's own copies and
+                // always go, whatever was chosen: without them the slides
+                // come back with holes.
+                var images = SlideImages.FolderFor(dbPath);
+                if (Directory.Exists(images))
+                {
+                    foreach (var path in Directory.EnumerateFiles(images))
+                    {
+                        cancellation.ThrowIfCancellationRequested();
+                        if (!SlideImages.Extensions.Contains(Path.GetExtension(path).ToLowerInvariant()))
+                            continue;
+                        try
+                        {
+                            zip.CreateEntryFromFile(path, ImagesFolder + Path.GetFileName(path), CompressionLevel.NoCompression);
+                        }
+                        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                        {
+                            skipped.Add(path);
+                        }
+                    }
+                }
+
                 var indexEntry = zip.CreateEntry(IndexEntry, CompressionLevel.Optimal);
                 using (var stream = indexEntry.Open())
                     JsonSerializer.Serialize(stream, new PackageIndex(Format, index), JsonOptions);
@@ -270,6 +294,7 @@ public static class LibraryPackage
 
             var map = PlaceFiles(zip, ReadIndex(zip), filesFolder, null, written, progress, cancellation);
             RewritePaths(prepared, map);
+            PlaceImages(zip, SlideImages.FolderFor(dbPath), written);
 
             var pending = DatabaseBackup.PendingPath(dbPath);
             DeleteIfThere(pending);
@@ -393,6 +418,42 @@ public static class LibraryPackage
         {
             if (part is not null)
                 DeleteIfThere(part);
+        }
+    }
+
+    /// <summary>
+    /// Takes the pictures of the slides out of a package into
+    /// <paramref name="folder"/>. Their names are of their contents, so one
+    /// that is already there is the same picture and is left alone.
+    /// </summary>
+    internal static void PlaceImages(string package, string folder, List<string> written)
+    {
+        using var zip = ZipFile.OpenRead(package);
+        PlaceImages(zip, folder, written);
+    }
+
+    private static void PlaceImages(ZipArchive zip, string folder, List<string> written)
+    {
+        foreach (var entry in zip.Entries)
+        {
+            if (!entry.FullName.StartsWith(ImagesFolder, StringComparison.Ordinal))
+                continue;
+
+            // Only a bare file name: an entry cannot write outside the folder.
+            var name = Path.GetFileName(entry.FullName);
+            if (name.Length == 0 || entry.FullName != ImagesFolder + name
+                || !SlideImages.Extensions.Contains(Path.GetExtension(name).ToLowerInvariant()))
+            {
+                continue;
+            }
+
+            var target = Path.Combine(folder, name);
+            if (File.Exists(target))
+                continue;
+
+            Directory.CreateDirectory(folder);
+            entry.ExtractToFile(target);
+            written.Add(target);
         }
     }
 

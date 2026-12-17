@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Presentation;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -421,6 +422,9 @@ public static class LibraryMerge
 
             cancellation.ThrowIfCancellationRequested();
             var result = Merge(work, source, selection, mode, decided) with { FilesPlaced = written.Count };
+            // After the count: these are not media the operator chose.
+            if (package is not null)
+                LibraryPackage.PlaceImages(package, SlideImages.FolderFor(dbPath), written);
             SqliteConnection.ClearAllPools();
 
             var pending = DatabaseBackup.PendingPath(dbPath);

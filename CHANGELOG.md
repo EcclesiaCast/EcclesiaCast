@@ -7,6 +7,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Imágenes y figuras en las diapositivas** (editor de canciones y sermones):
+  imágenes PNG sin fondo (o JPG), rectángulos, rectángulos redondeados,
+  círculos y líneas, con opacidad, delante o detrás de la letra.
+  - **Sombra y borde** para imágenes, figuras, QR y tarjetas de texto; los
+    cuadros de texto suman además **Tarjeta de fondo**.
+  - **Repetir en todas las diapositivas** y **diseños de diapositiva propios**
+    («Guardar como diseño…» / «Mis diseños»).
+  - Las imágenes se copian a la carpeta del programa y van siempre en la copia
+    de seguridad.
+  - Las imágenes y figuras salen también en la transmisión.
 - **Anuncios con QR, en Sermones:** un título grande, un texto corto opcional y un código QR grande
   que genera el programa a partir de un enlace o un texto.
   - Botón **➕ QR** de la pestaña Sermones (o **Edición → Nuevo anuncio con QR…**), y «Anuncio con

@@ -48,6 +48,24 @@ public class LibraryPackageTests : IDisposable
     private static IReadOnlyList<MediaItem> MediaIn(string dbPath) => new MediaRepository(dbPath).GetAll();
 
     [Fact]
+    public void The_pictures_of_the_slides_travel_in_the_package_and_come_back()
+    {
+        var source = Path.Combine(_root, "esta-pc", "ecclesiacast.db");
+        Directory.CreateDirectory(Path.GetDirectoryName(source)!);
+        File.Copy(_database.Path, source);
+        var picture = MakeFile("esta-pc/imagenes", "abc123.png", 40);
+        var package = Path.Combine(_root, "copia.ecbackup");
+
+        LibraryPackage.Create(source, package, []);
+        File.Delete(picture);
+        Directory.CreateDirectory(Path.GetDirectoryName(TargetDb)!);
+        LibraryPackage.StageRestore(package, TargetDb, Path.Combine(_root, "otra-pc", "medios"));
+
+        var restored = Path.Combine(_root, "otra-pc", "imagenes", "abc123.png");
+        Assert.Equal(40, new FileInfo(restored).Length);
+    }
+
+    [Fact]
     public void The_files_of_the_library_are_listed_by_tab_with_their_size()
     {
         var fondo = MakeFile("imagenes", "fondo.jpg", 100);
