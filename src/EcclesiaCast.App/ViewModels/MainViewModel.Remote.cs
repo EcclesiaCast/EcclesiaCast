@@ -270,6 +270,9 @@ public sealed partial class MainViewModel
     /// Logo all mean "no words on screen" here — a clean feed follows the
     /// projector rather than second-guessing it.
     /// </summary>
+    System.Windows.Media.Imaging.BitmapSource? IRemoteHost.CaptureScreen(int maxLongSide) =>
+        _projection.CaptureScreen(maxLongSide);
+
     RemoteOutput IRemoteHost.GetOutput(OutputChannel channel)
     {
         var slide = Projection.Slide;

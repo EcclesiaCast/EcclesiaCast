@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Salida para OBS o vMix"
-        Width="480" SizeToContent="Height"
+        Width="940" SizeToContent="Height"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner"
@@ -18,104 +18,193 @@
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="12"/>
         </Style>
+        <!-- Una dirección para copiar, con su botón al lado -->
+        <Style x:Key="AddressBox" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
     </Window.Resources>
-    <StackPanel Margin="22">
-        <TextBlock Text="Salida para la transmisión"
-                   FontSize="17" FontWeight="SemiBold" Foreground="White"/>
+    <!-- Con la pantalla chica (una notebook al 150 %) se desplaza en vez de cortarse -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="22">
+            <TextBlock Text="Salida para la transmisión"
+                       FontSize="17" FontWeight="SemiBold" Foreground="White"/>
 
-        <Border Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
-                CornerRadius="6" Padding="14,10" Margin="0,14,0,0">
-            <StackPanel>
-                <TextBlock Text="Para la transmisión (OBS o vMix)"
-                           FontSize="12" FontWeight="SemiBold" Foreground="White"/>
-                <TextBlock Text="Pegá esta dirección en un «Browser Source» de OBS o en un «Web Input» de vMix: sale la letra sola, con el fondo transparente, para ponerla encima de la cámara."
-                           FontSize="11" Foreground="{StaticResource FaintBrush}"
-                           TextWrapping="Wrap" Margin="0,4,0,6"/>
-                <TextBox x:Name="BroadcastBox" IsReadOnly="True"
-                         Background="{StaticResource SurfaceAltBrush}" Foreground="White"
-                         BorderBrush="{StaticResource LineBrush}"
-                         FontSize="12" Padding="8,6" TextWrapping="Wrap"
-                         ToolTip="Agregale «&amp;fondo=negro» al final si tu programa no maneja transparencia"/>
-                <Button Content="Copiar la dirección" Style="{StaticResource DarkButton}"
-                        FontSize="11" Padding="10,4" Margin="0,8,0,0"
-                        HorizontalAlignment="Left" Click="CopyBroadcast_Click"/>
-                <TextBlock x:Name="StableNote" FontSize="11" Foreground="{StaticResource FaintBrush}"
-                           TextWrapping="Wrap" Margin="0,8,0,0"/>
+            <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
 
-                <TextBlock Text="Qué sale en esta dirección"
-                           FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,12,0,0"/>
-                <TextBlock Text="Destildá lo que no quieras en la transmisión. El cambio se ve en OBS en un segundo, sin tocar nada allá."
-                           FontSize="11" Foreground="{StaticResource FaintBrush}"
-                           TextWrapping="Wrap" Margin="0,4,0,4"/>
-                <WrapPanel x:Name="GeneralPanel">
-                    <CheckBox Content="Biblia" Tag="Bible" Margin="0,4,14,0" Click="General_Click"/>
-                    <CheckBox Content="Canciones" Tag="Songs" Margin="0,4,14,0" Click="General_Click"/>
-                    <CheckBox Content="Sermones" Tag="Sermons" Margin="0,4,14,0" Click="General_Click"/>
-                    <CheckBox Content="Anuncios" Tag="Announcements" Margin="0,4,14,0" Click="General_Click"
-                              ToolTip="Texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva"/>
-                    <CheckBox Content="Placas" Tag="Plates" Margin="0,4,14,0" Click="General_Click"
-                              ToolTip="Las placas de nombre"/>
-                </WrapPanel>
+                <StackPanel>
+                    <Border Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        CornerRadius="6" Padding="14,10" Margin="0">
+                    <StackPanel>
+                        <TextBlock Text="Para la transmisión (OBS o vMix)"
+                                           FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0"/>
+                        <TextBlock Text="Pegá la dirección en un «Browser Source» de OBS o en un «Web Input» de vMix: sale la letra sola, con el fondo transparente, para ponerla encima de la cámara."
+                                           FontSize="11" Foreground="{StaticResource FaintBrush}"
+                                           TextWrapping="Wrap" Margin="0,4,0,6"/>
+                        <TextBlock Text="OBS en esta misma PC"
+                                           FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,4,0,4"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Copiar" Tag="BroadcastBox" Style="{StaticResource DarkButton}"
+                                    FontSize="11" Padding="12,4" Margin="8,0,0,0" Click="CopyAddress_Click"/>
+                            <TextBox x:Name="BroadcastBox" Style="{StaticResource AddressBox}"
+                                     ToolTip="Agregale «&amp;fondo=negro» al final si tu programa no maneja transparencia"/>
+                        </DockPanel>
+                        <TextBlock Text="No cambia al reiniciar la PC: se pega una sola vez."
+                                           FontSize="11" Foreground="{StaticResource FaintBrush}"
+                                           TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        <Border BorderBrush="{StaticResource AccentSoftBrush}" BorderThickness="1"
+                                CornerRadius="6" Padding="10,8" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock Text="OBS en otra PC de la red"
+                                                   FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,4"/>
+                                <TextBlock Text="La dirección «localhost» no sirve desde otra PC: usá ésta."
+                                                   FontSize="11" Foreground="{StaticResource FaintBrush}"
+                                                   TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="Copiar" Tag="NameBox" Style="{StaticResource DarkButton}"
+                                            FontSize="11" Padding="12,4" Margin="8,0,0,0" Click="CopyAddress_Click"/>
+                                    <TextBox x:Name="NameBox" Style="{StaticResource AddressBox}"
+                                             ToolTip="Agregale «&amp;fondo=negro» al final si tu programa no maneja transparencia"/>
+                                </DockPanel>
+                                <StackPanel x:Name="IpPanel">
+                                    <TextBlock Text="Si la otra PC no encuentra a ésta por el nombre, probá con el número (IP). El router puede cambiarlo al reiniciar."
+                                                       FontSize="11" Foreground="{StaticResource FaintBrush}"
+                                                       TextWrapping="Wrap" Margin="0,8,0,4"/>
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Content="Copiar" Tag="IpBox" Style="{StaticResource DarkButton}"
+                                                FontSize="11" Padding="12,4" Margin="8,0,0,0" Click="CopyAddress_Click"/>
+                                        <TextBox x:Name="IpBox" Style="{StaticResource AddressBox}"
+                                                 ToolTip="Agregale «&amp;fondo=negro» al final si tu programa no maneja transparencia"/>
+                                    </DockPanel>
+                                </StackPanel>
+                                <TextBlock x:Name="FirewallNote" Text="La primera vez, Windows puede preguntar si permitís que EcclesiaCast use la red: aceptá para redes privadas. Si tu red figura como «pública», cambiala a «privada»."
+                                                   FontSize="11" Foreground="{StaticResource FaintBrush}"
+                                                   TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                <TextBlock x:Name="AddressCopied" FontSize="11" Foreground="{StaticResource AccentSoftBrush}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="Qué sale en esta dirección"
+                                   FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,12,0,0"/>
+                        <TextBlock Text="Destildá lo que no quieras en la transmisión. El cambio se ve en OBS en un segundo, sin tocar nada allá."
+                                   FontSize="11" Foreground="{StaticResource FaintBrush}"
+                                   TextWrapping="Wrap" Margin="0,4,0,4"/>
+                        <WrapPanel x:Name="GeneralPanel">
+                            <CheckBox Content="Biblia" Tag="Bible" Margin="0,4,14,0" Click="General_Click"/>
+                            <CheckBox Content="Canciones" Tag="Songs" Margin="0,4,14,0" Click="General_Click"/>
+                            <CheckBox Content="Sermones" Tag="Sermons" Margin="0,4,14,0" Click="General_Click"/>
+                            <CheckBox Content="Anuncios" Tag="Announcements" Margin="0,4,14,0" Click="General_Click"
+                                      ToolTip="Texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva"/>
+                            <CheckBox Content="Placas" Tag="Plates" Margin="0,4,14,0" Click="General_Click"
+                                      ToolTip="Las placas de nombre"/>
+                        </WrapPanel>
 
-                <TextBlock Text="¿Querés cada cosa en su propia capa de la transmisión? También hay una dirección para cada una: la Biblia, las canciones, los sermones, los anuncios (texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva) y las placas de nombre. Así podés mostrar u ocultar cada una por separado en OBS. Poné la capa de las placas arriba de las otras."
-                           FontSize="11" Foreground="{StaticResource FaintBrush}"
-                           TextWrapping="Wrap" Margin="0,12,0,6"/>
-                <WrapPanel>
-                    <Button Content="Copiar: Biblia" Tag="Bible" Style="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
-                    <Button Content="Copiar: Canciones" Tag="Songs" Style="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
-                    <Button Content="Copiar: Sermones" Tag="Sermons" Style="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
-                    <Button Content="Copiar: Anuncios" Tag="Announcements" Style="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"
-                            ToolTip="Con el video se oye el sonido en la transmisión sólo si agregás «&amp;sonido=1» al final: por defecto va sin sonido para no repetir el que sale por el proyector."/>
-                    <Button Content="Copiar: Placas" Tag="Plates" Style="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
-                </WrapPanel>
-                <TextBlock Text="Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie, en «Dónde sale» de la ventana de la cuenta regresiva y en cada pestaña de medios."
-                           FontSize="11" Foreground="White"
-                           TextWrapping="Wrap" Margin="0,6,0,0"/>
-                <TextBlock x:Name="ChannelCopied" FontSize="11" Foreground="{StaticResource AccentSoftBrush}" Margin="0,6,0,0"/>
-            </StackPanel>
-        </Border>
+                    </StackPanel>
+                </Border>
+                </StackPanel>
 
-        <!-- La forma de la transmisión (tanda T): aparte de las pantallas -->
-        <Border Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
-                CornerRadius="6" Padding="14,10" Margin="0,10,0,0">
-            <StackPanel>
-                <TextBlock Text="Forma de la transmisión"
-                           FontSize="12" FontWeight="SemiBold" Foreground="White"/>
-                <TextBlock Text="Es aparte de las pantallas: una pantalla LED de otra forma no cambia la transmisión, y una transmisión vertical no cambia lo que ve la congregación."
-                           FontSize="11" Foreground="{StaticResource FaintBrush}"
-                           TextWrapping="Wrap" Margin="0,4,0,6"/>
-                <RadioButton x:Name="HorizontalShape" GroupName="BroadcastShape" Margin="0,2,0,0" Click="Shape_Click"
-                             Content="Horizontal 16:9 (YouTube, Facebook, una pantalla común)"/>
-                <RadioButton x:Name="VerticalShape" GroupName="BroadcastShape" Margin="0,6,0,0" Click="Shape_Click"
-                             Content="Vertical 9:16 (Instagram, TikTok, el celular parado)"/>
-            </StackPanel>
-        </Border>
+                <StackPanel Grid.Column="2">
+                <Border Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        CornerRadius="6" Padding="14,10" Margin="0">
+                    <StackPanel>
+                        <TextBlock Text="¿Dónde está el OBS? (para lo de abajo)"
+                                           FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,4"/>
+                        <WrapPanel>
+                            <RadioButton x:Name="ThisPcTarget" GroupName="StreamTarget" Content="En esta PC" IsChecked="True" Margin="0,2,14,0" Click="Target_Click"/>
+                            <RadioButton x:Name="NameTarget" GroupName="StreamTarget" Content="En otra PC" Margin="0,2,14,0" Click="Target_Click"/>
+                            <RadioButton x:Name="IpTarget" GroupName="StreamTarget" Content="En otra PC (con el número IP)" Margin="0,2,0,0" Click="Target_Click"/>
+                        </WrapPanel>
+                        <TextBlock Text="La pantalla completa"
+                                           FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,12,0,0"/>
+                        <TextBlock Text="Lo mismo que ve la congregación, con el fondo, el diseño y las placas; no lleva transparencia, así que va sola, sin la cámara detrás. Los videos de fondo se ven menos fluidos y sin sonido, YouTube sale en negro, y con la salida apagada (o «sólo la transmisión») no hay nada que mostrar. Trabaja más la PC mientras OBS la mira."
+                                           FontSize="11" Foreground="{StaticResource FaintBrush}"
+                                           TextWrapping="Wrap" Margin="0,4,0,6"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Copiar" Tag="ScreenBox" Style="{StaticResource DarkButton}"
+                                    FontSize="11" Padding="12,4" Margin="8,0,0,0" Click="CopyAddress_Click"/>
+                            <TextBox x:Name="ScreenBox" Style="{StaticResource AddressBox}"/>
+                        </DockPanel>
+                        <TextBlock x:Name="ScreenCopied" FontSize="11" Foreground="{StaticResource AccentSoftBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        CornerRadius="6" Padding="14,10" Margin="0,10,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Cada cosa en su propia capa"
+                                           FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0"/>
+                        <TextBlock Text="Hay una dirección para cada una: la Biblia, las canciones, los sermones, los anuncios (texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva) y las placas de nombre. Así podés mostrar u ocultar cada una por separado en OBS. Poné la capa de las placas arriba de las otras."
+                                   FontSize="11" Foreground="{StaticResource FaintBrush}"
+                                   TextWrapping="Wrap" Margin="0,12,0,6"/>
+                        <WrapPanel>
+                            <Button Content="Copiar: Biblia" Tag="Bible" Style="{StaticResource DarkButton}"
+                                    FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
+                            <Button Content="Copiar: Canciones" Tag="Songs" Style="{StaticResource DarkButton}"
+                                    FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
+                            <Button Content="Copiar: Sermones" Tag="Sermons" Style="{StaticResource DarkButton}"
+                                    FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
+                            <Button Content="Copiar: Anuncios" Tag="Announcements" Style="{StaticResource DarkButton}"
+                                    FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"
+                                    ToolTip="Con el video se oye el sonido en la transmisión sólo si agregás «&amp;sonido=1» al final: por defecto va sin sonido para no repetir el que sale por el proyector."/>
+                            <Button Content="Copiar: Placas" Tag="Plates" Style="{StaticResource DarkButton}"
+                                    FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
+                        </WrapPanel>
+                        <TextBlock Text="Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie, en «Dónde sale» de la ventana de la cuenta regresiva y en cada pestaña de medios."
+                                   FontSize="11" Foreground="White"
+                                   TextWrapping="Wrap" Margin="0,6,0,0"/>
+                        <TextBlock x:Name="ChannelCopied" FontSize="11" Foreground="{StaticResource AccentSoftBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <!-- La forma de la transmisión (tanda T): aparte de las pantallas -->
+                <Border Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        CornerRadius="6" Padding="14,10" Margin="0,10,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Forma de la transmisión"
+                                   FontSize="12" FontWeight="SemiBold" Foreground="White"/>
+                        <TextBlock Text="Es aparte de las pantallas: una pantalla LED de otra forma no cambia la transmisión, y una transmisión vertical no cambia lo que ve la congregación."
+                                   FontSize="11" Foreground="{StaticResource FaintBrush}"
+                                   TextWrapping="Wrap" Margin="0,4,0,6"/>
+                        <RadioButton x:Name="HorizontalShape" GroupName="BroadcastShape" Margin="0,2,0,0" Click="Shape_Click"
+                                     Content="Horizontal 16:9 (YouTube, Facebook, una pantalla común)"/>
+                        <RadioButton x:Name="VerticalShape" GroupName="BroadcastShape" Margin="0,6,0,0" Click="Shape_Click"
+                                     Content="Vertical 9:16 (Instagram, TikTok, el celular parado)"/>
+                    </StackPanel>
+                </Border>
+                </StackPanel>
+            </Grid>
 
-        <Button Content="Cambiar el PIN de OBS" Style="{StaticResource DarkButton}"
-                FontSize="11" Padding="10,4" Margin="0,10,0,0" HorizontalAlignment="Left"
-                Click="ChangeObsPin_Click"
-                ToolTip="Es distinto del PIN del celular: sólo abre estas páginas de salida"/>
+            <Button Content="Cambiar el PIN de OBS" Style="{StaticResource DarkButton}"
+                    FontSize="11" Padding="10,4" Margin="0,10,0,0" HorizontalAlignment="Left"
+                    Click="ChangeObsPin_Click"
+                    ToolTip="Es distinto del PIN del celular: sólo abre estas páginas de salida"/>
 
-        <TextBlock Text="La Biblia, las canciones, los sermones y los anuncios salen cada uno con su estilo de Transmisión → Estilos de la transmisión…, en la dirección general y en la suya."
-                   FontSize="11" Foreground="{StaticResource MutedBrush}"
-                   TextWrapping="Wrap" Margin="0,14,0,0"/>
-        <Button Content="🎨 Editar los estilos…" Style="{StaticResource DarkButton}"
-                FontSize="12" Padding="12,6" Margin="0,8,0,0"
-                HorizontalAlignment="Left" Click="EditStyles_Click"/>
+            <TextBlock Text="La Biblia, las canciones, los sermones y los anuncios salen cada uno con su estilo de Transmisión → Estilos de la transmisión…, en la dirección general y en la suya."
+                       FontSize="11" Foreground="{StaticResource MutedBrush}"
+                       TextWrapping="Wrap" Margin="0,14,0,0"/>
+            <Button Content="🎨 Editar los estilos…" Style="{StaticResource DarkButton}"
+                    FontSize="12" Padding="12,6" Margin="0,8,0,0"
+                    HorizontalAlignment="Left" Click="EditStyles_Click"/>
 
-        <TextBlock x:Name="ObsSizeText"
-                   FontSize="11" Foreground="{StaticResource FaintBrush}"
-                   TextWrapping="Wrap" Margin="0,14,0,0"/>
+            <TextBlock x:Name="ObsSizeText"
+                       FontSize="11" Foreground="{StaticResource FaintBrush}"
+                       TextWrapping="Wrap" Margin="0,14,0,0"/>
 
-        <Button HorizontalAlignment="Right" Content="Listo"
-                Style="{StaticResource AccentButton}" Padding="24,8" Margin="0,18,0,0"
-                IsDefault="True" IsCancel="True" Click="Done_Click"/>
-    </StackPanel>
+            <Button HorizontalAlignment="Right" Content="Listo"
+                    Style="{StaticResource AccentButton}" Padding="24,8" Margin="0,18,0,0"
+                    IsDefault="True" IsCancel="True" Click="Done_Click"/>
+        </StackPanel>
+    </ScrollViewer>
 </Window>

@@ -77,6 +77,12 @@ public interface IRemoteHost
     RemoteOutput GetOutput(OutputChannel channel);
 
     /// <summary>
+    /// A frozen picture of the output window, its longer side no bigger than
+    /// <paramref name="maxLongSide"/>; null when there is no window on.
+    /// </summary>
+    System.Windows.Media.Imaging.BitmapSource? CaptureScreen(int maxLongSide);
+
+    /// <summary>
     /// The file of a picture or video of the library, for the announcements page
     /// of the stream; null when it is not an image or video that exists. The path
     /// is never taken from the request: the page only names the media by its id.

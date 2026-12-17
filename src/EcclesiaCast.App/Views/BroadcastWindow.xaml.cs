@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using EcclesiaCast.App.Remote;
 using EcclesiaCast.App.Services;
 using EcclesiaCast.Core.Abstractions;
@@ -21,6 +22,7 @@ public partial class BroadcastWindow : Window
     public BroadcastWindow(RemoteControlServer server, ISettingsStore settings, Action<string> obsPinChanged)
     {
         InitializeComponent();
+        MaxHeight = SystemParameters.WorkArea.Height;
         _server = server;
         _settings = settings;
         _obsPinChanged = obsPinChanged;
@@ -67,7 +69,7 @@ public partial class BroadcastWindow : Window
     private void ShowGeneral()
     {
         var general = GeneralOutputSettings.Current;
-        foreach (var box in GeneralPanel.Children.OfType<System.Windows.Controls.CheckBox>())
+        foreach (var box in GeneralPanel.Children.OfType<CheckBox>())
         {
             if (box.Tag is string name && Enum.TryParse<OutputChannel>(name, out var kind))
                 box.IsChecked = general.Includes(kind);
@@ -77,7 +79,7 @@ public partial class BroadcastWindow : Window
     /// <summary>A box of «Qué sale en esta dirección»: saved at once, OBS shows it on its next poll.</summary>
     private void General_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not System.Windows.Controls.CheckBox { Tag: string name } box
+        if (sender is not CheckBox { Tag: string name } box
             || !Enum.TryParse<OutputChannel>(name, out var kind))
             return;
 
@@ -86,12 +88,26 @@ public partial class BroadcastWindow : Window
 
     private void ShowAddresses()
     {
-        var server = _server;
-        BroadcastBox.Text = server.BroadcastAddress;
-        StableNote.Text =
-            "Esta dirección no cambia al reiniciar la PC: se pega una sola vez en OBS o vMix. " +
-            $"Si OBS está en otra PC de la red, usá esta: {server.NetworkBroadcastAddress}";
+        var path = OutputChannels.Path(OutputChannel.All);
+        BroadcastBox.Text = _server.StreamAddressFor(path, StreamHost.ThisPc);
+        NameBox.Text = _server.StreamAddressFor(path, StreamHost.ByName);
+        IpBox.Text = _server.StreamAddressFor(path, StreamHost.ByIp);
+
+        // With no network there is no number to hand out.
+        var connected = RemoteControlServer.LocalAddress() != "127.0.0.1";
+        IpPanel.Visibility = IpTarget.Visibility = connected ? Visibility.Visible : Visibility.Collapsed;
+
+        ScreenBox.Text = _server.StreamAddressFor(StreamAddress.ScreenPath, Target);
+        AddressCopied.Text = ScreenCopied.Text = ChannelCopied.Text = string.Empty;
     }
+
+    /// <summary>Where OBS is, for the full screen and the layer buttons.</summary>
+    private StreamHost Target =>
+        NameTarget.IsChecked == true ? StreamHost.ByName
+        : IpTarget.IsChecked == true ? StreamHost.ByIp
+        : StreamHost.ThisPc;
+
+    private void Target_Click(object sender, RoutedEventArgs e) => ShowAddresses();
 
     /// <summary>Copies the address of the page of one channel of the stream (the button names it).</summary>
     private void CopyChannel_Click(object sender, RoutedEventArgs e)
@@ -100,28 +116,33 @@ public partial class BroadcastWindow : Window
             || !Enum.TryParse<OutputChannel>(name, out var channel))
             return;
 
-        try
-        {
-            Clipboard.SetText(_server.BroadcastAddressFor(channel));
-            ChannelCopied.Text = "✓ Copiada. Pegala en un «Browser Source» nuevo de OBS.";
-        }
-        catch (Exception ex)
-        {
-            Log.Debug(ex, "No se pudo copiar la dirección del canal {Channel}", name);
-            ChannelCopied.Text = "No se pudo copiar ahora: probá de nuevo.";
-        }
+        Copy(_server.StreamAddressFor(OutputChannels.Path(channel), Target), ChannelCopied,
+            "✓ Copiada. Pegala en un «Browser Source» nuevo de OBS.");
     }
 
-    private void CopyBroadcast_Click(object sender, RoutedEventArgs e)
+    /// <summary>The «Copiar» next to an address: the button names the box.</summary>
+    private void CopyAddress_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: string name } || FindName(name) is not TextBox box)
+            return;
+
+        var report = box == ScreenBox ? ScreenCopied : AddressCopied;
+        AddressCopied.Text = ScreenCopied.Text = ChannelCopied.Text = string.Empty;
+        Copy(box.Text, report, "✓ Copiada.");
+    }
+
+    private static void Copy(string address, TextBlock report, string done)
     {
         try
         {
-            Clipboard.SetText(BroadcastBox.Text);
+            Clipboard.SetText(address);
+            report.Text = done;
         }
         catch (Exception ex)
         {
             // El portapapeles lo puede tener tomado otro programa.
             Log.Debug(ex, "No se pudo copiar la dirección de transmisión");
+            report.Text = "No se pudo copiar ahora: probá de nuevo.";
         }
     }
 

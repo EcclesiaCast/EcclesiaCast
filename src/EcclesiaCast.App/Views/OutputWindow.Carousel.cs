@@ -203,9 +203,10 @@ public partial class OutputWindow
 
     /// <summary>
     /// A still copy of everything the screen shows now, at the screen's own
-    /// pixels. Null when there is nothing to copy (no size yet) or it failed.
+    /// pixels, or smaller when <paramref name="maxLongSide"/> asks for it (the
+    /// stream). Null when there is nothing to copy (no size yet) or it failed.
     /// </summary>
-    private BitmapSource? CaptureStage()
+    internal BitmapSource? CaptureStage(int maxLongSide = 0)
     {
         var width = Stage.ActualWidth;
         var height = Stage.ActualHeight;
@@ -217,6 +218,18 @@ public partial class OutputWindow
             var dpi = VisualTreeHelper.GetDpi(Stage);
             var pixelWidth = (int)Math.Ceiling(width * dpi.DpiScaleX);
             var pixelHeight = (int)Math.Ceiling(height * dpi.DpiScaleY);
+            var dpiX = dpi.PixelsPerInchX;
+            var dpiY = dpi.PixelsPerInchY;
+            var longSide = Math.Max(pixelWidth, pixelHeight);
+            if (maxLongSide > 0 && longSide > maxLongSide)
+            {
+                // Fewer pixels for the same drawing: the dpi goes down with them.
+                var shrink = (double)maxLongSide / longSide;
+                pixelWidth = Math.Max(1, (int)Math.Round(pixelWidth * shrink));
+                pixelHeight = Math.Max(1, (int)Math.Round(pixelHeight * shrink));
+                dpiX *= shrink;
+                dpiY *= shrink;
+            }
 
             // Drawn through a brush with the exact box of the stage: rendering
             // the element itself would carry its offset in the window.
@@ -229,18 +242,20 @@ public partial class OutputWindow
                     ViewboxUnits = BrushMappingMode.Absolute,
                     Viewbox = new Rect(0, 0, width, height),
                 };
+                // Black under it all: what nobody paints is black on the screen.
+                context.DrawRectangle(Brushes.Black, null, new Rect(0, 0, width, height));
                 context.DrawRectangle(brush, null, new Rect(0, 0, width, height));
             }
 
-            var bitmap = new RenderTargetBitmap(pixelWidth, pixelHeight, dpi.PixelsPerInchX, dpi.PixelsPerInchY, PixelFormats.Pbgra32);
+            var bitmap = new RenderTargetBitmap(pixelWidth, pixelHeight, dpiX, dpiY, PixelFormats.Pbgra32);
             bitmap.Render(visual);
             bitmap.Freeze();
             return bitmap;
         }
         catch (Exception ex)
         {
-            // Without the copy the step is a plain cut.
-            Serilog.Log.Debug(ex, "No se pudo copiar la pantalla para la animación del carrusel");
+            // Without the copy a carrusel step is a plain cut, and the stream shows black.
+            Serilog.Log.Debug(ex, "No se pudo copiar la pantalla");
             return null;
         }
     }

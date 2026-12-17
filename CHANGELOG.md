@@ -7,6 +7,15 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **La pantalla completa en OBS o vMix (`/salida/pantalla`).** La dirección manda la imagen de la
+  salida tal cual la ve la congregación: fondo, diseño de la diapositiva (por ejemplo los de
+  Sermones), placas y videos. Los videos se ven menos fluidos y sin sonido, YouTube sale en negro y
+  con la salida apagada no hay imagen. Sólo gasta recursos mientras OBS la mira.
+- **Direcciones para OBS en otra PC de la red (Transmisión → Salida para OBS o vMix…).** La de otra
+  PC tiene su propio recuadro, con el nombre de la PC y con el número IP, cada una con su botón
+  «Copiar», y el aviso del firewall. Las capas y la pantalla completa se copian para esta PC o para
+  otra. La ventana pasó a dos columnas.
+
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.
