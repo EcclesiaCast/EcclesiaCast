@@ -289,7 +289,7 @@ más adelante.
   con su archivo, como pasa hoy con el JSON y el XML.
 - **Versión para Mac: estado al 17/12/2026.** Tandas 1 a 28 hechas ([plan-mac.md](plan-mac.md)).
   Antes de publicar la beta:
-  - Probarla en una Mac de verdad (plan, sección 7.3): abrir el `.dmg`, el ícono, el proyector,
+  - Probarla en una Mac de verdad con [pruebas-mac-beta.md](pruebas-mac-beta.md): abrir el `.dmg`, el ícono, el proyector,
     PDF, yt-dlp bajando un video y la actualización entre dos versiones publicadas. Capturas de
     «Abrir igualmente» para `mac.html`.
   - Armar el `.dmg` en GitHub con la tanda 28 y mirar «Licencias de terceros» y «Qué falta en
