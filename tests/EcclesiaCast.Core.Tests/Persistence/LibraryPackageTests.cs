@@ -220,6 +220,34 @@ public class LibraryPackageTests : IDisposable
         Assert.Single(LibraryPackage.MissingFiles(_database.Path));
     }
 
+    [Theory]
+    [InlineData(@"C:\Users\Iglesia\Pictures\fondo.jpg")]
+    [InlineData(@"C:/Users/Iglesia/Pictures/fondo.jpg")]
+    [InlineData(@"\\SERVIDOR\Fotos\fondo.jpg")]
+    [InlineData("/Users/iglesia/Pictures/fondo.jpg")]
+    [InlineData("C:fondo.jpg")]
+    [InlineData("fondo.jpg")]
+    public void The_name_of_a_remembered_file_is_read_the_same_on_every_system(string path)
+    {
+        Assert.Equal("fondo.jpg", LibraryPackage.RememberedName(path));
+        // On Windows, exactly what it always was.
+        if (OperatingSystem.IsWindows())
+            Assert.Equal(Path.GetFileName(path), LibraryPackage.RememberedName(path));
+    }
+
+    [Fact]
+    public void Missing_files_with_windows_paths_are_found_by_their_own_name()
+    {
+        AddMedia(@"C:\Users\Iglesia\Pictures\Fondos\fondo.jpg", "Fondos");
+        var moved = MakeFile("pendrive", "fondo.jpg", 100);
+
+        Assert.Single(LibraryPackage.MissingFiles(_database.Path));
+        var result = LibraryPackage.Relink(_database.Path, Path.Combine(_root, "pendrive"));
+
+        Assert.Equal(new RelinkResult(1, 0), result);
+        Assert.Equal(moved, MediaIn(_database.Path).Single().Path);
+    }
+
     /// <summary>Progress that reports on the spot, not through the thread pool.</summary>
     private sealed class SyncProgress(Action<double> report) : IProgress<double>
     {

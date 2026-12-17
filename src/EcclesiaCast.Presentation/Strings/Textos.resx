@@ -577,6 +577,10 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Listo</value>
     <comment>Title of that result.</comment>
   </data>
+  <data name="Copias.Restaurar.Archivos" xml:space="preserve">
+    <value>{0} archivos (imágenes, videos y música), que van a la carpeta «medios» de EcclesiaCast; si son muchos, tarda un rato</value>
+    <comment>One line of the list of what a copy has, before restoring it. {0}: how many files the copy carries.</comment>
+  </data>
   <data name="Medios.Brillo.Normal" xml:space="preserve">
     <value>«{0}»: sus medios se ven como son.</value>
     <comment>Status line after setting a media tab's brightness back to 0. {0}: the tab.</comment>

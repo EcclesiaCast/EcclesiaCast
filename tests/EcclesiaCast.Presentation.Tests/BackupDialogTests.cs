@@ -1,3 +1,6 @@
+using System.IO.Compression;
+using System.Text.Json;
+using EcclesiaCast.Core.Media;
 using EcclesiaCast.Data.Persistence;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
@@ -158,6 +161,102 @@ public sealed class BackupDialogTests : IDisposable
         Assert.StartsWith("Esa copia la hizo una versión de EcclesiaCast más nueva", notice.Message);
         Assert.Empty(_done);
         Assert.False(DatabaseBackup.ApplyPendingRestore(_db).WasStaged);
+    }
+
+    private const string FondoEnWindows = @"C:\Users\Iglesia\Pictures\Fondos\fondo.jpg";
+    private const string PosterEnWindows = @"C:\Users\Iglesia\AppData\Roaming\EcclesiaCast\miniaturas\fondo-poster.png";
+    private const string VideoEnWindows = @"\\SERVIDOR\Videos\anuncio.mp4";
+    private const string QueNoViajo = @"D:\Música\entrada.mp4";
+
+    /// <summary>
+    /// A «.ecbackup» as Windows 1.6 writes it: a zip with the library, the
+    /// files under «archivos/» and an index of where each one was. Made by
+    /// hand so its paths are Windows ones on every system the tests run on
+    /// (on a Mac a backslash is no separator).
+    /// </summary>
+    private string CopyMadeOnWindows()
+    {
+        var library = Path.Combine(_root, "de-windows.db");
+        using (var db = new AppDbContext(library))
+            db.Database.Migrate();
+
+        var media = new MediaRepository(library);
+        media.Add(new MediaItem { Name = "fondo", Path = FondoEnWindows, Type = MediaType.Image, Category = "Fondos", ThumbnailPath = PosterEnWindows });
+        media.Add(new MediaItem { Name = "anuncio", Path = VideoEnWindows, Type = MediaType.Video, Category = "Anuncios" });
+        // Left out when the copy was saved: it stays missing.
+        media.Add(new MediaItem { Name = "entrada", Path = QueNoViajo, Type = MediaType.Video, Category = "Anuncios" });
+        SqliteConnection.ClearAllPools();
+
+        var package = Path.Combine(_root, "de-windows.ecbackup");
+        using (var zip = ZipFile.Open(package, ZipArchiveMode.Create))
+        {
+            zip.CreateEntryFromFile(library, "biblioteca.db");
+            var index = new[]
+            {
+                Carry(zip, FondoEnWindows, "archivos/0001-fondo.jpg", 100, poster: false),
+                Carry(zip, PosterEnWindows, "archivos/0002-fondo-poster.png", 10, poster: true),
+                Carry(zip, VideoEnWindows, "archivos/0003-anuncio.mp4", 300, poster: false),
+            };
+            using var stream = zip.CreateEntry("archivos.json").Open();
+            JsonSerializer.Serialize(stream, new { Formato = 1, Archivos = index });
+        }
+
+        return package;
+    }
+
+    private static object Carry(ZipArchive zip, string original, string entry, int size, bool poster)
+    {
+        using (var stream = zip.CreateEntry(entry).Open())
+            stream.Write(Bytes(size));
+        return new { Original = original, Entrada = entry, Bytes = (long)size, Miniatura = poster };
+    }
+
+    private static byte[] Bytes(int size) => Enumerable.Range(0, size).Select(i => (byte)(i % 251)).ToArray();
+
+    [Fact]
+    public void A_copy_made_on_windows_comes_back_whole_with_its_files_beside_the_library()
+    {
+        _notices.Yes();
+
+        Create(new Chooses(open: CopyMadeOnWindows())).RestoreBackup();
+
+        var question = Assert.Single(_notices.Asked);
+        Assert.Equal("Restaurar la copia", question.Title);
+        Assert.Contains("3 medios", question.Message);
+        Assert.Contains("2 archivos (imágenes, videos y música)", question.Message);
+        Assert.Equal(["relaunch", "quiet", "shutdown"], _done);
+
+        SqliteConnection.ClearAllPools();
+        Assert.True(DatabaseBackup.ApplyPendingRestore(_db).Restored);
+
+        var folder = LibraryPackage.RestoredFilesFolder(_db);
+        Assert.Equal(Path.Combine(_root, "medios"), folder);
+        var restored = new MediaRepository(_db).GetAll().ToDictionary(item => item.Name);
+        Assert.Equal(Path.Combine(folder, "fondo.jpg"), restored["fondo"].Path);
+        Assert.Equal(Path.Combine(folder, "fondo-poster.png"), restored["fondo"].ThumbnailPath);
+        Assert.Equal(Path.Combine(folder, "anuncio.mp4"), restored["anuncio"].Path);
+        Assert.Equal(Bytes(300), File.ReadAllBytes(restored["anuncio"].Path));
+        // One folder, the files by their own name: no «C:\Users\…» as a name.
+        Assert.Equal(["anuncio.mp4", "fondo-poster.png", "fondo.jpg"],
+            Directory.GetFiles(folder).Select(Path.GetFileName).Order(StringComparer.Ordinal));
+
+        // What did not travel is still pointed at where it was, and counts as missing.
+        Assert.Equal(QueNoViajo, restored["entrada"].Path);
+        Assert.Equal([QueNoViajo], LibraryPackage.MissingFiles(_db));
+    }
+
+    [Fact]
+    public void A_zip_without_a_library_is_not_a_copy()
+    {
+        var other = Path.Combine(_root, "fotos.ecbackup");
+        using (var zip = ZipFile.Open(other, ZipArchiveMode.Create))
+            using (var stream = zip.CreateEntry("fondo.jpg").Open())
+                stream.Write(Bytes(10));
+
+        Create(new Chooses(open: other)).RestoreBackup();
+
+        Assert.Equal("Ese archivo no es una copia de EcclesiaCast", Assert.Single(_notices.Asked).Title);
+        Assert.Empty(_done);
     }
 
     [Fact]

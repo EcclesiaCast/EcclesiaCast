@@ -57,6 +57,27 @@ public static class LibraryPackage
     public const string MusicGroup = "Música";
     public const string ThemesGroup = "Fondos de los temas";
 
+    /// <summary>The one folder where the files of a restored copy are put, beside the library.</summary>
+    public static string RestoredFilesFolder(string dbPath) =>
+        Path.Combine(Path.GetDirectoryName(dbPath)!, "medios");
+
+    /// <summary>
+    /// The name of a file as the library remembers it, whatever system wrote
+    /// it. A copy made on Windows says «C:\Users\…\fondo.jpg», and on a Mac the
+    /// backslash is no separator, so <see cref="Path.GetFileName(string)"/>
+    /// would give back the whole path. Gives the same as Windows does there.
+    /// </summary>
+    public static string RememberedName(string path)
+    {
+        var cut = path.LastIndexOfAny(['\\', '/']);
+        if (cut < 0 && IsDriveLetter(path))
+            cut = 1;
+        return path[(cut + 1)..];
+    }
+
+    private static bool IsDriveLetter(string path) =>
+        path.Length >= 2 && path[1] == ':' && char.IsAsciiLetter(path[0]);
+
     // ── What the library points at ───────────────────────────────────────
 
     /// <summary>
@@ -316,7 +337,7 @@ public static class LibraryPackage
                 continue;
 
             Directory.CreateDirectory(folder);
-            var target = Path.Combine(folder, $"{placed.Count:0000}-{Path.GetFileName(item.Original)}");
+            var target = Path.Combine(folder, $"{placed.Count:0000}-{RememberedName(item.Original)}");
             entry.ExtractToFile(target, overwrite: true);
             placed[item.Original] = target;
         }
@@ -365,7 +386,7 @@ public static class LibraryPackage
 
                 // Only made when something has to go in it.
                 Directory.CreateDirectory(filesFolder);
-                var target = PlaceFor(filesFolder, Path.GetFileName(item.Original), entry.Length, out var alreadyThere);
+                var target = PlaceFor(filesFolder, RememberedName(item.Original), entry.Length, out var alreadyThere);
                 if (!alreadyThere)
                 {
                     part = target + ".part";
@@ -411,7 +432,7 @@ public static class LibraryPackage
             return new RelinkResult(0, 0);
 
         var wanted = missing
-            .Select(Path.GetFileName)
+            .Select(RememberedName)
             .Where(name => !string.IsNullOrEmpty(name))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
@@ -428,7 +449,7 @@ public static class LibraryPackage
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (var path in missing)
         {
-            if (found.TryGetValue(Path.GetFileName(path), out var place))
+            if (found.TryGetValue(RememberedName(path), out var place))
                 map[path] = place;
         }
 
@@ -519,11 +540,19 @@ public static class LibraryPackage
             if (IsLocalFile(row[0])) yield return row[0]!;
     }
 
-    /// <summary>A full path on a disk (not empty, not a web address).</summary>
+    /// <summary>
+    /// A full path on a disk (not empty, not a web address). A Windows path
+    /// («C:\…» or «\\server\…») counts on every system: restored on a Mac, it
+    /// is a file that is missing there, not something else.
+    /// </summary>
     private static bool IsLocalFile(string? path) =>
         !string.IsNullOrWhiteSpace(path)
         && !path.Contains("://", StringComparison.Ordinal)
-        && Path.IsPathFullyQualified(path);
+        && (Path.IsPathFullyQualified(path) || IsWindowsFullPath(path));
+
+    private static bool IsWindowsFullPath(string path) =>
+        (IsDriveLetter(path) && path.Length >= 3 && path[2] is '\\' or '/')
+        || path.StartsWith(@"\\", StringComparison.Ordinal);
 
     private static long Copy(Stream source, Stream target, long done, long total,
         IProgress<double>? progress, CancellationToken cancellation)

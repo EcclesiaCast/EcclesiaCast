@@ -59,17 +59,68 @@ public sealed class BackupDialog(
         if (path is null)
             return;
 
-        var summary = DatabaseBackup.Inspect(path);
+        // From 1.6 on a copy is a package (a zip) with the library and maybe
+        // its files. Its library is looked at from a temporary copy: the file
+        // the operator chose is never touched.
+        var package = LibraryPackage.IsPackage(path);
+        var temporary = package ? Path.Combine(Path.GetTempPath(), $"ecclesiacast-revisar-{Guid.NewGuid():N}.db") : null;
+        try
+        {
+            RestoreFrom(path, temporary);
+        }
+        finally
+        {
+            if (temporary is not null)
+            {
+                Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+                foreach (var leftover in new[] { temporary, temporary + "-wal", temporary + "-shm" })
+                    try { File.Delete(leftover); } catch (IOException) { }
+            }
+        }
+    }
+
+    /// <summary>
+    /// The whole copy in place of the whole library. A package brings its
+    /// files into one folder beside the library and the library is pointed
+    /// at them, wherever they were on the computer that made it.
+    /// </summary>
+    /// <param name="temporary">Where to take out the package's library; null for a bare one.</param>
+    private void RestoreFrom(string path, string? temporary)
+    {
+        var library = path;
+        var files = 0;
+        if (temporary is not null)
+        {
+            bool readable;
+            try
+            {
+                readable = LibraryPackage.ExtractDatabase(path, temporary);
+                if (readable)
+                    files = LibraryPackage.FileCount(path);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "No se pudo abrir el paquete {Path}", path);
+                readable = false;
+            }
+
+            if (!readable)
+            {
+                NotACopy();
+                return;
+            }
+
+            library = temporary;
+        }
+
+        var summary = DatabaseBackup.Inspect(library);
         if (summary is null)
         {
-            Notice.Show(
-                "Buscá el que termina en «.ecbackup», o el archivo «ecclesiacast.db».",
-                "Ese archivo no es una copia de EcclesiaCast",
-                NoticeKind.Warning);
+            NotACopy();
             return;
         }
 
-        if (DatabaseBackup.IsFromANewerVersion(path, dbPath))
+        if (DatabaseBackup.IsFromANewerVersion(library, dbPath))
         {
             Notice.Show(
                 "Esa copia la hizo una versión de EcclesiaCast más nueva que la que tenés instalada.\n\n"
@@ -83,8 +134,9 @@ public sealed class BackupDialog(
             + $"    • {summary.Songs} canciones\n"
             + $"    • {summary.BibleVersions} versiones de la Biblia\n"
             + $"    • {summary.MediaItems} medios\n"
-            + $"    • {summary.Playlists} playlists\n\n"
-            + "Al restaurarla, TODO lo que tenés ahora (canciones, Biblias, temas, medios y playlists) "
+            + $"    • {summary.Playlists} playlists\n"
+            + (files > 0 ? $"    • {string.Format(Textos.Copias_Restaurar_Archivos, files)}\n" : "")
+            + "\nAl restaurarla, TODO lo que tenés ahora (canciones, Biblias, temas, medios y playlists) "
             + "se reemplaza por lo que hay en la copia.\n\n"
             + "EcclesiaCast se va a cerrar y volver a abrir solo.",
             "Restaurar", "Ahora no", "Restaurar la copia", destructive: true);
@@ -94,7 +146,10 @@ public sealed class BackupDialog(
 
         try
         {
-            DatabaseBackup.StageRestore(path, dbPath);
+            if (temporary is not null)
+                LibraryPackage.StageRestore(path, dbPath, LibraryPackage.RestoredFilesFolder(dbPath));
+            else
+                DatabaseBackup.StageRestore(path, dbPath);
         }
         catch (Exception ex)
         {
@@ -106,6 +161,11 @@ public sealed class BackupDialog(
         Log.Information("Restauración preparada desde {Path}; reiniciando", path);
         Restart();
     }
+
+    private static void NotACopy() => Notice.Show(
+        "Buscá el que termina en «.ecbackup», o el archivo «ecclesiacast.db».",
+        "Ese archivo no es una copia de EcclesiaCast",
+        NoticeKind.Warning);
 
     private static FileFilter AllFiles => new("Todos los archivos", ["*.*"]);
 

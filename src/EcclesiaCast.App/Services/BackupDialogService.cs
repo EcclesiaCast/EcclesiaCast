@@ -19,8 +19,7 @@ namespace EcclesiaCast.App.Services;
 public sealed class BackupDialogService(string dbPath) : IBackupDialog
 {
     /// <summary>The one folder where the files of a restored copy are put.</summary>
-    public static string RestoredFilesFolder(string dbPath) =>
-        Path.Combine(Path.GetDirectoryName(dbPath)!, "medios");
+    public static string RestoredFilesFolder(string dbPath) => LibraryPackage.RestoredFilesFolder(dbPath);
 
     public void SaveBackup()
     {

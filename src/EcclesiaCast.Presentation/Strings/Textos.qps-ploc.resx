@@ -430,6 +430,9 @@
   <data name="Copias.Faltan.Listo" xml:space="preserve">
     <value>[Ľïšţõ ~~]</value>
   </data>
+  <data name="Copias.Restaurar.Archivos" xml:space="preserve">
+    <value>[{0} ãŕçĥïvõš (ïmáĝëñëš, vïđëõš ý múšïçã), qüë vãñ ã ľã çãŕpëţã «mëđïõš» đë ËççľëšïãÇãšţ; šï šõñ müçĥõš, ţãŕđã üñ ŕãţõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Medios.Brillo.Normal" xml:space="preserve">
     <value>[«{0}»: šüš mëđïõš šë vëñ çõmõ šõñ. ~~~~~~~~~~~]</value>
   </data>
