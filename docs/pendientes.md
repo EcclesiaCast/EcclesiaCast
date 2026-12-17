@@ -183,6 +183,21 @@ Salida para OBS o vMix…** el link para otra PC está en letra gris chica, sin 
   ejemplo, un fondo para las estrofas y otro para el coro, que se ponga solo al pasar. Hoy el fondo
   propio es uno solo para toda la canción.
 
+### A quién avisar cuando salga (respuestas del 17/12/2026)
+
+El repositorio es público: acá no van correos ni usuarios. Los correos están en la hoja de
+respuestas del formulario («Contanos cómo te fue con EcclesiaCast»), en la fila de esa fecha.
+
+- **Link de OBS para otra PC con botón para copiar:** la persona del comentario de Instagram en el
+  carrusel «Le manda la letra a tu transmisión» (17/12). Se le contestó ahí y por privado.
+- **Dirección para OBS con la pantalla completa:** Dany, de Guatemala (formulario, 17/12, dos filas).
+- **Brillo y tinte propios de cada medio:** Keldir, Iglesia Congregacional Tierra Fértil
+  (formulario, 13/12).
+- **Letra con la forma real de la pantalla (LED vertical):** Fernando (formulario, 15/12). Sale con
+  las tandas de pantallas LED (1.7.0).
+- **Fondo por parte de la canción:** Nicolás (formulario, 16/12). Se le dijo «para una próxima
+  versión», sin fecha.
+
 ### Pedidos prometidos por mensaje y por correo (7/12/2026)
 
 A los tres se les contestó que se van a hacer, sin fecha. La cámara y la grabación quedan para
