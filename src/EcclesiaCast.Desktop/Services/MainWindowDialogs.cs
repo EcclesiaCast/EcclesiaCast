@@ -20,6 +20,9 @@ public interface IMainWindowDialogs
     /// <summary>Ayuda → «Acerca de EcclesiaCast».</summary>
     void ShowAbout();
 
+    /// <summary>Ayuda → «Qué falta en Mac».</summary>
+    void ShowMissingOnMac();
+
     /// <summary>Proyección → «Transiciones…».</summary>
     void ShowTransitions();
 
@@ -49,6 +52,8 @@ public sealed class MainWindowDialogs(
     public void ShowPixabay() => pixabay.Show();
 
     public void ShowAbout() => menus.ShowAbout();
+
+    public void ShowMissingOnMac() => menus.ShowMissingOnMac();
 
     public void ShowTransitions() => menus.ShowTransitions();
 

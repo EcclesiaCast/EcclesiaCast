@@ -36,6 +36,7 @@ public enum MenuRequest
     Guide,
     Donate,
     Feedback,
+    MissingOnMac,
     About,
 }
 

@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        x:Class="EcclesiaCast.Desktop.Views.MissingOnMacWindow"
+        Title="{t:T Falta.Titulo}"
+        Width="620" Height="620" MinWidth="420" MinHeight="320" ShowInTaskbar="False">
+    <Window.Styles>
+        <Style Selector="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+    </Window.Styles>
+    <!-- The rows come from MissingOnMac, the one list. -->
+    <DockPanel Margin="22,18,22,20">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+            <TextBlock Name="IntroText" Text="{t:T Falta.Intro}" FontSize="13"/>
+            <TextBlock Name="VersionText" FontSize="12" Foreground="{StaticResource FaintBrush}" Margin="0,6,0,0"/>
+        </StackPanel>
+        <Button DockPanel.Dock="Bottom" Name="CloseButton" Content="{t:T Falta.Cerrar}"
+                Theme="{StaticResource AccentButton}" IsDefault="True" IsCancel="True" HorizontalAlignment="Right"
+                Padding="22,8" Margin="0,14,0,0" Click="Close_Click"/>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Name="List" Margin="0,0,12,0"/>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

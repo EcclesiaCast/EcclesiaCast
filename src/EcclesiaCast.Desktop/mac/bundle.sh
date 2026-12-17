@@ -50,13 +50,15 @@ chmod +x "$APP/Contents/MacOS/$EXE"
 # installer/make-icns.ps1 from the same artwork as the Windows .ico.
 cp "$HERE/EcclesiaCast.icns" "$APP/Contents/Resources/EcclesiaCast.icns"
 
-# The licenses: the program's own (GPL-3.0) and LibVLC's, with where its
-# source is (docs/plan-mac.md section 14). The Bibles and the backgrounds
+# The licenses: the program's own (GPL-3.0), the list of everything that goes
+# inside (THIRD-PARTY-NOTICES.md) with Apache's text, and LibVLC's, with where
+# its source is (docs/plan-mac.md section 14). The Bibles and the backgrounds
 # carry theirs in their own folders.
 mkdir -p "$APP/Contents/Resources/licencias"
 cp "$REPO/LICENSE" "$APP/Contents/Resources/licencias/EcclesiaCast-GPL-3.0.txt"
+cp "$REPO/THIRD-PARTY-NOTICES.md" "$APP/Contents/Resources/licencias/"
 cp "$HERE/licencias/LibVLC.md" "$HERE/licencias/LGPL-2.1.txt" "$HERE/licencias/GPL-2.0.txt" \
-   "$APP/Contents/Resources/licencias/"
+   "$HERE/licencias/Apache-2.0.txt" "$APP/Contents/Resources/licencias/"
 
 # LibVLC goes inside: VideoLAN.LibVLC.Mac leaves only the Apple-chip build in
 # an osx-arm64 publish, with its plugins. Without them no video plays, so a

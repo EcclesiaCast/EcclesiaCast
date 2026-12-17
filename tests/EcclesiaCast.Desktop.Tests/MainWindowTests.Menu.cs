@@ -30,6 +30,8 @@ public sealed partial class MainWindowTests
 
         public void ShowAbout() => Asked.Add("Acerca de");
 
+        public void ShowMissingOnMac() => Asked.Add("Qué falta");
+
         public void ShowTransitions() => Asked.Add("Transiciones");
 
         public void ShowFeedback() => Asked.Add("Comentarios");
@@ -104,10 +106,11 @@ public sealed partial class MainWindowTests
         open.Choose(MenuRequest.Transitions);
         open.Choose(MenuRequest.Feedback);
         open.Choose(MenuRequest.About);
+        open.Choose(MenuRequest.MissingOnMac);
         open.Choose(MenuRequest.Guide);
 
         Assert.Equal(
-            new[] { "Ajustes", "Pixabay", "Transiciones", "Comentarios", "Acerca de", AppInfo.GuideUrl },
+            new[] { "Ajustes", "Pixabay", "Transiciones", "Comentarios", "Acerca de", "Qué falta", AppInfo.GuideUrl },
             dialogs.Asked);
     }
 

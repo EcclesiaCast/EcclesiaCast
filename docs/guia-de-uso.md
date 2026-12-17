@@ -1395,21 +1395,15 @@ ventana principal cierra el programa.
 
 ### Qué todavía no tiene
 
-- **PowerPoint:** no se abre ni se importan canciones de `.pptx`. Exportá la
-  presentación a PDF (Archivo → Exportar → PDF) y cargá el PDF.
-- **YouTube:** se descarga y se pasa desde la Mac; no se reproduce directo.
-- **Páginas web**, **capturar otra ventana**, **teclas multimedia y Spotify**,
-  **seguir la canción** y el **corrector de ortografía**.
-- De lo que llegó a Windows en la 1.6:
-  - la sección **Sermones** y el diseñador de sermones, con los looks y los
-    formatos nuevos del diseñador de canciones;
-  - la **Biblia en su propia sección** y la vista de lectura;
-  - la **multivista**, **Ver antes de proyectar** y los **atajos propios**;
-  - las opciones nuevas de la **cuenta regresiva**, de los **estilos de la
-    transmisión** y de las **placas de nombre**, y las casillas 📡;
-  - el **brillo** de los medios y las transiciones nuevas entre medios y de la
-    letra;
-  - el fondo de color o degradé y el nombre de la iglesia en Ajustes.
+La versión de Mac todavía no hace todo lo que hace la de Windows. La lista, al
+día con la versión que tenés, está en el programa: **Ayuda → Qué falta en Mac**.
+
+Lo que conviene saber antes de una reunión: **no abre PowerPoint** (exportá la
+presentación a PDF y cargá el PDF) y **YouTube se descarga** y se pasa desde la
+Mac, no se reproduce directo.
+
+Las bibliotecas libres que usa y sus licencias están en **Ayuda → Acerca de
+EcclesiaCast → Licencias de terceros**.
 
 ### Copias de seguridad entre Windows y Mac
 

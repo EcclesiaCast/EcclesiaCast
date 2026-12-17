@@ -59,6 +59,9 @@ public sealed partial class MainWindow
             case MenuRequest.About:
                 _dialogs?.ShowAbout();
                 break;
+            case MenuRequest.MissingOnMac:
+                _dialogs?.ShowMissingOnMac();
+                break;
             case MenuRequest.Feedback:
                 _dialogs?.ShowFeedback();
                 break;

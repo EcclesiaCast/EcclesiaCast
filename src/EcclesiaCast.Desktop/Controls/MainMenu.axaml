@@ -10,6 +10,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
              xmlns:local="using:EcclesiaCast.Desktop.Controls"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.MainMenu"
              x:DataType="vm:MainViewModel">
 
@@ -184,6 +185,7 @@
                       Tag="{x:Static local:MenuRequest.Donate}"/>
             <MenuItem Header="Enviar comentarios…" Tag="{x:Static local:MenuRequest.Feedback}"
                       ToolTip.Tip="Contanos qué anduvo bien, qué falló o qué te faltó. No se manda nada hasta que apretás «Enviar»."/>
+            <MenuItem Header="{t:T Menu.Ayuda.QueFaltaEnMac}" Tag="{x:Static local:MenuRequest.MissingOnMac}"/>
             <MenuItem Header="Acerca de EcclesiaCast" Tag="{x:Static local:MenuRequest.About}"/>
         </MenuItem>
     </Menu>

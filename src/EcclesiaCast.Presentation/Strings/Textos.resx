@@ -1077,4 +1077,165 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Clic: abre el capítulo siguiente sin proyectar</value>
     <comment>Tooltip of the card that jumps to the next chapter.</comment>
   </data>
+  <data name="Licencias.Boton" xml:space="preserve">
+    <value>Licencias de terceros</value>
+    <comment>Button of «Acerca de».</comment>
+  </data>
+  <data name="Licencias.Titulo" xml:space="preserve">
+    <value>Licencias de terceros</value>
+    <comment>Title of the window.</comment>
+  </data>
+  <data name="Licencias.Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Menu.Ayuda.QueFaltaEnMac" xml:space="preserve">
+    <value>Qué falta en Mac</value>
+    <comment>Menu row under Ayuda.</comment>
+  </data>
+  <data name="Falta.Titulo" xml:space="preserve">
+    <value>Qué falta en Mac</value>
+    <comment>Title of the window.</comment>
+  </data>
+  <data name="Falta.Intro" xml:space="preserve">
+    <value>La versión de Mac está en beta y todavía no hace todo lo que hace la de Windows. Esto es lo que falta. Lo que no está en la lista funciona.</value>
+  </data>
+  <data name="Falta.Version" xml:space="preserve">
+    <value>Versión {0}</value>
+    <comment>{0}: the program's version.</comment>
+  </data>
+  <data name="Falta.Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Falta.Grupo.Todavia" xml:space="preserve">
+    <value>Cosas que la Mac todavía no hace</value>
+  </data>
+  <data name="Falta.Grupo.Nuevo" xml:space="preserve">
+    <value>Lo que llegó a Windows en la 1.6</value>
+  </data>
+  <data name="Falta.PowerPoint.Titulo" xml:space="preserve">
+    <value>PowerPoint</value>
+  </data>
+  <data name="Falta.PowerPoint.Detalle" xml:space="preserve">
+    <value>No se abren archivos .pptx ni se importan canciones desde PowerPoint. Para proyectar una presentación, exportala a PDF (Archivo → Exportar → PDF) y cargá el PDF.</value>
+  </data>
+  <data name="Falta.Web.Titulo" xml:space="preserve">
+    <value>Páginas web</value>
+  </data>
+  <data name="Falta.Web.Detalle" xml:space="preserve">
+    <value>No está el panel 🌐 para mostrar una página en la pantalla.</value>
+  </data>
+  <data name="Falta.Capturar.Titulo" xml:space="preserve">
+    <value>Capturar otra ventana</value>
+  </data>
+  <data name="Falta.Capturar.Detalle" xml:space="preserve">
+    <value>No se puede proyectar lo que muestra otro programa.</value>
+  </data>
+  <data name="Falta.YouTube.Titulo" xml:space="preserve">
+    <value>YouTube en directo</value>
+  </data>
+  <data name="Falta.YouTube.Detalle" xml:space="preserve">
+    <value>Los videos se bajan y se pasan desde la Mac, pero no se pueden reproducir directo desde YouTube.</value>
+  </data>
+  <data name="Falta.Frase.Titulo" xml:space="preserve">
+    <value>Buscar canciones por una frase</value>
+  </data>
+  <data name="Falta.Frase.Detalle" xml:space="preserve">
+    <value>La búsqueda en internet es por nombre, artista o número de himno. Con una frase de la letra puede no encontrar la canción.</value>
+  </data>
+  <data name="Falta.Teclas.Titulo" xml:space="preserve">
+    <value>Teclas multimedia y Spotify</value>
+  </data>
+  <data name="Falta.Teclas.Detalle" xml:space="preserve">
+    <value>No se puede manejar la música de otro programa desde EcclesiaCast.</value>
+  </data>
+  <data name="Falta.Seguir.Titulo" xml:space="preserve">
+    <value>Seguir la canción</value>
+  </data>
+  <data name="Falta.Seguir.Detalle" xml:space="preserve">
+    <value>El programa no escucha el micrófono para pasar las diapositivas.</value>
+  </data>
+  <data name="Falta.Ortografia.Titulo" xml:space="preserve">
+    <value>Corrector de ortografía</value>
+  </data>
+  <data name="Falta.Ortografia.Detalle" xml:space="preserve">
+    <value>Al escribir no se subrayan las palabras mal escritas.</value>
+  </data>
+  <data name="Falta.Sermones.Titulo" xml:space="preserve">
+    <value>Sermones</value>
+  </data>
+  <data name="Falta.Sermones.Detalle" xml:space="preserve">
+    <value>No está la sección Sermones ni su diseñador. Tampoco los formatos nuevos ni la galería de looks del diseñador de canciones.</value>
+  </data>
+  <data name="Falta.Biblia.Titulo" xml:space="preserve">
+    <value>La Biblia en su propia sección</value>
+  </data>
+  <data name="Falta.Biblia.Detalle" xml:space="preserve">
+    <value>No está la sección aparte ni la vista de lectura, con los versículos seguidos.</value>
+  </data>
+  <data name="Falta.Multivista.Titulo" xml:space="preserve">
+    <value>Multivista</value>
+  </data>
+  <data name="Falta.Multivista.Detalle" xml:space="preserve">
+    <value>No se pueden ver juntos, en una ventana, el público, el escenario y OBS.</value>
+  </data>
+  <data name="Falta.VerAntes.Titulo" xml:space="preserve">
+    <value>Ver antes de proyectar</value>
+  </data>
+  <data name="Falta.VerAntes.Detalle" xml:space="preserve">
+    <value>Un clic en una diapositiva la proyecta: no se puede prender la opción de mirarla primero en PREVIEW.</value>
+  </data>
+  <data name="Falta.Atajos.Titulo" xml:space="preserve">
+    <value>Atajos propios y nombre de la iglesia</value>
+  </data>
+  <data name="Falta.Atajos.Detalle" xml:space="preserve">
+    <value>En Ajustes no se pueden elegir tus propias teclas ni escribir el nombre de tu iglesia.</value>
+  </data>
+  <data name="Falta.Cuenta.Titulo" xml:space="preserve">
+    <value>Opciones nuevas de la cuenta regresiva</value>
+  </data>
+  <data name="Falta.Cuenta.Detalle" xml:space="preserve">
+    <value>No están su pestaña en las herramientas, los estilos, el fondo propio, elegir qué pasa al llegar a cero ni cambiarla sin reiniciar.</value>
+  </data>
+  <data name="Falta.Transmision.Titulo" xml:space="preserve">
+    <value>Transmisión (OBS y vMix)</value>
+  </data>
+  <data name="Falta.Transmision.Detalle" xml:space="preserve">
+    <value>No están las transiciones por capa, los diseños guardados, «Ver cómo queda», la capa de sermones ni las casillas 📡 para elegir qué sale.</value>
+  </data>
+  <data name="Falta.Placas.Titulo" xml:space="preserve">
+    <value>Placas de nombre nuevas</value>
+  </data>
+  <data name="Falta.Placas.Detalle" xml:space="preserve">
+    <value>No están los ocho diseños nuevos, la etiqueta, el código QR, «sólo en la transmisión» ni editar y ordenar las placas.</value>
+  </data>
+  <data name="Falta.Medios.Titulo" xml:space="preserve">
+    <value>Brillo y transiciones</value>
+  </data>
+  <data name="Falta.Medios.Detalle" xml:space="preserve">
+    <value>No se puede cambiar el brillo de un medio ni usar las transiciones nuevas entre imágenes y videos, o al entrar y salir la letra.</value>
+  </data>
+  <data name="Falta.Fondos.Titulo" xml:space="preserve">
+    <value>Fondo de color o degradé</value>
+  </data>
+  <data name="Falta.Fondos.Detalle" xml:space="preserve">
+    <value>No se puede armar un fondo con un color o un degradé.</value>
+  </data>
+  <data name="Falta.Copias.Titulo" xml:space="preserve">
+    <value>Copias de seguridad</value>
+  </data>
+  <data name="Falta.Copias.Detalle" xml:space="preserve">
+    <value>La Mac restaura una copia hecha en Windows, pero siempre reemplaza todo. Al guardar, guarda la biblioteca sin las imágenes, videos ni música.</value>
+  </data>
+  <data name="Falta.Ventana.Titulo" xml:space="preserve">
+    <value>La ventana principal</value>
+  </data>
+  <data name="Falta.Ventana.Detalle" xml:space="preserve">
+    <value>No se puede achicar la barra de arriba ni darle a LIVE y PREVIEW su propio alto.</value>
+  </data>
+  <data name="Falta.Detalles.Titulo" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="Falta.Detalles.Detalle" xml:space="preserve">
+    <value>Las miniaturas no muestran la diapositiva tal como sale, el escenario no tiene marco ni relleno en sus cajas, Pixabay no adelanta el video al pasar el mouse, al buscar canciones no avisa en grande que ya la tenés, y «Enviar comentarios» no pregunta tu correo.</value>
+  </data>
 </root>

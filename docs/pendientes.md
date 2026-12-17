@@ -287,13 +287,15 @@ más adelante.
   pueda traer las Biblias que ya tiene en e-Sword. Ojo: muchas de esas versiones tienen derechos
   de autor, así que **no se ofrecen para bajar** en «Bajar Biblias»; sólo las importa cada uno
   con su archivo, como pasa hoy con el JSON y el XML.
-- **Versión para Mac: estado al 17/12/2026.** Tandas 1 a 27 hechas ([plan-mac.md](plan-mac.md)).
+- **Versión para Mac: estado al 17/12/2026.** Tandas 1 a 28 hechas ([plan-mac.md](plan-mac.md)).
   Antes de publicar la beta:
   - Probarla en una Mac de verdad (plan, sección 7.3): abrir el `.dmg`, el ícono, el proyector,
     PDF, yt-dlp bajando un video y la actualización entre dos versiones publicadas. Capturas de
     «Abrir igualmente» para `mac.html`.
-  - `THIRD-PARTY-NOTICES.md` y «Licencias de terceros» en «Acerca de» (plan, sección 14).
-  - Ayuda → «Qué falta en Mac» (plan, sección 12).
+  - Armar el `.dmg` en GitHub con la tanda 28 y mirar «Licencias de terceros» y «Qué falta en
+    Mac» en la Mac real.
+  - Página: en el pie, «Software libre (GPL-3.0). Usa Avalonia, LibVLC y otras piezas libres»,
+    con enlace a `THIRD-PARTY-NOTICES.md` (plan, sección 14), cuando haya un `.dmg` publicado.
   - Lo que la Mac no tiene de la 1.6.x: plan, sección 21.
 - **Versión para Mac, nota inicial** (la piden en Instagram; Alexis quiere hacerla,
   14/11/2026). **El plan completo está en [plan-mac.md](plan-mac.md)**

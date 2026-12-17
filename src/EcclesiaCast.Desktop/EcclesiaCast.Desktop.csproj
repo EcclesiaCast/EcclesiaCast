@@ -39,6 +39,11 @@
     <ProjectReference Include="..\EcclesiaCast.Platform.Mac\EcclesiaCast.Platform.Mac.csproj" />
   </ItemGroup>
 
+  <!-- «Acerca de» → «Licencias de terceros» shows this very file. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="THIRD-PARTY-NOTICES.md" />
+  </ItemGroup>
+
   <!-- The free fonts that come with the program (SIL OFL 1.1), each in its
        folder with its license: Selawik (Microsoft, the measures of Segoe UI),
        Carlito (the measures of Calibri) and Anton (titles). The licenses go

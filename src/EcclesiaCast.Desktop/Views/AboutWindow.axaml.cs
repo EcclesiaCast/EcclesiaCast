@@ -31,6 +31,8 @@ public sealed partial class AboutWindow : Window
 
     private void Donate_Click(object? sender, RoutedEventArgs e) => OpenLink(AppInfo.DonateUrl);
 
+    private async void Licenses_Click(object? sender, RoutedEventArgs e) => await new LicensesWindow().ShowDialog(this);
+
     private void Close_Click(object? sender, RoutedEventArgs e) => Close();
 
     private void OpenLink(string url)

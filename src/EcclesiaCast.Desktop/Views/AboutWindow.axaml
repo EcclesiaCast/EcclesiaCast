@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.AboutWindow"
         Title="Acerca de EcclesiaCast"
         Width="460" SizeToContent="Height"
@@ -47,6 +48,9 @@
             <HyperlinkButton Name="DonateLink" Classes="inline" Content="colaborar con EcclesiaCast"
                              Click="Donate_Click"/>
         </StackPanel>
+
+        <HyperlinkButton Name="LicensesLink" Classes="inline" Content="{t:T Licencias.Boton}"
+                         Margin="0,6,0,0" Click="Licenses_Click"/>
 
         <Button Name="CloseButton" Content="Cerrar" Theme="{StaticResource AccentButton}" IsDefault="True" IsCancel="True"
                 HorizontalAlignment="Right" Padding="22,8" Margin="0,18,0,0" Click="Close_Click"/>

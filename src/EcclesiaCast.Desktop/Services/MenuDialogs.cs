@@ -14,5 +14,7 @@ public sealed class MenuDialogs(IShell shell, ISettingsStore settings)
     public void ShowAbout(bool firstRun = false) =>
         Modal.Run(new AboutWindow(shell, AppInfo.Version, firstRun));
 
+    public void ShowMissingOnMac() => Modal.Run(new MissingOnMacWindow(AppInfo.Version));
+
     public void ShowTransitions() => Modal.Run(new TransitionsWindow(settings));
 }

@@ -76,6 +76,13 @@ public sealed partial class ScreenBenchTests
         DrawWindow(new AboutWindow(new RecordingShell(), "1.5.0", firstRun), name);
 
     [AvaloniaFact]
+    public void What_is_missing_on_a_Mac_is_drawn() =>
+        DrawWindow(new MissingOnMacWindow("1.7.0"), "que-falta-en-mac");
+
+    [AvaloniaFact]
+    public void The_licenses_are_drawn() => DrawWindow(new LicensesWindow(), "licencias");
+
+    [AvaloniaFact]
     public void The_transitions_are_drawn() =>
         DrawWindow(new TransitionsWindow(new MemorySettings()), "transiciones");
 
