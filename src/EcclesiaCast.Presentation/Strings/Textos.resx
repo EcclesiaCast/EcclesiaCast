@@ -1097,7 +1097,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <comment>Title of the window.</comment>
   </data>
   <data name="Falta.Intro" xml:space="preserve">
-    <value>La versión de Mac está en beta y todavía no hace todo lo que hace la de Windows. Esto es lo que falta. Lo que no está en la lista funciona.</value>
+    <value>La versión de Mac está en beta y todavía no hace todo lo que hace la de Windows. Esto es lo que falta. La lista se va achicando con las versiones nuevas.</value>
   </data>
   <data name="Falta.Version" xml:space="preserve">
     <value>Versión {0}</value>
