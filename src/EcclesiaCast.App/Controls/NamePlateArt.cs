@@ -269,7 +269,7 @@ public static class NamePlateArt
 
             var row = Row();
             row.Children.Add(words);
-            if (Qr(plate.Link) is { } qr)
+            if (Qr(plate.QrLink) is { } qr)
             {
                 qr.Margin = new Thickness(46, 0, 0, 0);
                 row.Children.Add(qr);
