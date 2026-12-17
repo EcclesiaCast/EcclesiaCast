@@ -7,6 +7,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- La guía de uso, la política de privacidad y el README explican la versión de Mac: cómo
+  instalarla, qué teclas cambian, qué todavía no tiene y cómo pasar la biblioteca desde la PC.
 - Web: guía «Cómo abrirlo en Mac» (ecclesiacast.org/mac.html): el .dmg, arrastrarlo a
   Aplicaciones, «Abrir igualmente» la primera vez y qué hacer si no se actualiza.
 - Web: el botón de descargar elige según la computadora (instalador en Windows, .dmg en

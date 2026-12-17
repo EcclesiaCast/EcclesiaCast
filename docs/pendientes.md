@@ -287,7 +287,18 @@ más adelante.
   pueda traer las Biblias que ya tiene en e-Sword. Ojo: muchas de esas versiones tienen derechos
   de autor, así que **no se ofrecen para bajar** en «Bajar Biblias»; sólo las importa cada uno
   con su archivo, como pasa hoy con el JSON y el XML.
-- **Versión para Mac** (la piden en Instagram; Alexis quiere hacerla,
+- **Versión para Mac: estado al 17/12/2026.** Tandas 1 a 27 hechas ([plan-mac.md](plan-mac.md)).
+  Antes de publicar la beta:
+  - Probarla en una Mac de verdad (plan, sección 7.3): abrir el `.dmg`, el ícono, el proyector,
+    PDF, yt-dlp bajando un video y la actualización entre dos versiones publicadas. Capturas de
+    «Abrir igualmente» para `mac.html`.
+  - **La Mac no puede restaurar una copia `.ecbackup` de Windows 1.6** (es un zip y la abre como
+    base). Hoy se pasa el `ecclesiacast.db`, como dice la guía. Arreglarlo es parte de «Copias de
+    seguridad» (plan, sección 21).
+  - `THIRD-PARTY-NOTICES.md` y «Licencias de terceros» en «Acerca de» (plan, sección 14).
+  - Ayuda → «Qué falta en Mac» (plan, sección 12).
+  - Lo que la Mac no tiene de la 1.6.x: plan, sección 21.
+- **Versión para Mac, nota inicial** (la piden en Instagram; Alexis quiere hacerla,
   14/11/2026). **El plan completo está en [plan-mac.md](plan-mac.md)**
   (15/11/2026), con las decisiones de Alexis en su sección 19 y los encargos
   en `plan-mac-1.md` a `plan-mac-8.md`. Estado (17/11): el prototipo
