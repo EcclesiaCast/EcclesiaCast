@@ -334,7 +334,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   La versión anterior no se borra hasta que la nueva está completa, y antes se guarda una copia
   de la biblioteca. Nunca aparece sola mientras se proyecta, y se puede saltear una versión. Si
   el programa está abierto desde el `.dmg` o desde Descargas, o tu usuario no puede escribir en
-  Aplicaciones, lo explica y te manda a la guía o a la página de descarga.
+  Aplicaciones, lo explica y te manda a la guía o a la página de descarga. Si cancelás la
+  descarga, aunque sea en el último segundo, no queda nada esperando para el cierre.
 
 ## [1.5.0] - 2026-11-26
 

@@ -168,6 +168,15 @@ public sealed class MacUpdateInstaller(
             throw UpdateException.NotValid($"El programa descargado dice ser la versión «{inside}» y tendría que ser la {expected}");
         }
 
+        // «Cancelar» pressed while codesign was ending: it finished, but the
+        // operator said no, and a version left here would go in when the
+        // program closes.
+        if (cancellation.IsCancellationRequested)
+        {
+            TryDeleteFolder(folder);
+            cancellation.ThrowIfCancellationRequested();
+        }
+
         return app;
     }
 

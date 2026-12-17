@@ -25,7 +25,8 @@ public class MacUpdateInstallerTests : IDisposable
     /// «ditto -x -k» leaves an EcclesiaCast.app with <paramref name="version"/>
     /// in its Info.plist; codesign says what it is told.
     /// </summary>
-    private sealed class FakeCommands(List<string> log, string version = "1.0.1", bool signed = true, int dittoExit = 0, int apps = 1)
+    private sealed class FakeCommands(
+        List<string> log, string version = "1.0.1", bool signed = true, int dittoExit = 0, int apps = 1, Action? whileSigning = null)
         : ICommandRunner
     {
         public Task<CommandResult> RunAsync(string program, IReadOnlyList<string> arguments, CancellationToken cancellation)
@@ -43,6 +44,7 @@ public class MacUpdateInstallerTests : IDisposable
                 return Task.FromResult(new CommandResult(dittoExit, dittoExit == 0 ? "" : "ditto: roto"));
             }
 
+            whileSigning?.Invoke();
             return Task.FromResult(new CommandResult(signed ? 0 : 1, signed ? "" : "invalid signature"));
         }
 
@@ -94,6 +96,20 @@ public class MacUpdateInstallerTests : IDisposable
             backup ?? (version => _log.Add($"backup {version}")),
             Path.Combine(_folder, "actualizacion"),
             Path.Combine(_folder, "logs", "actualizacion-mac.log"));
+    }
+
+    [Fact]
+    public async Task A_cancel_that_arrives_as_codesign_ends_leaves_no_version_ready()
+    {
+        using var cancel = new CancellationTokenSource();
+        var installer = Build(new FakeCommands(_log, whileSigning: cancel.Cancel));
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(
+            () => installer.PrepareAsync(Offer(), null, cancel.Token));
+
+        // Nothing waits to go in when the program closes.
+        Assert.False(Directory.Exists(installer.UnpackFolder));
+        Assert.Empty(Directory.GetFiles(Path.Combine(_folder, "actualizacion"), "*.zip"));
     }
 
     [Fact]
