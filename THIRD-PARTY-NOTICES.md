@@ -35,21 +35,25 @@ archivo están dentro del programa, en
 - **Skia** (dentro de SkiaSharp). © 2011 Google Inc. Licencia BSD de 3
   cláusulas (abajo). Código: <https://github.com/google/skia>. Skia incluye a
   su vez libpng, libjpeg-turbo, libwebp, FreeType, expat y otras; sus avisos
-  están en el archivo `THIRD-PARTY-NOTICES.txt` del paquete
-  `SkiaSharp.NativeAssets.macOS`.
+  completos, tal como los publica SkiaSharp, están en
+  `SkiaSharp-HarfBuzz-avisos.txt`.
 - **HarfBuzz** (dentro de HarfBuzzSharp). © Google, Mozilla, Red Hat,
   Codethink, Nokia, Behdad Esfahbod, David Turner, Werner Lemberg y otros.
   Licencia «Old MIT» (abajo). Código: <https://github.com/harfbuzz/harfbuzz>
 
 ## Programa y datos
 
-- **.NET 10** (el motor que va dentro del programa, con `System.Drawing.Common`
-  y las bibliotecas `Microsoft.*`). © .NET Foundation and Contributors. MIT.
-  Código: <https://github.com/dotnet/runtime>. Sus avisos de terceros:
-  <https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT>
-- **Entity Framework Core** y **Microsoft.Data.Sqlite** 10.0, y
-  **Microsoft.Extensions.DependencyInjection** 10.0. © Microsoft Corporation.
-  MIT. Código: <https://github.com/dotnet/efcore>
+- **.NET 10** (el motor que va dentro del programa) y
+  **Microsoft.Extensions.DependencyInjection** 10.0, con las otras
+  `Microsoft.Extensions` que vienen con ella y con Entity Framework Core
+  (`Logging`, `Caching`, `Options`...). © .NET Foundation and Contributors.
+  MIT. Código: <https://github.com/dotnet/runtime>. Lo que .NET lleva de otros
+  proyectos (zlib, Brotli y más) está en `dotnet-avisos.txt`.
+- **System.Drawing.Common 6.0** y **Microsoft.Win32.SystemEvents 6.0** (vienen
+  con QRCoder). © .NET Foundation and Contributors. MIT. Código:
+  <https://github.com/dotnet/runtime>
+- **Entity Framework Core** y **Microsoft.Data.Sqlite** 10.0.
+  © .NET Foundation and Contributors. MIT. Código: <https://github.com/dotnet/efcore>
 - **SQLitePCLRaw 2.1.14**. © 2014-2024 SourceGear, LLC. Apache 2.0
   (`Apache-2.0.txt`). Código: <https://github.com/ericsink/SQLitePCL.raw>
 - **SQLite** (la base de datos). Dominio público. <https://sqlite.org>

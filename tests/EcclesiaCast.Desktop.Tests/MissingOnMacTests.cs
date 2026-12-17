@@ -89,6 +89,31 @@ public sealed class MissingOnMacTests
         Assert.Contains("yt-dlp", notices);
     }
 
+    /// <summary>
+    /// Every license file the notices name («`Apache-2.0.txt`») is in
+    /// mac/licencias and bundle.sh copies it into Contents/Resources/licencias.
+    /// </summary>
+    [Fact]
+    public void Every_license_file_the_notices_name_goes_in_the_app()
+    {
+        var root = RepoRoot();
+        var mac = Path.Combine(root, "src", "EcclesiaCast.Desktop", "mac");
+        var bundle = File.ReadAllText(Path.Combine(mac, "bundle.sh"));
+        var named = Regex.Matches(LicensesWindow.Notices(), @"`([\w.-]+\.(?:txt|md))`")
+            .Select(m => m.Groups[1].Value)
+            // The fonts, the Bibles and the backgrounds carry theirs in their own folders.
+            .Where(name => name is not "OFL.txt" and not "LICENCIAS.md" and not "LICENCIA.md")
+            .Distinct()
+            .ToList();
+
+        Assert.Contains("Apache-2.0.txt", named);
+        foreach (var name in named)
+        {
+            Assert.True(File.Exists(Path.Combine(mac, "licencias", name)), $"Falta mac/licencias/{name}");
+            Assert.Contains($"licencias/{name}", bundle);
+        }
+    }
+
     private static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
