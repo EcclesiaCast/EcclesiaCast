@@ -66,8 +66,20 @@ codesign --verify --deep --strict "$INCOMING" || give_up "la firma de la copia n
 xattr -dr com.apple.quarantine "$INCOMING" 2>/dev/null || true
 
 # Opened again by hand while the copy was being made: a program in use is
-# not moved from under it. The new version goes in next time.
-if pgrep -f "$TARGET/Contents/MacOS/" >/dev/null 2>&1; then
+# not moved from under it. The new version goes in next time. The path is
+# compared as plain text (a search by pattern would read the dots and the
+# parentheses as signs of the pattern, and a folder like
+# «EcclesiaCast (1).app» would never match).
+in_use() {
+  ps -axww -o command= | (
+    while IFS= read -r line; do
+      case "$line" in "$TARGET"/Contents/MacOS/*) exit 0 ;; esac
+    done
+    exit 1
+  )
+}
+
+if in_use; then
   REOPEN=0
   give_up "el programa se volvió a abrir mientras se preparaba el cambio"
 fi

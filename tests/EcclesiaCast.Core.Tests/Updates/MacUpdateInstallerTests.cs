@@ -272,7 +272,10 @@ public class MacUpdateInstallerTests : IDisposable
         var waits = At("while kill -0 \"$PID\"");
         var copies = At("ditto \"$NEW\" \"$INCOMING\"");
         var checks = At("codesign --verify --deep --strict \"$INCOMING\"");
-        var notReopened = At("pgrep -f \"$TARGET/Contents/MacOS/\"");
+        // As plain text: «EcclesiaCast (1).app» is not a pattern.
+        Assert.DoesNotContain("pgrep", script);
+        Assert.Contains("case \"$line\" in \"$TARGET\"/Contents/MacOS/*)", script);
+        var notReopened = At("if in_use; then");
         var setsAside = At("mv \"$TARGET\" \"$PREVIOUS\"");
         var putsInPlace = At("mv \"$INCOMING\" \"$TARGET\"");
         var deletesOld = script.LastIndexOf("rm -rf \"$PREVIOUS\"", StringComparison.Ordinal);
