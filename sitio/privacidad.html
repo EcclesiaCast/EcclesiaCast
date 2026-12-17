@@ -63,6 +63,20 @@
 
   <p>El <strong>control remoto</strong> y la <strong>salida para OBS o vMix</strong> no salen a internet: abren una dirección dentro de tu red local, protegida con un PIN, y sólo mientras los tengas prendidos.</p>
 
+  <div data-con-mac hidden>
+    <h2 id="en-mac">En Mac (beta)</h2>
+    <p>Vale todo lo de arriba, con estas diferencias:</p>
+    <ul>
+      <li>Tus datos y el registro de errores quedan en <code>~/Library/Application Support/EcclesiaCast</code>.</li>
+      <li><strong>No usa el micrófono ni graba la pantalla:</strong> todavía no tiene «Seguir la canción» ni «Proyectar otra ventana».</li>
+      <li>No abre páginas web ni inicia sesión en YouTube: los videos y audios se bajan con yt-dlp y deno, que el programa descarga de GitHub.</li>
+      <li>No usa WebView2.</li>
+      <li>Al actualizar, baja el <code>.zip</code> de la versión nueva desde GitHub.</li>
+      <li>No hay instalador que pregunte por la cuenta anónima: se apaga en <strong>Ajustes → Actualizaciones</strong>.</li>
+      <li>El resumen de uso de los comentarios, si lo adjuntás, lleva la versión de macOS y, de la computadora, sólo la cantidad de núcleos y la memoria.</li>
+    </ul>
+  </div>
+
   <p>Cada uno de esos sitios tiene su propia política de privacidad: <a href="https://policies.google.com/privacy">Google y YouTube</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://privacy.microsoft.com">Microsoft</a>, <a href="https://www.musica.com">musica.com</a> y <a href="https://lrclib.net">lrclib.net</a>.</p>
 
   <h2>El aviso al cerrar es temporal</h2>

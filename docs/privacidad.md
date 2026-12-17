@@ -4,7 +4,8 @@ EcclesiaCast **no tiene cuentas y no manda nada tuyo a nadie**. Lo único que
 cuenta por su cuenta es **cuántas instalaciones se usan**, de forma anónima y
 con un interruptor para apagarlo (está en la tabla). Todo lo tuyo (canciones, Biblias, medios, playlists, temas y
 ajustes) queda en tu PC, en `%APPDATA%\EcclesiaCast`, y el registro de errores
-también (`%APPDATA%\EcclesiaCast\logs`).
+también (`%APPDATA%\EcclesiaCast\logs`). Lo que cambia en una Mac está
+[más abajo](#en-mac-beta).
 
 El programa se conecta a internet **sólo cuando usás una función que lo
 necesita** (y una vez por día: al abrirlo, para saber si hay una versión
@@ -43,6 +44,23 @@ que no quieras mostrar (el correo, las notificaciones).
 El **control remoto** y la **salida para OBS o vMix** no salen a internet:
 abren una dirección dentro de tu red local, protegida con un PIN, y sólo
 mientras los tengas prendidos.
+
+## En Mac (beta)
+
+Vale todo lo de arriba, con estas diferencias:
+
+- Tus datos y el registro de errores quedan en
+  `~/Library/Application Support/EcclesiaCast`.
+- **No usa el micrófono ni graba la pantalla:** todavía no tiene «Seguir la
+  canción» ni «Proyectar otra ventana».
+- No abre páginas web ni inicia sesión en YouTube: los videos y audios se bajan
+  con yt-dlp y deno, que el programa descarga de GitHub.
+- No usa WebView2.
+- Al actualizar, baja el `.zip` de la versión nueva desde GitHub.
+- No hay instalador que pregunte por la cuenta anónima: se apaga en
+  **Ajustes → Actualizaciones**.
+- El resumen de uso de los comentarios, si lo adjuntás, lleva la versión de
+  macOS y, de la computadora, sólo la cantidad de núcleos y la memoria.
 
 Cada uno de esos sitios tiene su propia política de privacidad:
 [Google y YouTube](https://policies.google.com/privacy),
