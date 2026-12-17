@@ -14,6 +14,14 @@
 
   var hayMac = /\.dmg$/.test(MAC.url);
 
+  // En GoatCounter las descargas se cuentan por sistema («descargar-windows»,
+  // que ya viene en el HTML, y ésta): el total es la suma de las dos.
+  var cuentaMac = 'data-goatcounter-click="descargar-mac-chip-apple" data-goatcounter-title="Descargar para Mac (chip Apple)"';
+  var contarMac = function (a) {
+    a.setAttribute('data-goatcounter-click', 'descargar-mac-chip-apple');
+    a.setAttribute('data-goatcounter-title', 'Descargar para Mac (chip Apple)');
+  };
+
   var todos = function (selector, hacer) {
     Array.prototype.forEach.call(document.querySelectorAll(selector), hacer);
   };
@@ -22,7 +30,7 @@
   if (hayMac) {
     todos('[data-con-mac]', function (el) { el.hidden = false; });
     todos('[data-sin-mac]', function (el) { el.hidden = true; });
-    todos('a[data-mac-descarga]', function (a) { a.href = MAC.url; });
+    todos('a[data-mac-descarga]', function (a) { a.href = MAC.url; contarMac(a); });
   }
 
   var ua = navigator.userAgent;
@@ -36,7 +44,11 @@
   var datos = document.querySelector('.descarga-datos');
 
   if (!esCelular) {
-    if (hayMac) (esMac ? paraMac : ofrecerMac)();
+    if (hayMac) {
+      (esMac ? paraMac : ofrecerMac)();
+      // Si GoatCounter ya había cargado, que también cuente los enlaces nuevos.
+      if (window.goatcounter && window.goatcounter.bind_events) window.goatcounter.bind_events();
+    }
     return;
   }
   if (typeof HTMLDialogElement !== 'function') return;
@@ -65,22 +77,26 @@
   }
 
   function ofrecerMac() {
-    enlaceAlOtro('¿Tenés una Mac? <a href="' + MAC.url + '">Descargar para Mac (beta)</a>');
+    enlaceAlOtro('¿Tenés una Mac? <a href="' + MAC.url + '" ' + cuentaMac + '>Descargar para Mac (beta)</a>');
   }
 
   function paraMac() {
     Array.prototype.forEach.call(botones, function (b) {
       b.href = MAC.url;
+      contarMac(b);
       if (b.classList.contains('boton-grande')) rotular(b, 'Descargar para Mac (beta)');
     });
     if (datos) {
       datos.textContent = 'Versión ' + MAC.version + ' · ' + MAC.size + ' · Mac con chip Apple · macOS 15 o más nuevo';
     }
-    enlaceAlOtro('<a href="mac.html">Cómo abrirlo la primera vez</a> · <a href="' + windows + '">Descargar para Windows</a>');
+    enlaceAlOtro('<a href="mac.html" data-goatcounter-click="guia-abrir-en-mac" data-goatcounter-title="Guía para abrirlo en Mac">Cómo abrirlo la primera vez</a> · ' +
+      '<a href="' + windows + '" data-goatcounter-click="descargar-windows" data-goatcounter-title="Descargar para Windows">Descargar para Windows</a>');
     var ayuda = document.querySelector('.beta a[href="#instalar"]');
     if (ayuda) {
       ayuda.href = 'mac.html';
       ayuda.textContent = '¿La Mac no te deja abrirlo? Te mostramos cómo →';
+      ayuda.setAttribute('data-goatcounter-click', 'guia-abrir-en-mac');
+      ayuda.setAttribute('data-goatcounter-title', 'Guía para abrirlo en Mac');
     }
   }
 
