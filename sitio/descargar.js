@@ -1,28 +1,108 @@
-// EcclesiaCast: en el celular el instalador de Windows no sirve, así que los
-// botones de descargar abren un cartel para mandarse el enlace y bajarlo en
-// la compu. Cada opción se cuenta aparte en GoatCounter, para separar las
-// descargas reales («descargar») de los que se lo mandan para después.
+// EcclesiaCast: los botones de descargar eligen según la computadora. En
+// Windows (y en Linux) bajan el instalador; en una Mac, el .dmg; siempre con un
+// enlace al otro sistema. En el celular no se instala nada: abren un cartel para
+// mandarse el enlace y bajarlo en la compu. Cada opción se cuenta aparte en
+// GoatCounter, para separar las descargas reales de los que se lo mandan para
+// después.
 (function () {
   'use strict';
+
+  // La versión de Mac más nueva. Lo completa .github/scripts/datos-del-sitio.py
+  // al publicar la web. Mientras no haya ninguna queda vacío y la web no la
+  // menciona.
+  var MAC = { url: '', version: '', size: '' };
+
+  var hayMac = /\.dmg$/.test(MAC.url);
+
+  var todos = function (selector, hacer) {
+    Array.prototype.forEach.call(document.querySelectorAll(selector), hacer);
+  };
+
+  // Lo que cambia según haya o no versión de Mac, y el botón de la guía.
+  if (hayMac) {
+    todos('[data-con-mac]', function (el) { el.hidden = false; });
+    todos('[data-sin-mac]', function (el) { el.hidden = true; });
+    todos('a[data-mac-descarga]', function (a) { a.href = MAC.url; });
+  }
 
   var ua = navigator.userAgent;
   var esCelular = /Android|iPhone|iPad|iPod/i.test(ua) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!esCelular || typeof HTMLDialogElement !== 'function') return;
+  var esMac = !esCelular && /Mac/.test(navigator.platform);
 
   var botones = document.querySelectorAll('a[data-release="url"]');
   if (!botones.length) return;
+  var windows = botones[0].getAttribute('href');
+  var datos = document.querySelector('.descarga-datos');
+
+  if (!esCelular) {
+    if (hayMac) (esMac ? paraMac : ofrecerMac)();
+    return;
+  }
+  if (typeof HTMLDialogElement !== 'function') return;
+
+  // ---------- Computadoras ----------
+
+  // Cambia el texto de un botón sin tocar su dibujo.
+  function rotular(boton, texto) {
+    var nodos = boton.childNodes;
+    for (var i = nodos.length - 1; i >= 0; i--) {
+      if (nodos[i].nodeType === 3 && nodos[i].textContent.trim()) {
+        nodos[i].textContent = ' ' + texto + ' ';
+        return;
+      }
+    }
+  }
+
+  // Debajo de cada botón grande, el enlace al otro sistema.
+  function enlaceAlOtro(html) {
+    todos('a.boton-grande[data-release="url"]', function (b) {
+      var linea = document.createElement('p');
+      linea.className = 'otro-sistema';
+      linea.innerHTML = html;
+      b.parentNode.appendChild(linea);
+    });
+  }
+
+  function ofrecerMac() {
+    enlaceAlOtro('¿Tenés una Mac? <a href="' + MAC.url + '">Descargar para Mac (beta)</a>');
+  }
+
+  function paraMac() {
+    Array.prototype.forEach.call(botones, function (b) {
+      b.href = MAC.url;
+      if (b.classList.contains('boton-grande')) rotular(b, 'Descargar para Mac (beta)');
+    });
+    if (datos) {
+      datos.textContent = 'Versión ' + MAC.version + ' · ' + MAC.size + ' · Mac con chip Apple · macOS 15 o más nuevo';
+    }
+    enlaceAlOtro('<a href="mac.html">Cómo abrirlo la primera vez</a> · <a href="' + windows + '">Descargar para Windows</a>');
+    var ayuda = document.querySelector('.beta a[href="#instalar"]');
+    if (ayuda) {
+      ayuda.href = 'mac.html';
+      ayuda.textContent = '¿La Mac no te deja abrirlo? Te mostramos cómo →';
+    }
+  }
+
+  // ---------- Celular ----------
 
   // ?ref=celular: cuando lo abra en la compu, el contador muestra que llegó así.
   var enlace = 'https://ecclesiacast.org/?ref=celular';
   var datoTamano = document.querySelector('[data-release="size"]');
   var tamano = datoTamano ? datoTamano.textContent.trim() : '';
-  var mensaje ='EcclesiaCast, el programa gratis para proyectar en la iglesia. Bajalo en la compu (Windows): ' + enlace;
+  var sistemas = hayMac ? 'Windows o Mac' : 'Windows';
+  var mensaje ='EcclesiaCast, el programa gratis para proyectar en la iglesia. Bajalo en la compu (' + sistemas + '): ' + enlace;
 
   function contar(ruta, titulo) {
     if (window.goatcounter && window.goatcounter.count)
       window.goatcounter.count({ path: ruta, title: titulo, event: true });
   }
+
+  // Lo que se puede bajar en el celular para pasarlo con un cable o un pendrive.
+  var bajarAca = hayMac
+    ? '<a class="cartel-bajar-aca" href="' + windows + '">El instalador de Windows' + (tamano ? ' (' + tamano + ')' : '') + '</a> · ' +
+      '<a class="cartel-bajar-mac" href="' + MAC.url + '">El de Mac (' + MAC.size + ')</a>'
+    : '<a class="cartel-bajar-aca" href="' + windows + '">Bajar el instalador acá' + (tamano ? ' (' + tamano + ')' : '') + '</a>';
 
   var cartel = document.createElement('dialog');
   cartel.className = 'cartel-celular';
@@ -32,7 +112,7 @@
       '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
     '</button></form>' +
     '<h2 id="cartel-celular-titulo">Bajalo en la compu</h2>' +
-    '<p>EcclesiaCast es un programa para Windows: en el celular no se instala. Mandate el enlace y abrilo en la compu de la iglesia.</p>' +
+    '<p>EcclesiaCast es un programa para ' + (hayMac ? 'la compu (Windows o Mac)' : 'Windows') + ': en el celular no se instala. Mandate el enlace y abrilo en la compu de la iglesia.</p>' +
     '<a class="boton boton-grande cartel-whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(mensaje) + '">' +
       '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>' +
       'Mandar por WhatsApp</a>' +
@@ -44,13 +124,15 @@
       '<button type="button" class="boton boton-hueco cartel-copiar">Copiar enlace</button>' +
     '</div>' +
     '<input class="cartel-enlace" type="text" readonly value="' + enlace + '" aria-label="Enlace para abrir en la compu">' +
-    '<p class="cartel-aca">¿Preferís bajarlo en el celular y pasarlo a la compu con un cable o un pendrive? ' +
-      '<a class="cartel-bajar-aca" href="' + botones[0].href + '">Bajar el instalador acá' +
-      (tamano ? ' (' + tamano + ')' : '') + '</a></p>';
+    '<p class="cartel-aca">¿Preferís bajarlo en el celular y pasarlo a la compu con un cable o un pendrive? ' + bajarAca + '</p>';
   document.body.appendChild(cartel);
 
   cartel.querySelector('.cartel-bajar-aca').addEventListener('click', function () {
     contar('descargar-en-celular', 'Bajó el instalador en el celular');
+  });
+  var bajarMac = cartel.querySelector('.cartel-bajar-mac');
+  if (bajarMac) bajarMac.addEventListener('click', function () {
+    contar('descargar-en-celular-mac', 'Bajó el .dmg de Mac en el celular');
   });
 
   cartel.querySelector('.cartel-whatsapp').addEventListener('click', function () {
@@ -97,13 +179,7 @@
       // La flecha de bajar pasa a ser el avión de enviar.
       var dibujo = b.querySelector('svg');
       if (dibujo) dibujo.innerHTML = '<path d="M20.5 3.5 10 14M20.5 3.5 14 20.5l-4-6.5-6.5-4 17-6.5Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
-      var nodos = b.childNodes;
-      for (var i = nodos.length - 1; i >= 0; i--) {
-        if (nodos[i].nodeType === 3 && nodos[i].textContent.trim()) {
-          nodos[i].textContent = ' Mandármelo a la compu ';
-          break;
-        }
-      }
+      rotular(b, 'Mandármelo a la compu');
     }
     b.addEventListener('click', function (e) {
       e.preventDefault();
@@ -111,6 +187,5 @@
     });
   });
 
-  var datos = document.querySelector('.descarga-datos');
-  if (datos) datos.textContent = 'Es para Windows 10 y 11: te mandás el enlace y lo bajás en la compu.';
+  if (datos) datos.textContent = 'Es para ' + (hayMac ? 'Windows y Mac' : 'Windows 10 y 11') + ': te mandás el enlace y lo bajás en la compu.';
 })();

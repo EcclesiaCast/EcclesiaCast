@@ -7,6 +7,10 @@ before uploading sitio/; locally it needs no token for a public repository.
 
 The HTML marks what to fill with data-release="url|version|size|sha". If no
 installer is found, the files are left as they are.
+
+The newest Mac .dmg goes into the MAC line of sitio/descargar.js, which picks
+the download by the visitor's system. While no release has one, that line stays
+empty and the site does not mention the Mac.
 """
 
 import json
@@ -20,7 +24,7 @@ REPO = "EcclesiaCast/EcclesiaCast"
 SITE = pathlib.Path(__file__).resolve().parents[2] / "sitio"
 
 
-def newest_installer():
+def published_releases():
     request = urllib.request.Request(
         f"https://api.github.com/repos/{REPO}/releases?per_page=20",
         headers={"Accept": "application/vnd.github+json"},
@@ -30,12 +34,13 @@ def newest_installer():
         request.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(request, timeout=30) as response:
         releases = json.load(response)
+    return [r for r in releases if not r.get("draft")]  # newest first
 
-    for release in releases:  # newest first
-        if release.get("draft"):
-            continue
+
+def newest_asset(releases, suffix):
+    for release in releases:
         for asset in release.get("assets", []):
-            if asset["name"].lower().endswith("-setup.exe"):
+            if asset["name"].lower().endswith(suffix):
                 digest = asset.get("digest") or ""
                 return {
                     "url": asset["browser_download_url"],
@@ -59,8 +64,25 @@ def fill(html, data):
     return html
 
 
+def fill_mac(script, data):
+    values = {key: data[key] for key in ("url", "version", "size")} if data else {"url": "", "version": "", "size": ""}
+    line = "var MAC = { " + ", ".join(f"{k}: {json.dumps(v)}" for k, v in values.items()) + " };"
+    return re.sub(r"var MAC = \{[^}]*\};", lambda m: line, script)
+
+
 def main():
-    data = newest_installer()
+    releases = published_releases()
+
+    mac = newest_asset(releases, "-mac-chip-apple.dmg")
+    print(f"Mac: {mac['version']}, {mac['size']}, {mac['url']}" if mac else "Mac: todavía no hay ningún .dmg publicado.")
+    script = SITE / "descargar.js"
+    text = script.read_text(encoding="utf-8")
+    new = fill_mac(text, mac)
+    if new != text:
+        script.write_text(new, encoding="utf-8", newline="\n")
+        print("  actualizado descargar.js")
+
+    data = newest_asset(releases, "-setup.exe")
     if data is None:
         print("No hay ningún instalador publicado: el sitio queda como está.")
         return 0

@@ -222,6 +222,10 @@ kbd { border: 1px solid var(--linea); border-bottom-width: 2px; }
 .descarga-datos { margin: .7rem 0 0; font-size: .95rem; color: #A9B8CF; }
 .beta { font-size: .98rem; color: #B9C6DA; margin-bottom: .4em; max-width: 36em; }
 .beta a { color: var(--oro-claro); }
+/* El enlace al otro sistema, debajo de cada botón grande (descargar.js) */
+.otro-sistema { margin: .5rem 0 0; font-size: .95rem; color: #A9B8CF; }
+.otro-sistema a, .cierre .otro-sistema a { color: var(--oro-claro); }
+.cierre p.otro-sistema { font-family: var(--letra); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: .98rem; line-height: 1.5; margin: 1rem 0 0; }
 
 /* Entrada: cada línea del título sube desde abajo, una tras otra */
 .js .portada h1 .linea > span { animation: sube 1s var(--salida) both; }
