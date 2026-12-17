@@ -183,6 +183,12 @@ Salida para OBS o vMix…** el link para otra PC está en letra gris chica, sin 
   ejemplo, un fondo para las estrofas y otro para el coro, que se ponga solo al pasar. Hoy el fondo
   propio es uno solo para toda la canción.
 
+- [ ] **Tanda X — Anuncios con QR** (pedido de Alexis en la 1.7.0-prueba.1 y .2, extra 4).
+  **Decidido el 17/12/2026: va como plantilla de Sermones**, no como un apartado propio: se reusan
+  la galería de diseños, los fondos, guardar y proyectar. Un QR grande generado por el programa
+  (por ejemplo «Tiempo de ofrendas» con el QR de la iglesia), con diseños listos y QR guardados
+  para volver a usarlos. Si se usa mucho, más adelante puede tener su apartado.
+
 ### A quién avisar cuando salga (respuestas del 17/12/2026)
 
 El repositorio es público: acá no van correos ni usuarios. Los correos están en la hoja de
