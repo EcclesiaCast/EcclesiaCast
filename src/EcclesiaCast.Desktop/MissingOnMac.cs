@@ -24,6 +24,7 @@ internal static class MissingOnMac
             new("PowerPoint", Textos.Falta_PowerPoint_Titulo, Textos.Falta_PowerPoint_Detalle),
             new("Web", Textos.Falta_Web_Titulo, Textos.Falta_Web_Detalle),
             new("Capturar", Textos.Falta_Capturar_Titulo, Textos.Falta_Capturar_Detalle),
+            new("EnVentana", Textos.Falta_EnVentana_Titulo, Textos.Falta_EnVentana_Detalle),
             new("YouTube", Textos.Falta_YouTube_Titulo, Textos.Falta_YouTube_Detalle),
             new("Frase", Textos.Falta_Frase_Titulo, Textos.Falta_Frase_Detalle),
             new("Teclas", Textos.Falta_Teclas_Titulo, Textos.Falta_Teclas_Detalle),

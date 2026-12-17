@@ -8,9 +8,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 ### Versión para Mac (en preparación)
 
 - Ayuda → «Qué falta en Mac»: explica en palabras simples lo que la versión de Mac todavía
-  no hace.
+  no hace, incluida la salida «En una ventana», el botón ▶ YouTube y 🖼 Imágenes.
 - «Acerca de» → «Licencias de terceros»: las bibliotecas libres que lleva la versión de Mac y
-  sus licencias (`THIRD-PARTY-NOTICES.md`, también dentro del `.app`).
+  sus licencias (`THIRD-PARTY-NOTICES.md`, también dentro del `.app`, junto con los avisos
+  completos de Skia, HarfBuzz y .NET).
 - La Mac restaura una copia `.ecbackup` hecha en Windows 1.6 o más nuevo, con sus imágenes,
   videos y música: quedan en la carpeta `medios` y cada medio ya los usa desde ahí. Antes decía
   que no era una copia. Restaura todo en lugar de todo; elegir qué traer o sumar sigue siendo

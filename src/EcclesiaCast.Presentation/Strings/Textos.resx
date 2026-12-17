@@ -1122,7 +1122,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Páginas web</value>
   </data>
   <data name="Falta.Web.Detalle" xml:space="preserve">
-    <value>No está el panel 🌐 para mostrar una página en la pantalla.</value>
+    <value>No está el panel 🌐 para mostrar una página en la pantalla, ni 🖼 Imágenes para buscar imágenes y GIF en internet.</value>
   </data>
   <data name="Falta.Capturar.Titulo" xml:space="preserve">
     <value>Capturar otra ventana</value>
@@ -1130,11 +1130,17 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Falta.Capturar.Detalle" xml:space="preserve">
     <value>No se puede proyectar lo que muestra otro programa.</value>
   </data>
+  <data name="Falta.EnVentana.Titulo" xml:space="preserve">
+    <value>La salida en una ventana</value>
+  </data>
+  <data name="Falta.EnVentana.Detalle" xml:space="preserve">
+    <value>En la lista de pantallas no está «En una ventana», para compartir la imagen por Discord o usar el programa con una sola pantalla.</value>
+  </data>
   <data name="Falta.YouTube.Titulo" xml:space="preserve">
     <value>YouTube en directo</value>
   </data>
   <data name="Falta.YouTube.Detalle" xml:space="preserve">
-    <value>Los videos se bajan y se pasan desde la Mac, pero no se pueden reproducir directo desde YouTube.</value>
+    <value>Los videos se bajan pegando el link y se pasan desde la Mac, pero no se pueden reproducir directo desde YouTube. Tampoco está el botón ▶ YouTube para buscar videos e iniciar sesión dentro del programa.</value>
   </data>
   <data name="Falta.Frase.Titulo" xml:space="preserve">
     <value>Buscar canciones por una frase</value>

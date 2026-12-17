@@ -845,7 +845,7 @@
     <value>[Páĝïñãš ŵëƀ ~~~~]</value>
   </data>
   <data name="Falta.Web.Detalle" xml:space="preserve">
-    <value>[Ñõ ëšţá ëľ pãñëľ 🌐 pãŕã mõšţŕãŕ üñã páĝïñã ëñ ľã pãñţãľľã. ~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñõ ëšţá ëľ pãñëľ 🌐 pãŕã mõšţŕãŕ üñã páĝïñã ëñ ľã pãñţãľľã, ñï 🖼 Ïmáĝëñëš pãŕã ƀüšçãŕ ïmáĝëñëš ý ĜÏF ëñ ïñţëŕñëţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Capturar.Titulo" xml:space="preserve">
     <value>[Çãpţüŕãŕ õţŕã vëñţãñã ~~~~~~~]</value>
@@ -853,11 +853,17 @@
   <data name="Falta.Capturar.Detalle" xml:space="preserve">
     <value>[Ñõ šë püëđë pŕõýëçţãŕ ľõ qüë müëšţŕã õţŕõ pŕõĝŕãmã. ~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Falta.EnVentana.Titulo" xml:space="preserve">
+    <value>[Ľã šãľïđã ëñ üñã vëñţãñã ~~~~~~~~]</value>
+  </data>
+  <data name="Falta.EnVentana.Detalle" xml:space="preserve">
+    <value>[Ëñ ľã ľïšţã đë pãñţãľľãš ñõ ëšţá «Ëñ üñã vëñţãñã», pãŕã çõmpãŕţïŕ ľã ïmãĝëñ põŕ Đïšçõŕđ õ üšãŕ ëľ pŕõĝŕãmã çõñ üñã šõľã pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Falta.YouTube.Titulo" xml:space="preserve">
     <value>[ÝõüŢüƀë ëñ đïŕëçţõ ~~~~~~]</value>
   </data>
   <data name="Falta.YouTube.Detalle" xml:space="preserve">
-    <value>[Ľõš vïđëõš šë ƀãjãñ ý šë pãšãñ đëšđë ľã Mãç, pëŕõ ñõ šë püëđëñ ŕëpŕõđüçïŕ đïŕëçţõ đëšđë ÝõüŢüƀë. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ľõš vïđëõš šë ƀãjãñ pëĝãñđõ ëľ ľïñķ ý šë pãšãñ đëšđë ľã Mãç, pëŕõ ñõ šë püëđëñ ŕëpŕõđüçïŕ đïŕëçţõ đëšđë ÝõüŢüƀë. Ţãmpõçõ ëšţá ëľ ƀõţóñ ▶ ÝõüŢüƀë pãŕã ƀüšçãŕ vïđëõš ë ïñïçïãŕ šëšïóñ đëñţŕõ đëľ pŕõĝŕãmã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Frase.Titulo" xml:space="preserve">
     <value>[Ɓüšçãŕ çãñçïõñëš põŕ üñã fŕãšë ~~~~~~~~~]</value>
