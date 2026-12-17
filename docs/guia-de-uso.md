@@ -1413,17 +1413,24 @@ ventana principal cierra el programa.
 
 ### Copias de seguridad entre Windows y Mac
 
-Una copia guardada en la Mac se puede restaurar en Windows. **Al revés todavía
-no:** la Mac no puede abrir un `.ecbackup` hecho con Windows 1.6 o más nuevo.
-Para pasar tu biblioteca de la PC a la Mac:
+Una copia guardada en la Mac se puede restaurar en Windows, y una hecha en
+Windows se restaura en la Mac. Para pasar tu biblioteca de la PC a la Mac:
 
-1. En la PC, cerrá EcclesiaCast.
-2. Copiá `%APPDATA%\EcclesiaCast\ecclesiacast.db` a un pendrive.
-3. En la Mac, **💾 → Restaurar desde una copia…** y elegí ese archivo. **Reemplaza
-   todo** lo que tengas en la Mac.
+1. En la PC, **💾 → Guardar una copia de la biblioteca…** y marcá los archivos
+   que querés llevar (cada pestaña de medios, los logos, la música y los fondos
+   de los temas). Guardá el `.ecbackup` en un pendrive.
+2. En la Mac, **💾 → Restaurar desde una copia…** y elegí ese archivo. Te dice qué
+   trae y cuántos archivos. **Reemplaza todo** lo que tengas en la Mac.
 
-Los videos, imágenes y audios no van adentro de ese archivo: copiá también tus
-carpetas y usá **Buscar archivos que faltan…**.
+Los archivos que viajaron en la copia quedan en la carpeta `medios`, al lado de
+la biblioteca, y cada medio ya los usa desde ahí. Si dejaste alguno afuera,
+copiá esa carpeta a la Mac y usá **Buscar archivos que faltan…**.
+
+En la Mac la restauración es siempre **todo en lugar de todo**: todavía no
+tiene la pantalla para elegir qué traer, sumar lo de la copia a lo que ya
+tenés ni decidir qué hacer con lo repetido. Eso por ahora se hace en Windows.
+También sirve el archivo `ecclesiacast.db` solo (de
+`%APPDATA%\EcclesiaCast`, con el programa cerrado), pero sin los archivos.
 
 ## Dónde quedan tus datos
 

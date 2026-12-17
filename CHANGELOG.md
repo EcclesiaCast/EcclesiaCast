@@ -7,6 +7,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- La Mac restaura una copia `.ecbackup` hecha en Windows 1.6 o más nuevo, con sus imágenes,
+  videos y música: quedan en la carpeta `medios` y cada medio ya los usa desde ahí. Antes decía
+  que no era una copia. Restaura todo en lugar de todo; elegir qué traer o sumar sigue siendo
+  de Windows.
+- «Buscar archivos que faltan…» en Mac encuentra también los medios que la biblioteca recuerda
+  con una ruta de Windows (`C:\…`).
+
 - La guía de uso, la política de privacidad y el README explican la versión de Mac: cómo
   instalarla, qué teclas cambian, qué todavía no tiene y cómo pasar la biblioteca desde la PC.
 - Web: guía «Cómo abrirlo en Mac» (ecclesiacast.org/mac.html): el .dmg, arrastrarlo a

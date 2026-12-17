@@ -766,6 +766,8 @@ búsqueda y la elección (`Core/Updates`) sirven igual. Cambia el final:
 - **Copias de seguridad:** es el archivo de la base (SQLite), que es igual en
   los dos sistemas. Una copia hecha en Windows **se restaura en Mac y al
   revés**: canciones, Biblias, temas, playlists y ajustes pasan enteros.
+  (Desde la 1.6 el `.ecbackup` de Windows es un zip con la base y los
+  archivos; la Mac lo restaura entero desde el 17/12, ver sección 21.)
 - **Lo que no pasa solo: los medios.** La base guarda la ruta completa de cada
   video, imagen y audio (`C:\Users\…`), y esos archivos no están dentro de la
   copia. Para eso:
@@ -1087,9 +1089,15 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - Copias de seguridad: guardar con archivos, restaurar en parte, sumar, conflictos con vista
   previa (`BackupDialogService`, `BackupExport/Restore/ConflictsWindow`; `BackupDialog` común
   tiene lo de antes y ya trae «Buscar archivos que faltan»). **G**
-  **Urgente (lo encontró la tanda 27):** una copia `.ecbackup` de Windows 1.6 es un zip
-  (`LibraryPackage`) y `BackupDialog.RestoreBackup` la abre como base de datos, así que la Mac
-  dice que no es una copia. Contradice la sección 11.
+  **Arreglado el 17/12 (rama `claude/mac-backup-restore-windows-6f06ba`):** la Mac restaura
+  entera una copia `.ecbackup` de Windows 1.6 (el zip de `LibraryPackage`): saca la base a un
+  temporal para revisarla, dice cuántos archivos trae y usa `LibraryPackage.StageRestore`, que
+  deja los archivos en `medios` y reapunta las rutas. `LibraryPackage.RememberedName` lee el
+  nombre de una ruta `C:\…` también en Mac (antes daba la ruta entera como nombre) y las rutas
+  de Windows cuentan como «archivos que faltan». Prueba: `BackupDialogTests`, con un paquete
+  armado a mano con rutas de Windows. Falta, de este punto: guardar con archivos (en Mac sólo
+  guarda la base), elegir qué traer, sumar, conflictos y una barra de progreso (hoy la Mac
+  restaura sin ventana de espera).
 
 **Pantallas nuevas sin versión Avalonia:**
 

@@ -292,9 +292,6 @@ más adelante.
   - Probarla en una Mac de verdad (plan, sección 7.3): abrir el `.dmg`, el ícono, el proyector,
     PDF, yt-dlp bajando un video y la actualización entre dos versiones publicadas. Capturas de
     «Abrir igualmente» para `mac.html`.
-  - **La Mac no puede restaurar una copia `.ecbackup` de Windows 1.6** (es un zip y la abre como
-    base). Hoy se pasa el `ecclesiacast.db`, como dice la guía. Arreglarlo es parte de «Copias de
-    seguridad» (plan, sección 21).
   - `THIRD-PARTY-NOTICES.md` y «Licencias de terceros» en «Acerca de» (plan, sección 14).
   - Ayuda → «Qué falta en Mac» (plan, sección 12).
   - Lo que la Mac no tiene de la 1.6.x: plan, sección 21.

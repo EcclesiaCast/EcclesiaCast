@@ -640,3 +640,11 @@ iglesia (11:22–12:53): ningún error ni cierre.
       SHA-256 (`AppInfo.BackgroundPackSha256`) y lo agrega; probado en una
       copia de prueba, dos veces seguidas (la segunda dice «Ya tenías todos»).
       Un paquete nuevo = release nuevo + dirección y huella nuevas en `AppInfo`.
+
+## Versión para Mac
+
+- **La Mac no podía restaurar una copia `.ecbackup` de Windows 1.6** (es un zip y la abría como
+  base; lo encontró la tanda 27). **Hecho el 17/12/2026** (rama
+  `claude/mac-backup-restore-windows-6f06ba`): la restaura entera, con sus archivos en `medios` y
+  las rutas reapuntadas. Elegir qué traer, sumar y conflictos siguen sólo en Windows (plan-mac.md,
+  sección 21).
