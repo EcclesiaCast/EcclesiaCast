@@ -167,9 +167,11 @@ Salida para OBS o vMix…** el link para otra PC está en letra gris chica, sin 
 
 ### Pedidos nuevos del formulario (12 al 17/12/2026)
 
-- [ ] **Sermones en OBS con su diseño** (Guatemala, lo mandó dos veces el 17/12): hoy
-  `/salida/sermones` saca sólo el texto con el estilo de la transmisión. Pide la diapositiva tal
-  cual se ve en el proyector, con el fondo y el diseño elegidos en la galería.
+- [ ] **Dirección para OBS con la pantalla completa** (Guatemala, lo mandó dos veces el 17/12; se
+  le prometió para la próxima versión): lo mismo que ve la congregación, con el fondo y el diseño
+  (por ejemplo, los diseños de Sermones), no sólo el texto transparente de `/salida`. Que funcione
+  también con OBS en otra PC. Mientras tanto se le indicó «Captura de pantalla» del monitor del
+  proyector, o «En una ventana» + «Captura de ventana», con OBS en la misma PC.
 - [ ] **Brillo y tinte propios de cada imagen y video** (Keldir, Tierra Fértil, 13/12; se le prometió
   para la próxima versión). Se sacaron de Propiedades el 15/10 (commit `431da3f`), pero
   `MediaItem.Brightness` y `MediaItem.Tint` siguen en la base sin dibujarse. Revivirlos en
