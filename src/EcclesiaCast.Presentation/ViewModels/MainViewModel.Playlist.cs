@@ -207,7 +207,7 @@ public sealed partial class MainViewModel
     /// </summary>
     private BibleReference? DefaultPassageToAdd()
     {
-        var typed = BibleReferenceParser.TryParse(BibleQuery);
+        var typed = ParseReference(BibleQuery);
         if (typed is { VerseStart: int start, VerseEnd: int end } && end > start)
             return typed;
 
@@ -234,7 +234,7 @@ public sealed partial class MainViewModel
         var proposal = DefaultPassageToAdd();
         // Setting the same text again would not refresh the preview (the
         // version may have changed since the box was last open).
-        AddPassageText = proposal is null ? string.Empty : BibleReferenceFormatter.Format(proposal);
+        AddPassageText = proposal is null ? string.Empty : FormatReference(proposal);
         UpdateAddPassagePreview();
         IsAddPassageOpen = true;
     }
@@ -250,7 +250,7 @@ public sealed partial class MainViewModel
             return;
         }
 
-        var reference = BibleReferenceParser.TryParse(AddPassageText);
+        var reference = ParseReference(AddPassageText);
         if (reference is null)
         {
             AddPassageHeading = "No se entiende la cita. Probá con «juan 8 del 5 al 10» o «sal 23».";
@@ -261,7 +261,7 @@ public sealed partial class MainViewModel
         if (version is null)
             return;
 
-        var heading = $"{BibleReferenceFormatter.Format(reference)} · {version.Abbreviation}";
+        var heading = $"{FormatReference(reference)} · {version.Abbreviation}";
         var verses = BibleTextCleaner.ForList(_bibles.GetPassage(version.Id, reference), ShowSelahAndTitles);
         if (verses.Count == 0)
         {
@@ -282,7 +282,7 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void ConfirmAddPassage()
     {
-        var reference = BibleReferenceParser.TryParse(AddPassageText);
+        var reference = ParseReference(AddPassageText);
         if (reference is null || !CanAddPassage)
             return;
 
@@ -328,7 +328,7 @@ public sealed partial class MainViewModel
     /// <summary>A passage's name as the playlist shows it: «Juan 8:5-10 (RVR1960)».</summary>
     private string PassageCaption(BibleReference reference)
     {
-        var bookName = BibleBookCatalog.FindByNumber(reference.BookNumber)?.Name ?? $"Libro {reference.BookNumber}";
+        var bookName = BookName(reference.BookNumber);
         var verses = reference.VerseStart is int vs
             ? reference.VerseEnd is int ve && ve != vs ? $":{vs}-{ve}" : $":{vs}"
             : string.Empty;
@@ -423,9 +423,12 @@ public sealed partial class MainViewModel
         NoteAction(moving.Count == 1
             ? $"Mover el medio «{moving[0].Name}» a la pestaña «{tab}»"
             : $"Mover {moving.Count} medios a la pestaña «{tab}»");
+        // They go to the end of the tab they land in, in the order they had.
+        var next = Core.Media.MediaOrder.Next(_allMedia);
         foreach (var item in moving)
         {
             item.Category = tab;
+            item.SortOrder = next++;
             _media.Update(item);
         }
 
@@ -433,6 +436,41 @@ public sealed partial class MainViewModel
         StatusText = moving.Count == 1
             ? $"«{moving[0].Name}» pasó a la pestaña «{tab}»."
             : $"{moving.Count} medios pasaron a la pestaña «{tab}».";
+    }
+
+    /// <summary>
+    /// Drops cards of the open tab into another place of the same tab (tanda S
+    /// de la 1.6.1). <paramref name="gap"/> counts the cards as the bar shows
+    /// them before the move: 0 is before the first. The new order is saved and
+    /// is the one the carousel «en orden» follows.
+    /// </summary>
+    public void MoveMediaWithinTab(IReadOnlyList<MediaItem> dragged, int gap)
+    {
+        var order = MediaOrder();
+        var moving = dragged.Select(m => m.Id).Where(order.Contains).ToHashSet();
+        if (Core.Media.MediaOrder.Move(order, moving, gap) is not { } reordered)
+            return;
+
+        NoteAction(moving.Count == 1
+            ? string.Format(Textos.Medios_Orden_MoverUno, dragged[0].Name, SelectedMediaTab)
+            : string.Format(Textos.Medios_Orden_MoverVarios, moving.Count, SelectedMediaTab));
+
+        // Only this tab's cards are numbered again; the others keep theirs,
+        // since the order only counts among the cards of one tab.
+        var place = 1;
+        foreach (var id in reordered)
+        {
+            if (_allMedia.FirstOrDefault(m => m.Id == id) is not { } item)
+                continue;
+            item.SortOrder = place++;
+            _media.Update(item);
+        }
+
+        LoadMedia();
+        var first = reordered.ToList().FindIndex(moving.Contains) + 1;
+        StatusText = moving.Count == 1
+            ? string.Format(Textos.Medios_Orden_PasoUno, dragged[0].Name, first, SelectedMediaTab)
+            : string.Format(Textos.Medios_Orden_PasaronVarios, moving.Count, first, SelectedMediaTab);
     }
 
     [RelayCommand]
@@ -555,17 +593,8 @@ public sealed partial class MainViewModel
         switch (item.Type)
         {
             case PlaylistItemType.Song:
-                IsBibleTabActive = false;
-                var song = Songs.FirstOrDefault(s => s.Id == item.SongId);
-
-                // The song list may be filtered by whatever was searched last;
-                // the playlist is what the operator is following now, so drop
-                // the filter rather than report the song as missing.
-                if (song is null && !string.IsNullOrEmpty(SearchText))
-                {
-                    SearchText = string.Empty;
-                    song = Songs.FirstOrDefault(s => s.Id == item.SongId);
-                }
+                SetTabFromNavigation(false);
+                var song = item.SongId is int songId ? FindInLibrary(songId) : null;
 
                 if (song is null)
                 {
@@ -582,7 +611,7 @@ public sealed partial class MainViewModel
                 break;
 
             case PlaylistItemType.BiblePassage:
-                IsBibleTabActive = true;
+                SetTabFromNavigation(true);
                 var option = BibleVersionOptions.FirstOrDefault(o => o.Info.Id == item.BibleVersionId);
                 if (option is not null && PrimaryVersion?.Id != option.Info.Id)
                     SelectSoloVersion(option);
@@ -706,6 +735,7 @@ public sealed partial class MainViewModel
                 GoLiveSlide(PreviewSlideIndex);
             else if (Slides.FirstOrDefault(s => s.JumpTarget is null) is { } first)
                 GoLiveSlide(first.Index);
+            RememberLiveVerse(LiveSlideIndex);
         }
     }
 }

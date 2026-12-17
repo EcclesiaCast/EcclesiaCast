@@ -37,6 +37,22 @@ public enum StageBoxKind
     SectionTimer,
 }
 
+/// <summary>What a box is filled with behind its letters.</summary>
+public enum StageFill
+{
+    /// <summary>Nothing: the stage's own background shows through.</summary>
+    None,
+
+    /// <summary>One colour.</summary>
+    Solid,
+
+    /// <summary>Two colours, from the top of the box to the bottom.</summary>
+    Gradient,
+
+    /// <summary>The colour of the box's own frame.</summary>
+    Border,
+}
+
 public enum StageAlign
 {
     Left,
@@ -78,6 +94,60 @@ public sealed class StageBox
 
     /// <summary>The text of a <see cref="StageBoxKind.FixedText"/> box.</summary>
     public string Text { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Width of the frame around the box, in pixels over the virtual canvas.
+    /// Zero (the default, and what older layouts read as) draws no frame.
+    /// </summary>
+    public double BorderWidth { get; set; }
+
+    /// <summary>Colour of the frame as #RRGGBB.</summary>
+    public string BorderColor { get; set; } = DefaultBorderColor;
+
+    /// <summary>A soft grey that separates the boxes without drawing the eye.</summary>
+    public const string DefaultBorderColor = "#4A5266";
+
+    /// <summary>The width «Poner borde a todos» and a new frame start with.</summary>
+    public const double DefaultBorderWidth = 3;
+
+    /// <summary>Thickest frame the designer allows.</summary>
+    public const double MaxBorderWidth = 30;
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool HasBorder => BorderWidth > 0;
+
+    /// <summary>
+    /// What fills the box behind the letters. <see cref="StageFill.None"/> (the
+    /// default, and what layouts saved before this option read as) leaves the
+    /// box exactly as it was.
+    /// </summary>
+    public StageFill Fill { get; set; } = StageFill.None;
+
+    /// <summary>The solid colour, or the top of the gradient, as #RRGGBB.</summary>
+    public string FillColor { get; set; } = DefaultFillColor;
+
+    /// <summary>The bottom of the gradient as #RRGGBB.</summary>
+    public string FillColor2 { get; set; } = DefaultFillColor2;
+
+    /// <summary>How opaque the fill is, from 0 (nothing) to 1.</summary>
+    public double FillOpacity { get; set; } = 1;
+
+    public const string DefaultFillColor = "#1B2436";
+    public const string DefaultFillColor2 = "#0C1018";
+
+    /// <summary>
+    /// The colours the fill really paints (before opacity): none, one, or the
+    /// two ends of the gradient. «Same as the border» with no border paints
+    /// nothing, because there is no colour to take.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<string> FillColors => Fill switch
+    {
+        StageFill.Solid => [FillColor],
+        StageFill.Gradient => [FillColor, FillColor2],
+        StageFill.Border when HasBorder => [BorderColor],
+        _ => [],
+    };
 
     public StageBox Clone() => (StageBox)MemberwiseClone();
 

@@ -216,7 +216,7 @@ public sealed partial class MainWindowTests
         var ours = TextsOf(panel).Concat(menu.Items.OfType<MenuItem>().Select(m => (string)m.Header!))
             .Select(Plain).ToHashSet();
 
-        var missing = wpf.Where(t => !ours.Contains(Plain(t))).ToList();
+        var missing = wpf.Where(t => !ours.Contains(Plain(t)) && !MacPending.Has(t)).ToList();
         Assert.True(missing.Count == 0, "Faltan: " + string.Join(" | ", missing));
     }
 

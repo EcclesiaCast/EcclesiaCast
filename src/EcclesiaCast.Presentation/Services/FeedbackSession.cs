@@ -36,25 +36,36 @@ public sealed class FeedbackSession
     private readonly string _systemLabel;
     private readonly Func<DateTime> _now;
     private readonly Func<FeedbackMessage, Task<bool>> _send;
+    private readonly Func<ComputerInfo> _readComputer;
     private readonly UsageStats _stats;
     private readonly DateTime _startedAt;
 
     /// <param name="systemLabel">How the usage summary names the line of the system.</param>
     /// <param name="now">The clock (the tests set their own).</param>
     /// <param name="send">How a comment goes out (the tests set their own).</param>
+    /// <param name="readComputer">
+    /// What the computer is made of, for the usage summary; read when the
+    /// window opens. Without it, only what .NET knows on any system.
+    /// </param>
     public FeedbackSession(
         ISettingsStore settings, string dataFolder, string systemLabel = "Windows",
-        Func<DateTime>? now = null, Func<FeedbackMessage, Task<bool>>? send = null)
+        Func<DateTime>? now = null, Func<FeedbackMessage, Task<bool>>? send = null,
+        Func<ComputerInfo>? readComputer = null)
     {
         _settings = settings;
         _dataFolder = dataFolder;
         _systemLabel = systemLabel;
         _now = now ?? (() => DateTime.Now);
         _send = send ?? (message => new FeedbackSender(Client.Value).SendAsync(message));
+        _readComputer = readComputer ?? BasicComputerInfo;
         _stats = new UsageStats(settings, _now);
-        _stats.RecordStart();
+        // The clock first: a start cut short must not count the minutes since year 1.
         _startedAt = _now();
+        _stats.RecordStart();
     }
+
+    /// <summary>The previous run did not end on its own; it goes in the usage summary all session long.</summary>
+    public bool LastRunCrashed { get; set; }
 
     /// <summary>
     /// Set before the program closes itself to update or to restore a copy:
@@ -96,13 +107,19 @@ public sealed class FeedbackSession
     /// <summary>A form ready to be filled, with the usage summary as it would go.</summary>
     public FeedbackViewModel CreateForm(FeedbackReason reason)
     {
-        var errors = RecentErrors.Read(
-            Path.Combine(_dataFolder, "logs"),
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+        var errors = new ErrorJournal(ErrorJournalSink.FilePath(_dataFolder)).Latest();
         var summary = _stats.BuildSummary(
-            AppInfo.Version, RuntimeInformation.OSDescription, SessionMinutes, errors, _systemLabel);
-        return new FeedbackViewModel(_settings, reason, summary, _send);
+            AppInfo.Version, RuntimeInformation.OSDescription, _readComputer(), SessionMinutes,
+            LastRunCrashed, errors, _systemLabel);
+        return new FeedbackViewModel(_settings, reason, summary, _send) { AsksForEmail = AsksForEmail };
     }
+
+    /// <inheritdoc cref="FeedbackViewModel.AsksForEmail"/>
+    public bool AsksForEmail { get; init; }
+
+    /// <summary>What any system tells .NET: the threads and the memory it can use.</summary>
+    private static ComputerInfo BasicComputerInfo() => new(
+        "", Environment.ProcessorCount, GC.GetGCMemoryInfo().TotalAvailableMemoryBytes, [], []);
 
     private static HttpClient CreateClient()
     {

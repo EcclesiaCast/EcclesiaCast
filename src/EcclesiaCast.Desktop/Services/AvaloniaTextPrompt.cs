@@ -32,4 +32,12 @@ public sealed class AvaloniaTextPrompt : ITextPrompt
         Modal.Run(window);
         return window.Accepted ? (window.Value, window.SecondValue) : null;
     }
+
+    /// <summary>«Versículos de la Biblia…» of the sermons, which the Mac does not have yet.</summary>
+    public VersesRequest? AskVerses(string title, string message, VersesRequest start, bool withOptions,
+        Func<string, string?, string?> problemOf, IReadOnlyList<string>? versions = null)
+    {
+        Notice.Show(NotOnMacYet.Message);
+        return null;
+    }
 }

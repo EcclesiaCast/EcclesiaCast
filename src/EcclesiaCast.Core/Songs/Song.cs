@@ -8,6 +8,13 @@ public sealed class Song
     public string? Copyright { get; set; }
 
     /// <summary>
+    /// A sermon or talk made in the design editor, not a song: it is stored the
+    /// same way (slides, theme, background, playlist, trash, copies) but listed
+    /// in its own tab, and its slides are never cut by lines.
+    /// </summary>
+    public bool IsSermon { get; set; }
+
+    /// <summary>
     /// The theme this song uses: null follows the main song theme; otherwise a
     /// shared theme chosen for it, or the song's own theme (one whose
     /// <see cref="Themes.SlideTheme.OwnerSongId"/> is this song).
@@ -20,6 +27,14 @@ public sealed class Song
     /// there or one drawn at random. Null: no background of its own.
     /// </summary>
     public int? BackgroundMediaId { get; set; }
+
+    /// <summary>
+    /// A background of its own of colour or gradient (tanda R), written as
+    /// <see cref="Themes.BackgroundFill"/> keeps it; null: none. A song has
+    /// one background of its own or the other: choosing this one takes
+    /// <see cref="BackgroundMediaId"/> away, and the other way round.
+    /// </summary>
+    public string? BackgroundFill { get; set; }
 
     /// <summary>When the song joined the library, for the "recently added" list.</summary>
     public DateTime AddedAt { get; set; } = DateTime.Now;

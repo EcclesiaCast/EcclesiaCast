@@ -352,4 +352,39 @@ public class SongThemesTests : IDisposable
         Assert.Contains(_themes.GetAll(), t => t.Id == other.Id);
         Assert.Contains(_themes.GetAll(), t => t.Id == _main.Id);
     }
+
+    // ── Tanda I: plantillas de la galería y diseños guardados ────
+
+    [Fact]
+    public void Choosing_the_over_video_template_in_the_gallery_saves_it_as_the_song_s_own()
+    {
+        var song = NewSong("Cuán grande es Él");
+        var card = LookChoices.ForSong(SongThemeState.FollowsMain, _main, _main, _themes.GetAll())
+            .Single(c => c.Name == "Sobre video");
+
+        _songThemes.SaveOwn(song, card.Theme);
+
+        var again = Reloaded(song);
+        Assert.Equal(SongThemeState.Own, _songThemes.StateOf(again));
+        var own = _themes.Get(again.ThemeId!.Value)!;
+        Assert.True(own.TransparentBackground);
+        Assert.Equal(4, own.OutlineWidth);
+        Assert.False(own.ShowCaption);
+        Assert.False(_themes.Get(_main.Id)!.TransparentBackground);
+    }
+
+    [Fact]
+    public void A_sermon_design_and_a_gradient_survive_the_database()
+    {
+        var song = NewSong("El buen pastor");
+        var design = SermonDesigns.All[0].With(SermonPartKind.Heading,
+            SermonDesigns.All[0].Part(SermonPartKind.Heading) with { Size = 91 }) with { Name = "Amanecer (retocado)" };
+
+        _songThemes.SaveOwn(song, design.ApplyTo(_main));
+
+        var saved = _themes.Get(Reloaded(song).ThemeId!.Value)!;
+        Assert.Equal(design.Background2, saved.BackgroundColor2);
+        Assert.Equal(design.Angle, saved.BackgroundAngle);
+        Assert.Equal(design, SermonDesign.Of(saved));
+    }
 }

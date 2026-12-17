@@ -1,8 +1,10 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Remote;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Remote;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -104,4 +106,33 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
         CopiedMessage = "✓ PIN de OBS cambiado. Copiá las direcciones nuevas.";
         return true;
     }
+
+    /// <summary>
+    /// Whether the layer named <paramref name="channelName"/> goes out at the
+    /// general address (a box of «Qué sale en esta dirección»).
+    /// </summary>
+    public bool IsInGeneral(string channelName) =>
+        Enum.TryParse<OutputChannel>(channelName, out var kind) && GeneralOutputSettings.Current.Includes(kind);
+
+    /// <summary>
+    /// A box of «Qué sale en esta dirección»: saved at once, OBS shows it on
+    /// its next poll. Without settings (the screen samples) nothing changes.
+    /// </summary>
+    public void SetInGeneral(string channelName, bool included)
+    {
+        if (Settings is not null && Enum.TryParse<OutputChannel>(channelName, out var kind))
+            GeneralOutputSettings.Set(GeneralOutputSettings.Current.With(kind, included), Settings);
+    }
+
+    /// <summary>
+    /// 1.6.1: the first time the window opens after the update, what changed
+    /// here (null every other time). Taking it marks it as seen.
+    /// </summary>
+    public (string Text, string Title)? TakeGeneralNotice() =>
+        Settings is not null && OneTimeNotice.ShouldShow(Settings, GeneralOutput.NoticeSeenKey)
+            ? (Textos.Transmision_Salida_NovedadGeneral, Textos.Transmision_Salida_NovedadGeneralTitulo)
+            : null;
+
+    /// <summary>Where «Qué sale en esta dirección» is kept; the program always sets it.</summary>
+    public ISettingsStore? Settings { get; init; }
 }

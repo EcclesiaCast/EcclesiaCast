@@ -128,13 +128,6 @@
                     <TextBlock Text="NOMBRE DEL ESTILO" Classes="section" Margin="0,8,0,6"/>
                     <TextBox Name="NameBox" Classes="field"/>
 
-                    <TextBlock Text="DÓNDE SE VE" Classes="section"/>
-                    <ComboBox Name="TargetBox" HorizontalAlignment="Stretch">
-                        <ComboBoxItem Content="En el proyector y en la transmisión"/>
-                        <ComboBoxItem Content="Sólo en la transmisión (OBS)"/>
-                        <ComboBoxItem Content="Sólo en el proyector"/>
-                    </ComboBox>
-
                     <TextBlock Text="RECUADRO" Classes="section"/>
                     <DockPanel>
                         <TextBlock Text="Color" Classes="label" Width="92"/>

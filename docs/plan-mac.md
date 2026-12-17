@@ -1064,3 +1064,54 @@ Verificados en la fuente:
   macOS 15 (visita 1).
 - Qué entrada de sonido y qué versión de Whisper convienen en Mac (fase 6).
 - Fecha en que GitHub retira las Mac con Intel.
+
+## 21. Lo que la Mac no tiene de la 1.6.x (merge de main del 17/12/2026)
+
+La rama `claude/mac-version-merge-main-cd2088` trajo main (1.6.0, 1.6.1, 1.6.2 y lo sin
+publicar) a la línea de Mac. Lo común ya está en `Presentation`; lo de abajo son pantallas
+(o dibujos) que en Mac todavía no existen. Las pruebas que comparan cada pantalla de
+Avalonia con la de WPF los saltean con `tests/EcclesiaCast.Desktop.Tests/MacPending.cs`:
+al portar cada cosa se borran sus textos de esa lista. Tamaño: C chico (una sesión corta),
+M mediano (una sesión), G grande (dos o más).
+
+**Volvieron a WPF puro** (la ventana de Windows es otra vez la de main, con su lógica;
+el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la pantalla):
+
+- Diseñador de canciones y sermones: formatos de sermón, versículos, diseño del sermón,
+  lista de diapositivas, galería de looks (`SongDesignerWindow.*`, `SermonDesignWindow`,
+  `LookGalleryWindow`). **G** (el más grande: unas 1.500 líneas).
+- Cuenta regresiva: estilos, qué pasa en cero, fondo propio, «Cambiar sin reiniciar»
+  (`CountdownWindow`, `CountdownViewModel`). **G**
+- Estilos de la transmisión: transiciones por capa, presets, «Ver cómo queda», capa de
+  sermones (`BroadcastStyleWindow`, `BroadcastStyleViewModel`). **M**
+- Copias de seguridad: guardar con archivos, restaurar en parte, sumar, conflictos con vista
+  previa (`BackupDialogService`, `BackupExport/Restore/ConflictsWindow`; `BackupDialog` común
+  tiene lo de antes y ya trae «Buscar archivos que faltan»). **G**
+
+**Pantallas nuevas sin versión Avalonia:**
+
+- Sermones en la pestaña Canciones (lista, ➕ Nuevo, menú, buscar). **M**
+- La Biblia en su propia sección y la lectura (tarjetas ⇄ lectura, ↑↓). **M**
+- Multivista. **M**
+- Pestaña Cuenta regresiva de las herramientas (el VM ya está). **C**
+- Ver antes de proyectar (casilla, PREVIEW con medios en espera). **M**
+- Casillas 📡 (texto rápido, aviso, pestaña de medios) y «Qué sale en esta dirección». **C**
+- Ajustes → Atajos y el nombre de la iglesia. **C**
+- Fondo con color o degradé (`BackgroundFillWindow`; el menú común ya lo ofrece si la
+  pantalla da con qué elegirlo). **C**
+- Importar PowerPoint en «Traer canciones» (opción y 👁; `SongPreviewWindow`). **C**
+- Pestaña de medios: transición, duración, brillo y 📡 en su ventana; ancho de las pestañas. **C**
+- Placas: los 8 diseños nuevos (dibujo de `NamePlateArt`, 565 líneas, y su diseñador),
+  etiqueta, enlace QR, «sólo en la transmisión» por placa, editar y ordenar. **G**
+- Ventana principal: barra de arriba compacta, alto propio de LIVE y PREVIEW, menú con
+  las entradas nuevas. **M**
+
+**Lo que dibuja la salida:**
+
+- Brillo de los medios, carrusel con transiciones entre medios, transiciones de entrada y
+  salida de la letra, miniaturas de las diapositivas como en pantalla (`SlideThumbnail`),
+  marco y relleno de las cajas del escenario. **G** en conjunto.
+- Vista previa de video en Pixabay al pasar el mouse. **C**
+- Cartel grande «ya está en tu biblioteca» al buscar canciones en internet. **C**
+- Comentarios: pregunta «¿Nos dejás tu correo?» y datos de la compu (procesador, placa,
+  pantallas) en el resumen. **C**

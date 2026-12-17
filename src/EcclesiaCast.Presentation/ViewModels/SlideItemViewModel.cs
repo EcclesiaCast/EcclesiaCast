@@ -37,7 +37,10 @@ public sealed partial class SlideItemViewModel(
     /// </summary>
     public bool JumpToEnd { get; } = jumpToEnd;
 
-    public string PreviewText => Slide.MainText;
+    public string PreviewText => CardText ?? Slide.MainText;
+
+    /// <summary>What the card says when it is more than the main text: a sermon's slide with its boxes.</summary>
+    public string? CardText { get; init; }
 
     /// <summary>
     /// The media behind a card of a presentation (a page of a PDF, a picture,
@@ -50,6 +53,13 @@ public sealed partial class SlideItemViewModel(
     public MediaItem? Page { get; set; }
 
     public bool IsPage => Page is not null;
+
+    /// <summary>
+    /// The previous/next chapter card: it only says where it goes, in plain
+    /// text. Every other card that projects words is drawn as the screen
+    /// shows it (SlideThumbnail in the Windows program); a page shows its picture.
+    /// </summary>
+    public bool IsJump => JumpTarget is not null;
 
     private object? _pageImage;
     private bool _pageImageLoaded;
@@ -93,12 +103,24 @@ public sealed partial class SlideItemViewModel(
     {
         get
         {
+            var wait = Textos.Tarjeta_Antes;
+            if (PreviewFirst && JumpTarget == null)
+            {
+                if (Page != null)
+                    return wait + Textos.Tarjeta_Antes_Pagina;
+                if (Verses != null)
+                    return wait + Textos.Tarjeta_Antes_Versiculo;
+                if (SectionId != 0)
+                    return wait + Textos.Tarjeta_Antes_Cancion;
+                return wait;
+            }
+
             if (Page != null)
                 return "Clic: proyectar esta página · Clic derecho: Propiedades";
             if (JumpTarget != null)
                 return JumpToEnd
-                    ? "Clic: abre el capítulo anterior en su último versículo"
-                    : "Clic: abre el capítulo siguiente en su primer versículo";
+                    ? Textos.Tarjeta_CapituloAnterior
+                    : Textos.Tarjeta_CapituloSiguiente;
             if (Verses != null)
                 return "Clic: proyectar · Clic derecho: agregar a la playlist";
             if (SectionId != 0)
@@ -106,6 +128,11 @@ public sealed partial class SlideItemViewModel(
             return "Clic: proyectar";
         }
     }
+
+    /// <summary>«Ver antes de proyectar» is on: a click only previews, and the tooltip says so.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CardToolTip))]
+    private bool _previewFirst;
 
     /// <summary>The card last projected from this grid; it may no longer be on the air.</summary>
     [ObservableProperty]

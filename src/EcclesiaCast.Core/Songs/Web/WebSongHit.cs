@@ -5,6 +5,7 @@ public enum WebSongSource
 {
     MusicaCom,
     Lrclib,
+    Himnario,
 }
 
 /// <summary>
@@ -19,10 +20,16 @@ public sealed record WebSongHit(
     string Url,
     string? Lyrics = null)
 {
+    /// <summary>The line under the title in the results list. The hymnal already says its book, so it is not repeated with the site.</summary>
+    public string Detail => Source == WebSongSource.Himnario && Artist.Length > 0
+        ? Artist
+        : Artist.Length > 0 ? $"{Artist} · {SourceName}" : SourceName;
+
     public string SourceName => Source switch
     {
         WebSongSource.MusicaCom => "musica.com",
         WebSongSource.Lrclib => "lrclib.net",
+        WebSongSource.Himnario => "himnosycanticosdelevangelio.org",
         _ => Source.ToString(),
     };
 }

@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Diagnostics;
 using EcclesiaCast.Core.Feedback;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -12,6 +13,9 @@ public enum FeedbackSendResult
 
     /// <summary>It could not be sent; the window stays to try again.</summary>
     Failed,
+
+    /// <summary>No address: the window asks for one before sending (once).</summary>
+    AskedForEmail,
 
     /// <summary>It arrived and the thanks were shown: the window closes.</summary>
     Sent,
@@ -26,7 +30,6 @@ public enum FeedbackSendResult
 /// </summary>
 public sealed partial class FeedbackViewModel : ObservableObject
 {
-    private const string ChurchKey = "feedback.church";
     private const string EmailKey = "feedback.email";
     private const string OtherKind = "Otra cosa";
 
@@ -43,7 +46,8 @@ public sealed partial class FeedbackViewModel : ObservableObject
         _send = send;
         Summary = usageSummary;
         _kind = Kinds[0];
-        _church = settings.Get(ChurchKey) ?? "";
+        // One name with Ajustes → Actualizaciones.
+        _church = UsageCount.ChurchName(settings);
         _email = settings.Get(EmailKey) ?? "";
 
         switch (reason)
@@ -126,7 +130,22 @@ public sealed partial class FeedbackViewModel : ObservableObject
     /// <summary>True once a comment arrived (the window's answer).</summary>
     public bool Sent { get; private set; }
 
+    /// <summary>
+    /// Whether «Enviar» without an address first asks for one («¿Nos dejás tu
+    /// correo?»). The window has to show that question: the Mac one does not yet.
+    /// </summary>
+    public bool AsksForEmail { get; init; }
+
+    private bool _askedForEmail;
+
+    /// <summary>The question for the address is up, in place of the buttons.</summary>
+    [ObservableProperty]
+    private bool _isAskingForEmail;
+
     public void TogglePreview() => IsSummaryVisible = !IsSummaryVisible;
+
+    /// <summary>«Agregar correo»: the question goes and the person writes the address.</summary>
+    public void AddEmail() => IsAskingForEmail = false;
 
     public async Task<FeedbackSendResult> SendAsync()
     {
@@ -143,6 +162,15 @@ public sealed partial class FeedbackViewModel : ObservableObject
             return FeedbackSendResult.Empty;
         }
 
+        // Without an address nobody can answer: ask once, then send as it is.
+        if (AsksForEmail && message.Email.Length == 0 && !_askedForEmail)
+        {
+            _askedForEmail = true;
+            IsAskingForEmail = true;
+            return FeedbackSendResult.AskedForEmail;
+        }
+
+        IsAskingForEmail = false;
         IsSending = true;
         Status = "Enviando…";
 
@@ -154,7 +182,7 @@ public sealed partial class FeedbackViewModel : ObservableObject
         }
 
         Sent = true;
-        _settings.Set(ChurchKey, message.Church);
+        UsageCount.SetChurchName(_settings, message.Church);
         _settings.Set(EmailKey, message.Email);
         Status = "¡Gracias! Recibimos tu comentario.";
         await Task.Delay(ThanksPause);

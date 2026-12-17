@@ -1,5 +1,6 @@
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -33,6 +34,9 @@ public static class MediaMenus
         rows.Add(Row("Cambiar nombre…", vm.RenameMediaTabCommand));
         rows.Add(Row("Configurar…", vm.ConfigureMediaTabCommand));
         rows.Add(Row(vm.IsMediaTabMuted(tab) ? "🔊 Quitar el silencio" : "🔇 Silenciar la pestaña", vm.ToggleMediaTabMuteCommand));
+        rows.Add(Row(
+            vm.IsStreamMediaTab(tab) ? Textos.Medios_Pestana_NoSacarEnTransmision : Textos.Medios_Pestana_SacarEnTransmision,
+            vm.ToggleMediaTabStreamCommand));
         rows.Add(MenuRow.Separator);
         rows.Add(Row("Eliminar…", vm.DeleteMediaTabCommand));
         return rows;

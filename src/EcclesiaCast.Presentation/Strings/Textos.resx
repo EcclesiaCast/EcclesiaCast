@@ -283,4 +283,794 @@
     <value>No se pudo buscar: GitHub no contestó como se esperaba. Probá de nuevo más tarde.</value>
     <comment>Notice when GitHub answered something else than the list of versions (too many requests, for example).</comment>
   </data>
+  <data name="Canciones.PowerPoint.SinPowerPoint" xml:space="preserve">
+    <value>Es del formato viejo y en esta computadora no hay PowerPoint: guardala como .pptx</value>
+    <comment>Why an old presentation (.ppt) gave no song: nothing on this computer turns it into .pptx.</comment>
+  </data>
+  <data name="Canciones.PowerPoint.NoLaAbrio" xml:space="preserve">
+    <value>PowerPoint no la pudo abrir</value>
+    <comment>Why an old presentation gave no song: PowerPoint failed to open it.</comment>
+  </data>
+  <data name="Canciones.PowerPoint.Danada" xml:space="preserve">
+    <value>No se pudo leer: está dañada o tiene contraseña</value>
+    <comment>Why a presentation gave no song: the file is broken or has a password.</comment>
+  </data>
+  <data name="Canciones.PowerPoint.NoSeAbrio" xml:space="preserve">
+    <value>No se pudo abrir el archivo</value>
+    <comment>Why a presentation gave no song: the file could not be opened.</comment>
+  </data>
+  <data name="Papelera.Sermon" xml:space="preserve">
+    <value>Sermón: </value>
+    <comment>Start of a trash entry that is a sermon; its title follows (the space is part of it).</comment>
+  </data>
+  <data name="Transmision.Salida.NovedadGeneral" xml:space="preserve">
+    <value>Ahora podés elegir qué sale en la dirección general (/salida): la Biblia, las canciones, los sermones, los anuncios y las placas. Se marca acá mismo, en «Qué sale en esta dirección», y no hace falta pegar una dirección para cada cosa. Por defecto sale todo, como antes.
+
+Las direcciones separadas siguen funcionando igual. Los sermones tienen la suya (/salida/sermones) y su propio estilo en «Editar los estilos…».</value>
+    <comment>One-time notice the first time «Salida para OBS o vMix» opens after 1.6.1.</comment>
+  </data>
+  <data name="Transmision.Salida.NovedadGeneralTitulo" xml:space="preserve">
+    <value>Novedades de la salida para OBS o vMix</value>
+    <comment>Title of that one-time notice.</comment>
+  </data>
+  <data name="Aviso.PocoEspacio" xml:space="preserve">
+    <value>Quedan sólo {0} libres en el disco {1} Con tan poco espacio el programa puede fallar al guardar o al bajar fondos. Liberá espacio (vaciar la papelera y las descargas suele alcanzar).</value>
+    <comment>Notice when a disk is almost full. {0}: the free space («1,2 GB»); {1}: the disk's name as the system gives it (C:\ on Windows, / on a Mac).</comment>
+  </data>
+  <data name="Aviso.PocoEspacio.Titulo" xml:space="preserve">
+    <value>Queda poco espacio en el disco</value>
+    <comment>Title of that notice.</comment>
+  </data>
+  <data name="Pixabay.NoSePudoBajar" xml:space="preserve">
+    <value>No se pudo bajar. Revisá la conexión y el espacio en el disco.</value>
+    <comment>Status line when none of the chosen Pixabay backgrounds could be downloaded.</comment>
+  </data>
+  <data name="Placas.Diseno.Clasica" xml:space="preserve">
+    <value>Clásica (pieza por pieza)</value>
+    <comment>Name plate designer, list of designs: the classic plate, built piece by piece.</comment>
+  </data>
+  <data name="Placas.Diseno.FotoDegrade" xml:space="preserve">
+    <value>Foto y degradé</value>
+    <comment>Name plate design: a photo with a gradient.</comment>
+  </data>
+  <data name="Placas.Diseno.Bloques" xml:space="preserve">
+    <value>Bloques escalonados</value>
+    <comment>Name plate design: staggered blocks.</comment>
+  </data>
+  <data name="Placas.Diseno.Tarjeta" xml:space="preserve">
+    <value>Tarjeta con foto</value>
+    <comment>Name plate design: a card with a photo.</comment>
+  </data>
+  <data name="Placas.Diseno.Evento" xml:space="preserve">
+    <value>Anuncio de evento</value>
+    <comment>Name plate design: an event announcement.</comment>
+  </data>
+  <data name="Placas.Diseno.Mensaje" xml:space="preserve">
+    <value>Mensaje de hoy</value>
+    <comment>Name plate design: today's sermon.</comment>
+  </data>
+  <data name="Placas.Diseno.Cancion" xml:space="preserve">
+    <value>Canción</value>
+    <comment>Name plate design: the song being sung.</comment>
+  </data>
+  <data name="Placas.Diseno.Redes" xml:space="preserve">
+    <value>Redes con QR</value>
+    <comment>Name plate design: social networks with a QR code.</comment>
+  </data>
+  <data name="Placas.Diseno.Elegante" xml:space="preserve">
+    <value>Elegante sin recuadro</value>
+    <comment>Name plate design: elegant, without a box.</comment>
+  </data>
+  <data name="Placas.Icono.Ninguno" xml:space="preserve">
+    <value>Sin ícono</value>
+    <comment>Name plate designer, list of icons: none.</comment>
+  </data>
+  <data name="Placas.Icono.Biblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Name plate icon: a Bible.</comment>
+  </data>
+  <data name="Placas.Icono.Musica" xml:space="preserve">
+    <value>Música</value>
+    <comment>Name plate icon: a music note.</comment>
+  </data>
+  <data name="Placas.Icono.Navidad" xml:space="preserve">
+    <value>Navidad</value>
+    <comment>Name plate icon: Christmas.</comment>
+  </data>
+  <data name="Placas.Icono.Cruz" xml:space="preserve">
+    <value>Cruz</value>
+    <comment>Name plate icon: a cross.</comment>
+  </data>
+  <data name="Placas.Icono.Corazon" xml:space="preserve">
+    <value>Corazón</value>
+    <comment>Name plate icon: a heart.</comment>
+  </data>
+  <data name="Placas.Icono.Estrella" xml:space="preserve">
+    <value>Estrella</value>
+    <comment>Name plate icon: a star.</comment>
+  </data>
+  <data name="Placas.Icono.Calendario" xml:space="preserve">
+    <value>Calendario</value>
+    <comment>Name plate icon: a calendar.</comment>
+  </data>
+  <data name="Canciones.Web.Buscando" xml:space="preserve">
+    <value>Buscando en musica.com y en el himnario…</value>
+    <comment>«Buscar canciones en internet»: the line while the search runs.</comment>
+  </data>
+  <data name="Canciones.Web.YaImportada" xml:space="preserve">
+    <value>✓ Ya está importada en tu biblioteca.  </value>
+    <comment>Start of the line under the preview when the chosen result was already imported; the number of slides follows (keep the two spaces at the end).</comment>
+  </data>
+  <data name="Canciones.Web.CartelImportada" xml:space="preserve">
+    <value>«{0}» ya está en tu biblioteca.</value>
+    <comment>Big short-lived confirmation over the preview after importing. {0}: the song's title.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Elegi" xml:space="preserve">
+    <value>Elegí las presentaciones con las canciones.</value>
+    <comment>«Importar canciones», PowerPoint chosen and nothing read yet: the heading.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Como" xml:space="preserve">
+    <value>Tocá «Abrir archivos…» y elegí una o varias. El nombre de cada archivo queda como título de la canción. Antes de importar vas a ver la lista, y con el 👁 cómo quedó cada una.</value>
+    <comment>The explanation under that heading.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Encontre" xml:space="preserve">
+    <value>Encontré {0} canción(es). Marcá las que querés importar; con el 👁 ves cómo quedó cada una.</value>
+    <comment>Heading after reading presentations. {0}: how many songs.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.SinLetra" xml:space="preserve">
+    <value>En esos archivos no encontré letra.</value>
+    <comment>Heading when none of the presentations had text.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Dialogo" xml:space="preserve">
+    <value>Presentaciones con canciones (podés elegir varias)</value>
+    <comment>Title of the dialog that picks the presentations.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Filtro" xml:space="preserve">
+    <value>Presentaciones de PowerPoint</value>
+    <comment>Name of the file type in that dialog.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Leyendo" xml:space="preserve">
+    <value>Leyendo la presentación…</value>
+    <comment>Progress line while one presentation is read.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.LeyendoVarias" xml:space="preserve">
+    <value>Leyendo {0} presentaciones…</value>
+    <comment>Progress line while several are read. {0}: how many.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Varias" xml:space="preserve">
+    <value>{0} presentaciones</value>
+    <comment>Where the songs came from, when it was several presentations. {0}: how many.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.ErrorTexto" xml:space="preserve">
+    <value>No se pudieron leer las presentaciones. El detalle está en el registro de la aplicación.</value>
+    <comment>Notice when reading the presentations failed.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.ErrorTitulo" xml:space="preserve">
+    <value>No se pudo leer</value>
+    <comment>Title of that notice.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.SinTexto" xml:space="preserve">
+    <value>No tiene texto (si la letra es una imagen, no se puede leer)</value>
+    <comment>Why a presentation gave no song: it has no text.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Detalle" xml:space="preserve">
+    <value>{0}  ·  {1} diapositiva(s)</value>
+    <comment>Second line of a song read from a presentation. {0}: the file's name; {1}: how many slides.</comment>
+  </data>
+  <data name="Canciones.Agregar.PowerPoint" xml:space="preserve">
+    <value>Importar desde PowerPoint…</value>
+    <comment>Row of the ➕ menu of the songs: bring songs from PowerPoint presentations.</comment>
+  </data>
+  <data name="Canciones.Agregar.PowerPointAyuda" xml:space="preserve">
+    <value>Cada presentación es una canción y cada diapositiva, un párrafo. Podés elegir varias a la vez</value>
+    <comment>Tooltip of that row.</comment>
+  </data>
+  <data name="Fondo.ColorODegrade" xml:space="preserve">
+    <value>Color o degradé…</value>
+    <comment>Row of the background menus (song, Bible): a plain colour or a gradient as the own background.</comment>
+  </data>
+  <data name="Fondo.ColorODegradeAyuda" xml:space="preserve">
+    <value>Un color liso o un degradé de dos colores como fondo propio, en lugar de una imagen o un video</value>
+    <comment>Tooltip of that row.</comment>
+  </data>
+  <data name="Medios.Pestana.SacarEnTransmision" xml:space="preserve">
+    <value>📡 Sacar en la transmisión</value>
+    <comment>Right-click menu of a media tab: its media go out on OBS / vMix too.</comment>
+  </data>
+  <data name="Medios.Pestana.NoSacarEnTransmision" xml:space="preserve">
+    <value>📡 No sacar en la transmisión</value>
+    <comment>The same row when the tab already goes out on the stream.</comment>
+  </data>
+  <data name="Diapositivas.Sermon.Editar" xml:space="preserve">
+    <value>Editar sermón (diseño)</value>
+    <comment>Right-click menu of a sermon's slide: open the sermon editor.</comment>
+  </data>
+  <data name="Diapositivas.Sermon.EdicionRapida" xml:space="preserve">
+    <value>Edición rápida (texto principal)</value>
+    <comment>Same menu: edit only the main text of this slide.</comment>
+  </data>
+  <data name="Diapositivas.Sermon.Diseno" xml:space="preserve">
+    <value>Diseño del sermón…</value>
+    <comment>Same menu: choose the sermon's design.</comment>
+  </data>
+  <data name="Diapositivas.Sermon.Retocar" xml:space="preserve">
+    <value>Retocar el diseño del sermón…</value>
+    <comment>Same menu: retouch the sermon's design.</comment>
+  </data>
+  <data name="Diapositivas.Sermon.SepararPunto" xml:space="preserve">
+    <value>Separar un punto como diapositiva de título</value>
+    <comment>Same menu: a submenu with the points of the slide; each becomes a title slide.</comment>
+  </data>
+  <data name="Diapositivas.Sermon.CopiarFormato" xml:space="preserve">
+    <value>Copiar formato</value>
+    <comment>Same menu: copy the format (boxes, letters, colours, places) of this slide.</comment>
+  </data>
+  <data name="Diapositivas.Sermon.PegarFormato" xml:space="preserve">
+    <value>Pegar formato</value>
+    <comment>Same menu, nothing copied yet.</comment>
+  </data>
+  <data name="Diapositivas.Sermon.PegarFormatoDe" xml:space="preserve">
+    <value>Pegar formato de «{0}»</value>
+    <comment>Same menu: paste the copied format. {0}: the kind of slide it came from («Título», «Versículo»).</comment>
+  </data>
+  <data name="Diapositivas.Sermon.PegarFormatoEsDe" xml:space="preserve">
+    <value>Pegar formato (es de «{0}»)</value>
+    <comment>Same row, switched off: the copied format is of another kind. {0}: that kind.</comment>
+  </data>
+  <data name="Diapositivas.Sermon.PegarFormatoEnTodas" xml:space="preserve">
+    <value>Pegar formato en todas las de «{0}»</value>
+    <comment>Same menu: paste it on every slide of that kind. {0}: the kind.</comment>
+  </data>
+  <data name="Diapositivas.Sermon.Nueva" xml:space="preserve">
+    <value>Nueva diapositiva después de esta</value>
+    <comment>Same menu: a submenu with the formats of a new slide.</comment>
+  </data>
+  <data name="Copias.Faltan.Ninguno" xml:space="preserve">
+    <value>Todas las imágenes, videos y canciones de la biblioteca están en esta computadora.</value>
+    <comment>«Buscar archivos que faltan…» when nothing is missing.</comment>
+  </data>
+  <data name="Copias.Faltan.NingunoTitulo" xml:space="preserve">
+    <value>No falta ningún archivo</value>
+    <comment>Title of that notice.</comment>
+  </data>
+  <data name="Copias.Faltan.Pregunta" xml:space="preserve">
+    <value>{0} archivo(s) de la biblioteca (imágenes, videos o música) no están en esta computadora, por ejemplo:
+
+{1}
+
+Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca por su nombre, también dentro de las carpetas que tenga adentro.</value>
+    <comment>The question of «Buscar archivos que faltan…». {0}: how many are missing; {1}: up to three of their names, one per line.</comment>
+  </data>
+  <data name="Copias.Faltan.Buscar" xml:space="preserve">
+    <value>Buscar en una carpeta…</value>
+    <comment>Button of that question: choose the folder.</comment>
+  </data>
+  <data name="Copias.Faltan.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+    <comment>Button of that question: do nothing.</comment>
+  </data>
+  <data name="Copias.Faltan.Titulo" xml:space="preserve">
+    <value>Buscar archivos que faltan</value>
+    <comment>Title of that question.</comment>
+  </data>
+  <data name="Copias.Faltan.Donde" xml:space="preserve">
+    <value>¿Dónde están los archivos?</value>
+    <comment>Title of the dialog that picks the folder to look in.</comment>
+  </data>
+  <data name="Copias.Faltan.NoSePudo" xml:space="preserve">
+    <value>No se pudo buscar en esa carpeta</value>
+    <comment>Title of the notice when the search failed.</comment>
+  </data>
+  <data name="Copias.Faltan.NoAparecieron" xml:space="preserve">
+    <value>No encontré ninguno con el mismo nombre en esa carpeta.</value>
+    <comment>Result when none was found.</comment>
+  </data>
+  <data name="Copias.Faltan.NoAparecieronTitulo" xml:space="preserve">
+    <value>No aparecieron</value>
+    <comment>Title of that result.</comment>
+  </data>
+  <data name="Copias.Faltan.Encontre" xml:space="preserve">
+    <value>Encontré {0} archivo(s) y la biblioteca ya los usa desde ahí. Siguen faltando {1}: podés buscar en otra carpeta desde Archivo → Buscar archivos que faltan…</value>
+    <comment>Result when some were found. {0}: how many were found; {1}: how many are still missing.</comment>
+  </data>
+  <data name="Copias.Faltan.Listo" xml:space="preserve">
+    <value>Listo</value>
+    <comment>Title of that result.</comment>
+  </data>
+  <data name="Medios.Brillo.Normal" xml:space="preserve">
+    <value>«{0}»: sus medios se ven como son.</value>
+    <comment>Status line after setting a media tab's brightness back to 0. {0}: the tab.</comment>
+  </data>
+  <data name="Medios.Brillo.Cambiado" xml:space="preserve">
+    <value>«{0}»: brillo {1} para todos sus medios (queda guardado en la pestaña).</value>
+    <comment>Status line after changing a media tab's brightness. {0}: the tab; {1}: the amount with its sign («+20», «−30»).</comment>
+  </data>
+  <data name="Transmision.Que.TextoRapido" xml:space="preserve">
+    <value>El texto rápido</value>
+    <comment>What goes out on the stream, for the line «{0} sale en la transmisión».</comment>
+  </data>
+  <data name="Transmision.Que.AvisoAlPie" xml:space="preserve">
+    <value>El aviso al pie</value>
+    <comment>The same, for the footer notice.</comment>
+  </data>
+  <data name="Transmision.Que.CuentaRegresiva" xml:space="preserve">
+    <value>La cuenta regresiva</value>
+    <comment>The same, for the countdown.</comment>
+  </data>
+  <data name="Transmision.Que.Sale" xml:space="preserve">
+    <value>{0} sale en la transmisión.</value>
+    <comment>Status line when a 📡 box is ticked. {0}: what («El texto rápido»).</comment>
+  </data>
+  <data name="Transmision.Que.NoSale" xml:space="preserve">
+    <value>{0} ya no sale en la transmisión.</value>
+    <comment>Status line when a 📡 box is unticked. {0}: what.</comment>
+  </data>
+  <data name="Transmision.Pestana.Sale" xml:space="preserve">
+    <value>«{0}»: sus imágenes y videos salen en la transmisión.</value>
+    <comment>Status line when a media tab goes out on the stream. {0}: the tab.</comment>
+  </data>
+  <data name="Transmision.Pestana.NoSale" xml:space="preserve">
+    <value>«{0}»: sus imágenes y videos ya no salen en la transmisión.</value>
+    <comment>Status line when it stops going out. {0}: the tab.</comment>
+  </data>
+  <data name="Atajos.EscenarioNoExiste" xml:space="preserve">
+    <value>{0}: el escenario «{1}» ya no existe.</value>
+    <comment>A shortcut key points at a stage layout that was deleted. {0}: the key; {1}: the layout.</comment>
+  </data>
+  <data name="Atajos.EscenarioYaPuesto" xml:space="preserve">
+    <value>Escenario: {0} (ya estaba puesto).</value>
+    <comment>A shortcut key chose the stage layout already in use. {0}: its name.</comment>
+  </data>
+  <data name="Atajos.CronometroEnMarcha" xml:space="preserve">
+    <value>Cronómetro en marcha.</value>
+    <comment>Status line after a shortcut started the stopwatch.</comment>
+  </data>
+  <data name="Atajos.CronometroEnPausa" xml:space="preserve">
+    <value>Cronómetro en pausa.</value>
+    <comment>Status line after a shortcut paused the stopwatch.</comment>
+  </data>
+  <data name="Atajos.CronometroEnCero" xml:space="preserve">
+    <value>Cronómetro en cero.</value>
+    <comment>Status line after a shortcut reset the stopwatch.</comment>
+  </data>
+  <data name="Atajos.SinSeccion" xml:space="preserve">
+    <value>No hay una sección elegida en la pestaña Tiempos.</value>
+    <comment>A shortcut for the section timer, with no section chosen.</comment>
+  </data>
+  <data name="Formato.Copiado" xml:space="preserve">
+    <value>Formato de «{0}» copiado: pegalo en otra diapositiva de «{0}».</value>
+    <comment>«Copiar formato» of a sermon's slide. {0}: the kind of slide («Título»).</comment>
+  </data>
+  <data name="Formato.PrimeroCopia" xml:space="preserve">
+    <value>Primero copiá el formato de una diapositiva (clic derecho → Copiar formato).</value>
+    <comment>«Pegar formato» with nothing copied.</comment>
+  </data>
+  <data name="Formato.OtroTipo" xml:space="preserve">
+    <value>El formato copiado es de «{0}»: va sólo en diapositivas de «{0}».</value>
+    <comment>«Pegar formato» on a slide of another kind. {0}: the kind copied.</comment>
+  </data>
+  <data name="Formato.Deshacer" xml:space="preserve">
+    <value>pegar el formato</value>
+    <comment>What Ctrl+Z would undo («Deshacer: pegar el formato»).</comment>
+  </data>
+  <data name="Formato.GuardarSermon" xml:space="preserve">
+    <value>Guardar el sermón «{0}»</value>
+    <comment>The action noted while saving. {0}: the sermon.</comment>
+  </data>
+  <data name="Formato.Pegado" xml:space="preserve">
+    <value>Formato pegado.</value>
+    <comment>«Pegar formato» on one slide.</comment>
+  </data>
+  <data name="Formato.PegadoEnVarias" xml:space="preserve">
+    <value>Formato pegado en {0} diapositivas de «{1}».</value>
+    <comment>«Pegar formato en todas…». {0}: how many; {1}: the kind.</comment>
+  </data>
+  <data name="Cuenta.Panel.ATuGusto" xml:space="preserve">
+    <value>{0} (a tu gusto)</value>
+    <comment>A countdown style touched up in its window, in the list of the tab. {0}: the style.</comment>
+  </data>
+  <data name="Cuenta.Panel.FondoPuesto" xml:space="preserve">
+    <value>El fondo que esté puesto</value>
+    <comment>Countdown tab, what goes behind it: the background on screen.</comment>
+  </data>
+  <data name="Cuenta.Panel.ElLogo" xml:space="preserve">
+    <value>El logo</value>
+    <comment>Countdown tab, what goes behind it: the logo.</comment>
+  </data>
+  <data name="Cuenta.Panel.FaltanMinutos" xml:space="preserve">
+    <value>Cuenta regresiva: poné cuántos minutos faltan, por ejemplo 5.</value>
+    <comment>Status line when the minutes box cannot be read.</comment>
+  </data>
+  <data name="Cuenta.Panel.FaltaHora" xml:space="preserve">
+    <value>Cuenta regresiva: escribí la hora como 10:30 o 19:00.</value>
+    <comment>Status line when the time box cannot be read.</comment>
+  </data>
+  <data name="Cuenta.Cambiada" xml:space="preserve">
+    <value>Cuenta regresiva cambiada; sigue con su tiempo.</value>
+    <comment>«Cambiar sin reiniciar» of the countdown.</comment>
+  </data>
+  <data name="Cuenta.Empezo" xml:space="preserve">
+    <value>Cuenta regresiva: {0} ({1}).</value>
+    <comment>A countdown started. {0}: the time left («4:59»); {1}: where it goes («sólo pantalla»).</comment>
+  </data>
+  <data name="Cuenta.Sigue" xml:space="preserve">
+    <value>Cuenta regresiva: sigue.</value>
+    <comment>The paused countdown goes on.</comment>
+  </data>
+  <data name="Cuenta.EnPausa" xml:space="preserve">
+    <value>Cuenta regresiva en pausa en {0}.</value>
+    <comment>The countdown paused. {0}: the time left.</comment>
+  </data>
+  <data name="Cuenta.Ahora" xml:space="preserve">
+    <value>Cuenta regresiva: {0}.</value>
+    <comment>Time added to or taken from the countdown. {0}: the time left now.</comment>
+  </data>
+  <data name="Cuenta.Detenida" xml:space="preserve">
+    <value>Cuenta regresiva detenida.</value>
+    <comment>The countdown was stopped.</comment>
+  </data>
+  <data name="Cuenta.NoSaleEnNingunLado" xml:space="preserve">
+    <value>No sale en ningún lado: la casilla 📡 de la cuenta regresiva está destildada.</value>
+    <comment>The countdown goes only to the stream, and its 📡 box is unticked.</comment>
+  </data>
+  <data name="Cuenta.EnCero" xml:space="preserve">
+    <value>Cuenta regresiva en cero: {0}.</value>
+    <comment>The countdown reached zero. {0}: what happened then («mostrar el logo»).</comment>
+  </data>
+  <data name="Cuenta.Lugar.Ambos" xml:space="preserve">
+    <value>Pantalla y transmisión</value>
+    <comment>Where the countdown goes: the screen and the stream.</comment>
+  </data>
+  <data name="Cuenta.Lugar.Transmision" xml:space="preserve">
+    <value>Sólo transmisión</value>
+    <comment>Where the countdown goes: only the stream.</comment>
+  </data>
+  <data name="Cuenta.Lugar.Pantalla" xml:space="preserve">
+    <value>Sólo pantalla</value>
+    <comment>Where the countdown goes: only the screen.</comment>
+  </data>
+  <data name="Antes.Versiculo.Prendido" xml:space="preserve">
+    <value>Clic: verlo en PREVIEW · Doble clic o Enter: proyectarlo</value>
+    <comment>Tooltip of a verse with «Ver antes de proyectar» on.</comment>
+  </data>
+  <data name="Antes.Versiculo.Apagado" xml:space="preserve">
+    <value>Proyecta este versículo</value>
+    <comment>Tooltip of a verse with «Ver antes de proyectar» off.</comment>
+  </data>
+  <data name="Antes.Prendido" xml:space="preserve">
+    <value>Ver antes de proyectar: prendido. Un clic muestra la diapositiva, la imagen o el video en PREVIEW; doble clic o Enter lo proyecta.</value>
+    <comment>Status line when «Ver antes de proyectar» is turned on.</comment>
+  </data>
+  <data name="Antes.Apagado" xml:space="preserve">
+    <value>Ver antes de proyectar: apagado. Un clic proyecta la diapositiva.</value>
+    <comment>Status line when it is turned off.</comment>
+  </data>
+  <data name="Antes.DiapositivaEnPreview" xml:space="preserve">
+    <value>En PREVIEW, sin proyectar: {0}. Doble clic o Enter la proyecta.</value>
+    <comment>A slide was marked with «Ver antes de proyectar». {0}: its label.</comment>
+  </data>
+  <data name="Antes.MedioSinPoner" xml:space="preserve">
+    <value>Sin poner: «{0}». Doble clic o Enter lo pone.</value>
+    <comment>A foreground media waits on PREVIEW. {0}: its name.</comment>
+  </data>
+  <data name="Antes.FondoSinPoner" xml:space="preserve">
+    <value>Fondo sin poner: «{0}». Doble clic, Enter o proyectar la diapositiva lo pone.</value>
+    <comment>A background waits on PREVIEW. {0}: its name.</comment>
+  </data>
+  <data name="Antes.MedioEnPreview" xml:space="preserve">
+    <value>En PREVIEW, sin poner: «{0}». Doble clic o Enter lo pone.</value>
+    <comment>Status line when a foreground media goes to PREVIEW. {0}: its name.</comment>
+  </data>
+  <data name="Antes.FondoEnPreview" xml:space="preserve">
+    <value>En PREVIEW, sin poner: el fondo «{0}» con la diapositiva marcada. Doble clic o Enter lo pone; proyectar la diapositiva también.</value>
+    <comment>Status line when a background goes to PREVIEW. {0}: its name.</comment>
+  </data>
+  <data name="Looks.Accion.SinFondo" xml:space="preserve">
+    <value>Poner «{0}» sin fondo en «{1}»</value>
+    <comment>The action noted while saving. {0}: the look; {1}: the song.</comment>
+  </data>
+  <data name="Looks.Accion.TemaPrincipal" xml:space="preserve">
+    <value>Volver al tema principal en «{0}»</value>
+    <comment>The action noted while saving. {0}: the song.</comment>
+  </data>
+  <data name="Looks.Accion.UsarTema" xml:space="preserve">
+    <value>Usar el tema «{0}» en «{1}»</value>
+    <comment>The action noted while saving. {0}: the theme; {1}: the song.</comment>
+  </data>
+  <data name="Looks.Accion.DisenoSermon" xml:space="preserve">
+    <value>Cambiar el diseño del sermón «{0}»</value>
+    <comment>The action noted while saving. {0}: the sermon.</comment>
+  </data>
+  <data name="Looks.Accion.Plantilla" xml:space="preserve">
+    <value>Poner la plantilla «{0}» en «{1}»</value>
+    <comment>The action noted while saving. {0}: the template; {1}: the song.</comment>
+  </data>
+  <data name="Looks.Accion.GuardarDiseno" xml:space="preserve">
+    <value>Guardar el diseño «{0}»</value>
+    <comment>The action noted while saving a sermon design of the church's own. {0}: its name.</comment>
+  </data>
+  <data name="Looks.Accion.Retocar" xml:space="preserve">
+    <value>Retocar el diseño del sermón «{0}»</value>
+    <comment>The action noted while saving. {0}: the sermon.</comment>
+  </data>
+  <data name="Looks.Deshacer" xml:space="preserve">
+    <value>cambiar el diseño</value>
+    <comment>What Ctrl+Z would undo («Deshacer: cambiar el diseño»).</comment>
+  </data>
+  <data name="Looks.DisenoActualizado" xml:space="preserve">
+    <value>Diseño del sermón actualizado.</value>
+    <comment>Status line after retouching a sermon's design.</comment>
+  </data>
+  <data name="Looks.TemaActualizado" xml:space="preserve">
+    <value>Tema de la canción actualizado.</value>
+    <comment>Status line after retouching a song's theme.</comment>
+  </data>
+  <data name="Looks.SermonConDiseno" xml:space="preserve">
+    <value>El sermón tiene ahora el diseño «{0}».</value>
+    <comment>Status line after choosing a design. {0}: the design.</comment>
+  </data>
+  <data name="Looks.SigueTemaPrincipal" xml:space="preserve">
+    <value>«{0}» sigue al tema principal.</value>
+    <comment>Status line. {0}: the song.</comment>
+  </data>
+  <data name="Looks.UsaTema" xml:space="preserve">
+    <value>«{0}» usa ahora el tema «{1}».</value>
+    <comment>Status line. {0}: the song; {1}: the theme.</comment>
+  </data>
+  <data name="Looks.TemaPropio" xml:space="preserve">
+    <value>«{0}» tiene ahora su propio tema («{1}»).</value>
+    <comment>Status line. {0}: the song; {1}: the look it came from.</comment>
+  </data>
+  <data name="Looks.TituloSermon" xml:space="preserve">
+    <value>Diseño del sermón «{0}»</value>
+    <comment>Title of the gallery or the design editor of a sermon. {0}: the sermon.</comment>
+  </data>
+  <data name="Looks.TituloCancion" xml:space="preserve">
+    <value>Tema de la canción «{0}»</value>
+    <comment>Title of the gallery of a song. {0}: the song.</comment>
+  </data>
+  <data name="Sermones.Nuevo.Titulo" xml:space="preserve">
+    <value>Nueva presentación o sermón</value>
+    <comment>Title of the question that names a new sermon.</comment>
+  </data>
+  <data name="Sermones.Nuevo.Pregunta" xml:space="preserve">
+    <value>¿Qué nombre le ponemos?</value>
+    <comment>The question that names a new sermon.</comment>
+  </data>
+  <data name="Sermones.Renombrar.Titulo" xml:space="preserve">
+    <value>Cambiar el nombre</value>
+    <comment>Title of the question that renames a sermon.</comment>
+  </data>
+  <data name="Sermones.Renombrar.Nombre" xml:space="preserve">
+    <value>Nombre:</value>
+    <comment>The field of that question.</comment>
+  </data>
+  <data name="Sermones.Deshacer.Nueva" xml:space="preserve">
+    <value>agregar una diapositiva nueva</value>
+    <comment>What Ctrl+Z would undo after adding a slide to a sermon.</comment>
+  </data>
+  <data name="Sermones.Deshacer.Separar" xml:space="preserve">
+    <value>separar un punto como título</value>
+    <comment>What Ctrl+Z would undo after separating a point.</comment>
+  </data>
+  <data name="Sermones.Deshacer.Versiculos" xml:space="preserve">
+    <value>agregar versículos de la Biblia</value>
+    <comment>What Ctrl+Z would undo after adding verses to a sermon.</comment>
+  </data>
+  <data name="Sermones.Guardado" xml:space="preserve">
+    <value>Sermón guardado.</value>
+    <comment>Status line after saving a sermon.</comment>
+  </data>
+  <data name="Sermones.PuntoComoTitulo" xml:space="preserve">
+    <value>«{0}» quedó como diapositiva de título.</value>
+    <comment>Status line after separating a point. {0}: the point.</comment>
+  </data>
+  <data name="Sermones.SinBiblia" xml:space="preserve">
+    <value>No hay una Biblia instalada.</value>
+    <comment>«Versículos de la Biblia…» with no Bible installed.</comment>
+  </data>
+  <data name="Sermones.Versiculos.Titulo" xml:space="preserve">
+    <value>Versículos de la Biblia</value>
+    <comment>Title of the question that asks for the passage of a sermon's verses.</comment>
+  </data>
+  <data name="Sermones.Versiculos.Pasaje" xml:space="preserve">
+    <value>Pasaje (por ejemplo Juan 2:3-7 o Salmo 23):</value>
+    <comment>The field of that question.</comment>
+  </data>
+  <data name="Sermones.Versiculos.Uno" xml:space="preserve">
+    <value>Se agregó 1 diapositiva con el versículo.</value>
+    <comment>Status line after adding one verse slide.</comment>
+  </data>
+  <data name="Sermones.Versiculos.Varios" xml:space="preserve">
+    <value>Se agregaron {0} diapositivas con los versículos.</value>
+    <comment>Status line after adding several. {0}: how many.</comment>
+  </data>
+  <data name="Sermones.PasajeNoEntendido" xml:space="preserve">
+    <value>No entendí ese pasaje. Escribilo como «Juan 2:3-7».</value>
+    <comment>The passage typed cannot be read.</comment>
+  </data>
+  <data name="Remoto.DireccionNoPermitida" xml:space="preserve">
+    <value>Dirección no permitida: entrá por la IP o por el nombre de la PC.</value>
+    <comment>Answer of the phone page to a request that came through another address.</comment>
+  </data>
+  <data name="Remoto.PuertosOcupados" xml:space="preserve">
+    <value>Puede que otro programa los esté usando.</value>
+    <comment>Notice when no port could be opened.</comment>
+  </data>
+  <data name="Remoto.SinPuertoParaVer" xml:space="preserve">
+    <value>No se pudo abrir ningún puerto para ver la transmisión</value>
+    <comment>Title of that notice, when it was to see the stream inside the program.</comment>
+  </data>
+  <data name="Biblia.Accion.AbrirCapitulo" xml:space="preserve">
+    <value>Abrir el capítulo {0} {1} ({2})</value>
+    <comment>The action noted while opening a chapter. {0}: the book; {1}: the chapter; {2}: the version.</comment>
+  </data>
+  <data name="Biblia.Versiculos.ConPreview" xml:space="preserve">
+    <value>{0} versículo(s). Clic para verlo en PREVIEW; doble clic o Enter lo proyecta.</value>
+    <comment>Line under the Bible's grid with «Ver antes de proyectar» on. {0}: how many verses.</comment>
+  </data>
+  <data name="Biblia.Versiculos.SinPreview" xml:space="preserve">
+    <value>{0} versículo(s). Clic en una diapositiva para proyectar.</value>
+    <comment>The same line with it off. {0}: how many verses.</comment>
+  </data>
+  <data name="Fondo.Accion.QuitarBiblia" xml:space="preserve">
+    <value>Quitar el fondo propio de la Biblia</value>
+    <comment>The action noted while removing the Bible's own background.</comment>
+  </data>
+  <data name="Fondo.Accion.Biblia" xml:space="preserve">
+    <value>Fondo de la Biblia: {0} {1}</value>
+    <comment>The action noted while giving the Bible a colour or gradient. {0}: the kind; {1}: the colours.</comment>
+  </data>
+  <data name="Fondo.BibliaUsara" xml:space="preserve">
+    <value>La Biblia va a usar de fondo {0} cada vez que proyectes un versículo después de otra cosa.</value>
+    <comment>Status line after giving the Bible a colour or gradient. {0}: its description («un degradé azul»).</comment>
+  </data>
+  <data name="Fondo.Accion.Quitar" xml:space="preserve">
+    <value>Quitar el fondo propio de «{0}»</value>
+    <comment>The action noted while removing a song's own background. {0}: the song.</comment>
+  </data>
+  <data name="Fondo.Accion.Propio" xml:space="preserve">
+    <value>Fondo propio de «{0}»: {1}</value>
+    <comment>The action noted while giving a song its own colour or gradient. {0}: the song; {1}: the colours.</comment>
+  </data>
+  <data name="Fondo.CancionUsara" xml:space="preserve">
+    <value>«{0}» va a usar de fondo {1} cada vez que la proyectes.</value>
+    <comment>Status line after giving a song a colour or gradient. {0}: the song; {1}: the description.</comment>
+  </data>
+  <data name="Fondo.SermonUsara" xml:space="preserve">
+    <value>«{0}» va a usar de fondo {1} cada vez que proyectes este sermón.</value>
+    <comment>The same for a sermon.</comment>
+  </data>
+  <data name="Placas.Editando.Aviso" xml:space="preserve">
+    <value>✏ Editando «{0}». «Guardar» la cambia; «Limpiar» la deja como estaba.</value>
+    <comment>Line over the plate's fields while a saved plate is edited. {0}: the plate.</comment>
+  </data>
+  <data name="Placas.CamposLimpios" xml:space="preserve">
+    <value>Campos limpios. Las placas guardadas no cambiaron.</value>
+    <comment>Status line after «Limpiar».</comment>
+  </data>
+  <data name="Placas.Editando" xml:space="preserve">
+    <value>Editando la placa «{0}».</value>
+    <comment>Status line when a saved plate is opened to edit. {0}: the plate.</comment>
+  </data>
+  <data name="Placas.SoloTransmision" xml:space="preserve">
+    <value>Placa sólo en la transmisión (OBS)</value>
+    <comment>Start of the status line when a plate goes only to the stream.</comment>
+  </data>
+  <data name="Placas.EnPantalla" xml:space="preserve">
+    <value>Placa en pantalla</value>
+    <comment>Start of the status line when a plate goes on screen.</comment>
+  </data>
+  <data name="Medios.Orden.MoverUno" xml:space="preserve">
+    <value>Mover el medio «{0}» dentro de «{1}»</value>
+    <comment>The action noted while moving a media inside its tab. {0}: the media; {1}: the tab.</comment>
+  </data>
+  <data name="Medios.Orden.MoverVarios" xml:space="preserve">
+    <value>Mover {0} medios dentro de «{1}»</value>
+    <comment>The same for several. {0}: how many; {1}: the tab.</comment>
+  </data>
+  <data name="Medios.Orden.PasoUno" xml:space="preserve">
+    <value>«{0}» pasó al lugar {1} de «{2}».</value>
+    <comment>Status line after moving a media. {0}: the media; {1}: its place; {2}: the tab.</comment>
+  </data>
+  <data name="Medios.Orden.PasaronVarios" xml:space="preserve">
+    <value>{0} medios pasaron al lugar {1} de «{2}».</value>
+    <comment>The same for several. {0}: how many; {1}: the place; {2}: the tab.</comment>
+  </data>
+  <data name="Canciones.DiapositivaAgregada" xml:space="preserve">
+    <value>Diapositiva nueva agregada.</value>
+    <comment>Status line after adding a slide to a song.</comment>
+  </data>
+  <data name="Candado.Trabado.Canciones" xml:space="preserve">
+    <value>🔒 Orden trabado: las diapositivas de las canciones ya no se mueven al arrastrarlas.</value>
+    <comment>Status line when the songs' lock is turned on.</comment>
+  </data>
+  <data name="Candado.Trabado.Sermon" xml:space="preserve">
+    <value>🔒 Orden trabado: las diapositivas del sermón ya no se mueven al arrastrarlas.</value>
+    <comment>Status line when the sermons' lock is turned on.</comment>
+  </data>
+  <data name="Candado.Destrabado.Canciones" xml:space="preserve">
+    <value>🔓 Orden destrabado: arrastrá una diapositiva de las canciones para cambiarla de lugar, y Ctrl+Z / Ctrl+Y deshacen y rehacen. Los sermones tienen su propio candado. Tocá el candado otra vez para trabarlo.</value>
+    <comment>Status line when the songs' lock is turned off (the keys are written for each system).</comment>
+  </data>
+  <data name="Candado.Destrabado.Sermon" xml:space="preserve">
+    <value>🔓 Orden destrabado: arrastrá una diapositiva del sermón para cambiarla de lugar, y Ctrl+Z / Ctrl+Y deshacen y rehacen. Las canciones tienen su propio candado. Tocá el candado otra vez para trabarlo.</value>
+    <comment>Status line when the sermons' lock is turned off.</comment>
+  </data>
+  <data name="Medios.Vacia" xml:space="preserve">
+    <value>Agregá imágenes o videos con 📥 y aplicalos con un clic.</value>
+    <comment>What an empty media tab says.</comment>
+  </data>
+  <data name="Medios.Carrusel.Vacio" xml:space="preserve">
+    <value>▶ Esta pestaña es un carrusel: arrastrá acá imágenes y videos (o agregalos con 📥) y hacé clic en uno para empezar. Después pasan solos, uno tras otro; para cambiar los segundos o la animación: clic derecho en la pestaña → Configurar…</value>
+    <comment>What an empty carrusel tab says.</comment>
+  </data>
+  <data name="Medios.Transicion.Corte" xml:space="preserve">
+    <value>corte directo</value>
+    <comment>The animation between media of a carrusel, inside a sentence: none.</comment>
+  </data>
+  <data name="Medios.Transicion.Deslizamiento" xml:space="preserve">
+    <value>deslizamiento</value>
+    <comment>The animation between media: sliding.</comment>
+  </data>
+  <data name="Medios.Transicion.Acercamiento" xml:space="preserve">
+    <value>acercamiento suave</value>
+    <comment>The animation between media: a soft zoom.</comment>
+  </data>
+  <data name="Medios.Transicion.Fundido" xml:space="preserve">
+    <value>fundido</value>
+    <comment>The animation between media: a fade.</comment>
+  </data>
+  <data name="Medios.Carrusel.EnOrden" xml:space="preserve">
+    <value>▶ «{0}» es un carrusel en orden: clic en un medio para empezar; las imágenes duran {1} s (o lo que digan sus Propiedades), con {2} entre uno y otro.</value>
+    <comment>Status line when a carrusel tab is opened. {0}: the tab; {1}: seconds per picture; {2}: the animation («fundido»).</comment>
+  </data>
+  <data name="Medios.Carrusel.AlAzar" xml:space="preserve">
+    <value>▶ «{0}» es un carrusel al azar: clic en un medio para empezar; las imágenes duran {1} s (o lo que digan sus Propiedades), con {2} entre uno y otro.</value>
+    <comment>The same for a random carrusel.</comment>
+  </data>
+  <data name="Medios.Fin.Continua" xml:space="preserve">
+    <value>Reproducción continua en «{0}» → {1}.</value>
+    <comment>A media ended and the next of its tab went on. {0}: the tab; {1}: the next media.</comment>
+  </data>
+  <data name="Medios.Fin.Logo" xml:space="preserve">
+    <value>"{0}" terminó → logo.</value>
+    <comment>A media ended and the logo went on. {0}: the media.</comment>
+  </data>
+  <data name="Medios.Fin.CarruselParado" xml:space="preserve">
+    <value>Carrusel «{0}» parado: la salida está apagada. Poné un medio para que siga.</value>
+    <comment>A carrusel stopped because the output is off. {0}: the tab.</comment>
+  </data>
+  <data name="Medios.Fin.SalidaApagada" xml:space="preserve">
+    <value>"{0}" terminó con la salida apagada.</value>
+    <comment>A media ended with the output off. {0}: the media.</comment>
+  </data>
+  <data name="Medios.Fin.Termino" xml:space="preserve">
+    <value>"{0}" terminó.</value>
+    <comment>A media ended. {0}: the media.</comment>
+  </data>
+  <data name="Tarjeta.Antes" xml:space="preserve">
+    <value>Clic: verla en PREVIEW · Doble clic o Enter: proyectar</value>
+    <comment>Tooltip of a slide card with «Ver antes de proyectar» on.</comment>
+  </data>
+  <data name="Tarjeta.Antes.Pagina" xml:space="preserve">
+    <value> · Clic derecho: Propiedades</value>
+    <comment>What follows it for a page of a presentation (keep the space at the start).</comment>
+  </data>
+  <data name="Tarjeta.Antes.Versiculo" xml:space="preserve">
+    <value> · Clic derecho: agregar a la playlist</value>
+    <comment>What follows it for a verse (keep the space at the start).</comment>
+  </data>
+  <data name="Tarjeta.Antes.Cancion" xml:space="preserve">
+    <value> · Arrastrar (con el orden destrabado 🔓): cambiarla de lugar · Clic derecho: más opciones</value>
+    <comment>What follows it for a song's slide (keep the space at the start).</comment>
+  </data>
+  <data name="Tarjeta.CapituloAnterior" xml:space="preserve">
+    <value>Clic: abre el capítulo anterior sin proyectar</value>
+    <comment>Tooltip of the card that jumps to the previous chapter.</comment>
+  </data>
+  <data name="Tarjeta.CapituloSiguiente" xml:space="preserve">
+    <value>Clic: abre el capítulo siguiente sin proyectar</value>
+    <comment>Tooltip of the card that jumps to the next chapter.</comment>
+  </data>
 </root>

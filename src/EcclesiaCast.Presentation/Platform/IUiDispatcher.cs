@@ -40,4 +40,10 @@ public interface IUiDispatcher
 
     /// <summary>Runs <paramref name="function"/> on the screen's thread and hands back its result.</summary>
     Task<T> InvokeAsync<T>(Func<T> function);
+
+    /// <summary>
+    /// The same, at the given <paramref name="priority"/>. Without a screen
+    /// that knows priorities (the tests), in turn like any other.
+    /// </summary>
+    Task<T> InvokeAsync<T>(Func<T> function, UiPriority priority) => InvokeAsync(function);
 }

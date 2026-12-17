@@ -35,10 +35,12 @@ public static class TourActions
     public const string SongSearch = "buscar";
     public const string SongImport = "importar";
     public const string SongImportHolyrics = "importar-holyrics";
+    public const string SongImportPowerPoint = "importar-powerpoint";
     public const string Broadcast = "obs";
     public const string Remote = "celular";
 
-    public static IReadOnlyList<string> Windows { get; } = [SongEditor, SongSearch, SongImport, SongImportHolyrics, Broadcast, Remote];
+    public static IReadOnlyList<string> Windows { get; } =
+        [SongEditor, SongSearch, SongImport, SongImportHolyrics, SongImportPowerPoint, Broadcast, Remote];
 
     /// <summary>The drawings a card can carry («dibujo:»): how the phone looks.</summary>
     public static IReadOnlyList<string> Pictures { get; } = ["celular-pin", "celular-control"];

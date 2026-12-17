@@ -19,6 +19,31 @@ public partial class BroadcastWindow : Window
         _viewModel = viewModel;
         _editStyles = editStyles;
         ShowState();
+        ShowGeneral();
+
+        // 1.6.1: the first time after the update, what changed here.
+        Loaded += (_, _) =>
+        {
+            if (_viewModel.TakeGeneralNotice() is { } notice)
+                Notice.Show(notice.Text, notice.Title);
+        };
+    }
+
+    /// <summary>Ticks the boxes of what goes out at the general address.</summary>
+    private void ShowGeneral()
+    {
+        foreach (var box in GeneralPanel.Children.OfType<System.Windows.Controls.CheckBox>())
+        {
+            if (box.Tag is string name)
+                box.IsChecked = _viewModel.IsInGeneral(name);
+        }
+    }
+
+    /// <summary>A box of «Qué sale en esta dirección»: saved at once, OBS shows it on its next poll.</summary>
+    private void General_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.CheckBox { Tag: string name } box)
+            _viewModel.SetInGeneral(name, box.IsChecked == true);
     }
 
     private void ShowState()

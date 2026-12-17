@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -33,6 +34,16 @@ public sealed partial class PixabayCardViewModel(PixabayHit hit, bool alreadyHav
 
     [ObservableProperty]
     private bool _isSelected;
+
+    /// <summary>The small video to play while the mouse is on it; null for a photo.</summary>
+    public string? PreviewUrl { get; } = PixabayBackgrounds.PreviewUrl(hit);
+
+    /// <summary>
+    /// The picture of that video now playing (what the screen knows how to
+    /// draw, kept as an object); null shows the thumbnail.
+    /// </summary>
+    [ObservableProperty]
+    private object? _previewFrame;
 }
 
 /// <summary>
@@ -213,6 +224,12 @@ public sealed partial class PixabayViewModel : ObservableObject
         if (chosen.Count == 0 || IsBusy)
             return;
 
+        if (DiskSpaceWarning.Check() is { } lowSpace)
+        {
+            Notice.Show(lowSpace, DiskSpaceWarning.Title, NoticeKind.Warning);
+            return;
+        }
+
         Busy("Bajando…");
         _work = new CancellationTokenSource();
         try
@@ -226,7 +243,7 @@ public sealed partial class PixabayViewModel : ObservableObject
             {
                 (0, 0) => "Ya los tenías todos.",
                 (_, 0) => $"Listo: {added} en la pestaña «{_main.SelectedMediaTab}».",
-                (0, _) => "No se pudo bajar. Revisá la conexión y probá de nuevo.",
+                (0, _) => Textos.Pixabay_NoSePudoBajar,
                 _ => $"Se agregaron {added}; {failed} no se pudieron bajar.",
             };
         }

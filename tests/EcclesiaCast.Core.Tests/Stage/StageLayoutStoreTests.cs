@@ -247,4 +247,53 @@ public class StageLayoutStoreTests
         Assert.Null(boxes[0].FontFamily);
         Assert.Equal("Georgia", boxes[1].FontFamily);
     }
+
+    [Fact]
+    public void A_frame_survives_a_trip_through_json()
+    {
+        var layout = new StageLayout
+        {
+            Name = "Con bordes",
+            Boxes = [new StageBox { Kind = StageBoxKind.NextSlide, BorderWidth = 6, BorderColor = "#FF0000" }],
+        };
+
+        var box = StageLayoutStore.Parse(StageLayoutStore.Serialize([layout]))[0].Boxes[0];
+
+        Assert.Equal(6, box.BorderWidth);
+        Assert.Equal("#FF0000", box.BorderColor);
+        Assert.True(box.HasBorder);
+    }
+
+    [Fact]
+    public void A_layout_saved_before_frames_existed_has_none()
+    {
+        const string old = """[{"name":"Viejo","boxes":[{"kind":"LiveText","x":0,"y":0,"width":800,"height":400}]}]""";
+
+        var box = StageLayoutStore.Parse(old)[0].Boxes[0];
+
+        Assert.False(box.HasBorder);
+        Assert.Equal(StageBox.DefaultBorderColor, box.BorderColor);
+    }
+
+    [Fact]
+    public void A_frame_too_thick_or_negative_is_pulled_back()
+    {
+        const string json = """[{"name":"x","boxes":[{"kind":"Clock","borderWidth":500,"borderColor":""},{"kind":"Clock","borderWidth":-4}]}]""";
+
+        var boxes = StageLayoutStore.Parse(json)[0].Boxes;
+
+        Assert.Equal(StageBox.MaxBorderWidth, boxes[0].BorderWidth);
+        Assert.Equal(StageBox.DefaultBorderColor, boxes[0].BorderColor);
+        Assert.Equal(0, boxes[1].BorderWidth);
+    }
+
+    [Fact]
+    public void The_singers_layout_separates_the_live_words_from_the_next_slide()
+    {
+        var singers = StageLayoutStore.Defaults().First(l => l.Name == StageLayoutStore.SingersName);
+
+        Assert.True(singers.Boxes.Single(b => b.Kind == StageBoxKind.LiveText).HasBorder);
+        Assert.True(singers.Boxes.Single(b => b.Kind == StageBoxKind.NextSlide).HasBorder);
+        Assert.False(singers.Boxes.Single(b => b.Kind == StageBoxKind.Overlay).HasBorder);
+    }
 }

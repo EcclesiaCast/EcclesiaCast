@@ -7,14 +7,11 @@ public class PinAttemptLimiterTests
     private static readonly DateTimeOffset Sunday =
         new(2026, 9, 13, 10, 0, 0, TimeSpan.FromHours(-3));
 
-    /// <summary>
-    /// Someone typing a PIN takes a few seconds between tries; the limiter
-    /// only counts one miss per interval, so the tests type like a person.
-    /// </summary>
-    private static void Miss(PinAttemptLimiter limiter, string client, int times)
+    /// <summary>A different wrong PIN each time, as fast as a script sends them.</summary>
+    private static void Miss(PinAttemptLimiter limiter, string client, int times, int first = 1000)
     {
         for (var i = 0; i < times; i++)
-            limiter.RecordFailure(client, Sunday.AddSeconds(i * 3));
+            limiter.RecordFailure(client, (first + i).ToString(), Sunday);
     }
 
     [Fact]
@@ -30,8 +27,7 @@ public class PinAttemptLimiterTests
     {
         var limiter = new PinAttemptLimiter(maxAttempts: 5);
 
-        for (var i = 0; i < 4; i++)
-            limiter.RecordFailure("192.168.1.50", Sunday);
+        Miss(limiter, "192.168.1.50", 4);
 
         Assert.Null(limiter.RetryAfter("192.168.1.50", Sunday));
     }
@@ -43,8 +39,7 @@ public class PinAttemptLimiterTests
 
         Miss(limiter, "192.168.1.50", 5);
 
-        // The fifth miss lands twelve seconds in, and the wait runs from there.
-        Assert.Equal(TimeSpan.FromMinutes(5), limiter.RetryAfter("192.168.1.50", Sunday.AddSeconds(12)));
+        Assert.Equal(TimeSpan.FromMinutes(5), limiter.RetryAfter("192.168.1.50", Sunday));
     }
 
     [Fact]
@@ -69,7 +64,7 @@ public class PinAttemptLimiterTests
         Assert.Null(limiter.RetryAfter("192.168.1.50", later));
 
         // One more miss must not put the client straight back in the corner.
-        limiter.RecordFailure("192.168.1.50", later);
+        limiter.RecordFailure("192.168.1.50", "2000", later);
         Assert.Null(limiter.RetryAfter("192.168.1.50", later));
     }
 
@@ -80,7 +75,7 @@ public class PinAttemptLimiterTests
 
         // One wrong PIN a week, forever, is a volunteer with a bad memory.
         for (var week = 0; week < 10; week++)
-            limiter.RecordFailure("192.168.1.50", Sunday.AddDays(7 * week));
+            limiter.RecordFailure("192.168.1.50", (1000 + week).ToString(), Sunday.AddDays(7 * week));
 
         Assert.Null(limiter.RetryAfter("192.168.1.50", Sunday.AddDays(70)));
     }
@@ -90,39 +85,64 @@ public class PinAttemptLimiterTests
     {
         var limiter = new PinAttemptLimiter(maxAttempts: 5);
 
-        for (var i = 0; i < 4; i++)
-            limiter.RecordFailure("192.168.1.50", Sunday);
-        limiter.RecordSuccess("192.168.1.50");
-
-        for (var i = 0; i < 4; i++)
-            limiter.RecordFailure("192.168.1.50", Sunday);
+        Miss(limiter, "192.168.1.50", 4);
+        limiter.RecordSuccess("192.168.1.50", "7315");
+        Miss(limiter, "192.168.1.50", 4, first: 2000);
 
         Assert.Null(limiter.RetryAfter("192.168.1.50", Sunday));
     }
 
     [Fact]
-    public void A_page_hammering_the_door_counts_as_one_miss_at_a_time()
+    public void The_obs_pin_does_not_buy_more_guesses_at_the_phones()
     {
-        // The streaming page asks three times a second. A stale PIN in OBS
-        // used to lock the machine out in a second and a half.
-        var limiter = new PinAttemptLimiter(maxAttempts: 5, betweenFailures: TimeSpan.FromSeconds(2));
+        var limiter = new PinAttemptLimiter(maxAttempts: 5);
 
-        for (var i = 0; i < 20; i++)
-            limiter.RecordFailure("192.168.1.50", Sunday.AddMilliseconds(i * 300));
+        Miss(limiter, "192.168.1.50", 4);
+        limiter.RecordSuccess("192.168.1.50", "4826", forgetFailures: false);
+        Miss(limiter, "192.168.1.50", 1, first: 2000);
 
-        // Six seconds of asking is three counted misses, not twenty.
-        Assert.Null(limiter.RetryAfter("192.168.1.50", Sunday.AddSeconds(6)));
+        Assert.NotNull(limiter.RetryAfter("192.168.1.50", Sunday, "4826"));
     }
 
     [Fact]
-    public void Someone_guessing_patiently_still_gets_locked_out()
+    public void A_stale_page_repeating_its_old_pin_counts_as_one_miss()
     {
-        var limiter = new PinAttemptLimiter(maxAttempts: 5, betweenFailures: TimeSpan.FromSeconds(2));
+        // The streaming page asks three times a second. A stale PIN in OBS
+        // must not lock the machine out.
+        var limiter = new PinAttemptLimiter(maxAttempts: 5);
+
+        for (var i = 0; i < 2000; i++)
+            limiter.RecordFailure("192.168.1.50", "1111", Sunday.AddMilliseconds(i * 300));
+
+        Assert.Null(limiter.RetryAfter("192.168.1.50", Sunday.AddMinutes(10)));
+    }
+
+    [Fact]
+    public void Guessing_without_a_pause_gets_locked_out_at_the_fifth_pin()
+    {
+        var limiter = new PinAttemptLimiter(maxAttempts: 5);
 
         for (var i = 0; i < 5; i++)
-            limiter.RecordFailure("192.168.1.50", Sunday.AddSeconds(i * 3));
+            limiter.RecordFailure("192.168.1.50", (1000 + i).ToString(), Sunday.AddMilliseconds(i));
 
-        Assert.NotNull(limiter.RetryAfter("192.168.1.50", Sunday.AddSeconds(12)));
+        Assert.NotNull(limiter.RetryAfter("192.168.1.50", Sunday.AddSeconds(1)));
+    }
+
+    [Fact]
+    public void Changing_address_does_not_give_endless_guesses()
+    {
+        var limiter = new PinAttemptLimiter(maxAttempts: 5, maxAcrossClients: 30);
+        limiter.RecordSuccess("192.168.1.20", "7315");
+
+        for (var device = 0; device < 8; device++)
+            Miss(limiter, $"192.168.1.{100 + device}", 4, first: 1000 + device * 10);
+
+        // A new address is turned away; the phone that was already in is not,
+        // as long as it sends the PIN it got right.
+        Assert.NotNull(limiter.RetryAfter("192.168.1.200", Sunday, "7315"));
+        Assert.Null(limiter.RetryAfter("192.168.1.20", Sunday, "7315"));
+        Assert.NotNull(limiter.RetryAfter("192.168.1.20", Sunday, "1234"));
+        Assert.Null(limiter.RetryAfter("192.168.1.200", Sunday.AddMinutes(6), "7315"));
     }
 
     [Fact]
@@ -152,13 +172,13 @@ public class PinAttemptLimiterTests
     [Fact]
     public void Forged_addresses_cannot_grow_the_table_without_bound()
     {
-        var limiter = new PinAttemptLimiter(maxAttempts: 5, window: TimeSpan.FromMinutes(5));
+        var limiter = new PinAttemptLimiter(maxAttempts: 5, window: TimeSpan.FromMinutes(5), maxAcrossClients: 5000);
 
         // A thousand addresses, each with a single miss, an hour ago.
         for (var i = 0; i < 1000; i++)
-            limiter.RecordFailure($"10.0.{i / 256}.{i % 256}", Sunday);
+            limiter.RecordFailure($"10.0.{i / 256}.{i % 256}", "1000", Sunday);
 
-        limiter.RecordFailure("192.168.1.50", Sunday.AddHours(1));
+        limiter.RecordFailure("192.168.1.50", "1000", Sunday.AddHours(1));
 
         Assert.True(limiter.TrackedClients < 1000, $"quedaron {limiter.TrackedClients} clientes en la tabla");
         Assert.Null(limiter.RetryAfter("10.0.0.1", Sunday.AddHours(1)));

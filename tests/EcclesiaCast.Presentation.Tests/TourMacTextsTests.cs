@@ -13,7 +13,7 @@ namespace EcclesiaCast.Presentation.Tests;
 public class TourMacTextsTests
 {
     private static readonly Feature[] NotOnTheMac =
-        [Feature.YouTubeBrowser, Feature.WebPanel, Feature.WindowCapture];
+        [Feature.YouTubeBrowser, Feature.WebPanel, Feature.WindowCapture, Feature.PowerPoint];
 
     // What a Mac reader should never meet: the Windows names of keys and things.
     private static readonly Regex WindowsWords = new(

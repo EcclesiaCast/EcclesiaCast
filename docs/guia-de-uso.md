@@ -12,8 +12,12 @@ también la apaga.
 
 La pantalla elegida se recuerda para la próxima vez.
 
+Si la barra de arriba te ocupa mucho lugar, la flechita **▴** de la izquierda (o
+**Ver → Achicar la barra de arriba**) la deja finita, con los mismos botones.
+
 Al abrir el programa aparece una pantalla de carga con el logo y la versión,
-que se va sola cuando carga la ventana principal. La **primera vez** que se
+que se va sola cuando carga la ventana principal. La ventana abre **maximizada**;
+si la última vez la dejaste sin maximizar, abre con ese tamaño y en ese lugar. La **primera vez** que se
 abre, además, se muestra **Acerca de EcclesiaCast**: tocá **Aceptar** y sigue.
 No vuelve a aparecer, pero lo podés abrir cuando quieras en **Ayuda → Acerca de
 EcclesiaCast**.
@@ -22,9 +26,10 @@ EcclesiaCast**.
 
 En la pestaña **Canciones**:
 
-- **➕ Agregar** es el botón para agregar canciones y ofrece cuatro caminos (el primero
+- **➕ Agregar** es el botón para agregar canciones y ofrece cinco caminos (el primero
   también está arriba, en el menú **Canciones → Crear canción desde cero…**):
-  **Crear desde cero**, **Buscar en internet…**, **Traer de otro programa…** e
+  **Crear desde cero**, **Buscar en internet…**, **Traer de otro programa…**,
+  **Importar desde PowerPoint…** e
   **Importar archivo (.txt, .pro)…**. Crear desde cero abre una canción en
   blanco: pegá la letra, y **cada párrafo** (bloque separado por
   una línea en blanco) es una diapositiva. Opcionalmente, una línea `[Coro]` o
@@ -47,9 +52,32 @@ En la pestaña **Canciones**:
   lrclib.net. Al elegir un resultado ves la letra ya separada en diapositivas
   (con [Coro], [Verso 1]… cuando la página los marca); corregila ahí mismo si
   hace falta y apretá **Importar a la biblioteca**. Podés importar varias sin
-  cerrar la ventana. Necesita internet, claro.
+  cerrar la ventana. Necesita internet, claro; una vez importada, la canción
+  funciona sin internet. También busca en el himnario **Himnos y Cánticos del
+  Evangelio**: escribí el **número** (`15` trae el himno 15 y el coro 15) o
+  palabras del nombre. Cada resultado dice si es «Himno» o «Coro», y al importar
+  aparece «✓ Importada».
+- **➕ → Importar desde PowerPoint…** (también en el menú **Canciones**, y en «Traer de otro
+  programa» como **PowerPoint**): **cada presentación es una canción y cada diapositiva, un
+  párrafo**. Tocá **Abrir archivos…** y elegí una o varias. Aparece la lista de canciones: con el
+  **👁** ves cómo quedó cada una, marcás las que querés y apretás **Importar**. Si una ya está en la
+  biblioteca, pregunta qué hacer.
+  - El **nombre del archivo** es el título. «Título - Artista» separa el artista; si antes del guion
+    hay sólo un número (el del himno), queda todo como título.
+  - Se trae **la letra, no el diseño**: la canción usa tu tema. El texto que es una imagen no se
+    puede leer. Las diapositivas ocultas o sin texto se saltean, igual que el pie de página, la
+    fecha y el número de diapositiva.
+  - Si la primera diapositiva es una portada con el título, entra como un párrafo más: se borra
+    después con el editor de canciones.
+  - Una línea `[Coro]` en una diapositiva no se proyecta: le pone nombre a esa y a las que siguen.
+  - Sirven `.pptx`, `.ppsx`, `.pptm` y `.ppsm` sin tener PowerPoint instalado. Los `.ppt` y `.pps`
+    viejos necesitan PowerPoint en esta computadora; si no lo tenés, guardalos como `.pptx` donde sí
+    esté. Las que no se pueden leer quedan en la lista, con el motivo.
 - **➕ → Importar archivo…** trae archivos sueltos `.txt` o `.pro`.
 - El buscador filtra por título, artista o texto de la letra.
+- **Supr** sobre una canción de la lista (o un sermón, en la pestaña Sermones) pregunta si
+  mandarla a la papelera, igual que clic derecho → **Eliminar**. Después queda elegida la de
+  abajo. Mientras escribís en el buscador, Supr borra letras.
 
 Al escribir la letra, las palabras dudosas se **subrayan en rojo**. El clic
 derecho ofrece las correcciones y también **agregar la palabra al diccionario**
@@ -57,9 +85,18 @@ de la iglesia, que ya viene con vocabulario bíblico. (Necesita el corrector de
 español de Windows, que viene instalado con el idioma.)
 
 **Proyectar:** clic en una diapositiva, o doble clic en la canción para empezar
-desde la primera. Las flechas **←→** navegan en vivo.
+desde la primera. Las flechas **←→** navegan en vivo. Si preferís mirarla antes,
+prendé **Ver antes de proyectar** (ver *Durante el servicio*).
+
+Cada tarjeta de la grilla es una **miniatura de la pantalla**: los renglones se
+cortan donde se cortan en el proyector y atrás va el fondo (el propio de la
+canción, o el del tema). Vale para canciones, sermones (con sus cuadros) y la
+Biblia. Lo que no se ve en la tarjeta es la sombra y el contorno de la letra, para
+que la grilla no se ponga lenta.
 
 ### Arriba de las diapositivas de una canción
+
+Lo mismo vale para las diapositivas de un sermón.
 
 - **🔍 Buscar en la letra…**: escribí unas palabras y se marcan en amarillo las
   diapositivas que las tienen («1 de 2»). **Enter** proyecta la marcada, **↓** o
@@ -69,6 +106,12 @@ desde la primera. Las flechas **←→** navegan en vivo.
   lugar: clic derecho sobre una diapositiva → **Nueva diapositiva después de
   esta…**. En **Editar canción (diseño)** también está **➕ Nueva diapositiva**,
   debajo de la lista.
+- **Adentro del editor** (de canciones y de sermones), la lista de diapositivas
+  de la izquierda hace lo mismo que la grilla: **Supr** borra la elegida, el clic
+  derecho tiene **Duplicar** y **Eliminar**, y se arrastra una diapositiva a otro
+  lugar (una raya marca dónde va a caer). Ahí no hace falta destrabar el
+  candado: nada queda hasta que tocás **Guardar**, y **Cancelar** lo deja como
+  estaba. Mientras escribís en un cuadro, Supr borra letras.
 - **↶ / ↷** (o **Ctrl+Z** / **Ctrl+Y**) deshacen y rehacen los cambios de la
   canción: mover, agregar, borrar, duplicar o pegar diapositivas, la edición
   rápida, el diseño y el editor de la letra. Cada canción tiene los suyos y se
@@ -76,15 +119,217 @@ desde la primera. Las flechas **←→** navegan en vivo.
 - **🔒 Orden trabado**: así arranca, para que las diapositivas no se desacomoden
   sin querer al hacer clic. Si arrastrás una, no se mueve y abajo te dice cómo
   destrabarlo. Tocá el candado y queda **🔓 Orden destrabado** (en amarillo):
-  ahí sí se arrastran. Tocalo otra vez para trabarlo. El programa se acuerda.
+  ahí sí se arrastran a otro lugar (una raya marca dónde va a caer). Tocalo otra
+  vez para trabarlo. El programa se acuerda. Las canciones y los sermones tienen
+  **un candado cada uno**: destrabar un sermón para acomodarlo no deja
+  destrabadas las canciones.
+- **Supr** borra la diapositiva elegida (la última que tocaste, que tiene el borde
+  más claro), igual que clic derecho → **Eliminar**. Con el orden trabado pregunta
+  antes. Mientras escribís en un cuadro, Supr borra letras como siempre. El clic
+  derecho también tiene **Duplicar**, **Copiar** y **Pegar**.
+- Después de mover, duplicar, pegar o borrar una diapositiva, la grilla se queda
+  en esa (o en la de al lado, si la borraste), no vuelve al principio.
+- Una canción **sin fondo** (con un tema sin imagen ni color de fondo) muestra
+  en su tarjeta la cuadrícula gris de «sin fondo», la misma del **Tablero** de la
+  ventana Temas.
 - **🖼 Fondo**: el fondo propio de la canción. Poné una imagen o un video de
   fondo y tocá **🖼 → Usar el fondo que está en pantalla**, o hacé clic derecho
   en una imagen o video de Medios → **Usar como fondo de «…»**. Desde ahí, cada
   vez que proyectes esa canción su fondo se pone solo (le gana al **🎲 al azar
   por canción**). Si en medio de la canción cambiás el fondo a mano, se respeta
   hasta la canción siguiente. **🖼 → Quitar el fondo propio** lo saca.
+- **🖼 → Color o degradé…**: en vez de una imagen o un video, el fondo propio puede ser un
+  **color liso** o un **degradé** de dos colores (sirve igual para canciones y sermones). Elegís
+  «Color liso» o «Degradé», tocás un color de la paleta (son colores que se ven bien en un
+  proyector) o **Otro color…** para cualquiera, y en el degradé el segundo color y la dirección, o
+  uno de los **degradés listos**. Arriba ves cómo queda con la letra. **Usar este fondo** lo deja
+  guardado: el botón pasa a decir **🎨 Fondo: color** o **🎨 Fondo: degradé**, y las tarjetas de la
+  grilla, la vista previa y la galería de diseños ya lo muestran. Al proyectar la canción le gana
+  al fondo del tema y saca la imagen o el video que hubiera en pantalla, para que se vea. Si elegís
+  después una imagen o un video propio, lo reemplaza; **Quitar el fondo propio** lo saca.
+  La ventana tiene dos columnas, la vista previa a la izquierda y los colores a la derecha, y los
+  botones siempre abajo: entra entera aun en una pantalla chica (si no alcanza, sólo la parte de
+  los colores se desplaza).
+- Sin una imagen o un video propio, el botón dice qué fondo trae su look: un
+  sermón con un diseño de color o degradé dice **🎨 Fondo del diseño: degradé**
+  (o «color», o «imagen»), y una canción con tema propio con fondo, **🎨 Fondo de
+  su tema: …**. Ese fondo se ve mientras no haya un fondo de Medios en pantalla,
+  que lo tapa. Sólo si no tiene ninguno de los dos dice **🖼 Sin fondo propio**.
+
+## Presentaciones y sermones
+
+Van en la pestaña **Sermones**, aparte de las canciones. **➕ Nuevo** pide un nombre
+y abre el editor, ya con la diapositiva del título.
+
+- **Agregar diapositivas:** **➕ Nueva diapositiva** en el editor, **➕ Diapositiva**
+  arriba de la grilla, o clic derecho sobre una → **Nueva diapositiva después de
+  esta**. Elegís el formato: título; título y texto; título y puntos; título,
+  puntos y texto; versículos de la Biblia; o en blanco. Escribí encima de los
+  textos de muestra con doble clic: lo que dejes sin cambiar sale en pantalla.
+  **Versículos de la Biblia…** no crea una diapositiva vacía: te pregunta el
+  pasaje (ver más abajo). Sólo si no tenés ninguna Biblia instalada crea una
+  diapositiva de versículo para escribirlo a mano.
+- **Diseños:** en el editor del sermón, abajo, **🎨 Diseño** (el botón dice cuál
+  tiene puesto), o clic derecho en el sermón → **Diseño del sermón…**. Se abre una
+  galería, como las plantillas listas de Temas: cada tarjeta es **tu sermón**
+  dibujado con uno de los 10 diseños: Amanecer, Cartel, Mar profundo, Bosque,
+  Vino, Alto contraste, Atardecer, Pizarra, Pergamino y Luz. Cada uno tiene su
+  fondo (casi todos en degradé), su letra y su forma de destacar los títulos (una
+  raya, una barra, un cuadro o un bloque de color).
+  - **Pasá el mouse** por una tarjeta y la ves grande a la izquierda. **Un clic**
+    la elige; **doble clic** (o **Usar «…»**) la pone.
+  - Debajo de la vista grande hay otras diapositivas del sermón (un título, unos
+    puntos, un versículo) con el mismo diseño. **Clic en una** para verla grande
+    y en todas las tarjetas. Si al sermón todavía le falta alguna, aparece una de
+    ejemplo.
+  - La marca verde **✓ Puesto** dice cuál tiene. Si elegiste otro, el que tenía
+    queda marcado **Como estaba**: elegilo para volver.
+  - Desde el editor, el diseño se ve enseguida en las diapositivas y queda al
+    **Guardar** (**Cancelar** lo deja como estaba). Desde el clic derecho, se
+    guarda al tocar **Usar**.
+  - Lo que escribiste no se toca: cambian los colores, la letra, el tamaño y el
+    lugar de los títulos, los puntos, los versículos y las citas. Las diapositivas que agregues después salen con el mismo
+    diseño.
+  - **Sin fondo** (abajo en la galería): todos los diseños sin su fondo, para
+    usar el sermón sobre la cámara o un video.
+  - Si el sermón tiene un fondo propio, la galería lo muestra detrás de cada diseño.
+- **Retocar el diseño:** **✏ Retocar el diseño…** (en la galería y al lado de
+  🎨 Diseño en el editor) o clic derecho en el sermón → **Retocar el diseño del
+  sermón…**. Abajo de la vista grande elegís qué diapositiva retocar: **Título**,
+  **Puntos** o **Versículo**. A la derecha:
+  - **Fondo de todas las diapositivas:** el color, un **degradé** hacia un segundo
+    color (de costado, de arriba abajo o en diagonal) o **Sin fondo** (para la
+    cámara o un video).
+  - **El bloque que retocás:** en Puntos se elige entre **El título** y **Los
+    puntos**; en Versículo, entre **El versículo** y **La cita**. Para cada uno:
+    letra, tamaño, negrita, cursiva, mayúsculas, color, alineación y lugar
+    (**Arriba ↕ abajo**, **Ancho** y **Alto**). En la vista grande, una línea
+    punteada marca dónde empieza y termina cada cuadro, con su nombre; el que
+    estás tocando va resaltado en amarillo. Esa línea es sólo del editor: no sale
+    en la pantalla ni en las miniaturas.
+  - **Para que se destaque:** un **cuadro de color detrás** (un color
+    semitransparente deja ver el fondo) y una **barra al costado** o una **raya
+    debajo**, con su color.
+  - Al terminar, dos botones (los dos lo ponen en todas las diapositivas del
+    sermón, sin tocar lo escrito):
+    - **Usar sólo en este sermón:** queda como diseño de este sermón. En la
+      galería aparece primero, con el nombre del diseño y «(retocado)».
+    - **Guardar como diseño nuevo…:** le ponés un nombre y queda en la galería de
+      **todos** los sermones, en el grupo **Tus diseños**, con su vista previa. Si
+      ya tenés uno con ese nombre, te pregunta si lo reemplaza.
+  - **Volver a «…»** deshace lo que cambiaste en la ventana.
+- **Tus diseños** (en la galería): al elegir uno aparecen **✎ Renombrar…** y
+  **🗑 Borrar**. Borrarlo lo saca de la galería; los sermones que ya lo tienen
+  puesto lo conservan. Se guardan en la biblioteca, así que entran en la copia
+  de seguridad.
+- **Restablecer diapositiva** (abajo, en el editor) devuelve la diapositiva a su
+  formato: un título a título, un versículo a versículo, unos puntos a puntos,
+  con los cuadros en su lugar y el diseño del sermón. Lo que escribiste queda.
+- **Versículos de la Biblia:** **➕ Diapositiva** (arriba de la grilla) o
+  **➕ Nueva diapositiva** (en el editor) → **Versículos de la Biblia…**.
+  Escribí el pasaje (por ejemplo `Juan 2:3-7`), cuántos versículos van en cada
+  diapositiva (uno por diapositiva, o de a dos o tres juntos) y su formato:
+  - **El del sermón:** con el diseño del sermón y la cita en un cuadro aparte,
+    abajo.
+  - **El de la Biblia:** como se proyecta desde la pestaña Biblia, con el tema de
+    la Biblia (letra, fondo y la cita donde la pone ese tema).
+
+  **Versión:** de qué Biblia salen los versículos. Arranca en la que estás
+  usando, pero podés elegir cualquier otra instalada sin cambiar la de la
+  pestaña Biblia.
+
+  **Segunda versión:** si tenés más de una Biblia instalada, podés elegir otra
+  para que cada diapositiva muestre el versículo en las dos, como la pestaña
+  Biblia con dos versiones: `[RV1909] …` arriba y `[BLM] …` debajo. Funciona
+  con los dos formatos. Con **Ninguna** sale sólo la versión elegida arriba. En
+  la lista no aparece la que elegiste como versión principal.
+
+  Cada versión va en **su propio cuadro**, así le cambiás a cada una la letra,
+  el tamaño, el color y el estilo por separado. En el editor, en la lista de
+  cuadros (el selector arriba del panel de formato, a la derecha) se llaman
+  por su versión: **Versión RV1909** es la principal y **Versión BLM** la segunda. La segunda arranca
+  debajo de la primera, en cursiva y un poco más chica, y se achica sola si el
+  versículo es largo para que entre en su cuadro. Los versículos con dos
+  versiones hechos con la 1.6.1-prueba.8 se siguen viendo igual. Si abrís el
+  sermón en el editor y tocás **Guardar**, pasan a tener cada versión en su
+  cuadro.
+
+  La ventana se acuerda de la versión y de la segunda versión que elegiste la
+  última vez, también después de cerrar el programa.
+
+  Si el pasaje no existe, la ventana te dice por qué (por ejemplo «Salmos tiene
+  150 capítulos: no hay capítulo 170») y te deja corregirlo.
+- **Los versículos en el editor del sermón:** la pestaña **Versículos** (a la
+  derecha, al lado de **Texto** y **Caja**) aparece cuando la diapositiva
+  elegida es de un versículo. Lista cada pasaje (con su versión, o las dos:
+  «Juan 2:3-7 · RV1909 + BLM · formato del sermón») y, debajo, sus
+  diapositivas. Elegí una para verla en el lienzo; al elegir un versículo en la
+  lista de la izquierda, la pestaña también lo marca.
+  - Una diapositiva de versículo **sin pasaje** (hecha a mano, o con una prueba
+    anterior en la que «Versículo» la creaba vacía) también muestra la pestaña:
+    **➕ Agregar pasaje…** pone los versículos en su lugar.
+  - El **texto de un versículo no se cambia** (es el de la Biblia), ni ahí ni en
+    el lienzo. La cita (su cuadro) y el formato sí.
+  - **🗑 Sacar** saca el pasaje entero, o sólo la diapositiva si elegiste una.
+  - **➕ Agregar pasaje…** suma otro, después de la diapositiva elegida.
+  - **＋1 antes** y **＋1 después** suman un versículo de ese lado de la
+    diapositiva elegida. Primero rellenan lo que falta adentro del pasaje (si
+    sacaste la de Salmos 23:2 y estás en la del 23:1, **＋1 después** la trae de
+    vuelta); cuando no falta nada, suman el anterior o el siguiente al pasaje.
+    Sólo avisa «no tiene más versículos de ese lado» cuando de verdad no hay más.
+  - **✏ Editar pasaje…** (o doble clic en el renglón del pasaje, el de
+    «Salmos 23:1-6 · formato del sermón») abre la misma ventana de cuando lo
+    agregaste, con la cita, cuántos versículos van en cada diapositiva y el
+    formato. Escribí el pasaje como lo querés: de `Juan 2:3-7` a `Juan 2:1-10`
+    suma dos antes y tres después, rellena los que falten en el medio, y si lo
+    achicás saca las diapositivas que quedan afuera. Lo que ya tiene queda como
+    está. Si cambiás cuántos van en cada diapositiva, la **versión** o la
+    segunda versión (sumarla, cambiarla o sacarla con **Ninguna**), las del
+    pasaje se hacen de nuevo, con la letra que les habías puesto a cada versión.
+    Los versículos que se suman con **＋1** o al editar el pasaje salen con las
+    mismas versiones que el resto y con la misma letra, tamaño, color y lugar
+    de cada versión que la primera diapositiva del pasaje.
+  - **Formato del pasaje:** **El del sermón** o **El de la Biblia**. Se rehacen
+    las diapositivas del pasaje; el texto queda.
+- **Copiar el formato** de una diapositiva a otras del mismo tipo: un título a
+  otro título, un versículo a otro versículo, unos puntos a otros puntos. Clic
+  derecho → **Copiar formato**, y en la otra **Pegar formato** (o **Pegar formato
+  en todas las de…**). Está en la grilla y en la lista de diapositivas del
+  editor, y se puede copiar en uno y pegar en el otro. Pasan los cuadros, la
+  letra, los colores y los lugares; lo escrito no se toca. En el editor,
+  **Aplicar formato a las de este tipo** (abajo) pasa el de la diapositiva
+  elegida a todas las de su tipo.
+- **Viñetas y números:** **• Viñetas** y **1. Números** los ponen o los sacan en
+  los renglones elegidos. Escribiendo, **Enter** agrega el siguiente y **Enter**
+  en uno vacío termina la lista.
+- **Un punto como diapositiva de título:** clic derecho en la diapositiva →
+  **Separar un punto como diapositiva de título**. Queda una diapositiva nueva
+  después de ésa; el punto sigue en la original. Los puntos separados quedan en
+  el orden de la lista aunque los separes salteados: con tres puntos, separar el
+  3 y después el 2 deja puntos → 2 → 3.
+- En la transmisión (OBS o vMix) salen el texto principal, el título y la cita
+  de cada diapositiva, uno debajo del otro, con el estilo de la pestaña
+  **Sermones** de Transmisión → Estilos de la transmisión…. Tienen su propia
+  dirección, `/salida/sermones` (ver el capítulo 10).
 
 ## 3. Biblia
+
+La Biblia tiene **su propia sección**: con la pestaña **Biblia** abierta, el
+panel de la izquierda se ensancha (para los libros, capítulos y versículos) y el
+centro muestra el **capítulo para leer**, una fila por versículo, con las dos
+versiones lado a lado si usás dos, y el nombre de cada una arriba. El versículo
+que está en pantalla se marca en rojo. Se usa igual que las tarjetas: un clic
+lo proyecta (o lo marca en PREVIEW, con «Ver antes de proyectar»), doble clic o
+Enter, y las flechas. El botón **📖 Lectura ⇄** de arriba de los versículos
+vuelve a las tarjetas (y **▦ Tarjetas ⇄** a la lectura); también en **Ver → La
+Biblia en su propia sección**. Al volver a Canciones, el panel recupera su
+ancho.
+
+Con el capítulo en lectura, **↑ ↓** cambian de versículo, igual que **← →**.
+En **Ver** tenés **Libros de la Biblia con colores** (la lista toma los colores
+de la grilla) y **Ocultar la grilla de Versículos con la lectura abierta**:
+quedan los libros y los capítulos, con más lugar. Al pasar de la pestaña
+Canciones a Biblia, y al revés, el centro vuelve a lo último que tenías abierto.
 
 En la pestaña **Biblia**:
 
@@ -94,11 +339,15 @@ En la pestaña **Biblia**:
   fondo que está en pantalla, elegir uno de la biblioteca por pestaña o quitarlo (también: clic
   derecho en un medio → **Quitar el fondo de la Biblia**). Las carpetas de medios que van encima de
   todo llevan un ícono de dos cuadros superpuestos, en amarillo: lo que hay ahí no sirve de fondo.
+  En ese botón, **Color o degradé…** le pone a la Biblia un color liso o un degradé en vez de una
+  imagen (el mismo selector de las canciones); el botón dice **🎨 Biblia: color** o **🎨 Biblia:
+  degradé**, y al proyectar un versículo después de otra cosa saca la imagen o el video que hubiera.
 - **Dividir**: al lado del botón **🖼**, la casilla **Dividir** y su número (máximo de caracteres por
   diapositiva) parten los versículos largos en varias diapositivas, sin abrir el editor de temas. Es
   la misma opción del tema de la Biblia (ver **Temas**): queda guardada ahí, y el pasaje abierto se
   rearma sin salir del versículo que está en pantalla. También está en el celular.
-- **🕘 Historial**, a la derecha de la caja de la cita, tiene los versículos que proyectaste: un
+- **🕘 Historial**, a la derecha de la caja de la cita, tiene los versículos que proyectaste (con
+  las flechas, los que quedaron en pantalla unos segundos): un
   clic lo carga y lo marca, doble clic lo proyecta (también se abre con la flecha ↓ en la caja
   vacía). Con el panel angosto el botón es sólo 🕘.
 - **📥** importa una Biblia en **JSON** o en **XML** (Zefania, o el de OpenSong que usan ProPresenter, Holyrics y FreeShow). Si la tuya está en otro formato (Word, PDF, texto), **Biblias → Cómo preparar una Biblia para importar…** trae un ejemplo de cada formato y unas instrucciones para pedirle a una IA que la convierta.
@@ -125,19 +374,29 @@ En la pestaña **Biblia**:
   `jn 3:16-18`, `sal 23`, `1 co 13`. Con una referencia, **Enter** proyecta el
   versículo indicado.
 - Escribir una palabra suelta busca en el texto de la versión activa.
-- Cada capítulo empieza y termina con tarjetas **◀ Anterior / ▶ Siguiente**:
-  con las flechas recorrés la Biblia entera, cruzando de libro.
+- Cada capítulo empieza y termina con tarjetas **◀ Anterior / ▶ Siguiente**. Un
+  **clic** abre ese capítulo **sin proyectar nada**, y elegís el versículo.
+  Con las **flechas**, en cambio, recorrés la Biblia entera en pantalla, cruzando
+  de libro.
 
 ## 4. Fondos (imágenes y videos)
 
 En la barra **MEDIOS**, abajo:
 
-- Las **pestañas** (Fondos, Anuncios, y las que agregues con **＋**) van en
+- Las **pestañas** (Fondos, Anuncios, Carrusel, y las que agregues con **＋**) van en
   una lista a la izquierda y organizan los medios. Con **clic derecho** sobre
-  una: **Cambiar nombre…** (sirven los emojis), **Configurar…** (todo lo de la
-  pestaña va como *fondo*, como *primer plano* o *como diga cada medio*; para
-  primer plano, «Al terminar, mostrar el logo») y **Eliminar…** (los medios
-  dejan de verse en el programa; los archivos no se borran).
+  una: **Cambiar nombre…** (sirven los emojis), **Configurar…** y **Eliminar…**
+  (los medios dejan de verse en el programa; los archivos no se borran).
+- **Configurar…** abre una ventana con dos columnas de recuadros; cada opción
+  trae una explicación corta:
+  - **Dónde va**: todo lo de la pestaña como *fondo*, como *primer plano* o
+    *como diga cada medio*; para primer plano, «Al terminar, mostrar el logo».
+  - **Sonido y transmisión**: **🔇 Silenciar los medios de la pestaña** y
+    **📡 Sale en la transmisión (OBS o vMix)**. Esta última es la misma casilla
+    «📡 en transmisión» de arriba de Medios y del clic derecho en la pestaña:
+    cambiada en un lugar, cambia en todos.
+  - **Brillo** de todos sus medios (más abajo se explica).
+  - **Carrusel** y **Presentación** (más abajo).
 - **Fondos de ejemplo.** Si en el instalador dejaste tildado «Agregar 10 fondos
   en video», la primera vez que abrís el programa aparecen en una pestaña
   **Fondos de ejemplo**: videos que se mueven en bucle, sin sonido (luces que
@@ -151,6 +410,11 @@ En la barra **MEDIOS**, abajo:
   tenés PowerPoint, exportá la presentación a PDF y entra igual).
 - También podés **arrastrar archivos desde el Explorador** a la barra: se
   agregan a la pestaña elegida (el borde se marca mientras arrastrás).
+- **Ordenar las tarjetas:** arrastrá una tarjeta (o varias elegidas) a otro lugar
+  de la misma pestaña; una **raya de color** marca entre qué dos tarjetas va a
+  caer. Ese orden queda guardado y es el que sigue el carrusel *en orden*. Lo
+  que agregás entra al final de la pestaña, y lo que llevás a otra pestaña
+  (soltándolo sobre su nombre) queda al final de ésa.
 - **Clic** en una miniatura la aplica al instante. El fondo **persiste entre
   diapositivas**: cambiar de verso no reinicia el video.
 - **Clic derecho → Propiedades** abre el Inspector:
@@ -186,12 +450,46 @@ En la barra **MEDIOS**, abajo:
     video** de la biblioteca detrás. El video desenfocado sale de los mismos
     cuadros que ya se están dibujando: no abre un segundo reproductor.
 - **Sin fondo (F4)**, arriba, lo quita **sin sacar la letra**.
-- Con un video en pantalla aparece la **barra de reproducción**: volver al
-  principio, ±10 segundos, reproducir/pausar y una barra para moverte. Al lado
-  está el **desenfoque**, que se ajusta en vivo y queda guardado en ese medio.
+- Debajo del EN VIVO está la **barra de reproducción**, en dos filas bajas: arriba **⏮** (volver al
+  principio), **⏪ ⏩** (±10 segundos), **▶/⏸**, el botón **🔊/🔇** (clic: silenciar el video
+  o darle sonido) y la barra del volumen (en pantallas chicas el «100 %» se esconde); abajo, sola, la barra para moverte por el video, con el tiempo. Queda
+  siempre en su lugar, **apagada (gris) mientras no hay video**, así el cuadro
+  EN VIVO no cambia de tamaño al pasar a la Biblia o a una letra. El **▾** de la
+  punta la achica a una sola fila (esconde el volumen y deja los botones con la barra de avance) y **▸**
+  lo vuelve a mostrar.
+  En la barra de medios, abajo, está el **desenfoque**, que se ajusta en vivo y
+  queda guardado en ese medio.
+- Al lado del desenfoque está el **Brillo** (de −100 a +100): menos de 0
+  oscurece el medio y más de 0 lo aclara, para que resalte la letra; 0 lo deja
+  como es y la **✕** vuelve a 0. A diferencia del desenfoque, queda guardado en
+  la **pestaña**: todos sus medios salen con ese brillo (por ejemplo, «Fondos»
+  en −30). También se pone en clic derecho en la pestaña → **Configurar…** →
+  «Brillo de todos sus medios». Se ve igual en imágenes, videos y YouTube, en
+  la vista previa y en las tarjetas de la grilla. No aparece cuando el fondo
+  es un logo o una página web en vivo, que no son de ninguna pestaña. En la
+  transmisión no se aplica.
 - **▶▶ continua** hace que la pestaña funcione como playlist: al terminar un
   video arranca el siguiente, y al final vuelve al primero. Ideal para dejar un
   bucle de avisos antes de la reunión.
+- **▶ Carrusel.** La pestaña **Carrusel** viene lista para pasar sola sus
+  imágenes y videos: arrastrá ahí los anuncios, hacé **clic en uno** y siguen
+  solos, en orden, a pantalla completa, **10 segundos cada imagen** (los videos
+  hasta que terminan; una imagen con sus propios segundos en Propiedades usa
+  esos) y con un **fundido** entre uno y otro. Al llegar al último vuelve al
+  primero. Se corta cuando elegís otra cosa: una canción, otro medio o **Sin
+  fondo (F4)**, y también con **Apagar salida (Esc)**: con la salida apagada
+  queda parado y no vuelve solo; al poner de nuevo un medio de la pestaña,
+  sigue desde ahí. Va en primer plano porque los anuncios se leen solos: como
+  fondo quedarían tapados por la letra.
+  - **Cualquier pestaña puede ser un carrusel**: clic derecho → **Configurar…**
+    → recuadro **▶ Carrusel: pasar los medios solos**, *en orden* o *al azar*
+    (sin repetir hasta que salgan todos). Ahí elegís cuántos segundos dura cada
+    imagen, la **animación entre uno y otro** (ninguna, fundido, deslizar o
+    acercar suave) y cuánto dura la animación. Las pestañas que son carrusel
+    llevan un **▶** en la lista.
+  - Con **bajo rendimiento** prendido la animación es un corte directo.
+  - Si borrás la pestaña Carrusel no vuelve a aparecer; si ya tenías una con
+    ese nombre, el programa no la toca.
 - **🎲** pone un fondo al azar de la pestaña que estés viendo, en el momento.
 - **🎲 al azar por canción** hace que **cada canción que proyectás se lleve un
   fondo distinto** de esa pestaña. Marcalo en *Fondos* y esa pasa a ser la
@@ -201,11 +499,23 @@ En la barra **MEDIOS**, abajo:
 > el mismo dos canciones seguidas. Si en medio de una canción aplicás un fondo
 > a mano, se respeta hasta la canción siguiente. Sólo entran los medios
 > marcados como *Fondo*: los de *Primer plano* taparían la letra.
-- Un video de **YouTube** recién agregado **entra sin sonido**, para que nada suene de golpe:
-  tocá **🔇 Sin sonido** debajo del EN VIVO para que suene (el video lo recuerda).
+- Un video de **YouTube** recién agregado, para reproducir por internet o descargado, **entra
+  con sonido** (salvo que su pestaña esté silenciada en *Configurar…*). Los agregados antes de
+  la 1.6.1 que entraron silenciados siguen así: tocá **🔇 Sin sonido** debajo del EN VIVO para
+  que suenen (el video lo recuerda).
+- La **ventana de ▶ YouTube** para buscar abre **sin sonido**, así no suena encima de lo que se
+  proyecta. Si querés escuchar un video antes de agregarlo, tocá **🔇 Sin sonido** arriba (pasa
+  a **🔊 Con sonido**).
+- **Buscar fondos en Pixabay.** El botón **🎞 Fondos** de la barra de medios (o el menú
+  Fondos → «Buscar fondos en Pixabay…») busca videos y fotos de fondo que se pueden usar
+  gratis. **Dejá el mouse sobre un video** y se reproduce un poco, sin sonido, para ver cómo
+  se mueve; al sacarlo vuelve la miniatura. Elegís los que quieras con un clic y **Bajar los
+  elegidos** los trae a la pestaña que digas. Los que ya tenés aparecen marcados.
 - **Videos de YouTube.** Con **▶ YouTube** los buscás dentro del programa, y con **🔗**
   pegás el link de uno. Al sumarlos elegís **🌐 Reproducir por internet** o
-  **💾 Descargar para usar sin internet**. Ojo: un video pasado por internet **puede mostrar
+  **💾 Descargar para usar sin internet**. Los que quedan por internet toman solos el **título
+  del video** (los agregados antes con un código, como «YouTube DctG4SabK9k», se arreglan la
+  próxima vez que abras el programa con internet; un nombre que les pusiste vos no se toca). Ojo: un video pasado por internet **puede mostrar
   anuncios en la pantalla** (con cuenta Premium, no); la copia descargada no los tiene. Para
   buscar no hace falta cuenta. Uno que quedó por internet se baja después con
   **clic derecho → Descargar para uso local**: así no dependés de internet durante el
@@ -338,16 +648,25 @@ Botón **🎨 Temas** en la barra superior:
 
 - Editás tipografía, tamaño (con **auto-ajuste**: si un versículo no entra, se
   achica solo), negrita/cursiva, color, alineación, márgenes e interlineado.
-- **Transición** («Cómo entra y sale la diapositiva»): sin transición (corte),
-  fundido, de costado (entra por la derecha), hacia arriba (entra por abajo) o
-  se acomoda (zoom), con su duración en segundos. **▶ Ver ejemplo** la muestra
-  en la vista previa. Como es parte del tema, podés tener las canciones con
-  fundido y la Biblia con corte seco.
+- **Transición**: son **tres, cada una por separado**. **Entrada** es cómo
+  aparece la primera diapositiva, cuando no había letra en pantalla (al empezar
+  una lectura o una canción, o al volver de *Clear*, *Black* o *Logo*). **Entre
+  diapositivas** es cómo pasa de un versículo o una parte de la canción a la que
+  sigue. **Salida** es cómo se va la letra con *Clear* o *Logo*. Al pasar de una
+  canción a la Biblia (o al revés), lo que estaba se va con su salida y lo nuevo
+  llega con su entrada. Cada una puede ser sin transición (corte), fundido, de
+  costado, hacia arriba o zoom, con su duración en segundos. **▶ Ver ejemplo**
+  muestra las tres seguidas en la vista previa. Como son parte del tema, podés
+  tener las canciones con fundido y la Biblia con corte seco. *Black* tiene su
+  propio tiempo (**Proyección → Transiciones…**), igual que la transmisión.
 - **Uso de mayúsculas**: como está escrito, TODAS MAYÚSCULAS, Cada Palabra,
   como oración o todas minúsculas — cambia lo proyectado sin tocar el texto
   guardado.
 - **Sombra** con intensidad y difusión, y **contorno** de la letra con grosor y
   color: es lo que salva la letra blanca sobre un fondo blanco.
+- **Fondo en degradé** (sección **Fondo**): tildá «Degradé hacia un segundo
+  color», elegí ese color y para dónde va (de costado, de arriba abajo o en
+  diagonal).
 - Los tamaños se escriben como número y se ajustan de a un punto con **−** y
   **+** (con Shift, de a diez).
 - La **caja de texto** se arrastra sobre el lienzo, se redimensiona desde
@@ -379,6 +698,30 @@ quita.
 Cada **canción puede tener su propio tema**, y cada **diapositiva** su propio
 diseño (clic derecho sobre la canción → *Editar canción (diseño)*).
 
+**El tema de una canción, con vista previa.** El botón **🎨 Tema** de la canción
+(arriba de la grilla, dice qué tema usa), el clic derecho → **Tema de esta
+canción…** y el botón **🎨 Tema** abajo en el editor de la canción abren una
+galería con la canción dibujada en cada opción:
+
+- **Tus temas:** **Tema principal** (la canción lo sigue: si cambiás el principal,
+  cambia también ella; es lo que tienen todas al principio), los otros temas de
+  canciones que hiciste, y **Su tema propio** si ya tiene uno.
+- **Plantillas listas:** las mismas de Temas (Clásico, Claro, Sobre video, Tercio
+  inferior, Tercio superior (la letra en una franja arriba), Elegante, Alto contraste, Franjas…). Elegir una la pone como **tema
+  propio** de la canción: el tema principal no cambia y ya no la toca.
+  Vienen sin la leyenda del nombre y el autor (si la querés, Temas → Leyenda).
+- **Sin fondo** (abajo): todas las opciones sin su fondo, para la cámara o un
+  video. Si elegís así el tema principal u otro tuyo, queda como tema propio.
+- Si la canción tiene **fondo propio** (una imagen o un video), la galería lo
+  muestra detrás de cada opción, como va a salir. Sin fondo propio, lo que no
+  tiene fondo se ve a cuadros.
+- Se usa igual que la galería de los sermones: pasar el mouse para verla grande,
+  clic para elegir, **Usar «…»** o doble clic para ponerla. Abajo de la vista
+  grande, otras partes de la canción (verso, coro, puente). La marca **✓ Puesto**
+  dice cuál tiene.
+- **✏ Retocar letra, colores y fondo…** abre el editor de temas de la canción,
+  como antes, para cambiar lo que haga falta.
+
 ## 6. Playlist del servicio
 
 En el panel **PLAYLIST**:
@@ -404,13 +747,58 @@ versículo se carga en la pestaña Biblia y el medio se aplica de fondo.
 
 ## 8. Durante el servicio
 
-**LIVE, PREVIEW y ESCENARIO** son las tres pestañas del recuadro de arriba a la
-derecha: *LIVE* es lo que se está proyectando, *PREVIEW* la diapositiva que
-sigue y *ESCENARIO* lo que ven los músicos, esté prendida o no esa pantalla.
-Con un video en pantalla, sus botones se ven tanto en LIVE como en PREVIEW. Si
-preferís dos recuadros, uno arriba del otro, tildá **Ver → Separar el PREVIEW
-del LIVE** (ahí, PREVIEW sigue teniendo su **Siguiente / Escenario**); el
-programa recuerda lo que elijas.
+**LIVE, PREVIEW, ESCENARIO y TRANSMISIÓN** son las pestañas del recuadro de
+arriba a la derecha: *LIVE* es lo que se está proyectando, *PREVIEW* la
+diapositiva que sigue, *ESCENARIO* lo que ven los músicos, esté prendida o no
+esa pantalla, y *TRANSMISIÓN* lo que sale en OBS o vMix: la misma página de
+`/salida`, con los estilos y las transiciones de la transmisión y las placas que
+van sólo ahí (LIVE no las muestra). Al abrir TRANSMISIÓN se prende la salida
+para OBS si estaba apagada. Con un video en pantalla, sus botones se ven tanto
+en LIVE como en PREVIEW. Si preferís dos recuadros, uno arriba del otro, tildá
+**Ver → Separar el PREVIEW del LIVE** (ahí, PREVIEW tiene **Siguiente /
+Escenario / Transmisión**); el programa recuerda lo que elijas.
+
+**Multivista**: para ver las tres cosas a la vez, el botón **⧉** al lado de las
+pestañas (o **Ver → Multivista**) abre una ventana con la pantalla del público
+grande a la izquierda y, a la derecha, el escenario y lo que sale en OBS. Es
+sólo para mirar: se puede agrandar o llevar a otro monitor, y la próxima vez se
+abre en el mismo lugar. Como la pestaña TRANSMISIÓN, prende la salida para OBS
+si estaba apagada.
+
+El **alto** de esos recuadros también se ajusta: arrastrá la línea que hay entre
+el recuadro y las pestañas de abajo (texto rápido, aviso, placas…) para darle
+más lugar a uno o a las otras, y con los recuadros separados, la línea entre
+LIVE y PREVIEW. El cuadro de adentro crece con el alto sin deformarse. El
+programa recuerda las alturas; **Ver → Volver al diseño original** las vuelve a las de fábrica
+(cada recuadro tan alto como su imagen).
+
+**Ver antes de proyectar** (la casilla al pie de las diapositivas, o
+**Proyección → Ver antes de proyectar**) viene apagada. Prendida:
+
+- **Un clic** en un versículo, una parte de una canción o una página de una
+  presentación sólo la muestra en **PREVIEW**: en pantalla no cambia nada. La
+  tarjeta queda marcada en azul. Vale también para los botones con el número de
+  versículo y para las páginas tocadas en la barra de medios.
+- **Doble clic o Enter** la proyecta.
+- **Las flechas** siguen como siempre: con una diapositiva en vivo, pasan a la
+  que sigue o a la anterior en pantalla.
+- Lo que ya pedía más que un clic proyecta igual que antes: el doble clic en una
+  canción, la playlist, el historial o un resultado de la Biblia, y el Enter de
+  los buscadores. El celular y «Seguir la canción» tampoco esperan.
+- Si al prenderla el PREVIEW está escondido (es una pestaña junto a LIVE, o está
+  mostrando el escenario), el programa pregunta si querés mostrarlo. Si decís
+  que sí, LIVE y PREVIEW quedan en dos recuadros.
+- **Las imágenes y los videos de la barra de medios también esperan.** Un clic
+  en un fondo lo muestra en PREVIEW **detrás de la diapositiva marcada**, para
+  ver cómo queda la canción con ese fondo antes de ponerlo; un medio de primer
+  plano (un anuncio) se ve solo, como va a salir. Abajo del PREVIEW dice qué
+  medio espera, con una **✕** para dejarlo sin poner. Se pone con **doble clic**
+  en su tarjeta o **Enter**; un fondo también entra al proyectar una
+  diapositiva. Los PDF y PowerPoint son páginas: esperan como diapositivas. Las
+  páginas web, las ventanas y YouTube salen al primer clic, como siempre.
+- Fuera de eso, el PREVIEW muestra el fondo que está puesto: si al proyectar
+  entra el fondo propio de la canción o de la Biblia, ese cambio se ve recién en
+  pantalla.
 
 | Atajo | Qué hace |
 |---|---|
@@ -419,8 +807,19 @@ programa recuerda lo que elijas.
 | **F2** | *Clear* — oculta el texto, deja el fondo |
 | **F3** | *Logo* |
 | **F4** | Quita el fondo, dejando la letra |
-| **Esc** dos veces | Apaga la salida (el primer toque sólo avisa) |
+| **Esc** | Apaga la salida |
 | **Ctrl+Enter** | Proyecta el texto rápido |
+
+**Atajos propios**: en **Ajustes → Atajos** le das una tecla a lo que usás
+seguido: poner cada escenario, prender o apagar la pantalla de escenario, el
+cronómetro (arrancar o pausar, volver a cero), el temporizador de la sección
+(arrancar o pausar, la siguiente, sumar o restar un minuto) y la cuenta
+regresiva (pausar o seguir, sumar 30 segundos o 1 minuto, detener). Tocá el
+botón de la acción y apretá la tecla: **F5 a F12**, o **Ctrl** (con o sin
+**Shift**) y una letra o un número. Las que ya usa el programa (F1 a F4, Esc,
+Enter, las flechas, Ctrl+K, Ctrl+Z, Ctrl+C…) no se pueden elegir, ni una que ya
+tenga otra acción: el programa dice con cuál choca. La **✕** se lo saca. Vienen
+todos vacíos y andan con la ventana principal adelante.
 
 - **Logos**: la flecha **▾** al lado de *Logo (F3)* elige cuál se muestra —
   podés tener uno para la reunión general, otro para jóvenes, otro para
@@ -433,6 +832,10 @@ programa recuerda lo que elijas.
   previa se arrastra para correrlo y la ruedita hace zoom. El botón **🖼▦** de
   al lado pone el logo **de fondo**, detrás de la letra, con el desenfoque que
   le hayas puesto.
+  De fábrica viene el logo de **EcclesiaCast** (el ícono con el nombre), **al final de la lista**.
+  Llega una sola vez a todas las instalaciones, también a las que ya tienen logos propios, y no
+  cambia el que tenías elegido: sólo queda elegido si no había ninguno, para que F3 muestre algo
+  desde el primer día. Si lo borrás en *Administrar logos…*, no vuelve.
 
 - **Texto rápido**: escribí un anuncio y proyectalo al momento.
 - **Aviso al pie**: un mensaje que aparece sobre todo lo demás (ideal para
@@ -441,15 +844,32 @@ programa recuerda lo que elijas.
   Texto rápido y Aviso al pie se usan parecido (escribís y mandás, con **Ctrl+Enter**);
   lo que cambia es la pantalla principal. El texto rápido la ocupa entera, con el tema de
   las canciones, en lugar de la letra o el versículo, se ve antes en PREVIEW y se saca con
-  **Clear** o proyectando otra cosa. El aviso es una franja abajo que no reemplaza nada,
+  **Clear** o proyectando otra cosa. Si había una imagen o un video **en primer plano**
+  (que tapa la letra), mientras está el texto rápido el fondo queda **negro**, en la
+  pantalla y en OBS; al sacarlo con **Clear** vuelve ese medio (un video, desde el
+  principio). Si en cambio proyectás una canción o un versículo, el medio no vuelve,
+  como pasa siempre que entra la letra. El aviso es una franja abajo que no reemplaza nada,
   sale incluso con **Black** puesto, tiene su propia letra y tamaño, y sólo se va con
   **Quitar** (Clear no lo saca).
 - **Placas de nombre** («lower third»): escribí el **nombre** y, si querés, el
   **cargo** («Pastor Juan Pérez» / «Predicación») y tocá **Mostrar** (o Enter).
-  Aparece una tarjeta por encima de todo, en el proyector y en la transmisión
-  (dónde y cómo lo dice su **estilo**). En **Dura** elegís cuánto queda: hasta que toques
-  **Quitar**, o 5, 10 o 15 segundos. Cada placa que mostrás queda en la lista de
-  **Guardadas**: el próximo domingo es doble clic y listo; el 🗑 la borra.
+  Aparece una tarjeta en el proyector y en la transmisión. En **Dura** elegís cuánto
+  queda: hasta que toques **Quitar**, o 5, 10 o 15 segundos.
+  La placa **nunca tapa la letra ni el versículo**: mientras está, lo escrito (la
+  canción, la Biblia o el texto rápido) se esconde, y vuelve cuando la placa se va. Si
+  mientras tanto proyectás otra diapositiva o un texto rápido, la placa se va sola y se
+  ve lo que elegiste. **Clear**, **Black** y **Logo** también la sacan de todas las
+  pantallas; después podés mostrar otra encima, y cuando se va queda lo que diga el
+  botón.
+  Con la casilla **Esta placa sólo en la transmisión** sale sólo en OBS o vMix, y el
+  proyector sigue con su letra; se guarda con la placa. **Todas sólo en la
+  transmisión**, arriba de la lista, hace lo mismo con todas.
+  Cada placa que mostrás o guardás queda en la lista de **Guardadas**: el próximo
+  domingo es **doble clic** y listo, sin tocar lo que estés escribiendo. La lista queda
+  **en tu orden**: las nuevas entran arriba, usarlas no las mueve, y las acomodás
+  arrastrándolas (o con clic derecho, «Subir» y «Bajar»). El **✏** carga una placa en
+  los campos para cambiarla (**Guardar** la actualiza en su lugar), el 🗑 la borra y
+  **Limpiar** vacía lo escrito sin borrar ninguna guardada.
   Con **Elegir…** le ponés una **imagen o un video corto** al costado (uno de tus
   logos o cualquier archivo de la computadora; el video va en bucle y sin sonido),
   **a la izquierda o a la derecha** del texto (el botón «◧» / «◨» la cambia de lado; un logo apaisado queda ancho; para OBS el
@@ -458,8 +878,7 @@ programa recuerda lo que elijas.
   solo en un video corto y se mueve.
   En **Estilo** elegís cómo se ve: Clásica, Moderna, Noticias, Vidrio, Mínima, Centrada o
   los que hagas vos. **✏ Diseñar…** abre la ventana «Estilos de placa», con la placa a la
-  vista mientras cambiás: si se ve en el proyector y en la transmisión, **sólo en la
-  transmisión (OBS)** o sólo en el proyector; color, opacidad y esquinas del recuadro;
+  vista mientras cambiás: color, opacidad y esquinas del recuadro;
   **ancho y alto** (0 = que se acomode a las palabras); la franja de color (dónde, color y
   grosor, o el nombre sobre un bloque de ese color); tipografía, tamaños y colores del
   nombre y del cargo; negrita, mayúsculas y sombra; el lugar (abajo a la izquierda, al
@@ -521,10 +940,18 @@ En el editor, cada **recuadro** se mueve arrastrándolo y se agranda con las
 manijas de los bordes; en el panel de la derecha elegís **qué muestra** (letra
 en vivo, próxima diapositiva, hora, cronómetro, temporizador de la sección,
 cuenta regresiva, notas, nombre de lo que está en vivo, texto fijo, aviso al pie o igual a la pantalla principal),
-el tamaño de letra, el color y la alineación. Con **＋** hacés un escenario
+el tamaño de letra, el color y la alineación, y si lleva **borde**, con su
+grosor y color, para que la letra y la próxima diapositiva no se vean pegadas.
+**Poner este borde a todos** copia el borde del recuadro elegido a los demás
+(o se los saca, si ese no tiene). Los escenarios Cantantes y Predicador de
+fábrica traen un borde gris suave; los que ya tenías no cambian. Con **＋** hacés un escenario
 nuevo, con ⧉ lo duplicás y con **Usar este escenario** elegís cuál se ve. Lo
 que tenías configurado antes (hora, cronómetro, siguiente, notas) quedó
 guardado como un escenario llamado **Mi escenario**.
+
+Cada recuadro puede llevar además un **relleno**: color sólido, degradé o «el
+mismo color del borde», con su opacidad. Si la letra casi no se lee, el editor
+avisa y ofrece **Ajustar el color de la letra**.
 
 ## 10. Controlar desde el celular
 
@@ -567,11 +994,84 @@ poner encima de la cámara. No hace falta placa capturadora ni otra computadora.
 
 - Se actualiza sola, tres veces por segundo.
 - Respeta el tema: tipografía, color, contorno y alineación.
+- Muestra **todo junto**: los versículos, las canciones, los sermones, las
+  placas y los anuncios que tengas tildados (ver abajo). Lo que no quieras ahí
+  lo destildás en la misma ventana (ver «Qué sale en la dirección general»).
 - Con **Clear**, **Black** o **Logo** la letra desaparece de la transmisión,
   igual que en el proyector.
-- El **aviso al pie** y la **cuenta regresiva** también salen.
 - Si tu programa no maneja transparencia, agregale `&fondo=negro` al final de
   la dirección.
+
+#### Qué sale en la dirección general
+
+En **Transmisión → Salida para OBS o vMix…**, debajo de la dirección, está
+**Qué sale en esta dirección**, con una casilla para cada cosa: **Biblia**,
+**Canciones**, **Sermones**, **Anuncios** (texto rápido, imágenes, videos, el
+aviso al pie y la cuenta regresiva) y **Placas**. Al principio están todas
+tildadas, así que la dirección muestra lo mismo que antes.
+
+- Lo que destildás deja de salir en `/salida` enseguida, sin tocar nada en OBS.
+  En el proyector se sigue viendo como siempre.
+- Así no hace falta pegar una dirección para cada cosa: por ejemplo, si sólo
+  querés la Biblia y las canciones en la transmisión, destildás lo demás y usás
+  una sola fuente en OBS.
+- Las direcciones separadas (ver «Cada cosa en su propia capa») **no miran estas
+  casillas**: siguen mostrando cada una lo suyo, igual que antes.
+- Si destildás las placas, la letra se esconde mientras hay una placa, como en
+  las capas separadas: así podés poner `/salida/placas` arriba sin que se
+  encimen.
+- La primera vez que abrís la ventana después de actualizar, un aviso cuenta
+  este cambio.
+
+#### Qué anuncios salen en la transmisión
+
+Los versículos, las canciones, los sermones y las placas de nombre salen
+siempre (salvo que los destildes en la dirección general). Los anuncios los elegís vos, y **al principio están todos destildados**:
+
+| Qué | Dónde está su casilla |
+|---|---|
+| Texto rápido | pestaña **Texto rápido**, «📡 Sale en la transmisión» |
+| Aviso al pie | pestaña **Aviso al pie**, «📡 Sale en la transmisión» |
+| Cuenta regresiva | ventana de la **cuenta regresiva**, «Dónde sale» (las opciones con transmisión) |
+| Imágenes, videos y presentaciones | barra de medios: «📡 en transmisión», una vez por pestaña (o clic derecho sobre la pestaña, también en «Configurar…») |
+
+- La casilla vale apenas la tocás, aunque la cosa ya esté en pantalla, y queda
+  guardada. La de la cuenta regresiva vale al proyectar o con «Cambiar sin
+  reiniciar».
+- Las pestañas de medios que salen llevan un **📡** al lado del nombre.
+- Lo destildado se ve en el proyector como siempre, pero no sale en `/salida`
+  ni en `/salida/anuncios`.
+- Un fondo que queda solo en pantalla (por ejemplo, después de **Clear**) cuenta
+  como imagen o video: sale sólo si su pestaña está tildada. Si querés la
+  transmisión limpia con Clear, dejá destildada la pestaña de los fondos.
+
+#### Transiciones de la transmisión
+
+Están en **Transmisión → Estilos de la transmisión…**, pestaña **Transiciones**
+(debajo de Biblia, Canciones, Sermones y Anuncios; la otra pestaña, **Formato**, es el
+diseño). Son aparte de las del proyector, y cada capa tiene las suyas, como los
+temas:
+
+- **Entrada:** cuando aparece letra donde no había.
+- **Cambio:** de un versículo, una estrofa o un texto al siguiente.
+- **Salida:** cuando la letra se va y no viene otra (Clear, Black, Logo, una
+  imagen).
+
+Cada una con su movimiento (fundido, subir, deslizar, acercar o corte) y sus
+segundos; con 0 corta de golpe. Las **plantillas listas** (Ágil, Suave,
+Elegante, Ascenso, Noticiero, Cine y Al corte) ponen las tres de un clic, y
+**▶ Ver cómo queda** las muestra en la vista previa. En la dirección con todo,
+pasar de una canción a la Biblia (o al revés) es la salida de una capa y la
+entrada de la otra. Los **sermones** usan las mismas transiciones que las
+canciones: cambiarlas en una pestaña las cambia en la otra. En **Anuncios** están además los segundos de fundido de las
+**imágenes y videos** y del **aviso al pie con la cuenta regresiva**.
+
+Mientras no cambies nada queda como siempre: la letra con estilo propio se funde
+en 0,2 s y lo demás corta (apenas guardás otros valores, las transiciones valen
+también para la letra que sigue el estilo del proyector). Lo que se había
+elegido en la ventana anterior, «Transiciones de la transmisión…», pasó a las
+tres capas. Las placas se mueven como dice su estilo. Con `&formato=no` todo
+corta.
 
 #### Sólo el texto, para darle estilo desde OBS
 
@@ -594,60 +1094,140 @@ Los tres párrafos se llaman `#rlabel` (la cita), `#rmain` (el texto) y
 
 La dirección de arriba muestra **todo junto**. Si querés ponerlas en capas
 separadas de la transmisión (y mostrar u ocultar cada una por su cuenta), en la
-misma ventana hay tres botones que copian la dirección de cada una. Se pegan en
+misma ventana hay cinco botones que copian la dirección de cada una. Se pegan en
 un **Browser Source** distinto cada una:
 
 | Dirección | Qué muestra |
 |---|---|
 | `/salida/biblia` | sólo los versículos |
 | `/salida/canciones` | sólo la letra de las canciones |
-| `/salida/anuncios` | el texto rápido, las **imágenes y videos** que están solos en pantalla (también las páginas de una presentación), el aviso al pie y la cuenta regresiva |
+| `/salida/sermones` | sólo las diapositivas de los **sermones** (con el título y la cita), con su propio estilo |
+| `/salida/anuncios` | el texto rápido, las **imágenes y videos** que están solos en pantalla (también las páginas de una presentación), el aviso al pie y la cuenta regresiva; de cada uno, sólo lo que tengas tildado |
+| `/salida/placas` | sólo las **placas de nombre** |
+
+- En OBS, poné la fuente de las **placas arriba** de las otras. Mientras hay una
+  placa, las capas de Biblia, canciones, sermones y texto rápido **esconden su letra**,
+  para que no se encimen. Eso pasa aunque no hayas agregado la capa de placas.
+- Si el aviso al pie sale en la transmisión, la placa se acomoda arriba de él.
 
 - Cada página muestra lo suyo sólo cuando eso está al aire en el proyector, y
   queda vacía (transparente) el resto del tiempo.
 - Las imágenes y los videos se ajustan como en el proyector (Rellenar, Ajustar o
   Estirar), y si los bordes llevan la misma imagen o el mismo video
-  desenfocado, también. El zoom y el corrimiento de Propiedades **no** se
-  aplican.
+  desenfocado, también. El zoom, el desplazamiento y el tamaño fijo de sus
+  Propiedades también se respetan: la foto sale encuadrada igual que en el
+  proyector.
 - El video **va sin sonido** en la transmisión, porque el sonido ya sale por la
   computadora del proyector. Si lo querés ahí, agregá `&sonido=1` al final.
 - Un video en la transmisión empieza cuando aparece, no necesariamente al mismo
   tiempo que en el proyector: son dos reproducciones separadas.
-- La dirección que no lleva nada atrás (`/salida`) sigue siendo la de siempre.
+- La dirección que no lleva nada atrás (`/salida`) sigue siendo la de siempre,
+  con todo junto, salvo lo que destildes en «Qué sale en esta dirección».
 
 > El PIN existe porque cualquiera conectado a la wifi podría, si no, manejar la
 > proyección. Cambiá de PIN apagando y volviendo a prender el control remoto.
 
 ## 11. Cuenta regresiva
 
-Botón **⏱** en la barra de arriba, para el rato antes de empezar.
+Menú **Proyección → Cuenta regresiva…**, para el rato antes de empezar.
+
+Lo más rápido es la pestaña **Cuenta regresiva**, abajo a la derecha: un clic en
+**1, 3, 5, 10, 15 o 30 min** la empieza, o escribís los minutos o la hora. Ahí
+mismo se cambian los textos, el estilo, el fondo, dónde sale y qué pasa al final;
+arriba, un botón abre la ventana completa.
+
+La cuenta y la letra **no se pisan**: al empezarla se saca la letra, y si
+proyectás una canción o un versículo, se saca la cuenta. Si va sólo a la
+transmisión, el proyector sigue con la letra.
 
 - Elegís **en cuántos minutos** empieza (con atajos de 5, 10, 15 y 30) o **a
   qué hora del reloj** (10:30, 19:00). Si la hora ya pasó, se entiende que es
   la de mañana.
 - El **texto de arriba** («Empezamos en») y el de **cuando llega a cero**
   («¡Bienvenidos!») los escribís vos, y quedan guardados para la próxima.
-- Se proyecta **encima del fondo** que tengas puesto, y también aparece en la
-  **pantalla de escenario**, para que los músicos sepan cuánto falta.
-- Al llegar a cero se queda con el mensaje final hasta que la detengas: el
-  botón ⏱ queda encendido mientras corre, y adentro está **Detener la que
-  corre**.
+- **Cuando llega a cero**, además del mensaje, podés elegir que se ponga un
+  video, un fondo, un anuncio o el logo, o ir a negro.
+- **Dónde sale:** en la pantalla principal y en la transmisión (OBS / vMix),
+  sólo en la pantalla principal, o sólo en la transmisión. Reemplaza la casilla
+  «📡 Sale en la transmisión»: vale al proyectar (o al «Cambiar sin
+  reiniciar») y queda guardado.
+- **Cómo se ve:** a la derecha hay una vista previa y **estilos listos**
+  (Clásico, Grande, Elegante, Moderno, Neón y Sobrio). Después de elegir uno
+  podés cambiar la **letra y el color** del texto y del número.
+- **Fondo:** el que esté puesto (como antes), **el logo** (como el botón Logo)
+  o **uno de la biblioteca**, que se elige con su miniatura en «Elegir…». En
+  la transmisión sale transparente sobre la cámara, salvo que tildes **«En la
+  transmisión, también con el fondo»**.
+- También aparece en la **pantalla de escenario**, para que los músicos sepan
+  cuánto falta (si sale sólo en la transmisión, el escenario sigue con la
+  letra; el recuadro «Cuenta regresiva» del escenario la muestra igual).
+
+Mientras corre, **abajo a la derecha** del programa aparece una barrita con lo
+que falta y sus controles:
+
+- **⏸ Pausar** congela el número en pantalla; **▶ Seguir** sigue desde ahí.
+- **−10 s**, **+10 s**, **+30 s** y **+1 min** le sacan o suman tiempo, también
+  en pausa. Si ya había llegado a cero, vuelve a contar desde ese tiempo.
+- **⚙** abre la ventana: con **«Cambiar sin reiniciar»** cambiás el texto, el
+  estilo, el fondo o dónde sale, y sigue con su tiempo.
+- **✕** la detiene. Al llegar a cero se queda con el mensaje final hasta que la
+  detengas.
 
 ## 12. Copia de seguridad
 
 Botón **💾** en la barra de arriba:
 
-- **Guardar una copia de la biblioteca…** escribe un archivo `.ecbackup` con
-  **todo**: canciones, Biblias, temas, medios y playlists. Se puede hacer con
-  el programa abierto, incluso proyectando. Guardalo fuera de la computadora
-  (un pendrive, la nube): si se rompe el disco, la copia se va con él.
+- **Guardar una copia de la biblioteca…** escribe un archivo `.ecbackup`.
+  Las canciones, Biblias, temas, playlists y la lista de medios van siempre.
+  Antes de guardar elegís qué **archivos** van adentro: cada pestaña de
+  medios, los logos, la música y los fondos de los temas, con lo que pesa
+  cada uno. Lo que no marques queda sólo con su nombre: en otra computadora
+  no se va a ver. Con videos la copia puede pesar varios GB. Se puede hacer
+  con el programa abierto, incluso proyectando. Guardala fuera de la
+  computadora (un pendrive, la nube): si se rompe el disco, la copia se va
+  con él.
 - **Restaurar desde una copia…** te muestra qué trae la copia (cuántas
-  canciones, Biblias, medios y playlists) antes de tocar nada. Si aceptás,
-  EcclesiaCast se cierra y se vuelve a abrir solo, y arranca con esa
-  biblioteca. La que tenías queda guardada al lado, como
-  `ecclesiacast.db.before-restore`, por si te arrepentís.
+  canciones, sermones, Biblias, temas, medios, playlists y archivos) antes
+  de tocar nada, y te deja elegir:
+  - **Qué traer:** canciones, sermones, Biblias, temas, playlists y cada
+    pestaña de medios (y los logos y la música), con **Todo** y **Nada**.
+  - **Sumar o reemplazar:**
+    - **Sumar lo de la copia a lo que ya tengo:** no se borra nada de lo
+      tuyo. Si algo de la copia ya está con el mismo nombre (una canción,
+      un sermón, una Biblia, un tema o un medio), te lo muestra antes y
+      elegís qué hacer con cada uno: **traer como copia** (entra con
+      «(copia)» en el nombre), **reemplazar lo que tengo** (queda la de la
+      copia en el mismo lugar, así las playlists la siguen encontrando) o
+      **no traer**. Los que son iguales vienen marcados para no traerlos, y
+      arriba hay botones para hacer lo mismo con todos. Si la lista es larga,
+      los **filtros** de arriba la achican: el tipo (canciones, sermones,
+      Biblias, temas, cada pestaña de medios…), «Sólo las distintas», «Sólo
+      las iguales» o las dos, y un buscador por nombre. Arranca mostrando sólo
+      las distintas, que son las que hay que decidir. Con un filtro puesto, los
+      botones dicen «Con las 4 que se ven:» y cambian sólo esas; el resumen de
+      abajo sigue contando todas. En las imágenes y los
+      videos ves las dos miniaturas con su fecha y lo que pesan, para saber
+      cuál es la más nueva. Las playlists de la copia llegan con sus
+      canciones, pasajes y medios; si tenía una con el mismo nombre, la de
+      la copia entra como «(copia)».
+    - **Reemplazar lo que tengo por lo de la copia:** con todo marcado, tu
+      biblioteca pasa a ser la de la copia, como siempre. Con sólo una parte
+      marcada (por ejemplo, las canciones), sólo eso queda como en la copia
+      y lo demás no se toca.
 
-> Restaurar **reemplaza todo** lo que tengas ahora, no lo mezcla.
+  Al aceptar, EcclesiaCast se cierra y se vuelve a abrir solo. Los archivos
+  de la copia quedan en la carpeta `medios` de EcclesiaCast. Sumes o
+  reemplaces, la biblioteca que tenías queda guardada al lado, como
+  `ecclesiacast.db.before-restore`, por si te arrepentís.
+- **Buscar archivos que faltan…** sirve cuando un medio aparece con su
+  nombre pero sin imagen: una copia vieja (de antes de que llevara los
+  archivos), una pestaña que no marcaste o archivos que moviste de carpeta.
+  Elegís una carpeta o un pendrive y EcclesiaCast busca cada archivo por su
+  nombre, también en las carpetas que tenga adentro. Después de restaurar,
+  si falta algo, el programa te lo ofrece solo.
+
+> **Sumar** nunca borra nada de lo que tenés. **Reemplazar** cambia lo que
+> marcaste por lo de la copia: lo que la copia no tiene de eso se va.
 
 ## 13. PC de bajo rendimiento
 
@@ -752,6 +1332,12 @@ En el menú **Ayuda**:
   versión».
 - **Buscar actualizaciones al abrir** (con tilde de entrada) apaga la búsqueda
   automática. Podés seguir buscando a mano.
+
+En **Ajustes → Actualizaciones** está también la cuenta anónima de uso y, si
+querés, el **nombre de tu iglesia**. Es el mismo nombre que el de **Ayuda →
+Enviar comentarios**: escribirlo en un lugar lo completa en el otro (en la
+ventana de comentarios, se guarda al enviar). Si apagás la cuenta, el nombre se
+borra de los dos.
 
 Antes de cada actualización queda una copia de la biblioteca en
 `%APPDATA%\EcclesiaCast\respaldos` (se guardan las tres últimas), por si la

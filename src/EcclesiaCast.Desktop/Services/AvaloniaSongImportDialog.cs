@@ -9,7 +9,11 @@ public sealed class AvaloniaSongImportDialog(
     SongSaver songSaver, IPlatformPaths paths, IDialogs dialogs, IShell shell, IPlatformInfo platform)
     : ISongImportDialog
 {
-    public string? Show()
+    /// <remarks>
+    /// The Mac's window has no PowerPoint choice yet (the reading is in
+    /// <see cref="SongImportViewModel"/>): <paramref name="powerPoint"/> opens it as always.
+    /// </remarks>
+    public string? Show(bool powerPoint = false)
     {
         var viewModel = new SongImportViewModel(songSaver, paths, platform.System);
         var window = new SongImportWindow(viewModel, dialogs, shell);

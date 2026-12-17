@@ -279,6 +279,9 @@ internal sealed class ScriptedPrompt(int choice = 0) : ITextPrompt
 
     public (string First, string Second)? AskTwo(
         string title, string firstLabel, string firstValue, string secondLabel, string secondValue) => null;
+
+    public VersesRequest? AskVerses(string title, string message, VersesRequest start, bool withOptions,
+        Func<string, string?, string?> problemOf, IReadOnlyList<string>? versions = null) => null;
 }
 
 /// <summary>
@@ -312,6 +315,12 @@ internal sealed class FakeWebSongs : EcclesiaCast.Core.Songs.Web.IWebSongSource
             ? Task.FromException<IReadOnlyList<EcclesiaCast.Core.Songs.Web.WebSongHit>>(new HttpRequestException("sin internet"))
             : Task.FromResult<IReadOnlyList<EcclesiaCast.Core.Songs.Web.WebSongHit>>(Quick.ToList());
     }
+
+    /// <summary>The hymnal finds nothing in these tests; with no internet at all (both other sources failing) it fails too.</summary>
+    public Task<IReadOnlyList<EcclesiaCast.Core.Songs.Web.WebSongHit>> SearchHymnalAsync(string query, CancellationToken cancel = default) =>
+        QuickFails && FallbackFails
+            ? Task.FromException<IReadOnlyList<EcclesiaCast.Core.Songs.Web.WebSongHit>>(new HttpRequestException("sin internet"))
+            : Task.FromResult<IReadOnlyList<EcclesiaCast.Core.Songs.Web.WebSongHit>>([]);
 
     public Task<IReadOnlyList<EcclesiaCast.Core.Songs.Web.WebSongHit>> SearchLrclibAsync(string query, CancellationToken cancel = default) =>
         FallbackFails

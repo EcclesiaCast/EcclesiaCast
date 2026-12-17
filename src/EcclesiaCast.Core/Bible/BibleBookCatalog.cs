@@ -98,6 +98,30 @@ public static class BibleBookCatalog
     }
 
     /// <summary>
+    /// Like <see cref="FindByName(string)"/>, among the books of one version
+    /// (<see cref="BibleBookNames.ForVersion"/>) first: its own names and short
+    /// forms win over a Spanish abbreviation that happens to read the same.
+    /// Falls back to the catalog, so a book the version lacks is still
+    /// recognized (and reported as missing).
+    /// </summary>
+    public static BibleBookInfo? FindByName(string text, IEnumerable<BibleBookInfo>? books)
+    {
+        if (books is null)
+            return FindByName(text);
+
+        var normalized = Normalize(text);
+        if (normalized.Length == 0)
+            return null;
+
+        var list = books as IReadOnlyCollection<BibleBookInfo> ?? books.ToList();
+        return list.FirstOrDefault(b =>
+                   Normalize(b.Name) == normalized
+                   || (b.Aliases.Length > 0 && Normalize(b.Aliases[0]) == normalized))
+            ?? list.FirstOrDefault(b => b.Aliases.Any(a => Normalize(a) == normalized))
+            ?? FindByName(text);
+    }
+
+    /// <summary>
     /// Whether what the operator has typed so far could be the start of this
     /// book: "ju" fits Jueces, Juan and Judas; "1 jua" fits 1 Juan; "sal" fits
     /// Salmos. Used to narrow the book list while typing.

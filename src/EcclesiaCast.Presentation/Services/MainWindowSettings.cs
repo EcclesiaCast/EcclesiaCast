@@ -39,6 +39,27 @@ public sealed class MainWindowSettings(ISettingsStore settings)
     public const string ToolsCollapsedKey = "layout.tools.collapsed";
     public const string LeftRailKey = "layout.left.rail";
     public const string AudioListCollapsedKey = "layout.audiolist.collapsed";
+    public const string TopBarCompactKey = "layout.topbar.compact";
+
+    /// <summary>The operator opened the playlist with the Bible grid up: the grid never folds it again.</summary>
+    public const string PlaylistKeepOpenKey = "layout.playlist.keepopen";
+
+    // Heights of LIVE, PREVIEW and the single box when merged; empty while they follow their picture.
+    public const string LiveBoxHeightKey = "layout.live.height";
+    public const string PreviewBoxHeightKey = "layout.preview.height";
+    public const string MergedBoxHeightKey = "layout.output.height";
+
+    /// <summary>Where these settings are kept, for the windows that keep their own (Multivista).</summary>
+    public ISettingsStore Store => settings;
+
+    /// <summary>A setting of the window as it is written (the WPF window's own: its place, the media tabs' width).</summary>
+    public string? Get(string key) => settings.Get(key);
+
+    public void Set(string key, string value) => settings.Set(key, value);
+
+    /// <summary>Saves a size that may be missing: empty when it is (what «Restablecer» leaves).</summary>
+    public void WriteOptionalSize(string key, double? value) =>
+        settings.Set(key, value is > 0 and var size ? size.ToString("0") : string.Empty);
 
     /// <summary>A size saved before; null when there is none or it makes no sense (not a number, zero or less).</summary>
     public double? ReadSize(string key) =>

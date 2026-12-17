@@ -40,6 +40,11 @@ public static class TourParts
         ["MediaWebButton"] = Feature.WebPanel,
         ["MediaImagesButton"] = Feature.WebPanel,
         ["MediaWindowButton"] = Feature.WindowCapture,
+        // The PowerPoint choice of «Importar canciones» is not in the Mac's window yet.
+        ["PowerPointFiles"] = Feature.PowerPoint,
+        ["PreviewFirstCheck"] = Feature.PreviewBeforeProject,
+        ["MediaStreamCheck"] = Feature.StreamBoxes,
+        ["OverlayStreamBox"] = Feature.StreamBoxes,
     };
 
     /// <summary>
@@ -69,7 +74,8 @@ public static class TourParts
             return false;
 
         var opensSongWindow = step.Open is { } open && TourActions.TryGetWindow(open, out var window)
-            && window is TourActions.SongEditor or TourActions.SongSearch or TourActions.SongImport or TourActions.SongImportHolyrics;
+            && window is TourActions.SongEditor or TourActions.SongSearch or TourActions.SongImport or TourActions.SongImportHolyrics
+                or TourActions.SongImportPowerPoint;
         if (step.Open is TourActions.AddMenu || opensSongWindow)
             return false;
 
@@ -115,7 +121,8 @@ public static class TourParts
     {
         ArgumentNullException.ThrowIfNull(steps);
         ArgumentNullException.ThrowIfNull(platform);
-        return ForSystem([.. steps.Where(step => ElementsOf(step)
+        // What a step lights inside the window it opens counts too (PowerPointFiles).
+        return ForSystem([.. steps.Where(step => ElementsOf(step).Append(step.Highlight).OfType<string>()
             .All(element => NeededFeature(element) is not { } feature || platform.IsAvailable(feature)))], platform.System);
     }
 

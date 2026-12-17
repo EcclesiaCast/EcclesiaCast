@@ -137,6 +137,7 @@ public class TutorialFileTests
             [TourActions.SongSearch] = Names("WebSongSearchWindow.xaml"),
             [TourActions.SongImport] = Names("SongImportWindow.xaml"),
             [TourActions.SongImportHolyrics] = Names("SongImportWindow.xaml"),
+            [TourActions.SongImportPowerPoint] = Names("SongImportWindow.xaml"),
             [TourActions.Broadcast] = Names("BroadcastWindow.xaml"),
             [TourActions.Remote] = Names("RemoteControlWindow.xaml"),
         };

@@ -2,7 +2,7 @@
 # (LooseTextTests). This list only goes down: a new text goes to
 # src/EcclesiaCast.Presentation/Strings/Textos.resx. After taking texts out,
 # run the tests with ECCLESIACAST_REGENERAR_TEXTOS=1 to write it again.
-# Total: 2388 lines in 150 files.
+# Total: 2363 lines in 150 files.
 1	src/EcclesiaCast.Desktop/App.axaml.cs
 10	src/EcclesiaCast.Desktop/Composition.cs
 49	src/EcclesiaCast.Desktop/Controls/BibleTab.axaml
@@ -49,7 +49,7 @@
 1	src/EcclesiaCast.Desktop/Views/MainWindow.axaml.cs
 67	src/EcclesiaCast.Desktop/Views/MediaInspectorWindow.axaml
 21	src/EcclesiaCast.Desktop/Views/MediaTabRuleWindow.axaml
-72	src/EcclesiaCast.Desktop/Views/NamePlateDesignerWindow.axaml
+68	src/EcclesiaCast.Desktop/Views/NamePlateDesignerWindow.axaml
 1	src/EcclesiaCast.Desktop/Views/NoticeWindow.axaml
 1	src/EcclesiaCast.Desktop/Views/OutputWindow.cs
 12	src/EcclesiaCast.Desktop/Views/PixabayWindow.axaml
@@ -103,15 +103,15 @@
 10	src/EcclesiaCast.Presentation/ViewModels/LogoManagerViewModel.cs
 26	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Audio.cs
 4	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.BackgroundSound.cs
-33	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Bible.cs
+31	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Bible.cs
 22	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.BibleBackground.cs
 11	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.BibleDownload.cs
 19	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.BiblePackages.cs
 10	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.BundledBackgrounds.cs
 17	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Listening.cs
 4	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Logos.cs
-71	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Media.cs
-21	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.NamePlates.cs
+64	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Media.cs
+18	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.NamePlates.cs
 3	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.NewVideoFit.cs
 2	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Performance.cs
 1	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Pixabay.cs
@@ -119,10 +119,10 @@
 10	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Presentation.cs
 27	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Projection.cs
 8	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Remote.cs
-8	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Search.cs
-11	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.SongBackground.cs
-17	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.SongTools.cs
-51	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Songs.cs
+7	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Search.cs
+10	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.SongBackground.cs
+14	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.SongTools.cs
+50	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Songs.cs
 11	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Stage.cs
 1	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Themes.cs
 4	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Timing.cs
@@ -139,10 +139,10 @@
 1	src/EcclesiaCast.Presentation/ViewModels/MediaTabRuleForm.cs
 5	src/EcclesiaCast.Presentation/ViewModels/NamePlateDesignerViewModel.cs
 2	src/EcclesiaCast.Presentation/ViewModels/NamePlateMenus.cs
-9	src/EcclesiaCast.Presentation/ViewModels/PixabayViewModel.cs
+8	src/EcclesiaCast.Presentation/ViewModels/PixabayViewModel.cs
 9	src/EcclesiaCast.Presentation/ViewModels/RemoteControlViewModel.cs
 1	src/EcclesiaCast.Presentation/ViewModels/SettingsViewModel.cs
-5	src/EcclesiaCast.Presentation/ViewModels/SlideItemViewModel.cs
+3	src/EcclesiaCast.Presentation/ViewModels/SlideItemViewModel.cs
 7	src/EcclesiaCast.Presentation/ViewModels/SlideMenus.cs
 1	src/EcclesiaCast.Presentation/ViewModels/SongDesignerViewModel.cs
 6	src/EcclesiaCast.Presentation/ViewModels/SongEditorViewModel.cs

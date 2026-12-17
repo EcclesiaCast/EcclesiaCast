@@ -71,7 +71,8 @@ public sealed record MainLayoutPlan(
     double OutputGap,
     int LiveRow,
     int PreviewRow,
-    bool OutputMerged);
+    bool OutputMerged,
+    bool TopBarCompact = false);
 
 /// <summary>
 /// Where each part of the operator window sits, and which parts are folded
@@ -176,6 +177,7 @@ public sealed class MainLayout
         MainWindowSettings.ToolsCollapsedKey,
         MainWindowSettings.LeftRailKey,
         MainWindowSettings.AudioListCollapsedKey,
+        MainWindowSettings.TopBarCompactKey,
     ];
 
     /// <summary>Library and playlist on the right, live and preview on the left.</summary>
@@ -212,6 +214,26 @@ public sealed class MainLayout
 
     /// <summary>The Music tab without its list of audios: only the players are left.</summary>
     public bool AudioListCollapsed { get; set; }
+
+    /// <summary>The top bar as a thin strip: the same buttons, smaller.</summary>
+    public bool TopBarCompact { get; set; }
+
+    /// <summary>The operator opened the playlist again with the grid up: it is never folded by itself after that.</summary>
+    public bool PlaylistKeepOpen { get; set; }
+
+    /// <summary>
+    /// The heights the operator gave LIVE, PREVIEW and the single box (when
+    /// merged) with the dividers; null while they follow their picture. Each
+    /// block keeps its own, in whichever slot it sits.
+    /// </summary>
+    public double? LiveBoxHeight { get; set; }
+
+    public double? PreviewBoxHeight { get; set; }
+
+    public double? MergedBoxHeight { get; set; }
+
+    /// <summary>The smallest LIVE or PREVIEW the dividers leave once a height was chosen.</summary>
+    public const double OutputBoxMinHeight = 90;
 
     /// <summary>
     /// True while the playlist is folded only because the Bible grid needed
@@ -272,7 +294,18 @@ public sealed class MainLayout
         Set(key, !IsOn(key));
         // Folded or opened by hand: from now on it stays as the operator left it.
         if (key == MainWindowSettings.PlaylistCollapsedKey)
-            PlaylistFoldedByGrid = false;
+            PlaylistChosenByHand();
+    }
+
+    /// <summary>
+    /// The playlist folded or opened by hand: the grid's fold is forgotten,
+    /// and opening it with the grid up keeps it open from then on.
+    /// </summary>
+    private void PlaylistChosenByHand()
+    {
+        PlaylistFoldedByGrid = false;
+        if (LibraryShowsGrid && !PlaylistCollapsed)
+            PlaylistKeepOpen = true;
     }
 
     private (Func<bool> Get, Action<bool> Set) FlagOf(string key) => key switch
@@ -288,6 +321,7 @@ public sealed class MainLayout
         MainWindowSettings.ToolsCollapsedKey => (() => ToolsCollapsed, v => ToolsCollapsed = v),
         MainWindowSettings.LeftRailKey => (() => LeftRail, v => LeftRail = v),
         MainWindowSettings.AudioListCollapsedKey => (() => AudioListCollapsed, v => AudioListCollapsed = v),
+        MainWindowSettings.TopBarCompactKey => (() => TopBarCompact, v => TopBarCompact = v),
         _ => throw new ArgumentOutOfRangeException(nameof(key), key, "Not a choice of the layout."),
     };
 
@@ -315,7 +349,7 @@ public sealed class MainLayout
     {
         if (LibraryShowsGrid)
         {
-            if (!PlaylistCollapsed)
+            if (!PlaylistCollapsed && !PlaylistKeepOpen)
             {
                 PlaylistCollapsed = true;
                 PlaylistFoldedByGrid = true;
@@ -342,7 +376,7 @@ public sealed class MainLayout
         else
         {
             PlaylistCollapsed = false;
-            PlaylistFoldedByGrid = false;
+            PlaylistChosenByHand();
         }
     }
 
@@ -380,11 +414,13 @@ public sealed class MainLayout
             Set(key, settings?.ReadFlag(key) == true);
         LibraryShowsGrid = grid;
         PlaylistFoldedByGrid = false;
+        PlaylistKeepOpen = settings?.ReadFlag(MainWindowSettings.PlaylistKeepOpenKey) == true;
         FoldPlaylistForGrid();
     }
 
     public void SaveOptions(MainWindowSettings settings)
     {
+        settings.WriteFlag(MainWindowSettings.PlaylistKeepOpenKey, PlaylistKeepOpen);
         foreach (var key in ChoiceKeys)
             settings.WriteFlag(key, IsOn(key));
         foreach (var key in FoldKeys)
@@ -402,12 +438,29 @@ public sealed class MainLayout
         foreach (var key in ChoiceKeys.Concat(FoldKeys))
             Set(key, false);
         PlaylistFoldedByGrid = false;
+        PlaylistKeepOpen = false;
         FoldPlaylistForGrid();
         LibraryListWidth = DefaultLibraryWidth;
         BibleGridWidth = DefaultBibleGridWidth;
         RightWidth = DefaultRightWidth;
         PlaylistHeight = DefaultPlaylistHeight;
         MediaHeight = DefaultMediaHeight;
+        LiveBoxHeight = PreviewBoxHeight = MergedBoxHeight = null;
+    }
+
+    /// <summary>The heights of LIVE, PREVIEW and the single box, as the last session left them.</summary>
+    public void RestoreOutputHeights(MainWindowSettings settings)
+    {
+        LiveBoxHeight = settings.ReadSize(MainWindowSettings.LiveBoxHeightKey);
+        PreviewBoxHeight = settings.ReadSize(MainWindowSettings.PreviewBoxHeightKey);
+        MergedBoxHeight = settings.ReadSize(MainWindowSettings.MergedBoxHeightKey);
+    }
+
+    public void SaveOutputHeights(MainWindowSettings settings)
+    {
+        settings.WriteOptionalSize(MainWindowSettings.LiveBoxHeightKey, LiveBoxHeight);
+        settings.WriteOptionalSize(MainWindowSettings.PreviewBoxHeightKey, PreviewBoxHeight);
+        settings.WriteOptionalSize(MainWindowSettings.MergedBoxHeightKey, MergedBoxHeight);
     }
 
     /// <summary>
@@ -496,6 +549,7 @@ public sealed class MainLayout
             OutputGap: OutputSplit ? 10 : 0,
             LiveRow: OutputSplit && LiveAtBottom ? 2 : 0,
             PreviewRow: !OutputSplit ? 0 : LiveAtBottom ? 0 : 2,
-            OutputMerged: !OutputSplit);
+            OutputMerged: !OutputSplit,
+            TopBarCompact: TopBarCompact);
     }
 }

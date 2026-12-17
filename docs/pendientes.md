@@ -15,15 +15,15 @@ Hay cuatro tipos de cosas, cada una en su sección:
 ## 1. Para probar (lo prueba Alexis)
 
 Una sola lista numerada con **todo lo que todavía no probaste o de lo que no diste tu opinión**,
-sea de la versión que sea. Va primero lo más nuevo (lo de la 1.5.0), después lo de versiones
+sea de la versión que sea. Va primero lo más nuevo (lo de la 1.6.0), después lo de versiones
 anteriores. Cuando pruebes algo, decile a Claude el número («el 7 anduvo, el 12 falla así…») y
-pasa a **Ya probado**, más abajo.
+pasa a [pendientes-hecho.md](pendientes-hecho.md).
 
 ### Falta probar
 
-Nada por ahora. Tras la prueba.13 Alexis pidió tres arreglos (búsqueda sin tildes ni mayúsculas,
-aviso de anuncios de YouTube y el número de «Dividir» cortado) y dijo que los da por buenos sin
-probarlos.
+Nada. La **1.6.1** se probó con los instaladores `1.6.1-prueba.1` a `.14` y se publicó el
+11/12/2026. La **1.6.2** (sólo el instalador con la página de privacidad y la casilla del conteo)
+se probó con `1.6.2-prueba.1` y se publicó el mismo día.
 
 ### Al publicar la 1.5.0 (no es para probar antes)
 
@@ -36,98 +36,7 @@ probarlos.
 
 ### Ya probado
 
-- **Prueba.13, probada por Alexis el 26/11:** tutoriales, ícono de las carpetas que van encima de todo
-  y «Dividir» en la computadora y el celular: perfecto.
-- **Prueba.12, probada por Alexis el 26/11:** «🔁 1», el aviso de los fondos que van encima de todo y
-  la división de versículos largos (con los pedidos que salieron en la prueba.13).
-- **Prueba.11, probada por Alexis el 26/11:** barra de volumen de los audios en tiempo real y fondo
-  propio de la Biblia (con los dos detalles de arriba).
-- **Prueba.10, probado por Alexis, dado por bueno:** el botón único «Lista ⇄ / Grilla ⇄» de la
-  Biblia; «Fondos y medios» en el celular (botón azul y carpetas); YouTube sin internet (💾) y
-  Holyrics por archivo.
-- **Prueba.9, probado por Alexis el 26/11, dado por bueno:** importar la Biblia de Beblia; submenú de
-  Tutoriales a la derecha; los tutoriales arrancan en su pestaña y los pasos de la Biblia; el menú
-  clic derecho de AUDIOS; el cambio de PIN y sus avisos.
-
-- **Prueba.8, probado por Alexis el 26/11, dado por bueno:** Holyrics abre en `C:\Holyrics` con una casilla
-  por canción; Placas (guardar sin mostrar, se limpian los campos); botón «Hist.»; panel Canciones
-  angosto; sin «Corregir el texto…»; sin el .zip de fondos y aviso de Pixabay; tutoriales de armar la
-  lista, proyectar la Biblia (pasos), fondos y videos, OBS o vMix, celular, placas, importar y
-  proyectar YouTube/web; celular (dirección y reiniciar el PIN); velocidad de ▶ en YouTube.
-
-- **1.5.0, probado por Alexis el 25/11 (prueba.7), dado por bueno:** una sola copia del programa; el
-  aviso de la lista de Música; YouTube en Windows 10; la ventana flotante (Discord, dos monitores) y la
-  pantalla única; las teclas con la ventana flotante; Logo y Black frenando el video; tipografías del
-  escenario y del texto rápido; «Selah» y Salmos; menú Transmisión y estilos para OBS; tooltips con
-  teclas; paso de una imagen a otra; fecha del evento y «Eventos pasados»; sin Color ni Brillo; tiempo de
-  una imagen; imágenes con «Ajustar»; imágenes y GIF de Google; achicar la lista de audios; relleno
-  desenfocado; buscar desde el celular; fondos en video del instalador; ProPresenter y EasyWorship;
-  texto para OBS con `&formato=no`; tanda del 1/11; presentación con pestaña de medios; lo de la 1.2.0;
-  flechas del recorrido de bienvenida; tema de cada canción; instalar encima y buscar actualizaciones;
-  pantalla de carga, ícono y «Palabra de Dios para ti».
-- **Holyrics por archivo (.json/.txt):** la importación anduvo perfecto (25/11).
-
-Para no mezclarlo con lo que falta. Lo probaste vos, salvo donde dice «Claude».
-
-- **Claude, con la prueba.3 abierta (19/11 a la noche)**, con una copia de la biblioteca:
-  - YouTube sólo el audio:
-    - buscar («Hillsong en español», 20 resultados) y escuchar sin que cambie el proyector;
-    - los pads («Re»), y 🔂, que vuelve a empezar al terminar;
-    - sumar a la lista y pasar solo al siguiente casi sin silencio;
-    - 💾 guardar (arrancó al instante desde la lista);
-    - pegar un link (salió con su título).
-
-    Se arregló: los títulos con acentos salían «Espa?ol».
-  - YouTube entra silenciado («🔇 Sin sonido» debajo del EN VIVO).
-  - Volver a descargar un video que ya estaba en la carpeta: usó el archivo, sin error.
-  - La ventana «Cómo preparar una Biblia para importar» (está en el menú **Biblias**) y
-    «📋 Copiar instrucciones para una IA» (se copian enteras, en español).
-  - Ctrl+K: «juan 3 16», el nombre de una canción y una palabra suelta.
-  - El recorrido de bienvenida: los 9 pasos con el mouse y con Enter, y Esc lo cierra.
-  - Bajar Biblias:
-    - una en español y otra en inglés juntas («Descargar (2)»);
-    - al bajar de nuevo una que ya estaba, pregunta una sola vez y queda una sola.
-  - Los globitos con la tecla: Black, Clear, Sin fondo y Apagar salida. El de Logo se arregló.
-
-- **1.5.0, prueba.1 y prueba.2 (19/11):**
-  - YouTube y descargas: el aviso cuando YouTube no deja pasar un video (hay que descargarlo) y la
-    mejor calidad de los descargados.
-  - Salida y volumen: un solo volumen y la salida vertical 9:16.
-  - Canciones:
-    - el orden trabado (también traba Ctrl+Z / Ctrl+Y) y «Crear canción desde cero…» en el menú;
-    - el fondo propio con «🎲 al azar por canción»;
-    - deshacer después de «Editar como texto plano»;
-    - buscar en la letra con «Líneas por diapositiva».
-  - Placas:
-    - los estilos de placa y «✏ Diseñar…»;
-    - las placas en la notebook con proyector, con el aviso al pie;
-    - placas con imagen o video (Claude);
-    - la Biblia XML de prueba.
-  - **Decidido (19/11):** la placa no se ve sobre un YouTube en la salida (el video la tapa; en el
-    EN VIVO y en OBS sí se ve). Se deja así.
-  - **Decidido:** placa y letra a la vez se deja así; cada uno la acomoda con «Desde abajo» del
-    estilo o con el diseño de la letra.
-- **Pedidos de GitHub #32 y #37 (Claude, 19/11):**
-  - orden trabado y destrabado;
-  - Ctrl+Z / Ctrl+Y;
-  - buscar en la letra;
-  - «➕ Diapositiva»;
-  - fondo propio de cada canción;
-  - placa en proyector, EN VIVO y OBS, que se va sola.
-- **La ventana flotante (Claude, 18/11):**
-  - forma, tamaños rápidos, «Siempre visible», maximizada;
-  - se acuerda del lugar;
-  - YouTube adentro;
-  - pasar a pantalla completa y volver.
-
-  También en esa tanda: el formulario de comentarios, «➕ Agregar» y su menú, e importar un XML de
-  OpenSong.
-- **Transmisión:** Biblia, canciones y anuncios en capas separadas para OBS (28/10).
-- **Beta.11 (14/10):**
-  - el mini reproductor de Spotify;
-  - «mismo título, distinto artista»;
-  - las flechas del teclado en Propiedades;
-  - el error de una imagen de Google que parpadea (Claude).
+Está en [pendientes-hecho.md](pendientes-hecho.md).
 
 ## 2. Después de publicar la v1.0.0
 
@@ -140,17 +49,6 @@ las computadoras de la iglesia**: no se sube a ningún lado. Para armarlo de
 nuevo (con otro paquete o con otra versión), después de `dotnet publish`:
 `iscc /DAppVersion=<versión> /DPaqueteBiblias="<ruta del .ecbiblias>" installer\EcclesiaCast.iss`.
 
-- Lo que quedaba por probar de la 1.0 (instalar encima, la beta.16) pasó a la lista numerada de §1.
-- [ ] **Una prueba que a veces falla en GitHub.** Al publicar la 1.0.1,
-      `ReleaseFeedTests.A_server_error_is_a_failure` tardó 17 segundos en la
-      máquina de GitHub y dio «sin conexión» en vez de «error del servidor»;
-      volviendo a correrla pasó. **Volvió a fallar el 28/10/2026** en el
-      chequeo de GitHub del pedido #5 (21 s; pasó al repetirlo): es la que más
-      puede frenar una publicación, porque `release.yml` corre las pruebas
-      antes de armar el instalador. Acá nunca falló. Si se repite, mirar el
-      servidor de prueba (`LocalHttpServer`) con una respuesta 500 sin cuerpo.
-      **Arreglado el 30/10/2026** (pedido #13): esas pruebas ahora esperan hasta
-      120 s en vez de 15.
 - Para las próximas versiones: el flujo de publicación toma las notas de la
   sección `## [<versión>]` del `CHANGELOG.md` (por ejemplo `## [1.0.1] - fecha`)
   y, si no la hay, de `## [Sin publicar]`.
@@ -248,6 +146,26 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
 
 ## 3. Para hacer después de la 1.0
 
+### Fallas del formulario (7/12/2026)
+
+- En el mismo resumen hay «VLC no pudo reproducir el video de fondo» (×2): falta el registro
+  del 4/12 para saber cuál.
+
+### Pedidos prometidos por mensaje y por correo (7/12/2026)
+
+A los tres se les contestó que se van a hacer, sin fecha. La cámara y la grabación quedan para
+más adelante.
+
+- **En espera: botón para congelar la pantalla** (pedido por mensaje, 3/12). Se le sugiere probar
+  «Ver antes de proyectar»; se hace sólo si contesta que no le alcanza. Lo único que sumaría es
+  editar lo que está en vivo sin que se vea.
+- [ ] **Cámara como entrada de video** (Iglesia de Cristo en Sevilla): elegir una cámara o
+  capturadora, proyectarla desde el programa y poder ponerle texto, versículos o placas encima. No
+  sirve resolverlo capturando la ventana de otra aplicación. Falta ver si sale por OBS y cuánto
+  pesa en una PC modesta.
+- [ ] **Grabar el audio de la predicación y exportarlo a MP3** (Iglesia de Cristo en Sevilla), para
+  subirlo a su web.
+
 ### Pedidos de la prueba de la 1.4.0 prueba.11 (17/11/2026)
 
 - [ ] **Para próximas versiones (pedidos del 17/11/2026):**
@@ -261,98 +179,19 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
       4. **Cuenta de uso:** hoy sólo se pide el nombre de la iglesia
          (opcional). Alexis no quiere el correo.
 
-- [x] **Ningún video entra silenciado, y el sonido se ve y se controla en el
-      LIVE.** (Hecho el 17/11 en la prueba.12; falta que Alexis lo pruebe.) Alexis agregó a Medios → Anuncios
-      `presentacion-v3-final.mp4` (9:16, 26 s, con audio AAC) y salió mudo; el
-      registro dice «sin sonido». Causa: `GiveSoundToLongVideosAsync`
-      (`MainViewModel.Media.cs`) deja mudos todos los videos nuevos salvo los
-      que traen sonido y duran 40 s o más (`SoundedVideoMinimum`). **Lo que
-      pide Alexis (decisión suya, 17/11):**
-      1. **Un video nunca entra silenciado**, dure lo que dure. Silenciar lo
-         elige la persona, nunca el programa. (Sacar la regla de «videos
-         cortos = fondos sin sonido»; revisar también GIF convertidos y
-         YouTube descargados, y qué pasa con los videos ya cargados en la
-         biblioteca.)
-      2. **Que se vea si un video está silenciado en los controles de
-         reproducción del LIVE** (hoy sólo está el 🔇/🔊 de la barra «Fondo en
-         pantalla»).
-      3. **Que se pueda controlar el volumen de lo que sale de EcclesiaCast**
-         desde ahí mismo (volumen del video en pantalla; evaluar también un
-         volumen general de la salida).
-      Alexis pasa más pruebas antes de hacer los cambios: se hacen todos
-      juntos. Hay que cambiar el CHANGELOG de la 1.2.0 («los cortos entran sin
-      sonido») y los textos de las pruebas.
-
-
 > **«Seguir la canción» sale escondida en la 1.4.0.** Para verla: crear un
 > archivo vacío `seguir-la-cancion.txt` en `%APPDATA%\EcclesiaCast` y volver a
 > abrir el programa. Sus entradas del CHANGELOG están guardadas al final de
 > [plan-seguimiento-por-audio.md](plan-seguimiento-por-audio.md).
 
-### Pedidos de la prueba de la 1.4.0 (11/11/2026)
-
-- [x] **«Seguir la canción» no abría ninguna entrada** («Unable to cast
-      MMDeviceEnumeratorComObject»). Era un choque dentro del programa: el
-      vigía del sonido y el karaoke declaraban el mismo componente de
-      Windows. Arreglado (b23aece) y probado en un banco con el código real:
-      lista las entradas y escucha. Probado por Alexis el 13/11: ya abre la
-      entrada (sigue lo de la lentitud, más abajo).
-- [x] **Bajar Biblias dejaba bajar otra vez una que ya estaba.** Ahora las
-      saltea. Probado el 13/11: no la baja, pero el aviso iba al pie del
-      programa y nadie lo lee. **Desde el 13/11 lo dice en una ventana**
-      (también si alguna no se pudo bajar). Falta que lo vea Alexis.
 - [ ] **Medios: ninguna pestaña silenciada de entrada.** El programa ya no
       silencia ninguna por su cuenta; en la biblioteca de Alexis «Fondos»
       quedó silenciada (regla guardada `item+mute`), seguramente por un clic
       en «Silenciar la pestaña». Se quita con clic derecho en la pestaña →
       «Quitar el silencio». Decidir si además hace falta un aviso más
       visible de que una pestaña está silenciada.
-- [x] **Carteles propios en vez de los de Windows.** Hechos (los 47) y
-      probados por Alexis el 13/11: le gusta que quede todo centralizado. Hoy hay 47 `MessageBox`
-      con el aspecto gris de Windows. Una ventana de aviso con el aspecto del
-      programa (oscura, botones propios, textos de los botones en español
-      y no «Sí / No / Cancelar»), y reemplazarlos de a poco. Mediano.
-- [ ] **Bajar fondos de Pexels desde el programa.** **Programado** (12/11,
-      e626d8c): botón «🎞 Fondos» en Medios y Archivo → «Buscar fondos en
-      Pexels…». La clave de Pexels no puede ir en el programa (código
-      público): la búsqueda pasa por nuestro servicio `api.ecclesiacast.org`
-      (`servicios/api/`, el mismo del contador), que guarda la clave y
-      recuerda cada búsqueda un día. Probado con un servicio de prueba y la
-      ventana dibujada a imagen; **falta**: que Alexis saque la clave en
-      pexels.com/api y publique el servicio (`servicios/api/LEEME.md`), y
-      probar la descarga de verdad con el programa abierto.
-      **13/11: Pexels dejó de dar claves nuevas** («New API key issuance is
-      currently paused»). Se cambia por **Pixabay** (videos e imágenes
-      gratis, clave al instante con una cuenta, pide guardar cada búsqueda
-      24 h y bajar los archivos en vez de enlazarlos: justo lo que hace el
-      servicio). **Hecho el 13/11**: el servicio (`worker.js`, secreto `PIXABAY_KEY`),
-      el lector del programa y todos los textos pasaron a Pixabay; la ventana
-      dice «Fotos y videos de Pixabay» con enlace. Compila y pasan las
-      pruebas. **Falta**: sacar la clave en pixabay.com/api/docs, publicar el
-      servicio y probar la descarga de verdad.
-- [ ] **Saber cuántas iglesias lo usan por fin de semana.** Alexis eligió el
-      contador anónimo (11/11/2026). **Programado**: cuenta la primera
-      proyección de cada día (no la apertura), con un interruptor en Ajustes
-      → Actualizaciones; el servicio está en `servicios/api/` con sus
-      pruebas. **Falta que Alexis lo publique en Cloudflare** siguiendo
-      `servicios/api/LEEME.md` (cinco pasos en el panel), y fusionar el
-      cambio de la página de privacidad cuando salga la versión. Los dos
-      caminos que se plantearon:
-      1. *Contador anónimo:* el programa ya pregunta una vez por día si hay
-         versión nueva; esa consulta pasaría por un servicio propio (en
-         Cloudflare, donde ya están las Biblias) que cuenta números al azar
-         de instalación por semana, sin nombres ni datos. Hay que decirlo en
-         la página de privacidad y dejar apagarlo. Chico.
-      2. *Cuentas:* cada iglesia se registra. Sirve también para la copia
-         en la nube que Alexis tiene en mente, pero es mucho más grande
-         (servidor, base, inicio de sesión, contraseñas, privacidad, costo).
-         Va junto con la copia en la nube, cuando se decida hacerla.
 
-### Prueba del instalador prueba.4 (13/11/2026)
-
-Alexis probó la lista de `docs/pruebas-1.4.0-prueba.md`. Bien: el aviso
-pregunta (2), 3, 4, 5, 7, 8 y la búsqueda de fondos (10, con el servicio de
-prueba). Lo que quedó:
+### Lo que quedó de las pruebas del 13, 14 y 15/11/2026
 
 - [ ] **Seguir la canción anda lento** (1). Con lo que suena en la PC
       reconoce bien la letra, pero tarda: el registro del 12/11 muestra que
@@ -364,147 +203,14 @@ prueba). Lo que quedó:
       cortos, un reconocedor que sólo busque las palabras de la canción y la
       forma de la canción (estrofa, coro) para no saltar. Puede pedir la PC
       para probar.
-- [x] **El botón «Cerrar» de Ajustes no cerraba** (6). La ventana se abre
-      sin esperar respuesta y el botón no tenía qué hacer. Arreglado el 13/11.
-- [x] **Aviso de Biblias que ya estaban** (9): ahora en una ventana (ver
-      arriba).
-- [x] **Pexels no da claves** (11): se pasó a Pixabay (ver arriba).
-- [x] **El menú Archivo tiene demasiadas cosas** (12). Hoy son 16 opciones.
-      Propuesta: dejar en Archivo sólo las copias de la biblioteca, Ajustes
-      y Salir, y pasar lo demás a tres menús nuevos al lado: **Canciones**
-      (buscar en internet, traer de otro programa, importar), **Biblias**
-      (bajar de internet, importar una Biblia, cómo prepararla, exportar e
-      importar paquete) y **Fondos** (agregar archivos, paquete .zip, bajar
-      más fondos, buscar en Pixabay). Otra forma: los mismos tres grupos
-      como submenús dentro de Archivo. **Alexis eligió los tres menús (13/11); hecho.** Falta que lo vea.
-
-### Prueba de Claude con la prueba.5 abierta (14/11/2026)
-
-Con una copia de la biblioteca (la real no cambió) y la grabación del 13/11:
-
-- Menús Canciones / Biblias / Fondos / Archivo, «Cerrar» de Ajustes, aviso
-  de Biblias ya instaladas, aviso de «Bajar más fondos» (Esc cancela) y
-  Pixabay sin servicio: **todo bien**.
-- **Seguir la canción, Adelantarse, sonido de la PC, «Bautizados en Fuego»:**
-  16 de 18 cambios bien; casi todos entre 4 s antes y 5 s después de que se
-  canta, dos tarde (8 y 13 s). Cada pasada 0,5–0,9 s en la placa de video.
-  Las dos últimas no las puso porque en la grabación cantan otra cosa ahí.
-  Cuando empezó otra canción no se movió.
 - [ ] **Micrófono de la notebook: nivel 0,000**, ni ruido. El aviso nuevo
       («No llegó sonido por esta entrada…») salió bien. Puede ser la tecla
       de silenciar micrófono o que Windows no lo deja a programas abiertos
       desde Claude: Alexis lo mira el domingo con el instalado.
-- [x] **Detalle:** en Buscar fondos, «La búsqueda de fondos todavía no está
-      disponible» sale chiquito abajo y el centro queda vacío: mostrarlo en
-      el medio. **Hecho el 14/11** (también «No encontré…»), en la prueba.5.
+- [ ] **YouVersion: en pausa** (5/11/2026). Programada en la rama
+      `claude/youversion-integracion`, sin fusionar; no tocarla hasta que Alexis
+      la retome. Lo averiguado está en [pendientes-hecho.md](pendientes-hecho.md).
 
-- [ ] **YouVersion: en pausa** (5/11/2026, Alexis: «queda en el freezer por
-      ahora»). La integración está programada y guardada en la rama
-      `claude/youversion-integracion`, sin fusionar: necesita que cada iglesia
-      saque su clave, y RVR1960, NTV, TLA, DHH y TCB no están en su API. No
-      tocarla hasta que Alexis la retome.
-      Lo de antes: **escribirle a YouVersion para ver cómo integrar su plataforma**
-      (28/10/2026). Contestaron el 1/11/2026: se puede proyectar y transmitir,
-      se puede guardar el texto respetando `Cache-Control`, cada iglesia
-      registra su propia clave, y el límite es de 200 consultas por hora en la
-      beta (10.000 en vivo). La respuesta completa está anotada en esa rama. Lo
-      averiguado: YouVersion tiene una **Plataforma para
-      desarrolladores** (https://platform.youversion.com, documentación en
-      https://developers.youversion.com) con una API y kits de desarrollo
-      gratis; se entra con una cuenta, se registra la aplicación y dan una
-      clave. Dicen que ofrece más de 1.400 versiones de la Biblia, con
-      licencias de las editoriales ya resueltas («Fast-track Licensing»), pero
-      cada versión tiene sus reglas de atribución y de uso. **Términos leídos
-      el 28/10/2026** (`platform.youversion.com/terms`, versión del 17/8/2026):
-      - Es gratis, pero hay que registrarse, aceptar los términos (mayor de 18
-        años; persona o entidad) y usar una **clave que no se puede compartir con
-        nadie**. Un programa libre en GitHub **no puede llevar una clave
-        adentro**: cada iglesia tendría que sacar la suya, o habría que pasar por
-        un servidor propio. Es el problema más grande.
-      - Hay que **dejar prendido el reporte de uso** que traen sus herramientas
-        (mandan datos de uso a YouVersion), o sea que necesita internet.
-      - Para las Biblias con derechos, YouVersion **pasa datos del desarrollador
-        a las editoriales** para que verifiquen que cumple su licencia.
-      - Dejan **distribuir la aplicación** a los usuarios. No dicen nada, en los
-        términos generales, de proyectar en pantalla ni de guardar el texto sin
-        internet: eso lo fijan los «términos de cada herramienta» (se ven al
-        registrarse) y las reglas de cada editorial. **Preguntarlo.**
-      - No dejan usar sus cosas para hacer un servicio que **compita** con
-        YouVersion, ni usar sus marcas. Pueden cortar el acceso con 30 días de
-        aviso, o al instante si creen que se incumplió.
-      - Los derechos de los textos bíblicos **no los dan ellos**: salen de las
-        editoriales («Fast-track Licensing» las tramita).
-      Versiones en la Aplicación de la Biblia (`bible.com`; **no es lo mismo que
-      lo que la Plataforma deja usar con una clave**, eso se ve registrándose):
-      **español 30** (RVR1960, RVR09, RVR95, RVC, RVA2015, NVI, NVIs, NBV,
-      NTV, TLA, TLAI, DHH94 y otras, LBLA, NBLA, PDT, TCB, VBL), **inglés 88**
-      (KJV, NIV, ESV, NKJV, NLT, NASB, AMP, MSG, CSB, NET y muchas más) y
-      **portugués 17** (ARA, ARC, A21, NAA, NVI, NVT, NTLH, NBV-P, TB y otras).
-      Conclusión provisoria: serviría, a lo sumo, como una fuente **opcional
-      con internet**, no como reemplazo de las Biblias del programa.
-      Contacto: la página tiene «Support»
-      (`platform.youversion.com/support`) y «Partners» (`/partners`); los
-      términos dan **`platform-support@youversion.com`** (avisos y consultas de
-      la plataforma) y **`help@youversion.com`** (comentarios y soporte); el
-      `press@youversion.com` es de prensa.
-      No escribirles hasta que Alexis lo apruebe.
-      **Más averiguado el 30/10/2026** (documentación en `developers.youversion.com`,
-      versión en texto en `/llms.txt`): el texto se pide pasaje por pasaje
-      (`GET /v1/bibles/{id}/passages/JHN.3.16`) con la clave en el encabezado
-      `X-YVP-App-Key`; hay que mostrar siempre el aviso de derechos de la
-      versión (`copyright`) y usar sus fuentes y CSS (no se pueden alojar). Cada
-      Biblia sólo se puede leer si la organización **aceptó la licencia de esa
-      editorial** en el portal (si no, 403). La Plataforma tiene **25
-      editoriales y 1.478 Biblias**: Biblica (68), The Lockman Foundation (5),
-      Bible League International (1), eBible.org (26), Free Bible Ministry (5),
-      Latinamerican Textual Bible Foundation (1), Wycliffe (1.035) y otras.
-      **No aparecen** Tyndale (NTV), American Bible Society ni Sociedades
-      Bíblicas Unidas (RVR1960, TLA, DHH), aunque la aplicación bible.com sí las
-      tiene: probablemente la Plataforma no las trae. Sin clave no se pudo ver
-      el listado en español. Los límites de guardar sin internet y de proyectar
-      los fija cada licencia (no publicado); el límite de consultas tampoco es
-      público (un desarrollador contó un 429 a las ~117 consultas sin
-      autenticar). No se encontró ningún programa de proyección para iglesias
-      integrado a la Plataforma. Preguntas para YouVersion: ¿se puede proyectar?,
-      ¿se puede guardar sin internet?, ¿una sola clave dentro de un programa
-      libre o una por iglesia?, ¿qué límite de consultas?, ¿cuáles versiones en
-      español estarían disponibles?, ¿cómo se pide que una editorial se sume?
-      Borrador (en inglés, porque es a ellos):
-      > Hello, I'm Alexis, a volunteer in a church in Uruguay. I'm building
-      > EcclesiaCast, a free and open-source program (WPF/.NET 10, on GitHub:
-      > https://github.com/EcclesiaCast/EcclesiaCast) to project song lyrics and
-      > Bible verses in church services and to feed a livestream (OBS). We'd
-      > like to let churches use YouVersion Bibles inside it, especially
-      > Spanish versions such as RVR1960, NVI and NTV. Five questions:
-      > (1) Do the Platform terms allow a desktop app to show verses on a
-      > projector or livestream? (2) May the verse text be cached on the
-      > computer, since services often run without reliable internet? (3) Is
-      > there a way for a free, non-profit app like ours to be approved as a
-      > partner, and what attribution do you require? (4) Since the program is
-      > open source and installed on many computers, can one key be distributed
-      > with it, or must each church register its own? (5) What is the request
-      > rate limit per key? Thank you very much.
-- [x] **Botón «Donar» con PayPal** (28/10/2026). **Hecho el 30/10/2026:** el enlace es
-      <https://paypal.me/ecclesiacast> (cargado en `AppInfo.DonateUrl` y en la
-      web; sale con la próxima versión) y Alexis ya vinculó su tarjeta para retirar.
-      **Antes, el lado del programa:**
-      Ayuda → «Colaborar con EcclesiaCast…» y una línea en «Acerca de», que
-      **no aparecen mientras `AppInfo.DonateUrl`
-      ([AppInfo.cs](../src/EcclesiaCast.App/Services/AppInfo.cs)) esté vacío**, así
-      nunca hay un botón que no lleva a ningún lado. **Falta:** que Alexis cree
-      el enlace de PayPal (paso a paso a pedido; confirmar antes que desde
-      Uruguay se puede retirar lo que llegue), pegarlo ahí, y poner el botón en
-      la página web (`sitio/`). Reemplaza la idea «Acerca de: una forma de
-      colaborar».
-- [x] **Saber si alguien usa el programa** (30/10/2026, hecho en la 1.1.1).
-      En vez de un contador automático, el programa tiene **Ayuda → Enviar
-      comentarios…**, un aviso al cerrar (una vez por versión, con «No volver a
-      mostrar», se apaga solo el 30/06/2027) y otro al abrir tras un cierre de
-      golpe. Lo que se manda va a un Google Form (respuestas en la planilla de
-      Alexis) y el resumen de uso es opcional y se ve antes de enviar. Código en
-      `src/EcclesiaCast.Core/Feedback/`; textos en la política de privacidad.
-      **Falta:** que Alexis borre la fila de prueba de la planilla, vea la
-      ventana en el programa real y mire cuántos comentarios llegan.
 - [ ] **Que lo encuentren en Google, por partes** (28/10/2026). 1) ~~Registrar
       la página en Google Search Console y Bing Webmaster y mandar el sitemap~~
       (hecho el 30/10/2026: Bing leyó el sitemap; Google decía «No se ha podido
@@ -514,26 +220,8 @@ Con una copia de la biblioteca (la real no cambió) y la grabación del 13/11:
       iglesia», «alternativa gratis a ProPresenter / EasyWorship», «letra en
       OBS»). 4) Contarlo en grupos de iglesias. 5) ~~Ver si conviene un
       dominio propio~~ (decidido el 30/10/2026: se queda la dirección de
-      GitHub).
-
-- [x] **Más fondos y un botón «Agregar fondos»** (21/10/2026; hecho en la 1.1.0). Ya vienen 10
-      fondos en video dentro del instalador (`installer\fondos`, dibujados por
-      el generador de esa carpeta; pesan de 2 a 6 MB cada uno). Si se quieren
-      más sin engordar el instalador, irían en un paquete aparte que se baja
-      desde el programa con un botón «Agregar fondos»: es el mismo mecanismo que
-      el catálogo de Biblias libres de abajo, así que conviene hacer los dos
-      juntos. Fotos o videos de Pexels o Pixabay **no**: sus licencias no dejan
-      repartirlos dentro de otro programa.
-      **Hecho el 28/10/2026:** el programa ya abre un paquete .zip de fondos
-      (Archivo → Agregar paquete de fondos). **Hecho el 29/10/2026:** el
-      paquete está armado, 9 fondos nuevos (luces y nieblas de otros colores) en
-      `dist\EcclesiaCast-fondos-extra.zip` (22 MB; se vuelve a dibujar con
-      `dotnet run … -- <carpeta> 20 --paquete` en el generador). **Subido el
-      29/10/2026** como release `fondos-extra-1` (pre-lanzamiento, sin versión)
-      y **Archivo → Bajar más fondos de internet…** lo baja, comprueba su
-      SHA-256 (`AppInfo.BackgroundPackSha256`) y lo agrega; probado en una
-      copia de prueba, dos veces seguidas (la segunda dice «Ya tenías todos»).
-      Un paquete nuevo = release nuevo + dirección y huella nuevas en `AppInfo`.
+      GitHub). La de «alternativa gratis a ProPresenter y EasyWorship» está hecha
+      (`sitio/alternativa-propresenter-easyworship.html`, 16/12/2026).
 
 - [ ] **Biblias: cómo distribuirlas, al menos en Uruguay.** Lo averiguado el
       7/10/2026: las versiones con derechos (RVR1960, NVI, NTV, TLA, y
@@ -570,32 +258,6 @@ Con una copia de la biblioteca (la real no cambió) y la grabación del 13/11:
         una opción para quien quiera, no el camino principal. Retomar junto
         con las respuestas por RVR1960 (5/11/2026).
 
-### Prueba de la prueba.5 en la iglesia (15/11/2026)
-
-Alexis probó la lista entera y casi todo dio bien. Registro de la PC de la
-iglesia (11:22–12:53): ningún error ni cierre.
-
-- [x] **Seguir la canción volvía atrás lo que puso el operador** (12:43: puso
-      la 8 y a los 4 s volvió a la 6 porque seguían con «Gracias mi Señor
-      Jesús»). Ahora no vuelve detrás de la diapositiva que puso el operador
-      hasta oír que se canta.
-- [x] **La cuenta de uso probó 104 veces** sin internet: ahora espera una hora.
-- [x] **Esc vuelve a apagar con un solo toque** (lo pidió Alexis).
-- [x] **Editar el diseño de la transmisión lo cambiaba en vivo:** ahora
-      espera a «Guardar».
-- Datos de Seguir la canción: IN 2 de la Behringer no traía sonido (nivel 0);
-  con IN 1 entendió bien. En automático pasó solo unas 20 diapositivas, con
-  unas 5 correcciones a mano. Tres retrocesos por coros repetidos.
-- [x] **Logo de video negro con F3.** El video se reproducía detrás de la
-      vista proyectada, y el color del tema (o una imagen de fondo) lo tapaba:
-      sólo se veía con un video de fondo. Ahora sus cuadros se dibujan en la
-      capa del logo. Probado con el banco de render (cuadro falso); **falta
-      verlo con un video de verdad en el proyector.**
-- [x] **Imagen de Google que quedaba encima del logo:** era lo mismo (el
-      logo era el de video). Para sacar un fondo: «Sin fondo» (F4).
-- [x] **Degradé desde el borde (el de «Clásica») en cualquier diseño de la
-      transmisión:** casilla nueva debajo de las placas.
-- [x] **Logo de video: bordes con una imagen fija del video,** desenfocada.
 - [ ] **Se cortó la salida de sonido de la PC** al terminar (hubo que
       desconectar y conectar, 12:53). El programa llevaba 10 minutos sin
       escuchar ni reproducir nada, y «Seguir la canción» no toca el volumen
@@ -619,7 +281,9 @@ iglesia (11:22–12:53): ningún error ni cierre.
   - El error de importar el XML de Beblia (marca BOM al principio del archivo) ya está arreglado
     (commit `68f6030`).
 
-- **Importar Biblias de e-Sword (.bblx)** (pedido del formulario, 20/11/2026). Que cada iglesia
+- **Descartado el 30/11/2026 (Alexis: no se va a hacer).** Los pedidos nuevos del formulario y su
+  orden están en [plan-tandas-formulario.md](plan-tandas-formulario.md).
+  **Importar Biblias de e-Sword (.bblx)** (pedido del formulario, 20/11/2026). Que cada iglesia
   pueda traer las Biblias que ya tiene en e-Sword. Ojo: muchas de esas versiones tienen derechos
   de autor, así que **no se ofrecen para bajar** en «Bajar Biblias»; sólo las importa cada uno
   con su archivo, como pasa hoy con el JSON y el XML.
@@ -688,6 +352,11 @@ iglesia (11:22–12:53): ningún error ni cierre.
     "FullyQualifiedName~ScreenBench"` deja las de Avalonia y, si están las de
     WPF, las dos lado a lado en `artifacts/pantallas/comparacion/`. Cómo se
     suma una pantalla: `docs/guia-wpf-a-avalonia.md`, sección 5.
+- **Versión para Linux** (formulario 7/12/2026, Iglesia Bautista Berea: AppImage o .deb;
+  Alexis, 9/12: pendiente para **después de la Mac**). Avalonia y .NET corren en Linux, así que
+  sale con menos trabajo que empezar de cero, pero no es gratis: las piezas que se reemplazan
+  para la Mac (video, WebView2, pantallas, capturar ventanas, teclas multimedia) hay que
+  revisarlas de nuevo, armar el paquete y probarlo. No hay una PC con Linux para probar.
 - **Ideas tomadas de G-Presenter** (gpresenter.com, mirado el 28/10/2026;
   Alexis dijo que sí a las seis, para más adelante):
   1. **Cámara o capturadora como diapositiva**, o de fondo detrás de la letra
@@ -718,7 +387,6 @@ iglesia (11:22–12:53): ningún error ni cierre.
   y el complemento de NDI en el OBS.
 
 ## 5. Decisiones tomadas
-
 
 Descartado (28/10/2026, vuelto a mirar el 1/11/2026 sin novedades: no hay API pública ni condiciones que lo permitan): agregar letras.com a la búsqueda de canciones. Le niega
 el acceso a todo lo que no sea un navegador (403) y sus condiciones prohíben

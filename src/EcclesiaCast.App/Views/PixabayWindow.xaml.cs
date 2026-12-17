@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
+using EcclesiaCast.App.Services;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -13,6 +14,7 @@ namespace EcclesiaCast.App.Views;
 public partial class PixabayWindow : Window
 {
     private readonly PixabayViewModel _viewModel;
+    private readonly WebVideoPreview _preview;
 
     public PixabayWindow(IPixabayLibrary library, IShell shell)
     {
@@ -23,10 +25,19 @@ public partial class PixabayWindow : Window
         Results.ItemsSource = _viewModel.Cards;
         CreditText.Text = _viewModel.Credit;
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
-        _viewModel.ResultsCleared += (_, _) => Scroller.ScrollToTop();
+        _preview = new WebVideoPreview(Dispatcher);
+        _viewModel.ResultsCleared += (_, _) =>
+        {
+            _preview.Stop();
+            Scroller.ScrollToTop();
+        };
         ShowState();
         Loaded += (_, _) => QueryBox.Focus();
-        Closed += (_, _) => _viewModel.Cancel();
+        Closed += (_, _) =>
+        {
+            _viewModel.Cancel();
+            _preview.Stop();
+        };
     }
 
     private bool Photos => PhotosRadio.IsChecked == true;
@@ -55,6 +66,16 @@ public partial class PixabayWindow : Window
         _ = _viewModel.SearchAsync(QueryBox.Text, Photos, newSearch: false);
 
     private async void Add_Click(object sender, RoutedEventArgs e) => await _viewModel.AddSelectedAsync();
+
+    // ── Vista previa al pasar el mouse por un video ─────────────────
+
+    private void Card_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: PixabayCardViewModel { PreviewUrl: { } url } card })
+            _preview.Start(url, frame => card.PreviewFrame = frame);
+    }
+
+    private void Card_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e) => _preview.Stop();
 
     private void Credit_Click(object sender, RoutedEventArgs e) => _viewModel.OpenCredit();
 

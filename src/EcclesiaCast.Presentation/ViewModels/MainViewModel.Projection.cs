@@ -27,7 +27,36 @@ public sealed partial class MainViewModel
     // ── Proyección de slides ─────────────────────────────────────
 
     [RelayCommand]
-    private void ProjectSlide(SlideItemViewModel item) => GoLiveSlide(item.Index);
+    private void ProjectSlide(SlideItemViewModel item)
+    {
+        // A click on «◀ Anterior» or «▶ Siguiente» only opens that chapter: the
+        // operator may be looking for another passage with the screen cleared,
+        // and picks the verse. The arrows still read straight across chapters.
+        if (item.JumpTarget is { } jump)
+        {
+            // Like the chapter buttons: an old reference left in the search box
+            // would send the next Enter back to it.
+            BibleQuery = string.Empty;
+            OpenJumpChapter(jump);
+            return;
+        }
+
+        if (PreviewBeforeProject)
+            ShowBeforeProjecting(item.Index);
+        else
+        {
+            GoLiveSlide(item.Index);
+            RememberLiveVerse(item.Index);
+        }
+    }
+
+    private void OpenJumpChapter(BibleReference chapter)
+    {
+        if (SelectedBibleBook?.Number != chapter.BookNumber)
+            SelectedBibleBook = BibleBooksAvailable.FirstOrDefault(b => b.Number == chapter.BookNumber);
+
+        LoadBiblePassage(chapter);
+    }
 
     [RelayCommand]
     private void ProjectFirstSlide() => GoLiveSlide(0);
@@ -81,7 +110,10 @@ public sealed partial class MainViewModel
 
             default:
                 if (!CurrentPlaylistItemIsMedia)
+                {
                     GoLiveSlide(target);
+                    RememberLiveVerseAfterDwell();
+                }
                 return;
         }
     }
@@ -167,7 +199,10 @@ public sealed partial class MainViewModel
                     ? (direction > 0 ? projectable[0].Index : projectable[^1].Index)
                     : null);
             if (landing is int index)
+            {
                 GoLiveSlide(index);
+                RememberLiveVerseAfterDwell();
+            }
         }
 
         StatusText = $"Playlist: {item.Caption}";
@@ -203,7 +238,11 @@ public sealed partial class MainViewModel
         return (lastPart ? matches.LastOrDefault() : matches.FirstOrDefault())?.Index ?? -1;
     }
 
-    private void GoLiveSlide(int index)
+    /// <param name="keepNamePlate">
+    /// True when the live slide is only drawn again (a theme change). Whatever
+    /// the operator projects takes the name plate off, so it is seen at once.
+    /// </param>
+    private void GoLiveSlide(int index, bool keepNamePlate = false)
     {
         if (SelectedDisplay is null)
         {
@@ -218,6 +257,9 @@ public sealed partial class MainViewModel
             return;
         }
 
+        // Whatever goes up now, the verse waiting to enter the history is gone.
+        _verseDwellTimer?.Stop();
+
         var item = Slides[index];
 
         // A card of a presentation is a picture, never text.
@@ -228,6 +270,11 @@ public sealed partial class MainViewModel
         }
 
         NoteAction($"Proyectar la diapositiva {index + 1} de {Slides.Count}: {item.Label}");
+
+        // Lyrics or a verse after the quick text: the media it sent away stays
+        // off, as any foreground does when words go up.
+        if (item.JumpTarget is null)
+            _mediaUnderQuickText = null;
 
         // A foreground media takes the whole screen and hides the text: it is
         // an announcement, not a background. Projecting lyrics on top of one
@@ -243,30 +290,35 @@ public sealed partial class MainViewModel
             Log.Debug("Fondo de primer plano «{Name}» retirado al proyectar texto", foreground.Name);
         }
 
-        // Chapter jump cards never project themselves: they load the target
-        // passage and go live on its first verse (next) or its last verse
-        // (previous, so backward reading is continuous) in one motion.
+        // Chapter jump cards never project themselves. Reached by the arrows
+        // (a click goes through ProjectSlide), they load the target passage and
+        // go live on its first verse (next) or its last verse (previous, so
+        // backward reading is continuous) in one motion.
         if (item.JumpTarget is { } jump)
         {
             var jumpToEnd = item.JumpToEnd;
 
-            if (SelectedBibleBook?.Number != jump.BookNumber)
-                SelectedBibleBook = BibleBooksAvailable.FirstOrDefault(b => b.Number == jump.BookNumber);
-
-            LoadBiblePassage(jump);
+            OpenJumpChapter(jump);
 
             var landing = jumpToEnd
                 ? Slides.LastOrDefault(s => s.JumpTarget is null)
                 : Slides.FirstOrDefault(s => s.JumpTarget is null);
             if (landing is not null)
-                GoLiveSlide(landing.Index);
+                GoLiveSlide(landing.Index, keepNamePlate);
             return;
         }
+
+        // A background waiting on the PREVIEW goes on with the slide.
+        TakePreviewChosenMediaAlong();
+
+        if (!keepNamePlate)
+            _presentation.HideNamePlate();
 
         var cameFromBible = _liveSlideOrigin == SlideOrigin.Bible;
         _liveSlideOrigin = item.Verses is not null ? SlideOrigin.Bible
             : item.SectionId != 0 ? SlideOrigin.Song
             : SlideOrigin.None;
+        _liveIsSermon = item.SectionId != 0 && SelectedSong?.IsSermon == true;
         _textLiveTitle = GridTitle;
         _presentation.GoLive(item.Slide);
         SyncHighlightBox();
@@ -349,9 +401,12 @@ public sealed partial class MainViewModel
         // does for a song.
         if (IsPresentationPageOnAir)
             RemovePageForText();
+        else
+            StepAsideForQuickText();
 
         _liveSlideOrigin = SlideOrigin.QuickText;
         _textLiveTitle = "Texto rápido";
+        _presentation.HideNamePlate();
         _presentation.GoLive(QuickSlide(QuickText.Trim()));
         SyncHighlightBox();
         ShowOutputWindow();
@@ -369,6 +424,40 @@ public sealed partial class MainViewModel
         Projection.NextSlide = null;
 
         StatusText = Keys("Texto rápido en vivo. F1 Black · F2 Clear · F3 Logo · Esc apaga la salida.");
+    }
+
+    /// <summary>
+    /// The picture or video in the foreground that the quick text sent away,
+    /// waiting to come back when the quick text comes off (F2). Anything else
+    /// that takes the screen in the meantime forgets it.
+    /// </summary>
+    private MediaItem? _mediaUnderQuickText;
+
+    /// <summary>
+    /// A media in the foreground hides the words: while the quick text is up
+    /// the screen behind it goes black, and the media is kept to come back.
+    /// </summary>
+    private void StepAsideForQuickText()
+    {
+        var background = _presentation.Background;
+        if (!QuickTextOverMedia.Hides(background))
+            return;
+
+        _mediaUnderQuickText = QuickTextOverMedia.ComesBack(background) ? background : null;
+        StopAfterImageTimer();
+        _presentation.SetBackground(null);
+        Log.Debug("Primer plano «{Name}» apartado mientras está el texto rápido", background!.Name);
+    }
+
+    /// <summary>The quick text came off (F2): the media it sent away comes back.</summary>
+    private void BringBackMediaUnderQuickText()
+    {
+        if (_mediaUnderQuickText is not { } media)
+            return;
+
+        _mediaUnderQuickText = null;
+        ApplyBackgroundCore(CurrentMedia(media));
+        Log.Debug("Primer plano «{Name}» de vuelta al sacar el texto rápido", media.Name);
     }
 
     // ── Notas para la plataforma ─────────────────────────────────
@@ -533,6 +622,16 @@ public sealed partial class MainViewModel
         // With the output off the key turns it on showing what it names; it
         // must not «toggle back» from a state left over from before.
         if (IsProjecting) _presentation.ToggleClear(); else _presentation.ShowState(OutputState.Clear);
+
+        // The quick text came off: the media it sent away comes back. Back on
+        // (F2 again), it sends the media away again.
+        if (_presentation.State == OutputState.Clear)
+            BringBackMediaUnderQuickText();
+        else if (_presentation.State == OutputState.Content && _liveSlideOrigin == SlideOrigin.QuickText)
+            StepAsideForQuickText();
+
+        // Clear, Black and Logo take the name plate off too, from every screen.
+        _presentation.HideNamePlate();
         EnsureOutputOn();
     }
 
@@ -541,6 +640,7 @@ public sealed partial class MainViewModel
     {
         NoteAction("Pantalla negra (Black)");
         if (IsProjecting) _presentation.ToggleBlack(); else _presentation.ShowState(OutputState.Black);
+        _presentation.HideNamePlate();
         EnsureOutputOn();
     }
 
@@ -548,6 +648,7 @@ public sealed partial class MainViewModel
     private void ToggleLogo()
     {
         if (IsProjecting) _presentation.ToggleLogo(); else _presentation.ShowState(OutputState.Logo);
+        _presentation.HideNamePlate();
         EnsureOutputOn();
     }
 
@@ -576,7 +677,7 @@ public sealed partial class MainViewModel
         IsBlackActive = _presentation.State == OutputState.Black;
         IsLogoActive = _presentation.State == OutputState.Logo;
         IsOverlayActive = _presentation.OverlayMessage is not null;
-        IsCountdownRunning = _presentation.Countdown is not null;
+        UpdateCountdownBar();
         IsStageNotesActive = _presentation.StageNotes is not null;
         HasBackground = _presentation.Background is not null;
         UpdateBackgroundSoundFlags();
@@ -597,6 +698,9 @@ public sealed partial class MainViewModel
         var blur = _presentation.Background?.Blur ?? 0;
         if (Math.Abs(BackgroundBlur - blur) > 0.01)
             BackgroundBlur = blur;
+
+        // And the brightness of its tab (darker «Fondos», say).
+        SyncBackgroundBrightness();
 
         SyncPlaybackTimer();
     }

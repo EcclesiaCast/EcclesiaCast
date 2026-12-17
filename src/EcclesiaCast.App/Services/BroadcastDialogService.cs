@@ -6,25 +6,25 @@ using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.App.Services;
 
-public sealed class BroadcastDialogService(
-    ISettingsStore settings,
-    IColorPicker colorPicker,
-    IClipboardText clipboard,
-    IFontCatalog fonts,
-    IDialogs dialogs,
-    IShell shell)
-    : IBroadcastDialog
+/// <summary>
+/// The windows of «Transmisión» in WPF. Since 1.6.1 (transitions per layer,
+/// the sermons' layer) the styles window keeps its own logic, as in main;
+/// <see cref="BroadcastStyleViewModel"/> is the Mac's, without those yet.
+/// </summary>
+public sealed class BroadcastDialogService(ISettingsStore settings, IClipboardText clipboard) : IBroadcastDialog
 {
     public void ShowPages(RemoteControlServer server, Action<string> obsPinChanged) =>
-        new BroadcastWindow(new BroadcastPagesViewModel(server, obsPinChanged, clipboard), owner => ShowStylesOver(owner, server))
+        new BroadcastWindow(
+            new BroadcastPagesViewModel(server, obsPinChanged, clipboard) { Settings = settings },
+            owner => ShowStylesOver(owner))
         {
             Owner = Application.Current.MainWindow,
         }.ShowDialog();
 
-    public void ShowStyles(IRemoteAccess? stream) => ShowStylesOver(Application.Current.MainWindow, stream);
+    public void ShowStyles(IRemoteAccess? stream) => ShowStylesOver(Application.Current.MainWindow);
 
-    private void ShowStylesOver(Window owner, IRemoteAccess? stream) =>
-        new BroadcastStyleWindow(new BroadcastStyleViewModel(settings, colorPicker, fonts, dialogs, shell, stream))
+    private void ShowStylesOver(Window owner) =>
+        new BroadcastStyleWindow(settings)
         {
             Owner = owner,
         }.ShowDialog();

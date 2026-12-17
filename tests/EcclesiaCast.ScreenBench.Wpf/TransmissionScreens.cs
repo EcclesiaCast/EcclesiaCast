@@ -48,9 +48,8 @@ internal static class TransmissionScreens
 
     private static FrameworkElement Styles()
     {
-        var viewModel = new BroadcastStyleViewModel(new DesignSamples.Settings(), Sample.Of<IColorPicker>(),
-            new WpfFontCatalog(), Sample.Of<IDialogs>(), Sample.Of<IShell>());
-        var window = new BroadcastStyleWindow(viewModel);
+        // Since 1.6.1 the WPF styles window keeps its own logic (transitions), as in main.
+        var window = new BroadcastStyleWindow(new DesignSamples.Settings());
         return LibraryScreens.Take(window, 740 - TitleBar);
     }
 

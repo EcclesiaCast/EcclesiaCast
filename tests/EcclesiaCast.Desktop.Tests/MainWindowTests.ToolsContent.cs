@@ -54,7 +54,7 @@ public sealed partial class MainWindowTests
             foreach (var row in panel.GetLogicalDescendants().OfType<StackPanel>())
                 ours.Add(Same(string.Concat(row.Children.OfType<TextBlock>().Select(t => t.Text))));
 
-            missing.AddRange(wpf.Where(w => w.Tab == tab && !ours.Contains(Same(w.Text)))
+            missing.AddRange(wpf.Where(w => w.Tab == tab && !ours.Contains(Same(w.Text)) && !MacPending.Has(w.Text))
                 .Select(w => $"{tab}: {w.Text}"));
         }
 

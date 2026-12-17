@@ -230,7 +230,7 @@ public sealed class AvaloniaPlatformInfo : IPlatformInfo
 /// <summary>A Mac has no installer that leaves a choice behind.</summary>
 public sealed class NoInstallerSettings : IInstallerSettings
 {
-    public string? ReadLowPerformanceChoice() => null;
+    public string? ReadChoice(string valueName) => null;
 }
 
 /// <summary>There is no web engine in the Avalonia program yet (the web panel and YouTube).</summary>

@@ -44,7 +44,7 @@ public sealed partial class NamePlateDesignerWindow : Window
             };
         }
 
-        foreach (var combo in new[] { TargetBox, AccentBox, AlignBox, EnterBox, ExitBox })
+        foreach (var combo in new[] { AccentBox, AlignBox, EnterBox, ExitBox })
             combo.SelectionChanged += (_, _) => AnyChanged();
         FontBox.SelectionChanged += (_, _) => AnyChanged(FontBox.SelectedItem as string);
         FontBox.LostFocus += (_, _) => AnyChanged();
@@ -78,7 +78,7 @@ public sealed partial class NamePlateDesignerWindow : Window
     public bool Saved { get; private set; }
 
     /// <summary>What «Guardar» hands back.</summary>
-    public NamePlateDesign Design => _vm.Design;
+    public NamePlateDesignerResult Design => _vm.Design;
 
     // ── La lista ─────────────────────────────────────────────────
 
@@ -146,7 +146,6 @@ public sealed partial class NamePlateDesignerWindow : Window
     {
         _loading = true;
         NameBox.Text = s.Name;
-        TargetBox.SelectedIndex = (int)s.Target;
         BackColorBox.Text = s.BackgroundColor;
         OpacitySlider.Value = s.BackgroundOpacity;
         CornerField.SetSilently(s.CornerRadius);
@@ -175,11 +174,14 @@ public sealed partial class NamePlateDesignerWindow : Window
         PaintSwatches();
     }
 
+    /// <summary>
+    /// The style as the fields say. What this window does not show yet (the
+    /// designs of 1.6.1 and their options) stays as the style had it.
+    /// </summary>
     /// <param name="font">The font just chosen in the list (its text may not have caught up yet).</param>
-    private NamePlateStyle ReadControls(string? font) => new()
+    private NamePlateStyle ReadControls(string? font) => _vm.Selected with
     {
         Name = NameBox.Text ?? string.Empty,
-        Target = (NamePlateTarget)NamePlateDesignerViewModel.Option(TargetBox.SelectedIndex),
         BackgroundColor = BackColorBox.Text ?? string.Empty,
         BackgroundOpacity = (int)Math.Round(OpacitySlider.Value),
         CornerRadius = (int)CornerField.Value,

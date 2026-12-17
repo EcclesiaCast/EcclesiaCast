@@ -1,6 +1,7 @@
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -55,6 +56,28 @@ public sealed class NamePlateDesignerViewModel
     /// <summary>The ways out, in the order of their box.</summary>
     public static IReadOnlyList<string> ExitNames { get; } = [.. NamePlateMedia.Exits.Select(a => a.Label)];
 
+    /// <summary>The designs, in the order of <see cref="NamePlateDesign"/>: the index is the value.</summary>
+    public static IReadOnlyList<string> DesignNames { get; } =
+    [
+        Textos.Placas_Diseno_Clasica, Textos.Placas_Diseno_FotoDegrade, Textos.Placas_Diseno_Bloques,
+        Textos.Placas_Diseno_Tarjeta, Textos.Placas_Diseno_Evento, Textos.Placas_Diseno_Mensaje,
+        Textos.Placas_Diseno_Cancion, Textos.Placas_Diseno_Redes, Textos.Placas_Diseno_Elegante,
+    ];
+
+    /// <summary>The icons, in the order of <see cref="NamePlateIcon"/>: the index is the value.</summary>
+    public static IReadOnlyList<string> IconNames { get; } =
+    [
+        Textos.Placas_Icono_Ninguno, Textos.Placas_Icono_Biblia, Textos.Placas_Icono_Musica,
+        Textos.Placas_Icono_Navidad, Textos.Placas_Icono_Cruz, Textos.Placas_Icono_Corazon,
+        Textos.Placas_Icono_Estrella, Textos.Placas_Icono_Calendario,
+    ];
+
+    /// <summary>
+    /// Which groups of options the design draws: the classic plate is built
+    /// piece by piece (accent, height); the others have their own options.
+    /// </summary>
+    public static bool IsClassic(NamePlateDesign design) => design == NamePlateDesign.Classic;
+
     /// <summary>The styles as they were left (read after «Guardar»).</summary>
     public IReadOnlyList<NamePlateStyle> Styles => _styles;
 
@@ -74,7 +97,7 @@ public sealed class NamePlateDesignerViewModel
     public string ChosenStyle => Index >= 0 && Index < _styles.Count ? _styles[Index].Name : NamePlateStyle.Classic.Name;
 
     /// <summary>What «Guardar» hands back.</summary>
-    public NamePlateDesign Design => new(Styles, ChosenStyle);
+    public NamePlateDesignerResult Design => new(Styles, ChosenStyle);
 
     /// <summary>What the preview shows now.</summary>
     public NamePlatePreview Preview { get; private set; }
@@ -196,7 +219,13 @@ public sealed class NamePlateDesignerViewModel
     // ── The preview ──────────────────────────────────────────────
 
     private NamePlatePreview Still() =>
-        new(Index < 0 ? null : _sample with { Style = Selected }, Animate: false);
+        new(Index < 0 ? null : SampleFor(Selected) with { Style = Selected }, Animate: false);
+
+    /// <summary>The plate shown with <paramref name="style"/>: a design that draws a QR needs a link to show one.</summary>
+    private NamePlate SampleFor(NamePlateStyle style) =>
+        style.Design == NamePlateDesign.Social && _sample.Link.Length == 0
+            ? _sample with { Link = "https://ecclesiacast.org" }
+            : _sample;
 
     private void Show(NamePlatePreview preview)
     {

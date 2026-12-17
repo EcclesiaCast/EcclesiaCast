@@ -32,6 +32,9 @@ public sealed class YouTubeLinkTests
 
         public (string First, string Second)? AskTwo(
             string title, string firstLabel, string firstValue, string secondLabel, string secondValue) => null;
+
+        public VersesRequest? AskVerses(string title, string message, VersesRequest start, bool withOptions,
+            Func<string, string?, string?> problemOf, IReadOnlyList<string>? versions = null) => null;
     }
 
     private sealed class Downloads : IYouTubeDownloadDialog

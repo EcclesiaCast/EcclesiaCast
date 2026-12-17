@@ -261,6 +261,11 @@ public static class Composition
         var settings = services.GetRequiredService<ISettingsStore>();
         TransitionSettings.Load(settings);
         BroadcastStyleSettings.Load(settings);
+        // 1.6.x: what goes out at the general address, the stream's transitions
+        // and the sermon designs of the church's own, as in WPF.
+        BroadcastTransitionSettings.Load(settings);
+        GeneralOutputSettings.Load(settings);
+        OwnSermonDesignSettings.Load(settings);
         services.GetRequiredService<UiModeChoice>().Restore();
 
         var vm = services.GetRequiredService<MainViewModel>();

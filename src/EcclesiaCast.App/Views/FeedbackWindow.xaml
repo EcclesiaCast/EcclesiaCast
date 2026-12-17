@@ -35,14 +35,14 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="Tu iglesia (opcional)" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
-                <TextBox Text="{Binding Church, UpdateSourceTrigger=PropertyChanged}"
+                <TextBlock Text="Tu iglesia (opcional)" ToolTip="Es el mismo nombre que en Ajustes → Actualizaciones." FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+                <TextBox Text="{Binding Church, UpdateSourceTrigger=PropertyChanged}" MaxLength="60"
                          Background="{StaticResource SurfaceAltBrush}" Foreground="White"
                          BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="8,6" FontSize="14"/>
             </StackPanel>
             <StackPanel Grid.Column="2">
                 <TextBlock Text="Correo para responderte (opcional)" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
-                <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                <TextBox x:Name="EmailBox" Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
                          Background="{StaticResource SurfaceAltBrush}" Foreground="White"
                          BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="8,6" FontSize="14"/>
             </StackPanel>
@@ -50,7 +50,7 @@
 
         <CheckBox IsChecked="{Binding Attach}" Foreground="White" FontSize="13" Margin="0,16,0,0"
                   Content="Adjuntar el resumen de uso"
-                  ToolTip="Cuántas veces abriste el programa, la versión y los últimos errores. No incluye canciones, nombres ni archivos tuyos."/>
+                  ToolTip="Cuántas veces abriste el programa, la versión, datos de la computadora y los últimos errores. No incluye canciones, nombres ni archivos tuyos."/>
         <TextBlock FontSize="12" Foreground="{StaticResource FaintBrush}" TextWrapping="Wrap" Margin="22,2,0,0">
             <Run Text="Nos ayuda a entender cuánto y cómo se usa. "/>
             <Hyperlink x:Name="PreviewLink" Click="Preview_Click" Foreground="{StaticResource AccentBrush}">Ver qué se envía</Hyperlink>
@@ -70,10 +70,27 @@
                    TextWrapping="Wrap" Margin="0,12,0,0"
                    Visibility="{Binding HasStatus, Converter={StaticResource BoolToVis}}"/>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
-            <Button Content="Ahora no" Style="{StaticResource DarkButton}" IsCancel="True"
+        <!-- Se muestra al tocar «Enviar» sin correo, en lugar de los botones de abajo -->
+        <Border x:Name="EmailAsk" Visibility="Collapsed" Margin="0,16,0,0" Padding="14,12" CornerRadius="6"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource AccentBrush}" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="¿Nos dejás tu correo?" FontSize="15" FontWeight="SemiBold" Foreground="White"/>
+                <TextBlock Text="Así podemos contactarte y responder tus inquietudes. Es opcional."
+                           FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                    <Button x:Name="SendWithoutEmailButton" Content="Enviar sin correo"
+                            Style="{StaticResource DarkButton}" Padding="18,9" Click="Send_Click"/>
+                    <Button x:Name="AddEmailButton" Content="Agregar correo" Style="{StaticResource AccentButton}"
+                            Padding="22,9" Margin="10,0,0,0" Click="AddEmail_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel x:Name="BottomButtons" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button x:Name="SkipButton" Content="Ahora no" Style="{StaticResource DarkButton}" IsCancel="True"
                     IsEnabled="{Binding CanSkip}" Padding="18,9" Click="Skip_Click"/>
-            <Button Content="Enviar" Style="{StaticResource AccentButton}" IsDefault="True"
+            <Button x:Name="SendButton" Content="Enviar" Style="{StaticResource AccentButton}" IsDefault="True"
                     IsEnabled="{Binding CanSend}" Padding="22,9" Margin="10,0,0,0" Click="Send_Click"/>
         </StackPanel>
     </StackPanel>

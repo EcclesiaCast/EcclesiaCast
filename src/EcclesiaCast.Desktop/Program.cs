@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Avalonia;
+using EcclesiaCast.Core.Feedback;
 using EcclesiaCast.Presentation.Services;
 using Serilog;
 
@@ -38,6 +39,10 @@ internal static class Program
                 Path.Combine(paths.DataFolder, "logs", "ecclesiacast-.log"),
                 rollingInterval: RollingInterval.Day,
                 retainedFileCountLimit: 14)
+            // Errors also go, without names of files or songs, to what the usage summary reads.
+            .WriteTo.Sink(
+                new ErrorJournalSink(new ErrorJournal(ErrorJournalSink.FilePath(paths.DataFolder)), AppInfo.Version),
+                Serilog.Events.LogEventLevel.Error)
             .CreateLogger();
 
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>

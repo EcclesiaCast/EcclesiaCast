@@ -2,6 +2,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Core.Themes;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -17,6 +19,10 @@ public sealed partial class MainViewModel
     /// <summary>The grid holds Bible verses: where the «🖼 Fondo de la Biblia» button shows.</summary>
     [ObservableProperty]
     private bool _isBibleOpen;
+
+    /// <summary>The small picture of the Bible's own background on that button.</summary>
+    [ObservableProperty]
+    private object? _bibleBackgroundPicture;
 
     [ObservableProperty]
     private string _bibleBackgroundLabel = "🖼 Biblia: sin fondo propio";
@@ -38,12 +44,21 @@ public sealed partial class MainViewModel
         if (BibleBackgroundMedia is { } media)
         {
             BibleHasOwnBackground = true;
-            BibleBackgroundLabel = $"🖼 Biblia: {media.Name}";
+            BibleBackgroundPicture = Backdrops.Small(media);
+            BibleBackgroundLabel = BibleBackgroundPicture is null ? $"🖼 Biblia: {media.Name}" : $"Biblia: {media.Name}";
             BibleBackgroundHint = $"Cuando proyectás un versículo después de otra cosa, se pone solo de fondo «{media.Name}». Clic para cambiarlo o quitarlo.";
+        }
+        else if (BibleFill is { } fill)
+        {
+            // Tanda R: the cards draw the colour from the verses' theme.
+            BibleHasOwnBackground = true;
+            BibleBackgroundPicture = null;
+            (BibleBackgroundLabel, BibleBackgroundHint) = SongBackgroundText.BibleWithFill(fill);
         }
         else
         {
             BibleHasOwnBackground = false;
+            BibleBackgroundPicture = null;
             BibleBackgroundLabel = "🖼 Biblia: sin fondo propio";
             BibleBackgroundHint = "La Biblia no tiene un fondo propio: se queda el que esté puesto. Clic para elegir uno de la biblioteca o usar el que está en pantalla (también: con la pestaña Biblia abierta, clic derecho en una imagen o video de Medios → «Usar como fondo de la Biblia»).";
         }
@@ -111,8 +126,12 @@ public sealed partial class MainViewModel
 
         NoteAction($"Fondo de la Biblia: {media.Name}");
         _settings.Set(BibleBackgroundKey, media.Id.ToString());
+        var hadFill = DropBibleFill();
         UpdateBibleBackgroundLabel();
         StatusText = $"La Biblia va a usar el fondo «{media.Name}» cada vez que proyectes un versículo después de otra cosa.";
+
+        if (hadFill)
+            RedrawBiblePassage();
 
         if (_liveSlideOrigin == SlideOrigin.Bible && _presentation.Background?.Id != media.Id)
         {
@@ -144,22 +163,76 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void RemoveBibleBackground()
     {
-        if (BibleBackgroundId is null)
+        if (BibleBackgroundId is null && BibleFill is null)
             return;
 
+        NoteAction(Textos.Fondo_Accion_QuitarBiblia);
         _settings.Set(BibleBackgroundKey, string.Empty);
+        var hadFill = DropBibleFill();
         UpdateBibleBackgroundLabel();
+        if (hadFill)
+            RedrawBiblePassage();
         StatusText = "La Biblia ya no tiene un fondo propio.";
     }
 
     /// <summary>Called when a verse goes live after something that was not the Bible: puts the Bible's own background.</summary>
     private void ApplyBibleOwnBackground()
     {
+        if (BibleBackgroundMedia is null && BibleFill is not null)
+        {
+            // Tanda R: its colour or gradient is in the verses; it shows once
+            // the background of Medios is taken off.
+            Serilog.Log.Information("Fondo propio de color de la Biblia: {Fill}", BibleFill);
+            TakeMediaOffForOwnFill();
+            return;
+        }
+
         if (BibleBackgroundMedia is not { } media || _presentation.Background?.Id == media.Id)
             return;
 
         Serilog.Log.Information("Fondo propio de la Biblia: {Media}", media.Name);
         ApplyBackground(media);
         _randomBackgroundId = media.Id;
+    }
+
+    // ── Fondo de color o degradé (tanda R) ───────────────────────
+
+    /// <summary>The Bible's own colour or gradient, kept in the settings beside its background of Medios.</summary>
+    public BackgroundFill? BibleFill => BackgroundFill.Parse(_settings.Get(BackgroundFill.BibleSettingKey));
+
+    /// <summary>The colour of the letters of the Bible theme, for the picker's preview.</summary>
+    public string BibleTextColor => DefaultBibleTheme.TextColor;
+
+    /// <summary>The theme the verses are drawn with: the Bible theme, with its own colour or gradient when it has one.</summary>
+    private SlideTheme ShownBibleTheme => BibleFill is { } fill ? fill.Over(DefaultBibleTheme) : DefaultBibleTheme;
+
+    /// <summary>«Color o degradé…» of the Bible's button: the colour or the gradient becomes its own background.</summary>
+    public void SetBibleFill(BackgroundFill fill)
+    {
+        NoteAction(string.Format(Textos.Fondo_Accion_Biblia, fill.Kind, fill.Format()));
+        _settings.Set(BibleBackgroundKey, string.Empty);
+        _settings.Set(BackgroundFill.BibleSettingKey, fill.Format());
+        UpdateBibleBackgroundLabel();
+        RedrawBiblePassage();
+        if (IsGridOnAir && _liveSlideOrigin == SlideOrigin.Bible)
+            TakeMediaOffForOwnFill();
+        StatusText = string.Format(Textos.Fondo_BibliaUsara, SongBackgroundText.Described(fill));
+    }
+
+    /// <summary>Takes the Bible's own colour or gradient away; true when it had one.</summary>
+    private bool DropBibleFill()
+    {
+        if (BibleFill is null)
+            return false;
+
+        _settings.Set(BackgroundFill.BibleSettingKey, string.Empty);
+        return true;
+    }
+
+    /// <summary>The verses on the grid are drawn again with the Bible's background as it is now.</summary>
+    private void RedrawBiblePassage()
+    {
+        if (_currentPassage is { } passage)
+            RebuildSlidesPreservingLive(() => LoadBiblePassage(passage));
     }
 }

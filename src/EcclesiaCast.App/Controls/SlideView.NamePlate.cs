@@ -15,6 +15,8 @@ namespace EcclesiaCast.App.Controls;
 /// one, a picture or a short looping video beside it. How it looks, where it
 /// sits and how it comes and goes all come from its style
 /// (<see cref="NamePlateStyle"/>). With the «aviso al pie» on, it sits above it.
+/// It never lies over the words: while it is up the slide's text is hidden, and
+/// it comes back once the card has gone.
 /// </summary>
 public partial class SlideView
 {
@@ -46,8 +48,12 @@ public partial class SlideView
             var restyled = style != _plateStyle;
             _plateStyle = style;
             ApplyPlateStyle(plate, style);
-            ShowPlateMedia(plate, style);
+            var art = style.Design != NamePlateDesign.Classic;
+            ShowPlateArt(plate, style, art);
+            if (!art)
+                ShowPlateMedia(plate, style);
             PlaceNamePlate();
+            CoverWords(true, Math.Min(200, style.EnterMs));
 
             var wasHidden = NamePlateLayer.Visibility != Visibility.Visible;
             NamePlateLayer.Visibility = Visibility.Visible;
@@ -66,12 +72,32 @@ public partial class SlideView
             ResetPlateMotion();
             NamePlateLayer.Visibility = Visibility.Collapsed;
             StopPlateMedia();
+            NamePlateArtHost.Child = null;
+            CoverWords(false, (int)MessageFade.TotalMilliseconds);
         }
 
         if (AnimateTransitions && NamePlateLayer.Visibility == Visibility.Visible && _plateStyle.ExitMs > 0)
             AnimatePlateOut(_plateStyle, Remove);
         else
             Remove();
+    }
+
+    private bool _wordsCovered;
+
+    /// <summary>Takes the slide's words off while a plate is up, and gives them back after it.</summary>
+    private void CoverWords(bool cover, int milliseconds)
+    {
+        if (cover == _wordsCovered)
+            return;
+
+        _wordsCovered = cover;
+        var from = WordsLayer.Opacity; // halfway through a fade, it goes on from there
+        var to = cover ? 0d : 1d;
+        WordsLayer.BeginAnimation(OpacityProperty, null);
+        WordsLayer.Opacity = to;
+        if (AnimateTransitions && milliseconds > 0)
+            WordsLayer.BeginAnimation(OpacityProperty,
+                new DoubleAnimation(from, to, TimeSpan.FromMilliseconds(milliseconds)) { FillBehavior = FillBehavior.Stop });
     }
 
     // ── El aspecto ───────────────────────────────────────────────
@@ -158,6 +184,27 @@ public partial class SlideView
         };
         NamePlateText.HorizontalAlignment = style.Align == NamePlateAlign.Center
             ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+    }
+
+    /// <summary>
+    /// A ready design takes the place of the classic pieces; and the whole
+    /// plate, of either kind, takes the style's size.
+    /// </summary>
+    private void ShowPlateArt(NamePlate plate, NamePlateStyle style, bool art)
+    {
+        NamePlateLayer.LayoutTransform = style.Scale == 100
+            ? System.Windows.Media.Transform.Identity
+            : new ScaleTransform(style.Scale / 100d, style.Scale / 100d);
+        NamePlateLayer.MaxWidth = art ? 1920 : 1800;
+        NamePlateArtHost.Visibility = art ? Visibility.Visible : Visibility.Collapsed;
+        NamePlateArtHost.Child = art ? NamePlateArt.Build(plate, style) : null;
+        NamePlateCard.Visibility = art ? Visibility.Collapsed : Visibility.Visible;
+        if (!art)
+            return;
+
+        StopPlateMedia();
+        NamePlateMediaBox.Visibility = Visibility.Collapsed;
+        NamePlateBar.Visibility = Visibility.Collapsed;
     }
 
     // ── El movimiento ────────────────────────────────────────────

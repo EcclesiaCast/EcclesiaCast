@@ -10,7 +10,7 @@ namespace EcclesiaCast.Desktop.Services;
 public sealed class AvaloniaNamePlateDesigner(
     IColorPicker colorPicker, IFontCatalog fonts, IUiTimerFactory timers, IUiDispatcher dispatcher) : INamePlateDesigner
 {
-    public NamePlateDesign? Design(NamePlate sample)
+    public NamePlateDesignerResult? Design(NamePlate sample)
     {
         var viewModel = new NamePlateDesignerViewModel(
             sample, NamePlateStyleSettings.Current, colorPicker, fonts, timers, dispatcher);

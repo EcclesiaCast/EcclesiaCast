@@ -16,7 +16,11 @@ public static partial class BibleReferenceParser
     [GeneratedRegex(@"^\s*(?<book>.+?)\s+(?<chapter>\d{1,3})(?:(?:\s*[:.]\s*|\s+(?:del?\s+)?)(?<vstart>\d{1,3})(?:(?:\s*[-–]\s*|\s+al?\s+)(?<vend>\d{1,3}))?)?\s*$", RegexOptions.IgnoreCase)]
     private static partial Regex Pattern();
 
-    public static BibleReference? TryParse(string? input)
+    /// <param name="books">
+    /// The books of the version in use, to read its own names too
+    /// («Giovanni 3:16» in an Italian Bible); null reads the Spanish ones only.
+    /// </param>
+    public static BibleReference? TryParse(string? input, IEnumerable<BibleBookInfo>? books = null)
     {
         if (string.IsNullOrWhiteSpace(input))
             return null;
@@ -25,7 +29,7 @@ public static partial class BibleReferenceParser
         if (!match.Success)
             return null;
 
-        var book = BibleBookCatalog.FindByName(match.Groups["book"].Value);
+        var book = BibleBookCatalog.FindByName(match.Groups["book"].Value, books);
         if (book is null)
             return null;
 

@@ -86,4 +86,43 @@ public class PixabayBackgroundsTests
         Assert.Equal("Foto · Pixabay 3.jpg", PixabayBackgrounds.FileName(photo, ""));
         Assert.Equal("Cielo · Pixabay 3.jpg", PixabayBackgrounds.FileName(photo, "cielo/?*"));
     }
+
+    private static PixabayHit Video(string file, string? preview = null) =>
+        new(7, "video", 1920, 1080, 10, "https://cdn.pixabay.com/7.jpg", null, null, null,
+            new PixabayFile(file, 1920, 1080), preview);
+
+    [Fact]
+    public void The_preview_is_the_small_video_the_service_names()
+    {
+        var hit = Video("https://cdn.pixabay.com/video/2024/7-1_large.mp4", "https://cdn.pixabay.com/video/2024/7-1_tiny.mp4");
+        Assert.Equal("https://cdn.pixabay.com/video/2024/7-1_tiny.mp4", PixabayBackgrounds.PreviewUrl(hit));
+    }
+
+    [Theory]
+    [InlineData("https://cdn.pixabay.com/video/2024/7-1_large.mp4", "https://cdn.pixabay.com/video/2024/7-1_tiny.mp4")]
+    [InlineData("https://cdn.pixabay.com/video/2024/7-1_medium.mp4?rel=1", "https://cdn.pixabay.com/video/2024/7-1_tiny.mp4?rel=1")]
+    [InlineData("https://cdn.pixabay.com/video/2024/7-1_tiny.mp4", null)]
+    [InlineData("https://cdn.pixabay.com/video/2024/sin-tamano.mp4", null)]
+    public void Without_it_the_tiny_size_of_the_same_file_and_never_the_file_itself(string file, string? expected) =>
+        Assert.Equal(expected, PixabayBackgrounds.PreviewUrl(Video(file)));
+
+    [Fact]
+    public void A_preview_from_outside_Pixabay_or_the_whole_file_is_not_played()
+    {
+        Assert.Equal("https://cdn.pixabay.com/v/7_tiny.mp4",
+            PixabayBackgrounds.PreviewUrl(Video("https://cdn.pixabay.com/v/7_large.mp4", "https://evil.example.com/7.mp4")));
+        Assert.Null(PixabayBackgrounds.PreviewUrl(Video("https://cdn.pixabay.com/v/7_medium.mp4", "https://cdn.pixabay.com/v/7_medium.mp4")));
+    }
+
+    [Fact]
+    public void A_photo_has_no_preview() =>
+        Assert.Null(PixabayBackgrounds.PreviewUrl(Video("https://cdn.pixabay.com/v/7_large.mp4") with { Kind = "foto" }));
+
+    [Fact]
+    public void The_service_s_preview_is_read_from_the_answer()
+    {
+        var json = Answer.Replace("\"archivo\":{\"url\":\"https://cdn.pixabay.com/video/12345/hd.mp4\"",
+            "\"vistaPrevia\":\"https://cdn.pixabay.com/video/12345/chico.mp4\",\"archivo\":{\"url\":\"https://cdn.pixabay.com/video/12345/hd.mp4\"");
+        Assert.Equal("https://cdn.pixabay.com/video/12345/chico.mp4", PixabayBackgrounds.ParsePage(json).Hits[0].Preview);
+    }
 }

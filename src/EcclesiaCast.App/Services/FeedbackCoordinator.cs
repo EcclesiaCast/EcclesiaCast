@@ -25,7 +25,21 @@ public static class FeedbackCoordinator
     }
 
     public static void Start(ISettingsStore settings, string dataDir) =>
-        _session = new FeedbackSession(settings, dataDir);
+        _session = new FeedbackSession(settings, dataDir, readComputer: ComputerInfoReader.Read)
+        {
+            AsksForEmail = true,
+        };
+
+    /// <inheritdoc cref="FeedbackSession.LastRunCrashed"/>
+    public static bool LastRunCrashed
+    {
+        get => _session?.LastRunCrashed ?? false;
+        set
+        {
+            if (_session is not null)
+                _session.LastRunCrashed = value;
+        }
+    }
 
     /// <inheritdoc cref="FeedbackSession.RecordEnd"/>
     public static void RecordEnd() => _session?.RecordEnd();

@@ -31,6 +31,25 @@ public static class PlatformServices
     /// <summary>Decks to PDF; null where nothing converts them.</summary>
     public static IDeckConverter? Decks { get; set; }
 
+    /// <summary>The pictures of the own backgrounds; null: only the posters (<see cref="PosterBackdropPictures"/>).</summary>
+    public static IBackdropPictures? Backdrops { get; set; }
+
+    /// <summary>
+    /// The picture of the EcclesiaCast logo that comes with the program, to add
+    /// it to the logos (1.6.1); null where it is not packed yet (the Mac).
+    /// </summary>
+    public static Func<Stream?>? DefaultLogoPicture { get; set; }
+
+    /// <summary>
+    /// Draws a name plate of a ready design (1.6.1) into a PNG at the path given,
+    /// for the stream page, which does not draw them. Null where those designs
+    /// are not drawn yet (the Mac): the stream gets no picture of the plate.
+    /// </summary>
+    public static Action<Core.Presentation.NamePlate, Core.Presentation.NamePlateStyle, string>? PlateArt { get; set; }
+
+    /// <summary>The paths, or null before the program set them (some tests never do).</summary>
+    public static IPlatformPaths? PathsIfSet => _paths;
+
     public static IPlatformPaths Paths
     {
         get => _paths ?? throw new InvalidOperationException(

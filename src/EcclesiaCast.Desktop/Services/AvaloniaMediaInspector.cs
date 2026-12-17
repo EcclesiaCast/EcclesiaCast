@@ -16,7 +16,8 @@ public sealed class AvaloniaMediaInspector(IColorPicker colorPicker, IShell shel
         return window.Accepted;
     }
 
-    public MediaTabRule? EditTabRule(string tab, MediaTabRule current, ref bool presentation)
+    /// <remarks>The Mac's window does not offer «📡 sale en la transmisión» yet: <paramref name="stream"/> stays as it was.</remarks>
+    public MediaTabRule? EditTabRule(string tab, MediaTabRule current, ref bool presentation, ref bool stream)
     {
         var window = new MediaTabRuleWindow(tab, current, presentation);
         Modal.Run(window);

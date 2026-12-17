@@ -1,35 +1,29 @@
 # Nueva solicitud a SignPath Foundation (borrador)
 
-Borrador del 16/11/2026. La primera solicitud fue rechazada el 15/10/2026 por
-falta de visibilidad pública. **No está enviada:** la manda Alexis.
+Borrador del 16/11/2026, **actualizado el 7/12/2026** con el panel y GitHub. La
+primera solicitud fue rechazada el 15/10/2026 por falta de visibilidad pública.
+**No está enviada:** la manda Alexis.
 
-## Números al 16/11/2026 (para revisar antes de mandar)
+## Números al 7/12/2026
 
 | Qué | 15/10 (rechazo) | Ahora |
 |---|---|---|
-| Descargas de la última versión en GitHub | 5 | 864 (v1.3.1, en 7 días) |
-| Estrellas en GitHub | 0 | 3 |
-| Bifurcaciones (forks) | 0 | 0 |
-| Colaboradores | 1 | 1 |
-| Versiones publicadas | betas | 9 estables, de la 1.0.0 (21/10) a la 1.3.1 (9/11) |
-| Página web | no había | ecclesiacast.org: 1.015 visitas y 341 clics en «Descargar» en una semana (8–15/11) |
-| Video de presentación (Instagram, 13/11) | no había | 41.162 vistas, 30.368 personas, 1.075 compartidos, 1.241 guardados (medido el 15/11) |
+| Descargas en GitHub, 1.3.1 a 1.6.0 (incluyen actualizaciones) | 5 | 2.607 |
+| Estrellas / forks / colaboradores | 0 / 0 / 1 | 9 / 0 / 1 |
+| Versiones estables | betas | 12 (1.0.0 del 21/10 a 1.6.0 del 2/12) |
+| Instalaciones que proyectaron el fin de semana | no se medía | 142 el 5–6/12 (153 el 28–29/11) |
+| Instalaciones que proyectaron en la semana | no se medía | 235 la del 30/11 (214 la anterior); 137 nuevas |
+| Volvieron de un fin de semana al otro | no se medía | 62 (41 %) |
+| Países (desde que se cuenta, 23/11) | no se medía | 26 |
+| Web, últimos 28 días | no había | 4.280 visitas; «Descargar» 1.564 veces |
+| Video de presentación | no había | Instagram 81.291 vistas (19/11); TikTok 93,3 mil (1/12) |
 
-**Lo flojo, dicho sin vueltas:** las estrellas (3), los forks (0) y que hay un
-solo colaborador. Es lo primero que SignPath mira. Antes de mandar conviene
-pedir estrellas a quienes ya lo usan (una historia de Instagram con el enlace
-al repositorio) y actualizar los números de la tabla y de la carta.
+El fin de semana bajó de 153 a 142: **no decir que el uso del fin de semana
+creció**. Se dice «instalaciones» (PCs), no «iglesias».
 
 ## Antes de mandar
 
-- [ ] Pedir estrellas en GitHub y esperar unos días.
-- [ ] Actualizar los números de la carta (están marcados con la fecha).
 - [ ] Revisar que los enlaces abran: el reel, la web y el repositorio.
-- [ ] Poner el enlace del reel donde dice `[ENLACE DEL REEL]`.
-- [ ] Confirmar la frase «Ya hay iglesias que lo usan cada domingo»: es lo que
-      se ve por los mensajes, pero el número no está medido (lo va a medir la
-      cuenta de uso de la 1.4). Si sabés cuántas, ponelo; si no, dejala así.
-- [ ] Si para entonces ya salió la 1.4.0, cambiar «1.3.1» y sus descargas.
 
 ## La carta, en español (para que la leas)
 
@@ -49,20 +43,27 @@ usando copias pirata o PowerPoint. Funciona sin internet.
 
 **Qué pasó desde octubre.**
 
-- Publicamos la versión 1.0.0 el 21 de octubre y, desde entonces, nueve
-  versiones estables. La última, la 1.3.1, se descargó 864 veces desde GitHub
-  en su primera semana (las anteriores no pasaban de 10).
+- Publicamos la versión 1.0.0 el 21 de octubre y, desde entonces, once
+  versiones estables más; la última, la 1.6.0, el 2 de diciembre. Las últimas
+  cuatro se descargaron más de 2.600 veces desde GitHub en menos de un mes,
+  contando las actualizaciones (las anteriores no pasaban de 10 cada una).
 - Abrimos la página del proyecto, <https://ecclesiacast.org>, con la guía de
-  uso, la política de privacidad y las descargas. En una semana tuvo 1.015
-  visitas y 341 clics en «Descargar».
+  uso, la política de privacidad y las descargas. En los últimos 28 días tuvo
+  4.280 visitas, y «Descargar» se tocó 1.564 veces.
 - El 13 de noviembre publicamos un video de presentación en Instagram
-  (@somos.ecclesiacast): en dos días lo vieron más de 30.000 personas, con
-  41.000 reproducciones. Lo compartieron 1.075 veces y lo guardaron 1.241, más
-  que los «me gusta»: la gente se lo pasa a quien maneja la proyección en su
-  iglesia. El público es sobre todo de México, Argentina, Colombia, Uruguay y
-  Chile, y también de Centroamérica y Venezuela. [ENLACE DEL REEL]
-- Ya hay iglesias que lo usan cada domingo, y nos escriben con preguntas y
-  pedidos que entran en las versiones siguientes.
+  (@somos.ecclesiacast) y en TikTok. En Instagram lo vieron más de 80.000
+  personas y lo compartieron más de 2.000 veces; en TikTok pasó de las 90.000
+  vistas. La gente lo guarda y lo comparte más de lo que le da «me gusta»: se
+  lo pasa a quien maneja la proyección en su iglesia. El público es de
+  México, Argentina, Colombia, Uruguay y Chile, y sobre todo de Centroamérica
+  en TikTok (El Salvador, Honduras, Nicaragua, Guatemala). https://www.instagram.com/p/DfsP6-apHrW/
+- El programa cuenta, sin guardar datos personales, cuántas instalaciones lo
+  usan: **235 instalaciones proyectaron algo en la semana del 30 de
+  noviembre**, 142 de ellas el fin de semana (cada PC cuenta una, así que no es
+  un número exacto de iglesias). Desde que se cuenta, el 23 de noviembre, hubo
+  uso en 26 países: México, Chile, Honduras, Colombia, Argentina, Venezuela,
+  Guatemala y Estados Unidos son los primeros. Algunas iglesias además
+  escribieron su nombre en el programa.
 
 **Por qué nos importa la firma.** Nuestros usuarios son voluntarios de
 iglesia, no técnicos. Cuando Windows les muestra «Editor desconocido» y el
@@ -71,10 +72,10 @@ les enseñamos a hacer con un programa que no conocen. Con la firma,
 además, el programa podría comprobar que cada actualización viene de nosotros
 antes de instalarla.
 
-**Lo que todavía es chico.** El repositorio tiene pocas estrellas y un solo
-desarrollador. Nuestro público no usa GitHub: llega por Instagram y por la
-página, y baja el instalador. Por eso la visibilidad se nota en las descargas
-y en las redes más que en las estrellas.
+**Lo que todavía es chico.** El repositorio tiene pocas estrellas (nueve) y un
+solo desarrollador. Nuestro público no usa GitHub: llega por Instagram, TikTok
+y la página, y baja el instalador. Por eso la visibilidad se nota en las
+descargas y en las redes más que en las estrellas.
 
 **Lo técnico.**
 
@@ -110,20 +111,27 @@ PowerPoint. It works without an internet connection.
 
 **What happened since October.**
 
-- We released version 1.0.0 on October 21 and nine stable versions since. The
-  latest, 1.3.1, was downloaded 864 times from GitHub in its first week
-  (earlier ones stayed under 10).
+- We released version 1.0.0 on October 21 and eleven more stable versions
+  since; the latest, 1.6.0, came out on December 2. The last four were
+  downloaded more than 2,600 times from GitHub in under a month, updates
+  included (earlier ones stayed under 10 each).
 - We opened the project website, <https://ecclesiacast.org>, with the user
-  guide, the privacy policy and the downloads. In one week it had 1,015 visits
-  and 341 clicks on "Download".
+  guide, the privacy policy and the downloads. In the last 28 days it had
+  4,280 visits, and "Download" was clicked 1,564 times.
 - On November 13 we posted an introduction video on Instagram
-  (@somos.ecclesiacast). In two days more than 30,000 people saw it, with
-  41,000 plays. It was shared 1,075 times and saved 1,241 times, more than it
-  was liked: people pass it on to whoever runs the projection at their church.
-  The audience is mostly from Mexico, Argentina, Colombia, Uruguay and Chile,
-  and also Central America and Venezuela. [REEL LINK]
-- Churches are already using it every Sunday, and they write to us with
-  questions and requests that go into the following versions.
+  (@somos.ecclesiacast) and TikTok. On Instagram more than 80,000 people
+  watched it and it was shared more than 2,000 times; on TikTok it passed
+  90,000 views. People save and share it more than they like it: they pass it
+  on to whoever runs the projection at their church. The audience is mostly from
+  Mexico, Argentina, Colombia, Uruguay and Chile, and on TikTok mainly from
+  Central America (El Salvador, Honduras, Nicaragua, Guatemala). https://www.instagram.com/p/DfsP6-apHrW/
+- The program counts, without storing any personal data, how many
+  installations are in use: **235 installations projected something during the
+  week of November 30**, 142 of them on the weekend (each computer counts once,
+  so this is not an exact number of churches). Since counting began on November
+  23, it has been used in 26 countries. Mexico, Chile, Honduras, Colombia,
+  Argentina, Venezuela, Guatemala and the United States lead. Some churches have
+  also typed their name into the program.
 
 **Why signing matters to us.** Our users are church volunteers, not technical
 people. When Windows shows "Unknown publisher" and the SmartScreen warning,
@@ -131,10 +139,10 @@ many of them do not dare to install, and rightly so: that is what we teach
 them to do with software they do not know. With a signature, the program could
 also check that each update comes from us before installing it.
 
-**What is still small.** The repository has few stars and a single developer.
-Our audience does not use GitHub: they arrive through Instagram and the
-website and download the installer. That is why the visibility shows in
-downloads and social media more than in stars.
+**What is still small.** The repository has few stars (nine) and a single
+developer. Our audience does not use GitHub: they arrive through Instagram,
+TikTok and the website and download the installer. That is why the visibility
+shows in downloads and social media more than in stars.
 
 **Technical details.**
 

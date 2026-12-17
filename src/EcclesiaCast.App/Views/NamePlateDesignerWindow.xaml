@@ -76,7 +76,6 @@
                        Text="Así se ve la placa sobre la pantalla. Los cambios se ven al instante; «Guardar» los deja para todas las placas que usan este estilo."/>
             <Border Background="#0B0D12" CornerRadius="6" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
                 <controls:AspectFitBox AspectRatio="1.7777" MaxBoxHeight="2000" VerticalAlignment="Center" Margin="10">
-                    <!-- Con una letra de ejemplo detrás, como en el proyector -->
                     <controls:SlideView x:Name="Preview"/>
                 </controls:AspectFitBox>
             </Border>
@@ -89,12 +88,44 @@
                     <TextBlock Text="NOMBRE DEL ESTILO" Style="{StaticResource Section}" Margin="0,8,0,6"/>
                     <TextBox x:Name="NameBox" Style="{StaticResource Field}" TextChanged="Any_Changed"/>
 
-                    <TextBlock Text="DÓNDE SE VE" Style="{StaticResource Section}"/>
-                    <ComboBox x:Name="TargetBox" SelectionChanged="Any_Changed" FontSize="12">
-                        <ComboBoxItem Content="En el proyector y en la transmisión"/>
-                        <ComboBoxItem Content="Sólo en la transmisión (OBS)"/>
-                        <ComboBoxItem Content="Sólo en el proyector"/>
-                    </ComboBox>
+                    <TextBlock Text="DISEÑO" Style="{StaticResource Section}"/>
+                    <ComboBox x:Name="DesignBox" SelectionChanged="Any_Changed" FontSize="12"
+                              ToolTip="«Clásica» se arma pieza por pieza; los demás ya vienen dibujados y se les cambian colores, letras, tamaño y lugar"/>
+                    <DockPanel Margin="0,6,0,0">
+                        <TextBlock Text="Tamaño" Style="{StaticResource Label}" Width="92"/>
+                        <controls:NumericField x:Name="ScaleField" Minimum="40" Maximum="200" Step="5" ValueChanged="Any_Changed"
+                                               ToolTip="El tamaño de toda la placa, en por ciento"/>
+                    </DockPanel>
+                    <StackPanel x:Name="DesignOptions">
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="2.º color" Style="{StaticResource Label}" Width="92"/>
+                            <Button DockPanel.Dock="Right" x:Name="Accent2Swatch" Width="30" Margin="6,0,0,0" Click="Pick_Click" Tag="Accent2Box"
+                                    ToolTip="Elegir de una paleta"/>
+                            <TextBox x:Name="Accent2Box" Style="{StaticResource Field}" TextChanged="Any_Changed"
+                                     ToolTip="El final del degradé, el segundo bloque, los puntos o el círculo"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="3.er color" Style="{StaticResource Label}" Width="92"/>
+                            <Button DockPanel.Dock="Right" x:Name="ExtraSwatch" Width="30" Margin="6,0,0,0" Click="Pick_Click" Tag="ExtraBox"
+                                    ToolTip="Elegir de una paleta"/>
+                            <TextBox x:Name="ExtraBox" Style="{StaticResource Field}" TextChanged="Any_Changed"
+                                     ToolTip="El círculo del evento y la etiqueta del mensaje"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="Ícono" Style="{StaticResource Label}" Width="92"/>
+                            <ComboBox x:Name="IconBox" SelectionChanged="Any_Changed" FontSize="12"
+                                      ToolTip="Va en el círculo o el cuadrado cuando la placa no lleva imagen"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="Etiqueta" Style="{StaticResource Label}" Width="92"/>
+                            <TextBox x:Name="TagBox" Style="{StaticResource Field}" TextChanged="Any_Changed"
+                                     ToolTip="La línea chica cuando la placa no trae la suya"/>
+                        </DockPanel>
+                        <CheckBox x:Name="RoundCheck" Content="Imagen o ícono en círculo" Foreground="White" FontSize="12"
+                                  Margin="0,8,0,0" Checked="Any_Changed" Unchecked="Any_Changed"/>
+                        <CheckBox x:Name="DecorCheck" Content="Adornos de la tarjeta" Foreground="White" FontSize="12"
+                                  Margin="0,6,0,0" Checked="Any_Changed" Unchecked="Any_Changed"/>
+                    </StackPanel>
 
                     <TextBlock Text="RECUADRO" Style="{StaticResource Section}"/>
                     <DockPanel>
@@ -119,7 +150,7 @@
                         <controls:NumericField x:Name="WidthField" Minimum="0" Maximum="1800" Step="20" ValueChanged="Any_Changed"
                                                ToolTip="0: el ancho que pidan las palabras"/>
                     </DockPanel>
-                    <DockPanel Margin="0,6,0,0">
+                    <DockPanel x:Name="HeightRow" Margin="0,6,0,0">
                         <TextBlock Text="Alto" Style="{StaticResource Label}" Width="92"/>
                         <controls:NumericField x:Name="HeightField" Minimum="0" Maximum="600" Step="10" ValueChanged="Any_Changed"
                                                ToolTip="0: el alto que pidan las palabras"/>
@@ -127,8 +158,8 @@
                     <TextBlock Text="0 en el ancho o el alto: se acomoda a las palabras." FontSize="11"
                                Foreground="{StaticResource FaintBrush}" Margin="92,4,0,0" TextWrapping="Wrap"/>
 
-                    <TextBlock Text="FRANJA DE COLOR" Style="{StaticResource Section}"/>
-                    <DockPanel>
+                    <TextBlock Text="COLOR PRINCIPAL Y FRANJA" Style="{StaticResource Section}"/>
+                    <DockPanel x:Name="AccentWhereRow">
                         <TextBlock Text="Dónde" Style="{StaticResource Label}" Width="92"/>
                         <ComboBox x:Name="AccentBox" SelectionChanged="Any_Changed" FontSize="12">
                             <ComboBoxItem Content="A la izquierda"/>
@@ -143,7 +174,7 @@
                                 ToolTip="Elegir de una paleta"/>
                         <TextBox x:Name="AccentColorBox" Style="{StaticResource Field}" TextChanged="Any_Changed"/>
                     </DockPanel>
-                    <DockPanel Margin="0,6,0,0">
+                    <DockPanel x:Name="AccentThicknessRow" Margin="0,6,0,0">
                         <TextBlock Text="Grosor" Style="{StaticResource Label}" Width="92"/>
                         <controls:NumericField x:Name="AccentField" Minimum="0" Maximum="60" Step="2" ValueChanged="Any_Changed"/>
                     </DockPanel>
@@ -155,6 +186,12 @@
                         <TextBlock Text="Tipografía" Style="{StaticResource Label}" Width="92"/>
                         <ComboBox x:Name="FontBox" IsEditable="True" FontSize="12"
                                   SelectionChanged="Any_Changed" LostFocus="Any_Changed"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,6,0,0">
+                        <TextBlock Text="2.ª letra" Style="{StaticResource Label}" Width="92"/>
+                        <ComboBox x:Name="RoleFontBox" IsEditable="True" FontSize="12"
+                                  SelectionChanged="Any_Changed" LostFocus="Any_Changed"
+                                  ToolTip="Tipografía del cargo en los diseños listos; vacía, la misma del nombre"/>
                     </DockPanel>
                     <!-- Nombre y cargo: tamaño, color y paleta -->
                     <DockPanel Margin="0,6,0,0">

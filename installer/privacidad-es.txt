@@ -1,0 +1,9 @@
+﻿Privacidad
+
+EcclesiaCast no tiene cuentas y no manda nada tuyo a nadie. Todo lo tuyo (canciones, Biblias, medios, listas y ajustes) queda en tu PC, en %APPDATA%\EcclesiaCast.
+
+El programa se conecta a internet sólo cuando usás una función que lo necesita, y con los sitios que se listan en la política completa: https://ecclesiacast.org/privacidad.html
+
+Lo único que cuenta por su cuenta es cuántas instalaciones se usan, de forma anónima: la primera vez que proyectás algo en el día manda un número al azar de esta instalación, el día y la versión del programa. Del lugar se anota sólo el país. No se guarda tu dirección IP ni nada de lo que proyectás. En la página siguiente podés elegir que no se cuente, y después se cambia en Ajustes → Actualizaciones.
+
+Una vez por día, al abrirlo, el programa pregunta a GitHub cuál es la última versión (se apaga en Ayuda).

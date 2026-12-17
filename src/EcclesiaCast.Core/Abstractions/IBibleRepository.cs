@@ -39,6 +39,12 @@ public interface IBibleRepository
     /// <summary>Canonical book numbers (1–66) present in this version, in Bible order.</summary>
     IReadOnlyList<int> GetAvailableBookNumbers(int versionId);
 
+    /// <summary>
+    /// The books of this version with the name each one has in it («Genesi»
+    /// in an Italian Bible), keyed by canonical number, in Bible order.
+    /// </summary>
+    IReadOnlyList<(int Number, string Name)> GetBookNames(int versionId);
+
     /// <summary>Chapter numbers available for a book in this version, in order.</summary>
     IReadOnlyList<int> GetChapterNumbers(int versionId, int bookNumber);
 

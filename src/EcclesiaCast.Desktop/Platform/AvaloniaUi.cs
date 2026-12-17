@@ -9,18 +9,21 @@ public sealed class AvaloniaUiDispatcher : IUiDispatcher
 
     public void Post(Action action) => Dispatcher.UIThread.Post(action);
 
-    public void Post(Action action, UiPriority priority) => Dispatcher.UIThread.Post(
-        action,
-        priority switch
-        {
-            UiPriority.Loaded => DispatcherPriority.Loaded,
-            UiPriority.Background => DispatcherPriority.Background,
-            _ => DispatcherPriority.Normal,
-        });
+    public void Post(Action action, UiPriority priority) => Dispatcher.UIThread.Post(action, ToAvalonia(priority));
 
     public Task InvokeAsync(Action action) => Dispatcher.UIThread.InvokeAsync(action).GetTask();
 
     public Task<T> InvokeAsync<T>(Func<T> function) => Dispatcher.UIThread.InvokeAsync(function).GetTask();
+
+    public Task<T> InvokeAsync<T>(Func<T> function, UiPriority priority) =>
+        Dispatcher.UIThread.InvokeAsync(function, ToAvalonia(priority)).GetTask();
+
+    private static DispatcherPriority ToAvalonia(UiPriority priority) => priority switch
+    {
+        UiPriority.Loaded => DispatcherPriority.Loaded,
+        UiPriority.Background => DispatcherPriority.Background,
+        _ => DispatcherPriority.Normal,
+    };
 }
 
 /// <summary>A clock on the screen's thread, in Avalonia.</summary>

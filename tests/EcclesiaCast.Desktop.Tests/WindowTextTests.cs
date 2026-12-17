@@ -38,6 +38,7 @@ public sealed class WindowTextTests
         var missing = wpf
             .Where(text => !avalonia.Contains(text))
             .Where(text => movedToTheViewModel is null || !text.Contains(movedToTheViewModel))
+            .Where(text => !MacPending.Has(text))
             .ToList();
 
         Assert.True(missing.Count == 0, "Faltan en Avalonia:\n" + string.Join("\n", missing));

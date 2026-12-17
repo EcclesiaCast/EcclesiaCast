@@ -43,7 +43,7 @@ public sealed class StageBoxView : Border
         _text = null;
         Child = null;
         Background = null;
-        BorderThickness = new Thickness(0);
+        ApplyFrame();
 
         if (Box.Kind == StageBoxKind.Mirror)
         {
@@ -115,9 +115,16 @@ public sealed class StageBoxView : Border
         if (Box.Kind == StageBoxKind.Overlay)
         {
             var visible = !string.IsNullOrWhiteSpace(text);
-            Background = visible ? new SolidColorBrush(Color.FromRgb(0x1B, 0x24, 0x36)) : null;
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x2F, 0x63, 0xC9));
-            BorderThickness = visible ? new Thickness(0, 3, 0, 0) : new Thickness(0);
+            // A fill the operator chose is always there; the bare box only has its band while there is a notice.
+            Background = Box.FillColors.Count > 0
+                ? FillBrush()
+                : visible ? new SolidColorBrush(Color.FromRgb(0x1B, 0x24, 0x36)) : null;
+            // A box with its own frame keeps it; the band line is only for the bare box.
+            if (!Box.HasBorder)
+            {
+                BorderBrush = new SolidColorBrush(Color.FromRgb(0x2F, 0x63, 0xC9));
+                BorderThickness = visible ? new Thickness(0, 3, 0, 0) : new Thickness(0);
+            }
         }
     }
 
@@ -129,6 +136,60 @@ public sealed class StageBoxView : Border
     {
         if (StageBoxText.MovesEverySecond(Box, Projection))
             Refresh();
+    }
+
+    /// <summary>
+    /// The frame the operator chose for this box (tanda 10): it separates the
+    /// live words from the next slide so the stage does not look all stuck
+    /// together. Without one, the box has no frame, as before.
+    /// </summary>
+    private void ApplyFrame()
+    {
+        Background = FillBrush();
+
+        if (Box.HasBorder)
+        {
+            BorderBrush = ParseBrush(Box.BorderColor);
+            BorderThickness = new Thickness(Box.BorderWidth);
+        }
+        else
+        {
+            BorderBrush = null;
+            BorderThickness = new Thickness(0);
+        }
+    }
+
+    /// <summary>
+    /// The fill behind the letters: one colour or a top-to-bottom gradient, with
+    /// the opacity the operator set. Null (nothing painted) for a box saved
+    /// before fills existed, and for the mirror, which draws its own picture.
+    /// </summary>
+    private Brush? FillBrush()
+    {
+        var colors = Box.FillColors;
+        if (colors.Count == 0 || Box.FillOpacity <= 0 || Box.Kind == StageBoxKind.Mirror)
+            return null;
+
+        Brush brush;
+        if (colors.Count == 1)
+            brush = new SolidColorBrush(ColorOf(colors[0]));
+        else
+            brush = new LinearGradientBrush(ColorOf(colors[0]), ColorOf(colors[1]), 90);
+
+        brush.Opacity = Math.Clamp(Box.FillOpacity, 0, 1);
+        return brush;
+    }
+
+    private static Color ColorOf(string hex)
+    {
+        try
+        {
+            return (Color)ColorConverter.ConvertFromString(hex);
+        }
+        catch (FormatException)
+        {
+            return Colors.Black;
+        }
     }
 
     private UIElement BuildMirror()
@@ -162,6 +223,7 @@ public sealed class StageBoxView : Border
         Bind(view, ProjectedView.BackgroundMediaProperty, nameof(ProjectionViewModel.Background), vm);
         Bind(view, ProjectedView.FillMediaProperty, nameof(ProjectionViewModel.BackgroundFill), vm);
         Bind(view, ProjectedView.BackgroundBlurProperty, nameof(ProjectionViewModel.BackgroundBlur), vm);
+        Bind(view, ProjectedView.BackgroundBrightnessProperty, nameof(ProjectionViewModel.BackgroundBrightness), vm);
         Bind(view, ProjectedView.LiveVideoFrameProperty, nameof(ProjectionViewModel.LiveFrame), vm);
         Bind(view, ProjectedView.LogoProperty, nameof(ProjectionViewModel.ActiveLogo), vm);
 

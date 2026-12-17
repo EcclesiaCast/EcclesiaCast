@@ -6,13 +6,30 @@ using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Services;
 
-/// <summary>The song designer behind <see cref="ISongDesigner"/>, as the WPF one: true when the operator saved.</summary>
+/// <summary>
+/// The song designer behind <see cref="ISongDesigner"/>, as the WPF one: true
+/// when the operator saved. The sermons' parts of 1.6.x (choosing a design
+/// from the editor, the gallery of looks, the sermon design editor) are not
+/// on the Mac yet.
+/// </summary>
 public sealed class AvaloniaSongDesigner(IColorPicker colorPicker, IFontCatalog fonts) : ISongDesigner
 {
-    public bool Edit(Song song, SlideTheme resolvedTheme, int selectIndex)
+    public bool Edit(Song song, SlideTheme resolvedTheme, int selectIndex, SermonLook? look = null)
     {
         var viewModel = new SongDesignerViewModel(song, resolvedTheme, colorPicker, fonts);
         Modal.Run(new SongDesignerWindow(viewModel, selectIndex));
         return viewModel.Saved;
+    }
+
+    public LookGalleryAnswer? ChooseLook(LookGalleryRequest request)
+    {
+        Notice.Show(NotOnMacYet.Message);
+        return null;
+    }
+
+    public SermonDesignAnswer? EditSermonDesign(SermonDesignRequest request)
+    {
+        Notice.Show(NotOnMacYet.Message);
+        return null;
     }
 }

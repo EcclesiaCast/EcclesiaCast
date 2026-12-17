@@ -56,9 +56,12 @@ public sealed partial class MainViewModel
         }
 
         _broadcastDialog.ShowPages(_remote!, newPin => _settings.Set(RemoteObsPinKey, newPin));
+
+        // A new PIN for OBS changes the address the TRANSMISIÓN view loads.
+        UpdateBroadcastPreview();
     }
 
-    /// <summary>«Transmisión → Estilos de la transmisión…».</summary>
+    /// <summary>«Transmisión → Estilos de la transmisión…»: the design and the transitions of each layer.</summary>
     [RelayCommand]
     private void OpenBroadcastStyles() => _broadcastDialog.ShowStyles(_remote is { IsRunning: true } ? _remote : null);
 
@@ -135,6 +138,8 @@ public sealed partial class MainViewModel
             _remote!.Stop();
             _settings.Set(RemoteEnabledKey, "0");
             IsRemoteRunning = false;
+            // The TRANSMISIÓN view goes blank; showing it again turns the server back on.
+            BroadcastPreviewAddress = null;
             StatusText = "Control desde el celular apagado.";
         }
         else
@@ -190,7 +195,10 @@ public sealed partial class MainViewModel
             // A page (or a media) on the air shows as its poster on the phone,
             // not as the words that were up before it.
             LiveMediaId: OnAir is OnAirSource.Presentation or OnAirSource.Media && LiveMediaId > 0 ? LiveMediaId : null,
-            NextMediaId: IsPresentationOpen ? PreviewPageMedia?.Id : null,
+            // The page that follows the live one, not one the operator is only looking at.
+            NextMediaId: !IsPresentationOpen ? null
+                : LiveSlideIndex >= 0 ? Slides.ElementAtOrDefault(LiveSlideIndex + 1)?.Page?.Id
+                : PreviewPageMedia?.Id,
             BibleSplit: IsBibleOpen && CanSplitBibleVerses
                 ? new RemoteBibleSplit(BibleSplitOn, (int)BibleSplitChars)
                 : null);
@@ -263,23 +271,58 @@ public sealed partial class MainViewModel
         var countdown = _presentation.Countdown;
 
         // Each page of the stream shows only its own kind of thing: the words
-        // of a verse go to the Bible page and nowhere else, and so on. The page
-        // with everything keeps showing what it always did.
-        var belongs = channel == OutputChannel.All || OutputChannels.Shows(channel, OnAir);
-        var overlays = OutputChannels.ShowsOverlays(channel);
+        // of a verse go to the Bible page and nowhere else, a sermon to its own
+        // page, and so on. The page with everything shows what is ticked in
+        // «Salida para OBS o vMix» (all of it unless the operator unticked some).
+        var parts = OutputChannels.Parts(channel, OnAir, _liveIsSermon, GeneralOutputSettings.Current);
+        var belongs = parts.Words;
+        var overlays = parts.Overlays;
         var style = StyleOf(channel);
 
-        // The name plate goes where the «aviso al pie» goes: the page with
-        // everything and the announcements page.
-        var plate = overlays && IsProjecting && _presentation.NamePlate is { Look.OnStream: true } shown ? shown : null;
+        // What the operator left off the stream goes to none of the pages.
+        var content = StreamContent;
+        var onAir = OnAir;
+        var let = content.Lets(onAir, IsOnAirMediaInStreamTab());
+        var overlayText = content.Overlay ? _presentation.OverlayMessage ?? string.Empty : string.Empty;
+        if (!content.Countdown)
+            countdown = null;
+
+        // The plate has a page of its own (and the one with everything); the
+        // others keep their words back while it is up.
+        var onStream = IsProjecting ? _presentation.NamePlate : null;
+        var plate = parts.DrawsPlate ? onStream : null;
         var plateFile = plate is null ? null : ((IRemoteHost)this).GetNamePlateFile();
+        var cover = parts.CoveredByPlate ? onStream : null;
+
+        // The page of the plates gets the «aviso al pie» too, unseen: it only
+        // needs to know how high to sit.
+        // So does the page with everything when it draws the plate but the
+        // announcements go on a layer of their own.
+        var liftsPlate = channel == OutputChannel.Plates || (parts.DrawsPlate && !overlays);
+        var transitions = BroadcastTransitionSettings.Current;
+        var countdownFile = overlays && countdown is not null ? CountdownBackdropFile() : null;
+
+        // A sermon's slide has its title or reference in boxes of their own, which
+        // the stream (a page of text) does not draw: its words go out whole, top
+        // to bottom, with no marks (they count from the start of the main text).
+        var withBoxes = OnAir == OnAirSource.Song && _liveIsSermon
+                        && over?.TextBoxes.Any(b => !string.IsNullOrWhiteSpace(b.Text)) == true;
+        var streamMain = withBoxes
+            ? SermonSlides.CardText(slide?.MainText ?? string.Empty, over)
+            : slide?.MainText ?? string.Empty;
 
         return new RemoteOutput(
-            ShowText: belongs && IsProjecting && _presentation.State == OutputState.Content && slide is not null,
-            MainText: slide?.MainText ?? string.Empty,
+            // With a picture, a video or a web page alone on the screen the
+            // words are under it: the stream does not bring them back.
+            // Nor under a countdown that goes only to the stream, while the
+            // projector keeps them.
+            ShowText: belongs && let && OutputChannels.HasWords(onAir) && slide is not null
+                      && !(overlays && countdown is not null),
+            MainText: streamMain,
             SecondaryText: slide?.SecondaryText ?? string.Empty,
             Caption: theme.ShowCaption ? slide?.Caption ?? string.Empty : string.Empty,
-            Overlay: overlays ? _presentation.OverlayMessage ?? string.Empty : string.Empty,
+            Overlay: overlays || liftsPlate ? overlayText : string.Empty,
+            OverlayHidden: !overlays && liftsPlate,
             Countdown: overlays ? countdown?.Format(DateTimeOffset.Now) ?? string.Empty : string.Empty,
             CountdownHeading: !overlays || countdown is null || countdown.HasFinished(DateTimeOffset.Now)
                 ? string.Empty
@@ -293,10 +336,12 @@ public sealed partial class MainViewModel
             OutlineWidth: over?.OutlineWidth ?? theme.OutlineWidth,
             AlignH: (over?.AlignH ?? theme.AlignH).ToString().ToLowerInvariant(),
             AlignV: (over?.AlignV ?? theme.AlignV).ToString().ToLowerInvariant(),
-            MainMarks: Marks(_presentation.Highlight.Resolve(slide?.MainText)),
+            MainMarks: withBoxes ? [] : Marks(_presentation.Highlight.Resolve(slide?.MainText)),
             SecondaryMarks: Marks(_presentation.Highlight.Resolve(slide?.SecondaryText, includeSpans: false)),
-            Media: channel == OutputChannel.Announcements ? OnAirMedia() : null,
-            Style: style is { FollowProjector: false } ? style with { BackgroundFile = Path.GetFileName(style.BackgroundFile) } : null,
+            Media: parts.Media && let ? OnAirMedia() : null,
+            Style: channel != OutputChannel.Plates && style is { FollowProjector: false }
+                ? style with { BackgroundFile = Path.GetFileName(style.BackgroundFile) }
+                : null,
             Blank: _presentation.State != OutputState.Content,
             Label: OnAir switch
             {
@@ -304,11 +349,11 @@ public sealed partial class MainViewModel
                 OnAirSource.Bible => slide?.Caption ?? string.Empty,
                 _ => string.Empty,
             },
-            // The name plate goes where the «aviso al pie» goes: the page with
-            // everything and the announcements page.
             PlateName: plate?.Name ?? string.Empty,
             PlateRole: plate?.Role ?? string.Empty,
-            PlateImage: plateFile is null ? string.Empty : NamePlateMedia.IsVideo(plateFile) ? "video" : "imagen",
+            PlateImage: plateFile is null ? string.Empty
+                : plate!.Look.Design != NamePlateDesign.Classic ? "arte"
+                : NamePlateMedia.IsVideo(plateFile) ? "video" : "imagen",
             PlateImageKey: plateFile is null ? string.Empty : PlateFileKey(plateFile),
             PlateImageRight: plate?.ImageRight == true,
             PlateAnimation: plate?.Look.Enter switch
@@ -318,7 +363,17 @@ public sealed partial class MainViewModel
                 NamePlateAnimation.Fade => "aparecer",
                 _ => "deslizar",
             },
-            PlateStyle: plate?.Look);
+            PlateStyle: plate?.Look,
+            PlateCover: cover is not null,
+            PlateCoverMs: cover?.Look.ExitMs ?? 0,
+            Transitions: transitions == BroadcastTransitions.Default ? null : transitions,
+            // Whose transitions the words take: the page with everything takes
+            // the ones of what is on the screen.
+            Layer: LayerName(LayerOf(channel)),
+            // The countdown's look, and its background when it carries one.
+            CountdownStyle: overlays && countdown is not null ? countdown.Style.Normalized() : null,
+            CountdownBackdrop: countdownFile is null ? string.Empty : NamePlateMedia.IsVideo(countdownFile) ? "video" : "imagen",
+            CountdownBackdropKey: countdownFile is null ? string.Empty : PlateFileKey(countdownFile));
 
         // The page asks for the picture again only when it is another file.
         static string PlateFileKey(string file) =>
@@ -352,27 +407,33 @@ public sealed partial class MainViewModel
                 _ => "cover",
             },
             Loop: media.Type == MediaType.Video && media.EndBehavior == VideoEndBehavior.Loop,
-            Backdrop: media.Scaling == MediaScaling.Fit && (media.FillsWithSelf || media.FillsWithOwnVideo));
+            Backdrop: media.Scaling == MediaScaling.Fit && (media.FillsWithSelf || media.FillsWithOwnVideo),
+            // The framing of its «Propiedades», with the limits the projector puts on it.
+            Zoom: Math.Clamp(media.Zoom <= 0 ? 1 : media.Zoom, 0.1, 4),
+            OffsetX: Math.Clamp(media.OffsetX, -FillFraming.MaxOffset, FillFraming.MaxOffset),
+            OffsetY: Math.Clamp(media.OffsetY, -FillFraming.MaxOffset, FillFraming.MaxOffset),
+            FrameWidth: media.HasFrame ? media.FrameWidth!.Value : 0,
+            FrameHeight: media.HasFrame ? media.FrameHeight!.Value : 0);
     }
 
     /// <summary>
     /// The design a layer of the stream is drawn with. The page with everything
     /// takes the one of whatever is on air (the Bible, a song, or the rest).
     /// </summary>
-    private BroadcastStyle StyleOf(OutputChannel channel)
-    {
-        if (channel == OutputChannel.All)
-        {
-            channel = OnAir switch
-            {
-                OnAirSource.Bible => OutputChannel.Bible,
-                OnAirSource.Song => OutputChannel.Songs,
-                _ => OutputChannel.Announcements,
-            };
-        }
+    private BroadcastStyle StyleOf(OutputChannel channel) => BroadcastStyleSettings.Current.For(LayerOf(channel));
 
-        return BroadcastStyleSettings.Current.For(channel);
-    }
+    /// <summary>The layer a page is: the page with everything is the one of whatever is on air (the Bible, a song, a sermon or the rest).</summary>
+    private OutputChannel LayerOf(OutputChannel channel) => channel != OutputChannel.All
+        ? channel
+        : OutputChannels.LayerOf(OnAir, _liveIsSermon);
+
+    /// <summary>How the page names a layer in the transitions it is sent (the sermons move as the songs).</summary>
+    private static string LayerName(OutputChannel layer) => layer switch
+    {
+        OutputChannel.Bible => "bible",
+        OutputChannel.Songs or OutputChannel.Sermons => "songs",
+        _ => "announcements",
+    };
 
     string? IRemoteHost.GetBackgroundFile(OutputChannel channel)
     {
@@ -393,12 +454,49 @@ public sealed partial class MainViewModel
         ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".mp4", ".m4v", ".webm", ".mov",
     };
 
+    string? IRemoteHost.GetCountdownBackdropFile() => CountdownBackdropFile();
+
     string? IRemoteHost.GetNamePlateFile() =>
-        _presentation.NamePlate?.ImagePath is { } path
+        _presentation.NamePlate is { } shown && shown.Look.Design != NamePlateDesign.Classic
+            ? NamePlateArtFile(shown)
+            : _presentation.NamePlate?.ImagePath is { } path
         && StreamableExtensions.Contains(Path.GetExtension(path))
         && File.Exists(path)
             ? path
             : null;
+
+    private (string Key, string Path)? _plateArtFile;
+
+    /// <summary>
+    /// The stream page does not draw the ready designs: it gets the projector's
+    /// own drawing as a picture, made again only when the plate or its style change.
+    /// </summary>
+    private string? NamePlateArtFile(NamePlate plate)
+    {
+        var style = plate.Look.Clamped();
+        var picture = plate.HasImage && File.Exists(plate.ImagePath) ? File.GetLastWriteTimeUtc(plate.ImagePath!).Ticks : 0;
+        var key = $"{System.Text.Json.JsonSerializer.Serialize(plate)}{System.Text.Json.JsonSerializer.Serialize(style)}{picture}";
+        if (_plateArtFile is { } made && made.Key == key && File.Exists(made.Path))
+            return made.Path;
+        if (PlatformServices.PlateArt is not { } draw)
+            return null;
+
+        try
+        {
+            var name = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(key)))[..16];
+            var path = Path.Combine(Path.GetTempPath(), $"ecclesiacast-placa-{name}.png");
+            draw(plate, style, path);
+            if (_plateArtFile is { } old && old.Path != path)
+                File.Delete(old.Path);
+            _plateArtFile = (key, path);
+            return path;
+        }
+        catch (Exception ex)
+        {
+            Serilog.Log.Warning(ex, "No se pudo armar la imagen de la placa para la transmisión");
+            return null;
+        }
+    }
 
     string? IRemoteHost.GetMediaFile(int mediaId)
     {
@@ -432,7 +530,7 @@ public sealed partial class MainViewModel
                 // A background or an announcement picked on the phone goes on screen like a click on its card.
                 ProjectMedia(chosen);
                 break;
-            case "slide" when index is int slide: GoLiveSlide(slide); break;
+            case "slide" when index is int slide: GoLiveSlide(slide); RememberLiveVerse(slide); break;
             case "presentation" when index is int shown:
                 // The phone opens it on the computer: the pages come back with the next poll.
                 if (PresentationsForRemote() is var offered && shown >= 0 && shown < offered.Count)

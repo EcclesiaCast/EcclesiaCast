@@ -44,6 +44,18 @@ public enum Feature
     /// of YouTube in the Music tab. On the Mac since batch 24b.
     /// </summary>
     YouTubeTools,
+
+    /// <summary>
+    /// «Ver antes de proyectar» (1.6.1): a click shows on PREVIEW, a double
+    /// click projects. The view model has it; the Mac's window has no box for it yet.
+    /// </summary>
+    PreviewBeforeProject,
+
+    /// <summary>
+    /// The «📡» boxes of 1.6.1 (quick text, footer notice, media tabs): what
+    /// goes out on OBS or vMix. The view model has them; the Mac's window does not yet.
+    /// </summary>
+    StreamBoxes,
 }
 
 /// <summary>

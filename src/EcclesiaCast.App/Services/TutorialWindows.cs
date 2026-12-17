@@ -18,12 +18,8 @@ public sealed class TutorialWindows(
     ISongRepository songs,
     IPlatformPaths paths,
     ISettingsStore settings,
-    IColorPicker colorPicker,
     IPlatformInfo platform,
-    IClipboardText clipboard,
-    IFontCatalog fonts,
-    IDialogs dialogs,
-    IShell shell)
+    IClipboardText clipboard)
 {
     /// <summary>
     /// The window, built but not shown. Null if it cannot be opened (the phone
@@ -47,10 +43,13 @@ public sealed class TutorialWindows(
                 var import = SongImport(owner);
                 import.Loaded += (_, _) => import.ChooseHolyrics();
                 return import;
+            case TourActions.SongImportPowerPoint:
+                var presentations = SongImport(owner);
+                presentations.Loaded += (_, _) => presentations.ChoosePowerPoint();
+                return presentations;
             case TourActions.Broadcast when main.RemoteForTutorial() is { } server:
-                return new BroadcastWindow(new BroadcastPagesViewModel(server, main.KeepObsPin, clipboard),
-                    over => new BroadcastStyleWindow(
-                        new BroadcastStyleViewModel(settings, colorPicker, fonts, dialogs, shell, server))
+                return new BroadcastWindow(new BroadcastPagesViewModel(server, main.KeepObsPin, clipboard) { Settings = settings },
+                    over => new BroadcastStyleWindow(settings)
                     {
                         Owner = over,
                     }.ShowDialog())

@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -29,6 +30,8 @@ public static class LibraryMenus
         MenuRow.Separator,
         new MenuRow(MenuRowKind.Item, "Traer de otro programa…", Command: vm.ImportFromOtherProgramCommand,
             ToolTip: "ProPresenter o EasyWorship: busca solo dónde están instaladas sus bibliotecas y las trae enteras"),
+        new MenuRow(MenuRowKind.Item, Textos.Canciones_Agregar_PowerPoint, Command: vm.ImportFromPowerPointCommand,
+            ToolTip: Textos.Canciones_Agregar_PowerPointAyuda),
         new MenuRow(MenuRowKind.Item, "Importar archivo (.txt, .pro)…", Command: vm.ImportSongsCommand,
             ToolTip: "Elegir archivos sueltos de texto o de ProPresenter"),
     ];
@@ -38,22 +41,28 @@ public static class LibraryMenus
     /// the song's own, take it away, or choose one of the library. Choosing one
     /// from the media bar is a right click on its card.
     /// </summary>
-    public static IReadOnlyList<MenuRow> SongBackground(MainViewModel vm) =>
+    /// <param name="pickFill">
+    /// «Color o degradé…» (tanda R): opens the window that picks a colour or a
+    /// gradient. Null where there is no such window yet (the Mac): the row is left out.
+    /// </param>
+    public static IReadOnlyList<MenuRow> SongBackground(MainViewModel vm, Action? pickFill = null) =>
         OwnBackground(
             vm.UseCurrentBackgroundForSongCommand,
             "La imagen o el video que se ve ahora pasa a ser el fondo de esta canción",
             vm.RemoveSongBackgroundCommand,
             vm.SongHasOwnBackground,
-            BackgroundChoices(vm, vm.UseMediaAsSongBackgroundCommand));
+            BackgroundChoices(vm, vm.UseMediaAsSongBackgroundCommand),
+            pickFill);
 
     /// <summary>The same for the button «🖼 Biblia: …» over the verses.</summary>
-    public static IReadOnlyList<MenuRow> BibleBackground(MainViewModel vm) =>
+    public static IReadOnlyList<MenuRow> BibleBackground(MainViewModel vm, Action? pickFill = null) =>
         OwnBackground(
             vm.UseCurrentBackgroundForBibleCommand,
             "La imagen o el video que se ve ahora pasa a ser el fondo de la Biblia",
             vm.RemoveBibleBackgroundCommand,
             vm.BibleHasOwnBackground,
-            BackgroundChoices(vm, vm.UseMediaAsBibleBackgroundCommand));
+            BackgroundChoices(vm, vm.UseMediaAsBibleBackgroundCommand),
+            pickFill);
 
     /// <summary>The most backgrounds a tab lists in its submenu.</summary>
     public const int BackgroundsPerTab = 60;
@@ -82,11 +91,18 @@ public static class LibraryMenus
     }
 
     private static IReadOnlyList<MenuRow> OwnBackground(
-        ICommand useCurrent, string useCurrentTip, ICommand remove, bool hasOwn, MenuRow choices) =>
-    [
-        new MenuRow(MenuRowKind.Item, "Usar el fondo que está en pantalla", Command: useCurrent, ToolTip: useCurrentTip),
-        new MenuRow(MenuRowKind.Item, "Quitar el fondo propio", Command: remove, IsEnabled: hasOwn),
-        MenuRow.Separator,
-        choices,
-    ];
+        ICommand useCurrent, string useCurrentTip, ICommand remove, bool hasOwn, MenuRow choices, Action? pickFill)
+    {
+        var rows = new List<MenuRow>
+        {
+            new(MenuRowKind.Item, "Usar el fondo que está en pantalla", Command: useCurrent, ToolTip: useCurrentTip),
+        };
+        if (pickFill is not null)
+            rows.Add(new MenuRow(MenuRowKind.Item, Textos.Fondo_ColorODegrade, Click: pickFill,
+                ToolTip: Textos.Fondo_ColorODegradeAyuda));
+        rows.Add(new MenuRow(MenuRowKind.Item, "Quitar el fondo propio", Command: remove, IsEnabled: hasOwn));
+        rows.Add(MenuRow.Separator);
+        rows.Add(choices);
+        return rows;
+    }
 }

@@ -28,12 +28,13 @@ public sealed class MediaMenusTests
         var rows = MediaMenus.Tab(vm, "Fondos");
 
         Assert.Equal(
-            "📑 Usar como presentación y abrirla | — | Cambiar nombre… | Configurar… | 🔇 Silenciar la pestaña | — | Eliminar…",
+            "📑 Usar como presentación y abrirla | — | Cambiar nombre… | Configurar… | 🔇 Silenciar la pestaña"
+            + " | 📡 Sacar en la transmisión | — | Eliminar…",
             Headers(rows));
         var items = rows.Where(r => r.Kind == MenuRowKind.Item).ToList();
         Assert.Equal(
             [vm.OpenPresentationTabCommand, vm.RenameMediaTabCommand, vm.ConfigureMediaTabCommand,
-             vm.ToggleMediaTabMuteCommand, vm.DeleteMediaTabCommand],
+             vm.ToggleMediaTabMuteCommand, vm.ToggleMediaTabStreamCommand, vm.DeleteMediaTabCommand],
             items.Select(r => r.Command));
         Assert.All(items, r => Assert.Equal("Fondos", r.CommandParameter));
     }
@@ -50,7 +51,8 @@ public sealed class MediaMenusTests
         var rows = MediaMenus.Tab(vm, "Charla");
 
         Assert.Equal(
-            "📑 Abrir como presentación | Agregar a la playlist como presentación | — | Cambiar nombre… | Configurar… | 🔊 Quitar el silencio | — | Eliminar…",
+            "📑 Abrir como presentación | Agregar a la playlist como presentación | — | Cambiar nombre… | Configurar… | 🔊 Quitar el silencio"
+            + " | 📡 Sacar en la transmisión | — | Eliminar…",
             Headers(rows));
         Assert.Same(vm.AddPresentationToPlaylistCommand, rows[1].Command);
         Assert.Same(vm.ToggleMediaTabMuteCommand, rows[5].Command);

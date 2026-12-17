@@ -16,12 +16,15 @@ public sealed partial class CountdownViewModel : ObservableObject
     public CountdownViewModel(CountdownSettings settings, bool isRunning, Func<DateTimeOffset>? now = null)
     {
         _now = now ?? (() => DateTimeOffset.Now);
+        _opened = settings;
         IsRunning = isRunning;
         _minutes = settings.Minutes.ToString(CultureInfo.InvariantCulture);
         _clock = settings.Clock;
         _heading = settings.Heading;
         _finishedMessage = settings.FinishedMessage;
     }
+
+    private readonly CountdownSettings _opened;
 
     /// <summary>One is already on screen: there is something to stop.</summary>
     public bool IsRunning { get; }
@@ -100,10 +103,15 @@ public sealed partial class CountdownViewModel : ObservableObject
             countdown = Countdown.ForMinutes(minutes, now, heading, finished);
         }
 
-        // What to remember for next Sunday.
-        var settings = new CountdownSettings(
-            int.TryParse(minutesText, out var saved) && saved > 0 ? saved : 5,
-            clockText, heading, finished);
+        // What to remember for next Sunday. What this window does not ask (the
+        // place, the style, the end of 1.6.x) stays as it was chosen in Windows.
+        var settings = _opened with
+        {
+            Minutes = int.TryParse(minutesText, out var saved) && saved > 0 ? saved : 5,
+            Clock = clockText,
+            Heading = heading,
+            FinishedMessage = finished,
+        };
         Choice = new CountdownChoice(countdown, settings, Stop: false);
         return true;
     }

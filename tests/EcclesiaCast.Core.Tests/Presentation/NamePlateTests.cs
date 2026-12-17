@@ -69,14 +69,76 @@ public class NamePlateTests
     }
 
     [Fact]
-    public void A_plate_saved_again_is_not_repeated_and_goes_to_the_top()
+    public void A_new_plate_goes_in_at_the_top()
+    {
+        var list = NamePlateList.Saving([new("Juan Pérez", "Pastor")], new NamePlate("Ana Gómez", "Alabanza"));
+
+        Assert.Equal(["Ana Gómez", "Juan Pérez"], list.Select(p => p.Name));
+    }
+
+    [Fact]
+    public void A_plate_used_again_keeps_its_place()
     {
         IReadOnlyList<NamePlate> list = [new("Juan Pérez", "Pastor"), new("Ana Gómez", "Alabanza")];
 
-        list = NamePlateList.Saving(list, new NamePlate("ana gómez", "alabanza"));
+        list = NamePlateList.Saving(list, new NamePlate("ana gómez", "alabanza", StreamOnly: true));
 
-        Assert.Equal(2, list.Count);
-        Assert.Equal("ana gómez", list[0].Name);
+        Assert.Equal(["Juan Pérez", "ana gómez"], list.Select(p => p.Name));
+        Assert.True(list[1].StreamOnly);
+    }
+
+    [Fact]
+    public void An_edited_plate_changes_where_it_is()
+    {
+        IReadOnlyList<NamePlate> list = [new("Juan"), new("Ana"), new("Luis")];
+
+        list = NamePlateList.Saving(list, new NamePlate("Ana María", "Alabanza"), replacing: new NamePlate("Ana"));
+
+        Assert.Equal(["Juan", "Ana María", "Luis"], list.Select(p => p.Name));
+    }
+
+    [Fact]
+    public void An_edit_that_matches_another_plate_leaves_only_one()
+    {
+        IReadOnlyList<NamePlate> list = [new("Juan"), new("Ana"), new("Luis")];
+
+        list = NamePlateList.Saving(list, new NamePlate("Juan"), replacing: new NamePlate("Luis"));
+
+        Assert.Equal(["Ana", "Juan"], list.Select(p => p.Name));
+    }
+
+    [Fact]
+    public void An_edited_plate_that_was_deleted_goes_in_as_a_new_one()
+    {
+        var list = NamePlateList.Saving([new("Juan")], new NamePlate("Ana"), replacing: new NamePlate("Luis"));
+
+        Assert.Equal(["Ana", "Juan"], list.Select(p => p.Name));
+    }
+
+    [Theory]
+    [InlineData(0, "Luis,Juan,Ana")]
+    [InlineData(1, "Juan,Luis,Ana")]
+    [InlineData(-3, "Luis,Juan,Ana")]
+    [InlineData(99, "Juan,Ana,Luis")]
+    public void A_plate_moves_to_the_place_asked_for(int index, string expected)
+    {
+        IReadOnlyList<NamePlate> list = [new("Juan"), new("Ana"), new("Luis")];
+
+        var moved = NamePlateList.Moving(list, new NamePlate("Luis"), index);
+
+        Assert.Equal(expected, string.Join(",", moved.Select(p => p.Name)));
+    }
+
+    [Fact]
+    public void Stream_only_is_kept_with_the_plate_and_keeps_it_off_the_projector()
+    {
+        var plate = NamePlate.Clean("Juan", null, null, false, null, streamOnly: true)!;
+
+        var back = Assert.Single(NamePlateList.Parse(NamePlateList.ToSetting([plate])));
+
+        Assert.True(back.StreamOnly);
+        Assert.False(back.OnProjector);
+        Assert.True(new NamePlate("Ana").OnProjector);
     }
 
     [Fact]

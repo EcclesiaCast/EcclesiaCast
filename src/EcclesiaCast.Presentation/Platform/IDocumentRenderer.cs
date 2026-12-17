@@ -28,4 +28,12 @@ public interface IDeckConverter
     /// installed. Blocks while it works: call it off the screen's thread.
     /// </summary>
     string? ToPdf(string deckPath);
+
+    /// <summary>
+    /// Turns old decks (.ppt, .pps) into .pptx in one go. One path per deck,
+    /// null for the ones it could not convert; null altogether when the
+    /// program that opens decks is not installed. The files are temporary:
+    /// whoever asked for them deletes them. Blocks like <see cref="ToPdf"/>.
+    /// </summary>
+    IReadOnlyList<string?>? ToPptx(IReadOnlyList<string> deckPaths);
 }

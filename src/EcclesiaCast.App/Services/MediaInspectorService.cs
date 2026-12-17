@@ -15,9 +15,9 @@ public sealed class MediaInspectorService(IColorPicker colorPicker, IShell shell
         return window.ShowDialog() == true && window.Saved;
     }
 
-    public MediaTabRule? EditTabRule(string tab, MediaTabRule current, ref bool presentation)
+    public MediaTabRule? EditTabRule(string tab, MediaTabRule current, ref bool presentation, ref bool stream)
     {
-        var window = new MediaTabRuleWindow(tab, current, presentation)
+        var window = new MediaTabRuleWindow(tab, current, presentation, stream)
         {
             Owner = System.Windows.Application.Current.MainWindow,
         };
@@ -25,6 +25,7 @@ public sealed class MediaInspectorService(IColorPicker colorPicker, IShell shell
             return null;
 
         presentation = window.Presentation;
+        stream = window.Stream;
         return window.Rule;
     }
 }

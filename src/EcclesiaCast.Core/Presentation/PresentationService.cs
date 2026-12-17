@@ -12,6 +12,11 @@ public sealed class PresentationService : IPresentationService
 
     public void GoLive(SlideContent slide)
     {
+        // Words and a countdown never share the screen: what is put up last
+        // stays. One that goes only to the stream leaves the projector alone.
+        if (Countdown is { OnScreen: true })
+            Countdown = null;
+
         // A mark belongs to the words it was put on: the next slide starts
         // clean. Sending the same slide again (a theme change) keeps them.
         if (!Equals(slide, CurrentSlide))
@@ -143,6 +148,17 @@ public sealed class PresentationService : IPresentationService
     public void StartCountdown(Countdown countdown)
     {
         Countdown = countdown;
+
+        // The words come off, and are forgotten so Clear (F2) does not bring
+        // them back under the numbers. Black and Logo stay as they are.
+        if (countdown.OnScreen)
+        {
+            CurrentSlide = null;
+            Highlight = HighlightSet.None;
+            if (State == OutputState.Content)
+                State = OutputState.Clear;
+        }
+
         OnChanged();
     }
 

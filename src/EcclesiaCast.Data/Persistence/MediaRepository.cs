@@ -9,12 +9,18 @@ public sealed class MediaRepository(string dbPath) : IMediaRepository
     public IReadOnlyList<MediaItem> GetAll()
     {
         using var db = new AppDbContext(dbPath);
-        return db.MediaItems.AsNoTracking().OrderBy(m => m.Id).ToList();
+        return db.MediaItems.AsNoTracking().OrderBy(m => m.SortOrder).ThenBy(m => m.Id).ToList();
     }
 
     public MediaItem Add(MediaItem item)
     {
         using var db = new AppDbContext(dbPath);
+
+        // A new card goes to the end of its tab, after any order the cards
+        // were dragged into (tanda S de la 1.6.1).
+        if (item.SortOrder == 0)
+            item.SortOrder = Math.Max(0, db.MediaItems.Max(m => (int?)m.SortOrder) ?? 0) + 1;
+
         db.MediaItems.Add(item);
         db.SaveChanges();
         return item;

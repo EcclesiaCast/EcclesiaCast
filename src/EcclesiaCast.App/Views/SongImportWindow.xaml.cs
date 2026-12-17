@@ -6,9 +6,9 @@ namespace EcclesiaCast.App.Views;
 
 /// <summary>
 /// Brings songs over from another program (ProPresenter, EasyWorship or
-/// Holyrics). What is looked for, what is listed and how it is imported is in
-/// <see cref="SongImportViewModel"/>; this window places the controls and
-/// asks for files and folders.
+/// Holyrics) or from PowerPoint presentations, one song each. What is looked
+/// for, what is listed and how it is imported is in <see cref="SongImportViewModel"/>;
+/// this window places the controls and asks for files and folders.
 /// </summary>
 public partial class SongImportWindow : Window
 {
@@ -47,16 +47,21 @@ public partial class SongImportWindow : Window
         CloudWarning.Visibility = _viewModel.CloudWarningVisible ? Visibility.Visible : Visibility.Collapsed;
         CloudWarningText.Text = _viewModel.CloudWarningText;
 
-        if (_viewModel.IsImporting)
+        // While files are being read or songs imported, nothing can be changed.
+        var free = !_viewModel.IsImporting;
+        CancelButton.IsEnabled = free;
+        BrowseButton.IsEnabled = free;
+        ProPresenterChoice.IsEnabled = free;
+        EasyWorshipChoice.IsEnabled = free;
+        HolyricsChoice.IsEnabled = free;
+        PowerPointChoice.IsEnabled = free;
+        HolyricsFiles.IsEnabled = free;
+        PowerPointFiles.IsEnabled = free;
+        LibrariesList.IsEnabled = free;
+        Progress.Visibility = free ? Visibility.Collapsed : Visibility.Visible;
+        ProgressText.Visibility = Progress.Visibility;
+        if (!free)
         {
-            CancelButton.IsEnabled = false;
-            BrowseButton.IsEnabled = false;
-            ProPresenterChoice.IsEnabled = false;
-            EasyWorshipChoice.IsEnabled = false;
-            HolyricsChoice.IsEnabled = false;
-            HolyricsFiles.IsEnabled = false;
-            Progress.Visibility = Visibility.Visible;
-            ProgressText.Visibility = Visibility.Visible;
             ProgressText.Text = _viewModel.ProgressText;
             Progress.IsIndeterminate = _viewModel.ProgressIndeterminate;
             Progress.Maximum = _viewModel.ProgressMaximum;
@@ -66,6 +71,9 @@ public partial class SongImportWindow : Window
 
     /// <summary>Opens on the Holyrics choice (the Importar canciones tutorial shows its «Abrir archivos…»).</summary>
     public void ChooseHolyrics() => HolyricsChoice.IsChecked = true;
+
+    /// <summary>Opens on the PowerPoint choice (the menu entry for presentations, and the tutorial).</summary>
+    public void ChoosePowerPoint() => PowerPointChoice.IsChecked = true;
 
     /// <summary>How many songs were actually added (0 if cancelled).</summary>
     public int Imported => _viewModel.Imported;
@@ -86,7 +94,8 @@ public partial class SongImportWindow : Window
     {
         SongImportSource.ProPresenter => ProPresenterChoice,
         SongImportSource.EasyWorship => EasyWorshipChoice,
-        _ => HolyricsChoice,
+        SongImportSource.Holyrics => HolyricsChoice,
+        _ => PowerPointChoice,
     };
 
     private void ShowLabels()
@@ -94,6 +103,7 @@ public partial class SongImportWindow : Window
         ProPresenterChoice.Content = _viewModel.ChoiceLabel(SongImportSource.ProPresenter);
         EasyWorshipChoice.Content = _viewModel.ChoiceLabel(SongImportSource.EasyWorship);
         HolyricsChoice.Content = _viewModel.ChoiceLabel(SongImportSource.Holyrics);
+        PowerPointChoice.Content = _viewModel.ChoiceLabel(SongImportSource.PowerPoint);
     }
 
     private void Source_Checked(object sender, RoutedEventArgs e)
@@ -103,6 +113,7 @@ public partial class SongImportWindow : Window
 
         _viewModel.SelectSource(ReferenceEquals(sender, EasyWorshipChoice) ? SongImportSource.EasyWorship
             : ReferenceEquals(sender, HolyricsChoice) ? SongImportSource.Holyrics
+            : ReferenceEquals(sender, PowerPointChoice) ? SongImportSource.PowerPoint
             : SongImportSource.ProPresenter);
         ShowList();
     }
@@ -113,10 +124,10 @@ public partial class SongImportWindow : Window
         LibrariesList.ItemsSource = null;
         LibrariesList.ItemsSource = _viewModel.Rows;
 
-        var holyrics = _viewModel.IsHolyrics;
         ListTitle.Text = _viewModel.ListTitle;
-        HolyricsPanel.Visibility = holyrics ? Visibility.Visible : Visibility.Collapsed;
-        BrowseButton.Visibility = holyrics ? Visibility.Collapsed : Visibility.Visible;
+        HolyricsPanel.Visibility = _viewModel.IsHolyrics ? Visibility.Visible : Visibility.Collapsed;
+        PowerPointPanel.Visibility = _viewModel.IsPowerPoint ? Visibility.Visible : Visibility.Collapsed;
+        BrowseButton.Visibility = _viewModel.IsFromFiles ? Visibility.Collapsed : Visibility.Visible;
         ShowState();
     }
 
@@ -135,6 +146,27 @@ public partial class SongImportWindow : Window
         _viewModel.ReadHolyricsFiles(files);
         ShowLabels();
         ShowList();
+    }
+
+    /// <summary>PowerPoint: the operator picks the presentations, one song each.</summary>
+    private async void PowerPointFiles_Click(object sender, RoutedEventArgs e)
+    {
+        if (_viewModel.IsImporting)
+            return;
+
+        if (new Platform.WpfDialogs().OpenFiles(SongImportViewModel.PowerPointFilesRequest()) is not { } files)
+            return;
+
+        await _viewModel.ReadPowerPointFilesAsync(files);
+        ShowLabels();
+        ShowList();
+    }
+
+    /// <summary>The 👁 of a song read from a presentation: how it came out.</summary>
+    private void Preview_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: SongLibraryRow { Preview: { } song } row })
+            new SongPreviewWindow(song, row.Detail) { Owner = this }.ShowDialog();
     }
 
     private void Browse_Click(object sender, RoutedEventArgs e)

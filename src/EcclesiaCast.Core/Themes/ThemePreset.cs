@@ -6,6 +6,12 @@ namespace EcclesiaCast.Core.Themes;
 /// in one click and touched up after. It leaves alone what belongs to the
 /// theme rather than to the look: its name, whether it is for songs or the
 /// Bible, the transition and the Bible options (verse numbers, version name).
+/// <para>
+/// Since 10/12/2026 (tanda I) the looks come without the caption of the
+/// song's title and author (nobody used it; Temas → Leyenda turns it back on)
+/// and the plain colours became gradients that hold the eye without fighting
+/// the words.
+/// </para>
 /// </summary>
 public sealed record ThemePreset(string Name, string Description, Func<SlideTheme, SlideTheme> Change)
 {
@@ -18,15 +24,19 @@ public static class ThemePresets
 {
     public static IReadOnlyList<ThemePreset> All { get; } =
     [
-        new("Clásico", "Letra blanca y gruesa sobre azul noche, con sombra",
-            t => Look(t, "Segoe UI", 92, bold: true, "#FFFFFF", "#10141E",
-                outline: 0, shadow: 0.75)),
+        new("Clásico", "Letra blanca y gruesa sobre un degradé azul noche, con sombra",
+            t => Look(t, "Segoe UI", 92, bold: true, "#FFFFFF", "#0E1320",
+                outline: 0, shadow: 0.75, to: "#1F2D4A", angle: 90)),
 
-        new("Claro", "Letra oscura sobre fondo crema, para salas con luz",
-            t => Look(t, "Georgia", 88, bold: false, "#1B1F2A", "#F4F1EA",
-                outline: 0, shadow: 0, caption: "#5B6475")),
+        new("Aurora", "Letra blanca sobre un degradé de azul a violeta, centrada",
+            t => Look(t, "Segoe UI Semibold", 92, bold: false, "#FFFFFF", "#13294B",
+                outline: 0, shadow: 0.6, to: "#5B2A86", angle: 30)),
 
-        new("Sobre video", "Fondo transparente y letra con contorno, para poner un video o una foto detrás",
+        new("Claro", "Letra oscura sobre un papel cálido, para salas con luz",
+            t => Look(t, "Georgia", 88, bold: false, "#1B1F2A", "#FBF8F1",
+                outline: 0, shadow: 0, caption: "#5B6475", to: "#E9E0CC", angle: 90)),
+
+        new("Sobre video", "Sin fondo y con letra contorneada, para poner un video o una foto detrás",
             t => Look(t, "Segoe UI", 100, bold: true, "#FFFFFF", "#000000",
                 outline: 4, shadow: 0.8, transparent: true)),
 
@@ -45,19 +55,36 @@ public static class ThemePresets
                 return look;
             }),
 
-        new("Elegante", "Serifa clara y delgada sobre casi negro",
+        // Asked for on 11/12/2026 (tanda M): the same strip, at the top, to leave
+        // free the bottom of the picture (the preacher, the band, a caption of its own).
+        new("Tercio superior", "Sólo una franja arriba, para dejar libre la parte de abajo de la imagen",
+            t =>
+            {
+                var look = Look(t, "Segoe UI", 64, bold: true, "#FFFFFF", "#000000",
+                    outline: 3, shadow: 0.85, transparent: true);
+                look.AlignV = VAlign.Top;
+                look.BoxX = 160;
+                look.BoxY = 80;
+                look.BoxWidth = 1600;
+                look.BoxHeight = 280;
+                look.MinFontSize = 28;
+                look.CaptionPosition = CaptionPosition.BottomRight;
+                return look;
+            }),
+
+        new("Elegante", "Serifa clara y delgada sobre un degradé casi negro con un toque ciruela",
             t => Look(t, "Georgia", 84, bold: false, "#F5EFE0", "#0D0F14",
-                outline: 0, shadow: 0.6, caption: "#C8B98A")),
+                outline: 0, shadow: 0.6, caption: "#C8B98A", to: "#2C2032", angle: 135)),
 
         new("Alto contraste", "Letra amarilla sobre negro: se lee desde el fondo de la sala",
             t => Look(t, "Arial", 96, bold: true, "#FFE45C", "#000000",
                 outline: 0, shadow: 0, caption: "#FFFFFF")),
 
-        new("A la izquierda", "Texto alineado a la izquierda, arriba, con la cita abajo",
+        new("A la izquierda", "Texto a la izquierda y arriba, sobre un degradé azul petróleo",
             t =>
             {
-                var look = Look(t, "Segoe UI", 80, bold: true, "#FFFFFF", "#12222F",
-                    outline: 0, shadow: 0.7);
+                var look = Look(t, "Segoe UI", 80, bold: true, "#FFFFFF", "#0F1E2A",
+                    outline: 0, shadow: 0.7, to: "#1F4256", angle: 0);
                 look.AlignH = HAlign.Left;
                 look.AlignV = VAlign.Top;
                 look.CaptionPosition = CaptionPosition.BottomLeft;
@@ -91,28 +118,29 @@ public static class ThemePresets
                 return look;
             }),
 
-        new("Moderno", "Mayúsculas rectas y espaciosas sobre azul profundo",
+        new("Moderno", "Mayúsculas rectas y espaciosas sobre un degradé azul profundo",
             t =>
             {
-                var look = Look(t, "Bahnschrift SemiBold", 86, bold: false, "#FFFFFF", "#0E1A2B",
-                    outline: 0, shadow: 0.6, caption: "#8FB3D9");
+                var look = Look(t, "Bahnschrift SemiBold", 86, bold: false, "#FFFFFF", "#0B1626",
+                    outline: 0, shadow: 0.6, caption: "#8FB3D9", to: "#23406B", angle: 45);
                 look.TextCase = TextCase.Upper;
                 return look;
             }),
 
-        new("Cálido", "Serifa crema sobre marrón oscuro, con la cita dorada",
-            t => Look(t, "Cambria", 86, bold: false, "#FFF4E0", "#2A1A12",
-                outline: 0, shadow: 0.55, caption: "#E3B778")),
+        new("Cálido", "Serifa crema sobre un degradé marrón que se enciende hacia abajo",
+            t => Look(t, "Cambria", 86, bold: false, "#FFF4E0", "#24160F",
+                outline: 0, shadow: 0.55, caption: "#E3B778", to: "#5A2E1A", angle: 90)),
 
         new("Pizarra", "Letra clara y redonda sobre gris pizarra, sin sombra",
-            t => Look(t, "Calibri", 90, bold: true, "#F2F2F2", "#2B3138",
-                outline: 0, shadow: 0, caption: "#A9B4C0")),
+            t => Look(t, "Calibri", 90, bold: true, "#F2F2F2", "#2E353D",
+                outline: 0, shadow: 0, caption: "#A9B4C0", to: "#1B2026", angle: 90)),
     ];
 
     /// <summary>Puts the common parts of a look on a theme that is already a copy.</summary>
     private static SlideTheme Look(
         SlideTheme t, string font, double size, bool bold, string text, string background,
-        double outline, double shadow, bool transparent = false, string caption = "#B9C6DE")
+        double outline, double shadow, bool transparent = false, string caption = "#B9C6DE",
+        string? to = null, double angle = 90)
     {
         t.FontFamily = font;
         t.MaxFontSize = size;
@@ -133,10 +161,14 @@ public static class ThemePresets
         t.BoxX = t.BoxY = t.BoxWidth = t.BoxHeight = null;
         t.FitToWidth = false;
         t.BackgroundColor = background;
+        t.BackgroundColor2 = to;
+        t.BackgroundAngle = angle;
         t.BackgroundImagePath = null;
         t.TransparentBackground = transparent;
         t.BackgroundDim = 0;
-        t.ShowCaption = true;
+        t.DesignJson = null;
+        // The song's title and author are left out; the Bible keeps its reference.
+        t.ShowCaption = t.Kind == ThemeKind.Bible;
         t.CaptionPosition = CaptionPosition.BottomRight;
         t.CaptionFontSize = 40;
         t.CaptionFontFamily = null;

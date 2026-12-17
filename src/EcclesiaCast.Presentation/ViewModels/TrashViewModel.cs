@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -64,7 +65,7 @@ public sealed partial class TrashViewModel : ObservableObject
         var entries = new List<(DateTime When, TrashEntry Entry)>();
 
         foreach (var song in _songs.GetDeleted())
-            entries.Add((song.DeletedAt ?? nowUtc, new TrashEntry(true, song.Id, "Canción: " + song.Title, Describe(song.DeletedAt, nowUtc))));
+            entries.Add((song.DeletedAt ?? nowUtc, new TrashEntry(true, song.Id, (song.IsSermon ? Textos.Papelera_Sermon : "Canción: ") + song.Title, Describe(song.DeletedAt, nowUtc))));
         foreach (var theme in _themes.GetDeleted())
             entries.Add((theme.DeletedAt ?? nowUtc, new TrashEntry(false, theme.Id, "Tema: " + theme.Name, Describe(theme.DeletedAt, nowUtc))));
 

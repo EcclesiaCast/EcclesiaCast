@@ -57,4 +57,16 @@ public class ThemePresetTests
         Assert.Equal(VAlign.Bottom, themed.AlignV);
         Assert.True(themed.BoxY >= 700);
     }
+
+    [Fact]
+    public void The_upper_third_puts_the_words_at_the_top_without_the_caption()
+    {
+        var themed = ThemePresets.All.Single(p => p.Name == "Tercio superior").ApplyTo(new SlideTheme());
+
+        Assert.True(themed.TransparentBackground);
+        Assert.Equal(VAlign.Top, themed.AlignV);
+        Assert.True(themed.BoxY + themed.BoxHeight <= 1080 / 3.0 + 10);
+        Assert.False(themed.ShowCaption);
+        Assert.Equal(3, themed.OutlineWidth);
+    }
 }

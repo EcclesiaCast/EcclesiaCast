@@ -14,30 +14,35 @@ public sealed partial class MainViewModel
 {
     // ── Candado del orden ────────────────────────────────────────
 
-    private const string SlidesOrderLockedKey = "slides.order.locked";
+    private SlideOrderLocks? _slideOrderLocks;
+
+    private SlideOrderLocks SlideOrderLocks => _slideOrderLocks ??= new SlideOrderLocks(_settings);
+
+    /// <summary>The grid holds a sermon: its slides follow the sermons' lock.</summary>
+    private bool IsSermonOpen => SelectedSong?.IsSermon == true;
 
     /// <summary>
-    /// The slides of a song cannot be dragged to another place while this is
-    /// on. It starts on: someone moved slides by mistake more than once and did
-    /// not know how to put them back. The program remembers how it was left.
+    /// The slides of the open song or sermon cannot be dragged to another
+    /// place while this is on. Songs and sermons have a lock each (asked for
+    /// on 9/12/2026). Both start locked: someone moved slides by mistake more
+    /// than once and did not know how to put them back. The program remembers
+    /// how each was left.
     /// </summary>
-    [ObservableProperty]
-    private bool _slidesOrderLocked = true;
-
-    // The field, not the property: the setter would write the setting back and
-    // say so in the status bar at the start.
-#pragma warning disable MVVMTK0034
-    private void LoadSlidesOrderLock() =>
-        _slidesOrderLocked = _settings.Get(SlidesOrderLockedKey) != "0";
-#pragma warning restore MVVMTK0034
-
-    partial void OnSlidesOrderLockedChanged(bool value)
+    public bool SlidesOrderLocked
     {
-        _settings.Set(SlidesOrderLockedKey, value ? "1" : "0");
-        StatusText = value
-            ? "🔒 Orden trabado: las diapositivas ya no se mueven al arrastrarlas."
-            : Keys("🔓 Orden destrabado: arrastrá una diapositiva para cambiarla de lugar, y Ctrl+Z / Ctrl+Y deshacen y rehacen. Tocá el candado otra vez para trabarlo.");
-        UpdateSongUndoState();
+        get => SlideOrderLocks.IsLocked(IsSermonOpen);
+        set
+        {
+            if (value == SlidesOrderLocked)
+                return;
+
+            SlideOrderLocks.Set(IsSermonOpen, value);
+            OnPropertyChanged();
+            StatusText = value
+                ? (IsSermonOpen ? Textos.Candado_Trabado_Sermon : Textos.Candado_Trabado_Canciones)
+                : Keys(IsSermonOpen ? Textos.Candado_Destrabado_Sermon : Textos.Candado_Destrabado_Canciones);
+            UpdateSongUndoState();
+        }
     }
 
     [RelayCommand]
@@ -178,9 +183,9 @@ public sealed partial class MainViewModel
         var at = SectionOf(after) is { } section
             ? song.Sections.FindIndex(s => s.Id == section.Id) + 1
             : song.Sections.Count;
-        song.Sections.Insert(Math.Clamp(at, 0, song.Sections.Count),
-            new SongSection { Label = "Nueva", Text = text.Trim() });
-        ReindexAndSaveSong("Diapositiva nueva agregada.", before, "agregar una diapositiva nueva");
+        at = Math.Clamp(at, 0, song.Sections.Count);
+        song.Sections.Insert(at, new SongSection { Label = "Nueva", Text = text.Trim() });
+        ReindexAndSaveSong(Textos.Canciones_DiapositivaAgregada, before, Textos.Sermones_Deshacer_Nueva, focusSection: at);
     }
 
     // ── Buscar en la letra ───────────────────────────────────────
@@ -272,8 +277,8 @@ public sealed partial class MainViewModel
         if (_lyricsMatchIndex < 0 || _lyricsMatchIndex >= _lyricsMatches.Count)
             return;
 
-        var slide = _lyricsMatches[_lyricsMatchIndex];
-        ProjectSlideCommand.Execute(slide);
+        // Enter is already the confirmation «Ver antes de proyectar» asks for.
+        GoLiveSlide(_lyricsMatches[_lyricsMatchIndex].Index);
     }
 
     /// <summary>Esc in the box: the search is cleared.</summary>
@@ -310,6 +315,8 @@ public sealed partial class MainViewModel
 
     private void AfterSongSlidesBuilt()
     {
+        // A song and a sermon have a lock each: the button shows the one of what is open.
+        OnPropertyChanged(nameof(SlidesOrderLocked));
         UpdateSongUndoState();
         UpdateSongBackgroundLabel();
         var id = SelectedSong?.Id ?? 0;

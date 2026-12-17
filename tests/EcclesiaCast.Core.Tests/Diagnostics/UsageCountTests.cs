@@ -51,6 +51,24 @@ public class UsageCountTests
     }
 
     [Fact]
+    public void The_church_name_is_one_with_the_one_of_the_comments()
+    {
+        // Written before they were one, only in «Enviar comentarios».
+        var settings = new Settings();
+        settings.Set(UsageCount.FeedbackChurchKey, " Iglesia  Bautista ");
+        Assert.Equal("Iglesia Bautista", UsageCount.ChurchName(settings));
+
+        // Written in either box, both read it.
+        UsageCount.SetChurchName(settings, "Iglesia del Centro");
+        Assert.Equal("Iglesia del Centro", settings.Get(UsageCount.ChurchKey));
+        Assert.Equal("Iglesia del Centro", settings.Get(UsageCount.FeedbackChurchKey));
+
+        // Turning the count off forgets it everywhere.
+        UsageCount.Forget(settings);
+        Assert.Equal("", UsageCount.ChurchName(settings));
+    }
+
+    [Fact]
     public void A_development_build_never_counts()
     {
         Assert.False(UsageCount.ShouldSend(new Settings(), Sunday, isDevelopmentBuild: true));
@@ -176,5 +194,28 @@ public class UsageCountTests
     public void Only_32_hexadecimal_characters_are_a_number(string? value, bool expected)
     {
         Assert.Equal(expected, UsageCount.IsInstallNumber(value));
+    }
+
+    [Fact]
+    public void A_no_from_the_installer_turns_the_count_off_when_nothing_was_decided_yet()
+    {
+        Assert.Equal("0", UsageCount.InitialSetting(savedSetting: null, installerValue: "0"));
+    }
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("1")]
+    public void The_installer_never_overrides_a_choice_made_in_the_program(string saved)
+    {
+        Assert.Null(UsageCount.InitialSetting(saved, installerValue: "0"));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("1")]
+    [InlineData("")]
+    public void Without_a_no_from_the_installer_the_count_stays_on(string? installerValue)
+    {
+        Assert.Null(UsageCount.InitialSetting(savedSetting: null, installerValue: installerValue));
     }
 }

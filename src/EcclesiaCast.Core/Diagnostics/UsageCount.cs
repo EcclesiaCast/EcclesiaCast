@@ -64,9 +64,32 @@ public static class UsageCount
     public const string InstallKey = "usage.install";
     public const string LastSentKey = "usage.last-sent";
     public const string ChurchKey = "usage.church";
+
+    /// <summary>
+    /// Where «Enviar comentarios» kept the name before it was one with this
+    /// one (tanda 9 of the form): both boxes now read and write the same name.
+    /// </summary>
+    public const string FeedbackChurchKey = "feedback.church";
     public const int MaxChurchLength = 60;
 
+    /// <summary>
+    /// Value (in the registry key the installer uses, see
+    /// <c>LowPerformance.InstallerRegistryKey</c>) where the installer leaves
+    /// its answer to «Contar en forma anónima que se usó»: 0 when the box was
+    /// unticked, 1 when ticked.
+    /// </summary>
+    public const string InstallerValueName = "UsageCount";
+
     public static bool IsEnabled(ISettingsStore settings) => settings.Get(EnabledKey) != "0";
+
+    /// <summary>
+    /// What to store at start-up, or null to store nothing. Only a «no» from
+    /// the installer matters (the count is on unless turned off), and only
+    /// while nothing was decided in the program: an update that runs the
+    /// installer again never undoes a choice made in Ajustes.
+    /// </summary>
+    public static string? InitialSetting(string? savedSetting, string? installerValue) =>
+        savedSetting is null && installerValue?.Trim() == "0" ? "0" : null;
 
     public static void SetEnabled(ISettingsStore settings, bool enabled) =>
         settings.Set(EnabledKey, enabled ? "1" : "0");
@@ -99,8 +122,16 @@ public static class UsageCount
         return new UsagePing(install!, Day(now), version, ChurchName(settings));
     }
 
-    /// <summary>The name of the church the person chose to tell, cleaned up; empty if none.</summary>
-    public static string ChurchName(ISettingsStore settings) => CleanChurch(settings.Get(ChurchKey));
+    /// <summary>
+    /// The name of the church the person chose to tell, cleaned up; empty if
+    /// none. The same in Ajustes → Actualizaciones and in «Enviar comentarios»:
+    /// a name written only in the comments (before they were one) counts too.
+    /// </summary>
+    public static string ChurchName(ISettingsStore settings)
+    {
+        var name = CleanChurch(settings.Get(ChurchKey));
+        return name.Length > 0 ? name : CleanChurch(settings.Get(FeedbackChurchKey));
+    }
 
     public static string CleanChurch(string? value)
     {
@@ -116,6 +147,7 @@ public static class UsageCount
             return;
 
         settings.Set(ChurchKey, clean);
+        settings.Set(FeedbackChurchKey, clean);
         settings.Set(LastSentKey, string.Empty);
     }
 
@@ -131,6 +163,8 @@ public static class UsageCount
         settings.Set(InstallKey, string.Empty);
         settings.Set(LastSentKey, string.Empty);
         settings.Set(ChurchKey, string.Empty);
+        // One name for both boxes: otherwise the one in the comments would bring it back.
+        settings.Set(FeedbackChurchKey, string.Empty);
     }
 
     /// <summary>32 hexadecimal characters, the only shape the service accepts.</summary>

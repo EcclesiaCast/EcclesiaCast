@@ -21,7 +21,11 @@ public sealed class UsageStats(ISettingsStore settings, Func<DateTime>? now = nu
 
     public int Opens => ReadInt(OpensKey);
 
-    public int Minutes => ReadInt(MinutesKey);
+    /// <summary>
+    /// A total of more than ten years is the leftover of a failure of 1.6.0
+    /// (some 1.065 million minutes added at once), so it starts again.
+    /// </summary>
+    public int Minutes => ReadInt(MinutesKey) is var total and <= 10 * 365 * 24 * 60 ? total : 0;
 
     public void RecordStart()
     {
@@ -40,22 +44,25 @@ public sealed class UsageStats(ISettingsStore settings, Func<DateTime>? now = nu
 
     /// <summary>The text that travels with a comment.</summary>
     public string BuildSummary(
-        string version, string system, int sessionMinutes, IReadOnlyList<string> recentErrors,
-        string systemLabel = "Windows")
+        string version, string system, ComputerInfo computer, int sessionMinutes,
+        bool lastRunCrashed, IReadOnlyList<ErrorEntry> recentErrors, string systemLabel = "Windows")
     {
         var text = new StringBuilder();
         text.AppendLine("Resumen de uso de EcclesiaCast");
         text.AppendLine($"Instalación (código al azar): {settings.Get(IdKey) ?? "-"}");
         text.AppendLine($"Versión: {version}");
         text.AppendLine($"{systemLabel}: {system}");
+        foreach (var line in computer.Lines())
+            text.AppendLine(line);
         text.AppendLine($"Se abrió por primera vez: {settings.Get(FirstKey) ?? "-"}");
         text.AppendLine($"Veces que se abrió: {Opens}");
         text.AppendLine($"Minutos de uso (sin contar esta sesión): {Minutes}");
         text.AppendLine($"Minutos de esta sesión: {sessionMinutes}");
+        text.AppendLine($"La vez anterior se cerró mal: {(lastRunCrashed ? "SÍ" : "no")}");
         text.AppendLine(recentErrors.Count == 0
             ? "Errores recientes: ninguno"
             : $"Errores recientes ({recentErrors.Count}):");
-        foreach (var line in recentErrors)
+        foreach (var line in recentErrors.SelectMany(ErrorJournal.Format))
             text.AppendLine($"  {line}");
         return text.ToString().TrimEnd();
     }

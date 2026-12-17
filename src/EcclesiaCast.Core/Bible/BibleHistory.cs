@@ -17,9 +17,19 @@ public sealed record BibleHistoryEntry(
     int? SecondaryVersionId,
     DateTimeOffset At)
 {
-    /// <summary>The reference as it is typed: «Juan 3:16-18».</summary>
+    /// <summary>
+    /// The book's name in the version it was read in («Giovanni» for an
+    /// Italian Bible); null shows the Spanish one. Not saved: it is looked up
+    /// again from the installed version (<see cref="BibleHistoryList.WithBookNames"/>).
+    /// </summary>
     [JsonIgnore]
-    public string Reference => BibleReferenceFormatter.Format(ToReference());
+    public string? BookName { get; init; }
+
+    /// <summary>The reference as it is typed: «Juan 3:16-18», «Giovanni 3:16».</summary>
+    [JsonIgnore]
+    public string Reference => BibleReferenceFormatter.Format(
+        ToReference(),
+        string.IsNullOrWhiteSpace(BookName) ? null : [new BibleBookInfo(BookNumber, BookName.Trim(), default, [])]);
 
     /// <summary>What the history list shows: «Juan 3:16 · NTV».</summary>
     [JsonIgnore]
@@ -56,6 +66,28 @@ public static class BibleHistoryList
         result.AddRange(list.Where(existing => !existing.SamePassage(entry)));
 
         return capacity >= 0 && result.Count > capacity ? result.Take(capacity).ToList() : result;
+    }
+
+    /// <summary>
+    /// Each entry with its book named as its own version names it.
+    /// <paramref name="booksOf"/> gives a version's books (see
+    /// <see cref="BibleBookNames.ForVersion"/>); a version that is no longer
+    /// installed gives none, and then the Spanish name is shown.
+    /// </summary>
+    public static IReadOnlyList<BibleHistoryEntry> WithBookNames(
+        IEnumerable<BibleHistoryEntry> list, Func<int, IReadOnlyList<BibleBookInfo>> booksOf)
+    {
+        var books = new Dictionary<int, IReadOnlyList<BibleBookInfo>>();
+        return list.Select(entry =>
+        {
+            if (entry.VersionId is not int id)
+                return entry with { BookName = null };
+
+            if (!books.TryGetValue(id, out var version))
+                books[id] = version = booksOf(id);
+
+            return entry with { BookName = version.FirstOrDefault(b => b.Number == entry.BookNumber)?.Name };
+        }).ToList();
     }
 
     public static string Serialize(IEnumerable<BibleHistoryEntry> list) => JsonSerializer.Serialize(list);

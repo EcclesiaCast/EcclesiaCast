@@ -46,8 +46,8 @@ CloseApplications=yes
 RestartApplications=no
 
 [Languages]
-Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
-Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"; InfoBeforeFile: "privacidad-es.txt"
+Name: "english"; MessagesFile: "compiler:Default.isl"; InfoBeforeFile: "privacidad-en.txt"
 
 [CustomMessages]
 spanish.InstallingWebView2=Instalando el runtime de WebView2...
@@ -58,6 +58,10 @@ spanish.PerformanceGroup=Rendimiento:
 english.PerformanceGroup=Performance:
 spanish.LowPerformanceTask=Configurar para una PC de bajo rendimiento (recomendado en computadoras viejas o notebooks sin placa de video)
 english.LowPerformanceTask=Set up for a low-performance PC (recommended for old computers or laptops without a graphics card)
+spanish.PrivacyGroup=Privacidad:
+english.PrivacyGroup=Privacy:
+spanish.UsageCountTask=Contar en forma anónima que se usó el programa (un número al azar, el día y la versión; nada de lo que proyectás). Se puede cambiar después en Ajustes
+english.UsageCountTask=Count anonymously that the program is used (a random number, the day and the version; nothing you project). It can be changed later in Ajustes
 spanish.BackgroundsGroup=Fondos:
 english.BackgroundsGroup=Backgrounds:
 spanish.BackgroundsTask=Agregar 10 fondos en video (se mueven en bucle detrás de la letra; van en su propia pestaña)
@@ -122,11 +126,16 @@ Name: "lowperformance"; Description: "{cm:LowPerformanceTask}"; GroupDescription
 ; Hechos por el proyecto (ver installer\fondos\LICENCIA.md). El programa los trae a una
 ; pestaña propia la primera vez, y no vuelve a traer uno que se haya quitado.
 Name: "fondos"; Description: "{cm:BackgroundsTask}"; GroupDescription: "{cm:BackgroundsGroup}"
+; Tildada por defecto. Lo que se elige acá es la respuesta inicial; después manda Ajustes → Actualizaciones.
+Name: "usagecount"; Description: "{cm:UsageCountTask}"; GroupDescription: "{cm:PrivacyGroup}"
 
 [Registry]
 ; La respuesta del instalador. El programa la lee al arrancar y, si todavía no hay
 ; un ajuste guardado, la copia a sus ajustes (HKCU, así no hace falta ser administrador).
 Root: HKCU; Subkey: "Software\EcclesiaCast"; ValueType: dword; ValueName: "LowPerformance"; ValueData: 1; Tasks: lowperformance; Flags: uninsdeletevalue
+; Contar el uso de forma anónima: el programa sólo lo apaga si acá se destildó (ver UsageCount.InitialSetting).
+Root: HKCU; Subkey: "Software\EcclesiaCast"; ValueType: dword; ValueName: "UsageCount"; ValueData: 0; Tasks: not usagecount; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\EcclesiaCast"; ValueType: dword; ValueName: "UsageCount"; ValueData: 1; Tasks: usagecount; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\EcclesiaCast"; Flags: uninsdeletekeyifempty
 
 [Files]

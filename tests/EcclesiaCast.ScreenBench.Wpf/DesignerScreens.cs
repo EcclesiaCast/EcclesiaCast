@@ -38,9 +38,8 @@ internal static class DesignerScreens
     /// <param name="box">What the picker edits: 0 the words, 1 the first extra box.</param>
     private static FrameworkElement Song(int box, bool boxSection)
     {
-        var viewModel = new SongDesignerViewModel(
-            DesignerSamples.Song(), DesignerSamples.SongTheme(), Sample.Of<IColorPicker>(), Fonts());
-        var window = new SongDesignerWindow(viewModel, selectIndex: 1);
+        // Since 1.6.1 the WPF designer keeps its own logic (sermons), as in main.
+        var window = new SongDesignerWindow(DesignerSamples.Song(), DesignerSamples.SongTheme(), selectIndex: 1);
         if (box > 0)
             ((ComboBox)window.FindName("BoxPicker")).SelectedIndex = box;
         if (boxSection)

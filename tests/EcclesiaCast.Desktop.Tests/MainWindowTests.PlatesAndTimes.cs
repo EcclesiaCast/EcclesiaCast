@@ -96,13 +96,14 @@ public sealed partial class MainWindowTests
         var plate = open.Vm.SavedNamePlates[1];
         Assert.False(InTool<TextBlock>(open, "PlatesBody", "NoPlatesText").IsVisible);
 
+        var written = open.Vm.NamePlateName;
         var at = RowOf(open, plate);
         open.Window.MouseDown(at, MouseButton.Left);
         open.Window.MouseUp(at, MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
-        // One click only chooses it: its fields are filled.
+        // One click only chooses it (1.6.1: the fields are filled with ✏ Editar, not by choosing).
         Assert.False(open.Vm.IsNamePlateActive);
-        Assert.Equal(plate.Name, open.Vm.NamePlateName);
+        Assert.Equal(written, open.Vm.NamePlateName);
 
         open.Window.MouseDown(at, MouseButton.Left);
         open.Window.MouseUp(at, MouseButton.Left);

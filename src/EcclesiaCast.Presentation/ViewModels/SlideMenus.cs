@@ -1,3 +1,7 @@
+using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Presentation.Strings;
+
 namespace EcclesiaCast.Presentation.ViewModels;
 
 /// <summary>
@@ -18,7 +22,66 @@ public static class SlideMenus
             return Verse(vm, slide, verses.Chapter, verses.Numbers);
 
         // The cards that jump to the previous or next chapter have none.
-        return slide.SectionId == 0 ? [] : Song(vm, slide);
+        if (slide.SectionId == 0)
+            return [];
+
+        return vm.SelectedSong is { IsSermon: true } ? Sermon(vm, slide) : Song(vm, slide);
+    }
+
+    /// <summary>
+    /// The formats a new slide of a sermon can take (after <paramref name="after"/>,
+    /// or at the end): «➕ Diapositiva» over a sermon and «Nueva diapositiva
+    /// después de esta». «Versículos de la Biblia…» is one of them: it asks for the passage.
+    /// </summary>
+    public static IReadOnlyList<MenuRow> SermonFormats(MainViewModel vm, SlideItemViewModel? after) =>
+        [.. SermonSlides.Formats.Select(f => new MenuRow(MenuRowKind.Item, f.Name, Click: () => vm.NewSermonSlide(f.Format, after)))];
+
+    /// <summary>Right click on a sermon's slide: the formats for a new one, and its points as plates.</summary>
+    private static IReadOnlyList<MenuRow> Sermon(MainViewModel vm, SlideItemViewModel slide)
+    {
+        MenuRow Row(string header, System.Windows.Input.ICommand command) =>
+            new(MenuRowKind.Item, header, Command: command, CommandParameter: slide);
+
+        var rows = new List<MenuRow>
+        {
+            Row(Textos.Diapositivas_Sermon_Editar, vm.EditSongDesignCommand),
+            Row(Textos.Diapositivas_Sermon_EdicionRapida, vm.QuickEditSlideCommand),
+            new(MenuRowKind.Item, Textos.Diapositivas_Sermon_Diseno, Command: vm.DesignSermonForCommand, CommandParameter: vm.SelectedSong),
+            new(MenuRowKind.Item, Textos.Diapositivas_Sermon_Retocar, Command: vm.ThemeSermonForCommand, CommandParameter: vm.SelectedSong),
+        };
+
+        var points = Bullets.Points(slide.Slide.MainText);
+        if (points.Count > 0)
+        {
+            rows.Add(new MenuRow(MenuRowKind.Item, Textos.Diapositivas_Sermon_SepararPunto,
+                Rows: [.. points.Select(point => new MenuRow(MenuRowKind.Item, point,
+                    Click: () => vm.SeparatePointAsTitle(slide, point), IsName: true))]));
+        }
+
+        // The format goes only to a slide of the same kind: a title to a title, a verse to a verse.
+        rows.Add(MenuRow.Separator);
+        rows.Add(Row(Textos.Diapositivas_Sermon_CopiarFormato, vm.CopySlideFormatCommand));
+        var fits = vm.CanPasteFormatOn(slide);
+        var kind = SlideFormatClipboard.KindName;
+        rows.Add(new MenuRow(MenuRowKind.Item,
+            kind is null ? Textos.Diapositivas_Sermon_PegarFormato
+            : fits ? string.Format(Textos.Diapositivas_Sermon_PegarFormatoDe, kind)
+            : string.Format(Textos.Diapositivas_Sermon_PegarFormatoEsDe, kind),
+            Command: vm.PasteSlideFormatCommand, CommandParameter: slide, IsEnabled: fits, IsName: true));
+        if (kind is not null)
+        {
+            rows.Add(new MenuRow(MenuRowKind.Item, string.Format(Textos.Diapositivas_Sermon_PegarFormatoEnTodas, kind),
+                Command: vm.PasteSlideFormatToKindCommand, CommandParameter: slide, IsName: true));
+        }
+
+        rows.Add(MenuRow.Separator);
+        rows.Add(Row("Copiar", vm.CopySlideCommand));
+        rows.Add(Row("Pegar", vm.PasteSlideCommand));
+        rows.Add(Row("Duplicar", vm.DuplicateSlideCommand));
+        rows.Add(new MenuRow(MenuRowKind.Item, Textos.Diapositivas_Sermon_Nueva, Rows: SermonFormats(vm, slide)));
+        rows.Add(MenuRow.Separator);
+        rows.Add(Row("Eliminar", vm.DeleteSlideCommand));
+        return rows;
     }
 
     /// <summary>

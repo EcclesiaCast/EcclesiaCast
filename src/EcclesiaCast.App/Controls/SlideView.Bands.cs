@@ -75,7 +75,7 @@ public partial class SlideView
     }
 
     /// <summary>The box of every visible letter of the text, in the canvas's coordinates.</summary>
-    private static IEnumerable<BandBox> LetterBoxes(TextBlock text, Visual canvas)
+    internal static IEnumerable<BandBox> LetterBoxes(TextBlock text, Visual canvas)
     {
         var toCanvas = text.TransformToVisual(canvas);
         var pointer = text.ContentStart;

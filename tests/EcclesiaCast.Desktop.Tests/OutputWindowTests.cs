@@ -143,10 +143,7 @@ public sealed class OutputWindowTests
         Dispatcher.UIThread.RunJobs();
         Assert.Equal("Ana Ruiz", slide.NamePlate?.Name);
 
-        world.Presentation.ShowNamePlate(new NamePlate("Sólo OBS")
-        {
-            Style = NamePlateStyle.Classic with { Target = NamePlateTarget.StreamOnly },
-        });
+        world.Presentation.ShowNamePlate(new NamePlate("Sólo OBS", StreamOnly: true));
         Dispatcher.UIThread.RunJobs();
         Assert.Null(slide.NamePlate);
 

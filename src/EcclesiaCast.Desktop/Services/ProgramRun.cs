@@ -41,7 +41,10 @@ public sealed class ProgramRun
         var feedback = services.GetRequiredService<FeedbackDialogs>();
         var marker = new CrashMarker(dataFolder);
         var crashed = marker.Begin();
-        return new ProgramRun(feedback, services.GetRequiredService<FeedbackSession>(), marker, crashed);
+        var session = services.GetRequiredService<FeedbackSession>();
+        // It goes in the usage summary all session long.
+        session.LastRunCrashed = crashed;
+        return new ProgramRun(feedback, session, marker, crashed);
     }
 
     /// <summary>

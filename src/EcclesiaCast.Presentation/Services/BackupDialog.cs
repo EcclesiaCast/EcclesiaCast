@@ -1,4 +1,5 @@
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.Services;
@@ -107,6 +108,60 @@ public sealed class BackupDialog(
     }
 
     private static FileFilter AllFiles => new("Todos los archivos", ["*.*"]);
+
+    /// <summary>
+    /// «Buscar archivos que faltan…» (1.6.1): says how many files the library
+    /// points at that are not on this computer and offers to look for them, by
+    /// their name, in a folder and the ones inside it. True when some were found.
+    /// </summary>
+    public bool FindMissingFiles()
+    {
+        IReadOnlyList<string> missing;
+        try
+        {
+            missing = LibraryPackage.MissingFiles(dbPath);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "No se pudo revisar qué archivos faltan");
+            return false;
+        }
+
+        if (missing.Count == 0)
+        {
+            Notice.Show(Textos.Copias_Faltan_Ninguno, Textos.Copias_Faltan_NingunoTitulo);
+            return false;
+        }
+
+        var examples = string.Join("\n", missing.Take(3).Select(path => $"    • {Path.GetFileName(path)}"));
+        if (!Notice.Confirm(string.Format(Textos.Copias_Faltan_Pregunta, missing.Count, examples),
+                Textos.Copias_Faltan_Buscar, Textos.Copias_Faltan_Cancelar, Textos.Copias_Faltan_Titulo))
+            return false;
+
+        if (dialogs.PickFolder(Textos.Copias_Faltan_Donde) is not { } folder)
+            return false;
+
+        RelinkResult result;
+        try
+        {
+            result = LibraryPackage.Relink(dbPath, folder);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Falló la búsqueda de archivos en {Folder}", folder);
+            Notice.Show(ex.Message, Textos.Copias_Faltan_NoSePudo, NoticeKind.Error);
+            return false;
+        }
+
+        Log.Information("Archivos que faltaban: {Found} encontrados, {Missing} siguen faltando", result.Found, result.StillMissing);
+        Notice.Show(
+            result.Found == 0
+                ? Textos.Copias_Faltan_NoAparecieron
+                : string.Format(Textos.Copias_Faltan_Encontre, result.Found, result.StillMissing),
+            result.Found == 0 ? Textos.Copias_Faltan_NoAparecieronTitulo : Textos.Copias_Faltan_Listo,
+            result.Found == 0 ? NoticeKind.Warning : NoticeKind.Info);
+        return result.Found > 0;
+    }
 
     /// <summary>
     /// The library is swapped in at startup, before anything opens it, so the

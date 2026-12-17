@@ -355,7 +355,8 @@ public sealed partial class DialogKeyTests
         Assert.NotNull(card.Command);
         card.Command!.Execute(card.CommandParameter);
         Dispatcher.UIThread.RunJobs();
-        Assert.Contains("Plantilla «Claro»", vm.StatusText);
+        // The second ready-made look since 1.6.1 (the list grew with the gradients).
+        Assert.Contains("Plantilla «Aurora»", vm.StatusText);
         window.Close();
     }
 }

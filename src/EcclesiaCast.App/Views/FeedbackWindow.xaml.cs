@@ -25,15 +25,37 @@ public partial class FeedbackWindow : Window
 
     private async void Send_Click(object sender, RoutedEventArgs e)
     {
+        ShowEmailAsk(false);
         switch (await _form.SendAsync())
         {
             case FeedbackSendResult.Empty:
                 CommentBox.Focus();
                 break;
+            case FeedbackSendResult.AskedForEmail:
+                ShowEmailAsk(true);
+                break;
             case FeedbackSendResult.Sent:
                 Finish();
                 break;
         }
+    }
+
+    private void AddEmail_Click(object sender, RoutedEventArgs e)
+    {
+        _form.AddEmail();
+        ShowEmailAsk(false);
+        EmailBox.Focus();
+    }
+
+    /// <summary>The question takes the place of the buttons, and Enter then means «Agregar correo».</summary>
+    private void ShowEmailAsk(bool show)
+    {
+        EmailAsk.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        BottomButtons.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        SendButton.IsDefault = !show;
+        AddEmailButton.IsDefault = show;
+        if (show)
+            AddEmailButton.Focus();
     }
 
     private void Finish()

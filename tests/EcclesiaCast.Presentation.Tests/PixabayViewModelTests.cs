@@ -120,7 +120,7 @@ public sealed class PixabayViewModelTests
 
         await vm.AddSelectedAsync();
 
-        Assert.Equal("No se pudo bajar. Revisá la conexión y probá de nuevo.", vm.StatusText);
+        Assert.Equal("No se pudo bajar. Revisá la conexión y el espacio en el disco.", vm.StatusText);
         Assert.False(card.IsSelected);
         Assert.False(vm.IsBusy);
     }

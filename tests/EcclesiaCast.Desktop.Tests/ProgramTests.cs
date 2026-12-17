@@ -146,7 +146,7 @@ public sealed class ProgramTests
         Assert.Equal(-1, prompt.Choose("Elegir", "¿Cuál?", ["Una", "Otra"]));
         Assert.Equal((-1, false), prompt.ChooseAndRemember("Elegir", "¿Cuál?", ["Una", "Otra"], "Recordar"));
         Assert.Null(prompt.AskTwo("Dos", "Uno", "", "Dos", ""));
-        Assert.Null(NotOnMacYet.For<ICountdownDialog>().Show(CountdownSettings.Default, isRunning: false));
+        Assert.Null(NotOnMacYet.For<ICountdownDialog>().Show(CountdownSettings.Default, isRunning: false, []));
 
         Assert.Equal(9, notices.Shown.Count);
         Assert.All(notices.Shown, message => Assert.Equal(NotOnMacYet.Message, message));

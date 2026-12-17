@@ -16,7 +16,8 @@ public sealed partial class MediaTabRuleWindow : Window
         InitializeComponent();
         Title = MediaTabRuleForm.Title(tab);
         Heading.Text = MediaTabRuleForm.Heading(tab);
-        Fill(MediaTabRuleForm.Of(current, presentation));
+        _opened = MediaTabRuleForm.Of(current, presentation);
+        Fill(_opened);
 
         foreach (var option in new[]
                  {
@@ -57,18 +58,25 @@ public sealed partial class MediaTabRuleWindow : Window
         }).IsChecked = true;
     }
 
-    /// <summary>What the fields say right now.</summary>
-    private MediaTabRuleForm ReadForm() => new(
-        ForegroundRadio.IsChecked == true ? MediaTabMode.Foreground
+    /// <summary>
+    /// What the fields say right now. What this window does not show yet (the
+    /// animation, the brightness) stays as the tab had it.
+    /// </summary>
+    private MediaTabRuleForm ReadForm() => _opened with
+    {
+        Mode = ForegroundRadio.IsChecked == true ? MediaTabMode.Foreground
             : BackgroundRadio.IsChecked == true ? MediaTabMode.Background
             : MediaTabMode.PerItem,
-        LogoCheck.IsChecked == true,
-        MuteCheck.IsChecked == true,
-        ShowRandomRadio.IsChecked == true ? MediaSlideshow.Random
+        LogoAtEnd = LogoCheck.IsChecked == true,
+        Muted = MuteCheck.IsChecked == true,
+        Slideshow = ShowRandomRadio.IsChecked == true ? MediaSlideshow.Random
             : ShowSequentialRadio.IsChecked == true ? MediaSlideshow.Sequential
             : MediaSlideshow.Off,
-        SecondsBox.Text ?? string.Empty,
-        PresentationCheck.IsChecked == true);
+        SecondsText = SecondsBox.Text ?? string.Empty,
+        Presentation = PresentationCheck.IsChecked == true,
+    };
+
+    private readonly MediaTabRuleForm _opened;
 
     /// <summary>Turns off what cannot be chosen with the rest.</summary>
     private void Settle()

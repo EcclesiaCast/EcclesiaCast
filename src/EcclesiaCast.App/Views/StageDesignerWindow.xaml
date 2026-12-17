@@ -184,6 +184,60 @@
                     </StackPanel>
                     <CheckBox x:Name="BoldBox" Content="Negrita" Click="Bold_Click"/>
 
+                    <!-- Borde: separa la letra de la próxima diapositiva (pedido del issue #52) -->
+                    <TextBlock Text="Borde" Style="{StaticResource FieldLabel}"/>
+                    <CheckBox x:Name="BorderBox" Content="Con borde" Click="Border_Click"
+                              ToolTip="Un marco alrededor del recuadro, para que no se vea todo pegado"/>
+                    <StackPanel x:Name="BorderOptions" Orientation="Horizontal" Margin="0,6,0,0">
+                        <controls:NumericField x:Name="BorderWidthField" Minimum="1" Maximum="30" Step="1" Decimals="0"
+                                               ValueChanged="BorderWidth_Changed"
+                                               ToolTip="Grosor del borde"/>
+                        <Button x:Name="BorderColorButton" Style="{StaticResource DarkButton}" Padding="10,5" Margin="8,0,0,0"
+                                Click="BorderColor_Click" ToolTip="Elegir el color del borde">
+                            <StackPanel Orientation="Horizontal">
+                                <Border x:Name="BorderSwatch" Width="16" Height="16" CornerRadius="3" BorderBrush="White" BorderThickness="1"/>
+                                <TextBlock Text="Color" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <Button Content="Poner este borde a todos" Style="{StaticResource DarkButton}" FontSize="11" Padding="10,5"
+                            Margin="0,6,0,0" HorizontalAlignment="Left" Click="BorderAll_Click"
+                            ToolTip="Pone el mismo borde (grosor y color) en todos los recuadros de este escenario. Si este recuadro no tiene borde, se lo saca a todos."/>
+
+                    <!-- Relleno: color de fondo del recuadro, con aviso si la letra no se lee -->
+                    <TextBlock Text="Relleno" Style="{StaticResource FieldLabel}"/>
+                    <ComboBox x:Name="FillBox" FontSize="12" DisplayMemberPath="Text" SelectionChanged="Fill_Changed"
+                              ToolTip="Lo que se pinta detrás de la letra del recuadro"/>
+                    <StackPanel x:Name="FillOptions" Margin="0,6,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="FillColorButton" Style="{StaticResource DarkButton}" Padding="10,5"
+                                    Click="FillColor_Click" ToolTip="Elegir el color del relleno (el de arriba, si es degradé)">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border x:Name="FillSwatch" Width="16" Height="16" CornerRadius="3" BorderBrush="White" BorderThickness="1"/>
+                                    <TextBlock x:Name="FillColorLabel" Text="Color" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="FillColor2Button" Style="{StaticResource DarkButton}" Padding="10,5" Margin="8,0,0,0"
+                                    Click="FillColor2_Click" ToolTip="El color de abajo del degradé">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border x:Name="FillSwatch2" Width="16" Height="16" CornerRadius="3" BorderBrush="White" BorderThickness="1"/>
+                                    <TextBlock Text="Abajo" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <TextBlock Text="Opacidad" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <controls:NumericField x:Name="FillOpacityField" Minimum="5" Maximum="100" Step="5" Decimals="0"
+                                                   ValueChanged="FillOpacity_Changed" ToolTip="100 es un color pleno; menos deja ver el fondo negro del escenario"/>
+                            <TextBlock Text="%" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock x:Name="ContrastNote" Foreground="#E8B04A" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"
+                               Visibility="Collapsed"/>
+                    <Button x:Name="FixContrastButton" Content="Ajustar el color de la letra" Style="{StaticResource DarkButton}"
+                            FontSize="11" Padding="10,5" Margin="0,6,0,0" HorizontalAlignment="Left" Visibility="Collapsed"
+                            Click="FixContrast_Click" ToolTip="Pone la letra en blanco o negro, el que mejor se lea sobre el relleno"/>
+
                     <TextBlock Text="Lugar y tamaño del recuadro" Style="{StaticResource FieldLabel}" Margin="0,18,0,3"/>
                     <Grid>
                         <Grid.ColumnDefinitions>

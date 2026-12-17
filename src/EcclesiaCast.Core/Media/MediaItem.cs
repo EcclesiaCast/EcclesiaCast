@@ -96,6 +96,14 @@ public sealed class MediaItem
     /// <summary>Tab this item belongs to (Fondos, Anuncios, Jóvenes…).</summary>
     public string Category { get; set; } = "Fondos";
 
+    /// <summary>
+    /// Place within its tab, set by dragging the cards (tanda S de la 1.6.1);
+    /// the carousel «en orden» follows it. Ties go by <see cref="Id"/>, so the
+    /// items from before it existed (all 0) keep the order they were added in.
+    /// See <see cref="MediaOrder"/>.
+    /// </summary>
+    public int SortOrder { get; set; }
+
     public MediaScaling Scaling { get; set; } = MediaScaling.Fill;
 
     public MediaBehavior Behavior { get; set; } = MediaBehavior.Background;

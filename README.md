@@ -4,10 +4,10 @@ Software libre y nativo de Windows para proyección en iglesias: letras de canci
 
 🌐 **Página del programa: [ecclesiacast.org](https://ecclesiacast.org/)** — qué hace, capturas, video y descarga.
 
-> ✅ **Versión 1.0.** Instalador para Windows en la
+> ✅ **Instalador para Windows** en la
 > [página del programa](https://ecclesiacast.org/) o en la
 > [página de releases](https://github.com/EcclesiaCast/EcclesiaCast/releases).
-> Está en uso en una iglesia real. Si algo falla,
+> Está en uso en una iglesia real. Mirá las [novedades de cada versión](https://ecclesiacast.org/novedades.html). Si algo falla,
 > [contanos](https://github.com/EcclesiaCast/EcclesiaCast/issues).
 
 ## ¿Por qué?
@@ -82,5 +82,7 @@ Se agradecen issues y pull requests: leé [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Licencia
 
 [GPL-3.0](LICENSE) — EcclesiaCast es y será siempre software libre.
+
+La licencia cubre el código; el nombre y el logo identifican a este proyecto (ver [MARCA.md](MARCA.md)).
 
 > Nota sobre las Biblias: el programa importa el archivo que tengas, pero las traducciones tienen sus propios derechos de autor. El repositorio no distribuye traducciones con copyright: el instalador sólo trae Biblias de dominio público o con licencia libre (origen y licencia de cada una en `installer/bibles/LICENCIAS.md`).

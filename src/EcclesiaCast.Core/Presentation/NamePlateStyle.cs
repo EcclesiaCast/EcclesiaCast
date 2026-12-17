@@ -1,20 +1,6 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace EcclesiaCast.Core.Presentation;
-
-/// <summary>Where a name plate is seen.</summary>
-public enum NamePlateTarget
-{
-    /// <summary>On the projector and on the stream (OBS).</summary>
-    Everywhere,
-
-    /// <summary>Only on the stream: the room keeps the clean picture.</summary>
-    StreamOnly,
-
-    /// <summary>Only on the projector.</summary>
-    ProjectorOnly,
-}
 
 /// <summary>Which side of the card carries the coloured band.</summary>
 public enum NamePlateAccent
@@ -47,6 +33,34 @@ public enum NamePlateExit
 
     /// <summary>Closes from the right, like a blind.</summary>
     Wipe,
+}
+
+/// <summary>Which drawing a plate is: the classic card, or one of the ready designs.</summary>
+public enum NamePlateDesign
+{
+    /// <summary>The card with a coloured band, the one the designer builds piece by piece.</summary>
+    Classic,
+    GradientPhoto,
+    Blocks,
+    PhotoCard,
+    Event,
+    Message,
+    Song,
+    Social,
+    Elegant,
+}
+
+/// <summary>The drawing inside the circle or square of a design, when the plate has no picture.</summary>
+public enum NamePlateIcon
+{
+    None,
+    Book,
+    Music,
+    Christmas,
+    Cross,
+    Heart,
+    Star,
+    Calendar,
 }
 
 /// <summary>
@@ -109,6 +123,32 @@ public sealed record NamePlateStyle
     /// <summary>Distance from the side edge (canvas units).</summary>
     public int MarginSide { get; init; } = 90;
 
+    // ── Diseño ──
+    public NamePlateDesign Design { get; init; }
+
+    /// <summary>The second colour of a design (end of a gradient, second block, circle).</summary>
+    public string AccentColor2 { get; init; } = "#5B1CAE";
+
+    /// <summary>The third colour of a design (small tag, event circle).</summary>
+    public string ExtraColor { get; init; } = "#FFFFFF";
+
+    /// <summary>Typeface of the second line; empty, the same as the name's.</summary>
+    public string RoleFontFamily { get; init; } = "";
+
+    public NamePlateIcon Icon { get; init; }
+
+    /// <summary>The small line a design shows when the plate brings none of its own.</summary>
+    public string DefaultTag { get; init; } = "";
+
+    /// <summary>The picture cut in a circle.</summary>
+    public bool RoundPhoto { get; init; }
+
+    /// <summary>The corner shapes and dots of the card.</summary>
+    public bool Decorations { get; init; } = true;
+
+    /// <summary>Size of the whole plate, in percent.</summary>
+    public int Scale { get; init; } = 100;
+
     // ── Movimiento ──
     public NamePlateAnimation Enter { get; init; } = NamePlateAnimation.Slide;
 
@@ -118,15 +158,6 @@ public sealed record NamePlateStyle
     public int EnterMs { get; init; } = 420;
 
     public int ExitMs { get; init; } = 320;
-
-    // ── Dónde ──
-    public NamePlateTarget Target { get; init; } = NamePlateTarget.Everywhere;
-
-    [JsonIgnore]
-    public bool OnProjector => Target != NamePlateTarget.StreamOnly;
-
-    [JsonIgnore]
-    public bool OnStream => Target != NamePlateTarget.ProjectorOnly;
 
     /// <summary>Every value inside the range the designer allows, and colours that are colours.</summary>
     public NamePlateStyle Clamped() => this with
@@ -151,8 +182,14 @@ public sealed record NamePlateStyle
         EnterMs = Math.Clamp(EnterMs, 0, 3000),
         ExitMs = Math.Clamp(ExitMs, 0, 3000),
         Accent = Enum.IsDefined(Accent) ? Accent : NamePlateAccent.Left,
+        Design = Enum.IsDefined(Design) ? Design : NamePlateDesign.Classic,
+        Icon = Enum.IsDefined(Icon) ? Icon : NamePlateIcon.None,
+        AccentColor2 = Hex(AccentColor2, "#5B1CAE"),
+        ExtraColor = Hex(ExtraColor, "#FFFFFF"),
+        RoleFontFamily = (RoleFontFamily ?? "").Trim(),
+        DefaultTag = (DefaultTag ?? "").Trim(),
+        Scale = Math.Clamp(Scale, 40, 200),
         Align = Enum.IsDefined(Align) ? Align : NamePlateAlign.Left,
-        Target = Enum.IsDefined(Target) ? Target : NamePlateTarget.Everywhere,
     };
 
     /// <summary>«#RRGGBB» (or «#AARRGGBB») as typed; anything else gives <paramref name="fallback"/>.</summary>
@@ -202,7 +239,62 @@ public sealed record NamePlateStyle
             BackgroundColor = "#141821", BackgroundOpacity = 88, Enter = NamePlateAnimation.Rise,
             Exit = NamePlateExit.Drop, MarginBottom = 90,
         },
+        new()
+        {
+            Name = "Foto y degradé", Design = NamePlateDesign.GradientPhoto, AccentColor = "#C3177F",
+            AccentColor2 = "#5B1CAE", BackgroundColor = "#FFFFFF", BackgroundOpacity = 100, NameColor = "#FFFFFF",
+            RoleColor = "#6A1B9A", NameSize = 76, RoleSize = 42, MarginBottom = 120,
+        },
+        new()
+        {
+            Name = "Bloques", Design = NamePlateDesign.Blocks, AccentColor = "#8B3CF7", AccentColor2 = "#F29AC9",
+            NameColor = "#FFFFFF", RoleColor = "#14101C", NameSize = 112, RoleSize = 98, Enter = NamePlateAnimation.Wipe,
+        },
+        new()
+        {
+            Name = "Tarjeta con foto", Design = NamePlateDesign.PhotoCard, AccentColor = "#7B35D6",
+            AccentColor2 = "#C9A6F5", BackgroundColor = "#F7F6FB", BackgroundOpacity = 100, NameColor = "#241640",
+            RoleColor = "#6C5F86", NameSize = 64, RoleSize = 36, CornerRadius = 34, RoundPhoto = true,
+            Enter = NamePlateAnimation.Rise, Exit = NamePlateExit.Drop, MarginBottom = 100,
+        },
+        new()
+        {
+            Name = "Evento", Design = NamePlateDesign.Event, AccentColor = "#B3121F", AccentColor2 = "#7D0B16",
+            BackgroundColor = "#000000", BackgroundOpacity = 72, ExtraColor = "#FFFFFF", FontFamily = "Georgia",
+            RoleFontFamily = "Segoe UI", NameColor = "#FFFFFF", RoleColor = "#FFFFFF", NameSize = 80, RoleSize = 38,
+            NameBold = false, CornerRadius = 24, Icon = NamePlateIcon.Christmas, RoundPhoto = true,
+        },
+        new()
+        {
+            Name = "Mensaje de hoy", Design = NamePlateDesign.Message, AccentColor = "#D99A1E",
+            BackgroundColor = "#111A2E", BackgroundOpacity = 94, ExtraColor = "#F0B842", NameColor = "#FFFFFF",
+            RoleColor = "#CDD6EA", RoleFontFamily = "Georgia", NameSize = 76, RoleSize = 40, CornerRadius = 22,
+            Icon = NamePlateIcon.Book, DefaultTag = "El mensaje de hoy",
+        },
+        new()
+        {
+            Name = "Canción", Design = NamePlateDesign.Song, AccentColor = "#1FC8A9", AccentColor2 = "#2560D8",
+            BackgroundColor = "#0D1117", BackgroundOpacity = 95, NameColor = "#FFFFFF", RoleColor = "#8FE3D0",
+            NameSize = 64, RoleSize = 36, Icon = NamePlateIcon.Music, RoundPhoto = true,
+        },
+        new()
+        {
+            Name = "Redes con QR", Design = NamePlateDesign.Social, AccentColor = "#E4572E",
+            BackgroundColor = "#FFFFFF", BackgroundOpacity = 100, NameColor = "#141821", RoleColor = "#4A5468",
+            NameSize = 72, RoleSize = 38, CornerRadius = 30, Align = NamePlateAlign.Right, DefaultTag = "Seguinos",
+            Enter = NamePlateAnimation.Rise, Exit = NamePlateExit.Drop, MarginBottom = 100,
+        },
+        new()
+        {
+            Name = "Elegante", Design = NamePlateDesign.Elegant, AccentColor = "#E9C46A", BackgroundColor = "#000000",
+            BackgroundOpacity = 80, FontFamily = "Georgia", RoleFontFamily = "Segoe UI", NameColor = "#FFFFFF",
+            RoleColor = "#F2DCA0", NameSize = 86, RoleSize = 34, NameBold = false, Uppercase = false, TextShadow = true,
+            Align = NamePlateAlign.Center, Enter = NamePlateAnimation.Fade, MarginBottom = 0, MarginSide = 0,
+        },
     ];
+
+    /// <summary>The ready designs that came after the first styles.</summary>
+    public static IEnumerable<NamePlateStyle> Designs => Presets.Where(p => p.Design != NamePlateDesign.Classic);
 }
 
 /// <summary>The church's styles, kept in the settings. It always has at least the ready ones.</summary>
@@ -231,6 +323,37 @@ public static class NamePlateStyleList
         // Names are unique; the first one with a name wins.
         styles = styles.GroupBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).Select(g => g.First()).ToList();
         return styles.Count > 0 ? styles : NamePlateStyle.Presets;
+    }
+
+    /// <summary>
+    /// The styles saved as «only on the stream», from when the style decided it
+    /// (up to 1.5.0). Now each plate does: whoever reads this marks their plates
+    /// and saves the styles again, which drops the old value.
+    /// </summary>
+    public static IReadOnlyList<string> StreamOnlyNames(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+            return [];
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            if (document.RootElement.ValueKind != JsonValueKind.Array)
+                return [];
+
+            return document.RootElement.EnumerateArray()
+                .Where(s => s.ValueKind == JsonValueKind.Object
+                    && s.TryGetProperty("Target", out var target)
+                    && target.ValueKind == JsonValueKind.Number
+                    && target.TryGetInt32(out var value) && value == 1
+                    && s.TryGetProperty("Name", out var name) && name.ValueKind == JsonValueKind.String)
+                .Select(s => s.GetProperty("Name").GetString()!.Trim())
+                .ToList();
+        }
+        catch (JsonException)
+        {
+            return [];
+        }
     }
 
     public static string ToSetting(IEnumerable<NamePlateStyle> styles) =>

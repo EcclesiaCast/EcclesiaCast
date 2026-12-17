@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Songs.Web;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -15,9 +16,7 @@ public sealed partial class WebSongRow(WebSongHit hit, int rank) : ObservableObj
     /// <summary>Order of the source in the list: musica.com first, the fallback last.</summary>
     public int Rank { get; } = rank;
 
-    public string Detail => Hit.Artist.Length > 0
-        ? $"{Hit.Artist} · {Hit.SourceName}"
-        : Hit.SourceName;
+    public string Detail => Hit.Detail;
 
     [ObservableProperty]
     private bool _imported;
@@ -40,9 +39,12 @@ public sealed partial class WebSongRow(WebSongHit hit, int rank) : ObservableObj
 /// </summary>
 public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposable
 {
+    /// <summary>A number typed alone is a hymn of the hymnal: it goes above everything else.</summary>
+    private const int HymnNumberRank = -1;
     private const int QuickRank = 0;
-    private const int FullRank = 1;
-    private const int FallbackRank = 2;
+    private const int HymnalRank = 1;
+    private const int FullRank = 2;
+    private const int FallbackRank = 3;
 
     private readonly SongSaver _songSaver;
     private readonly IWebSongSource _source;
@@ -93,6 +95,10 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
     [ObservableProperty]
     private string _status = string.Empty;
 
+    /// <summary>The line says a song arrived (drawn in green); false when it did not.</summary>
+    [ObservableProperty]
+    private bool _statusIsGood;
+
     [ObservableProperty]
     private string _previewInfo = string.Empty;
 
@@ -118,12 +124,22 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
     /// <summary>The song was imported: the window goes back to the search box.</summary>
     public event Action? ImportDone;
 
+    /// <summary>
+    /// A big, short-lived confirmation for the middle of the preview, with
+    /// its words: the line at the bottom alone went unnoticed.
+    /// </summary>
+    public event Action<string>? ImportedBanner;
+
+    /// <summary>Another result was chosen: the confirmation of the last import goes.</summary>
+    public event Action? BannerCleared;
+
     // ── Search ───────────────────────────────────────────────────
 
     public async Task SearchAsync(string queryText)
     {
         var query = queryText.Trim();
-        if (query.Length < 2)
+        var isNumber = query.Length > 0 && query.All(char.IsAsciiDigit);
+        if (query.Length < 2 && !isNumber)
         {
             SearchStatus = "Escribí al menos un par de letras.";
             return;
@@ -134,7 +150,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
 
         Results.Clear();
         ClearPreview();
-        SearchStatus = "Buscando en musica.com…";
+        SearchStatus = Textos.Canciones_Web_Buscando;
 
         var failures = new List<string>();
 
@@ -158,6 +174,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
 
         var searches = new List<Task>
         {
+            Collect(isNumber ? HymnNumberRank : HymnalRank, "el himnario", () => _source.SearchHymnalAsync(query, cancel)),
             Collect(QuickRank, "musica.com", () => _source.SearchMusicaComAsync(query, cancel)),
             Collect(FallbackRank, "lrclib.net", () => _source.SearchLrclibAsync(query, cancel)),
         };
@@ -221,6 +238,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
         var cancel = (_previewCancel = new CancellationTokenSource()).Token;
 
         _previewRow = row;
+        BannerCleared?.Invoke();
         CanImport = false;
         PreviewTextChanged?.Invoke(row.Hit.Title, row.Hit.Artist, string.Empty, false);
         SourceLinkVisible = true;
@@ -277,7 +295,9 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
 
         var info = slides == 1 ? "1 diapositiva." : $"{slides} diapositivas.";
         var artist = artistText.Trim();
-        if (title.Length > 0 && SongTitles.FindSame(_libraryTitles, title, artist) is not null)
+        if (_previewRow is { Imported: true })
+            info = Textos.Canciones_Web_YaImportada + info;
+        else if (title.Length > 0 && SongTitles.FindSame(_libraryTitles, title, artist) is not null)
             info += $"  Ojo: ya tenés una canción llamada «{title}» en la biblioteca; al importar te pregunto qué hacer.";
 
         PreviewInfo = info;
@@ -330,6 +350,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
 
             if (outcome.Song is not { } song)
             {
+                StatusIsGood = false;
                 Status = $"«{title}» no se importó: ya estaba en tu biblioteca.";
                 return;
             }
@@ -345,10 +366,12 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
             }
 
             Log.Information("Canción importada de {Url}: {Title}", _previewRow?.Hit.Url, title);
+            StatusIsGood = true;
             Status = _imported.Count == 1
                 ? $"«{title}» ya está en tu biblioteca. Podés buscar otra o cerrar."
                 : $"«{title}» ya está en tu biblioteca ({_imported.Count} importadas). Podés buscar otra o cerrar.";
             UpdatePreviewInfo(titleText, artistText, lyrics);
+            ImportedBanner?.Invoke(string.Format(Textos.Canciones_Web_CartelImportada, title));
             ImportDone?.Invoke();
         }
         catch (Exception ex)

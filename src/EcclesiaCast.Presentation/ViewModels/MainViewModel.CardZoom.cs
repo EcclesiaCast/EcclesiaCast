@@ -22,7 +22,8 @@ public sealed partial class MainViewModel
 
     public double SlideCardWidth => 220 * SlideCardScale;
 
-    public double SlideCardHeight => 118 * SlideCardScale;
+    /// <summary>16:9 inside its 2-pixel frame, like the screen the card copies.</summary>
+    public double SlideCardHeight => (SlideCardWidth - 4) * 9 / 16 + 4;
 
     public double SlideCardFontSize => 12 * SlideCardScale;
 

@@ -83,4 +83,77 @@ public class CountdownTests
         Assert.Equal(countdown.Format(Sunday.AddMinutes(3)), countdown.Format(Sunday.AddMinutes(3)));
         Assert.Equal("2:00", countdown.Format(Sunday.AddMinutes(3)));
     }
+
+    [Fact]
+    public void A_paused_countdown_holds_its_number()
+    {
+        var countdown = Countdown.ForMinutes(5, Sunday, "Empezamos en", "")
+            .Pause(Sunday.AddMinutes(1));
+
+        Assert.True(countdown.IsPaused);
+        Assert.Equal("4:00", countdown.Format(Sunday.AddMinutes(1)));
+        Assert.Equal("4:00", countdown.Format(Sunday.AddMinutes(30)));
+        Assert.False(countdown.HasFinished(Sunday.AddMinutes(30)));
+    }
+
+    [Fact]
+    public void Resuming_goes_on_from_where_it_was_frozen()
+    {
+        var countdown = Countdown.ForMinutes(5, Sunday, "Empezamos en", "")
+            .Pause(Sunday.AddMinutes(1))
+            .Resume(Sunday.AddMinutes(10));
+
+        Assert.False(countdown.IsPaused);
+        Assert.Equal("4:00", countdown.Format(Sunday.AddMinutes(10)));
+        Assert.Equal("3:00", countdown.Format(Sunday.AddMinutes(11)));
+    }
+
+    [Fact]
+    public void Adding_time_pushes_the_end_back()
+    {
+        var countdown = Countdown.ForMinutes(5, Sunday, "Empezamos en", "")
+            .AddTime(TimeSpan.FromSeconds(30), Sunday.AddMinutes(1));
+
+        Assert.Equal("4:30", countdown.Format(Sunday.AddMinutes(1)));
+    }
+
+    [Fact]
+    public void Adding_time_while_paused_changes_the_frozen_number()
+    {
+        var countdown = Countdown.ForMinutes(5, Sunday, "Empezamos en", "")
+            .Pause(Sunday)
+            .AddTime(TimeSpan.FromMinutes(1), Sunday.AddMinutes(3));
+
+        Assert.True(countdown.IsPaused);
+        Assert.Equal("6:00", countdown.Format(Sunday.AddMinutes(3)));
+    }
+
+    [Fact]
+    public void Adding_time_after_zero_counts_again_from_now()
+    {
+        var countdown = Countdown.ForMinutes(1, Sunday, "Empezamos en", "¡Bienvenidos!");
+        var later = Sunday.AddMinutes(5);
+
+        var extended = countdown.AddTime(TimeSpan.FromSeconds(30), later);
+
+        Assert.Equal("0:30", extended.Format(later));
+    }
+
+    [Fact]
+    public void Taking_time_away_never_goes_below_zero()
+    {
+        var countdown = Countdown.ForMinutes(1, Sunday, "Empezamos en", "")
+            .AddTime(TimeSpan.FromMinutes(-5), Sunday);
+
+        Assert.True(countdown.HasFinished(Sunday));
+        Assert.Equal("0:00", countdown.Format(Sunday));
+    }
+
+    [Fact]
+    public void Pausing_one_that_ended_changes_nothing()
+    {
+        var countdown = Countdown.ForMinutes(1, Sunday, "Empezamos en", "¡Bienvenidos!");
+
+        Assert.Same(countdown, countdown.Pause(Sunday.AddMinutes(2)));
+    }
 }

@@ -21,11 +21,13 @@ public partial class NamePlateDesignerWindow : Window
     {
         InitializeComponent();
         _vm = viewModel;
-        Preview.Slide = new SlideContent(NamePlateDesignerViewModel.SampleLyric);
 
         FontBox.ItemsSource = _vm.FontNames;
         EnterBox.ItemsSource = NamePlateDesignerViewModel.EnterNames;
         ExitBox.ItemsSource = NamePlateDesignerViewModel.ExitNames;
+        RoleFontBox.ItemsSource = FontBox.ItemsSource;
+        DesignBox.ItemsSource = NamePlateDesignerViewModel.DesignNames;
+        IconBox.ItemsSource = NamePlateDesignerViewModel.IconNames;
 
         _vm.PreviewChanged += PreviewChanged;
         Closed += (_, _) => _vm.PreviewChanged -= PreviewChanged;
@@ -33,7 +35,7 @@ public partial class NamePlateDesignerWindow : Window
     }
 
     /// <summary>What «Guardar» hands back.</summary>
-    public NamePlateDesign Design => _vm.Design;
+    public NamePlateDesignerResult Design => _vm.Design;
 
     // ── La lista ─────────────────────────────────────────────────
 
@@ -101,7 +103,6 @@ public partial class NamePlateDesignerWindow : Window
     {
         _loading = true;
         NameBox.Text = s.Name;
-        TargetBox.SelectedIndex = (int)s.Target;
         BackColorBox.Text = s.BackgroundColor;
         OpacitySlider.Value = s.BackgroundOpacity;
         CornerField.SetSilently(s.CornerRadius);
@@ -126,14 +127,23 @@ public partial class NamePlateDesignerWindow : Window
         EnterMsField.SetSilently(s.EnterMs);
         ExitBox.SelectedIndex = NamePlateDesignerViewModel.ExitIndex(s.Exit);
         ExitMsField.SetSilently(s.ExitMs);
+        DesignBox.SelectedIndex = (int)s.Design;
+        ScaleField.SetSilently(s.Scale);
+        Accent2Box.Text = s.AccentColor2;
+        ExtraBox.Text = s.ExtraColor;
+        IconBox.SelectedIndex = (int)s.Icon;
+        TagBox.Text = s.DefaultTag;
+        RoundCheck.IsChecked = s.RoundPhoto;
+        DecorCheck.IsChecked = s.Decorations;
+        RoleFontBox.Text = s.RoleFontFamily;
         _loading = false;
+        ShowOptionsFor(s.Design);
         PaintSwatches();
     }
 
     private NamePlateStyle ReadControls() => new()
     {
         Name = NameBox.Text,
-        Target = (NamePlateTarget)NamePlateDesignerViewModel.Option(TargetBox.SelectedIndex),
         BackgroundColor = BackColorBox.Text,
         BackgroundOpacity = (int)Math.Round(OpacitySlider.Value),
         CornerRadius = (int)CornerField.Value,
@@ -158,7 +168,27 @@ public partial class NamePlateDesignerWindow : Window
         EnterMs = (int)EnterMsField.Value,
         Exit = NamePlateDesignerViewModel.ExitAt(ExitBox.SelectedIndex),
         ExitMs = (int)ExitMsField.Value,
+        Design = (NamePlateDesign)NamePlateDesignerViewModel.Option(DesignBox.SelectedIndex),
+        Scale = (int)ScaleField.Value,
+        AccentColor2 = Accent2Box.Text,
+        ExtraColor = ExtraBox.Text,
+        Icon = (NamePlateIcon)NamePlateDesignerViewModel.Option(IconBox.SelectedIndex),
+        DefaultTag = TagBox.Text,
+        RoundPhoto = RoundCheck.IsChecked == true,
+        Decorations = DecorCheck.IsChecked == true,
+        RoleFontFamily = RoleFontBox.Text,
     };
+
+    /// <summary>Only the options the design draws.</summary>
+    private void ShowOptionsFor(NamePlateDesign design)
+    {
+        static Visibility If(bool shown) => shown ? Visibility.Visible : Visibility.Collapsed;
+
+        var classic = design == NamePlateDesign.Classic;
+        DesignOptions.Visibility = If(!classic);
+        AccentWhereRow.Visibility = AccentThicknessRow.Visibility = NameOnAccentCheck.Visibility = If(classic);
+        HeightRow.Visibility = If(classic);
+    }
 
     /// <summary>Any option touched: the style takes it and the preview shows it.</summary>
     private void Any_Changed(object sender, RoutedEventArgs e)
@@ -166,7 +196,9 @@ public partial class NamePlateDesignerWindow : Window
         if (_loading || _vm.Index < 0)
             return;
 
-        if (_vm.Apply(ReadControls()))
+        var style = ReadControls();
+        ShowOptionsFor(style.Design);
+        if (_vm.Apply(style))
             RefreshList();
         PaintSwatches();
     }
@@ -198,6 +230,8 @@ public partial class NamePlateDesignerWindow : Window
         AccentSwatch.Background = Of(AccentColorBox.Text);
         NameSwatch.Background = Of(NameColorBox.Text);
         RoleSwatch.Background = Of(RoleColorBox.Text);
+        Accent2Swatch.Background = Of(Accent2Box.Text);
+        ExtraSwatch.Background = Of(ExtraBox.Text);
     }
 
     // ── La vista previa ──────────────────────────────────────────

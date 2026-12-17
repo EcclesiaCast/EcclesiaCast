@@ -374,19 +374,15 @@ public static partial class YtDlp
             "-P", targetFolder,
             "-o", "%(title)s [%(id)s].%(ext)s",
         };
-        if (!audioOnly && HasFfmpeg())
+        if (!audioOnly && FindFfmpeg() is { } ffmpeg)
         {
             arguments.Add("--merge-output-format");
             arguments.Add("mp4");
-
-            // yt-dlp only looks in its PATH, which on a Mac opened from the
-            // Finder has no Homebrew: it is told where ffmpeg is. Windows,
-            // with no extra folders, goes as always.
-            if (HelperTools.Current?.ExtraFolders.Count > 0 && FindFfmpeg() is { } ffmpeg)
-            {
-                arguments.Add("--ffmpeg-location");
-                arguments.Add(ffmpeg);
-            }
+            // The same ffmpeg found here: if yt-dlp missed it, it would leave the
+            // picture and the sound in two files and hand back the silent one
+            // (and on a Mac opened from the Finder its PATH has no Homebrew).
+            arguments.Add("--ffmpeg-location");
+            arguments.Add(ffmpeg);
         }
 
         if (FindRuntime() is { } runtime)

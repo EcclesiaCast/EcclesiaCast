@@ -141,7 +141,6 @@ public sealed partial class DialogKeyTests
     [InlineData(null)]
     [InlineData("StyleList")]
     [InlineData("NameBox")]
-    [InlineData("TargetBox")]
     [InlineData("BackColorBox")]
     [InlineData("OpacitySlider")]
     [InlineData("CornerField")]
@@ -163,7 +162,6 @@ public sealed partial class DialogKeyTests
     [AvaloniaTheory]
     [InlineData("StyleList")]
     [InlineData("NameBox")]
-    [InlineData("TargetBox")]
     [InlineData("AccentBox")]
     [InlineData("BackColorBox")]
     [InlineData("OpacitySlider")]
@@ -183,7 +181,7 @@ public sealed partial class DialogKeyTests
         Assert.False(closed());
         Assert.Equal(before, vm.Selected);
         Assert.Equal(vm.Index, Named<ListBox>(window, "StyleList").SelectedIndex);
-        foreach (var combo in new[] { "TargetBox", "AccentBox", "EnterBox", "FontBox" })
+        foreach (var combo in new[] { "AccentBox", "EnterBox", "FontBox" })
             Assert.False(Named<ComboBox>(window, combo).IsDropDownOpen, combo);
         window.Close();
     }

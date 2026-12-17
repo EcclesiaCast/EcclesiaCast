@@ -49,6 +49,10 @@ public partial class App : Application
         PlatformServices.Paths = _paths;
         PlatformServices.Documents = _documents;
         PlatformServices.Decks = _decks;
+        PlatformServices.Backdrops = new Platform.WpfBackdropPictures();
+        PlatformServices.DefaultLogoPicture = () => GetResourceStream(
+            new Uri("pack://application:,,,/Assets/logo-ecclesiacast.png", UriKind.Absolute))?.Stream;
+        PlatformServices.PlateArt = Controls.NamePlateArt.SavePng;
         PlatformServices.ProgramVolume = new WindowsProgramVolume();
     }
 
@@ -89,6 +93,10 @@ public partial class App : Application
                 Path.Combine(appDataDir, "logs", "ecclesiacast-.log"),
                 rollingInterval: RollingInterval.Day,
                 retainedFileCountLimit: 14)
+            // Errors also go, without names of files or songs, to what the usage summary reads.
+            .WriteTo.Sink(
+                new ErrorJournalSink(new ErrorJournal(ErrorJournalSink.FilePath(appDataDir)), AppInfo.Version),
+                Serilog.Events.LogEventLevel.Error)
             .CreateLogger();
 
         // The loading screen goes up first, before the slow parts (database,
@@ -160,6 +168,12 @@ public partial class App : Application
 
         using (var db = new AppDbContext(dbPath))
             db.Database.Migrate();
+
+        // A copy made on another computer may point at pictures and videos
+        // that are not here (an old copy without its files, or tabs left out
+        // of it): say so now, while nothing is showing them yet.
+        if (restore.Restored)
+            BackupDialogService.FindMissingFiles(dbPath, afterRestore: true);
 
         // Temas iniciales (Canciones y Biblia) en la primera ejecución.
         // What has been in the trash for more than 30 days goes for good.
@@ -281,8 +295,11 @@ public partial class App : Application
         ColorPickerHelper.Settings = settings;
         TransitionSettings.Load(settings);
         BroadcastStyleSettings.Load(settings);
+        BroadcastTransitionSettings.Load(settings);
+        GeneralOutputSettings.Load(settings);
         FloatingOutputSettings.Load(settings);
         NamePlateStyleSettings.Load(settings);
+        OwnSermonDesignSettings.Load(settings);
         mainWindow.AttachLayoutPersistence(
             new MainWindowSettings(settings),
             owner => new Views.TransitionsWindow(settings) { Owner = owner }.ShowDialog());
@@ -295,6 +312,9 @@ public partial class App : Application
         var crashMarker = new CrashMarker(appDataDir);
         var lastRunCrashed = crashMarker.Begin();
         _crashMarker = crashMarker;
+        FeedbackCoordinator.LastRunCrashed = lastRunCrashed;
+        if (lastRunCrashed)
+            Log.Warning("La vez anterior el programa no se cerró bien");
         SessionEnding += (_, _) => crashMarker.End();
 
         // The splash was the first window opened, so WPF took it for the main
@@ -303,6 +323,9 @@ public partial class App : Application
         mainWindow.ContentRendered += async (_, _) =>
         {
             splash.Close();
+
+            if (DiskSpaceWarning.Check() is { } lowSpace)
+                Notice.Show(lowSpace, "Queda poco espacio en el disco", NoticeKind.Warning);
 
             // Once, the first time the program ever opens.
             var firstRun = OneTimeNotice.ShouldShow(settings, AboutSeenKey);

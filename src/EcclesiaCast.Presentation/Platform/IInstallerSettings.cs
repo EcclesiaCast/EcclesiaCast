@@ -4,8 +4,9 @@ namespace EcclesiaCast.Presentation.Platform;
 public interface IInstallerSettings
 {
     /// <summary>
-    /// The answer to «PC de bajo rendimiento» the installer left, or null when
-    /// there is none (or it cannot be read).
+    /// The answer the installer left under <paramref name="valueName"/> (as
+    /// «PC de bajo rendimiento» or «contar que se usa»), or null when there is
+    /// none (or it cannot be read).
     /// </summary>
-    string? ReadLowPerformanceChoice();
+    string? ReadChoice(string valueName);
 }

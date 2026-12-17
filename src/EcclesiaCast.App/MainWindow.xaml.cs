@@ -42,6 +42,8 @@ public partial class MainWindow : Window, Views.ISettingsHost
             vm.IsOutputMerged = !_layout.OutputSplit;
             vm.MediaSelectionChanged += (_, _) => RefreshMediaSelectionVisuals();
             vm.LyricsMatchFocused += (_, slide) => BringSlideIntoView(slide);
+            vm.SlideFocusRequested += (_, slide) => FocusSlideCard(slide);
+            vm.MultiviewRequested += (_, _) => OpenMultiview(vm);
 
             // The grid of the Bible scrolls to the book picked or typed.
             vm.BibleBookTileFocusRequested += (_, tile) => Dispatcher.BeginInvoke(
@@ -61,7 +63,8 @@ public partial class MainWindow : Window, Views.ISettingsHost
             // Bible as a list share the other one.
             vm.PropertyChanged += (_, args) =>
             {
-                if (args.PropertyName is nameof(MainViewModel.IsBibleTabActive) or nameof(MainViewModel.IsBibleGridView))
+                if (args.PropertyName is nameof(MainViewModel.IsBibleTabActive) or nameof(MainViewModel.IsBibleGridView)
+                    or nameof(MainViewModel.IsBibleSection))
                     SyncLibraryWidth();
             };
             WebPanelView.KeyboardFocusChanged += (_, _) => SyncShortcutsWithWebFocus();
@@ -154,22 +157,71 @@ public partial class MainWindow : Window, Views.ISettingsHost
         // The sizes belong to the blocks, not to the slots: a library moved to
         // the right keeps the width it had on the left.
         _layout.RestoreSizes(settings);
+        RestoreOutputHeights();
+        RestoreMediaTabsWidth();
         RestoreLayoutOptions();
         RestoreUiMode();
 
-        if (settings.ReadWindow() is { } bounds)
-        {
-            Width = Math.Max(MinWidth, bounds.Width);
-            Height = Math.Max(MinHeight, bounds.Height);
-            if (bounds.Maximized)
-                WindowState = WindowState.Maximized;
-        }
+        FitToScreen(settings.Get(MainWindowSettings.WindowKey));
 
         Closing += (_, _) => SaveLayout();
 
         // After the layout is saved, so a long answer cannot lose it.
         Closing += (_, _) => Services.FeedbackCoordinator.AskOnClosing(this);
     }
+
+    /// <summary>
+    /// Maximized, unless the operator left it not maximized last time: then at
+    /// that size and place, if they still fit (see <see cref="Core.Displays.WindowStart"/>).
+    /// </summary>
+    private void FitToScreen(string? saved)
+    {
+        var area = SystemParameters.WorkArea;
+        var start = Core.Displays.WindowStart.For(
+            saved, Width, Height, MinWidth, MinHeight,
+            new Core.Displays.WindowArea(area.Left, area.Top, area.Width, area.Height),
+            ScreensInWpfUnits());
+        var fit = start.Fit;
+        MinWidth = fit.MinWidth;
+        MinHeight = fit.MinHeight;
+        Width = fit.Width;
+        Height = fit.Height;
+        if (start is { Left: double left, Top: double top })
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = left;
+            Top = top;
+        }
+        if (fit.Maximize)
+            WindowState = WindowState.Maximized;
+    }
+
+    /// <summary>
+    /// The working area of every monitor, in the units of <see cref="Window.Left"/>.
+    /// Windows gives pixels; the main screen's scaling turns them into WPF units.
+    /// </summary>
+    private static List<Core.Displays.WindowArea> ScreensInWpfUnits()
+    {
+        try
+        {
+            var primary = System.Windows.Forms.Screen.PrimaryScreen;
+            var scale = primary is null || SystemParameters.WorkArea.Width <= 0
+                ? 1.0
+                : primary.WorkingArea.Width / SystemParameters.WorkArea.Width;
+            return System.Windows.Forms.Screen.AllScreens
+                .Select(s => new Core.Displays.WindowArea(
+                    s.WorkingArea.Left / scale, s.WorkingArea.Top / scale,
+                    s.WorkingArea.Width / scale, s.WorkingArea.Height / scale))
+                .ToList();
+        }
+        catch
+        {
+            var area = SystemParameters.WorkArea;
+            return [new(area.Left, area.Top, area.Width, area.Height)];
+        }
+    }
+
+    private double? ReadDouble(string key) => _settings?.ReadSize(key);
 
     private void SaveLayout()
     {
@@ -180,10 +232,15 @@ public partial class MainWindow : Window, Views.ISettingsHost
         {
             CaptureSizes();
             _layout.SaveSizes(_settings);
+            SaveOutputHeights();
 
-            _settings.WriteWindow(WindowState == WindowState.Maximized
-                ? new WindowBounds(RestoreBounds.Width, RestoreBounds.Height, Maximized: true)
-                : new WindowBounds(Width, Height, Maximized: false));
+            // Minimized counts as "not maximized" at the size and place it had; RestoreBounds
+            // holds them while the window is not Normal.
+            var bounds = WindowState == WindowState.Normal
+                ? new Rect(Left, Top, Width, Height)
+                : RestoreBounds;
+            _settings.Set(MainWindowSettings.WindowKey, Core.Displays.WindowStart.Format(
+                bounds.Width, bounds.Height, WindowState == WindowState.Maximized, bounds.Left, bounds.Top));
         }
         catch
         {
@@ -545,6 +602,33 @@ public partial class MainWindow : Window, Views.ISettingsHost
         e.Handled = true;
     }
 
+    /// <summary>
+    /// Supr on a song (or a sermon, same list) asks to send it to the trash,
+    /// like right click → Eliminar (tanda K). Only with the focus on the list:
+    /// typing in the search box above, the key never gets here.
+    /// </summary>
+    private void SongsList_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Delete || Keyboard.Modifiers != ModifierKeys.None || e.IsRepeat
+            || e.OriginalSource is not (ListBoxItem or ListBox)
+            || DataContext is not MainViewModel vm
+            || SongsList.SelectedItem is not Song song)
+            return;
+
+        e.Handled = true;
+        var index = SongsList.SelectedIndex;
+        vm.DeleteSongForCommand.Execute(song);
+
+        // The one below takes its place, so Supr can go on down the list; if
+        // the question was answered «No», the same one stays.
+        if (SongsList.SelectedItem is null && SongsList.Items.Count > 0)
+        {
+            SongsList.SelectedIndex = Math.Min(index, SongsList.Items.Count - 1);
+            if (SongsList.ItemContainerGenerator.ContainerFromIndex(SongsList.SelectedIndex) is ListBoxItem row)
+                row.Focus();
+        }
+    }
+
     // ── Arrastrar canciones a la playlist ────────────────────────
 
     private Point? _songDragStart;
@@ -644,7 +728,7 @@ public partial class MainWindow : Window, Views.ISettingsHost
         if (vm.ClickMedia(media,
                 ctrl: modifiers.HasFlag(ModifierKeys.Control),
                 shift: modifiers.HasFlag(ModifierKeys.Shift)))
-            vm.ApplyBackgroundCommand.Execute(media);
+            vm.ClickMediaCard(media);
     }
 
     /// <summary>Right click on a card that is not picked picks only it, so the menu acts on what was clicked.</summary>
@@ -688,6 +772,18 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
     private void MediaCard_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
+        // With «Ver antes de proyectar» on, the double click on the media that
+        // waits on the PREVIEW puts it on (its second click must not choose it again).
+        if (e.ClickCount == 2 && CardMedia(sender) is { } twice
+            && Keyboard.Modifiers == ModifierKeys.None
+            && DataContext is MainViewModel vm && vm.ConfirmMedia(twice))
+        {
+            e.Handled = true;
+            _mediaDragItem = null;
+            _mediaDragStart = null;
+            return;
+        }
+
         _mediaDragItem = CardMedia(sender);
         _mediaDragStart = e.GetPosition(this);
     }
@@ -696,7 +792,8 @@ public partial class MainWindow : Window, Views.ISettingsHost
     /// A press that travels a few pixels becomes a drag, like the song list's:
     /// a plain click still applies the media. Dragging one of the picked cards
     /// takes all the picked ones; any other takes just itself. It can be
-    /// dropped on the playlist (into the exact place) or on another tab.
+    /// dropped on the playlist (into the exact place), on another tab, or in
+    /// another place of the same bar to change the order (tanda S de la 1.6.1).
     /// </summary>
     private void MediaCard_PreviewMouseMove(object sender, MouseEventArgs e)
     {
@@ -715,16 +812,108 @@ public partial class MainWindow : Window, Views.ISettingsHost
         _mediaDragStart = null;
         var data = new DataObject(typeof(MediaItem), media);
         data.SetData(typeof(MediaItem[]), vm.MediaTargets(media).ToArray());
+
+        // Inside the bar: a copy of the card under the mouse and a bar in the
+        // gap where it will land, like the slides grid.
+        var layer = AdornerLayer.GetAdornerLayer(MediaScroll);
+        _mediaDragAdorner = new SlideDragAdorner(MediaScroll, card, (Brush)FindResource("AccentBrush"));
+        layer?.Add(_mediaDragAdorner);
+        card.Opacity = 0.35;
         try
         {
             DragDrop.DoDragDrop(card, data, DragDropEffects.Copy | DragDropEffects.Move);
         }
         finally
         {
+            card.Opacity = 1;
+            layer?.Remove(_mediaDragAdorner);
+            _mediaDragAdorner = null;
             _mediaDragItem = null;
             PlaylistDropLine.Visibility = Visibility.Collapsed;
             ClearTabDropHighlights();
         }
+    }
+
+    private SlideDragAdorner? _mediaDragAdorner;
+
+    /// <summary>
+    /// The cards being dragged when they all belong to the tab that is open:
+    /// only then can they be dropped in another place of the bar. Files from
+    /// Explorer are left to <see cref="MediaPanel_DragOver"/>.
+    /// </summary>
+    private IReadOnlyList<MediaItem>? MediaReorderDrag(DragEventArgs e) =>
+        DataContext is MainViewModel vm
+        && DraggedMediaList(e) is { Count: > 0 } media
+        && media.All(m => string.Equals(m.Category, vm.SelectedMediaTab, StringComparison.OrdinalIgnoreCase))
+            ? media
+            : null;
+
+    private void MediaScroll_DragOver(object sender, DragEventArgs e)
+    {
+        if (MediaReorderDrag(e) is null)
+        {
+            _mediaDragAdorner?.Update(null, null);
+            return;
+        }
+
+        e.Handled = true;
+        e.Effects = DragDropEffects.Move;
+        var pointer = e.GetPosition(MediaScroll);
+        _mediaDragAdorner?.Update(pointer, MediaDropGap(e)?.Bar);
+
+        // Near the top or bottom edge the bar scrolls, so a card can be carried
+        // to a place that is not in sight.
+        const double edge = 28;
+        if (pointer.Y < edge)
+            MediaScroll.ScrollToVerticalOffset(MediaScroll.VerticalOffset - 10);
+        else if (pointer.Y > MediaScroll.ActualHeight - edge)
+            MediaScroll.ScrollToVerticalOffset(MediaScroll.VerticalOffset + 10);
+    }
+
+    private void MediaScroll_DragLeave(object sender, DragEventArgs e) =>
+        _mediaDragAdorner?.Update(null, null);
+
+    private void MediaScroll_Drop(object sender, DragEventArgs e)
+    {
+        _mediaDragAdorner?.Update(null, null);
+        if (MediaReorderDrag(e) is not { } media)
+            return;
+
+        e.Handled = true;
+        if (DataContext is MainViewModel vm && MediaDropGap(e) is { } gap)
+            vm.MoveMediaWithinTab(media, gap.Index);
+    }
+
+    /// <summary>
+    /// The gap the dragged cards would fall into: before the card under the
+    /// pointer on its left half, after it on the right half, after the last
+    /// card on empty space. Also where to draw the bar that marks it, in the
+    /// bar's scroll viewer coordinates.
+    /// </summary>
+    private (int Index, Rect Bar)? MediaDropGap(DragEventArgs e)
+    {
+        var count = MediaCards.Items.Count;
+        if (count == 0)
+            return null;
+
+        var index = count - 1;
+        var after = true;
+        if (e.OriginalSource is DependencyObject source
+            && ItemsControl.ContainerFromElement(MediaCards, source) is FrameworkElement hovered)
+        {
+            index = MediaCards.ItemContainerGenerator.IndexFromContainer(hovered);
+            after = e.GetPosition(hovered).X > hovered.ActualWidth / 2;
+        }
+
+        if (index < 0 || MediaCards.ItemContainerGenerator.ContainerFromIndex(index) is not FrameworkElement container)
+            return null;
+
+        // The cards carry a 6 px side margin, so the edge of the container is
+        // the middle of the gap between two cards.
+        var topLeft = container.TranslatePoint(new Point(0, 0), MediaScroll);
+        var x = after ? topLeft.X + container.ActualWidth : topLeft.X;
+        var bar = new Rect(x - 2, topLeft.Y + 4, 4, Math.Max(0, container.ActualHeight - 8));
+        return (after ? index + 1 : index, bar);
     }
 
     /// <summary>Ctrl+A, Supr and Esc on the bar, once the focus is on one of its cards (or its empty space).</summary>
@@ -768,6 +957,39 @@ public partial class MainWindow : Window, Views.ISettingsHost
     /// (or did not notice).
     /// </summary>
     private void Transitions_Click(object sender, RoutedEventArgs e) => OpenTransitions(this);
+
+    private Views.MultiviewWindow? _multiview;
+
+    /// <summary>
+    /// Ver → Multivista and the ⧉ of the box (tanda 10): one window with the
+    /// congregation's screen, the stage and the stream. A second request
+    /// brings the open one forward.
+    /// </summary>
+    private void OpenMultiview(MainViewModel vm)
+    {
+        if (_settings is null)
+            return;
+
+        if (_multiview is { } open)
+        {
+            if (open.WindowState == WindowState.Minimized)
+                open.WindowState = WindowState.Normal;
+            open.Activate();
+            return;
+        }
+
+        if (_settings is null)
+            return;
+
+        _multiview = new Views.MultiviewWindow(_settings.Store) { Owner = this, DataContext = vm };
+        _multiview.Closed += (_, _) =>
+        {
+            _multiview = null;
+            vm.IsMultiviewOpen = false;
+        };
+        vm.IsMultiviewOpen = true;
+        _multiview.Show();
+    }
 
     /// <summary>Opens the transitions window over <paramref name="owner"/> (the menu and the Ajustes window share it).</summary>
     internal void OpenTransitions(Window owner)
@@ -1311,6 +1533,17 @@ public partial class MainWindow : Window, Views.ISettingsHost
     private void SlideCard_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         _slideDragItem = (sender as FrameworkElement)?.DataContext as SlideItemViewModel;
+
+        // «Ver antes de proyectar»: the second click of a double click projects.
+        if (e.ClickCount == 2 && _slideDragItem is { } twice
+            && DataContext is MainViewModel vm && vm.ConfirmSlide(twice))
+        {
+            _slideDragItem = null;
+            _slideDragStart = null;
+            e.Handled = true;
+            return;
+        }
+
         _slideDragStart = e.GetPosition(this);
     }
 
@@ -1371,14 +1604,32 @@ public partial class MainWindow : Window, Views.ISettingsHost
     private void SongBackgroundButton_Click(object sender, RoutedEventArgs e)
     {
         if (DataContext is MainViewModel vm && sender is FrameworkElement anchor)
-            OpenRows(anchor, LibraryMenus.SongBackground(vm));
+            OpenRows(anchor, LibraryMenus.SongBackground(vm, () =>
+            {
+                if (vm.SongForBackground is not { } song)
+                    return;
+                var forWhat = song.IsSermon ? $"el sermón «{song.Title}»" : $"la canción «{song.Title}»";
+                if (PickFill(forWhat, vm.SongFill, vm.SongTextColor) is { } fill)
+                    vm.SetSongFill(fill);
+            }));
     }
 
     /// <summary>The button «🖼 Biblia: …» over the slides: the Bible's own background.</summary>
     private void BibleBackgroundButton_Click(object sender, RoutedEventArgs e)
     {
         if (DataContext is MainViewModel vm && sender is FrameworkElement anchor)
-            OpenRows(anchor, LibraryMenus.BibleBackground(vm));
+            OpenRows(anchor, LibraryMenus.BibleBackground(vm, () =>
+            {
+                if (PickFill("la Biblia", vm.BibleFill, vm.BibleTextColor) is { } fill)
+                    vm.SetBibleFill(fill);
+            }));
+    }
+
+    /// <summary>The colour or gradient picker; null when it was closed without choosing.</summary>
+    private Core.Themes.BackgroundFill? PickFill(string forWhat, Core.Themes.BackgroundFill? current, string? textColor)
+    {
+        var window = new Views.BackgroundFillWindow(forWhat, current, textColor) { Owner = this };
+        return window.ShowDialog() == true ? window.Fill : null;
     }
 
     private void GridHeader_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -1413,6 +1664,36 @@ public partial class MainWindow : Window, Views.ISettingsHost
         BibleGridTools.Margin = new Thickness(0, dock == Dock.Bottom ? 6 : 0, 0, 0);
     }
 
+    /// <summary>The little box with a background's picture in the «choose a background» menus.</summary>
+    internal static FrameworkElement ChoiceThumbnail(Image picture, bool isVideo)
+    {
+        var content = new Grid { ClipToBounds = true };
+        content.Children.Add(picture);
+        if (isVideo)
+        {
+            // A video shows one still frame: the mark tells it apart from a picture.
+            content.Children.Add(new Border
+            {
+                Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(170, 0, 0, 0)),
+                CornerRadius = new CornerRadius(2),
+                Padding = new Thickness(3, 0, 3, 0),
+                Margin = new Thickness(2),
+                HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Bottom,
+                Child = new TextBlock { Text = "▶", FontSize = 9, Foreground = System.Windows.Media.Brushes.White },
+            });
+        }
+
+        return new Border
+        {
+            Width = 80,
+            Height = 45,
+            Margin = new Thickness(0, 2, 8, 2),
+            Background = System.Windows.Media.Brushes.Black,
+            Child = content,
+        };
+    }
+
     /// <summary>«Elegir…» of a name plate: the rows of <see cref="NamePlateMenus.Image"/>.</summary>
     private void ChooseNamePlateImage_Click(object sender, RoutedEventArgs e)
     {
@@ -1423,10 +1704,87 @@ public partial class MainWindow : Window, Views.ISettingsHost
     /// <summary>Double click on a saved name plate: it goes on the screen.</summary>
     private void SavedPlatesList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
-        if (DataContext is MainViewModel vm
-            && e.OriginalSource is DependencyObject source
-            && ItemsControl.ContainerFromElement(SavedPlatesList, source) is ListBoxItem { DataContext: EcclesiaCast.Core.Presentation.NamePlate plate })
+        if (DataContext is MainViewModel vm && SavedPlateUnder(e.OriginalSource) is { } plate)
             vm.ShowSavedNamePlateCommand.Execute(plate);
+    }
+
+    /// <summary>
+    /// The saved plate under the mouse; null off the list's rows and on their
+    /// buttons (two quick clicks on ✏ must not put the plate on the screen).
+    /// </summary>
+    private EcclesiaCast.Core.Presentation.NamePlate? SavedPlateUnder(object source)
+    {
+        for (var node = source as DependencyObject; node is not null && node != SavedPlatesList; node = ParentOf(node))
+        {
+            if (node is System.Windows.Controls.Primitives.ButtonBase or System.Windows.Controls.Primitives.ScrollBar)
+                return null;
+            if (node is ListBoxItem { DataContext: EcclesiaCast.Core.Presentation.NamePlate plate })
+                return plate;
+        }
+
+        return null;
+
+        static DependencyObject? ParentOf(DependencyObject node) =>
+            node is System.Windows.Media.Visual
+                ? System.Windows.Media.VisualTreeHelper.GetParent(node)
+                : LogicalTreeHelper.GetParent(node);
+    }
+
+    // ── Ordenar las placas arrastrando ───────────────────────────
+
+    private Point? _plateDragStart;
+    private EcclesiaCast.Core.Presentation.NamePlate? _plateDragItem;
+
+    private void SavedPlatesList_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        _plateDragItem = SavedPlateUnder(e.OriginalSource);
+        _plateDragStart = _plateDragItem is null ? null : e.GetPosition(this);
+    }
+
+    private void SavedPlatesList_PreviewMouseMove(object sender, MouseEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed)
+        {
+            _plateDragStart = null;
+            return;
+        }
+
+        if (_plateDragStart is not Point start || _plateDragItem is not { } plate)
+            return;
+
+        var moved = e.GetPosition(this) - start;
+        if (Math.Abs(moved.X) < SystemParameters.MinimumHorizontalDragDistance * 2
+            && Math.Abs(moved.Y) < SystemParameters.MinimumVerticalDragDistance * 2)
+            return;
+
+        _plateDragStart = null;
+        DragDrop.DoDragDrop(SavedPlatesList,
+            new DataObject(typeof(EcclesiaCast.Core.Presentation.NamePlate), plate), DragDropEffects.Move);
+    }
+
+    private void SavedPlatesList_DragOver(object sender, DragEventArgs e)
+    {
+        e.Effects = e.Data.GetDataPresent(typeof(EcclesiaCast.Core.Presentation.NamePlate))
+            ? DragDropEffects.Move
+            : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    /// <summary>Dropped on a plate it takes its place; below the last one it goes to the end.</summary>
+    private void SavedPlatesList_Drop(object sender, DragEventArgs e)
+    {
+        e.Handled = true;
+        if (DataContext is not MainViewModel vm
+            || e.Data.GetData(typeof(EcclesiaCast.Core.Presentation.NamePlate)) is not EcclesiaCast.Core.Presentation.NamePlate plate)
+            return;
+
+        var target = e.OriginalSource is DependencyObject source
+            ? ItemsControl.ContainerFromElement(SavedPlatesList, source) as ListBoxItem
+            : null;
+        var index = target?.DataContext is EcclesiaCast.Core.Presentation.NamePlate over
+            ? vm.SavedNamePlates.IndexOf(over)
+            : vm.SavedNamePlates.Count - 1;
+        vm.MoveSavedNamePlate(plate, index);
     }
 
     /// <summary>Two quick blinks of the lock, to show where it is.</summary>
@@ -1472,6 +1830,53 @@ public partial class MainWindow : Window, Views.ISettingsHost
             if (SlideGrid.ItemContainerGenerator.ContainerFromItem(slide) is FrameworkElement card)
                 card.BringIntoView();
         }, System.Windows.Threading.DispatcherPriority.Loaded);
+
+    /// <summary>
+    /// After moving, duplicating or deleting a slide the grid is built again:
+    /// the card moved (or the one beside the deleted one) is brought into
+    /// sight and takes the keyboard focus, so Supr, Enter or another drag go
+    /// on from there instead of from the first slide.
+    /// </summary>
+    private void FocusSlideCard(SlideItemViewModel slide) =>
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (SlideGrid.ItemContainerGenerator.ContainerFromItem(slide) is not FrameworkElement container)
+                return;
+
+            container.BringIntoView();
+            if (FindCardButton(container) is { } card)
+                card.Focus();
+        }, System.Windows.Threading.DispatcherPriority.Loaded);
+
+    private static System.Windows.Controls.Button? FindCardButton(DependencyObject parent)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is System.Windows.Controls.Button { DataContext: SlideItemViewModel } button)
+                return button;
+            if (FindCardButton(child) is { } found)
+                return found;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Supr on a card of a song or a sermon deletes that slide. Only from the
+    /// card itself: while typing in a box the key never reaches here, and a
+    /// verse or a page has nothing to delete.
+    /// </summary>
+    private void SlidesScroll_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Delete || Keyboard.Modifiers != ModifierKeys.None || e.IsRepeat
+            || DataContext is not MainViewModel vm
+            || e.OriginalSource is not System.Windows.Controls.Button { DataContext: SlideItemViewModel slide })
+            return;
+
+        if (vm.DeleteSlideWithKey(slide))
+            e.Handled = true;
+    }
 
     private static SlideItemViewModel? DraggedSlide(DragEventArgs e) =>
         e.Data.GetData(typeof(SlideItemViewModel)) as SlideItemViewModel;
@@ -1546,6 +1951,22 @@ public partial class MainWindow : Window, Views.ISettingsHost
             e.Handled = true;
     }
 
+    /// <summary>«➕ Diapositiva»: a song asks for the words, a sermon for the format.</summary>
+    private void NewSlideButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel vm)
+            return;
+
+        if (vm.SelectedSong is not { IsSermon: true })
+        {
+            vm.NewSlideCommand.Execute(null);
+            return;
+        }
+
+        if (sender is FrameworkElement anchor)
+            OpenRows(anchor, SlideMenus.SermonFormats(vm, null));
+    }
+
     private void ScrollSlideIntoView(int index)
     {
         if (index < 0)
@@ -1559,6 +1980,74 @@ public partial class MainWindow : Window, Views.ISettingsHost
         }, DispatcherPriority.Background);
     }
 
+    /// <summary>The same double click on the verse buttons of the Bible.</summary>
+    private void VerseButton_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ClickCount == 2
+            && DataContext is MainViewModel vm
+            && sender is FrameworkElement { DataContext: VerseOption verse }
+            && vm.ConfirmVerse(verse))
+            e.Handled = true;
+    }
+
+    // ── Ver antes de proyectar ───────────────────────────────────
+
+    /// <summary>
+    /// Turned on (menu or box under the slides) with the PREVIEW out of sight:
+    /// without it the option shows nothing, so the operator is asked.
+    /// </summary>
+    private void PreviewFirst_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel { PreviewBeforeProject: true } vm)
+            return;
+
+        // Merged, it is a tab that is not on show; split, its box can be showing the stage or the stream.
+        var split = _layout.OutputSplit;
+        var hidden = split ? !vm.PreviewIsNext : vm.MergedTab != 1;
+        if (!hidden)
+            return;
+
+        var question = new Views.ChoiceWindow(
+            "Ver antes de proyectar",
+            split
+                ? $"El PREVIEW está mostrando {(vm.PreviewShowsBroadcast ? "la transmisión" : "el escenario")}, así que no vas a ver las diapositivas antes de proyectarlas. ¿Querés mostrarlas?"
+                : "El PREVIEW está escondido: comparte el recuadro con LIVE. ¿Querés mostrarlo? Quedan separados en dos recuadros y se ven a la vez (se vuelve atrás en Ver → Separar el PREVIEW del LIVE).",
+            [split ? "Sí, mostrar las diapositivas" : "Sí, mostrar el PREVIEW", "No, dejarlo como está"])
+        {
+            Owner = this,
+        };
+        if (question.ShowDialog() != true || question.Chosen != 0)
+            return;
+
+        vm.SplitPreviewMode = 0;
+        if (!split)
+            ChangeLayout(() => _layout.OutputSplit = true);
+    }
+
+    /// <summary>
+    /// Enter, with «Ver antes de proyectar» on: projects what the PREVIEW
+    /// shows. Only from the slides themselves; in a box, a list or on any other
+    /// button, Enter keeps doing what it does there.
+    /// </summary>
+    private bool ConfirmPreviewWithEnter(KeyEventArgs e, MainViewModel vm)
+    {
+        if (!vm.PreviewBeforeProject || Keyboard.Modifiers != ModifierKeys.None || e.IsRepeat)
+            return false;
+
+        return e.OriginalSource switch
+        {
+            // On the marked card, or on the one the focus was left on after projecting it.
+            System.Windows.Controls.Button { DataContext: SlideItemViewModel card } =>
+                card.IsLive ? vm.ConfirmPreviewedSlide() : vm.ConfirmSlide(card),
+            System.Windows.Controls.Button { DataContext: VerseOption verse } => vm.ConfirmVerse(verse),
+            // On the card of the picture or video waiting on the PREVIEW.
+            System.Windows.Controls.Button { DataContext: MediaItem media } => vm.ConfirmMedia(media),
+            var source when ReferenceEquals(source, this) || ReferenceEquals(source, SlidesScroll) =>
+                vm.ConfirmPreviewedSlide(),
+            _ => false,
+        };
+    }
+
     // Arrow keys must be intercepted before WPF's directional focus
     // navigation consumes them (it moves focus between slide cards and
     // the event never reaches the window's input bindings).
@@ -1566,11 +2055,50 @@ public partial class MainWindow : Window, Views.ISettingsHost
     {
         base.OnPreviewKeyDown(e);
 
-        if (e.Handled || (e.Key != Key.Left && e.Key != Key.Right))
+        // The keys the operator gave to actions (Ajustes → Atajos). They can
+        // never be one the program already uses, so they go first; not while
+        // the web page has the keyboard, and a held key does not repeat them.
+        if (!e.Handled && !e.IsRepeat && !WebHasKeyboard
+            && DataContext is MainViewModel shortcutVm
+            && Services.ShortcutKeys.Gesture(e) is { } gesture
+            && shortcutVm.RunShortcut(gesture))
+        {
+            e.Handled = true;
+            return;
+        }
+
+        if (!e.Handled && e.Key == Key.Enter && DataContext is MainViewModel enterVm
+            && ConfirmPreviewWithEnter(e, enterVm))
+        {
+            e.Handled = true;
+            return;
+        }
+
+        if (e.Handled || e.Key is not (Key.Left or Key.Right or Key.Up or Key.Down))
             return;
 
         if (DataContext is not MainViewModel vm)
             return;
+
+        // En la lectura de la Biblia (una fila por versículo) ↑ y ↓ también
+        // cambian de versículo. Se dejan en paz cuando están moviendo algo:
+        // una lista, un desplegable, un cuadro.
+        if (e.Key is Key.Up or Key.Down)
+        {
+            if (!vm.IsBibleReading || Keyboard.Modifiers != ModifierKeys.None || WebHasKeyboard
+                || e.OriginalSource is TextBox or System.Windows.Controls.Primitives.Selector
+                    or System.Windows.Controls.Primitives.TextBoxBase or ListBoxItem or ComboBoxItem
+                    or TreeViewItem or Slider)
+                return;
+
+            if (BibleCenterRules.ArrowStep(e.Key.ToString(), vm.IsBibleReading) is int step)
+            {
+                vm.Navigate(step, e.IsRepeat);
+                e.Handled = true;
+            }
+
+            return;
+        }
 
         // When the arrows belong to a box or the web page is SlideArrows'.
         if (!SlideArrows.MoveSlides(

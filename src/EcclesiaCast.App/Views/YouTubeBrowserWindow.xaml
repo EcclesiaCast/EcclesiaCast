@@ -13,6 +13,12 @@
                 BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="10,8">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <!-- Arranca sin sonido (tanda Q de la 1.6.1): buscar no tiene que sonar
+                         encima de lo que se proyecta. Un clic lo prende. -->
+                    <Button x:Name="SoundButton" Content="🔇 Sin sonido" Style="{StaticResource DarkButton}"
+                            Click="Sound_Click" Padding="14,7" Margin="0,0,8,0" FontWeight="SemiBold"
+                            AutomationProperties.Name="Sonido de la ventana de YouTube"
+                            ToolTip="La ventana de YouTube está sin sonido, para que no suene encima de lo que se proyecta. Clic: escucharla."/>
                     <Button Content="➕ Agregar este video" Style="{StaticResource AccentButton}"
                             Click="AddCurrent_Click" Padding="14,7"
                             ToolTip="Agrega el video que estás viendo a la pestaña YouTube"/>

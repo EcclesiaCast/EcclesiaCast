@@ -37,8 +37,15 @@ public class LibraryFromDotNet8Tests : IDisposable
         using (var db = new AppDbContext(path))
         {
             // What came after 1.4.0 (the song's own background and the verse
-            // split, both in 1.5.0); nothing EF Core 10 made up on its own.
-            Assert.Equal(["20261119051117_AddSongBackground", "20261126031240_AddVerseSplit"],
+            // split, in 1.5.0; transitions, sermons, gradients, fills and the
+            // order of the media, in 1.6.x); nothing EF Core 10 made up on its own.
+            Assert.Equal(
+                [
+                    "20261119051117_AddSongBackground", "20261126031240_AddVerseSplit",
+                    "20261130194418_AddEnterExitTransitions", "20261207144455_AddSermons",
+                    "20261210232628_AddThemeGradientAndDesign", "20261211145040_AddSongBackgroundFill",
+                    "20261211153640_AddMediaSortOrder",
+                ],
                 db.Database.GetPendingMigrations());
             Assert.False(db.Database.HasPendingModelChanges());
             db.Database.Migrate();

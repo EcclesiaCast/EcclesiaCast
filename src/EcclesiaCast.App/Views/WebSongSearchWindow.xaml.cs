@@ -2,6 +2,8 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Threading;
 using EcclesiaCast.App.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -39,6 +41,8 @@ public partial class WebSongSearchWindow : Window
             QueryBox.Focus();
             QueryBox.SelectAll();
         };
+        _viewModel.ImportedBanner += ShowImportedBanner;
+        _viewModel.BannerCleared += () => HideBanner(null, EventArgs.Empty);
 
         Loaded += (_, _) =>
         {
@@ -66,6 +70,9 @@ public partial class WebSongSearchWindow : Window
     {
         SearchStatusText.Text = _viewModel.SearchStatus;
         StatusText.Text = _viewModel.Status;
+        StatusText.Foreground = _viewModel.StatusIsGood
+            ? new SolidColorBrush(Color.FromRgb(0x4C, 0xC3, 0x8A))
+            : (Brush)FindResource("MutedBrush");
         PreviewInfoText.Text = _viewModel.PreviewInfo;
         ImportButton.IsEnabled = _viewModel.CanImport;
         SourceLink.Visibility = _viewModel.SourceLinkVisible ? Visibility.Visible : Visibility.Collapsed;
@@ -111,6 +118,25 @@ public partial class WebSongSearchWindow : Window
     {
         if (!_filling)
             _viewModel.PreviewEdited(TitleBox.Text, ArtistBox.Text, LyricsBox.Text);
+    }
+
+    private readonly DispatcherTimer _bannerTimer = new() { Interval = TimeSpan.FromSeconds(2.5) };
+
+    /// <summary>A big, short-lived confirmation in the middle of the preview: the line at the bottom alone went unnoticed.</summary>
+    private void ShowImportedBanner(string text)
+    {
+        ImportedBannerText.Text = text;
+        ImportedBanner.Visibility = Visibility.Visible;
+        _bannerTimer.Tick -= HideBanner;
+        _bannerTimer.Tick += HideBanner;
+        _bannerTimer.Stop();
+        _bannerTimer.Start();
+    }
+
+    private void HideBanner(object? sender, EventArgs e)
+    {
+        _bannerTimer.Stop();
+        ImportedBanner.Visibility = Visibility.Collapsed;
     }
 
     private void OpenSource_Click(object sender, RoutedEventArgs e)

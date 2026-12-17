@@ -27,6 +27,10 @@ public partial class YouTubeBrowserWindow : Window
         {
             var environment = await WebViewProfile.GetEnvironmentAsync();
             await Browser.EnsureCoreWebView2Async(environment);
+            // Silent from the start (tanda Q de la 1.6.1): searching must not
+            // play over what is on the screen. The button at the top turns it on.
+            Browser.CoreWebView2.IsMuted = true;
+            ShowSound();
             Browser.CoreWebView2.Navigate("https://www.youtube.com/");
         }
         catch (Exception ex)
@@ -50,6 +54,24 @@ public partial class YouTubeBrowserWindow : Window
     {
         if (Browser.CanGoForward)
             Browser.GoForward();
+    }
+
+    private void Sound_Click(object sender, RoutedEventArgs e)
+    {
+        if (Browser.CoreWebView2 is not { } core)
+            return;
+
+        core.IsMuted = !core.IsMuted;
+        ShowSound();
+    }
+
+    private void ShowSound()
+    {
+        var muted = Browser.CoreWebView2?.IsMuted ?? true;
+        SoundButton.Content = muted ? "🔇 Sin sonido" : "🔊 Con sonido";
+        SoundButton.ToolTip = muted
+            ? "La ventana de YouTube está sin sonido, para que no suene encima de lo que se proyecta. Clic: escucharla."
+            : "La ventana de YouTube suena. Clic: silenciarla.";
     }
 
     private void Home_Click(object sender, RoutedEventArgs e) =>

@@ -162,10 +162,13 @@ public static class DatabaseBackup
     /// </summary>
     public static void StageRestore(string file, string dbPath)
     {
-        var pending = dbPath + PendingSuffix;
+        var pending = PendingPath(dbPath);
         Delete(pending);
         File.Copy(file, pending);
     }
+
+    /// <summary>Where a staged restore waits for the next start.</summary>
+    public static string PendingPath(string dbPath) => dbPath + PendingSuffix;
 
     /// <summary>
     /// Swaps in a staged restore. Called at startup, before anything opens the

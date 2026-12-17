@@ -2,12 +2,13 @@ using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Data;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
 /// <summary>The programs songs can be brought over from.</summary>
-public enum SongImportSource { ProPresenter, EasyWorship, Holyrics }
+public enum SongImportSource { ProPresenter, EasyWorship, Holyrics, PowerPoint }
 
 /// <summary>One song to bring over; <paramref name="Path"/> is its file, when it has one.</summary>
 public sealed record SongImportItem(string Label, string? Path, Func<Song> Load);
@@ -21,6 +22,14 @@ public sealed partial class SongLibraryRow(
     bool single = false)
     : ObservableObject
 {
+    /// <summary>The song as it came out, for the eye button; null when the row has none to show.</summary>
+    public Song? Preview { get; init; }
+
+    public bool HasPreview => Preview is not null;
+
+    /// <summary>A row with no song (a presentation without text) says why, but cannot be ticked.</summary>
+    public bool CanSelect => songCount > 0;
+
     public string Name => single ? title : cloudOnlyCount > 0
         ? $"{title}  ·  {songCount} canción(es)  ·  ☁ {cloudOnlyCount} sin descargar"
         : $"{title}  ·  {songCount} canción(es)";
@@ -59,12 +68,14 @@ public sealed partial class SongImportViewModel : ObservableObject
         [SongImportSource.ProPresenter] = [],
         [SongImportSource.EasyWorship] = [],
         [SongImportSource.Holyrics] = [],
+        [SongImportSource.PowerPoint] = [],
     };
     private readonly Dictionary<SongImportSource, string> _roots = new()
     {
         [SongImportSource.ProPresenter] = string.Empty,
         [SongImportSource.EasyWorship] = string.Empty,
         [SongImportSource.Holyrics] = string.Empty,
+        [SongImportSource.PowerPoint] = string.Empty,
     };
 
     /// <summary>Why the last Holyrics file could not be read; empty when it could.</summary>
@@ -106,12 +117,19 @@ public sealed partial class SongImportViewModel : ObservableObject
     {
         SongImportSource.ProPresenter => "ProPresenter",
         SongImportSource.EasyWorship => "EasyWorship",
-        _ => "Holyrics",
+        SongImportSource.Holyrics => "Holyrics",
+        _ => "PowerPoint",
     };
 
     /// <summary>The heading above the list.</summary>
     public string ListTitle =>
-        Source == SongImportSource.Holyrics ? "CANCIONES ENCONTRADAS" : "BIBLIOTECAS ENCONTRADAS";
+        IsFromFiles ? "CANCIONES ENCONTRADAS" : "BIBLIOTECAS ENCONTRADAS";
+
+    /// <summary>The PowerPoint choice has its own panel, to open presentations, and no «Elegir carpeta…».</summary>
+    public bool IsPowerPoint => Source == SongImportSource.PowerPoint;
+
+    /// <summary>Holyrics and PowerPoint list songs from files the operator picks, one row each.</summary>
+    public bool IsFromFiles => IsHolyrics || IsPowerPoint;
 
     [ObservableProperty]
     private string _headerText = "Buscando…";
@@ -266,6 +284,10 @@ public sealed partial class SongImportViewModel : ObservableObject
         {
             ShowHolyrics(total);
         }
+        else if (Source == SongImportSource.PowerPoint)
+        {
+            ShowPowerPoint(total);
+        }
         else if (Rows.Count == 0)
         {
             HeaderText = $"No encontré {SourceName} en esta computadora.";
@@ -291,6 +313,94 @@ public sealed partial class SongImportViewModel : ObservableObject
             ? "Si tus canciones están en otro lado (un disco externo, una copia), elegí la carpeta a mano"
             : "Si tus canciones están en otro lado (una copia, otra computadora), elegí la carpeta que tiene Songs.db y SongWords.db";
         ShowCloudWarning();
+    }
+
+    /// <summary>What the window says for PowerPoint: the songs read, or how to pick the presentations.</summary>
+    private void ShowPowerPoint(int total)
+    {
+        if (Rows.Count == 0)
+        {
+            HeaderText = Textos.Canciones_Importar_PowerPoint_Elegi;
+            RootText = Textos.Canciones_Importar_PowerPoint_Como;
+        }
+        else
+        {
+            HeaderText = total > 0
+                ? string.Format(Textos.Canciones_Importar_PowerPoint_Encontre, total)
+                : Textos.Canciones_Importar_PowerPoint_SinLetra;
+            RootText = _roots[SongImportSource.PowerPoint];
+        }
+
+        CanImport = total > 0;
+    }
+
+    /// <summary>The dialog that asks for the presentations with the songs (several at once).</summary>
+    public static OpenFileRequest PowerPointFilesRequest() => new(
+        Textos.Canciones_Importar_PowerPoint_Dialogo,
+        [
+            new FileFilter(
+                Textos.Canciones_Importar_PowerPoint_Filtro,
+                [.. PowerPointSongImporter.OpenXmlExtensions.Concat(PowerPointSongImporter.OldExtensions).Select(e => "*" + e)]),
+        ]);
+
+    /// <summary>
+    /// Reads the chosen presentations and lists one song for each, so the
+    /// operator can look at them before importing. The ones that gave no song
+    /// stay in the list too, saying why, so none goes missing in silence.
+    /// </summary>
+    public async Task ReadPowerPointFilesAsync(IReadOnlyList<string> chosen)
+    {
+        if (IsImporting || chosen.Count == 0)
+            return;
+
+        var paths = chosen.Order(StringComparer.CurrentCultureIgnoreCase).ToList();
+        IsImporting = true;
+        ProgressText = paths.Count == 1
+            ? Textos.Canciones_Importar_PowerPoint_Leyendo
+            : string.Format(Textos.Canciones_Importar_PowerPoint_LeyendoVarias, paths.Count);
+        ProgressIndeterminate = true;
+
+        try
+        {
+            // Off the screen's thread: PowerPoint, needed for the old .ppt, is slow to answer.
+            var found = await Task.Run(() => PowerPointSongReader.Read(paths));
+
+            _rows[SongImportSource.PowerPoint].Clear();
+            _rows[SongImportSource.PowerPoint].AddRange(found.Select(PowerPointRow));
+            _roots[SongImportSource.PowerPoint] = paths.Count == 1
+                ? paths[0]
+                : string.Format(Textos.Canciones_Importar_PowerPoint_Varias, paths.Count);
+            Log.Information("PowerPoint: {Count} presentaciones, {Songs} con letra",
+                found.Count, Total(SongImportSource.PowerPoint));
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "No se pudieron leer las presentaciones");
+            Notice.Show(Textos.Canciones_Importar_PowerPoint_ErrorTexto,
+                Textos.Canciones_Importar_PowerPoint_ErrorTitulo, NoticeKind.Warning);
+        }
+        finally
+        {
+            IsImporting = false;
+        }
+
+        ShowSource();
+    }
+
+    private static SongLibraryRow PowerPointRow(PowerPointSong found)
+    {
+        var file = Path.GetFileName(found.Path);
+        if (found.Song is not { Sections.Count: > 0 } song)
+            return new SongLibraryRow(file, found.Problem ?? Textos.Canciones_Importar_PowerPoint_SinTexto, 0, 0, () => [], single: true);
+
+        var title = song.Artist.Length > 0 ? $"{song.Title}  ·  {song.Artist}" : song.Title;
+        return new SongLibraryRow(
+            title, string.Format(Textos.Canciones_Importar_PowerPoint_Detalle, file, song.Sections.Count), 1, 0,
+            () => [new SongImportItem(song.Title, found.Path, () => song)],
+            single: true)
+        {
+            Preview = song,
+        };
     }
 
     /// <summary>What the window says for Holyrics: the songs read, or how to get them.</summary>
@@ -500,7 +610,7 @@ public sealed partial class SongImportViewModel : ObservableObject
         var chosen = Rows.Where(r => r.Selected).ToList();
         if (chosen.Count == 0)
         {
-            Notice.Show(Source == SongImportSource.Holyrics
+            Notice.Show(IsFromFiles
                 ? "Marcá al menos una canción."
                 : "Marcá al menos una biblioteca.");
             return false;

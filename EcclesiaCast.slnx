@@ -15,5 +15,6 @@
     <Project Path="tests/EcclesiaCast.RenderBench.Wpf/EcclesiaCast.RenderBench.Wpf.csproj" />
     <Project Path="tests/EcclesiaCast.RenderCompare/EcclesiaCast.RenderCompare.csproj" />
     <Project Path="tests/EcclesiaCast.ScreenBench.Wpf/EcclesiaCast.ScreenBench.Wpf.csproj" />
+    <Project Path="tests/EcclesiaCast.Ui.Tests/EcclesiaCast.Ui.Tests.csproj" />
   </Folder>
 </Solution>

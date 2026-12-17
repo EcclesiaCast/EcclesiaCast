@@ -16,6 +16,7 @@
   <ItemGroup>
     <Using Include="EcclesiaCast.Presentation.Platform" />
     <Using Include="EcclesiaCast.Presentation.Services" />
+    <Using Include="EcclesiaCast.Presentation.Strings" />
   </ItemGroup>
 
   <ItemGroup>

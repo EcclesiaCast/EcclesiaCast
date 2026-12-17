@@ -10,7 +10,10 @@ public class NamePlateStyleTests
         var styles = NamePlateStyleList.Parse(null);
 
         Assert.Equal(NamePlateStyle.Presets, styles);
-        Assert.Equal(["Clásica", "Moderna", "Noticias", "Vidrio", "Mínima", "Centrada"], styles.Select(s => s.Name));
+        Assert.Equal(
+            ["Clásica", "Moderna", "Noticias", "Vidrio", "Mínima", "Centrada", "Foto y degradé", "Bloques",
+             "Tarjeta con foto", "Evento", "Mensaje de hoy", "Canción", "Redes con QR", "Elegante"],
+            styles.Select(s => s.Name));
         Assert.Equal(styles.Count, styles.Select(s => s.Name).Distinct().Count());
     }
 
@@ -20,14 +23,24 @@ public class NamePlateStyleTests
         var mine = NamePlateStyle.Classic with
         {
             Name = "Prédica", AccentColor = "#E8B931", Enter = NamePlateAnimation.Wipe, Exit = NamePlateExit.Slide,
-            Target = NamePlateTarget.StreamOnly, Width = 900, Align = NamePlateAlign.Right,
+            Width = 900, Align = NamePlateAlign.Right,
         };
 
         var back = NamePlateStyleList.Parse(NamePlateStyleList.ToSetting([mine, NamePlateStyle.Classic]));
 
         Assert.Equal([mine, NamePlateStyle.Classic], back);
-        Assert.False(back[0].OnProjector);
-        Assert.True(back[0].OnStream);
+    }
+
+    [Fact]
+    public void The_styles_that_were_stream_only_are_found_once()
+    {
+        const string old = """[{"Name":"Prédica","Target":1},{"Name":"Alabanza","Target":0},{"Name":"Sala","Target":2}]""";
+
+        Assert.Equal(["Prédica"], NamePlateStyleList.StreamOnlyNames(old));
+        // Saved again, the old value is gone.
+        Assert.Empty(NamePlateStyleList.StreamOnlyNames(NamePlateStyleList.ToSetting(NamePlateStyleList.Parse(old))));
+        Assert.Empty(NamePlateStyleList.StreamOnlyNames("no es json"));
+        Assert.Empty(NamePlateStyleList.StreamOnlyNames(null));
     }
 
     [Fact]

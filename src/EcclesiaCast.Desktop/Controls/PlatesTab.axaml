@@ -142,7 +142,6 @@
                    FontSize="11" Margin="12,14,12,4"/>
         <Panel Margin="12,0,12,12">
             <ListBox Name="SavedPlatesList" ItemsSource="{Binding SavedNamePlates}"
-                     SelectedItem="{Binding SelectedSavedNamePlate, Mode=TwoWay}"
                      Background="Transparent" BorderThickness="0" Padding="0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      AutomationProperties.Name="Placas guardadas">
