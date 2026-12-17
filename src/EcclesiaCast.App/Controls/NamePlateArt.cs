@@ -6,7 +6,6 @@ using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using EcclesiaCast.Core.Presentation;
-using QRCoder;
 using Serilog;
 using Path = System.Windows.Shapes.Path;
 
@@ -538,32 +537,10 @@ public static class NamePlateArt
 
         private static FrameworkElement? Qr(string link)
         {
-            if (string.IsNullOrWhiteSpace(link))
-                return null;
-
-            try
-            {
-                using var generator = new QRCodeGenerator();
-                using var data = generator.CreateQrCode(link.Trim(), QRCodeGenerator.ECCLevel.M);
-                var modules = data.ModuleMatrix;
-                var shape = new GeometryGroup();
-                for (var y = 0; y < modules.Count; y++)
-                for (var x = 0; x < modules.Count; x++)
-                    if (modules[y][x])
-                        shape.Children.Add(new RectangleGeometry(new Rect(x, y, 1.02, 1.02)));
-
-                // Always dark on white, whatever the card's colours: it has to scan.
-                var side = modules.Count;
-                var canvas = new Canvas { Width = side, Height = side, Background = Brushes.White };
-                shape.FillRule = FillRule.Nonzero;
-                canvas.Children.Add(new Path { Fill = Fill("#141821"), Data = shape });
-                return new Viewbox { Width = 220, Height = 220, Child = canvas, VerticalAlignment = VerticalAlignment.Center };
-            }
-            catch (Exception ex)
-            {
-                Log.Warning(ex, "No se pudo armar el código QR de la placa");
-                return null;
-            }
+            var code = QrArt.Draw(link, 220);
+            if (code is not null)
+                code.VerticalAlignment = VerticalAlignment.Center;
+            return code;
         }
     }
 }

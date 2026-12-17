@@ -47,6 +47,9 @@ public sealed class SermonLook
     /// <summary>What the editor opens as soon as it is on screen (the right click on the list asks for this).</summary>
     public SermonLookStart StartWith { get; init; }
 
+    /// <summary>Set by the editor: its slides, saved or not, have an announcement with a QR code.</summary>
+    public Func<bool>? HasQrSlide { get; set; }
+
     /// <summary>The look chosen in the editor, still to be saved on «Guardar».</summary>
     public LookChoice? PendingChoice { get; set; }
 

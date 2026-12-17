@@ -318,13 +318,19 @@ public sealed partial class MainViewModel
             ? SermonSlides.CardText(slide?.MainText ?? string.Empty, over)
             : slide?.MainText ?? string.Empty;
 
+        // Nor under a countdown that goes only to the stream, while the
+        // projector keeps them. The code of an announcement goes with its words,
+        // as a picture.
+        var showText = belongs && let && OutputChannels.HasWords(onAir) && slide is not null
+                       && !(overlays && countdown is not null);
+        var qr = showText && onAir == OnAirSource.Song && _liveIsSermon
+            ? over?.TextBoxes.FirstOrDefault(b => b.Qr)?.Text
+            : null;
+
         return new RemoteOutput(
             // With a picture, a video or a web page alone on the screen the
             // words are under it: the stream does not bring them back.
-            // Nor under a countdown that goes only to the stream, while the
-            // projector keeps them.
-            ShowText: belongs && let && OutputChannels.HasWords(onAir) && slide is not null
-                      && !(overlays && countdown is not null),
+            ShowText: showText,
             MainText: streamMain,
             SecondaryText: slide?.SecondaryText ?? string.Empty,
             Caption: theme.ShowCaption ? slide?.Caption ?? string.Empty : string.Empty,
@@ -381,7 +387,8 @@ public sealed partial class MainViewModel
             // The countdown's look, and its background when it carries one.
             CountdownStyle: overlays && countdown is not null ? countdown.Style.Normalized() : null,
             CountdownBackdrop: countdownFile is null ? string.Empty : NamePlateMedia.IsVideo(countdownFile) ? "video" : "imagen",
-            CountdownBackdropKey: countdownFile is null ? string.Empty : PlateFileKey(countdownFile));
+            CountdownBackdropKey: countdownFile is null ? string.Empty : PlateFileKey(countdownFile),
+            Qr: Controls.QrArt.PngDataUri(qr));
 
         // The page asks for the picture again only when it is another file.
         static string PlateFileKey(string file) =>

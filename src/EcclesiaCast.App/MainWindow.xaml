@@ -385,6 +385,7 @@
                 <MenuItem Header="Nueva canción" Command="{Binding NewSongCommand}"/>
                 <MenuItem Header="Editar la canción elegida" Command="{Binding EditSongCommand}"/>
                 <MenuItem Header="Nueva presentación o sermón…" Command="{Binding NewSermonCommand}"/>
+                <MenuItem Header="Nuevo anuncio con QR…" Command="{Binding NewQrAnnouncementCommand}"/>
                 <Separator/>
                 <MenuItem Header="Nueva playlist" Command="{Binding NewPlaylistCommand}"/>
                 <Separator/>
@@ -850,6 +851,12 @@
                                                 Visibility="{Binding IsSermonTab, Converter={StaticResource BoolToVis}}"
                                                 Command="{Binding NewSermonCommand}"
                                                 ToolTip="Nueva presentación o sermón: le ponés un nombre y se abre el editor"/>
+                                        <Button Content="➕ QR" FontSize="11" Padding="7,4" Margin="4,0,0,0"
+                                                Style="{StaticResource DarkButton}"
+                                                AutomationProperties.Name="Nuevo anuncio con QR"
+                                                Visibility="{Binding IsSermonTab, Converter={StaticResource BoolToVis}}"
+                                                Command="{Binding NewQrAnnouncementCommand}"
+                                                ToolTip="Nuevo anuncio con QR: un título, un texto corto y un código QR grande"/>
                                         <Button Content="✏️" FontSize="11" Padding="7,4" Margin="4,0,0,0"
                                                 Style="{StaticResource DarkButton}"
                                                 Command="{Binding EditSongCommand}"
@@ -1026,6 +1033,9 @@
                                                Margin="0,0,0,8"/>
                                     <Button Content="Nueva presentación o sermón" Padding="10,6" Style="{StaticResource DarkButton}"
                                             Command="{Binding NewSermonCommand}"/>
+                                    <Button Content="Anuncio con QR" Padding="10,6" Margin="0,6,0,0"
+                                            Style="{StaticResource DarkButton}"
+                                            Command="{Binding NewQrAnnouncementCommand}"/>
                                 </StackPanel>
                                 <!-- El buscador no encontró nada -->
                                 <TextBlock Text="Nada con eso." IsHitTestVisible="False"
