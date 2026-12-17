@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EcclesiaCast · Canciones y Biblia en un solo programa, gratis</title>
-<meta name="description" content="Programa libre y gratuito para proyectar en la iglesia: letras de canciones, la Biblia en una o dos versiones, fondos con video y avisos. Para Windows, en español.">
+<title>EcclesiaCast · Programa gratis para proyectar en la iglesia</title>
+<meta name="description" content="Programa gratis y libre para proyectar en la iglesia: letras de canciones, la Biblia en una o dos versiones, fondos con video, avisos y control desde el celular. Para Windows, en español, funciona sin internet.">
 <link rel="canonical" href="https://ecclesiacast.org/">
 <meta name="theme-color" content="#0B1A33">
 <meta name="google-site-verification" content="B9b6A0eGc6BTN_kn1SrFvEAGkx9QzVlEUR5BRmTF2sQ">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_LA">
 <meta property="og:site_name" content="EcclesiaCast">
-<meta property="og:title" content="EcclesiaCast · Canciones y Biblia en un solo programa, gratis">
+<meta property="og:title" content="EcclesiaCast · Programa gratis para proyectar en la iglesia">
 <meta property="og:description" content="Programa libre para proyectar en la iglesia: canciones, la Biblia en dos versiones a la vez, fondos con video y control desde el celular. Para Windows.">
 <meta property="og:url" content="https://ecclesiacast.org/">
 <meta property="og:image" content="https://ecclesiacast.org/img/tarjeta.png">
@@ -25,6 +25,52 @@
 <link rel="preload" href="fuentes/anton.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="estilos.css">
 <script>document.documentElement.classList.add('js')</script>
+<!-- Ficha para buscadores (Google, Gemini): qué es el programa, para qué sistema y que es gratis -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ecclesiacast.org/#organizacion",
+      "name": "EcclesiaCast",
+      "url": "https://ecclesiacast.org/",
+      "logo": "https://ecclesiacast.org/img/icono-512.png",
+      "email": "somos.ecclesiacast@gmail.com",
+      "sameAs": [
+        "https://github.com/EcclesiaCast/EcclesiaCast",
+        "https://www.instagram.com/somos.ecclesiacast/",
+        "https://www.tiktok.com/@somos.ecclesiacast"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ecclesiacast.org/#sitio",
+      "name": "EcclesiaCast",
+      "url": "https://ecclesiacast.org/",
+      "inLanguage": "es",
+      "publisher": { "@id": "https://ecclesiacast.org/#organizacion" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "EcclesiaCast",
+      "description": "Programa gratis y libre para proyectar en la iglesia: letras de canciones, la Biblia en una o dos versiones a la vez, fondos con video, avisos, PowerPoint y control desde el celular. Funciona sin internet.",
+      "url": "https://ecclesiacast.org/",
+      "downloadUrl": "https://github.com/EcclesiaCast/EcclesiaCast/releases/latest",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Programa de proyección para iglesias",
+      "operatingSystem": "Windows 10, Windows 11",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "image": "https://ecclesiacast.org/img/tarjeta.png",
+      "screenshot": "https://ecclesiacast.org/img/operador.webp",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://ecclesiacast.org/#organizacion" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -43,9 +89,12 @@
     <nav id="menu" class="menu" aria-label="Secciones">
       <a href="#funciones">Funciones</a>
       <a href="#instalar">Instalar</a>
+      <a href="novedades.html">Novedades</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#colaborar">Colaborar</a>
+      <a href="#donar" class="solo-angosto">Donar</a>
     </nav>
+    <a class="boton boton-chico boton-donar" href="#donar" data-goatcounter-click="donar-cabezal" data-goatcounter-title="Botón Donar del cabezal">Donar</a>
     <a class="boton boton-chico" href="https://github.com/EcclesiaCast/EcclesiaCast/releases/download/v1.0.0/EcclesiaCast-1.0.0-setup.exe" data-release="url" data-goatcounter-click="descargar" data-goatcounter-title="Descargar el programa">Descargar</a>
   </div>
 </header>
@@ -64,7 +113,7 @@
         </a>
         <p class="descarga-datos">Versión <span data-release="version">1.0.0</span> · <span data-release="size">142 MB</span> · Windows 10 y 11</p>
       </div>
-      <p class="beta">Hoy se usa en la Iglesia Pan de Vida (Iglesia de Dios Misiones Mundiales), en Montevideo, Uruguay.</p>
+      <p class="beta">Nació en la Iglesia Pan de Vida (Iglesia de Dios Misiones Mundiales), en Montevideo, Uruguay, y ahí se usa.</p>
       <p class="beta"><a href="#instalar">¿Edge o Windows no te dejan instalarlo? Te mostramos cómo →</a></p>
     </div>
 
@@ -117,7 +166,7 @@
 
 <section class="cifras" aria-label="EcclesiaCast en números">
   <div class="cifras-dentro">
-    <div class="cifra revelar"><p class="cifra-num"><span data-contar="4">4</span></p><p>Biblias libres para elegir al instalar</p></div>
+    <div class="cifra revelar"><p class="cifra-num"><span data-contar="10">10</span></p><p>fondos animados incluidos, para usar sin internet</p></div>
     <div class="cifra revelar"><p class="cifra-num"><span data-contar="2">2</span></p><p>versiones de la Biblia a la vez en pantalla</p></div>
     <div class="cifra revelar"><p class="cifra-num"><span data-contar="3">3</span></p><p>salidas: el proyector, los músicos y la transmisión</p></div>
     <div class="cifra revelar"><p class="cifra-num">$<span data-contar="0">0</span></p><p>para siempre, sin versión «premium»</p></div>
@@ -127,7 +176,7 @@
 <section class="video seccion" aria-labelledby="video-titulo">
   <div class="angosto">
     <h2 id="video-titulo">Miralo en acción</h2>
-    <p class="bajada">Cincuenta segundos del programa: canciones con un fondo de video, un pasaje de la Biblia y el mismo pasaje en dos versiones a la vez. El video no tiene sonido.</p>
+    <p class="bajada">Cincuenta segundos del programa: canciones con un fondo de video, un pasaje de la Biblia, el mismo pasaje en dos versiones a la vez y la cuenta regresiva. El video no tiene sonido.</p>
   </div>
   <div class="video-marco revelar">
     <video controls preload="none" playsinline muted poster="video/poster.webp" width="1280" height="720">
@@ -144,23 +193,23 @@
 
   <article class="funcion revelar">
     <figure class="funcion-imagen">
-      <img src="img/operador.webp" width="1600" height="950" loading="lazy" alt="La ventana del programa con la canción «Santo, santo, santo» separada en diapositivas, la playlist a la izquierda y la vista en vivo a la derecha">
+      <img src="img/operador.webp" width="1920" height="1032" loading="lazy" alt="La ventana del programa con la canción «Santo, santo, santo» separada en diapositivas, la playlist a la izquierda y la vista en vivo a la derecha">
     </figure>
     <div class="funcion-texto">
       <p class="etiqueta"><span>S.01</span> Canciones</p>
       <h3>Canciones</h3>
-      <p>Pegá la letra y cada párrafo es una diapositiva. Buscá por título, artista o una frase de la letra. Si venís de ProPresenter, EcclesiaCast trae todas tus canciones de una vez. También podés buscar una letra en internet y traerla ya separada.</p>
+      <p>Pegá la letra y cada párrafo es una diapositiva. Buscá por título, artista o una frase de la letra. Si venís de ProPresenter, EasyWorship o Holyrics, o tenés las canciones en PowerPoint, las traés de una vez. También podés buscar una letra en internet, o un himno por su número, y llega ya separada.</p>
     </div>
   </article>
 
   <article class="funcion revelar">
     <figure class="funcion-imagen">
-      <img src="img/biblia-operador.webp" width="1600" height="950" loading="lazy" alt="La pestaña Biblia con Juan 3 abierto, la cita Juan 3:16 escrita en el buscador y el versículo en dos versiones en la vista en vivo">
+      <img src="img/biblia-operador.webp" width="1920" height="1032" loading="lazy" alt="La pestaña Biblia con el capítulo Juan 3 para leer en dos versiones lado a lado, el versículo 16 marcado y la vista en vivo a la derecha">
     </figure>
     <div class="funcion-texto">
       <p class="etiqueta"><span>S.02</span> Biblia</p>
       <h3>La Biblia, en una o dos versiones</h3>
-      <p>Escribí <code>Juan 3:16</code> o <code>sal 23</code> y listo. Con Ctrl+clic sumás una segunda versión, que se proyecta debajo de la primera. Las flechas recorren la Biblia entera, de capítulo en capítulo y de libro en libro.</p>
+      <p>Escribí <code>Juan 3:16</code> o <code>sal 23</code> y listo. Con Ctrl+clic sumás una segunda versión, que se proyecta debajo de la primera. Podés leer el capítulo entero en el centro, con las dos versiones lado a lado, y las flechas recorren la Biblia de capítulo en capítulo y de libro en libro.</p>
     </div>
   </article>
 
@@ -171,13 +220,13 @@
     <div class="funcion-texto">
       <p class="etiqueta"><span>S.03</span> Fondos</p>
       <h3>Fondos con imágenes y video</h3>
-      <p>Poné un video en bucle detrás de la letra: cambiar de verso no lo reinicia. Desenfocalo para que la letra se lea mejor. También proyecta PDF y presentaciones de PowerPoint, página por página.</p>
+      <p>Poné un video en bucle detrás de la letra: cambiar de verso no lo reinicia. Desenfocalo para que la letra se lea mejor, y buscá más fondos en Pixabay desde el programa. También proyecta PDF y presentaciones de PowerPoint, página por página.</p>
     </div>
   </article>
 
   <article class="funcion revelar">
     <figure class="funcion-imagen">
-      <img src="img/diseno.webp" width="1400" height="829" loading="lazy" alt="El diseño de una canción: la diapositiva en el centro y a la derecha la tipografía, el tamaño, el color y la alineación">
+      <img src="img/diseno.webp" width="1400" height="828" loading="lazy" alt="El diseño de una canción: la diapositiva en el centro y a la derecha la tipografía, el tamaño, el color y la alineación">
     </figure>
     <div class="funcion-texto">
       <p class="etiqueta"><span>S.04</span> Estilo</p>
@@ -188,7 +237,7 @@
 
   <article class="funcion revelar">
     <figure class="funcion-imagen funcion-imagen-angosta">
-      <img src="img/playlist.webp" width="345" height="600" loading="lazy" alt="La lista de canciones y debajo la playlist «Domingo 19/10» con dos himnos">
+      <img src="img/playlist.webp" width="339" height="575" loading="lazy" alt="La lista de canciones y debajo la playlist «Domingo» con cuatro canciones">
     </figure>
     <div class="funcion-texto">
       <p class="etiqueta"><span>S.05</span> Playlist</p>
@@ -221,26 +270,30 @@
 
   <article class="funcion revelar">
     <figure class="funcion-imagen funcion-imagen-angosta">
-      <img src="img/transmision.webp" width="559" height="350" loading="lazy" alt="El recuadro «Para la transmisión (OBS o vMix)» con la dirección para copiar">
+      <img src="img/transmision.webp" width="546" height="450" loading="lazy" alt="El recuadro «Para la transmisión (OBS o vMix)» con la dirección para copiar y los botones de cada capa: Biblia, Canciones, Anuncios y Placas">
     </figure>
     <div class="funcion-texto">
-      <p class="etiqueta"><span>S.08</span> Transmisión <span class="chip">Nuevo</span></p>
+      <p class="etiqueta"><span>S.08</span> Transmisión</p>
       <h3>Para la transmisión</h3>
-      <p>Copiá una dirección y pegala en OBS o vMix: la letra aparece sola, con fondo transparente, lista para ir encima de la cámara. Sin placa capturadora ni otra computadora.</p>
+      <p>Copiá una dirección y pegala en OBS o vMix: la letra aparece sola, con fondo transparente, lista para ir encima de la cámara. Sin placa capturadora ni otra computadora. La transmisión puede tener sus propios estilos y transiciones, y vos elegís qué anuncios salen.</p>
     </div>
   </article>
 
   <div class="demas">
     <div class="angosto"><h2 class="demas-titulo">Y todo lo demás</h2></div>
     <div class="demas-grilla">
-      <article class="mini revelar"><div class="mini-visual"><span class="mini-reloj">04:59</span></div><h3>Cuenta regresiva</h3><p>Un reloj en pantalla antes de empezar el servicio.</p></article>
+      <article class="mini revelar"><div class="mini-visual"><span class="mini-reloj">04:59</span></div><h3>Cuenta regresiva</h3><p>Un reloj antes de empezar, con tu estilo y lo que querés que pase al llegar a cero.</p></article>
       <article class="mini revelar"><div class="mini-visual"><span class="mini-aviso">El auto ABC 123 está mal estacionado</span></div><h3>Aviso al pie</h3><p>Un mensaje corto sin interrumpir la letra.</p></article>
       <article class="mini revelar"><div class="mini-visual"><span class="mini-letra">Santo, <mark>santo</mark>, santo</span></div><h3>Resaltar palabras</h3><p>Marcá en vivo la palabra que querés destacar.</p></article>
       <article class="mini revelar"><div class="mini-visual"><span><kbd>Ctrl</kbd> + <kbd>K</kbd></span></div><h3>Buscador único</h3><p>Canciones, pasajes y medios en una sola búsqueda.</p></article>
       <article class="mini revelar"><div class="mini-visual"><span class="mini-chip">Toda tu biblioteca</span></div><h3>Copia de seguridad</h3><p>Guardá todo y llevalo a otra computadora.</p></article>
       <article class="mini revelar"><div class="mini-visual"><span class="mini-chip mini-ok">Actualizado ✓</span></div><h3>Se actualiza solo</h3><p>Avisa cuando hay una versión nueva y la instala.</p></article>
+      <article class="mini revelar"><div class="mini-visual"><span class="mini-aviso">Ana Rodríguez · Alabanza</span></div><h3>Placas de nombre</h3><p>Quién predica o canta, en una tarjeta al pie, en el proyector y en la transmisión.</p></article>
+      <article class="mini revelar"><div class="mini-visual"><span class="mini-chip">♪ Pads y música</span></div><h3>Música</h3><p>Tus audios, o sólo el audio de YouTube, que se puede guardar para usarlo sin internet.</p></article>
+      <article class="mini revelar"><div class="mini-visual"><span class="mini-chip">Paso a paso</span></div><h3>Tutoriales</h3><p>En el menú Ayuda, sobre el programa de verdad.</p></article>
     </div>
     <p class="demas-guia revelar"><a class="enlace-flecha" href="https://github.com/EcclesiaCast/EcclesiaCast/blob/main/docs/guia-de-uso.md">Leé la guía de uso completa →</a></p>
+    <p class="demas-guia revelar"><a class="enlace-flecha" href="novedades.html">Mirá qué trajo cada versión →</a></p>
   </div>
 </section>
 
@@ -332,15 +385,15 @@
       </details>
       <details>
         <summary>¿Funciona sin internet?</summary>
-        <p>Sí. Canciones, Biblias, fondos, la pantalla de los músicos y el control desde el celular (con la wifi de la iglesia, aunque no tenga internet) funcionan sin conexión. Internet hace falta sólo para buscar letras, bajar Biblias, poner videos de YouTube o abrir páginas web, y una vez por día el programa se fija si hay una versión nueva.</p>
+        <p>Sí. Canciones, Biblias, fondos, la pantalla de los músicos y el control desde el celular (con la wifi de la iglesia, aunque no tenga internet) funcionan sin conexión. Internet hace falta sólo para cosas como buscar letras, bajar Biblias o fondos, usar YouTube o abrir páginas web. Una vez por día el programa se fija si hay una versión nueva.</p>
       </details>
       <details>
         <summary>¿Qué Biblias trae?</summary>
         <p>Trae Biblias libres para elegir al instalar, y desde el programa podés bajar más, también en otros idiomas.</p>
       </details>
       <details>
-        <summary>¿Puedo traer mis canciones de ProPresenter?</summary>
-        <p>Sí, los archivos de ProPresenter 7 (.pro) y de texto (.txt). Busca solo dónde están.</p>
+        <summary>¿Puedo traer mis canciones de otro programa?</summary>
+        <p>Sí: de ProPresenter, EasyWorship (6, 7 y 8) y Holyrics, y también desde PowerPoint y archivos de texto (.txt). <a href="cargar-canciones.html">Cómo cargar canciones →</a> · <a href="alternativa-propresenter-easyworship.html">¿Venís de ProPresenter o EasyWorship? →</a></p>
       </details>
       <details>
         <summary>¿Sirve para la transmisión en vivo?</summary>
@@ -352,7 +405,7 @@
       </details>
       <details>
         <summary>¿Mis datos van a algún lado?</summary>
-        <p>No, salvo que vos lo decidas. No hay cuentas ni estadísticas: todo queda en tu computadora. Lo único que sale es un comentario cuando tocás «Enviar» en la ventana de comentarios, y podés ver antes qué lleva. <a href="privacidad.html">Política de privacidad →</a></p>
+        <p>No hay cuentas, y lo tuyo (canciones, Biblias, medios y ajustes) queda en tu computadora. El programa sí cuenta, de forma anónima, cuántas instalaciones se usan: un número al azar, el día, la versión y el país. Se apaga en Ajustes → Actualizaciones. Además se conecta cuando usás algo que necesita internet o enviás un comentario, y para saber si hay una versión nueva. <a href="privacidad.html">Política de privacidad, con todo el detalle →</a></p>
       </details>
     </div>
   </div>
@@ -360,8 +413,8 @@
 
 <section class="colaborar seccion" id="colaborar" aria-labelledby="colaborar-titulo">
   <div class="angosto">
-    <h2 id="colaborar-titulo">Un proyecto nuevo, hecho en una iglesia</h2>
-    <p class="bajada revelar">EcclesiaCast nació en la Iglesia Pan de Vida (Iglesia de Dios Misiones Mundiales), en Montevideo, para resolver lo que necesitábamos cada domingo. Hoy es la única iglesia que lo usa. Si lo probás en la tuya, nos encantaría saber cómo te fue.</p>
+    <h2 id="colaborar-titulo">Un proyecto hecho en una iglesia</h2>
+    <p class="bajada revelar">EcclesiaCast nació en la Iglesia Pan de Vida (Iglesia de Dios Misiones Mundiales), en Montevideo, para resolver lo que necesitábamos cada domingo. Si lo probás en la tuya, nos encantaría saber cómo te fue.</p>
 
     <div class="dos-columnas">
       <div class="revelar">
@@ -373,10 +426,27 @@
         <ul class="ayudas">
           <li><strong>¿Encontraste una falla o tenés una idea?</strong> Contala en <a href="https://github.com/EcclesiaCast/EcclesiaCast/issues">GitHub</a>: queda a la vista de todos y otra iglesia con el mismo problema la encuentra. Hace falta una cuenta de GitHub, que es gratis.</li>
           <li><strong>Contale a otra iglesia.</strong> Es la mejor ayuda.</li>
-          <li><strong>¿Querés ayudar a que siga?</strong> Podés <a href="https://paypal.me/ecclesiacast" data-goatcounter-click="donar" data-goatcounter-title="Donar por PayPal">colaborar con lo que quieras por PayPal</a>. Es opcional: el programa es y seguirá siendo gratis.</li>
+          <li><strong>¿Querés ayudar a que siga?</strong> Podés <a href="#donar">donar lo que quieras</a>. Es opcional: el programa es y seguirá siendo gratis.</li>
           <li><strong>Marcalo con una estrella en <a href="https://github.com/EcclesiaCast/EcclesiaCast">GitHub</a>.</strong> Ayuda a que más iglesias lo encuentren y a conseguir la firma digital del instalador.</li>
           <li><strong>¿Sabés programar?</strong> El <a href="https://github.com/EcclesiaCast/EcclesiaCast">código está en GitHub</a> y las mejoras son bienvenidas.</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="donar revelar" id="donar">
+      <h3>Donar</h3>
+      <p>Lo que des ayuda a pagar el dominio, la firma digital del instalador y el tiempo para seguir mejorándolo. Es opcional: el programa es y seguirá siendo gratis.</p>
+      <div class="donar-opciones">
+        <div class="donar-opcion">
+          <h4>PayPal</h4>
+          <p>Desde cualquier país, con tu cuenta de PayPal o con tarjeta.</p>
+          <a class="boton" href="https://www.paypal.com/ncp/payment/PPC6S7FKVLPD2" data-goatcounter-click="donar" data-goatcounter-title="Donar por PayPal">Donar por PayPal</a>
+        </div>
+        <div class="donar-opcion">
+          <h4>Mercado Pago</h4>
+          <p>Desde Uruguay, con tu cuenta de Mercado Pago o con tarjeta.</p>
+          <a class="boton" href="https://link.mercadopago.com.uy/ecclesiacast" data-goatcounter-click="donar-mercadopago" data-goatcounter-title="Donar por Mercado Pago">Donar por Mercado Pago</a>
+        </div>
       </div>
     </div>
 
@@ -399,6 +469,7 @@
       <a href="https://www.tiktok.com/@somos.ecclesiacast" data-goatcounter-click="ir-a-tiktok" data-goatcounter-title="TikTok">TikTok</a>
       <a href="https://github.com/EcclesiaCast/EcclesiaCast">Código en GitHub</a>
       <a href="ayuda.html">Guías</a>
+      <a href="novedades.html">Novedades</a>
       <a href="privacidad.html">Privacidad</a>
       <a href="https://forms.gle/GQ2oXHd8tdzyBbzq8">Enviar comentarios</a>
       <a href="mailto:somos.ecclesiacast@gmail.com">Escribirme</a>
