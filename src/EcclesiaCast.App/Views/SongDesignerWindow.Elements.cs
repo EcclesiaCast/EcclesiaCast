@@ -85,7 +85,7 @@ public partial class SongDesignerWindow
             var name = SlideImages.Import(dialog.FileName);
             if (Controls.SlideDecor.Picture(name) is not { } picture)
             {
-                Notice.Show("El archivo no se pudo leer como imagen.", "No se pudo agregar la imagen", NoticeKind.Error);
+                Notice.Show("El archivo no se pudo leer como imagen, o es demasiado grande (más de 12000×12000).", "No se pudo agregar la imagen", NoticeKind.Error);
                 return;
             }
 

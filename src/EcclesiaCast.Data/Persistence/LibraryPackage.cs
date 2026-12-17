@@ -439,13 +439,10 @@ public static class LibraryPackage
             if (!entry.FullName.StartsWith(ImagesFolder, StringComparison.Ordinal))
                 continue;
 
-            // Only a bare file name: an entry cannot write outside the folder.
-            var name = Path.GetFileName(entry.FullName);
-            if (name.Length == 0 || entry.FullName != ImagesFolder + name
-                || !SlideImages.Extensions.Contains(Path.GetExtension(name).ToLowerInvariant()))
-            {
+            // Only the names the program gives: an entry cannot write outside the folder.
+            var name = entry.FullName[ImagesFolder.Length..];
+            if (!SlideImages.IsName(name))
                 continue;
-            }
 
             var target = Path.Combine(folder, name);
             if (File.Exists(target))

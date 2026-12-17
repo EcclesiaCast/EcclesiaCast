@@ -94,6 +94,15 @@ public class SlideElementTests : IDisposable
         Assert.Throws<NotSupportedException>(() => SlideImages.Import(Path.Combine(_root, "x.exe"), folder));
     }
 
+    [Theory]
+    [InlineData("0123456789abcdef0123456789abcdef.png", true)]
+    [InlineData("C:x.png", false)]
+    [InlineData("..\\0123456789abcdef0123456789abcd.png", false)]
+    [InlineData("0123456789abcdef0123456789abcdef.exe", false)]
+    [InlineData("0123456789abcdef0123456789abcdef", false)]
+    public void Only_the_names_the_program_gives_are_trusted(string name, bool trusted) =>
+        Assert.Equal(trusted, SlideImages.IsName(name));
+
     [Fact]
     public void A_design_saved_goes_to_another_slide_keeping_what_that_one_says()
     {

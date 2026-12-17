@@ -41,12 +41,25 @@ public static class SlideImages
         return name;
     }
 
-    /// <summary>Where a picture is, or null when it is not there. Only a bare name is accepted.</summary>
+    /// <summary>
+    /// True for a name as <see cref="Import(string)"/> gives them: 32 hex
+    /// digits and a picture's extension. Names read from a copy or from the
+    /// library are only trusted in this shape, so none can point elsewhere
+    /// (a «C:x.png» is a file name to a zip, and a place to Windows).
+    /// </summary>
+    public static bool IsName(string? name)
+    {
+        if (name is null || name.Length <= 32 || !Extensions.Contains(name[32..]))
+            return false;
+        return name.AsSpan(0, 32).IndexOfAnyExcept("0123456789abcdef") < 0;
+    }
+
+    /// <summary>Where a picture is, or null when it is not there. Only a name of its own shape is accepted.</summary>
     public static string? PathOf(string? name)
     {
-        if (string.IsNullOrWhiteSpace(name) || Folder.Length == 0 || Path.GetFileName(name) != name)
+        if (!IsName(name) || Folder.Length == 0)
             return null;
-        var path = Path.Combine(Folder, name);
+        var path = Path.Combine(Folder, name!);
         return File.Exists(path) ? path : null;
     }
 }

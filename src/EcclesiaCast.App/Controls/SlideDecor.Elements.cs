@@ -12,8 +12,11 @@ namespace EcclesiaCast.App.Controls;
 /// <summary>The pictures and shapes of a slide, and the shadow and stroke of cards and codes.</summary>
 public static partial class SlideDecor
 {
-    /// <summary>Wider pictures than this are read smaller: no screen shows more.</summary>
-    private const int MaxPictureWidth = 3840;
+    /// <summary>A picture with a longer side than this is read smaller: no screen shows more.</summary>
+    private const int MaxPictureSide = 3840;
+
+    /// <summary>Beyond this (over 12000×12000) a picture is not read at all: it would take all the memory.</summary>
+    private const long MaxPicturePixels = 150_000_000;
 
     private static readonly Dictionary<string, BitmapSource?> Pictures = new(StringComparer.OrdinalIgnoreCase);
 
@@ -32,15 +35,20 @@ public static partial class SlideDecor
             try
             {
                 using var stream = File.OpenRead(path);
-                var width = BitmapDecoder.Create(stream, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None)
-                    .Frames[0].PixelWidth;
+                var header = BitmapDecoder.Create(stream, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None)
+                    .Frames[0];
+                var (width, height) = (header.PixelWidth, header.PixelHeight);
+                if ((long)width * height > MaxPicturePixels)
+                    throw new NotSupportedException($"La imagen es demasiado grande ({width}×{height}).");
                 stream.Position = 0;
                 var image = new BitmapImage();
                 image.BeginInit();
                 image.CacheOption = BitmapCacheOption.OnLoad;
                 image.StreamSource = stream;
-                if (width > MaxPictureWidth)
-                    image.DecodePixelWidth = MaxPictureWidth;
+                if (width >= height && width > MaxPictureSide)
+                    image.DecodePixelWidth = MaxPictureSide;
+                else if (height > MaxPictureSide)
+                    image.DecodePixelHeight = MaxPictureSide;
                 image.EndInit();
                 image.Freeze();
                 picture = image;
