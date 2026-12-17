@@ -302,7 +302,11 @@ const DIAS_WEB = 28;
 
 // Los botones de la web que se cuentan (sitio/*.html y sitio/descargar.js).
 const BOTONES = [
-  ["descargar", "Descargar el programa"],
+  ["descargar-windows", "Descargar para Windows"],
+  ["descargar-mac-chip-apple", "Descargar para Mac (chip Apple)"],
+  // Hasta que la web contó por sistema: el total es la suma de las tres.
+  ["descargar", "Descargar (antes de contar por sistema)"],
+  ["guia-abrir-en-mac", "Abrió la guía de Mac desde un enlace"],
   ["mandar-a-la-compu", "Abrió «Mandármelo a la compu» (celular)"],
   ["mandar-whatsapp", "Se lo mandó por WhatsApp"],
   ["mandar-correo", "Se lo mandó por correo"],
