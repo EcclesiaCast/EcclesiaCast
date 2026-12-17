@@ -71,6 +71,17 @@ const NUEVAS_SQL = `
     FROM (SELECT instalacion, MIN(dia) AS primera FROM ${REALES} GROUP BY instalacion)
    GROUP BY semana`;
 
+// De las que proyectaron un fin de semana, cuántas también el fin de semana anterior.
+const VOLVIERON_SQL = `
+  WITH finde AS (
+    SELECT DISTINCT date(dia, '-6 days', 'weekday 1') AS semana, instalacion
+      FROM ${REALES}
+     WHERE strftime('%w', dia) IN ('0', '6'))
+  SELECT f.semana, COUNT(*) AS volvieron
+    FROM finde f
+    JOIN finde a ON a.instalacion = f.instalacion AND a.semana = date(f.semana, '-7 days')
+   GROUP BY f.semana`;
+
 const VERSIONES_SQL = `
   SELECT version, COUNT(DISTINCT instalacion) AS instalaciones
     FROM ${REALES}
@@ -82,6 +93,7 @@ const VERSIONES_SQL = `
 const PAISES_SQL = `
   SELECT pais,
          COUNT(*)                                                   AS instalaciones,
+         SUM(CASE WHEN ultimo >= date('now', '-7 days') THEN 1 ELSE 0 END)  AS ultima_semana,
          SUM(CASE WHEN ultimo >= date('now', '-28 days') THEN 1 ELSE 0 END) AS ultimas_4_semanas
     FROM (SELECT instalacion, pais, MAX(dia) AS ultimo FROM ${REALES} GROUP BY instalacion)
    GROUP BY pais
@@ -116,26 +128,41 @@ export function nombreDePais(pais) {
 export async function resumen(db) {
   const semanas = (await db.prepare(RESUMEN_SQL).all()).results;
   const nuevas = new Map((await db.prepare(NUEVAS_SQL).all()).results.map((f) => [f.semana, f.nuevas]));
+  const volvieron = new Map((await db.prepare(VOLVIERON_SQL).all()).results.map((f) => [f.semana, f.volvieron]));
   const versiones = (await db.prepare(VERSIONES_SQL).all()).results;
+  const finde = new Map(semanas.map((s) => [s.semana, s.en_el_fin_de_semana]));
   const paises = (await db.prepare(PAISES_SQL).all()).results;
   const iglesias = (await db.prepare(IGLESIAS_SQL).all()).results;
   return {
     paises: paises.map((p) => ({ ...p, nombre: nombreDePais(p.pais) })),
     iglesias: iglesias.map((i) => ({ ...i, nombre_pais: nombreDePais(i.pais) })),
-    semanas: semanas.map((s) => ({ ...s, nuevas: nuevas.get(s.semana) ?? 0 })),
+    semanas: semanas.map((s) => {
+      // Sin un fin de semana anterior (o antes de que llegue el de esta semana) no hay qué comparar.
+      const antes = finde.get(sumarDias(s.semana, -7));
+      const vuelta = antes && s.en_el_fin_de_semana ? volvieron.get(s.semana) ?? 0 : null;
+      return {
+        ...s,
+        nuevas: nuevas.get(s.semana) ?? 0,
+        volvieron: vuelta,
+        volvieron_porcentaje: vuelta === null ? null : Math.round((vuelta * 100) / antes),
+      };
+    }),
     versiones_ultimas_4_semanas: versiones,
   };
 }
 
+/** «98 (64 %)», o una raya cuando no hay con qué comparar. */
+const textoVolvieron = (s) => (s.volvieron === null ? "—" : `${numero(s.volvieron)} (${s.volvieron_porcentaje} %)`);
+
 function paginaResumen(datos) {
   const filas = datos.semanas
-    .map((s) => `<tr><td>${s.semana}</td><td>${s.en_el_fin_de_semana}</td><td>${s.en_la_semana}</td><td>${s.nuevas}</td></tr>`)
+    .map((s) => `<tr><td>${s.semana}</td><td>${s.en_el_fin_de_semana}</td><td>${s.en_la_semana}</td><td>${s.nuevas}</td><td>${textoVolvieron(s)}</td></tr>`)
     .join("");
   const versiones = datos.versiones_ultimas_4_semanas
     .map((v) => `<tr><td>${v.version}</td><td>${v.instalaciones}</td></tr>`)
     .join("");
   const paises = datos.paises
-    .map((p) => `<tr><td>${p.nombre}</td><td>${p.ultimas_4_semanas}</td><td>${p.instalaciones}</td></tr>`)
+    .map((p) => `<tr><td>${p.nombre}</td><td>${p.ultima_semana}</td><td>${p.ultimas_4_semanas}</td><td>${p.instalaciones}</td></tr>`)
     .join("");
   const iglesias = datos.iglesias.length
     ? datos.iglesias.map((i) => `<tr><td>${escapar(i.iglesia)}</td><td>${i.nombre_pais}</td><td>${i.ultimo}</td></tr>`).join("")
@@ -147,10 +174,11 @@ th{color:#F4B942;font-weight:600}td:first-child,th:first-child{text-align:left}h
 <h1>EcclesiaCast · instalaciones que proyectaron algo</h1>
 <p>Cada número es una instalación distinta (una PC). Una iglesia con dos PCs cuenta dos.</p>
 <h2>Por semana (empieza el lunes)</h2>
-<table><tr><th>Semana</th><th>Sábado o domingo</th><th>Toda la semana</th><th>Nuevas</th></tr>${filas}</table>
+<table><tr><th>Semana</th><th>Sábado o domingo</th><th>Toda la semana</th><th>Nuevas</th><th>Volvieron</th></tr>${filas}</table>
+<p>Volvieron: de las que proyectaron el fin de semana anterior, cuántas proyectaron también este.</p>
 <h2>Por país</h2>
 <p>Cada instalación cuenta en el último país desde donde avisó.</p>
-<table><tr><th>País</th><th>Últimas 4 semanas</th><th>Desde el principio</th></tr>${paises}</table>
+<table><tr><th>País</th><th>Última semana</th><th>Últimas 4 semanas</th><th>Desde el principio</th></tr>${paises}</table>
 <h2>Versiones (últimas 4 semanas)</h2>
 <table><tr><th>Versión</th><th>Instalaciones</th></tr>${versiones}</table>
 <h2>Iglesias que pusieron su nombre</h2>
@@ -185,6 +213,17 @@ export function mejorArchivo(tamanos) {
   return a ? { url: a.url, ancho: a.width, alto: a.height, miniatura: a.thumbnail } : null;
 }
 
+/**
+ * El video chico para la vista previa al pasar el mouse por un resultado: el
+ * más angosto que venga (casi siempre «tiny», 640 o 960 de ancho). Así el
+ * programa no baja el archivo grande sólo para mostrar unos segundos.
+ */
+export function vistaPrevia(tamanos) {
+  const todos = Object.values(tamanos ?? {}).filter((a) => a && a.url && a.width);
+  todos.sort((a, b) => a.width - b.width);
+  return todos[0]?.url;
+}
+
 const autorUrl = (x) => (x.user && x.user_id ? `https://pixabay.com/users/${encodeURIComponent(x.user)}-${x.user_id}/` : undefined);
 
 /** Lo que devuelve Pixabay, con sólo lo que el programa necesita. */
@@ -203,6 +242,7 @@ export function resumirPixabay(tipo, datos, pagina = 1) {
       return {
         id: x.id, tipo: "video", ancho: archivo?.ancho ?? 0, alto: archivo?.alto ?? 0, duracion: x.duration,
         miniatura: archivo?.miniatura, autor: x.user, autorUrl: autorUrl(x), paginaUrl: x.pageURL,
+        vistaPrevia: vistaPrevia(x.videos),
         archivo: archivo ? { url: archivo.url, ancho: archivo.ancho, alto: archivo.alto } : null,
       };
     })
@@ -327,8 +367,12 @@ async function pedirReleases(env) {
   const todos = [];
   for (let pagina = 1; pagina <= 10; pagina++) {
     const respuesta = await fetch(`${GITHUB_RELEASES}?per_page=100&page=${pagina}`, { headers });
-    if (respuesta.status === 403 || respuesta.status === 429)
-      throw new Aviso("GitHub rechazó la consulta (suele ser por demasiados pedidos). Probá en una hora; si sigue, cargá GITHUB_TOKEN (ver LEEME.md).");
+    if (respuesta.status === 403 || respuesta.status === 429) {
+      // Qué contestó GitHub y si el Worker tiene la clave: sin esto no se sabe por qué rechaza.
+      const motivo = String(await respuesta.json().then((j) => j?.message, () => "")).slice(0, 160);
+      const clave = env.GITHUB_TOKEN ? "con la clave GITHUB_TOKEN" : "sin clave (el Worker no ve GITHUB_TOKEN)";
+      throw new Aviso(`GitHub rechazó la consulta (${respuesta.status}, ${clave}${motivo ? `: ${motivo}` : ""}). Si es por demasiados pedidos, probá en una hora; si sigue, cargá GITHUB_TOKEN (ver LEEME.md).`);
+    }
     if (respuesta.status === 401)
       throw new Aviso("GitHub no aceptó la clave GITHUB_TOKEN. Puede estar vencida.");
     if (!respuesta.ok) throw new Aviso(`GitHub respondió con un error (${respuesta.status}).`);
@@ -573,10 +617,11 @@ function seccionUso({ error, datos }) {
     semanas.map((s) => ({ etiqueta: corta(s.semana), valores: [s.en_el_fin_de_semana, s.en_la_semana] })),
     [{ nombre: "Sábado o domingo", color: COLOR_ORO }, { nombre: "Toda la semana", color: COLOR_AZUL }],
   )}
-${desplegable("Ver todas las semanas", tabla(["Semana (lunes)", "Sábado o domingo", "Toda la semana", "Nuevas"],
-    datos.semanas.map((s) => [s.semana, s.en_el_fin_de_semana, s.en_la_semana, s.nuevas])))}
-<h3>Por país</h3>${tabla(["País", "Últimas 4 semanas", "Desde el principio"],
-    datos.paises.map((p) => [p.nombre, p.ultimas_4_semanas, p.instalaciones]))}
+${desplegable("Ver todas las semanas", tabla(["Semana (lunes)", "Sábado o domingo", "Toda la semana", "Nuevas", "Volvieron"],
+    datos.semanas.map((s) => [s.semana, s.en_el_fin_de_semana, s.en_la_semana, s.nuevas, textoVolvieron(s)])))}
+<p><small>Volvieron: de las que proyectaron el fin de semana anterior, cuántas proyectaron también este.</small></p>
+<h3>Por país</h3>${tabla(["País", "Última semana", "Últimas 4 semanas", "Desde el principio"],
+    datos.paises.map((p) => [p.nombre, p.ultima_semana, p.ultimas_4_semanas, p.instalaciones]))}
 <h3>Versiones en uso (últimas 4 semanas)</h3>${tabla(["Versión", "Instalaciones"],
     datos.versiones_ultimas_4_semanas.map((v) => [v.version, v.instalaciones]))}
 <h3>Iglesias que pusieron su nombre</h3>${tabla(["Iglesia", "País", "Último uso"],
