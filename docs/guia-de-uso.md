@@ -3,6 +3,10 @@
 Guía práctica para operar un servicio. Si es tu primera vez, seguí las
 secciones en orden.
 
+La guía describe la versión de **Windows**. Si usás una **Mac**, leé antes la
+sección [16. EcclesiaCast en Mac](#16-ecclesiacast-en-mac-beta): cómo instalarlo,
+qué teclas cambian y qué todavía no tiene.
+
 ## 1. Elegir la pantalla de salida
 
 Arriba a la derecha, en **Salida**, elegí el monitor del proyector (EcclesiaCast
@@ -1344,6 +1348,83 @@ Antes de cada actualización queda una copia de la biblioteca en
 versión nueva no te gusta y querés volver: se restaura desde **Archivo →
 Restaurar desde una copia…**.
 
+## 16. EcclesiaCast en Mac (beta)
+
+Hace falta una Mac con **chip Apple** (M1 o más nuevo) y **macOS 15 o más
+nuevo**. La versión de Mac funciona sin internet, como la de Windows, pero está
+en **beta**: probala con tiempo antes de usarla en una reunión.
+
+### Instalar y abrir
+
+1. Bajá el `.dmg` de [ecclesiacast.org](https://ecclesiacast.org/) o de la
+   [página de versiones](https://github.com/EcclesiaCast/EcclesiaCast/releases).
+2. Arrastrá **EcclesiaCast** a **Aplicaciones** y abrilo desde ahí (no desde la
+   ventana del `.dmg`: desde ahí no se puede actualizar).
+3. La primera vez la Mac no lo quiere abrir porque no está firmado por Apple:
+   **Configuración del Sistema → Privacidad y seguridad → Abrir igualmente**.
+
+El paso a paso, con qué hacer si no se actualiza, está en
+[Cómo abrirlo en Mac](https://ecclesiacast.org/mac.html).
+
+La Mac puede preguntar dos cosas más: si permitís **conexiones entrantes** (hace
+falta para el control desde el celular y la salida para OBS o vMix) y si
+EcclesiaCast puede leer **Documentos, Escritorio o Descargas** (por ejemplo, al
+traer canciones de ProPresenter). En los dos casos, **Permitir**.
+
+### Conectar el proyector
+
+Conectalo, y en **Configuración del Sistema → Pantallas** usalo como pantalla
+**aparte**, no en espejo. Después elegilo arriba a la derecha, en **Salida**.
+
+### Teclas
+
+Donde esta guía dice **Ctrl**, en la Mac es **⌘** (Cmd).
+
+| En Mac | Qué hace |
+|---|---|
+| **⌘1 a ⌘4** | Black, Clear, Logo y quitar el fondo. F1 a F4 también sirven (en una notebook, con **fn**) |
+| **⌘K** | Buscar en todo |
+| **⇧⌘Z** | Rehacer |
+| **⌘G** y **⇧⌘G** | Siguiente y anterior al buscar en la letra |
+| **⌘ + borrar** | Quitar (lo que en Windows es **Supr**; también **fn + borrar**) |
+| **⌘,** | Ajustes |
+| **⌘Q** | Salir (pregunta antes si estás proyectando) |
+
+El menú está arriba de la pantalla, como en cualquier programa de Mac. Cerrar la
+ventana principal cierra el programa.
+
+### Qué todavía no tiene
+
+- **PowerPoint:** no se abre ni se importan canciones de `.pptx`. Exportá la
+  presentación a PDF (Archivo → Exportar → PDF) y cargá el PDF.
+- **YouTube:** se descarga y se pasa desde la Mac; no se reproduce directo.
+- **Páginas web**, **capturar otra ventana**, **teclas multimedia y Spotify**,
+  **seguir la canción** y el **corrector de ortografía**.
+- De lo que llegó a Windows en la 1.6:
+  - la sección **Sermones** y el diseñador de sermones, con los looks y los
+    formatos nuevos del diseñador de canciones;
+  - la **Biblia en su propia sección** y la vista de lectura;
+  - la **multivista**, **Ver antes de proyectar** y los **atajos propios**;
+  - las opciones nuevas de la **cuenta regresiva**, de los **estilos de la
+    transmisión** y de las **placas de nombre**, y las casillas 📡;
+  - el **brillo** de los medios y las transiciones nuevas entre medios y de la
+    letra;
+  - el fondo de color o degradé y el nombre de la iglesia en Ajustes.
+
+### Copias de seguridad entre Windows y Mac
+
+Una copia guardada en la Mac se puede restaurar en Windows. **Al revés todavía
+no:** la Mac no puede abrir un `.ecbackup` hecho con Windows 1.6 o más nuevo.
+Para pasar tu biblioteca de la PC a la Mac:
+
+1. En la PC, cerrá EcclesiaCast.
+2. Copiá `%APPDATA%\EcclesiaCast\ecclesiacast.db` a un pendrive.
+3. En la Mac, **💾 → Restaurar desde una copia…** y elegí ese archivo. **Reemplaza
+   todo** lo que tengas en la Mac.
+
+Los videos, imágenes y audios no van adentro de ese archivo: copiá también tus
+carpetas y usá **Buscar archivos que faltan…**.
+
 ## Dónde quedan tus datos
 
 Todo (canciones, Biblias, temas, medios y playlists) vive en un solo archivo:
@@ -1360,3 +1441,9 @@ Las copias livianas de los videos pesados están aparte, en
 si borrás esa carpeta, el programa vuelve a usar los originales y las rehace
 solo. Si cambiás un video original (por ejemplo, lo volvés a exportar), su
 copia vieja se descarta y se hace una nueva.
+
+**En Mac** la base y los logs están en
+`~/Library/Application Support/EcclesiaCast` (en el Finder: **Ir → Ir a la
+carpeta**, ⇧⌘G, y pegá esa dirección), los videos bajados en
+`Películas/EcclesiaCast`, los audios guardados en `Música/EcclesiaCast` y las
+copias livianas en `~/Library/Caches/EcclesiaCast`.

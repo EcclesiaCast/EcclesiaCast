@@ -26,6 +26,8 @@ No hace falta instalar VLC: las librerías de video vienen en un paquete NuGet.
 | `EcclesiaCast.Presentation` | Lo que decide algo y no dibuja: servicios, el control remoto y las interfaces de plataforma (`Platform/`). .NET común, **sin WPF ni nada de Windows**: lo comparten la versión de Windows y la de Mac. |
 | `EcclesiaCast.Platform.Windows` | Lo que le habla a Windows y no dibuja: PowerPoint, las páginas de un PDF, las teclas multimedia, los dispositivos de sonido. Sin WPF ni Windows Forms. |
 | `EcclesiaCast.App` | La interfaz WPF: ventana del operador, ventana de salida, editores, y la versión de WPF de las interfaces de plataforma (`Platform/`). |
+| `EcclesiaCast.Desktop` | La interfaz en Avalonia, la que se publica para Mac (también corre en Windows, para probar). Sus textos van en `Presentation/Strings/Textos.resx`. |
+| `EcclesiaCast.Platform.Mac` | Lo que le habla a macOS: carpetas, PDF, la ventana de salida, que no se duerma. |
 
 Cada sistema llena las interfaces de plataforma al arrancar (`App.xaml.cs`):
 el hilo de la pantalla, los relojes, los avisos, los diálogos de archivos, las

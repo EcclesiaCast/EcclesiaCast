@@ -1,6 +1,6 @@
 # EcclesiaCast
 
-Software libre y nativo de Windows para proyección en iglesias: letras de canciones, Biblia multiversión, fondos de imagen y video, y formato de texto totalmente personalizable.
+Software libre para proyección en iglesias, en Windows y en Mac (beta): letras de canciones, Biblia multiversión, fondos de imagen y video, y formato de texto totalmente personalizable.
 
 🌐 **Página del programa: [ecclesiacast.org](https://ecclesiacast.org/)** — qué hace, capturas, video y descarga.
 
@@ -9,6 +9,11 @@ Software libre y nativo de Windows para proyección en iglesias: letras de canci
 > [página de releases](https://github.com/EcclesiaCast/EcclesiaCast/releases).
 > Está en uso en una iglesia real. Mirá las [novedades de cada versión](https://ecclesiacast.org/novedades.html). Si algo falla,
 > [contanos](https://github.com/EcclesiaCast/EcclesiaCast/issues).
+
+> 🍎 **Mac (beta):** para Mac con chip Apple y macOS 15 o más nuevo. El `.dmg` se
+> publica en la misma [página de releases](https://github.com/EcclesiaCast/EcclesiaCast/releases);
+> si todavía no hay ninguno, la beta no salió. Todavía no tiene todo lo de Windows:
+> mirá [EcclesiaCast en Mac](docs/guia-de-uso.md#16-ecclesiacast-en-mac-beta).
 
 ## ¿Por qué?
 
@@ -29,18 +34,30 @@ Muchas iglesias necesitan dos programas a la vez (uno para canciones, otro para 
 
 ## Stack
 
-C# / .NET 10 · WPF (MVVM) · SQLite + EF Core · LibVLCSharp
+C# / .NET 10 · WPF en Windows y Avalonia en Mac (MVVM) · SQLite + EF Core · LibVLCSharp
 
 ## Compilar y ejecutar
 
-Requisitos: [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) en Windows 10/11.
+Requisitos: [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+En Windows 10/11:
 
 ```
 dotnet build
 dotnet run --project src/EcclesiaCast.App
 ```
 
-Tests:
+En una Mac con chip Apple (la versión de WPF sólo compila en Windows, así que se
+compila el proyecto de Avalonia):
+
+```
+dotnet run --project src/EcclesiaCast.Desktop
+```
+
+El `.app` y el `.dmg` de Mac los arma GitHub Actions
+(`.github/workflows/release.yml`).
+
+Tests, en Windows:
 
 ```
 dotnet test
@@ -52,11 +69,18 @@ dotnet test
 |---|---|
 | `EcclesiaCast.Core` | Entidades y lógica de dominio. Sin dependencias de UI. |
 | `EcclesiaCast.Data` | Persistencia SQLite e importadores de Biblias. |
-| `EcclesiaCast.App` | Aplicación WPF: ventana del operador y ventana de salida. |
+| `EcclesiaCast.Presentation` | Lo que comparten las dos interfaces: modelos de vista, servicios y control remoto. No dibuja. |
+| `EcclesiaCast.App` | Aplicación de Windows (WPF): ventana del operador y ventana de salida. |
+| `EcclesiaCast.Desktop` | La interfaz en Avalonia: es la que se publica para Mac. |
+| `EcclesiaCast.Platform.Windows`, `EcclesiaCast.Platform.Mac` | Lo que le habla a cada sistema. |
 
 ## Tus datos
 
-Todo vive en `%APPDATA%\EcclesiaCast\ecclesiacast.db` — copiá ese archivo y tenés el backup completo.
+La base (canciones, Biblias, temas, playlists y ajustes) es el archivo
+`ecclesiacast.db`, en `%APPDATA%\EcclesiaCast` en Windows y en
+`~/Library/Application Support/EcclesiaCast` en Mac. Los videos, imágenes y audios
+quedan donde están en tu computadora: para llevar todo junto, usá la copia de
+seguridad del programa.
 
 Qué se conecta a internet y cuándo: [política de privacidad](docs/privacidad.md).
 
@@ -72,6 +96,10 @@ Para comprobar que el archivo es el que se publicó, GitHub muestra su huella
 **SHA-256** junto a cada instalador, y el programa la verifica antes de
 actualizarse solo. El instalador lo compila GitHub Actions a partir del código de
 este repositorio (`.github/workflows/release.yml`).
+
+En Mac tampoco hay firma (de Apple): la primera vez hay que tocar **«Abrir
+igualmente»**. El paso a paso está en
+[ecclesiacast.org/mac.html](https://ecclesiacast.org/mac.html).
 
 - **Privacidad:** [política de privacidad](docs/privacidad.md).
 
