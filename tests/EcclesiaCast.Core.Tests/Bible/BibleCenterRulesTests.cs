@@ -46,6 +46,14 @@ public class BibleCenterRulesTests
             BibleCenterRules.OnTabChosen(false, bibleOpen: false, songOpen: true, presentationOpen: false, true, true, true));
     }
 
+    [Theory]
+    [InlineData(true, TabCenterAction.ReloadSong)]
+    [InlineData(false, TabCenterAction.ClearSong)]
+    public void A_song_left_chosen_does_not_stay_under_the_other_library_tab(bool hasLast, TabCenterAction expected) =>
+        Assert.Equal(expected,
+            BibleCenterRules.OnTabChosen(false, bibleOpen: false, songOpen: true, presentationOpen: false,
+                hasLastPassage: false, hasLastSong: hasLast, songSelected: true, otherKindSelected: true));
+
     [Fact]
     public void Nothing_to_bring_back_or_a_presentation_leaves_the_centre_alone()
     {

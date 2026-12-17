@@ -48,6 +48,7 @@ public sealed partial class MainViewModel
     partial void OnStreamCountdownChanged(bool value)
     {
         SaveStreamBox(BroadcastContent.CountdownKey, value, "La cuenta regresiva");
+        SyncCountdownOutputs();
         UpdateCountdownBar();
     }
 

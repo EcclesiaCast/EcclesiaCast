@@ -4144,6 +4144,9 @@
                         <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
                                    Margin="4,0,8,0" Text="en pausa"
                                    Visibility="{Binding IsCountdownPaused, Converter={StaticResource BoolToVis}}"/>
+                        <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                                   Margin="4,0,8,0" Text="detenida" ToolTip="{Binding CountdownPlaceText}"
+                                   Visibility="{Binding IsCountdownHeld, Converter={StaticResource BoolToVis}}"/>
                         <Button Command="{Binding ToggleCountdownPauseCommand}" Padding="8,2" Margin="0,0,4,0"
                                 FontSize="12" AutomationProperties.Name="Pausar o seguir la cuenta regresiva">
                             <Button.Style>

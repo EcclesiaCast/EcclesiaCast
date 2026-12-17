@@ -43,6 +43,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Arreglado
 
+- La cuenta regresiva sólo corre si está en vivo, en la pantalla o en la transmisión. Con la salida
+  apagada (o si la cuenta no sale en ningún lado) queda detenida y sigue desde ahí al prenderla. La
+  cuenta «hasta una hora» (por ejemplo 10:30) sigue el reloj como antes.
+- El panel del centro a veces no seguía a la pestaña elegida: volvía vacío o con la Biblia si el
+  buscador escondía la última canción abierta, y el ícono «Canciones» de la columna achicada no
+  la traía de vuelta desde Sermones.
 - **El fondo propio de una canción ya no queda en negro** al volver a proyectarla después de un
   video «encima de todo»: al sacarse el video, la canción vuelve a poner su fondo.
 
