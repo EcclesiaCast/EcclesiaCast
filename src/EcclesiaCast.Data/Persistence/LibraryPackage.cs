@@ -341,7 +341,7 @@ public static class LibraryPackage
                 continue;
 
             Directory.CreateDirectory(folder);
-            var target = Path.Combine(folder, $"{placed.Count:0000}-{Path.GetFileName(item.Original)}");
+            var target = Path.Combine(folder, $"{placed.Count:0000}-{SafeName(Path.GetFileName(item.Original))}");
             entry.ExtractToFile(target, overwrite: true);
             placed[item.Original] = target;
         }
@@ -530,14 +530,29 @@ public static class LibraryPackage
     }
 
     /// <summary>
+    /// A file name from a copy is only trusted as a plain name: not empty, not
+    /// «.» or «..», and without characters a file name cannot have. Anything
+    /// else becomes «archivo» (the extension is kept when it is a plain one).
+    /// </summary>
+    public static string SafeName(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name) || name is "." or ".."
+            || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+        {
+            return "archivo";
+        }
+
+        return name.Trim();
+    }
+
+    /// <summary>
     /// Where a restored file goes: its own name in the folder, or «name (2)»
     /// and on when another file already took it. The same file restored twice
     /// (same name, same size) is used again instead of copied once more.
     /// </summary>
     private static string PlaceFor(string folder, string name, long size, out bool alreadyThere)
     {
-        if (string.IsNullOrWhiteSpace(name))
-            name = "archivo";
+        name = SafeName(name);
 
         var stem = Path.GetFileNameWithoutExtension(name);
         var extension = Path.GetExtension(name);

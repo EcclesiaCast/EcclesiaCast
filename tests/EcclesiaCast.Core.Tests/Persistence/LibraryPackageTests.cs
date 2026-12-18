@@ -24,6 +24,16 @@ public class LibraryPackageTests : IDisposable
         try { Directory.Delete(_root, recursive: true); } catch (IOException) { }
     }
 
+    [Theory]
+    [InlineData("foto.jpg", "foto.jpg")]
+    [InlineData("..", "archivo")]
+    [InlineData(".", "archivo")]
+    [InlineData("", "archivo")]
+    [InlineData("a<b.png", "archivo")]
+    [InlineData("a|b.mp4", "archivo")]
+    public void A_file_name_from_a_copy_is_only_trusted_as_a_plain_name(string name, string expected) =>
+        Assert.Equal(expected, LibraryPackage.SafeName(name));
+
     private string TargetDb => Path.Combine(_root, "otra-pc", "ecclesiacast.db");
 
     private string MakeFile(string folder, string name, int size)
