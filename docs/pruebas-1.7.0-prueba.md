@@ -4,9 +4,9 @@ Instalador: `dist\EcclesiaCast-1.7.0-prueba.5-setup.exe`. No está publicado.
 Junta en una sola instalación todo lo que hay sin publicar: lo de main (placas de nombre nuevas,
 panel LIVE con transiciones, seguridad del celular y de OBS), las pantallas LED y la tanda T
 (prueba.1 a .4) y las tandas nuevas **U** (diseñar con la forma real), **V** (pestaña Placas) y
-**W** (Propiedades del medio).
+**W** (Propiedades del medio) y **X** (anuncios con QR).
 
-**Qué probar primero:** las secciones H, I, J y K (puntos 66 a 99), que son lo nuevo. Las
+**Qué probar primero:** las secciones H a L (puntos 66 a 109), que son lo nuevo. Las
 secciones A a F (puntos 1 a 42) ya las probaste en la prueba.1 y .2 y salieron «ok»; la G (43 a 65)
 es la tanda T de la prueba.4, que sigue sin probar. Alcanza con mirar de nuevo A a F rápido, para
 ver que nada se rompió al juntar todo.
@@ -158,3 +158,16 @@ Hace falta la LED puesta (1152×768) o una pantalla que no sea 16:9.
 97. Un celular que ya había entrado antes de actualizar sigue funcionando sin pedir el PIN otra vez.
 98. Acertar el PIN de OBS no desbloquea el del celular (si tenés los dos con PIN).
 99. Si tenías puesta otra dirección (un nombre del router) en vez de la IP: ahora no entra; con la IP o el nombre de la PC sí.
+
+## L. Prueba.5: tanda X, anuncios con QR (en Sermones)
+
+100. Pestaña Sermones → **➕ QR** (o Edición → «Nuevo anuncio con QR…»): pide un título, un texto corto (opcional) y un enlace o texto para el QR; al costado se ve cómo queda.
+101. Creá «Tiempo de ofrendas» con el enlace de la iglesia: queda como un sermón con ese nombre, listo para proyectar.
+102. Proyectalo y escaneá el QR con el celular desde la pantalla: abre el enlace correcto. El QR se ve oscuro sobre blanco, con su margen, y es grande.
+103. En la transmisión (OBS) salen el título, el texto y, debajo, el QR.
+104. Tildá «Guardar este QR para usarlo de nuevo» con un nombre («QR de ofrendas»): en un anuncio nuevo lo elegís de la lista sin escribir el enlace.
+105. «Borrar» un QR guardado lo saca de la lista; las diapositivas que ya lo usaban siguen igual.
+106. 🎨 Diseño del anuncio: aparecen primero **QR · Ofrenda**, **QR · Bienvenida**, **QR · Aviso claro** y **QR · Noche**. Probá los cuatro: el título se lee y el QR sigue oscuro sobre blanco.
+107. Los otros diez diseños de sermón también acomodan el QR sin taparlo.
+108. En el editor del anuncio, doble clic sobre el QR: se cambia el enlace; título y texto se cambian con doble clic como siempre.
+109. Dentro de un sermón que ya tenés: agregá una diapositiva → «Anuncio con QR…»: se suma con su QR y las demás no cambian.
