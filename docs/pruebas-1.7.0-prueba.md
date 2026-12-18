@@ -50,7 +50,7 @@ ver que nada se rompió al juntar todo.
 26. La cuenta regresiva y un aviso en pantalla se ven enteros en la LED.
 27. Las miniaturas de las diapositivas, PREVIEW, LIVE y el espejo de la pantalla de escenario tienen la misma forma que la LED.
 28. Una canción con un diseño propio (cuadros dibujados en el editor): los cuadros se estiran a la pantalla pero la letra no cambia de tamaño. Que no quede nada cortado.
-29. Los editores de diseño (temas, sermones, placas) siguen en 16:9: es a propósito.
+29. Los editores de diseño (temas, sermones, placas) siguen en 16:9: es a propósito. *(Ojo: con la tanda U esto cambió, ahora preguntan la forma; ver sección H.)*
 30. OBS / transmisión sigue en 16:9 y se ve como antes.
 31. Sin LED, en esta laptop (monitor común 16:9): todo se ve exactamente igual que en la 1.6.2.
 32. Si tenés a mano un monitor 16:10 o la ventana flotante con otra forma: la letra y el fondo llegan de punta a punta.
