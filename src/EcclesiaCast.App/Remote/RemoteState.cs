@@ -168,7 +168,8 @@ public sealed record RemoteOutput(
     string CountdownBackdrop = "",
     string CountdownBackdropKey = "",
     bool OverlayHidden = false,
-    bool Vertical = false);
+    bool Vertical = false,
+    string Qr = "");
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page

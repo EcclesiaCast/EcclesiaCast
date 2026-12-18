@@ -312,6 +312,28 @@ y abre el editor, ya con la diapositiva del título.
   **Sermones** de Transmisión → Estilos de la transmisión…. Tienen su propia
   dirección, `/salida/sermones` (ver el capítulo 10).
 
+### Anuncios con QR
+
+Para «Tiempo de ofrendas», «Sumate al grupo de jóvenes» y parecidos: un título
+grande, un texto corto si querés y un QR grande para escanear con el celular.
+
+- **Crearlo:** en la pestaña Sermones, **➕ QR** (o **Edición → Nuevo anuncio con
+  QR…**). Queda como un sermón con el nombre del título, listo para proyectar.
+  Para sumarlo dentro de un sermón que ya tenés, agregá una diapositiva y elegí
+  **Anuncio con QR…**.
+- **El QR:** pegá el enlace (o escribí un texto). Al costado se ve cómo queda.
+  Probalo con el celular antes del culto.
+- **QR guardados:** tildá **Guardar este QR para usarlo de nuevo** y ponele un
+  nombre («QR de ofrendas»). La próxima vez lo elegís de la lista. **Borrar** lo
+  saca de la lista; las diapositivas que ya lo usan no cambian.
+- **Cambiar el QR de una diapositiva:** en el editor, doble clic sobre el QR. El
+  título y el texto se cambian con doble clic, como siempre.
+- **Diseños:** con **🎨 Diseño** (o clic derecho → **Diseño del sermón…**)
+  aparecen primero los cuatro de anuncios: **QR · Ofrenda**, **QR · Bienvenida**,
+  **QR · Aviso claro** y **QR · Noche**. Los otros diez también sirven. El QR va
+  siempre oscuro sobre blanco, con su margen, para que se pueda leer.
+- En la transmisión salen el título, el texto y, debajo, el QR.
+
 ## 3. Biblia
 
 La Biblia tiene **su propia sección**: con la pestaña **Biblia** abierta, el

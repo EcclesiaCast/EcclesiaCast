@@ -98,6 +98,10 @@ public partial class SongDesignerWindow : Window
         _song = song;
         _theme = theme;
         _look = look;
+        if (look is not null)
+        {
+            look.HasQrSlide = () => _working!.Any(s => SermonSlides.FormatOf(s.Label) == SermonFormat.QrAnnouncement);
+        }
         _overrides = song.Sections.Select(s => s.GetOverride()).ToList();
         _texts = song.Sections.Select(s => s.Text).ToList();
         _working = song.Sections.ToList();
@@ -250,11 +254,13 @@ public partial class SongDesignerWindow : Window
             PlaceBox(over);
             UpdateColorSwatch();
             EnableSongOnlyControls(false);
+            EnableLetterControls(!extra.Qr);
             _loading = false;
             return;
         }
 
         EnableSongOnlyControls(true);
+        EnableLetterControls(true);
 
         FontCombo.Text = over.FontFamily ?? ThemeHere.FontFamily;
         SizeField.SetSilently(over.FontSize ?? ThemeHere.MaxFontSize);
@@ -302,6 +308,16 @@ public partial class SongDesignerWindow : Window
         OutlineField.IsEnabled = enabled;
         OutlineColorBox.IsEnabled = enabled;
         FitWidthCheck.IsEnabled = enabled;
+    }
+
+    /// <summary>A QR code has no letter, size or colour of its own: only its place.</summary>
+    private void EnableLetterControls(bool enabled)
+    {
+        FontCombo.IsEnabled = enabled;
+        SizeField.IsEnabled = enabled;
+        BoldToggle.IsEnabled = enabled;
+        ItalicToggle.IsEnabled = enabled;
+        ColorBox.IsEnabled = enabled;
     }
 
     // ── Escritura de cambios de formato ──────────────────────────
@@ -406,6 +422,20 @@ public partial class SongDesignerWindow : Window
                     continue;
                 }
 
+                if (format == SermonFormat.QrAnnouncement)
+                {
+                    item.Click += (_, _) =>
+                    {
+                        if (QrAnnouncementWindow.Ask() is { } asked)
+                        {
+                            InsertSlide(SermonSlides.QrAnnouncement(asked.Title, asked.Text, asked.Content,
+                                _theme.TextColor, SermonDesign.Of(_theme)), write: false);
+                        }
+                    };
+                    menu.Items.Add(item);
+                    continue;
+                }
+
                 item.Click += (_, _) => InsertSlide(
                     SermonSlides.Create(format, _theme.TextColor, design: SermonDesign.Of(_theme)),
                     write: format == SermonFormat.Blank);
@@ -481,6 +511,14 @@ public partial class SongDesignerWindow : Window
         if (_selectedBox < 0 && over.Verses is not null)
             return;
 
+        // A QR code is not written on the slide: its link is asked in a window.
+        if (_selectedBox >= 0 && _selectedBox < over.TextBoxes.Count && over.TextBoxes[_selectedBox].Qr)
+        {
+            // Later, so the double click that asked for it is over first.
+            Dispatcher.BeginInvoke(ChangeQr, System.Windows.Threading.DispatcherPriority.Input);
+            return;
+        }
+
         _editing = true;
         _editingIndex = Selected;
 
@@ -542,6 +580,20 @@ public partial class SongDesignerWindow : Window
         InlineEditor.Visibility = Visibility.Visible;
         InlineEditor.Focus();
         InlineEditor.SelectAll();
+    }
+
+    private void ChangeQr()
+    {
+        if (Selected < 0 || _overrides[Selected] is not { } over
+            || _selectedBox < 0 || _selectedBox >= over.TextBoxes.Count || !over.TextBoxes[_selectedBox].Qr
+            || QrAnnouncementWindow.AskCode(over.TextBoxes[_selectedBox].Text) is not { } content)
+        {
+            return;
+        }
+
+        _touched.Add(Selected);
+        _overrides[Selected] = ReplaceBox(over, _selectedBox, b => b with { Text = content });
+        RefreshSelected();
     }
 
     private void CommitEdit()
@@ -639,13 +691,18 @@ public partial class SongDesignerWindow : Window
 
         var count = Selected >= 0 ? _overrides[Selected]?.TextBoxes.Count ?? 0 : 0;
         for (var i = 0; i < count; i++)
-            BoxPicker.Items.Add(SermonVerses.VersionNameOf(here, i) ?? $"Cuadro {i + 1}");
+            BoxPicker.Items.Add(BoxName(here, i));
 
         BoxPicker.SelectedIndex = Math.Clamp(_selectedBox + 1, 0, BoxPicker.Items.Count - 1);
         UpdateBoxButtons(count);
 
         _loading = previous;
     }
+
+    private static string BoxName(SlideOverride? over, int index) =>
+        over is not null && index < over.TextBoxes.Count && over.TextBoxes[index].Qr
+            ? "Código QR"
+            : SermonVerses.VersionNameOf(over, index) ?? $"Cuadro {index + 1}";
 
     /// <summary>Remove and order buttons only mean something on an extra box, and the order ones need a neighbour.</summary>
     private void UpdateBoxButtons(int extraCount)
@@ -878,7 +935,7 @@ public partial class SongDesignerWindow : Window
         for (var i = 0; i < over.TextBoxes.Count; i++)
         {
             var b = over.TextBoxes[i];
-            Ghost(i, SermonVerses.VersionNameOf(over, i) ?? $"Cuadro {i + 1}", b.X, b.Y, b.Width, b.Height);
+            Ghost(i, BoxName(over, i), b.X, b.Y, b.Width, b.Height);
         }
     }
 

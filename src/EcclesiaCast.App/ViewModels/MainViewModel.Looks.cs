@@ -14,13 +14,14 @@ namespace EcclesiaCast.App.ViewModels;
 public partial class MainViewModel
 {
     /// <summary>The cards for a song or a sermon, with the one waiting in the editor (if any) marked as on.</summary>
-    private IReadOnlyList<LookChoice> LookChoicesFor(Song song, LookChoice? pending)
+    private IReadOnlyList<LookChoice> LookChoicesFor(Song song, LookChoice? pending, bool qrInEditor = false)
     {
         var saved = ResolveSongTheme(song);
         var state = new SongThemes(_themes, _songs).StateOf(song);
         return song.IsSermon
             ? LookChoices.ForSermon(saved, state == SongThemeState.FollowsMain, pending?.Design,
-                OwnSermonDesignSettings.All)
+                OwnSermonDesignSettings.All,
+                qrInEditor || song.Sections.Any(s => SermonSlides.FormatOf(s.Label) == SermonFormat.QrAnnouncement))
             : LookChoices.ForSong(state, saved, DefaultSongTheme, _themes.GetAll(), pending);
     }
 
@@ -75,7 +76,7 @@ public partial class MainViewModel
         var theme = ResolveSongTheme(song);
         var start = SermonDesign.Of(theme) ?? SermonDesigns.All[0];
         var own = OwnSermonDesignSettings.All;
-        var isOwn = !SermonDesigns.All.Contains(start) && OwnSermonDesigns.Find(own, start) is not null;
+        var isOwn = !SermonDesigns.Known.Contains(start) && OwnSermonDesigns.Find(own, start) is not null;
         var answer = _songDesigner.EditSermonDesign(new SermonDesignRequest
         {
             Title = $"Diseño del sermón «{song.Title}»",

@@ -296,9 +296,9 @@ video «encima de todo» (no era por la pantalla de 1920×1200; se veía en el r
   queda centrada o pegada a un borde (punto 42.1).
   **Hecha el 17/12, falta probar.** Se sumó el brillo y tinte propios de cada medio (prometido a
   Keldir por el formulario del 13/12).
-- **Tanda X — Anuncios con QR:** generar un QR grande (por ejemplo «Tiempo de ofrendas» con el QR
-  de la iglesia), con diseños listos y QR guardados para reusar. Dónde: un apartado «Anuncios» o
-  una plantilla de Sermones; decidir con Alexis (extra 4).
+- **Tanda X — Anuncios con QR:** hecha el 17/12 como plantilla de Sermones («Anuncio con QR», cuatro
+  diseños y QR guardados); falta que Alexis la pruebe con el programa abierto, en la pantalla y en
+  la transmisión (extra 4).
 - **Arreglos sueltos:** la cuenta regresiva sólo corre si está en vivo (pantalla o transmisión);
   con la salida apagada se detiene (extra 10). Al moverse mucho entre Canciones, Biblia y Sermones,
   a veces el panel del centro no sigue a la pestaña elegida: reproducir y arreglar (extra 7).

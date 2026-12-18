@@ -65,6 +65,9 @@ public static class OutputPage
             img#mediaBackdrop { filter: blur(40px) brightness(.8); transform: scale(1.1); }
 
             #main, #secondary { margin: 0; white-space: pre-wrap; line-height: 1.15; }
+            /* The QR code of an announcement: its picture brings the white margin. */
+            .qr { display: block; width: calc(36 * var(--u)); height: calc(36 * var(--u)); flex: none; margin: calc(2 * var(--u)) auto 0; }
+            #canvas .qr { align-self: center; }
             /* The marker pen, the same yellow as on the projector. */
             mark { background: #E8C34A; color: #000; text-shadow: none; }
             #secondary { opacity: .92; font-size: .62em; margin-top: .4em; }
@@ -295,12 +298,14 @@ public static class OutputPage
               <div id="plate">
                 <div id="smain"></div>
                 <div id="ssecondary" class="oculto"></div>
+                <img id="sqr" class="qr oculto" alt="">
               </div>
             </div>
           </div>
           <div id="canvas" class="centro">
             <div id="main"></div>
             <div id="secondary" class="oculto"></div>
+            <img id="qr" class="qr oculto" alt="">
           </div>
           <div id="caption" class="oculto"></div>
           <div id="countdown" class="oculto">
@@ -622,6 +627,7 @@ public static class OutputPage
               document.body.classList.toggle('estilo', !!s.style);
               paintBackground(s);
               if (s.style) paintStyled(s); else paintLegacy(s);
+              paintQr(s);
 
               var ms = msOf('overlaySeconds');
               fadeShow(countdown, !!s.countdown, ms, function () {
@@ -640,6 +646,13 @@ public static class OutputPage
                 overlay.textContent = s.overlay || '';
               });
               paintPlate(s);
+            }
+
+            function paintQr(s) {
+              [document.getElementById('qr'), document.getElementById('sqr')].forEach(function (img) {
+                if (s.qr && img.getAttribute('src') !== s.qr) img.setAttribute('src', s.qr);
+                show(img, !!s.qr);
+              });
             }
 
             // The countdown's style («Cuenta regresiva…» on the computer): the
@@ -1021,7 +1034,8 @@ public static class OutputPage
               // top half of the screen, as the projector does.
               var scale = 1;
               stage.style.fontSize = u(base.toFixed(2));
-              for (var i = 0; i < 20 && swrap.offsetHeight > document.body.clientHeight * 0.5 && scale > 0.3; i++) {
+              var sqr = document.getElementById('sqr');
+              for (var i = 0; i < 20 && swrap.offsetHeight - sqr.offsetHeight > document.body.clientHeight * 0.5 && scale > 0.3; i++) {
                 scale -= 0.05;
                 stage.style.fontSize = u((base * scale).toFixed(2));
               }

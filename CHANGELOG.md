@@ -15,6 +15,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   galería de diseños usan esa forma. Con una pantalla 16:9 no cambia nada.
 - El título de las ventanas de diseño dice qué canción o qué sermón estás editando.
 
+- **Anuncios con QR, en Sermones:** un título grande, un texto corto opcional y un código QR grande
+  que genera el programa a partir de un enlace o un texto.
+  - Botón **➕ QR** de la pestaña Sermones (o **Edición → Nuevo anuncio con QR…**), y «Anuncio con
+    QR…» entre los formatos de diapositiva de un sermón.
+  - Cuatro diseños pensados para anuncios (Ofrenda, Bienvenida, Aviso claro y Noche), que aparecen
+    en la galería de los sermones que tienen un QR. Los otros diez diseños también lo acomodan.
+  - **QR guardados** con nombre, para volver a usarlos sin escribir el enlace.
+  - Sale en el proyector y en la transmisión. El QR va siempre oscuro sobre blanco, con su margen.
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.

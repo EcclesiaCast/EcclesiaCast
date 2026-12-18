@@ -94,11 +94,12 @@ public static class LookChoices
     /// the design chosen in the editor and not saved yet.
     /// </summary>
     public static IReadOnlyList<LookChoice> ForSermon(
-        SlideTheme saved, bool followsMain, SermonDesign? pending = null, IReadOnlyList<SermonDesign>? own = null)
+        SlideTheme saved, bool followsMain, SermonDesign? pending = null, IReadOnlyList<SermonDesign>? own = null,
+        bool hasQr = false)
     {
         own ??= [];
         var wearing = SermonDesign.Of(saved);
-        var wearingOwn = wearing is null || SermonDesigns.All.Contains(wearing) ? null : OwnSermonDesigns.Find(own, wearing);
+        var wearingOwn = wearing is null || SermonDesigns.Known.Contains(wearing) ? null : OwnSermonDesigns.Find(own, wearing);
         var list = new List<LookChoice>();
         if (wearing is null)
         {
@@ -109,7 +110,7 @@ public static class LookChoices
                     : "Su tema, retocado a mano",
                 saved) { IsSaved = true });
         }
-        else if (!SermonDesigns.All.Contains(wearing) && wearingOwn is null)
+        else if (!SermonDesigns.Known.Contains(wearing) && wearingOwn is null)
         {
             // A design retouched in the sermon design editor: its own card, first.
             list.Add(new LookChoice(LookKind.AsItIs, wearing.Name,
@@ -125,7 +126,11 @@ public static class LookChoices
                 isSaved ? saved : design.ApplyTo(saved), design) { IsSaved = isSaved });
         }
 
-        foreach (var design in SermonDesigns.All)
+        // The designs for announcements go first on a sermon with a QR code.
+        var program = hasQr || (wearing is not null && SermonDesigns.ForQr.Contains(wearing))
+            ? SermonDesigns.ForQr.Concat(SermonDesigns.All)
+            : SermonDesigns.All;
+        foreach (var design in program)
         {
             var isSaved = design == wearing;
             list.Add(new LookChoice(LookKind.Design, design.Name, design.Description,
