@@ -6,55 +6,15 @@ panel LIVE con transiciones, seguridad del celular y de OBS), las pantallas LED 
 (prueba.1 a .4) y las tandas nuevas **U** (diseñar con la forma real), **V** (pestaña Placas) y
 **W** (Propiedades del medio) y **X** (anuncios con QR).
 
-**Qué falta probar:** las secciones G a L (puntos 43 a 109). Las secciones A, B, C, D y F (puntos
-1 a 42: placas nuevas, LIVE con transiciones, pantalla LED y vista previa de Propiedades del medio)
-ya las probaste en la prueba.1 y .2 y salieron «ok», así que se sacaron de esta lista. Se dejó la E,
-por si algo se rompió al juntar todo. Los números de los puntos no cambian.
+**Qué falta probar:** las secciones H a L (puntos 66 a 109). Las secciones A, B, C, D y F (1 a 42)
+salieron «ok» en la prueba.1 y .2, y la G (43 a 65, tanda T) también salió «ok» en la prueba.4, así
+que se sacaron de esta lista. Se dejó la E, por si algo se rompió al juntar todo. Los números de
+los puntos no cambian.
 
 ## E. Lo de siempre
 
 33. Instalá encima de la 1.6.2: canciones, Biblias, fondos, placas y ajustes siguen ahí.
 34. Un servicio completo de punta a punta (canciones, Biblia, video, placas, celular): nada se traba ni se cierra.
-
-## G. Prueba.4 (16/12): tanda T, pantallas y transmisión
-
-Instalador: `dist\EcclesiaCast-1.7.0-prueba.4-setup.exe`. Trae lo de la prueba.3 (el fondo
-propio de la canción vuelve después de un video «encima de todo») y la tanda T.
-
-**Dónde va la LED (punto 14)**
-
-43. Ajustes → Pantallas → «Pantalla LED»: con la casilla tildada aparece «Dónde va», con nueve lugares (arriba, al medio y abajo; a la izquierda, al centro y a la derecha).
-44. Con 1152×768, elegí «En el medio»: «Desde la izquierda» pasa a 384 y «Desde arriba» a 156 solos, y con el patrón de prueba la imagen queda centrada.
-45. Con «En el medio» elegido, cambiá el ancho (por ejemplo a 1000): la imagen sigue centrada (los números de abajo cambian solos).
-46. Escribí a mano un número que no sea ningún lugar (por ejemplo 10 desde la izquierda): la lista dice «Otro lugar (los números de abajo)».
-47. «Arriba a la izquierda» deja 0 y 0, como estaba en la iglesia.
-
-**El escenario con su forma (punto 27)**
-
-48. Con la LED en 1152×768 y la pantalla de escenario en un monitor común (16:9): el escenario «Igual a la pantalla principal» ocupa todo el monitor, sin barras a los costados, y la letra se arma para esa forma.
-49. Los escenarios «Cantantes» y «Predicador» se ven igual que antes en un monitor 16:9.
-50. Si el monitor del escenario tiene otra forma (por ejemplo 4:3 o 16:10): los cuadros se estiran a todo el monitor y la letra no cambia de tamaño.
-51. En Ajustes → Pantallas, con una pantalla de escenario elegida, aparece «Ajustar» arriba de la casilla. Elegí «La pantalla del escenario»: los números son los del escenario, aparte de los de la salida. Cambialos y fijate que la LED no se mueve.
-52. Con «La pantalla del escenario» elegida, el botón del patrón de prueba lo muestra en el monitor del escenario (si estaba apagado lo prende, y al sacar el patrón lo vuelve a apagar).
-53. Con un área en el escenario, la vista de los músicos va sólo en ese rectángulo y el resto queda negro.
-54. La pestaña ESCENARIO del panel (y la Multivista) muestran el escenario con su forma, no con la de la LED.
-
-**Transmisión horizontal o vertical (puntos 9 y 30)**
-
-55. Transmisión → Salida para OBS o vMix…: aparece «Forma de la transmisión» con «Horizontal 16:9» (marcado, como siempre) y «Vertical 9:16».
-56. Con «Horizontal», OBS se ve exactamente igual que antes (letra, placas, cuenta regresiva, fotos y videos).
-57. Elegí «Vertical»: el texto de abajo pide ancho 1080 y alto 1920. En OBS, con la escena y la fuente de navegador en 1080×1920, la letra ocupa el ancho del celular y corta en más renglones.
-58. Las placas de nombre (las clásicas y las nuevas, también «Elegante», que va de lado a lado) entran enteras en el ancho vertical.
-59. Una foto o un video «encima de todo» en la transmisión vertical: llena el 9:16 según su «Escala» (Ajustar, Rellenar, Estirar).
-60. Si la fuente de OBS queda en 1920×1080 con «Vertical»: la letra sale en una franja vertical en el medio (es para darse cuenta de que falta cambiar el tamaño).
-61. La pestaña TRANSMISIÓN del panel y la Multivista se ven verticales al elegir «Vertical», y vuelven a 16:9 al elegir «Horizontal».
-62. Con la salida en «Sólo la transmisión» y la transmisión vertical, el LIVE y las miniaturas toman la forma vertical.
-63. La LED y el escenario no cambian al pasar la transmisión a vertical (y al revés: la LED en 3:2 no cambia la transmisión).
-64. Cerrá y abrí el programa: la forma de la transmisión, el «Dónde va» y el área del escenario siguen guardados.
-
-**Lo de la prueba.3**
-
-65. Proyectá una canción con fondo propio, poné un video «encima de todo», sacalo y volvé a la canción: el fondo de la canción vuelve (no queda negro).
 
 ## H. Prueba.5: tanda U, diseñar con la forma real de la pantalla
 
