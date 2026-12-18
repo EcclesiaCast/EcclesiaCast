@@ -5,6 +5,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Cambiado
+
+- **La ventana «Salida para la transmisión» es más ancha que alta:** dos columnas (la dirección y
+  las capas a la izquierda; la forma, el PIN y los estilos a la derecha), para que entre en
+  pantallas bajas sin cortarse.
+- **Pestaña Placas de nombre: un solo scroll para todo**, del nombre hasta las placas guardadas
+  (antes sólo corría la lista de guardadas).
+
 ### Agregado
 
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con

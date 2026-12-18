@@ -199,7 +199,9 @@ prueba: **el fondo propio de una canción quedaba en negro** al volver a proyect
 video «encima de todo» (no era por la pantalla de 1920×1200; se veía en el registro del 15/12,
 13:57). Pedidos, agrupados en tandas:
 
-- **Tanda T — Pantallas y transmisión** (hecha el 16/12, en la 1.7.0-prueba.4, falta probar):
+- **Tanda T — Pantallas y transmisión** (hecha el 16/12, en la 1.7.0-prueba.4, **probada el 17/12**;
+  lo único que salió: la ventana de la transmisión quedó muy larga, ya rediseñada en dos columnas
+  más ancha que alta, falta ver en pantalla):
   - Área LED: botones o combo para el punto de partida (arriba izq., arriba centro, arriba der.,
     medio…, abajo…) que calculen solos «Desde la izquierda» y «Desde arriba» (punto 14).
   - La pantalla de escenario NO toma la forma de la LED: cada salida con su propia forma y su
@@ -215,7 +217,8 @@ video «encima de todo» (no era por la pantalla de 1920×1200; se veía en el r
   que se edita (extra 11).
 - **Tanda V — Placas de nombre:** «Etiqueta» y «Enlace QR» arriba de los botones Mostrar/Guardar
   (punto 3; se queda «Etiqueta» porque no siempre es un título: es la tercera línea chica); el
-  scroll de la pestaña Placas abarca todo (edición y guardadas, un solo bloque; extra 1); con QR
+  scroll de la pestaña Placas abarca todo (edición y guardadas, un solo bloque; extra 1: hecho el
+  17/12, falta probar); con QR
   no se pone imagen y al revés (extra 2); vista previa de la placa en la forma de la salida, para
   ajustar el tamaño de esa placa sin entrar a diseñar el estilo (extra 3).
 - **Tanda W — Propiedades del medio:** botones para llevar la imagen al borde izquierdo/derecho/
