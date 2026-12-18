@@ -127,6 +127,13 @@ public interface IPresentationService
     /// <summary>Puts a countdown on the output, replacing any earlier one.</summary>
     void StartCountdown(Countdown countdown);
 
+    /// <summary>
+    /// Says whether the output is on and whether the stream carries the
+    /// countdown. A countdown that is on neither screen nor stream stops until
+    /// it is live again (one that counts to a clock time does not).
+    /// </summary>
+    void SetCountdownOutputs(bool outputOn, bool streamsCountdown);
+
     /// <summary>Takes the countdown off the output.</summary>
     void StopCountdown();
 }

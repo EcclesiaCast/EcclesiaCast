@@ -15,13 +15,16 @@ namespace EcclesiaCast.App.Controls;
 /// <summary>
 /// The ready designs of the name plates (<see cref="NamePlateDesign"/>), drawn
 /// in units of the 1920×1080 canvas. The same drawing goes to the screens and,
-/// as a picture, to the stream page, so they cannot look different.
+/// as a picture, to the stream page, so they cannot look different. The ones
+/// that go from side to side take the width of the screen's canvas (an LED
+/// screen may be wider or narrower than 16:9).
 /// </summary>
 public static class NamePlateArt
 {
-    public static FrameworkElement Build(NamePlate plate, NamePlateStyle style)
+    /// <param name="canvasWidth">The width of the canvas the plate goes on: 1920 on a 16:9 screen and on the stream.</param>
+    public static FrameworkElement Build(NamePlate plate, NamePlateStyle style, double canvasWidth = 1920)
     {
-        var p = new Painter(plate, style);
+        var p = new Painter(plate, style, canvasWidth);
         var art = style.Design switch
         {
             NamePlateDesign.Blocks => p.Blocks(),
@@ -39,9 +42,10 @@ public static class NamePlateArt
     }
 
     /// <summary>The design as a transparent picture, for the stream page.</summary>
-    public static void SavePng(NamePlate plate, NamePlateStyle style, string path)
+    /// <param name="canvasWidth">The width of the stream's canvas: 1920 horizontal, 1080 vertical (tanda T).</param>
+    public static void SavePng(NamePlate plate, NamePlateStyle style, string path, double canvasWidth = 1920)
     {
-        var art = Build(plate, style);
+        var art = Build(plate, style, canvasWidth);
         art.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         var size = new Size(Math.Ceiling(Math.Max(1, art.DesiredSize.Width)), Math.Ceiling(Math.Max(1, art.DesiredSize.Height)));
         art.Arrange(new Rect(size));
@@ -55,7 +59,7 @@ public static class NamePlateArt
         encoder.Save(file);
     }
 
-    private sealed class Painter(NamePlate plate, NamePlateStyle style)
+    private sealed class Painter(NamePlate plate, NamePlateStyle style, double canvasWidth)
     {
         private readonly string _name = Case(plate.Name, style.Uppercase);
         private readonly string _role = Case(plate.Role, style.Uppercase);
@@ -295,7 +299,7 @@ public static class NamePlateArt
                 if (element is TextBlock text)
                 {
                     text.TextAlignment = TextAlignment.Center;
-                    text.MaxWidth = 1700;
+                    text.MaxWidth = canvasWidth - 220;
                     text.Effect = style.TextShadow ? Shadow(18, 0.9) : null;
                 }
 
@@ -323,7 +327,7 @@ public static class NamePlateArt
             shade.A = (byte)Math.Round(style.BackgroundOpacity * 2.55);
             return new Grid
             {
-                Width = 1920,
+                Width = canvasWidth,
                 MinHeight = 420,
                 Background = new LinearGradientBrush(
                     System.Windows.Media.Color.FromArgb(0, shade.R, shade.G, shade.B), shade, 90),

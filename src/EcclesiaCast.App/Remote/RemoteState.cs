@@ -127,6 +127,8 @@ public interface IRemoteHost
 /// <paramref name="OverlayHidden"/>: the «aviso al pie» is sent only to be measured
 /// (the plate sits over it), not drawn: the page of the plates, or the one with
 /// everything when its announcements are unticked.
+/// <paramref name="Vertical"/>: the stream is 9:16 (tanda T): the page draws everything in a
+/// vertical frame, whatever the size OBS gives it.
 /// </summary>
 public sealed record RemoteOutput(
     bool ShowText,
@@ -165,7 +167,8 @@ public sealed record RemoteOutput(
     EcclesiaCast.Core.Presentation.CountdownStyle? CountdownStyle = null,
     string CountdownBackdrop = "",
     string CountdownBackdropKey = "",
-    bool OverlayHidden = false);
+    bool OverlayHidden = false,
+    bool Vertical = false);
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page

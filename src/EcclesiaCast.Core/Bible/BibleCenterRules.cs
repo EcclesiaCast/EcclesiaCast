@@ -11,6 +11,9 @@ public enum TabCenterAction
 
     /// <summary>Bring back the song that was open.</summary>
     ReloadSong,
+
+    /// <summary>Take off a song (or sermon) of the other tab, with nothing of this one to bring back.</summary>
+    ClearSong,
 }
 
 /// <summary>
@@ -45,10 +48,16 @@ public static class BibleCenterRules
         bool presentationOpen,
         bool hasLastPassage,
         bool hasLastSong,
-        bool songSelected)
+        bool songSelected,
+        bool otherKindSelected = false)
     {
         if (presentationOpen)
             return TabCenterAction.None;
+
+        // Songs and sermons are two tabs: a song left chosen is not «in place»
+        // under Sermones, nor the other way round.
+        if (!bibleTab && otherKindSelected)
+            return hasLastSong ? TabCenterAction.ReloadSong : TabCenterAction.ClearSong;
 
         if (bibleTab)
             return !bibleOpen && hasLastPassage ? TabCenterAction.ReloadPassage : TabCenterAction.None;

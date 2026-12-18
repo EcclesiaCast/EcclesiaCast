@@ -17,8 +17,10 @@ public readonly record struct SlideTextLayout(Thickness Margin, double Width, do
 /// </summary>
 public static class SlideTextFit
 {
-    public const double CanvasWidth = 1920;
-    public const double CanvasHeight = 1080;
+    /// <summary>The canvas of the designs (a song's box, a sermon's boxes): see <see cref="SlideCanvas"/>.</summary>
+    public const double CanvasWidth = SlideCanvas.DesignWidth;
+
+    public const double CanvasHeight = SlideCanvas.DesignHeight;
 
     /// <summary>Gap between the two Bible versions.</summary>
     public const double SecondarySpacing = 50;
@@ -41,9 +43,11 @@ public static class SlideTextFit
     /// (and the second version, if any) fits there. <see cref="SlideTextLayout.Readable"/>
     /// is false when that took going under the theme's minimum.
     /// </summary>
-    public static SlideTextLayout Fit(SlideContent? slide, string? main, string? secondary, double pixelsPerDip)
+    /// <param name="canvas">The canvas the slide goes on; null is the 1920×1080 of the designs.</param>
+    public static SlideTextLayout Fit(SlideContent? slide, string? main, string? secondary, double pixelsPerDip,
+        SlideCanvas? canvas = null)
     {
-        var (style, margin, width, height) = Prepare(slide, pixelsPerDip);
+        var (style, margin, width, height) = Prepare(slide, pixelsPerDip, canvas ?? SlideCanvas.Design);
         var maxSize = style.MaxFontSize;
         if (string.IsNullOrEmpty(main))
             return new SlideTextLayout(margin, width, height, maxSize, true);
@@ -95,19 +99,19 @@ public static class SlideTextFit
     /// bigger. One measure, against the handful of finding the exact size:
     /// the slide builder asks this of every verse in a chapter.
     /// </summary>
-    public static bool IsReadable(SlideContent slide, string? main, string? secondary)
+    public static bool IsReadable(SlideContent slide, string? main, string? secondary, SlideCanvas? canvas = null)
     {
-        var (style, _, width, height) = Prepare(slide, 1.0);
+        var (style, _, width, height) = Prepare(slide, 1.0, canvas ?? SlideCanvas.Design);
         return string.IsNullOrEmpty(main) || style.FitToWidth
             || Fits(style, main, secondary, MinimumSize(style), width, height, 1.0);
     }
 
     private static (Style Style, Thickness Margin, double Width, double Height) Prepare(
-        SlideContent? slide, double pixelsPerDip)
+        SlideContent? slide, double pixelsPerDip, SlideCanvas canvas)
     {
         var style = new Style(slide);
         var hasCaption = style.Theme.ShowCaption && !string.IsNullOrEmpty(slide?.Caption);
-        var (margin, width, height) = TextArea(style, hasCaption ? slide!.Caption : null, pixelsPerDip);
+        var (margin, width, height) = TextArea(style, hasCaption ? slide!.Caption : null, pixelsPerDip, canvas);
         return (style, margin, width, height);
     }
 
@@ -126,7 +130,7 @@ public static class SlideTextFit
     /// </summary>
     public static IReadOnlyList<(string Main, string? Secondary)> SplitToFit(
         SlideContent slide, Func<string, string>? label = null, Func<string, string>? secondaryLabel = null,
-        int maxParts = 6)
+        int maxParts = 6, SlideCanvas? canvas = null)
     {
         label ??= text => text;
         secondaryLabel ??= text => text;
@@ -153,7 +157,7 @@ public static class SlideTextFit
                 .Select((text, i) => (label(text), seconds is null ? null : secondaryLabel(seconds[i])))
                 .ToList();
 
-            var readable = parts.All(p => IsReadable(slide, ApplyCase(p.Item1, slide), ApplyCase(p.Item2, slide)));
+            var readable = parts.All(p => IsReadable(slide, ApplyCase(p.Item1, slide), ApplyCase(p.Item2, slide), canvas));
             if (readable)
                 break;
         }
@@ -251,9 +255,13 @@ public static class SlideTextFit
     /// Where the main text lives: the slide's own box if it has one, then the
     /// theme's box, else the theme margins. Either way it keeps clear of the
     /// caption, so the reference and the verse never sit on each other.
+    /// A box is drawn over 1920×1080 and stretched to the canvas; the margins
+    /// keep their pixels, so a wider screen gives the words more width.
     /// </summary>
-    private static (Thickness Margin, double Width, double Height) TextArea(Style style, string? caption, double pixelsPerDip)
+    private static (Thickness Margin, double Width, double Height) TextArea(Style style, string? caption,
+        double pixelsPerDip, SlideCanvas canvas)
     {
+        var (canvasWidth, canvasHeight) = (canvas.Width, canvas.Height);
         var theme = style.Theme;
         var over = style.Override;
 
@@ -268,8 +276,9 @@ public static class SlideTextFit
             var y = Math.Clamp(by.Value, 0, CanvasHeight - 60);
             var w = Math.Clamp(bw.Value, 100, CanvasWidth - x);
             var h = Math.Clamp(bh.Value, 60, CanvasHeight - y);
+            (x, y, w, h) = canvas.Place(x, y, w, h);
 
-            if (caption is not null && CaptionBounds(theme, caption, pixelsPerDip) is var c
+            if (caption is not null && CaptionBounds(theme, caption, pixelsPerDip, canvas) is var c
                 && c.Left < x + w && c.Right > x && c.Top < y + h && c.Bottom > y)
             {
                 // The box was drawn over the caption: give the caption its
@@ -286,8 +295,8 @@ public static class SlideTextFit
                 }
             }
 
-            (x, y, w, h) = AvoidExtraBoxes(over, x, y, w, h);
-            return (new Thickness(x, y, CanvasWidth - x - w, CanvasHeight - y - h), w, h);
+            (x, y, w, h) = AvoidExtraBoxes(over, x, y, w, h, canvas);
+            return (new Thickness(x, y, canvasWidth - x - w, canvasHeight - y - h), w, h);
         }
 
         var marginTop = theme.MarginVertical;
@@ -301,11 +310,11 @@ public static class SlideTextFit
                 marginBottom += band;
         }
 
-        var width = Math.Max(200, CanvasWidth - 2 * theme.MarginHorizontal);
-        var height = Math.Max(150, CanvasHeight - marginTop - marginBottom);
+        var width = Math.Max(200, canvasWidth - 2 * theme.MarginHorizontal);
+        var height = Math.Max(150, canvasHeight - marginTop - marginBottom);
 
-        var (ax, ay, aw, ah) = AvoidExtraBoxes(over, theme.MarginHorizontal, marginTop, width, height);
-        return (new Thickness(ax, ay, CanvasWidth - ax - aw, CanvasHeight - ay - ah), aw, ah);
+        var (ax, ay, aw, ah) = AvoidExtraBoxes(over, theme.MarginHorizontal, marginTop, width, height, canvas);
+        return (new Thickness(ax, ay, canvasWidth - ax - aw, canvasHeight - ay - ah), aw, ah);
     }
 
     /// <summary>
@@ -315,34 +324,36 @@ public static class SlideTextFit
     /// size <see cref="SlideView"/> draws them.
     /// </summary>
     private static (double X, double Y, double W, double H) AvoidExtraBoxes(
-        SlideOverride? over, double x, double y, double w, double h)
+        SlideOverride? over, double x, double y, double w, double h, SlideCanvas canvas)
     {
         if (over is null || over.TextBoxes.Count == 0)
             return (x, y, w, h);
 
         var carved = TextAreaCarver.Carve(
             new BoxRect(x, y, w, h),
-            over.TextBoxes.Select(b => new BoxRect(b.X, b.Y, Math.Max(20, b.Width), Math.Max(20, b.Height))));
+            over.TextBoxes.Select(canvas.Place)
+                .Select(b => new BoxRect(b.X, b.Y, Math.Max(20, b.Width), Math.Max(20, b.Height))));
         return (carved.X, carved.Y, carved.W, carved.H);
     }
 
-    /// <summary>Where <see cref="SlideView"/> draws the caption, on the 1920×1080 canvas.</summary>
-    private static Rect CaptionBounds(SlideTheme theme, string caption, double pixelsPerDip)
+    /// <summary>Where <see cref="SlideView"/> draws the caption, on the slide's canvas.</summary>
+    private static Rect CaptionBounds(SlideTheme theme, string caption, double pixelsPerDip, SlideCanvas canvas)
     {
+        var (canvasWidth, canvasHeight) = (canvas.Width, canvas.Height);
         var text = new FormattedText(
             caption, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
             new Typeface(theme.CaptionFontFamily ?? theme.FontFamily),
             theme.CaptionFontSize, Brushes.White, pixelsPerDip);
 
         var inset = theme.MarginVertical * 0.5;
-        var width = Math.Min(text.WidthIncludingTrailingWhitespace, CanvasWidth - 2 * theme.MarginHorizontal);
+        var width = Math.Min(text.WidthIncludingTrailingWhitespace, canvasWidth - 2 * theme.MarginHorizontal);
         var left = theme.CaptionPosition switch
         {
             CaptionPosition.TopLeft or CaptionPosition.BottomLeft => theme.MarginHorizontal,
-            CaptionPosition.TopCenter or CaptionPosition.BottomCenter => (CanvasWidth - width) / 2,
-            _ => CanvasWidth - theme.MarginHorizontal - width,
+            CaptionPosition.TopCenter or CaptionPosition.BottomCenter => (canvasWidth - width) / 2,
+            _ => canvasWidth - theme.MarginHorizontal - width,
         };
-        var top = IsCaptionOnTop(theme.CaptionPosition) ? inset : CanvasHeight - inset - text.Height;
+        var top = IsCaptionOnTop(theme.CaptionPosition) ? inset : canvasHeight - inset - text.Height;
         return new Rect(left, top, width, text.Height);
     }
 

@@ -150,6 +150,10 @@ public partial class ProjectedView : UserControl
     {
         InitializeComponent();
 
+        // Everything that copies the output draws the words on its shape (an
+        // LED area, the floating window, the monitor), not on 16:9.
+        SlideRenderer.FollowsOutput = true;
+
         // The framing is expressed over a 1920×1080 canvas, so it has to be
         // recomputed whenever this control changes size — the same design
         // shows in a small preview box and on the projector.
@@ -166,6 +170,16 @@ public partial class ProjectedView : UserControl
             PerformanceMode.Changed -= OnPerformanceChanged;
             HookFeed(null);
         };
+    }
+
+    /// <summary>
+    /// Whose shape the words take: the projector's by default; a box of the
+    /// stage screen gives its own (tanda T), so the stage never copies the LED.
+    /// </summary>
+    public OutputCanvas CanvasSource
+    {
+        get => SlideRenderer.CanvasSource ?? OutputCanvas.Main;
+        set => SlideRenderer.CanvasSource = value;
     }
 
     private void OnPerformanceChanged(object? sender, EventArgs e) => ApplyPerformance();

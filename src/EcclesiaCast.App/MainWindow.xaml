@@ -2277,7 +2277,7 @@
                                                             <Grid>
                                                                 <!-- La diapositiva como sale en la pantalla (tanda C de la
                                                                      1.6.1): los mismos cortes de renglón y el fondo -->
-                                                                <controls:SlideThumbnail x:Name="cardSlide"
+                                                                <controls:SlideThumbnail x:Name="cardSlide" FollowsOutput="True"
                                                                                          Slide="{Binding Slide}"
                                                                                          Backdrop="{Binding DataContext.SlideCardBackdrop, ElementName=SlideGrid}"
                                                                                          BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"/>
@@ -2530,7 +2530,7 @@
                                 </Border>
                                 <Viewbox Stretch="Uniform"
                                          Visibility="{Binding PreviewIsStage, Converter={StaticResource BoolToVis}}">
-                                    <controls:StageView Width="1920" Height="1080"
+                                    <controls:StageView
                                                         DataContext="{Binding Projection}"
                                                         Layout="{Binding DataContext.ActiveStageLayout, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                 </Viewbox>
@@ -4150,6 +4150,9 @@
                         <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
                                    Margin="4,0,8,0" Text="en pausa"
                                    Visibility="{Binding IsCountdownPaused, Converter={StaticResource BoolToVis}}"/>
+                        <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                                   Margin="4,0,8,0" Text="detenida" ToolTip="{Binding CountdownPlaceText}"
+                                   Visibility="{Binding IsCountdownHeld, Converter={StaticResource BoolToVis}}"/>
                         <Button Command="{Binding ToggleCountdownPauseCommand}" Padding="8,2" Margin="0,0,4,0"
                                 FontSize="12" AutomationProperties.Name="Pausar o seguir la cuenta regresiva">
                             <Button.Style>

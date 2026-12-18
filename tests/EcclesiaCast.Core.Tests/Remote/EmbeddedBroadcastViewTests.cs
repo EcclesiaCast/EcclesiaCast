@@ -49,4 +49,21 @@ public class EmbeddedBroadcastViewTests
         var buttons = Regex.Matches(xaml, "AutomationProperties.Name=\"Multivista\"").Count;
         Assert.Equal(2, buttons);
     }
+
+    [Fact]
+    public void The_stream_page_sizes_everything_in_its_frame_not_in_the_window()
+    {
+        // Tanda T: con la transmisión vertical la página dibuja un marco 9:16. Un «vh»
+        // o «vw» suelto mediría la ventana de OBS y no el marco: todo va en --u, --fw y --fh.
+        var page = Source("src", "EcclesiaCast.App", "Remote", "OutputPage.cs");
+        var html = page[page.IndexOf("<style>", StringComparison.Ordinal)..];
+        var loose = Regex.Matches(html, @"\d(vh|vw)\b|'vh|'vw|vh'|vw'")
+            .Select(m => m.Value)
+            .ToList();
+
+        // Lo único permitido: los valores por defecto de las variables (la página horizontal de siempre).
+        Assert.Contains(":root { --u: 1vh; --fw: 1vw; --fh: 1vh; }", html);
+        Assert.Equal(["1vh", "1vw", "1vh"], loose);
+        Assert.Contains("setVertical(s.vertical)", html);
+    }
 }
