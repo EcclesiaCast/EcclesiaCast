@@ -288,9 +288,8 @@ public partial class NamePlateDesignerWindow : Window
 
         Preview.AnimateTransitions = animate;
         // A design that draws a QR needs a link to show one.
-        var sample = Selected.Design == NamePlateDesign.Social && _sample.Link.Length == 0
-            ? _sample with { Link = "https://ecclesiacast.org" }
-            : _sample;
+        var sample = Selected.Design != NamePlateDesign.Social ? _sample
+            : _sample with { ImagePath = null, Link = _sample.Link.Length > 0 ? _sample.Link : "https://ecclesiacast.org" };
         Preview.NamePlate = sample with { Style = Selected };
     }
 

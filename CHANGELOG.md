@@ -21,7 +21,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - En «✏ Diseñar…» se les cambian los colores, las letras, el ícono, la forma de la imagen, la
     etiqueta, la posición, la entrada, la salida y el tamaño de toda la placa (también a las
     clásicas).
-  - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan.
+  - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan, debajo del
+    estilo.
+  - **Vista previa en la pestaña**, con la forma de la pantalla, y **«Tamaño»** para agrandar o
+    achicar esa placa sola (se guarda con ella) sin tocar el estilo.
+  - Una placa lleva imagen o QR, no los dos.
+  - Toda la pestaña se desplaza junta: lo que se escribe y las guardadas.
   - Llevan imagen (no video). Si ya tenías estilos propios, los nuevos se agregan a tu lista.
 - **Pantallas LED de cualquier tamaño (Ajustes → Pantallas → «Pantalla LED»).** Las controladoras
   reciben 1920×1080 y muestran sólo un rectángulo del tamaño de la pantalla (por ejemplo 1152×768).
