@@ -2280,7 +2280,8 @@
                                                                 <controls:SlideThumbnail x:Name="cardSlide" FollowsOutput="True"
                                                                                          Slide="{Binding Slide}"
                                                                                          Backdrop="{Binding DataContext.SlideCardBackdrop, ElementName=SlideGrid}"
-                                                                                         BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"/>
+                                                                                         BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"
+                                                                                         BackdropTint="{Binding DataContext.SlideCardTint, ElementName=SlideGrid}"/>
                                                                 <!-- Las tarjetas de capítulo anterior/siguiente: sólo el texto -->
                                                                 <TextBlock x:Name="cardText" Text="{Binding PreviewText}" Margin="9"
                                                                            Visibility="Collapsed"

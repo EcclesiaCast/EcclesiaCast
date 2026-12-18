@@ -294,6 +294,8 @@ video «encima de todo» (no era por la pantalla de 1920×1200; se veía en el r
 - **Tanda W — Propiedades del medio:** botones para llevar la imagen al borde izquierdo/derecho/
   arriba/abajo además de «Reencuadrar», y al arrastrar un «imán» con líneas guía visibles cuando
   queda centrada o pegada a un borde (punto 42.1).
+  **Hecha el 17/12, falta probar.** Se sumó el brillo y tinte propios de cada medio (prometido a
+  Keldir por el formulario del 13/12).
 - **Tanda X — Anuncios con QR:** generar un QR grande (por ejemplo «Tiempo de ofrendas» con el QR
   de la iglesia), con diseños listos y QR guardados para reusar. Dónde: un apartado «Anuncios» o
   una plantilla de Sermones; decidir con Alexis (extra 4).

@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using EcclesiaCast.App.Services;
 using EcclesiaCast.Core.Media;
 
 namespace EcclesiaCast.App.ViewModels;
@@ -78,20 +79,40 @@ public sealed partial class MainViewModel
     private void ClearBrightness() => BackgroundBrightness = 0;
 
     /// <summary>
-    /// The brightness of the tab of the picture the cards of the grid show
-    /// behind the words (<see cref="SlideCardBackdrop"/>): the song's own
-    /// background, or the Bible's. 0 when they show the theme's.
+    /// The picture the cards of the grid show behind the words
+    /// (<see cref="SlideCardBackdrop"/>): the song's own background, or the
+    /// Bible's. Null when they show the theme's.
     /// </summary>
-    public double SlideCardBrightness
+    private MediaItem? SlideCardMedia =>
+        SlideCardBackdrop is null ? null
+        : IsSongOpen ? OwnBackgroundOf(SelectedSong)
+        : IsBibleOpen ? BibleBackgroundMedia
+        : null;
+
+    /// <summary>Its brightness: the one of its tab plus its own.</summary>
+    public double SlideCardBrightness =>
+        SlideCardMedia is { } media ? MediaColour.Brightness(TabRule(media.Category).Brightness, media) : 0;
+
+    /// <summary>Its tint, its opacity already in the brush; null without one.</summary>
+    public System.Windows.Media.Brush? SlideCardTint
     {
         get
         {
-            var media = IsSongOpen ? OwnBackgroundOf(SelectedSong) : IsBibleOpen ? BibleBackgroundMedia : null;
-            return media is null || SlideCardBackdrop is null ? 0 : TabRule(media.Category).Brightness;
+            var media = SlideCardMedia;
+            if (BrightnessVeil.TintBrush(media?.Tint) is not { } solid || MediaColour.TintOpacity(media) <= 0)
+                return null;
+
+            var brush = new System.Windows.Media.SolidColorBrush(solid.Color) { Opacity = MediaColour.TintOpacity(media) };
+            brush.Freeze();
+            return brush;
         }
     }
 
-    private void RefreshSlideCardBrightness() => OnPropertyChanged(nameof(SlideCardBrightness));
+    private void RefreshSlideCardBrightness()
+    {
+        OnPropertyChanged(nameof(SlideCardBrightness));
+        OnPropertyChanged(nameof(SlideCardTint));
+    }
 
     /// <summary>The cards follow their picture: whenever it may have changed, so may its brightness.</summary>
     protected override void OnPropertyChanged(System.ComponentModel.PropertyChangedEventArgs e)

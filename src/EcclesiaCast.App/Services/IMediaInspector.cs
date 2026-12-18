@@ -8,9 +8,10 @@ public interface IMediaInspector
     /// <summary>
     /// Edits the item in place; returns true if saved. The library is passed
     /// in so the operator can choose another item to fill the screen behind
-    /// this one.
+    /// this one, and the brightness of a tab, which adds to the media's own.
     /// </summary>
-    bool Edit(MediaItem item, IReadOnlyList<string> categories, IReadOnlyList<MediaItem> library);
+    bool Edit(MediaItem item, IReadOnlyList<string> categories, IReadOnlyList<MediaItem> library,
+        Func<string, int> tabBrightness);
 
     /// <summary>
     /// Asks what the tab decides for all its media (right click on a tab →

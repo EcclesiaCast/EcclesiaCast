@@ -28,6 +28,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - Una placa lleva imagen o QR, no los dos.
   - Toda la pestaña se desplaza junta: lo que se escribe y las guardadas.
   - Llevan imagen (no video). Si ya tenías estilos propios, los nuevos se agregan a tu lista.
+- **Cada imagen y cada video con su brillo y su tinte** (clic derecho → Propiedades → «Color»). El
+  brillo propio se suma al de la pestaña, y se ve en la pantalla, en PREVIEW, en LIVE y en las
+  tarjetas. Al actualizar arrancan todos en cero: nada cambia solo, ni aunque el medio tuviera
+  valores guardados de antes de octubre.
+- **Llevar la imagen a un borde** (Propiedades → «Al borde»: izquierda, derecha, arriba y abajo).
+  Al arrastrarla en la vista previa, un imán con líneas guía la sostiene centrada o contra un borde.
 - **Pantallas LED de cualquier tamaño (Ajustes → Pantallas → «Pantalla LED»).** Las controladoras
   reciben 1920×1080 y muestran sólo un rectángulo del tamaño de la pantalla (por ejemplo 1152×768).
   Escribís ese tamaño, y si hace falta dónde empieza, y la imagen va ahí con su forma: el resto de
