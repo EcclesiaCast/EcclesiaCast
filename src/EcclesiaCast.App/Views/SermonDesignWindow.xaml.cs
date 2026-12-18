@@ -40,9 +40,21 @@ public partial class SermonDesignWindow : Window
     private SermonPartKind _part = SermonPartKind.Title;
     private bool _loading;
 
-    public SermonDesignWindow(SermonDesignRequest request)
+    /// <summary>The shape being designed in (tanda U); the parts are always kept over 1920×1080.</summary>
+    private SlideCanvas _canvas;
+    private readonly OutputCanvas _shape = new();
+
+    public SermonDesignWindow(SermonDesignRequest request, SlideCanvas canvas, Action<bool> keepShape)
     {
         InitializeComponent();
+        BigView.CanvasSource = _shape;
+        ShapeBar.Chosen += onScreenShape =>
+        {
+            keepShape(onScreenShape);
+            ApplyShape(DesignShapes.CanvasFor(onScreenShape));
+            DrawBoxes();
+        };
+        ApplyShape(canvas);
         _request = request;
         _start = request.Design.Complete();
         _design = _start;
@@ -64,6 +76,21 @@ public partial class SermonDesignWindow : Window
     public SermonDesignAnswer? Answer { get; private set; }
 
     // ── Dibujo ───────────────────────────────────────────────────
+
+    private void ApplyShape(SlideCanvas canvas)
+    {
+        _canvas = canvas;
+        _shape.SetRatio(canvas.Ratio);
+        BoxesCanvas.Width = canvas.Width;
+        BoxesCanvas.Height = canvas.Height;
+        BigBox.AspectRatio = canvas.Ratio;
+        foreach (var thumb in new[] { TitleThumb, PointsThumb, VerseThumb })
+        {
+            thumb.CanvasShape = canvas;
+            ((AspectFitBox)thumb.Parent).AspectRatio = canvas.Ratio;
+        }
+        ShapeBar.Show(canvas);
+    }
 
     /// <summary>A slide of the sermon wearing the design as it is now.</summary>
     private SlideContent Dressed(int kind)
@@ -103,17 +130,18 @@ public partial class SermonDesignWindow : Window
             var part = _design.Part(kind);
             var on = kind == _part;
             var color = on ? Color.FromRgb(0xFF, 0xC8, 0x3D) : Color.FromArgb(0xB0, 0xFF, 0xFF, 0xFF);
+            var (x, y, width, height) = _canvas.Place(part.X, part.Y, part.Width, part.Height);
             var box = new System.Windows.Shapes.Rectangle
             {
-                Width = Math.Max(1, part.Width),
-                Height = Math.Max(1, part.Height),
+                Width = Math.Max(1, width),
+                Height = Math.Max(1, height),
                 Stroke = new SolidColorBrush(color),
                 StrokeThickness = on ? 5 : 3,
                 StrokeDashArray = [4, 3],
                 Fill = on ? new SolidColorBrush(Color.FromArgb(0x14, 0xFF, 0xC8, 0x3D)) : Brushes.Transparent,
             };
-            Canvas.SetLeft(box, part.X);
-            Canvas.SetTop(box, part.Y);
+            Canvas.SetLeft(box, x);
+            Canvas.SetTop(box, y);
             BoxesCanvas.Children.Add(box);
 
             // Its name on a dark tab over its top corner, so it reads on any background.
@@ -130,8 +158,8 @@ public partial class SermonDesignWindow : Window
                     Foreground = new SolidColorBrush(color),
                 },
             };
-            Canvas.SetLeft(tab, part.X);
-            Canvas.SetTop(tab, part.Y >= 44 ? part.Y - 42 : part.Y + 4);
+            Canvas.SetLeft(tab, x);
+            Canvas.SetTop(tab, y >= 44 ? y - 42 : y + 4);
             BoxesCanvas.Children.Add(tab);
         }
     }

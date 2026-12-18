@@ -12,6 +12,38 @@ public enum SermonLayout
     Right,
 }
 
+/// <summary>Where the QR code goes on an announcement: beside the words, or under them.</summary>
+public enum QrPlace
+{
+    Right,
+    Left,
+    Below,
+}
+
+/// <summary>A rectangle over the 1920×1080 canvas.</summary>
+public readonly record struct QrRect(double X, double Y, double Width, double Height);
+
+/// <summary>Where the title, the text and the code of an announcement go (tanda X).</summary>
+public sealed record QrLayout(QrRect Title, QrRect Text, QrRect Code)
+{
+    public static QrLayout For(QrPlace place, bool hasText)
+    {
+        if (place == QrPlace.Below)
+        {
+            return hasText
+                ? new QrLayout(new(160, 30, 1600, 180), new(160, 220, 1600, 180), new(650, 420, 620, 620))
+                : new QrLayout(new(160, 50, 1600, 250), new(160, 310, 1600, 80), new(610, 340, 700, 700));
+        }
+
+        var words = place == QrPlace.Right ? 110 : 850;
+        var code = place == QrPlace.Right ? 1140 : 100;
+        return new QrLayout(
+            hasText ? new(words, 100, 960, 510) : new(words, 140, 960, 800),
+            new(words, 650, 960, 320),
+            new(code, 200, 680, 680));
+    }
+}
+
 /// <summary>The blocks of words a sermon design styles, one per place they take on a kind of slide.</summary>
 public enum SermonPartKind
 {
@@ -88,6 +120,9 @@ public sealed record SermonDesign(
     /// <summary>The lettering of the titles, when it is not <see cref="Font"/>.</summary>
     public string? TitleFont { get; init; }
 
+    /// <summary>Where the code of an announcement goes, when the design says (see <see cref="QrSide"/>).</summary>
+    public QrPlace? Qr { get; init; }
+
     public SermonPart? TitleStyle { get; init; }
     public SermonPart? HeadingStyle { get; init; }
     public SermonPart? BodyStyle { get; init; }
@@ -100,6 +135,18 @@ public sealed record SermonDesign(
         SermonLayout.Centered => HAlign.Center,
         SermonLayout.Right => HAlign.Right,
         _ => HAlign.Left,
+    };
+
+    /// <summary>
+    /// Where this design puts the code of an announcement: what it says, or
+    /// else opposite its words (under them when they are centred).
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public QrPlace QrSide => Qr ?? Layout switch
+    {
+        SermonLayout.Centered => QrPlace.Below,
+        SermonLayout.Right => QrPlace.Left,
+        _ => QrPlace.Right,
     };
 
     /// <summary>The block of words <paramref name="kind"/> as this design draws it.</summary>
@@ -217,7 +264,7 @@ public sealed record SermonDesign(
         {
             if (!Wears(theme, saved))
                 return null;
-            return SermonDesigns.All.FirstOrDefault(d => d == saved) ?? saved;
+            return SermonDesigns.Known.FirstOrDefault(d => d == saved) ?? saved;
         }
 
         // Sermons from before the designs were written out: known by their letter and colours.
@@ -274,6 +321,89 @@ public static class SermonDesigns
         Pergamino(),
         Luz(),
     ];
+
+    /// <summary>
+    /// The designs made for announcements with a QR code (tanda X): offered in
+    /// the gallery of the sermons that have one.
+    /// </summary>
+    public static IReadOnlyList<SermonDesign> ForQr => QrDesigns.Value;
+
+    /// <summary>Every design that comes with the program.</summary>
+    public static IReadOnlyList<SermonDesign> Known => KnownDesigns.Value;
+
+    private static readonly Lazy<IReadOnlyList<SermonDesign>> QrDesigns =
+        new(() => [Ofrenda(), Bienvenida(), AvisoClaro(), Noche()]);
+
+    private static readonly Lazy<IReadOnlyList<SermonDesign>> KnownDesigns = new(() => [.. All, .. ForQr]);
+
+    private static SermonDesign Ofrenda()
+    {
+        const string gold = "#FFC857";
+        var d = new SermonDesign("QR · Ofrenda",
+            "Degradé verde, título con raya dorada y el QR grande a la derecha",
+            "Segoe UI", "#FFFFFF", "#12503B", gold, SermonLayout.Left, Bold: false)
+        {
+            Background2 = "#08241B",
+            Angle = 45,
+            TitleFont = "Segoe UI Semibold",
+            Qr = QrPlace.Right,
+        };
+        return d with
+        {
+            TitleStyle = d.Part(SermonPartKind.Title) with { Size = 130, Bold = true, Bar = gold, BarPlace = BarPlace.Under },
+        };
+    }
+
+    private static SermonDesign Bienvenida()
+    {
+        var d = new SermonDesign("QR · Bienvenida",
+            "Azul con todo centrado: el título arriba y el QR grande abajo",
+            "Segoe UI", "#FFFFFF", "#173B7A", "#8FD8FF", SermonLayout.Centered, Bold: false)
+        {
+            Background2 = "#0B1C42",
+            Angle = 90,
+            TitleFont = "Segoe UI Semibold",
+            Qr = QrPlace.Below,
+        };
+        return d with
+        {
+            TitleStyle = d.Part(SermonPartKind.Title) with { Size = 110, Bold = true },
+        };
+    }
+
+    private static SermonDesign AvisoClaro()
+    {
+        const string blue = "#1F5FD1";
+        var d = new SermonDesign("QR · Aviso claro",
+            "Fondo claro, letra azul noche y el QR a la izquierda: para salas con luz",
+            "Segoe UI", "#10213A", "#FFFFFF", blue, SermonLayout.Left, Bold: false)
+        {
+            Background2 = "#D9E4F5",
+            Angle = 90,
+            TitleFont = "Segoe UI Semibold",
+            Qr = QrPlace.Left,
+        };
+        return d with
+        {
+            TitleStyle = d.Part(SermonPartKind.Title) with { Size = 130, Bold = true, Bar = blue, BarPlace = BarPlace.Under },
+        };
+    }
+
+    private static SermonDesign Noche()
+    {
+        const string yellow = "#FFE45C";
+        var d = new SermonDesign("QR · Noche",
+            "Negro con título amarillo bien grueso y el QR a la derecha: el de más contraste",
+            "Segoe UI", "#FFFFFF", "#000000", yellow, SermonLayout.Left)
+        {
+            TitleFont = "Segoe UI Black",
+            Qr = QrPlace.Right,
+        };
+        return d with
+        {
+            TitleStyle = d.Part(SermonPartKind.Title) with { Size = 130, Color = yellow, Bold = false },
+        };
+    }
 
     /// <summary>Indigo going into plum, titles in a serif of posters with an amber rule under them.</summary>
     private static SermonDesign Amanecer()

@@ -46,7 +46,14 @@ public sealed record SlideTextBox(
     /// and its words shrink to fit it as the main words do. Copying a format
     /// matches it with the other slide's second version, not by its place.
     /// </summary>
-    bool SecondVersion = false)
+    bool SecondVersion = false,
+
+    /// <summary>
+    /// The box is a QR code of its <see cref="Text"/> (a link or any text)
+    /// instead of those words: always dark on white with its margin, so a
+    /// phone reads it, as big as fits the box.
+    /// </summary>
+    bool Qr = false)
 {
     /// <summary>A new box low on the canvas, out of the way of centred lyrics.</summary>
     public static SlideTextBox Fresh(string text = "Texto") =>

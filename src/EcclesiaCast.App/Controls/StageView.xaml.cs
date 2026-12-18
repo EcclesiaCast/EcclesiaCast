@@ -2,7 +2,9 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using EcclesiaCast.App.Services;
 using EcclesiaCast.App.ViewModels;
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Stage;
 
 namespace EcclesiaCast.App.Controls;
@@ -31,14 +33,23 @@ public partial class StageView : UserControl
                 box.Tick();
         };
 
-        // The clock only runs while the control is on screen somewhere.
+        // The clock only runs while the control is on screen somewhere, and
+        // only then does it follow the shape of the stage screen.
         Loaded += (_, _) =>
         {
             _clock.Start();
+            OutputCanvas.Stage.Changed -= OnStageCanvasChanged;
+            OutputCanvas.Stage.Changed += OnStageCanvasChanged;
+            if (_built != OutputCanvas.Stage.Current)
+                Build();
             foreach (var box in _boxes)
                 box.Tick();
         };
-        Unloaded += (_, _) => _clock.Stop();
+        Unloaded += (_, _) =>
+        {
+            _clock.Stop();
+            OutputCanvas.Stage.Changed -= OnStageCanvasChanged;
+        };
 
         DataContextChanged += OnDataContextChanged;
     }
@@ -54,17 +65,33 @@ public partial class StageView : UserControl
         set => SetValue(LayoutProperty, value);
     }
 
+    /// <summary>The canvas the boxes were last laid out on.</summary>
+    private SlideCanvas _built = SlideCanvas.Design;
+
+    private void OnStageCanvasChanged(object? sender, EventArgs e) => Build();
+
+    /// <summary>
+    /// Lays the boxes out on the shape of the stage screen (tanda T): its own
+    /// monitor, or its own area, never the shape of the LED. The boxes are
+    /// drawn over 1920×1080 in the editor and stretched to it, as the boxes of
+    /// a song's design are; their letters keep their size.
+    /// </summary>
     private void Build()
     {
         Surface.Children.Clear();
         _boxes.Clear();
+
+        var canvas = OutputCanvas.Stage.Current;
+        _built = canvas;
+        Surface.Width = canvas.Width;
+        Surface.Height = canvas.Height;
 
         if (Layout is not { } layout)
             return;
 
         foreach (var box in layout.Boxes)
         {
-            var view = new StageBoxView(box, _vm);
+            var view = new StageBoxView(box, _vm, canvas);
             _boxes.Add(view);
             Surface.Children.Add(view);
         }

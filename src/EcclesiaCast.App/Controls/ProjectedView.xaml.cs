@@ -117,7 +117,7 @@ public partial class ProjectedView : UserControl
     /// </summary>
     public static readonly DependencyProperty BackgroundBrightnessProperty =
         DependencyProperty.Register(nameof(BackgroundBrightness), typeof(double), typeof(ProjectedView),
-            new PropertyMetadata(0d, (d, e) => BrightnessVeil.Apply(((ProjectedView)d).MediaVeil, (double)e.NewValue)));
+            new PropertyMetadata(0d, (d, _) => ((ProjectedView)d).ApplyColour(TimeSpan.Zero)));
 
     public double BackgroundBrightness
     {
@@ -150,6 +150,10 @@ public partial class ProjectedView : UserControl
     {
         InitializeComponent();
 
+        // Everything that copies the output draws the words on its shape (an
+        // LED area, the floating window, the monitor), not on 16:9.
+        SlideRenderer.FollowsOutput = true;
+
         // The framing is expressed over a 1920×1080 canvas, so it has to be
         // recomputed whenever this control changes size — the same design
         // shows in a small preview box and on the projector.
@@ -166,6 +170,16 @@ public partial class ProjectedView : UserControl
             PerformanceMode.Changed -= OnPerformanceChanged;
             HookFeed(null);
         };
+    }
+
+    /// <summary>
+    /// Whose shape the words take: the projector's by default; a box of the
+    /// stage screen gives its own (tanda T), so the stage never copies the LED.
+    /// </summary>
+    public OutputCanvas CanvasSource
+    {
+        get => SlideRenderer.CanvasSource ?? OutputCanvas.Main;
+        set => SlideRenderer.CanvasSource = value;
     }
 
     private void OnPerformanceChanged(object? sender, EventArgs e) => ApplyPerformance();
@@ -856,7 +870,31 @@ public partial class ProjectedView : UserControl
         FillColorLayer.Visibility = needsFill && !showFillImage ? Visibility.Visible : Visibility.Collapsed;
         FillColorLayer.Fill = MediaFraming.FillBrush(media);
 
+        ShowColourOf(media);
         ApplyLiveVideo();
+    }
+
+    // ── Brillo y tinte ───────────────────────────────────────────
+
+    /// <summary>The media whose own brightness and tint the veils show.</summary>
+    private MediaItem? _colourMedia;
+
+    /// <summary>
+    /// Takes the colour of <paramref name="media"/>, when its picture is the one
+    /// being drawn. A change of media moves the veils at the pace of the fade.
+    /// </summary>
+    private void ShowColourOf(MediaItem? media)
+    {
+        var changed = media?.Id != _colourMedia?.Id;
+        _colourMedia = media;
+        ApplyColour(changed && AnimateTransitions ? TransitionSettings.Current.Media : TimeSpan.Zero);
+    }
+
+    /// <summary>The tab's brightness (<see cref="BackgroundBrightness"/>) plus the media's own, and its tint.</summary>
+    private void ApplyColour(TimeSpan fade)
+    {
+        BrightnessVeil.Apply(MediaVeil, MediaColour.Brightness(BackgroundBrightness, _colourMedia), fade);
+        BrightnessVeil.ApplyTint(MediaTint, _colourMedia, fade);
     }
 
 

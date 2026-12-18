@@ -29,6 +29,16 @@ public sealed record NamePlate(
     /// <summary>What the QR code of the «Redes con QR» design opens; empty, no code.</summary>
     public string Link { get; init; } = "";
 
+    /// <summary>The smallest and largest size of one plate, in percent of its style's.</summary>
+    public const int MinSize = 50, MaxSize = 160;
+
+    /// <summary>Size of this plate alone, in percent of its style's (100: as the style says).</summary>
+    public int Size { get; init; } = 100;
+
+    /// <summary>A QR code and a picture do not go together: with a picture, there is no code.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string QrLink => HasImage ? "" : Link;
+
     /// <summary>
     /// The style itself, filled in when the plate goes on the screen (the list
     /// keeps only its name, so changing a style changes every plate that uses it).
@@ -36,9 +46,16 @@ public sealed record NamePlate(
     [System.Text.Json.Serialization.JsonIgnore]
     public NamePlateStyle? Style { get; init; }
 
-    /// <summary>The style to draw it with: its own, or the classic one.</summary>
+    /// <summary>The style to draw it with (its own, or the classic one), at this plate's size.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
-    public NamePlateStyle Look => Style ?? NamePlateStyle.Classic;
+    public NamePlateStyle Look
+    {
+        get
+        {
+            var style = Style ?? NamePlateStyle.Classic;
+            return Size == 100 ? style : style with { Scale = (int)Math.Round(style.Scale * Size / 100d) };
+        }
+    }
 
     /// <summary>The stream always shows a plate; the projector, unless it is for the stream only.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
@@ -61,7 +78,7 @@ public sealed record NamePlate(
     /// <inheritdoc cref="Clean(string?, string?)"/>
     public static NamePlate? Clean(
         string? name, string? role, string? imagePath, bool imageRight, string? styleName, bool streamOnly = false,
-        string? tag = null, string? link = null)
+        string? tag = null, string? link = null, int size = 100)
     {
         var plate = new NamePlate(
             (name ?? "").Trim(),
@@ -73,6 +90,7 @@ public sealed record NamePlate(
         {
             Tag = (tag ?? "").Trim(),
             Link = (link ?? "").Trim(),
+            Size = Math.Clamp(size, MinSize, MaxSize),
         };
         return plate.IsEmpty ? null : plate;
     }
@@ -152,7 +170,7 @@ public static class NamePlateList
             return (JsonSerializer.Deserialize<List<NamePlate>>(json) ?? [])
                 .Select(p => p is null
                     ? null
-                    : NamePlate.Clean(p.Name, p.Role, p.ImagePath, p.ImageRight, p.StyleName, p.StreamOnly, p.Tag, p.Link))
+                    : NamePlate.Clean(p.Name, p.Role, p.ImagePath, p.ImageRight, p.StyleName, p.StreamOnly, p.Tag, p.Link, p.Size))
                 .OfType<NamePlate>()
                 .Take(MaxPlates)
                 .ToList();

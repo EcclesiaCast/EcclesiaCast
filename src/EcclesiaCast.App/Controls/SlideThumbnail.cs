@@ -5,6 +5,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using EcclesiaCast.App.Services;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Themes;
 
@@ -12,7 +13,8 @@ namespace EcclesiaCast.App.Controls;
 
 /// <summary>
 /// The card of a slide in the grid, drawn the way the screen shows it (asked
-/// for on 9/12/2026): the words go on the same 1920×1080 canvas, in the same
+/// for on 9/12/2026): the words go on the same canvas as the screen's (1920×1080,
+/// or the shape of the output with <see cref="FollowsOutput"/>), in the same
 /// box, letter and size <see cref="SlideTextFit"/> picks for the projector, so
 /// the lines break in the same places; and behind them the song's own
 /// background, or the theme's picture or colour.
@@ -45,6 +47,17 @@ public sealed class SlideThumbnail : Border
         DependencyProperty.Register(nameof(BackdropBrightness), typeof(double), typeof(SlideThumbnail),
             new PropertyMetadata(0d, (d, _) => ((SlideThumbnail)d).QueueRender()));
 
+    /// <summary>The tint of the picture behind, its opacity already in the brush; null for none.</summary>
+    public static readonly DependencyProperty BackdropTintProperty =
+        DependencyProperty.Register(nameof(BackdropTint), typeof(Brush), typeof(SlideThumbnail),
+            new PropertyMetadata(null, (d, _) => ((SlideThumbnail)d).QueueRender()));
+
+    public Brush? BackdropTint
+    {
+        get => (Brush?)GetValue(BackdropTintProperty);
+        set => SetValue(BackdropTintProperty, value);
+    }
+
     public double BackdropBrightness
     {
         get => (double)GetValue(BackdropBrightnessProperty);
@@ -63,8 +76,58 @@ public sealed class SlideThumbnail : Border
         set => SetValue(BackdropProperty, value);
     }
 
-    private const double CanvasWidth = SlideTextFit.CanvasWidth;
-    private const double CanvasHeight = SlideTextFit.CanvasHeight;
+    public static readonly DependencyProperty CanvasShapeProperty =
+        DependencyProperty.Register(nameof(CanvasShape), typeof(SlideCanvas), typeof(SlideThumbnail),
+            new PropertyMetadata(SlideCanvas.Design, (d, e) => ((SlideThumbnail)d).UseShape((SlideCanvas)e.NewValue)));
+
+    /// <summary>A shape given by a designer (tanda U), instead of following the output.</summary>
+    public SlideCanvas CanvasShape
+    {
+        get => (SlideCanvas)GetValue(CanvasShapeProperty);
+        set => SetValue(CanvasShapeProperty, value);
+    }
+
+    /// <summary>The canvas the card is drawn on: 1920×1080, or the shape of the output.</summary>
+    private SlideCanvas _shape = SlideCanvas.Design;
+
+    private double CanvasWidth => _shape.Width;
+    private double CanvasHeight => _shape.Height;
+
+    private bool _followsOutput;
+
+    /// <summary>
+    /// The card takes the shape of the output (an LED screen, the floating
+    /// window, the monitor), as the grid of the main window does. The cards of
+    /// the designers keep the 1920×1080 of the designs.
+    /// </summary>
+    public bool FollowsOutput
+    {
+        get => _followsOutput;
+        set
+        {
+            if (_followsOutput == value)
+                return;
+            _followsOutput = value;
+            if (!value)
+                OutputCanvas.Main.Changed -= OnOutputCanvasChanged;
+            else if (IsLoaded)
+                OutputCanvas.Main.Changed += OnOutputCanvasChanged;
+            UseShape(value ? OutputCanvas.Main.Current : SlideCanvas.Design);
+        }
+    }
+
+    private void OnOutputCanvasChanged(object? sender, EventArgs e) => UseShape(OutputCanvas.Main.Current);
+
+    private void UseShape(SlideCanvas shape)
+    {
+        if (shape == _shape)
+            return;
+
+        _shape = shape;
+        _canvas.Width = shape.Width;
+        _canvas.Height = shape.Height;
+        QueueRender();
+    }
 
     private static readonly Brush DefaultBackground = Frozen(new SolidColorBrush(Color.FromRgb(0x10, 0x14, 0x1E)));
 
@@ -91,13 +154,23 @@ public sealed class SlideThumbnail : Border
         },
     });
 
-    private readonly Grid _canvas = new() { Width = CanvasWidth, Height = CanvasHeight, ClipToBounds = true };
+    private readonly Grid _canvas = new() { Width = SlideCanvas.DesignWidth, Height = SlideCanvas.DesignHeight, ClipToBounds = true };
     private bool _queued;
 
     public SlideThumbnail()
     {
         Child = new Viewbox { Stretch = Stretch.Uniform, Child = _canvas };
-        Loaded += (_, _) => DrawNowOrQueue();
+        Loaded += (_, _) =>
+        {
+            if (_followsOutput)
+            {
+                OutputCanvas.Main.Changed -= OnOutputCanvasChanged;
+                OutputCanvas.Main.Changed += OnOutputCanvasChanged;
+                UseShape(OutputCanvas.Main.Current);
+            }
+            DrawNowOrQueue();
+        };
+        Unloaded += (_, _) => OutputCanvas.Main.Changed -= OnOutputCanvasChanged;
         IsVisibleChanged += (_, _) => QueueRender();
     }
 
@@ -119,7 +192,7 @@ public sealed class SlideThumbnail : Border
     /// </summary>
     private void DrawNowOrQueue()
     {
-        if (!IsVisible || KeyOf(Slide, Backdrop) is not { } key || !Drawn.Contains(key) || !TakeDrawNow())
+        if (!IsVisible || KeyOf(Slide, Backdrop, _shape) is not { } key || !Drawn.Contains(key) || !TakeDrawNow())
         {
             QueueRender();
             return;
@@ -153,13 +226,13 @@ public sealed class SlideThumbnail : Border
     }
 
     /// <summary>Everything that changes the drawing of a card, as text; null when it cannot be read.</summary>
-    private static string? KeyOf(SlideContent? slide, ImageSource? backdrop)
+    private static string? KeyOf(SlideContent? slide, ImageSource? backdrop, SlideCanvas shape)
     {
         if (slide is null)
             return null;
         try
         {
-            return System.Text.Json.JsonSerializer.Serialize(slide) + "|" + backdrop;
+            return System.Text.Json.JsonSerializer.Serialize(slide) + "|" + backdrop + "|" + shape.Width + "x" + shape.Height;
         }
         catch (Exception)
         {
@@ -189,7 +262,7 @@ public sealed class SlideThumbnail : Border
     {
         _canvas.Children.Clear();
         var slide = Slide;
-        Remember(KeyOf(slide, Backdrop));
+        Remember(KeyOf(slide, Backdrop, _shape));
         var theme = slide?.Theme ?? SlideTheme.Fallback;
         var over = slide?.Override;
 
@@ -214,6 +287,8 @@ public sealed class SlideThumbnail : Border
                 Opacity = EcclesiaCast.Core.Media.MediaTabRule.VeilOpacity(BackdropBrightness),
             });
         }
+        if (Backdrop is not null && BackdropTint is { } tint)
+            _canvas.Children.Add(new Rectangle { Width = CanvasWidth, Height = CanvasHeight, Fill = tint });
         if (theme.BackgroundDim > 0)
             _canvas.Children.Add(new Rectangle { Fill = Brushes.Black, Opacity = Math.Clamp(theme.BackgroundDim, 0, 1) });
 
@@ -223,7 +298,7 @@ public sealed class SlideThumbnail : Border
         var textCase = over?.Case ?? theme.TextCase;
         var main = SlideTextFit.ApplyCase(slide.MainText, textCase);
         var secondary = SlideTextFit.ApplyCase(slide.SecondaryText, textCase);
-        var fit = SlideTextFit.Fit(slide, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip);
+        var fit = SlideTextFit.Fit(slide, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip, _shape);
 
         var alignH = over?.AlignH ?? theme.AlignH;
         var alignV = over?.AlignV ?? theme.AlignV;
@@ -312,9 +387,10 @@ public sealed class SlideThumbnail : Border
             var layer = new Canvas();
             foreach (var box in boxes)
             {
-                var holder = SlideDecor.Box(box, fontFamily, textCase);
-                Canvas.SetLeft(holder, box.X);
-                Canvas.SetTop(holder, box.Y);
+                var placed = _shape.Place(box);
+                var holder = SlideDecor.Box(placed, fontFamily, textCase);
+                Canvas.SetLeft(holder, placed.X);
+                Canvas.SetTop(holder, placed.Y);
                 layer.Children.Add(holder);
             }
 

@@ -7,17 +7,78 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Diseñar con la forma real de la pantalla.** Si la salida principal no es 16:9 (por ejemplo una
+  pantalla LED de 3:2), al abrir un editor de diseño (canciones, sermones, temas o placas) el
+  programa pregunta si querés diseñar en la forma de tu pantalla o en 16:9. En las canciones y los
+  sermones la respuesta queda guardada con cada uno. Arriba del lienzo un aviso dice en qué forma
+  estás diseñando, con un botón para cambiarla. El lienzo, la vista previa, las miniaturas y la
+  galería de diseños usan esa forma. Con una pantalla 16:9 no cambia nada.
+- El título de las ventanas de diseño dice qué canción o qué sermón estás editando.
+
+- **Anuncios con QR, en Sermones:** un título grande, un texto corto opcional y un código QR grande
+  que genera el programa a partir de un enlace o un texto.
+  - Botón **➕ QR** de la pestaña Sermones (o **Edición → Nuevo anuncio con QR…**), y «Anuncio con
+    QR…» entre los formatos de diapositiva de un sermón.
+  - Cuatro diseños pensados para anuncios (Ofrenda, Bienvenida, Aviso claro y Noche), que aparecen
+    en la galería de los sermones que tienen un QR. Los otros diez diseños también lo acomodan.
+  - **QR guardados** con nombre, para volver a usarlos sin escribir el enlace.
+  - Sale en el proyector y en la transmisión. El QR va siempre oscuro sobre blanco, con su margen.
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.
   - En «✏ Diseñar…» se les cambian los colores, las letras, el ícono, la forma de la imagen, la
     etiqueta, la posición, la entrada, la salida y el tamaño de toda la placa (también a las
     clásicas).
-  - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan.
+  - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan, debajo del
+    estilo.
+  - **Vista previa en la pestaña**, con la forma de la pantalla, y **«Tamaño»** para agrandar o
+    achicar esa placa sola (se guarda con ella) sin tocar el estilo.
+  - Una placa lleva imagen o QR, no los dos.
+  - Toda la pestaña se desplaza junta: lo que se escribe y las guardadas.
   - Llevan imagen (no video). Si ya tenías estilos propios, los nuevos se agregan a tu lista.
+- **Cada imagen y cada video con su brillo y su tinte** (clic derecho → Propiedades → «Color»). El
+  brillo propio se suma al de la pestaña, y se ve en la pantalla, en PREVIEW, en LIVE y en las
+  tarjetas. Al actualizar arrancan todos en cero: nada cambia solo, ni aunque el medio tuviera
+  valores guardados de antes de octubre.
+- **Llevar la imagen a un borde** (Propiedades → «Al borde»: izquierda, derecha, arriba y abajo).
+  Al arrastrarla en la vista previa, un imán con líneas guía la sostiene centrada o contra un borde.
+- **Pantallas LED de cualquier tamaño (Ajustes → Pantallas → «Pantalla LED»).** Las controladoras
+  reciben 1920×1080 y muestran sólo un rectángulo del tamaño de la pantalla (por ejemplo 1152×768).
+  Escribís ese tamaño, y si hace falta dónde empieza, y la imagen va ahí con su forma: el resto de
+  la salida queda negro. El panel LIVE toma la misma forma. Se guarda por cada salida.
+  - **Patrón de prueba:** un borde rojo, las esquinas, una grilla y un círculo, con el tamaño en el
+    medio. Si falta un lado, la imagen está cortada o corrida para ese lado; si el círculo se ve
+    ovalado, la controladora estira la imagen. En los números, ↑ y ↓ suman o restan 1 (con Shift, 10).
+  - **La letra toma la forma de la pantalla.** La letra, la Biblia, las placas de nombre, la cuenta
+    regresiva y los avisos ya no se arman sobre un 16:9 fijo: en una LED de 3:2 la letra sale más
+    grande, y en una pantalla ancha (2,5:1) el fondo y la letra llegan de punta a punta. Lo mismo
+    con un monitor que no es 16:9 (por ejemplo 16:10) y con la ventana flotante. Las miniaturas de
+    las diapositivas, PREVIEW, LIVE y el espejo de la pantalla de escenario toman la misma forma.
+    Los cuadros que dibujaste en un diseño se estiran a la pantalla sin cambiar el tamaño de su
+    letra.
+  - **Cada salida con su forma.** La pantalla de escenario ya no copia la forma de la LED: toma la
+    de su monitor, y también puede tener su propia área («Ajustar: La pantalla del escenario»). Sus
+    cuadros se estiran a esa forma, y el cuadro «Igual a la pantalla principal» arma la letra con
+    la forma del cuadro, sin barras.
+  - **Dónde va la LED, de una lista:** arriba a la izquierda, al centro o a la derecha, en el medio
+    o abajo. «Desde la izquierda» y «Desde arriba» se calculan solos, y si después cambiás el
+    tamaño la imagen se queda en ese lugar.
+- **Transmisión horizontal o vertical (Transmisión → Salida para OBS o vMix…).** Elegís
+  «Horizontal 16:9» o «Vertical 9:16», aparte de las pantallas. En vertical la página de OBS
+  (/salida y las demás) arma la letra, las placas, la cuenta regresiva y los medios en un 9:16:
+  en OBS la fuente va en 1080×1920. La pestaña TRANSMISIÓN y la Multivista toman esa forma.
+
+### Arreglado
+
+- **El fondo propio de una canción ya no queda en negro** al volver a proyectarla después de un
+  video «encima de todo»: al sacarse el video, la canción vuelve a poner su fondo.
 
 ### Cambiado
 
+- **La vista previa de «Propiedades del medio» tiene la forma de la pantalla.** El rectángulo
+  blanco ya no es siempre 16:9: en una LED de 3:2 (o una pantalla ancha) se ve con esa forma, así
+  que las barras, el recorte de «Rellenar» y el estirado se ven como van a salir. En un video,
+  **▶ Reproducir** lo muestra moviéndose ahí mismo, siempre sin sonido y con el recorte elegido.
 - **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
   siempre de golpe, y parecía que el fundido del tema no andaba aunque en la pantalla de proyección
   sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.

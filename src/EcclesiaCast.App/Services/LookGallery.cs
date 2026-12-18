@@ -35,6 +35,9 @@ public sealed class LookGalleryRequest
 
     public required IReadOnlyList<GallerySlide> Slides { get; init; }
 
+    /// <summary>The shape the cards and the big preview are drawn in (tanda U).</summary>
+    public required Core.Presentation.SlideCanvas Canvas { get; init; }
+
     /// <summary>The slide shown big and on the cards first (an index into <see cref="Slides"/>).</summary>
     public int Focus { get; init; }
 
@@ -79,6 +82,9 @@ public sealed class SermonDesignRequest
 {
     /// <summary>The window's title: «Diseño del sermón «…»».</summary>
     public required string Title { get; init; }
+
+    /// <summary>The sermon, which keeps the shape its editors draw in (tanda U).</summary>
+    public required Core.Songs.Song Song { get; init; }
 
     /// <summary>The design to retouch.</summary>
     public required SermonDesign Design { get; init; }

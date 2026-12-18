@@ -19,9 +19,11 @@ public partial class NamePlateDesignerWindow : Window
     private bool _loading;
 
     /// <param name="sample">The plate written in the tab, to see each style with it.</param>
-    public NamePlateDesignerWindow(NamePlate sample)
+    public NamePlateDesignerWindow(NamePlate sample, SlideCanvas canvas)
     {
         InitializeComponent();
+        ShapeBar.Chosen += onScreenShape => ApplyShape(DesignShapes.CanvasFor(onScreenShape));
+        ApplyShape(canvas);
         _sample = sample;
         _styles = NamePlateStyleSettings.Current.ToList();
 
@@ -49,6 +51,14 @@ public partial class NamePlateDesignerWindow : Window
     public string ChosenStyle => _index >= 0 && _index < _styles.Count ? _styles[_index].Name : NamePlateStyle.Classic.Name;
 
     private NamePlateStyle Selected => _styles[_index];
+
+    /// <summary>The shape the plate is looked at in (tanda U).</summary>
+    private void ApplyShape(SlideCanvas canvas)
+    {
+        Preview.CanvasSource = new OutputCanvas(canvas);
+        PreviewBox.AspectRatio = canvas.Ratio;
+        ShapeBar.Show(canvas);
+    }
 
     // ── La lista ─────────────────────────────────────────────────
 
@@ -278,9 +288,8 @@ public partial class NamePlateDesignerWindow : Window
 
         Preview.AnimateTransitions = animate;
         // A design that draws a QR needs a link to show one.
-        var sample = Selected.Design == NamePlateDesign.Social && _sample.Link.Length == 0
-            ? _sample with { Link = "https://ecclesiacast.org" }
-            : _sample;
+        var sample = Selected.Design != NamePlateDesign.Social ? _sample
+            : _sample with { ImagePath = null, Link = _sample.Link.Length > 0 ? _sample.Link : "https://ecclesiacast.org" };
         Preview.NamePlate = sample with { Style = Selected };
     }
 

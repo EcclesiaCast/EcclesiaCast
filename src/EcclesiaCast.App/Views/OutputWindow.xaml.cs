@@ -31,6 +31,7 @@ public partial class OutputWindow : Window
         if (floating)
             MakeFloating();
         DataContextChanged += OnDataContextChanged;
+        OutputAreaSettings.Changed += OnOutputAreaChanged;
         YouTube.Ended += (_, _) => VideoEnded?.Invoke(this, EventArgs.Empty);
         YouTube.Refused += (_, code) => YouTubeRefused?.Invoke(this, code);
         YouTube.DoubleClicked += (_, _) => TurnOffForDoubleClick();
@@ -651,11 +652,14 @@ public partial class OutputWindow : Window
     /// <summary>
     /// Darkens or lightens the media, −100 to +100: the veil of the projected
     /// view covers the picture and the VLC video behind it; YouTube is a
-    /// window of its own on top, so it draws the same veil inside its page.
+    /// window of its own on top, so it draws the same veil inside its page,
+    /// with the media's own brightness and tint.
     /// </summary>
     public void SetBrightness(double amount)
     {
-        YouTube.SetBrightness(amount);
+        var media = (DataContext as ProjectionViewModel)?.Background;
+        YouTube.SetBrightness(MediaColour.Brightness(amount, media));
+        YouTube.SetTint(media);
         Projected.BackgroundBrightness = amount;
     }
 
@@ -685,6 +689,7 @@ public partial class OutputWindow : Window
         // following the projection: its players are gone.
         if (DataContext is INotifyPropertyChanged vm)
             vm.PropertyChanged -= OnProjectionChanged;
+        OutputAreaSettings.Changed -= OnOutputAreaChanged;
 
         Video.Stop();
         LogoVideo.Stop();
@@ -704,6 +709,56 @@ public partial class OutputWindow : Window
         SetWindowPos(hwnd, IntPtr.Zero,
             _display.X, _display.Y, _display.Width, _display.Height,
             SWP_NOZORDER | SWP_FRAMECHANGED | SWP_SHOWWINDOW | SWP_NOACTIVATE);
+        ApplyOutputArea();
+    }
+
+    // ── Pantalla LED: el área de la salida donde va la imagen ────
+
+    private void OnOutputAreaChanged(object? sender, EventArgs e) => ApplyOutputArea();
+
+    /// <summary>The screen's DPI changed (the window landed on another monitor): the area is in pixels.</summary>
+    protected override void OnDpiChanged(System.Windows.DpiScale oldDpi, System.Windows.DpiScale newDpi)
+    {
+        base.OnDpiChanged(oldDpi, newDpi);
+        ApplyOutputArea();
+    }
+
+    /// <summary>
+    /// An LED controller shows only a rectangle of what it gets (Ajustes →
+    /// Pantallas → «Pantalla LED»): the picture goes in that rectangle, at its
+    /// shape, and the rest of the output stays black. Without an area the
+    /// picture fills the output, as always. The floating window keeps its own shape.
+    /// </summary>
+    private void ApplyOutputArea()
+    {
+        var area = IsFloating || _display is null ? null : OutputAreaSettings.For(_display);
+        if (area is { } a)
+        {
+            // The area is in pixels of the output; WPF lays out in its own units.
+            var toDip = PresentationSource.FromVisual(this)?.CompositionTarget?.TransformFromDevice
+                        ?? System.Windows.Media.Matrix.Identity;
+            Stage.HorizontalAlignment = HorizontalAlignment.Left;
+            Stage.VerticalAlignment = VerticalAlignment.Top;
+            Stage.Margin = new Thickness(a.X * toDip.M11, a.Y * toDip.M22, 0, 0);
+            Stage.Width = a.Width * toDip.M11;
+            Stage.Height = a.Height * toDip.M22;
+        }
+        else if (!IsFloating)
+        {
+            Stage.ClearValue(HorizontalAlignmentProperty);
+            Stage.ClearValue(VerticalAlignmentProperty);
+            Stage.ClearValue(MarginProperty);
+            Stage.ClearValue(WidthProperty);
+            Stage.ClearValue(HeightProperty);
+        }
+
+        var pattern = !IsFloating && OutputAreaSettings.ShowsTestPatternOn(_display);
+        TestPattern.Visibility = pattern ? Visibility.Visible : Visibility.Collapsed;
+        if (pattern)
+        {
+            TestPattern.PixelWidth = area?.Width ?? _display!.Width;
+            TestPattern.PixelHeight = area?.Height ?? _display!.Height;
+        }
     }
 
     private const int GWL_EXSTYLE = -20;
