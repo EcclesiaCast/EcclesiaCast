@@ -2774,7 +2774,10 @@
                             </DockPanel>
 
                             <!-- ── Placas de nombre («lower third», GitHub #37) ── -->
-                            <DockPanel Visibility="{Binding IsChecked, ElementName=TabPlates, Converter={StaticResource BoolToVis}}">
+                            <!-- Todo el contenido (del nombre a las guardadas) corre en un solo scroll -->
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                          Visibility="{Binding IsChecked, ElementName=TabPlates, Converter={StaticResource BoolToVis}}">
+                            <StackPanel>
                                 <TextBlock DockPanel.Dock="Top"
                                            Style="{StaticResource LearningHint}"
                                            Text="Una tarjeta con el nombre de quien habla o canta. Su estilo dice cómo se ve y dónde sale; queda guardada en la lista para la próxima."
@@ -2961,6 +2964,8 @@
                                              AllowDrop="True" DragOver="SavedPlatesList_DragOver" Drop="SavedPlatesList_Drop"
                                              Background="Transparent" BorderThickness="0"
                                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                             PreviewMouseWheel="SavedPlatesList_PreviewMouseWheel"
                                              AutomationProperties.Name="Placas guardadas">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate>
@@ -3022,7 +3027,8 @@
                                         </TextBlock.Style>
                                     </TextBlock>
                                 </Grid>
-                            </DockPanel>
+                            </StackPanel>
+                            </ScrollViewer>
 
                             <!-- ── Resaltar en vivo ── -->
                             <DockPanel Visibility="{Binding IsChecked, ElementName=TabHighlight, Converter={StaticResource BoolToVis}}">

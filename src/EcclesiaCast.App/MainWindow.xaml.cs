@@ -2127,6 +2127,18 @@ public partial class MainWindow : Window
         _plateDragStart = _plateDragItem is null ? null : e.GetPosition(this);
     }
 
+    // La lista ya no scrollea sola: la rueda sube al scroll de toda la pestaña de placas.
+    private void SavedPlatesList_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (e.Handled || sender is not UIElement list) return;
+        e.Handled = true;
+        list.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta)
+        {
+            RoutedEvent = UIElement.MouseWheelEvent,
+            Source = sender
+        });
+    }
+
     private void SavedPlatesList_PreviewMouseMove(object sender, MouseEventArgs e)
     {
         if (e.LeftButton != MouseButtonState.Pressed)
