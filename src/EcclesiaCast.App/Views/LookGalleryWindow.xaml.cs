@@ -79,9 +79,22 @@ public partial class LookGalleryWindow : Window
     private int _focus;
     private Card? _hovered;
 
+    // The shape the cards are drawn in (tanda U), read by their templates.
+    public SlideCanvas Shape { get; }
+
+    public double ShapeRatio => Shape.Ratio;
+
+    public double CardWidth => DesignShapes.Fit(Shape, 186, 150).Width;
+
+    public double CardHeight => DesignShapes.Fit(Shape, 186, 150).Height;
+
     public LookGalleryWindow(LookGalleryRequest request)
     {
+        Shape = request.Canvas;
         InitializeComponent();
+        BigView.CanvasSource = new OutputCanvas(Shape);
+        BigBox.AspectRatio = Shape.Ratio;
+        ShapeBar.Show(Shape, canSwitch: false);
         _request = request;
         _choices = request.Choices.ToList();
         Title = request.Title;

@@ -180,7 +180,7 @@
                  de al lado cambian juntos. -->
             <!-- El cuadro es un poco más alto que 16:9: alrededor del rectángulo de
                  la pantalla se ve el resto de la imagen, oscurecido. -->
-            <controls:AspectFitBox AspectRatio="1.66" MaxBoxHeight="232">
+            <controls:AspectFitBox x:Name="PreviewBox" AspectRatio="1.66" MaxBoxHeight="232">
             <Border x:Name="PreviewFrame" CornerRadius="4" Background="#10141E" Cursor="SizeAll"
                     BorderBrush="{StaticResource LineBrush}" BorderThickness="1" ClipToBounds="True"
                     Focusable="True" FocusVisualStyle="{x:Null}"
@@ -190,7 +190,14 @@
                     MouseLeftButtonUp="PreviewFrame_MouseLeftButtonUp"
                     MouseWheel="PreviewFrame_MouseWheel"
                     ToolTip="El rectángulo con borde blanco es la pantalla; lo oscurecido queda afuera. Arrastrá para correr la imagen; la ruedita hace zoom. Con el cuadro elegido, las flechas del teclado la corren de a poquito (con Mayús, más).">
-                <controls:FramedMediaPreview x:Name="Preview" UseOriginal="True" ShowOutside="True" DecodeWidth="960"/>
+                <Grid>
+                    <controls:FramedMediaPreview x:Name="Preview" UseOriginal="True" ShowOutside="True" DecodeWidth="960"/>
+                    <!-- Reproducir el video acá mismo, siempre sin sonido, con el encuadre que se está tocando. -->
+                    <Button x:Name="PlayPreviewButton" Content="▶ Reproducir" Click="PlayPreview_Click"
+                            HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="6"
+                            Padding="8,3" FontSize="11" Cursor="Hand" Visibility="Collapsed"
+                            ToolTip="Muestra el video moviéndose, sin sonido, tal como va a salir en la pantalla"/>
+                </Grid>
             </Border>
             </controls:AspectFitBox>
             <TextBlock Text="Blanco = la pantalla · arrastrá para correr · ruedita = zoom · flechas = ajuste fino (Mayús: más)" FontSize="10"
@@ -201,11 +208,11 @@
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="Desde" FontSize="11" Width="44" VerticalAlignment="Center"
                                Foreground="{StaticResource MutedBrush}"/>
-                    <controls:NumericField x:Name="TrimStartField" Minimum="0" Maximum="36000" Step="1" Decimals="1"
+                    <controls:NumericField x:Name="TrimStartField" ValueChanged="Trim_Changed" Minimum="0" Maximum="36000" Step="1" Decimals="1"
                                            ToolTip="Saltea el principio: la cortina o el logo con que arrancan muchos videos"/>
                     <TextBlock Text="hasta" FontSize="11" VerticalAlignment="Center" Margin="10,0,6,0"
                                Foreground="{StaticResource MutedBrush}"/>
-                    <controls:NumericField x:Name="TrimEndField" Minimum="0" Maximum="36000" Step="1" Decimals="1"
+                    <controls:NumericField x:Name="TrimEndField" ValueChanged="Trim_Changed" Minimum="0" Maximum="36000" Step="1" Decimals="1"
                                            ToolTip="0 = hasta el final"/>
                 </StackPanel>
             </StackPanel>

@@ -2277,7 +2277,7 @@
                                                             <Grid>
                                                                 <!-- La diapositiva como sale en la pantalla (tanda C de la
                                                                      1.6.1): los mismos cortes de renglón y el fondo -->
-                                                                <controls:SlideThumbnail x:Name="cardSlide"
+                                                                <controls:SlideThumbnail x:Name="cardSlide" FollowsOutput="True"
                                                                                          Slide="{Binding Slide}"
                                                                                          Backdrop="{Binding DataContext.SlideCardBackdrop, ElementName=SlideGrid}"
                                                                                          BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"/>
@@ -2530,7 +2530,7 @@
                                 </Border>
                                 <Viewbox Stretch="Uniform"
                                          Visibility="{Binding PreviewIsStage, Converter={StaticResource BoolToVis}}">
-                                    <controls:StageView Width="1920" Height="1080"
+                                    <controls:StageView
                                                         DataContext="{Binding Projection}"
                                                         Layout="{Binding DataContext.ActiveStageLayout, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                 </Viewbox>

@@ -6,23 +6,40 @@ using System.Windows.Input;
 using System.Windows.Media;
 using EcclesiaCast.App.Services;
 using EcclesiaCast.App.ViewModels;
+using EcclesiaCast.Core.Presentation;
 
 namespace EcclesiaCast.App.Views;
 
 public partial class ThemeManagerWindow : Window
 {
     private const double Scale = 0.5;
-    private const double CanvasW = 960;
-    private const double CanvasH = 540;
+
+    /// <summary>The shape being designed in (tanda U); the theme's box is kept over 1920×1080.</summary>
+    private SlideCanvas _canvas;
+    private readonly OutputCanvas _shape = new();
+
+    private double CanvasW => _canvas.Width * Scale;
+    private double CanvasH => _canvas.Height * Scale;
+    private double Sx => _canvas.ScaleX * Scale;
+    private double Sy => _canvas.ScaleY * Scale;
 
     private readonly ThemeManagerViewModel _viewModel;
     private bool _dragging;
     private Point _dragOffset;
 
-    public ThemeManagerWindow(ThemeManagerViewModel viewModel)
+    /// <param name="keepShape">Keeps the shape chosen here with the song; null for the themes.</param>
+    public ThemeManagerWindow(ThemeManagerViewModel viewModel, SlideCanvas canvas, Action<bool>? keepShape)
     {
         InitializeComponent();
         _viewModel = viewModel;
+        MainPreview.CanvasSource = _shape;
+        ShapeBar.Chosen += onScreenShape =>
+        {
+            keepShape?.Invoke(onScreenShape);
+            ApplyShape(DesignShapes.CanvasFor(onScreenShape));
+            PlaceBox();
+        };
+        ApplyShape(canvas);
         DataContext = viewModel;
 
         var fonts = Fonts.SystemFontFamilies
@@ -52,6 +69,25 @@ public partial class ThemeManagerWindow : Window
         };
     }
 
+    private void ApplyShape(SlideCanvas canvas)
+    {
+        _canvas = canvas;
+        _shape.SetRatio(canvas.Ratio);
+        CanvasRoot.Width = CanvasW;
+        CanvasRoot.Height = CanvasH;
+
+        var row = DesignShapes.Fit(canvas, 76, 52);
+        Resources["RowThumbWidth"] = row.Width;
+        Resources["RowThumbHeight"] = row.Height;
+        var preset = DesignShapes.Fit(canvas, 118, 100);
+        Resources["PresetWidth"] = preset.Width;
+        Resources["PresetHeight"] = preset.Height;
+        ShapeBar.Show(canvas);
+    }
+
+    private void Thumbnail_Loaded(object sender, RoutedEventArgs e) =>
+        ((Controls.SlideView)sender).CanvasSource = _shape;
+
     private void CenterBoxH_Click(object sender, RoutedEventArgs e)
     {
         Canvas.SetLeft(BoxBorder, (CanvasW - BoxBorder.Width) / 2);
@@ -74,18 +110,18 @@ public partial class ThemeManagerWindow : Window
 
     private void PlaceBox()
     {
-        Canvas.SetLeft(BoxBorder, _viewModel.BoxX * Scale);
-        Canvas.SetTop(BoxBorder, _viewModel.BoxY * Scale);
-        BoxBorder.Width = _viewModel.BoxWidth * Scale;
-        BoxBorder.Height = _viewModel.BoxHeight * Scale;
+        Canvas.SetLeft(BoxBorder, _viewModel.BoxX * Sx);
+        Canvas.SetTop(BoxBorder, _viewModel.BoxY * Sy);
+        BoxBorder.Width = _viewModel.BoxWidth * Sx;
+        BoxBorder.Height = _viewModel.BoxHeight * Sy;
     }
 
     private void CommitBox()
     {
-        _viewModel.BoxX = Math.Round(Canvas.GetLeft(BoxBorder) / Scale);
-        _viewModel.BoxY = Math.Round(Canvas.GetTop(BoxBorder) / Scale);
-        _viewModel.BoxWidth = Math.Round(BoxBorder.Width / Scale);
-        _viewModel.BoxHeight = Math.Round(BoxBorder.Height / Scale);
+        _viewModel.BoxX = Math.Round(Canvas.GetLeft(BoxBorder) / Sx);
+        _viewModel.BoxY = Math.Round(Canvas.GetTop(BoxBorder) / Sy);
+        _viewModel.BoxWidth = Math.Round(BoxBorder.Width / Sx);
+        _viewModel.BoxHeight = Math.Round(BoxBorder.Height / Sy);
     }
 
     private void Box_MouseDown(object sender, MouseButtonEventArgs e)
