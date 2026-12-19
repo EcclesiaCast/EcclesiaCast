@@ -1136,4 +1136,12 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - ~~Cartel grande «ya está en tu biblioteca» al buscar canciones en internet~~ (tanda 28c).
 - ~~Comentarios: pregunta «¿Nos dejás tu correo?» y datos de la compu (procesador, placa,
   pantallas) en el resumen~~ (tanda 28c; en Mac la placa sale de `system_profiler`:
-  `MacComputerInfo`. Falta mirarlo en una Mac real).
+  `MacComputerInfo`, que se lee aparte para no frenar la ventana. Falta mirarlo en una Mac real).
+
+**Revisión de la 28c (19/12/2026), lo decidido:**
+
+- El degradé en diagonal se ve igual que en Windows: WPF lo estira con la caja y Avalonia no, así
+  que `BackgroundBrush` corrige los dos puntos (prueba: los colores dibujados, lugar por lugar).
+- La búsqueda de canciones de Mac sí consulta el himnario, también por número: la ayuda lo dice.
+  Lo único que no promete es buscar por una frase (falta el navegador de adentro).
+- `WebVideoPreview` de Windows tiene el mismo tope de tamaño que el de Mac (4096 por lado).

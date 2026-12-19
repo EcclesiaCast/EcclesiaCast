@@ -120,6 +120,17 @@ video de 1080p y uno de 4K, y conexión a internet.
     Escribiendo en una caja de texto, ⌘B también funciona y no escribe nada.
 13. Si en Windows había un atajo Ctrl+1: en la Mac se ve «⌘1 (no en Mac)», y
     ⌘1 sigue siendo Black.
+14. **Fondo de color:** en una canción, «🖼 Fondo → Color o degradé…», elegir un
+    degradé «En diagonal» y proyectarla: se ve como en Windows. «Otro color…»
+    abre el selector y lo elegido queda marcado. Al pasar a «Degradé» los
+    botones de abajo siguen a la vista.
+15. **Pixabay:** dejar el mouse quieto sobre un video: a los pocos segundos se
+    mueve dentro de la tarjeta, sin sonido y con los colores bien. Barrer el
+    mouse por muchas tarjetas, buscar otra cosa y cerrar la ventana con uno
+    andando: nada se traba ni se cierra.
+16. **Comentarios:** Ayuda → «Enviar comentarios…» abre enseguida. Al mirar el
+    resumen de uso, en uno o dos segundos dice el procesador, la memoria, la
+    placa de video y las pantallas. Anotar si alguno dice «no se pudo saber».
 
 ## 5. Conectar el proyector
 
@@ -191,5 +202,5 @@ buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
 canción, el corrector, y lo que llegó a Windows en la 1.6 (sermones, la
 Biblia en su sección, multivista, ver antes de proyectar, los
 estilos de la cuenta regresiva, lo nuevo de «Estilos de la transmisión» y de las placas,
-brillo y transiciones nuevas, fondo de color, restaurar en parte y guardar con
+brillo y transiciones nuevas, restaurar en parte y guardar con
 archivos, la barra de arriba compacta).

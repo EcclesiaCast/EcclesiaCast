@@ -9,11 +9,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 - En Mac, «🖼 Fondo» → «Color o degradé…» para canciones, sermones y la Biblia: un color liso o
   dos colores con su dirección. Los temas en degradé ahora también se ven en degradé (antes se
-  veía sólo el primer color).
+  veía sólo el primer color), con los mismos colores en cada lugar que en Windows, también en
+  diagonal.
 - En Mac, «Buscar fondos en Pixabay»: al pasar el mouse por un video, se ve moverse en la
   tarjeta, sin sonido, como en Windows.
 - En Mac, «Buscar canciones en internet»: al importar aparece el cartel grande «✓ Importada»,
-  y los resultados ya importados lo dicen, como en Windows.
+  y los resultados ya importados lo dicen, como en Windows. La ayuda de la ventana dice que
+  también busca en un himnario, por nombre o por número de himno (ya lo hacía, sin decirlo).
 - En Mac, «Enviar comentarios» pregunta una vez «¿Nos dejás tu correo?» si no lo escribiste, y
   el resumen de uso lleva el procesador, la memoria, la placa de video y las pantallas.
 - En Mac, las casillas 📡 de «Texto rápido», «Aviso al pie» y de cada pestaña de medios (arriba
@@ -406,6 +408,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- «Buscar fondos en Pixabay»: un video con un tamaño disparatado ya no puede cerrar el programa al
+  pasarle el mouse por encima; se queda la miniatura.
+- La ayuda de «Buscar en internet…», en el menú de agregar canciones, nombra también el himnario.
 - **Control desde el celular y salida para OBS: una página web ajena ya no puede mandar órdenes.** El
   servidor sólo responde si se lo llama por una dirección IP, por «localhost» o por el nombre de la PC,
   y sólo acepta órdenes de sus propias páginas. Si usabas otra dirección (por ejemplo un nombre puesto
