@@ -1117,7 +1117,7 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - ~~Casillas 📡 (texto rápido, aviso, pestaña de medios, también en «Configurar…») y «Qué sale
   en esta dirección»~~ (tanda 28b).
 - ~~Ajustes → Atajos y el nombre de la iglesia~~ (tanda 28b; en Mac ⌘ hace de Ctrl y las teclas
-  reservadas son otras: `MacShortcuts`).
+  reservadas son otras: `MacShortcuts`; F10, F11, ⌘F5 y ⇧⌘6 tampoco se dan).
 - Fondo con color o degradé (`BackgroundFillWindow`; el menú común ya lo ofrece si la
   pantalla da con qué elegirlo). **C**
 - Importar PowerPoint en «Traer canciones» (opción y 👁; `SongPreviewWindow`). **C**

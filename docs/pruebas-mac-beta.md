@@ -70,7 +70,7 @@ video de 1080p y uno de 4K, y conexión a internet.
    todo, y el programa se cierra y se vuelve a abrir solo.
 2. Las canciones, Biblias y playlists están. Las imágenes y videos de la copia
    se ven en sus pestañas y se proyectan (quedaron en la carpeta `medios`).
-3. Si algún medio de la PC no venía en la copia: «Buscar archivos que
+3. Si algún medio de la PC no venía en la copia: Archivo → «Buscar archivos que
    faltan…» lo cuenta (aunque tenga una ruta `C:\…`) y, eligiendo una carpeta
    donde estén, los encuentra por el nombre.
 4. Archivo → «Guardar una copia de la biblioteca…»: guarda el `.ecbackup` y
@@ -109,6 +109,17 @@ video de 1080p y uno de 4K, y conexión a internet.
 10. Mirar con los ojos: los signos de los botones (🗑 ✏ 🎵 📖 🎞 y los demás)
     salen de un solo color, no como emoji de Apple; la letra de la interfaz se
     lee bien; las ayudas aparecen y se quedan mientras el mouse está encima.
+11. **Atajos propios** (Ajustes → Atajos): darle ⌘B al cronómetro y F6 (con y
+    sin fn) a «Sumar 30 segundos». Probar ⌘1, ⌘Q, ⌘W, ⌘H, ⇧⌘4 y ⌘F5: ninguna
+    se puede elegir, el programa dice por qué y **no** se cierra, no se esconde
+    ni se pone en negro (⇧⌘4 y ⌘F5 pueden hacer lo de macOS: ⌘F5 otra vez apaga
+    VoiceOver). Esc cancela la elección sin cerrar Ajustes.
+12. Con Ajustes cerrado: ⌘B arranca el cronómetro. **Mantenerla apretada** tres
+    segundos lo cambia una sola vez. Con ⌘ siempre apretada, tocar B tres veces
+    seguidas lo cambia **tres** veces. Lo mismo con F6 mantenida y tocada.
+    Escribiendo en una caja de texto, ⌘B también funciona y no escribe nada.
+13. Si en Windows había un atajo Ctrl+1: en la Mac se ve «⌘1 (no en Mac)», y
+    ⌘1 sigue siendo Black.
 
 ## 5. Conectar el proyector
 
@@ -137,6 +148,21 @@ video de 1080p y uno de 4K, y conexión a internet.
 6. El celular: la primera vez la Mac pregunta si deja recibir conexiones
    («Permitir»); con el firewall prendido, el celular entra con el código o
    con el nombre de la Mac. La salida para OBS en otra computadora.
+7. **Casillas 📡**, mirando OBS y el proyector a la vez: texto rápido, aviso al
+   pie y una imagen de una pestaña de medios salen en OBS sólo con su casilla
+   tildada; en el proyector salen siempre. La de la pestaña de medios es la
+   misma arriba de Medios, en «Configurar…» y con clic derecho, y deja un 📡
+   en la pestaña.
+8. Transmisión → «Salida para OBS o vMix…»: destildar «Canciones» en «Qué sale
+   en esta dirección» saca la letra de OBS en un segundo y no toca el
+   proyector; al cerrar y volver a abrir el programa sigue destildada. La
+   dirección propia de las canciones las sigue mostrando.
+9. **Cuenta regresiva** (pestaña de las herramientas): 1 min con un clic;
+   pausar, seguir, +30 s y −10 s: el número cambia **sin parpadear** en el
+   proyector. Al llegar a cero con «Poner el logo» y con «Ir a negro».
+10. «Dónde sale» en sólo la transmisión: se ve en OBS y **no** en el proyector,
+    ni en el escenario si muestra la pantalla principal; lo que había en el
+    proyector sigue ahí. Lo mismo empezándola desde su ventana (⚙).
 
 ## 7. Actualizar
 
@@ -163,7 +189,7 @@ PowerPoint sin pasar a PDF, el panel web y 🖼 Imágenes, capturar otra
 ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
 buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
 canción, el corrector, y lo que llegó a Windows en la 1.6 (sermones, la
-Biblia en su sección, multivista, ver antes de proyectar, atajos propios, las
-opciones nuevas de la cuenta regresiva, de la transmisión y de las placas,
+Biblia en su sección, multivista, ver antes de proyectar, los
+estilos de la cuenta regresiva, lo nuevo de «Estilos de la transmisión» y de las placas,
 brillo y transiciones nuevas, fondo de color, restaurar en parte y guardar con
 archivos, la barra de arriba compacta).

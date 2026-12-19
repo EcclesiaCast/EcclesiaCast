@@ -1390,6 +1390,10 @@ Donde esta guía dice **Ctrl**, en la Mac es **⌘** (Cmd).
 | **⌘,** | Ajustes |
 | **⌘Q** | Salir (pregunta antes si estás proyectando) |
 
+En **Ajustes → Atajos** se puede elegir **F5 a F9**, **F12** o **⌘** (con o sin
+**⇧**) y una letra o un número. Las que ya usa macOS no se pueden. Si en la PC
+elegiste una que la Mac usa para otra cosa, al lado dice «no en Mac»: elegí otra.
+
 El menú está arriba de la pantalla, como en cualquier programa de Mac. Cerrar la
 ventana principal cierra el programa.
 
