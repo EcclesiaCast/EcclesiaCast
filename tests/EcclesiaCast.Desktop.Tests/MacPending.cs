@@ -18,7 +18,7 @@ internal static class MacPending
         "Podés elegir varias presentaciones a la vez",
         "Cada presentación es una canción y cada diapositiva, un párrafo.", "Ver cómo quedó la canción",
         // Buscar canciones en internet: el himnario.
-        "Escribí el nombre, el artista, una frase de la letra o el número de un himno", "✓ Importada",
+        "Escribí el nombre, el artista, una frase de la letra o el número de un himno",
         // Biblia: tarjetas o lectura.
         "Cambiar cómo se ven los versículos", "▦ Tarjetas ⇄", "📖 Lectura ⇄",
         // Herramientas de texto: las placas nuevas.

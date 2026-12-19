@@ -2,6 +2,7 @@ using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.ViewModels;
@@ -39,6 +40,9 @@ public sealed partial class WebSongSearchWindow : Window
             QueryBox.Focus();
             QueryBox.SelectAll();
         };
+        _viewModel.ImportedBanner += ShowImportedBanner;
+        _viewModel.BannerCleared += HideBanner;
+        _bannerTimer.Tick += (_, _) => HideBanner();
 
         // Avalonia tells of a change later, also of the ones made here to fill
         // the fields. Telling the view model about those changes nothing.
@@ -47,9 +51,30 @@ public sealed partial class WebSongSearchWindow : Window
         QueryBox.AddHandler(KeyDownEvent, Query_KeyDown, RoutingStrategies.Tunnel);
 
         Opened += (_, _) => QueryBox.Focus();
-        Closed += (_, _) => _viewModel.Dispose();
+        Closed += (_, _) =>
+        {
+            _bannerTimer.Stop();
+            _viewModel.Dispose();
+        };
 
         ShowState();
+    }
+
+    private readonly DispatcherTimer _bannerTimer = new() { Interval = TimeSpan.FromSeconds(2.5) };
+
+    /// <summary>A big, short-lived confirmation in the middle of the preview: the line at the bottom alone went unnoticed.</summary>
+    private void ShowImportedBanner(string text)
+    {
+        ImportedBannerText.Text = text;
+        ImportedBanner.IsVisible = true;
+        _bannerTimer.Stop();
+        _bannerTimer.Start();
+    }
+
+    private void HideBanner()
+    {
+        _bannerTimer.Stop();
+        ImportedBanner.IsVisible = false;
     }
 
     private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e) => ShowState();

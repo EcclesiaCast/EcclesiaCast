@@ -25,7 +25,6 @@ public sealed class MissingOnMacTests
         ["Placas"] = "Enlace QR",
         ["Medios"] = "Brillo",
         ["Ventana"] = "Achicar la barra de arriba",
-        ["Detalles"] = "✓ Importada",
     };
 
     [AvaloniaFact]

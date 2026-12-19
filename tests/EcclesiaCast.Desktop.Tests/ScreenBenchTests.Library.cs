@@ -1,5 +1,10 @@
+using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Interactivity;
 using Avalonia.Threading;
+using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
@@ -64,10 +69,10 @@ public sealed partial class ScreenBenchTests
     public void The_trash_is_drawn(bool empty, string name) => DrawWindow(Trash(empty), name, 460 - 39);
 
     /// <summary>The internet here is made up: nothing is asked outside.</summary>
-    internal static WebSongSearchWindow WebSearch() => new(
+    internal static WebSongSearchWindow WebSearch(ISongRepository? songs = null) => new(
         new WebSongSearchViewModel(
-            new SongSaver(LibrarySamples.NoSongs(), LibrarySamples.Sample.Of<ITextPrompt>()),
-            LibrarySamples.NoSongs(), new LibrarySamples.WebSongs())
+            new SongSaver(songs ?? LibrarySamples.NoSongs(), LibrarySamples.Sample.Of<ITextPrompt>()),
+            songs ?? LibrarySamples.NoSongs(), new LibrarySamples.WebSongs())
         {
             PhraseSearchPromised = false,
         },
@@ -82,6 +87,29 @@ public sealed partial class ScreenBenchTests
         var window = WebSearch();
         window.Opened += (_, _) => Dispatcher.UIThread.Post(() => window.Search("renuévame"));
         DrawWindow(window, "buscar-letra", 680 - 39);
+    }
+
+    [AvaloniaFact]
+    public void Importing_from_the_web_search_says_so_in_big_letters()
+    {
+        var window = WebSearch(LibrarySamples.Sample.Of<ISongRepository>(
+            ("GetTitles", (IReadOnlyList<SongTitle>)[]),
+            ("Save", new Song { Id = 1, Title = "Sublime gracia" })));
+        window.Show();
+        Settle();
+        var banner = window.FindControl<Border>("ImportedBanner")!;
+        Assert.False(banner.IsVisible);
+
+        window.FindControl<TextBox>("TitleBox")!.Text = "Sublime gracia";
+        window.FindControl<TextBox>("LyricsBox")!.Text = "Sublime gracia del Señor\nque a un infeliz salvó";
+        window.FindControl<Button>("ImportButton")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Settle();
+
+        Assert.True(banner.IsVisible);
+        Assert.Equal("«Sublime gracia» ya está en tu biblioteca.",
+            window.FindControl<TextBlock>("ImportedBannerText")!.Text);
+        Save(window.CaptureRenderedFrame()!, "buscar-letra-importada");
+        window.Close();
     }
 
     [AvaloniaFact]

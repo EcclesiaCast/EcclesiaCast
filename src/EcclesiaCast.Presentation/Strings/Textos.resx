@@ -401,6 +401,10 @@ Las direcciones separadas siguen funcionando igual. Los sermones tienen la suya 
     <value>✓ Ya está importada en tu biblioteca.  </value>
     <comment>Start of the line under the preview when the chosen result was already imported; the number of slides follows (keep the two spaces at the end).</comment>
   </data>
+  <data name="Canciones.Web.Importada" xml:space="preserve">
+    <value>✓ Importada</value>
+    <comment>Mark on a result already imported, and the title of the big confirmation after importing.</comment>
+  </data>
   <data name="Canciones.Web.CartelImportada" xml:space="preserve">
     <value>«{0}» ya está en tu biblioteca.</value>
     <comment>Big short-lived confirmation over the preview after importing. {0}: the song's title.</comment>
@@ -1463,7 +1467,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Detalles</value>
   </data>
   <data name="Falta.Detalles.Detalle" xml:space="preserve">
-    <value>Las miniaturas no muestran la diapositiva tal como sale, el escenario no tiene marco ni relleno en sus cajas, al buscar canciones no avisa en grande que ya la tenés, y «Enviar comentarios» no pregunta tu correo.</value>
+    <value>Las miniaturas no muestran la diapositiva tal como sale, el escenario no tiene marco ni relleno en sus cajas, y «Enviar comentarios» no pregunta tu correo.</value>
   </data>
   <data name="Fondo.Ventana.Titulo" xml:space="preserve">
     <value>Fondo de color o degradé</value>

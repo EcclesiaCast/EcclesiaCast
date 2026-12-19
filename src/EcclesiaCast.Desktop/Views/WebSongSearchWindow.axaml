@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.WebSongSearchWindow"
         Title="Buscar canciones en internet"
         Width="980" Height="680"
@@ -40,8 +41,8 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:WebSongRow">
                                 <DockPanel Margin="4,4">
-                                    <TextBlock DockPanel.Dock="Right" Text="✓"
-                                               Foreground="{StaticResource AccentBrush}" FontSize="14"
+                                    <TextBlock DockPanel.Dock="Right" Text="{t:T Canciones.Web.Importada}"
+                                               Foreground="#4CC38A" FontSize="12" FontWeight="SemiBold"
                                                VerticalAlignment="Center" Margin="6,0,0,0"
                                                ToolTip.Tip="Ya la importaste"
                                                IsVisible="{Binding Imported}"/>
@@ -84,6 +85,19 @@
                          ScrollViewer.VerticalScrollBarVisibility="Auto"
                          VerticalContentAlignment="Top"
                          Padding="10,8" FontSize="14"/>
+
+                <Border Grid.Row="2" Name="ImportedBanner" IsVisible="False"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="#1E3A2C" BorderBrush="#4CC38A" BorderThickness="2"
+                        CornerRadius="8" Padding="28,18" IsHitTestVisible="False">
+                    <StackPanel>
+                        <TextBlock Text="{t:T Canciones.Web.Importada}" FontSize="26" FontWeight="SemiBold"
+                                   Foreground="#4CC38A" HorizontalAlignment="Center"/>
+                        <TextBlock Name="ImportedBannerText" FontSize="14" Foreground="White"
+                                   HorizontalAlignment="Center" TextAlignment="Center"
+                                   TextWrapping="Wrap" MaxWidth="360" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
 
                 <TextBlock Grid.Row="3" Name="PreviewInfoText" FontSize="11"
                            Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
