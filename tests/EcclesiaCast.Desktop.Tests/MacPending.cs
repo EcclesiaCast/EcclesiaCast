@@ -17,9 +17,6 @@ internal static class MacPending
         "Traer canciones", "¿De dónde querés traer las canciones?", "PowerPoint",
         "Podés elegir varias presentaciones a la vez",
         "Cada presentación es una canción y cada diapositiva, un párrafo.", "Ver cómo quedó la canción",
-        // Ajustes: los atajos y el nombre de la iglesia.
-        "Atajos", "Dale una tecla a lo que usás seguido.", "Tocá y apretá la tecla que quieras",
-        "Sacarle el atajo", "Si querés, podés escribir el nombre de tu iglesia.",
         // Buscar canciones en internet: el himnario.
         "Escribí el nombre, el artista, una frase de la letra o el número de un himno", "✓ Importada",
         // Biblia: tarjetas o lectura.

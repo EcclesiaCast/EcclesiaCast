@@ -1,9 +1,11 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using EcclesiaCast.Core.Ui;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -47,7 +49,105 @@ public sealed partial class SettingsWindow : Window
         LanguageRestart.IsVisible = viewModel.LanguageWaitsForRestart;
         LanguageList.SelectionChanged += Language_Changed;
 
+        ShortcutsText.Text = viewModel.ShortcutsText;
+        ShortcutsPill.IsCheckedChanged += (_, _) => LoadShortcutRows();
+
+        AddHandler(KeyDownEvent, Capture_KeyDown, RoutingStrategies.Tunnel);
         AddHandler(KeyDownEvent, Enter_KeyDown, RoutingStrategies.Tunnel);
+    }
+
+    // ── Atajos ───────────────────────────────────────────────────
+
+    /// <summary>The line whose key is being chosen: the next key pressed goes to it.</summary>
+    private ShortcutRow? _capturing;
+
+    private void LoadShortcutRows()
+    {
+        _capturing = null;
+        ShowShortcutMessage(null);
+        if (ShortcutsPill.IsChecked != true)
+            return;
+
+        var main = _viewModel.Main;
+        var rows = new List<ShortcutRow>();
+        string? group = null;
+        foreach (var action in main.ShortcutActions())
+        {
+            rows.Add(new ShortcutRow(action, main.Shortcuts.For(action.Id), startsGroup: action.Group != group));
+            group = action.Group;
+        }
+
+        ShortcutList.ItemsSource = rows;
+    }
+
+    private void ShortcutKey_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Control { DataContext: ShortcutRow row })
+            return;
+
+        _capturing?.StopCapture();
+        _capturing = row;
+        row.StartCapture();
+        ShowShortcutMessage(null);
+    }
+
+    private void ShortcutClear_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Control { DataContext: ShortcutRow row })
+            return;
+
+        _viewModel.Main.AssignShortcut(row.Action.Id, null);
+        _capturing?.StopCapture();
+        _capturing = null;
+        row.SetKey(null);
+        ShowShortcutMessage(null);
+    }
+
+    /// <summary>While a line waits for its key, every key goes to it (Esc gives up).</summary>
+    private void Capture_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (_capturing is not { } row)
+            return;
+
+        e.Handled = true;
+        if (ShortcutKeys.IsModifierOnly(e.Key))
+            return;
+
+        if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None)
+        {
+            row.StopCapture();
+            _capturing = null;
+            ShowShortcutMessage(null);
+            return;
+        }
+
+        // Not allowed, or already another action's: say why and keep waiting.
+        var problem = ShortcutKeys.Problem(e) ?? Assign(row, ShortcutKeys.Gesture(e)!.Value);
+        if (problem is not null)
+        {
+            ShowShortcutMessage(problem);
+            return;
+        }
+
+        row.SetKey(_viewModel.Main.Shortcuts.For(row.Action.Id));
+        _capturing = null;
+        ShowShortcutMessage(string.Format(Textos.Ajustes_Atajos_Listo, row.KeyText, row.Action.Name));
+    }
+
+    private string? Assign(ShortcutRow row, ShortcutGesture gesture)
+    {
+        var main = _viewModel.Main;
+        // The notice of the view model names the keys as Windows does.
+        if (CommandKey.IsMac && main.Shortcuts.ActionFor(gesture) is { } owner && owner != row.Action.Id)
+            return string.Format(Textos.Atajos_Mac_DeOtro, ShortcutKeys.Display(gesture), main.ShortcutActionName(owner));
+
+        return main.AssignShortcut(row.Action.Id, gesture);
+    }
+
+    private void ShowShortcutMessage(string? text)
+    {
+        ShortcutMessage.Text = text ?? string.Empty;
+        ShortcutMessage.IsVisible = !string.IsNullOrEmpty(text);
     }
 
     /// <summary>

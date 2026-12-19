@@ -29,6 +29,9 @@ public sealed class SettingsViewModel(MainViewModel main, IPlatformInfo platform
 
     public string SoundText => SystemTexts.RestartSound(platform.System);
 
+    /// <summary>What the «Atajos» section says about which keys can be given.</summary>
+    public string ShortcutsText => IsMac ? Strings.Textos.Ajustes_Atajos_ExplicacionMac : Strings.Textos.Ajustes_Atajos_Explicacion;
+
     /// <summary>«Color de fondo…» of the new videos.</summary>
     public void PickNewVideoColor(IColorPicker colors)
     {

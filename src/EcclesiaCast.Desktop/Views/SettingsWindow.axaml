@@ -4,6 +4,7 @@
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         xmlns:strings="using:EcclesiaCast.Presentation.Strings"
+        xmlns:views="using:EcclesiaCast.Desktop.Views"
         x:Class="EcclesiaCast.Desktop.Views.SettingsWindow"
         x:DataType="vm:MainViewModel"
         Title="Ajustes"
@@ -52,6 +53,8 @@
             <RadioButton Name="VideosPill" Content="Videos" GroupName="SettingsSections"
                          Theme="{StaticResource SectionItem}"/>
             <RadioButton Name="PhonePill" Content="Celular" GroupName="SettingsSections"
+                         Theme="{StaticResource SectionItem}"/>
+            <RadioButton Name="ShortcutsPill" Content="{t:T Atajos.Titulo}" GroupName="SettingsSections"
                          Theme="{StaticResource SectionItem}"/>
             <RadioButton Name="PerformancePill" Content="Rendimiento" GroupName="SettingsSections"
                          Theme="{StaticResource SectionItem}"/>
@@ -181,6 +184,37 @@
                             Theme="{StaticResource DarkButton}" Padding="14,7" HorizontalAlignment="Left"/>
                 </StackPanel>
 
+                <!-- Atajos asignables: el texto nombra las teclas de cada sistema (SettingsViewModel). -->
+                <StackPanel IsVisible="{Binding #ShortcutsPill.IsChecked}">
+                    <TextBlock Text="{t:T Atajos.Titulo}" Theme="{StaticResource SectionTitle}"/>
+                    <TextBlock Name="ShortcutsText" Theme="{StaticResource SectionText}"/>
+                    <TextBlock Name="ShortcutMessage" Theme="{StaticResource SectionText}" Foreground="#FFD27A"
+                               IsVisible="False"/>
+                    <ItemsControl Name="ShortcutList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="views:ShortcutRow">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Action.Group}" Theme="{StaticResource FieldTitle}" Margin="0,12,0,4"
+                                               IsVisible="{Binding StartsGroup}"/>
+                                    <Grid Margin="0,0,0,4" ColumnDefinitions="*,150,Auto">
+                                        <TextBlock Text="{Binding Action.Name}" Foreground="White" FontSize="12"
+                                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                                        <Button Grid.Column="1" Classes="key" Content="{Binding KeyText}" Click="ShortcutKey_Click"
+                                                Theme="{StaticResource DarkButton}" Padding="8,4" FontSize="12"
+                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                ToolTip.Tip="{t:T Ajustes.Atajos.CapturarAyuda}"/>
+                                        <Button Grid.Column="2" Classes="clear" Content="✕" Click="ShortcutClear_Click"
+                                                Theme="{StaticResource DarkButton}" Padding="8,4" Margin="4,0,0,0" FontSize="11"
+                                                IsVisible="{Binding HasKey}"
+                                                AutomationProperties.Name="{t:T Ajustes.Atajos.Quitar}"
+                                                ToolTip.Tip="{t:T Ajustes.Atajos.Quitar}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
                 <!-- Rendimiento -->
                 <StackPanel IsVisible="{Binding #PerformancePill.IsChecked}">
                     <TextBlock Text="Rendimiento" Theme="{StaticResource SectionTitle}"/>
@@ -207,7 +241,7 @@
                     <TextBlock Theme="{StaticResource SectionText}" Margin="22,4,0,0"
                                Text="La primera vez que proyectás algo en el día, el programa avisa «una instalación se usó hoy», con un número al azar y la versión. Del lugar se anota sólo el país. Nada más: ni la ciudad, ni canciones, ni lo que escribís. Sirve para saber cuántas iglesias lo usan y seguir mejorándolo. Si lo apagás, el número se borra."/>
                     <TextBlock Theme="{StaticResource SectionText}" Margin="22,10,0,0"
-                               Text="Si querés, podés escribir el nombre de tu iglesia. Es sólo informativo: sirve para saber quiénes usan el programa y seguir mejorándolo. No hace falta, y se puede borrar cuando quieras."/>
+                               Text="{t:T Ajustes.Iglesia.Explicacion}"/>
                     <TextBox Name="ChurchName" Margin="22,6,0,4" MaxLength="60" HorizontalAlignment="Left" Width="320"
                              Padding="6,4" FontSize="13"
                              Text="{Binding UsageChurchName, Mode=TwoWay}"

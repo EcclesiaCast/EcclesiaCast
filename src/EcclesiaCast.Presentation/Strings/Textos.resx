@@ -1170,6 +1170,54 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Transmision.Salida.UsaSuEstilo" xml:space="preserve">
     <value>La Biblia, las canciones, los sermones y los anuncios salen cada uno con su estilo de Transmisión → Estilos de la transmisión…, en la dirección general y en la suya.</value>
   </data>
+  <data name="Atajos.Titulo" xml:space="preserve">
+    <value>Atajos</value>
+  </data>
+  <data name="Ajustes.Atajos.Explicacion" xml:space="preserve">
+    <value>Dale una tecla a lo que usás seguido. Tocá el botón de la acción y apretá la tecla: F5 a F12, o Ctrl con una letra o un número (también con Shift). Las que ya usa el programa (F1 a F4, Esc, Enter, las flechas, Ctrl+K, Ctrl+Z…) no se pueden elegir. Andan con la ventana principal adelante.</value>
+  </data>
+  <data name="Ajustes.Atajos.ExplicacionMac" xml:space="preserve">
+    <value>Dale una tecla a lo que usás seguido. Tocá el botón de la acción y apretá la tecla: F5 a F12 (en algunas Mac, junto con fn), o ⌘ con una letra o un número (también con ⇧). Las que ya usan el programa o macOS (⌘1 a ⌘4, Esc, Enter, las flechas, ⌘K, ⌘Z, ⌘Q, ⌘W…) no se pueden elegir. Funcionan con la ventana principal adelante.</value>
+  </data>
+  <data name="Ajustes.Atajos.CapturarAyuda" xml:space="preserve">
+    <value>Tocá y apretá la tecla que quieras (Esc cancela)</value>
+  </data>
+  <data name="Ajustes.Atajos.Quitar" xml:space="preserve">
+    <value>Sacarle el atajo</value>
+  </data>
+  <data name="Ajustes.Atajos.Apreta" xml:space="preserve">
+    <value>Apretá la tecla…</value>
+  </data>
+  <data name="Ajustes.Atajos.SinAtajo" xml:space="preserve">
+    <value>Sin atajo</value>
+  </data>
+  <data name="Ajustes.Atajos.Listo" xml:space="preserve">
+    <value>Listo: {0} → {1}.</value>
+  </data>
+  <data name="Atajos.Mac.Permitidas" xml:space="preserve">
+    <value>Usá F5 a F12, o ⌘ con una letra o un número (también con ⇧).</value>
+  </data>
+  <data name="Atajos.Mac.Modificador" xml:space="preserve">
+    <value>Con Option o Control no se puede. {0}</value>
+  </data>
+  <data name="Atajos.Mac.Pantalla" xml:space="preserve">
+    <value>{0} ya maneja la pantalla (Black, Clear, Logo o Sin fondo). {1}</value>
+  </data>
+  <data name="Atajos.Mac.Ocupada" xml:space="preserve">
+    <value>Esa tecla ya la usa el programa o macOS. {0}</value>
+  </data>
+  <data name="Atajos.Mac.SoloLetra" xml:space="preserve">
+    <value>Una letra o un número solos sirven para escribir: sumale ⌘. {0}</value>
+  </data>
+  <data name="Atajos.Mac.YaEs" xml:space="preserve">
+    <value>{0} ya es un atajo del programa o de macOS. {1}</value>
+  </data>
+  <data name="Atajos.Mac.DeOtro" xml:space="preserve">
+    <value>{0} ya es el atajo de «{1}». Sacáselo primero o elegí otro.</value>
+  </data>
+  <data name="Ajustes.Iglesia.Explicacion" xml:space="preserve">
+    <value>Si querés, podés escribir el nombre de tu iglesia. Es sólo informativo: sirve para saber quiénes usan el programa y seguir mejorándolo. No hace falta, y se puede borrar cuando quieras. Es el mismo nombre que en «Enviar comentarios»: escribirlo en un lugar lo completa en el otro.</value>
+  </data>
   <data name="Falta.Titulo" xml:space="preserve">
     <value>Qué falta en Mac</value>
     <comment>Title of the window.</comment>
@@ -1267,12 +1315,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Falta.VerAntes.Detalle" xml:space="preserve">
     <value>Un clic en una diapositiva la proyecta: no se puede prender la opción de mirarla primero en PREVIEW.</value>
-  </data>
-  <data name="Falta.Atajos.Titulo" xml:space="preserve">
-    <value>Atajos propios y nombre de la iglesia</value>
-  </data>
-  <data name="Falta.Atajos.Detalle" xml:space="preserve">
-    <value>En Ajustes no se pueden elegir tus propias teclas ni escribir el nombre de tu iglesia.</value>
   </data>
   <data name="Falta.Cuenta.Titulo" xml:space="preserve">
     <value>Opciones nuevas de la cuenta regresiva</value>

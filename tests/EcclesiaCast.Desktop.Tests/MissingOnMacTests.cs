@@ -21,7 +21,6 @@ public sealed class MissingOnMacTests
         ["Biblia"] = "📖 Lectura ⇄",
         ["Multivista"] = "Multivista (público, escenario y OBS)…",
         ["VerAntes"] = "Ver antes de proyectar",
-        ["Atajos"] = "Atajos",
         ["Cuenta"] = "La cuenta regresiva antes de la reunión",
         ["Placas"] = "Enlace QR",
         ["Medios"] = "Brillo",

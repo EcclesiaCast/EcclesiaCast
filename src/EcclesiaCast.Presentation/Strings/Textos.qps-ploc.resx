@@ -895,6 +895,54 @@
   <data name="Transmision.Salida.UsaSuEstilo" xml:space="preserve">
     <value>[Ľã Ɓïƀľïã, ľãš çãñçïõñëš, ľõš šëŕmõñëš ý ľõš ãñüñçïõš šãľëñ çãđã üñõ çõñ šü ëšţïľõ đë Ţŕãñšmïšïóñ → Ëšţïľõš đë ľã ţŕãñšmïšïóñ…, ëñ ľã đïŕëççïóñ ĝëñëŕãľ ý ëñ ľã šüýã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Atajos.Titulo" xml:space="preserve">
+    <value>[Ãţãjõš ~~]</value>
+  </data>
+  <data name="Ajustes.Atajos.Explicacion" xml:space="preserve">
+    <value>[Đãľë üñã ţëçľã ã ľõ qüë üšáš šëĝüïđõ. Ţõçá ëľ ƀõţóñ đë ľã ãççïóñ ý ãpŕëţá ľã ţëçľã: F5 ã F12, õ Çţŕľ çõñ üñã ľëţŕã õ üñ ñúmëŕõ (ţãmƀïéñ çõñ Šĥïfţ). Ľãš qüë ýã üšã ëľ pŕõĝŕãmã (F1 ã F4, Ëšç, Ëñţëŕ, ľãš fľëçĥãš, Çţŕľ+Ķ, Çţŕľ+Ž…) ñõ šë püëđëñ ëľëĝïŕ. Ãñđãñ çõñ ľã vëñţãñã pŕïñçïpãľ ãđëľãñţë. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Atajos.ExplicacionMac" xml:space="preserve">
+    <value>[Đãľë üñã ţëçľã ã ľõ qüë üšáš šëĝüïđõ. Ţõçá ëľ ƀõţóñ đë ľã ãççïóñ ý ãpŕëţá ľã ţëçľã: F5 ã F12 (ëñ ãľĝüñãš Mãç, jüñţõ çõñ fñ), õ ⌘ çõñ üñã ľëţŕã õ üñ ñúmëŕõ (ţãmƀïéñ çõñ ⇧). Ľãš qüë ýã üšãñ ëľ pŕõĝŕãmã õ mãçÕŠ (⌘1 ã ⌘4, Ëšç, Ëñţëŕ, ľãš fľëçĥãš, ⌘Ķ, ⌘Ž, ⌘Q, ⌘Ŵ…) ñõ šë püëđëñ ëľëĝïŕ. Füñçïõñãñ çõñ ľã vëñţãñã pŕïñçïpãľ ãđëľãñţë. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Atajos.CapturarAyuda" xml:space="preserve">
+    <value>[Ţõçá ý ãpŕëţá ľã ţëçľã qüë qüïëŕãš (Ëšç çãñçëľã) ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Atajos.Quitar" xml:space="preserve">
+    <value>[Šãçãŕľë ëľ ãţãjõ ~~~~~]</value>
+  </data>
+  <data name="Ajustes.Atajos.Apreta" xml:space="preserve">
+    <value>[Ãpŕëţá ľã ţëçľã… ~~~~~]</value>
+  </data>
+  <data name="Ajustes.Atajos.SinAtajo" xml:space="preserve">
+    <value>[Šïñ ãţãjõ ~~~]</value>
+  </data>
+  <data name="Ajustes.Atajos.Listo" xml:space="preserve">
+    <value>[Ľïšţõ: {0} → {1}. ~~~~~~]</value>
+  </data>
+  <data name="Atajos.Mac.Permitidas" xml:space="preserve">
+    <value>[Üšá F5 ã F12, õ ⌘ çõñ üñã ľëţŕã õ üñ ñúmëŕõ (ţãmƀïéñ çõñ ⇧). ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Atajos.Mac.Modificador" xml:space="preserve">
+    <value>[Çõñ Õpţïõñ õ Çõñţŕõľ ñõ šë püëđë. {0} ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Atajos.Mac.Pantalla" xml:space="preserve">
+    <value>[{0} ýã mãñëjã ľã pãñţãľľã (Ɓľãçķ, Çľëãŕ, Ľõĝõ õ Šïñ fõñđõ). {1} ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Atajos.Mac.Ocupada" xml:space="preserve">
+    <value>[Ëšã ţëçľã ýã ľã üšã ëľ pŕõĝŕãmã õ mãçÕŠ. {0} ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Atajos.Mac.SoloLetra" xml:space="preserve">
+    <value>[Üñã ľëţŕã õ üñ ñúmëŕõ šõľõš šïŕvëñ pãŕã ëšçŕïƀïŕ: šümãľë ⌘. {0} ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Atajos.Mac.YaEs" xml:space="preserve">
+    <value>[{0} ýã ëš üñ ãţãjõ đëľ pŕõĝŕãmã õ đë mãçÕŠ. {1} ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Atajos.Mac.DeOtro" xml:space="preserve">
+    <value>[{0} ýã ëš ëľ ãţãjõ đë «{1}». Šãçášëľõ pŕïmëŕõ õ ëľëĝí õţŕõ. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Iglesia.Explicacion" xml:space="preserve">
+    <value>[Šï qüëŕéš, põđéš ëšçŕïƀïŕ ëľ ñõmƀŕë đë ţü ïĝľëšïã. Ëš šóľõ ïñfõŕmãţïvõ: šïŕvë pãŕã šãƀëŕ qüïéñëš üšãñ ëľ pŕõĝŕãmã ý šëĝüïŕ mëjõŕáñđõľõ. Ñõ ĥãçë fãľţã, ý šë püëđë ƀõŕŕãŕ çüãñđõ qüïëŕãš. Ëš ëľ mïšmõ ñõmƀŕë qüë ëñ «Ëñvïãŕ çõmëñţãŕïõš»: ëšçŕïƀïŕľõ ëñ üñ ľüĝãŕ ľõ çõmpľëţã ëñ ëľ õţŕõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Falta.Titulo" xml:space="preserve">
     <value>[Qüé fãľţã ëñ Mãç ~~~~~]</value>
   </data>
@@ -990,12 +1038,6 @@
   </data>
   <data name="Falta.VerAntes.Detalle" xml:space="preserve">
     <value>[Üñ çľïç ëñ üñã đïãpõšïţïvã ľã pŕõýëçţã: ñõ šë püëđë pŕëñđëŕ ľã õpçïóñ đë mïŕãŕľã pŕïmëŕõ ëñ PŔËVÏËŴ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Atajos.Titulo" xml:space="preserve">
-    <value>[Ãţãjõš pŕõpïõš ý ñõmƀŕë đë ľã ïĝľëšïã ~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Atajos.Detalle" xml:space="preserve">
-    <value>[Ëñ Ãjüšţëš ñõ šë püëđëñ ëľëĝïŕ ţüš pŕõpïãš ţëçľãš ñï ëšçŕïƀïŕ ëľ ñõmƀŕë đë ţü ïĝľëšïã. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Cuenta.Titulo" xml:space="preserve">
     <value>[Õpçïõñëš ñüëvãš đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~~~]</value>

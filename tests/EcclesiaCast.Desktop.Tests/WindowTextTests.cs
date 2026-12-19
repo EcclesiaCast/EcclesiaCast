@@ -24,11 +24,11 @@ public sealed class WindowTextTests
     [InlineData("SongImportWindow", "Abrir la carpeta en el Explorador")]
     // The line under the search box depends on the system: WebSongSearchViewModel.Hint.
     [InlineData("WebSongSearchWindow", "o una frase de la letra y apretá Enter")]
-    // The text of the sound names the system: SettingsViewModel.SoundText.
-    [InlineData("SettingsWindow", "Si no suena nada después de cambiar")]
+    // The texts of the sound and of the keys name the system: SettingsViewModel.
+    [InlineData("SettingsWindow", "Si no suena nada después de cambiar", "Dale una tecla a lo que usás seguido")]
     // The note of the network names the system: RemoteControlViewModel.NetworkNote.
     [InlineData("RemoteControlWindow", "La primera vez, Windows puede preguntar")]
-    public void The_avalonia_window_says_what_the_wpf_one_says(string window, string? movedToTheViewModel = null)
+    public void The_avalonia_window_says_what_the_wpf_one_says(string window, params string[] movedToTheViewModel)
     {
         var wpf = Texts(Path.Combine("src", "EcclesiaCast.App", "Views", window + ".xaml"));
         var avalonia = Texts(Path.Combine("src", "EcclesiaCast.Desktop", "Views", window + ".axaml"))
@@ -37,7 +37,7 @@ public sealed class WindowTextTests
         Assert.NotEmpty(wpf);
         var missing = wpf
             .Where(text => !avalonia.Contains(text))
-            .Where(text => movedToTheViewModel is null || !text.Contains(movedToTheViewModel))
+            .Where(text => !movedToTheViewModel.Any(text.Contains))
             .Where(text => !MacPending.Has(text))
             .ToList();
 

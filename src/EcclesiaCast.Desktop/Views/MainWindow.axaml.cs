@@ -7,6 +7,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Core.Ui;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
@@ -49,6 +50,9 @@ public sealed partial class MainWindow : Window
         // Achicadas las herramientas, un clic en una pestaña las vuelve a abrir.
         ToolsTabs.AddHandler(Button.ClickEvent, ToolsTab_Click);
         AddHandler(KeyDownEvent, OnWindowKey, RoutingStrategies.Tunnel);
+        // Any key up lets go: a Mac does not say that the letter of ⌘+letter went up, only ⌘.
+        AddHandler(KeyUpEvent, (_, _) => _heldShortcut = null, RoutingStrategies.Tunnel, handledEventsToo: true);
+        Deactivated += (_, _) => _heldShortcut = null;
         AttachLivePointing();
         AttachMediaFileDrop();
         FollowWindowState();
@@ -152,6 +156,11 @@ public sealed partial class MainWindow : Window
             return;
         }
 
+        // The keys the operator gave to actions (Ajustes → Atajos). They can
+        // never be one the program already uses, so they go first.
+        if (!e.Handled && RunAssignedShortcut(e))
+            return;
+
         if (e.Handled || (e.Key != Key.Left && e.Key != Key.Right) || _vm is not { } vm)
             return;
 
@@ -167,6 +176,30 @@ public sealed partial class MainWindow : Window
         // a held arrow is not stopped at the edge of a playlist item.
         vm.Navigate(SlideArrows.Step(e.Key == Key.Right), isRepeat: false);
         e.Handled = true;
+    }
+
+    /// <summary>The assigned key that is being held: it does not repeat its action.</summary>
+    private ShortcutGesture? _heldShortcut;
+
+    private bool RunAssignedShortcut(KeyEventArgs e)
+    {
+        if (_vm is not { } vm || ShortcutKeys.Gesture(e) is not { } gesture)
+            return false;
+
+        // Avalonia says nothing of a repeated key: the same one without having
+        // been let go is the same press.
+        if (_heldShortcut == gesture)
+        {
+            e.Handled = true;
+            return true;
+        }
+
+        if (!vm.RunShortcut(gesture))
+            return false;
+
+        _heldShortcut = gesture;
+        e.Handled = true;
+        return true;
     }
 
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
