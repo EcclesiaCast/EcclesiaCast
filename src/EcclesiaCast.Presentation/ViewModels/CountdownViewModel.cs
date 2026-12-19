@@ -104,7 +104,9 @@ public sealed partial class CountdownViewModel : ObservableObject
         }
 
         // What to remember for next Sunday. What this window does not ask (the
-        // place, the style, the end of 1.6.x) stays as it was chosen in Windows.
+        // place, the style, the end of 1.6.x) stays as it was chosen in the tab
+        // «Cuenta regresiva» or in Windows, and this countdown follows it too.
+        countdown = countdown with { Style = _opened.Style, OnScreen = _opened.Place.OnScreen() };
         var settings = _opened with
         {
             Minutes = int.TryParse(minutesText, out var saved) && saved > 0 ? saved : 5,

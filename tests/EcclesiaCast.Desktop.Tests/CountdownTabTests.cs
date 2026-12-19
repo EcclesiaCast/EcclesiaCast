@@ -32,4 +32,28 @@ public sealed partial class MainWindowTests
         view.Countdown = Countdown.ForMinutes(5, DateTimeOffset.Now, "Falta poco", "");
         Assert.True(view.FindControl<Control>("CountdownLayer")!.IsVisible);
     }
+
+    [AvaloniaFact]
+    public void More_time_does_not_fade_the_countdown_in_again()
+    {
+        var view = new SlideView();
+        var window = new Window { Content = view };
+        window.Show();
+        var now = DateTimeOffset.Now;
+        view.Countdown = Countdown.ForMinutes(5, now, "Falta poco", "");
+        view.AnimateTransitions = true;
+        var layer = view.FindControl<Control>("CountdownLayer")!;
+        var lowest = 1.0;
+        layer.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == Avalonia.Visual.OpacityProperty)
+                lowest = Math.Min(lowest, layer.Opacity);
+        };
+
+        view.Countdown = view.Countdown!.AddTime(TimeSpan.FromSeconds(30), now);
+        ScreenBenchTests.Settle();
+
+        Assert.Equal(1, lowest);
+        window.Close();
+    }
 }

@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -39,6 +40,20 @@ public sealed class CountdownViewModelTests
         Assert.Equal(Now.AddMinutes(15), choice.Countdown!.EndsAt);
         Assert.Equal("Empezamos en", choice.Countdown.Heading);
         Assert.Equal(new CountdownSettings(15, "10:30", "Empezamos en", "¡Bienvenidos!"), choice.Settings);
+    }
+
+    [Fact]
+    public void It_goes_where_the_tab_chose_and_with_its_style()
+    {
+        var style = CountdownStyle.Presets[1];
+        var saved = CountdownSettings.Default with { Place = CountdownPlace.Stream, Style = style };
+        var countdown = new CountdownViewModel(saved, isRunning: false, () => Now);
+
+        Assert.True(countdown.Start());
+
+        Assert.False(countdown.Choice!.Countdown!.OnScreen);
+        Assert.Equal(style, countdown.Choice.Countdown.Style);
+        Assert.Equal(CountdownPlace.Stream, countdown.Choice.Settings.Place);
     }
 
     [Fact]

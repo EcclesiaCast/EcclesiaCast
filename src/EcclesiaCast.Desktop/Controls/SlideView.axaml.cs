@@ -860,10 +860,14 @@ public partial class SlideView : UserControl
             return;
         }
 
+        // Paused or given more time while it is up: it changes in place,
+        // without fading in again (as WPF).
+        var wasUp = CountdownLayer.IsVisible && CountdownLayer.Opacity > 0.99;
+
         _countdownTicker.Start();
         RenderCountdown();
 
-        _ = AnimateTransitions
+        _ = AnimateTransitions && !wasUp
             ? Fades.Fade(CountdownLayer, 0, 1, MessageFade, Fades.EaseOut)
             : Fades.Fade(CountdownLayer, 1, TimeSpan.Zero);
     }
