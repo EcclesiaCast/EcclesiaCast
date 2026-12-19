@@ -11,6 +11,7 @@
              xmlns:controls="using:EcclesiaCast.Desktop.Controls"
              xmlns:conv="using:EcclesiaCast.Desktop.Converters"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              xmlns:media="using:EcclesiaCast.Core.Media"
              x:Class="EcclesiaCast.Desktop.Controls.MediaBar"
              x:DataType="vm:MainViewModel">
@@ -202,6 +203,18 @@
                              para mudarlo a ella; la clase «drop» la resalta mientras pasa -->
                         <Border Classes="tab" DragDrop.AllowDrop="True">
                             <DockPanel>
+                                <!-- Sus imágenes y videos salen en OBS y vMix -->
+                                <TextBlock Name="StreamMark" Classes="sign" Text="📡" DockPanel.Dock="Right" FontSize="11"
+                                           Margin="4,0,0,0" VerticalAlignment="Center"
+                                           Foreground="{StaticResource MutedBrush}"
+                                           ToolTip.Tip="{t:T Medios.Pestana.SaleEnTransmision}">
+                                    <TextBlock.IsVisible>
+                                        <MultiBinding Converter="{x:Static conv:Converters.InSet}">
+                                            <Binding/>
+                                            <Binding Path="$parent[ListBox].((vm:MainViewModel)DataContext).StreamMediaTabs"/>
+                                        </MultiBinding>
+                                    </TextBlock.IsVisible>
+                                </TextBlock>
                                 <!-- Pestaña silenciada: sus medios se proyectan sin sonido -->
                                 <PathIcon Name="MuteIcon" DockPanel.Dock="Right" Data="{StaticResource MutedSign}"
                                           Width="11" Height="11" Margin="4,0,0,0" VerticalAlignment="Center"

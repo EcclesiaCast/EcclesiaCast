@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.BroadcastWindow"
         x:DataType="vm:BroadcastPagesViewModel"
         Title="Salida para OBS o vMix"
@@ -32,18 +33,40 @@
                 <TextBlock Text="{Binding StableNote}" FontSize="11" Foreground="{StaticResource FaintBrush}"
                            TextWrapping="Wrap" Margin="0,8,0,0"/>
 
-                <TextBlock Text="¿Querés cada cosa en su propia capa de la transmisión? Hay una dirección para cada una: la Biblia, las canciones y los anuncios (texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva). Así podés mostrar u ocultar cada una por separado."
+                <TextBlock Text="{t:T Transmision.Salida.QueSale}"
+                           FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,12,0,0"/>
+                <TextBlock Text="{t:T Transmision.Salida.QueSaleDetalle}"
+                           FontSize="11" Foreground="{StaticResource FaintBrush}"
+                           TextWrapping="Wrap" Margin="0,4,0,4"/>
+                <WrapPanel Name="GeneralPanel">
+                    <CheckBox Content="{t:T Transmision.Salida.Biblia}" Tag="Bible" Margin="0,4,14,0" FontSize="12" Click="General_Click"/>
+                    <CheckBox Content="{t:T Transmision.Salida.Canciones}" Tag="Songs" Margin="0,4,14,0" FontSize="12" Click="General_Click"/>
+                    <CheckBox Content="{t:T Transmision.Salida.Sermones}" Tag="Sermons" Margin="0,4,14,0" FontSize="12" Click="General_Click"/>
+                    <CheckBox Content="{t:T Transmision.Salida.Anuncios}" Tag="Announcements" Margin="0,4,14,0" FontSize="12" Click="General_Click"
+                              ToolTip.Tip="{t:T Transmision.Salida.AnunciosAyuda}"/>
+                    <CheckBox Content="{t:T Transmision.Salida.Placas}" Tag="Plates" Margin="0,4,14,0" FontSize="12" Click="General_Click"
+                              ToolTip.Tip="{t:T Transmision.Salida.PlacasAyuda}"/>
+                </WrapPanel>
+
+                <TextBlock Text="{t:T Transmision.Salida.Capas}"
                            FontSize="11" Foreground="{StaticResource FaintBrush}"
                            TextWrapping="Wrap" Margin="0,12,0,6"/>
                 <WrapPanel>
-                    <Button Name="CopyBibleButton" Content="Copiar: Biblia" Tag="Bible" Theme="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,0" Click="CopyChannel_Click"/>
-                    <Button Content="Copiar: Canciones" Tag="Songs" Theme="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,0" Click="CopyChannel_Click"/>
-                    <Button Content="Copiar: Anuncios" Tag="Announcements" Theme="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Click="CopyChannel_Click"
-                            ToolTip.Tip="Con el video se oye el sonido en la transmisión sólo si agregás «&amp;sonido=1» al final: por defecto va sin sonido para no repetir el que sale por el proyector."/>
+                    <Button Name="CopyBibleButton" Content="{t:T Transmision.Salida.CopiarBiblia}" Tag="Bible" Theme="{StaticResource DarkButton}"
+                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
+                    <Button Content="{t:T Transmision.Salida.CopiarCanciones}" Tag="Songs" Theme="{StaticResource DarkButton}"
+                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
+                    <Button Content="{t:T Transmision.Salida.CopiarSermones}" Tag="Sermons" Theme="{StaticResource DarkButton}"
+                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
+                    <Button Content="{t:T Transmision.Salida.CopiarAnuncios}" Tag="Announcements" Theme="{StaticResource DarkButton}"
+                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"
+                            ToolTip.Tip="{t:T Transmision.Salida.SonidoAyuda}"/>
+                    <Button Content="{t:T Transmision.Salida.CopiarPlacas}" Tag="Plates" Theme="{StaticResource DarkButton}"
+                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
                 </WrapPanel>
+                <TextBlock Text="{t:T Transmision.Salida.NotaAnuncios}"
+                           FontSize="11" Foreground="White"
+                           TextWrapping="Wrap" Margin="0,6,0,0"/>
                 <TextBlock Name="ChannelCopied" Text="{Binding CopiedMessage}" FontSize="11"
                            Foreground="{StaticResource AccentSoftBrush}" Margin="0,6,0,0"/>
             </StackPanel>
@@ -54,7 +77,7 @@
                 Click="ChangeObsPin_Click"
                 ToolTip.Tip="Es distinto del PIN del celular: sólo abre estas páginas de salida"/>
 
-        <TextBlock Text="Cada dirección usa su estilo de Transmisión → Estilos de la transmisión…"
+        <TextBlock Text="{t:T Transmision.Salida.UsaSuEstilo}"
                    FontSize="11" Foreground="{StaticResource MutedBrush}"
                    TextWrapping="Wrap" Margin="0,14,0,0"/>
         <Button Name="EditStylesButton" Theme="{StaticResource DarkButton}"

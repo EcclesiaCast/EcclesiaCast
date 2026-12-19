@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.MediaTabRuleWindow"
         Width="440" SizeToContent="Height"
         CanResize="False"
@@ -47,6 +48,9 @@
         <CheckBox Name="MuteCheck" Content="Silenciar todos los medios de esta pestaña" Margin="22,14,0,0"/>
         <!-- The 🔇 drawn; on one line so no space slips in between -->
         <TextBlock Classes="hint"><Run Text="Los videos de esta pestaña se proyectan sin sonido, aunque en sus Propiedades lo tengan prendido. Se nota en la pestaña con un "/><InlineUIContainer BaselineAlignment="Center"><PathIcon Data="{StaticResource MutedSign}" Width="11" Height="11"/></InlineUIContainer><Run Text="."/></TextBlock>
+
+        <CheckBox Name="StreamCheck" Content="{t:T Medios.Configurar.Transmision}" Margin="22,14,0,0"/>
+        <TextBlock Classes="hint" Text="{t:T Medios.Configurar.TransmisionAyuda}"/>
 
         <TextBlock Text="Pasar los medios solos" Margin="0,18,0,0" FontSize="13"/>
         <RadioButton Name="ShowOffRadio" Classes="show" Content="No, uno por clic" GroupName="show"

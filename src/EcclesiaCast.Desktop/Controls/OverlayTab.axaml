@@ -7,6 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="using:EcclesiaCast.Desktop.Controls"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.OverlayTab"
              x:DataType="vm:MainViewModel">
     <UserControl.Styles>
@@ -46,6 +47,11 @@
                     Command="{Binding HideOverlayCommand}"
                     ToolTip.Tip="Saca la franja del aviso"/>
         </StackPanel>
+        <CheckBox Name="OverlayStreamBox" DockPanel.Dock="Bottom"
+                  Content="{t:T Transmision.Casilla}"
+                  IsChecked="{Binding StreamOverlay}"
+                  FontSize="12" Margin="12,8,12,0"
+                  ToolTip.Tip="{t:T Transmision.Casilla.Aviso}"/>
         <TextBox Name="OverlayTextBox" AcceptsReturn="True" TextWrapping="Wrap"
                  ScrollViewer.VerticalScrollBarVisibility="Auto"
                  Text="{Binding OverlayText}"

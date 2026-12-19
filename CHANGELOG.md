@@ -7,6 +7,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, las casillas 📡 de «Texto rápido», «Aviso al pie» y de cada pestaña de medios (arriba
+  de Medios, en «Configurar…» y la marca 📡 en la lista), y en «Salida para OBS o vMix» las
+  casillas «Qué sale en esta dirección» con las capas de sermones y placas.
 - Ayuda → «Qué falta en Mac»: explica en palabras simples lo que la versión de Mac todavía
   no hace, incluida la salida «En una ventana», el botón ▶ YouTube y 🖼 Imágenes.
 - «Acerca de» → «Licencias de terceros»: las bibliotecas libres que lleva la versión de Mac y

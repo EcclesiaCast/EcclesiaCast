@@ -23,7 +23,6 @@ public sealed class MissingOnMacTests
         ["VerAntes"] = "Ver antes de proyectar",
         ["Atajos"] = "Atajos",
         ["Cuenta"] = "La cuenta regresiva antes de la reunión",
-        ["Transmision"] = "📡 Sale en la transmisión (OBS / vMix)",
         ["Placas"] = "Enlace QR",
         ["Medios"] = "Brillo",
         ["Ventana"] = "Achicar la barra de arriba",

@@ -8,6 +8,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="using:EcclesiaCast.Desktop.Controls"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.QuickTextTab"
              x:DataType="vm:MainViewModel">
     <DockPanel>
@@ -18,6 +19,11 @@
                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                 Margin="12,8,12,12" Padding="10,8"
                 ToolTip.Tip="{controls:Keys 'Manda lo escrito a la pantalla, con el tema de las canciones (teclas Ctrl+Enter)'}"/>
+        <CheckBox Name="QuickTextStreamBox" DockPanel.Dock="Bottom"
+                  Content="{t:T Transmision.Casilla}"
+                  IsChecked="{Binding StreamQuickText}"
+                  FontSize="12" Margin="12,8,12,0"
+                  ToolTip.Tip="{t:T Transmision.Casilla.TextoRapido}"/>
         <StackPanel DockPanel.Dock="Top" Margin="12,0,12,10">
             <TextBlock Text="Tipografía" Foreground="{StaticResource MutedBrush}"
                        FontSize="11" Margin="0,0,0,4"/>

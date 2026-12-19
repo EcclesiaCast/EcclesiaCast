@@ -24,9 +24,8 @@ internal static class MacPending
         "Escribí el nombre, el artista, una frase de la letra o el número de un himno", "✓ Importada",
         // Biblia: tarjetas o lectura.
         "Cambiar cómo se ven los versículos", "▦ Tarjetas ⇄", "📖 Lectura ⇄",
-        // Herramientas de texto: 📡 y las placas nuevas.
-        "📡 Sale en la transmisión (OBS / vMix)", "Destildado, el texto rápido se ve en el proyector",
-        "Destildado, el aviso se ve en el proyector", "Etiqueta", "Etiqueta de la placa",
+        // Herramientas de texto: las placas nuevas.
+        "Etiqueta", "Etiqueta de la placa",
         "La línea chica («Ministerio de alabanza»", "Enlace QR", "Enlace del código QR",
         "La dirección que abre el código QR", "Colores, tamaño del recuadro, letras, lugar",
         "Cómo se ve la placa y cómo se mueve.", "Limpiar", "Limpiar lo escrito en la placa",
@@ -40,9 +39,9 @@ internal static class MacPending
         "Agregar una diapositiva al final (en un sermón", "Elegí una canción o buscá un pasaje bíblico",
         "Ver antes de proyectar", "Prendido: un clic en una diapositiva sólo la muestra en PREVIEW",
         // La barra de medios.
-        "📡 en transmisión", "Tildado, las imágenes y videos de esta pestaña salen en OBS", "Brillo",
+        "Brillo",
         "Brillo de los medios de la pestaña", "Oscurece (menos) o aclara (más) el medio",
-        "Volver al brillo de siempre (0)", "Carrusel: con un clic en un medio", "Esta pestaña sale en la transmisión",
+        "Volver al brillo de siempre (0)", "Carrusel: con un clic en un medio",
         "Ancho de las pestañas de medios", "Arrastrá para cambiar el ancho de las pestañas.", "Cuenta regresiva",
         "La cuenta regresiva antes de la reunión",
         // Canciones: la sección de sermones.

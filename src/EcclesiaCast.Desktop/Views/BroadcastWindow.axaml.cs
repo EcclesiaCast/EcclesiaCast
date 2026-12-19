@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -21,6 +22,27 @@ public sealed partial class BroadcastWindow : Window
         _viewModel = viewModel;
         _editStyles = editStyles;
         DataContext = viewModel;
+
+        // «Qué sale en esta dirección»: what was chosen before.
+        foreach (var box in GeneralPanel.Children.OfType<CheckBox>())
+        {
+            if (box.Tag is string name)
+                box.IsChecked = viewModel.IsInGeneral(name);
+        }
+
+        // 1.6.1: the first time after the update, what changed here.
+        Opened += (_, _) =>
+        {
+            if (_viewModel.TakeGeneralNotice() is { } notice)
+                Notice.Show(notice.Text, notice.Title);
+        };
+    }
+
+    /// <summary>A box of «Qué sale en esta dirección»: saved at once, OBS shows it on its next poll.</summary>
+    private void General_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is CheckBox { Tag: string name } box)
+            _viewModel.SetInGeneral(name, box.IsChecked == true);
     }
 
     private void CopyBroadcast_Click(object? sender, RoutedEventArgs e) => _viewModel.CopyBroadcast();

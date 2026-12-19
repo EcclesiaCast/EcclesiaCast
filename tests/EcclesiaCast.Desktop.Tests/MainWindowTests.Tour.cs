@@ -38,7 +38,8 @@ public sealed partial class MainWindowTests
             NotOnMacYet.Silent<IClipboardText>(),
             NotOnMacYet.Silent<IDialogs>(),
             new RecordingShell(),
-            NotOnMacYet.Silent<IBroadcastDialog>());
+            NotOnMacYet.Silent<IBroadcastDialog>(),
+            open.Sample.Settings);
         var asked = new List<string>();
         open.Window.AttachTutorialWindows((vm, id) =>
         {

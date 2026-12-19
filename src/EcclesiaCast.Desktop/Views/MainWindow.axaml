@@ -813,6 +813,10 @@
                                   ToolTip.Tip="En esta pestaña, al terminar un video arranca el siguiente, y al final vuelve al primero. Sirve para dejar un bucle de avisos antes de la reunión.">
                             <TextBlock><Run Classes="sign" Text="▶▶"/><Run Text=" continua"/></TextBlock>
                         </CheckBox>
+                        <CheckBox Name="MediaStreamCheck" Content="{t:T Medios.EnTransmision}" FontSize="11"
+                                  Foreground="White" VerticalAlignment="Center" Margin="12,0,0,0"
+                                  IsChecked="{Binding StreamMediaTab}"
+                                  ToolTip.Tip="{t:T Medios.EnTransmision.Ayuda}"/>
                         <CheckBox Name="MediaRandomCheck" FontSize="11" Foreground="{StaticResource MutedBrush}"
                                   VerticalAlignment="Center" Margin="10,0,0,0"
                                   IsChecked="{Binding RandomBackgroundPerSong}"

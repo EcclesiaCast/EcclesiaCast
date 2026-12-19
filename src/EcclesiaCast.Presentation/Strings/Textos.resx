@@ -1092,6 +1092,84 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Qué falta en Mac</value>
     <comment>Menu row under Ayuda.</comment>
   </data>
+  <data name="Transmision.Casilla" xml:space="preserve">
+    <value>📡 Sale en la transmisión (OBS / vMix)</value>
+  </data>
+  <data name="Transmision.Casilla.TextoRapido" xml:space="preserve">
+    <value>Destildado, el texto rápido se ve en el proyector y no en OBS ni vMix</value>
+  </data>
+  <data name="Transmision.Casilla.Aviso" xml:space="preserve">
+    <value>Destildado, el aviso se ve en el proyector y no en OBS ni vMix</value>
+  </data>
+  <data name="Medios.EnTransmision" xml:space="preserve">
+    <value>📡 en transmisión</value>
+  </data>
+  <data name="Medios.EnTransmision.Ayuda" xml:space="preserve">
+    <value>Tildado, las imágenes y videos de esta pestaña salen en OBS y vMix cuando están solos en pantalla (en «todo» y en «anuncios»). Destildado, se ven sólo en el proyector.</value>
+  </data>
+  <data name="Medios.Pestana.SaleEnTransmision" xml:space="preserve">
+    <value>Esta pestaña sale en la transmisión</value>
+  </data>
+  <data name="Medios.Configurar.Transmision" xml:space="preserve">
+    <value>📡 Sale en la transmisión (OBS o vMix)</value>
+  </data>
+  <data name="Medios.Configurar.TransmisionAyuda" xml:space="preserve">
+    <value>Las imágenes y videos de la pestaña salen también en OBS y vMix cuando están solos en pantalla. Sin tildar, se ven sólo en el proyector. Es la misma casilla «📡 en transmisión» de arriba de Medios.</value>
+  </data>
+  <data name="Transmision.Salida.QueSale" xml:space="preserve">
+    <value>Qué sale en esta dirección</value>
+  </data>
+  <data name="Transmision.Salida.QueSaleDetalle" xml:space="preserve">
+    <value>Destildá lo que no quieras en la transmisión. El cambio se ve en OBS en un segundo, sin tocar nada allá.</value>
+  </data>
+  <data name="Transmision.Salida.Biblia" xml:space="preserve">
+    <value>Biblia</value>
+  </data>
+  <data name="Transmision.Salida.Canciones" xml:space="preserve">
+    <value>Canciones</value>
+  </data>
+  <data name="Transmision.Salida.Sermones" xml:space="preserve">
+    <value>Sermones</value>
+  </data>
+  <data name="Transmision.Salida.Anuncios" xml:space="preserve">
+    <value>Anuncios</value>
+  </data>
+  <data name="Transmision.Salida.Placas" xml:space="preserve">
+    <value>Placas</value>
+  </data>
+  <data name="Transmision.Salida.AnunciosAyuda" xml:space="preserve">
+    <value>Texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva</value>
+  </data>
+  <data name="Transmision.Salida.PlacasAyuda" xml:space="preserve">
+    <value>Las placas de nombre</value>
+  </data>
+  <data name="Transmision.Salida.Capas" xml:space="preserve">
+    <value>¿Querés cada cosa en su propia capa de la transmisión? También hay una dirección para cada una: la Biblia, las canciones, los sermones, los anuncios (texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva) y las placas de nombre. Así podés mostrar u ocultar cada una por separado en OBS. Poné la capa de las placas arriba de las otras.</value>
+  </data>
+  <data name="Transmision.Salida.CopiarBiblia" xml:space="preserve">
+    <value>Copiar: Biblia</value>
+  </data>
+  <data name="Transmision.Salida.CopiarCanciones" xml:space="preserve">
+    <value>Copiar: Canciones</value>
+  </data>
+  <data name="Transmision.Salida.CopiarSermones" xml:space="preserve">
+    <value>Copiar: Sermones</value>
+  </data>
+  <data name="Transmision.Salida.CopiarAnuncios" xml:space="preserve">
+    <value>Copiar: Anuncios</value>
+  </data>
+  <data name="Transmision.Salida.CopiarPlacas" xml:space="preserve">
+    <value>Copiar: Placas</value>
+  </data>
+  <data name="Transmision.Salida.SonidoAyuda" xml:space="preserve">
+    <value>Con el video se oye el sonido en la transmisión sólo si agregás «&amp;sonido=1» al final: por defecto va sin sonido para no repetir el que sale por el proyector.</value>
+  </data>
+  <data name="Transmision.Salida.NotaAnuncios" xml:space="preserve">
+    <value>Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie y en cada pestaña de medios.</value>
+  </data>
+  <data name="Transmision.Salida.UsaSuEstilo" xml:space="preserve">
+    <value>La Biblia, las canciones, los sermones y los anuncios salen cada uno con su estilo de Transmisión → Estilos de la transmisión…, en la dirección general y en la suya.</value>
+  </data>
   <data name="Falta.Titulo" xml:space="preserve">
     <value>Qué falta en Mac</value>
     <comment>Title of the window.</comment>
@@ -1206,7 +1284,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Transmisión (OBS y vMix)</value>
   </data>
   <data name="Falta.Transmision.Detalle" xml:space="preserve">
-    <value>No están las transiciones por capa, los diseños guardados, «Ver cómo queda», la capa de sermones ni las casillas 📡 para elegir qué sale.</value>
+    <value>En «Estilos de la transmisión» no están las transiciones por capa, los diseños guardados, «Ver cómo queda» ni la capa de sermones.</value>
   </data>
   <data name="Falta.Placas.Titulo" xml:space="preserve">
     <value>Placas de nombre nuevas</value>

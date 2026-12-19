@@ -11,12 +11,12 @@ namespace EcclesiaCast.Desktop.Views;
 /// </summary>
 public sealed partial class MediaTabRuleWindow : Window
 {
-    public MediaTabRuleWindow(string tab, MediaTabRule current, bool presentation = false)
+    public MediaTabRuleWindow(string tab, MediaTabRule current, bool presentation = false, bool stream = false)
     {
         InitializeComponent();
         Title = MediaTabRuleForm.Title(tab);
         Heading.Text = MediaTabRuleForm.Heading(tab);
-        _opened = MediaTabRuleForm.Of(current, presentation);
+        _opened = MediaTabRuleForm.Of(current, presentation, stream);
         Fill(_opened);
 
         foreach (var option in new[]
@@ -35,12 +35,16 @@ public sealed partial class MediaTabRuleWindow : Window
     /// <summary>Whether the tab opens as a presentation in the central grid.</summary>
     public bool Presentation { get; private set; }
 
+    /// <summary>Whether its media go out on OBS / vMix.</summary>
+    public bool Stream { get; private set; }
+
     /// <summary>True when the window closed with «Guardar».</summary>
     public bool Accepted { get; private set; }
 
     private void Fill(MediaTabRuleForm form)
     {
         PresentationCheck.IsChecked = form.Presentation;
+        StreamCheck.IsChecked = form.Stream;
         (form.Mode switch
         {
             MediaTabMode.Background => BackgroundRadio,
@@ -74,6 +78,7 @@ public sealed partial class MediaTabRuleWindow : Window
             : MediaSlideshow.Off,
         SecondsText = SecondsBox.Text ?? string.Empty,
         Presentation = PresentationCheck.IsChecked == true,
+        Stream = StreamCheck.IsChecked == true,
     };
 
     private readonly MediaTabRuleForm _opened;
@@ -94,6 +99,7 @@ public sealed partial class MediaTabRuleWindow : Window
         var form = ReadForm().Settled();
         Rule = form.ToRule();
         Presentation = form.Presentation;
+        Stream = form.Stream;
         Accepted = true;
         Close();
     }
