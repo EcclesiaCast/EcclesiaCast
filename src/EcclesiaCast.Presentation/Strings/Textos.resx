@@ -1447,12 +1447,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Falta.Medios.Detalle" xml:space="preserve">
     <value>No se puede cambiar el brillo de un medio ni usar las transiciones nuevas entre imágenes y videos, o al entrar y salir la letra.</value>
   </data>
-  <data name="Falta.Fondos.Titulo" xml:space="preserve">
-    <value>Fondo de color o degradé</value>
-  </data>
-  <data name="Falta.Fondos.Detalle" xml:space="preserve">
-    <value>No se puede armar un fondo con un color o un degradé.</value>
-  </data>
   <data name="Falta.Copias.Titulo" xml:space="preserve">
     <value>Copias de seguridad</value>
   </data>
@@ -1470,5 +1464,65 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Falta.Detalles.Detalle" xml:space="preserve">
     <value>Las miniaturas no muestran la diapositiva tal como sale, el escenario no tiene marco ni relleno en sus cajas, Pixabay no adelanta el video al pasar el mouse, al buscar canciones no avisa en grande que ya la tenés, y «Enviar comentarios» no pregunta tu correo.</value>
+  </data>
+  <data name="Fondo.Ventana.Titulo" xml:space="preserve">
+    <value>Fondo de color o degradé</value>
+    <comment>Title of the picker window.</comment>
+  </data>
+  <data name="Fondo.Ventana.Intro" xml:space="preserve">
+    <value>Fondo propio para {0}. Le gana al fondo del tema y, cuando se proyecta, saca la imagen o el video que esté puesto.</value>
+    <comment>{0}: «la canción «…»», «el sermón «…»» or «la Biblia».</comment>
+  </data>
+  <data name="Fondo.Ventana.LaCancion" xml:space="preserve">
+    <value>la canción «{0}»</value>
+    <comment>{0}: the song's title.</comment>
+  </data>
+  <data name="Fondo.Ventana.ElSermon" xml:space="preserve">
+    <value>el sermón «{0}»</value>
+    <comment>{0}: the sermon's title.</comment>
+  </data>
+  <data name="Fondo.Ventana.LaBiblia" xml:space="preserve">
+    <value>la Biblia</value>
+  </data>
+  <data name="Fondo.Ventana.Liso" xml:space="preserve">
+    <value>Color liso</value>
+  </data>
+  <data name="Fondo.Ventana.Degrade" xml:space="preserve">
+    <value>Degradé (dos colores)</value>
+  </data>
+  <data name="Fondo.Ventana.Ejemplo" xml:space="preserve">
+    <value>Santo, santo, santo</value>
+    <comment>Sample words of the preview.</comment>
+  </data>
+  <data name="Fondo.Ventana.Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Fondo.Ventana.PrimerColor" xml:space="preserve">
+    <value>Primer color</value>
+  </data>
+  <data name="Fondo.Ventana.SegundoColor" xml:space="preserve">
+    <value>Segundo color</value>
+  </data>
+  <data name="Fondo.Ventana.Direccion" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="Fondo.Ventana.Listos" xml:space="preserve">
+    <value>Degradés listos (clic para usarlo)</value>
+  </data>
+  <data name="Fondo.Ventana.OtroColor" xml:space="preserve">
+    <value>Otro color…</value>
+  </data>
+  <data name="Fondo.Ventana.OtroColorAyuda" xml:space="preserve">
+    <value>Elegir cualquier color</value>
+  </data>
+  <data name="Fondo.Ventana.Elegido" xml:space="preserve">
+    <value>Elegido: {0}</value>
+    <comment>{0}: a colour code.</comment>
+  </data>
+  <data name="Fondo.Ventana.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Fondo.Ventana.Usar" xml:space="preserve">
+    <value>Usar este fondo</value>
   </data>
 </root>

@@ -1118,8 +1118,8 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   en esta dirección»~~ (tanda 28b).
 - ~~Ajustes → Atajos y el nombre de la iglesia~~ (tanda 28b; en Mac ⌘ hace de Ctrl y las teclas
   reservadas son otras: `MacShortcuts`; F10, F11, ⌘F5 y ⇧⌘6 tampoco se dan).
-- Fondo con color o degradé (`BackgroundFillWindow`; el menú común ya lo ofrece si la
-  pantalla da con qué elegirlo). **C**
+- ~~Fondo con color o degradé (`BackgroundFillWindow`)~~ (tanda 28c). De paso, `SlideView` de
+  Mac dibuja el degradé de los temas (pintaba sólo el primer color).
 - Importar PowerPoint en «Traer canciones» (opción y 👁; `SongPreviewWindow`). **C**
 - Pestaña de medios: transición, duración y brillo en su ventana; ancho de las pestañas. **C**
 - Placas: los 8 diseños nuevos (dibujo de `NamePlateArt`, 565 líneas, y su diseñador),

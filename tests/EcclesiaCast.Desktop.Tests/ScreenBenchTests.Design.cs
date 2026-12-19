@@ -31,6 +31,19 @@ public sealed partial class ScreenBenchTests
     }
 
     [AvaloniaTheory]
+    [InlineData("fondo-color", false)]
+    [InlineData("fondo-degrade", true)]
+    public void The_background_picker_is_drawn(string name, bool gradient)
+    {
+        var current = gradient
+            ? new Core.Themes.BackgroundFill("#3B1F5C", "#B45309", 45)
+            : new Core.Themes.BackgroundFill("#14532D");
+        var window = new BackgroundFillWindow("la canción «Santo»", current, "#FFFFFF");
+
+        Assert.Equal(920, DrawWindow(window, name).Width);
+    }
+
+    [AvaloniaTheory]
     [InlineData("temas", 0, null, false)]
     [InlineData("temas-sombra", 1, null, false)]
     [InlineData("temas-fondo", 2, null, false)]

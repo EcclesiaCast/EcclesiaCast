@@ -323,7 +323,7 @@ public partial class SlideView : UserControl
 
         RootCanvas.Background = theme.TransparentBackground || _overMedia
             ? Brushes.Transparent
-            : BrushFromHex(theme.BackgroundColor, "#10141E");
+            : BackgroundBrush.Of(theme, BrushFromHex(theme.BackgroundColor, "#10141E"));
         ApplyBackgroundImage(theme.BackgroundImagePath);
         ApplyThemeBackdrop();
 

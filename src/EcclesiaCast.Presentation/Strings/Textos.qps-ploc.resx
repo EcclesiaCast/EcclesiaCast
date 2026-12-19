@@ -1168,12 +1168,6 @@
   <data name="Falta.Medios.Detalle" xml:space="preserve">
     <value>[Ñõ šë püëđë çãmƀïãŕ ëľ ƀŕïľľõ đë üñ mëđïõ ñï üšãŕ ľãš ţŕãñšïçïõñëš ñüëvãš ëñţŕë ïmáĝëñëš ý vïđëõš, õ ãľ ëñţŕãŕ ý šãľïŕ ľã ľëţŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Falta.Fondos.Titulo" xml:space="preserve">
-    <value>[Fõñđõ đë çõľõŕ õ đëĝŕãđé ~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Fondos.Detalle" xml:space="preserve">
-    <value>[Ñõ šë püëđë ãŕmãŕ üñ fõñđõ çõñ üñ çõľõŕ õ üñ đëĝŕãđé. ~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.Copias.Titulo" xml:space="preserve">
     <value>[Çõpïãš đë šëĝüŕïđãđ ~~~~~~]</value>
   </data>
@@ -1191,5 +1185,59 @@
   </data>
   <data name="Falta.Detalles.Detalle" xml:space="preserve">
     <value>[Ľãš mïñïãţüŕãš ñõ müëšţŕãñ ľã đïãpõšïţïvã ţãľ çõmõ šãľë, ëľ ëšçëñãŕïõ ñõ ţïëñë mãŕçõ ñï ŕëľľëñõ ëñ šüš çãjãš, Pïẋãƀãý ñõ ãđëľãñţã ëľ vïđëõ ãľ pãšãŕ ëľ mõüšë, ãľ ƀüšçãŕ çãñçïõñëš ñõ ãvïšã ëñ ĝŕãñđë qüë ýã ľã ţëñéš, ý «Ëñvïãŕ çõmëñţãŕïõš» ñõ pŕëĝüñţã ţü çõŕŕëõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Titulo" xml:space="preserve">
+    <value>[Fõñđõ đë çõľõŕ õ đëĝŕãđé ~~~~~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Intro" xml:space="preserve">
+    <value>[Fõñđõ pŕõpïõ pãŕã {0}. Ľë ĝãñã ãľ fõñđõ đëľ ţëmã ý, çüãñđõ šë pŕõýëçţã, šãçã ľã ïmãĝëñ õ ëľ vïđëõ qüë ëšţé püëšţõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.LaCancion" xml:space="preserve">
+    <value>[ľã çãñçïóñ «{0}» ~~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.ElSermon" xml:space="preserve">
+    <value>[ëľ šëŕmóñ «{0}» ~~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.LaBiblia" xml:space="preserve">
+    <value>[ľã Ɓïƀľïã ~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Liso" xml:space="preserve">
+    <value>[Çõľõŕ ľïšõ ~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Degrade" xml:space="preserve">
+    <value>[Đëĝŕãđé (đõš çõľõŕëš) ~~~~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Ejemplo" xml:space="preserve">
+    <value>[Šãñţõ, šãñţõ, šãñţõ ~~~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Color" xml:space="preserve">
+    <value>[Çõľõŕ ~~]</value>
+  </data>
+  <data name="Fondo.Ventana.PrimerColor" xml:space="preserve">
+    <value>[Pŕïmëŕ çõľõŕ ~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.SegundoColor" xml:space="preserve">
+    <value>[Šëĝüñđõ çõľõŕ ~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Direccion" xml:space="preserve">
+    <value>[Đïŕëççïóñ ~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Listos" xml:space="preserve">
+    <value>[Đëĝŕãđéš ľïšţõš (çľïç pãŕã üšãŕľõ) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.OtroColor" xml:space="preserve">
+    <value>[Õţŕõ çõľõŕ… ~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.OtroColorAyuda" xml:space="preserve">
+    <value>[Ëľëĝïŕ çüãľqüïëŕ çõľõŕ ~~~~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Elegido" xml:space="preserve">
+    <value>[Ëľëĝïđõ: {0} ~~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="Fondo.Ventana.Usar" xml:space="preserve">
+    <value>[Üšãŕ ëšţë fõñđõ ~~~~~]</value>
   </data>
 </root>

@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
 
@@ -29,6 +30,12 @@ public interface IMainWindowDialogs
     /// <summary>Ayuda → «Enviar comentarios…».</summary>
     void ShowFeedback();
 
+    /// <summary>
+    /// «Color o degradé…» of the background button: the picker, which waits for
+    /// the answer; null when it was closed without choosing.
+    /// </summary>
+    BackgroundFill? PickFill(string forWhat, BackgroundFill? current, string? textColor);
+
     /// <summary>The guide or the page to chip in, in the browser.</summary>
     void OpenUrl(string url);
 
@@ -58,6 +65,9 @@ public sealed class MainWindowDialogs(
     public void ShowTransitions() => menus.ShowTransitions();
 
     public void ShowFeedback() => feedback.ShowFromMenu();
+
+    public BackgroundFill? PickFill(string forWhat, BackgroundFill? current, string? textColor) =>
+        menus.PickFill(forWhat, current, textColor);
 
     public void OpenUrl(string url) => shell.OpenUrl(url);
 

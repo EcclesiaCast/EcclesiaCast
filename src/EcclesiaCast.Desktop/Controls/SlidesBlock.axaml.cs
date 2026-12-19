@@ -11,6 +11,7 @@ using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Controls;
@@ -239,14 +240,34 @@ public sealed partial class SlidesBlock : UserControl
 
     private void SongBackground_Click(object? sender, RoutedEventArgs e)
     {
-        if (_vm is not null)
-            MainWindow.OpenRows(SongBackgroundButton, LibraryMenus.SongBackground(_vm));
+        if (_vm is not { } vm)
+            return;
+
+        MainWindow.OpenRows(SongBackgroundButton, LibraryMenus.SongBackground(vm, () =>
+        {
+            if (vm.SongForBackground is not { } song)
+                return;
+            var forWhat = string.Format(
+                song.IsSermon ? Textos.Fondo_Ventana_ElSermon : Textos.Fondo_Ventana_LaCancion, song.Title);
+            if (PickFill(forWhat, vm.SongFill, vm.SongTextColor) is { } fill)
+                vm.SetSongFill(fill);
+        }));
     }
 
     /// <summary>The button «🖼 Biblia: …» over the slides: the Bible's own background.</summary>
     private void BibleBackground_Click(object? sender, RoutedEventArgs e)
     {
-        if (_vm is not null)
-            MainWindow.OpenRows(BibleBackgroundButton, LibraryMenus.BibleBackground(_vm));
+        if (_vm is not { } vm)
+            return;
+
+        MainWindow.OpenRows(BibleBackgroundButton, LibraryMenus.BibleBackground(vm, () =>
+        {
+            if (PickFill(Textos.Fondo_Ventana_LaBiblia, vm.BibleFill, vm.BibleTextColor) is { } fill)
+                vm.SetBibleFill(fill);
+        }));
     }
+
+    /// <summary>The colour or gradient picker of the window this grid is in.</summary>
+    private Core.Themes.BackgroundFill? PickFill(string forWhat, Core.Themes.BackgroundFill? current, string? textColor) =>
+        (TopLevel.GetTopLevel(this) as MainWindow)?.PickFill(forWhat, current, textColor);
 }

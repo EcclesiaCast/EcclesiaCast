@@ -27,6 +27,10 @@ public sealed partial class MainWindow
         OperatorMenu.Donate.IsVisible = AppInfo.HasDonateUrl;
     }
 
+    /// <summary>The colour or gradient picker of the background button over the slides.</summary>
+    internal Core.Themes.BackgroundFill? PickFill(string forWhat, Core.Themes.BackgroundFill? current, string? textColor) =>
+        _dialogs?.PickFill(forWhat, current, textColor);
+
     /// <summary>A row of the menu that the layout does not handle.</summary>
     /// <summary>«🎞 Fondos» of the media bar: the same window as the menu's «Buscar fondos en Pixabay».</summary>
     private void Pixabay_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => OnMenuRow(MenuRequest.Pixabay);

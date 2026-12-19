@@ -36,6 +36,15 @@ public sealed partial class MainWindowTests
 
         public void ShowFeedback() => Asked.Add("Comentarios");
 
+        /// <summary>What the operator chooses in the colour or gradient picker.</summary>
+        public Core.Themes.BackgroundFill? Chosen { get; set; }
+
+        public Core.Themes.BackgroundFill? PickFill(string forWhat, Core.Themes.BackgroundFill? current, string? textColor)
+        {
+            Asked.Add($"Fondo de {forWhat}");
+            return Chosen;
+        }
+
         public void OpenUrl(string url) => Asked.Add(url);
 
         /// <summary>What happens while the question of the closing is up (the operator's answer).</summary>

@@ -1,0 +1,105 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        x:Class="EcclesiaCast.Desktop.Views.BackgroundFillWindow"
+        Title="{t:T Fondo.Ventana.Titulo}"
+        Width="920" SizeToContent="Height"
+        CanResize="False" ShowInTaskbar="False">
+    <!-- BackgroundFillWindow.xaml of WPF: the preview on the left, the colours
+         on the right (they scroll on a small screen), the buttons always below. -->
+    <Window.Styles>
+        <!-- Opciones de las que se elige una (color liso o degradé, dirección) -->
+        <Style Selector="RadioButton.seg">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="MinWidth" Value="34"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4" Background="{StaticResource SurfaceAltBrush}"
+                            BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.seg:pointerover /template/ Border#bd">
+            <Setter Property="Background" Value="#2C303C"/>
+        </Style>
+        <Style Selector="RadioButton.seg:checked /template/ Border#bd">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.caption">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,12,0,6"/>
+        </Style>
+        <Style Selector="Button.swatch">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="0,0,4,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Content="{TemplateBinding Content}"/>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+    </Window.Styles>
+
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Name="CancelButton" Content="{t:T Fondo.Ventana.Cancelar}" Theme="{StaticResource DarkButton}"
+                    IsCancel="True" Padding="18,9" Margin="0,0,8,0" Click="Cancel_Click"/>
+            <Button Name="AcceptButton" Content="{t:T Fondo.Ventana.Usar}" Theme="{StaticResource AccentButton}"
+                    IsDefault="True" Padding="18,9" Click="Accept_Click"/>
+        </StackPanel>
+
+        <Grid ColumnDefinitions="340,24,*">
+            <StackPanel Grid.Column="0">
+                <TextBlock Name="IntroText" FontSize="13" Foreground="{StaticResource MutedBrush}"
+                           TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton Name="PlainRadio" Classes="seg" GroupName="Kind"
+                                 Content="{t:T Fondo.Ventana.Liso}" IsChecked="True"/>
+                    <RadioButton Name="GradientRadio" Classes="seg" GroupName="Kind"
+                                 Content="{t:T Fondo.Ventana.Degrade}"/>
+                </StackPanel>
+
+                <!-- Vista previa: así se ve en la pantalla -->
+                <Border Name="Preview" Width="320" Height="180" Margin="0,14,0,0" CornerRadius="6"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1" HorizontalAlignment="Left">
+                    <TextBlock Name="PreviewText" Text="{t:T Fondo.Ventana.Ejemplo}" FontSize="24" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                </Border>
+                <TextBlock Name="PreviewHex" Width="320" HorizontalAlignment="Left" TextAlignment="Center"
+                           FontSize="11" Margin="0,4,0,0" Foreground="{StaticResource MutedBrush}"/>
+            </StackPanel>
+
+            <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <StackPanel Margin="0,0,4,0">
+                    <TextBlock Name="FirstCaption" Classes="caption" Margin="0,0,0,6"/>
+                    <WrapPanel Name="FirstPalette"/>
+
+                    <StackPanel Name="GradientPanel" IsVisible="False">
+                        <TextBlock Classes="caption" Text="{t:T Fondo.Ventana.SegundoColor}"/>
+                        <WrapPanel Name="SecondPalette"/>
+
+                        <TextBlock Classes="caption" Text="{t:T Fondo.Ventana.Direccion}"/>
+                        <WrapPanel Name="DirectionPanel"/>
+
+                        <TextBlock Classes="caption" Text="{t:T Fondo.Ventana.Listos}"/>
+                        <WrapPanel Name="ReadyPanel"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>
