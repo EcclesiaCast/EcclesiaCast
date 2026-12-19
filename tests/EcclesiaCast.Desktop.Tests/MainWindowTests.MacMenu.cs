@@ -134,8 +134,8 @@ public sealed partial class MainWindowTests
         Assert.DoesNotContain("Salir", elsewhere);
         Assert.DoesNotContain("Ajustes…", elsewhere);
         Assert.DoesNotContain("Acerca de EcclesiaCast", elsewhere);
-        // Archivo keeps its two rows, without a loose line under them.
-        Assert.Equal(2, Top(bar, "Archivo").Menu!.Items.Count);
+        // Archivo keeps its three rows (save, restore, missing files), without a loose line under them.
+        Assert.Equal(3,Top(bar, "Archivo").Menu!.Items.Count);
     }
 
     [AvaloniaFact]

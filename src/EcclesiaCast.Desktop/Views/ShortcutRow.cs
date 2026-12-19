@@ -19,7 +19,9 @@ public sealed class ShortcutRow(ShortcutAction action, ShortcutGesture? key, boo
 
     public string KeyText => _capturing
         ? Textos.Ajustes_Atajos_Apreta
-        : _key is { } set ? ShortcutKeys.Display(set) : Textos.Ajustes_Atajos_SinAtajo;
+        : _key is not { } set ? Textos.Ajustes_Atajos_SinAtajo
+        : ShortcutKeys.Works(set) ? ShortcutKeys.Display(set)
+        : string.Format(Textos.Ajustes_Atajos_NoEnMac, ShortcutKeys.Display(set));
 
     public void StartCapture() => Change(() => _capturing = true);
 

@@ -59,10 +59,27 @@ public sealed partial class MainWindowTests
         Dispatcher.UIThread.RunJobs();
         Assert.NotEqual(before, open.Vm.IsStopwatchRunning);
 
-        // A Mac says only that ⌘ went up; the next press runs it again.
+        // ⌘ going up is enough; the next press runs it again.
         open.Window.KeyReleaseQwerty(PhysicalKey.MetaLeft, RawInputModifiers.None);
-        Press(open, PhysicalKey.B, RawInputModifiers.Meta);
+        open.Window.KeyPressQwerty(PhysicalKey.B, RawInputModifiers.Meta);
+        Dispatcher.UIThread.RunJobs();
         Assert.Equal(before, open.Vm.IsStopwatchRunning);
+
+        // And so is the letter going up with ⌘ still held.
+        open.Window.KeyReleaseQwerty(PhysicalKey.B, RawInputModifiers.Meta);
+        open.Window.KeyPressQwerty(PhysicalKey.B, RawInputModifiers.Meta);
+        Dispatcher.UIThread.RunJobs();
+        Assert.NotEqual(before, open.Vm.IsStopwatchRunning);
+    }
+
+    [AvaloniaFact]
+    public void A_key_from_Windows_that_a_Mac_keeps_says_it_does_not_work()
+    {
+        using var command = CommandKey.Simulate(KeyModifiers.Meta);
+        var action = ShortcutCatalog.Fixed[0];
+
+        Assert.Equal("⌘1 (no en Mac)", new ShortcutRow(action, new ShortcutGesture(true, false, "1"), false).KeyText);
+        Assert.Equal("⌘B", new ShortcutRow(action, CommandB, false).KeyText);
     }
 
     [AvaloniaFact]

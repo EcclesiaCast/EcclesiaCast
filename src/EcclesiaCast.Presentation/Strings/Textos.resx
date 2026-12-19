@@ -1092,6 +1092,12 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Qué falta en Mac</value>
     <comment>Menu row under Ayuda.</comment>
   </data>
+  <data name="Menu.Archivo.BuscarFaltan" xml:space="preserve">
+    <value>Buscar archivos que faltan…</value>
+  </data>
+  <data name="Menu.Archivo.BuscarFaltanAyuda" xml:space="preserve">
+    <value>Imágenes, videos o música que la biblioteca no encuentra: se buscan por su nombre en la carpeta que elijas.</value>
+  </data>
   <data name="Transmision.Casilla" xml:space="preserve">
     <value>📡 Sale en la transmisión (OBS / vMix)</value>
   </data>
@@ -1177,7 +1183,8 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>⚙ Abrir la ventana de la cuenta regresiva…</value>
   </data>
   <data name="Cuenta.Pestana.AbrirVentanaAyuda" xml:space="preserve">
-    <value>La ventana completa: vista previa, videos y fondos, letra y color</value>
+    <value>La misma cuenta en una ventana: los minutos o la hora, el texto de arriba y el mensaje al llegar a cero</value>
+    <comment>On Windows the window has more (preview, backgrounds, styles); the Mac's does not yet.</comment>
   </data>
   <data name="Cuenta.Pestana.Pausar" xml:space="preserve">
     <value>⏸ / ▶</value>
@@ -1270,10 +1277,10 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Atajos</value>
   </data>
   <data name="Ajustes.Atajos.Explicacion" xml:space="preserve">
-    <value>Dale una tecla a lo que usás seguido. Tocá el botón de la acción y apretá la tecla: F5 a F12, o Ctrl con una letra o un número (también con Shift). Las que ya usa el programa (F1 a F4, Esc, Enter, las flechas, Ctrl+K, Ctrl+Z…) no se pueden elegir. Andan con la ventana principal adelante.</value>
+    <value>Dale una tecla a lo que usás seguido. Tocá el botón de la acción y apretá la tecla: F5 a F12, o Ctrl con una letra o un número (también con Shift). Las que ya usa el programa (F1 a F4, Esc, Enter, las flechas, Ctrl+K, Ctrl+Z…) no se pueden elegir. Funcionan con la ventana principal adelante.</value>
   </data>
   <data name="Ajustes.Atajos.ExplicacionMac" xml:space="preserve">
-    <value>Dale una tecla a lo que usás seguido. Tocá el botón de la acción y apretá la tecla: F5 a F12 (en algunas Mac, junto con fn), o ⌘ con una letra o un número (también con ⇧). Las que ya usan el programa o macOS (⌘1 a ⌘4, Esc, Enter, las flechas, ⌘K, ⌘Z, ⌘Q, ⌘W…) no se pueden elegir. Funcionan con la ventana principal adelante.</value>
+    <value>Dale una tecla a lo que usás seguido. Tocá el botón de la acción y apretá la tecla: F5 a F9 o F12 (en algunas Mac, junto con fn), o ⌘ con una letra o un número (también con ⇧). Las que ya usan el programa o macOS (⌘1 a ⌘4, Esc, Enter, las flechas, ⌘K, ⌘Z, ⌘Q, ⌘W…) no se pueden elegir. Funcionan con la ventana principal adelante.</value>
   </data>
   <data name="Ajustes.Atajos.CapturarAyuda" xml:space="preserve">
     <value>Tocá y apretá la tecla que quieras (Esc cancela)</value>
@@ -1287,11 +1294,15 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Ajustes.Atajos.SinAtajo" xml:space="preserve">
     <value>Sin atajo</value>
   </data>
+  <data name="Ajustes.Atajos.NoEnMac" xml:space="preserve">
+    <value>{0} (no en Mac)</value>
+    <comment>A key chosen on Windows that a Mac uses for something else. {0}: the key.</comment>
+  </data>
   <data name="Ajustes.Atajos.Listo" xml:space="preserve">
     <value>Listo: {0} → {1}.</value>
   </data>
   <data name="Atajos.Mac.Permitidas" xml:space="preserve">
-    <value>Usá F5 a F12, o ⌘ con una letra o un número (también con ⇧).</value>
+    <value>Usá F5 a F9, F12, o ⌘ con una letra o un número (también con ⇧).</value>
   </data>
   <data name="Atajos.Mac.Modificador" xml:space="preserve">
     <value>Con Option o Control no se puede. {0}</value>
@@ -1398,7 +1409,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>La Biblia en su propia sección</value>
   </data>
   <data name="Falta.Biblia.Detalle" xml:space="preserve">
-    <value>No está la sección aparte ni la vista de lectura, con los versículos seguidos.</value>
+    <value>No está la sección aparte ni la vista de lectura, con los versículos seguidos. Tampoco la lista de libros con colores.</value>
   </data>
   <data name="Falta.Multivista.Titulo" xml:space="preserve">
     <value>Multivista</value>
@@ -1416,7 +1427,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Opciones nuevas de la cuenta regresiva</value>
   </data>
   <data name="Falta.Cuenta.Detalle" xml:space="preserve">
-    <value>No están los estilos de la cuenta, ni en su ventana elegir un fondo propio o qué pasa al llegar a cero, ni cambiarla sin reiniciar. En la pestaña de las herramientas al llegar a cero se puede poner el logo o la pantalla negra.</value>
+    <value>No están los estilos de la cuenta, la vista previa en su ventana ni cambiarla sin reiniciar. Tampoco se puede elegir una imagen o un video para el fondo o para cuando llega a cero: en la pestaña «Cuenta regresiva» de las herramientas se elige el logo o, al llegar a cero, también la pantalla negra.</value>
   </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>Transmisión (OBS y vMix)</value>
@@ -1452,7 +1463,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>La ventana principal</value>
   </data>
   <data name="Falta.Ventana.Detalle" xml:space="preserve">
-    <value>No se puede achicar la barra de arriba ni darle a LIVE y PREVIEW su propio alto.</value>
+    <value>No se puede achicar la barra de arriba, darle a LIVE y PREVIEW su propio alto ni cambiar el ancho de las pestañas de medios.</value>
   </data>
   <data name="Falta.Detalles.Titulo" xml:space="preserve">
     <value>Detalles</value>

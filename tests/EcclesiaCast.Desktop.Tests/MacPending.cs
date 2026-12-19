@@ -40,15 +40,16 @@ internal static class MacPending
         "Brillo de los medios de la pestaña", "Oscurece (menos) o aclara (más) el medio",
         "Volver al brillo de siempre (0)", "Carrusel: con un clic en un medio",
         "Ancho de las pestañas de medios", "Arrastrá para cambiar el ancho de las pestañas.",
-        // La pestaña de la cuenta regresiva: los estilos.
+        // La pestaña de la cuenta regresiva: los estilos, y la ayuda de su ventana (en Mac tiene menos).
         "Estilo", "Estilo de la cuenta regresiva",
+        "La ventana completa: vista previa, videos y fondos, letra y color",
         // Canciones: la sección de sermones.
         "Presentaciones y sermones:", "Sermones", "➕ Nuevo", "Nueva presentación o sermón", "Editar lo elegido",
         "Eliminar lo elegido", "Buscar por título, artista o texto", "Editar diapositivas", "Cambiar el nombre…",
         "Diseño del sermón…", "Retocar el diseño del sermón…", "Duplicar", "Eliminar", "Todavía no hay sermones.",
         "Nada con eso.",
         // El menú.
-        "Buscar archivos que faltan…", "Nueva presentación o sermón…", "Importar canciones desde PowerPoint…",
+        "Nueva presentación o sermón…", "Importar canciones desde PowerPoint…",
         "Multivista (público, escenario y OBS)…", "La Biblia en su propia sección", "Libros de la Biblia con colores",
         "Ocultar la grilla de Versículos con la lectura abierta",
     ];

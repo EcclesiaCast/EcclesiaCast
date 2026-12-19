@@ -50,7 +50,8 @@ public sealed partial class MainWindow : Window
         // Achicadas las herramientas, un clic en una pestaña las vuelve a abrir.
         ToolsTabs.AddHandler(Button.ClickEvent, ToolsTab_Click);
         AddHandler(KeyDownEvent, OnWindowKey, RoutingStrategies.Tunnel);
-        // Any key up lets go: a Mac does not say that the letter of ⌘+letter went up, only ⌘.
+        // Any key up lets go. macOS keeps the letter of ⌘+letter going up to itself; Avalonia
+        // passes it on (AvnApplication.sendEvent), and if it did not, ⌘ going up is enough.
         AddHandler(KeyUpEvent, (_, _) => _heldShortcut = null, RoutingStrategies.Tunnel, handledEventsToo: true);
         Deactivated += (_, _) => _heldShortcut = null;
         // The countdown tab is filled with what was chosen last time, each time it opens.

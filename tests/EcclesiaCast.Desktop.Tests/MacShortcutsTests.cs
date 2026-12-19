@@ -27,6 +27,10 @@ public sealed class MacShortcutsTests
     [InlineData(true, true, "4")]
     [InlineData(false, false, "F1")]
     [InlineData(false, false, "F10")]
+    // Show the desktop, VoiceOver and the picture of the Touch Bar.
+    [InlineData(false, false, "F11")]
+    [InlineData(true, false, "F5")]
+    [InlineData(true, true, "6")]
     // A letter alone writes; a key the program or the system uses.
     [InlineData(false, false, "B")]
     [InlineData(false, false, "Escape")]

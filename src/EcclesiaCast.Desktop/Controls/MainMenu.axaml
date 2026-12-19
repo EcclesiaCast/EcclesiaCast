@@ -19,6 +19,8 @@
         <MenuItem Header="_Archivo">
             <MenuItem Header="Guardar una copia de la biblioteca…" Command="{Binding SaveBackupCommand}"/>
             <MenuItem Header="Restaurar desde una copia…" Command="{Binding RestoreBackupCommand}"/>
+            <MenuItem Header="{t:T Menu.Archivo.BuscarFaltan}" Command="{Binding FindMissingFilesCommand}"
+                      ToolTip.Tip="{t:T Menu.Archivo.BuscarFaltanAyuda}"/>
             <Separator/>
             <MenuItem Header="Ajustes…" InputGesture="{OnPlatform Ctrl+OemComma, macOS=Meta+OemComma}"
                       Tag="{x:Static local:MenuRequest.Settings}"

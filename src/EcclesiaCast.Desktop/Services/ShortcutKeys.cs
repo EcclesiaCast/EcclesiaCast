@@ -48,6 +48,9 @@ public static class ShortcutKeys
     public static string Display(ShortcutGesture gesture) =>
         CommandKey.IsMac ? MacShortcuts.Display(gesture) : gesture.ToString();
 
+    /// <summary>False for one that came in a library from Windows and does nothing on this keyboard.</summary>
+    public static bool Works(ShortcutGesture gesture) => !CommandKey.IsMac || MacShortcuts.Works(gesture);
+
     private static (bool Command, bool Shift, bool Option, bool Control) Modifiers(KeyEventArgs e)
     {
         var held = e.KeyModifiers;

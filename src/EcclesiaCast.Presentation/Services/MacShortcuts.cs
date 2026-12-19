@@ -26,7 +26,12 @@ public static class MacShortcuts
             return string.Format(Textos.Atajos_Mac_Pantalla, key, allowed);
 
         if (key.Length is 2 or 3 && key[0] == 'F' && int.TryParse(key.AsSpan(1), out var number))
-            return number is >= 5 and <= 12 and not 10 ? null : string.Format(Textos.Atajos_Mac_Ocupada, allowed);
+        {
+            // F10 is Windows' menu (the library may go back there), F11 shows
+            // the desktop of a Mac and ⌘F5 turns VoiceOver on.
+            var free = number is >= 5 and <= 12 and not (10 or 11) && !(command && number == 5);
+            return free ? null : string.Format(Textos.Atajos_Mac_Ocupada, allowed);
+        }
 
         var letterOrDigit = key.Length == 1 && (key[0] is >= 'A' and <= 'Z' || char.IsAsciiDigit(key[0]));
         if (!letterOrDigit)
@@ -42,10 +47,14 @@ public static class MacShortcuts
         // The program's (search, undo, copy and paste, find next) and the
         // system's (quit, close, hide, minimize, log out, pictures of the screen).
         var taken = shift
-            ? key is "Z" or "G" or "Q" or "3" or "4" or "5"
+            ? key is "Z" or "G" or "Q" or "3" or "4" or "5" or "6"
             : key is "K" or "F" or "Z" or "Y" or "A" or "C" or "V" or "X" or "G" or "Q" or "W" or "H" or "M";
         return taken ? string.Format(Textos.Atajos_Mac_YaEs, Display(gesture), allowed) : null;
     }
+
+    /// <summary>False for a shortcut chosen on Windows (Ctrl+1) that a Mac keeps for something else (⌘1 is Black).</summary>
+    public static bool Works(ShortcutGesture gesture) =>
+        Check(gesture.Ctrl, gesture.Shift, option: false, control: false, gesture.Key) is null;
 
     /// <summary>A saved shortcut as a Mac writes it: «⌘⇧3», «F7».</summary>
     public static string Display(ShortcutGesture gesture) =>
