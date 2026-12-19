@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Diagnostics;
 using EcclesiaCast.Core.Feedback;
+using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -44,7 +45,7 @@ public sealed partial class FeedbackViewModel : ObservableObject
         _settings = settings;
         _reason = reason;
         _send = send;
-        Summary = usageSummary;
+        _summary = usageSummary;
         _kind = Kinds[0];
         // One name with Ajustes → Actualizaciones.
         _church = UsageCount.ChurchName(settings);
@@ -82,7 +83,29 @@ public sealed partial class FeedbackViewModel : ObservableObject
     public IReadOnlyList<string> Kinds => FeedbackForm.Kinds;
 
     /// <summary>The usage summary, exactly as it would be sent.</summary>
-    public string Summary { get; }
+    [ObservableProperty]
+    private string _summary;
+
+    private Task _completingSummary = Task.CompletedTask;
+
+    /// <summary>
+    /// The summary with what takes a while to read, on its way: it takes the
+    /// place of the one there is when it arrives, and «Enviar» waits for it if
+    /// the summary goes along. If it fails, the one there is stays.
+    /// </summary>
+    public void CompleteSummary(Task<string> complete) => _completingSummary = CompleteSummaryAsync(complete);
+
+    private async Task CompleteSummaryAsync(Task<string> complete)
+    {
+        try
+        {
+            Summary = await complete;
+        }
+        catch (Exception ex)
+        {
+            Log.Debug(ex, "No se pudo completar el resumen de uso");
+        }
+    }
 
     /// <summary>«No volver a mostrar» only makes sense on the notice that comes by itself on closing.</summary>
     public bool OffersNeverAgain => _reason == FeedbackReason.Closing;
@@ -173,6 +196,12 @@ public sealed partial class FeedbackViewModel : ObservableObject
         IsAskingForEmail = false;
         IsSending = true;
         Status = "Enviando…";
+
+        if (message.UsageSummary.Length > 0)
+        {
+            await _completingSummary;
+            message = message with { UsageSummary = Summary };
+        }
 
         if (!await _send(message))
         {

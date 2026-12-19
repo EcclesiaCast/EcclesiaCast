@@ -208,6 +208,57 @@ public sealed class FeedbackViewModelTests : IDisposable
         Assert.Contains("Windows: ", form.Summary);
     }
 
+    private FeedbackSession SlowSession(Task<ComputerInfo> computer) => new(
+        _settings, _folder, now: () => _now,
+        send: message =>
+        {
+            _sent.Add(message);
+            return Task.FromResult(_internet);
+        },
+        readComputerLater: () => computer);
+
+    [Fact]
+    public async Task The_window_does_not_wait_for_a_slow_computer_but_sending_the_summary_does()
+    {
+        var computer = new TaskCompletionSource<ComputerInfo>();
+        var form = SlowSession(computer.Task).CreateForm(FeedbackReason.AfterCrash);
+        Assert.Contains("Placa de video: no se pudo saber", form.Summary);
+        form.Comment = "Se cerró";
+
+        var sending = form.SendAsync();
+        Assert.True(form.IsSending);
+        Assert.Empty(_sent);
+
+        computer.SetResult(new ComputerInfo("Apple M2", 8, 8L << 30, ["Apple M2"], []));
+        Assert.Equal(FeedbackSendResult.Sent, await sending);
+        var message = Assert.Single(_sent);
+        Assert.Contains("Placa de video: Apple M2", message.UsageSummary);
+        Assert.Equal(form.Summary, message.UsageSummary);
+    }
+
+    [Fact]
+    public async Task Without_the_summary_nothing_is_waited_for()
+    {
+        var form = SlowSession(new TaskCompletionSource<ComputerInfo>().Task).CreateForm(FeedbackReason.Menu);
+        form.Comment = "Anda bien";
+
+        Assert.Equal(FeedbackSendResult.Sent, await form.SendAsync());
+
+        Assert.Equal("", Assert.Single(_sent).UsageSummary);
+    }
+
+    [Fact]
+    public async Task A_computer_that_cannot_be_read_still_sends_the_rest_of_the_summary()
+    {
+        var form = SlowSession(Task.FromException<ComputerInfo>(new InvalidOperationException()))
+            .CreateForm(FeedbackReason.AfterCrash);
+        form.Comment = "Se cerró";
+
+        Assert.Equal(FeedbackSendResult.Sent, await form.SendAsync());
+
+        Assert.Contains("Veces que se abrió: 1", Assert.Single(_sent).UsageSummary);
+    }
+
     private sealed class DictionarySettings : ISettingsStore
     {
         private readonly Dictionary<string, string> _values = [];

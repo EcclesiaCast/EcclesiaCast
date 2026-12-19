@@ -37,6 +37,7 @@ public sealed class FeedbackSession
     private readonly Func<DateTime> _now;
     private readonly Func<FeedbackMessage, Task<bool>> _send;
     private readonly Func<ComputerInfo> _readComputer;
+    private readonly Func<Task<ComputerInfo>>? _readComputerLater;
     private readonly UsageStats _stats;
     private readonly DateTime _startedAt;
 
@@ -47,11 +48,16 @@ public sealed class FeedbackSession
     /// What the computer is made of, for the usage summary; read when the
     /// window opens. Without it, only what .NET knows on any system.
     /// </param>
+    /// <param name="readComputerLater">
+    /// The same where reading it takes a while (the Mac): it starts when the
+    /// window opens, which does not wait for it.
+    /// </param>
     public FeedbackSession(
         ISettingsStore settings, string dataFolder, string systemLabel = "Windows",
         Func<DateTime>? now = null, Func<FeedbackMessage, Task<bool>>? send = null,
-        Func<ComputerInfo>? readComputer = null)
+        Func<ComputerInfo>? readComputer = null, Func<Task<ComputerInfo>>? readComputerLater = null)
     {
+        _readComputerLater = readComputerLater;
         _settings = settings;
         _dataFolder = dataFolder;
         _systemLabel = systemLabel;
@@ -108,10 +114,19 @@ public sealed class FeedbackSession
     public FeedbackViewModel CreateForm(FeedbackReason reason)
     {
         var errors = new ErrorJournal(ErrorJournalSink.FilePath(_dataFolder)).Latest();
-        var summary = _stats.BuildSummary(
-            AppInfo.Version, RuntimeInformation.OSDescription, _readComputer(), SessionMinutes,
+        var form = new FeedbackViewModel(_settings, reason, SummaryWith(_readComputer()), _send)
+        {
+            AsksForEmail = AsksForEmail,
+        };
+        if (_readComputerLater is { } read)
+            form.CompleteSummary(SummaryLater(read));
+        return form;
+
+        string SummaryWith(ComputerInfo computer) => _stats.BuildSummary(
+            AppInfo.Version, RuntimeInformation.OSDescription, computer, SessionMinutes,
             LastRunCrashed, errors, _systemLabel);
-        return new FeedbackViewModel(_settings, reason, summary, _send) { AsksForEmail = AsksForEmail };
+
+        async Task<string> SummaryLater(Func<Task<ComputerInfo>> read) => SummaryWith(await read());
     }
 
     /// <inheritdoc cref="FeedbackViewModel.AsksForEmail"/>

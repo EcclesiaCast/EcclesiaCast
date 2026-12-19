@@ -166,8 +166,8 @@ public static class Composition
         services.AddSingleton(sp => new FeedbackSession(
             sp.GetRequiredService<ISettingsStore>(), platform.Paths.DataFolder,
             OperatingSystem.IsMacOS() ? "Mac" : "Windows",
-            readComputer: OperatingSystem.IsMacOS()
-                ? () => MacComputerInfo.Read(sp.GetRequiredService<IScreenList>().GetDisplays())
+            readComputerLater: OperatingSystem.IsMacOS()
+                ? () => MacComputerInfo.ReadAsync(sp.GetRequiredService<IScreenList>().GetDisplays())
                 : null)
         {
             AsksForEmail = true,

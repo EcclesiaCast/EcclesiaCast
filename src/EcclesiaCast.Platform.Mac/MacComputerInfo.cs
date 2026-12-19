@@ -16,8 +16,14 @@ namespace EcclesiaCast.Platform.Mac;
 /// </summary>
 public static class MacComputerInfo
 {
-    /// <summary>How long <c>system_profiler</c> gets: the window of the comments waits for it.</summary>
+    /// <summary>How long <c>system_profiler</c> gets: «Enviar» waits for it if the summary goes along.</summary>
     private static readonly TimeSpan ProfilerWait = TimeSpan.FromSeconds(4);
+
+    /// <summary>
+    /// <see cref="Read"/> away from the window's thread: <c>system_profiler</c>
+    /// can take seconds, and the window would stand still meanwhile.
+    /// </summary>
+    public static Task<ComputerInfo> ReadAsync(IReadOnlyList<DisplayInfo> screens) => Task.Run(() => Read(screens));
 
     public static ComputerInfo Read(IReadOnlyList<DisplayInfo> screens) => new(
         ReadProcessor(),
