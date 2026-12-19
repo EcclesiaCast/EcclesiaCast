@@ -1463,7 +1463,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Detalles</value>
   </data>
   <data name="Falta.Detalles.Detalle" xml:space="preserve">
-    <value>Las miniaturas no muestran la diapositiva tal como sale, el escenario no tiene marco ni relleno en sus cajas, Pixabay no adelanta el video al pasar el mouse, al buscar canciones no avisa en grande que ya la tenés, y «Enviar comentarios» no pregunta tu correo.</value>
+    <value>Las miniaturas no muestran la diapositiva tal como sale, el escenario no tiene marco ni relleno en sus cajas, al buscar canciones no avisa en grande que ya la tenés, y «Enviar comentarios» no pregunta tu correo.</value>
   </data>
   <data name="Fondo.Ventana.Titulo" xml:space="preserve">
     <value>Fondo de color o degradé</value>

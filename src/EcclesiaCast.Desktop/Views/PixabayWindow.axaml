@@ -116,11 +116,14 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:PixabayCardViewModel">
                                     <ToggleButton Theme="{StaticResource Card}" IsChecked="{Binding IsSelected}"
-                                                  ToolTip.Tip="{Binding Tip}">
+                                                  ToolTip.Tip="{Binding Tip}"
+                                                  PointerEntered="Card_PointerEntered" PointerExited="Card_PointerExited">
                                         <StackPanel>
                                             <Grid Height="126" ClipToBounds="True">
                                                 <Border CornerRadius="5" Background="#0B0D12"/>
                                                 <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"/>
+                                                <!-- El video, al pasar el mouse (WebVideoPreview) -->
+                                                <Image Source="{Binding PreviewFrame}" Stretch="UniformToFill" IsHitTestVisible="False"/>
                                                 <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="6"
                                                         Background="#CC08142A" CornerRadius="4" Padding="6,2"
                                                         IsVisible="{Binding HasDuration}">

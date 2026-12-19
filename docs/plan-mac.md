@@ -1132,7 +1132,7 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - Brillo de los medios, carrusel con transiciones entre medios, transiciones de entrada y
   salida de la letra, miniaturas de las diapositivas como en pantalla (`SlideThumbnail`),
   marco y relleno de las cajas del escenario. **G** en conjunto.
-- Vista previa de video en Pixabay al pasar el mouse. **C**
+- ~~Vista previa de video en Pixabay al pasar el mouse~~ (tanda 28c).
 - Cartel grande «ya está en tu biblioteca» al buscar canciones en internet. **C**
 - Comentarios: pregunta «¿Nos dejás tu correo?» y datos de la compu (procesador, placa,
   pantallas) en el resumen. **C**

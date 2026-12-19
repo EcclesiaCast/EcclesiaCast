@@ -10,6 +10,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En Mac, «🖼 Fondo» → «Color o degradé…» para canciones, sermones y la Biblia: un color liso o
   dos colores con su dirección. Los temas en degradé ahora también se ven en degradé (antes se
   veía sólo el primer color).
+- En Mac, «Buscar fondos en Pixabay»: al pasar el mouse por un video, se ve moverse en la
+  tarjeta, sin sonido, como en Windows.
 - En Mac, las casillas 📡 de «Texto rápido», «Aviso al pie» y de cada pestaña de medios (arriba
   de Medios, en «Configurar…» y la marca 📡 en la lista), y en «Salida para OBS o vMix» las
   casillas «Qué sale en esta dirección» con las capas de sermones y placas.

@@ -1,5 +1,7 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
@@ -15,6 +17,8 @@ namespace EcclesiaCast.Desktop.Views;
 /// </summary>
 public sealed partial class PixabayWindow : Window
 {
+    private readonly WebVideoPreview _preview = new();
+
     public PixabayWindow(IPixabayLibrary library, IShell shell, PixabayThumbnails thumbnails)
     {
         InitializeComponent();
@@ -24,10 +28,18 @@ public sealed partial class PixabayWindow : Window
         Results.ItemsSource = ViewModel.Cards;
         CreditLink.Content = ViewModel.Credit;
         ViewModel.PropertyChanged += (_, _) => ShowState();
-        ViewModel.ResultsCleared += (_, _) => Scroller.ScrollToHome();
+        ViewModel.ResultsCleared += (_, _) =>
+        {
+            _preview.Stop();
+            Scroller.ScrollToHome();
+        };
         ShowState();
         Opened += (_, _) => QueryBox.Focus();
-        Closed += (_, _) => ViewModel.Cancel();
+        Closed += (_, _) =>
+        {
+            ViewModel.Cancel();
+            _preview.Stop();
+        };
 
         // From a card, Videos/Fotos or «Agregar a», Enter searches, as WPF's «Buscar» (IsDefault).
         WpfEnter.ReachesTheDefaultButton(this, Search);
@@ -37,6 +49,16 @@ public sealed partial class PixabayWindow : Window
     public PixabayViewModel ViewModel { get; }
 
     private bool Photos => PhotosRadio.IsChecked == true;
+
+    // ── Vista previa al pasar el mouse por un video ─────────────────
+
+    private void Card_PointerEntered(object? sender, PointerEventArgs e)
+    {
+        if (sender is Control { DataContext: PixabayCardViewModel { PreviewUrl: { } url } card })
+            _preview.Start(url, frame => card.PreviewFrame = frame);
+    }
+
+    private void Card_PointerExited(object? sender, PointerEventArgs e) => _preview.Stop();
 
     private void ShowState()
     {
