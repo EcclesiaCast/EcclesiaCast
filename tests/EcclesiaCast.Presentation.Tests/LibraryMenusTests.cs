@@ -26,7 +26,7 @@ public sealed class LibraryMenusTests
             items.Select(r => r.Command));
         Assert.Equal(
             ["Una canción nueva en blanco, para escribir la letra",
-             "Por nombre, artista o una frase de la letra, en musica.com y lrclib.net",
+             "Por nombre, artista, una frase de la letra o número de himno, en musica.com, un himnario y lrclib.net",
              "ProPresenter o EasyWorship: busca solo dónde están instaladas sus bibliotecas y las trae enteras",
              "Cada presentación es una canción y cada diapositiva, un párrafo. Podés elegir varias a la vez",
              "Elegir archivos sueltos de texto o de ProPresenter"],
@@ -37,13 +37,13 @@ public sealed class LibraryMenusTests
     [Fact]
     public void Without_a_browser_the_search_on_the_internet_does_not_promise_a_line_of_the_lyrics()
     {
-        // The Mac: its search window only looks for names and artists.
+        // The Mac: its search window only looks for names, artists and hymn numbers.
         using var world = new ViewModelWorld();
         var vm = world.Build(new AllFeatures(Feature.WebPanel));
 
         var search = LibraryMenus.AddSong(vm).Single(r => r.Header == "Buscar en internet…");
 
-        Assert.Equal("Por nombre o artista, en musica.com y lrclib.net", search.ToolTip);
+        Assert.Equal("Por nombre, artista o número de himno, en musica.com, un himnario y lrclib.net", search.ToolTip);
         Assert.DoesNotContain("frase", search.ToolTip, StringComparison.Ordinal);
     }
 

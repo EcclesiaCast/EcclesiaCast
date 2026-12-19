@@ -393,6 +393,22 @@ Las direcciones separadas siguen funcionando igual. Los sermones tienen la suya 
     <value>Calendario</value>
     <comment>Name plate icon: a calendar.</comment>
   </data>
+  <data name="Canciones.Agregar.InternetAyuda" xml:space="preserve">
+    <value>Por nombre, artista, una frase de la letra o número de himno, en musica.com, un himnario y lrclib.net</value>
+    <comment>Help of «Buscar en internet…» in the ➕ menu of the songs, where a line of the lyrics can be searched (Windows).</comment>
+  </data>
+  <data name="Canciones.Agregar.InternetAyudaSinFrase" xml:space="preserve">
+    <value>Por nombre, artista o número de himno, en musica.com, un himnario y lrclib.net</value>
+    <comment>The same, where a line of the lyrics cannot be searched (the Mac).</comment>
+  </data>
+  <data name="Canciones.Web.Ayuda" xml:space="preserve">
+    <value>Escribí el nombre, el artista, una frase de la letra o el número de un himno y apretá Enter. Busca en musica.com, en el himnario «Himnos y Cánticos del Evangelio» y, como respaldo, en lrclib.net.</value>
+    <comment>«Buscar canciones en internet»: the line under the search box. «Himnos y Cánticos del Evangelio» is the name of a hymnal: do not translate it.</comment>
+  </data>
+  <data name="Canciones.Web.AyudaSinFrase" xml:space="preserve">
+    <value>Escribí el nombre, el artista o el número de un himno y apretá Enter. Busca en musica.com, en el himnario «Himnos y Cánticos del Evangelio» y, como respaldo, en lrclib.net.</value>
+    <comment>The same, where a line of the lyrics cannot be searched (the Mac).</comment>
+  </data>
   <data name="Canciones.Web.Buscando" xml:space="preserve">
     <value>Buscando en musica.com y en el himnario…</value>
     <comment>«Buscar canciones en internet»: the line while the search runs.</comment>

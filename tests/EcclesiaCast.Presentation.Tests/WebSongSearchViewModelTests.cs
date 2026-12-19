@@ -115,6 +115,12 @@ public sealed class WebSongSearchViewModelTests
         Assert.Null(vm.BrowserSearch);
         Assert.DoesNotContain("frase", vm.Hint);
         Assert.Contains("una frase de la letra", rig.Vm.Hint);
+        // Both search the hymnal, by the number of the hymn too, and say so.
+        Assert.All([vm.Hint, rig.Vm.Hint], hint =>
+        {
+            Assert.Contains("el número de un himno", hint);
+            Assert.Contains("«Himnos y Cánticos del Evangelio»", hint);
+        });
 
         await vm.SearchAsync("zzzz");
 

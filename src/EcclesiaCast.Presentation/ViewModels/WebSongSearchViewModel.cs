@@ -75,9 +75,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
     public bool PhraseSearchPromised { get; init; } = true;
 
     /// <summary>The line under the search box.</summary>
-    public string Hint => PhraseSearchPromised
-        ? "Escribí el nombre, el artista o una frase de la letra y apretá Enter. Busca en musica.com y, como respaldo, en lrclib.net."
-        : "Escribí el nombre o el artista y apretá Enter. Busca en musica.com y, como respaldo, en lrclib.net.";
+    public string Hint => PhraseSearchPromised ? Textos.Canciones_Web_Ayuda : Textos.Canciones_Web_AyudaSinFrase;
 
     /// <summary>
     /// The search by a line of the lyrics, which only a browser can do: the

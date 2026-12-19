@@ -291,6 +291,18 @@
   <data name="Placas.Icono.Calendario" xml:space="preserve">
     <value>[Çãľëñđãŕïõ ~~~]</value>
   </data>
+  <data name="Canciones.Agregar.InternetAyuda" xml:space="preserve">
+    <value>[Põŕ ñõmƀŕë, ãŕţïšţã, üñã fŕãšë đë ľã ľëţŕã õ ñúmëŕõ đë ĥïmñõ, ëñ müšïçã.çõm, üñ ĥïmñãŕïõ ý ľŕçľïƀ.ñëţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Agregar.InternetAyudaSinFrase" xml:space="preserve">
+    <value>[Põŕ ñõmƀŕë, ãŕţïšţã õ ñúmëŕõ đë ĥïmñõ, ëñ müšïçã.çõm, üñ ĥïmñãŕïõ ý ľŕçľïƀ.ñëţ ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.Ayuda" xml:space="preserve">
+    <value>[Ëšçŕïƀí ëľ ñõmƀŕë, ëľ ãŕţïšţã, üñã fŕãšë đë ľã ľëţŕã õ ëľ ñúmëŕõ đë üñ ĥïmñõ ý ãpŕëţá Ëñţëŕ. Ɓüšçã ëñ müšïçã.çõm, ëñ ëľ ĥïmñãŕïõ «Ĥïmñõš ý Çáñţïçõš đëľ Ëvãñĝëľïõ» ý, çõmõ ŕëšpãľđõ, ëñ ľŕçľïƀ.ñëţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.AyudaSinFrase" xml:space="preserve">
+    <value>[Ëšçŕïƀí ëľ ñõmƀŕë, ëľ ãŕţïšţã õ ëľ ñúmëŕõ đë üñ ĥïmñõ ý ãpŕëţá Ëñţëŕ. Ɓüšçã ëñ müšïçã.çõm, ëñ ëľ ĥïmñãŕïõ «Ĥïmñõš ý Çáñţïçõš đëľ Ëvãñĝëľïõ» ý, çõmõ ŕëšpãľđõ, ëñ ľŕçľïƀ.ñëţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Canciones.Web.Buscando" xml:space="preserve">
     <value>[Ɓüšçãñđõ ëñ müšïçã.çõm ý ëñ ëľ ĥïmñãŕïõ… ~~~~~~~~~~~~]</value>
   </data>

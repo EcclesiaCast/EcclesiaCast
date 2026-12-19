@@ -23,7 +23,7 @@ public sealed class WindowTextTests
     // It names the system's file browser: SongImportViewModel.OpenFolderText.
     [InlineData("SongImportWindow", "Abrir la carpeta en el Explorador")]
     // The line under the search box depends on the system: WebSongSearchViewModel.Hint.
-    [InlineData("WebSongSearchWindow", "o una frase de la letra y apretá Enter")]
+    [InlineData("WebSongSearchWindow", "una frase de la letra o el número de un himno y apretá Enter")]
     // The texts of the sound and of the keys name the system: SettingsViewModel.
     [InlineData("SettingsWindow", "Si no suena nada después de cambiar", "Dale una tecla a lo que usás seguido")]
     // The note of the network names the system: RemoteControlViewModel.NetworkNote.

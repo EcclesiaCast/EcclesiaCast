@@ -25,8 +25,8 @@ public static class LibraryMenus
         // it is not promised, as its window does not (PhraseSearchPromised).
         new MenuRow(MenuRowKind.Item, "Buscar en internet…", Command: vm.SearchSongsOnlineCommand,
             ToolTip: vm.HasWebPanel
-                ? "Por nombre, artista o una frase de la letra, en musica.com y lrclib.net"
-                : "Por nombre o artista, en musica.com y lrclib.net"),
+                ? Textos.Canciones_Agregar_InternetAyuda
+                : Textos.Canciones_Agregar_InternetAyudaSinFrase),
         MenuRow.Separator,
         new MenuRow(MenuRowKind.Item, "Traer de otro programa…", Command: vm.ImportFromOtherProgramCommand,
             ToolTip: "ProPresenter o EasyWorship: busca solo dónde están instaladas sus bibliotecas y las trae enteras"),

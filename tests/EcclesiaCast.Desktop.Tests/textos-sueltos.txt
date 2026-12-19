@@ -2,7 +2,7 @@
 # (LooseTextTests). This list only goes down: a new text goes to
 # src/EcclesiaCast.Presentation/Strings/Textos.resx. After taking texts out,
 # run the tests with ECCLESIACAST_REGENERAR_TEXTOS=1 to write it again.
-# Total: 2356 lines in 150 files.
+# Total: 2352 lines in 150 files.
 1	src/EcclesiaCast.Desktop/App.axaml.cs
 10	src/EcclesiaCast.Desktop/Composition.cs
 49	src/EcclesiaCast.Desktop/Controls/BibleTab.axaml
@@ -98,7 +98,7 @@
 12	src/EcclesiaCast.Presentation/ViewModels/FeedbackViewModel.cs
 3	src/EcclesiaCast.Presentation/ViewModels/FramingGestures.cs
 2	src/EcclesiaCast.Presentation/ViewModels/GlobalSearchViewModel.cs
-15	src/EcclesiaCast.Presentation/ViewModels/LibraryMenus.cs
+13	src/EcclesiaCast.Presentation/ViewModels/LibraryMenus.cs
 4	src/EcclesiaCast.Presentation/ViewModels/LightCopyViewModel.cs
 10	src/EcclesiaCast.Presentation/ViewModels/LogoManagerViewModel.cs
 26	src/EcclesiaCast.Presentation/ViewModels/MainViewModel.Audio.cs
@@ -151,5 +151,5 @@
 52	src/EcclesiaCast.Presentation/ViewModels/ThemeManagerViewModel.cs
 5	src/EcclesiaCast.Presentation/ViewModels/TopBarMenus.cs
 7	src/EcclesiaCast.Presentation/ViewModels/TrashViewModel.cs
-21	src/EcclesiaCast.Presentation/ViewModels/WebSongSearchViewModel.cs
+19	src/EcclesiaCast.Presentation/ViewModels/WebSongSearchViewModel.cs
 5	src/EcclesiaCast.Presentation/ViewModels/YouTubeDownloadViewModel.cs
