@@ -128,6 +128,12 @@ public sealed class WebVideoPreview
                 _closed = true;
             _show(null);
 
+            // Their pixels are outside .NET's memory, which would not hurry to
+            // take them back: a sweep over many videos would pile them up. What
+            // is still being drawn keeps its own hold on them.
+            foreach (var bitmap in _bitmaps)
+                bitmap?.Dispose();
+
             // Stop() waits for VLC to let go of the connection; on a slow one
             // that takes a while, so never on the window's thread.
             _ = Task.Run(() =>
@@ -233,6 +239,7 @@ public sealed class WebVideoPreview
                 var size = new PixelSize(_width, _height);
                 if (_bitmaps[_next]?.PixelSize != size)
                 {
+                    _bitmaps[_next]?.Dispose();
                     _bitmaps[_next] = new WriteableBitmap(
                         size, new Vector(96, 96), PixelFormats.Bgra8888, AlphaFormat.Opaque);
                 }

@@ -44,6 +44,8 @@ public sealed class WebVideoPreviewTests
 
             preview.Stop();
             Assert.Null(shown[^1]);
+            // Their memory goes back at once, not when .NET gets to it.
+            Assert.All(shown.OfType<Bitmap>(), picture => Assert.ThrowsAny<Exception>(() => picture.PixelSize));
         }
         finally
         {
