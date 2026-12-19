@@ -132,7 +132,7 @@ public sealed partial class FeedbackViewModel : ObservableObject
 
     /// <summary>
     /// Whether «Enviar» without an address first asks for one («¿Nos dejás tu
-    /// correo?»). The window has to show that question: the Mac one does not yet.
+    /// correo?»). The window has to show that question.
     /// </summary>
     public bool AsksForEmail { get; init; }
 

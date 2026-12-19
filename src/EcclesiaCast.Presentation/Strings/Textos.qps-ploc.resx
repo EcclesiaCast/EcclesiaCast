@@ -1187,7 +1187,19 @@
     <value>[Đëţãľľëš ~~~]</value>
   </data>
   <data name="Falta.Detalles.Detalle" xml:space="preserve">
-    <value>[Ľãš mïñïãţüŕãš ñõ müëšţŕãñ ľã đïãpõšïţïvã ţãľ çõmõ šãľë, ëľ ëšçëñãŕïõ ñõ ţïëñë mãŕçõ ñï ŕëľľëñõ ëñ šüš çãjãš, ý «Ëñvïãŕ çõmëñţãŕïõš» ñõ pŕëĝüñţã ţü çõŕŕëõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ľãš mïñïãţüŕãš ñõ müëšţŕãñ ľã đïãpõšïţïvã ţãľ çõmõ šãľë, ý ëľ ëšçëñãŕïõ ñõ ţïëñë mãŕçõ ñï ŕëľľëñõ ëñ šüš çãjãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Correo.Titulo" xml:space="preserve">
+    <value>[¿Ñõš đëjáš ţü çõŕŕëõ? ~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Correo.Detalle" xml:space="preserve">
+    <value>[Ãší põđëmõš çõñţãçţãŕţë ý ŕëšpõñđëŕ ţüš ïñqüïëţüđëš. Ëš õpçïõñãľ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Correo.EnviarSin" xml:space="preserve">
+    <value>[Ëñvïãŕ šïñ çõŕŕëõ ~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Correo.Agregar" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ çõŕŕëõ ~~~~~]</value>
   </data>
   <data name="Fondo.Ventana.Titulo" xml:space="preserve">
     <value>[Fõñđõ đë çõľõŕ õ đëĝŕãđé ~~~~~~~~]</value>

@@ -14,6 +14,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   tarjeta, sin sonido, como en Windows.
 - En Mac, «Buscar canciones en internet»: al importar aparece el cartel grande «✓ Importada»,
   y los resultados ya importados lo dicen, como en Windows.
+- En Mac, «Enviar comentarios» pregunta una vez «¿Nos dejás tu correo?» si no lo escribiste, y
+  el resumen de uso lleva el procesador, la memoria, la placa de video y las pantallas.
 - En Mac, las casillas 📡 de «Texto rápido», «Aviso al pie» y de cada pestaña de medios (arriba
   de Medios, en «Configurar…» y la marca 📡 en la lista), y en «Salida para OBS o vMix» las
   casillas «Qué sale en esta dirección» con las capas de sermones y placas.

@@ -1134,5 +1134,6 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   marco y relleno de las cajas del escenario. **G** en conjunto.
 - ~~Vista previa de video en Pixabay al pasar el mouse~~ (tanda 28c).
 - ~~Cartel grande «ya está en tu biblioteca» al buscar canciones en internet~~ (tanda 28c).
-- Comentarios: pregunta «¿Nos dejás tu correo?» y datos de la compu (procesador, placa,
-  pantallas) en el resumen. **C**
+- ~~Comentarios: pregunta «¿Nos dejás tu correo?» y datos de la compu (procesador, placa,
+  pantallas) en el resumen~~ (tanda 28c; en Mac la placa sale de `system_profiler`:
+  `MacComputerInfo`. Falta mirarlo en una Mac real).

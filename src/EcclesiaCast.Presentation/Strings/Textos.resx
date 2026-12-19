@@ -1467,7 +1467,20 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Detalles</value>
   </data>
   <data name="Falta.Detalles.Detalle" xml:space="preserve">
-    <value>Las miniaturas no muestran la diapositiva tal como sale, el escenario no tiene marco ni relleno en sus cajas, y «Enviar comentarios» no pregunta tu correo.</value>
+    <value>Las miniaturas no muestran la diapositiva tal como sale, y el escenario no tiene marco ni relleno en sus cajas.</value>
+  </data>
+  <data name="Comentarios.Correo.Titulo" xml:space="preserve">
+    <value>¿Nos dejás tu correo?</value>
+    <comment>Feedback window: asked once when «Enviar» is pressed without an address.</comment>
+  </data>
+  <data name="Comentarios.Correo.Detalle" xml:space="preserve">
+    <value>Así podemos contactarte y responder tus inquietudes. Es opcional.</value>
+  </data>
+  <data name="Comentarios.Correo.EnviarSin" xml:space="preserve">
+    <value>Enviar sin correo</value>
+  </data>
+  <data name="Comentarios.Correo.Agregar" xml:space="preserve">
+    <value>Agregar correo</value>
   </data>
   <data name="Fondo.Ventana.Titulo" xml:space="preserve">
     <value>Fondo de color o degradé</value>

@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.FeedbackWindow"
         x:DataType="vm:FeedbackViewModel"
         Title="Comentarios"
@@ -41,13 +42,13 @@
             </StackPanel>
             <StackPanel Grid.Column="2">
                 <TextBlock Classes="label" Text="Correo para responderte (opcional)"/>
-                <TextBox Classes="field" Text="{Binding Email}"/>
+                <TextBox Name="EmailBox" Classes="field" Text="{Binding Email}"/>
             </StackPanel>
         </Grid>
 
         <CheckBox IsChecked="{Binding Attach}" Foreground="White" FontSize="13" Margin="0,16,0,0"
                   Content="Adjuntar el resumen de uso"
-                  ToolTip.Tip="Cuántas veces abriste el programa, la versión y los últimos errores. No incluye canciones, nombres ni archivos tuyos."/>
+                  ToolTip.Tip="Cuántas veces abriste el programa, la versión, datos de la computadora y los últimos errores. No incluye canciones, nombres ni archivos tuyos."/>
         <WrapPanel Margin="22,2,0,0">
             <TextBlock FontSize="12" Foreground="{StaticResource FaintBrush}"
                        Text="Nos ayuda a entender cuánto y cómo se usa. "/>
@@ -67,10 +68,28 @@
         <TextBlock Text="{Binding Status}" FontSize="13" Foreground="{StaticResource AccentBrush}"
                    TextWrapping="Wrap" Margin="0,12,0,0" IsVisible="{Binding HasStatus}"/>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+        <!-- Se muestra al tocar «Enviar» sin correo, en lugar de los botones de abajo -->
+        <Border Name="EmailAsk" IsVisible="False" Margin="0,16,0,0" Padding="14,12" CornerRadius="6"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource AccentBrush}" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="{t:T Comentarios.Correo.Titulo}" FontSize="15" FontWeight="SemiBold" Foreground="White"/>
+                <TextBlock Text="{t:T Comentarios.Correo.Detalle}" FontSize="13" Foreground="{StaticResource MutedBrush}"
+                           TextWrapping="Wrap" Margin="0,4,0,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                    <Button Name="SendWithoutEmailButton" Content="{t:T Comentarios.Correo.EnviarSin}"
+                            Theme="{StaticResource DarkButton}" Padding="18,9" Click="Send_Click"/>
+                    <Button Name="AddEmailButton" Content="{t:T Comentarios.Correo.Agregar}"
+                            Theme="{StaticResource AccentButton}" Padding="22,9" Margin="10,0,0,0"
+                            Click="AddEmail_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Name="BottomButtons" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
             <Button Content="Ahora no" Theme="{StaticResource DarkButton}" IsCancel="True"
                     IsEnabled="{Binding CanSkip}" Padding="18,9" Click="Skip_Click"/>
-            <Button Content="Enviar" Theme="{StaticResource AccentButton}" IsDefault="True"
+            <Button Name="SendButton" Content="Enviar" Theme="{StaticResource AccentButton}" IsDefault="True"
                     IsEnabled="{Binding CanSend}" Padding="22,9" Margin="10,0,0,0" Click="Send_Click"/>
         </StackPanel>
     </StackPanel>

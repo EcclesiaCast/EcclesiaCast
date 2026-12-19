@@ -165,7 +165,13 @@ public static class Composition
         // window has to ask for FeedbackDialogs as it starts (batch 19).
         services.AddSingleton(sp => new FeedbackSession(
             sp.GetRequiredService<ISettingsStore>(), platform.Paths.DataFolder,
-            OperatingSystem.IsMacOS() ? "Mac" : "Windows"));
+            OperatingSystem.IsMacOS() ? "Mac" : "Windows",
+            readComputer: OperatingSystem.IsMacOS()
+                ? () => MacComputerInfo.Read(sp.GetRequiredService<IScreenList>().GetDisplays())
+                : null)
+        {
+            AsksForEmail = true,
+        });
         services.AddSingleton<FeedbackDialogs>();
         // «Ajustes» and the learning or advanced layout it chooses.
         services.AddSingleton<MainWindowSettings>();
