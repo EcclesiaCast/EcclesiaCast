@@ -1111,14 +1111,17 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - Sermones en la pestaña Canciones (lista, ➕ Nuevo, menú, buscar). **M**
 - La Biblia en su propia sección y la lectura (tarjetas ⇄ lectura, ↑↓). **M**
 - Multivista. **M**
-- Pestaña Cuenta regresiva de las herramientas (el VM ya está). **C**
+- ~~Pestaña Cuenta regresiva de las herramientas~~ (tanda 28b; sin la lista «Estilo»). De paso,
+  `SlideView` de Mac respeta «Sólo en la transmisión» (antes la mostraba en el proyector).
 - Ver antes de proyectar (casilla, PREVIEW con medios en espera). **M**
-- Casillas 📡 (texto rápido, aviso, pestaña de medios) y «Qué sale en esta dirección». **C**
-- Ajustes → Atajos y el nombre de la iglesia. **C**
+- ~~Casillas 📡 (texto rápido, aviso, pestaña de medios, también en «Configurar…») y «Qué sale
+  en esta dirección»~~ (tanda 28b).
+- ~~Ajustes → Atajos y el nombre de la iglesia~~ (tanda 28b; en Mac ⌘ hace de Ctrl y las teclas
+  reservadas son otras: `MacShortcuts`).
 - Fondo con color o degradé (`BackgroundFillWindow`; el menú común ya lo ofrece si la
   pantalla da con qué elegirlo). **C**
 - Importar PowerPoint en «Traer canciones» (opción y 👁; `SongPreviewWindow`). **C**
-- Pestaña de medios: transición, duración, brillo y 📡 en su ventana; ancho de las pestañas. **C**
+- Pestaña de medios: transición, duración y brillo en su ventana; ancho de las pestañas. **C**
 - Placas: los 8 diseños nuevos (dibujo de `NamePlateArt`, 565 líneas, y su diseñador),
   etiqueta, enlace QR, «sólo en la transmisión» por placa, editar y ordenar. **G**
 - Ventana principal: barra de arriba compacta, alto propio de LIVE y PREVIEW, menú con
