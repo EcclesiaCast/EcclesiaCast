@@ -1,0 +1,99 @@
+<!--
+  La pestaña «Cuenta regresiva» (App/MainWindow.xaml): empieza una cuenta con un
+  clic y ofrece lo que más se cambia. Todo es de MainViewModel; el dibujo de la
+  cuenta no tiene todavía los estilos de Windows, así que acá no se eligen.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
+             x:Class="EcclesiaCast.Desktop.Controls.CountdownTab"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Styles>
+        <Style Selector="Button.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <Style Selector="WrapPanel#CountdownPresets Button">
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="0,0,4,4"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12,0,12,10">
+            <Button Name="OpenCountdownButton" Classes="sign" Content="{t:T Cuenta.Pestana.AbrirVentana}"
+                    Theme="{StaticResource DarkButton}" Padding="10,6" Margin="0,0,0,10" FontSize="12"
+                    Command="{Binding OpenCountdownCommand}"
+                    ToolTip.Tip="{t:T Cuenta.Pestana.AbrirVentanaAyuda}"/>
+
+            <!-- La que está en marcha -->
+            <StackPanel Name="RunningCountdown" Margin="0,0,0,10" IsVisible="{Binding IsCountdownRunning}">
+                <TextBlock Text="{Binding CountdownRemaining}" FontSize="34" FontWeight="SemiBold" Foreground="White"/>
+                <TextBlock Text="{Binding CountdownPlaceText}" FontSize="11" TextWrapping="Wrap"
+                           Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/>
+                <WrapPanel>
+                    <Button Name="PauseButton" Classes="sign" Content="{t:T Cuenta.Pestana.Pausar}" Theme="{StaticResource DarkButton}"
+                            Padding="10,5" Margin="0,0,4,4" Command="{Binding ToggleCountdownPauseCommand}"
+                            AutomationProperties.Name="{t:T Cuenta.Pestana.PausarAyuda}"
+                            ToolTip.Tip="{t:T Cuenta.Pestana.PausarAyuda}"/>
+                    <Button Content="{t:T Cuenta.Pestana.Restar10}" Theme="{StaticResource DarkButton}" Padding="8,5"
+                            Margin="0,0,4,4" Command="{Binding AddCountdownTimeCommand}" CommandParameter="-10"/>
+                    <Button Content="{t:T Cuenta.Pestana.Sumar30}" Theme="{StaticResource DarkButton}" Padding="8,5"
+                            Margin="0,0,4,4" Command="{Binding AddCountdownTimeCommand}" CommandParameter="30"/>
+                    <Button Content="{t:T Cuenta.Pestana.Sumar60}" Theme="{StaticResource DarkButton}" Padding="8,5"
+                            Margin="0,0,4,4" Command="{Binding AddCountdownTimeCommand}" CommandParameter="60"/>
+                    <Button Name="StopButton" Classes="sign" Content="{t:T Cuenta.Pestana.Detener}" Theme="{StaticResource DarkButton}"
+                            Padding="8,5" Margin="0,0,0,4" Command="{Binding StopCountdownCommand}"/>
+                </WrapPanel>
+            </StackPanel>
+
+            <TextBlock Text="{t:T Cuenta.Pestana.EmpezarEn}" FontSize="10" FontWeight="SemiBold"
+                       Foreground="{StaticResource FaintBrush}" Margin="0,0,0,4"/>
+            <WrapPanel Name="CountdownPresets">
+                <Button Content="{t:T Cuenta.Pestana.Min1}" CommandParameter="1" Command="{Binding StartPanelCountdownCommand}" Theme="{StaticResource DarkButton}"/>
+                <Button Content="{t:T Cuenta.Pestana.Min3}" CommandParameter="3" Command="{Binding StartPanelCountdownCommand}" Theme="{StaticResource DarkButton}"/>
+                <Button Content="{t:T Cuenta.Pestana.Min5}" CommandParameter="5" Command="{Binding StartPanelCountdownCommand}" Theme="{StaticResource DarkButton}"/>
+                <Button Content="{t:T Cuenta.Pestana.Min10}" CommandParameter="10" Command="{Binding StartPanelCountdownCommand}" Theme="{StaticResource DarkButton}"/>
+                <Button Content="{t:T Cuenta.Pestana.Min15}" CommandParameter="15" Command="{Binding StartPanelCountdownCommand}" Theme="{StaticResource DarkButton}"/>
+                <Button Content="{t:T Cuenta.Pestana.Min30}" CommandParameter="30" Command="{Binding StartPanelCountdownCommand}" Theme="{StaticResource DarkButton}"/>
+            </WrapPanel>
+            <WrapPanel Margin="0,2,0,0">
+                <TextBox Name="CountdownMinutesBox" Text="{Binding PanelCountdownMinutes}"
+                         Width="44" MinWidth="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                         Padding="2,4" FontSize="12"
+                         AutomationProperties.Name="{t:T Cuenta.Pestana.Minutos}"/>
+                <Button Name="StartMinutesButton" Classes="sign" Content="{t:T Cuenta.Pestana.EmpezarMinutos}"
+                        Theme="{StaticResource DarkButton}" Padding="8,5" Margin="4,0,12,0"
+                        Command="{Binding StartPanelCountdownCommand}"
+                        ToolTip.Tip="{t:T Cuenta.Pestana.EmpezarMinutosAyuda}"/>
+                <TextBox Name="CountdownClockBox" Text="{Binding PanelCountdownClock}"
+                         Width="54" MinWidth="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                         Padding="2,4" FontSize="12"
+                         AutomationProperties.Name="{t:T Cuenta.Pestana.Hora}"/>
+                <Button Name="StartClockButton" Classes="sign" Content="{t:T Cuenta.Pestana.EmpezarHora}"
+                        Theme="{StaticResource DarkButton}" Padding="8,5" Margin="4,0,0,0"
+                        Command="{Binding StartPanelCountdownAtClockCommand}"
+                        ToolTip.Tip="{t:T Cuenta.Pestana.EmpezarHoraAyuda}"/>
+            </WrapPanel>
+
+            <TextBlock Text="{t:T Cuenta.Pestana.TextoArriba}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,10,0,3"/>
+            <TextBox Name="CountdownHeadingBox" Text="{Binding PanelCountdownHeading}" Padding="6,4" FontSize="12"
+                     AutomationProperties.Name="{t:T Cuenta.Pestana.TextoArribaNombre}"/>
+            <TextBlock Text="{t:T Cuenta.Pestana.MensajeCero}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+            <TextBox Name="CountdownFinishedBox" Text="{Binding PanelCountdownFinished}" Padding="6,4" FontSize="12"
+                     AutomationProperties.Name="{t:T Cuenta.Pestana.MensajeCero}"/>
+            <TextBlock Text="{t:T Cuenta.Pestana.Ademas}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+            <ComboBox Name="CountdownEndList" FontSize="12" HorizontalAlignment="Stretch"
+                      ItemsSource="{Binding PanelCountdownEnds}" SelectedItem="{Binding PanelCountdownEnd}"
+                      AutomationProperties.Name="{t:T Cuenta.Pestana.AdemasNombre}"/>
+            <TextBlock Text="{t:T Cuenta.Pestana.Fondo}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+            <ComboBox Name="CountdownBackdropList" FontSize="12" HorizontalAlignment="Stretch"
+                      ItemsSource="{Binding PanelCountdownBackdrops}" SelectedItem="{Binding PanelCountdownBackdrop}"
+                      AutomationProperties.Name="{t:T Cuenta.Pestana.FondoNombre}"/>
+            <TextBlock Text="{t:T Cuenta.Pestana.DondeSale}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+            <ComboBox Name="CountdownPlaceList" FontSize="12" HorizontalAlignment="Stretch"
+                      ItemsSource="{Binding PanelCountdownPlaces}" SelectedItem="{Binding PanelCountdownPlace}"
+                      AutomationProperties.Name="{t:T Cuenta.Pestana.DondeSaleNombre}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

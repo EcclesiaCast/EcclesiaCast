@@ -37,6 +37,7 @@ public sealed class SettingsWindowTests
     [InlineData("ScreensPill", "ajustes")]
     [InlineData("VideosPill", "ajustes-videos")]
     [InlineData("UpdatesPill", "ajustes-contador")]
+    [InlineData("ShortcutsPill", "ajustes-atajos")]
     public void The_settings_are_drawn(string pill, string name)
     {
         using var program = new ProgramTests.TestProgram();

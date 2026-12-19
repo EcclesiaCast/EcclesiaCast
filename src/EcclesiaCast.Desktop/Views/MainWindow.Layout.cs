@@ -242,11 +242,14 @@ public sealed partial class MainWindow
         ["📝"] = "MemoSign",
         ["🎵"] = "NoteSign",
         ["⏱"] = "StopwatchSign",
+        ["⏳"] = "HourglassSign",
     };
 
     /// <summary>The tabs of the text tools and the drawing each one shrinks to.</summary>
     private IEnumerable<(RadioButton Tab, string Sign)> ToolTabIcons() =>
-        MainLayout.ToolTabs.Select(t => (this.FindControl<RadioButton>(t.Name)!, ToolTabDrawings[t.Icon]));
+        // As WPF: the countdown's tab goes after those of MainLayout.
+        MainLayout.ToolTabs.Append((Name: "TabCountdown", Icon: "⏳"))
+            .Select(t => (this.FindControl<RadioButton>(t.Name)!, ToolTabDrawings[t.Icon]));
 
     /// <summary>
     /// A click on any tab of the folded tools opens them again, on that tab:

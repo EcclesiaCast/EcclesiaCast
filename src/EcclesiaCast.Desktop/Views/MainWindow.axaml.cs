@@ -53,6 +53,12 @@ public sealed partial class MainWindow : Window
         // Any key up lets go: a Mac does not say that the letter of ⌘+letter went up, only ⌘.
         AddHandler(KeyUpEvent, (_, _) => _heldShortcut = null, RoutingStrategies.Tunnel, handledEventsToo: true);
         Deactivated += (_, _) => _heldShortcut = null;
+        // The countdown tab is filled with what was chosen last time, each time it opens.
+        TabCountdown.IsCheckedChanged += (_, _) =>
+        {
+            if (TabCountdown.IsChecked == true)
+                _vm?.LoadCountdownPanel();
+        };
         AttachLivePointing();
         AttachMediaFileDrop();
         FollowWindowState();

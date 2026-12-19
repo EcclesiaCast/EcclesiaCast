@@ -1165,7 +1165,103 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Con el video se oye el sonido en la transmisión sólo si agregás «&amp;sonido=1» al final: por defecto va sin sonido para no repetir el que sale por el proyector.</value>
   </data>
   <data name="Transmision.Salida.NotaAnuncios" xml:space="preserve">
-    <value>Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie y en cada pestaña de medios.</value>
+    <value>Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie, en «Dónde sale» de la pestaña Cuenta regresiva y en cada pestaña de medios.</value>
+  </data>
+  <data name="Cuenta.Pestana.Titulo" xml:space="preserve">
+    <value>Cuenta regresiva</value>
+  </data>
+  <data name="Cuenta.Pestana.Ayuda" xml:space="preserve">
+    <value>La cuenta regresiva antes de la reunión: empezarla con un clic y elegir qué pasa al llegar a cero</value>
+  </data>
+  <data name="Cuenta.Pestana.AbrirVentana" xml:space="preserve">
+    <value>⚙ Abrir la ventana de la cuenta regresiva…</value>
+  </data>
+  <data name="Cuenta.Pestana.AbrirVentanaAyuda" xml:space="preserve">
+    <value>La ventana completa: vista previa, videos y fondos, letra y color</value>
+  </data>
+  <data name="Cuenta.Pestana.Pausar" xml:space="preserve">
+    <value>⏸ / ▶</value>
+  </data>
+  <data name="Cuenta.Pestana.PausarAyuda" xml:space="preserve">
+    <value>Pausar o seguir</value>
+  </data>
+  <data name="Cuenta.Pestana.Restar10" xml:space="preserve">
+    <value>−10 s</value>
+  </data>
+  <data name="Cuenta.Pestana.Sumar30" xml:space="preserve">
+    <value>+30 s</value>
+  </data>
+  <data name="Cuenta.Pestana.Sumar60" xml:space="preserve">
+    <value>+1 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Detener" xml:space="preserve">
+    <value>✕ Detener</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarEn" xml:space="preserve">
+    <value>EMPEZAR EN (un clic y sale)</value>
+  </data>
+  <data name="Cuenta.Pestana.Min1" xml:space="preserve">
+    <value>1 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Min3" xml:space="preserve">
+    <value>3 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Min5" xml:space="preserve">
+    <value>5 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Min10" xml:space="preserve">
+    <value>10 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Min15" xml:space="preserve">
+    <value>15 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Min30" xml:space="preserve">
+    <value>30 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Minutos" xml:space="preserve">
+    <value>Minutos de la cuenta regresiva</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarMinutos" xml:space="preserve">
+    <value>min ▶</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarMinutosAyuda" xml:space="preserve">
+    <value>Empezar con esos minutos</value>
+  </data>
+  <data name="Cuenta.Pestana.Hora" xml:space="preserve">
+    <value>Hora de la cuenta regresiva</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarHora" xml:space="preserve">
+    <value>hora ▶</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarHoraAyuda" xml:space="preserve">
+    <value>Contar hasta esa hora del reloj</value>
+  </data>
+  <data name="Cuenta.Pestana.TextoArriba" xml:space="preserve">
+    <value>Texto de arriba</value>
+  </data>
+  <data name="Cuenta.Pestana.TextoArribaNombre" xml:space="preserve">
+    <value>Texto de arriba de la cuenta regresiva</value>
+  </data>
+  <data name="Cuenta.Pestana.MensajeCero" xml:space="preserve">
+    <value>Mensaje al llegar a cero</value>
+  </data>
+  <data name="Cuenta.Pestana.Ademas" xml:space="preserve">
+    <value>Y además, al llegar a cero</value>
+  </data>
+  <data name="Cuenta.Pestana.AdemasNombre" xml:space="preserve">
+    <value>Qué hacer al llegar a cero</value>
+  </data>
+  <data name="Cuenta.Pestana.Fondo" xml:space="preserve">
+    <value>Fondo</value>
+  </data>
+  <data name="Cuenta.Pestana.FondoNombre" xml:space="preserve">
+    <value>Fondo de la cuenta regresiva</value>
+  </data>
+  <data name="Cuenta.Pestana.DondeSale" xml:space="preserve">
+    <value>Dónde sale</value>
+  </data>
+  <data name="Cuenta.Pestana.DondeSaleNombre" xml:space="preserve">
+    <value>Dónde sale la cuenta regresiva</value>
   </data>
   <data name="Transmision.Salida.UsaSuEstilo" xml:space="preserve">
     <value>La Biblia, las canciones, los sermones y los anuncios salen cada uno con su estilo de Transmisión → Estilos de la transmisión…, en la dirección general y en la suya.</value>
@@ -1320,7 +1416,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Opciones nuevas de la cuenta regresiva</value>
   </data>
   <data name="Falta.Cuenta.Detalle" xml:space="preserve">
-    <value>No están su pestaña en las herramientas, los estilos, el fondo propio, elegir qué pasa al llegar a cero ni cambiarla sin reiniciar.</value>
+    <value>No están los estilos de la cuenta, ni en su ventana elegir un fondo propio o qué pasa al llegar a cero, ni cambiarla sin reiniciar. En la pestaña de las herramientas al llegar a cero se puede poner el logo o la pantalla negra.</value>
   </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>Transmisión (OBS y vMix)</value>

@@ -235,6 +235,7 @@ public sealed class MainWindowScreenTests
     [InlineData("principal-herramientas-tiempos", "TabTimes", false)]
     [InlineData("principal-herramientas-musica", "TabMusic", false)]
     [InlineData("principal-herramientas-iconos", "TabMusic", true)]
+    [InlineData("principal-herramientas-cuenta", "TabCountdown", false)]
     public void The_text_tools_are_drawn(string name, string tab, bool folded)
     {
         using var open = new MainWindowTests.OpenWindow();
@@ -257,6 +258,8 @@ public sealed class MainWindowScreenTests
                 break;
             case "TabTimes":
                 ScreenSamples.MainWindowSamples.RunTimes(open.Vm);
+                break;
+            case "TabCountdown":
                 break;
             default:
                 ScreenSamples.MainWindowSamples.LoadAudio(open.Vm);

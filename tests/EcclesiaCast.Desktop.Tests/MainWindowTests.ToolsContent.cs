@@ -14,7 +14,7 @@ namespace EcclesiaCast.Desktop.Tests;
 public sealed partial class MainWindowTests
 {
     private static readonly string[] TextTools =
-        ["TabQuick", "TabOverlay", "TabPlates", "TabHighlight", "TabNotes", "TabTimes"];
+        ["TabQuick", "TabOverlay", "TabPlates", "TabHighlight", "TabNotes", "TabTimes", "TabCountdown"];
 
     [AvaloniaFact]
     public void The_six_text_tools_have_every_text_of_WPF()

@@ -890,7 +890,103 @@
     <value>[Çõñ ëľ vïđëõ šë õýë ëľ šõñïđõ ëñ ľã ţŕãñšmïšïóñ šóľõ šï ãĝŕëĝáš «&amp;šõñïđõ=1» ãľ fïñãľ: põŕ đëfëçţõ vã šïñ šõñïđõ pãŕã ñõ ŕëpëţïŕ ëľ qüë šãľë põŕ ëľ pŕõýëçţõŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Transmision.Salida.NotaAnuncios" xml:space="preserve">
-    <value>[Ľõš ãñüñçïõš šãľëñ šóľõ šï ţïëñëñ ţïľđãđã šü çãšïľľã «📡»: ëñ ľãš pëšţãñãš Ţëẋţõ ŕápïđõ ý Ãvïšõ ãľ pïë ý ëñ çãđã pëšţãñã đë mëđïõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ľõš ãñüñçïõš šãľëñ šóľõ šï ţïëñëñ ţïľđãđã šü çãšïľľã «📡»: ëñ ľãš pëšţãñãš Ţëẋţõ ŕápïđõ ý Ãvïšõ ãľ pïë, ëñ «Đóñđë šãľë» đë ľã pëšţãñã Çüëñţã ŕëĝŕëšïvã ý ëñ çãđã pëšţãñã đë mëđïõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Titulo" xml:space="preserve">
+    <value>[Çüëñţã ŕëĝŕëšïvã ~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Ayuda" xml:space="preserve">
+    <value>[Ľã çüëñţã ŕëĝŕëšïvã ãñţëš đë ľã ŕëüñïóñ: ëmpëžãŕľã çõñ üñ çľïç ý ëľëĝïŕ qüé pãšã ãľ ľľëĝãŕ ã çëŕõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.AbrirVentana" xml:space="preserve">
+    <value>[⚙ Ãƀŕïŕ ľã vëñţãñã đë ľã çüëñţã ŕëĝŕëšïvã… ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.AbrirVentanaAyuda" xml:space="preserve">
+    <value>[Ľã vëñţãñã çõmpľëţã: vïšţã pŕëvïã, vïđëõš ý fõñđõš, ľëţŕã ý çõľõŕ ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Pausar" xml:space="preserve">
+    <value>[⏸ / ▶ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.PausarAyuda" xml:space="preserve">
+    <value>[Pãüšãŕ õ šëĝüïŕ ~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Restar10" xml:space="preserve">
+    <value>[−10 š ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Sumar30" xml:space="preserve">
+    <value>[+30 š ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Sumar60" xml:space="preserve">
+    <value>[+1 mïñ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Detener" xml:space="preserve">
+    <value>[✕ Đëţëñëŕ ~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarEn" xml:space="preserve">
+    <value>[ËMPËŽÃŔ ËÑ (üñ çľïç ý šãľë) ~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Min1" xml:space="preserve">
+    <value>[1 mïñ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Min3" xml:space="preserve">
+    <value>[3 mïñ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Min5" xml:space="preserve">
+    <value>[5 mïñ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Min10" xml:space="preserve">
+    <value>[10 mïñ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Min15" xml:space="preserve">
+    <value>[15 mïñ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Min30" xml:space="preserve">
+    <value>[30 mïñ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Minutos" xml:space="preserve">
+    <value>[Mïñüţõš đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarMinutos" xml:space="preserve">
+    <value>[mïñ ▶ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarMinutosAyuda" xml:space="preserve">
+    <value>[Ëmpëžãŕ çõñ ëšõš mïñüţõš ~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Hora" xml:space="preserve">
+    <value>[Ĥõŕã đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarHora" xml:space="preserve">
+    <value>[ĥõŕã ▶ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarHoraAyuda" xml:space="preserve">
+    <value>[Çõñţãŕ ĥãšţã ëšã ĥõŕã đëľ ŕëľõj ~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.TextoArriba" xml:space="preserve">
+    <value>[Ţëẋţõ đë ãŕŕïƀã ~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.TextoArribaNombre" xml:space="preserve">
+    <value>[Ţëẋţõ đë ãŕŕïƀã đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.MensajeCero" xml:space="preserve">
+    <value>[Mëñšãjë ãľ ľľëĝãŕ ã çëŕõ ~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Ademas" xml:space="preserve">
+    <value>[Ý ãđëmáš, ãľ ľľëĝãŕ ã çëŕõ ~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.AdemasNombre" xml:space="preserve">
+    <value>[Qüé ĥãçëŕ ãľ ľľëĝãŕ ã çëŕõ ~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.Fondo" xml:space="preserve">
+    <value>[Fõñđõ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.FondoNombre" xml:space="preserve">
+    <value>[Fõñđõ đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.DondeSale" xml:space="preserve">
+    <value>[Đóñđë šãľë ~~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.DondeSaleNombre" xml:space="preserve">
+    <value>[Đóñđë šãľë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~]</value>
   </data>
   <data name="Transmision.Salida.UsaSuEstilo" xml:space="preserve">
     <value>[Ľã Ɓïƀľïã, ľãš çãñçïõñëš, ľõš šëŕmõñëš ý ľõš ãñüñçïõš šãľëñ çãđã üñõ çõñ šü ëšţïľõ đë Ţŕãñšmïšïóñ → Ëšţïľõš đë ľã ţŕãñšmïšïóñ…, ëñ ľã đïŕëççïóñ ĝëñëŕãľ ý ëñ ľã šüýã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
@@ -1043,7 +1139,7 @@
     <value>[Õpçïõñëš ñüëvãš đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Cuenta.Detalle" xml:space="preserve">
-    <value>[Ñõ ëšţáñ šü pëšţãñã ëñ ľãš ĥëŕŕãmïëñţãš, ľõš ëšţïľõš, ëľ fõñđõ pŕõpïõ, ëľëĝïŕ qüé pãšã ãľ ľľëĝãŕ ã çëŕõ ñï çãmƀïãŕľã šïñ ŕëïñïçïãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñõ ëšţáñ ľõš ëšţïľõš đë ľã çüëñţã, ñï ëñ šü vëñţãñã ëľëĝïŕ üñ fõñđõ pŕõpïõ õ qüé pãšã ãľ ľľëĝãŕ ã çëŕõ, ñï çãmƀïãŕľã šïñ ŕëïñïçïãŕ. Ëñ ľã pëšţãñã đë ľãš ĥëŕŕãmïëñţãš ãľ ľľëĝãŕ ã çëŕõ šë püëđë põñëŕ ëľ ľõĝõ õ ľã pãñţãľľã ñëĝŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>[Ţŕãñšmïšïóñ (ÕƁŠ ý vMïẋ) ~~~~~~~~]</value>

@@ -696,6 +696,10 @@
                                              Theme="{StaticResource TabButton}" Margin="4,0,0,0"
                                              AutomationProperties.Name="Tiempos"
                                              ToolTip.Tip="Cuánto dura cada parte de la reunión (alabanza, anuncios, prédica) y un cronómetro; el escenario muestra lo que queda"/>
+                                <RadioButton Name="TabCountdown" Content="{t:T Cuenta.Pestana.Titulo}"
+                                             Theme="{StaticResource TabButton}" Margin="4,0,0,0"
+                                             AutomationProperties.Name="{t:T Cuenta.Pestana.Titulo}"
+                                             ToolTip.Tip="{t:T Cuenta.Pestana.Ayuda}"/>
                             </WrapPanel>
                         </DockPanel>
                         <Panel Name="ToolsBody">
@@ -706,6 +710,7 @@
                             <controls:PlatesTab Name="PlatesBody" IsVisible="{Binding #TabPlates.IsChecked}"/>
                             <controls:TimesTab Name="TimesBody" IsVisible="{Binding #TabTimes.IsChecked}"/>
                             <controls:MusicTab Name="MusicBody" IsVisible="{Binding #TabMusic.IsChecked}"/>
+                            <controls:CountdownTab Name="CountdownBody" IsVisible="{Binding #TabCountdown.IsChecked}"/>
                         </Panel>
                     </DockPanel>
                 </Border>

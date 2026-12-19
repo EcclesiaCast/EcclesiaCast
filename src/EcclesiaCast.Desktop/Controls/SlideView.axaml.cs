@@ -844,14 +844,15 @@ public partial class SlideView : UserControl
         _countdownTicker ??= new DispatcherTimer(TimeSpan.FromMilliseconds(250), DispatcherPriority.Normal,
             (_, _) => RenderCountdown());
 
-        if (Countdown is null)
+        // «Sólo en la transmisión»: nothing of it on the screens.
+        if (Countdown is not { OnScreen: true })
         {
             _countdownTicker.Stop();
 
             // Stopped, it fades away with the last time it showed.
             var gone = !(AnimateTransitions && CountdownLayer.IsVisible)
                        || await Fades.Fade(CountdownLayer, 0, MessageFade, Fades.EaseOut);
-            if (gone && Countdown is null)
+            if (gone && Countdown is not { OnScreen: true })
             {
                 CountdownLayer.IsVisible = false;
                 CountdownLayer.Opacity = 1;
@@ -869,7 +870,7 @@ public partial class SlideView : UserControl
 
     private void RenderCountdown()
     {
-        if (Countdown is not { } countdown)
+        if (Countdown is not { OnScreen: true } countdown)
             return;
 
         CountdownLayer.IsVisible = true;

@@ -39,8 +39,9 @@ internal static class MacPending
         "Brillo",
         "Brillo de los medios de la pestaña", "Oscurece (menos) o aclara (más) el medio",
         "Volver al brillo de siempre (0)", "Carrusel: con un clic en un medio",
-        "Ancho de las pestañas de medios", "Arrastrá para cambiar el ancho de las pestañas.", "Cuenta regresiva",
-        "La cuenta regresiva antes de la reunión",
+        "Ancho de las pestañas de medios", "Arrastrá para cambiar el ancho de las pestañas.",
+        // La pestaña de la cuenta regresiva: los estilos.
+        "Estilo", "Estilo de la cuenta regresiva",
         // Canciones: la sección de sermones.
         "Presentaciones y sermones:", "Sermones", "➕ Nuevo", "Nueva presentación o sermón", "Editar lo elegido",
         "Eliminar lo elegido", "Buscar por título, artista o texto", "Editar diapositivas", "Cambiar el nombre…",

@@ -13,6 +13,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En Mac, Ajustes → Atajos: darle una tecla (F5 a F12, o ⌘ con una letra o un número) al
   escenario, el cronómetro, el temporizador y la cuenta regresiva; en «Actualizaciones» el
   nombre de la iglesia se comparte con «Enviar comentarios».
+- En Mac, la pestaña «Cuenta regresiva» de las herramientas (sin los estilos): empezarla con un
+  clic, pausarla, sumarle tiempo, elegir el fondo, qué pasa al llegar a cero y dónde sale.
+- En Mac, una cuenta regresiva «Sólo en la transmisión» ya no se ve en el proyector.
 - Ayuda → «Qué falta en Mac»: explica en palabras simples lo que la versión de Mac todavía
   no hace, incluida la salida «En una ventana», el botón ▶ YouTube y 🖼 Imágenes.
 - «Acerca de» → «Licencias de terceros»: las bibliotecas libres que lleva la versión de Mac y
