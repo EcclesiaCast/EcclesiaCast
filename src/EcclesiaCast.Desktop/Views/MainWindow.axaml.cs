@@ -91,6 +91,9 @@ public sealed partial class MainWindow : Window
             return;
 
         vm.IsOutputMerged = _layout.Plan().OutputMerged;
+        // A library brought from Windows can have the PREVIEW on the stream,
+        // which this window does not show: left on, «Escenario» would do nothing.
+        vm.PreviewShowsBroadcast = false;
         vm.PropertyChanged += OnViewModelChanged;
         AddCommandKeys(vm);
         // The rows have their commands now: the bar of a Mac reads them again.
@@ -158,6 +161,7 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private void OnWindowKey(object? sender, KeyEventArgs e)
     {
+        var enterHeld = IsEnterHeld(e);
         if (Tour.IsRunning)
         {
             Tour.HandleKey(e);
@@ -169,7 +173,7 @@ public sealed partial class MainWindow : Window
         if (!e.Handled && RunAssignedShortcut(e))
             return;
 
-        if (!e.Handled && e.Key == Key.Enter && _vm is { } waiting && ConfirmPreviewWithEnter(e, waiting))
+        if (!e.Handled && e.Key == Key.Enter && _vm is { } waiting && ConfirmPreviewWithEnter(e, waiting, enterHeld))
         {
             e.Handled = true;
             return;

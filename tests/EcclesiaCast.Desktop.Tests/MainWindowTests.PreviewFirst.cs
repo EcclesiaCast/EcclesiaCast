@@ -8,6 +8,7 @@ using Avalonia.VisualTree;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Presentation.ViewModels;
+using EcclesiaCast.ScreenSamples;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -110,5 +111,144 @@ public sealed partial class MainWindowTests
         ClickOn(open, box);
         Assert.False(open.Vm.PreviewBeforeProject);
         Assert.Single(asked);
+    }
+
+    private static void EnterDown(OpenWindow open)
+    {
+        open.Window.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, "\r");
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    private static void EnterUp(OpenWindow open)
+    {
+        open.Window.KeyRelease(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, "\r");
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    [AvaloniaFact]
+    public void Enter_held_on_a_card_not_marked_only_marks_it()
+    {
+        using var open = WithMediaBar();
+        var vm = open.Vm;
+        vm.SelectedSong = vm.Songs.First();
+        vm.PreviewBeforeProject = true;
+        ScreenBenchTests.Settle();
+        var second = vm.Slides[1];
+        SlideCardOf(open, second).Focus();
+
+        EnterDown(open);
+        EnterDown(open);
+        EnterDown(open);
+        Assert.True(second.IsPreviewed);
+        Assert.False(second.IsLive);
+
+        // Let go and pressed again, it projects.
+        EnterUp(open);
+        EnterDown(open);
+        Assert.True(second.IsLive);
+        EnterUp(open);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("LyricsSearchBox")]
+    [InlineData("PreviewFirstCheck")]
+    [InlineData("MediaNewTabButton")]
+    [InlineData("MediaTabsList")]
+    public void With_preview_first_Enter_somewhere_else_is_not_taken(string name)
+    {
+        using var open = WithMediaBar();
+        var vm = open.Vm;
+        vm.SelectedSong = vm.Songs.First();
+        vm.PreviewBeforeProject = true;
+        ScreenBenchTests.Settle();
+        var second = vm.Slides[1];
+        ClickOn(open, SlideCardOf(open, second));
+        Assert.True(second.IsPreviewed);
+
+        var control = open.Window.GetVisualDescendants().OfType<Control>().First(c => c.Name == name);
+        if (control is ListBox list)
+            control = list.ContainerFromIndex(0)!;
+        Assert.True(control.Focus());
+        var reached = false;
+        control.AddHandler(InputElement.KeyDownEvent, (_, e) => reached |= e.Key == Key.Enter,
+            Avalonia.Interactivity.RoutingStrategies.Tunnel);
+
+        EnterDown(open);
+        EnterUp(open);
+
+        Assert.True(reached);
+        Assert.False(second.IsLive);
+    }
+
+    [AvaloniaFact]
+    public void With_preview_first_a_verse_button_waits_for_the_double_click()
+    {
+        using var open = new OpenWindow();
+        var vm = open.Vm;
+        MainWindowSamples.OpenBibleGrid(vm);
+        vm.PreviewBeforeProject = true;
+        ScreenBenchTests.Settle();
+        var verse = open.Window.GetVisualDescendants().OfType<Button>()
+            .Where(b => b.DataContext is VerseOption && b.IsEffectivelyVisible).ElementAt(1);
+
+        ClickOn(open, verse);
+        var marked = Assert.Single(vm.Slides, s => s.IsPreviewed);
+        Assert.False(marked.IsLive);
+
+        // Right after the first click on the same spot: the second of a double click.
+        ClickOn(open, verse);
+        Assert.True(marked.IsLive);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Turned_on_from_the_menu_it_asks_too_and_No_leaves_the_boxes_as_they_are(bool mac)
+    {
+        using var open = new OpenWindow(split: true, mac: mac);
+        var asked = 0;
+        open.Window.AskForPreview = (_, _, _) =>
+        {
+            asked++;
+            return 1;
+        };
+        open.Vm.PreviewShowsStage = true;
+        var row = open.Menu.Row(MenuRequest.PreviewFirst)!;
+
+        // What a click on the row does, in the window or up in the Mac's bar: the tick, then the request.
+        MacMenuBar.Click(row);
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(open.Vm.PreviewBeforeProject);
+        Assert.Equal(1, asked);
+        Assert.True(open.Vm.PreviewShowsStage);
+
+        // Off from the box under the slides, the tick follows, and on again asks again.
+        open.Vm.PreviewBeforeProject = false;
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(row.IsChecked);
+        MacMenuBar.Click(row);
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(open.Vm.PreviewBeforeProject);
+        Assert.Equal(2, asked);
+    }
+
+    [AvaloniaFact]
+    public void A_PREVIEW_left_on_the_stream_in_Windows_shows_the_next_slide_here_and_nothing_is_asked()
+    {
+        using var open = new OpenWindow(split: true);
+        // The window takes a library whose PREVIEW was on «Transmisión».
+        open.Window.DataContext = null;
+        open.Vm.PreviewShowsBroadcast = true;
+        open.Window.DataContext = open.Vm;
+        var asked = 0;
+        open.Window.AskForPreview = (_, _, _) => asked++;
+
+        MacMenuBar.Click(open.Menu.Row(MenuRequest.PreviewFirst)!);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.True(open.Vm.PreviewIsNext);
+        Assert.Equal(0, asked);
+        open.Vm.PreviewShowsStage = true;
+        Assert.True(open.Vm.PreviewIsStage);
     }
 }

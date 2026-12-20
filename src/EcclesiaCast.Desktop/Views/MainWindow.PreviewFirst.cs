@@ -15,7 +15,9 @@ namespace EcclesiaCast.Desktop.Views;
 /// </summary>
 public sealed partial class MainWindow
 {
-    /// <summary>Enter is down and already projected: held, it does not go on projecting.</summary>
+    // Avalonia says nothing of a repeated key, so the window remembers that
+    // Enter is down, and whether that press projected.
+    private bool _enterDown;
     private bool _enterConfirmed;
 
     /// <summary>How the question is asked; the tests answer in its place. -1 when it is closed.</summary>
@@ -60,9 +62,22 @@ public sealed partial class MainWindow
         AddHandler(KeyUpEvent, (_, e) =>
         {
             if (e.Key == Key.Enter)
-                _enterConfirmed = false;
+                _enterDown = false;
         }, RoutingStrategies.Tunnel, handledEventsToo: true);
-        Deactivated += (_, _) => _enterConfirmed = false;
+        Deactivated += (_, _) => _enterDown = false;
+    }
+
+    /// <summary>True when this Enter is the one already down, repeating. Every Enter passes here first.</summary>
+    private bool IsEnterHeld(KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter || e.KeyModifiers != KeyModifiers.None)
+            return false;
+
+        var held = _enterDown;
+        _enterDown = true;
+        if (!held)
+            _enterConfirmed = false;
+        return held;
     }
 
     /// <summary>
@@ -70,14 +85,16 @@ public sealed partial class MainWindow
     /// the slides themselves; in a box, a list or on any other button, Enter
     /// keeps doing what it does there.
     /// </summary>
-    private bool ConfirmPreviewWithEnter(KeyEventArgs e, MainViewModel vm)
+    private bool ConfirmPreviewWithEnter(KeyEventArgs e, MainViewModel vm, bool held)
     {
         if (!vm.PreviewBeforeProject || e.KeyModifiers != KeyModifiers.None)
             return false;
 
-        // The key held down repeats: one Enter, one projection.
-        if (_enterConfirmed)
-            return true;
+        // One press, one projection: a held key never projects. What its press
+        // projected, it leaves alone; what its press did not (it marked a card,
+        // say) goes on being the control's, as in WPF.
+        if (held)
+            return _enterConfirmed;
 
         var source = e.Source;
         var confirmed = source switch

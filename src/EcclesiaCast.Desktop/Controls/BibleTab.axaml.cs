@@ -217,7 +217,7 @@ public sealed partial class BibleTab : UserControl
 
     // ── Los resultados por texto ─────────────────────────────────
 
-    /// <summary>A double click on a found verse projects it and loads its chapter.</summary>
+    /// <summary>«Ver antes de proyectar»: the double click on the marked verse projects it.</summary>
     private void OnVersePressed(object? sender, PointerPressedEventArgs e)
     {
         if (e.ClickCount == 2 && e.GetCurrentPoint(ChaptersAndVerses).Properties.IsLeftButtonPressed
@@ -227,6 +227,7 @@ public sealed partial class BibleTab : UserControl
             e.Handled = true;
     }
 
+    /// <summary>A double click on a found verse projects it and loads its chapter.</summary>
     private void OnResultPressed(object? sender, PointerPressedEventArgs e)
     {
         if (e.ClickCount != 2 || _vm is null || !e.GetCurrentPoint(BibleResultsList).Properties.IsLeftButtonPressed

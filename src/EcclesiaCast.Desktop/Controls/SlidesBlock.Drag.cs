@@ -56,7 +56,7 @@ public sealed partial class SlidesBlock
             return;
         }
 
-        _pressed =e.ClickCount == 1 && e.GetCurrentPoint(SlideGrid).Properties.IsLeftButtonPressed
+        _pressed = e.ClickCount == 1 && e.GetCurrentPoint(SlideGrid).Properties.IsLeftButtonPressed
                    && CardAt(e.Source) is { DataContext: SlideItemViewModel slide } card
                    && _vm?.IsSongSlide(slide) == true
             ? (e, e.GetPosition(SlideGrid), card, slide)

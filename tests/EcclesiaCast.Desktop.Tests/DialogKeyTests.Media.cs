@@ -255,6 +255,21 @@ public sealed partial class DialogKeyTests
     }
 
     [AvaloniaFact]
+    public void The_tab_rule_keeps_the_brightness_and_the_animation_it_does_not_offer()
+    {
+        var rule = new MediaTabRule(
+            MediaTabMode.Background, false, false, MediaSlideshow.Sequential, 8, MediaTransition.Zoom, 1500, -40);
+        var window = new MediaTabRuleWindow("Fondos", rule);
+        var closed = Open(window);
+        Named<CheckBox>(window, "MuteCheck").IsChecked = true;
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.True(closed());
+        Assert.Equal(rule with { Muted = true }, window.Rule);
+    }
+
+    [AvaloniaFact]
     public void The_tab_rule_turns_off_what_does_not_go_together()
     {
         var (window, _) = TabRule();
