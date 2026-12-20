@@ -16,7 +16,6 @@ public sealed class MissingOnMacTests
     /// </summary>
     private static readonly Dictionary<string, string> Signs = new()
     {
-        ["PowerPoint"] = "PowerPoint",
         ["Sermones"] = "Sermones",
         ["Biblia"] = "📖 Lectura ⇄",
         ["Multivista"] = "Multivista (público, escenario y OBS)…",

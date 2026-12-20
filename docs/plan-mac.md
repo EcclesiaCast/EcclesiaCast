@@ -1120,7 +1120,9 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   reservadas son otras: `MacShortcuts`; F10, F11, ⌘F5 y ⇧⌘6 tampoco se dan).
 - ~~Fondo con color o degradé (`BackgroundFillWindow`)~~ (tanda 28c). De paso, `SlideView` de
   Mac dibuja el degradé de los temas (pintaba sólo el primer color).
-- Importar PowerPoint en «Traer canciones» (opción y 👁; `SongPreviewWindow`). **C**
+- ~~Importar PowerPoint en «Traer canciones» (opción y 👁; `SongPreviewWindow`)~~ (tanda 28d;
+  lee `.pptx`; los `.ppt` piden guardarse como `.pptx`, y proyectar una presentación sigue
+  pidiendo PDF).
 - Pestaña de medios: transición, duración y brillo en su ventana; ancho de las pestañas. **C**
 - Placas: los 8 diseños nuevos (dibujo de `NamePlateArt`, 565 líneas, y su diseñador),
   etiqueta, enlace QR, «sólo en la transmisión» por placa, editar y ordenar. **G**

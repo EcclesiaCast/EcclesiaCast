@@ -13,7 +13,7 @@ namespace EcclesiaCast.Presentation.Tests;
 public class TourMacTextsTests
 {
     private static readonly Feature[] NotOnTheMac =
-        [Feature.YouTubeBrowser, Feature.WebPanel, Feature.WindowCapture, Feature.PowerPoint];
+        [Feature.YouTubeBrowser, Feature.WebPanel, Feature.WindowCapture];
 
     // What a Mac reader should never meet: the Windows names of keys and things.
     private static readonly Regex WindowsWords = new(
@@ -33,6 +33,8 @@ public class TourMacTextsTests
     public void On_the_Mac_no_step_names_a_key_or_a_program_it_does_not_have()
     {
         var found = StepsOnTheMac()
+            // Bringing songs from PowerPoint files is on the Mac too: there the word is right.
+            .Where(s => s.Step.Highlight != "PowerPointFiles")
             .Where(s => WindowsWords.IsMatch(s.Step.Title) || WindowsWords.IsMatch(s.Step.Text))
             .Select(s => $"{s.Where}: «{s.Step.Title}» → {s.Step.Text}")
             .ToList();

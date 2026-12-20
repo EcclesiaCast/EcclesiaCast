@@ -360,6 +360,42 @@
   <data name="Canciones.Agregar.PowerPointAyuda" xml:space="preserve">
     <value>[Çãđã pŕëšëñţãçïóñ ëš üñã çãñçïóñ ý çãđã đïãpõšïţïvã, üñ páŕŕãfõ. Põđéš ëľëĝïŕ vãŕïãš ã ľã vëž ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Menu.Canciones.ImportarPowerPoint" xml:space="preserve">
+    <value>[Ïmpõŕţãŕ çãñçïõñëš đëšđë PõŵëŕPõïñţ… ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.Titulo" xml:space="preserve">
+    <value>[Ţŕãëŕ çãñçïõñëš ~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.DeDonde" xml:space="preserve">
+    <value>[¿Đë đóñđë qüëŕéš ţŕãëŕ ľãš çãñçïõñëš? ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Nombre" xml:space="preserve">
+    <value>[PõŵëŕPõïñţ ~~~]</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Panel" xml:space="preserve">
+    <value>[Çãđã pŕëšëñţãçïóñ ëš üñã çãñçïóñ ý çãđã đïãpõšïţïvã, üñ páŕŕãfõ. Šë ţŕãë ľã ľëţŕã, ñõ ëľ đïšëñõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Abrir" xml:space="preserve">
+    <value>[Ãƀŕïŕ ãŕçĥïvõš… ~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.AbrirAyuda" xml:space="preserve">
+    <value>[Põđéš ëľëĝïŕ vãŕïãš pŕëšëñţãçïõñëš ã ľã vëž ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.PowerPoint.FormatoViejo" xml:space="preserve">
+    <value>[Ëš đëľ fõŕmãţõ vïëjõ (.ppţ): ĝüãŕđãľã çõmõ .ppţẋ đëšđë PõŵëŕPõïñţ õ Ķëýñõţë ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Vista.Ver" xml:space="preserve">
+    <value>[Vëŕ çómõ qüëđó ľã çãñçïóñ ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Vista.Titulo" xml:space="preserve">
+    <value>[Ãší qüëđãŕíã ľã çãñçïóñ ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Vista.Detalle" xml:space="preserve">
+    <value>[{0}  ·  {1} đïãpõšïţïvã(š) çõñ ţëẋţõ. Đëšpüéš đë ïmpõŕţãŕľã ľã põđéš çõŕŕëĝïŕ çõñ ëľ ëđïţõŕ đë çãñçïõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Vista.Cerrar" xml:space="preserve">
+    <value>[Çëŕŕãŕ ~~]</value>
+  </data>
   <data name="Fondo.ColorODegrade" xml:space="preserve">
     <value>[Çõľõŕ õ đëĝŕãđé… ~~~~~]</value>
   </data>
@@ -1082,10 +1118,10 @@
     <value>[Ľõ qüë ľľëĝó ã Ŵïñđõŵš ëñ ľã 1.6 ~~~~~~~~~~]</value>
   </data>
   <data name="Falta.PowerPoint.Titulo" xml:space="preserve">
-    <value>[PõŵëŕPõïñţ ~~~]</value>
+    <value>[Pŕõýëçţãŕ PõŵëŕPõïñţ ~~~~~~]</value>
   </data>
   <data name="Falta.PowerPoint.Detalle" xml:space="preserve">
-    <value>[Ñõ šë ãƀŕëñ ãŕçĥïvõš .ppţẋ ñï šë ïmpõŕţãñ çãñçïõñëš đëšđë PõŵëŕPõïñţ. Pãŕã pŕõýëçţãŕ üñã pŕëšëñţãçïóñ, ëẋpõŕţãľã ã PĐF (Ãŕçĥïvõ → Ëẋpõŕţãŕ → PĐF) ý çãŕĝá ëľ PĐF. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñõ šë pŕõýëçţãñ ãŕçĥïvõš .ppţẋ: pãŕã mõšţŕãŕ üñã pŕëšëñţãçïóñ, ëẋpõŕţãľã ã PĐF (Ãŕçĥïvõ → Ëẋpõŕţãŕ → PĐF) ý çãŕĝá ëľ PĐF. Ľãš çãñçïõñëš ší šë ţŕãëñ đëšđë .ppţẋ (Çãñçïõñëš → Ïmpõŕţãŕ çãñçïõñëš đëšđë PõŵëŕPõïñţ…); ľãš đëľ fõŕmãţõ vïëjõ (.ppţ) ĥãý qüë ĝüãŕđãŕľãš çõmõ .ppţẋ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Web.Titulo" xml:space="preserve">
     <value>[Páĝïñãš ŵëƀ ~~~~]</value>

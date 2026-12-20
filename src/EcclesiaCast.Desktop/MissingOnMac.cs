@@ -21,7 +21,7 @@ internal static class MissingOnMac
     [
         new(Textos.Falta_Grupo_Todavia,
         [
-            new("PowerPoint", Textos.Falta_PowerPoint_Titulo, Textos.Falta_PowerPoint_Detalle),
+            new("Proyectar", Textos.Falta_PowerPoint_Titulo, Textos.Falta_PowerPoint_Detalle),
             new("Web", Textos.Falta_Web_Titulo, Textos.Falta_Web_Detalle),
             new("Capturar", Textos.Falta_Capturar_Titulo, Textos.Falta_Capturar_Detalle),
             new("EnVentana", Textos.Falta_EnVentana_Titulo, Textos.Falta_EnVentana_Detalle),

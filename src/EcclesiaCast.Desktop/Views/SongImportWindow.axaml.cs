@@ -9,7 +9,8 @@ namespace EcclesiaCast.Desktop.Views;
 
 /// <summary>
 /// Brings songs over from another program (ProPresenter, EasyWorship or
-/// Holyrics). What is looked for, what is listed and how it is imported is in
+/// Holyrics) or from PowerPoint presentations, one song each. What is looked
+/// for, what is listed and how it is imported is in
 /// <see cref="SongImportViewModel"/>; this window places the controls and
 /// asks for files and folders.
 /// </summary>
@@ -56,16 +57,22 @@ public sealed partial class SongImportWindow : Window
         CloudWarning.IsVisible = _viewModel.CloudWarningVisible;
         CloudWarningText.Text = _viewModel.CloudWarningText;
 
-        if (_viewModel.IsImporting)
+        // While files are being read or songs imported, nothing can be changed.
+        // Reading presentations ends and gives everything back, so both ways are set.
+        var free = !_viewModel.IsImporting;
+        CancelButton.IsEnabled = free;
+        BrowseButton.IsEnabled = free;
+        ProPresenterChoice.IsEnabled = free;
+        EasyWorshipChoice.IsEnabled = free;
+        HolyricsChoice.IsEnabled = free;
+        PowerPointChoice.IsEnabled = free;
+        HolyricsFiles.IsEnabled = free;
+        PowerPointFiles.IsEnabled = free;
+        LibrariesList.IsEnabled = free;
+        Progress.IsVisible = !free;
+        ProgressText.IsVisible = !free;
+        if (!free)
         {
-            CancelButton.IsEnabled = false;
-            BrowseButton.IsEnabled = false;
-            ProPresenterChoice.IsEnabled = false;
-            EasyWorshipChoice.IsEnabled = false;
-            HolyricsChoice.IsEnabled = false;
-            HolyricsFiles.IsEnabled = false;
-            Progress.IsVisible = true;
-            ProgressText.IsVisible = true;
             ProgressText.Text = _viewModel.ProgressText;
             Progress.IsIndeterminate = _viewModel.ProgressIndeterminate;
             Progress.Maximum = _viewModel.ProgressMaximum;
@@ -75,6 +82,9 @@ public sealed partial class SongImportWindow : Window
 
     /// <summary>Opens on the Holyrics choice (the Importar canciones tutorial shows its «Abrir archivos…»).</summary>
     public void ChooseHolyrics() => HolyricsChoice.IsChecked = true;
+
+    /// <summary>Opens on the PowerPoint choice (the menu entry for presentations, and the tutorial).</summary>
+    public void ChoosePowerPoint() => PowerPointChoice.IsChecked = true;
 
     private void DiscoverAll()
     {
@@ -87,7 +97,8 @@ public sealed partial class SongImportWindow : Window
     {
         SongImportSource.ProPresenter => ProPresenterChoice,
         SongImportSource.EasyWorship => EasyWorshipChoice,
-        _ => HolyricsChoice,
+        SongImportSource.Holyrics => HolyricsChoice,
+        _ => PowerPointChoice,
     };
 
     private void ShowLabels()
@@ -95,6 +106,7 @@ public sealed partial class SongImportWindow : Window
         ProPresenterChoice.Content = _viewModel.ChoiceLabel(SongImportSource.ProPresenter);
         EasyWorshipChoice.Content = _viewModel.ChoiceLabel(SongImportSource.EasyWorship);
         HolyricsChoice.Content = _viewModel.ChoiceLabel(SongImportSource.Holyrics);
+        PowerPointChoice.Content = _viewModel.ChoiceLabel(SongImportSource.PowerPoint);
     }
 
     private void Source_Checked(object? sender, RoutedEventArgs e)
@@ -104,6 +116,7 @@ public sealed partial class SongImportWindow : Window
 
         _viewModel.SelectSource(ReferenceEquals(sender, EasyWorshipChoice) ? SongImportSource.EasyWorship
             : ReferenceEquals(sender, HolyricsChoice) ? SongImportSource.Holyrics
+            : ReferenceEquals(sender, PowerPointChoice) ? SongImportSource.PowerPoint
             : SongImportSource.ProPresenter);
         ShowList();
     }
@@ -116,8 +129,27 @@ public sealed partial class SongImportWindow : Window
 
         ListTitle.Text = _viewModel.ListTitle;
         HolyricsPanel.IsVisible = _viewModel.IsHolyrics;
-        BrowseButton.IsVisible = !_viewModel.IsHolyrics;
+        PowerPointPanel.IsVisible = _viewModel.IsPowerPoint;
+        BrowseButton.IsVisible = !_viewModel.IsFromFiles;
         ShowState();
+    }
+
+    /// <summary>PowerPoint: the operator picks the presentations, one song each.</summary>
+    private async void PowerPointFiles_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_viewModel.IsImporting || _dialogs.OpenFiles(SongImportViewModel.PowerPointFilesRequest()) is not { } files)
+            return;
+
+        await _viewModel.ReadPowerPointFilesAsync(files);
+        ShowLabels();
+        ShowList();
+    }
+
+    /// <summary>The 👁 of a song read from a presentation: how it came out.</summary>
+    private void Preview_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Control { DataContext: SongLibraryRow { Preview: { } song } row })
+            _ = new SongPreviewWindow(song, row.Detail).ShowDialog(this);
     }
 
     private void HolyricsFiles_Click(object? sender, RoutedEventArgs e)

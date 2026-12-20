@@ -30,8 +30,10 @@ public static class PowerPointSongReader
             }
             else if (converted is null)
             {
-                songs.Add(new PowerPointSong(path, null,
-                    Textos.Canciones_PowerPoint_SinPowerPoint));
+                // Null where nothing converts at all (the Mac) reads differently from no PowerPoint.
+                songs.Add(new PowerPointSong(path, null, PlatformServices.Decks is null
+                    ? Textos.Canciones_PowerPoint_FormatoViejo
+                    : Textos.Canciones_PowerPoint_SinPowerPoint));
             }
             else if (converted[old.IndexOf(path)] is { } copy)
             {

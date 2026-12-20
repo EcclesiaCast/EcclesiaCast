@@ -45,6 +45,19 @@ public sealed partial class ScreenBenchTests
         DrawWindow(window, "importar-canciones-holyrics", 600 - 39);
     }
 
+    [AvaloniaFact]
+    public void The_song_import_from_powerpoint_is_drawn()
+    {
+        var window = SongImportWindow();
+        window.Opened += (_, _) => Dispatcher.UIThread.Post(window.ChoosePowerPoint);
+        window.Opened += (_, _) => Dispatcher.UIThread.Post(() =>
+        {
+            Assert.True(window.FindControl<Border>("PowerPointPanel")!.IsVisible);
+            Assert.False(window.FindControl<Button>("BrowseButton")!.IsVisible);
+        });
+        DrawWindow(window, "importar-canciones-powerpoint", 600 - 39);
+    }
+
     internal static GlobalSearchWindow SearchWindow() =>
         new(LibrarySamples.SearchHits, LibrarySamples.SearchQuery, new Platform.AvaloniaUiTimerFactory());
 

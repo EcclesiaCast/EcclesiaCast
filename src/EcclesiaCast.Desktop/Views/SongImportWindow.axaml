@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.SongImportWindow"
-        Title="Traer canciones de otro programa"
+        Title="{t:T Canciones.Importar.Titulo}"
         Width="640" Height="600"
         MinWidth="520" MinHeight="480">
     <Window.Resources>
@@ -41,17 +42,19 @@
     </Window.Resources>
 
     <Grid Margin="18" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
-        <TextBlock Grid.Row="0" Text="¿De qué programa querés traer las canciones?"
+        <TextBlock Grid.Row="0" Text="{t:T Canciones.Importar.DeDonde}"
                    FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8"/>
 
-        <StackPanel Name="SourceChoices" Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,14">
+        <WrapPanel Name="SourceChoices" Grid.Row="1" Margin="0,0,0,8">
             <RadioButton Name="ProPresenterChoice" Content="ProPresenter" GroupName="Source"
                          Theme="{StaticResource SourceChoice}" IsCheckedChanged="Source_Checked"/>
             <RadioButton Name="EasyWorshipChoice" Content="EasyWorship" GroupName="Source"
                          Theme="{StaticResource SourceChoice}" IsCheckedChanged="Source_Checked"/>
             <RadioButton Name="HolyricsChoice" Content="Holyrics" GroupName="Source"
                          Theme="{StaticResource SourceChoice}" IsCheckedChanged="Source_Checked"/>
-        </StackPanel>
+            <RadioButton Name="PowerPointChoice" Content="{t:T Canciones.Importar.PowerPoint.Nombre}" GroupName="Source"
+                         Theme="{StaticResource SourceChoice}" IsCheckedChanged="Source_Checked"/>
+        </WrapPanel>
 
         <StackPanel Grid.Row="2">
             <TextBlock Name="HeaderText" Text="Buscando…" FontSize="15" TextWrapping="Wrap"/>
@@ -71,6 +74,21 @@
                     <TextBlock Text="Los archivos .json o .txt que guardaste desde Holyrics."
                                FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
                                VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+
+            <!-- PowerPoint: the operator picks the presentations, one song each. -->
+            <Border Name="PowerPointPanel" IsVisible="False"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                    CornerRadius="4" Padding="12,10" Margin="0,0,0,10">
+                <DockPanel>
+                    <Button Name="PowerPointFiles" DockPanel.Dock="Right" Content="{t:T Canciones.Importar.PowerPoint.Abrir}"
+                            FontSize="12" Padding="14,4" Margin="8,0,0,0" VerticalAlignment="Center"
+                            Theme="{StaticResource DarkButton}" Click="PowerPointFiles_Click"
+                            ToolTip.Tip="{t:T Canciones.Importar.PowerPoint.AbrirAyuda}"/>
+                    <TextBlock Text="{t:T Canciones.Importar.PowerPoint.Panel}"
+                               FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
                 </DockPanel>
             </Border>
         </StackPanel>
@@ -94,15 +112,24 @@
                     <ItemsControl Name="LibrariesList" Margin="12,0,12,10">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:SongLibraryRow">
-                                <CheckBox IsChecked="{Binding Selected}" Margin="0,5" FontSize="13"
-                                          VerticalContentAlignment="Center">
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Name}" FontSize="13"/>
-                                        <TextBlock Text="{Binding Detail}" FontSize="10"
-                                                   Foreground="{StaticResource MutedBrush}"
-                                                   TextTrimming="CharacterEllipsis"/>
-                                    </StackPanel>
-                                </CheckBox>
+                                <DockPanel Margin="0,5">
+                                    <Button DockPanel.Dock="Right" Content="👁" FontSize="14" Padding="10,2"
+                                            Margin="8,0,0,0" VerticalAlignment="Center"
+                                            Theme="{StaticResource DarkButton}" Click="Preview_Click"
+                                            IsVisible="{Binding HasPreview}"
+                                            ToolTip.Tip="{t:T Canciones.Vista.Ver}"
+                                            AutomationProperties.Name="{t:T Canciones.Vista.Ver}"/>
+                                    <CheckBox IsChecked="{Binding Selected}" IsEnabled="{Binding CanSelect}"
+                                              FontSize="13" VerticalContentAlignment="Center">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontSize="13"/>
+                                            <TextBlock Text="{Binding Detail}" FontSize="10"
+                                                       Foreground="{StaticResource MutedBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       ToolTip.Tip="{Binding Detail}"/>
+                                        </StackPanel>
+                                    </CheckBox>
+                                </DockPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

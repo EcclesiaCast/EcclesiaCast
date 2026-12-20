@@ -97,8 +97,12 @@ video de 1080p y uno de 4K, y conexión a internet.
    «Volver a importar en alta calidad…». Un PDF con contraseña: avisa que hay
    que guardarlo sin ella. Un PDF con un cuadro de texto **escrito encima en
    Vista Previa**: el texto sale en la imagen.
-7. **PowerPoint:** soltar la `.pptx`: avisa enseguida que hay que pasarla a
-   PDF.
+7. **PowerPoint:** soltar la `.pptx` en los medios: avisa enseguida que hay
+   que pasarla a PDF. Canciones → «Importar canciones desde PowerPoint…»: abre
+   la ventana en PowerPoint; elegir dos o tres `.pptx` con letras (una hecha en
+   Keynote y exportada a PowerPoint, si hay): una canción por archivo, el 👁
+   muestra las diapositivas y «Importar» las deja en la lista. Un `.ppt` viejo
+   dice que hay que guardarlo como `.pptx`.
 8. **YouTube (yt-dlp):** pegar el link de un video con 🔗: la primera vez baja
    las herramientas solo (yt-dlp y Deno) y después el video, que se proyecta.
    «Descargar para uso local» y 💾 en una tarjeta de YouTube. En la pestaña
@@ -196,7 +200,7 @@ video de 1080p y uno de 4K, y conexión a internet.
 ## 9. Lo que no se prueba porque todavía no está en la Mac
 
 No se anota como falla (es lo que dice Ayuda → «Qué falta en Mac»):
-PowerPoint sin pasar a PDF, el panel web y 🖼 Imágenes, capturar otra
+proyectar un PowerPoint sin pasar a PDF, el panel web y 🖼 Imágenes, capturar otra
 ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
 buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
 canción, el corrector, y lo que llegó a Windows en la 1.6 (sermones, la

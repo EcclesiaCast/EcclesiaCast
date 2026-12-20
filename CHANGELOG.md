@@ -7,6 +7,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, «Traer canciones» trae también las canciones de presentaciones de PowerPoint
+  (`.pptx`), una por archivo, y con el 👁 se ve cómo quedó cada una antes de importarla. Está
+  en Canciones → «Importar canciones desde PowerPoint…» y en «➕ Agregar». Las del formato
+  viejo (`.ppt`) hay que guardarlas como `.pptx`.
 - En Mac, «🖼 Fondo» → «Color o degradé…» para canciones, sermones y la Biblia: un color liso o
   dos colores con su dirección. Los temas en degradé ahora también se ven en degradé (antes se
   veía sólo el primer color), con los mismos colores en cada lugar que en Windows, también en

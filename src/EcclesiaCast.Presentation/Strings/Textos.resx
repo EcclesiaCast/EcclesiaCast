@@ -485,6 +485,54 @@ Las direcciones separadas siguen funcionando igual. Los sermones tienen la suya 
     <value>Cada presentación es una canción y cada diapositiva, un párrafo. Podés elegir varias a la vez</value>
     <comment>Tooltip of that row.</comment>
   </data>
+  <data name="Menu.Canciones.ImportarPowerPoint" xml:space="preserve">
+    <value>Importar canciones desde PowerPoint…</value>
+    <comment>Row of the «Canciones» menu: the import window on its PowerPoint choice.</comment>
+  </data>
+  <data name="Canciones.Importar.Titulo" xml:space="preserve">
+    <value>Traer canciones</value>
+    <comment>Title of the window that brings songs from another program or from presentations.</comment>
+  </data>
+  <data name="Canciones.Importar.DeDonde" xml:space="preserve">
+    <value>¿De dónde querés traer las canciones?</value>
+    <comment>Question above the choices of that window.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Nombre" xml:space="preserve">
+    <value>PowerPoint</value>
+    <comment>The PowerPoint choice of that window (the program's name).</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Panel" xml:space="preserve">
+    <value>Cada presentación es una canción y cada diapositiva, un párrafo. Se trae la letra, no el diseño.</value>
+    <comment>Explanation beside the button that opens presentations.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Abrir" xml:space="preserve">
+    <value>Abrir archivos…</value>
+    <comment>The button that picks the presentations.</comment>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.AbrirAyuda" xml:space="preserve">
+    <value>Podés elegir varias presentaciones a la vez</value>
+    <comment>Tooltip of that button.</comment>
+  </data>
+  <data name="Canciones.PowerPoint.FormatoViejo" xml:space="preserve">
+    <value>Es del formato viejo (.ppt): guardala como .pptx desde PowerPoint o Keynote</value>
+    <comment>Why an old presentation gave no song where nothing can convert it (the Mac).</comment>
+  </data>
+  <data name="Canciones.Vista.Ver" xml:space="preserve">
+    <value>Ver cómo quedó la canción</value>
+    <comment>Tooltip and name of the 👁 button of a song read from a presentation.</comment>
+  </data>
+  <data name="Canciones.Vista.Titulo" xml:space="preserve">
+    <value>Así quedaría la canción</value>
+    <comment>Title of the window that shows that song before importing it.</comment>
+  </data>
+  <data name="Canciones.Vista.Detalle" xml:space="preserve">
+    <value>{0}  ·  {1} diapositiva(s) con texto. Después de importarla la podés corregir con el editor de canciones.</value>
+    <comment>Line under the song's title. {0}: the file's name; {1}: how many slides.</comment>
+  </data>
+  <data name="Canciones.Vista.Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+    <comment>Button that closes that window.</comment>
+  </data>
   <data name="Fondo.ColorODegrade" xml:space="preserve">
     <value>Color o degradé…</value>
     <comment>Row of the background menus (song, Bible): a plain colour or a gradient as the own background.</comment>
@@ -1366,10 +1414,10 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Lo que llegó a Windows en la 1.6</value>
   </data>
   <data name="Falta.PowerPoint.Titulo" xml:space="preserve">
-    <value>PowerPoint</value>
+    <value>Proyectar PowerPoint</value>
   </data>
   <data name="Falta.PowerPoint.Detalle" xml:space="preserve">
-    <value>No se abren archivos .pptx ni se importan canciones desde PowerPoint. Para proyectar una presentación, exportala a PDF (Archivo → Exportar → PDF) y cargá el PDF.</value>
+    <value>No se proyectan archivos .pptx: para mostrar una presentación, exportala a PDF (Archivo → Exportar → PDF) y cargá el PDF. Las canciones sí se traen desde .pptx (Canciones → Importar canciones desde PowerPoint…); las del formato viejo (.ppt) hay que guardarlas como .pptx.</value>
   </data>
   <data name="Falta.Web.Titulo" xml:space="preserve">
     <value>Páginas web</value>

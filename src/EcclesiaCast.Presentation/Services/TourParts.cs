@@ -40,8 +40,6 @@ public static class TourParts
         ["MediaWebButton"] = Feature.WebPanel,
         ["MediaImagesButton"] = Feature.WebPanel,
         ["MediaWindowButton"] = Feature.WindowCapture,
-        // The PowerPoint choice of «Importar canciones» is not in the Mac's window yet.
-        ["PowerPointFiles"] = Feature.PowerPoint,
         ["PreviewFirstCheck"] = Feature.PreviewBeforeProject,
         ["MediaStreamCheck"] = Feature.StreamBoxes,
         ["OverlayStreamBox"] = Feature.StreamBoxes,
@@ -121,7 +119,7 @@ public static class TourParts
     {
         ArgumentNullException.ThrowIfNull(steps);
         ArgumentNullException.ThrowIfNull(platform);
-        // What a step lights inside the window it opens counts too (PowerPointFiles).
+        // What a step lights inside the window it opens counts too.
         return ForSystem([.. steps.Where(step => ElementsOf(step).Append(step.Highlight).OfType<string>()
             .All(element => NeededFeature(element) is not { } feature || platform.IsAvailable(feature)))], platform.System);
     }

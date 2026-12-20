@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        xmlns:songs="using:EcclesiaCast.Core.Songs"
+        x:Class="EcclesiaCast.Desktop.Views.SongPreviewWindow"
+        Title="{t:T Canciones.Vista.Titulo}"
+        Width="480" Height="580" MinWidth="360" MinHeight="320"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="18">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <TextBlock Name="TitleText" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock Name="DetailText" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                       TextWrapping="Wrap" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <Button Name="CloseButton" DockPanel.Dock="Bottom" Content="{t:T Canciones.Vista.Cerrar}" Padding="24,8"
+                Margin="0,12,0,0" HorizontalAlignment="Right" Theme="{StaticResource DarkButton}"
+                IsCancel="True" IsDefault="True" Click="Close_Click"/>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl Name="SlidesList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="songs:SongSection">
+                        <Border Background="{StaticResource SurfaceBrush}"
+                                BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                                CornerRadius="4" Padding="12,8" Margin="0,0,8,8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Label}" FontSize="10" FontWeight="SemiBold"
+                                           Foreground="{StaticResource FaintBrush}" Margin="0,0,0,4"/>
+                                <TextBlock Text="{Binding Text}" FontSize="13"
+                                           TextAlignment="Center" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

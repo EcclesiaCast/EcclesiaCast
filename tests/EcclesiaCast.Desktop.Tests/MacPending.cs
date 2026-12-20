@@ -13,10 +13,6 @@ internal static class MacPending
     /// <summary>Whole texts (short ones), and the start of the long ones.</summary>
     private static readonly string[] Texts =
     [
-        // Importar canciones: PowerPoint.
-        "Traer canciones", "¿De dónde querés traer las canciones?", "PowerPoint",
-        "Podés elegir varias presentaciones a la vez",
-        "Cada presentación es una canción y cada diapositiva, un párrafo.", "Ver cómo quedó la canción",
         // Biblia: tarjetas o lectura.
         "Cambiar cómo se ven los versículos", "▦ Tarjetas ⇄", "📖 Lectura ⇄",
         // Herramientas de texto: las placas nuevas.
@@ -47,7 +43,7 @@ internal static class MacPending
         "Diseño del sermón…", "Retocar el diseño del sermón…", "Duplicar", "Eliminar", "Todavía no hay sermones.",
         "Nada con eso.",
         // El menú.
-        "Nueva presentación o sermón…", "Importar canciones desde PowerPoint…",
+        "Nueva presentación o sermón…",
         "Multivista (público, escenario y OBS)…", "La Biblia en su propia sección", "Libros de la Biblia con colores",
         "Ocultar la grilla de Versículos con la lectura abierta",
     ];

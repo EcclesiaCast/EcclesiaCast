@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Threading;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Songs.Web;
 using EcclesiaCast.Core.Ui;
@@ -46,8 +47,12 @@ public sealed class TutorialWindows(
                 return SongImport();
             case TourActions.SongImportHolyrics:
                 var import = SongImport();
-                import.Opened += (_, _) => import.ChooseHolyrics();
+                import.Opened += (_, _) => Dispatcher.UIThread.Post(import.ChooseHolyrics);
                 return import;
+            case TourActions.SongImportPowerPoint:
+                var presentations = SongImport();
+                presentations.Opened += (_, _) => Dispatcher.UIThread.Post(presentations.ChoosePowerPoint);
+                return presentations;
             case TourActions.Broadcast when main.RemoteForTutorial() is { } server:
                 return new BroadcastWindow(
                     new BroadcastPagesViewModel(server, main.KeepObsPin, clipboard, platform.System) { Settings = settings },
