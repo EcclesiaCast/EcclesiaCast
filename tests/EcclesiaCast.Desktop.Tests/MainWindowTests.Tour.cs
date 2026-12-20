@@ -119,6 +119,12 @@ public sealed partial class MainWindowTests
         }
 
         Assert.Empty(missing.Distinct());
+
+        // The boxes that are in this window have their steps.
+        var lit = TourParts.StepsHere([.. steps], mac).SelectMany(TourParts.ElementsOf).ToHashSet();
+        Assert.Contains("PreviewFirstCheck", lit);
+        Assert.Contains("MediaStreamCheck", lit);
+        Assert.Contains("OverlayStreamBox", lit);
     }
 
     [AvaloniaFact]
