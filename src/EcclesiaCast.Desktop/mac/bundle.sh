@@ -92,14 +92,20 @@ echo "== Firmando las piezas nativas"
 count=0
 while IFS= read -r -d '' f; do
   if file -b "$f" | grep -q 'Mach-O'; then
-    codesign --force --sign - "$f"
+    # Some files of .NET come signed by Microsoft with a date codesign does not
+    # accept («timestamps differ by 182 seconds», libclrgc.dylib, 19/12/2026):
+    # there the old signature goes first.
+    if ! codesign --force --timestamp=none --sign - "$f"; then
+      codesign --remove-signature "$f"
+      codesign --force --timestamp=none --sign - "$f"
+    fi
     count=$((count + 1))
   fi
 done < <(find "$APP/Contents/MacOS" -type f ! -name "$EXE" -print0)
 echo "Firmadas: $count"
 
 echo "== Firmando el paquete"
-codesign --force --deep --sign - "$APP"
+codesign --force --deep --timestamp=none --sign - "$APP"
 
 codesign --verify --deep --strict --verbose=2 "$APP"
 
