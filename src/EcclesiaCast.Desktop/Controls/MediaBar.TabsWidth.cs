@@ -29,8 +29,10 @@ public sealed partial class MediaBar
 
     private void AttachTabsSplitter()
     {
+        // The distance is from where the border is drawn, so it goes on top of the width
+        // drawn: two moves before the next drawing would otherwise count twice.
         MediaTabsSplitter.DragDelta += (_, e) =>
-            MediaTabsPanel.Width = Math.Clamp(MediaTabsPanel.Width + e.Vector.X, TabsMinWidth, TabsMaxWidth);
+            MediaTabsPanel.Width = Math.Clamp(MediaTabsPanel.Bounds.Width + e.Vector.X, TabsMinWidth, TabsMaxWidth);
         MediaTabsSplitter.DragCompleted += (_, _) => SaveTabsWidth();
         // The thumb keeps the press for itself, so no DoubleTapped ever comes: the second press is counted here.
         MediaTabsSplitter.AddHandler(PointerPressedEvent, (_, e) =>

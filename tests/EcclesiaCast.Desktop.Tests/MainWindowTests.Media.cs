@@ -58,6 +58,22 @@ public sealed partial class MainWindowTests
         Assert.Equal(178, tabs.Width);
         Assert.Equal("178", open.Settings.Get("layout.media.tabs.width"));
 
+        // With the mouse, in several moves, the border stays under the pointer.
+        ScreenBenchTests.Settle();
+        var grip = border.TranslatePoint(new Point(border.Bounds.Width / 2, 20), open.Window)!.Value;
+        open.Window.MouseDown(grip, MouseButton.Left);
+        foreach (var moved in new[] { 10, 25, 40 })
+            open.Window.MouseMove(grip + new Point(moved, 0), RawInputModifiers.LeftMouseButton);
+        open.Window.MouseUp(grip + new Point(40, 0), MouseButton.Left);
+        Assert.Equal(218, tabs.Width);
+        Assert.Equal("218", open.Settings.Get("layout.media.tabs.width"));
+
+        // Two moves before anything is drawn again do not count twice.
+        ScreenBenchTests.Settle();
+        Drag(10);
+        Drag(20);
+        Assert.Equal(238, tabs.Width);
+
         // Neither thinner nor wider than it can be.
         Drag(-500);
         Assert.Equal(70, tabs.Width);
