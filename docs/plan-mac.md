@@ -1149,3 +1149,13 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - La búsqueda de canciones de Mac sí consulta el himnario, también por número: la ayuda lo dice.
   Lo único que no promete es buscar por una frase (falta el navegador de adentro).
 - `WebVideoPreview` de Windows tiene el mismo tope de tamaño que el de Mac (4096 por lado).
+
+**Revisión de la 28d (19/12/2026), lo decidido:**
+
+- Avalonia no avisa que una tecla se repite: la ventana recuerda que Enter está apretado
+  (`IsEnterHeld`, antes que nada en `OnWindowKey`). Una pulsación proyecta una sola vez, y la
+  repetición nunca proyecta lo que esa misma pulsación marcó.
+- El PREVIEW en «Transmisión» no existe en Mac: `MainWindow.Attach` lo apaga si vino de una
+  biblioteca de Windows. Al portar esa vista, se saca ese renglón.
+- El borde de las pestañas suma el arrastre al ancho dibujado (`Bounds`), no al pedido.
+- Brillo y transiciones de una pestaña siguen sin ofrecerse; «Configurar…» los guarda como vinieron.

@@ -10,6 +10,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En Mac, «Ver antes de proyectar» (en el menú Proyección y abajo de las diapositivas), como en
   Windows: un clic muestra en PREVIEW y el doble clic o Enter proyecta, también con los fondos y
   videos de la barra de medios y con los versículos. Si el PREVIEW no está a la vista, lo pregunta.
+  Dejar apretado Enter no proyecta lo que recién se marcó.
+- En Mac, una biblioteca traída de Windows con el PREVIEW en «Transmisión» lo abre en «Siguiente»
+  (esa vista todavía no está en Mac, y el botón «Escenario» no respondía).
+- En Mac, los tutoriales muestran también los pasos de las casillas 📡, que se salteaban.
 - En Mac, las pestañas de medios se ensanchan arrastrando su borde; queda guardado y el doble
   clic vuelve al ancho de siempre.
 - En Mac, «Traer canciones» trae también las canciones de presentaciones de PowerPoint
