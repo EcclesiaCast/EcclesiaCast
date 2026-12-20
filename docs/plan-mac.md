@@ -1123,7 +1123,9 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - ~~Importar PowerPoint en «Traer canciones» (opción y 👁; `SongPreviewWindow`)~~ (tanda 28d;
   lee `.pptx`; los `.ppt` piden guardarse como `.pptx`, y proyectar una presentación sigue
   pidiendo PDF).
-- Pestaña de medios: transición, duración y brillo en su ventana; ancho de las pestañas. **C**
+- Pestaña de medios: transición, duración y brillo en su ventana. **C** ~~Ancho de las
+  pestañas~~ (tanda 28d). Lo otro queda: la salida de Mac todavía no dibuja el brillo ni las
+  transiciones entre medios (ver «Lo que dibuja la salida»), así que no se ofrece.
 - Placas: los 8 diseños nuevos (dibujo de `NamePlateArt`, 565 líneas, y su diseñador),
   etiqueta, enlace QR, «sólo en la transmisión» por placa, editar y ordenar. **G**
 - Ventana principal: barra de arriba compacta, alto propio de LIVE y PREVIEW, menú con

@@ -182,7 +182,7 @@
         <!-- ── Pestañas por categoría, apiladas a la izquierda ──
              Una lista en vez de una fila: entran más nombres, y se lee cuál
              está elegida de un vistazo. -->
-        <DockPanel DockPanel.Dock="Left" Width="118" Margin="10,2,0,6">
+        <DockPanel Name="MediaTabsPanel" DockPanel.Dock="Left" Width="118" Margin="10,2,0,6">
             <!-- Tamaño de los medios: abajo de las pestañas (⌘ + rueda también) -->
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
                 <PathIcon Data="{StaticResource SearchSign}" Width="11" Height="11"
@@ -249,6 +249,35 @@
                 </ListBox.ItemTemplate>
             </ListBox>
         </DockPanel>
+
+        <!-- El borde de las pestañas: se arrastra para ensancharlas. Queda guardado;
+             doble clic vuelve al ancho de siempre (MediaBar.TabsWidth.cs). -->
+        <Thumb Name="MediaTabsSplitter" DockPanel.Dock="Left" Width="6" Margin="0,2,0,6"
+               Cursor="SizeWestEast"
+               AutomationProperties.Name="{t:T Medios.Pestanas.Ancho}"
+               ToolTip.Tip="{t:T Medios.Pestanas.AnchoAyuda}">
+            <Thumb.Styles>
+                <Style Selector="Thumb#MediaTabsSplitter /template/ Border.line">
+                    <Setter Property="Width" Value="1"/>
+                    <Setter Property="Background" Value="{StaticResource LineBrush}"/>
+                </Style>
+                <Style Selector="Thumb#MediaTabsSplitter:pointerover /template/ Border.line">
+                    <Setter Property="Width" Value="2"/>
+                    <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                </Style>
+                <Style Selector="Thumb#MediaTabsSplitter:pressed /template/ Border.line">
+                    <Setter Property="Width" Value="2"/>
+                    <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                </Style>
+            </Thumb.Styles>
+            <Thumb.Template>
+                <ControlTemplate>
+                    <Border Background="Transparent">
+                        <Border Classes="line" HorizontalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Thumb.Template>
+        </Thumb>
 
         <Panel>
             <!-- El 📥 dibujado, como en el botón. En una fila y no dentro del

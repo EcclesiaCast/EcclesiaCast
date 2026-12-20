@@ -237,6 +237,7 @@ public sealed partial class MainWindow : Window
 
         _layout.RestoreSizes(settings);
         RestoreLayoutOptions();
+        MediaBody.AttachTabsWidth(settings);
 
         if (settings.ReadWindow() is { } bounds)
         {

@@ -7,6 +7,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, las pestañas de medios se ensanchan arrastrando su borde; queda guardado y el doble
+  clic vuelve al ancho de siempre.
 - En Mac, «Traer canciones» trae también las canciones de presentaciones de PowerPoint
   (`.pptx`), una por archivo, y con el 👁 se ve cómo quedó cada una antes de importarla. Está
   en Canciones → «Importar canciones desde PowerPoint…» y en «➕ Agregar». Las del formato

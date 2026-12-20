@@ -41,6 +41,7 @@ public sealed partial class MediaBar : UserControl
         // The right button, or the menu key, on a card or on a tab.
         MediaCards.AddHandler(ContextRequestedEvent, OnCardMenu);
         MediaTabsList.AddHandler(ContextRequestedEvent, OnTabMenu);
+        AttachTabsSplitter();
         // A card that appears (the bar is filled again after almost every
         // change) takes its state and its fill picture.
         MediaCards.ContainerPrepared += (_, e) =>

@@ -33,7 +33,6 @@ internal static class MacPending
         "Brillo",
         "Brillo de los medios de la pestaña", "Oscurece (menos) o aclara (más) el medio",
         "Volver al brillo de siempre (0)", "Carrusel: con un clic en un medio",
-        "Ancho de las pestañas de medios", "Arrastrá para cambiar el ancho de las pestañas.",
         // La pestaña de la cuenta regresiva: los estilos, y la ayuda de su ventana (en Mac tiene menos).
         "Estilo", "Estilo de la cuenta regresiva",
         "La ventana completa: vista previa, videos y fondos, letra y color",

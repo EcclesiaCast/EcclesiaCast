@@ -39,6 +39,45 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
+    public void The_width_of_the_media_tabs_is_dragged_kept_and_given_back_with_a_double_click()
+    {
+        using var open = WithMediaBar();
+        var tabs = InBar<DockPanel>(open, "MediaTabsPanel");
+        var border = InBar<Avalonia.Controls.Primitives.Thumb>(open, "MediaTabsSplitter");
+
+        void Drag(double by)
+        {
+            border.RaiseEvent(new VectorEventArgs
+            {
+                RoutedEvent = Avalonia.Controls.Primitives.Thumb.DragDeltaEvent, Vector = new Vector(by, 0),
+            });
+            border.RaiseEvent(new VectorEventArgs { RoutedEvent = Avalonia.Controls.Primitives.Thumb.DragCompletedEvent });
+        }
+
+        Drag(60);
+        Assert.Equal(178, tabs.Width);
+        Assert.Equal("178", open.Settings.Get("layout.media.tabs.width"));
+
+        // Neither thinner nor wider than it can be.
+        Drag(-500);
+        Assert.Equal(70, tabs.Width);
+        Drag(1000);
+        Assert.Equal(360, tabs.Width);
+
+        // The double click, with the mouse on the border itself.
+        ScreenBenchTests.Settle();
+        var at = border.TranslatePoint(new Point(border.Bounds.Width / 2, border.Bounds.Height / 2), open.Window)!.Value;
+        for (var click = 0; click < 2; click++)
+        {
+            open.Window.MouseDown(at, MouseButton.Left);
+            open.Window.MouseUp(at, MouseButton.Left);
+        }
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(118, tabs.Width);
+        Assert.Equal(string.Empty, open.Settings.Get("layout.media.tabs.width"));
+    }
+
+    [AvaloniaFact]
     public void On_the_Mac_the_bar_has_no_YouTube_web_pictures_or_window_buttons_but_has_the_link()
     {
         using var open = WithMediaBar(new AvaloniaPlatformInfo());

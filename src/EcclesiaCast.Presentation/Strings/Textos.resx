@@ -533,6 +533,14 @@ Las direcciones separadas siguen funcionando igual. Los sermones tienen la suya 
     <value>Cerrar</value>
     <comment>Button that closes that window.</comment>
   </data>
+  <data name="Medios.Pestanas.Ancho" xml:space="preserve">
+    <value>Ancho de las pestañas de medios</value>
+    <comment>Name of the border that is dragged to widen the list of media tabs.</comment>
+  </data>
+  <data name="Medios.Pestanas.AnchoAyuda" xml:space="preserve">
+    <value>Arrastrá para cambiar el ancho de las pestañas. Doble clic: el de siempre.</value>
+    <comment>Tooltip of that border.</comment>
+  </data>
   <data name="Fondo.ColorODegrade" xml:space="preserve">
     <value>Color o degradé…</value>
     <comment>Row of the background menus (song, Bible): a plain colour or a gradient as the own background.</comment>
@@ -1525,7 +1533,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>La ventana principal</value>
   </data>
   <data name="Falta.Ventana.Detalle" xml:space="preserve">
-    <value>No se puede achicar la barra de arriba, darle a LIVE y PREVIEW su propio alto ni cambiar el ancho de las pestañas de medios.</value>
+    <value>No se puede achicar la barra de arriba ni darle a LIVE y PREVIEW su propio alto.</value>
   </data>
   <data name="Falta.Detalles.Titulo" xml:space="preserve">
     <value>Detalles</value>

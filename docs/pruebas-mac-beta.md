@@ -89,7 +89,9 @@ video de 1080p y uno de 4K, y conexión a internet.
    ⇧⌘G; ⇧⌘Z rehace; ⌘ + rueda cambia el tamaño.
 5. Medios: soltar imágenes y videos **desde el Finder** sobre la barra (se
    marca el borde) y audios sobre la lista de Música; ⌘ + borrar quita una
-   tarjeta y un audio; ⌘ + rueda cambia el tamaño de las tarjetas.
+   tarjeta y un audio; ⌘ + rueda cambia el tamaño de las tarjetas. Arrastrar
+   el borde derecho de las pestañas: se ensanchan y afinan sin saltos; al
+   cerrar y abrir queda igual; doble clic vuelve al ancho de siempre.
 6. **PDF:** el de 20 páginas, uno con una página acostada y uno con fotos.
    Pregunta en qué pestaña van; entra cada página como imagen, nítida,
    derecha y con los colores de Vista Previa. Anotar cuánto tarda el de 20

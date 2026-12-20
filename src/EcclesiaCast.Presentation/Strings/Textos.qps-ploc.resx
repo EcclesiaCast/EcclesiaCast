@@ -396,6 +396,12 @@
   <data name="Canciones.Vista.Cerrar" xml:space="preserve">
     <value>[Çëŕŕãŕ ~~]</value>
   </data>
+  <data name="Medios.Pestanas.Ancho" xml:space="preserve">
+    <value>[Ãñçĥõ đë ľãš pëšţãñãš đë mëđïõš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestanas.AnchoAyuda" xml:space="preserve">
+    <value>[Ãŕŕãšţŕá pãŕã çãmƀïãŕ ëľ ãñçĥõ đë ľãš pëšţãñãš. Đõƀľë çľïç: ëľ đë šïëmpŕë. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Fondo.ColorODegrade" xml:space="preserve">
     <value>[Çõľõŕ õ đëĝŕãđé… ~~~~~]</value>
   </data>
@@ -1229,7 +1235,7 @@
     <value>[Ľã vëñţãñã pŕïñçïpãľ ~~~~~~]</value>
   </data>
   <data name="Falta.Ventana.Detalle" xml:space="preserve">
-    <value>[Ñõ šë püëđë ãçĥïçãŕ ľã ƀãŕŕã đë ãŕŕïƀã, đãŕľë ã ĽÏVË ý PŔËVÏËŴ šü pŕõpïõ ãľţõ ñï çãmƀïãŕ ëľ ãñçĥõ đë ľãš pëšţãñãš đë mëđïõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñõ šë püëđë ãçĥïçãŕ ľã ƀãŕŕã đë ãŕŕïƀã ñï đãŕľë ã ĽÏVË ý PŔËVÏËŴ šü pŕõpïõ ãľţõ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Detalles.Titulo" xml:space="preserve">
     <value>[Đëţãľľëš ~~~]</value>
