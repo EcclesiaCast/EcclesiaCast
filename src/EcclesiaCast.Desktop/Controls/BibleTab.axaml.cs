@@ -38,6 +38,8 @@ public sealed partial class BibleTab : UserControl
 
         // The row takes the press, and the list Enter, before a handler on the way back would see them.
         HistoryListBox.AddHandler(PointerPressedEvent, OnHistoryPressed, RoutingStrategies.Tunnel);
+        // «Ver antes de proyectar»: the double click on a verse button projects it.
+        ChaptersAndVerses.AddHandler(PointerPressedEvent, OnVersePressed, RoutingStrategies.Tunnel);
         BibleResultsList.AddHandler(PointerPressedEvent, OnResultPressed, RoutingStrategies.Tunnel);
         BibleResultsList.AddHandler(KeyDownEvent, OnResultKey, RoutingStrategies.Tunnel);
 
@@ -216,6 +218,15 @@ public sealed partial class BibleTab : UserControl
     // ── Los resultados por texto ─────────────────────────────────
 
     /// <summary>A double click on a found verse projects it and loads its chapter.</summary>
+    private void OnVersePressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.ClickCount == 2 && e.GetCurrentPoint(ChaptersAndVerses).Properties.IsLeftButtonPressed
+            && (e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Button>().FirstOrDefault()
+                is { DataContext: VerseOption verse }
+            && _vm?.ConfirmVerse(verse) == true)
+            e.Handled = true;
+    }
+
     private void OnResultPressed(object? sender, PointerPressedEventArgs e)
     {
         if (e.ClickCount != 2 || _vm is null || !e.GetCurrentPoint(BibleResultsList).Properties.IsLeftButtonPressed

@@ -110,9 +110,16 @@ video de 1080p y uno de 4K, y conexión a internet.
    «Descargar para uso local» y 💾 en una tarjeta de YouTube. En la pestaña
    Música, sumar el sonido de un video de YouTube y que suene. Anotar cuánto
    tardó la primera vez.
-9. Temas y diseñador de canciones: mover la caja con las flechas; con ⌘ va de
+9. **Ver antes de proyectar:** prenderlo abajo de las diapositivas (y, en
+   otra vuelta, desde Proyección): si PREVIEW está escondido o mostrando el
+   escenario, pregunta. Un clic en una diapositiva y en un versículo sólo lo
+   muestra en PREVIEW; doble clic o Enter lo proyecta (Enter apretado no sigue
+   pasando). Un fondo y un video de la barra: esperan en PREVIEW con su nombre
+   y una ✕; doble clic o proyectar la diapositiva los pone. Las flechas siguen
+   pasando lo que está en pantalla. Al cerrar y abrir queda como estaba.
+10. Temas y diseñador de canciones: mover la caja con las flechas; con ⌘ va de
    a poco. Diseñador del escenario: ⌘ + borrar quita un recuadro.
-10. Mirar con los ojos: los signos de los botones (🗑 ✏ 🎵 📖 🎞 y los demás)
+11. Mirar con los ojos: los signos de los botones (🗑 ✏ 🎵 📖 🎞 y los demás)
     salen de un solo color, no como emoji de Apple; la letra de la interfaz se
     lee bien; las ayudas aparecen y se quedan mientras el mouse está encima.
 11. **Atajos propios** (Ajustes → Atajos): darle ⌘B al cronómetro y F6 (con y
@@ -206,7 +213,7 @@ proyectar un PowerPoint sin pasar a PDF, el panel web y 🖼 Imágenes, capturar
 ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
 buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
 canción, el corrector, y lo que llegó a Windows en la 1.6 (sermones, la
-Biblia en su sección, multivista, ver antes de proyectar, los
+Biblia en su sección, multivista, los
 estilos de la cuenta regresiva, lo nuevo de «Estilos de la transmisión» y de las placas,
 brillo y transiciones nuevas, restaurar en parte y guardar con
 archivos, la barra de arriba compacta).

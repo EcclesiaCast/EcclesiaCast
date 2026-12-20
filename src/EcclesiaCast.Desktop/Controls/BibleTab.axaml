@@ -596,7 +596,7 @@
                                                 Theme="{StaticResource DarkButton}"
                                                 Command="{Binding #BibleGridHost.((vm:MainViewModel)DataContext).SelectVerseCommand}"
                                                 CommandParameter="{Binding}"
-                                                ToolTip.Tip="Proyecta este versículo"/>
+                                                ToolTip.Tip="{Binding #BibleGridHost.((vm:MainViewModel)DataContext).VerseButtonHint}"/>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>

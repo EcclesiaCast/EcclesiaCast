@@ -9,6 +9,7 @@
              xmlns:controls="using:EcclesiaCast.Desktop.Controls"
              xmlns:conv="using:EcclesiaCast.Desktop.Converters"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.SlidesBlock"
              x:DataType="vm:MainViewModel">
     <UserControl.Resources>
@@ -262,6 +263,18 @@
                         <MultiBinding Converter="{x:Static BoolConverters.And}">
                             <Binding Path="!HasSlides"/>
                             <Binding Path="!HasPreviewMedia"/>
+                            <Binding Path="!PreviewBeforeProject"/>
+                        </MultiBinding>
+                    </TextBlock.IsVisible>
+                </TextBlock>
+                <!-- Con «Ver antes de proyectar», un clic no proyecta: se dice así -->
+                <TextBlock Name="SlidesEmptyPreviewFirst" Theme="{StaticResource PlaceholderText}"
+                           Text="{t:T Antes.Vacio}">
+                    <TextBlock.IsVisible>
+                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                            <Binding Path="!HasSlides"/>
+                            <Binding Path="!HasPreviewMedia"/>
+                            <Binding Path="PreviewBeforeProject"/>
                         </MultiBinding>
                     </TextBlock.IsVisible>
                 </TextBlock>
@@ -368,13 +381,19 @@
 
         <!-- Tamaño de las diapositivas: al pie de la grilla. Sólo cambia cómo se
              ven las tarjetas; Ctrl (⌘ en la Mac) + rueda del mouse hace lo mismo. -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="12,0,12,8">
-            <PathIcon Data="{StaticResource SearchSign}" Width="12" Height="12"
-                      Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-            <Slider Name="SlideSizeSlider" Width="110" Minimum="0.6" Maximum="1.8" TickFrequency="0.1"
-                    IsSnapToTickEnabled="True" Value="{Binding SlideCardScale}"
-                    AutomationProperties.Name="Tamaño de las diapositivas"
-                    ToolTip.Tip="{controls:Keys 'Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla.'}"/>
-        </StackPanel>
+        <DockPanel Grid.Row="2" Margin="12,0,12,8" LastChildFill="False">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <PathIcon Data="{StaticResource SearchSign}" Width="12" Height="12"
+                          Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Slider Name="SlideSizeSlider" Width="110" Minimum="0.6" Maximum="1.8" TickFrequency="0.1"
+                        IsSnapToTickEnabled="True" Value="{Binding SlideCardScale}"
+                        AutomationProperties.Name="Tamaño de las diapositivas"
+                        ToolTip.Tip="{controls:Keys 'Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla.'}"/>
+            </StackPanel>
+            <CheckBox Name="PreviewFirstCheck" DockPanel.Dock="Left" Content="{t:T Antes.Casilla}"
+                      FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                      MinHeight="0" IsChecked="{Binding PreviewBeforeProject}" Click="PreviewFirst_Click"
+                      ToolTip.Tip="{t:T Antes.Casilla.Ayuda}"/>
+        </DockPanel>
     </Grid>
 </UserControl>

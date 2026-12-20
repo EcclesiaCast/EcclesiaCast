@@ -26,9 +26,8 @@ internal static class MacPending
         "Editar la placa", "Cargar esta placa arriba para cambiarla", "sólo OBS",
         // La barra de arriba.
         "Achicar la barra de arriba",
-        // Las diapositivas: ver antes de proyectar y los sermones.
-        "Agregar una diapositiva al final (en un sermón", "Elegí una canción o buscá un pasaje bíblico",
-        "Ver antes de proyectar", "Prendido: un clic en una diapositiva sólo la muestra en PREVIEW",
+        // Las diapositivas: los sermones.
+        "Agregar una diapositiva al final (en un sermón",
         // La barra de medios.
         "Brillo",
         "Brillo de los medios de la pestaña", "Oscurece (menos) o aclara (más) el medio",

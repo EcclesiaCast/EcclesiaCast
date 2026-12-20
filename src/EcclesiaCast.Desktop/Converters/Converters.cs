@@ -21,6 +21,7 @@ public static class Converters
     public static readonly IValueConverter IndexIs = new IndexMatchConverter();
     public static readonly IValueConverter NonZero = new NonZeroConverter();
     public static readonly IMultiValueConverter FirstNonNull = new FirstNonNullConverter();
+    public static readonly IMultiValueConverter ChosenOrDefault = new ChosenOrDefaultConverter();
     public static readonly IMultiValueConverter InSet = new InSetConverter();
     public static readonly IValueConverter PathToImage = new PathToImageConverter();
     public static readonly IValueConverter SearchSign = new SearchSignConverter();
@@ -133,6 +134,24 @@ public sealed class FirstNonNullConverter : IMultiValueConverter
 {
     public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture) =>
         values.FirstOrDefault(v => v is not null && v != AvaloniaProperty.UnsetValue && v is not BindingNotification);
+}
+
+/// <summary>
+/// With a first value there, the second; otherwise the third. The PREVIEW's
+/// fill: a media waiting there brings its own (or none), and only without one
+/// the usual fill shows (WPF's ChosenOrDefaultConverter).
+/// </summary>
+public sealed class ChosenOrDefaultConverter : IMultiValueConverter
+{
+    public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture)
+    {
+        object? Value(int index) => index < values.Count
+            && values[index] is { } v && v != AvaloniaProperty.UnsetValue && v is not BindingNotification
+                ? v
+                : null;
+
+        return Value(0) is not null ? Value(1) : Value(2);
+    }
 }
 
 /// <summary>

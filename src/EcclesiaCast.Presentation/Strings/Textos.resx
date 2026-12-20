@@ -541,6 +541,58 @@ Las direcciones separadas siguen funcionando igual. Los sermones tienen la suya 
     <value>Arrastrá para cambiar el ancho de las pestañas. Doble clic: el de siempre.</value>
     <comment>Tooltip of that border.</comment>
   </data>
+  <data name="Antes.Casilla" xml:space="preserve">
+    <value>Ver antes de proyectar</value>
+    <comment>The option «preview before projecting»: menu row, box under the slides, title of its question.</comment>
+  </data>
+  <data name="Antes.Casilla.Ayuda" xml:space="preserve">
+    <value>Prendido: un clic en una diapositiva sólo la muestra en PREVIEW, y se proyecta con doble clic o Enter. Las flechas siguen pasando lo que está en pantalla.</value>
+    <comment>Tooltip of that box.</comment>
+  </data>
+  <data name="Antes.Menu.Ayuda" xml:space="preserve">
+    <value>Un clic en una diapositiva sólo la muestra en PREVIEW; se proyecta con doble clic o Enter.</value>
+    <comment>Tooltip of that menu row.</comment>
+  </data>
+  <data name="Antes.Vacio" xml:space="preserve">
+    <value>Elegí una canción o buscá un pasaje bíblico (ej. "Juan 3:16")
+y sus diapositivas aparecen acá.
+
+Clic en una diapositiva la muestra en PREVIEW · doble clic o Enter la proyecta
+· flechas ←→ navegan en vivo.</value>
+    <comment>The empty grid of slides while the option is on.</comment>
+  </data>
+  <data name="Antes.Dejar" xml:space="preserve">
+    <value>Dejarlo sin poner</value>
+    <comment>Tooltip of the ✕ of a media waiting on the PREVIEW.</comment>
+  </data>
+  <data name="Antes.Dejar.Nombre" xml:space="preserve">
+    <value>Dejar el medio sin poner</value>
+    <comment>Accessible name of that ✕.</comment>
+  </data>
+  <data name="Antes.Pregunta.Unidos" xml:space="preserve">
+    <value>El PREVIEW está escondido: comparte el recuadro con LIVE. ¿Querés mostrarlo? Quedan separados en dos recuadros y se ven a la vez (se vuelve atrás en Ver → Separar el PREVIEW del LIVE).</value>
+    <comment>Asked when the option is turned on with the PREVIEW hidden behind LIVE.</comment>
+  </data>
+  <data name="Antes.Pregunta.Escenario" xml:space="preserve">
+    <value>El PREVIEW está mostrando el escenario, así que no vas a ver las diapositivas antes de proyectarlas. ¿Querés mostrarlas?</value>
+    <comment>The same, with the PREVIEW on the stage screen.</comment>
+  </data>
+  <data name="Antes.Pregunta.Transmision" xml:space="preserve">
+    <value>El PREVIEW está mostrando la transmisión, así que no vas a ver las diapositivas antes de proyectarlas. ¿Querés mostrarlas?</value>
+    <comment>The same, with the PREVIEW on the stream.</comment>
+  </data>
+  <data name="Antes.Pregunta.SiDiapositivas" xml:space="preserve">
+    <value>Sí, mostrar las diapositivas</value>
+    <comment>Answer to that question, when the boxes are apart.</comment>
+  </data>
+  <data name="Antes.Pregunta.SiPreview" xml:space="preserve">
+    <value>Sí, mostrar el PREVIEW</value>
+    <comment>Answer to that question, when PREVIEW and LIVE share the box.</comment>
+  </data>
+  <data name="Antes.Pregunta.No" xml:space="preserve">
+    <value>No, dejarlo como está</value>
+    <comment>The other answer.</comment>
+  </data>
   <data name="Fondo.ColorODegrade" xml:space="preserve">
     <value>Color o degradé…</value>
     <comment>Row of the background menus (song, Bible): a plain colour or a gradient as the own background.</comment>
@@ -1492,12 +1544,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Falta.Multivista.Detalle" xml:space="preserve">
     <value>No se pueden ver juntos, en una ventana, el público, el escenario y OBS.</value>
-  </data>
-  <data name="Falta.VerAntes.Titulo" xml:space="preserve">
-    <value>Ver antes de proyectar</value>
-  </data>
-  <data name="Falta.VerAntes.Detalle" xml:space="preserve">
-    <value>Un clic en una diapositiva la proyecta: no se puede prender la opción de mirarla primero en PREVIEW.</value>
   </data>
   <data name="Falta.Cuenta.Titulo" xml:space="preserve">
     <value>Opciones nuevas de la cuenta regresiva</value>

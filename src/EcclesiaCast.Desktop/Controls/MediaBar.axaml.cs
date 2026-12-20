@@ -135,6 +135,15 @@ public sealed partial class MediaBar : UserControl
         if (CardAt(e.Source) is not { DataContext: MediaItem media })
             return;
 
+        // With «Ver antes de proyectar» on, the double click on the media that waits
+        // on the PREVIEW puts it on (its second click must not choose it again).
+        if (e.ClickCount == 2 && e.KeyModifiers == KeyModifiers.None
+            && e.GetCurrentPoint(MediaCards).Properties.IsLeftButtonPressed && _vm?.ConfirmMedia(media) == true)
+        {
+            e.Handled = true;
+            return;
+        }
+
         _pressModifiers = e.KeyModifiers;
         RememberCardPress(e, media);
     }
@@ -155,7 +164,7 @@ public sealed partial class MediaBar : UserControl
         if (vm.ClickMedia(media,
                 ctrl: (modifiers & CommandModifiers) != 0,
                 shift: modifiers.HasFlag(KeyModifiers.Shift)))
-            vm.ApplyBackgroundCommand.Execute(media);
+            vm.ClickMediaCard(media);
     }
 
     /// <summary>⌘ (Ctrl in Windows) and the wheel over the bar: bigger or smaller cards.</summary>

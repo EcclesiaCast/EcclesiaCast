@@ -125,6 +125,11 @@
         <MenuItem Header="_Proyección">
             <MenuItem Header="Poner en vivo / apagar la salida" Command="{Binding ToggleOutputCommand}"/>
             <Separator/>
+            <MenuItem Header="{t:T Antes.Casilla}" ToggleType="CheckBox"
+                      IsChecked="{Binding PreviewBeforeProject, Mode=TwoWay}"
+                      Tag="{x:Static local:MenuRequest.PreviewFirst}"
+                      ToolTip.Tip="{t:T Antes.Menu.Ayuda}"/>
+            <Separator/>
             <!-- On a Mac the keys are ⌘1 to ⌘4 (without fn, F1 to F4 are brightness and the like) -->
             <MenuItem Header="Black" InputGesture="{OnPlatform F1, macOS=Meta+D1}" Command="{Binding ToggleBlackCommand}"/>
             <MenuItem Header="Clear" InputGesture="{OnPlatform F2, macOS=Meta+D2}" Command="{Binding ToggleClearCommand}"/>

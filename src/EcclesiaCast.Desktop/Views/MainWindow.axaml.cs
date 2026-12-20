@@ -61,6 +61,7 @@ public sealed partial class MainWindow : Window
                 _vm?.LoadCountdownPanel();
         };
         AttachLivePointing();
+        AttachPreviewFirst();
         AttachMediaFileDrop();
         FollowWindowState();
         DataContextChanged += (_, _) => Attach(DataContext as MainViewModel);
@@ -167,6 +168,12 @@ public sealed partial class MainWindow : Window
         // never be one the program already uses, so they go first.
         if (!e.Handled && RunAssignedShortcut(e))
             return;
+
+        if (!e.Handled && e.Key == Key.Enter && _vm is { } waiting && ConfirmPreviewWithEnter(e, waiting))
+        {
+            e.Handled = true;
+            return;
+        }
 
         if (e.Handled || (e.Key != Key.Left && e.Key != Key.Right) || _vm is not { } vm)
             return;

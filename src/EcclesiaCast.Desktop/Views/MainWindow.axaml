@@ -580,18 +580,49 @@
                                 <Panel>
                                     <!-- El próximo texto va sobre el fondo que va a quedar; la
                                          página que sigue en una presentación va primero -->
-                                    <controls:ProjectedView Slide="{Binding PreviewSlide}"
-                                                            FillMedia="{Binding Projection.PreviewBackgroundFill}"
+                                    <controls:ProjectedView Name="PreviewNextView"
+                                                            Slide="{Binding PreviewShownSlide}"
                                                             BackgroundBlur="{Binding Projection.BackgroundBlur}"
                                                             Logo="{Binding Projection.ActiveLogo}"
                                                             IsVisible="{Binding !PreviewIsStage}">
+                                        <!-- Un medio elegido con «Ver antes de proyectar» va primero;
+                                             después la página que sigue en una presentación -->
                                         <controls:ProjectedView.BackgroundMedia>
                                             <MultiBinding Converter="{x:Static conv:Converters.FirstNonNull}">
+                                                <Binding Path="PreviewChosenMedia"/>
                                                 <Binding Path="PreviewPageMedia"/>
                                                 <Binding Path="Projection.PreviewBackground"/>
                                             </MultiBinding>
                                         </controls:ProjectedView.BackgroundMedia>
+                                        <controls:ProjectedView.FillMedia>
+                                            <MultiBinding Converter="{x:Static conv:Converters.ChosenOrDefault}">
+                                                <Binding Path="PreviewChosenMedia"/>
+                                                <Binding Path="PreviewChosenFill"/>
+                                                <Binding Path="Projection.PreviewBackgroundFill"/>
+                                            </MultiBinding>
+                                        </controls:ProjectedView.FillMedia>
                                     </controls:ProjectedView>
+                                    <!-- El medio que espera en PREVIEW, sin poner: qué es y una ✕ para dejarlo -->
+                                    <Border Name="PreviewChosenBand" VerticalAlignment="Bottom" Background="#D90B0D12"
+                                            Padding="8,3">
+                                        <Border.IsVisible>
+                                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                <Binding Path="HasPreviewChosenMedia"/>
+                                                <Binding Path="!PreviewIsStage"/>
+                                            </MultiBinding>
+                                        </Border.IsVisible>
+                                        <DockPanel>
+                                            <Button Name="ForgetPreviewButton" DockPanel.Dock="Right" Content="✕"
+                                                    Padding="6,0" Margin="6,0,0,0" FontSize="11"
+                                                    Theme="{StaticResource DarkButton}"
+                                                    Command="{Binding ForgetPreviewChosenMediaCommand}"
+                                                    ToolTip.Tip="{t:T Antes.Dejar}"
+                                                    AutomationProperties.Name="{t:T Antes.Dejar.Nombre}"/>
+                                            <TextBlock Text="{Binding PreviewChosenMediaText}" Foreground="White" FontSize="11"
+                                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                                       ToolTip.Tip="{Binding PreviewChosenMediaText}"/>
+                                        </DockPanel>
+                                    </Border>
                                     <controls:StageView DataContext="{Binding Projection}"
                                                         Layout="{Binding $parent[Window].((vm:MainViewModel)DataContext).ActiveStageLayout}"
                                                         IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).PreviewIsStage}"/>

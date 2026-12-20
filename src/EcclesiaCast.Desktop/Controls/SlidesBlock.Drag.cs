@@ -46,7 +46,17 @@ public sealed partial class SlidesBlock
 
     private void OnCardPressed(object? sender, PointerPressedEventArgs e)
     {
-        _pressed = e.ClickCount == 1 && e.GetCurrentPoint(SlideGrid).Properties.IsLeftButtonPressed
+        // «Ver antes de proyectar»: the second click of a double click projects.
+        if (e.ClickCount == 2 && e.GetCurrentPoint(SlideGrid).Properties.IsLeftButtonPressed
+            && CardAt(e.Source) is { DataContext: SlideItemViewModel twice }
+            && _vm?.ConfirmSlide(twice) == true)
+        {
+            _pressed = null;
+            e.Handled = true;
+            return;
+        }
+
+        _pressed =e.ClickCount == 1 && e.GetCurrentPoint(SlideGrid).Properties.IsLeftButtonPressed
                    && CardAt(e.Source) is { DataContext: SlideItemViewModel slide } card
                    && _vm?.IsSongSlide(slide) == true
             ? (e, e.GetPosition(SlideGrid), card, slide)

@@ -223,6 +223,7 @@ public sealed class AvaloniaPlatformInfo : IPlatformInfo
     {
         Feature.YouTubeTools => Presentation.Services.HelperTools.Current is not null,
         Feature.Updates => OperatingSystem.IsMacOS(),
+        Feature.PreviewBeforeProject => true,
         _ => false,
     };
 }

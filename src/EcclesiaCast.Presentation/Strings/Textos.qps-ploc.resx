@@ -402,6 +402,46 @@
   <data name="Medios.Pestanas.AnchoAyuda" xml:space="preserve">
     <value>[Ãŕŕãšţŕá pãŕã çãmƀïãŕ ëľ ãñçĥõ đë ľãš pëšţãñãš. Đõƀľë çľïç: ëľ đë šïëmpŕë. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Antes.Casilla" xml:space="preserve">
+    <value>[Vëŕ ãñţëš đë pŕõýëçţãŕ ~~~~~~~]</value>
+  </data>
+  <data name="Antes.Casilla.Ayuda" xml:space="preserve">
+    <value>[Pŕëñđïđõ: üñ çľïç ëñ üñã đïãpõšïţïvã šóľõ ľã müëšţŕã ëñ PŔËVÏËŴ, ý šë pŕõýëçţã çõñ đõƀľë çľïç õ Ëñţëŕ. Ľãš fľëçĥãš šïĝüëñ pãšãñđõ ľõ qüë ëšţá ëñ pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Antes.Menu.Ayuda" xml:space="preserve">
+    <value>[Üñ çľïç ëñ üñã đïãpõšïţïvã šóľõ ľã müëšţŕã ëñ PŔËVÏËŴ; šë pŕõýëçţã çõñ đõƀľë çľïç õ Ëñţëŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Antes.Vacio" xml:space="preserve">
+    <value>[Ëľëĝí üñã çãñçïóñ õ ƀüšçá üñ pãšãjë ƀíƀľïçõ (ëj. &quot;Jüãñ 3:16&quot;)
+ý šüš đïãpõšïţïvãš ãpãŕëçëñ ãçá.
+
+Çľïç ëñ üñã đïãpõšïţïvã ľã müëšţŕã ëñ PŔËVÏËŴ · đõƀľë çľïç õ Ëñţëŕ ľã pŕõýëçţã
+· fľëçĥãš ←→ ñãvëĝãñ ëñ vïvõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Antes.Dejar" xml:space="preserve">
+    <value>[Đëjãŕľõ šïñ põñëŕ ~~~~~~]</value>
+  </data>
+  <data name="Antes.Dejar.Nombre" xml:space="preserve">
+    <value>[Đëjãŕ ëľ mëđïõ šïñ põñëŕ ~~~~~~~~]</value>
+  </data>
+  <data name="Antes.Pregunta.Unidos" xml:space="preserve">
+    <value>[Ëľ PŔËVÏËŴ ëšţá ëšçõñđïđõ: çõmpãŕţë ëľ ŕëçüãđŕõ çõñ ĽÏVË. ¿Qüëŕéš mõšţŕãŕľõ? Qüëđãñ šëpãŕãđõš ëñ đõš ŕëçüãđŕõš ý šë vëñ ã ľã vëž (šë vüëľvë ãţŕáš ëñ Vëŕ → Šëpãŕãŕ ëľ PŔËVÏËŴ đëľ ĽÏVË). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Antes.Pregunta.Escenario" xml:space="preserve">
+    <value>[Ëľ PŔËVÏËŴ ëšţá mõšţŕãñđõ ëľ ëšçëñãŕïõ, ãší qüë ñõ vãš ã vëŕ ľãš đïãpõšïţïvãš ãñţëš đë pŕõýëçţãŕľãš. ¿Qüëŕéš mõšţŕãŕľãš? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Antes.Pregunta.Transmision" xml:space="preserve">
+    <value>[Ëľ PŔËVÏËŴ ëšţá mõšţŕãñđõ ľã ţŕãñšmïšïóñ, ãší qüë ñõ vãš ã vëŕ ľãš đïãpõšïţïvãš ãñţëš đë pŕõýëçţãŕľãš. ¿Qüëŕéš mõšţŕãŕľãš? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Antes.Pregunta.SiDiapositivas" xml:space="preserve">
+    <value>[Ší, mõšţŕãŕ ľãš đïãpõšïţïvãš ~~~~~~~~~]</value>
+  </data>
+  <data name="Antes.Pregunta.SiPreview" xml:space="preserve">
+    <value>[Ší, mõšţŕãŕ ëľ PŔËVÏËŴ ~~~~~~~]</value>
+  </data>
+  <data name="Antes.Pregunta.No" xml:space="preserve">
+    <value>[Ñõ, đëjãŕľõ çõmõ ëšţá ~~~~~~~]</value>
+  </data>
   <data name="Fondo.ColorODegrade" xml:space="preserve">
     <value>[Çõľõŕ õ đëĝŕãđé… ~~~~~]</value>
   </data>
@@ -1194,12 +1234,6 @@
   </data>
   <data name="Falta.Multivista.Detalle" xml:space="preserve">
     <value>[Ñõ šë püëđëñ vëŕ jüñţõš, ëñ üñã vëñţãñã, ëľ púƀľïçõ, ëľ ëšçëñãŕïõ ý ÕƁŠ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.VerAntes.Titulo" xml:space="preserve">
-    <value>[Vëŕ ãñţëš đë pŕõýëçţãŕ ~~~~~~~]</value>
-  </data>
-  <data name="Falta.VerAntes.Detalle" xml:space="preserve">
-    <value>[Üñ çľïç ëñ üñã đïãpõšïţïvã ľã pŕõýëçţã: ñõ šë püëđë pŕëñđëŕ ľã õpçïóñ đë mïŕãŕľã pŕïmëŕõ ëñ PŔËVÏËŴ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Cuenta.Titulo" xml:space="preserve">
     <value>[Õpçïõñëš ñüëvãš đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~~~]</value>

@@ -57,6 +57,9 @@ public sealed partial class MainWindow
             case MenuRequest.RestartSound:
                 _vm?.RestartSound();
                 break;
+            case MenuRequest.PreviewFirst:
+                AskToShowPreview();
+                break;
             case MenuRequest.Transitions:
                 _dialogs?.ShowTransitions();
                 break;

@@ -30,6 +30,7 @@ public enum MenuRequest
     AdvancedMode,
     ResetLayout,
     Transitions,
+    PreviewFirst,
     Listening,
     HelpMenuOpening,
     WelcomeTour,

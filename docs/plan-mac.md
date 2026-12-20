@@ -1113,7 +1113,7 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - Multivista. **M**
 - ~~Pestaña Cuenta regresiva de las herramientas~~ (tanda 28b; sin la lista «Estilo»). De paso,
   `SlideView` de Mac respeta «Sólo en la transmisión» (antes la mostraba en el proyector).
-- Ver antes de proyectar (casilla, PREVIEW con medios en espera). **M**
+- ~~Ver antes de proyectar (casilla, PREVIEW con medios en espera)~~ (tanda 28d).
 - ~~Casillas 📡 (texto rápido, aviso, pestaña de medios, también en «Configurar…») y «Qué sale
   en esta dirección»~~ (tanda 28b).
 - ~~Ajustes → Atajos y el nombre de la iglesia~~ (tanda 28b; en Mac ⌘ hace de Ctrl y las teclas

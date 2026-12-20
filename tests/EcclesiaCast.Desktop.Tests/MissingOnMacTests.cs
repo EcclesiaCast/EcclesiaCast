@@ -19,7 +19,6 @@ public sealed class MissingOnMacTests
         ["Sermones"] = "Sermones",
         ["Biblia"] = "📖 Lectura ⇄",
         ["Multivista"] = "Multivista (público, escenario y OBS)…",
-        ["VerAntes"] = "Ver antes de proyectar",
         ["Cuenta"] = "Estilo de la cuenta regresiva",
         ["Placas"] = "Enlace QR",
         ["Medios"] = "Brillo",

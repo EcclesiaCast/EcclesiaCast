@@ -28,6 +28,11 @@ public sealed partial class SlidesBlock : UserControl
     // Dragging a slide to another place is in SlidesBlock.Drag.cs.
     private MainViewModel? _vm;
 
+    /// <summary>The box «Ver antes de proyectar» was clicked: the window asks about the PREVIEW.</summary>
+    public event EventHandler? PreviewFirstClicked;
+
+    private void PreviewFirst_Click(object? sender, RoutedEventArgs e) => PreviewFirstClicked?.Invoke(this, EventArgs.Empty);
+
     public SlidesBlock()
     {
         InitializeComponent();
