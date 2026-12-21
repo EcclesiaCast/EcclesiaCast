@@ -57,6 +57,30 @@ public static class SlidePlaces
     }
 
     /// <summary>
+    /// The gap among the blocks that matches the gap before the card at
+    /// <paramref name="cardGap"/> of the grid (0 = first card, the number of
+    /// cards = after the last). The grid may have more cards than blocks: a
+    /// long block is cut into several cards, and the title and end slides
+    /// (<paramref name="cardSections"/> 0) are no block at all. The gap falls
+    /// after every block that has a card before it.
+    /// </summary>
+    public static int BlockGap(IReadOnlyList<int> cardSections, int cardGap)
+    {
+        var gap = 0;
+        var last = 0;
+        for (var i = 0; i < Math.Min(cardGap, cardSections.Count); i++)
+        {
+            var id = cardSections[i];
+            if (id == 0 || id == last)
+                continue;
+            last = id;
+            gap++;
+        }
+
+        return gap;
+    }
+
+    /// <summary>
     /// The block that takes the focus after the one at <paramref name="removed"/>
     /// is deleted from <paramref name="countBefore"/>: the one that came after
     /// it, or the one before when it was the last. -1 when none is left.
