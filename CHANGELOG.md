@@ -16,6 +16,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan.
   - Llevan imagen (no video). Si ya tenías estilos propios, los nuevos se agregan a tu lista.
 
+- **Diapositiva de título y diapositiva final en las canciones** (pedido del formulario): en
+  Ajustes → Canciones, dos casillas apagadas de entrada. Una suma al principio de cada canción una
+  diapositiva con el título y el autor; la otra, al final, una vacía donde se ve sólo el fondo. Las
+  pone el programa al abrir la canción y no se guardan en la letra: al apagar la casilla
+  desaparecen de todas. Los sermones no las llevan.
+
 ### Cambiado
 
 - **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
@@ -23,6 +29,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.
 
 ### Corregido
+
+- **Arrastrar una diapositiva con «Líneas por diapositiva» la dejaba en otro lugar.** Con las
+  estrofas partidas en varias tarjetas, el lugar se contaba por tarjetas y no por estrofas, y la
+  diapositiva caía corrida. Ahora cae donde marca la raya.
 
 - **Control desde el celular y salida para OBS: una página web ajena ya no puede mandar órdenes.** El
   servidor sólo responde si se lo llama por una dirección IP, por «localhost» o por el nombre de la PC,

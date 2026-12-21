@@ -169,11 +169,16 @@ public sealed partial class MainViewModel
             if (index >= 0 && part > 0)
                 index = Math.Min(index + part, FindVerseSlide(verses.Chapter, verses.FirstVerse, lastPart: true));
         }
+        else if (live.IsSongExtra)
+        {
+            // The title or end slide: itself again, never a section that happens to be called «Final».
+            index = Slides.ToList().FindIndex(s => s.IsSongExtra && s.Label == live.Label);
+        }
         else
         {
             index = liveSpot is { } spot ? SongSlideAt(spot, live.Label) : -1;
             if (index < 0)
-                index = Slides.ToList().FindIndex(s => s.Label == live.Label);
+                index = Slides.ToList().FindIndex(s => !s.IsSongExtra && s.Label == live.Label);
         }
 
         if (index >= 0)
@@ -212,6 +217,9 @@ public sealed partial class MainViewModel
         var lastId = 0;
         for (var i = 0; i < Slides.Count; i++)
         {
+            // The song's title and end slides are no section of it.
+            if (Slides[i].IsSongExtra)
+                continue;
             if (Slides[i].SectionId == 0)
                 return -1;
             if (Slides[i].SectionId != lastId)
