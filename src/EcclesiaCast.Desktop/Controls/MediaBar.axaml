@@ -221,6 +221,18 @@
                              para mudarlo a ella; la clase «drop» la resalta mientras pasa -->
                         <Border Classes="tab" DragDrop.AllowDrop="True">
                             <DockPanel>
+                                <!-- Carrusel: pasa sus imágenes y videos solo («Pasar los medios solos») -->
+                                <TextBlock Name="SlideshowMark" Classes="sign" Text="▶" DockPanel.Dock="Right" FontSize="10"
+                                           Margin="4,0,0,0" VerticalAlignment="Center"
+                                           Foreground="{StaticResource AccentBrush}"
+                                           ToolTip.Tip="{t:T Medios.Pestana.Carrusel}">
+                                    <TextBlock.IsVisible>
+                                        <MultiBinding Converter="{x:Static conv:Converters.InSet}">
+                                            <Binding/>
+                                            <Binding Path="$parent[ListBox].((vm:MainViewModel)DataContext).SlideshowMediaTabs"/>
+                                        </MultiBinding>
+                                    </TextBlock.IsVisible>
+                                </TextBlock>
                                 <!-- Sus imágenes y videos salen en OBS y vMix -->
                                 <TextBlock Name="StreamMark" Classes="sign" Text="📡" DockPanel.Dock="Right" FontSize="11"
                                            Margin="4,0,0,0" VerticalAlignment="Center"

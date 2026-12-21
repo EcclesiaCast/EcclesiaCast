@@ -19,7 +19,7 @@ namespace EcclesiaCast.Desktop.Views;
 /// shutter of «apagar la salida» and the way back with a single screen. The
 /// slide is laid out on 1920×1080 and scaled to the screen by the view.
 /// </summary>
-public sealed class OutputWindow : FullScreenWindow
+public sealed partial class OutputWindow : FullScreenWindow
 {
     private readonly ProjectionViewModel _vm;
     private readonly IOperatorScreen _operatorScreen;
@@ -33,12 +33,20 @@ public sealed class OutputWindow : FullScreenWindow
         _operatorScreen = operatorScreen;
         Title = "EcclesiaCast — Salida";
 
-        Projected = new ProjectedView { IsLiveOutput = true, AnimateTransitions = true };
+        Projected = new ProjectedView { IsLiveOutput = true, AnimateTransitions = !PerformanceMode.IsLow };
         _shutter = new Rectangle { Fill = Brushes.Black, Opacity = 0, IsVisible = false, IsHitTestVisible = false };
         _wayBack = Hint("Para volver al programa: tecla Esc o doble clic en esta pantalla");
 
+        // Carrusel: a still copy of the screen taken just before going to the
+        // next media, which fades, slides or zooms away over the new one
+        // (OutputWindow.Carousel.cs). It moves the same over pictures and videos.
+        _carouselCopy = new Image { Stretch = Stretch.Fill, IsVisible = false, IsHitTestVisible = false };
+        _stage = new Grid { ClipToBounds = true };
+        _stage.Children.Add(Projected);
+        _stage.Children.Add(_carouselCopy);
+
         var layers = new Grid();
-        layers.Children.Add(Projected);
+        layers.Children.Add(_stage);
         layers.Children.Add(_shutter);
         layers.Children.Add(_wayBack);
         Content = layers;
@@ -51,6 +59,10 @@ public sealed class OutputWindow : FullScreenWindow
 
         Copy();
         _vm.PropertyChanged += OnProjectionChanged;
+        _vm.MediaTransitionStarting += OnMediaTransitionStarting;
+
+        // «Bajo rendimiento»: the words and the media cut instead of moving.
+        PerformanceMode.Changed += OnPerformanceChanged;
 
         DoubleTapped += (_, e) =>
         {
@@ -85,6 +97,9 @@ public sealed class OutputWindow : FullScreenWindow
         {
             _report.Stop();
             _vm.PropertyChanged -= OnProjectionChanged;
+            _vm.MediaTransitionStarting -= OnMediaTransitionStarting;
+            PerformanceMode.Changed -= OnPerformanceChanged;
+            StopCarouselAnimation();
             Projected.StopVideos();
         };
     }
@@ -107,7 +122,25 @@ public sealed class OutputWindow : FullScreenWindow
 
     private bool CoversOperator => Display is { } display && _operatorScreen.Holds(display);
 
-    private void OnProjectionChanged(object? sender, PropertyChangedEventArgs e) => Copy();
+    private void OnProjectionChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ProjectionViewModel.Background))
+            AbortCarouselStepIfOther(_vm.Background);
+        Copy();
+    }
+
+    private void OnPerformanceChanged(object? sender, EventArgs e) => ApplyPerformance();
+
+    /// <summary>
+    /// «Bajo rendimiento» on the projector, as WPF: the words, the logo and
+    /// black cut instead of moving (the media already cut in ProjectedView).
+    /// During a step of a carrusel it waits: the step puts it back at the end.
+    /// </summary>
+    private void ApplyPerformance()
+    {
+        if (_carouselNext is null)
+            Projected.AnimateTransitions = !PerformanceMode.IsLow;
+    }
 
     /// <summary>What is projected, from the projection's view model.</summary>
     private void Copy()

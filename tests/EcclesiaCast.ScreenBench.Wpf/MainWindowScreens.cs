@@ -185,6 +185,16 @@ internal static class MainWindowScreens
                     mute.Visibility = vm.MutedMediaTabs.Contains(tab) ? Visibility.Visible : Visibility.Collapsed;
                 if (row.Template.FindName("onTopIcon", row) is FrameworkElement onTop)
                     onTop.Visibility = vm.OnTopMediaTabs.Contains(tab) ? Visibility.Visible : Visibility.Collapsed;
+
+                // Batch 28j: the ▶ of a carrusel and the 📡 of the stream have no
+                // name in the template; they are found by what they say.
+                foreach (var mark in VisualDescendants<TextBlock>(row))
+                {
+                    if (mark.Text == "▶")
+                        mark.Visibility = vm.SlideshowMediaTabs.Contains(tab) ? Visibility.Visible : Visibility.Collapsed;
+                    else if (mark.Text == "📡")
+                        mark.Visibility = vm.StreamMediaTabs.Contains(tab) ? Visibility.Visible : Visibility.Collapsed;
+                }
             }
         });
 

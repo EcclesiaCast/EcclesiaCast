@@ -329,6 +329,50 @@ public sealed class ProjectedView : UserControl
         PerformanceMode.IsLow ? TimeSpan.Zero : TransitionSettings.Current.Media;
 
     /// <summary>
+    /// The media fade of the background video: none while a step of a carrusel
+    /// is on its way, whose copy of the screen on top is the transition
+    /// (WPF: <c>CarouselCuts</c> in its OutputWindow).
+    /// </summary>
+    private TimeSpan BackgroundFade => _carouselCuts ? TimeSpan.Zero : MediaFade;
+
+    private bool _carouselCuts;
+
+    private bool _mirrorsOutputTransitions;
+
+    /// <summary>
+    /// The operator's LIVE panel: it moves the way the output window does, so
+    /// what the operator sees there is what the congregation sees. Its
+    /// transitions follow the low-performance mode exactly as the output's do
+    /// (WPF's <c>MirrorsOutputTransitions</c>).
+    /// </summary>
+    public bool MirrorsOutputTransitions
+    {
+        get => _mirrorsOutputTransitions;
+        set
+        {
+            _mirrorsOutputTransitions = value;
+            ApplyPerformance();
+        }
+    }
+
+    /// <summary>
+    /// Set by the output window during a step of a carrusel: underneath, the
+    /// change of media is a cut (no fade of the picture, none of the video's
+    /// held last frame), as WPF does it.
+    /// </summary>
+    internal bool CarouselCuts
+    {
+        get => _carouselCuts;
+        set
+        {
+            if (_carouselCuts == value)
+                return;
+            _carouselCuts = value;
+            ApplyPerformance();
+        }
+    }
+
+    /// <summary>
     /// «Modo PC de bajo rendimiento»: in a preview the text loses its shadow
     /// and outline and a video shows its poster. On the output the media cut
     /// instead of fading, and the video stops being copied for the operator.
@@ -336,10 +380,13 @@ public sealed class ProjectedView : UserControl
     private void ApplyPerformance()
     {
         _slideView.LowDetail = PerformanceMode.IsLow && !IsLiveOutput;
+        if (MirrorsOutputTransitions)
+            AnimateTransitions = !PerformanceMode.IsLow;
 
         if (_video is not null && _logoVideo is not null && _fillVideo is not null)
         {
-            _video.HoldFade = _logoVideo.HoldFade = _fillVideo.HoldFade = MediaFade;
+            _logoVideo.HoldFade = _fillVideo.HoldFade = MediaFade;
+            _video.HoldFade = BackgroundFade;
 
             var forward = !PerformanceMode.IsLow && !_backgroundIsHeavy;
             if (!forward && _forwardingFrames)
@@ -418,7 +465,8 @@ public sealed class ProjectedView : UserControl
         // Changing media never goes through black: whatever was on screen
         // stays until the new picture is up, then fades away.
         // • Image to video: the held image goes when the video draws.
-        _video.FirstFrame += (_, _) => ReleaseHeldImage(MediaFade);
+        //   In a step of a carrusel it cuts: the copy on top is the animation.
+        _video.FirstFrame += (_, _) => ReleaseHeldImage(BackgroundFade);
         // • Video to image: the video's last picture goes when the image has
         //   finished fading in over it.
         BackgroundImageSettled += (_, _) => _video.ReleaseHold(TimeSpan.Zero);
@@ -643,6 +691,9 @@ public sealed class ProjectedView : UserControl
     // ── La imagen de fondo ───────────────────────────────────────
 
     private string? _lastImagePath;
+
+    /// <summary>The file of the picture the background layer shows now (for the tests).</summary>
+    internal string? ShownImagePath => _lastImagePath;
     private int _lastDecodeWidth = ImageDecodeSize.Baseline;
     private long _lastImageStamp;
 
