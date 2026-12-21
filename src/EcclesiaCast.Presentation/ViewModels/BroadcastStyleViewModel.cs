@@ -6,23 +6,23 @@ using EcclesiaCast.Core.Remote;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Remote;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
 /// <summary>
-/// Backs «Transmisión → Estilos de la transmisión…»: the design of each of the
-/// three layers of the stream. The operator works on a draft; nothing is written
-/// until <see cref="Save"/>, and closing without saving puts the stream back on
-/// what was saved when the window opened. The window only fills its controls
-/// from <see cref="Current"/> and <see cref="Readout"/> and hands them back to
-/// <see cref="Edit"/>.
+/// Backs «Transmisión → Estilos de la transmisión…»: the design of each layer
+/// of the stream (the Bible, the songs, the sermons and the announcements) and
+/// how its words come in, change and go away. The operator works on a draft;
+/// nothing is written until <see cref="Save"/>, and closing without saving puts
+/// the stream back on what was saved when the window opened. The window only
+/// fills its controls from <see cref="Current"/> and <see cref="Readout"/> (the
+/// format) or <see cref="CurrentMoves"/> and <see cref="TransitionsReadout"/>
+/// (the transitions) and hands them back to <see cref="Edit"/> and
+/// <see cref="EditTransitions"/>.
 /// </summary>
 public sealed class BroadcastStyleViewModel
 {
-    /// <summary>The layers, in the order they are written.</summary>
-    private static readonly OutputChannel[] Channels =
-        [OutputChannel.Bible, OutputChannel.Songs, OutputChannel.Announcements];
-
     private static readonly JsonSerializerOptions Json = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -54,6 +54,8 @@ public sealed class BroadcastStyleViewModel
     /// <summary>What was saved when the window opened. The stream shows the draft while editing, and goes back to this on Cancelar.</summary>
     private readonly BroadcastStyles _saved = BroadcastStyleSettings.Current;
     private BroadcastStyles _draft = BroadcastStyleSettings.Current;
+    private readonly BroadcastTransitions _savedTransitions = BroadcastTransitionSettings.Current;
+    private BroadcastTransitions _transitions = BroadcastTransitionSettings.Current;
     private bool _wasSaved;
 
     /// <param name="stream">The server of the stream when it is on; null when it is off.</param>
@@ -150,6 +152,102 @@ public sealed class BroadcastStyleViewModel
     /// <summary>The open layer goes back to the factory design.</summary>
     public void ResetToDefaults() => _draft = _draft.With(Channel, BroadcastStyle.Default(Channel));
 
+    // ── Transitions ──────────────────────────────────────────────
+
+    /// <summary>The movements the lists offer, in their order, with the name each one has.</summary>
+    public static IReadOnlyList<(BroadcastTextEffect Effect, string Name)> Effects =>
+    [
+        (BroadcastTextEffect.Fade, Textos.Transmision_Estilos_Efecto_Fundido),
+        (BroadcastTextEffect.Rise, Textos.Transmision_Estilos_Efecto_Subir),
+        (BroadcastTextEffect.Slide, Textos.Transmision_Estilos_Efecto_Deslizar),
+        (BroadcastTextEffect.Zoom, Textos.Transmision_Estilos_Efecto_Acercar),
+        (BroadcastTextEffect.Cut, Textos.Transmision_Estilos_Efecto_Corte),
+    ];
+
+    /// <summary>The transitions of the stream, as drafted.</summary>
+    public BroadcastTransitions Transitions => _transitions;
+
+    /// <summary>The entrance, the change and the exit of the open layer (the sermons move as the songs do).</summary>
+    public BroadcastLayerTransitions CurrentMoves => _transitions.For(Channel);
+
+    /// <summary>What the transitions controls show besides the moves themselves.</summary>
+    public BroadcastTransitionsReadout TransitionsReadout()
+    {
+        var moves = CurrentMoves;
+        return new BroadcastTransitionsReadout
+        {
+            Enter = moves.Enter,
+            Change = moves.Change,
+            Exit = moves.Exit,
+            MediaSeconds = _transitions.MediaSeconds,
+            OverlaySeconds = _transitions.OverlaySeconds,
+            EnterSecondsEnabled = moves.Enter.Effect != BroadcastTextEffect.Cut,
+            ChangeSecondsEnabled = moves.Change.Effect != BroadcastTextEffect.Cut,
+            ExitSecondsEnabled = moves.Exit.Effect != BroadcastTextEffect.Cut,
+            ShowsAnnouncementsTimes = Channel == OutputChannel.Announcements,
+            Hint = Channel switch
+            {
+                OutputChannel.Bible => Textos.Transmision_Estilos_Pista_Biblia,
+                OutputChannel.Songs => Textos.Transmision_Estilos_Pista_Canciones,
+                OutputChannel.Sermons => Textos.Transmision_Estilos_Pista_Sermones,
+                _ => Textos.Transmision_Estilos_Pista_Anuncios,
+            },
+        };
+    }
+
+    /// <summary>Whether the open layer moves as <paramref name="preset"/> says: none is marked once it has been touched up.</summary>
+    public bool WearsTransitions(BroadcastTransitionPreset preset) => preset.Matches(CurrentMoves);
+
+    /// <summary>The moves the controls describe go to the open layer, and the two fades of the rest (clamped to what is allowed).</summary>
+    public void EditTransitions(
+        BroadcastMove enter, BroadcastMove change, BroadcastMove exit, double mediaSeconds, double overlaySeconds)
+    {
+        _transitions = _transitions.With(Channel, new BroadcastLayerTransitions(enter, change, exit)) with
+        {
+            MediaSeconds = mediaSeconds,
+            OverlaySeconds = overlaySeconds,
+        };
+        _transitions = _transitions.Clamp();
+    }
+
+    /// <summary>The operator picked a ready-made set: the open layer moves as it says.</summary>
+    public void ApplyTransitionPreset(BroadcastTransitionPreset preset) =>
+        _transitions = _transitions.With(Channel, preset.Moves).Clamp();
+
+    /// <summary>
+    /// The open layer goes back to the factory movements; on the announcements,
+    /// also the fades of the pictures, the videos and the notices.
+    /// </summary>
+    public void ResetTransitions()
+    {
+        _transitions = _transitions.With(Channel, BroadcastLayerTransitions.Default);
+        if (Channel == OutputChannel.Announcements)
+            _transitions = _transitions with { MediaSeconds = 0, OverlaySeconds = 0 };
+    }
+
+    /// <summary>
+    /// «Ver cómo queda»: the words go, come in, change to the next text and go
+    /// again, with the transitions of the open layer, and then the first text
+    /// comes back and stays. A step with no text takes the words away. The Mac
+    /// has no preview to show it on, so only the Windows window plays it.
+    /// </summary>
+    public IReadOnlyList<DemoStep> DemoSteps()
+    {
+        var moves = CurrentMoves;
+        static int Ms(BroadcastMove move) => move.IsCutMove() ? 0 : (int)(move.Seconds * 1000);
+
+        var (main, label) = Sample();
+        var (next, nextLabel) = NextSample();
+        return
+        [
+            new(string.Empty, string.Empty, Ms(moves.Exit) + 500),
+            new(main, label, Ms(moves.Enter) + 1300),
+            new(next, nextLabel, Ms(moves.Change) + 1300),
+            new(string.Empty, string.Empty, Ms(moves.Exit) + 600),
+            new(main, label, 0),
+        ];
+    }
+
     /// <summary>«Elegir archivo…»: asks for the picture or video of the background. True when one was chosen.</summary>
     public bool AskForBackground()
     {
@@ -203,12 +301,15 @@ public sealed class BroadcastStyleViewModel
     /// <summary>Writes the layers that changed since the window opened, and applies them to the stream.</summary>
     public void Save()
     {
-        foreach (var channel in Channels)
+        foreach (var channel in BroadcastStyles.Layers)
         {
             // The stream already shows the draft, so it is compared with what was saved.
             if (_draft.For(channel) != _saved.For(channel))
                 BroadcastStyleSettings.Set(channel, _draft.For(channel), _settings);
         }
+
+        if (_transitions.Clamp() != _savedTransitions.Clamp())
+            BroadcastTransitionSettings.Set(_transitions, _settings);
 
         _wasSaved = true;
     }
@@ -226,9 +327,20 @@ public sealed class BroadcastStyleViewModel
     public (string Main, string Label) Sample() => Channel switch
     {
         OutputChannel.Songs => ("Santo, santo, santo, Señor omnipotente", "CORO"),
+        OutputChannel.Sermons => ("La gracia que nos alcanza\nNo depende de lo que hacemos, sino de lo que Él hizo.", "PUNTO 1"),
         OutputChannel.Announcements => ("Reunión de jóvenes · Sábado 19 h", string.Empty),
         _ => ("Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
             "JUAN 3:16 · RV1909"),
+    };
+
+    /// <summary>The text that follows the sample, to show the change.</summary>
+    public (string Main, string Label) NextSample() => Channel switch
+    {
+        OutputChannel.Songs => ("Digno es el Cordero que fue inmolado", "ESTROFA"),
+        OutputChannel.Sermons => ("Una fe que se ve\nLa fe sin obras está muerta.", "PUNTO 2"),
+        OutputChannel.Announcements => ("Santa Cena · Domingo 10 h", string.Empty),
+        _ => ("Porque no envió Dios á su Hijo al mundo, para que condene al mundo, mas para que el mundo sea salvo por él.",
+            "JUAN 3:17 · RV1909"),
     };
 
     /// <summary>
@@ -286,6 +398,30 @@ public sealed class BroadcastStyleViewModel
         if (_stream is not null)
             _shell.OpenUrl(_stream.BroadcastAddressFor(Channel));
     }
+}
+
+/// <summary>One step of «Ver cómo queda»: the text shown (empty takes the words away) and how long to wait before the next.</summary>
+public readonly record struct DemoStep(string Main, string Label, int WaitMs);
+
+/// <summary>What the transitions controls show: the moves, the two fades of the rest, and what is on or off.</summary>
+public sealed record BroadcastTransitionsReadout
+{
+    public required BroadcastMove Enter { get; init; }
+    public required BroadcastMove Change { get; init; }
+    public required BroadcastMove Exit { get; init; }
+    public required double MediaSeconds { get; init; }
+    public required double OverlaySeconds { get; init; }
+
+    /// <summary>A cut has no time to set: its seconds are left out of the way.</summary>
+    public required bool EnterSecondsEnabled { get; init; }
+    public required bool ChangeSecondsEnabled { get; init; }
+    public required bool ExitSecondsEnabled { get; init; }
+
+    /// <summary>Only the announcements set the fades of the pictures, the videos and the notices.</summary>
+    public required bool ShowsAnnouncementsTimes { get; init; }
+
+    /// <summary>What the layer's transitions mean in the page with everything.</summary>
+    public required string Hint { get; init; }
 }
 
 /// <summary>What the controls of the styles window show besides the style: readouts and which rows are seen.</summary>

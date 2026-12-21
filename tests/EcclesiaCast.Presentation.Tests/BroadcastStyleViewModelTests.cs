@@ -11,12 +11,18 @@ public sealed class BroadcastStyleViewModelTests : IDisposable
 {
     private readonly ViewModelWorld _world = new();
     private readonly BroadcastStyles _before = BroadcastStyleSettings.Current;
+    private readonly BroadcastTransitions _beforeTransitions = BroadcastTransitionSettings.Current;
 
-    public BroadcastStyleViewModelTests() => BroadcastStyleSettings.Load(_world.Settings);
+    public BroadcastStyleViewModelTests()
+    {
+        BroadcastStyleSettings.Load(_world.Settings);
+        BroadcastTransitionSettings.Load(_world.Settings);
+    }
 
     public void Dispose()
     {
         BroadcastStyleSettings.Preview(_before);
+        BroadcastTransitionSettings.Set(_beforeTransitions, _world.Settings);
         _world.Dispose();
     }
 
@@ -365,5 +371,186 @@ public sealed class BroadcastStyleViewModelTests : IDisposable
 
         vm.ClearBackground();
         Assert.Equal(BroadcastBackground.None, vm.Current.Background);
+    }
+
+    // ── Sermons and transitions (1.6) ────────────────────────────
+
+    [Fact]
+    public void The_sermons_layer_has_its_own_style_sample_and_is_saved()
+    {
+        var vm = New();
+        vm.Channel = OutputChannel.Sermons;
+        Assert.Equal(BroadcastStyle.Default(OutputChannel.Sermons), vm.Current);
+        Assert.Equal("PUNTO 1", vm.Sample().Label);
+        Assert.Equal("PUNTO 2", vm.NextSample().Label);
+
+        vm.Edit(vm.Current with { FontSize = 64 });
+        vm.Save();
+
+        Assert.Equal(64, BroadcastStyles.Load(_world.Settings).Sermons.FontSize);
+        Assert.Equal(64, BroadcastStyleSettings.Current.Sermons.FontSize);
+        Assert.Null(_world.Settings.Get(BroadcastStyles.SettingKey(OutputChannel.Songs)));
+    }
+
+    [Fact]
+    public void Each_layer_has_a_next_text_to_show_the_change()
+    {
+        var vm = New();
+        foreach (var layer in BroadcastStyles.Layers)
+        {
+            vm.Channel = layer;
+            Assert.NotEqual(vm.Sample().Main, vm.NextSample().Main);
+        }
+    }
+
+    [Fact]
+    public void The_transitions_start_with_what_is_saved_and_name_the_effects_in_order()
+    {
+        var vm = New();
+
+        Assert.Equal(BroadcastTransitions.Default, vm.Transitions);
+        Assert.Equal(BroadcastLayerTransitions.Default, vm.CurrentMoves);
+        Assert.Equal(
+            [BroadcastTextEffect.Fade, BroadcastTextEffect.Rise, BroadcastTextEffect.Slide,
+                BroadcastTextEffect.Zoom, BroadcastTextEffect.Cut],
+            BroadcastStyleViewModel.Effects.Select(e => e.Effect));
+        Assert.Equal("Corte (sin movimiento)", BroadcastStyleViewModel.Effects[^1].Name);
+    }
+
+    [Fact]
+    public void Editing_the_moves_goes_to_the_open_layer_only_and_is_clamped()
+    {
+        var vm = New();
+        vm.Channel = OutputChannel.Announcements;
+
+        vm.EditTransitions(
+            new(BroadcastTextEffect.Rise, 0.6), new(BroadcastTextEffect.Fade, 99), new(BroadcastTextEffect.Cut, 0.3),
+            mediaSeconds: 1.5, overlaySeconds: -4);
+
+        Assert.Equal(BroadcastTextEffect.Rise, vm.CurrentMoves.Enter.Effect);
+        Assert.Equal(BroadcastTransitions.MaxSeconds, vm.CurrentMoves.Change.Seconds);
+        Assert.Equal(1.5, vm.Transitions.MediaSeconds);
+        Assert.Equal(0, vm.Transitions.OverlaySeconds);
+        vm.Channel = OutputChannel.Bible;
+        Assert.Equal(BroadcastLayerTransitions.Default, vm.CurrentMoves);
+    }
+
+    [Fact]
+    public void The_sermons_move_as_the_songs_do()
+    {
+        var vm = New();
+        vm.Channel = OutputChannel.Sermons;
+        vm.ApplyTransitionPreset(BroadcastTransitionPresets.All[2]);
+
+        vm.Channel = OutputChannel.Songs;
+
+        Assert.True(vm.WearsTransitions(BroadcastTransitionPresets.All[2]));
+        Assert.Contains("Los sermones usan estas mismas transiciones", vm.TransitionsReadout().Hint);
+        vm.Channel = OutputChannel.Sermons;
+        Assert.Contains("igual que las canciones", vm.TransitionsReadout().Hint);
+    }
+
+    [Fact]
+    public void A_ready_made_set_is_marked_until_it_is_touched_up()
+    {
+        var vm = New();
+        var preset = BroadcastTransitionPresets.All[3];
+
+        vm.ApplyTransitionPreset(preset);
+        Assert.True(vm.WearsTransitions(preset));
+        Assert.False(vm.WearsTransitions(BroadcastTransitionPresets.All[0]));
+
+        var moves = vm.CurrentMoves;
+        vm.EditTransitions(moves.Enter with { Seconds = 1.1 }, moves.Change, moves.Exit, 0, 0);
+        Assert.All(BroadcastTransitionPresets.All, p => Assert.False(vm.WearsTransitions(p)));
+    }
+
+    [Fact]
+    public void A_cut_leaves_its_seconds_out_of_the_way_and_only_the_announcements_show_the_fades()
+    {
+        var vm = New();
+        vm.ApplyTransitionPreset(BroadcastTransitionPresets.All[^1]);
+
+        var shown = vm.TransitionsReadout();
+
+        Assert.False(shown.EnterSecondsEnabled);
+        Assert.False(shown.ChangeSecondsEnabled);
+        Assert.False(shown.ExitSecondsEnabled);
+        Assert.False(shown.ShowsAnnouncementsTimes);
+        Assert.Contains("canción a un versículo", shown.Hint);
+
+        vm.Channel = OutputChannel.Announcements;
+        Assert.True(vm.TransitionsReadout().ShowsAnnouncementsTimes);
+        Assert.True(vm.TransitionsReadout().EnterSecondsEnabled);
+        Assert.Contains("texto rápido", vm.TransitionsReadout().Hint);
+    }
+
+    [Fact]
+    public void Resetting_the_transitions_keeps_the_fades_unless_it_is_the_announcements()
+    {
+        var vm = New();
+        var moves = new BroadcastLayerTransitions(
+            new(BroadcastTextEffect.Zoom, 1), new(BroadcastTextEffect.Zoom, 1), new(BroadcastTextEffect.Zoom, 1));
+        vm.EditTransitions(moves.Enter, moves.Change, moves.Exit, 2, 3);
+
+        vm.ResetTransitions();
+        Assert.Equal(BroadcastLayerTransitions.Default, vm.CurrentMoves);
+        Assert.Equal((2, 3), (vm.Transitions.MediaSeconds, vm.Transitions.OverlaySeconds));
+
+        vm.Channel = OutputChannel.Announcements;
+        vm.ResetTransitions();
+        Assert.Equal((0, 0), (vm.Transitions.MediaSeconds, vm.Transitions.OverlaySeconds));
+    }
+
+    [Fact]
+    public void Transitions_are_written_only_on_Save_and_only_when_they_changed()
+    {
+        var vm = New();
+        vm.Save();
+        Assert.Null(_world.Settings.Get(BroadcastTransitions.SettingKey));
+
+        var again = New();
+        again.ApplyTransitionPreset(BroadcastTransitionPresets.All[1]);
+        Assert.Null(_world.Settings.Get(BroadcastTransitions.SettingKey));
+        Assert.Equal(BroadcastTransitions.Default, BroadcastTransitionSettings.Current);
+
+        again.Save();
+
+        Assert.Equal(again.Transitions.Clamp(), BroadcastTransitions.Parse(_world.Settings.Get(BroadcastTransitions.SettingKey)));
+        Assert.Equal(again.Transitions.Clamp(), BroadcastTransitionSettings.Current);
+    }
+
+    [Fact]
+    public void Closing_without_saving_leaves_the_saved_transitions_as_they_were()
+    {
+        var vm = New();
+        vm.ApplyTransitionPreset(BroadcastTransitionPresets.All[1]);
+
+        vm.Closed();
+
+        Assert.Equal(BroadcastTransitions.Default, BroadcastTransitionSettings.Current);
+        Assert.Null(_world.Settings.Get(BroadcastTransitions.SettingKey));
+    }
+
+    [Fact]
+    public void See_how_it_looks_takes_the_words_away_brings_them_in_changes_them_and_takes_them_away_again()
+    {
+        var vm = New();
+        vm.Channel = OutputChannel.Songs;
+        vm.EditTransitions(
+            new(BroadcastTextEffect.Rise, 0.5), new(BroadcastTextEffect.Fade, 0.4), new(BroadcastTextEffect.Cut, 2), 0, 0);
+
+        var steps = vm.DemoSteps();
+
+        Assert.Equal(5, steps.Count);
+        Assert.Equal(string.Empty, steps[0].Main);
+        Assert.Equal(500, steps[0].WaitMs); // a cut waits for nothing
+        Assert.Equal(vm.Sample(), (steps[1].Main, steps[1].Label));
+        Assert.Equal(1800, steps[1].WaitMs);
+        Assert.Equal(vm.NextSample(), (steps[2].Main, steps[2].Label));
+        Assert.Equal(1700, steps[2].WaitMs);
+        Assert.Equal(string.Empty, steps[3].Main);
+        Assert.Equal(600, steps[3].WaitMs);
+        Assert.Equal((vm.Sample().Main, 0), (steps[4].Main, steps[4].WaitMs));
     }
 }

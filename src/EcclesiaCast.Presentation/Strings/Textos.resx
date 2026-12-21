@@ -1759,4 +1759,100 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Menu.Ver.BibliaSeccionAyuda" xml:space="preserve">
     <value>Con la pestaña Biblia abierta, el panel de la izquierda se ensancha y el centro muestra el capítulo para leer, con las dos versiones lado a lado</value>
   </data>
+  <data name="Transmision.Estilos.Pestana.Sermones" xml:space="preserve">
+    <value>Sermones</value>
+  </data>
+  <data name="Transmision.Estilos.Formato" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="Transmision.Estilos.FormatoAyuda" xml:space="preserve">
+    <value>Dónde va la letra, la placa, los colores y el fondo de esta capa</value>
+  </data>
+  <data name="Transmision.Estilos.Transiciones" xml:space="preserve">
+    <value>Transiciones</value>
+  </data>
+  <data name="Transmision.Estilos.TransicionesAyuda" xml:space="preserve">
+    <value>Cómo entra, cambia y se va la letra de esta capa en OBS o vMix</value>
+  </data>
+  <data name="Transmision.Estilos.TransIntro" xml:space="preserve">
+    <value>Cómo entra, cambia y se va la letra de esta capa en OBS o vMix, en segundos. Con 0 corta de golpe. Son aparte de las del proyector. Las placas de nombre usan el movimiento de su estilo.</value>
+  </data>
+  <data name="Transmision.Estilos.Plantillas" xml:space="preserve">
+    <value>Plantillas listas</value>
+  </data>
+  <data name="Transmision.Estilos.PlantillasTransAyuda" xml:space="preserve">
+    <value>Un clic pone la entrada, el cambio y la salida. Después se retocan abajo.</value>
+  </data>
+  <data name="Transmision.Estilos.Letra" xml:space="preserve">
+    <value>Letra</value>
+  </data>
+  <data name="Transmision.Estilos.Entrada" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="Transmision.Estilos.EntradaAyuda" xml:space="preserve">
+    <value>Cuando aparece letra donde no había</value>
+  </data>
+  <data name="Transmision.Estilos.Cambio" xml:space="preserve">
+    <value>Cambio</value>
+  </data>
+  <data name="Transmision.Estilos.CambioAyuda" xml:space="preserve">
+    <value>De un versículo, una estrofa o un texto al siguiente</value>
+  </data>
+  <data name="Transmision.Estilos.Salida" xml:space="preserve">
+    <value>Salida</value>
+  </data>
+  <data name="Transmision.Estilos.SalidaAyuda" xml:space="preserve">
+    <value>Cuando la letra se va y no viene otra (Clear, Black, Logo, una imagen)</value>
+  </data>
+  <data name="Transmision.Estilos.Segundos" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="Transmision.Estilos.ImagenesAvisos" xml:space="preserve">
+    <value>Imágenes, videos y avisos</value>
+  </data>
+  <data name="Transmision.Estilos.ImagenesVideos" xml:space="preserve">
+    <value>Imágenes y videos</value>
+  </data>
+  <data name="Transmision.Estilos.ImagenesVideosAyuda" xml:space="preserve">
+    <value>Se funden al aparecer, al cambiar y al irse.</value>
+  </data>
+  <data name="Transmision.Estilos.AvisoCuenta" xml:space="preserve">
+    <value>Aviso al pie y cuenta regresiva</value>
+  </data>
+  <data name="Transmision.Estilos.AvisoCuentaAyuda" xml:space="preserve">
+    <value>Se funden al aparecer y al irse. Salen en la capa de anuncios y en la dirección con todo.</value>
+  </data>
+  <data name="Transmision.Estilos.GuardarAviso" xml:space="preserve">
+    <value>Al guardar, OBS y vMix las toman solos. Con «&amp;formato=no» en la dirección todo corta de golpe.</value>
+  </data>
+  <data name="Transmision.Estilos.FabricaAyuda" xml:space="preserve">
+    <value>Sólo de lo que tenés abierto: el formato o las transiciones de esta capa</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Fundido" xml:space="preserve">
+    <value>Fundido</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Subir" xml:space="preserve">
+    <value>Subir</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Deslizar" xml:space="preserve">
+    <value>Deslizar</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Acercar" xml:space="preserve">
+    <value>Acercar</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Corte" xml:space="preserve">
+    <value>Corte (sin movimiento)</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Biblia" xml:space="preserve">
+    <value>En la dirección con todo, de una canción a un versículo es la salida de la canción y la entrada de la Biblia.</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Canciones" xml:space="preserve">
+    <value>En la dirección con todo, de un versículo a una canción es la salida de la Biblia y la entrada de la canción. Los sermones usan estas mismas transiciones.</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Sermones" xml:space="preserve">
+    <value>Los sermones se mueven igual que las canciones: cambiarlas acá las cambia también allá.</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Anuncios" xml:space="preserve">
+    <value>Valen para el texto rápido y para lo que no es Biblia ni canción.</value>
+  </data>
 </root>
