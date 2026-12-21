@@ -2,6 +2,8 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Layout;
+using Avalonia.VisualTree;
+using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Tests;
@@ -196,6 +198,44 @@ public sealed class MainWindowScreenTests
         ScreenSamples.MainWindowSamples.OpenBibleList(open.Vm);
 
         Assert.Equal((int)SlidesWidth, DrawBlock(open, "SlidesPanel", SlidesHeight, "principal-diapositivas-biblia"));
+    }
+
+    /// <summary>
+    /// The Bible in its own section: the library column is wide and the middle
+    /// reads the chapter, one row a verse (not the cards), with the names of the versions over it.
+    /// </summary>
+    [AvaloniaFact]
+    public void The_Bible_in_its_own_section_is_drawn()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        ScreenSamples.MainWindowSamples.OpenBibleReading(open.Vm);
+
+        Assert.Equal((int)BibleGridWidth, DrawBlock(open, "LibraryPanel", LibraryHeight, "principal-biblia-seccion"));
+        Assert.Equal((int)(SlidesWidth - (BibleGridWidth - LeftWidth)),
+            DrawBlock(open, "SlidesPanel", SlidesHeight, "principal-diapositivas-lectura"));
+
+        var block = open.Named<SlidesBlock>("SlideView");
+        var inGrid = block.FindControl<ItemsControl>("SlideGrid")!.GetVisualDescendants().OfType<Border>().ToList();
+        var verses = inGrid.Where(b => b.Classes.Contains("verse")).ToList();
+        Assert.NotEmpty(verses);
+        Assert.All(verses, v => Assert.True(v.IsEffectivelyVisible));
+        Assert.DoesNotContain(inGrid, b => b.Classes.Contains("card") && b.IsEffectivelyVisible);
+        Assert.True(block.FindControl<Grid>("BibleReadingHeader")!.IsEffectivelyVisible);
+    }
+
+    /// <summary>With the section turned off the middle goes back to the cards.</summary>
+    [AvaloniaFact]
+    public void The_Bible_cards_come_back_without_the_section()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        ScreenSamples.MainWindowSamples.OpenBibleList(open.Vm);
+        ScreenBenchTests.Settle();
+
+        var block = open.Named<SlidesBlock>("SlideView");
+        var inGrid = block.FindControl<ItemsControl>("SlideGrid")!.GetVisualDescendants().OfType<Border>().ToList();
+        Assert.DoesNotContain(inGrid, b => b.Classes.Contains("verse") && b.IsEffectivelyVisible);
+        Assert.Contains(inGrid, b => b.Classes.Contains("card") && b.IsEffectivelyVisible);
+        Assert.False(block.FindControl<Grid>("BibleReadingHeader")!.IsEffectivelyVisible);
     }
 
     /// <summary>The media bar spans the library and the slides (270 + 6 + 658), at this height (as in WPF).</summary>

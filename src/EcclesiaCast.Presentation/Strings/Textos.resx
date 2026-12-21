@@ -1537,7 +1537,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>La Biblia en su propia sección</value>
   </data>
   <data name="Falta.Biblia.Detalle" xml:space="preserve">
-    <value>No está la sección aparte ni la vista de lectura, con los versículos seguidos. Tampoco la lista de libros con colores.</value>
+    <value>No está el botón «📖 Lectura ⇄» para cambiar entre tarjetas y lectura, ni moverse con ↑ y ↓, ni cambiar cómo se ven los versículos. Tampoco la lista de libros con colores.</value>
   </data>
   <data name="Falta.Multivista.Titulo" xml:space="preserve">
     <value>Multivista</value>
@@ -1659,5 +1659,11 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Fondo.Ventana.Usar" xml:space="preserve">
     <value>Usar este fondo</value>
+  </data>
+  <data name="Menu.Ver.BibliaSeccion" xml:space="preserve">
+    <value>La Biblia en su propia sección (más ancha, con lectura)</value>
+  </data>
+  <data name="Menu.Ver.BibliaSeccionAyuda" xml:space="preserve">
+    <value>Con la pestaña Biblia abierta, el panel de la izquierda se ensancha y el centro muestra el capítulo para leer, con las dos versiones lado a lado</value>
   </data>
 </root>

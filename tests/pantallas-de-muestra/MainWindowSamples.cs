@@ -459,6 +459,18 @@ internal sealed class MainWindowSamples : IDisposable
     public static void OpenBibleList(MainViewModel vm)
     {
         vm.ShowBibleTabCommand.Execute(null);
+        vm.IsBibleSection = false;
+        ChooseJohnThree(vm);
+    }
+
+    /// <summary>
+    /// The Bible in its own section (on by default): the chapter in the middle
+    /// as text to read, one row a verse, the library column wide.
+    /// </summary>
+    public static void OpenBibleReading(MainViewModel vm)
+    {
+        vm.ShowBibleTabCommand.Execute(null);
+        vm.IsBibleSection = true;
         ChooseJohnThree(vm);
     }
 
@@ -476,6 +488,7 @@ internal sealed class MainWindowSamples : IDisposable
     public static void SearchBible(MainViewModel vm)
     {
         vm.ShowBibleTabCommand.Execute(null);
+        vm.IsBibleSection = false;
         vm.BibleQuery = BibleWords;
     }
 
@@ -483,6 +496,7 @@ internal sealed class MainWindowSamples : IDisposable
     public static void OpenBibleVersions(MainViewModel vm)
     {
         vm.ShowBibleTabCommand.Execute(null);
+        vm.IsBibleSection = false;
         vm.IsBibleVersionsExpanded = true;
         foreach (var option in vm.BibleVersionOptions)
             option.IsSelected = true;

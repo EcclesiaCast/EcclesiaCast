@@ -22,7 +22,8 @@
                     <!-- Sin fondo propio: el margen alrededor del recuadro no es la tarjeta -->
                     <ContentPresenter Name="PART_ContentPresenter"
                                       Content="{TemplateBinding Content}"
-                                      ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                 </ControlTemplate>
             </Setter>
         </ControlTheme>
@@ -80,6 +81,63 @@
         <Style Selector="Border.card.onair">
             <Setter Property="BorderBrush" Value="{StaticResource LiveBrush}"/>
             <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <!-- La Biblia en su sección (tanda 10 de WPF): con el capítulo en lectura, una
+             fila por versículo en vez de las tarjetas. Mismos estados que la tarjeta. -->
+        <Style Selector="ItemsControl#SlideGrid">
+            <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="ItemsControl#SlideGrid.reading">
+            <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate>
+                    <StackPanel/>
+                </ItemsPanelTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="ItemsControl.reading Border.card">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+        <Style Selector="Border.verse">
+            <Setter Property="IsVisible" Value="False"/>
+            <Setter Property="Margin" Value="2,1"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="ItemsControl.reading Border.verse">
+            <Setter Property="IsVisible" Value="True"/>
+        </Style>
+        <Style Selector="Button.slide:pointerover Border.verse">
+            <Setter Property="Background" Value="#1A2030"/>
+        </Style>
+        <Style Selector="Button.slide:focus-visible Border.verse">
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+        </Style>
+        <!-- Con una sola versión, el texto ocupa todo el ancho -->
+        <Style Selector="Grid.single > TextBlock.first">
+            <Setter Property="Grid.ColumnSpan" Value="3"/>
+        </Style>
+        <Style Selector="Border.verse.previewed">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="Background" Value="#16223A"/>
+        </Style>
+        <!-- El último proyectado: apagado; en el aire, rojo -->
+        <Style Selector="Border.verse.live">
+            <Setter Property="BorderBrush" Value="#7A4048"/>
+        </Style>
+        <Style Selector="Border.verse.onair">
+            <Setter Property="BorderBrush" Value="{StaticResource LiveBrush}"/>
+        </Style>
+        <!-- La lista baja para dejar lugar a los nombres de las versiones -->
+        <Style Selector="ScrollViewer#SlidesScroll.reading">
+            <Setter Property="Margin" Value="0,30,0,0"/>
         </Style>
     </UserControl.Styles>
 
@@ -279,23 +337,54 @@
                     </TextBlock.IsVisible>
                 </TextBlock>
 
+                <!-- Lectura de la Biblia: el nombre de cada versión sobre su columna -->
+                <Grid Name="BibleReadingHeader" VerticalAlignment="Top" Height="30" Margin="19,0,25,0"
+                      ColumnDefinitions="76,*,18,*" IsVisible="{Binding IsBibleReading}">
+                    <TextBlock Grid.Column="1" Text="{Binding BibleReadingPrimaryName}" FontSize="11" FontWeight="SemiBold"
+                               Foreground="{StaticResource AccentBrush}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Grid.Column="3" Text="{Binding BibleReadingSecondaryName}" FontSize="11" FontWeight="SemiBold"
+                               Foreground="{StaticResource AccentBrush}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                               TextTrimming="CharacterEllipsis"/>
+                </Grid>
                 <ScrollViewer Name="SlidesScroll" Padding="6" Background="Transparent"
+                              Classes.reading="{Binding IsBibleReading}"
                               DragDrop.AllowDrop="True"
                               HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                    <ItemsControl Name="SlideGrid" ItemsSource="{Binding Slides}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel/>
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
+                    <ItemsControl Name="SlideGrid" ItemsSource="{Binding Slides}"
+                                  Classes.reading="{Binding IsBibleReading}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:SlideItemViewModel">
                                 <Button Classes="slide" Theme="{StaticResource SlideCard}"
+                                        HorizontalContentAlignment="Stretch"
                                         Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ProjectSlideCommand}"
                                         CommandParameter="{Binding}"
                                         AutomationProperties.Name="{Binding Label}"
                                         AutomationProperties.HelpText="{Binding PreviewText}"
                                         ToolTip.Tip="{Binding CardToolTip}">
+                                    <Panel>
+                                    <!-- Un versículo en la lectura: el número, el texto de la primera versión
+                                         y, si hay, el de la segunda al lado. Los mismos clics que la tarjeta. -->
+                                    <Border Classes="verse"
+                                            Classes.previewed="{Binding IsPreviewed}"
+                                            Classes.live="{Binding IsLive}"
+                                            Classes.onair="{Binding IsOnAir}">
+                                        <Grid ColumnDefinitions="76,*,18,*"
+                                              Classes.single="{Binding !$parent[ItemsControl].((vm:MainViewModel)DataContext).HasBibleReadingSecondary}">
+                                            <TextBlock Text="{Binding Label}" FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource MutedBrush}" Margin="0,2,6,0"
+                                                       TextWrapping="Wrap"/>
+                                            <TextBlock Classes="first" Grid.Column="1"
+                                                       Text="{Binding Slide.MainText}" FontSize="15"
+                                                       Foreground="#D9DEE8" TextWrapping="Wrap" LineHeight="21"/>
+                                            <Border Grid.Column="2" Width="1" Background="{StaticResource LineBrush}"
+                                                    HorizontalAlignment="Center"
+                                                    IsVisible="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).HasBibleReadingSecondary}"/>
+                                            <TextBlock Grid.Column="3" Text="{Binding Slide.SecondaryText}" FontSize="15"
+                                                       Foreground="#D9DEE8" TextWrapping="Wrap" LineHeight="21"
+                                                       IsVisible="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).HasBibleReadingSecondary}"/>
+                                        </Grid>
+                                    </Border>
                                     <Border Classes="card"
                                             Classes.page="{Binding IsPage}"
                                             Classes.match="{Binding IsSearchMatch}"
@@ -332,6 +421,7 @@
                                             </Border>
                                         </Panel>
                                     </Border>
+                                    </Panel>
                                 </Button>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>

@@ -77,6 +77,10 @@
         <!-- The ticks of the layout are the window's: it sets them with
              SetChecked when this menu opens (MenuRequest.ViewMenuOpening). -->
         <MenuItem Name="ViewMenu" Header="_Ver">
+            <MenuItem Header="{t:T Menu.Ver.BibliaSeccion}" ToggleType="CheckBox"
+                      IsChecked="{Binding IsBibleSection, Mode=TwoWay}"
+                      ToolTip.Tip="{t:T Menu.Ver.BibliaSeccionAyuda}"/>
+            <Separator/>
             <MenuItem Header="Canciones y playlist a la derecha" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.LibraryRight}"/>
             <MenuItem Header="Playlist arriba de las canciones" ToggleType="CheckBox"

@@ -42,7 +42,7 @@ internal static class MacPending
         "Nada con eso.",
         // El menú.
         "Nueva presentación o sermón…",
-        "Multivista (público, escenario y OBS)…", "La Biblia en su propia sección", "Libros de la Biblia con colores",
+        "Multivista (público, escenario y OBS)…", "Libros de la Biblia con colores",
         "Ocultar la grilla de Versículos con la lectura abierta",
     ];
 

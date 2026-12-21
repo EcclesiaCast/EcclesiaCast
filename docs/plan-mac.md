@@ -1110,6 +1110,11 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 
 - Sermones en la pestaña Canciones (lista, ➕ Nuevo, menú, buscar). **M**
 - La Biblia en su propia sección y la lectura (tarjetas ⇄ lectura, ↑↓). **M**
+  **Tanda 28e, punto 1 hecho:** Ver → «La Biblia en su propia sección» (`IsBibleSection`, prendida
+  por defecto), la columna ancha de la Biblia (`LibraryWantsGrid` también con la sección) y el
+  centro en lectura (`SlidesBlock`: una fila `Border.verse` por versículo con la clase `reading`
+  en la grilla; las tarjetas se esconden, no se quitan, así el menú, el arrastre y
+  `ContainerFromIndex` siguen igual). Quedan los puntos 2 y 3.
 - Multivista. **M**
 - ~~Pestaña Cuenta regresiva de las herramientas~~ (tanda 28b; sin la lista «Estilo»). De paso,
   `SlideView` de Mac respeta «Sólo en la transmisión» (antes la mostraba en el proyector).

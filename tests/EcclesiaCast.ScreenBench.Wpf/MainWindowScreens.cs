@@ -60,6 +60,9 @@ internal static class MainWindowScreens
         yield return ("principal-biblia-busqueda", () => Library(MainWindowSamples.SearchBible), LeftWidth);
         yield return ("principal-biblia-versiones", () => Library(MainWindowSamples.OpenBibleVersions), LeftWidth);
         yield return ("principal-diapositivas-biblia", () => Slides(MainWindowSamples.OpenBibleList), SlidesWidth);
+        // Batch 28e: the Bible in its own section, the chapter to read in the middle.
+        yield return ("principal-biblia-seccion", () => Library(MainWindowSamples.OpenBibleReading), BibleGridWidth);
+        yield return ("principal-diapositivas-lectura", () => Slides(MainWindowSamples.OpenBibleReading), SlidesWidth - (BibleGridWidth - LeftWidth));
         // Batch 21b: the media bar (under the library and the slides) and the
         // text tools with the Music tab, or folded to their icons.
         yield return ("principal-medios", () => Media(MainWindowSamples.OpenMediaBar), MediaWidth);

@@ -38,8 +38,11 @@ public sealed partial class MainWindow
     /// <summary>The layout of the window, for the tests.</summary>
     internal MainLayout Layout => _layout;
 
-    /// <summary>The library is showing the Bible as a grid (and not the songs, or the Bible as a list).</summary>
-    private bool LibraryWantsGrid => _vm is { IsBibleTabActive: true, IsBibleGridView: true };
+    /// <summary>
+    /// The library is showing the Bible as a grid, or the Bible in its own
+    /// section (and not the songs, or the Bible as a list): both want the wide column.
+    /// </summary>
+    private bool LibraryWantsGrid => _vm is { IsBibleTabActive: true } vm && (vm.IsBibleGridView || vm.IsBibleSection);
 
     private void SyncLibraryWidth()
     {

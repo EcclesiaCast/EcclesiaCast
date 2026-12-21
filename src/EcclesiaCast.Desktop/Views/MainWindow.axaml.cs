@@ -229,7 +229,8 @@ public sealed partial class MainWindow : Window
                 break;
             // The Bible grid has a library width of its own; the songs and the
             // Bible as a list share the other one.
-            case nameof(MainViewModel.IsBibleTabActive) or nameof(MainViewModel.IsBibleGridView):
+            case nameof(MainViewModel.IsBibleTabActive) or nameof(MainViewModel.IsBibleGridView)
+                or nameof(MainViewModel.IsBibleSection):
                 SyncLibraryWidth();
                 break;
         }

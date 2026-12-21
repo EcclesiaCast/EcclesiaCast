@@ -7,6 +7,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, la Biblia en su propia sección, como en Windows: Ver → «La Biblia en su propia sección
+  (más ancha, con lectura)». Con la pestaña Biblia abierta, la columna de la izquierda se
+  ensancha y el centro muestra el capítulo para leer, una fila por versículo y una columna por
+  versión (con el nombre de cada una arriba). Un clic proyecta el versículo, o lo marca con
+  «Ver antes de proyectar». Viene prendida, igual que en Windows.
+
 - En Mac, «Ver antes de proyectar» (en el menú Proyección y abajo de las diapositivas), como en
   Windows: un clic muestra en PREVIEW y el doble clic o Enter proyecta, también con los fondos y
   videos de la barra de medios y con los versículos. Si el PREVIEW no está a la vista, lo pregunta.

@@ -83,6 +83,11 @@ video de 1080p y uno de 4K, y conexión a internet.
    «Traer de otro programa…» con ProPresenter (la Mac pide permiso para
    Documentos: aceptar) y con archivos de Holyrics.
 2. Biblia: buscar «juan 3 16»; ⌘ + clic suma una segunda versión.
+   **La Biblia en su propia sección** (Ver → «La Biblia en su propia sección…», viene
+   tildada): con la pestaña Biblia la columna de la izquierda se ensancha y el centro lee el
+   capítulo, una fila por versículo, con el nombre de cada versión arriba y las dos lado a
+   lado si hay dos. Un clic proyecta (con «Ver antes de proyectar», marca); destildarla
+   vuelve a las tarjetas y al ancho de antes.
 3. Playlist: arrastrar canciones, versículos y medios; cambiar el orden
    arrastrando; ⌘ + borrar saca la fila elegida.
 4. Diapositivas: arrastrar para cambiar el orden; buscar en la letra con ⌘G y
