@@ -158,6 +158,80 @@ public sealed class TextTransitionDrawingTests
         Assert.Empty(Copies(view));
     }
 
+    /// <summary>
+    /// Review of 28j: quick changes of slide, «Negro» and «Quitar letra» in
+    /// the middle of a movement. Each one starts from where the screen is,
+    /// the copies of the old words pile up only while they leave, and at the
+    /// end the screen is the still slide with nothing left moving.
+    /// </summary>
+    [AvaloniaFact]
+    public void A_movement_cut_short_by_another_ends_clean()
+    {
+        var (first, second) = Slides(SlideTransition.SlideLeft, Phase.Change);
+        using var clock = new ManualTweenClock();
+        var view = new SlideView { AnimateTransitions = false };
+        using var drawing = new SlideDrawing(view);
+        var words = view.FindControl<Control>("TextLayer")!;
+        view.Slide = first;
+        drawing.Settle();
+        view.AnimateTransitions = true;
+
+        // Three changes, each before the last one got halfway.
+        view.Slide = second;
+        clock.Advance(Length / 4);
+        view.Slide = first;
+        clock.Advance(Length / 4);
+        view.Slide = second;
+        drawing.Settle();
+        Assert.Equal(3, Copies(view).Count);
+        AssertPose(words, TextTransitionSteps.Arrive(SlideTransition.SlideLeft, 0, SlideTextFit.CanvasWidth, SlideTextFit.CanvasHeight));
+
+        // «Negro» halfway through, then back, then «Quitar letra» halfway.
+        clock.Advance(Length / 2);
+        view.State = OutputState.Black;
+        view.State = OutputState.Content;
+        clock.Advance(Length / 2);
+        view.State = OutputState.Clear;
+        clock.Advance(Length / 2);
+
+        clock.Advance(Length);
+        drawing.Settle();
+        Assert.Empty(Copies(view));
+        Assert.Equal(0, Tweens.Count);
+        Assert.False(words.IsVisible);
+        AssertPose(words, LayerPose.Still);
+    }
+
+    /// <summary>
+    /// Review of 28j: the window closes with the words still moving (the
+    /// operator turns the output off in the middle of a fade). Nothing is
+    /// left in the list of movements holding the window, and the copy of the
+    /// old words goes, but only after Avalonia has taken the window apart.
+    /// </summary>
+    [AvaloniaFact]
+    public void Closing_the_window_in_the_middle_leaves_nothing_moving()
+    {
+        var (first, second) = Slides(SlideTransition.Fade, Phase.Change);
+        using var clock = new ManualTweenClock();
+        var view = new SlideView { AnimateTransitions = false };
+        var drawing = new SlideDrawing(view);
+        view.Slide = first;
+        drawing.Settle();
+        view.AnimateTransitions = true;
+        view.Slide = second;
+        clock.Advance(Length / 2);
+        Assert.Single(Copies(view));
+        Assert.NotEqual(0, Tweens.Count);
+
+        drawing.Dispose();
+        Assert.Equal(0, Tweens.Count);
+
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        var canvas = view.FindControl<Panel>("RootCanvas")!;
+        Assert.DoesNotContain(canvas.Children, child => child is Image { Source: RenderTargetBitmap });
+        Assert.Equal(1, view.FindControl<Control>("TextLayer")!.Opacity);
+    }
+
     // ── Ayudantes ────────────────────────────────────────────────
 
     /// <summary>Two slides of a theme whose three transitions are <paramref name="kind"/>, a second each.</summary>

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Threading;
 
 namespace EcclesiaCast.Desktop.Controls;
 
@@ -48,6 +49,7 @@ internal static class Tweens
         }
 
         Running.Add(tween);
+        tween.WatchOwner();
         apply(0);
         tween.AskForFrame();
         return tween;
@@ -93,7 +95,38 @@ internal sealed class Tween
     public void Stop()
     {
         IsRunning = false;
+        _stopped = true;
+        _owner.DetachedFromVisualTree -= OnOwnerDetached;
         Tweens.Forget(this);
+    }
+
+    /// <summary>True once someone stopped it: a pending end is not drawn.</summary>
+    private bool _stopped;
+
+    internal void WatchOwner() => _owner.DetachedFromVisualTree += OnOwnerDetached;
+
+    /// <summary>
+    /// Its window closed (or it left the screen) with a frame still asked
+    /// for: that frame never comes, and the movement would stay in the list
+    /// for good, holding the window and its copies (review of 28j). It ends
+    /// where it was going, but only once Avalonia has finished taking the
+    /// window apart: the end may take a layer off (the copy of the words),
+    /// and doing that in the middle of it breaks Avalonia (an index out of
+    /// range in OnDetachedFromVisualTree, seen in batch 28j).
+    /// </summary>
+    private void OnOwnerDetached(object? sender, VisualTreeAttachmentEventArgs e)
+    {
+        if (!IsRunning)
+            return;
+
+        IsRunning = false;
+        _owner.DetachedFromVisualTree -= OnOwnerDetached;
+        Tweens.Forget(this);
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (!_stopped)
+                End();
+        });
     }
 
     internal void Advance()
@@ -122,7 +155,13 @@ internal sealed class Tween
     internal void Finish()
     {
         IsRunning = false;
+        _owner.DetachedFromVisualTree -= OnOwnerDetached;
         Tweens.Forget(this);
+        End();
+    }
+
+    private void End()
+    {
         _apply(1);
         _done?.Invoke();
     }
