@@ -162,6 +162,18 @@ video de 1080p y uno de 4K, y conexión a internet.
 16. **Comentarios:** Ayuda → «Enviar comentarios…» abre enseguida. Al mirar el
     resumen de uso, en uno o dos segundos dice el procesador, la memoria, la
     placa de video y las pantallas. Anotar si alguno dice «no se pudo saber».
+17. **Sermones (tanda 28f):** al lado de «Canciones» y «Biblia» hay una pestaña
+    «Sermones» (con el panel angosto las tres siguen a la vista o la última baja
+    de renglón). Con ella elegida, el título dice SERMONES, el botón de arriba es
+    «➕ Nuevo» y la lista muestra sólo sermones; si no hay, dice «Todavía no hay
+    sermones.» con un botón. «➕ Nuevo» (y Edición → «Nueva presentación o
+    sermón…») pide un nombre y abre el editor con una diapositiva de título. Buscar
+    por una palabra filtra sólo los sermones. Clic derecho sobre uno: «Editar
+    diapositivas», «Cambiar el nombre…», «Diseño del sermón…», «Retocar el diseño
+    del sermón…», «Agregar a la playlist», «Duplicar» y «Eliminar». Arrastrar un
+    sermón a la playlist y proyectarlo con doble clic. **Anotar** qué pasa con
+    «Diseño del sermón…» y los formatos de diapositiva de sermón: el diseñador
+    de sermones todavía no se portó entero (ver el punto 9).
 
 ## 5. Conectar el proyector
 
@@ -230,8 +242,8 @@ No se anota como falla (es lo que dice Ayuda → «Qué falta en Mac»):
 proyectar un PowerPoint sin pasar a PDF, el panel web y 🖼 Imágenes, capturar otra
 ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
 buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
-canción, el corrector, y lo que llegó a Windows en la 1.6 (sermones,
-multivista, los
+canción, el corrector, y lo que llegó a Windows en la 1.6 (el diseñador de
+sermones y sus formatos nuevos, multivista, los
 estilos de la cuenta regresiva, lo nuevo de «Estilos de la transmisión» y de las placas,
 brillo y transiciones nuevas, restaurar en parte y guardar con
 archivos, la barra de arriba compacta).

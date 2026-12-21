@@ -1108,7 +1108,21 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 
 **Pantallas nuevas sin versión Avalonia:**
 
-- Sermones en la pestaña Canciones (lista, ➕ Nuevo, menú, buscar). **M**
+- ~~Sermones en la pestaña Canciones (lista, ➕ Nuevo, menú, buscar)~~ (tanda 28f).
+  **Tanda 28f:** tercera pestaña «Sermones» en `MainWindow.axaml` (`SermonsTabButton`, con su
+  punto rojo `IsSermonsOnAir`; las tres van en un `WrapPanel` con `Padding="6,5"` como WPF: con
+  el relleno de antes las tres no entraban en 270 y la segunda fila le sacaba alto a las listas).
+  Las dos pestañas de canciones usan los comandos nuevos `ChooseSongsTab` / `ChooseSermonsTab`
+  (`MainViewModel.Sermons.cs`), que llaman a `ChooseLibraryTab`, igual que los setters de WPF.
+  `SongsTab`: el título sigue a `LibraryTitle`, «➕ Nuevo» (`SermonsNewButton`) ocupa el lugar de
+  «➕ Agregar» en la pestaña Sermones, la lista vacía de sermones (`EmptySermons`) y el menú de
+  clic derecho del sermón: cada fila arma dos recuadros iguales, uno por cada menú, y se ve el que
+  toca (`IsSermon`). Edición → «Nueva presentación o sermón…». De paso, los textos de editar,
+  eliminar, buscar y «Nada con eso.» pasaron a ser los de WPF (y a `Textos.resx`). Se sacaron
+  de `MacPending` los textos de sermones y de `MissingOnMac` el renglón «Sermones» (con
+  `Falta.Sermones.*`). **Queda:** el diseñador de sermones (renglón G del diseñador) y los
+  formatos nuevos de diapositiva; «Diseño del sermón…» y «Editar diapositivas» abren lo que
+  ya hay de `AvaloniaSongDesigner`. Muestras: `principal-sermones` y `principal-sermones-vacia`.
 - ~~La Biblia en su propia sección y la lectura (tarjetas ⇄ lectura, ↑↓)~~ (tanda 28e, abajo).
   **Tanda 28e, punto 1 hecho:** Ver → «La Biblia en su propia sección» (`IsBibleSection`, prendida
   por defecto), la columna ancha de la Biblia (`LibraryWantsGrid` también con la sección) y el
