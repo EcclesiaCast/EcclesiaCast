@@ -129,6 +129,8 @@ public interface IRemoteHost
 /// everything when its announcements are unticked.
 /// <paramref name="Vertical"/>: the stream is 9:16 (tanda T): the page draws everything in a
 /// vertical frame, whatever the size OBS gives it.
+/// <paramref name="PlateBesideWords"/>: the words are the quick text, which the
+/// plate does not hide: they keep to the space above it.
 /// </summary>
 public sealed record RemoteOutput(
     bool ShowText,
@@ -169,7 +171,8 @@ public sealed record RemoteOutput(
     string CountdownBackdropKey = "",
     bool OverlayHidden = false,
     bool Vertical = false,
-    string Qr = "");
+    string Qr = "",
+    bool PlateBesideWords = false);
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page

@@ -16,7 +16,8 @@ namespace EcclesiaCast.App.Controls;
 /// sits and how it comes and goes all come from its style
 /// (<see cref="NamePlateStyle"/>). With the «aviso al pie» on, it sits above it.
 /// It never lies over the words: while it is up the slide's text is hidden, and
-/// it comes back once the card has gone.
+/// it comes back once the card has gone. The quick text is the exception
+/// (<see cref="QuickTextBesidePlate"/>): it stays, in the space above the card.
 /// </summary>
 public partial class SlideView
 {
@@ -53,7 +54,8 @@ public partial class SlideView
             if (!art)
                 ShowPlateMedia(plate, style);
             PlaceNamePlate();
-            CoverWords(true, Math.Min(200, style.EnterMs));
+            CoverWords(QuickTextBesidePlate.HiddenByPlate(Slide), Math.Min(200, style.EnterMs));
+            MakeRoomForPlate();
 
             var wasHidden = NamePlateLayer.Visibility != Visibility.Visible;
             NamePlateLayer.Visibility = Visibility.Visible;
@@ -74,6 +76,7 @@ public partial class SlideView
             StopPlateMedia();
             NamePlateArtHost.Child = null;
             CoverWords(false, (int)MessageFade.TotalMilliseconds);
+            MakeRoomForPlate();
         }
 
         if (AnimateTransitions && NamePlateLayer.Visibility == Visibility.Visible && _plateStyle.ExitMs > 0)
@@ -83,6 +86,45 @@ public partial class SlideView
     }
 
     private bool _wordsCovered;
+
+    /// <summary>
+    /// The top edge of the card on the 1920×1080 canvas, while it is on the
+    /// screen (leaving too); NaN without one. Measured without the movement
+    /// of its way in or out, so the words do not jump with it.
+    /// </summary>
+    private double PlateTop =>
+        NamePlateLayer.Visibility == Visibility.Visible && NamePlateLayer.DesiredSize.Height > 0
+            ? QuickTextBesidePlate.CanvasHeight - NamePlateLayer.DesiredSize.Height + NamePlateLayer.Margin.Top
+            : double.NaN;
+
+    private bool _plateRoomPending;
+
+    /// <summary>
+    /// The quick text moves up above the card, or back down once it has gone.
+    /// Done once the card has its size, after layout.
+    /// </summary>
+    private void MakeRoomForPlate()
+    {
+        if (Slide?.BesideNamePlate != true || _plateRoomPending)
+            return;
+
+        _plateRoomPending = true;
+        Dispatcher.BeginInvoke(() =>
+        {
+            _plateRoomPending = false;
+            RenderText();
+        }, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    /// <summary>
+    /// A slide that arrives with the card up (or still on its way out): the
+    /// quick text shows beside it, anything else is hidden until it has gone.
+    /// </summary>
+    private void CoverWordsForSlide()
+    {
+        if (NamePlate is { IsEmpty: false } || NamePlateLayer.Visibility == Visibility.Visible)
+            CoverWords(QuickTextBesidePlate.HiddenByPlate(Slide), (int)MessageFade.TotalMilliseconds);
+    }
 
     /// <summary>Takes the slide's words off while a plate is up, and gives them back after it.</summary>
     private void CoverWords(bool cover, int milliseconds)
@@ -383,6 +425,7 @@ public partial class SlideView
                 if (NamePlateLayer.Visibility == Visibility.Visible)
                     PlaceNamePlate();
             };
+            NamePlateLayer.SizeChanged += (_, _) => MakeRoomForPlate();
         }
 
         var bottom = (double)_plateStyle.MarginBottom;
@@ -396,5 +439,6 @@ public partial class SlideView
             NamePlateAlign.Center => new Thickness(0, 0, 0, bottom),
             _ => new Thickness(side, 0, 0, bottom),
         };
+        MakeRoomForPlate();
     }
 }

@@ -788,6 +788,25 @@ public static class OutputPage
               nplateMedia.style.margin = st.backgroundOpacity > 0 ? '0' : '0 ' + u(1.7);
               nplateText.style.zoom = nplateMedia.style.zoom = (st.scale || 100) / 100;
             }
+            // The quick text stays with the plate up: it keeps to the space above
+            // it, shrinking until it fits there. Anything else goes under it.
+            var canvasSize = '';
+            function roomForPlate(on) {
+              if (!on || nplate.classList.contains('oculto')) {
+                if (canvas.style.paddingBottom) {
+                  canvas.style.paddingBottom = '';
+                  if (canvasSize) canvas.style.fontSize = canvasSize;
+                }
+                return;
+              }
+              // offsetTop leaves out the plate's way in or out.
+              canvas.style.paddingBottom = ((innerHeight - nplate.offsetTop) / innerHeight * 100 + 2.8).toFixed(2) + 'vh';
+              var vh = parseFloat(canvas.style.fontSize) || 5;
+              for (var i = 0; i < 25 && canvas.scrollHeight > canvas.clientHeight + 1 && vh > 1.5; i++) {
+                vh *= 0.93;
+                canvas.style.fontSize = vh.toFixed(2) + 'vh';
+              }
+            }
             function paintPlate(s) {
               var on = !!(s.plateName || s.plateRole);
               var st = s.plateStyle || nplateStyle;
@@ -796,7 +815,7 @@ public static class OutputPage
               if (on) {
                 clearTimeout(nplateTimer);
                 nplateTimer = 0;
-                document.body.classList.add('tapado');
+                document.body.classList.toggle('tapado', !s.plateBesideWords);
                 if (st) { nplateStyle = st; stylePlate(st); }
                 nplateName.textContent = s.plateName || '';
                 nplateRole.textContent = s.plateRole || '';
@@ -813,6 +832,7 @@ public static class OutputPage
                   void nplate.offsetWidth;
                 }
                 nplate.classList.remove('fuera');
+                roomForPlate(!!s.plateBesideWords);
               } else if (!nplate.classList.contains('oculto') && !nplateTimer) {
                 // Out the way its style says. The next reports must not start the wait again.
                 var ms = nplateStyle ? nplateStyle.exitMs : 320;
@@ -825,7 +845,10 @@ public static class OutputPage
                   nplateMedia.innerHTML = '';
                   nplateMediaKey = '';
                   document.body.classList.remove('tapado');
+                  roomForPlate(false);
                 }, ms + 30);
+              } else if (nplate.classList.contains('oculto')) {
+                roomForPlate(false);
               }
             }
 
@@ -1095,6 +1118,7 @@ public static class OutputPage
               // units and the stream can be any resolution.
               var size = u((s.fontSize / 1080 * 100).toFixed(2));
               canvas.style.fontSize = size;
+              canvasSize = size;
               canvas.style.color = s.color || '#FFFFFF';
               canvas.style.fontFamily = "'" + (s.fontFamily || 'Segoe UI') + "', 'Segoe UI', sans-serif";
               canvas.style.fontWeight = s.bold ? '600' : '400';

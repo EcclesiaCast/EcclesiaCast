@@ -67,11 +67,13 @@ Decidido por Alexis al programarla (30/11):
 - Proyectar otra diapositiva (clic o flechas) saca la placa.
 - Son dos casillas («Esta placa sólo en la transmisión» y «Todas sólo en la transmisión»). Se sacó
   «Dónde se ve» de «✏ Diseñar…» y no hay más «sólo en el proyector».
-- El texto rápido se esconde igual que la letra.
+- ~~El texto rápido se esconde igual que la letra.~~ Cambiado el 21/12 (pedido de Keldir Hernández):
+  el texto rápido es la excepción. Queda en pantalla con la placa, en el lugar de arriba de ella, y
+  proyectarlo ya no saca la placa. Canciones y Biblia siguen igual.
 
 Resuelto por Claude, a confirmar en la prueba:
 
-- El texto rápido proyectado y el avance de «Seguir la canción» también sacan la placa.
+- El avance de «Seguir la canción» también saca la placa. (El texto rápido ya no: ver arriba, 21/12.)
 - La dejan: un cambio de tema (sólo redibuja lo que está), y las imágenes, los videos y las páginas
   de una presentación (no tienen letra que tapar).
 
@@ -104,7 +106,9 @@ Decidido por Alexis al programarla (30/11):
 
 Resuelto por Claude, a confirmar en la prueba:
 
-- El texto rápido de `/salida/anuncios` también se esconde bajo la placa; sus imágenes, no.
+- ~~El texto rápido de `/salida/anuncios` también se esconde bajo la placa; sus imágenes, no.~~
+  Desde el 21/12 el texto rápido no se esconde: en las direcciones que dibujan la placa se acomoda
+  arriba de ella.
 - El tipo se elige sólo para la letra. Imágenes y videos, y aviso con cuenta, sólo se funden.
 - Mientras no se cambien las transiciones, la transmisión se ve como antes.
 - Con una imagen o un video solo en pantalla, la transmisión ya no deja la letra tapada.

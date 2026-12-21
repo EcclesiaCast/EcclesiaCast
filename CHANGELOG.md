@@ -91,6 +91,21 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   blanco ya no es siempre 16:9: en una LED de 3:2 (o una pantalla ancha) se ve con esa forma, así
   que las barras, el recorte de «Rellenar» y el estirado se ven como van a salir. En un video,
   **▶ Reproducir** lo muestra moviéndose ahí mismo, siempre sin sonido y con el recorte elegido.
+- **A− y A+ para el versículo en vivo.** Arriba de los versículos, al lado de «Dividir»: agrandan o
+  achican la letra del versículo proyectado sin tocar el tema de la Biblia, para que un versículo
+  corto no se vea chico. El número del medio dice el tamaño (100 % es el del tema) y un clic en él
+  vuelve al tema. Dura mientras sigas en el mismo capítulo; el primer versículo de otro sale al tamaño
+  del tema. Si el versículo no entra, se achica solo como siempre. Se ve igual en la pantalla, en las
+  vistas previas, en la copia de la pantalla del escenario y en la transmisión (OBS / vMix).
+
+### Cambiado
+
+- **La placa de nombre y el texto rápido, juntos.** Ahora podés poner el nombre de quien predica
+  en una placa y el tema del mensaje con «Texto rápido»: el texto se acomoda arriba de la placa (y
+  se achica si no entra), sin taparse. Proyectar el texto rápido ya no saca la placa, y poner una
+  placa ya no esconde el texto rápido. Se ve igual en la pantalla, en las vistas previas, en la
+  copia de la pantalla del escenario y en OBS. Las canciones y la Biblia siguen igual: la placa las
+  esconde, y proyectarlas la saca.
 - **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
   siempre de golpe, y parecía que el fundido del tema no andaba aunque en la pantalla de proyección
   sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.
