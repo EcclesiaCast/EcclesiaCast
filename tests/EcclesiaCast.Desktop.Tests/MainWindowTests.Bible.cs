@@ -40,6 +40,112 @@ public sealed partial class MainWindowTests
 
     private static string LiveLabel(OpenWindow open) => open.Vm.Slides[open.Vm.LiveSlideIndex].Label;
 
+    /// <summary>The chapter open (Juan 3) with its first verse on the screen, the focus on the window.</summary>
+    private static void ReadJohnThree(OpenWindow open, bool section)
+    {
+        open.Vm.ShowBibleTabCommand.Execute(null);
+        open.Vm.IsBibleSection = section;
+        MainWindowSamples.ChooseJohnThree(open.Vm);
+        open.Vm.ProjectSlideCommand.Execute(open.Vm.Slides.First(s => s.Label == "3:16"));
+        open.Window.Focus();
+        ScreenBenchTests.Settle();
+        Assert.Equal("3:16", LiveLabel(open));
+    }
+
+    [AvaloniaFact]
+    public void Up_and_down_change_verse_only_while_the_chapter_is_read()
+    {
+        using var open = new OpenWindow();
+        ReadJohnThree(open, section: true);
+        Assert.True(open.Vm.IsBibleReading);
+
+        Press(open, PhysicalKey.ArrowDown);
+        Assert.Equal("3:17", LiveLabel(open));
+        Press(open, PhysicalKey.ArrowDown);
+        Assert.Equal("3:18", LiveLabel(open));
+        Press(open, PhysicalKey.ArrowUp);
+        Assert.Equal("3:17", LiveLabel(open));
+        // As ← and →: no extra Shift or ⌘.
+        Press(open, PhysicalKey.ArrowDown, RawInputModifiers.Shift);
+        Assert.Equal("3:17", LiveLabel(open));
+
+        using var cards = new OpenWindow();
+        ReadJohnThree(cards, section: false);
+        Assert.False(cards.Vm.IsBibleReading);
+        Press(cards, PhysicalKey.ArrowDown);
+        Press(cards, PhysicalKey.ArrowUp);
+        Assert.Equal("3:16", LiveLabel(cards));
+        Press(cards, PhysicalKey.ArrowRight);
+        Assert.Equal("3:17", LiveLabel(cards));
+    }
+
+    [AvaloniaFact]
+    public void Up_and_down_stay_with_a_box_that_has_the_focus()
+    {
+        using var open = new OpenWindow();
+        ReadJohnThree(open, section: true);
+        var box = InBible<TextBox>(open, "BibleQueryBox");
+        box.Focus();
+        Dispatcher.UIThread.RunJobs();
+
+        Press(open, PhysicalKey.ArrowDown);
+
+        Assert.Equal("3:16", LiveLabel(open));
+    }
+
+    [AvaloniaFact]
+    public void The_button_over_the_verses_switches_between_reading_and_cards()
+    {
+        using var open = new OpenWindow();
+        ReadJohnThree(open, section: true);
+        var slides = open.Named<SlidesBlock>("SlideView");
+        var button = slides.FindControl<Button>("BibleSectionButton")!;
+        var reading = slides.FindControl<StackPanel>("ReadingFace")!;
+        var cards = slides.FindControl<StackPanel>("CardsFace")!;
+
+        // It says how the middle looks now.
+        Assert.True(reading.IsEffectivelyVisible);
+        Assert.False(cards.IsEffectivelyVisible);
+        Assert.Equal("Cambiar cómo se ven los versículos", Avalonia.Automation.AutomationProperties.GetName(button));
+
+        button.Command!.Execute(null);
+        ScreenBenchTests.Settle();
+
+        Assert.False(open.Vm.IsBibleSection);
+        Assert.False(reading.IsEffectivelyVisible);
+        Assert.True(cards.IsEffectivelyVisible);
+
+        button.Command!.Execute(null);
+        Assert.True(open.Vm.IsBibleSection);
+    }
+
+    [AvaloniaFact]
+    public void The_grid_of_verses_steps_aside_only_when_asked_and_with_the_chapter_in_reading()
+    {
+        using var open = new OpenWindow();
+        open.Vm.ShowBibleTabCommand.Execute(null);
+        open.Vm.IsBibleSection = true;
+        if (!open.Vm.IsBibleGridView)
+            open.Vm.ToggleBibleViewCommand.Execute(null);
+        open.Vm.BibleChaptersOpen = true;
+        MainWindowSamples.ChooseJohnThree(open.Vm);
+        ScreenBenchTests.Settle();
+
+        var verses = InBible<DockPanel>(open, "VersesPane");
+        var chapters = InBible<DockPanel>(open, "ChaptersPane");
+        Assert.True(verses.IsVisible);
+        Assert.Equal(1, Grid.GetColumnSpan(chapters));
+
+        open.Vm.HideBibleNumberGrids = true;
+        Assert.False(verses.IsVisible);
+        Assert.Equal(3, Grid.GetColumnSpan(chapters));
+
+        // Without the reading the grid is needed again.
+        open.Vm.IsBibleSection = false;
+        Assert.True(verses.IsVisible);
+        Assert.Equal(1, Grid.GetColumnSpan(chapters));
+    }
+
     /// <summary>The row of a book in the list: the coloured border its template draws.</summary>
     private static Border BookRow(OpenWindow open, int number)
     {

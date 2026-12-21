@@ -1223,12 +1223,6 @@
   <data name="Falta.Sermones.Detalle" xml:space="preserve">
     <value>[Ñõ ëšţá ľã šëççïóñ Šëŕmõñëš ñï šü đïšëñãđõŕ. Ţãmpõçõ ľõš fõŕmãţõš ñüëvõš ñï ľã ĝãľëŕíã đë ľõõķš đëľ đïšëñãđõŕ đë çãñçïõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Falta.Biblia.Titulo" xml:space="preserve">
-    <value>[Ľã Ɓïƀľïã ëñ šü pŕõpïã šëççïóñ ~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Biblia.Detalle" xml:space="preserve">
-    <value>[Ñõ ëšţá ëľ ƀõţóñ «📖 Ľëçţüŕã ⇄» pãŕã çãmƀïãŕ ëñţŕë ţãŕjëţãš ý ľëçţüŕã, ñï mõvëŕšë çõñ ↑ ý ↓, ñï çãmƀïãŕ çómõ šë vëñ ľõš vëŕšíçüľõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.Multivista.Titulo" xml:space="preserve">
     <value>[Müľţïvïšţã ~~~]</value>
   </data>
@@ -1345,6 +1339,27 @@
   </data>
   <data name="Menu.Ver.BibliaSeccion" xml:space="preserve">
     <value>[Ľã Ɓïƀľïã ëñ šü pŕõpïã šëççïóñ (máš ãñçĥã, çõñ ľëçţüŕã) ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Lectura.Nombre" xml:space="preserve">
+    <value>[Çãmƀïãŕ çómõ šë vëñ ľõš vëŕšíçüľõš ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Lectura.Lectura" xml:space="preserve">
+    <value>[Ľëçţüŕã ⇄ ~~~]</value>
+  </data>
+  <data name="Biblia.Lectura.LecturaAyuda" xml:space="preserve">
+    <value>[Ëľ çãpíţüľõ pãŕã ľëëŕ, çõñ ľãš đõš vëŕšïõñëš ľãđõ ã ľãđõ. Ţõçá pãŕã võľvëŕ ã ľãš ţãŕjëţãš. Çľïç ëñ üñ vëŕšíçüľõ ľõ pŕõýëçţã, ïĝüãľ qüë ëñ ľãš ţãŕjëţãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Lectura.Tarjetas" xml:space="preserve">
+    <value>[▦ Ţãŕjëţãš ⇄ ~~~~]</value>
+  </data>
+  <data name="Biblia.Lectura.TarjetasAyuda" xml:space="preserve">
+    <value>[Ľõš vëŕšíçüľõš çõmõ ţãŕjëţãš. Ţõçá pãŕã ľëëŕ ëľ çãpíţüľõ: üñã fïľã põŕ vëŕšíçüľõ, çõñ ľãš đõš vëŕšïõñëš ľãđõ ã ľãđõ ý ľã Ɓïƀľïã máš ãñçĥã ã ľã ïžqüïëŕđã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Menu.Ver.OcultarGrilla" xml:space="preserve">
+    <value>[Õçüľţãŕ ľã ĝŕïľľã đë Vëŕšíçüľõš çõñ ľã ľëçţüŕã ãƀïëŕţã ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Menu.Ver.OcultarGrillaAyuda" xml:space="preserve">
+    <value>[Çõñ ëľ çãpíţüľõ ëñ ľëçţüŕã, ëľ çëñţŕõ ýã ľïšţã ţõđõš ľõš vëŕšíçüľõš: ã ľã ïžqüïëŕđã qüëđãñ ľõš ľïƀŕõš ý ľõš çãpíţüľõš, çõñ máš ľüĝãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Menu.Ver.LibrosColores" xml:space="preserve">
     <value>[Ľïƀŕõš đë ľã Ɓïƀľïã çõñ çõľõŕëš (ëñ ľã ľïšţã) ~~~~~~~~~~~~~~]</value>

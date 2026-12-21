@@ -13,8 +13,6 @@ internal static class MacPending
     /// <summary>Whole texts (short ones), and the start of the long ones.</summary>
     private static readonly string[] Texts =
     [
-        // Biblia: tarjetas o lectura.
-        "Cambiar cómo se ven los versículos", "▦ Tarjetas ⇄", "📖 Lectura ⇄",
         // Herramientas de texto: las placas nuevas.
         "Etiqueta", "Etiqueta de la placa",
         "La línea chica («Ministerio de alabanza»", "Enlace QR", "Enlace del código QR",
@@ -43,7 +41,6 @@ internal static class MacPending
         // El menú.
         "Nueva presentación o sermón…",
         "Multivista (público, escenario y OBS)…",
-        "Ocultar la grilla de Versículos con la lectura abierta",
     ];
 
     /// <summary>

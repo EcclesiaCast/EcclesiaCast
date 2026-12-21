@@ -90,21 +90,27 @@ public sealed partial class BibleTab : UserControl
 
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(MainViewModel.BibleChaptersOpen) or nameof(MainViewModel.SelectedBibleBook))
+        if (e.PropertyName is nameof(MainViewModel.BibleChaptersOpen) or nameof(MainViewModel.SelectedBibleBook)
+            or nameof(MainViewModel.ShowBibleVerseGrid))
             ShowChaptersRow();
     }
 
     /// <summary>
     /// Under the tiles, the chapters and the verses of the chosen book share
     /// the height with them; closed, or with no book, the tiles get it all.
+    /// With «Ocultar la grilla de Versículos» and the chapter in reading the
+    /// chapters stay, alone, and they need less height.
     /// </summary>
     private void ShowChaptersRow()
     {
         var open = _vm is { BibleChaptersOpen: true, SelectedBibleBook: not null };
+        var versesShown = _vm?.ShowBibleVerseGrid ?? true;
         var row = BibleGridHost.RowDefinitions[2];
-        row.Height = open ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        row.Height = !open ? new GridLength(0) : new GridLength(versesShown ? 1 : 0.6, GridUnitType.Star);
         row.MinHeight = open ? 120 : 0;
         ChaptersAndVerses.IsVisible = open;
+        VersesPane.IsVisible = versesShown;
+        Grid.SetColumnSpan(ChaptersPane, versesShown ? 1 : 3);
     }
 
     /// <summary>«🕘 Historial», or «🕘 Hist.» in a narrow panel; the sign is drawn beside it.</summary>

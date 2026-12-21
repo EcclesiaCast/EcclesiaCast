@@ -83,6 +83,9 @@
             <MenuItem Header="{t:T Menu.Ver.LibrosColores}" ToggleType="CheckBox"
                       IsChecked="{Binding IsBibleListColored, Mode=TwoWay}"
                       ToolTip.Tip="{t:T Menu.Ver.LibrosColoresAyuda}"/>
+            <MenuItem Header="{t:T Menu.Ver.OcultarGrilla}" ToggleType="CheckBox"
+                      IsChecked="{Binding HideBibleNumberGrids, Mode=TwoWay}"
+                      ToolTip.Tip="{t:T Menu.Ver.OcultarGrillaAyuda}"/>
             <Separator/>
             <MenuItem Header="Canciones y playlist a la derecha" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.LibraryRight}"/>

@@ -6,6 +6,8 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
+using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Ui;
 using EcclesiaCast.Desktop.Controls;
@@ -152,10 +154,17 @@ public sealed partial class MainWindow : Window
         Add(Key.D4, vm.ClearBackgroundCommand);
     }
 
+    /// <summary>↑ and ↓ belong to what has the focus when it is a list, a menu, a drop-down, a box or a slider.</summary>
+    private static bool OwnsVerticalArrows(object? source) =>
+        source is Visual visual
+        && visual.GetSelfAndVisualAncestors().Any(v =>
+            v is TextBox or ListBoxItem or ListBox or ComboBox or ComboBoxItem or Slider or MenuItem or Menu);
+
     /// <summary>
     /// The keys the window takes before anything under it. While the tour is
     /// on they are all its own. Otherwise ← and → move the slides, as in WPF's
-    /// OnPreviewKeyDown; when they belong to a box instead is SlideArrows'.
+    /// OnPreviewKeyDown (and ↑ and ↓ too, with the chapter read one verse per
+    /// row); when they belong to a box instead is SlideArrows'.
     /// Tunnelling, so a list or a button does not take them first to move its
     /// own focus. One handler for both: the order between two is not ours.
     /// </summary>
@@ -179,8 +188,25 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        if (e.Handled || (e.Key != Key.Left && e.Key != Key.Right) || _vm is not { } vm)
+        if (e.Handled || e.Key is not (Key.Left or Key.Right or Key.Up or Key.Down) || _vm is not { } vm)
             return;
+
+        // With the chapter read one verse per row, ↑ and ↓ also change verse.
+        // They are left alone while they move something: a list, a menu, a
+        // drop-down, a box, a slider.
+        if (e.Key is Key.Up or Key.Down)
+        {
+            if (!vm.IsBibleReading || e.KeyModifiers != KeyModifiers.None || OwnsVerticalArrows(e.Source))
+                return;
+
+            if (BibleCenterRules.ArrowStep(e.Key.ToString(), vm.IsBibleReading) is int verse)
+            {
+                vm.Navigate(verse, isRepeat: false);
+                e.Handled = true;
+            }
+
+            return;
+        }
 
         if (!SlideArrows.MoveSlides(
                 focusInTextBox: e.Source is TextBox,

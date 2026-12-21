@@ -150,6 +150,25 @@
                      entran, en una fila propia debajo (MainLayout.BibleToolsGoBelowTitle). -->
                 <WrapPanel Name="BibleGridTools" DockPanel.Dock="Right" HorizontalAlignment="Right"
                            IsVisible="{Binding IsBibleOpen}">
+                    <!-- La Biblia en su sección: el botón dice cómo se ve AHORA el centro -->
+                    <Button Name="BibleSectionButton" FontSize="11" Padding="8,4" Margin="10,0,0,0" VerticalAlignment="Center"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding ToggleBibleSectionCommand}"
+                            AutomationProperties.Name="{t:T Biblia.Lectura.Nombre}">
+                        <Panel>
+                            <StackPanel Name="ReadingFace" Orientation="Horizontal" Background="Transparent"
+                                        IsVisible="{Binding IsBibleSection}"
+                                        ToolTip.Tip="{t:T Biblia.Lectura.LecturaAyuda}">
+                                <PathIcon Data="{StaticResource BookSign}" Width="12" Height="11" Margin="0,0,5,0"/>
+                                <TextBlock Text="{t:T Biblia.Lectura.Lectura}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Name="CardsFace" Orientation="Horizontal" Background="Transparent"
+                                        IsVisible="{Binding !IsBibleSection}"
+                                        ToolTip.Tip="{t:T Biblia.Lectura.TarjetasAyuda}">
+                                <TextBlock Classes="sign" Text="{t:T Biblia.Lectura.Tarjetas}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Panel>
+                    </Button>
                     <!-- «Dividir versículos largos» del tema de la Biblia en uso, sin abrir el editor -->
                     <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center"
                                 IsEnabled="{Binding CanSplitBibleVerses}">

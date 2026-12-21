@@ -1109,7 +1109,7 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 **Pantallas nuevas sin versión Avalonia:**
 
 - Sermones en la pestaña Canciones (lista, ➕ Nuevo, menú, buscar). **M**
-- La Biblia en su propia sección y la lectura (tarjetas ⇄ lectura, ↑↓). **M**
+- ~~La Biblia en su propia sección y la lectura (tarjetas ⇄ lectura, ↑↓)~~ (tanda 28e, abajo).
   **Tanda 28e, punto 1 hecho:** Ver → «La Biblia en su propia sección» (`IsBibleSection`, prendida
   por defecto), la columna ancha de la Biblia (`LibraryWantsGrid` también con la sección) y el
   centro en lectura (`SlidesBlock`: una fila `Border.verse` por versículo con la clase `reading`
@@ -1118,6 +1118,13 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   **Punto 3 hecho:** Ver → «Libros de la Biblia con colores» (`IsBibleListColored`; el
   `BibleBookBrushConverter` de Mac lee el grupo con `BibleBookGroups`, como WPF). Quedó faltando
   sólo el punto 2.
+  **Punto 2 hecho:** el botón «📖 Lectura ⇄» / «▦ Tarjetas ⇄» (`BibleSectionButton`, dos caras
+  como el candado), ↑↓ en `MainWindow.OnWindowKey` (la regla es `BibleCenterRules.ArrowStep`; se
+  deja a las cajas, listas, menús, desplegables y deslizadores) y «Ocultar la grilla de
+  Versículos» (`BibleTab.ShowChaptersRow`: sin la grilla, los capítulos a todo el ancho y la
+  fila a 0,6*). Se sacó el renglón «Biblia» de `MissingOnMac` y sus dos textos `Falta.Biblia.*`.
+  Nada de esto necesita que la salida dibuje algo nuevo: la lectura es sólo de la ventana del
+  operador, y lo que se proyecta es lo mismo de siempre.
   Como en WPF, con la Biblia en su sección (o en grilla) la columna ancha pliega la playlist
   (`MainLayout.FoldPlaylistForGrid`): por eso las pruebas que abren la Biblia desde la playlist
   apagan la sección.

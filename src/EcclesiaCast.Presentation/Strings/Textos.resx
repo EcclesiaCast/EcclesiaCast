@@ -1533,12 +1533,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Falta.Sermones.Detalle" xml:space="preserve">
     <value>No está la sección Sermones ni su diseñador. Tampoco los formatos nuevos ni la galería de looks del diseñador de canciones.</value>
   </data>
-  <data name="Falta.Biblia.Titulo" xml:space="preserve">
-    <value>La Biblia en su propia sección</value>
-  </data>
-  <data name="Falta.Biblia.Detalle" xml:space="preserve">
-    <value>No está el botón «📖 Lectura ⇄» para cambiar entre tarjetas y lectura, ni moverse con ↑ y ↓, ni cambiar cómo se ven los versículos.</value>
-  </data>
   <data name="Falta.Multivista.Titulo" xml:space="preserve">
     <value>Multivista</value>
   </data>
@@ -1662,6 +1656,27 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Menu.Ver.BibliaSeccion" xml:space="preserve">
     <value>La Biblia en su propia sección (más ancha, con lectura)</value>
+  </data>
+  <data name="Biblia.Lectura.Nombre" xml:space="preserve">
+    <value>Cambiar cómo se ven los versículos</value>
+  </data>
+  <data name="Biblia.Lectura.Lectura" xml:space="preserve">
+    <value>Lectura ⇄</value>
+  </data>
+  <data name="Biblia.Lectura.LecturaAyuda" xml:space="preserve">
+    <value>El capítulo para leer, con las dos versiones lado a lado. Tocá para volver a las tarjetas. Clic en un versículo lo proyecta, igual que en las tarjetas.</value>
+  </data>
+  <data name="Biblia.Lectura.Tarjetas" xml:space="preserve">
+    <value>▦ Tarjetas ⇄</value>
+  </data>
+  <data name="Biblia.Lectura.TarjetasAyuda" xml:space="preserve">
+    <value>Los versículos como tarjetas. Tocá para leer el capítulo: una fila por versículo, con las dos versiones lado a lado y la Biblia más ancha a la izquierda.</value>
+  </data>
+  <data name="Menu.Ver.OcultarGrilla" xml:space="preserve">
+    <value>Ocultar la grilla de Versículos con la lectura abierta</value>
+  </data>
+  <data name="Menu.Ver.OcultarGrillaAyuda" xml:space="preserve">
+    <value>Con el capítulo en lectura, el centro ya lista todos los versículos: a la izquierda quedan los libros y los capítulos, con más lugar.</value>
   </data>
   <data name="Menu.Ver.LibrosColores" xml:space="preserve">
     <value>Libros de la Biblia con colores (en la lista)</value>

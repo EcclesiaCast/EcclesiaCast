@@ -34,7 +34,6 @@ internal static class MissingOnMac
         new(Textos.Falta_Grupo_Nuevo,
         [
             new("Sermones", Textos.Falta_Sermones_Titulo, Textos.Falta_Sermones_Detalle),
-            new("Biblia", Textos.Falta_Biblia_Titulo, Textos.Falta_Biblia_Detalle),
             new("Multivista", Textos.Falta_Multivista_Titulo, Textos.Falta_Multivista_Detalle),
             new("Cuenta", Textos.Falta_Cuenta_Titulo, Textos.Falta_Cuenta_Detalle),
             new("Transmision", Textos.Falta_Transmision_Titulo, Textos.Falta_Transmision_Detalle),

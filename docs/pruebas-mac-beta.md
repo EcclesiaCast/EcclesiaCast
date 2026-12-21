@@ -91,6 +91,13 @@ video de 1080p y uno de 4K, y conexión a internet.
    lista)»: cada libro de la lista lleva su barra y su fondo del color del grupo, como las
    fichas de la grilla; destildado, vuelven a ser blancos sobre fondo liso. Al cerrar y abrir
    el programa quedan como se dejaron.
+   **Tarjetas ⇄ lectura:** sobre los versículos, el botón dice «📖 Lectura ⇄» (con la
+   lectura puesta) o «▦ Tarjetas ⇄»; al tocarlo pasa al otro modo y vuelve. Con la lectura
+   abierta y una caja sin el cursor, ↑ y ↓ pasan de versículo como ← y →, y no hacen nada
+   con ⇧ o ⌘ apretados; con las tarjetas, ↑ y ↓ no pasan nada. Con el cursor en la caja de
+   la cita o en una lista, ↑ y ↓ son de esa caja o lista. Ver → «Ocultar la grilla de
+   Versículos con la lectura abierta», con la Biblia en grilla: queda sólo la grilla de
+   capítulos, a todo el ancho; con las tarjetas, la grilla de versículos vuelve.
 3. Playlist: arrastrar canciones, versículos y medios; cambiar el orden
    arrastrando; ⌘ + borrar saca la fila elegida.
 4. Diapositivas: arrastrar para cambiar el orden; buscar en la letra con ⌘G y
@@ -220,8 +227,8 @@ No se anota como falla (es lo que dice Ayuda → «Qué falta en Mac»):
 proyectar un PowerPoint sin pasar a PDF, el panel web y 🖼 Imágenes, capturar otra
 ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
 buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
-canción, el corrector, y lo que llegó a Windows en la 1.6 (sermones, la
-Biblia en su sección, multivista, los
+canción, el corrector, y lo que llegó a Windows en la 1.6 (sermones,
+multivista, los
 estilos de la cuenta regresiva, lo nuevo de «Estilos de la transmisión» y de las placas,
 brillo y transiciones nuevas, restaurar en parte y guardar con
 archivos, la barra de arriba compacta).

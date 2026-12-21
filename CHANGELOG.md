@@ -7,6 +7,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, el cambio entre tarjetas y lectura de la Biblia: el botón «📖 Lectura ⇄» / «▦ Tarjetas ⇄»
+  arriba de los versículos dice cómo se ven ahora y, al tocarlo, pasa al otro modo (tarjetas, o el
+  capítulo para leer). Con la lectura abierta, ↑ y ↓ pasan de versículo, igual que ← y →. Y Ver →
+  «Ocultar la grilla de Versículos con la lectura abierta» deja a la izquierda sólo los libros y
+  los capítulos. Con esto, el tutorial 03 («📖 Lectura ⇄») ya es cierto en Mac, y «Qué falta en
+  Mac» deja de nombrar la Biblia.
+
 - En Mac, Ver → «Libros de la Biblia con colores (en la lista)»: la lista de libros lleva la
   barra y el fondo del color de su grupo (Ley, Historia, Poesía…), igual que las fichas de la
   grilla. Queda guardado.
