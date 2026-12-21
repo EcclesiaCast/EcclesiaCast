@@ -551,6 +551,46 @@
                                          ToolTip="El código del color, por si lo querés copiar o pegar"/>
                             </DockPanel>
 
+                            <TextBlock Text="Palabras destacadas" Style="{StaticResource FieldLabel}"
+                                       Visibility="{Binding IsBibleKind, Converter={StaticResource InverseBoolToVis}}"/>
+                            <StackPanel Visibility="{Binding IsBibleKind, Converter={StaticResource InverseBoolToVis}}">
+                                <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,4"
+                                           Text="Las palabras de una canción que se marcan con «Destacar» en el editor (quedan *así*) se proyectan con esta letra. Vacío: la misma letra, en cursiva."/>
+                                <ComboBox x:Name="EmphasisFontCombo" IsEditable="True" FontSize="12"
+                                          Text="{Binding EmphasisFontFamily, UpdateSourceTrigger=PropertyChanged}"
+                                          ToolTip="La segunda letra: la de las palabras destacadas">
+                                    <ComboBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel/>
+                                        </ItemsPanelTemplate>
+                                    </ComboBox.ItemsPanel>
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding}" Width="170" TextTrimming="CharacterEllipsis"
+                                                           VerticalAlignment="Center"/>
+                                                <TextBlock Text="Santo 123" FontFamily="{Binding}" FontSize="15"
+                                                           VerticalAlignment="Center" Opacity="0.85"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <DockPanel Margin="0,6,0,0">
+                                    <Button DockPanel.Dock="Left" Padding="4" Margin="0,0,6,0"
+                                            Style="{StaticResource DarkButton}"
+                                            Command="{Binding PickEmphasisColorCommand}" ToolTip="Elegir otro color para las palabras destacadas">
+                                        <Border Width="38" Height="18" CornerRadius="3"
+                                                Background="{Binding EmphasisColor, Converter={StaticResource HexToBrush}}"
+                                                BorderBrush="#66FFFFFF" BorderThickness="1"/>
+                                    </Button>
+                                    <Button DockPanel.Dock="Right" Content="Mismo color" Padding="8,3" Margin="6,0,0,0" FontSize="11"
+                                            Style="{StaticResource DarkButton}" Command="{Binding ClearEmphasisColorCommand}"
+                                            ToolTip="Las palabras destacadas usan el color de la letra"/>
+                                    <TextBox Style="{StaticResource Field}" Text="{Binding EmphasisColor, UpdateSourceTrigger=PropertyChanged}"
+                                             ToolTip="Vacío: el mismo color de la letra"/>
+                                </DockPanel>
+                            </StackPanel>
+
                             <TextBlock Text="Alineación" Style="{StaticResource FieldLabel}"/>
                             <StackPanel Orientation="Horizontal">
                                 <RadioButton Content="Izquierda" Style="{StaticResource SegRadio}" GroupName="AlignH"

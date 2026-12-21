@@ -263,6 +263,12 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
     [ObservableProperty] private string _lineBandColor = "#000000";
     [ObservableProperty] private double _lineBandOpacityPercent = 100;
     [ObservableProperty] private string _textColor = "#FFFFFF";
+
+    /// <summary>Second typeface for the words of a song between asterisks; empty = the same one in italics.</summary>
+    [ObservableProperty] private string _emphasisFontFamily = string.Empty;
+
+    /// <summary>Colour of those words; empty = the text colour.</summary>
+    [ObservableProperty] private string _emphasisColor = string.Empty;
     [ObservableProperty] private int _alignHIndex = 1;                 // 0 Izq · 1 Centro · 2 Der
     [ObservableProperty] private int _alignVIndex = 1;                 // 0 Arriba · 1 Centro · 2 Abajo
     [ObservableProperty] private double _marginHorizontal = 110;
@@ -570,6 +576,8 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         LineBandColor = theme.LineBandColor;
         LineBandOpacityPercent = theme.LineBandOpacity * 100;
         TextColor = theme.TextColor;
+        EmphasisFontFamily = theme.EmphasisFontFamily ?? string.Empty;
+        EmphasisColor = theme.EmphasisColor ?? string.Empty;
         AlignHIndex = (int)theme.AlignH;
         AlignVIndex = (int)theme.AlignV;
         MarginHorizontal = theme.MarginHorizontal;
@@ -668,6 +676,8 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         LineBandColor = string.IsNullOrWhiteSpace(LineBandColor) ? "#000000" : LineBandColor.Trim(),
         LineBandOpacity = Math.Clamp(LineBandOpacityPercent / 100, 0, 1),
         TextColor = TextColor,
+        EmphasisFontFamily = string.IsNullOrWhiteSpace(EmphasisFontFamily) ? null : EmphasisFontFamily.Trim(),
+        EmphasisColor = string.IsNullOrWhiteSpace(EmphasisColor) ? null : EmphasisColor.Trim(),
         AlignH = (HAlign)Math.Clamp(AlignHIndex, 0, 2),
         AlignV = (VAlign)Math.Clamp(AlignVIndex, 0, 2),
         MarginHorizontal = MarginHorizontal,
@@ -740,7 +750,11 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         };
 
         if (!isBible)
-            return new SlideContent(text, "Santo, santo, santo — Reginald Heber", null, theme);
+        {
+            // «Señor» and «Dios» go stressed, so the second typeface shows.
+            var (plain, stressed) = LyricEmphasis.Parse(text.Replace("Señor", "*Señor*").Replace("Dios ", "*Dios* "));
+            return new SlideContent(plain, "Santo, santo, santo — Reginald Heber", null, theme, Emphasis: stressed);
+        }
 
         if (theme.ShowVerseNumbers)
             text = "16 " + text;
@@ -1205,6 +1219,17 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         if (picked is not null)
             OutlineColor = picked;
     }
+
+    [RelayCommand]
+    private void PickEmphasisColor()
+    {
+        var picked = ColorPickerHelper.Pick(string.IsNullOrWhiteSpace(EmphasisColor) ? TextColor : EmphasisColor);
+        if (picked is not null)
+            EmphasisColor = picked;
+    }
+
+    [RelayCommand]
+    private void ClearEmphasisColor() => EmphasisColor = string.Empty;
 
     [RelayCommand]
     private void PickCaptionColor()

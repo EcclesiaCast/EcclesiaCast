@@ -121,7 +121,13 @@ public partial class SongDesignerWindow : Window
         // Caption omitted in the editor so the box uses the full canvas; a
         // verse in the Bible's look keeps its reference, which is its caption.
         var (main, second) = SermonVerses.Shown(_texts[index], _overrides[index]);
-        return new SlideContent(main, CaptionAt(index), second, ThemeAt(index), _overrides[index]);
+        if (_song.IsSermon)
+            return new SlideContent(main, CaptionAt(index), second, ThemeAt(index), _overrides[index]);
+
+        // A song's words between asterisks go in the theme's second typeface, as on screen.
+        var (plain, emphasis) = LyricEmphasis.Parse(main);
+        return new SlideContent(plain, CaptionAt(index), second, ThemeAt(index), _overrides[index],
+            emphasis.IsEmpty ? null : emphasis);
     }
 
     /// <summary>

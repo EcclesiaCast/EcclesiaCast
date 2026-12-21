@@ -706,7 +706,10 @@ public partial class SlideView : UserControl
             ? new TextSpan(from, to - from)
             : null;
 
-        if (marked.Count == 0 && selection is null)
+        // The song's words between asterisks, in the theme's second typeface.
+        var stressed = isMain ? EmphasisLook.MarksOf(Slide, text) : [];
+
+        if (marked.Count == 0 && selection is null && stressed.Count == 0)
         {
             target.Inlines.Add(new Run(text));
             return;
@@ -725,12 +728,20 @@ public partial class SlideView : UserControl
             cuts.Add(picked.Start);
             cuts.Add(picked.End);
         }
+        foreach (var mark in stressed)
+        {
+            cuts.Add(mark.Start);
+            cuts.Add(mark.End);
+        }
 
+        var look = stressed.Count > 0 ? EmphasisLook.Of(CurrentTheme, EffectiveItalic) : null;
         var edges = cuts.ToList();
         for (var i = 0; i + 1 < edges.Count; i++)
         {
             var piece = new TextSpan(edges[i], edges[i + 1] - edges[i]);
             var run = new Run(text.Substring(piece.Start, piece.Length));
+            if (look is not null && stressed.Any(m => m.Contains(piece)))
+                look.Dress(run);
             if (selection is { } chosen && chosen.Contains(piece))
             {
                 run.Background = SelectionBrush;

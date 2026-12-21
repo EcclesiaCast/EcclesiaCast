@@ -165,7 +165,10 @@ public sealed record RemoteOutput(
     EcclesiaCast.Core.Presentation.CountdownStyle? CountdownStyle = null,
     string CountdownBackdrop = "",
     string CountdownBackdropKey = "",
-    bool OverlayHidden = false);
+    bool OverlayHidden = false,
+    IReadOnlyList<int[]>? MainStress = null,
+    string StressFont = "",
+    string StressColor = "");
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page

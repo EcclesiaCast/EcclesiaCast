@@ -36,6 +36,11 @@ En la pestaña **Canciones**:
   `[Estrofa 1]` no se proyecta, solo le pone nombre a los párrafos que siguen:
   los botones **Coro**, **Estrofa**, **Puente** y **Final**, arriba de la letra,
   la escriben por vos sobre el párrafo donde está el cursor.
+  Para **destacar palabras con otra letra** (por ejemplo, «Santo es el *Señor*»),
+  elegilas y tocá **Destacar** (o Ctrl+B): quedan entre asteriscos y se proyectan
+  con la segunda letra del tema (🎨 Temas → Letra → «Palabras destacadas»; si el
+  tema no tiene una, salen en cursiva). Tocalo otra vez con el cursor adentro
+  para sacarlo.
 - **➕ → Traer de otro programa…** trae **todas** las canciones de ProPresenter o de
   EasyWorship de una vez. Arriba elegís el programa (cada opción dice cuántas
   canciones encontró); la ventana busca sola dónde está instalado (ProPresenter
@@ -671,6 +676,9 @@ Botón **🎨 Temas** en la barra superior:
   **+** (con Shift, de a diez).
 - La **caja de texto** se arrastra sobre el lienzo, se redimensiona desde
   cualquiera de sus 8 manijas y se ajusta fino con las flechas.
+- **Palabras destacadas** (sólo en los temas de canciones): la segunda letra y su
+  color para las palabras que en el editor se marcaron con **Destacar**. Vacío
+  quiere decir la misma letra, en cursiva; «Mismo color» usa el de la letra.
 - La **leyenda** (título y artista en canciones, referencia en la Biblia) tiene
   su propia tipografía, color, tamaño y posición; podés ocultarla.
 - **Usar en canciones / Usar en Biblia** fija el tema por defecto de cada uno.

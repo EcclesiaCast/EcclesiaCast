@@ -112,6 +112,16 @@ public sealed class SlideTheme
     /// <summary>Casing applied to the projected text (none, ALL CAPS, Title, Sentence, lower).</summary>
     public TextCase TextCase { get; set; }
 
+    /// <summary>
+    /// Second typeface, for the words of a song written between asterisks
+    /// (see <see cref="Songs.LyricEmphasis"/>). Null keeps the main font and
+    /// draws those words in italics instead (upright if the theme is italic).
+    /// </summary>
+    public string? EmphasisFontFamily { get; set; }
+
+    /// <summary>Colour of the stressed words; null keeps the text colour.</summary>
+    public string? EmphasisColor { get; set; }
+
     public bool Shadow { get; set; } = true;
 
     /// <summary>How dark the drop shadow is, 0–1. Only used when <see cref="Shadow"/> is on.</summary>

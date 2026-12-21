@@ -412,17 +412,38 @@ public static class OutputPage
 
             // Writes the text with the highlighted stretches ([start, length]
             // pairs, in order) wrapped in <mark>.
-            function setText(el, text, marks) {
+            // «stress»: a song's words written between asterisks, drawn in the
+            // theme's second typeface (or in italics when it has none).
+            function setText(el, text, marks, stress, s) {
               el.textContent = '';
-              var at = 0;
-              (marks || []).forEach(function (m) {
-                if (m[0] > at) el.appendChild(document.createTextNode(text.substring(at, m[0])));
-                var mark = document.createElement('mark');
-                mark.textContent = text.substring(m[0], m[0] + m[1]);
-                el.appendChild(mark);
-                at = m[0] + m[1];
-              });
-              if (at < text.length) el.appendChild(document.createTextNode(text.substring(at)));
+              marks = marks || [];
+              stress = stress || [];
+              var cuts = [0, text.length];
+              marks.concat(stress).forEach(function (m) { cuts.push(m[0], Math.min(m[0] + m[1], text.length)); });
+              cuts = cuts.filter(function (c, i, all) { return c >= 0 && c <= text.length && all.indexOf(c) === i; })
+                .sort(function (a, b) { return a - b; });
+              function inside(list, a, b) {
+                return list.some(function (m) { return m[0] <= a && m[0] + m[1] >= b; });
+              }
+              for (var i = 0; i + 1 < cuts.length; i++) {
+                var a = cuts[i], b = cuts[i + 1];
+                if (b <= a) continue;
+                var node = document.createTextNode(text.substring(a, b));
+                if (inside(stress, a, b)) {
+                  var span = document.createElement('span');
+                  if (s && s.stressFont) span.style.fontFamily = "'" + s.stressFont.replace(/["']/g, '') + "', 'Segoe UI', sans-serif";
+                  else span.style.fontStyle = s && s.italic ? 'normal' : 'italic';
+                  if (s && s.stressColor) span.style.color = s.stressColor;
+                  span.appendChild(node);
+                  node = span;
+                }
+                if (inside(marks, a, b)) {
+                  var mark = document.createElement('mark');
+                  mark.appendChild(node);
+                  node = mark;
+                }
+                el.appendChild(node);
+              }
             }
 
             // Draws the picture or video that is alone on the screen, and takes it
@@ -883,7 +904,7 @@ public static class OutputPage
               // Nothing changed: leave it alone, or the fade would replay at every poll.
               // A new text fades; a change of design alone (the style editor
               // is open) is applied on the spot, with no fade at all.
-              var cKey = JSON.stringify([text, s.secondaryText, tag, s.mainMarks, s.secondaryMarks]);
+              var cKey = JSON.stringify([text, s.secondaryText, tag, s.mainMarks, s.secondaryMarks, s.mainStress, s.stressFont, s.stressColor]);
               var sKey = JSON.stringify([st, !!s.overlay]);
               if (cKey === contentKey && sKey === styleKey) return;
               var textChanged = cKey !== contentKey;
@@ -957,7 +978,7 @@ public static class OutputPage
               stage.style.textTransform = st.uppercase ? 'uppercase' : 'none';
               swrap.style.maxWidth = 'min(' + st.widthPercent + 'vw, 100%)';
 
-              setText(smain, text, s.mainMarks);
+              setText(smain, text, s.mainMarks, s.mainStress, s);
               show(ssecondary, !!s.secondaryText);
               setText(ssecondary, s.secondaryText || '', s.secondaryMarks);
               show(label, !!tag);
@@ -1043,7 +1064,7 @@ public static class OutputPage
                     }).join(',')
                 : '0 0 1.4vh rgba(0,0,0,.85)';
 
-              setText(main, s.showText ? (s.mainText || '') : '', s.showText ? s.mainMarks : []);
+              setText(main, s.showText ? (s.mainText || '') : '', s.showText ? s.mainMarks : [], s.showText ? s.mainStress : [], s);
               show(secondary, s.showText && !!s.secondaryText);
               setText(secondary, s.secondaryText || '', s.secondaryMarks);
               show(caption, s.showText && !!s.caption);

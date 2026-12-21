@@ -222,10 +222,16 @@ public sealed partial class MainViewModel
             {
                 // A verse in two versions: the second goes under it, as in the Bible tab.
                 var (main, second) = sermon ? SermonVerses.Shown(piece, over) : (piece, null);
+
+                // Words between asterisks go in the theme's second typeface.
+                var emphasis = EmphasisMarks.None;
+                if (!sermon)
+                    (main, emphasis) = LyricEmphasis.Parse(main);
+
                 Slides.Add(new SlideItemViewModel(
                     Slides.Count,
                     section.Label,
-                    new SlideContent(main, slideCaption, second, slideTheme, over),
+                    new SlideContent(main, slideCaption, second, slideTheme, over, emphasis.IsEmpty ? null : emphasis),
                     sectionId: section.Id)
                 {
                     CardText = sermon ? SermonSlides.CardText(piece, section.GetOverride()) : null,

@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Input;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
 
@@ -60,6 +61,43 @@ public partial class SongEditorWindow : Window
         LyricsBox.Select(change.Start, change.Length);
         LyricsBox.SelectedText = change.Text;
         LyricsBox.Select(change.Caret, 0);
+    }
+
+    /// <summary>
+    /// «Destacar» (or Ctrl+B): puts the selected words between asterisks, so
+    /// they are projected in the theme's second typeface, or takes them out.
+    /// Only the changed stretch is replaced, so Ctrl+Z takes it back.
+    /// </summary>
+    private void Emphasis_Click(object sender, RoutedEventArgs e) => ToggleEmphasis();
+
+    private void LyricsBox_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.B && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            ToggleEmphasis();
+            e.Handled = true;
+        }
+    }
+
+    private void ToggleEmphasis()
+    {
+        var before = LyricsBox.Text;
+        var (after, start, length) = LyricEmphasis.Toggle(before, LyricsBox.SelectionStart, LyricsBox.SelectionLength);
+        LyricsBox.Focus();
+        if (after == before)
+            return;
+
+        var head = 0;
+        while (head < before.Length && head < after.Length && before[head] == after[head])
+            head++;
+        var tail = 0;
+        while (tail < before.Length - head && tail < after.Length - head
+               && before[before.Length - 1 - tail] == after[after.Length - 1 - tail])
+            tail++;
+
+        LyricsBox.Select(head, before.Length - head - tail);
+        LyricsBox.SelectedText = after.Substring(head, after.Length - head - tail);
+        LyricsBox.Select(start, length);
     }
 
     private void Save_Click(object sender, RoutedEventArgs e)

@@ -7,6 +7,15 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Dos tipos de letra en una misma canción, para destacar palabras.** En el editor de la canción
+  elegí las palabras y tocá **Destacar** (o Ctrl+B): quedan entre asteriscos (`*así*`) y se
+  proyectan con la segunda letra del tema. Tocarlo otra vez las deja como antes.
+  - La segunda letra y su color se eligen en 🎨 Temas → Letra → «Palabras destacadas». Si el tema
+    no tiene una, esas palabras salen en cursiva con la misma letra.
+  - Se ve igual en la pantalla, las vistas previas, las tarjetas y la transmisión (OBS o vMix). En
+    el escenario, el celular y la búsqueda la letra aparece sin los asteriscos.
+  - Un asterisco suelto, como «x2 *», no cambia nada: sólo cuentan los pares en un mismo renglón.
+
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.

@@ -352,10 +352,10 @@ public static class SlideTextFit
     private static bool Fits(Style style, string main, string? secondary, double size,
         double width, double height, double pixelsPerDip)
     {
-        var mainHeight = MeasureHeight(style, main, size, width, pixelsPerDip);
+        var mainHeight = MeasureHeight(style, main, size, width, pixelsPerDip, stressed: true);
         if (mainHeight > height)
             return false;
-        if (style.FitToWidth && WidestLine(style, main, size, pixelsPerDip) > width)
+        if (style.FitToWidth && WidestLine(style, main, size, pixelsPerDip, stressed: true) > width)
             return false;
 
         if (string.IsNullOrEmpty(secondary))
@@ -368,19 +368,29 @@ public static class SlideTextFit
     }
 
     /// <summary>Width of the longest line (split on hard breaks) at a given size, unwrapped.</summary>
-    private static double WidestLine(Style style, string text, double fontSize, double pixelsPerDip)
+    private static double WidestLine(Style style, string text, double fontSize, double pixelsPerDip, bool stressed = false)
     {
         var widest = 0d;
+        var offset = 0;
         foreach (var line in text.Split('\n'))
         {
             var formatted = Format(style, line.Length == 0 ? " " : line, fontSize, double.PositiveInfinity, pixelsPerDip);
+            if (stressed && line.Length > 0)
+                style.Stress(formatted, text, offset, line.Length);
             widest = Math.Max(widest, formatted.WidthIncludingTrailingWhitespace);
+            offset += line.Length + 1;
         }
         return widest;
     }
 
-    private static double MeasureHeight(Style style, string text, double fontSize, double maxWidth, double pixelsPerDip) =>
-        Format(style, text, fontSize, maxWidth, pixelsPerDip).Height;
+    private static double MeasureHeight(Style style, string text, double fontSize, double maxWidth, double pixelsPerDip,
+        bool stressed = false)
+    {
+        var formatted = Format(style, text, fontSize, maxWidth, pixelsPerDip);
+        if (stressed)
+            style.Stress(formatted, text, 0, text.Length);
+        return formatted.Height;
+    }
 
     private static FormattedText Format(Style style, string text, double fontSize, double maxWidth, double pixelsPerDip)
     {
@@ -411,6 +421,19 @@ public static class SlideTextFit
         public double SecondaryScale => Theme.SecondaryMatchesPrimary ? 1.0 : Theme.SecondaryScale;
 
         private Typeface? _typeface;
+
+        /// <summary>
+        /// Gives the song's stressed words (between asterisks) their typeface
+        /// in a measured piece of the main text, so the fit counts their width.
+        /// </summary>
+        public void Stress(FormattedText formatted, string mainText, int offset, int length)
+        {
+            var marks = EmphasisLook.MarksOf(slide, mainText);
+            if (marks.Count == 0)
+                return;
+
+            EmphasisLook.Of(Theme, Override?.Italic ?? Theme.Italic).Dress(formatted, marks, offset, length);
+        }
 
         public Typeface Typeface => _typeface ??= new(
             new FontFamily(Override?.FontFamily ?? Theme.FontFamily),

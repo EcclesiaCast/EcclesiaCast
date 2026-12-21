@@ -274,6 +274,10 @@ public sealed class SlideThumbnail : Border
             HorizontalAlignment = HorizontalAlignment.Center,
             TextDecorations = Decorations(over),
         };
+        // The song's words between asterisks, in the theme's second typeface.
+        if (EmphasisLook.MarksOf(slide, main) is { Count: > 0 } stressed)
+            EmphasisLook.Of(theme, italic).Fill(mainText.Inlines, main!, stressed);
+
         if (over?.LineSpacing is double spacing && spacing > 0)
         {
             mainText.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;

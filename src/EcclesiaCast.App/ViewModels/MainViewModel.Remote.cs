@@ -344,6 +344,12 @@ public sealed partial class MainViewModel
             AlignH: (over?.AlignH ?? theme.AlignH).ToString().ToLowerInvariant(),
             AlignV: (over?.AlignV ?? theme.AlignV).ToString().ToLowerInvariant(),
             MainMarks: withBoxes ? [] : Marks(_presentation.Highlight.Resolve(slide?.MainText)),
+            // A song's words between asterisks, in the theme's second typeface.
+            MainStress: withBoxes || slide?.Emphasis is not { IsEmpty: false } stress
+                ? []
+                : Marks(stress.Within(streamMain.Length)),
+            StressFont: theme.EmphasisFontFamily ?? string.Empty,
+            StressColor: theme.EmphasisColor ?? string.Empty,
             SecondaryMarks: Marks(_presentation.Highlight.Resolve(slide?.SecondaryText, includeSpans: false)),
             Media: parts.Media && let ? OnAirMedia() : null,
             Style: channel != OutputChannel.Plates && style is { FollowProjector: false }
