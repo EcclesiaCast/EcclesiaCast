@@ -53,6 +53,7 @@
             <RadioButton x:Name="SoundPill" Content="Sonido" Style="{StaticResource SectionItem}"/>
             <RadioButton x:Name="ListeningPill" Content="Seguir la canción" Style="{StaticResource SectionItem}"
                          Visibility="{Binding IsListeningAvailable, Converter={StaticResource BoolToVis}}"/>
+            <RadioButton x:Name="SongsPill" Content="Canciones" Style="{StaticResource SectionItem}"/>
             <RadioButton x:Name="TransitionsPill" Content="Transiciones" Style="{StaticResource SectionItem}"/>
             <RadioButton x:Name="VideosPill" Content="Videos" Style="{StaticResource SectionItem}"/>
             <RadioButton x:Name="PhonePill" Content="Celular" Style="{StaticResource SectionItem}"/>
@@ -254,6 +255,21 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
+                </StackPanel>
+
+                <!-- Canciones -->
+                <StackPanel Visibility="{Binding IsChecked, ElementName=SongsPill, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="Canciones" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Style="{StaticResource SectionText}"
+                               Text="Diapositivas que el programa suma solo a cada canción al abrirla. No se guardan en la letra: si apagás la casilla, desaparecen de todas las canciones. Los sermones no las llevan."/>
+                    <CheckBox Content="Empezar cada canción con una diapositiva del título y el autor" Foreground="White" Margin="0,12,0,0"
+                              IsChecked="{Binding SongTitleSlide, Mode=TwoWay}"/>
+                    <TextBlock Style="{StaticResource SectionText}" Margin="22,4,0,0"
+                               Text="Con el tema de la canción. Si no tiene autor, sólo el título."/>
+                    <CheckBox Content="Terminar cada canción con una diapositiva vacía (sólo el fondo)" Foreground="White" Margin="0,12,0,0"
+                              IsChecked="{Binding SongEndSlide, Mode=TwoWay}"/>
+                    <TextBlock Style="{StaticResource SectionText}" Margin="22,4,0,0"
+                               Text="Para dejar el fondo sin letra al terminar de cantar, sin apagar la pantalla."/>
                 </StackPanel>
 
                 <!-- Rendimiento -->

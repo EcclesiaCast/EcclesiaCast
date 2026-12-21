@@ -165,6 +165,19 @@ Lo mismo vale para las diapositivas de un sermón.
   de la grilla lo muestra detrás de la letra. Pegar un formato o volver todo al tema no lo borra.
   Sirve también en los sermones.
 
+### Diapositiva de título y diapositiva final
+
+En **⚙ Ajustes → Canciones** hay dos casillas, apagadas de entrada. **Empezar cada
+canción con una diapositiva del título y el autor** suma antes de la letra una
+diapositiva con el nombre de la canción y, abajo, el autor (si no tiene autor, sólo
+el título), con el tema de la canción. **Terminar cada canción con una diapositiva
+vacía** suma al final una diapositiva sin letra: se ve sólo el fondo, para cuando
+terminan de cantar. Las pone el programa solo al abrir la canción y **no se guardan
+en la letra**: si apagás la casilla, desaparecen de todas las canciones. Funcionan
+como cualquier diapositiva (flechas, vista previa, escenario, celular y OBS), pero
+no se editan, no se copian, no se borran ni se arrastran a otro lugar. Los sermones
+no las llevan.
+
 ## Presentaciones y sermones
 
 Van en la pestaña **Sermones**, aparte de las canciones. **➕ Nuevo** pide un nombre

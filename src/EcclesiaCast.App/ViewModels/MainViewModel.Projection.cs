@@ -323,7 +323,7 @@ public sealed partial class MainViewModel
 
         var cameFromBible = _liveSlideOrigin == SlideOrigin.Bible;
         _liveSlideOrigin = item.Verses is not null ? SlideOrigin.Bible
-            : item.SectionId != 0 ? SlideOrigin.Song
+            : item.IsSongSlide ? SlideOrigin.Song
             : SlideOrigin.None;
         _liveIsSermon = item.SectionId != 0 && SelectedSong?.IsSermon == true;
         _textLiveTitle = GridTitle;
@@ -337,7 +337,8 @@ public sealed partial class MainViewModel
         // A song reaching the screen may draw its own background. Done after
         // going live so the slide already exists and the output doesn't dip
         // into "background only" on the way.
-        if (item.SectionId != 0)
+        // Its title and end slides too: the end one is there for the background.
+        if (item.IsSongSlide)
         {
             // Another song: a slide's own background of the last one gives back what it covered.
             if (SelectedSong?.Id != _songBackgroundRunId)

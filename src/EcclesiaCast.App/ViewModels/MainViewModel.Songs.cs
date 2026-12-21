@@ -117,6 +117,49 @@ public sealed partial class MainViewModel
         _songMaxLines = int.TryParse(_settings.Get(SongMaxLinesKey), out var lines)
             ? Math.Clamp(lines, 0, SlideSplitter.MaxLinesLimit)
             : 0;
+        _songTitleSlide = SongExtraSlides.IsOn(_settings.Get(SongExtraSlides.TitleKey));
+        _songEndSlide = SongExtraSlides.IsOn(_settings.Get(SongExtraSlides.EndKey));
+    }
+
+    /// <summary>
+    /// Settings → Canciones: every song starts with a slide of its title and
+    /// artist (asked for on 20/12/2026). Off unless turned on; never saved in the song.
+    /// </summary>
+    [ObservableProperty]
+    private bool _songTitleSlide;
+
+    /// <summary>Settings → Canciones: every song ends with an empty slide, only the background.</summary>
+    [ObservableProperty]
+    private bool _songEndSlide;
+
+    partial void OnSongTitleSlideChanged(bool value)
+    {
+        _settings.Set(SongExtraSlides.TitleKey, SongExtraSlides.Store(value));
+        RebuildOpenSongKeepingPlace();
+    }
+
+    partial void OnSongEndSlideChanged(bool value)
+    {
+        _settings.Set(SongExtraSlides.EndKey, SongExtraSlides.Store(value));
+        RebuildOpenSongKeepingPlace();
+    }
+
+    /// <summary>The song in the grid is built again, keeping the playlist place and the live slide.</summary>
+    private void RebuildOpenSongKeepingPlace()
+    {
+        if (SelectedSong is null || !IsSongOpen)
+            return;
+
+        var wasOpening = _openingPlaylistItem;
+        _openingPlaylistItem = true;
+        try
+        {
+            RebuildSlidesPreservingLive(BuildSongSlides);
+        }
+        finally
+        {
+            _openingPlaylistItem = wasOpening;
+        }
     }
 
     partial void OnSongMaxLinesChanged(int value)
@@ -204,6 +247,15 @@ public sealed partial class MainViewModel
         var sermon = SelectedSong.IsSermon;
         SlideTheme? bibleTheme = null;
 
+        // Settings → Canciones: the title slide first, in the song's theme.
+        // Added here and never saved, so turning it off takes it out of every song.
+        if (SongTitleSlide && SongExtraSlides.TitleText(SelectedSong) is { } titleText)
+            Slides.Add(new SlideItemViewModel(
+                Slides.Count, SongExtraSlides.TitleLabel, new SlideContent(titleText, null, null, theme))
+            {
+                IsSongExtra = true,
+            });
+
         foreach (var section in SelectedSong.Sections)
         {
             // A sermon's verse in the Bible's look is drawn as the Bible tab
@@ -238,6 +290,14 @@ public sealed partial class MainViewModel
                 Slides.Add(card);
             }
         }
+
+        // And the empty one last: no words, only the background.
+        if (SongEndSlide && SongExtraSlides.HasEnd(SelectedSong) && Slides.Any(s => s.SectionId != 0))
+            Slides.Add(new SlideItemViewModel(
+                Slides.Count, SongExtraSlides.EndLabel, new SlideContent(string.Empty, null, null, theme))
+            {
+                IsSongExtra = true,
+            });
 
         PreviewSlide = Slides.FirstOrDefault()?.Slide;
     }
@@ -470,7 +530,10 @@ public sealed partial class MainViewModel
         if (fromIndex < 0)
             return;
 
-        if (SlidePlaces.MoveTarget(sections.Count, fromIndex, gap) is not int toIndex)
+        // The gap is counted in cards: a long block takes several and the
+        // title and end slides none, so it is turned into a gap among blocks.
+        var blockGap = SlidePlaces.BlockGap(Slides.Select(s => s.SectionId).ToList(), gap);
+        if (SlidePlaces.MoveTarget(sections.Count, fromIndex, blockGap) is not int toIndex)
             return;
 
         var before = SongSnapshot.Of(SelectedSong);
