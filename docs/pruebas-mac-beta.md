@@ -220,6 +220,14 @@ video de 1080p y uno de 4K, y conexión a internet.
     entrar sin salirse; al reabrir el programa quedan igual. «Volver al diseño original» deja todo
     como venía. **Con Windows:** copiar la biblioteca de uno al otro: ambas cosas deben verse igual.
     **Anotar** si algún botón de la barra finita queda cortado o no responde.
+    **Biblioteca de una pantalla más alta:** en Windows, con la ventana maximizada en un monitor
+    grande, alargar mucho LIVE y PREVIEW; abrir esa biblioteca en la Mac: los recuadros tienen que
+    verse más bajos, con las pestañas de abajo (Texto rápido, etc.) enteras y a la vista, y al
+    agrandar la ventana tienen que crecer hasta lo elegido. **Con un video sonando** y un recuadro
+    acortado: **anotar** si la imagen queda demasiado chica (en Mac los controles del video ocupan
+    más alto que en Windows). Con la barra achicada y una versión nueva avisada, «⬆ Versión nueva»
+    tiene que verse entero. En el menú de arriba de la Mac, Ver → «Achicar la barra de arriba»
+    tiene que mostrar el tilde cuando está achicada.
 
 ## 5. Conectar el proyector
 

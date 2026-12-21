@@ -1178,7 +1178,7 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   «Achicar la barra de arriba»; «Multivista (público, escenario y OBS)…» sigue en `MacPending`
   (ver 28h). `MissingOnMac` ya no tiene el renglón «Ventana». **Anotado:** `plan.LiveRow`,
   `PreviewRow` y `OutputGap` de `MainLayout` ya no los usa ninguna de las dos ventanas (WPF los
-  pisaba y ahora Avalonia también); quedan en el plan por sus pruebas. Con las vistas juntas, la
+  pisaba y ahora Avalonia también); la revisión los sacó (ver abajo). Con las vistas juntas, la
   fila de abajo ahora mide 10 también en Mac (como WPF). Muestras nuevas en los dos bancos:
   `principal-barra-achicada`, `principal-salida-separados-altos`, `principal-salida-juntos-alto`.
 
@@ -1434,3 +1434,67 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   salen iguales en los dos salvo las cajas del escenario (marco y relleno, ya anotado).
 - Corrida final: build sin advertencias; Core 2430, Presentation 780, Desktop 819 (3 salteadas),
   Ui 3, todo en verde.
+
+**Revisión de la 28i (21/12/2026), lo decidido:**
+
+- **Barra achicada:** hace lo de WPF, renglón por renglón (escala 0,74 de las dos tiras, margen
+  4/24, relleno 2/9, título escondido, ▴/▾, `layout.topbar.compact`). El botoncito ▴ y
+  «⬆ Versión nueva» quedan fuera de las tiras, así que no se achican; con la barra finita, una
+  versión avisada y la ventana en su ancho mínimo (1000) ninguna parte de la barra queda cortada
+  (`Nothing_of_the_thin_top_bar_is_cut`). En el menú de arriba de la Mac la fila está en «Ver»
+  con su tilde y hace lo mismo (`The_bar_of_the_Mac_has_the_row_of_the_thin_top_bar_with_its_tick`;
+  `MacMenuBar` copia cada fila de la ventana, no hubo que tocarlo).
+- **Altos de LIVE y PREVIEW:** filas, divisores, mínimos (90 por recuadro elegido, 130 de las
+  pestañas) y las tres claves son los de WPF; se guardan al soltar un divisor y al cerrar, y
+  «Volver al diseño original» los borra. El tope de arriba lo pone el divisor (no deja a la fila
+  vecina por debajo de su mínimo), igual que en WPF.
+- **Biblioteca de una pantalla más alta (corregido, sólo en Mac).** WPF dibuja los altos como se
+  guardaron; con una ventana más baja, las filas fijas empujaban las pestañas y su divisor fuera
+  de la vista. Ahora la ventana de Avalonia dibuja los recuadros elegidos tan altos como entran
+  (`MainLayout.FitOutputBoxes`: cada uno cede su parte de lo que tiene por encima de 90, nunca
+  menos de 90) y lo vuelve a calcular después de cada acomodo si cambió el lugar (tamaño de la
+  ventana, pestañas plegadas, un recuadro que sigue a su imagen). **Lo guardado no se toca**
+  mientras nadie arrastre: en una ventana más grande, o de vuelta en Windows, miden lo elegido.
+  Si se arrastra un divisor con los recuadros achicados, lo que se ve pasa a ser lo elegido
+  (los dos, para que el otro no salte). WPF no se tocó (regla 11); le pasa lo mismo en una
+  pantalla chica y queda así.
+- **Con lo de antes:** los divisores nuevos mueven filas del panel derecho; el borde de las
+  pestañas de medios (28d) y la columna de la Biblia (28e) son anchos de otras grillas y no se
+  cruzan. El ⧉ (28h) está en la fila de pestañas del recuadro, que es `Auto`: no se corta con el
+  alto mínimo.
+- (a) `LiveRow`, `PreviewRow` y `OutputGap` **se sacaron** de `MainLayoutPlan` con sus
+  comprobaciones: ninguna ventana los leía y decían algo que ya no es cierto (juntos, los
+  recuadros van en la fila 2, no en la 0). WPF compila igual y su banco no cambió.
+- (b) La fila de abajo de 10 con las vistas juntas es la de WPF (`rightRows[3].Height = 10`
+  siempre). Contra las muestras de la revisión de la 28h, en Avalonia sólo cambiaron las
+  esperadas: `menu-06-ver` (la fila nueva), `principal`, `principal-mac`, `principal-barra` y
+  los recorridos (el ▴ y esos 10 píxeles), `que-falta-en-mac`; ninguna cambió de tamaño.
+- (c) El commit 63da312 trae sólo lo de la barra y los altos (ventana, menú, textos y pruebas).
+- **Banco de WPF:** 113 pantallas; las 110 anteriores idénticas byte a byte a las de la revisión
+  de la 28h. `principal-barra-achicada` sale pareja en los dos. En
+  `principal-salida-separados-altos` y `principal-salida-juntos-alto` **la imagen del LIVE queda
+  mucho más chica en Mac** (unos 20 píxeles de alto contra 60 con el recuadro en 150): los
+  controles del video de Mac ocupan tres renglones y los de WPF dos. Sólo pasa con un video
+  sonando y un recuadro acortado. **Pendiente de decidir** (no es de esta tanda): controles de
+  video más bajos en Mac, o un mínimo mayor mientras hay video. Anotado en `pruebas-mac-beta.md`.
+- **Muestras que cambiaban de una corrida a otra (resuelto, sin tocar el programa):**
+  - `ayuda-formato-biblia`: el cuadradito donde se cruzan las dos barras de cada ejemplo aparece
+    con un fundido de tiempo real (es del `ScrollViewer` del tema); la foto lo agarraba a medio
+    camino. La prueba ahora espera a que termine (`WaitForScrollCorners`).
+  - `recorrido-biblia-mac` (y `principal*`, `principal-salida-*`): dos pruebas prendían el «modo
+    de bajo rendimiento», que es uno para todo el proceso, y no lo apagaban; lo que corría después
+    salía sin el borroso del recorrido y con las vistas en su forma liviana. `OpenWindow` y
+    `TestProgram` lo apagan al terminar. Las muestras salen ahora siempre como en una compu normal.
+  - En `recorrido-biblia-mac` lo borroso de atrás muestra la ventana de antes de ensancharse la
+    columna de la Biblia. Puede ser sólo del dibujo en memoria; mirarlo en una Mac real.
+- `ProjectedViewTests.The_fade_between_two_slides_ends_showing_only_the_new_one` falló una vez
+  en la primera corrida completa (sobre 5eadb92, con el banco de WPF corriendo a la vez) y pasó
+  sola y en las corridas siguientes: depende del reloj. No es de esta tanda. Lo mismo dos pruebas
+  de doble clic de `MainWindowTests` (`A_saved_plate_goes_on_screen_with_a_double_click…` y
+  `With_preview_first_a_verse_button_waits_for_the_double_click`): fallaron en una corrida
+  completa y pasaron solas tres veces y en la corrida completa siguiente. Los dos clics tienen que
+  caer dentro del tiempo de doble clic del sistema; con la compu cargada no llegan. Queda
+  pendiente darles un reloj propio.
+- Corrida final: build sin advertencias; Core 2430, Presentation 786, Desktop 834 (3 salteadas),
+  Ui 3, todo en verde. Las 127 muestras de Avalonia salieron idénticas byte a byte en dos
+  corridas completas seguidas.

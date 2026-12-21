@@ -13,6 +13,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   los separa entre sí y de las pestañas de abajo. Las dos cosas se recuerdan con los mismos nombres
   que en Windows, así que una biblioteca pasa de uno al otro sin perderlas, y «Volver al diseño
   original» las deja como vienen. «Qué falta en Mac» ya no nombra la ventana principal.
+- En Mac, si la biblioteca viene de una pantalla más alta (por ejemplo, de la compu de escritorio
+  con Windows) y LIVE o PREVIEW quedaron más altos de lo que entra en la ventana, se achican lo
+  justo para que las pestañas de abajo y su divisor sigan a la vista. Lo guardado no cambia: en
+  una ventana más grande, o de vuelta en Windows, vuelven a medir lo de antes.
 
 - En Mac, Ver → «Multivista (público y escenario)…» y el botón ⧉ junto a las pestañas LIVE,
   PREVIEW y ESCENARIO abren una ventana con lo que se proyecta (grande, a la izquierda) y la
