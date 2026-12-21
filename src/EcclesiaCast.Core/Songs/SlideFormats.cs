@@ -73,6 +73,7 @@ public static class SlideFormats
         {
             Boxes = boxes.Count == 0 ? null : boxes,
             Verses = verses,
+            BackgroundMediaId = target?.BackgroundMediaId,
         };
 
         // A verse in one version does not take the place the source leaves to

@@ -631,6 +631,7 @@ public static class LibraryMerge
                     continue;
 
                 CopyChildren("SongSections", "SongId", id, target.Value);
+                SlideBackgroundsHere(target.Value);
 
                 // Its theme: one of its own travels with it; a shared one is
                 // the same theme here (brought, or by its name).
@@ -932,6 +933,28 @@ public static class LibraryMerge
                 if (set.TryGetValue(columns[i], out var value))
                     command.Parameters.AddWithValue($"$v{i}", value ?? DBNull.Value);
             command.ExecuteNonQuery();
+        }
+
+        /// <summary>
+        /// The slides' own backgrounds (in their design, by the media's id in
+        /// the copy) point at the same media here: the one brought, or the
+        /// one here with its name; without either, the slide has none.
+        /// </summary>
+        private void SlideBackgroundsHere(long song)
+        {
+            var rows = Query(connection,
+                "SELECT Id, StyleJson FROM main.SongSections WHERE SongId = $id AND StyleJson LIKE '%BackgroundMediaId%'", song, transaction);
+            foreach (var row in rows)
+            {
+                var section = new EcclesiaCast.Core.Songs.SongSection { StyleJson = row[1] as string };
+                if (section.GetOverride() is not { BackgroundMediaId: int old } over)
+                    continue;
+
+                var here = MediaId(old);
+                section.SetOverride(EcclesiaCast.Core.Presentation.SlideOverride.WithBackground(over, here is long id ? (int)id : null));
+                Execute("UPDATE main.SongSections SET StyleJson = $a WHERE Id = $b",
+                    ("$a", section.StyleJson), ("$b", Convert.ToInt64(row[0])));
+            }
         }
 
         private void CopyChildren(string table, string parentColumn, long sourceParent, long targetParent)

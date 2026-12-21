@@ -249,6 +249,26 @@ public class LibraryMergeTests : IDisposable
     }
 
     [Fact]
+    public void A_slides_own_background_points_at_the_same_media_here()
+    {
+        // Here the ids are taken: the copy's media gets another one.
+        AddMedia(_here.Path, "uno de acá", "Fondos", @"C:\aca\uno.jpg");
+        AddMedia(_here.Path, "otro de acá", "Fondos", @"C:\aca\otro.jpg");
+        var coro = AddMedia(_copy.Path, "fondo del coro", "Fondos", @"C:\alla\coro.jpg");
+        var repo = new SongRepository(_copy.Path);
+        var song = repo.Get(AddSong(_copy.Path, "Santo", "Santo, santo").Id)!;
+        song.Sections[0].SetOverride(new EcclesiaCast.Core.Presentation.SlideOverride(BackgroundMediaId: coro.Id));
+        repo.Save(song);
+
+        LibraryMerge.Merge(_here.Path, _copy.Path, Everything(_copy.Path));
+
+        var here = new MediaRepository(_here.Path).GetAll().Single(m => m.Name == "fondo del coro");
+        Assert.NotEqual(coro.Id, here.Id);
+        var section = Songs(_here.Path).Single(s => s.Title == "Santo").Sections.Single();
+        Assert.Equal(here.Id, section.GetOverride()!.BackgroundMediaId);
+    }
+
+    [Fact]
     public void Only_the_chosen_kinds_come_and_a_playlist_drops_what_did_not()
     {
         var song = AddSong(_copy.Path, "Una canción", "letra");

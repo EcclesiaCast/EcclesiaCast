@@ -53,12 +53,34 @@ public sealed record SlideOverride(
     /// <summary>The colour of the accent stroke of the main words; null: none.</summary>
     string? Bar = null,
 
-    BarPlace? BarPlace = null)
+    BarPlace? BarPlace = null,
+
+    /// <summary>
+    /// A background of this slide's own (a picture, a video or a YouTube of
+    /// the library): it goes on the screen by itself when the slide does, as
+    /// Holyrics does for verses and choruses (asked for on 20/12/2026). Null:
+    /// the song's background. Not part of the look: copying a format never
+    /// carries it, and «back to the theme» keeps it.
+    /// </summary>
+    int? BackgroundMediaId = null)
 {
     public bool HasBox => BoxX is not null && BoxY is not null && BoxWidth is not null && BoxHeight is not null;
 
     /// <summary>The extra boxes, never null.</summary>
     public IReadOnlyList<SlideTextBox> TextBoxes => Boxes ?? [];
+
+    /// <summary>True when the slide is designed by hand: anything other than its own background.</summary>
+    public bool HasDesign => !(this with { BackgroundMediaId = null }).IsEmpty;
+
+    /// <summary>
+    /// <paramref name="over"/> with <paramref name="mediaId"/> as its own
+    /// background (null takes it away); null when nothing is left.
+    /// </summary>
+    public static SlideOverride? WithBackground(SlideOverride? over, int? mediaId)
+    {
+        var result = (over ?? new SlideOverride()) with { BackgroundMediaId = mediaId };
+        return result.IsEmpty ? null : result;
+    }
 
     /// <summary>
     /// True when nothing is overridden (equivalent to null). The boxes are

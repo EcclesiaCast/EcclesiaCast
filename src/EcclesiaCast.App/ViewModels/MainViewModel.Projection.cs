@@ -339,13 +339,21 @@ public sealed partial class MainViewModel
         // into "background only" on the way.
         if (item.SectionId != 0)
         {
+            // Another song: a slide's own background of the last one gives back what it covered.
+            if (SelectedSong?.Id != _songBackgroundRunId)
+                LeaveSlideBackground();
+
             // Its own background first; only a song without one draws at random.
-            if (!ApplySongOwnBackground())
+            // A slide with a background of its own puts that one instead.
+            var slideOwn = SlideBackgroundOf(item);
+            if (!ApplySongOwnBackground(put: slideOwn is null) && slideOwn is null)
                 ApplyRandomBackgroundForSong();
+            ApplySlideOwnBackground(slideOwn);
             NoteSongProjected();
         }
         else
         {
+            LeaveSlideBackground();
             _songBackgroundRunId = 0;
 
             // The first verse after something else puts the Bible's own background, if it has one.

@@ -1951,7 +1951,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>«Elegir un fondo de la biblioteca»: a submenu per tab with its backgrounds, each one picks it.</summary>
-    private static void AddBackgroundChoices(ContextMenu menu, MainViewModel vm, System.Windows.Input.ICommand pick)
+    private static void AddBackgroundChoices(ItemsControl menu, MainViewModel vm, System.Windows.Input.ICommand pick)
     {
         var choose = new MenuItem { Header = "Elegir un fondo de la biblioteca" };
         // What goes on top of everything carries the same icon as its tab.
@@ -2390,7 +2390,65 @@ public partial class MainWindow : Window
         {
             e.Handled = true;
             ShowSermonSlideMenu(sermonVm, card, slide);
+            return;
         }
+
+        // A song's slide: its own menu (XAML), with the slide's background put in each time.
+        if (DataContext is MainViewModel songVm && card.ContextMenu is { } songMenu)
+        {
+            foreach (var old in songMenu.Items.OfType<FrameworkElement>().Where(i => Equals(i.Tag, SlideBackgroundTag)).ToList())
+                songMenu.Items.Remove(old);
+            var at = songMenu.Items.OfType<Separator>().FirstOrDefault() is { } first ? songMenu.Items.IndexOf(first) : songMenu.Items.Count;
+            songMenu.Items.Insert(at, SlideBackgroundMenu(songVm, slide));
+        }
+    }
+
+    private const string SlideBackgroundTag = "slide-background";
+
+    /// <summary>
+    /// «Fondo de esta diapositiva» (asked for on 20/12/2026, as in Holyrics):
+    /// a background of the slide's own, which goes on by itself as it goes live.
+    /// </summary>
+    private static MenuItem SlideBackgroundMenu(MainViewModel vm, SlideItemViewModel slide)
+    {
+        var own = vm.SlideBackgroundOf(slide);
+        var root = new MenuItem
+        {
+            Header = new TextBlock { Text = own is null ? "Fondo de esta diapositiva" : $"Fondo de esta diapositiva: {own.Name}" },
+            Tag = SlideBackgroundTag,
+            ToolTip = "Un fondo sólo para esta diapositiva: se pone solo cuando la proyectás, y la siguiente sin fondo propio vuelve al de la canción",
+        };
+        root.Items.Add(new MenuItem
+        {
+            Header = "Usar el fondo que está en pantalla",
+            Command = vm.UseCurrentBackgroundForSlideCommand,
+            CommandParameter = slide,
+        });
+        AddBackgroundChoices(root, vm, new CommunityToolkit.Mvvm.Input.RelayCommand<MediaItem?>(media => vm.SetSlideBackground(slide, media)));
+        root.Items.Add(new Separator());
+        if (vm.HasSlidesOfSameKind(slide))
+        {
+            root.Items.Add(new MenuItem
+            {
+                Header = new TextBlock
+                {
+                    Text = own is null
+                        ? $"Quitar el fondo propio de todas las «{slide.Label.Trim()}»"
+                        : $"Poner este fondo en todas las «{slide.Label.Trim()}»",
+                },
+                Command = vm.SlideBackgroundToSameKindCommand,
+                CommandParameter = slide,
+            });
+        }
+
+        root.Items.Add(new MenuItem
+        {
+            Header = "Quitar el fondo de esta diapositiva",
+            Command = vm.RemoveSlideBackgroundCommand,
+            CommandParameter = slide,
+            IsEnabled = own is not null,
+        });
+        return root;
     }
 
     /// <summary>Right click on a sermon's slide: the formats for a new one, and its points as plates.</summary>
@@ -2426,6 +2484,8 @@ public partial class MainWindow : Window
 
             menu.Items.Add(separate);
         }
+
+        menu.Items.Add(SlideBackgroundMenu(vm, slide));
 
         // The format goes only to a slide of the same kind: a title to a title, a verse to a verse.
         menu.Items.Add(new Separator());
