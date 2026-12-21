@@ -44,6 +44,18 @@ public sealed partial class SlideItemViewModel(
     public string? CardText { get; init; }
 
     /// <summary>
+    /// The picture of the slide's own background (asked for on 20/12/2026):
+    /// the card shows it behind the words instead of the song's. Null on a
+    /// slide without one.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasOwnBackdrop))]
+    private System.Windows.Media.ImageSource? _ownBackdrop;
+
+    /// <summary>The slide has a background of its own (its picture may still be on its way).</summary>
+    public bool HasOwnBackdrop => OwnBackdrop is not null;
+
+    /// <summary>
     /// The media behind a card of a presentation (a page of a PDF, a picture,
     /// a video); null on every other card. The <see cref="Slide"/> of such a
     /// card only says «Página 3» for the stage and the phone: it never goes
