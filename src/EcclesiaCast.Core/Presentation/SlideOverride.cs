@@ -53,7 +53,10 @@ public sealed record SlideOverride(
     /// <summary>The colour of the accent stroke of the main words; null: none.</summary>
     string? Bar = null,
 
-    BarPlace? BarPlace = null)
+    BarPlace? BarPlace = null,
+
+    /// <summary>The second letter, for the words between asterisks; null: the theme's.</summary>
+    string? EmphasisFontFamily = null)
 {
     public bool HasBox => BoxX is not null && BoxY is not null && BoxWidth is not null && BoxHeight is not null;
 

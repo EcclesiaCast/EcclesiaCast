@@ -130,6 +130,18 @@ public sealed class SlideTheme
 
     public string TextColor { get; set; } = "#FFFFFF";
 
+    // ── Letra para destacar ──────────────────────────────────────
+    // The words written between asterisks (see Presentation.EmphasisText).
+
+    /// <summary>
+    /// The second letter, for the emphasised words. Null: the main letter,
+    /// heavier, so marking a word does something even before choosing one.
+    /// </summary>
+    public string? EmphasisFontFamily { get; set; }
+
+    /// <summary>The colour of the emphasised words; null: the text colour.</summary>
+    public string? EmphasisColor { get; set; }
+
     // ── Franjas detrás de cada renglón ───────────────────────────
 
     /// <summary>

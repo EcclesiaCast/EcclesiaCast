@@ -172,6 +172,8 @@ public static class ThemePresets
         t.CaptionPosition = CaptionPosition.BottomRight;
         t.CaptionFontSize = 40;
         t.CaptionFontFamily = null;
+        t.EmphasisFontFamily = null;
+        t.EmphasisColor = null;
         t.CaptionColor = caption;
         t.SecondaryColor = caption;
         t.LineBand = LineBand.None;

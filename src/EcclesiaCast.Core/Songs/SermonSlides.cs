@@ -237,7 +237,7 @@ public static class SermonSlides
     public static string CardText(string main, SlideOverride? over)
     {
         var parts = (over?.TextBoxes ?? []).Select(b => (b.Y, b.Text)).ToList();
-        var (shown, second) = SermonVerses.Shown(main, over);
+        var (shown, second) = SermonVerses.Shown(EmphasisText.Strip(main), over);
         parts.Add((over?.BoxY ?? 0, shown));
 
         // A second version goes right under the first.

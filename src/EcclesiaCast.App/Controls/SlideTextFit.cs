@@ -352,10 +352,13 @@ public static class SlideTextFit
     private static bool Fits(Style style, string main, string? secondary, double size,
         double width, double height, double pixelsPerDip)
     {
-        var mainHeight = MeasureHeight(style, main, size, width, pixelsPerDip);
+        // The words in the second letter are measured in it: a wider letter
+        // must not push a long verse out of its box.
+        var emphasis = style.EmphasisFor(main);
+        var mainHeight = MeasureHeight(style, main, size, width, pixelsPerDip, emphasis);
         if (mainHeight > height)
             return false;
-        if (style.FitToWidth && WidestLine(style, main, size, pixelsPerDip) > width)
+        if (style.FitToWidth && WidestLine(style, main, size, pixelsPerDip, emphasis) > width)
             return false;
 
         if (string.IsNullOrEmpty(secondary))
@@ -368,25 +371,49 @@ public static class SlideTextFit
     }
 
     /// <summary>Width of the longest line (split on hard breaks) at a given size, unwrapped.</summary>
-    private static double WidestLine(Style style, string text, double fontSize, double pixelsPerDip)
+    private static double WidestLine(Style style, string text, double fontSize, double pixelsPerDip,
+        IReadOnlyList<TextSpan>? emphasis = null)
     {
         var widest = 0d;
+        var offset = 0;
         foreach (var line in text.Split('\n'))
         {
-            var formatted = Format(style, line.Length == 0 ? " " : line, fontSize, double.PositiveInfinity, pixelsPerDip);
+            var formatted = Format(style, line.Length == 0 ? " " : line, fontSize, double.PositiveInfinity, pixelsPerDip,
+                line.Length == 0 ? null : emphasis, offset);
             widest = Math.Max(widest, formatted.WidthIncludingTrailingWhitespace);
+            offset += line.Length + 1;
         }
         return widest;
     }
 
-    private static double MeasureHeight(Style style, string text, double fontSize, double maxWidth, double pixelsPerDip) =>
-        Format(style, text, fontSize, maxWidth, pixelsPerDip).Height;
+    private static double MeasureHeight(Style style, string text, double fontSize, double maxWidth, double pixelsPerDip,
+        IReadOnlyList<TextSpan>? emphasis = null) =>
+        Format(style, text, fontSize, maxWidth, pixelsPerDip, emphasis).Height;
 
-    private static FormattedText Format(Style style, string text, double fontSize, double maxWidth, double pixelsPerDip)
+    /// <summary>
+    /// The text laid out as the screen will lay it out; <paramref name="emphasis"/>
+    /// (places in the whole main text, of which this is the part starting at
+    /// <paramref name="offset"/>) goes in the second letter.
+    /// </summary>
+    private static FormattedText Format(Style style, string text, double fontSize, double maxWidth, double pixelsPerDip,
+        IReadOnlyList<TextSpan>? emphasis = null, int offset = 0)
     {
         var formatted = new FormattedText(
             text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
             style.Typeface, fontSize, Brushes.White, pixelsPerDip);
+
+        if (emphasis is { Count: > 0 })
+        {
+            foreach (var span in emphasis)
+            {
+                var start = Math.Max(span.Start, offset) - offset;
+                var end = Math.Min(span.End, offset + text.Length) - offset;
+                if (end <= start)
+                    continue;
+                formatted.SetFontFamily(style.EmphasisFamily, start, end - start);
+                formatted.SetFontWeight(style.EmphasisWeight, start, end - start);
+            }
+        }
 
         if (!double.IsPositiveInfinity(maxWidth))
             formatted.MaxTextWidth = maxWidth;
@@ -411,6 +438,25 @@ public static class SlideTextFit
         public double SecondaryScale => Theme.SecondaryMatchesPrimary ? 1.0 : Theme.SecondaryScale;
 
         private Typeface? _typeface;
+
+        public bool Bold => Override?.Bold ?? Theme.Bold;
+
+        private readonly SlideContent? _slide = slide;
+        private EmphasisLook? _emphasis;
+
+        private EmphasisLook Emphasis => _emphasis ??= EmphasisLook.Of(Theme, Override);
+
+        public FontFamily EmphasisFamily => new(Emphasis.FontFamily);
+
+        public FontWeight EmphasisWeight => EmphasisRuns.Weight(Emphasis, Bold);
+
+        /// <summary>
+        /// The emphasised words of the slide, when <paramref name="main"/> is its
+        /// whole text (with the casing applied); a part of it, as a verse cut in
+        /// two, has none.
+        /// </summary>
+        public IReadOnlyList<TextSpan>? EmphasisFor(string main) =>
+            _slide is { Emphasis.Count: > 0 } s && s.MainText.Length == main.Length ? s.Emphasis : null;
 
         public Typeface Typeface => _typeface ??= new(
             new FontFamily(Override?.FontFamily ?? Theme.FontFamily),
