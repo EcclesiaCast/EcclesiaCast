@@ -87,14 +87,19 @@ public sealed class MainWindowScreenTests
         // The light glides to the Bible on a clock of real time (a third of a
         // second): taken before it gets there, the picture caught it half way
         // and changed from one run to the next.
+        // The card fades in on Avalonia's own clock (220 ms), not the light's:
+        // with the computer busy it could still be half way when the light
+        // got there (review of 28j). Both are waited for.
+        var card = open.Window.TourLayer.FindControl<Control>("Card")!;
         var gliding = System.Diagnostics.Stopwatch.StartNew();
-        while (open.Window.TourLayer.IsGliding && gliding.Elapsed < TimeSpan.FromSeconds(3))
+        while ((open.Window.TourLayer.IsGliding || card.Opacity < 1) && gliding.Elapsed < TimeSpan.FromSeconds(5))
         {
             Thread.Sleep(20);
             ScreenBenchTests.Settle();
         }
 
         Assert.False(open.Window.TourLayer.IsGliding, "La luz del recorrido no llegó a la Biblia.");
+        Assert.Equal(1, card.Opacity);
         ScreenBenchTests.Settle();
         var size = ScreenBenchTests.Save(open.Window.CaptureRenderedFrame()!, "recorrido-biblia-mac");
         Assert.Equal(1280, size.Width);
