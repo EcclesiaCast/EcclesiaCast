@@ -65,7 +65,7 @@ public partial class SongEditorWindow : Window
     }
 
     /// <summary>
-    /// «Resaltar» (Ctrl+B): the chosen words go between asterisks, which
+    /// «Destacar» (Ctrl+B): the chosen words go between asterisks, which
     /// project them in the theme's second letter; pressed again, they come
     /// out. Only the part that changes is replaced, so Ctrl+Z takes it back.
     /// </summary>

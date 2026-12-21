@@ -36,11 +36,11 @@ En la pestaña **Canciones**:
   `[Estrofa 1]` no se proyecta, solo le pone nombre a los párrafos que siguen:
   los botones **Coro**, **Estrofa**, **Puente** y **Final**, arriba de la letra,
   la escriben por vos sobre el párrafo donde está el cursor.
-  - **Resaltar palabras con otra letra:** las palabras entre asteriscos, como
-    `Cristo *vive* en mí`, se proyectan con la **letra para resaltar** del tema
-    (y sin los asteriscos). Elegí las palabras y tocá **Resaltar** (o **Ctrl+B**);
+  - **Destacar palabras con otra letra:** las palabras entre asteriscos, como
+    `Cristo *vive* en mí`, se proyectan con la **letra para destacar** del tema
+    (y sin los asteriscos). Elegí las palabras y tocá **Destacar** (o **Ctrl+B**);
     otra vez, y los asteriscos se van. Un asterisco suelto, o con un espacio
-    pegado (`5 * 3`), se proyecta tal cual. Lo resaltado no pasa de un renglón
+    pegado (`5 * 3`), se proyecta tal cual. Lo destacado no pasa de un renglón
     al siguiente: si elegís varios renglones, cada uno lleva su par. En el
     escenario, el celular y «Seguir la canción» la letra va sin asteriscos y con
     la letra de siempre.
@@ -681,7 +681,7 @@ Botón **🎨 Temas** en la barra superior:
   cualquiera de sus 8 manijas y se ajusta fino con las flechas.
 - La **leyenda** (título y artista en canciones, referencia en la Biblia) tiene
   su propia tipografía, color, tamaño y posición; podés ocultarla.
-- **Letra para resaltar** (sección **Letra**, debajo del color): la segunda
+- **Letra para destacar** (sección **Letra**, debajo del color): la segunda
   tipografía, para las palabras que en la canción van entre asteriscos, y su
   color. Vacía, esas palabras salen con la misma letra pero más gruesa; sin
   color, del mismo color que el resto. En el diseñador de la canción cada

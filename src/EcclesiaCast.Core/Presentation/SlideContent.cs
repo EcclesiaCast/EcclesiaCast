@@ -17,7 +17,7 @@ public sealed record SlideContent(
 {
     /// <summary>
     /// The words of <see cref="MainText"/> drawn in the second letter (the
-    /// theme's «Letra para resaltar»), by their place in it. The text itself
+    /// theme's «Letra para destacar»), by their place in it. The text itself
     /// never carries the asterisks that marked them, so everything else (the
     /// stage, the phone, following the song, the highlights) sees clean words.
     /// </summary>

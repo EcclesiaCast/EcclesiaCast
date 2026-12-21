@@ -7,12 +7,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
-- **Dos letras en un mismo verso, para resaltar palabras.** Las palabras entre asteriscos, como
+- **Dos letras en un mismo verso, para destacar palabras.** Las palabras entre asteriscos, como
   `Cristo *vive* en mí`, se proyectan con una segunda tipografía (sin los asteriscos). Pedido desde
   Copiapó (Chile).
-  - En el editor de la canción: elegí las palabras y tocá **Resaltar** o **Ctrl+B**; otra vez, y
+  - En el editor de la canción: elegí las palabras y tocá **Destacar** o **Ctrl+B**; otra vez, y
     se sacan. Un asterisco suelto o con un espacio pegado (`5 * 3`) se proyecta tal cual.
-  - En el tema, sección Letra: **Letra para resaltar** y su color. Si no elegís ninguna, esas
+  - En el tema, sección Letra: **Letra para destacar** y su color. Si no elegís ninguna, esas
     palabras salen con la misma letra, más gruesa. En el diseñador de la canción, cada diapositiva
     puede tener la suya.
   - Sale igual en la pantalla, en las vistas previas, en las miniaturas y en la salida para OBS o

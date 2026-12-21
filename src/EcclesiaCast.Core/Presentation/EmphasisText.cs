@@ -5,7 +5,7 @@ namespace EcclesiaCast.Core.Presentation;
 /// <summary>
 /// Words written between asterisks in the lyrics, <c>Cristo *vive* en mí</c>,
 /// the way WhatsApp marks bold: they are projected in the theme's second
-/// letter («Letra para resaltar»). Asked for on 19/12/2026 from Copiapó.
+/// letter («Letra para destacar»). Asked for on 19/12/2026 from Copiapó.
 /// <para>
 /// The rules keep ordinary asterisks as they are: a pair only counts when it
 /// sits on one line, holds something, and its words touch both asterisks
@@ -79,7 +79,7 @@ public static class EmphasisText
     }
 
     /// <summary>
-    /// What the editor's «Resaltar» button does to a selection: puts it
+    /// What the editor's «Destacar» button does to a selection: puts it
     /// between asterisks, or takes them away when it already was. Spaces at
     /// the edges of the selection stay outside (a pair touching a space would
     /// not count). Returns the new text and the selection over the words.

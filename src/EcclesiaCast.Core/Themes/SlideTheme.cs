@@ -130,7 +130,7 @@ public sealed class SlideTheme
 
     public string TextColor { get; set; } = "#FFFFFF";
 
-    // ── Letra para resaltar ──────────────────────────────────────
+    // ── Letra para destacar ──────────────────────────────────────
     // The words written between asterisks (see Presentation.EmphasisText).
 
     /// <summary>

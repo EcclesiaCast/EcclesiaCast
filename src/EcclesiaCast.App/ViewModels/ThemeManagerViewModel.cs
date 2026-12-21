@@ -291,7 +291,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
     [ObservableProperty] private double _captionFontSize = 40;
     [ObservableProperty] private string _captionFontFamily = "Segoe UI";
 
-    // Letra para resaltar: empty means the main letter, heavier, and the text colour.
+    // Letra para destacar: empty means the main letter, heavier, and the text colour.
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(EmphasisColorShown))]
     private string _emphasisFontFamily = string.Empty;
@@ -741,7 +741,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
     {
         var isBible = theme.Kind == ThemeKind.Bible;
 
-        // «Señor» goes between asterisks, so the «Letra para resaltar» shows.
+        // «Señor» goes between asterisks, so the «Letra para destacar» shows.
         const string SongFirst = "Santo, santo, santo, *Señor* omnipotente,\nsiempre el labio mío loores te dará.";
         const string SongNext = "Santo, santo, santo, te adoro reverente,\nDios en tres personas, bendita Trinidad.";
         const string VerseFirst = "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito";
