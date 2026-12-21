@@ -586,11 +586,13 @@
                      entre el recuadro de abajo (o el único) y las pestañas. Se recuerdan. -->
                 <GridSplitter Name="OutputBoxesSplitter" Grid.Row="1" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
                               HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                              Background="Transparent" DragCompleted="RightSplitter_DragCompleted"
+                              Background="Transparent"
+                              DragStarted="RightSplitter_DragStarted" DragCompleted="RightSplitter_DragCompleted"
                               ToolTip.Tip="{t:T Salida.Divisor.Cajas}"/>
                 <GridSplitter Name="OutputToolsSplitter" Grid.Row="3" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
                               HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                              Background="Transparent" DragCompleted="RightSplitter_DragCompleted"
+                              Background="Transparent"
+                              DragStarted="RightSplitter_DragStarted" DragCompleted="RightSplitter_DragCompleted"
                               ToolTip.Tip="{t:T Salida.Divisor.Pestanas}"/>
 
                 <Border Name="PreviewPanel" Grid.Row="2" Theme="{StaticResource Panel}"

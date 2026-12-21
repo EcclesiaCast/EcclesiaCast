@@ -33,6 +33,8 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         OperatorMenu.Requested += OnMenuRequested;
+        // LIVE and PREVIEW never taller than the window leaves room for.
+        RightPanel.LayoutUpdated += (_, _) => FitOutputRowsAgain();
         // On a Mac the menu goes up in the system's bar, made from these same
         // rows, and the one inside the window goes away. Windows keeps its own.
         if (CommandKey.IsMac)

@@ -241,24 +241,20 @@ public sealed partial class MainWindow
         var rightRows = RightPanel.RowDefinitions;
         if (_layout.OutputSplit)
         {
-            var (first, second) = _layout.LiveAtBottom ? (PreviewPanel, LivePanel) : (LivePanel, PreviewPanel);
+            var (first, second) = SplitBoxes;
             Grid.SetRow(first, 0);
             Grid.SetRow(second, 2);
-            SetBoxRow(rightRows[0], HeightOf(first));
-            SetBoxRow(rightRows[2], HeightOf(second));
             rightRows[1].Height = new GridLength(10);
         }
         else
         {
             Grid.SetRow(LivePanel, 2);
             Grid.SetRow(PreviewPanel, 2);
-            rightRows[0].Height = new GridLength(0);
-            rightRows[0].MinHeight = 0;
             rightRows[1].Height = new GridLength(0);
-            SetBoxRow(rightRows[2], _layout.MergedBoxHeight);
         }
 
         rightRows[3].Height = new GridLength(10);
+        SetBoxRows(fit: FitFor(ChosenHeights));
         OutputBoxesSplitter.IsVisible = _layout.OutputSplit;
         // Folded, the tabs are a strip of icons: nothing to share with them.
         OutputToolsSplitter.IsVisible = plan.ToolsOpen;
@@ -274,6 +270,16 @@ public sealed partial class MainWindow
 
     private double? HeightOf(Border box) => ReferenceEquals(box, LivePanel) ? _layout.LiveBoxHeight : _layout.PreviewBoxHeight;
 
+    /// <summary>The box of row 0 and the one of row 2, with the two apart.</summary>
+    private (Border First, Border Second) SplitBoxes =>
+        _layout.LiveAtBottom ? (PreviewPanel, LivePanel) : (LivePanel, PreviewPanel);
+
+    /// <summary>The heights the operator chose for row 0 and row 2 (the single box sits in row 2).</summary>
+    private (double? First, double? Second) ChosenHeights =>
+        _layout.OutputSplit
+            ? (HeightOf(SplitBoxes.First), HeightOf(SplitBoxes.Second))
+            : (null, _layout.MergedBoxHeight);
+
     private static void SetBoxRow(RowDefinition row, double? height)
     {
         row.Height = height is > 0 and var h ? new GridLength(h) : GridLength.Auto;
@@ -281,18 +287,108 @@ public sealed partial class MainWindow
     }
 
     /// <summary>
+    /// The heights rows 0 and 2 were drawn with when the chosen ones did not
+    /// fit; null while they are drawn as chosen.
+    /// </summary>
+    private (double? First, double? Second)? _fitted;
+
+    /// <summary>What the last fit was worked out from: nothing is touched until one of these changes.</summary>
+    private (double Room, (double? First, double? Second) Chosen)? _fitFrom;
+
+    private void SetBoxRows((double? First, double? Second) fit)
+    {
+        var rows = RightPanel.RowDefinitions;
+        if (_layout.OutputSplit)
+        {
+            SetBoxRow(rows[0], fit.First);
+        }
+        else
+        {
+            rows[0].Height = new GridLength(0);
+            rows[0].MinHeight = 0;
+        }
+
+        SetBoxRow(rows[2], fit.Second);
+        _fitted = fit == ChosenHeights ? null : fit;
+    }
+
+    /// <summary>
+    /// The chosen heights as they fit in this window. WPF draws them as they
+    /// were saved; here a library can come from a taller screen (a desktop
+    /// with Windows, opened on a laptop), and boxes taller than the window
+    /// would push the tabs under them out of sight, with the divider that
+    /// would bring them back. What is saved stays as chosen: on a bigger
+    /// window, or back in Windows, the boxes are as tall as before.
+    /// </summary>
+    private (double? First, double? Second) FitFor((double? First, double? Second) chosen)
+    {
+        var room = RoomForChosenBoxes(chosen);
+        _fitFrom = (room, chosen);
+        return double.IsNaN(room) ? chosen : MainLayout.FitOutputBoxes(chosen.First, chosen.Second, room);
+    }
+
+    /// <summary>
+    /// The height the chosen boxes can share: the panel's, less the dividers,
+    /// the tabs under them (their minimum, or the strip of icons) and a box
+    /// that follows its picture. Not a number before the window is laid out.
+    /// </summary>
+    private double RoomForChosenBoxes((double? First, double? Second) chosen)
+    {
+        var height = RightPanel.Bounds.Height;
+        if (height <= 0)
+            return double.NaN;
+
+        var rows = RightPanel.RowDefinitions;
+        var tools = rows[4].Height.IsAuto ? rows[4].ActualHeight : rows[4].MinHeight;
+        var room = height - tools - rows[3].Height.Value - rows[1].Height.Value;
+        if (_layout.OutputSplit && chosen.First is null)
+            room -= rows[0].ActualHeight;
+        if (chosen.Second is null)
+            room -= rows[2].ActualHeight;
+        return room;
+    }
+
+    /// <summary>
+    /// After each layout: when the room changed (the window was resized, the
+    /// tabs folded, a box that follows its picture grew), the boxes are fitted again.
+    /// </summary>
+    private void FitOutputRowsAgain()
+    {
+        var chosen = ChosenHeights;
+        if (chosen is (null, null))
+            return;
+
+        var room = RoomForChosenBoxes(chosen);
+        if (double.IsNaN(room) || _fitFrom == (room, chosen))
+            return;
+
+        // A divider being dragged has the rows; they are read when it is let go.
+        if (_outputDividerHeld)
+            return;
+
+        SetBoxRows(FitFor(chosen));
+    }
+
+    /// <summary>
     /// A divider turns the rows it moves into fixed heights: those are the
-    /// ones the operator chose. A row still automatic keeps following its picture.
+    /// ones the operator chose. A row still automatic keeps following its
+    /// picture, and rows drawn smaller to fit keep the heights that were
+    /// chosen unless a divider moved them.
     /// </summary>
     private void CaptureOutputHeights()
     {
         var rows = RightPanel.RowDefinitions;
         static double? Chosen(RowDefinition row) =>
             row.Height.IsAbsolute && row.ActualHeight > 0 ? row.ActualHeight : null;
+        static bool Same(RowDefinition row, double? drawn) =>
+            drawn is double h ? row.Height.IsAbsolute && row.Height.Value == h : !row.Height.IsAbsolute;
+
+        if (_fitted is var (fitFirst, fitSecond) && (!_layout.OutputSplit || Same(rows[0], fitFirst)) && Same(rows[2], fitSecond))
+            return;
 
         if (_layout.OutputSplit)
         {
-            var (first, second) = _layout.LiveAtBottom ? (PreviewPanel, LivePanel) : (LivePanel, PreviewPanel);
+            var (first, second) = SplitBoxes;
             Keep(first, Chosen(rows[0]));
             Keep(second, Chosen(rows[2]));
         }
@@ -300,6 +396,10 @@ public sealed partial class MainWindow
         {
             _layout.MergedBoxHeight = merged;
         }
+
+        // From here on, what is drawn is what was chosen.
+        _fitted = null;
+        _fitFrom = null;
 
         void Keep(Border box, double? height)
         {
@@ -324,9 +424,14 @@ public sealed partial class MainWindow
             _layout.SaveOutputHeights(_settings);
     }
 
+    private bool _outputDividerHeld;
+
+    private void RightSplitter_DragStarted(object? sender, VectorEventArgs e) => _outputDividerHeld = true;
+
     /// <summary>Remembers the heights as soon as a divider is let go.</summary>
     private void RightSplitter_DragCompleted(object? sender, VectorEventArgs e)
     {
+        _outputDividerHeld = false;
         CaptureOutputHeights();
         SaveOutputHeights();
     }

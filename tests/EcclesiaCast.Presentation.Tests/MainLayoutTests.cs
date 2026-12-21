@@ -35,7 +35,6 @@ public sealed class MainLayoutTests
         Assert.True(plan.LeftPanelVisible && !plan.RailVisible && plan.PlaylistSplitterVisible);
         Assert.False(plan.LeftSplitterFull);
         Assert.True(plan.OutputMerged);
-        Assert.Equal((0, 0, 0d), (plan.LiveRow, plan.PreviewRow, plan.OutputGap));
     }
 
     [Fact]
@@ -50,10 +49,25 @@ public sealed class MainLayoutTests
         Assert.True(plan.LeftSplitterFull);
         Assert.Equal((2, 0), (plan.LibraryRow, plan.PlaylistRow));
         Assert.False(plan.OutputMerged);
-        Assert.Equal((0, 2, 10d), (plan.LiveRow, plan.PreviewRow, plan.OutputGap));
+    }
 
-        layout.LiveAtBottom = true;
-        Assert.Equal((2, 0), (layout.Plan().LiveRow, layout.Plan().PreviewRow));
+    /// <summary>A library sized on a taller screen: the boxes give up height so the tabs stay in sight.</summary>
+    [Theory]
+    // There is room: as chosen.
+    [InlineData(150d, 200d, 400d, 150d, 200d)]
+    // 300 over, shared by what each has over the minimum (310 and 410).
+    [InlineData(400d, 500d, 600d, 270d, 329d)]
+    // Not even the minimums fit: the minimums.
+    [InlineData(400d, 500d, 100d, 90d, 90d)]
+    // A box nobody sized is left alone; the other one gives it all.
+    [InlineData(null, 500d, 300d, null, 300d)]
+    [InlineData(700d, null, 250d, 250d, null)]
+    // Already at the minimum or under: nothing to give.
+    [InlineData(80d, null, 50d, 80d, null)]
+    public void Boxes_too_tall_for_the_window_give_up_their_share(
+        double? first, double? second, double room, double? fitFirst, double? fitSecond)
+    {
+        Assert.Equal((fitFirst, fitSecond), MainLayout.FitOutputBoxes(first, second, room));
     }
 
     [Fact]
@@ -61,7 +75,6 @@ public sealed class MainLayoutTests
     {
         var layout = new MainLayout { LiveAtBottom = true };
 
-        Assert.Equal((0, 0), (layout.Plan().LiveRow, layout.Plan().PreviewRow));
         Assert.False(layout.IsEnabled(MainWindowSettings.LiveBottomKey));
         Assert.True(layout.IsEnabled(MainWindowSettings.MirroredKey));
 

@@ -68,9 +68,6 @@ public sealed record MainLayoutPlan(
     bool PlaylistOpen,
     string PlaylistTitle,
     bool PlaylistSplitterVisible,
-    double OutputGap,
-    int LiveRow,
-    int PreviewRow,
     bool OutputMerged,
     bool TopBarCompact = false);
 
@@ -234,6 +231,30 @@ public sealed class MainLayout
 
     /// <summary>The smallest LIVE or PREVIEW the dividers leave once a height was chosen.</summary>
     public const double OutputBoxMinHeight = 90;
+
+    /// <summary>
+    /// The chosen heights of the two boxes (or of the single one, as
+    /// <paramref name="first"/>) as they fit in <paramref name="room"/>: the
+    /// same ones while there is room, and otherwise each gives up its share
+    /// of what is over <see cref="OutputBoxMinHeight"/>, never going under
+    /// it. A library sized on a taller screen keeps the tabs under the boxes
+    /// in sight this way. A box nobody sized (null) is left alone.
+    /// </summary>
+    public static (double? First, double? Second) FitOutputBoxes(double? first, double? second, double room)
+    {
+        var over = (first ?? 0) + (second ?? 0) - room;
+        var slack = Slack(first) + Slack(second);
+        if (over <= 0 || slack <= 0)
+            return (first, second);
+
+        var share = Math.Min(1, over / slack);
+        return (Fitted(first), Fitted(second));
+
+        static double Slack(double? height) => Math.Max(0, (height ?? 0) - OutputBoxMinHeight);
+        // Whole pixels, downwards (so the two never add up to more than the
+        // room); the rounding first keeps 299.9999… from turning into 299.
+        double? Fitted(double? height) => height is double h ? Math.Floor(Math.Round(h - Slack(h) * share, 3)) : null;
+    }
 
     /// <summary>
     /// True while the playlist is folded only because the Bible grid needed
@@ -543,12 +564,8 @@ public sealed class MainLayout
             PlaylistTitle: PlaylistCollapsed ? "▸  PLAYLIST" : "▾  PLAYLIST",
             // Nothing to drag between them while either one is folded.
             PlaylistSplitterVisible: !LibraryCollapsed && !PlaylistCollapsed,
-            // Live and preview. Merged, both sit in the first row (only one is
-            // visible at a time, the view model decides which) and the gap
-            // that would separate them goes.
-            OutputGap: OutputSplit ? 10 : 0,
-            LiveRow: OutputSplit && LiveAtBottom ? 2 : 0,
-            PreviewRow: !OutputSplit ? 0 : LiveAtBottom ? 0 : 2,
+            // Live and preview: one box or two. Their rows and heights are the
+            // windows' (they depend on the heights the operator dragged).
             OutputMerged: !OutputSplit,
             TopBarCompact: TopBarCompact);
     }
