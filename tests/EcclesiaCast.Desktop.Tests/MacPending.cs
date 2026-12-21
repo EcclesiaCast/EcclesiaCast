@@ -38,12 +38,6 @@ internal static class MacPending
     ];
 
     /// <summary>
-    /// The menu rows whose help speaks of something of 1.6.x the Mac does not
-    /// have yet («y sus transiciones»): there the Mac's help says what it does.
-    /// </summary>
-    public static bool HelpDiffers(string header) => header is "Estilos de la transmisión…";
-
-    /// <summary>
     /// True for a text of 1.6.x the Mac does not show yet. A «TabQuick: …»
     /// in front (how some tests name where it is) is left aside.
     /// </summary>

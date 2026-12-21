@@ -177,7 +177,7 @@
             <MenuItem Header="Salida para OBS o vMix…" Command="{Binding OpenBroadcastCommand}"
                       ToolTip.Tip="Las direcciones para pegar en OBS o vMix: la Biblia, las canciones y los anuncios, cada uno en su capa."/>
             <MenuItem Header="Estilos de la transmisión…" Command="{Binding OpenBroadcastStylesCommand}"
-                      ToolTip.Tip="El diseño de cada capa de la transmisión: dónde va la letra, la placa, los colores y el fondo."/>
+                      ToolTip.Tip="El diseño de cada capa de la transmisión (dónde va la letra, la placa, los colores y el fondo) y sus transiciones: cómo entra, cambia y se va la letra en OBS o vMix, aparte de las del proyector."/>
         </MenuItem>
 
         <MenuItem Name="HelpMenu" Header="A_yuda">
