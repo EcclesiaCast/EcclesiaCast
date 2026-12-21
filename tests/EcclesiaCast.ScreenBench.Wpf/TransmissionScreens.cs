@@ -29,6 +29,8 @@ internal static class TransmissionScreens
         yield return ("celular", Remote, 460);
         yield return ("transmision-obs", Broadcast, 480);
         yield return ("transmision-estilos", Styles, 1120);
+        yield return ("transmision-estilos-transiciones", StylesTransitions, 1120);
+        yield return ("transmision-estilos-sermones", StylesSermons, 1120);
         yield return ("pixabay", Pixabay, 1040);
     }
 
@@ -50,6 +52,27 @@ internal static class TransmissionScreens
     {
         // Since 1.6.1 the WPF styles window keeps its own logic (transitions), as in main.
         var window = new BroadcastStyleWindow(new DesignSamples.Settings());
+        return LibraryScreens.Take(window, 740 - TitleBar);
+    }
+
+    /// <summary>The announcements' transitions with «Elegante» worn and the two fades set (the same as the Mac's bench).</summary>
+    private static FrameworkElement StylesTransitions()
+    {
+        var window = new BroadcastStyleWindow(new DesignSamples.Settings());
+        Named<RadioButton>(window, "TabAnnouncements").IsChecked = true;
+        Named<RadioButton>(window, "PartTransitions").IsChecked = true;
+        Named<Panel>(window, "TransitionPresetPanel").Children.OfType<RadioButton>()
+            .First(b => (string)b.Content == "Elegante")
+            .RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+        Named<EcclesiaCast.App.Controls.NumericField>(window, "MediaSeconds").Value = 0.8;
+        Named<EcclesiaCast.App.Controls.NumericField>(window, "OverlaySeconds").Value = 0.5;
+        return LibraryScreens.Take(window, 740 - TitleBar);
+    }
+
+    private static FrameworkElement StylesSermons()
+    {
+        var window = new BroadcastStyleWindow(new DesignSamples.Settings());
+        Named<RadioButton>(window, "TabSermons").IsChecked = true;
         return LibraryScreens.Take(window, 740 - TitleBar);
     }
 

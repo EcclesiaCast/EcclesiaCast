@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
 using EcclesiaCast.Core.Remote;
 using EcclesiaCast.Desktop.Platform;
@@ -32,6 +33,32 @@ public sealed partial class ScreenBenchTests
     {
         using var styles = new StylesSample();
         Assert.Equal(1120, DrawWindow(styles.Make().Window, "transmision-estilos", 740 - 39).Width);
+    }
+
+    /// <summary>The transitions of the announcements (the layer with the most), with a ready-made set worn.</summary>
+    [AvaloniaFact]
+    public void The_transitions_of_the_stream_are_drawn()
+    {
+        using var styles = new StylesSample();
+        var (window, _) = styles.Make();
+        window.FindControl<RadioButton>("TabAnnouncements")!.IsChecked = true;
+        window.FindControl<RadioButton>("PartTransitions")!.IsChecked = true;
+        window.FindControl<UniformGrid>("TransitionPresetPanel")!.Children.OfType<RadioButton>()
+            .First(b => (string)b.Content! == "Elegante")
+            .RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        window.FindControl<Controls.NumericField>("MediaSeconds")!.Value = 0.8;
+        window.FindControl<Controls.NumericField>("OverlaySeconds")!.Value = 0.5;
+        Assert.Equal(1120, DrawWindow(window, "transmision-estilos-transiciones", 740 - 39).Width);
+    }
+
+    /// <summary>The sermons layer: its own tab, with its own look.</summary>
+    [AvaloniaFact]
+    public void The_styles_of_the_sermons_are_drawn()
+    {
+        using var styles = new StylesSample();
+        var (window, _) = styles.Make();
+        window.FindControl<RadioButton>("TabSermons")!.IsChecked = true;
+        Assert.Equal(1120, DrawWindow(window, "transmision-estilos-sermones", 740 - 39).Width);
     }
 
     [AvaloniaFact]
@@ -78,6 +105,7 @@ internal static class PixabaySample
 internal sealed class StylesSample : IDisposable
 {
     private readonly BroadcastStyles _before = BroadcastStyleSettings.Current;
+    private readonly BroadcastTransitions _beforeTransitions = BroadcastTransitionSettings.Current;
 
     public MemorySettings Settings { get; } = new();
 
@@ -96,7 +124,11 @@ internal sealed class StylesSample : IDisposable
         return (new BroadcastStyleWindow(viewModel), viewModel);
     }
 
-    public void Dispose() => BroadcastStyleSettings.Preview(_before);
+    public void Dispose()
+    {
+        BroadcastStyleSettings.Preview(_before);
+        BroadcastTransitionSettings.Set(_beforeTransitions, Settings);
+    }
 }
 
 /// <summary>The OBS output over the sample server; it writes down what it copied and when it opened the styles.</summary>
