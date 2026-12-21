@@ -7,6 +7,22 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, «Brillo» de los medios como en Windows: abajo de Medios, con un medio de una pestaña en
+  pantalla, se oscurece (menos) o se aclara (más) para que resalte la letra. Queda guardado en la
+  pestaña, así que todos sus medios salen igual, y se ve en el proyector, en LIVE, en PREVIEW, en
+  la Multivista y en el escenario; la letra no cambia. Sirve para imágenes y para videos.
+- En Mac, el carrusel pasa de un medio al otro con la animación de la pestaña (fundido, deslizar o
+  acercar suave) y en el tiempo elegido, como en Windows, también entre una imagen y un video. La
+  pestaña que pasa sola sus medios lleva un ▶ al lado del nombre. Con «bajo rendimiento» es un corte.
+- En Mac, clic derecho en una pestaña de medios → «Configurar…» abre la ventana ancha de Windows,
+  en dos columnas: dónde van los medios, sonido y transmisión, el brillo de sus medios, el
+  carrusel con «Animación entre uno y otro» y «La animación dura», y «Usar como presentación».
+- En Mac, la letra entra, cambia y se va cada una con su propia transición del tema (por ejemplo,
+  sube al aparecer, funde entre diapositivas y se achica al hacer Clear o Logo), como en Windows.
+  En Temas → Transición se eligen las tres por separado, cada una con su tiempo. El LIVE se mueve
+  igual que el proyector, y con «bajo rendimiento» la letra corta en los dos.
+- «Qué falta en Mac» ya no nombra «Brillo y transiciones».
+
 - En Mac, la ventana principal ya tiene lo de la 1.6: Ver → «Achicar la barra de arriba» (y el
   botoncito ▴/▾ al principio de la barra) deja los mismos botones más chicos en una barra finita,
   y LIVE y PREVIEW (o el recuadro único) se pueden alargar o acortar arrastrando el divisor que
@@ -457,6 +473,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   con «📡 Sacar en la transmisión».
   Las pantallas nuevas de la 1.6 (sermones, cuenta regresiva, placas nuevas, transiciones de la
   transmisión, copias con archivos) llegan a la Mac en las próximas tandas.
+- Por dentro, sin cambios para quien usa el programa en Windows: los movimientos de la letra y
+  del carrusel de la Mac se dibujan con un reloj propio, y sus números (cuánto se corre, se
+  achica o se ve cada capa en cada momento, con las mismas curvas que Windows) están en la parte
+  común, con pruebas. Las pruebas de Mac dibujan el principio, el medio y el final de cada
+  movimiento sin esperar el tiempo real.
 
 ### Agregado
 

@@ -228,6 +228,29 @@ video de 1080p y uno de 4K, y conexión a internet.
     más alto que en Windows). Con la barra achicada y una versión nueva avisada, «⬆ Versión nueva»
     tiene que verse entero. En el menú de arriba de la Mac, Ver → «Achicar la barra de arriba»
     tiene que mostrar el tilde cuando está achicada.
+21. **Brillo, carrusel y transiciones de la letra (tanda 28j)**, con el proyector conectado y
+    mirando a la vez el proyector y el LIVE:
+    - **Brillo:** poner un fondo de «Fondos» y, abajo de Medios, bajar «Brillo» a −50: el fondo se
+      oscurece en el proyector, en LIVE, en PREVIEW y en la Multivista, y la letra **no** se
+      oscurece. Subirlo a +50: se aclara. Probarlo con una imagen y con un video de 1080p y de 4K
+      (el video tiene que seguir igual de suave). Poner otro fondo de la misma pestaña: sale con
+      el mismo brillo; uno de otra pestaña, con el suyo. ✕ lo vuelve a 0. Cerrar y abrir el
+      programa: el brillo de la pestaña sigue.
+    - **Configurar una pestaña** (clic derecho → «Configurar…»): la ventana ancha de dos columnas,
+      como en Windows. Cambiar ahí el brillo, «Animación entre uno y otro» y «La animación dura»;
+      «Guardar» y volver a abrir: quedó lo elegido. Con «Ninguna (corte)» la duración se apaga.
+    - **Carrusel:** en la pestaña «Carrusel» (▶ al lado del nombre), con tres o cuatro imágenes
+      y un video, probar cada animación (Fundido, Deslizar, Acercar suave) con 0,5 s y con 2 s.
+      **Anotar** si alguna da saltos o tirones, sobre todo entre una imagen y un video de 1080p,
+      y de 4K, y si el procesador se dispara durante el paso (Monitor de Actividad). Elegir otro
+      medio a mano en medio de un paso: la animación se corta enseguida, sin quedar a medias.
+      Con «bajo rendimiento» prendido los pasos son cortes.
+    - **Letra:** en Temas → Transición, darle a un tema una entrada «Hacia arriba (entra por
+      abajo)» de 1 s, entre diapositivas «Fundido» y una salida «Se achica (zoom)» de 1 s (con
+      «▶ Ver ejemplo» se ven las tres en la vista previa). Proyectar la primera diapositiva (sube), pasar a la segunda
+      (funde), Clear (se achica y se va) y volver (sube). Lo mismo con Logo. **Anotar** si algo
+      parpadea o salta al final de un movimiento. Con «bajo rendimiento» la letra corta en el
+      proyector y en el LIVE.
 
 ## 5. Conectar el proyector
 
@@ -299,5 +322,5 @@ buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
 canción, el corrector, y lo que llegó a Windows en la 1.6 (el diseñador de
 sermones y sus formatos nuevos, la celda de la transmisión en la multivista, los
 estilos de la cuenta regresiva, «Ver cómo queda» en «Estilos de la transmisión», lo nuevo de las placas,
-brillo y transiciones nuevas, restaurar en parte y guardar con
+las miniaturas tal como salen y el marco de las cajas del escenario, restaurar en parte y guardar con
 archivos).

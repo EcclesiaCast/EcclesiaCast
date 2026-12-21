@@ -1157,9 +1157,8 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - ~~Importar PowerPoint en «Traer canciones» (opción y 👁; `SongPreviewWindow`)~~ (tanda 28d;
   lee `.pptx`; los `.ppt` piden guardarse como `.pptx`, y proyectar una presentación sigue
   pidiendo PDF).
-- Pestaña de medios: transición, duración y brillo en su ventana. **C** ~~Ancho de las
-  pestañas~~ (tanda 28d). Lo otro queda: la salida de Mac todavía no dibuja el brillo ni las
-  transiciones entre medios (ver «Lo que dibuja la salida»), así que no se ofrece.
+- ~~Pestaña de medios: transición, duración y brillo en su ventana~~ (tanda 28j, abajo). ~~Ancho
+  de las pestañas~~ (tanda 28d).
 - Placas: los 8 diseños nuevos (dibujo de `NamePlateArt`, 565 líneas, y su diseñador),
   etiqueta, enlace QR, «sólo en la transmisión» por placa, editar y ordenar. **G**
 - ~~Ventana principal: barra de arriba compacta, alto propio de LIVE y PREVIEW, menú con
@@ -1184,9 +1183,10 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 
 **Lo que dibuja la salida:**
 
-- Brillo de los medios, carrusel con transiciones entre medios, transiciones de entrada y
-  salida de la letra, miniaturas de las diapositivas como en pantalla (`SlideThumbnail`),
-  marco y relleno de las cajas del escenario. **G** en conjunto.
+- ~~Brillo de los medios, carrusel con transiciones entre medios, transiciones de entrada y
+  salida de la letra~~ (tanda 28j, abajo). Quedan para la 28k: miniaturas de las diapositivas
+  como en pantalla (`SlideThumbnail`, con el brillo de su fondo: `SlideCardBrightness`) y marco y
+  relleno de las cajas del escenario. **M**.
 - ~~Vista previa de video en Pixabay al pasar el mouse~~ (tanda 28c).
 - ~~Cartel grande «ya está en tu biblioteca» al buscar canciones en internet~~ (tanda 28c).
 - ~~Comentarios: pregunta «¿Nos dejás tu correo?» y datos de la compu (procesador, placa,
@@ -1498,3 +1498,88 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - Corrida final: build sin advertencias; Core 2430, Presentation 786, Desktop 834 (3 salteadas),
   Ui 3, todo en verde. Las 127 muestras de Avalonia salieron idénticas byte a byte en dos
   corridas completas seguidas.
+
+**Tanda 28j (21/12/2026): lo que dibuja la salida, primera parte.**
+
+La parte G «Lo que dibuja la salida» se partió: la 28j hizo brillo, carrusel, la ventana de la
+pestaña y la entrada y salida de la letra; la 28k hace las miniaturas (`SlideThumbnail`, también
+el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas del escenario.
+
+- **Brillo.** `ProjectedView` de Avalonia suma `BackgroundBrightness` y el velo `MediaVeil`
+  (`Services/BrightnessVeil.cs`, la misma cuenta de WPF: `MediaTabRule.VeilOpacity`, negro abajo
+  de 0, blanco arriba, 0,9 de opacidad en ±100), entre el medio y la letra; en la salida los
+  reproductores van debajo de todo, así que tapa el video sin tocarlo. Lo atan la salida
+  (`OutputWindow.Copy`), LIVE, PREVIEW, la Multivista y la caja «Lo que se proyecta» del
+  escenario (`StageBoxView`), igual que en WPF. Abajo de Medios, «Brillo» con su ✕
+  (`BrightnessPanel`, visible con `CanSetBrightness`); la lógica ya era común
+  (`MainViewModel.Brightness.cs`).
+- **Carrusel.** `OutputWindow.Carousel.cs` es el de WPF: escucha
+  `ProjectionViewModel.MediaTransitionStarting`, copia la pantalla en un `RenderTargetBitmap` a los
+  píxeles de la pantalla, pone el medio nuevo abajo **sin fundido propio**
+  (`ProjectedView.CarouselCuts`: ni el fundido de la imagen ni el último cuadro retenido del video)
+  y, cuando el nuevo ya se dibujó (el primer cuadro de un video, dos segundos como mucho), la copia
+  se funde, se desliza a la izquierda con todo lo de abajo entrando por la derecha, o crece a 112 %
+  mientras se funde. Curva cúbica de entrada y salida y 30 cuadros por segundo, como WPF. Elegir
+  otro medio en medio del paso saca la copia enseguida. No hay reproductores nuevos: la copia es
+  una imagen quieta y se libera al terminar (en 4K son 33 MB). Las cuatro animaciones de WPF
+  (ninguna, fundido, deslizar, acercar suave) se pudieron hacer iguales; ninguna tuvo que
+  reemplazarse por otra. La pestaña que pasa sola sus medios lleva ▶ (`SlideshowMark`).
+- **Ventana de la pestaña de medios.** `MediaTabRuleWindow` de Avalonia es ahora la de WPF 1.6.1
+  (dos columnas, 880 de ancho, con desplazamiento en pantallas bajas): suma el brillo
+  (`BrightnessField`), «Animación entre uno y otro» (`TransitionCombo`) y «La animación dura»
+  (`TransitionLengthCombo`, apagada con un corte); el panel que se apaga sin carrusel se llama
+  `SlideshowOptions`, como en WPF. Toda la lógica es la común (`MediaTabRuleForm`); «Configurar…»
+  es esta misma ventana, así que ya no guarda nada «como vino». Textos en `Textos.resx`
+  (`Medios.Regla.*`).
+- **Letra.** `SlideView` de Avalonia usa `TextTransitions.Between` como WPF: la entrada del tema
+  cuando no había palabras (y al volver de Clear, Black o Logo), el cambio entre dos diapositivas, y
+  la salida con Clear o Logo y al pasar entre la Biblia y las canciones, cada una con su tiempo.
+  Antes la Mac usaba siempre la de cambio. Temas → Transición ofrece ahora las tres por separado
+  (`EnterTransitionIndex`, `TransitionIndex`, `ExitTransitionIndex` y sus segundos, que el view
+  model común ya tenía; textos `Temas.Transicion.*`). El fundido de siempre y la letra quieta no
+  cambian: al terminar, cada capa queda sin transformación y con opacidad 1 (se comprueba
+  píxel a píxel contra la diapositiva dibujada sin animación).
+- **Reloj propio.** Los movimientos nuevos no usan las animaciones de Avalonia (su reloj es interno
+  en Avalonia 12 y no se puede reemplazar): `Controls/Tweens.cs` los mueve en cada cuadro que
+  dibuja la ventana (`TopLevel.RequestAnimationFrame`) leyendo `Tweens.Now`. Las pruebas ponen un
+  reloj que sólo avanza cuando la prueba dice (`ManualTweenClock`). Los números de cada momento
+  (`LayerPose`, `TextTransitionSteps`, `CarouselSteps`, las curvas de WPF en `Easings`) están en
+  `Presentation/Rendering/TransitionSteps.cs`, con `TransitionStepsTests`. El logo, el negro, los
+  avisos y la cuenta regresiva siguen con `Fades`, como antes.
+- **Bajo rendimiento, como WPF.** La salida apaga sus transiciones (letra, logo, negro) con el modo
+  prendido y las vuelve a prender al apagarlo (antes la salida de Mac siempre animaba la letra); los
+  pasos del carrusel son cortes. El LIVE se mueve como la salida (`MirrorsOutputTransitions`, como
+  en WPF): con el modo prendido corta. PREVIEW y Multivista no animan, igual que en WPF.
+- **Pruebas.** `MediaBrightnessTests` (el color del velo a −100, −50, 0, +40 y +100; el orden de
+  las capas; la salida sigue el brillo), `CarouselStepTests` (principio, medio y final de fundido,
+  deslizar y acercar; corte y bajo rendimiento sin copia; otro medio en medio del paso),
+  `TextTransitionDrawingTests` (entrada, cambio y salida de las cuatro transiciones: el principio
+  es la pantalla de antes, el medio tiene las capas donde dicen los números comunes, el final es la
+  diapositiva quieta; las tres con transiciones y tiempos distintos; sin animaciones nada se
+  mueve), `DialogKeyTests.Media` (la ventana muestra y guarda brillo, animación y duración).
+  `ProjectedViewTests.The_fade_between_two_slides_ends_showing_only_the_new_one` ya no depende
+  del reloj real. Las fotos de cada momento quedan en `artifacts/render/avalonia-tanda-28j`.
+- **Muestras.** Nuevas en los dos bancos: `principal-medios-brillo` (Fondos a −40) y
+  `pestana-regla-carrusel` (deslizar 1,5 s, −30). `pestana-regla` y `pestana-regla-pasar` se dibujan
+  ahora a 880 en los dos. El banco de WPF pone el ▶ y el 📡 de cada pestaña como el programa (antes
+  salían en todas porque el banco no tiene la ventana arriba), así que `principal-medios` y
+  `principal-medios-vacia` de WPF cambiaron. El banco de WPF no dibuja transiciones: el final de
+  cada una es la diapositiva o el medio quietos, que ya se comparan.
+- `MacPending` sin los textos de la barra de medios (brillo y ▶); `MissingOnMac` sin «Medios»
+  (`Falta.Medios.*`). Queda «Detalles» (miniaturas y cajas del escenario) para la 28k.
+- **La ventana de WPF no se tocó** (regla 11): ni la salida, ni las vistas, ni sus ventanas. Lo
+  único de Windows que cambió es el banco de pantallas de WPF (las muestras de arriba).
+- **Distinto de lo encargado:** el encargo hablaba de «transiciones entre medios» aparte del
+  carrusel; en el código las únicas son las del carrusel (el fundido común entre un medio y otro,
+  «Transiciones…» del menú, ya estaba en Mac). Y la ventana de Temas de Mac ofrecía una sola transición:
+  se portó la sección de WPF con las tres, porque sin ella en Mac no se podían elegir.
+- **Banco de WPF:** 115 pantallas; las 109 que no tocó la tanda, idénticas byte a byte a las de la
+  revisión de la 28i. **Avalonia:** 129 muestras; contra la revisión de la 28i cambian sólo las
+  esperadas (las de la ventana de la pestaña, las de la barra de medios, `principal`,
+  `principal-mac` y los dos recorridos por el ▶ de «Carrusel», `que-falta-en-mac` y
+  `temas-transicion`). En dos corridas completas seguidas salieron iguales salvo
+  `recorrido-biblia-mac`, que en la primera (con la compu muy cargada: `Desktop.Tests` tardó
+  20 minutos en vez de 8) agarró la tarjeta del recorrido a medio fundido. Ese fundido es del
+  recorrido (`WelcomeTourOverlay`, reloj real) y no se tocó en esta tanda: queda anotado.
+- Corrida final: build sin advertencias; Core 2430, Presentation 822, Desktop 864 (3 salteadas),
+  Ui 3, todo en verde.
