@@ -288,6 +288,7 @@ public sealed partial class MainWindow : Window
         _uiMode = uiMode;
 
         _layout.RestoreSizes(settings);
+        RestoreOutputHeights();
         RestoreLayoutOptions();
         MediaBody.AttachTabsWidth(settings);
 
@@ -311,6 +312,7 @@ public sealed partial class MainWindow : Window
         {
             CaptureSizes();
             _layout.SaveSizes(_settings);
+            SaveOutputHeights();
 
             // Avalonia has no size to go back to from a maximized window: the
             // one saved before stays.

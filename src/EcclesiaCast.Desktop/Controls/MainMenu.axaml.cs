@@ -22,6 +22,7 @@ public enum MenuRequest
     LibraryCollapsed,
     PlaylistCollapsed,
     MediaCollapsed,
+    TopBarCompact,
     ToolsCollapsed,
     AudioListCollapsed,
     LeftRail,

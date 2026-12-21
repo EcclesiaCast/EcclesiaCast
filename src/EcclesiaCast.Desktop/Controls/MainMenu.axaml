@@ -110,6 +110,9 @@
             <MenuItem Header="Achicar la barra de medios" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.MediaCollapsed}"
                       ToolTip.Tip="Deja sólo la cabecera de la barra de medios (con sus botones) y le da el lugar a las diapositivas."/>
+            <MenuItem Header="{t:T Menu.Ver.BarraArriba}" ToggleType="CheckBox"
+                      Tag="{x:Static local:MenuRequest.TopBarCompact}"
+                      ToolTip.Tip="{t:T Menu.Ver.BarraArribaAyuda}"/>
             <MenuItem Header="Achicar las herramientas de texto" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.ToolsCollapsed}"
                       ToolTip.Tip="Texto rápido, aviso al pie, resaltar, notas, música y tiempos quedan como una tira de íconos."/>

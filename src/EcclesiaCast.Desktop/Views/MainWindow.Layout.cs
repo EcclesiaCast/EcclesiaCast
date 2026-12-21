@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -30,6 +31,7 @@ public sealed partial class MainWindow
         [MenuRequest.LibraryCollapsed] = MainWindowSettings.LibraryCollapsedKey,
         [MenuRequest.PlaylistCollapsed] = MainWindowSettings.PlaylistCollapsedKey,
         [MenuRequest.MediaCollapsed] = MainWindowSettings.MediaCollapsedKey,
+        [MenuRequest.TopBarCompact] = MainWindowSettings.TopBarCompactKey,
         [MenuRequest.ToolsCollapsed] = MainWindowSettings.ToolsCollapsedKey,
         [MenuRequest.AudioListCollapsed] = MainWindowSettings.AudioListCollapsedKey,
         [MenuRequest.LeftRail] = MainWindowSettings.LeftRailKey,
@@ -97,11 +99,14 @@ public sealed partial class MainWindow
             _layout.SaveOptions(_settings);
     }
 
-    private void CaptureSizes() =>
+    private void CaptureSizes()
+    {
         _layout.Capture(
             i => MainArea.ColumnDefinitions[i].ActualWidth,
             i => MainArea.RowDefinitions[i].ActualHeight,
             i => LeftPanel.RowDefinitions[i].ActualHeight);
+        CaptureOutputHeights();
+    }
 
     private void ChangeLayout(Action change)
     {
@@ -117,6 +122,7 @@ public sealed partial class MainWindow
         _layout.Reset();
         ApplyLayout();
         SaveLayoutOptions();
+        SaveOutputHeights();
         SetUiMode(advanced: false);
     }
 
@@ -215,13 +221,117 @@ public sealed partial class MainWindow
         PlaylistTitle.Text = plan.PlaylistTitle;
         PlaylistSplitter.IsVisible = plan.PlaylistSplitterVisible;
 
+        // ── The top bar: the same buttons in a thinner strip ──
+        // Shrunk as a whole, so each one stays where the hand expects it.
+        // The numbers are those of the WPF window (MainWindow.Layout.cs).
+        ITransform? shrink = plan.TopBarCompact ? new ScaleTransform(TopBarShrink, TopBarShrink) : null;
+        ScreenButtonsFrame.LayoutTransform = shrink;
+        OutputControlsFrame.LayoutTransform = shrink;
+        ScreenButtonsFrame.Margin = new Thickness(plan.TopBarCompact ? 4 : 24, 0, 0, 0);
+        TopBar.Padding = new Thickness(14, plan.TopBarCompact ? 2 : 9, 14, plan.TopBarCompact ? 2 : 9);
+        TopBarTitle.IsVisible = !plan.TopBarCompact;
+        TopBarCompactButton.Content = plan.TopBarCompact ? "▾" : "▴";
+
         // ── Live and preview ──
-        RightPanel.RowDefinitions[3].Height = new GridLength(plan.OutputGap);
-        Grid.SetRow(LivePanel, plan.LiveRow);
-        Grid.SetRow(PreviewPanel, plan.PreviewRow);
+        // Split, the first box sits in row 0 and the second in row 2, with a
+        // divider between them. Merged, both sit in row 2 (only one is visible
+        // at a time, the view model decides which) and rows 0 and 1 go. The
+        // divider in row 3 shares the height with the tabs under them. A box
+        // nobody has sized follows its picture, as always.
+        var rightRows = RightPanel.RowDefinitions;
+        if (_layout.OutputSplit)
+        {
+            var (first, second) = _layout.LiveAtBottom ? (PreviewPanel, LivePanel) : (LivePanel, PreviewPanel);
+            Grid.SetRow(first, 0);
+            Grid.SetRow(second, 2);
+            SetBoxRow(rightRows[0], HeightOf(first));
+            SetBoxRow(rightRows[2], HeightOf(second));
+            rightRows[1].Height = new GridLength(10);
+        }
+        else
+        {
+            Grid.SetRow(LivePanel, 2);
+            Grid.SetRow(PreviewPanel, 2);
+            rightRows[0].Height = new GridLength(0);
+            rightRows[0].MinHeight = 0;
+            rightRows[1].Height = new GridLength(0);
+            SetBoxRow(rightRows[2], _layout.MergedBoxHeight);
+        }
+
+        rightRows[3].Height = new GridLength(10);
+        OutputBoxesSplitter.IsVisible = _layout.OutputSplit;
+        // Folded, the tabs are a strip of icons: nothing to share with them.
+        OutputToolsSplitter.IsVisible = plan.ToolsOpen;
+
         if (_vm is not null)
             _vm.IsOutputMerged = plan.OutputMerged;
     }
+
+    /// <summary>The scale of the top bar's buttons when it is thin (the WPF window's too).</summary>
+    internal const double TopBarShrink = 0.74;
+
+    // ── Alto de LIVE, PREVIEW y las pestañas de abajo ────────────
+
+    private double? HeightOf(Border box) => ReferenceEquals(box, LivePanel) ? _layout.LiveBoxHeight : _layout.PreviewBoxHeight;
+
+    private static void SetBoxRow(RowDefinition row, double? height)
+    {
+        row.Height = height is > 0 and var h ? new GridLength(h) : GridLength.Auto;
+        row.MinHeight = height is > 0 ? MainLayout.OutputBoxMinHeight : 0;
+    }
+
+    /// <summary>
+    /// A divider turns the rows it moves into fixed heights: those are the
+    /// ones the operator chose. A row still automatic keeps following its picture.
+    /// </summary>
+    private void CaptureOutputHeights()
+    {
+        var rows = RightPanel.RowDefinitions;
+        static double? Chosen(RowDefinition row) =>
+            row.Height.IsAbsolute && row.ActualHeight > 0 ? row.ActualHeight : null;
+
+        if (_layout.OutputSplit)
+        {
+            var (first, second) = _layout.LiveAtBottom ? (PreviewPanel, LivePanel) : (LivePanel, PreviewPanel);
+            Keep(first, Chosen(rows[0]));
+            Keep(second, Chosen(rows[2]));
+        }
+        else if (Chosen(rows[2]) is double merged)
+        {
+            _layout.MergedBoxHeight = merged;
+        }
+
+        void Keep(Border box, double? height)
+        {
+            if (height is null)
+                return;
+            if (ReferenceEquals(box, LivePanel))
+                _layout.LiveBoxHeight = height;
+            else
+                _layout.PreviewBoxHeight = height;
+        }
+    }
+
+    private void RestoreOutputHeights()
+    {
+        if (_settings is not null)
+            _layout.RestoreOutputHeights(_settings);
+    }
+
+    private void SaveOutputHeights()
+    {
+        if (_settings is not null)
+            _layout.SaveOutputHeights(_settings);
+    }
+
+    /// <summary>Remembers the heights as soon as a divider is let go.</summary>
+    private void RightSplitter_DragCompleted(object? sender, VectorEventArgs e)
+    {
+        CaptureOutputHeights();
+        SaveOutputHeights();
+    }
+
+    private void TopBarCompact_Click(object? sender, RoutedEventArgs e) => Toggle(MainWindowSettings.TopBarCompactKey);
 
     // ── Achicar secciones ────────────────────────────────────────
 

@@ -1635,12 +1635,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Falta.Copias.Detalle" xml:space="preserve">
     <value>La Mac restaura una copia hecha en Windows, pero siempre reemplaza todo. Al guardar, guarda la biblioteca sin las imágenes, videos ni música.</value>
   </data>
-  <data name="Falta.Ventana.Titulo" xml:space="preserve">
-    <value>La ventana principal</value>
-  </data>
-  <data name="Falta.Ventana.Detalle" xml:space="preserve">
-    <value>No se puede achicar la barra de arriba ni darle a LIVE y PREVIEW su propio alto.</value>
-  </data>
   <data name="Falta.Detalles.Titulo" xml:space="preserve">
     <value>Detalles</value>
   </data>
@@ -1743,6 +1737,24 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Menu.Ver.OcultarGrillaAyuda" xml:space="preserve">
     <value>Con el capítulo en lectura, el centro ya lista todos los versículos: a la izquierda quedan los libros y los capítulos, con más lugar.</value>
+  </data>
+  <data name="Menu.Ver.BarraArriba" xml:space="preserve">
+    <value>Achicar la barra de arriba</value>
+  </data>
+  <data name="Menu.Ver.BarraArribaAyuda" xml:space="preserve">
+    <value>Black, Clear, Logo, Temas, Escenario, la salida y «Poner en vivo» quedan más chicos, en una barra finita. Todo se sigue pudiendo tocar.</value>
+  </data>
+  <data name="Salida.Divisor.Cajas" xml:space="preserve">
+    <value>Arrastrá para cambiar el alto de los recuadros</value>
+  </data>
+  <data name="Salida.Divisor.Pestanas" xml:space="preserve">
+    <value>Arrastrá para repartir el alto entre la vista y las pestañas de abajo</value>
+  </data>
+  <data name="Barra.Achicar.Nombre" xml:space="preserve">
+    <value>Achicar o agrandar la barra de arriba</value>
+  </data>
+  <data name="Barra.Achicar.Ayuda" xml:space="preserve">
+    <value>Achicar la barra de arriba (o volver a agrandarla); los botones se siguen pudiendo tocar</value>
   </data>
   <data name="Menu.Ver.LibrosColores" xml:space="preserve">
     <value>Libros de la Biblia con colores (en la lista)</value>

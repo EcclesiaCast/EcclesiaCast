@@ -233,13 +233,22 @@
                 BorderThickness="0,0,0,1"
                 Padding="14,9">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Left"
+                <!-- Achicar la barra de arriba (como en Windows): los mismos botones, más chicos -->
+                <Button Name="TopBarCompactButton" DockPanel.Dock="Left" Content="▴"
+                        FontSize="11" Padding="7,3" Margin="-8,0,8,0" VerticalAlignment="Center"
+                        Theme="{StaticResource FoldButton}"
+                        AutomationProperties.Name="{t:T Barra.Achicar.Nombre}"
+                        Click="TopBarCompact_Click"
+                        ToolTip.Tip="{t:T Barra.Achicar.Ayuda}"/>
+                <TextBlock Name="TopBarTitle" DockPanel.Dock="Left"
                            Text="EcclesiaCast"
                            FontSize="17" FontWeight="SemiBold" Foreground="White"
                            VerticalAlignment="Center"/>
 
-                <StackPanel Name="ScreenButtons" DockPanel.Dock="Left" Orientation="Horizontal"
-                            VerticalAlignment="Center" Margin="24,0,0,0">
+                <LayoutTransformControl Name="ScreenButtonsFrame" DockPanel.Dock="Left"
+                                        VerticalAlignment="Center" Margin="24,0,0,0">
+                <StackPanel Name="ScreenButtons" Orientation="Horizontal"
+                            VerticalAlignment="Center">
                     <Button Content="Black" controls:ShortcutHint.Text="{controls:Keys 'F1'}" Theme="{StaticResource DarkButton}"
                             Classes.lit="{Binding IsBlackActive}"
                             Command="{Binding ToggleBlackCommand}"
@@ -323,6 +332,7 @@
                         <PathIcon Data="{StaticResource SearchSign}" Width="17" Height="13"/>
                     </Button>
                 </StackPanel>
+                </LayoutTransformControl>
 
                 <!-- Hay una versión nueva (only on a Mac, batch 25: the WPF
                      program has its own in the row of the menu). Discreet:
@@ -338,7 +348,8 @@
                         Command="{Binding ShowUpdateCommand}"
                         ToolTip.Tip="{Binding UpdateToolTip}"/>
 
-                <StackPanel Name="OutputControls" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <LayoutTransformControl Name="OutputControlsFrame" DockPanel.Dock="Right" VerticalAlignment="Center">
+                <StackPanel Name="OutputControls" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="Salida:" Foreground="{StaticResource MutedBrush}"
                                FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <ComboBox Name="OutputCombo" Width="260"
@@ -374,6 +385,7 @@
                         </StackPanel>
                     </Button>
                 </StackPanel>
+                </LayoutTransformControl>
 
                 <Panel/>
             </DockPanel>
@@ -570,14 +582,26 @@
                     <RowDefinition Height="*" MinHeight="130"/>
                 </Grid.RowDefinitions>
 
+                <!-- Alturas ajustables (como en Windows): entre los dos recuadros separados, y
+                     entre el recuadro de abajo (o el único) y las pestañas. Se recuerdan. -->
+                <GridSplitter Name="OutputBoxesSplitter" Grid.Row="1" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                              Background="Transparent" DragCompleted="RightSplitter_DragCompleted"
+                              ToolTip.Tip="{t:T Salida.Divisor.Cajas}"/>
+                <GridSplitter Name="OutputToolsSplitter" Grid.Row="3" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                              Background="Transparent" DragCompleted="RightSplitter_DragCompleted"
+                              ToolTip.Tip="{t:T Salida.Divisor.Pestanas}"/>
+
                 <Border Name="PreviewPanel" Grid.Row="2" Theme="{StaticResource Panel}"
                         IsVisible="{Binding ShowPreviewPanel}">
-                    <StackPanel>
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
+                    <!-- Con una altura elegida (divisores), el cuadro ocupa la que queda -->
+                    <Grid RowDefinitions="Auto,Auto,*,Auto">
+                        <ContentControl Grid.Row="0" Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
                                         IsVisible="{Binding IsOutputMerged}"/>
                         <!-- Qué muestra: la diapositiva que sigue, o la pantalla
                              de escenario tal como la ven los músicos -->
-                        <DockPanel IsVisible="{Binding IsOutputSplit}">
+                        <DockPanel Grid.Row="1" IsVisible="{Binding IsOutputSplit}">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,6,10,4">
                                 <RadioButton Content="Siguiente" Theme="{StaticResource TabButton}"
                                              Padding="8,3" FontSize="11"
@@ -597,7 +621,7 @@
                         </DockPanel>
                         <!-- Los dos cuadros (este y el LIVE) llevan siempre la proporción de la
                              pantalla de salida: no se estiran con el panel -->
-                        <controls:AspectFitBox Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
+                        <controls:AspectFitBox Grid.Row="2" FitsHeight="True" Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
                             <Border Background="#0B0D12" CornerRadius="4" ClipToBounds="True">
                                 <Panel>
                                     <!-- El próximo texto va sobre el fondo que va a quedar; la
@@ -651,26 +675,27 @@
                                 </Panel>
                             </Border>
                         </controls:AspectFitBox>
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
+                        <ContentControl Grid.Row="3" Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
                                         Margin="12,-4,12,12"
                                         IsVisible="{Binding ShowTransportInPreview}"/>
-                    </StackPanel>
+                    </Grid>
                 </Border>
 
                 <Border Name="LivePanel" Grid.Row="0" Theme="{StaticResource Panel}"
                         IsVisible="{Binding ShowLivePanel}">
-                    <StackPanel>
+                    <!-- Con una altura elegida (divisores), el cuadro ocupa la que queda -->
+                    <Grid RowDefinitions="Auto,Auto,*,Auto">
                         <!-- Con los recuadros separados, el título; fusionados, las pestañas -->
-                        <StackPanel Orientation="Horizontal" IsVisible="{Binding IsOutputSplit}">
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" IsVisible="{Binding IsOutputSplit}">
                             <Ellipse Width="9" Height="9"
                                      Fill="{StaticResource LiveBrush}"
                                      VerticalAlignment="Center"
                                      Margin="12,1,0,0"/>
                             <TextBlock Text="LIVE · PROYECTADO" Theme="{StaticResource PanelTitle}" Margin="7,10,12,8"/>
                         </StackPanel>
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
+                        <ContentControl Grid.Row="0" Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
                                         IsVisible="{Binding IsOutputMerged}"/>
-                        <controls:AspectFitBox Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
+                        <controls:AspectFitBox Grid.Row="2" FitsHeight="True" Margin="12,0,12,12" AspectRatio="{Binding OutputAspectRatio}">
                             <!-- Borde rojo mientras se proyecta -->
                             <!-- Señalar palabras sobre el LIVE las resalta en la pantalla
                                  (MainWindow.Pointing.cs); el marco toma el mouse porque
@@ -699,10 +724,10 @@
 
                         <!-- Transporte del video que está en pantalla, pegado a
                              lo que muestra: sólo con video (archivo o YouTube) -->
-                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
+                        <ContentControl Grid.Row="3" Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
                                         Margin="12,-4,12,12"
                                         IsVisible="{Binding HasVideoPlayback}"/>
-                    </StackPanel>
+                    </Grid>
                 </Border>
 
                 <!-- Las herramientas de texto, en pestañas. Achicadas, las pestañas
