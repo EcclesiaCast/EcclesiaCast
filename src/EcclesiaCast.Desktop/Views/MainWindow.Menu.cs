@@ -35,6 +35,8 @@ public sealed partial class MainWindow
     /// <summary>«🎞 Fondos» of the media bar: the same window as the menu's «Buscar fondos en Pixabay».</summary>
     private void Pixabay_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => OnMenuRow(MenuRequest.Pixabay);
 
+    private void OnMultiviewRequested(object? sender, EventArgs e) => _dialogs?.ShowMultiview();
+
     private void OnMenuRow(MenuRequest request)
     {
         switch (request)

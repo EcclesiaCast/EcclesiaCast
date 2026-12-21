@@ -1,0 +1,65 @@
+<!--
+  Multivista (batch 28h): App/Views/MultiviewWindow.xaml of WPF, to look at
+  only. The congregation's screen, big on the left, and the stage on the
+  right. The TRANSMISIÓN · OBS view of WPF's third cell is not here: the Mac
+  has no page of «/salida» to show inside the program yet (MissingOnMac,
+  «Transmisión»), so its cell stays empty and the window does not ask the
+  program to turn the OBS output on.
+  Both views are the ones of the main window (ProjectedView, StageView) and
+  listen to the same Projection: nothing here has a player of its own.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        x:Class="EcclesiaCast.Desktop.Views.MultiviewWindow"
+        x:DataType="vm:MainViewModel"
+        Title="{t:T Multivista.Titulo}"
+        Width="1100" Height="560" MinWidth="520" MinHeight="300"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource BgBrush}">
+    <Grid Margin="10" ColumnDefinitions="2*,10,*" RowDefinitions="*,10,*">
+        <!-- Pantalla del público: lo mismo que el LIVE -->
+        <DockPanel Grid.Row="0" Grid.RowSpan="3" Grid.Column="0">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="2,0,0,6">
+                <Ellipse Width="9" Height="9" Fill="{StaticResource LiveBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="{t:T Multivista.Publico}" Theme="{StaticResource PanelTitle}" Margin="7,0,0,0"/>
+            </StackPanel>
+            <controls:AspectFitBox FitsHeight="True" AspectRatio="{Binding OutputAspectRatio}" VerticalAlignment="Top">
+                <Border Background="#0B0D12" CornerRadius="4" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        ClipToBounds="True" IsHitTestVisible="False">
+                    <controls:ProjectedView Name="PublicView"
+                                            Slide="{Binding Projection.Slide}"
+                                            State="{Binding Projection.State}"
+                                            Overlay="{Binding Projection.Overlay}"
+                                            NamePlate="{Binding Projection.NamePlate}"
+                                            OverlayFontFamily="{Binding Projection.OverlayFontFamily}"
+                                            OverlayFontSize="{Binding Projection.OverlayFontSize}"
+                                            Countdown="{Binding Projection.Countdown}"
+                                            Highlight="{Binding Projection.Highlight}"
+                                            BackgroundMedia="{Binding Projection.Background}"
+                                            FillMedia="{Binding Projection.BackgroundFill}"
+                                            BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                            LiveVideoFrame="{Binding Projection.LiveFrame}"
+                                            LogoVideoFrame="{Binding Projection.LiveLogoFrame}"
+                                            Logo="{Binding Projection.ActiveLogo}"/>
+                </Border>
+            </controls:AspectFitBox>
+        </DockPanel>
+
+        <!-- Escenario: lo que ven los músicos, aunque la pantalla esté apagada -->
+        <DockPanel Grid.Row="0" Grid.Column="2">
+            <TextBlock DockPanel.Dock="Top" Text="{t:T Multivista.Escenario}" Theme="{StaticResource PanelTitle}"
+                       Margin="2,0,0,6" ToolTip.Tip="{t:T Multivista.EscenarioAyuda}"/>
+            <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777777777777" VerticalAlignment="Top">
+                <Border Background="Black" CornerRadius="4" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        ClipToBounds="True" IsHitTestVisible="False">
+                    <controls:StageView Name="StageBox"
+                                        DataContext="{Binding Projection}"
+                                        Layout="{Binding $parent[Window].((vm:MainViewModel)DataContext).ActiveStageLayout}"/>
+                </Border>
+            </controls:AspectFitBox>
+        </DockPanel>
+    </Grid>
+</Window>

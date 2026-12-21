@@ -33,7 +33,9 @@ internal static class MacPending
         // La pestaña de la cuenta regresiva: los estilos, y la ayuda de su ventana (en Mac tiene menos).
         "Estilo", "Estilo de la cuenta regresiva",
         "La ventana completa: vista previa, videos y fondos, letra y color",
-        // El menú.
+        // El menú: la Multivista ya está, pero sin la celda de OBS (la Mac no tiene la página de
+        // «/salida» adentro del programa), así que su fila se llama «Multivista (público y
+        // escenario)…» y su ayuda no nombra OBS. Sale de acá cuando la transmisión se vea.
         "Multivista (público, escenario y OBS)…",
     ];
 

@@ -45,6 +45,11 @@
                              Margin="2,0,0,0"
                              IsChecked="{Binding MergedTab, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"
                              ToolTip.Tip="Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida"/>
+                <!-- Multivista (batch 28h): el público y el escenario a la vez, en una ventana aparte -->
+                <Button Content="⧉" Theme="{StaticResource DarkButton}" Padding="8,3" FontSize="11" Margin="4,0,0,0"
+                        Command="{Binding OpenMultiviewCommand}"
+                        AutomationProperties.Name="{t:T Multivista.Nombre}"
+                        ToolTip.Tip="{t:T Multivista.Boton.Ayuda}"/>
             </StackPanel>
         </DataTemplate>
 
@@ -582,6 +587,11 @@
                                              Padding="8,3" FontSize="11" Margin="2,0,0,0"
                                              IsChecked="{Binding PreviewShowsStage}"
                                              ToolTip.Tip="Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida"/>
+                                <!-- Multivista (batch 28h): también con los recuadros separados -->
+                                <Button Content="⧉" Theme="{StaticResource DarkButton}" Padding="8,3" FontSize="11" Margin="4,0,0,0"
+                                        Command="{Binding OpenMultiviewCommand}"
+                                        AutomationProperties.Name="{t:T Multivista.Nombre}"
+                                        ToolTip.Tip="{t:T Multivista.Boton.Ayuda}"/>
                             </StackPanel>
                             <TextBlock Text="PREVIEW" Theme="{StaticResource PanelTitle}"/>
                         </DockPanel>

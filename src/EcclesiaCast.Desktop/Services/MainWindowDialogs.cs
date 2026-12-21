@@ -18,6 +18,9 @@ public interface IMainWindowDialogs
     /// <summary>Fondos → «Buscar fondos en Pixabay…»: not modal, and only one.</summary>
     void ShowPixabay();
 
+    /// <summary>Ver → «Multivista…» and the ⧉ of the box: not modal, and only one.</summary>
+    void ShowMultiview();
+
     /// <summary>Ayuda → «Acerca de EcclesiaCast».</summary>
     void ShowAbout();
 
@@ -52,9 +55,12 @@ public sealed class MainWindowDialogs(
     IPixabayWindow pixabay,
     MenuDialogs menus,
     FeedbackDialogs feedback,
-    IShell shell) : IMainWindowDialogs
+    IShell shell,
+    MultiviewDialog multiview) : IMainWindowDialogs
 {
     public void ShowSettings() => settings.Show();
+
+    public void ShowMultiview() => multiview.Show();
 
     public void ShowPixabay() => pixabay.Show();
 

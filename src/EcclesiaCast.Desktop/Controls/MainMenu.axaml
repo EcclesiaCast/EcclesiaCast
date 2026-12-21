@@ -78,6 +78,9 @@
         <!-- The ticks of the layout are the window's: it sets them with
              SetChecked when this menu opens (MenuRequest.ViewMenuOpening). -->
         <MenuItem Name="ViewMenu" Header="_Ver">
+            <!-- The window of the Multivista has no OBS cell on the Mac yet, so the row says so -->
+            <MenuItem Header="{t:T Menu.Ver.Multivista}" Command="{Binding OpenMultiviewCommand}"
+                      ToolTip.Tip="{t:T Menu.Ver.MultivistaAyuda}"/>
             <MenuItem Header="{t:T Menu.Ver.BibliaSeccion}" ToggleType="CheckBox"
                       IsChecked="{Binding IsBibleSection, Mode=TwoWay}"
                       ToolTip.Tip="{t:T Menu.Ver.BibliaSeccionAyuda}"/>

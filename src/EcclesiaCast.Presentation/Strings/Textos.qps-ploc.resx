@@ -1277,12 +1277,6 @@
   <data name="Falta.Disenador.Detalle" xml:space="preserve">
     <value>[Ľã pëšţãñã Šëŕmõñëš ýã ëšţá, pëŕõ šüš đïãpõšïţïvãš šë ãŕmãñ ëñ ëľ đïšëñãđõŕ đë çãñçïõñëš, šïñ ľõš fõŕmãţõš ñüëvõš (ţíţüľõ ý püñţõš, vëŕšíçüľõ…). Ţãmpõçõ ëšţáñ «Đïšëñõ đëľ šëŕmóñ…» ñï ľã ĝãľëŕíã đë ľõõķš đëľ đïšëñãđõŕ đë çãñçïõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Falta.Multivista.Titulo" xml:space="preserve">
-    <value>[Müľţïvïšţã ~~~]</value>
-  </data>
-  <data name="Falta.Multivista.Detalle" xml:space="preserve">
-    <value>[Ñõ šë püëđëñ vëŕ jüñţõš, ëñ üñã vëñţãñã, ëľ púƀľïçõ, ëľ ëšçëñãŕïõ ý ÕƁŠ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.Cuenta.Titulo" xml:space="preserve">
     <value>[Õpçïõñëš ñüëvãš đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~~~]</value>
   </data>
@@ -1293,7 +1287,7 @@
     <value>[Ţŕãñšmïšïóñ (ÕƁŠ ý vMïẋ) ~~~~~~~~]</value>
   </data>
   <data name="Falta.Transmision.Detalle" xml:space="preserve">
-    <value>[Ëñ «Ëšţïľõš đë ľã ţŕãñšmïšïóñ» ñõ ëšţá ľã vïšţã pŕëvïã ãđëñţŕõ đëľ pŕõĝŕãmã ñï «Vëŕ çómõ qüëđã» çõñ ľãš ţŕãñšïçïõñëš. Pãŕã vëŕ üñ çãmƀïõ, «Vëŕ ëñ ëľ ñãvëĝãđõŕ» ãƀŕë ľã páĝïñã đë ľã çãpã, đëšpüéš đë «Ĝüãŕđãŕ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñõ šë vë ľã ţŕãñšmïšïóñ ãđëñţŕõ đëľ pŕõĝŕãmã: ñï ëñ ľã pëšţãñã ŢŔÃÑŠMÏŠÏÓÑ, ñï ëñ ľã Müľţïvïšţã (qüë müëšţŕã ëľ púƀľïçõ ý ëľ ëšçëñãŕïõ), ñï ëñ «Ëšţïľõš đë ľã ţŕãñšmïšïóñ», qüë ţãmpõçõ ţïëñë «Vëŕ çómõ qüëđã» çõñ ľãš ţŕãñšïçïõñëš. Pãŕã vëŕ üñ çãmƀïõ, «Vëŕ ëñ ëľ ñãvëĝãđõŕ» ãƀŕë ľã páĝïñã đë ľã çãpã, đëšpüéš đë «Ĝüãŕđãŕ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Placas.Titulo" xml:space="preserve">
     <value>[Pľãçãš đë ñõmƀŕë ñüëvãš ~~~~~~~]</value>
@@ -1519,5 +1513,29 @@
   </data>
   <data name="Transmision.Estilos.Pista.Anuncios" xml:space="preserve">
     <value>[Vãľëñ pãŕã ëľ ţëẋţõ ŕápïđõ ý pãŕã ľõ qüë ñõ ëš Ɓïƀľïã ñï çãñçïóñ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Menu.Ver.Multivista" xml:space="preserve">
+    <value>[Müľţïvïšţã (púƀľïçõ ý ëšçëñãŕïõ)… ~~~~~~~~~~]</value>
+  </data>
+  <data name="Menu.Ver.MultivistaAyuda" xml:space="preserve">
+    <value>[Üñã vëñţãñã çõñ ľõ qüë šë pŕõýëçţã ý ľã pãñţãľľã đë ëšçëñãŕïõ, ã ľã vëž ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Multivista.Nombre" xml:space="preserve">
+    <value>[Müľţïvïšţã ~~~]</value>
+  </data>
+  <data name="Multivista.Boton.Ayuda" xml:space="preserve">
+    <value>[Müľţïvïšţã: ëľ púƀľïçõ ý ëľ ëšçëñãŕïõ ã ľã vëž, ëñ üñã vëñţãñã qüë šë püëđë ãĝŕãñđãŕ õ ľľëvãŕ ã õţŕõ mõñïţõŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Multivista.Titulo" xml:space="preserve">
+    <value>[Müľţïvïšţã · púƀľïçõ ý ëšçëñãŕïõ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Multivista.Publico" xml:space="preserve">
+    <value>[PÚƁĽÏÇÕ · ĽÕ QÜË ŠË PŔÕÝËÇŢÃ ~~~~~~~~~]</value>
+  </data>
+  <data name="Multivista.Escenario" xml:space="preserve">
+    <value>[ËŠÇËÑÃŔÏÕ ~~~]</value>
+  </data>
+  <data name="Multivista.EscenarioAyuda" xml:space="preserve">
+    <value>[Ľõ qüë vëñ ľõš múšïçõš ý qüïëñ pŕëđïçã, ãüñqüë ľã pãñţãľľã đë ëšçëñãŕïõ ñõ ëšţé pŕëñđïđã ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

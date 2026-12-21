@@ -28,6 +28,8 @@ public sealed partial class MainWindowTests
 
         public void ShowPixabay() => Asked.Add("Pixabay");
 
+        public void ShowMultiview() => Asked.Add("Multivista");
+
         public void ShowAbout() => Asked.Add("Acerca de");
 
         public void ShowMissingOnMac() => Asked.Add("Qué falta");

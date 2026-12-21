@@ -87,10 +87,18 @@ public sealed partial class MainWindow : Window
     private void Attach(MainViewModel? vm)
     {
         if (_vm is not null)
+        {
             _vm.PropertyChanged -= OnViewModelChanged;
+            _vm.MultiviewRequested -= OnMultiviewRequested;
+        }
+
         _vm = vm;
         if (vm is null)
             return;
+
+        // Ver → Multivista and the ⧉ of the box are commands of the view model;
+        // the window opens it (WPF does the same in MainWindow.xaml.cs).
+        vm.MultiviewRequested += OnMultiviewRequested;
 
         vm.IsOutputMerged = _layout.Plan().OutputMerged;
         // A library brought from Windows can have the PREVIEW on the stream,

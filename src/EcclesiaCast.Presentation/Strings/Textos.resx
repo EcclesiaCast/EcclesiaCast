@@ -1605,12 +1605,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Falta.Disenador.Detalle" xml:space="preserve">
     <value>La pestaña Sermones ya está, pero sus diapositivas se arman en el diseñador de canciones, sin los formatos nuevos (título y puntos, versículo…). Tampoco están «Diseño del sermón…» ni la galería de looks del diseñador de canciones.</value>
   </data>
-  <data name="Falta.Multivista.Titulo" xml:space="preserve">
-    <value>Multivista</value>
-  </data>
-  <data name="Falta.Multivista.Detalle" xml:space="preserve">
-    <value>No se pueden ver juntos, en una ventana, el público, el escenario y OBS.</value>
-  </data>
   <data name="Falta.Cuenta.Titulo" xml:space="preserve">
     <value>Opciones nuevas de la cuenta regresiva</value>
   </data>
@@ -1621,7 +1615,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Transmisión (OBS y vMix)</value>
   </data>
   <data name="Falta.Transmision.Detalle" xml:space="preserve">
-    <value>En «Estilos de la transmisión» no está la vista previa adentro del programa ni «Ver cómo queda» con las transiciones. Para ver un cambio, «Ver en el navegador» abre la página de la capa, después de «Guardar».</value>
+    <value>No se ve la transmisión adentro del programa: ni en la pestaña TRANSMISIÓN, ni en la Multivista (que muestra el público y el escenario), ni en «Estilos de la transmisión», que tampoco tiene «Ver cómo queda» con las transiciones. Para ver un cambio, «Ver en el navegador» abre la página de la capa, después de «Guardar».</value>
   </data>
   <data name="Falta.Placas.Titulo" xml:space="preserve">
     <value>Placas de nombre nuevas</value>
@@ -1854,5 +1848,29 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Transmision.Estilos.Pista.Anuncios" xml:space="preserve">
     <value>Valen para el texto rápido y para lo que no es Biblia ni canción.</value>
+  </data>
+  <data name="Menu.Ver.Multivista" xml:space="preserve">
+    <value>Multivista (público y escenario)…</value>
+  </data>
+  <data name="Menu.Ver.MultivistaAyuda" xml:space="preserve">
+    <value>Una ventana con lo que se proyecta y la pantalla de escenario, a la vez</value>
+  </data>
+  <data name="Multivista.Nombre" xml:space="preserve">
+    <value>Multivista</value>
+  </data>
+  <data name="Multivista.Boton.Ayuda" xml:space="preserve">
+    <value>Multivista: el público y el escenario a la vez, en una ventana que se puede agrandar o llevar a otro monitor</value>
+  </data>
+  <data name="Multivista.Titulo" xml:space="preserve">
+    <value>Multivista · público y escenario</value>
+  </data>
+  <data name="Multivista.Publico" xml:space="preserve">
+    <value>PÚBLICO · LO QUE SE PROYECTA</value>
+  </data>
+  <data name="Multivista.Escenario" xml:space="preserve">
+    <value>ESCENARIO</value>
+  </data>
+  <data name="Multivista.EscenarioAyuda" xml:space="preserve">
+    <value>Lo que ven los músicos y quien predica, aunque la pantalla de escenario no esté prendida</value>
   </data>
 </root>

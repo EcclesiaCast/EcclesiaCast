@@ -183,6 +183,7 @@ public static class Composition
                     Styles.EcclesiaCastTheme.ShowHints(app, !advanced);
             }));
         services.AddSingleton<SettingsDialog>();
+        services.AddSingleton<MultiviewDialog>();
         // What the operator's menu opens by itself (Ajustes, Pixabay, Acerca de…).
         services.AddSingleton<IMainWindowDialogs, MainWindowDialogs>();
         // The windows a tutorial opens beside its card.
