@@ -69,12 +69,12 @@ public sealed partial class MainViewModel
             Displays.FirstOrDefault(o => o.Info.DeviceName == saved)
             ?? Displays.FirstOrDefault(o => o.Info.DeviceName == start)
             ?? Displays.FirstOrDefault();
-        _refreshingDisplays = false;
 
         // The stage goes anywhere but the congregation's screen.
         SelectedStageDisplay =
             StageDisplays.FirstOrDefault(o => o.Info.DeviceName == savedStage)
             ?? StageDisplays.FirstOrDefault(o => o.Info.DeviceName != SelectedDisplay?.Info.DeviceName);
+        _refreshingDisplays = false;
     }
 
     // ── Temas ────────────────────────────────────────────────────

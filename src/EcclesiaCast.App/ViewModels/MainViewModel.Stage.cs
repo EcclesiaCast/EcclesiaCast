@@ -251,33 +251,75 @@ public sealed partial class MainViewModel
             return;
         }
 
-        if (SelectedStageDisplay.Info.DeviceName == SelectedDisplay?.Info.DeviceName)
+        ShowStageOn(SelectedStageDisplay);
+    }
+
+    /// <summary>
+    /// Puts the stage on a screen, after the checks: never the congregation's
+    /// screen, and a warning before it covers the operator's panel.
+    /// </summary>
+    private bool ShowStageOn(DisplayOption display)
+    {
+        if (display.Info.DeviceName == SelectedDisplay?.Info.DeviceName)
         {
             Notice.Show(
                 "La vista de los músicos taparía lo que ve la congregación.\n\n"
                 + "Elegí otro monitor para el escenario.",
                 "El escenario y la salida no pueden ir en la misma pantalla",
                 NoticeKind.Warning);
-            return;
+            return false;
         }
 
         // With only two screens the stage can only land on the operator's own,
         // covering the panel it was started from. Say so, and say how to get
         // out, before it happens.
-        if (OperatorScreen.Holds(SelectedStageDisplay.Info))
+        if (OperatorScreen.Holds(display.Info))
         {
             var answer = Notice.Confirm(
                 "El escenario va a ocupar esta misma pantalla y va a tapar el panel del operador.\n\n"
                 + "Para cerrarlo, hacé doble clic sobre él.",
                 "Prender igual", "Cancelar", destructive: true);
             if (!answer)
-                return;
+                return false;
         }
 
-        _stage.ShowOn(SelectedStageDisplay.Info, ActiveStageLayout);
-        _settings.Set(StageDisplayKey, SelectedStageDisplay.Info.DeviceName);
-        StatusText = $"Escenario en {SelectedStageDisplay.Label}.";
+        _stage.ShowOn(display.Info, ActiveStageLayout);
+        _settings.Set(StageDisplayKey, display.Info.DeviceName);
+        StatusText = $"Escenario en {display.Label}.";
+        return true;
     }
+
+    /// <summary>
+    /// A screen picked by hand (in the ▾ next to 🎭 or in Ajustes) is kept for
+    /// next time, and with the stage on it moves there at once; before, it
+    /// stayed where it was until it was switched off and on again.
+    /// </summary>
+    partial void OnSelectedStageDisplayChanged(DisplayOption? oldValue, DisplayOption? newValue)
+    {
+        // Filling the list again (a screen plugged or unplugged) is not the
+        // operator's choice: nothing is kept and nothing moves.
+        if (_refreshingDisplays || _revertingStageDisplay
+            || newValue is null || newValue.Info.DeviceName == oldValue?.Info.DeviceName)
+            return;
+
+        if (!IsStageVisible)
+        {
+            _settings.Set(StageDisplayKey, newValue.Info.DeviceName);
+            return;
+        }
+
+        // Refused (the congregation's screen, or «Cancelar»): the list goes
+        // back to where the stage still is.
+        if (!ShowStageOn(newValue))
+            Application.Current.Dispatcher.BeginInvoke(() =>
+            {
+                _revertingStageDisplay = true;
+                SelectedStageDisplay = oldValue;
+                _revertingStageDisplay = false;
+            });
+    }
+
+    private bool _revertingStageDisplay;
 
     [RelayCommand]
     private void ResetStageTimer()
