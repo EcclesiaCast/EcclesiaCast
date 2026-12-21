@@ -61,6 +61,9 @@ public sealed partial class MultiviewWindow : Window
 
         WindowStartupLocation = WindowStartupLocation.Manual;
         WasPlaced = true;
+        // Opened maximized and closed without leaving that state, this is still
+        // the place to go back to (WPF's RestoreBounds).
+        _normal = place with { Maximized = false };
         Position = new PixelPoint((int)place.Left, (int)place.Top);
         Width = place.Width;
         Height = place.Height;

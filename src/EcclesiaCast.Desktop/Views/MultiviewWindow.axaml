@@ -3,8 +3,11 @@
   only. The congregation's screen, big on the left, and the stage on the
   right. The TRANSMISIÓN · OBS view of WPF's third cell is not here: the Mac
   has no page of «/salida» to show inside the program yet (MissingOnMac,
-  «Transmisión»), so its cell stays empty and the window does not ask the
-  program to turn the OBS output on.
+  «Transmisión»), and the window does not ask the program to turn the OBS
+  output on. Until that view comes, the stage has the whole right column
+  (in WPF it has the upper half): in a low window it is not left at half
+  the size beside an empty cell. At the usual sizes it is the width that
+  limits it, so it sits where WPF draws it.
   Both views are the ones of the main window (ProjectedView, StageView) and
   listen to the same Projection: nothing here has a player of its own.
 -->
@@ -49,7 +52,7 @@
         </DockPanel>
 
         <!-- Escenario: lo que ven los músicos, aunque la pantalla esté apagada -->
-        <DockPanel Grid.Row="0" Grid.Column="2">
+        <DockPanel Name="StageCell" Grid.Row="0" Grid.RowSpan="3" Grid.Column="2">
             <TextBlock DockPanel.Dock="Top" Text="{t:T Multivista.Escenario}" Theme="{StaticResource PanelTitle}"
                        Margin="2,0,0,6" ToolTip.Tip="{t:T Multivista.EscenarioAyuda}"/>
             <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777777777777" VerticalAlignment="Top">

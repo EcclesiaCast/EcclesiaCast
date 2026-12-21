@@ -129,12 +129,13 @@ public sealed partial class ScreenBenchTests
     /// A whole dialog in memory, at its own width. <paramref name="height"/>
     /// is for the windows with a fixed one, without the system's title bar.
     /// </summary>
-    internal static Avalonia.PixelSize DrawWindow(Window window, string name, double? height = null)
+    internal static Avalonia.PixelSize DrawWindow(Window window, string name, double? height = null, Action? whileOpen = null)
     {
         if (height is { } fixedHeight)
             window.Height = fixedHeight;
         window.Show();
         Settle();
+        whileOpen?.Invoke();
         var size = Save(window.CaptureRenderedFrame()!, name);
         window.Close();
         return size;

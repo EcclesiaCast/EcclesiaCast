@@ -36,6 +36,23 @@ public sealed class MultiviewWindowTests
         Assert.Equal(640, ScreenBenchTests.DrawWindow(window, "multivista-chica", 360 - TitleBar).Width);
     }
 
+    /// <summary>
+    /// A low and wide window: the stage has the whole right column, not the
+    /// upper half beside an empty cell (the cell of OBS in WPF).
+    /// </summary>
+    [AvaloniaFact]
+    public void The_multiview_is_drawn_low()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        var window = new MultiviewWindow(open.Settings.Store) { DataContext = open.Vm, Width = 900 };
+        var stage = window.FindControl<StageView>("StageBox")!;
+        Assert.Equal(900, ScreenBenchTests.DrawWindow(window, "multivista-baja", 339 - TitleBar, () =>
+        {
+            // The column is 290 wide: at 16:9 the box is 163 tall, which half the window would not give.
+            Assert.Equal(163, stage.Bounds.Height + 2, 1.0);
+        }).Width);
+    }
+
     [AvaloniaFact]
     public void The_public_view_shows_what_the_live_box_shows_and_the_stage_view_shows_the_stage()
     {
@@ -104,6 +121,21 @@ public sealed class MultiviewWindowTests
         dialog.Window!.Close();
     }
 
+    /// <summary>As in WPF, where the operator's window owns it.</summary>
+    [AvaloniaFact]
+    public void It_closes_with_the_operators_window()
+    {
+        var open = new MainWindowTests.OpenWindow();
+        var dialog = new MultiviewDialog(open.Vm, open.Settings.Store);
+
+        dialog.Show(open.Window);
+        ScreenBenchTests.Settle();
+        Assert.Same(open.Window, dialog.Window!.Owner);
+
+        open.Dispose();
+        Assert.Null(dialog.Window);
+    }
+
     [AvaloniaFact]
     public void The_menu_row_and_the_buttons_of_the_box_ask_the_view_model_to_open_it()
     {
@@ -151,6 +183,23 @@ public sealed class MultiviewWindowTests
         Assert.Equal(900, second.Width);
         Assert.Equal(500, second.Height);
         second.Close();
+    }
+
+    /// <summary>Opened maximized and closed like that: the place to go back to is not lost.</summary>
+    [AvaloniaFact]
+    public void A_maximized_window_keeps_the_place_it_goes_back_to()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        open.Settings.Store.Set(MultiviewPlace.Key, "40;60;900;500;max");
+
+        var window = new MultiviewWindow(open.Settings.Store) { DataContext = open.Vm };
+        Assert.True(window.WasPlaced);
+        Assert.Equal(WindowState.Maximized, window.WindowState);
+        window.Show();
+        ScreenBenchTests.Settle();
+        window.Close();
+
+        Assert.Equal("40;60;900;500;max", open.Settings.Store.Get(MultiviewPlace.Key));
     }
 
     [AvaloniaFact]

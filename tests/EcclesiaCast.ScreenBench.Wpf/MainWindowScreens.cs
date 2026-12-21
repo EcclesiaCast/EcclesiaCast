@@ -83,12 +83,15 @@ internal static class MainWindowScreens
         // Batch 28h: the Multivista at its first size and at a small one.
         yield return ("multivista", () => Multiview(560), 1100);
         yield return ("multivista-chica", () => Multiview(360), 640);
+        yield return ("multivista-baja", () => Multiview(339), 900);
     }
 
     /// <summary>
     /// The Multivista over the sample program, as the Mac draws it: without the
     /// TRANSMISIÓN · OBS cell, which needs the page of «/salida» inside a
-    /// WebView2 and has no twin there (MissingOnMac, «Transmisión»).
+    /// WebView2 and has no twin there (MissingOnMac, «Transmisión»), and with
+    /// the stage over the whole right column, as the Mac leaves it meanwhile
+    /// (it only shows in a low window: «multivista-baja»).
     /// </summary>
     private static FrameworkElement Multiview(double height)
     {
@@ -102,7 +105,9 @@ internal static class MainWindowScreens
 
         // The stage's arrangement is read from the window above it, which is not
         // there once the content is taken out: put by hand, as the window would.
-        var stage = grid.Children.OfType<DockPanel>().Single(d => Grid.GetRow(d) == 0 && Grid.GetColumn(d) == 2)
+        var stageCell = grid.Children.OfType<DockPanel>().Single(d => Grid.GetRow(d) == 0 && Grid.GetColumn(d) == 2);
+        Grid.SetRowSpan(stageCell, 3);
+        var stage = stageCell
             .Children.OfType<EcclesiaCast.App.Controls.AspectFitBox>().Single().Child is Border { Child: Viewbox { Child: EcclesiaCast.App.Controls.StageView view } }
             ? view
             : throw new InvalidOperationException("The stage view of the Multivista is not where it was.");

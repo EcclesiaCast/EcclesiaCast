@@ -16,7 +16,21 @@ public sealed class MultiviewDialog(MainViewModel main, ISettingsStore settings)
     /// <summary>The one that is open, or null.</summary>
     internal MultiviewWindow? Window { get; private set; }
 
-    public void Show()
+    /// <summary>
+    /// The operator's window, as in WPF (<c>Owner = this</c>): the Multivista
+    /// closes with it. Not the window in front: the menu of a Mac is there
+    /// with Ajustes or Pixabay in front too, and closing that one would take
+    /// the Multivista with it.
+    /// </summary>
+    private static Window? OperatorWindow =>
+        Avalonia.Application.Current?.ApplicationLifetime
+            is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime { MainWindow: { IsVisible: true } operatorWindow }
+            ? operatorWindow
+            : Modal.Owner;
+
+    public void Show() => Show(OperatorWindow);
+
+    internal void Show(Window? owner)
     {
         if (Window is { } open)
         {
@@ -29,7 +43,6 @@ public sealed class MultiviewDialog(MainViewModel main, ISettingsStore settings)
         // The stream view of WPF's Multivista needs the OBS output on
         // (MainViewModel.IsMultiviewOpen); this one has none, so the program
         // is left as it is: no server is started just to look.
-        var owner = Modal.Owner;
         var window = new MultiviewWindow(settings) { DataContext = main };
         if (!window.WasPlaced)
         {
