@@ -7,6 +7,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, Ver → «Libros de la Biblia con colores (en la lista)»: la lista de libros lleva la
+  barra y el fondo del color de su grupo (Ley, Historia, Poesía…), igual que las fichas de la
+  grilla. Queda guardado.
+
 - En Mac, la Biblia en su propia sección, como en Windows: Ver → «La Biblia en su propia sección
   (más ancha, con lectura)». Con la pestaña Biblia abierta, la columna de la izquierda se
   ensancha y el centro muestra el capítulo para leer, una fila por versículo y una columna por

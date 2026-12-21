@@ -56,6 +56,8 @@ public sealed partial class MainWindowTests
     public void One_click_on_a_playlist_row_opens_it_and_a_double_click_projects_it()
     {
         using var open = new OpenWindow();
+        // With the Bible in its own section the wide library folds the playlist (as in WPF).
+        open.Vm.IsBibleSection = false;
         var passage = open.Vm.PlaylistItems[1];
 
         Click(open, RowOf(PlaylistList(open), 1));
@@ -87,6 +89,8 @@ public sealed partial class MainWindowTests
     public void Delete_removes_the_row_and_leaves_the_one_in_its_place_ready_for_the_next_press()
     {
         using var open = new OpenWindow();
+        // With the Bible in its own section the wide library folds the playlist (as in WPF).
+        open.Vm.IsBibleSection = false;
         var list = PlaylistList(open);
         Click(open, RowOf(list, 1));
 

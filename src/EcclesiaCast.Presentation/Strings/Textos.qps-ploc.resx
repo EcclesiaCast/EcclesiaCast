@@ -1227,7 +1227,7 @@
     <value>[Ľã Ɓïƀľïã ëñ šü pŕõpïã šëççïóñ ~~~~~~~~~]</value>
   </data>
   <data name="Falta.Biblia.Detalle" xml:space="preserve">
-    <value>[Ñõ ëšţá ëľ ƀõţóñ «📖 Ľëçţüŕã ⇄» pãŕã çãmƀïãŕ ëñţŕë ţãŕjëţãš ý ľëçţüŕã, ñï mõvëŕšë çõñ ↑ ý ↓, ñï çãmƀïãŕ çómõ šë vëñ ľõš vëŕšíçüľõš. Ţãmpõçõ ľã ľïšţã đë ľïƀŕõš çõñ çõľõŕëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñõ ëšţá ëľ ƀõţóñ «📖 Ľëçţüŕã ⇄» pãŕã çãmƀïãŕ ëñţŕë ţãŕjëţãš ý ľëçţüŕã, ñï mõvëŕšë çõñ ↑ ý ↓, ñï çãmƀïãŕ çómõ šë vëñ ľõš vëŕšíçüľõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Multivista.Titulo" xml:space="preserve">
     <value>[Müľţïvïšţã ~~~]</value>
@@ -1345,6 +1345,12 @@
   </data>
   <data name="Menu.Ver.BibliaSeccion" xml:space="preserve">
     <value>[Ľã Ɓïƀľïã ëñ šü pŕõpïã šëççïóñ (máš ãñçĥã, çõñ ľëçţüŕã) ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Menu.Ver.LibrosColores" xml:space="preserve">
+    <value>[Ľïƀŕõš đë ľã Ɓïƀľïã çõñ çõľõŕëš (ëñ ľã ľïšţã) ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Menu.Ver.LibrosColoresAyuda" xml:space="preserve">
+    <value>[Ľã ľïšţã đë ľïƀŕõš ľľëvã ëľ çõľõŕ đë šü ĝŕüpõ (Ľëý, Ĥïšţõŕïã, Põëšíã…), çõmõ ľãš fïçĥãš đë ľã ĝŕïľľã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Menu.Ver.BibliaSeccionAyuda" xml:space="preserve">
     <value>[Çõñ ľã pëšţãñã Ɓïƀľïã ãƀïëŕţã, ëľ pãñëľ đë ľã ïžqüïëŕđã šë ëñšãñçĥã ý ëľ çëñţŕõ müëšţŕã ëľ çãpíţüľõ pãŕã ľëëŕ, çõñ ľãš đõš vëŕšïõñëš ľãđõ ã ľãđõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>

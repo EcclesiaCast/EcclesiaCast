@@ -87,7 +87,10 @@ video de 1080p y uno de 4K, y conexión a internet.
    tildada): con la pestaña Biblia la columna de la izquierda se ensancha y el centro lee el
    capítulo, una fila por versículo, con el nombre de cada versión arriba y las dos lado a
    lado si hay dos. Un clic proyecta (con «Ver antes de proyectar», marca); destildarla
-   vuelve a las tarjetas y al ancho de antes.
+   vuelve a las tarjetas y al ancho de antes. Ver → «Libros de la Biblia con colores (en la
+   lista)»: cada libro de la lista lleva su barra y su fondo del color del grupo, como las
+   fichas de la grilla; destildado, vuelven a ser blancos sobre fondo liso. Al cerrar y abrir
+   el programa quedan como se dejaron.
 3. Playlist: arrastrar canciones, versículos y medios; cambiar el orden
    arrastrando; ⌘ + borrar saca la fila elegida.
 4. Diapositivas: arrastrar para cambiar el orden; buscar en la letra con ⌘G y

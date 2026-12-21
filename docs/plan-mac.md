@@ -1114,7 +1114,13 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   por defecto), la columna ancha de la Biblia (`LibraryWantsGrid` también con la sección) y el
   centro en lectura (`SlidesBlock`: una fila `Border.verse` por versículo con la clase `reading`
   en la grilla; las tarjetas se esconden, no se quitan, así el menú, el arrastre y
-  `ContainerFromIndex` siguen igual). Quedan los puntos 2 y 3.
+  `ContainerFromIndex` siguen igual).
+  **Punto 3 hecho:** Ver → «Libros de la Biblia con colores» (`IsBibleListColored`; el
+  `BibleBookBrushConverter` de Mac lee el grupo con `BibleBookGroups`, como WPF). Quedó faltando
+  sólo el punto 2.
+  Como en WPF, con la Biblia en su sección (o en grilla) la columna ancha pliega la playlist
+  (`MainLayout.FoldPlaylistForGrid`): por eso las pruebas que abren la Biblia desde la playlist
+  apagan la sección.
 - Multivista. **M**
 - ~~Pestaña Cuenta regresiva de las herramientas~~ (tanda 28b; sin la lista «Estilo»). De paso,
   `SlideView` de Mac respeta «Sólo en la transmisión» (antes la mostraba en el proyector).

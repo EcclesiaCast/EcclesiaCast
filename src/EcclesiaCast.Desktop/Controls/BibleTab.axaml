@@ -410,7 +410,22 @@
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="bible:BibleBookInfo">
-                        <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"/>
+                        <!-- Con «Libros con colores», la barra y el fondo del grupo, como la grilla -->
+                        <Border Margin="-10,-4" Padding="10,4" BorderThickness="3,0,0,0" CornerRadius="3">
+                            <Border.Background>
+                                <MultiBinding Converter="{x:Static conv:Converters.BookBrush}" ConverterParameter="Fill">
+                                    <Binding/>
+                                    <Binding Path="$parent[ListBox].((vm:MainViewModel)DataContext).IsBibleListColored"/>
+                                </MultiBinding>
+                            </Border.Background>
+                            <Border.BorderBrush>
+                                <MultiBinding Converter="{x:Static conv:Converters.BookBrush}" ConverterParameter="Accent">
+                                    <Binding/>
+                                    <Binding Path="$parent[ListBox].((vm:MainViewModel)DataContext).IsBibleListColored"/>
+                                </MultiBinding>
+                            </Border.BorderBrush>
+                            <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"/>
+                        </Border>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>

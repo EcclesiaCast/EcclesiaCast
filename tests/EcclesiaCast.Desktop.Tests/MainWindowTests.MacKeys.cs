@@ -82,6 +82,8 @@ public sealed partial class MainWindowTests
     public void On_the_Mac_cmd_borrar_takes_the_playlist_row_out_and_borrar_alone_does_not()
     {
         using var open = new OpenWindow(mac: true);
+        // With the Bible in its own section the wide library folds the playlist (as in WPF).
+        open.Vm.IsBibleSection = false;
         var list = PlaylistList(open);
         Click(open, RowOf(list, 1));
         var before = Types(open).ToList();

@@ -80,6 +80,9 @@
             <MenuItem Header="{t:T Menu.Ver.BibliaSeccion}" ToggleType="CheckBox"
                       IsChecked="{Binding IsBibleSection, Mode=TwoWay}"
                       ToolTip.Tip="{t:T Menu.Ver.BibliaSeccionAyuda}"/>
+            <MenuItem Header="{t:T Menu.Ver.LibrosColores}" ToggleType="CheckBox"
+                      IsChecked="{Binding IsBibleListColored, Mode=TwoWay}"
+                      ToolTip.Tip="{t:T Menu.Ver.LibrosColoresAyuda}"/>
             <Separator/>
             <MenuItem Header="Canciones y playlist a la derecha" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.LibraryRight}"/>

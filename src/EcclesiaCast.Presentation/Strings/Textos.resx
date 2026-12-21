@@ -1537,7 +1537,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>La Biblia en su propia sección</value>
   </data>
   <data name="Falta.Biblia.Detalle" xml:space="preserve">
-    <value>No está el botón «📖 Lectura ⇄» para cambiar entre tarjetas y lectura, ni moverse con ↑ y ↓, ni cambiar cómo se ven los versículos. Tampoco la lista de libros con colores.</value>
+    <value>No está el botón «📖 Lectura ⇄» para cambiar entre tarjetas y lectura, ni moverse con ↑ y ↓, ni cambiar cómo se ven los versículos.</value>
   </data>
   <data name="Falta.Multivista.Titulo" xml:space="preserve">
     <value>Multivista</value>
@@ -1662,6 +1662,12 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Menu.Ver.BibliaSeccion" xml:space="preserve">
     <value>La Biblia en su propia sección (más ancha, con lectura)</value>
+  </data>
+  <data name="Menu.Ver.LibrosColores" xml:space="preserve">
+    <value>Libros de la Biblia con colores (en la lista)</value>
+  </data>
+  <data name="Menu.Ver.LibrosColoresAyuda" xml:space="preserve">
+    <value>La lista de libros lleva el color de su grupo (Ley, Historia, Poesía…), como las fichas de la grilla</value>
   </data>
   <data name="Menu.Ver.BibliaSeccionAyuda" xml:space="preserve">
     <value>Con la pestaña Biblia abierta, el panel de la izquierda se ensancha y el centro muestra el capítulo para leer, con las dos versiones lado a lado</value>

@@ -20,6 +20,7 @@ public static class Converters
     public static readonly IValueConverter HexToBrush = new HexToBrushConverter();
     public static readonly IValueConverter IndexIs = new IndexMatchConverter();
     public static readonly IValueConverter NonZero = new NonZeroConverter();
+    public static readonly IMultiValueConverter BookBrush = new BibleBookBrushConverter();
     public static readonly IMultiValueConverter FirstNonNull = new FirstNonNullConverter();
     public static readonly IMultiValueConverter ChosenOrDefault = new ChosenOrDefaultConverter();
     public static readonly IMultiValueConverter InSet = new InSetConverter();
@@ -134,6 +135,36 @@ public sealed class FirstNonNullConverter : IMultiValueConverter
 {
     public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture) =>
         values.FirstOrDefault(v => v is not null && v != AvaloniaProperty.UnsetValue && v is not BindingNotification);
+}
+
+/// <summary>
+/// The colour of a book's group for the list of books (the same as the grid's
+/// tiles). Gets the book and whether «Libros de la Biblia con colores» is on;
+/// the parameter picks «Accent» (solid, for the bar) or «Fill» (see-through,
+/// for the row). Off, or not a book: nothing (WPF's BibleBookBrushConverter).
+/// </summary>
+public sealed class BibleBookBrushConverter : IMultiValueConverter
+{
+    private static readonly Dictionary<(Core.Bible.BibleBookGroup Group, bool Fill), IBrush> Cache = [];
+
+    public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (values.Count < 2 || values[0] is not Core.Bible.BibleBookInfo book || values[1] is not true)
+            return Brushes.Transparent;
+
+        var fill = string.Equals(parameter as string, "Fill", StringComparison.OrdinalIgnoreCase);
+        var group = Core.Bible.BibleBookGroups.GroupOf(book.Number);
+        lock (Cache)
+        {
+            if (Cache.TryGetValue((group, fill), out var cached))
+                return cached;
+
+            var color = Color.Parse(Core.Bible.BibleBookGroups.ColorHex(group));
+            IBrush brush = new ImmutableSolidColorBrush(fill ? Color.FromArgb(0x30, color.R, color.G, color.B) : color);
+            Cache[(group, fill)] = brush;
+            return brush;
+        }
+    }
 }
 
 /// <summary>

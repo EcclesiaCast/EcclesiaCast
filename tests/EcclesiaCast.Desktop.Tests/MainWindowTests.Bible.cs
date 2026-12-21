@@ -6,6 +6,7 @@ using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.LogicalTree;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Core.Bible;
@@ -38,6 +39,39 @@ public sealed partial class MainWindowTests
     }
 
     private static string LiveLabel(OpenWindow open) => open.Vm.Slides[open.Vm.LiveSlideIndex].Label;
+
+    /// <summary>The row of a book in the list: the coloured border its template draws.</summary>
+    private static Border BookRow(OpenWindow open, int number)
+    {
+        var list = InBible<ListBox>(open, "BooksList");
+        var index = open.Vm.BibleBooksAvailable.ToList().FindIndex(b => b.Number == number);
+        Assert.True(index >= 0);
+        return Assert.IsType<Border>(list.ContainerFromIndex(index)!.GetVisualDescendants().OfType<Border>()
+            .First(b => b.BorderThickness.Left == 3));
+    }
+
+    [AvaloniaFact]
+    public void The_books_in_the_list_take_the_colour_of_their_group_when_asked()
+    {
+        using var open = new OpenWindow();
+        open.Vm.ShowBibleTabCommand.Execute(null);
+        open.Vm.IsBibleSection = false;
+        ScreenBenchTests.Settle();
+
+        // Genesis (the Law) and John (the Gospels): two groups, two colours; off, none.
+        Assert.Equal(Colors.Transparent, ((ISolidColorBrush)BookRow(open, 1).Background!).Color);
+        Assert.False(open.Vm.IsBibleListColored);
+
+        open.Vm.IsBibleListColored = true;
+        ScreenBenchTests.Settle();
+
+        var law = BookRow(open, 1);
+        var gospels = BookRow(open, 43);
+        var lawColor = Avalonia.Media.Color.Parse(EcclesiaCast.Core.Bible.BibleBookGroups.ColorHex(EcclesiaCast.Core.Bible.BibleBookGroups.GroupOf(1)));
+        Assert.Equal(lawColor, ((ISolidColorBrush)law.BorderBrush!).Color);
+        Assert.Equal(0x30, ((ISolidColorBrush)law.Background!).Color.A);
+        Assert.NotEqual(((ISolidColorBrush)law.BorderBrush!).Color, ((ISolidColorBrush)gospels.BorderBrush!).Color);
+    }
 
     [AvaloniaFact]
     public void Enter_in_the_box_projects_the_verse_and_leaves_the_caret_at_the_end()
