@@ -177,6 +177,18 @@ video de 1080p y uno de 4K, y conexión a internet.
     falla, lo dice Ayuda → «Qué falta en Mac» → «Diseñador de sermones». **Anotar**
     si la pestaña Sermones baja de renglón con el panel ancho normal, o si alguna
     de las tres se corta.
+18. **Estilos de la transmisión (tanda 28g):** Transmisión → «Estilos de la transmisión…». Hay
+    cuatro capas arriba (Biblia, Canciones, Sermones, Anuncios) y, debajo, «Formato» y
+    «Transiciones». En «Sermones» cambiar el tamaño de la letra, «Guardar», volver a abrir:
+    quedó. Con la transmisión prendida, «Ver en el navegador» abre la página de esa capa y,
+    después de «Guardar», muestra el cambio. En «Transiciones»: tocar «Elegante» y mirar que la
+    entrada diga «Subir» y que sólo esa plantilla quede marcada; cambiar un efecto la desmarca;
+    «Corte (sin movimiento)» apaga los segundos de su fila. Sólo en «Anuncios» aparecen los
+    tiempos de imágenes, videos y aviso al pie. «Volver a los de fábrica» con «Transiciones»
+    abierta deja las de fábrica y no toca el formato. «Guardar» y, en OBS o vMix, mirar una
+    canción: entra y se va como se eligió. **No está** «Ver cómo queda» (no hay vista previa
+    adentro del programa en Mac): no es falla. **Anotar** si algún número se ve cortado o si
+    las listas de efecto se abren mal.
 
 ## 5. Conectar el proyector
 

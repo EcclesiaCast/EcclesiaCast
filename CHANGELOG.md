@@ -7,6 +7,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, Transmisión → «Estilos de la transmisión…» como en Windows 1.6: pestaña «Sermones» (su
+  propio diseño y su dirección) y, en cada capa, «Formato» o «Transiciones». Las transiciones
+  tienen las plantillas listas (Ágil, Suave, Elegante, Ascenso, Noticiero, Cine, Al corte), cómo
+  entra, cambia y se va la letra, el tiempo de las imágenes, los videos, el aviso al pie y la cuenta
+  regresiva (en Anuncios), y «Volver a los de fábrica» vale para la parte que tenés abierta. Se
+  guardan con «Guardar» y OBS o vMix las toman solos. Falta «Ver cómo queda», porque en Mac no hay
+  vista previa adentro del programa: para ver un cambio, «Ver en el navegador», después de
+  «Guardar». «Qué falta en Mac» dice sólo eso de la transmisión. La ayuda del menú ya es la de
+  Windows.
+
 - En Mac, la pestaña «Sermones» de la biblioteca, como en Windows: al lado de «Canciones» y
   «Biblia», con su punto rojo cuando lo que sale es un sermón. Trae la lista de sermones, el
   botón «➕ Nuevo» (también Edición → «Nueva presentación o sermón…»), la búsqueda y el menú de

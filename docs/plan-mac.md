@@ -1091,8 +1091,9 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   `LookGalleryWindow`). **G** (el más grande: unas 1.500 líneas).
 - Cuenta regresiva: estilos, qué pasa en cero, fondo propio, «Cambiar sin reiniciar»
   (`CountdownWindow`, `CountdownViewModel`). **G**
-- Estilos de la transmisión: transiciones por capa, presets, «Ver cómo queda», capa de
-  sermones (`BroadcastStyleWindow`, `BroadcastStyleViewModel`). **M**
+- ~~Estilos de la transmisión: transiciones por capa, presets, «Ver cómo queda», capa de
+  sermones (`BroadcastStyleWindow`, `BroadcastStyleViewModel`)~~ (tanda 28g, abajo; queda sólo
+  «Ver cómo queda», que necesita la vista previa que la Mac no tiene).
 - Copias de seguridad: guardar con archivos, restaurar en parte, sumar, conflictos con vista
   previa (`BackupDialogService`, `BackupExport/Restore/ConflictsWindow`; `BackupDialog` común
   tiene lo de antes y ya trae «Buscar archivos que faltan»). **G**
@@ -1216,6 +1217,35 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - Textos: los 11 nuevos están en `Textos.resx` (y el pseudo-idioma); pt-BR, en e it todavía no
   los tienen (se ve el español). `MacPending`, `MissingOnMac` y `Falta.Biblia.*` quedaron sin
   nada de la Biblia.
+
+**Tanda 28g (21/12/2026): Estilos de la transmisión.**
+
+- `BroadcastStyleViewModel` (común) quedó al día con 1.6: guarda las cuatro capas
+  (`BroadcastStyles.Layers`, antes sólo tres: la de sermones no se guardaba), tiene el ejemplo
+  de sermones (`Sample`/`NextSample`), las transiciones del borrador (`CurrentMoves`,
+  `TransitionsReadout`, `EditTransitions`, `ApplyTransitionPreset`, `WearsTransitions`,
+  `ResetTransitions`; `Save` las guarda si cambiaron) y los pasos de «Ver cómo queda»
+  (`DemoSteps`). Pruebas en `BroadcastStyleViewModelTests`.
+- **La ventana de WPF no se tocó** (regla 11): sigue con su propia lógica, igual que en main. El
+  view model nuevo lo usa sólo Avalonia; si algún día Windows lo adopta, hay que cuidar que
+  `Fill`/`Read` hagan lo mismo. Queda esa lógica duplicada a propósito.
+- `BroadcastStyleWindow.axaml` suma la pestaña «Sermones», las partes «Formato» / «Transiciones»
+  (`PartFormat`, `PartTransitions`), las plantillas (`TransitionPresetPanel`, armadas en código
+  desde `BroadcastTransitionPresets`), las listas de efecto (`EnterEffect`, `ChangeEffect`,
+  `ExitEffect`) con sus `NumericField`, los dos tiempos de Anuncios (`MediaSeconds`,
+  `OverlaySeconds`) y «Volver a los de fábrica» según la parte abierta. Textos nuevos en
+  `Textos.resx` (`Transmision.Estilos.*`).
+- **No se ofrece «Ver cómo queda»**: la Mac no tiene la vista previa (WebView2). Por lo mismo, el
+  texto de las plantillas de transición no dice «y las muestra en la vista previa»
+  (`PlantillasTransAyuda`) y el título de la vista previa es «Vista previa». Las transiciones sí
+  salen en OBS y vMix: la página es la misma (`OutputPage`). `DemoSteps` queda listo y sin usar en
+  Mac. «Qué falta en Mac» (`Falta.Transmision.*`) sigue, ahora sólo con eso.
+- El menú dice la ayuda de WPF (se sacó `MacPending.HelpDiffers`).
+- Los números de los campos (0,1 s de paso, un decimal) redondean como en WPF: una plantilla con
+  0,45 s (Elegante, cambio) se ve 0,4 en los dos y no se reescribe hasta que se toca otro tiempo.
+- Muestras nuevas en los dos bancos: `transmision-estilos-transiciones` (Anuncios, «Elegante»,
+  0,8 y 0,5 s) y `transmision-estilos-sermones`. Salen iguales salvo la vista previa, la
+  ayuda de las plantillas de transición y que los botones de las plantillas llenan la celda.
 
 **Revisión de la 28f (21/12/2026), lo decidido:**
 
