@@ -48,6 +48,7 @@ public partial class ThemeManagerWindow : Window
             .ToList();
         FontCombo.ItemsSource = fonts;
         CaptionFontCombo.ItemsSource = fonts;
+        EmphasisFontCombo.ItemsSource = fonts;
 
         // Reposition the box whenever the loaded theme's box changes.
         viewModel.PropertyChanged += OnViewModelChanged;

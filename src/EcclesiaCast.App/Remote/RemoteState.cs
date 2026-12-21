@@ -172,7 +172,16 @@ public sealed record RemoteOutput(
     bool OverlayHidden = false,
     bool Vertical = false,
     string Qr = "",
-    bool PlateBesideWords = false);
+    bool PlateBesideWords = false,
+    RemoteEmphasis? Emphasis = null);
+
+/// <summary>
+/// The words of the main text written between asterisks, as [start, length]
+/// pairs like the highlight, and how to draw them: <paramref name="Font"/> is
+/// the second letter (empty: the same letter, <paramref name="Heavier"/>) and
+/// <paramref name="Color"/> theirs (empty: the text's own).
+/// </summary>
+public sealed record RemoteEmphasis(IReadOnlyList<int[]> Marks, string Font, bool Heavier, string Color);
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page

@@ -787,20 +787,28 @@ public partial class SlideView : UserControl
             ? new TextSpan(from, to - from)
             : null;
 
-        if (marked.Count == 0 && selection is null)
+        // The words written between asterisks, in the second letter. Their
+        // places are in the slide's text: a text of another length (a verse
+        // cut in two) has none.
+        var emphasis = isMain && Slide is { } slide && slide.MainText.Length == text.Length
+            ? slide.Emphasis
+            : [];
+
+        if (marked.Count == 0 && selection is null && emphasis.Count == 0)
         {
             target.Inlines.Add(new Run(text));
             return;
         }
 
-        // The text is cut wherever a mark or the selection starts or stops;
-        // each piece is painted by what covers it.
+        // The text is cut wherever a mark, an emphasis or the selection starts
+        // or stops; each piece is painted by what covers it.
         var cuts = new SortedSet<int> { 0, text.Length };
-        foreach (var mark in marked)
+        foreach (var mark in marked.Concat(emphasis))
         {
-            cuts.Add(mark.Start);
+            cuts.Add(Math.Min(mark.Start, text.Length));
             cuts.Add(Math.Min(mark.End, text.Length));
         }
+        var look = emphasis.Count > 0 ? EmphasisLook.Of(CurrentTheme, Slide?.Override) : default;
         if (selection is { } picked)
         {
             cuts.Add(picked.Start);
@@ -811,7 +819,11 @@ public partial class SlideView : UserControl
         for (var i = 0; i + 1 < edges.Count; i++)
         {
             var piece = new TextSpan(edges[i], edges[i + 1] - edges[i]);
+            if (piece.Length == 0)
+                continue;
             var run = new Run(text.Substring(piece.Start, piece.Length));
+            if (emphasis.Any(e => e.Contains(piece)))
+                DressEmphasis(run, look);
             if (selection is { } chosen && chosen.Contains(piece))
             {
                 run.Background = SelectionBrush;
@@ -825,6 +837,10 @@ public partial class SlideView : UserControl
             target.Inlines.Add(run);
         }
     }
+
+    /// <summary>A piece of the main words in the second letter.</summary>
+    private void DressEmphasis(Run run, EmphasisLook look) =>
+        EmphasisRuns.Dress(run, look, EffectiveBold, EffectiveTextColor);
 
     // ── Logo ─────────────────────────────────────────────────────
 

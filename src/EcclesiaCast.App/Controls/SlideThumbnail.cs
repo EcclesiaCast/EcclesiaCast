@@ -349,6 +349,11 @@ public sealed class SlideThumbnail : Border
             HorizontalAlignment = HorizontalAlignment.Center,
             TextDecorations = Decorations(over),
         };
+        if (slide.Emphasis.Count > 0 && main is { } shown && shown.Length == slide.MainText.Length)
+        {
+            EmphasisRuns.Fill(mainText.Inlines, shown, slide.Emphasis, EmphasisLook.Of(theme, over), bold,
+                over?.TextColor ?? theme.TextColor);
+        }
         if (over?.LineSpacing is double spacing && spacing > 0)
         {
             mainText.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;

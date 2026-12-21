@@ -62,7 +62,10 @@ public sealed record SlideOverride(
     /// the song's background. Not part of the look: copying a format never
     /// carries it, and «back to the theme» keeps it.
     /// </summary>
-    int? BackgroundMediaId = null)
+    int? BackgroundMediaId = null,
+
+    /// <summary>The second letter, for the words between asterisks; null: the theme's.</summary>
+    string? EmphasisFontFamily = null)
 {
     public bool HasBox => BoxX is not null && BoxY is not null && BoxWidth is not null && BoxHeight is not null;
 

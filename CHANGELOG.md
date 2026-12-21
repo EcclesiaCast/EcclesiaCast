@@ -29,6 +29,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   canción. «Poner este fondo en todas las «Coro»» lo copia a las del mismo nombre, y la tarjeta
   lo muestra detrás de la letra. Funciona también en los sermones y viaja en las copias de
   seguridad.
+- **Dos letras en un mismo verso, para destacar palabras.** Las palabras entre asteriscos, como
+  `Cristo *vive* en mí`, se proyectan con una segunda tipografía (sin los asteriscos). Pedido desde
+  Copiapó (Chile).
+  - En el editor de la canción: elegí las palabras y tocá **Destacar** o **Ctrl+B**; otra vez, y
+    se sacan. Un asterisco suelto o con un espacio pegado (`5 * 3`) se proyecta tal cual.
+  - En el tema, sección Letra: **Letra para destacar** y su color. Si no elegís ninguna, esas
+    palabras salen con la misma letra, más gruesa. En el diseñador de la canción, cada diapositiva
+    puede tener la suya.
+  - Sale igual en la pantalla, en las vistas previas, en las miniaturas y en la salida para OBS o
+    vMix. El escenario, el celular y «Seguir la canción» reciben la letra sin asteriscos.
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.

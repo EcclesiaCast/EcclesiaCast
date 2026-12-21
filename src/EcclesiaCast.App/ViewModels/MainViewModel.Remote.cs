@@ -354,6 +354,7 @@ public sealed partial class MainViewModel
             AlignV: (over?.AlignV ?? theme.AlignV).ToString().ToLowerInvariant(),
             MainMarks: withBoxes ? [] : Marks(_presentation.Highlight.Resolve(slide?.MainText)),
             SecondaryMarks: Marks(_presentation.Highlight.Resolve(slide?.SecondaryText, includeSpans: false)),
+            Emphasis: withBoxes ? null : EmphasisOf(slide, theme, over),
             Media: parts.Media && let ? OnAirMedia() : null,
             Style: channel != OutputChannel.Plates && style is { FollowProjector: false }
                 ? style with { BackgroundFile = Path.GetFileName(style.BackgroundFile) }
@@ -396,6 +397,19 @@ public sealed partial class MainViewModel
         // The page asks for the picture again only when it is another file.
         static string PlateFileKey(string file) =>
             $"{Path.GetFileName(file).GetHashCode():x}-{new FileInfo(file).Length}";
+
+        // The words between asterisks, in the projector's second letter.
+        static RemoteEmphasis? EmphasisOf(SlideContent? slide, SlideTheme theme, SlideOverride? over)
+        {
+            if (slide is not { Emphasis.Count: > 0 })
+                return null;
+            var look = EmphasisLook.Of(theme, over);
+            var color = string.Equals(look.Color, over?.TextColor ?? theme.TextColor, StringComparison.OrdinalIgnoreCase)
+                ? string.Empty
+                : look.Color;
+            return new RemoteEmphasis(Marks(slide.Emphasis), look.Heavier ? string.Empty : look.FontFamily,
+                look.Heavier, color);
+        }
 
         static IReadOnlyList<int[]> Marks(IReadOnlyList<TextSpan> spans) =>
             spans.Select(s => new[] { s.Start, s.Length }).ToList();

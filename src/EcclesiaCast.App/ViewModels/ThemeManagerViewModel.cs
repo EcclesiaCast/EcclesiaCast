@@ -290,6 +290,20 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
     [ObservableProperty] private int _captionPositionIndex = 5;        // orden del enum
     [ObservableProperty] private double _captionFontSize = 40;
     [ObservableProperty] private string _captionFontFamily = "Segoe UI";
+
+    // Letra para destacar: empty means the main letter, heavier, and the text colour.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(EmphasisColorShown))]
+    private string _emphasisFontFamily = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(EmphasisColorShown))]
+    private string _emphasisColor = string.Empty;
+
+    /// <summary>The colour the sample square shows: the text's own when none is chosen.</summary>
+    public string EmphasisColorShown => string.IsNullOrWhiteSpace(EmphasisColor) ? TextColor : EmphasisColor;
+
+    partial void OnTextColorChanged(string value) => OnPropertyChanged(nameof(EmphasisColorShown));
     [ObservableProperty] private string _captionColor = "#B9C6DE";
     [ObservableProperty] private bool _showVersionName = true;
     [ObservableProperty] private bool _showVerseNumbers;
@@ -445,6 +459,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         nameof(StatusText), nameof(AnimatePreview), nameof(IsDirty), nameof(SectionIndex),
         nameof(BackdropIndex), nameof(ShowBox), nameof(PresetCards),
         nameof(SongThemeNote), nameof(SelectedSongThemeOption), nameof(IsMainSongTheme),
+        nameof(EmphasisColorShown),
     ];
 
     private static readonly HashSet<string> TransitionFields =
@@ -594,6 +609,8 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         CaptionPositionIndex = (int)theme.CaptionPosition;
         CaptionFontSize = theme.CaptionFontSize;
         CaptionFontFamily = theme.CaptionFontFamily ?? theme.FontFamily;
+        EmphasisFontFamily = theme.EmphasisFontFamily ?? string.Empty;
+        EmphasisColor = theme.EmphasisColor ?? string.Empty;
         CaptionColor = theme.CaptionColor;
         ShowVersionName = theme.ShowVersionName;
         ShowVerseNumbers = theme.ShowVerseNumbers;
@@ -688,6 +705,8 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         CaptionPosition = (CaptionPosition)Math.Clamp(CaptionPositionIndex, 0, 5),
         CaptionFontSize = CaptionFontSize,
         CaptionFontFamily = string.IsNullOrWhiteSpace(CaptionFontFamily) ? null : CaptionFontFamily.Trim(),
+        EmphasisFontFamily = string.IsNullOrWhiteSpace(EmphasisFontFamily) ? null : EmphasisFontFamily.Trim(),
+        EmphasisColor = string.IsNullOrWhiteSpace(EmphasisColor) ? null : EmphasisColor.Trim(),
         CaptionColor = CaptionColor,
         ShowVersionName = ShowVersionName,
         ShowVerseNumbers = ShowVerseNumbers,
@@ -722,7 +741,8 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
     {
         var isBible = theme.Kind == ThemeKind.Bible;
 
-        const string SongFirst = "Santo, santo, santo, Señor omnipotente,\nsiempre el labio mío loores te dará.";
+        // «Señor» goes between asterisks, so the «Letra para destacar» shows.
+        const string SongFirst = "Santo, santo, santo, *Señor* omnipotente,\nsiempre el labio mío loores te dará.";
         const string SongNext = "Santo, santo, santo, te adoro reverente,\nDios en tres personas, bendita Trinidad.";
         const string VerseFirst = "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito";
         const string VerseNext = "para que todo aquel que en él cree, no se pierda, mas tenga vida eterna";
@@ -740,7 +760,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         };
 
         if (!isBible)
-            return new SlideContent(text, "Santo, santo, santo — Reginald Heber", null, theme);
+            return SlideContent.FromMarked(text, "Santo, santo, santo — Reginald Heber", null, theme);
 
         if (theme.ShowVerseNumbers)
             text = "16 " + text;
@@ -1205,6 +1225,17 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         if (picked is not null)
             OutlineColor = picked;
     }
+
+    [RelayCommand]
+    private void PickEmphasisColor()
+    {
+        var picked = ColorPickerHelper.Pick(EmphasisColorShown);
+        if (picked is not null)
+            EmphasisColor = picked;
+    }
+
+    [RelayCommand]
+    private void ClearEmphasisColor() => EmphasisColor = string.Empty;
 
     [RelayCommand]
     private void PickCaptionColor()
