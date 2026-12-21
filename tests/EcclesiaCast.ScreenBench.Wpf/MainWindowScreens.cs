@@ -80,6 +80,34 @@ internal static class MainWindowScreens
         yield return ("principal-herramientas-notas", () => Tool("TabNotes", MainWindowSamples.ShowNotes), RightWidth);
         yield return ("principal-herramientas-tiempos", () => Tool("TabTimes", MainWindowSamples.RunTimes), RightWidth);
         yield return ("principal-recorrido", Tour, 1280);
+        // Batch 28h: the Multivista at its first size and at a small one.
+        yield return ("multivista", () => Multiview(560), 1100);
+        yield return ("multivista-chica", () => Multiview(360), 640);
+    }
+
+    /// <summary>
+    /// The Multivista over the sample program, as the Mac draws it: without the
+    /// TRANSMISIÓN · OBS cell, which needs the page of «/salida» inside a
+    /// WebView2 and has no twin there (MissingOnMac, «Transmisión»).
+    /// </summary>
+    private static FrameworkElement Multiview(double height)
+    {
+        var sample = new MainWindowSamples();
+        Samples.Add(sample);
+        var vm = sample.Build();
+        var window = new EcclesiaCast.App.Views.MultiviewWindow(sample.WindowSettings.Store) { DataContext = vm };
+        var grid = (Grid)window.Content;
+        var stream = grid.Children.OfType<DockPanel>().Single(d => Grid.GetRow(d) == 2 && Grid.GetColumn(d) == 2);
+        grid.Children.Remove(stream);
+
+        // The stage's arrangement is read from the window above it, which is not
+        // there once the content is taken out: put by hand, as the window would.
+        var stage = grid.Children.OfType<DockPanel>().Single(d => Grid.GetRow(d) == 0 && Grid.GetColumn(d) == 2)
+            .Children.OfType<EcclesiaCast.App.Controls.AspectFitBox>().Single().Child is Border { Child: Viewbox { Child: EcclesiaCast.App.Controls.StageView view } }
+            ? view
+            : throw new InvalidOperationException("The stage view of the Multivista is not where it was.");
+        stage.Layout = vm.ActiveStageLayout;
+        return LibraryScreens.Take(window, height - TitleBar);
     }
 
     /// <summary>One tab of the text tools, with what the sample writes in it.</summary>
