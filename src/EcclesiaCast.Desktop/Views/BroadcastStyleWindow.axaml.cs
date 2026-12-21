@@ -14,7 +14,8 @@ namespace EcclesiaCast.Desktop.Views;
 
 /// <summary>
 /// «Transmisión → Estilos de la transmisión…», as <c>BroadcastStyleWindow</c>
-/// of WPF: the design of each of the three layers of the stream. What it
+/// of WPF: the design of each of the four layers of the stream and its
+/// transitions. What it
 /// decides is in <see cref="BroadcastStyleViewModel"/>; this window only fills
 /// its controls and reads them back. Instead of WPF's preview (a WebView2,
 /// which the Mac does not have), it says how to see the layer in the browser.

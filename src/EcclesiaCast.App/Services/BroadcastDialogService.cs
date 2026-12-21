@@ -9,7 +9,8 @@ namespace EcclesiaCast.App.Services;
 /// <summary>
 /// The windows of «Transmisión» in WPF. Since 1.6.1 (transitions per layer,
 /// the sermons' layer) the styles window keeps its own logic, as in main;
-/// <see cref="BroadcastStyleViewModel"/> is the Mac's, without those yet.
+/// <see cref="BroadcastStyleViewModel"/> is the Mac's, with the same since
+/// batch 28g (BroadcastStyleParityTests keeps what both say in step).
 /// </summary>
 public sealed class BroadcastDialogService(ISettingsStore settings, IClipboardText clipboard) : IBroadcastDialog
 {

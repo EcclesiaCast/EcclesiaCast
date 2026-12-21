@@ -28,6 +28,9 @@ public sealed class WindowTextTests
     [InlineData("SettingsWindow", "Si no suena nada después de cambiar", "Dale una tecla a lo que usás seguido")]
     // The note of the network names the system: RemoteControlViewModel.NetworkNote.
     [InlineData("RemoteControlWindow", "La primera vez, Windows puede preguntar")]
+    // The Mac has no preview inside the window (WebView2), so neither «Ver cómo queda»
+    // nor the sets showing themselves there (MissingOnMac, Falta.Transmision.*).
+    [InlineData("BroadcastStyleWindow", "Vista previa (sobre una cámara de ejemplo)", "la vista previa", "Ver cómo queda")]
     public void The_avalonia_window_says_what_the_wpf_one_says(string window, params string[] movedToTheViewModel)
     {
         var wpf = Texts(Path.Combine("src", "EcclesiaCast.App", "Views", window + ".xaml"));

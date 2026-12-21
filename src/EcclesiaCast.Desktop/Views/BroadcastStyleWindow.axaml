@@ -68,7 +68,7 @@
 
     <Grid Margin="16" RowDefinitions="Auto,*,Auto">
 
-        <!-- Las tres capas -->
+        <!-- Las cuatro capas -->
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
             <RadioButton Name="TabBible" Content="Biblia" Tag="Bible" IsChecked="True"
                          Theme="{StaticResource TabButton}" Padding="16,6" IsCheckedChanged="Layer_Checked"/>
