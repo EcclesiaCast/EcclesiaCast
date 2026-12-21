@@ -322,6 +322,113 @@ public sealed partial class DialogKeyTests
         window.Close();
     }
 
+    [AvaloniaFact]
+    public void The_sermons_tab_has_its_own_style_and_is_saved()
+    {
+        using var sample = new StylesSample();
+        var (window, viewModel) = sample.Make();
+        Open(window);
+
+        Named<RadioButton>(window, "TabSermons").IsChecked = true;
+        Assert.Equal(OutputChannel.Sermons, viewModel.Channel);
+        Assert.Equal(BroadcastStyle.Default(OutputChannel.Sermons).FontSize, Named<Slider>(window, "SizeSlider").Value);
+        Named<Slider>(window, "SizeSlider").Value = 64;
+        Named<Button>(window, "SaveButton").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+
+        Assert.Equal(64, BroadcastStyles.Load(sample.Settings).Sermons.FontSize);
+        Assert.Null(sample.Settings.Get(BroadcastStyles.SettingKey(OutputChannel.Bible)));
+    }
+
+    [AvaloniaFact]
+    public void The_transitions_part_shows_instead_of_the_format_and_follows_the_layer()
+    {
+        using var sample = new StylesSample();
+        var (window, _) = sample.Make();
+        Open(window);
+        Assert.True(Named<Control>(window, "FormatPart").IsVisible);
+        Assert.False(Named<Control>(window, "TransitionsPart").IsVisible);
+
+        Named<RadioButton>(window, "PartTransitions").IsChecked = true;
+
+        Assert.False(Named<Control>(window, "FormatPart").IsVisible);
+        Assert.True(Named<Control>(window, "TransitionsPart").IsVisible);
+        Assert.False(Named<Control>(window, "AnnouncementsTimes").IsVisible);
+        Assert.Contains("canción a un versículo", Named<TextBlock>(window, "TransitionsHint").Text);
+
+        Named<RadioButton>(window, "TabSermons").IsChecked = true;
+        Assert.Contains("igual que las canciones", Named<TextBlock>(window, "TransitionsHint").Text);
+        Named<RadioButton>(window, "TabAnnouncements").IsChecked = true;
+        Assert.True(Named<Control>(window, "AnnouncementsTimes").IsVisible);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void A_ready_made_set_fills_the_moves_is_marked_and_a_cut_dims_its_seconds()
+    {
+        using var sample = new StylesSample();
+        var (window, viewModel) = sample.Make();
+        Open(window);
+        var panel = Named<UniformGrid>(window, "TransitionPresetPanel");
+        Assert.Equal(BroadcastTransitionPresets.All.Count, panel.Children.Count);
+
+        var elegant = panel.Children.OfType<RadioButton>().First(b => (string)b.Content! == "Elegante");
+        elegant.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+
+        Assert.True(elegant.IsChecked);
+        Assert.Equal(BroadcastTextEffect.Rise, viewModel.CurrentMoves.Enter.Effect);
+        Assert.Equal("Subir", ((ComboBoxItem)Named<ComboBox>(window, "EnterEffect").SelectedItem!).Content);
+        Assert.Equal(0.7, Named<Controls.NumericField>(window, "EnterSeconds").Value);
+
+        Named<ComboBox>(window, "EnterEffect").SelectedIndex = 4; // Corte
+        Assert.Equal(BroadcastTextEffect.Cut, viewModel.CurrentMoves.Enter.Effect);
+        Assert.False(Named<Controls.NumericField>(window, "EnterSeconds").IsEnabled);
+        Assert.True(Named<Controls.NumericField>(window, "ChangeSeconds").IsEnabled);
+        Assert.All(panel.Children.OfType<RadioButton>(), b => Assert.False(b.IsChecked));
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void Transitions_are_saved_with_the_styles_and_the_factory_button_follows_the_open_part()
+    {
+        using var sample = new StylesSample();
+        var (window, viewModel) = sample.Make();
+        Open(window);
+        Named<RadioButton>(window, "TabAnnouncements").IsChecked = true;
+        Named<RadioButton>(window, "PartTransitions").IsChecked = true;
+        Named<Controls.NumericField>(window, "MediaSeconds").Value = 1.5;
+        Named<Controls.NumericField>(window, "OverlaySeconds").Value = 2;
+        Assert.Equal((1.5, 2), (viewModel.Transitions.MediaSeconds, viewModel.Transitions.OverlaySeconds));
+
+        // With the transitions open, the factory button resets them (and the fades, on Anuncios), not the format.
+        Named<Slider>(window, "SizeSlider").Value = 70;
+        Named<Button>(window, "DefaultsButton").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        Assert.Equal((0, 0), (viewModel.Transitions.MediaSeconds, viewModel.Transitions.OverlaySeconds));
+        Assert.Equal(70, viewModel.Current.FontSize);
+
+        Named<Controls.NumericField>(window, "MediaSeconds").Value = 1.5;
+        Named<Button>(window, "SaveButton").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+
+        Assert.Equal(1.5, BroadcastTransitions.Parse(sample.Settings.Get(BroadcastTransitions.SettingKey)).MediaSeconds);
+        Assert.Equal(1.5, BroadcastTransitionSettings.Current.MediaSeconds);
+        Assert.Equal(70, BroadcastStyles.Load(sample.Settings).Announcements.FontSize);
+    }
+
+    [AvaloniaFact]
+    public void Cancelling_leaves_the_transitions_as_they_were()
+    {
+        using var sample = new StylesSample();
+        var (window, _) = sample.Make();
+        var closed = Open(window);
+        Named<RadioButton>(window, "PartTransitions").IsChecked = true;
+        Named<Controls.NumericField>(window, "ChangeSeconds").Value = 3;
+
+        Hit(window, PhysicalKey.Escape);
+
+        Assert.True(closed());
+        Assert.Null(sample.Settings.Get(BroadcastTransitions.SettingKey));
+        Assert.Equal(BroadcastTransitions.Default, BroadcastTransitionSettings.Current);
+    }
+
     /// <summary>Enter searches from the box and from every other control, as WPF's «Buscar» (IsDefault).</summary>
     [AvaloniaTheory]
     [InlineData(null)]

@@ -1293,7 +1293,7 @@
     <value>[Ţŕãñšmïšïóñ (ÕƁŠ ý vMïẋ) ~~~~~~~~]</value>
   </data>
   <data name="Falta.Transmision.Detalle" xml:space="preserve">
-    <value>[Ëñ «Ëšţïľõš đë ľã ţŕãñšmïšïóñ» ñõ ëšţáñ ľãš ţŕãñšïçïõñëš põŕ çãpã, ľõš đïšëñõš ĝüãŕđãđõš, «Vëŕ çómõ qüëđã» ñï ľã çãpã đë šëŕmõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ëñ «Ëšţïľõš đë ľã ţŕãñšmïšïóñ» ñõ ëšţá ľã vïšţã pŕëvïã ãđëñţŕõ đëľ pŕõĝŕãmã ñï «Vëŕ çómõ qüëđã» çõñ ľãš ţŕãñšïçïõñëš. Pãŕã vëŕ üñ çãmƀïõ, «Vëŕ ëñ ëľ ñãvëĝãđõŕ» ãƀŕë ľã páĝïñã đë ľã çãpã, đëšpüéš đë «Ĝüãŕđãŕ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Placas.Titulo" xml:space="preserve">
     <value>[Pľãçãš đë ñõmƀŕë ñüëvãš ~~~~~~~]</value>
@@ -1423,5 +1423,101 @@
   </data>
   <data name="Menu.Ver.BibliaSeccionAyuda" xml:space="preserve">
     <value>[Çõñ ľã pëšţãñã Ɓïƀľïã ãƀïëŕţã, ëľ pãñëľ đë ľã ïžqüïëŕđã šë ëñšãñçĥã ý ëľ çëñţŕõ müëšţŕã ëľ çãpíţüľõ pãŕã ľëëŕ, çõñ ľãš đõš vëŕšïõñëš ľãđõ ã ľãđõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Pestana.Sermones" xml:space="preserve">
+    <value>[Šëŕmõñëš ~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Formato" xml:space="preserve">
+    <value>[Fõŕmãţõ ~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.FormatoAyuda" xml:space="preserve">
+    <value>[Đóñđë vã ľã ľëţŕã, ľã pľãçã, ľõš çõľõŕëš ý ëľ fõñđõ đë ëšţã çãpã ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Transiciones" xml:space="preserve">
+    <value>[Ţŕãñšïçïõñëš ~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.TransicionesAyuda" xml:space="preserve">
+    <value>[Çómõ ëñţŕã, çãmƀïã ý šë vã ľã ľëţŕã đë ëšţã çãpã ëñ ÕƁŠ õ vMïẋ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.TransIntro" xml:space="preserve">
+    <value>[Çómõ ëñţŕã, çãmƀïã ý šë vã ľã ľëţŕã đë ëšţã çãpã ëñ ÕƁŠ õ vMïẋ, ëñ šëĝüñđõš. Çõñ 0 çõŕţã đë ĝõľpë. Šõñ ãpãŕţë đë ľãš đëľ pŕõýëçţõŕ. Ľãš pľãçãš đë ñõmƀŕë üšãñ ëľ mõvïmïëñţõ đë šü ëšţïľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Plantillas" xml:space="preserve">
+    <value>[Pľãñţïľľãš ľïšţãš ~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.PlantillasTransAyuda" xml:space="preserve">
+    <value>[Üñ çľïç põñë ľã ëñţŕãđã, ëľ çãmƀïõ ý ľã šãľïđã. Đëšpüéš šë ŕëţõçãñ ãƀãjõ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Letra" xml:space="preserve">
+    <value>[Ľëţŕã ~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Entrada" xml:space="preserve">
+    <value>[Ëñţŕãđã ~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.EntradaAyuda" xml:space="preserve">
+    <value>[Çüãñđõ ãpãŕëçë ľëţŕã đõñđë ñõ ĥãƀíã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Cambio" xml:space="preserve">
+    <value>[Çãmƀïõ ~~]</value>
+  </data>
+  <data name="Transmision.Estilos.CambioAyuda" xml:space="preserve">
+    <value>[Đë üñ vëŕšíçüľõ, üñã ëšţŕõfã õ üñ ţëẋţõ ãľ šïĝüïëñţë ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Salida" xml:space="preserve">
+    <value>[Šãľïđã ~~]</value>
+  </data>
+  <data name="Transmision.Estilos.SalidaAyuda" xml:space="preserve">
+    <value>[Çüãñđõ ľã ľëţŕã šë vã ý ñõ vïëñë õţŕã (Çľëãŕ, Ɓľãçķ, Ľõĝõ, üñã ïmãĝëñ) ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Segundos" xml:space="preserve">
+    <value>[š ~~]</value>
+  </data>
+  <data name="Transmision.Estilos.ImagenesAvisos" xml:space="preserve">
+    <value>[Ïmáĝëñëš, vïđëõš ý ãvïšõš ~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.ImagenesVideos" xml:space="preserve">
+    <value>[Ïmáĝëñëš ý vïđëõš ~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.ImagenesVideosAyuda" xml:space="preserve">
+    <value>[Šë füñđëñ ãľ ãpãŕëçëŕ, ãľ çãmƀïãŕ ý ãľ ïŕšë. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.AvisoCuenta" xml:space="preserve">
+    <value>[Ãvïšõ ãľ pïë ý çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.AvisoCuentaAyuda" xml:space="preserve">
+    <value>[Šë füñđëñ ãľ ãpãŕëçëŕ ý ãľ ïŕšë. Šãľëñ ëñ ľã çãpã đë ãñüñçïõš ý ëñ ľã đïŕëççïóñ çõñ ţõđõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.GuardarAviso" xml:space="preserve">
+    <value>[Ãľ ĝüãŕđãŕ, ÕƁŠ ý vMïẋ ľãš ţõmãñ šõľõš. Çõñ «&amp;fõŕmãţõ=ñõ» ëñ ľã đïŕëççïóñ ţõđõ çõŕţã đë ĝõľpë. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.FabricaAyuda" xml:space="preserve">
+    <value>[Šóľõ đë ľõ qüë ţëñéš ãƀïëŕţõ: ëľ fõŕmãţõ õ ľãš ţŕãñšïçïõñëš đë ëšţã çãpã ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Fundido" xml:space="preserve">
+    <value>[Füñđïđõ ~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Subir" xml:space="preserve">
+    <value>[Šüƀïŕ ~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Deslizar" xml:space="preserve">
+    <value>[Đëšľïžãŕ ~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Acercar" xml:space="preserve">
+    <value>[Ãçëŕçãŕ ~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Corte" xml:space="preserve">
+    <value>[Çõŕţë (šïñ mõvïmïëñţõ) ~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Biblia" xml:space="preserve">
+    <value>[Ëñ ľã đïŕëççïóñ çõñ ţõđõ, đë üñã çãñçïóñ ã üñ vëŕšíçüľõ ëš ľã šãľïđã đë ľã çãñçïóñ ý ľã ëñţŕãđã đë ľã Ɓïƀľïã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Canciones" xml:space="preserve">
+    <value>[Ëñ ľã đïŕëççïóñ çõñ ţõđõ, đë üñ vëŕšíçüľõ ã üñã çãñçïóñ ëš ľã šãľïđã đë ľã Ɓïƀľïã ý ľã ëñţŕãđã đë ľã çãñçïóñ. Ľõš šëŕmõñëš üšãñ ëšţãš mïšmãš ţŕãñšïçïõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Sermones" xml:space="preserve">
+    <value>[Ľõš šëŕmõñëš šë müëvëñ ïĝüãľ qüë ľãš çãñçïõñëš: çãmƀïãŕľãš ãçá ľãš çãmƀïã ţãmƀïéñ ãľľá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Anuncios" xml:space="preserve">
+    <value>[Vãľëñ pãŕã ëľ ţëẋţõ ŕápïđõ ý pãŕã ľõ qüë ñõ ëš Ɓïƀľïã ñï çãñçïóñ. ~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

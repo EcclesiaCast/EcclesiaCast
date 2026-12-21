@@ -1621,7 +1621,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Transmisión (OBS y vMix)</value>
   </data>
   <data name="Falta.Transmision.Detalle" xml:space="preserve">
-    <value>En «Estilos de la transmisión» no están las transiciones por capa, los diseños guardados, «Ver cómo queda» ni la capa de sermones.</value>
+    <value>En «Estilos de la transmisión» no está la vista previa adentro del programa ni «Ver cómo queda» con las transiciones. Para ver un cambio, «Ver en el navegador» abre la página de la capa, después de «Guardar».</value>
   </data>
   <data name="Falta.Placas.Titulo" xml:space="preserve">
     <value>Placas de nombre nuevas</value>

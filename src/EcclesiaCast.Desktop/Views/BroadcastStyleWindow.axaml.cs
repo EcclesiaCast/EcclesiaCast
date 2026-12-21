@@ -47,6 +47,25 @@ public sealed partial class BroadcastStyleWindow : Window
             PresetPanel.Children.Add(button);
         }
 
+        foreach (var list in new[] { EnterEffect, ChangeEffect, ExitEffect })
+        {
+            foreach (var (effect, name) in BroadcastStyleViewModel.Effects)
+                list.Items.Add(new ComboBoxItem { Content = name, Tag = effect });
+        }
+
+        foreach (var preset in BroadcastTransitionPresets.All)
+        {
+            var button = new RadioButton
+            {
+                Content = preset.Name,
+                Tag = preset,
+                Theme = (ControlTheme)this.FindResource("Choice")!,
+            };
+            ToolTip.SetTip(button, preset.Description);
+            button.Click += TransitionPreset_Click;
+            TransitionPresetPanel.Children.Add(button);
+        }
+
         PreviewNote.Text = _vm.PreviewNote;
         BrowserButton.IsVisible = _vm.CanOpenInBrowser;
 
@@ -57,6 +76,7 @@ public sealed partial class BroadcastStyleWindow : Window
         WpfEnter.ReachesTheDefaultButton(this, Save);
 
         Fill();
+        FillTransitions();
         _ready = true;
     }
 
@@ -205,6 +225,85 @@ public sealed partial class BroadcastStyleWindow : Window
 
         _vm.Channel = channel;
         Fill();
+        FillTransitions();
+    }
+
+    /// <summary>«Formato» or «Transiciones», under the layers.</summary>
+    private void Part_Checked(object? sender, RoutedEventArgs e)
+    {
+        // The first part is checked while the window is still being built.
+        if (FormatPart is null || TransitionsPart is null)
+            return;
+
+        var transitions = PartTransitions.IsChecked == true;
+        FormatPart.IsVisible = !transitions;
+        TransitionsPart.IsVisible = transitions;
+    }
+
+    // ── Transiciones ─────────────────────────────────────────────
+
+    /// <summary>Shows the transitions of the open layer in the controls.</summary>
+    private void FillTransitions()
+    {
+        var shown = _vm.TransitionsReadout();
+        _loading = true;
+        PickEffect(EnterEffect, shown.Enter.Effect);
+        PickEffect(ChangeEffect, shown.Change.Effect);
+        PickEffect(ExitEffect, shown.Exit.Effect);
+        EnterSeconds.SetSilently(shown.Enter.Seconds);
+        ChangeSeconds.SetSilently(shown.Change.Seconds);
+        ExitSeconds.SetSilently(shown.Exit.Seconds);
+        MediaSeconds.SetSilently(shown.MediaSeconds);
+        OverlaySeconds.SetSilently(shown.OverlaySeconds);
+        _loading = false;
+
+        AnnouncementsTimes.IsVisible = shown.ShowsAnnouncementsTimes;
+        TransitionsHint.Text = shown.Hint;
+        RefreshTransitions(shown);
+    }
+
+    private static void PickEffect(ComboBox list, BroadcastTextEffect effect) =>
+        list.SelectedItem = list.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (BroadcastTextEffect)i.Tag! == effect)
+                            ?? list.Items[0];
+
+    private static BroadcastTextEffect EffectOf(ComboBox list) =>
+        list.SelectedItem is ComboBoxItem { Tag: BroadcastTextEffect effect } ? effect : BroadcastTextEffect.Fade;
+
+    private void Effect_Changed(object? sender, SelectionChangedEventArgs e) => TransitionChanged();
+
+    private void Seconds_Changed(object? sender, EventArgs e) => TransitionChanged();
+
+    private void TransitionChanged()
+    {
+        if (_loading || !_ready)
+            return;
+
+        _vm.EditTransitions(
+            new(EffectOf(EnterEffect), EnterSeconds.Value),
+            new(EffectOf(ChangeEffect), ChangeSeconds.Value),
+            new(EffectOf(ExitEffect), ExitSeconds.Value),
+            MediaSeconds.Value, OverlaySeconds.Value);
+        RefreshTransitions(_vm.TransitionsReadout());
+    }
+
+    /// <summary>Marks the ready-made set the layer wears, and leaves the times of a cut out of the way.</summary>
+    private void RefreshTransitions(BroadcastTransitionsReadout shown)
+    {
+        foreach (var button in TransitionPresetPanel.Children.OfType<RadioButton>())
+            button.IsChecked = button.Tag is BroadcastTransitionPreset preset && _vm.WearsTransitions(preset);
+
+        EnterSeconds.IsEnabled = shown.EnterSecondsEnabled;
+        ChangeSeconds.IsEnabled = shown.ChangeSecondsEnabled;
+        ExitSeconds.IsEnabled = shown.ExitSecondsEnabled;
+    }
+
+    private void TransitionPreset_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Control { Tag: BroadcastTransitionPreset preset })
+            return;
+
+        _vm.ApplyTransitionPreset(preset);
+        FillTransitions();
     }
 
     /// <summary>Updates what depends on the style: readouts and which rows show.</summary>
@@ -285,6 +384,14 @@ public sealed partial class BroadcastStyleWindow : Window
 
     private void Defaults_Click(object? sender, RoutedEventArgs e)
     {
+        // As in WPF: only what is open, the transitions or the format of this layer.
+        if (PartTransitions.IsChecked == true)
+        {
+            _vm.ResetTransitions();
+            FillTransitions();
+            return;
+        }
+
         _vm.ResetToDefaults();
         Fill();
     }

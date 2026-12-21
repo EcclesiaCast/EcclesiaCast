@@ -327,20 +327,20 @@ public sealed class BroadcastStyleViewModel
     public (string Main, string Label) Sample() => Channel switch
     {
         OutputChannel.Songs => ("Santo, santo, santo, Señor omnipotente", "CORO"),
-        OutputChannel.Sermons => ("La gracia que nos alcanza\nNo depende de lo que hacemos, sino de lo que Él hizo.", "PUNTO 1"),
+        OutputChannel.Sermons => ("La gracia que nos alcanza\nNo depende de lo que hacemos, sino de lo que Él hizo.", "PUNTO 1"), // no se traduce
         OutputChannel.Announcements => ("Reunión de jóvenes · Sábado 19 h", string.Empty),
         _ => ("Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
             "JUAN 3:16 · RV1909"),
     };
 
-    /// <summary>The text that follows the sample, to show the change.</summary>
+    /// <summary>The text that follows the sample, to show the change (sample words, like the ones above: they are not translated).</summary>
     public (string Main, string Label) NextSample() => Channel switch
     {
-        OutputChannel.Songs => ("Digno es el Cordero que fue inmolado", "ESTROFA"),
-        OutputChannel.Sermons => ("Una fe que se ve\nLa fe sin obras está muerta.", "PUNTO 2"),
-        OutputChannel.Announcements => ("Santa Cena · Domingo 10 h", string.Empty),
-        _ => ("Porque no envió Dios á su Hijo al mundo, para que condene al mundo, mas para que el mundo sea salvo por él.",
-            "JUAN 3:17 · RV1909"),
+        OutputChannel.Songs => ("Digno es el Cordero que fue inmolado", "ESTROFA"), // no se traduce
+        OutputChannel.Sermons => ("Una fe que se ve\nLa fe sin obras está muerta.", "PUNTO 2"), // no se traduce
+        OutputChannel.Announcements => ("Santa Cena · Domingo 10 h", string.Empty), // no se traduce
+        _ => ("Porque no envió Dios á su Hijo al mundo, para que condene al mundo, mas para que el mundo sea salvo por él.", // no se traduce
+            "JUAN 3:17 · RV1909"), // no se traduce
     };
 
     /// <summary>

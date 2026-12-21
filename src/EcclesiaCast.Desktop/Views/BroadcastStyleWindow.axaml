@@ -1,12 +1,15 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.BroadcastStyleWindow"
         Title="Estilos de la transmisión"
         Width="1120" Height="740" MinWidth="900" MinHeight="600"
         ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
     <!-- Copia de BroadcastStyleWindow.xaml de WPF; lo que decide está en
          BroadcastStyleViewModel. La Mac no tiene la vista previa con WebView2:
-         en su lugar, un texto y «Ver en el navegador» (plan-mac.md). Los botones
+         en su lugar, un texto y «Ver en el navegador» (plan-mac.md); por eso
+         tampoco está «Ver cómo queda» de las transiciones. Los botones
          de opción no llevan GroupName: cada grupo va solo en su panel (guía, 5). -->
     <Window.Resources>
         <!-- Botón de elección única (posición, placa, fondo) -->
@@ -71,14 +74,90 @@
                          Theme="{StaticResource TabButton}" Padding="16,6" IsCheckedChanged="Layer_Checked"/>
             <RadioButton Name="TabSongs" Content="Canciones" Tag="Songs"
                          Theme="{StaticResource TabButton}" Padding="16,6" IsCheckedChanged="Layer_Checked"/>
+            <RadioButton Name="TabSermons" Content="{t:T Transmision.Estilos.Pestana.Sermones}" Tag="Sermons"
+                         Theme="{StaticResource TabButton}" Padding="16,6" IsCheckedChanged="Layer_Checked"/>
             <RadioButton Name="TabAnnouncements" Content="Anuncios" Tag="Announcements"
                          Theme="{StaticResource TabButton}" Padding="16,6" IsCheckedChanged="Layer_Checked"/>
         </StackPanel>
 
         <Grid Grid.Row="1" ColumnDefinitions="400,18,*">
 
-            <!-- Controles -->
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+            <!-- Controles: el formato de la capa o sus transiciones -->
+            <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                <RadioButton Name="PartFormat" Content="{t:T Transmision.Estilos.Formato}" IsChecked="True"
+                             Theme="{StaticResource TabButton}" Padding="12,4" FontSize="12" IsCheckedChanged="Part_Checked"
+                             ToolTip.Tip="{t:T Transmision.Estilos.FormatoAyuda}"/>
+                <RadioButton Name="PartTransitions" Content="{t:T Transmision.Estilos.Transiciones}" Margin="2,0,0,0"
+                             Theme="{StaticResource TabButton}" Padding="12,4" FontSize="12" IsCheckedChanged="Part_Checked"
+                             ToolTip.Tip="{t:T Transmision.Estilos.TransicionesAyuda}"/>
+            </StackPanel>
+            <Grid>
+            <ScrollViewer Name="TransitionsPart" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0" IsVisible="False">
+                <StackPanel>
+                    <TextBlock Classes="field" TextWrapping="Wrap" Text="{t:T Transmision.Estilos.TransIntro}"/>
+
+                    <!-- Plantillas listas: un clic las pone en las tres -->
+                    <TextBlock Classes="section" Text="{t:T Transmision.Estilos.Plantillas}" Margin="0,14,0,2"/>
+                    <TextBlock Classes="field" TextWrapping="Wrap" Margin="0,0,0,6"
+                               Text="{t:T Transmision.Estilos.PlantillasTransAyuda}"/>
+                    <UniformGrid Name="TransitionPresetPanel" Columns="3"/>
+
+                    <TextBlock Classes="section" Text="{t:T Transmision.Estilos.Letra}"/>
+                    <Grid ColumnDefinitions="70,*,Auto,Auto" RowDefinitions="Auto,Auto,Auto">
+                        <TextBlock Classes="field" Text="{t:T Transmision.Estilos.Entrada}" FontSize="12" Foreground="White"
+                                   ToolTip.Tip="{t:T Transmision.Estilos.EntradaAyuda}"/>
+                        <ComboBox Name="EnterEffect" Grid.Column="1" FontSize="12" Margin="0,3,8,3" HorizontalAlignment="Stretch"
+                                  SelectionChanged="Effect_Changed"/>
+                        <controls:NumericField Name="EnterSeconds" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                               ValueChanged="Seconds_Changed"/>
+                        <TextBlock Grid.Column="3" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="field"/>
+
+                        <TextBlock Grid.Row="1" Classes="field" Text="{t:T Transmision.Estilos.Cambio}" FontSize="12" Foreground="White"
+                                   ToolTip.Tip="{t:T Transmision.Estilos.CambioAyuda}"/>
+                        <ComboBox Name="ChangeEffect" Grid.Row="1" Grid.Column="1" FontSize="12" Margin="0,3,8,3" HorizontalAlignment="Stretch"
+                                  SelectionChanged="Effect_Changed"/>
+                        <controls:NumericField Name="ChangeSeconds" Grid.Row="1" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                               ValueChanged="Seconds_Changed"/>
+                        <TextBlock Grid.Row="1" Grid.Column="3" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="field"/>
+
+                        <TextBlock Grid.Row="2" Classes="field" Text="{t:T Transmision.Estilos.Salida}" FontSize="12" Foreground="White"
+                                   ToolTip.Tip="{t:T Transmision.Estilos.SalidaAyuda}"/>
+                        <ComboBox Name="ExitEffect" Grid.Row="2" Grid.Column="1" FontSize="12" Margin="0,3,8,3" HorizontalAlignment="Stretch"
+                                  SelectionChanged="Effect_Changed"/>
+                        <controls:NumericField Name="ExitSeconds" Grid.Row="2" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                               ValueChanged="Seconds_Changed"/>
+                        <TextBlock Grid.Row="2" Grid.Column="3" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="field"/>
+                    </Grid>
+                    <TextBlock Name="TransitionsHint" Classes="field" TextWrapping="Wrap" Margin="0,6,0,0"/>
+
+                    <!-- Sólo en Anuncios: lo que no es letra se funde con un solo tiempo -->
+                    <StackPanel Name="AnnouncementsTimes">
+                        <TextBlock Classes="section" Text="{t:T Transmision.Estilos.ImagenesAvisos}"/>
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock Classes="field" Text="{t:T Transmision.Estilos.ImagenesVideos}" FontSize="12" Foreground="White"/>
+                            <controls:NumericField Name="MediaSeconds" Grid.Column="1" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                                   ValueChanged="Seconds_Changed"/>
+                            <TextBlock Grid.Column="2" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="field"/>
+                        </Grid>
+                        <TextBlock Classes="field" TextWrapping="Wrap" Margin="0,2,0,8"
+                                   Text="{t:T Transmision.Estilos.ImagenesVideosAyuda}"/>
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock Classes="field" Text="{t:T Transmision.Estilos.AvisoCuenta}" FontSize="12" Foreground="White"/>
+                            <controls:NumericField Name="OverlaySeconds" Grid.Column="1" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                                   ValueChanged="Seconds_Changed"/>
+                            <TextBlock Grid.Column="2" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="field"/>
+                        </Grid>
+                        <TextBlock Classes="field" TextWrapping="Wrap" Margin="0,2,0,0"
+                                   Text="{t:T Transmision.Estilos.AvisoCuentaAyuda}"/>
+                    </StackPanel>
+
+                    <TextBlock Classes="field" TextWrapping="Wrap" Margin="0,16,0,0"
+                               Text="{t:T Transmision.Estilos.GuardarAviso}"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer Name="FormatPart" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
                 <StackPanel>
                     <CheckBox Name="FollowCheck" Content="Igual que en el proyector"
                               ToolTip.Tip="Esta capa usa el diseño de la diapositiva, como antes. Apaga todo lo demás."
@@ -272,6 +351,8 @@
                     </StackPanel>
                 </StackPanel>
             </ScrollViewer>
+            </Grid>
+            </DockPanel>
 
             <!-- Vista previa: en la Mac, en el navegador -->
             <Grid Grid.Column="2" RowDefinitions="Auto,*">
@@ -293,7 +374,7 @@
         <DockPanel Grid.Row="2" Margin="0,14,0,0">
             <Button Name="DefaultsButton" DockPanel.Dock="Left" Content="Volver a los de fábrica" Theme="{StaticResource DarkButton}"
                     Padding="14,8" Click="Defaults_Click"
-                    ToolTip.Tip="Sólo de la pestaña que tenés abierta"/>
+                    ToolTip.Tip="{t:T Transmision.Estilos.FabricaAyuda}"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True" Padding="20,8"
                         Click="Cancel_Click"/>
