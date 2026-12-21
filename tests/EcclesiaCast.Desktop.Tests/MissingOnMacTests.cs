@@ -16,6 +16,9 @@ public sealed class MissingOnMacTests
     /// </summary>
     private static readonly Dictionary<string, string> Signs = new()
     {
+        // The Multivista is there since batch 28h, without the cell of OBS: its row keeps
+        // another name until the stream is seen inside the program, which is this line.
+        ["Transmision"] = "Multivista (público, escenario y OBS)…",
         ["Cuenta"] = "Estilo de la cuenta regresiva",
         ["Placas"] = "Enlace QR",
         ["Medios"] = "Brillo",

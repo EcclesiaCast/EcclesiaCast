@@ -31,6 +31,10 @@ public sealed class WindowTextTests
     // The Mac has no preview inside the window (WebView2), so neither «Ver cómo queda»
     // nor the sets showing themselves there (MissingOnMac, Falta.Transmision.*).
     [InlineData("BroadcastStyleWindow", "Vista previa (sobre una cámara de ejemplo)", "la vista previa", "Ver cómo queda")]
+    // The Multivista of the Mac has no stream cell yet (MissingOnMac, Falta.Transmision.*):
+    // its title names two views and the cell of OBS, with its help, is not there.
+    [InlineData("MultiviewWindow", "Multivista · público, escenario y transmisión", "TRANSMISIÓN · OBS",
+        "Lo que sale en OBS o vMix")]
     public void The_avalonia_window_says_what_the_wpf_one_says(string window, params string[] movedToTheViewModel)
     {
         var wpf = Texts(Path.Combine("src", "EcclesiaCast.App", "Views", window + ".xaml"));
