@@ -1143,7 +1143,8 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   Como en WPF, con la Biblia en su sección (o en grilla) la columna ancha pliega la playlist
   (`MainLayout.FoldPlaylistForGrid`): por eso las pruebas que abren la Biblia desde la playlist
   apagan la sección.
-- Multivista. **M**
+- ~~Multivista~~ (tanda 28h; sin la celda «Transmisión · OBS», que espera la vista de la
+  transmisión adentro del programa).
 - ~~Pestaña Cuenta regresiva de las herramientas~~ (tanda 28b; sin la lista «Estilo»). De paso,
   `SlideView` de Mac respeta «Sólo en la transmisión» (antes la mostraba en el proyector).
 - ~~Ver antes de proyectar (casilla, PREVIEW con medios en espera)~~ (tanda 28d).
@@ -1324,3 +1325,37 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   `transmision-estilos` suma la pestaña Sermones y «Formato» / «Transiciones», igual en los dos;
   el resto no cambió (la tanda no tocó otras ventanas).
 - Comentarios al día («cuatro capas» en la ventana de Avalonia).
+
+**Tanda 28h (21/12/2026): Multivista.**
+
+- Ver → «Multivista (público y escenario)…» (primera fila, como en WPF) y el botón ⧉ junto a las
+  pestañas del recuadro (juntos y separados) abren `MultiviewWindow`, no modal y una sola
+  (`MultiviewDialog`, como `SettingsDialog`). El comando es el de siempre
+  (`MainViewModel.OpenMultiviewCommand` → `MultiviewRequested`); `MainWindow` lo escucha y le pide
+  la ventana a `IMainWindowDialogs.ShowMultiview`.
+- **La celda «TRANSMISIÓN · OBS» no está**: necesita la página de «/salida» adentro del programa
+  (WebView2 en Windows) y la Mac no la tiene, igual que la pestaña TRANSMISIÓN. Queda vacía y sin
+  título. Por lo mismo la ventana **no** pone `IsMultiviewOpen`: en WPF eso prende el servidor de
+  OBS para que la vista tenga página, y acá nadie la mira (no se enciende nada sin que lo pida el
+  operador). «Qué falta en Mac» sacó su renglón «Multivista» y el de «Transmisión» ahora dice
+  que tampoco se ve en la Multivista.
+- Los textos de la Mac no nombran OBS: la fila dice «Multivista (público y escenario)…» y su
+  ayuda «Una ventana con lo que se proyecta y la pantalla de escenario, a la vez». Por eso el
+  texto de WPF **sigue en `MacPending`** (con un comentario): se saca cuando la transmisión se
+  vea. Textos nuevos en `Textos.resx` (`Menu.Ver.Multivista*`, `Multivista.*`).
+- Las dos vistas son las de la ventana principal (`ProjectedView` y `StageView`), atadas a la
+  misma `Projection`: nada de reproductores propios. El video se ve con el cuadro que ya sale
+  del reproductor de la salida (`LiveFrame`), igual que el LIVE. La prueba
+  `The_window_has_two_views_and_no_video_player_of_its_own` lo cuida.
+- Lógica común: `MultiviewPlace` (Presentation) lee y escribe el lugar de la ventana
+  («izq;arriba;ancho;alto» y «;max», la misma clave `multiview.bounds`) y dice si todavía cae en
+  un monitor. Pruebas en `MultiviewPlaceTests`. **El código de la ventana de WPF no se tocó**
+  (regla 11): hace lo mismo con su propio código, y queda duplicado a propósito. En Avalonia no
+  hay tamaño al que volver desde maximizada: se guarda el último lugar en estado normal.
+- `AspectFitBox` de Avalonia suma `FitsHeight` (igual que el de WPF; por defecto apagado, así que
+  el resto de las pantallas no cambió).
+- Muestras nuevas en los dos bancos: `multivista` (1100 × 560) y `multivista-chica` (640 × 360).
+  El banco de WPF saca la celda de OBS de la muestra y le pone a mano el diseño del escenario
+  (sin la ventana arriba, su atadura no lo encuentra). Salen iguales salvo **las cajas del
+  escenario**: WPF les dibuja el marco y el relleno y la Mac todavía no (ya está en «Lo que
+  dibuja la salida»).

@@ -193,6 +193,18 @@ video de 1080p y uno de 4K, y conexión a internet.
     la plantilla se desmarca. **Con Windows:** pasar a la Mac una copia de la biblioteca con
     estilos y transiciones guardados en Windows (con Sermones cambiado) y mirar que se vean
     iguales; al revés, lo guardado en la Mac abre igual en Windows.
+19. **Multivista (tanda 28h):** Ver → «Multivista (público y escenario)…» (primera fila) y el
+    botón ⧉ junto a LIVE · PREVIEW · ESCENARIO (y junto a «Siguiente» · «Escenario» con los
+    recuadros separados) abren una ventana: el público grande a la izquierda y el escenario
+    arriba a la derecha; abajo a la derecha no hay nada (la transmisión no está: no es falla).
+    Proyectar una canción, un versículo, un video de fondo y la cuenta regresiva: la ventana
+    sigue lo mismo que el LIVE, sin tirones y sin que el procesador suba más que con ella
+    cerrada (Monitor de Actividad). Cambiar el diseño del escenario (▾ Escenario): la ventana lo
+    cambia. Apretar ⧉ otra vez no abre una segunda: trae la que está. Agrandarla, llevarla a otra
+    pantalla y cerrarla: al volver a abrirla queda en el mismo lugar y tamaño; con el monitor
+    desenchufado se abre centrada. Abrirla **no** debe prender el servidor de OBS ni cambiar la
+    salida. **Anotar** si algo se corta con la ventana chica (mínimo 520 × 300) o si el
+    escenario se ve distinto al de la pantalla de escenario real.
 
 ## 5. Conectar el proyector
 
@@ -262,7 +274,7 @@ proyectar un PowerPoint sin pasar a PDF, el panel web y 🖼 Imágenes, capturar
 ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
 buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
 canción, el corrector, y lo que llegó a Windows en la 1.6 (el diseñador de
-sermones y sus formatos nuevos, multivista, los
+sermones y sus formatos nuevos, la celda de la transmisión en la multivista, los
 estilos de la cuenta regresiva, «Ver cómo queda» en «Estilos de la transmisión», lo nuevo de las placas,
 brillo y transiciones nuevas, restaurar en parte y guardar con
 archivos, la barra de arriba compacta).

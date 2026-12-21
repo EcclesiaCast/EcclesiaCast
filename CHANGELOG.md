@@ -7,6 +7,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, Ver → «Multivista (público y escenario)…» y el botón ⧉ junto a las pestañas LIVE,
+  PREVIEW y ESCENARIO abren una ventana con lo que se proyecta (grande, a la izquierda) y la
+  pantalla de escenario (a la derecha), para mirar. Se puede agrandar o llevar a otro monitor, y
+  la próxima vez se abre donde la dejaste. Falta lo que en Windows va abajo a la derecha, la
+  transmisión (OBS), porque en Mac todavía no se ve adentro del programa: «Qué falta en Mac» lo
+  dice. Mirarla no prende nada ni cambia lo que sale.
 - En Mac, Transmisión → «Estilos de la transmisión…» como en Windows 1.6: pestaña «Sermones» (su
   propio diseño y su dirección) y, en cada capa, «Formato» o «Transiciones». Las transiciones
   tienen las plantillas listas (Ágil, Suave, Elegante, Ascenso, Noticiero, Cine, Al corte), cómo
