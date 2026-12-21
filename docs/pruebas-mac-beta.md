@@ -211,6 +211,15 @@ video de 1080p y uno de 4K, y conexión a internet.
     fuera de la pantalla. Abrirla **no** debe prender el servidor de OBS ni cambiar la
     salida. **Anotar** si algo se corta con la ventana chica (mínimo 520 × 300) o si el
     escenario se ve distinto al de la pantalla de escenario real.
+20. **Barra de arriba y alto de LIVE/PREVIEW (tanda 28i):** Ver → «Achicar la barra de arriba»
+    (o el botoncito ▴ a la izquierda de la barra): Black, Clear, Logo, Temas, Escenario, la
+    salida y «Poner en vivo» quedan más chicos, sin el título; todos se siguen pudiendo tocar y
+    el botón pasa a ▾. Cerrar y abrir el programa: sigue achicada. Con «Separar el PREVIEW del
+    LIVE», arrastrar el divisor entre los dos recuadros, y con cualquiera de las dos vistas el de
+    abajo (entre la vista y las pestañas): el recuadro cambia de alto y la imagen se achica para
+    entrar sin salirse; al reabrir el programa quedan igual. «Volver al diseño original» deja todo
+    como venía. **Con Windows:** copiar la biblioteca de uno al otro: ambas cosas deben verse igual.
+    **Anotar** si algún botón de la barra finita queda cortado o no responde.
 
 ## 5. Conectar el proyector
 
@@ -283,4 +292,4 @@ canción, el corrector, y lo que llegó a Windows en la 1.6 (el diseñador de
 sermones y sus formatos nuevos, la celda de la transmisión en la multivista, los
 estilos de la cuenta regresiva, «Ver cómo queda» en «Estilos de la transmisión», lo nuevo de las placas,
 brillo y transiciones nuevas, restaurar en parte y guardar con
-archivos, la barra de arriba compacta).
+archivos).

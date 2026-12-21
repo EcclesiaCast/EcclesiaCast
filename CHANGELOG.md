@@ -7,6 +7,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, la ventana principal ya tiene lo de la 1.6: Ver → «Achicar la barra de arriba» (y el
+  botoncito ▴/▾ al principio de la barra) deja los mismos botones más chicos en una barra finita,
+  y LIVE y PREVIEW (o el recuadro único) se pueden alargar o acortar arrastrando el divisor que
+  los separa entre sí y de las pestañas de abajo. Las dos cosas se recuerdan con los mismos nombres
+  que en Windows, así que una biblioteca pasa de uno al otro sin perderlas, y «Volver al diseño
+  original» las deja como vienen. «Qué falta en Mac» ya no nombra la ventana principal.
+
 - En Mac, Ver → «Multivista (público y escenario)…» y el botón ⧉ junto a las pestañas LIVE,
   PREVIEW y ESCENARIO abren una ventana con lo que se proyecta (grande, a la izquierda) y la
   pantalla de escenario (a la derecha), para mirar. Se puede agrandar o llevar a otro monitor, y

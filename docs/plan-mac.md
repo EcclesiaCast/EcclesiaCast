@@ -1162,8 +1162,25 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   transiciones entre medios (ver «Lo que dibuja la salida»), así que no se ofrece.
 - Placas: los 8 diseños nuevos (dibujo de `NamePlateArt`, 565 líneas, y su diseñador),
   etiqueta, enlace QR, «sólo en la transmisión» por placa, editar y ordenar. **G**
-- Ventana principal: barra de arriba compacta, alto propio de LIVE y PREVIEW, menú con
-  las entradas nuevas. **M**
+- ~~Ventana principal: barra de arriba compacta, alto propio de LIVE y PREVIEW, menú con
+  las entradas nuevas~~ (tanda 28i). **Tanda 28i:** `MenuRequest.TopBarCompact` (Ver → «Achicar
+  la barra de arriba», entre «medios» y «herramientas de texto», como WPF) y el botón ▴/▾ de la
+  barra (`TopBarCompactButton`); las dos tiras de botones van dentro de un `LayoutTransformControl`
+  (`ScreenButtonsFrame`, `OutputControlsFrame`) que se achica a 0,74 con margen 4/24 y relleno de
+  barra 2/9, los números de WPF (`MainWindowCompactParityTests` los lee de `MainWindow.Layout.cs`
+  de WPF). La lógica ya era común (`MainLayout`/`MainWindowSettings`: `layout.topbar.compact`,
+  `layout.live.height`, `layout.preview.height`, `layout.output.height`); lo nuevo es la ventana:
+  LIVE y PREVIEW pasan de `StackPanel` a una grilla (Auto, Auto, \*, Auto) con el cuadro
+  `AspectFitBox FitsHeight` en la fila \*, dos `GridSplitter` (`OutputBoxesSplitter`,
+  `OutputToolsSplitter`) y la misma lógica de filas de WPF (juntos, ambos en la fila 2; separados,
+  uno en la 0 y otro en la 2; la fila 3 siempre 10). `DragCompleted` captura y guarda; también se
+  guarda al cerrar y «Volver al diseño original» los borra. Del menú: la única fila que faltaba era
+  «Achicar la barra de arriba»; «Multivista (público, escenario y OBS)…» sigue en `MacPending`
+  (ver 28h). `MissingOnMac` ya no tiene el renglón «Ventana». **Anotado:** `plan.LiveRow`,
+  `PreviewRow` y `OutputGap` de `MainLayout` ya no los usa ninguna de las dos ventanas (WPF los
+  pisaba y ahora Avalonia también); quedan en el plan por sus pruebas. Con las vistas juntas, la
+  fila de abajo ahora mide 10 también en Mac (como WPF). Muestras nuevas en los dos bancos:
+  `principal-barra-achicada`, `principal-salida-separados-altos`, `principal-salida-juntos-alto`.
 
 **Lo que dibuja la salida:**
 
