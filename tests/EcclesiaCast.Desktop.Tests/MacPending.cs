@@ -33,13 +33,7 @@ internal static class MacPending
         // La pestaña de la cuenta regresiva: los estilos, y la ayuda de su ventana (en Mac tiene menos).
         "Estilo", "Estilo de la cuenta regresiva",
         "La ventana completa: vista previa, videos y fondos, letra y color",
-        // Canciones: la sección de sermones.
-        "Presentaciones y sermones:", "Sermones", "➕ Nuevo", "Nueva presentación o sermón", "Editar lo elegido",
-        "Eliminar lo elegido", "Buscar por título, artista o texto", "Editar diapositivas", "Cambiar el nombre…",
-        "Diseño del sermón…", "Retocar el diseño del sermón…", "Duplicar", "Eliminar", "Todavía no hay sermones.",
-        "Nada con eso.",
         // El menú.
-        "Nueva presentación o sermón…",
         "Multivista (público, escenario y OBS)…",
     ];
 
