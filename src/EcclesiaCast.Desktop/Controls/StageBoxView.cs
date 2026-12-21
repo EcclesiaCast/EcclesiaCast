@@ -177,6 +177,7 @@ public sealed class StageBoxView : Border
             view.BackgroundMedia = vm.Background;
             view.FillMedia = vm.BackgroundFill;
             view.BackgroundBlur = vm.BackgroundBlur;
+            view.BackgroundBrightness = vm.BackgroundBrightness;
             view.LiveVideoFrame = vm.LiveFrame as IImage;
             view.LogoVideoFrame = vm.LiveLogoFrame as IImage;
             view.Logo = vm.ActiveLogo;

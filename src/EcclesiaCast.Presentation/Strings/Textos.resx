@@ -717,6 +717,26 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>«{0}»: brillo {1} para todos sus medios (queda guardado en la pestaña).</value>
     <comment>Status line after changing a media tab's brightness. {0}: the tab; {1}: the amount with its sign («+20», «−30»).</comment>
   </data>
+  <data name="Medios.Brillo.Titulo" xml:space="preserve">
+    <value>Brillo</value>
+    <comment>Label of the brightness field under the media bar, for the media on screen.</comment>
+  </data>
+  <data name="Medios.Brillo.Nombre" xml:space="preserve">
+    <value>Brillo de los medios de la pestaña</value>
+    <comment>Accessible name of that field.</comment>
+  </data>
+  <data name="Medios.Brillo.Ayuda" xml:space="preserve">
+    <value>Oscurece (menos) o aclara (más) el medio para que resalte la letra. 0 = como es. Queda guardado en la pestaña: todos sus medios salen con este brillo.</value>
+    <comment>Tooltip of that field.</comment>
+  </data>
+  <data name="Medios.Brillo.Volver" xml:space="preserve">
+    <value>Volver al brillo de siempre (0) en esta pestaña</value>
+    <comment>Tooltip of the ✕ next to the brightness field.</comment>
+  </data>
+  <data name="Medios.Pestana.Carrusel" xml:space="preserve">
+    <value>Carrusel: con un clic en un medio, pasa solo todas sus imágenes y videos. Clic derecho → Configurar… para los segundos y la animación.</value>
+    <comment>Tooltip of the ▶ on a media tab that passes its media by itself.</comment>
+  </data>
   <data name="Transmision.Que.TextoRapido" xml:space="preserve">
     <value>El texto rápido</value>
     <comment>What goes out on the stream, for the line «{0} sale en la transmisión».</comment>

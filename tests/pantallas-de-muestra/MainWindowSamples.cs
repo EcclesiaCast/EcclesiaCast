@@ -226,6 +226,16 @@ internal sealed class MainWindowSamples : IDisposable
         vm.SelectMediaIn(vm.MediaItems.Where(m => m.Name != "Olas"), additive: false);
     }
 
+    /// <summary>
+    /// Batch 28j: the same bar with the media of «Fondos» at −40, so «Brillo»
+    /// under the cards shows its number (it is kept in the rule of the tab).
+    /// </summary>
+    public static void DarkenMediaBar(MainViewModel vm)
+    {
+        OpenMediaBar(vm);
+        vm.BackgroundBrightness = -40;
+    }
+
     /// <summary>A tab without media.</summary>
     public static void OpenEmptyMediaTab(MainViewModel vm) => vm.SelectedMediaTab = EmptyMediaTab;
 

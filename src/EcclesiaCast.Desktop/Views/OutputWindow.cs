@@ -123,6 +123,7 @@ public sealed class OutputWindow : FullScreenWindow
         Projected.BackgroundMedia = _vm.Background;
         Projected.FillMedia = _vm.BackgroundFill;
         Projected.BackgroundBlur = _vm.BackgroundBlur;
+        Projected.BackgroundBrightness = _vm.BackgroundBrightness;
         Projected.Logo = _vm.ActiveLogo;
     }
 

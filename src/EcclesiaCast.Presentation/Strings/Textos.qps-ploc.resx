@@ -536,6 +536,21 @@
   <data name="Medios.Brillo.Cambiado" xml:space="preserve">
     <value>[«{0}»: ƀŕïľľõ {1} pãŕã ţõđõš šüš mëđïõš (qüëđã ĝüãŕđãđõ ëñ ľã pëšţãñã). ~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Medios.Brillo.Titulo" xml:space="preserve">
+    <value>[Ɓŕïľľõ ~~]</value>
+  </data>
+  <data name="Medios.Brillo.Nombre" xml:space="preserve">
+    <value>[Ɓŕïľľõ đë ľõš mëđïõš đë ľã pëšţãñã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Brillo.Ayuda" xml:space="preserve">
+    <value>[Õšçüŕëçë (mëñõš) õ ãçľãŕã (máš) ëľ mëđïõ pãŕã qüë ŕëšãľţë ľã ľëţŕã. 0 = çõmõ ëš. Qüëđã ĝüãŕđãđõ ëñ ľã pëšţãñã: ţõđõš šüš mëđïõš šãľëñ çõñ ëšţë ƀŕïľľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Brillo.Volver" xml:space="preserve">
+    <value>[Võľvëŕ ãľ ƀŕïľľõ đë šïëmpŕë (0) ëñ ëšţã pëšţãñã ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Carrusel" xml:space="preserve">
+    <value>[Çãŕŕüšëľ: çõñ üñ çľïç ëñ üñ mëđïõ, pãšã šõľõ ţõđãš šüš ïmáĝëñëš ý vïđëõš. Çľïç đëŕëçĥõ → Çõñfïĝüŕãŕ… pãŕã ľõš šëĝüñđõš ý ľã ãñïmãçïóñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Transmision.Que.TextoRapido" xml:space="preserve">
     <value>[Ëľ ţëẋţõ ŕápïđõ ~~~~~]</value>
   </data>

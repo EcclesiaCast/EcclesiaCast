@@ -631,6 +631,7 @@
                                     <controls:ProjectedView Name="PreviewNextView"
                                                             Slide="{Binding PreviewShownSlide}"
                                                             BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                                            BackgroundBrightness="{Binding Projection.BackgroundBrightness}"
                                                             Logo="{Binding Projection.ActiveLogo}"
                                                             IsVisible="{Binding !PreviewIsStage}">
                                         <!-- Un medio elegido con «Ver antes de proyectar» va primero;
@@ -718,6 +719,7 @@
                                                         BackgroundMedia="{Binding Projection.Background}"
                                                         FillMedia="{Binding Projection.BackgroundFill}"
                                                         BackgroundBlur="{Binding Projection.BackgroundBlur}"
+                                                        BackgroundBrightness="{Binding Projection.BackgroundBrightness}"
                                                         LiveVideoFrame="{Binding Projection.LiveFrame}"
                                                         LogoVideoFrame="{Binding Projection.LiveLogoFrame}"
                                                         Logo="{Binding Projection.ActiveLogo}"/>

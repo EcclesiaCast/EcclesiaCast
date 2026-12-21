@@ -146,6 +146,24 @@
                             ToolTip.Tip="Volver el fondo nítido"/>
                 </StackPanel>
 
+                <!-- Brillo (tanda O de la 1.6.1): queda en la pestaña del medio,
+                     no en el medio, así todos los de «Fondos» salen igual -->
+                <StackPanel Name="BrightnessPanel" DockPanel.Dock="Right" Orientation="Horizontal"
+                            VerticalAlignment="Center" Margin="14,0,0,0"
+                            IsVisible="{Binding CanSetBrightness}">
+                    <TextBlock Text="{t:T Medios.Brillo.Titulo}" FontSize="11" VerticalAlignment="Center"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0"/>
+                    <controls:NumericField Name="BrightnessBox" Minimum="-100" Maximum="100" Step="10" Decimals="0"
+                                           Value="{Binding BackgroundBrightness}"
+                                           AutomationProperties.Name="{t:T Medios.Brillo.Nombre}"
+                                           ToolTip.Tip="{t:T Medios.Brillo.Ayuda}"/>
+                    <Button Name="ClearBrightnessButton" Classes="sign" Content="✕" FontSize="11" Padding="7,3"
+                            Margin="4,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding ClearBrightnessCommand}"
+                            ToolTip.Tip="{t:T Medios.Brillo.Volver}"/>
+                </StackPanel>
+
                 <!-- Sonido del video en pantalla: los videos entran sin sonido -->
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
                             Margin="14,0,0,0"

@@ -262,11 +262,14 @@ public sealed class MainWindowScreenTests
     [AvaloniaTheory]
     [InlineData("principal-medios")]
     [InlineData("principal-medios-vacia")]
+    [InlineData("principal-medios-brillo")]
     public void The_media_bar_is_drawn(string name)
     {
         using var open = new MainWindowTests.OpenWindow();
         if (name == "principal-medios")
             ScreenSamples.MainWindowSamples.OpenMediaBar(open.Vm);
+        else if (name == "principal-medios-brillo")
+            ScreenSamples.MainWindowSamples.DarkenMediaBar(open.Vm);
         else
             ScreenSamples.MainWindowSamples.OpenEmptyMediaTab(open.Vm);
 

@@ -70,6 +70,7 @@ internal static class MainWindowScreens
         // text tools with the Music tab, or folded to their icons.
         yield return ("principal-medios", () => Media(MainWindowSamples.OpenMediaBar), MediaWidth);
         yield return ("principal-medios-vacia", () => Media(MainWindowSamples.OpenEmptyMediaTab), MediaWidth);
+        yield return ("principal-medios-brillo", () => Media(MainWindowSamples.DarkenMediaBar), MediaWidth);
         yield return ("principal-herramientas-musica", () => Tools(folded: false), RightWidth);
         yield return ("principal-herramientas-iconos", () => Tools(folded: true), RightWidth);
         // Batch 21c: the other six tabs of the text tools, and the welcome tour.

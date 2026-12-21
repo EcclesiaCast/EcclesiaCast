@@ -103,6 +103,13 @@ public sealed class ProjectedView : UserControl
         AvaloniaProperty.Register<ProjectedView, double>(nameof(BackgroundBlur));
 
     /// <summary>
+    /// Brightness of the media, −100 (darker) to +100 (lighter), as the rule
+    /// of its tab says: a veil over the media and under the text.
+    /// </summary>
+    public static readonly StyledProperty<double> BackgroundBrightnessProperty =
+        AvaloniaProperty.Register<ProjectedView, double>(nameof(BackgroundBrightness));
+
+    /// <summary>
     /// The small copy of the picture the projector is drawing, for a preview,
     /// so a video background moves there too. Whoever sets it calls
     /// <see cref="RedrawLiveVideo"/> every time it was written.
@@ -130,6 +137,7 @@ public sealed class ProjectedView : UserControl
     private readonly Image _fillImage;
     private readonly Image _backgroundImage;
     private readonly Image _liveVideo;
+    private readonly Rectangle _mediaVeil;
     private readonly SlideView _slideView;
 
     public ProjectedView()
@@ -146,6 +154,7 @@ public sealed class ProjectedView : UserControl
         _fillImage = new Image { Stretch = Stretch.UniformToFill, IsVisible = false };
         _backgroundImage = new Image { Stretch = Stretch.UniformToFill, IsVisible = false };
         _liveVideo = new Image { Stretch = Stretch.UniformToFill, IsVisible = false };
+        _mediaVeil = new Rectangle { IsVisible = false, IsHitTestVisible = false };
         _slideView = new SlideView();
 
         // Transparent: whatever is behind this control shows where nothing is.
@@ -155,6 +164,10 @@ public sealed class ProjectedView : UserControl
         _root.Children.Add(_fillImage);
         _root.Children.Add(_backgroundImage);
         _root.Children.Add(_liveVideo);
+        // The «Brillo» of the media's tab: a black or white veil over the
+        // media and under the text. On the output it covers the video too,
+        // whose players go below everything (EnsurePlayers).
+        _root.Children.Add(_mediaVeil);
         // Here, between the picture and the slide, WPF draws the operator's
         // mouse arrow over a projected web page (WebPointerLayer), and a web
         // page or a captured window is drawn in _liveVideo. Neither exists on
@@ -192,6 +205,7 @@ public sealed class ProjectedView : UserControl
     internal Image FillImage => _fillImage;
     internal Rectangle FillColorLayer => _fillColorLayer;
     internal Image LiveVideo => _liveVideo;
+    internal Rectangle MediaVeil => _mediaVeil;
 
     public MediaItem? BackgroundMedia { get => GetValue(BackgroundMediaProperty); set => SetValue(BackgroundMediaProperty, value); }
     public MediaItem? FillMedia { get => GetValue(FillMediaProperty); set => SetValue(FillMediaProperty, value); }
@@ -208,6 +222,7 @@ public sealed class ProjectedView : UserControl
     public Logo? Logo { get => GetValue(LogoProperty); set => SetValue(LogoProperty, value); }
     public IImage? LogoVideoFrame { get => GetValue(LogoVideoFrameProperty); set => SetValue(LogoVideoFrameProperty, value); }
     public double BackgroundBlur { get => GetValue(BackgroundBlurProperty); set => SetValue(BackgroundBlurProperty, value); }
+    public double BackgroundBrightness { get => GetValue(BackgroundBrightnessProperty); set => SetValue(BackgroundBrightnessProperty, value); }
     public IImage? LiveVideoFrame { get => GetValue(LiveVideoFrameProperty); set => SetValue(LiveVideoFrameProperty, value); }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -269,6 +284,8 @@ public sealed class ProjectedView : UserControl
         }
         else if (change.Property == BackgroundBlurProperty)
             ApplyBlur(BackgroundBlur);
+        else if (change.Property == BackgroundBrightnessProperty)
+            BrightnessVeil.Apply(_mediaVeil, BackgroundBrightness);
         else if (change.Property == LiveVideoFrameProperty)
             ApplyLiveVideo();
     }
