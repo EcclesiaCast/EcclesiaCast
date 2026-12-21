@@ -241,8 +241,9 @@ public sealed partial class MainViewModel
     }
 
     /// <param name="keepNamePlate">
-    /// True when the live slide is only drawn again (a theme change). Whatever
-    /// the operator projects takes the name plate off, so it is seen at once.
+    /// True when the live slide is only drawn again (a theme change). A song or
+    /// a verse the operator projects takes the name plate off, so it is seen at
+    /// once. (The quick text leaves it: see <see cref="GoLive"/>.)
     /// </param>
     private void GoLiveSlide(int index, bool keepNamePlate = false)
     {
@@ -389,11 +390,13 @@ public sealed partial class MainViewModel
 
     /// <summary>
     /// The quick text as a slide: the songs' theme, with the typeface chosen
-    /// for the quick text when there is one.
+    /// for the quick text when there is one. A name plate does not hide it: it
+    /// moves up above the plate (<see cref="QuickTextBesidePlate"/>).
     /// </summary>
     private SlideContent QuickSlide(string text) =>
         new(text, Theme: DefaultSongTheme,
-            Override: string.IsNullOrWhiteSpace(QuickTextFont) ? null : new SlideOverride(FontFamily: QuickTextFont.Trim()));
+            Override: string.IsNullOrWhiteSpace(QuickTextFont) ? null : new SlideOverride(FontFamily: QuickTextFont.Trim()),
+            BesideNamePlate: true);
 
     [RelayCommand]
     private void GoLive()
@@ -410,7 +413,8 @@ public sealed partial class MainViewModel
 
         _liveSlideOrigin = SlideOrigin.QuickText;
         _textLiveTitle = "Texto rápido";
-        _presentation.HideNamePlate();
+        // The name plate stays: the quick text goes above it (the subject of
+        // the message under the preacher's name). Songs and verses still take it off.
         _presentation.GoLive(QuickSlide(QuickText.Trim()));
         SyncHighlightBox();
         ShowOutputWindow();

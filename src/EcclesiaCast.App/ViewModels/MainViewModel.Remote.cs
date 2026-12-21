@@ -299,7 +299,9 @@ public sealed partial class MainViewModel
         var onStream = IsProjecting ? _presentation.NamePlate : null;
         var plate = parts.DrawsPlate ? onStream : null;
         var plateFile = plate is null ? null : ((IRemoteHost)this).GetNamePlateFile();
-        var cover = parts.CoveredByPlate ? onStream : null;
+        // The quick text is the exception: it stays, above the plate.
+        var besidePlate = slide?.BesideNamePlate == true;
+        var cover = parts.CoveredByPlate && !besidePlate ? onStream : null;
 
         // The page of the plates gets the «aviso al pie» too, unseen: it only
         // needs to know how high to sit.
@@ -373,6 +375,7 @@ public sealed partial class MainViewModel
             PlateStyle: plate?.Look,
             PlateCover: cover is not null,
             PlateCoverMs: cover?.Look.ExitMs ?? 0,
+            PlateBesideWords: besidePlate && plate is not null,
             Transitions: transitions == BroadcastTransitions.Default ? null : transitions,
             // Whose transitions the words take: the page with everything takes
             // the ones of what is on the screen.

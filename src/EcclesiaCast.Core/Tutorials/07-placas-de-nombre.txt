@@ -36,7 +36,7 @@ texto: Tildá «Esta placa sólo en la transmisión» para que salga en OBS y no
 señalar: ToolsPanel
 abrir: herramienta:TabPlates
 titulo: Cuánto dura
-texto: En «Dura» elegís cuánto queda. «Mostrar» (o Enter en el nombre) la saca a pantalla y la letra se esconde hasta que se va: con «Quitar», Clear, Black, Logo o al proyectar otra cosa.
+texto: En «Dura» elegís cuánto queda. «Mostrar» (o Enter en el nombre) la saca a pantalla y la letra se esconde hasta que se va: con «Quitar», Clear, Black, Logo o al proyectar otra cosa. El texto rápido no: queda arriba de la placa.
 
 [paso]
 señalar: ToolsPanel

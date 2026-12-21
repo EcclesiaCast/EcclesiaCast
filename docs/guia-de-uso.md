@@ -862,10 +862,12 @@ todos vacíos y andan con la ventana principal adelante.
   **cargo** («Pastor Juan Pérez» / «Predicación») y tocá **Mostrar** (o Enter).
   Aparece una tarjeta en el proyector y en la transmisión. En **Dura** elegís cuánto
   queda: hasta que toques **Quitar**, o 5, 10 o 15 segundos.
-  La placa **nunca tapa la letra ni el versículo**: mientras está, lo escrito (la
-  canción, la Biblia o el texto rápido) se esconde, y vuelve cuando la placa se va. Si
-  mientras tanto proyectás otra diapositiva o un texto rápido, la placa se va sola y se
-  ve lo que elegiste. **Clear**, **Black** y **Logo** también la sacan de todas las
+  La placa **nunca tapa la letra ni el versículo**: mientras está, la canción o la
+  Biblia se esconden, y vuelven cuando la placa se va. Si mientras tanto proyectás otra
+  diapositiva, la placa se va sola y se ve lo que elegiste. El **texto rápido** es la
+  excepción: queda junto con la placa, arriba de ella (y se achica si no entra), así
+  podés tener el nombre de quien predica en la placa y el tema del mensaje en el texto
+  rápido. Da igual qué ponés primero: proyectar el texto rápido no saca la placa. **Clear**, **Black** y **Logo** también la sacan de todas las
   pantallas; después podés mostrar otra encima, y cuando se va queda lo que diga el
   botón.
   Con la casilla **Esta placa sólo en la transmisión** sale sólo en OBS o vMix, y el

@@ -294,6 +294,7 @@ public partial class SlideView : UserControl
         var leaving = AnimateTransitions && State == OutputState.Content ? CopyOfText(leaveWith) : null;
 
         ApplyTheme();
+        CoverWordsForSlide();
         RenderText();
         RenderExtraBoxes();
 
@@ -510,7 +511,9 @@ public partial class SlideView : UserControl
         MainText.TextWrapping = wrapping;
         SecondaryText.TextWrapping = wrapping;
 
-        var fit = SlideTextFit.Fit(Slide, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip);
+        // The quick text with a name plate up keeps to the space above it.
+        var fitted = Slide is { BesideNamePlate: true } quick ? QuickTextBesidePlate.Room(quick, PlateTop) : Slide;
+        var fit = SlideTextFit.Fit(fitted, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip);
         TextLayer.Margin = fit.Margin;
         MainText.FontSize = fit.FontSize;
         var secondaryScale = theme.SecondaryMatchesPrimary ? 1.0 : theme.SecondaryScale;

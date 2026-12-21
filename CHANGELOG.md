@@ -24,6 +24,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Cambiado
 
+- **La placa de nombre y el texto rápido, juntos.** Ahora podés poner el nombre de quien predica
+  en una placa y el tema del mensaje con «Texto rápido»: el texto se acomoda arriba de la placa (y
+  se achica si no entra), sin taparse. Proyectar el texto rápido ya no saca la placa, y poner una
+  placa ya no esconde el texto rápido. Se ve igual en la pantalla, en las vistas previas, en la
+  copia de la pantalla del escenario y en OBS. Las canciones y la Biblia siguen igual: la placa las
+  esconde, y proyectarlas la saca.
 - **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
   siempre de golpe, y parecía que el fundido del tema no andaba aunque en la pantalla de proyección
   sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.
