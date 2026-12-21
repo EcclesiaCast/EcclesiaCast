@@ -12,7 +12,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   pantalla de escenario (a la derecha), para mirar. Se puede agrandar o llevar a otro monitor, y
   la próxima vez se abre donde la dejaste. Falta lo que en Windows va abajo a la derecha, la
   transmisión (OBS), porque en Mac todavía no se ve adentro del programa: «Qué falta en Mac» lo
-  dice. Mirarla no prende nada ni cambia lo que sale.
+  dice. Mirarla no prende nada ni cambia lo que sale. Mientras tanto el escenario usa todo el alto
+  de la derecha (se nota con la ventana baja y ancha), y la ventana se cierra con la principal
+  aunque la hayas abierto con Ajustes o Pixabay adelante.
 - En Mac, Transmisión → «Estilos de la transmisión…» como en Windows 1.6: pestaña «Sermones» (su
   propio diseño y su dirección) y, en cada capa, «Formato» o «Transiciones». Las transiciones
   tienen las plantillas listas (Ágil, Suave, Elegante, Ascenso, Noticiero, Cine, Al corte), cómo

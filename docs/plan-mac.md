@@ -1359,3 +1359,61 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   (sin la ventana arriba, su atadura no lo encuentra). Salen iguales salvo **las cajas del
   escenario**: WPF les dibuja el marco y el relleno y la Mac todavía no (ya está en «Lo que
   dibuja la salida»).
+
+**Revisión de la 28h (21/12/2026), lo decidido:**
+
+- La tanda no había terminado la corrida completa: se corrió entera sobre 3d2bd9a y dio verde
+  (Core 2430, Presentation 780, Desktop 812 y 3 salteadas, Ui 3), sin advertencias. No había
+  nada roto.
+- La ventana de Avalonia hace lo mismo que la de WPF: misma grilla (2\*, 10, \*), mismos
+  tamaños (1100 × 560, mínimo 520 × 300), mismos títulos y ayudas, una sola (la segunda vez trae
+  la abierta, y la saca de minimizada), mismas vistas que la ventana principal (`ProjectedView`
+  y `StageView` atadas a `Projection`, que sólo cambia con `PresentationService.Changed`), sin
+  reproductor propio. No ata `BackgroundBrightness` porque el `ProjectedView` de Mac todavía no
+  lo tiene (el LIVE tampoco: «Brillo» está en «Qué falta en Mac»).
+- **Dueña de la ventana (corregido).** `MultiviewDialog` usaba `Modal.Owner`, que es la ventana
+  que está adelante. En Mac la barra de menú está también con Ajustes o Pixabay adelante: la
+  Multivista quedaba dueña de esa y se cerraba con ella. Ahora la dueña es la ventana del
+  operador (`MainWindow` del programa), como `Owner = this` en WPF, y se cierra con ella
+  (`It_closes_with_the_operators_window`).
+- **Maximizada (corregido).** Abierta maximizada y cerrada sin sacarla de ahí, se guardaba el
+  lugar de la ventana maximizada en vez del lugar al que vuelve (`RestoreBounds` en WPF). Ahora
+  el lugar leído queda como el normal hasta que la ventana se mueva en estado normal
+  (`A_maximized_window_keeps_the_place_it_goes_back_to`).
+- Biblioteca de Windows abierta en Mac: `multiview.bounds` guarda puntos de WPF y Avalonia los
+  lee como píxeles; con otra escala la ventana puede abrir corrida, pero `FallsOn` la deja
+  centrada si la tira del título (200 × 40) no cae en el escritorio, así que no queda fuera de
+  pantalla. `FallsOn` es apenas más estricto que WPF: un lugar que sólo toca el borde (0 píxeles
+  adentro) no vale; en WPF sí (`IntersectsWith` cuenta el borde). Se dejó así.
+- (a) `MultiviewPlace` y el código de la ventana de WPF siguen duplicados (regla 11). Se sumó
+  `MultiviewParityTests`, que lee el código y el XAML de WPF: la clave, cómo se escribe el
+  lugar (enteros, «;», «;max»), qué se descarta, la tira de 200 × 40 (si WPF cambia esos números,
+  falla), y que tamaños, grilla y margen de las dos ventanas sean los mismos. `WindowTextTests`
+  suma `MultiviewWindow`: todo texto de la de WPF tiene que estar en la de Avalonia salvo el
+  título, «TRANSMISIÓN · OBS» y su ayuda.
+- (b) `FitsHeight` apagado no cambia nada: con él en falso el límite es `MaxBoxHeight` y el
+  borde de arriba es 0, el mismo cálculo de antes. Comparado con las muestras de la revisión de
+  la 28g, en Avalonia sólo cambian las esperadas (`menu-06-ver`, las `principal*` y
+  `recorrido-biblia-mac` por el botón ⧉, `que-falta-en-mac`) y `ayuda-formato-biblia`, que sale
+  distinta en cada corrida desde antes (lo mismo le pasa a `recorrido-biblia-mac`, que alterna
+  entre dos formas según el orden de las pruebas: queda anotado, no es de esta tanda).
+- (c) **La celda vacía.** Con dos vistas, a los tamaños normales lo que limita al escenario es el
+  ancho de su columna, así que agrandar su celda no lo agranda; cambiar las proporciones (más
+  escenario, menos público) se descartó porque achica lo principal y mueve todo de lugar cuando
+  llegue la celda de OBS. Lo que sí se hizo: **el escenario ocupa toda la columna derecha**
+  (`Grid.RowSpan="3"`). Se ve igual que antes salvo con la ventana baja y ancha, donde quedaba a
+  la mitad del alto al lado de un hueco. Muestra nueva `multivista-baja` (900 × 339) en los dos
+  bancos; el de WPF le pone el mismo alto al escenario para que el par se pueda comparar. Cuando
+  la transmisión se vea adentro del programa, el escenario vuelve a la fila de arriba.
+- (d) Coherente: la fila de Mac se llama «Multivista (público y escenario)…», el texto de WPF
+  sigue en `MacPending` (lo necesita la comparación de menús del banco) y `MissingOnMac` ya no
+  lista «Multivista». Para que no quede suelto, `MissingOnMacTests` ata ese texto pendiente al
+  renglón «Transmisión»: mientras la fila no nombre OBS, «Qué falta en Mac» tiene que decirlo.
+- (e) `MainWindowScreens.cs` y `docs/plan-mac.md` están bien: UTF-8 sin marca como antes, sin
+  letras rotas, y finales de línea parejos (`git ls-files --eol`: LF en el repositorio y CRLF en
+  la copia de trabajo, igual que el resto; git los empareja al guardar). No hubo que tocarlos.
+- (f) El banco de WPF dibuja las 109 pantallas; todas las anteriores salen **idénticas byte a
+  byte** a las de la revisión de la 28g. `multivista`, `multivista-chica` y `multivista-baja`
+  salen iguales en los dos salvo las cajas del escenario (marco y relleno, ya anotado).
+- Corrida final: build sin advertencias; Core 2430, Presentation 780, Desktop 819 (3 salteadas),
+  Ui 3, todo en verde.

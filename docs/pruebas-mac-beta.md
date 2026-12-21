@@ -202,7 +202,13 @@ video de 1080p y uno de 4K, y conexión a internet.
     cerrada (Monitor de Actividad). Cambiar el diseño del escenario (▾ Escenario): la ventana lo
     cambia. Apretar ⧉ otra vez no abre una segunda: trae la que está. Agrandarla, llevarla a otra
     pantalla y cerrarla: al volver a abrirla queda en el mismo lugar y tamaño; con el monitor
-    desenchufado se abre centrada. Abrirla **no** debe prender el servidor de OBS ni cambiar la
+    desenchufado se abre centrada. Maximizarla, cerrarla y abrirla: vuelve maximizada y, al
+    sacarla de ahí, al tamaño de antes. Achicarla hasta que quede baja y ancha: el escenario usa
+    todo el alto de la derecha (no queda a la mitad). Con Ajustes abierto y adelante, Ver →
+    Multivista desde la barra de menú y después cerrar Ajustes: la Multivista sigue abierta;
+    cerrar la ventana principal sí la cierra. **Con Windows:** una biblioteca traída de Windows
+    que tenía la Multivista en un segundo monitor tiene que abrirla centrada en la Mac, nunca
+    fuera de la pantalla. Abrirla **no** debe prender el servidor de OBS ni cambiar la
     salida. **Anotar** si algo se corta con la ventana chica (mínimo 520 × 300) o si el
     escenario se ve distinto al de la pantalla de escenario real.
 
