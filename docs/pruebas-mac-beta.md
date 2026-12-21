@@ -251,6 +251,11 @@ video de 1080p y uno de 4K, y conexión a internet.
       (funde), Clear (se achica y se va) y volver (sube). Lo mismo con Logo. **Anotar** si algo
       parpadea o salta al final de un movimiento. Con «bajo rendimiento» la letra corta en el
       proyector y en el LIVE.
+    - **Cortes a mitad de camino:** con transiciones de 1 s, pasar varias diapositivas seguidas
+      bien rápido, y apretar Black y Clear en medio de un movimiento: al terminar no tiene que
+      quedar letra vieja a medio ir ni corrida de lugar. Apagar la salida (o cerrar el programa)
+      en medio de un fundido de la letra y de un paso del carrusel: no tiene que aparecer ningún
+      aviso de error, y al volver a prender la salida se ve bien.
 
 ## 5. Conectar el proyector
 

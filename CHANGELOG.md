@@ -22,6 +22,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   En Temas → Transición se eligen las tres por separado, cada una con su tiempo. El LIVE se mueve
   igual que el proyector, y con «bajo rendimiento» la letra corta en los dos.
 - «Qué falta en Mac» ya no nombra «Brillo y transiciones».
+- En Mac, apagar la salida en medio de un movimiento de la letra o de un paso del carrusel ya no
+  deja la ventana cerrada ocupando memoria hasta cerrar el programa.
 
 - En Mac, la ventana principal ya tiene lo de la 1.6: Ver → «Achicar la barra de arriba» (y el
   botoncito ▴/▾ al principio de la barra) deja los mismos botones más chicos en una barra finita,
@@ -478,6 +480,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   achica o se ve cada capa en cada momento, con las mismas curvas que Windows) están en la parte
   común, con pruebas. Las pruebas de Mac dibujan el principio, el medio y el final de cada
   movimiento sin esperar el tiempo real.
+- Por dentro: pruebas de la Mac que comparan con el código de Windows cuánto se corre y se achica
+  la letra, las curvas, el carrusel y dónde va el velo del brillo, y que la letra cortada a mitad
+  de un movimiento (cambios rápidos, Black, Clear, cerrar la ventana) termina limpia.
 
 ### Agregado
 

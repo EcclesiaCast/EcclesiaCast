@@ -1583,3 +1583,61 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
   recorrido (`WelcomeTourOverlay`, reloj real) y no se tocó en esta tanda: queda anotado.
 - Corrida final: build sin advertencias; Core 2430, Presentation 822, Desktop 864 (3 salteadas),
   Ui 3, todo en verde.
+
+**Revisión de la 28j (21/12/2026), lo decidido:**
+
+- **Igual que WPF:** el velo del brillo (misma cuenta, negro abajo de 0 y blanco arriba, sobre la
+  imagen y la copia del video y debajo de la letra; en la salida los reproductores van debajo de
+  todo, así que también tapa el video), las cuatro animaciones del carrusel (cúbica de entrada y
+  salida, 30 cuadros, deslizar una pantalla entera, acercar a 112 %, dos segundos como mucho
+  esperando el primer cuadro del video) y las tres de la letra (6 % del lienzo, 106 % y 94 %,
+  cuadrática de salida al entrar y de entrada al salir, la salida desde la opacidad que tenía).
+  Ahora lo comprueba `TransitionParityTests`, que lee el código de WPF como `MultiviewParityTests`:
+  un cambio de un solo lado falla. Diferencia chica que se dejó: en WPF la salida vuelve a prender
+  sus fundidos si se cambia «bajo rendimiento» en medio de un paso del carrusel; en Mac espera al
+  final del paso (da lo mismo a la vista).
+- **Movimientos que quedaban vivos (corregido).** Un movimiento de `Tweens` pide el cuadro
+  siguiente a su ventana; si la ventana se cerraba en el medio (apagar la salida en pleno fundido),
+  ese cuadro no llegaba nunca y el movimiento quedaba en la lista para siempre, con la ventana, la
+  letra y la copia en memoria. Además hacía fallar según el orden a las pruebas que empiezan
+  pidiendo «nada en movimiento» (se comprobó sacando el arreglo: fallan tres). Ahora cada
+  movimiento escucha cuando su capa sale de la pantalla y termina donde iba, pero **después** de
+  que Avalonia desarmó la ventana (`Dispatcher.Post`): sacar la copia de la letra en el medio del
+  desarmado es lo que rompía Avalonia en la duda 1 de la tanda. Pruebas:
+  `Closing_the_window_in_the_middle_leaves_nothing_moving` y
+  `A_movement_cut_short_by_another_ends_clean` (tres cambios seguidos antes de la mitad, Black y
+  vuelta, Clear a mitad de la entrada: al final no queda copia, ni movimiento, ni capa corrida).
+- **Duda 1 (otros lugares):** se miraron todos los `await Fades…` y `RunAsync` de la Mac. Ninguno
+  saca hijos de un panel al terminar: esconden capas o sueltan imágenes (`IsVisible`, `Source`),
+  que no rompe el desarmado. `TourPulse.Remove` y `FramedMediaPreview` sacan hijos, pero por un
+  clic o un cambio de ajuste, nunca al final de un fundido. La única era la copia de la letra, que
+  ya va con `Tweens`.
+- **Duda 2 (`recorrido-biblia-mac`, corregido):** la revisión de la 28i esperaba a que la luz
+  llegara a la Biblia (320 ms, reloj propio), pero la tarjeta aparece con un fundido de Avalonia de
+  220 ms que corre con otro reloj; con la compu cargada podía seguir a medias. La prueba ahora
+  espera también a que la tarjeta esté entera (opacidad 1, cinco segundos como mucho). Sale igual
+  en la corrida completa y en tres corridas sueltas; contra la de la tanda cambian 24 píxeles de
+  la esquina del marco, donde cae la sombra de la tarjeta.
+- **Duda 3:** ninguna prueba nueva espera para siempre: las que esperan una imagen o una
+  condición cortan a los 10 segundos, y el reloj de prueba (`ManualTweenClock`) sólo avanza
+  cuando la prueba lo dice y nunca se espera a sí mismo. No se encontró la causa de la corrida
+  trabada; si vuelve a pasar, anotar qué proyecto quedó corriendo.
+- **Temas:** la sección de la Mac usa las mismas propiedades del view model común que WPF
+  (`EnterTransitionIndex`, `TransitionIndex`, `ExitTransitionIndex` y sus segundos), así que
+  guarda y lee igual; las opciones dicen lo mismo y en el mismo orden, y todos los textos están en
+  `Textos.resx` (`Temas.Transicion.*`).
+- **Windows:** `src/EcclesiaCast.App` no se tocó en la tanda. El ▶ y el 📡 de las pestañas son del
+  banco (el programa los ata a la ventana, que el banco no tiene). Banco de WPF: 114 pantallas,
+  todas idénticas a las de la tanda; contra la revisión de la 28i cambian sólo `principal-medios`,
+  `principal-medios-vacia`, `pestana-regla`, `pestana-regla-pasar` y las dos nuevas
+  (`principal-medios-brillo`, `pestana-regla-carrusel`). La nota de la tanda decía 115: son 114.
+- **Textos y archivos:** `MissingOnMac` y `MacPending` dicen la verdad (brillo, ▶ y la ventana de
+  la pestaña ya están; queda «Detalles»). Los archivos de la tanda conservan su codificación y sus
+  saltos de línea. `pruebas-mac-beta.md` punto 21 suma cortes a mitad de camino y apagar la
+  salida en medio de un movimiento.
+- **Para la 28k:** miniaturas (`SlideThumbnail`) con el brillo de su fondo, marco y relleno de las
+  cajas del escenario, y decidir el tamaño de la imagen del LIVE con video en Mac (anotado en la
+  revisión de la 28i).
+- Corrida final: build sin advertencias; Core 2430, Presentation 822, Desktop 874 (871 pasan y 3 salteadas),
+  Ui 3, todo en verde. Las 129 muestras de Avalonia salieron idénticas byte a byte en dos corridas
+  completas seguidas.
