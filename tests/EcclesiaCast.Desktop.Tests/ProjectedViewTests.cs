@@ -47,14 +47,12 @@ public sealed class ProjectedViewTests
         fading.Settle();
         Assert.True(TextCopies(view) > 0, "La letra anterior no se fue con un fundido.");
 
-        // The fade takes 280 ms; the clock of the animations is the real one.
+        // The fade takes 280 ms; the clock of the animations is the real one. With
+        // the other test projects running at the same time a tick can come late, so
+        // this waits for the copy to leave (at least 700 ms, at most 10 s) instead
+        // of a fixed time.
         var clock = Stopwatch.StartNew();
-        while (clock.Elapsed < TimeSpan.FromMilliseconds(700))
-        {
-            Dispatcher.UIThread.RunJobs();
-            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
-            Thread.Sleep(10);
-        }
+        WaitFor(() => clock.Elapsed >= TimeSpan.FromMilliseconds(700) && TextCopies(view) == 0, fading);
 
         Assert.Equal(0, TextCopies(view));
         var difference = Difference(expected, Pixels(fading.Capture()));

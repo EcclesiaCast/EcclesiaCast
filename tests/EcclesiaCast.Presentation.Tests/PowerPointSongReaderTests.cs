@@ -4,6 +4,11 @@ using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.Tests;
 
+/// <summary>
+/// In the collection of <see cref="DocumentImporterTests"/>: both read and set
+/// <see cref="PlatformServices.Decks"/>, and side by side one saw the other's converter.
+/// </summary>
+[Collection(nameof(DocumentImporterTests))]
 public sealed class PowerPointSongReaderTests
 {
     [Fact]
