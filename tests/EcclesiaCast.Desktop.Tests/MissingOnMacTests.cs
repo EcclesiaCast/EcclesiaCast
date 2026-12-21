@@ -22,7 +22,6 @@ public sealed class MissingOnMacTests
         ["Cuenta"] = "Estilo de la cuenta regresiva",
         ["Placas"] = "Enlace QR",
         ["Medios"] = "Brillo",
-        ["Ventana"] = "Achicar la barra de arriba",
     };
 
     [AvaloniaFact]

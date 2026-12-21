@@ -22,8 +22,6 @@ internal static class MacPending
         "Se ve sólo en OBS o vMix: el proyector no cambia.", "Arrastralas para ordenarlas.",
         "Todas sólo en la transmisión", "Ninguna placa sale en el proyector", "Editar", "Subir", "Bajar",
         "Editar la placa", "Cargar esta placa arriba para cambiarla", "sólo OBS",
-        // La barra de arriba.
-        "Achicar la barra de arriba",
         // Las diapositivas: los sermones.
         "Agregar una diapositiva al final (en un sermón",
         // La barra de medios.
