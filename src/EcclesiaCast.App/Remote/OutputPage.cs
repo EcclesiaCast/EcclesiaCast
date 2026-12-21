@@ -810,7 +810,7 @@ public static class OutputPage
             }
             // The quick text stays with the plate up: it keeps to the space above
             // it, shrinking until it fits there. Anything else goes under it.
-            var canvasSize = '';
+            var canvasSize = '', canvasUnits = 0;
             function roomForPlate(on) {
               if (!on || nplate.classList.contains('oculto')) {
                 if (canvas.style.paddingBottom) {
@@ -820,11 +820,13 @@ public static class OutputPage
                 return;
               }
               // offsetTop leaves out the plate's way in or out.
-              canvas.style.paddingBottom = ((innerHeight - nplate.offsetTop) / innerHeight * 100 + 2.8).toFixed(2) + 'vh';
-              var vh = parseFloat(canvas.style.fontSize) || 5;
-              for (var i = 0; i < 25 && canvas.scrollHeight > canvas.clientHeight + 1 && vh > 1.5; i++) {
-                vh *= 0.93;
-                canvas.style.fontSize = vh.toFixed(2) + 'vh';
+              // In the frame, not the window: a vertical stream draws a 9:16 frame.
+              var frameHeight = vertical ? document.body.offsetHeight : innerHeight;
+              canvas.style.paddingBottom = fh(((frameHeight - nplate.offsetTop) / frameHeight * 100 + 2.8).toFixed(2));
+              var units = canvasUnits || 5;
+              for (var i = 0; i < 25 && canvas.scrollHeight > canvas.clientHeight + 1 && units > 1.5; i++) {
+                units *= 0.93;
+                canvas.style.fontSize = u(units.toFixed(2));
               }
             }
             function paintPlate(s) {
@@ -1139,6 +1141,7 @@ public static class OutputPage
               var size = u((s.fontSize / 1080 * 100).toFixed(2));
               canvas.style.fontSize = size;
               canvasSize = size;
+              canvasUnits = s.fontSize / 1080 * 100;
               canvas.style.color = s.color || '#FFFFFF';
               canvas.style.fontFamily = "'" + (s.fontFamily || 'Segoe UI') + "', 'Segoe UI', sans-serif";
               canvas.style.fontWeight = s.bold ? '600' : '400';
