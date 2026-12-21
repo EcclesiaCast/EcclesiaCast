@@ -41,6 +41,9 @@ internal static class MainWindowScreens
         yield return ("principal-canciones", () => Library(), LeftWidth);
         yield return ("principal-canciones-busqueda", () => Library(vm => vm.SearchText = "cuan"), LeftWidth);
         yield return ("principal-canciones-vacia", () => Library(songs: false), LeftWidth);
+        // Batch 28f: the «Sermones» tab of the library.
+        yield return ("principal-sermones", () => Library(MainWindowSamples.OpenSermons), LeftWidth);
+        yield return ("principal-sermones-vacia", () => Library(vm => vm.ChooseSermonsTabCommand.Execute(null), songs: false), LeftWidth);
         yield return ("principal-playlist", () => Playlist(vm => vm.SelectedPlaylistItem = vm.PlaylistItems[1]), LeftWidth);
         yield return ("principal-playlist-vacia",
             () => Playlist(vm => vm.SelectedPlaylist = vm.Playlists.Single(p => p.Name == MainWindowSamples.EmptyPlaylistName)),

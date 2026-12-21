@@ -94,6 +94,13 @@ internal sealed class MainWindowSamples : IDisposable
             ("Estrofa", "Renuévame, Señor Jesús\nya no quiero ser igual")));
         Songs.Save(Song("Sublime gracia", "John Newton",
             ("Estrofa", "Sublime gracia del Señor\nque a mí, pecador, salvó")));
+        // Two sermons: only the «Sermones» tab lists them.
+        foreach (var title in new[] { "Preparados para servir", "La gracia que nos sostiene" })
+        {
+            var sermon = new Song { Title = title, IsSermon = true };
+            sermon.Sections = [SermonSlides.Create(SermonFormat.Title, "#FFFFFF", title)];
+            Songs.Save(sermon);
+        }
 
         var bibles = new BibleRepository(Database);
         var bible = bibles.Import("Reina-Valera 1909", "RV1909", "es", new ParsedBible(
@@ -472,6 +479,13 @@ internal sealed class MainWindowSamples : IDisposable
         vm.ShowBibleTabCommand.Execute(null);
         vm.IsBibleSection = true;
         ChooseJohnThree(vm);
+    }
+
+    /// <summary>The «Sermones» tab of the library, with its two sermons and the first one chosen.</summary>
+    public static void OpenSermons(MainViewModel vm)
+    {
+        vm.ChooseSermonsTabCommand.Execute(null);
+        vm.SelectedSong = vm.Songs.First();
     }
 
     /// <summary>The same with the books as coloured tiles and the chapters open.</summary>

@@ -117,6 +117,21 @@ public sealed class MainWindowScreenTests
 
     private const double LibraryHeight = 420;
 
+    /// <summary>Batch 28f: the «Sermones» tab, with its two sermons and with none.</summary>
+    [AvaloniaTheory]
+    [InlineData("principal-sermones", true)]
+    [InlineData("principal-sermones-vacia", false)]
+    public void The_sermons_tab_is_drawn(string name, bool sermons)
+    {
+        using var open = new MainWindowTests.OpenWindow(songs: sermons);
+        if (sermons)
+            ScreenSamples.MainWindowSamples.OpenSermons(open.Vm);
+        else
+            open.Vm.ChooseSermonsTabCommand.Execute(null);
+
+        Assert.Equal((int)LeftWidth, DrawBlock(open, "LibraryPanel", LibraryHeight, name));
+    }
+
     [AvaloniaTheory]
     [InlineData("principal-canciones", true, "")]
     [InlineData("principal-canciones-busqueda", true, "cuan")]

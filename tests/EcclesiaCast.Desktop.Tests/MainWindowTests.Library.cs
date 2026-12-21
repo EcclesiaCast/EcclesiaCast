@@ -116,7 +116,8 @@ public sealed partial class MainWindowTests
 
         Click(open, row, MouseButton.Right);
 
-        var menu = row.GetVisualDescendants().OfType<Border>().Select(b => b.ContextMenu).First(m => m is not null)!;
+        var menu = row.GetVisualDescendants().OfType<Border>()
+            .First(b => b.ContextMenu is not null && b.IsEffectivelyVisible).ContextMenu!;
         Assert.True(menu.IsOpen, "El clic derecho no abrió el menú.");
         var rows = menu.Items.OfType<MenuItem>().ToList();
         Assert.Equal(
@@ -143,6 +144,95 @@ public sealed partial class MainWindowTests
         Dispatcher.UIThread.RunJobs();
         Assert.Equal(before + 1, vm.PlaylistItems.Count);
         Assert.Equal("Sublime gracia — John Newton", vm.PlaylistItems[^1].Caption);
+    }
+
+    [AvaloniaFact]
+    public void The_sermons_tab_lists_the_sermons_with_their_own_buttons_title_and_right_click_menu()
+    {
+        using var open = new OpenWindow();
+        var tab = open.Named<RadioButton>("SermonsTabButton");
+        var songsTab = SongsOf(open);
+        var add = songsTab.FindControl<Button>("SongsAddButton")!;
+        var create = songsTab.FindControl<Button>("SermonsNewButton")!;
+        Assert.True(add.IsVisible);
+        Assert.False(create.IsVisible);
+
+        Click(open, tab);
+
+        Assert.True(open.Vm.IsSermonTab);
+        Assert.True(tab.IsChecked);
+        Assert.False(open.Named<RadioButton>("SongsTabButton").IsChecked);
+        Assert.Equal("SERMONES", songsTab.FindControl<TextBlock>("SongsTitle")!.Text);
+        Assert.False(add.IsVisible);
+        Assert.True(create.IsVisible);
+        Assert.Equal(["La gracia que nos sostiene", "Preparados para servir"], open.Vm.Songs.Select(s => s.Title).Order());
+        Assert.Equal(2, SongsList(open).ItemCount);
+
+        // The right-click menu is the sermon's, each row over that sermon.
+        var list = SongsList(open);
+        var row = RowOf(list, 0);
+        Click(open, row, MouseButton.Right);
+        var menu = row.GetVisualDescendants().OfType<Border>()
+            .First(b => b.ContextMenu is not null && b.IsEffectivelyVisible).ContextMenu!;
+        Assert.True(menu.IsOpen, "El clic derecho no abrió el menú.");
+        var rows = menu.Items.OfType<MenuItem>().ToList();
+        Assert.Equal(
+            ["Editar diapositivas", "Cambiar el nombre…", "Diseño del sermón…", "Retocar el diseño del sermón…",
+             "Agregar a la playlist", "Duplicar", "Eliminar"],
+            rows.Select(r => (string)r.Header!));
+        var vm = open.Vm;
+        System.Windows.Input.ICommand[] commands =
+        [
+            vm.EditSongDesignForCommand, vm.RenameSermonCommand, vm.DesignSermonForCommand, vm.ThemeSermonForCommand,
+            vm.AddSongToPlaylistCommand, vm.DuplicateSongCommand, vm.DeleteSongForCommand,
+        ];
+        for (var i = 0; i < rows.Count; i++)
+        {
+            Assert.Same(commands[i], rows[i].Command);
+            Assert.Same(vm.Songs[0], rows[i].CommandParameter);
+        }
+
+        // The search looks only among sermons.
+        songsTab.FindControl<TextBox>("SongSearchBox")!.Text = "gracia";
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(["La gracia que nos sostiene"], open.Vm.Songs.Select(s => s.Title));
+        songsTab.FindControl<TextBox>("SongSearchBox")!.Text = "zzzz";
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(songsTab.FindControl<TextBlock>("NoMatches")!.IsVisible);
+
+        // Back to the songs: their list, their button and their title.
+        Click(open, open.Named<RadioButton>("SongsTabButton"));
+        Assert.False(open.Vm.IsSermonTab);
+        Assert.Equal("CANCIONES", songsTab.FindControl<TextBlock>("SongsTitle")!.Text);
+        Assert.True(add.IsVisible);
+        Assert.DoesNotContain(open.Vm.Songs, s => s.IsSermon);
+    }
+
+    [AvaloniaFact]
+    public void The_new_button_and_the_menu_row_ask_for_a_name_and_make_a_sermon()
+    {
+        using var open = new OpenWindow();
+        open.Vm.ChooseSermonsTabCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+
+        var create = SongsOf(open).FindControl<Button>("SermonsNewButton")!;
+        Assert.Same(open.Vm.NewSermonCommand, create.Command);
+
+        var edition = open.Window.GetLogicalDescendants().OfType<MenuItem>()
+            .First(m => m.Header is "Nueva presentación o sermón…");
+        Assert.Same(open.Vm.NewSermonCommand, edition.Command);
+    }
+
+    [AvaloniaFact]
+    public void The_empty_list_of_sermons_says_what_to_do()
+    {
+        using var open = new OpenWindow(songs: false);
+        open.Vm.ChooseSermonsTabCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+
+        var songsTab = SongsOf(open);
+        Assert.True(songsTab.FindControl<StackPanel>("EmptySermons")!.IsVisible);
+        Assert.False(songsTab.FindControl<StackPanel>("EmptyLibrary")!.IsVisible);
     }
 
     [AvaloniaFact]
@@ -212,8 +302,16 @@ public sealed partial class MainWindowTests
         using var open = new OpenWindow();
         var panel = open.Named<Border>("LibraryPanel");
         var list = SongsList(open);
-        var menu = RowOf(list, 0).GetVisualDescendants().OfType<Border>().Select(b => b.ContextMenu).First(m => m is not null)!;
-        var ours = TextsOf(panel).Concat(menu.Items.OfType<MenuItem>().Select(m => (string)m.Header!))
+        var menu = RowOf(list, 0).GetVisualDescendants().OfType<Border>()
+            .First(b => b.ContextMenu is not null && b.IsEffectivelyVisible).ContextMenu!;
+        var songTexts = TextsOf(panel).Concat(menu.Items.OfType<MenuItem>().Select(m => (string)m.Header!)).ToList();
+
+        // The «Sermones» tab brings its own texts and its own right-click menu.
+        open.Vm.ChooseSermonsTabCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+        var sermonMenu = RowOf(list, 0).GetVisualDescendants().OfType<Border>()
+            .First(b => b.ContextMenu is not null && b.IsEffectivelyVisible).ContextMenu!;
+        var ours = songTexts.Concat(TextsOf(panel)).Concat(sermonMenu.Items.OfType<MenuItem>().Select(m => (string)m.Header!))
             .Select(Plain).ToHashSet();
 
         var missing = wpf.Where(t => !ours.Contains(Plain(t)) && !MacPending.Has(t)).ToList();
