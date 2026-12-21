@@ -188,7 +188,11 @@ video de 1080p y uno de 4K, y conexión a internet.
     abierta deja las de fábrica y no toca el formato. «Guardar» y, en OBS o vMix, mirar una
     canción: entra y se va como se eligió. **No está** «Ver cómo queda» (no hay vista previa
     adentro del programa en Mac): no es falla. **Anotar** si algún número se ve cortado o si
-    las listas de efecto se abren mal.
+    las listas de efecto se abren mal. Tampoco es falla (pasa igual en Windows): con «Elegante»
+    el cambio se ve 0,4 (es 0,45) y, si después se toca otro tiempo de esa capa, queda en 0,4 y
+    la plantilla se desmarca. **Con Windows:** pasar a la Mac una copia de la biblioteca con
+    estilos y transiciones guardados en Windows (con Sermones cambiado) y mirar que se vean
+    iguales; al revés, lo guardado en la Mac abre igual en Windows.
 
 ## 5. Conectar el proyector
 
@@ -259,6 +263,6 @@ ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
 buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
 canción, el corrector, y lo que llegó a Windows en la 1.6 (el diseñador de
 sermones y sus formatos nuevos, multivista, los
-estilos de la cuenta regresiva, lo nuevo de «Estilos de la transmisión» y de las placas,
+estilos de la cuenta regresiva, «Ver cómo queda» en «Estilos de la transmisión», lo nuevo de las placas,
 brillo y transiciones nuevas, restaurar en parte y guardar con
 archivos, la barra de arriba compacta).

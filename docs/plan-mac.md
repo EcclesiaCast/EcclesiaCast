@@ -1278,3 +1278,49 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - En la corrida completa falló una vez `PowerPointSongReaderTests` (de la 28d): pide
   `PlatformServices.Decks` vacío y `DocumentImporterTests`, que corría a la vez, le ponía un
   convertidor. Ahora las dos van en la misma colección y no corren juntas.
+
+**Revisión de la 28g (21/12/2026), lo decidido:**
+
+- La ventana de Avalonia hace lo mismo que la de WPF: cuatro capas (Sermones con su propio
+  formato y con las transiciones de Canciones, que comparten el ajuste), «Formato» /
+  «Transiciones», las siete plantillas, efecto y segundos por fila (un corte apaga sus
+  segundos), los dos tiempos sólo en Anuncios, «Volver a los de fábrica» según la parte abierta
+  (en Anuncios también pone en 0 los dos tiempos) y «Guardar» que escribe sólo lo que cambió.
+  Lo guardado es lo mismo de los dos lados: las claves `broadcast.style.<capa>` y
+  `broadcast.transitions` las escribe y las lee `Core` (`BroadcastStyles`,
+  `BroadcastTransitions.ToSetting`/`Parse`), siempre con punto decimal (cultura invariante),
+  así que una biblioteca pasa de Windows a Mac y al revés sin cambios.
+- (a) La lógica duplicada (código de la ventana de WPF y `BroadcastStyleViewModel`) se dejó
+  así: no se puede mover sin tocar Windows (regla 11). Se achicó el riesgo con pruebas que leen
+  el código de WPF: `BroadcastStyleParityTests` compara los nombres y el orden de los efectos y
+  la pista de cada capa con lo que da el view model, y `WindowTextTests` suma
+  `BroadcastStyleWindow` (todo texto de la ventana de WPF tiene que estar en la de Avalonia,
+  salvo la vista previa y «Ver cómo queda»). Lo que no cubren: qué hace cada botón; eso lo fijan
+  `BroadcastStyleViewModelTests` y `DialogKeyTests.Transmission`, comparando a mano con WPF
+  (`Transition_Changed`, `Defaults_Click`, `Save_Click`, iguales línea por línea hoy).
+- (b) Windows nunca usó `BroadcastStyleViewModel`: `BroadcastDialogService` abre
+  `BroadcastStyleWindow(settings)` con su propia lógica, que ya guardaba las cuatro capas. Que
+  el view model guardara tres era sólo de la Mac, y no llegó a una versión. Se corrigió el
+  comentario de `BroadcastDialogService`, que decía que el view model no tenía esto.
+- (c) No queda nada que prometa la vista previa: no hay botón «Ver cómo queda», la ayuda de las
+  plantillas no la nombra, el título es «Vista previa» y al lado está «Ver en el navegador».
+  «Qué falta en Mac» (`Falta.Transmision.Detalle`) lo dice bien. En `pruebas-mac-beta.md` la
+  lista de «no es falla» decía «lo nuevo de Estilos de la transmisión»: ahora dice sólo «Ver cómo
+  queda».
+- (d) El redondeo es el mismo control (`NumberFieldText.Clamp`, un decimal) en los dos: «Elegante»
+  pone 0,45 en el cambio, se ve 0,4, y guardar sin tocar no lo reescribe (se compara el borrador
+  con lo guardado, no los campos). Pero tocar **cualquier** otro tiempo de esa capa (o, en
+  Anuncios, el de imágenes y videos) lee los tres campos y deja el cambio en 0,4, y la plantilla
+  se desmarca. Pasa igual en Windows (la muestra `transmision-estilos-transiciones` lo muestra en
+  los dos: ninguna plantilla marcada). No se corrige sólo en Mac para no separarlas; queda como
+  arreglo para los dos (leer de los campos sólo lo que cambió, o plantillas con un decimal).
+- (e) No había diferencia: los botones de las plantillas llenan la celda también en WPF (mismo
+  estilo `Choice`, mismo `UniformGrid` de 3 columnas). Lo distinto en la muestra es que la ayuda
+  de WPF ocupa dos renglones (nombra la vista previa) y que la columna de controles de Avalonia
+  es unos 16 px más ancha porque su barra de desplazamiento va encima del contenido; eso ya
+  pasaba en «Formato» antes de la tanda.
+- (f) El banco de WPF dibuja las 106 pantallas. `transmision-estilos-transiciones` y
+  `transmision-estilos-sermones` salen iguales salvo la vista previa y lo de (e);
+  `transmision-estilos` suma la pestaña Sermones y «Formato» / «Transiciones», igual en los dos;
+  el resto no cambió (la tanda no tocó otras ventanas).
+- Comentarios al día («cuatro capas» en la ventana de Avalonia).
