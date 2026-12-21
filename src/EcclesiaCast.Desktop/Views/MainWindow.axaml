@@ -420,11 +420,12 @@
                                     AutomationProperties.Name="Achicar canciones y playlist a una columna de íconos"
                                     Click="LeftRail_Enter_Click"
                                     ToolTip.Tip="Achicar canciones, Biblia y playlist a una columna de íconos, para darle lugar a las diapositivas"/>
-                            <StackPanel Orientation="Horizontal">
+                            <!-- Con el panel angosto, la pestaña que no entra baja a otro renglón -->
+                            <WrapPanel>
                                 <!-- El punto rojo dice que lo que está en pantalla viene de esa sección -->
-                                <RadioButton Name="SongsTabButton" Theme="{StaticResource TabButton}"
-                                             IsChecked="{Binding !IsBibleTabActive, Mode=OneWay}"
-                                             Command="{Binding ShowSongsTabCommand}">
+                                <RadioButton Name="SongsTabButton" Theme="{StaticResource TabButton}" Padding="6,5"
+                                             IsChecked="{Binding IsSongsTabChecked, Mode=OneWay}"
+                                             Command="{Binding ChooseSongsTabCommand}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Canciones"/>
                                         <Ellipse Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
@@ -432,7 +433,7 @@
                                                  IsVisible="{Binding IsSongsOnAir}"/>
                                     </StackPanel>
                                 </RadioButton>
-                                <RadioButton Name="BibleTabButton" Theme="{StaticResource TabButton}" Margin="4,0,0,0"
+                                <RadioButton Name="BibleTabButton" Theme="{StaticResource TabButton}" Margin="2,0,0,0" Padding="6,5"
                                              IsChecked="{Binding IsBibleTabActive, Mode=OneWay}"
                                              Command="{Binding ShowBibleTabCommand}">
                                     <StackPanel Orientation="Horizontal">
@@ -442,7 +443,18 @@
                                                  IsVisible="{Binding IsBibleOnAir}"/>
                                     </StackPanel>
                                 </RadioButton>
-                            </StackPanel>
+                                <RadioButton Name="SermonsTabButton" Theme="{StaticResource TabButton}" Margin="2,0,0,0" Padding="6,5"
+                                             IsChecked="{Binding IsSermonTabChecked, Mode=OneWay}"
+                                             Command="{Binding ChooseSermonsTabCommand}"
+                                             ToolTip.Tip="{t:T Biblioteca.Sermones.PestanaAyuda}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{t:T Biblioteca.Sermones.Pestana}"/>
+                                        <Ellipse Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                 Fill="{StaticResource LiveBrush}" ToolTip.Tip="{t:T Biblioteca.Sermones.EnVivo}"
+                                                 IsVisible="{Binding IsSermonsOnAir}"/>
+                                    </StackPanel>
+                                </RadioButton>
+                            </WrapPanel>
                         </DockPanel>
                         <Panel Name="LibraryBody">
                             <controls:SongsTab Name="Songs" IsVisible="{Binding !IsBibleTabActive}"/>

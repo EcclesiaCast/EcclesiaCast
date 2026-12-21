@@ -961,6 +961,78 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Tema de la canción «{0}»</value>
     <comment>Title of the gallery of a song. {0}: the song.</comment>
   </data>
+  <data name="Biblioteca.Sermones.Pestana" xml:space="preserve">
+    <value>Sermones</value>
+    <comment>Third tab of the library, next to «Canciones» and «Biblia».</comment>
+  </data>
+  <data name="Biblioteca.Sermones.EnVivo" xml:space="preserve">
+    <value>En vivo</value>
+    <comment>Help of the red dot of the «Sermones» tab: what is on screen comes from a sermon.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.PestanaAyuda" xml:space="preserve">
+    <value>Presentaciones y sermones: diapositivas armadas en el editor de diseño</value>
+    <comment>Help of the «Sermones» tab.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.Nuevo" xml:space="preserve">
+    <value> Nuevo</value>
+    <comment>The word next to the ➕ of the button that makes a sermon. Starts with a space.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.NuevoNombre" xml:space="preserve">
+    <value>Nueva presentación o sermón</value>
+    <comment>Name for screen readers of the ➕ Nuevo button, and the button of the empty list.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.NuevoAyuda" xml:space="preserve">
+    <value>Nueva presentación o sermón: le ponés un nombre y se abre el editor</value>
+    <comment>Help of the ➕ Nuevo button.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.Vacia" xml:space="preserve">
+    <value>Todavía no hay sermones.</value>
+    <comment>Shown in the list of sermons when there are none.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.MenuEditar" xml:space="preserve">
+    <value>Editar diapositivas</value>
+    <comment>Right-click menu of a sermon.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.MenuNombre" xml:space="preserve">
+    <value>Cambiar el nombre…</value>
+    <comment>Right-click menu of a sermon.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.MenuDiseno" xml:space="preserve">
+    <value>Diseño del sermón…</value>
+    <comment>Right-click menu of a sermon.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.MenuRetocar" xml:space="preserve">
+    <value>Retocar el diseño del sermón…</value>
+    <comment>Right-click menu of a sermon.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.MenuDuplicar" xml:space="preserve">
+    <value>Duplicar</value>
+    <comment>Right-click menu of a sermon.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.MenuEliminar" xml:space="preserve">
+    <value>Eliminar</value>
+    <comment>Right-click menu of a sermon.</comment>
+  </data>
+  <data name="Biblioteca.Editar" xml:space="preserve">
+    <value>Editar lo elegido</value>
+    <comment>Pencil button over the list of songs or sermons: name and help.</comment>
+  </data>
+  <data name="Biblioteca.Eliminar" xml:space="preserve">
+    <value>Eliminar lo elegido</value>
+    <comment>Trash button over the list of songs or sermons: name and help.</comment>
+  </data>
+  <data name="Biblioteca.Buscar.Ayuda" xml:space="preserve">
+    <value>Buscar por título, artista o texto</value>
+    <comment>Help of the search box over the list of songs or sermons.</comment>
+  </data>
+  <data name="Biblioteca.SinResultados" xml:space="preserve">
+    <value>Nada con eso.</value>
+    <comment>The search found no song or sermon.</comment>
+  </data>
+  <data name="Menu.Edicion.NuevoSermon" xml:space="preserve">
+    <value>Nueva presentación o sermón…</value>
+    <comment>Edición menu: makes a sermon.</comment>
+  </data>
   <data name="Sermones.Nuevo.Titulo" xml:space="preserve">
     <value>Nueva presentación o sermón</value>
     <comment>Title of the question that names a new sermon.</comment>
@@ -1526,12 +1598,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Falta.Ortografia.Detalle" xml:space="preserve">
     <value>Al escribir no se subrayan las palabras mal escritas.</value>
-  </data>
-  <data name="Falta.Sermones.Titulo" xml:space="preserve">
-    <value>Sermones</value>
-  </data>
-  <data name="Falta.Sermones.Detalle" xml:space="preserve">
-    <value>No está la sección Sermones ni su diseñador. Tampoco los formatos nuevos ni la galería de looks del diseñador de canciones.</value>
   </data>
   <data name="Falta.Multivista.Titulo" xml:space="preserve">
     <value>Multivista</value>

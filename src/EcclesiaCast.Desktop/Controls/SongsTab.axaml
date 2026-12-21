@@ -8,6 +8,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:songs="using:EcclesiaCast.Core.Songs"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.SongsTab"
              x:DataType="vm:MainViewModel">
     <UserControl.Resources>
@@ -52,6 +53,7 @@
                 <Button Name="SongsAddButton" FontSize="11" Padding="7,4"
                         Theme="{StaticResource DarkButton}"
                         AutomationProperties.Name="Agregar canciones"
+                        IsVisible="{Binding !IsSermonTab}"
                         Click="AddSongMenu_Click"
                         ToolTip.Tip="Agregar canciones: escribir una nueva desde cero, buscarla en internet, traerlas de ProPresenter o EasyWorship, o importar archivos">
                     <StackPanel Orientation="Horizontal">
@@ -59,22 +61,34 @@
                         <TextBlock Name="AddWord" Text=" Agregar" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
+                <!-- En la pestaña Sermones, «➕ Nuevo» ocupa el lugar de «➕ Agregar» -->
+                <Button Name="SermonsNewButton" FontSize="11" Padding="7,4"
+                        Theme="{StaticResource DarkButton}"
+                        AutomationProperties.Name="{t:T Biblioteca.Sermones.NuevoNombre}"
+                        IsVisible="{Binding IsSermonTab}"
+                        Command="{Binding NewSermonCommand}"
+                        ToolTip.Tip="{t:T Biblioteca.Sermones.NuevoAyuda}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
+                        <TextBlock Text="{t:T Biblioteca.Sermones.Nuevo}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
                 <Button FontSize="11" Padding="7,4" Margin="4,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding EditSongCommand}"
-                        AutomationProperties.Name="Editar canción"
-                        ToolTip.Tip="Editar canción">
+                        AutomationProperties.Name="{t:T Biblioteca.Editar}"
+                        ToolTip.Tip="{t:T Biblioteca.Editar}">
                     <PathIcon Data="{StaticResource PencilSign}" Width="15" Height="11"/>
                 </Button>
                 <Button FontSize="11" Padding="7,4" Margin="4,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding DeleteSongCommand}"
-                        AutomationProperties.Name="Eliminar canción"
-                        ToolTip.Tip="Eliminar canción">
+                        AutomationProperties.Name="{t:T Biblioteca.Eliminar}"
+                        ToolTip.Tip="{t:T Biblioteca.Eliminar}">
                     <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
                 </Button>
             </StackPanel>
-            <TextBlock Name="SongsTitle" Text="CANCIONES" Theme="{StaticResource PanelTitle}" Margin="12,0,6,0"
+            <TextBlock Name="SongsTitle" Text="{Binding LibraryTitle}" Theme="{StaticResource PanelTitle}" Margin="12,0,6,0"
                        TextTrimming="CharacterEllipsis"
                        Cursor="Hand" Background="Transparent"
                        PointerReleased="SongsTitle_PointerReleased"
@@ -84,7 +98,7 @@
         <TextBox Name="SongSearchBox" DockPanel.Dock="Top"
                  Margin="12,0,12,8" Padding="8,6" FontSize="13"
                  Text="{Binding SearchText}"
-                 ToolTip.Tip="Buscar por título, artista o letra"/>
+                 ToolTip.Tip="{t:T Biblioteca.Buscar.Ayuda}"/>
 
         <Grid>
             <ListBox Name="SongsList" ItemsSource="{Binding Songs}"
@@ -95,7 +109,44 @@
                      ToolTip.Tip="Doble clic proyecta · arrastrala a la playlist · clic derecho: más opciones">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="songs:Song">
-                        <Border Padding="10,6" Background="Transparent">
+                      <!-- Un sermón lleva su propio menú de clic derecho: dos recuadros iguales,
+                           uno por cada menú, y se ve el que corresponde -->
+                      <Panel>
+                        <Border Name="SermonRow" Padding="10,6" Background="Transparent"
+                                IsVisible="{Binding IsSermon}">
+                            <Border.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="{t:T Biblioteca.Sermones.MenuEditar}"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).EditSongDesignForCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <MenuItem Header="{t:T Biblioteca.Sermones.MenuNombre}"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).RenameSermonCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <MenuItem Header="{t:T Biblioteca.Sermones.MenuDiseno}"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).DesignSermonForCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <MenuItem Header="{t:T Biblioteca.Sermones.MenuRetocar}"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).ThemeSermonForCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <Separator/>
+                                    <MenuItem Header="Agregar a la playlist"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).AddSongToPlaylistCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <Separator/>
+                                    <MenuItem Header="{t:T Biblioteca.Sermones.MenuDuplicar}"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).DuplicateSongCommand}"
+                                              CommandParameter="{Binding}"/>
+                                    <Separator/>
+                                    <MenuItem Header="{t:T Biblioteca.Sermones.MenuEliminar}"
+                                              Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).DeleteSongForCommand}"
+                                              CommandParameter="{Binding}"/>
+                                </ContextMenu>
+                            </Border.ContextMenu>
+                            <TextBlock Text="{Binding Title}" FontSize="13"
+                                       Foreground="White" TextTrimming="CharacterEllipsis"/>
+                        </Border>
+                        <Border Name="SongRowBody" Padding="10,6" Background="Transparent"
+                                IsVisible="{Binding !IsSermon}">
                             <Border.ContextMenu>
                                 <ContextMenu>
                                     <MenuItem Header="Editar canción (diseño)"
@@ -131,6 +182,7 @@
                                            IsVisible="{Binding Artist, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
                             </StackPanel>
                         </Border>
+                      </Panel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
@@ -150,8 +202,17 @@
                         Theme="{StaticResource DarkButton}" HorizontalAlignment="Stretch"
                         Command="{Binding NewSongCommand}"/>
             </StackPanel>
+            <!-- Lo mismo en la pestaña Sermones -->
+            <StackPanel Name="EmptySermons" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16"
+                        IsVisible="{Binding IsSermonLibraryEmpty}">
+                <TextBlock Text="{t:T Biblioteca.Sermones.Vacia}" Theme="{StaticResource PlaceholderText}"
+                           Margin="0,0,0,8"/>
+                <Button Content="{t:T Biblioteca.Sermones.NuevoNombre}" Padding="10,6"
+                        Theme="{StaticResource DarkButton}" HorizontalAlignment="Stretch"
+                        Command="{Binding NewSermonCommand}"/>
+            </StackPanel>
             <!-- El buscador no encontró nada -->
-            <TextBlock Name="NoMatches" Text="Ninguna canción con eso." IsHitTestVisible="False"
+            <TextBlock Name="NoMatches" Text="{t:T Biblioteca.SinResultados}" IsHitTestVisible="False"
                        Theme="{StaticResource PlaceholderText}"
                        IsVisible="{Binding IsSongSearchEmpty}"/>
         </Grid>

@@ -719,6 +719,60 @@
   <data name="Looks.TituloCancion" xml:space="preserve">
     <value>[Ţëmã đë ľã çãñçïóñ «{0}» ~~~~~~~~]</value>
   </data>
+  <data name="Biblioteca.Sermones.Pestana" xml:space="preserve">
+    <value>[Šëŕmõñëš ~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.EnVivo" xml:space="preserve">
+    <value>[Ëñ vïvõ ~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.PestanaAyuda" xml:space="preserve">
+    <value>[Pŕëšëñţãçïõñëš ý šëŕmõñëš: đïãpõšïţïvãš ãŕmãđãš ëñ ëľ ëđïţõŕ đë đïšëñõ ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.Nuevo" xml:space="preserve">
+    <value>[ Ñüëvõ ~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.NuevoNombre" xml:space="preserve">
+    <value>[Ñüëvã pŕëšëñţãçïóñ õ šëŕmóñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.NuevoAyuda" xml:space="preserve">
+    <value>[Ñüëvã pŕëšëñţãçïóñ õ šëŕmóñ: ľë põñéš üñ ñõmƀŕë ý šë ãƀŕë ëľ ëđïţõŕ ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.Vacia" xml:space="preserve">
+    <value>[Ţõđãvíã ñõ ĥãý šëŕmõñëš. ~~~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuEditar" xml:space="preserve">
+    <value>[Ëđïţãŕ đïãpõšïţïvãš ~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuNombre" xml:space="preserve">
+    <value>[Çãmƀïãŕ ëľ ñõmƀŕë… ~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuDiseno" xml:space="preserve">
+    <value>[Đïšëñõ đëľ šëŕmóñ… ~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuRetocar" xml:space="preserve">
+    <value>[Ŕëţõçãŕ ëľ đïšëñõ đëľ šëŕmóñ… ~~~~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuDuplicar" xml:space="preserve">
+    <value>[Đüpľïçãŕ ~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuEliminar" xml:space="preserve">
+    <value>[Ëľïmïñãŕ ~~~]</value>
+  </data>
+  <data name="Biblioteca.Editar" xml:space="preserve">
+    <value>[Ëđïţãŕ ľõ ëľëĝïđõ ~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Eliminar" xml:space="preserve">
+    <value>[Ëľïmïñãŕ ľõ ëľëĝïđõ ~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Buscar.Ayuda" xml:space="preserve">
+    <value>[Ɓüšçãŕ põŕ ţíţüľõ, ãŕţïšţã õ ţëẋţõ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.SinResultados" xml:space="preserve">
+    <value>[Ñãđã çõñ ëšõ. ~~~~]</value>
+  </data>
+  <data name="Menu.Edicion.NuevoSermon" xml:space="preserve">
+    <value>[Ñüëvã pŕëšëñţãçïóñ õ šëŕmóñ… ~~~~~~~~~]</value>
+  </data>
   <data name="Sermones.Nuevo.Titulo" xml:space="preserve">
     <value>[Ñüëvã pŕëšëñţãçïóñ õ šëŕmóñ ~~~~~~~~~]</value>
   </data>
@@ -1216,12 +1270,6 @@
   </data>
   <data name="Falta.Ortografia.Detalle" xml:space="preserve">
     <value>[Ãľ ëšçŕïƀïŕ ñõ šë šüƀŕãýãñ ľãš pãľãƀŕãš mãľ ëšçŕïţãš. ~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Sermones.Titulo" xml:space="preserve">
-    <value>[Šëŕmõñëš ~~~]</value>
-  </data>
-  <data name="Falta.Sermones.Detalle" xml:space="preserve">
-    <value>[Ñõ ëšţá ľã šëççïóñ Šëŕmõñëš ñï šü đïšëñãđõŕ. Ţãmpõçõ ľõš fõŕmãţõš ñüëvõš ñï ľã ĝãľëŕíã đë ľõõķš đëľ đïšëñãđõŕ đë çãñçïõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Multivista.Titulo" xml:space="preserve">
     <value>[Müľţïvïšţã ~~~]</value>

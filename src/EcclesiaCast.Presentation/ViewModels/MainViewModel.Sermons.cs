@@ -51,6 +51,13 @@ public sealed partial class MainViewModel
         }
     }
 
+    /// <summary>The «Canciones» and «Sermones» tab buttons of the Avalonia window (WPF's set the two properties above).</summary>
+    [RelayCommand]
+    private void ChooseSongsTab() => ChooseLibraryTab(sermons: false);
+
+    [RelayCommand]
+    private void ChooseSermonsTab() => ChooseLibraryTab(sermons: true);
+
     private void ChooseLibraryTab(bool sermons)
     {
         var fromBible = IsBibleTabActive;
