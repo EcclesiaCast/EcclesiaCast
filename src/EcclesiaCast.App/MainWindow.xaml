@@ -2319,6 +2319,10 @@
                                                                 <Setter TargetName="cardSlide" Property="Visibility" Value="Collapsed"/>
                                                                 <Setter TargetName="cardText" Property="Visibility" Value="Visible"/>
                                                             </DataTrigger>
+                                                            <!-- Una diapositiva con fondo propio lo muestra detrás de su letra -->
+                                                            <DataTrigger Binding="{Binding HasOwnBackdrop}" Value="True">
+                                                                <Setter TargetName="cardSlide" Property="Backdrop" Value="{Binding OwnBackdrop}"/>
+                                                            </DataTrigger>
                                                             <DataTrigger Binding="{Binding IsPage}" Value="True">
                                                                 <Setter TargetName="cardSlide" Property="Visibility" Value="Collapsed"/>
                                                                 <Setter TargetName="cardText" Property="Visibility" Value="Collapsed"/>

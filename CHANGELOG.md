@@ -7,6 +7,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Un fondo distinto para cada diapositiva de una canción.** Clic derecho en la diapositiva →
+  «Fondo de esta diapositiva»: el que está en pantalla o uno de la biblioteca (imagen, video o
+  YouTube). Al proyectarla el fondo cambia solo, y la siguiente sin fondo propio vuelve al de la
+  canción. «Poner este fondo en todas las «Coro»» lo copia a las del mismo nombre, y la tarjeta
+  lo muestra detrás de la letra. Funciona también en los sermones y viaja en las copias de
+  seguridad.
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.
