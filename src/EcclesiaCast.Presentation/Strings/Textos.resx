@@ -1850,12 +1850,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Falta.Placas.Detalle" xml:space="preserve">
     <value>No están los ocho diseños nuevos, la etiqueta, el código QR, «sólo en la transmisión» ni editar y ordenar las placas.</value>
   </data>
-  <data name="Falta.Medios.Titulo" xml:space="preserve">
-    <value>Brillo y transiciones</value>
-  </data>
-  <data name="Falta.Medios.Detalle" xml:space="preserve">
-    <value>No se puede cambiar el brillo de un medio ni usar las transiciones nuevas entre imágenes y videos, o al entrar y salir la letra.</value>
-  </data>
   <data name="Falta.Copias.Titulo" xml:space="preserve">
     <value>Copias de seguridad</value>
   </data>

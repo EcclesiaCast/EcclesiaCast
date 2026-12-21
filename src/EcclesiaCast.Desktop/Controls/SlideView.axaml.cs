@@ -297,9 +297,13 @@ public partial class SlideView : UserControl
     {
         _selection = null;
 
-        // The words on screen leave the way the new ones arrive; a copy of
-        // them is taken before the new slide overwrites the text.
-        var leaving = AnimateTransitions && State == OutputState.Content ? CopyOfText() : null;
+        // Which of the theme's three transitions this is depends on what was
+        // written before (TextTransitions, as WPF). The copy of those words is
+        // taken before the new slide overwrites them.
+        var change = TextTransitions.Between(_renderedSlide, Slide);
+        _renderedSlide = Slide;
+        var leaveWith = change.Leave ?? default;
+        var leaving = AnimateTransitions && State == OutputState.Content ? CopyOfText(leaveWith) : null;
 
         ApplyTheme();
         RenderText();
@@ -307,12 +311,16 @@ public partial class SlideView : UserControl
 
         if (AnimateTransitions && State == OutputState.Content)
         {
-            TransitionIn(TextLayer);
-            TransitionIn(ExtraBoxLayer);
+            var arriveWith = change.Arrive ?? default;
+            TransitionIn(TextLayer, arriveWith);
+            TransitionIn(ExtraBoxLayer, arriveWith);
             if (leaving is not null)
-                TransitionOut(leaving);
+                TransitionOut(leaving, leaveWith);
         }
     }
+
+    /// <summary>The slide whose words were drawn last: what the next change starts from.</summary>
+    private SlideContent? _renderedSlide;
 
     // ── Tema ─────────────────────────────────────────────────────
 
@@ -772,11 +780,12 @@ public partial class SlideView : UserControl
     private void OnStateChanged(OutputState previous)
     {
         // Clearing the words (or covering them with the logo) takes them off
-        // the way they would leave for the next slide. Black has its own fade.
+        // with the theme's exit. Black has its own fade.
+        var exit = TextTransitions.Exit(CurrentTheme);
         var leaving = AnimateTransitions
             && previous == OutputState.Content
             && State is OutputState.Clear or OutputState.Logo
-                ? CopyOfText()
+                ? CopyOfText(exit)
                 : null;
 
         var contentVisible = State == OutputState.Content;
@@ -793,11 +802,13 @@ public partial class SlideView : UserControl
 
             if (State == OutputState.Content)
             {
-                TransitionIn(TextLayer);
-                TransitionIn(ExtraBoxLayer);
+                // Back from Clear, Black or Logo: no words were in sight.
+                var entrance = TextTransitions.Entrance(CurrentTheme);
+                TransitionIn(TextLayer, entrance);
+                TransitionIn(ExtraBoxLayer, entrance);
             }
             if (leaving is not null)
-                TransitionOut(leaving);
+                TransitionOut(leaving, exit);
         }
         else
         {
@@ -927,66 +938,63 @@ public partial class SlideView : UserControl
     // ── Transición entre diapositivas ────────────────────────────
 
     /// <summary>
-    /// Brings the words in the way the theme asks (fade, slide left or up,
-    /// zoom), in the theme's time. Whatever an earlier transition left behind
-    /// goes first.
+    /// Brings the words in the way <paramref name="how"/> says (fade, slide
+    /// left or up, zoom), in its time: each theme carries its own entrance,
+    /// change and exit. Whatever an earlier transition left behind goes first.
+    /// The movement is drawn by <see cref="Tweens"/> with the numbers of
+    /// <see cref="TextTransitionSteps"/>; at its end the layer is exactly as
+    /// it is when nothing moves it, so the still words never change.
     /// </summary>
-    private void TransitionIn(Control element)
+    private void TransitionIn(Control element, TextMove how)
     {
-        var duration = TimeSpan.FromMilliseconds(Style.TransitionMs);
-        var transition = CurrentTheme.Transition;
+        if (_moves.Remove(element, out var running))
+            running.Stop();
+        _ = Fades.Fade(element, 1, TimeSpan.Zero);
+        Pose(element, LayerPose.Still);
 
-        element.RenderTransform = null;
-        if (transition == SlideTransition.None || duration <= TimeSpan.Zero)
+        if (how.IsCut)
+            return;
+
+        var kind = how.Kind;
+        _moves[element] = Tweens.Run(
+            element,
+            TimeSpan.FromMilliseconds(how.Milliseconds),
+            t => Pose(element, TextTransitionSteps.Arrive(kind, t, CanvasWidth, CanvasHeight)),
+            () => _moves.Remove(element));
+    }
+
+    /// <summary>The entrance under way of each layer of words.</summary>
+    private readonly Dictionary<Control, Tween> _moves = [];
+
+    /// <summary>Puts a layer where a movement says, around its centre.</summary>
+    private static void Pose(Control element, LayerPose pose)
+    {
+        element.Opacity = pose.Opacity;
+        if (pose.IsInPlace)
         {
-            _ = Fades.Fade(element, 1, TimeSpan.Zero);
+            element.RenderTransform = null;
             return;
         }
 
-        _ = Fades.Fade(element, 0, 1, duration, Fades.EaseOut);
         element.RenderTransformOrigin = RelativePoint.Center;
-
-        switch (transition)
-        {
-            case SlideTransition.SlideLeft:
-            {
-                var move = new TranslateTransform();
-                element.RenderTransform = move;
-                _ = Fades.Animate(move, TranslateTransform.XProperty, CanvasWidth * 0.06, 0, duration, Fades.EaseOut);
-                break;
-            }
-
-            case SlideTransition.SlideUp:
-            {
-                var move = new TranslateTransform();
-                element.RenderTransform = move;
-                _ = Fades.Animate(move, TranslateTransform.YProperty, CanvasHeight * 0.06, 0, duration, Fades.EaseOut);
-                break;
-            }
-
-            case SlideTransition.Zoom:
-            {
-                var scale = new ScaleTransform(1.06, 1.06);
-                element.RenderTransform = scale;
-                _ = Fades.Animate(scale, ScaleTransform.ScaleXProperty, 1.06, 1, duration, Fades.EaseOut);
-                _ = Fades.Animate(scale, ScaleTransform.ScaleYProperty, 1.06, 1, duration, Fades.EaseOut);
-                break;
-            }
-        }
+        var matrix = Matrix.CreateScale(pose.Scale, pose.Scale) * Matrix.CreateTranslation(pose.OffsetX, pose.OffsetY);
+        if (element.RenderTransform is MatrixTransform transform)
+            transform.Matrix = matrix;
+        else
+            element.RenderTransform = new MatrixTransform(matrix);
     }
 
     /// <summary>
-    /// A still picture of the words on screen, to take them off with the same
-    /// movement the next ones arrive with. Null when there is nothing to see
-    /// leave, or when the theme cuts. (WPF copies the controls; Avalonia
-    /// cannot, so the copy is a picture of them.)
+    /// A still picture of the words on screen, to take them off with
+    /// <paramref name="how"/>. Null when there is nothing to see leave, or
+    /// when it is a cut. (WPF copies the controls; Avalonia cannot, so the
+    /// copy is a picture of them.)
     /// </summary>
-    private Image? CopyOfText()
+    private Image? CopyOfText(TextMove how)
     {
         if (!TextLayer.IsVisible
             || (string.IsNullOrEmpty(MainText.Text) && MainText.Inlines is not { Count: > 0 })
-            || CurrentTheme.Transition == SlideTransition.None
-            || Style.TransitionMs <= 0
+            || how.IsCut
             || TextLayer.Bounds.Width < 1 || TextLayer.Bounds.Height < 1)
             return null;
 
@@ -1020,42 +1028,21 @@ public partial class SlideView : UserControl
     /// opposite way to the arrival (out to the left, up, or shrinking a
     /// little), then goes away.
     /// </summary>
-    private async void TransitionOut(Image copy)
+    private void TransitionOut(Image copy, TextMove how)
     {
-        var duration = TimeSpan.FromMilliseconds(Style.TransitionMs);
         RootCanvas.Children.Insert(RootCanvas.Children.IndexOf(TextLayer) + 1, copy);
-        copy.RenderTransformOrigin = RelativePoint.Center;
 
-        switch (CurrentTheme.Transition)
-        {
-            case SlideTransition.SlideLeft:
+        var kind = how.Kind;
+        var from = copy.Opacity;
+        Tweens.Run(
+            copy,
+            TimeSpan.FromMilliseconds(how.Milliseconds),
+            t => Pose(copy, TextTransitionSteps.Leave(kind, t, from, CanvasWidth, CanvasHeight)),
+            () =>
             {
-                var move = new TranslateTransform();
-                copy.RenderTransform = move;
-                _ = Fades.Animate(move, TranslateTransform.XProperty, 0, -CanvasWidth * 0.06, duration, Fades.EaseIn);
-                break;
-            }
-
-            case SlideTransition.SlideUp:
-            {
-                var move = new TranslateTransform();
-                copy.RenderTransform = move;
-                _ = Fades.Animate(move, TranslateTransform.YProperty, 0, -CanvasHeight * 0.06, duration, Fades.EaseIn);
-                break;
-            }
-
-            case SlideTransition.Zoom:
-            {
-                var scale = new ScaleTransform(1, 1);
-                copy.RenderTransform = scale;
-                _ = Fades.Animate(scale, ScaleTransform.ScaleXProperty, 1, 0.94, duration, Fades.EaseIn);
-                _ = Fades.Animate(scale, ScaleTransform.ScaleYProperty, 1, 0.94, duration, Fades.EaseIn);
-                break;
-            }
-        }
-
-        await Fades.Fade(copy, copy.Opacity, 0, duration, Fades.EaseIn);
-        RootCanvas.Children.Remove(copy);
+                RootCanvas.Children.Remove(copy);
+                (copy.Source as IDisposable)?.Dispose();
+            });
     }
 
     // ── Ayudantes ────────────────────────────────────────────────

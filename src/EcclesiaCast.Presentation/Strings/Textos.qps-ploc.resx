@@ -1502,12 +1502,6 @@
   <data name="Falta.Placas.Detalle" xml:space="preserve">
     <value>[Ñõ ëšţáñ ľõš õçĥõ đïšëñõš ñüëvõš, ľã ëţïqüëţã, ëľ çóđïĝõ QŔ, «šóľõ ëñ ľã ţŕãñšmïšïóñ» ñï ëđïţãŕ ý õŕđëñãŕ ľãš pľãçãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Falta.Medios.Titulo" xml:space="preserve">
-    <value>[Ɓŕïľľõ ý ţŕãñšïçïõñëš ~~~~~~~]</value>
-  </data>
-  <data name="Falta.Medios.Detalle" xml:space="preserve">
-    <value>[Ñõ šë püëđë çãmƀïãŕ ëľ ƀŕïľľõ đë üñ mëđïõ ñï üšãŕ ľãš ţŕãñšïçïõñëš ñüëvãš ëñţŕë ïmáĝëñëš ý vïđëõš, õ ãľ ëñţŕãŕ ý šãľïŕ ľã ľëţŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.Copias.Titulo" xml:space="preserve">
     <value>[Çõpïãš đë šëĝüŕïđãđ ~~~~~~]</value>
   </data>

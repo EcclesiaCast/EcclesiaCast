@@ -4,6 +4,7 @@
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         xmlns:conv="using:EcclesiaCast.Desktop.Converters"
         xmlns:views="using:EcclesiaCast.Desktop.Views"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.ThemeManagerWindow"
         x:DataType="vm:ThemeManagerViewModel"
         Title="{Binding WindowTitle}"
@@ -760,30 +761,69 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <!-- 4 · Transición -->
+                        <!-- 4 · Transición: tres por separado (entrada, entre diapositivas y
+                             salida), como en WPF 1.6 (tanda 28j) -->
                         <StackPanel IsVisible="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=4, Mode=OneWay}">
-                            <TextBlock Classes="fieldLabel" Text="Cómo entra y sale la diapositiva" Margin="0,4,0,4"/>
-                            <ComboBox SelectedIndex="{Binding TransitionIndex}"
-                                      ToolTip.Tip="Cada tema tiene la suya: las canciones pueden fundir y la Biblia cortar">
-                                <ComboBoxItem Content="Sin transición (corte)"/>
-                                <ComboBoxItem Content="Fundido"/>
-                                <ComboBoxItem Content="De costado (entra por la derecha)"/>
-                                <ComboBoxItem Content="Hacia arriba (entra por abajo)"/>
-                                <ComboBoxItem Content="Se acomoda (zoom)"/>
+                            <TextBlock Classes="groupTitle" Text="{t:T Temas.Transicion.Entrada}" Margin="0,4,0,2"/>
+                            <ComboBox Name="EnterTransitionBox" SelectedIndex="{Binding EnterTransitionIndex}" FontSize="12"
+                                      AutomationProperties.Name="{t:T Temas.Transicion.EntradaNombre}"
+                                      ToolTip.Tip="{t:T Temas.Transicion.EntradaAyuda}">
+                                <ComboBoxItem Content="{t:T Temas.Transicion.Corte}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.Fundido}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.EntraDerecha}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.EntraAbajo}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.SeAcomoda}"/>
                             </ComboBox>
-                            <TextBlock Classes="fieldLabel" Text="Cuánto dura"/>
-                            <StackPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <controls:NumericField Minimum="0" Maximum="5" Step="0.1" Decimals="2"
+                                                       Value="{Binding EnterTransitionSeconds}"
+                                                       AutomationProperties.Name="{t:T Temas.Transicion.EntradaDuraNombre}"
+                                                       ToolTip.Tip="{t:T Temas.Transicion.DuraAyuda}"/>
+                                <TextBlock Classes="unit" Text="{t:T Temas.Transicion.Segundos}" Foreground="{StaticResource MutedBrush}"/>
+                            </StackPanel>
+
+                            <TextBlock Classes="groupTitle" Text="{t:T Temas.Transicion.Cambio}"/>
+                            <ComboBox Name="ChangeTransitionBox" SelectedIndex="{Binding TransitionIndex}" FontSize="12"
+                                      AutomationProperties.Name="{t:T Temas.Transicion.CambioNombre}"
+                                      ToolTip.Tip="{t:T Temas.Transicion.CambioAyuda}">
+                                <ComboBoxItem Content="{t:T Temas.Transicion.Corte}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.Fundido}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.PasaCostado}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.PasaArriba}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.SeAcomoda}"/>
+                            </ComboBox>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                                 <controls:NumericField Minimum="0" Maximum="5" Step="0.1" Decimals="2"
                                                        Value="{Binding TransitionSeconds}"
-                                                       ToolTip.Tip="En segundos. 0,28 es el fundido de siempre; más de 0,5 se siente lento"/>
-                                <TextBlock Classes="unit" Text="segundos" Foreground="{StaticResource MutedBrush}"/>
+                                                       AutomationProperties.Name="{t:T Temas.Transicion.CambioDuraNombre}"
+                                                       ToolTip.Tip="{t:T Temas.Transicion.DuraAyuda}"/>
+                                <TextBlock Classes="unit" Text="{t:T Temas.Transicion.Segundos}" Foreground="{StaticResource MutedBrush}"/>
                             </StackPanel>
-                            <Button Content="▶ Ver ejemplo" FontSize="12" Padding="12,6" Margin="0,14,0,0"
+
+                            <TextBlock Classes="groupTitle" Text="{t:T Temas.Transicion.Salida}"/>
+                            <ComboBox Name="ExitTransitionBox" SelectedIndex="{Binding ExitTransitionIndex}" FontSize="12"
+                                      AutomationProperties.Name="{t:T Temas.Transicion.SalidaNombre}"
+                                      ToolTip.Tip="{t:T Temas.Transicion.SalidaAyuda}">
+                                <ComboBoxItem Content="{t:T Temas.Transicion.Corte}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.Fundido}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.SaleIzquierda}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.SaleArriba}"/>
+                                <ComboBoxItem Content="{t:T Temas.Transicion.SeAchica}"/>
+                            </ComboBox>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <controls:NumericField Minimum="0" Maximum="5" Step="0.1" Decimals="2"
+                                                       Value="{Binding ExitTransitionSeconds}"
+                                                       AutomationProperties.Name="{t:T Temas.Transicion.SalidaDuraNombre}"
+                                                       ToolTip.Tip="{t:T Temas.Transicion.DuraAyuda}"/>
+                                <TextBlock Classes="unit" Text="{t:T Temas.Transicion.Segundos}" Foreground="{StaticResource MutedBrush}"/>
+                            </StackPanel>
+
+                            <Button Content="{t:T Temas.Transicion.VerEjemplo}" FontSize="12" Padding="12,6" Margin="0,14,0,0"
                                     HorizontalAlignment="Left"
                                     Theme="{StaticResource DarkButton}"
                                     Command="{Binding PlayTransitionSampleCommand}"
-                                    ToolTip.Tip="Muestra en la vista previa cómo entra y sale la letra"/>
-                            <TextBlock Classes="hint" Text="Corta es mejor: una transición lenta hace que la gente llegue tarde a la letra."/>
+                                    ToolTip.Tip="{t:T Temas.Transicion.VerEjemploAyuda}"/>
+                            <TextBlock Classes="hint" Text="{t:T Temas.Transicion.CortaEsMejor}"/>
                         </StackPanel>
 
                         <!-- 5 · Biblia -->

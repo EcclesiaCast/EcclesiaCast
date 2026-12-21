@@ -24,10 +24,6 @@ internal static class MacPending
         "Editar la placa", "Cargar esta placa arriba para cambiarla", "sólo OBS",
         // Las diapositivas: los sermones.
         "Agregar una diapositiva al final (en un sermón",
-        // La barra de medios.
-        "Brillo",
-        "Brillo de los medios de la pestaña", "Oscurece (menos) o aclara (más) el medio",
-        "Volver al brillo de siempre (0)", "Carrusel: con un clic en un medio",
         // La pestaña de la cuenta regresiva: los estilos, y la ayuda de su ventana (en Mac tiene menos).
         "Estilo", "Estilo de la cuenta regresiva",
         "La ventana completa: vista previa, videos y fondos, letra y color",

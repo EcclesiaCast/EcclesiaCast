@@ -37,22 +37,24 @@ public sealed class ProjectedViewTests
             expected = Pixels(drawing.Capture());
         }
 
+        // Since batch 28j the words move with a clock of their own (Tweens): the
+        // test turns it, and a busy computer can no longer make it fail.
+        using var clock = new ManualTweenClock();
         var view = new ProjectedView { AnimateTransitions = true };
         using var fading = new SlideDrawing(view);
         view.Slide = first.BuildSlide(theme);
+        clock.Advance(1000);
         fading.Settle();
         view.Slide = second.BuildSlide(theme);
 
         // Halfway, the copy of the old words is still on its way out.
+        clock.Advance(140);
         fading.Settle();
         Assert.True(TextCopies(view) > 0, "La letra anterior no se fue con un fundido.");
 
-        // The fade takes 280 ms; the clock of the animations is the real one. With
-        // the other test projects running at the same time a tick can come late, so
-        // this waits for the copy to leave (at least 700 ms, at most 10 s) instead
-        // of a fixed time.
-        var clock = Stopwatch.StartNew();
-        WaitFor(() => clock.Elapsed >= TimeSpan.FromMilliseconds(700) && TextCopies(view) == 0, fading);
+        // The fade takes 280 ms.
+        clock.Advance(140);
+        fading.Settle();
 
         Assert.Equal(0, TextCopies(view));
         var difference = Difference(expected, Pixels(fading.Capture()));

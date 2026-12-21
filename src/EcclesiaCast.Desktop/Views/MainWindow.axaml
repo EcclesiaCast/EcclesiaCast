@@ -708,6 +708,7 @@
                                     Cursor="Ibeam"
                                     ToolTip.Tip="Clic en una palabra: se resalta esa en la pantalla · Arrastrá sobre varias: se resalta la frase · Shift: suma otra marca sin sacar las anteriores · Clic otra vez sobre lo resaltado: se quita">
                                 <controls:ProjectedView Name="LiveView"
+                                                        MirrorsOutputTransitions="True"
                                                         Slide="{Binding Projection.Slide}"
                                                         State="{Binding Projection.State}"
                                                         Overlay="{Binding Projection.Overlay}"

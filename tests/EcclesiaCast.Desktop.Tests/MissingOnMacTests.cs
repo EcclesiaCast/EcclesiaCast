@@ -21,7 +21,6 @@ public sealed class MissingOnMacTests
         ["Transmision"] = "Multivista (público, escenario y OBS)…",
         ["Cuenta"] = "Estilo de la cuenta regresiva",
         ["Placas"] = "Enlace QR",
-        ["Medios"] = "Brillo",
     };
 
     [AvaloniaFact]
