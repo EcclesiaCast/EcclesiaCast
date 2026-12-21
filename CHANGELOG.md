@@ -15,6 +15,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     clásicas).
   - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan.
   - Llevan imagen (no video). Si ya tenías estilos propios, los nuevos se agregan a tu lista.
+- **A− y A+ para el versículo en vivo.** Arriba de los versículos, al lado de «Dividir»: agrandan o
+  achican la letra del versículo proyectado sin tocar el tema de la Biblia, para que un versículo
+  corto no se vea chico. El número del medio dice el tamaño (100 % es el del tema) y un clic en él
+  vuelve al tema. Dura mientras sigas en el mismo capítulo; el primer versículo de otro sale al tamaño
+  del tema. Si el versículo no entra, se achica solo como siempre. Se ve igual en la pantalla, en las
+  vistas previas, en la copia de la pantalla del escenario y en la transmisión (OBS / vMix).
 
 ### Cambiado
 

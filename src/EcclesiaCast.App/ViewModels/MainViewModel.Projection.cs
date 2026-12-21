@@ -322,7 +322,9 @@ public sealed partial class MainViewModel
             : SlideOrigin.None;
         _liveIsSermon = item.SectionId != 0 && SelectedSong?.IsSermon == true;
         _textLiveTitle = GridTitle;
-        _presentation.GoLive(item.Slide);
+        // A verse goes up at the size chosen with A− / A+ for its chapter.
+        _liveVerseBase = null;
+        _presentation.GoLive(item.Verses is { } live ? SizedVerse(item.Slide, live.Chapter) : item.Slide);
         SyncHighlightBox();
         LiveTitle = GridTitle;
         ShowOutputWindow();

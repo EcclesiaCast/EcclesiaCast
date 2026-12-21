@@ -346,6 +346,13 @@ En la pestaña **Biblia**:
   diapositiva) parten los versículos largos en varias diapositivas, sin abrir el editor de temas. Es
   la misma opción del tema de la Biblia (ver **Temas**): queda guardada ahí, y el pasaje abierto se
   rearma sin salir del versículo que está en pantalla. También está en el celular.
+- **A− / A+**: al lado de **Dividir**, agrandan o achican la letra del versículo que está en
+  pantalla, sin tocar el tema de la Biblia (sirve para que un versículo corto no se vea chico). El
+  número del medio dice el tamaño, con 100 % para el del tema, y un clic en él vuelve al tema. El
+  tamaño dura mientras sigas en el mismo capítulo: el primer versículo de otro capítulo sale al
+  tamaño del tema. Si un versículo no entra, se achica solo como siempre. Se ve igual en la
+  pantalla, en las vistas previas, en el escenario (en la copia de la pantalla) y en OBS / vMix. Para
+  cambiarlo para siempre, está **Tamaño de la letra** en el tema de la Biblia (ver **Temas**).
 - **🕘 Historial**, a la derecha de la caja de la cita, tiene los versículos que proyectaste (con
   las flechas, los que quedaron en pantalla unos segundos): un
   clic lo carga y lo marca, doble clic lo proyecta (también se abre con la flecha ↓ en la caja
