@@ -6,8 +6,12 @@ using EcclesiaCast.Presentation.ViewModels;
 namespace EcclesiaCast.Desktop.Views;
 
 /// <summary>
-/// The rule of one media tab. Which choices go together and the rule they make
-/// are in <see cref="MediaTabRuleForm"/>.
+/// The rule of one media tab: where everything in it goes, whether a
+/// foreground tab ends on the logo, its sound, the stream, the brightness of
+/// its media, whether it passes them by itself and how (seconds, animation
+/// and its length), or whether it is a presentation. Which choices go
+/// together and the rule they make are in <see cref="MediaTabRuleForm"/>, as
+/// in WPF.
 /// </summary>
 public sealed partial class MediaTabRuleWindow : Window
 {
@@ -16,14 +20,18 @@ public sealed partial class MediaTabRuleWindow : Window
         InitializeComponent();
         Title = MediaTabRuleForm.Title(tab);
         Heading.Text = MediaTabRuleForm.Heading(tab);
-        _opened = MediaTabRuleForm.Of(current, presentation, stream);
-        Fill(_opened);
+        Fill(MediaTabRuleForm.Of(current, presentation, stream));
 
         foreach (var option in new[]
                  {
                      PerItemRadio, BackgroundRadio, ForegroundRadio, ShowOffRadio, ShowSequentialRadio, ShowRandomRadio,
                  })
             option.IsCheckedChanged += (_, _) => Settle();
+        TransitionCombo.SelectionChanged += (_, _) => Settle();
+
+        // On the small screen of a notebook it scrolls instead of going off the bottom.
+        if ((Screens.ScreenFromWindow(this) ?? Screens.Primary) is { } screen)
+            MaxHeight = BibleFormatHelpWindow.HeightLimit(double.PositiveInfinity, screen.WorkingArea.Height, screen.Scaling);
 
         Settle();
         WpfEnter.ReachesTheDefaultButton(this, Save);
@@ -45,6 +53,8 @@ public sealed partial class MediaTabRuleWindow : Window
     {
         PresentationCheck.IsChecked = form.Presentation;
         StreamCheck.IsChecked = form.Stream;
+        TransitionCombo.SelectedIndex = (int)form.Transition;
+        FillTransitionLengths(form.TransitionMs);
         (form.Mode switch
         {
             MediaTabMode.Background => BackgroundRadio,
@@ -53,6 +63,7 @@ public sealed partial class MediaTabRuleWindow : Window
         }).IsChecked = true;
         LogoCheck.IsChecked = form.LogoAtEnd;
         MuteCheck.IsChecked = form.Muted;
+        BrightnessField.SetSilently(form.Brightness);
         SecondsBox.Text = form.SecondsText;
         (form.Slideshow switch
         {
@@ -62,34 +73,43 @@ public sealed partial class MediaTabRuleWindow : Window
         }).IsChecked = true;
     }
 
-    /// <summary>
-    /// What the fields say right now. What this window does not show yet (the
-    /// animation, the brightness) stays as the tab had it.
-    /// </summary>
-    private MediaTabRuleForm ReadForm() => _opened with
+    /// <summary>Fills the list of lengths, with <paramref name="current"/> among them even if it is not a usual one.</summary>
+    private void FillTransitionLengths(int current)
     {
-        Mode = ForegroundRadio.IsChecked == true ? MediaTabMode.Foreground
+        var lengths = MediaTabRuleForm.TransitionLengthsWith(current);
+        foreach (var ms in lengths)
+            TransitionLengthCombo.Items.Add(new ComboBoxItem { Content = MediaTabRuleForm.TransitionLengthText(ms), Tag = ms });
+
+        TransitionLengthCombo.SelectedIndex = lengths.ToList().IndexOf(current);
+    }
+
+    /// <summary>What the fields say right now.</summary>
+    private MediaTabRuleForm ReadForm() => new MediaTabRuleForm(
+        ForegroundRadio.IsChecked == true ? MediaTabMode.Foreground
             : BackgroundRadio.IsChecked == true ? MediaTabMode.Background
             : MediaTabMode.PerItem,
-        LogoAtEnd = LogoCheck.IsChecked == true,
-        Muted = MuteCheck.IsChecked == true,
-        Slideshow = ShowRandomRadio.IsChecked == true ? MediaSlideshow.Random
+        LogoCheck.IsChecked == true,
+        MuteCheck.IsChecked == true,
+        ShowRandomRadio.IsChecked == true ? MediaSlideshow.Random
             : ShowSequentialRadio.IsChecked == true ? MediaSlideshow.Sequential
             : MediaSlideshow.Off,
-        SecondsText = SecondsBox.Text ?? string.Empty,
-        Presentation = PresentationCheck.IsChecked == true,
+        SecondsBox.Text ?? string.Empty,
+        PresentationCheck.IsChecked == true)
+    {
         Stream = StreamCheck.IsChecked == true,
+        Transition = TransitionCombo.SelectedIndex >= 0 ? (MediaTransition)TransitionCombo.SelectedIndex : MediaTransition.Fade,
+        TransitionMs = (TransitionLengthCombo.SelectedItem as ComboBoxItem)?.Tag is int ms ? ms : MediaTabRule.DefaultTransitionMs,
+        Brightness = (int)Math.Round(BrightnessField.Value),
     };
 
-    private readonly MediaTabRuleForm _opened;
-
-    /// <summary>Turns off what cannot be chosen with the rest.</summary>
+    /// <summary>Turns off what cannot be chosen with the rest (a cut has no length).</summary>
     private void Settle()
     {
         var form = ReadForm().Settled();
         LogoCheck.IsEnabled = form.CanEndOnLogo;
         LogoCheck.IsChecked = form.LogoAtEnd;
-        SecondsPanel.IsEnabled = form.HasSeconds;
+        SlideshowOptions.IsEnabled = form.HasSeconds;
+        TransitionLengthPanel.IsEnabled = form.HasTransitionLength;
         PresentationCheck.IsEnabled = form.CanBePresentation;
         PresentationCheck.IsChecked = form.Presentation;
     }

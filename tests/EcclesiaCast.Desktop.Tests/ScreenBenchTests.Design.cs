@@ -72,16 +72,21 @@ public sealed partial class ScreenBenchTests
     }
 
     [AvaloniaTheory]
-    [InlineData("pestana-regla", false)]
-    [InlineData("pestana-regla-pasar", true)]
-    public void The_rule_of_a_media_tab_is_drawn(string name, bool passes)
+    [InlineData("pestana-regla", 0)]
+    [InlineData("pestana-regla-pasar", 1)]
+    [InlineData("pestana-regla-carrusel", 2)]
+    public void The_rule_of_a_media_tab_is_drawn(string name, int sample)
     {
-        var window = passes
-            ? new MediaTabRuleWindow(
-                "Anuncios", new MediaTabRule(MediaTabMode.Foreground, true, false, MediaSlideshow.Random, 8))
-            : new MediaTabRuleWindow("Fondos", MediaTabRule.Default);
+        var window = sample switch
+        {
+            1 => new MediaTabRuleWindow(
+                "Anuncios", new MediaTabRule(MediaTabMode.Foreground, true, false, MediaSlideshow.Random, 8)),
+            // Batch 28j: the brightness and the animation of the carrusel.
+            2 => new MediaTabRuleWindow("Carrusel", ScreenSamples.DesignSamples.CarouselRule),
+            _ => new MediaTabRuleWindow("Fondos", MediaTabRule.Default),
+        };
 
-        Assert.Equal(440, DrawWindow(window, name).Width);
+        Assert.Equal(880, DrawWindow(window, name).Width);
     }
 
     [AvaloniaTheory]

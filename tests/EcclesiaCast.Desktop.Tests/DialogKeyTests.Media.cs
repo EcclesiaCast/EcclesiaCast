@@ -255,12 +255,16 @@ public sealed partial class DialogKeyTests
     }
 
     [AvaloniaFact]
-    public void The_tab_rule_keeps_the_brightness_and_the_animation_it_does_not_offer()
+    public void The_tab_rule_shows_the_brightness_and_the_animation_and_saves_them_untouched()
     {
         var rule = new MediaTabRule(
             MediaTabMode.Background, false, false, MediaSlideshow.Sequential, 8, MediaTransition.Zoom, 1500, -40);
         var window = new MediaTabRuleWindow("Fondos", rule);
         var closed = Open(window);
+
+        Assert.Equal(-40, Named<NumericField>(window, "BrightnessField").Value);
+        Assert.Equal((int)MediaTransition.Zoom, Named<ComboBox>(window, "TransitionCombo").SelectedIndex);
+        Assert.Equal("1,5", (Named<ComboBox>(window, "TransitionLengthCombo").SelectedItem as ComboBoxItem)?.Content);
         Named<CheckBox>(window, "MuteCheck").IsChecked = true;
 
         Hit(window, PhysicalKey.Enter);
@@ -270,12 +274,43 @@ public sealed partial class DialogKeyTests
     }
 
     [AvaloniaFact]
+    public void The_tab_rule_saves_a_new_brightness_animation_and_length()
+    {
+        var (window, closed) = TabRule();
+        Named<NumericField>(window, "BrightnessField").Value = 30;
+        Named<ComboBox>(window, "TransitionCombo").SelectedIndex = (int)MediaTransition.Slide;
+        var lengths = Named<ComboBox>(window, "TransitionLengthCombo");
+        lengths.SelectedItem = lengths.Items.OfType<ComboBoxItem>().Single(i => (int)i.Tag! == 2000);
+
+        Hit(window, PhysicalKey.Enter);
+
+        Assert.True(closed());
+        Assert.Equal(
+            new MediaTabRule(MediaTabMode.Foreground, true, false, MediaSlideshow.Random, 8, MediaTransition.Slide, 2000, 30),
+            window.Rule);
+    }
+
+    [AvaloniaFact]
+    public void A_cut_between_media_has_no_length_to_choose()
+    {
+        var (window, _) = TabRule();
+        var length = Named<StackPanel>(window, "TransitionLengthPanel");
+        Assert.True(length.IsEnabled);
+
+        Named<ComboBox>(window, "TransitionCombo").SelectedIndex = (int)MediaTransition.None;
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.False(length.IsEnabled);
+        window.Close();
+    }
+
+    [AvaloniaFact]
     public void The_tab_rule_turns_off_what_does_not_go_together()
     {
         var (window, _) = TabRule();
         var logo = Named<CheckBox>(window, "LogoCheck");
         var presentation = Named<CheckBox>(window, "PresentationCheck");
-        var seconds = Named<StackPanel>(window, "SecondsPanel");
+        var seconds = Named<StackPanel>(window, "SlideshowOptions");
 
         Assert.True(logo.IsEnabled);
         Assert.False(presentation.IsEnabled);

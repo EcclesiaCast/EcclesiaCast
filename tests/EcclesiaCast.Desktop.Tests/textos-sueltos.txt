@@ -48,7 +48,6 @@
 131	src/EcclesiaCast.Desktop/Views/MainWindow.axaml
 1	src/EcclesiaCast.Desktop/Views/MainWindow.axaml.cs
 67	src/EcclesiaCast.Desktop/Views/MediaInspectorWindow.axaml
-21	src/EcclesiaCast.Desktop/Views/MediaTabRuleWindow.axaml
 68	src/EcclesiaCast.Desktop/Views/NamePlateDesignerWindow.axaml
 1	src/EcclesiaCast.Desktop/Views/NoticeWindow.axaml
 1	src/EcclesiaCast.Desktop/Views/OutputWindow.cs

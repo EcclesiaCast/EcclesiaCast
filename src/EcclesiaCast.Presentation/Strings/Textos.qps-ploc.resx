@@ -1013,6 +1013,198 @@
   <data name="Medios.Configurar.TransmisionAyuda" xml:space="preserve">
     <value>[Ľãš ïmáĝëñëš ý vïđëõš đë ľã pëšţãñã šãľëñ ţãmƀïéñ ëñ ÕƁŠ ý vMïẋ çüãñđõ ëšţáñ šõľõš ëñ pãñţãľľã. Šïñ ţïľđãŕ, šë vëñ šóľõ ëñ ëľ pŕõýëçţõŕ. Ëš ľã mïšmã çãšïľľã «📡 ëñ ţŕãñšmïšïóñ» đë ãŕŕïƀã đë Mëđïõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Temas.Transicion.Entrada" xml:space="preserve">
+    <value>[Ëñţŕãđã ~~~]</value>
+  </data>
+  <data name="Temas.Transicion.EntradaNombre" xml:space="preserve">
+    <value>[Ëñţŕãđã: çómõ ~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.EntradaAyuda" xml:space="preserve">
+    <value>[Çómõ ãpãŕëçë ľã ľëţŕã çüãñđõ ñõ ĥãƀíã ñãđã ëšçŕïţõ: ãľ ëmpëžãŕ, õ ãľ võľvëŕ đë Çľëãŕ, Ɓľãçķ õ Ľõĝõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.EntradaDuraNombre" xml:space="preserve">
+    <value>[Ëñţŕãđã: çüáñţõ đüŕã ~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.Cambio" xml:space="preserve">
+    <value>[Ëñţŕë đïãpõšïţïvãš ~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.CambioNombre" xml:space="preserve">
+    <value>[Ëñţŕë đïãpõšïţïvãš: çómõ ~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.CambioAyuda" xml:space="preserve">
+    <value>[Çómõ pãšã đë üñ vëŕšíçüľõ (õ üñã pãŕţë đë ľã çãñçïóñ) ãľ šïĝüïëñţë ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.CambioDuraNombre" xml:space="preserve">
+    <value>[Ëñţŕë đïãpõšïţïvãš: çüáñţõ đüŕã ~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.Salida" xml:space="preserve">
+    <value>[Šãľïđã ~~]</value>
+  </data>
+  <data name="Temas.Transicion.SalidaNombre" xml:space="preserve">
+    <value>[Šãľïđã: çómõ ~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.SalidaAyuda" xml:space="preserve">
+    <value>[Çómõ šë vã ľã ľëţŕã çüãñđõ ñõ ľã šïĝüë õţŕã ïĝüãľ: çõñ Çľëãŕ õ Ľõĝõ, õ ãľ pãšãŕ ëñţŕë ľã Ɓïƀľïã ý ľãš çãñçïõñëš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.SalidaDuraNombre" xml:space="preserve">
+    <value>[Šãľïđã: çüáñţõ đüŕã ~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.DuraAyuda" xml:space="preserve">
+    <value>[Çüáñţõ đüŕã, ëñ šëĝüñđõš. 0,28 ëš ëľ füñđïđõ đë šïëmpŕë; máš đë 0,5 šë šïëñţë ľëñţõ ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.Segundos" xml:space="preserve">
+    <value>[šëĝüñđõš ~~~]</value>
+  </data>
+  <data name="Temas.Transicion.Corte" xml:space="preserve">
+    <value>[Šïñ ţŕãñšïçïóñ (çõŕţë) ~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.Fundido" xml:space="preserve">
+    <value>[Füñđïđõ ~~~]</value>
+  </data>
+  <data name="Temas.Transicion.EntraDerecha" xml:space="preserve">
+    <value>[Đë çõšţãđõ (ëñţŕã põŕ ľã đëŕëçĥã) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.EntraAbajo" xml:space="preserve">
+    <value>[Ĥãçïã ãŕŕïƀã (ëñţŕã põŕ ãƀãjõ) ~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.SeAcomoda" xml:space="preserve">
+    <value>[Šë ãçõmõđã (žõõm) ~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.PasaCostado" xml:space="preserve">
+    <value>[Đë çõšţãđõ (đë đëŕëçĥã ã ïžqüïëŕđã) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.PasaArriba" xml:space="preserve">
+    <value>[Ĥãçïã ãŕŕïƀã (đë ãƀãjõ ĥãçïã ãŕŕïƀã) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.SaleIzquierda" xml:space="preserve">
+    <value>[Đë çõšţãđõ (šãľë põŕ ľã ïžqüïëŕđã) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.SaleArriba" xml:space="preserve">
+    <value>[Ĥãçïã ãŕŕïƀã (šãľë põŕ ãŕŕïƀã) ~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.SeAchica" xml:space="preserve">
+    <value>[Šë ãçĥïçã (žõõm) ~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.VerEjemplo" xml:space="preserve">
+    <value>[▶ Vëŕ ëjëmpľõ ~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.VerEjemploAyuda" xml:space="preserve">
+    <value>[Müëšţŕã ëñ ľã vïšţã pŕëvïã ľã ëñţŕãđã, ëľ çãmƀïõ ý ľã šãľïđã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Transicion.CortaEsMejor" xml:space="preserve">
+    <value>[Çõŕţã ëš mëjõŕ: üñã ţŕãñšïçïóñ ľëñţã ĥãçë qüë ľã ĝëñţë ľľëĝüë ţãŕđë ã ľã ľëţŕã. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.DondeVa" xml:space="preserve">
+    <value>[🖼  Đóñđë vã ~~~~]</value>
+  </data>
+  <data name="Medios.Regla.ComoDigaCadaMedio" xml:space="preserve">
+    <value>[Çõmõ đïĝã çãđã mëđïõ ~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.ComoDigaCadaMedioAyuda" xml:space="preserve">
+    <value>[Çãđã ïmãĝëñ õ vïđëõ üšã ľõ qüë đïçë ëñ šüš Pŕõpïëđãđëš (fõñđõ õ pŕïmëŕ pľãñõ). ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.TodoFondo" xml:space="preserve">
+    <value>[Ţõđõ vã çõmõ fõñđõ ~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.TodoFondoAyuda" xml:space="preserve">
+    <value>[Šë vë đëţŕáš đë ľã ľëţŕã, ý ãľ çãmƀïãŕ đë đïãpõšïţïvã šïĝüë. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.TodoPrimerPlano" xml:space="preserve">
+    <value>[Ţõđõ vã ëñ pŕïmëŕ pľãñõ ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.TodoPrimerPlanoAyuda" xml:space="preserve">
+    <value>[Õçüpã ţõđã ľã pãñţãľľã ý ţãpã ľã ľëţŕã (ãñüñçïõš, vïđëõš đë pŕëšëñţãçïóñ). ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.Logo" xml:space="preserve">
+    <value>[Ãľ ţëŕmïñãŕ, mõšţŕãŕ ëľ ľõĝõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.LogoAyuda" xml:space="preserve">
+    <value>[Šóľõ ëñ pŕïmëŕ pľãñõ. Ľõš vïđëõš, ãľ ţëŕmïñãŕ; ľãš ïmáĝëñëš, pãšãđõš ľõš šëĝüñđõš đë šüš Pŕõpïëđãđëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.SonidoYTransmision" xml:space="preserve">
+    <value>[🔊  Šõñïđõ ý ţŕãñšmïšïóñ ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.Silenciar" xml:space="preserve">
+    <value>[🔇 Šïľëñçïãŕ ľõš mëđïõš đë ľã pëšţãñã ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.SilenciarAyuda" xml:space="preserve">
+    <value>[Ľõš vïđëõš šë pŕõýëçţãñ šïñ šõñïđõ, ãüñqüë ëñ šüš Pŕõpïëđãđëš ľõ ţëñĝãñ pŕëñđïđõ. Ľã pëšţãñã ľõ müëšţŕã çõñ üñ 🔇. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.Brillo" xml:space="preserve">
+    <value>[☀  Ɓŕïľľõ đë šüš mëđïõš ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.BrilloNombre" xml:space="preserve">
+    <value>[Ɓŕïľľõ đë ţõđõš ľõš mëđïõš đë ľã pëšţãñã ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.BrilloAyuda" xml:space="preserve">
+    <value>[Mëñõš đë 0 ľõš õšçüŕëçë ý máš đë 0 ľõš ãçľãŕã, pãŕã qüë ŕëšãľţë ľã ľëţŕã (põŕ ëjëmpľõ −30 pãŕã ľõš fõñđõš). 0 = çõmõ šõñ. Ţãmƀïéñ šë çãmƀïã ëñ vïvõ çõñ «Ɓŕïľľõ», ãƀãjõ đë Mëđïõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.Carrusel" xml:space="preserve">
+    <value>[▶  Çãŕŕüšëľ: pãšãŕ ľõš mëđïõš šõľõš ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.CarruselAyuda" xml:space="preserve">
+    <value>[Çõñ üñ çľïç ëñ üñ mëđïõ, ľã pëšţãñã pãšã šõľã šüš ïmáĝëñëš ý vïđëõš, üñõ ţŕãš õţŕõ, ĥãšţã qüë ëľïjãš õţŕã çõšã õ ãpãĝüëš ľã šãľïđã. Ľã pëšţãñã ľõ müëšţŕã çõñ üñ ▶. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.UnoPorClic" xml:space="preserve">
+    <value>[Ñõ, üñõ põŕ çľïç ~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.EnOrden" xml:space="preserve">
+    <value>[Ší, ëñ õŕđëñ ~~~~]</value>
+  </data>
+  <data name="Medios.Regla.AlAzar" xml:space="preserve">
+    <value>[Ší, ãľ ãžãŕ (šïñ ŕëpëţïŕ ĥãšţã qüë šãľĝãñ ţõđõš) ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.CadaImagenDura" xml:space="preserve">
+    <value>[Çãđã ïmãĝëñ đüŕã ~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.Segundos" xml:space="preserve">
+    <value>[šëĝüñđõš ~~~]</value>
+  </data>
+  <data name="Medios.Regla.SegundosNombre" xml:space="preserve">
+    <value>[Šëĝüñđõš qüë đüŕã çãđã ïmãĝëñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.SegundosAyuda" xml:space="preserve">
+    <value>[Ľõš vïđëõš šïĝüëñ ĥãšţã qüë ţëŕmïñãñ. Šï üñã ïmãĝëñ ţïëñë šüš pŕõpïõš šëĝüñđõš ëñ Pŕõpïëđãđëš, üšã ëšõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.Animacion" xml:space="preserve">
+    <value>[Ãñïmãçïóñ ëñţŕë üñõ ý õţŕõ ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.AnimacionNinguna" xml:space="preserve">
+    <value>[Ñïñĝüñã (çõŕţë) ~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.AnimacionFundido" xml:space="preserve">
+    <value>[Füñđïđõ ~~~]</value>
+  </data>
+  <data name="Medios.Regla.AnimacionDeslizar" xml:space="preserve">
+    <value>[Đëšľïžãŕ ~~~]</value>
+  </data>
+  <data name="Medios.Regla.AnimacionAcercar" xml:space="preserve">
+    <value>[Ãçëŕçãŕ šüãvë ~~~~]</value>
+  </data>
+  <data name="Medios.Regla.AnimacionDura" xml:space="preserve">
+    <value>[Ľã ãñïmãçïóñ đüŕã ~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.AnimacionDuraNombre" xml:space="preserve">
+    <value>[Çüáñţõ đüŕã ľã ãñïmãçïóñ ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.AnimacionAyuda" xml:space="preserve">
+    <value>[Çõñ «ƀãjõ ŕëñđïmïëñţõ» pŕëñđïđõ ëš üñ çõŕţë. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.Presentacion" xml:space="preserve">
+    <value>[📑  Pŕëšëñţãçïóñ ~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.UsarComoPresentacion" xml:space="preserve">
+    <value>[Üšãŕ çõmõ pŕëšëñţãçïóñ ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.PresentacionAyuda" xml:space="preserve">
+    <value>[Ľãš ïmáĝëñëš ý vïđëõš šë ãƀŕëñ ëñ ëľ çüãđŕõ çëñţŕãľ, üñõ põŕ páĝïñã, çõmõ üñã çãñçïóñ: üñ çľïç ëñ üñã ţãŕjëţã ľã pŕõýëçţã ý ľãš fľëçĥãš pãšãñ đë páĝïñã. Vã ƀïëñ çõñ üñ PĐF õ üñã pŕëšëñţãçïóñ ïmpõŕţãđõš. Ñõ šë çõmƀïñã çõñ ëľ çãŕŕüšëľ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.Guardar" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ~~~]</value>
+  </data>
+  <data name="Medios.Regla.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
   <data name="Transmision.Salida.QueSale" xml:space="preserve">
     <value>[Qüé šãľë ëñ ëšţã đïŕëççïóñ ~~~~~~~~]</value>
   </data>

@@ -1,84 +1,167 @@
+<!--
+  Configurar una pestaña de medios: App/Views/MediaTabRuleWindow.xaml (tanda P
+  de la 1.6.1), portada en la tanda 28j con el brillo y la animación del
+  carrusel. Dos columnas de secciones para que entre sin desplazar en una
+  pantalla chica: a la izquierda lo que vale para cada medio que se pone
+  (dónde va, sonido y transmisión, brillo); a la derecha cómo se pasan los
+  medios (carrusel o presentación). Qué va con qué está en MediaTabRuleForm.
+-->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         x:Class="EcclesiaCast.Desktop.Views.MediaTabRuleWindow"
-        Width="440" SizeToContent="Height"
+        Width="880" SizeToContent="Height"
         CanResize="False"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
     <Window.Styles>
         <Style Selector="RadioButton">
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Margin" Value="0,12,0,0"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
             <Setter Property="MinHeight" Value="0"/>
         </Style>
-        <Style Selector="RadioButton.show">
-            <Setter Property="Margin" Value="22,4,0,0"/>
-        </Style>
         <Style Selector="CheckBox">
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
             <Setter Property="MinHeight" Value="0"/>
         </Style>
         <Style Selector="TextBlock.hint">
             <Setter Property="FontSize" Value="11"/>
-            <Setter Property="Foreground" Value="{StaticResource FaintBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="22,2,0,0"/>
+            <Setter Property="Margin" Value="22,1,0,0"/>
+        </Style>
+        <!-- Un recuadro por sección -->
+        <Style Selector="Border.section">
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12,8,12,10"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="TextBlock.field">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
     </Window.Styles>
-    <StackPanel Margin="20">
-        <TextBlock Name="Heading" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="18,14,18,16">
+        <TextBlock Name="Heading" FontSize="14" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
+                   Margin="0,0,0,12"/>
 
-        <RadioButton Name="PerItemRadio" Content="Como diga cada medio" GroupName="mode"/>
-        <TextBlock Classes="hint"
-                   Text="Cada imagen o video usa lo que dice en sus Propiedades (fondo o primer plano)."/>
+        <Grid ColumnDefinitions="*,14,*">
+            <!-- ── Izquierda: lo que vale para cada medio ── -->
+            <StackPanel Grid.Column="0">
+                <Border Classes="section">
+                    <StackPanel>
+                        <TextBlock Classes="title" Text="{t:T Medios.Regla.DondeVa}"/>
 
-        <RadioButton Name="BackgroundRadio" Content="Todo va como fondo" GroupName="mode"/>
-        <TextBlock Classes="hint"
-                   Text="Se ve detrás de la letra, y al cambiar de diapositiva sigue."/>
+                        <RadioButton Name="PerItemRadio" Content="{t:T Medios.Regla.ComoDigaCadaMedio}" GroupName="mode"/>
+                        <TextBlock Classes="hint" Text="{t:T Medios.Regla.ComoDigaCadaMedioAyuda}"/>
 
-        <RadioButton Name="ForegroundRadio" Content="Todo va en primer plano" GroupName="mode"/>
-        <TextBlock Classes="hint"
-                   Text="Ocupa toda la pantalla y tapa la letra (anuncios, videos de presentación)."/>
+                        <RadioButton Name="BackgroundRadio" Content="{t:T Medios.Regla.TodoFondo}" GroupName="mode"/>
+                        <TextBlock Classes="hint" Text="{t:T Medios.Regla.TodoFondoAyuda}"/>
 
-        <CheckBox Name="LogoCheck" Content="Al terminar, mostrar el logo" Margin="22,10,0,0"/>
-        <TextBlock Classes="hint"
-                   Text="Los videos terminan en el logo. Las imágenes, pasados los segundos que tengan puestos en sus Propiedades; si no tienen, se quedan hasta que cambies."/>
+                        <RadioButton Name="ForegroundRadio" Content="{t:T Medios.Regla.TodoPrimerPlano}" GroupName="mode"/>
+                        <TextBlock Classes="hint" Text="{t:T Medios.Regla.TodoPrimerPlanoAyuda}"/>
 
-        <CheckBox Name="MuteCheck" Content="Silenciar todos los medios de esta pestaña" Margin="22,14,0,0"/>
-        <!-- The 🔇 drawn; on one line so no space slips in between -->
-        <TextBlock Classes="hint"><Run Text="Los videos de esta pestaña se proyectan sin sonido, aunque en sus Propiedades lo tengan prendido. Se nota en la pestaña con un "/><InlineUIContainer BaselineAlignment="Center"><PathIcon Data="{StaticResource MutedSign}" Width="11" Height="11"/></InlineUIContainer><Run Text="."/></TextBlock>
+                        <CheckBox Name="LogoCheck" Content="{t:T Medios.Regla.Logo}" Margin="22,6,0,0" FontSize="12"/>
+                        <TextBlock Classes="hint" Margin="44,1,0,0" Text="{t:T Medios.Regla.LogoAyuda}"/>
+                    </StackPanel>
+                </Border>
 
-        <CheckBox Name="StreamCheck" Content="{t:T Medios.Configurar.Transmision}" Margin="22,14,0,0"/>
-        <TextBlock Classes="hint" Text="{t:T Medios.Configurar.TransmisionAyuda}"/>
+                <Border Classes="section">
+                    <StackPanel>
+                        <TextBlock Classes="title" Text="{t:T Medios.Regla.SonidoYTransmision}"/>
 
-        <TextBlock Text="Pasar los medios solos" Margin="0,18,0,0" FontSize="13"/>
-        <RadioButton Name="ShowOffRadio" Classes="show" Content="No, uno por clic" GroupName="show"
-                     Margin="22,6,0,0"/>
-        <RadioButton Name="ShowSequentialRadio" Classes="show" Content="En orden, de forma continua" GroupName="show"/>
-        <RadioButton Name="ShowRandomRadio" Classes="show" Content="Al azar, sin repetir hasta que salgan todos" GroupName="show"/>
-        <StackPanel Name="SecondsPanel" Orientation="Horizontal" Margin="22,8,0,0">
-            <TextBlock Text="Cada imagen dura" FontSize="12" VerticalAlignment="Center"/>
-            <TextBox Name="SecondsBox" Width="52" MinWidth="0" Margin="8,0" Padding="4,2" HorizontalContentAlignment="Center"/>
-            <TextBlock Text="segundos" FontSize="12" VerticalAlignment="Center"/>
-        </StackPanel>
-        <TextBlock Classes="hint"
-                   Text="Hacé clic en un medio para empezar: los videos siguen hasta que terminan y las imágenes pasan solas. Si una imagen tiene sus propios segundos en Propiedades, usa esos. Termina al elegir otra cosa o al sacar el fondo."/>
+                        <CheckBox Name="MuteCheck" Content="{t:T Medios.Regla.Silenciar}"/>
+                        <TextBlock Classes="hint" Text="{t:T Medios.Regla.SilenciarAyuda}"/>
 
-        <CheckBox Name="PresentationCheck" Margin="0,16,0,0" FontSize="13">
-            <StackPanel Orientation="Horizontal">
-                <PathIcon Data="{StaticResource PresentationSign}" Width="13" Height="13" VerticalAlignment="Center"/>
-                <TextBlock Text="Usar como presentación" Margin="4,0,0,0"/>
+                        <CheckBox Name="StreamCheck" Content="{t:T Medios.Configurar.Transmision}"/>
+                        <TextBlock Classes="hint" Text="{t:T Medios.Configurar.TransmisionAyuda}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="section" Margin="0">
+                    <StackPanel>
+                        <DockPanel>
+                            <controls:NumericField Name="BrightnessField" DockPanel.Dock="Right"
+                                                   Minimum="-100" Maximum="100" Step="10" Decimals="0"
+                                                   AutomationProperties.Name="{t:T Medios.Regla.BrilloNombre}"/>
+                            <TextBlock Classes="title" Text="{t:T Medios.Regla.Brillo}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock Classes="hint" Margin="0,4,0,0" Text="{t:T Medios.Regla.BrilloAyuda}"/>
+                    </StackPanel>
+                </Border>
             </StackPanel>
-        </CheckBox>
-        <TextBlock Classes="hint"
-                   Text="Las imágenes y los videos de la pestaña se abren en el cuadro central, uno por página, como una canción: un clic en una tarjeta la proyecta y las flechas pasan de página. Va bien con un PDF o una presentación importados."/>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-            <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" IsDefault="True"
-                    Click="Save_Click" Padding="20,8"/>
-            <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True"
-                    Click="Cancel_Click" Padding="20,8" Margin="8,0,0,0"/>
+            <!-- ── Derecha: cómo se pasan los medios ── -->
+            <StackPanel Grid.Column="2">
+                <Border Classes="section">
+                    <StackPanel>
+                        <TextBlock Classes="title" Text="{t:T Medios.Regla.Carrusel}"/>
+                        <TextBlock Classes="hint" Margin="0,2,0,0" Text="{t:T Medios.Regla.CarruselAyuda}"/>
+                        <RadioButton Name="ShowOffRadio" Content="{t:T Medios.Regla.UnoPorClic}" GroupName="show"/>
+                        <RadioButton Name="ShowSequentialRadio" Content="{t:T Medios.Regla.EnOrden}" GroupName="show"
+                                     Margin="0,5,0,0"/>
+                        <RadioButton Name="ShowRandomRadio" Content="{t:T Medios.Regla.AlAzar}" GroupName="show"
+                                     Margin="0,5,0,0"/>
+
+                        <StackPanel Name="SlideshowOptions" Margin="22,0,0,0">
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <TextBlock Classes="field" Text="{t:T Medios.Regla.CadaImagenDura}"/>
+                                <TextBox Name="SecondsBox" Width="52" MinWidth="0" Margin="8,0" Padding="4,2"
+                                         HorizontalContentAlignment="Center"
+                                         AutomationProperties.Name="{t:T Medios.Regla.SegundosNombre}"/>
+                                <TextBlock Classes="field" Text="{t:T Medios.Regla.Segundos}"/>
+                            </StackPanel>
+                            <TextBlock Classes="hint" Margin="0,1,0,0" Text="{t:T Medios.Regla.SegundosAyuda}"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <TextBlock Classes="field" Text="{t:T Medios.Regla.Animacion}"/>
+                                <ComboBox Name="TransitionCombo" Width="130" Margin="8,0,0,0"
+                                          AutomationProperties.Name="{t:T Medios.Regla.Animacion}">
+                                    <ComboBoxItem Content="{t:T Medios.Regla.AnimacionNinguna}"/>
+                                    <ComboBoxItem Content="{t:T Medios.Regla.AnimacionFundido}"/>
+                                    <ComboBoxItem Content="{t:T Medios.Regla.AnimacionDeslizar}"/>
+                                    <ComboBoxItem Content="{t:T Medios.Regla.AnimacionAcercar}"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Name="TransitionLengthPanel" Orientation="Horizontal" Margin="0,6,0,0">
+                                <TextBlock Classes="field" Text="{t:T Medios.Regla.AnimacionDura}"/>
+                                <ComboBox Name="TransitionLengthCombo" Width="80" Margin="8,0,0,0"
+                                          AutomationProperties.Name="{t:T Medios.Regla.AnimacionDuraNombre}"/>
+                                <TextBlock Classes="field" Text="{t:T Medios.Regla.Segundos}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Classes="hint" Margin="0,1,0,0" Text="{t:T Medios.Regla.AnimacionAyuda}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="section" Margin="0">
+                    <StackPanel>
+                        <TextBlock Classes="title" Text="{t:T Medios.Regla.Presentacion}"/>
+                        <CheckBox Name="PresentationCheck" Content="{t:T Medios.Regla.UsarComoPresentacion}"/>
+                        <TextBlock Classes="hint" Text="{t:T Medios.Regla.PresentacionAyuda}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Name="SaveButton" Content="{t:T Medios.Regla.Guardar}" Theme="{StaticResource AccentButton}"
+                    IsDefault="True" Click="Save_Click" Padding="20,8"/>
+            <Button Name="CancelButton" Content="{t:T Medios.Regla.Cancelar}" Theme="{StaticResource DarkButton}"
+                    IsCancel="True" Click="Cancel_Click" Padding="20,8" Margin="8,0,0,0"/>
         </StackPanel>
     </StackPanel>
+    </ScrollViewer>
 </Window>

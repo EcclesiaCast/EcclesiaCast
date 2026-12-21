@@ -1342,6 +1342,213 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Medios.Configurar.TransmisionAyuda" xml:space="preserve">
     <value>Las imágenes y videos de la pestaña salen también en OBS y vMix cuando están solos en pantalla. Sin tildar, se ven sólo en el proyector. Es la misma casilla «📡 en transmisión» de arriba de Medios.</value>
   </data>
+  <data name="Temas.Transicion.Entrada" xml:space="preserve">
+    <value>Entrada</value>
+    <comment>Themes window, section «Transición»: title of the entrance of the words.</comment>
+  </data>
+  <data name="Temas.Transicion.EntradaNombre" xml:space="preserve">
+    <value>Entrada: cómo</value>
+  </data>
+  <data name="Temas.Transicion.EntradaAyuda" xml:space="preserve">
+    <value>Cómo aparece la letra cuando no había nada escrito: al empezar, o al volver de Clear, Black o Logo</value>
+  </data>
+  <data name="Temas.Transicion.EntradaDuraNombre" xml:space="preserve">
+    <value>Entrada: cuánto dura</value>
+  </data>
+  <data name="Temas.Transicion.Cambio" xml:space="preserve">
+    <value>Entre diapositivas</value>
+    <comment>Title of the change from one slide to the next.</comment>
+  </data>
+  <data name="Temas.Transicion.CambioNombre" xml:space="preserve">
+    <value>Entre diapositivas: cómo</value>
+  </data>
+  <data name="Temas.Transicion.CambioAyuda" xml:space="preserve">
+    <value>Cómo pasa de un versículo (o una parte de la canción) al siguiente</value>
+  </data>
+  <data name="Temas.Transicion.CambioDuraNombre" xml:space="preserve">
+    <value>Entre diapositivas: cuánto dura</value>
+  </data>
+  <data name="Temas.Transicion.Salida" xml:space="preserve">
+    <value>Salida</value>
+    <comment>Title of the exit of the words.</comment>
+  </data>
+  <data name="Temas.Transicion.SalidaNombre" xml:space="preserve">
+    <value>Salida: cómo</value>
+  </data>
+  <data name="Temas.Transicion.SalidaAyuda" xml:space="preserve">
+    <value>Cómo se va la letra cuando no la sigue otra igual: con Clear o Logo, o al pasar entre la Biblia y las canciones</value>
+  </data>
+  <data name="Temas.Transicion.SalidaDuraNombre" xml:space="preserve">
+    <value>Salida: cuánto dura</value>
+  </data>
+  <data name="Temas.Transicion.DuraAyuda" xml:space="preserve">
+    <value>Cuánto dura, en segundos. 0,28 es el fundido de siempre; más de 0,5 se siente lento</value>
+  </data>
+  <data name="Temas.Transicion.Segundos" xml:space="preserve">
+    <value>segundos</value>
+  </data>
+  <data name="Temas.Transicion.Corte" xml:space="preserve">
+    <value>Sin transición (corte)</value>
+  </data>
+  <data name="Temas.Transicion.Fundido" xml:space="preserve">
+    <value>Fundido</value>
+  </data>
+  <data name="Temas.Transicion.EntraDerecha" xml:space="preserve">
+    <value>De costado (entra por la derecha)</value>
+  </data>
+  <data name="Temas.Transicion.EntraAbajo" xml:space="preserve">
+    <value>Hacia arriba (entra por abajo)</value>
+  </data>
+  <data name="Temas.Transicion.SeAcomoda" xml:space="preserve">
+    <value>Se acomoda (zoom)</value>
+  </data>
+  <data name="Temas.Transicion.PasaCostado" xml:space="preserve">
+    <value>De costado (de derecha a izquierda)</value>
+  </data>
+  <data name="Temas.Transicion.PasaArriba" xml:space="preserve">
+    <value>Hacia arriba (de abajo hacia arriba)</value>
+  </data>
+  <data name="Temas.Transicion.SaleIzquierda" xml:space="preserve">
+    <value>De costado (sale por la izquierda)</value>
+  </data>
+  <data name="Temas.Transicion.SaleArriba" xml:space="preserve">
+    <value>Hacia arriba (sale por arriba)</value>
+  </data>
+  <data name="Temas.Transicion.SeAchica" xml:space="preserve">
+    <value>Se achica (zoom)</value>
+  </data>
+  <data name="Temas.Transicion.VerEjemplo" xml:space="preserve">
+    <value>▶ Ver ejemplo</value>
+  </data>
+  <data name="Temas.Transicion.VerEjemploAyuda" xml:space="preserve">
+    <value>Muestra en la vista previa la entrada, el cambio y la salida</value>
+  </data>
+  <data name="Temas.Transicion.CortaEsMejor" xml:space="preserve">
+    <value>Corta es mejor: una transición lenta hace que la gente llegue tarde a la letra.</value>
+  </data>
+  <data name="Medios.Regla.DondeVa" xml:space="preserve">
+    <value>🖼  Dónde va</value>
+    <comment>Window «Configurar» of a media tab: title of the section about where its media go.</comment>
+  </data>
+  <data name="Medios.Regla.ComoDigaCadaMedio" xml:space="preserve">
+    <value>Como diga cada medio</value>
+  </data>
+  <data name="Medios.Regla.ComoDigaCadaMedioAyuda" xml:space="preserve">
+    <value>Cada imagen o video usa lo que dice en sus Propiedades (fondo o primer plano).</value>
+  </data>
+  <data name="Medios.Regla.TodoFondo" xml:space="preserve">
+    <value>Todo va como fondo</value>
+  </data>
+  <data name="Medios.Regla.TodoFondoAyuda" xml:space="preserve">
+    <value>Se ve detrás de la letra, y al cambiar de diapositiva sigue.</value>
+  </data>
+  <data name="Medios.Regla.TodoPrimerPlano" xml:space="preserve">
+    <value>Todo va en primer plano</value>
+  </data>
+  <data name="Medios.Regla.TodoPrimerPlanoAyuda" xml:space="preserve">
+    <value>Ocupa toda la pantalla y tapa la letra (anuncios, videos de presentación).</value>
+  </data>
+  <data name="Medios.Regla.Logo" xml:space="preserve">
+    <value>Al terminar, mostrar el logo</value>
+  </data>
+  <data name="Medios.Regla.LogoAyuda" xml:space="preserve">
+    <value>Sólo en primer plano. Los videos, al terminar; las imágenes, pasados los segundos de sus Propiedades.</value>
+  </data>
+  <data name="Medios.Regla.SonidoYTransmision" xml:space="preserve">
+    <value>🔊  Sonido y transmisión</value>
+    <comment>Title of the section about sound and the stream.</comment>
+  </data>
+  <data name="Medios.Regla.Silenciar" xml:space="preserve">
+    <value>🔇 Silenciar los medios de la pestaña</value>
+  </data>
+  <data name="Medios.Regla.SilenciarAyuda" xml:space="preserve">
+    <value>Los videos se proyectan sin sonido, aunque en sus Propiedades lo tengan prendido. La pestaña lo muestra con un 🔇.</value>
+  </data>
+  <data name="Medios.Regla.Brillo" xml:space="preserve">
+    <value>☀  Brillo de sus medios</value>
+    <comment>Title of the section about the brightness of the tab's media.</comment>
+  </data>
+  <data name="Medios.Regla.BrilloNombre" xml:space="preserve">
+    <value>Brillo de todos los medios de la pestaña</value>
+    <comment>Accessible name of the brightness field.</comment>
+  </data>
+  <data name="Medios.Regla.BrilloAyuda" xml:space="preserve">
+    <value>Menos de 0 los oscurece y más de 0 los aclara, para que resalte la letra (por ejemplo −30 para los fondos). 0 = como son. También se cambia en vivo con «Brillo», abajo de Medios.</value>
+  </data>
+  <data name="Medios.Regla.Carrusel" xml:space="preserve">
+    <value>▶  Carrusel: pasar los medios solos</value>
+    <comment>Title of the section about the slideshow.</comment>
+  </data>
+  <data name="Medios.Regla.CarruselAyuda" xml:space="preserve">
+    <value>Con un clic en un medio, la pestaña pasa sola sus imágenes y videos, uno tras otro, hasta que elijas otra cosa o apagues la salida. La pestaña lo muestra con un ▶.</value>
+  </data>
+  <data name="Medios.Regla.UnoPorClic" xml:space="preserve">
+    <value>No, uno por clic</value>
+  </data>
+  <data name="Medios.Regla.EnOrden" xml:space="preserve">
+    <value>Sí, en orden</value>
+  </data>
+  <data name="Medios.Regla.AlAzar" xml:space="preserve">
+    <value>Sí, al azar (sin repetir hasta que salgan todos)</value>
+  </data>
+  <data name="Medios.Regla.CadaImagenDura" xml:space="preserve">
+    <value>Cada imagen dura</value>
+    <comment>Before the box with the seconds: «Cada imagen dura [10] segundos».</comment>
+  </data>
+  <data name="Medios.Regla.Segundos" xml:space="preserve">
+    <value>segundos</value>
+    <comment>After the box with the seconds.</comment>
+  </data>
+  <data name="Medios.Regla.SegundosNombre" xml:space="preserve">
+    <value>Segundos que dura cada imagen</value>
+    <comment>Accessible name of the box with the seconds.</comment>
+  </data>
+  <data name="Medios.Regla.SegundosAyuda" xml:space="preserve">
+    <value>Los videos siguen hasta que terminan. Si una imagen tiene sus propios segundos en Propiedades, usa esos.</value>
+  </data>
+  <data name="Medios.Regla.Animacion" xml:space="preserve">
+    <value>Animación entre uno y otro</value>
+    <comment>Label (and accessible name) of the list of animations between two media of the slideshow.</comment>
+  </data>
+  <data name="Medios.Regla.AnimacionNinguna" xml:space="preserve">
+    <value>Ninguna (corte)</value>
+  </data>
+  <data name="Medios.Regla.AnimacionFundido" xml:space="preserve">
+    <value>Fundido</value>
+  </data>
+  <data name="Medios.Regla.AnimacionDeslizar" xml:space="preserve">
+    <value>Deslizar</value>
+  </data>
+  <data name="Medios.Regla.AnimacionAcercar" xml:space="preserve">
+    <value>Acercar suave</value>
+  </data>
+  <data name="Medios.Regla.AnimacionDura" xml:space="preserve">
+    <value>La animación dura</value>
+    <comment>Before the list of lengths: «La animación dura [0,8] segundos».</comment>
+  </data>
+  <data name="Medios.Regla.AnimacionDuraNombre" xml:space="preserve">
+    <value>Cuánto dura la animación</value>
+    <comment>Accessible name of the list of lengths.</comment>
+  </data>
+  <data name="Medios.Regla.AnimacionAyuda" xml:space="preserve">
+    <value>Con «bajo rendimiento» prendido es un corte.</value>
+  </data>
+  <data name="Medios.Regla.Presentacion" xml:space="preserve">
+    <value>📑  Presentación</value>
+    <comment>Title of the section about using the tab as a presentation.</comment>
+  </data>
+  <data name="Medios.Regla.UsarComoPresentacion" xml:space="preserve">
+    <value>Usar como presentación</value>
+  </data>
+  <data name="Medios.Regla.PresentacionAyuda" xml:space="preserve">
+    <value>Las imágenes y videos se abren en el cuadro central, uno por página, como una canción: un clic en una tarjeta la proyecta y las flechas pasan de página. Va bien con un PDF o una presentación importados. No se combina con el carrusel.</value>
+  </data>
+  <data name="Medios.Regla.Guardar" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Medios.Regla.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
   <data name="Transmision.Salida.QueSale" xml:space="preserve">
     <value>Qué sale en esta dirección</value>
   </data>

@@ -38,9 +38,11 @@ internal static class DesignScreens
         yield return ("medio-imagen", () => Inspector(DesignSamples.Image()), 820);
         yield return ("medio-video", () => Inspector(DesignSamples.Video()), 820);
 
-        yield return ("pestana-regla", () => TakeAuto(new MediaTabRuleWindow("Fondos", MediaTabRule.Default)), 440);
+        yield return ("pestana-regla", () => TakeAuto(new MediaTabRuleWindow("Fondos", MediaTabRule.Default)), 880);
         yield return ("pestana-regla-pasar", () => TakeAuto(new MediaTabRuleWindow(
-            "Anuncios", new MediaTabRule(MediaTabMode.Foreground, true, false, MediaSlideshow.Random, 8))), 440);
+            "Anuncios", new MediaTabRule(MediaTabMode.Foreground, true, false, MediaSlideshow.Random, 8))), 880);
+        yield return ("pestana-regla-carrusel", () => TakeAuto(new MediaTabRuleWindow(
+            "Carrusel", DesignSamples.CarouselRule)), 880);
 
         yield return ("logos-imagen", () => Logos(textFirst: false), 900);
         yield return ("logos-texto", () => Logos(textFirst: true), 900);

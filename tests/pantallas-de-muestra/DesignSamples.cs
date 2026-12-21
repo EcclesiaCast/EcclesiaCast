@@ -20,6 +20,13 @@ internal static class DesignSamples
 {
     public const string PickedColor = "#2F63C9";
 
+    /// <summary>
+    /// Batch 28j: a carrusel of announcements that slides from one to the next
+    /// in a second and a half, with its media a little darker.
+    /// </summary>
+    public static MediaTabRule CarouselRule { get; } = new(
+        MediaTabMode.Foreground, false, false, MediaSlideshow.Sequential, 12, MediaTransition.Slide, 1500, -30);
+
     /// <summary>The settings with the colours «usados hace poco».</summary>
     public static ISettingsStore SettingsWithRecentColors()
     {
