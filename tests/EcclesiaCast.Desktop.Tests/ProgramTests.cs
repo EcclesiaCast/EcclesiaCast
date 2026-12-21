@@ -246,6 +246,10 @@ public sealed class ProgramTests
         {
             Services.GetService<MainViewModel>()?.StopRemote();
             Services.Dispose();
+            // The mode for slow computers is one for the whole process: a test
+            // that turned it on would leave the tests after it without blur or
+            // fades (the pictures of the bench changed with the order).
+            PerformanceMode.Set(false);
             PlatformServices.Video = _videoBefore;
             PlatformServices.Notices = _noticesBefore;
             Environment.SetEnvironmentVariable(Variable, _variableBefore);

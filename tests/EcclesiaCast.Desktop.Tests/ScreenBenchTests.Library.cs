@@ -3,6 +3,7 @@ using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Desktop.Views;
@@ -134,7 +135,29 @@ public sealed partial class ScreenBenchTests
         var window = HelpWindow();
         // The WPF picture has the whole content: here the screen does not limit it.
         window.MaxHeight = 2000;
-        DrawWindow(window, "ayuda-formato-biblia");
+        DrawWindow(window, "ayuda-formato-biblia", whileOpen: () => WaitForScrollCorners(window));
+    }
+
+    /// <summary>
+    /// The little square where the two scroll bars of a box meet fades in on a
+    /// clock of real time (the theme's own ScrollViewer does it): taken half
+    /// way, its colour changed from one run to the next. This waits until
+    /// every one of them is all there (or all gone), as people see them.
+    /// </summary>
+    private static void WaitForScrollCorners(Window window)
+    {
+        var corners = window.GetVisualDescendants().OfType<Panel>()
+            .Where(p => p.Name == "PART_ScrollBarsSeparator").ToList();
+        Assert.NotEmpty(corners);
+
+        var waiting = System.Diagnostics.Stopwatch.StartNew();
+        while (corners.Any(c => c.Opacity is > 0 and < 1) && waiting.Elapsed < TimeSpan.FromSeconds(3))
+        {
+            Thread.Sleep(20);
+            Settle();
+        }
+
+        Assert.DoesNotContain(corners, c => c.Opacity is > 0 and < 1);
     }
 
     [Theory]

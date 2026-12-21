@@ -93,6 +93,10 @@ public sealed partial class MainWindowTests
             Window.Close();
             // With dialogs attached the close waits for its question in the queue.
             Dispatcher.UIThread.RunJobs();
+            // The mode for slow computers is one for the whole process: a test
+            // that turned it on would leave the tests after it without blur or
+            // fades (the pictures of the bench changed with the order).
+            PerformanceMode.Set(false);
             Sample.Dispose();
             _command?.Dispose();
         }
