@@ -11,7 +11,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   «Biblia», con su punto rojo cuando lo que sale es un sermón. Trae la lista de sermones, el
   botón «➕ Nuevo» (también Edición → «Nueva presentación o sermón…»), la búsqueda y el menú de
   clic derecho de cada sermón (editar diapositivas, cambiar el nombre, diseño, duplicar, eliminar).
-  Con eso, «Sermones» sale de «Qué falta en Mac»; el diseñador de sermones sigue pendiente.
+  Con eso, «Sermones» sale de «Qué falta en Mac», que ahora nombra aparte lo que sigue
+  pendiente: el diseñador de sermones, sus formatos de diapositiva y la galería de looks.
   También coinciden con Windows los textos de los botones de editar y eliminar y el de «Nada con eso.».
 
 - En Mac, el cambio entre tarjetas y lectura de la Biblia: el botón «📖 Lectura ⇄» / «▦ Tarjetas ⇄»

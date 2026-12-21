@@ -171,9 +171,12 @@ video de 1080p y uno de 4K, y conexión a internet.
     por una palabra filtra sólo los sermones. Clic derecho sobre uno: «Editar
     diapositivas», «Cambiar el nombre…», «Diseño del sermón…», «Retocar el diseño
     del sermón…», «Agregar a la playlist», «Duplicar» y «Eliminar». Arrastrar un
-    sermón a la playlist y proyectarlo con doble clic. **Anotar** qué pasa con
-    «Diseño del sermón…» y los formatos de diapositiva de sermón: el diseñador
-    de sermones todavía no se portó entero (ver el punto 9).
+    sermón a la playlist y proyectarlo con doble clic. «Diseño del sermón…»
+    avisa que todavía no está en Mac, y «Editar diapositivas» y «Retocar el
+    diseño…» abren el diseñador de canciones, sin los formatos de sermón: no es
+    falla, lo dice Ayuda → «Qué falta en Mac» → «Diseñador de sermones». **Anotar**
+    si la pestaña Sermones baja de renglón con el panel ancho normal, o si alguna
+    de las tres se corta.
 
 ## 5. Conectar el proyector
 

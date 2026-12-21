@@ -1216,3 +1216,35 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - Textos: los 11 nuevos están en `Textos.resx` (y el pseudo-idioma); pt-BR, en e it todavía no
   los tienen (se ve el español). `MacPending`, `MissingOnMac` y `Falta.Biblia.*` quedaron sin
   nada de la Biblia.
+
+**Revisión de la 28f (21/12/2026), lo decidido:**
+
+- La pestaña Sermones hace lo mismo que la de WPF: lista sólo de sermones, título SERMONES,
+  «➕ Nuevo» en lugar de «➕ Agregar», lista vacía con su botón, búsqueda entre sermones, el
+  mismo menú de clic derecho (mismos comandos y en el mismo orden) y Edición → «Nueva
+  presentación o sermón…». La lógica es la del view model común: `ChooseSongsTab` /
+  `ChooseSermonsTab` sólo llaman a `ChooseLibraryTab`, como los setters que usa WPF; la ventana
+  de Windows no cambió. La fila de un sermón no muestra el artista (WPF sí, pero un sermón no
+  lo tiene).
+- `Padding="6,5"` y `Margin="2,0,0,0"` en las tres pestañas y el `WrapPanel` son los mismos de
+  WPF. Se ponen en cada pestaña; el tema `TabButton` sigue con `10,5`, así que las otras
+  pestañas que lo usan no cambian.
+- «Qué falta en Mac» vuelve a nombrar el diseñador: renglón propio «Diseñador de sermones»
+  (`Disenador`, `Falta.Disenador.*`, primero de lo que llegó en la 1.6). En Mac,
+  «Diseño del sermón…» y la galería de looks muestran «todavía no está»
+  (`AvaloniaSongDesigner.ChooseLook` / `EditSermonDesign`), y «Editar diapositivas» y «Retocar
+  el diseño…» abren el diseñador de canciones sin los formatos de sermón (la nota de la tanda
+  decía que «Diseño del sermón…» abría el diseñador: no es así). No lleva señal en
+  `MissingOnMacTests`: sus textos no están en la ventana principal; se saca a mano al portar el
+  diseñador.
+- El banco de WPF dibuja las 104 pantallas; `principal-sermones` y `principal-sermones-vacia`
+  salen iguales en WPF y en Avalonia, y `principal-canciones` y `principal-biblia` siguen
+  iguales con el relleno nuevo.
+- `MainWindow.axaml`, editado con Python en la tanda: UTF-8 sin BOM, todo CRLF como antes, sin
+  letras rotas.
+- `The_fade_between_two_slides_ends_showing_only_the_new_one` esperaba 700 ms fijos con el reloj
+  real; con los otros proyectos de prueba corriendo a la vez, un tic puede llegar tarde. Ahora
+  espera a que se vaya la copia (mínimo 700 ms, máximo 10 s). Lo dibujado no cambió.
+- En la corrida completa falló una vez `PowerPointSongReaderTests` (de la 28d): pide
+  `PlatformServices.Decks` vacío y `DocumentImporterTests`, que corría a la vez, le ponía un
+  convertidor. Ahora las dos van en la misma colección y no corren juntas.
