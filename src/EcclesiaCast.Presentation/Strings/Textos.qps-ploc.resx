@@ -1271,6 +1271,12 @@
   <data name="Falta.Ortografia.Detalle" xml:space="preserve">
     <value>[Ãľ ëšçŕïƀïŕ ñõ šë šüƀŕãýãñ ľãš pãľãƀŕãš mãľ ëšçŕïţãš. ~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Falta.Disenador.Titulo" xml:space="preserve">
+    <value>[Đïšëñãđõŕ đë šëŕmõñëš ~~~~~~~]</value>
+  </data>
+  <data name="Falta.Disenador.Detalle" xml:space="preserve">
+    <value>[Ľã pëšţãñã Šëŕmõñëš ýã ëšţá, pëŕõ šüš đïãpõšïţïvãš šë ãŕmãñ ëñ ëľ đïšëñãđõŕ đë çãñçïõñëš, šïñ ľõš fõŕmãţõš ñüëvõš (ţíţüľõ ý püñţõš, vëŕšíçüľõ…). Ţãmpõçõ ëšţáñ «Đïšëñõ đëľ šëŕmóñ…» ñï ľã ĝãľëŕíã đë ľõõķš đëľ đïšëñãđõŕ đë çãñçïõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Falta.Multivista.Titulo" xml:space="preserve">
     <value>[Müľţïvïšţã ~~~]</value>
   </data>

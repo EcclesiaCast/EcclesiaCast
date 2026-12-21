@@ -33,6 +33,7 @@ internal static class MissingOnMac
         ]),
         new(Textos.Falta_Grupo_Nuevo,
         [
+            new("Disenador", Textos.Falta_Disenador_Titulo, Textos.Falta_Disenador_Detalle),
             new("Multivista", Textos.Falta_Multivista_Titulo, Textos.Falta_Multivista_Detalle),
             new("Cuenta", Textos.Falta_Cuenta_Titulo, Textos.Falta_Cuenta_Detalle),
             new("Transmision", Textos.Falta_Transmision_Titulo, Textos.Falta_Transmision_Detalle),
