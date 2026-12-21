@@ -4,6 +4,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
 using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Tests;
@@ -351,6 +352,45 @@ public sealed class MainWindowScreenTests
         open.Window.Height = Height;
 
         // Without the text tools under them (batch 21 on the Mac), as in WPF.
+        var panel = open.Named<Grid>("RightPanel");
+        panel.Children.Remove(open.Named<Control>("ToolsPanel"));
+        panel.RowDefinitions[4].MinHeight = 0;
+        panel.RowDefinitions[4].Height = GridLength.Auto;
+        panel.VerticalAlignment = VerticalAlignment.Top;
+        ScreenBenchTests.Settle();
+
+        var size = ScreenBenchTests.Save(ScreenBenchTests.CaptureOf(panel), name);
+        Assert.Equal(320, size.Width);
+    }
+
+    /// <summary>Batch 28i: the thin top bar, as WPF leaves it (the same sizes as the bar above).</summary>
+    [AvaloniaFact]
+    public void The_thin_top_bar_is_drawn()
+    {
+        using var open = new MainWindowTests.OpenWindow(
+            saved: s => s.WriteFlag(MainWindowSettings.TopBarCompactKey, true));
+        open.Window.Width = 1440;
+        ScreenBenchTests.Settle();
+
+        var bar = open.Named<Grid>("WindowContent").Children.OfType<Border>().Single(b => Grid.GetRow(b) == 1);
+        var size = ScreenBenchTests.Save(ScreenBenchTests.CaptureOf(bar), "principal-barra-achicada");
+        Assert.Equal(1440, size.Width);
+    }
+
+    /// <summary>Batch 28i: LIVE and PREVIEW with the heights the operator gave them (the same numbers as the WPF bench).</summary>
+    [AvaloniaTheory]
+    [InlineData("principal-salida-separados-altos", true)]
+    [InlineData("principal-salida-juntos-alto", false)]
+    public void The_live_and_the_preview_with_their_own_heights_are_drawn(string name, bool split)
+    {
+        using var open = new MainWindowTests.OpenWindow(split, video: true, saved: s =>
+        {
+            s.WriteSize(MainWindowSettings.LiveBoxHeightKey, 150);
+            s.WriteSize(MainWindowSettings.PreviewBoxHeightKey, 190);
+            s.WriteSize(MainWindowSettings.MergedBoxHeightKey, 160);
+        });
+        open.Window.Height = Height;
+
         var panel = open.Named<Grid>("RightPanel");
         panel.Children.Remove(open.Named<Control>("ToolsPanel"));
         panel.RowDefinitions[4].MinHeight = 0;

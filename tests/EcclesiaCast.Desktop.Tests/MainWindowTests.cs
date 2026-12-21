@@ -32,7 +32,8 @@ public sealed partial class MainWindowTests
         /// </param>
         public OpenWindow(
             bool split = false, bool video = false, bool songs = true, AvaloniaKeyboardState? keyboard = null,
-            IPlatformInfo? platform = null, bool mac = false, string? hiddenFeature = null)
+            IPlatformInfo? platform = null, bool mac = false, string? hiddenFeature = null,
+            Action<MainWindowSettings>? saved = null)
         {
             if (mac)
             {
@@ -43,6 +44,8 @@ public sealed partial class MainWindowTests
             if (keyboard?.Command == Avalonia.Input.KeyModifiers.Meta)
                 _command = CommandKey.Simulate(Avalonia.Input.KeyModifiers.Meta);
             Sample = new MainWindowSamples(songs);
+            // What a service before left in the settings (the window reads it when it is made).
+            saved?.Invoke(Sample.WindowSettings);
             if (hiddenFeature is not null)
                 Sample.TurnOn(hiddenFeature);
             Vm = Sample.Build(split, keyboard, platform);

@@ -34,7 +34,7 @@ internal static class MainWindowScreens
     {
         yield return ("principal", Whole, 1280);
         // At the window's first size (1280) the end of the bar is cut: drawn wider to show it all.
-        yield return ("principal-barra", TopBar, 1440);
+        yield return ("principal-barra", () => TopBar(compact: false), 1440);
         yield return ("principal-salida-juntos", () => Output(split: false), 320);
         yield return ("principal-salida-separados", () => Output(split: true), 320);
         // Batch 20a: the library with the songs tab, and the playlist.
@@ -80,6 +80,10 @@ internal static class MainWindowScreens
         yield return ("principal-herramientas-notas", () => Tool("TabNotes", MainWindowSamples.ShowNotes), RightWidth);
         yield return ("principal-herramientas-tiempos", () => Tool("TabTimes", MainWindowSamples.RunTimes), RightWidth);
         yield return ("principal-recorrido", Tour, 1280);
+        // Batch 28i: the thin top bar, and LIVE and PREVIEW with the heights the operator gave them.
+        yield return ("principal-barra-achicada", () => TopBar(compact: true), 1440);
+        yield return ("principal-salida-separados-altos", () => Output(split: true, heights: true), 320);
+        yield return ("principal-salida-juntos-alto", () => Output(split: false, heights: true), 320);
         // Batch 28h: the Multivista at its first size and at a small one.
         yield return ("multivista", () => Multiview(560), 1100);
         yield return ("multivista-chica", () => Multiview(360), 640);
@@ -336,18 +340,26 @@ internal static class MainWindowScreens
     private static FrameworkElement Whole() => DialogScreens.Take(Window(), 800 - TitleBar);
 
     /// <summary>The bar under the menu: the second row of the window.</summary>
-    private static FrameworkElement TopBar()
+    private static FrameworkElement TopBar(bool compact = false)
     {
-        var window = Window();
+        var window = Window(settings: compact ? s => s.WriteFlag(MainWindowSettings.TopBarCompactKey, true) : null);
         var content = (Grid)window.FindName("WindowContent");
         var bar = content.Children.OfType<Border>().Single(b => Grid.GetRow(b) == 1);
         return Detach(window, bar);
     }
 
     /// <summary>LIVE and PREVIEW, without the text tools under them (batch 21 on the Mac).</summary>
-    private static FrameworkElement Output(bool split)
+    private static FrameworkElement Output(bool split, bool heights = false)
     {
-        var window = Window(split, video: true);
+        // The heights the operator dragged them to (the same in Avalonia).
+        var window = Window(split, video: true, settings: heights
+            ? s =>
+            {
+                s.WriteSize(MainWindowSettings.LiveBoxHeightKey, 150);
+                s.WriteSize(MainWindowSettings.PreviewBoxHeightKey, 190);
+                s.WriteSize(MainWindowSettings.MergedBoxHeightKey, 160);
+            }
+            : null);
         var panel = (Grid)window.FindName("RightPanel");
         panel.Children.Remove((UIElement)window.FindName("ToolsPanel"));
         panel.RowDefinitions[4].MinHeight = 0;
