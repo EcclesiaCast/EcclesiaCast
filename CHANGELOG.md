@@ -22,7 +22,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   (más ancha, con lectura)». Con la pestaña Biblia abierta, la columna de la izquierda se
   ensancha y el centro muestra el capítulo para leer, una fila por versículo y una columna por
   versión (con el nombre de cada una arriba). Un clic proyecta el versículo, o lo marca con
-  «Ver antes de proyectar». Viene prendida, igual que en Windows.
+  «Ver antes de proyectar». Viene prendida, igual que en Windows. También como en Windows, la
+  columna ancha pliega la playlist para dar lugar a la Biblia; si la abrís a mano, queda abierta
+  desde ahí.
 
 - En Mac, «Ver antes de proyectar» (en el menú Proyección y abajo de las diapositivas), como en
   Windows: un clic muestra en PREVIEW y el doble clic o Enter proyecta, también con los fondos y

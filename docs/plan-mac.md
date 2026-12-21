@@ -1177,3 +1177,28 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   biblioteca de Windows. Al portar esa vista, se saca ese renglón.
 - El borde de las pestañas suma el arrastre al ancho dibujado (`Bounds`), no al pedido.
 - Brillo y transiciones de una pestaña siguen sin ofrecerse; «Configurar…» los guarda como vinieron.
+
+**Revisión de la 28e (21/12/2026), lo decidido:**
+
+- Tarjetas y lectura comparten el mismo botón por diapositiva (`Button.slide`): el menú de clic
+  derecho y el doble clic lo buscan a él, así que andan igual en los dos modos. El arrastre sólo
+  arranca en diapositivas de canción (`IsSongSlide`), que nunca están en lectura, y la tarjeta
+  escondida no ocupa lugar, así que `ContainerFromIndex`, la barra de soltar y la foto del
+  arrastre siguen midiendo la tarjeta. El costo es que cada diapositiva arma también su fila de
+  lectura escondida; con capítulos y canciones normales no se nota.
+- ↑↓: `OwnsVerticalArrows` dejaba pasar el menú de clic derecho (`ContextMenu` es un `MenuBase`,
+  no un `Menu`) y las pestañas. Ahora se fija en `MenuBase` y en cualquier
+  `SelectingItemsControl` (listas, desplegables, pestañas), como el `Selector` de WPF. Los
+  `NumericField` y la barra de medios ya quedaban cubiertos (una caja y una lista). Los popups
+  pasan por la ventana igual (su raíz tiene a la ventana de padre para los eventos). Prueba:
+  `Up_and_down_stay_with_menus_and_selectors`.
+- La columna ancha pliega la playlist, como en WPF: es la misma `MainLayout` y se acepta en Mac.
+  Abrirla a mano con la Biblia arriba la deja abierta para siempre (`PlaylistKeepOpen`). No hace
+  falta aviso en el programa; se anotó en el CHANGELOG y en `pruebas-mac-beta.md` para que no se
+  tome por falla.
+- El banco de WPF compila y dibuja las 102 pantallas; `principal-biblia-seccion` y
+  `principal-diapositivas-lectura` salen iguales en WPF y en Avalonia (columna de 420 con los
+  capítulos; lectura con «ANTERIOR ◀ Juan 1» y 3:16–3:18).
+- Textos: los 11 nuevos están en `Textos.resx` (y el pseudo-idioma); pt-BR, en e it todavía no
+  los tienen (se ve el español). `MacPending`, `MissingOnMac` y `Falta.Biblia.*` quedaron sin
+  nada de la Biblia.

@@ -154,11 +154,17 @@ public sealed partial class MainWindow : Window
         Add(Key.D4, vm.ClearBackgroundCommand);
     }
 
-    /// <summary>↑ and ↓ belong to what has the focus when it is a list, a menu, a drop-down, a box or a slider.</summary>
-    private static bool OwnsVerticalArrows(object? source) =>
+    /// <summary>
+    /// ↑ and ↓ belong to what has the focus when it is a list, a menu, a
+    /// drop-down, a box or a slider. A selector of any kind (list, drop-down,
+    /// tabs) and any menu, the right-click one too (a MenuBase, not a Menu),
+    /// as WPF's Selector.
+    /// </summary>
+    internal static bool OwnsVerticalArrows(object? source) =>
         source is Visual visual
         && visual.GetSelfAndVisualAncestors().Any(v =>
-            v is TextBox or ListBoxItem or ListBox or ComboBox or ComboBoxItem or Slider or MenuItem or Menu);
+            v is TextBox or Slider or MenuItem or MenuBase or ListBoxItem or ComboBoxItem
+                or Avalonia.Controls.Primitives.SelectingItemsControl);
 
     /// <summary>
     /// The keys the window takes before anything under it. While the tour is

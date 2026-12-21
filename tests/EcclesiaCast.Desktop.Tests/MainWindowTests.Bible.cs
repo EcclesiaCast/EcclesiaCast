@@ -12,6 +12,7 @@ using Avalonia.VisualTree;
 using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Platform;
+using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
@@ -91,6 +92,21 @@ public sealed partial class MainWindowTests
         Press(open, PhysicalKey.ArrowDown);
 
         Assert.Equal("3:16", LiveLabel(open));
+    }
+
+    /// <summary>
+    /// ↑ and ↓ stay with whatever moves its own focus with them: the right-click
+    /// menu (a MenuBase, not a Menu) and any selector, tabs too; a button leaves them to the verses.
+    /// </summary>
+    [AvaloniaFact]
+    public void Up_and_down_stay_with_menus_and_selectors()
+    {
+        Assert.True(MainWindow.OwnsVerticalArrows(new ContextMenu()));
+        Assert.True(MainWindow.OwnsVerticalArrows(new TabControl()));
+        Assert.True(MainWindow.OwnsVerticalArrows(new ComboBox()));
+        Assert.True(MainWindow.OwnsVerticalArrows(new TextBox()));
+        Assert.False(MainWindow.OwnsVerticalArrows(new Button()));
+        Assert.False(MainWindow.OwnsVerticalArrows(null));
     }
 
     [AvaloniaFact]
