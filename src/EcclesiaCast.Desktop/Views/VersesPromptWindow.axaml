@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        x:Class="EcclesiaCast.Desktop.Views.VersesPromptWindow"
+        Width="460" SizeToContent="Height" CanResize="False">
+    <StackPanel Margin="20">
+        <TextBlock Name="MessageText" FontSize="13" Foreground="{StaticResource MutedBrush}"
+                   TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <TextBox Name="PassageBox" Padding="8,6" FontSize="14"/>
+        <!-- Por qué no se encontró el pasaje; queda abierta para corregirlo -->
+        <TextBlock Name="ProblemText" FontSize="12" Foreground="#F2A65A" TextWrapping="Wrap"
+                   Margin="0,8,0,0" IsVisible="False"/>
+
+        <StackPanel Name="OptionsPanel">
+            <TextBlock Text="{t:T Versiculos.Pregunta.PorDiapositiva}" FontSize="13"
+                       Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,14,0,8"/>
+            <controls:NumericField Name="PerSlideField" HorizontalAlignment="Left"
+                                   Minimum="1" Maximum="10" Step="1" Decimals="0" Value="1"/>
+
+            <TextBlock Text="{t:T Versiculos.Pregunta.Formato}" FontSize="13" Foreground="{StaticResource MutedBrush}"
+                       Margin="0,14,0,6"/>
+            <RadioButton Name="SermonLookRadio" GroupName="Look" FontSize="13" Margin="0,2"
+                         IsChecked="True" Content="{t:T Versiculos.Pregunta.FormatoSermon}"/>
+            <RadioButton Name="BibleLookRadio" GroupName="Look" FontSize="13" Margin="0,2"
+                         Content="{t:T Versiculos.Pregunta.FormatoBiblia}"/>
+            <!-- La Biblia de donde salen los versículos: la que se usa, u otra instalada -->
+            <StackPanel Name="VersionPanel">
+                <TextBlock Text="{t:T Versiculos.Pregunta.Version}" FontSize="13" Foreground="{StaticResource MutedBrush}"
+                           TextWrapping="Wrap" Margin="0,14,0,6"/>
+                <ComboBox Name="VersionCombo" Width="200" HorizontalAlignment="Left" FontSize="13"/>
+            </StackPanel>
+            <!-- Una segunda Biblia, como las dos versiones juntas de la pestaña Biblia -->
+            <StackPanel Name="SecondPanel">
+                <TextBlock Text="{t:T Versiculos.Pregunta.Segunda}" FontSize="13"
+                           Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,14,0,6"/>
+                <ComboBox Name="SecondCombo" Width="200" HorizontalAlignment="Left" FontSize="13"/>
+            </StackPanel>
+            <TextBlock Text="{t:T Versiculos.Pregunta.DespuesSePuede}"
+                       FontSize="11" Foreground="{StaticResource FaintBrush}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="{t:T Versiculos.Pregunta.Cancelar}" Theme="{StaticResource DarkButton}" IsCancel="True"
+                    Padding="18,9" Click="Cancel_Click"/>
+            <Button Content="{t:T Versiculos.Pregunta.Aceptar}" Theme="{StaticResource AccentButton}" IsDefault="True"
+                    Padding="18,9" Margin="10,0,0,0" Click="Accept_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

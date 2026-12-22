@@ -39,6 +39,19 @@ public sealed partial class ScreenBenchTests
         Assert.Equal(1320, DrawWindow(new SongDesignerWindow(viewModel, selectIndex: 1), "disenador-sermon", 780 - 39).Width);
     }
 
+    /// <summary>Tanda 28n-bis: the designer on the sample sermon with verses of the Bible, on its «Versículos» tab.</summary>
+    [AvaloniaFact]
+    public void The_song_designer_is_drawn_on_a_sermon_with_verses()
+    {
+        var viewModel = new SongDesignerViewModel(
+            DesignerSamples.SermonWithVerses(), DesignerSamples.SermonTheme(), Sample.Of<IColorPicker>(), SampleFonts.Two(),
+            DesignerSamples.BibleLook());
+        var window = new SongDesignerWindow(viewModel, selectIndex: 3);
+        window.FindControl<RadioButton>("VersesSectionPill")!.IsChecked = true;
+
+        Assert.Equal(1320, DrawWindow(window, "disenador-sermon-versiculos", 780 - 39).Width);
+    }
+
     /// <summary>The width of the sample of the formats: three screens with 2 around each (as in WPF).</summary>
     private const double SermonFormatsWidth = SermonSamples.Columns * (SermonSamples.CellWidth + 4);
 

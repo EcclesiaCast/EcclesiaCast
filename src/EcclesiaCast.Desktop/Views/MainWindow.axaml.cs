@@ -402,6 +402,25 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private static object HeaderOf(MenuRow row)
     {
+        var words = WordsOf(row);
+        if (row.Gesture is not { } gesture)
+            return words;
+
+        // The key the row has by itself, after its words, as this keyboard says it.
+        var both = new DockPanel { LastChildFill = true, Background = Brushes.Transparent };
+        var key = new TextBlock
+        {
+            Text = CommandKey.Text(gesture), Margin = new Thickness(24, 0, 0, 0), Opacity = 0.6,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        DockPanel.SetDock(key, Dock.Right);
+        both.Children.Add(key);
+        both.Children.Add(words is Control control ? control : new TextBlock { Text = row.Header });
+        return both;
+    }
+
+    private static object WordsOf(MenuRow row)
+    {
         // «📑 Abrir como presentación», «🖼 Mi logo»: the sign drawn in the ink
         // of the words, not as a coloured emoji. Its words are a text of their
         // own, so a «_» in a name shows too.

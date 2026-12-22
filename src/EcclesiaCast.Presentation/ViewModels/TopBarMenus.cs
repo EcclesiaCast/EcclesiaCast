@@ -19,7 +19,9 @@ public enum MenuRowKind
 /// <see cref="Rows"/> opens them as a submenu. <see cref="OnTop"/> puts the
 /// «goes on top of everything» icon after the header, and <see cref="IsName"/>
 /// says the header is a name somebody typed: its <c>_</c> has to be seen, not
-/// taken for the key that chooses the row.
+/// taken for the key that chooses the row. <see cref="Gesture"/> is the key
+/// the row has by itself, shown after its words as Windows says it («Supr»);
+/// each window writes it as its keyboard does.
 /// </summary>
 public sealed record MenuRow(
     MenuRowKind Kind,
@@ -33,7 +35,8 @@ public sealed record MenuRow(
     string? ToolTip = null,
     IReadOnlyList<MenuRow>? Rows = null,
     bool OnTop = false,
-    bool IsName = false)
+    bool IsName = false,
+    string? Gesture = null)
 {
     public static MenuRow Separator { get; } = new(MenuRowKind.Separator);
 

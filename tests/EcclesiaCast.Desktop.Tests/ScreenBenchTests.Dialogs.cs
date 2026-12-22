@@ -42,6 +42,14 @@ public sealed partial class ScreenBenchTests
         DrawWindow(window, "texto-pedir-dos");
     }
 
+    /// <summary>Tanda 28n-bis: «Versículos de la Biblia…», with three Bibles installed and a second version chosen.</summary>
+    [AvaloniaFact]
+    public void The_verses_prompt_is_drawn() =>
+        DrawWindow(new VersesPromptWindow(
+            "Versículos de la Biblia", "Pasaje (por ejemplo Juan 2:3-7 o Salmo 23):",
+            new EcclesiaCast.Presentation.Services.VersesRequest(string.Empty, 2, EcclesiaCast.Core.Presentation.VerseLook.Sermon, "NTV", "RVR"),
+            true, (_, _) => null, ["RVR", "NTV", "NVI"]), "pregunta-versiculos");
+
     [AvaloniaFact]
     public void A_question_is_drawn() =>
         DrawWindow(new NoticeWindow(

@@ -174,8 +174,10 @@
                         ToolTip.Tip="Agrega una diapositiva vacía después de la elegida, lista para escribir. Si queda vacía, no se guarda.">
                     <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" Nueva diapositiva"/></TextBlock>
                 </Button>
+                <Grid>
                 <ListBox Name="SlidesList" Background="Transparent" BorderThickness="0"
                          ItemContainerTheme="{StaticResource SlideItem}"
+                         DragDrop.AllowDrop="True"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="views:SongDesignerThumb">
@@ -190,6 +192,10 @@
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
+                    <!-- La raya donde caería la diapositiva que se arrastra -->
+                    <Border Name="InsertionLine" IsVisible="False" IsHitTestVisible="False" Height="3" CornerRadius="1.5"
+                            VerticalAlignment="Top" Margin="6,0" Background="{StaticResource AccentBrush}"/>
+                </Grid>
             </DockPanel>
         </Border>
 
@@ -309,6 +315,9 @@
                     <RadioButton Name="TextSectionPill" Content="Texto" IsChecked="True"
                                  Theme="{StaticResource SectionPill}"/>
                     <RadioButton Name="BoxSectionPill" Content="Caja" Theme="{StaticResource SectionPill}"/>
+                    <RadioButton Name="VersesSectionPill" Content="{t:T DisenoCancion.Versiculos.Pestana}"
+                                 Theme="{StaticResource SectionPill}" IsVisible="False"
+                                 ToolTip.Tip="{t:T DisenoCancion.Versiculos.PestanaAyuda}"/>
                 </WrapPanel>
                 <!-- Los dos paneles siguen dentro de la ventana aunque uno esté oculto: el código usa sus controles por nombre -->
                 <Grid DockPanel.Dock="Top">
@@ -492,6 +501,68 @@
                                 </StackPanel>
                             </UniformGrid>
                         </StackPanel>
+                    </Grid>
+
+                    <!-- Versículos de la Biblia del sermón, por pasaje -->
+                    <Grid IsVisible="{Binding #VersesSectionPill.IsChecked}">
+                        <DockPanel Margin="0,4,6,0">
+                            <TextBlock DockPanel.Dock="Top" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                                       TextWrapping="Wrap" Margin="0,0,0,6"
+                                       Text="{t:T DisenoCancion.Versiculos.Explica}"/>
+                            <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Name="AddPassageButton" Classes="small" Theme="{StaticResource DarkButton}"
+                                            Click="AddPassage_Click"
+                                            ToolTip.Tip="{t:T DisenoCancion.Versiculos.AgregarAyuda}">
+                                        <TextBlock><Run Classes="sign" Text="➕"/><Run Text="{t:T DisenoCancion.Versiculos.Agregar}"/></TextBlock>
+                                    </Button>
+                                    <Button Name="RemoveVersesButton" Classes="small" Theme="{StaticResource DarkButton}"
+                                            Margin="6,0,0,0" Click="RemoveVerses_Click"
+                                            ToolTip.Tip="{t:T DisenoCancion.Versiculos.SacarAyuda}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
+                                            <TextBlock Text="{t:T DisenoCancion.Versiculos.Sacar}"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <Button Name="ChangePassageButton" Classes="small" Theme="{StaticResource DarkButton}"
+                                            Click="ChangePassage_Click"
+                                            ToolTip.Tip="{t:T DisenoCancion.Versiculos.EditarAyuda}">
+                                        <TextBlock><Run Classes="sign" Text="✏"/><Run Text="{t:T DisenoCancion.Versiculos.Editar}"/></TextBlock>
+                                    </Button>
+                                    <Button Name="OneBeforeButton" Classes="small" Theme="{StaticResource DarkButton}"
+                                            Margin="6,0,0,0" Click="OneBefore_Click"
+                                            Content="{t:T DisenoCancion.Versiculos.UnoAntes}"
+                                            ToolTip.Tip="{t:T DisenoCancion.Versiculos.UnoAntesAyuda}"/>
+                                    <Button Name="OneAfterButton" Classes="small" Theme="{StaticResource DarkButton}"
+                                            Margin="6,0,0,0" Click="OneAfter_Click"
+                                            Content="{t:T DisenoCancion.Versiculos.UnoDespues}"
+                                            ToolTip.Tip="{t:T DisenoCancion.Versiculos.UnoDespuesAyuda}"/>
+                                </StackPanel>
+                                <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Versiculos.FormatoDelPasaje}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Name="SermonLookRadio" GroupName="VerseLook" Theme="{StaticResource SegRadio}"
+                                                 Content="{t:T DisenoCancion.Versiculos.FormatoSermonBoton}"
+                                                 IsCheckedChanged="VerseLook_Checked"
+                                                 ToolTip.Tip="{t:T DisenoCancion.Versiculos.FormatoSermonAyuda}"/>
+                                    <RadioButton Name="BibleLookRadio" GroupName="VerseLook" Theme="{StaticResource SegRadio}"
+                                                 Content="{t:T DisenoCancion.Versiculos.FormatoBibliaBoton}"
+                                                 IsCheckedChanged="VerseLook_Checked"
+                                                 ToolTip.Tip="{t:T DisenoCancion.Versiculos.FormatoBibliaAyuda}"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <ListBox Name="VersesList" Background="Transparent" BorderThickness="0"
+                                     FontSize="12"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="views:VerseItem">
+                                        <TextBlock Text="{Binding Text}" Margin="{Binding Indent}" FontWeight="{Binding Weight}"
+                                                   Foreground="{Binding Brush}" TextWrapping="Wrap"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
                     </Grid>
                 </Grid>
             </DockPanel>

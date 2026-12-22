@@ -72,7 +72,7 @@ public sealed record SongGhostBox(string Label, double X, double Y, double Width
 /// may go is <see cref="PreviewBox"/>, and its final place is handed to
 /// <see cref="CommitBox"/>.
 /// </summary>
-public sealed class SongDesignerViewModel
+public sealed partial class SongDesignerViewModel
 {
     /// <summary>The canvas of the window is half the size of the slide.</summary>
     public const double Scale = 0.5;
@@ -124,6 +124,9 @@ public sealed class SongDesignerViewModel
         _working = song.Sections.ToList();
         if (look is not null)
             RememberSavedLooks();
+
+        // After the saved looks are remembered, as WPF does (SetUpLook, then SetUpVerses).
+        AdoptVerses();
     }
 
     /// <summary>The installed fonts, for the font box.</summary>
@@ -169,22 +172,11 @@ public sealed class SongDesignerViewModel
     public static IReadOnlyList<(SermonFormat Format, string Name)> SermonFormats => SermonSlides.Formats;
 
     /// <summary>
-    /// What the row of a format says in this editor, and its help. WPF's
-    /// «Versículos de la Biblia…» asks a passage and brings its verses; here
-    /// that is not yet (tanda 28n-bis), so the row says the verse is written
-    /// by hand instead of promising the Bible.
-    /// </summary>
-    public static (string Name, string? Help) SermonFormatRow(SermonFormat format, string name) =>
-        format == SermonFormat.Verse
-            ? (Textos.DisenoCancion_VersiculoAMano, Textos.DisenoCancion_VersiculoAManoAyuda)
-            : (name, null);
-
-    /// <summary>
     /// A slide of a sermon's format after the selected one, dressed with the
-    /// sermon's design. On the Mac «Versículos de la Biblia…» is the slide to
-    /// write the verse by hand (WPF's, when there is no Bible): the window
-    /// that asks a passage is not on the Mac yet. Returns where it went and
-    /// whether it opens to write (only «En blanco», as in WPF).
+    /// sermon's design. «Versículos de la Biblia…» with a Bible is
+    /// <see cref="AddPassage"/>'s; with none it is this, the slide to write the
+    /// verse by hand (as WPF). Returns where it went and whether it opens to
+    /// write (only «En blanco», as in WPF).
     /// </summary>
     public (int At, bool Write) InsertSermonSlide(int selected, SermonFormat format)
     {

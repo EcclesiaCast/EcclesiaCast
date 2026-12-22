@@ -35,6 +35,12 @@ internal static class DialogScreens
             return Take(window);
         }, 420);
 
+        // Tanda 28n-bis: «Versículos de la Biblia…», with three Bibles installed and a second version chosen.
+        yield return ("pregunta-versiculos", () => Take(new VersesPromptWindow(
+            "Versículos de la Biblia", "Pasaje (por ejemplo Juan 2:3-7 o Salmo 23):",
+            new EcclesiaCast.Presentation.Services.VersesRequest(string.Empty, 2, EcclesiaCast.Core.Presentation.VerseLook.Sermon, "NTV", "RVR"),
+            true, (_, _) => null, ["RVR", "NTV", "NVI"])), 460);
+
         yield return ("aviso-pregunta", () => Take(new NoticeWindow(
             "La canción va a la papelera y se puede recuperar durante 30 días.",
             "¿Eliminar «Cuán grande es Él»?", NoticeKind.Question,

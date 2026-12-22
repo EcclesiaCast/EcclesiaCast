@@ -36,6 +36,17 @@ internal static class DesignerScreens
         yield return ("salida-sermon-formatos", SermonFormats, SermonFormatsWidth);
         yield return ("diseno-sermon", SermonDesign, 1260);
         yield return ("galeria-disenos", Gallery, 1220);
+
+        // Tanda 28n-bis: the designer on a sermon with verses of the Bible, on its «Versículos» tab.
+        yield return ("disenador-sermon-versiculos", SermonVerses, 1320);
+    }
+
+    private static FrameworkElement SermonVerses()
+    {
+        var window = new SongDesignerWindow(
+            DesignerSamples.SermonWithVerses(), DesignerSamples.SermonTheme(), selectIndex: 3, DesignerSamples.BibleLook());
+        ((ToggleButton)window.FindName("VersesSectionPill")).IsChecked = true;
+        return LibraryScreens.Take(window, 780 - TitleBar);
     }
 
     private static FrameworkElement Gallery()

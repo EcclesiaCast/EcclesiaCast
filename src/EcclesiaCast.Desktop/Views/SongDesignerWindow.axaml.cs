@@ -56,6 +56,9 @@ public sealed partial class SongDesignerWindow : Window
     private bool _editing;
     private int _editingIndex = -1;
 
+    /// <summary>The list is being filled again from the view model: its selection changes mean nothing.</summary>
+    private bool _rebuilding;
+
     /// <summary>True while the box fields are being written from the canvas.</summary>
     private bool _syncingBox;
 
@@ -82,7 +85,12 @@ public sealed partial class SongDesignerWindow : Window
             _thumbs.Add(new SongDesignerThumb(_vm.SlideLabel(i), _vm.BuildSlide(i)));
         SlidesList.ItemsSource = _thumbs;
 
-        SlidesList.SelectionChanged += (_, _) => SlideChanged();
+        SlidesList.SelectionChanged += (_, _) =>
+        {
+            if (!_rebuilding)
+                SlideChanged();
+        };
+        SetUpVerses();
         BoxPicker.SelectionChanged += (_, _) => BoxPickerChanged();
 
         // The format panel: whatever is touched is written to the chosen box.
@@ -160,6 +168,7 @@ public sealed partial class SongDesignerWindow : Window
         RebuildBoxPicker();
         LoadControls(over);
         RefreshSelected();
+        ShowVersesTabFor(Selected);
     }
 
     private void LoadControls(SlideOverride over)
@@ -308,20 +317,25 @@ public sealed partial class SongDesignerWindow : Window
 
     /// <summary>The rows of the menu of «➕ Nueva diapositiva» in a sermon.</summary>
     internal IReadOnlyList<MenuRow> SermonFormatRows() =>
-        [.. SongDesignerViewModel.SermonFormats.Select(f =>
+        [.. SongDesignerViewModel.SermonFormats.Select(f => new MenuRow(MenuRowKind.Item, f.Name, Click: () =>
         {
-            var (name, help) = SongDesignerViewModel.SermonFormatRow(f.Format, f.Name);
-            return new MenuRow(MenuRowKind.Item, name, ToolTip: help, Click: () =>
+            // «Versículos de la Biblia…» asks for the passage; with no Bible
+            // installed it is a slide to write the verse by hand.
+            if (f.Format == SermonFormat.Verse && _vm.HasBible)
             {
-                var (at, write) = _vm.InsertSermonSlide(Selected, f.Format);
-                ShowNewSlide(at, write);
-            });
-        })];
+                AskForPassage();
+                return;
+            }
+
+            var (at, write) = _vm.InsertSermonSlide(Selected, f.Format);
+            ShowNewSlide(at, write);
+        }))];
 
     private void ShowNewSlide(int at, bool write)
     {
         _thumbs.Insert(at, new SongDesignerThumb(_vm.SlideLabel(at), _vm.BuildSlide(at)));
         SlidesList.SelectedIndex = at;
+        ListVerses();
         SlidesList.ScrollIntoView(at);
 
         // An empty slide goes straight into writing, as a double click on the box would.
@@ -461,7 +475,13 @@ public sealed partial class SongDesignerWindow : Window
         InlineEditor.IsVisible = false;
 
         if (_vm.CommitEdit(index, InlineEditor.Text ?? string.Empty))
+        {
             _thumbs[index].Slide = _vm.BuildSlide(index);
+
+            // A verse's list shows its words: written again.
+            if (_vm.SelectedBox < 0 && _vm.OverrideOf(index)?.Verses is not null)
+                Dispatcher.UIThread.Post(() => ListVerses());
+        }
 
         RefreshSelected();
     }
@@ -903,6 +923,7 @@ public sealed partial class SongDesignerWindow : Window
         for (var i = 0; i < _thumbs.Count; i++)
             _thumbs[i].Slide = _vm.BuildSlide(i);
         RefreshSelected();
+        ListVerses();
     }
 
     /// <summary>

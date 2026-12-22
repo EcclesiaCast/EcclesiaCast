@@ -2006,12 +2006,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Falta.PlacaVideo.Detalle" xml:space="preserve">
     <value>Si la placa de nombre lleva un video corto al lado, el proyector muestra sólo el nombre y el cargo. La página de la transmisión sí pasa el video.</value>
   </data>
-  <data name="Falta.Disenador.Titulo" xml:space="preserve">
-    <value>Diseñador de sermones</value>
-  </data>
-  <data name="Falta.Disenador.Detalle" xml:space="preserve">
-    <value>Los formatos de diapositiva, el diseño del sermón y la galería de diseños ya están. Falta traer versículos de la Biblia a un sermón: en el diseñador, «Versículo» hace una diapositiva para escribirlo a mano, y en «➕ Diapositiva» de la ventana principal, con una Biblia instalada, avisa que todavía no está. También faltan la sección «Versículos» del diseñador y elegir entre el formato del sermón y el de la Biblia. En la lista de diapositivas del diseñador faltan Duplicar, Eliminar, arrastrar y copiar o pegar el formato.</value>
-  </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>Transmisión (OBS y vMix)</value>
   </data>
@@ -2543,12 +2537,150 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="DisenoCancion.Vinetas" xml:space="preserve">
     <value>• Viñetas</value>
   </data>
-  <data name="DisenoCancion.VersiculoAMano" xml:space="preserve">
-    <value>Versículo (para escribirlo a mano)</value>
-    <comment>Row of «➕ Nueva diapositiva» in a sermon, on the Mac: WPF says «Versículos de la Biblia…» and brings them; the Mac's designer does not yet.</comment>
+  <data name="DisenoCancion.Versiculos.Pestana" xml:space="preserve">
+    <value>Versículos</value>
+    <comment>Tab of the sermon designer's right panel, only on a verse slide.</comment>
   </data>
-  <data name="DisenoCancion.VersiculoAManoAyuda" xml:space="preserve">
-    <value>Una diapositiva de versículo para escribir el texto y la cita. Traer los versículos de la Biblia desde acá todavía no está en Mac.</value>
+  <data name="DisenoCancion.Versiculos.PestanaAyuda" xml:space="preserve">
+    <value>Los versículos de la Biblia de este sermón: verlos, sacarlos, agregar y editar pasajes</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Explica" xml:space="preserve">
+    <value>Cada pasaje y sus diapositivas. Elegí una para verla en el lienzo. El texto de un versículo no se cambia: la cita y el formato sí.</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Agregar" xml:space="preserve">
+    <value> Agregar pasaje…</value>
+    <comment>Button of that tab. The sign (➕) is drawn apart, in the ink of the words: the text starts with a space.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.AgregarAyuda" xml:space="preserve">
+    <value>Agrega los versículos de otro pasaje después de la diapositiva elegida</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Sacar" xml:space="preserve">
+    <value> Sacar</value>
+    <comment>Button of that tab. The sign (🗑) is drawn apart: the text starts with a space.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.SacarAyuda" xml:space="preserve">
+    <value>Saca el pasaje entero, o sólo la diapositiva si elegiste una</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Editar" xml:space="preserve">
+    <value> Editar pasaje…</value>
+    <comment>Button of that tab. The sign (✏) is drawn apart: the text starts with a space.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.EditarAyuda" xml:space="preserve">
+    <value>Cambiá la cita (por ejemplo de Juan 2:3-7 a Juan 2:1-10), cuántos versículos van en cada diapositiva y el formato. Lo que ya tiene queda como está. También con doble clic en el pasaje</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoAntes" xml:space="preserve">
+    <value>＋1 antes</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoAntesAyuda" xml:space="preserve">
+    <value>Suma un versículo antes de la diapositiva elegida: primero el que falte adentro del pasaje, después el anterior al pasaje</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoDespues" xml:space="preserve">
+    <value>＋1 después</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoDespuesAyuda" xml:space="preserve">
+    <value>Suma un versículo después de la diapositiva elegida: primero el que falte adentro del pasaje, después el siguiente al pasaje</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoDelPasaje" xml:space="preserve">
+    <value>Formato del pasaje</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoSermonBoton" xml:space="preserve">
+    <value>El del sermón</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoSermonAyuda" xml:space="preserve">
+    <value>Con el diseño del sermón y la cita en un cuadro aparte</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoBibliaBoton" xml:space="preserve">
+    <value>El de la Biblia</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoBibliaAyuda" xml:space="preserve">
+    <value>Como se proyecta desde la pestaña Biblia, con su tema y la cita abajo</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinBiblia" xml:space="preserve">
+    <value>No hay una Biblia instalada</value>
+    <comment>Tooltip of «Agregar pasaje…» when it is dimmed.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinPasaje" xml:space="preserve">
+    <value>Esta diapositiva de versículo todavía no tiene pasaje. «➕ Agregar pasaje…» pone los versículos en su lugar.</value>
+    <comment>A line of the list, on a slide of the format «Versículo» still without its passage.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinVersiculos" xml:space="preserve">
+    <value>Este sermón todavía no tiene versículos de la Biblia. «➕ Agregar pasaje…» los suma.</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.LookBiblia" xml:space="preserve">
+    <value>formato de la Biblia</value>
+    <comment>End of the line of a passage: «Juan 3:16-18  ·  RVR  ·  formato de la Biblia».</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.LookSermon" xml:space="preserve">
+    <value>formato del sermón</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.EditarTitulo" xml:space="preserve">
+    <value>Editar el pasaje</value>
+    <comment>Title of the question that edits a passage, and of its notice.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.EditarMensaje" xml:space="preserve">
+    <value>Escribí el pasaje como lo querés. Hoy es {0}: por ejemplo «{1} {2}:{3}-{4}» suma dos versículos antes y dos después. Lo que ya tiene queda como está.</value>
+    <comment>{0}: the passage now; {1}: its book; {2}: chapter; {3} and {4}: the example range.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.OtroCapitulo" xml:space="preserve">
+    <value>«{0}» es de otro capítulo. Para sumarlo usá «➕ Agregar pasaje…».</value>
+    <comment>{0}: what was typed.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.ExtenderTitulo" xml:space="preserve">
+    <value>Extender el pasaje</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinMas" xml:space="preserve">
+    <value>{0} {1} no tiene más versículos de ese lado.</value>
+    <comment>{0}: the book; {1}: the chapter.</comment>
+  </data>
+  <data name="DisenoCancion.Lista.Duplicar" xml:space="preserve">
+    <value>Duplicar</value>
+    <comment>Right click on a slide of the designer's list.</comment>
+  </data>
+  <data name="DisenoCancion.Lista.Eliminar" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="DisenoCancion.Lista.EliminarTecla" xml:space="preserve">
+    <value>Supr</value>
+    <comment>The key that goes beside «Eliminar» (written as Windows says it; a Mac shows its own).</comment>
+  </data>
+  <data name="DisenoCancion.Lista.CopiarFormatoDe" xml:space="preserve">
+    <value>Copiar formato de «{0}»</value>
+    <comment>{0}: the label of the slide (its kind): «Título», «Versículo».</comment>
+  </data>
+  <data name="Versiculos.Pregunta.Escribi" xml:space="preserve">
+    <value>Escribí un pasaje, por ejemplo «Juan 2:3-7».</value>
+    <comment>«Versículos de la Biblia…» window: the passage box was left empty.</comment>
+  </data>
+  <data name="Versiculos.Pregunta.PorDiapositiva" xml:space="preserve">
+    <value>Versículos por diapositiva (1 = uno en cada una, 2 = de a dos…)</value>
+  </data>
+  <data name="Versiculos.Pregunta.Formato" xml:space="preserve">
+    <value>Formato de los versículos</value>
+  </data>
+  <data name="Versiculos.Pregunta.FormatoSermon" xml:space="preserve">
+    <value>El del sermón: su diseño, con la cita en un cuadro aparte</value>
+  </data>
+  <data name="Versiculos.Pregunta.FormatoBiblia" xml:space="preserve">
+    <value>El de la Biblia: como se proyecta desde la pestaña Biblia, con su tema</value>
+  </data>
+  <data name="Versiculos.Pregunta.Version" xml:space="preserve">
+    <value>Versión</value>
+  </data>
+  <data name="Versiculos.Pregunta.Segunda" xml:space="preserve">
+    <value>Segunda versión (cada versículo en las dos, como en la pestaña Biblia)</value>
+  </data>
+  <data name="Versiculos.Pregunta.Ninguna" xml:space="preserve">
+    <value>Ninguna</value>
+    <comment>The second version: none.</comment>
+  </data>
+  <data name="Versiculos.Pregunta.DespuesSePuede" xml:space="preserve">
+    <value>Se puede cambiar después en el editor del sermón, pestaña «Versículos».</value>
+  </data>
+  <data name="Versiculos.Pregunta.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Versiculos.Pregunta.Aceptar" xml:space="preserve">
+    <value>Aceptar</value>
   </data>
   <data name="DisenoCancion.VinetasAyuda" xml:space="preserve">
     <value>Pone o quita la viñeta de los renglones elegidos. Escribiendo, Enter agrega la siguiente; Enter en una viñeta vacía termina la lista.</value>

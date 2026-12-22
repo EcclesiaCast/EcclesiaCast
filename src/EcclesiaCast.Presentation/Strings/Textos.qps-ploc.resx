@@ -1616,12 +1616,6 @@
   <data name="Falta.PlacaVideo.Detalle" xml:space="preserve">
     <value>[Šï ľã pľãçã đë ñõmƀŕë ľľëvã üñ vïđëõ çõŕţõ ãľ ľãđõ, ëľ pŕõýëçţõŕ müëšţŕã šóľõ ëľ ñõmƀŕë ý ëľ çãŕĝõ. Ľã páĝïñã đë ľã ţŕãñšmïšïóñ ší pãšã ëľ vïđëõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Falta.Disenador.Titulo" xml:space="preserve">
-    <value>[Đïšëñãđõŕ đë šëŕmõñëš ~~~~~~~]</value>
-  </data>
-  <data name="Falta.Disenador.Detalle" xml:space="preserve">
-    <value>[Ľõš fõŕmãţõš đë đïãpõšïţïvã, ëľ đïšëñõ đëľ šëŕmóñ ý ľã ĝãľëŕíã đë đïšëñõš ýã ëšţáñ. Fãľţã ţŕãëŕ vëŕšíçüľõš đë ľã Ɓïƀľïã ã üñ šëŕmóñ: ëñ ëľ đïšëñãđõŕ, «Vëŕšíçüľõ» ĥãçë üñã đïãpõšïţïvã pãŕã ëšçŕïƀïŕľõ ã mãñõ, ý ëñ «➕ Đïãpõšïţïvã» đë ľã vëñţãñã pŕïñçïpãľ, çõñ üñã Ɓïƀľïã ïñšţãľãđã, ãvïšã qüë ţõđãvíã ñõ ëšţá. Ţãmƀïéñ fãľţãñ ľã šëççïóñ «Vëŕšíçüľõš» đëľ đïšëñãđõŕ ý ëľëĝïŕ ëñţŕë ëľ fõŕmãţõ đëľ šëŕmóñ ý ëľ đë ľã Ɓïƀľïã. Ëñ ľã ľïšţã đë đïãpõšïţïvãš đëľ đïšëñãđõŕ fãľţãñ Đüpľïçãŕ, Ëľïmïñãŕ, ãŕŕãšţŕãŕ ý çõpïãŕ õ pëĝãŕ ëľ fõŕmãţõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>[Ţŕãñšmïšïóñ (ÕƁŠ ý vMïẋ) ~~~~~~~~]</value>
   </data>
@@ -2132,11 +2126,134 @@
   <data name="DisenoCancion.Vinetas" xml:space="preserve">
     <value>[• Vïñëţãš ~~~]</value>
   </data>
-  <data name="DisenoCancion.VersiculoAMano" xml:space="preserve">
-    <value>[Vëŕšíçüľõ (pãŕã ëšçŕïƀïŕľõ ã mãñõ) ~~~~~~~~~~~]</value>
+  <data name="DisenoCancion.Versiculos.Pestana" xml:space="preserve">
+    <value>[Vëŕšíçüľõš ~~~]</value>
   </data>
-  <data name="DisenoCancion.VersiculoAManoAyuda" xml:space="preserve">
-    <value>[Üñã đïãpõšïţïvã đë vëŕšíçüľõ pãŕã ëšçŕïƀïŕ ëľ ţëẋţõ ý ľã çïţã. Ţŕãëŕ ľõš vëŕšíçüľõš đë ľã Ɓïƀľïã đëšđë ãçá ţõđãvíã ñõ ëšţá ëñ Mãç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  <data name="DisenoCancion.Versiculos.PestanaAyuda" xml:space="preserve">
+    <value>[Ľõš vëŕšíçüľõš đë ľã Ɓïƀľïã đë ëšţë šëŕmóñ: vëŕľõš, šãçãŕľõš, ãĝŕëĝãŕ ý ëđïţãŕ pãšãjëš ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Explica" xml:space="preserve">
+    <value>[Çãđã pãšãjë ý šüš đïãpõšïţïvãš. Ëľëĝí üñã pãŕã vëŕľã ëñ ëľ ľïëñžõ. Ëľ ţëẋţõ đë üñ vëŕšíçüľõ ñõ šë çãmƀïã: ľã çïţã ý ëľ fõŕmãţõ ší. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Agregar" xml:space="preserve">
+    <value>[ Ãĝŕëĝãŕ pãšãjë… ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.AgregarAyuda" xml:space="preserve">
+    <value>[Ãĝŕëĝã ľõš vëŕšíçüľõš đë õţŕõ pãšãjë đëšpüéš đë ľã đïãpõšïţïvã ëľëĝïđã ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Sacar" xml:space="preserve">
+    <value>[ Šãçãŕ ~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SacarAyuda" xml:space="preserve">
+    <value>[Šãçã ëľ pãšãjë ëñţëŕõ, õ šóľõ ľã đïãpõšïţïvã šï ëľëĝïšţë üñã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Editar" xml:space="preserve">
+    <value>[ Ëđïţãŕ pãšãjë… ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.EditarAyuda" xml:space="preserve">
+    <value>[Çãmƀïá ľã çïţã (põŕ ëjëmpľõ đë Jüãñ 2:3-7 ã Jüãñ 2:1-10), çüáñţõš vëŕšíçüľõš vãñ ëñ çãđã đïãpõšïţïvã ý ëľ fõŕmãţõ. Ľõ qüë ýã ţïëñë qüëđã çõmõ ëšţá. Ţãmƀïéñ çõñ đõƀľë çľïç ëñ ëľ pãšãjë ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoAntes" xml:space="preserve">
+    <value>[＋1 ãñţëš ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoAntesAyuda" xml:space="preserve">
+    <value>[Šümã üñ vëŕšíçüľõ ãñţëš đë ľã đïãpõšïţïvã ëľëĝïđã: pŕïmëŕõ ëľ qüë fãľţë ãđëñţŕõ đëľ pãšãjë, đëšpüéš ëľ ãñţëŕïõŕ ãľ pãšãjë ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoDespues" xml:space="preserve">
+    <value>[＋1 đëšpüéš ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoDespuesAyuda" xml:space="preserve">
+    <value>[Šümã üñ vëŕšíçüľõ đëšpüéš đë ľã đïãpõšïţïvã ëľëĝïđã: pŕïmëŕõ ëľ qüë fãľţë ãđëñţŕõ đëľ pãšãjë, đëšpüéš ëľ šïĝüïëñţë ãľ pãšãjë ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoDelPasaje" xml:space="preserve">
+    <value>[Fõŕmãţõ đëľ pãšãjë ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoSermonBoton" xml:space="preserve">
+    <value>[Ëľ đëľ šëŕmóñ ~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoSermonAyuda" xml:space="preserve">
+    <value>[Çõñ ëľ đïšëñõ đëľ šëŕmóñ ý ľã çïţã ëñ üñ çüãđŕõ ãpãŕţë ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoBibliaBoton" xml:space="preserve">
+    <value>[Ëľ đë ľã Ɓïƀľïã ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoBibliaAyuda" xml:space="preserve">
+    <value>[Çõmõ šë pŕõýëçţã đëšđë ľã pëšţãñã Ɓïƀľïã, çõñ šü ţëmã ý ľã çïţã ãƀãjõ ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinBiblia" xml:space="preserve">
+    <value>[Ñõ ĥãý üñã Ɓïƀľïã ïñšţãľãđã ~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinPasaje" xml:space="preserve">
+    <value>[Ëšţã đïãpõšïţïvã đë vëŕšíçüľõ ţõđãvíã ñõ ţïëñë pãšãjë. «➕ Ãĝŕëĝãŕ pãšãjë…» põñë ľõš vëŕšíçüľõš ëñ šü ľüĝãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinVersiculos" xml:space="preserve">
+    <value>[Ëšţë šëŕmóñ ţõđãvíã ñõ ţïëñë vëŕšíçüľõš đë ľã Ɓïƀľïã. «➕ Ãĝŕëĝãŕ pãšãjë…» ľõš šümã. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.LookBiblia" xml:space="preserve">
+    <value>[fõŕmãţõ đë ľã Ɓïƀľïã ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.LookSermon" xml:space="preserve">
+    <value>[fõŕmãţõ đëľ šëŕmóñ ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.EditarTitulo" xml:space="preserve">
+    <value>[Ëđïţãŕ ëľ pãšãjë ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.EditarMensaje" xml:space="preserve">
+    <value>[Ëšçŕïƀí ëľ pãšãjë çõmõ ľõ qüëŕéš. Ĥõý ëš {0}: põŕ ëjëmpľõ «{1} {2}:{3}-{4}» šümã đõš vëŕšíçüľõš ãñţëš ý đõš đëšpüéš. Ľõ qüë ýã ţïëñë qüëđã çõmõ ëšţá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.OtroCapitulo" xml:space="preserve">
+    <value>[«{0}» ëš đë õţŕõ çãpíţüľõ. Pãŕã šümãŕľõ üšá «➕ Ãĝŕëĝãŕ pãšãjë…». ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.ExtenderTitulo" xml:space="preserve">
+    <value>[Ëẋţëñđëŕ ëľ pãšãjë ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinMas" xml:space="preserve">
+    <value>[{0} {1} ñõ ţïëñë máš vëŕšíçüľõš đë ëšë ľãđõ. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Lista.Duplicar" xml:space="preserve">
+    <value>[Đüpľïçãŕ ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Lista.Eliminar" xml:space="preserve">
+    <value>[Ëľïmïñãŕ ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Lista.EliminarTecla" xml:space="preserve">
+    <value>[Šüpŕ ~~]</value>
+  </data>
+  <data name="DisenoCancion.Lista.CopiarFormatoDe" xml:space="preserve">
+    <value>[Çõpïãŕ fõŕmãţõ đë «{0}» ~~~~~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.Escribi" xml:space="preserve">
+    <value>[Ëšçŕïƀí üñ pãšãjë, põŕ ëjëmpľõ «Jüãñ 2:3-7». ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.PorDiapositiva" xml:space="preserve">
+    <value>[Vëŕšíçüľõš põŕ đïãpõšïţïvã (1 = üñõ ëñ çãđã üñã, 2 = đë ã đõš…) ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.Formato" xml:space="preserve">
+    <value>[Fõŕmãţõ đë ľõš vëŕšíçüľõš ~~~~~~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.FormatoSermon" xml:space="preserve">
+    <value>[Ëľ đëľ šëŕmóñ: šü đïšëñõ, çõñ ľã çïţã ëñ üñ çüãđŕõ ãpãŕţë ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.FormatoBiblia" xml:space="preserve">
+    <value>[Ëľ đë ľã Ɓïƀľïã: çõmõ šë pŕõýëçţã đëšđë ľã pëšţãñã Ɓïƀľïã, çõñ šü ţëmã ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.Version" xml:space="preserve">
+    <value>[Vëŕšïóñ ~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.Segunda" xml:space="preserve">
+    <value>[Šëĝüñđã vëŕšïóñ (çãđã vëŕšíçüľõ ëñ ľãš đõš, çõmõ ëñ ľã pëšţãñã Ɓïƀľïã) ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.Ninguna" xml:space="preserve">
+    <value>[Ñïñĝüñã ~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.DespuesSePuede" xml:space="preserve">
+    <value>[Šë püëđë çãmƀïãŕ đëšpüéš ëñ ëľ ëđïţõŕ đëľ šëŕmóñ, pëšţãñã «Vëŕšíçüľõš». ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="Versiculos.Pregunta.Aceptar" xml:space="preserve">
+    <value>[Ãçëpţãŕ ~~~]</value>
   </data>
   <data name="DisenoCancion.VinetasAyuda" xml:space="preserve">
     <value>[Põñë õ qüïţã ľã vïñëţã đë ľõš ŕëñĝľõñëš ëľëĝïđõš. Ëšçŕïƀïëñđõ, Ëñţëŕ ãĝŕëĝã ľã šïĝüïëñţë; Ëñţëŕ ëñ üñã vïñëţã vãçíã ţëŕmïñã ľã ľïšţã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>

@@ -1,3 +1,5 @@
+using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Stage;
@@ -89,6 +91,59 @@ internal static class DesignerSamples
         });
 
         Song sermon = new() { Title = "La gracia que alcanza", IsSermon = true, Sections = [title, points, text, verse] };
+        for (var i = 0; i < sermon.Sections.Count; i++)
+            sermon.Sections[i].Order = i;
+        return sermon;
+    }
+
+    /// <summary>The Bible the sample sermon's editor brings its verses from: «RVR», one chapter of John.</summary>
+    private static IReadOnlyList<BibleVerseResult> JohnThree(BibleReference reference)
+    {
+        string[] words =
+        [
+            "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
+            "Porque no envió Dios á su Hijo al mundo para que condene al mundo, mas para que el mundo sea salvo por él.",
+            "El que en él cree, no es condenado; mas el que no cree, ya es condenado, porque no creyó en el nombre del unigénito Hijo de Dios.",
+        ];
+        var first = reference.VerseStart ?? 16;
+        var last = Math.Min(18, reference.VerseEnd ?? first);
+        return [.. Enumerable.Range(first, Math.Max(0, last - first + 1)).Where(v => v >= 16)
+            .Select(v => new BibleVerseResult(43, "Juan", 3, v, words[v - 16]))];
+    }
+
+    /// <summary>
+    /// What the main window gives the sermon editor to bring Bible verses from
+    /// (tanda 28n-bis): a Bible called «RVR» with John 3:16-18, in the sermon's
+    /// own look or the Bible's.
+    /// </summary>
+    public static SermonLook BibleLook() => new()
+    {
+        Choices = _ => [],
+        ChooseLook = _ => null,
+        EditTheme = _ => SermonTheme(),
+        BibleTheme = new SlideTheme
+        {
+            Name = "Biblia", Kind = ThemeKind.Bible, BackgroundColor = "#101820", TextColor = "#F2EBDD", FontFamily = "Georgia",
+        },
+        Version = "RVR",
+        AskVerses = (_, _, start, _) => start,
+        ReadPassage = text => text.Contains("Juan 3", StringComparison.Ordinal) ? new BibleReference(43, 3, 16, 18) : null,
+        GetVerses = JohnThree,
+        GetVersesIn = (_, _) => [],
+    };
+
+    /// <summary>
+    /// <see cref="Sermon"/> with John 3:16-18 brought in from the Bible after
+    /// its points, one verse to a slide in the sermon's design (tanda 28n-bis).
+    /// </summary>
+    public static Song SermonWithVerses()
+    {
+        var sermon = Sermon();
+        var theme = SermonTheme();
+        var verses = SermonSlides.FromVerses(
+            JohnThree(new BibleReference(43, 3, 16, 18)), 1, theme.TextColor, SermonDesign.Of(theme), VerseLook.Sermon, "RVR",
+            passage: "juan3");
+        sermon.Sections.InsertRange(2, verses);
         for (var i = 0; i < sermon.Sections.Count; i++)
             sermon.Sections[i].Order = i;
         return sermon;
