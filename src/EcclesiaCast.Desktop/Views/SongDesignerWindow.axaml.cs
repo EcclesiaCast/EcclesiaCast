@@ -90,6 +90,7 @@ public sealed partial class SongDesignerWindow : Window
             if (!_rebuilding)
                 SlideChanged();
         };
+        SetUpSlideList();
         SetUpVerses();
         BoxPicker.SelectionChanged += (_, _) => BoxPickerChanged();
 
