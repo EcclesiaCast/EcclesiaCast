@@ -123,25 +123,28 @@ public sealed partial class App : Application
         {
             splash.Close();
 
-            // A copy made on another computer may point at pictures and videos
-            // that are not here (an old copy without its files, or tabs left
-            // out of it): said first, as WPF does before its window opens. The
-            // Mac's folder picker needs a window, so it waits for this one.
-            if (restored && _services?.GetService<Presentation.Services.IBackupDialog>() is Presentation.Services.BackupDialog backup)
-                Dispatcher.UIThread.Post(() =>
-                {
-                    if (backup.FindMissingFiles(afterRestore: true))
-                        vm.ReloadAfterRelink();
-                });
-
             // With the window on screen, and after it is drawn: what opens by
             // itself waits for the operator, as WPF's ContentRendered does.
-            Dispatcher.UIThread.Post(() => _ = StartupNotices.ShowAsync(
-                settings,
-                () => menus.ShowAbout(firstRun: true),
-                vm.OfferInstalledBiblePackageAsync,
-                main.StartWelcomeTour,
-                () => run.Feedback.AskAfterCrash(run.LastRunCrashed)));
+            Dispatcher.UIThread.Post(() =>
+            {
+                // A copy made on another computer may point at pictures and
+                // videos that are not here (an old copy without its files, or
+                // tabs left out of it): asked first, as WPF does before its
+                // window opens. The Mac's folder picker needs a window, so it
+                // waits for this one; the notices of the start come only once
+                // it is answered (its dialogs wait for the operator), never
+                // over it (revisión de la 28o).
+                if (restored && _services?.GetService<Presentation.Services.IBackupDialog>() is Presentation.Services.BackupDialog backup
+                    && backup.FindMissingFiles(afterRestore: true))
+                    vm.ReloadAfterRelink();
+
+                _ = StartupNotices.ShowAsync(
+                    settings,
+                    () => menus.ShowAbout(firstRun: true),
+                    vm.OfferInstalledBiblePackageAsync,
+                    main.StartWelcomeTour,
+                    () => run.Feedback.AskAfterCrash(run.LastRunCrashed));
+            });
 
             // The quiet search of a new version (only on a Mac, batch 25).
             _services?.GetService<MacUpdates>()?.StartAutomaticCheck();
