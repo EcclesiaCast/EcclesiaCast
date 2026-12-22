@@ -3,6 +3,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
 
@@ -92,6 +93,65 @@ public sealed class SermonDesignerTests
         Assert.StartsWith(Bullets.Mark, editor.Text);
         window.Close();
         Assert.False(vm.Saved);
+    }
+
+    private static SermonLook LookCounting(Action retouched, SermonLookStart start = SermonLookStart.None) => new()
+    {
+        StartWith = start,
+        Choices = pending => LookChoices.ForSermon(DesignerSamples.SermonTheme(), false, pending?.Design, []),
+        ChooseLook = _ => null,
+        EditTheme = _ => DesignerSamples.SermonTheme(),
+        EditDesign = (_, _) =>
+        {
+            retouched();
+            return null;
+        },
+    };
+
+    [AvaloniaFact]
+    public void Opened_from_the_main_window_it_has_the_design_buttons_and_retouches_when_asked()
+    {
+        var retouched = 0;
+        var vm = new SongDesignerViewModel(DesignerSamples.Sermon(), DesignerSamples.SermonTheme(), new FakeColorPicker(),
+            SampleFonts.Two(), LookCounting(() => retouched++));
+        var window = new SongDesignerWindow(vm, 0);
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.True(Named<StackPanel>(window, "SermonLookPanel").IsVisible);
+        Assert.Equal("Retocar el diseño…", Named<TextBlock>(window, "RetouchButtonText").Text);
+        Assert.StartsWith("Diseño", Named<TextBlock>(window, "LookButtonText").Text);
+        Assert.Equal(0, retouched);
+
+        Named<Button>(window, "RetouchButton").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(1, retouched);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void Retouch_from_the_right_click_opens_the_design_editor_when_the_window_is_on_screen()
+    {
+        var retouched = 0;
+        var vm = new SongDesignerViewModel(DesignerSamples.Sermon(), DesignerSamples.SermonTheme(), new FakeColorPicker(),
+            SampleFonts.Two(), LookCounting(() => retouched++, SermonLookStart.Theme));
+        var window = new SongDesignerWindow(vm, 0);
+        Assert.Equal(0, retouched);
+
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal(1, retouched);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void Without_the_main_window_there_are_no_design_buttons()
+    {
+        var (window, _, _) = Open();
+
+        Assert.False(Named<StackPanel>(window, "SermonLookPanel").IsVisible);
+        window.Close();
     }
 
     [AvaloniaFact]

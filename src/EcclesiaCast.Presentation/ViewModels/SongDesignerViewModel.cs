@@ -122,6 +122,8 @@ public sealed class SongDesignerViewModel
         _overrides = song.Sections.Select(s => s.GetOverride()).ToList();
         _texts = song.Sections.Select(s => s.Text).ToList();
         _working = song.Sections.ToList();
+        if (look is not null)
+            RememberSavedLooks();
     }
 
     /// <summary>The installed fonts, for the font box.</summary>
@@ -193,6 +195,139 @@ public sealed class SongDesignerViewModel
         _touched.UnionWith(shifted);
 
         return at;
+    }
+
+    // ── El diseño o el tema desde el editor (WPF's SongDesignerWindow.Look.cs) ──
+
+    /// <summary>The design chosen here: on saving, the slides not touched take its colours and places too.</summary>
+    private SermonDesign? _design;
+
+    /// <summary>Each slide's own design as it was saved, to go back to it («Como estaba»).</summary>
+    private readonly Dictionary<SongSection, SlideOverride?> _savedOverrides = new(ReferenceEqualityComparer.Instance);
+
+    /// <summary>The look buttons are there: the editor was opened from the main window with its looks.</summary>
+    public bool HasLook => _look is not null;
+
+    /// <summary>The theme or design editor opens as soon as the window is on screen (the right click asked for it).</summary>
+    public bool StartsRetouching => _look?.StartWith == SermonLookStart.Theme;
+
+    /// <summary>«Diseño: Vino…» or «Tema…»: what the look button says after its sign.</summary>
+    public string LookButtonText
+    {
+        get
+        {
+            var what = IsSermon ? Textos.DisenoCancion_Diseno : Textos.DisenoCancion_Tema;
+            var on = _look?.Choices(_look.PendingChoice).FirstOrDefault(c => c.IsOn);
+            return on is null ? $"{what}…" : $"{what}: {on.Name}…";
+        }
+    }
+
+    /// <summary>What «✏ Retocar» says after its sign, and its help.</summary>
+    public string RetouchText => IsSermon ? Textos.DisenoCancion_RetocarDiseno : Textos.DisenoCancion_RetocarLetra;
+
+    public string RetouchHelp => IsSermon ? Textos.DisenoCancion_RetocarDisenoAyuda : Textos.DisenoCancion_RetocarTemaAyuda;
+
+    public string LookHelp => IsSermon ? Textos.DisenoCancion_DisenoAyuda : Textos.DisenoCancion_TemaAyuda;
+
+    private void RememberSavedLooks()
+    {
+        for (var i = 0; i < _working.Count; i++)
+            _savedOverrides[_working[i]] = _overrides[i];
+    }
+
+    /// <summary>
+    /// «🎨 Diseño» (a sermon) or «🎨 Tema» (a song): the gallery, on the slides
+    /// as they are here, the one chosen first and one of each kind. What is
+    /// chosen is drawn at once and waits for saving. True when the theme
+    /// editor (or the sermon's design editor) is asked to open afterwards.
+    /// </summary>
+    public bool ChooseLook(int selected)
+    {
+        if (_look is null)
+            return false;
+
+        var labels = _working.Select(s => (string?)s.Label).ToList();
+        var picked = LookSamples.Pick(labels, Math.Max(0, selected), IsSermon);
+        var slides = picked
+            .Select(i => new GallerySlide(_working[i].Label, BuildSlide(i), _savedOverrides.GetValueOrDefault(_working[i]),
+                KeepsTheme: !ReferenceEquals(ThemeAt(i), _theme)))
+            .ToList();
+        if (IsSermon)
+            GallerySlides.AddSermonExamples(slides, labels, _theme, _song.Title);
+
+        var answer = _look.ChooseLook(new LookGalleryRequest
+        {
+            Title = string.Format(IsSermon ? Textos.Looks_TituloSermon : Textos.Looks_TituloCancion, _song.Title),
+            IsSermon = IsSermon,
+            Choices = _look.Choices(_look.PendingChoice),
+            Slides = slides,
+            Focus = Math.Max(0, picked.ToList().IndexOf(Math.Max(0, selected))),
+            InEditor = true,
+            Backdrop = _look.Backdrop,
+        });
+        if (answer is null)
+            return false;
+
+        PutLook(answer.Choice);
+        return answer.Retouch;
+    }
+
+    /// <summary>
+    /// Draws the slides with a look from the gallery; it waits for saving. A
+    /// sermon's design recolours and places the titles; going back to the
+    /// look saved takes the saved colours and places again.
+    /// </summary>
+    private void PutLook(LookChoice choice)
+    {
+        _look!.PendingChoice = choice.IsSaved ? null : choice;
+        _design = choice.Design;
+        _theme = choice.Theme;
+        if (!IsSermon)
+            return;
+
+        for (var i = 0; i < _overrides.Count; i++)
+        {
+            if (_overrides[i]?.Verses is { Look: VerseLook.Bible })
+                continue;
+            _overrides[i] = choice.Dress(_overrides[i], _savedOverrides.GetValueOrDefault(_working[i]), _working[i].Label);
+        }
+    }
+
+    /// <summary>
+    /// «✏ Retocar»: on a sermon, its design editor over the title, points and
+    /// verse as they are here, and the slides are dressed with the design it
+    /// leaves; on a song, the theme editor on its theme. Either way the slides
+    /// are drawn again with what it leaves (the window redraws them all).
+    /// </summary>
+    public void EditTheme()
+    {
+        if (_look is null)
+            return;
+
+        if (IsSermon && _look.EditDesign is { } editDesign)
+        {
+            var labels = _working.Select(s => (string?)s.Label).ToList();
+            var slides = GallerySlidesForDesign.Pick(labels, BuildSlide, _theme, _song.Title);
+            var pending = _look.PendingChoice;
+            var theme = editDesign(pending, slides);
+            if (pending is not null)
+                _look.PendingChoice = null; // saved as the theme before the design editor opened
+            if (theme is null)
+                return;
+
+            _theme = theme;
+            _design = SermonDesign.Of(theme);
+            if (_design is not null)
+            {
+                for (var i = 0; i < _overrides.Count; i++)
+                    _overrides[i] = SermonSlides.Restyle(_overrides[i], _working[i].Label, _design);
+            }
+
+            return;
+        }
+
+        _theme = _look.EditTheme(_look.PendingChoice);
+        _look.PendingChoice = null; // saved as the theme before the theme editor opened
     }
 
     /// <summary>The words of a verse are the Bible's: only its reference and its format change (WPF's EnterEdit).</summary>
@@ -787,6 +922,8 @@ public sealed class SongDesignerViewModel
             // the rest are left alone so they keep following the theme.
             if (_touched.Contains(i))
                 section.SetOverride(Clean(_overrides[i]));
+            else if (_design is not null)
+                section.SetOverride(SermonSlides.Restyle(section.GetOverride(), section.Label, _design));
             keep.Add(section);
         }
 

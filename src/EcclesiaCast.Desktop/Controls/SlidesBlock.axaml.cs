@@ -243,6 +243,24 @@ public sealed partial class SlidesBlock : UserControl
         (source as Visual)?.GetSelfAndVisualAncestors().OfType<Button>()
             .FirstOrDefault(b => b.Classes.Contains("slide"));
 
+    /// <summary>
+    /// «➕ Diapositiva»: on a song, one to write at the end; on a sermon, the
+    /// menu of its formats first (WPF's NewSlideButton_Click, tanda 28n).
+    /// </summary>
+    private void NewSlide_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_vm is not { } vm)
+            return;
+
+        if (vm.SelectedSong is not { IsSermon: true })
+        {
+            vm.NewSlideCommand.Execute(null);
+            return;
+        }
+
+        MainWindow.OpenRows(NewSlideButton, SlideMenus.SermonFormats(vm, null));
+    }
+
     private void SongBackground_Click(object? sender, RoutedEventArgs e)
     {
         if (_vm is not { } vm)

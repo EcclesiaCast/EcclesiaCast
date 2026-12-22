@@ -2558,6 +2558,38 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="DisenoCancion.AplicarTipoAyuda" xml:space="preserve">
     <value>Copia el formato (cuadros, letra, colores y lugares) de esta diapositiva a las demás del mismo tipo: un título a los títulos, un versículo a los versículos. Lo escrito no se toca</value>
   </data>
+  <data name="DisenoCancion.Diseno" xml:space="preserve">
+    <value>Diseño</value>
+    <comment>The look button of the designer on a sermon, after its palette sign: «Diseño: Vino…».</comment>
+  </data>
+  <data name="DisenoCancion.Tema" xml:space="preserve">
+    <value>Tema</value>
+    <comment>The same on a song: «Tema: Azul…».</comment>
+  </data>
+  <data name="DisenoCancion.DisenoAyuda" xml:space="preserve">
+    <value>Elegí entre los diseños listos viendo el sermón con cada uno. Se ve enseguida y queda al guardar</value>
+  </data>
+  <data name="DisenoCancion.TemaAyuda" xml:space="preserve">
+    <value>Elegí el tema de la canción viendo la canción con cada uno: el principal, tus temas o una plantilla lista. Queda al guardar</value>
+  </data>
+  <data name="DisenoCancion.ElegirDiseno" xml:space="preserve">
+    <value>Elegir el diseño</value>
+  </data>
+  <data name="DisenoCancion.RetocarDiseno" xml:space="preserve">
+    <value>Retocar el diseño…</value>
+  </data>
+  <data name="DisenoCancion.RetocarLetra" xml:space="preserve">
+    <value>Retocar letra y colores…</value>
+  </data>
+  <data name="DisenoCancion.RetocarDisenoAyuda" xml:space="preserve">
+    <value>Abre el editor del diseño del sermón: el título, los puntos y el versículo, uno por uno (letra, tamaño, color, lugar y fondo)</value>
+  </data>
+  <data name="DisenoCancion.RetocarTemaAyuda" xml:space="preserve">
+    <value>Abre el editor de temas sobre el tema de esta canción (letra, colores, fondo); lo que cambies ahí se guarda al cerrarlo</value>
+  </data>
+  <data name="Diapositivas.NuevaAyuda" xml:space="preserve">
+    <value>Agregar una diapositiva al final (en un sermón, eligiendo el formato). Para ponerla en otro lugar: clic derecho sobre una diapositiva → «Nueva diapositiva después de esta».</value>
+  </data>
   <data name="DisenoSermon.Titulo" xml:space="preserve">
     <value>Diseño del sermón</value>
   </data>

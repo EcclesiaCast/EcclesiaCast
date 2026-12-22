@@ -314,9 +314,9 @@
                         ToolTip.Tip="{Binding UndoSongHint}" ToolTip.ShowOnDisabled="True"/>
                 <Button Name="NewSlideButton" DockPanel.Dock="Right" FontSize="11" Padding="8,4" Margin="6,0,0,0"
                         Theme="{StaticResource DarkButton}"
-                        Command="{Binding NewSlideCommand}"
+                        Click="NewSlide_Click"
                         AutomationProperties.Name="Diapositiva nueva"
-                        ToolTip.Tip="Escribir una diapositiva nueva al final de la canción. Para ponerla en otro lugar: clic derecho sobre una diapositiva → «Nueva diapositiva después de esta».">
+                        ToolTip.Tip="{t:T Diapositivas.NuevaAyuda}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
                         <TextBlock Text=" Diapositiva" VerticalAlignment="Center"/>

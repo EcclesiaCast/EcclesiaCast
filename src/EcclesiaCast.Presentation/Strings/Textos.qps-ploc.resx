@@ -2147,6 +2147,36 @@
   <data name="DisenoCancion.AplicarTipoAyuda" xml:space="preserve">
     <value>[Çõpïã ëľ fõŕmãţõ (çüãđŕõš, ľëţŕã, çõľõŕëš ý ľüĝãŕëš) đë ëšţã đïãpõšïţïvã ã ľãš đëmáš đëľ mïšmõ ţïpõ: üñ ţíţüľõ ã ľõš ţíţüľõš, üñ vëŕšíçüľõ ã ľõš vëŕšíçüľõš. Ľõ ëšçŕïţõ ñõ šë ţõçã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="DisenoCancion.Diseno" xml:space="preserve">
+    <value>[Đïšëñõ ~~]</value>
+  </data>
+  <data name="DisenoCancion.Tema" xml:space="preserve">
+    <value>[Ţëmã ~~]</value>
+  </data>
+  <data name="DisenoCancion.DisenoAyuda" xml:space="preserve">
+    <value>[Ëľëĝí ëñţŕë ľõš đïšëñõš ľïšţõš vïëñđõ ëľ šëŕmóñ çõñ çãđã üñõ. Šë vë ëñšëĝüïđã ý qüëđã ãľ ĝüãŕđãŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.TemaAyuda" xml:space="preserve">
+    <value>[Ëľëĝí ëľ ţëmã đë ľã çãñçïóñ vïëñđõ ľã çãñçïóñ çõñ çãđã üñõ: ëľ pŕïñçïpãľ, ţüš ţëmãš õ üñã pľãñţïľľã ľïšţã. Qüëđã ãľ ĝüãŕđãŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.ElegirDiseno" xml:space="preserve">
+    <value>[Ëľëĝïŕ ëľ đïšëñõ ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.RetocarDiseno" xml:space="preserve">
+    <value>[Ŕëţõçãŕ ëľ đïšëñõ… ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.RetocarLetra" xml:space="preserve">
+    <value>[Ŕëţõçãŕ ľëţŕã ý çõľõŕëš… ~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.RetocarDisenoAyuda" xml:space="preserve">
+    <value>[Ãƀŕë ëľ ëđïţõŕ đëľ đïšëñõ đëľ šëŕmóñ: ëľ ţíţüľõ, ľõš püñţõš ý ëľ vëŕšíçüľõ, üñõ põŕ üñõ (ľëţŕã, ţãmãñõ, çõľõŕ, ľüĝãŕ ý fõñđõ) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.RetocarTemaAyuda" xml:space="preserve">
+    <value>[Ãƀŕë ëľ ëđïţõŕ đë ţëmãš šõƀŕë ëľ ţëmã đë ëšţã çãñçïóñ (ľëţŕã, çõľõŕëš, fõñđõ); ľõ qüë çãmƀïëš ãĥí šë ĝüãŕđã ãľ çëŕŕãŕľõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Diapositivas.NuevaAyuda" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ üñã đïãpõšïţïvã ãľ fïñãľ (ëñ üñ šëŕmóñ, ëľïĝïëñđõ ëľ fõŕmãţõ). Pãŕã põñëŕľã ëñ õţŕõ ľüĝãŕ: çľïç đëŕëçĥõ šõƀŕë üñã đïãpõšïţïvã → «Ñüëvã đïãpõšïţïvã đëšpüéš đë ëšţã». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="DisenoSermon.Titulo" xml:space="preserve">
     <value>[Đïšëñõ đëľ šëŕmóñ ~~~~~~]</value>
   </data>

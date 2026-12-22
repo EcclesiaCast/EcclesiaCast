@@ -13,8 +13,6 @@ internal static class MacPending
     /// <summary>Whole texts (short ones), and the start of the long ones.</summary>
     private static readonly string[] Texts =
     [
-        // Las diapositivas: los sermones.
-        "Agregar una diapositiva al final (en un sermón",
         // El menú: la Multivista ya está, pero sin la celda de OBS (la Mac no tiene la página de
         // «/salida» adentro del programa), así que su fila se llama «Multivista (público y
         // escenario)…» y su ayuda no nombra OBS. Sale de acá cuando la transmisión se vea.

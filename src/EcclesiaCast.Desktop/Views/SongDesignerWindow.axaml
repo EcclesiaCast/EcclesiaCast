@@ -506,6 +506,27 @@
                 <Button Name="ResetSlideButton" Content="Restablecer diapositiva" Theme="{StaticResource DarkButton}" Margin="8,0,0,0"
                         Click="ResetSlide_Click" Padding="14,8"
                         ToolTip.Tip="Esta diapositiva vuelve a seguir el tema"/>
+                <StackPanel Name="SermonLookPanel" Orientation="Horizontal" IsVisible="False" Margin="16,0,0,0">
+                    <!-- La galería de diseños (sermón) o de temas (canción), con miniaturas;
+                         el botón dice cuál está puesto. -->
+                    <Button Name="LookButton" Theme="{StaticResource DarkButton}"
+                            Click="Look_Click" Padding="14,8" MaxWidth="260"
+                            BorderBrush="{StaticResource AccentBrush}"
+                            AutomationProperties.Name="{t:T DisenoCancion.ElegirDiseno}">
+                        <StackPanel Orientation="Horizontal">
+                            <PathIcon Data="{StaticResource PaletteSign}" Width="13" Height="13" Margin="0,0,6,0"/>
+                            <TextBlock Name="LookButtonText" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Name="RetouchButton" Theme="{StaticResource DarkButton}"
+                            Margin="8,0,0,0" Click="Retouch_Click" Padding="14,8"
+                            AutomationProperties.Name="{t:T DisenoCancion.RetocarLetra}">
+                        <StackPanel Orientation="Horizontal">
+                            <PathIcon Data="{StaticResource PencilSign}" Width="12" Height="12" Margin="0,0,6,0"/>
+                            <TextBlock Name="RetouchButtonText" Text="{t:T DisenoCancion.RetocarLetra}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" Click="Save_Click" Padding="22,8"/>

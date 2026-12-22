@@ -16,7 +16,7 @@ public sealed class AvaloniaSongDesigner(IColorPicker colorPicker, IFontCatalog 
 {
     public bool Edit(Song song, SlideTheme resolvedTheme, int selectIndex, SermonLook? look = null)
     {
-        var viewModel = new SongDesignerViewModel(song, resolvedTheme, colorPicker, fonts);
+        var viewModel = new SongDesignerViewModel(song, resolvedTheme, colorPicker, fonts, look);
         Modal.Run(new SongDesignerWindow(viewModel, selectIndex));
         return viewModel.Saved;
     }

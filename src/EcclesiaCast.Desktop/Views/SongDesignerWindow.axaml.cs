@@ -73,6 +73,9 @@ public sealed partial class SongDesignerWindow : Window
             ToolTip.SetTip(ResetSlideButton, Textos.DisenoCancion_RestablecerSermonAyuda);
         }
 
+        if (_vm.HasLook)
+            SetUpLook();
+
         FontCombo.ItemsSource = _vm.FontNames;
 
         for (var i = 0; i < _vm.SlideCount; i++)
@@ -320,6 +323,60 @@ public sealed partial class SongDesignerWindow : Window
         // An empty slide goes straight into writing, as a double click on the box would.
         if (write)
             Dispatcher.UIThread.Post(EnterEdit, DispatcherPriority.Input);
+    }
+
+    // ── El diseño o el tema (WPF's SongDesignerWindow.Look.cs) ───
+
+    private void SetUpLook()
+    {
+        SermonLookPanel.IsVisible = true;
+        RetouchButtonText.Text = _vm.RetouchText;
+        Avalonia.Automation.AutomationProperties.SetName(RetouchButton, _vm.RetouchText);
+        ToolTip.SetTip(RetouchButton, _vm.RetouchHelp);
+        ToolTip.SetTip(LookButton, _vm.LookHelp);
+        UpdateLookButton();
+
+        // From the right click on the list: the theme editor opens over the editor, on the slides.
+        if (_vm.StartsRetouching)
+            Opened += (_, _) => Dispatcher.UIThread.Post(EditTheme, DispatcherPriority.Background);
+    }
+
+    /// <summary>«🎨 Diseño: Vino…», with the name of the look on now.</summary>
+    private void UpdateLookButton() => LookButtonText.Text = _vm.LookButtonText;
+
+    private void Look_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_editing)
+            CommitEdit();
+        var retouch = _vm.ChooseLook(Selected);
+        RedrawAll();
+        if (retouch)
+            EditTheme();
+    }
+
+    private void Retouch_Click(object? sender, RoutedEventArgs e) => EditTheme();
+
+    private void EditTheme()
+    {
+        if (_editing)
+            CommitEdit();
+        _vm.EditTheme();
+        RedrawAll();
+    }
+
+    /// <summary>Every slide drawn again, and the one chosen with its box and its panel.</summary>
+    private void RedrawAll()
+    {
+        for (var i = 0; i < _thumbs.Count; i++)
+            _thumbs[i].Slide = _vm.BuildSlide(i);
+        UpdateLookButton();
+
+        if (Selected < 0)
+            return;
+        var over = _vm.SelectSlide(Selected);
+        RebuildBoxPicker();
+        LoadControls(over);
+        RefreshSelected();
     }
 
     // ── Viñetas ──────────────────────────────────────────────────
