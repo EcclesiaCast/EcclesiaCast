@@ -89,6 +89,50 @@ internal static class MainWindowScreens
         yield return ("multivista", () => Multiview(560), 1100);
         yield return ("multivista-chica", () => Multiview(360), 640);
         yield return ("multivista-baja", () => Multiview(339), 900);
+        // Batch 28k: one card of each kind (background of its own with «Brillo», the sermon's card, a verse).
+        yield return ("diapositivas-miniaturas", Thumbnails, ThumbnailsWidth);
+    }
+
+    /// <summary>The width of the sample of cards: four of 240 with 6 around each.</summary>
+    private const double ThumbnailsWidth = 4 * (240 + 12);
+
+    private static FrameworkElement Thumbnails()
+    {
+        var pixels = ThumbnailSamples.Picture();
+        var picture = BitmapSource.Create(ThumbnailSamples.PictureWidth, ThumbnailSamples.PictureHeight, 96, 96,
+            PixelFormats.Bgra32, null, pixels, ThumbnailSamples.PictureWidth * 4);
+        picture.Freeze();
+
+        var panel = new WrapPanel();
+        foreach (var sample in ThumbnailSamples.Cards())
+        {
+            var card = new EcclesiaCast.App.Controls.SlideThumbnail
+            {
+                Slide = sample.Slide,
+                Backdrop = sample.OwnPicture ? picture : null,
+                BackdropBrightness = sample.Brightness,
+            };
+            panel.Children.Add(new Border
+            {
+                Width = 240,
+                Height = 135,
+                Margin = new Thickness(6),
+                CornerRadius = new CornerRadius(6),
+                Background = new SolidColorBrush(Color.FromRgb(0x10, 0x14, 0x1E)),
+                BorderBrush = (Brush)Application.Current.Resources["LineBrush"],
+                BorderThickness = new Thickness(1),
+                Padding = new Thickness(1),
+                Child = card,
+            });
+        }
+
+        // Drawn now: the bench never runs the dispatcher the cards wait for.
+        panel.Measure(new Size(ThumbnailsWidth, double.PositiveInfinity));
+        panel.Arrange(new Rect(panel.DesiredSize));
+        foreach (var card in VisualDescendants<EcclesiaCast.App.Controls.SlideThumbnail>(panel))
+            card.DrawNow();
+        panel.UpdateLayout();
+        return panel;
     }
 
     /// <summary>
@@ -287,6 +331,17 @@ internal static class MainWindowScreens
         if (laidOut is not null)
         {
             laidOut(window);
+            host.UpdateLayout();
+        }
+
+        // The cards of the slide grid draw themselves when the computer is free,
+        // which never happens here (batch 28k): drawn now, so the picture shows
+        // the slides as the program does.
+        var cards = VisualDescendants<EcclesiaCast.App.Controls.SlideThumbnail>(part).ToList();
+        if (cards.Count > 0)
+        {
+            foreach (var card in cards)
+                card.DrawNow();
             host.UpdateLayout();
         }
 

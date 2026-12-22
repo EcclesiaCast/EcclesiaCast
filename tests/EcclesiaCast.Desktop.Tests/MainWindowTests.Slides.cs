@@ -96,7 +96,11 @@ public sealed partial class MainWindowTests
     public void A_long_slide_reads_smaller_instead_of_being_cut()
     {
         using var open = new OpenWindow();
+        // The text only cards (the previous and next chapter) are what shrinks the words
+        // now: the others draw the slide itself. The first one is shown as such.
         var text = CardTextOf(CardOf(open, 0));
+        text.GetVisualAncestors().OfType<FittedText>().First().IsVisible = true;
+        ScreenBenchTests.Settle();
         Assert.Equal(open.Vm.SlideCardFontSize, text.FontSize);
 
         text.Text = string.Join(" ", Enumerable.Repeat("aleluya gloria", 40));

@@ -187,6 +187,12 @@ public sealed class SlideThumbnail : Border
         }, DispatcherPriority.Background);
     }
 
+    /// <summary>
+    /// Draws the card now. Only the screens bench uses it: it never runs the
+    /// dispatcher, so the drawing a card queues would never come.
+    /// </summary>
+    public void DrawNow() => DrawSlide();
+
     private void DrawSlide()
     {
         _canvas.Children.Clear();

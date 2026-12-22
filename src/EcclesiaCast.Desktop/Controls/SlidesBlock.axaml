@@ -49,13 +49,22 @@
             <Setter Property="Background" Value="#10141E"/>
             <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Padding" Value="1"/>
         </Style>
         <Style Selector="Button.slide:pointerover Border.card">
             <Setter Property="Background" Value="#1A2030"/>
+            <Setter Property="BorderBrush" Value="#5A6478"/>
+        </Style>
+        <!-- La tarjeta con el foco del teclado (la que borra Supr) -->
+        <Style Selector="Button.slide:focus-visible Border.card">
+            <Setter Property="BorderBrush" Value="#8A94A8"/>
         </Style>
         <Style Selector="Border.card.page">
             <Setter Property="Padding" Value="4"/>
+        </Style>
+        <!-- Una página de presentación: la miniatura, no la diapositiva dibujada -->
+        <Style Selector="Border.card.page controls|SlideThumbnail">
+            <Setter Property="IsVisible" Value="False"/>
         </Style>
         <!-- Buscar en la letra: las que tienen las palabras en amarillo; la que
              proyecta Enter, más marcada -->
@@ -416,7 +425,15 @@
                                         <Panel>
                                             <!-- Todas las tarjetas del mismo tamaño: la letra se
                                                  achica hasta que entra entera -->
-                                            <controls:FittedText IsVisible="{Binding !IsPage}" ClipToBounds="True"
+                                            <!-- La diapositiva como sale en la pantalla: los mismos cortes
+                                                 de renglón y el fondo, con el brillo de su pestaña -->
+                                            <controls:SlideThumbnail Name="CardSlide"
+                                                                     IsVisible="{Binding !IsJump}"
+                                                                     Slide="{Binding Slide}"
+                                                                     Backdrop="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardBackdrop}"
+                                                                     BackdropBrightness="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardBrightness}"/>
+                                            <!-- Las tarjetas de capítulo anterior/siguiente: sólo el texto -->
+                                            <controls:FittedText IsVisible="{Binding IsJump}" ClipToBounds="True" Margin="9"
                                                                  MaxFontSize="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardFontSize}">
                                                 <TextBlock Name="CardText" Text="{Binding PreviewText}" Foreground="White"
                                                            TextWrapping="Wrap" VerticalAlignment="Top"/>
@@ -431,7 +448,7 @@
                                             <!-- El rótulo va en la esquina, encima del texto,
                                                  para no robarle un renglón arriba -->
                                             <Border HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                                    Margin="0,0,-6,-6" Padding="5,1"
+                                                    Margin="0,0,3,3" Padding="5,1"
                                                     CornerRadius="4" Background="#E6262D3D">
                                                 <TextBlock Name="CardLabel" Text="{Binding Label}"
                                                            FontSize="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideLabelFontSize}"
