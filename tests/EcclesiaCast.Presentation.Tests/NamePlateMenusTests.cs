@@ -1,4 +1,5 @@
 using EcclesiaCast.Core.Logos;
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Presentation.Tests;
@@ -67,5 +68,43 @@ public sealed class NamePlateMenusTests : IDisposable
         rows[2].Click!();
 
         Assert.Equal(video, vm.NamePlateImagePath);
+    }
+
+    [Fact]
+    public void The_menu_of_a_saved_plate_has_show_edit_and_the_two_moves_and_each_does_its_own()
+    {
+        using var world = new ViewModelWorld();
+        var vm = world.Build();
+        foreach (var name in new[] { "Ana", "Beto", "Carla" })
+        {
+            vm.NamePlateName = name;
+            vm.SaveNamePlateCommand.Execute(null);
+        }
+
+        // The new ones go in at the top: Carla, Beto, Ana.
+        var beto = vm.SavedNamePlates[1];
+        var rows = NamePlateMenus.Saved(vm, beto);
+
+        Assert.Equal(["Mostrar", "Editar", "", "Subir", "Bajar"], rows.Select(r => r.Header));
+        Assert.Equal(MenuRowKind.Separator, rows[2].Kind);
+        Assert.All(rows.Where(r => r.Kind == MenuRowKind.Item), r => Assert.Same(beto, r.CommandParameter));
+
+        rows[3].Command!.Execute(beto);
+        Assert.Equal(["Beto", "Carla", "Ana"], vm.SavedNamePlates.Select(p => p.Name));
+        // Already at the top: it stays.
+        rows[3].Command!.Execute(beto);
+        Assert.Equal(["Beto", "Carla", "Ana"], vm.SavedNamePlates.Select(p => p.Name));
+        rows[4].Command!.Execute(beto);
+        rows[4].Command!.Execute(beto);
+        rows[4].Command!.Execute(beto);
+        Assert.Equal(["Carla", "Ana", "Beto"], vm.SavedNamePlates.Select(p => p.Name));
+
+        rows[1].Command!.Execute(beto);
+        Assert.Equal("Beto", vm.NamePlateName);
+        Assert.True(vm.IsEditingNamePlate);
+
+        // The order is kept in the settings.
+        Assert.Equal(["Carla", "Ana", "Beto"],
+            NamePlateList.Parse(world.Settings.Get(NamePlateList.SettingKey)).Select(p => p.Name));
     }
 }

@@ -902,6 +902,36 @@
   <data name="Placas.Lista.SoloObs" xml:space="preserve">
     <value>[šóľõ ÕƁŠ ~~~]</value>
   </data>
+  <data name="Placas.Limpiar" xml:space="preserve">
+    <value>[Ľïmpïãŕ ~~~]</value>
+  </data>
+  <data name="Placas.LimpiarNombre" xml:space="preserve">
+    <value>[Ľïmpïãŕ ľõ ëšçŕïţõ ëñ ľã pľãçã ~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.LimpiarAyuda" xml:space="preserve">
+    <value>[Vãçíã ëľ ñõmƀŕë, ëľ çãŕĝõ ý ľã ïmãĝëñ. Ľãš pľãçãš ĝüãŕđãđãš ñõ çãmƀïãñ ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Lista.Ayuda" xml:space="preserve">
+    <value>[Ãŕŕãšţŕãľãš pãŕã õŕđëñãŕľãš. Ľãš ñüëvãš ëñţŕãñ ãŕŕïƀã ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Lista.EditarNombre" xml:space="preserve">
+    <value>[Ëđïţãŕ ľã pľãçã ~~~~~]</value>
+  </data>
+  <data name="Placas.Lista.EditarAyuda" xml:space="preserve">
+    <value>[Çãŕĝãŕ ëšţã pľãçã ãŕŕïƀã pãŕã çãmƀïãŕľã ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Menu.Mostrar" xml:space="preserve">
+    <value>[Mõšţŕãŕ ~~~]</value>
+  </data>
+  <data name="Placas.Menu.Editar" xml:space="preserve">
+    <value>[Ëđïţãŕ ~~]</value>
+  </data>
+  <data name="Placas.Menu.Subir" xml:space="preserve">
+    <value>[Šüƀïŕ ~~]</value>
+  </data>
+  <data name="Placas.Menu.Bajar" xml:space="preserve">
+    <value>[Ɓãjãŕ ~~]</value>
+  </data>
   <data name="Medios.Orden.MoverUno" xml:space="preserve">
     <value>[Mõvëŕ ëľ mëđïõ «{0}» đëñţŕõ đë «{1}» ~~~~~~~~~~~]</value>
   </data>
@@ -1515,7 +1545,7 @@
     <value>[Pľãçãš đë ñõmƀŕë ñüëvãš ~~~~~~~]</value>
   </data>
   <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>[Ñõ ëšţá ľã ëţïqüëţã, ëľ çóđïĝõ QŔ ñï ëđïţãŕ ý õŕđëñãŕ ľãš pľãçãš. ~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñõ ëšţáñ ľã ëţïqüëţã ñï ëľ çóđïĝõ QŔ đë ľãš pľãçãš. ~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Copias.Titulo" xml:space="preserve">
     <value>[Çõpïãš đë šëĝüŕïđãđ ~~~~~~]</value>

@@ -2,6 +2,7 @@ using System.Xml.Linq;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.LogicalTree;
+using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.ScreenSamples;
 
 namespace EcclesiaCast.Desktop.Tests;
@@ -53,6 +54,10 @@ public sealed partial class MainWindowTests
             // A text with a drawn sign in the middle reads as one.
             foreach (var row in panel.GetLogicalDescendants().OfType<StackPanel>())
                 ours.Add(Same(string.Concat(row.Children.OfType<TextBlock>().Select(t => t.Text))));
+            // The menu of a saved plate is built when it opens (WPF writes its four rows in its XAML).
+            if (tab == "TabPlates" && open.Vm.SavedNamePlates.FirstOrDefault() is { } saved)
+                foreach (var menuRow in NamePlateMenus.Saved(open.Vm, saved).Where(r => r.Kind == MenuRowKind.Item))
+                    ours.Add(Same(menuRow.Header));
 
             missing.AddRange(wpf.Where(w => w.Tab == tab && !ours.Contains(Same(w.Text)) && !MacPending.Has(w.Text))
                 .Select(w => $"{tab}: {w.Text}"));

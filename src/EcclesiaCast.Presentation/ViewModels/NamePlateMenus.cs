@@ -1,4 +1,5 @@
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -34,4 +35,17 @@ public static class NamePlateMenus
             Command: vm.ChooseNamePlateFileCommand));
         return rows;
     }
+
+    /// <summary>
+    /// The menu of a saved plate in the list (right click): show it, edit it
+    /// and move it a place up or down. WPF writes the same four in its XAML.
+    /// </summary>
+    public static IReadOnlyList<MenuRow> Saved(MainViewModel vm, NamePlate plate) =>
+    [
+        new(MenuRowKind.Item, Textos.Placas_Menu_Mostrar, Command: vm.ShowSavedNamePlateCommand, CommandParameter: plate),
+        new(MenuRowKind.Item, Textos.Placas_Menu_Editar, Command: vm.EditSavedNamePlateCommand, CommandParameter: plate),
+        MenuRow.Separator,
+        new(MenuRowKind.Item, Textos.Placas_Menu_Subir, Command: vm.MoveSavedNamePlateUpCommand, CommandParameter: plate),
+        new(MenuRowKind.Item, Textos.Placas_Menu_Bajar, Command: vm.MoveSavedNamePlateDownCommand, CommandParameter: plate),
+    ];
 }

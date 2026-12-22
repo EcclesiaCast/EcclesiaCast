@@ -114,8 +114,8 @@ public sealed partial class MainWindowTests
         var list = InTool<ListBox>(open, "PlatesBody", "SavedPlatesList");
         foreach (var saved in open.Vm.SavedNamePlates.ToList())
         {
-            var bin = list.ContainerFromItem(saved)!.GetVisualDescendants().OfType<Button>().Single();
-            Assert.Equal("Borrar esta placa de la lista", ToolTip.GetTip(bin));
+            var bin = list.ContainerFromItem(saved)!.GetVisualDescendants().OfType<Button>()
+                .Single(b => ToolTip.GetTip(b) as string == "Borrar esta placa de la lista");
             Click(open, bin);
         }
 
