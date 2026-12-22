@@ -70,7 +70,7 @@ public sealed partial class MainWindowTests
         ScreenBenchTests.Settle();
 
         Assert.Equal("https://ecclesiacast.org", live.NamePlate?.Link);
-        Assert.Single(live.GetVisualDescendants().OfType<Viewbox>().Where(v => v.Width == 220));
+        Assert.Single(live.GetVisualDescendants().OfType<Viewbox>(), v => v.Width == 220);
 
         // Saved with the plate, and the link comes back when it is edited.
         open.Vm.SaveNamePlateCommand.Execute(null);

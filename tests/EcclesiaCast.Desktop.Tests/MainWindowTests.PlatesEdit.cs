@@ -84,8 +84,8 @@ public sealed partial class MainWindowTests
         Click(open, PlatesList(open).ContainerFromItem(plate)!, MouseButton.Right);
 
         var menu = tab.OpenRowMenu!;
-        Assert.Equal(["Mostrar", "Editar", null, "Subir", "Bajar"],
-            menu.Items.Select(i => (i as MenuItem)?.Header as string).ToArray());
+        Assert.Equal(["Mostrar", "Editar", "", "Subir", "Bajar"],
+            menu.Items.Select(i => (i as MenuItem)?.Header as string ?? "").ToList());
 
         // «Subir» takes it one place up.
         ((MenuItem)menu.Items[3]!).Command!.Execute(((MenuItem)menu.Items[3]!).CommandParameter);
