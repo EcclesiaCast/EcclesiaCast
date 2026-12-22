@@ -15,8 +15,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   fechas y tamaños) para elegir si viene como copia, reemplaza lo tuyo o no se trae, con filtros y
   botones para todas. Guardar y restaurar muestran una barra con «Cancelar»; si se cancela o algo
   falla, la biblioteca queda como estaba. Después de restaurar, si faltan archivos, ofrece
-  buscarlos en una carpeta. Una copia hecha en Windows se restaura en Mac y al revés, aunque los
-  nombres tengan acentos. «Qué falta en Mac» ya no nombra las copias de seguridad.
+  buscarlos en una carpeta (con la ventana ya abierta y antes de cualquier otro aviso). Una copia
+  hecha en Windows se restaura en Mac y al revés, aunque los nombres tengan acentos. «Qué falta en
+  Mac» ya no nombra las copias de seguridad.
 - En Mac, el diseñador de sermones queda como en Windows. «➕ Nueva diapositiva» (en el diseñador y
   el «➕ Diapositiva» de arriba de las diapositivas) ofrece los formatos: Título, Título y texto,
   Título y puntos, Título, puntos y texto, Versículos de la Biblia y En blanco, ya con el diseño del
@@ -599,7 +600,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   vienen adentro cuentan como «archivos que faltan» y se pueden buscar en una carpeta (antes no
   aparecían). Un nombre con acento escrito en la Mac («Canción») ahora es el mismo que el escrito
   en Windows: al sumar una copia se reconoce como repetido, y «Buscar archivos que faltan…» lo
-  encuentra en la carpeta.
+  encuentra en la carpeta. Un archivo de la Mac con un signo que Windows no acepta en un nombre
+  («¿Quién es?.jpg») ya no hace fallar toda la restauración: llega como «¿Quién es_.jpg». Sumar
+  dos veces la misma copia de la Mac no repite sus medios. Ningún archivo de una copia, por raro
+  que sea su nombre, puede quedar fuera de la carpeta `medios` del programa.
 - «Buscar fondos en Pixabay»: un video con un tamaño disparatado ya no puede cerrar el programa al
   pasarle el mouse por encima; se queda la miniatura.
 - La ayuda de «Buscar en internet…», en el menú de agregar canciones, nombra también el himnario.

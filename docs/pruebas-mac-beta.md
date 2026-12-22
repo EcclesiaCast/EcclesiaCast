@@ -82,9 +82,11 @@ de la copia.
 2. Las canciones, Biblias y playlists están. Las imágenes y videos de la copia
    se ven en sus pestañas y se proyectan (quedaron en la carpeta `medios`),
    también el del nombre con acento.
-3. Si algún medio de la PC no venía en la copia: al volver a abrir, antes de
-   nada, pregunta «Faltan archivos de la copia» con hasta tres nombres (sólo el
-   nombre, no la ruta `C:\…`); «Ahora no» lo deja para después. Archivo →
+3. Si algún medio de la PC no venía en la copia: al volver a abrir, con la
+   ventana ya abierta y antes de cualquier otro aviso (en Windows sale antes de
+   abrir la ventana), pregunta **una sola vez** «Faltan archivos de la copia» con
+   hasta tres nombres (sólo el nombre, no la ruta `C:\…`); ningún otro cartel
+   sale encima mientras pregunta. «Ahora no» lo deja para después. Archivo →
    «Buscar archivos que faltan…» lo vuelve a contar y, eligiendo una carpeta
    donde estén (un pendrive), los encuentra por el nombre, aunque el acento se
    haya escrito distinto. Los medios aparecen sin cerrar el programa.
@@ -97,7 +99,9 @@ de la copia.
    tamaño. Elegir en uno «Reemplazar lo que tengo» y en otro «Traer como copia»
    → «Sumar a la biblioteca» → barra → se reinicia: lo de antes sigue, lo nuevo
    está, el reemplazado ocupa el mismo lugar en las playlists y el traído como
-   copia dice «(copia)».
+   copia dice «(copia)». Sumar **otra vez la misma copia**: ahora todo sale
+   «igual» y elegido «No traer»; después no hay nada repetido, salvo las
+   playlists, que vuelven con «(copia)» (en Windows pasa lo mismo).
 5. **Reemplazar en parte:** restaurar marcando sólo «Canciones» y «Reemplazar»:
    pregunta «Restaurar parte de la copia» con la lista «• Canciones». Después
    las canciones son las de la copia y los sermones, Biblias y medios quedaron
@@ -113,10 +117,16 @@ de la copia.
    elegir dónde (diálogo de la Mac) → barra «Guardando la biblioteca y sus
    archivos…» → aviso «Copia guardada» con el lugar y el tamaño. Probar
    «Cancelar» en la barra: no queda ningún archivo a medias.
-8. **De vuelta a Windows:** llevar esa copia a la PC y restaurarla en Windows
-   («Sumar»): vienen las imágenes y videos de la Mac (a la carpeta `medios`),
-   los nombres con acento se reconocen como iguales a los de la PC, y lo que no
-   viajó aparece en «Buscar archivos que faltan…».
+8. **De vuelta a Windows:** antes de guardar la copia en la Mac, poner en la
+   biblioteca una imagen cuyo nombre tenga un signo que Windows no acepta
+   («¿Quién es?.jpg»). Llevar esa copia a la PC y
+   restaurarla en Windows («Sumar»): vienen las imágenes y videos de la Mac (a la
+   carpeta `medios`; la de los signos llega como «¿Quién es_.jpg» y se ve), los
+   nombres con acento se reconocen como iguales a los de la PC, y lo que no
+   viajó aparece en «Buscar archivos que faltan…». Restaurarla también con
+   «Reemplazar» y todo marcado en otra PC (o en una carpeta de datos aparte):
+   canciones, sermones con su diseño y versículos, temas con su fondo, placas,
+   cuenta regresiva y playlists quedan como en la Mac.
 
 ## 4. Preparar el culto (sin proyector)
 
@@ -498,12 +508,19 @@ de la copia.
 
 ## 9. Lo que no se prueba porque todavía no está en la Mac
 
-No se anota como falla (es lo que dice Ayuda → «Qué falta en Mac»):
-proyectar un PowerPoint sin pasar a PDF, el panel web y 🖼 Imágenes, capturar otra
-ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
-buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
-canción, el corrector, y lo que llegó a Windows en la 1.6 (en el diseñador de
-sermones, los versículos de la Biblia y duplicar, eliminar, arrastrar o copiar el formato en su
-lista de diapositivas; la celda de la transmisión en la multivista,
-«Ver cómo queda» en «Estilos de la transmisión»,
-las miniaturas tal como salen y el marco de las cajas del escenario).
+No se anota como falla. Es exactamente lo que dice Ayuda → «Qué falta en Mac»
+(revisado el 22/12, después de la tanda 28o):
+
+- **Cosas que la Mac todavía no hace:** proyectar un PowerPoint sin pasarlo a
+  PDF; el panel 🌐 de páginas web y 🖼 Imágenes; capturar otra ventana; la
+  salida «En una ventana»; YouTube en directo y el botón ▶ YouTube; buscar
+  canciones por una frase de la letra; Spotify y las teclas multimedia; seguir
+  la canción; el corrector de ortografía; el video corto al lado de una placa
+  de nombre (en el proyector sale sólo el nombre y el cargo).
+- **Lo que llegó a Windows en la 1.6:** ver la transmisión adentro del
+  programa (la pestaña TRANSMISIÓN, su celda en la Multivista y «Ver cómo
+  queda» en «Estilos de la transmisión»).
+
+Todo lo demás de la 1.6 ya está en la Mac y **sí** se prueba (puntos 3 y 4):
+las copias de seguridad, el diseñador de sermones con sus versículos, las
+miniaturas, el escenario, la cuenta regresiva y las placas.
