@@ -21,6 +21,29 @@ public sealed class CountdownStyleScreenTests
 
     private static CountdownStyle Preset(string name) => CountdownStyle.Presets.Single(s => s.Name == name);
 
+    /// <summary>Five minutes, paused: it reads the same at any hour of the computer.</summary>
+    private static Countdown FiveMinutes(string heading, string finished) =>
+        new(Fixed, heading, finished) { PausedLeft = TimeSpan.FromMinutes(5) };
+
+    [AvaloniaFact]
+    public void The_stand_ins_of_the_mac_draw_every_digit_as_wide()
+    {
+        // Segoe UI is Selawik on a Mac (it comes with the program): if its digits
+        // were of different widths, the number would shift every second.
+        foreach (var weight in new[] { FontWeight.Light, FontWeight.SemiBold })
+        {
+            var widths = Enumerable.Range(0, 10).Select(digit =>
+            {
+                var text = new TextBlock { Text = new string((char)('0' + digit), 4), FontSize = 260 };
+                EcclesiaCast.Desktop.Platform.AvaloniaFontCatalog.Current.Face("Selawik", (int)weight, false).ApplyTo(text);
+                text.Measure(Size.Infinity);
+                return Math.Round(text.DesiredSize.Width, 1);
+            }).Distinct().ToList();
+
+            Assert.Single(widths);
+        }
+    }
+
     private static Color ColorOf(IBrush? brush) => ((ISolidColorBrush)brush!).Color;
 
     [AvaloniaFact]
@@ -28,7 +51,7 @@ public sealed class CountdownStyleScreenTests
     {
         var view = new SlideView();
         var modern = Preset("Moderno");
-        view.Countdown = new Countdown(DateTimeOffset.Now.AddMinutes(5), "Falta poco", "¡Listo!") { Style = modern };
+        view.Countdown = FiveMinutes("Falta poco", "¡Listo!") with { Style = modern };
 
         var heading = view.FindControl<TextBlock>("CountdownHeading")!;
         var clock = view.FindControl<TextBlock>("CountdownClock")!;
@@ -50,7 +73,7 @@ public sealed class CountdownStyleScreenTests
     {
         var view = new SlideView();
         var elegant = Preset("Elegante");
-        view.Countdown = new Countdown(DateTimeOffset.Now.AddMinutes(5), "Empezamos en", "") { Style = elegant };
+        view.Countdown = FiveMinutes("Empezamos en", "") with { Style = elegant };
 
         var clock = view.FindControl<TextBlock>("CountdownClock")!;
         var heading = view.FindControl<TextBlock>("CountdownHeading")!;
@@ -69,7 +92,7 @@ public sealed class CountdownStyleScreenTests
     public void Changing_the_style_of_the_one_that_runs_redraws_it_in_place()
     {
         var view = new SlideView();
-        view.Countdown = new Countdown(DateTimeOffset.Now.AddMinutes(5), "Empezamos en", "");
+        view.Countdown = FiveMinutes("Empezamos en", "");
         var clock = view.FindControl<TextBlock>("CountdownClock")!;
         Assert.Equal(260, clock.FontSize);
 
@@ -100,7 +123,7 @@ public sealed class CountdownStyleScreenTests
     public void The_stage_and_the_multiview_get_the_style_with_the_screen()
     {
         // Both draw the countdown with a ProjectedView, which hands it to the same slide view.
-        var view = new ProjectedView { Countdown = new Countdown(DateTimeOffset.Now.AddMinutes(5), "Falta", "") with { Style = Preset("Moderno") } };
+        var view = new ProjectedView { Countdown = FiveMinutes("Falta", "") with { Style = Preset("Moderno") } };
         var window = new Window { Content = view };
         window.Show();
         Dispatcher.UIThread.RunJobs();
