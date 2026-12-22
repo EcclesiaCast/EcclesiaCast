@@ -11,6 +11,8 @@
             <Image x:Name="BackgroundImage" Stretch="UniformToFill" IsVisible="False"/>
             <Rectangle x:Name="DimLayer" Fill="Black" Opacity="0" IsHitTestVisible="False"/>
 
+            <!-- Todo lo escrito junto: se esconde mientras hay una placa de nombre (como WPF) -->
+            <Grid x:Name="WordsLayer">
             <!-- Capa de texto -->
             <Grid x:Name="TextLayer" Margin="110,80">
                 <!-- El cuadro y la barra de acento de un diseño de sermón abrazan la letra (como en WPF) -->
@@ -59,6 +61,7 @@
                         <DropShadowDirectionEffect BlurRadius="12" ShadowDepth="2" Direction="315" Color="Black" Opacity="0.75"/>
                     </TextBlock.Effect>
                 </TextBlock>
+            </Grid>
             </Grid>
 
             <!-- Capa de logo: color de fondo + relleno + imagen + texto. El
@@ -112,6 +115,8 @@
                   RenderTransformOrigin="0%,50%" ColumnDefinitions="Auto,Auto,Auto,Auto">
                 <!-- Su RenderTransform (escala y corrimiento) lo pone SlideView.NamePlate.cs -->
                 <!-- Imagen a la izquierda · franja · texto · imagen a la derecha -->
+                <!-- Los diseños listos (NamePlateArt) van enteros acá, en lugar de las piezas -->
+                <Border x:Name="NamePlateArtHost" Grid.ColumnSpan="4" IsVisible="False"/>
                 <Border x:Name="NamePlateMediaBox" MaxWidth="520" Background="#E8101420" Padding="14"
                         IsVisible="False">
                     <Grid Height="148">

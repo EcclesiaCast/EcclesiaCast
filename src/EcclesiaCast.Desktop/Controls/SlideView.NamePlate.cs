@@ -45,6 +45,13 @@ public partial class SlideView
     private readonly ScaleTransform NamePlateScale = new();
     private readonly TranslateTransform NamePlateShift = new();
 
+    /// <summary>
+    /// The size of the whole plate (the style's «Tamaño», in percent). WPF scales
+    /// the layout so the plate grows from the corner it sits in; here the scale
+    /// is drawn from that corner (<see cref="ShowPlateArt"/>).
+    /// </summary>
+    private readonly ScaleTransform NamePlateSize = new();
+
     private const double MediaHeight = 148;
     private int _plateVersion;
     private string? _plateMediaPath;
@@ -57,7 +64,7 @@ public partial class SlideView
         var plate = NamePlate;
         var version = ++_plateVersion;
 
-        NamePlateLayer.RenderTransform ??= new TransformGroup { Children = { NamePlateScale, NamePlateShift } };
+        NamePlateLayer.RenderTransform ??= new TransformGroup { Children = { NamePlateSize, NamePlateScale, NamePlateShift } };
 
         if (plate is { IsEmpty: false })
         {
@@ -65,8 +72,12 @@ public partial class SlideView
             var restyled = style != _plateStyle;
             _plateStyle = style;
             ApplyPlateStyle(plate, style);
-            ShowPlateMedia(plate, style);
+            var art = style.Design != NamePlateDesign.Classic;
+            ShowPlateArt(plate, style, art);
+            if (!art)
+                ShowPlateMedia(plate, style);
             PlaceNamePlate();
+            CoverWords(true, Math.Min(200, style.EnterMs));
 
             var wasHidden = !NamePlateLayer.IsVisible;
             NamePlateLayer.IsVisible = true;
@@ -86,6 +97,50 @@ public partial class SlideView
         ResetPlateMotion();
         NamePlateLayer.IsVisible = false;
         StopPlateMedia();
+        NamePlateArtHost.Child = null;
+        CoverWords(false, (int)MessageFade.TotalMilliseconds);
+    }
+
+    private bool _wordsCovered;
+
+    /// <summary>Takes the slide's words off while a plate is up, and gives them back after it.</summary>
+    private void CoverWords(bool cover, int milliseconds)
+    {
+        if (cover == _wordsCovered)
+            return;
+
+        _wordsCovered = cover;
+        var to = cover ? 0d : 1d;
+        // Halfway through a fade, it goes on from where it is.
+        if (AnimateTransitions && milliseconds > 0)
+            _ = Fades.Fade(WordsLayer, WordsLayer.Opacity, to, TimeSpan.FromMilliseconds(milliseconds));
+        else
+        {
+            Fades.Stop(WordsLayer, OpacityProperty);
+            WordsLayer.Opacity = to;
+        }
+    }
+
+    /// <summary>
+    /// A ready design takes the place of the classic pieces; and the whole
+    /// plate, of either kind, takes the style's size.
+    /// </summary>
+    private void ShowPlateArt(NamePlate plate, NamePlateStyle style, bool art)
+    {
+        var scale = style.Scale / 100d;
+        NamePlateSize.ScaleX = NamePlateSize.ScaleY = scale;
+        NamePlateLayer.RenderTransformOrigin = new RelativePoint(
+            style.Align switch { NamePlateAlign.Center => 0.5, NamePlateAlign.Right => 1, _ => 0 }, 1, RelativeUnit.Relative);
+        NamePlateLayer.MaxWidth = art ? 1920 : 1800;
+        NamePlateArtHost.IsVisible = art;
+        NamePlateArtHost.Child = art ? NamePlateArt.Build(plate, style) : null;
+        NamePlateCard.IsVisible = !art;
+        if (!art)
+            return;
+
+        StopPlateMedia();
+        NamePlateMediaBox.IsVisible = false;
+        NamePlateBar.IsVisible = false;
     }
 
     // ── El aspecto ───────────────────────────────────────────────

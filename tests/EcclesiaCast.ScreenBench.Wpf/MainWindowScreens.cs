@@ -95,6 +95,38 @@ internal static class MainWindowScreens
         yield return ("escenario-marcos", StageFrames, 960);
         // Batch 28l: the countdown of the main screen in each ready style, with the time frozen.
         yield return ("salida-cuenta-regresiva-estilos", CountdownScreens, CountdownScreensWidth);
+        // Batch 28m: the eight ready designs of the name plates, and the label and the QR, over a lyric.
+        yield return ("salida-placas-disenos", PlateScreens, PlateScreensWidth);
+    }
+
+    /// <summary>The width of the sample of the plates: three screens with 2 around each.</summary>
+    private const double PlateScreensWidth = PlateSamples.Columns * (PlateSamples.CellWidth + 4);
+
+    private static FrameworkElement PlateScreens()
+    {
+        var panel = new WrapPanel { Width = PlateScreensWidth, Background = Brushes.Black };
+        foreach (var (_, plate) in PlateSamples.Screens())
+        {
+            // The slide view of the output window, with a lyric and the plate on it.
+            var view = new EcclesiaCast.App.Controls.SlideView
+            {
+                Width = PlateSamples.CellWidth,
+                Height = PlateSamples.CellHeight,
+                AnimateTransitions = false,
+                Slide = new EcclesiaCast.Core.Presentation.SlideContent(PlateSamples.Lyric),
+                NamePlate = plate,
+            };
+            panel.Children.Add(new Border
+            {
+                Margin = new Thickness(2),
+                Width = PlateSamples.CellWidth,
+                Height = PlateSamples.CellHeight,
+                Background = Brushes.Black,
+                Child = view,
+            });
+        }
+
+        return panel;
     }
 
     /// <summary>The width of the sample of the countdown: four screens with 2 around each.</summary>
