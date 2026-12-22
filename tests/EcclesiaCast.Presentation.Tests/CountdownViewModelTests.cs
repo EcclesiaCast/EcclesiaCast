@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
@@ -235,6 +236,185 @@ public sealed class CountdownViewModelTests
         Assert.Equal("Menlo", choice.Countdown!.Style.ClockFont);
         Assert.Equal("Neón", choice.Countdown.Style.Name);
         Assert.Equal(choice.Countdown.Style, choice.Settings.Style);
+    }
+
+    // ── Al llegar a cero y dónde sale (28l) ──────────────────────
+
+    private static MediaItem Media(int id, string name, MediaType type) =>
+        new() { Id = id, Name = name, Type = type, Path = $"/{name}" };
+
+    private static IReadOnlyList<(string Tab, bool TabOnTop, IReadOnlyList<(MediaItem Media, bool OnTop)> Items)> Library() =>
+    [
+        ("Fondos", false, [(Media(1, "olas", MediaType.Image), false), (Media(2, "nubes", MediaType.Video), true)]),
+        ("Anuncios", true, [(Media(3, "bautismo", MediaType.Video), false)]),
+        ("Vacía", false, []),
+        ("", false, [(Media(4, "suelta", MediaType.Image), false)]),
+    ];
+
+    private static CountdownViewModel WithLibrary(CountdownSettings? settings = null) =>
+        new(settings ?? CountdownSettings.Default, false, () => Now, backgrounds: Library());
+
+    [Fact]
+    public void It_opens_with_the_place_and_the_action_at_zero_saved_last_time()
+    {
+        var saved = CountdownSettings.Default with
+        {
+            Place = CountdownPlace.Stream,
+            EndAction = CountdownEndAction.Video,
+            EndMedia = Media(3, "bautismo", MediaType.Video),
+        };
+
+        var countdown = new CountdownViewModel(saved, false);
+
+        Assert.True(countdown.PlaceStream);
+        Assert.False(countdown.PlaceBoth);
+        Assert.False(countdown.PlaceScreen);
+        Assert.Equal(CountdownEndAction.Video, countdown.SelectedEnd.Action);
+        Assert.True(countdown.NeedsEndMedia);
+        Assert.Equal("La cuenta se detiene y sale «bautismo» a pantalla completa.", countdown.EndMediaText);
+    }
+
+    [Fact]
+    public void The_list_of_actions_at_zero_has_every_action_with_its_name()
+    {
+        Assert.Equal(Enum.GetValues<CountdownEndAction>(), CountdownViewModel.EndChoices.Select(c => c.Action));
+        Assert.All(CountdownViewModel.EndChoices, c => Assert.Equal(CountdownEnd.Name(c.Action), c.Text));
+    }
+
+    [Theory]
+    [InlineData(CountdownEndAction.Nothing, "Queda el mensaje de cierre en la pantalla hasta que detengas la cuenta.")]
+    [InlineData(CountdownEndAction.Logo, "La cuenta se detiene y sale el logo.")]
+    [InlineData(CountdownEndAction.Black, "La cuenta se detiene y la pantalla queda en negro.")]
+    [InlineData(CountdownEndAction.Video, "Todavía no elegiste cuál: apretá «Elegir…». Sin eso no pasa nada al llegar a cero.")]
+    public void Each_action_says_in_a_sentence_what_will_happen(CountdownEndAction action, string sentence)
+    {
+        var countdown = New();
+        countdown.EndAction = action;
+
+        Assert.Equal(sentence, countdown.EndMediaText);
+    }
+
+    [Fact]
+    public void An_action_that_needs_a_picture_or_video_asks_for_one_once_and_not_when_it_has_it()
+    {
+        var countdown = WithLibrary();
+        var asked = 0;
+        countdown.ChooseEndRequested += (_, _) => asked++;
+
+        countdown.EndAction = CountdownEndAction.Logo;
+        Assert.Equal(0, asked);
+
+        countdown.EndAction = CountdownEndAction.Announcement;
+        Assert.Equal(1, asked);
+
+        countdown.EndMedia = Media(1, "olas", MediaType.Image);
+        countdown.EndAction = CountdownEndAction.Background;
+        Assert.Equal(1, asked);
+        Assert.Equal("La cuenta se detiene y se pone de fondo «olas».", countdown.EndMediaText);
+    }
+
+    [Fact]
+    public void A_picture_chosen_does_not_do_as_a_video()
+    {
+        var countdown = WithLibrary();
+        countdown.EndAction = CountdownEndAction.Announcement;
+        countdown.EndMedia = Media(1, "olas", MediaType.Image);
+
+        countdown.EndAction = CountdownEndAction.Video;
+
+        Assert.Null(countdown.EndMedia);
+    }
+
+    [Fact]
+    public void The_list_of_the_video_has_only_videos_and_the_others_have_pictures_and_videos()
+    {
+        var countdown = WithLibrary();
+
+        countdown.EndAction = CountdownEndAction.Video;
+        var videos = countdown.EndMenu();
+        Assert.Equal(["Fondos", "Anuncios"], videos.Select(r => r.Header));
+        Assert.Equal(["nubes"], videos[0].Rows!.Select(r => r.Header));
+        Assert.Equal(["bautismo"], videos[1].Rows!.Select(r => r.Header));
+
+        countdown.EndAction = CountdownEndAction.Announcement;
+        var both = countdown.EndMenu();
+        // A folder with nothing to offer is left out, one without name is told apart, and what goes on top keeps its mark.
+        Assert.Equal(["Fondos", "Anuncios", "(sin carpeta)"], both.Select(r => r.Header));
+        Assert.Equal(["olas", "nubes"], both[0].Rows!.Select(r => r.Header));
+        Assert.True(both[1].OnTop);
+        Assert.True(both[0].Rows![1].OnTop);
+        Assert.False(both[0].Rows![0].OnTop);
+    }
+
+    [Fact]
+    public void A_folder_lists_no_more_than_sixty()
+    {
+        var many = Enumerable.Range(1, 90).Select(i => (Media(i, $"m{i}", MediaType.Image), false)).ToList();
+        var countdown = new CountdownViewModel(CountdownSettings.Default, false,
+            backgrounds: [("Fondos", false, many)]);
+        countdown.EndAction = CountdownEndAction.Background;
+
+        Assert.Equal(60, countdown.EndMenu()[0].Rows!.Count);
+    }
+
+    [Fact]
+    public void With_nothing_in_the_library_the_list_says_so()
+    {
+        var countdown = New();
+        countdown.EndAction = CountdownEndAction.Logo;
+
+        var rows = countdown.EndMenu();
+
+        Assert.Single(rows);
+        Assert.False(rows[0].IsEnabled);
+        Assert.Equal("No hay nada de este tipo en la biblioteca todavía", rows[0].Header);
+    }
+
+    [Fact]
+    public void Picking_a_row_chooses_that_media_for_the_end()
+    {
+        var countdown = WithLibrary();
+        countdown.EndAction = CountdownEndAction.Announcement;
+
+        countdown.EndMenu()[1].Rows![0].Click!();
+
+        Assert.Equal("bautismo", countdown.EndMedia!.Name);
+        Assert.Equal("La cuenta se detiene y sale «bautismo» a pantalla completa.", countdown.EndMediaText);
+    }
+
+    [Fact]
+    public void The_place_the_action_and_its_media_travel_with_the_countdown_and_the_settings()
+    {
+        var countdown = WithLibrary();
+        countdown.PlaceStream = true;
+        countdown.EndAction = CountdownEndAction.Background;
+        countdown.EndMedia = Media(1, "olas", MediaType.Image);
+
+        Assert.True(countdown.Start());
+
+        var choice = countdown.Choice!;
+        Assert.False(choice.Countdown!.OnScreen);
+        Assert.Equal(CountdownPlace.Stream, choice.Settings.Place);
+        Assert.Equal(CountdownEndAction.Background, choice.Settings.EndAction);
+        Assert.Equal("olas", choice.Settings.EndMedia!.Name);
+    }
+
+    [Fact]
+    public void The_three_places_are_one_choice()
+    {
+        var countdown = New();
+
+        countdown.PlaceBoth = true;
+        Assert.Equal(CountdownPlace.Both, countdown.Place);
+        Assert.False(countdown.PlaceScreen);
+
+        countdown.PlaceScreen = true;
+        Assert.False(countdown.PlaceBoth);
+        Assert.True(countdown.Place.OnScreen());
+
+        // Unticking one does nothing: the other one's tick is what changes it.
+        countdown.PlaceScreen = false;
+        Assert.Equal(CountdownPlace.Screen, countdown.Place);
     }
 
     [Fact]

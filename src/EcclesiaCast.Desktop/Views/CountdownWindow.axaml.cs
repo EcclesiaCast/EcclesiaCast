@@ -6,6 +6,7 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Avalonia.Threading;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Presentation.Strings;
@@ -49,8 +50,26 @@ public sealed partial class CountdownWindow : Window
         ShowStyle();
         _loading = false;
 
+        // «Poner un video» without one chosen yet opens the list of the library.
+        _countdown.ChooseEndRequested += (_, _) => Dispatcher.UIThread.Post(() => ChooseEnd_Click(ChooseEndButton, new RoutedEventArgs()));
+
         // The preview's clock ticks four times a second while it is up: it stops with the window.
         Closed += (_, _) => Preview.Countdown = null;
+    }
+
+    // ── Al llegar a cero ─────────────────────────────────────────
+
+    /// <summary>«Elegir…»: the backgrounds of the library by folder; the one clicked is the one that goes up at zero.</summary>
+    private void ChooseEnd_Click(object? sender, RoutedEventArgs e) =>
+        OpenMediaMenu(ChooseEndButton, _countdown.EndMenu(), _countdown.EndMenuClosed);
+
+    /// <summary>The rows as a menu under the button; <paramref name="closed"/> runs once it closes (picked or not).</summary>
+    private static void OpenMediaMenu(Control anchor, IReadOnlyList<EcclesiaCast.Presentation.ViewModels.MenuRow> rows, Action closed)
+    {
+        var menu = MainWindow.MenuOf(rows);
+        // A click on a row runs after Closed would otherwise be seen: look at it a moment later.
+        menu.Closed += (_, _) => Dispatcher.UIThread.Post(closed);
+        menu.Open(anchor);
     }
 
     // ── Estilo ───────────────────────────────────────────────────

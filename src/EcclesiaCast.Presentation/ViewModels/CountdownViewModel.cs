@@ -1,8 +1,10 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -22,11 +24,16 @@ public sealed partial class CountdownViewModel : ObservableObject
         bool isRunning,
         Func<DateTimeOffset>? now = null,
         IColorPicker? colorPicker = null,
-        IFontCatalog? fonts = null)
+        IFontCatalog? fonts = null,
+        IReadOnlyList<(string Tab, bool TabOnTop, IReadOnlyList<(MediaItem Media, bool OnTop)> Items)>? backgrounds = null)
     {
         _now = now ?? (() => DateTimeOffset.Now);
         _opened = settings;
         _colorPicker = colorPicker;
+        _backgrounds = backgrounds ?? [];
+        _place = settings.Place;
+        _endAction = settings.EndAction;
+        _endMedia = settings.EndMedia;
         FontNames = fonts?.InstalledFamilies() ?? [];
         _style = settings.Style.Normalized();
         IsRunning = isRunning;
@@ -73,6 +80,145 @@ public sealed partial class CountdownViewModel : ObservableObject
     private string? _error;
 
     public bool HasError => Error is not null;
+
+    // ── Dónde sale ───────────────────────────────────────────────
+
+    /// <summary>The main screen, the stream (OBS / vMix) or both.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PlaceBoth), nameof(PlaceScreen), nameof(PlaceStream))]
+    private CountdownPlace _place;
+
+    public bool PlaceBoth
+    {
+        get => Place == CountdownPlace.Both;
+        set
+        {
+            if (value)
+                Place = CountdownPlace.Both;
+        }
+    }
+
+    public bool PlaceScreen
+    {
+        get => Place == CountdownPlace.Screen;
+        set
+        {
+            if (value)
+                Place = CountdownPlace.Screen;
+        }
+    }
+
+    public bool PlaceStream
+    {
+        get => Place == CountdownPlace.Stream;
+        set
+        {
+            if (value)
+                Place = CountdownPlace.Stream;
+        }
+    }
+
+    // ── Al llegar a cero ─────────────────────────────────────────
+
+    /// <summary>Every action at zero, with the name the operator reads.</summary>
+    public static IReadOnlyList<CountdownEndChoice> EndChoices { get; } =
+        [.. Enum.GetValues<CountdownEndAction>().Select(a => new CountdownEndChoice(a, CountdownEnd.Name(a)))];
+
+    /// <summary>What happens when it reaches zero.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SelectedEnd), nameof(NeedsEndMedia), nameof(EndMediaText))]
+    private CountdownEndAction _endAction;
+
+    /// <summary>The picture or video of the library for the actions that need one.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(EndMediaText))]
+    private MediaItem? _endMedia;
+
+    /// <summary>The list's selection; a line picked there sets <see cref="EndAction"/>.</summary>
+    public CountdownEndChoice SelectedEnd
+    {
+        get => EndChoices.First(c => c.Action == EndAction);
+        set
+        {
+            if (value is not null)
+                EndAction = value.Action;
+        }
+    }
+
+    /// <summary>True when «Elegir…» has something to choose.</summary>
+    public bool NeedsEndMedia => EndAction.NeedsMedia();
+
+    /// <summary>What will happen, in a sentence, and what is still missing to make it happen.</summary>
+    public string EndMediaText => EndAction switch
+    {
+        CountdownEndAction.Nothing => Textos.Cuenta_Ventana_Cero_Nada,
+        CountdownEndAction.Logo => Textos.Cuenta_Ventana_Cero_Logo,
+        CountdownEndAction.Black => Textos.Cuenta_Ventana_Cero_Negro,
+        _ when EndMedia is null => Textos.Cuenta_Ventana_Cero_FaltaElegir,
+        CountdownEndAction.Background => string.Format(Textos.Cuenta_Ventana_Cero_Fondo, EndMedia.Name),
+        _ => string.Format(Textos.Cuenta_Ventana_Cero_PantallaCompleta, EndMedia.Name),
+    };
+
+    /// <summary>Raised when the action chosen needs a picture or video and there is none: the window opens the list.</summary>
+    public event EventHandler? ChooseEndRequested;
+
+    partial void OnEndActionChanged(CountdownEndAction value)
+    {
+        // A picture chosen for the background does not do as a video.
+        if (value == CountdownEndAction.Video && EndMedia is { Type: not MediaType.Video })
+            EndMedia = null;
+
+        // «Poner un video» without one chosen yet opens the list, like the library background does.
+        if (value.NeedsMedia() && EndMedia is null)
+            ChooseEndRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>«Elegir…» of the end: the library by folder, only what the action can show.</summary>
+    public IReadOnlyList<MenuRow> EndMenu()
+    {
+        var action = EndAction;
+        return MediaMenu(
+            media => action == CountdownEndAction.Video ? media.Type == MediaType.Video : media.Type is MediaType.Image or MediaType.Video,
+            media => EndMedia = media);
+    }
+
+    /// <summary>The menu closed without picking: the sentence says again what is still missing.</summary>
+    public void EndMenuClosed()
+    {
+        if (!_picked)
+            OnPropertyChanged(nameof(EndMediaText));
+    }
+
+    private readonly IReadOnlyList<(string Tab, bool TabOnTop, IReadOnlyList<(MediaItem Media, bool OnTop)> Items)> _backgrounds;
+
+    private bool _picked;
+
+    /// <summary>The library by folder, only the media that pass <paramref name="accepts"/>; each row picks one.</summary>
+    private IReadOnlyList<MenuRow> MediaMenu(Func<MediaItem, bool> accepts, Action<MediaItem> picked)
+    {
+        _picked = false;
+        var tabs = new List<MenuRow>();
+        foreach (var (tab, tabOnTop, allItems) in _backgrounds)
+        {
+            var items = allItems.Where(i => accepts(i.Media)).Take(LibraryMenus.BackgroundsPerTab).ToList();
+            if (items.Count == 0)
+                continue;
+
+            tabs.Add(new MenuRow(MenuRowKind.Item, string.IsNullOrWhiteSpace(tab) ? Textos.Cuenta_Ventana_SinCarpeta : tab,
+                OnTop: tabOnTop, IsName: true,
+                Rows: [.. items.Select(item => new MenuRow(MenuRowKind.Item, item.Media.Name,
+                    Click: () =>
+                    {
+                        _picked = true;
+                        picked(item.Media);
+                    },
+                    OnTop: item.OnTop && !tabOnTop, IsName: true))]));
+        }
+
+        return tabs.Count == 0
+            ? [new MenuRow(MenuRowKind.Item, Textos.Cuenta_Ventana_NadaDeEsteTipo, IsEnabled: false)]
+            : tabs;
+    }
 
     // ── Estilo ───────────────────────────────────────────────────
 
@@ -184,14 +330,15 @@ public sealed partial class CountdownViewModel : ObservableObject
             countdown = Countdown.ForMinutes(minutes, now, heading, finished);
         }
 
-        // What to remember for next Sunday. What this window does not ask (the
-        // place, the style, the end of 1.6.x) stays as it was chosen in the tab
-        // «Cuenta regresiva» or in Windows, and this countdown follows it too.
+        // What to remember for next Sunday: everything this window asks, as WPF's does.
         var style = Style.Normalized();
-        countdown = countdown with { Style = style, OnScreen = _opened.Place.OnScreen() };
+        countdown = countdown with { Style = style, OnScreen = Place.OnScreen() };
         var settings = _opened with
         {
             Style = style,
+            Place = Place,
+            EndAction = EndAction,
+            EndMedia = EndMedia,
             Minutes = int.TryParse(minutesText, out var saved) && saved > 0 ? saved : 5,
             Clock = clockText,
             Heading = heading,
@@ -210,3 +357,6 @@ public sealed partial class CountdownViewModel : ObservableObject
         return false;
     }
 }
+
+/// <summary>One line of the list «Y además, al llegar a cero».</summary>
+public sealed record CountdownEndChoice(CountdownEndAction Action, string Text);

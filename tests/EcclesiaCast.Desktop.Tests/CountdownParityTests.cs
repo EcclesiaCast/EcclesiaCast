@@ -111,6 +111,54 @@ public sealed class CountdownParityTests
         Assert.Equal(0.5, (CountdownStyle.Classic with { ClockScale = 0 }).Normalized().ClockScale);
     }
 
+    [Fact]
+    public void The_options_at_zero_and_their_sentences_are_the_ones_of_wpf()
+    {
+        var code = Wpf("Views", "CountdownWindow.xaml.cs");
+        var xaml = Wpf("Views", "CountdownWindow.xaml");
+
+        // The list is built from the same enum, in the same order, with the same names.
+        Assert.Contains("Enum.GetValues<CountdownEndAction>().Select(a => new EndChoice(a, CountdownEnd.Name(a)))", code, StringComparison.Ordinal);
+        foreach (var sentence in new[]
+                 {
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Cero_Nada,
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Cero_Logo,
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Cero_Negro,
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Cero_FaltaElegir,
+                 })
+            Assert.Contains($"\"{sentence}\"", code, StringComparison.Ordinal);
+        Assert.Contains("$\"" + EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Cero_Fondo.Replace("{0}", "{_endMedia.Name}") + "\"", code, StringComparison.Ordinal);
+        Assert.Contains("$\"" + EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Cero_PantallaCompleta.Replace("{0}", "{_endMedia.Name}") + "\"", code, StringComparison.Ordinal);
+
+        // The same texts around it, and the same rule for the media of each action.
+        Assert.Contains(EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Ademas, xaml, StringComparison.Ordinal);
+        Assert.Contains("CountdownEndAction.Video => media.Type == MediaType.Video", code, StringComparison.Ordinal);
+        Assert.Contains("_ => media.Type is MediaType.Image or MediaType.Video", code, StringComparison.Ordinal);
+        Assert.Contains("items.Take(60)", code, StringComparison.Ordinal);
+        Assert.Equal(60, EcclesiaCast.Presentation.ViewModels.LibraryMenus.BackgroundsPerTab);
+        Assert.Contains(EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_NadaDeEsteTipo, code, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_places_say_what_wpf_says_and_are_saved_the_same_way()
+    {
+        var xaml = Wpf("Views", "CountdownWindow.xaml");
+
+        foreach (var text in new[]
+                 {
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Lugar_Ambos,
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Lugar_Pantalla,
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Lugar_Transmision,
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Lugar_Ayuda,
+                 })
+            Assert.Contains(text, xaml, StringComparison.Ordinal);
+
+        // The window of WPF hands the place over as the countdown's own switch, which the shared model also does.
+        var code = Wpf("Views", "CountdownWindow.xaml.cs");
+        Assert.Contains("OnScreen = Place.OnScreen()", code, StringComparison.Ordinal);
+        Assert.Contains("EndMedia = _endMedia", code, StringComparison.Ordinal);
+    }
+
     private static string N(double value) => value.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>The text from one mark to the next, so a number of another place cannot pass for it.</summary>

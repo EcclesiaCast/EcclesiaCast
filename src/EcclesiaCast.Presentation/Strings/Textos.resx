@@ -1842,7 +1842,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Opciones nuevas de la cuenta regresiva</value>
   </data>
   <data name="Falta.Cuenta.Detalle" xml:space="preserve">
-    <value>Los estilos y la vista previa ya están. Falta cambiarla sin reiniciar y elegir una imagen o un video para el fondo o para cuando llega a cero: en la pestaña «Cuenta regresiva» de las herramientas se elige el logo o, al llegar a cero, también la pantalla negra.</value>
+    <value>Los estilos, la vista previa y lo que pasa al llegar a cero ya están. Falta cambiarla sin reiniciar y elegir una imagen o un video para el fondo: en la pestaña «Cuenta regresiva» de las herramientas se elige el logo.</value>
   </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>Transmisión (OBS y vMix)</value>
@@ -2271,6 +2271,59 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Cuenta.Ventana.EmpezandoEn" xml:space="preserve">
     <value>Empezamos en</value>
     <comment>The line on top of the small pictures of the ready styles, in lower case.</comment>
+  </data>
+  <data name="Cuenta.Ventana.Ademas" xml:space="preserve">
+    <value>Y además, al llegar a cero:</value>
+  </data>
+  <data name="Cuenta.Ventana.AdemasNombre" xml:space="preserve">
+    <value>Qué hacer al llegar a cero</value>
+  </data>
+  <data name="Cuenta.Ventana.Elegir" xml:space="preserve">
+    <value>Elegir…</value>
+  </data>
+  <data name="Cuenta.Ventana.ElegirAyuda" xml:space="preserve">
+    <value>Elegir la imagen o el video de la biblioteca</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.Nada" xml:space="preserve">
+    <value>Queda el mensaje de cierre en la pantalla hasta que detengas la cuenta.</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.Logo" xml:space="preserve">
+    <value>La cuenta se detiene y sale el logo.</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.Negro" xml:space="preserve">
+    <value>La cuenta se detiene y la pantalla queda en negro.</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.FaltaElegir" xml:space="preserve">
+    <value>Todavía no elegiste cuál: apretá «Elegir…». Sin eso no pasa nada al llegar a cero.</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.Fondo" xml:space="preserve">
+    <value>La cuenta se detiene y se pone de fondo «{0}».</value>
+    <comment>{0}: the name of the picture or video chosen.</comment>
+  </data>
+  <data name="Cuenta.Ventana.Cero.PantallaCompleta" xml:space="preserve">
+    <value>La cuenta se detiene y sale «{0}» a pantalla completa.</value>
+    <comment>{0}: the name of the picture or video chosen.</comment>
+  </data>
+  <data name="Cuenta.Ventana.SinCarpeta" xml:space="preserve">
+    <value>(sin carpeta)</value>
+  </data>
+  <data name="Cuenta.Ventana.NadaDeEsteTipo" xml:space="preserve">
+    <value>No hay nada de este tipo en la biblioteca todavía</value>
+  </data>
+  <data name="Cuenta.Ventana.DondeSale" xml:space="preserve">
+    <value>DÓNDE SALE</value>
+  </data>
+  <data name="Cuenta.Ventana.Lugar.Ambos" xml:space="preserve">
+    <value>En la pantalla principal y en la transmisión (OBS / vMix)</value>
+  </data>
+  <data name="Cuenta.Ventana.Lugar.Pantalla" xml:space="preserve">
+    <value>Sólo en la pantalla principal</value>
+  </data>
+  <data name="Cuenta.Ventana.Lugar.Transmision" xml:space="preserve">
+    <value>📡 Sólo en la transmisión (OBS / vMix)</value>
+  </data>
+  <data name="Cuenta.Ventana.Lugar.Ayuda" xml:space="preserve">
+    <value>Reemplaza la casilla «📡 Sale en la transmisión»: lo que elijas vale al proyectar y queda guardado.</value>
   </data>
   <data name="Cuenta.Ventana.EmpezandoEnMayusculas" xml:space="preserve">
     <value>EMPEZAMOS EN</value>
