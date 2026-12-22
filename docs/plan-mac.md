@@ -2002,3 +2002,74 @@ sin push, sobre 1afaa9b):
   121 de la revisión 28m salen idénticas byte a byte (comparadas con una copia de 1afaa9b), más las 4
   nuevas. Una vez `escenario-marcos` salió distinta y en las dos corridas siguientes, igual: no se tocó
   nada de WPF ni de Core.
+
+**Revisión de la 28n, lo decidido** (22/12/2026, rama `claude/mac-batch-28n-review-7c8735`, sin
+push, sobre 0756dd2):
+
+- **Misma biblioteca en los dos sistemas.** Prueba nueva `SermonLibraryRoundTripTests` sobre una
+  base SQLite temporal: un sermón con los seis formatos (el versículo con su pasaje y una segunda
+  versión) y un diseño con todos sus campos fuera del valor que tomaría solo (degradé, ángulo, sin
+  fondo, letra de títulos y los cinco bloques con letra, tamaño, color, lados, negrita, cursiva,
+  mayúsculas, cuadro y raya). Vuelve igual de la biblioteca; abierto en el diseñador de la Mac,
+  mirando cada diapositiva y guardando, los textos y los `StyleJson` quedan letra por letra; aplicar
+  formato y restablecer no borran lo escrito; el editor del diseño sin cambios devuelve el mismo
+  diseño. **Arreglado** (8a8d58c): Avalonia lee colores escritos como `rgb(…)`, `hsl(…)` o `hsv(…)`
+  y WPF no; «Diseño del sermón» de la Mac los tomaba y Windows habría perdido ese color. Ahora sólo
+  toma `#…` o un nombre (`SermonDesignEditor.ReadOnBoth`), y la muestrita queda vacía como en WPF.
+  Las otras ventanas de la Mac con colores escritos a mano (canciones, temas, escenario) aceptan
+  todavía `rgb(…)`: viene de antes, queda anotado para una tanda de colores.
+- **Paridad real.** Cada prueba que lee WPF se probó con trampas: cambiar a mano el mínimo del
+  tamaño, el alfa del cuadro, un paso del campo, el grupo de un botón, un texto de la galería, la
+  ayuda de «Volver a» o, del lado de Windows, el ancho mínimo de 200 hace fallar su prueba; todo
+  devuelto. `SermonDesignParityTests` suma (a5c5113) los valores de arranque de los campos (Value,
+  IsChecked, GroupName, pasos) y lo que la ventana dice desde el código (ayuda de «Volver a», el
+  pedido de nombre y la pregunta Sí / No / Cancelar). La de la galería compara los textos y las
+  reglas del `.xaml.cs` de WPF; su comportamiento lo cuidan `LookGalleryModelTests`.
+- **Cuadros extra en el proyector.** `ThumbnailDecor.Box` es `SlideDecor.Box` de WPF punto por
+  punto (mismo `box.Case ?? tema`, ajuste de la segunda versión, letra del tema). De las 136
+  muestras de Avalonia de la 28m, 135 salen idénticas byte a byte en la tanda (canciones, Biblia,
+  placas, tarjeta del sermón, transiciones, `cuadros-de-texto-extra`); sólo cambia
+  `que-falta-en-mac`, a propósito.
+- **Formatos.** Mismos nombres y orden que WPF; «Aplicar formato a las de este tipo» y
+  «Restablecer diapositiva» cierran la escritura antes, como WPF, y no pierden lo escrito; viñetas
+  y números con Enter igual. WPF no tiene deshacer en estas ventanas (sólo «↺ Volver a…»).
+- **Vista previa y galería.** La vista grande es el `SlideView` de la salida sin animación; las
+  tarjetas, `SlideThumbnail`, que se dibuja una vez por cambio cuando la compu está libre. Se
+  redibuja en cada tecla, como WPF. Al cerrar no queda nada andando. **Arreglado** (41bb1ce): en la
+  galería ↓ no pasaba del primer grupo al segundo e Inicio no hacía nada (los títulos de grupo son
+  renglones apagados de la lista); ahora Inicio, Fin, ↑ y ↓ van de tarjeta en tarjeta por encima de
+  los títulos, como en WPF.
+- **Entradas.** Botones y menús abren lo mismo que en WPF con los mismos textos según canción o
+  sermón. Control+clic: los menús de la Mac salen de `ContextRequested`; no se pudo confirmar si
+  Avalonia lo levanta en la Mac con Control+clic. No se agregó nada a ciegas (podría abrir dos
+  menús): queda para la Mac real (punto 25 de `pruebas-mac-beta.md`).
+- **«Versículos de la Biblia…» en el diseñador** (b4a139c): el renglón dice «Versículo (para
+  escribirlo a mano)», con una ayuda que dice que traerlos de la Biblia todavía no está.
+  Desde «➕ Diapositiva» de la ventana principal, con una Biblia instalada, avisa «todavía no está»
+  (`AvaloniaTextPrompt.AskVerses`); «Qué falta en Mac» decía que se escribía a mano: corregido
+  (48b2708).
+- **`escenario-marcos` de WPF.** Lo que cambia son 10 píxeles del borde de la «A» de «Aviso al
+  pie» (diferencia máxima 13 de 255, invisible). La muestra no lleva hora real ni imágenes y el
+  orden de las muestras es fijo. Salió distinta sólo en las dos corridas lanzadas por un script
+  justo después de compilar la solución en una copia nueva; en 20 corridas más (sola, cuatro a la
+  vez, con la compu cargada, recién compilada, desde otra carpeta, en segundo plano, con pausa
+  antes) salió siempre igual. Es el dibujo de letras de WPF; no se encontró qué lo dispara. Fijar
+  `TextHintingMode` daba una tercera imagen, así que no se tocó.
+- **Archivos.** La tanda no dejó codificación rota ni saltos de línea mezclados (todo LF en el
+  repositorio; las «Ã» son del pseudo-idioma). `MacPending` dice la verdad; «Qué falta en Mac»
+  sigue con «Diseñador de sermones» diciendo sólo lo que falta.
+- **Estado.** Build sin advertencias (también con `--no-incremental`); Core 2432, Presentation 939,
+  Desktop 1085 (+3 salteadas = 1088), Ui 3, en verde (Desktop 12 min 59 s; ninguna prueba pasó de
+  10 minutos y no quedó ningún proceso abierto). Bancos en tres corridas: WPF 126 y Avalonia 140.
+  Contra la tanda cambia sólo `que-falta-en-mac` (el texto corregido). Inestables, todas a un nivel
+  que no se ve: `escenario-marcos` (lo de arriba; igual en las corridas 2 y 3); `galeria-disenos`
+  de WPF (2 o 3 píxeles de una esquina redondeada en la primera corrida; igual en la 2 y la 3);
+  `galeria-disenos` de Avalonia (20 a 40 píxeles sueltos por corrida, en las esquinas de la
+  tarjeta elegida y el borde de algunas letras; no se encontró la causa); `principal-recorrido` y
+  `recorrido-biblia-mac` (diferencias de 1 sobre 255, ya variaban antes de la tanda). Corrida
+  dentro de la tanda completa, además, `galeria-disenos` y `diseno-sermon` de Avalonia cambian
+  unos píxeles (dependen del orden de las pruebas, como `diapositivas-miniaturas`).
+- **Para la 28n-bis:** `AskVerses` en Mac (arregla también la ventana principal); al tenerlo,
+  sacar `SongDesignerViewModel.SermonFormatRow` y sus dos textos; la sección «Versículos» del
+  diseñador; la lista de diapositivas del diseñador (Supr, Duplicar, Eliminar, arrastrar,
+  copiar y pegar formato); después sacar «Diseñador de sermones» de `MissingOnMac`.

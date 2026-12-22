@@ -346,11 +346,14 @@ video de 1080p y uno de 4K, y conexión a internet.
 25. **Diseñador de sermones (tanda 28n):** pestaña «Sermones», un sermón abierto, el proyector conectado.
     - **Formatos:** «➕ Diapositiva» (arriba de las diapositivas) abre el menú de formatos (Título,
       Título y texto, Título y puntos, Título, puntos y texto, Versículos de la Biblia, En blanco) y
-      agrega la elegida al final, ya con el diseño del sermón. En una canción, el mismo botón abre
-      el cuadro para escribir, como siempre. En el proyector, el título de una diapositiva de puntos
-      lleva su raya o su cuadro de color, como en Windows.
+      agrega la elegida al final, ya con el diseño del sermón («Versículos de la Biblia…», con una
+      Biblia instalada, avisa que todavía no está; sin Biblia, hace uno para escribir a mano). En
+      una canción, el mismo botón abre el cuadro para escribir, como siempre. En el proyector, el
+      título de una diapositiva de puntos lleva su raya o su cuadro de color, como en Windows.
     - **El diseñador** (clic derecho → «Editar diapositivas»): el título dice «Sermón: …»;
-      «➕ Nueva diapositiva» ofrece los mismos formatos; «En blanco» abre para escribir y los demás no.
+      «➕ Nueva diapositiva» ofrece los mismos formatos, salvo que el de versículo se llama
+      «Versículo (para escribirlo a mano)» (traer versículos de la Biblia desde ahí todavía no está);
+      «En blanco» abre para escribir y los demás no.
       Escribiendo puntos, «• Viñetas» y «1. Números» ponen o sacan la marca de los renglones
       elegidos; Enter al final de un punto agrega el siguiente y Enter en uno vacío termina la lista.
       «Aplicar formato a las de este tipo» copia el formato sólo a las del mismo tipo (un título a los
@@ -360,6 +363,8 @@ video de 1080p y uno de 4K, y conexión a internet.
       clic en «Puntos» o «Versículo» las muestra en todas las tarjetas. «Sin fondo» saca el fondo de
       todas. Desde el diseñador lo elegido se ve enseguida y queda al «Guardar»; desde el clic
       derecho se guarda al «Usar». Con un diseño propio elegido: «Renombrar…» y «Borrar» (pregunta).
+      Con el teclado: las flechas, Inicio y Fin pasan de tarjeta en tarjeta, saltando los títulos de
+      grupo («Tus diseños», «Diseños para sermones»), y ↓ pasa de un grupo al siguiente.
     - **«✏ Retocar el diseño…»** (y clic derecho → «Retocar el diseño del sermón…», que lo abre solo
       al aparecer el diseñador): la ventana «Diseño del sermón». Las tres pestañas (Título, Puntos,
       Versículo), el bloque elegido marcado con una línea punteada amarilla, y todo lo de la derecha:
@@ -370,7 +375,11 @@ video de 1080p y uno de 4K, y conexión a internet.
       sermón.
     - **Con Windows:** un sermón diseñado en Windows (copiar la biblioteca) se ve igual en Mac, y uno
       diseñado en Mac, igual en Windows. Un diseño propio guardado en un lado aparece en la galería
-      del otro.
+      del otro. En «Diseño del sermón» de la Mac, un color escrito como `rgb(…)` no se toma (Windows
+      no lo leería): se escribe `#` y el código, o el nombre en inglés.
+    - **Control+clic:** sobre una diapositiva del sermón, Control+clic (además del clic derecho o los
+      dos dedos) abre el mismo menú, con «Diseño del sermón…» y «Retocar el diseño del sermón…».
+      Si no lo abre, anotarlo: falta en todas las listas, no sólo acá.
     - **En una canción:** abajo en el diseñador está «🎨 Tema…» (la galería de temas y plantillas) y
       «✏ Retocar letra y colores…» (el editor de temas).
     - **Anotar** cualquier diferencia con Windows. Las letras de los diseños con serifa (Sitka y

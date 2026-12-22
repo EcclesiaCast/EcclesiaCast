@@ -19,9 +19,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   sermón), con las mismas opciones y valores que Windows; se usa sólo en ese sermón o se guarda
   como diseño nuevo para todos. Lo mismo desde el clic derecho de un sermón («Diseño del
   sermón…» y «Retocar el diseño del sermón…»), y en una canción «🎨 Tema…». Lo diseñado en
-  Windows se ve igual en Mac y al revés. Falta lo de los versículos de la Biblia dentro del
-  diseñador (por ahora el versículo se escribe a mano) y, en su lista de diapositivas, duplicar,
-  eliminar, arrastrar y copiar o pegar el formato: lo dice «Qué falta en Mac».
+  Windows se ve igual en Mac y al revés. Falta traer versículos de la Biblia a un sermón: en el
+  diseñador el formato se llama «Versículo (para escribirlo a mano)», y en «➕ Diapositiva», con
+  una Biblia instalada, avisa que todavía no está. En la lista de diapositivas del diseñador faltan
+  duplicar, eliminar, arrastrar y copiar o pegar el formato: lo dice «Qué falta en Mac».
+- En Mac, en la galería de diseños, las flechas, Inicio y Fin pasan de tarjeta en tarjeta por
+  encima de los títulos de grupo, como en Windows (antes ↓ no salía del primer grupo e Inicio no
+  hacía nada). En «Diseño del sermón», un color escrito como `rgb(…)` o `hsl(…)` no se toma,
+  porque Windows no lo leería: se escribe con `#` o con su nombre.
 - En Mac, los cuadros de texto extra de una diapositiva (el título de una diapositiva de puntos, la
   cita de un versículo) salen en el proyector con su cuadro de color y su raya, como en Windows y
   como ya salían en las tarjetas.
