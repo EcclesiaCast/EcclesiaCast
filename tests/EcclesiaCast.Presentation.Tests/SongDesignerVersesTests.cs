@@ -451,6 +451,27 @@ public sealed class SongDesignerVersesTests : IDisposable
         Assert.Equal("Arial", vm.OverrideOf(2)!.FontFamily);
     }
 
+    /// <summary>
+    /// WPF keeps on «Guardar» only the empty slides that were already saved
+    /// (a section with an Id): a copy of an empty slide is new, so it goes.
+    /// </summary>
+    [Fact]
+    public void A_copy_of_an_empty_slide_is_not_kept_on_Guardar_as_in_WPF()
+    {
+        var song = Sermon(Made(SermonFormat.Title, "Uno"), Made(SermonFormat.Blank));
+        song.Sections[0].Id = 1;
+        song.Sections[0].Text = "Uno";
+        song.Sections[1].Id = 2;
+        song.Sections[1].Text = string.Empty;
+        var vm = Plain(song);
+
+        vm.DuplicateSlide(1);
+        Assert.Equal(3, vm.SlideCount);
+        vm.Save();
+
+        Assert.Equal([1, 2], song.Sections.Select(s => s.Id));
+    }
+
     [Fact]
     public void Deleting_chooses_the_next_slide_or_the_one_before_when_it_was_the_last()
     {

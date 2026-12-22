@@ -509,13 +509,18 @@ public sealed partial class SongDesignerViewModel
         }
     }
 
-    /// <summary>Ready-made slides at a place of the list, without opening one to write; the first is chosen.</summary>
+    /// <summary>
+    /// Ready-made slides at a place of the list, without opening one to write;
+    /// the first is chosen. They are new (WPF's sections with no Id), so one
+    /// left empty is not kept on «Guardar», as a duplicated empty slide in WPF.
+    /// </summary>
     private void InsertSlides(int at, IReadOnlyList<SongSection> sections)
     {
         at = Math.Clamp(at, 0, _working.Count);
         ShiftTouched(at, sections.Count);
         for (var k = 0; k < sections.Count; k++)
         {
+            _added.Add(sections[k]);
             _working.Insert(at + k, sections[k]);
             _texts.Insert(at + k, sections[k].Text);
             _overrides.Insert(at + k, sections[k].GetOverride());
