@@ -93,11 +93,11 @@ public static class LibraryPackage
 
         void Add(string? path, string group, string? companion)
         {
-            if (!IsLocalFile(path) || !seen.Add(path!) || !File.Exists(path))
+            if (!IsLocalFile(path) || !seen.Add(path!) || !IsHere(path!))
                 return;
 
             var size = new FileInfo(path!).Length;
-            if (IsLocalFile(companion) && File.Exists(companion) && seen.Add(companion!))
+            if (IsLocalFile(companion) && IsHere(companion!) && seen.Add(companion!))
                 files.Add(new LibraryFile(path!, group, size, companion, new FileInfo(companion!).Length));
             else
                 files.Add(new LibraryFile(path!, group, size, null, 0));
@@ -131,7 +131,7 @@ public static class LibraryPackage
     {
         using var connection = Open(dbPath, readOnly: true);
         return MainPaths(connection)
-            .Where(path => !File.Exists(path))
+            .Where(path => !IsHere(path))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
     }

@@ -253,4 +253,25 @@ public class LibraryPackageTests : IDisposable
     {
         public void Report(double value) => report(value);
     }
+
+    /// <summary>
+    /// Tanda 28o: a Mac's «/Users/…» restored on Windows is a file that is
+    /// missing here, even when the same folders exist on this drive (Windows
+    /// would read it as «C:\Users\…»). Only Windows can tell the two apart.
+    /// </summary>
+    [Fact]
+    public void A_path_of_a_mac_is_never_taken_for_a_file_of_this_windows()
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        var real = MakeFile("imagenes", "fondo.jpg", 100);
+        var likeAMac = real[2..].Replace('\\', '/');
+        Assert.StartsWith("/", likeAMac);
+        Assert.True(File.Exists(likeAMac));
+        AddMedia(likeAMac, "Fondos");
+
+        Assert.Equal([likeAMac], LibraryPackage.MissingFiles(_database.Path));
+        Assert.Empty(LibraryPackage.ReferencedFiles(_database.Path));
+    }
 }
