@@ -1,3 +1,5 @@
+using System.IO.Compression;
+using System.Text.Json;
 using EcclesiaCast.Core.Audio;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Data.Persistence;
@@ -273,5 +275,127 @@ public class LibraryPackageTests : IDisposable
 
         Assert.Equal([likeAMac], LibraryPackage.MissingFiles(_database.Path));
         Assert.Empty(LibraryPackage.ReferencedFiles(_database.Path));
+    }
+
+    // ── Revisión de la 28o: names a copy brings that cannot be files here ──
+
+    /// <summary>
+    /// A «.ecbackup» made by hand, as another system (or someone on purpose)
+    /// could write it: the library points at <paramref name="originals"/> and
+    /// the zip carries a file for each.
+    /// </summary>
+    private string HandMadePackage(params string[] originals)
+    {
+        foreach (var original in originals)
+            AddMedia(original, "Fondos");
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+
+        var package = Path.Combine(_root, "hecha-a-mano.ecbackup");
+        using var zip = ZipFile.Open(package, ZipArchiveMode.Create);
+        zip.CreateEntryFromFile(_database.Path, "biblioteca.db");
+        var index = originals.Select((original, i) =>
+        {
+            var entry = $"archivos/{i + 1:0000}-x";
+            using (var stream = zip.CreateEntry(entry).Open())
+                stream.Write(new byte[10 + i]);
+            return new { Original = original, Entrada = entry, Bytes = (long)(10 + i), Miniatura = false };
+        }).ToList();
+        using (var indexStream = zip.CreateEntry("archivos.json").Open())
+            JsonSerializer.Serialize(indexStream, new { Formato = 1, Archivos = index });
+        return package;
+    }
+
+    /// <summary>Names a Mac allows and Windows does not, and names that point out of a folder.</summary>
+    private static readonly string[] StrangeNames =
+    [
+        "/Users/iglesia/Fotos/¿Quién es Él?.jpg",
+        "/Users/iglesia/Fotos/Culto 10:30.jpg",
+        "/Users/iglesia/Fotos/C:fuera.jpg",
+        "/Users/iglesia/Fotos/D:\u2215fuera.jpg",
+        "/Users/iglesia/Fotos/con punto al final.",
+        "/Users/iglesia/Fotos/..",
+        "/Users/iglesia/Fotos/.",
+        "/Users/iglesia/Fotos/CON.jpg",
+        "/Users/iglesia/Fotos/<flecha> | \"comillas\" *.png",
+        @"C:\Fotos\..",
+        "C:..",
+    ];
+
+    [Fact]
+    public void A_name_a_copy_brings_never_leaves_the_folder_nor_stops_the_restore()
+    {
+        var package = HandMadePackage(StrangeNames);
+        var folder = Path.Combine(_root, "otra-pc", "medios");
+        var outside = Path.Combine(_root, "otra-pc");
+        var written = new List<string>();
+
+        var map = LibraryPackage.PlaceFiles(package, folder, null, written);
+
+        // Every one came, each to its own file inside the folder, whole.
+        Assert.Equal(StrangeNames.Length, map.Count);
+        Assert.Equal(StrangeNames.Length, map.Values.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        for (var i = 0; i < StrangeNames.Length; i++)
+        {
+            var placed = map[StrangeNames[i]];
+            Assert.Equal(folder, Path.GetDirectoryName(Path.GetFullPath(placed)));
+            Assert.Equal(10 + i, new FileInfo(placed).Length);
+        }
+
+        Assert.Equal(StrangeNames.Length, Directory.GetFiles(folder).Length);
+        Assert.Empty(Directory.GetFiles(outside));
+        Assert.False(File.Exists(Path.Combine(Environment.CurrentDirectory, "fuera.jpg")));
+
+        // Taken out to look at them before restoring: the same.
+        var previews = Path.Combine(_root, "vistas");
+        var looked = LibraryPackage.ExtractFiles(package, StrangeNames, previews);
+        Assert.Equal(StrangeNames.Length, looked.Count);
+        Assert.All(looked.Values, path => Assert.Equal(previews, Path.GetDirectoryName(Path.GetFullPath(path))));
+        Assert.Equal(StrangeNames.Length, Directory.GetFiles(previews).Length);
+    }
+
+    [Fact]
+    public void A_whole_restore_of_a_copy_with_such_names_points_the_library_at_its_files()
+    {
+        var package = HandMadePackage(StrangeNames);
+        var folder = Path.Combine(_root, "otra-pc", "medios");
+        Directory.CreateDirectory(Path.GetDirectoryName(TargetDb)!);
+
+        Assert.Equal(StrangeNames.Length, LibraryPackage.StageRestore(package, TargetDb, folder));
+
+        DatabaseBackup.ApplyPendingRestore(TargetDb);
+        var media = MediaIn(TargetDb);
+        Assert.Equal(StrangeNames.Length, media.Count);
+        Assert.All(media, item => Assert.Equal(folder, Path.GetDirectoryName(item.Path)));
+        Assert.All(media, item => Assert.True(File.Exists(item.Path)));
+        Assert.Empty(LibraryPackage.MissingFiles(TargetDb));
+    }
+
+    [Theory]
+    [InlineData("fondo.jpg")]
+    [InlineData("Canción del alba.mp4")]
+    [InlineData("Culto (2).mov")]
+    [InlineData(".oculto")]
+    [InlineData("a..b.png")]
+    [InlineData("consola.jpg")]
+    [InlineData("CONSTANCIA.jpg")]
+    [InlineData("Ñandú & Cía. #3, versión 'final'.mp3")]
+    public void A_name_windows_can_hold_is_left_exactly_as_it_is(string name)
+    {
+        Assert.Equal(name, LibraryPackage.SafeFileName(name));
+    }
+
+    [Theory]
+    [InlineData("", "archivo")]
+    [InlineData("..", "archivo")]
+    [InlineData("C:fuera.jpg", "C_fuera.jpg")]
+    [InlineData("¿Qué?.jpg", "¿Qué_.jpg")]
+    [InlineData("CON.jpg", "_CON.jpg")]
+    [InlineData("final. ", "final")]
+    public void A_name_windows_cannot_hold_becomes_one_it_can(string name, string windows)
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        Assert.Equal(windows, LibraryPackage.SafeFileName(name));
     }
 }

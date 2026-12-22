@@ -79,6 +79,40 @@ public static class LibraryPackage
     private static bool IsDriveLetter(string path) =>
         path.Length >= 2 && path[1] == ':' && char.IsAsciiLetter(path[0]);
 
+    /// <summary>
+    /// A name a file can have in a folder of this system, for a file a copy
+    /// brings (revisión de la 28o). A copy made on a Mac may bring
+    /// «¿Quién es?.jpg» or «10:30.jpg», which Windows does not allow (the whole
+    /// restore failed on them), and a copy made by hand anything at all: «..»,
+    /// or «C:fuera.jpg», which on Windows is a place outside the folder. What
+    /// this system cannot hold in a name becomes «_». A name Windows writes is
+    /// left exactly as it is.
+    /// </summary>
+    public static string SafeFileName(string name)
+    {
+        var invalid = Path.GetInvalidFileNameChars();
+        var safe = string.Concat(name.Select(c => c is '\\' or '/' || Array.IndexOf(invalid, c) >= 0 ? '_' : c));
+
+        if (OperatingSystem.IsWindows())
+        {
+            // Windows drops a dot or a space at the end, and «CON», «NUL»… are
+            // devices, not files, whatever their extension.
+            safe = safe.TrimEnd('.', ' ');
+            var stem = safe.Split('.')[0].TrimEnd(' ');
+            if (WindowsDevices.Contains(stem))
+                safe = "_" + safe;
+        }
+
+        return safe.Trim('.', ' ').Length == 0 ? "archivo" : safe;
+    }
+
+    private static readonly HashSet<string> WindowsDevices = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$",
+        "COM0", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "COM¹", "COM²", "COM³",
+        "LPT0", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "LPT¹", "LPT²", "LPT³",
+    };
+
     // ── What the library points at ───────────────────────────────────────
 
     /// <summary>
@@ -338,7 +372,7 @@ public static class LibraryPackage
                 continue;
 
             Directory.CreateDirectory(folder);
-            var target = Path.Combine(folder, $"{placed.Count:0000}-{RememberedName(item.Original)}");
+            var target = Path.Combine(folder, SafeFileName($"{placed.Count:0000}-{RememberedName(item.Original)}"));
             entry.ExtractToFile(target, overwrite: true);
             placed[item.Original] = target;
         }
@@ -502,8 +536,7 @@ public static class LibraryPackage
     /// </summary>
     private static string PlaceFor(string folder, string name, long size, out bool alreadyThere)
     {
-        if (string.IsNullOrWhiteSpace(name))
-            name = "archivo";
+        name = SafeFileName(name);
 
         var stem = Path.GetFileNameWithoutExtension(name);
         var extension = Path.GetExtension(name);
