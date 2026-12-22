@@ -233,7 +233,12 @@ public static class LibraryMerge
                 identical = false;
             else if (!isFile)
                 identical = true;
-            else if (!string.IsNullOrWhiteSpace(copyPath) && !string.IsNullOrWhiteSpace(currentPath) && !IsLocal(copyPath))
+            // No file of this system to weigh (a web address, or a path of the
+            // other system the copy did not carry): the same text is the same
+            // thing, as before the 28o. A Mac copy added twice on Windows
+            // without its files does not bring its media again.
+            else if (!string.IsNullOrWhiteSpace(copyPath) && !string.IsNullOrWhiteSpace(currentPath)
+                     && copySize is null && !IsPathOfThisSystem(copyPath))
                 identical = string.Equals(copyPath, currentPath, StringComparison.OrdinalIgnoreCase);
             else
                 identical = current is not null && copySize == current.Length
@@ -969,10 +974,14 @@ public static class LibraryMerge
     }
 
     /// <summary>A name as people read it: «Canción» with the accent apart (a Mac's) is «Canción» (tanda 28o).</summary>
-    private static string Key(object? name) => PortablePath.Composed((name as string ?? "").Trim()).ToUpperInvariant();
+    internal static string Key(object? name) => PortablePath.Composed((name as string ?? "").Trim()).ToUpperInvariant();
 
-    /// <summary>A path to a file, of this system or the other one (a copy made on Windows opened on a Mac).</summary>
-    private static bool IsLocal(string path) => PortablePath.IsFullPath(path);
+    /// <summary>
+    /// A path to a file of this system (what the merge called local until the
+    /// 28o): not a web address, not a path of the other system.
+    /// </summary>
+    private static bool IsPathOfThisSystem(string path) =>
+        !path.Contains("://", StringComparison.Ordinal) && Path.IsPathFullyQualified(path);
 
     /// <summary>The file, when it can be on this computer (never a path of the other system).</summary>
     private static bool IsHere([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] string? path) =>
@@ -984,9 +993,9 @@ public static class LibraryMerge
     /// written the same way it is NOCASE itself; a name from a Mac («o» and
     /// its accent apart) now matches the same name written on Windows.
     /// </summary>
-    private const string NameCollation = "ECNAME";
+    internal const string NameCollation = "ECNAME";
 
-    private static int CompareNames(string? first, string? second)
+    internal static int CompareNames(string? first, string? second)
     {
         var a = PortablePath.Composed(first ?? string.Empty);
         var b = PortablePath.Composed(second ?? string.Empty);
