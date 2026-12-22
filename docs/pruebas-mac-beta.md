@@ -353,13 +353,16 @@ video de 1080p y uno de 4K, y conexión a internet.
       pasaje y arma las diapositivas); «En blanco» abre para escribir y los demás no.
       **Versículos (28n-bis):** al elegir una diapositiva de versículo aparece la pestaña «Versículos»
       con los pasajes; «➕ Agregar pasaje…» (Juan 3:16-18, 2 versículos por diapositiva, formato del
-      sermón o de la Biblia, otra versión), «Cambiar pasaje…», «Sacar», «Uno antes» y «Uno después».
+      sermón o de la Biblia, otra versión), «✏ Editar pasaje…» (también con doble clic en el
+      pasaje), «🗑 Sacar», «＋1 antes» y «＋1 después».
       Un pasaje que no existe lo dice en la misma ventana. Sin Biblia, «Agregar» está apagado.
       **Lista de diapositivas:** Supr (⌘ + borrar en la Mac) saca la elegida; clic derecho **y
       Control + clic** abren «Duplicar», «Eliminar» (con el atajo) y, en un sermón, «Copiar formato
       de…», «Pegar formato…» y «Pegar formato en todas las de…»; arrastrar una diapositiva muestra una
       raya donde va a caer y la lista se desplaza en los bordes. Nada se guarda hasta «Guardar».
-      **Anotar** si Control + clic abre el menú una sola vez y si arrastrar es fluido.
+      Una copia de una diapositiva vacía que se deja vacía no queda al guardar (como en Windows).
+      **Anotar** si Control + clic abre el menú (sale del mismo lugar que en las otras listas: si
+      no lo abre acá, tampoco en Medios ni en Música) y si arrastrar es fluido.
       Escribiendo puntos, «• Viñetas» y «1. Números» ponen o sacan la marca de los renglones
       elegidos; Enter al final de un punto agrega el siguiente y Enter en uno vacío termina la lista.
       «Aplicar formato a las de este tipo» copia el formato sólo a las del mismo tipo (un título a los

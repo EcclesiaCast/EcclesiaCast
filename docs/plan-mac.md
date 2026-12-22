@@ -2113,3 +2113,59 @@ sobre dab2785): el diseñador de canciones y sermones queda completo.
 - **«Qué falta en Mac».** Sale el renglón «Diseñador de sermones» (y sus dos textos): no falta
   nada del diseñador de WPF que se pueda probar sin una Mac real. `MacPending` no tenía ningún
   texto de esto, así que no cambia.
+
+**Revisión de la 28n-bis, lo decidido** (22/12/2026, rama `claude/mac-batch-28n-bis-review-1361ba`,
+sin push, sobre 221f094):
+
+- **Versículos: sin cambios de lógica.** `SongDesignerViewModel.Verses.cs` sigue línea por línea a
+  `SongDesignerWindow.Verses.cs` de WPF (agregar, llenar una «Versículo» sin pasaje, sacar, editar,
+  otro capítulo, otra cantidad por diapositiva o versión, ＋1 antes y después, formato del pasaje,
+  copiar y pegar formato) y usa sólo `Core` (`SermonVerses`, `SermonSlides`, `SlideFormats`), sin
+  copias. La pregunta del pasaje (`PassageProblem`, versiones, la última elección) es la de
+  `MainViewModel.Sermons.cs`, que Windows y Mac comparten: referencias mal escritas, pasajes que
+  cruzan capítulos, un pasaje que falta en la segunda versión (queda sin segunda, como en WPF) y
+  sin Biblia (botón apagado, «Versículos de la Biblia…» hace la diapositiva a mano) se comportan
+  igual. `VersesPromptWindow` es la de WPF campo por campo.
+- **«Efesios 2:8» del sermón de ejemplo.** WPF también lo lee como pasaje al abrir
+  (`SermonVerses.Adopt`, la misma función, en su `SetUpVerses`). La única prueba vieja que tocó la
+  tanda es `SermonDesignerTests.New_slide_offers…`, la que la revisión de la 28n pidió ajustar al
+  sacar `SermonFormatRow`; no se aflojó: ahora compara los nombres de WPF. Adoptar sólo agrega la
+  referencia guardada; no cambia el dibujo (las 140 muestras viejas de Avalonia salen iguales).
+- **Arreglado** (28484bb): una copia (Duplicar) de una diapositiva vacía que quedaba vacía se
+  guardaba en la Mac; WPF no guarda una sección nueva vacía (`Id == 0`). Las diapositivas que pone
+  la lista (versículos, copias) cuentan como nuevas (`_added`). Prueba
+  `A_copy_of_an_empty_slide_is_not_kept_on_Guardar_as_in_WPF`.
+- **Arreglado** (6c27f33), la lista de diapositivas:
+  - Supr: la bandera que evita borrar de más con la tecla apretada se soltaba sólo si la tecla se
+    soltaba en la lista; si el teclado había salido de ella, el siguiente Supr no hacía nada. Ahora
+    se suelta en toda la ventana y al dejar la ventana. Prueba `Supr_let_go_outside_the_list…`.
+    Borrar la última diapositiva y la falta de confirmación son como en WPF (que tampoco pregunta).
+  - Control + clic: sale el manejador propio; el menú viene sólo de `ContextRequested`, como en
+    Medios, Música y las diapositivas. Así nunca se abre dos veces; si en la Mac real Control + clic
+    no abre el menú, falta en todas las listas a la vez (punto 25 de las pruebas).
+  - Arrastre: la lista se desplaza a 30 del borde y de a 10, como la lista del diseñador de WPF
+    (`SlideGestures.DesignerListScrollEdge/Step`); los 36/12 de la tanda son los de la grilla de
+    diapositivas, no los de esta lista. La paridad lo lee del código de WPF. Arrastrar suelta el
+    mouse antes de soltar, así que no hay clic ni doble clic (la lista no hace nada con doble
+    clic), y el orden nuevo se guarda (prueba de ida y vuelta por SQLite).
+- **Arreglado** (3592df8): la pestaña «Versículos» tenía renglones muy altos (el relleno de
+  Avalonia) y el lápiz de «✏ Editar pasaje…» salía como una raya (sin letra para ✏). Ahora los
+  renglones van tan juntos como en WPF (`Padding 5,1`, como la búsqueda) y el lápiz es
+  `PencilSign`, como el tacho de «🗑 Sacar».
+- **Revisado sin cambios:** copiar y pegar formato (mismos textos y condiciones que WPF; pegar en
+  todas termina lo que se escribía antes y no toca las palabras); ida y vuelta (lo que guarda la
+  Mac lo lee `SermonVerses.Passages` igual que Windows, con referencia y versión, y al revés porque
+  la lectura es la misma); diseñador de canciones y sermones contra WPF (botones, pestañas y
+  manejadores del `.xaml`: no falta nada, así que «Diseñador de sermones» queda fuera de
+  `MissingOnMac`); codificación y saltos de línea (todo LF en el repositorio, sin letras rotas).
+  Los dos primeros commits de la tanda no quedaron cortados limpio; no se reescribieron.
+- **`galeria-disenos` de Avalonia.** En corridas sueltas del banco sale siempre igual; cambia
+  (junto con `diseno-sermon`) sólo entre la corrida completa de pruebas y la suelta: depende del
+  orden de las pruebas, como `diapositivas-miniaturas`. No se buscó más.
+- **Estado.** Build sin advertencias; Core 2432, Presentation 968, Desktop 1108 (+3 salteadas),
+  Ui 3, en verde. Bancos: WPF 127 (las 125 de antes iguales y las 2 nuevas), iguales en las
+  corridas 2 y 3 (la 1.ª después de compilar cambia unos píxeles de `escenario-marcos` y
+  `galeria-disenos`, lo ya conocido); Avalonia 142, iguales en dos corridas; contra la tanda sólo
+  cambia `disenador-sermon-versiculos` (los renglones y el lápiz).
+- **Para la tanda siguiente** (copias de seguridad): nada pendiente de esta; en la Mac real,
+  Control + clic y lo fluido del arrastre (punto 25).
