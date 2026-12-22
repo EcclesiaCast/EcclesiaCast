@@ -161,6 +161,14 @@
                      Padding="8,5" FontSize="12"
                      AutomationProperties.Name="{t:T Placas.EtiquetaNombre}"
                      ToolTip.Tip="{t:T Placas.EtiquetaAyuda}"/>
+            <TextBlock Grid.Row="8" Text="{t:T Placas.Enlace}" Classes="plate below"
+                       IsVisible="{Binding NamePlateUsesLink}"/>
+            <TextBox Name="PlateLinkBox" Grid.Row="8" Grid.Column="1" Margin="0,8,0,0"
+                     IsVisible="{Binding NamePlateUsesLink}"
+                     Text="{Binding NamePlateLink}"
+                     Padding="8,5" FontSize="12"
+                     AutomationProperties.Name="{t:T Placas.EnlaceNombre}"
+                     ToolTip.Tip="{t:T Placas.EnlaceAyuda}"/>
         </Grid>
 
         <TextBlock Name="EditingPlateText" DockPanel.Dock="Top" Text="{Binding EditingNamePlateLabel}"

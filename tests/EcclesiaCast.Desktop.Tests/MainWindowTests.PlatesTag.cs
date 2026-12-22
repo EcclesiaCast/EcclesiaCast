@@ -43,4 +43,40 @@ public sealed partial class MainWindowTests
         Click(open, InTool<Button>(open, "PlatesBody", "PlateClearButton"));
         Assert.Equal(string.Empty, label.Text ?? string.Empty);
     }
+
+    [AvaloniaFact]
+    public void The_link_box_shows_only_for_the_social_design_and_its_qr_code_goes_to_the_screen()
+    {
+        using var open = new OpenWindow();
+        open.Window.Height = 1100;
+        ChooseTool(open, "TabPlates");
+        var link = InTool<TextBox>(open, "PlatesBody", "PlateLinkBox");
+        var live = open.Named<Controls.ProjectedView>("LiveView").SlideView;
+
+        open.Vm.NamePlateStyleName = NamePlateStyle.Presets.Single(s => s.Design == NamePlateDesign.Message).Name;
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(link.IsVisible);
+
+        open.Vm.NamePlateStyleName = NamePlateStyle.Presets.Single(s => s.Design == NamePlateDesign.Social).Name;
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(link.IsVisible);
+
+        open.Vm.NamePlateName = "@somos.ecclesiacast";
+        Focused(link);
+        Type(open, "https://ecclesiacast.org");
+        Assert.Equal("https://ecclesiacast.org", open.Vm.NamePlateLink);
+
+        Click(open, InTool<Button>(open, "PlatesBody", "PlateShowButton"));
+        ScreenBenchTests.Settle();
+
+        Assert.Equal("https://ecclesiacast.org", live.NamePlate?.Link);
+        Assert.Single(live.GetVisualDescendants().OfType<Viewbox>().Where(v => v.Width == 220));
+
+        // Saved with the plate, and the link comes back when it is edited.
+        open.Vm.SaveNamePlateCommand.Execute(null);
+        var saved = open.Vm.SavedNamePlates.First(p => p.Name == "@somos.ecclesiacast");
+        Assert.Equal("https://ecclesiacast.org", saved.Link);
+        open.Vm.EditSavedNamePlateCommand.Execute(saved);
+        Assert.Equal("https://ecclesiacast.org", link.Text);
+    }
 }

@@ -13,8 +13,6 @@ internal static class MacPending
     /// <summary>Whole texts (short ones), and the start of the long ones.</summary>
     private static readonly string[] Texts =
     [
-        // Herramientas de texto: las placas nuevas.
-        "Enlace QR", "Enlace del código QR", "La dirección que abre el código QR",
         // Las diapositivas: los sermones.
         "Agregar una diapositiva al final (en un sermón",
         // El menú: la Multivista ya está, pero sin la celda de OBS (la Mac no tiene la página de
