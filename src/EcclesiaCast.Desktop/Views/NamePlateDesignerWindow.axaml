@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.NamePlateDesignerWindow"
         Title="Estilos de placa"
         Width="1180" Height="780" MinWidth="980" MinHeight="620">
@@ -128,6 +129,45 @@
                     <TextBlock Text="NOMBRE DEL ESTILO" Classes="section" Margin="0,8,0,6"/>
                     <TextBox Name="NameBox" Classes="field"/>
 
+                    <TextBlock Text="{t:T Placas.Disenador.Diseno}" Classes="section"/>
+                    <ComboBox Name="DesignBox" HorizontalAlignment="Stretch"
+                              ToolTip.Tip="{t:T Placas.Disenador.DisenoAyuda}"/>
+                    <DockPanel Margin="0,6,0,0">
+                        <TextBlock Text="{t:T Placas.Disenador.Tamano}" Classes="label" Width="92"/>
+                        <controls:NumericField Name="ScaleField" Minimum="40" Maximum="200" Step="5"
+                                               ToolTip.Tip="{t:T Placas.Disenador.TamanoAyuda}"/>
+                    </DockPanel>
+                    <StackPanel Name="DesignOptions">
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="{t:T Placas.Disenador.Color2}" Classes="label" Width="92"/>
+                            <Button DockPanel.Dock="Right" Name="Accent2Swatch" Theme="{StaticResource Swatch}" Click="Pick_Click"
+                                    Tag="Accent2Box" ToolTip.Tip="{t:T Placas.Disenador.Paleta}"
+                                    AutomationProperties.Name="{t:T Placas.Disenador.Color2Nombre}"/>
+                            <TextBox Name="Accent2Box" Classes="field"
+                                     ToolTip.Tip="{t:T Placas.Disenador.Color2Ayuda}"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="{t:T Placas.Disenador.Color3}" Classes="label" Width="92"/>
+                            <Button DockPanel.Dock="Right" Name="ExtraSwatch" Theme="{StaticResource Swatch}" Click="Pick_Click"
+                                    Tag="ExtraBox" ToolTip.Tip="{t:T Placas.Disenador.Paleta}"
+                                    AutomationProperties.Name="{t:T Placas.Disenador.Color3Nombre}"/>
+                            <TextBox Name="ExtraBox" Classes="field"
+                                     ToolTip.Tip="{t:T Placas.Disenador.Color3Ayuda}"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="{t:T Placas.Disenador.Icono}" Classes="label" Width="92"/>
+                            <ComboBox Name="IconBox" HorizontalAlignment="Stretch"
+                                      ToolTip.Tip="{t:T Placas.Disenador.IconoAyuda}"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="{t:T Placas.Etiqueta}" Classes="label" Width="92"/>
+                            <TextBox Name="TagBox" Classes="field"
+                                     ToolTip.Tip="{t:T Placas.Disenador.EtiquetaAyuda}"/>
+                        </DockPanel>
+                        <CheckBox Name="RoundCheck" Content="{t:T Placas.Disenador.Redonda}" Margin="0,8,0,0"/>
+                        <CheckBox Name="DecorCheck" Content="{t:T Placas.Disenador.Adornos}" Margin="0,6,0,0"/>
+                    </StackPanel>
+
                     <TextBlock Text="RECUADRO" Classes="section"/>
                     <DockPanel>
                         <TextBlock Text="Color" Classes="label" Width="92"/>
@@ -153,7 +193,7 @@
                         <controls:NumericField Name="WidthField" Minimum="0" Maximum="1800" Step="20"
                                                ToolTip.Tip="0: el ancho que pidan las palabras"/>
                     </DockPanel>
-                    <DockPanel Margin="0,6,0,0">
+                    <DockPanel Name="HeightRow" Margin="0,6,0,0">
                         <TextBlock Text="Alto" Classes="label" Width="92"/>
                         <controls:NumericField Name="HeightField" Minimum="0" Maximum="600" Step="10"
                                                ToolTip.Tip="0: el alto que pidan las palabras"/>
@@ -161,8 +201,8 @@
                     <TextBlock Text="0 en el ancho o el alto: se acomoda a las palabras." FontSize="11"
                                Foreground="{StaticResource FaintBrush}" Margin="92,4,0,0" TextWrapping="Wrap"/>
 
-                    <TextBlock Text="FRANJA DE COLOR" Classes="section"/>
-                    <DockPanel>
+                    <TextBlock Text="{t:T Placas.Disenador.SeccionColor}" Classes="section"/>
+                    <DockPanel Name="AccentWhereRow">
                         <TextBlock Text="Dónde" Classes="label" Width="92"/>
                         <ComboBox Name="AccentBox" HorizontalAlignment="Stretch">
                             <ComboBoxItem Content="A la izquierda"/>
@@ -178,7 +218,7 @@
                                 AutomationProperties.Name="Color de la franja"/>
                         <TextBox Name="AccentColorBox" Classes="field"/>
                     </DockPanel>
-                    <DockPanel Margin="0,6,0,0">
+                    <DockPanel Name="AccentThicknessRow" Margin="0,6,0,0">
                         <TextBlock Text="Grosor" Classes="label" Width="92"/>
                         <controls:NumericField Name="AccentField" Minimum="0" Maximum="60" Step="2"/>
                     </DockPanel>
@@ -188,6 +228,11 @@
                     <DockPanel>
                         <TextBlock Text="Tipografía" Classes="label" Width="92"/>
                         <ComboBox Name="FontBox" IsEditable="True" HorizontalAlignment="Stretch"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,6,0,0">
+                        <TextBlock Text="{t:T Placas.Disenador.Letra2}" Classes="label" Width="92"/>
+                        <ComboBox Name="RoleFontBox" IsEditable="True" HorizontalAlignment="Stretch"
+                                  ToolTip.Tip="{t:T Placas.Disenador.Letra2Ayuda}"/>
                     </DockPanel>
                     <!-- Nombre y cargo: tamaño, color y paleta -->
                     <DockPanel Margin="0,6,0,0">

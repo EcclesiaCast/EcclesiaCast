@@ -926,6 +926,63 @@
   <data name="Placas.EstiloAyuda" xml:space="preserve">
     <value>[Çómõ šë vë ľã pľãçã ý çómõ šë müëvë. Šë đïšëñãñ çõñ «✏ Đïšëñãŕ…» ~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Placas.Disenador.Diseno" xml:space="preserve">
+    <value>[ĐÏŠËÑÕ ~~]</value>
+  </data>
+  <data name="Placas.Disenador.DisenoAyuda" xml:space="preserve">
+    <value>[«Çľášïçã» šë ãŕmã pïëžã põŕ pïëžã; ľõš đëmáš ýã vïëñëñ đïƀüjãđõš ý šë ľëš çãmƀïãñ çõľõŕëš, ľëţŕãš, ţãmãñõ ý ľüĝãŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Tamano" xml:space="preserve">
+    <value>[Ţãmãñõ ~~]</value>
+  </data>
+  <data name="Placas.Disenador.TamanoAyuda" xml:space="preserve">
+    <value>[Ëľ ţãmãñõ đë ţõđã ľã pľãçã, ëñ põŕ çïëñţõ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Color2" xml:space="preserve">
+    <value>[2.º çõľõŕ ~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Color2Nombre" xml:space="preserve">
+    <value>[Šëĝüñđõ çõľõŕ ~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Color2Ayuda" xml:space="preserve">
+    <value>[Ëľ fïñãľ đëľ đëĝŕãđé, ëľ šëĝüñđõ ƀľõqüë, ľõš püñţõš õ ëľ çíŕçüľõ ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Color3" xml:space="preserve">
+    <value>[3.ëŕ çõľõŕ ~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Color3Nombre" xml:space="preserve">
+    <value>[Ţëŕçëŕ çõľõŕ ~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Color3Ayuda" xml:space="preserve">
+    <value>[Ëľ çíŕçüľõ đëľ ëvëñţõ ý ľã ëţïqüëţã đëľ mëñšãjë ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Paleta" xml:space="preserve">
+    <value>[Ëľëĝïŕ đë üñã pãľëţã ~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Icono" xml:space="preserve">
+    <value>[Íçõñõ ~~]</value>
+  </data>
+  <data name="Placas.Disenador.IconoAyuda" xml:space="preserve">
+    <value>[Vã ëñ ëľ çíŕçüľõ õ ëľ çüãđŕãđõ çüãñđõ ľã pľãçã ñõ ľľëvã ïmãĝëñ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.EtiquetaAyuda" xml:space="preserve">
+    <value>[Ľã ľíñëã çĥïçã çüãñđõ ľã pľãçã ñõ ţŕãë ľã šüýã ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Redonda" xml:space="preserve">
+    <value>[Ïmãĝëñ õ íçõñõ ëñ çíŕçüľõ ~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Adornos" xml:space="preserve">
+    <value>[Ãđõŕñõš đë ľã ţãŕjëţã ~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Letra2" xml:space="preserve">
+    <value>[2.ª ľëţŕã ~~~]</value>
+  </data>
+  <data name="Placas.Disenador.Letra2Ayuda" xml:space="preserve">
+    <value>[Ţïpõĝŕãfíã đëľ çãŕĝõ ëñ ľõš đïšëñõš ľïšţõš; vãçíã, ľã mïšmã đëľ ñõmƀŕë ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.SeccionColor" xml:space="preserve">
+    <value>[ÇÕĽÕŔ PŔÏÑÇÏPÃĽ Ý FŔÃÑJÃ ~~~~~~~~]</value>
+  </data>
   <data name="Placas.Limpiar" xml:space="preserve">
     <value>[Ľïmpïãŕ ~~~]</value>
   </data>
@@ -1564,12 +1621,6 @@
   </data>
   <data name="Falta.Transmision.Detalle" xml:space="preserve">
     <value>[Ñõ šë vë ľã ţŕãñšmïšïóñ ãđëñţŕõ đëľ pŕõĝŕãmã: ñï ëñ ľã pëšţãñã ŢŔÃÑŠMÏŠÏÓÑ, ñï ëñ ľã Müľţïvïšţã (qüë müëšţŕã ëľ púƀľïçõ ý ëľ ëšçëñãŕïõ), ñï ëñ «Ëšţïľõš đë ľã ţŕãñšmïšïóñ», qüë ţãmpõçõ ţïëñë «Vëŕ çómõ qüëđã» çõñ ľãš ţŕãñšïçïõñëš. Pãŕã vëŕ üñ çãmƀïõ, «Vëŕ ëñ ëľ ñãvëĝãđõŕ» ãƀŕë ľã páĝïñã đë ľã çãpã, đëšpüéš đë «Ĝüãŕđãŕ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Placas.Titulo" xml:space="preserve">
-    <value>[Pľãçãš đë ñõmƀŕë ñüëvãš ~~~~~~~]</value>
-  </data>
-  <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>[Ëñ «Đïšëñãŕ…» ñõ šë püëđëñ çãmƀïãŕ ţõđãvíã ľãš õpçïõñëš đë ľõš đïšëñõš ñüëvõš (ţãmãñõ, šëĝüñđõ çõľõŕ, íçõñõ, çíŕçüľõ ý ãđõŕñõš). Ľõš õçĥõ đïšëñõš ľïšţõš šë ëľïĝëñ ý šë vëñ ïĝüãľ qüë ëñ Ŵïñđõŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Copias.Titulo" xml:space="preserve">
     <value>[Çõpïãš đë šëĝüŕïđãđ ~~~~~~]</value>

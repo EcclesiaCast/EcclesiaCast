@@ -28,14 +28,20 @@ public sealed partial class NamePlateDesignerWindow : Window
         Preview.Slide = new SlideContent(NamePlateDesignerViewModel.SampleLyric);
 
         FontBox.ItemsSource = _vm.FontNames;
+        RoleFontBox.ItemsSource = FontBox.ItemsSource;
         EnterBox.ItemsSource = NamePlateDesignerViewModel.EnterNames;
         ExitBox.ItemsSource = NamePlateDesignerViewModel.ExitNames;
+        DesignBox.ItemsSource = NamePlateDesignerViewModel.DesignNames;
+        IconBox.ItemsSource = NamePlateDesignerViewModel.IconNames;
 
         StyleList.SelectionChanged += (_, _) => StyleChanged();
 
         // The text changes on the spot (TextChanged comes later, when the fields are
         // no longer loading, and would count a look as an edit: guide, 2.1).
-        foreach (var box in new[] { NameBox, BackColorBox, AccentColorBox, NameColorBox, RoleColorBox })
+        foreach (var box in new[]
+                 {
+                     NameBox, BackColorBox, AccentColorBox, NameColorBox, RoleColorBox, Accent2Box, ExtraBox, TagBox,
+                 })
         {
             box.PropertyChanged += (_, e) =>
             {
@@ -44,10 +50,12 @@ public sealed partial class NamePlateDesignerWindow : Window
             };
         }
 
-        foreach (var combo in new[] { AccentBox, AlignBox, EnterBox, ExitBox })
+        foreach (var combo in new[] { AccentBox, AlignBox, EnterBox, ExitBox, DesignBox, IconBox })
             combo.SelectionChanged += (_, _) => AnyChanged();
         FontBox.SelectionChanged += (_, _) => AnyChanged(FontBox.SelectedItem as string);
         FontBox.LostFocus += (_, _) => AnyChanged();
+        RoleFontBox.SelectionChanged += (_, _) => AnyChanged(roleFont: RoleFontBox.SelectedItem as string);
+        RoleFontBox.LostFocus += (_, _) => AnyChanged();
 
         OpacitySlider.PropertyChanged += (_, e) =>
         {
@@ -58,11 +66,11 @@ public sealed partial class NamePlateDesignerWindow : Window
         foreach (var field in new[]
                  {
                      CornerField, WidthField, HeightField, AccentField, NameSizeField, RoleSizeField,
-                     BottomField, SideField, EnterMsField, ExitMsField,
+                     BottomField, SideField, EnterMsField, ExitMsField, ScaleField,
                  })
             field.ValueChanged += (_, _) => AnyChanged();
 
-        foreach (var check in new[] { NameOnAccentCheck, BoldCheck, UpperCheck, ShadowCheck })
+        foreach (var check in new[] { NameOnAccentCheck, BoldCheck, UpperCheck, ShadowCheck, RoundCheck, DecorCheck })
             check.IsCheckedChanged += (_, _) => AnyChanged();
 
         _vm.PreviewChanged += PreviewChanged;
@@ -170,16 +178,33 @@ public sealed partial class NamePlateDesignerWindow : Window
         EnterMsField.SetSilently(s.EnterMs);
         ExitBox.SelectedIndex = NamePlateDesignerViewModel.ExitIndex(s.Exit);
         ExitMsField.SetSilently(s.ExitMs);
+        DesignBox.SelectedIndex = (int)s.Design;
+        ScaleField.SetSilently(s.Scale);
+        Accent2Box.Text = s.AccentColor2;
+        ExtraBox.Text = s.ExtraColor;
+        IconBox.SelectedIndex = (int)s.Icon;
+        TagBox.Text = s.DefaultTag;
+        RoundCheck.IsChecked = s.RoundPhoto;
+        DecorCheck.IsChecked = s.Decorations;
+        RoleFontBox.Text = s.RoleFontFamily;
         _loading = false;
+        ShowOptionsFor(s.Design);
         PaintSwatches();
     }
 
-    /// <summary>
-    /// The style as the fields say. What this window does not show yet (the
-    /// designs of 1.6.1 and their options) stays as the style had it.
-    /// </summary>
+    /// <summary>Only the options the design draws (as WPF's ShowOptionsFor).</summary>
+    private void ShowOptionsFor(NamePlateDesign design)
+    {
+        var classic = NamePlateDesignerViewModel.IsClassic(design);
+        DesignOptions.IsVisible = !classic;
+        AccentWhereRow.IsVisible = AccentThicknessRow.IsVisible = NameOnAccentCheck.IsVisible = classic;
+        HeightRow.IsVisible = classic;
+    }
+
+    /// <summary>The style as the fields say.</summary>
     /// <param name="font">The font just chosen in the list (its text may not have caught up yet).</param>
-    private NamePlateStyle ReadControls(string? font) => _vm.Selected with
+    /// <param name="roleFont">The same for the second line's font.</param>
+    private NamePlateStyle ReadControls(string? font, string? roleFont) => _vm.Selected with
     {
         Name = NameBox.Text ?? string.Empty,
         BackgroundColor = BackColorBox.Text ?? string.Empty,
@@ -206,15 +231,26 @@ public sealed partial class NamePlateDesignerWindow : Window
         EnterMs = (int)EnterMsField.Value,
         Exit = NamePlateDesignerViewModel.ExitAt(ExitBox.SelectedIndex),
         ExitMs = (int)ExitMsField.Value,
+        Design = (NamePlateDesign)NamePlateDesignerViewModel.Option(DesignBox.SelectedIndex),
+        Scale = (int)ScaleField.Value,
+        AccentColor2 = Accent2Box.Text ?? string.Empty,
+        ExtraColor = ExtraBox.Text ?? string.Empty,
+        Icon = (NamePlateIcon)NamePlateDesignerViewModel.Option(IconBox.SelectedIndex),
+        DefaultTag = TagBox.Text ?? string.Empty,
+        RoundPhoto = RoundCheck.IsChecked == true,
+        Decorations = DecorCheck.IsChecked == true,
+        RoleFontFamily = roleFont ?? RoleFontBox.Text ?? string.Empty,
     };
 
     /// <summary>Any option touched: the style takes it and the preview shows it.</summary>
-    private void AnyChanged(string? font = null)
+    private void AnyChanged(string? font = null, string? roleFont = null)
     {
         if (_loading || _vm.Index < 0)
             return;
 
-        if (_vm.Apply(ReadControls(font)))
+        var style = ReadControls(font, roleFont);
+        ShowOptionsFor(style.Design);
+        if (_vm.Apply(style))
             RefreshList();
         PaintSwatches();
     }
@@ -236,6 +272,8 @@ public sealed partial class NamePlateDesignerWindow : Window
         AccentSwatch.Background = Of(AccentColorBox.Text);
         NameSwatch.Background = Of(NameColorBox.Text);
         RoleSwatch.Background = Of(RoleColorBox.Text);
+        Accent2Swatch.Background = Of(Accent2Box.Text);
+        ExtraSwatch.Background = Of(ExtraBox.Text);
     }
 
     // ── La vista previa ──────────────────────────────────────────

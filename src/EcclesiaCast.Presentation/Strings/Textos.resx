@@ -1237,6 +1237,82 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Cómo se ve la placa y cómo se mueve. Se diseñan con «✏ Diseñar…»</value>
     <comment>Help of the box that chooses the style of a plate.</comment>
   </data>
+  <data name="Placas.Disenador.Diseno" xml:space="preserve">
+    <value>DISEÑO</value>
+    <comment>Section title of the plate styles window: which drawing the style uses.</comment>
+  </data>
+  <data name="Placas.Disenador.DisenoAyuda" xml:space="preserve">
+    <value>«Clásica» se arma pieza por pieza; los demás ya vienen dibujados y se les cambian colores, letras, tamaño y lugar</value>
+    <comment>Help of the box that chooses the design.</comment>
+  </data>
+  <data name="Placas.Disenador.Tamano" xml:space="preserve">
+    <value>Tamaño</value>
+    <comment>Label of the size of the whole plate.</comment>
+  </data>
+  <data name="Placas.Disenador.TamanoAyuda" xml:space="preserve">
+    <value>El tamaño de toda la placa, en por ciento</value>
+    <comment>Help of that field.</comment>
+  </data>
+  <data name="Placas.Disenador.Color2" xml:space="preserve">
+    <value>2.º color</value>
+    <comment>Label of the second colour of a design.</comment>
+  </data>
+  <data name="Placas.Disenador.Color2Nombre" xml:space="preserve">
+    <value>Segundo color</value>
+    <comment>Name of its palette button for VoiceOver.</comment>
+  </data>
+  <data name="Placas.Disenador.Color2Ayuda" xml:space="preserve">
+    <value>El final del degradé, el segundo bloque, los puntos o el círculo</value>
+    <comment>Help of that box.</comment>
+  </data>
+  <data name="Placas.Disenador.Color3" xml:space="preserve">
+    <value>3.er color</value>
+    <comment>Label of the third colour of a design.</comment>
+  </data>
+  <data name="Placas.Disenador.Color3Nombre" xml:space="preserve">
+    <value>Tercer color</value>
+    <comment>Name of its palette button for VoiceOver.</comment>
+  </data>
+  <data name="Placas.Disenador.Color3Ayuda" xml:space="preserve">
+    <value>El círculo del evento y la etiqueta del mensaje</value>
+    <comment>Help of that box.</comment>
+  </data>
+  <data name="Placas.Disenador.Paleta" xml:space="preserve">
+    <value>Elegir de una paleta</value>
+    <comment>Help of the small coloured squares that open the palette.</comment>
+  </data>
+  <data name="Placas.Disenador.Icono" xml:space="preserve">
+    <value>Ícono</value>
+    <comment>Label of the icon of a design.</comment>
+  </data>
+  <data name="Placas.Disenador.IconoAyuda" xml:space="preserve">
+    <value>Va en el círculo o el cuadrado cuando la placa no lleva imagen</value>
+    <comment>Help of the icon box.</comment>
+  </data>
+  <data name="Placas.Disenador.EtiquetaAyuda" xml:space="preserve">
+    <value>La línea chica cuando la placa no trae la suya</value>
+    <comment>Help of the small line the style brings.</comment>
+  </data>
+  <data name="Placas.Disenador.Redonda" xml:space="preserve">
+    <value>Imagen o ícono en círculo</value>
+    <comment>Check box: the picture or icon is cut in a circle.</comment>
+  </data>
+  <data name="Placas.Disenador.Adornos" xml:space="preserve">
+    <value>Adornos de la tarjeta</value>
+    <comment>Check box: the corner shapes and dots of the card.</comment>
+  </data>
+  <data name="Placas.Disenador.Letra2" xml:space="preserve">
+    <value>2.ª letra</value>
+    <comment>Label of the typeface of the second line.</comment>
+  </data>
+  <data name="Placas.Disenador.Letra2Ayuda" xml:space="preserve">
+    <value>Tipografía del cargo en los diseños listos; vacía, la misma del nombre</value>
+    <comment>Help of that box.</comment>
+  </data>
+  <data name="Placas.Disenador.SeccionColor" xml:space="preserve">
+    <value>COLOR PRINCIPAL Y FRANJA</value>
+    <comment>Section title of the main colour and the coloured band.</comment>
+  </data>
   <data name="Placas.Limpiar" xml:space="preserve">
     <value>Limpiar</value>
     <comment>Button of the «Placas» tab that empties what is written.</comment>
@@ -1935,12 +2011,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Falta.Transmision.Detalle" xml:space="preserve">
     <value>No se ve la transmisión adentro del programa: ni en la pestaña TRANSMISIÓN, ni en la Multivista (que muestra el público y el escenario), ni en «Estilos de la transmisión», que tampoco tiene «Ver cómo queda» con las transiciones. Para ver un cambio, «Ver en el navegador» abre la página de la capa, después de «Guardar».</value>
-  </data>
-  <data name="Falta.Placas.Titulo" xml:space="preserve">
-    <value>Placas de nombre nuevas</value>
-  </data>
-  <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>En «Diseñar…» no se pueden cambiar todavía las opciones de los diseños nuevos (tamaño, segundo color, ícono, círculo y adornos). Los ocho diseños listos se eligen y se ven igual que en Windows.</value>
   </data>
   <data name="Falta.Copias.Titulo" xml:space="preserve">
     <value>Copias de seguridad</value>

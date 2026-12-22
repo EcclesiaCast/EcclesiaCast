@@ -35,7 +35,6 @@ internal static class MissingOnMac
         [
             new("Disenador", Textos.Falta_Disenador_Titulo, Textos.Falta_Disenador_Detalle),
             new("Transmision", Textos.Falta_Transmision_Titulo, Textos.Falta_Transmision_Detalle),
-            new("Placas", Textos.Falta_Placas_Titulo, Textos.Falta_Placas_Detalle),
             new("Copias", Textos.Falta_Copias_Titulo, Textos.Falta_Copias_Detalle),
         ]),
     ];
