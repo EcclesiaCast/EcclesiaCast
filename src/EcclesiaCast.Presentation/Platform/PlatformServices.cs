@@ -42,8 +42,8 @@ public static class PlatformServices
 
     /// <summary>
     /// Draws a name plate of a ready design (1.6.1) into a PNG at the path given,
-    /// for the stream page, which does not draw them. Null where those designs
-    /// are not drawn yet (the Mac): the stream gets no picture of the plate.
+    /// for the stream page, which does not draw them. Null where nobody sets it
+    /// (some tests): the stream then gets no picture of the plate.
     /// </summary>
     public static Action<Core.Presentation.NamePlate, Core.Presentation.NamePlateStyle, string>? PlateArt { get; set; }
 

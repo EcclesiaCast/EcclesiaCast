@@ -40,6 +40,23 @@ public static class NamePlateArt
         return art;
     }
 
+    /// <summary>
+    /// The design as a transparent picture, for the stream page (as WPF's
+    /// <c>SavePng</c>). It draws on the interface's own thread.
+    /// </summary>
+    public static void SavePng(NamePlate plate, NamePlateStyle style, string path)
+    {
+        var art = Build(plate, style);
+        art.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        var size = new PixelSize(
+            (int)Math.Ceiling(Math.Max(1, art.DesiredSize.Width)), (int)Math.Ceiling(Math.Max(1, art.DesiredSize.Height)));
+        art.Arrange(new Rect(size.ToSize(1)));
+
+        using var bitmap = new RenderTargetBitmap(size, new Vector(96, 96));
+        bitmap.Render(art);
+        bitmap.Save(path, PngBitmapEncoderOptions.Default);
+    }
+
     private sealed class Painter(NamePlate plate, NamePlateStyle style)
     {
         private readonly string _name = Case(plate.Name, style.Uppercase);

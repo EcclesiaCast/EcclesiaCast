@@ -201,6 +201,32 @@ public sealed class NamePlateArtTests
         Assert.Equal(new Thickness(0, 0, 90, 100), layer.Margin);
     }
 
+    [AvaloniaTheory]
+    [MemberData(nameof(ReadyDesigns))]
+    public void Each_design_goes_to_the_stream_page_as_a_transparent_picture(NamePlateDesign design)
+    {
+        var file = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"placa-{Guid.NewGuid():N}.png");
+        try
+        {
+            NamePlateArt.SavePng(PlateOf(Design(design), "https://ecclesiacast.org"), Design(design), file);
+
+            using var stream = File.OpenRead(file);
+            using var picture = Avalonia.Media.Imaging.WriteableBitmap.Decode(stream);
+            Assert.True(picture.PixelSize.Width > 150 && picture.PixelSize.Height > 80);
+            using var frame = picture.Lock();
+            var pixels = new byte[frame.RowBytes * frame.Size.Height];
+            System.Runtime.InteropServices.Marshal.Copy(frame.Address, pixels, 0, pixels.Length);
+            // Something is drawn (opaque pixels) and the picture is not a block: there is clear space too.
+            var alphas = Enumerable.Range(0, pixels.Length / 4).Select(i => pixels[(i * 4) + 3]).ToList();
+            Assert.Contains(alphas, a => a == 255 || a > 128);
+            Assert.Contains(alphas, a => a < 255);
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
+
     private static string Path_Of_A_Picture()
     {
         var file = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"placa-{Guid.NewGuid():N}.png");

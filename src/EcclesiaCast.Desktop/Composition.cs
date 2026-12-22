@@ -112,6 +112,8 @@ public static class Composition
         // (only for trying it out) has none and says so when a PDF comes in;
         // the WPF program keeps its WindowsPdfRenderer.
         PlatformServices.Documents = MacPdfRenderer.ForThisSystem();
+        // The stream page does not draw the ready name plate designs: it gets them as a picture.
+        PlatformServices.PlateArt = Controls.NamePlateArt.SavePng;
 
         var services = new ServiceCollection();
         services.AddSingleton<IUiDispatcher>(dispatcher);
