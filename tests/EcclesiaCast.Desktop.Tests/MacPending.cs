@@ -18,10 +18,8 @@ internal static class MacPending
         "La línea chica («Ministerio de alabanza»", "Enlace QR", "Enlace del código QR",
         "La dirección que abre el código QR", "Colores, tamaño del recuadro, letras, lugar",
         "Cómo se ve la placa y cómo se mueve.", "Limpiar", "Limpiar lo escrito en la placa",
-        "Vacía el nombre, el cargo y la imagen.", "Esta placa sólo en la transmisión",
-        "Se ve sólo en OBS o vMix: el proyector no cambia.", "Arrastralas para ordenarlas.",
-        "Todas sólo en la transmisión", "Ninguna placa sale en el proyector", "Editar", "Subir", "Bajar",
-        "Editar la placa", "Cargar esta placa arriba para cambiarla", "sólo OBS",
+        "Vacía el nombre, el cargo y la imagen.", "Arrastralas para ordenarlas.",
+        "Editar", "Subir", "Bajar", "Editar la placa", "Cargar esta placa arriba para cambiarla",
         // Las diapositivas: los sermones.
         "Agregar una diapositiva al final (en un sermón",
         // El menú: la Multivista ya está, pero sin la celda de OBS (la Mac no tiene la página de

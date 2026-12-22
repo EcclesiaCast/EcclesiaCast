@@ -1185,6 +1185,26 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Placa en pantalla</value>
     <comment>Start of the status line when a plate goes on screen.</comment>
   </data>
+  <data name="Placas.Casilla.Esta" xml:space="preserve">
+    <value>Esta placa sólo en la transmisión</value>
+    <comment>Check box of the «Placas» tab: the plate being written goes only to the stream.</comment>
+  </data>
+  <data name="Placas.Casilla.EstaAyuda" xml:space="preserve">
+    <value>Se ve sólo en OBS o vMix: el proyector no cambia. Se guarda con la placa</value>
+    <comment>Help of that check box.</comment>
+  </data>
+  <data name="Placas.Casilla.Todas" xml:space="preserve">
+    <value>Todas sólo en la transmisión</value>
+    <comment>Check box over the list of saved plates: none goes to the projector.</comment>
+  </data>
+  <data name="Placas.Casilla.TodasAyuda" xml:space="preserve">
+    <value>Ninguna placa sale en el proyector: sólo en OBS o vMix, diga lo que diga cada una</value>
+    <comment>Help of that check box.</comment>
+  </data>
+  <data name="Placas.Lista.SoloObs" xml:space="preserve">
+    <value>sólo OBS</value>
+    <comment>Small note on a saved plate that goes only to the stream.</comment>
+  </data>
   <data name="Medios.Orden.MoverUno" xml:space="preserve">
     <value>Mover el medio «{0}» dentro de «{1}»</value>
     <comment>The action noted while moving a media inside its tab. {0}: the media; {1}: the tab.</comment>
@@ -1848,7 +1868,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Placas de nombre nuevas</value>
   </data>
   <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>No están los ocho diseños nuevos, la etiqueta, el código QR, «sólo en la transmisión» ni editar y ordenar las placas.</value>
+    <value>No está la etiqueta, el código QR ni editar y ordenar las placas.</value>
   </data>
   <data name="Falta.Copias.Titulo" xml:space="preserve">
     <value>Copias de seguridad</value>

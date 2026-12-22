@@ -9,6 +9,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
              xmlns:core="using:EcclesiaCast.Core.Presentation"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.PlatesTab"
              x:DataType="vm:MainViewModel">
     <UserControl.Styles>
@@ -44,7 +45,7 @@
                    TextWrapping="Wrap" Margin="12,0,12,8"/>
 
         <Grid DockPanel.Dock="Top" Margin="12,0,12,0" ColumnDefinitions="Auto,*"
-              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
             <TextBlock Text="Nombre" Classes="plate"/>
             <TextBox Name="PlateNameBox" Grid.Column="1" Text="{Binding NamePlateName}"
                      Padding="8,5" FontSize="14"
@@ -121,8 +122,17 @@
                 <ComboBoxItem Content="Se va sola a los 15 s"/>
             </ComboBox>
 
+            <!-- Dónde sale esta placa -->
+            <DockPanel Grid.Row="5" Grid.ColumnSpan="2" Margin="0,10,0,0">
+                <CheckBox Name="PlateStreamOnlyCheck" Content="{t:T Placas.Casilla.Esta}" FontSize="12"
+                          VerticalAlignment="Center"
+                          IsChecked="{Binding NamePlateStreamOnly}"
+                          IsEnabled="{Binding CanChooseNamePlateStreamOnly}"
+                          ToolTip.Tip="{t:T Placas.Casilla.EstaAyuda}"/>
+            </DockPanel>
+
             <!-- Mostrar, Guardar y Quitar, anchos y a la par -->
-            <UniformGrid Grid.Row="5" Grid.ColumnSpan="2" Rows="1" Columns="3" Margin="0,12,0,0">
+            <UniformGrid Grid.Row="6" Grid.ColumnSpan="2" Rows="1" Columns="3" Margin="0,10,0,0">
                 <Button Name="PlateShowButton" Content="Mostrar" Command="{Binding ShowNamePlateCommand}" Padding="14,8" Margin="0,0,4,0"
                         Theme="{StaticResource DarkButton}" Classes.lit="{Binding IsNamePlateActive}"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
@@ -140,6 +150,10 @@
 
         <TextBlock DockPanel.Dock="Top" Text="Guardadas · doble clic para mostrar" Foreground="{StaticResource MutedBrush}"
                    FontSize="11" Margin="12,14,12,4"/>
+        <CheckBox Name="AllStreamOnlyCheck" DockPanel.Dock="Top" Content="{t:T Placas.Casilla.Todas}" FontSize="12"
+                  Margin="12,0,12,6" HorizontalAlignment="Left"
+                  IsChecked="{Binding AllNamePlatesStreamOnly}"
+                  ToolTip.Tip="{t:T Placas.Casilla.TodasAyuda}"/>
         <Panel Margin="12,0,12,12">
             <ListBox Name="SavedPlatesList" ItemsSource="{Binding SavedNamePlates}"
                      Background="Transparent" BorderThickness="0" Padding="0"
@@ -156,6 +170,9 @@
                                     ToolTip.Tip="Borrar esta placa de la lista">
                                 <PathIcon Data="{StaticResource TrashSign}" Width="10" Height="11"/>
                             </Button>
+                            <TextBlock DockPanel.Dock="Right" Text="{t:T Placas.Lista.SoloObs}" FontSize="10"
+                                       Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center"
+                                       Margin="0,0,6,0" IsVisible="{Binding StreamOnly}"/>
                             <StackPanel Margin="0,1,6,1">
                                 <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"
                                            TextTrimming="CharacterEllipsis"/>

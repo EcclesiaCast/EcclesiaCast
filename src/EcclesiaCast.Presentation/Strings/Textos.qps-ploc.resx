@@ -887,6 +887,21 @@
   <data name="Placas.EnPantalla" xml:space="preserve">
     <value>[Pľãçã ëñ pãñţãľľã ~~~~~~]</value>
   </data>
+  <data name="Placas.Casilla.Esta" xml:space="preserve">
+    <value>[Ëšţã pľãçã šóľõ ëñ ľã ţŕãñšmïšïóñ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Casilla.EstaAyuda" xml:space="preserve">
+    <value>[Šë vë šóľõ ëñ ÕƁŠ õ vMïẋ: ëľ pŕõýëçţõŕ ñõ çãmƀïã. Šë ĝüãŕđã çõñ ľã pľãçã ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Casilla.Todas" xml:space="preserve">
+    <value>[Ţõđãš šóľõ ëñ ľã ţŕãñšmïšïóñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Casilla.TodasAyuda" xml:space="preserve">
+    <value>[Ñïñĝüñã pľãçã šãľë ëñ ëľ pŕõýëçţõŕ: šóľõ ëñ ÕƁŠ õ vMïẋ, đïĝã ľõ qüë đïĝã çãđã üñã ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Lista.SoloObs" xml:space="preserve">
+    <value>[šóľõ ÕƁŠ ~~~]</value>
+  </data>
   <data name="Medios.Orden.MoverUno" xml:space="preserve">
     <value>[Mõvëŕ ëľ mëđïõ «{0}» đëñţŕõ đë «{1}» ~~~~~~~~~~~]</value>
   </data>
@@ -1500,7 +1515,7 @@
     <value>[Pľãçãš đë ñõmƀŕë ñüëvãš ~~~~~~~]</value>
   </data>
   <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>[Ñõ ëšţáñ ľõš õçĥõ đïšëñõš ñüëvõš, ľã ëţïqüëţã, ëľ çóđïĝõ QŔ, «šóľõ ëñ ľã ţŕãñšmïšïóñ» ñï ëđïţãŕ ý õŕđëñãŕ ľãš pľãçãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñõ ëšţá ľã ëţïqüëţã, ëľ çóđïĝõ QŔ ñï ëđïţãŕ ý õŕđëñãŕ ľãš pľãçãš. ~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Copias.Titulo" xml:space="preserve">
     <value>[Çõpïãš đë šëĝüŕïđãđ ~~~~~~]</value>
