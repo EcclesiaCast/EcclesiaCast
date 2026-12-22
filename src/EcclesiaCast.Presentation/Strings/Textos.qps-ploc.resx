@@ -1610,6 +1610,12 @@
   <data name="Falta.Ortografia.Detalle" xml:space="preserve">
     <value>[Ãľ ëšçŕïƀïŕ ñõ šë šüƀŕãýãñ ľãš pãľãƀŕãš mãľ ëšçŕïţãš. ~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Falta.PlacaVideo.Titulo" xml:space="preserve">
+    <value>[Pľãçã çõñ vïđëõ ~~~~~]</value>
+  </data>
+  <data name="Falta.PlacaVideo.Detalle" xml:space="preserve">
+    <value>[Šï ľã pľãçã đë ñõmƀŕë ľľëvã üñ vïđëõ çõŕţõ ãľ ľãđõ, ëľ pŕõýëçţõŕ müëšţŕã šóľõ ëľ ñõmƀŕë ý ëľ çãŕĝõ. Ľã páĝïñã đë ľã ţŕãñšmïšïóñ ší pãšã ëľ vïđëõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Falta.Disenador.Titulo" xml:space="preserve">
     <value>[Đïšëñãđõŕ đë šëŕmõñëš ~~~~~~~]</value>
   </data>
