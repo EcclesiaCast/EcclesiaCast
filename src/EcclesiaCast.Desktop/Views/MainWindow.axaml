@@ -62,8 +62,10 @@
                  los botones al renglón del avance. Con tres renglones la imagen
                  del LIVE quedaba en unos 20 píxeles de alto con el recuadro en 150. -->
             <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto,Auto">
+                <!-- Sin video quedan apagados (como en WPF) -->
                 <StackPanel Name="TransportButtons" Classes="transportbuttons"
-                            Classes.folded="{Binding IsTransportFolded}" Orientation="Horizontal">
+                            Classes.folded="{Binding IsTransportFolded}" Orientation="Horizontal"
+                            IsEnabled="{Binding HasVideoPlayback}">
                     <Button Classes="sign" Content="⏮" FontSize="11" Padding="6,1"
                             Theme="{StaticResource DarkButton}"
                             AutomationProperties.Name="Volver al principio"
@@ -86,23 +88,28 @@
                             Command="{Binding SkipForwardCommand}"
                             ToolTip.Tip="{t:T Video.Transporte.Adelante10}"/>
                 </StackPanel>
-                <!-- El volumen: un botón de «suena / sin sonido», la barra y el porcentaje -->
+                <!-- El volumen: un botón de «suena / sin sonido», la barra y el porcentaje.
+                     El volumen sigue andando sin video: también es el de la música. El «%»
+                     se esconde solo si no hay lugar (VolumeRow, como en WPF). -->
                 <Grid Name="TransportVolume" Grid.Column="1" Grid.ColumnSpan="3" Margin="8,0,0,4"
-                      ColumnDefinitions="Auto,*,Auto" IsVisible="{Binding !IsTransportFolded}">
-                    <Button Padding="6,1" Theme="{StaticResource DarkButton}"
-                            Command="{Binding ToggleBackgroundSoundCommand}"
-                            IsVisible="{Binding IsBackgroundMuted}"
-                            AutomationProperties.Name="Dar sonido al video"
-                            ToolTip.Tip="Este video está silenciado. Clic: que suene.">
-                        <PathIcon Data="{StaticResource MutedSign}" Width="11" Height="11"/>
-                    </Button>
-                    <Button Padding="6,1" Theme="{StaticResource DarkButton}"
-                            Command="{Binding ToggleBackgroundSoundCommand}"
-                            IsVisible="{Binding !IsBackgroundMuted}"
-                            AutomationProperties.Name="Silenciar el video"
-                            ToolTip.Tip="Este video suena. Clic: silenciarlo.">
-                        <PathIcon Data="{StaticResource SpeakerSign}" Width="11" Height="11"/>
-                    </Button>
+                      ColumnDefinitions="Auto,*,Auto" IsVisible="{Binding !IsTransportFolded}"
+                      controls:VolumeRow.HidesPercent="True">
+                    <Panel IsEnabled="{Binding HasVideoPlayback}">
+                        <Button Padding="6,1" Theme="{StaticResource DarkButton}"
+                                Command="{Binding ToggleBackgroundSoundCommand}"
+                                IsVisible="{Binding IsBackgroundMuted}"
+                                AutomationProperties.Name="Dar sonido al video"
+                                ToolTip.Tip="Este video está silenciado. Clic: que suene.">
+                            <PathIcon Data="{StaticResource MutedSign}" Width="11" Height="11"/>
+                        </Button>
+                        <Button Padding="6,1" Theme="{StaticResource DarkButton}"
+                                Command="{Binding ToggleBackgroundSoundCommand}"
+                                IsVisible="{Binding !IsBackgroundMuted}"
+                                AutomationProperties.Name="Silenciar el video"
+                                ToolTip.Tip="Este video suena. Clic: silenciarlo.">
+                            <PathIcon Data="{StaticResource SpeakerSign}" Width="11" Height="11"/>
+                        </Button>
+                    </Panel>
                     <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding OutputVolume}"
                             MinWidth="50" VerticalAlignment="Center" Margin="6,0,0,0"
                             SmallChange="1" LargeChange="5"
@@ -118,6 +125,7 @@
                 <Slider Name="TransportProgress" Classes="transportprogress" Classes.folded="{Binding IsTransportFolded}"
                         Grid.Row="1" Minimum="0" Maximum="{Binding PlaybackDurationSeconds}"
                         Value="{Binding PlaybackPositionSeconds}"
+                        IsEnabled="{Binding HasVideoPlayback}"
                         VerticalAlignment="Center"
                         AutomationProperties.Name="{t:T Video.Transporte.Avance}"
                         ToolTip.Tip="Arrastrá para moverte dentro del video"/>
@@ -763,11 +771,13 @@
                             </Border>
                         </controls:AspectFitBox>
 
-                        <!-- Transporte del video que está en pantalla, pegado a
-                             lo que muestra: sólo con video (archivo o YouTube) -->
-                        <ContentControl Grid.Row="3" Content="{Binding}" ContentTemplate="{StaticResource VideoTransportTemplate}"
-                                        Margin="12,-6,12,8"
-                                        IsVisible="{Binding HasVideoPlayback}"/>
+                        <!-- Transporte del video que está en pantalla, pegado a lo que
+                             muestra. Siempre en su lugar (apagado sin video), como en WPF:
+                             así el cuadro LIVE no cambia de tamaño al pasar a la Biblia o a
+                             una letra, y el volumen de la música queda a mano (revisión 28k). -->
+                        <ContentControl Name="LiveTransport" Grid.Row="3" Content="{Binding}"
+                                        ContentTemplate="{StaticResource VideoTransportTemplate}"
+                                        Margin="12,-6,12,8"/>
                     </Grid>
                 </Border>
 

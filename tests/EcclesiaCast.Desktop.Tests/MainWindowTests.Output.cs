@@ -70,9 +70,15 @@ public sealed partial class MainWindowTests
         Dispatcher.UIThread.RunJobs();
         Assert.Equal("▶", play.Content);
 
-        // Without a video, nothing of it.
+        // Without a video they stay in their place, turned off, as in WPF (tanda Q: the box of
+        // LIVE does not change its size going to the Bible); the volume, also the music's, works.
         open.Vm.HasVideoPlayback = false;
         Dispatcher.UIThread.RunJobs();
-        Assert.DoesNotContain(live.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "80 %" && t.IsEffectivelyVisible);
+        Assert.True(open.Named<ContentControl>("LiveTransport").IsVisible);
+        Assert.False(play.IsEffectivelyEnabled);
+        Assert.False(live.GetVisualDescendants().OfType<Slider>().Single(s => s.Name == "TransportProgress").IsEffectivelyEnabled);
+        Assert.False(live.GetVisualDescendants().OfType<Button>()
+            .Single(b => (string?)Avalonia.Automation.AutomationProperties.GetName(b) == "Silenciar el video").IsEffectivelyEnabled);
+        Assert.True(live.GetVisualDescendants().OfType<Slider>().Single(s => s.Maximum == 100).IsEffectivelyEnabled);
     }
 }

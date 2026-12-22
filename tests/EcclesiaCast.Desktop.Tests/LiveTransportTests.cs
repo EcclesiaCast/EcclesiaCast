@@ -87,6 +87,36 @@ public sealed class LiveTransportTests
     }
 
     /// <summary>
+    /// The «%» of the volume goes away when it does not fit (review of 28k), as
+    /// WPF's VolumeRow_SizeChanged: on a narrow column the bar keeps its room.
+    /// </summary>
+    [AvaloniaFact]
+    public void The_percent_of_the_volume_hides_when_the_row_is_narrow()
+    {
+        using var open = Open();
+        var live = open.Named<Border>("LivePanel");
+        var row = live.GetVisualDescendants().OfType<Grid>().Single(g => g.Name == "TransportVolume");
+        var percent = row.Children.OfType<TextBlock>().Single();
+        Assert.True(percent.IsVisible);
+
+        row.Width = 120;
+        ScreenBenchTests.Settle();
+        Assert.False(percent.IsVisible);
+        Assert.True(row.Children.OfType<Slider>().Single().Bounds.Width >= 50);
+
+        row.Width = double.NaN;
+        ScreenBenchTests.Settle();
+        Assert.True(percent.IsVisible);
+    }
+
+    /// <summary>WPF's numbers: the percent shows only with 80 left for the bar.</summary>
+    [Theory]
+    [InlineData(30, 155, false)]
+    [InlineData(30, 156, true)]
+    public void The_percent_fits_with_the_sum_of_wpf(double button, double row, bool fits) =>
+        Assert.Equal(fits, Controls.VolumeRow.PercentFits(row, button));
+
+    /// <summary>
     /// What WPF's XAML says about the controls of the video: two rows, the margins around them
     /// and the sizes of its buttons. The sizes of the picture follow from these, so a change on
     /// one side only fails here.
