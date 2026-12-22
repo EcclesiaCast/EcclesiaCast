@@ -147,6 +147,7 @@ public sealed partial class LookGalleryWindow : Window
             e.Container.DoubleTapped += (_, _) => CardDoubleTapped(e.Container.DataContext as LookGalleryCard);
         };
         CardsList.PointerExited += (_, _) => CardsLeft();
+        CardsList.AddHandler(KeyDownEvent, CardsKeyDown, RoutingStrategies.Tunnel);
         WithoutBackgroundCheck.IsCheckedChanged += (_, _) => WithoutBackgroundChanged();
 
         CardsList.SelectedItem = CardOf(_model.FirstChosen);
@@ -264,6 +265,56 @@ public sealed partial class LookGalleryWindow : Window
             return;
         _hovered = null;
         ShowLook();
+    }
+
+    /// <summary>
+    /// Home, End, ↑ and ↓ over the headings. WPF's GroupStyle lets them cross
+    /// from one group to the next; here a heading is a row that cannot be
+    /// chosen, and the list stopped at it (↓ stayed in the first group, Home
+    /// did nothing). They go to the first or the last card, or to the nearest
+    /// card of the row above or below. ← and → already skip the headings.
+    /// </summary>
+    private void CardsKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.KeyModifiers != KeyModifiers.None || e.Key is not (Key.Home or Key.End or Key.Up or Key.Down))
+            return;
+        var cards = _cards.Where(c => c.IsCard).ToList();
+        if (cards.Count == 0)
+            return;
+
+        e.Handled = true;
+        var target = e.Key switch
+        {
+            Key.Home => cards[0],
+            Key.End => cards[^1],
+            _ => NearestCard(above: e.Key == Key.Up),
+        };
+        if (target is null)
+            return;
+        CardsList.SelectedItem = target;
+        CardsList.ScrollIntoView(target);
+        (CardsList.ContainerFromItem(target) as ListBoxItem)?.Focus();
+    }
+
+    /// <summary>The card of the row above or below the one chosen, the nearest to it from side to side.</summary>
+    private LookGalleryCard? NearestCard(bool above)
+    {
+        if (Chosen is not { } chosen || CardsList.ContainerFromItem(chosen) is not { } from)
+            return null;
+
+        var here = from.Bounds;
+        var rows = _cards
+            .Where(c => c.IsCard)
+            .Select(c => (Card: c, Box: CardsList.ContainerFromItem(c)?.Bounds))
+            .Where(x => x.Box is { } b && (above ? b.Bottom <= here.Top + 1 : b.Top >= here.Bottom - 1))
+            .Select(x => (x.Card, Box: x.Box!.Value))
+            .ToList();
+        if (rows.Count == 0)
+            return null;
+
+        var row = above ? rows.Max(x => x.Box.Top) : rows.Min(x => x.Box.Top);
+        return rows.Where(x => Math.Abs(x.Box.Top - row) < 1)
+            .MinBy(x => Math.Abs(x.Box.Center.X - here.Center.X)).Card;
     }
 
     private void CardDoubleTapped(LookGalleryCard? card)

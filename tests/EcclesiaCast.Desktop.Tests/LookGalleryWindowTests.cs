@@ -129,4 +129,49 @@ public sealed class LookGalleryWindowTests
         Assert.False(window.IsVisible);
         Assert.Null(window.Answer);
     }
+
+    /// <summary>
+    /// The headings are rows of the same list (WPF groups with GroupStyle):
+    /// the keys go from card to card over them, as in WPF, and never choose
+    /// one. Review of 28n: ↓ stayed in the first group and Home did nothing.
+    /// </summary>
+    [AvaloniaFact]
+    public void The_keys_go_from_card_to_card_over_the_headings()
+    {
+        var window = Open();
+        var list = Named<ListBox>(window, "CardsList");
+        var rows = Rows(window);
+        var groups = window.Model.Groups();
+        Assert.True(groups.Count >= 2 && groups[0].Cards.Count == 1); // a lone card, then a heading under it
+        (list.ContainerFromItem(list.SelectedItem!) as ListBoxItem)!.Focus();
+
+        LookGalleryCard Press(PhysicalKey key, int times = 1)
+        {
+            for (var i = 0; i < times; i++)
+            {
+                window.KeyPressQwerty(key, RawInputModifiers.None);
+                Dispatcher.UIThread.RunJobs();
+                var chosen = Assert.IsType<LookGalleryCard>(list.SelectedItem);
+                Assert.True(chosen.IsCard, $"{key} eligió el título «{chosen.Header}»");
+            }
+
+            return (LookGalleryCard)list.SelectedItem!;
+        }
+
+        var first = rows.First(r => r.IsCard);
+        var last = rows.Last(r => r.IsCard);
+        Assert.Same(last, Press(PhysicalKey.ArrowRight, 25));
+        Assert.Same(first, Press(PhysicalKey.ArrowLeft, 25));
+
+        // ↓ from the lone card of the first group goes over the heading to the next group, and ↑ comes back.
+        var below = Press(PhysicalKey.ArrowDown);
+        Assert.Equal(groups[1].Group, below.Choice!.Group);
+        Assert.Same(first, Press(PhysicalKey.ArrowUp));
+        Assert.Same(first, Press(PhysicalKey.ArrowUp)); // nothing above: it stays
+
+        Assert.Same(last, Press(PhysicalKey.End));
+        Assert.Same(first, Press(PhysicalKey.Home));
+        Assert.IsType<ListBoxItem>(window.FocusManager!.GetFocusedElement()); // the keys keep working
+        window.Close();
+    }
 }
