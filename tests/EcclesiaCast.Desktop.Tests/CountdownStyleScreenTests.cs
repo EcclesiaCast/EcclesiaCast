@@ -193,6 +193,22 @@ public sealed class CountdownStyleScreenTests
     }
 
     [AvaloniaFact]
+    public void A_typeface_written_and_not_left_counts_when_it_is_projected()
+    {
+        // Enter presses «Proyectar» with the focus still in the box, as WPF reads the boxes then.
+        var countdown = new CountdownViewModel(CountdownSettings.Default, false, () => Fixed);
+        var window = new CountdownWindow(countdown);
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        window.FindControl<ComboBox>("ClockFontBox")!.Text = "Georgia";
+
+        DialogWindowTests.Press(window, "Proyectar");
+
+        Assert.Equal("Georgia", countdown.Choice!.Countdown!.Style.ClockFont);
+        Assert.Equal("Georgia", countdown.Choice.Settings.Style.ClockFont);
+    }
+
+    [AvaloniaFact]
     public void The_tab_lists_the_ready_styles()
     {
         var tab = new CountdownTab();

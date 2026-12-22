@@ -246,14 +246,26 @@ public sealed partial class CountdownWindow : Window
     private void Digits_Only(object? sender, TextInputEventArgs e) =>
         e.Handled = !CountdownViewModel.IsDigits(e.Text ?? string.Empty);
 
+    /// <summary>
+    /// A typeface written and not left yet counts too: Enter presses «Proyectar»
+    /// without taking the focus off the box, and WPF reads the boxes at that moment.
+    /// </summary>
+    private void TakeTypedFonts()
+    {
+        FontTyped(HeadingFontBox, value => _countdown.HeadingFont = value);
+        FontTyped(ClockFontBox, value => _countdown.ClockFont = value);
+    }
+
     private void Start_Click(object? sender, RoutedEventArgs e)
     {
+        TakeTypedFonts();
         if (_countdown.Start())
             Accept();
     }
 
     private void Keep_Click(object? sender, RoutedEventArgs e)
     {
+        TakeTypedFonts();
         _countdown.Keep();
         Accept();
     }
