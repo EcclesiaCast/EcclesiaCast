@@ -60,7 +60,8 @@ public sealed partial class MainWindowTests
         var texts = live.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text).ToList();
         Assert.Contains("0:42 / 3:10", texts);
         Assert.Contains("80 %", texts);
-        Assert.Contains("Volumen", texts);
+        // As in WPF the volume has no word: a button, the bar and the percent.
+        Assert.DoesNotContain("Volumen", texts);
         Assert.Single(live.GetVisualDescendants().OfType<Slider>(), s => s.Maximum == 100);
 
         var play = live.GetVisualDescendants().OfType<Button>().Single(b => b.Classes.Contains("playpause"));
@@ -72,6 +73,6 @@ public sealed partial class MainWindowTests
         // Without a video, nothing of it.
         open.Vm.HasVideoPlayback = false;
         Dispatcher.UIThread.RunJobs();
-        Assert.DoesNotContain(live.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "Volumen" && t.IsEffectivelyVisible);
+        Assert.DoesNotContain(live.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "80 %" && t.IsEffectivelyVisible);
     }
 }
