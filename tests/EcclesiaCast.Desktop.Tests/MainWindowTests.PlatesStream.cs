@@ -3,6 +3,9 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Remote;
+using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Remote;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -59,6 +62,68 @@ public sealed partial class MainWindowTests
         Click(open, all);
         Assert.Equal("Ana Ruiz", live.NamePlate?.Name);
         Assert.True(each.IsEnabled);
+    }
+
+    [AvaloniaFact]
+    public void The_stream_page_gets_a_ready_design_as_a_clear_picture_and_loses_it_when_the_plate_goes()
+    {
+        // What the server answers for /api/placa and puts in the state of the
+        // plates page (the TCP listener itself is left out: it would ask the
+        // firewall of this computer). The Mac's program sets the drawing at start.
+        var before = PlatformServices.PlateArt;
+        PlatformServices.PlateArt = Controls.NamePlateArt.SavePng;
+        try
+        {
+            using var open = new OpenWindow();
+            var host = (IRemoteHost)open.Vm;
+            var live = open.Named<Controls.ProjectedView>("LiveView").SlideView;
+            var card = NamePlateStyle.Presets.Single(s => s.Design == NamePlateDesign.PhotoCard);
+            Assert.Contains(card.Name, open.Vm.NamePlateStyleNames);
+            Assert.True(open.Vm.IsProjecting);
+
+            open.Vm.NamePlateName = "Ana Ruiz";
+            open.Vm.NamePlateStyleName = card.Name;
+            open.Vm.NamePlateStreamOnly = true;
+            open.Vm.ShowNamePlateCommand.Execute(null);
+            Dispatcher.UIThread.RunJobs();
+
+            // Off the projector, on the stream: as a picture of the design.
+            Assert.Null(live.NamePlate);
+            Assert.Equal("arte", host.GetOutput(OutputChannel.Plates).PlateImage);
+            var first = host.GetNamePlateFile();
+            Assert.NotNull(first);
+            Assert.Equal(first, host.GetNamePlateFile()); // asked again, not drawn again
+
+            using (var stream = File.OpenRead(first!))
+            using (var picture = Avalonia.Media.Imaging.WriteableBitmap.Decode(stream))
+            {
+                // The card's width, as WPF draws it; the corner above the card is clear.
+                Assert.Equal(card.Width > 0 ? card.Width : 780, picture.PixelSize.Width);
+                using var frame = picture.Lock();
+                var corner = new byte[4];
+                System.Runtime.InteropServices.Marshal.Copy(frame.Address, corner, 0, 4);
+                Assert.Equal(0, corner[3]);
+            }
+
+            // Another plate: a new picture, and the old one is not left behind.
+            open.Vm.NamePlateName = "Luis Gómez";
+            open.Vm.ShowNamePlateCommand.Execute(null);
+            Dispatcher.UIThread.RunJobs();
+            var second = host.GetNamePlateFile();
+            Assert.NotEqual(first, second);
+            Assert.False(File.Exists(first));
+
+            // The plate goes: the page has no picture to ask for.
+            open.Vm.HideNamePlateCommand.Execute(null);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Null(host.GetNamePlateFile());
+            Assert.Equal(string.Empty, host.GetOutput(OutputChannel.Plates).PlateImage);
+            File.Delete(second!);
+        }
+        finally
+        {
+            PlatformServices.PlateArt = before;
+        }
     }
 
     [AvaloniaFact]
