@@ -137,8 +137,17 @@ public sealed class SermonDesignEditor
     /// <summary>«↺ Volver a «…»».</summary>
     public string ResetText => string.Format(Textos.DisenoSermon_VolverA, _request.Design.Name);
 
-    /// <summary>True when the text is a colour the screen can draw.</summary>
-    public bool IsColor(string? text) => _colorOf(text) is not null;
+    /// <summary>
+    /// True when the text is a colour the screen can draw and Windows reads
+    /// too: «#…» or a colour's name. The Mac's screen also reads «rgb(…)» and
+    /// «hsl(…)», which WPF's would not, so a design saved with them would lose
+    /// that colour on Windows (the same library is opened on both).
+    /// </summary>
+    public bool IsColor(string? text) => ReadOnBoth(text) && _colorOf(text) is not null;
+
+    /// <summary>The ways of writing a colour that both WPF and Avalonia read: «#…» or letters only (a name).</summary>
+    public static bool ReadOnBoth(string? text) =>
+        text?.Trim() is { Length: > 0 } t && (t[0] == '#' || t.All(char.IsAsciiLetter));
 
     // ── Qué se retoca ────────────────────────────────────────────
 

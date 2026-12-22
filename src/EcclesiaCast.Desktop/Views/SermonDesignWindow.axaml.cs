@@ -128,8 +128,9 @@ public sealed partial class SermonDesignWindow : Window
     public static (byte R, byte G, byte B)? ColorOf(string? text) =>
         !string.IsNullOrWhiteSpace(text) && Color.TryParse(text.Trim(), out var color) ? (color.R, color.G, color.B) : null;
 
+    /// <summary>A swatch: empty for what the design would not take (as WPF's, for what it cannot read).</summary>
     private static IBrush BrushOf(string? hex) =>
-        !string.IsNullOrWhiteSpace(hex) && Color.TryParse(hex.Trim(), out var color)
+        SermonDesignEditor.ReadOnBoth(hex) && Color.TryParse(hex!.Trim(), out var color)
             ? new SolidColorBrush(color)
             : Brushes.Transparent;
 
