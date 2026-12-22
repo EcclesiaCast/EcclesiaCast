@@ -1779,3 +1779,71 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
 - **Archivos.** `MissingOnMac` ya no tiene «Cuenta» (ni sus dos textos), `MacPending` ya no tiene
   «Estilo», «Estilo de la cuenta regresiva» ni «La ventana completa…»; la ayuda del botón «⚙ Abrir la
   ventana…» de la pestaña dice lo mismo que en WPF. `pruebas-mac-beta.md` punto 23 y su sección 9.
+
+**Revisión de la 28l (22/12/2026), lo decidido:**
+
+- **Igualdad con WPF.** Revisado punto por punto contra `CountdownWindow.xaml(.cs)` y
+  `SlideView.xaml.cs` de WPF: medidas, colores, resplandor, caja, escala, mayúsculas, estilos listos
+  y sus miniaturas, las seis acciones en cero con sus frases, el filtro de la lista (sólo videos
+  para «Poner un video»; la imagen elegida antes se suelta), los lugares, el fondo propio (uno de la
+  biblioteca que ya no está vuelve a «el que esté puesto»; cerrar la lista sin elegir, también) y
+  «Cambiar sin reiniciar» (`MainViewModel` toma la que corre con `running with {…}`: ni el final ni
+  la pausa se mueven). Leer y guardar lo elegido es de `MainViewModel` (compartido), así que lo
+  guardado en Windows se lee igual en la Mac; lo elegido que ya no está en la biblioteca lo resuelve
+  `CountdownEnd.Effective`, también compartido. Salida, LIVE, PREVIEW, multivista y escenario son el
+  mismo `SlideView`; la transmisión es la página compartida (`OutputPage`).
+- **Corregido: la letra escrita a mano se perdía con Enter.** Las listas de letra son editables; la
+  Mac tomaba lo escrito al salir del cuadro, y Enter aprieta «Proyectar» sin salir. WPF lee los
+  cuadros en ese momento: la Mac ahora también (`TakeTypedFonts`). Prueba nueva, que falla sin el
+  arreglo.
+- **Corregido: «Grande» en la Mac.** Bahnschrift no existe en la Mac y no tenía reemplazo: quedaba
+  la letra del sistema, cuyas cifras miden distinto (el número se corre cada segundo). Ahora es
+  Helvetica Neue (viene en toda Mac, tiene la cara fina y cifras de un ancho), en
+  `FontSubstitutes` y sólo en Mac. Consolas ya pasaba a Menlo (de ancho fijo); Georgia la Mac la
+  tiene; Segoe UI pasa a Selawik, y una prueba nueva comprueba que sus diez cifras miden lo mismo en
+  fina y en seminegrita. Queda en `pruebas-mac-beta.md` punto 23 para mirar en la Mac real.
+- **Lógica duplicada (anotado, no movido).** La Mac decide todo en `CountdownViewModel`
+  (Presentation); WPF sigue con la misma lógica en el código de su ventana
+  (`CountdownWindow.xaml.cs`): qué fondo vale, la frase de cada acción, el filtro de la lista y qué
+  se guarda. Es una copia paralela; la vigila `CountdownParityTests`, que lee el código de WPF. Pasar
+  WPF al modelo compartido es una tanda propia (toca la ventana entera de Windows). Lo que hace la
+  cuenta después (guardar, empezar, cambiar sin reiniciar, la acción en cero) ya era una sola
+  lógica en `MainViewModel`.
+- **Diferencias que quedan, a propósito.** (a) El menú «Elegir…» no tiene miniaturas: el menú de
+  filas de la Mac (`MainWindow.MenuOf`) no lleva imágenes en ningún lado (tampoco el «Fondo» de las
+  canciones); sumarlas es cambiar `MenuRow` y cargar las imágenes al abrir cada carpeta, para todos
+  los menús. Queda para una tanda de menús. (b) Esas filas muestran la marca de «arriba de todo»
+  como el resto de los menús de fondos de la Mac; la lista de la cuenta de WPF no la muestra.
+  (c) En el banco de Avalonia en Windows, «Grande» y «Neón» se ven algo más gruesos que en WPF
+  (Bahnschrift y Consolas en seminegrita); en la Mac no aplica, porque ahí son Helvetica Neue y Menlo.
+- **Muestras de WPF.** La ventana de WPF mide 900 de ancho (`Width="900"`): dibujar
+  `cuenta-regresiva` y `-en-marcha` a 900 es lo correcto, y el programa de Windows no cambió (ningún
+  commit de la tanda toca `src/EcclesiaCast.App`). **`escenario-marcos` no lleva el reloj real:**
+  sin proyección la caja de la hora dibuja la muestra fija «10:30» (`StageBoxText.Sample`), y en
+  esta revisión salió igual byte a byte en tres corridas del banco. No hubo nada que fijar; lo de la
+  tanda (y de la 28k) fue otra cosa, probablemente el banco sacado antes del último commit.
+- **Corrida colgada.** No hay esperas sin tope: los bucles de las pruebas tienen límite de tiempo o
+  de vueltas, y todo `ManualTweenClock` (el reloj de `Tweens`) va con `using`, así que el reloj
+  vuelve siempre. Lo único que puede quedar esperando para siempre es `Modal.Run`, si una prueba
+  abre una ventana de diálogo que nadie cierra. Ahora `Desktop.Tests` corre con
+  `desktop.runsettings`: una prueba que pasa de 10 minutos corta la corrida y el colector «blame»
+  escribe cuál era (en la salida y en `artifacts/TestResults/desktop/…/Sequence_*.xml`). Probado con
+  una prueba trampa (un diálogo sin cerrar, límite de 30 s): cortó y la nombró. **Ojo:** el corte
+  cierra el proceso de VSTest pero no el `EcclesiaCast.Desktop.Tests.exe` que lanza xUnit v3; ese
+  queda vivo y con las DLL tomadas, y hay que cerrarlo a mano. Es muy probable que el «proceso
+  girando» de las tandas anteriores fuera eso: uno que quedó huérfano al cortarse una corrida.
+- **Tiempo de la corrida.** Sola en la compu, la corrida completa tardó 11 minutos (Desktop 10 m 54
+  s); los 32 minutos fueron con otras cosas corriendo a la vez. Las pruebas de Avalonia comparten un
+  único hilo, así que corren una detrás de otra: la que figura con 154 s
+  (`ProgramRunTests.Starting_counts…`) tarda 6 s sola y el resto es espera de su turno. No hay nada
+  barato para acortarla sin repartir `MainWindowTests` (337 s), que no se tocó.
+- **Pruebas sin reloj real.** `CountdownStyleScreenTests` usaba la hora de la compu para la cuenta;
+  ahora es una cuenta en pausa en un momento fijo. `CountdownKeepTimeTests` compara finales y
+  pausas con el `MainViewModel` entero, que lee la hora real, pero no depende de cuánto pase.
+- **Archivos.** La tanda no usó scripts: los archivos tocados conservan BOM y saltos de línea, sin
+  letras rotas (las «Ã» de `Textos.qps-ploc.resx` son el pseudo-idioma). `MissingOnMac` y
+  `MacPending` dicen la verdad: de la cuenta no falta nada (la transmisión, que la muestra en OBS,
+  sigue en «Qué falta» por lo suyo).
+- **Para lo que sigue:** placas nuevas, diseñador de canciones y sermones, copias de seguridad, la
+  transmisión; y, cuando toque, miniaturas en los menús de la Mac y pasar la ventana de la cuenta de
+  WPF a `CountdownViewModel`.

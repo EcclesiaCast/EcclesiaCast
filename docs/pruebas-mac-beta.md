@@ -286,6 +286,12 @@ video de 1080p y uno de 4K, y conexión a internet.
       cambiar la letra o el color (el cuadrado de color abre el selector). Cada letra de las listas
       se ve en la vista previa; **anotar** si alguna de Windows (Bahnschrift, Georgia, Consolas) sale
       cambiada en la Mac, que no las tiene todas.
+    - **Las cifras no bailan:** empezar una cuenta de 1 minuto con «Grande» (en la Mac va con
+      Helvetica Neue, porque no tiene Bahnschrift), otra con «Neón» (Consolas pasa a Menlo) y otra
+      con «Clásico». Mirar el número en el proyector los últimos 20 segundos: no se tiene que correr
+      de costado al cambiar cada segundo (sobre todo al pasar por los 1, como 0:11 o 0:01).
+      «Elegante» usa Georgia, que la Mac sí tiene: se tiene que ver igual que en Windows.
+      **Anotar** cuál se mueve.
     - **En el proyector, LIVE y PREVIEW:** empezar una cuenta con «Moderno» (caja oscura y letra
       en mayúsculas) y con «Elegante» (número fino): se ve igual en el proyector, en LIVE, en
       PREVIEW, en la multivista y en el escenario. En la pestaña «Cuenta regresiva» de las
