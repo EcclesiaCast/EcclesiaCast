@@ -1159,8 +1159,8 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
   pidiendo PDF).
 - ~~Pestaña de medios: transición, duración y brillo en su ventana~~ (tanda 28j, abajo). ~~Ancho
   de las pestañas~~ (tanda 28d).
-- Placas: los 8 diseños nuevos (dibujo de `NamePlateArt`, 565 líneas, y su diseñador),
-  etiqueta, enlace QR, «sólo en la transmisión» por placa, editar y ordenar. **G**
+- ~~Placas: los 8 diseños nuevos (dibujo de `NamePlateArt`, 565 líneas, y su diseñador),
+  etiqueta, enlace QR, «sólo en la transmisión» por placa, editar y ordenar~~ (tanda 28m, abajo).
 - ~~Ventana principal: barra de arriba compacta, alto propio de LIVE y PREVIEW, menú con
   las entradas nuevas~~ (tanda 28i). **Tanda 28i:** `MenuRequest.TopBarCompact` (Ver → «Achicar
   la barra de arriba», entre «medios» y «herramientas de texto», como WPF) y el botón ▴/▾ de la
@@ -1853,3 +1853,44 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
 - **Para lo que sigue:** placas nuevas, diseñador de canciones y sermones, copias de seguridad, la
   transmisión; y, cuando toque, miniaturas en los menús de la Mac y pasar la ventana de la cuenta de
   WPF a `CountdownViewModel`.
+
+**Tanda 28m (22/12/2026), las placas de nombre:**
+
+- **Qué había.** La lógica ya era común (`NamePlate`, `NamePlateStyle`, `NamePlateList` en Core;
+  `MainViewModel.NamePlates` y `NamePlateDesignerViewModel` en Presentation, con editar, ordenar,
+  «sólo en la transmisión», etiqueta y enlace), y `ProjectionViewModel` ya dejaba fuera del
+  proyector la placa «sólo en la transmisión». Faltaba todo lo que se ve: el dibujo de los ocho
+  diseños, las casillas y los campos de la pestaña, el ✏, «Limpiar», el menú y el arrastre de la
+  lista, y las opciones de los diseños en «Diseñar…».
+- **Los 8 diseños (commit 1).** `Desktop/Controls/NamePlateArt.cs` es el `NamePlateArt` de WPF
+  portado pieza por pieza (mismos nombres de método, mismas medidas y colores). Lo que se puede
+  compartir está en `Presentation/Services/NamePlateGlyphs.cs`: las formas de los íconos y de las
+  esquinas de la tarjeta (el mismo texto de WPF) y los módulos del código QR (QRCoder). Se dibujan en
+  el mismo `SlideView` (salida, LIVE, PREVIEW y multivista) con el `NamePlateArtHost` de WPF.
+  Además `SlideView` de la Mac aprendió dos cosas de WPF que no tenía: la letra de la diapositiva se
+  esconde mientras hay una placa (`WordsLayer`, como `CoverWords`) y el «Tamaño» del estilo agranda toda
+  la placa (en WPF es `LayoutTransform`; aquí es una escala dibujada desde la esquina donde está la
+  placa, con el mismo resultado). `NamePlateArtParityTests` lee `NamePlateArt.cs` de WPF y compara, por
+  cada diseño y cada pieza, los márgenes, esquinas, colores, pesos de letra, opciones del estilo y
+  números; y las formas de los íconos, una por una.
+- **«Sólo en la transmisión» (commit 2), editar y ordenar (commit 3), etiqueta (4), QR (5).**
+  Las casillas «Esta placa…» y «Todas…», la nota «sólo OBS» en la lista, el ✏ por fila con
+  «Limpiar» y el aviso «Editando…», el menú del clic derecho (`NamePlateMenus.Saved`: Mostrar,
+  Editar, Subir, Bajar) y el arrastre (`RowDrag`, como la lista de reproducción), y las filas
+  «Etiqueta» y «Enlace QR» que sólo aparecen con los diseños que las dibujan. Los textos son de
+  `Textos.resx` (`Placas.*`); los de ayuda de «Diseñar…» y del estilo pasaron a decir lo mismo que WPF.
+- **Más de lo encargado.** (a) «Diseñar…» tenía sólo las opciones de la placa clásica: ahora lleva
+  Diseño, Tamaño, 2.º y 3.er color, Ícono, Etiqueta, círculo, adornos y 2.ª letra, y muestra u
+  oculta lo que cada diseño usa, como WPF (commit 6); recorrer los catorce estilos listos y guardar
+  no cambia ninguno. (b) La página de la transmisión no dibuja los diseños: recibe una imagen
+  (`PlatformServices.PlateArt`); en la Mac estaba vacío y ahora es `NamePlateArt.SavePng`, así que la
+  transmisión recibe la misma placa (commit 7). «Placas» salió de `MissingOnMac` y de `MacPending`.
+- **Lo que queda distinto.** (a) Una placa con video (la imagen de al lado) sigue mostrando la
+  tarjeta sola en la salida, como antes: falta el reproductor chico de la fase 3 (los diseños listos
+  nunca llevaron video, tampoco en WPF). (b) Las letras: Segoe UI, Georgia y Consolas no existen en la
+  Mac; se ve la que las reemplaza (`FontSubstitutes`), así que el ancho de cada línea cambia un poco.
+  (c) La transmisión no se ve adentro de la Mac (sigue en «Qué falta»): «sólo en la transmisión»
+  hoy sólo saca la placa del proyector, y llega a OBS por la página.
+- **Banco.** Muestra nueva en los dos: `salida-placas-disenos` (los ocho diseños, la etiqueta y el
+  QR, sobre una letra, a 400×225). Las 120 de WPF que ya había salen iguales byte a byte que las
+  de la revisión 28l.

@@ -312,6 +312,30 @@ video de 1080p y uno de 4K, y conexión a internet.
       estilo y apretar «Cambiar sin reiniciar»: el tiempo sigue donde estaba (no vuelve a empezar) y
       lo nuevo se ve enseguida. Con la cuenta en pausa, sigue en pausa.
     - **Anotar** cualquier cosa que se vea distinta de Windows en la ventana o en la pantalla.
+24. **Placas de nombre (tanda 28m):** herramientas de texto → «Placas». Con el proyector conectado:
+    - **Los ocho diseños:** en «Estilo» elegir cada uno (Foto y degradé, Bloques, Tarjeta con foto,
+      Evento, Mensaje de hoy, Canción, Redes con QR, Elegante), escribir un nombre y un cargo y
+      «Mostrar». Se ve igual en el proyector, en LIVE y en la multivista, con la letra de la
+      diapositiva escondida mientras la placa está y de vuelta al «Quitar». Mirar con ojo que las
+      letras entren en sus cajas: Segoe UI, Georgia y Consolas no están en la Mac y se ve otra
+      parecida, así que una línea larga puede medir distinto.
+    - **Foto o ícono:** con una imagen (🖼 «Elegir…») el diseño la lleva en su cuadrado o círculo;
+      sin imagen, la figura o el ícono del estilo (libro, nota, cruz…).
+    - **Etiqueta y QR:** con «Tarjeta con foto», «Mensaje de hoy» y «Redes con QR» aparece
+      «Etiqueta» y sale como línea chica (vacía, la del estilo); con «Redes con QR» aparece «Enlace QR».
+      Escribir una dirección y probar el código con el celular: abre esa dirección.
+    - **Sólo en la transmisión:** marcar «Esta placa sólo en la transmisión» y «Mostrar»: el proyector
+      no la muestra (LIVE tampoco); con la transmisión (OBS o vMix) abierta, sí. «Todas sólo en la
+      transmisión» lo hace con cualquier placa y apaga la otra casilla; al desmarcarla, una placa que
+      está en pantalla vuelve a verse.
+    - **Guardadas:** «Guardar» la deja en la lista (la nueva, arriba). ✏ la carga arriba (aparece
+      «Editando…»); «Guardar» la cambia donde estaba. «Limpiar» vacía los campos y no toca las
+      guardadas. Arrastrar una placa sobre otra la pone en su lugar; clic derecho → Mostrar, Editar,
+      Subir, Bajar. Cerrar y abrir el programa: el orden se mantiene.
+    - **«Diseñar…»:** con un diseño listo elegido aparecen Diseño, Tamaño, 2.º y 3.er color, Ícono,
+      Etiqueta, círculo, adornos y 2.ª letra; con «Clásica», las de la franja. El «Tamaño» agranda
+      toda la placa desde su esquina; la vista previa de la ventana se mueve con lo que se toca.
+    - **Anotar** cualquier diferencia con Windows en los ocho diseños.
 
 ## 5. Conectar el proyector
 
@@ -382,6 +406,6 @@ ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
 buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
 canción, el corrector, y lo que llegó a Windows en la 1.6 (el diseñador de
 sermones y sus formatos nuevos, la celda de la transmisión en la multivista,
-«Ver cómo queda» en «Estilos de la transmisión», lo nuevo de las placas,
+«Ver cómo queda» en «Estilos de la transmisión»,
 las miniaturas tal como salen y el marco de las cajas del escenario, restaurar en parte y guardar con
 archivos).

@@ -38,6 +38,17 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   Bahnschrift): todas sus cifras miden lo mismo, así que el número no se corre cada segundo.
 - En Windows y en Mac, los segundos de entrada, cambio y salida de «Estilos de la transmisión»
   muestran dos decimales: el 0,45 que trae «Elegante» ya no se guarda como 0,4 al tocar otro campo.
+- En Mac, las placas de nombre quedan igual que en Windows. Los ocho diseños nuevos (Foto y degradé,
+  Bloques, Tarjeta con foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante) se dibujan con
+  las mismas medidas y colores en el proyector, en LIVE, en la multivista y en la página de la
+  transmisión, con su foto o su ícono, la etiqueta (la línea chica) y el código QR del enlace. Mientras
+  hay una placa la letra de la diapositiva se esconde y vuelve al irse la placa, y el tamaño del
+  estilo agranda toda la placa desde su esquina. En la pestaña «Placas» están «Etiqueta» y «Enlace QR»
+  (sólo con los diseños que los dibujan), «Esta placa sólo en la transmisión» y «Todas sólo en la
+  transmisión» (el proyector no la muestra), el ✏ para editar una guardada, «Limpiar», y ordenarlas
+  arrastrando o con clic derecho → Subir / Bajar. «Diseñar…» tiene las opciones de los diseños:
+  diseño, tamaño, 2.º y 3.er color, ícono, etiqueta, círculo, adornos y 2.ª letra. «Qué falta en Mac»
+  ya no nombra las placas nuevas.
 
 - En Mac, «Brillo» de los medios como en Windows: abajo de Medios, con un medio de una pestaña en
   pantalla, se oscurece (menos) o se aclara (más) para que resalte la letra. Queda guardado en la
