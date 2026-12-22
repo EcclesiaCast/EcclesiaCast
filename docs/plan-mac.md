@@ -2073,3 +2073,43 @@ push, sobre 0756dd2):
   sacar `SongDesignerViewModel.SermonFormatRow` y sus dos textos; la sección «Versículos» del
   diseñador; la lista de diapositivas del diseñador (Supr, Duplicar, Eliminar, arrastrar,
   copiar y pegar formato); después sacar «Diseñador de sermones» de `MissingOnMac`.
+
+**Tanda 28n-bis, lo hecho** (22/12/2026, rama `claude/mac-batch-28n-bis-designer-b6fd88`, sin push,
+sobre dab2785): el diseñador de canciones y sermones queda completo.
+
+- **Versículos de la Biblia en el diseñador.** `AvaloniaTextPrompt.AskVerses` abre la ventana
+  `VersesPromptWindow` (el pasaje, versículos por diapositiva, formato del sermón o de la Biblia,
+  versión y segunda versión; un pasaje que no existe se dice debajo y la ventana sigue abierta,
+  como la de WPF). Eso arregla también «➕ Diapositiva» de la ventana principal. La lógica de
+  `SongDesignerWindow.Verses.cs` de WPF (agregar, sacar, editar, extender, formato del pasaje,
+  adoptar los versículos viejos al abrir) vive ahora en `SongDesignerViewModel.Verses.cs`
+  (Presentation, sin Avalonia); la ventana sólo pide y dibuja. El renglón del menú de formatos
+  vuelve a llamarse «Versículos de la Biblia…» (`SermonFormatRow` y sus dos textos, fuera); sin
+  ninguna Biblia instalada hace lo que Windows: una diapositiva de versículo para escribir a mano
+  y el botón «➕ Agregar pasaje…» apagado, con «No hay una Biblia instalada». Pestaña
+  «Versículos» sólo en una diapositiva de versículo, como en WPF.
+- **Lista de diapositivas.** `SongDesignerWindow.SlideList.cs`: Supr (⌘ + borrar en Mac, como el
+  resto de las listas; el borrar solo no hace nada), clic derecho o Control + clic con «Duplicar»,
+  «Eliminar» (con «Supr» al lado, escrito como cada teclado lo dice; para eso `MenuRow` tiene
+  `Gesture`) y, en un sermón, «Copiar formato de «…»», «Pegar formato…» y «Pegar formato en todas
+  las de «…»»; arrastrar con una raya de 3 puntos donde va a caer (`PlaylistGestures.DropPoint`,
+  la misma cuenta que WPF) y la lista que se desplaza en los bordes. Nada se guarda hasta
+  «Guardar». Control + clic: en la Mac, además de `ContextRequested` (que Avalonia puede o no
+  levantar con Control + clic), la lista lo lee ella misma y abre el menú una sola vez; sigue sin
+  probarse en una Mac real (punto 25).
+- **Paridad con WPF.** `SongDesignerListParityTests` lee `SlideList.cs` y `Verses.cs` de WPF:
+  filas y orden del menú, el atajo, las condiciones de Supr, la distancia del arrastre (8), el
+  cálculo de la raya y de dónde cae, los textos de las preguntas y avisos, qué botón se apaga con
+  qué; compara los controles de la pestaña «Versículos» y de la ventana de la pregunta con los de
+  los `.xaml` (mismo orden, mismos textos, mismos límites).
+- **Pruebas sin reloj.** `SongDesignerVersesTests` (Presentation, 27) y `SongDesignerVersesWindowTests`
+  y `SongDesignerListWindowTests` (Desktop): agregar, sacar, editar, extender, formato, duplicar,
+  eliminar, mover, marcas de «editado» que acompañan a su diapositiva, menú, Supr, clic derecho,
+  Control + clic en Mac y la ida y vuelta por SQLite (lo que guarda el diseñador lo lee igual
+  `SermonVerses.Passages`, y abrirlo y guardarlo sin tocar no cambia una letra).
+- **Muestras.** Nuevas en los dos bancos: `disenador-sermon-versiculos` (el diseñador sobre un
+  sermón con Juan 3:16-18, en la pestaña «Versículos») y `pregunta-versiculos`. Las 125 muestras
+  de WPF de dab2785 salen idénticas byte a byte (también `escenario-marcos`, esta vez).
+- **«Qué falta en Mac».** Sale el renglón «Diseñador de sermones» (y sus dos textos): no falta
+  nada del diseñador de WPF que se pueda probar sin una Mac real. `MacPending` no tenía ningún
+  texto de esto, así que no cambia.

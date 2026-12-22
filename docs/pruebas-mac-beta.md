@@ -171,10 +171,8 @@ video de 1080p y uno de 4K, y conexión a internet.
     por una palabra filtra sólo los sermones. Clic derecho sobre uno: «Editar
     diapositivas», «Cambiar el nombre…», «Diseño del sermón…», «Retocar el diseño
     del sermón…», «Agregar a la playlist», «Duplicar» y «Eliminar». Arrastrar un
-    sermón a la playlist y proyectarlo con doble clic. «Diseño del sermón…»
-    avisa que todavía no está en Mac, y «Editar diapositivas» y «Retocar el
-    diseño…» abren el diseñador de canciones, sin los formatos de sermón: no es
-    falla, lo dice Ayuda → «Qué falta en Mac» → «Diseñador de sermones». **Anotar**
+    sermón a la playlist y proyectarlo con doble clic. «Editar diapositivas»
+    abre el diseñador de sermones (punto 25). **Anotar**
     si la pestaña Sermones baja de renglón con el panel ancho normal, o si alguna
     de las tres se corta.
 18. **Estilos de la transmisión (tanda 28g):** Transmisión → «Estilos de la transmisión…». Hay
@@ -347,13 +345,21 @@ video de 1080p y uno de 4K, y conexión a internet.
     - **Formatos:** «➕ Diapositiva» (arriba de las diapositivas) abre el menú de formatos (Título,
       Título y texto, Título y puntos, Título, puntos y texto, Versículos de la Biblia, En blanco) y
       agrega la elegida al final, ya con el diseño del sermón («Versículos de la Biblia…», con una
-      Biblia instalada, avisa que todavía no está; sin Biblia, hace uno para escribir a mano). En
+      Biblia instalada, pregunta el pasaje; sin Biblia, hace uno para escribir a mano). En
       una canción, el mismo botón abre el cuadro para escribir, como siempre. En el proyector, el
       título de una diapositiva de puntos lleva su raya o su cuadro de color, como en Windows.
     - **El diseñador** (clic derecho → «Editar diapositivas»): el título dice «Sermón: …»;
-      «➕ Nueva diapositiva» ofrece los mismos formatos, salvo que el de versículo se llama
-      «Versículo (para escribirlo a mano)» (traer versículos de la Biblia desde ahí todavía no está);
-      «En blanco» abre para escribir y los demás no.
+      «➕ Nueva diapositiva» ofrece los mismos formatos, con «Versículos de la Biblia…» (pregunta el
+      pasaje y arma las diapositivas); «En blanco» abre para escribir y los demás no.
+      **Versículos (28n-bis):** al elegir una diapositiva de versículo aparece la pestaña «Versículos»
+      con los pasajes; «➕ Agregar pasaje…» (Juan 3:16-18, 2 versículos por diapositiva, formato del
+      sermón o de la Biblia, otra versión), «Cambiar pasaje…», «Sacar», «Uno antes» y «Uno después».
+      Un pasaje que no existe lo dice en la misma ventana. Sin Biblia, «Agregar» está apagado.
+      **Lista de diapositivas:** Supr (⌘ + borrar en la Mac) saca la elegida; clic derecho **y
+      Control + clic** abren «Duplicar», «Eliminar» (con el atajo) y, en un sermón, «Copiar formato
+      de…», «Pegar formato…» y «Pegar formato en todas las de…»; arrastrar una diapositiva muestra una
+      raya donde va a caer y la lista se desplaza en los bordes. Nada se guarda hasta «Guardar».
+      **Anotar** si Control + clic abre el menú una sola vez y si arrastrar es fluido.
       Escribiendo puntos, «• Viñetas» y «1. Números» ponen o sacan la marca de los renglones
       elegidos; Enter al final de un punto agrega el siguiente y Enter en uno vacío termina la lista.
       «Aplicar formato a las de este tipo» copia el formato sólo a las del mismo tipo (un título a los

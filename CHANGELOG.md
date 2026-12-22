@@ -19,10 +19,21 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   sermón), con las mismas opciones y valores que Windows; se usa sólo en ese sermón o se guarda
   como diseño nuevo para todos. Lo mismo desde el clic derecho de un sermón («Diseño del
   sermón…» y «Retocar el diseño del sermón…»), y en una canción «🎨 Tema…». Lo diseñado en
-  Windows se ve igual en Mac y al revés. Falta traer versículos de la Biblia a un sermón: en el
-  diseñador el formato se llama «Versículo (para escribirlo a mano)», y en «➕ Diapositiva», con
-  una Biblia instalada, avisa que todavía no está. En la lista de diapositivas del diseñador faltan
-  duplicar, eliminar, arrastrar y copiar o pegar el formato: lo dice «Qué falta en Mac».
+  Windows se ve igual en Mac y al revés.
+- En Mac, el diseñador de sermones trae versículos de la Biblia, como en Windows. «Versículos de la
+  Biblia…» (en «➕ Nueva diapositiva» del diseñador y en el «➕ Diapositiva» de la ventana
+  principal) pide el pasaje —por ejemplo «Juan 2:3-7»—, cuántos versículos van en cada
+  diapositiva, el formato (el del sermón o el de la Biblia), la versión y una segunda versión, y
+  los agrega como diapositivas; sin una Biblia instalada sigue siendo una diapositiva para escribir
+  el versículo a mano. Los versículos tienen su pestaña «Versículos» en el panel de la derecha: cada
+  pasaje con sus diapositivas, «➕ Agregar pasaje…», «🗑 Sacar» (el pasaje o una diapositiva),
+  «✏ Editar pasaje…» (también con doble clic), «＋1 antes» y «＋1 después», y el formato del pasaje.
+  Se guardan como en Windows, así que un sermón armado en uno se abre igual en el otro.
+- En Mac, la lista de diapositivas del diseñador hace lo mismo que la de Windows: Supr (⌘ + borrar)
+  elimina la diapositiva elegida, el clic derecho (o Control + clic) ofrece «Duplicar», «Eliminar» y,
+  en un sermón, «Copiar formato», «Pegar formato» y «Pegar formato en todas las de…», y una
+  diapositiva se arrastra a otro lugar viendo una raya donde va a caer. Nada se guarda hasta
+  «Guardar». «Qué falta en Mac» ya no nombra al diseñador de sermones.
 - En Mac, en la galería de diseños, las flechas, Inicio y Fin pasan de tarjeta en tarjeta por
   encima de los títulos de grupo, como en Windows (antes ↓ no salía del primer grupo e Inicio no
   hacía nada). En «Diseño del sermón», un color escrito como `rgb(…)` o `hsl(…)` no se toma,
