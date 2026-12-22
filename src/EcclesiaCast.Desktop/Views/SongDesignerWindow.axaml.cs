@@ -12,9 +12,11 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Services;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -61,6 +63,15 @@ public sealed partial class SongDesignerWindow : Window
     {
         InitializeComponent();
         _vm = viewModel;
+        if (_vm.IsSermon)
+        {
+            // A sermon (as WPF): its title, the marks, and the buttons work on its kinds of slide.
+            Title = _vm.SermonTitle;
+            MarksPanel.IsVisible = true;
+            ApplyToAllButton.Content = Textos.DisenoCancion_AplicarTipo;
+            ToolTip.SetTip(ApplyToAllButton, Textos.DisenoCancion_AplicarTipoAyuda);
+            ToolTip.SetTip(ResetSlideButton, Textos.DisenoCancion_RestablecerSermonAyuda);
+        }
 
         FontCombo.ItemsSource = _vm.FontNames;
 
@@ -151,7 +162,7 @@ public sealed partial class SongDesignerWindow : Window
     private void LoadControls(SlideOverride over)
     {
         _loading = true;
-        var panel = _vm.Panel(over);
+        var panel = _vm.Panel(over, Selected);
 
         FontCombo.Text = panel.FontFamily;
         SizeField.SetSilently(panel.FontSize);
@@ -273,26 +284,80 @@ public sealed partial class SongDesignerWindow : Window
 
     // ── Diapositiva nueva ────────────────────────────────────────
 
-    /// <summary>«➕ Nueva diapositiva»: an empty slide after the chosen one, ready to write on.</summary>
+    /// <summary>
+    /// «➕ Nueva diapositiva»: an empty slide after the chosen one, ready to
+    /// write on. A sermon chooses its arrangement first (WPF's menu, the same
+    /// rows in the same order).
+    /// </summary>
     private void NewSlide_Click(object? sender, RoutedEventArgs e)
     {
         if (_editing)
             CommitEdit();
 
-        var at = _vm.InsertSlideAfter(Selected);
+        if (_vm.IsSermon)
+        {
+            MainWindow.OpenRows(NewSlideButton, SermonFormatRows());
+            return;
+        }
+
+        ShowNewSlide(_vm.InsertSlideAfter(Selected), write: true);
+    }
+
+    /// <summary>The rows of the menu of «➕ Nueva diapositiva» in a sermon.</summary>
+    internal IReadOnlyList<MenuRow> SermonFormatRows() =>
+        [.. SongDesignerViewModel.SermonFormats.Select(f => new MenuRow(MenuRowKind.Item, f.Name, Click: () =>
+        {
+            var (at, write) = _vm.InsertSermonSlide(Selected, f.Format);
+            ShowNewSlide(at, write);
+        }))];
+
+    private void ShowNewSlide(int at, bool write)
+    {
         _thumbs.Insert(at, new SongDesignerThumb(_vm.SlideLabel(at), _vm.BuildSlide(at)));
         SlidesList.SelectedIndex = at;
         SlidesList.ScrollIntoView(at);
 
-        // Straight into writing, as a double click on the box would.
-        Dispatcher.UIThread.Post(EnterEdit, DispatcherPriority.Input);
+        // An empty slide goes straight into writing, as a double click on the box would.
+        if (write)
+            Dispatcher.UIThread.Post(EnterEdit, DispatcherPriority.Input);
+    }
+
+    // ── Viñetas ──────────────────────────────────────────────────
+
+    /// <summary>While writing, the lines of the selection; otherwise the whole box.</summary>
+    private void Bullets_Click(object? sender, RoutedEventArgs e) => ToggleMarks(numbered: false);
+
+    private void Numbers_Click(object? sender, RoutedEventArgs e) => ToggleMarks(numbered: true);
+
+    private void ToggleMarks(bool numbered)
+    {
+        if (Selected < 0)
+            return;
+
+        var wasWriting = _editing;
+        if (!wasWriting)
+            EnterEdit(); // selects everything
+        if (!_editing)
+            return; // the words of a verse are not written here
+
+        // The caret counts «\r\n» as two: measured on the text without «\r».
+        var raw = InlineEditor.Text ?? string.Empty;
+        var start = Math.Clamp(Math.Min(InlineEditor.SelectionStart, InlineEditor.SelectionEnd), 0, raw.Length);
+        var end = Math.Clamp(Math.Max(InlineEditor.SelectionStart, InlineEditor.SelectionEnd), 0, raw.Length);
+        var from = raw[..start].Replace("\r", "").Length;
+        var length = raw[start..end].Replace("\r", "").Length;
+        var (text, caret, changed) = SongDesignerViewModel.ToggleMarks(raw, from, length, numbered);
+        InlineEditor.Text = text;
+        var at = wasWriting ? caret + changed : text.Length;
+        InlineEditor.SelectionStart = at;
+        InlineEditor.SelectionEnd = at;
     }
 
     // ── Edición del texto sobre la propia diapositiva ────────────
 
     private void EnterEdit()
     {
-        if (Selected < 0)
+        if (Selected < 0 || !_vm.CanWrite(Selected))
             return;
 
         _editing = true;
@@ -342,6 +407,17 @@ public sealed partial class SongDesignerWindow : Window
 
     private void InlineEditor_KeyDown(object? sender, KeyEventArgs e)
     {
+        // Enter on a line with a mark starts the next one; on an empty mark it ends the list (as WPF).
+        if (e.Key == Key.Enter && e.KeyModifiers == KeyModifiers.None
+            && InlineEditor.SelectionStart == InlineEditor.SelectionEnd
+            && Bullets.Enter(InlineEditor.Text ?? string.Empty, InlineEditor.CaretIndex) is var (text, caret))
+        {
+            e.Handled = true;
+            InlineEditor.Text = text;
+            InlineEditor.CaretIndex = caret;
+            return;
+        }
+
         if (e.Key != Key.Escape)
             return;
 
@@ -759,19 +835,30 @@ public sealed partial class SongDesignerWindow : Window
         if (Selected < 0)
             return;
 
+        if (_editing)
+            CommitEdit();
+
         _vm.ApplyToAll(Selected);
         for (var i = 0; i < _thumbs.Count; i++)
             _thumbs[i].Slide = _vm.BuildSlide(i);
         RefreshSelected();
     }
 
-    /// <summary>Puts the slide back under the theme's control, dropping its own design.</summary>
+    /// <summary>
+    /// Puts the slide back under the theme's control, dropping its own design;
+    /// a sermon's slide, back to its format and the sermon's design.
+    /// </summary>
     private void ResetSlide_Click(object? sender, RoutedEventArgs e)
     {
         if (Selected < 0)
             return;
 
-        LoadControls(_vm.ResetSlide(Selected));
+        if (_editing)
+            CommitEdit();
+
+        var over = _vm.ResetSlide(Selected);
+        RebuildBoxPicker();
+        LoadControls(over);
         RefreshSelected();
     }
 

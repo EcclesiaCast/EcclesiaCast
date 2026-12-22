@@ -3,6 +3,7 @@
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         xmlns:conv="using:EcclesiaCast.Desktop.Converters"
         xmlns:views="using:EcclesiaCast.Desktop.Views"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.SongDesignerWindow"
         Title="Diseño de la canción"
         Width="1320" Height="780"
@@ -294,6 +295,15 @@
                             <TextBlock><Run Classes="sign" Text="▼"/><Run Text=" Enviar atrás"/></TextBlock>
                         </Button>
                     </StackPanel>
+                    <!-- Sin foco: así el editor sigue abierto, con su selección (sólo en un sermón) -->
+                    <StackPanel Name="MarksPanel" Orientation="Horizontal" Margin="0,6,0,0" IsVisible="False">
+                        <Button Name="BulletsButton" Classes="small" Theme="{StaticResource DarkButton}"
+                                HorizontalAlignment="Left" Focusable="False" Click="Bullets_Click"
+                                Content="{t:T DisenoCancion.Vinetas}" ToolTip.Tip="{t:T DisenoCancion.VinetasAyuda}"/>
+                        <Button Name="NumbersButton" Classes="small" Theme="{StaticResource DarkButton}"
+                                Margin="6,0,0,0" HorizontalAlignment="Left" Focusable="False" Click="Numbers_Click"
+                                Content="{t:T DisenoCancion.Numeros}" ToolTip.Tip="{t:T DisenoCancion.NumerosAyuda}"/>
+                    </StackPanel>
                 </StackPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                     <RadioButton Name="TextSectionPill" Content="Texto" IsChecked="True"
@@ -490,10 +500,10 @@
         <!-- ── Barra de acciones ── -->
         <DockPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,12,0,0">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                <Button Content="Aplicar formato a todas" Theme="{StaticResource DarkButton}"
+                <Button Name="ApplyToAllButton" Content="Aplicar formato a todas" Theme="{StaticResource DarkButton}"
                         Click="ApplyToAll_Click" Padding="14,8"
                         ToolTip.Tip="Copia el formato (y la caja) de esta diapositiva al resto de la canción"/>
-                <Button Content="Restablecer diapositiva" Theme="{StaticResource DarkButton}" Margin="8,0,0,0"
+                <Button Name="ResetSlideButton" Content="Restablecer diapositiva" Theme="{StaticResource DarkButton}" Margin="8,0,0,0"
                         Click="ResetSlide_Click" Padding="14,8"
                         ToolTip.Tip="Esta diapositiva vuelve a seguir el tema"/>
             </StackPanel>

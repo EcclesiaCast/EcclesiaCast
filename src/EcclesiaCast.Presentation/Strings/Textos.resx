@@ -2528,4 +2528,37 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>EMPEZAMOS EN</value>
     <comment>The same, for the styles that write it in capitals.</comment>
   </data>
+  <data name="DisenoCancion.TituloSermon" xml:space="preserve">
+    <value>Sermón: {0}</value>
+    <comment>Title of the song designer opened on a sermon; {0} is the sermon's title.</comment>
+  </data>
+  <data name="DisenoCancion.TextoPrincipal" xml:space="preserve">
+    <value>Texto principal</value>
+    <comment>The sermon slide's own words, in the list of boxes of the designer.</comment>
+  </data>
+  <data name="DisenoCancion.Texto" xml:space="preserve">
+    <value>Texto</value>
+    <comment>Name over the outline of the sermon slide's own words on the canvas.</comment>
+  </data>
+  <data name="DisenoCancion.Vinetas" xml:space="preserve">
+    <value>• Viñetas</value>
+  </data>
+  <data name="DisenoCancion.VinetasAyuda" xml:space="preserve">
+    <value>Pone o quita la viñeta de los renglones elegidos. Escribiendo, Enter agrega la siguiente; Enter en una viñeta vacía termina la lista.</value>
+  </data>
+  <data name="DisenoCancion.Numeros" xml:space="preserve">
+    <value>1. Números</value>
+  </data>
+  <data name="DisenoCancion.NumerosAyuda" xml:space="preserve">
+    <value>Numera o quita la numeración de los renglones elegidos. Escribiendo, Enter agrega el número siguiente; Enter en uno vacío termina la lista.</value>
+  </data>
+  <data name="DisenoCancion.AplicarTipo" xml:space="preserve">
+    <value>Aplicar formato a las de este tipo</value>
+  </data>
+  <data name="DisenoCancion.AplicarTipoAyuda" xml:space="preserve">
+    <value>Copia el formato (cuadros, letra, colores y lugares) de esta diapositiva a las demás del mismo tipo: un título a los títulos, un versículo a los versículos. Lo escrito no se toca</value>
+  </data>
+  <data name="DisenoCancion.RestablecerSermonAyuda" xml:space="preserve">
+    <value>Esta diapositiva vuelve a su formato (título, puntos, versículo…) y al diseño del sermón; lo que escribiste queda</value>
+  </data>
 </root>

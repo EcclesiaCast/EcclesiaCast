@@ -30,6 +30,43 @@ internal static class DesignerScreens
         yield return ("disenador-escenario", Stage, 1400);
 
         yield return ("disenador-placas", Plates, 1180);
+
+        // Tanda 28n: the designer on a sermon (its slide of points) and one slide of each format.
+        yield return ("disenador-sermon", Sermon, 1320);
+        yield return ("salida-sermon-formatos", SermonFormats, SermonFormatsWidth);
+    }
+
+    private static FrameworkElement Sermon()
+    {
+        var window = new SongDesignerWindow(DesignerSamples.Sermon(), DesignerSamples.SermonTheme(), selectIndex: 1);
+        return LibraryScreens.Take(window, 780 - TitleBar);
+    }
+
+    /// <summary>The width of the sample of the formats: three screens with 2 around each.</summary>
+    private const double SermonFormatsWidth = SermonSamples.Columns * (SermonSamples.CellWidth + 4);
+
+    private static FrameworkElement SermonFormats()
+    {
+        var panel = new WrapPanel { Width = SermonFormatsWidth, Background = System.Windows.Media.Brushes.Black };
+        foreach (var (_, slide) in SermonSamples.Formats())
+        {
+            panel.Children.Add(new Border
+            {
+                Margin = new Thickness(2),
+                Width = SermonSamples.CellWidth,
+                Height = SermonSamples.CellHeight,
+                Background = System.Windows.Media.Brushes.Black,
+                Child = new EcclesiaCast.App.Controls.SlideView
+                {
+                    Width = SermonSamples.CellWidth,
+                    Height = SermonSamples.CellHeight,
+                    AnimateTransitions = false,
+                    Slide = slide,
+                },
+            });
+        }
+
+        return panel;
     }
 
     private static IFontCatalog Fonts() =>

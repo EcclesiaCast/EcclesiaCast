@@ -30,6 +30,44 @@ public sealed partial class ScreenBenchTests
         Assert.Equal(1320, DrawWindow(window, name, 780 - 39).Width);
     }
 
+    /// <summary>Tanda 28n: the designer on the sample sermon, on its slide of points.</summary>
+    [AvaloniaFact]
+    public void The_song_designer_is_drawn_on_a_sermon()
+    {
+        var viewModel = new SongDesignerViewModel(
+            DesignerSamples.Sermon(), DesignerSamples.SermonTheme(), Sample.Of<IColorPicker>(), SampleFonts.Two());
+        Assert.Equal(1320, DrawWindow(new SongDesignerWindow(viewModel, selectIndex: 1), "disenador-sermon", 780 - 39).Width);
+    }
+
+    /// <summary>The width of the sample of the formats: three screens with 2 around each (as in WPF).</summary>
+    private const double SermonFormatsWidth = SermonSamples.Columns * (SermonSamples.CellWidth + 4);
+
+    /// <summary>Tanda 28n: one slide of each sermon format, in the sample sermon's design (as the WPF bench).</summary>
+    [AvaloniaFact]
+    public void One_slide_of_each_sermon_format_is_drawn()
+    {
+        var panel = new WrapPanel { Width = SermonFormatsWidth, Background = Avalonia.Media.Brushes.Black };
+        foreach (var (_, slide) in SermonSamples.Formats())
+        {
+            panel.Children.Add(new Border
+            {
+                Margin = new Avalonia.Thickness(2),
+                Width = SermonSamples.CellWidth,
+                Height = SermonSamples.CellHeight,
+                Background = Avalonia.Media.Brushes.Black,
+                Child = new EcclesiaCast.Desktop.Controls.SlideView
+                {
+                    Width = SermonSamples.CellWidth,
+                    Height = SermonSamples.CellHeight,
+                    AnimateTransitions = false,
+                    Slide = slide,
+                },
+            });
+        }
+
+        Assert.Equal(SermonFormatsWidth, Draw(panel, "salida-sermon-formatos", SermonFormatsWidth).Width);
+    }
+
     [AvaloniaFact]
     public void The_stage_designer_is_drawn() =>
         Assert.Equal(1400, DrawWindow(StageDesignerSample.Make().Window, "disenador-escenario", 820 - 39).Width);

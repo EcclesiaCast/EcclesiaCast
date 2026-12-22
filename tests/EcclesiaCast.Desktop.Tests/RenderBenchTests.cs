@@ -237,9 +237,10 @@ public sealed class RenderBenchTests
             Named(slide, result, drawing.Host, "logo", "LogoText");
 
             var n = 1;
-            foreach (var holder in slide.GetVisualDescendants().OfType<Canvas>().FirstOrDefault(x => x.Name == "ExtraBoxLayer")?.Children.OfType<Grid>() ?? [])
+            // Each box is drawn whole, card and stroke (ThumbnailDecor.Box, tanda 28n): its words are the TextBlock inside.
+            foreach (var holder in slide.GetVisualDescendants().OfType<Canvas>().FirstOrDefault(x => x.Name == "ExtraBoxLayer")?.Children ?? [])
             {
-                if (holder.Children.OfType<TextBlock>().FirstOrDefault() is { } box)
+                if (holder.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault() is { } box)
                     Add(result, drawing.Host, "extra" + n++, box, frame: true);
             }
         }

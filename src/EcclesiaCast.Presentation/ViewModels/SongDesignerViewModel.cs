@@ -84,7 +84,8 @@ public sealed class SongDesignerViewModel
     public const double CanvasH = 540;
 
     private readonly Song _song;
-    private readonly SlideTheme _theme;
+    private SlideTheme _theme;
+    private readonly SermonLook? _look;
     private readonly IColorPicker _colorPicker;
     private readonly List<SlideOverride?> _overrides;
     private readonly List<string> _texts;
@@ -109,10 +110,13 @@ public sealed class SongDesignerViewModel
     /// <summary>The slides made in this session with «➕ Nueva diapositiva».</summary>
     private readonly HashSet<SongSection> _added = [];
 
-    public SongDesignerViewModel(Song song, SlideTheme theme, IColorPicker colorPicker, IFontCatalog fonts)
+    /// <param name="look">For a sermon (and a song) opened from the main window: its looks and its Bible (as WPF's).</param>
+    public SongDesignerViewModel(
+        Song song, SlideTheme theme, IColorPicker colorPicker, IFontCatalog fonts, SermonLook? look = null)
     {
         _song = song;
         _theme = theme;
+        _look = look;
         _colorPicker = colorPicker;
         FontNames = fonts.InstalledFamilies();
         _overrides = song.Sections.Select(s => s.GetOverride()).ToList();
@@ -146,14 +150,42 @@ public sealed class SongDesignerViewModel
     /// the end). It looks like the theme until it is formatted; left empty, it
     /// is not saved. Returns where it went.
     /// </summary>
-    public int InsertSlideAfter(int selected)
+    public int InsertSlideAfter(int selected) => InsertSlide(selected, new SongSection { Label = "Nueva" });
+
+    // ── Sermones: formatos de diapositiva (tanda 28n, as WPF's designer) ──
+
+    /// <summary>True for a sermon: «➕ Nueva diapositiva» asks the format, and the buttons work on its kinds of slide.</summary>
+    public bool IsSermon => _song.IsSermon;
+
+    /// <summary>The window's title on a sermon («Sermón: …»); null on a song, which keeps the window's own.</summary>
+    public string? SermonTitle => IsSermon ? string.Format(Textos.DisenoCancion_TituloSermon, _song.Title) : null;
+
+    /// <summary>What the editor shares with the main window about the look (null: opened without it).</summary>
+    public SermonLook? Look => _look;
+
+    /// <summary>The arrangements «➕ Nueva diapositiva» offers in a sermon, with WPF's names and in its order.</summary>
+    public static IReadOnlyList<(SermonFormat Format, string Name)> SermonFormats => SermonSlides.Formats;
+
+    /// <summary>
+    /// A slide of a sermon's format after the selected one, dressed with the
+    /// sermon's design. On the Mac «Versículos de la Biblia…» is the slide to
+    /// write the verse by hand (WPF's, when there is no Bible): the window
+    /// that asks a passage is not on the Mac yet. Returns where it went and
+    /// whether it opens to write (only «En blanco», as in WPF).
+    /// </summary>
+    public (int At, bool Write) InsertSermonSlide(int selected, SermonFormat format)
+    {
+        var section = SermonSlides.Create(format, _theme.TextColor, design: SermonDesign.Of(_theme));
+        return (InsertSlide(selected, section), format == SermonFormat.Blank);
+    }
+
+    private int InsertSlide(int selected, SongSection section)
     {
         var at = selected < 0 ? _working.Count : selected + 1;
-        var added = new SongSection { Label = "Nueva" };
-        _added.Add(added);
-        _working.Insert(at, added);
-        _texts.Insert(at, string.Empty);
-        _overrides.Insert(at, null);
+        _added.Add(section);
+        _working.Insert(at, section);
+        _texts.Insert(at, section.Text);
+        _overrides.Insert(at, section.GetOverride());
 
         // Slides after it move one place: so do their «edited» marks.
         var shifted = _touched.Select(i => i >= at ? i + 1 : i).ToList();
@@ -163,23 +195,75 @@ public sealed class SongDesignerViewModel
         return at;
     }
 
+    /// <summary>The words of a verse are the Bible's: only its reference and its format change (WPF's EnterEdit).</summary>
+    public bool CanWrite(int slide) =>
+        slide >= 0 && slide < _overrides.Count && (SelectedBox >= 0 || _overrides[slide]?.Verses is null);
+
+    /// <summary>
+    /// «• Viñetas» and «1. Números» of a sermon: the marks of the lines
+    /// chosen in what is being written (<see cref="Bullets.Toggle"/>, as WPF).
+    /// The text, where the caret goes, and how many letters were added.
+    /// </summary>
+    public static (string Text, int Start, int Changed) ToggleMarks(string text, int from, int length, bool numbered) =>
+        Bullets.Toggle(text.Replace("\r", ""), from, length, numbered);
+
     /// <summary>The design of a slide (null: it follows the theme).</summary>
     public SlideOverride? OverrideOf(int slide) => _overrides[slide];
 
-    /// <summary>The slide as the preview and the thumbnail draw it (no caption, so the box uses the whole canvas).</summary>
-    public SlideContent BuildSlide(int slide) => new(_texts[slide], null, null, _theme, _overrides[slide]);
+    /// <summary>
+    /// The slide as the preview and the thumbnail draw it: no caption, so the
+    /// box uses the whole canvas, except a verse in the Bible's look, whose
+    /// caption is its reference; a verse in two versions shows both (WPF's BuildSlide).
+    /// </summary>
+    public SlideContent BuildSlide(int slide)
+    {
+        var (main, second) = SermonVerses.Shown(_texts[slide], _overrides[slide]);
+        return new SlideContent(main, CaptionAt(slide), second, ThemeAt(slide), _overrides[slide]);
+    }
 
-    private SlideOverride EnsureBox(SlideOverride? over)
+    /// <summary>The theme a slide is drawn with: the sermon's, or the Bible's for a verse in the Bible's look.</summary>
+    private SlideTheme ThemeAt(int slide) =>
+        slide >= 0 && slide < _overrides.Count
+        && _overrides[slide]?.Verses is { Look: VerseLook.Bible } && _look?.BibleTheme is { } bible
+            ? bible
+            : _theme;
+
+    private string? CaptionAt(int slide) =>
+        slide >= 0 && slide < _overrides.Count
+            ? SermonVerses.CaptionOf(_overrides[slide], ThemeAt(slide).ShowVersionName)
+            : null;
+
+    /// <summary>The slide's box made explicit for editing: its own, or the theme's margin area.</summary>
+    private SlideOverride EnsureBox(int slide, SlideOverride? over)
     {
         if (over?.HasBox == true)
             return over;
 
-        // Default box = the theme's margin area, made explicit for editing.
-        var x = _theme.MarginHorizontal;
-        var y = _theme.MarginVertical;
-        var w = 1920 - 2 * _theme.MarginHorizontal;
-        var h = 1080 - 2 * _theme.MarginVertical;
+        // The Bible theme may set its own text box instead of margins: a verse in its look takes it.
+        var theme = ThemeAt(slide);
+        var (x, y, w, h) = !ReferenceEquals(theme, _theme)
+                           && theme is { BoxX: { } bx, BoxY: { } by, BoxWidth: { } bw, BoxHeight: { } bh }
+            ? (bx, by, bw, bh)
+            : (theme.MarginHorizontal, theme.MarginVertical,
+               1920 - 2 * theme.MarginHorizontal, 1080 - 2 * theme.MarginVertical);
         return (over ?? new SlideOverride()) with { BoxX = x, BoxY = y, BoxWidth = w, BoxHeight = h };
+    }
+
+    /// <summary>
+    /// Gives a slide a whole new design (a verse read back): a copy of its
+    /// section carries it, so cancelling leaves the song as it was and saving
+    /// keeps it even if the slide is not touched again (WPF's SetSlideDesign).
+    /// </summary>
+    private void SetSlideDesign(int slide, SlideOverride? design)
+    {
+        var old = _working[slide];
+        var copy = new SongSection { Id = old.Id, SongId = old.SongId, Order = old.Order, Label = old.Label, Text = old.Text };
+        copy.SetOverride(design);
+        if (_added.Remove(old))
+            _added.Add(copy);
+        _working[slide] = copy;
+        _overrides[slide] = design;
+        _touched.Remove(slide);
     }
 
     // ── Slides and boxes ─────────────────────────────────────────
@@ -192,17 +276,25 @@ public sealed class SongDesignerViewModel
     public SlideOverride SelectSlide(int slide)
     {
         SelectedBox = -1;
-        _overrides[slide] = EnsureBox(_overrides[slide]);
+        _overrides[slide] = EnsureBox(slide, _overrides[slide]);
         return _overrides[slide]!;
     }
 
-    /// <summary>The names in the box picker: the song's words plus one entry per extra box.</summary>
+    /// <summary>
+    /// The names in the box picker: the song's words (a sermon's main text)
+    /// plus one entry per extra box; on a verse in two versions, each by its
+    /// version, as WPF's picker.
+    /// </summary>
     public IReadOnlyList<string> BoxNames(int slide)
     {
-        var names = new List<string> { "Letra de la canción" };
-        var count = slide >= 0 ? _overrides[slide]?.TextBoxes.Count ?? 0 : 0;
+        var here = slide >= 0 ? _overrides[slide] : null;
+        var names = new List<string>
+        {
+            SermonVerses.VersionNameOf(here, -1) ?? (IsSermon ? Textos.DisenoCancion_TextoPrincipal : "Letra de la canción"),
+        };
+        var count = here?.TextBoxes.Count ?? 0;
         for (var i = 0; i < count; i++)
-            names.Add($"Cuadro {i + 1}");
+            names.Add(SermonVerses.VersionNameOf(here, i) ?? $"Cuadro {i + 1}");
         return names;
     }
 
@@ -276,9 +368,14 @@ public sealed class SongDesignerViewModel
 
     // ── Format panel ─────────────────────────────────────────────
 
-    /// <summary>What the panel shows for the chosen box of this slide.</summary>
-    public SongStylePanel Panel(SlideOverride over)
+    /// <summary>
+    /// What the panel shows for the chosen box of this slide, with the theme
+    /// the slide is drawn with (the Bible's for a verse in its look).
+    /// </summary>
+    public SongStylePanel Panel(SlideOverride over, int slide = -1)
     {
+        var theme = ThemeAt(slide);
+
         // Editing one of the extra boxes: the panel shows that box's own few
         // settings instead of the song's.
         if (SelectedBox >= 0 && SelectedBox < over.TextBoxes.Count)
@@ -286,7 +383,7 @@ public sealed class SongDesignerViewModel
             var extra = over.TextBoxes[SelectedBox];
             return new SongStylePanel(
                 IsExtraBox: true,
-                extra.FontFamily ?? _theme.FontFamily, extra.FontSize, extra.Bold, extra.Italic, extra.Color,
+                extra.FontFamily ?? theme.FontFamily, extra.FontSize, extra.Bold, extra.Italic, extra.Color,
                 extra.AlignH, extra.AlignV,
                 Underline: false, Strikethrough: false, Shadow: false, ShadowPercent: 0, OutlineWidth: 0,
                 OutlineColor: string.Empty, CaseIndex: 0, LineSpacing: 1, FitToWidth: false);
@@ -294,22 +391,22 @@ public sealed class SongDesignerViewModel
 
         return new SongStylePanel(
             IsExtraBox: false,
-            over.FontFamily ?? _theme.FontFamily,
-            over.FontSize ?? _theme.MaxFontSize,
-            over.Bold ?? _theme.Bold,
-            over.Italic ?? _theme.Italic,
-            over.TextColor ?? _theme.TextColor,
-            over.AlignH ?? _theme.AlignH,
-            over.AlignV ?? _theme.AlignV,
+            over.FontFamily ?? theme.FontFamily,
+            over.FontSize ?? theme.MaxFontSize,
+            over.Bold ?? theme.Bold,
+            over.Italic ?? theme.Italic,
+            over.TextColor ?? theme.TextColor,
+            over.AlignH ?? theme.AlignH,
+            over.AlignV ?? theme.AlignV,
             over.Underline ?? false,
             over.Strikethrough ?? false,
-            over.Shadow ?? _theme.Shadow,
-            (over.ShadowOpacity ?? _theme.ShadowOpacity) * 100,
-            over.OutlineWidth ?? _theme.OutlineWidth,
-            over.OutlineColor ?? _theme.OutlineColor,
-            (int)(over.Case ?? _theme.TextCase),
+            over.Shadow ?? theme.Shadow,
+            (over.ShadowOpacity ?? theme.ShadowOpacity) * 100,
+            over.OutlineWidth ?? theme.OutlineWidth,
+            over.OutlineColor ?? theme.OutlineColor,
+            (int)(over.Case ?? theme.TextCase),
             over.LineSpacing is > 0 ? over.LineSpacing.Value : 1,
-            over.FitToWidth ?? _theme.FitToWidth);
+            over.FitToWidth ?? theme.FitToWidth);
     }
 
     /// <summary>Writes what the panel holds into the chosen box of the slide, and marks the slide as edited.</summary>
@@ -336,7 +433,7 @@ public sealed class SongDesignerViewModel
 
         _overrides[slide] = _overrides[slide]! with
         {
-            FontFamily = string.IsNullOrWhiteSpace(form.FontText) ? _theme.FontFamily : form.FontText.Trim(),
+            FontFamily = string.IsNullOrWhiteSpace(form.FontText) ? ThemeAt(slide).FontFamily : form.FontText.Trim(),
             FontSize = Math.Round(form.FontSize),
             Bold = form.Bold,
             Italic = form.Italic,
@@ -366,9 +463,10 @@ public sealed class SongDesignerViewModel
             return false;
 
         var over = _overrides[slide]!;
+        var theme = ThemeAt(slide);
         var current = SelectedBox >= 0 && SelectedBox < over.TextBoxes.Count
-            ? over.TextBoxes[SelectedBox].FontFamily ?? _theme.FontFamily
-            : over.FontFamily ?? _theme.FontFamily;
+            ? over.TextBoxes[SelectedBox].FontFamily ?? theme.FontFamily
+            : over.FontFamily ?? theme.FontFamily;
 
         return !string.Equals(typed.Trim(), current, StringComparison.OrdinalIgnoreCase);
     }
@@ -382,24 +480,26 @@ public sealed class SongDesignerViewModel
     public SongInlineEdit BeginEdit(int slide)
     {
         var over = _overrides[slide]!;
+        var theme = ThemeAt(slide);
 
         // An extra box edits its own words, on the spot, with its own look.
         if (SelectedBox >= 0 && SelectedBox < over.TextBoxes.Count)
         {
             var extra = over.TextBoxes[SelectedBox];
+            var (main, second) = SermonVerses.Shown(_texts[slide], over);
             return new SongInlineEdit(
-                extra.Text, extra.FontFamily ?? _theme.FontFamily, extra.FontSize, extra.Bold, extra.Italic,
+                extra.Text, extra.FontFamily ?? theme.FontFamily, extra.FontSize, extra.Bold, extra.Italic,
                 extra.Color, extra.AlignH, extra.AlignV,
-                new SlideContent(_texts[slide], null, null, _theme,
+                new SlideContent(main, CaptionAt(slide), second, theme,
                     ReplaceBox(over, SelectedBox, b => b with { Text = string.Empty })));
         }
 
         return new SongInlineEdit(
-            _texts[slide], over.FontFamily ?? _theme.FontFamily, over.FontSize ?? _theme.MaxFontSize,
-            over.Bold ?? _theme.Bold, over.Italic ?? _theme.Italic, over.TextColor ?? _theme.TextColor,
-            over.AlignH ?? _theme.AlignH, over.AlignV ?? _theme.AlignV,
+            _texts[slide], over.FontFamily ?? theme.FontFamily, over.FontSize ?? theme.MaxFontSize,
+            over.Bold ?? theme.Bold, over.Italic ?? theme.Italic, over.TextColor ?? theme.TextColor,
+            over.AlignH ?? theme.AlignH, over.AlignV ?? theme.AlignV,
             // Hide the rendered text behind so only the editable copy shows.
-            new SlideContent(string.Empty, null, null, _theme, over));
+            new SlideContent(string.Empty, CaptionAt(slide), null, theme, over));
     }
 
     /// <summary>The operator finished writing on the slide: the words (or the extra box) take the text. False when the slide is not there.</summary>
@@ -441,7 +541,9 @@ public sealed class SongDesignerViewModel
             return ghosts;
 
         if (over.HasBox && SelectedBox != -1)
-            ghosts.Add(new SongGhostBox("Letra", over.BoxX ?? 0, over.BoxY ?? 0, over.BoxWidth ?? 1920, over.BoxHeight ?? 1080));
+            ghosts.Add(new SongGhostBox(
+                SermonVerses.VersionNameOf(over, -1) ?? (IsSermon ? Textos.DisenoCancion_Texto : "Letra"),
+                over.BoxX ?? 0, over.BoxY ?? 0, over.BoxWidth ?? 1920, over.BoxHeight ?? 1080));
 
         for (var i = 0; i < over.TextBoxes.Count; i++)
         {
@@ -449,7 +551,7 @@ public sealed class SongDesignerViewModel
                 continue;
 
             var b = over.TextBoxes[i];
-            ghosts.Add(new SongGhostBox($"Cuadro {i + 1}", b.X, b.Y, b.Width, b.Height));
+            ghosts.Add(new SongGhostBox(SermonVerses.VersionNameOf(over, i) ?? $"Cuadro {i + 1}", b.X, b.Y, b.Width, b.Height));
         }
 
         return ghosts;
@@ -609,6 +711,23 @@ public sealed class SongDesignerViewModel
     public void ApplyToAll(int slide)
     {
         var source = _overrides[slide];
+
+        // A sermon's format goes only to the slides of the same kind (a title
+        // to the titles, a verse to the verses), keeping their words.
+        if (IsSermon)
+        {
+            var label = _working[slide].Label;
+            for (var i = 0; i < _overrides.Count; i++)
+            {
+                if (i == slide || !SlideFormats.SameKind(label, _working[i].Label))
+                    continue;
+                _overrides[i] = SlideFormats.CopyFormat(source, _overrides[i]);
+                _touched.Add(i);
+            }
+
+            return;
+        }
+
         for (var i = 0; i < _overrides.Count; i++)
         {
             _overrides[i] = source is null ? null : source with { Boxes = _overrides[i]?.Boxes };
@@ -616,10 +735,33 @@ public sealed class SongDesignerViewModel
         }
     }
 
-    /// <summary>Puts the slide back under the theme's control, dropping its own design.</summary>
+    /// <summary>
+    /// Puts the slide back under the theme's control, dropping its own design.
+    /// A sermon's slide goes back to its format instead (title, points,
+    /// verse…), keeping its words; a verse in the Bible's look, to the Bible theme.
+    /// </summary>
     public SlideOverride ResetSlide(int slide)
     {
-        _overrides[slide] = EnsureBox(null);
+        SelectedBox = -1;
+        if (IsSermon
+            && SermonSlides.Restore(_working[slide].Label, _overrides[slide], _theme.TextColor, SermonDesign.Of(_theme))
+                is { } restored)
+        {
+            if (restored.Verses is { Look: VerseLook.Bible })
+            {
+                SetSlideDesign(slide, restored);
+                _overrides[slide] = EnsureBox(slide, restored);
+            }
+            else
+            {
+                _overrides[slide] = restored;
+                _touched.Add(slide);
+            }
+
+            return _overrides[slide]!;
+        }
+
+        _overrides[slide] = EnsureBox(slide, null);
         _touched.Remove(slide);
         return _overrides[slide]!;
     }
@@ -632,10 +774,14 @@ public sealed class SongDesignerViewModel
         {
             var section = _working[i];
             var text = _texts[i].Trim();
-            if (text.Length > 0)
-                section.Text = text;
-            else if (_added.Contains(section))
+            if (text.Length == 0 && _added.Contains(section)
+                && (_overrides[i]?.TextBoxes.All(b => string.IsNullOrWhiteSpace(b.Text)) ?? true))
                 continue; // a new slide left empty is not kept
+
+            // A song keeps its words when its box is left empty; a sermon's
+            // slide may well end up with none.
+            if (text.Length > 0 || IsSermon)
+                section.Text = text;
 
             // Slides the operator worked on keep exactly what the panel shows;
             // the rest are left alone so they keep following the theme.

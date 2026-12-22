@@ -264,29 +264,11 @@ public partial class SlideView : UserControl
 
         foreach (var box in Slide?.Override?.TextBoxes ?? [])
         {
-            var text = new TextBlock
-            {
-                Text = Transform(box.Text) ?? string.Empty,
-                FontSize = Math.Max(8, box.FontSize),
-                ClipToBounds = false,
-                Foreground = BrushFrom(box.Color, Brushes.White),
-                TextWrapping = TextWrapping.Wrap,
-                TextAlignment = Alignment(box.AlignH),
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                // The box is a frame the text sits inside, exactly like the
-                // main one: the vertical alignment decides where within it.
-                VerticalAlignment = box.AlignV switch
-                {
-                    VAlign.Top => VerticalAlignment.Top,
-                    VAlign.Bottom => VerticalAlignment.Bottom,
-                    _ => VerticalAlignment.Center,
-                },
-            };
-            Face(text, string.IsNullOrWhiteSpace(box.FontFamily) ? style.FontFamily : box.FontFamily,
-                box.Bold ? FontWeight.Bold : FontWeight.Normal, box.Italic);
-
-            var holder = new Grid { Width = Math.Max(20, box.Width), Height = Math.Max(20, box.Height) };
-            holder.Children.Add(text);
+            // The box is a frame the text sits inside, exactly like the main
+            // one: the vertical alignment decides where within it. Its card
+            // and accent stroke are drawn as the cards draw them, as WPF's
+            // SlideDecor.Box (tanda 28n: a sermon's titles lost their stroke).
+            var holder = ThumbnailDecor.Box(box, style.FontFamily, style.Case);
             Canvas.SetLeft(holder, box.X);
             Canvas.SetTop(holder, box.Y);
             ExtraBoxLayer.Children.Add(holder);

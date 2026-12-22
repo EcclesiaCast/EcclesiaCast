@@ -2120,4 +2120,34 @@
   <data name="Cuenta.Ventana.EmpezandoEnMayusculas" xml:space="preserve">
     <value>[ËMPËŽÃMÕŠ ËÑ ~~~~]</value>
   </data>
+  <data name="DisenoCancion.TituloSermon" xml:space="preserve">
+    <value>[Šëŕmóñ: {0} ~~~~]</value>
+  </data>
+  <data name="DisenoCancion.TextoPrincipal" xml:space="preserve">
+    <value>[Ţëẋţõ pŕïñçïpãľ ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Texto" xml:space="preserve">
+    <value>[Ţëẋţõ ~~]</value>
+  </data>
+  <data name="DisenoCancion.Vinetas" xml:space="preserve">
+    <value>[• Vïñëţãš ~~~]</value>
+  </data>
+  <data name="DisenoCancion.VinetasAyuda" xml:space="preserve">
+    <value>[Põñë õ qüïţã ľã vïñëţã đë ľõš ŕëñĝľõñëš ëľëĝïđõš. Ëšçŕïƀïëñđõ, Ëñţëŕ ãĝŕëĝã ľã šïĝüïëñţë; Ëñţëŕ ëñ üñã vïñëţã vãçíã ţëŕmïñã ľã ľïšţã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Numeros" xml:space="preserve">
+    <value>[1. Ñúmëŕõš ~~~]</value>
+  </data>
+  <data name="DisenoCancion.NumerosAyuda" xml:space="preserve">
+    <value>[Ñümëŕã õ qüïţã ľã ñümëŕãçïóñ đë ľõš ŕëñĝľõñëš ëľëĝïđõš. Ëšçŕïƀïëñđõ, Ëñţëŕ ãĝŕëĝã ëľ ñúmëŕõ šïĝüïëñţë; Ëñţëŕ ëñ üñõ vãçíõ ţëŕmïñã ľã ľïšţã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.AplicarTipo" xml:space="preserve">
+    <value>[Ãpľïçãŕ fõŕmãţõ ã ľãš đë ëšţë ţïpõ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.AplicarTipoAyuda" xml:space="preserve">
+    <value>[Çõpïã ëľ fõŕmãţõ (çüãđŕõš, ľëţŕã, çõľõŕëš ý ľüĝãŕëš) đë ëšţã đïãpõšïţïvã ã ľãš đëmáš đëľ mïšmõ ţïpõ: üñ ţíţüľõ ã ľõš ţíţüľõš, üñ vëŕšíçüľõ ã ľõš vëŕšíçüľõš. Ľõ ëšçŕïţõ ñõ šë ţõçã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.RestablecerSermonAyuda" xml:space="preserve">
+    <value>[Ëšţã đïãpõšïţïvã vüëľvë ã šü fõŕmãţõ (ţíţüľõ, püñţõš, vëŕšíçüľõ…) ý ãľ đïšëñõ đëľ šëŕmóñ; ľõ qüë ëšçŕïƀïšţë qüëđã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

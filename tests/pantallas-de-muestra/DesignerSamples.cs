@@ -64,6 +64,36 @@ internal static class DesignerSamples
         return new Song { Title = "Cuán grande es Él", Sections = [verse, chorus, bridge] };
     }
 
+    /// <summary>The theme of the sample sermon: the song's, wearing the first ready design (tanda 28n).</summary>
+    public static SlideTheme SermonTheme() => SermonDesigns.All[0].ApplyTo(SongTheme());
+
+    /// <summary>
+    /// A sermon of four slides made with the formats (tanda 28n): its title,
+    /// a slide of points, one of title and text, and a verse written by hand,
+    /// all in <see cref="SermonTheme"/>'s design.
+    /// </summary>
+    public static Song Sermon()
+    {
+        var theme = SermonTheme();
+        var design = SermonDesign.Of(theme);
+        var title = SermonSlides.Create(SermonFormat.Title, theme.TextColor, "La gracia que alcanza", design);
+        var points = SermonSlides.Create(SermonFormat.TitleAndPoints, theme.TextColor, "Tres verdades", design);
+        points.Text = "• Somos amados\n• Somos perdonados\n• Somos enviados";
+        var text = SermonSlides.Create(SermonFormat.TitleAndText, theme.TextColor, "Para pensar", design);
+        text.Text = "La gracia no es un premio: es un regalo que cambia la vida.";
+        var verse = SermonSlides.Create(SermonFormat.Verse, theme.TextColor, design: design);
+        verse.Text = "Porque por gracia sois salvos por medio de la fe";
+        verse.SetOverride(verse.GetOverride()! with
+        {
+            Boxes = [verse.GetOverride()!.TextBoxes[0] with { Text = "Efesios 2:8" }],
+        });
+
+        Song sermon = new() { Title = "La gracia que alcanza", IsSermon = true, Sections = [title, points, text, verse] };
+        for (var i = 0; i < sermon.Sections.Count; i++)
+            sermon.Sections[i].Order = i;
+        return sermon;
+    }
+
     /// <summary>The arrangements of the stage of a first start: «Cantantes» in use.</summary>
     public static IReadOnlyList<StageLayout> StageLayouts() => StageLayoutStore.Defaults();
 
