@@ -49,7 +49,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   transmisión» (el proyector no la muestra), el ✏ para editar una guardada, «Limpiar», y ordenarlas
   arrastrando o con clic derecho → Subir / Bajar. «Diseñar…» tiene las opciones de los diseños:
   diseño, tamaño, 2.º y 3.er color, ícono, etiqueta, círculo, adornos y 2.ª letra. «Qué falta en Mac»
-  ya no nombra las placas nuevas.
+  ya no nombra las placas nuevas, y ahora avisa que una placa con un video al lado sale en el
+  proyector de la Mac sólo con el nombre y el cargo (la transmisión sí pasa el video).
 
 - En Mac, «Brillo» de los medios como en Windows: abajo de Medios, con un medio de una pestaña en
   pantalla, se oscurece (menos) o se aclara (más) para que resalte la letra. Queda guardado en la

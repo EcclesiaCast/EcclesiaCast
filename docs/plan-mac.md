@@ -1894,3 +1894,58 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
 - **Banco.** Muestra nueva en los dos: `salida-placas-disenos` (los ocho diseños, la etiqueta y el
   QR, sobre una letra, a 400×225). Las 120 de WPF que ya había salen iguales byte a byte que las
   de la revisión 28l.
+
+**Revisión de la 28m (22/12/2026), lo decidido:**
+
+- **Igualdad con WPF.** `SlideView.NamePlate.cs` de la Mac sigue a WPF paso a paso: la misma capa
+  `WordsLayer` (texto, cajas extra y leyenda; la tarjeta de sermón de la 28k va adentro, como en
+  WPF), el mismo `CoverWords` (en 200 ms al entrar, en el tiempo del aviso al salir, y sigue desde
+  donde esté si se corta a mitad), y la letra vuelve sólo cuando la placa terminó de irse y no vino
+  otra (`_plateVersion`). «Negro» es otra capa y no la toca; al cambiar de diapositiva las
+  transiciones mueven `TextLayer`, no `WordsLayer`; una salida que se cierra y se abre nace sin placa.
+  Los ocho diseños se leyeron uno por uno contra `NamePlateArt.cs` de WPF (que no cambió): mismas
+  medidas, colores, pesos, foto o ícono, etiqueta, adornos y 2.ª letra; el QR sale de QRCoder con
+  el mismo nivel (M), los mismos módulos, el margen claro que trae QRCoder (4 módulos) y oscuro sobre
+  blanco siempre. LIVE, multivista y salida usan `Projection.NamePlate`, que ya deja afuera la placa
+  «sólo en la transmisión» (`ProjectionViewModel`, compartido); PREVIEW no muestra placas en ninguno
+  de los dos. «Diseñar…» muestra y esconde las mismas filas que WPF (`ShowOptionsFor`) y lee y
+  guarda los mismos campos del estilo, que es compartido: lo guardado en Windows se lee igual.
+  Ordenar, editar y guardar el orden son de `MainViewModel` (compartido); el arrastre usa `RowDrag`
+  (un clic y el doble clic siguen siendo lo que eran) y suelta igual que `SavedPlatesList_Drop`.
+- **Corregido: el «Tamaño» grande se salía de la pantalla.** WPF agranda la placa con
+  `LayoutTransform`: a 200 % la placa se arma en la mitad del lugar y un nombre largo pasa a otra
+  línea. La Mac la agrandaba dibujando, con todo el ancho: con un nombre largo la placa se salía por
+  el costado. Ahora el ancho máximo es el lugar que queda al lado del margen dividido por el tamaño,
+  que es lo que hace WPF. Prueba nueva con los nueve diseños en los tres lugares, que falla sin el
+  arreglo (8 de 9).
+- **Prueba nueva: la placa llega a la página de la transmisión.** Con un diseño listo y «sólo en la
+  transmisión», el proyector y LIVE no la tienen; el estado de la página de las placas dice «arte»;
+  `/api/placa` entrega un PNG del ancho que da WPF (780 la tarjeta con foto) con la esquina
+  transparente; pedirlo de nuevo no lo vuelve a dibujar; otra placa borra el archivo anterior; al
+  quitarla no hay imagen. No abre el puerto de verdad (pediría permiso al firewall de esta compu): se
+  prueba lo que el servidor le pregunta al programa.
+- **La imagen para la transmisión** se arma en el hilo de la interfaz, como en WPF (el servidor la
+  pide con `OnUiThread`), sólo cuando cambia la placa o su estilo, y el archivo viejo se borra. Es
+  una sola imagen por placa: barato. No se cambió.
+- **Agregado a «Qué falta en Mac»: la placa con video.** Con un video al lado, el proyector de la Mac
+  muestra sólo la tarjeta (falta el reproductor chico); la página de la transmisión sí lo pasa.
+  Antes no lo decía en ningún lado.
+- **Letras.** La nota de la tanda decía que Georgia no está en la Mac: sí viene con macOS. Segoe UI
+  pasa a Selawik y Consolas a Menlo (`FontSubstitutes`, lo de la 28l); el resto, igual. Las cajas
+  envuelven la letra (`MaxWidth` 1300 y `Wrap`, como WPF), así que un nombre largo no se corta.
+- **Control+clic.** En la Mac el menú de una fila se abre con `ContextRequested`, como en las otras
+  listas (Medios, Música, diapositivas). Si Avalonia no toma Control+clic como clic derecho, falta en
+  todas las listas a la vez: se prueba en la Mac real (pruebas-mac-beta, punto 24) y, si falta, va
+  una tanda chica para todas.
+- **Sin cambios:** la codificación y los saltos de línea de lo que tocó la tanda están bien (todos
+  LF en el repositorio, sin BOM nuevo ni letras rotas); `MacPending` y `MissingOnMac` dicen la
+  verdad (sólo se sumó la placa con video). `diapositivas-miniaturas` de Avalonia salió igual en las
+  corridas de esta revisión y sola sale siempre igual: lo que la cambiaba antes depende del orden de
+  las pruebas (las tarjetas recuerdan lo que ya dibujaron, `SlideThumbnail.Drawn`); no se tocó.
+- **Estado.** Build sin advertencias; Core 2432, Presentation 860, Desktop 1027 (+3 salteadas = 1030),
+  Ui 3, en verde en dos corridas completas (Desktop 6 min 40 s; ninguna prueba pasó de 10 min ni
+  quedó el proceso abierto). Banco de WPF: 121, iguales a las de la tanda y en las dos corridas.
+  Avalonia: 136, iguales en las dos corridas; contra la tanda sólo cambió `que-falta-en-mac` (la
+  línea nueva).
+- **Para las tandas que siguen:** diseñador de canciones y sermones, copias de seguridad, la
+  transmisión adentro del programa, la placa con video y, si la Mac real lo pide, Control+clic.

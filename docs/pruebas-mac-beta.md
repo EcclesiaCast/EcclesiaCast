@@ -316,9 +316,10 @@ video de 1080p y uno de 4K, y conexión a internet.
     - **Los ocho diseños:** en «Estilo» elegir cada uno (Foto y degradé, Bloques, Tarjeta con foto,
       Evento, Mensaje de hoy, Canción, Redes con QR, Elegante), escribir un nombre y un cargo y
       «Mostrar». Se ve igual en el proyector, en LIVE y en la multivista, con la letra de la
-      diapositiva escondida mientras la placa está y de vuelta al «Quitar». Mirar con ojo que las
-      letras entren en sus cajas: Segoe UI, Georgia y Consolas no están en la Mac y se ve otra
-      parecida, así que una línea larga puede medir distinto.
+      diapositiva escondida mientras la placa está y de vuelta al «Quitar» (probar también «Quitar»
+      enseguida de «Mostrar», mientras la placa todavía entra: la letra tiene que volver igual).
+      Mirar con ojo que las letras entren en sus cajas: Georgia viene con la Mac; Segoe UI no, y en
+      su lugar se ve Selawik, parecida, así que una línea larga puede medir un poco distinto.
     - **Foto o ícono:** con una imagen (🖼 «Elegir…») el diseño la lleva en su cuadrado o círculo;
       sin imagen, la figura o el ícono del estilo (libro, nota, cruz…).
     - **Etiqueta y QR:** con «Tarjeta con foto», «Mensaje de hoy» y «Redes con QR» aparece
@@ -330,11 +331,17 @@ video de 1080p y uno de 4K, y conexión a internet.
       está en pantalla vuelve a verse.
     - **Guardadas:** «Guardar» la deja en la lista (la nueva, arriba). ✏ la carga arriba (aparece
       «Editando…»); «Guardar» la cambia donde estaba. «Limpiar» vacía los campos y no toca las
-      guardadas. Arrastrar una placa sobre otra la pone en su lugar; clic derecho → Mostrar, Editar,
-      Subir, Bajar. Cerrar y abrir el programa: el orden se mantiene.
+      guardadas. Arrastrar una placa sobre otra la pone en su lugar (y un clic o un arrastre corto no
+      la muestran: sólo el doble clic); clic derecho → Mostrar, Editar, Subir, Bajar. **Probar
+      también Control+clic** sobre una placa: en la Mac es el clic derecho; anotar si el menú no
+      aparece (pasaría lo mismo en las demás listas). Cerrar y abrir el programa: el orden se mantiene.
     - **«Diseñar…»:** con un diseño listo elegido aparecen Diseño, Tamaño, 2.º y 3.er color, Ícono,
       Etiqueta, círculo, adornos y 2.ª letra; con «Clásica», las de la franja. El «Tamaño» agranda
-      toda la placa desde su esquina; la vista previa de la ventana se mueve con lo que se toca.
+      toda la placa desde su esquina; la vista previa de la ventana se mueve con lo que se toca. Con
+      «Tamaño» 200 y un nombre largo, el nombre pasa a otra línea y la placa no se sale de la pantalla
+      (a la izquierda, al centro y a la derecha).
+    - **Placa con video:** con un video corto en «Elegir…», el proyector muestra sólo la tarjeta (está
+      en «Qué falta en Mac»); la página de la transmisión sí pasa el video.
     - **Anotar** cualquier diferencia con Windows en los ocho diseños.
 
 ## 5. Conectar el proyector
