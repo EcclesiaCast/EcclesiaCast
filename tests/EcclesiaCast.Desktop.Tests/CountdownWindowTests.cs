@@ -131,7 +131,7 @@ public sealed class CountdownWindowTests
 
         Assert.True(current.IsChecked);
         Assert.False(stream.IsEnabled);
-        Assert.Equal("Uno de la biblioteca", window.FindControl<TextBlock>("BackdropLibraryText")!.Text);
+        Assert.Equal("Uno de la biblioteca", window.FindControl<RadioButton>("BackdropLibraryChoice")!.Content);
         Assert.Equal("Fondo: el que esté puesto", window.FindControl<TextBlock>("PreviewBackdropNote")!.Text);
 
         logo.IsChecked = true;
@@ -168,7 +168,7 @@ public sealed class CountdownWindowTests
             }
 
             Assert.NotNull(picture.Source);
-            Assert.Equal("De la biblioteca: fondo", window.FindControl<TextBlock>("BackdropLibraryText")!.Text);
+            Assert.Equal("De la biblioteca: fondo", window.FindControl<RadioButton>("BackdropLibraryChoice")!.Content);
             Assert.Equal(string.Empty, window.FindControl<TextBlock>("PreviewBackdropNote")!.Text);
 
             // Back to the one on the screen: the picture goes.

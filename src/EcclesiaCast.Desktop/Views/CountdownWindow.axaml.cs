@@ -10,6 +10,7 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
@@ -39,6 +40,8 @@ public sealed partial class CountdownWindow : Window
             MinutesBox.SelectAll();
         };
 
+        // No words, and a see-through screen: the preview is the black of its frame, as in WPF.
+        Preview.Slide = new SlideContent(string.Empty, Theme: new SlideTheme { TransparentBackground = true });
         BuildPresets();
         HeadingFontBox.SelectionChanged += (_, _) => FontChosen(HeadingFontBox, value => _countdown.HeadingFont = value);
         ClockFontBox.SelectionChanged += (_, _) => FontChosen(ClockFontBox, value => _countdown.ClockFont = value);

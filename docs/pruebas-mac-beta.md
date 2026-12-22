@@ -279,6 +279,33 @@ video de 1080p y uno de 4K, y conexión a internet.
       esconde antes de que la barra desaparezca. **Anotar** si algo queda cortado.
     - **Estilos de la transmisión → Transiciones → «Elegante»:** los segundos muestran 0,45 y
       siguen en 0,45 después de tocar otro campo y guardar (también en Windows).
+23. **Cuenta regresiva (tanda 28l):** Proyección → «Cuenta regresiva…» (o «⚙ Abrir la ventana…» de la
+    pestaña «Cuenta regresiva» de las herramientas).
+    - **La ventana:** a la derecha se ve cómo queda (cinco minutos quietos) y cambia al escribir el
+      texto de arriba, al tocar un estilo listo (Clásico, Grande, Elegante, Moderno, Neón, Sobrio) y al
+      cambiar la letra o el color (el cuadrado de color abre el selector). Cada letra de las listas
+      se ve en la vista previa; **anotar** si alguna de Windows (Bahnschrift, Georgia, Consolas) sale
+      cambiada en la Mac, que no las tiene todas.
+    - **En el proyector, LIVE y PREVIEW:** empezar una cuenta con «Moderno» (caja oscura y letra
+      en mayúsculas) y con «Elegante» (número fino): se ve igual en el proyector, en LIVE, en
+      PREVIEW, en la multivista y en el escenario. En la pestaña «Cuenta regresiva» de las
+      herramientas, la lista «Estilo» elige el estilo con el que arranca la cuenta que se empiece
+      desde ahí (los botones «5 min», «10 min»…).
+    - **Al llegar a cero:** probar con una cuenta de 1 minuto: «Poner el logo», «Ir a negro», «Poner un
+      video» (elegir uno con «Elegir…»), «Poner un fondo» y «Poner un anuncio». Al llegar a cero la
+      cuenta se va y sale lo elegido, una sola vez. Sumar 30 segundos antes del cero: sale al
+      llegar al cero nuevo. «Poner un video» sin elegir uno abre la lista sola; cerrarla sin elegir no
+      deja nada puesto.
+    - **Dónde sale:** «Sólo en la transmisión» no la muestra en el proyector (pero sí en OBS o
+      vMix); «En la pantalla principal y en la transmisión» la muestra en las dos. La casilla
+      «En la transmisión, también con el fondo» sólo se puede tocar si sale en la transmisión.
+    - **Fondo:** «El logo» pone el logo atrás; «Uno de la biblioteca» abre la lista, y la imagen o el
+      video elegido se ve atrás en la vista previa. Si se cierra la lista sin elegir, vuelve a «El
+      fondo que esté puesto».
+    - **Cambiar sin reiniciar:** con una cuenta corriendo, abrir la ventana, cambiar el texto y el
+      estilo y apretar «Cambiar sin reiniciar»: el tiempo sigue donde estaba (no vuelve a empezar) y
+      lo nuevo se ve enseguida. Con la cuenta en pausa, sigue en pausa.
+    - **Anotar** cualquier cosa que se vea distinta de Windows en la ventana o en la pantalla.
 
 ## 5. Conectar el proyector
 
@@ -348,7 +375,7 @@ proyectar un PowerPoint sin pasar a PDF, el panel web y 🖼 Imágenes, capturar
 ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
 buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
 canción, el corrector, y lo que llegó a Windows en la 1.6 (el diseñador de
-sermones y sus formatos nuevos, la celda de la transmisión en la multivista, los
-estilos de la cuenta regresiva, «Ver cómo queda» en «Estilos de la transmisión», lo nuevo de las placas,
+sermones y sus formatos nuevos, la celda de la transmisión en la multivista,
+«Ver cómo queda» en «Estilos de la transmisión», lo nuevo de las placas,
 las miniaturas tal como salen y el marco de las cajas del escenario, restaurar en parte y guardar con
 archivos).

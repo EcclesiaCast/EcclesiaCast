@@ -1089,8 +1089,8 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - Diseñador de canciones y sermones: formatos de sermón, versículos, diseño del sermón,
   lista de diapositivas, galería de looks (`SongDesignerWindow.*`, `SermonDesignWindow`,
   `LookGalleryWindow`). **G** (el más grande: unas 1.500 líneas).
-- Cuenta regresiva: estilos, qué pasa en cero, fondo propio, «Cambiar sin reiniciar»
-  (`CountdownWindow`, `CountdownViewModel`). **G**
+- ~~Cuenta regresiva: estilos, qué pasa en cero, fondo propio, «Cambiar sin reiniciar»
+  (`CountdownWindow`, `CountdownViewModel`)~~ (tanda 28l, abajo).
 - ~~Estilos de la transmisión: transiciones por capa, presets, «Ver cómo queda», capa de
   sermones (`BroadcastStyleWindow`, `BroadcastStyleViewModel`)~~ (tanda 28g, abajo; queda sólo
   «Ver cómo queda», que necesita la vista previa que la Mac no tiene).
@@ -1731,3 +1731,51 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
   salteadas), Ui 3, todo en verde.
 - **Para lo que sigue:** cuenta regresiva (estilos), placas nuevas, diseñador de canciones y
   sermones, copias de seguridad, y la transmisión (lo que queda en «Qué falta en Mac»).
+
+**Tanda 28l (22/12/2026), la cuenta regresiva igual que en Windows:**
+
+- **Inventario.** La lógica ya era común: `Countdown`, `CountdownStyle`, `CountdownEnd`, y en
+  `MainViewModel` guardar y leer lo elegido, el fondo, la acción en cero, «Cambiar sin reiniciar»
+  (`KeepTime`) y la barra de pausa; la página de la transmisión (`OutputPage`) ya dibujaba el estilo y
+  el fondo. Lo que faltaba era sólo de la Mac: (1) `SlideView` no aplicaba el estilo, (2) la ventana
+  no ofrecía qué pasa en cero ni dónde sale, (3) tampoco el fondo propio, (4) ni «Cambiar sin
+  reiniciar», (5) la pestaña de las herramientas no tenía la lista «Estilo» (su lista ya estaba en
+  `MainViewModel.PanelCountdownStyles`). Nada más: lo demás de la cuenta (pausa, sumar tiempo,
+  casilla 📡, escenario) ya era igual.
+- **Estilos.** Las medidas (72 y 260 de alto, 150 para las palabras de cierre, el resplandor, la caja
+  oscura `#B80C1018` con su relleno, el tamaño del número por el `ClockScale`, las mayúsculas) están
+  ahora en `Core/Presentation/CountdownLook.cs`; `SlideView` de la Mac las usa (también el
+  `Border` `CountdownPanel` nuevo del AXAML). Como salida, LIVE, PREVIEW, multivista y escenario son
+  el mismo `ProjectedView`/`SlideView`, salen todos con el estilo; con la cuenta corriendo, cambiar
+  el estilo la redibuja en el lugar, sin aparecer de nuevo (como WPF). WPF no se tocó: una prueba
+  (`CountdownParityTests`) lee `SlideView.xaml(.cs)` y `CountdownWindow.xaml(.cs)` de WPF y compara
+  medidas, colores, pesos, mayúsculas, la caja, los estilos listos y sus miniaturas, las opciones de
+  cero, los textos y las reglas del fondo.
+- **La ventana.** `CountdownWindow` de la Mac es la de WPF (900 de ancho, dos columnas, mismos textos
+  en `Textos.resx` como `Cuenta.Ventana.*`). La vista previa **no es una réplica**: es el mismo
+  `SlideView` de la salida con cinco minutos congelados (`PausedLeft`), así que no puede
+  diferir del proyector. Toda la decisión salió de la ventana a `CountdownViewModel` (compartido):
+  estilo, tipografías y colores, lugar, acción en cero y su medio, fondo y su medio, la casilla de la
+  transmisión y `Keep()`. La biblioteca para elegir sale como `MenuRow` (`MainWindow.MenuOf`).
+- **Distinto de WPF, a propósito.** (a) Las filas de la lista de «Elegir…» no llevan la miniatura de
+  cada imagen (WPF las pone en el menú); la Mac usa el mismo menú de filas que el resto de sus menús.
+  La vista previa sí muestra la imagen o el video elegido. (b) El campo de la tipografía es una lista
+  editable de las fuentes de la Mac: las de Windows que no existen (Bahnschrift, Georgia, Consolas) se
+  ven con la que las reemplaza. (c) La vista previa de la ventana de Windows pinta sobre negro; la de
+  la Mac también (una diapositiva sin letra y transparente).
+- **Pruebas.** `CountdownViewModelTests` (+28) y `CountdownKeepTimeTests` en Presentation
+  (incluida la que prueba con el `MainViewModel` entero que «Cambiar sin reiniciar» deja el mismo
+  `EndsAt`, o la pausa, con las palabras y el estilo nuevos), `CountdownLook` en Core,
+  `CountdownStyleScreenTests`, `CountdownWindowTests` y `CountdownParityTests` en Desktop. Ninguna
+  depende del reloj de la compu: la cuenta se fija con `PausedLeft`, un reloj inyectado al modelo o
+  el momento exacto de la prueba.
+- **Muestras.** Nuevas en los dos bancos: `cuenta-regresiva-moderno`, `-elegante` y
+  `-logo-y-negro` (la ventana) y `salida-cuenta-regresiva-estilos` (la salida con los seis estilos y
+  las palabras de cierre, hora congelada: `tests/pantallas-de-muestra/CountdownSamples.cs`, la
+  compilan los dos). En WPF, `cuenta-regresiva` y `-en-marcha` pasaron de dibujarse a 520 de ancho a
+  900, que es el real de su ventana (antes salían apretadas); ninguna otra muestra de WPF cambia.
+  `escenario-marcos` de WPF cambia entre dos corridas sin tocar nada (lleva el reloj real en una
+  caja): ya era así antes de esta tanda.
+- **Archivos.** `MissingOnMac` ya no tiene «Cuenta» (ni sus dos textos), `MacPending` ya no tiene
+  «Estilo», «Estilo de la cuenta regresiva» ni «La ventana completa…»; la ayuda del botón «⚙ Abrir la
+  ventana…» de la pestaña dice lo mismo que en WPF. `pruebas-mac-beta.md` punto 23 y su sección 9.

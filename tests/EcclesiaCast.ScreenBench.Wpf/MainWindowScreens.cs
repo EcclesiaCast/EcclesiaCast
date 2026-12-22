@@ -93,6 +93,37 @@ internal static class MainWindowScreens
         yield return ("diapositivas-miniaturas", Thumbnails, ThumbnailsWidth);
         // The boxes of the stage screen with their frames and fills, at half size.
         yield return ("escenario-marcos", StageFrames, 960);
+        // Batch 28l: the countdown of the main screen in each ready style, with the time frozen.
+        yield return ("salida-cuenta-regresiva-estilos", CountdownScreens, CountdownScreensWidth);
+    }
+
+    /// <summary>The width of the sample of the countdown: four screens with 2 around each.</summary>
+    private const double CountdownScreensWidth = CountdownSamples.Columns * (CountdownSamples.CellWidth + 4);
+
+    private static FrameworkElement CountdownScreens()
+    {
+        var panel = new WrapPanel { Width = CountdownScreensWidth, Background = Brushes.Black };
+        foreach (var (_, countdown) in CountdownSamples.Screens())
+        {
+            // The slide view of the output window, with nothing else on it.
+            var view = new EcclesiaCast.App.Controls.SlideView
+            {
+                Width = CountdownSamples.CellWidth,
+                Height = CountdownSamples.CellHeight,
+                AnimateTransitions = false,
+                Countdown = countdown,
+            };
+            panel.Children.Add(new Border
+            {
+                Margin = new Thickness(2),
+                Width = CountdownSamples.CellWidth,
+                Height = CountdownSamples.CellHeight,
+                Background = Brushes.Black,
+                Child = view,
+            });
+        }
+
+        return panel;
     }
 
     private static FrameworkElement StageFrames()

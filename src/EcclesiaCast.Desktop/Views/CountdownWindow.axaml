@@ -175,10 +175,9 @@
                     <Button Name="ChooseBackdropButton" DockPanel.Dock="Right" Content="{t:T Cuenta.Ventana.Elegir}"
                             Theme="{StaticResource DarkButton}" Padding="12,4" Click="ChooseBackdrop_Click"
                             ToolTip.Tip="{t:T Cuenta.Ventana.ElegirAyuda}"/>
-                    <RadioButton Name="BackdropLibraryChoice" GroupName="Fondo" IsChecked="{Binding BackdropLibrary}" Foreground="White">
-                        <TextBlock Name="BackdropLibraryText" Text="{Binding BackdropText}" Foreground="White"
-                                   TextTrimming="CharacterEllipsis" MaxWidth="330"/>
-                    </RadioButton>
+                    <RadioButton Name="BackdropLibraryChoice" GroupName="Fondo" IsChecked="{Binding BackdropLibrary}" Foreground="White"
+                                 Content="{Binding BackdropText}" MaxWidth="330" HorizontalAlignment="Left"
+                                 TextBlock.TextTrimming="CharacterEllipsis"/>
                 </DockPanel>
                 <CheckBox Name="StreamBackdropBox" IsChecked="{Binding StreamBackdrop}" IsEnabled="{Binding StreamBackdropEnabled}"
                           Content="{t:T Cuenta.Ventana.Fondo.EnLaTransmision}" Foreground="White" FontSize="13"

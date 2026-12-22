@@ -23,6 +23,17 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   esconde el volumen y deja todo en una fila, como en Windows. Bajo LIVE quedan siempre en su
   lugar, apagados sin video (el recuadro ya no cambia de tamaño al pasar a la Biblia), y el volumen,
   que también es el de la música, se puede mover sin video. El «%» se esconde si no entra.
+- En Mac, la cuenta regresiva queda igual que en Windows. Sus estilos (Clásico, Grande, Elegante,
+  Moderno, Neón, Sobrio, o la letra y el color que se elijan) se ven en el proyector, en LIVE y
+  PREVIEW, en la multivista y en el escenario: la letra, los colores, el resplandor, la caja
+  oscura, el tamaño del número y el texto de arriba en mayúsculas. La ventana de la cuenta es la
+  completa: vista previa que se mueve con lo que se toca, estilos listos, letra y color, qué pasa al
+  llegar a cero (un video, un fondo, un anuncio, el logo o la pantalla negra, con la lista de la
+  biblioteca para elegir), dónde sale (la pantalla, la transmisión o las dos) y el fondo propio (el
+  que esté puesto, el logo o una imagen o un video de la biblioteca, y si la transmisión lo lleva).
+  Con una cuenta corriendo, «Cambiar sin reiniciar» le pone los textos, el estilo, el fondo y el
+  lugar nuevos y sigue con su tiempo. La pestaña «Cuenta regresiva» de las herramientas tiene la
+  lista «Estilo». «Qué falta en Mac» ya no nombra la cuenta regresiva.
 - En Windows y en Mac, los segundos de entrada, cambio y salida de «Estilos de la transmisión»
   muestran dos decimales: el 0,45 que trae «Elegante» ya no se guarda como 0,4 al tocar otro campo.
 
