@@ -109,7 +109,7 @@
                                    ToolTip.Tip="{t:T Transmision.Estilos.EntradaAyuda}"/>
                         <ComboBox Name="EnterEffect" Grid.Column="1" FontSize="12" Margin="0,3,8,3" HorizontalAlignment="Stretch"
                                   SelectionChanged="Effect_Changed"/>
-                        <controls:NumericField Name="EnterSeconds" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                        <controls:NumericField Name="EnterSeconds" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="2"
                                                ValueChanged="Seconds_Changed"/>
                         <TextBlock Grid.Column="3" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="field"/>
 
@@ -117,7 +117,7 @@
                                    ToolTip.Tip="{t:T Transmision.Estilos.CambioAyuda}"/>
                         <ComboBox Name="ChangeEffect" Grid.Row="1" Grid.Column="1" FontSize="12" Margin="0,3,8,3" HorizontalAlignment="Stretch"
                                   SelectionChanged="Effect_Changed"/>
-                        <controls:NumericField Name="ChangeSeconds" Grid.Row="1" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                        <controls:NumericField Name="ChangeSeconds" Grid.Row="1" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="2"
                                                ValueChanged="Seconds_Changed"/>
                         <TextBlock Grid.Row="1" Grid.Column="3" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="field"/>
 
@@ -125,7 +125,7 @@
                                    ToolTip.Tip="{t:T Transmision.Estilos.SalidaAyuda}"/>
                         <ComboBox Name="ExitEffect" Grid.Row="2" Grid.Column="1" FontSize="12" Margin="0,3,8,3" HorizontalAlignment="Stretch"
                                   SelectionChanged="Effect_Changed"/>
-                        <controls:NumericField Name="ExitSeconds" Grid.Row="2" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                        <controls:NumericField Name="ExitSeconds" Grid.Row="2" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="2"
                                                ValueChanged="Seconds_Changed"/>
                         <TextBlock Grid.Row="2" Grid.Column="3" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="field"/>
                     </Grid>

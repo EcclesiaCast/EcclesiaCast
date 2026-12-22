@@ -387,6 +387,49 @@ public sealed partial class DialogKeyTests
         window.Close();
     }
 
+    /// <summary>
+    /// «Elegante» changes in 0,45 s: with the fields at one decimal, loading it rounded it to 0,4
+    /// and the next change of another field wrote that down (batch 28k, in WPF too).
+    /// </summary>
+    [AvaloniaFact]
+    public void A_ready_made_set_keeps_its_hundredths_when_another_field_changes()
+    {
+        using var sample = new StylesSample();
+        var (window, viewModel) = sample.Make();
+        Open(window);
+        var panel = Named<UniformGrid>(window, "TransitionPresetPanel");
+        var elegant = panel.Children.OfType<RadioButton>().First(b => (string)b.Content! == "Elegante");
+        elegant.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        Assert.Equal(0.45, Named<Controls.NumericField>(window, "ChangeSeconds").Value);
+
+        // Another field changes: the one with hundredths is read again.
+        Named<Controls.NumericField>(window, "ExitSeconds").Value = 1;
+
+        Assert.Equal(0.45, viewModel.CurrentMoves.Change.Seconds);
+        Assert.Equal(1, viewModel.CurrentMoves.Exit.Seconds);
+        window.Close();
+    }
+
+    /// <summary>Every time of the ready-made sets fits the two decimals the fields show, in WPF and here.</summary>
+    [Fact]
+    public void The_seconds_fields_show_the_hundredths_the_ready_made_sets_use()
+    {
+        foreach (var preset in BroadcastTransitionPresets.All)
+            foreach (var move in new[] { preset.Moves.Enter, preset.Moves.Change, preset.Moves.Exit })
+                Assert.Equal(Math.Round(move.Seconds, 2), move.Seconds);
+
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (root is not null && !File.Exists(Path.Combine(root.FullName, "EcclesiaCast.slnx")))
+            root = root.Parent;
+        var wpf = File.ReadAllText(Path.Combine(root!.FullName, "src", "EcclesiaCast.App", "Views", "BroadcastStyleWindow.xaml"));
+        var mac = File.ReadAllText(Path.Combine(root.FullName, "src", "EcclesiaCast.Desktop", "Views", "BroadcastStyleWindow.axaml"));
+        foreach (var name in new[] { "EnterSeconds", "ChangeSeconds", "ExitSeconds" })
+        {
+            Assert.Matches($"NumericField (x:)?Name=\"{name}\"[^>]*Decimals=\"2\"", wpf);
+            Assert.Matches($"NumericField (x:)?Name=\"{name}\"[^>]*Decimals=\"2\"", mac);
+        }
+    }
+
     [AvaloniaFact]
     public void Transitions_are_saved_with_the_styles_and_the_factory_button_follows_the_open_part()
     {

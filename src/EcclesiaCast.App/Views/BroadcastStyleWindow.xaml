@@ -126,7 +126,7 @@
                                    ToolTip="Cuando aparece letra donde no había"/>
                         <ComboBox x:Name="EnterEffect" Grid.Column="1" FontSize="12" Margin="0,3,8,3"
                                   SelectionChanged="Transition_Changed"/>
-                        <controls:NumericField x:Name="EnterSeconds" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                        <controls:NumericField x:Name="EnterSeconds" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="2"
                                                ValueChanged="Transition_Changed"/>
                         <TextBlock Grid.Column="3" Text="s" Margin="6,0,0,0" Style="{StaticResource FieldLabel}"/>
 
@@ -134,7 +134,7 @@
                                    ToolTip="De un versículo, una estrofa o un texto al siguiente"/>
                         <ComboBox x:Name="ChangeEffect" Grid.Row="1" Grid.Column="1" FontSize="12" Margin="0,3,8,3"
                                   SelectionChanged="Transition_Changed"/>
-                        <controls:NumericField x:Name="ChangeSeconds" Grid.Row="1" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                        <controls:NumericField x:Name="ChangeSeconds" Grid.Row="1" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="2"
                                                ValueChanged="Transition_Changed"/>
                         <TextBlock Grid.Row="1" Grid.Column="3" Text="s" Margin="6,0,0,0" Style="{StaticResource FieldLabel}"/>
 
@@ -142,7 +142,7 @@
                                    ToolTip="Cuando la letra se va y no viene otra (Clear, Black, Logo, una imagen)"/>
                         <ComboBox x:Name="ExitEffect" Grid.Row="2" Grid.Column="1" FontSize="12" Margin="0,3,8,3"
                                   SelectionChanged="Transition_Changed"/>
-                        <controls:NumericField x:Name="ExitSeconds" Grid.Row="2" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                        <controls:NumericField x:Name="ExitSeconds" Grid.Row="2" Grid.Column="2" Minimum="0" Maximum="5" Step="0.1" Decimals="2"
                                                ValueChanged="Transition_Changed"/>
                         <TextBlock Grid.Row="2" Grid.Column="3" Text="s" Margin="6,0,0,0" Style="{StaticResource FieldLabel}"/>
                     </Grid>
