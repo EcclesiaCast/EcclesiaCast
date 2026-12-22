@@ -34,6 +34,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   Con una cuenta corriendo, «Cambiar sin reiniciar» le pone los textos, el estilo, el fondo y el
   lugar nuevos y sigue con su tiempo. La pestaña «Cuenta regresiva» de las herramientas tiene la
   lista «Estilo». «Qué falta en Mac» ya no nombra la cuenta regresiva.
+- En Mac, el estilo «Grande» de la cuenta regresiva se dibuja con Helvetica Neue (la Mac no tiene
+  Bahnschrift): todas sus cifras miden lo mismo, así que el número no se corre cada segundo.
 - En Windows y en Mac, los segundos de entrada, cambio y salida de «Estilos de la transmisión»
   muestran dos decimales: el 0,45 que trae «Elegante» ya no se guarda como 0,4 al tocar otro campo.
 

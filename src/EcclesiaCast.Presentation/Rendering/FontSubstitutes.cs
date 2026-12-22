@@ -30,6 +30,11 @@ public static class FontSubstitutes
         if (name.Equals("Consolas", StringComparison.OrdinalIgnoreCase)
             || name.StartsWith("Cascadia", StringComparison.OrdinalIgnoreCase))
             return system == PlatformSystem.Mac ? "Menlo" : "Consolas";
+        // The «Grande» countdown's font. A Mac lacks it, and its own system font
+        // draws digits of different widths: the number would shift every second.
+        // Helvetica Neue comes with every Mac, has the light face and equal digits.
+        if (name.Equals("Bahnschrift", StringComparison.OrdinalIgnoreCase) && system == PlatformSystem.Mac)
+            return "Helvetica Neue"; // no se traduce
         return null;
     }
 

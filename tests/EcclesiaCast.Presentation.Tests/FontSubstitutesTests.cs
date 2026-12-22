@@ -36,6 +36,15 @@ public class FontSubstitutesTests
     }
 
     [Fact]
+    public void Bahnschrift_is_helvetica_neue_on_a_mac_and_itself_on_windows()
+    {
+        // The «Grande» countdown: a stand-in with digits of one width, so the number does not shift each second.
+        Assert.Equal("Helvetica Neue", FontSubstitutes.Resolve("Bahnschrift", PlatformSystem.Mac, Installed("Helvetica Neue")));
+        Assert.Equal("Bahnschrift", FontSubstitutes.Resolve("Bahnschrift", PlatformSystem.Windows, Installed("Bahnschrift")));
+        Assert.Null(FontSubstitutes.For("Bahnschrift", PlatformSystem.Windows));
+    }
+
+    [Fact]
     public void A_missing_font_without_a_stand_in_is_left_to_the_system()
     {
         Assert.Equal("Papyrus", FontSubstitutes.Resolve("Papyrus", PlatformSystem.Mac, Installed()));
