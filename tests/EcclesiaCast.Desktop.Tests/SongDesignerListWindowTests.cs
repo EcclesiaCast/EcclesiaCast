@@ -50,6 +50,31 @@ public sealed class SongDesignerListWindowTests
         window.Close();
     }
 
+    /// <summary>
+    /// Holding Supr deletes one slide (WPF's IsRepeat), but letting it go away
+    /// from the list must not leave the next press doing nothing.
+    /// </summary>
+    [AvaloniaFact]
+    public void Supr_let_go_outside_the_list_does_not_stop_the_next_one()
+    {
+        var (window, vm, _) = Open(select: 1);
+        ItemAt(window, 1).Focus();
+
+        window.KeyPressQwerty(PhysicalKey.Delete, RawInputModifiers.None);
+        window.KeyPressQwerty(PhysicalKey.Delete, RawInputModifiers.None); // held: no second slide goes
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(3, vm.SlideCount);
+
+        Assert.True(Named<TextBox>(window, "ColorBox").Focus());
+        window.KeyReleaseQwerty(PhysicalKey.Delete, RawInputModifiers.None);
+        Dispatcher.UIThread.RunJobs();
+
+        ItemAt(window, 1).Focus();
+        Press(window, PhysicalKey.Delete);
+        Assert.Equal(2, vm.SlideCount);
+        window.Close();
+    }
+
     [AvaloniaFact]
     public void On_a_Mac_command_and_the_big_borrar_key_delete_the_slide_and_borrar_alone_does_not()
     {
@@ -110,8 +135,14 @@ public sealed class SongDesignerListWindowTests
         onMac.Close();
     }
 
+    /// <summary>
+    /// The menu comes only from the right click (ContextRequested), as in the
+    /// other lists of the Mac: the list does not read Control + click by
+    /// itself, so on a Mac that already takes it for the right click the menu
+    /// never opens twice (rev-28n-bis).
+    /// </summary>
     [AvaloniaFact]
-    public void On_a_Mac_control_click_opens_the_menu_too_without_dragging_or_changing_anything_else()
+    public void On_a_Mac_the_menu_comes_only_from_the_right_click_as_in_the_other_lists()
     {
         using var mac = CommandKey.Simulate(KeyModifiers.Meta);
         var (window, vm, _) = Open(select: 0);
@@ -119,8 +150,10 @@ public sealed class SongDesignerListWindowTests
 
         TestMouse.Click(window, at, MouseButton.Left, RawInputModifiers.Control);
         Dispatcher.UIThread.RunJobs();
+        Assert.Null(window.ListMenu);
 
-        Assert.NotNull(window.ListMenu);
+        TestMouse.Click(window, at, MouseButton.Right);
+        Dispatcher.UIThread.RunJobs();
         Assert.True(window.ListMenu!.IsOpen);
         Assert.Equal(4, vm.SlideCount);
         window.Close();

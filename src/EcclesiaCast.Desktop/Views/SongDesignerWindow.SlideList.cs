@@ -40,7 +40,11 @@ public sealed partial class SongDesignerWindow
     {
         // On the way down, as the keys of WPF's PreviewKeyDown.
         SlidesList.AddHandler(KeyDownEvent, SlidesList_KeyDown, RoutingStrategies.Tunnel);
-        SlidesList.AddHandler(KeyUpEvent, (_, _) => _removeDown = false, RoutingStrategies.Tunnel);
+        // Let go anywhere in the window (the keyboard may have left the list,
+        // as when the last slide went) or with the window left behind: the
+        // next Supr deletes again.
+        AddHandler(KeyUpEvent, (_, _) => _removeDown = false, RoutingStrategies.Tunnel, handledEventsToo: true);
+        Deactivated += (_, _) => _removeDown = false;
         SlidesList.AddHandler(ContextRequestedEvent, SlidesList_ContextRequested);
         SlidesList.AddHandler(PointerPressedEvent, SlidesList_PointerPressed, RoutingStrategies.Tunnel,
             handledEventsToo: true);
@@ -70,6 +74,12 @@ public sealed partial class SongDesignerWindow
         DeleteSlide(Selected);
     }
 
+    /// <summary>
+    /// The right click, as in the other lists of the Mac (Medios, Música, the
+    /// slides): Control + click comes here too when Avalonia takes it for the
+    /// right click; that is tried on a real Mac (pruebas-mac-beta, punto 25)
+    /// and, if it does not, it goes to every list at once.
+    /// </summary>
     private void SlidesList_ContextRequested(object? sender, ContextRequestedEventArgs e)
     {
         if (ItemAt(e.Source) is not { } item)
@@ -189,17 +199,6 @@ public sealed partial class SongDesignerWindow
     private void SlidesList_PointerPressed(object? sender, PointerPressedEventArgs e)
     {
         _pressed = null;
-
-        // Control + click on a Mac is the right click: the menu (no drag, no selection change by itself).
-        if (CommandKey.IsMac && e.GetCurrentPoint(SlidesList).Properties.IsLeftButtonPressed
-            && e.KeyModifiers.HasFlag(KeyModifiers.Control) && !e.KeyModifiers.HasFlag(KeyModifiers.Meta)
-            && ItemAt(e.Source) is { } clicked)
-        {
-            e.Handled = true;
-            OpenListMenu(clicked);
-            return;
-        }
-
         if (_editing || !e.GetCurrentPoint(SlidesList).Properties.IsLeftButtonPressed
             || ItemAt(e.Source) is not { } item)
             return;
@@ -247,7 +246,9 @@ public sealed partial class SongDesignerWindow
         // Near the top or bottom edge the list scrolls, to carry a slide out of sight.
         if (SlidesList.FindDescendantOfType<ScrollViewer>() is { } scroll)
         {
-            var step = SlideGestures.EdgeScroll(e.GetPosition(SlidesList).Y, SlidesList.Bounds.Height);
+            // WPF's designer list (30 and 10), not the slide grid's (36 and 12).
+            var step = SlideGestures.EdgeScroll(e.GetPosition(SlidesList).Y, SlidesList.Bounds.Height,
+                SlideGestures.DesignerListScrollEdge, SlideGestures.DesignerListScrollStep);
             if (step != 0)
                 scroll.Offset = scroll.Offset.WithY(Math.Max(0, scroll.Offset.Y + step));
         }

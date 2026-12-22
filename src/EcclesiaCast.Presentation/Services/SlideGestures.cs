@@ -56,7 +56,17 @@ public static class SlideGestures
     /// place that is not in sight: up (below zero), down, or nothing.
     /// </summary>
     public static double EdgeScroll(double pointerY, double height) =>
-        pointerY < ScrollEdge ? -ScrollStep
-        : pointerY > height - ScrollEdge ? ScrollStep
+        EdgeScroll(pointerY, height, ScrollEdge, ScrollStep);
+
+    /// <summary>The slide list of the song designer: WPF's starts closer to the edge and goes slower.</summary>
+    public const double DesignerListScrollEdge = 30;
+
+    /// <summary>How far the designer's slide list scrolls at each move of the pointer near its edge.</summary>
+    public const double DesignerListScrollStep = 10;
+
+    /// <summary>The same with another edge and step: <see cref="DesignerListScrollEdge"/> and its step for the designer's list.</summary>
+    public static double EdgeScroll(double pointerY, double height, double edge, double step) =>
+        pointerY < edge ? -step
+        : pointerY > height - edge ? step
         : 0;
 }

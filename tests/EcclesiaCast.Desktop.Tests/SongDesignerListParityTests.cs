@@ -113,6 +113,15 @@ public sealed class SongDesignerListParityTests
         Assert.Contains("SlidePlaces.MoveTarget(_working.Count, drag.From, gap.Index)", List, StringComparison.Ordinal);
         Assert.Contains("SlidePlaces.MoveTarget(_thumbs.Count, drag.From, gap.Index)", MacList, StringComparison.Ordinal);
         Assert.Contains("Pen _pen = new(brush, 3);", List, StringComparison.Ordinal);
+
+        // Near the edge the list scrolls as WPF's designer list (30 from the edge, 10 a move), not as the slide grid.
+        Assert.Contains("const double edge = 30;", List, StringComparison.Ordinal);
+        Assert.Contains("scroll.VerticalOffset - 10", List, StringComparison.Ordinal);
+        Assert.Contains("scroll.VerticalOffset + 10", List, StringComparison.Ordinal);
+        Assert.Contains("SlideGestures.DesignerListScrollEdge, SlideGestures.DesignerListScrollStep", MacList, StringComparison.Ordinal);
+        Assert.Equal(-10, SlideGestures.EdgeScroll(29, 400, SlideGestures.DesignerListScrollEdge, SlideGestures.DesignerListScrollStep));
+        Assert.Equal(0, SlideGestures.EdgeScroll(31, 400, SlideGestures.DesignerListScrollEdge, SlideGestures.DesignerListScrollStep));
+        Assert.Equal(10, SlideGestures.EdgeScroll(371, 400, SlideGestures.DesignerListScrollEdge, SlideGestures.DesignerListScrollStep));
         Assert.Equal(3, PlaylistGestures.DropLineHeight);
     }
 
