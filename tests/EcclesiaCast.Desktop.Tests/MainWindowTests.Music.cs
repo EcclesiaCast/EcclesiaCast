@@ -166,10 +166,7 @@ public sealed partial class MainWindowTests
         var at = Middle(open, RowOf(list, 0));
         open.Vm.StatusText = string.Empty;
 
-        open.Window.MouseDown(at, MouseButton.Left);
-        open.Window.MouseUp(at, MouseButton.Left);
-        open.Window.MouseDown(at, MouseButton.Left);
-        open.Window.MouseUp(at, MouseButton.Left);
+        TestMouse.DoubleClick(open.Window, at);
         Dispatcher.UIThread.RunJobs();
 
         Assert.Contains("no se puede reproducir", open.Vm.StatusText);

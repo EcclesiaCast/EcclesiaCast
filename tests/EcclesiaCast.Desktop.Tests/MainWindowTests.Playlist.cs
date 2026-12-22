@@ -66,7 +66,7 @@ public sealed partial class MainWindowTests
         // Only opened: the song is still on the screen.
         Assert.StartsWith("Señor", open.Vm.Projection.Slide?.MainText);
 
-        Click(open, RowOf(PlaylistList(open), 1));
+        ClickAgain(open, RowOf(PlaylistList(open), 1));
         Assert.Contains("Porque de tal manera", open.Vm.Projection.Slide?.MainText);
     }
 

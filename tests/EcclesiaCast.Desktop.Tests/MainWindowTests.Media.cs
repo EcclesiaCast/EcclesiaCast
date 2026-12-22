@@ -83,11 +83,7 @@ public sealed partial class MainWindowTests
         // The double click, with the mouse on the border itself.
         ScreenBenchTests.Settle();
         var at = border.TranslatePoint(new Point(border.Bounds.Width / 2, border.Bounds.Height / 2), open.Window)!.Value;
-        for (var click = 0; click < 2; click++)
-        {
-            open.Window.MouseDown(at, MouseButton.Left);
-            open.Window.MouseUp(at, MouseButton.Left);
-        }
+        TestMouse.DoubleClick(open.Window, at);
         Dispatcher.UIThread.RunJobs();
         Assert.Equal(118, tabs.Width);
         Assert.Equal(string.Empty, open.Settings.Get("layout.media.tabs.width"));

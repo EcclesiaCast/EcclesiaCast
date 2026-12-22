@@ -273,8 +273,7 @@ public sealed partial class MainWindowTests
 
         var root = TopLevel.GetTopLevel(row)!;
         var at = row.TranslatePoint(new Point(row.Bounds.Width / 2, row.Bounds.Height / 2), root)!.Value;
-        root.MouseDown(at, MouseButton.Left);
-        root.MouseUp(at, MouseButton.Left);
+        TestMouse.Click(root, at);
         Dispatcher.UIThread.RunJobs();
         Assert.Equal(entry.BookNumber, open.Vm.SelectedBibleBook!.Number);
         // The chapter is in the grid with its verse marked, not on the air.
@@ -282,8 +281,8 @@ public sealed partial class MainWindowTests
         Assert.Equal($"{entry.Chapter}:{entry.VerseStart}", open.Vm.Slides[open.Vm.PreviewSlideIndex].Label);
         Assert.True(popup.IsOpen);
 
-        root.MouseDown(at, MouseButton.Left);
-        root.MouseUp(at, MouseButton.Left);
+        // The second press of a double click, however long the asserts above took.
+        TestMouse.ClickAgain(root, at);
         Dispatcher.UIThread.RunJobs();
         Assert.False(popup.IsOpen);
         Assert.Equal($"{entry.Chapter}:{entry.VerseStart}", LiveLabel(open));

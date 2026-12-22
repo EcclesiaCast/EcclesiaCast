@@ -15,15 +15,21 @@ namespace EcclesiaCast.Desktop.Tests;
 /// <summary>«Ver antes de proyectar», pressed with a mouse and keys in memory.</summary>
 public sealed partial class MainWindowTests
 {
-    private static void ClickOn(OpenWindow open, Control control, int times = 1)
+    /// <summary>
+    /// A click (or a double click with <paramref name="times"/> 2); with
+    /// <paramref name="again"/>, the second press of a double click whose first
+    /// was the previous click, at its same instant (<see cref="TestMouse"/>).
+    /// </summary>
+    private static void ClickOn(OpenWindow open, Control control, int times = 1, bool again = false)
     {
         ScreenBenchTests.Settle();
         var at = control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), open.Window)!.Value;
-        for (var i = 0; i < times; i++)
-        {
-            open.Window.MouseDown(at, MouseButton.Left);
-            open.Window.MouseUp(at, MouseButton.Left);
-        }
+        if (again)
+            TestMouse.ClickAgain(open.Window, at);
+        else if (times == 2)
+            TestMouse.DoubleClick(open.Window, at);
+        else
+            TestMouse.Click(open.Window, at);
         ScreenBenchTests.Settle();
     }
 
@@ -79,7 +85,7 @@ public sealed partial class MainWindowTests
         Assert.True(open.Named<Border>("PreviewChosenBand").IsEffectivelyVisible);
 
         // Right after the first click on the same spot: this one is the second of a double click.
-        ClickOn(open, MediaCardOf(open, waiting.Name));
+        ClickOn(open, MediaCardOf(open, waiting.Name), again: true);
         Assert.False(vm.HasPreviewChosenMedia);
         Assert.Equal(waiting.Id, vm.LiveMediaId);
     }
@@ -196,7 +202,7 @@ public sealed partial class MainWindowTests
         Assert.False(marked.IsLive);
 
         // Right after the first click on the same spot: the second of a double click.
-        ClickOn(open, verse);
+        ClickOn(open, verse, again: true);
         Assert.True(marked.IsLive);
     }
 

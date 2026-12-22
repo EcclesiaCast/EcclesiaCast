@@ -98,15 +98,14 @@ public sealed partial class MainWindowTests
 
         var written = open.Vm.NamePlateName;
         var at = RowOf(open, plate);
-        open.Window.MouseDown(at, MouseButton.Left);
-        open.Window.MouseUp(at, MouseButton.Left);
+        TestMouse.Click(open.Window, at);
         Dispatcher.UIThread.RunJobs();
         // One click only chooses it (1.6.1: the fields are filled with ✏ Editar, not by choosing).
         Assert.False(open.Vm.IsNamePlateActive);
         Assert.Equal(written, open.Vm.NamePlateName);
 
-        open.Window.MouseDown(at, MouseButton.Left);
-        open.Window.MouseUp(at, MouseButton.Left);
+        // The second press of a double click, at the instant of the first.
+        TestMouse.ClickAgain(open.Window, at);
         Dispatcher.UIThread.RunJobs();
 
         Assert.True(open.Vm.IsNamePlateActive);

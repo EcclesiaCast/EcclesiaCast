@@ -35,9 +35,14 @@ public sealed partial class MainWindowTests
 
     private static void Click(OpenWindow open, Visual control, MouseButton button = MouseButton.Left)
     {
-        var at = Middle(open, control);
-        open.Window.MouseDown(at, button);
-        open.Window.MouseUp(at, button);
+        TestMouse.Click(open.Window, Middle(open, control), button);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>The second press of a double click whose first was the last <see cref="Click"/>, at its same instant.</summary>
+    private static void ClickAgain(OpenWindow open, Visual control)
+    {
+        TestMouse.ClickAgain(open.Window, Middle(open, control));
         Dispatcher.UIThread.RunJobs();
     }
 
@@ -71,7 +76,7 @@ public sealed partial class MainWindowTests
         Assert.StartsWith("Señor", open.Vm.Projection.Slide?.MainText);
 
         // A second click in the same place, at once: a double click.
-        Click(open, RowOf(list, other));
+        ClickAgain(open, RowOf(list, other));
         Assert.StartsWith("Renuévame", open.Vm.Projection.Slide?.MainText);
     }
 
