@@ -617,6 +617,59 @@ public sealed class BackupDialogTests : IDisposable
         Assert.False(Staged);
     }
 
+    /// <summary>
+    /// Revisión de la 28o: a copy whose last file is broken inside (a pendrive
+    /// pulled out while it was copied): the files before it are already out
+    /// when it fails. Adding it or putting it in place of everything, the
+    /// library stays as it was, nothing is left waiting and no file stays.
+    /// </summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_copy_broken_inside_leaves_the_library_and_its_folder_as_they_were(bool replaceEverything)
+    {
+        AddSong(_db, "Mi canción", "de acá");
+        var other = OtherLibrary("rota");
+        AddSong(other, "De la copia", "letra");
+        AddMedia(other, "sano", "Fondos", @"C:\Fotos\sano.jpg");
+        AddMedia(other, "roto", "Fondos", @"C:\Fotos\roto.mp4", MediaType.Video);
+        SqliteConnection.ClearAllPools();
+        var copy = HandMadePackage(other, "rota.ecbackup",
+            (@"C:\Fotos\sano.jpg", "archivos/0001-sano.jpg", 5000, false),
+            (@"C:\Fotos\roto.mp4", "archivos/0002-roto.mp4", 60000, false));
+        Break(copy, "archivos/0002-roto.mp4");
+        var before = File.ReadAllBytes(_db);
+        _notices.Yes();
+        if (replaceEverything)
+            _windows.Restore = choice => choice.IsReplace = true;
+
+        Create(new Chooses(open: copy)).RestoreBackup();
+
+        Assert.Equal(replaceEverything ? "No se pudo leer la copia" : "No se pudo restaurar la copia", _notices.Asked[^1].Title);
+        Assert.Empty(_done);
+        Assert.False(Staged);
+        var folder = LibraryPackage.RestoredFilesFolder(_db);
+        Assert.True(!Directory.Exists(folder) || Directory.GetFiles(folder).Length == 0);
+        SqliteConnection.ClearAllPools();
+        Assert.Equal(before, File.ReadAllBytes(_db));
+        Assert.Equal(["Mi canción"], Titles(_db));
+    }
+
+    /// <summary>Spoils the packed bytes of one entry of a zip, past its start.</summary>
+    private static void Break(string zip, string entry)
+    {
+        var bytes = File.ReadAllBytes(zip);
+        var name = Encoding.UTF8.GetBytes(entry);
+        var at = bytes.AsSpan().IndexOf(name);
+        Assert.True(at >= 30);
+        var header = at - 30;
+        var extra = BitConverter.ToUInt16(bytes, header + 28);
+        var data = header + 30 + name.Length + extra;
+        for (var i = data + 200; i < data + 600; i++)
+            bytes[i] = 0xFF;
+        File.WriteAllBytes(zip, bytes);
+    }
+
     [Fact]
     public void When_it_cannot_be_opened_again_it_says_so_and_closes_anyway()
     {
