@@ -1184,9 +1184,9 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 **Lo que dibuja la salida:**
 
 - ~~Brillo de los medios, carrusel con transiciones entre medios, transiciones de entrada y
-  salida de la letra~~ (tanda 28j, abajo). Quedan para la 28k: miniaturas de las diapositivas
-  como en pantalla (`SlideThumbnail`, con el brillo de su fondo: `SlideCardBrightness`) y marco y
-  relleno de las cajas del escenario. **M**.
+  salida de la letra~~ (tanda 28j, abajo). ~~Miniaturas de las diapositivas como en pantalla
+  (`SlideThumbnail`, con el brillo de su fondo) y marco y relleno de las cajas del escenario~~
+  (tanda 28k, abajo).
 - ~~Vista previa de video en Pixabay al pasar el mouse~~ (tanda 28c).
 - ~~Cartel grande «ya está en tu biblioteca» al buscar canciones en internet~~ (tanda 28c).
 - ~~Comentarios: pregunta «¿Nos dejás tu correo?» y datos de la compu (procesador, placa,
@@ -1641,3 +1641,31 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
 - Corrida final: build sin advertencias; Core 2430, Presentation 822, Desktop 874 (871 pasan y 3 salteadas),
   Ui 3, todo en verde. Las 129 muestras de Avalonia salieron idénticas byte a byte en dos corridas
   completas seguidas.
+
+**Tanda 28k (21/12/2026): miniaturas, marco y relleno del escenario, controles del video del LIVE.**
+
+- **Miniaturas.** Las tarjetas de la Mac eran sólo texto (`FittedText`): no había nada parecido a
+  `SlideThumbnail`. Se escribió `Controls/SlideThumbnail.cs` (más `ThumbnailDecor.cs`, el port de
+  `SlideDecor`) con las capas de WPF en su orden: fondo del tema o tablero si es transparente,
+  imagen, velo del brillo de la pestaña (`SlideCardBrightness`), atenuado, letra con el mismo
+  ajuste de tamaño, tarjeta y barra de sermón, cajas extra y pie. `IsHitTestVisible = false` para
+  que siga andando el arrastre. En WPF sólo se sumó `DrawNow()` (para el banco, sin cambio de
+  comportamiento): como el banco nunca corre el dispatcher, las miniaturas de WPF salían vacías en
+  `principal-diapositivas*`; ahora salen dibujadas, y por eso esas muestras **cambian a propósito**.
+  No se portó: el fondo propio de color o degradado de la canción (`PosterBackdropPictures` da
+  nulo en Mac, la tarjeta muestra el fondo del tema). `SlideView` (la salida) sigue sin dibujar la
+  tarjeta de sermón; la miniatura sí, como la de WPF.
+- **LIVE con video.** La causa de los 6 píxeles de más no eran sólo los renglones: el margen de los
+  controles era `12,-4,12,12` y el de WPF es `12,-6,12,8`. Con eso y dos filas (botones y volumen
+  arriba; progreso, tiempo y el pliegue ▾/▸ abajo) la imagen mide lo mismo que en WPF. No hizo falta
+  subir el mínimo del recuadro. No se portó que el «%» del volumen se oculte cuando no entra.
+  Los textos de los controles pasaron a `Textos.resx`.
+- **Escenario.** `StageBoxView` dibuja borde y relleno (liso con transparencia, degradado
+  vertical); la caja del Overlay conserva lo del operador y la desnuda usa la franja de siempre; el
+  espejo lleva borde sin relleno. El diseñador de la Mac suma «Borde» y «Relleno» y el aviso de
+  contraste con su botón, con la lógica en `StageDesignerViewModel` (compartido; el diseñador de WPF
+  no se tocó). «Detalles» sale de «Qué falta en Mac».
+- **Redondeo.** El `NumericField` de los segundos de entrada, cambio y salida tenía un decimal y
+  `Math.Round(0,45; 1)` da 0,4 (redondeo del banquero). Ahora tienen dos, en WPF y en Avalonia.
+- **Banco.** Muestras nuevas en los dos: `diapositivas-miniaturas` y `escenario-marcos`.
+- **Para la 28l:** el fondo propio de color o degradado de la canción en las miniaturas.

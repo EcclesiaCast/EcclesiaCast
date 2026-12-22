@@ -7,6 +7,20 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, las tarjetas de las diapositivas (a la derecha del programa) se dibujan como en Windows:
+  con el fondo del tema o el propio de la diapositiva, aclarado u oscurecido con el «Brillo» de
+  la pestaña de Medios, la tarjeta de los sermones con su barra, las cajas extra y el pie. Al pasar
+  el mouse o recorrerlas con el teclado se marcan igual. «Qué falta en Mac» ya no nombra «Detalles».
+  Un fondo de color o degradado propio de la canción todavía se ve con el fondo del tema.
+- En Mac, las cajas de la pantalla de escenario dibujan su borde y su relleno (color liso con
+  transparencia o degradado), y el diseñador del escenario tiene «Borde» y «Relleno» como en
+  Windows, con el aviso cuando la letra y el relleno se confunden y el botón para arreglarlo.
+- En Mac, los controles del video bajo LIVE y PREVIEW pasaron a dos filas, con los márgenes de
+  Windows: la imagen de LIVE ya no queda aplastada con el recuadro en su alto mínimo. El botón ▾/▸
+  los pliega, como en Windows.
+- En Windows y en Mac, los segundos de entrada, cambio y salida de «Estilos de la transmisión»
+  muestran dos decimales: el 0,45 que trae «Elegante» ya no se guarda como 0,4 al tocar otro campo.
+
 - En Mac, «Brillo» de los medios como en Windows: abajo de Medios, con un medio de una pestaña en
   pantalla, se oscurece (menos) o se aclara (más) para que resalte la letra. Queda guardado en la
   pestaña, así que todos sus medios salen igual, y se ve en el proyector, en LIVE, en PREVIEW, en

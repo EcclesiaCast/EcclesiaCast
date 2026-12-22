@@ -256,6 +256,23 @@ video de 1080p y uno de 4K, y conexión a internet.
       quedar letra vieja a medio ir ni corrida de lugar. Apagar la salida (o cerrar el programa)
       en medio de un fundido de la letra y de un paso del carrusel: no tiene que aparecer ningún
       aviso de error, y al volver a prender la salida se ve bien.
+22. **Miniaturas, escenario y controles del video (tanda 28k):**
+    - **Tarjetas de diapositivas:** con una canción con fondo, las tarjetas se ven con el fondo del
+      tema (o el que tenga), la letra del mismo tamaño que en pantalla y, en un sermón, la tarjeta
+      y la barra. Bajar el «Brillo» de la pestaña de Medios a −40 y subirlo a +40: el fondo de las
+      tarjetas se oscurece y se aclara, la letra no. Pasar el mouse y recorrerlas con Tab: se
+      marcan. Arrastrar una diapositiva sigue andando. **Anotar** si se ven distintas de Windows
+      (la letra de la Mac puede salir apenas más gruesa) o si el fondo propio de color o degradado
+      de una canción sale con el del tema (es lo que falta).
+    - **Escenario:** en el diseñador (Escenario → Diseñar…) elegir una caja y probar «Borde» (ancho,
+      color, «a todas») y «Relleno» (liso, transparencia, degradado); se ve en el diseñador y en
+      la pantalla de escenario. Poner letra y relleno del mismo color: aparece el aviso y su botón
+      lo arregla.
+    - **LIVE con un video sonando** y el recuadro en su mínimo (150): la imagen tiene que verse tan
+      alta como en Windows (unos 60 píxeles), con los controles en dos filas. El botón ▾ pliega los
+      botones y el volumen, y ▸ los vuelve. **Anotar** si algo queda cortado.
+    - **Estilos de la transmisión → Transiciones → «Elegante»:** los segundos muestran 0,45 y
+      siguen en 0,45 después de tocar otro campo y guardar (también en Windows).
 
 ## 5. Conectar el proyector
 
