@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Text.Json;
+using EcclesiaCast.Core.IO;
 using Microsoft.Data.Sqlite;
 
 namespace EcclesiaCast.Data.Persistence;
@@ -377,7 +378,7 @@ public static class LibraryPackage
                 if (entry is null)
                     continue;
 
-                if (File.Exists(item.Original) && new FileInfo(item.Original).Length == entry.Length)
+                if (IsHere(item.Original) && new FileInfo(item.Original).Length == entry.Length)
                 {
                     done += entry.Length;
                     progress?.Report((double)done / total);
@@ -431,12 +432,14 @@ public static class LibraryPackage
         if (missing.Count == 0)
             return new RelinkResult(0, 0);
 
+        // By name as people read it: a Mac may write «Canción» with the accent
+        // apart and Windows with it together (tanda 28o).
         var wanted = missing
             .Select(RememberedName)
             .Where(name => !string.IsNullOrEmpty(name))
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            .ToHashSet(PortablePath.Names);
 
-        var found = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var found = new Dictionary<string, string>(PortablePath.Names);
         var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true };
         foreach (var file in Directory.EnumerateFiles(folder, "*", options))
         {
@@ -542,17 +545,18 @@ public static class LibraryPackage
 
     /// <summary>
     /// A full path on a disk (not empty, not a web address). A Windows path
-    /// («C:\…» or «\\server\…») counts on every system: restored on a Mac, it
-    /// is a file that is missing there, not something else.
+    /// («C:\…» or «\\server\…») counts on every system, and so does a Mac one
+    /// («/Users/…», tanda 28o): restored on the other system, it is a file
+    /// that is missing there, not something else.
     /// </summary>
-    private static bool IsLocalFile(string? path) =>
-        !string.IsNullOrWhiteSpace(path)
-        && !path.Contains("://", StringComparison.Ordinal)
-        && (Path.IsPathFullyQualified(path) || IsWindowsFullPath(path));
+    private static bool IsLocalFile(string? path) => PortablePath.IsFullPath(path);
 
-    private static bool IsWindowsFullPath(string path) =>
-        (IsDriveLetter(path) && path.Length >= 3 && path[2] is '\\' or '/')
-        || path.StartsWith(@"\\", StringComparison.Ordinal);
+    /// <summary>
+    /// The file a copy remembers, when it can be on this computer: a path of
+    /// the other system («C:\…» on a Mac, «/Users/…» on Windows, where it would
+    /// be read as «C:\Users\…») is never looked for here.
+    /// </summary>
+    private static bool IsHere(string path) => Path.IsPathFullyQualified(path) && File.Exists(path);
 
     private static long Copy(Stream source, Stream target, long done, long total,
         IProgress<double>? progress, CancellationToken cancellation)

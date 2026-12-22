@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.IO;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -158,8 +159,7 @@ public static class LibraryMerge
                 var id = Convert.ToInt64(row[0]);
                 var background = Scalar<string>(connection, "SELECT BackgroundImagePath FROM main.Themes WHERE Id = $id", target);
                 var identical = Same(connection, "Themes", target, id, "DeletedAt", "OwnerSongId", "BackgroundImagePath")
-                                && string.Equals(Path.GetFileName(background ?? ""), Path.GetFileName(row[3] as string ?? ""),
-                                    StringComparison.OrdinalIgnoreCase);
+                                && PortablePath.SameName(PortablePath.FileName(background ?? ""), PortablePath.FileName(row[3] as string ?? ""));
                 Add(ConflictKind.Theme, (string)row[2]!, null, id, target, identical);
             }
         }
@@ -224,7 +224,7 @@ public static class LibraryMerge
 
             // A copy without its files (or an old .db) made on this computer:
             // the file it remembers may still be here.
-            FileInfo? copyLocal = carried is null && !string.IsNullOrWhiteSpace(copyPath) && File.Exists(copyPath)
+            FileInfo? copyLocal = carried is null && IsHere(copyPath)
                 ? new FileInfo(copyPath) : null;
             long? copySize = carried?.Size ?? copyLocal?.Length;
 
@@ -240,7 +240,7 @@ public static class LibraryMerge
                             && string.Equals(Path.GetExtension(copyPath), Path.GetExtension(currentPath), StringComparison.OrdinalIgnoreCase);
 
             string? copyPreview = null;
-            if (!string.IsNullOrWhiteSpace(copyPoster) && (_files.ContainsKey(copyPoster) || File.Exists(copyPoster)))
+            if (!string.IsNullOrWhiteSpace(copyPoster) && (_files.ContainsKey(copyPoster) || IsHere(copyPoster)))
                 copyPreview = copyPoster;
             else if (image && copySize is not null)
                 copyPreview = copyPath;
@@ -505,7 +505,7 @@ public static class LibraryMerge
             {
                 var id = Convert.ToInt64(row[0]);
                 _themes[id] = Bring(ConflictKind.Theme, "Themes", id, (string)row[1]!,
-                    name => Exists($"SELECT 1 FROM main.Themes WHERE Name = $p COLLATE NOCASE AND Kind = {Convert.ToInt64(row[2])} AND DeletedAt IS NULL AND OwnerSongId IS NULL", name),
+                    name => Exists($"SELECT 1 FROM main.Themes WHERE Name = $p COLLATE ECNAME AND Kind = {Convert.ToInt64(row[2])} AND DeletedAt IS NULL AND OwnerSongId IS NULL", name),
                     "Name", new() { ["DeletedAt"] = null, ["OwnerSongId"] = null });
             }
 
@@ -533,7 +533,7 @@ public static class LibraryMerge
 
                 var id = Convert.ToInt64(row[0]);
                 var result = Bring(ConflictKind.Media, "MediaItems", id, (string)row[1]!,
-                    name => Exists("SELECT 1 FROM main.MediaItems WHERE Name = $p COLLATE NOCASE AND IFNULL(NULLIF(TRIM(Category), ''), 'Fondos') = $q COLLATE NOCASE", name, tab),
+                    name => Exists("SELECT 1 FROM main.MediaItems WHERE Name = $p COLLATE ECNAME AND IFNULL(NULLIF(TRIM(Category), ''), 'Fondos') = $q COLLATE ECNAME", name, tab),
                     "Name", new(), out var written);
                 _media[id] = result;
                 if (written)
@@ -562,7 +562,7 @@ public static class LibraryMerge
                 var fill = row[2] is null ? (long?)null
                     : Convert.ToInt64(row[2]) < 0 ? Convert.ToInt64(row[2]) : MediaId(Convert.ToInt64(row[2]));
                 Bring(ConflictKind.Logo, "Logos", id, (string)row[1]!,
-                    name => Exists("SELECT 1 FROM main.Logos WHERE Name = $p COLLATE NOCASE", name),
+                    name => Exists("SELECT 1 FROM main.Logos WHERE Name = $p COLLATE ECNAME", name),
                     "Name", new() { ["FillMediaId"] = fill }, out _, newOnly: new() { ["Order"] = order });
             }
         }
@@ -574,7 +574,7 @@ public static class LibraryMerge
                 var id = Convert.ToInt64(row[0]);
                 var order = Scalar<long>(connection, "SELECT IFNULL(MAX(\"Order\"), -1) + 1 FROM main.AudioTracks", null, transaction);
                 Bring(ConflictKind.Music, "AudioTracks", id, (string)row[1]!,
-                    name => Exists("SELECT 1 FROM main.AudioTracks WHERE Name = $p COLLATE NOCASE", name),
+                    name => Exists("SELECT 1 FROM main.AudioTracks WHERE Name = $p COLLATE ECNAME", name),
                     "Name", new(), out _, newOnly: new() { ["Order"] = order });
             }
         }
@@ -585,7 +585,7 @@ public static class LibraryMerge
             {
                 var id = Convert.ToInt64(row[0]);
                 var target = Bring(ConflictKind.Bible, "BibleVersions", id, (string)row[1]!,
-                    name => Exists("SELECT 1 FROM main.BibleVersions WHERE Name = $p COLLATE NOCASE", name),
+                    name => Exists("SELECT 1 FROM main.BibleVersions WHERE Name = $p COLLATE ECNAME", name),
                     "Name", new(), out var written, replaceChildren: version =>
                     {
                         Execute("DELETE FROM main.BibleVerses WHERE BookId IN (SELECT Id FROM main.BibleBooks WHERE VersionId = $a)", ("$a", version));
@@ -619,7 +619,7 @@ public static class LibraryMerge
                 long? previousOwn = null;
 
                 var target = Bring(kind, "Songs", id, (string)row[1]!,
-                    name => Exists($"SELECT 1 FROM main.Songs WHERE Title = $p COLLATE NOCASE AND DeletedAt IS NULL AND IsSermon = {flag}", name),
+                    name => Exists($"SELECT 1 FROM main.Songs WHERE Title = $p COLLATE ECNAME AND DeletedAt IS NULL AND IsSermon = {flag}", name),
                     "Title", new() { ["DeletedAt"] = null, ["ThemeId"] = null, ["BackgroundMediaId"] = background },
                     out var written, replaceChildren: song =>
                     {
@@ -675,8 +675,8 @@ public static class LibraryMerge
             {
                 var id = Convert.ToInt64(row[0]);
                 var name = (string)row[1]!;
-                if (Exists("SELECT 1 FROM main.Playlists WHERE Name = $p COLLATE NOCASE", name) && mode == RestoreMode.Merge)
-                    name = UniqueName(name, candidate => Exists("SELECT 1 FROM main.Playlists WHERE Name = $p COLLATE NOCASE", candidate));
+                if (Exists("SELECT 1 FROM main.Playlists WHERE Name = $p COLLATE ECNAME", name) && mode == RestoreMode.Merge)
+                    name = UniqueName(name, candidate => Exists("SELECT 1 FROM main.Playlists WHERE Name = $p COLLATE ECNAME", candidate));
 
                 var playlist = Insert("Playlists", id, new() { ["Name"] = name });
                 _added++;
@@ -792,18 +792,18 @@ public static class LibraryMerge
         // ── Pointing at rows here ───────────────────────────────────────
 
         private long? ThemeId(long source) => Map(_themes, source,
-            "SELECT t.Id FROM main.Themes t JOIN src.Themes s ON s.Id = $id AND t.Kind = s.Kind AND t.Name = s.Name COLLATE NOCASE WHERE t.DeletedAt IS NULL AND t.OwnerSongId IS NULL ORDER BY t.Id LIMIT 1");
+            "SELECT t.Id FROM main.Themes t JOIN src.Themes s ON s.Id = $id AND t.Kind = s.Kind AND t.Name = s.Name COLLATE ECNAME WHERE t.DeletedAt IS NULL AND t.OwnerSongId IS NULL ORDER BY t.Id LIMIT 1");
 
         private long? MediaId(long source) => Map(_media, source,
-            "SELECT m.Id FROM main.MediaItems m JOIN src.MediaItems s ON s.Id = $id AND m.Name = s.Name COLLATE NOCASE "
-            + "AND IFNULL(NULLIF(TRIM(m.Category), ''), 'Fondos') = IFNULL(NULLIF(TRIM(s.Category), ''), 'Fondos') COLLATE NOCASE ORDER BY m.Id LIMIT 1");
+            "SELECT m.Id FROM main.MediaItems m JOIN src.MediaItems s ON s.Id = $id AND m.Name = s.Name COLLATE ECNAME "
+            + "AND IFNULL(NULLIF(TRIM(m.Category), ''), 'Fondos') = IFNULL(NULLIF(TRIM(s.Category), ''), 'Fondos') COLLATE ECNAME ORDER BY m.Id LIMIT 1");
 
         private long? SongId(long source) => Map(_songs, source,
-            "SELECT m.Id FROM main.Songs m JOIN src.Songs s ON s.Id = $id AND m.Title = s.Title COLLATE NOCASE AND m.IsSermon = s.IsSermon "
+            "SELECT m.Id FROM main.Songs m JOIN src.Songs s ON s.Id = $id AND m.Title = s.Title COLLATE ECNAME AND m.IsSermon = s.IsSermon "
             + "WHERE m.DeletedAt IS NULL ORDER BY m.Id LIMIT 1");
 
         private long? BibleId(long source) => Map(_bibles, source,
-            "SELECT m.Id FROM main.BibleVersions m JOIN src.BibleVersions s ON s.Id = $id AND m.Name = s.Name COLLATE NOCASE ORDER BY m.Id LIMIT 1");
+            "SELECT m.Id FROM main.BibleVersions m JOIN src.BibleVersions s ON s.Id = $id AND m.Name = s.Name COLLATE ECNAME ORDER BY m.Id LIMIT 1");
 
         /// <summary>What was brought, or else the one here with the same name (for kinds not chosen).</summary>
         private long? Map(Dictionary<long, long?> brought, long source, string byName)
@@ -968,10 +968,40 @@ public static class LibraryMerge
         }
     }
 
-    private static string Key(object? name) => (name as string ?? "").Trim().ToUpperInvariant();
+    /// <summary>A name as people read it: «Canción» with the accent apart (a Mac's) is «Canción» (tanda 28o).</summary>
+    private static string Key(object? name) => PortablePath.Composed((name as string ?? "").Trim()).ToUpperInvariant();
 
-    private static bool IsLocal(string path) =>
-        !path.Contains("://", StringComparison.Ordinal) && Path.IsPathFullyQualified(path);
+    /// <summary>A path to a file, of this system or the other one (a copy made on Windows opened on a Mac).</summary>
+    private static bool IsLocal(string path) => PortablePath.IsFullPath(path);
+
+    /// <summary>The file, when it can be on this computer (never a path of the other system).</summary>
+    private static bool IsHere([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] string? path) =>
+        !string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path) && File.Exists(path);
+
+    /// <summary>
+    /// The collation every name of this file is compared with: SQLite's
+    /// NOCASE (only A–Z fold), after writing the accents one way. On names
+    /// written the same way it is NOCASE itself; a name from a Mac («o» and
+    /// its accent apart) now matches the same name written on Windows.
+    /// </summary>
+    private const string NameCollation = "ECNAME";
+
+    private static int CompareNames(string? first, string? second)
+    {
+        var a = PortablePath.Composed(first ?? string.Empty);
+        var b = PortablePath.Composed(second ?? string.Empty);
+        var length = Math.Min(a.Length, b.Length);
+        for (var i = 0; i < length; i++)
+        {
+            var difference = AsciiLower(a[i]).CompareTo(AsciiLower(b[i]));
+            if (difference != 0)
+                return difference;
+        }
+
+        return a.Length.CompareTo(b.Length);
+    }
+
+    private static char AsciiLower(char c) => c is >= 'A' and <= 'Z' ? (char)(c + 32) : c;
 
     private static string Quote(string name) => "\"" + name.Replace("\"", "\"\"") + "\"";
 
@@ -1029,6 +1059,7 @@ public static class LibraryMerge
     {
         var connection = new SqliteConnection($"Data Source={db};Pooling=False");
         connection.Open();
+        connection.CreateCollation(NameCollation, CompareNames);
         if (attach is not null)
         {
             using var command = connection.CreateCommand();

@@ -96,4 +96,53 @@ public class PortablePathTests
         Assert.False(PortablePath.IsInside(folder, Path.Combine(folder, "..", "a.jpg")));
         Assert.False(PortablePath.IsInside(folder, folder));
     }
+
+    // ── Tanda 28o: copies that go from Windows to a Mac and back ────────
+
+    [Theory]
+    [InlineData(@"C:\Users\Iglesia\fondo.jpg")]
+    [InlineData("C:/Users/Iglesia/fondo.jpg")]
+    [InlineData(@"\\SERVIDOR\Videos\a.mp4")]
+    [InlineData("/Users/iglesia/Pictures/fondo.jpg")]
+    [InlineData("/Volumes/Pendrive/a.mp3")]
+    public void A_whole_path_of_either_system_is_a_path_on_every_system(string path)
+    {
+        Assert.True(PortablePath.IsFullPath(path));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("fondo.jpg")]
+    [InlineData(@"Fotos\fondo.jpg")]
+    [InlineData("https://www.youtube.com/watch?v=abc")]
+    [InlineData("file:///Users/iglesia/a.jpg")]
+    public void Names_alone_and_web_addresses_are_not_paths(string? path)
+    {
+        Assert.False(PortablePath.IsFullPath(path));
+    }
+
+    private static readonly string Apart = "Canción".Normalize(System.Text.NormalizationForm.FormD);
+
+    [Fact]
+    public void A_name_with_its_accent_apart_is_the_same_name()
+    {
+        Assert.NotEqual("Canción", Apart);
+        Assert.Equal("Canción", PortablePath.Composed(Apart));
+        Assert.True(PortablePath.SameName("Canción.mp4", Apart + ".mp4"));
+        Assert.True(PortablePath.SameName("CANCIÓN.MP4", Apart + ".mp4"));
+        Assert.False(PortablePath.SameName("Cancion.mp4", "Canción.mp4"));
+        Assert.Contains(Apart + ".mp4", new HashSet<string>(PortablePath.Names) { "Canción.mp4" });
+        Assert.True(PortablePath.SamePath(@"C:\Música\Canción.mp4", "C:/Música/" + Apart + ".mp4"));
+    }
+
+    [Fact]
+    public void Text_that_cannot_be_composed_is_left_as_it_is()
+    {
+        var broken = "a\uD800b";
+
+        Assert.Equal(broken, PortablePath.Composed(broken));
+        Assert.True(PortablePath.SameName(broken, broken));
+    }
 }

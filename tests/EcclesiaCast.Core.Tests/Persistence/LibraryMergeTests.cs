@@ -352,6 +352,61 @@ public class LibraryMergeTests : IDisposable
         Assert.Equal(theme.Id.ToString(), new SqliteSettingsStore(_here.Path).Get(ThemeSeeder.DefaultSongThemeKey));
     }
 
+    // ── Between a Mac and Windows (tanda 28o) ───────────────────────────
+
+    /// <summary>«Canción» as a Mac may write it: the «o» and its accent apart (NFD).</summary>
+    private static readonly string Apart = "Canción".Normalize(System.Text.NormalizationForm.FormD);
+
+    [Fact]
+    public void A_name_written_on_a_mac_is_the_same_name_written_on_windows()
+    {
+        AddSong(_here.Path, "Canción del alba", "letra de acá");
+        AddSong(_copy.Path, Apart + " del alba", "letra de la copia");
+
+        var conflicts = LibraryMerge.FindConflicts(_here.Path, _copy.Path, new RestoreSelection { Songs = true });
+
+        var conflict = Assert.Single(conflicts);
+        Assert.Equal(ConflictAction.Copy, conflict.Action);
+
+        // Brought as a copy: the new name sees the one here, however its accent was written.
+        LibraryMerge.Merge(_here.Path, _copy.Path, new RestoreSelection { Songs = true }, RestoreMode.Merge, conflicts);
+
+        Assert.Equal([Apart + " del alba (copia)", "Canción del alba"],
+            Songs(_here.Path).Select(s => s.Title).Order(StringComparer.Ordinal));
+    }
+
+    [Fact]
+    public void Replacing_a_media_tab_put_over_the_one_with_the_same_name_from_a_mac()
+    {
+        var mine = AddMedia(_here.Path, "Canción", "Fondos", @"C:\aca\cancion.mp4", MediaType.Video);
+        var list = AddPlaylist(_here.Path, "Domingo", new PlaylistItem { Type = PlaylistItemType.Media, MediaId = mine.Id });
+        AddMedia(_copy.Path, Apart, "Fondos", "/Users/iglesia/Movies/cancion.mp4", MediaType.Video);
+
+        LibraryMerge.Merge(_here.Path, _copy.Path, new RestoreSelection { MediaTabs = { "Fondos" } }, RestoreMode.Replace);
+
+        // One media, the copy's, in the same place: the playlist still finds it.
+        var media = Assert.Single(new MediaRepository(_here.Path).GetAll());
+        Assert.Equal("/Users/iglesia/Movies/cancion.mp4", media.Path);
+        Assert.Equal(media.Id, new PlaylistRepository(_here.Path).Get(list.Id)!.Items.Single().MediaId);
+    }
+
+    [Fact]
+    public void A_theme_whose_background_has_the_same_name_on_the_other_system_is_the_same()
+    {
+        new ThemeRepository(_here.Path).Save(new SlideTheme
+        {
+            Name = "Cielo", Kind = ThemeKind.Song, BackgroundImagePath = @"C:\Users\Iglesia\Fondos\Cielo azul.jpg",
+        });
+        new ThemeRepository(_copy.Path).Save(new SlideTheme
+        {
+            Name = "Cielo", Kind = ThemeKind.Song, BackgroundImagePath = "/Users/iglesia/EcclesiaCast/medios/cielo AZUL.jpg",
+        });
+
+        var conflict = Assert.Single(LibraryMerge.FindConflicts(_here.Path, _copy.Path, new RestoreSelection { Themes = true }));
+
+        Assert.True(conflict.Identical);
+    }
+
     // ── With the files of a package ─────────────────────────────────────
 
     [Fact]

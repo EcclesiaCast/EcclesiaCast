@@ -53,9 +53,69 @@ public static class PortablePath
         return Path.GetFullPath(path).StartsWith(withBar, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>
+    /// True when <paramref name="path"/> is a whole path to a file on some
+    /// computer, written by any system: this system's own, a Windows one
+    /// («C:\…», «\\server\…») or a Mac one («/Users/…»). Empty text and web
+    /// addresses are not. A copy made on one system and opened on the other
+    /// still knows which of its rows are files, even if they are not here.
+    /// </summary>
+    public static bool IsFullPath(string? path) =>
+        !string.IsNullOrWhiteSpace(path)
+        && !path.Contains("://", StringComparison.Ordinal)
+        && (Path.IsPathFullyQualified(path) || IsWindowsFullPath(path) || path.StartsWith('/'));
+
+    private static bool IsWindowsFullPath(string path) =>
+        (path.Length >= 3 && path[1] == ':' && char.IsAsciiLetter(path[0]) && path[2] is '\\' or '/')
+        || path.StartsWith(@"\\", StringComparison.Ordinal);
+
+    /// <summary>
+    /// The text with every accented letter written one way (NFC). A Mac often
+    /// writes file names with the letter and its accent apart («o» + «´», NFD)
+    /// and Windows together («ó»): they look the same and must be the same.
+    /// Text that cannot be normalized (broken on purpose) is left as it is.
+    /// </summary>
+    public static string Composed(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return text;
+        try
+        {
+            return text.IsNormalized(System.Text.NormalizationForm.FormC)
+                ? text
+                : text.Normalize(System.Text.NormalizationForm.FormC);
+        }
+        catch (ArgumentException)
+        {
+            return text;
+        }
+    }
+
+    /// <summary>
+    /// Names (of files, songs, media) compared as people read them: without
+    /// caring about upper and lower case, nor about how the accents were
+    /// written (<see cref="Composed"/>).
+    /// </summary>
+    public static StringComparer Names { get; } = new NameComparer();
+
+    /// <summary>True when both names are the same as people read them (see <see cref="Names"/>).</summary>
+    public static bool SameName(string? first, string? second) =>
+        Names.Equals(first ?? string.Empty, second ?? string.Empty);
+
+    private sealed class NameComparer : StringComparer
+    {
+        public override int Compare(string? x, string? y) =>
+            StringComparer.OrdinalIgnoreCase.Compare(x is null ? null : Composed(x), y is null ? null : Composed(y));
+
+        public override bool Equals(string? x, string? y) =>
+            StringComparer.OrdinalIgnoreCase.Equals(x is null ? null : Composed(x), y is null ? null : Composed(y));
+
+        public override int GetHashCode(string obj) => StringComparer.OrdinalIgnoreCase.GetHashCode(Composed(obj));
+    }
+
     private static string Key(string path)
     {
-        var normalized = Normalize(path);
+        var normalized = Composed(Normalize(path));
         // A path made only of bars (the root «/») keeps one; any other loses its last bar.
         var trimmed = normalized.TrimEnd(Path.DirectorySeparatorChar);
         return trimmed.Length == 0 ? normalized[..1] : trimmed;
