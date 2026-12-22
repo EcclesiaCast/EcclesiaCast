@@ -1494,7 +1494,7 @@
     <value>[Õpçïõñëš ñüëvãš đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Cuenta.Detalle" xml:space="preserve">
-    <value>[Ľõš ëšţïľõš, ľã vïšţã pŕëvïã ý ľõ qüë pãšã ãľ ľľëĝãŕ ã çëŕõ ýã ëšţáñ. Fãľţã çãmƀïãŕľã šïñ ŕëïñïçïãŕ ý ëľëĝïŕ üñã ïmãĝëñ õ üñ vïđëõ pãŕã ëľ fõñđõ: ëñ ľã pëšţãñã «Çüëñţã ŕëĝŕëšïvã» đë ľãš ĥëŕŕãmïëñţãš šë ëľïĝë ëľ ľõĝõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ľõš ëšţïľõš, ľã vïšţã pŕëvïã, ľõ qüë pãšã ãľ ľľëĝãŕ ã çëŕõ ý çãmƀïãŕľã šïñ ŕëïñïçïãŕ ýã ëšţáñ. Fãľţã ëľëĝïŕ üñã ïmãĝëñ õ üñ vïđëõ pãŕã ëľ fõñđõ: ëñ ľã pëšţãñã «Çüëñţã ŕëĝŕëšïvã» đë ľãš ĥëŕŕãmïëñţãš šë ëľïĝë ëľ ľõĝõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>[Ţŕãñšmïšïóñ (ÕƁŠ ý vMïẋ) ~~~~~~~~]</value>
@@ -1960,6 +1960,15 @@
   </data>
   <data name="Cuenta.Ventana.Lugar.Ayuda" xml:space="preserve">
     <value>[Ŕëëmpľãžã ľã çãšïľľã «📡 Šãľë ëñ ľã ţŕãñšmïšïóñ»: ľõ qüë ëľïjãš vãľë ãľ pŕõýëçţãŕ ý qüëđã ĝüãŕđãđõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.CambiarSinReiniciar" xml:space="preserve">
+    <value>[Çãmƀïãŕ šïñ ŕëïñïçïãŕ ~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.CambiarSinReiniciarAyuda" xml:space="preserve">
+    <value>[Ľã qüë çõŕŕë ţõmã ľõš ţëẋţõš, ëľ ëšţïľõ, ëľ fõñđõ ý ëľ ľüĝãŕ ñüëvõš, ý šïĝüë çõñ šü ţïëmpõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.AbajoAyuda" xml:space="preserve">
+    <value>[Mïëñţŕãš çõŕŕë, ãƀãjõ ã ľã đëŕëçĥã đëľ pŕõĝŕãmã šë püëđë pãüšãŕ, šümãŕ ţïëmpõ ý đëţëñëŕľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Cuenta.Ventana.EmpezandoEnMayusculas" xml:space="preserve">
     <value>[ËMPËŽÃMÕŠ ËÑ ~~~~]</value>

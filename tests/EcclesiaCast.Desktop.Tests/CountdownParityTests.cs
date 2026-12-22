@@ -159,6 +159,25 @@ public sealed class CountdownParityTests
         Assert.Contains("EndMedia = _endMedia", code, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void Changing_without_restarting_is_what_wpf_does()
+    {
+        var xaml = Wpf("Views", "CountdownWindow.xaml");
+        var code = Wpf("Views", "CountdownWindow.xaml.cs");
+        var keep = Method(code, "private void Keep_Click(");
+
+        // The same button, tip and help, shown only while one runs.
+        Assert.Contains($"Content=\"{EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_CambiarSinReiniciar}\"", xaml, StringComparison.Ordinal);
+        Assert.Contains($"ToolTip=\"{EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_CambiarSinReiniciarAyuda}\"", xaml, StringComparison.Ordinal);
+        Assert.Contains($"Text=\"{EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_AbajoAyuda}\"", xaml, StringComparison.Ordinal);
+        Assert.Contains("KeepButton.Visibility = StopButton.Visibility;", code, StringComparison.Ordinal);
+        // Only the words travel, pinned to now: the one that runs keeps its time. The time boxes are not read.
+        Assert.Contains("new Countdown(DateTimeOffset.Now, heading, finished)", keep, StringComparison.Ordinal);
+        Assert.Contains("KeepTime = true;", keep, StringComparison.Ordinal);
+        Assert.DoesNotContain("MinutesBox", keep, StringComparison.Ordinal);
+        Assert.DoesNotContain("ClockBox", keep, StringComparison.Ordinal);
+    }
+
     private static string N(double value) => value.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>The text from one mark to the next, so a number of another place cannot pass for it.</summary>

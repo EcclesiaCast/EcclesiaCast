@@ -163,13 +163,20 @@
         <TextBlock Name="ErrorText" Text="{Binding Error}" Foreground="#E86A6A" FontSize="12"
                    Margin="0,12,0,0" TextWrapping="Wrap" IsVisible="{Binding HasError}"/>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
-            <Button Content="{t:T Cuenta.Ventana.DetenerLaQueCorre}" Theme="{StaticResource DarkButton}"
-                    Padding="16,8" Margin="0,0,8,0" Click="Stop_Click" IsVisible="{Binding IsRunning}"/>
-            <Button Content="{t:T Cuenta.Ventana.Proyectar}" Theme="{StaticResource AccentButton}" Padding="22,8"
-                    IsDefault="True" Click="Start_Click"/>
-            <Button Content="{t:T Cuenta.Ventana.Cancelar}" Theme="{StaticResource DarkButton}" Padding="20,8"
-                    Margin="8,0,0,0" IsCancel="True" Click="Cancel_Click"/>
-        </StackPanel>
+        <DockPanel Margin="0,18,0,0">
+            <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="11" TextWrapping="Wrap" MaxWidth="330"
+                       Foreground="{StaticResource MutedBrush}" Text="{t:T Cuenta.Ventana.AbajoAyuda}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{t:T Cuenta.Ventana.DetenerLaQueCorre}" Theme="{StaticResource DarkButton}"
+                        Padding="16,8" Margin="0,0,8,0" Click="Stop_Click" IsVisible="{Binding IsRunning}"/>
+                <Button Name="KeepButton" Content="{t:T Cuenta.Ventana.CambiarSinReiniciar}" Theme="{StaticResource DarkButton}"
+                        Padding="16,8" Margin="0,0,8,0" Click="Keep_Click" IsVisible="{Binding IsRunning}"
+                        ToolTip.Tip="{t:T Cuenta.Ventana.CambiarSinReiniciarAyuda}"/>
+                <Button Content="{t:T Cuenta.Ventana.Proyectar}" Theme="{StaticResource AccentButton}" Padding="22,8"
+                        IsDefault="True" Click="Start_Click"/>
+                <Button Content="{t:T Cuenta.Ventana.Cancelar}" Theme="{StaticResource DarkButton}" Padding="20,8"
+                        Margin="8,0,0,0" IsCancel="True" Click="Cancel_Click"/>
+            </StackPanel>
+        </DockPanel>
     </StackPanel>
 </Window>

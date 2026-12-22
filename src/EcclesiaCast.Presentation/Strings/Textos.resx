@@ -1842,7 +1842,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Opciones nuevas de la cuenta regresiva</value>
   </data>
   <data name="Falta.Cuenta.Detalle" xml:space="preserve">
-    <value>Los estilos, la vista previa y lo que pasa al llegar a cero ya están. Falta cambiarla sin reiniciar y elegir una imagen o un video para el fondo: en la pestaña «Cuenta regresiva» de las herramientas se elige el logo.</value>
+    <value>Los estilos, la vista previa, lo que pasa al llegar a cero y cambiarla sin reiniciar ya están. Falta elegir una imagen o un video para el fondo: en la pestaña «Cuenta regresiva» de las herramientas se elige el logo.</value>
   </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>Transmisión (OBS y vMix)</value>
@@ -2324,6 +2324,15 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Cuenta.Ventana.Lugar.Ayuda" xml:space="preserve">
     <value>Reemplaza la casilla «📡 Sale en la transmisión»: lo que elijas vale al proyectar y queda guardado.</value>
+  </data>
+  <data name="Cuenta.Ventana.CambiarSinReiniciar" xml:space="preserve">
+    <value>Cambiar sin reiniciar</value>
+  </data>
+  <data name="Cuenta.Ventana.CambiarSinReiniciarAyuda" xml:space="preserve">
+    <value>La que corre toma los textos, el estilo, el fondo y el lugar nuevos, y sigue con su tiempo.</value>
+  </data>
+  <data name="Cuenta.Ventana.AbajoAyuda" xml:space="preserve">
+    <value>Mientras corre, abajo a la derecha del programa se puede pausar, sumar tiempo y detenerla.</value>
   </data>
   <data name="Cuenta.Ventana.EmpezandoEnMayusculas" xml:space="preserve">
     <value>EMPEZAMOS EN</value>

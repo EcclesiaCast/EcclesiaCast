@@ -122,6 +122,39 @@ public sealed class CountdownWindowTests
     }
 
     [AvaloniaFact]
+    public void Changing_without_restarting_is_offered_only_while_one_runs()
+    {
+        var (idle, _) = Open(running: false);
+        Assert.False(idle.FindControl<Button>("KeepButton")!.IsVisible);
+        idle.Close();
+
+        var (running, _) = Open(running: true);
+        Assert.True(running.FindControl<Button>("KeepButton")!.IsVisible);
+        running.Close();
+    }
+
+    [AvaloniaFact]
+    public void Changing_without_restarting_closes_the_window_with_a_choice_that_keeps_the_time()
+    {
+        var (window, vm) = Open(running: true);
+        var closed = false;
+        window.Closed += (_, _) => closed = true;
+        vm.Heading = "Ya casi";
+        vm.UseStyle(CountdownStyle.Presets.Single(s => s.Name == "Neón"));
+        // What is in the time boxes does not matter: the time is not read.
+        window.FindControl<TextBox>("MinutesBox")!.Text = "";
+
+        DialogWindowTests.Press(window, "Cambiar sin reiniciar");
+
+        Assert.True(closed);
+        Assert.True(window.Accepted);
+        Assert.True(vm.Choice!.KeepTime);
+        Assert.Equal("Ya casi", vm.Choice.Countdown!.Heading);
+        Assert.Equal("Neón", vm.Choice.Countdown.Style.Name);
+        Assert.False(window.FindControl<TextBlock>("ErrorText")!.IsVisible);
+    }
+
+    [AvaloniaFact]
     public void A_countdown_that_goes_only_to_the_stream_is_not_on_the_screens()
     {
         var (window, vm) = Open(CountdownSettings.Default with { Place = CountdownPlace.Stream });

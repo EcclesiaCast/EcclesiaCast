@@ -57,7 +57,8 @@ public sealed class ViewModelWorld : IDisposable
 
     /// <summary>Call after putting in the songs, Bibles and settings the test needs: the view model reads them when it is built.</summary>
     public MainViewModel Build(
-        IPlatformInfo? platformInfo = null, ITextPrompt? textPrompt = null, IYouTubeDownloadDialog? youTubeDownload = null)
+        IPlatformInfo? platformInfo = null, ITextPrompt? textPrompt = null, IYouTubeDownloadDialog? youTubeDownload = null,
+        ICountdownDialog? countdownDialog = null)
     {
         var paths = new TempPaths(_root);
 
@@ -98,7 +99,7 @@ public sealed class ViewModelWorld : IDisposable
             stage: Stub.Of<IStageWindowService>(),
             stageDesigner: Stub.Of<IStageDesigner>(),
             backup: Stub.Of<IBackupDialog>(),
-            countdownDialog: Stub.Of<ICountdownDialog>(),
+            countdownDialog: countdownDialog ?? Stub.Of<ICountdownDialog>(),
             globalSearch: Stub.Of<IGlobalSearchDialog>(),
             audios: new AudioRepository(_dbPath),
             audioPlayer: Stub.Of<IAudioPlayer>(),

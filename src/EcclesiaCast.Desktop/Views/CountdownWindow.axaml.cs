@@ -199,6 +199,12 @@ public sealed partial class CountdownWindow : Window
             Accept();
     }
 
+    private void Keep_Click(object? sender, RoutedEventArgs e)
+    {
+        _countdown.Keep();
+        Accept();
+    }
+
     private void Stop_Click(object? sender, RoutedEventArgs e)
     {
         _countdown.Stop();

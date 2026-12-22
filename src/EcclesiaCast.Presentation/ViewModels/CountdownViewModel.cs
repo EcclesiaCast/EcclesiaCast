@@ -330,23 +330,36 @@ public sealed partial class CountdownViewModel : ObservableObject
             countdown = Countdown.ForMinutes(minutes, now, heading, finished);
         }
 
-        // What to remember for next Sunday: everything this window asks, as WPF's does.
-        var style = Style.Normalized();
-        countdown = countdown with { Style = style, OnScreen = Place.OnScreen() };
-        var settings = _opened with
-        {
-            Style = style,
-            Place = Place,
-            EndAction = EndAction,
-            EndMedia = EndMedia,
-            Minutes = int.TryParse(minutesText, out var saved) && saved > 0 ? saved : 5,
-            Clock = clockText,
-            Heading = heading,
-            FinishedMessage = finished,
-        };
-        Choice = new CountdownChoice(countdown, settings, Stop: false);
+        countdown = countdown with { Style = Style.Normalized(), OnScreen = Place.OnScreen() };
+        Choice = new CountdownChoice(countdown, Remembered(heading, finished), Stop: false);
         return true;
     }
+
+    /// <summary>
+    /// «Cambiar sin reiniciar»: the one that runs takes the words, the style, the
+    /// background and the place written here, and keeps its time. Nothing about
+    /// the time is read, so it never fails; only the words travel.
+    /// </summary>
+    public void Keep()
+    {
+        var heading = (Heading ?? "").Trim();
+        var finished = (FinishedMessage ?? "").Trim();
+        var countdown = new Countdown(_now(), heading, finished) { Style = Style.Normalized(), OnScreen = Place.OnScreen() };
+        Choice = new CountdownChoice(countdown, Remembered(heading, finished), Stop: false, KeepTime: true);
+    }
+
+    /// <summary>What to remember for next Sunday: everything this window asks, as WPF's does.</summary>
+    private CountdownSettings Remembered(string heading, string finished) => _opened with
+    {
+        Style = Style.Normalized(),
+        Place = Place,
+        EndAction = EndAction,
+        EndMedia = EndMedia,
+        Minutes = int.TryParse((Minutes ?? "").Trim(), out var saved) && saved > 0 ? saved : 5,
+        Clock = (Clock ?? "").Trim(),
+        Heading = heading,
+        FinishedMessage = finished,
+    };
 
     /// <summary>«Detener la que corre».</summary>
     public void Stop() => Choice = new CountdownChoice(null, CountdownSettings.Default, Stop: true);
