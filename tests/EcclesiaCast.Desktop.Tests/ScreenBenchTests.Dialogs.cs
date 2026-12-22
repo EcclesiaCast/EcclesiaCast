@@ -7,6 +7,7 @@ using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.ScreenSamples;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -49,6 +50,30 @@ public sealed partial class ScreenBenchTests
             "Versículos de la Biblia", "Pasaje (por ejemplo Juan 2:3-7 o Salmo 23):",
             new EcclesiaCast.Presentation.Services.VersesRequest(string.Empty, 2, EcclesiaCast.Core.Presentation.VerseLook.Sermon, "NTV", "RVR"),
             true, (_, _) => null, ["RVR", "NTV", "NVI"]), "pregunta-versiculos");
+
+    /// <summary>Tanda 28o: the windows of the copies, with the BackupSamples both benches compile.</summary>
+    [AvaloniaFact]
+    public void The_window_that_saves_a_copy_is_drawn() =>
+        DrawWindow(new BackupExportWindow(new BackupExportViewModel(BackupSamples.Files, BackupSamples.Missing)), "copia-guardar");
+
+    [AvaloniaFact]
+    public void The_window_that_restores_a_copy_is_drawn() =>
+        DrawWindow(new BackupRestoreWindow(new BackupRestoreViewModel(BackupSamples.Contents, carriesFiles: true)), "copia-restaurar");
+
+    [AvaloniaFact]
+    public void The_window_of_the_conflicts_of_a_copy_is_drawn() =>
+        DrawWindow(new BackupConflictsWindow(new BackupConflictsViewModel(BackupSamples.Conflicts(), new Dictionary<string, string>())),
+            "copia-conflictos");
+
+    [AvaloniaFact]
+    public void The_progress_of_a_copy_is_drawn()
+    {
+        // The work waits until the window closes: the picture is the bar at 42 %.
+        var window = new BackupProgressWindow("Guardar una copia", "Guardando la biblioteca y sus archivos…",
+            (_, cancellation) => cancellation.WaitHandle.WaitOne(TimeSpan.FromSeconds(10)));
+        window.ShowProgress(0.42);
+        DrawWindow(window, "copia-progreso");
+    }
 
     [AvaloniaFact]
     public void A_question_is_drawn() =>

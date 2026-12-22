@@ -7,6 +7,7 @@ using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
+using EcclesiaCast.ScreenSamples;
 
 namespace EcclesiaCast.ScreenBench.Wpf;
 
@@ -40,6 +41,22 @@ internal static class DialogScreens
             "Versículos de la Biblia", "Pasaje (por ejemplo Juan 2:3-7 o Salmo 23):",
             new EcclesiaCast.Presentation.Services.VersesRequest(string.Empty, 2, EcclesiaCast.Core.Presentation.VerseLook.Sermon, "NTV", "RVR"),
             true, (_, _) => null, ["RVR", "NTV", "NVI"])), 460);
+
+        // Tanda 28o: the windows of the copies, with the BackupSamples both benches compile.
+        yield return ("copia-guardar", () => Take(new BackupExportWindow(BackupSamples.Files, BackupSamples.Missing)), 520);
+        yield return ("copia-restaurar", () => Take(new BackupRestoreWindow(BackupSamples.Contents, carriesFiles: true)), 560);
+        yield return ("copia-conflictos", () => Take(new BackupConflictsWindow(BackupSamples.Conflicts(),
+            new Dictionary<string, string>()), 640 - 39), 760);
+        yield return ("copia-progreso", () =>
+        {
+            // Never shown, so its work never starts: the bar is put at 42 % by hand.
+            var window = new BackupProgressWindow("Guardar una copia", "Guardando la biblioteca y sus archivos…", (_, _) => { });
+            var bar = (System.Windows.Controls.ProgressBar)window.FindName("Progress");
+            bar.IsIndeterminate = false;
+            bar.Value = 42;
+            ((System.Windows.Controls.TextBlock)window.FindName("StatusText")).Text = "42 %";
+            return Take(window);
+        }, 480);
 
         yield return ("aviso-pregunta", () => Take(new NoticeWindow(
             "La canción va a la papelera y se puede recuperar durante 30 días.",
