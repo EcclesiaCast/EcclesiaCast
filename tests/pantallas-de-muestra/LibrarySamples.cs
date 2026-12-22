@@ -67,12 +67,18 @@ internal static class LibrarySamples
     ];
 
     /// <summary>
-    /// A trash with a song and a theme, deleted a few days before today at
-    /// noon: both benches, run the same day, write the same dates.
+    /// The «now» of the trash sample: a fixed day, so its dates and its
+    /// «quedan N días» do not change with the calendar (review of 28k).
+    /// </summary>
+    public static readonly DateTime TrashNow = new(2026, 12, 21, 18, 0, 0, DateTimeKind.Utc);
+
+    /// <summary>
+    /// A trash with a song and a theme, deleted a few days before
+    /// <see cref="TrashNow"/>: both benches write the same dates, any day.
     /// </summary>
     public static (ISongRepository Songs, IThemeRepository Themes) Trash(bool empty = false)
     {
-        var day = DateTime.UtcNow.Date.AddHours(15);
+        var day = TrashNow.Date.AddHours(15);
         IReadOnlyList<Song> songs = empty
             ? []
             : [new Song { Id = 1, Title = "Renuévame", DeletedAt = day.AddDays(-2) }];

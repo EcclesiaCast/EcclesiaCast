@@ -74,7 +74,7 @@ public sealed partial class ScreenBenchTests
     internal static TrashWindow Trash(bool empty)
     {
         var (songs, themes) = LibrarySamples.Trash(empty);
-        return new TrashWindow(new TrashViewModel(songs, themes));
+        return new TrashWindow(new TrashViewModel(songs, themes, () => LibrarySamples.TrashNow));
     }
 
     [AvaloniaTheory]

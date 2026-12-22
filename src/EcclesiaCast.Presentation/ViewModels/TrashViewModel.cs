@@ -18,10 +18,14 @@ public sealed partial class TrashViewModel : ObservableObject
     private readonly ISongRepository _songs;
     private readonly IThemeRepository _themes;
 
-    public TrashViewModel(ISongRepository songs, IThemeRepository themes)
+    /// <summary>The hour of «quedan N días»: the computer's; the screens benches give a fixed one.</summary>
+    private readonly Func<DateTime> _utcNow;
+
+    public TrashViewModel(ISongRepository songs, IThemeRepository themes, Func<DateTime>? utcNow = null)
     {
         _songs = songs;
         _themes = themes;
+        _utcNow = utcNow ?? (() => DateTime.UtcNow);
         Reload();
     }
 
@@ -58,7 +62,7 @@ public sealed partial class TrashViewModel : ObservableObject
     }
 
     /// <summary>Reads the trash again.</summary>
-    public void Reload() => Reload(DateTime.UtcNow);
+    public void Reload() => Reload(_utcNow());
 
     internal void Reload(DateTime nowUtc)
     {
