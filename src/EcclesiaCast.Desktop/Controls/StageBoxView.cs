@@ -53,7 +53,7 @@ public sealed class StageBoxView : Border
         _text = null;
         Child = null;
         Background = null;
-        BorderThickness = new Thickness(0);
+        ApplyFrame();
 
         if (Box.Kind == StageBoxKind.Mirror)
         {
@@ -125,11 +125,64 @@ public sealed class StageBoxView : Border
         if (Box.Kind == StageBoxKind.Overlay)
         {
             var visible = !string.IsNullOrWhiteSpace(text);
-            Background = visible ? OverlayBand : null;
-            BorderBrush = Blue;
-            BorderThickness = visible ? new Thickness(0, 3, 0, 0) : new Thickness(0);
+            // A fill the operator chose is always there; the bare box only has its band while there is a notice.
+            Background = Box.FillColors.Count > 0 ? FillBrush() : visible ? OverlayBand : null;
+            // A box with its own frame keeps it; the band line is only for the bare box.
+            if (!Box.HasBorder)
+            {
+                BorderBrush = Blue;
+                BorderThickness = visible ? new Thickness(0, 3, 0, 0) : new Thickness(0);
+            }
         }
     }
+
+    /// <summary>
+    /// The frame the operator chose for this box: it separates the live words
+    /// from the next slide so the stage does not look all stuck together.
+    /// Without one, the box has no frame.
+    /// </summary>
+    private void ApplyFrame()
+    {
+        Background = FillBrush();
+
+        if (Box.HasBorder)
+        {
+            BorderBrush = ParseBrush(Box.BorderColor);
+            BorderThickness = new Thickness(Box.BorderWidth);
+        }
+        else
+        {
+            BorderBrush = null;
+            BorderThickness = new Thickness(0);
+        }
+    }
+
+    /// <summary>
+    /// The fill behind the letters: one colour or a top-to-bottom gradient, with
+    /// the opacity the operator set. Null (nothing painted) for a box saved
+    /// before fills existed, and for the mirror, which draws its own picture.
+    /// </summary>
+    private IBrush? FillBrush()
+    {
+        var colors = Box.FillColors;
+        if (colors.Count == 0 || Box.FillOpacity <= 0 || Box.Kind == StageBoxKind.Mirror)
+            return null;
+
+        var opacity = Math.Clamp(Box.FillOpacity, 0, 1);
+        if (colors.Count == 1)
+            return new SolidColorBrush(ColorOf(colors[0])) { Opacity = opacity };
+
+        return new LinearGradientBrush
+        {
+            StartPoint = new RelativePoint(0.5, 0, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(0.5, 1, RelativeUnit.Relative),
+            GradientStops = { new GradientStop(ColorOf(colors[0]), 0), new GradientStop(ColorOf(colors[1]), 1) },
+            Opacity = opacity,
+        };
+    }
+
+    /// <summary>A damaged colour in a saved layout falls back to black, as in WPF.</summary>
+    private static Color ColorOf(string hex) => Color.TryParse(hex, out var color) ? color : Colors.Black;
 
     /// <summary>Once a second: what moves on its own is redrawn.</summary>
     public void Tick()

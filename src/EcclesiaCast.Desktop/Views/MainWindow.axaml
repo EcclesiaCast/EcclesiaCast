@@ -71,9 +71,9 @@
                             ToolTip.Tip="Volver al principio del video"/>
                     <Button Classes="sign" Content="⏪" FontSize="11" Padding="6,1" Margin="3,0,0,0"
                             Theme="{StaticResource DarkButton}"
-                            AutomationProperties.Name="Retroceder 10 segundos"
+                            AutomationProperties.Name="{t:T Video.Transporte.Atras10}"
                             Command="{Binding SkipBackwardCommand}"
-                            ToolTip.Tip="Retroceder 10 segundos"/>
+                            ToolTip.Tip="{t:T Video.Transporte.Atras10}"/>
                     <Button Classes="sign playpause" Classes.playing="{Binding IsVideoPlaying}"
                             FontSize="11" Padding="8,1" Margin="3,0,0,0"
                             Theme="{StaticResource DarkButton}"
@@ -82,9 +82,9 @@
                             ToolTip.Tip="Reproducir o pausar el video que está en pantalla"/>
                     <Button Classes="sign" Content="⏩" FontSize="11" Padding="6,1" Margin="3,0,0,0"
                             Theme="{StaticResource DarkButton}"
-                            AutomationProperties.Name="Adelantar 10 segundos"
+                            AutomationProperties.Name="{t:T Video.Transporte.Adelante10}"
                             Command="{Binding SkipForwardCommand}"
-                            ToolTip.Tip="Adelantar 10 segundos"/>
+                            ToolTip.Tip="{t:T Video.Transporte.Adelante10}"/>
                 </StackPanel>
                 <!-- El volumen: un botón de «suena / sin sonido», la barra y el porcentaje -->
                 <Grid Name="TransportVolume" Grid.Column="1" Grid.ColumnSpan="3" Margin="8,0,0,4"
@@ -119,7 +119,7 @@
                         Grid.Row="1" Minimum="0" Maximum="{Binding PlaybackDurationSeconds}"
                         Value="{Binding PlaybackPositionSeconds}"
                         VerticalAlignment="Center"
-                        AutomationProperties.Name="Avance del video"
+                        AutomationProperties.Name="{t:T Video.Transporte.Avance}"
                         ToolTip.Tip="Arrastrá para moverte dentro del video"/>
                 <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding PlaybackTimeText}" FontSize="11"
                            VerticalAlignment="Center" TextAlignment="Right"
@@ -129,7 +129,7 @@
                         Theme="{StaticResource FoldButton}"
                         Classes="foldtransport" Classes.folded="{Binding IsTransportFolded}"
                         Command="{Binding ToggleTransportFoldedCommand}"
-                        AutomationProperties.Name="Mostrar u ocultar el volumen"/>
+                        AutomationProperties.Name="{t:T Video.Transporte.Volumen}"/>
             </Grid>
         </DataTemplate>
     </Window.Resources>
@@ -203,11 +203,11 @@
         </Style>
         <Style Selector="Button.foldtransport">
             <Setter Property="Content" Value="▾"/>
-            <Setter Property="ToolTip.Tip" Value="Achicar los controles a una sola fila (esconde el volumen)"/>
+            <Setter Property="ToolTip.Tip" Value="{t:T Video.Transporte.Plegar}"/>
         </Style>
         <Style Selector="Button.foldtransport.folded">
             <Setter Property="Content" Value="▸"/>
-            <Setter Property="ToolTip.Tip" Value="Mostrar el volumen y «Sin sonido»"/>
+            <Setter Property="ToolTip.Tip" Value="{t:T Video.Transporte.Desplegar}"/>
         </Style>
 
         <!-- A button of the top bar that is on (black, clear, logo, stage, phone) -->

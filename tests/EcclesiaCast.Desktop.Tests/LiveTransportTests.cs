@@ -79,6 +79,9 @@ public sealed class LiveTransportTests
 
         Assert.Equal(1, Grid.GetRow(buttons));
         Assert.Equal(1, Grid.GetColumn(progress));
+        var fold = live.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "TransportFold");
+        Assert.Equal("▸", fold.Content);
+        Assert.Equal("Mostrar el volumen y «Sin sonido»", ToolTip.GetTip(fold));
         Assert.DoesNotContain(live.GetVisualDescendants().OfType<Slider>(), s => s.Maximum == 100 && s.IsEffectivelyVisible);
         Assert.True(open.Named<Border>("LiveFrame").Bounds.Height >= WpfPictureHeight);
     }

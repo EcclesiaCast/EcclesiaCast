@@ -91,6 +91,16 @@ internal static class MainWindowScreens
         yield return ("multivista-baja", () => Multiview(339), 900);
         // Batch 28k: one card of each kind (background of its own with «Brillo», the sermon's card, a verse).
         yield return ("diapositivas-miniaturas", Thumbnails, ThumbnailsWidth);
+        // The boxes of the stage screen with their frames and fills, at half size.
+        yield return ("escenario-marcos", StageFrames, 960);
+    }
+
+    private static FrameworkElement StageFrames()
+    {
+        var canvas = new Canvas { Width = 1920, Height = 1080, Background = Brushes.Black, ClipToBounds = true };
+        foreach (var box in StageFrameSamples.Boxes())
+            canvas.Children.Add(new EcclesiaCast.App.Controls.StageBoxView(box, null));
+        return new Viewbox { Width = 960, Height = 540, Stretch = Stretch.Uniform, Child = canvas };
     }
 
     /// <summary>The width of the sample of cards: four of 240 with 6 around each.</summary>

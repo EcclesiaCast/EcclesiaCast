@@ -1508,12 +1508,6 @@
   <data name="Falta.Copias.Detalle" xml:space="preserve">
     <value>[Ľã Mãç ŕëšţãüŕã üñã çõpïã ĥëçĥã ëñ Ŵïñđõŵš, pëŕõ šïëmpŕë ŕëëmpľãžã ţõđõ. Ãľ ĝüãŕđãŕ, ĝüãŕđã ľã ƀïƀľïõţëçã šïñ ľãš ïmáĝëñëš, vïđëõš ñï múšïçã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Falta.Detalles.Titulo" xml:space="preserve">
-    <value>[Đëţãľľëš ~~~]</value>
-  </data>
-  <data name="Falta.Detalles.Detalle" xml:space="preserve">
-    <value>[Ľãš mïñïãţüŕãš ñõ müëšţŕãñ ľã đïãpõšïţïvã ţãľ çõmõ šãľë, ý ëľ ëšçëñãŕïõ ñõ ţïëñë mãŕçõ ñï ŕëľľëñõ ëñ šüš çãjãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Comentarios.Correo.Titulo" xml:space="preserve">
     <value>[¿Ñõš đëjáš ţü çõŕŕëõ? ~~~~~~~]</value>
   </data>
@@ -1750,5 +1744,98 @@
   </data>
   <data name="Multivista.EscenarioAyuda" xml:space="preserve">
     <value>[Ľõ qüë vëñ ľõš múšïçõš ý qüïëñ pŕëđïçã, ãüñqüë ľã pãñţãľľã đë ëšçëñãŕïõ ñõ ëšţé pŕëñđïđã ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Video.Transporte.Atras10" xml:space="preserve">
+    <value>[Ŕëţŕõçëđëŕ 10 šëĝüñđõš ~~~~~~~]</value>
+  </data>
+  <data name="Video.Transporte.Adelante10" xml:space="preserve">
+    <value>[Ãđëľãñţãŕ 10 šëĝüñđõš ~~~~~~~]</value>
+  </data>
+  <data name="Video.Transporte.Avance" xml:space="preserve">
+    <value>[Ãvãñçë đëľ vïđëõ ~~~~~]</value>
+  </data>
+  <data name="Video.Transporte.Volumen" xml:space="preserve">
+    <value>[Mõšţŕãŕ ü õçüľţãŕ ëľ võľümëñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Video.Transporte.Plegar" xml:space="preserve">
+    <value>[Ãçĥïçãŕ ľõš çõñţŕõľëš ã üñã šõľã fïľã (ëšçõñđë ëľ võľümëñ) ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Video.Transporte.Desplegar" xml:space="preserve">
+    <value>[Mõšţŕãŕ ëľ võľümëñ ý «Šïñ šõñïđõ» ~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Borde" xml:space="preserve">
+    <value>[Ɓõŕđë ~~]</value>
+  </data>
+  <data name="Escenario.Borde.Con" xml:space="preserve">
+    <value>[Çõñ ƀõŕđë ~~~]</value>
+  </data>
+  <data name="Escenario.Borde.Con.Ayuda" xml:space="preserve">
+    <value>[Üñ mãŕçõ ãľŕëđëđõŕ đëľ ŕëçüãđŕõ, pãŕã qüë ñõ šë vëã ţõđõ pëĝãđõ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Borde.Grosor.Ayuda" xml:space="preserve">
+    <value>[Ĝŕõšõŕ đëľ ƀõŕđë ~~~~~]</value>
+  </data>
+  <data name="Escenario.Borde.Color" xml:space="preserve">
+    <value>[Çõľõŕ ~~]</value>
+  </data>
+  <data name="Escenario.Borde.Color.Ayuda" xml:space="preserve">
+    <value>[Ëľëĝïŕ ëľ çõľõŕ đëľ ƀõŕđë ~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Borde.Todos" xml:space="preserve">
+    <value>[Põñëŕ ëšţë ƀõŕđë ã ţõđõš ~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Borde.Todos.Ayuda" xml:space="preserve">
+    <value>[Põñë ëľ mïšmõ ƀõŕđë (ĝŕõšõŕ ý çõľõŕ) ëñ ţõđõš ľõš ŕëçüãđŕõš đë ëšţë ëšçëñãŕïõ. Šï ëšţë ŕëçüãđŕõ ñõ ţïëñë ƀõŕđë, šë ľõ šãçã ã ţõđõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Relleno" xml:space="preserve">
+    <value>[Ŕëľľëñõ ~~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Ayuda" xml:space="preserve">
+    <value>[Ľõ qüë šë pïñţã đëţŕáš đë ľã ľëţŕã đëľ ŕëçüãđŕõ ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Sin" xml:space="preserve">
+    <value>[Šïñ ŕëľľëñõ ~~~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Solido" xml:space="preserve">
+    <value>[Çõľõŕ šóľïđõ ~~~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Degrade" xml:space="preserve">
+    <value>[Đëĝŕãđé (đë ãŕŕïƀã ã ãƀãjõ) ~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Relleno.MismoQueBorde" xml:space="preserve">
+    <value>[Ëľ mïšmõ çõľõŕ đëľ ƀõŕđë ~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Color" xml:space="preserve">
+    <value>[Çõľõŕ ~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Arriba" xml:space="preserve">
+    <value>[Ãŕŕïƀã ~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Color.Ayuda" xml:space="preserve">
+    <value>[Ëľëĝïŕ ëľ çõľõŕ đëľ ŕëľľëñõ (ëľ đë ãŕŕïƀã, šï ëš đëĝŕãđé) ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Abajo" xml:space="preserve">
+    <value>[Ãƀãjõ ~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Abajo.Ayuda" xml:space="preserve">
+    <value>[Ëľ çõľõŕ đë ãƀãjõ đëľ đëĝŕãđé ~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Opacidad" xml:space="preserve">
+    <value>[Õpãçïđãđ ~~~]</value>
+  </data>
+  <data name="Escenario.Relleno.Opacidad.Ayuda" xml:space="preserve">
+    <value>[100 ëš üñ çõľõŕ pľëñõ; mëñõš đëjã vëŕ ëľ fõñđõ ñëĝŕõ đëľ ëšçëñãŕïõ ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Contraste.SinBorde" xml:space="preserve">
+    <value>[Ëšţë ŕëçüãđŕõ ñõ ţïëñë ƀõŕđë, ãší qüë ñõ ĥãý çõľõŕ qüë ţõmãŕ: šë vë šïñ ŕëľľëñõ. Põñëľë ƀõŕđë ãŕŕïƀã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Contraste.Poco" xml:space="preserve">
+    <value>[⚠ Ľã ľëţŕã çãšï ñõ šë ľëë šõƀŕë ëšţë ŕëľľëñõ (çõñţŕãšţë {0} đë {1} çõmõ míñïmõ). ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Contraste.Ajustar" xml:space="preserve">
+    <value>[Ãjüšţãŕ ëľ çõľõŕ đë ľã ľëţŕã ~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Contraste.Ajustar.Ayuda" xml:space="preserve">
+    <value>[Põñë ľã ľëţŕã ëñ ƀľãñçõ õ ñëĝŕõ, ëľ qüë mëjõŕ šë ľëã šõƀŕë ëľ ŕëľľëñõ ~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

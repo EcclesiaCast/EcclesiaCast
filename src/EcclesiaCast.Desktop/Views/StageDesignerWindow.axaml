@@ -2,6 +2,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         xmlns:views="using:EcclesiaCast.Desktop.Views"
+        xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.StageDesignerWindow"
         Title="Editor del escenario"
         Width="1400" Height="820"
@@ -198,6 +200,66 @@
                                      Margin="4,0,0,0" Click="Align_Click" Tag="Right"/>
                     </StackPanel>
                     <CheckBox Name="BoldBox" Content="Negrita" Click="Bold_Click"/>
+
+                    <!-- Borde: separa la letra de la próxima diapositiva (pedido del issue #52) -->
+                    <TextBlock Text="{t:T Escenario.Borde}" Classes="fieldLabel"/>
+                    <CheckBox Name="BorderBox" Content="{t:T Escenario.Borde.Con}" Click="Border_Click"
+                              ToolTip.Tip="{t:T Escenario.Borde.Con.Ayuda}"/>
+                    <StackPanel Name="BorderOptions" Orientation="Horizontal" Margin="0,6,0,0">
+                        <controls:NumericField Name="BorderWidthField" Minimum="1" Maximum="30" Step="1" Decimals="0"
+                                               ToolTip.Tip="{t:T Escenario.Borde.Grosor.Ayuda}"/>
+                        <Button Name="BorderColorButton" Theme="{StaticResource DarkButton}" Padding="10,5" Margin="8,0,0,0"
+                                Click="BorderColor_Click" ToolTip.Tip="{t:T Escenario.Borde.Color.Ayuda}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Name="BorderSwatch" Width="16" Height="16" CornerRadius="3" BorderBrush="White" BorderThickness="1"/>
+                                <TextBlock Text="{t:T Escenario.Borde.Color}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <Button Name="BorderAllButton" Content="{t:T Escenario.Borde.Todos}" Theme="{StaticResource DarkButton}"
+                            FontSize="11" Padding="10,5" Margin="0,6,0,0" HorizontalAlignment="Left" Click="BorderAll_Click"
+                            ToolTip.Tip="{t:T Escenario.Borde.Todos.Ayuda}"/>
+
+                    <!-- Relleno: color de fondo del recuadro, con aviso si la letra no se lee -->
+                    <TextBlock Text="{t:T Escenario.Relleno}" Classes="fieldLabel"/>
+                    <ComboBox Name="FillBox" FontSize="12" HorizontalAlignment="Stretch"
+                              ToolTip.Tip="{t:T Escenario.Relleno.Ayuda}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:StageFillChoice">
+                                <TextBlock Text="{Binding Text}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <StackPanel Name="FillOptions" Margin="0,6,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Name="FillColorButton" Theme="{StaticResource DarkButton}" Padding="10,5"
+                                    Click="FillColor_Click" ToolTip.Tip="{t:T Escenario.Relleno.Color.Ayuda}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Name="FillSwatch" Width="16" Height="16" CornerRadius="3" BorderBrush="White" BorderThickness="1"/>
+                                    <TextBlock Name="FillColorLabel" Text="{t:T Escenario.Relleno.Color}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Name="FillColor2Button" Theme="{StaticResource DarkButton}" Padding="10,5" Margin="8,0,0,0"
+                                    Click="FillColor2_Click" ToolTip.Tip="{t:T Escenario.Relleno.Abajo.Ayuda}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Name="FillSwatch2" Width="16" Height="16" CornerRadius="3" BorderBrush="White" BorderThickness="1"/>
+                                    <TextBlock Text="{t:T Escenario.Relleno.Abajo}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <TextBlock Text="{t:T Escenario.Relleno.Opacidad}" Foreground="{StaticResource MutedBrush}" FontSize="11"
+                                       VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <controls:NumericField Name="FillOpacityField" Minimum="5" Maximum="100" Step="5" Decimals="0"
+                                                   ToolTip.Tip="{t:T Escenario.Relleno.Opacidad.Ayuda}"/>
+                            <TextBlock Text="%" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Name="ContrastNote" Foreground="#E8B04A" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"
+                               IsVisible="False"/>
+                    <Button Name="FixContrastButton" Content="{t:T Escenario.Contraste.Ajustar}" Theme="{StaticResource DarkButton}"
+                            FontSize="11" Padding="10,5" Margin="0,6,0,0" HorizontalAlignment="Left" IsVisible="False"
+                            Click="FixContrast_Click" ToolTip.Tip="{t:T Escenario.Contraste.Ajustar.Ayuda}"/>
 
                     <TextBlock Text="Lugar y tamaño del recuadro" Classes="fieldLabel" Margin="0,18,0,3"/>
                     <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">

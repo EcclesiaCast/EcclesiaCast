@@ -1,8 +1,12 @@
 using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
+
+/// <summary>One line of the fill box of the stage designer.</summary>
+public sealed record StageFillChoice(StageFill Fill, string Text);
 
 /// <summary>
 /// Backs the stage designer: the saved arrangements of the stage screen
@@ -272,6 +276,124 @@ public sealed class StageDesignerViewModel
     {
         if (Selected is { } box)
             box.Bold = bold;
+    }
+
+    // ── Frame and fill of the selected box (batch 28k, as WPF's designer) ─────
+
+    private double _lastBorderWidth = StageBox.DefaultBorderWidth;
+
+    /// <summary>The width a frame taken off and put on again comes back with.</summary>
+    public double LastBorderWidth => _lastBorderWidth;
+
+    /// <summary>Puts a frame on the selected box (with the last width it had) or takes it off.</summary>
+    public void SetBorder(bool on)
+    {
+        if (Selected is not { } box)
+            return;
+
+        if (on)
+        {
+            box.BorderWidth = Math.Clamp(_lastBorderWidth, 1, StageBox.MaxBorderWidth);
+            return;
+        }
+
+        if (box.HasBorder)
+            _lastBorderWidth = box.BorderWidth;
+        box.BorderWidth = 0;
+    }
+
+    public void SetBorderWidth(double width)
+    {
+        if (Selected is not { HasBorder: true } box)
+            return;
+
+        box.BorderWidth = Math.Clamp(width, 1, StageBox.MaxBorderWidth);
+        _lastBorderWidth = box.BorderWidth;
+    }
+
+    /// <summary>Opens the colour picker on the frame of the selected box. Null when cancelled.</summary>
+    public string? PickBorderColor()
+    {
+        if (Selected is not { } box || _colorPicker.Pick(box.BorderColor) is not { } hex)
+            return null;
+
+        box.BorderColor = hex;
+        return hex;
+    }
+
+    /// <summary>The selected box's frame (or none) on every box of this layout.</summary>
+    public void BorderOnAll()
+    {
+        if (Selected is not { } chosen)
+            return;
+
+        foreach (var box in Current.Boxes)
+        {
+            box.BorderWidth = chosen.BorderWidth;
+            box.BorderColor = chosen.BorderColor;
+        }
+    }
+
+    /// <summary>What the fill box offers, in its order, with the name the operator reads (in the language of the moment).</summary>
+    public static IReadOnlyList<StageFillChoice> FillChoices =>
+    [
+        new(StageFill.None, Textos.Escenario_Relleno_Sin),
+        new(StageFill.Solid, Textos.Escenario_Relleno_Solido),
+        new(StageFill.Gradient, Textos.Escenario_Relleno_Degrade),
+        new(StageFill.Border, Textos.Escenario_Relleno_MismoQueBorde),
+    ];
+
+    public void SetFill(StageFill fill)
+    {
+        if (Selected is { } box)
+            box.Fill = fill;
+    }
+
+    /// <summary>Opens the colour picker on the fill (or on the bottom of a gradient). Null when cancelled.</summary>
+    public string? PickFillColor(bool bottom)
+    {
+        if (Selected is not { } box)
+            return null;
+
+        if (_colorPicker.Pick(bottom ? box.FillColor2 : box.FillColor) is not { } hex || hex == _colorPicker.Transparent)
+            return null;
+
+        if (bottom)
+            box.FillColor2 = hex;
+        else
+            box.FillColor = hex;
+        return hex;
+    }
+
+    /// <summary>How opaque the fill is, as a percent (5 to 100).</summary>
+    public void SetFillOpacity(double percent)
+    {
+        if (Selected is { } box)
+            box.FillOpacity = Math.Clamp(percent / 100, 0.05, 1);
+    }
+
+    /// <summary>
+    /// What to tell about the fill of a box: it takes the colour of a frame it does not have,
+    /// or the letters are hard to read over it. Null when all is well.
+    /// </summary>
+    public static string? ContrastNote(StageBox box)
+    {
+        if (box.Fill == StageFill.Border && !box.HasBorder)
+            return Textos.Escenario_Contraste_SinBorde;
+        if (StageContrast.IsHardToRead(box))
+            return string.Format(Textos.Escenario_Contraste_Poco,
+                StageContrast.Ratio(box)?.ToString("0.0"), StageContrast.Required(box).ToString("0.#"));
+        return null;
+    }
+
+    /// <summary>Puts the letters of the selected box in the colour that reads best over its fill; the colour, or null when there is nothing to fix.</summary>
+    public string? FixContrast()
+    {
+        if (Selected is not { } box || StageContrast.SuggestedText(box) is not { } hex)
+            return null;
+
+        box.Color = hex;
+        return hex;
     }
 
     /// <summary>The numbers typed in the position and size fields, kept inside the canvas.</summary>

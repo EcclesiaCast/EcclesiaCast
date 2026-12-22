@@ -8,6 +8,7 @@ using Avalonia.Media;
 using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Services;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -34,6 +35,9 @@ public sealed partial class StageDesignerWindow : Window
     private readonly Dictionary<StageBox, StageBoxView> _views = [];
     private readonly List<StageKindChoice> _kinds =
         [.. StageDesignerViewModel.Kinds.Select(k => new StageKindChoice(k, StageBox.KindName(k)))];
+
+    /// <summary>The lines of the fill box, made once so the box finds its choice by identity.</summary>
+    private readonly IReadOnlyList<StageFillChoice> _fills = StageDesignerViewModel.FillChoices;
 
     /// <summary>The box chosen: the view model keeps it.</summary>
     private StageBox? Chosen
@@ -66,6 +70,10 @@ public sealed partial class StageDesignerWindow : Window
         FontBox.SelectionChanged += (_, _) => FontChanged(FontBox.SelectedItem as string);
         FontBox.LostFocus += (_, _) => FontChanged(null);
         FontSizeField.ValueChanged += (_, _) => FontSizeChanged();
+        FillBox.ItemsSource = _fills;
+        FillBox.SelectionChanged += (_, _) => FillChanged();
+        BorderWidthField.ValueChanged += (_, _) => BorderWidthChanged();
+        FillOpacityField.ValueChanged += (_, _) => FillOpacityChanged();
         foreach (var field in new[] { XField, YField, WField, HField })
             field.ValueChanged += (_, _) => GeometryChanged();
 
@@ -272,6 +280,8 @@ public sealed partial class StageDesignerWindow : Window
             AlignCenter.IsChecked = box.Align == StageAlign.Center;
             AlignRight.IsChecked = box.Align == StageAlign.Right;
             BoldBox.IsChecked = box.Bold;
+            ShowBorder(box);
+            ShowFill(box);
             ShowGeometry(box);
             ShowKindSpecifics(box);
         }
@@ -399,6 +409,137 @@ public sealed partial class StageDesignerWindow : Window
             return;
 
         _vm.SetBold(BoldBox.IsChecked == true);
+        Touch();
+    }
+
+    // ── Borde ────────────────────────────────────────────────────
+
+    private void ShowBorder(StageBox box)
+    {
+        BorderBox.IsChecked = box.HasBorder;
+        BorderOptions.IsEnabled = box.HasBorder;
+        BorderWidthField.SetSilently(box.HasBorder ? box.BorderWidth : _vm.LastBorderWidth);
+        BorderSwatch.Background = Swatch(box.BorderColor);
+    }
+
+    private static IBrush Swatch(string hex) =>
+        Color.TryParse(hex, out var color) ? new SolidColorBrush(color) : Brushes.Gray;
+
+    private void Border_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Chosen is not { } box)
+            return;
+
+        _vm.SetBorder(BorderBox.IsChecked == true);
+        ShowBorder(box);
+        Touch();
+    }
+
+    private void BorderWidthChanged()
+    {
+        if (_loading || Chosen is not { HasBorder: true })
+            return;
+
+        _vm.SetBorderWidth(BorderWidthField.Value);
+        Touch();
+    }
+
+    private void BorderColor_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Chosen is not { } box || _vm.PickBorderColor() is null)
+            return;
+
+        ShowBorder(box);
+        // A fill that takes the colour of the frame follows it.
+        ShowFill(box);
+        Touch();
+    }
+
+    private void BorderAll_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Chosen is null)
+            return;
+
+        _vm.BorderOnAll();
+        foreach (var view in _views.Values)
+            view.Apply();
+        Touch();
+    }
+
+    // ── Relleno ──────────────────────────────────────────────────
+
+    private void ShowFill(StageBox box)
+    {
+        var wasLoading = _loading;
+        _loading = true;
+        FillBox.SelectedItem = _fills.First(c => c.Fill == box.Fill);
+        _loading = wasLoading;
+        FillOptions.IsVisible = box.Fill is StageFill.Solid or StageFill.Gradient;
+        FillColor2Button.IsVisible = box.Fill == StageFill.Gradient;
+        FillColorLabel.Text = box.Fill == StageFill.Gradient ? Textos.Escenario_Relleno_Arriba : Textos.Escenario_Relleno_Color;
+        FillOpacityField.SetSilently(Math.Round(box.FillOpacity * 100));
+        FillSwatch.Background = Swatch(box.FillColor);
+        FillSwatch2.Background = Swatch(box.FillColor2);
+        UpdateContrast(box);
+    }
+
+    /// <summary>
+    /// Warns when the letters are hard to read over the fill (or the fill takes
+    /// a border colour that is not there) and offers to fix the letter colour.
+    /// </summary>
+    private void UpdateContrast(StageBox box)
+    {
+        var note = StageDesignerViewModel.ContrastNote(box);
+        ContrastNote.Text = note ?? string.Empty;
+        ContrastNote.IsVisible = note is not null;
+        FixContrastButton.IsVisible = StageContrast.SuggestedText(box) is not null;
+    }
+
+    private void FillChanged()
+    {
+        if (_loading || Chosen is not { } box || FillBox.SelectedItem is not StageFillChoice choice)
+            return;
+
+        _vm.SetFill(choice.Fill);
+        ShowFill(box);
+        Touch();
+    }
+
+    private void FillColor_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Chosen is not { } box || _vm.PickFillColor(bottom: false) is null)
+            return;
+
+        ShowFill(box);
+        Touch();
+    }
+
+    private void FillColor2_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Chosen is not { } box || _vm.PickFillColor(bottom: true) is null)
+            return;
+
+        ShowFill(box);
+        Touch();
+    }
+
+    private void FillOpacityChanged()
+    {
+        if (_loading || Chosen is not { } box)
+            return;
+
+        _vm.SetFillOpacity(FillOpacityField.Value);
+        UpdateContrast(box);
+        Touch();
+    }
+
+    private void FixContrast_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Chosen is not { } box || _vm.FixContrast() is not { } hex)
+            return;
+
+        ShowColor(hex);
+        UpdateContrast(box);
         Touch();
     }
 

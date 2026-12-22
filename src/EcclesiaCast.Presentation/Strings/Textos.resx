@@ -1856,12 +1856,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Falta.Copias.Detalle" xml:space="preserve">
     <value>La Mac restaura una copia hecha en Windows, pero siempre reemplaza todo. Al guardar, guarda la biblioteca sin las imágenes, videos ni música.</value>
   </data>
-  <data name="Falta.Detalles.Titulo" xml:space="preserve">
-    <value>Detalles</value>
-  </data>
-  <data name="Falta.Detalles.Detalle" xml:space="preserve">
-    <value>Las miniaturas no muestran la diapositiva tal como sale, y el escenario no tiene marco ni relleno en sus cajas.</value>
-  </data>
   <data name="Comentarios.Correo.Titulo" xml:space="preserve">
     <value>¿Nos dejás tu correo?</value>
     <comment>Feedback window: asked once when «Enviar» is pressed without an address.</comment>
@@ -2105,5 +2099,103 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Multivista.EscenarioAyuda" xml:space="preserve">
     <value>Lo que ven los músicos y quien predica, aunque la pantalla de escenario no esté prendida</value>
+  </data>
+  <data name="Video.Transporte.Atras10" xml:space="preserve">
+    <value>Retroceder 10 segundos</value>
+    <comment>The controls of the video on screen (under LIVE).</comment>
+  </data>
+  <data name="Video.Transporte.Adelante10" xml:space="preserve">
+    <value>Adelantar 10 segundos</value>
+  </data>
+  <data name="Video.Transporte.Avance" xml:space="preserve">
+    <value>Avance del video</value>
+  </data>
+  <data name="Video.Transporte.Volumen" xml:space="preserve">
+    <value>Mostrar u ocultar el volumen</value>
+  </data>
+  <data name="Video.Transporte.Plegar" xml:space="preserve">
+    <value>Achicar los controles a una sola fila (esconde el volumen)</value>
+  </data>
+  <data name="Video.Transporte.Desplegar" xml:space="preserve">
+    <value>Mostrar el volumen y «Sin sonido»</value>
+  </data>
+  <data name="Escenario.Borde" xml:space="preserve">
+    <value>Borde</value>
+    <comment>Stage designer: the title of the frame options of a box.</comment>
+  </data>
+  <data name="Escenario.Borde.Con" xml:space="preserve">
+    <value>Con borde</value>
+  </data>
+  <data name="Escenario.Borde.Con.Ayuda" xml:space="preserve">
+    <value>Un marco alrededor del recuadro, para que no se vea todo pegado</value>
+  </data>
+  <data name="Escenario.Borde.Grosor.Ayuda" xml:space="preserve">
+    <value>Grosor del borde</value>
+  </data>
+  <data name="Escenario.Borde.Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Escenario.Borde.Color.Ayuda" xml:space="preserve">
+    <value>Elegir el color del borde</value>
+  </data>
+  <data name="Escenario.Borde.Todos" xml:space="preserve">
+    <value>Poner este borde a todos</value>
+  </data>
+  <data name="Escenario.Borde.Todos.Ayuda" xml:space="preserve">
+    <value>Pone el mismo borde (grosor y color) en todos los recuadros de este escenario. Si este recuadro no tiene borde, se lo saca a todos.</value>
+  </data>
+  <data name="Escenario.Relleno" xml:space="preserve">
+    <value>Relleno</value>
+    <comment>Stage designer: the title of the fill options of a box.</comment>
+  </data>
+  <data name="Escenario.Relleno.Ayuda" xml:space="preserve">
+    <value>Lo que se pinta detrás de la letra del recuadro</value>
+  </data>
+  <data name="Escenario.Relleno.Sin" xml:space="preserve">
+    <value>Sin relleno</value>
+  </data>
+  <data name="Escenario.Relleno.Solido" xml:space="preserve">
+    <value>Color sólido</value>
+  </data>
+  <data name="Escenario.Relleno.Degrade" xml:space="preserve">
+    <value>Degradé (de arriba a abajo)</value>
+  </data>
+  <data name="Escenario.Relleno.MismoQueBorde" xml:space="preserve">
+    <value>El mismo color del borde</value>
+  </data>
+  <data name="Escenario.Relleno.Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Escenario.Relleno.Arriba" xml:space="preserve">
+    <value>Arriba</value>
+    <comment>The label of the top colour when the fill is a gradient.</comment>
+  </data>
+  <data name="Escenario.Relleno.Color.Ayuda" xml:space="preserve">
+    <value>Elegir el color del relleno (el de arriba, si es degradé)</value>
+  </data>
+  <data name="Escenario.Relleno.Abajo" xml:space="preserve">
+    <value>Abajo</value>
+  </data>
+  <data name="Escenario.Relleno.Abajo.Ayuda" xml:space="preserve">
+    <value>El color de abajo del degradé</value>
+  </data>
+  <data name="Escenario.Relleno.Opacidad" xml:space="preserve">
+    <value>Opacidad</value>
+  </data>
+  <data name="Escenario.Relleno.Opacidad.Ayuda" xml:space="preserve">
+    <value>100 es un color pleno; menos deja ver el fondo negro del escenario</value>
+  </data>
+  <data name="Escenario.Contraste.SinBorde" xml:space="preserve">
+    <value>Este recuadro no tiene borde, así que no hay color que tomar: se ve sin relleno. Ponele borde arriba.</value>
+  </data>
+  <data name="Escenario.Contraste.Poco" xml:space="preserve">
+    <value>⚠ La letra casi no se lee sobre este relleno (contraste {0} de {1} como mínimo).</value>
+    <comment>{0}: the contrast the box has; {1}: the least it needs.</comment>
+  </data>
+  <data name="Escenario.Contraste.Ajustar" xml:space="preserve">
+    <value>Ajustar el color de la letra</value>
+  </data>
+  <data name="Escenario.Contraste.Ajustar.Ayuda" xml:space="preserve">
+    <value>Pone la letra en blanco o negro, el que mejor se lea sobre el relleno</value>
   </data>
 </root>
