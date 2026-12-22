@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        x:Class="EcclesiaCast.Desktop.Views.BackupRestoreWindow"
+        x:DataType="vm:BackupRestoreViewModel"
+        Title="{t:T Copias.Restaurar.Titulo}"
+        Width="560" MinWidth="460" MinHeight="420"
+        SizeToContent="Height" MaxHeight="760"
+        ShowInTaskbar="False">
+    <!-- WPF's BackupRestoreWindow: what comes back of the copy, and added or in place of what is here. -->
+    <Grid Margin="18" RowDefinitions="Auto,Auto,*,Auto,Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Name="SummaryText" Text="{Binding SummaryText}" FontSize="13" TextWrapping="Wrap"
+                   Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="1" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"
+                   Text="{t:T Copias.Restaurar.Pregunta}"/>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                CornerRadius="4" MinHeight="120">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl Name="PartsList" ItemsSource="{Binding Parts}" Margin="12,6,12,6">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BackupRestorePart">
+                            <CheckBox IsChecked="{Binding IsChecked}" IsEnabled="{Binding HasAny}" Margin="0,4"
+                                      FontSize="13" VerticalContentAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Title}" FontSize="13"/>
+                                    <TextBlock Text="{Binding Detail}" FontSize="12" Margin="8,0,0,0"
+                                               Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </CheckBox>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,6,0,0">
+            <Button Content="{t:T Copias.Restaurar.Todo}" FontSize="11" Padding="10,3"
+                    Theme="{StaticResource DarkButton}" Click="CheckAll_Click"/>
+            <Button Content="{t:T Copias.Restaurar.Nada}" FontSize="11" Padding="10,3" Margin="4,0,0,0"
+                    Theme="{StaticResource DarkButton}" Click="CheckNone_Click"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Margin="0,14,0,0">
+            <TextBlock FontSize="13" FontWeight="SemiBold" Margin="0,0,0,4"
+                       Text="{t:T Copias.Restaurar.YLoQueTenes}"/>
+            <RadioButton Name="MergeOption" GroupName="Mode" IsChecked="{Binding IsMerge}" Margin="0,4"
+                         VerticalContentAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="{t:T Copias.Restaurar.Sumar}" FontSize="13"/>
+                    <TextBlock Text="{t:T Copias.Restaurar.SumarDetalle}"
+                               Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap"/>
+                </StackPanel>
+            </RadioButton>
+            <RadioButton Name="ReplaceOption" GroupName="Mode" IsChecked="{Binding IsReplace}" Margin="0,4"
+                         VerticalContentAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="{t:T Copias.Restaurar.ReemplazarOpcion}" FontSize="13"/>
+                    <TextBlock Name="ReplaceDetail" Text="{Binding ReplaceDetail}"
+                               Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap"/>
+                </StackPanel>
+            </RadioButton>
+        </StackPanel>
+
+        <Border Grid.Row="5" IsVisible="{Binding HasWarning}"
+                Background="#2A2418" BorderBrush="#7A5A18" BorderThickness="1"
+                CornerRadius="6" Padding="12,10" Margin="0,12,0,0">
+            <TextBlock Text="{Binding Warning}" FontSize="12" Foreground="#E8D9A8" TextWrapping="Wrap"/>
+        </Border>
+
+        <DockPanel Grid.Row="6" Margin="0,16,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="{t:T Copias.Restaurar.Cancelar}" Theme="{StaticResource DarkButton}" IsCancel="True"
+                        Padding="18,9" Click="Cancel_Click"/>
+                <Button Name="AcceptButton" Content="{t:T Copias.Restaurar.Seguir}" Theme="{StaticResource AccentButton}"
+                        IsDefault="True" IsEnabled="{Binding CanAccept}" Padding="18,9" Margin="10,0,0,0"
+                        Click="Accept_Click"/>
+            </StackPanel>
+            <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" VerticalAlignment="Center"
+                       Margin="0,0,12,0" Text="{t:T Copias.Restaurar.Pie}"/>
+        </DockPanel>
+    </Grid>
+</Window>

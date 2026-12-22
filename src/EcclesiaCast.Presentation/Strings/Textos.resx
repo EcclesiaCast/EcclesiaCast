@@ -705,9 +705,567 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Listo</value>
     <comment>Title of that result.</comment>
   </data>
-  <data name="Copias.Restaurar.Archivos" xml:space="preserve">
-    <value>{0} archivos (imágenes, videos y música), que van a la carpeta «medios» de EcclesiaCast; si son muchos, tarda un rato</value>
-    <comment>One line of the list of what a copy has, before restoring it. {0}: how many files the copy carries.</comment>
+  <data name="Copias.Faltan.AhoraNo" xml:space="preserve">
+    <value>Ahora no</value>
+    <comment>Button of the question of the missing files right after a restore: do nothing now.</comment>
+  </data>
+  <data name="Copias.Faltan.TituloDespues" xml:space="preserve">
+    <value>Faltan archivos de la copia</value>
+    <comment>Title of that question right after a restore.</comment>
+  </data>
+  <data name="Copias.Faltan.Buscando" xml:space="preserve">
+    <value>Buscando en «{0}»…</value>
+    <comment>Heading of the progress window while looking for the missing files. {0}: the folder.</comment>
+  </data>
+  <data name="Copias.TodosLosArchivos" xml:space="preserve">
+    <value>Todos los archivos</value>
+    <comment>Filter of the file dialogs of the copies: any file.</comment>
+  </data>
+  <data name="Copias.Guardar.Titulo" xml:space="preserve">
+    <value>Guardar una copia de la biblioteca</value>
+    <comment>Title of the window that chooses the files of a copy, and of the save dialog.</comment>
+  </data>
+  <data name="Copias.Guardar.Filtro" xml:space="preserve">
+    <value>Copia de EcclesiaCast (*.ecbackup)</value>
+    <comment>Filter of the save dialog.</comment>
+  </data>
+  <data name="Copias.Guardar.Siempre" xml:space="preserve">
+    <value>Las canciones, las Biblias, los temas, las playlists y la lista de medios van siempre.</value>
+    <comment>First line of the window that chooses the files of a copy.</comment>
+  </data>
+  <data name="Copias.Guardar.Elegi" xml:space="preserve">
+    <value>Elegí qué archivos de imágenes, videos y música van adentro. Los que no marques quedan sólo con su nombre: en otra computadora no se van a ver.</value>
+    <comment>Second line of that window.</comment>
+  </data>
+  <data name="Copias.Guardar.SinArchivos" xml:space="preserve">
+    <value>La biblioteca no tiene archivos de imágenes, videos ni música en esta computadora.</value>
+    <comment>In place of the list when there are no files.</comment>
+  </data>
+  <data name="Copias.Guardar.Detalle" xml:space="preserve">
+    <value>{0} · {1}</value>
+    <comment>Under each group of files. {0}: how many files («12 archivos»); {1}: how much they weigh.</comment>
+  </data>
+  <data name="Copias.Guardar.UnArchivo" xml:space="preserve">
+    <value>1 archivo</value>
+    <comment>One file in a group.</comment>
+  </data>
+  <data name="Copias.Guardar.Archivos" xml:space="preserve">
+    <value>{0} archivos</value>
+    <comment>Several files in a group. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Guardar.FaltaUno" xml:space="preserve">
+    <value>1 archivo de la biblioteca no está en esta computadora, así que no puede ir en la copia.</value>
+    <comment>Warning under the list: one file is missing.</comment>
+  </data>
+  <data name="Copias.Guardar.FaltanVarios" xml:space="preserve">
+    <value>{0} archivos de la biblioteca no están en esta computadora, así que no pueden ir en la copia.</value>
+    <comment>Warning under the list: several files are missing. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Guardar.TotalNada" xml:space="preserve">
+    <value>La copia va a ser chica: sólo la biblioteca, sin archivos.</value>
+    <comment>Under the list when nothing is ticked.</comment>
+  </data>
+  <data name="Copias.Guardar.Total" xml:space="preserve">
+    <value>Los archivos elegidos suman {0}, más la biblioteca. Fijate que entre donde la vas a guardar.</value>
+    <comment>Under the list. {0}: how much the ticked files weigh.</comment>
+  </data>
+  <data name="Copias.Guardar.Todo" xml:space="preserve">
+    <value>Todo</value>
+    <comment>Button: tick every group.</comment>
+  </data>
+  <data name="Copias.Guardar.Nada" xml:space="preserve">
+    <value>Nada</value>
+    <comment>Button: untick every group.</comment>
+  </data>
+  <data name="Copias.Guardar.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+    <comment>Button: close without saving.</comment>
+  </data>
+  <data name="Copias.Guardar.Aceptar" xml:space="preserve">
+    <value>Guardar la copia…</value>
+    <comment>Button: go on to choose where to save it.</comment>
+  </data>
+  <data name="Copias.Guardar.Progreso" xml:space="preserve">
+    <value>Guardar una copia</value>
+    <comment>Title of the progress window while saving.</comment>
+  </data>
+  <data name="Copias.Guardar.ProgresoBiblioteca" xml:space="preserve">
+    <value>Guardando la biblioteca…</value>
+    <comment>Heading of that window when no files go in.</comment>
+  </data>
+  <data name="Copias.Guardar.ProgresoConArchivos" xml:space="preserve">
+    <value>Guardando la biblioteca y sus archivos…</value>
+    <comment>Heading of that window when files go in.</comment>
+  </data>
+  <data name="Copias.Guardar.NoSePudoPreparar" xml:space="preserve">
+    <value>No se pudo preparar la copia</value>
+    <comment>Title of the error when the files of the library could not be read.</comment>
+  </data>
+  <data name="Copias.Guardar.NoSePudo" xml:space="preserve">
+    <value>No se pudo guardar la copia</value>
+    <comment>Title of the error when saving failed.</comment>
+  </data>
+  <data name="Copias.Guardar.QuedoEn" xml:space="preserve">
+    <value>La copia quedó en:
+
+{0}
+
+({1})</value>
+    <comment>Notice after saving. {0}: where; {1}: its size.</comment>
+  </data>
+  <data name="Copias.Guardar.NoSeLeyoUno" xml:space="preserve">
+    <value>No se pudo leer «{0}», así que no va en la copia.</value>
+    <comment>Added to that notice when one file could not be read. {0}: its name.</comment>
+  </data>
+  <data name="Copias.Guardar.NoSeLeyeronVarios" xml:space="preserve">
+    <value>No se pudieron leer {0} archivos, así que no van en la copia (por ejemplo «{1}»).</value>
+    <comment>Added to that notice when several could not be read. {0}: how many; {1}: the name of one.</comment>
+  </data>
+  <data name="Copias.Guardar.GuardalaAfuera" xml:space="preserve">
+    <value>Guardala fuera de esta computadora — en un pendrive o en la nube —, porque si se rompe el disco se va con él.</value>
+    <comment>End of that notice.</comment>
+  </data>
+  <data name="Copias.Guardar.Guardada" xml:space="preserve">
+    <value>Copia guardada</value>
+    <comment>Title of that notice.</comment>
+  </data>
+  <data name="Copias.Restaurar.Titulo" xml:space="preserve">
+    <value>Restaurar desde una copia</value>
+    <comment>Title of the open dialog and of the window that chooses what comes back.</comment>
+  </data>
+  <data name="Copias.Restaurar.Filtro" xml:space="preserve">
+    <value>Copia de EcclesiaCast (*.ecbackup;*.db)</value>
+    <comment>Filter of the open dialog.</comment>
+  </data>
+  <data name="Copias.Restaurar.NoEsCopia" xml:space="preserve">
+    <value>Buscá el que termina en «.ecbackup», o el archivo «ecclesiacast.db».</value>
+    <comment>Notice when the chosen file is not a copy.</comment>
+  </data>
+  <data name="Copias.Restaurar.NoEsCopiaTitulo" xml:space="preserve">
+    <value>Ese archivo no es una copia de EcclesiaCast</value>
+    <comment>Title of that notice.</comment>
+  </data>
+  <data name="Copias.Restaurar.MasNueva" xml:space="preserve">
+    <value>Esa copia la hizo una versión de EcclesiaCast más nueva que la que tenés instalada.
+
+Actualizá el programa y volvé a intentarlo.</value>
+    <comment>Notice when the copy comes from a newer version.</comment>
+  </data>
+  <data name="Copias.Restaurar.NoSePudoLeer" xml:space="preserve">
+    <value>No se pudo leer la copia</value>
+    <comment>Title of the error when the copy could not be read.</comment>
+  </data>
+  <data name="Copias.Restaurar.NoSePudo" xml:space="preserve">
+    <value>No se pudo restaurar la copia</value>
+    <comment>Title of the error when preparing the restore failed.</comment>
+  </data>
+  <data name="Copias.Restaurar.LaCopiaTiene" xml:space="preserve">
+    <value>La copia tiene {0}.</value>
+    <comment>First line of the window. {0}: what it holds («44 canciones, 3 sermones… y 2 playlists»).</comment>
+  </data>
+  <data name="Copias.Restaurar.Y" xml:space="preserve">
+    <value>{0} y {1}</value>
+    <comment>Joins the last of that list. {0}: all but the last, with commas; {1}: the last one.</comment>
+  </data>
+  <data name="Copias.Restaurar.Pregunta" xml:space="preserve">
+    <value>¿Qué querés traer de la copia?</value>
+    <comment>Over the list of kinds.</comment>
+  </data>
+  <data name="Copias.Restaurar.NoTiene" xml:space="preserve">
+    <value>(la copia no tiene)</value>
+    <comment>Beside a kind the copy has none of.</comment>
+  </data>
+  <data name="Copias.Restaurar.Canciones" xml:space="preserve">
+    <value>Canciones</value>
+    <comment>A kind of the list.</comment>
+  </data>
+  <data name="Copias.Restaurar.Sermones" xml:space="preserve">
+    <value>Sermones</value>
+    <comment>A kind of the list.</comment>
+  </data>
+  <data name="Copias.Restaurar.Biblias" xml:space="preserve">
+    <value>Biblias</value>
+    <comment>A kind of the list.</comment>
+  </data>
+  <data name="Copias.Restaurar.Temas" xml:space="preserve">
+    <value>Temas</value>
+    <comment>A kind of the list.</comment>
+  </data>
+  <data name="Copias.Restaurar.Playlists" xml:space="preserve">
+    <value>Playlists</value>
+    <comment>A kind of the list.</comment>
+  </data>
+  <data name="Copias.Restaurar.MediosDe" xml:space="preserve">
+    <value>Medios · {0}</value>
+    <comment>A media tab in the list. {0}: the tab.</comment>
+  </data>
+  <data name="Copias.Restaurar.UnaCancion" xml:space="preserve">
+    <value>1 canción</value>
+    <comment>Count of songs.</comment>
+  </data>
+  <data name="Copias.Restaurar.VariasCanciones" xml:space="preserve">
+    <value>{0} canciones</value>
+    <comment>Count of songs. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Restaurar.UnSermon" xml:space="preserve">
+    <value>1 sermón</value>
+    <comment>Count of sermons.</comment>
+  </data>
+  <data name="Copias.Restaurar.VariosSermones" xml:space="preserve">
+    <value>{0} sermones</value>
+    <comment>Count of sermons. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Restaurar.UnaVersion" xml:space="preserve">
+    <value>1 versión</value>
+    <comment>Count of Bible versions, beside «Biblias».</comment>
+  </data>
+  <data name="Copias.Restaurar.VariasVersiones" xml:space="preserve">
+    <value>{0} versiones</value>
+    <comment>Count of Bible versions, beside «Biblias». {0}: how many.</comment>
+  </data>
+  <data name="Copias.Restaurar.UnaVersionDeLaBiblia" xml:space="preserve">
+    <value>1 versión de la Biblia</value>
+    <comment>Count of Bible versions in the first line.</comment>
+  </data>
+  <data name="Copias.Restaurar.VariasVersionesDeLaBiblia" xml:space="preserve">
+    <value>{0} versiones de la Biblia</value>
+    <comment>Count of Bible versions in the first line. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Restaurar.UnTema" xml:space="preserve">
+    <value>1 tema</value>
+    <comment>Count of themes.</comment>
+  </data>
+  <data name="Copias.Restaurar.VariosTemas" xml:space="preserve">
+    <value>{0} temas</value>
+    <comment>Count of themes. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Restaurar.UnaPlaylist" xml:space="preserve">
+    <value>1 playlist</value>
+    <comment>Count of playlists.</comment>
+  </data>
+  <data name="Copias.Restaurar.VariasPlaylists" xml:space="preserve">
+    <value>{0} playlists</value>
+    <comment>Count of playlists. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Restaurar.UnLogo" xml:space="preserve">
+    <value>1 logo</value>
+    <comment>Count of logos.</comment>
+  </data>
+  <data name="Copias.Restaurar.VariosLogos" xml:space="preserve">
+    <value>{0} logos</value>
+    <comment>Count of logos. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Restaurar.UnaPista" xml:space="preserve">
+    <value>1 pista</value>
+    <comment>Count of music tracks.</comment>
+  </data>
+  <data name="Copias.Restaurar.VariasPistas" xml:space="preserve">
+    <value>{0} pistas</value>
+    <comment>Count of music tracks. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Restaurar.UnMedio" xml:space="preserve">
+    <value>1 medio</value>
+    <comment>Count of media.</comment>
+  </data>
+  <data name="Copias.Restaurar.VariosMedios" xml:space="preserve">
+    <value>{0} medios</value>
+    <comment>Count of media. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Restaurar.UnArchivo" xml:space="preserve">
+    <value>1 archivo de imágenes, videos y música</value>
+    <comment>Count of the files a copy carries, in the first line.</comment>
+  </data>
+  <data name="Copias.Restaurar.VariosArchivos" xml:space="preserve">
+    <value>{0} archivos de imágenes, videos y música</value>
+    <comment>Count of the files a copy carries, in the first line. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Restaurar.Todo" xml:space="preserve">
+    <value>Todo</value>
+    <comment>Button: tick every kind.</comment>
+  </data>
+  <data name="Copias.Restaurar.Nada" xml:space="preserve">
+    <value>Nada</value>
+    <comment>Button: untick every kind.</comment>
+  </data>
+  <data name="Copias.Restaurar.YLoQueTenes" xml:space="preserve">
+    <value>¿Y lo que ya tenés en esta computadora?</value>
+    <comment>Over the two ways of restoring.</comment>
+  </data>
+  <data name="Copias.Restaurar.Sumar" xml:space="preserve">
+    <value>Sumar lo de la copia a lo que ya tengo</value>
+    <comment>First way: add.</comment>
+  </data>
+  <data name="Copias.Restaurar.SumarDetalle" xml:space="preserve">
+    <value>No se borra nada. Si algo ya está con el mismo nombre, te pregunto qué hacer.</value>
+    <comment>Under the first way.</comment>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarOpcion" xml:space="preserve">
+    <value>Reemplazar lo que tengo por lo de la copia</value>
+    <comment>Second way: replace.</comment>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarTodoDetalle" xml:space="preserve">
+    <value>Toda tu biblioteca pasa a ser la de la copia, como antes. Lo que tenés ahora queda guardado aparte.</value>
+    <comment>Under the second way, when everything is ticked.</comment>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarParteDetalle" xml:space="preserve">
+    <value>Sólo lo marcado: lo que tengas de eso pasa a ser lo de la copia, y lo demás queda como está.</value>
+    <comment>Under the second way, when only some is ticked.</comment>
+  </data>
+  <data name="Copias.Restaurar.SinArchivos" xml:space="preserve">
+    <value>La copia no trae los archivos de imágenes, videos ni música: si no están en esta computadora, después del reinicio podés buscarlos en una carpeta.</value>
+    <comment>Warning when the copy has media but not its files.</comment>
+  </data>
+  <data name="Copias.Restaurar.Pie" xml:space="preserve">
+    <value>Al terminar, EcclesiaCast se cierra y vuelve a abrir solo. Lo que tenés ahora queda guardado aparte por las dudas.</value>
+    <comment>Beside the buttons of the window.</comment>
+  </data>
+  <data name="Copias.Restaurar.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+    <comment>Button: close without restoring.</comment>
+  </data>
+  <data name="Copias.Restaurar.Seguir" xml:space="preserve">
+    <value>Seguir</value>
+    <comment>Button: go on with what is ticked.</comment>
+  </data>
+  <data name="Copias.Restaurar.TituloPregunta" xml:space="preserve">
+    <value>Restaurar la copia</value>
+    <comment>Title of the question before replacing everything, and of the progress window.</comment>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarTodoPregunta" xml:space="preserve">
+    <value>TODO lo que tenés ahora (canciones, sermones, Biblias, temas, medios y playlists) se reemplaza por lo que hay en la copia.
+
+La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va a cerrar y volver a abrir solo.</value>
+    <comment>Question before replacing everything.</comment>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarTodo" xml:space="preserve">
+    <value>Reemplazar todo</value>
+    <comment>Button of that question.</comment>
+  </data>
+  <data name="Copias.Restaurar.AhoraNo" xml:space="preserve">
+    <value>Ahora no</value>
+    <comment>Button of those questions: do nothing.</comment>
+  </data>
+  <data name="Copias.Restaurar.TituloParte" xml:space="preserve">
+    <value>Restaurar parte de la copia</value>
+    <comment>Title of the question before replacing some kinds.</comment>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarPartePregunta" xml:space="preserve">
+    <value>Lo que tenés ahora de esto pasa a ser lo de la copia:
+
+{0}
+
+Lo que tenga el mismo nombre queda en su lugar con lo de la copia, y lo que la copia no tiene se va. Lo demás de tu biblioteca queda como está.
+
+La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va a cerrar y volver a abrir solo.</value>
+    <comment>Question before replacing some kinds. {0}: the kinds, one per line.</comment>
+  </data>
+  <data name="Copias.Restaurar.Reemplazar" xml:space="preserve">
+    <value>Reemplazar</value>
+    <comment>Button of that question.</comment>
+  </data>
+  <data name="Copias.Restaurar.Sumando" xml:space="preserve">
+    <value>Sumando la copia a la biblioteca…</value>
+    <comment>Heading of the progress window while adding.</comment>
+  </data>
+  <data name="Copias.Restaurar.Preparando" xml:space="preserve">
+    <value>Preparando la biblioteca…</value>
+    <comment>Heading of the progress window while replacing.</comment>
+  </data>
+  <data name="Copias.Restaurar.Copiando" xml:space="preserve">
+    <value>Copiando las imágenes, los videos y la música…</value>
+    <comment>Heading of the progress window while the files of a whole copy are put in place.</comment>
+  </data>
+  <data name="Copias.Restaurar.AbriloAMano" xml:space="preserve">
+    <value>Abrilo de nuevo a mano y la restauración se completa sola.</value>
+    <comment>Notice when the program could not open itself again.</comment>
+  </data>
+  <data name="Copias.Restaurar.NoSeAbrioSolo" xml:space="preserve">
+    <value>La copia quedó lista, pero no pude volver a abrir EcclesiaCast solo</value>
+    <comment>Title of that notice.</comment>
+  </data>
+  <data name="Copias.Conflictos.Titulo" xml:space="preserve">
+    <value>Ya tenés cosas con el mismo nombre</value>
+    <comment>Title of the window of the conflicts.</comment>
+  </data>
+  <data name="Copias.Conflictos.Explicacion" xml:space="preserve">
+    <value>Elegí qué hacer con cada una. Las que son iguales vienen marcadas para no traerlas. «Reemplazar» pone lo de la copia en el lugar de lo tuyo, así las playlists lo siguen encontrando. Con los filtros de abajo achicás la lista; los botones «Con…» actúan sólo sobre las que se ven.</value>
+    <comment>Under the heading of that window.</comment>
+  </data>
+  <data name="Copias.Conflictos.UnaYaEsta" xml:space="preserve">
+    <value>1 cosa de la copia ya está en tu biblioteca con el mismo nombre</value>
+    <comment>Heading with one conflict.</comment>
+  </data>
+  <data name="Copias.Conflictos.VariasYaEstan" xml:space="preserve">
+    <value>{0} cosas de la copia ya están en tu biblioteca con el mismo nombre</value>
+    <comment>Heading with several. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Conflictos.YEsIgual" xml:space="preserve">
+    <value>, y es igual.</value>
+    <comment>End of the heading: the only one is the same.</comment>
+  </data>
+  <data name="Copias.Conflictos.YTodasIguales" xml:space="preserve">
+    <value>, y todas son iguales.</value>
+    <comment>End of the heading: all of them are the same.</comment>
+  </data>
+  <data name="Copias.Conflictos.UnaIgual" xml:space="preserve">
+    <value> ({0} es igual).</value>
+    <comment>End of the heading: one of them is the same. {0}: 1.</comment>
+  </data>
+  <data name="Copias.Conflictos.AlgunasIguales" xml:space="preserve">
+    <value> ({0} son iguales).</value>
+    <comment>End of the heading: some are the same. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Conflictos.FiltroTipo" xml:space="preserve">
+    <value>Mostrar sólo un tipo de cosa</value>
+    <comment>Tooltip of the kind filter.</comment>
+  </data>
+  <data name="Copias.Conflictos.FiltroIgual" xml:space="preserve">
+    <value>Las distintas son las que hay que decidir; las iguales vienen marcadas para no traerlas</value>
+    <comment>Tooltip of the same/different filter.</comment>
+  </data>
+  <data name="Copias.Conflictos.SoloDistintas" xml:space="preserve">
+    <value>Sólo las distintas ({0})</value>
+    <comment>Choice of that filter. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Conflictos.SoloIguales" xml:space="preserve">
+    <value>Sólo las iguales ({0})</value>
+    <comment>Choice of that filter. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Conflictos.Todas" xml:space="preserve">
+    <value>Distintas e iguales ({0})</value>
+    <comment>Choice of that filter. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Conflictos.Buscar" xml:space="preserve">
+    <value>Buscar por nombre…</value>
+    <comment>Hint of the search box.</comment>
+  </data>
+  <data name="Copias.Conflictos.ConTodas" xml:space="preserve">
+    <value>Con todas ({0}):</value>
+    <comment>Before the buttons that act on every row. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Conflictos.ConLaQueSeVe" xml:space="preserve">
+    <value>Con la que se ve (1):</value>
+    <comment>Before the buttons when the filters leave one row.</comment>
+  </data>
+  <data name="Copias.Conflictos.ConLasQueSeVen" xml:space="preserve">
+    <value>Con las {0} que se ven:</value>
+    <comment>Before the buttons when the filters leave some rows. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Conflictos.TraerComoCopia" xml:space="preserve">
+    <value>Traer como copia</value>
+    <comment>Button and choice of a row: bring it with «(copia)» after its name.</comment>
+  </data>
+  <data name="Copias.Conflictos.Reemplazar" xml:space="preserve">
+    <value>Reemplazar</value>
+    <comment>Button: put the copy's over every row shown.</comment>
+  </data>
+  <data name="Copias.Conflictos.ReemplazarLoQueTengo" xml:space="preserve">
+    <value>Reemplazar lo que tengo</value>
+    <comment>Choice of a row: put the copy's over the one here.</comment>
+  </data>
+  <data name="Copias.Conflictos.NoTraer" xml:space="preserve">
+    <value>No traer</value>
+    <comment>Button and choice of a row: leave the one here.</comment>
+  </data>
+  <data name="Copias.Conflictos.LoSugerido" xml:space="preserve">
+    <value>Lo sugerido</value>
+    <comment>Button: the suggested choice for every row shown.</comment>
+  </data>
+  <data name="Copias.Conflictos.LoSugeridoAyuda" xml:space="preserve">
+    <value>Las iguales no se traen; las distintas vienen como copia.</value>
+    <comment>Tooltip of that button.</comment>
+  </data>
+  <data name="Copias.Conflictos.Igual" xml:space="preserve">
+    <value>Es igual a lo que ya tenés</value>
+    <comment>State of a row.</comment>
+  </data>
+  <data name="Copias.Conflictos.Distinto" xml:space="preserve">
+    <value>No es igual a lo que ya tenés</value>
+    <comment>State of a row.</comment>
+  </data>
+  <data name="Copias.Conflictos.LoQueTenes" xml:space="preserve">
+    <value>Lo que tenés</value>
+    <comment>Over the picture of the one here.</comment>
+  </data>
+  <data name="Copias.Conflictos.LoDeLaCopia" xml:space="preserve">
+    <value>Lo de la copia</value>
+    <comment>Over the picture of the copy's one.</comment>
+  </data>
+  <data name="Copias.Conflictos.NoEstaAca" xml:space="preserve">
+    <value>El archivo no está en esta computadora.</value>
+    <comment>Under the picture of the one here when its file is missing.</comment>
+  </data>
+  <data name="Copias.Conflictos.NoLoTrae" xml:space="preserve">
+    <value>La copia no trae el archivo.</value>
+    <comment>Under the picture of the copy's one when the copy does not carry it.</comment>
+  </data>
+  <data name="Copias.Conflictos.SinFecha" xml:space="preserve">
+    <value>Sin fecha (copia de antes de la 1.6.1)</value>
+    <comment>Instead of the dates of a file of an old copy.</comment>
+  </data>
+  <data name="Copias.Conflictos.Creado" xml:space="preserve">
+    <value>Creado el {0:d/M/yyyy}</value>
+    <comment>When a file was made. {0}: the date.</comment>
+  </data>
+  <data name="Copias.Conflictos.Modificado" xml:space="preserve">
+    <value>modificado el {0:d/M/yyyy}</value>
+    <comment>When a file was last changed. {0}: the date.</comment>
+  </data>
+  <data name="Copias.Conflictos.Ninguna" xml:space="preserve">
+    <value>Ninguna coincide con lo que elegiste arriba.</value>
+    <comment>In place of the list when the filters leave nothing.</comment>
+  </data>
+  <data name="Copias.Conflictos.UnaComoCopia" xml:space="preserve">
+    <value>1 viene como copia</value>
+    <comment>Part of the tally.</comment>
+  </data>
+  <data name="Copias.Conflictos.VariasComoCopia" xml:space="preserve">
+    <value>{0} vienen como copia</value>
+    <comment>Part of the tally. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Conflictos.UnaReemplaza" xml:space="preserve">
+    <value>1 reemplaza lo tuyo</value>
+    <comment>Part of the tally.</comment>
+  </data>
+  <data name="Copias.Conflictos.VariasReemplazan" xml:space="preserve">
+    <value>{0} reemplazan lo tuyo</value>
+    <comment>Part of the tally. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Conflictos.UnaNoSeTrae" xml:space="preserve">
+    <value>1 no se trae</value>
+    <comment>Part of the tally.</comment>
+  </data>
+  <data name="Copias.Conflictos.VariasNoSeTraen" xml:space="preserve">
+    <value>{0} no se traen</value>
+    <comment>Part of the tally. {0}: how many.</comment>
+  </data>
+  <data name="Copias.Conflictos.DeLas" xml:space="preserve">
+    <value>De las {0}: </value>
+    <comment>Start of the tally when the filters hide some rows. {0}: how many there are in all.</comment>
+  </data>
+  <data name="Copias.Conflictos.ElResto" xml:space="preserve">
+    <value>{0}. Lo demás de la copia se suma.</value>
+    <comment>The tally. {0}: its parts, with commas.</comment>
+  </data>
+  <data name="Copias.Conflictos.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+    <comment>Button: close without restoring.</comment>
+  </data>
+  <data name="Copias.Conflictos.Sumar" xml:space="preserve">
+    <value>Sumar a la biblioteca</value>
+    <comment>Button: go on with the choices.</comment>
+  </data>
+  <data name="Copias.Progreso.Empezando" xml:space="preserve">
+    <value>Empezando…</value>
+    <comment>Under the heading of the progress window, before the first step.</comment>
+  </data>
+  <data name="Copias.Progreso.Cancelando" xml:space="preserve">
+    <value>Cancelando…</value>
+    <comment>Under the heading of the progress window after «Cancelar».</comment>
+  </data>
+  <data name="Copias.Progreso.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+    <comment>Button of the progress window.</comment>
   </data>
   <data name="Medios.Brillo.Normal" xml:space="preserve">
     <value>«{0}»: sus medios se ven como son.</value>
@@ -2011,12 +2569,6 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Falta.Transmision.Detalle" xml:space="preserve">
     <value>No se ve la transmisión adentro del programa: ni en la pestaña TRANSMISIÓN, ni en la Multivista (que muestra el público y el escenario), ni en «Estilos de la transmisión», que tampoco tiene «Ver cómo queda» con las transiciones. Para ver un cambio, «Ver en el navegador» abre la página de la capa, después de «Guardar».</value>
-  </data>
-  <data name="Falta.Copias.Titulo" xml:space="preserve">
-    <value>Copias de seguridad</value>
-  </data>
-  <data name="Falta.Copias.Detalle" xml:space="preserve">
-    <value>La Mac restaura una copia hecha en Windows, pero siempre reemplaza todo. Al guardar, guarda la biblioteca sin las imágenes, videos ni música.</value>
   </data>
   <data name="Comentarios.Correo.Titulo" xml:space="preserve">
     <value>¿Nos dejás tu correo?</value>

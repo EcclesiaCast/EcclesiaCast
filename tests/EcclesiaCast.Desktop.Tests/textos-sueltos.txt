@@ -2,7 +2,7 @@
 # (LooseTextTests). This list only goes down: a new text goes to
 # src/EcclesiaCast.Presentation/Strings/Textos.resx. After taking texts out,
 # run the tests with ECCLESIACAST_REGENERAR_TEXTOS=1 to write it again.
-# Total: 2284 lines in 148 files.
+# Total: 2262 lines in 148 files.
 1	src/EcclesiaCast.Desktop/App.axaml.cs
 10	src/EcclesiaCast.Desktop/Composition.cs
 48	src/EcclesiaCast.Desktop/Controls/BibleTab.axaml
@@ -77,7 +77,7 @@
 1	src/EcclesiaCast.Presentation/Rendering/FontSubstitutes.cs
 1	src/EcclesiaCast.Presentation/Rendering/RenderCase.cs
 8	src/EcclesiaCast.Presentation/Rendering/StageBoxText.cs
-23	src/EcclesiaCast.Presentation/Services/BackupDialog.cs
+1	src/EcclesiaCast.Presentation/Services/BackupDialog.cs
 10	src/EcclesiaCast.Presentation/Services/BiblePackageDialog.cs
 13	src/EcclesiaCast.Presentation/Services/DocumentImporter.cs
 1	src/EcclesiaCast.Presentation/Services/ICountdownDialog.cs

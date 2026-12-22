@@ -68,8 +68,11 @@ public sealed class PathToImageConverter : IValueConverter
 {
     private static readonly AvaloniaImageFactory Images = new();
 
+    /// <param name="parameter">A width to decode it to (a small picture of a big one), or nothing.</param>
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-        value is string { Length: > 0 } path ? Images.FromFile(path) : null;
+        value is string { Length: > 0 } path
+            ? Images.FromFile(path, int.TryParse(parameter?.ToString(), out var width) ? width : null)
+            : null;
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         BindingOperations.DoNothing;

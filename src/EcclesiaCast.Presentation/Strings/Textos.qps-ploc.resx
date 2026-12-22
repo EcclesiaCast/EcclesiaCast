@@ -527,8 +527,430 @@
   <data name="Copias.Faltan.Listo" xml:space="preserve">
     <value>[Ľïšţõ ~~]</value>
   </data>
-  <data name="Copias.Restaurar.Archivos" xml:space="preserve">
-    <value>[{0} ãŕçĥïvõš (ïmáĝëñëš, vïđëõš ý múšïçã), qüë vãñ ã ľã çãŕpëţã «mëđïõš» đë ËççľëšïãÇãšţ; šï šõñ müçĥõš, ţãŕđã üñ ŕãţõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  <data name="Copias.Faltan.AhoraNo" xml:space="preserve">
+    <value>[Ãĥõŕã ñõ ~~~]</value>
+  </data>
+  <data name="Copias.Faltan.TituloDespues" xml:space="preserve">
+    <value>[Fãľţãñ ãŕçĥïvõš đë ľã çõpïã ~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Faltan.Buscando" xml:space="preserve">
+    <value>[Ɓüšçãñđõ ëñ «{0}»… ~~~~~~]</value>
+  </data>
+  <data name="Copias.TodosLosArchivos" xml:space="preserve">
+    <value>[Ţõđõš ľõš ãŕçĥïvõš ~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Titulo" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ üñã çõpïã đë ľã ƀïƀľïõţëçã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Filtro" xml:space="preserve">
+    <value>[Çõpïã đë ËççľëšïãÇãšţ (*.ëçƀãçķüp) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Siempre" xml:space="preserve">
+    <value>[Ľãš çãñçïõñëš, ľãš Ɓïƀľïãš, ľõš ţëmãš, ľãš pľãýľïšţš ý ľã ľïšţã đë mëđïõš vãñ šïëmpŕë. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Elegi" xml:space="preserve">
+    <value>[Ëľëĝí qüé ãŕçĥïvõš đë ïmáĝëñëš, vïđëõš ý múšïçã vãñ ãđëñţŕõ. Ľõš qüë ñõ mãŕqüëš qüëđãñ šóľõ çõñ šü ñõmƀŕë: ëñ õţŕã çõmpüţãđõŕã ñõ šë vãñ ã vëŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.SinArchivos" xml:space="preserve">
+    <value>[Ľã ƀïƀľïõţëçã ñõ ţïëñë ãŕçĥïvõš đë ïmáĝëñëš, vïđëõš ñï múšïçã ëñ ëšţã çõmpüţãđõŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Detalle" xml:space="preserve">
+    <value>[{0} · {1} ~~~]</value>
+  </data>
+  <data name="Copias.Guardar.UnArchivo" xml:space="preserve">
+    <value>[1 ãŕçĥïvõ ~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Archivos" xml:space="preserve">
+    <value>[{0} ãŕçĥïvõš ~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.FaltaUno" xml:space="preserve">
+    <value>[1 ãŕçĥïvõ đë ľã ƀïƀľïõţëçã ñõ ëšţá ëñ ëšţã çõmpüţãđõŕã, ãší qüë ñõ püëđë ïŕ ëñ ľã çõpïã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.FaltanVarios" xml:space="preserve">
+    <value>[{0} ãŕçĥïvõš đë ľã ƀïƀľïõţëçã ñõ ëšţáñ ëñ ëšţã çõmpüţãđõŕã, ãší qüë ñõ püëđëñ ïŕ ëñ ľã çõpïã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.TotalNada" xml:space="preserve">
+    <value>[Ľã çõpïã vã ã šëŕ çĥïçã: šóľõ ľã ƀïƀľïõţëçã, šïñ ãŕçĥïvõš. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Total" xml:space="preserve">
+    <value>[Ľõš ãŕçĥïvõš ëľëĝïđõš šümãñ {0}, máš ľã ƀïƀľïõţëçã. Fïjãţë qüë ëñţŕë đõñđë ľã vãš ã ĝüãŕđãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Todo" xml:space="preserve">
+    <value>[Ţõđõ ~~]</value>
+  </data>
+  <data name="Copias.Guardar.Nada" xml:space="preserve">
+    <value>[Ñãđã ~~]</value>
+  </data>
+  <data name="Copias.Guardar.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Aceptar" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ľã çõpïã… ~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Progreso" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ üñã çõpïã ~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.ProgresoBiblioteca" xml:space="preserve">
+    <value>[Ĝüãŕđãñđõ ľã ƀïƀľïõţëçã… ~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.ProgresoConArchivos" xml:space="preserve">
+    <value>[Ĝüãŕđãñđõ ľã ƀïƀľïõţëçã ý šüš ãŕçĥïvõš… ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.NoSePudoPreparar" xml:space="preserve">
+    <value>[Ñõ šë püđõ pŕëpãŕãŕ ľã çõpïã ~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.NoSePudo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ĝüãŕđãŕ ľã çõpïã ~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.QuedoEn" xml:space="preserve">
+    <value>[Ľã çõpïã qüëđó ëñ:
+
+{0}
+
+({1}) ~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.NoSeLeyoUno" xml:space="preserve">
+    <value>[Ñõ šë püđõ ľëëŕ «{0}», ãší qüë ñõ vã ëñ ľã çõpïã. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.NoSeLeyeronVarios" xml:space="preserve">
+    <value>[Ñõ šë püđïëŕõñ ľëëŕ {0} ãŕçĥïvõš, ãší qüë ñõ vãñ ëñ ľã çõpïã (põŕ ëjëmpľõ «{1}»). ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.GuardalaAfuera" xml:space="preserve">
+    <value>[Ĝüãŕđãľã füëŕã đë ëšţã çõmpüţãđõŕã — ëñ üñ pëñđŕïvë õ ëñ ľã ñüƀë —, põŕqüë šï šë ŕõmpë ëľ đïšçõ šë vã çõñ éľ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Guardar.Guardada" xml:space="preserve">
+    <value>[Çõpïã ĝüãŕđãđã ~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Titulo" xml:space="preserve">
+    <value>[Ŕëšţãüŕãŕ đëšđë üñã çõpïã ~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Filtro" xml:space="preserve">
+    <value>[Çõpïã đë ËççľëšïãÇãšţ (*.ëçƀãçķüp;*.đƀ) ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.NoEsCopia" xml:space="preserve">
+    <value>[Ɓüšçá ëľ qüë ţëŕmïñã ëñ «.ëçƀãçķüp», õ ëľ ãŕçĥïvõ «ëççľëšïãçãšţ.đƀ». ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.NoEsCopiaTitulo" xml:space="preserve">
+    <value>[Ëšë ãŕçĥïvõ ñõ ëš üñã çõpïã đë ËççľëšïãÇãšţ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.MasNueva" xml:space="preserve">
+    <value>[Ëšã çõpïã ľã ĥïžõ üñã vëŕšïóñ đë ËççľëšïãÇãšţ máš ñüëvã qüë ľã qüë ţëñéš ïñšţãľãđã.
+
+Ãçţüãľïžá ëľ pŕõĝŕãmã ý võľvé ã ïñţëñţãŕľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.NoSePudoLeer" xml:space="preserve">
+    <value>[Ñõ šë püđõ ľëëŕ ľã çõpïã ~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.NoSePudo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ŕëšţãüŕãŕ ľã çõpïã ~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.LaCopiaTiene" xml:space="preserve">
+    <value>[Ľã çõpïã ţïëñë {0}. ~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Y" xml:space="preserve">
+    <value>[{0} ý {1} ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Pregunta" xml:space="preserve">
+    <value>[¿Qüé qüëŕéš ţŕãëŕ đë ľã çõpïã? ~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.NoTiene" xml:space="preserve">
+    <value>[(ľã çõpïã ñõ ţïëñë) ~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Canciones" xml:space="preserve">
+    <value>[Çãñçïõñëš ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Sermones" xml:space="preserve">
+    <value>[Šëŕmõñëš ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Biblias" xml:space="preserve">
+    <value>[Ɓïƀľïãš ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Temas" xml:space="preserve">
+    <value>[Ţëmãš ~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Playlists" xml:space="preserve">
+    <value>[Pľãýľïšţš ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.MediosDe" xml:space="preserve">
+    <value>[Mëđïõš · {0} ~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.UnaCancion" xml:space="preserve">
+    <value>[1 çãñçïóñ ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.VariasCanciones" xml:space="preserve">
+    <value>[{0} çãñçïõñëš ~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.UnSermon" xml:space="preserve">
+    <value>[1 šëŕmóñ ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.VariosSermones" xml:space="preserve">
+    <value>[{0} šëŕmõñëš ~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.UnaVersion" xml:space="preserve">
+    <value>[1 vëŕšïóñ ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.VariasVersiones" xml:space="preserve">
+    <value>[{0} vëŕšïõñëš ~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.UnaVersionDeLaBiblia" xml:space="preserve">
+    <value>[1 vëŕšïóñ đë ľã Ɓïƀľïã ~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.VariasVersionesDeLaBiblia" xml:space="preserve">
+    <value>[{0} vëŕšïõñëš đë ľã Ɓïƀľïã ~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.UnTema" xml:space="preserve">
+    <value>[1 ţëmã ~~]</value>
+  </data>
+  <data name="Copias.Restaurar.VariosTemas" xml:space="preserve">
+    <value>[{0} ţëmãš ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.UnaPlaylist" xml:space="preserve">
+    <value>[1 pľãýľïšţ ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.VariasPlaylists" xml:space="preserve">
+    <value>[{0} pľãýľïšţš ~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.UnLogo" xml:space="preserve">
+    <value>[1 ľõĝõ ~~]</value>
+  </data>
+  <data name="Copias.Restaurar.VariosLogos" xml:space="preserve">
+    <value>[{0} ľõĝõš ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.UnaPista" xml:space="preserve">
+    <value>[1 pïšţã ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.VariasPistas" xml:space="preserve">
+    <value>[{0} pïšţãš ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.UnMedio" xml:space="preserve">
+    <value>[1 mëđïõ ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.VariosMedios" xml:space="preserve">
+    <value>[{0} mëđïõš ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.UnArchivo" xml:space="preserve">
+    <value>[1 ãŕçĥïvõ đë ïmáĝëñëš, vïđëõš ý múšïçã ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.VariosArchivos" xml:space="preserve">
+    <value>[{0} ãŕçĥïvõš đë ïmáĝëñëš, vïđëõš ý múšïçã ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Todo" xml:space="preserve">
+    <value>[Ţõđõ ~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Nada" xml:space="preserve">
+    <value>[Ñãđã ~~]</value>
+  </data>
+  <data name="Copias.Restaurar.YLoQueTenes" xml:space="preserve">
+    <value>[¿Ý ľõ qüë ýã ţëñéš ëñ ëšţã çõmpüţãđõŕã? ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Sumar" xml:space="preserve">
+    <value>[Šümãŕ ľõ đë ľã çõpïã ã ľõ qüë ýã ţëñĝõ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.SumarDetalle" xml:space="preserve">
+    <value>[Ñõ šë ƀõŕŕã ñãđã. Šï ãľĝõ ýã ëšţá çõñ ëľ mïšmõ ñõmƀŕë, ţë pŕëĝüñţõ qüé ĥãçëŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarOpcion" xml:space="preserve">
+    <value>[Ŕëëmpľãžãŕ ľõ qüë ţëñĝõ põŕ ľõ đë ľã çõpïã ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarTodoDetalle" xml:space="preserve">
+    <value>[Ţõđã ţü ƀïƀľïõţëçã pãšã ã šëŕ ľã đë ľã çõpïã, çõmõ ãñţëš. Ľõ qüë ţëñéš ãĥõŕã qüëđã ĝüãŕđãđõ ãpãŕţë. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarParteDetalle" xml:space="preserve">
+    <value>[Šóľõ ľõ mãŕçãđõ: ľõ qüë ţëñĝãš đë ëšõ pãšã ã šëŕ ľõ đë ľã çõpïã, ý ľõ đëmáš qüëđã çõmõ ëšţá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.SinArchivos" xml:space="preserve">
+    <value>[Ľã çõpïã ñõ ţŕãë ľõš ãŕçĥïvõš đë ïmáĝëñëš, vïđëõš ñï múšïçã: šï ñõ ëšţáñ ëñ ëšţã çõmpüţãđõŕã, đëšpüéš đëľ ŕëïñïçïõ põđéš ƀüšçãŕľõš ëñ üñã çãŕpëţã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Pie" xml:space="preserve">
+    <value>[Ãľ ţëŕmïñãŕ, ËççľëšïãÇãšţ šë çïëŕŕã ý vüëľvë ã ãƀŕïŕ šõľõ. Ľõ qüë ţëñéš ãĥõŕã qüëđã ĝüãŕđãđõ ãpãŕţë põŕ ľãš đüđãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Seguir" xml:space="preserve">
+    <value>[Šëĝüïŕ ~~]</value>
+  </data>
+  <data name="Copias.Restaurar.TituloPregunta" xml:space="preserve">
+    <value>[Ŕëšţãüŕãŕ ľã çõpïã ~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarTodoPregunta" xml:space="preserve">
+    <value>[ŢÕĐÕ ľõ qüë ţëñéš ãĥõŕã (çãñçïõñëš, šëŕmõñëš, Ɓïƀľïãš, ţëmãš, mëđïõš ý pľãýľïšţš) šë ŕëëmpľãžã põŕ ľõ qüë ĥãý ëñ ľã çõpïã.
+
+Ľã ƀïƀľïõţëçã đë ãĥõŕã qüëđã ĝüãŕđãđã ãpãŕţë põŕ ľãš đüđãš, ý ËççľëšïãÇãšţ šë vã ã çëŕŕãŕ ý võľvëŕ ã ãƀŕïŕ šõľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarTodo" xml:space="preserve">
+    <value>[Ŕëëmpľãžãŕ ţõđõ ~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.AhoraNo" xml:space="preserve">
+    <value>[Ãĥõŕã ñõ ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.TituloParte" xml:space="preserve">
+    <value>[Ŕëšţãüŕãŕ pãŕţë đë ľã çõpïã ~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarPartePregunta" xml:space="preserve">
+    <value>[Ľõ qüë ţëñéš ãĥõŕã đë ëšţõ pãšã ã šëŕ ľõ đë ľã çõpïã:
+
+{0}
+
+Ľõ qüë ţëñĝã ëľ mïšmõ ñõmƀŕë qüëđã ëñ šü ľüĝãŕ çõñ ľõ đë ľã çõpïã, ý ľõ qüë ľã çõpïã ñõ ţïëñë šë vã. Ľõ đëmáš đë ţü ƀïƀľïõţëçã qüëđã çõmõ ëšţá.
+
+Ľã ƀïƀľïõţëçã đë ãĥõŕã qüëđã ĝüãŕđãđã ãpãŕţë põŕ ľãš đüđãš, ý ËççľëšïãÇãšţ šë vã ã çëŕŕãŕ ý võľvëŕ ã ãƀŕïŕ šõľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Reemplazar" xml:space="preserve">
+    <value>[Ŕëëmpľãžãŕ ~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Sumando" xml:space="preserve">
+    <value>[Šümãñđõ ľã çõpïã ã ľã ƀïƀľïõţëçã… ~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Preparando" xml:space="preserve">
+    <value>[Pŕëpãŕãñđõ ľã ƀïƀľïõţëçã… ~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.Copiando" xml:space="preserve">
+    <value>[Çõpïãñđõ ľãš ïmáĝëñëš, ľõš vïđëõš ý ľã múšïçã… ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.AbriloAMano" xml:space="preserve">
+    <value>[Ãƀŕïľõ đë ñüëvõ ã mãñõ ý ľã ŕëšţãüŕãçïóñ šë çõmpľëţã šõľã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Restaurar.NoSeAbrioSolo" xml:space="preserve">
+    <value>[Ľã çõpïã qüëđó ľïšţã, pëŕõ ñõ püđë võľvëŕ ã ãƀŕïŕ ËççľëšïãÇãšţ šõľõ ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Titulo" xml:space="preserve">
+    <value>[Ýã ţëñéš çõšãš çõñ ëľ mïšmõ ñõmƀŕë ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Explicacion" xml:space="preserve">
+    <value>[Ëľëĝí qüé ĥãçëŕ çõñ çãđã üñã. Ľãš qüë šõñ ïĝüãľëš vïëñëñ mãŕçãđãš pãŕã ñõ ţŕãëŕľãš. «Ŕëëmpľãžãŕ» põñë ľõ đë ľã çõpïã ëñ ëľ ľüĝãŕ đë ľõ ţüýõ, ãší ľãš pľãýľïšţš ľõ šïĝüëñ ëñçõñţŕãñđõ. Çõñ ľõš fïľţŕõš đë ãƀãjõ ãçĥïçáš ľã ľïšţã; ľõš ƀõţõñëš «Çõñ…» ãçţúãñ šóľõ šõƀŕë ľãš qüë šë vëñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.UnaYaEsta" xml:space="preserve">
+    <value>[1 çõšã đë ľã çõpïã ýã ëšţá ëñ ţü ƀïƀľïõţëçã çõñ ëľ mïšmõ ñõmƀŕë ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.VariasYaEstan" xml:space="preserve">
+    <value>[{0} çõšãš đë ľã çõpïã ýã ëšţáñ ëñ ţü ƀïƀľïõţëçã çõñ ëľ mïšmõ ñõmƀŕë ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.YEsIgual" xml:space="preserve">
+    <value>[, ý ëš ïĝüãľ. ~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.YTodasIguales" xml:space="preserve">
+    <value>[, ý ţõđãš šõñ ïĝüãľëš. ~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.UnaIgual" xml:space="preserve">
+    <value>[ ({0} ëš ïĝüãľ). ~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.AlgunasIguales" xml:space="preserve">
+    <value>[ ({0} šõñ ïĝüãľëš). ~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.FiltroTipo" xml:space="preserve">
+    <value>[Mõšţŕãŕ šóľõ üñ ţïpõ đë çõšã ~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.FiltroIgual" xml:space="preserve">
+    <value>[Ľãš đïšţïñţãš šõñ ľãš qüë ĥãý qüë đëçïđïŕ; ľãš ïĝüãľëš vïëñëñ mãŕçãđãš pãŕã ñõ ţŕãëŕľãš ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.SoloDistintas" xml:space="preserve">
+    <value>[Šóľõ ľãš đïšţïñţãš ({0}) ~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.SoloIguales" xml:space="preserve">
+    <value>[Šóľõ ľãš ïĝüãľëš ({0}) ~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Todas" xml:space="preserve">
+    <value>[Đïšţïñţãš ë ïĝüãľëš ({0}) ~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Buscar" xml:space="preserve">
+    <value>[Ɓüšçãŕ põŕ ñõmƀŕë… ~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.ConTodas" xml:space="preserve">
+    <value>[Çõñ ţõđãš ({0}): ~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.ConLaQueSeVe" xml:space="preserve">
+    <value>[Çõñ ľã qüë šë vë (1): ~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.ConLasQueSeVen" xml:space="preserve">
+    <value>[Çõñ ľãš {0} qüë šë vëñ: ~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.TraerComoCopia" xml:space="preserve">
+    <value>[Ţŕãëŕ çõmõ çõpïã ~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Reemplazar" xml:space="preserve">
+    <value>[Ŕëëmpľãžãŕ ~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.ReemplazarLoQueTengo" xml:space="preserve">
+    <value>[Ŕëëmpľãžãŕ ľõ qüë ţëñĝõ ~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.NoTraer" xml:space="preserve">
+    <value>[Ñõ ţŕãëŕ ~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.LoSugerido" xml:space="preserve">
+    <value>[Ľõ šüĝëŕïđõ ~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.LoSugeridoAyuda" xml:space="preserve">
+    <value>[Ľãš ïĝüãľëš ñõ šë ţŕãëñ; ľãš đïšţïñţãš vïëñëñ çõmõ çõpïã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Igual" xml:space="preserve">
+    <value>[Ëš ïĝüãľ ã ľõ qüë ýã ţëñéš ~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Distinto" xml:space="preserve">
+    <value>[Ñõ ëš ïĝüãľ ã ľõ qüë ýã ţëñéš ~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.LoQueTenes" xml:space="preserve">
+    <value>[Ľõ qüë ţëñéš ~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.LoDeLaCopia" xml:space="preserve">
+    <value>[Ľõ đë ľã çõpïã ~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.NoEstaAca" xml:space="preserve">
+    <value>[Ëľ ãŕçĥïvõ ñõ ëšţá ëñ ëšţã çõmpüţãđõŕã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.NoLoTrae" xml:space="preserve">
+    <value>[Ľã çõpïã ñõ ţŕãë ëľ ãŕçĥïvõ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.SinFecha" xml:space="preserve">
+    <value>[Šïñ fëçĥã (çõpïã đë ãñţëš đë ľã 1.6.1) ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Creado" xml:space="preserve">
+    <value>[Çŕëãđõ ëľ {0:d/M/yyyy} ~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Modificado" xml:space="preserve">
+    <value>[mõđïfïçãđõ ëľ {0:d/M/yyyy} ~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Ninguna" xml:space="preserve">
+    <value>[Ñïñĝüñã çõïñçïđë çõñ ľõ qüë ëľëĝïšţë ãŕŕïƀã. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.UnaComoCopia" xml:space="preserve">
+    <value>[1 vïëñë çõmõ çõpïã ~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.VariasComoCopia" xml:space="preserve">
+    <value>[{0} vïëñëñ çõmõ çõpïã ~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.UnaReemplaza" xml:space="preserve">
+    <value>[1 ŕëëmpľãžã ľõ ţüýõ ~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.VariasReemplazan" xml:space="preserve">
+    <value>[{0} ŕëëmpľãžãñ ľõ ţüýõ ~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.UnaNoSeTrae" xml:space="preserve">
+    <value>[1 ñõ šë ţŕãë ~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.VariasNoSeTraen" xml:space="preserve">
+    <value>[{0} ñõ šë ţŕãëñ ~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.DeLas" xml:space="preserve">
+    <value>[Đë ľãš {0}:  ~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.ElResto" xml:space="preserve">
+    <value>[{0}. Ľõ đëmáš đë ľã çõpïã šë šümã. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="Copias.Conflictos.Sumar" xml:space="preserve">
+    <value>[Šümãŕ ã ľã ƀïƀľïõţëçã ~~~~~~~]</value>
+  </data>
+  <data name="Copias.Progreso.Empezando" xml:space="preserve">
+    <value>[Ëmpëžãñđõ… ~~~]</value>
+  </data>
+  <data name="Copias.Progreso.Cancelando" xml:space="preserve">
+    <value>[Çãñçëľãñđõ… ~~~~]</value>
+  </data>
+  <data name="Copias.Progreso.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
   </data>
   <data name="Medios.Brillo.Normal" xml:space="preserve">
     <value>[«{0}»: šüš mëđïõš šë vëñ çõmõ šõñ. ~~~~~~~~~~~]</value>
@@ -1621,12 +2043,6 @@
   </data>
   <data name="Falta.Transmision.Detalle" xml:space="preserve">
     <value>[Ñõ šë vë ľã ţŕãñšmïšïóñ ãđëñţŕõ đëľ pŕõĝŕãmã: ñï ëñ ľã pëšţãñã ŢŔÃÑŠMÏŠÏÓÑ, ñï ëñ ľã Müľţïvïšţã (qüë müëšţŕã ëľ púƀľïçõ ý ëľ ëšçëñãŕïõ), ñï ëñ «Ëšţïľõš đë ľã ţŕãñšmïšïóñ», qüë ţãmpõçõ ţïëñë «Vëŕ çómõ qüëđã» çõñ ľãš ţŕãñšïçïõñëš. Pãŕã vëŕ üñ çãmƀïõ, «Vëŕ ëñ ëľ ñãvëĝãđõŕ» ãƀŕë ľã páĝïñã đë ľã çãpã, đëšpüéš đë «Ĝüãŕđãŕ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Copias.Titulo" xml:space="preserve">
-    <value>[Çõpïãš đë šëĝüŕïđãđ ~~~~~~]</value>
-  </data>
-  <data name="Falta.Copias.Detalle" xml:space="preserve">
-    <value>[Ľã Mãç ŕëšţãüŕã üñã çõpïã ĥëçĥã ëñ Ŵïñđõŵš, pëŕõ šïëmpŕë ŕëëmpľãžã ţõđõ. Ãľ ĝüãŕđãŕ, ĝüãŕđã ľã ƀïƀľïõţëçã šïñ ľãš ïmáĝëñëš, vïđëõš ñï múšïçã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Comentarios.Correo.Titulo" xml:space="preserve">
     <value>[¿Ñõš đëjáš ţü çõŕŕëõ? ~~~~~~~]</value>

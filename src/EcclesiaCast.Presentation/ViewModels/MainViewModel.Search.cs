@@ -190,10 +190,20 @@ public sealed partial class MainViewModel
         if (!_backup.FindMissingFiles())
             return;
 
+        ReloadAfterRelink();
+        StatusText = "Se encontraron archivos que faltaban.";
+    }
+
+    /// <summary>
+    /// The lists that show files, read again after the library was pointed
+    /// at files found in a folder (also right after a restore on the Mac,
+    /// whose window is already up when it asks).
+    /// </summary>
+    public void ReloadAfterRelink()
+    {
         LoadMedia(SelectedMediaTab);
         LoadLogos(SelectedLogo?.Id);
         LoadAudioTracks();
-        StatusText = "Se encontraron archivos que faltaban.";
     }
 
     [RelayCommand]

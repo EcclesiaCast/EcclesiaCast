@@ -58,12 +58,16 @@ public static class Composition
     /// what is older than 30 days and the themes of the first start made.
     /// Returns the path of the database.
     /// </summary>
-    public static string PrepareLibrary(string dataFolder)
+    public static string PrepareLibrary(string dataFolder) => PrepareLibrary(dataFolder, out _);
+
+    /// <param name="restored">True when a restore was swapped in: the missing files are asked about once the window is up.</param>
+    public static string PrepareLibrary(string dataFolder, out bool restored)
     {
         Directory.CreateDirectory(dataFolder);
         var dbPath = Path.Combine(dataFolder, "ecclesiacast.db");
 
         var restore = DatabaseBackup.ApplyPendingRestore(dbPath);
+        restored = restore.Restored;
         if (restore.Restored)
         {
             Log.Information("Biblioteca restaurada desde una copia de seguridad");
@@ -207,6 +211,7 @@ public static class Composition
         services.AddSingleton<IBackupDialog>(sp => new BackupDialog(
             dbPath,
             sp.GetRequiredService<IDialogs>(),
+            new AvaloniaBackupWindows(),
             Relaunch.Start,
             beQuiet: () => sp.GetRequiredService<FeedbackSession>().Quiet = true,
             shutdown: () => (Avalonia.Application.Current?.ApplicationLifetime

@@ -1,0 +1,131 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:conv="using:EcclesiaCast.Desktop.Converters"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        x:Class="EcclesiaCast.Desktop.Views.BackupConflictsWindow"
+        x:DataType="vm:BackupConflictsViewModel"
+        Title="{t:T Copias.Conflictos.Titulo}"
+        Width="760" Height="640" MinWidth="560" MinHeight="380"
+        ShowInTaskbar="False">
+    <!-- WPF's BackupConflictsWindow: what the copy shares by name with the library, and what to do with each. -->
+    <Grid Margin="18" RowDefinitions="Auto,Auto,Auto,*,Auto">
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Name="HeadingText" Text="{Binding Heading}" FontSize="13" TextWrapping="Wrap"/>
+            <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Text="{t:T Copias.Conflictos.Explicacion}"/>
+        </StackPanel>
+
+        <!-- Filters: only what is shown changes; the decisions and the tally keep every one. -->
+        <Grid Grid.Row="1" Margin="0,0,0,8" ColumnDefinitions="Auto,Auto,*">
+            <ComboBox Name="KindFilter" Grid.Column="0" Width="170" FontSize="12" Margin="0,0,6,0"
+                      ItemsSource="{Binding KindOptions}" SelectedItem="{Binding SelectedKind}"
+                      ToolTip.Tip="{t:T Copias.Conflictos.FiltroTipo}"/>
+            <ComboBox Name="SameFilter" Grid.Column="1" Width="200" FontSize="12" Margin="0,0,6,0"
+                      ItemsSource="{Binding SamenessOptions}" SelectedIndex="{Binding SamenessIndex}"
+                      ToolTip.Tip="{t:T Copias.Conflictos.FiltroIgual}"/>
+            <TextBox Name="SearchBox" Grid.Column="2" FontSize="12" Padding="6,4" VerticalContentAlignment="Center"
+                     Text="{Binding Search}" PlaceholderText="{t:T Copias.Conflictos.Buscar}"/>
+        </Grid>
+
+        <WrapPanel Name="ApplyButtons" Grid.Row="2" Margin="0,0,0,8" IsEnabled="{Binding CanApply}">
+            <TextBlock Name="ApplyLabel" Text="{Binding ApplyLabel}" FontSize="12" VerticalAlignment="Center"
+                       Margin="0,0,8,0"/>
+            <Button Content="{t:T Copias.Conflictos.TraerComoCopia}" FontSize="11" Padding="10,3" Margin="0,0,4,0"
+                    Theme="{StaticResource DarkButton}" Click="AllCopy_Click"/>
+            <Button Content="{t:T Copias.Conflictos.Reemplazar}" FontSize="11" Padding="10,3" Margin="0,0,4,0"
+                    Theme="{StaticResource DarkButton}" Click="AllReplace_Click"/>
+            <Button Content="{t:T Copias.Conflictos.NoTraer}" FontSize="11" Padding="10,3" Margin="0,0,4,0"
+                    Theme="{StaticResource DarkButton}" Click="AllSkip_Click"/>
+            <Button Content="{t:T Copias.Conflictos.LoSugerido}" FontSize="11" Padding="10,3"
+                    Theme="{StaticResource DarkButton}" Click="AllSuggested_Click"
+                    ToolTip.Tip="{t:T Copias.Conflictos.LoSugeridoAyuda}"/>
+        </WrapPanel>
+
+        <Border Grid.Row="3" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="4">
+            <Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="10,4">
+                    <ItemsControl Name="ConflictList" ItemsSource="{Binding Shown}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BackupConflictRow">
+                                <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                            <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" Text="{Binding KindName}"/>
+                                            <TextBlock FontSize="13" Text="{Binding Name}" TextWrapping="Wrap"/>
+                                            <TextBlock FontSize="12" Text="{Binding State}" Margin="0,2,0,0"
+                                                       Classes.same="{Binding IsIdentical}"
+                                                       Classes.different="{Binding !IsIdentical}"/>
+
+                                            <Grid Margin="0,8,0,0" ColumnDefinitions="*,16,*" IsVisible="{Binding HasFiles}">
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Text="{t:T Copias.Conflictos.LoQueTenes}" FontSize="11"
+                                                               Foreground="{StaticResource MutedBrush}"/>
+                                                    <Border Width="160" Height="90" HorizontalAlignment="Left" Margin="0,3"
+                                                            Background="#0C0F16" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                                                        <Grid>
+                                                            <Image Source="{Binding CurrentPreview, Converter={x:Static conv:Converters.PathToImage}, ConverterParameter=160}"
+                                                                   Stretch="Uniform"/>
+                                                            <TextBlock Text="{Binding CurrentGlyph}" FontSize="22"
+                                                                       Foreground="{StaticResource MutedBrush}"
+                                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Grid>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding CurrentInfo}" FontSize="11"
+                                                               Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Text="{t:T Copias.Conflictos.LoDeLaCopia}" FontSize="11"
+                                                               Foreground="{StaticResource MutedBrush}"/>
+                                                    <Border Width="160" Height="90" HorizontalAlignment="Left" Margin="0,3"
+                                                            Background="#0C0F16" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                                                        <Grid>
+                                                            <Image Source="{Binding CopyPreview, Converter={x:Static conv:Converters.PathToImage}, ConverterParameter=160}"
+                                                                   Stretch="Uniform"/>
+                                                            <TextBlock Text="{Binding CopyGlyph}" FontSize="22"
+                                                                       Foreground="{StaticResource MutedBrush}"
+                                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Grid>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding CopyInfo}" FontSize="11"
+                                                               Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+                                        <ComboBox Grid.Column="1" Width="190" VerticalAlignment="Top" FontSize="12"
+                                                  ItemsSource="{x:Static vm:BackupConflictsViewModel.Actions}"
+                                                  SelectedIndex="{Binding ActionIndex}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <TextBlock Name="EmptyText" Text="{t:T Copias.Conflictos.Ninguna}" IsVisible="{Binding IsEmpty}"
+                           Theme="{StaticResource PlaceholderText}" IsHitTestVisible="False"/>
+            </Grid>
+        </Border>
+
+        <DockPanel Grid.Row="4" Margin="0,16,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="{t:T Copias.Conflictos.Cancelar}" Theme="{StaticResource DarkButton}" IsCancel="True"
+                        Padding="18,9" Click="Cancel_Click"/>
+                <Button Name="AcceptButton" Content="{t:T Copias.Conflictos.Sumar}" Theme="{StaticResource AccentButton}"
+                        IsDefault="True" Padding="18,9" Margin="10,0,0,0" Click="Accept_Click"/>
+            </StackPanel>
+            <TextBlock Name="TallyText" Text="{Binding Tally}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"
+                       Margin="0,0,12,0"/>
+        </DockPanel>
+    </Grid>
+
+    <Window.Styles>
+        <!-- The state of a row: green when it is the same, amber when it is not (WPF's SameBrush, DifferentBrush). -->
+        <Style Selector="TextBlock.same">
+            <Setter Property="Foreground" Value="#8FD19E"/>
+        </Style>
+        <Style Selector="TextBlock.different">
+            <Setter Property="Foreground" Value="#E8C26A"/>
+        </Style>
+    </Window.Styles>
+</Window>

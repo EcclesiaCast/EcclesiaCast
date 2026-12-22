@@ -89,7 +89,7 @@ public sealed partial class App : Application
         var platform = DesktopPlatform.ForThisSystem(screens, operatorScreen, notices, video);
         platform.Power.Start();
 
-        var dbPath = Composition.PrepareLibrary(platform.Paths.DataFolder);
+        var dbPath = Composition.PrepareLibrary(platform.Paths.DataFolder, out var restored);
         _services = Composition.Build(platform, dbPath);
         // The language of the program, before any view model or window
         // writes a text (the loading screen above is still in Spanish).
@@ -122,6 +122,17 @@ public sealed partial class App : Application
         main.Opened += (_, _) =>
         {
             splash.Close();
+
+            // A copy made on another computer may point at pictures and videos
+            // that are not here (an old copy without its files, or tabs left
+            // out of it): said first, as WPF does before its window opens. The
+            // Mac's folder picker needs a window, so it waits for this one.
+            if (restored && _services?.GetService<Presentation.Services.IBackupDialog>() is Presentation.Services.BackupDialog backup)
+                Dispatcher.UIThread.Post(() =>
+                {
+                    if (backup.FindMissingFiles(afterRestore: true))
+                        vm.ReloadAfterRelink();
+                });
 
             // With the window on screen, and after it is drawn: what opens by
             // itself waits for the operator, as WPF's ContentRendered does.
