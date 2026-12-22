@@ -1,0 +1,378 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        xmlns:views="using:EcclesiaCast.Desktop.Views"
+        x:Class="EcclesiaCast.Desktop.Views.SermonDesignWindow"
+        Title="{t:T DisenoSermon.Titulo}"
+        Width="1260" Height="800"
+        MinWidth="1060" MinHeight="660"
+        Background="{StaticResource BgBrush}">
+    <!-- El editor del diseño de un sermón (tanda 28n): copia de SermonDesignWindow.xaml de WPF,
+         en el mismo orden y con los mismos valores; lo que decide está en SermonDesignEditor. -->
+    <Window.Resources>
+        <!-- Botón que queda apretado (negrita, cursiva…) -->
+        <ControlTheme x:Key="SegToggle" TargetType="ToggleButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinWidth" Value="34"/>
+            <Setter Property="Padding" Value="9,0"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4" BorderThickness="1"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#2C303C"/>
+            </Style>
+            <Style Selector="^:checked">
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Opciones de las que se elige una (alineación, raya…) -->
+        <ControlTheme x:Key="SegRadio" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinWidth" Value="34"/>
+            <Setter Property="Padding" Value="9,0"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="4" BorderThickness="1"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#2C303C"/>
+            </Style>
+            <Style Selector="^:checked">
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Un cuadradito de color que abre el selector -->
+        <ControlTheme x:Key="Swatch" TargetType="Button" BasedOn="{StaticResource DarkButton}">
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="ToolTip.Tip" Value="{t:T DisenoSermon.ElegirColor}"/>
+        </ControlTheme>
+
+        <!-- Una de las tres diapositivas (título, puntos, versículo) debajo de la vista grande -->
+        <ControlTheme x:Key="KindTab" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="GroupName" Value="Kinds"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="6" Padding="5" BorderThickness="2"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            </Style>
+            <Style Selector="^:checked">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Style>
+        </ControlTheme>
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="TextBox.field">
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="TextBlock.fieldLabel">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="Margin" Value="0,12,0,4"/>
+        </Style>
+        <Style Selector="TextBlock.groupTitle">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Margin" Value="0,18,0,2"/>
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource FaintBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,4,0,0"/>
+        </Style>
+        <Style Selector="TextBlock.sideLabel">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Width" Value="92"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+        </Style>
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,4,14,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Slider">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="IsSnapToTickEnabled" Value="False"/>
+        </Style>
+        <Style Selector="Border.swatchColor">
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="BorderBrush" Value="#66FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="14" RowDefinitions="*,Auto" ColumnDefinitions="*,12,380">
+
+        <!-- ── La vista previa y las tres diapositivas ── -->
+        <Border Grid.Column="0" Theme="{StaticResource Panel}">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top">
+                    <TextBlock DockPanel.Dock="Right" Classes="hint" Margin="0,2,12,0"
+                               VerticalAlignment="Center" Text="{t:T DisenoSermon.AsiSeVe}"/>
+                    <TextBlock Text="{t:T DisenoSermon.VistaPrevia}" Theme="{StaticResource PanelTitle}"/>
+                </DockPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="14,12,14,12">
+                    <TextBlock Classes="hint" Margin="0,0,0,6" Text="{t:T DisenoSermon.ElegiQue}"/>
+                    <UniformGrid Rows="1" Columns="3">
+                        <RadioButton Name="TitleTab" Theme="{StaticResource KindTab}" Tag="0"
+                                     AutomationProperties.Name="{t:T DisenoSermon.Pestana.Titulo}">
+                            <StackPanel>
+                                <controls:AspectFitBox AspectRatio="1.7777777" MaxBoxHeight="150">
+                                    <controls:SlideThumbnail Name="TitleThumb" IsHitTestVisible="False"/>
+                                </controls:AspectFitBox>
+                                <TextBlock Text="{t:T DisenoSermon.Pestana.Titulo}" FontSize="12" Foreground="White" Margin="2,6,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Name="PointsTab" Theme="{StaticResource KindTab}" Tag="1"
+                                     AutomationProperties.Name="{t:T DisenoSermon.Pestana.Puntos}">
+                            <StackPanel>
+                                <controls:AspectFitBox AspectRatio="1.7777777" MaxBoxHeight="150">
+                                    <controls:SlideThumbnail Name="PointsThumb" IsHitTestVisible="False"/>
+                                </controls:AspectFitBox>
+                                <TextBlock Text="{t:T DisenoSermon.Pestana.Puntos}" FontSize="12" Foreground="White" Margin="2,6,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Name="VerseTab" Theme="{StaticResource KindTab}" Tag="2"
+                                     AutomationProperties.Name="{t:T DisenoSermon.Pestana.Versiculo}">
+                            <StackPanel>
+                                <controls:AspectFitBox AspectRatio="1.7777777" MaxBoxHeight="150">
+                                    <controls:SlideThumbnail Name="VerseThumb" IsHitTestVisible="False"/>
+                                </controls:AspectFitBox>
+                                <TextBlock Text="{t:T DisenoSermon.Pestana.Versiculo}" FontSize="12" Foreground="White" Margin="2,6,0,0"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </UniformGrid>
+                </StackPanel>
+
+                <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
+                    <Grid ClipToBounds="True">
+                        <Border Background="{StaticResource CheckerBrush}"/>
+                        <Image Name="BigBackdrop" Stretch="UniformToFill"/>
+                        <controls:SlideView Name="BigView" IsHitTestVisible="False" AnimateTransitions="False"/>
+                        <!-- Dónde empieza y termina cada cuadro (tanda M): sólo en el editor -->
+                        <Viewbox Stretch="Fill" IsHitTestVisible="False">
+                            <Canvas Name="BoxesCanvas" Width="1920" Height="1080"/>
+                        </Viewbox>
+                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
+                    </Grid>
+                </controls:AspectFitBox>
+            </DockPanel>
+        </Border>
+
+        <!-- ── Los controles ── -->
+        <Border Grid.Column="2" Theme="{StaticResource Panel}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="{t:T DisenoSermon.Diseno}" Theme="{StaticResource PanelTitle}"/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12,0,10,12">
+                    <StackPanel>
+
+                        <!-- Fondo: de todo el sermón -->
+                        <TextBlock Text="{t:T DisenoSermon.FondoDeTodas}" Classes="groupTitle" Margin="0,2,0,2"/>
+                        <CheckBox Name="TransparentCheck" Content="{t:T DisenoSermon.SinFondo}"
+                                  ToolTip.Tip="{t:T DisenoSermon.SinFondoAyuda}"/>
+                        <StackPanel Name="BackgroundFields">
+                            <TextBlock Text="{t:T DisenoSermon.ColorDeFondo}" Classes="fieldLabel"/>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Left" Theme="{StaticResource Swatch}" Click="PickBackground_Click"
+                                        AutomationProperties.Name="{t:T DisenoSermon.ColorDeFondo}">
+                                    <Border Name="BackgroundSwatch" Classes="swatchColor"/>
+                                </Button>
+                                <TextBox Name="BackgroundBox" Classes="field"/>
+                            </DockPanel>
+                            <CheckBox Name="GradientCheck" Content="{t:T DisenoSermon.Degrade}" Margin="0,10,0,0"/>
+                            <StackPanel Name="GradientFields">
+                                <DockPanel Margin="0,4,0,0">
+                                    <Button DockPanel.Dock="Left" Theme="{StaticResource Swatch}" Click="PickBackground2_Click"
+                                            AutomationProperties.Name="{t:T DisenoSermon.Degrade}">
+                                        <Border Name="Background2Swatch" Classes="swatchColor"/>
+                                    </Button>
+                                    <TextBox Name="Background2Box" Classes="field"/>
+                                </DockPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <RadioButton Name="WaySide" Content="{t:T DisenoSermon.DeCostado}" Theme="{StaticResource SegRadio}" GroupName="Way"/>
+                                    <RadioButton Name="WayDown" Content="{t:T DisenoSermon.DeArribaAbajo}" Theme="{StaticResource SegRadio}" GroupName="Way"/>
+                                    <RadioButton Name="WayDiagonal" Content="{t:T DisenoSermon.EnDiagonal}" Theme="{StaticResource SegRadio}" GroupName="Way"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- El bloque que se está retocando -->
+                        <TextBlock Name="KindTitle" Text="{t:T DisenoSermon.DiapositivaTitulo}" Classes="groupTitle"/>
+                        <StackPanel Name="PartChooser" Orientation="Horizontal" Margin="0,6,0,0">
+                            <RadioButton Name="PartA" Theme="{StaticResource SegRadio}" GroupName="Part"/>
+                            <RadioButton Name="PartB" Theme="{StaticResource SegRadio}" GroupName="Part"/>
+                        </StackPanel>
+
+                        <TextBlock Text="{t:T DisenoSermon.Letra}" Classes="fieldLabel"/>
+                        <ComboBox Name="FontCombo" IsEditable="True" FontSize="12" HorizontalAlignment="Stretch"
+                                  ToolTip.Tip="{t:T DisenoSermon.LetraAyuda}">
+                            <ComboBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel/>
+                                </ItemsPanelTemplate>
+                            </ComboBox.ItemsPanel>
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding}" Width="160" TextTrimming="CharacterEllipsis"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Text="{t:T DisenoSermon.Muestra}" FontFamily="{Binding Converter={x:Static views:ThemeManagerWindow.FontOf}}" FontSize="15"
+                                                   VerticalAlignment="Center" Opacity="0.85"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <DockPanel Margin="0,10,0,0">
+                            <TextBlock Text="{t:T DisenoSermon.Tamano}" Classes="sideLabel"/>
+                            <controls:NumericField Name="SizeField" Minimum="16" Maximum="260" Step="2"
+                                                   ToolTip.Tip="{t:T DisenoSermon.TamanoAyuda}"/>
+                        </DockPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <ToggleButton Name="BoldToggle" Content="{t:T DisenoSermon.Negrita}" FontWeight="Bold" Theme="{StaticResource SegToggle}"/>
+                            <ToggleButton Name="ItalicToggle" Content="{t:T DisenoSermon.Cursiva}" FontStyle="Italic" Theme="{StaticResource SegToggle}"/>
+                            <ToggleButton Name="UpperToggle" Content="{t:T DisenoSermon.Mayusculas}" Theme="{StaticResource SegToggle}"
+                                          ToolTip.Tip="{t:T DisenoSermon.MayusculasAyuda}"/>
+                        </StackPanel>
+
+                        <TextBlock Text="{t:T DisenoSermon.ColorDeLaLetra}" Classes="fieldLabel"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Left" Theme="{StaticResource Swatch}" Click="PickColor_Click"
+                                    AutomationProperties.Name="{t:T DisenoSermon.ColorDeLaLetra}">
+                                <Border Name="ColorSwatch" Classes="swatchColor"/>
+                            </Button>
+                            <TextBox Name="ColorBox" Classes="field"/>
+                        </DockPanel>
+
+                        <TextBlock Text="{t:T DisenoSermon.Alineacion}" Classes="fieldLabel"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Name="AlignLeft" Content="{t:T DisenoSermon.Izquierda}" Theme="{StaticResource SegRadio}" GroupName="Align"/>
+                            <RadioButton Name="AlignCenter" Content="{t:T DisenoSermon.Centro}" Theme="{StaticResource SegRadio}" GroupName="Align"/>
+                            <RadioButton Name="AlignRight" Content="{t:T DisenoSermon.Derecha}" Theme="{StaticResource SegRadio}" GroupName="Align"/>
+                        </StackPanel>
+
+                        <TextBlock Text="{t:T DisenoSermon.Lugar}" Classes="fieldLabel"/>
+                        <DockPanel>
+                            <TextBlock Text="{t:T DisenoSermon.ArribaAbajo}" Classes="sideLabel"/>
+                            <Slider Name="TopSlider" Minimum="0" Maximum="1000"
+                                    ToolTip.Tip="{t:T DisenoSermon.ArribaAbajoAyuda}"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="{t:T DisenoSermon.Ancho}" Classes="sideLabel"/>
+                            <Slider Name="WidthSlider" Minimum="400" Maximum="1920"
+                                    ToolTip.Tip="{t:T DisenoSermon.AnchoAyuda}"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Text="{t:T DisenoSermon.Alto}" Classes="sideLabel"/>
+                            <Slider Name="HeightSlider" Minimum="80" Maximum="1000"
+                                    ToolTip.Tip="{t:T DisenoSermon.AltoAyuda}"/>
+                        </DockPanel>
+
+                        <TextBlock Text="{t:T DisenoSermon.ParaQueSeDestaque}" Classes="fieldLabel"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Left" Theme="{StaticResource Swatch}" Click="PickFill_Click"
+                                    AutomationProperties.Name="{t:T DisenoSermon.Cuadro}">
+                                <Border Name="FillSwatch" Classes="swatchColor"/>
+                            </Button>
+                            <CheckBox Name="FillCheck" Content="{t:T DisenoSermon.Cuadro}"
+                                      ToolTip.Tip="{t:T DisenoSermon.CuadroAyuda}"/>
+                        </DockPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <RadioButton Name="BarNone" Content="{t:T DisenoSermon.SinRaya}" Theme="{StaticResource SegRadio}" GroupName="Bar"/>
+                            <RadioButton Name="BarLeft" Content="{t:T DisenoSermon.BarraAlCostado}" Theme="{StaticResource SegRadio}" GroupName="Bar"/>
+                            <RadioButton Name="BarUnder" Content="{t:T DisenoSermon.RayaDebajo}" Theme="{StaticResource SegRadio}" GroupName="Bar"/>
+                        </StackPanel>
+                        <DockPanel Margin="0,8,0,0">
+                            <Button DockPanel.Dock="Left" Theme="{StaticResource Swatch}" Click="PickBar_Click"
+                                    AutomationProperties.Name="{t:T DisenoSermon.ColorDeLaRaya}">
+                                <Border Name="BarSwatch" Classes="swatchColor"/>
+                            </Button>
+                            <TextBlock Text="{t:T DisenoSermon.ColorDeLaRaya}" Foreground="{StaticResource MutedBrush}" FontSize="11"
+                                       VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- ── Barra de abajo ── -->
+        <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Name="SaveNewButton" Content="{t:T DisenoSermon.GuardarNuevoBoton}" Theme="{StaticResource DarkButton}"
+                        Padding="16,8" Margin="0,0,8,0" Click="SaveNew_Click"
+                        ToolTip.Tip="{t:T DisenoSermon.GuardarNuevoAyuda}"/>
+                <Button Name="SaveButton" Content="{t:T DisenoSermon.SoloEste}" Theme="{StaticResource AccentButton}" Padding="22,8"
+                        IsDefault="True" Click="Save_Click"
+                        ToolTip.Tip="{t:T DisenoSermon.SoloEsteAyuda}"/>
+                <Button Content="{t:T DisenoSermon.Cancelar}" Theme="{StaticResource DarkButton}" Padding="22,8"
+                        Margin="8,0,0,0" IsCancel="True" Click="Cancel_Click"
+                        ToolTip.Tip="{t:T DisenoSermon.CancelarAyuda}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Button Name="ResetButton" Theme="{StaticResource DarkButton}" Padding="14,8" Click="Reset_Click"
+                        AutomationProperties.Name="{t:T DisenoSermon.VolverAAyuda}"/>
+                <TextBlock Name="SaveNote" Classes="hint" Margin="14,0,14,0" MaxWidth="460"
+                           VerticalAlignment="Center" Text="{t:T DisenoSermon.Nota}"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

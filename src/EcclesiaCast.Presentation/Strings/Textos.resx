@@ -2558,6 +2558,214 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="DisenoCancion.AplicarTipoAyuda" xml:space="preserve">
     <value>Copia el formato (cuadros, letra, colores y lugares) de esta diapositiva a las demás del mismo tipo: un título a los títulos, un versículo a los versículos. Lo escrito no se toca</value>
   </data>
+  <data name="DisenoSermon.Titulo" xml:space="preserve">
+    <value>Diseño del sermón</value>
+  </data>
+  <data name="DisenoSermon.DiapositivaTitulo" xml:space="preserve">
+    <value>Diapositiva de título</value>
+  </data>
+  <data name="DisenoSermon.DiapositivaPuntos" xml:space="preserve">
+    <value>Diapositiva de puntos</value>
+  </data>
+  <data name="DisenoSermon.DiapositivaVersiculo" xml:space="preserve">
+    <value>Diapositiva de versículo</value>
+  </data>
+  <data name="DisenoSermon.ElTitulo" xml:space="preserve">
+    <value>El título</value>
+  </data>
+  <data name="DisenoSermon.LosPuntos" xml:space="preserve">
+    <value>Los puntos</value>
+  </data>
+  <data name="DisenoSermon.ElVersiculo" xml:space="preserve">
+    <value>El versículo</value>
+  </data>
+  <data name="DisenoSermon.LaCita" xml:space="preserve">
+    <value>La cita</value>
+  </data>
+  <data name="DisenoSermon.VolverA" xml:space="preserve">
+    <value>↺ Volver a «{0}»</value>
+    <comment>{0} is the name of the design the window opened with.</comment>
+  </data>
+  <data name="DisenoSermon.VolverAAyuda" xml:space="preserve">
+    <value>Deshace lo que cambiaste en esta ventana</value>
+  </data>
+  <data name="DisenoSermon.RetocadoDe" xml:space="preserve">
+    <value>Retocado a partir de «{0}»</value>
+    <comment>The description saved with a design retouched for one sermon; {0} is the design it came from.</comment>
+  </data>
+  <data name="DisenoSermon.MiDiseno" xml:space="preserve">
+    <value>Mi diseño</value>
+  </data>
+  <data name="DisenoSermon.YaTenes" xml:space="preserve">
+    <value>Ya tenés un diseño que se llama «{0}». ¿Lo reemplazo por este?
+
+Sí: lo reemplaza.  No: elegir otro nombre.</value>
+  </data>
+  <data name="DisenoSermon.GuardarNuevo" xml:space="preserve">
+    <value>Guardar como diseño nuevo</value>
+  </data>
+  <data name="DisenoSermon.NombreDelDiseno" xml:space="preserve">
+    <value>Nombre del diseño (queda en la galería para todos los sermones):</value>
+  </data>
+  <data name="DisenoSermon.Si" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="DisenoSermon.No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="DisenoSermon.AsiSeVe" xml:space="preserve">
+    <value>Así se va a ver en la pantalla</value>
+  </data>
+  <data name="DisenoSermon.VistaPrevia" xml:space="preserve">
+    <value>VISTA PREVIA</value>
+  </data>
+  <data name="DisenoSermon.ElegiQue" xml:space="preserve">
+    <value>Elegí qué diapositiva retocar. Lo que cambies va a todas las diapositivas de ese tipo; lo escrito no se toca.</value>
+  </data>
+  <data name="DisenoSermon.Pestana.Titulo" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="DisenoSermon.Pestana.Puntos" xml:space="preserve">
+    <value>Puntos</value>
+  </data>
+  <data name="DisenoSermon.Pestana.Versiculo" xml:space="preserve">
+    <value>Versículo</value>
+  </data>
+  <data name="DisenoSermon.Diseno" xml:space="preserve">
+    <value>DISEÑO</value>
+  </data>
+  <data name="DisenoSermon.FondoDeTodas" xml:space="preserve">
+    <value>Fondo de todas las diapositivas</value>
+  </data>
+  <data name="DisenoSermon.SinFondo" xml:space="preserve">
+    <value>Sin fondo (para usarlo sobre la cámara o un video)</value>
+  </data>
+  <data name="DisenoSermon.SinFondoAyuda" xml:space="preserve">
+    <value>La letra va sola, sin color detrás: se ve lo que esté puesto de fondo</value>
+  </data>
+  <data name="DisenoSermon.ColorDeFondo" xml:space="preserve">
+    <value>Color de fondo</value>
+  </data>
+  <data name="DisenoSermon.ElegirColor" xml:space="preserve">
+    <value>Elegir el color</value>
+  </data>
+  <data name="DisenoSermon.Degrade" xml:space="preserve">
+    <value>Degradé hacia un segundo color</value>
+  </data>
+  <data name="DisenoSermon.DeCostado" xml:space="preserve">
+    <value>→ De costado</value>
+  </data>
+  <data name="DisenoSermon.DeArribaAbajo" xml:space="preserve">
+    <value>↓ De arriba abajo</value>
+  </data>
+  <data name="DisenoSermon.EnDiagonal" xml:space="preserve">
+    <value>↘ En diagonal</value>
+  </data>
+  <data name="DisenoSermon.Letra" xml:space="preserve">
+    <value>Letra</value>
+  </data>
+  <data name="DisenoSermon.LetraAyuda" xml:space="preserve">
+    <value>El tipo de letra. Abajo de cada nombre se ve cómo queda</value>
+  </data>
+  <data name="DisenoSermon.Muestra" xml:space="preserve">
+    <value>Santo 123</value>
+  </data>
+  <data name="DisenoSermon.Tamano" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="DisenoSermon.TamanoAyuda" xml:space="preserve">
+    <value>El tamaño de la letra cuando entra; si el texto es largo se achica sola</value>
+  </data>
+  <data name="DisenoSermon.Negrita" xml:space="preserve">
+    <value>Negrita</value>
+  </data>
+  <data name="DisenoSermon.Cursiva" xml:space="preserve">
+    <value>Cursiva</value>
+  </data>
+  <data name="DisenoSermon.Mayusculas" xml:space="preserve">
+    <value>MAYÚSCULAS</value>
+  </data>
+  <data name="DisenoSermon.MayusculasAyuda" xml:space="preserve">
+    <value>Proyecta en mayúsculas sin cambiar lo escrito</value>
+  </data>
+  <data name="DisenoSermon.ColorDeLaLetra" xml:space="preserve">
+    <value>Color de la letra</value>
+  </data>
+  <data name="DisenoSermon.Alineacion" xml:space="preserve">
+    <value>Alineación</value>
+  </data>
+  <data name="DisenoSermon.Izquierda" xml:space="preserve">
+    <value>Izquierda</value>
+  </data>
+  <data name="DisenoSermon.Centro" xml:space="preserve">
+    <value>Centro</value>
+  </data>
+  <data name="DisenoSermon.Derecha" xml:space="preserve">
+    <value>Derecha</value>
+  </data>
+  <data name="DisenoSermon.Lugar" xml:space="preserve">
+    <value>Lugar en la pantalla</value>
+  </data>
+  <data name="DisenoSermon.ArribaAbajo" xml:space="preserve">
+    <value>Arriba ↕ abajo</value>
+  </data>
+  <data name="DisenoSermon.ArribaAbajoAyuda" xml:space="preserve">
+    <value>Sube o baja el bloque en la pantalla</value>
+  </data>
+  <data name="DisenoSermon.Ancho" xml:space="preserve">
+    <value>Ancho</value>
+  </data>
+  <data name="DisenoSermon.AnchoAyuda" xml:space="preserve">
+    <value>Qué tan ancho es el bloque; queda pegado al lado de la alineación</value>
+  </data>
+  <data name="DisenoSermon.Alto" xml:space="preserve">
+    <value>Alto</value>
+  </data>
+  <data name="DisenoSermon.AltoAyuda" xml:space="preserve">
+    <value>Cuánto lugar tiene la letra hacia abajo antes de achicarse</value>
+  </data>
+  <data name="DisenoSermon.ParaQueSeDestaque" xml:space="preserve">
+    <value>Para que se destaque</value>
+  </data>
+  <data name="DisenoSermon.Cuadro" xml:space="preserve">
+    <value>Cuadro de color detrás</value>
+  </data>
+  <data name="DisenoSermon.CuadroAyuda" xml:space="preserve">
+    <value>Un cuadro detrás de la letra; un color semitransparente deja ver el fondo</value>
+  </data>
+  <data name="DisenoSermon.SinRaya" xml:space="preserve">
+    <value>Sin raya</value>
+  </data>
+  <data name="DisenoSermon.BarraAlCostado" xml:space="preserve">
+    <value>Barra al costado</value>
+  </data>
+  <data name="DisenoSermon.RayaDebajo" xml:space="preserve">
+    <value>Raya debajo</value>
+  </data>
+  <data name="DisenoSermon.ColorDeLaRaya" xml:space="preserve">
+    <value>Color de la raya</value>
+  </data>
+  <data name="DisenoSermon.GuardarNuevoBoton" xml:space="preserve">
+    <value>Guardar como diseño nuevo…</value>
+  </data>
+  <data name="DisenoSermon.GuardarNuevoAyuda" xml:space="preserve">
+    <value>Le ponés un nombre y queda en la galería, para usarlo en cualquier sermón</value>
+  </data>
+  <data name="DisenoSermon.SoloEste" xml:space="preserve">
+    <value>Usar sólo en este sermón</value>
+  </data>
+  <data name="DisenoSermon.SoloEsteAyuda" xml:space="preserve">
+    <value>Queda como diseño de este sermón; los otros sermones no cambian</value>
+  </data>
+  <data name="DisenoSermon.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="DisenoSermon.CancelarAyuda" xml:space="preserve">
+    <value>Cierra sin cambiar nada</value>
+  </data>
+  <data name="DisenoSermon.Nota" xml:space="preserve">
+    <value>Se pone en todas las diapositivas del sermón, sin tocar lo escrito. Como diseño nuevo, queda además en la galería para los otros sermones.</value>
+  </data>
   <data name="DisenoCancion.RestablecerSermonAyuda" xml:space="preserve">
     <value>Esta diapositiva vuelve a su formato (título, puntos, versículo…) y al diseño del sermón; lo que escribiste queda</value>
   </data>

@@ -94,6 +94,28 @@ internal static class DesignerSamples
         return sermon;
     }
 
+    /// <summary>
+    /// What the sermon design editor opens with over <see cref="Sermon"/>, as
+    /// the main window asks for it: the design it wears, its title, points and
+    /// verse, and two designs of the church's own.
+    /// </summary>
+    public static SermonDesignRequest DesignRequest()
+    {
+        var sermon = Sermon();
+        var theme = SermonTheme();
+        var labels = sermon.Sections.Select(s => (string?)s.Label).ToList();
+        return new SermonDesignRequest
+        {
+            Title = $"Diseño del sermón «{sermon.Title}»",
+            Design = SermonDesign.Of(theme)!,
+            Theme = theme,
+            Slides = GallerySlidesForDesign.Pick(labels,
+                i => new SlideContent(sermon.Sections[i].Text, Theme: theme, Override: sermon.Sections[i].GetOverride()),
+                theme, sermon.Title),
+            OwnNames = ["Jóvenes", "Navidad"],
+        };
+    }
+
     /// <summary>The arrangements of the stage of a first start: «Cantantes» in use.</summary>
     public static IReadOnlyList<StageLayout> StageLayouts() => StageLayoutStore.Defaults();
 

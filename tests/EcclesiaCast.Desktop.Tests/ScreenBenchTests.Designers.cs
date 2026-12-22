@@ -68,6 +68,16 @@ public sealed partial class ScreenBenchTests
         Assert.Equal(SermonFormatsWidth, Draw(panel, "salida-sermon-formatos", SermonFormatsWidth).Width);
     }
 
+    /// <summary>Tanda 28n: the sermon design editor over the sample sermon, on its title (as the WPF bench).</summary>
+    [AvaloniaFact]
+    public void The_sermon_design_editor_is_drawn()
+    {
+        var window = new SermonDesignWindow(
+            new SermonDesignEditor(DesignerSamples.DesignRequest(), SermonDesignWindow.ColorOf),
+            ["Arial", "Segoe UI"], Sample.Of<IColorPicker>());
+        Assert.Equal(1260, DrawWindow(window, "diseno-sermon", 800 - 39).Width);
+    }
+
     [AvaloniaFact]
     public void The_stage_designer_is_drawn() =>
         Assert.Equal(1400, DrawWindow(StageDesignerSample.Make().Window, "disenador-escenario", 820 - 39).Width);

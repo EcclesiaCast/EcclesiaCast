@@ -2147,6 +2147,212 @@
   <data name="DisenoCancion.AplicarTipoAyuda" xml:space="preserve">
     <value>[Çõpïã ëľ fõŕmãţõ (çüãđŕõš, ľëţŕã, çõľõŕëš ý ľüĝãŕëš) đë ëšţã đïãpõšïţïvã ã ľãš đëmáš đëľ mïšmõ ţïpõ: üñ ţíţüľõ ã ľõš ţíţüľõš, üñ vëŕšíçüľõ ã ľõš vëŕšíçüľõš. Ľõ ëšçŕïţõ ñõ šë ţõçã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="DisenoSermon.Titulo" xml:space="preserve">
+    <value>[Đïšëñõ đëľ šëŕmóñ ~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.DiapositivaTitulo" xml:space="preserve">
+    <value>[Đïãpõšïţïvã đë ţíţüľõ ~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.DiapositivaPuntos" xml:space="preserve">
+    <value>[Đïãpõšïţïvã đë püñţõš ~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.DiapositivaVersiculo" xml:space="preserve">
+    <value>[Đïãpõšïţïvã đë vëŕšíçüľõ ~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.ElTitulo" xml:space="preserve">
+    <value>[Ëľ ţíţüľõ ~~~]</value>
+  </data>
+  <data name="DisenoSermon.LosPuntos" xml:space="preserve">
+    <value>[Ľõš püñţõš ~~~]</value>
+  </data>
+  <data name="DisenoSermon.ElVersiculo" xml:space="preserve">
+    <value>[Ëľ vëŕšíçüľõ ~~~~]</value>
+  </data>
+  <data name="DisenoSermon.LaCita" xml:space="preserve">
+    <value>[Ľã çïţã ~~~]</value>
+  </data>
+  <data name="DisenoSermon.VolverA" xml:space="preserve">
+    <value>[↺ Võľvëŕ ã «{0}» ~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.VolverAAyuda" xml:space="preserve">
+    <value>[Đëšĥãçë ľõ qüë çãmƀïãšţë ëñ ëšţã vëñţãñã ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.RetocadoDe" xml:space="preserve">
+    <value>[Ŕëţõçãđõ ã pãŕţïŕ đë «{0}» ~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.MiDiseno" xml:space="preserve">
+    <value>[Mï đïšëñõ ~~~]</value>
+  </data>
+  <data name="DisenoSermon.YaTenes" xml:space="preserve">
+    <value>[Ýã ţëñéš üñ đïšëñõ qüë šë ľľãmã «{0}». ¿Ľõ ŕëëmpľãžõ põŕ ëšţë?
+
+Ší: ľõ ŕëëmpľãžã.  Ñõ: ëľëĝïŕ õţŕõ ñõmƀŕë. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.GuardarNuevo" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ çõmõ đïšëñõ ñüëvõ ~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.NombreDelDiseno" xml:space="preserve">
+    <value>[Ñõmƀŕë đëľ đïšëñõ (qüëđã ëñ ľã ĝãľëŕíã pãŕã ţõđõš ľõš šëŕmõñëš): ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Si" xml:space="preserve">
+    <value>[Ší ~~]</value>
+  </data>
+  <data name="DisenoSermon.No" xml:space="preserve">
+    <value>[Ñõ ~~]</value>
+  </data>
+  <data name="DisenoSermon.AsiSeVe" xml:space="preserve">
+    <value>[Ãší šë vã ã vëŕ ëñ ľã pãñţãľľã ~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.VistaPrevia" xml:space="preserve">
+    <value>[VÏŠŢÃ PŔËVÏÃ ~~~~]</value>
+  </data>
+  <data name="DisenoSermon.ElegiQue" xml:space="preserve">
+    <value>[Ëľëĝí qüé đïãpõšïţïvã ŕëţõçãŕ. Ľõ qüë çãmƀïëš vã ã ţõđãš ľãš đïãpõšïţïvãš đë ëšë ţïpõ; ľõ ëšçŕïţõ ñõ šë ţõçã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Pestana.Titulo" xml:space="preserve">
+    <value>[Ţíţüľõ ~~]</value>
+  </data>
+  <data name="DisenoSermon.Pestana.Puntos" xml:space="preserve">
+    <value>[Püñţõš ~~]</value>
+  </data>
+  <data name="DisenoSermon.Pestana.Versiculo" xml:space="preserve">
+    <value>[Vëŕšíçüľõ ~~~]</value>
+  </data>
+  <data name="DisenoSermon.Diseno" xml:space="preserve">
+    <value>[ĐÏŠËÑÕ ~~]</value>
+  </data>
+  <data name="DisenoSermon.FondoDeTodas" xml:space="preserve">
+    <value>[Fõñđõ đë ţõđãš ľãš đïãpõšïţïvãš ~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.SinFondo" xml:space="preserve">
+    <value>[Šïñ fõñđõ (pãŕã üšãŕľõ šõƀŕë ľã çámãŕã õ üñ vïđëõ) ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.SinFondoAyuda" xml:space="preserve">
+    <value>[Ľã ľëţŕã vã šõľã, šïñ çõľõŕ đëţŕáš: šë vë ľõ qüë ëšţé püëšţõ đë fõñđõ ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.ColorDeFondo" xml:space="preserve">
+    <value>[Çõľõŕ đë fõñđõ ~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.ElegirColor" xml:space="preserve">
+    <value>[Ëľëĝïŕ ëľ çõľõŕ ~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Degrade" xml:space="preserve">
+    <value>[Đëĝŕãđé ĥãçïã üñ šëĝüñđõ çõľõŕ ~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.DeCostado" xml:space="preserve">
+    <value>[→ Đë çõšţãđõ ~~~~]</value>
+  </data>
+  <data name="DisenoSermon.DeArribaAbajo" xml:space="preserve">
+    <value>[↓ Đë ãŕŕïƀã ãƀãjõ ~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.EnDiagonal" xml:space="preserve">
+    <value>[↘ Ëñ đïãĝõñãľ ~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Letra" xml:space="preserve">
+    <value>[Ľëţŕã ~~]</value>
+  </data>
+  <data name="DisenoSermon.LetraAyuda" xml:space="preserve">
+    <value>[Ëľ ţïpõ đë ľëţŕã. Ãƀãjõ đë çãđã ñõmƀŕë šë vë çómõ qüëđã ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Muestra" xml:space="preserve">
+    <value>[Šãñţõ 123 ~~~]</value>
+  </data>
+  <data name="DisenoSermon.Tamano" xml:space="preserve">
+    <value>[Ţãmãñõ ~~]</value>
+  </data>
+  <data name="DisenoSermon.TamanoAyuda" xml:space="preserve">
+    <value>[Ëľ ţãmãñõ đë ľã ľëţŕã çüãñđõ ëñţŕã; šï ëľ ţëẋţõ ëš ľãŕĝõ šë ãçĥïçã šõľã ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Negrita" xml:space="preserve">
+    <value>[Ñëĝŕïţã ~~~]</value>
+  </data>
+  <data name="DisenoSermon.Cursiva" xml:space="preserve">
+    <value>[Çüŕšïvã ~~~]</value>
+  </data>
+  <data name="DisenoSermon.Mayusculas" xml:space="preserve">
+    <value>[MÃÝÚŠÇÜĽÃŠ ~~~]</value>
+  </data>
+  <data name="DisenoSermon.MayusculasAyuda" xml:space="preserve">
+    <value>[Pŕõýëçţã ëñ mãýúšçüľãš šïñ çãmƀïãŕ ľõ ëšçŕïţõ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.ColorDeLaLetra" xml:space="preserve">
+    <value>[Çõľõŕ đë ľã ľëţŕã ~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Alineacion" xml:space="preserve">
+    <value>[Ãľïñëãçïóñ ~~~]</value>
+  </data>
+  <data name="DisenoSermon.Izquierda" xml:space="preserve">
+    <value>[Ïžqüïëŕđã ~~~]</value>
+  </data>
+  <data name="DisenoSermon.Centro" xml:space="preserve">
+    <value>[Çëñţŕõ ~~]</value>
+  </data>
+  <data name="DisenoSermon.Derecha" xml:space="preserve">
+    <value>[Đëŕëçĥã ~~~]</value>
+  </data>
+  <data name="DisenoSermon.Lugar" xml:space="preserve">
+    <value>[Ľüĝãŕ ëñ ľã pãñţãľľã ~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.ArribaAbajo" xml:space="preserve">
+    <value>[Ãŕŕïƀã ↕ ãƀãjõ ~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.ArribaAbajoAyuda" xml:space="preserve">
+    <value>[Šüƀë õ ƀãjã ëľ ƀľõqüë ëñ ľã pãñţãľľã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Ancho" xml:space="preserve">
+    <value>[Ãñçĥõ ~~]</value>
+  </data>
+  <data name="DisenoSermon.AnchoAyuda" xml:space="preserve">
+    <value>[Qüé ţãñ ãñçĥõ ëš ëľ ƀľõqüë; qüëđã pëĝãđõ ãľ ľãđõ đë ľã ãľïñëãçïóñ ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Alto" xml:space="preserve">
+    <value>[Ãľţõ ~~]</value>
+  </data>
+  <data name="DisenoSermon.AltoAyuda" xml:space="preserve">
+    <value>[Çüáñţõ ľüĝãŕ ţïëñë ľã ľëţŕã ĥãçïã ãƀãjõ ãñţëš đë ãçĥïçãŕšë ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.ParaQueSeDestaque" xml:space="preserve">
+    <value>[Pãŕã qüë šë đëšţãqüë ~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Cuadro" xml:space="preserve">
+    <value>[Çüãđŕõ đë çõľõŕ đëţŕáš ~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.CuadroAyuda" xml:space="preserve">
+    <value>[Üñ çüãđŕõ đëţŕáš đë ľã ľëţŕã; üñ çõľõŕ šëmïţŕãñšpãŕëñţë đëjã vëŕ ëľ fõñđõ ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.SinRaya" xml:space="preserve">
+    <value>[Šïñ ŕãýã ~~~]</value>
+  </data>
+  <data name="DisenoSermon.BarraAlCostado" xml:space="preserve">
+    <value>[Ɓãŕŕã ãľ çõšţãđõ ~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.RayaDebajo" xml:space="preserve">
+    <value>[Ŕãýã đëƀãjõ ~~~~]</value>
+  </data>
+  <data name="DisenoSermon.ColorDeLaRaya" xml:space="preserve">
+    <value>[Çõľõŕ đë ľã ŕãýã ~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.GuardarNuevoBoton" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ çõmõ đïšëñõ ñüëvõ… ~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.GuardarNuevoAyuda" xml:space="preserve">
+    <value>[Ľë põñéš üñ ñõmƀŕë ý qüëđã ëñ ľã ĝãľëŕíã, pãŕã üšãŕľõ ëñ çüãľqüïëŕ šëŕmóñ ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.SoloEste" xml:space="preserve">
+    <value>[Üšãŕ šóľõ ëñ ëšţë šëŕmóñ ~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.SoloEsteAyuda" xml:space="preserve">
+    <value>[Qüëđã çõmõ đïšëñõ đë ëšţë šëŕmóñ; ľõš õţŕõš šëŕmõñëš ñõ çãmƀïãñ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="DisenoSermon.CancelarAyuda" xml:space="preserve">
+    <value>[Çïëŕŕã šïñ çãmƀïãŕ ñãđã ~~~~~~~]</value>
+  </data>
+  <data name="DisenoSermon.Nota" xml:space="preserve">
+    <value>[Šë põñë ëñ ţõđãš ľãš đïãpõšïţïvãš đëľ šëŕmóñ, šïñ ţõçãŕ ľõ ëšçŕïţõ. Çõmõ đïšëñõ ñüëvõ, qüëđã ãđëmáš ëñ ľã ĝãľëŕíã pãŕã ľõš õţŕõš šëŕmõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="DisenoCancion.RestablecerSermonAyuda" xml:space="preserve">
     <value>[Ëšţã đïãpõšïţïvã vüëľvë ã šü fõŕmãţõ (ţíţüľõ, püñţõš, vëŕšíçüľõ…) ý ãľ đïšëñõ đëľ šëŕmóñ; ľõ qüë ëšçŕïƀïšţë qüëđã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>

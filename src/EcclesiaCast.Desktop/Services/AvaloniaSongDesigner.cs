@@ -27,9 +27,12 @@ public sealed class AvaloniaSongDesigner(IColorPicker colorPicker, IFontCatalog 
         return null;
     }
 
+    /// <summary>The sermon design editor (tanda 28n), as WPF's: the design as it was left, or null if cancelled.</summary>
     public SermonDesignAnswer? EditSermonDesign(SermonDesignRequest request)
     {
-        Notice.Show(NotOnMacYet.Message);
-        return null;
+        var window = new SermonDesignWindow(
+            new SermonDesignEditor(request, SermonDesignWindow.ColorOf), fonts.InstalledFamilies(), colorPicker);
+        Modal.Run(window);
+        return window.Answer;
     }
 }

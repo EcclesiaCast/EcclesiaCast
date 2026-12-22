@@ -34,6 +34,24 @@ internal static class DesignerScreens
         // Tanda 28n: the designer on a sermon (its slide of points) and one slide of each format.
         yield return ("disenador-sermon", Sermon, 1320);
         yield return ("salida-sermon-formatos", SermonFormats, SermonFormatsWidth);
+        yield return ("diseno-sermon", SermonDesign, 1260);
+    }
+
+    private static FrameworkElement SermonDesign()
+    {
+        var window = new SermonDesignWindow(DesignerSamples.DesignRequest());
+        var thumbs = new[] { "TitleThumb", "PointsThumb", "VerseThumb" }
+            .Select(name => (EcclesiaCast.App.Controls.SlideThumbnail)window.FindName(name))
+            .ToList();
+        var content = LibraryScreens.Take(window, 800 - TitleBar);
+
+        // The three slides drawn now: the bench never runs the dispatcher they wait for.
+        content.Measure(new Size(1260, 800 - TitleBar));
+        content.Arrange(new Rect(0, 0, 1260, 800 - TitleBar));
+        foreach (var thumb in thumbs)
+            thumb.DrawNow();
+        content.UpdateLayout();
+        return content;
     }
 
     private static FrameworkElement Sermon()
