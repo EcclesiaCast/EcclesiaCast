@@ -45,7 +45,7 @@
                    TextWrapping="Wrap" Margin="12,0,12,8"/>
 
         <Grid DockPanel.Dock="Top" Margin="12,0,12,0" ColumnDefinitions="Auto,*"
-              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
             <TextBlock Text="Nombre" Classes="plate"/>
             <TextBox Name="PlateNameBox" Grid.Column="1" Text="{Binding NamePlateName}"
                      Padding="8,5" FontSize="14"
@@ -98,7 +98,7 @@
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding DesignNamePlateStylesCommand}"
                         AutomationProperties.Name="Diseñar los estilos de placa"
-                        ToolTip.Tip="Colores, tamaño del recuadro, letras, lugar, cómo entra y cómo sale, y si se ve sólo en la transmisión (OBS)">
+                        ToolTip.Tip="{t:T Placas.DisenarAyuda}">
                     <StackPanel Orientation="Horizontal">
                         <PathIcon Data="{StaticResource PencilSign}" Width="11" Height="11" Margin="0,0,4,0"/>
                         <TextBlock Text="Diseñar…" VerticalAlignment="Center"/>
@@ -108,7 +108,7 @@
                           ItemsSource="{Binding NamePlateStyleNames}"
                           SelectedItem="{Binding NamePlateStyleName, Mode=TwoWay}"
                           AutomationProperties.Name="Estilo de la placa"
-                          ToolTip.Tip="Cómo se ve la placa y dónde sale. Se diseñan con «✏ Diseñar…»"/>
+                          ToolTip.Tip="{t:T Placas.EstiloAyuda}"/>
             </DockPanel>
 
             <TextBlock Grid.Row="4" Text="Dura" Classes="plate below"/>
@@ -151,6 +151,16 @@
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                         ToolTip.Tip="Saca la placa de la pantalla"/>
             </UniformGrid>
+
+            <!-- Sólo con los diseños que los dibujan (como en WPF, bajo los botones) -->
+            <TextBlock Grid.Row="7" Text="{t:T Placas.Etiqueta}" Classes="plate below"
+                       IsVisible="{Binding NamePlateUsesTag}"/>
+            <TextBox Name="PlateTagBox" Grid.Row="7" Grid.Column="1" Margin="0,8,0,0"
+                     IsVisible="{Binding NamePlateUsesTag}"
+                     Text="{Binding NamePlateTag}"
+                     Padding="8,5" FontSize="12"
+                     AutomationProperties.Name="{t:T Placas.EtiquetaNombre}"
+                     ToolTip.Tip="{t:T Placas.EtiquetaAyuda}"/>
         </Grid>
 
         <TextBlock Name="EditingPlateText" DockPanel.Dock="Top" Text="{Binding EditingNamePlateLabel}"

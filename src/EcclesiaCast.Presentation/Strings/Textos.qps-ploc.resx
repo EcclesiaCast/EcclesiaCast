@@ -902,6 +902,21 @@
   <data name="Placas.Lista.SoloObs" xml:space="preserve">
     <value>[šóľõ ÕƁŠ ~~~]</value>
   </data>
+  <data name="Placas.Etiqueta" xml:space="preserve">
+    <value>[Ëţïqüëţã ~~~]</value>
+  </data>
+  <data name="Placas.EtiquetaNombre" xml:space="preserve">
+    <value>[Ëţïqüëţã đë ľã pľãçã ~~~~~~]</value>
+  </data>
+  <data name="Placas.EtiquetaAyuda" xml:space="preserve">
+    <value>[Ľã ľíñëã çĥïçã («Mïñïšţëŕïõ đë ãľãƀãñžã», «Ëľ mëñšãjë đë ĥõý»). Vãçíã, vã ľã đëľ ëšţïľõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.DisenarAyuda" xml:space="preserve">
+    <value>[Çõľõŕëš, ţãmãñõ đëľ ŕëçüãđŕõ, ľëţŕãš, ľüĝãŕ, ý çómõ ëñţŕã ý çómõ šãľë ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.EstiloAyuda" xml:space="preserve">
+    <value>[Çómõ šë vë ľã pľãçã ý çómõ šë müëvë. Šë đïšëñãñ çõñ «✏ Đïšëñãŕ…» ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Placas.Limpiar" xml:space="preserve">
     <value>[Ľïmpïãŕ ~~~]</value>
   </data>
@@ -1545,7 +1560,7 @@
     <value>[Pľãçãš đë ñõmƀŕë ñüëvãš ~~~~~~~]</value>
   </data>
   <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>[Ñõ ëšţáñ ľã ëţïqüëţã ñï ëľ çóđïĝõ QŔ đë ľãš pľãçãš. ~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñõ ëšţá ëľ çóđïĝõ QŔ đë ľãš pľãçãš. ~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Copias.Titulo" xml:space="preserve">
     <value>[Çõpïãš đë šëĝüŕïđãđ ~~~~~~]</value>
