@@ -35,6 +35,9 @@ public sealed partial class MainWindowTests
 
     private static void Click(OpenWindow open, Visual control, MouseButton button = MouseButton.Left)
     {
+        // The window settles first and then the spot is read: the press settles it again before
+        // going, and a text that changed in between (a clock) could have moved the control.
+        ScreenBenchTests.Settle();
         TestMouse.Click(open.Window, Middle(open, control), button);
         Dispatcher.UIThread.RunJobs();
     }
@@ -42,6 +45,7 @@ public sealed partial class MainWindowTests
     /// <summary>The second press of a double click whose first was the last <see cref="Click"/>, at its same instant.</summary>
     private static void ClickAgain(OpenWindow open, Visual control)
     {
+        ScreenBenchTests.Settle();
         TestMouse.ClickAgain(open.Window, Middle(open, control));
         Dispatcher.UIThread.RunJobs();
     }

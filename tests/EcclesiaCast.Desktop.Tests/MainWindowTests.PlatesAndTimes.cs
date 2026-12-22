@@ -144,6 +144,9 @@ public sealed partial class MainWindowTests
     public void The_section_in_hand_shows_its_clock_and_turns_red_when_over()
     {
         using var open = new OpenWindow();
+        // Tall enough for the stopwatch under the section: at the window's own height the status
+        // bar covers it, and the click landed on it or not depending on when the layout settled.
+        open.Window.Height = 1100;
         ChooseTool(open, "TabTimes");
         var clock = InTool<TextBlock>(open, "TimesBody", "SectionClock");
         var toggle = InTool<Button>(open, "TimesBody", "SectionToggleButton");
