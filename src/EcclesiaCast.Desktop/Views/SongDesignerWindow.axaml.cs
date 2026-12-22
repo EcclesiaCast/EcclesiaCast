@@ -308,11 +308,15 @@ public sealed partial class SongDesignerWindow : Window
 
     /// <summary>The rows of the menu of «➕ Nueva diapositiva» in a sermon.</summary>
     internal IReadOnlyList<MenuRow> SermonFormatRows() =>
-        [.. SongDesignerViewModel.SermonFormats.Select(f => new MenuRow(MenuRowKind.Item, f.Name, Click: () =>
+        [.. SongDesignerViewModel.SermonFormats.Select(f =>
         {
-            var (at, write) = _vm.InsertSermonSlide(Selected, f.Format);
-            ShowNewSlide(at, write);
-        }))];
+            var (name, help) = SongDesignerViewModel.SermonFormatRow(f.Format, f.Name);
+            return new MenuRow(MenuRowKind.Item, name, ToolTip: help, Click: () =>
+            {
+                var (at, write) = _vm.InsertSermonSlide(Selected, f.Format);
+                ShowNewSlide(at, write);
+            });
+        })];
 
     private void ShowNewSlide(int at, bool write)
     {

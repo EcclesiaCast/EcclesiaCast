@@ -61,7 +61,12 @@ public sealed class SermonDesignerTests
         var (window, vm, _) = Open(select: 0);
 
         var rows = window.SermonFormatRows();
-        Assert.Equal(SermonSlides.Formats.Select(f => f.Name), rows.Select(r => r.Header));
+        // WPF's rows and order; the verse's says it is written by hand, since the Bible is not here yet (28n-bis).
+        Assert.Equal(
+            SermonSlides.Formats.Select(f => f.Format == SermonFormat.Verse ? "Versículo (para escribirlo a mano)" : f.Name),
+            rows.Select(r => r.Header));
+        Assert.Contains("todavía no está en Mac", rows.Single(r => r.Header.StartsWith("Versículo", StringComparison.Ordinal)).ToolTip);
+        Assert.All(rows.Where(r => !r.Header.StartsWith("Versículo", StringComparison.Ordinal)), r => Assert.Null(r.ToolTip));
 
         rows.Single(r => r.Header == "Título y puntos").Click!();
         Dispatcher.UIThread.RunJobs();

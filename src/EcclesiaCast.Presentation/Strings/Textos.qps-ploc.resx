@@ -2132,6 +2132,12 @@
   <data name="DisenoCancion.Vinetas" xml:space="preserve">
     <value>[• Vïñëţãš ~~~]</value>
   </data>
+  <data name="DisenoCancion.VersiculoAMano" xml:space="preserve">
+    <value>[Vëŕšíçüľõ (pãŕã ëšçŕïƀïŕľõ ã mãñõ) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.VersiculoAManoAyuda" xml:space="preserve">
+    <value>[Üñã đïãpõšïţïvã đë vëŕšíçüľõ pãŕã ëšçŕïƀïŕ ëľ ţëẋţõ ý ľã çïţã. Ţŕãëŕ ľõš vëŕšíçüľõš đë ľã Ɓïƀľïã đëšđë ãçá ţõđãvíã ñõ ëšţá ëñ Mãç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="DisenoCancion.VinetasAyuda" xml:space="preserve">
     <value>[Põñë õ qüïţã ľã vïñëţã đë ľõš ŕëñĝľõñëš ëľëĝïđõš. Ëšçŕïƀïëñđõ, Ëñţëŕ ãĝŕëĝã ľã šïĝüïëñţë; Ëñţëŕ ëñ üñã vïñëţã vãçíã ţëŕmïñã ľã ľïšţã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>

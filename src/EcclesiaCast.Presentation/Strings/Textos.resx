@@ -2543,6 +2543,13 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="DisenoCancion.Vinetas" xml:space="preserve">
     <value>• Viñetas</value>
   </data>
+  <data name="DisenoCancion.VersiculoAMano" xml:space="preserve">
+    <value>Versículo (para escribirlo a mano)</value>
+    <comment>Row of «➕ Nueva diapositiva» in a sermon, on the Mac: WPF says «Versículos de la Biblia…» and brings them; the Mac's designer does not yet.</comment>
+  </data>
+  <data name="DisenoCancion.VersiculoAManoAyuda" xml:space="preserve">
+    <value>Una diapositiva de versículo para escribir el texto y la cita. Traer los versículos de la Biblia desde acá todavía no está en Mac.</value>
+  </data>
   <data name="DisenoCancion.VinetasAyuda" xml:space="preserve">
     <value>Pone o quita la viñeta de los renglones elegidos. Escribiendo, Enter agrega la siguiente; Enter en una viñeta vacía termina la lista.</value>
   </data>

@@ -169,6 +169,17 @@ public sealed class SongDesignerViewModel
     public static IReadOnlyList<(SermonFormat Format, string Name)> SermonFormats => SermonSlides.Formats;
 
     /// <summary>
+    /// What the row of a format says in this editor, and its help. WPF's
+    /// «Versículos de la Biblia…» asks a passage and brings its verses; here
+    /// that is not yet (tanda 28n-bis), so the row says the verse is written
+    /// by hand instead of promising the Bible.
+    /// </summary>
+    public static (string Name, string? Help) SermonFormatRow(SermonFormat format, string name) =>
+        format == SermonFormat.Verse
+            ? (Textos.DisenoCancion_VersiculoAMano, Textos.DisenoCancion_VersiculoAManoAyuda)
+            : (name, null);
+
+    /// <summary>
     /// A slide of a sermon's format after the selected one, dressed with the
     /// sermon's design. On the Mac «Versículos de la Biblia…» is the slide to
     /// write the verse by hand (WPF's, when there is no Bible): the window
