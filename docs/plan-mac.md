@@ -2242,3 +2242,68 @@ sin push, sobre 221f094):
 - **Para la demo de Mac:** era la última tanda de «Qué falta en Mac» de pantallas nuevas; queda la
   transmisión adentro del programa. En la Mac real, la sección 3 de
   [pruebas-mac-beta.md](pruebas-mac-beta.md) (ida y vuelta con Windows incluida).
+
+**Revisión de la 28o, lo decidido** (22/12/2026, rama `claude/mac-batch-28o-review-8ef596`, sin
+push, sobre b776d4f):
+
+- **Windows no cambia con sus datos (demostrado).** `NamesAsBeforeTests` (Core) escribe las reglas
+  de antes de la 28o (NOCASE de SQLite y `Trim().ToUpperInvariant()`) y corre contra ellas: 18
+  pares de nombres de Windows (mayúsculas, acentos, «ñ», «ü», espacios de más, tabulador, «ß»,
+  ligaduras), 20 000 nombres al azar compuestos (NFC) comparando igual/distinto y el orden, y
+  cada par por una suma entera (qué se pregunta, cómo se llama cada uno, la letra de cada uno) y
+  por una playlist que busca por nombre. Todo da lo mismo que antes. La única unión nueva es la
+  buscada: el mismo nombre con el acento escrito aparte; se pregunta («ya está», como «Canción» y
+  «CANCIÓN» siempre), la sugerencia trae las dos, y «Reemplazar» en dos de la copia contra una de
+  acá pisa una sola (la otra viene como copia). Ninguna se pierde. Queda una diferencia
+  invisible con datos de Windows: dos nombres escritos los dos con el acento aparte que sólo
+  difieren en la mayúscula de la letra acentuada ya no son iguales en SQL (con eso se suman en
+  vez de juntarse; no pierde nada).
+- **Arreglado (88f7d12): nombres de archivo que trae una copia.** El archivo se guardaba en
+  `medios` con el nombre tal cual: un archivo de la Mac llamado «¿Quién es?.jpg» hacía fallar
+  **toda** la restauración en Windows (probado sin el arreglo), y una copia armada a mano con
+  «C:fuera.jpg» escribía fuera de la carpeta (en Windows «C:x» es una ruta), «..» apuntaba a la
+  carpeta de arriba. `LibraryPackage.SafeFileName` cambia por «_» lo que este sistema no acepta,
+  saca el punto o espacio final y antepone «_» a «CON», «NUL»… en Windows; un nombre que Windows
+  acepta queda igual (probado). Vale al poner los archivos y al sacarlos para las miniaturas.
+- **Arreglado (37fb1d3): sumar dos veces una copia de la Mac sin sus archivos.** La 28o hizo
+  que una ruta `/Users/…` contara como archivo también al comparar conflictos, y sin el archivo
+  para pesar salía «distinto»: la segunda vez se traían de nuevo medios, logos y música como
+  «(copia)». Vuelve a compararse por el texto, como antes, cuando la copia no lleva el archivo y
+  la ruta es del otro sistema; con el archivo adentro se pesa (lo nuevo de la 28o). Con rutas de
+  este sistema, igual que antes.
+- **Arreglado (8666773): la pregunta de «faltan archivos» en la Mac.** Iba en un `Post` aparte y
+  los avisos del arranque en otro: como la pregunta espera en un bucle anidado, los avisos podían
+  salir encima. Ahora van en el mismo, la pregunta primero; sale una sola vez (sólo si
+  `PrepareLibrary` cambió la base).
+- **Renglones de «Restaurar desde una copia».** Margen 3 en vez de 4 en la casilla de Avalonia:
+  los renglones caen a la misma altura que en WPF (comparación lado a lado). Cambia la muestra
+  `copia-restaurar` de Avalonia.
+- **Nada a medias, revisado.** Cancelar, error al crear `medios`, «más nueva», versión vieja
+  (migra un temporal; la base vieja se migra al arrancar), y ahora una copia rota por dentro
+  (prueba nueva, sumando y reemplazando todo): la biblioteca queda igual byte a byte, sin
+  `.pending` ni archivos en `medios`. El cambio de la base abierta es el de siempre
+  (`ApplyPendingRestore` antes de abrirla, en Windows y Mac).
+- **Ida y vuelta (`CopyRoundTripTests`).** Biblioteca completa (canciones, sermón con diseño,
+  versículos y tema propio con fondo, Biblia, temas, medios de todo tipo con miniatura, logos,
+  música, playlists, placas, cuenta regresiva y ajustes) de Windows a «la Mac» (rutas `/Users/…`,
+  nombres NFD) y de vuelta: cada renglón de cada tabla y cada archivo byte a byte iguales; la
+  copia de la Mac sumada a la biblioteca de la que salió no trae nada; lo que la Mac no llevó
+  falta en Windows y «Buscar archivos que faltan» lo encuentra aunque el nombre esté en otras
+  mayúsculas.
+- **Paridad probada.** Cambiar un texto de WPF (`BackupDialogService`) y uno de la Mac
+  (`Textos.resx`) hizo fallar 2 pruebas de `BackupWindowsParityTests`; devueltos, verde.
+  `MissingOnMac` y `MacPending` dicen la verdad. `pruebas-mac-beta.md`: sección 3 con «una sola
+  vez», sumar dos veces y el nombre con «?» de la Mac a Windows; sección 9 reescrita con la lista
+  exacta de «Qué falta en Mac». Las tandas 28f a 28o ya tenían su punto en la sección 4.
+- **Codificación:** sin sed ni texto roto; todo UTF-8 con LF en el repositorio.
+- **Visto y no tocado (de antes, compartido con Windows):** en los conflictos de logos,
+  `image: Kind == 1` toma por imagen a los logos de video (`LogoKind.Video` = 1) y no a los de
+  imagen: la miniatura del logo de la copia no se ve. Las playlists no tienen «ya está»: sumar dos
+  veces la misma copia las trae de nuevo con «(copia)».
+- **Estado.** Build sin advertencias. `dotnet test` completo: Core 2527, Presentation 988, Ui 3 en
+  verde; Desktop 1127 + 1 falla (`DialogKeyTests.The_search_loads_with_a_double_click`, la
+  inestable anotada en la revisión de la 28k: pasó sola tres veces) y en la segunda corrida
+  entera 1128 (+3 salteadas), en verde. Bancos: WPF 131 en tres corridas, iguales salvo
+  `escenario-marcos` y `galeria-disenos` (las inestables conocidas); Avalonia 146 en dos
+  corridas, igual salvo `recorrido-biblia-mac` (los recorridos, ±1, de antes). Cambió a
+  propósito sólo `copia-restaurar` de Avalonia.
