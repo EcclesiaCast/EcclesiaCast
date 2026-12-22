@@ -65,17 +65,58 @@ video de 1080p y uno de 4K, y conexión a internet.
 
 ## 3. Pasar la biblioteca desde Windows
 
+Desde la tanda 28o las copias son como en Windows: las mismas ventanas, con
+las mismas palabras. Conviene que la copia del pendrive tenga algún nombre con
+acento («Canción de entrada.mp4») y que en la PC haya quedado algún medio fuera
+de la copia.
+
 1. Archivo → «Restaurar desde una copia…» con la copia `.ecbackup` de
-   Windows 1.6 del pendrive: dice cuántos archivos trae, avisa que reemplaza
-   todo, y el programa se cierra y se vuelve a abrir solo.
+   Windows 1.6 del pendrive (el diálogo es el de la Mac, se elige el archivo
+   sin escribir rutas). Se abre «Restaurar desde una copia»: dice qué tiene
+   (canciones, sermones, Biblias, temas, medios, playlists y cuántos archivos
+   trae), con una casilla por cada cosa y por cada pestaña de medios, «Todo» y
+   «Nada», y «Sumar…» elegido. Elegir «Reemplazar lo que tengo por lo de la
+   copia» con todo marcado → «Seguir»: pregunta «Reemplazar todo», aparece la
+   barra «Copiando las imágenes, los videos y la música…» con el porcentaje, y
+   el programa se cierra y se vuelve a abrir solo.
 2. Las canciones, Biblias y playlists están. Las imágenes y videos de la copia
-   se ven en sus pestañas y se proyectan (quedaron en la carpeta `medios`).
-3. Si algún medio de la PC no venía en la copia: Archivo → «Buscar archivos que
-   faltan…» lo cuenta (aunque tenga una ruta `C:\…`) y, eligiendo una carpeta
-   donde estén, los encuentra por el nombre.
-4. Archivo → «Guardar una copia de la biblioteca…»: guarda el `.ecbackup` y
-   dice dónde quedó y cuánto pesa (en Mac guarda sólo la biblioteca, sin los
-   archivos: es lo esperado).
+   se ven en sus pestañas y se proyectan (quedaron en la carpeta `medios`),
+   también el del nombre con acento.
+3. Si algún medio de la PC no venía en la copia: al volver a abrir, antes de
+   nada, pregunta «Faltan archivos de la copia» con hasta tres nombres (sólo el
+   nombre, no la ruta `C:\…`); «Ahora no» lo deja para después. Archivo →
+   «Buscar archivos que faltan…» lo vuelve a contar y, eligiendo una carpeta
+   donde estén (un pendrive), los encuentra por el nombre, aunque el acento se
+   haya escrito distinto. Los medios aparecen sin cerrar el programa.
+4. **Sumar:** restaurar otra vez la misma copia con «Sumar lo de la copia a lo
+   que ya tengo». Sale «Ya tenés cosas con el mismo nombre»: arriba cuántas y
+   cuántas son iguales; empieza mostrando «Sólo las distintas». Probar el
+   filtro por tipo, el de iguales/distintas y «Buscar por nombre…»; los botones
+   «Con…» cambian sólo las que se ven, y el renglón de abajo cuenta todas. En
+   un medio se ven las dos imágenes (lo que tenés y lo de la copia) con fecha y
+   tamaño. Elegir en uno «Reemplazar lo que tengo» y en otro «Traer como copia»
+   → «Sumar a la biblioteca» → barra → se reinicia: lo de antes sigue, lo nuevo
+   está, el reemplazado ocupa el mismo lugar en las playlists y el traído como
+   copia dice «(copia)».
+5. **Reemplazar en parte:** restaurar marcando sólo «Canciones» y «Reemplazar»:
+   pregunta «Restaurar parte de la copia» con la lista «• Canciones». Después
+   las canciones son las de la copia y los sermones, Biblias y medios quedaron
+   como estaban.
+6. **Cancelar no rompe nada:** restaurar una copia grande (con videos) y apretar
+   «Cancelar» en la barra a la mitad, y otra vez cerrando la ventana con el
+   botón rojo: dice «Cancelando…», se cierra sola, el programa no se reinicia y
+   la biblioteca y la carpeta `medios` quedan como estaban.
+7. Archivo → «Guardar una copia de la biblioteca…»: la ventana lista los
+   archivos por pestaña (Fondos, Logos, Música, Fondos de los temas…) con
+   cuántos son y cuánto pesan, y suma el total abajo; si hay medios que no
+   están, lo avisa en amarillo. Desmarcar una pestaña → «Guardar la copia…» →
+   elegir dónde (diálogo de la Mac) → barra «Guardando la biblioteca y sus
+   archivos…» → aviso «Copia guardada» con el lugar y el tamaño. Probar
+   «Cancelar» en la barra: no queda ningún archivo a medias.
+8. **De vuelta a Windows:** llevar esa copia a la PC y restaurarla en Windows
+   («Sumar»): vienen las imágenes y videos de la Mac (a la carpeta `medios`),
+   los nombres con acento se reconocen como iguales a los de la PC, y lo que no
+   viajó aparece en «Buscar archivos que faltan…».
 
 ## 4. Preparar el culto (sin proyector)
 
@@ -465,5 +506,4 @@ canción, el corrector, y lo que llegó a Windows en la 1.6 (en el diseñador de
 sermones, los versículos de la Biblia y duplicar, eliminar, arrastrar o copiar el formato en su
 lista de diapositivas; la celda de la transmisión en la multivista,
 «Ver cómo queda» en «Estilos de la transmisión»,
-las miniaturas tal como salen y el marco de las cajas del escenario, restaurar en parte y guardar con
-archivos).
+las miniaturas tal como salen y el marco de las cajas del escenario).

@@ -768,7 +768,8 @@ búsqueda y la elección (`Core/Updates`) sirven igual. Cambia el final:
   los dos sistemas. Una copia hecha en Windows **se restaura en Mac y al
   revés**: canciones, Biblias, temas, playlists y ajustes pasan enteros.
   (Desde la 1.6 el `.ecbackup` de Windows es un zip con la base y los
-  archivos; la Mac lo restaura entero desde el 17/12, ver sección 21.)
+  archivos; la Mac lo restaura entero desde el 17/12 y, desde la tanda 28o,
+  guarda, suma y restaura en parte como Windows, ver sección 21.)
 - **Lo que no pasa solo: los medios.** La base guarda la ruta completa de cada
   video, imagen y audio (`C:\Users\…`), y esos archivos no están dentro de la
   copia. Para eso:
@@ -1101,9 +1102,9 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - ~~Estilos de la transmisión: transiciones por capa, presets, «Ver cómo queda», capa de
   sermones (`BroadcastStyleWindow`, `BroadcastStyleViewModel`)~~ (tanda 28g, abajo; queda sólo
   «Ver cómo queda», que necesita la vista previa que la Mac no tiene).
-- Copias de seguridad: guardar con archivos, restaurar en parte, sumar, conflictos con vista
+- ~~Copias de seguridad: guardar con archivos, restaurar en parte, sumar, conflictos con vista
   previa (`BackupDialogService`, `BackupExport/Restore/ConflictsWindow`; `BackupDialog` común
-  tiene lo de antes y ya trae «Buscar archivos que faltan»). **G**
+  tiene lo de antes y ya trae «Buscar archivos que faltan»). **G**~~ (tanda 28o, abajo).
   **Arreglado el 17/12 (rama `claude/mac-backup-restore-windows-6f06ba`):** la Mac restaura
   entera una copia `.ecbackup` de Windows 1.6 (el zip de `LibraryPackage`): saca la base a un
   temporal para revisarla, dice cuántos archivos trae y usa `LibraryPackage.StageRestore`, que
@@ -2169,3 +2170,75 @@ sin push, sobre 221f094):
   cambia `disenador-sermon-versiculos` (los renglones y el lápiz).
 - **Para la tanda siguiente** (copias de seguridad): nada pendiente de esta; en la Mac real,
   Control + clic y lo fluido del arrastre (punto 25).
+
+**Tanda 28o, las copias de seguridad como en Windows** (22/12/2026, rama
+`claude/mac-batch-28o-backups-eae78b`, sobre 06a75d4, sin push):
+
+- **Inventario.** WPF tiene cuatro ventanas (`BackupExportWindow`: qué archivos van, por pestaña,
+  con su peso; `BackupRestoreWindow`: qué trae la copia, qué traer, sumar o reemplazar;
+  `BackupConflictsWindow`: lo que ya está con el mismo nombre, con filtros, miniaturas y «Con…»;
+  `BackupProgressWindow`: barra y «Cancelar») y `BackupDialogService` que las encadena; la lógica
+  ya era común (`LibraryPackage`, `LibraryMerge`, `ConflictFilter`, `RestoreModels`,
+  `DatabaseBackup`). Además, al arrancar después de restaurar, WPF pregunta por los archivos que
+  faltan (`FindMissingFiles(afterRestore: true)`); la Mac no lo hacía. La copia antes de
+  actualizar ya estaba en los dos (`CreateBeforeUpdate`); copia automática y aviso de copia vieja
+  no existen en Windows: no se agregaron.
+- **Lo hecho** (ce26853). `BackupDialog` (Presentation, el de la Mac) sigue paso a paso a
+  `BackupDialogService`: guardar con archivos (elegir grupos → diálogo de la Mac → barra →
+  aviso con lugar, tamaño y lo que no se pudo leer); restaurar (revisar en un temporal, «más
+  nueva», qué trae, qué traer, sumar o reemplazar todo o en parte con su pregunta, conflictos con
+  miniaturas sacadas del paquete, barra) y «Buscar archivos que faltan» también con barra. Lo que
+  WPF tiene en el code-behind de sus ventanas pasó a modelos compartidos para la Mac
+  (`BackupExportViewModel`, `BackupRestoreViewModel`, `BackupConflictsViewModel`); WPF quedó como
+  estaba y `BackupWindowsParityTests` lee su código (textos, orden de las clases, de los botones y
+  de las opciones de cada renglón, tamaños, fechas). Las ventanas Avalonia
+  (`Backup{Export,Restore,Conflicts,Progress}Window`) salen por `IBackupWindows`
+  (`AvaloniaBackupWindows`, con `Modal.Run`); la de progreso corre el trabajo aparte, la ✕
+  cancela y espera a que pare. Al arrancar después de restaurar, la Mac pregunta por lo que falta
+  cuando ya está la ventana (el selector de carpetas necesita una) y recarga medios, logos y
+  música (`MainViewModel.ReloadAfterRelink`, que también usa «Buscar archivos que faltan»;
+  Windows igual). Todos los textos en `Textos.resx` (`Copias.*`); `textos-sueltos.txt` bajó 22.
+- **Entre Windows y Mac** (6c84491). `PortablePath` (Core) suma `IsFullPath` (una ruta de
+  Windows o de Mac es un archivo en los dos sistemas), `Composed`/`Names`/`SameName` (nombres
+  sin distinguir mayúsculas ni cómo se escribió el acento, NFC/NFD). `LibraryPackage`: una ruta
+  `/Users/…` cuenta como archivo en Windows (antes no aparecía en «faltan»), «Buscar archivos que
+  faltan» encuentra «Canción» aunque el disco lo dé con el acento aparte, y nunca se busca acá un
+  archivo de la ruta del otro sistema (en Windows «/Users/x» se leería como `C:\Users\x`; desde
+  el commit de arreglo de abajo, tampoco al guardar ni al contar los que faltan).
+  `LibraryMerge`: los nombres se comparan con una intercalación propia (`ECNAME`: NOCASE después
+  de componer los acentos; con nombres escritos igual es NOCASE), así un medio o canción de la
+  Mac es «el mismo nombre» que el de Windows al sumar y al reemplazar; el fondo de un tema se
+  compara por nombre de archivo con las dos barras. Con texto ya compuesto (lo de Windows) nada
+  cambia.
+- **Nada a medias.** Se garantiza como en Windows: todo se arma aparte (`.pending.part`, archivos
+  `.part` en `medios`) y se mueve al final; si se cancela o falla, se borra lo que esa corrida
+  escribió y la biblioteca abierta no se toca. El cambio de la base abierta es el de siempre: al
+  arrancar, antes de abrirla (`Composition.PrepareLibrary`). Pruebas: cancelar con la barra a
+  mitad de los archivos (sumando y reemplazando todo), una falla al crear `medios`, cancelar al
+  guardar.
+- **Pruebas.** `BackupDialogTests` (Presentation, 27, siempre en carpetas temporales de cada
+  prueba): guardar con y sin grupos, cancelar, qué dice la ventana de restaurar, reemplazar todo o
+  en parte, sumar sin y con conflictos, ida y vuelta guardando acá y restaurando en otra carpeta
+  de datos, copia de Windows (rutas `C:\`, `\\SERVIDOR`) y de Mac (rutas `/Users`, nombres NFD),
+  faltantes después de restaurar. `LibraryMergeTests` (+3), `LibraryPackageTests` (+1) y
+  `PortablePathTests` (+14) en Core.
+  `BackupWindowTests` (Desktop, 8) y `BackupWindowsParityTests` (8). Muestras nuevas en los dos
+  bancos con `pantallas-de-muestra/BackupSamples.cs`: `copia-guardar`, `copia-restaurar`,
+  `copia-conflictos`, `copia-progreso`.
+- **Distinto de lo encargado.** Los puntos 1 a 5 van en un solo commit: comparten
+  `BackupDialog`, que es una sola cadena como el servicio de WPF. «El aviso final de qué se
+  trajo» no existe en Windows (registra los números en el log y, al reabrir, dice «Se restauró la
+  copia de seguridad» con dónde quedó la biblioteca de antes): la Mac hace lo mismo.
+- **Qué falta en Mac:** sale «Copias de seguridad» (y sus dos textos, y la clave vieja
+  `Copias.Restaurar.Archivos`). `MacPending` no tenía nada de las copias.
+- **Para mirar en la revisión.** Los renglones con casilla de la ventana de restaurar son 2
+  píxeles más altos que en WPF (la casilla de Avalonia); el filtro por tipo usa `ToString()` del
+  renglón. La intercalación `ECNAME` reemplazó a `NOCASE` en todas las consultas de
+  `LibraryMerge` (también las de categoría de medios).
+- **Estado.** Build sin advertencias. `dotnet test` completo: Core 2450, Presentation 986, Desktop
+  1128 (+3 salteadas), Ui 3, en verde. Bancos: WPF 131 (las 127 de antes idénticas a 06a75d4 en
+  las dos corridas, también `escenario-marcos` y `galeria-disenos`, y las 4 nuevas); Avalonia, las 4
+  nuevas comparadas lado a lado con WPF.
+- **Para la demo de Mac:** era la última tanda de «Qué falta en Mac» de pantallas nuevas; queda la
+  transmisión adentro del programa. En la Mac real, la sección 3 de
+  [pruebas-mac-beta.md](pruebas-mac-beta.md) (ida y vuelta con Windows incluida).
