@@ -1089,6 +1089,13 @@ el view model común quedó como en la 1.5 y hay que ponerlo al día antes de la
 - Diseñador de canciones y sermones: formatos de sermón, versículos, diseño del sermón,
   lista de diapositivas, galería de looks (`SongDesignerWindow.*`, `SermonDesignWindow`,
   `LookGalleryWindow`). **G** (el más grande: unas 1.500 líneas).
+  **Tanda 28n (abajo):** formatos, «Diseño del sermón», galería y las entradas, hechos. **Queda
+  para una 28n-bis:** los versículos de la Biblia en el diseñador (`SongDesignerWindow.Verses.cs`,
+  600 líneas: pedir el pasaje con `AskVerses`, que en Mac todavía dice «todavía no está»; la
+  pestaña «Versículos» con agregar, sacar, editar pasaje, ＋1 antes/después y «El del sermón» /
+  «El de la Biblia») y la lista de diapositivas del diseñador (`SongDesignerWindow.SlideList.cs`:
+  Supr, Duplicar, Eliminar, arrastrar con la línea de inserción; y «Copiar/Pegar formato» de
+  `Verses.cs` con `SlideFormatClipboard`).
 - ~~Cuenta regresiva: estilos, qué pasa en cero, fondo propio, «Cambiar sin reiniciar»
   (`CountdownWindow`, `CountdownViewModel`)~~ (tanda 28l, abajo).
 - ~~Estilos de la transmisión: transiciones por capa, presets, «Ver cómo queda», capa de
@@ -1949,3 +1956,49 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
   línea nueva).
 - **Para las tandas que siguen:** diseñador de canciones y sermones, copias de seguridad, la
   transmisión adentro del programa, la placa con video y, si la Mac real lo pide, Control+clic.
+
+**Tanda 28n (22/12/2026), el diseñador de sermones** (rama `claude/mac-batch-28n-designer-149c21`,
+sin push, sobre 1afaa9b):
+
+- **Formatos de sermón** en el diseñador de la Mac (`SongDesignerViewModel`, compartido): «➕ Nueva
+  diapositiva» en un sermón abre el menú de `SermonSlides.Formats` (mismos nombres y orden que
+  WPF) y crea la diapositiva con `SermonSlides.Create` y el diseño del sermón; sólo «En blanco»
+  abre para escribir. «• Viñetas» / «1. Números» (`Bullets.Toggle`, Enter con `Bullets.Enter`, que
+  WPF hace también en canciones), «Aplicar formato a las de este tipo» (`SlideFormats.SameKind` /
+  `CopyFormat`), «Restablecer diapositiva» con `SermonSlides.Restore`, título «Sermón: …», cuadros
+  «Texto principal» / «Texto», el texto de un versículo con pasaje no se escribe, un sermón puede
+  quedar sin texto propio y una diapositiva nueva con cuadros escritos se guarda. El diseñador
+  dibuja los versículos como WPF (`SermonVerses.Shown`, la cita del formato Biblia y el tema de la
+  Biblia) aunque todavía no los arme.
+- **Corregido de paso:** `SlideView` de la Mac dibujaba los cuadros extra sin su cuadro de color ni
+  su raya (sólo las miniaturas, desde la 28k, usaban `ThumbnailDecor.Box`): el título de una
+  diapositiva de puntos salía sin su raya en el proyector. Ahora usa `ThumbnailDecor.Box`, como
+  WPF usa `SlideDecor.Box`. `RenderBenchTests` leía esos cuadros como `Grid`: ahora busca el texto
+  adentro; las medidas guardadas siguen iguales.
+- **«Diseño del sermón»** (`SermonDesignWindow` de Avalonia sobre `SermonDesignEditor`, en
+  `Presentation`). La de WPF no se tocó: `SermonDesignParityTests` lee su `.xaml.cs` y su `.xaml`
+  y compara los tipos y bloques, los límites (16–260, ancho mínimo 200, margen 140, alto hasta
+  1060), los colores con que empiezan el cuadro (#26/#40), la barra y el degradé (×0,55), los
+  ángulos (0/45/90 y los cortes 22,5/67,5/112,5/157,5), «(retocado)», «Mi diseño», y los campos de
+  las dos ventanas en el mismo orden con los mismos mínimos, máximos y pasos, y los textos.
+- **Galería de looks** (`LookGalleryWindow` de Avalonia sobre `LookGalleryModel`). WPF agrupa con
+  `GroupStyle`; en Avalonia los títulos de grupo son renglones apagados de la misma lista (sin
+  elegir ni pasar el mouse). `LookGalleryParityTests` compara textos y reglas con el `.xaml.cs` de
+  WPF. Renombrar y borrar un diseño propio usa `OwnSermonDesignSettings.Current`, igual que WPF.
+- **Entradas:** `AvaloniaSongDesigner` abre las dos ventanas (antes «todavía no está») y le pasa el
+  `SermonLook` al diseñador, que ahora tiene «🎨 Diseño…/Tema…» y «✏ Retocar…» abajo (lógica de
+  `SongDesignerWindow.Look.cs` llevada a `SongDesignerViewModel.ChooseLook/EditTheme`; al guardar,
+  las diapositivas no tocadas toman el diseño elegido) y abre el retoque solo cuando viene del clic
+  derecho («Retocar el diseño del sermón…»). «➕ Diapositiva» de la ventana principal abre en un
+  sermón los formatos (`SlideMenus.SermonFormats`), con la ayuda de WPF: sale de `MacPending`.
+- **Queda (28n-bis):** los versículos de la Biblia dentro del diseñador y la lista de diapositivas del
+  diseñador (ver el renglón del diseñador más arriba). «Qué falta en Mac» sigue con «Diseñador de
+  sermones», ahora diciendo sólo eso. En Mac, «Versículos de la Biblia…» del diseñador hace la
+  diapositiva para escribir el versículo a mano (lo que WPF hace sin Biblia instalada).
+- **Muestras nuevas** en los dos bancos: `disenador-sermon`, `salida-sermon-formatos` (una por
+  formato), `diseno-sermon` y `galeria-disenos` (datos de `DesignerSamples` y `SermonSamples`).
+- **Estado.** Build sin advertencias; Core 2432, Presentation 923, Desktop 1083 (+3 salteadas = 1086),
+  Ui 3, en verde (Desktop 10 min 30 s en total; ningún proceso quedó abierto). Banco de WPF: 125; las
+  121 de la revisión 28m salen idénticas byte a byte (comparadas con una copia de 1afaa9b), más las 4
+  nuevas. Una vez `escenario-marcos` salió distinta y en las dos corridas siguientes, igual: no se tocó
+  nada de WPF ni de Core.

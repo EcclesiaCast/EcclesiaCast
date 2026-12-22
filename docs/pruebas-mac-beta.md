@@ -343,6 +343,38 @@ video de 1080p y uno de 4K, y conexión a internet.
     - **Placa con video:** con un video corto en «Elegir…», el proyector muestra sólo la tarjeta (está
       en «Qué falta en Mac»); la página de la transmisión sí pasa el video.
     - **Anotar** cualquier diferencia con Windows en los ocho diseños.
+25. **Diseñador de sermones (tanda 28n):** pestaña «Sermones», un sermón abierto, el proyector conectado.
+    - **Formatos:** «➕ Diapositiva» (arriba de las diapositivas) abre el menú de formatos (Título,
+      Título y texto, Título y puntos, Título, puntos y texto, Versículos de la Biblia, En blanco) y
+      agrega la elegida al final, ya con el diseño del sermón. En una canción, el mismo botón abre
+      el cuadro para escribir, como siempre. En el proyector, el título de una diapositiva de puntos
+      lleva su raya o su cuadro de color, como en Windows.
+    - **El diseñador** (clic derecho → «Editar diapositivas»): el título dice «Sermón: …»;
+      «➕ Nueva diapositiva» ofrece los mismos formatos; «En blanco» abre para escribir y los demás no.
+      Escribiendo puntos, «• Viñetas» y «1. Números» ponen o sacan la marca de los renglones
+      elegidos; Enter al final de un punto agrega el siguiente y Enter en uno vacío termina la lista.
+      «Aplicar formato a las de este tipo» copia el formato sólo a las del mismo tipo (un título a los
+      títulos) sin tocar lo escrito. «Restablecer diapositiva» la vuelve a su formato y deja lo escrito.
+    - **«🎨 Diseño…»** (abajo en el diseñador, y clic derecho → «Diseño del sermón…»): la galería.
+      Pasar el mouse por una tarjeta la muestra grande; un clic la elige, doble clic la usa; abajo,
+      clic en «Puntos» o «Versículo» las muestra en todas las tarjetas. «Sin fondo» saca el fondo de
+      todas. Desde el diseñador lo elegido se ve enseguida y queda al «Guardar»; desde el clic
+      derecho se guarda al «Usar». Con un diseño propio elegido: «Renombrar…» y «Borrar» (pregunta).
+    - **«✏ Retocar el diseño…»** (y clic derecho → «Retocar el diseño del sermón…», que lo abre solo
+      al aparecer el diseñador): la ventana «Diseño del sermón». Las tres pestañas (Título, Puntos,
+      Versículo), el bloque elegido marcado con una línea punteada amarilla, y todo lo de la derecha:
+      fondo y degradé, letra (cada nombre con su muestra), tamaño, Negrita, Cursiva, MAYÚSCULAS,
+      color, alineación, los tres deslizadores, cuadro detrás, raya o barra y su color. «↺ Volver a…»
+      deshace. «Usar sólo en este sermón» lo deja con «(retocado)»; «Guardar como diseño nuevo…»
+      pide el nombre (si ya existe, pregunta Sí / No / Cancelar) y aparece en la galería de otro
+      sermón.
+    - **Con Windows:** un sermón diseñado en Windows (copiar la biblioteca) se ve igual en Mac, y uno
+      diseñado en Mac, igual en Windows. Un diseño propio guardado en un lado aparece en la galería
+      del otro.
+    - **En una canción:** abajo en el diseñador está «🎨 Tema…» (la galería de temas y plantillas) y
+      «✏ Retocar letra y colores…» (el editor de temas).
+    - **Anotar** cualquier diferencia con Windows. Las letras de los diseños con serifa (Sitka y
+      parecidas) se ven más gruesas en Mac: mirar si molesta.
 
 ## 5. Conectar el proyector
 
@@ -411,8 +443,9 @@ No se anota como falla (es lo que dice Ayuda → «Qué falta en Mac»):
 proyectar un PowerPoint sin pasar a PDF, el panel web y 🖼 Imágenes, capturar otra
 ventana, la salida «En una ventana», YouTube directo y el botón ▶ YouTube,
 buscar canciones por una frase, Spotify y las teclas multimedia, seguir la
-canción, el corrector, y lo que llegó a Windows en la 1.6 (el diseñador de
-sermones y sus formatos nuevos, la celda de la transmisión en la multivista,
+canción, el corrector, y lo que llegó a Windows en la 1.6 (en el diseñador de
+sermones, los versículos de la Biblia y duplicar, eliminar, arrastrar o copiar el formato en su
+lista de diapositivas; la celda de la transmisión en la multivista,
 «Ver cómo queda» en «Estilos de la transmisión»,
 las miniaturas tal como salen y el marco de las cajas del escenario, restaurar en parte y guardar con
 archivos).

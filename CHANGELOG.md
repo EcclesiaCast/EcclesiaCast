@@ -7,6 +7,24 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, el diseñador de sermones queda como en Windows. «➕ Nueva diapositiva» (en el diseñador y
+  el «➕ Diapositiva» de arriba de las diapositivas) ofrece los formatos: Título, Título y texto,
+  Título y puntos, Título, puntos y texto, Versículos de la Biblia y En blanco, ya con el diseño del
+  sermón. En el diseñador están «• Viñetas» y «1. Números», «Aplicar formato a las de este tipo»
+  (un título a los títulos, un versículo a los versículos) y «Restablecer diapositiva», que vuelve
+  al formato sin borrar lo escrito. «🎨 Diseño…» abre la galería de diseños (cada tarjeta es el
+  sermón con ese diseño; «Sin fondo»; renombrar o borrar un diseño propio) y «✏ Retocar el
+  diseño…» abre la ventana «Diseño del sermón»: el título, los puntos y el versículo uno por uno
+  (letra, tamaño, color, alineación, lugar, cuadro detrás, raya o barra, y el fondo de todo el
+  sermón), con las mismas opciones y valores que Windows; se usa sólo en ese sermón o se guarda
+  como diseño nuevo para todos. Lo mismo desde el clic derecho de un sermón («Diseño del
+  sermón…» y «Retocar el diseño del sermón…»), y en una canción «🎨 Tema…». Lo diseñado en
+  Windows se ve igual en Mac y al revés. Falta lo de los versículos de la Biblia dentro del
+  diseñador (por ahora el versículo se escribe a mano) y, en su lista de diapositivas, duplicar,
+  eliminar, arrastrar y copiar o pegar el formato: lo dice «Qué falta en Mac».
+- En Mac, los cuadros de texto extra de una diapositiva (el título de una diapositiva de puntos, la
+  cita de un versículo) salen en el proyector con su cuadro de color y su raya, como en Windows y
+  como ya salían en las tarjetas.
 - En Mac, las tarjetas de las diapositivas (a la derecha del programa) se dibujan como en Windows:
   con el fondo del tema o el propio de la diapositiva, aclarado u oscurecido con el «Brillo» de
   la pestaña de Medios, la tarjeta de los sermones con su barra, las cajas extra y el pie. Al pasar
@@ -186,6 +204,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   se seguían guardando sin que se viera y al terminar aparecía un error en la barra de abajo.
 - La pregunta al bajar o importar una Biblia que ya tenés sale con el mismo estilo que los demás avisos.
 - El programa pasa a .NET 10, la versión con soporte de Microsoft hasta 2028. No cambia nada a la vista.
+- Por dentro, sin cambios para quien usa el programa: lo que deciden la ventana «Diseño del
+  sermón» y la galería de diseños está en `SermonDesignEditor` y `LookGalleryModel` (comunes, los
+  usa la Mac); las de Windows siguen como estaban y unas pruebas comparan las dos.
 - Por dentro, sin cambios para quien usa el programa: las pruebas del núcleo
   ahora también corren en una Mac, y los nombres de archivo que arma el programa
   (fondos de Pixabay, instalador descargado) siguen las mismas reglas en todos los sistemas.
