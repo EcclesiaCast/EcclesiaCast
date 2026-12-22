@@ -75,6 +75,23 @@ public sealed class SermonDesignParityTests
         Assert.Equal("Retocado a partir de «X»", string.Format(Presentation.Strings.Textos.DisenoSermon_RetocadoDe, "X"));
     }
 
+    /// <summary>What the window says from its code (the help of «Volver a», the questions on saving) is WPF's.</summary>
+    [Fact]
+    public void What_the_code_says_is_what_WPF_says()
+    {
+        Assert.Contains($"ResetButton.ToolTip = \"{Presentation.Strings.Textos.DisenoSermon_VolverAAyuda}\";", Code, StringComparison.Ordinal);
+        Assert.Contains(
+            $"new TextPromptWindow(\"{Presentation.Strings.Textos.DisenoSermon_GuardarNuevo}\",\n                \"{Presentation.Strings.Textos.DisenoSermon_NombreDelDiseno}\", name)",
+            Code.Replace("\r\n", "\n"), StringComparison.Ordinal);
+        var taken = SermonDesignEditor.TakenQuestion("{name}").Replace("\r\n", "\n").Replace("\n", "\\n");
+        Assert.Contains($"$\"{taken}\"", Code, StringComparison.Ordinal);
+        Assert.Contains($"\"{Presentation.Strings.Textos.DisenoSermon_GuardarNuevo}\", MessageBoxButton.YesNoCancel", Code, StringComparison.Ordinal);
+        // WPF's three buttons, as Windows writes them in Spanish.
+        Assert.Equal(["Sí", "No", "Cancelar"],
+            new[] { Presentation.Strings.Textos.DisenoSermon_Si, Presentation.Strings.Textos.DisenoSermon_No,
+                Presentation.Strings.Textos.DisenoSermon_Cancelar });
+    }
+
     /// <summary>
     /// The two windows have the same fields, in the same order, with the same
     /// limits and steps (the sliders, the size, the tabs and their order), and
@@ -106,7 +123,11 @@ public sealed class SermonDesignParityTests
             .Where(e => !e.Ancestors().Any(a => a.Name.LocalName == "ControlTemplate"))
             .Select(e => string.Join(" ",
                 new[] { e.Name.LocalName, (string)e.Attribute(name)! }
-                    .Concat(new[] { "Minimum", "Maximum", "Step", "Tag" }
+                    .Concat(new[]
+                        {
+                            "Minimum", "Maximum", "Step", "Tag", "Value", "SmallChange", "LargeChange", "TickFrequency",
+                            "IsSnapToTickEnabled", "IsChecked", "GroupName", "MaxLength",
+                        }
                         .Where(a => e.Attribute(a) is not null)
                         .Select(a => $"{a}={e.Attribute(a)!.Value}"))))
             .ToList();
