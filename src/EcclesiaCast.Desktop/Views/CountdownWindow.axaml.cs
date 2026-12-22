@@ -1,6 +1,14 @@
+using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Styling;
+using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Desktop.Platform;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -12,6 +20,7 @@ namespace EcclesiaCast.Desktop.Views;
 public sealed partial class CountdownWindow : Window
 {
     private readonly CountdownViewModel _countdown;
+    private bool _loading = true;
 
     public CountdownWindow(CountdownViewModel countdown)
     {
@@ -26,7 +35,132 @@ public sealed partial class CountdownWindow : Window
             MinutesBox.Focus();
             MinutesBox.SelectAll();
         };
+
+        BuildPresets();
+        HeadingFontBox.SelectionChanged += (_, _) => FontChosen(HeadingFontBox, value => _countdown.HeadingFont = value);
+        ClockFontBox.SelectionChanged += (_, _) => FontChosen(ClockFontBox, value => _countdown.ClockFont = value);
+        HeadingFontBox.LostFocus += (_, _) => FontTyped(HeadingFontBox, value => _countdown.HeadingFont = value);
+        ClockFontBox.LostFocus += (_, _) => FontTyped(ClockFontBox, value => _countdown.ClockFont = value);
+        _countdown.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(CountdownViewModel.Style) or nameof(CountdownViewModel.PreviewCountdown))
+                ShowStyle();
+        };
+        ShowStyle();
+        _loading = false;
+
+        // The preview's clock ticks four times a second while it is up: it stops with the window.
+        Closed += (_, _) => Preview.Countdown = null;
     }
+
+    // ── Estilo ───────────────────────────────────────────────────
+
+    /// <summary>One small picture per ready style; a click puts it.</summary>
+    private void BuildPresets()
+    {
+        foreach (var preset in _countdown.Presets)
+        {
+            var glow = Color.Parse(preset.GlowColor);
+            var heading = new TextBlock
+            {
+                Text = preset.Uppercase ? Textos.Cuenta_Ventana_EmpezandoEnMayusculas : Textos.Cuenta_Ventana_EmpezandoEn,
+                Foreground = Brush(preset.HeadingColor),
+                FontSize = 9,
+                HorizontalAlignment = HorizontalAlignment.Center,
+            };
+            AvaloniaFontCatalog.Current.Face(preset.HeadingFont, (int)FontWeight.Normal, false).ApplyTo(heading);
+            var clock = new TextBlock
+            {
+                Text = "5:00",
+                Foreground = Brush(preset.ClockColor),
+                FontSize = 26 * preset.ClockScale,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Effect = new DropShadowEffect { BlurRadius = 6, OffsetX = 0, OffsetY = 0, Opacity = 0.9, Color = glow },
+            };
+            AvaloniaFontCatalog.Current.Face(
+                preset.ClockFont, (int)(preset.ClockBold ? FontWeight.SemiBold : FontWeight.Light), false).ApplyTo(clock);
+            var words = new StackPanel
+            {
+                VerticalAlignment = VerticalAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Children = { heading, clock },
+            };
+
+            var box = new Border
+            {
+                Width = 120,
+                Height = 62,
+                Background = new SolidColorBrush(Color.FromRgb(0x2A, 0x33, 0x48)),
+                Child = new Border
+                {
+                    Background = preset.Panel ? Brush(CountdownLook.PanelColor) : Brushes.Transparent,
+                    CornerRadius = new CornerRadius(5),
+                    Padding = preset.Panel ? new Thickness(8, 2, 8, 3) : new Thickness(0),
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    Child = words,
+                },
+            };
+
+            var button = new Button
+            {
+                Theme = (ControlTheme)this.FindResource("DarkButton")!,
+                Padding = new Thickness(4),
+                Margin = new Thickness(0, 0, 6, 6),
+                Content = new StackPanel
+                {
+                    Children =
+                    {
+                        box,
+                        new TextBlock
+                        {
+                            Text = preset.Name,
+                            Foreground = Brushes.White,
+                            FontSize = 11,
+                            Margin = new Thickness(0, 4, 0, 0),
+                            HorizontalAlignment = HorizontalAlignment.Center,
+                        },
+                    },
+                },
+            };
+            ToolTip.SetTip(button, string.Format(Textos.Cuenta_Ventana_PonerEstilo, preset.Name));
+            AutomationProperties.SetName(button, preset.Name);
+            button.Click += (_, _) => _countdown.UseStyle(preset);
+            PresetPanel.Children.Add(button);
+        }
+    }
+
+    /// <summary>The style in the boxes and the swatches, and the preview drawn again.</summary>
+    private void ShowStyle()
+    {
+        var loading = _loading;
+        _loading = true;
+        HeadingFontBox.Text = _countdown.HeadingFont;
+        ClockFontBox.Text = _countdown.ClockFont;
+        HeadingSwatch.Background = Brush(_countdown.HeadingColor);
+        ClockSwatch.Background = Brush(_countdown.ClockColor);
+        Preview.Countdown = _countdown.PreviewCountdown;
+        _loading = loading;
+    }
+
+    private void FontChosen(ComboBox box, Action<string> set)
+    {
+        if (!_loading && box.SelectedItem is string name)
+            set(name);
+    }
+
+    private void FontTyped(ComboBox box, Action<string> set)
+    {
+        if (!_loading && !string.IsNullOrWhiteSpace(box.Text))
+            set(box.Text);
+    }
+
+    private void HeadingColor_Click(object? sender, RoutedEventArgs e) => _countdown.PickHeadingColor();
+
+    private void ClockColor_Click(object? sender, RoutedEventArgs e) => _countdown.PickClockColor();
+
+    private static IBrush Brush(string hex) =>
+        Color.TryParse(hex, out var color) ? new SolidColorBrush(color) : Brushes.White;
 
     /// <summary>True when the operator decided something: <see cref="CountdownViewModel.Choice"/> says what.</summary>
     public bool Accepted { get; private set; }

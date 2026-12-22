@@ -907,12 +907,38 @@ public partial class SlideView : UserControl
         var wasUp = CountdownLayer.IsVisible && CountdownLayer.Opacity > 0.99;
 
         _countdownTicker.Start();
+        ApplyCountdownStyle(Countdown.Style);
         RenderCountdown();
 
         _ = AnimateTransitions && !wasUp
             ? Fades.Fade(CountdownLayer, 0, 1, MessageFade, Fades.EaseOut)
             : Fades.Fade(CountdownLayer, 1, TimeSpan.Zero);
     }
+
+    /// <summary>The countdown's style: typefaces, colours, glow and box (WPF's ApplyCountdownStyle).</summary>
+    private void ApplyCountdownStyle(CountdownStyle style)
+    {
+        style = style.Normalized();
+        Face(CountdownHeading, style.HeadingFont, FontWeight.Light);
+        CountdownHeading.Foreground = BrushFromHex(style.HeadingColor, "#FFFFFF");
+        Face(CountdownClock, style.ClockFont, style.ClockBold ? FontWeight.SemiBold : FontWeight.Light);
+        CountdownClock.Foreground = BrushFromHex(style.ClockColor, "#FFFFFF");
+
+        var glow = ColorFromHex(style.GlowColor, "#000000");
+        if (CountdownHeading.Effect is DropShadowEffect headingGlow)
+            headingGlow.Color = glow;
+        if (CountdownClock.Effect is DropShadowEffect clockGlow)
+            clockGlow.Color = glow;
+
+        CountdownPanel.Background = style.Panel ? BrushFromHex(CountdownLook.PanelColor, "#000000") : Brushes.Transparent;
+        CountdownPanel.Padding = style.Panel
+            ? new Thickness(CountdownLook.PanelPaddingSide, CountdownLook.PanelPaddingTop,
+                CountdownLook.PanelPaddingSide, CountdownLook.PanelPaddingBottom)
+            : new Thickness(0);
+        _countdownStyle = style;
+    }
+
+    private CountdownStyle _countdownStyle = CountdownStyle.Classic;
 
     private void RenderCountdown()
     {
@@ -924,7 +950,7 @@ public partial class SlideView : UserControl
         var finished = countdown.HasFinished(now);
 
         // Once it hits zero the heading has nothing left to introduce.
-        CountdownHeading.Text = countdown.Heading ?? string.Empty;
+        CountdownHeading.Text = CountdownLook.HeadingText(_countdownStyle, countdown.Heading, System.Globalization.CultureInfo.CurrentCulture);
         CountdownHeading.IsVisible = !finished && !string.IsNullOrWhiteSpace(countdown.Heading);
 
         var text = countdown.Format(now);
@@ -933,9 +959,9 @@ public partial class SlideView : UserControl
 
         // A closing message ("¡Bienvenidos!") is words, not digits: at the
         // clock's size it would run off both sides of the screen.
-        CountdownClock.FontSize = finished ? 150 : 260;
+        CountdownClock.FontSize = CountdownLook.ClockFontSize(_countdownStyle, finished);
         CountdownClock.TextWrapping = finished ? TextWrapping.Wrap : TextWrapping.NoWrap;
-        CountdownClock.MaxWidth = finished ? CanvasWidth - 220 : double.PositiveInfinity;
+        CountdownClock.MaxWidth = finished ? CanvasWidth - CountdownLook.FinishedSideRoom : double.PositiveInfinity;
     }
 
     private async void OnOverlayChanged()

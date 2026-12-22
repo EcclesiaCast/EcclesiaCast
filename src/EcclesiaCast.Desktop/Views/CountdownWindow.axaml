@@ -2,11 +2,38 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.CountdownWindow"
         x:DataType="vm:CountdownViewModel"
-        Title="Cuenta regresiva"
-        Width="520" SizeToContent="Height"
+        Title="{t:T Cuenta.Ventana.Titulo}"
+        Width="900" SizeToContent="Height"
         CanResize="False">
+    <!-- Copia de CountdownWindow.xaml de WPF: a la izquierda cuándo, qué dice y dónde
+         sale; a la derecha cómo se ve. Lo que decide está en CountdownViewModel. -->
+    <Window.Resources>
+        <!-- El botón de color: un cuadrado pintado, como un Button de WPF con fondo propio -->
+        <ControlTheme x:Key="Swatch" TargetType="Button">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"/>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#bd">
+                <Setter Property="BorderBrush" Value="#3C7FB1"/>
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#bd">
+                <Setter Property="BorderBrush" Value="#3C7FB1"/>
+            </Style>
+        </ControlTheme>
+    </Window.Resources>
     <Window.Styles>
         <Style Selector="TextBox.time">
             <Setter Property="Padding" Value="8,5"/>
@@ -21,57 +48,99 @@
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
             <Setter Property="FontSize" Value="12"/>
         </Style>
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="Margin" Value="0,16,0,6"/>
+        </Style>
     </Window.Styles>
     <StackPanel Margin="18">
+        <Grid ColumnDefinitions="400,24,*">
 
-        <TextBlock Text="Se proyecta sobre el fondo que tengas puesto, hasta que la detengas."
-                   FontSize="12" Foreground="{StaticResource MutedBrush}"
-                   TextWrapping="Wrap" Margin="0,0,0,14"/>
+            <!-- ── Cuándo, qué dice y dónde sale ── -->
+            <StackPanel Grid.Column="0">
+                <TextBlock Classes="section" Text="{t:T Cuenta.Ventana.CuantoFalta}" Margin="0,0,0,8"/>
 
-        <!-- Cuánto falta: minutos desde ahora, o una hora del reloj -->
-        <controls:HolderRadioButton x:Name="ByMinutesChoice" IsChecked="{Binding ByMinutes}"
-                     Foreground="White" VerticalContentAlignment="Center">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Empezar en" VerticalAlignment="Center" Foreground="White"/>
-                <TextBox Name="MinutesBox" Classes="time" Text="{Binding Minutes}" Width="56" Margin="8,0"/>
-                <TextBlock Text="minutos" VerticalAlignment="Center" Foreground="White"/>
+                <!-- Cuánto falta: minutos desde ahora, o una hora del reloj -->
+                <controls:HolderRadioButton x:Name="ByMinutesChoice" IsChecked="{Binding ByMinutes}"
+                             Foreground="White" VerticalContentAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{t:T Cuenta.Ventana.EmpezarEn}" VerticalAlignment="Center" Foreground="White"/>
+                        <TextBox Name="MinutesBox" Classes="time" Text="{Binding Minutes}" Width="56" Margin="8,0"/>
+                        <TextBlock Text="{t:T Cuenta.Ventana.Minutos}" VerticalAlignment="Center" Foreground="White"/>
+                    </StackPanel>
+                </controls:HolderRadioButton>
+
+                <StackPanel Orientation="Horizontal" Margin="24,2,0,0">
+                    <Button Content="5" Width="44" Theme="{StaticResource DarkButton}" Click="Preset_Click" Tag="5"/>
+                    <Button Content="10" Width="44" Theme="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="10"/>
+                    <Button Content="15" Width="44" Theme="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="15"/>
+                    <Button Content="30" Width="44" Theme="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="30"/>
+                </StackPanel>
+
+                <controls:HolderRadioButton x:Name="ByClockChoice" IsChecked="{Binding ByClock}" Margin="0,12,0,0"
+                             Foreground="White" VerticalContentAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{t:T Cuenta.Ventana.EmpezarALas}" VerticalAlignment="Center" Foreground="White"/>
+                        <TextBox Name="ClockBox" Classes="time" Text="{Binding Clock}" Width="76" Margin="8,0"
+                                 ToolTip.Tip="{t:T Cuenta.Ventana.HoraDelRelojAyuda}"/>
+                        <TextBlock Text="{t:T Cuenta.Ventana.HoraDelReloj}" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                    </StackPanel>
+                </controls:HolderRadioButton>
+
+                <TextBlock Classes="section" Text="{t:T Cuenta.Ventana.TextoDeArriba}"/>
+                <TextBox Classes="text" Text="{Binding Heading}"/>
+
+                <TextBlock Classes="section" Text="{t:T Cuenta.Ventana.CuandoLlegaACero}"/>
+                <TextBox Classes="text" Text="{Binding FinishedMessage}"
+                         ToolTip.Tip="{t:T Cuenta.Ventana.CuandoLlegaACeroAyuda}"/>
             </StackPanel>
-        </controls:HolderRadioButton>
 
-        <StackPanel Orientation="Horizontal" Margin="24,8,0,0">
-            <Button Content="5" Width="44" Theme="{StaticResource DarkButton}" Click="Preset_Click" Tag="5"/>
-            <Button Content="10" Width="44" Theme="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="10"/>
-            <Button Content="15" Width="44" Theme="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="15"/>
-            <Button Content="30" Width="44" Theme="{StaticResource DarkButton}" Margin="6,0,0,0" Click="Preset_Click" Tag="30"/>
-        </StackPanel>
+            <!-- ── Cómo se ve ── -->
+            <StackPanel Grid.Column="2">
+                <TextBlock Classes="section" Text="{t:T Cuenta.Ventana.ComoSeVe}" Margin="0,0,0,8"/>
 
-        <controls:HolderRadioButton x:Name="ByClockChoice" IsChecked="{Binding ByClock}" Margin="0,14,0,0"
-                     Foreground="White" VerticalContentAlignment="Center">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Empezar a las" VerticalAlignment="Center" Foreground="White"/>
-                <TextBox Name="ClockBox" Classes="time" Text="{Binding Clock}" Width="76" Margin="8,0"
-                         ToolTip.Tip="Hora del reloj, en 24 horas: 10:30, 19:00"/>
-                <TextBlock Text="(hora del reloj)" VerticalAlignment="Center"
-                           Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                <!-- Vista previa: la misma pantalla que dibuja la salida, con cinco minutos congelados -->
+                <Border Name="PreviewFrame" Height="248" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        Background="Black" ClipToBounds="True">
+                    <controls:AspectFitBox AspectRatio="1.7777" MaxBoxHeight="246" VerticalAlignment="Center">
+                        <controls:SlideView Name="Preview"/>
+                    </controls:AspectFitBox>
+                </Border>
+
+                <TextBlock Classes="section" Text="{t:T Cuenta.Ventana.EstilosListos}"/>
+                <WrapPanel Name="PresetPanel"/>
+
+                <TextBlock Classes="section" Text="{t:T Cuenta.Ventana.LetraYColor}"/>
+                <Grid ColumnDefinitions="70,*,Auto" RowDefinitions="Auto,Auto">
+                    <TextBlock Text="{t:T Cuenta.Ventana.Texto}" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
+                    <ComboBox Name="HeadingFontBox" Grid.Column="1" IsEditable="True" FontSize="12"
+                              HorizontalAlignment="Stretch" ItemsSource="{Binding FontNames}"/>
+                    <Button Name="HeadingSwatch" Grid.Column="2" Theme="{StaticResource Swatch}" Click="HeadingColor_Click"
+                            ToolTip.Tip="{t:T Cuenta.Ventana.ColorDelTexto}"
+                            AutomationProperties.Name="{t:T Cuenta.Ventana.ColorDelTexto}"/>
+                    <TextBlock Grid.Row="1" Text="{t:T Cuenta.Ventana.Numero}" Foreground="White" FontSize="12"
+                               VerticalAlignment="Center" Margin="0,6,0,0"/>
+                    <ComboBox Name="ClockFontBox" Grid.Row="1" Grid.Column="1" IsEditable="True" FontSize="12"
+                              HorizontalAlignment="Stretch" Margin="0,6,0,0" ItemsSource="{Binding FontNames}"/>
+                    <Button Name="ClockSwatch" Grid.Row="1" Grid.Column="2" Theme="{StaticResource Swatch}" Margin="6,6,0,0"
+                            Click="ClockColor_Click" ToolTip.Tip="{t:T Cuenta.Ventana.ColorDelNumero}"
+                            AutomationProperties.Name="{t:T Cuenta.Ventana.ColorDelNumero}"/>
+                </Grid>
             </StackPanel>
-        </controls:HolderRadioButton>
-
-        <TextBlock Classes="label" Text="Texto de arriba" Margin="0,18,0,4"/>
-        <TextBox Classes="text" Text="{Binding Heading}"/>
-
-        <TextBlock Classes="label" Text="Cuando llega a cero" Margin="0,14,0,4"/>
-        <TextBox Classes="text" Text="{Binding FinishedMessage}"
-                 ToolTip.Tip="Queda en pantalla hasta que la detengas. Vacío deja el 0:00."/>
+        </Grid>
 
         <TextBlock Name="ErrorText" Text="{Binding Error}" Foreground="#E86A6A" FontSize="12"
-                   Margin="0,10,0,0" TextWrapping="Wrap" IsVisible="{Binding HasError}"/>
+                   Margin="0,12,0,0" TextWrapping="Wrap" IsVisible="{Binding HasError}"/>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
-            <Button Content="Detener la que corre" Theme="{StaticResource DarkButton}"
+            <Button Content="{t:T Cuenta.Ventana.DetenerLaQueCorre}" Theme="{StaticResource DarkButton}"
                     Padding="16,8" Margin="0,0,8,0" Click="Stop_Click" IsVisible="{Binding IsRunning}"/>
-            <Button Content="Proyectar" Theme="{StaticResource AccentButton}" Padding="22,8"
+            <Button Content="{t:T Cuenta.Ventana.Proyectar}" Theme="{StaticResource AccentButton}" Padding="22,8"
                     IsDefault="True" Click="Start_Click"/>
-            <Button Content="Cancelar" Theme="{StaticResource DarkButton}" Padding="20,8"
+            <Button Content="{t:T Cuenta.Ventana.Cancelar}" Theme="{StaticResource DarkButton}" Padding="20,8"
                     Margin="8,0,0,0" IsCancel="True" Click="Cancel_Click"/>
         </StackPanel>
     </StackPanel>

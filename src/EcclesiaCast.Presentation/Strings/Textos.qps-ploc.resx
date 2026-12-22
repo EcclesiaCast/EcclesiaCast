@@ -1340,6 +1340,12 @@
   <data name="Cuenta.Pestana.AdemasNombre" xml:space="preserve">
     <value>[Qüé ĥãçëŕ ãľ ľľëĝãŕ ã çëŕõ ~~~~~~~~]</value>
   </data>
+  <data name="Cuenta.Pestana.Estilo" xml:space="preserve">
+    <value>[Ëšţïľõ ~~]</value>
+  </data>
+  <data name="Cuenta.Pestana.EstiloNombre" xml:space="preserve">
+    <value>[Ëšţïľõ đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~]</value>
+  </data>
   <data name="Cuenta.Pestana.Fondo" xml:space="preserve">
     <value>[Fõñđõ ~~]</value>
   </data>
@@ -1488,7 +1494,7 @@
     <value>[Õpçïõñëš ñüëvãš đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Cuenta.Detalle" xml:space="preserve">
-    <value>[Ñõ ëšţáñ ľõš ëšţïľõš đë ľã çüëñţã, ľã vïšţã pŕëvïã ëñ šü vëñţãñã ñï çãmƀïãŕľã šïñ ŕëïñïçïãŕ. Ţãmpõçõ šë püëđë ëľëĝïŕ üñã ïmãĝëñ õ üñ vïđëõ pãŕã ëľ fõñđõ õ pãŕã çüãñđõ ľľëĝã ã çëŕõ: ëñ ľã pëšţãñã «Çüëñţã ŕëĝŕëšïvã» đë ľãš ĥëŕŕãmïëñţãš šë ëľïĝë ëľ ľõĝõ õ, ãľ ľľëĝãŕ ã çëŕõ, ţãmƀïéñ ľã pãñţãľľã ñëĝŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ľõš ëšţïľõš ý ľã vïšţã pŕëvïã ýã ëšţáñ. Fãľţã çãmƀïãŕľã šïñ ŕëïñïçïãŕ ý ëľëĝïŕ üñã ïmãĝëñ õ üñ vïđëõ pãŕã ëľ fõñđõ õ pãŕã çüãñđõ ľľëĝã ã çëŕõ: ëñ ľã pëšţãñã «Çüëñţã ŕëĝŕëšïvã» đë ľãš ĥëŕŕãmïëñţãš šë ëľïĝë ëľ ľõĝõ õ, ãľ ľľëĝãŕ ã çëŕõ, ţãmƀïéñ ľã pãñţãľľã ñëĝŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>[Ţŕãñšmïšïóñ (ÕƁŠ ý vMïẋ) ~~~~~~~~]</value>
@@ -1837,5 +1843,74 @@
   </data>
   <data name="Escenario.Contraste.Ajustar.Ayuda" xml:space="preserve">
     <value>[Põñë ľã ľëţŕã ëñ ƀľãñçõ õ ñëĝŕõ, ëľ qüë mëjõŕ šë ľëã šõƀŕë ëľ ŕëľľëñõ ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.Titulo" xml:space="preserve">
+    <value>[Çüëñţã ŕëĝŕëšïvã ~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.CuantoFalta" xml:space="preserve">
+    <value>[ÇÜÁÑŢÕ FÃĽŢÃ ~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezarEn" xml:space="preserve">
+    <value>[Ëmpëžãŕ ëñ ~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.Minutos" xml:space="preserve">
+    <value>[mïñüţõš ~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezarALas" xml:space="preserve">
+    <value>[Ëmpëžãŕ ã ľãš ~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.HoraDelReloj" xml:space="preserve">
+    <value>[(ĥõŕã đëľ ŕëľõj) ~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.HoraDelRelojAyuda" xml:space="preserve">
+    <value>[Ĥõŕã đëľ ŕëľõj, ëñ 24 ĥõŕãš: 10:30, 19:00 ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.TextoDeArriba" xml:space="preserve">
+    <value>[ŢËẊŢÕ ĐË ÃŔŔÏƁÃ ~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.CuandoLlegaACero" xml:space="preserve">
+    <value>[ÇÜÃÑĐÕ ĽĽËĜÃ Ã ÇËŔÕ ~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.CuandoLlegaACeroAyuda" xml:space="preserve">
+    <value>[Qüëđã ëñ pãñţãľľã ĥãšţã qüë ľã đëţëñĝãš. Vãçíõ đëjã ëľ 0:00. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.ComoSeVe" xml:space="preserve">
+    <value>[ÇÓMÕ ŠË VË ~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.EstilosListos" xml:space="preserve">
+    <value>[ËŠŢÏĽÕŠ ĽÏŠŢÕŠ ~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.PonerEstilo" xml:space="preserve">
+    <value>[Põñëŕ ëľ ëšţïľõ «{0}» ~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.LetraYColor" xml:space="preserve">
+    <value>[ĽËŢŔÃ Ý ÇÕĽÕŔ ~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.Texto" xml:space="preserve">
+    <value>[Ţëẋţõ ~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.Numero" xml:space="preserve">
+    <value>[Ñúmëŕõ ~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.ColorDelTexto" xml:space="preserve">
+    <value>[Çõľõŕ đëľ ţëẋţõ đë ãŕŕïƀã ~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.ColorDelNumero" xml:space="preserve">
+    <value>[Çõľõŕ đëľ ñúmëŕõ ~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.DetenerLaQueCorre" xml:space="preserve">
+    <value>[Đëţëñëŕ ľã qüë çõŕŕë ~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.Proyectar" xml:space="preserve">
+    <value>[Pŕõýëçţãŕ ~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezandoEn" xml:space="preserve">
+    <value>[Ëmpëžãmõš ëñ ~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezandoEnMayusculas" xml:space="preserve">
+    <value>[ËMPËŽÃMÕŠ ËÑ ~~~~]</value>
   </data>
 </root>

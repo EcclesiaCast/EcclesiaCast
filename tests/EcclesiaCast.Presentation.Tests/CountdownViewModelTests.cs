@@ -139,4 +139,113 @@ public sealed class CountdownViewModelTests
     [InlineData(" ", false)]
     public void The_minutes_box_takes_digits(string typed, bool taken) =>
         Assert.Equal(taken, CountdownViewModel.IsDigits(typed));
+
+    // ── Estilo (28l) ─────────────────────────────────────────────
+
+    private static CountdownStyle Preset(string name) => CountdownStyle.Presets.Single(s => s.Name == name);
+
+    [Fact]
+    public void It_opens_with_the_style_saved_last_time_and_the_computers_fonts()
+    {
+        var saved = CountdownSettings.Default with { Style = Preset("Elegante") };
+
+        var countdown = new CountdownViewModel(saved, false, fonts: new NoFonts());
+
+        Assert.Equal("Elegante", countdown.Style.Name);
+        Assert.Equal("Georgia", countdown.HeadingFont);
+        Assert.Equal("#FFF8E8", countdown.ClockColor);
+        Assert.Equal(["Arial"], countdown.FontNames);
+        Assert.Equal(CountdownStyle.Presets, countdown.Presets);
+    }
+
+    [Fact]
+    public void A_ready_style_replaces_what_was_touched_up()
+    {
+        var countdown = New();
+        countdown.HeadingFont = "Arial";
+
+        countdown.UseStyle(Preset("Moderno"));
+
+        Assert.Equal("Segoe UI", countdown.HeadingFont);
+        Assert.True(countdown.Style.Panel);
+    }
+
+    [Fact]
+    public void A_blank_font_leaves_the_one_there_was()
+    {
+        var countdown = New();
+
+        countdown.ClockFont = "   ";
+        countdown.HeadingFont = "";
+        Assert.Equal("Segoe UI", countdown.ClockFont);
+        Assert.Equal("Segoe UI", countdown.HeadingFont);
+
+        countdown.ClockFont = " Consolas ";
+        Assert.Equal("Consolas", countdown.ClockFont);
+    }
+
+    [Fact]
+    public void A_colour_picked_goes_to_its_line_and_a_cancelled_one_changes_nothing()
+    {
+        var picker = new FixedColorPicker("#112233");
+        var countdown = new CountdownViewModel(CountdownSettings.Default, false, () => Now, picker);
+
+        countdown.PickHeadingColor();
+
+        Assert.Equal("#112233", countdown.HeadingColor);
+        Assert.Equal(CountdownStyle.Classic.ClockColor, countdown.ClockColor);
+        Assert.Equal(CountdownStyle.Classic.HeadingColor, picker.AskedWith);
+
+        var cancelled = new CountdownViewModel(CountdownSettings.Default, false, () => Now, new FixedColorPicker(null));
+        cancelled.PickClockColor();
+        Assert.Equal(CountdownStyle.Classic.ClockColor, cancelled.ClockColor);
+
+        var transparent = new CountdownViewModel(CountdownSettings.Default, false, () => Now, new FixedColorPicker("transparent"));
+        transparent.PickClockColor();
+        Assert.Equal(CountdownStyle.Classic.ClockColor, transparent.ClockColor);
+    }
+
+    [Fact]
+    public void The_preview_is_five_minutes_frozen_with_the_words_and_style_as_they_are()
+    {
+        var countdown = New();
+        countdown.Heading = " Falta ";
+        countdown.UseStyle(Preset("Grande"));
+
+        var preview = countdown.PreviewCountdown;
+
+        Assert.Equal("Falta", preview.Heading);
+        Assert.Equal("Grande", preview.Style.Name);
+        Assert.True(preview.IsPaused);
+        // Frozen: it reads the same whatever the hour is.
+        Assert.Equal("5:00", preview.Format(Now));
+        Assert.Equal("5:00", preview.Format(Now.AddHours(7)));
+    }
+
+    [Fact]
+    public void The_style_travels_with_the_countdown_and_with_what_is_remembered()
+    {
+        var countdown = New();
+        countdown.UseStyle(Preset("Neón"));
+        countdown.ClockFont = "Menlo";
+
+        Assert.True(countdown.Start());
+
+        var choice = countdown.Choice!;
+        Assert.Equal("Menlo", choice.Countdown!.Style.ClockFont);
+        Assert.Equal("Neón", choice.Countdown.Style.Name);
+        Assert.Equal(choice.Countdown.Style, choice.Settings.Style);
+    }
+
+    [Fact]
+    public void A_style_out_of_range_is_brought_back_before_it_is_used()
+    {
+        var countdown = New();
+        countdown.Style = CountdownStyle.Classic with { ClockScale = 40, ClockColor = "no es un color" };
+
+        Assert.True(countdown.Start());
+
+        Assert.Equal(1.4, countdown.Choice!.Countdown!.Style.ClockScale);
+        Assert.Equal("#FFFFFF", countdown.Choice.Countdown.Style.ClockColor);
+    }
 }

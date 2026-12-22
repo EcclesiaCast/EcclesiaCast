@@ -1685,6 +1685,12 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Cuenta.Pestana.AdemasNombre" xml:space="preserve">
     <value>Qué hacer al llegar a cero</value>
   </data>
+  <data name="Cuenta.Pestana.Estilo" xml:space="preserve">
+    <value>Estilo</value>
+  </data>
+  <data name="Cuenta.Pestana.EstiloNombre" xml:space="preserve">
+    <value>Estilo de la cuenta regresiva</value>
+  </data>
   <data name="Cuenta.Pestana.Fondo" xml:space="preserve">
     <value>Fondo</value>
   </data>
@@ -1836,7 +1842,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Opciones nuevas de la cuenta regresiva</value>
   </data>
   <data name="Falta.Cuenta.Detalle" xml:space="preserve">
-    <value>No están los estilos de la cuenta, la vista previa en su ventana ni cambiarla sin reiniciar. Tampoco se puede elegir una imagen o un video para el fondo o para cuando llega a cero: en la pestaña «Cuenta regresiva» de las herramientas se elige el logo o, al llegar a cero, también la pantalla negra.</value>
+    <value>Los estilos y la vista previa ya están. Falta cambiarla sin reiniciar y elegir una imagen o un video para el fondo o para cuando llega a cero: en la pestaña «Cuenta regresiva» de las herramientas se elige el logo o, al llegar a cero, también la pantalla negra.</value>
   </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>Transmisión (OBS y vMix)</value>
@@ -2197,5 +2203,77 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   </data>
   <data name="Escenario.Contraste.Ajustar.Ayuda" xml:space="preserve">
     <value>Pone la letra en blanco o negro, el que mejor se lea sobre el relleno</value>
+  </data>
+  <data name="Cuenta.Ventana.Titulo" xml:space="preserve">
+    <value>Cuenta regresiva</value>
+  </data>
+  <data name="Cuenta.Ventana.CuantoFalta" xml:space="preserve">
+    <value>CUÁNTO FALTA</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezarEn" xml:space="preserve">
+    <value>Empezar en</value>
+  </data>
+  <data name="Cuenta.Ventana.Minutos" xml:space="preserve">
+    <value>minutos</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezarALas" xml:space="preserve">
+    <value>Empezar a las</value>
+  </data>
+  <data name="Cuenta.Ventana.HoraDelReloj" xml:space="preserve">
+    <value>(hora del reloj)</value>
+  </data>
+  <data name="Cuenta.Ventana.HoraDelRelojAyuda" xml:space="preserve">
+    <value>Hora del reloj, en 24 horas: 10:30, 19:00</value>
+  </data>
+  <data name="Cuenta.Ventana.TextoDeArriba" xml:space="preserve">
+    <value>TEXTO DE ARRIBA</value>
+  </data>
+  <data name="Cuenta.Ventana.CuandoLlegaACero" xml:space="preserve">
+    <value>CUANDO LLEGA A CERO</value>
+  </data>
+  <data name="Cuenta.Ventana.CuandoLlegaACeroAyuda" xml:space="preserve">
+    <value>Queda en pantalla hasta que la detengas. Vacío deja el 0:00.</value>
+  </data>
+  <data name="Cuenta.Ventana.ComoSeVe" xml:space="preserve">
+    <value>CÓMO SE VE</value>
+  </data>
+  <data name="Cuenta.Ventana.EstilosListos" xml:space="preserve">
+    <value>ESTILOS LISTOS</value>
+  </data>
+  <data name="Cuenta.Ventana.PonerEstilo" xml:space="preserve">
+    <value>Poner el estilo «{0}»</value>
+    <comment>The tip of a ready style of the countdown window. {0}: its name.</comment>
+  </data>
+  <data name="Cuenta.Ventana.LetraYColor" xml:space="preserve">
+    <value>LETRA Y COLOR</value>
+  </data>
+  <data name="Cuenta.Ventana.Texto" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="Cuenta.Ventana.Numero" xml:space="preserve">
+    <value>Número</value>
+  </data>
+  <data name="Cuenta.Ventana.ColorDelTexto" xml:space="preserve">
+    <value>Color del texto de arriba</value>
+  </data>
+  <data name="Cuenta.Ventana.ColorDelNumero" xml:space="preserve">
+    <value>Color del número</value>
+  </data>
+  <data name="Cuenta.Ventana.DetenerLaQueCorre" xml:space="preserve">
+    <value>Detener la que corre</value>
+  </data>
+  <data name="Cuenta.Ventana.Proyectar" xml:space="preserve">
+    <value>Proyectar</value>
+  </data>
+  <data name="Cuenta.Ventana.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezandoEn" xml:space="preserve">
+    <value>Empezamos en</value>
+    <comment>The line on top of the small pictures of the ready styles, in lower case.</comment>
+  </data>
+  <data name="Cuenta.Ventana.EmpezandoEnMayusculas" xml:space="preserve">
+    <value>EMPEZAMOS EN</value>
+    <comment>The same, for the styles that write it in capitals.</comment>
   </data>
 </root>

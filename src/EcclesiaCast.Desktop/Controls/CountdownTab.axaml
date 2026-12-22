@@ -86,6 +86,10 @@
             <ComboBox Name="CountdownEndList" FontSize="12" HorizontalAlignment="Stretch"
                       ItemsSource="{Binding PanelCountdownEnds}" SelectedItem="{Binding PanelCountdownEnd}"
                       AutomationProperties.Name="{t:T Cuenta.Pestana.AdemasNombre}"/>
+            <TextBlock Text="{t:T Cuenta.Pestana.Estilo}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
+            <ComboBox Name="CountdownStyleList" FontSize="12" HorizontalAlignment="Stretch"
+                      ItemsSource="{Binding PanelCountdownStyles}" SelectedItem="{Binding PanelCountdownStyle}"
+                      AutomationProperties.Name="{t:T Cuenta.Pestana.EstiloNombre}"/>
             <TextBlock Text="{t:T Cuenta.Pestana.Fondo}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,3"/>
             <ComboBox Name="CountdownBackdropList" FontSize="12" HorizontalAlignment="Stretch"
                       ItemsSource="{Binding PanelCountdownBackdrops}" SelectedItem="{Binding PanelCountdownBackdrop}"

@@ -1,6 +1,8 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Services;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -13,10 +15,20 @@ public sealed partial class CountdownViewModel : ObservableObject
 {
     private readonly Func<DateTimeOffset> _now;
 
-    public CountdownViewModel(CountdownSettings settings, bool isRunning, Func<DateTimeOffset>? now = null)
+    private readonly IColorPicker? _colorPicker;
+
+    public CountdownViewModel(
+        CountdownSettings settings,
+        bool isRunning,
+        Func<DateTimeOffset>? now = null,
+        IColorPicker? colorPicker = null,
+        IFontCatalog? fonts = null)
     {
         _now = now ?? (() => DateTimeOffset.Now);
         _opened = settings;
+        _colorPicker = colorPicker;
+        FontNames = fonts?.InstalledFamilies() ?? [];
+        _style = settings.Style.Normalized();
         IsRunning = isRunning;
         _minutes = settings.Minutes.ToString(CultureInfo.InvariantCulture);
         _clock = settings.Clock;
@@ -62,6 +74,75 @@ public sealed partial class CountdownViewModel : ObservableObject
 
     public bool HasError => Error is not null;
 
+    // ── Estilo ───────────────────────────────────────────────────
+
+    /// <summary>How it looks: a ready style, touched up or not.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HeadingFont), nameof(ClockFont), nameof(HeadingColor), nameof(ClockColor))]
+    [NotifyPropertyChangedFor(nameof(PreviewCountdown))]
+    private CountdownStyle _style;
+
+    /// <summary>The fonts of the computer, for the two lists of typefaces.</summary>
+    public IReadOnlyList<string> FontNames { get; }
+
+    /// <summary>The styles that come with the program, one small picture each.</summary>
+    public IReadOnlyList<CountdownStyle> Presets => CountdownStyle.Presets;
+
+    /// <summary>A click on a ready style puts it, replacing what was touched up.</summary>
+    public void UseStyle(CountdownStyle preset) => Style = preset.Normalized();
+
+    /// <summary>The typeface of the line on top; a blank name is left as it was.</summary>
+    public string HeadingFont
+    {
+        get => Style.HeadingFont;
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value) && value.Trim() != Style.HeadingFont)
+                Style = Style with { HeadingFont = value.Trim() };
+        }
+    }
+
+    /// <summary>The typeface of the number; a blank name is left as it was.</summary>
+    public string ClockFont
+    {
+        get => Style.ClockFont;
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value) && value.Trim() != Style.ClockFont)
+                Style = Style with { ClockFont = value.Trim() };
+        }
+    }
+
+    public string HeadingColor => Style.HeadingColor;
+
+    public string ClockColor => Style.ClockColor;
+
+    /// <summary>«Color del texto de arriba»: the colour window; nothing changes when it is closed.</summary>
+    public void PickHeadingColor()
+    {
+        if (_colorPicker?.Pick(Style.HeadingColor) is { } picked && picked != _colorPicker.Transparent)
+            Style = Style with { HeadingColor = picked };
+    }
+
+    /// <summary>«Color del número».</summary>
+    public void PickClockColor()
+    {
+        if (_colorPicker?.Pick(Style.ClockColor) is { } picked && picked != _colorPicker.Transparent)
+            Style = Style with { ClockColor = picked };
+    }
+
+    /// <summary>
+    /// What the preview shows: five minutes, frozen, with the words as they are
+    /// typed and the style as it is now, drawn by the same screen that draws it.
+    /// </summary>
+    public Countdown PreviewCountdown => new(DateTimeOffset.UnixEpoch, (Heading ?? string.Empty).Trim(), string.Empty)
+    {
+        Style = Style,
+        PausedLeft = TimeSpan.FromMinutes(5),
+    };
+
+    partial void OnHeadingChanged(string value) => OnPropertyChanged(nameof(PreviewCountdown));
+
     /// <summary>What the operator decided; null while they have not.</summary>
     public CountdownChoice? Choice { get; private set; }
 
@@ -106,9 +187,11 @@ public sealed partial class CountdownViewModel : ObservableObject
         // What to remember for next Sunday. What this window does not ask (the
         // place, the style, the end of 1.6.x) stays as it was chosen in the tab
         // «Cuenta regresiva» or in Windows, and this countdown follows it too.
-        countdown = countdown with { Style = _opened.Style, OnScreen = _opened.Place.OnScreen() };
+        var style = Style.Normalized();
+        countdown = countdown with { Style = style, OnScreen = _opened.Place.OnScreen() };
         var settings = _opened with
         {
+            Style = style,
             Minutes = int.TryParse(minutesText, out var saved) && saved > 0 ? saved : 5,
             Clock = clockText,
             Heading = heading,

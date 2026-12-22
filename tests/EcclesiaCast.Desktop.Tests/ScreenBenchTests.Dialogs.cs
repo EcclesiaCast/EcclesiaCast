@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.Presentation.Platform;
@@ -111,6 +112,16 @@ public sealed partial class ScreenBenchTests
         DrawWindow(new CountdownWindow(new CountdownViewModel(
             new CountdownSettings(10, "19:00", "La reunión empieza en", "¡Bienvenidos!"), true)),
             "cuenta-regresiva-en-marcha");
+
+    [AvaloniaTheory]
+    [InlineData("Moderno", "cuenta-regresiva-moderno")]
+    [InlineData("Elegante", "cuenta-regresiva-elegante")]
+    public void The_countdown_is_drawn_in_a_ready_style(string style, string name) =>
+        DrawWindow(new CountdownWindow(new CountdownViewModel(
+            new CountdownSettings(5, "10:30", "Empezamos en", "¡Bienvenidos!")
+            {
+                Style = CountdownStyle.Presets.Single(s => s.Name == style),
+            }, false)), name);
 
     // Work that never ends: showing the window starts it, and the picture is
     // of the start. Nothing is copied or downloaded.

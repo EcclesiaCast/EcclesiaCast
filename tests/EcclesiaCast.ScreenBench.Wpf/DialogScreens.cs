@@ -65,10 +65,21 @@ internal static class DialogScreens
         yield return ("texto-rapido", () => Take(new QuickTextWindow(
             "Cuán grande es Él,\nmi corazón entona la canción"), height: 290), 520);
 
+        // The window is 900 wide since 1.6 (two columns); drawn at that width since batch 28l.
         yield return ("cuenta-regresiva", () => Take(new CountdownWindow(
-            CountdownSettings.Default, isRunning: false, [])), 520);
+            CountdownSettings.Default, isRunning: false, [])), 900);
         yield return ("cuenta-regresiva-en-marcha", () => Take(new CountdownWindow(
-            new CountdownSettings(10, "19:00", "La reunión empieza en", "¡Bienvenidos!"), isRunning: true, [])), 520);
+            new CountdownSettings(10, "19:00", "La reunión empieza en", "¡Bienvenidos!"), isRunning: true, [])), 900);
+        yield return ("cuenta-regresiva-moderno", () => Take(new CountdownWindow(
+            new CountdownSettings(5, "10:30", "Empezamos en", "¡Bienvenidos!")
+            {
+                Style = CountdownStyle.Presets.Single(s => s.Name == "Moderno"),
+            }, isRunning: false, [])), 900);
+        yield return ("cuenta-regresiva-elegante", () => Take(new CountdownWindow(
+            new CountdownSettings(5, "10:30", "Empezamos en", "¡Bienvenidos!")
+            {
+                Style = CountdownStyle.Presets.Single(s => s.Name == "Elegante"),
+            }, isRunning: false, [])), 900);
 
         yield return ("comentarios", () => Take(Feedback(FeedbackReason.Menu)), 520);
         yield return ("comentarios-al-cerrar", () => Take(Feedback(FeedbackReason.Closing)), 520);

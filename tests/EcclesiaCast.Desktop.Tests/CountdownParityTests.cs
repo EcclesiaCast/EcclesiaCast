@@ -1,0 +1,151 @@
+using System.Globalization;
+using EcclesiaCast.Core.Presentation;
+
+namespace EcclesiaCast.Desktop.Tests;
+
+/// <summary>
+/// Batch 28l: the countdown of the Mac takes its measures from
+/// <see cref="CountdownLook"/> and its styles from <see cref="CountdownStyle"/>,
+/// and WPF keeps its own numbers in its XAML (rule 11: WPF is not touched).
+/// What WPF says is read from its source here, as in <see cref="TransitionParityTests"/>,
+/// so a number changed on one side only fails.
+/// </summary>
+public sealed class CountdownParityTests
+{
+    [Fact]
+    public void The_sizes_and_the_glow_are_the_ones_of_wpf()
+    {
+        var xaml = Wpf("Controls", "SlideView.xaml");
+        var layer = Between(xaml, "x:Name=\"CountdownLayer\"", "<!-- Capa de negro -->");
+
+        Assert.Contains($"FontSize=\"{N(CountdownLook.HeadingSize)}\"", layer, StringComparison.Ordinal);
+        Assert.Contains($"FontSize=\"{N(CountdownLook.ClockSize)}\"", layer, StringComparison.Ordinal);
+        Assert.Contains($"Margin=\"0,{N(CountdownLook.ClockTopMargin)},0,0\"", layer, StringComparison.Ordinal);
+        Assert.Contains($"CornerRadius=\"{N(CountdownLook.PanelCorner)}\"", layer, StringComparison.Ordinal);
+        Assert.Contains($"BlurRadius=\"{N(CountdownLook.HeadingGlowBlur)}\" ShadowDepth=\"0\" Opacity=\"{N(CountdownLook.HeadingGlowOpacity)}\"", layer, StringComparison.Ordinal);
+        Assert.Contains($"BlurRadius=\"{N(CountdownLook.ClockGlowBlur)}\" ShadowDepth=\"0\" Opacity=\"{N(CountdownLook.ClockGlowOpacity)}\"", layer, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_screen_of_the_mac_has_the_same_numbers_in_its_xaml()
+    {
+        var wpf = Between(Wpf("Controls", "SlideView.xaml"), "x:Name=\"CountdownLayer\"", "<!-- Capa de negro -->");
+        var mac = Between(Mac("Controls", "SlideView.axaml"), "x:Name=\"CountdownLayer\"", "<!-- Capa de negro -->");
+
+        // The same size, weight, margin, corner and glow on each line.
+        foreach (var piece in new[]
+                 {
+                     "FontSize=\"72\" FontWeight=\"Light\"", "FontSize=\"260\" FontWeight=\"SemiBold\"",
+                     "CornerRadius=\"36\"", "Margin=\"0,10,0,0\"", "BlurRadius=\"18\"", "BlurRadius=\"26\"",
+                 })
+        {
+            Assert.Contains(piece, wpf, StringComparison.Ordinal);
+            Assert.Contains(piece, mac, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public void The_style_is_applied_as_in_wpf()
+    {
+        var wpf = Method(Wpf("Controls", "SlideView.xaml.cs"), "private void ApplyCountdownStyle(");
+
+        Assert.Contains("style = style.Normalized();", wpf, StringComparison.Ordinal);
+        Assert.Contains("style.ClockBold ? FontWeights.SemiBold : FontWeights.Light", wpf, StringComparison.Ordinal);
+        Assert.Contains("Color.FromArgb(0xB8, 0x0C, 0x10, 0x18)", wpf, StringComparison.Ordinal);
+        Assert.Contains("#B80C1018", CountdownLook.PanelColor, StringComparison.Ordinal);
+        Assert.Contains(
+            $"new Thickness({N(CountdownLook.PanelPaddingSide)}, {N(CountdownLook.PanelPaddingTop)}, {N(CountdownLook.PanelPaddingSide)}, {N(CountdownLook.PanelPaddingBottom)})",
+            wpf, StringComparison.Ordinal);
+        Assert.Contains("_countdownScale = style.ClockScale;", wpf, StringComparison.Ordinal);
+        Assert.Contains("_countdownUppercase = style.Uppercase;", wpf, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_words_are_drawn_as_in_wpf()
+    {
+        var wpf = Method(Wpf("Controls", "SlideView.xaml.cs"), "private void RenderCountdown(");
+
+        Assert.Contains(
+            $"finished ? {N(CountdownLook.FinishedSize)} : {N(CountdownLook.ClockSize)} * _countdownScale", wpf, StringComparison.Ordinal);
+        Assert.Contains($"CanvasWidth - {N(CountdownLook.FinishedSideRoom)}", wpf, StringComparison.Ordinal);
+        Assert.Contains("_countdownUppercase ? heading.ToUpper(CultureInfo.CurrentCulture) : heading", wpf, StringComparison.Ordinal);
+        // And the Mac gets the same through the shared rule.
+        var mac = Method(Mac("Controls", "SlideView.axaml.cs"), "private void RenderCountdown(");
+        Assert.Contains("CountdownLook.ClockFontSize(_countdownStyle, finished)", mac, StringComparison.Ordinal);
+        Assert.Contains("CanvasWidth - CountdownLook.FinishedSideRoom", mac, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_window_of_wpf_offers_the_ready_styles_of_core_and_the_same_small_picture()
+    {
+        var wpf = Wpf("Views", "CountdownWindow.xaml.cs");
+
+        Assert.Contains("foreach (var preset in CountdownStyle.Presets)", wpf, StringComparison.Ordinal);
+        Assert.Contains("preset.Uppercase ? \"EMPEZAMOS EN\" : \"Empezamos en\"", wpf, StringComparison.Ordinal);
+        Assert.Contains("FontSize = 26 * preset.ClockScale", wpf, StringComparison.Ordinal);
+        Assert.Contains("preset.ClockBold ? FontWeights.SemiBold : FontWeights.Light", wpf, StringComparison.Ordinal);
+        Assert.Contains("Width = 120", wpf, StringComparison.Ordinal);
+        Assert.Contains("Height = 62", wpf, StringComparison.Ordinal);
+        Assert.Contains("Color.FromRgb(0x2A, 0x33, 0x48)", wpf, StringComparison.Ordinal);
+        Assert.Contains("new CornerRadius(5)", wpf, StringComparison.Ordinal);
+        Assert.Contains("new Thickness(8, 2, 8, 3)", wpf, StringComparison.Ordinal);
+
+        var mac = Mac("Views", "CountdownWindow.axaml.cs");
+        foreach (var piece in new[]
+                 {
+                     "_countdown.Presets", "FontSize = 26 * preset.ClockScale", "Width = 120", "Height = 62",
+                     "Color.FromRgb(0x2A, 0x33, 0x48)", "new CornerRadius(5)", "new Thickness(8, 2, 8, 3)",
+                     "preset.ClockBold ? FontWeight.SemiBold : FontWeight.Light",
+                 })
+            Assert.Contains(piece, mac, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_window_of_wpf_limits_the_style_the_same_way()
+    {
+        // The window of WPF hands the style normalised, as the Mac's view model does.
+        var wpf = Wpf("Views", "CountdownWindow.xaml.cs");
+
+        Assert.Contains(".Normalized()", wpf, StringComparison.Ordinal);
+        Assert.Equal(1.4, (CountdownStyle.Classic with { ClockScale = 9 }).Normalized().ClockScale);
+        Assert.Equal(0.5, (CountdownStyle.Classic with { ClockScale = 0 }).Normalized().ClockScale);
+    }
+
+    private static string N(double value) => value.ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>The text from one mark to the next, so a number of another place cannot pass for it.</summary>
+    private static string Between(string code, string from, string to)
+    {
+        var start = code.IndexOf(from, StringComparison.Ordinal);
+        Assert.True(start >= 0, $"Ya no está «{from}».");
+        var end = code.IndexOf(to, start, StringComparison.Ordinal);
+        Assert.True(end > start, $"Ya no está «{to}».");
+        return code[start..end];
+    }
+
+    /// <summary>The body of one method, so a number of another one cannot pass for it.</summary>
+    private static string Method(string code, string signature)
+    {
+        var start = code.IndexOf(signature, StringComparison.Ordinal);
+        Assert.True(start >= 0, $"Ya no está «{signature}».");
+        var next = code.IndexOf("\n    private ", start + signature.Length, StringComparison.Ordinal);
+        return next < 0 ? code[start..] : code[start..next];
+    }
+
+    private static string Wpf(params string[] path) =>
+        File.ReadAllText(Path.Combine([Root, "src", "EcclesiaCast.App", .. path]));
+
+    private static string Mac(params string[] path) =>
+        File.ReadAllText(Path.Combine([Root, "src", "EcclesiaCast.Desktop", .. path]));
+
+    private static string Root
+    {
+        get
+        {
+            var folder = new DirectoryInfo(AppContext.BaseDirectory);
+            while (folder is not null && !File.Exists(Path.Combine(folder.FullName, "EcclesiaCast.slnx")))
+                folder = folder.Parent;
+            return folder!.FullName;
+        }
+    }
+}

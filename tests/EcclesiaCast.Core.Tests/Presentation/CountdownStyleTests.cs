@@ -52,4 +52,27 @@ public class CountdownStyleTests
         Assert.Equal(expected != CountdownPlace.Stream, place.OnScreen());
         Assert.Equal(expected != CountdownPlace.Screen, place.OnStream());
     }
+
+    [Fact]
+    public void The_number_is_the_size_of_the_style_and_the_closing_words_a_fixed_one()
+    {
+        var big = CountdownStyle.Presets.Single(s => s.Name == "Grande");
+
+        Assert.Equal(260, CountdownLook.ClockFontSize(CountdownStyle.Classic, finished: false));
+        Assert.Equal(260 * 1.35, CountdownLook.ClockFontSize(big, finished: false), 6);
+        Assert.Equal(150, CountdownLook.ClockFontSize(big, finished: true));
+        // A scale out of range is brought back first, as the screens do.
+        Assert.Equal(260 * 1.4, CountdownLook.ClockFontSize(CountdownStyle.Classic with { ClockScale = 5 }, false), 6);
+    }
+
+    [Fact]
+    public void The_line_on_top_is_written_in_capitals_only_when_the_style_says_so()
+    {
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        var big = CountdownStyle.Presets.Single(s => s.Name == "Grande");
+
+        Assert.Equal("Empezamos en", CountdownLook.HeadingText(CountdownStyle.Classic, "Empezamos en", culture));
+        Assert.Equal("EMPEZAMOS EN", CountdownLook.HeadingText(big, "Empezamos en", culture));
+        Assert.Equal(string.Empty, CountdownLook.HeadingText(big, null, culture));
+    }
 }
