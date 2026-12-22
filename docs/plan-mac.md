@@ -1668,4 +1668,66 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
 - **Redondeo.** El `NumericField` de los segundos de entrada, cambio y salida tenía un decimal y
   `Math.Round(0,45; 1)` da 0,4 (redondeo del banquero). Ahora tienen dos, en WPF y en Avalonia.
 - **Banco.** Muestras nuevas en los dos: `diapositivas-miniaturas` y `escenario-marcos`.
-- **Para la 28l:** el fondo propio de color o degradado de la canción en las miniaturas.
+- ~~**Para la 28l:** el fondo propio de color o degradado de la canción en las miniaturas.~~ Ya
+  andaba (ver la revisión, abajo).
+
+**Revisión de la 28k (22/12/2026), lo decidido:**
+
+- **La prueba que falló (del reloj, corregido).** `With_preview_first_a_picture_waits_on_the_PREVIEW_until_a_double_click`
+  hace clic en una tarjeta de medios, no de diapositivas: las tarjetas nuevas no tenían nada que
+  ver. Avalonia cuenta un doble clic si el segundo llega antes de 500 ms, medidos con el reloj real
+  de la ventana en memoria; con la compu cargada, entre los dos clics de la prueba pasaba más. Nuevo
+  `TestMouse` en las pruebas: el clic simple es el de siempre y el segundo toque de un doble lleva la
+  hora del primero (se comprobó metiendo a propósito 0,8 s entre los dos: pasa). Lo usan todas las de
+  doble clic de `MainWindowTests` (vista previa, Biblia, historial, canciones, playlist, placas,
+  música, ancho de las pestañas de medios). Además, el `Click` de esas pruebas espera a que la
+  ventana se acomode antes de leer dónde cliquear; eso destapó que en «Tiempos» el botón del
+  cronómetro quedaba tapado por la barra de estado (la prueba pasaba o no según cuándo se acomodaba):
+  ahora usa una ventana más alta, como la de las placas.
+- **Miniaturas.** Capa por capa son las de WPF (fondo del tema o tablero, imagen, velo del brillo,
+  atenuado, letra, tarjeta y barra o raya de sermón, cajas extra, pie). **El fondo propio de color o
+  degradado de una canción ya se veía**: va dentro del tema de las diapositivas (`ShownSongTheme`),
+  igual que en WPF; la tanda lo dio por faltante. Prueba nueva. **Costo (corregido):** la Mac
+  dibujaba cada tarjeta en el momento de aparecer, así que un capítulo de 150 versículos se dibujaba
+  entero mientras se armaba la grilla. Ahora hace lo de WPF: una tarjeta igual a otra ya dibujada sale
+  enseguida (48 por vez, para que no parpadee al mover o duplicar), las nuevas cuando la compu está
+  libre, y las escondidas (páginas de presentación, capítulo anterior y siguiente) no se dibujan. La
+  imagen del tema se lee una vez a 480 de ancho para todas, y el fondo propio de la canción es uno
+  solo (640 de ancho) para toda la grilla, como en WPF.
+- **Windows.** `DrawNow()` sólo lo llama el banco: el programa no cambia. Los segundos de la
+  transmisión con dos decimales sólo mejoran Windows (antes «Elegante» guardaba 0,45 como 0,4): se
+  escriben con la coma o el punto de la compu como cualquier otro campo (el banco muestra «0,45») y
+  un valor guardado con un decimal se lee igual. Se comprobó que la prueba falla sin el arreglo
+  (vuelve 0,4) y se sumó una de la coma y el punto; «Elegante» ya estaba cubierto.
+- **Controles del video bajo LIVE (corregido).** El ▾/▸ **no es nuevo**: Windows lo tiene igual
+  (esconde el volumen y baja los botones a la fila del avance), así que se queda y no es diferencia.
+  Lo que difería: en Windows los controles están siempre bajo LIVE, apagados sin video (tanda Q: el
+  recuadro no cambia de alto al pasar a la Biblia) y el volumen, que también es el de la música, se
+  usa sin video; la Mac los escondía. Ahora es igual, y el «%» se esconde cuando no entra (mismo
+  cálculo que `VolumeRow_SizeChanged`: le tienen que quedar 80 a la barra). Plegado no esconde nada
+  imprescindible: quedan los botones, el avance y la hora; el volumen vuelve con ▸.
+- **Escenario.** Borde y relleno se dibujan con los mismos números que WPF y el diseñador ofrece lo
+  mismo, con el aviso y su botón (lo comprueban `StageFrameTests`, que leen el código de WPF). Lo
+  guardado lo lee el mismo `StageLayoutStore` de Core en los dos programas, con sus pruebas de ida y
+  vuelta y de valores viejos o dañados (`StageFillTests`).
+- **La tarjeta de sermón en la salida (corregido).** WPF la dibuja en el proyector, LIVE y PREVIEW
+  (`SlideView.DressMainCard`); la Mac sólo en las tarjetas. Ahora la salida de la Mac tiene su
+  `MainCard` con la alineación y la `MainRule`, con el mismo `ThumbnailDecor` que las tarjetas.
+  Sin diseño propio no cambia nada (sin fondo y sin relleno): las demás muestras salen iguales.
+- **Archivos.** `plan-mac.md` sigue en UTF-8 sin BOM, con los mismos saltos de línea que antes de la
+  tanda y sin letras rotas en el bloque agregado. `MissingOnMac` y `MacPending` dicen la verdad
+  («Detalles» salió y sus textos también). `pruebas-mac-beta.md` punto 22 suma el degradado propio,
+  un capítulo largo, el sermón en pantalla y los controles sin video.
+- **Banco.** `papelera` dependía del día (fechas y «quedan N días»): la papelera tiene ahora un reloj
+  que los bancos fijan (`LibrarySamples.TrashNow`). Banco de WPF: 116 pantallas, iguales en dos
+  corridas; contra las de la tanda cambian `papelera` (fecha fija), `transmision-estilos-transiciones`
+  (la tanda la sacó antes de su commit de los decimales) y `escenario-marcos` (unos bytes: la tanda
+  la sacó antes de su último commit; la revisión no tocó WPF). Avalonia: 131 muestras, iguales en
+  dos corridas completas; contra las de la tanda cambian `principal`, `principal-mac`,
+  `principal-recorrido`, `recorrido-biblia-mac`, `medio-imagen` y `medio-video` (los controles del
+  video quedan bajo LIVE sin video, como en WPF), `papelera` (fecha fija) y
+  `diapositivas-miniaturas` (a la vista igual).
+- Corrida final: build sin advertencias; Core 2430, Presentation 824, Desktop 925 (922 pasan y 3
+  salteadas), Ui 3, todo en verde.
+- **Para lo que sigue:** cuenta regresiva (estilos), placas nuevas, diseñador de canciones y
+  sermones, copias de seguridad, y la transmisión (lo que queda en «Qué falta en Mac»).

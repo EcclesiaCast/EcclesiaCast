@@ -261,16 +261,22 @@ video de 1080p y uno de 4K, y conexión a internet.
       tema (o el que tenga), la letra del mismo tamaño que en pantalla y, en un sermón, la tarjeta
       y la barra. Bajar el «Brillo» de la pestaña de Medios a −40 y subirlo a +40: el fondo de las
       tarjetas se oscurece y se aclara, la letra no. Pasar el mouse y recorrerlas con Tab: se
-      marcan. Arrastrar una diapositiva sigue andando. **Anotar** si se ven distintas de Windows
-      (la letra de la Mac puede salir apenas más gruesa) o si el fondo propio de color o degradado
-      de una canción sale con el del tema (es lo que falta).
+      marcan. Arrastrar una diapositiva sigue andando. Una canción con color o degradado propio
+      (el botón del fondo propio, arriba de las diapositivas): las tarjetas lo muestran. Abrir un capítulo largo
+      (Salmos 119): la ventana no se traba y las tarjetas se completan enseguida. **Anotar** si se
+      ven distintas de Windows (la letra de la Mac puede salir apenas más gruesa).
+    - **Sermón en pantalla:** proyectar un sermón con un diseño que tenga tarjeta y barra (o raya
+      debajo): en el proyector, LIVE y PREVIEW se ven igual que en su tarjeta.
     - **Escenario:** en el diseñador (Escenario → Diseñar…) elegir una caja y probar «Borde» (ancho,
       color, «a todas») y «Relleno» (liso, transparencia, degradado); se ve en el diseñador y en
       la pantalla de escenario. Poner letra y relleno del mismo color: aparece el aviso y su botón
       lo arregla.
     - **LIVE con un video sonando** y el recuadro en su mínimo (150): la imagen tiene que verse tan
-      alta como en Windows (unos 60 píxeles), con los controles en dos filas. El botón ▾ pliega los
-      botones y el volumen, y ▸ los vuelve. **Anotar** si algo queda cortado.
+      alta como en Windows (unos 60 píxeles), con los controles en dos filas. El botón ▾ esconde el
+      volumen y baja los botones a la fila del avance; ▸ lo vuelve. Pasar a una letra o a la
+      Biblia: los controles siguen ahí, apagados, el recuadro no cambia de alto y el volumen se
+      sigue moviendo (con música sonando, cambia). Achicar la ventana: el «%» del volumen se
+      esconde antes de que la barra desaparezca. **Anotar** si algo queda cortado.
     - **Estilos de la transmisión → Transiciones → «Elegante»:** los segundos muestran 0,45 y
       siguen en 0,45 después de tocar otro campo y guardar (también en Windows).
 
