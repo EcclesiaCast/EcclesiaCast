@@ -23,7 +23,8 @@
                 <ItemsControl Name="PartsList" ItemsSource="{Binding Parts}" Margin="12,6,12,6">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:BackupRestorePart">
-                            <CheckBox IsChecked="{Binding IsChecked}" IsEnabled="{Binding HasAny}" Margin="0,4"
+                            <!-- 3 and not WPF's 4: Avalonia's box is 2 px taller, and the rows go one under the other as in WPF. -->
+                            <CheckBox IsChecked="{Binding IsChecked}" IsEnabled="{Binding HasAny}" Margin="0,3"
                                       FontSize="13" VerticalContentAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="{Binding Title}" FontSize="13"/>
