@@ -43,7 +43,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   las mismas medidas y colores en el proyector, en LIVE, en la multivista y en la página de la
   transmisión, con su foto o su ícono, la etiqueta (la línea chica) y el código QR del enlace. Mientras
   hay una placa la letra de la diapositiva se esconde y vuelve al irse la placa, y el tamaño del
-  estilo agranda toda la placa desde su esquina. En la pestaña «Placas» están «Etiqueta» y «Enlace QR»
+  estilo agranda toda la placa desde su esquina (grande, un nombre largo pasa a otra línea en lugar
+  de salirse de la pantalla). En la pestaña «Placas» están «Etiqueta» y «Enlace QR»
   (sólo con los diseños que los dibujan), «Esta placa sólo en la transmisión» y «Todas sólo en la
   transmisión» (el proyector no la muestra), el ✏ para editar una guardada, «Limpiar», y ordenarlas
   arrastrando o con clic derecho → Subir / Bajar. «Diseñar…» tiene las opciones de los diseños:

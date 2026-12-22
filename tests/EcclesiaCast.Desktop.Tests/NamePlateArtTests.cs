@@ -101,6 +101,34 @@ public sealed class NamePlateArtTests
         Assert.Equal(1, size.ScaleX);
     }
 
+    public static TheoryData<NamePlateDesign> AllDesigns() => [.. Enum.GetValues<NamePlateDesign>()];
+
+    [AvaloniaTheory]
+    [MemberData(nameof(AllDesigns))]
+    public void At_the_biggest_size_a_long_name_wraps_and_the_plate_stays_on_the_screen(NamePlateDesign design)
+    {
+        // WPF scales the plate's layout: at 200 % it has half the room and its
+        // words wrap. A drawn scale must be given that room or it runs off the side.
+        foreach (var align in Enum.GetValues<NamePlateAlign>())
+        {
+            var style = NamePlateStyle.Presets.First(s => s.Design == design) with { Scale = 200, Align = align };
+            var plate = new NamePlate(
+                "Juan Pérez de la Santísima Trinidad y de todos los santos del cielo",
+                "Pastor de jóvenes, adolescentes, matrimonios y familias de la congregación",
+                StyleName: style.Name) { Style = style };
+            var view = Drawn(plate, out var drawing);
+            using var _ = drawing;
+
+            var layer = Named<Grid>(view, "NamePlateLayer");
+            var root = Named<Grid>(view, "RootCanvas");
+            var topLeft = layer.TranslatePoint(default, root)!.Value;
+            var bottomRight = layer.TranslatePoint(new Point(layer.Bounds.Width, layer.Bounds.Height), root)!.Value;
+            Assert.True(topLeft.X >= -0.5, $"{design} {align}: left edge at {topLeft.X}");
+            Assert.True(bottomRight.X <= 1920.5, $"{design} {align}: right edge at {bottomRight.X}");
+            Assert.True(bottomRight.X - topLeft.X > layer.Bounds.Width * 1.9, $"{design} {align}: not drawn at 200 %");
+        }
+    }
+
     [AvaloniaFact]
     public void The_label_of_the_plate_is_drawn_and_without_one_the_style_brings_its_own()
     {
@@ -197,7 +225,8 @@ public sealed class NamePlateArtTests
 
         var layer = Named<Grid>(view, "NamePlateLayer");
         Assert.Equal(HorizontalAlignment.Right, layer.HorizontalAlignment);
-        Assert.Equal(1920, layer.MaxWidth);
+        // As wide as the screen leaves it beside its margin (WPF: 1920, and the room there is).
+        Assert.Equal(1920 - 90, layer.MaxWidth);
         Assert.Equal(new Thickness(0, 0, 90, 100), layer.Margin);
     }
 

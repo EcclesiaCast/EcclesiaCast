@@ -131,7 +131,11 @@ public partial class SlideView
         NamePlateSize.ScaleX = NamePlateSize.ScaleY = scale;
         NamePlateLayer.RenderTransformOrigin = new RelativePoint(
             style.Align switch { NamePlateAlign.Center => 0.5, NamePlateAlign.Right => 1, _ => 0 }, 1, RelativeUnit.Relative);
-        NamePlateLayer.MaxWidth = art ? 1920 : 1800;
+        // WPF's layout scale lays the plate out in the room the screen has left
+        // divided by the size, so a big plate wraps its words instead of running
+        // off the screen; a drawn scale does not, so the room is given here.
+        var side = style.Align == NamePlateAlign.Center ? 0 : style.MarginSide;
+        NamePlateLayer.MaxWidth = Math.Min(art ? 1920 : 1800, Math.Max(1, CanvasWidth - side) / scale);
         NamePlateArtHost.IsVisible = art;
         NamePlateArtHost.Child = art ? NamePlateArt.Build(plate, style) : null;
         NamePlateCard.IsVisible = !art;
