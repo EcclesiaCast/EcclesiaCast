@@ -122,6 +122,83 @@ public sealed class CountdownWindowTests
     }
 
     [AvaloniaFact]
+    public void The_background_has_its_three_choices_and_the_stream_box_follows_the_place()
+    {
+        var (window, vm) = Open();
+        var current = window.FindControl<RadioButton>("BackdropCurrentChoice")!;
+        var logo = window.FindControl<RadioButton>("BackdropLogoChoice")!;
+        var stream = window.FindControl<CheckBox>("StreamBackdropBox")!;
+
+        Assert.True(current.IsChecked);
+        Assert.False(stream.IsEnabled);
+        Assert.Equal("Uno de la biblioteca", window.FindControl<TextBlock>("BackdropLibraryText")!.Text);
+        Assert.Equal("Fondo: el que esté puesto", window.FindControl<TextBlock>("PreviewBackdropNote")!.Text);
+
+        logo.IsChecked = true;
+        window.FindControl<RadioButton>("PlaceBothChoice")!.IsChecked = true;
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal(CountdownBackdrop.Logo, vm.Backdrop);
+        Assert.True(stream.IsEnabled);
+        Assert.Equal("Fondo: el logo", window.FindControl<TextBlock>("PreviewBackdropNote")!.Text);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void The_library_choice_shows_the_name_and_the_picture_behind_the_preview()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "ecclesiacast-cuenta-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        try
+        {
+            var path = Path.Combine(folder, "fondo.png");
+            using (var small = new Avalonia.Media.Imaging.RenderTargetBitmap(new Avalonia.PixelSize(16, 9)))
+                small.Save(path, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+            var media = new MediaItem { Id = 5, Name = "fondo", Type = MediaType.Image, Path = path };
+            var (window, vm) = Open(CountdownSettings.Default);
+            var picture = window.FindControl<Avalonia.Controls.Image>("PreviewBackdrop")!;
+            Assert.Null(picture.Source);
+
+            vm.BackdropMedia = media;
+            vm.Backdrop = CountdownBackdrop.Library;
+            for (var i = 0; i < 100 && picture.Source is null; i++)
+            {
+                Thread.Sleep(20);
+                Dispatcher.UIThread.RunJobs();
+            }
+
+            Assert.NotNull(picture.Source);
+            Assert.Equal("De la biblioteca: fondo", window.FindControl<TextBlock>("BackdropLibraryText")!.Text);
+            Assert.Equal(string.Empty, window.FindControl<TextBlock>("PreviewBackdropNote")!.Text);
+
+            // Back to the one on the screen: the picture goes.
+            vm.Backdrop = CountdownBackdrop.Current;
+            Dispatcher.UIThread.RunJobs();
+            Assert.Null(picture.Source);
+            window.Close();
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [AvaloniaFact]
+    public void Projecting_hands_over_the_background_and_the_stream_box()
+    {
+        var (window, vm) = Open();
+        window.FindControl<RadioButton>("BackdropLogoChoice")!.IsChecked = true;
+        window.FindControl<RadioButton>("PlaceStreamChoice")!.IsChecked = true;
+        Dispatcher.UIThread.RunJobs();
+        window.FindControl<CheckBox>("StreamBackdropBox")!.IsChecked = true;
+
+        DialogWindowTests.Press(window, "Proyectar");
+
+        Assert.Equal(CountdownBackdrop.Logo, vm.Choice!.Settings.Backdrop);
+        Assert.True(vm.Choice.Settings.StreamBackdrop);
+    }
+
+    [AvaloniaFact]
     public void Changing_without_restarting_is_offered_only_while_one_runs()
     {
         var (idle, _) = Open(running: false);

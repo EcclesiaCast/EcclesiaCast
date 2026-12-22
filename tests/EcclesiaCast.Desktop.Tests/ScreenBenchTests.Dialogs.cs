@@ -113,6 +113,18 @@ public sealed partial class ScreenBenchTests
             new CountdownSettings(10, "19:00", "La reunión empieza en", "¡Bienvenidos!"), true)),
             "cuenta-regresiva-en-marcha");
 
+    [AvaloniaFact]
+    public void A_running_countdown_with_the_logo_behind_and_black_at_zero_is_drawn() =>
+        DrawWindow(new CountdownWindow(new CountdownViewModel(
+            new CountdownSettings(5, "10:30", "Empezamos en", "¡Bienvenidos!")
+            {
+                Style = CountdownStyle.Presets.Single(s => s.Name == "Neón"),
+                Place = CountdownPlace.Both,
+                Backdrop = CountdownBackdrop.Logo,
+                StreamBackdrop = true,
+                EndAction = CountdownEndAction.Black,
+            }, true)), "cuenta-regresiva-logo-y-negro");
+
     [AvaloniaTheory]
     [InlineData("Moderno", "cuenta-regresiva-moderno")]
     [InlineData("Elegante", "cuenta-regresiva-elegante")]

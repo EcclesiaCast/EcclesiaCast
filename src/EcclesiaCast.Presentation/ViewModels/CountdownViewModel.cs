@@ -32,6 +32,12 @@ public sealed partial class CountdownViewModel : ObservableObject
         _colorPicker = colorPicker;
         _backgrounds = backgrounds ?? [];
         _place = settings.Place;
+        _backdropMedia = settings.BackdropMedia;
+        // «Uno de la biblioteca» only counts with the picture still there.
+        _backdrop = settings.Backdrop == CountdownBackdrop.Library && settings.BackdropMedia is null
+            ? CountdownBackdrop.Current
+            : settings.Backdrop;
+        _streamBackdrop = settings.StreamBackdrop;
         _endAction = settings.EndAction;
         _endMedia = settings.EndMedia;
         FontNames = fonts?.InstalledFamilies() ?? [];
@@ -116,6 +122,97 @@ public sealed partial class CountdownViewModel : ObservableObject
             if (value)
                 Place = CountdownPlace.Stream;
         }
+    }
+
+    // ── Fondo ────────────────────────────────────────────────────
+
+    /// <summary>What shows behind it on the main screen: what is on, the logo, or one of the library.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BackdropCurrent), nameof(BackdropLogo), nameof(BackdropLibrary), nameof(BackdropNote))]
+    private CountdownBackdrop _backdrop;
+
+    /// <summary>The picture or video of the library, for <see cref="CountdownBackdrop.Library"/>.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BackdropText))]
+    private MediaItem? _backdropMedia;
+
+    /// <summary>True when the stream gets the background too; false leaves it transparent over the camera.</summary>
+    [ObservableProperty]
+    private bool _streamBackdrop;
+
+    public bool BackdropCurrent
+    {
+        get => Backdrop == CountdownBackdrop.Current;
+        set
+        {
+            if (value)
+                Backdrop = CountdownBackdrop.Current;
+        }
+    }
+
+    public bool BackdropLogo
+    {
+        get => Backdrop == CountdownBackdrop.Logo;
+        set
+        {
+            if (value)
+                Backdrop = CountdownBackdrop.Logo;
+        }
+    }
+
+    public bool BackdropLibrary
+    {
+        get => Backdrop == CountdownBackdrop.Library;
+        set
+        {
+            if (value)
+                Backdrop = CountdownBackdrop.Library;
+        }
+    }
+
+    /// <summary>The text of the third choice: the name of the one chosen, once there is one.</summary>
+    public string BackdropText => BackdropMedia is null
+        ? Textos.Cuenta_Ventana_Fondo_Biblioteca
+        : string.Format(Textos.Cuenta_Ventana_Fondo_DeLaBiblioteca, BackdropMedia.Name);
+
+    /// <summary>What the corner of the preview says when the background cannot be drawn there.</summary>
+    public string BackdropNote => Backdrop switch
+    {
+        CountdownBackdrop.Logo => Textos.Cuenta_Ventana_Fondo_NotaLogo,
+        CountdownBackdrop.Library => string.Empty,
+        _ => Textos.Cuenta_Ventana_Fondo_NotaPuesto,
+    };
+
+    /// <summary>The box of the stream's background only means something when it goes to the stream.</summary>
+    public bool StreamBackdropEnabled => Place != CountdownPlace.Screen;
+
+    /// <summary>Raised when «Uno de la biblioteca» is chosen and there is none yet: the window opens the list.</summary>
+    public event EventHandler? ChooseBackdropRequested;
+
+    partial void OnBackdropChanged(CountdownBackdrop value)
+    {
+        if (value == CountdownBackdrop.Library && BackdropMedia is null)
+            ChooseBackdropRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    partial void OnPlaceChanged(CountdownPlace value) => OnPropertyChanged(nameof(StreamBackdropEnabled));
+
+    /// <summary>«Elegir…» of the background: the whole library by folder; the row clicked is the background.</summary>
+    public IReadOnlyList<MenuRow> BackdropMenu() =>
+        MediaMenu(_ => true, media =>
+        {
+            BackdropMedia = media;
+            Backdrop = CountdownBackdrop.Library;
+        });
+
+    /// <summary>
+    /// The menu closed without picking: «Uno de la biblioteca» with none chosen
+    /// goes back to the background that is on the screen.
+    /// </summary>
+    public void BackdropMenuClosed()
+    {
+        if (!_picked && BackdropMedia is null && Backdrop == CountdownBackdrop.Library)
+            Backdrop = CountdownBackdrop.Current;
     }
 
     // ── Al llegar a cero ─────────────────────────────────────────
@@ -353,6 +450,9 @@ public sealed partial class CountdownViewModel : ObservableObject
     {
         Style = Style.Normalized(),
         Place = Place,
+        Backdrop = Backdrop == CountdownBackdrop.Library && BackdropMedia is null ? CountdownBackdrop.Current : Backdrop,
+        BackdropMedia = BackdropMedia,
+        StreamBackdrop = StreamBackdrop,
         EndAction = EndAction,
         EndMedia = EndMedia,
         Minutes = int.TryParse((Minutes ?? "").Trim(), out var saved) && saved > 0 ? saved : 5,

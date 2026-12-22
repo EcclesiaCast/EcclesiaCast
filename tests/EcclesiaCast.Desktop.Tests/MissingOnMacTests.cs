@@ -19,8 +19,6 @@ public sealed class MissingOnMacTests
         // The Multivista is there since batch 28h, without the cell of OBS: its row keeps
         // another name until the stream is seen inside the program, which is this line.
         ["Transmision"] = "Multivista (público, escenario y OBS)…",
-        // The tip of «Abrir la ventana…» says what the whole window has: it stays until the window is complete (batch 28l).
-        ["Cuenta"] = "La ventana completa: vista previa, videos y fondos, letra y color",
         ["Placas"] = "Enlace QR",
     };
 

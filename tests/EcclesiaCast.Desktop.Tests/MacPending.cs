@@ -24,8 +24,6 @@ internal static class MacPending
         "Editar la placa", "Cargar esta placa arriba para cambiarla", "sólo OBS",
         // Las diapositivas: los sermones.
         "Agregar una diapositiva al final (en un sermón",
-        // La pestaña de la cuenta regresiva: la ayuda de su ventana (en Mac tiene menos). Los estilos ya están (28l).
-        "La ventana completa: vista previa, videos y fondos, letra y color",
         // El menú: la Multivista ya está, pero sin la celda de OBS (la Mac no tiene la página de
         // «/salida» adentro del programa), así que su fila se llama «Multivista (público y
         // escenario)…» y su ayuda no nombra OBS. Sale de acá cuando la transmisión se vea.

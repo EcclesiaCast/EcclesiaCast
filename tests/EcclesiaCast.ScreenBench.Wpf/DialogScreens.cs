@@ -75,6 +75,15 @@ internal static class DialogScreens
             {
                 Style = CountdownStyle.Presets.Single(s => s.Name == "Moderno"),
             }, isRunning: false, [])), 900);
+        yield return ("cuenta-regresiva-logo-y-negro", () => Take(new CountdownWindow(
+            new CountdownSettings(5, "10:30", "Empezamos en", "¡Bienvenidos!")
+            {
+                Style = CountdownStyle.Presets.Single(s => s.Name == "Neón"),
+                Place = CountdownPlace.Both,
+                Backdrop = CountdownBackdrop.Logo,
+                StreamBackdrop = true,
+                EndAction = CountdownEndAction.Black,
+            }, isRunning: true, [])), 900);
         yield return ("cuenta-regresiva-elegante", () => Take(new CountdownWindow(
             new CountdownSettings(5, "10:30", "Empezamos en", "¡Bienvenidos!")
             {

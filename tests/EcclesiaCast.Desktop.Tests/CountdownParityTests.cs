@@ -178,6 +178,32 @@ public sealed class CountdownParityTests
         Assert.DoesNotContain("ClockBox", keep, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void The_background_says_what_wpf_says_and_keeps_the_same_rules()
+    {
+        var xaml = Wpf("Views", "CountdownWindow.xaml");
+        var code = Wpf("Views", "CountdownWindow.xaml.cs");
+
+        foreach (var text in new[]
+                 {
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Fondo_Puesto,
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Fondo_Logo,
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Fondo_Biblioteca,
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Fondo_EnLaTransmision,
+                     EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Fondo_EnLaTransmisionAyuda,
+                 })
+            Assert.Contains(text, xaml, StringComparison.Ordinal);
+
+        Assert.Contains($"\"{EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Fondo_NotaLogo}\"", code, StringComparison.Ordinal);
+        Assert.Contains($"\"{EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Fondo_NotaPuesto}\"", code, StringComparison.Ordinal);
+        Assert.Contains("$\"" + EcclesiaCast.Presentation.Strings.Textos.Cuenta_Ventana_Fondo_DeLaBiblioteca.Replace("{0}", "{_backdropMedia.Name}") + "\"", code, StringComparison.Ordinal);
+        // One that is gone goes back to the screen; the box of the stream follows the place.
+        Assert.Contains("CountdownBackdrop.Library when _backdropMedia is not null => BackdropLibrary", code, StringComparison.Ordinal);
+        Assert.Contains("StreamBackdropBox.IsEnabled = Place != CountdownPlace.Screen", code, StringComparison.Ordinal);
+        // The same size of the picture of the preview's corner.
+        Assert.Contains("Margin=\"8,0,0,6\"", xaml, StringComparison.Ordinal);
+    }
+
     private static string N(double value) => value.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>The text from one mark to the next, so a number of another place cannot pass for it.</summary>

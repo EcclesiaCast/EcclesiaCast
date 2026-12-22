@@ -5,8 +5,10 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using Avalonia.Threading;
+using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Presentation.Strings;
@@ -53,8 +55,56 @@ public sealed partial class CountdownWindow : Window
         // «Poner un video» without one chosen yet opens the list of the library.
         _countdown.ChooseEndRequested += (_, _) => Dispatcher.UIThread.Post(() => ChooseEnd_Click(ChooseEndButton, new RoutedEventArgs()));
 
+        // «Uno de la biblioteca» without one chosen yet opens the list; the picture behind the preview follows the choice.
+        _countdown.ChooseBackdropRequested += (_, _) => Dispatcher.UIThread.Post(() => ChooseBackdrop_Click(ChooseBackdropButton, new RoutedEventArgs()));
+        _countdown.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(CountdownViewModel.Backdrop) or nameof(CountdownViewModel.BackdropMedia))
+                ShowBackdrop();
+        };
+        ShowBackdrop();
+
         // The preview's clock ticks four times a second while it is up: it stops with the window.
         Closed += (_, _) => Preview.Countdown = null;
+    }
+
+    // ── Fondo ────────────────────────────────────────────────────
+
+    private int _backdropVersion;
+
+    /// <summary>«Elegir…» of the background: the backgrounds of the library by folder.</summary>
+    private void ChooseBackdrop_Click(object? sender, RoutedEventArgs e) =>
+        OpenMediaMenu(ChooseBackdropButton, _countdown.BackdropMenu(), _countdown.BackdropMenuClosed);
+
+    /// <summary>The picture of the library behind the preview, when that is the choice (the corner says it otherwise).</summary>
+    private async void ShowBackdrop()
+    {
+        var version = ++_backdropVersion;
+        PreviewBackdrop.Source = null;
+        if (_countdown.Backdrop != CountdownBackdrop.Library || _countdown.BackdropMedia is not { } media)
+            return;
+
+        // An image is its own picture; a video has its thumbnail.
+        var path = media.Type == MediaType.Image ? media.Path : media.ThumbnailPath;
+        var picture = await Task.Run(() => LoadSmall(path));
+        if (version == _backdropVersion)
+            PreviewBackdrop.Source = picture;
+    }
+
+    private static Bitmap? LoadSmall(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+            return null;
+
+        try
+        {
+            using var stream = File.OpenRead(path);
+            return Bitmap.DecodeToWidth(stream, 480);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException)
+        {
+            return null;
+        }
     }
 
     // ── Al llegar a cero ─────────────────────────────────────────

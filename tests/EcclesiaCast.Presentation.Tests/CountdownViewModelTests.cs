@@ -417,6 +417,146 @@ public sealed class CountdownViewModelTests
         Assert.Equal(CountdownPlace.Screen, countdown.Place);
     }
 
+    // ── Fondo propio (28l) ───────────────────────────────────────
+
+    [Fact]
+    public void It_opens_with_the_background_saved_last_time()
+    {
+        var saved = CountdownSettings.Default with
+        {
+            Backdrop = CountdownBackdrop.Library,
+            BackdropMedia = Media(1, "olas", MediaType.Image),
+            StreamBackdrop = true,
+            Place = CountdownPlace.Both,
+        };
+
+        var countdown = new CountdownViewModel(saved, false);
+
+        Assert.True(countdown.BackdropLibrary);
+        Assert.False(countdown.BackdropCurrent);
+        Assert.Equal("De la biblioteca: olas", countdown.BackdropText);
+        Assert.True(countdown.StreamBackdrop);
+        Assert.True(countdown.StreamBackdropEnabled);
+        Assert.Equal(string.Empty, countdown.BackdropNote);
+    }
+
+    [Fact]
+    public void A_library_background_that_is_gone_goes_back_to_the_one_on_the_screen()
+    {
+        var saved = CountdownSettings.Default with { Backdrop = CountdownBackdrop.Library, BackdropMedia = null };
+
+        var countdown = new CountdownViewModel(saved, false);
+
+        Assert.True(countdown.BackdropCurrent);
+        Assert.Equal("Uno de la biblioteca", countdown.BackdropText);
+        Assert.Equal("Fondo: el que esté puesto", countdown.BackdropNote);
+    }
+
+    [Fact]
+    public void The_note_of_the_corner_says_the_logo_or_the_one_on_the_screen()
+    {
+        var countdown = New();
+        Assert.Equal("Fondo: el que esté puesto", countdown.BackdropNote);
+
+        countdown.BackdropLogo = true;
+        Assert.Equal("Fondo: el logo", countdown.BackdropNote);
+        Assert.False(countdown.BackdropCurrent);
+    }
+
+    [Fact]
+    public void The_stream_box_only_means_something_when_it_goes_to_the_stream()
+    {
+        var countdown = New();
+        Assert.False(countdown.StreamBackdropEnabled);
+
+        countdown.PlaceStream = true;
+        Assert.True(countdown.StreamBackdropEnabled);
+
+        countdown.PlaceBoth = true;
+        Assert.True(countdown.StreamBackdropEnabled);
+
+        countdown.PlaceScreen = true;
+        Assert.False(countdown.StreamBackdropEnabled);
+    }
+
+    [Fact]
+    public void Choosing_the_library_without_one_asks_for_the_list_and_a_row_picks_it()
+    {
+        var countdown = WithLibrary();
+        var asked = 0;
+        countdown.ChooseBackdropRequested += (_, _) => asked++;
+
+        countdown.BackdropLibrary = true;
+        Assert.Equal(1, asked);
+
+        var rows = countdown.BackdropMenu();
+        // Every folder, with pictures and videos.
+        Assert.Equal(["Fondos", "Anuncios", "(sin carpeta)"], rows.Select(r => r.Header));
+        rows[0].Rows![0].Click!();
+
+        Assert.Equal("olas", countdown.BackdropMedia!.Name);
+        Assert.True(countdown.BackdropLibrary);
+        Assert.Equal("De la biblioteca: olas", countdown.BackdropText);
+        // With one chosen, choosing the radio again does not ask.
+        countdown.BackdropCurrent = true;
+        countdown.BackdropLibrary = true;
+        Assert.Equal(1, asked);
+    }
+
+    [Fact]
+    public void Closing_the_list_without_choosing_goes_back_to_the_one_on_the_screen()
+    {
+        var countdown = WithLibrary();
+        countdown.BackdropLibrary = true;
+        _ = countdown.BackdropMenu();
+
+        countdown.BackdropMenuClosed();
+
+        Assert.True(countdown.BackdropCurrent);
+        Assert.Null(countdown.BackdropMedia);
+    }
+
+    [Fact]
+    public void Closing_the_list_after_choosing_keeps_the_choice()
+    {
+        var countdown = WithLibrary();
+        countdown.BackdropLibrary = true;
+        countdown.BackdropMenu()[0].Rows![1].Click!();
+
+        countdown.BackdropMenuClosed();
+
+        Assert.True(countdown.BackdropLibrary);
+        Assert.Equal("nubes", countdown.BackdropMedia!.Name);
+    }
+
+    [Fact]
+    public void The_background_and_the_stream_box_travel_with_what_is_remembered()
+    {
+        var countdown = WithLibrary();
+        countdown.PlaceBoth = true;
+        countdown.StreamBackdrop = true;
+        countdown.BackdropLibrary = true;
+        countdown.BackdropMenu()[0].Rows![0].Click!();
+
+        Assert.True(countdown.Start());
+
+        var settings = countdown.Choice!.Settings;
+        Assert.Equal(CountdownBackdrop.Library, settings.Backdrop);
+        Assert.Equal("olas", settings.BackdropMedia!.Name);
+        Assert.True(settings.StreamBackdrop);
+    }
+
+    [Fact]
+    public void A_library_choice_without_a_picture_is_remembered_as_the_one_on_the_screen()
+    {
+        var countdown = New();
+        countdown.BackdropLibrary = true;
+
+        Assert.True(countdown.Start());
+
+        Assert.Equal(CountdownBackdrop.Current, countdown.Choice!.Settings.Backdrop);
+    }
+
     [Fact]
     public void A_style_out_of_range_is_brought_back_before_it_is_used()
     {

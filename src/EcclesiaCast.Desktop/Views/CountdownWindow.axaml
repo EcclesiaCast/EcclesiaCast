@@ -133,9 +133,17 @@
                 <!-- Vista previa: la misma pantalla que dibuja la salida, con cinco minutos congelados -->
                 <Border Name="PreviewFrame" Height="248" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
                         Background="Black" ClipToBounds="True">
-                    <controls:AspectFitBox AspectRatio="1.7777" MaxBoxHeight="246" VerticalAlignment="Center">
-                        <controls:SlideView Name="Preview"/>
-                    </controls:AspectFitBox>
+                    <Grid>
+                        <controls:AspectFitBox AspectRatio="1.7777" MaxBoxHeight="246" VerticalAlignment="Center">
+                            <Grid>
+                                <!-- Lo que hay detrás, cuando es uno de la biblioteca -->
+                                <Image Name="PreviewBackdrop" Stretch="UniformToFill"/>
+                                <controls:SlideView Name="Preview"/>
+                            </Grid>
+                        </controls:AspectFitBox>
+                        <TextBlock Name="PreviewBackdropNote" Text="{Binding BackdropNote}" Foreground="{StaticResource MutedBrush}"
+                                   FontSize="11" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8,0,0,6"/>
+                    </Grid>
                 </Border>
 
                 <TextBlock Classes="section" Text="{t:T Cuenta.Ventana.EstilosListos}"/>
@@ -157,6 +165,25 @@
                             Click="ClockColor_Click" ToolTip.Tip="{t:T Cuenta.Ventana.ColorDelNumero}"
                             AutomationProperties.Name="{t:T Cuenta.Ventana.ColorDelNumero}"/>
                 </Grid>
+
+                <TextBlock Classes="section" Text="{t:T Cuenta.Ventana.Fondo}"/>
+                <RadioButton Name="BackdropCurrentChoice" GroupName="Fondo" IsChecked="{Binding BackdropCurrent}" Foreground="White"
+                             Content="{t:T Cuenta.Ventana.Fondo.Puesto}" Margin="0,0,0,6"/>
+                <RadioButton Name="BackdropLogoChoice" GroupName="Fondo" IsChecked="{Binding BackdropLogo}" Foreground="White"
+                             Content="{t:T Cuenta.Ventana.Fondo.Logo}" Margin="0,0,0,6"/>
+                <DockPanel>
+                    <Button Name="ChooseBackdropButton" DockPanel.Dock="Right" Content="{t:T Cuenta.Ventana.Elegir}"
+                            Theme="{StaticResource DarkButton}" Padding="12,4" Click="ChooseBackdrop_Click"
+                            ToolTip.Tip="{t:T Cuenta.Ventana.ElegirAyuda}"/>
+                    <RadioButton Name="BackdropLibraryChoice" GroupName="Fondo" IsChecked="{Binding BackdropLibrary}" Foreground="White">
+                        <TextBlock Name="BackdropLibraryText" Text="{Binding BackdropText}" Foreground="White"
+                                   TextTrimming="CharacterEllipsis" MaxWidth="330"/>
+                    </RadioButton>
+                </DockPanel>
+                <CheckBox Name="StreamBackdropBox" IsChecked="{Binding StreamBackdrop}" IsEnabled="{Binding StreamBackdropEnabled}"
+                          Content="{t:T Cuenta.Ventana.Fondo.EnLaTransmision}" Foreground="White" FontSize="13"
+                          Margin="0,8,0,0" VerticalContentAlignment="Center"
+                          ToolTip.Tip="{t:T Cuenta.Ventana.Fondo.EnLaTransmisionAyuda}"/>
             </StackPanel>
         </Grid>
 
