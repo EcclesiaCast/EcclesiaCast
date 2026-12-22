@@ -72,21 +72,93 @@ public sealed class SlideThumbnail : Border
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
-        // Drawn at once, so a grid made again does not show empty cards for an instant.
-        DrawSlide();
+        DrawNowOrQueue();
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property == SlideProperty || change.Property == BackdropProperty || change.Property == BackdropBrightnessProperty)
+        if (change.Property == SlideProperty || change.Property == BackdropProperty
+            || change.Property == BackdropBrightnessProperty || change.Property == IsVisibleProperty)
             QueueRender();
     }
 
-    /// <summary>One drawing per change, when the computer has nothing more urgent.</summary>
+    // ── Sin pestañeo, y sin trabar una lista larga ───────────────
+
+    /// <summary>What the cards drawn lately showed (bounded): a card made again with the same is drawn at once.</summary>
+    private static readonly HashSet<string> Drawn = [];
+
+    private static int _drawNowLeft;
+    private static bool _drawNowReset;
+
+    /// <summary>
+    /// As WPF's: after moving, duplicating or deleting a slide the grid is
+    /// made again and every card is new; one that shows exactly what a card
+    /// drawn before showed is drawn right away, so the grid does not blink.
+    /// Only a few each time (48), so a chapter of 150 verses opened again does
+    /// not hold the window up; the rest, and every new card, are drawn when
+    /// the computer is free, one after the other.
+    /// </summary>
+    private void DrawNowOrQueue()
+    {
+        if (!IsVisible || KeyOf(Slide, Backdrop, BackdropBrightness) is not { } key || !Drawn.Contains(key) || !TakeDrawNow())
+        {
+            QueueRender();
+            return;
+        }
+
+        DrawSlide();
+    }
+
+    private static bool TakeDrawNow()
+    {
+        if (!_drawNowReset)
+        {
+            _drawNowReset = true;
+            _drawNowLeft = 48;
+            Dispatcher.UIThread.Post(() => _drawNowReset = false, DispatcherPriority.Background);
+        }
+
+        if (_drawNowLeft <= 0)
+            return false;
+        _drawNowLeft--;
+        return true;
+    }
+
+    private static void Remember(string? key)
+    {
+        if (key is null)
+            return;
+        if (Drawn.Count > 3000)
+            Drawn.Clear();
+        Drawn.Add(key);
+    }
+
+    /// <summary>Everything that changes the drawing of a card, as text; null when it cannot be read.</summary>
+    private static string? KeyOf(SlideContent? slide, IImage? backdrop, double brightness)
+    {
+        if (slide is null)
+            return null;
+        try
+        {
+            // The picture by its identity: the same object is the same picture.
+            var picture = backdrop is null ? 0 : System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(backdrop);
+            return System.Text.Json.JsonSerializer.Serialize(slide) + "|" + picture + "|" + brightness;
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// One drawing per change, when the computer has nothing more urgent. A
+    /// hidden card (a page of a presentation shows its picture instead; a
+    /// card of the previous or next chapter, only its words) is not drawn at all.
+    /// </summary>
     private void QueueRender()
     {
-        if (_queued || !IsAttachedToVisualTree())
+        if (_queued || !IsAttachedToVisualTree() || !IsVisible)
             return;
 
         _queued = true;
@@ -109,6 +181,7 @@ public sealed class SlideThumbnail : Border
     {
         _canvas.Children.Clear();
         var slide = Slide;
+        Remember(KeyOf(slide, Backdrop, BackdropBrightness));
         var theme = slide?.Theme ?? SlideTheme.Fallback;
         var over = slide?.Override;
         var style = new SlideStyle(slide);

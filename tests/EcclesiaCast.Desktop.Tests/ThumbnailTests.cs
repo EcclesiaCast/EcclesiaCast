@@ -159,6 +159,66 @@ public sealed class ThumbnailTests
         Assert.InRange(b, 128 * (1 - MediaTabRule.VeilOpacity(-80)) - 3, 128 * (1 - MediaTabRule.VeilOpacity(-80)) + 3);
     }
 
+    /// <summary>
+    /// A song's own colour or gradient (tanda R) goes in the theme of its
+    /// slides (<c>ShownSongTheme</c>), in place of the theme's picture: the
+    /// card draws it, as WPF's does (review of 28k: the batch thought it missing).
+    /// </summary>
+    [AvaloniaFact]
+    public void A_songs_own_gradient_is_drawn_instead_of_the_themes_picture()
+    {
+        var theme = Theme();
+        theme.BackgroundImagePath = Path.Combine(AppContext.BaseDirectory, "no-such-picture.png");
+        var own = new BackgroundFill("#FF0000", "#0000FF", 0).Over(theme);
+        var card = Card(new SlideContent("Aleluya", Theme: own));
+        using var drawing = new SlideDrawing(card);
+
+        Assert.IsType<LinearGradientBrush>(card.Layers.Background);
+        Assert.Empty(card.Layers.Children.OfType<Image>());
+        // Red on the left, blue on the right, as on the screen.
+        var (lb, _, lr) = At(drawing, 4, 4);
+        var (rb, _, rr) = At(drawing, 470, 4);
+        Assert.True(lr > lb && rb > rr, $"left {lr},{lb} right {rr},{rb}");
+    }
+
+    /// <summary>
+    /// The cost of a long list (review of 28k): a hidden card (a page of a
+    /// presentation, a card of the next chapter) is not drawn; a new one is
+    /// drawn when the computer is free, not while the grid is being built;
+    /// one that shows what a card drawn before showed is drawn at once, so a
+    /// grid made again does not blink. As WPF's SlideThumbnail.
+    /// </summary>
+    [AvaloniaFact]
+    public void A_new_card_waits_for_a_free_moment_a_known_one_is_drawn_at_once_and_a_hidden_one_never()
+    {
+        var panel = new StackPanel();
+        var window = new Window { Width = 480, Height = 600, Content = panel };
+        window.Show();
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        var slide = new SlideContent("Una estrofa que ninguna tarjeta mostró " + Guid.NewGuid(), Theme: Theme());
+
+        var hidden = Card(slide);
+        hidden.IsVisible = false;
+        panel.Children.Add(hidden);
+        var fresh = Card(slide);
+        panel.Children.Add(fresh);
+        Assert.Empty(fresh.Layers.Children);
+
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.NotEmpty(fresh.Layers.Children);
+        Assert.Empty(hidden.Layers.Children);
+
+        var again = Card(slide);
+        panel.Children.Add(again);
+        Assert.NotEmpty(again.Layers.Children);
+
+        // Shown, the hidden one is drawn too.
+        hidden.IsVisible = true;
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.NotEmpty(hidden.Layers.Children);
+        window.Close();
+    }
+
     [AvaloniaFact]
     public void A_transparent_theme_without_a_picture_shows_the_checkerboard()
     {
