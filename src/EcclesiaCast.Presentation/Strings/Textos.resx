@@ -2010,7 +2010,7 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
     <value>Diseñador de sermones</value>
   </data>
   <data name="Falta.Disenador.Detalle" xml:space="preserve">
-    <value>Los formatos de diapositiva, el diseño del sermón y la galería de diseños ya están. Falta lo de los versículos de la Biblia: pedir un pasaje (por ahora el versículo se escribe a mano), la sección «Versículos» del diseñador y elegir entre el formato del sermón y el de la Biblia. En la lista de diapositivas del diseñador faltan Duplicar, Eliminar, arrastrar y copiar o pegar el formato.</value>
+    <value>Los formatos de diapositiva, el diseño del sermón y la galería de diseños ya están. Falta traer versículos de la Biblia a un sermón: en el diseñador, «Versículo» hace una diapositiva para escribirlo a mano, y en «➕ Diapositiva» de la ventana principal, con una Biblia instalada, avisa que todavía no está. También faltan la sección «Versículos» del diseñador y elegir entre el formato del sermón y el de la Biblia. En la lista de diapositivas del diseñador faltan Duplicar, Eliminar, arrastrar y copiar o pegar el formato.</value>
   </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>Transmisión (OBS y vMix)</value>
