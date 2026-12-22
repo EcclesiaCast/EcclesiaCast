@@ -160,6 +160,11 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
         </Style>
+        <!-- Los renglones de «Versículos» tan juntos como los de WPF -->
+        <Style Selector="ListBox#VersesList ListBoxItem">
+            <Setter Property="Padding" Value="5,1"/>
+            <Setter Property="MinHeight" Value="0"/>
+        </Style>
     </Window.Styles>
 
     <Grid Margin="14" ColumnDefinitions="180,12,*,12,310" RowDefinitions="*,Auto">
@@ -529,7 +534,10 @@
                                     <Button Name="ChangePassageButton" Classes="small" Theme="{StaticResource DarkButton}"
                                             Click="ChangePassage_Click"
                                             ToolTip.Tip="{t:T DisenoCancion.Versiculos.EditarAyuda}">
-                                        <TextBlock><Run Classes="sign" Text="✏"/><Run Text="{t:T DisenoCancion.Versiculos.Editar}"/></TextBlock>
+                                        <StackPanel Orientation="Horizontal">
+                                            <PathIcon Data="{StaticResource PencilSign}" Width="15" Height="11"/>
+                                            <TextBlock Text="{t:T DisenoCancion.Versiculos.Editar}"/>
+                                        </StackPanel>
                                     </Button>
                                     <Button Name="OneBeforeButton" Classes="small" Theme="{StaticResource DarkButton}"
                                             Margin="6,0,0,0" Click="OneBefore_Click"
