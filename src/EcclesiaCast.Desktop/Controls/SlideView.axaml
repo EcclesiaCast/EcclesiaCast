@@ -13,7 +13,9 @@
 
             <!-- Capa de texto -->
             <Grid x:Name="TextLayer" Margin="110,80">
-                <StackPanel x:Name="TextStack" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <!-- El cuadro y la barra de acento de un diseño de sermón abrazan la letra (como en WPF) -->
+                <Border x:Name="MainCard" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel x:Name="TextStack">
                     <!-- Como en WPF, cada elemento lleva un solo efecto: el
                          contenedor lleva la sombra y el texto el contorno. Las
                          franjas van detrás del texto y fuera de su sombra. -->
@@ -26,6 +28,8 @@
                                        TextWrapping="Wrap" TextAlignment="Center"/>
                         </Grid>
                     </Grid>
+                    <!-- La raya de acento debajo de la letra (diseños de sermón) -->
+                    <Rectangle x:Name="MainRule" IsVisible="False"/>
                     <!-- Segunda versión bíblica, cuando hay dos seleccionadas -->
                     <Grid x:Name="SecondaryTextHost" HorizontalAlignment="Center">
                         <Canvas x:Name="SecondaryBands" IsHitTestVisible="False"/>
@@ -38,6 +42,7 @@
                         </Grid>
                     </Grid>
                 </StackPanel>
+                </Border>
             </Grid>
 
             <!-- Cuadros de texto extra del diseño de esta diapositiva -->

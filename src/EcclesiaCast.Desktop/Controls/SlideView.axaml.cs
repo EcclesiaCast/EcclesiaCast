@@ -335,13 +335,14 @@ public partial class SlideView : UserControl
         ApplyBackgroundImage(theme.BackgroundImagePath);
         ApplyThemeBackdrop();
 
-        TextStack.HorizontalAlignment = style.AlignH switch
+        // The card holds the words: it takes their place on the screen (WPF's MainCard).
+        MainCard.HorizontalAlignment = style.AlignH switch
         {
             HAlign.Left => HorizontalAlignment.Left,
             HAlign.Right => HorizontalAlignment.Right,
             _ => HorizontalAlignment.Center,
         };
-        TextStack.VerticalAlignment = style.AlignV switch
+        MainCard.VerticalAlignment = style.AlignV switch
         {
             VAlign.Top => VerticalAlignment.Top,
             VAlign.Bottom => VerticalAlignment.Bottom,
@@ -484,6 +485,7 @@ public partial class SlideView : UserControl
         TextLayer.Margin = new Thickness(fit.Margin.Left, fit.Margin.Top, fit.Margin.Right, fit.Margin.Bottom);
         MainText.FontSize = fit.FontSize;
         SecondaryText.FontSize = style.SecondarySize(fit.FontSize);
+        DressMainCard(fit.FontSize, style.AlignH);
 
         MainText.LineHeight = style.LineSpacing is double spacing && spacing > 0
             ? fit.FontSize * spacing
@@ -524,6 +526,35 @@ public partial class SlideView : UserControl
         CaptionText.IsVisible = CurrentTheme.ShowCaption && hasCaption;
 
         UpdateBands();
+    }
+
+    /// <summary>
+    /// The card behind the main words and their accent stroke (a bar down
+    /// their side or a rule under them), from the slide's own design: what a
+    /// sermon design puts on its titles. Sized by the letter, as on the cards
+    /// of the grid. WPF's SlideView.DressMainCard (review of 28k: the Mac
+    /// screen drew neither, the cards did).
+    /// </summary>
+    private void DressMainCard(double fontSize, HAlign align)
+    {
+        var over = Slide?.Override;
+        var place = over?.BarPlace ?? BarPlace.None;
+        ThumbnailDecor.Dress(MainCard, over?.Fill, over?.Bar, place, fontSize);
+
+        if (place == BarPlace.Under && ThumbnailDecor.Brush(over?.Bar) is { } rule)
+        {
+            var model = ThumbnailDecor.Rule(rule, fontSize, align);
+            MainRule.Fill = rule;
+            MainRule.Width = model.Width;
+            MainRule.Height = model.Height;
+            MainRule.Margin = model.Margin;
+            MainRule.HorizontalAlignment = model.HorizontalAlignment;
+            MainRule.IsVisible = true;
+        }
+        else
+        {
+            MainRule.IsVisible = false;
+        }
     }
 
     private string? Transform(string? text) => SlideTextFit.ApplyCase(text, Style.Case);

@@ -247,6 +247,45 @@ public sealed class ThumbnailTests
         Assert.Equal(ThumbnailDecor.PaddingOf(words.FontSize, true, BarPlace.Left), border.Padding);
     }
 
+    /// <summary>
+    /// The screen dresses the words of a sermon as the card does (review of
+    /// 28k): WPF's SlideView puts the card and its bar on the output too, the
+    /// Mac drew them only on the cards of the grid.
+    /// </summary>
+    [AvaloniaTheory]
+    [InlineData(BarPlace.Left)]
+    [InlineData(BarPlace.Under)]
+    public void The_screen_draws_the_card_and_the_bar_of_a_sermon_as_the_card_does(BarPlace place)
+    {
+        var slide = new SlideContent("Amen", Theme: Theme(),
+            Override: new SlideOverride(Fill: "#FF336699", Bar: "#FFE8B931", BarPlace: place));
+        var view = new SlideView { AnimateTransitions = false, Slide = slide };
+        using var drawing = new SlideDrawing(view);
+
+        var card = view.FindControl<Border>("MainCard")!;
+        var words = view.FindControl<TextBlock>("MainText")!;
+        Assert.Equal(Color.Parse("#FF336699"), Assert.IsType<SolidColorBrush>(card.Background).Color);
+        var rule = view.FindControl<Rectangle>("MainRule")!;
+        if (place == BarPlace.Left)
+        {
+            Assert.Equal(new Thickness(ThumbnailDecor.StrokeOf(words.FontSize), 0, 0, 0), card.BorderThickness);
+            Assert.False(rule.IsVisible);
+        }
+        else
+        {
+            Assert.Equal(new Thickness(0), card.BorderThickness);
+            Assert.True(rule.IsVisible);
+            Assert.Equal(ThumbnailDecor.StrokeOf(words.FontSize), rule.Height);
+        }
+
+        // A slide without a design of its own: no card, no rule, as before.
+        view.Slide = new SlideContent("Amen", Theme: Theme());
+        drawing.Settle();
+        Assert.Null(card.Background);
+        Assert.Equal(new Thickness(0), card.Padding);
+        Assert.False(rule.IsVisible);
+    }
+
     [AvaloniaFact]
     public void The_rule_under_the_words_is_as_wide_and_thick_as_in_wpf()
     {
