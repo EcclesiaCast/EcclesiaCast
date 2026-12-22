@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Batch 28l review: three batches in a row a run of these tests hung once (the
+  test process spinning, its DLLs locked) and nobody could tell which test it
+  was. With this, a single test that takes longer than 10 minutes stops the run,
+  and the blame collector leaves a Sequence_*.xml in artifacts/TestResults/desktop
+  naming the tests that were running at the time. No dump: it would weigh gigabytes.
+-->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="blame" enabled="True">
+        <Configuration>
+          <CollectDumpOnTestSessionHang TestTimeout="10m" HangDumpType="none" />
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

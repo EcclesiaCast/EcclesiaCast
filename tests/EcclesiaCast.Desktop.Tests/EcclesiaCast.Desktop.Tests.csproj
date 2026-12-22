@@ -13,6 +13,9 @@
     <IsTestProject>true</IsTestProject>
     <!-- The pictures are read pixel by pixel. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- A test that hangs stops the run after 10 minutes and its name is written down (review of batch 28l). -->
+    <RunSettingsFilePath>$(MSBuildThisFileDirectory)desktop.runsettings</RunSettingsFilePath>
+    <VSTestResultsDirectory>$(MSBuildThisFileDirectory)..\..\artifacts\TestResults\desktop</VSTestResultsDirectory>
   </PropertyGroup>
 
   <ItemGroup>
