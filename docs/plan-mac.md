@@ -1844,6 +1844,12 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
   letras rotas (las «Ã» de `Textos.qps-ploc.resx` son el pseudo-idioma). `MissingOnMac` y
   `MacPending` dicen la verdad: de la cuenta no falta nada (la transmisión, que la muestra en OBS,
   sigue en «Qué falta» por lo suyo).
+- **Banco.** WPF: 120 pantallas, iguales byte a byte en tres corridas y a las de la tanda. Avalonia:
+  135 muestras; entre dos corridas completas y contra las de la tanda sólo cambia
+  `diapositivas-miniaturas`, a la vista igual (ya pasaba en la 28k: las tarjetas se completan
+  cuando la compu está libre). Ninguna muestra cambió por los arreglos de esta revisión.
+- **Corrida final:** build sin advertencias; Core 2432, Presentation 859, Desktop 961 (958 pasan y 3
+  salteadas), Ui 3, todo en verde en las dos corridas completas (11 y 10 minutos).
 - **Para lo que sigue:** placas nuevas, diseñador de canciones y sermones, copias de seguridad, la
   transmisión; y, cuando toque, miniaturas en los menús de la Mac y pasar la ventana de la cuenta de
   WPF a `CountdownViewModel`.
