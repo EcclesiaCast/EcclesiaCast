@@ -1,0 +1,249 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        xmlns:views="using:EcclesiaCast.Desktop.Views"
+        x:Class="EcclesiaCast.Desktop.Views.LookGalleryWindow"
+        Title="{t:T Galeria.Titulo}"
+        Width="1220" Height="780"
+        MinWidth="1000" MinHeight="620"
+        Background="{StaticResource BgBrush}">
+    <!-- La galería de diseños y temas (tanda 28n): copia de LookGalleryWindow.xaml de WPF,
+         en el mismo orden; lo que decide está en LookGalleryModel. WPF agrupa las tarjetas
+         con GroupStyle; acá los títulos de grupo son renglones de la misma lista. -->
+    <Window.Resources>
+        <SolidColorBrush x:Key="OnBrush" Color="#2E9E6A"/>
+
+        <!-- Una tarjeta de la galería: borde azul la elegida, fondo al pasar el mouse -->
+        <ControlTheme x:Key="CardItem" TargetType="ListBoxItem">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="6" Padding="5" BorderThickness="2"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            </Style>
+            <Style Selector="^:selected">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Style>
+            <!-- El título de un grupo: ocupa el renglón entero y no se elige -->
+            <Style Selector="^:disabled">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="Cursor" Value="Arrow"/>
+                <Setter Property="Margin" Value="0"/>
+            </Style>
+        </ControlTheme>
+
+        <!-- Una diapositiva de muestra, debajo de la vista previa grande -->
+        <ControlTheme x:Key="SampleButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="bd" CornerRadius="5" Padding="4" BorderThickness="2"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            </Style>
+            <Style Selector="^.focused">
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            </Style>
+        </ControlTheme>
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource FaintBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style Selector="ListBox#CardsList ListBoxItem">
+            <Setter Property="IsEnabled" Value="{ReflectionBinding IsCard}"/>
+            <Setter Property="AutomationProperties.Name" Value="{ReflectionBinding Name}"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="14" RowDefinitions="*,Auto" ColumnDefinitions="*,12,452">
+
+        <!-- ── La vista previa grande y las diapositivas de muestra ── -->
+        <Border Grid.Column="0" Theme="{StaticResource Panel}">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top">
+                    <TextBlock DockPanel.Dock="Right" Classes="hint" Margin="0,2,12,0" Text="{t:T Galeria.AsiSeVe}"/>
+                    <TextBlock Text="{t:T Galeria.VistaPrevia}" Theme="{StaticResource PanelTitle}"/>
+                </DockPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="14,10,14,12">
+                    <!-- El nombre y qué hace el que se está mirando -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Name="ShownName" FontSize="18" FontWeight="SemiBold" Foreground="White"
+                                   VerticalAlignment="Center"/>
+                        <Border Name="ShownOnBadge" Background="{StaticResource OnBrush}" CornerRadius="3"
+                                Padding="7,1" Margin="10,2,0,0" VerticalAlignment="Center" IsVisible="False">
+                            <TextBlock Text="{t:T Galeria.PuestoAhora}" FontSize="11" FontWeight="SemiBold" Foreground="White"/>
+                        </Border>
+                        <TextBlock Name="ShownHovering" Text="{t:T Galeria.SoloMirando}" FontSize="12"
+                                   Foreground="{StaticResource FaintBrush}" Margin="10,3,0,0"
+                                   VerticalAlignment="Center" IsVisible="False"/>
+                        <!-- Un diseño propio (tanda M): se renombra o se borra acá -->
+                        <StackPanel Name="OwnDesignButtons" Orientation="Horizontal" Margin="14,0,0,0"
+                                    VerticalAlignment="Center" IsVisible="False">
+                            <Button Theme="{StaticResource DarkButton}" Padding="10,3"
+                                    Click="RenameOwn_Click" ToolTip.Tip="{t:T Galeria.RenombrarAyuda}"
+                                    AutomationProperties.Name="{t:T Galeria.Renombrar}">
+                                <TextBlock><Run Classes="sign" Text="✎"/><Run Text=" "/><Run Text="{t:T Galeria.Renombrar}"/></TextBlock>
+                            </Button>
+                            <Button Theme="{StaticResource DarkButton}" Padding="10,3" Margin="6,0,0,0"
+                                    Click="DeleteOwn_Click"
+                                    ToolTip.Tip="{t:T Galeria.BorrarAyuda}"
+                                    AutomationProperties.Name="{t:T Galeria.Borrar}">
+                                <StackPanel Orientation="Horizontal">
+                                    <PathIcon Data="{StaticResource TrashSign}" Width="11" Height="11" Margin="0,0,5,0"/>
+                                    <TextBlock Text="{t:T Galeria.Borrar}"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Name="ShownDescription" FontSize="12.5" Foreground="{StaticResource MutedBrush}"
+                               TextWrapping="Wrap" Margin="0,3,0,0"/>
+
+                    <TextBlock Name="SamplesHint" Classes="hint" Margin="0,14,0,6"/>
+                    <ItemsControl Name="SamplesList" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1" Columns="4"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="views:LookGallerySample">
+                                <Button Theme="{StaticResource SampleButton}" Click="Sample_Click"
+                                        Classes.focused="{Binding IsFocused}"
+                                        ToolTip.Tip="{t:T Galeria.VerlaGrande}"
+                                        AutomationProperties.Name="{Binding Label}">
+                                    <StackPanel>
+                                        <controls:AspectFitBox AspectRatio="1.7777777" MaxBoxHeight="160">
+                                            <Border CornerRadius="3" ClipToBounds="True">
+                                                <controls:SlideThumbnail Slide="{Binding Preview}" Backdrop="{Binding Backdrop}"
+                                                                         IsHitTestVisible="False"/>
+                                            </Border>
+                                        </controls:AspectFitBox>
+                                        <TextBlock Text="{Binding Label}" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                                                   TextTrimming="CharacterEllipsis" Margin="1,4,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
+                    <Grid ClipToBounds="True">
+                        <!-- Sin fondo propio, lo que no tiene fondo se ve a cuadros, como en Temas -->
+                        <Border Background="{StaticResource CheckerBrush}"/>
+                        <Image Name="BigBackdrop" Stretch="UniformToFill"/>
+                        <controls:SlideView Name="BigView" IsHitTestVisible="False" AnimateTransitions="False"/>
+                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
+                    </Grid>
+                </controls:AspectFitBox>
+            </DockPanel>
+        </Border>
+
+        <!-- ── La galería ── -->
+        <Border Grid.Column="2" Theme="{StaticResource Panel}">
+            <DockPanel>
+                <TextBlock Name="CardsTitle" DockPanel.Dock="Top" Theme="{StaticResource PanelTitle}"/>
+                <TextBlock Name="CardsHint" DockPanel.Dock="Top" Classes="hint" Margin="12,-4,12,8"/>
+                <ListBox Name="CardsList" Background="Transparent" BorderThickness="0" Padding="8,0,0,0"
+                         ItemContainerTheme="{StaticResource CardItem}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         AutomationProperties.Name="{t:T Galeria.Lista}">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="views:LookGalleryCard">
+                            <Panel>
+                                <!-- El título de un grupo -->
+                                <TextBlock Text="{Binding Header}" FontSize="11" FontWeight="SemiBold" Width="420"
+                                           Foreground="{StaticResource MutedBrush}" Margin="4,8,0,6"
+                                           IsVisible="{Binding !IsCard}"/>
+                                <!-- Una tarjeta -->
+                                <StackPanel Width="186" IsVisible="{Binding IsCard}"
+                                            ToolTip.Tip="{Binding Description}">
+                                    <Grid Height="104.6">
+                                        <Border CornerRadius="3" ClipToBounds="True">
+                                            <controls:SlideThumbnail Slide="{Binding Preview}" Backdrop="{Binding Backdrop}"
+                                                                     IsHitTestVisible="False"/>
+                                        </Border>
+                                        <Border Background="{StaticResource OnBrush}" CornerRadius="3" Padding="6,1"
+                                                Margin="5" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                                IsVisible="{Binding IsOn}">
+                                            <TextBlock Text="{t:T Galeria.Puesto}" FontSize="10.5" FontWeight="SemiBold" Foreground="White"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Text="{Binding Name}" FontSize="12.5" Foreground="White"
+                                               TextTrimming="CharacterEllipsis" Margin="2,6,0,0"/>
+                                    <TextBlock Text="{Binding Note}" FontSize="10.5" Foreground="{StaticResource MutedBrush}"
+                                               TextTrimming="CharacterEllipsis" Margin="2,1,0,0"
+                                               IsVisible="{Binding HasNote}"/>
+                                </StackPanel>
+                            </Panel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- ── Barra de abajo ── -->
+        <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Name="ApplyButton" Theme="{StaticResource AccentButton}" Padding="22,8" IsDefault="True"
+                        Click="Apply_Click">
+                    <TextBlock Name="ApplyText"/>
+                </Button>
+                <Button Content="{t:T Galeria.Cancelar}" Theme="{StaticResource DarkButton}" Padding="22,8" Margin="8,0,0,0"
+                        IsCancel="True" Click="Cancel_Click"
+                        ToolTip.Tip="{t:T Galeria.CancelarAyuda}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Button Name="RetouchButton" Theme="{StaticResource DarkButton}" Padding="14,8" Click="Retouch_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <PathIcon Data="{StaticResource PencilSign}" Width="12" Height="12" Margin="0,0,6,0"/>
+                        <TextBlock Name="RetouchText" Text="{t:T Galeria.RetocarLetra}"/>
+                    </StackPanel>
+                </Button>
+                <CheckBox Name="WithoutBackgroundCheck" Content="{t:T Galeria.SinFondo}" Foreground="White" FontSize="12"
+                          VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="14,0,0,0"
+                          ToolTip.Tip="{t:T Galeria.SinFondoAyuda}"/>
+                <TextBlock Name="ApplyNote" Classes="hint" Margin="14,0,14,0" MaxWidth="360"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

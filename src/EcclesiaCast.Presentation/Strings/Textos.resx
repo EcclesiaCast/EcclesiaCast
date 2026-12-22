@@ -2590,6 +2590,132 @@ Si los tenés en otra carpeta o en un pendrive, elegila y EcclesiaCast los busca
   <data name="Diapositivas.NuevaAyuda" xml:space="preserve">
     <value>Agregar una diapositiva al final (en un sermón, eligiendo el formato). Para ponerla en otro lugar: clic derecho sobre una diapositiva → «Nueva diapositiva después de esta».</value>
   </data>
+  <data name="Galeria.Titulo" xml:space="preserve">
+    <value>Diseño</value>
+  </data>
+  <data name="Galeria.Disenos" xml:space="preserve">
+    <value>DISEÑOS</value>
+  </data>
+  <data name="Galeria.TemasYPlantillas" xml:space="preserve">
+    <value>TEMAS Y PLANTILLAS</value>
+  </data>
+  <data name="Galeria.PasaElMouse" xml:space="preserve">
+    <value>Pasá el mouse para verlo grande; un clic lo elige y doble clic lo usa.</value>
+  </data>
+  <data name="Galeria.OtrasSermon" xml:space="preserve">
+    <value>Otras diapositivas del sermón con el mismo diseño: clic en una para verla grande y en todas las tarjetas.</value>
+  </data>
+  <data name="Galeria.OtrasCancion" xml:space="preserve">
+    <value>Otras partes de la canción con el mismo tema: clic en una para verla grande y en todas las tarjetas.</value>
+  </data>
+  <data name="Galeria.RetocarDiseno" xml:space="preserve">
+    <value>Retocar el diseño…</value>
+  </data>
+  <data name="Galeria.RetocarLetra" xml:space="preserve">
+    <value>Retocar letra, colores y fondo…</value>
+  </data>
+  <data name="Galeria.RetocarDisenoAyuda" xml:space="preserve">
+    <value>Pone el diseño elegido y abre el editor del diseño del sermón: el título, los puntos y el versículo, uno por uno</value>
+  </data>
+  <data name="Galeria.RetocarLetraAyuda" xml:space="preserve">
+    <value>Pone el elegido y abre el editor de temas sobre el tema de la canción, para cambiar la letra, los colores o el fondo</value>
+  </data>
+  <data name="Galeria.Ejemplo" xml:space="preserve">
+    <value>{0} (ejemplo)</value>
+    <comment>A slide of example under the big preview; {0} is its kind («Título»).</comment>
+  </data>
+  <data name="Galeria.ComoEstaba" xml:space="preserve">
+    <value>Como estaba</value>
+  </data>
+  <data name="Galeria.YaEstaPuesto" xml:space="preserve">
+    <value>Ya está puesto</value>
+  </data>
+  <data name="Galeria.Usar" xml:space="preserve">
+    <value>Usar «{0}»</value>
+  </data>
+  <data name="Galeria.EsElQueTiene" xml:space="preserve">
+    <value>Es el que tiene ahora. Elegí otro a la derecha, o «Retocar» para cambiar la letra, los colores o el fondo.</value>
+  </data>
+  <data name="Galeria.SeVeEnElEditor" xml:space="preserve">
+    <value>Se ve enseguida en el editor y queda al tocar «Guardar».</value>
+  </data>
+  <data name="Galeria.Pasa.TemaPrincipal" xml:space="preserve">
+    <value>La canción vuelve a seguir el tema principal.</value>
+  </data>
+  <data name="Galeria.Pasa.Tema" xml:space="preserve">
+    <value>La canción usa ese tema y sigue sus cambios.</value>
+  </data>
+  <data name="Galeria.Pasa.Plantilla" xml:space="preserve">
+    <value>Pasa a ser el tema propio de la canción; el tema principal no cambia.</value>
+  </data>
+  <data name="Galeria.Pasa.Diseno" xml:space="preserve">
+    <value>Se guarda enseguida: cambian los colores y la letra, lo escrito no se toca.</value>
+  </data>
+  <data name="Galeria.Pasa.ComoEstaba" xml:space="preserve">
+    <value>Vuelve a como estaba.</value>
+  </data>
+  <data name="Galeria.RenombrarTitulo" xml:space="preserve">
+    <value>Renombrar el diseño</value>
+  </data>
+  <data name="Galeria.NombreNuevo" xml:space="preserve">
+    <value>Nombre nuevo del diseño:</value>
+  </data>
+  <data name="Galeria.NombreTomado" xml:space="preserve">
+    <value>Ya tenés un diseño que se llama «{0}». Elegí otro nombre.</value>
+  </data>
+  <data name="Galeria.BorrarTitulo" xml:space="preserve">
+    <value>Borrar el diseño</value>
+  </data>
+  <data name="Galeria.BorrarPregunta" xml:space="preserve">
+    <value>¿Borrar el diseño «{0}» de la galería?
+
+Los sermones que ya lo tienen puesto lo conservan.</value>
+  </data>
+  <data name="Galeria.Borrar" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="Galeria.AsiSeVe" xml:space="preserve">
+    <value>Así se va a ver en la pantalla</value>
+  </data>
+  <data name="Galeria.VistaPrevia" xml:space="preserve">
+    <value>VISTA PREVIA</value>
+  </data>
+  <data name="Galeria.PuestoAhora" xml:space="preserve">
+    <value>✓ Puesto ahora</value>
+  </data>
+  <data name="Galeria.SoloMirando" xml:space="preserve">
+    <value>· sólo mirando: clic para elegirlo</value>
+  </data>
+  <data name="Galeria.Renombrar" xml:space="preserve">
+    <value>Renombrar…</value>
+  </data>
+  <data name="Galeria.RenombrarAyuda" xml:space="preserve">
+    <value>Cambia el nombre de este diseño tuyo</value>
+  </data>
+  <data name="Galeria.BorrarAyuda" xml:space="preserve">
+    <value>Lo saca de la galería; los sermones que ya lo tienen no cambian</value>
+  </data>
+  <data name="Galeria.VerlaGrande" xml:space="preserve">
+    <value>Verla grande, y en todas las tarjetas</value>
+  </data>
+  <data name="Galeria.Puesto" xml:space="preserve">
+    <value>✓ Puesto</value>
+  </data>
+  <data name="Galeria.Lista" xml:space="preserve">
+    <value>Diseños</value>
+  </data>
+  <data name="Galeria.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Galeria.CancelarAyuda" xml:space="preserve">
+    <value>Cierra sin cambiar nada</value>
+  </data>
+  <data name="Galeria.SinFondo" xml:space="preserve">
+    <value>Sin fondo</value>
+  </data>
+  <data name="Galeria.SinFondoAyuda" xml:space="preserve">
+    <value>Todos los diseños sin su fondo, para usarlos sobre la cámara o un video</value>
+  </data>
   <data name="DisenoSermon.Titulo" xml:space="preserve">
     <value>Diseño del sermón</value>
   </data>

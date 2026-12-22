@@ -35,6 +35,33 @@ internal static class DesignerScreens
         yield return ("disenador-sermon", Sermon, 1320);
         yield return ("salida-sermon-formatos", SermonFormats, SermonFormatsWidth);
         yield return ("diseno-sermon", SermonDesign, 1260);
+        yield return ("galeria-disenos", Gallery, 1220);
+    }
+
+    private static FrameworkElement Gallery()
+    {
+        var window = new LookGalleryWindow(DesignerSamples.GalleryRequest());
+        var content = LibraryScreens.Take(window, 780 - TitleBar);
+
+        // The cards and the slides drawn now: the bench never runs the dispatcher they wait for.
+        content.Measure(new Size(1220, 780 - TitleBar));
+        content.Arrange(new Rect(0, 0, 1220, 780 - TitleBar));
+        foreach (var thumb in Descendants<EcclesiaCast.App.Controls.SlideThumbnail>(content))
+            thumb.DrawNow();
+        content.UpdateLayout();
+        return content;
+    }
+
+    private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
+    {
+        for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+            if (child is T found)
+                yield return found;
+            foreach (var inner in Descendants<T>(child))
+                yield return inner;
+        }
     }
 
     private static FrameworkElement SermonDesign()

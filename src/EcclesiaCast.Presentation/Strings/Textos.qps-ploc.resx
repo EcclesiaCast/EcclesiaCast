@@ -2177,6 +2177,131 @@
   <data name="Diapositivas.NuevaAyuda" xml:space="preserve">
     <value>[Ãĝŕëĝãŕ üñã đïãpõšïţïvã ãľ fïñãľ (ëñ üñ šëŕmóñ, ëľïĝïëñđõ ëľ fõŕmãţõ). Pãŕã põñëŕľã ëñ õţŕõ ľüĝãŕ: çľïç đëŕëçĥõ šõƀŕë üñã đïãpõšïţïvã → «Ñüëvã đïãpõšïţïvã đëšpüéš đë ëšţã». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Galeria.Titulo" xml:space="preserve">
+    <value>[Đïšëñõ ~~]</value>
+  </data>
+  <data name="Galeria.Disenos" xml:space="preserve">
+    <value>[ĐÏŠËÑÕŠ ~~~]</value>
+  </data>
+  <data name="Galeria.TemasYPlantillas" xml:space="preserve">
+    <value>[ŢËMÃŠ Ý PĽÃÑŢÏĽĽÃŠ ~~~~~~]</value>
+  </data>
+  <data name="Galeria.PasaElMouse" xml:space="preserve">
+    <value>[Pãšá ëľ mõüšë pãŕã vëŕľõ ĝŕãñđë; üñ çľïç ľõ ëľïĝë ý đõƀľë çľïç ľõ üšã. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.OtrasSermon" xml:space="preserve">
+    <value>[Õţŕãš đïãpõšïţïvãš đëľ šëŕmóñ çõñ ëľ mïšmõ đïšëñõ: çľïç ëñ üñã pãŕã vëŕľã ĝŕãñđë ý ëñ ţõđãš ľãš ţãŕjëţãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.OtrasCancion" xml:space="preserve">
+    <value>[Õţŕãš pãŕţëš đë ľã çãñçïóñ çõñ ëľ mïšmõ ţëmã: çľïç ëñ üñã pãŕã vëŕľã ĝŕãñđë ý ëñ ţõđãš ľãš ţãŕjëţãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.RetocarDiseno" xml:space="preserve">
+    <value>[Ŕëţõçãŕ ëľ đïšëñõ… ~~~~~~]</value>
+  </data>
+  <data name="Galeria.RetocarLetra" xml:space="preserve">
+    <value>[Ŕëţõçãŕ ľëţŕã, çõľõŕëš ý fõñđõ… ~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.RetocarDisenoAyuda" xml:space="preserve">
+    <value>[Põñë ëľ đïšëñõ ëľëĝïđõ ý ãƀŕë ëľ ëđïţõŕ đëľ đïšëñõ đëľ šëŕmóñ: ëľ ţíţüľõ, ľõš püñţõš ý ëľ vëŕšíçüľõ, üñõ põŕ üñõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.RetocarLetraAyuda" xml:space="preserve">
+    <value>[Põñë ëľ ëľëĝïđõ ý ãƀŕë ëľ ëđïţõŕ đë ţëmãš šõƀŕë ëľ ţëmã đë ľã çãñçïóñ, pãŕã çãmƀïãŕ ľã ľëţŕã, ľõš çõľõŕëš õ ëľ fõñđõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.Ejemplo" xml:space="preserve">
+    <value>[{0} (ëjëmpľõ) ~~~~]</value>
+  </data>
+  <data name="Galeria.ComoEstaba" xml:space="preserve">
+    <value>[Çõmõ ëšţãƀã ~~~~]</value>
+  </data>
+  <data name="Galeria.YaEstaPuesto" xml:space="preserve">
+    <value>[Ýã ëšţá püëšţõ ~~~~~]</value>
+  </data>
+  <data name="Galeria.Usar" xml:space="preserve">
+    <value>[Üšãŕ «{0}» ~~~]</value>
+  </data>
+  <data name="Galeria.EsElQueTiene" xml:space="preserve">
+    <value>[Ëš ëľ qüë ţïëñë ãĥõŕã. Ëľëĝí õţŕõ ã ľã đëŕëçĥã, õ «Ŕëţõçãŕ» pãŕã çãmƀïãŕ ľã ľëţŕã, ľõš çõľõŕëš õ ëľ fõñđõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.SeVeEnElEditor" xml:space="preserve">
+    <value>[Šë vë ëñšëĝüïđã ëñ ëľ ëđïţõŕ ý qüëđã ãľ ţõçãŕ «Ĝüãŕđãŕ». ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.Pasa.TemaPrincipal" xml:space="preserve">
+    <value>[Ľã çãñçïóñ vüëľvë ã šëĝüïŕ ëľ ţëmã pŕïñçïpãľ. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.Pasa.Tema" xml:space="preserve">
+    <value>[Ľã çãñçïóñ üšã ëšë ţëmã ý šïĝüë šüš çãmƀïõš. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.Pasa.Plantilla" xml:space="preserve">
+    <value>[Pãšã ã šëŕ ëľ ţëmã pŕõpïõ đë ľã çãñçïóñ; ëľ ţëmã pŕïñçïpãľ ñõ çãmƀïã. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.Pasa.Diseno" xml:space="preserve">
+    <value>[Šë ĝüãŕđã ëñšëĝüïđã: çãmƀïãñ ľõš çõľõŕëš ý ľã ľëţŕã, ľõ ëšçŕïţõ ñõ šë ţõçã. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.Pasa.ComoEstaba" xml:space="preserve">
+    <value>[Vüëľvë ã çõmõ ëšţãƀã. ~~~~~~~]</value>
+  </data>
+  <data name="Galeria.RenombrarTitulo" xml:space="preserve">
+    <value>[Ŕëñõmƀŕãŕ ëľ đïšëñõ ~~~~~~]</value>
+  </data>
+  <data name="Galeria.NombreNuevo" xml:space="preserve">
+    <value>[Ñõmƀŕë ñüëvõ đëľ đïšëñõ: ~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.NombreTomado" xml:space="preserve">
+    <value>[Ýã ţëñéš üñ đïšëñõ qüë šë ľľãmã «{0}». Ëľëĝí õţŕõ ñõmƀŕë. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.BorrarTitulo" xml:space="preserve">
+    <value>[Ɓõŕŕãŕ ëľ đïšëñõ ~~~~~]</value>
+  </data>
+  <data name="Galeria.BorrarPregunta" xml:space="preserve">
+    <value>[¿Ɓõŕŕãŕ ëľ đïšëñõ «{0}» đë ľã ĝãľëŕíã?
+
+Ľõš šëŕmõñëš qüë ýã ľõ ţïëñëñ püëšţõ ľõ çõñšëŕvãñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.Borrar" xml:space="preserve">
+    <value>[Ɓõŕŕãŕ ~~]</value>
+  </data>
+  <data name="Galeria.AsiSeVe" xml:space="preserve">
+    <value>[Ãší šë vã ã vëŕ ëñ ľã pãñţãľľã ~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.VistaPrevia" xml:space="preserve">
+    <value>[VÏŠŢÃ PŔËVÏÃ ~~~~]</value>
+  </data>
+  <data name="Galeria.PuestoAhora" xml:space="preserve">
+    <value>[✓ Püëšţõ ãĥõŕã ~~~~~]</value>
+  </data>
+  <data name="Galeria.SoloMirando" xml:space="preserve">
+    <value>[· šóľõ mïŕãñđõ: çľïç pãŕã ëľëĝïŕľõ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.Renombrar" xml:space="preserve">
+    <value>[Ŕëñõmƀŕãŕ… ~~~]</value>
+  </data>
+  <data name="Galeria.RenombrarAyuda" xml:space="preserve">
+    <value>[Çãmƀïã ëľ ñõmƀŕë đë ëšţë đïšëñõ ţüýõ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.BorrarAyuda" xml:space="preserve">
+    <value>[Ľõ šãçã đë ľã ĝãľëŕíã; ľõš šëŕmõñëš qüë ýã ľõ ţïëñëñ ñõ çãmƀïãñ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.VerlaGrande" xml:space="preserve">
+    <value>[Vëŕľã ĝŕãñđë, ý ëñ ţõđãš ľãš ţãŕjëţãš ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Galeria.Puesto" xml:space="preserve">
+    <value>[✓ Püëšţõ ~~~]</value>
+  </data>
+  <data name="Galeria.Lista" xml:space="preserve">
+    <value>[Đïšëñõš ~~~]</value>
+  </data>
+  <data name="Galeria.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="Galeria.CancelarAyuda" xml:space="preserve">
+    <value>[Çïëŕŕã šïñ çãmƀïãŕ ñãđã ~~~~~~~]</value>
+  </data>
+  <data name="Galeria.SinFondo" xml:space="preserve">
+    <value>[Šïñ fõñđõ ~~~]</value>
+  </data>
+  <data name="Galeria.SinFondoAyuda" xml:space="preserve">
+    <value>[Ţõđõš ľõš đïšëñõš šïñ šü fõñđõ, pãŕã üšãŕľõš šõƀŕë ľã çámãŕã õ üñ vïđëõ ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="DisenoSermon.Titulo" xml:space="preserve">
     <value>[Đïšëñõ đëľ šëŕmóñ ~~~~~~]</value>
   </data>

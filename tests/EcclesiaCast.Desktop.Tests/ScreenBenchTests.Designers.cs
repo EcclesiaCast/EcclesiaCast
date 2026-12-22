@@ -78,6 +78,11 @@ public sealed partial class ScreenBenchTests
         Assert.Equal(1260, DrawWindow(window, "diseno-sermon", 800 - 39).Width);
     }
 
+    /// <summary>Tanda 28n: the gallery of designs over the sample sermon (as the WPF bench).</summary>
+    [AvaloniaFact]
+    public void The_gallery_of_looks_is_drawn() =>
+        Assert.Equal(1220, DrawWindow(new LookGalleryWindow(DesignerSamples.GalleryRequest()), "galeria-disenos", 780 - 39).Width);
+
     [AvaloniaFact]
     public void The_stage_designer_is_drawn() =>
         Assert.Equal(1400, DrawWindow(StageDesignerSample.Make().Window, "disenador-escenario", 820 - 39).Width);

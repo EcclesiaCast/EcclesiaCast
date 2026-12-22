@@ -8,9 +8,10 @@ namespace EcclesiaCast.Desktop.Services;
 
 /// <summary>
 /// The song designer behind <see cref="ISongDesigner"/>, as the WPF one: true
-/// when the operator saved. The sermons' parts of 1.6.x (choosing a design
-/// from the editor, the gallery of looks, the sermon design editor) are not
-/// on the Mac yet.
+/// when the operator saved. Since tanda 28n it also has the sermons' parts of
+/// 1.6.x: the formats, the look from the editor, the gallery of looks and the
+/// sermon design editor (the verses of the Bible inside the editor are not
+/// on the Mac yet).
 /// </summary>
 public sealed class AvaloniaSongDesigner(IColorPicker colorPicker, IFontCatalog fonts) : ISongDesigner
 {
@@ -21,10 +22,12 @@ public sealed class AvaloniaSongDesigner(IColorPicker colorPicker, IFontCatalog 
         return viewModel.Saved;
     }
 
+    /// <summary>The gallery of looks (tanda 28n), as WPF's, over whichever window asked.</summary>
     public LookGalleryAnswer? ChooseLook(LookGalleryRequest request)
     {
-        Notice.Show(NotOnMacYet.Message);
-        return null;
+        var window = new LookGalleryWindow(request);
+        Modal.Run(window);
+        return window.Answer;
     }
 
     /// <summary>The sermon design editor (tanda 28n), as WPF's: the design as it was left, or null if cancelled.</summary>

@@ -116,6 +116,33 @@ internal static class DesignerSamples
         };
     }
 
+    /// <summary>
+    /// The gallery of designs over <see cref="Sermon"/>, as the main window
+    /// asks for it: the ready designs and one of the church's own, the one
+    /// it wears marked, and its slides of each kind (tanda 28n).
+    /// </summary>
+    public static LookGalleryRequest GalleryRequest()
+    {
+        var sermon = Sermon();
+        var theme = SermonTheme();
+        var labels = sermon.Sections.Select(s => (string?)s.Label).ToList();
+        var picked = LookSamples.Pick(labels, 0, sermon: true);
+        var slides = picked
+            .Select(i => new GallerySlide(sermon.Sections[i].Label,
+                new SlideContent(sermon.Sections[i].Text, Theme: theme, Override: sermon.Sections[i].GetOverride()),
+                sermon.Sections[i].GetOverride()))
+            .ToList();
+        GallerySlides.AddSermonExamples(slides, labels, theme, sermon.Title);
+        var own = SermonDesigns.All[4] with { Name = "Jóvenes", Description = "El de los sábados" };
+        return new LookGalleryRequest
+        {
+            Title = $"Diseño del sermón «{sermon.Title}»",
+            IsSermon = true,
+            Choices = LookChoices.ForSermon(theme, false, null, [own]),
+            Slides = slides,
+        };
+    }
+
     /// <summary>The arrangements of the stage of a first start: «Cantantes» in use.</summary>
     public static IReadOnlyList<StageLayout> StageLayouts() => StageLayoutStore.Defaults();
 
