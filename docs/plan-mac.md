@@ -310,6 +310,7 @@ Las nuevas van en `Presentation/Platform/`. Las que ya existen se mudan ahí.
 | `IDeckConverter` | PowerPoint a PDF | COM | «Exportalo a PDF» → después Keynote |
 | `IWebPageHost`, `IYouTubeBrowser` (existen) | Página web y YouTube | WebView2 | «No disponible» → después WebKit |
 | `IWebBrowserFactory`, `IWebBrowser` (tanda 28r) | El navegador sin ventana del panel web de Avalonia: da la página en cuadros y recibe el mouse y el teclado | WebView2 (`Desktop.Windows`) | No hay → después WebKit |
+| `IWebWindow` (tanda 28s, lo hace la misma `IWebBrowserFactory`) | El navegador con ventana propia: reproductor de YouTube, navegador de YouTube, y uno invisible para la sesión y las letras por frase | WebView2 (`Desktop.Windows`) | No hay → después WebKit |
 | `ISystemMedia` | Lo que suena en la computadora y las teclas multimedia | Windows | «No disponible» → después AppleScript |
 | `ISoundInput`, `ISpeechEar` | Seguir la canción | NAudio + Whisper | «No disponible» |
 | `IPowerGuard` | Que el sistema no frene ni duerma | EcoQoS | `caffeinate` |
@@ -465,10 +466,16 @@ corre en Windows (es la tanda 28 de la tabla), y el proyecto
 `Desktop.Windows` para lo que es sólo de Windows. En Mac siguen sin estar. Lo
 decidido y las medidas están al final. **Falta verlo en una ventana real.**
 
+**Tanda 28s (23/12, rama `claude/mac-batch-28s-youtube-windows-5af951`, sobre la
+revisión de la 28r):** **YouTube en directo**, el navegador de YouTube con su
+sesión y las letras por una frase, en Avalonia cuando corre en Windows (es la
+tanda 29 de la tabla). En Mac siguen sin estar. Lo decidido y las medidas están
+al final. **Falta verlo en una ventana real y con internet.**
+
 | Tanda | Objetivo | Modelo | Tam. |
 |---|---|---|---|
 | **28** | Panel web en la interfaz nueva de Windows (WebView2 dibujando en una imagen). **Hecha el 23/12 como tanda 28r** | Opus | **G** |
-| **29** | YouTube, navegador de YouTube y búsqueda de musica.com en la interfaz nueva de Windows | Opus | M |
+| **29** | YouTube, navegador de YouTube y búsqueda de musica.com en la interfaz nueva de Windows. **Hecha el 23/12 como tanda 28s** | Opus | M |
 | **30** | Conectar lo de Windows: captura de ventanas, lo que suena, teclas, miniaturas, seguir la canción | Sonnet | M |
 | **31** | Corrector de ortografía con Hunspell, para los dos sistemas. **Hecha el 23/12 como tanda 28q** | Opus | M |
 | **32** | Medir el rendimiento de las dos interfaces en tu notebook | Sonnet | C |
@@ -2495,3 +2502,51 @@ push, sobre b776d4f):
 - **Sólo se confirma en la realidad**, además de lo de la 28r: que la imagen vuelva después de
   suspender la computadora o actualizar el controlador de video; que no aparezca el borde amarillo en
   Windows 10; y que, al caerse el navegador mientras se escribe en la página, F1 a F4 sigan funcionando.
+
+**Tanda 28s, lo decidido (23/12/2026, rama `claude/mac-batch-28s-youtube-windows-5af951`).**
+
+- **El camino:** el reproductor de YouTube va en una **ventana propia del navegador** adentro de la
+  salida, como en WPF, y no copiando cuadros como el panel web de la 28r. Copiar no pierde cuadros,
+  pero lo paga el programa. Medido en la notebook (video local de 1080p dentro de una página, pantalla
+  al 125 %, ninguna ventana visible, tres muestras de 5 s, % de un núcleo; en todos los casos, 0
+  cuadros perdidos):
+
+  | | Cuadros por segundo | Programa | Navegador |
+  |---|---|---|---|
+  | Copiando cuadros, video de 30 | 30 | 13,4–16,8 % | 4,1–8,1 % |
+  | **Ventana propia, video de 30** | 30 | 0–0,6 % | 7,5–15,9 % |
+  | WPF, video de 30 | 30 | 0–0,9 % | 7,2–17,8 % |
+  | Copiando cuadros, video de 60 | 58,8–59,4 | 28,7–38,9 % | 7,8–22,5 % |
+  | **Ventana propia, video de 60** | 57,6–58,6 | 0,3–0,6 % | 21,6–30,0 % |
+  | WPF, video de 60 | 57–59 | 0–0,3 % | 10,0–19,4 % |
+
+  A 60 el navegador gastó más que en WPF; las muestras varían mucho y la causa no se encontró. Se
+  repite con `ECCLESIACAST_VIDEO_DE_MEDIDA=<video>` y `EcclesiaCast.Desktop.Windows.Tests -explicit
+  only` (`WebCostTests.Video_cost`).
+- **Lo que eso obliga**, igual que en WPF: nada de Avalonia se dibuja encima del video. El logo y la
+  pantalla en negro lo ocultan y lo pausan; el aviso para volver, el brillo y el desenfoque van adentro
+  de la página; al apagar la salida se va enseguida, sin fundido; y LIVE, PREVIEW y multivista
+  muestran la miniatura.
+- **Las piezas:** `IWebWindow` (lo hace la misma `IWebBrowserFactory` de la 28r, un solo motor y un solo
+  perfil), en tres clases: `Player`, `Browser` y `Reader` (sin ventana, sin sonido y sin bajar
+  imágenes). `WebWindowHost` es el lugar en la ventana; `YouTubeSurface`, el reproductor. Son comunes con
+  WPF, en `Presentation`: la página del reproductor (`YouTubePlayerPage`), el archivo de la sesión para
+  yt-dlp (`YouTubeSessionFile`) y la lectura de musica.com (`MusicaComPhraseSearch`).
+- **La sesión:** como en WPF. Se le piden las cookies al navegador, van a un archivo temporal que
+  yt-dlp borra al terminar, y en el registro queda sólo cuántas eran. Si el archivo no se puede escribir
+  entero, se borra. La música de YouTube no necesitó nada más.
+- **Fallas:** sin WebView2, o si el reproductor no dice nada en 15 segundos (sin internet), lo dice la
+  barra de abajo. Si se cae, se abre otro donde iba el video y respeta la pausa; con la misma regla del
+  panel web (30 segundos la primera vez, 10 minutos el que se abrió solo). Al cerrar la salida no queda
+  ningún proceso, tampoco si se cierra mientras se estaba abriendo (hay pruebas con el navegador real).
+- **Distinto de WPF:** lo de recién (WPF no avisa ni se recupera solo; su ventana de YouTube queda vacía
+  si el navegador se cae); el navegador se crea con el primer video; lo último que diga el video anterior
+  no saca al nuevo; los botones de la ventana de YouTube llevan los íconos de esta interfaz; y la
+  miniatura se baja sólo de YouTube, porque su dirección viene en la biblioteca y una copia ajena
+  podría traer cualquiera (WPF pide la que haya).
+- **El manifiesto:** Windows sólo le da a Avalonia esa ventana hija si el ejecutable declara Windows 10
+  (`app.manifest`). `Desktop.Windows` ya usa el de `Desktop`; se sumó al proyecto de pruebas.
+- **Sólo se confirma en una ventana real y con internet:** que YouTube reproduzca, entrar con la cuenta y
+  que quede para la salida y para las descargas, los anuncios, el sonido, el doble clic, el clic derecho
+  y Esc sobre el video, Alt+F4 y Tab en la ventana de YouTube, y que musica.com conteste. Nada de eso se
+  probó: las pruebas usan páginas locales y un perfil temporal.
