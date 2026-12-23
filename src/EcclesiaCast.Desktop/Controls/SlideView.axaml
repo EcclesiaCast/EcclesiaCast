@@ -119,7 +119,9 @@
                 <Border x:Name="NamePlateArtHost" Grid.ColumnSpan="4" IsVisible="False"/>
                 <Border x:Name="NamePlateMediaBox" MaxWidth="520" Background="#E8101420" Padding="14"
                         IsVisible="False">
-                    <Grid Height="148">
+                    <!-- A video's player is added here, unseen, by SlideView.NamePlate.cs:
+                         its frames are drawn in the image -->
+                    <Grid x:Name="NamePlateMediaGrid" Height="148">
                         <Image x:Name="NamePlateImage" Stretch="Uniform" Height="148"/>
                     </Grid>
                 </Border>

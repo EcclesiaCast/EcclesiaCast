@@ -2573,12 +2573,6 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
   <data name="Falta.Ortografia.Detalle" xml:space="preserve">
     <value>Al escribir no se subrayan las palabras mal escritas.</value>
   </data>
-  <data name="Falta.PlacaVideo.Titulo" xml:space="preserve">
-    <value>Placa con video</value>
-  </data>
-  <data name="Falta.PlacaVideo.Detalle" xml:space="preserve">
-    <value>Si la placa de nombre lleva un video corto al lado, el proyector muestra sólo el nombre y el cargo. La página de la transmisión sí pasa el video.</value>
-  </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>Transmisión (OBS y vMix)</value>
   </data>

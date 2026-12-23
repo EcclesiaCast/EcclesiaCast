@@ -29,7 +29,6 @@ internal static class MissingOnMac
             new("Teclas", Textos.Falta_Teclas_Titulo, Textos.Falta_Teclas_Detalle),
             new("Seguir", Textos.Falta_Seguir_Titulo, Textos.Falta_Seguir_Detalle),
             new("Ortografia", Textos.Falta_Ortografia_Titulo, Textos.Falta_Ortografia_Detalle),
-            new("PlacaVideo", Textos.Falta_PlacaVideo_Titulo, Textos.Falta_PlacaVideo_Detalle),
         ]),
         new(Textos.Falta_Grupo_Nuevo,
         [

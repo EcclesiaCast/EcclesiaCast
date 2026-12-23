@@ -652,6 +652,7 @@ public sealed class ProjectedView : UserControl
         _video?.PauseForHiddenOutput();
         _logoVideo?.PauseForHiddenOutput();
         _fillVideo?.PauseForHiddenOutput();
+        _slideView.PausePlateVideo(true);
         // The Live panel shows the logo's poster, still, while the output is off.
         LogoFrameChanged?.Invoke(this, null);
     }
@@ -661,6 +662,7 @@ public sealed class ProjectedView : UserControl
         _video?.ResumeAfterHiddenOutput();
         _logoVideo?.ResumeAfterHiddenOutput();
         _fillVideo?.ResumeAfterHiddenOutput();
+        _slideView.PausePlateVideo(false);
         if (_logoVideoId is not null)
             LogoFrameChanged?.Invoke(this, _slideView.LogoVideoFrame);
     }
@@ -671,6 +673,7 @@ public sealed class ProjectedView : UserControl
         _video?.Stop();
         _logoVideo?.Stop();
         _fillVideo?.Stop();
+        _slideView.StopPlateVideo();
     }
 
     // ── Desenfoque ───────────────────────────────────────────────

@@ -1,8 +1,13 @@
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using EcclesiaCast.Core.Displays;
+using EcclesiaCast.Core.Media;
+using MediaType = EcclesiaCast.Core.Media.MediaType;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
@@ -129,6 +134,124 @@ public sealed class OutputWindowTests
             Assert.True(world.Stage.IsVisible);
             Assert.Equal(layout.Boxes.Count, world.Stage.Window!.View.Boxes.Count);
         }
+    }
+
+    /// <summary>
+    /// The plate with a short video beside the words, with LibVLC for real: it
+    /// plays on its own player, over and over, and leaves the background's
+    /// alone. Where LibVLC cannot be loaded the test is skipped.
+    /// </summary>
+    [AvaloniaFact]
+    public void A_name_plate_with_a_video_plays_it_and_lets_it_go_without_touching_the_background()
+    {
+        if (VideoEngineForTests.Engine is not { } engine)
+        {
+            Assert.Skip("LibVLC no se pudo cargar en esta máquina: la prueba del video de la placa no corre acá.");
+            return;
+        }
+
+        var before = PlatformServices.Video;
+        PlatformServices.Video = new VideoEngine(engine);
+        var world = new World(Mac, Projector);
+        try
+        {
+            world.Output.EnsureVisible(Projector);
+            var projected = world.Output.Window!.Projected;
+            var slide = projected.SlideView;
+            world.Presentation.SetBackground(new MediaItem
+            {
+                Id = 7, Name = "fondo", Type = MediaType.Video, Path = VideoEngineForTests.TestVideo, Muted = true,
+            });
+            var background = projected.Video!;
+            WaitFor(() => background.FramesDrawn > 0);
+
+            world.Presentation.ShowNamePlate(new NamePlate("Ana Ruiz", "Anuncios", VideoEngineForTests.TestVideo));
+            Dispatcher.UIThread.RunJobs();
+            var video = slide.PlateVideo!;
+            var image = slide.GetVisualDescendants().OfType<Image>().Single(i => i.Name == "NamePlateImage");
+            WaitFor(() => video.FramesDrawn > 2);
+
+            Assert.NotSame(background, video);
+            Assert.False(video.IsVisible);
+            Assert.NotNull(image.Source);
+            Assert.True(slide.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "NamePlateMediaBox").IsVisible);
+
+            // Off and on again: it waits with the background, and goes on.
+            world.Output.HideOutput();
+            WaitFor(() => !video.State.IsPlaying);
+            world.Output.EnsureVisible(Projector);
+            WaitFor(() => video.State.IsPlaying);
+
+            var backgroundFrames = background.FramesDrawn;
+            world.Presentation.HideNamePlate();
+            Dispatcher.UIThread.RunJobs();
+            WaitFor(() => slide.NamePlate is null && image.Source is null && !video.State.IsPlaying);
+            WaitFor(() => background.FramesDrawn > backgroundFrames + 2);
+            Assert.True(background.State.IsPlaying);
+
+            // Put up again, the same player takes it.
+            world.Presentation.ShowNamePlate(new NamePlate("Juan Pérez", "Pastor", VideoEngineForTests.TestVideo));
+            Dispatcher.UIThread.RunJobs();
+            Assert.Same(video, slide.PlateVideo);
+            WaitFor(() => video.State.IsPlaying && image.Source is not null);
+
+            // A plate without picture takes the video away.
+            world.Presentation.ShowNamePlate(new NamePlate("Sin imagen"));
+            Dispatcher.UIThread.RunJobs();
+            Assert.Null(image.Source);
+            WaitFor(() => !video.State.IsPlaying);
+        }
+        finally
+        {
+            world.Output.Window?.Close();
+            Dispatcher.UIThread.RunJobs();
+            PlatformServices.Video = before;
+        }
+    }
+
+    /// <summary>The designer's preview and the multiview are windows that close.</summary>
+    [AvaloniaFact]
+    public void Closing_a_window_that_shows_a_video_plate_lets_its_player_go()
+    {
+        if (VideoEngineForTests.Engine is not { } engine)
+        {
+            Assert.Skip("LibVLC no se pudo cargar en esta máquina: la prueba del video de la placa no corre acá.");
+            return;
+        }
+
+        var before = PlatformServices.Video;
+        PlatformServices.Video = new VideoEngine(engine);
+        try
+        {
+            var slide = new SlideView { AnimateTransitions = false };
+            var window = new Window { Width = 640, Height = 360, Content = slide };
+            window.Show();
+            slide.NamePlate = new NamePlate("Ana Ruiz", "Anuncios", VideoEngineForTests.TestVideo);
+            Dispatcher.UIThread.RunJobs();
+            var video = slide.PlateVideo!;
+            WaitFor(() => video.State.IsPlaying);
+
+            window.Close();
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(PlaybackState.None, video.State);
+        }
+        finally
+        {
+            PlatformServices.Video = before;
+        }
+    }
+
+    private static void WaitFor(Func<bool> done, [CallerArgumentExpression(nameof(done))] string? what = null)
+    {
+        var clock = Stopwatch.StartNew();
+        while (!done() && clock.Elapsed < TimeSpan.FromSeconds(20))
+        {
+            Dispatcher.UIThread.RunJobs();
+            Thread.Sleep(5);
+        }
+
+        Assert.True(done(), $"No pasó en 20 segundos: {what}");
     }
 
     private static DisplayInfo InAWindow => FloatingOutput.For(FloatingOutputSettings.Current.Shape);

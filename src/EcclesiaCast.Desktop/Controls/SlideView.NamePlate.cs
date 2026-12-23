@@ -3,7 +3,10 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Presentation.Services;
+using MediaType = EcclesiaCast.Core.Media.MediaType;
 
 namespace EcclesiaCast.Desktop.Controls;
 
@@ -12,10 +15,8 @@ namespace EcclesiaCast.Desktop.Controls;
 /// card with who is speaking and, if it has one, a picture beside it. How it
 /// looks, where it sits and how it comes and goes all come from its style
 /// (<see cref="NamePlateStyle"/>). With the «aviso al pie» on, it sits above it.
-///
-/// Not yet here: a plate with a short looping video (WPF plays it with a
-/// <c>MediaElement</c>); on the Mac the video plate shows the card alone until
-/// the output of phase 3 has a player for it.
+/// The picture may be a short video, played over and over without sound (WPF
+/// plays it with a <c>MediaElement</c>; here a <see cref="VlcVideoSurface"/>).
 /// </summary>
 public partial class SlideView
 {
@@ -305,8 +306,9 @@ public partial class SlideView
 
     private void ShowPlateMedia(NamePlate plate, NamePlateStyle style)
     {
-        // A video plate has no player here yet: the card goes alone (see the class).
-        var path = plate.HasImage && File.Exists(plate.ImagePath) && !NamePlateMedia.IsVideo(plate.ImagePath)
+        // Without a video engine a video plate is the card alone.
+        var path = plate.HasImage && File.Exists(plate.ImagePath)
+                   && (!NamePlateMedia.IsVideo(plate.ImagePath) || PlatformServices.Video?.Instance is not null)
             ? plate.ImagePath
             : null;
 
@@ -326,7 +328,11 @@ public partial class SlideView
         if (path is null)
             return;
 
-        if (LoadPlateBitmap(path) is { } bitmap)
+        if (NamePlateMedia.IsVideo(path))
+        {
+            ShowPlateVideo(plate, path);
+        }
+        else if (LoadPlateBitmap(path) is { } bitmap)
         {
             NamePlateImage.Source = bitmap;
         }
@@ -353,8 +359,72 @@ public partial class SlideView
 
     private void StopPlateMedia()
     {
+        _plateVideoItem = null;
+        _plateVideo?.Stop();
         NamePlateImage.Source = null;
         _plateMediaPath = null;
+    }
+
+    // ── El video corto al lado ───────────────────────────────────
+
+    /// <summary>
+    /// The plate's own player, apart from the background's: made with the
+    /// first video plate this view shows and kept, stopped, between plates. It
+    /// lets its player go when the view leaves the screen.
+    /// </summary>
+    private VlcVideoSurface? _plateVideo;
+
+    private MediaItem? _plateVideoItem;
+    private bool _plateVideoPaused;
+
+    /// <summary>For the tests.</summary>
+    internal VlcVideoSurface? PlateVideo => _plateVideo;
+
+    /// <summary>Silent, over and over, as WPF's <c>MediaElement</c>.</summary>
+    private void ShowPlateVideo(NamePlate plate, string path)
+    {
+        if (_plateVideo is null)
+        {
+            // Never seen: it only decodes, and its frames are drawn in the
+            // plate's image, which keeps the shape of the video.
+            var video = new VlcVideoSurface { IsVisible = false, HoldFade = TimeSpan.Zero };
+            video.FrameSourceChanged += (_, frame) =>
+            {
+                if (_plateVideoItem is not null)
+                    NamePlateImage.Source = frame;
+            };
+            video.FrameWritten += (_, _) => NamePlateImage.InvalidateVisual();
+            // Back on the screen after leaving it: it starts again.
+            video.AttachedToVisualTree += (_, _) => video.Show(_plateVideoItem);
+            NamePlateMediaGrid.Children.Add(video);
+            video.SetCovered(_plateVideoPaused);
+            _plateVideo = video;
+        }
+
+        _plateVideoItem = new MediaItem
+        {
+            Id = 1,
+            Name = plate.Name.Trim(),
+            Type = MediaType.Video,
+            Path = path,
+            EndBehavior = VideoEndBehavior.Loop,
+            Muted = true,
+        };
+        _plateVideo.Show(_plateVideoItem);
+    }
+
+    /// <summary>The output switched off: the plate's video waits with the others.</summary>
+    internal void PausePlateVideo(bool paused)
+    {
+        _plateVideoPaused = paused;
+        _plateVideo?.SetCovered(paused);
+    }
+
+    /// <summary>The window is closing: nothing is left decoding.</summary>
+    internal void StopPlateVideo()
+    {
+        if (_plateVideoItem is not null)
+            StopPlateMedia();
     }
 
     private bool _plateFollowsOverlay;
