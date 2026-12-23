@@ -857,8 +857,8 @@
                 <DockPanel>
                     <DockPanel DockPanel.Dock="Top">
                         <!-- ▶ YouTube, 🌐 Web, 🖼 Imágenes, 🖥 Ventana y 🔗 sólo donde
-                             existen: en la Mac todavía no (no hay navegador adentro,
-                             ni captura de ventanas, ni yt-dlp) -->
+                             existen: en Windows el navegador ya está (no la captura de
+                             ventanas); en la Mac todavía no hay navegador adentro -->
                         <StackPanel Name="MediaButtons" DockPanel.Dock="Right" Orientation="Horizontal"
                                     VerticalAlignment="Center" Margin="0,6,10,2">
                             <Button Name="MediaAddButton" FontSize="11" Padding="8,4"

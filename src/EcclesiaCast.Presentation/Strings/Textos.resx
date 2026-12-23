@@ -2556,6 +2556,51 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
   <data name="Salida.YouTube.SeCayo" xml:space="preserve">
     <value>El reproductor de YouTube se cerró solo. Para volver a verlo, sacá el video de la pantalla y ponelo otra vez.</value>
   </data>
+  <data name="YouTube.Ventana.Titulo" xml:space="preserve">
+    <value>YouTube — buscar y conectar tu cuenta</value>
+  </data>
+  <data name="YouTube.Ventana.Sonido" xml:space="preserve">
+    <value>Sonido de la ventana de YouTube</value>
+  </data>
+  <data name="YouTube.Ventana.SinSonido" xml:space="preserve">
+    <value>Sin sonido</value>
+  </data>
+  <data name="YouTube.Ventana.SinSonido.Ayuda" xml:space="preserve">
+    <value>La ventana de YouTube está sin sonido, para que no suene encima de lo que se proyecta. Clic: escucharla.</value>
+  </data>
+  <data name="YouTube.Ventana.ConSonido" xml:space="preserve">
+    <value>Con sonido</value>
+  </data>
+  <data name="YouTube.Ventana.ConSonido.Ayuda" xml:space="preserve">
+    <value>La ventana de YouTube suena. Clic: silenciarla.</value>
+  </data>
+  <data name="YouTube.Ventana.Agregar" xml:space="preserve">
+    <value>➕ Agregar este video</value>
+  </data>
+  <data name="YouTube.Ventana.Agregar.Ayuda" xml:space="preserve">
+    <value>Agrega el video que estás viendo a la pestaña YouTube</value>
+  </data>
+  <data name="YouTube.Ventana.Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="YouTube.Ventana.Inicio" xml:space="preserve">
+    <value>Volver al inicio de YouTube</value>
+  </data>
+  <data name="YouTube.Ventana.Ojo" xml:space="preserve">
+    <value>Ojo: un video pasado por internet puede mostrar anuncios en la pantalla (con cuenta Premium, no). Para el culto, descargalo antes. Para buscar no hace falta cuenta; si iniciás sesión, queda guardada.</value>
+  </data>
+  <data name="YouTube.Ventana.NoEsVideo" xml:space="preserve">
+    <value>Abrí primero el video que querés agregar (la página tiene que ser la del video).</value>
+  </data>
+  <data name="YouTube.Ventana.SinNavegador" xml:space="preserve">
+    <value>Instalá el runtime de WebView2 (Microsoft Edge WebView2) y volvé a intentar.</value>
+  </data>
+  <data name="YouTube.Ventana.SinNavegador.Titulo" xml:space="preserve">
+    <value>No se pudo abrir el navegador embebido</value>
+  </data>
+  <data name="YouTube.Ventana.SeCerro" xml:space="preserve">
+    <value>El navegador se cerró solo. Volvé a abrir la ventana de YouTube.</value>
+  </data>
   <data name="Falta.YouTube.Titulo" xml:space="preserve">
     <value>YouTube en directo</value>
   </data>

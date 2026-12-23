@@ -263,12 +263,16 @@ public sealed class ProgramTests
         private readonly IVideoEngine? _videoBefore = PlatformServices.Video;
         private readonly INotices? _noticesBefore = PlatformServices.Notices;
 
-        public TestProgram()
+        /// <param name="parts">What the project of the system adds; nothing, as on a Mac.</param>
+        public TestProgram(SystemParts? parts = null)
         {
             Environment.SetEnvironmentVariable(Variable, _root);
             Screens.Set(Mac, Projector);
             var platform = new DesktopPlatform(new MacPlatformPaths(), new MacOutputWindowNative(), new MacPowerGuard(),
-                Screens, new PrimaryHoldsTheOperator(), new RecordingNotices(), Video: null);
+                Screens, new PrimaryHoldsTheOperator(), new RecordingNotices(), Video: null)
+            {
+                Parts = parts ?? SystemParts.None,
+            };
 
             var dbPath = Composition.PrepareLibrary(platform.Paths.DataFolder);
             Services = Composition.Build(platform, dbPath);
@@ -290,6 +294,8 @@ public sealed class ProgramTests
             PlatformServices.Video = _videoBefore;
             PlatformServices.Notices = _noticesBefore;
             PlatformServices.Spelling = null;
+            // It would go on writing in this library, which is about to go.
+            FloatingOutputSettings.Load(new MemorySettings());
             Environment.SetEnvironmentVariable(Variable, _variableBefore);
             SqliteConnection.ClearAllPools();
             try

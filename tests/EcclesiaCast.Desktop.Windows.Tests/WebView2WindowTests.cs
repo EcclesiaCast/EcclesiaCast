@@ -4,6 +4,7 @@ using Avalonia.Controls.Embedding;
 using Avalonia.VisualTree;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Windows.Web;
 using EcclesiaCast.Presentation.Platform;
 
@@ -186,6 +187,31 @@ public sealed class WebView2WindowTests(HiddenProgram program)
             reader.Core.CookieManager.CreateCookie("prueba", "valor", ".prueba.example", "/"));
         var cookie = Assert.Single(await reader.CookiesAsync());
         Assert.Equal((".prueba.example", "prueba", "valor", null), (cookie.Domain, cookie.Name, cookie.Value, cookie.Expires));
+    });
+
+    /// <summary>The whole way of the session with a made-up one, in a profile that is thrown away.</summary>
+    [Fact]
+    public Task The_session_of_the_profile_reaches_the_file_of_yt_dlp() => program.Run(async factory =>
+    {
+        using (var signed = (WebView2Window)await factory.CreateWindowAsync(program.Window, WebWindowKind.Browser))
+        {
+            Assert.True(signed.IsMuted);
+            var manager = signed.Core.CookieManager;
+            manager.AddOrUpdateCookie(manager.CreateCookie("SID", "inventado", ".youtube.com", "/"));
+            manager.AddOrUpdateCookie(manager.CreateCookie("ajena", "inventado", ".prueba.example", "/"));
+            for (var i = 0; i < 100 && (await signed.CookiesAsync()).Count < 2; i++)
+                await Task.Delay(25);
+
+            var path = await new BrowserYouTubeSession(factory).ExportCookiesAsync();
+
+            Assert.NotNull(path);
+            var text = await File.ReadAllTextAsync(path);
+            File.Delete(path);
+            Assert.Contains("\tSID\tinventado", text);
+            Assert.DoesNotContain("ajena", text);
+        }
+
+        await HiddenProgram.Until(() => Gone(factory.UserDataFolder), "terminar sus procesos");
     });
 
     [Fact]

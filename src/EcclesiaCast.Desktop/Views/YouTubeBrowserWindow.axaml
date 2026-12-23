@@ -1,0 +1,59 @@
+<!-- YouTube with the church's account (App/Views/YouTubeBrowserWindow.xaml in
+     WPF): only where the system brings a browser. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        x:Class="EcclesiaCast.Desktop.Views.YouTubeBrowserWindow"
+        Title="{t:T YouTube.Ventana.Titulo}"
+        Width="1100" Height="760"
+        MinWidth="800" MinHeight="560">
+    <Window.Styles>
+        <!-- Signs in one ink, as WPF draws them -->
+        <Style Selector="Button.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+    </Window.Styles>
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="10,8">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <!-- Arranca sin sonido: buscar no tiene que sonar encima de
+                         lo que se proyecta. Un clic lo prende. -->
+                    <Button Name="SoundButton" Theme="{StaticResource DarkButton}"
+                            Click="Sound_Click" Padding="14,7" Margin="0,0,8,0" FontWeight="SemiBold"
+                            AutomationProperties.Name="{t:T YouTube.Ventana.Sonido}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <PathIcon Name="SoundSign" Width="12" Height="12" VerticalAlignment="Center"/>
+                            <TextBlock Name="SoundText" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Name="AddButton" Content="{t:T YouTube.Ventana.Agregar}" Theme="{StaticResource AccentButton}"
+                            Click="AddCurrent_Click" Padding="14,7"
+                            ToolTip.Tip="{t:T YouTube.Ventana.Agregar.Ayuda}"/>
+                    <Button Name="CloseButton" Content="{t:T YouTube.Ventana.Cerrar}" Theme="{StaticResource DarkButton}" IsCancel="True"
+                            Click="Close_Click" Padding="14,7" Margin="8,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                    <Button Name="BackButton" Classes="sign" Content="◀" Theme="{StaticResource DarkButton}" Padding="10,7"
+                            Click="Back_Click"
+                            AutomationProperties.Name="{t:T Web.Panel.Atras}" ToolTip.Tip="{t:T Web.Panel.Atras}"/>
+                    <Button Name="ForwardButton" Classes="sign" Content="▶" Theme="{StaticResource DarkButton}" Padding="10,7" Margin="4,0,0,0"
+                            Click="Forward_Click"
+                            AutomationProperties.Name="{t:T Web.Panel.Adelante}" ToolTip.Tip="{t:T Web.Panel.Adelante}"/>
+                    <Button Name="HomeButton" Classes="sign" Content="🏠" Theme="{StaticResource DarkButton}" Padding="10,7" Margin="4,0,8,0"
+                            Click="Home_Click"
+                            AutomationProperties.Name="{t:T YouTube.Ventana.Inicio}" ToolTip.Tip="{t:T YouTube.Ventana.Inicio}"/>
+                </StackPanel>
+                <TextBlock Text="{t:T YouTube.Ventana.Ojo}"
+                           FontSize="11" Foreground="{StaticResource MutedBrush}"
+                           VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0"/>
+            </DockPanel>
+        </Border>
+
+        <Panel Background="Black">
+            <controls:WebWindowHost Name="Place"/>
+        </Panel>
+    </DockPanel>
+</Window>

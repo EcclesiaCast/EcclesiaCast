@@ -1,4 +1,3 @@
-using System.IO;
 using System.Windows.Interop;
 using EcclesiaCast.Core.Media;
 using Microsoft.Web.WebView2.Core;
@@ -7,10 +6,8 @@ using Serilog;
 namespace EcclesiaCast.App.Services;
 
 /// <summary>
-/// Hands the church's YouTube session to yt-dlp. Chromium keeps its cookie
-/// file locked while it runs (and encrypts it), so reading it from disk fails;
-/// instead the browser inside the program is asked for its cookies and they
-/// are written to a temporary text file that is deleted when the download ends.
+/// Asks the browser inside the program for the church's YouTube session, for
+/// yt-dlp; what is written is in <see cref="YouTubeSessionFile"/>.
 /// </summary>
 public static class YouTubeCookies
 {
@@ -42,26 +39,10 @@ public static class YouTubeCookies
             controller.IsVisible = false;
 
             var all = await controller.CoreWebView2.CookieManager.GetCookiesAsync(null);
-            var cookies = all
-                .Where(c => IsGoogleDomain(c.Domain))
-                .Select(c => new BrowserCookie(
-                    c.Domain, c.Path, c.Name, c.Value,
-                    c.IsSession ? null : new DateTimeOffset(c.Expires.ToUniversalTime()),
-                    c.IsSecure, c.IsHttpOnly))
-                .ToList();
-
-            // Without a login cookie there is no session; going anonymous is
-            // better than sending a file of tracking cookies.
-            if (!cookies.Any(c => c.Name is "SID" or "__Secure-1PSID" or "__Secure-3PSID"))
-            {
-                Log.Information("No hay sesión de YouTube en el navegador del programa; se descarga sin ella.");
-                return null;
-            }
-
-            var path = Path.Combine(Path.GetTempPath(), $"ecclesiacast-{Guid.NewGuid():N}.txt");
-            await File.WriteAllTextAsync(path, NetscapeCookies.Format(cookies, DateTimeOffset.UtcNow));
-            Log.Debug("Sesión de YouTube exportada: {Count} cookies", cookies.Count);
-            return path;
+            return await YouTubeSessionFile.WriteAsync(all.Select(c => new BrowserCookie(
+                c.Domain, c.Path, c.Name, c.Value,
+                c.IsSession ? null : new DateTimeOffset(c.Expires.ToUniversalTime()),
+                c.IsSecure, c.IsHttpOnly)));
         }
         catch (Exception ex)
         {
@@ -74,12 +55,5 @@ public static class YouTubeCookies
             try { controller?.Close(); } catch (Exception) { /* ya cerrado */ }
             host?.Dispose();
         }
-    }
-
-    private static bool IsGoogleDomain(string domain)
-    {
-        var host = domain.TrimStart('.');
-        return host.EndsWith("youtube.com", StringComparison.OrdinalIgnoreCase)
-            || host.EndsWith("google.com", StringComparison.OrdinalIgnoreCase);
     }
 }

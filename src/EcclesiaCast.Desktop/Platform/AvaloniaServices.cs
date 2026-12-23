@@ -225,7 +225,7 @@ public sealed class AvaloniaPlatformInfo(SystemParts? parts = null) : IPlatformI
     {
         Feature.YouTubeTools => Presentation.Services.HelperTools.Current is not null,
         Feature.Updates => OperatingSystem.IsMacOS(),
-        Feature.WebPanel or Feature.YouTubeLive => parts?.Web is not null,
+        Feature.WebPanel or Feature.YouTubeLive or Feature.YouTubeBrowser => parts?.Web is not null,
         Feature.PreviewBeforeProject or Feature.StreamBoxes or Feature.FloatingOutput
             or Feature.SpellCheck => true,
         _ => false,

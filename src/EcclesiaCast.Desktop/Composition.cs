@@ -215,7 +215,10 @@ public static class Composition
         services.AddSingleton<ISongDesigner, AvaloniaSongDesigner>();
         services.AddSingleton<IQuickTextEditor, AvaloniaQuickTextEditor>();
         services.AddSingleton<IMediaInspector, AvaloniaMediaInspector>();
-        services.AddSingleton(_ => NotOnMacYet.For<IYouTubeBrowser>());
+        if (platform.Parts.Web is not null)
+            services.AddSingleton<IYouTubeBrowser, AvaloniaYouTubeBrowser>();
+        else
+            services.AddSingleton(_ => NotOnMacYet.For<IYouTubeBrowser>());
         services.AddSingleton<ILogoManagerDialog, AvaloniaLogoManagerDialog>();
         services.AddSingleton<ISongImportDialog, AvaloniaSongImportDialog>();
         services.AddSingleton<IWebSongSearchDialog, AvaloniaWebSongSearchDialog>();
@@ -233,8 +236,11 @@ public static class Composition
         services.AddSingleton<IColorPicker, AvaloniaColorPicker>();
         services.AddSingleton<IBibleFormatHelpDialog, AvaloniaBibleFormatHelpDialog>();
         services.AddSingleton<INamePlateDesigner, AvaloniaNamePlateDesigner>();
-        // No browser with a YouTube account here: yt-dlp goes without one.
-        services.AddSingleton<IYouTubeSession, NoYouTubeSession>();
+        // Without a browser with a YouTube account (a Mac), yt-dlp goes without one.
+        if (platform.Parts.Web is not null)
+            services.AddSingleton<IYouTubeSession, BrowserYouTubeSession>();
+        else
+            services.AddSingleton<IYouTubeSession, NoYouTubeSession>();
         services.AddSingleton<IBiblePackageDialog>(_ => new BiblePackageDialog(list =>
         {
             var window = new BiblePackageWindow(list);
