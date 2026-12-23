@@ -91,7 +91,7 @@ public sealed class WebView2Browser : IWebBrowser
         _core.NewWindowRequested += (_, e) =>
         {
             e.Handled = true;
-            if (WebLinks.MayOpen(e.Uri, e.OriginalSourceFrameInfo?.Source))
+            if (WebLinks.MayOpen(e.Uri, WhoAsks(e)))
                 Navigate(e.Uri);
         };
         _core.ContextMenuRequested += OnContextMenuRequested;
@@ -111,6 +111,23 @@ public sealed class WebView2Browser : IWebBrowser
             e.Handled = true;
             ReleaseFocus();
         };
+    }
+
+    /// <summary>
+    /// The page or frame that opens a window. A computer that does not update
+    /// its WebView2 may have one that cannot say it: then nobody, and a link
+    /// to the internet opens all the same.
+    /// </summary>
+    private static string? WhoAsks(CoreWebView2NewWindowRequestedEventArgs e)
+    {
+        try
+        {
+            return e.OriginalSourceFrameInfo?.Source;
+        }
+        catch (Exception ex) when (ex is NotImplementedException or InvalidCastException || IsGone(ex))
+        {
+            return null;
+        }
     }
 
     /// <summary>The composition needs a dispatcher queue on the thread of the windows; Avalonia has none there.</summary>
