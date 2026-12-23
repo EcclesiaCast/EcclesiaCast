@@ -376,18 +376,35 @@ public sealed class WebView2Browser : IWebBrowser
 
     private void OnAcceleratorKeyPressed(object? sender, CoreWebView2AcceleratorKeyPressedEventArgs e)
     {
-        if (e.KeyEventKind is not (CoreWebView2KeyEventKind.KeyDown or CoreWebView2KeyEventKind.SystemKeyDown)
-            || e.PhysicalKeyStatus.WasKeyDown != 0)
+        if (e.KeyEventKind is not (CoreWebView2KeyEventKind.KeyDown or CoreWebView2KeyEventKind.SystemKeyDown))
             return;
 
-        var pressed = new WebKeyPressed(
-            (int)e.VirtualKey,
-            alt: e.KeyEventKind == CoreWebView2KeyEventKind.SystemKeyDown || GetKeyState(0x12) < 0,
-            control: GetKeyState(0x11) < 0,
-            shift: GetKeyState(0x10) < 0);
-        KeyPressed?.Invoke(this, pressed);
-        if (pressed.Handled)
+        if (IsForProgram(
+                (int)e.VirtualKey,
+                repeated: e.PhysicalKeyStatus.WasKeyDown != 0,
+                alt: e.KeyEventKind == CoreWebView2KeyEventKind.SystemKeyDown || GetKeyState(0x12) < 0,
+                control: GetKeyState(0x11) < 0,
+                shift: GetKeyState(0x10) < 0))
             e.Handled = true;
+    }
+
+    /// <summary>The key the program kept for itself, for as long as it is held.</summary>
+    private int _kept;
+
+    /// <summary>
+    /// Offers a key to the program. Held down it repeats: it is offered once,
+    /// and the repeats are not the page's either (F3, the logo, would open the
+    /// browser's own search over the page that is on the screen).
+    /// </summary>
+    internal bool IsForProgram(int key, bool repeated, bool alt, bool control, bool shift)
+    {
+        if (repeated)
+            return key == _kept;
+
+        var pressed = new WebKeyPressed(key, alt, control, shift);
+        KeyPressed?.Invoke(this, pressed);
+        _kept = pressed.Handled ? key : 0;
+        return pressed.Handled;
     }
 
     public void PlaceAt(int x, int y) => Do(() =>

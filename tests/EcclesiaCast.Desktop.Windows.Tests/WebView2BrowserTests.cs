@@ -191,6 +191,26 @@ public sealed class WebView2BrowserTests(HiddenProgram program)
     });
 
     [Fact]
+    public Task A_key_of_the_program_held_down_is_not_the_pages_either() => program.Run(async factory =>
+    {
+        const int f3 = 0x72, f5 = 0x74;
+        using var browser = (WebView2Browser)await factory.CreateAsync(program.Window, Width, Height);
+        var offered = new List<int>();
+        browser.KeyPressed += (_, key) =>
+        {
+            offered.Add(key.VirtualKey);
+            key.Handled = key.VirtualKey == f3;
+        };
+        bool Press(int key, bool repeated = false) => browser.IsForProgram(key, repeated, alt: false, control: false, shift: false);
+
+        Assert.True(Press(f3));
+        Assert.True(Press(f3, repeated: true));
+        Assert.False(Press(f5));
+        Assert.False(Press(f5, repeated: true));
+        Assert.Equal([f3, f5], offered);
+    });
+
+    [Fact]
     public Task Zoom_and_photo() => program.Run(async factory =>
     {
         var browser = await Open(factory, Page(Colour("#ff0000")));
