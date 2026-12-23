@@ -48,6 +48,10 @@ public sealed partial class MainViewModel
     [ObservableProperty]
     private bool _isCountdownPaused;
 
+    /// <summary>Stopped because it is not live: the output is off.</summary>
+    [ObservableProperty]
+    private bool _isCountdownHeld;
+
     /// <summary>Where it is going out, for the bar: «Pantalla y OBS», «Sólo pantalla», «Sólo OBS».</summary>
     [ObservableProperty]
     private string _countdownPlaceText = string.Empty;
@@ -122,10 +126,13 @@ public sealed partial class MainViewModel
             _textLiveTitle = null;
         }
 
+        SyncCountdownOutputs();
         _presentation.StartCountdown(countdown);
         StatusText = choice.KeepTime
             ? "Cuenta regresiva cambiada; sigue con su tiempo."
             : $"Cuenta regresiva: {countdown.Format(DateTimeOffset.Now)} ({PlaceText(choice.Settings.Place).ToLowerInvariant()}).";
+        if (_presentation.Countdown?.IsHeld == true)
+            StatusText += " Empieza a correr cuando prendas la salida.";
     }
 
     /// <summary>
@@ -190,15 +197,20 @@ public sealed partial class MainViewModel
         StatusText = "Cuenta regresiva detenida.";
     }
 
+    /// <summary>Tells the countdown whether it is live, so it only runs then.</summary>
+    private void SyncCountdownOutputs() => _presentation.SetCountdownOutputs(IsProjecting, StreamCountdown);
+
     /// <summary>Keeps the bar's number moving while a countdown runs; called on every change of the output.</summary>
     private void UpdateCountdownBar()
     {
         var countdown = _presentation.Countdown;
         IsCountdownRunning = countdown is not null;
         IsCountdownPaused = countdown?.IsPaused == true;
+        IsCountdownHeld = countdown is { IsHeld: true, IsPaused: false };
         CountdownPlaceText = countdown switch
         {
             null => string.Empty,
+            { IsHeld: true, IsPaused: false } => "Detenida: sigue cuando la salida esté prendida y la cuenta salga en la pantalla o en la transmisión.",
             // «Sólo en la transmisión» and then the 📡 box unticked.
             { OnScreen: false } when !StreamCountdown =>
                 "No sale en ningún lado: la casilla 📡 de la cuenta regresiva está destildada.",

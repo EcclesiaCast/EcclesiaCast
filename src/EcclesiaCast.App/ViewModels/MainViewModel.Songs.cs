@@ -30,11 +30,7 @@ public sealed partial class MainViewModel
     // ── Pestañas de biblioteca ───────────────────────────────────
 
     [RelayCommand]
-    private void ShowSongsTab()
-    {
-        IsSermonTab = false;
-        IsBibleTabActive = false;
-    }
+    private void ShowSongsTab() => ChooseLibraryTab(sermons: false);
 
     [RelayCommand]
     private void ShowBibleTab() => IsBibleTabActive = true;

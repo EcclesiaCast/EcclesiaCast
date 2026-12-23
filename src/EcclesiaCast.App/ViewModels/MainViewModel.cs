@@ -496,6 +496,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         QuickTextFont = _settings.Get(QuickTextFontKey) ?? string.Empty;
         LoadOverlayStyle();
         LoadBroadcastContent();
+        SyncCountdownOutputs();
         _previewShowsStage = _settings.Get(PreviewShowsStageKey) == "1";
         _previewShowsBroadcast = _settings.Get(PreviewShowsBroadcastKey) == "1";
         RestoreRemote();

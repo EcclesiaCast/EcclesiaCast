@@ -47,7 +47,11 @@ public sealed partial class MainViewModel
     /// </summary>
     public bool IsGridOnAir => OnAir is OnAirSource.Song or OnAirSource.Bible or OnAirSource.Presentation && IsGridLive;
 
-    partial void OnIsProjectingChanged(bool value) => UpdateOnAir();
+    partial void OnIsProjectingChanged(bool value)
+    {
+        UpdateOnAir();
+        SyncCountdownOutputs();
+    }
 
     partial void OnGridTitleChanged(string? value) => RefreshSlideOnAir();
 

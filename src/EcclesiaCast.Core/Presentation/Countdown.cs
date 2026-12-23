@@ -28,13 +28,40 @@ public sealed record Countdown(DateTimeOffset EndsAt, string Heading, string Fin
 
     public bool IsPaused => PausedLeft is not null;
 
+    /// <summary>
+    /// What was left when it stopped because it was not live (the output off);
+    /// null while it is. Kept apart from the operator's pause, so turning the
+    /// output on never resumes a countdown the operator paused.
+    /// </summary>
+    public TimeSpan? HeldLeft { get; init; }
+
+    public bool IsHeld => HeldLeft is not null;
+
+    /// <summary>
+    /// True when it counts down to a time on the clock ("we start at 10:30").
+    /// The clock does not stop for anyone, so it is never held.
+    /// </summary>
+    public bool ToClock { get; init; }
+
+    private TimeSpan? Frozen => PausedLeft ?? HeldLeft;
+
+    /// <summary>Stops it while it is not live. A paused, ended or clock one is left as it is.</summary>
+    public Countdown Hold(DateTimeOffset now) =>
+        ToClock || IsPaused || IsHeld || HasFinished(now) ? this : this with { HeldLeft = Remaining(now) };
+
+    /// <summary>It is live again: a held one goes on from where it stopped.</summary>
+    public Countdown Release(DateTimeOffset now) =>
+        HeldLeft is not { } left ? this
+        : IsPaused ? this with { HeldLeft = null }
+        : this with { EndsAt = now + left, HeldLeft = null };
+
     /// <summary>Freezes it at what is left now. Pausing a paused one, or one that ended, changes nothing.</summary>
     public Countdown Pause(DateTimeOffset now) =>
         IsPaused || HasFinished(now) ? this : this with { PausedLeft = Remaining(now) };
 
     /// <summary>Starts it again from where it was frozen.</summary>
     public Countdown Resume(DateTimeOffset now) =>
-        PausedLeft is { } left ? this with { EndsAt = now + left, PausedLeft = null } : this;
+        PausedLeft is { } left ? this with { EndsAt = now + left, PausedLeft = null, HeldLeft = null } : this;
 
     /// <summary>
     /// Gives it more time (or takes some away with a negative amount). One
@@ -47,6 +74,12 @@ public sealed record Countdown(DateTimeOffset EndsAt, string Heading, string Fin
         {
             var paused = left + amount;
             return this with { PausedLeft = paused > TimeSpan.Zero ? paused : TimeSpan.Zero };
+        }
+
+        if (HeldLeft is { } held)
+        {
+            var more = held + amount;
+            return this with { HeldLeft = more > TimeSpan.Zero ? more : TimeSpan.Zero };
         }
 
         var from = HasFinished(now) ? now : EndsAt;
@@ -65,17 +98,17 @@ public sealed record Countdown(DateTimeOffset EndsAt, string Heading, string Fin
     public static Countdown UntilClock(TimeOnly clock, DateTimeOffset now, string heading, string finished)
     {
         var today = new DateTimeOffset(now.Year, now.Month, now.Day, clock.Hour, clock.Minute, 0, now.Offset);
-        return new Countdown(today > now ? today : today.AddDays(1), heading, finished);
+        return new Countdown(today > now ? today : today.AddDays(1), heading, finished) { ToClock = true };
     }
 
     public TimeSpan Remaining(DateTimeOffset now)
     {
-        var left = PausedLeft ?? EndsAt - now;
+        var left = Frozen ?? EndsAt - now;
         return left > TimeSpan.Zero ? left : TimeSpan.Zero;
     }
 
     public bool HasFinished(DateTimeOffset now) =>
-        PausedLeft is { } left ? left <= TimeSpan.Zero : now >= EndsAt;
+        Frozen is { } left ? left <= TimeSpan.Zero : now >= EndsAt;
 
     /// <summary>
     /// What the congregation reads. Seconds are rounded up, so a countdown of
