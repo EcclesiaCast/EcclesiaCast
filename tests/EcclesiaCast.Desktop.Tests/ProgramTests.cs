@@ -289,6 +289,7 @@ public sealed class ProgramTests
             PerformanceMode.Set(false);
             PlatformServices.Video = _videoBefore;
             PlatformServices.Notices = _noticesBefore;
+            PlatformServices.Spelling = null;
             Environment.SetEnvironmentVariable(Variable, _variableBefore);
             SqliteConnection.ClearAllPools();
             try

@@ -23,7 +23,7 @@ public enum Feature
     /// <summary>Seguir la canción: moving the slides by listening.</summary>
     FollowSong,
 
-    /// <summary>The spelling checker of the editors.</summary>
+    /// <summary>The spelling checker of the editors. On the Mac since batch 28q (<see cref="ISpellChecker"/>).</summary>
     SpellCheck,
 
     /// <summary>«⧉ En una ventana»: the output in an ordinary window.</summary>

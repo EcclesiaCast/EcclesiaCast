@@ -4,6 +4,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:EcclesiaCast.Desktop.Controls"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
              x:Class="EcclesiaCast.Desktop.Controls.NotesTab"
              x:DataType="vm:MainViewModel">
@@ -30,6 +31,7 @@
         <TextBox Name="StageNotesBox" AcceptsReturn="True" TextWrapping="Wrap"
                  ScrollViewer.VerticalScrollBarVisibility="Auto"
                  Text="{Binding StageNotesText}"
+                 controls:SpellChecking.Enabled="True"
                  VerticalContentAlignment="Top"
                  Margin="12,0,12,0"
                  Padding="8,6" FontSize="14"

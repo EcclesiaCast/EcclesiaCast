@@ -118,6 +118,10 @@ public static class Composition
         PlatformServices.Documents = MacPdfRenderer.ForThisSystem();
         // The stream page does not draw the ready name plate designs: it gets them as a picture.
         PlatformServices.PlateArt = Controls.NamePlateArt.SavePng;
+        // The spelling checker of the text boxes. The dictionary is opened later,
+        // with the first word; the church's own words are next to the library.
+        PlatformServices.Spelling = new SpellChecker(
+            HunspellWords.Open, new Core.Spelling.ChurchDictionary(platform.Paths.DataFolder));
 
         var services = new ServiceCollection();
         services.AddSingleton<IUiDispatcher>(dispatcher);

@@ -12,8 +12,7 @@ public sealed class WindowTextTests
     private static readonly string[] Says = ["Text", "Content", "ToolTip", "Tip", "ToolTip.Tip", "Title"];
 
     [Theory]
-    // No spelling checker on this side yet (phase 5 of the plan).
-    [InlineData("SongEditorWindow", "Las palabras dudosas se subrayan en rojo")]
+    [InlineData("SongEditorWindow")]
     [InlineData("BibleImportWindow")]
     [InlineData("BiblePackageWindow")]
     // It names the system's notepad: BibleFormatHelpViewModel.

@@ -2041,12 +2041,6 @@
   <data name="Falta.Seguir.Detalle" xml:space="preserve">
     <value>[Ëľ pŕõĝŕãmã ñõ ëšçüçĥã ëľ mïçŕófõñõ pãŕã pãšãŕ ľãš đïãpõšïţïvãš. ~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Falta.Ortografia.Titulo" xml:space="preserve">
-    <value>[Çõŕŕëçţõŕ đë õŕţõĝŕãfíã ~~~~~~~]</value>
-  </data>
-  <data name="Falta.Ortografia.Detalle" xml:space="preserve">
-    <value>[Ãľ ëšçŕïƀïŕ ñõ šë šüƀŕãýãñ ľãš pãľãƀŕãš mãľ ëšçŕïţãš. ~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>[Ţŕãñšmïšïóñ (ÕƁŠ ý vMïẋ) ~~~~~~~~]</value>
   </data>
@@ -3058,5 +3052,29 @@
   </data>
   <data name="DisenoCancion.RestablecerSermonAyuda" xml:space="preserve">
     <value>[Ëšţã đïãpõšïţïvã vüëľvë ã šü fõŕmãţõ (ţíţüľõ, püñţõš, vëŕšíçüľõ…) ý ãľ đïšëñõ đëľ šëŕmóñ; ľõ qüë ëšçŕïƀïšţë qüëđã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Texto.Cortar" xml:space="preserve">
+    <value>[Çõŕţãŕ ~~]</value>
+  </data>
+  <data name="Texto.Copiar" xml:space="preserve">
+    <value>[Çõpïãŕ ~~]</value>
+  </data>
+  <data name="Texto.Pegar" xml:space="preserve">
+    <value>[Pëĝãŕ ~~]</value>
+  </data>
+  <data name="Ortografia.SinSugerencias" xml:space="preserve">
+    <value>[(šïñ šüĝëŕëñçïãš) ~~~~~~]</value>
+  </data>
+  <data name="Ortografia.Agregar" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ «{0}» ãľ đïççïõñãŕïõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Ortografia.Ignorar" xml:space="preserve">
+    <value>[Ïĝñõŕãŕ ëñ ëšţë ţëẋţõ ~~~~~~~]</value>
+  </data>
+  <data name="Ortografia.Ayuda" xml:space="preserve">
+    <value>[Ľãš pãľãƀŕãš đüđõšãš šë šüƀŕãýãñ ëñ ŕõjõ · çľïç đëŕëçĥõ pãŕã ľãš šüĝëŕëñçïãš ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ortografia.AyudaDeLaLetra" xml:space="preserve">
+    <value>[Ľãš pãľãƀŕãš đüđõšãš šë šüƀŕãýãñ ëñ ŕõjõ · çľïç đëŕëçĥõ pãŕã ľãš šüĝëŕëñçïãš õ pãŕã ãĝŕëĝãŕľãš ãľ đïççïõñãŕïõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

@@ -207,6 +207,7 @@
                         <TextBlock Classes="label" Text="Texto a mostrar"/>
                         <TextBox Name="TextBoxField" Classes="field" AcceptsReturn="True" TextWrapping="Wrap"
                                  Height="70" VerticalContentAlignment="Top"
+                                 controls:SpellChecking.Enabled="True"
                                  ToolTip.Tip="Podés usar varios renglones (ej. el nombre de la iglesia y el lema)"/>
 
                         <TextBlock Classes="label" Text="Tipografía"/>

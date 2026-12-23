@@ -137,7 +137,7 @@ public sealed partial class SongDesignerWindow : Window
         BoxBorder.PointerCaptureLost += (_, _) => EndDrag();
         BoxBorder.AddHandler(KeyDownEvent, Box_KeyDown, RoutingStrategies.Tunnel);
 
-        InlineEditor.LostFocus += (_, _) => CommitEdit();
+        InlineEditor.LostFocus += (_, _) => LeaveEditor();
         InlineEditor.AddHandler(KeyDownEvent, InlineEditor_KeyDown, RoutingStrategies.Tunnel);
 
         CanvasScroll.SizeChanged += (_, _) =>
@@ -463,6 +463,28 @@ public sealed partial class SongDesignerWindow : Window
         InlineEditor.IsVisible = true;
         InlineEditor.Focus();
         InlineEditor.SelectAll();
+    }
+
+    /// <summary>
+    /// The focus went to the right click menu of the box: that is still
+    /// writing, as in WPF. The box has it back when the menu closes.
+    /// </summary>
+    private void LeaveEditor()
+    {
+        if (InlineEditor.ContextFlyout is not { IsOpen: true } menu)
+        {
+            CommitEdit();
+            return;
+        }
+
+        menu.Closed += BackToEditor;
+
+        void BackToEditor(object? sender, EventArgs e)
+        {
+            menu.Closed -= BackToEditor;
+            if (_editing)
+                InlineEditor.Focus();
+        }
     }
 
     private void CommitEdit()

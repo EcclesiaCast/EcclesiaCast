@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Markup.Xaml;
 using EcclesiaCast.Desktop.Platform;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Desktop.Styles;
 
@@ -18,6 +19,17 @@ public sealed class EcclesiaCastTheme : Avalonia.Styling.Styles
         // Segoe UI where it is installed (Windows), Selawik (its measures,
         // bundled) where it is not: the same layout on both systems.
         Resources["UiFont"] = AvaloniaFontCatalog.Current.Resolve("Segoe UI");
+    }
+
+    /// <summary>
+    /// The right click menu every text box brings (Avalonia's, in English) in
+    /// the program's language, which is known a little after the theme is loaded.
+    /// </summary>
+    public static void NameTextMenu(Application app)
+    {
+        app.Resources["StringTextFlyoutCutText"] = Textos.Texto_Cortar;
+        app.Resources["StringTextFlyoutCopyText"] = Textos.Texto_Copiar;
+        app.Resources["StringTextFlyoutPasteText"] = Textos.Texto_Pegar;
     }
 
     /// <summary>

@@ -2567,12 +2567,6 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
   <data name="Falta.Seguir.Detalle" xml:space="preserve">
     <value>El programa no escucha el micrófono para pasar las diapositivas.</value>
   </data>
-  <data name="Falta.Ortografia.Titulo" xml:space="preserve">
-    <value>Corrector de ortografía</value>
-  </data>
-  <data name="Falta.Ortografia.Detalle" xml:space="preserve">
-    <value>Al escribir no se subrayan las palabras mal escritas.</value>
-  </data>
   <data name="Falta.Transmision.Titulo" xml:space="preserve">
     <value>Transmisión (OBS y vMix)</value>
   </data>
@@ -3626,5 +3620,37 @@ Sí: lo reemplaza.  No: elegir otro nombre.</value>
   </data>
   <data name="DisenoCancion.RestablecerSermonAyuda" xml:space="preserve">
     <value>Esta diapositiva vuelve a su formato (título, puntos, versículo…) y al diseño del sermón; lo que escribiste queda</value>
+  </data>
+  <data name="Texto.Cortar" xml:space="preserve">
+    <value>Cortar</value>
+    <comment>The right click menu of any text box.</comment>
+  </data>
+  <data name="Texto.Copiar" xml:space="preserve">
+    <value>Copiar</value>
+    <comment>The right click menu of any text box.</comment>
+  </data>
+  <data name="Texto.Pegar" xml:space="preserve">
+    <value>Pegar</value>
+    <comment>The right click menu of any text box.</comment>
+  </data>
+  <data name="Ortografia.SinSugerencias" xml:space="preserve">
+    <value>(sin sugerencias)</value>
+    <comment>Right click on a word underlined in red: in the place of the suggestions, when there are none.</comment>
+  </data>
+  <data name="Ortografia.Agregar" xml:space="preserve">
+    <value>Agregar «{0}» al diccionario</value>
+    <comment>Right click on a word underlined in red; {0} is the word.</comment>
+  </data>
+  <data name="Ortografia.Ignorar" xml:space="preserve">
+    <value>Ignorar en este texto</value>
+    <comment>Right click on a word underlined in red: it is no longer marked in that box.</comment>
+  </data>
+  <data name="Ortografia.Ayuda" xml:space="preserve">
+    <value>Las palabras dudosas se subrayan en rojo · clic derecho para las sugerencias</value>
+    <comment>Edición rápida: the tip of the box.</comment>
+  </data>
+  <data name="Ortografia.AyudaDeLaLetra" xml:space="preserve">
+    <value>Las palabras dudosas se subrayan en rojo · clic derecho para las sugerencias o para agregarlas al diccionario</value>
+    <comment>The song editor: the tip of the lyrics box.</comment>
   </data>
 </root>

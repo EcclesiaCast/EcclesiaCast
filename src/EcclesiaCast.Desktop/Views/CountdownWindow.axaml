@@ -91,10 +91,10 @@
                 </controls:HolderRadioButton>
 
                 <TextBlock Classes="section" Text="{t:T Cuenta.Ventana.TextoDeArriba}"/>
-                <TextBox Classes="text" Text="{Binding Heading}"/>
+                <TextBox Classes="text" Text="{Binding Heading}" controls:SpellChecking.Enabled="True"/>
 
                 <TextBlock Classes="section" Text="{t:T Cuenta.Ventana.CuandoLlegaACero}"/>
-                <TextBox Classes="text" Text="{Binding FinishedMessage}"
+                <TextBox Classes="text" Text="{Binding FinishedMessage}" controls:SpellChecking.Enabled="True"
                          ToolTip.Tip="{t:T Cuenta.Ventana.CuandoLlegaACeroAyuda}"/>
 
                 <TextBlock Text="{t:T Cuenta.Ventana.Ademas}" Foreground="White" FontSize="12" Margin="0,10,0,4"/>

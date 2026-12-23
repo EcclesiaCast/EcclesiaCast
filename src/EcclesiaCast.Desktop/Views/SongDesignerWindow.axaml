@@ -246,7 +246,8 @@
                                             <TextBox Name="InlineEditor"
                                                      IsVisible="False"
                                                      AcceptsReturn="True" TextWrapping="Wrap"
-                                                     Foreground="White" CaretBrush="White"/>
+                                                     Foreground="White" CaretBrush="White"
+                                                     controls:SpellChecking.Enabled="True"/>
                                             <Thumb Theme="{StaticResource BoxHandle}" Tag="NW" Cursor="TopLeftCorner"
                                                    HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-6" DragDelta="Handle_DragDelta"/>
                                             <Thumb Theme="{StaticResource BoxHandle}" Tag="N" Cursor="SizeNorthSouth"

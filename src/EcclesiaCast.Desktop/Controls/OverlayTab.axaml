@@ -55,6 +55,7 @@
         <TextBox Name="OverlayTextBox" AcceptsReturn="True" TextWrapping="Wrap"
                  ScrollViewer.VerticalScrollBarVisibility="Auto"
                  Text="{Binding OverlayText}"
+                 controls:SpellChecking.Enabled="True"
                  VerticalContentAlignment="Top"
                  Margin="12,0,12,0"
                  Padding="8,6" FontSize="14"

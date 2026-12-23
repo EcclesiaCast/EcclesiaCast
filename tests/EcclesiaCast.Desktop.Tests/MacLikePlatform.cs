@@ -15,5 +15,6 @@ internal sealed class MacLikePlatform : IPlatformInfo
     public PlatformSystem System => PlatformSystem.Mac;
 
     public bool IsAvailable(Feature feature) => feature is Feature.YouTubeTools or Feature.Updates
-        or Feature.PreviewBeforeProject or Feature.StreamBoxes or Feature.FloatingOutput;
+        or Feature.PreviewBeforeProject or Feature.StreamBoxes or Feature.FloatingOutput
+        or Feature.SpellCheck;
 }

@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.FeedbackWindow"
@@ -29,7 +30,7 @@
 
         <TextBlock Classes="label" Text="Tu comentario"/>
         <TextBox Name="CommentBox" Classes="field" Height="110" AcceptsReturn="True" TextWrapping="Wrap"
-                 Text="{Binding Comment}"/>
+                 Text="{Binding Comment}" controls:SpellChecking.Enabled="True"/>
         <!-- Sin texto no se puede enviar: con sólo el resumen de uso no se entiende qué pasó -->
         <TextBlock Name="CommentHint" FontSize="12" Foreground="{StaticResource FaintBrush}" TextWrapping="Wrap"
                    Margin="0,4,0,0" IsVisible="{Binding ShowCommentHint}"

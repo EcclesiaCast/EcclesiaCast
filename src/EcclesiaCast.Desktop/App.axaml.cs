@@ -95,6 +95,7 @@ public sealed partial class App : Application
         // writes a text (the loading screen above is still in Spanish).
         Presentation.Strings.UiLanguage.ApplyAtStart(
             _services.GetRequiredService<EcclesiaCast.Core.Abstractions.ISettingsStore>());
+        Desktop.Styles.EcclesiaCastTheme.NameTextMenu(this);
         var vm = _services.GetRequiredService<MainViewModel>();
         Composition.Start(_services);
 
