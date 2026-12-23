@@ -21,7 +21,9 @@ namespace EcclesiaCast.Desktop.Controls;
 /// 3. the picture before, held while the new one fades in over it;
 /// 4. the fill of an image background (colour or picture);
 /// 5. the background image (a video's poster in the previews);
-/// 6. in the previews, the small moving copy of the projector's video;
+/// 6. in the previews, the small moving copy of the projector's video; in
+///    every view, a projected web page with the operator's mouse arrow
+///    (ProjectedView.Web.cs);
 /// 7. the slide (text, logo, countdown, black, announcement); a video logo
 ///    is decoded by a hidden player of its own and drawn in the logo layer.
 ///
@@ -30,12 +32,11 @@ namespace EcclesiaCast.Desktop.Controls;
 /// <see cref="IsLiveOutput"/> is set, so the output window of batch 11 is a
 /// window with this inside and nothing more.
 ///
-/// Not drawn, because they do not exist on a Mac: the web page panel and its
-/// mouse arrow, a captured window and YouTube. Where they would go is marked
-/// below; phase 5 brings them to the Avalonia side on Windows, where
+/// Not drawn yet: a captured window and YouTube. Where they would go is
+/// marked below; phase 5 brings them to the Avalonia side on Windows, where
 /// <c>IPlatformInfo.IsAvailable</c> says they exist.
 /// </summary>
-public sealed class ProjectedView : UserControl
+public sealed partial class ProjectedView : UserControl
 {
     public static readonly StyledProperty<MediaItem?> BackgroundMediaProperty =
         AvaloniaProperty.Register<ProjectedView, MediaItem?>(nameof(BackgroundMedia));
@@ -168,10 +169,11 @@ public sealed class ProjectedView : UserControl
         // media and under the text. On the output it covers the video too,
         // whose players go below everything (EnsurePlayers).
         _root.Children.Add(_mediaVeil);
-        // Here, between the picture and the slide, WPF draws the operator's
-        // mouse arrow over a projected web page (WebPointerLayer), and a web
-        // page or a captured window is drawn in _liveVideo. Neither exists on
-        // a Mac (Feature.WebPanel, Feature.WindowCapture): phase 5.
+        // The operator's mouse arrow over a projected web page, which is drawn
+        // in _liveVideo. A captured window will go there too
+        // (Feature.WindowCapture): phase 5.
+        _webPointerLayer.Children.Add(_webPointer);
+        _root.Children.Add(_webPointerLayer);
         _root.Children.Add(_slideView);
         Content = _root;
 
@@ -179,12 +181,15 @@ public sealed class ProjectedView : UserControl
         {
             PerformanceMode.Changed += OnPerformanceChanged;
             TransitionSettings.Changed += OnPerformanceChanged;
+            _onScreen = true;
             ApplyPerformance();
         };
         DetachedFromVisualTree += (_, _) =>
         {
             PerformanceMode.Changed -= OnPerformanceChanged;
             TransitionSettings.Changed -= OnPerformanceChanged;
+            _onScreen = false;
+            HookWeb(false);
         };
     }
 
@@ -236,6 +241,8 @@ public sealed class ProjectedView : UserControl
             _slideView.State = State;
             UpdateLogoVideo();
             UpdateLogoCover();
+            if (BackgroundMedia?.Type == MediaType.Web)
+                ApplyLiveVideo();
         }
         else if (change.Property == CountdownProperty)
             _slideView.Countdown = Countdown;
@@ -689,6 +696,8 @@ public sealed class ProjectedView : UserControl
         MediaFraming.SetBlur(_backgroundImage, radius);
         if (_previousImage.IsVisible)
             MediaFraming.SetBlur(_previousImage, radius);
+        if (BackgroundMedia?.Type == MediaType.Web)
+            MediaFraming.SetBlur(_liveVideo, radius);
     }
 
     // ── La imagen de fondo ───────────────────────────────────────
@@ -954,18 +963,25 @@ public sealed class ProjectedView : UserControl
 
     /// <summary>
     /// In a preview: the small copy of the projector's video, framed exactly
-    /// as the projector frames it.
+    /// as the projector frames it. In every view, a projected web page.
     /// </summary>
     private void ApplyLiveVideo()
     {
+        var isWeb = ShowsWeb;
+        HookWeb(isWeb);
+
         // Only a video background has frames to show; anything else must never
         // sit under a leftover frame of the video that played before it.
-        var frame = IsLiveOutput || PerformanceMode.IsLow || _previewIsHeavy || BackgroundMedia?.Type != MediaType.Video
-            ? null
-            : LiveVideoFrame;
+        var frame = isWeb
+            ? WebFrame()
+            : IsLiveOutput || PerformanceMode.IsLow || _previewIsHeavy || BackgroundMedia?.Type != MediaType.Video
+                ? null
+                : LiveVideoFrame;
         _liveVideo.Source = frame;
         _liveVideo.IsVisible = frame is not null;
         MediaFraming.Apply(_liveVideo, frame is null ? null : BackgroundMedia, ActualWidth, ActualHeight);
+        MediaFraming.SetBlur(_liveVideo, isWeb ? _blurRadius : 0);
+        ApplyWebPointer();
 
         // A poster underneath a live frame is just an older copy of it.
         _backgroundImage.IsVisible = frame is null && _backgroundImage.Source is not null;
@@ -990,7 +1006,7 @@ public sealed class ProjectedView : UserControl
 
         // On the output the fill here is only for a picture drawn here: a fill
         // over the video would cover the very video it is meant to sit behind.
-        var drawsMedia = media is not null && (media.Type is MediaType.Image || !IsLiveOutput);
+        var drawsMedia = media is not null && (media.Type is MediaType.Image or MediaType.Web || !IsLiveOutput);
         var needsFill = drawsMedia && MediaFraming.NeedsFill(media);
         var fill = needsFill ? FillMedia : null;
 
