@@ -113,8 +113,11 @@ oficial de cada una y las guarda junto a tu biblioteca.
   (abajo) y el nombre de Microsoft Corporation. El navegador no va adentro: es
   el Microsoft Edge WebView2 que ya tiene Windows.
   <https://www.nuget.org/packages/Microsoft.Web.WebView2>
-- **C#/WinRT** (`WinRT.Runtime` y `Microsoft.Windows.SDK.NET`). © Microsoft
-  Corporation. MIT. Código: <https://github.com/microsoft/CsWinRT>
+- **C#/WinRT** (`WinRT.Runtime`). © Microsoft Corporation. MIT. Código:
+  <https://github.com/microsoft/CsWinRT>
+- **Microsoft.Windows.SDK.NET**, las llamadas a Windows desde .NET. © Microsoft
+  Corporation. Se distribuye con la licencia del SDK de Windows, no con la MIT:
+  <https://aka.ms/WinSDKLicenseURL>
 
 ## Texto de la licencia MIT
 
