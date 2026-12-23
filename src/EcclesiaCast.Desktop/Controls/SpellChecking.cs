@@ -71,6 +71,9 @@ public static class SpellChecking
         if (sender is not TextBox { IsReadOnly: false } box || UnderlineOf(box) is not { Checker: { } checker } underline)
             return;
 
+        // Whatever this click opens, one still looking for its suggestions is late.
+        var asked = ++underline.MenusAsked;
+
         // The word under the pointer; with the menu key, the one at the caret.
         var byPointer = e.TryGetPosition(underline.Letters, out var point);
         var index = byPointer ? underline.Letters.TextLayout.HitTestPoint(point).TextPosition : box.CaretIndex;
@@ -78,7 +81,7 @@ public static class SpellChecking
             return;
 
         e.Handled = true;
-        underline.MenuOpening = OpenMenuAsync(box, underline, checker, mark, byPointer);
+        underline.MenuOpening = OpenMenuAsync(box, underline, checker, mark, byPointer, asked);
     }
 
     /// <summary>
@@ -86,12 +89,12 @@ public static class SpellChecking
     /// screen's thread, where the output is also drawn.
     /// </summary>
     private static async Task OpenMenuAsync(
-        TextBox box, SpellingUnderline underline, ISpellChecker checker, TextRange mark, bool byPointer)
+        TextBox box, SpellingUnderline underline, ISpellChecker checker, TextRange mark, bool byPointer, int asked)
     {
         var text = underline.Marks.Text;
         var word = text.Substring(mark.Start, mark.Length);
         var suggestions = await Task.Run(() => checker.Suggest(word));
-        if (!box.IsAttachedToVisualTree() || box.Text != text)
+        if (!box.IsAttachedToVisualTree() || box.Text != text || asked != underline.MenusAsked)
             return;
 
         var menu = new MenuFlyout();

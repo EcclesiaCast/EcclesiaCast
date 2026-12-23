@@ -62,6 +62,9 @@ internal sealed class SpellingUnderline : Control
     /// <summary>The menu being put together; the tests wait for it.</summary>
     public Task MenuOpening { get; set; } = Task.CompletedTask;
 
+    /// <summary>How many times a menu was asked for: only the last one opens.</summary>
+    public int MenusAsked { get; set; }
+
     /// <summary>The marked words in sight: all but the one being written.</summary>
     internal IEnumerable<TextRange> Shown =>
         _writing ? Marks.Marks.Where(m => !m.Touches(_box.CaretIndex)) : Marks.Marks;

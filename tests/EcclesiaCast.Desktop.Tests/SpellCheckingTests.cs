@@ -381,6 +381,57 @@ public sealed class SpellCheckingTests : IDisposable
         await Until(() => box.Text == "Cantaré ");
     }
 
+    /// <summary>The suggestions take a moment: a second click meanwhile, on a word or not, is the one that counts.</summary>
+    [AvaloniaTheory]
+    [InlineData("grasia", "Agregar «grasia» al diccionario")]
+    [InlineData("nueva", "Cortar")]
+    public async Task Two_right_clicks_in_a_row_open_one_menu(string second, string row)
+    {
+        EcclesiaCastTheme.NameTextMenu(Application.Current!);
+        var slow = new Slow(PlatformServices.Spelling!);
+        PlatformServices.Spelling = slow;
+        var box = Open("cancion grasia nueva");
+        await Checked(box);
+        box.Focus();
+        var opened = new List<MenuFlyout> { (MenuFlyout)box.ContextFlyout! };
+        box.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == Control.ContextFlyoutProperty && e.NewValue is MenuFlyout menu && !opened.Contains(menu))
+                opened.Add(menu);
+        };
+
+        ClickRight(box, 2);
+        var first = SpellChecking.UnderlineOf(box)!.MenuOpening;
+        ClickRight(box, box.Text!.IndexOf(second, StringComparison.Ordinal) + 2);
+        slow.Ready.Set();
+        await first;
+        await SpellChecking.UnderlineOf(box)!.MenuOpening;
+        ScreenBenchTests.Settle();
+
+        Assert.Contains(row, Rows(Assert.Single(opened, m => m.IsOpen)));
+        box.ContextFlyout!.Hide();
+        ScreenBenchTests.Settle();
+        Assert.Same(opened[0], box.ContextFlyout);
+    }
+
+    /// <summary>Its suggestions wait until the test says so.</summary>
+    private sealed class Slow(ISpellChecker real) : ISpellChecker
+    {
+        public ManualResetEventSlim Ready { get; } = new();
+
+        public event EventHandler? WordsChanged { add => real.WordsChanged += value; remove => real.WordsChanged -= value; }
+
+        public IReadOnlyList<TextRange> Check(string text, TextRange range) => real.Check(text, range);
+
+        public IReadOnlyList<string> Suggest(string word)
+        {
+            Ready.Wait(TimeSpan.FromSeconds(20));
+            return real.Suggest(word);
+        }
+
+        public void Add(string word) => real.Add(word);
+    }
+
     [AvaloniaFact]
     public async Task The_menu_key_opens_it_for_the_word_at_the_caret()
     {
@@ -570,10 +621,7 @@ public sealed class SpellCheckingTests : IDisposable
 
     private static async Task<MenuFlyout> RightClick(TextBox box, int index, bool close = false)
     {
-        var letters = box.GetVisualDescendants().OfType<TextPresenter>().Single();
-        var word = letters.TextLayout.HitTestTextRange(index, 1).First();
-        var window = (Window)TopLevel.GetTopLevel(box)!;
-        TestMouse.Click(window, letters.TranslatePoint(word.Center, window)!.Value, MouseButton.Right);
+        ClickRight(box, index);
         await SpellChecking.UnderlineOf(box)!.MenuOpening;
         ScreenBenchTests.Settle();
         var menu = Assert.IsType<MenuFlyout>(box.ContextFlyout);
@@ -585,6 +633,14 @@ public sealed class SpellCheckingTests : IDisposable
         }
 
         return menu;
+    }
+
+    private static void ClickRight(TextBox box, int index)
+    {
+        var letters = box.GetVisualDescendants().OfType<TextPresenter>().Single();
+        var word = letters.TextLayout.HitTestTextRange(index, 1).First();
+        var window = (Window)TopLevel.GetTopLevel(box)!;
+        TestMouse.Click(window, letters.TranslatePoint(word.Center, window)!.Value, MouseButton.Right);
     }
 
     private static List<string> Rows(MenuFlyout menu) => menu.Items.Select(row => row switch
