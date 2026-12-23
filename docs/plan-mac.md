@@ -2373,3 +2373,21 @@ push, sobre b776d4f):
   dibujado: canción, 9 a 12 ms sin corrector y 8 a 12 con él; sermón, 35 sin corrector y 33 a 38 con
   él. Las sugerencias tardan 11 a 132 ms, también en otro hilo.
 - **Peso:** 1,1 MB en el disco (diccionario 880 KB, biblioteca 218 KB); comprimido, unos 330 KB.
+
+**Revisión de la 28q, lo decidido (23/12/2026, rama `claude/mac-batch-28q-review-3dd996`).**
+
+- **`diccionario.lex` guardado como «Unicode» (UTF-16):** la palabra nueva se agregaba en UTF-8 y se
+  perdía. Ahora se agrega en la codificación que tiene el archivo, y un archivo vacío recibe su marca.
+  WPF lee los dos formatos, pero al agregar tiene la misma falla, y además pega la palabra nueva a la
+  última si el archivo no termina en un renglón nuevo. En WPF no se tocó.
+- **El archivo tomado por otro programa** (un antivirus, una copia): se lee aunque esté abierto para
+  escribir y, si no se pudo, se prueba de nuevo en cada revisión. Antes, las palabras de la iglesia
+  quedaban marcadas hasta cerrar el programa.
+- **Dos clics derechos seguidos** abrían dos menús, porque las sugerencias tardan. Vale el último
+  clic. Si las sugerencias fallan, el menú se abre igual, con Cortar, Copiar y Pegar.
+- **Mirado y bien:** cerrar la ventana en medio de una revisión no deja cajas en memoria; una palabra
+  de 100.000 letras se revisa en 6 ms y no se le buscan sugerencias; un solo renglón de 700.000
+  letras, en 0,8 s, en otro hilo; reemplazar junto a emojis y con acentos descompuestos deja el
+  cursor al final de la palabra y se deshace y rehace de a un paso.
+- **La página web:** la lista de `sitio/mac.html` es la de `MissingOnMac.cs`, título por título, y una
+  prueba las compara. Quien saque algo de una lo tiene que sacar de la otra.
