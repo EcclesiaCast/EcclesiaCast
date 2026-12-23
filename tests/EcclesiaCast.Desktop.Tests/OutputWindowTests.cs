@@ -168,12 +168,11 @@ public sealed class OutputWindowTests
 
             world.Presentation.ShowNamePlate(new NamePlate("Ana Ruiz", "Anuncios", VideoEngineForTests.TestVideo));
             Dispatcher.UIThread.RunJobs();
-            var video = slide.PlateVideo!;
+            var video = slide.PlatePlayer!;
             var image = slide.GetVisualDescendants().OfType<Image>().Single(i => i.Name == "NamePlateImage");
             WaitFor(() => video.FramesDrawn > 2);
 
             Assert.NotSame(background, video);
-            Assert.False(video.IsVisible);
             Assert.NotNull(image.Source);
             Assert.True(slide.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "NamePlateMediaBox").IsVisible);
 
@@ -190,10 +189,11 @@ public sealed class OutputWindowTests
             WaitFor(() => background.FramesDrawn > backgroundFrames + 2);
             Assert.True(background.State.IsPlaying);
 
-            // Put up again, the same player takes it.
+            // Put up again, it plays again.
+            Assert.Null(slide.PlatePlayer);
             world.Presentation.ShowNamePlate(new NamePlate("Juan Pérez", "Pastor", VideoEngineForTests.TestVideo));
             Dispatcher.UIThread.RunJobs();
-            Assert.Same(video, slide.PlateVideo);
+            video = slide.PlatePlayer!;
             WaitFor(() => video.State.IsPlaying && image.Source is not null);
 
             // A plate without picture takes the video away.
@@ -229,7 +229,7 @@ public sealed class OutputWindowTests
             window.Show();
             slide.NamePlate = new NamePlate("Ana Ruiz", "Anuncios", VideoEngineForTests.TestVideo);
             Dispatcher.UIThread.RunJobs();
-            var video = slide.PlateVideo!;
+            var video = slide.PlatePlayer!;
             WaitFor(() => video.State.IsPlaying);
 
             window.Close();
@@ -242,6 +242,130 @@ public sealed class OutputWindowTests
             PlatformServices.Video = before;
         }
     }
+
+    /// <summary>
+    /// The projector and LIVE show the same plate: one player for both, paused
+    /// only when neither is seen and closed with the last one.
+    /// </summary>
+    [AvaloniaFact]
+    public void Every_view_of_a_video_plate_shares_one_player()
+    {
+        if (VideoEngineForTests.Engine is not { } engine)
+        {
+            Assert.Skip("LibVLC no se pudo cargar en esta máquina: la prueba del video de la placa no corre acá.");
+            return;
+        }
+
+        var before = PlatformServices.Video;
+        PlatformServices.Video = new VideoEngine(engine);
+        var plate = new NamePlate("Ana Ruiz", "Anuncios", VideoEngineForTests.TestVideo);
+        var output = new SlideView { AnimateTransitions = false };
+        var live = new SlideView { AnimateTransitions = false };
+        var first = new Window { Width = 640, Height = 360, Content = output };
+        var second = new Window { Width = 640, Height = 360, Content = live };
+        try
+        {
+            first.Show();
+            second.Show();
+            output.NamePlate = plate;
+            var video = output.PlatePlayer!;
+            WaitFor(() => video.FramesDrawn > 0);
+
+            // The one that comes later has the picture at once.
+            live.NamePlate = plate;
+            Assert.Same(video, live.PlatePlayer);
+            Assert.NotNull(PlateImage(live).Source);
+            Assert.Same(PlateImage(output).Source, PlateImage(live).Source);
+
+            // The output is switched off: LIVE goes on, as in WPF.
+            output.PausePlateVideo(true);
+            var frames = video.FramesDrawn;
+            WaitFor(() => video.FramesDrawn > frames + 2);
+
+            live.PausePlateVideo(true);
+            WaitFor(() => !video.State.IsPlaying);
+            output.PausePlateVideo(false);
+            WaitFor(() => video.State.IsPlaying);
+
+            output.NamePlate = null;
+            Assert.Null(PlateImage(output).Source);
+            Assert.True(video.State.HasVideo);
+            second.Close();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(PlaybackState.None, video.State);
+        }
+        finally
+        {
+            first.Close();
+            second.Close();
+            PlatformServices.Video = before;
+        }
+    }
+
+    /// <summary>Plates changed in a hurry, a file that is no video, one that is gone, a view in no window.</summary>
+    [AvaloniaFact]
+    public void Quick_changes_and_broken_files_of_a_video_plate_leave_nothing_behind()
+    {
+        if (VideoEngineForTests.Engine is not { } engine)
+        {
+            Assert.Skip("LibVLC no se pudo cargar en esta máquina: la prueba del video de la placa no corre acá.");
+            return;
+        }
+
+        var before = PlatformServices.Video;
+        PlatformServices.Video = new VideoEngine(engine);
+        var folder = Directory.CreateTempSubdirectory("ecclesiacast-placa-");
+        var other = Path.Combine(folder.FullName, "otro.mp4");
+        var broken = Path.Combine(folder.FullName, "roto.mp4");
+        File.Copy(VideoEngineForTests.TestVideo, other);
+        File.WriteAllText(broken, "esto no es un video");
+        var slide = new SlideView { AnimateTransitions = false };
+        try
+        {
+            // Not in a window yet: nothing plays until it is.
+            slide.NamePlate = new NamePlate("Ana", "", other);
+            Assert.Null(slide.PlatePlayer);
+
+            var window = new Window { Width = 640, Height = 360, Content = slide };
+            window.Show();
+            var players = new List<VlcVideoSurface> { slide.PlatePlayer! };
+            for (var i = 0; i < 6; i++)
+            {
+                slide.NamePlate = new NamePlate("Ana", "", i % 2 == 0 ? VideoEngineForTests.TestVideo : other);
+                players.Add(slide.PlatePlayer!);
+                if (i % 3 == 0)
+                    Dispatcher.UIThread.RunJobs();
+            }
+
+            WaitFor(() => players[^1].FramesDrawn > 2 && PlateImage(slide).Source is not null);
+            Assert.All(players.SkipLast(1), p => Assert.Equal(PlaybackState.None, p.State));
+
+            // Broken: the box is empty, as in WPF, and the next one plays.
+            slide.NamePlate = new NamePlate("Ana", "", broken);
+            WaitForAWhile(TimeSpan.FromMilliseconds(300));
+            Assert.Null(PlateImage(slide).Source);
+
+            slide.NamePlate = new NamePlate("Ana", "", Path.Combine(folder.FullName, "no está.mp4"));
+            Assert.Null(slide.PlatePlayer);
+            Assert.False(slide.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "NamePlateMediaBox").IsVisible);
+
+            slide.NamePlate = new NamePlate("Ana", "", other);
+            var last = slide.PlatePlayer!;
+            WaitFor(() => last.FramesDrawn > 2);
+            window.Close();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Null(slide.PlatePlayer);
+            Assert.Equal(PlaybackState.None, last.State);
+        }
+        finally
+        {
+            PlatformServices.Video = before;
+            folder.Delete(recursive: true);
+        }
+    }
+
+    private static Image PlateImage(SlideView slide) =>
+        slide.GetVisualDescendants().OfType<Image>().Single(i => i.Name == "NamePlateImage");
 
     private static void WaitFor(Func<bool> done, [CallerArgumentExpression(nameof(done))] string? what = null)
     {

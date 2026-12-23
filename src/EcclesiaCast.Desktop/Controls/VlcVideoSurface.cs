@@ -306,11 +306,14 @@ public sealed class VlcVideoSurface : Panel
 
         var sound = silent ? "sin sonido" : $"con sonido al {Math.Clamp(media.Volume, 0, 100)} %";
         if (playable == media.Path)
-            Log.Information("Video de fondo: {Name} ({Path}), {Sound}", media.Name, media.Path, sound);
+            Log.Information("{What:l}: {Name} ({Path}), {Sound}", LogName, media.Name, media.Path, sound);
         else
-            Log.Information("Video de fondo: {Name} ({Path}) desde su copia liviana {Copy}, {Sound}",
-                media.Name, media.Path, playable, sound);
+            Log.Information("{What:l}: {Name} ({Path}) desde su copia liviana {Copy}, {Sound}",
+                LogName, media.Name, media.Path, playable, sound);
     }
+
+    /// <summary>What this player is, in the log.</summary>
+    internal string LogName { get; init; } = "Video de fondo";
 
     /// <summary>
     /// The audio output VLC opens: the system's default device of the moment
@@ -791,7 +794,7 @@ public sealed class VlcVideoSurface : Panel
             player.SetVideoFormatCallbacks(_formatCb, _cleanupCb);
             player.SetVideoCallbacks(_lockCb, null, _displayCb);
 
-            player.EncounteredError += (_, _) => Log.Error("VLC no pudo reproducir el video de fondo");
+            player.EncounteredError += (_, _) => Log.Error("VLC no pudo reproducir el {What:l}", LogName.ToLowerInvariant());
             player.Playing += (_, _) => CheckSoundTrack(player);
             player.EndReached += (_, _) =>
                 Dispatcher.UIThread.Post(() => Ended?.Invoke(this, EventArgs.Empty));
@@ -808,7 +811,11 @@ public sealed class VlcVideoSurface : Panel
         }
     }
 
-    private void Dispose()
+    /// <summary>
+    /// Lets the player and its memory go. It happens by itself when the surface
+    /// leaves its window; one in no window (<see cref="PlateVideo"/>) is told.
+    /// </summary>
+    internal void Dispose()
     {
         AudioOutputChanges.OutputChanged -= OnAudioOutputChanged;
         PlayerSound.SessionChanged -= OnMasterChanged;

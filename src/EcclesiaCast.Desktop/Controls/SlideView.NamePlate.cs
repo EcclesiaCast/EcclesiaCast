@@ -3,10 +3,9 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using EcclesiaCast.Core.Media;
+using Avalonia.VisualTree;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Presentation.Services;
-using MediaType = EcclesiaCast.Core.Media.MediaType;
 
 namespace EcclesiaCast.Desktop.Controls;
 
@@ -16,7 +15,7 @@ namespace EcclesiaCast.Desktop.Controls;
 /// looks, where it sits and how it comes and goes all come from its style
 /// (<see cref="NamePlateStyle"/>). With the «aviso al pie» on, it sits above it.
 /// The picture may be a short video, played over and over without sound (WPF
-/// plays it with a <c>MediaElement</c>; here a <see cref="VlcVideoSurface"/>).
+/// plays it with a <c>MediaElement</c>; here it is <see cref="Controls.PlateVideo"/>).
 /// </summary>
 public partial class SlideView
 {
@@ -330,7 +329,7 @@ public partial class SlideView
 
         if (NamePlateMedia.IsVideo(path))
         {
-            ShowPlateVideo(plate, path);
+            ShowPlateVideo(path);
         }
         else if (LoadPlateBitmap(path) is { } bitmap)
         {
@@ -359,71 +358,69 @@ public partial class SlideView
 
     private void StopPlateMedia()
     {
-        _plateVideoItem = null;
-        _plateVideo?.Stop();
+        _plateVideoPath = null;
+        LeavePlateVideo();
         NamePlateImage.Source = null;
         _plateMediaPath = null;
     }
 
     // ── El video corto al lado ───────────────────────────────────
 
-    /// <summary>
-    /// The plate's own player, apart from the background's: made with the
-    /// first video plate this view shows and kept, stopped, between plates. It
-    /// lets its player go when the view leaves the screen.
-    /// </summary>
-    private VlcVideoSurface? _plateVideo;
+    /// <summary>This view's part of the video (<see cref="Controls.PlateVideo"/>), while it is on the screen.</summary>
+    private PlateVideo.Viewer? _plateVideo;
 
-    private MediaItem? _plateVideoItem;
+    private string? _plateVideoPath;
     private bool _plateVideoPaused;
 
-    /// <summary>For the tests.</summary>
-    internal VlcVideoSurface? PlateVideo => _plateVideo;
+    /// <summary>The player, for the tests.</summary>
+    internal VlcVideoSurface? PlatePlayer => _plateVideo?.Surface;
 
-    /// <summary>Silent, over and over, as WPF's <c>MediaElement</c>.</summary>
-    private void ShowPlateVideo(NamePlate plate, string path)
+    private void ShowPlateVideo(string path)
     {
-        if (_plateVideo is null)
-        {
-            // Never seen: it only decodes, and its frames are drawn in the
-            // plate's image, which keeps the shape of the video.
-            var video = new VlcVideoSurface { IsVisible = false, HoldFade = TimeSpan.Zero };
-            video.FrameSourceChanged += (_, frame) =>
-            {
-                if (_plateVideoItem is not null)
-                    NamePlateImage.Source = frame;
-            };
-            video.FrameWritten += (_, _) => NamePlateImage.InvalidateVisual();
-            // Back on the screen after leaving it: it starts again.
-            video.AttachedToVisualTree += (_, _) => video.Show(_plateVideoItem);
-            NamePlateMediaGrid.Children.Add(video);
-            video.SetCovered(_plateVideoPaused);
-            _plateVideo = video;
-        }
+        _plateVideoPath = path;
+        WatchPlateVideo();
+    }
 
-        _plateVideoItem = new MediaItem
-        {
-            Id = 1,
-            Name = plate.Name.Trim(),
-            Type = MediaType.Video,
-            Path = path,
-            EndBehavior = VideoEndBehavior.Loop,
-            Muted = true,
-        };
-        _plateVideo.Show(_plateVideoItem);
+    /// <summary>
+    /// Only a view on the screen keeps the video playing: one that was never
+    /// put in a window, or left it, has no moment to let the player go.
+    /// </summary>
+    private void WatchPlateVideo()
+    {
+        if (_plateVideo is null && _plateVideoPath is { } path && this.IsAttachedToVisualTree())
+            _plateVideo = PlateVideo.Watch(path, Path.GetFileName(path), NamePlateImage, _plateVideoPaused);
+    }
+
+    private void LeavePlateVideo()
+    {
+        _plateVideo?.Dispose();
+        _plateVideo = null;
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        WatchPlateVideo();
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        LeavePlateVideo();
     }
 
     /// <summary>The output switched off: the plate's video waits with the others.</summary>
     internal void PausePlateVideo(bool paused)
     {
         _plateVideoPaused = paused;
-        _plateVideo?.SetCovered(paused);
+        if (_plateVideo is not null)
+            _plateVideo.Paused = paused;
     }
 
     /// <summary>The window is closing: nothing is left decoding.</summary>
     internal void StopPlateVideo()
     {
-        if (_plateVideoItem is not null)
+        if (_plateVideoPath is not null)
             StopPlateMedia();
     }
 
