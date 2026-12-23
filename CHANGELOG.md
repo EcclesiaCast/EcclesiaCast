@@ -128,6 +128,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 - «Buscar fondos en Pixabay»: un video con un tamaño disparatado ya no puede cerrar el programa al
   pasarle el mouse por encima; se queda la miniatura.
+- **Cambiar la pantalla del escenario con el escenario prendido lo mueve en el momento.** Antes, elegir
+  otra pantalla en el ▾ al lado de 🎭 (o en Ajustes → Pantallas) no hacía nada hasta apagar y volver a
+  prender el escenario, y recién ahí se guardaba la elección. Ahora se mueve ahí mismo y queda guardada
+  para la próxima vez. Si la pantalla elegida es la misma de la salida, avisa y el escenario se queda
+  donde estaba.
 - **Control desde el celular y salida para OBS: una página web ajena ya no puede mandar órdenes.** El
   servidor sólo responde si se lo llama por una dirección IP, por «localhost» o por el nombre de la PC,
   y sólo acepta órdenes de sus propias páginas. Si usabas otra dirección (por ejemplo un nombre puesto
