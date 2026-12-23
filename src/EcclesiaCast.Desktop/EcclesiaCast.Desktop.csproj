@@ -44,6 +44,13 @@
     <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="THIRD-PARTY-NOTICES.md" />
   </ItemGroup>
 
+  <!-- The spelling checker's Spanish dictionary, from LibreOffice (GPL 3 or
+       later; mac/licencias/Ortografia.md), as published, and our own list
+       of what it lacks. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\Spelling\es_AR.aff;Assets\Spelling\es_AR.dic;Assets\Spelling\palabras-iglesia.txt" LogicalName="Spelling/%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <!-- The free fonts that come with the program (SIL OFL 1.1), each in its
        folder with its license: Selawik (Microsoft, the measures of Segoe UI),
        Carlito (the measures of Calibri) and Anton (titles). The licenses go
@@ -78,6 +85,7 @@
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.*" />
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageReference Include="WeCantSpell.Hunspell" Version="7.0.1" />
   </ItemGroup>
 
   <!-- LibVLC itself: the official VideoLAN packages, as the tests use them.

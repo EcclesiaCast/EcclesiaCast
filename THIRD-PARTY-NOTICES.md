@@ -64,6 +64,19 @@ archivo están dentro del programa, en
 - **QRCoder 1.8.0**. © 2013-2025 Raffael Herrmann; © 2024-2025 Shane Krueger.
   MIT. Código: <https://github.com/Shane32/QRCoder>
 
+## Corrector de ortografía
+
+- **WeCantSpell.Hunspell 7.0.1** (Hunspell para .NET). © 2002-2005 Kevin
+  Hendricks, Németh László y otros colaboradores de Hunspell y de esta versión.
+  MPL 1.1, GPL 2 o posterior, o LGPL 2.1 o posterior; EcclesiaCast la usa con la
+  GPL (`Hunspell.txt`). Código:
+  <https://github.com/aarondandy/WeCantSpell.Hunspell>
+- **Diccionario de español `es_AR` de LibreOffice** (RLA-ES 2.9). © Santiago
+  Bosio y colaboradores. GPL 3 o posterior, LGPL 3 o posterior, o MPL 1.1 o
+  posterior; EcclesiaCast lo usa con la GPL 3, la misma del programa, sin
+  cambios. Código: <https://github.com/LibreOffice/dictionaries> y
+  <https://github.com/sbosio/rla-es>. Más detalles en `Ortografia.md`.
+
 ## Letras
 
 Van en `EcclesiaCast.app/Contents/MacOS/Assets/Fonts`, cada una con su
