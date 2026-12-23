@@ -242,12 +242,18 @@
                               SelectionChanged="BoxPicker_Changed"
                               ToolTip="Lo que edita la caja del lienzo: la letra de la canción o uno de los cuadros agregados"/>
                     <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                        <Button Content="➕ Cuadro de texto" Style="{StaticResource DarkButton}" FontSize="11"
-                                Padding="10,4" Click="AddTextBox_Click"
+                        <Button Content="➕ Texto" Style="{StaticResource DarkButton}" FontSize="11"
+                                Padding="8,4" Click="AddTextBox_Click"
                                 ToolTip="Agrega otro cuadro a esta diapositiva: un título, una referencia, una traducción"/>
+                        <Button Content="🖼 Imagen…" Style="{StaticResource DarkButton}" FontSize="11"
+                                Padding="8,4" Margin="6,0,0,0" Click="AddImage_Click"
+                                ToolTip="Agrega una imagen (un PNG sin fondo, un logo, una foto). El programa guarda su propia copia."/>
+                        <Button Content="◼ Figura ▾" Style="{StaticResource DarkButton}" FontSize="11"
+                                Padding="8,4" Margin="6,0,0,0" Click="AddShape_Click"
+                                ToolTip="Agrega un rectángulo, un círculo o una línea"/>
                         <Button x:Name="RemoveBoxButton" Content="🗑" Style="{StaticResource DarkButton}" FontSize="11"
                                 Padding="10,4" Margin="6,0,0,0" IsEnabled="False" Click="RemoveTextBox_Click"
-                                ToolTip="Quita el cuadro elegido"/>
+                                ToolTip="Quita lo elegido"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                         <Button x:Name="BringForwardButton" Content="▲ Traer adelante" Style="{StaticResource DarkButton}" FontSize="11"
@@ -256,6 +262,14 @@
                         <Button x:Name="SendBackButton" Content="▼ Enviar atrás" Style="{StaticResource DarkButton}" FontSize="11"
                                 Padding="10,4" Margin="6,0,0,0" IsEnabled="False" Click="SendBack_Click"
                                 ToolTip="Dibuja el cuadro elegido debajo de los demás, un lugar"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Content="💾 Guardar como diseño…" Style="{StaticResource DarkButton}" FontSize="11"
+                                Padding="8,4" Click="SaveLayout_Click"
+                                ToolTip="Guarda el armado de esta diapositiva (imágenes, figuras, cuadros y lugares) con un nombre, para usarlo en otras"/>
+                        <Button Content="Mis diseños ▾" Style="{StaticResource DarkButton}" FontSize="11"
+                                Padding="8,4" Margin="6,0,0,0" Click="Layouts_Click"
+                                ToolTip="Pone en esta diapositiva un diseño que guardaste, o lo borra"/>
                     </StackPanel>
                     <!-- Sin foco: así el editor sigue abierto, con su selección -->
                     <StackPanel x:Name="MarksPanel" Orientation="Horizontal" Margin="0,6,0,0" Visibility="Collapsed">
@@ -270,6 +284,8 @@
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                     <RadioButton x:Name="TextSectionPill" Content="Texto" IsChecked="True"
                                  Style="{StaticResource SectionPill}"/>
+                    <RadioButton x:Name="ElementSectionPill" Content="Elemento" Style="{StaticResource SectionPill}"
+                                 Visibility="Collapsed" ToolTip="Color, opacidad, sombra y borde de lo elegido"/>
                     <RadioButton x:Name="BoxSectionPill" Content="Caja" Style="{StaticResource SectionPill}"/>
                     <RadioButton x:Name="VersesSectionPill" Content="Versículos" Style="{StaticResource SectionPill}"
                                  Visibility="Collapsed"
@@ -385,6 +401,145 @@
                                 <CheckBox x:Name="FitWidthCheck" Content="Ajustar a una línea" Margin="0,12,0,0"
                                           Checked="Style_Changed" Unchecked="Style_Changed"
                                           ToolTip="Achica el texto hasta que cada renglón entre en una sola línea"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+
+                    <!-- Imagen, figura, tarjeta o QR: su color, su sombra y su borde -->
+                    <Grid Visibility="{Binding IsChecked, ElementName=ElementSectionPill, Converter={StaticResource BoolToVis}}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,6,0">
+                            <StackPanel>
+                                <StackPanel x:Name="ShapeColorPanel">
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Color" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <Button x:Name="ShapeColorButton" DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
+                                            Style="{StaticResource DarkButton}" Click="PickShapeColor_Click" ToolTip="Elegir el color">
+                                        <Border x:Name="ShapeSwatch" Width="16" Height="16" CornerRadius="3" BorderBrush="{StaticResource LineBrush}"
+                                                BorderThickness="1"/>
+                                    </Button>
+                                    <TextBox x:Name="ShapeColorBox" Style="{StaticResource Field}" TextChanged="Element_Changed"/>
+                                </DockPanel>
+                                </StackPanel>
+                                <StackPanel x:Name="OpacityPanel">
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Opacidad" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock DockPanel.Dock="Right" Width="34" FontSize="11" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"
+                                               Text="{Binding Value, ElementName=OpacitySlider, StringFormat={}{0:0}}"/>
+                                    <Slider x:Name="OpacitySlider" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            VerticalAlignment="Center" ValueChanged="Element_Changed"/>
+                                </DockPanel>
+                                </StackPanel>
+                                <StackPanel x:Name="CornerPanel">
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Esquinas" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock DockPanel.Dock="Right" Width="34" FontSize="11" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"
+                                               Text="{Binding Value, ElementName=CornerSlider, StringFormat={}{0:0}}"/>
+                                    <Slider x:Name="CornerSlider" Minimum="0" Maximum="200" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            VerticalAlignment="Center" ValueChanged="Element_Changed"/>
+                                </DockPanel>
+                                </StackPanel>
+                                <StackPanel x:Name="ThicknessPanel">
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Grosor" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock DockPanel.Dock="Right" Width="34" FontSize="11" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"
+                                               Text="{Binding Value, ElementName=ThicknessSlider, StringFormat={}{0:0}}"/>
+                                    <Slider x:Name="ThicknessSlider" Minimum="1" Maximum="60" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            VerticalAlignment="Center" ValueChanged="Element_Changed"/>
+                                </DockPanel>
+                                    <Button Content="⟳ Horizontal / vertical" Style="{StaticResource DarkButton}" FontSize="11" Padding="10,4"
+                                            Margin="0,6,0,0" HorizontalAlignment="Left" Click="TurnLine_Click"/>
+                                </StackPanel>
+                                <StackPanel x:Name="LayerPanel">
+                                    <CheckBox x:Name="BehindCheck" Content="Detrás de la letra" Margin="0,10,0,0"
+                                              Checked="Element_Changed" Unchecked="Element_Changed"/>
+                                    <Button x:Name="RepeatButton" Content="⧉ Repetir en todas las diapositivas" Style="{StaticResource DarkButton}"
+                                            FontSize="11" Padding="10,4" Margin="0,8,0,0" HorizontalAlignment="Left" Click="RepeatElement_Click"
+                                            ToolTip="Pone este elemento, igual y en el mismo lugar, en las demás diapositivas"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="CardPanel">
+                                    <CheckBox x:Name="CardCheck" Content="Tarjeta de fondo" Margin="0,4,0,0"
+                                              Checked="Element_Changed" Unchecked="Element_Changed"/>
+                                    <StackPanel IsEnabled="{Binding IsChecked, ElementName=CardCheck}">
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Color" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <Button x:Name="CardColorButton" DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
+                                            Style="{StaticResource DarkButton}" Click="PickCardColor_Click" ToolTip="Elegir el color de la tarjeta">
+                                        <Border x:Name="CardSwatch" Width="16" Height="16" CornerRadius="3" BorderBrush="{StaticResource LineBrush}"
+                                                BorderThickness="1"/>
+                                    </Button>
+                                    <TextBox x:Name="CardColorBox" Style="{StaticResource Field}" TextChanged="Element_Changed"/>
+                                </DockPanel>
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Opacidad" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock DockPanel.Dock="Right" Width="34" FontSize="11" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"
+                                               Text="{Binding Value, ElementName=CardOpacitySlider, StringFormat={}{0:0}}"/>
+                                    <Slider x:Name="CardOpacitySlider" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            VerticalAlignment="Center" ValueChanged="Element_Changed"/>
+                                </DockPanel>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <CheckBox x:Name="ElementShadowCheck" Content="Sombra" Margin="0,12,0,0"
+                                          Checked="Element_Changed" Unchecked="Element_Changed"/>
+                                <StackPanel IsEnabled="{Binding IsChecked, ElementName=ElementShadowCheck}">
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Intensidad" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock DockPanel.Dock="Right" Width="34" FontSize="11" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"
+                                               Text="{Binding Value, ElementName=ShadowStrengthSlider, StringFormat={}{0:0}}"/>
+                                    <Slider x:Name="ShadowStrengthSlider" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            VerticalAlignment="Center" ValueChanged="Element_Changed"/>
+                                </DockPanel>
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Distancia" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock DockPanel.Dock="Right" Width="34" FontSize="11" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"
+                                               Text="{Binding Value, ElementName=ShadowDistanceSlider, StringFormat={}{0:0}}"/>
+                                    <Slider x:Name="ShadowDistanceSlider" Minimum="0" Maximum="60" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            VerticalAlignment="Center" ValueChanged="Element_Changed"/>
+                                </DockPanel>
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Difuminado" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock DockPanel.Dock="Right" Width="34" FontSize="11" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"
+                                               Text="{Binding Value, ElementName=ShadowBlurSlider, StringFormat={}{0:0}}"/>
+                                    <Slider x:Name="ShadowBlurSlider" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            VerticalAlignment="Center" ValueChanged="Element_Changed"/>
+                                </DockPanel>
+                                </StackPanel>
+
+                                <CheckBox x:Name="BorderCheck" Content="Borde" Margin="0,12,0,0"
+                                          Checked="Element_Changed" Unchecked="Element_Changed"/>
+                                <StackPanel IsEnabled="{Binding IsChecked, ElementName=BorderCheck}">
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Grosor" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock DockPanel.Dock="Right" Width="34" FontSize="11" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"
+                                               Text="{Binding Value, ElementName=BorderWidthSlider, StringFormat={}{0:0}}"/>
+                                    <Slider x:Name="BorderWidthSlider" Minimum="1" Maximum="40" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            VerticalAlignment="Center" ValueChanged="Element_Changed"/>
+                                </DockPanel>
+                                <DockPanel Margin="0,4,0,0">
+                                    <TextBlock Text="Color" FontSize="11" Width="72" VerticalAlignment="Center"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                    <Button x:Name="BorderColorButton" DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
+                                            Style="{StaticResource DarkButton}" Click="PickBorderColor_Click" ToolTip="Elegir el color del borde">
+                                        <Border x:Name="BorderSwatch" Width="16" Height="16" CornerRadius="3" BorderBrush="{StaticResource LineBrush}"
+                                                BorderThickness="1"/>
+                                    </Button>
+                                    <TextBox x:Name="BorderColorBox" Style="{StaticResource Field}" TextChanged="Element_Changed"/>
+                                </DockPanel>
+                                </StackPanel>
+                                <TextBlock x:Name="CardHint" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0"
+                                           Foreground="{StaticResource FaintBrush}"
+                                           Text="En un cuadro de texto, la sombra es de la tarjeta: sin tarjeta no se ve."/>
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>

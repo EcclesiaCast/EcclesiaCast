@@ -110,6 +110,9 @@ public interface IRemoteHost
     /// </summary>
     string? GetCountdownBackdropFile();
 
+    /// <summary>The pictures and shapes of the slide on the stream, by the key the state gave; a PNG, or null.</summary>
+    byte[]? GetElementsPicture(string key);
+
     /// <summary>Runs one action; <paramref name="index"/> is used by the ones that take a target.</summary>
     void Execute(string action, int? index);
 }
@@ -179,7 +182,9 @@ public sealed record RemoteOutput(
     bool Vertical = false,
     string Qr = "",
     bool PlateBesideWords = false,
-    RemoteEmphasis? Emphasis = null);
+    RemoteEmphasis? Emphasis = null,
+    string DecorBehind = "",
+    string DecorFront = "");
 
 /// <summary>
 /// The words of the main text written between asterisks, as [start, length]

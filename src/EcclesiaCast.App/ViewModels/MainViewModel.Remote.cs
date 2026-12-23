@@ -395,7 +395,9 @@ public sealed partial class MainViewModel
             CountdownStyle: overlays && countdown is not null ? countdown.Style.Normalized() : null,
             CountdownBackdrop: countdownFile is null ? string.Empty : NamePlateMedia.IsVideo(countdownFile) ? "video" : "imagen",
             CountdownBackdropKey: countdownFile is null ? string.Empty : PlateFileKey(countdownFile),
-            Qr: Controls.QrArt.PngDataUri(qr));
+            Qr: Controls.QrArt.PngDataUri(qr),
+            DecorBehind: showText ? _streamElements.Key(over?.FreeElements, behind: true, BroadcastShapeSettings.IsVertical) : string.Empty,
+            DecorFront: showText ? _streamElements.Key(over?.FreeElements, behind: false, BroadcastShapeSettings.IsVertical) : string.Empty);
 
         // The page asks for the picture again only when it is another file.
         static string PlateFileKey(string file) =>
@@ -490,6 +492,10 @@ public sealed partial class MainViewModel
     };
 
     string? IRemoteHost.GetCountdownBackdropFile() => CountdownBackdropFile();
+
+    private readonly StreamElements _streamElements = new();
+
+    byte[]? IRemoteHost.GetElementsPicture(string key) => _streamElements.Picture(key);
 
     string? IRemoteHost.GetNamePlateFile() =>
         _presentation.NamePlate is { } shown && shown.Look.Design != NamePlateDesign.Classic

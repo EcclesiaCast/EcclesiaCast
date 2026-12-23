@@ -764,11 +764,39 @@ Botón **🎨 Temas** en la barra superior:
   en Biblia**.
 
 En el diseñador, arriba del panel de formato hay un selector: **Letra de la
-canción** o **Cuadro 1, 2, 3…**. Con **➕ Cuadro de texto** agregás otro cuadro
+canción** o **Cuadro 1, 2, 3…**. Con **➕ Texto** agregás otro cuadro
 a esa diapositiva — el nombre de la serie, la cita del pasaje, una traducción —
 y lo movés, lo estirás y lo escribís (doble clic) igual que la caja de la letra.
 Cada cuadro lleva su tipografía, tamaño, color y alineación; la papelera lo
 quita.
+
+### Imágenes, figuras, sombras y bordes
+
+En el mismo editor (canciones y sermones):
+
+- **🖼 Imagen…** pone una imagen (PNG sin fondo, JPG o BMP). El programa guarda
+  su propia copia, así que podés mover o borrar el archivo original. Al
+  cambiarle el tamaño no se deforma.
+- **◼ Figura ▾** agrega un rectángulo, un rectángulo redondeado, un círculo o
+  una línea (con **⟳ Horizontal / vertical** la girás).
+- En la pestaña **Elemento** están el color, la **Opacidad**, las **Esquinas**
+  del redondeado, el **Grosor** de la línea, la **Sombra** y el **Borde**.
+  **Detrás de la letra** la pone debajo de todo lo escrito; sin tildar, va
+  encima. **▲ Traer adelante** y **▼ Enviar atrás** ordenan las imágenes y
+  figuras entre sí.
+- **⧉ Repetir en todas las diapositivas** pone ese elemento en las demás, en el
+  mismo lugar (sirve para un logo).
+- Los cuadros de texto también tienen la pestaña **Elemento**: **Tarjeta de
+  fondo** (color y opacidad), sombra y borde. El **código QR**, sombra y borde.
+- **💾 Guardar como diseño…** guarda el armado entero de la diapositiva
+  (imágenes, figuras, cuadros con sus textos de ejemplo y lugares).
+  **Mis diseños ▾** lo pone en otra diapositiva, sin pisar lo que ya tiene
+  escrito, o lo borra.
+- En la **transmisión** (OBS o vMix) las imágenes y figuras salen igual, detrás o
+  delante de la letra. La sombra, el borde y las tarjetas de los cuadros de
+  texto y del QR se ven sólo en el proyector.
+- **Aplicar formato a todas** (o a las de este tipo) no copia ni borra imágenes
+  ni figuras; **Restablecer diapositiva** de una canción sí las quita.
 
 Cada **canción puede tener su propio tema**, y cada **diapositiva** su propio
 diseño (clic derecho sobre la canción → *Editar canción (diseño)*).
@@ -1305,7 +1333,7 @@ Botón **💾** en la barra de arriba:
   no se va a ver. Con videos la copia puede pesar varios GB. Se puede hacer
   con el programa abierto, incluso proyectando. Guardala fuera de la
   computadora (un pendrive, la nube): si se rompe el disco, la copia se va
-  con él.
+  con él. Las imágenes que pusiste en diapositivas van siempre.
 - **Restaurar desde una copia…** te muestra qué trae la copia (cuántas
   canciones, sermones, Biblias, temas, medios, playlists y archivos) antes
   de tocar nada, y te deja elegir:

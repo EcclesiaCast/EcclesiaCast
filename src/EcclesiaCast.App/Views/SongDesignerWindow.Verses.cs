@@ -242,7 +242,10 @@ public partial class SongDesignerWindow
         if (sample?.Verses?.Look == look)
         {
             foreach (var slide in slides)
-                slide.SetOverride(SlideFormats.CopyFormat(sample, slide.GetOverride()));
+            {
+                var copied = SlideFormats.CopyFormat(sample, slide.GetOverride());
+                slide.SetOverride(copied is null ? null : copied with { Elements = sample.Elements });
+            }
         }
 
         return slides;
@@ -540,6 +543,7 @@ public partial class SongDesignerWindow
         if (Selected < 0)
             return;
         _selectedBox = -1;
+        _selectedElement = -1;
         _overrides[Selected] = EnsureBox(Selected, _overrides[Selected]);
         RebuildBoxPicker();
         LoadControls(_overrides[Selected]!);

@@ -406,6 +406,29 @@ public sealed class RemoteControlServer : IDisposable
             return;
         }
 
+        // The pictures and shapes of the slide, drawn by the program. The key
+        // is of their contents and only finds what the state has offered.
+        if (path == "/api/elementos" && method == "GET")
+        {
+            var check = CheckPin(QueryValue(target, "pin"), caller, stream: true);
+            if (!check.Ok)
+            {
+                await WriteDeniedAsync(stream, check, cancellation);
+                return;
+            }
+
+            var key = QueryValue(target, "k") ?? string.Empty;
+            var picture = await OnUiThread(() => _host.GetElementsPicture(key));
+            if (picture is null)
+            {
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+                return;
+            }
+
+            await WriteBytesAsync(stream, "image/png", picture, cancellation);
+            return;
+        }
+
         // The picture or video behind the countdown, when it carries one. The
         // request names nothing: only the file chosen on the computer comes out.
         if (path == "/api/cuenta-fondo" && method == "GET")

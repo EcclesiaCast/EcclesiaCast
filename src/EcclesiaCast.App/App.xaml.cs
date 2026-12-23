@@ -112,6 +112,7 @@ public partial class App : Application
 
         var dbPath = Path.Combine(appDataDir, "ecclesiacast.db");
         Directory.CreateDirectory(appDataDir);
+        Core.Presentation.SlideImages.Folder = Core.Presentation.SlideImages.FolderFor(dbPath);
 
         // A restore chosen in the previous run is swapped in here, before
         // anything opens the database — that is the only moment nothing holds
@@ -233,6 +234,7 @@ public partial class App : Application
         BroadcastShapeSettings.Load(settings);
         NamePlateStyleSettings.Load(settings);
         OwnSermonDesignSettings.Load(settings);
+        OwnSlideLayoutSettings.Load(settings);
         SavedQrSettings.Load(settings);
         mainWindow.AttachLayoutPersistence(settings);
 

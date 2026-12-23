@@ -24,6 +24,16 @@ public class LibraryPackageTests : IDisposable
         try { Directory.Delete(_root, recursive: true); } catch (IOException) { }
     }
 
+    [Theory]
+    [InlineData("foto.jpg", "foto.jpg")]
+    [InlineData("..", "archivo")]
+    [InlineData(".", "archivo")]
+    [InlineData("", "archivo")]
+    [InlineData("a<b.png", "archivo")]
+    [InlineData("a|b.mp4", "archivo")]
+    public void A_file_name_from_a_copy_is_only_trusted_as_a_plain_name(string name, string expected) =>
+        Assert.Equal(expected, LibraryPackage.SafeName(name));
+
     private string TargetDb => Path.Combine(_root, "otra-pc", "ecclesiacast.db");
 
     private string MakeFile(string folder, string name, int size)
@@ -46,6 +56,25 @@ public class LibraryPackageTests : IDisposable
         });
 
     private static IReadOnlyList<MediaItem> MediaIn(string dbPath) => new MediaRepository(dbPath).GetAll();
+
+    [Fact]
+    public void The_pictures_of_the_slides_travel_in_the_package_and_come_back()
+    {
+        var source = Path.Combine(_root, "esta-pc", "ecclesiacast.db");
+        Directory.CreateDirectory(Path.GetDirectoryName(source)!);
+        File.Copy(_database.Path, source);
+        var name = new string('a', 32) + ".png";
+        var picture = MakeFile("esta-pc/imagenes", name, 40);
+        var package = Path.Combine(_root, "copia.ecbackup");
+
+        LibraryPackage.Create(source, package, []);
+        File.Delete(picture);
+        Directory.CreateDirectory(Path.GetDirectoryName(TargetDb)!);
+        LibraryPackage.StageRestore(package, TargetDb, Path.Combine(_root, "otra-pc", "medios"));
+
+        var restored = Path.Combine(_root, "otra-pc", "imagenes", name);
+        Assert.Equal(40, new FileInfo(restored).Length);
+    }
 
     [Fact]
     public void The_files_of_the_library_are_listed_by_tab_with_their_size()

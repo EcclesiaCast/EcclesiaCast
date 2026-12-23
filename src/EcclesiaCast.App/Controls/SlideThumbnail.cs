@@ -385,6 +385,7 @@ public sealed class SlideThumbnail : Border
             stack.Children.Add(host);
         }
 
+        AddElements(over, behind: true);
         _canvas.Children.Add(new Grid { Margin = fit.Margin, Children = { card } });
 
         if (over?.TextBoxes is { Count: > 0 } boxes)
@@ -402,8 +403,19 @@ public sealed class SlideThumbnail : Border
             _canvas.Children.Add(layer);
         }
 
+        AddElements(over, behind: false);
         if (theme.ShowCaption && !string.IsNullOrEmpty(slide.Caption))
             _canvas.Children.Add(Caption(theme, slide.Caption));
+    }
+
+    private void AddElements(SlideOverride? over, bool behind)
+    {
+        if (over is null || over.FreeElements.Count == 0)
+            return;
+
+        var layer = new Canvas();
+        SlideDecor.AddElements(layer, over.FreeElements, behind, _shape);
+        _canvas.Children.Add(layer);
     }
 
     /// <summary>

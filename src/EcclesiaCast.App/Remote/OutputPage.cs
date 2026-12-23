@@ -68,6 +68,7 @@ public static class OutputPage
             /* The QR code of an announcement: its picture brings the white margin. */
             .qr { display: block; width: calc(36 * var(--u)); height: calc(36 * var(--u)); flex: none; margin: calc(2 * var(--u)) auto 0; }
             #canvas .qr { align-self: center; }
+            .deco { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
             /* The marker pen, the same yellow as on the projector. */
             mark { background: #E8C34A; color: #000; text-shadow: none; }
             #secondary { opacity: .92; font-size: .62em; margin-top: .4em; }
@@ -122,8 +123,8 @@ public static class OutputPage
                back while it is up and until it has finished leaving. (A page that
                draws no plate, like «?formato=no», keeps its words.) */
             #stage, #canvas, #caption { transition: opacity .2s; }
-            body.tapado #stage, body.tapado #sgrad, body.tapado #canvas,
-            body.tapado #caption, body.cubierto #stage, body.cubierto #sgrad,
+            body.tapado #stage, body.tapado #sgrad, body.tapado #canvas, body.tapado .deco,
+            body.tapado #caption, body.cubierto #stage, body.cubierto #sgrad, body.cubierto .deco,
             body.cubierto #canvas, body.cubierto #caption { opacity: 0 !important; }
             #nplate.mov-lado.fuera { transform: translateX(var(--dx)); }
             #nplate.mov-abajo.fuera { transform: translateY(calc(8.3 * var(--u))); }
@@ -291,6 +292,7 @@ public static class OutputPage
         <body>
           <div id="sbg"></div>
           <div id="mediaBox"></div>
+          <img id="deco0" class="deco oculto" alt="">
           <div id="sgrad"></div>
           <div id="stage" class="p-bottom k-tab">
             <div id="swrap">
@@ -308,6 +310,7 @@ public static class OutputPage
             <img id="qr" class="qr oculto" alt="">
           </div>
           <div id="caption" class="oculto"></div>
+          <img id="deco1" class="deco oculto" alt="">
           <div id="countdown" class="oculto">
             <div id="countdownBack" class="oculto"></div>
             <div id="countdownWords">
@@ -648,6 +651,7 @@ public static class OutputPage
               paintBackground(s);
               if (s.style) paintStyled(s); else paintLegacy(s);
               paintQr(s);
+              paintDecor(s);
 
               var ms = msOf('overlaySeconds');
               fadeShow(countdown, !!s.countdown, ms, function () {
@@ -666,6 +670,19 @@ public static class OutputPage
                 overlay.textContent = s.overlay || '';
               });
               paintPlate(s);
+            }
+
+            // The pictures and shapes of the slide, one layer under the words
+            // and one over them, asked for again only when they change.
+            function paintDecor(s) {
+              [s.decorBehind, s.decorFront].forEach(function (key, i) {
+                var img = document.getElementById('deco' + i);
+                if (key && img.getAttribute('data-k') !== key) {
+                  img.setAttribute('data-k', key);
+                  img.setAttribute('src', '/api/elementos?pin=' + encodeURIComponent(pin) + '&k=' + encodeURIComponent(key));
+                }
+                show(img, !!key);
+              });
             }
 
             function paintQr(s) {

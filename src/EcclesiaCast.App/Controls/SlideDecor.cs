@@ -14,7 +14,7 @@ namespace EcclesiaCast.App.Controls;
 /// the theme's background (a colour or a gradient), and around a block of
 /// words its card and its accent stroke.
 /// </summary>
-public static class SlideDecor
+public static partial class SlideDecor
 {
     /// <summary>The theme's background: its colour, or the gradient from it to its second colour.</summary>
     public static Brush Background(SlideTheme theme, Brush fallback)
@@ -109,8 +109,13 @@ public static class SlideDecor
         {
             // As big as fits the box, in its middle.
             var holder = new Grid { Width = Math.Max(20, box.Width), Height = Math.Max(20, box.Height) };
-            if (QrArt.Draw(box.Text, Math.Max(20, Math.Min(box.Width, box.Height))) is { } code)
-                holder.Children.Add(code);
+            var side = Math.Max(20, Math.Min(box.Width, box.Height));
+            if (QrArt.Draw(box.Text, side) is { } code)
+            {
+                holder.Children.Add(Framed(code, new Rectangle { Fill = Brushes.White },
+                    side, side, box.Shadow, box.Border));
+            }
+
             return holder;
         }
 
@@ -179,14 +184,17 @@ public static class SlideDecor
             words.Children.Add(Rule(barBrush, size, align));
 
         var fill = Brush(box.Fill);
-        return new Border
+        var width = Math.Max(20, box.Width);
+        var height = Math.Max(20, box.Height);
+        var card = new Border
         {
-            Width = Math.Max(20, box.Width),
-            Height = Math.Max(20, box.Height),
+            Width = width,
+            Height = height,
             Background = fill,
             Padding = fill is null ? new Thickness(0) : new Thickness(size * 0.5, 0, size * 0.5, 0),
             Child = words,
         };
+        return Framed(card, fill is null ? null : new Rectangle { Fill = fill }, width, height, box.Shadow, box.Border);
     }
 
     /// <summary>

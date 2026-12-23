@@ -53,7 +53,13 @@ public sealed record SlideTextBox(
     /// instead of those words: always dark on white with its margin, so a
     /// phone reads it, as big as fits the box.
     /// </summary>
-    bool Qr = false)
+    bool Qr = false,
+
+    /// <summary>A shadow of the card (or of the code); null: none.</summary>
+    ElementShadow? Shadow = null,
+
+    /// <summary>A stroke around the card (or the code); null: none.</summary>
+    ElementBorder? Border = null)
 {
     /// <summary>A new box low on the canvas, out of the way of centred lyrics.</summary>
     public static SlideTextBox Fresh(string text = "Texto") =>

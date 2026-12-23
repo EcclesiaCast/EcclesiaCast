@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Text.Json;
+using EcclesiaCast.Core.Presentation;
 using Microsoft.Data.Sqlite;
 
 namespace EcclesiaCast.Data.Persistence;
@@ -41,6 +42,7 @@ public static class LibraryPackage
     private const string DatabaseEntry = "biblioteca.db";
     private const string IndexEntry = "archivos.json";
     private const string FilesFolder = "archivos/";
+    private const string ImagesFolder = SlideImages.FolderName + "/";
 
     /// <summary>Tables and columns that hold a path to a file on disk.</summary>
     private static readonly (string Table, string Column)[] PathColumns =
@@ -186,6 +188,28 @@ public static class LibraryPackage
                     }
                 }
 
+                // The pictures put on slides are the library's own copies and
+                // always go, whatever was chosen: without them the slides
+                // come back with holes.
+                var images = SlideImages.FolderFor(dbPath);
+                if (Directory.Exists(images))
+                {
+                    foreach (var path in Directory.EnumerateFiles(images))
+                    {
+                        cancellation.ThrowIfCancellationRequested();
+                        if (!SlideImages.Extensions.Contains(Path.GetExtension(path).ToLowerInvariant()))
+                            continue;
+                        try
+                        {
+                            zip.CreateEntryFromFile(path, ImagesFolder + Path.GetFileName(path), CompressionLevel.NoCompression);
+                        }
+                        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                        {
+                            skipped.Add(path);
+                        }
+                    }
+                }
+
                 var indexEntry = zip.CreateEntry(IndexEntry, CompressionLevel.Optimal);
                 using (var stream = indexEntry.Open())
                     JsonSerializer.Serialize(stream, new PackageIndex(Format, index), JsonOptions);
@@ -270,6 +294,7 @@ public static class LibraryPackage
 
             var map = PlaceFiles(zip, ReadIndex(zip), filesFolder, null, written, progress, cancellation);
             RewritePaths(prepared, map);
+            PlaceImages(zip, SlideImages.FolderFor(dbPath), written);
 
             var pending = DatabaseBackup.PendingPath(dbPath);
             DeleteIfThere(pending);
@@ -316,7 +341,7 @@ public static class LibraryPackage
                 continue;
 
             Directory.CreateDirectory(folder);
-            var target = Path.Combine(folder, $"{placed.Count:0000}-{Path.GetFileName(item.Original)}");
+            var target = Path.Combine(folder, $"{placed.Count:0000}-{SafeName(Path.GetFileName(item.Original))}");
             entry.ExtractToFile(target, overwrite: true);
             placed[item.Original] = target;
         }
@@ -396,6 +421,39 @@ public static class LibraryPackage
         }
     }
 
+    /// <summary>
+    /// Takes the pictures of the slides out of a package into
+    /// <paramref name="folder"/>. Their names are of their contents, so one
+    /// that is already there is the same picture and is left alone.
+    /// </summary>
+    internal static void PlaceImages(string package, string folder, List<string> written)
+    {
+        using var zip = ZipFile.OpenRead(package);
+        PlaceImages(zip, folder, written);
+    }
+
+    private static void PlaceImages(ZipArchive zip, string folder, List<string> written)
+    {
+        foreach (var entry in zip.Entries)
+        {
+            if (!entry.FullName.StartsWith(ImagesFolder, StringComparison.Ordinal))
+                continue;
+
+            // Only the names the program gives: an entry cannot write outside the folder.
+            var name = entry.FullName[ImagesFolder.Length..];
+            if (!SlideImages.IsName(name))
+                continue;
+
+            var target = Path.Combine(folder, name);
+            if (File.Exists(target))
+                continue;
+
+            Directory.CreateDirectory(folder);
+            entry.ExtractToFile(target);
+            written.Add(target);
+        }
+    }
+
     // ── Finding files that moved ─────────────────────────────────────────
 
     /// <summary>
@@ -472,14 +530,29 @@ public static class LibraryPackage
     }
 
     /// <summary>
+    /// A file name from a copy is only trusted as a plain name: not empty, not
+    /// «.» or «..», and without characters a file name cannot have. Anything
+    /// else becomes «archivo» (the extension is kept when it is a plain one).
+    /// </summary>
+    public static string SafeName(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name) || name is "." or ".."
+            || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+        {
+            return "archivo";
+        }
+
+        return name.Trim();
+    }
+
+    /// <summary>
     /// Where a restored file goes: its own name in the folder, or «name (2)»
     /// and on when another file already took it. The same file restored twice
     /// (same name, same size) is used again instead of copied once more.
     /// </summary>
     private static string PlaceFor(string folder, string name, long size, out bool alreadyThere)
     {
-        if (string.IsNullOrWhiteSpace(name))
-            name = "archivo";
+        name = SafeName(name);
 
         var stem = Path.GetFileNameWithoutExtension(name);
         var extension = Path.GetExtension(name);

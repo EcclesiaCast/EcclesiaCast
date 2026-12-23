@@ -65,7 +65,14 @@ public sealed record SlideOverride(
     int? BackgroundMediaId = null,
 
     /// <summary>The second letter, for the words between asterisks; null: the theme's.</summary>
-    string? EmphasisFontFamily = null)
+    string? EmphasisFontFamily = null,
+
+    /// <summary>
+    /// Pictures and shapes of this slide, drawn in this order: those
+    /// <see cref="SlideElement.Behind"/> under all the words, the rest over
+    /// them. Null or empty on almost every slide.
+    /// </summary>
+    IReadOnlyList<SlideElement>? Elements = null)
 {
     public bool HasBox => BoxX is not null && BoxY is not null && BoxWidth is not null && BoxHeight is not null;
 
@@ -85,10 +92,14 @@ public sealed record SlideOverride(
         return result.IsEmpty ? null : result;
     }
 
+    /// <summary>The pictures and shapes, never null.</summary>
+    public IReadOnlyList<SlideElement> FreeElements => Elements ?? [];
+
     /// <summary>
     /// True when nothing is overridden (equivalent to null). The boxes are
     /// checked by hand: a record compares lists by reference, and an empty
     /// list means the same as none at all.
     /// </summary>
-    public bool IsEmpty => TextBoxes.Count == 0 && (this with { Boxes = null }) == new SlideOverride();
+    public bool IsEmpty => TextBoxes.Count == 0 && FreeElements.Count == 0
+        && (this with { Boxes = null, Elements = null }) == new SlideOverride();
 }

@@ -295,7 +295,7 @@ public static class SermonSlides
             .Select((box, i) => i < old.Count && !string.IsNullOrWhiteSpace(old[i].Text) ? box with { Text = old[i].Text } : box)
             .Concat(old.Skip(fresh.TextBoxes.Count))
             .ToList();
-        var restored = fresh with { Boxes = boxes.Count == 0 ? null : boxes, Verses = current?.Verses };
+        var restored = fresh with { Boxes = boxes.Count == 0 ? null : boxes, Verses = current?.Verses, Elements = current?.Elements };
 
         // The places of an announcement depend on whether it has a text: again with its words.
         if (format == SermonFormat.QrAnnouncement)
@@ -536,6 +536,7 @@ public static class SermonSlides
             Boxes = boxes.Count == 0 ? null : boxes,
             Verses = now.Verses,
             BackgroundMediaId = now.BackgroundMediaId,
+            Elements = now.Elements,
         };
     }
 
