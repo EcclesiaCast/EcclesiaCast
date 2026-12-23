@@ -17,6 +17,7 @@ public sealed class SpellChecker(Func<ISpellingWords> open, ChurchDictionary own
     private readonly Lock _lock = new();
     private ISpellingWords? _words;
     private bool _failed;
+    private bool _ownPending;
 
     public event EventHandler? WordsChanged;
 
@@ -25,6 +26,10 @@ public sealed class SpellChecker(Func<ISpellingWords> open, ChurchDictionary own
         var words = SpellingText.Words(text, range);
         if (words.Count == 0)
             return [];
+
+        // The other boxes have those words marked.
+        if (LearnOwnLate())
+            WordsChanged?.Invoke(this, EventArgs.Empty);
 
         lock (_lock)
         {
@@ -81,16 +86,41 @@ public sealed class SpellChecker(Func<ISpellingWords> open, ChurchDictionary own
             return null;
         }
 
+        if (!LearnOwn())
+            _ownPending = true;
+        return _words;
+    }
+
+    /// <summary>
+    /// The church's list, when it could not be read with the dictionary (a
+    /// backup or an antivirus had it for a moment): tried again with each
+    /// check, or its words would stay marked until the program is closed.
+    /// </summary>
+    private bool LearnOwnLate()
+    {
+        lock (_lock)
+        {
+            if (!_ownPending || !LearnOwn())
+                return false;
+            _ownPending = false;
+            return true;
+        }
+    }
+
+    private bool LearnOwn()
+    {
         try
         {
             foreach (var word in own.Read())
-                _words.Learn(SpellingText.Plain(word));
+                _words!.Learn(SpellingText.Plain(word));
+            return true;
         }
         catch (Exception ex)
         {
-            Log.Warning(ex, "No se pudo cargar el diccionario propio");
+            // Told once, not with every check.
+            if (!_ownPending)
+                Log.Warning(ex, "No se pudo cargar el diccionario propio");
+            return false;
         }
-
-        return _words;
     }
 }

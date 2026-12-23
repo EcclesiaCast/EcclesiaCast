@@ -70,6 +70,27 @@ public sealed class SpellCheckerTests : IDisposable
     }
 
     [Fact]
+    public void A_list_another_program_had_for_a_moment_is_read_later()
+    {
+        var own = new ChurchDictionary(_folder);
+        own.Add("Maranata");
+        var checker = new SpellChecker(() => new FewWords(), own);
+        var changes = 0;
+        checker.WordsChanged += (_, _) => changes++;
+        using (new FileStream(own.Path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            Assert.Single(checker.Check("Maranata", All("Maranata")));
+            Assert.Single(checker.Check("Maranata", All("Maranata")));
+        }
+
+        Assert.Equal(0, changes);
+        Assert.Empty(checker.Check("Maranata", All("Maranata")));
+        checker.Check("Maranata", All("Maranata"));
+        // Told once: the boxes that had it marked look again.
+        Assert.Equal(1, changes);
+    }
+
+    [Fact]
     public void A_list_that_cannot_be_read_leaves_the_dictionary_working()
     {
         // A folder where the file should be.
