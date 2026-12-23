@@ -314,7 +314,7 @@ public static class Composition
         public void ScreensChanged()
         {
             var now = screens.GetDisplays();
-            if (vm.SelectedDisplay is { BroadcastOnly: false, Floating: false } output &&AvaloniaDisplayProvider.Find(output.Info, now) is null)
+            if (vm.SelectedDisplay is { BroadcastOnly: false, Floating: false } output && AvaloniaDisplayProvider.Find(output.Info, now) is null)
                 _missingOutput = output.Info;
             if (vm.SelectedStageDisplay is { } stage && AvaloniaDisplayProvider.Find(stage.Info, now) is null)
                 _missingStage = stage.Info;
