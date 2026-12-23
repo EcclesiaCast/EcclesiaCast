@@ -4,6 +4,7 @@
     <Project Path="src/EcclesiaCast.Core/EcclesiaCast.Core.csproj" />
     <Project Path="src/EcclesiaCast.Data/EcclesiaCast.Data.csproj" />
     <Project Path="src/EcclesiaCast.Desktop/EcclesiaCast.Desktop.csproj" />
+    <Project Path="src/EcclesiaCast.Desktop.Windows/EcclesiaCast.Desktop.Windows.csproj" />
     <Project Path="src/EcclesiaCast.Platform.Mac/EcclesiaCast.Platform.Mac.csproj" />
     <Project Path="src/EcclesiaCast.Platform.Windows/EcclesiaCast.Platform.Windows.csproj" />
     <Project Path="src/EcclesiaCast.Presentation/EcclesiaCast.Presentation.csproj" />
@@ -11,6 +12,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/EcclesiaCast.Core.Tests/EcclesiaCast.Core.Tests.csproj" />
     <Project Path="tests/EcclesiaCast.Desktop.Tests/EcclesiaCast.Desktop.Tests.csproj" />
+    <Project Path="tests/EcclesiaCast.Desktop.Windows.Tests/EcclesiaCast.Desktop.Windows.Tests.csproj" />
     <Project Path="tests/EcclesiaCast.Presentation.Tests/EcclesiaCast.Presentation.Tests.csproj" />
     <Project Path="tests/EcclesiaCast.RenderBench.Wpf/EcclesiaCast.RenderBench.Wpf.csproj" />
     <Project Path="tests/EcclesiaCast.RenderCompare/EcclesiaCast.RenderCompare.csproj" />

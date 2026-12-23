@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests of what only Windows gives the Avalonia program, with the real
+       WebView2: a window that is never shown, a profile in a temporary folder
+       and pages of this computer (no internet). -->
+  <PropertyGroup>
+    <!-- WinExe, not Exe: no console opens while they run. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <VSTestResultsDirectory>$(MSBuildThisFileDirectory)..\..\artifacts\TestResults\desktop-windows</VSTestResultsDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\EcclesiaCast.Desktop.Windows\EcclesiaCast.Desktop.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <Import Project="..\..\src\EcclesiaCast.Desktop.Windows\WebView2CoreOnly.targets" />
+
+</Project>

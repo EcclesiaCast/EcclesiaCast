@@ -1,0 +1,10 @@
+<Project>
+  <!-- The WebView2 package also adds its WPF and Windows Forms controls, which
+       would bring WPF with them. Only the core is used by the Avalonia program.
+       Also for the projects that refer to this one (its tests). -->
+  <Target Name="LeaveOutWebView2Controls" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf' Or '%(Filename)' == 'Microsoft.Web.WebView2.WinForms'" />
+    </ItemGroup>
+  </Target>
+</Project>

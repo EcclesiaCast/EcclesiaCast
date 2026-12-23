@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Avalonia program on Windows: the very program of EcclesiaCast.Desktop
+       plus what only Windows can give (WebView2 for now), handed to it as
+       SystemParts when it starts. Desktop itself knows nothing of this project,
+       so what is published for a Mac carries nothing of Windows. Another system
+       with parts of its own (WebKit) gets a project like this one. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <ApplicationManifest>..\EcclesiaCast.Desktop\app.manifest</ApplicationManifest>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- The pictures of the page come from the video card through Direct3D. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="EcclesiaCast.Desktop.Windows.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EcclesiaCast.Desktop\EcclesiaCast.Desktop.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The same version as the WPF program. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4078.44" />
+    <!-- Desktop's own package copies LibVLC next to Desktop only. -->
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.23.1" />
+  </ItemGroup>
+
+  <Import Project="WebView2CoreOnly.targets" />
+
+</Project>
