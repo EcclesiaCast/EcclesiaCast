@@ -52,9 +52,20 @@ public sealed class HiddenProgram : IDisposable
     /// <summary>A new folder for the profile, never the person's.</summary>
     public string Folder { get; } = Directory.CreateTempSubdirectory("ecclesiacast-web-").FullName;
 
-    /// <summary>Runs the test on Avalonia's thread. Skipped where there is no WebView2 or no picture can be taken.</summary>
+    private const string AskedFor = "ECCLESIACAST_PROBAR_NAVEGADOR";
+
+    /// <summary>
+    /// Runs the test on Avalonia's thread. Skipped where there is no WebView2
+    /// or no picture can be taken, and on GitHub's computers unless
+    /// <c>ECCLESIACAST_PROBAR_NAVEGADOR=1</c>: nobody has seen a real browser
+    /// run there without a video card, and these tests go before the installer
+    /// is published (release.yml).
+    /// </summary>
     public async Task Run(Func<WebView2Factory, Task> test)
     {
+        Assert.SkipWhen(
+            Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true" && Environment.GetEnvironmentVariable(AskedFor) != "1",
+            $"En GitHub sólo con {AskedFor}=1.");
         var factory = new WebView2Factory(Path.Combine(Folder, Guid.NewGuid().ToString("N")));
         Assert.SkipUnless(factory.IsRuntimeAvailable(), "Esta computadora no tiene WebView2.");
         Assert.SkipUnless(global::Windows.Graphics.Capture.GraphicsCaptureSession.IsSupported(), "Este Windows no deja tomar la imagen.");
