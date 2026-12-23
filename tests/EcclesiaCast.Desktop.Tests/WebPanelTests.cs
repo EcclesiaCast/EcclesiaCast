@@ -517,6 +517,47 @@ public sealed class WebPanelTests
     }
 
     [AvaloniaFact]
+    public void A_browser_that_falls_live_leaves_its_last_picture_until_the_page_is_back()
+    {
+        using var web = new Opened();
+        web.Vm.ToggleWebLiveCommand.Execute(null);
+        web.Browser.Draw(Red);
+        Settle();
+        var last = WebLiveFeed.Source;
+        Assert.NotNull(last);
+        web.Panel.StartedAt -= WebPanel.FallsAgain;
+
+        var changes = 0;
+        void Count(object? sender, EventArgs e) => changes++;
+        WebLiveFeed.SourceChanged += Count;
+        web.Browser.Fail(WebFailure.BrowserGone);
+        Settle();
+        Assert.Equal(2, web.Browsers.Made.Count);
+        Assert.True(web.Vm.IsWebLive);
+        Assert.Same(last, WebLiveFeed.Source);
+
+        // What it draws before it has a page is not the page.
+        web.Browser.Address = null;
+        web.Browser.Draw(0xFFFFFFFF);
+        Settle();
+        Assert.Same(last, WebLiveFeed.Source);
+        Assert.Equal(1, web.Browser.Shown);
+        Assert.Equal(0, changes);
+
+        web.Browser.Arrive("https://ecclesiacast.org/", null);
+        Assert.NotSame(last, WebLiveFeed.Source);
+        Assert.Equal(1, changes);
+        WebLiveFeed.SourceChanged -= Count;
+
+        // Taken off by the operator with nobody behind, and the window closed, nothing is left.
+        web.Browser.Fail(WebFailure.BrowserGone);
+        Settle();
+        Assert.NotNull(WebLiveFeed.Source);
+        web.Dispose();
+        Assert.Null(WebLiveFeed.Source);
+    }
+
+    [AvaloniaFact]
     public void After_a_fall_reload_brings_the_page_even_with_the_panel_closed_and_opened()
     {
         using var web = new Opened();

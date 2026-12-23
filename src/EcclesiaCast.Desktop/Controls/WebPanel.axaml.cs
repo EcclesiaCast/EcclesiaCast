@@ -245,7 +245,7 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
         catch (Exception ex)
         {
             Log.Error(ex, "No se pudo iniciar el navegador del panel web");
-            DropBrowser();
+            DropBrowser(hold: _keepAlive);
             Cover(Textos.Web_Panel_NoAbre);
         }
         finally
@@ -254,14 +254,18 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
         }
     }
 
-    private void DropBrowser()
+    /// <param name="hold">What it was showing stays on the screen.</param>
+    private void DropBrowser(bool hold = false)
     {
+        if (!hold)
+            WebLiveFeed.Detach();
         if (_browser is not { } browser)
             return;
 
         _browser = null;
         Page.Browser = null;
-        WebLiveFeed.Detach();
+        if (hold)
+            WebLiveFeed.Hold();
         browser.Dispose();
         UpdateButtons();
         ShowZoom();
@@ -292,7 +296,7 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
             case WebFailure.BrowserGone:
                 GiveKeyboardBack();
                 var again = DateTime.UtcNow - StartedAt >= (_madeByItself ? HoldsUp : FallsAgain);
-                DropBrowser();
+                DropBrowser(hold: _keepAlive);
                 if (!_open && !_keepAlive)
                 {
                     // Nobody sees it, and opened now it could start to sound

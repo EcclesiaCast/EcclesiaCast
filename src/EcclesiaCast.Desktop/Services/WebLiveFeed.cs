@@ -46,15 +46,20 @@ public static class WebLiveFeed
 
     private static Feed? _feed;
 
+    /// <summary>The last picture of a browser that went away by itself, until another one has a page.</summary>
+    private static Feed? _held;
+
+    private static Feed? Shown => _feed is { Started: true } ? _feed : _held;
+
     /// <summary>The page at its own size, or null while there is no page. On the UI thread, as everything here.</summary>
-    public static IImage? Source => _feed is { Started: true } feed ? feed.Full : null;
+    public static IImage? Source => Shown?.Full;
 
     /// <summary>The page at half its size, for the small views: drawing it costs a quarter.</summary>
-    public static IImage? SmallSource => _feed is { Started: true } feed ? feed.Half : null;
+    public static IImage? SmallSource => Shown?.Half;
 
     /// <summary>The picture for a view <paramref name="pixels"/> wide on the screen.</summary>
     public static IImage? SourceFor(double pixels) =>
-        _feed is { Started: true, Half: { } half } && pixels <= half.PixelSize.Width ? half : Source;
+        Shown is { Half: { } half } && pixels <= half.PixelSize.Width ? half : Source;
 
     /// <summary>There is a page where there was none, or none where there was one.</summary>
     public static event EventHandler? SourceChanged;
@@ -64,22 +69,53 @@ public static class WebLiveFeed
 
     public static void Attach(IWebBrowser browser)
     {
-        Detach();
+        if (_feed is not null)
+            Detach();
         var feed = new Feed(browser);
         _feed = feed;
         browser.FrameReady += feed.OnFrame;
+        browser.PageChanged += OnPageChanged;
     }
 
     public static void Detach()
+    {
+        var shown = Shown is not null;
+        Unhook();
+        _held = null;
+        if (shown)
+            SourceChanged?.Invoke(null, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// The browser went away by itself. What it was showing stays, still, so
+    /// the screen does not go black under the congregation: it is the
+    /// operator who takes it off, or the page when it is back.
+    /// </summary>
+    public static void Hold()
+    {
+        _held = Shown;
+        Unhook();
+    }
+
+    private static void Unhook()
     {
         if (_feed is not { } feed)
             return;
 
         feed.Browser.FrameReady -= feed.OnFrame;
+        feed.Browser.PageChanged -= OnPageChanged;
         _feed = null;
         SetPointer(null);
-        if (feed.Started)
-            SourceChanged?.Invoke(null, EventArgs.Empty);
+    }
+
+    /// <summary>A new browser starts blank: that is not to be seen in the place of the page that is held.</summary>
+    private static bool IsBlankOverHeld(Feed feed) => _held is not null && feed.Browser.Address is null;
+
+    /// <summary>It has a page: the picture of it may have come already.</summary>
+    private static void OnPageChanged(object? sender, EventArgs e)
+    {
+        if (_held is not null && _feed is { Started: false, Full: not null } feed && !IsBlankOverHeld(feed))
+            Written(feed);
     }
 
     private static void Written(Feed feed)
@@ -87,9 +123,10 @@ public static class WebLiveFeed
         if (!ReferenceEquals(feed, _feed))
             return;
 
-        if (!feed.Started)
+        if (!feed.Started && !IsBlankOverHeld(feed))
         {
             feed.Started = true;
+            _held = null;
             SourceChanged?.Invoke(null, EventArgs.Empty);
         }
 
