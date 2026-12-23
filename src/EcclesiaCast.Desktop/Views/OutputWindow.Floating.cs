@@ -67,6 +67,8 @@ public sealed partial class OutputWindow
         _saveLater.Tick += (_, _) => SaveLayout();
         PositionChanged += (_, _) => SaveSoon();
         Resized += (_, _) => SaveSoon();
+        // macOS may tell the scale of its screen a moment after it opened.
+        ScalingChanged += (_, _) => FitOpeningSize();
 
         Closing += OnFloatingClosing;
         Closed += (_, _) => _saveLater.Stop();
@@ -88,7 +90,8 @@ public sealed partial class OutputWindow
 
     private void ShowFloating(bool wasHidden)
     {
-        if (!_placed)
+        var opening = !_placed;
+        if (opening)
         {
             _placed = true;
             Place();
@@ -100,7 +103,37 @@ public sealed partial class OutputWindow
         if (wasHidden && WindowState == WindowState.Minimized)
             WindowState = WindowState.Normal;
 
+        if (opening)
+        {
+            _openingSize = FloatingOutputSettings.Current.Picture;
+            FitOpeningSize();
+        }
+
         KeepShapeOnAMac();
+    }
+
+    /// <summary>The size it opens with, until it is kept again (<see cref="SaveLayout"/>).</summary>
+    private PictureSize? _openingSize;
+
+    /// <summary>
+    /// The size remembered is in pixels, and the scale to turn it into points is
+    /// only sure once the window is on its screen: on a Mac Avalonia lists every
+    /// screen with a scale of 1, Retina or not, while the window's own is 2. With
+    /// the list's alone the window opened twice as big every time.
+    /// </summary>
+    private void FitOpeningSize()
+    {
+        if (_openingSize is { } size)
+            SizeTo(size);
+    }
+
+    private double PixelsPerPoint => RenderScaling > 0 ? RenderScaling : 1;
+
+    private void SizeTo(PictureSize size)
+    {
+        var scale = PixelsPerPoint;
+        Width = size.Width / scale;
+        Height = size.Height / scale;
     }
 
     /// <summary>Where and how big it was left, rescued if that screen is gone.</summary>
@@ -116,7 +149,8 @@ public sealed partial class OutputWindow
             ? main
             : screens.FirstOrDefault(s => layout.Left >= s.X && layout.Left < s.X + s.Width
                                           && layout.Top >= s.Y && layout.Top < s.Y + s.Height) ?? main;
-        var scale = on is { Scale: > 0 } ? on.Scale : 1;
+        // On a Mac the list says 1 for every screen (see FitOpeningSize).
+        var scale = OperatingSystem.IsMacOS() ? PixelsPerPoint : on is { Scale: > 0 } ? on.Scale : 1;
         Width = picture.Width / scale;
         Height = picture.Height / scale;
 
@@ -163,9 +197,8 @@ public sealed partial class OutputWindow
         if (WindowState != WindowState.Normal)
             WindowState = WindowState.Normal;
 
-        var scale = RenderScaling > 0 ? RenderScaling : 1;
-        Width = size.Width / scale;
-        Height = size.Height / scale;
+        _openingSize = null;
+        SizeTo(size);
         SaveSoon();
     }
 
@@ -175,9 +208,8 @@ public sealed partial class OutputWindow
         if (!IsFloating || shape == FloatingOutputSettings.Current.Shape)
             return;
 
-        var scale = RenderScaling > 0 ? RenderScaling : 1;
         var picture = double.IsNaN(_stage.Height) ? ClientSize.Height : _stage.Height;
-        var height = Math.Max(1, (int)Math.Round(picture * scale));
+        var height = Math.Max(1, (int)Math.Round(picture * PixelsPerPoint));
         FloatingOutputSettings.Set(FloatingOutputSettings.Current with { Shape = shape });
         KeepShapeOnAMac();
         FitStage(ClientSize);
@@ -194,11 +226,11 @@ public sealed partial class OutputWindow
     internal void SaveLayout()
     {
         _saveLater?.Stop();
+        _openingSize = null;
         if (!IsFloating || !IsVisible || WindowState != WindowState.Normal)
             return;
 
-        var scale = RenderScaling > 0 ? RenderScaling : 1;
-        var width = (int)Math.Round(ClientSize.Width * scale);
+        var width = (int)Math.Round(ClientSize.Width * PixelsPerPoint);
         if (width <= 0)
             return;
 

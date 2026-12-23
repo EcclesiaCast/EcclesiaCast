@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -281,6 +282,7 @@ public sealed class OutputWindowTests
         {
             world.Output.EnsureVisible(InAWindow);
             var window = world.Output.Window!;
+            window.SetRenderScaling(2);
 
             Assert.True(window.IsFloating);
             Assert.True(world.Output.IsOutputVisible);
@@ -298,6 +300,48 @@ public sealed class OutputWindowTests
             // No screen can take it away.
             world.Screens.Set(Mac);
             Assert.True(world.Output.IsOutputVisible);
+        });
+
+    /// <summary>
+    /// macOS as Avalonia tells it: every screen in points and with a scale of
+    /// 1, while the window on a Retina screen has a scale of 2. It is kept in
+    /// pixels, so opening it again must not make it twice as big.
+    /// </summary>
+    [AvaloniaFact]
+    public void On_a_Retina_screen_the_window_opens_again_with_the_same_size() =>
+        WithFloatingLayout(new FloatingOutput.Layout(OutputShape.Wide, 1280, 100, 120, false), (world, settings) =>
+        {
+            world.Screens.Set(Mac with { Width = 1440, Height = 900, Scale = 1 });
+            for (var run = 0; run < 3; run++)
+            {
+                world.Output.EnsureVisible(InAWindow);
+                var window = world.Output.Window!;
+                window.SetRenderScaling(2);
+                Dispatcher.UIThread.RunJobs();
+
+                Assert.Equal(new Size(640, 360), window.ClientSize);
+                window.SaveLayout();
+                Assert.Equal(1280, FloatingOutput.Layout.Parse(settings.Get(FloatingOutput.SettingKey)).PictureWidth);
+                window.CloseForGood();
+            }
+        });
+
+    /// <summary>Once open, moving to a screen with another scale is the system's business.</summary>
+    [AvaloniaFact]
+    public void A_change_of_scale_later_on_does_not_put_the_first_size_back() =>
+        WithFloatingLayout(new FloatingOutput.Layout(OutputShape.Wide, 1280, 100, 120, false), (world, _) =>
+        {
+            world.Output.EnsureVisible(InAWindow);
+            var window = world.Output.Window!;
+            window.SaveLayout();
+            window.Width = 800;
+            window.Height = 450;
+            Dispatcher.UIThread.RunJobs();
+
+            window.SetRenderScaling(2);
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(800, window.Width);
         });
 
     [AvaloniaFact]
@@ -364,6 +408,7 @@ public sealed class OutputWindowTests
         {
             world.Output.EnsureVisible(InAWindow);
             var window = world.Output.Window!;
+            window.SetRenderScaling(2);
             Dispatcher.UIThread.RunJobs();
 
             window.FillMenu();
