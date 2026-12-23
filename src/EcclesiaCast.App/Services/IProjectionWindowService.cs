@@ -37,4 +37,10 @@ public interface IProjectionWindowService
     void EnsureVisible(DisplayInfo display);
 
     void HideOutput();
+
+    /// <summary>
+    /// A frozen picture of what the output window shows, for the stream; null
+    /// when it is off. YouTube is a window of its own and does not come out.
+    /// </summary>
+    System.Windows.Media.Imaging.BitmapSource? CaptureScreen(int maxLongSide);
 }

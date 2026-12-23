@@ -1064,10 +1064,31 @@ costados. El programa recuerda la forma, el tamaño y el lugar para la próxima 
 
 ### Para la transmisión (OBS o vMix)
 
-En la misma ventana del 📱 está la dirección **para la transmisión**. Copiala y
-pegala en un **Browser Source** de OBS o en un **Web Input** de vMix: vas a ver
-la letra que está proyectada, sola, con el **fondo transparente**, lista para
-poner encima de la cámara. No hace falta placa capturadora ni otra computadora.
+En **Transmisión → Salida para OBS o vMix…** están las direcciones **para la
+transmisión**. Copiá la que te sirva y pegala en un **Browser Source** de OBS o en
+un **Web Input** de vMix: vas a ver la letra que está proyectada, sola, con el
+**fondo transparente**, lista para poner encima de la cámara. No hace falta placa
+capturadora ni otra computadora.
+
+**Si OBS está en esta misma PC**, usá la de **OBS en esta misma PC** (empieza con
+`http://localhost`). No cambia al reiniciar.
+
+**Si OBS está en otra PC de la red**, la dirección con `localhost` no sirve: en esa
+otra PC, «localhost» es ella misma. Usá la del recuadro **OBS en otra PC de la
+red**, que tiene dos:
+
+- la que lleva el **nombre** de la PC de EcclesiaCast (probá primero ésta);
+- la que lleva el **número (IP)**, por si la otra PC no encuentra el nombre. El
+  router puede cambiar ese número al reiniciar: si un día deja de funcionar, copiala
+  de nuevo.
+
+Las dos PC tienen que estar en la misma red. La primera vez, Windows puede
+preguntar si permitís que EcclesiaCast use la red: aceptá para **redes privadas**,
+y si tu red figura como «pública», cambiala a «privada».
+
+Para las capas y la pantalla completa, elegí primero **¿Dónde está el OBS?** (en
+esta PC, en otra PC, o en otra PC con el número IP): los botones **Copiar** dan la
+dirección que corresponde.
 
 - Se actualiza sola, tres veces por segundo.
 - Respeta el tema: tipografía, color, contorno y alineación.
@@ -1167,6 +1188,27 @@ body { background: transparent; }
 Los tres párrafos se llaman `#rlabel` (la cita), `#rmain` (el texto) y
 `#rsecondary` (la segunda versión). Sirve también con OBS en otra computadora.
 
+#### La pantalla completa, como la ve la congregación
+
+`/salida/pantalla` manda a OBS o vMix **la imagen de la salida**: el fondo
+(imagen, color, degradé o video), el diseño de la diapositiva (por ejemplo los de
+**Sermones**), las placas y todo lo demás, tal cual se ve en el proyector. Sirve
+con OBS en esta PC o en otra. La copiás en el recuadro **La pantalla completa**.
+
+- **No es transparente**: usala como una fuente aparte, a pantalla completa, no
+  encima de la cámara. Para letra encima de la cámara seguí usando `/salida`.
+- No mira las casillas de «Qué sale» ni la 📡 de los medios: sale lo que está en
+  la pantalla. Tampoco sus estilos de transmisión ni la forma vertical: tiene la
+  forma de tu pantalla (con una pantalla LED, la del área).
+- Los **videos** se ven con menos fluidez que en el proyector (unas pocas imágenes
+  por segundo) y **sin sonido**.
+- **YouTube sale en negro**: es una ventana aparte que el programa no puede copiar.
+- Con la salida apagada, o si elegiste **sólo la transmisión** (sin ventana de
+  salida), no hay nada que mostrar y se ve negro.
+- Mientras OBS la está mirando, la PC trabaja un poco más. Si la notebook va
+  justa, activá el **bajo rendimiento** (la imagen se manda más chica y menos
+  veces), o usá la letra sola de `/salida`.
+
 #### Cada cosa en su propia capa
 
 La dirección de arriba muestra **todo junto**. Si querés ponerlas en capas
@@ -1181,6 +1223,7 @@ un **Browser Source** distinto cada una:
 | `/salida/sermones` | sólo las diapositivas de los **sermones** (con el título y la cita), con su propio estilo |
 | `/salida/anuncios` | el texto rápido, las **imágenes y videos** que están solos en pantalla (también las páginas de una presentación), el aviso al pie y la cuenta regresiva; de cada uno, sólo lo que tengas tildado |
 | `/salida/placas` | sólo las **placas de nombre** |
+| `/salida/pantalla` | la **pantalla completa**, con fondo y diseño, tal cual se ve en el proyector (ver «La pantalla completa») |
 
 - En OBS, poné la fuente de las **placas arriba** de las otras. Mientras hay una
   placa, las capas de Biblia, canciones, sermones y texto rápido **esconden su letra**,

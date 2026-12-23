@@ -55,7 +55,13 @@ public sealed class RemoteControlServer : IDisposable
     private TcpListener? _listener;
     private CancellationTokenSource? _cancellation;
 
-    public RemoteControlServer(IRemoteHost host) => _host = host;
+    private readonly ScreenStream _screen;
+
+    public RemoteControlServer(IRemoteHost host)
+    {
+        _host = host;
+        _screen = new ScreenStream(host);
+    }
 
     public bool IsRunning => _listener is not null;
 
@@ -91,8 +97,9 @@ public sealed class RemoteControlServer : IDisposable
     /// </summary>
     private string BroadcastBase => $"http://localhost:{Port}";
 
-    /// <summary>The same stream page for OBS on another PC of the network, by this PC's name (the IP can change).</summary>
-    public string NetworkBroadcastAddress => $"http://{Environment.MachineName}:{Port}/salida?pin={ObsPin}";
+    /// <summary>A streaming address (a path of the stream pages) for OBS or vMix wherever it runs.</summary>
+    public string StreamAddressFor(string path, StreamHost where) =>
+        StreamAddress.Build(where, Environment.MachineName, LocalAddress(), Port, path, ObsPin);
 
     /// <summary>The address by this PC's name, for when the network's IP changed since the QR was scanned.</summary>
     public string NameAddress => $"http://{Environment.MachineName}.local:{Port}";
@@ -297,6 +304,37 @@ public sealed class RemoteControlServer : IDisposable
         if (method == "GET" && OutputChannels.FromPath(path) is not null)
         {
             await WriteAsync(stream, 200, "text/html; charset=utf-8", OutputPage.Html, cancellation);
+            return;
+        }
+
+        if (method == "GET" && path.TrimEnd('/').Equals(StreamAddress.ScreenPath, StringComparison.OrdinalIgnoreCase))
+        {
+            await WriteAsync(stream, 200, "text/html; charset=utf-8", ScreenPage.Html, cancellation);
+            return;
+        }
+
+        if (path == "/api/pantalla" && method == "GET")
+        {
+            var check = CheckPin(QueryValue(target, "pin"), caller, stream: true);
+            if (!check.Ok)
+            {
+                await WriteDeniedAsync(stream, check, cancellation);
+                return;
+            }
+
+            var (image, wait) = await _screen.GetAsync(cancellation);
+            var seen = QueryValue(target, "v") == image.Version.ToString();
+            var picture = seen ? [] : image.Jpeg;
+            var head = Encoding.ASCII.GetBytes(
+                (seen ? "HTTP/1.1 204 No Content\r\n" : "HTTP/1.1 200 OK\r\nContent-Type: image/jpeg\r\n"
+                    + $"Content-Length: {picture.Length}\r\n")
+                + $"X-Version: {image.Version}\r\n"
+                + $"X-Wait: {(int)wait.TotalMilliseconds}\r\n"
+                + "Cache-Control: no-store\r\n"
+                + "Connection: close\r\n\r\n");
+            await stream.WriteAsync(head, cancellation);
+            await stream.WriteAsync(picture, cancellation);
+            await stream.FlushAsync(cancellation);
             return;
         }
 
