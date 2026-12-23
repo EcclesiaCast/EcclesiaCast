@@ -58,6 +58,18 @@ public sealed class SpellCheckerTests : IDisposable
         Assert.Equal(["x0", "x1", "x2", "x3", "x4"],
             new SpellChecker(() => new FewWords(), new ChurchDictionary(_folder)).Suggest("x"));
 
+    private sealed class NoSuggestions : ISpellingWords
+    {
+        public bool Knows(string word) => false;
+        public IEnumerable<string> Suggest(string word) => throw new InvalidOperationException("no");
+        public void Learn(string word) { }
+    }
+
+    /// <summary>The right click menu, with its copy and paste, waits for them.</summary>
+    [Fact]
+    public void Suggestions_that_fail_are_none() =>
+        Assert.Empty(new SpellChecker(() => new NoSuggestions(), new ChurchDictionary(_folder)).Suggest("x"));
+
     [Fact]
     public void Without_a_dictionary_nothing_is_marked()
     {

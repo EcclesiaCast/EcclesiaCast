@@ -41,8 +41,17 @@ public sealed class SpellChecker(Func<ISpellingWords> open, ChurchDictionary own
 
     public IReadOnlyList<string> Suggest(string word)
     {
-        lock (_lock)
-            return Open()?.Suggest(SpellingText.Plain(word)).Distinct().Take(MostSuggestions).ToList() ?? [];
+        try
+        {
+            lock (_lock)
+                return Open()?.Suggest(SpellingText.Plain(word)).Distinct().Take(MostSuggestions).ToList() ?? [];
+        }
+        catch (Exception ex)
+        {
+            // The menu waits for them: it opens all the same, to cut, copy and paste.
+            Log.Warning(ex, "No se pudieron buscar sugerencias para una palabra");
+            return [];
+        }
     }
 
     public void Add(string word)
