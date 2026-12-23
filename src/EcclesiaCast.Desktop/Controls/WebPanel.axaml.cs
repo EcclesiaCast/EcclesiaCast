@@ -595,11 +595,17 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
         Add(Textos.Web_Panel_Adelante, browser.GoForward, browser.CanGoForward, "▶");
         Add(Textos.Web_Panel_Recargar, Reload, sign: "⟳");
 
-        // Esc and the arrows are the menu's while it is open.
+        // Esc and the arrows are the menu's while it is open. A page that was
+        // slow to answer may ask for two in a row: only the last one is open.
+        var before = _menu;
         _menu = menu;
+        before?.Close();
         browser.ReleaseFocus();
         menu.Closed += (_, _) =>
         {
+            if (!ReferenceEquals(_menu, menu))
+                return;
+
             _menu = null;
             if (_pageTyping)
                 _browser?.Focus();

@@ -379,6 +379,27 @@ public sealed class WebPanelTests
         Assert.True(web.Browser.HasFocus);
     }
 
+    [AvaloniaFact]
+    public void Two_right_clicks_in_a_row_leave_one_menu_with_the_keyboard()
+    {
+        using var web = new Opened();
+        web.ClickPage(button: MouseButton.Right);
+        web.Browser.RightClick(new WebMenuTarget(null, null, null, web.Browser.Address));
+        Settle();
+        var first = web.Panel.OpenMenu!;
+
+        web.Browser.RightClick(new WebMenuTarget(null, null, null, web.Browser.Address));
+        Settle();
+
+        Assert.False(first.IsOpen);
+        Assert.True(web.Panel.OpenMenu!.IsOpen);
+        Assert.False(web.Browser.HasFocus);
+        web.Panel.OpenMenu!.Close();
+        Settle();
+        Assert.Null(web.Panel.OpenMenu);
+        Assert.True(web.Browser.HasFocus);
+    }
+
     [Theory]
     [InlineData("https://ecclesiacast.org/a", "https://otro.org/", true)]
     [InlineData("HTTP://otro.org/", "file:///C:/pagina.html", true)]
