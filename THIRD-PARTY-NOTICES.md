@@ -106,6 +106,16 @@ oficial de cada una y las guarda junto a tu biblioteca.
   <https://github.com/yt-dlp/yt-dlp>
 - **Deno**. © The Deno authors. MIT. <https://github.com/denoland/deno>
 
+## Sólo en la interfaz nueva para Windows (no va en el .dmg)
+
+- **Microsoft.Web.WebView2 1.0.4078.44**, para el panel web. © Microsoft
+  Corporation. Licencia BSD de 3 cláusulas, con el mismo texto que la de Skia
+  (abajo) y el nombre de Microsoft Corporation. El navegador no va adentro: es
+  el Microsoft Edge WebView2 que ya tiene Windows.
+  <https://www.nuget.org/packages/Microsoft.Web.WebView2>
+- **C#/WinRT** (`WinRT.Runtime` y `Microsoft.Windows.SDK.NET`). © Microsoft
+  Corporation. MIT. Código: <https://github.com/microsoft/CsWinRT>
+
 ## Texto de la licencia MIT
 
 Vale para las piezas marcadas «MIT», cada una con su aviso de copyright de

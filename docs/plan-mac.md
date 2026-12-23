@@ -269,6 +269,7 @@ Presentation      (nuevo)      ViewModels + servicios que no dibujan + interface
 Platform.Windows  (nuevo)      lo que le habla a Windows: captura, PDF, PowerPoint, teclas, sonido
 Platform.Mac      (nuevo)      lo que le habla a macOS: no dormir, rutas, y después captura, etc.
 Desktop           (nuevo)      las pantallas en Avalonia, para Windows y Mac
+Desktop.Windows   (nuevo)      el programa de Avalonia en Windows: Desktop + lo que sólo da Windows (WebView2)
 App               (el de hoy)  las pantallas en WPF; se borra al final de la fase 5
 ```
 
@@ -308,6 +309,7 @@ Las nuevas van en `Presentation/Platform/`. Las que ya existen se mudan ahí.
 | `IDocumentRenderer` | PDF a imágenes | Windows | PDFKit (`MacPdfRenderer`, tanda 23b) |
 | `IDeckConverter` | PowerPoint a PDF | COM | «Exportalo a PDF» → después Keynote |
 | `IWebPageHost`, `IYouTubeBrowser` (existen) | Página web y YouTube | WebView2 | «No disponible» → después WebKit |
+| `IWebBrowserFactory`, `IWebBrowser` (tanda 28r) | El navegador sin ventana del panel web de Avalonia: da la página en cuadros y recibe el mouse y el teclado | WebView2 (`Desktop.Windows`) | No hay → después WebKit |
 | `ISystemMedia` | Lo que suena en la computadora y las teclas multimedia | Windows | «No disponible» → después AppleScript |
 | `ISoundInput`, `ISpeechEar` | Seguir la canción | NAudio + Whisper | «No disponible» |
 | `IPowerGuard` | Que el sistema no frene ni duerma | EcoQoS | `caffeinate` |
@@ -457,9 +459,15 @@ revisión de la 28p):** el **corrector de ortografía** en Avalonia, para Mac y
 Windows, en las mismas doce cajas que WPF (es la tanda 31 de la tabla). Lo
 decidido y los números están al final.
 
+**Tanda 28r (23/12, rama `claude/mac-batch-28r-web-windows-cb26a4`, sobre la
+revisión de la 28q):** el **panel 🌐 Web** y **🖼 Imágenes** en Avalonia cuando
+corre en Windows (es la tanda 28 de la tabla), y el proyecto
+`Desktop.Windows` para lo que es sólo de Windows. En Mac siguen sin estar. Lo
+decidido y las medidas están al final. **Falta verlo en una ventana real.**
+
 | Tanda | Objetivo | Modelo | Tam. |
 |---|---|---|---|
-| **28** | Panel web en la interfaz nueva de Windows (WebView2 dibujando en una imagen) | Opus | **G** |
+| **28** | Panel web en la interfaz nueva de Windows (WebView2 dibujando en una imagen). **Hecha el 23/12 como tanda 28r** | Opus | **G** |
 | **29** | YouTube, navegador de YouTube y búsqueda de musica.com en la interfaz nueva de Windows | Opus | M |
 | **30** | Conectar lo de Windows: captura de ventanas, lo que suena, teclas, miniaturas, seguir la canción | Sonnet | M |
 | **31** | Corrector de ortografía con Hunspell, para los dos sistemas. **Hecha el 23/12 como tanda 28q** | Opus | M |
@@ -935,7 +943,7 @@ Qué hay que hacer:
 | **Video** | Copiar cada cuadro a una imagen rinde mal en Mac | Bajar a 720p como hoy en «bajo rendimiento»; pintar directo en la tarjeta de video | — |
 | **Ventana de salida** | No tapa la barra de menú o el Dock, o roba el foco | Subir el nivel de la ventana con llamada nativa | Pantalla completa propia de macOS, aceptando la animación |
 | **Letra** | Los renglones cortan distinto que en WPF | Medir con el motor nuevo en las dos interfaces | Aceptar diferencias y avisar por canción |
-| **Web en Windows** (tanda 28) | El control de web de Avalonia no dibuja en una imagen, y hoy el panel web depende de eso | Armarlo con las piezas de WebView2 y la captura que ya tenemos en `WindowCapture` | Dejar el panel web como ventana nativa (se pierde escalarlo y cubrirlo); o **no retirar WPF** hasta resolverlo |
+| **Web en Windows** (tanda 28) | El control de web de Avalonia no dibuja en una imagen, y hoy el panel web depende de eso | Armarlo con las piezas de WebView2 y la captura que ya tenemos en `WindowCapture` | Dejar el panel web como ventana nativa (se pierde escalarlo y cubrirlo); o **no retirar WPF** hasta resolverlo. **Resuelto con el plan B en la tanda 28r** (medidas al final); falta verlo en una ventana real |
 | **Rendimiento en Windows** | La interfaz nueva rinde peor en tu notebook | Medir temprano (tanda 32 se puede adelantar a la fase 2) | No retirar WPF |
 | **Sin firma** | Apple cierra el «Abrir igualmente» | Pagar los 99 dólares | Pausar la versión de Mac |
 | **Volumen** (fase 3) | Detalles perdidos al pasar 48 pantallas | Comparación imagen por imagen | — |
@@ -2391,3 +2399,54 @@ push, sobre b776d4f):
   cursor al final de la palabra y se deshace y rehace de a un paso.
 - **La página web:** la lista de `sitio/mac.html` es la de `MissingOnMac.cs`, título por título, y una
   prueba las compara. Quien saque algo de una lo tiene que sacar de la otra.
+
+**Tanda 28r, lo decidido (23/12/2026, rama `claude/mac-batch-28r-web-windows-cb26a4`).**
+
+- **El camino:** WebView2 sin ventana propia («visual hosting», `CoreWebView2CompositionController`):
+  dibuja en un visual de Windows que no está en ninguna ventana, la captura de Windows
+  (`GraphicsCaptureItem.CreateFromVisual`) toma sus cuadros y se copian a un `WriteableBitmap` de
+  1920×1080 y a otro de 960×540. `WebLiveFeed` los reparte: la salida usa el entero y las vistas de
+  hasta 960 píxeles, el chico. La página se dibuja siempre a 1920×1080.
+- **Medido en la notebook** (Ryzen AI 7 350, pantalla al 125 %, sin ninguna ventana visible, muestras
+  de 5 s, % de un núcleo; salida, LIVE y PREVIEW dibujando a la vez):
+
+  | | Cuadros por segundo | Programa | Navegador |
+  |---|---|---|---|
+  | WPF, página quieta | 0 | 3,7 % | 0,3 % |
+  | Avalonia, página quieta | 0 | 0,3 % | 0,9 % |
+  | WPF, página en movimiento | 28,8 | 21,3 % | 22,8 % |
+  | Avalonia, página en movimiento | 49,2 | 25,0 % | 17,5 % |
+
+  Por cuadro cuesta menos que en WPF (0,51 % contra 0,74 %). Ojo: WPF se midió con su control forzado
+  a dibujar sin ventana; en una ventana real puede dar más cuadros. La memoria no se comparó en
+  condiciones iguales (Avalonia, 294 MB en el proceso de las pruebas; WPF, 214 MB en uno de prueba).
+  Se repite con `EcclesiaCast.Desktop.Windows.Tests -explicit only` (`WebCostTests`). También se
+  probó compartir la textura de la placa de video sin pasar por la memoria: dio menos cuadros (42) y
+  más memoria (504 MB), y se descartó.
+- **Cómo se separa lo de cada sistema** (sirve para YouTube y para Linux): `Desktop` no conoce ningún
+  sistema en particular para esto. Recibe al arrancar un `SystemParts` con las piezas que ese sistema
+  tiene (hoy sólo `Web`, de tipo `IWebBrowserFactory?`); la que falta queda en `null` y su función no
+  aparece (`AvaloniaPlatformInfo`). Lo de Windows vive en `src/EcclesiaCast.Desktop.Windows`, un
+  ejecutable que llama a `EcclesiaCast.Desktop.Program.Run(args, partes)`. **En Windows se abre y se
+  publica ése**; en Mac, `EcclesiaCast.Desktop`, como siempre. Para sumar otra pieza: la interfaz en
+  `Presentation/Platform`, una propiedad en `SystemParts` y la clase en el proyecto del sistema. No fue
+  a `Platform.Windows` porque ése lo usa el programa WPF, que no tiene que cambiar.
+  Comprobado con `dotnet publish -r osx-arm64`: no lleva WebView2 ni nada de Windows.
+- **El panel** (`Controls/WebPanel`, `WebPageSurface`, `Views/MainWindow.Web.cs`): todo lo del de WPF,
+  con sus textos (una prueba los compara), y 🖼 Imágenes con ➕ Agregar la abierta. La lógica es la
+  común de `MainViewModel.Web.cs` y `WebImages.cs`, sin cambios. Mismo perfil (`browser`, en la
+  carpeta de datos) y mismas opciones del navegador que WPF, y las ventanas nuevas se abren en el
+  mismo panel. Permisos y descargas quedan como los trae WebView2, igual que en WPF.
+- **Fallas:** sin WebView2, el aviso de siempre. Página caída: cartel y se vuelve a cargar con ⟳.
+  Página que no responde: aviso abajo. Navegador que se cierra solo: se abre otro con la misma página;
+  si vuelve a caer antes de 30 segundos no se insiste, y ⟳ lo abre. Al cerrar el programa no queda
+  ningún proceso (hay prueba con el navegador real).
+- **Distinto de WPF:** la página se dibuja a escala 1 (WPF usa la de la pantalla del operador, así que
+  a más de 100 % la dibuja más fina); el dedo en una pantalla táctil hace de mouse; no se pueden
+  arrastrar archivos adentro de la página; las listas desplegables de una página las abre el navegador
+  en tamaño real, sobre el panel achicado; y WPF no se recupera solo si el navegador se cierra.
+- **Sólo se confirma en una ventana real:** escribir adentro de la página (acentos, y Tab al entrar y
+  salir), F1 a F4 y Alt+F4 desde la página, dónde caen las listas desplegables, el puntero del mouse, el
+  sonido de un video, y cómo se ve el movimiento en el proyector.
+- **Sin comprobar:** que las pruebas con el navegador real corran en el Windows de GitHub. Si ahí no
+  hay WebView2 o captura, se saltean solas.
