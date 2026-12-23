@@ -50,8 +50,11 @@ public sealed partial class OutputWindow
         // Opens without taking the keyboard from the operator panel.
         ShowActivated = false;
         Topmost = layout.AlwaysOnTop;
-        MinWidth = 260;
-        MinHeight = 180;
+        // WPF's 260×180 count the border and the title bar; here they are only
+        // the inside. With 260×180 the small size of the menu (640×360) lost
+        // its shape on a screen at 225 % or more.
+        MinWidth = 244;
+        MinHeight = 141;
         // The pointer stays: it is a window to grab, move and right-click.
         ClearValue(CursorProperty);
 

@@ -344,6 +344,50 @@ public sealed class OutputWindowTests
             Assert.Equal(800, window.Width);
         });
 
+    /// <summary>
+    /// The least it measures is WPF's 260×180 without the border and the title
+    /// bar: the small size of the menu fits whole on a notebook at 250 %.
+    /// </summary>
+    [AvaloniaFact]
+    public void The_small_size_keeps_its_shape_at_250_percent() =>
+        WithFloatingLayout(new FloatingOutput.Layout(OutputShape.Wide, 1280, 100, 120, false), (world, _) =>
+        {
+            world.Output.EnsureVisible(InAWindow);
+            var window = world.Output.Window!;
+            window.SetRenderScaling(2.5);
+            window.SetPictureSize(new PictureSize(640, 360));
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(new Size(256, 144), window.ClientSize);
+        });
+
+    /// <summary>Another screen chosen while the window was still fading out: the old one just goes.</summary>
+    [AvaloniaFact]
+    public void Changing_to_a_screen_in_the_middle_of_the_fade_out_leaves_only_the_new_one() =>
+        WithFloatingLayout(FloatingOutput.Layout.Default, (world, _) =>
+        {
+            world.Output.EnsureVisible(InAWindow);
+            var floating = world.Output.Window!;
+            world.Output.HideOutput();
+
+            world.Output.EnsureVisible(Projector);
+            WaitForAWhile(TimeSpan.FromSeconds(1));
+
+            Assert.False(floating.IsVisible);
+            Assert.True(world.Output.IsOutputVisible);
+            Assert.False(world.Output.Window!.IsFloating);
+        });
+
+    private static void WaitForAWhile(TimeSpan time)
+    {
+        var clock = Stopwatch.StartNew();
+        while (clock.Elapsed < time)
+        {
+            Dispatcher.UIThread.RunJobs();
+            Thread.Sleep(5);
+        }
+    }
+
     [AvaloniaFact]
     public void A_window_left_off_every_screen_comes_back_to_the_main_one() =>
         WithFloatingLayout(new FloatingOutput.Layout(OutputShape.Wide, 640, 9000, 9000, false), (world, _) =>
