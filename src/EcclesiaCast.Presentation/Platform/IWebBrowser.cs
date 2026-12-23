@@ -150,12 +150,23 @@ public static class WebLinks
         if (!Uri.TryCreate(link, UriKind.Absolute, out var target))
             return false;
 
-        return target.Scheme == Uri.UriSchemeHttp || target.Scheme == Uri.UriSchemeHttps
+        return IsOfTheInternet(target)
+            // Something a page of the internet made itself: the PDF or the
+            // preview it opens in another tab.
+            || target.Scheme == Blob && Uri.TryCreate(target.AbsolutePath, UriKind.Absolute, out var maker) && IsOfTheInternet(maker)
             // A page of this computer the operator opened, to another one (never to one of the network).
             || target.Scheme == Uri.UriSchemeFile
                 && Uri.TryCreate(from, UriKind.Absolute, out var page) && page.Scheme == Uri.UriSchemeFile
                 && (target.Host.Length == 0 || target.Host == page.Host);
     }
+
+    private const string Blob = "blob";
+
+    /// <summary>Whether another browser could open it: what a page made for itself goes away with the browser.</summary>
+    public static bool Lasts(Uri address) => address.Scheme != Blob;
+
+    private static bool IsOfTheInternet(Uri address) =>
+        address.Scheme == Uri.UriSchemeHttp || address.Scheme == Uri.UriSchemeHttps;
 }
 
 /// <summary>What is under a right click on the page. <paramref name="Frame"/>: the page inside the page that was clicked, if it was one.</summary>

@@ -375,7 +375,7 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
     {
         if (CurrentAddress is { } address)
         {
-            if (Uri.TryCreate(address, UriKind.Absolute, out var uri))
+            if (Uri.TryCreate(address, UriKind.Absolute, out var uri) && WebLinks.Lasts(uri))
                 _lastAsked = uri;
             if (!AddressBox.IsKeyboardFocusWithin)
                 AddressBox.Text = address;

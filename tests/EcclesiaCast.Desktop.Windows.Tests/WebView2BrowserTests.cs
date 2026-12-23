@@ -173,6 +173,38 @@ public sealed class WebView2BrowserTests(HiddenProgram program)
         Close(browser);
     });
 
+    /// <summary>A PDF or a preview a page of the internet makes and opens in another tab. The «internet» is this computer.</summary>
+    [Fact]
+    public Task What_a_page_makes_for_itself_opens_in_the_same_panel() => program.Run(async factory =>
+    {
+        const string page = """
+            <title>Primera</title><script>addEventListener('click',()=>open(URL.createObjectURL(new Blob(['<title>Hecha</title>'],{type:'text/html'}))))</script>
+            """;
+        using var server = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+        server.Start();
+        _ = Task.Run(async () =>
+        {
+            while (true)
+            {
+                using var client = await server.AcceptTcpClientAsync();
+                await using var stream = client.GetStream();
+                _ = await new StreamReader(stream, leaveOpen: true).ReadLineAsync();
+                await stream.WriteAsync(System.Text.Encoding.ASCII.GetBytes(
+                    $"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {page.Length}\r\nConnection: close\r\n\r\n{page}"));
+            }
+        });
+
+        var address = $"http://127.0.0.1:{((System.Net.IPEndPoint)server.LocalEndpoint).Port}/";
+        var browser = await Open(factory, address);
+        browser.SendMouse(new WebMouseInput(WebMouseAction.Move, 200, 5));
+        browser.SendMouse(new WebMouseInput(WebMouseAction.Down, 200, 5, WebMouseButton.Left, Held: WebHeld.Left));
+        browser.SendMouse(new WebMouseInput(WebMouseAction.Up, 200, 5, WebMouseButton.Left));
+
+        await HiddenProgram.Until(() => browser.Title == "Hecha", "abrir lo que hizo la página");
+        Assert.StartsWith("blob:" + address, browser.Address);
+        Close(browser);
+    });
+
     [Fact]
     public Task The_right_click_says_what_is_under_it_and_shows_no_menu_of_its_own() => program.Run(async factory =>
     {

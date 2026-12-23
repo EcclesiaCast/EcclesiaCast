@@ -410,6 +410,10 @@ public sealed class WebPanelTests
     [InlineData("file:///C:/otra.html", null, false)]
     [InlineData("javascript:alert(1)", "https://otro.org/", false)]
     [InlineData("edge://settings", "file:///C:/pagina.html", false)]
+    [InlineData("blob:https://otro.org/5bc1d2c9-40c0", "https://otro.org/", true)]
+    [InlineData("blob:null/5bc1d2c9-40c0", "https://otro.org/", false)]
+    [InlineData("blob:file:///C:/otra.html", "https://otro.org/", false)]
+    [InlineData("data:text/html,hola", "https://otro.org/", false)]
     [InlineData("about:blank", "https://otro.org/", false)]
     [InlineData("", "https://otro.org/", false)]
     [InlineData(null, "https://otro.org/", false)]
@@ -601,6 +605,8 @@ public sealed class WebPanelTests
     public void A_browser_that_falls_where_nobody_sees_it_waits_for_the_panel()
     {
         using var web = new Opened();
+        // What a page made for itself is gone with the browser: the page that made it is the one to open.
+        web.Browser.Arrive("blob:https://ecclesiacast.org/5bc1d2c9-40c0", null);
         web.Vm.IsWebPanelOpen = false;
         Settle();
         web.Panel.StartedAt -= WebPanel.FallsAgain;
