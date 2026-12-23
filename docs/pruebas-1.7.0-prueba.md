@@ -1,20 +1,92 @@
-# Qué probar en la 1.7.0 de prueba.5 (17/12/2026)
+# Qué probar en la 1.7.0 de prueba.7 (23/12/2026)
 
-Instalador: `dist\EcclesiaCast-1.7.0-prueba.5-setup.exe`. No está publicado.
-Junta en una sola instalación todo lo que hay sin publicar: lo de main (placas de nombre nuevas,
-panel LIVE con transiciones, seguridad del celular y de OBS), las pantallas LED y la tanda T
-(prueba.1 a .4) y las tandas nuevas **U** (diseñar con la forma real), **V** (pestaña Placas) y
-**W** (Propiedades del medio) y **X** (anuncios con QR).
+Instalador: `dist\EcclesiaCast-1.7.0-prueba.7-setup.exe`. No está publicado.
+Trae todo lo de la prueba.6 (que no tuvo lista propia: son las secciones M a Q) y suma lo que había
+quedado en ramas aparte (R a V). No incluye la versión para Mac, que va por su lado.
 
-**Qué falta probar:** las secciones H a L (puntos 66 a 109). Las secciones A, B, C, D y F (1 a 42)
-salieron «ok» en la prueba.1 y .2, y la G (43 a 65, tanda T) también salió «ok» en la prueba.4, así
-que se sacaron de esta lista. Se dejó la E, por si algo se rompió al juntar todo. Los números de
-los puntos no cambian.
+**Por dónde empezar:** E (lo de siempre), después R y S, que son lo más grande y lo que más se tocó
+al juntar. Las secciones H a L siguen pendientes desde la prueba.5. Los números no cambian.
+
+**Antes de instalar:** hacé una copia de seguridad («Guardar una copia de la biblioteca…»). Esta versión
+actualiza la biblioteca y no conviene volver después a una versión anterior con la misma.
 
 ## E. Lo de siempre
 
-33. Instalá encima de la 1.6.2: canciones, Biblias, fondos, placas y ajustes siguen ahí.
+33. Instalá encima de la que tenés: canciones, Biblias, fondos, placas y ajustes siguen ahí.
 34. Un servicio completo de punta a punta (canciones, Biblia, video, placas, celular): nada se traba ni se cierra.
+
+## M. Prueba.6: un fondo para cada diapositiva
+
+110. Clic derecho en una diapositiva → «Fondo de esta diapositiva»: elegí uno de la biblioteca. La tarjeta lo muestra detrás de la letra.
+111. Proyectala: el fondo cambia solo. Pasá a la siguiente, sin fondo propio: vuelve el de la canción.
+112. «Poner este fondo en todas las «Coro»»: lo toman todas las del mismo nombre.
+113. Cambiá el fondo a mano en medio de la canción: se respeta el que pusiste.
+114. «Quitar el fondo de esta diapositiva» lo saca. Probá también en un sermón.
+
+## N. Prueba.6: título y final en las canciones
+
+115. Ajustes → Canciones: las dos casillas vienen apagadas y las canciones se ven como siempre.
+116. Prendé la del título: cada canción empieza con su nombre y autor (sin autor, sólo el título).
+117. Prendé la del final: la última es una vacía donde se ve sólo el fondo.
+118. Apagalas: desaparecen de todas y la letra no cambió. Los sermones nunca las llevan.
+119. Con «Líneas por diapositiva», arrastrá una diapositiva a otro lugar: cae donde marca la raya.
+
+## O. Prueba.6: tamaño del versículo en vivo
+
+120. Proyectá un versículo corto y tocá A+ (al lado de «Dividir»): se agranda en la pantalla, en las vistas previas y en OBS.
+121. Pasá a otro versículo del mismo capítulo: mantiene el tamaño. De otro capítulo: vuelve al 100 %.
+122. Un clic en el número vuelve al tamaño del tema. Con un versículo largo y A+, no se corta.
+
+## P. Prueba.6: placa y texto rápido juntos
+
+123. Mostrá una placa y proyectá un texto rápido: se ven los dos, el texto arriba de la placa. Probá también al revés.
+124. Con un texto rápido largo: se achica y no tapa la placa. Mirá lo mismo en OBS.
+125. Con la placa puesta, proyectá una canción: la placa se va, como antes.
+
+## Q. Prueba.6: destacar palabras
+
+126. En el editor de la canción elegí una palabra y tocá «Destacar» (o Ctrl+B): queda entre asteriscos. Otra vez: se sacan.
+127. Proyectala: sale destacada y sin asteriscos, también en las miniaturas y en OBS.
+128. En el tema, «Letra para destacar» y su color: la palabra toma esa letra.
+129. En el escenario y en el celular la letra va normal, sin asteriscos. Un «5 * 3» se ve tal cual.
+
+## R. Prueba.7: imágenes y figuras en las diapositivas
+
+130. Diseño de una canción → «🖼 Imagen…» con un PNG sin fondo: aparece y al agrandarla no se deforma.
+131. «◼ Figura ▾»: rectángulo, redondeado, círculo y línea. Cambiá color, opacidad, sombra y borde en «Elemento».
+132. «Detrás de la letra»: con la tilde va debajo de la letra; sin ella, encima. «▲ Traer adelante» y «▼ Enviar atrás» las ordenan.
+133. Guardá y proyectá: sale igual que en el editor, en la pantalla, en la miniatura y en OBS.
+134. **Con la LED o una pantalla que no sea 16:9:** la imagen y el círculo no se deforman, y movés y agrandás sin que salten. (El marco punteado puede ser más alto o ancho que la imagen: es normal.)
+135. «⧉ Repetir en todas las diapositivas» con un logo: queda en todas en el mismo lugar.
+136. «💾 Guardar como diseño…» y «Mis diseños ▾» en otra diapositiva: pone el armado sin borrar lo escrito.
+137. Aplicá ese diseño en una diapositiva con fondo propio (sección M): conserva su fondo.
+138. Un cuadro de texto → «Elemento»: tarjeta de fondo, sombra y borde. Un QR: sombra y borde (estos se ven sólo en el proyector).
+139. Hacé una copia de seguridad y restaurala: las imágenes de las diapositivas siguen ahí.
+
+## S. Prueba.7: OBS en otra PC y pantalla completa
+
+140. Transmisión → «Salida para OBS o vMix…»: la ventana tiene dos columnas y entra entera (si la pantalla es chica, se desplaza).
+141. Copiá la dirección de «OBS en otra PC» con el nombre y pegala en el OBS de otra PC de la red: sale la letra. Si no la encuentra, probá la del número IP.
+142. Copiá «La pantalla completa» en OBS: se ve lo mismo que en el proyector, con fondo, diseño, imágenes y placas.
+143. Con un video de fondo se ve menos fluido y sin sonido; YouTube sale en negro; con la salida apagada no hay imagen. Es lo esperado.
+144. En «¿Dónde está el OBS?» cambiá entre esta PC y otra: los botones «Copiar» de cada capa dan la dirección que corresponde.
+145. Mirá si la PC se pone lenta mientras OBS usa la pantalla completa.
+
+## T. Prueba.7: cuenta regresiva y panel del centro
+
+146. Arrancá una cuenta con la salida apagada: dice «detenida» y no baja. Prendé la salida: sigue desde ahí.
+147. Una cuenta «hasta una hora» (por ejemplo 10:30) sigue el reloj aunque la salida esté apagada.
+148. Pasá muchas veces entre Canciones, Biblia y Sermones, también con algo escrito en el buscador: el centro siempre muestra la pestaña elegida.
+
+## U. Prueba.7: escenario
+
+149. Con el escenario prendido, elegí otra pantalla en el ▾ al lado de 🎭: se mueve en el momento.
+150. Elegí la misma pantalla de la salida: avisa y el escenario se queda donde estaba.
+151. Cerrá y abrí el programa: recuerda la pantalla elegida.
+
+## V. Prueba.7: Pixabay
+
+152. «Buscar fondos en Pixabay»: buscá, pasá el mouse por varios videos y bajá uno. Todo sigue como siempre.
 
 ## H. Prueba.5: tanda U, diseñar con la forma real de la pantalla
 
