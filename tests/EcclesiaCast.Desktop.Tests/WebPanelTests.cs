@@ -501,7 +501,9 @@ public sealed class WebPanelTests
         Assert.Equal(2, web.Browsers.Made.Count);
         Assert.Equal(["https://ecclesiacast.org/"], web.Browser.Asked);
 
-        // Again right away: it is not insisted on until the operator asks.
+        // Again a while later: it is not insisted on until the operator asks,
+        // or a page that always throws it down would go on for ever.
+        web.Panel.StartedAt -= WebPanel.FallsAgain + TimeSpan.FromMinutes(1);
         web.Browser.Fail(WebFailure.BrowserGone);
         Settle();
         Assert.Equal(2, web.Browsers.Made.Count);
@@ -512,6 +514,61 @@ public sealed class WebPanelTests
         Assert.Equal(3, web.Browsers.Made.Count);
         Assert.Equal(["https://ecclesiacast.org/"], web.Browser.Asked);
         Assert.Null(web.Cover);
+    }
+
+    [AvaloniaFact]
+    public void After_a_fall_reload_brings_the_page_even_with_the_panel_closed_and_opened()
+    {
+        using var web = new Opened();
+        web.Browser.Fail(WebFailure.BrowserGone);
+        Settle();
+        Assert.Equal(Textos.Web_Falla_Navegador, web.Cover);
+
+        web.Vm.IsWebPanelOpen = false;
+        Settle();
+        web.Vm.IsWebPanelOpen = true;
+        Settle();
+        Assert.Equal(2, web.Browsers.Made.Count);
+
+        web.Press("ReloadButton");
+        Assert.Equal(["https://ecclesiacast.org/"], web.Browser.Asked);
+        Assert.Null(web.Cover);
+    }
+
+    [AvaloniaFact]
+    public void A_browser_that_falls_where_nobody_sees_it_waits_for_the_panel()
+    {
+        using var web = new Opened();
+        web.Vm.IsWebPanelOpen = false;
+        Settle();
+        web.Panel.StartedAt -= WebPanel.FallsAgain;
+
+        web.Browser.Fail(WebFailure.BrowserGone);
+        Settle();
+        Assert.Single(web.Browsers.Made);
+
+        web.Vm.IsWebPanelOpen = true;
+        Settle();
+        Assert.Equal(2, web.Browsers.Made.Count);
+        Assert.Equal(["https://ecclesiacast.org/"], web.Browser.Asked);
+        Assert.Null(web.Cover);
+    }
+
+    [AvaloniaFact]
+    public void A_browser_that_falls_while_typing_gives_the_keyboard_back()
+    {
+        using var web = new Opened();
+        var all = web.Window.KeyBindings.Count;
+        web.ClickPage();
+        var fallen = web.Browser;
+        Assert.True(web.Panel.HasKeyboardInside);
+
+        fallen.Fail(WebFailure.BrowserGone);
+        Settle();
+
+        Assert.False(fallen.HasFocus);
+        Assert.False(web.Panel.HasKeyboardInside);
+        Assert.Equal(all, web.Window.KeyBindings.Count);
     }
 
     // ── Los textos ───────────────────────────────────────────────

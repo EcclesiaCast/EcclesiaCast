@@ -21,8 +21,14 @@ namespace EcclesiaCast.Desktop.Controls;
 /// </summary>
 public sealed partial class WebPanel : UserControl, IWebPageHost
 {
-    /// <summary>A browser that falls again this soon is not started a third time by itself.</summary>
+    /// <summary>A browser that falls this soon is not started again by itself.</summary>
     internal static readonly TimeSpan FallsAgain = TimeSpan.FromSeconds(30);
+
+    /// <summary>
+    /// Nor one that was already started by itself and did not last this long: a
+    /// page that throws it down every minute would come and go on the screen for ever.
+    /// </summary>
+    internal static readonly TimeSpan HoldsUp = TimeSpan.FromMinutes(10);
 
     private readonly IWebBrowserFactory _factory;
     private IWebBrowser? _browser;
@@ -201,6 +207,9 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
     /// <summary>When the browser there is now started (the tests move it back).</summary>
     internal DateTime StartedAt { get; set; }
 
+    /// <summary>The browser there is now was started because the one before fell, not by the operator.</summary>
+    private bool _madeByItself;
+
     private async Task StartAsync()
     {
         // Never finished before the caller has kept the task.
@@ -281,12 +290,20 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
                 break;
 
             case WebFailure.BrowserGone:
-                var again = DateTime.UtcNow - StartedAt >= FallsAgain;
+                GiveKeyboardBack();
+                var again = DateTime.UtcNow - StartedAt >= (_madeByItself ? HoldsUp : FallsAgain);
                 DropBrowser();
-                if (again && _lastAsked is { } page)
+                if (!_open && !_keepAlive)
+                {
+                    // Nobody sees it, and opened now it could start to sound
+                    // by itself: it comes back when the panel is opened.
+                    _pending = _lastAsked;
+                }
+                else if (again && _lastAsked is { } page)
                 {
                     Say(Textos.Web_Falla_Navegador_Vuelve);
                     GoTo(page);
+                    _madeByItself = true;
                 }
                 else
                 {
@@ -297,6 +314,22 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
 
                 break;
         }
+    }
+
+    /// <summary>
+    /// The browser went away with the keyboard: Windows gives it to nobody, and
+    /// not even F1 to F4 would reach the window.
+    /// </summary>
+    private void GiveKeyboardBack()
+    {
+        if (!_pageTyping)
+            return;
+
+        // With another window in front it is not to be taken from it: this one gets it on the way back.
+        if (_window is { IsActive: true })
+            LeavePage();
+        else
+            SetPageTyping(false);
     }
 
     private void Say(string text)
@@ -315,6 +348,7 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
 
     private void GoTo(Uri uri)
     {
+        _madeByItself = false;
         _lastAsked = uri;
         if (_browser is { } browser)
         {
@@ -366,8 +400,9 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
         if (_lastAsked is null)
             return;
 
-        // After the browser went away, ⟳ brings another one with the same page.
-        if (_browser is null)
+        // After the browser went away, ⟳ brings another one with the same
+        // page. Closing and opening the panel may have made one already, blank.
+        if (_browser?.Address is null)
         {
             GoTo(_lastAsked);
             return;
