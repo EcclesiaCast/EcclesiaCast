@@ -27,7 +27,11 @@ internal sealed class PlateVideo
         _path = path;
 
         // In no window and never seen: it only decodes.
-        Surface = new VlcVideoSurface { HoldFade = TimeSpan.Zero, LogName = "Video de la placa" };
+        Surface = new VlcVideoSurface
+        {
+            HoldFade = TimeSpan.Zero,
+            LogName = "Video de la placa", // no se traduce
+        };
         Surface.FrameSourceChanged += (_, frame) =>
         {
             _frame = frame;

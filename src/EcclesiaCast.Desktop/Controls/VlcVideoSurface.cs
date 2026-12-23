@@ -313,7 +313,7 @@ public sealed class VlcVideoSurface : Panel
     }
 
     /// <summary>What this player is, in the log.</summary>
-    internal string LogName { get; init; } = "Video de fondo";
+    internal string LogName { get; init; } = "Video de fondo"; // no se traduce
 
     /// <summary>
     /// The audio output VLC opens: the system's default device of the moment
