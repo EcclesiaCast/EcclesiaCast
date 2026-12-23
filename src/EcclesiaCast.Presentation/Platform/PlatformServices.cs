@@ -47,6 +47,9 @@ public static class PlatformServices
     /// </summary>
     public static Action<Core.Presentation.NamePlate, Core.Presentation.NamePlateStyle, string>? PlateArt { get; set; }
 
+    /// <summary>The spelling checker of the text boxes; null in WPF, which uses the one of Windows, and in the tests.</summary>
+    public static ISpellChecker? Spelling { get; set; }
+
     /// <summary>The paths, or null before the program set them (some tests never do).</summary>
     public static IPlatformPaths? PathsIfSet => _paths;
 
