@@ -135,8 +135,31 @@ public enum WebFailure
     BrowserGone,
 }
 
-/// <summary>What is under a right click on the page.</summary>
-public sealed record WebMenuTarget(string? Link, string? ImageSource, string? Selection, string? Page);
+/// <summary>
+/// Which addresses a page may send the panel to (a new window, a link of the
+/// right click). An address the program opens skips the browser's own guard,
+/// so a page of the internet must not get a file of this computer opened, or
+/// a page of the browser itself. What the operator writes is not asked here.
+/// </summary>
+public static class WebLinks
+{
+    /// <param name="link">Where to.</param>
+    /// <param name="from">The page that asks; when it is a frame inside another page, the frame.</param>
+    public static bool MayOpen(string? link, string? from)
+    {
+        if (!Uri.TryCreate(link, UriKind.Absolute, out var target))
+            return false;
+
+        return target.Scheme == Uri.UriSchemeHttp || target.Scheme == Uri.UriSchemeHttps
+            // A page of this computer the operator opened, to another one (never to one of the network).
+            || target.Scheme == Uri.UriSchemeFile
+                && Uri.TryCreate(from, UriKind.Absolute, out var page) && page.Scheme == Uri.UriSchemeFile
+                && (target.Host.Length == 0 || target.Host == page.Host);
+    }
+}
+
+/// <summary>What is under a right click on the page. <paramref name="Frame"/>: the page inside the page that was clicked, if it was one.</summary>
+public sealed record WebMenuTarget(string? Link, string? ImageSource, string? Selection, string? Page, string? Frame = null);
 
 public sealed class WebKeyPressed(int virtualKey, bool alt, bool control, bool shift) : EventArgs
 {

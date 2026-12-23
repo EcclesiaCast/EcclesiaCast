@@ -379,6 +379,40 @@ public sealed class WebPanelTests
         Assert.True(web.Browser.HasFocus);
     }
 
+    [Theory]
+    [InlineData("https://ecclesiacast.org/a", "https://otro.org/", true)]
+    [InlineData("HTTP://otro.org/", "file:///C:/pagina.html", true)]
+    [InlineData("file:///C:/otra.html", "file:///C:/pagina.html", true)]
+    [InlineData("file:///C:/otra.html", "https://otro.org/", false)]
+    [InlineData("file://servidor/otra.html", "file:///C:/pagina.html", false)]
+    [InlineData("file:///C:/otra.html", "about:blank", false)]
+    [InlineData("file:///C:/otra.html", null, false)]
+    [InlineData("javascript:alert(1)", "https://otro.org/", false)]
+    [InlineData("edge://settings", "file:///C:/pagina.html", false)]
+    [InlineData("about:blank", "https://otro.org/", false)]
+    [InlineData("", "https://otro.org/", false)]
+    [InlineData(null, "https://otro.org/", false)]
+    public void A_page_only_sends_the_panel_to_the_internet(string? link, string? page, bool may) =>
+        Assert.Equal(may, WebLinks.MayOpen(link, page));
+
+    [AvaloniaFact]
+    public void A_link_to_a_file_of_this_computer_is_not_offered_to_open()
+    {
+        using var web = new Opened();
+        web.Browser.RightClick(new WebMenuTarget("file:///C:/algo.html", null, null, "https://ecclesiacast.org/"));
+        Settle();
+
+        Assert.Equal(["Copiar vínculo", "Atrás", "Adelante", "Recargar"], Rows(web));
+        web.Panel.OpenMenu!.Close();
+        Settle();
+
+        // Nor when the one that asks is a page of the internet inside one of this computer.
+        web.Browser.RightClick(new WebMenuTarget("file:///C:/algo.html", null, null, "file:///C:/pagina.html", "https://ecclesiacast.org/"));
+        Settle();
+        Assert.DoesNotContain("Abrir vínculo", Rows(web));
+        web.Panel.OpenMenu!.Close();
+    }
+
     [AvaloniaFact]
     public void A_picture_can_be_added_and_the_one_of_Google_is_the_original()
     {

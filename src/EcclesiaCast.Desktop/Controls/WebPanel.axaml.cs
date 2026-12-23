@@ -541,7 +541,8 @@ public sealed partial class WebPanel : UserControl, IWebPageHost
 
         if (target.Link is { } link && original is null)
         {
-            Add(Textos.Web_Menu_AbrirVinculo, () => browser.Navigate(link));
+            if (WebLinks.MayOpen(link, target.Frame ?? target.Page))
+                Add(Textos.Web_Menu_AbrirVinculo, () => browser.Navigate(link));
             Add(Textos.Web_Menu_CopiarVinculo, () => Copy(link));
         }
 

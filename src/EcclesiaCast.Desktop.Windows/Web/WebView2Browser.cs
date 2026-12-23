@@ -76,11 +76,12 @@ public sealed class WebView2Browser : IWebBrowser
         StartCapture();
 
         // A page that opens another window (a link «target=_blank», a sign-in
-        // popup) opens it here: there is only this one panel (as WPF).
+        // popup) opens it here: there is only this one panel (as WPF, which
+        // does not look at what kind of address it is).
         _core.NewWindowRequested += (_, e) =>
         {
             e.Handled = true;
-            if (!string.IsNullOrEmpty(e.Uri))
+            if (WebLinks.MayOpen(e.Uri, e.OriginalSourceFrameInfo?.Source))
                 Navigate(e.Uri);
         };
         _core.ContextMenuRequested += OnContextMenuRequested;
@@ -173,7 +174,8 @@ public sealed class WebView2Browser : IWebBrowser
             target.HasLinkUri ? target.LinkUri : null,
             target.Kind == CoreWebView2ContextMenuTargetKind.Image && target.HasSourceUri ? target.SourceUri : null,
             target.HasSelection ? target.SelectionText : null,
-            _core.Source));
+            _core.Source,
+            target.IsRequestedForMainFrame ? null : target.FrameUri));
     }
 
     private void OnProcessFailed(object? sender, CoreWebView2ProcessFailedEventArgs e)

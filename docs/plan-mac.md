@@ -2444,7 +2444,10 @@ push, sobre b776d4f):
 - **Distinto de WPF:** la página se dibuja a escala 1 (WPF usa la de la pantalla del operador, así que
   a más de 100 % la dibuja más fina); el dedo en una pantalla táctil hace de mouse; no se pueden
   arrastrar archivos adentro de la página; las listas desplegables de una página las abre el navegador
-  en tamaño real, sobre el panel achicado; y WPF no se recupera solo si el navegador se cierra.
+  en tamaño real, sobre el panel achicado; y WPF no se recupera solo si el navegador se cierra. Una
+  página de internet no puede hacer que el panel abra un archivo de la computadora ni una página
+  interna del navegador (`WebLinks.MayOpen`: ventanas nuevas y «Abrir vínculo»); WPF abre cualquier
+  dirección que le pidan y no se tocó.
 - **Sólo se confirma en una ventana real:** escribir adentro de la página (acentos, y Tab al entrar y
   salir), F1 a F4 y Alt+F4 desde la página, dónde caen las listas desplegables, el puntero del mouse, el
   sonido de un video, y cómo se ve el movimiento en el proyector.
