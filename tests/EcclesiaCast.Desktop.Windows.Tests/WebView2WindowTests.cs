@@ -7,6 +7,7 @@ using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Windows.Web;
 using EcclesiaCast.Presentation.Platform;
+using Microsoft.Web.WebView2.Core;
 
 namespace EcclesiaCast.Desktop.Windows.Tests;
 
@@ -188,6 +189,51 @@ public sealed class WebView2WindowTests(HiddenProgram program)
         var cookie = Assert.Single(await reader.CookiesAsync());
         Assert.Equal((".prueba.example", "prueba", "valor", null), (cookie.Domain, cookie.Name, cookie.Value, cookie.Expires));
     });
+
+    /// <summary>The search of lyrics by a line reads a page drawn late, given here in musica.com's place: nothing goes there.</summary>
+    [Fact]
+    public Task Lyrics_by_a_line_are_read_from_the_page_once_it_is_drawn() => program.Run(async factory =>
+    {
+        var asked = 0;
+        var browsers = new Answering(factory, () =>
+        {
+            asked++;
+            return """
+                <!doctype html><meta charset=utf-8><title>Prueba</title><script>
+                setTimeout(() => document.body.innerHTML =
+                  '<a class=gs-title href="https://www.musica.com/letras.asp?letra=5">LETRA CORO - Ana | Musica.com</a>'
+                  + '<a class=gs-title href="https://www.musica.com/otra">Otra cosa</a>', 700);
+                </script><body></body>
+                """;
+        });
+        using (var search = new BrowserPhraseSearch(browsers))
+        {
+            var hit = Assert.Single(await search.SearchAsync("una frase", CancellationToken.None));
+            Assert.Equal("https://www.musica.com/letras.asp?letra=5", hit.Url);
+            Assert.Equal(1, asked);
+        }
+
+        await HiddenProgram.Until(() => Gone(factory.UserDataFolder), "terminar sus procesos");
+    });
+
+    /// <summary>Gives its own page for every address, so that none is asked to the internet.</summary>
+    private sealed class Answering(WebView2Factory factory, Func<string> page) : IWebBrowserFactory
+    {
+        public bool IsRuntimeAvailable() => true;
+
+        public Task<IWebBrowser> CreateAsync(nint window, int width, int height) => factory.CreateAsync(window, width, height);
+
+        public async Task<IWebWindow> CreateWindowAsync(nint parent, WebWindowKind kind)
+        {
+            var window = (WebView2Window)await factory.CreateWindowAsync(parent, kind);
+            window.Core.AddWebResourceRequestedFilter("*", CoreWebView2WebResourceContext.All);
+            window.Core.WebResourceRequested += (_, e) => e.Response = e.ResourceContext == CoreWebView2WebResourceContext.Document
+                ? window.Core.Environment.CreateWebResourceResponse(
+                    new MemoryStream(System.Text.Encoding.UTF8.GetBytes(page())), 200, "OK", "Content-Type: text/html")
+                : window.Core.Environment.CreateWebResourceResponse(null, 204, "No Content", "");
+            return window;
+        }
+    }
 
     /// <summary>The whole way of the session with a made-up one, in a profile that is thrown away.</summary>
     [Fact]

@@ -1,7 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Threading;
 using EcclesiaCast.Core.Abstractions;
-using EcclesiaCast.Core.Songs.Web;
 using EcclesiaCast.Core.Ui;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
@@ -25,7 +24,8 @@ public sealed class TutorialWindows(
     IDialogs dialogs,
     IShell shell,
     IBroadcastDialog broadcast,
-    ISettingsStore settings)
+    ISettingsStore settings,
+    IWebBrowserFactory? web = null)
 {
     /// <summary>
     /// The window, built but not shown. Null if it cannot be opened (the phone
@@ -38,11 +38,7 @@ public sealed class TutorialWindows(
             case TourActions.SongEditor:
                 return new SongEditorWindow(null, themes.GetAll());
             case TourActions.SongSearch:
-                return new WebSongSearchWindow(
-                    // As Services/AvaloniaWebSongSearchDialog: without a browser,
-                    // no search by a line of the lyrics is promised.
-                    new WebSongSearchViewModel(songSaver, songs, new WebSongClient()) { PhraseSearchPromised = false },
-                    shell);
+                return AvaloniaWebSongSearchDialog.Create(songSaver, songs, shell, web);
             case TourActions.SongImport:
                 return SongImport();
             case TourActions.SongImportHolyrics:

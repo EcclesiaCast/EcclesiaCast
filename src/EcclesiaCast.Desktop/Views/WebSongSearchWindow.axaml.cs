@@ -4,6 +4,8 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -12,15 +14,22 @@ namespace EcclesiaCast.Desktop.Views;
 /// <summary>
 /// Finds a song on the internet and brings it into the library in one step.
 /// The search, the choice of the result and the import are in
-/// <see cref="WebSongSearchViewModel"/>. There is no browser here, so the
-/// search by a line of the lyrics stays off.
+/// <see cref="WebSongSearchViewModel"/>. The search by a line of the lyrics
+/// goes only where the system brings a browser (not on a Mac).
 /// </summary>
 public sealed partial class WebSongSearchWindow : Window
 {
     private readonly WebSongSearchViewModel _viewModel;
     private readonly IShell _shell;
 
-    public WebSongSearchWindow(WebSongSearchViewModel viewModel, IShell shell)
+    private BrowserPhraseSearch? _browserSearch;
+
+    public IReadOnlyList<Song> Imported => _viewModel.Imported;
+
+    /// <summary>For the tests.</summary>
+    internal WebSongSearchViewModel ViewModel => _viewModel;
+
+    public WebSongSearchWindow(WebSongSearchViewModel viewModel, IShell shell, IWebBrowserFactory? web = null)
     {
         InitializeComponent();
         _viewModel = viewModel;
@@ -50,9 +59,19 @@ public sealed partial class WebSongSearchWindow : Window
         LyricsBox.TextChanged += (_, _) => Preview_Changed();
         QueryBox.AddHandler(KeyDownEvent, Query_KeyDown, RoutingStrategies.Tunnel);
 
-        Opened += (_, _) => QueryBox.Focus();
+        Opened += (_, _) =>
+        {
+            if (web is not null && web.IsRuntimeAvailable())
+            {
+                _browserSearch = new BrowserPhraseSearch(web);
+                _viewModel.BrowserSearch = _browserSearch.SearchAsync;
+            }
+
+            QueryBox.Focus();
+        };
         Closed += (_, _) =>
         {
+            _browserSearch?.Dispose();
             _bannerTimer.Stop();
             _viewModel.Dispose();
         };
