@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
+using Avalonia.Media.Imaging;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Controls;
@@ -164,9 +165,12 @@ public sealed class WebProjectionTests : IDisposable
         Assert.Equal(0xFF0000, Pixel(smallDrawing, 960, 540));
 
         // Every two seconds the still copy is taken again.
+        var before = (WriteableBitmap)small.LiveVideo.Source!;
         small.RenewWebSnapshot();
         smallDrawing.Settle();
         Assert.Equal(0x0000FF, Pixel(smallDrawing, 960, 540));
+        // And the one before does not wait for the collector.
+        Assert.ThrowsAny<Exception>(() => before.Lock());
     }
 
     [AvaloniaFact]

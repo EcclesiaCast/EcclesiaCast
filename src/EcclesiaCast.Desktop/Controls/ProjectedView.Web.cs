@@ -107,8 +107,12 @@ public sealed partial class ProjectedView
 
     internal void RenewWebSnapshot()
     {
+        var before = _webSnapshot;
         _webSnapshot = null;
         ApplyLiveVideo();
+        // Two megabytes every two seconds, and the collector does not see
+        // them: on the very computers that have little memory.
+        (before as IDisposable)?.Dispose();
     }
 
     private void OnWebSourceChanged(object? sender, EventArgs e) => RenewWebSnapshot();
