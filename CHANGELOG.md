@@ -10,7 +10,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - La interfaz nueva, cuando corre en Windows, ya tiene el panel «🌐 Web» y las «🖼 Imágenes» de
   Google, como la de siempre: abrir una página, moverse adentro con el mouse, la rueda y el teclado,
   proyectar una foto o la página en vivo con el puntero, y guardarla en medios. Si el navegador se
-  cierra solo, el programa lo avisa y lo vuelve a abrir con la misma página. En Mac sigue sin estar.
+  cierra solo, el programa lo avisa y lo vuelve a abrir con la misma página; si estaba en vivo, la
+  pantalla muestra mientras tanto la última imagen, sin quedar en negro. En Mac sigue sin estar.
 - En Mac, las cajas de texto (letras, título, texto rápido, avisos, notas, cuenta regresiva, logos,
   diseñador y comentarios) subrayan en rojo las palabras dudosas, como en Windows. El clic derecho
   ofrece las correcciones, agregar la palabra al diccionario de la iglesia o ignorarla en ese texto.

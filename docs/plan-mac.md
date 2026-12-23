@@ -2439,10 +2439,10 @@ push, sobre b776d4f):
   mismo panel. Permisos y descargas quedan como los trae WebView2, igual que en WPF.
 - **Fallas:** sin WebView2, el aviso de siempre. Página caída: cartel y se vuelve a cargar con ⟳.
   Página que no responde: aviso abajo. Navegador que se cierra solo: se abre otro con la misma página;
-  si vuelve a caer antes de 30 segundos no se insiste, y ⟳ lo abre. Al cerrar el programa no queda
-  ningún proceso (hay prueba con el navegador real).
-- **Distinto de WPF:** la página se dibuja a escala 1 (WPF usa la de la pantalla del operador, así que
-  a más de 100 % la dibuja más fina); el dedo en una pantalla táctil hace de mouse; no se pueden
+  si vuelve a caer enseguida no se insiste, y ⟳ lo abre (los tiempos, en la revisión, abajo). Al cerrar
+  el programa no queda ningún proceso (hay prueba con el navegador real).
+- **Distinto de WPF:** la página se dibuja a escala 1 (WPF usa la de la pantalla del operador; medido
+  en la revisión, abajo); el dedo en una pantalla táctil hace de mouse; no se pueden
   arrastrar archivos adentro de la página; las listas desplegables de una página las abre el navegador
   en tamaño real, sobre el panel achicado; y WPF no se recupera solo si el navegador se cierra. Una
   página de internet no puede hacer que el panel abra un archivo de la computadora ni una página
@@ -2453,3 +2453,45 @@ push, sobre b776d4f):
   sonido de un video, y cómo se ve el movimiento en el proyector.
 - **Sin comprobar:** que las pruebas con el navegador real corran en el Windows de GitHub. Si ahí no
   hay WebView2 o captura, se saltean solas.
+
+**Revisión de la 28r, lo decidido (23/12/2026, rama `claude/mac-batch-28r-review-ebb656`).**
+
+- **La imagen de la página:** si el primer cuadro llegaba antes de que el panel escuchara, no llegaba
+  ninguno más y la página no se veía nunca. Ahora ese cuadro espera. Si la placa de video se reinicia,
+  se prueba cada 2 segundos hasta que vuelve (antes, una sola vez), y se le pregunta si sigue viva,
+  porque una placa que se fue puede callarse sin dar error. Un intento fallido no deja nada en memoria.
+- **El navegador que se cierra solo:** el que se abrió solo tiene que durar 10 minutos para que se abra
+  otro (con 30 segundos, una página que lo tirara cada minuto iba y venía para siempre). Con el panel
+  cerrado y sin estar en vivo no se abre: podría empezar a sonar; vuelve al abrir el panel. Si estaba
+  en vivo, en la pantalla queda la última imagen, quieta, hasta que la página vuelve o el operador la
+  saca; antes quedaba en negro. El teclado vuelve a la ventana, y ⟳ trae la página aunque se haya
+  cerrado y abierto el panel.
+- **Direcciones:** se aceptan otra vez las `blob:` de una página de internet (el PDF o la vista previa
+  que arma ella misma y abre en otra pestaña), que en WPF funcionan y la regla nueva cortaba. `file:`,
+  `javascript:`, `data:`, `edge:` y las de otros programas siguen sin abrirse por ese camino.
+- **También:** F1 a F4 apretadas no le llegan repetidas a la página (F3 abría el buscador del
+  navegador); dos clics derechos seguidos dejan un solo menú; la foto de «bajo rendimiento» se libera
+  al sacar la siguiente (2 MB cada 2 segundos por vista).
+- **La escala, medida:** el mismo texto a 16 píxeles, nitidez (promedio del laplaciano, más es más
+  nítido) según a qué escala se dibuja la página. A 100 % es lo de Avalonia; a 125 y 150 %, lo que hace
+  WPF con la pantalla del operador así.
+
+  | Pantalla | 100 % | 125 % | 150 % |
+  |---|---|---|---|
+  | 1920×1080 | 81 | 55 | 64 |
+  | 1280×720 | 79 | 87 | 96 |
+  | 3840×2160 | 18 | 20 | 24 |
+
+  En 1080p, lo común, la de Avalonia es **más nítida** que la de WPF: un píxel de la página es uno del
+  proyector. En una pantalla 4K gana WPF por poco. Queda a escala 1. Si algún día importa el 4K,
+  habría que dibujar a la escala de la salida, no a la del operador.
+- **Mirado y bien:** 45 segundos en movimiento, 99 a 103 MB y los mismos recursos abiertos; ocho
+  navegadores abiertos y cerrados, sin crecer. Todas las pruebas pasan también con la placa hecha por
+  software (WARP). La captura existe desde Windows 10 1809 (17763), el mínimo del programa, y es la
+  misma que usa por dentro el control de WPF, que tampoco pide permiso ni toca el borde. Los
+  flujos de GitHub nombran los proyectos uno por uno en la Mac, así que los dos nuevos no los tocan.
+- **Las pruebas con el navegador real** se saltean en GitHub salvo con `ECCLESIACAST_PROBAR_NAVEGADOR=1`:
+  `release.yml` corre todas las pruebas antes de armar el instalador, y una falla ahí lo frenaría.
+- **Sólo se confirma en la realidad**, además de lo de la 28r: que la imagen vuelva después de
+  suspender la computadora o actualizar el controlador de video; que no aparezca el borde amarillo en
+  Windows 10; y que, al caerse el navegador mientras se escribe en la página, F1 a F4 sigan funcionando.
