@@ -24,7 +24,7 @@ internal sealed class PageCapture : IDisposable
     private const DirectXPixelFormat PixelFormat = DirectXPixelFormat.B8G8R8A8UIntNormalized;
     private const int Buffers = 3;
 
-    private readonly Action<WebFrame> _onFrame;
+    private readonly Func<WebFrame, bool> _onFrame;
     private readonly Action _onLost;
     private readonly int _width;
     private readonly int _height;
@@ -43,7 +43,12 @@ internal sealed class PageCapture : IDisposable
     private bool _closed;
     private bool _lost;
 
-    public PageCapture(Visual visual, int width, int height, Action<WebFrame> onFrame, Action onLost)
+    /// <param name="visual">What the browser draws into.</param>
+    /// <param name="width">In pixels.</param>
+    /// <param name="height">In pixels.</param>
+    /// <param name="onFrame">Takes a picture. False when nobody wanted it: it is kept until <see cref="Shown"/>.</param>
+    /// <param name="onLost">The pictures ended by themselves.</param>
+    public PageCapture(Visual visual, int width, int height, Func<WebFrame, bool> onFrame, Action onLost)
     {
         _onFrame = onFrame;
         _onLost = onLost;
@@ -138,9 +143,12 @@ internal sealed class PageCapture : IDisposable
                     throw new InvalidOperationException("La placa de video dejó de responder");
                 try
                 {
-                    _onFrame(new WebFrame(
-                        new WebPixels(full, fullStride, _width, _height),
-                        new WebPixels(half, halfStride, _width / 2, _height / 2)));
+                    // With nobody there to say it was shown it goes on
+                    // waiting, or no other picture would ever be given.
+                    if (!_onFrame(new WebFrame(
+                            new WebPixels(full, fullStride, _width, _height),
+                            new WebPixels(half, halfStride, _width / 2, _height / 2))))
+                        (_busy, _waiting) = (false, true);
                 }
                 finally
                 {

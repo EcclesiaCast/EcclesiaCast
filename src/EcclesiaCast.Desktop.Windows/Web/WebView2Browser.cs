@@ -202,14 +202,34 @@ public sealed class WebView2Browser : IWebBrowser
         set => Do(() => _controller.IsVisible = value);
     }
 
-    public event Action<WebFrame>? FrameReady;
+    private Action<WebFrame>? _frameReady;
+
+    /// <summary>The page may have been drawn before anybody listened: whoever comes gets that picture.</summary>
+    public event Action<WebFrame>? FrameReady
+    {
+        add
+        {
+            _frameReady += value;
+            _capture?.Shown();
+        }
+        remove => _frameReady -= value;
+    }
+
+    private bool Give(WebFrame frame)
+    {
+        if (_frameReady is not { } listeners)
+            return false;
+
+        listeners(frame);
+        return true;
+    }
 
     public void FrameShown() => _capture?.Shown();
 
     private void StartCapture()
     {
         _capturedAt = Environment.TickCount64;
-        _capture = new PageCapture(_root, _width, _height, frame => FrameReady?.Invoke(frame), OnCaptureLost);
+        _capture = new PageCapture(_root, _width, _height, Give, OnCaptureLost);
     }
 
     /// <summary>

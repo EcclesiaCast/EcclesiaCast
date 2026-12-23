@@ -80,6 +80,23 @@ public sealed class WebView2BrowserTests(HiddenProgram program)
         Close(browser);
     });
 
+    /// <summary>The first picture may come before the panel has the browser in its hands.</summary>
+    [Fact]
+    public Task A_page_drawn_before_anybody_listens_is_seen() => program.Run(async factory =>
+    {
+        var browser = (WebView2Browser)await factory.CreateAsync(program.Window, Width, Height);
+        var address = Page(Colour("#ff0000"));
+        browser.Navigate(address);
+        await Loaded(browser, address);
+        await Task.Delay(500);
+
+        WebLiveFeed.Attach(browser);
+        await HiddenProgram.Until(() => Pixel(960, 540) == 0xFF0000, "que la página quieta se vea");
+        await browser.RunScriptAsync("document.body.style.background='#00ff00'");
+        await HiddenProgram.Until(() => Pixel(960, 540) == 0x00FF00, "que el cambio llegue");
+        Close(browser);
+    });
+
     [Fact]
     public Task Hidden_it_stops_drawing_and_goes_on_when_shown() => program.Run(async factory =>
     {
