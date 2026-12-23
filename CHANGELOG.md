@@ -7,6 +7,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, las cajas de texto (letras, título, texto rápido, avisos, notas, cuenta regresiva, logos,
+  diseñador y comentarios) subrayan en rojo las palabras dudosas, como en Windows. El clic derecho
+  ofrece las correcciones, agregar la palabra al diccionario de la iglesia o ignorarla en ese texto.
+  El diccionario de español viene con el programa y funciona sin internet: acepta «tenés» y
+  «tienes», y trae nombres de la Biblia y palabras de iglesia. El menú de Cortar, Copiar y Pegar de
+  las cajas está en español. «Qué falta en Mac» ya no nombra el corrector.
 - La interfaz nueva (la de Mac) ya tiene la salida «⧉ En una ventana», como en Windows: para
   compartir la imagen por Discord o usar el programa con una sola pantalla. Se mueve, se agranda
   sin perder la forma (16:9, 4:3 o 9:16, con el clic derecho), recuerda el tamaño y el lugar, y

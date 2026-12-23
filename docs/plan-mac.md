@@ -36,7 +36,7 @@ veinte piezas que le hablan directo a Windows.
 **Qué no va a tener la primera versión de Mac** (lo aceptaste el 15/11):
 capturar otra ventana, panel web y YouTube en vivo (queda YouTube descargado),
 PowerPoint directo (se carga el PDF), seguir la canción y el control de
-Spotify. Tampoco el corrector de ortografía.
+Spotify. Tampoco el corrector de ortografía (al final sí: tanda 28q).
 
 **Cuánto lleva.** Entre 35 y 45 sesiones de modelos (unas 12 de Opus, 20 de
 Sonnet, 6 de revisión mía). En tiempo de calendario, de 3 a 5 meses hasta la
@@ -164,7 +164,7 @@ Esfuerzo: **C** chico (una parte de una sesión), **M** mediano (una sesión),
 | `ShellThumbnail` (miniaturas del Explorador) | Windows | Miniatura sacada por LibVLC, que ya existe | — | C |
 | `DarkTitleBar` | Windows | No hace falta: Mac sigue el modo del sistema | — | — |
 | Opción «PC de bajo rendimiento» del instalador | Registro de Windows | Sólo desde Ajustes | — | — |
-| Corrector de ortografía | WPF | **No está** | Hunspell | M |
+| Corrector de ortografía | WPF | **Hecho** (tanda 28q) | Hunspell | M |
 
 ## 3. Decisión de framework
 
@@ -452,12 +452,17 @@ macOS), y la **placa de nombre con video corto** en la salida y las vistas, con
 su propio reproductor. Salen de `MissingOnMac.cs`. Falta verlo en una Mac real
 (puntos 5 y 24 de [pruebas-mac-beta.md](pruebas-mac-beta.md)).
 
+**Tanda 28q (23/12, rama `claude/mac-batch-28q-spelling-c06571`, sobre la
+revisión de la 28p):** el **corrector de ortografía** en Avalonia, para Mac y
+Windows, en las mismas doce cajas que WPF (es la tanda 31 de la tabla). Lo
+decidido y los números están al final.
+
 | Tanda | Objetivo | Modelo | Tam. |
 |---|---|---|---|
 | **28** | Panel web en la interfaz nueva de Windows (WebView2 dibujando en una imagen) | Opus | **G** |
 | **29** | YouTube, navegador de YouTube y búsqueda de musica.com en la interfaz nueva de Windows | Opus | M |
 | **30** | Conectar lo de Windows: captura de ventanas, lo que suena, teclas, miniaturas, seguir la canción | Sonnet | M |
-| **31** | Corrector de ortografía con Hunspell, para los dos sistemas | Opus | M |
+| **31** | Corrector de ortografía con Hunspell, para los dos sistemas. **Hecha el 23/12 como tanda 28q** | Opus | M |
 | **32** | Medir el rendimiento de las dos interfaces en tu notebook | Sonnet | C |
 | **33** | Instalador con las dos interfaces y un acceso «interfaz anterior» de respaldo | Sonnet | C |
 | **34** | Borrar el proyecto WPF, una versión después | Haiku | C |
@@ -637,7 +642,7 @@ hay que probarlo.
 **6. Lo que no se prueba porque todavía no está en la Mac** (no se anota como
 falla): YouTube directo y su navegador, bajar de YouTube y la música de
 YouTube, el panel web, otra ventana, Spotify y las teclas multimedia, seguir la
-canción, el corrector, ponerse al día solo y las presentaciones de
+canción, ponerse al día solo y las presentaciones de
 PowerPoint sin pasar a PDF. Las cookies de YouTube
 y el contador anónimo de uso se deciden en la fase 4.
 
@@ -837,7 +842,7 @@ búsqueda y la elección (`Core/Updates`) sirven igual. Cambia el final:
 | Buscador de letras | Búsqueda simple y LRCLIB | La búsqueda «por una frase» no aparece |
 | Teclas multimedia y Spotify | Todavía no | La pestaña no aparece |
 | Seguir la canción | Todavía no | No aparece |
-| Corrector de ortografía | Todavía no | No hay subrayado rojo |
+| Corrector de ortografía | Hecho en la tanda 28q, con el diccionario dentro del programa; sin probar en una Mac real | Acepta «tenés» y «podés», que el de Windows marca |
 | Importar de ProPresenter | Funciona; busca en las carpetas de Mac | Nada distinto (importante: ProPresenter se usa mucho en Mac) |
 | Importar de EasyWorship | EasyWorship no existe en Mac | «Copiá la carpeta desde la PC con Windows y elegila acá» |
 | Barra de título oscura | La maneja macOS | Nada |
@@ -889,7 +894,7 @@ EcclesiaCast es GPL-3.0. Lo que se suma:
 | SkiaSharp, HarfBuzz (vienen con Avalonia) | MIT | Sí |
 | LibVLC y LibVLCSharp | LGPL-2.1 o posterior; algunos complementos de VLC, GPL-2 o posterior | Sí |
 | PDFium | BSD y Apache 2.0 | Sí |
-| Hunspell (versión para .NET) y diccionario de español | MIT/MPL; el diccionario, GPL/LGPL/MPL | Sí |
+| Hunspell (WeCantSpell.Hunspell, para .NET) y diccionario de español de LibreOffice | MPL 1.1, GPL 2 o posterior o LGPL 2.1 o posterior; el diccionario, GPL 3, LGPL 3 o MPL 1.1, o posteriores | Sí, los dos por la GPL |
 | Selawik, Anton, Carlito | OFL (fuentes libres) | Sí; hay que incluir su licencia |
 | WebKit de macOS, WebView2 de Windows | Son del sistema | No se distribuyen |
 | yt-dlp, deno | Los baja el programa; no se distribuyen | — |
@@ -2343,3 +2348,28 @@ push, sobre b776d4f):
   devuelve nada: la firma es correcta.
 - **Documentos.** La guía decía que en la Mac no se puede elegir qué restaurar: ya se puede desde la
   28o.
+
+**Tanda 28q, lo decidido (23/12/2026, rama `claude/mac-batch-28q-spelling-c06571`).**
+
+- **Biblioteca:** `WeCantSpell.Hunspell` 7.0.1, toda en .NET: nada nativo que firmar en la Mac. Sólo
+  la usa `Desktop` (`Platform/HunspellWords.cs`), así el instalador de Windows con WPF no crece.
+- **Diccionario:** `es_AR` de LibreOffice, sin cambios. Es el que acepta el voseo y también el tuteo;
+  `es_ES`, `es_MX` y `es_CO` marcan «tenés». `es_GQ`, el más completo, da por buenas «Corazon»,
+  «Jose» y «Paraiso» sin tilde. Lo que a `es_AR` le falta («podés», «vuestro», «ríndete», «Emanuel»,
+  nombres de la Biblia) está en una lista propia, `Assets/Spelling/palabras-iglesia.txt`.
+- **Dónde está cada cosa:** partir en palabras y las marcas, en `Core/Spelling`; el corrector
+  (`ISpellChecker`), en `Presentation`; el subrayado y el menú, en `Desktop/Controls`. Las palabras
+  de la iglesia van en el mismo `diccionario.lex` que usa WPF, junto a la biblioteca.
+- **No se marcan:** los renglones de etiqueta (`[Coro]`) y de acordes, los links, los correos, lo que
+  tiene números y lo escrito todo en mayúsculas (Windows tampoco lo marca).
+- **Distinto de WPF:** no marca el voseo, que el corrector de Windows marca casi siempre; la ventana
+  de comentarios se revisa en español (en WPF no fija idioma); y el diccionario no depende de
+  Windows. El menú de copiar y pegar de todas las cajas, que Avalonia trae en inglés, está en el
+  idioma del programa.
+- **Medido en la notebook, sin abrir ventanas** (`artifacts/ortografia.txt`, lo escribe
+  `SpellCheckingTests`). Abrir el diccionario: 70 ms, con la primera palabra y en otro hilo. Una
+  canción de 1.657 letras se revisa entera en 3 a 35 ms y un sermón de 47.740 letras en 19 a 82 ms,
+  siempre en otro hilo; al escribir, sólo el renglón que cambió. Escribir una letra, con el cuadro
+  dibujado: canción, 9 a 12 ms sin corrector y 8 a 12 con él; sermón, 35 sin corrector y 33 a 38 con
+  él. Las sugerencias tardan 11 a 132 ms, también en otro hilo.
+- **Peso:** 1,1 MB en el disco (diccionario 880 KB, biblioteca 218 KB); comprimido, unos 330 KB.

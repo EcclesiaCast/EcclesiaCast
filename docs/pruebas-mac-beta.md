@@ -59,7 +59,8 @@ video de 1080p y uno de 4K, y conexión a internet.
 4. En Finder, clic derecho en el programa → «Mostrar contenido del paquete» →
    `Contents/Resources/licencias`: están `EcclesiaCast-GPL-3.0.txt`,
    `THIRD-PARTY-NOTICES.md`, `LibVLC.md`, `LGPL-2.1.txt`, `GPL-2.0.txt`,
-   `Apache-2.0.txt`, `SkiaSharp-HarfBuzz-avisos.txt` y `dotnet-avisos.txt`.
+   `Apache-2.0.txt`, `SkiaSharp-HarfBuzz-avisos.txt`, `dotnet-avisos.txt`,
+   `Ortografia.md` y `Hunspell.txt`.
    En `Contents/Resources/bibles` está `LICENCIAS.md` y en `fondos`,
    `LICENCIA.md`.
 
@@ -448,6 +449,20 @@ de la copia.
       «✏ Retocar letra y colores…» (el editor de temas).
     - **Anotar** cualquier diferencia con Windows. Las letras de los diseños con serifa (Sitka y
       parecidas) se ven más gruesas en Mac: mirar si molesta.
+26. **Corrector de ortografía (tanda 28q):** en el editor de una canción, escribir «una cancion nueva»
+    y seguir: un momento después «cancion» queda subrayada en rojo, con la raya justo abajo de la
+    palabra. La que se está escribiendo no se marca hasta salir de ella. «tenés», «tienes», «Jehová»,
+    `[Coro]` y los acordes no se marcan.
+    - **Clic derecho** (con el mouse, con dos dedos y con Control+clic) sobre la palabra: ofrece
+      «canción», «Agregar «cancion» al diccionario», «Ignorar en este texto» y Cortar, Copiar y Pegar.
+      Elegir «canción» la cambia y ⌘Z la devuelve. En una palabra bien escrita sale el menú común, en
+      español.
+    - **Acentos:** con el teclado en español, escribir á, é y ñ (´ y después la letra, y dejando la
+      tecla apretada) con palabras marcadas en el mismo renglón: la raya no se corre de lugar.
+    - **Agregar** una palabra: deja de marcarse en las otras cajas y sigue así al volver a abrir el
+      programa.
+    - Pegar un sermón largo en el diseñador y escribir en el medio: no se traba.
+    - macOS también sabe corregir: anotar si aparece algún otro subrayado o cambio automático.
 
 ## 5. Conectar el proyector
 
@@ -535,13 +550,12 @@ de la copia.
 ## 9. Lo que no se prueba porque todavía no está en la Mac
 
 No se anota como falla. Es exactamente lo que dice Ayuda → «Qué falta en Mac»
-(revisado el 23/12, después de la tanda 28p):
+(revisado el 23/12, después de la tanda 28q):
 
 - **Cosas que la Mac todavía no hace:** proyectar un PowerPoint sin pasarlo a
   PDF; el panel 🌐 de páginas web y 🖼 Imágenes; capturar otra ventana; YouTube
   en directo y el botón ▶ YouTube; buscar canciones por una frase de la letra;
-  Spotify y las teclas multimedia; seguir la canción; el corrector de
-  ortografía.
+  Spotify y las teclas multimedia; seguir la canción.
 - **Lo que llegó a Windows en la 1.6:** ver la transmisión adentro del
   programa (la pestaña TRANSMISIÓN, su celda en la Multivista y «Ver cómo
   queda» en «Estilos de la transmisión»).

@@ -1065,7 +1065,10 @@ la revisión):
 - El PDF en la Mac (`IDocumentRenderer`): tanda 23b. Mientras tanto se avisa.
 - El video en las placas de nombre de la diapositiva de Mac.
 
-- Corrector de ortografía en las cajas de texto (`Feature.SpellCheck`): fase 5.
+- Corrector de ortografía en las cajas de texto (`Feature.SpellCheck`): **ya
+  está (tanda 28q)**. En una caja nueva se prende igual que en WPF:
+  `controls:SpellChecking.Enabled="True"` (`Controls/SpellChecking.cs`). Una
+  prueba cuida que sean las mismas cajas en los dos proyectos.
 - Que una flecha apretada frene al final de un elemento de la playlist en la
   Mac (Avalonia no avisa la tecla repetida).
 - El navegador de YouTube, la web y la captura de ventanas: fase 6. Sin

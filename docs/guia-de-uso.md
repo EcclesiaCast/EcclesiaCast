@@ -85,8 +85,9 @@ En la pestaña **Canciones**:
 
 Al escribir la letra, las palabras dudosas se **subrayan en rojo**. El clic
 derecho ofrece las correcciones y también **agregar la palabra al diccionario**
-de la iglesia, que ya viene con vocabulario bíblico. (Necesita el corrector de
-español de Windows, que viene instalado con el idioma.)
+de la iglesia, que ya viene con vocabulario bíblico. (En Windows necesita el
+corrector de español de Windows, que viene instalado con el idioma. En Mac el
+diccionario viene con el programa y funciona sin internet.)
 
 **Proyectar:** clic en una diapositiva, o doble clic en la canción para empezar
 desde la primera. Las flechas **←→** navegan en vivo. Si preferís mirarla antes,
