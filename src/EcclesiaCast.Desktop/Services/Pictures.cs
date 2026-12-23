@@ -44,6 +44,11 @@ public static class Pictures
 
     public static bool IsRemote(string path) => path.StartsWith("http", StringComparison.OrdinalIgnoreCase);
 
+    internal static bool IsYouTubePoster(string url) =>
+        Uri.TryCreate(url, UriKind.Absolute, out var address)
+        && address.Scheme == Uri.UriSchemeHttps && address.IsDefaultPort
+        && address.Host is "img.youtube.com" or "i.ytimg.com";
+
     private static Bitmap? Fetched(string url)
     {
         lock (Sync)
@@ -54,13 +59,14 @@ public static class Pictures
     public static bool BringsRemote { get; set; }
 
     /// <summary>
-    /// Brings a picture of the internet, after which <see cref="Load"/> gives
+    /// Brings a poster of YouTube, after which <see cref="Load"/> gives
     /// it for as long as somebody holds it. Null, never an error, when it can
-    /// not be brought.
+    /// not be brought. Only from YouTube: the address comes with the library,
+    /// and a copy restored from somebody else could bring any.
     /// </summary>
     public static async Task<Bitmap?> FetchAsync(string url)
     {
-        if (!BringsRemote)
+        if (!BringsRemote || !IsYouTubePoster(url))
             return null;
         if (Fetched(url) is { } ready)
             return ready;

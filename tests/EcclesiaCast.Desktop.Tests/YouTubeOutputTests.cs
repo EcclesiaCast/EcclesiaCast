@@ -497,7 +497,7 @@ public sealed class YouTubeOutputTests : IDisposable
         try
         {
             var video = Video();
-            video.ThumbnailPath = "https://img.example/uno.jpg";
+            video.ThumbnailPath = YouTubeUrl.ThumbnailUrl(video.YouTubeId!);
             var view = new ProjectedView { BackgroundMedia = video };
             var card = new FramedMediaPreview { Media = video, Width = 320, Height = 180 };
             using var drawing = new SlideDrawing(view);
@@ -514,11 +514,20 @@ public sealed class YouTubeOutputTests : IDisposable
             Assert.Equal((0, 0, 255), (pixels[middle], pixels[middle + 1], pixels[middle + 2]));
             Assert.All(asked, url => Assert.Equal(video.ThumbnailPath, url));
 
+            // The library can come from somebody else's copy: only YouTube's posters are asked for.
+            asked.Clear();
+            foreach (var strange in new[]
+                     {
+                         "http://192.168.0.1/apagar", "https://img.example/uno.jpg", "http://img.youtube.com/vi/a/hqdefault.jpg",
+                         "https://img.youtube.com:8443/a.jpg", "https://img.youtube.com@img.example/a.jpg",
+                     })
+                Assert.Null(await Pictures.FetchAsync(strange));
+            Assert.Empty(asked);
+
             // Where YouTube is not played (a Mac), nothing is asked for.
             Pictures.BringsRemote = false;
-            asked.Clear();
             var other = Video("zzz999zzz99");
-            other.ThumbnailPath = "https://img.example/dos.jpg";
+            other.ThumbnailPath = YouTubeUrl.ThumbnailUrl(other.YouTubeId!);
             view.BackgroundMedia = other;
             card.Media = other;
             drawing.Settle();
