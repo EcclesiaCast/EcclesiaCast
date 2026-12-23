@@ -389,8 +389,12 @@ de la copia.
       toda la placa desde su esquina; la vista previa de la ventana se mueve con lo que se toca. Con
       «Tamaño» 200 y un nombre largo, el nombre pasa a otra línea y la placa no se sale de la pantalla
       (a la izquierda, al centro y a la derecha).
-    - **Placa con video:** con un video corto en «Elegir…», el proyector muestra sólo la tarjeta (está
-      en «Qué falta en Mac»); la página de la transmisión sí pasa el video.
+    - **Placa con video (tanda 28p):** con un video corto en «Elegir…», «Mostrar»: el video se ve al
+      lado del nombre, **sin sonido y en bucle**, en el proyector y en el LIVE, con un **video de fondo**
+      andando que no se corta ni se traba. Probarlo a la izquierda y a la derecha (◧ / ◨), con un video
+      parado (de celular) y un MOV o HEVC de iPhone. Sacar la placa y volver a ponerla; cambiarla por
+      una con foto. Apagar y prender la salida con la placa puesta. La página de la transmisión también
+      pasa el video.
     - **Anotar** cualquier diferencia con Windows en los ocho diseños.
 25. **Diseñador de sermones (tanda 28n):** pestaña «Sermones», un sermón abierto, el proyector conectado.
     - **Formatos:** «➕ Diapositiva» (arriba de las diapositivas) abre el menú de formatos (Título,
@@ -454,9 +458,28 @@ de la copia.
    avisa; al volver, se puede proyectar de nuevo.
 4. Pantalla Retina de la Mac junto a un proyector común: la letra del
    proyector sale del tamaño correcto.
-5. La lista de pantallas: muestra el proyector y «sólo la transmisión»; **no**
-   tiene «En una ventana» (todavía no está en Mac). La ayuda del selector
-   todavía la nombra: anotarlo sólo si confunde.
+5. La lista de pantallas: muestra el proyector, **«⧉ En una ventana»** y «sólo la
+   transmisión».
+6. **La salida en una ventana (tanda 28p).** Con el proyector desenchufado,
+   «En una ventana» es la primera de la lista y viene elegida (si no habías
+   elegido otra cosa). Poner una canción:
+   - se abre una ventana común, con sus tres botones de color, sin sacarle el
+     teclado al programa;
+   - arrastrar un borde y una esquina: la imagen **conserva la forma**; con el
+     botón verde, sobran bandas negras y no se estira;
+   - clic derecho (y Control+clic) sobre la imagen: forma 16:9, 4:3 y 9:16,
+     los tres tamaños y «Siempre visible» (con eso queda arriba de las otras
+     ventanas). **Anotar** si el menú no aparece;
+   - el botón rojo apaga la salida; ponerla en vivo de nuevo la vuelve a abrir;
+     también con la ventana minimizada antes de apagar;
+   - cerrar y abrir el programa: recuerda la elección, la forma, el tamaño y el
+     lugar;
+   - con la ventana abierta, elegir el proyector en la lista y después volver:
+     la salida pasa de una a otra sin apagarse;
+   - ⌘Q con la ventana abierta: pregunta como siempre y se cierra todo;
+   - compartirla por una videollamada: aparece en la lista de ventanas.
+   - **Anotar** si con la ventana al frente cambia la barra de menú de arriba o
+     dejan de andar las teclas (F1 a F4, las flechas).
 
 ## 6. El culto (unas dos horas, con la Mac enchufada)
 
@@ -509,14 +532,13 @@ de la copia.
 ## 9. Lo que no se prueba porque todavía no está en la Mac
 
 No se anota como falla. Es exactamente lo que dice Ayuda → «Qué falta en Mac»
-(revisado el 22/12, después de la tanda 28o):
+(revisado el 23/12, después de la tanda 28p):
 
 - **Cosas que la Mac todavía no hace:** proyectar un PowerPoint sin pasarlo a
-  PDF; el panel 🌐 de páginas web y 🖼 Imágenes; capturar otra ventana; la
-  salida «En una ventana»; YouTube en directo y el botón ▶ YouTube; buscar
-  canciones por una frase de la letra; Spotify y las teclas multimedia; seguir
-  la canción; el corrector de ortografía; el video corto al lado de una placa
-  de nombre (en el proyector sale sólo el nombre y el cargo).
+  PDF; el panel 🌐 de páginas web y 🖼 Imágenes; capturar otra ventana; YouTube
+  en directo y el botón ▶ YouTube; buscar canciones por una frase de la letra;
+  Spotify y las teclas multimedia; seguir la canción; el corrector de
+  ortografía.
 - **Lo que llegó a Windows en la 1.6:** ver la transmisión adentro del
   programa (la pestaña TRANSMISIÓN, su celda en la Multivista y «Ver cómo
   queda» en «Estilos de la transmisión»).

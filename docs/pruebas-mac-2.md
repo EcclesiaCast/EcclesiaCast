@@ -1,7 +1,10 @@
-# Prueba en la Mac — segunda visita, con proyector (tanda 11)
+# Prueba en la Mac — con proyector (tanda 11)
 
-**Qué es esto.** La primera visita probó un programa aparte, el prototipo.
-Esta vez se prueba **EcclesiaCast de verdad**: la misma biblioteca, las mismas
+**Qué es esto.** En una Mac real todavía no se probó ni se instaló nada (al
+23/12/2026): ni el prototipo ni el programa, sólo hubo corridas en las Mac de
+GitHub. Lo que sigue se armó en la tanda 11 y en varias cosas quedó viejo: la
+lista al día es [pruebas-mac-beta.md](pruebas-mac-beta.md).
+Acá se prueba **EcclesiaCast de verdad**: la misma biblioteca, las mismas
 canciones, la misma cuenta de la letra y el mismo video que en Windows. Lo
 único provisorio es la **ventana del operador**: es una ventana de prueba, fea
 a propósito, con los botones justos. La de verdad llega más adelante (tanda

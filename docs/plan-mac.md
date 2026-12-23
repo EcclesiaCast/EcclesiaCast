@@ -440,6 +440,18 @@ como versión normal.
 
 ### Fase 5 — Igualar Windows y retirar WPF
 
+**Decidido por Alexis el 23/12/2026:** la **1.7.0 de Windows sale con WPF**, la
+interfaz de siempre, y **Windows pasa a Avalonia en la 1.8.0**. Por eso lo que
+falta en Avalonia se hace pensando en los dos sistemas.
+
+**Tanda 28p (23/12, rama `claude/mac-batch-28p-window-output-a1f5e2`, sobre la
+revisión de la 28o):** la salida **«En una ventana»** en Avalonia, para Mac y
+Windows (la misma lista, forma, tamaños, lugar recordado y ajuste que WPF; al
+arrastrar un borde la forma la cuida Windows como en WPF y en Mac la cuida
+macOS), y la **placa de nombre con video corto** en la salida y las vistas, con
+su propio reproductor. Salen de `MissingOnMac.cs`. Falta verlo en una Mac real
+(puntos 5 y 24 de [pruebas-mac-beta.md](pruebas-mac-beta.md)).
+
 | Tanda | Objetivo | Modelo | Tam. |
 |---|---|---|---|
 | **28** | Panel web en la interfaz nueva de Windows (WebView2 dibujando en una imagen) | Opus | **G** |
@@ -531,9 +543,10 @@ Juntado en la tanda 23 (12/12/2026) de las notas «Sin comprobar en una Mac» de
 [plan-mac-fase-3.md](plan-mac-fase-3.md), de la guía y de esta sección. Está
 ordenado como **un culto entero de mentira** (la tercera visita): se sigue de
 arriba abajo y se anota al lado de cada punto «bien», «mal» (con foto del
-celular) o «no se pudo». Lo de la salida y el proyector que ya se probó en la
-segunda visita está en [pruebas-mac-2.md](pruebas-mac-2.md): acá se repite sólo
-lo que la fase 3 cambió.
+celular) o «no se pudo». Al 23/12/2026 no hubo ninguna visita: en una Mac real
+no se probó ni se instaló nada, sólo hubo corridas en las Mac de GitHub. Lo de
+la salida y el proyector está en [pruebas-mac-2.md](pruebas-mac-2.md) y también
+hay que probarlo.
 
 **1. Abrir el programa (sin proyector)**
 

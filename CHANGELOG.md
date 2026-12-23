@@ -7,6 +7,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- La interfaz nueva (la de Mac) ya tiene la salida «⧉ En una ventana», como en Windows: para
+  compartir la imagen por Discord o usar el programa con una sola pantalla. Se mueve, se agranda
+  sin perder la forma (16:9, 4:3 o 9:16, con el clic derecho), recuerda el tamaño y el lugar, y
+  cerrarla apaga la salida.
+- En Mac, la placa de nombre con un video corto al lado ya lo muestra en el proyector y en las
+  vistas, en bucle y sin sonido, sin tocar el video de fondo. «Qué falta en Mac» ya no nombra
+  ninguna de las dos cosas.
 - En Mac, las copias de seguridad quedan como en Windows. «Guardar una copia…» deja elegir qué
   imágenes, videos y música van adentro (por pestaña, con cuánto pesan) y la copia los lleva.
   «Restaurar desde una copia…» dice qué trae la copia y deja elegir qué traer (canciones,
