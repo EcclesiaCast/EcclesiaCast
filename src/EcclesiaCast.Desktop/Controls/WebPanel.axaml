@@ -1,0 +1,165 @@
+<!--
+  A web page in the place of the slide grid (App/Controls/WebPanel.xaml in
+  WPF). What is seen here is what is projected: the page is always drawn at
+  1920x1080 and shrunk to fit. Made only where the system brings a browser
+  (SystemParts.Web), so on a Mac it does not exist.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+             xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
+             x:Class="EcclesiaCast.Desktop.Controls.WebPanel"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Styles>
+        <!-- Signs in one ink, as WPF draws them -->
+        <Style Selector="Button.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <Style Selector="Run.sign">
+            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        </Style>
+        <Style Selector="PathIcon">
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="Height" Value="12"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="StackPanel.withicon">
+            <Setter Property="Orientation" Value="Horizontal"/>
+            <Setter Property="Spacing" Value="5"/>
+        </Style>
+        <Style Selector="StackPanel.withicon TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Background="{StaticResource SurfaceBrush}" RowDefinitions="Auto,*">
+        <Border Name="Toolbar" Grid.Row="0" Padding="10,8"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1">
+            <StackPanel>
+                <DockPanel>
+                    <Button Name="CloseButton" DockPanel.Dock="Right" FontSize="12" Padding="10,5" Margin="8,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding CloseWebCommand}"
+                            ToolTip.Tip="{t:T Web.Panel.Cerrar.Ayuda}">
+                        <TextBlock><Run Classes="sign" Text="✕"/><Run Text=" "/><Run Text="{t:T Web.Panel.Cerrar}"/></TextBlock>
+                    </Button>
+                    <Button Name="BackButton" Classes="sign" DockPanel.Dock="Left" Content="◀" FontSize="12" Padding="9,5"
+                            Theme="{StaticResource DarkButton}" Click="Back_Click"
+                            AutomationProperties.Name="{t:T Web.Panel.Atras}" ToolTip.Tip="{t:T Web.Panel.Atras.Ayuda}"/>
+                    <Button Name="ForwardButton" Classes="sign" DockPanel.Dock="Left" Content="▶" FontSize="12" Padding="9,5" Margin="4,0,0,0"
+                            Theme="{StaticResource DarkButton}" Click="Forward_Click"
+                            AutomationProperties.Name="{t:T Web.Panel.Adelante}" ToolTip.Tip="{t:T Web.Panel.Adelante.Ayuda}"/>
+                    <Button Name="ReloadButton" Classes="sign" DockPanel.Dock="Left" Content="⟳" FontSize="13" Padding="9,4" Margin="4,0,8,0"
+                            Theme="{StaticResource DarkButton}" Click="Reload_Click"
+                            AutomationProperties.Name="{t:T Web.Panel.Recargar}" ToolTip.Tip="{t:T Web.Panel.Recargar.Ayuda}"/>
+                    <TextBox Name="AddressBox" FontSize="13" Padding="8,5" VerticalContentAlignment="Center"
+                             AutomationProperties.Name="{t:T Web.Panel.Direccion}"
+                             ToolTip.Tip="{t:T Web.Panel.Direccion.Ayuda}"/>
+                </DockPanel>
+
+                <WrapPanel Margin="0,8,0,0">
+                    <Button Name="ZoomOutButton" Content="{t:T Web.Panel.Achicar.Signo}" FontSize="12" FontWeight="SemiBold" Padding="9,4" Margin="0,0,0,4"
+                            Theme="{StaticResource DarkButton}" Click="ZoomOut_Click"
+                            AutomationProperties.Name="{t:T Web.Panel.Achicar}" ToolTip.Tip="{t:T Web.Panel.Achicar.Ayuda}"/>
+                    <TextBlock Name="ZoomText" FontSize="11" MinWidth="42" TextAlignment="Center"
+                               Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,0,4"/>
+                    <Button Name="ZoomInButton" Content="{t:T Web.Panel.Agrandar.Signo}" FontSize="12" FontWeight="SemiBold" Padding="9,4" Margin="0,0,0,4"
+                            Theme="{StaticResource DarkButton}" Click="ZoomIn_Click"
+                            AutomationProperties.Name="{t:T Web.Panel.Agrandar}" ToolTip.Tip="{t:T Web.Panel.Agrandar.Ayuda}"/>
+
+                    <Button Name="PhotoButton" FontSize="12" Padding="10,4" Margin="14,0,0,4"
+                            Theme="{StaticResource AccentButton}"
+                            Command="{Binding ProjectWebPhotoCommand}"
+                            ToolTip.Tip="{t:T Web.Panel.Foto.Ayuda}">
+                        <StackPanel Classes="withicon">
+                            <PathIcon Data="{StaticResource CameraSign}"/>
+                            <TextBlock Text="{t:T Web.Panel.Foto}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- 🔴 En vivo, and red while the page is on the screen -->
+                    <Button Name="LiveButton" Margin="6,0,0,4" Padding="10,4" FontSize="12"
+                            Theme="{StaticResource DarkButton}" IsVisible="{Binding !IsWebLive}"
+                            Command="{Binding ToggleWebLiveCommand}"
+                            ToolTip.Tip="{t:T Web.Panel.EnVivo.Ayuda}">
+                        <StackPanel Classes="withicon">
+                            <Ellipse Width="10" Height="10" Fill="{StaticResource LiveBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{t:T Web.Panel.EnVivo}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Name="StopLiveButton" Margin="6,0,0,4" Padding="10,4" FontSize="12"
+                            Theme="{StaticResource DarkButton}" IsVisible="{Binding IsWebLive}"
+                            Background="{StaticResource LiveBrush}"
+                            Command="{Binding ToggleWebLiveCommand}"
+                            ToolTip.Tip="{t:T Web.Panel.DejarEnVivo.Ayuda}">
+                        <StackPanel Classes="withicon">
+                            <Rectangle Width="9" Height="9" Fill="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="{t:T Web.Panel.DejarEnVivo}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <CheckBox Name="PointerCheck" Content="{t:T Web.Panel.Puntero}" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                              VerticalAlignment="Center" Margin="12,0,0,4"
+                              IsChecked="{Binding ShowWebPointer}"
+                              ToolTip.Tip="{t:T Web.Panel.Puntero.Ayuda}"/>
+
+                    <Button Name="SaveButton" Content="{t:T Web.Panel.Guardar}" FontSize="12" Padding="10,4" Margin="12,0,0,4"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding SaveWebToMediaCommand}"
+                            ToolTip.Tip="{t:T Web.Panel.Guardar.Ayuda}"/>
+                </WrapPanel>
+
+                <!-- Pictures and GIFs of Google: Google Images opens in this same
+                     panel; a right click on a picture adds it to the media -->
+                <DockPanel Margin="0,2,0,0">
+                    <Button Name="AddOpenButton" DockPanel.Dock="Right" FontSize="12" Padding="10,4" Margin="6,0,0,0"
+                            Theme="{StaticResource AccentButton}" Click="AddOpenImage_Click"
+                            ToolTip.Tip="{t:T Web.Imagenes.AgregarAbierta.Ayuda}">
+                        <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" "/><Run Text="{t:T Web.Imagenes.AgregarAbierta}"/></TextBlock>
+                    </Button>
+                    <Button Name="GifButton" DockPanel.Dock="Right" FontSize="12" Padding="10,4" Margin="6,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding SearchWebImagesCommand}" CommandParameter="gifs"
+                            ToolTip.Tip="{t:T Web.Imagenes.Gif.Ayuda}">
+                        <StackPanel Classes="withicon">
+                            <PathIcon Data="{StaticResource FilmSign}"/>
+                            <TextBlock Text="{t:T Web.Imagenes.Gif}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Name="ImagesButton" DockPanel.Dock="Right" FontSize="12" Padding="10,4" Margin="6,0,0,0"
+                            Theme="{StaticResource DarkButton}"
+                            Command="{Binding SearchWebImagesCommand}" CommandParameter="images"
+                            ToolTip.Tip="{t:T Web.Imagenes.Buscar.Ayuda}">
+                        <StackPanel Classes="withicon">
+                            <PathIcon Data="{StaticResource PictureSign}"/>
+                            <TextBlock Text="{t:T Web.Imagenes.Buscar}"/>
+                        </StackPanel>
+                    </Button>
+                    <CheckBox Name="FreeOnlyCheck" DockPanel.Dock="Right" Content="{t:T Web.Imagenes.Libres}" FontSize="11"
+                              Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="10,0,0,0"
+                              IsChecked="{Binding WebImageFreeOnly}"
+                              ToolTip.Tip="{t:T Web.Imagenes.Libres.Ayuda}"/>
+                    <TextBox Name="ImageQueryBox" FontSize="13" Padding="8,4" VerticalContentAlignment="Center"
+                             Text="{Binding WebImageQuery}"
+                             AutomationProperties.Name="{t:T Web.Imagenes.Caja}"
+                             ToolTip.Tip="{t:T Web.Imagenes.Caja.Ayuda}">
+                        <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding SearchWebImagesCommand}" CommandParameter="images"/>
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                </DockPanel>
+                <TextBlock Text="{t:T Web.Imagenes.Pista}"
+                           FontSize="10.5" Foreground="{StaticResource FaintBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Background="#0B0D12">
+            <controls:WebPageSurface Name="Page"/>
+            <!-- Over the page until the first one is asked for, and when it stops working -->
+            <Border Name="PlaceholderCover" Background="#0B0D12">
+                <TextBlock Name="Placeholder" Theme="{StaticResource PlaceholderText}"/>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

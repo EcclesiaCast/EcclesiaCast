@@ -28,6 +28,9 @@ public sealed partial class App : Application
     /// <summary>Another copy holds this library (Program.cs): this one only says so and ends.</summary>
     public static bool AlreadyOpen { get; set; }
 
+    /// <summary>What the project of this system adds (Program.cs).</summary>
+    public static SystemParts Parts { get; set; } = SystemParts.None;
+
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
     public override void OnFrameworkInitializationCompleted()
@@ -86,7 +89,7 @@ public sealed partial class App : Application
         var notices = new AvaloniaNotices();
         var video = VlcEngine.Start();
 
-        var platform = DesktopPlatform.ForThisSystem(screens, operatorScreen, notices, video);
+        var platform = DesktopPlatform.ForThisSystem(screens, operatorScreen, notices, video) with { Parts = Parts };
         platform.Power.Start();
 
         var dbPath = Composition.PrepareLibrary(platform.Paths.DataFolder, out var restored);
@@ -110,6 +113,7 @@ public sealed partial class App : Application
             _services.GetRequiredService<Presentation.Services.UiModeChoice>());
         main.AttachDialogs(_services.GetRequiredService<IMainWindowDialogs>());
         main.AttachTutorialWindows(_services.GetRequiredService<TutorialWindows>().Create);
+        main.AttachWebBrowser(Parts.Web);
         screens.Attach(main);
         // On a Mac, «Acerca de», «Ajustes…» and «Salir» go in the program's
         // own menu, the first of the bar (with any window in front).

@@ -3077,4 +3077,160 @@
   <data name="Ortografia.AyudaDeLaLetra" xml:space="preserve">
     <value>[Ľãš pãľãƀŕãš đüđõšãš šë šüƀŕãýãñ ëñ ŕõjõ · çľïç đëŕëçĥõ pãŕã ľãš šüĝëŕëñçïãš õ pãŕã ãĝŕëĝãŕľãš ãľ đïççïõñãŕïõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Web.Panel.Cerrar" xml:space="preserve">
+    <value>[Çëŕŕãŕ ~~]</value>
+  </data>
+  <data name="Web.Panel.Cerrar.Ayuda" xml:space="preserve">
+    <value>[Võľvëŕ ã ľãš đïãpõšïţïvãš. Šï ľã páĝïñã ëšţá ëñ vïvõ, šïĝüë pŕõýëçţáñđõšë. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Atras" xml:space="preserve">
+    <value>[Ãţŕáš ~~]</value>
+  </data>
+  <data name="Web.Panel.Atras.Ayuda" xml:space="preserve">
+    <value>[Páĝïñã ãñţëŕïõŕ ~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Adelante" xml:space="preserve">
+    <value>[Ãđëľãñţë ~~~]</value>
+  </data>
+  <data name="Web.Panel.Adelante.Ayuda" xml:space="preserve">
+    <value>[Páĝïñã šïĝüïëñţë ~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Recargar" xml:space="preserve">
+    <value>[Ŕëçãŕĝãŕ ~~~]</value>
+  </data>
+  <data name="Web.Panel.Recargar.Ayuda" xml:space="preserve">
+    <value>[Võľvëŕ ã çãŕĝãŕ ľã páĝïñã ~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Direccion" xml:space="preserve">
+    <value>[Đïŕëççïóñ ~~~]</value>
+  </data>
+  <data name="Web.Panel.Direccion.Ayuda" xml:space="preserve">
+    <value>[Ëšçŕïƀí üñã đïŕëççïóñ (ĝõõĝľë.çõm) õ ľõ qüë qüïëŕãš ƀüšçãŕ ëñ Ĝõõĝľë, ý ãpŕëţá Ëñţëŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Achicar" xml:space="preserve">
+    <value>[Ãçĥïçãŕ ľã ľëţŕã ~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Achicar.Signo" xml:space="preserve">
+    <value>[Ã− ~~]</value>
+  </data>
+  <data name="Web.Panel.Agrandar.Signo" xml:space="preserve">
+    <value>[Ã+ ~~]</value>
+  </data>
+  <data name="Web.Panel.Achicar.Ayuda" xml:space="preserve">
+    <value>[Ãçĥïçãŕ ľã páĝïñã ~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Agrandar" xml:space="preserve">
+    <value>[Ãĝŕãñđãŕ ľã ľëţŕã ~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Agrandar.Ayuda" xml:space="preserve">
+    <value>[Ãĝŕãñđãŕ ľã páĝïñã, pãŕã qüë ëľ ţëẋţõ šë ľëã ëñ ľã pãñţãľľã ĝŕãñđë ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Foto" xml:space="preserve">
+    <value>[Pŕõýëçţãŕ fõţõ ~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Foto.Ayuda" xml:space="preserve">
+    <value>[Ţõmã üñã fõţõ đë ľã páĝïñã ţãľ çõmõ ëšţá ý ľã pŕõýëçţã. Šï šëĝüíš ñãvëĝãñđõ, ľã pãñţãľľã ñõ çãmƀïã ĥãšţã ľã pŕóẋïmã fõţõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.EnVivo" xml:space="preserve">
+    <value>[Ëñ vïvõ ~~~]</value>
+  </data>
+  <data name="Web.Panel.EnVivo.Ayuda" xml:space="preserve">
+    <value>[Pŕõýëçţã ľã páĝïñã ëñ mõvïmïëñţõ: ľõ qüë ĥãçéš ãçá (đëšpľãžãŕţë, üñ vïđëõ, üñã ãñïmãçïóñ) šë vë ëñ ľã pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.DejarEnVivo" xml:space="preserve">
+    <value>[Đëjãŕ đë pŕõýëçţãŕ ëñ vïvõ ~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.DejarEnVivo.Ayuda" xml:space="preserve">
+    <value>[Ľã páĝïñã šë ëšţá pŕõýëçţãñđõ ëñ vïvõ. Ţõçá pãŕã šãçãŕľã đë ľã pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Puntero" xml:space="preserve">
+    <value>[Mõšţŕãŕ ëľ püñţëŕõ ~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Puntero.Ayuda" xml:space="preserve">
+    <value>[Ëñ vïvõ, đïƀüjã üñã fľëçĥã ëñ ľã pãñţãľľã đõñđë ţëñéš ëľ mõüšë šõƀŕë ľã páĝïñã, pãŕã qüë ľã çõñĝŕëĝãçïóñ vëã qüé šëñãľáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Guardar" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ëñ mëđïõš ~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Guardar.Ayuda" xml:space="preserve">
+    <value>[Çõñ üñã fõţõ ţõmãđã đë ëšţã páĝïñã, ľã ĝüãŕđã çõmõ ïmãĝëñ. Šïñ fõţõ, ĝüãŕđã ľã páĝïñã (çõñ šü mïñïãţüŕã) pãŕã ãƀŕïŕľã đë ñüëvõ çõñ üñ çľïç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Vacio" xml:space="preserve">
+    <value>[Ëšçŕïƀí üñã đïŕëççïóñ (ĝõõĝľë.çõm) õ ľõ qüë qüïëŕãš ƀüšçãŕ,
+ý ãpŕëţá Ëñţëŕ.
+
+Ľõ qüë šë vë ãçá ëš ľõ qüë šë pŕõýëçţã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.NoAbre" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãƀŕïŕ ëľ ñãvëĝãđõŕ.
+
+Ïñšţãľá ëľ ŕüñţïmë đë ŴëƀVïëŵ2 (Mïçŕõšõfţ Ëđĝë ŴëƀVïëŵ2) ý võľvé ã pŕõƀãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Falla.Pagina" xml:space="preserve">
+    <value>[Ľã páĝïñã šë çëŕŕó šõľã.
+
+Ţõçá ⟳ pãŕã võľvëŕ ã çãŕĝãŕľã. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Falla.Pagina.Estado" xml:space="preserve">
+    <value>[Ľã páĝïñã ŵëƀ šë çëŕŕó šõľã. Ţõçá ⟳ ëñ ëľ pãñëľ ŵëƀ pãŕã võľvëŕ ã çãŕĝãŕľã. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Falla.NoResponde" xml:space="preserve">
+    <value>[Ľã páĝïñã ŵëƀ ñõ ŕëšpõñđë. Šï ñõ šë đëšţŕãƀã šõľã, ţõçá ⟳ ëñ ëľ pãñëľ ŵëƀ. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Falla.Navegador" xml:space="preserve">
+    <value>[Ëľ ñãvëĝãđõŕ šë çëŕŕó šõľõ.
+
+Ţõçá ⟳ pãŕã ãƀŕïŕľõ õţŕã vëž. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Falla.Navegador.Estado" xml:space="preserve">
+    <value>[Ëľ ñãvëĝãđõŕ đëľ pãñëľ ŵëƀ šë çëŕŕó šõľõ. Ţõçá ⟳ ëñ ëľ pãñëľ ŵëƀ pãŕã ãƀŕïŕľõ õţŕã vëž. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Falla.Navegador.Vuelve" xml:space="preserve">
+    <value>[Ëľ ñãvëĝãđõŕ đëľ pãñëľ ŵëƀ šë çëŕŕó šõľõ: šë ãƀŕë õţŕã vëž çõñ ľã mïšmã páĝïñã. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Menu.Agregar" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ ã mëđïõš ~~~~~]</value>
+  </data>
+  <data name="Web.Menu.AbrirVinculo" xml:space="preserve">
+    <value>[Ãƀŕïŕ víñçüľõ ~~~~]</value>
+  </data>
+  <data name="Web.Menu.CopiarVinculo" xml:space="preserve">
+    <value>[Çõpïãŕ víñçüľõ ~~~~~]</value>
+  </data>
+  <data name="Web.Menu.Copiar" xml:space="preserve">
+    <value>[Çõpïãŕ ~~]</value>
+  </data>
+  <data name="Web.Imagenes.Caja" xml:space="preserve">
+    <value>[Ɓüšçãŕ ïmáĝëñëš ~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Caja.Ayuda" xml:space="preserve">
+    <value>[Qüé ïmãĝëñ ƀüšçáš (põŕ ëjëmpľõ: çŕüž, pãľõmã, füëĝõ). Ëñţëŕ ƀüšçã ïmáĝëñëš. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Libres" xml:space="preserve">
+    <value>[Šóľõ ľïçëñçïã ľïƀŕë ~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Libres.Ayuda" xml:space="preserve">
+    <value>[Üšã ëľ fïľţŕõ «Đëŕëçĥõš đë üšõ» đë Ĝõõĝľë: šóľõ ïmáĝëñëš qüë đïçë qüë šë püëđëñ üšãŕ ý çõmpãŕţïŕ. Ëš ľõ qüë đëçľãŕã Ĝõõĝľë, ñõ üñã ĝãŕãñţíã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Buscar" xml:space="preserve">
+    <value>[Ïmáĝëñëš ~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Buscar.Ayuda" xml:space="preserve">
+    <value>[Ɓüšçãŕ ïmáĝëñëš ëñ Ĝõõĝľë Ïmáĝëñëš ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Gif" xml:space="preserve">
+    <value>[ĜÏF ~~]</value>
+  </data>
+  <data name="Web.Imagenes.Gif.Ayuda" xml:space="preserve">
+    <value>[Ɓüšçãŕ ĜÏF ãñïmãđõš ëñ Ĝõõĝľë Ïmáĝëñëš ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.AgregarAbierta" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ ľã ãƀïëŕţã ~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.AgregarAbierta.Ayuda" xml:space="preserve">
+    <value>[Ãĝŕëĝã ã ľõš mëđïõš ľã ïmãĝëñ qüë ãƀŕïšţë ëñ ĝŕãñđë ã ľã đëŕëçĥã đë Ĝõõĝľë Ïmáĝëñëš (ëš ľõ mïšmõ qüë çľïç đëŕëçĥõ → Ãĝŕëĝãŕ ã mëđïõš) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Pista" xml:space="preserve">
+    <value>[Pãŕã ãĝŕëĝãŕ üñã ïmãĝëñ: ĥãçé çľïç ëñ ëľľã pãŕã vëŕľã ĝŕãñđë ý, šõƀŕë ľã ĝŕãñđë, çľïç đëŕëçĥõ → «Ãĝŕëĝãŕ ã mëđïõš». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

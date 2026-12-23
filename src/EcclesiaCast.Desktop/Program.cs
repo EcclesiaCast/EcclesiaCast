@@ -11,11 +11,15 @@ namespace EcclesiaCast.Desktop;
 /// operator's window is provisional, batch 19 brings the real one). The log
 /// goes to the data folder, as on Windows: logs/ecclesiacast-AAAAMMDD.log.
 /// </summary>
-internal static class Program
+public static class Program
 {
     [STAThread]
-    public static int Main(string[] args)
+    public static int Main(string[] args) => Run(args, SystemParts.None);
+
+    /// <summary>The whole program, with what the project of this system adds (EcclesiaCast.Desktop.Windows).</summary>
+    public static int Run(string[] args, SystemParts parts)
     {
+        App.Parts = parts;
         var paths = DesktopPlatform.SystemPaths;
 
         // One copy per library, before the log and the library are touched

@@ -195,7 +195,8 @@ public sealed partial class MainWindow : Window
 
         // The keys the operator gave to actions (Ajustes → Atajos). They can
         // never be one the program already uses, so they go first.
-        if (!e.Handled && RunAssignedShortcut(e))
+        // Not while the web page has the keyboard.
+        if (!e.Handled && !WebHasKeyboard && RunAssignedShortcut(e))
             return;
 
         if (!e.Handled && e.Key == Key.Enter && _vm is { } waiting && ConfirmPreviewWithEnter(e, waiting, enterHeld))
@@ -212,7 +213,7 @@ public sealed partial class MainWindow : Window
         // drop-down, a box, a slider.
         if (e.Key is Key.Up or Key.Down)
         {
-            if (!vm.IsBibleReading || e.KeyModifiers != KeyModifiers.None || OwnsVerticalArrows(e.Source))
+            if (!vm.IsBibleReading || e.KeyModifiers != KeyModifiers.None || WebHasKeyboard || OwnsVerticalArrows(e.Source))
                 return;
 
             if (BibleCenterRules.ArrowStep(e.Key.ToString(), vm.IsBibleReading) is int verse)
@@ -229,7 +230,7 @@ public sealed partial class MainWindow : Window
                 focusInBibleSearch: e.Source is TextBox { Name: "BibleQueryBox" },
                 vm.ArrowsDriveSlidesFromSearch,
                 withModifiers: e.KeyModifiers != KeyModifiers.None,
-                webHasKeyboard: false))
+                webHasKeyboard: WebHasKeyboard))
             return;
 
         // Avalonia says nothing of a held key: every press counts as new, so

@@ -62,6 +62,9 @@ public sealed partial class MainWindow : ITourStage
         _tourDirector = _vm is { } vm ? new TourDirector(vm, _layout, this) : null;
         // Shortcuts run before any handler of the key: F1 or Esc would reach
         // the projection behind the tour.
+        // The web page may have the keyboard, and some of them already.
+        WebPanelView?.LeavePage();
+        GiveShortcutsBack();
         _keysPutAway = [.. KeyBindings];
         KeyBindings.Clear();
         Tour.Finished += TourFinished;
@@ -78,6 +81,7 @@ public sealed partial class MainWindow : ITourStage
         if (_keysPutAway is { } keys)
             KeyBindings.AddRange(keys);
         _keysPutAway = null;
+        SyncShortcutsWithWebFocus();
     }
 
     /// <summary>The keys of a window a step opened: the tour answers them too.</summary>

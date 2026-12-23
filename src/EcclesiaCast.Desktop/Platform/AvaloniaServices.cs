@@ -207,15 +207,16 @@ public sealed class DesktopShell : IShell
 
 /// <summary>
 /// What the Avalonia program has. The functions that live in WPF windows
-/// (the web panel, capturing a window, YouTube live, PowerPoint, the media
-/// keys, «Seguir la canción», the spelling checker) are not here yet, on a
-/// Mac or anywhere: their buttons stay hidden instead of failing. yt-dlp is
+/// (capturing a window, YouTube live, PowerPoint, the media keys, «Seguir la
+/// canción») are not here yet, on a Mac or anywhere: their buttons stay
+/// hidden instead of failing. The web panel is where the project of the system
+/// brings a browser (<see cref="SystemParts.Web"/>, batch 28r). yt-dlp is
 /// (batch 24b): where this system has its helpers (<see cref="Presentation.Services.HelperTools"/>),
 /// 🔗, «Descargar para uso local», 💾 and YouTube in Música are offered.
 /// The updates are on the Mac only (batch 25, <see cref="Services.MacUpdates"/>):
 /// on Windows the program people install is the WPF one, which updates itself.
 /// </summary>
-public sealed class AvaloniaPlatformInfo : IPlatformInfo
+public sealed class AvaloniaPlatformInfo(SystemParts? parts = null) : IPlatformInfo
 {
     public PlatformSystem System => OperatingSystem.IsMacOS() ? PlatformSystem.Mac : PlatformSystem.Windows;
 
@@ -223,6 +224,7 @@ public sealed class AvaloniaPlatformInfo : IPlatformInfo
     {
         Feature.YouTubeTools => Presentation.Services.HelperTools.Current is not null,
         Feature.Updates => OperatingSystem.IsMacOS(),
+        Feature.WebPanel => parts?.Web is not null,
         Feature.PreviewBeforeProject or Feature.StreamBoxes or Feature.FloatingOutput
             or Feature.SpellCheck => true,
         _ => false,
@@ -235,10 +237,14 @@ public sealed class NoInstallerSettings : IInstallerSettings
     public string? ReadChoice(string valueName) => null;
 }
 
-/// <summary>There is no web engine in the Avalonia program yet (the web panel and YouTube).</summary>
-public sealed class NoWebEngine : IWebEngine
+/// <summary>The browser this system brings for the web panel, or none.</summary>
+public sealed class AvaloniaWebEngine(IWebBrowserFactory? browser) : IWebEngine
 {
-    public bool IsRuntimeAvailable() => false;
+    public bool IsRuntimeAvailable() => browser?.IsRuntimeAvailable() == true;
 
-    public bool ShowPointer { get; set; }
+    public bool ShowPointer
+    {
+        get => Services.WebLiveFeed.ShowPointer;
+        set => Services.WebLiveFeed.ShowPointer = value;
+    }
 }

@@ -3653,4 +3653,167 @@ Sí: lo reemplaza.  No: elegir otro nombre.</value>
     <value>Las palabras dudosas se subrayan en rojo · clic derecho para las sugerencias o para agregarlas al diccionario</value>
     <comment>The song editor: the tip of the lyrics box.</comment>
   </data>
+  <data name="Web.Panel.Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+    <comment>The web panel. The signs (✕, ➕, 📷…) are drawn apart, in the ink of the words.</comment>
+  </data>
+  <data name="Web.Panel.Cerrar.Ayuda" xml:space="preserve">
+    <value>Volver a las diapositivas. Si la página está en vivo, sigue proyectándose.</value>
+  </data>
+  <data name="Web.Panel.Atras" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="Web.Panel.Atras.Ayuda" xml:space="preserve">
+    <value>Página anterior</value>
+  </data>
+  <data name="Web.Panel.Adelante" xml:space="preserve">
+    <value>Adelante</value>
+  </data>
+  <data name="Web.Panel.Adelante.Ayuda" xml:space="preserve">
+    <value>Página siguiente</value>
+  </data>
+  <data name="Web.Panel.Recargar" xml:space="preserve">
+    <value>Recargar</value>
+  </data>
+  <data name="Web.Panel.Recargar.Ayuda" xml:space="preserve">
+    <value>Volver a cargar la página</value>
+  </data>
+  <data name="Web.Panel.Direccion" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="Web.Panel.Direccion.Ayuda" xml:space="preserve">
+    <value>Escribí una dirección (google.com) o lo que quieras buscar en Google, y apretá Enter</value>
+  </data>
+  <data name="Web.Panel.Achicar" xml:space="preserve">
+    <value>Achicar la letra</value>
+  </data>
+  <data name="Web.Panel.Achicar.Signo" xml:space="preserve">
+    <value>A−</value>
+    <comment>The face of the button.</comment>
+  </data>
+  <data name="Web.Panel.Agrandar.Signo" xml:space="preserve">
+    <value>A+</value>
+    <comment>The face of the button.</comment>
+  </data>
+  <data name="Web.Panel.Achicar.Ayuda" xml:space="preserve">
+    <value>Achicar la página</value>
+  </data>
+  <data name="Web.Panel.Agrandar" xml:space="preserve">
+    <value>Agrandar la letra</value>
+  </data>
+  <data name="Web.Panel.Agrandar.Ayuda" xml:space="preserve">
+    <value>Agrandar la página, para que el texto se lea en la pantalla grande</value>
+  </data>
+  <data name="Web.Panel.Foto" xml:space="preserve">
+    <value>Proyectar foto</value>
+  </data>
+  <data name="Web.Panel.Foto.Ayuda" xml:space="preserve">
+    <value>Toma una foto de la página tal como está y la proyecta. Si seguís navegando, la pantalla no cambia hasta la próxima foto.</value>
+  </data>
+  <data name="Web.Panel.EnVivo" xml:space="preserve">
+    <value>En vivo</value>
+  </data>
+  <data name="Web.Panel.EnVivo.Ayuda" xml:space="preserve">
+    <value>Proyecta la página en movimiento: lo que hacés acá (desplazarte, un video, una animación) se ve en la pantalla.</value>
+  </data>
+  <data name="Web.Panel.DejarEnVivo" xml:space="preserve">
+    <value>Dejar de proyectar en vivo</value>
+  </data>
+  <data name="Web.Panel.DejarEnVivo.Ayuda" xml:space="preserve">
+    <value>La página se está proyectando en vivo. Tocá para sacarla de la pantalla.</value>
+  </data>
+  <data name="Web.Panel.Puntero" xml:space="preserve">
+    <value>Mostrar el puntero</value>
+  </data>
+  <data name="Web.Panel.Puntero.Ayuda" xml:space="preserve">
+    <value>En vivo, dibuja una flecha en la pantalla donde tenés el mouse sobre la página, para que la congregación vea qué señalás.</value>
+  </data>
+  <data name="Web.Panel.Guardar" xml:space="preserve">
+    <value>Guardar en medios</value>
+  </data>
+  <data name="Web.Panel.Guardar.Ayuda" xml:space="preserve">
+    <value>Con una foto tomada de esta página, la guarda como imagen. Sin foto, guarda la página (con su miniatura) para abrirla de nuevo con un clic.</value>
+  </data>
+  <data name="Web.Panel.Vacio" xml:space="preserve">
+    <value>Escribí una dirección (google.com) o lo que quieras buscar,
+y apretá Enter.
+
+Lo que se ve acá es lo que se proyecta.</value>
+    <comment>In the middle of the panel until a page is asked for.</comment>
+  </data>
+  <data name="Web.Panel.NoAbre" xml:space="preserve">
+    <value>No se pudo abrir el navegador.
+
+Instalá el runtime de WebView2 (Microsoft Edge WebView2) y volvé a probar.</value>
+  </data>
+  <data name="Web.Falla.Pagina" xml:space="preserve">
+    <value>La página se cerró sola.
+
+Tocá ⟳ para volver a cargarla.</value>
+    <comment>Over the page, when it crashed.</comment>
+  </data>
+  <data name="Web.Falla.Pagina.Estado" xml:space="preserve">
+    <value>La página web se cerró sola. Tocá ⟳ en el panel web para volver a cargarla.</value>
+  </data>
+  <data name="Web.Falla.NoResponde" xml:space="preserve">
+    <value>La página web no responde. Si no se destraba sola, tocá ⟳ en el panel web.</value>
+  </data>
+  <data name="Web.Falla.Navegador" xml:space="preserve">
+    <value>El navegador se cerró solo.
+
+Tocá ⟳ para abrirlo otra vez.</value>
+    <comment>Over the page, when the whole browser went away and starting it again did not last.</comment>
+  </data>
+  <data name="Web.Falla.Navegador.Estado" xml:space="preserve">
+    <value>El navegador del panel web se cerró solo. Tocá ⟳ en el panel web para abrirlo otra vez.</value>
+  </data>
+  <data name="Web.Falla.Navegador.Vuelve" xml:space="preserve">
+    <value>El navegador del panel web se cerró solo: se abre otra vez con la misma página.</value>
+  </data>
+  <data name="Web.Menu.Agregar" xml:space="preserve">
+    <value>Agregar a medios</value>
+    <comment>The right click menu over the page.</comment>
+  </data>
+  <data name="Web.Menu.AbrirVinculo" xml:space="preserve">
+    <value>Abrir vínculo</value>
+  </data>
+  <data name="Web.Menu.CopiarVinculo" xml:space="preserve">
+    <value>Copiar vínculo</value>
+  </data>
+  <data name="Web.Menu.Copiar" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Web.Imagenes.Caja" xml:space="preserve">
+    <value>Buscar imágenes</value>
+  </data>
+  <data name="Web.Imagenes.Caja.Ayuda" xml:space="preserve">
+    <value>Qué imagen buscás (por ejemplo: cruz, paloma, fuego). Enter busca imágenes.</value>
+  </data>
+  <data name="Web.Imagenes.Libres" xml:space="preserve">
+    <value>Sólo licencia libre</value>
+  </data>
+  <data name="Web.Imagenes.Libres.Ayuda" xml:space="preserve">
+    <value>Usa el filtro «Derechos de uso» de Google: sólo imágenes que dice que se pueden usar y compartir. Es lo que declara Google, no una garantía.</value>
+  </data>
+  <data name="Web.Imagenes.Buscar" xml:space="preserve">
+    <value>Imágenes</value>
+  </data>
+  <data name="Web.Imagenes.Buscar.Ayuda" xml:space="preserve">
+    <value>Buscar imágenes en Google Imágenes</value>
+  </data>
+  <data name="Web.Imagenes.Gif" xml:space="preserve">
+    <value>GIF</value>
+  </data>
+  <data name="Web.Imagenes.Gif.Ayuda" xml:space="preserve">
+    <value>Buscar GIF animados en Google Imágenes</value>
+  </data>
+  <data name="Web.Imagenes.AgregarAbierta" xml:space="preserve">
+    <value>Agregar la abierta</value>
+  </data>
+  <data name="Web.Imagenes.AgregarAbierta.Ayuda" xml:space="preserve">
+    <value>Agrega a los medios la imagen que abriste en grande a la derecha de Google Imágenes (es lo mismo que clic derecho → Agregar a medios)</value>
+  </data>
+  <data name="Web.Imagenes.Pista" xml:space="preserve">
+    <value>Para agregar una imagen: hacé clic en ella para verla grande y, sobre la grande, clic derecho → «Agregar a medios».</value>
+  </data>
 </root>

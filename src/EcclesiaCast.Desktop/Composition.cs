@@ -27,6 +27,9 @@ public sealed record DesktopPlatform(
     INotices Notices,
     LibVLC? Video)
 {
+    /// <summary>What the project of this system adds: the web panel's browser.</summary>
+    public SystemParts Parts { get; init; } = SystemParts.None;
+
     /// <summary>
     /// The pieces of this system: those of a Mac (Platform.Mac), or on
     /// Windows the same folders and calls the WPF program uses (their files
@@ -140,9 +143,9 @@ public static class Composition
         services.AddSingleton<IClipboardText>(sp => sp.GetRequiredService<AvaloniaClipboardText>());
         services.AddSingleton<IThumbnailer, AvaloniaThumbnailer>();
         services.AddSingleton<IInstallerSettings, NoInstallerSettings>();
-        services.AddSingleton<IWebEngine, NoWebEngine>();
+        services.AddSingleton<IWebEngine>(new AvaloniaWebEngine(platform.Parts.Web));
         services.AddSingleton<IShell, DesktopShell>();
-        services.AddSingleton<IPlatformInfo, AvaloniaPlatformInfo>();
+        services.AddSingleton<IPlatformInfo>(new AvaloniaPlatformInfo(platform.Parts));
         services.AddSingleton(_ => new AvaloniaKeyboardState());
         services.AddSingleton<IKeyboardState>(sp => sp.GetRequiredService<AvaloniaKeyboardState>());
         services.AddSingleton<AvaloniaListFilter>();

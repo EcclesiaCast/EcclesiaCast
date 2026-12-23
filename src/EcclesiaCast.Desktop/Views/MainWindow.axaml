@@ -612,7 +612,11 @@
                  que está en pantalla es lo de esta grilla -->
             <Border Name="SlidesPanel" Grid.Column="2" Theme="{StaticResource Panel}"
                     Classes.onair="{Binding IsGridOnAir}">
-                <controls:SlidesBlock Name="SlideView"/>
+                <!-- The web panel goes over the grid, where the system brings a
+                     browser (MainWindow.Web.cs) -->
+                <Panel Name="CenterPanel">
+                    <controls:SlidesBlock Name="SlideView"/>
+                </Panel>
             </Border>
 
             <!-- Panel derecho: live, preview y texto rápido (llega hasta abajo).
