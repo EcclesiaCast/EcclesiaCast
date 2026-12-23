@@ -472,8 +472,11 @@ de la copia.
      ventanas). **Anotar** si el menú no aparece;
    - el botón rojo apaga la salida; ponerla en vivo de nuevo la vuelve a abrir;
      también con la ventana minimizada antes de apagar;
-   - cerrar y abrir el programa: recuerda la elección, la forma, el tamaño y el
-     lugar;
+   - cerrar y abrir el programa **dos veces**: recuerda la elección, la forma, el
+     tamaño y el lugar. En la pantalla Retina no tiene que salir más grande cada
+     vez; repetirlo dejándola en el proyector;
+   - con el botón verde (pantalla completa de la Mac), apagar la salida y volver a
+     ponerla en vivo: **anotar** si queda una pantalla negra vacía;
    - con la ventana abierta, elegir el proyector en la lista y después volver:
      la salida pasa de una a otra sin apagarse;
    - ⌘Q con la ventana abierta: pregunta como siempre y se cierra todo;

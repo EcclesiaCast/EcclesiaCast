@@ -17,8 +17,8 @@ Windows**.
 
 | Falta | Hoy en Mac | De dónde copiarlo |
 |---|---|---|
-| **Placas de nombre en la salida de Avalonia** (la tarjeta, su imagen o video, cómo entra y sale, «sólo proyector» o «sólo transmisión») | Desde la 17b, `SlideView` de Avalonia dibuja la tarjeta con su imagen, la entrada, la salida y el lugar sobre el aviso al pie (`Desktop/Controls/SlideView.NamePlate.cs`; la usa la vista previa del diseñador). Desde la 23, la salida y el LIVE de la Mac reciben la placa (`ProjectedView.NamePlate`; la de «sólo transmisión» no llega al proyector, lo decide `ProjectionViewModel`). Falta el video de la placa y los casos del banco de render. La página de OBS sí las muestra (es común) | `App/Controls/SlideView.NamePlate.cs`, la capa en `SlideView.xaml` y `PlaceNamePlate` en `ProjectedView.xaml.cs` |
-| **Salida en una ventana** («⧉ En una ventana»), con 16:9, 4:3 y 9:16 | No aparece en la lista de pantallas (`Feature.FloatingOutput` da falso en `AvaloniaPlatformInfo`). La cuenta del tamaño ya es común (`Core/Displays/FloatingOutput.cs`) | `App/Views/OutputWindow.Floating.cs` |
+| **Placas de nombre en la salida de Avalonia** (la tarjeta, su imagen o video, cómo entra y sale, «sólo proyector» o «sólo transmisión») | Desde la 17b, `SlideView` de Avalonia dibuja la tarjeta con su imagen, la entrada, la salida y el lugar sobre el aviso al pie (`Desktop/Controls/SlideView.NamePlate.cs`; la usa la vista previa del diseñador). Desde la 23, la salida y el LIVE de la Mac reciben la placa (`ProjectedView.NamePlate`; la de «sólo transmisión» no llega al proyector, lo decide `ProjectionViewModel`). El video de la placa, desde la 28p (`Desktop/Controls/PlateVideo.cs`). Faltan los casos del banco de render. La página de OBS sí las muestra (es común) | `App/Controls/SlideView.NamePlate.cs`, la capa en `SlideView.xaml` y `PlaceNamePlate` en `ProjectedView.xaml.cs` |
+| **Salida en una ventana** («⧉ En una ventana»), con 16:9, 4:3 y 9:16 | Hecha en la tanda 28p (`Desktop/Views/OutputWindow.Floating.cs`), sin probar en una Mac real | `App/Views/OutputWindow.Floating.cs` |
 | **YouTube rechazado** (pantalla en negro y ofrecer la descarga) | La salida de Mac no tiene reproductor de YouTube: `YouTubeRefused` nunca avisa | `App/Controls/YouTubeSurface` (va con la fase 6, YouTube en Mac) |
 
 Para las placas, antes conviene sumar al banco de render casos con placa, así
@@ -44,7 +44,7 @@ se comparan contra WPF como la letra.
 | Barra de las diapositivas: candado 🔒, buscar en la letra, deshacer y rehacer, fondo de la canción | Hecho en la 20b (`Controls/SlidesBlock`); ⌘G y ⇧⌘G en la 22a. Probar en una Mac: el arrastre de diapositivas | 20 |
 | Playlist y buscadores sin fijarse en tildes | Hecho en la 20a: la playlist y la pestaña Canciones con su buscador, en la ventana de Mac. ⌘ + borrar, en la 22a | 20 |
 | «Dividir versículos largos» y «🖼 Fondo de la Biblia» | Hecho en la 21a (`BibleGridTools` en `Controls/SlidesBlock`) | 21 |
-| Pestaña **Placas** | Hecho en la 21c (`Controls/PlatesTab`). Falta que la salida de la Mac muestre el video de una placa con video | 21 |
+| Pestaña **Placas** | Hecho en la 21c (`Controls/PlatesTab`); el video de una placa en la salida, en la 28p | 21 |
 | **Música de YouTube**, repetir y el menú de la lista de audios | Repetir y el menú de la lista (`MediaMenus.Audio`), hechos en la 21b (`Controls/MusicTab`). La música de YouTube espera yt-dlp y su programa de apoyo **para Mac**: hasta entonces `HelperTools.Current` es nulo fuera de Windows y esa parte no se muestra (`Feature.YouTubeTools`) | 24 |
 | Un solo volumen debajo del EN VIVO | Hecho en la 19a: un solo control (`MainViewModel.OutputVolume`, con Sin sonido y Suena) debajo del LIVE de Mac. Que suene bien en una Mac no se pudo comprobar acá (ver «Volumen general») | 19 |
 | **Tutoriales** (menú, tarjetas, marco que titila, dibujos del celular y abrir ventanas reales al lado) | Hecho en la 21c, con el recorrido de bienvenida. Lo que decide cada paso es común (`TourDirector`, `TourParts`, `TourCard`) y cada interfaz arma sus ventanas (`Services/TutorialWindows.cs`). En Mac se saltean los pasos de lo que no está | 21 |
@@ -192,4 +192,4 @@ avisadas»):
 Lo demás que falta en la Mac ya está escondido o avisado y tiene su tanda:
 yt-dlp y la música de YouTube (24), actualizarse sola (25), panel web, YouTube
 directo, otra ventana y teclas multimedia (fase 5 y 6), corrector (fase 5),
-«⧉ En una ventana» (`Feature.FloatingOutput`, sin tanda: anotarla en la fase 6).
+«⧉ En una ventana» (`Feature.FloatingOutput`; hecha después, en la 28p).

@@ -830,7 +830,7 @@ búsqueda y la elección (`Core/Updates`) sirven igual. Cambia el final:
 | PDF | Funciona (tanda 23b): las páginas las dibuja el lector de PDF que trae la Mac (PDFKit, el de Vista Previa) | Nada distinto. Un PDF con contraseña para abrirlo pide guardarlo sin ella desde Vista Previa |
 | Capturar otra ventana | Todavía no | No aparece. Cuando esté: pide el permiso de «Grabación de pantalla» y se explica con capturas |
 | Panel web 🌐 y 🖼 Imágenes | Todavía no | No aparecen |
-| Salida «En una ventana» (Discord, una sola pantalla) | Todavía no (`Feature.FloatingOutput`) | No está en la lista de pantallas. La ayuda del selector, que es la de Windows, todavía la nombra |
+| Salida «En una ventana» (Discord, una sola pantalla) | Hecha en la tanda 28p, sin probar en una Mac real | Nada distinto |
 | YouTube | Sólo descargado | Pegar el link y «Descargar para uso local» funcionan igual; «Reproducir directo» y el botón ▶ YouTube (buscar e iniciar sesión) no aparecen |
 | yt-dlp y deno | Se bajan solos, en su versión de Mac | Nada distinto |
 | ffmpeg (GIF animados, copias livianas) | Se usa si la Mac lo tiene (Homebrew); el programa no lo instala, igual que en Windows | Si no está: el GIF queda fijo y se explica |
@@ -2320,3 +2320,26 @@ push, sobre b776d4f):
   `escenario-marcos` y `galeria-disenos` (las inestables conocidas); Avalonia 146 en dos
   corridas, igual salvo `recorrido-biblia-mac` (los recorridos, ±1, de antes). Cambió a
   propósito sólo `copia-restaurar` de Avalonia.
+
+**Revisión de la 28p, lo decidido (23/12/2026, rama `claude/mac-batch-28p-review-380957`).**
+
+- **Arreglado (a8f5d74): en una Mac Retina la ventana salía el doble de grande cada vez.** Avalonia
+  informa todas las pantallas de una Mac en puntos y con escala 1 (`Screens.mm`), pero la ventana
+  tiene escala 2. El tamaño se guardaba en pixeles y se leía como puntos. Ahora se ajusta con la
+  escala de la propia ventana, ya abierta. `DisplayInfo.Scale` en una Mac es siempre 1: no sirve
+  para saber si una pantalla es Retina.
+- **Arreglado (2658f47): tamaño mínimo.** Los 260×180 de WPF cuentan el marco; en Avalonia son sólo
+  el interior. Con 225 % o más, «Tamaño: 640×360» perdía la forma. Ahora 244×141.
+- **Cambiado (d5a64e7): un solo reproductor por video de placa.** Cada vista decodificaba el suyo.
+  Medido con un video de 1080p a 30 cuadros, sin dibujar en pantalla: una vista 37 % de un núcleo y
+  243 MB; tres, 84 % y 602 MB. Compartido (`PlateVideo`), tres vistas dan 35 % y 251 MB. El
+  `MediaElement` de WPF no se midió: hay uno por vista, pero sus cuadros no pasan por la memoria.
+  Se pausa cuando ninguna vista lo mira y se cierra con la última. En el registro es «Video de la
+  placa».
+- **Revisado sin cambios.** De ventana a pantalla y al revés (también en medio del fundido), cerrar
+  con la ✕, Escape y doble clic, cierre del programa (`ShutdownMode.OnMainWindowClose` cierra la
+  ventana sin dejarla cancelar), pantalla desconectada. `KeepShapeWhileSizing` es sólo código
+  agregado, que WPF no llama. `setContentAspectRatio:` recibe un `NSSize` (dos `double`) y no
+  devuelve nada: la firma es correcta.
+- **Documentos.** La guía decía que en la Mac no se puede elegir qué restaurar: ya se puede desde la
+  28o.

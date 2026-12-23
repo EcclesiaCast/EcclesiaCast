@@ -40,7 +40,7 @@ Calculá dos horas.
 
 1. Para que GitHub lo arme, la rama tiene que estar subida como
    **`prueba-mac/visita-2`**. Pedíselo a Claude («subí la rama de la Mac para
-   la segunda visita»). GitHub tarda unos 15 minutos.
+   la prueba»). GitHub tarda unos 15 minutos.
 2. Entrá a GitHub → el repositorio de EcclesiaCast → pestaña **Actions** → a
    la izquierda **desktop-mac** → la última ejecución con tilde verde.
 3. Abajo, en **Artifacts**, bajá **EcclesiaCast-mac-prueba**. (Al lado
