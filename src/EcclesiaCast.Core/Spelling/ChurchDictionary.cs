@@ -15,26 +15,41 @@ public sealed class ChurchDictionary(string dataFolder)
     public string Path { get; } = System.IO.Path.Combine(dataFolder, FileName);
 
     /// <summary>Every word of the file, which is made with <see cref="SeedWords"/> the first time.</summary>
-    public IReadOnlyList<string> Read()
-    {
-        EnsureCreated();
-        // «#LID 11274» is how a .lex says its language: not a word.
-        return File.ReadAllLines(Path)
-            .Select(line => line.Trim())
-            .Where(line => line.Length > 0 && line[0] != '#')
-            .ToList();
-    }
+    public IReadOnlyList<string> Read() => Words(ReadText(out _));
 
     /// <summary>Writes a word at the end of the file, on a line of its own.</summary>
     public void Add(string word)
     {
         word = word.Trim();
-        if (word.Length == 0 || Read().Contains(word, StringComparer.Ordinal))
+        if (word.Length == 0)
             return;
 
-        // Whoever edited it by hand may have left the last line without its end.
-        var before = EndsInNewLine() ? string.Empty : Environment.NewLine;
-        File.AppendAllText(Path, before + word + Environment.NewLine, new UTF8Encoding(false));
+        var text = ReadText(out var encoding);
+        if (Words(text).Contains(word, StringComparer.Ordinal))
+            return;
+
+        // Whoever edited it by hand may have left the last line without its end,
+        // or saved it as «Unicode», which WPF reads too: in UTF-8 over that, the
+        // word would be lost. The mark is only written when the file is empty.
+        var before = text.Length == 0 || text[^1] == '\n' ? string.Empty : Environment.NewLine;
+        File.AppendAllText(Path, before + word + Environment.NewLine, encoding);
+    }
+
+    // «#LID 11274» is how a .lex says its language: not a word.
+    private static List<string> Words(string text) => text.Split('\n', '\r')
+        .Select(line => line.Trim())
+        .Where(line => line.Length > 0 && line[0] != '#')
+        .ToList();
+
+    /// <summary>The whole file, also while another program has it open to write in it.</summary>
+    private string ReadText(out Encoding encoding)
+    {
+        EnsureCreated();
+        using var file = new FileStream(Path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        using var reader = new StreamReader(file, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+        var text = reader.ReadToEnd();
+        encoding = reader.CurrentEncoding;
+        return text;
     }
 
     private void EnsureCreated()
@@ -44,15 +59,6 @@ public sealed class ChurchDictionary(string dataFolder)
 
         Directory.CreateDirectory(dataFolder);
         File.WriteAllLines(Path, SeedWords, new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
-    }
-
-    private bool EndsInNewLine()
-    {
-        using var file = File.OpenRead(Path);
-        if (file.Length == 0)
-            return true;
-        file.Seek(-1, SeekOrigin.End);
-        return file.ReadByte() == '\n';
     }
 
     /// <summary>

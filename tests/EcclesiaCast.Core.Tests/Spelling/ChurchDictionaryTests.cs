@@ -58,6 +58,46 @@ public sealed class ChurchDictionaryTests : IDisposable
         Assert.Equal(["Zoé", "Ñacurutú", "Tupãsy"], own.Read());
     }
 
+    /// <summary>The old Notepad's «Unicode» is UTF-16, and WPF reads it.</summary>
+    [Theory]
+    [InlineData("Zoé\r\nÑacurutú\r\n")]
+    [InlineData("Zoé\r\nÑacurutú")]
+    public void A_file_saved_as_Unicode_goes_on_in_Unicode(string text)
+    {
+        Directory.CreateDirectory(_folder);
+        var own = new ChurchDictionary(_folder);
+        File.WriteAllText(own.Path, text, Encoding.Unicode);
+        own.Add("Tupãsy");
+        own.Add("Betsaida");
+        Assert.Equal(["Zoé", "Ñacurutú", "Tupãsy", "Betsaida"], own.Read());
+        // One mark, at the start, and nothing in another encoding.
+        var end = Environment.NewLine;
+        var whole = text + (text.EndsWith('\n') ? "" : end) + "Tupãsy" + end + "Betsaida" + end;
+        Assert.Equal(Encoding.Unicode.GetPreamble().Concat(Encoding.Unicode.GetBytes(whole)), File.ReadAllBytes(own.Path));
+    }
+
+    [Fact]
+    public void An_empty_file_gets_its_mark_with_the_first_word()
+    {
+        Directory.CreateDirectory(_folder);
+        var own = new ChurchDictionary(_folder);
+        File.WriteAllBytes(own.Path, []);
+        own.Add("Zoé");
+        own.Add("Tupãsy");
+        Assert.Equal(
+            Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes($"Zoé{Environment.NewLine}Tupãsy{Environment.NewLine}")),
+            File.ReadAllBytes(own.Path));
+    }
+
+    [Fact]
+    public void It_is_read_while_another_program_has_it_open()
+    {
+        var own = new ChurchDictionary(_folder);
+        own.Add("Betsaida");
+        using var other = new FileStream(own.Path, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
+        Assert.Equal("Betsaida", own.Read()[^1]);
+    }
+
     private static string Root()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
