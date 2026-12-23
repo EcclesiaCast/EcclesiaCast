@@ -49,6 +49,18 @@ public sealed class MissingOnMacTests
         }
     }
 
+    /// <summary>ecclesiacast.org/mac.html says the same: nothing already ported, and nothing left out.</summary>
+    [Fact]
+    public void The_web_page_has_the_same_list()
+    {
+        var page = File.ReadAllText(Path.Combine(RepoRoot(), "sitio", "mac.html"));
+        var list = page[page.IndexOf("Qué no tiene todavía la versión para Mac", StringComparison.Ordinal)..];
+        list = list[..list.IndexOf("</ul>", StringComparison.Ordinal)];
+        Assert.Equal(
+            MissingOnMac.Groups.SelectMany(g => g.Items).Select(i => $"<li><strong>{i.Title}:</strong>"),
+            Regex.Matches(list, "<li>(<strong>[^<]*</strong>)?").Select(m => m.Value));
+    }
+
     [AvaloniaFact]
     public void The_licenses_name_every_package_that_goes_in_the_dmg()
     {
