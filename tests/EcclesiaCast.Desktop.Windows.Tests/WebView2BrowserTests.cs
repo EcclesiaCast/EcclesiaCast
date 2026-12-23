@@ -251,6 +251,30 @@ public sealed class WebView2BrowserTests(HiddenProgram program)
         Close(browser);
     });
 
+    /// <summary>The card of a computer that wakes up may take a while: the picture comes back all the same.</summary>
+    [Fact]
+    public Task A_card_that_takes_a_while_to_come_back_is_waited_for() => program.Run(async factory =>
+    {
+        using (var card = new Direct3D())
+            Assert.False(card.IsGone);
+
+        var browser = await Open(factory, Page(Colour("#ff0000")));
+        await HiddenProgram.Until(() => Pixel(960, 540) == 0xFF0000, "ver la página");
+
+        var tries = 0;
+        browser.BeforeCapture = () =>
+        {
+            if (++tries < 3)
+                throw new System.Runtime.InteropServices.COMException("la placa no volvió");
+        };
+        browser.OnCaptureLost();
+        await HiddenProgram.Until(() => tries == 3, "probar hasta que vuelva");
+
+        await browser.RunScriptAsync("document.body.style.background='#00ff00'");
+        await HiddenProgram.Until(() => Pixel(960, 540) == 0x00FF00, "volver a verla");
+        Close(browser);
+    });
+
     [Fact]
     public Task Closed_it_leaves_no_process_alive() => program.Run(async factory =>
     {

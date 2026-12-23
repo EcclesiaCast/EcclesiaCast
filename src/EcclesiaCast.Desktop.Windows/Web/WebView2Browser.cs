@@ -73,7 +73,17 @@ public sealed class WebView2Browser : IWebBrowser
         _root.Children.InsertAtTop(_page);
         controller.RootVisualTarget = Marshal.GetObjectForIUnknown(((IWinRTObject)_page).NativeObject.ThisPtr);
         controller.IsVisible = true;
-        StartCapture();
+        try
+        {
+            StartCapture();
+        }
+        catch
+        {
+            _page.Dispose();
+            _root.Dispose();
+            _compositor.Dispose();
+            throw;
+        }
 
         // A page that opens another window (a link «target=_blank», a sign-in
         // popup) opens it here: there is only this one panel (as WPF, which
@@ -226,19 +236,25 @@ public sealed class WebView2Browser : IWebBrowser
 
     public void FrameShown() => _capture?.Shown();
 
+    /// <summary>For the tests: throws as a card that is not back yet.</summary>
+    internal Action? BeforeCapture { get; set; }
+
     private void StartCapture()
     {
         _capturedAt = Environment.TickCount64;
+        BeforeCapture?.Invoke();
         _capture = new PageCapture(_root, _width, _height, Give, OnCaptureLost);
     }
 
     /// <summary>
     /// The video card was reset (its driver was updated, the computer slept):
-    /// the pictures start again on a new device, never more than once every two seconds.
+    /// the pictures start again on a new device, never more than once every two
+    /// seconds. The card may take a while to come back: it is tried until it does.
     /// </summary>
-    private void OnCaptureLost() => _ui.Post(async _ =>
+    internal void OnCaptureLost() => _ui.Post(async _ =>
     {
-        try
+        var told = false;
+        while (true)
         {
             var wait = 2000 - (Environment.TickCount64 - _capturedAt);
             if (wait > 0)
@@ -246,13 +262,19 @@ public sealed class WebView2Browser : IWebBrowser
             if (_disposed)
                 return;
 
-            _capture?.Dispose();
-            _capture = null;
-            StartCapture();
-        }
-        catch (Exception ex)
-        {
-            Log.Error(ex, "No se pudo volver a tomar la imagen de la página web");
+            try
+            {
+                _capture?.Dispose();
+                _capture = null;
+                StartCapture();
+                return;
+            }
+            catch (Exception ex)
+            {
+                if (!told)
+                    Log.Error(ex, "Todavía no se puede volver a tomar la imagen de la página web; se sigue probando");
+                told = true;
+            }
         }
     }, null);
 

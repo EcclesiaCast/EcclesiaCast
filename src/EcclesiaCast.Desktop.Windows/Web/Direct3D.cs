@@ -40,18 +40,28 @@ internal sealed unsafe class Direct3D : IDisposable
             Marshal.Release(multithread);
         }
 
-        Marshal.ThrowExceptionForHR(Marshal.QueryInterface(_device, in DxgiDeviceIid, out var dxgi));
+        nint dxgi = 0;
         try
         {
+            Marshal.ThrowExceptionForHR(Marshal.QueryInterface(_device, in DxgiDeviceIid, out dxgi));
             Marshal.ThrowExceptionForHR(CreateDirect3D11DeviceFromDXGIDevice(dxgi, out var graphics));
             Device = MarshalInterface<IDirect3DDevice>.FromAbi(graphics);
             Marshal.Release(graphics);
         }
+        catch
+        {
+            Release(ref _context);
+            Release(ref _device);
+            throw;
+        }
         finally
         {
-            Marshal.Release(dxgi);
+            Release(ref dxgi);
         }
     }
+
+    /// <summary>The card was reset, changed or taken out: this device is of no use any more.</summary>
+    public bool IsGone => ((delegate* unmanaged<nint, int>)Method(_device, 39))(_device) < 0;
 
     /// <summary>The same device, as the capture wants it.</summary>
     public IDirect3DDevice Device { get; }

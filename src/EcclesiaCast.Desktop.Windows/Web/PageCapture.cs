@@ -23,6 +23,7 @@ internal sealed class PageCapture : IDisposable
 {
     private const DirectXPixelFormat PixelFormat = DirectXPixelFormat.B8G8R8A8UIntNormalized;
     private const int Buffers = 3;
+    private static readonly TimeSpan WatchEvery = TimeSpan.FromSeconds(2);
 
     private readonly Func<WebFrame, bool> _onFrame;
     private readonly Action _onLost;
@@ -31,8 +32,9 @@ internal sealed class PageCapture : IDisposable
     private readonly object _gate = new();
 
     private readonly Direct3D _card;
-    private readonly Direct3D11CaptureFramePool _pool;
-    private readonly GraphicsCaptureSession _session;
+    private readonly Direct3D11CaptureFramePool? _pool;
+    private readonly GraphicsCaptureSession? _session;
+    private readonly Timer? _watch;
     private nint _last;
     private nint _lastView;
     private nint _full;
@@ -56,18 +58,43 @@ internal sealed class PageCapture : IDisposable
         _height = height;
 
         _card = new Direct3D();
-        _last = _card.CreateShrinkable(width, height);
-        _lastView = _card.CreateView(_last);
-        _full = _card.CreateReadable(width, height);
-        _half = _card.CreateReadable(width / 2, height / 2);
+        try
+        {
+            _last = _card.CreateShrinkable(width, height);
+            _lastView = _card.CreateView(_last);
+            _full = _card.CreateReadable(width, height);
+            _half = _card.CreateReadable(width / 2, height / 2);
 
-        _pool = Direct3D11CaptureFramePool.CreateFreeThreaded(
-            _card.Device, PixelFormat, Buffers, new SizeInt32 { Width = width, Height = height });
-        _pool.FrameArrived += OnFrameArrived;
-        _session = _pool.CreateCaptureSession(GraphicsCaptureItem.CreateFromVisual(visual));
-        if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
-            _session.IsCursorCaptureEnabled = false;
-        _session.StartCapture();
+            _pool = Direct3D11CaptureFramePool.CreateFreeThreaded(
+                _card.Device, PixelFormat, Buffers, new SizeInt32 { Width = width, Height = height });
+            _pool.FrameArrived += OnFrameArrived;
+            _session = _pool.CreateCaptureSession(GraphicsCaptureItem.CreateFromVisual(visual));
+            if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
+                _session.IsCursorCaptureEnabled = false;
+            _session.StartCapture();
+            _watch = new Timer(_ => LookAtCard(), null, WatchEvery, WatchEvery);
+        }
+        catch
+        {
+            // It is tried again every two seconds: nothing may be left behind.
+            Dispose();
+            throw;
+        }
+    }
+
+    /// <summary>
+    /// A card that went away may simply stop giving pictures, and that looks
+    /// just like a page that does not move: it has to be asked.
+    /// </summary>
+    private void LookAtCard()
+    {
+        lock (_gate)
+        {
+            if (_closed || !_card.IsGone)
+                return;
+        }
+
+        Lose(new InvalidOperationException("La placa de video se reinició"));
     }
 
     private void OnFrameArrived(Direct3D11CaptureFramePool pool, object args)
@@ -185,22 +212,29 @@ internal sealed class PageCapture : IDisposable
             _closed = true;
         }
 
-        _pool.FrameArrived -= OnFrameArrived;
-        try
-        {
-            _session.Dispose();
-            _pool.Dispose();
-        }
-        catch (Exception ex)
-        {
-            // Closing what Windows already closed can complain: nothing is left to free.
-            Log.Debug(ex, "Al cerrar la imagen de la página web");
-        }
+        _watch?.Dispose();
+        if (_pool is not null)
+            _pool.FrameArrived -= OnFrameArrived;
+        Close(_session);
+        Close(_pool);
 
         Direct3D.Release(ref _full);
         Direct3D.Release(ref _half);
         Direct3D.Release(ref _lastView);
         Direct3D.Release(ref _last);
         _card.Dispose();
+    }
+
+    private static void Close(IDisposable? part)
+    {
+        try
+        {
+            part?.Dispose();
+        }
+        catch (Exception ex)
+        {
+            // Closing what Windows already closed can complain: nothing is left to free.
+            Log.Debug(ex, "Al cerrar la imagen de la página web");
+        }
     }
 }
