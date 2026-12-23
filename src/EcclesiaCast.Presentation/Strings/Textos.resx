@@ -2543,6 +2543,19 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
   <data name="Salida.Ventana.Apagar" xml:space="preserve">
     <value>Apagar la salida</value>
   </data>
+  <data name="Salida.YouTube.NoAbre" xml:space="preserve">
+    <value>No se pudo abrir el reproductor de YouTube. Instalá WebView2 (Microsoft Edge WebView2) y volvé a poner el video, o descargalo para usarlo sin internet.</value>
+    <comment>In the status bar, while projecting.</comment>
+  </data>
+  <data name="Salida.YouTube.NoArranca" xml:space="preserve">
+    <value>El video de YouTube no arranca. Fijate si hay internet; mientras tanto podés poner otro fondo.</value>
+  </data>
+  <data name="Salida.YouTube.Vuelve" xml:space="preserve">
+    <value>El reproductor de YouTube se cerró solo: se abre otra vez, donde iba el video.</value>
+  </data>
+  <data name="Salida.YouTube.SeCayo" xml:space="preserve">
+    <value>El reproductor de YouTube se cerró solo. Para volver a verlo, sacá el video de la pantalla y ponelo otra vez.</value>
+  </data>
   <data name="Falta.YouTube.Titulo" xml:space="preserve">
     <value>YouTube en directo</value>
   </data>

@@ -135,6 +135,19 @@ public sealed class FramedMediaPreview : Grid
         _picture.Source = Pictures.Load(path, WidthFor(media, path, DecodeWidth));
         _picture.IsVisible = _picture.Source is not null;
         Reframe();
+        if (_picture.Source is null && path is not null && Pictures.IsRemote(path))
+            _ = BringPosterAsync(path);
+    }
+
+    /// <summary>The poster of a YouTube video is on the internet: drawn when it arrives.</summary>
+    private async Task BringPosterAsync(string url)
+    {
+        if (await Pictures.FetchAsync(url) is { } poster && PathFor(Media, UseOriginal) == url)
+        {
+            Refresh();
+            // Held until the view has it: it is only remembered while in use.
+            GC.KeepAlive(poster);
+        }
     }
 
     /// <summary>Everything that depends on the size or on the framing numbers, not on which file it is.</summary>

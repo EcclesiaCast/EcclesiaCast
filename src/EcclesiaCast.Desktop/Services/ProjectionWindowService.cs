@@ -1,6 +1,7 @@
 using Avalonia;
 using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Services;
@@ -31,10 +32,16 @@ public sealed class ProjectionWindowService : IProjectionWindowService
     private OutputWindow? _window;
     private bool _windowClosed;
     private bool _projecting;
+    private readonly Func<YouTubeSurface>? _youTube;
 
+    /// <param name="web">The browser of this system, for YouTube's player; none on a Mac.</param>
+    /// <param name="paths">Where the player's page is written.</param>
     public ProjectionWindowService(ProjectionViewModel projection, IOutputWindowNative native,
-        IOperatorScreen operatorScreen, IPowerGuard power, IScreenList screens)
+        IOperatorScreen operatorScreen, IPowerGuard power, IScreenList screens,
+        IWebBrowserFactory? web = null, IPlatformPaths? paths = null)
     {
+        if (web is not null && paths is not null)
+            _youTube = () => new YouTubeSurface(web, Path.Combine(paths.DataFolder, "player"));
         _projection = projection;
         _native = native;
         _operatorScreen = operatorScreen;
@@ -49,12 +56,10 @@ public sealed class ProjectionWindowService : IProjectionWindowService
 
     public event EventHandler? VideoEnded;
 
-    /// <summary>Never raised: this output has no YouTube player yet (docs/plan-mac-fase-3.md).</summary>
-    public event EventHandler<int>? YouTubeRefused
-    {
-        add { }
-        remove { }
-    }
+    public event EventHandler<int>? YouTubeRefused;
+
+    /// <summary>YouTube's player could not start, fell or does not answer.</summary>
+    public event EventHandler<YouTubeProblem>? YouTubeTroubled;
 
     public event EventHandler? TurnOffRequested;
 
@@ -78,7 +83,7 @@ public sealed class ProjectionWindowService : IProjectionWindowService
 
         if (_window is null || _windowClosed)
         {
-            _window = new OutputWindow(_projection, _native, _operatorScreen, floating, _screens);
+            _window = new OutputWindow(_projection, _native, _operatorScreen, floating, _screens, _youTube);
             _windowClosed = false;
             var window = _window;
             window.PropertyChanged += (_, e) =>
@@ -94,6 +99,8 @@ public sealed class ProjectionWindowService : IProjectionWindowService
                 OnVisibilityChanged();
             };
             window.VideoEnded += (_, _) => VideoEnded?.Invoke(this, EventArgs.Empty);
+            window.YouTubeRefused += (_, code) => YouTubeRefused?.Invoke(this, code);
+            window.YouTubeTroubled += (_, problem) => YouTubeTroubled?.Invoke(this, problem);
             window.TurnOffRequested += (_, _) => TurnOffRequested?.Invoke(this, EventArgs.Empty);
         }
 

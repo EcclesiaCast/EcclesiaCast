@@ -30,6 +30,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="EcclesiaCast.Desktop.Tests" />
+    <InternalsVisibleTo Include="EcclesiaCast.Desktop.Windows.Tests" />
   </ItemGroup>
 
   <ItemGroup>

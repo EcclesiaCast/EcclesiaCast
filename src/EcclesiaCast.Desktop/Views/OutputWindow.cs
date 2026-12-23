@@ -32,8 +32,9 @@ public sealed partial class OutputWindow : FullScreenWindow
     /// display (OutputWindow.Floating.cs); <paramref name="screens"/> then says
     /// where it may be put back.
     /// </param>
+    /// <param name="youTube">Makes YouTube's player, where the system has a browser.</param>
     public OutputWindow(ProjectionViewModel projection, IOutputWindowNative native, IOperatorScreen operatorScreen,
-        bool floating = false, IScreenList? screens = null)
+        bool floating = false, IScreenList? screens = null, Func<YouTubeSurface>? youTube = null)
         : base(native)
     {
         _vm = projection;
@@ -42,9 +43,12 @@ public sealed partial class OutputWindow : FullScreenWindow
         _screenList = screens;
         Title = "EcclesiaCast — Salida";
 
-        Projected = new ProjectedView { IsLiveOutput = true, AnimateTransitions = !PerformanceMode.IsLow };
+        Projected = new ProjectedView
+        {
+            MakeYouTube = youTube, IsLiveOutput = true, AnimateTransitions = !PerformanceMode.IsLow,
+        };
         _shutter = new Rectangle { Fill = Brushes.Black, Opacity = 0, IsVisible = false, IsHitTestVisible = false };
-        _wayBack = Hint("Para volver al programa: tecla Esc o doble clic en esta pantalla");
+        _wayBack = Hint(WayBackText);
 
         // Carrusel: a still copy of the screen taken just before going to the
         // next media, which fades, slides or zooms away over the new one
@@ -67,6 +71,7 @@ public sealed partial class OutputWindow : FullScreenWindow
         Projected.LogoFrameChanged += (_, frame) => _vm.LiveLogoFrame = frame;
         Projected.VideoFrameWritten += (_, _) => LiveFrames.RaiseVideoWritten();
         Projected.LogoFrameWritten += (_, _) => LiveFrames.RaiseLogoWritten();
+        ListenToYouTube();
 
         Copy();
         _vm.PropertyChanged += OnProjectionChanged;
@@ -170,6 +175,7 @@ public sealed partial class OutputWindow : FullScreenWindow
         Projected.BackgroundBlur = _vm.BackgroundBlur;
         Projected.BackgroundBrightness = _vm.BackgroundBrightness;
         Projected.Logo = _vm.ActiveLogo;
+        ShowWayBackOverYouTube();
     }
 
     /// <summary>Shows this window full screen on the given display.</summary>
@@ -194,7 +200,11 @@ public sealed partial class OutputWindow : FullScreenWindow
             s_wayBackShown = true;
             Flash(_wayBack);
         }
+
+        ShowWayBackOverYouTube();
     }
+
+    private const string WayBackText = "Para volver al programa: tecla Esc o doble clic en esta pantalla";
 
     /// <summary>
     /// Once per run: congregations that project with a single screen (a
@@ -229,6 +239,7 @@ public sealed partial class OutputWindow : FullScreenWindow
 
         var version = ++_shutterVersion;
         IsFadingOut = true;
+        Projected.HidesYouTube = true;
         _shutter.IsVisible = true;
         await Fades.Fade(_shutter, 0, 1, fade);
         if (version != _shutterVersion)
@@ -263,6 +274,7 @@ public sealed partial class OutputWindow : FullScreenWindow
         Fades.Stop(_shutter, OpacityProperty);
         _shutter.Opacity = 0;
         _shutter.IsVisible = false;
+        Projected.HidesYouTube = false;
     }
 
     // ── Transporte ───────────────────────────────────────────────

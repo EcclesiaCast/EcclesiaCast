@@ -32,9 +32,11 @@ namespace EcclesiaCast.Desktop.Controls;
 /// <see cref="IsLiveOutput"/> is set, so the output window of batch 11 is a
 /// window with this inside and nothing more.
 ///
-/// Not drawn yet: a captured window and YouTube. Where they would go is
-/// marked below; phase 5 brings them to the Avalonia side on Windows, where
-/// <c>IPlatformInfo.IsAvailable</c> says they exist.
+/// YouTube over the internet is a browser's window on top of all this
+/// (ProjectedView.YouTube.cs), where the system has a browser.
+///
+/// Not drawn yet: a captured window, which phase 5 brings to the Avalonia
+/// side on Windows, where <c>IPlatformInfo.IsAvailable</c> says it exists.
 /// </summary>
 public sealed partial class ProjectedView : UserControl
 {
@@ -292,7 +294,10 @@ public sealed partial class ProjectedView : UserControl
         else if (change.Property == BackgroundBlurProperty)
             ApplyBlur(BackgroundBlur);
         else if (change.Property == BackgroundBrightnessProperty)
+        {
             BrightnessVeil.Apply(_mediaVeil, BackgroundBrightness);
+            YouTube?.SetBrightness(BackgroundBrightness);
+        }
         else if (change.Property == LiveVideoFrameProperty)
             ApplyLiveVideo();
     }
@@ -459,8 +464,6 @@ public sealed partial class ProjectedView : UserControl
         // are drawn in the logo layer, above any background.
         _logoVideo = new VlcVideoSurface { IsVisible = false };
 
-        // Here, above the background video, WPF puts YouTube (a web view):
-        // there is no YouTube on a Mac (Feature.YouTubeLive). Phase 5.
         _root.Children.Insert(0, _videoFillColor);
         _root.Children.Insert(1, _videoFillImage);
         _root.Children.Insert(2, _fillVideo);
@@ -512,8 +515,12 @@ public sealed partial class ProjectedView : UserControl
             ApplyPerformance();
         }
 
-        // A YouTube background would go to its own player here (see above).
-        if (background is { Type: MediaType.Image })
+        UpdateYouTube();
+        if (ShowsYouTube)
+        {
+            _video.Show(null);
+        }
+        else if (background is { Type: MediaType.Image })
         {
             // The image fades in over the video's last picture; when it is
             // fully up, BackgroundImageSettled lets that picture go.
@@ -590,6 +597,7 @@ public sealed partial class ProjectedView : UserControl
         var covered = State is OutputState.Logo or OutputState.Black;
         _video?.SetCovered(covered);
         _fillVideo?.SetCovered(covered);
+        UpdateYouTubeCover();
     }
 
     /// <summary>
@@ -645,17 +653,37 @@ public sealed partial class ProjectedView : UserControl
     // ── Transporte, para la barra de reproducción del operador ───
 
     /// <summary>Where the projected video is.</summary>
-    public PlaybackState PlaybackState => _video?.State ?? PlaybackState.None;
+    public PlaybackState PlaybackState =>
+        (ShowsYouTube ? YouTube?.State : _video?.State) ?? PlaybackState.None;
 
-    public void TogglePlayPause() => _video?.TogglePlayPause();
+    public void TogglePlayPause()
+    {
+        if (ShowsYouTube)
+            YouTube?.TogglePlayPause();
+        else
+            _video?.TogglePlayPause();
+    }
 
-    public void SeekTo(TimeSpan position) => _video?.SeekTo(position);
+    public void SeekTo(TimeSpan position)
+    {
+        if (ShowsYouTube)
+            YouTube?.SeekTo(position);
+        else
+            _video?.SeekTo(position);
+    }
 
-    public void Skip(TimeSpan delta) => _video?.Skip(delta);
+    public void Skip(TimeSpan delta)
+    {
+        if (ShowsYouTube)
+            YouTube?.Skip(delta);
+        else
+            _video?.Skip(delta);
+    }
 
     /// <summary>Switching the output off must stop the sound and the picture too.</summary>
     public void PauseForHiddenOutput()
     {
+        YouTube?.PauseForHiddenOutput();
         _video?.PauseForHiddenOutput();
         _logoVideo?.PauseForHiddenOutput();
         _fillVideo?.PauseForHiddenOutput();
@@ -666,6 +694,7 @@ public sealed partial class ProjectedView : UserControl
 
     public void ResumeAfterHiddenOutput()
     {
+        YouTube?.ResumeAfterHiddenOutput();
         _video?.ResumeAfterHiddenOutput();
         _logoVideo?.ResumeAfterHiddenOutput();
         _fillVideo?.ResumeAfterHiddenOutput();
@@ -681,6 +710,12 @@ public sealed partial class ProjectedView : UserControl
         _logoVideo?.Stop();
         _fillVideo?.Stop();
         _slideView.StopPlateVideo();
+        // Out of the window, it closes its browser.
+        if (YouTube is { } player)
+        {
+            YouTube = null;
+            _root.Children.Remove(player);
+        }
     }
 
     // ── Desenfoque ───────────────────────────────────────────────
@@ -690,6 +725,7 @@ public sealed partial class ProjectedView : UserControl
     private void ApplyBlur(double amount)
     {
         _video?.SetBlur(amount);
+        YouTube?.SetBlur(amount);
 
         var radius = Math.Clamp(amount, 0, 100) * 0.6;
         _blurRadius = radius;
@@ -761,6 +797,15 @@ public sealed partial class ProjectedView : UserControl
             return;
         }
 
+        // The poster of a YouTube video is on the internet: the same.
+        if (stamp == 0 && path is not null && Pictures.BringsRemote && Pictures.IsRemote(path)
+            && path != _lastImagePath && path != _loadFailedPath)
+        {
+            _loadPending = true;
+            _ = BringPosterAsync(path, loadVersion);
+            return;
+        }
+
         // The fill on screen now is kept for the old picture, which may stay
         // underneath while the new one fades in.
         NoteOutgoingFill();
@@ -828,6 +873,21 @@ public sealed partial class ProjectedView : UserControl
         _backgroundImage.Source = null;
         _backgroundImage.IsVisible = false;
         MediaFraming.Apply(_backgroundImage, media, ActualWidth, ActualHeight);
+    }
+
+    private async Task BringPosterAsync(string url, int version)
+    {
+        var poster = await Pictures.FetchAsync(url).ConfigureAwait(false);
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (version != _loadVersion)
+                return;
+            if (poster is null)
+                _loadFailedPath = url;
+            OnBackgroundChanged();
+            // Held until the view has it: it is only remembered while in use.
+            GC.KeepAlive(poster);
+        });
     }
 
     private async void FadeInBackground(int version, TimeSpan duration)

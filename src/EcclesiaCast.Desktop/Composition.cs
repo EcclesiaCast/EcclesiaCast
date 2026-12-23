@@ -3,12 +3,14 @@ using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Platform.Mac;
 using EcclesiaCast.Platform.Windows;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 using LibVLCSharp.Shared;
 using Microsoft.EntityFrameworkCore;
@@ -143,6 +145,9 @@ public static class Composition
         services.AddSingleton<IClipboardText>(sp => sp.GetRequiredService<AvaloniaClipboardText>());
         services.AddSingleton<IThumbnailer, AvaloniaThumbnailer>();
         services.AddSingleton<IInstallerSettings, NoInstallerSettings>();
+        if (platform.Parts.Web is { } web)
+            services.AddSingleton(web);
+        Pictures.BringsRemote = platform.Parts.Web is not null;
         services.AddSingleton<IWebEngine>(new AvaloniaWebEngine(platform.Parts.Web));
         services.AddSingleton<IShell, DesktopShell>();
         services.AddSingleton<IPlatformInfo>(new AvaloniaPlatformInfo(platform.Parts));
@@ -303,6 +308,19 @@ public static class Composition
             $"Se desconectó la pantalla de la salida ({name}) y la salida se apagó. "
             + "Cuando la vuelvas a enchufar, prendé la salida otra vez.",
             "Se desconectó la pantalla de la salida");
+        // In the status bar, with its red flash, and no notice to answer: it
+        // happens in the middle of the service.
+        projection.YouTubeTroubled += (_, problem) =>
+        {
+            vm.StatusText = problem switch
+            {
+                YouTubeProblem.NoBrowser => Textos.Salida_YouTube_NoAbre,
+                YouTubeProblem.NoAnswer => Textos.Salida_YouTube_NoArranca,
+                YouTubeProblem.BackAgain => Textos.Salida_YouTube_Vuelve,
+                _ => Textos.Salida_YouTube_SeCayo,
+            };
+            vm.StatusAlert++;
+        };
         stage.StageScreenLost += (_, name) => Warn(vm, dispatcher,
             $"Se desconectó la pantalla del escenario ({name}) y el escenario se apagó.",
             "Se desconectó la pantalla del escenario");

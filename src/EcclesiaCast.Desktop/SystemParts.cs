@@ -12,6 +12,6 @@ public sealed class SystemParts
 {
     public static SystemParts None { get; } = new();
 
-    /// <summary>The browser of the web panel.</summary>
+    /// <summary>The browser: the web panel, YouTube over the internet and its account, the search of lyrics by a line.</summary>
     public IWebBrowserFactory? Web { get; init; }
 }

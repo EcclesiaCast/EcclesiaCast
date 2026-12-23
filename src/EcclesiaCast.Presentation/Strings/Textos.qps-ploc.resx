@@ -2017,6 +2017,18 @@
   <data name="Salida.Ventana.Apagar" xml:space="preserve">
     <value>[Ãpãĝãŕ ľã šãľïđã ~~~~~]</value>
   </data>
+  <data name="Salida.YouTube.NoAbre" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãƀŕïŕ ëľ ŕëpŕõđüçţõŕ đë ÝõüŢüƀë. Ïñšţãľá ŴëƀVïëŵ2 (Mïçŕõšõfţ Ëđĝë ŴëƀVïëŵ2) ý võľvé ã põñëŕ ëľ vïđëõ, õ đëšçãŕĝãľõ pãŕã üšãŕľõ šïñ ïñţëŕñëţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Salida.YouTube.NoArranca" xml:space="preserve">
+    <value>[Ëľ vïđëõ đë ÝõüŢüƀë ñõ ãŕŕãñçã. Fïjãţë šï ĥãý ïñţëŕñëţ; mïëñţŕãš ţãñţõ põđéš põñëŕ õţŕõ fõñđõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Salida.YouTube.Vuelve" xml:space="preserve">
+    <value>[Ëľ ŕëpŕõđüçţõŕ đë ÝõüŢüƀë šë çëŕŕó šõľõ: šë ãƀŕë õţŕã vëž, đõñđë ïƀã ëľ vïđëõ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Salida.YouTube.SeCayo" xml:space="preserve">
+    <value>[Ëľ ŕëpŕõđüçţõŕ đë ÝõüŢüƀë šë çëŕŕó šõľõ. Pãŕã võľvëŕ ã vëŕľõ, šãçá ëľ vïđëõ đë ľã pãñţãľľã ý põñëľõ õţŕã vëž. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Falta.YouTube.Titulo" xml:space="preserve">
     <value>[ÝõüŢüƀë ëñ đïŕëçţõ ~~~~~~]</value>
   </data>

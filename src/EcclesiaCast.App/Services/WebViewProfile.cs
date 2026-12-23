@@ -16,14 +16,7 @@ public static class WebViewProfile
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "EcclesiaCast", "browser");
 
-    /// <summary>
-    /// Host name the player page is served under. YouTube's IFrame API refuses
-    /// to play (error 153) when the embedding page has no real origin, which is
-    /// what NavigateToString produces, so the page is mapped to a virtual host.
-    /// </summary>
-    public const string PlayerHost = "player.ecclesiacast.local";
-
-    /// <summary>Folder backing <see cref="PlayerHost"/>.</summary>
+    /// <summary>Folder backing <see cref="YouTubePlayerPage.Host"/>.</summary>
     public static string PlayerFolder => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "EcclesiaCast", "player");

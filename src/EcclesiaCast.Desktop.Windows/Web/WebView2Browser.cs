@@ -188,6 +188,9 @@ public sealed class WebView2Browser : IWebBrowser
 
     public event EventHandler<WebFailure>? Failed;
 
+    /// <summary>For the tests.</summary>
+    internal CoreWebView2 Core => _core;
+
     /// <summary>The processes of the browser (the tests check that none is left).</summary>
     internal IReadOnlyList<(int Id, CoreWebView2ProcessKind Kind)> Processes =>
         _core.Environment.GetProcessInfos().Select(p => (p.ProcessId, p.Kind)).ToList();
@@ -208,18 +211,19 @@ public sealed class WebView2Browser : IWebBrowser
     private void OnProcessFailed(object? sender, CoreWebView2ProcessFailedEventArgs e)
     {
         Log.Warning("Falló un proceso del navegador: {Kind}, {Reason}", e.ProcessFailedKind, e.Reason);
-        WebFailure? failure = e.ProcessFailedKind switch
-        {
-            CoreWebView2ProcessFailedKind.BrowserProcessExited => WebFailure.BrowserGone,
-            CoreWebView2ProcessFailedKind.RenderProcessExited => WebFailure.PageCrashed,
-            CoreWebView2ProcessFailedKind.RenderProcessUnresponsive => WebFailure.PageHung,
-            // The others (the video card's, a frame's) the browser starts again by itself.
-            _ => null,
-        };
         // Outside the event: closing the browser inside it is not allowed.
-        if (failure is { } failed)
+        if (FailureOf(e.ProcessFailedKind) is { } failed)
             _ui.Post(_ => Failed?.Invoke(this, failed), null);
     }
+
+    internal static WebFailure? FailureOf(CoreWebView2ProcessFailedKind kind) => kind switch
+    {
+        CoreWebView2ProcessFailedKind.BrowserProcessExited => WebFailure.BrowserGone,
+        CoreWebView2ProcessFailedKind.RenderProcessExited => WebFailure.PageCrashed,
+        CoreWebView2ProcessFailedKind.RenderProcessUnresponsive => WebFailure.PageHung,
+        // The others (the video card's, a frame's) the browser starts again by itself.
+        _ => null,
+    };
 
     // ── Los cuadros ──────────────────────────────────────────────
 
@@ -399,11 +403,13 @@ public sealed class WebView2Browser : IWebBrowser
         if (IsForProgram(
                 (int)e.VirtualKey,
                 repeated: e.PhysicalKeyStatus.WasKeyDown != 0,
-                alt: e.KeyEventKind == CoreWebView2KeyEventKind.SystemKeyDown || GetKeyState(0x12) < 0,
-                control: GetKeyState(0x11) < 0,
-                shift: GetKeyState(0x10) < 0))
+                alt: e.KeyEventKind == CoreWebView2KeyEventKind.SystemKeyDown || IsHeld(0x12),
+                control: IsHeld(0x11),
+                shift: IsHeld(0x10)))
             e.Handled = true;
     }
+
+    internal static bool IsHeld(int key) => GetKeyState(key) < 0;
 
     /// <summary>The key the program kept for itself, for as long as it is held.</summary>
     private int _kept;
@@ -457,7 +463,7 @@ public sealed class WebView2Browser : IWebBrowser
     }
 
     /// <summary>A browser that went away answers every call with an error: its <see cref="Failed"/> says so.</summary>
-    private static bool IsGone(Exception ex) =>
+    internal static bool IsGone(Exception ex) =>
         ex is COMException or InvalidOperationException or InvalidComObjectException or ObjectDisposedException;
 
     private void Do(Action action)

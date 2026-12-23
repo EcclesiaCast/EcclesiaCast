@@ -22,6 +22,93 @@ internal sealed class FakeWebBrowsers : IWebBrowserFactory
         Made.Add(new FakeWebBrowser(width, height));
         return Task.FromResult<IWebBrowser>(Last);
     }
+
+    public List<FakeWebWindow> Windows { get; } = [];
+
+    public FakeWebWindow LastWindow => Windows[^1];
+
+    /// <summary>What a new window comes with (the session, what its scripts answer).</summary>
+    public Action<FakeWebWindow>? Prepare { get; set; }
+
+    public Task<IWebWindow> CreateWindowAsync(nint parent, WebWindowKind kind)
+    {
+        if (Fails is not null)
+            return Task.FromException<IWebWindow>(Fails);
+
+        Windows.Add(new FakeWebWindow(kind));
+        Prepare?.Invoke(LastWindow);
+        return Task.FromResult<IWebWindow>(LastWindow);
+    }
+}
+
+/// <summary>A browser in a window of its own, with no page: writes down what it is asked.</summary>
+internal sealed class FakeWebWindow(WebWindowKind kind) : IWebWindow
+{
+    public WebWindowKind Kind { get; } = kind;
+    public List<string> Asked { get; } = [];
+    public List<string> Scripts { get; } = [];
+    public (string Host, string Folder)? Served { get; private set; }
+    public (int Width, int Height)? Size { get; private set; }
+    public bool IsDisposed { get; private set; }
+    public Func<string, string> Answer { get; set; } = _ => "null";
+    public IReadOnlyList<Core.Media.BrowserCookie> Cookies { get; set; } = [];
+
+    public string? Address { get; set; }
+    public bool CanGoBack { get; set; }
+    public bool CanGoForward { get; set; }
+    public bool IsMuted { get; set; } = kind != WebWindowKind.Player;
+    public bool IsVisible { get; set; } = kind != WebWindowKind.Reader;
+
+    public void Navigate(string address)
+    {
+        Asked.Add(address);
+        Address = address == "about:blank" ? null : address;
+    }
+
+    public void GoBack() => Asked.Add("back");
+    public void GoForward() => Asked.Add("forward");
+    public void Focus() => Asked.Add("focus");
+    public void WindowMoved() => Moves++;
+    public int Moves { get; private set; }
+    public void ServeFolder(string host, string folder) => Served = (host, folder);
+    public void Resize(int width, int height) => Size = (width, height);
+    public Task<IReadOnlyList<Core.Media.BrowserCookie>> CookiesAsync() => Task.FromResult(Cookies);
+
+    public Task<string> RunScriptAsync(string script)
+    {
+        Scripts.Add(script);
+        return Task.FromResult(Answer(script));
+    }
+
+    public event EventHandler<WebMessage>? MessageReceived;
+    public event EventHandler<WebFailure>? Failed;
+    public event EventHandler<WebKeyPressed>? KeyPressed;
+    public event EventHandler? FocusLeft;
+
+    /// <summary>The page says something (<paramref name="from"/>: another page, not the one there is).</summary>
+    public void Say(string text, string? from = null) =>
+        MessageReceived?.Invoke(this, new WebMessage(text, from ?? Address ?? ""));
+
+    public void Fail(WebFailure failure) => Failed?.Invoke(this, failure);
+
+    public WebKeyPressed Press(int virtualKey, bool alt = false)
+    {
+        var key = new WebKeyPressed(virtualKey, alt, control: false, shift: false);
+        KeyPressed?.Invoke(this, key);
+        return key;
+    }
+
+    public void TabOut() => FocusLeft?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>What the player's page was asked to do since the last time it was looked at.</summary>
+    public string Calls()
+    {
+        var calls = string.Join(" ", Scripts.Select(s => s.Replace("window.ec && window.ec.", "").TrimEnd(';')));
+        Scripts.Clear();
+        return calls;
+    }
+
+    public void Dispose() => IsDisposed = true;
 }
 
 /// <summary>A browser with no page: writes down what it is asked, and gives the pictures the test wants.</summary>

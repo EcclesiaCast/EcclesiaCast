@@ -1,9 +1,9 @@
 namespace EcclesiaCast.Presentation.Platform;
 
 /// <summary>
-/// Makes the browser of the web panel for the Avalonia program: WebView2 on
-/// Windows (Desktop.Windows); later, WebKit on a Mac. The WPF program does
-/// not use it: its panel has a WPF control of its own.
+/// Makes the browsers of the Avalonia program, for the web panel and for
+/// YouTube: WebView2 on Windows (Desktop.Windows); later, WebKit on a Mac. The
+/// WPF program does not use it: it has WPF controls of its own.
 /// </summary>
 public interface IWebBrowserFactory
 {
@@ -17,6 +17,13 @@ public interface IWebBrowserFactory
     /// the operator works in, where the keyboard comes from. On the UI thread.
     /// </summary>
     Task<IWebBrowser> CreateAsync(nint window, int width, int height);
+
+    /// <summary>
+    /// A browser in a window of its own, with the same profile, inside
+    /// <paramref name="parent"/> (0 for one that is never seen).
+    /// On the UI thread.
+    /// </summary>
+    Task<IWebWindow> CreateWindowAsync(nint parent, WebWindowKind kind);
 }
 
 /// <summary>

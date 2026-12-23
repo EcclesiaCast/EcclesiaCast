@@ -6,6 +6,8 @@ using EcclesiaCast.Core.Media;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Windows.Web;
+using EcclesiaCast.Presentation.Platform;
+using Microsoft.Web.WebView2.Core;
 
 namespace EcclesiaCast.Desktop.Windows.Tests;
 
@@ -70,6 +72,86 @@ public sealed class WebCostTests(HiddenProgram program, ITestOutputHelper output
             + $" y navegador {(Used(ids) - before.Web) / ms:P1} de un núcleo"
             + $" · {Megabytes([Environment.ProcessId])}+{Megabytes(ids)} MB · escala {root.RenderScaling}");
         WebLiveFeed.Detach();
+    });
+
+    /// <summary>The file to measure with: a 1080p video of this computer, longer than half a minute.</summary>
+    private const string VideoVariable = "ECCLESIACAST_VIDEO_DE_MEDIDA";
+
+    /// <summary>
+    /// A 1080p video inside a page, by the two ways there are: its pictures
+    /// copied into the output, as the web panel's page, or drawn by the
+    /// browser itself in a window of its own inside the output's, as WPF.
+    /// </summary>
+    [Theory(Explicit = true)]
+    [InlineData("copiado")]
+    [InlineData("en su ventana")]
+    public Task Video_cost(string way) => program.Run(async factory =>
+    {
+        var video = Environment.GetEnvironmentVariable(VideoVariable);
+        Assert.SkipUnless(File.Exists(video), $"Falta {VideoVariable}, con el video a medir.");
+        var path = Path.Combine(program.Folder, "video.html");
+        File.WriteAllText(path, $$"""
+            <!doctype html><style>body{margin:0;background:#000;overflow:hidden}video{width:100vw;height:100vh}</style>
+            <video id=v autoplay muted loop src='{{new Uri(video!).AbsoluteUri}}'></video>
+            <script>n=0;(function f(){v.requestVideoFrameCallback(()=>{n++;f()})})()</script>
+            """);
+
+        using var root = new EmbeddableControlRoot
+        {
+            Content = new ProjectedView
+            {
+                Width = 1536, Height = 864, HorizontalAlignment = HorizontalAlignment.Left, IsLiveOutput = true,
+                BackgroundMedia = new MediaItem { Id = -900, Name = "Página", Type = MediaType.Web, Scaling = MediaScaling.Fit },
+            },
+        };
+        var window = root.TryGetPlatformHandle()!.Handle;
+        HiddenProgram.MoveWindow(window, 0, 0, 1920, 1080, false);
+        root.Prepare();
+        root.StartRendering();
+        Assert.False(HiddenProgram.IsWindowVisible(window));
+
+        var frames = 0;
+        void Count(object? sender, EventArgs e) => frames++;
+        WebLiveFeed.FrameWritten += Count;
+
+        CoreWebView2 core;
+        IDisposable made;
+        if (way == "copiado")
+        {
+            var browser = (WebView2Browser)await factory.CreateAsync(window, 1920, 1080);
+            made = browser;
+            core = browser.Core;
+            WebLiveFeed.Attach(browser);
+        }
+        else
+        {
+            var own = (WebView2Window)await factory.CreateWindowAsync(window, WebWindowKind.Player);
+            made = own;
+            own.Resize(1920, 1080);
+            own.IsVisible = true;
+            core = own.Core;
+        }
+
+        core.Navigate(new Uri(path).AbsoluteUri);
+        await Task.Delay(4000);
+        var ids = core.Environment.GetProcessInfos().Select(p => p.ProcessId).ToList();
+        for (var i = 0; i < 3; i++)
+        {
+            await core.ExecuteScriptAsync("n=0;d=v.getVideoPlaybackQuality().droppedVideoFrames");
+            frames = 0;
+            var before = (Own: Used([Environment.ProcessId]), Web: Used(ids));
+            var clock = Stopwatch.StartNew();
+            await Task.Delay(5000);
+            var ms = clock.Elapsed.TotalMilliseconds;
+            var after = (Own: Used([Environment.ProcessId]), Web: Used(ids));
+            var seen = await core.ExecuteScriptAsync("n+' dibujados, '+(v.getVideoPlaybackQuality().droppedVideoFrames-d)+' perdidos'");
+            output.WriteLine($"{way}: el navegador, {seen} en {ms:0} ms · en la salida {frames / ms * 1000:0.0} cuadros/s"
+                + $" · programa {(after.Own - before.Own) / ms:P1} y navegador {(after.Web - before.Web) / ms:P1} de un núcleo");
+        }
+
+        WebLiveFeed.FrameWritten -= Count;
+        WebLiveFeed.Detach();
+        made.Dispose();
     });
 
     private static double Used(IEnumerable<int> ids) => Sum(ids, p => p.TotalProcessorTime.TotalMilliseconds);

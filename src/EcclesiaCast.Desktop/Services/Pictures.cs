@@ -1,5 +1,6 @@
 using Avalonia.Media.Imaging;
 using EcclesiaCast.Core.Media;
+using Serilog;
 
 namespace EcclesiaCast.Desktop.Services;
 
@@ -10,19 +11,25 @@ namespace EcclesiaCast.Desktop.Services;
 /// page drawn again) is read again: its date is part of the key. What the
 /// WPF side splits in <c>ImageLoadCache</c> and <c>PreviewBitmaps</c>.
 ///
-/// Remote pictures (YouTube posters) are not read here: YouTube does not
-/// exist on a Mac, and on Windows the Avalonia side has no use for them yet.
+/// The pictures of the internet (YouTube's posters) are brought by
+/// <see cref="FetchAsync"/>; until then they are as a file that is missing.
+/// WPF's <c>WebPictures</c>.
 /// </summary>
 public static class Pictures
 {
     private static readonly Dictionary<(string Path, long Stamp, int Width), WeakReference<Bitmap>> Cache = [];
     private static readonly object Sync = new();
 
-    /// <summary>The date of the file, or 0 when it is not a local file that exists.</summary>
+    /// <summary>The one date and size a picture of the internet is kept under.</summary>
+    private const int Remote = 1;
+
+    /// <summary>The date of the file, or 0 when there is no such file (or the picture of the internet was not brought yet).</summary>
     public static long StampOf(string? path)
     {
-        if (string.IsNullOrWhiteSpace(path) || IsRemote(path))
+        if (string.IsNullOrWhiteSpace(path))
             return 0;
+        if (IsRemote(path))
+            return Fetched(path) is null ? 0 : Remote;
 
         try
         {
@@ -36,6 +43,42 @@ public static class Pictures
     }
 
     public static bool IsRemote(string path) => path.StartsWith("http", StringComparison.OrdinalIgnoreCase);
+
+    private static Bitmap? Fetched(string url)
+    {
+        lock (Sync)
+            return Cache.TryGetValue((url, Remote, Remote), out var weak) && weak.TryGetTarget(out var bitmap) ? bitmap : null;
+    }
+
+    /// <summary>YouTube is played over the internet here, so its posters are brought (not on a Mac).</summary>
+    public static bool BringsRemote { get; set; }
+
+    /// <summary>
+    /// Brings a picture of the internet, after which <see cref="Load"/> gives
+    /// it for as long as somebody holds it. Null, never an error, when it can
+    /// not be brought.
+    /// </summary>
+    public static async Task<Bitmap?> FetchAsync(string url)
+    {
+        if (!BringsRemote)
+            return null;
+        if (Fetched(url) is { } ready)
+            return ready;
+
+        try
+        {
+            var bytes = await Controls.WebThumbnail.Read(url, CancellationToken.None).ConfigureAwait(false);
+            var bitmap = new Bitmap(new MemoryStream(bytes));
+            lock (Sync)
+                Cache[(url, Remote, Remote)] = new WeakReference<Bitmap>(bitmap);
+            return bitmap;
+        }
+        catch (Exception ex)
+        {
+            Log.Debug(ex, "No se pudo bajar la miniatura {Url}", url);
+            return null;
+        }
+    }
 
     /// <summary>
     /// The width to read a background at: the 1920 it always was, or the
@@ -62,6 +105,9 @@ public static class Pictures
     /// </summary>
     public static Bitmap? Load(string? path, int width = ImageDecodeSize.Baseline)
     {
+        if (path is not null && IsRemote(path))
+            return Fetched(path);
+
         var stamp = StampOf(path);
         if (stamp == 0)
             return null;

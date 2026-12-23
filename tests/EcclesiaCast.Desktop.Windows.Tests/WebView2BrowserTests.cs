@@ -342,7 +342,7 @@ public sealed class WebView2BrowserTests(HiddenProgram program)
         browser.Navigate("about:blank");
     });
 
-    private static bool HasEnded(int id)
+    internal static bool HasEnded(int id)
     {
         try
         {

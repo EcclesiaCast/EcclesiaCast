@@ -37,18 +37,24 @@ public sealed class WebView2Factory(string dataFolder) : IWebBrowserFactory
         }
     }
 
-    public async Task<IWebBrowser> CreateAsync(nint window, int width, int height)
+    public Task<IWebBrowser> CreateAsync(nint window, int width, int height) =>
+        MakeAsync<IWebBrowser>(async environment => await WebView2Browser.CreateAsync(environment, window, width, height));
+
+    public Task<IWebWindow> CreateWindowAsync(nint parent, WebWindowKind kind) =>
+        MakeAsync<IWebWindow>(async environment => await WebView2Window.CreateAsync(environment, parent, kind));
+
+    private async Task<T> MakeAsync<T>(Func<CoreWebView2Environment, Task<T>> make)
     {
         try
         {
-            return await WebView2Browser.CreateAsync(await EnvironmentAsync(), window, width, height);
+            return await make(await EnvironmentAsync());
         }
         catch (Exception ex) when (_environment is { IsCompletedSuccessfully: true })
         {
             // The one of before belongs to a browser that went away: with a new one it works.
             Log.Warning(ex, "El navegador no arrancó; se prueba otra vez desde cero");
             _environment = null;
-            return await WebView2Browser.CreateAsync(await EnvironmentAsync(), window, width, height);
+            return await make(await EnvironmentAsync());
         }
     }
 
