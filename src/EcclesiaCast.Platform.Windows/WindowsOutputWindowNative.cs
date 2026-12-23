@@ -28,6 +28,51 @@ public sealed class WindowsOutputWindowNative : IOutputWindowNative
             SWP_NOZORDER | SWP_FRAMECHANGED | SWP_SHOWWINDOW | SWP_NOACTIVATE);
     }
 
+    private const uint WM_SIZING = 0x0214;
+
+    /// <summary>
+    /// «En una ventana»: to call from the window's message hook. While a border
+    /// or a corner is dragged, Windows proposes the new rectangle
+    /// (WM_SIZING): it is changed so the inside keeps
+    /// <paramref name="ratio"/>, as the WPF window does. True when it was.
+    /// </summary>
+    public static bool KeepShapeWhileSizing(IntPtr hwnd, uint message, IntPtr wParam, IntPtr lParam, double ratio)
+    {
+        if (message != WM_SIZING || lParam == IntPtr.Zero)
+            return false;
+
+        var edge = (FloatingOutput.Edge)wParam.ToInt32();
+        if (!Enum.IsDefined(edge))
+            return false;
+
+        GetWindowRect(hwnd, out var window);
+        GetClientRect(hwnd, out var client);
+        var frameWidth = Math.Max(0, (window.Right - window.Left) - (client.Right - client.Left));
+        var frameHeight = Math.Max(0, (window.Bottom - window.Top) - (client.Bottom - client.Top));
+
+        var rect = Marshal.PtrToStructure<RECT>(lParam);
+        var kept = FloatingOutput.KeepShape(edge,
+            new ScreenRect(rect.Left, rect.Top, rect.Right, rect.Bottom), frameWidth, frameHeight, ratio);
+        Marshal.StructureToPtr(new RECT { Left = kept.Left, Top = kept.Top, Right = kept.Right, Bottom = kept.Bottom },
+            lParam, false);
+        return true;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct RECT
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+
+    [DllImport("user32.dll")]
+    private static extern bool GetClientRect(IntPtr hWnd, out RECT rect);
+
     private const int GWL_EXSTYLE = -20;
     private const int WS_EX_NOACTIVATE = 0x08000000;
     private const uint SWP_NOZORDER = 0x0004;

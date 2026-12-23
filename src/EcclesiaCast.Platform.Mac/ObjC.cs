@@ -132,6 +132,19 @@ internal static class ObjC
     public static void SendRectBool(IntPtr receiver, string selector, CGRect rect, bool value) =>
         MsgSetRectBool(receiver, sel_registerName(selector), rect, value);
 
+    /// <summary>An NSSize argument (two doubles).</summary>
+    public static void SendSize(IntPtr receiver, string selector, double width, double height) =>
+        MsgSetSize(receiver, sel_registerName(selector), new CGSize { Width = width, Height = height });
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct CGSize
+    {
+        public double Width, Height;
+    }
+
+    [DllImport(Library, EntryPoint = "objc_msgSend")]
+    private static extern void MsgSetSize(IntPtr receiver, IntPtr selector, CGSize size);
+
     public static IntPtr SendPtrPtr(IntPtr receiver, string selector, IntPtr argument) =>
         MsgPtrPtr(receiver, sel_registerName(selector), argument);
 

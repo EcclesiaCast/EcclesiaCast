@@ -66,9 +66,19 @@ public sealed class ProjectionWindowService : IProjectionWindowService
 
     public void EnsureVisible(DisplayInfo display)
     {
+        // Full screen and the floating window are different kinds of window
+        // (border, taskbar, activation): going from one to the other makes a new one.
+        var floating = FloatingOutput.IsFloating(display);
+        if (_window is not null && !_windowClosed && _window.IsFloating != floating)
+        {
+            var old = _window;
+            _window = null;
+            old.CloseForGood();
+        }
+
         if (_window is null || _windowClosed)
         {
-            _window = new OutputWindow(_projection, _native, _operatorScreen);
+            _window = new OutputWindow(_projection, _native, _operatorScreen, floating, _screens);
             _windowClosed = false;
             var window = _window;
             window.PropertyChanged += (_, e) =>
@@ -133,7 +143,9 @@ public sealed class ProjectionWindowService : IProjectionWindowService
 
     private void OnScreensChanged()
     {
-        if (_window is not { IsVisible: true } window || _windowClosed || window.Display is not { } display)
+        // The floating window is on no screen in particular: none can take it away.
+        if (_window is not { IsVisible: true, IsFloating: false } window || _windowClosed
+            || window.Display is not { } display)
             return;
 
         var now = _screens.GetDisplays();

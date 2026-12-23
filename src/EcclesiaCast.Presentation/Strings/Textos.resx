@@ -2522,11 +2522,26 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
   <data name="Falta.Capturar.Detalle" xml:space="preserve">
     <value>No se puede proyectar lo que muestra otro programa.</value>
   </data>
-  <data name="Falta.EnVentana.Titulo" xml:space="preserve">
-    <value>La salida en una ventana</value>
+  <data name="Salida.Ventana.Forma169" xml:space="preserve">
+    <value>Forma: 16:9 (pantalla ancha)</value>
   </data>
-  <data name="Falta.EnVentana.Detalle" xml:space="preserve">
-    <value>En la lista de pantallas no está «En una ventana», para compartir la imagen por Discord o usar el programa con una sola pantalla.</value>
+  <data name="Salida.Ventana.Forma43" xml:space="preserve">
+    <value>Forma: 4:3 (proyector cuadrado)</value>
+  </data>
+  <data name="Salida.Ventana.Forma916" xml:space="preserve">
+    <value>Forma: 9:16 (vertical)</value>
+  </data>
+  <data name="Salida.Ventana.Tamano" xml:space="preserve">
+    <value>Tamaño: {0}</value>
+  </data>
+  <data name="Salida.Ventana.SiempreVisible" xml:space="preserve">
+    <value>Siempre visible</value>
+  </data>
+  <data name="Salida.Ventana.SiempreVisible.Ayuda" xml:space="preserve">
+    <value>Queda por encima de las otras ventanas, también del programa</value>
+  </data>
+  <data name="Salida.Ventana.Apagar" xml:space="preserve">
+    <value>Apagar la salida</value>
   </data>
   <data name="Falta.YouTube.Titulo" xml:space="preserve">
     <value>YouTube en directo</value>

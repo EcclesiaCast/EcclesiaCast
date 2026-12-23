@@ -77,6 +77,27 @@ public sealed class MacOutputWindowNative : IOutputWindowNative
         }
     }
 
+    /// <summary>
+    /// «En una ventana»: macOS itself keeps the inside of the window at
+    /// <paramref name="ratio"/> (width over height) while a border is dragged.
+    /// </summary>
+    public static void KeepContentShape(NativeWindowHandle window, double ratio)
+    {
+        if (!OperatingSystem.IsMacOS() || !(ratio > 0))
+            return;
+
+        try
+        {
+            var nsWindow = NSWindowOf(window);
+            if (nsWindow != IntPtr.Zero)
+                SendSize(nsWindow, "setContentAspectRatio:", ratio * 1000, 1000);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "Mac: no se pudo fijar la forma de la ventana de salida");
+        }
+    }
+
     /// <summary>Writes the native level, behaviour and frame of a window in the log.</summary>
     public static void Describe(NativeWindowHandle window, string when)
     {

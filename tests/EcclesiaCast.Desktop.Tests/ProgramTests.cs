@@ -107,6 +107,43 @@ public sealed class ProgramTests
     }
 
     [AvaloniaFact]
+    public void The_output_in_a_window_is_offered_chosen_remembered_and_left_again()
+    {
+        using var program = new TestProgram();
+        var vm = program.Services.GetRequiredService<MainViewModel>();
+        var settings = program.Services.GetRequiredService<ISettingsStore>();
+        var output = program.Services.GetRequiredService<ProjectionWindowService>();
+        try
+        {
+            // After the two screens, before «only the stream», as in Windows.
+            Assert.Equal(FloatingOutput.Label, vm.Displays[2].Label);
+
+            vm.SelectedDisplay = vm.Displays[2];
+            Assert.Equal(FloatingOutput.DeviceName, settings.Get("output.choice"));
+            vm.ToggleOutputCommand.Execute(null);
+            Assert.True(output.Window!.IsFloating);
+
+            // A screen going away is nothing to a window.
+            program.Screens.Set(Mac);
+            Assert.True(vm.IsProjecting);
+            Assert.True(output.IsOutputVisible);
+            // With a single screen it is offered first, and stays chosen.
+            Assert.Equal(FloatingOutput.DeviceName, vm.Displays[0].Info.DeviceName);
+            Assert.Equal(FloatingOutput.DeviceName, vm.SelectedDisplay?.Info.DeviceName);
+
+            program.Screens.Set(Mac, Projector);
+            vm.SelectedDisplay = vm.Displays.Single(d => d.Info.DeviceName == "Proyector");
+            Assert.False(output.Window!.IsFloating);
+            Assert.True(output.IsOutputVisible);
+        }
+        finally
+        {
+            output.Window?.CloseForGood();
+            FloatingOutputSettings.Load(new MemorySettings());
+        }
+    }
+
+    [AvaloniaFact]
     public void The_main_window_drives_the_view_model_and_Esc_switches_the_output_off()
     {
         using var program = new TestProgram();

@@ -6,6 +6,7 @@ using Avalonia.Media;
 using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
@@ -26,11 +27,19 @@ public sealed partial class OutputWindow : FullScreenWindow
     private readonly Rectangle _shutter;
     private readonly Border _wayBack;
 
-    public OutputWindow(ProjectionViewModel projection, IOutputWindowNative native, IOperatorScreen operatorScreen)
+    /// <param name="floating">
+    /// An ordinary window («⧉ En una ventana») instead of a full screen on a
+    /// display (OutputWindow.Floating.cs); <paramref name="screens"/> then says
+    /// where it may be put back.
+    /// </param>
+    public OutputWindow(ProjectionViewModel projection, IOutputWindowNative native, IOperatorScreen operatorScreen,
+        bool floating = false, IScreenList? screens = null)
         : base(native)
     {
         _vm = projection;
         _operatorScreen = operatorScreen;
+        IsFloating = floating;
+        _screenList = screens;
         Title = "EcclesiaCast — Salida";
 
         Projected = new ProjectedView { IsLiveOutput = true, AnimateTransitions = !PerformanceMode.IsLow };
@@ -50,6 +59,8 @@ public sealed partial class OutputWindow : FullScreenWindow
         layers.Children.Add(_shutter);
         layers.Children.Add(_wayBack);
         Content = layers;
+        if (floating)
+            MakeFloating(layers);
 
         Projected.VideoEnded += (_, _) => VideoEnded?.Invoke(this, EventArgs.Empty);
         Projected.VideoFrameChanged += (_, frame) => _vm.LiveFrame = frame;
@@ -120,7 +131,8 @@ public sealed partial class OutputWindow : FullScreenWindow
     /// </summary>
     public event EventHandler? TurnOffRequested;
 
-    private bool CoversOperator => Display is { } display && _operatorScreen.Holds(display);
+    // The floating window is handled like any other: Esc and a double click there do nothing.
+    private bool CoversOperator => !IsFloating && Display is { } display && _operatorScreen.Holds(display);
 
     private void OnProjectionChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -169,6 +181,12 @@ public sealed partial class OutputWindow : FullScreenWindow
         // to switch off: it stays on.
         CancelFadeOut();
 
+        if (IsFloating)
+        {
+            ShowFloating(wasHidden);
+            return;
+        }
+
         ShowOnDisplay(display);
 
         if (wasHidden && !s_wayBackShown && _operatorScreen.Holds(display))
@@ -201,6 +219,7 @@ public sealed partial class OutputWindow : FullScreenWindow
         if (IsFadingOut)
             return;
 
+        SaveLayout();
         var fade = PerformanceMode.IsLow ? TimeSpan.Zero : TransitionSettings.Current.Output;
         if (fade <= TimeSpan.Zero || !IsVisible)
         {

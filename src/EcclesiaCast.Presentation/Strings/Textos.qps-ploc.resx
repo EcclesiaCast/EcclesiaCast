@@ -1996,11 +1996,26 @@
   <data name="Falta.Capturar.Detalle" xml:space="preserve">
     <value>[Ñõ šë püëđë pŕõýëçţãŕ ľõ qüë müëšţŕã õţŕõ pŕõĝŕãmã. ~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Falta.EnVentana.Titulo" xml:space="preserve">
-    <value>[Ľã šãľïđã ëñ üñã vëñţãñã ~~~~~~~~]</value>
+  <data name="Salida.Ventana.Forma169" xml:space="preserve">
+    <value>[Fõŕmã: 16:9 (pãñţãľľã ãñçĥã) ~~~~~~~~~]</value>
   </data>
-  <data name="Falta.EnVentana.Detalle" xml:space="preserve">
-    <value>[Ëñ ľã ľïšţã đë pãñţãľľãš ñõ ëšţá «Ëñ üñã vëñţãñã», pãŕã çõmpãŕţïŕ ľã ïmãĝëñ põŕ Đïšçõŕđ õ üšãŕ ëľ pŕõĝŕãmã çõñ üñã šõľã pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  <data name="Salida.Ventana.Forma43" xml:space="preserve">
+    <value>[Fõŕmã: 4:3 (pŕõýëçţõŕ çüãđŕãđõ) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Salida.Ventana.Forma916" xml:space="preserve">
+    <value>[Fõŕmã: 9:16 (vëŕţïçãľ) ~~~~~~~]</value>
+  </data>
+  <data name="Salida.Ventana.Tamano" xml:space="preserve">
+    <value>[Ţãmãñõ: {0} ~~~~]</value>
+  </data>
+  <data name="Salida.Ventana.SiempreVisible" xml:space="preserve">
+    <value>[Šïëmpŕë vïšïƀľë ~~~~~]</value>
+  </data>
+  <data name="Salida.Ventana.SiempreVisible.Ayuda" xml:space="preserve">
+    <value>[Qüëđã põŕ ëñçïmã đë ľãš õţŕãš vëñţãñãš, ţãmƀïéñ đëľ pŕõĝŕãmã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Salida.Ventana.Apagar" xml:space="preserve">
+    <value>[Ãpãĝãŕ ľã šãľïđã ~~~~~]</value>
   </data>
   <data name="Falta.YouTube.Titulo" xml:space="preserve">
     <value>[ÝõüŢüƀë ëñ đïŕëçţõ ~~~~~~]</value>

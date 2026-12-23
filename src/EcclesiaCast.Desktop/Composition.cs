@@ -280,6 +280,8 @@ public static class Composition
         BroadcastTransitionSettings.Load(settings);
         GeneralOutputSettings.Load(settings);
         OwnSermonDesignSettings.Load(settings);
+        // «En una ventana»: its shape and place, before the list of screens is read.
+        FloatingOutputSettings.Load(settings);
         services.GetRequiredService<UiModeChoice>().Restore();
 
         var vm = services.GetRequiredService<MainViewModel>();
@@ -312,7 +314,7 @@ public static class Composition
         public void ScreensChanged()
         {
             var now = screens.GetDisplays();
-            if (vm.SelectedDisplay is { BroadcastOnly: false } output && AvaloniaDisplayProvider.Find(output.Info, now) is null)
+            if (vm.SelectedDisplay is { BroadcastOnly: false, Floating: false } output &&AvaloniaDisplayProvider.Find(output.Info, now) is null)
                 _missingOutput = output.Info;
             if (vm.SelectedStageDisplay is { } stage && AvaloniaDisplayProvider.Find(stage.Info, now) is null)
                 _missingStage = stage.Info;

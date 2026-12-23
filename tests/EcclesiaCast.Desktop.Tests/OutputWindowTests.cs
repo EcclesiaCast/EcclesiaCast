@@ -1,3 +1,5 @@
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
 using EcclesiaCast.Core.Displays;
@@ -128,6 +130,138 @@ public sealed class OutputWindowTests
             Assert.Equal(layout.Boxes.Count, world.Stage.Window!.View.Boxes.Count);
         }
     }
+
+    private static DisplayInfo InAWindow => FloatingOutput.For(FloatingOutputSettings.Current.Shape);
+
+    /// <summary>«En una ventana» with the layout it was left in; the setting is cleared after.</summary>
+    private static void WithFloatingLayout(FloatingOutput.Layout layout, Action<World, MemorySettings> test)
+    {
+        var settings = new MemorySettings();
+        settings.Set(FloatingOutput.SettingKey, layout.ToSetting());
+        FloatingOutputSettings.Load(settings);
+        var world = new World(Mac, Projector);
+        try
+        {
+            test(world, settings);
+        }
+        finally
+        {
+            world.Output.Window?.CloseForGood();
+            FloatingOutputSettings.Load(new MemorySettings());
+        }
+    }
+
+    [AvaloniaFact]
+    public void In_a_window_the_output_is_an_ordinary_window_of_the_size_it_was_left() =>
+        // A Retina screen: 640×360 pixels of the screen are 320×180 points.
+        WithFloatingLayout(new FloatingOutput.Layout(OutputShape.Wide, 640, 100, 120, AlwaysOnTop: true), (world, _) =>
+        {
+            world.Output.EnsureVisible(InAWindow);
+            var window = world.Output.Window!;
+
+            Assert.True(window.IsFloating);
+            Assert.True(world.Output.IsOutputVisible);
+            Assert.Equal(WindowDecorations.Full, window.WindowDecorations);
+            Assert.True(window.CanResize);
+            Assert.True(window.ShowInTaskbar);
+            Assert.False(window.ShowActivated);
+            Assert.True(window.Topmost);
+            Assert.Null(window.Cursor);
+            Assert.Equal(new PixelPoint(100, 120), window.Position);
+            Assert.Equal(320, window.Width);
+            Assert.Equal(180, window.Height);
+            Assert.Equal(1, world.Power.On);
+
+            // No screen can take it away.
+            world.Screens.Set(Mac);
+            Assert.True(world.Output.IsOutputVisible);
+        });
+
+    [AvaloniaFact]
+    public void A_window_left_off_every_screen_comes_back_to_the_main_one() =>
+        WithFloatingLayout(new FloatingOutput.Layout(OutputShape.Wide, 640, 9000, 9000, false), (world, _) =>
+        {
+            world.Output.EnsureVisible(InAWindow);
+
+            var position = world.Output.Window!.Position;
+            Assert.InRange(position.X, 0, Mac.Width);
+            Assert.InRange(position.Y, 0, Mac.Height);
+        });
+
+    [AvaloniaFact]
+    public void Closing_the_window_switches_the_output_off_and_it_opens_again() =>
+        WithFloatingLayout(FloatingOutput.Layout.Default, (world, _) =>
+        {
+            var asked = 0;
+            world.Output.TurnOffRequested += (_, _) =>
+            {
+                asked++;
+                world.Output.HideOutput();
+            };
+            world.Output.EnsureVisible(InAWindow);
+            var window = world.Output.Window!;
+
+            window.Close();
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(1, asked);
+            Assert.False(world.Output.IsOutputVisible);
+            Assert.Equal(1, world.Power.Off);
+
+            world.Output.EnsureVisible(InAWindow);
+            Assert.Same(window, world.Output.Window);
+            Assert.True(world.Output.IsOutputVisible);
+        });
+
+    [AvaloniaFact]
+    public void From_the_window_to_a_screen_and_back_the_output_stays_on() =>
+        WithFloatingLayout(FloatingOutput.Layout.Default, (world, _) =>
+        {
+            world.Output.EnsureVisible(InAWindow);
+            var floating = world.Output.Window!;
+
+            world.Output.EnsureVisible(Projector);
+            var full = world.Output.Window!;
+
+            Assert.NotSame(floating, full);
+            Assert.False(floating.IsVisible);
+            Assert.False(full.IsFloating);
+            Assert.Equal(WindowDecorations.None, full.WindowDecorations);
+            Assert.True(world.Output.IsOutputVisible);
+            Assert.Equal(1, world.Power.On);
+            Assert.Equal(0, world.Power.Off);
+
+            world.Output.EnsureVisible(InAWindow);
+            Assert.True(world.Output.Window!.IsFloating);
+        });
+
+    [AvaloniaFact]
+    public void The_menu_of_the_window_changes_shape_size_and_keeps_them() =>
+        WithFloatingLayout(new FloatingOutput.Layout(OutputShape.Wide, 1280, 100, 120, false), (world, settings) =>
+        {
+            world.Output.EnsureVisible(InAWindow);
+            var window = world.Output.Window!;
+            Dispatcher.UIThread.RunJobs();
+
+            window.FillMenu();
+            var headers = window.ContextMenu!.ItemsSource!.OfType<MenuItem>().Select(i => i.Header).ToList();
+            Assert.Equal(8, headers.Count);
+            Assert.Contains("Tamaño: 1280×720", headers);
+
+            // The height stays (360 points), the window narrows to 4:3.
+            window.ChangeShape(OutputShape.Classic);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(480, window.Width);
+            Assert.Equal(360, window.Height);
+
+            window.SetPictureSize(new PictureSize(1024, 768));
+            window.SetAlwaysOnTop(true);
+            Dispatcher.UIThread.RunJobs();
+            window.SaveLayout();
+
+            var kept = FloatingOutput.Layout.Parse(settings.Get(FloatingOutput.SettingKey));
+            Assert.Equal(new FloatingOutput.Layout(OutputShape.Classic, 1024, 100, 120, true), kept);
+        });
 
     /// <summary>The two services over made-up screens.</summary>
     [AvaloniaFact]
