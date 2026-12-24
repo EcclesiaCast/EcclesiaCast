@@ -2522,7 +2522,7 @@ push, sobre b776d4f):
 
   A 60 el navegador gastó más que en WPF; las muestras varían mucho y la causa no se encontró. Se
   repite con `ECCLESIACAST_VIDEO_DE_MEDIDA=<video>` y `EcclesiaCast.Desktop.Windows.Tests -explicit
-  only` (`WebCostTests.Video_cost`).
+  only` (`WebCostTests.Video_cost`). **La revisión lo repitió y no hay diferencia: ver más abajo.**
 - **Lo que eso obliga**, igual que en WPF: nada de Avalonia se dibuja encima del video. El logo y la
   pantalla en negro lo ocultan y lo pausan; el aviso para volver, el brillo y el desenfoque van adentro
   de la página; al apagar la salida se va enseguida, sin fundido; y LIVE, PREVIEW y multivista
@@ -2550,3 +2550,32 @@ push, sobre b776d4f):
   que quede para la salida y para las descargas, los anuncios, el sonido, el doble clic, el clic derecho
   y Esc sobre el video, Alt+F4 y Tab en la ventana de YouTube, y que musica.com conteste. Nada de eso se
   probó: las pruebas usan páginas locales y un perfil temporal.
+
+**Revisión de la 28s, lo decidido (24/12/2026, rama `claude/mac-batch-28s-review-a934c5`).**
+
+- **WPF:** la página del reproductor y la lectura de musica.com quedaron iguales al mudarlas. Lo único
+  que había cambiado era la sesión: se convertían las cookies de todos los sitios antes de elegir las de
+  YouTube y Google. Ahora se eligen primero, como antes. Si el archivo no se puede escribir entero, se
+  borra (antes quedaba por la mitad); eso se deja, porque es mejor.
+- **El video que todavía está cargando** (Avalonia): si se apaga la salida, queda callado; si se lo
+  silencia o se le cambia el volumen, el cambio llega a la página; y si el navegador se cae en ese
+  momento, el video nuevo empieza desde su principio y no desde donde iba el anterior. Al volver la
+  salida, lo que pausó el operador sigue en pausa, y nada suena debajo del logo o del negro.
+- **Mensajes:** el reproductor sólo le hace caso a su propia página, con la dirección entera; antes
+  alcanzaba con que la dirección tuviera el número del video.
+- **También:** Tab en la salida no lleva el teclado adentro del video (como en WPF), y el menú de
+  «En una ventana» se pide en el lugar del mouse también sobre el video.
+- **El consumo a 60 cuadros: no gasta el doble que WPF.** Repetido con el mismo video de 1080p a 60,
+  cinco vueltas alternadas, sin ventanas a la vista: WPF 21,2–36,3 %, Avalonia 21,2–36,5 %, el programa
+  0–3,1 % y ningún cuadro perdido. La diferencia de la 28s era la variación entre muestras. Se descartó
+  además el tipo de ventana, la forma de alojar el navegador y la ventana intermedia de Avalonia.
+  `WebCostTests.Video_cost` mide ahora en el lugar real de la salida (`WebWindowHost`).
+- **La prueba del mouse que fallaba a veces:** con la computadora muy cargada, el navegador pierde el
+  primer giro de la rueda. La prueba lo repite hasta 10 segundos. Con la carga que la hacía fallar 2 de
+  8 veces, pasó 14 de 14.
+- **Visto y sin tocar, porque WPF ya era así:** en WPF, un video que está cargando suena si se apaga la
+  salida, pierde el silencio o el volumen que se le cambie, y al volver la salida suena un instante
+  debajo del logo. En los dos: un sitio como `notyoutube.com` pasa por YouTube al elegir las cookies
+  (se compara sólo el final del nombre); si el programa se corta en plena descarga, el archivo de la
+  sesión queda en la carpeta temporal; y las ventanas nuevas que abre la de YouTube son las del
+  navegador, sin controles del programa.

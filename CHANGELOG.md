@@ -11,7 +11,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   pausa, avance, volumen, repetir, listas, y la miniatura en LIVE, PREVIEW y multivista. También está
   el botón «▶ YouTube» para buscar, entrar con la cuenta de la iglesia y agregar el video, y la
   búsqueda de letras por una frase. Si el reproductor se cierra solo, se abre otra vez donde iba el
-  video, y si el video no arranca lo dice abajo. En Mac sigue sin estar.
+  video, y si el video no arranca lo dice abajo. Si se apaga la pantalla mientras el video carga, no
+  empieza a sonar. En Mac sigue sin estar.
 - La interfaz nueva, cuando corre en Windows, ya tiene el panel «🌐 Web» y las «🖼 Imágenes» de
   Google, como la de siempre: abrir una página, moverse adentro con el mouse, la rueda y el teclado,
   proyectar una foto o la página en vivo con el puntero, y guardarla en medios. Si el navegador se
