@@ -1103,22 +1103,14 @@ public sealed partial class MainViewModel
             import.Cancel();
     }
 
-    /// <summary>
-    /// Brings in a PDF or a PowerPoint deck as one background per page, in
-    /// order. The pages are ordinary images from then on: they go in the
-    /// playlist, take a theme's text over them, and need nothing installed to
-    /// show — which is the point of rendering them now rather than on Sunday.
-    /// </summary>
+    private void EndDeckImport(CancellationTokenSource import)
+    {
+        _deckImports.Remove(import);
+        IsConvertingDeck = _deckImports.Count > 0;
+    }
+
     private async Task ImportDocumentsAsync(IReadOnlyList<string> paths)
     {
-        var currentTab = SelectedMediaTab;
-        var pagesAdded = 0;
-        string? failure = null;
-        string? presentationToOpen = null;
-        string? lastTab = null;
-        int? sameForAll = null;
-        var canceled = false;
-
         // A deck takes PowerPoint a while: while it does, «Cancelar» is offered.
         using var cancel = new CancellationTokenSource();
         if (paths.Any(p => Path.GetExtension(p).ToLowerInvariant() is ".pptx" or ".ppt"
@@ -1127,6 +1119,33 @@ public sealed partial class MainViewModel
             _deckImports.Add(cancel);
             IsConvertingDeck = true;
         }
+
+        try
+        {
+            await BringDocumentsInAsync(paths, cancel);
+        }
+        finally
+        {
+            // Also when it failed half way: the button must not stay for ever.
+            EndDeckImport(cancel);
+        }
+    }
+
+    /// <summary>
+    /// Brings in a PDF or a PowerPoint deck as one background per page, in
+    /// order. The pages are ordinary images from then on: they go in the
+    /// playlist, take a theme's text over them, and need nothing installed to
+    /// show — which is the point of rendering them now rather than on Sunday.
+    /// </summary>
+    private async Task BringDocumentsInAsync(IReadOnlyList<string> paths, CancellationTokenSource cancel)
+    {
+        var currentTab = SelectedMediaTab;
+        var pagesAdded = 0;
+        string? failure = null;
+        string? presentationToOpen = null;
+        string? lastTab = null;
+        int? sameForAll = null;
+        var canceled = false;
 
         for (var n = 0; n < paths.Count && !canceled; n++)
         {
@@ -1213,8 +1232,7 @@ public sealed partial class MainViewModel
             }
         }
 
-        _deckImports.Remove(cancel);
-        IsConvertingDeck = _deckImports.Count > 0;
+        EndDeckImport(cancel);
         if (canceled)
             failure = Textos.Medios_PowerPoint_Cancelado;
 

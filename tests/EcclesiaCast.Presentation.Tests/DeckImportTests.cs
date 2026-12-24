@@ -116,6 +116,49 @@ public sealed class DeckImportTests : IDisposable
         Assert.False(File.Exists(slow.Made));
     }
 
+    [Fact]
+    public async Task A_document_that_fails_half_way_leaves_no_folder_behind()
+    {
+        using var world = new ViewModelWorld();
+        world.Build();
+        PlatformServices.Documents = new OnePage { Fails = true };
+        Directory.CreateDirectory(PlatformServices.Paths.DataFolder);
+        var pdf = Path.Combine(PlatformServices.Paths.DataFolder, "boletin.pdf");
+        File.WriteAllText(pdf, "%PDF");
+        // From a pen drive or a mail it may be read-only, and so is its copy.
+        File.SetAttributes(pdf, FileAttributes.ReadOnly);
+        try
+        {
+            var result = await DocumentImporter.ImportAsync(pdf);
+
+            Assert.Contains("se rompió", result.Error, StringComparison.Ordinal);
+            Assert.Empty(Directory.GetDirectories(Path.Combine(PlatformServices.Paths.DataFolder, "documents")));
+        }
+        finally
+        {
+            File.SetAttributes(pdf, FileAttributes.Normal);
+        }
+    }
+
+    [Fact]
+    public async Task The_cancel_button_goes_away_when_bringing_in_a_deck_breaks()
+    {
+        using var world = new ViewModelWorld();
+        var main = world.Build(textPrompt: new BrokenPrompt());
+        PlatformServices.Documents = new OnePage();
+        PlatformServices.Decks = new QueuedDecks(new SlowDecks());
+        var shown = false;
+        main.PropertyChanged += (_, e) => shown |= e.PropertyName == nameof(main.IsConvertingDeck) && main.IsConvertingDeck;
+
+        var deck = Path.Combine(PlatformServices.Paths.DataFolder, "anuncios.pptx");
+        Directory.CreateDirectory(PlatformServices.Paths.DataFolder);
+        File.WriteAllText(deck, "x");
+
+        main.ImportMediaFiles([deck]);
+
+        await Until(() => shown && !main.IsConvertingDeck);
+    }
+
     private static async Task Until(Func<bool> done)
     {
         for (var i = 0; i < 1000 && !done(); i++)
@@ -164,8 +207,28 @@ public sealed class DeckImportTests : IDisposable
         }
     }
 
+    /// <summary>The question of where the pages go breaks.</summary>
+    private sealed class BrokenPrompt : ITextPrompt
+    {
+        public string? Ask(string title, string message, string initialValue = "") => null;
+
+        public int Choose(string title, string message, IReadOnlyList<string> options) => -1;
+
+        public (int Index, bool Repeat) ChooseAndRemember(
+            string title, string message, IReadOnlyList<string> options, string? rememberLabel) =>
+            throw new InvalidOperationException("se rompió");
+
+        public (string First, string Second)? AskTwo(
+            string title, string firstLabel, string firstValue, string secondLabel, string secondValue) => null;
+
+        public VersesRequest? AskVerses(string title, string message, VersesRequest start, bool withOptions,
+            Func<string, string?, string?> problemOf, IReadOnlyList<string>? versions = null) => null;
+    }
+
     private sealed class OnePage : IDocumentRenderer, IRenderableDocument
     {
+        public bool Fails { get; init; }
+
         public int PageCount => 1;
 
         public Task<IRenderableDocument> OpenAsync(string pdfPath) => Task.FromResult<IRenderableDocument>(this);
@@ -173,6 +236,8 @@ public sealed class DeckImportTests : IDisposable
         public Task RenderPageAsync(int index, string target, int longEdge)
         {
             File.WriteAllText(target, "png");
+            if (Fails)
+                throw new InvalidOperationException("se rompió");
             return Task.CompletedTask;
         }
     }

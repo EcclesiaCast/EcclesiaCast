@@ -112,6 +112,8 @@ public static class DocumentImporter
         catch (Exception ex)
         {
             Log.Error(ex, "No se pudo importar el documento {Path}", path);
+            // Nothing in the library points at what was half made.
+            DeleteFolder(folder);
             return new DocumentPages([], $"No se pudo leer el documento: {ex.Message}");
         }
     }
@@ -258,6 +260,9 @@ public static class DocumentImporter
     {
         try
         {
+            // The copy of a read-only document is read-only too, and would not go.
+            foreach (var file in Directory.GetFiles(folder))
+                File.SetAttributes(file, FileAttributes.Normal);
             Directory.Delete(folder, true);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
