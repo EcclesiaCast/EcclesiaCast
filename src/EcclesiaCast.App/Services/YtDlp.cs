@@ -41,10 +41,15 @@ public static partial class YtDlp
 
     /// <summary>
     /// True when ffmpeg is around. Without it yt-dlp can't join the separate
-    /// video and audio streams YouTube serves above 720p, so the download
-    /// falls back to a single lower-resolution file.
+    /// video and audio streams, and the only single file YouTube still offers
+    /// is usually 360p (measured on 24/12/2026).
     /// </summary>
     public static bool HasFfmpeg() => Find("ffmpeg.exe") is not null;
+
+    /// <summary>Downloads ffmpeg next to yt-dlp, where <see cref="Find"/> looks first.</summary>
+    public static Task InstallFfmpegAsync(
+        IProgress<(double Percent, string Message)> progress, CancellationToken cancellation) =>
+        Installer.DownloadFfmpegAsync(progress, cancellation);
 
     /// <summary>Full path to ffmpeg, or null; the light video copies use it too.</summary>
     public static string? FindFfmpeg() => Find("ffmpeg.exe");
@@ -331,7 +336,7 @@ public static partial class YtDlp
         Directory.CreateDirectory(targetFolder);
         var startedAt = DateTime.Now.AddSeconds(-2);
 
-        // Above 720p YouTube serves video and audio apart, and joining them
+        // Above 360p YouTube serves video and audio apart, and joining them
         // needs ffmpeg; without it, ask for the best single file instead.
         // H.264 first: «best» used to pick YouTube's AV1, which at 1080p comes
         // at about 1 Mb/s and looks soft on a projector (19/11: 1.1 Mb/s); its
@@ -353,8 +358,13 @@ public static partial class YtDlp
             "--print", "after_move:filepath",
             "-f", format,
             "-P", targetFolder,
-            "-o", "%(title)s [%(id)s].%(ext)s",
+            // The height goes in a video's name: with one name for every quality,
+            // yt-dlp took an old 360p copy for the 1080p download and skipped it.
+            "-o", audioOnly ? "%(title)s [%(id)s].%(ext)s" : "%(title)s (%(height)sp) [%(id)s].%(ext)s",
         };
+        // --print silences everything else, the percentage included.
+        if (!audioOnly)
+            arguments.Add("--no-quiet");
         if (!audioOnly && FindFfmpeg() is { } ffmpeg)
         {
             arguments.Add("--merge-output-format");

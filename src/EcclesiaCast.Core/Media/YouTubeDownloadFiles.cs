@@ -4,7 +4,7 @@ namespace EcclesiaCast.Core.Media;
 
 /// <summary>
 /// The files yt-dlp leaves in the downloads folder, named
-/// «Título [idDelVideo].mp4». When a video had been downloaded before (it was
+/// «Título (1080p) [idDelVideo].mp4» (without the height until 1.7.0). When a video had been downloaded before (it was
 /// taken out of the library but its file stayed), yt-dlp skips it and says
 /// nothing: the file already there is the download.
 /// </summary>
@@ -15,7 +15,7 @@ public static partial class YouTubeDownloadFiles
     /// <summary>
     /// The finished video of <paramref name="videoId"/> among <paramref name="paths"/>,
     /// or null. Half downloads (<c>.part</c>) and the separate pieces yt-dlp
-    /// joins (<c>.f137.mp4</c>) are not it.
+    /// joins (<c>.f137.mp4</c>) are not it. With several, the tallest one.
     /// </summary>
     public static string? AlreadyDownloaded(IEnumerable<string> paths, string videoId)
     {
@@ -33,7 +33,16 @@ public static partial class YouTubeDownloadFiles
                        && stem.EndsWith(tag, StringComparison.Ordinal)
                        && !Piece().IsMatch(name);
             })
+            .OrderByDescending(path => HeightOf(path, tag))
             .FirstOrDefault();
+    }
+
+    /// <summary>The 1080 of «Título (1080p) [id].mp4»; 0 in the files of before.</summary>
+    private static int HeightOf(string path, string tag)
+    {
+        var title = Path.GetFileNameWithoutExtension(path)[..^tag.Length];
+        return Height().Match(title) is { Success: true } match
+               && int.TryParse(match.Groups[1].Value, out var height) ? height : 0;
     }
 
     /// <summary>
@@ -59,4 +68,7 @@ public static partial class YouTubeDownloadFiles
     /// <summary>«… [id].f137.mp4»: one of the two halves before they are joined.</summary>
     [GeneratedRegex(@"\.f\d+\.[A-Za-z0-9]+$")]
     private static partial Regex Piece();
+
+    [GeneratedRegex(@"\((\d+)p\) $")]
+    private static partial Regex Height();
 }
