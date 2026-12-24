@@ -47,6 +47,24 @@ public sealed class BroadcastViewTests
     }
 
     [AvaloniaFact]
+    public void The_last_picture_of_a_browser_that_fell_does_not_come_back_over_the_message()
+    {
+        var web = new FakeWebBrowsers();
+        var view = new BroadcastView { Factory = web, Address = Page };
+        var window = new Window { Content = view, Width = 320, Height = 180 };
+        window.Show();
+        ScreenBenchTests.Settle();
+
+        // Drawn, and before the window has shown it the browser is gone.
+        web.Last.Draw(0xFF336699);
+        web.Last.Fail(Presentation.Platform.WebFailure.BrowserGone);
+        ScreenBenchTests.Settle();
+
+        Assert.StartsWith("No se pudo mostrar la transmisión.", view.Message);
+        window.Close();
+    }
+
+    [AvaloniaFact]
     public void Without_the_runtime_the_view_says_what_to_install()
     {
         var web = new FakeWebBrowsers { Fails = new InvalidOperationException("sin WebView2") };

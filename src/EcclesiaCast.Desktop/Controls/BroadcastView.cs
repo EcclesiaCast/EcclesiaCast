@@ -185,6 +185,11 @@ public sealed class BroadcastView : Panel
 
         Dispatcher.UIThread.Post(() =>
         {
+            // The last picture of a browser that fell in between: it would
+            // come back over the message, frozen.
+            if (_browser is null)
+                return;
+
             if (Address is not null)
             {
                 _picture.Source = _bitmap;
@@ -193,7 +198,7 @@ public sealed class BroadcastView : Panel
                 _picture.InvalidateVisual();
             }
 
-            _browser?.FrameShown();
+            _browser.FrameShown();
         }, DispatcherPriority.Render);
     }
 

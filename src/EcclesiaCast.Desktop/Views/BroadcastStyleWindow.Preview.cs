@@ -61,7 +61,9 @@ public sealed partial class BroadcastStyleWindow
     {
         try
         {
-            for (var tries = 0; tries < 100 && IsVisible; tries++)
+            // As long as the window is open: with a program at full screen a
+            // modest notebook may take more than a few seconds to start a browser.
+            for (var tries = 0; IsVisible; tries++)
             {
                 if (Preview.Browser is { } browser
                     && await browser.RunScriptAsync("typeof paint") == "\"function\"") // no se traduce
@@ -72,7 +74,7 @@ public sealed partial class BroadcastStyleWindow
                     return;
                 }
 
-                await Task.Delay(100);
+                await Task.Delay(tries < 100 ? 100 : 500);
             }
         }
         catch (Exception ex)
