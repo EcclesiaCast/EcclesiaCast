@@ -38,6 +38,13 @@ public sealed class SystemParts
 
     /// <summary>Watching for the speakers being changed, so the sound follows.</summary>
     public SoundOutputWatch? SoundOutputs { get; init; }
+
+    /// <summary>
+    /// The mark another program of this system leaves on the data folder it has
+    /// open (the WPF one), besides <see cref="EcclesiaCast.Presentation.Services.DataFolderLock"/>.
+    /// Given the folder and how long to wait; null when it is taken.
+    /// </summary>
+    public Func<string, TimeSpan, IDisposable?>? LibraryLock { get; init; }
 }
 
 /// <summary>Starts and ends the watch over the system's sound outputs.</summary>

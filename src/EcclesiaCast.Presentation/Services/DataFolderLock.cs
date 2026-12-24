@@ -14,7 +14,8 @@ namespace EcclesiaCast.Presentation.Services;
 /// The number of the process that holds it goes in a second, plain file:
 /// nobody else can read the held one (on Windows nor on a Mac, where .NET
 /// holds it with <c>flock</c>). WPF does the same with a mutex and does not
-/// use this.
+/// use this: on Windows the Avalonia program takes that mutex too
+/// (<c>SystemParts.LibraryLock</c>), so the two do not open over one library.
 /// </remarks>
 public sealed class DataFolderLock : IDisposable
 {

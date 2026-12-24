@@ -21,5 +21,6 @@ internal static class Program
             Thumbnails = paths => new WindowsThumbnailer(paths),
             ProgramVolume = new WindowsProgramVolume(),
             SoundOutputs = new SoundOutputWatch(AudioEndpointWatcher.Start, AudioEndpointWatcher.Stop),
+            LibraryLock = LibraryMutex.TryTake,
         });
 }

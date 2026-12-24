@@ -1,8 +1,6 @@
 using System.Diagnostics;
-using System.IO;
 using System.Runtime.InteropServices;
-using System.Security.Cryptography;
-using System.Text;
+using EcclesiaCast.Platform.Windows;
 
 namespace EcclesiaCast.App.Services;
 
@@ -24,10 +22,8 @@ internal static class SingleInstance
     /// </summary>
     public static bool TryAcquire(string dataDir, TimeSpan wait)
     {
-        var hash = Convert.ToHexString(
-            SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(dataDir).ToLowerInvariant())))[..12];
-
-        _mutex = new Mutex(initiallyOwned: false, $"Local\\EcclesiaCast-{hash}");
+        // The Avalonia program looks for the same name (LibraryMutex.TryTake).
+        _mutex = new Mutex(initiallyOwned: false, LibraryMutex.NameOf(dataDir));
         try
         {
             return _mutex.WaitOne(wait);

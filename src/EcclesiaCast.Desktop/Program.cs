@@ -25,8 +25,8 @@ public static class Program
         // One copy per library, before the log and the library are touched
         // (plan, section 13). A second one brings the first to the front and
         // goes; if it cannot, it says where the first one is.
-        using var folderLock = DataFolderLock.TryTake(paths.DataFolder, TimeSpan.FromSeconds(1.5), Environment.ProcessId);
-        if (folderLock is null)
+        using var library = TakeLibrary(paths.DataFolder, parts, TimeSpan.FromSeconds(1.5));
+        if (library is null)
         {
             if (DataFolderLock.Owner(paths.DataFolder) is { } first && EcclesiaCast.Platform.Mac.MacOtherCopy.BringToFront(first))
                 return 0;
@@ -80,6 +80,29 @@ public static class Program
         {
             Log.Information("EcclesiaCast se cierra");
             Log.CloseAndFlush();
+        }
+    }
+
+    /// <summary>The data folder for this copy alone, or null when another one, of either interface, has it.</summary>
+    internal static IDisposable? TakeLibrary(string dataFolder, SystemParts parts, TimeSpan wait)
+    {
+        IDisposable? mark = null;
+        if (parts.LibraryLock is { } take && (mark = take(dataFolder, wait)) is null)
+            return null;
+
+        if (DataFolderLock.TryTake(dataFolder, wait, Environment.ProcessId) is { } folder)
+            return new TakenLibrary(folder, mark);
+
+        mark?.Dispose();
+        return null;
+    }
+
+    private sealed class TakenLibrary(DataFolderLock folder, IDisposable? mark) : IDisposable
+    {
+        public void Dispose()
+        {
+            folder.Dispose();
+            mark?.Dispose();
         }
     }
 
