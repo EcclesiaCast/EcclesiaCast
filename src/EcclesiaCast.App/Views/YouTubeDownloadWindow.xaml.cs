@@ -9,8 +9,12 @@ public partial class YouTubeDownloadWindow : Window
 {
     private readonly string _videoId;
     private readonly string _name;
-    private readonly CancellationTokenSource _cancellation = new();
+    private CancellationTokenSource _cancellation = new();
     private bool _finished;
+    private bool _closed;
+
+    /// <summary>«Activar 1080p» was pressed: the download stops and starts over with ffmpeg.</summary>
+    private bool _fullHdRequested;
 
     public YouTubeDownloadWindow(string videoId, string name)
     {
@@ -20,16 +24,24 @@ public partial class YouTubeDownloadWindow : Window
 
         TitleText.Text = $"Descargando «{name}»";
         Progress.IsIndeterminate = true;
-        QualityText.Text = YtDlp.HasFfmpeg()
-            ? "Se baja la mejor calidad hasta 1080p."
-            : "Sin ffmpeg instalado se baja la mejor calidad en un solo archivo "
-            + "(por lo general 720p). Instalando ffmpeg se llega a 1080p.";
+        ShowQuality();
 
         Loaded += async (_, _) => await RunAsync();
     }
 
     /// <summary>The downloaded file, or null if it failed or was cancelled.</summary>
     public string? DownloadedPath { get; private set; }
+
+    private void ShowQuality()
+    {
+        var fullHd = YtDlp.HasFfmpeg();
+        QualityText.Text = fullHd
+            ? "Se baja la mejor calidad hasta 1080p."
+            : "Este video se baja en calidad normal (por lo general 720p). Con «Activar 1080p» "
+            + "el programa baja solo lo que falta (unos 110 MB, una única vez) y el video "
+            + "empieza de nuevo en la mejor calidad.";
+        FullHdButton.Visibility = fullHd ? Visibility.Collapsed : Visibility.Visible;
+    }
 
     private async Task RunAsync()
     {
@@ -49,8 +61,19 @@ public partial class YouTubeDownloadWindow : Window
 
         try
         {
-            DownloadedPath = await YtDlp.DownloadAsync(
-                _videoId, YtDlp.DownloadsFolder, progress, _cancellation.Token);
+            try
+            {
+                DownloadedPath = await YtDlp.DownloadAsync(
+                    _videoId, YtDlp.DownloadsFolder, progress, _cancellation.Token);
+            }
+            catch (OperationCanceledException) when (_fullHdRequested && !_closed)
+            {
+                _cancellation.Dispose();
+                _cancellation = new CancellationTokenSource();
+                await InstallFullHdAsync(progress);
+                DownloadedPath = await YtDlp.DownloadAsync(
+                    _videoId, YtDlp.DownloadsFolder, progress, _cancellation.Token);
+            }
 
             if (DownloadedPath is null)
             {
@@ -79,10 +102,40 @@ public partial class YouTubeDownloadWindow : Window
         }
     }
 
+    /// <summary>
+    /// Brings ffmpeg in. If it can't, the video is still downloaded, in the
+    /// normal quality, and the text says so.
+    /// </summary>
+    private async Task InstallFullHdAsync(IProgress<(double Percent, string Message)> progress)
+    {
+        QualityText.Text = "Se baja una única vez; después el video sigue solo, hasta 1080p.";
+        try
+        {
+            await YtDlp.InstallFfmpegAsync(progress, _cancellation.Token);
+            ShowQuality();
+        }
+        catch (ToolDownloadException ex)
+        {
+            Log.Warning(ex, "No se pudo instalar ffmpeg");
+            QualityText.Text = ex.Message
+                + "\nMientras tanto, este video se baja en calidad normal (por lo general 720p).";
+        }
+    }
+
+    private void FullHd_Click(object sender, RoutedEventArgs e)
+    {
+        FullHdButton.Visibility = Visibility.Collapsed;
+        StatusText.Text = "Activando 1080p…";
+        Progress.IsIndeterminate = true;
+        _fullHdRequested = true;
+        _cancellation.Cancel();
+    }
+
     /// <summary>Leaves the window open with the message; the button now closes it.</summary>
     private void Finish(bool success)
     {
         _finished = true;
+        FullHdButton.Visibility = Visibility.Collapsed;
         Progress.IsIndeterminate = false;
         CloseButton.Content = "Cerrar";
         if (success)
@@ -99,6 +152,7 @@ public partial class YouTubeDownloadWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        _closed = true;
         _cancellation.Cancel();
         _cancellation.Dispose();
         base.OnClosed(e);

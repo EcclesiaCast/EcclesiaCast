@@ -46,6 +46,11 @@ public static partial class YtDlp
     /// </summary>
     public static bool HasFfmpeg() => Find("ffmpeg.exe") is not null;
 
+    /// <summary>Downloads ffmpeg next to yt-dlp, where <see cref="Find"/> looks first.</summary>
+    public static Task InstallFfmpegAsync(
+        IProgress<(double Percent, string Message)> progress, CancellationToken cancellation) =>
+        Installer.DownloadFfmpegAsync(progress, cancellation);
+
     /// <summary>Full path to ffmpeg, or null; the light video copies use it too.</summary>
     public static string? FindFfmpeg() => Find("ffmpeg.exe");
 

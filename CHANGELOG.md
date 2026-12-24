@@ -16,6 +16,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan.
   - Llevan imagen (no video). Si ya tenías estilos propios, los nuevos se agregan a tu lista.
 
+- **Videos de YouTube en 1080p con un botón.** Si falta ffmpeg, la ventana de la descarga muestra
+  «Activar 1080p»: el programa lo baja solo (unos 110 MB, una única vez) y empieza el video de nuevo en
+  la mejor calidad. También sirve para las copias livianas y los GIF animados. Si no se puede bajar, el
+  video sigue en calidad normal.
+
 ### Cambiado
 
 - **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
