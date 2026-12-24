@@ -2,7 +2,6 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using EcclesiaCast.App.Platform;
-using EcclesiaCast.App.Services.Listening;
 using EcclesiaCast.App.Services;
 using EcclesiaCast.Presentation.ViewModels;
 using EcclesiaCast.Core.Abstractions;

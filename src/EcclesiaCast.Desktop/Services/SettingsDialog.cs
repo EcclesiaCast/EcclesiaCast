@@ -13,7 +13,7 @@ namespace EcclesiaCast.Desktop.Services;
 /// </summary>
 public sealed class SettingsDialog(
     MainViewModel main, IPlatformInfo platform, ISettingsStore settings, UiModeChoice uiMode, IColorPicker colors,
-    MenuDialogs menus)
+    MenuDialogs menus, ListeningDialog listening)
 {
     /// <summary>The one that is open, or null.</summary>
     internal SettingsWindow? Window { get; private set; }
@@ -29,7 +29,7 @@ public sealed class SettingsDialog(
         }
 
         var owner = Modal.Owner;
-        var window = new SettingsWindow(new SettingsViewModel(main, platform, settings), uiMode, colors, menus)
+        var window = new SettingsWindow(new SettingsViewModel(main, platform, settings), uiMode, colors, menus, listening.Show)
         {
             WindowStartupLocation =
                 owner is null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner,

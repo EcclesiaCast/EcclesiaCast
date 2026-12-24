@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <!-- «Seguir la canción». Whoever publishes names the native runtimes too. -->
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
   </ItemGroup>
 
 </Project>

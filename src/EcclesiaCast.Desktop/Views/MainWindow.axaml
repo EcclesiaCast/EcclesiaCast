@@ -987,6 +987,22 @@
                 <Button Name="CancelDeckButton" DockPanel.Dock="Right" Content="{t:T Medios.PowerPoint.Cancelar}"
                         Theme="{StaticResource DarkButton}" FontSize="11" Padding="10,3" Margin="6,4"
                         Command="{Binding CancelDeckCommand}" IsVisible="{Binding IsConvertingDeck}"/>
+                <!-- Seguir la canción (beta): mientras escucha, se ve acá qué está haciendo -->
+                <Button Name="ListeningButton" DockPanel.Dock="Right" Theme="{StaticResource DarkButton}"
+                        Margin="4,4,6,4" Padding="8,2" VerticalAlignment="Center" Click="Listening_Click"
+                        ToolTip.Tip="{t:T SeguirCancion.Escuchando.Ayuda}">
+                    <Button.IsVisible>
+                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                            <Binding Path="HasFollowSong"/>
+                            <Binding Path="IsListening"/>
+                        </MultiBinding>
+                    </Button.IsVisible>
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="8" Height="8" Fill="#6FBF8F" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding ListenStatus}" FontSize="12" MaxWidth="460"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Button>
                 <TextBlock Name="StatusLine"
                            Text="{Binding StatusText}"
                            FontSize="12" Foreground="{StaticResource MutedBrush}"

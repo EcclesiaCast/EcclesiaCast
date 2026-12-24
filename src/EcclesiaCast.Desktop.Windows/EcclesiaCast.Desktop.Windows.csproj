@@ -31,6 +31,9 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4078.44" />
     <!-- Desktop's own package copies LibVLC next to Desktop only. -->
     <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.23.1" />
+    <!-- The speech recogniser of «Seguir la canción», as the WPF program. -->
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.1" />
   </ItemGroup>
 
   <Import Project="WebView2CoreOnly.targets" />

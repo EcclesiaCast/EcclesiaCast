@@ -229,6 +229,7 @@ public sealed class AvaloniaPlatformInfo(SystemParts? parts = null) : IPlatformI
         Feature.PowerPoint => parts?.Decks is not null,
         Feature.NowPlaying => parts?.NowPlaying is not null,
         Feature.WindowCapture => parts?.WindowCapture is not null,
+        Feature.FollowSong => parts?.Listening is not null,
         Feature.PreviewBeforeProject or Feature.StreamBoxes or Feature.FloatingOutput
             or Feature.SpellCheck => true,
         _ => false,

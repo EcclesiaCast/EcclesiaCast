@@ -1,5 +1,6 @@
 using EcclesiaCast.Desktop.Windows.Web;
 using EcclesiaCast.Platform.Windows;
+using EcclesiaCast.Platform.Windows.Listening;
 
 namespace EcclesiaCast.Desktop.Windows;
 
@@ -15,5 +16,7 @@ internal static class Program
             Decks = new PowerPointConverter(),
             NowPlaying = new WindowsNowPlaying(),
             WindowCapture = () => new WindowsWindowCapture(),
+            Listening = new SongListening(
+                new WindowsSoundInput(), new SpeechEarModel(), dispatcher => new SongListener(dispatcher)),
         });
 }

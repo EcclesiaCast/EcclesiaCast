@@ -1,11 +1,12 @@
 using System.IO;
 using System.Text;
+using EcclesiaCast.Presentation.Platform;
 using Serilog;
 using Whisper.net;
 using Whisper.net.Ggml;
 using Whisper.net.LibraryLoader;
 
-namespace EcclesiaCast.App.Services.Listening;
+namespace EcclesiaCast.Platform.Windows.Listening;
 
 /// <summary>
 /// The speech recogniser (Whisper, running on this PC: nothing is sent

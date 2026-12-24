@@ -115,6 +115,11 @@ oficial de cada una y las guarda junto a tu biblioteca.
   <https://www.nuget.org/packages/Microsoft.Web.WebView2>
 - **NAudio.Wasapi 2.2.1** (con NAudio.Core), para los dispositivos de sonido y
   el volumen del programa. © Mark Heath. MIT. <https://github.com/naudio/NAudio>
+- **Whisper.net 1.9.1** (con `Whisper.net.Runtime` y `Whisper.net.Runtime.Vulkan`),
+  para «Seguir la canción»: reconoce la voz sin internet. © Sandro Hanea. MIT.
+  Adentro va **whisper.cpp** con ggml, © The ggml authors, MIT.
+  <https://github.com/sandrohanea/whisper.net>. El modelo de voz (Whisper, de
+  OpenAI, MIT) no va en el instalador: se baja cuando se usa la función.
 - **C#/WinRT** (`WinRT.Runtime`). © Microsoft Corporation. MIT. Código:
   <https://github.com/microsoft/CsWinRT>
 - **Microsoft.Windows.SDK.NET**, las llamadas a Windows desde .NET. © Microsoft

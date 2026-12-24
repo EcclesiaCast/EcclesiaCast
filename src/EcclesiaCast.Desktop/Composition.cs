@@ -200,6 +200,7 @@ public static class Composition
                 if (Avalonia.Application.Current is { } app)
                     Styles.EcclesiaCastTheme.ShowHints(app, !advanced);
             }));
+        services.AddSingleton<ListeningDialog>();
         services.AddSingleton<SettingsDialog>();
         services.AddSingleton<MultiviewDialog>();
         // What the operator's menu opens by itself (Ajustes, Pixabay, Acerca de…).
@@ -277,9 +278,11 @@ public static class Composition
 
         // Functions the Avalonia program never offers (IPlatformInfo says
         // so): answered without a notice.
-        services.AddSingleton(_ => NotOnMacYet.Silent<ISoundInput>());
-        services.AddSingleton(_ => NotOnMacYet.Silent<ISpeechEar>());
-        services.AddSingleton<Func<ISongListener>>(_ => NotOnMacYet.Silent<ISongListener>);
+        services.AddSingleton(_ => platform.Parts.Listening?.Inputs ?? NotOnMacYet.Silent<ISoundInput>());
+        services.AddSingleton(_ => platform.Parts.Listening?.Ear ?? NotOnMacYet.Silent<ISpeechEar>());
+        services.AddSingleton<Func<ISongListener>>(_ => platform.Parts.Listening is { } listening
+            ? () => listening.NewListener(dispatcher)
+            : NotOnMacYet.Silent<ISongListener>);
         services.AddSingleton<Func<IWindowCapture>>(provider => platform.Parts.WindowCapture is { } newCapture
             ? () =>
             {

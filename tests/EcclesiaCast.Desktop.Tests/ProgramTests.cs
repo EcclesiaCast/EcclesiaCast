@@ -264,7 +264,8 @@ public sealed class ProgramTests
         private readonly INotices? _noticesBefore = PlatformServices.Notices;
 
         /// <param name="parts">What the project of the system adds; nothing, as on a Mac.</param>
-        public TestProgram(SystemParts? parts = null)
+        /// <param name="data">Puts files in the data folder before the program reads it.</param>
+        public TestProgram(SystemParts? parts = null, Action<string>? data = null)
         {
             Environment.SetEnvironmentVariable(Variable, _root);
             Screens.Set(Mac, Projector);
@@ -275,6 +276,7 @@ public sealed class ProgramTests
             };
 
             var dbPath = Composition.PrepareLibrary(platform.Paths.DataFolder);
+            data?.Invoke(platform.Paths.DataFolder);
             Services = Composition.Build(platform, dbPath);
             Composition.Start(Services);
         }

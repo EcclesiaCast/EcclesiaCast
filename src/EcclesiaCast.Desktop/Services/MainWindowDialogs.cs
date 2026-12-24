@@ -21,6 +21,9 @@ public interface IMainWindowDialogs
     /// <summary>Ver → «Multivista…» and the ⧉ of the box: not modal, and only one.</summary>
     void ShowMultiview();
 
+    /// <summary>Proyección → «Seguir la canción…»: not modal, and only one.</summary>
+    void ShowListening();
+
     /// <summary>Ayuda → «Acerca de EcclesiaCast».</summary>
     void ShowAbout();
 
@@ -56,9 +59,12 @@ public sealed class MainWindowDialogs(
     MenuDialogs menus,
     FeedbackDialogs feedback,
     IShell shell,
-    MultiviewDialog multiview) : IMainWindowDialogs
+    MultiviewDialog multiview,
+    ListeningDialog listening) : IMainWindowDialogs
 {
     public void ShowSettings() => settings.Show();
+
+    public void ShowListening() => listening.Show();
 
     public void ShowMultiview() => multiview.Show();
 

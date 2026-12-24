@@ -3386,4 +3386,55 @@
   <data name="Medios.Ventana.SinSelector" xml:space="preserve">
     <value>[Ñõ šë püđõ ãƀŕïŕ ëľ šëľëçţõŕ đë vëñţãñãš đë Ŵïñđõŵš. ~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="SeguirCancion.Titulo" xml:space="preserve">
+    <value>[Šëĝüïŕ ľã çãñçïóñ (ƀëţã) ~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Explicacion" xml:space="preserve">
+    <value>[Ëľ pŕõĝŕãmã ëšçüçĥã ľõ qüë ëñţŕã põŕ ëľ mïçŕófõñõ õ ľã ëñţŕãđã đë ľíñëã ý šïĝüë ľã çãñçïóñ qüë ëšţá ãƀïëŕţã. Ëšţá ëñ pŕüëƀã: füñçïõñã mëjõŕ çõñ çãñçïõñëš ľëñţãš ý võçëš çľãŕãš, ý võš šïëmpŕë mãñđáš çõñ ľãš fľëçĥãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Bajar" xml:space="preserve">
+    <value>[Ɓãjãŕ ëľ ŕëçõñõçëđõŕ đë võž ~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.CancelarDescarga" xml:space="preserve">
+    <value>[Çãñçëľãŕ ľã đëšçãŕĝã ~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.DeDonde" xml:space="preserve">
+    <value>[Đë đóñđë ëšçüçĥã ~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.BuscarEntradas" xml:space="preserve">
+    <value>[Võľvëŕ ã ƀüšçãŕ ľãš ëñţŕãđãš ~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Barra" xml:space="preserve">
+    <value>[Çõñ ëľ pŕõĝŕãmã ëšçüçĥãñđõ, ľã ƀãŕŕã ţïëñë qüë mõvëŕšë çõñ ľã múšïçã. «Ľõ qüë šüëñã ëñ ëšţã PÇ» šïŕvë pãŕã pŕõƀãŕ ëñ çãšã çõñ üñã ĝŕãƀãçïóñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.QueHace" xml:space="preserve">
+    <value>[Qüé ĥãçë çõñ ľõ qüë ëšçüçĥã ~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Sugerir" xml:space="preserve">
+    <value>[Šóľõ šüĝëŕïŕ: mãŕçã ľã đïãpõšïţïvã qüë šïĝüë ý võš ãpŕëţáš Ëñţëŕ ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Seguir" xml:space="preserve">
+    <value>[Šëĝüïŕ: põñë ľã đïãpõšïţïvã çüãñđõ ëšçüçĥã qüë ľã ëšţáñ çãñţãñđõ ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Adelantarse" xml:space="preserve">
+    <value>[Ãđëľãñţãŕšë: pãšã ã ľã qüë šïĝüë çüãñđõ ľã ãçţüãľ ëšţá ţëŕmïñãñđõ ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.PasarCuandoFalten" xml:space="preserve">
+    <value>[Pãšãŕ çüãñđõ fãľţëñ ~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Palabras" xml:space="preserve">
+    <value>[pãľãƀŕãš đë ľã đïãpõšïţïvã ~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Palabras.Ayuda" xml:space="preserve">
+    <value>[Pãŕã šüĝëŕïŕ ý ãđëľãñţãŕšë. Máš pãľãƀŕãš = pãšã ãñţëš. Çõñ 2 ľã đïãpõšïţïvã šüëľë ľľëĝãŕ jüšţõ ãñţëš đë qüë ľã çãñţëñ; šï ľľëĝã ţãŕđë, šüƀïľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Cerrar" xml:space="preserve">
+    <value>[Çëŕŕãŕ ~~]</value>
+  </data>
+  <data name="SeguirCancion.Cerrar.Ayuda" xml:space="preserve">
+    <value>[Ľã vëñţãñã šë çïëŕŕã; šï ëšţá ëšçüçĥãñđõ, šïĝüë ëšçüçĥãñđõ ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Escuchando.Ayuda" xml:space="preserve">
+    <value>[Šëĝüïŕ ľã çãñçïóñ põŕ ľõ qüë šë ëšçüçĥã (ƀëţã). Çľïç pãŕã ãƀŕïŕ šüš õpçïõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

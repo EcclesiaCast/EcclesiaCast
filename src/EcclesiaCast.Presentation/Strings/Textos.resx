@@ -4002,4 +4002,72 @@ Tocá ⟳ para abrirlo otra vez.</value>
     <value>No se pudo abrir el selector de ventanas de Windows.</value>
     <comment>Status bar: the picker of Windows failed.</comment>
   </data>
+  <data name="SeguirCancion.Titulo" xml:space="preserve">
+    <value>Seguir la canción (beta)</value>
+    <comment>Title of the window of listening.</comment>
+  </data>
+  <data name="SeguirCancion.Explicacion" xml:space="preserve">
+    <value>El programa escucha lo que entra por el micrófono o la entrada de línea y sigue la canción que está abierta. Está en prueba: funciona mejor con canciones lentas y voces claras, y vos siempre mandás con las flechas.</value>
+    <comment>Top of that window.</comment>
+  </data>
+  <data name="SeguirCancion.Bajar" xml:space="preserve">
+    <value>Bajar el reconocedor de voz</value>
+    <comment>Button: download the speech model.</comment>
+  </data>
+  <data name="SeguirCancion.CancelarDescarga" xml:space="preserve">
+    <value>Cancelar la descarga</value>
+    <comment>The same button while downloading.</comment>
+  </data>
+  <data name="SeguirCancion.DeDonde" xml:space="preserve">
+    <value>De dónde escucha</value>
+    <comment>Label of the list of sound inputs.</comment>
+  </data>
+  <data name="SeguirCancion.BuscarEntradas" xml:space="preserve">
+    <value>Volver a buscar las entradas</value>
+    <comment>Tooltip of the refresh button.</comment>
+  </data>
+  <data name="SeguirCancion.Barra" xml:space="preserve">
+    <value>Con el programa escuchando, la barra tiene que moverse con la música. «Lo que suena en esta PC» sirve para probar en casa con una grabación.</value>
+    <comment>Under the level bar.</comment>
+  </data>
+  <data name="SeguirCancion.QueHace" xml:space="preserve">
+    <value>Qué hace con lo que escucha</value>
+    <comment>Label of the three ways.</comment>
+  </data>
+  <data name="SeguirCancion.Sugerir" xml:space="preserve">
+    <value>Sólo sugerir: marca la diapositiva que sigue y vos apretás Enter</value>
+    <comment>First way.</comment>
+  </data>
+  <data name="SeguirCancion.Seguir" xml:space="preserve">
+    <value>Seguir: pone la diapositiva cuando escucha que la están cantando</value>
+    <comment>Second way.</comment>
+  </data>
+  <data name="SeguirCancion.Adelantarse" xml:space="preserve">
+    <value>Adelantarse: pasa a la que sigue cuando la actual está terminando</value>
+    <comment>Third way.</comment>
+  </data>
+  <data name="SeguirCancion.PasarCuandoFalten" xml:space="preserve">
+    <value>Pasar cuando falten</value>
+    <comment>Before the number of words.</comment>
+  </data>
+  <data name="SeguirCancion.Palabras" xml:space="preserve">
+    <value>palabras de la diapositiva</value>
+    <comment>After the number of words.</comment>
+  </data>
+  <data name="SeguirCancion.Palabras.Ayuda" xml:space="preserve">
+    <value>Para sugerir y adelantarse. Más palabras = pasa antes. Con 2 la diapositiva suele llegar justo antes de que la canten; si llega tarde, subilo.</value>
+    <comment>Tooltip of the number.</comment>
+  </data>
+  <data name="SeguirCancion.Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+    <comment>Button: close the window.</comment>
+  </data>
+  <data name="SeguirCancion.Cerrar.Ayuda" xml:space="preserve">
+    <value>La ventana se cierra; si está escuchando, sigue escuchando</value>
+    <comment>Tooltip of the close button.</comment>
+  </data>
+  <data name="SeguirCancion.Escuchando.Ayuda" xml:space="preserve">
+    <value>Seguir la canción por lo que se escucha (beta). Clic para abrir sus opciones.</value>
+    <comment>Tooltip of the button of the status bar while listening.</comment>
+  </data>
 </root>

@@ -1,8 +1,9 @@
 using System.Diagnostics;
 using EcclesiaCast.Core.Listening;
+using EcclesiaCast.Presentation.Platform;
 using Serilog;
 
-namespace EcclesiaCast.App.Services.Listening;
+namespace EcclesiaCast.Platform.Windows.Listening;
 
 /// <summary>
 /// Keeps listening while it is on: as soon as the recogniser is free it hands

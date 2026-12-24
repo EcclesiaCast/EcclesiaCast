@@ -30,6 +30,8 @@ public sealed partial class MainWindowTests
 
         public void ShowMultiview() => Asked.Add("Multivista");
 
+        public void ShowListening() => Asked.Add("Seguir la canción");
+
         public void ShowAbout() => Asked.Add("Acerca de");
 
         public void ShowMissingOnMac() => Asked.Add("Qué falta");

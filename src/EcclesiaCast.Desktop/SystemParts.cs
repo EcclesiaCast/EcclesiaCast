@@ -26,4 +26,11 @@ public sealed class SystemParts
 
     /// <summary>Makes the capture of another program's window, when first needed.</summary>
     public Func<Services.IWindowFrames>? WindowCapture { get; init; }
+
+    /// <summary>What «Seguir la canción» listens with.</summary>
+    public SongListening? Listening { get; init; }
 }
+
+/// <summary>The sound inputs, the speech recogniser's model and what listens with it.</summary>
+public sealed record SongListening(
+    ISoundInput Inputs, ISpeechEar Ear, Func<IUiDispatcher, ISongListener> NewListener);

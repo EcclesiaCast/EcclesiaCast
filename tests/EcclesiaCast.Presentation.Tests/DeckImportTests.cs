@@ -87,9 +87,10 @@ public sealed class DeckImportTests : IDisposable
         await slow.Started.Task.WaitAsync(TimeSpan.FromSeconds(10));
         Assert.True(main.IsConvertingDeck);
         main.CancelDeckCommand.Execute(null);
-        await Until(() => !main.IsConvertingDeck);
+        // The notice comes last: after the mark is off and the media are read again.
+        await Until(() => main.StatusText == Textos.Medios_PowerPoint_Cancelado);
 
-        Assert.Equal(Textos.Medios_PowerPoint_Cancelado, main.StatusText);
+        Assert.False(main.IsConvertingDeck);
         Assert.Equal(tabs, main.MediaTabs.Count);
         slow.Let.Set();
         await Until(() => slow.Made is { } made && !File.Exists(made));

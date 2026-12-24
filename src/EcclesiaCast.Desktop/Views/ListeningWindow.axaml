@@ -1,0 +1,99 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:p="using:EcclesiaCast.Presentation.Platform"
+        x:Class="EcclesiaCast.Desktop.Views.ListeningWindow"
+        x:DataType="vm:MainViewModel"
+        Title="{t:T SeguirCancion.Titulo}"
+        Width="470" SizeToContent="Height" CanResize="False"
+        ShowInTaskbar="False">
+    <Window.Styles>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="Margin" Value="0,14,0,4"/>
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource FaintBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,4,0,0"/>
+        </Style>
+        <Style Selector="RadioButton">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+    </Window.Styles>
+
+    <StackPanel Margin="20">
+        <TextBlock Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap"
+                   Text="{t:T SeguirCancion.Explicacion}"/>
+
+        <!-- El reconocedor de voz se baja una sola vez -->
+        <Border Name="ModelBox" Margin="0,14,0,0" Padding="12" CornerRadius="6"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                IsVisible="{Binding NeedsListenModel}">
+            <StackPanel>
+                <TextBlock Text="{Binding ListenModelText}" Foreground="White" FontSize="12" TextWrapping="Wrap"/>
+                <Button Name="DownloadButton" Margin="0,10,0,0" HorizontalAlignment="Left" Padding="14,6"
+                        Theme="{StaticResource AccentButton}" Command="{Binding DownloadListenModelCommand}">
+                    <Panel>
+                        <TextBlock Text="{t:T SeguirCancion.Bajar}" IsVisible="{Binding !IsDownloadingListenModel}"/>
+                        <TextBlock Text="{t:T SeguirCancion.CancelarDescarga}" IsVisible="{Binding IsDownloadingListenModel}"/>
+                    </Panel>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Classes="label" Text="{t:T SeguirCancion.DeDonde}"/>
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Content="↻" Padding="9,3" Margin="6,0,0,0"
+                    Theme="{StaticResource DarkButton}" Command="{Binding RefreshListenDevicesCommand}"
+                    ToolTip.Tip="{t:T SeguirCancion.BuscarEntradas}"/>
+            <ComboBox Name="DeviceBox" ItemsSource="{Binding ListenDevices}" SelectedItem="{Binding SelectedListenDevice}"
+                      DisplayMemberBinding="{Binding Name, DataType={x:Type p:SoundInputDevice}}"
+                      HorizontalAlignment="Stretch" FontSize="12"/>
+        </DockPanel>
+        <!-- Nivel de la entrada -->
+        <ProgressBar Name="LevelBar" Minimum="0" Maximum="100" Value="{Binding ListenLevel}"
+                     Height="8" MinHeight="8" MinWidth="0" Margin="0,8,0,0" CornerRadius="4"
+                     Background="{StaticResource SurfaceAltBrush}" Foreground="#6FBF8F"/>
+        <TextBlock Classes="hint" Text="{t:T SeguirCancion.Barra}"/>
+
+        <TextBlock Classes="label" Text="{t:T SeguirCancion.QueHace}"/>
+        <RadioButton Name="SuggestRadio" GroupName="ListenMode" Content="{t:T SeguirCancion.Sugerir}"/>
+        <RadioButton Name="FollowRadio" GroupName="ListenMode" Content="{t:T SeguirCancion.Seguir}"/>
+        <RadioButton Name="AnticipateRadio" GroupName="ListenMode" Content="{t:T SeguirCancion.Adelantarse}"/>
+
+        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+            <TextBlock Text="{t:T SeguirCancion.PasarCuandoFalten}" Foreground="White" FontSize="12"
+                       VerticalAlignment="Center"/>
+            <controls:NumericField Name="LeadField" Minimum="0" Maximum="12" Step="1" Margin="8,0"
+                                   Value="{Binding ListenLeadWords, Mode=TwoWay}"
+                                   ToolTip.Tip="{t:T SeguirCancion.Palabras.Ayuda}"/>
+            <TextBlock Text="{t:T SeguirCancion.Palabras}" Foreground="White" FontSize="12"
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <Border Margin="0,16,0,0" Padding="12" CornerRadius="6"
+                Background="#0B0D12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Name="ListenStatusText" Text="{Binding ListenStatus}"
+                           Foreground="{StaticResource AccentSoftBrush}" FontSize="13" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding ListenHeard}" Foreground="{StaticResource MutedBrush}"
+                           FontSize="12" FontStyle="Italic" TextWrapping="Wrap" Margin="0,6,0,0" MinHeight="34"/>
+            </StackPanel>
+        </Border>
+
+        <DockPanel Margin="0,16,0,0">
+            <Button DockPanel.Dock="Right" Content="{t:T SeguirCancion.Cerrar}" Theme="{StaticResource DarkButton}"
+                    Padding="18,8" IsCancel="True" Click="Close_Click"
+                    ToolTip.Tip="{t:T SeguirCancion.Cerrar.Ayuda}"/>
+            <Button Name="ToggleButton" Content="{Binding ListenButtonText}" Theme="{StaticResource AccentButton}"
+                    HorizontalAlignment="Left" Padding="18,8" Command="{Binding ToggleListeningCommand}"/>
+        </DockPanel>
+    </StackPanel>
+</Window>

@@ -35,6 +35,9 @@ public sealed partial class MainWindow
     /// <summary>«🎞 Fondos» of the media bar: the same window as the menu's «Buscar fondos en Pixabay».</summary>
     private void Pixabay_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => OnMenuRow(MenuRequest.Pixabay);
 
+    private void Listening_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) =>
+        _dialogs?.ShowListening();
+
     private void OnMultiviewRequested(object? sender, EventArgs e) => _dialogs?.ShowMultiview();
 
     private void OnMenuRow(MenuRequest request)
@@ -82,9 +85,9 @@ public sealed partial class MainWindow
                     _dialogs?.OpenUrl(AppInfo.DonateUrl);
                 break;
 
-            // «Seguir la canción» is only offered where it can listen
-            // (IsListeningAvailable), and the Mac has no ear yet: nothing to open.
+            // Only offered where it can listen (HasFollowSong).
             case MenuRequest.Listening:
+                _dialogs?.ShowListening();
                 break;
             case MenuRequest.WelcomeTour:
                 StartWelcomeTour();
