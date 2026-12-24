@@ -116,6 +116,9 @@ public sealed partial class MainWindow : Window
             ToolTip.SetTip(TabMusic, MusicTabTipWithoutPlayer);
     }
 
+    /// <summary>What other programs play, at the end of the Música tab (only where the system gives it).</summary>
+    public void AttachNowPlaying(INowPlaying? player) => MusicBody.AttachNowPlaying(player);
+
     /// <summary>The menu up in the system's bar, on a Mac; null on Windows, where the window has its own.</summary>
     public MacMenuBar? MacMenu { get; }
 

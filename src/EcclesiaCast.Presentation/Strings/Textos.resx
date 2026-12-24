@@ -3882,4 +3882,52 @@ Tocá ⟳ para abrirlo otra vez.</value>
     <value>Se canceló: la presentación no se agregó.</value>
     <comment>Status bar, after cancelling a PowerPoint being brought in.</comment>
   </data>
+  <data name="Musica.Sonando.Titulo" xml:space="preserve">
+    <value>SPOTIFY U OTRO REPRODUCTOR</value>
+    <comment>Música tab (Windows): title of what other programs are playing. In capitals, like the other titles of the panel.</comment>
+  </data>
+  <data name="Musica.Sonando.Nada" xml:space="preserve">
+    <value>No hay nada sonando</value>
+    <comment>Música tab: nothing is playing on the computer.</comment>
+  </data>
+  <data name="Musica.Sonando.NadaAyuda" xml:space="preserve">
+    <value>Abrí Spotify y poné una canción.</value>
+    <comment>Música tab: under «Nothing is playing».</comment>
+  </data>
+  <data name="Musica.Sonando.SinTitulo" xml:space="preserve">
+    <value>Sin título</value>
+    <comment>Música tab: the player gives no title.</comment>
+  </data>
+  <data name="Musica.Sonando.Anterior" xml:space="preserve">
+    <value>Canción anterior</value>
+    <comment>Música tab: help of the previous button of the other player.</comment>
+  </data>
+  <data name="Musica.Sonando.Pausa" xml:space="preserve">
+    <value>Reproducir o pausar</value>
+    <comment>Música tab: help of the play button of the other player.</comment>
+  </data>
+  <data name="Musica.Sonando.Siguiente" xml:space="preserve">
+    <value>Canción siguiente</value>
+    <comment>Música tab: help of the next button of the other player.</comment>
+  </data>
+  <data name="Musica.Sonando.Bajar" xml:space="preserve">
+    <value>Bajar el volumen</value>
+    <comment>Música tab: the computer's volume down.</comment>
+  </data>
+  <data name="Musica.Sonando.Subir" xml:space="preserve">
+    <value>Subir el volumen</value>
+    <comment>Música tab: the computer's volume up.</comment>
+  </data>
+  <data name="Musica.Sonando.Silenciar" xml:space="preserve">
+    <value>Silenciar</value>
+    <comment>Música tab: name of the mute button.</comment>
+  </data>
+  <data name="Musica.Sonando.SilenciarAyuda" xml:space="preserve">
+    <value>Silenciar o volver a oír</value>
+    <comment>Música tab: help of the mute button.</comment>
+  </data>
+  <data name="Musica.Sonando.Ayuda" xml:space="preserve">
+    <value>Muestra y maneja lo que suene en esta computadora (Spotify o el reproductor que esté abierto). El volumen es el de toda la computadora, el mismo que sale por el proyector.</value>
+    <comment>Música tab: the explanation shown in learning mode under the other player.</comment>
+  </data>
 </root>

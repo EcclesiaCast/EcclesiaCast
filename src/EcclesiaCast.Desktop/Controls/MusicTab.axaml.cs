@@ -47,6 +47,13 @@ public sealed partial class MusicTab : UserControl
         e.Handled = true;
     }
 
+    /// <summary>«Spotify u otro reproductor», where the system gives it; added once, at the end.</summary>
+    public void AttachNowPlaying(INowPlaying? player)
+    {
+        if (player is not null && NowPlayingSlot.Content is null)
+            NowPlayingSlot.Content = new NowPlayingPanel(player);
+    }
+
     /// <summary>The menu of an audio that is open, for the tests.</summary>
     internal ContextMenu? OpenMenu { get; private set; }
 

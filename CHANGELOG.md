@@ -10,7 +10,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - La interfaz nueva, cuando corre en Windows, ya trae los PDF y las presentaciones de PowerPoint
   como la de siempre (antes pedía pasarlos a mano). Las presentaciones se convierten de a una, con
   un botón para cancelar; si la computadora no tiene PowerPoint, lo avisa. En las dos interfaces,
-  PowerPoint ya no queda abierto sin verse cuando no puede guardar una presentación.
+  PowerPoint ya no queda abierto sin verse cuando no puede guardar una presentación, y la abre
+  siempre con las macros desactivadas.
+- La pestaña Música de la interfaz nueva, cuando corre en Windows, ya muestra lo que suene en la
+  computadora (Spotify u otro reproductor), con la carátula, los botones y el volumen, como la de
+  siempre. En Mac sigue sin estar.
 - La interfaz nueva, cuando corre en Windows, ya reproduce YouTube por internet, como la de siempre:
   pausa, avance, volumen, repetir, listas, y la miniatura en LIVE, PREVIEW y multivista. También está
   el botón «▶ YouTube» para buscar, entrar con la cuenta de la iglesia y agregar el video, y la

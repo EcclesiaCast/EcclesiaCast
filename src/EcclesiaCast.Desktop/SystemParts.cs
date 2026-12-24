@@ -20,4 +20,7 @@ public sealed class SystemParts
 
     /// <summary>PowerPoint, to bring its presentations in.</summary>
     public IDeckConverter? Decks { get; init; }
+
+    /// <summary>What other programs are playing, and the computer's volume keys.</summary>
+    public INowPlaying? NowPlaying { get; init; }
 }

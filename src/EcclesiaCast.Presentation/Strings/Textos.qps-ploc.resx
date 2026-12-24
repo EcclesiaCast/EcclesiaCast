@@ -3296,4 +3296,40 @@
   <data name="Medios.PowerPoint.Cancelado" xml:space="preserve">
     <value>[Šë çãñçëľó: ľã pŕëšëñţãçïóñ ñõ šë ãĝŕëĝó. ~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Musica.Sonando.Titulo" xml:space="preserve">
+    <value>[ŠPÕŢÏFÝ Ü ÕŢŔÕ ŔËPŔÕĐÜÇŢÕŔ ~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Sonando.Nada" xml:space="preserve">
+    <value>[Ñõ ĥãý ñãđã šõñãñđõ ~~~~~~]</value>
+  </data>
+  <data name="Musica.Sonando.NadaAyuda" xml:space="preserve">
+    <value>[Ãƀŕí Špõţïfý ý põñé üñã çãñçïóñ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Sonando.SinTitulo" xml:space="preserve">
+    <value>[Šïñ ţíţüľõ ~~~]</value>
+  </data>
+  <data name="Musica.Sonando.Anterior" xml:space="preserve">
+    <value>[Çãñçïóñ ãñţëŕïõŕ ~~~~~]</value>
+  </data>
+  <data name="Musica.Sonando.Pausa" xml:space="preserve">
+    <value>[Ŕëpŕõđüçïŕ õ pãüšãŕ ~~~~~~]</value>
+  </data>
+  <data name="Musica.Sonando.Siguiente" xml:space="preserve">
+    <value>[Çãñçïóñ šïĝüïëñţë ~~~~~~]</value>
+  </data>
+  <data name="Musica.Sonando.Bajar" xml:space="preserve">
+    <value>[Ɓãjãŕ ëľ võľümëñ ~~~~~]</value>
+  </data>
+  <data name="Musica.Sonando.Subir" xml:space="preserve">
+    <value>[Šüƀïŕ ëľ võľümëñ ~~~~~]</value>
+  </data>
+  <data name="Musica.Sonando.Silenciar" xml:space="preserve">
+    <value>[Šïľëñçïãŕ ~~~]</value>
+  </data>
+  <data name="Musica.Sonando.SilenciarAyuda" xml:space="preserve">
+    <value>[Šïľëñçïãŕ õ võľvëŕ ã õíŕ ~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Sonando.Ayuda" xml:space="preserve">
+    <value>[Müëšţŕã ý mãñëjã ľõ qüë šüëñë ëñ ëšţã çõmpüţãđõŕã (Špõţïfý õ ëľ ŕëpŕõđüçţõŕ qüë ëšţé ãƀïëŕţõ). Ëľ võľümëñ ëš ëľ đë ţõđã ľã çõmpüţãđõŕã, ëľ mïšmõ qüë šãľë põŕ ëľ pŕõýëçţõŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

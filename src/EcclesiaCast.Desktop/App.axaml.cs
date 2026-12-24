@@ -114,6 +114,7 @@ public sealed partial class App : Application
         main.AttachDialogs(_services.GetRequiredService<IMainWindowDialogs>());
         main.AttachTutorialWindows(_services.GetRequiredService<TutorialWindows>().Create);
         main.AttachWebBrowser(Parts.Web);
+        main.AttachNowPlaying(Parts.NowPlaying);
         screens.Attach(main);
         // On a Mac, «Acerca de», «Ajustes…» and «Salir» go in the program's
         // own menu, the first of the bar (with any window in front).

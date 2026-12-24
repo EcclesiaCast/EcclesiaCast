@@ -2,8 +2,8 @@
   La pestaña Música de las herramientas de texto (App/MainWindow.xaml, «Música:
   la lista de audios propia…»): la lista de audios con sus botones y el
   reproductor, y buscar en YouTube sólo el audio (con yt-dlp, que la Mac tiene
-  desde la tanda 24b). Lo de Windows no está: «Spotify u otro reproductor» usa
-  las teclas multimedia de Windows (Feature.NowPlaying).
+  desde la tanda 24b). «Spotify u otro reproductor» (NowPlayingPanel) sólo
+  está donde el sistema lo da (Feature.NowPlaying, Windows).
   Qué suena y qué hace cada botón es de MainViewModel; el menú de cada audio
   es de MediaMenus.Audio y las teclas de la lista, de AudioListKeys.
 -->
@@ -345,6 +345,9 @@
                            FontSize="10.5" Foreground="{StaticResource FaintBrush}"
                            TextWrapping="Wrap" Margin="0,8,0,0"/>
             </StackPanel>
+
+            <!-- Otro reproductor (Spotify…): sólo en Windows (AttachNowPlaying) -->
+            <ContentControl Name="NowPlayingSlot"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

@@ -13,5 +13,6 @@ internal static class Program
             Web = new WebView2Factory(DesktopPlatform.SystemPaths.DataFolder),
             Documents = new WindowsPdfRenderer(),
             Decks = new PowerPointConverter(),
+            NowPlaying = new WindowsNowPlaying(),
         });
 }
