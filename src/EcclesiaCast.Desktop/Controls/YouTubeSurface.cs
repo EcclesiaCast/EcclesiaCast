@@ -499,7 +499,8 @@ public sealed class YouTubeSurface : Panel
             return;
         }
 
-        if (_state.HasVideo)
+        // Before it plays, what is known is still of the video before.
+        if (_played)
         {
             _resumeAt = _state.Position;
             // Paused for the output being off is paused too: turning it on says play.

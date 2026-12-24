@@ -459,6 +459,26 @@ public sealed class YouTubeOutputTests : IDisposable
     }
 
     [AvaloniaFact]
+    public void One_that_falls_while_it_loads_starts_from_its_own_beginning()
+    {
+        Project(Video());
+        Report(95, playing: false);
+        _presentation.ShowBackground(Video("zzz999zzz99"));
+        Settle();
+        Player.StartedAt = DateTime.UtcNow - WebPanel.FallsAgain;
+
+        Browser.Fail(WebFailure.PageCrashed);
+        Settle();
+
+        Assert.Contains("v=zzz999zzz99", Browser.Asked[^1]);
+        Report(0.2, playing: true);
+        // Neither the place nor the pause of the video before.
+        Assert.DoesNotContain("seek", Browser.Calls());
+        Report(0.5, playing: true);
+        Assert.Equal("", Browser.Calls());
+    }
+
+    [AvaloniaFact]
     public void One_that_fell_paused_stays_paused_until_play()
     {
         Project(Video());
