@@ -18,7 +18,8 @@ public sealed class AvaloniaBroadcastDialog(
     IColorPicker colorPicker,
     IFontCatalog fonts,
     IDialogs dialogs,
-    IShell shell) : IBroadcastDialog
+    IShell shell,
+    IWebBrowserFactory? web = null) : IBroadcastDialog
 {
     public void ShowPages(RemoteControlServer server, Action<string> obsPinChanged) =>
         Modal.Run(new BroadcastWindow(
@@ -27,5 +28,5 @@ public sealed class AvaloniaBroadcastDialog(
 
     public void ShowStyles(IRemoteAccess? stream) =>
         Modal.Run(new BroadcastStyleWindow(
-            new BroadcastStyleViewModel(settings, colorPicker, fonts, dialogs, shell, stream)));
+            new BroadcastStyleViewModel(settings, colorPicker, fonts, dialogs, shell, stream), web));
 }

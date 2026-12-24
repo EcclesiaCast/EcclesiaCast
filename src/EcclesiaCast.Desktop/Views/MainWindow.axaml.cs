@@ -43,6 +43,14 @@ public sealed partial class MainWindow : Window
             NativeMenu.SetMenu(this, MacMenu.WindowMenu);
             OperatorMenu.IsVisible = false;
         }
+        else
+        {
+            ((Panel)UpdateAvailableButton.Parent!).Children.Remove(UpdateAvailableButton);
+            UpdateAvailableButton.HorizontalAlignment = HorizontalAlignment.Right;
+            UpdateAvailableButton.Margin = new Thickness(0, 2, 12, 2);
+            UpdateAvailableButton.Padding = new Thickness(10, 2);
+            MenuRow.Children.Add(UpdateAvailableButton);
+        }
 
         // Clic en el título «CANCIONES»: achica el panel, como su flecha.
         Songs.FoldRequested += (_, _) => Toggle(Presentation.Services.MainWindowSettings.LibraryCollapsedKey);
@@ -111,9 +119,6 @@ public sealed partial class MainWindow : Window
         vm.MultiviewRequested += OnMultiviewRequested;
 
         vm.IsOutputMerged = _layout.Plan().OutputMerged;
-        // A library brought from Windows can have the PREVIEW on the stream,
-        // which this window does not show: left on, «Escenario» would do nothing.
-        vm.PreviewShowsBroadcast = false;
         vm.PropertyChanged += OnViewModelChanged;
         AddCommandKeys(vm);
         // The rows have their commands now: the bar of a Mac reads them again.
@@ -358,13 +363,7 @@ public sealed partial class MainWindow : Window
             _layout.SaveSizes(_settings);
             SaveOutputHeights();
 
-            // Avalonia has no size to go back to from a maximized window: the
-            // one saved before stays.
-            var maximized = WindowState == WindowState.Maximized;
-            var before = _settings.ReadWindow();
-            _settings.WriteWindow(maximized
-                ? new WindowBounds(before?.Width ?? Width, before?.Height ?? Height, Maximized: true)
-                : new WindowBounds(Width, Height, Maximized: false));
+            SaveWindowPlace(_settings);
         }
         catch
         {

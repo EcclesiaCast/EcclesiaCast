@@ -164,6 +164,7 @@ public sealed partial class MainWindow
         MediaNewTabButton.IsVisible = plan.MediaOpen;
         MediaContinuousCheck.IsVisible = plan.MediaOpen;
         MediaRandomCheck.IsVisible = plan.MediaOpen;
+        MediaStreamCheck.IsVisible = plan.MediaOpen;
         MediaSplitter.IsVisible = plan.MediaOpen;
         MediaTitle.Text = plan.MediaTitle;
         Grid.SetColumn(MediaPanel, plan.MediaColumn);

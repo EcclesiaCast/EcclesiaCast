@@ -47,7 +47,7 @@ public sealed partial class App : Application
             alone.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             Dispatcher.UIThread.Post(() =>
             {
-                PlatformServices.Notices = new AvaloniaNotices();
+                PlatformServices.Notices = new AvaloniaNotices(AvaloniaNotices.SoundFor(Parts.NoticeSound));
                 if (Refusal is { } why)
                     Notice.Show(string.Format(Textos.Prueba_NoAbre, why), Textos.Prueba_Titulo, NoticeKind.Error);
                 else
@@ -96,7 +96,7 @@ public sealed partial class App : Application
             : null);
         screens.Attach(splash);
         var operatorScreen = new AvaloniaOperatorScreen();
-        var notices = new AvaloniaNotices();
+        var notices = new AvaloniaNotices(AvaloniaNotices.SoundFor(Parts.NoticeSound));
         var video = VlcEngine.Start();
 
         var platform = DesktopPlatform.ForThisSystem(screens, operatorScreen, notices, video) with { Parts = Parts };
@@ -110,6 +110,8 @@ public sealed partial class App : Application
             _services.GetRequiredService<EcclesiaCast.Core.Abstractions.ISettingsStore>());
         Desktop.Styles.EcclesiaCastTheme.NameTextMenu(this);
         var vm = _services.GetRequiredService<MainViewModel>();
+        // The stream is shown inside the window only where there is a browser.
+        vm.HasBroadcastView = Parts.Web is not null;
         Composition.Start(_services);
 
         // This opening counted and the clock of the session started, then
@@ -124,6 +126,7 @@ public sealed partial class App : Application
         main.AttachLayoutPersistence(
             _services.GetRequiredService<Presentation.Services.MainWindowSettings>(),
             _services.GetRequiredService<Presentation.Services.UiModeChoice>());
+        main.FitToScreen(_services.GetRequiredService<Presentation.Services.MainWindowSettings>());
         main.AttachDialogs(_services.GetRequiredService<IMainWindowDialogs>());
         main.AttachTutorialWindows(_services.GetRequiredService<TutorialWindows>().Create);
         main.AttachWebBrowser(Parts.Web);

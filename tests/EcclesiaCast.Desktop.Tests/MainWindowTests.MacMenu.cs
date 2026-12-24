@@ -165,16 +165,22 @@ public sealed partial class MainWindowTests
     [AvaloniaFact]
     public void The_new_version_button_shows_only_while_a_version_is_waiting()
     {
-        using var mac = new OpenWindow(mac: true);
-        var button = mac.Named<Button>("UpdateAvailableButton");
-        Assert.False(button.IsVisible);
+        using (var mac = new OpenWindow(mac: true))
+        {
+            var button = mac.Named<Button>("UpdateAvailableButton");
+            Assert.False(button.IsVisible);
 
-        mac.Vm.HasUpdate = true;
-        Dispatcher.UIThread.RunJobs();
+            mac.Vm.HasUpdate = true;
+            Dispatcher.UIThread.RunJobs();
 
-        Assert.True(button.IsVisible);
-        Assert.Equal(Presentation.Strings.Textos.Actualizar_Boton, button.Content);
-        Assert.Same(mac.Vm.ShowUpdateCommand, button.Command);
+            Assert.True(button.IsVisible);
+            Assert.Equal(Presentation.Strings.Textos.Actualizar_Boton, button.Content);
+            Assert.Same(mac.Vm.ShowUpdateCommand, button.Command);
+        }
+
+        // On Windows it goes in the row of the menu, as WPF's.
+        using var windows = new OpenWindow();
+        Assert.Same(windows.Named<Panel>("MenuRow"), windows.Named<Button>("UpdateAvailableButton").Parent);
     }
 
     [AvaloniaFact]

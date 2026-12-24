@@ -88,7 +88,7 @@ public sealed class MultiviewWindowTests
     }
 
     [AvaloniaFact]
-    public void Opening_it_does_not_turn_the_stream_on()
+    public void Without_a_view_of_the_stream_opening_it_does_not_turn_the_stream_on()
     {
         using var open = new MainWindowTests.OpenWindow();
         var dialog = new MultiviewDialog(open.Vm, open.Settings.Store);
@@ -97,9 +97,12 @@ public sealed class MultiviewWindowTests
         ScreenBenchTests.Settle();
 
         Assert.NotNull(dialog.Window);
-        Assert.False(open.Vm.IsMultiviewOpen);
+        // Told it is open, as WPF; with nothing to show the stream in, no server.
+        Assert.True(open.Vm.IsMultiviewOpen);
         Assert.Null(open.Vm.MultiviewBroadcastAddress);
+        Assert.False(open.Vm.IsRemoteRunning);
         dialog.Window!.Close();
+        Assert.False(open.Vm.IsMultiviewOpen);
     }
 
     [AvaloniaFact]

@@ -112,6 +112,15 @@
   <data name="Actualizar.MasTarde" xml:space="preserve">
     <value>[Máš ţãŕđë ~~~]</value>
   </data>
+  <data name="Actualizar.LoQueTrae" xml:space="preserve">
+    <value>[Ľõ qüë ţŕãë ~~~~]</value>
+  </data>
+  <data name="Actualizar.DetallesAyuda" xml:space="preserve">
+    <value>[Çãđã çãmƀïõ ëẋpľïçãđõ ëñţëŕõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.SaltearAyuda" xml:space="preserve">
+    <value>[Ñõ ãvïšãŕ máš põŕ ëšţã vëŕšïóñ. Çüãñđõ šãľĝã üñã máš ñüëvã, ãvïšã đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Actualizar.Saltear" xml:space="preserve">
     <value>[Šãľţãŕ ëšţã vëŕšïóñ ~~~~~~]</value>
   </data>
@@ -1591,6 +1600,24 @@
   <data name="Medios.Configurar.TransmisionAyuda" xml:space="preserve">
     <value>[Ľãš ïmáĝëñëš ý vïđëõš đë ľã pëšţãñã šãľëñ ţãmƀïéñ ëñ ÕƁŠ ý vMïẋ çüãñđõ ëšţáñ šõľõš ëñ pãñţãľľã. Šïñ ţïľđãŕ, šë vëñ šóľõ ëñ ëľ pŕõýëçţõŕ. Ëš ľã mïšmã çãšïľľã «📡 ëñ ţŕãñšmïšïóñ» đë ãŕŕïƀã đë Mëđïõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Temas.Degrade" xml:space="preserve">
+    <value>[Đëĝŕãđé ĥãçïã üñ šëĝüñđõ çõľõŕ ~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.DegradeAyuda" xml:space="preserve">
+    <value>[Ëľ fõñđõ pãšã đë ã põçõ đëľ çõľõŕ đë fõñđõ ã ëšţë õţŕõ ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.DegradeSegundo" xml:space="preserve">
+    <value>[Ëľëĝïŕ ëľ šëĝüñđõ çõľõŕ ~~~~~~~]</value>
+  </data>
+  <data name="Temas.DegradeCostado" xml:space="preserve">
+    <value>[→ Đë çõšţãđõ ~~~~]</value>
+  </data>
+  <data name="Temas.DegradeAbajo" xml:space="preserve">
+    <value>[↓ Đë ãŕŕïƀã ãƀãjõ ~~~~~~]</value>
+  </data>
+  <data name="Temas.DegradeDiagonal" xml:space="preserve">
+    <value>[↘ Ëñ đïãĝõñãľ ~~~~]</value>
+  </data>
   <data name="Temas.Transicion.Entrada" xml:space="preserve">
     <value>[Ëñţŕãđã ~~~]</value>
   </data>
@@ -1833,6 +1860,51 @@
   </data>
   <data name="Transmision.Salida.NotaAnuncios" xml:space="preserve">
     <value>[Ľõš ãñüñçïõš šãľëñ šóľõ šï ţïëñëñ ţïľđãđã šü çãšïľľã «📡»: ëñ ľãš pëšţãñãš Ţëẋţõ ŕápïđõ ý Ãvïšõ ãľ pïë, ëñ «Đóñđë šãľë» đë ľã pëšţãñã Çüëñţã ŕëĝŕëšïvã ý ëñ çãđã pëšţãñã đë mëđïõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Controles" xml:space="preserve">
+    <value>[Çõñţŕõľëš đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.EnPausa" xml:space="preserve">
+    <value>[ëñ pãüšã ~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Pausar" xml:space="preserve">
+    <value>[⏸ Pãüšãŕ ~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.PausarAyuda" xml:space="preserve">
+    <value>[Çõñĝëľã ëľ ñúmëŕõ ëñ pãñţãľľã ĥãšţã qüë ľã šïĝãš. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Seguir" xml:space="preserve">
+    <value>[▶ Šëĝüïŕ ~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.SeguirAyuda" xml:space="preserve">
+    <value>[Šïĝüë çõñţãñđõ đëšđë đõñđë qüëđó. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.PausarNombre" xml:space="preserve">
+    <value>[Pãüšãŕ õ šëĝüïŕ ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Restar10Ayuda" xml:space="preserve">
+    <value>[Ľë šãçã 10 šëĝüñđõš ~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar10" xml:space="preserve">
+    <value>[+10 š ~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar10Ayuda" xml:space="preserve">
+    <value>[Ľë šümã 10 šëĝüñđõš ~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar30Ayuda" xml:space="preserve">
+    <value>[Ľë šümã 30 šëĝüñđõš ~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar60Ayuda" xml:space="preserve">
+    <value>[Ľë šümã üñ mïñüţõ. Šï ýã ĥãƀíã ľľëĝãđõ ã çëŕõ, vüëľvë ã çõñţãŕ đëšđë ãĥí. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Cambiar" xml:space="preserve">
+    <value>[Çãmƀïãŕ ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.CambiarAyuda" xml:space="preserve">
+    <value>[Ãƀŕë ľã çüëñţã ŕëĝŕëšïvã pãŕã çãmƀïãŕ ëľ ţëẋţõ, ëľ ëšţïľõ, ëľ fõñđõ õ đóñđë šãľë. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Detener" xml:space="preserve">
+    <value>[Đëţëñëŕ ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~]</value>
   </data>
   <data name="Cuenta.Pestana.Titulo" xml:space="preserve">
     <value>[Çüëñţã ŕëĝŕëšïvã ~~~~~]</value>
@@ -2361,6 +2433,52 @@
   </data>
   <data name="Multivista.Titulo" xml:space="preserve">
     <value>[Müľţïvïšţã · púƀľïçõ ý ëšçëñãŕïõ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Menu.Ver.Multivista.ConTransmision" xml:space="preserve">
+    <value>[Müľţïvïšţã (púƀľïçõ, ëšçëñãŕïõ ý ÕƁŠ)… ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Menu.Ver.Multivista.ConTransmisionAyuda" xml:space="preserve">
+    <value>[Üñã vëñţãñã çõñ ľõ qüë šë pŕõýëçţã, ľã pãñţãľľã đë ëšçëñãŕïõ ý ľõ qüë šãľë ëñ ÕƁŠ, ã ľã vëž ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Multivista.ConTransmision.Titulo" xml:space="preserve">
+    <value>[Müľţïvïšţã · púƀľïçõ, ëšçëñãŕïõ ý ţŕãñšmïšïóñ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Multivista.ConTransmision.BotonAyuda" xml:space="preserve">
+    <value>[Müľţïvïšţã: ëľ púƀľïçõ, ëľ ëšçëñãŕïõ ý ľã ţŕãñšmïšïóñ (ÕƁŠ) ã ľã vëž, ëñ üñã vëñţãñã qüë šë püëđë ãĝŕãñđãŕ õ ľľëvãŕ ã õţŕõ mõñïţõŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Multivista.Transmision" xml:space="preserve">
+    <value>[ŢŔÃÑŠMÏŠÏÓÑ · ÕƁŠ ~~~~~~]</value>
+  </data>
+  <data name="Multivista.TransmisionAyuda" xml:space="preserve">
+    <value>[Ľõ qüë šãľë ëñ ÕƁŠ õ vMïẋ: ľã mïšmã páĝïñã đë ľã đïŕëççïóñ «/šãľïđã» ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Salida.Transmision.Pestana" xml:space="preserve">
+    <value>[ŢŔÃÑŠMÏŠÏÓÑ ~~~~]</value>
+  </data>
+  <data name="Salida.Transmision.Boton" xml:space="preserve">
+    <value>[Ţŕãñšmïšïóñ ~~~~]</value>
+  </data>
+  <data name="Salida.Transmision.Ayuda" xml:space="preserve">
+    <value>[Ľõ qüë šãľë ëñ ÕƁŠ õ vMïẋ: ľã mïšmã páĝïñã đë ľã đïŕëççïóñ «/šãľïđã», çõñ šüš ëšţïľõš, šüš ţŕãñšïçïõñëš ý ľãš pľãçãš qüë vãñ šóľõ ã ľã ţŕãñšmïšïóñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Vista.Preparando" xml:space="preserve">
+    <value>[Pŕëpãŕãñđõ ľã vïšţã đë ľã ţŕãñšmïšïóñ… ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Vista.Apagada" xml:space="preserve">
+    <value>[Ľã šãľïđã pãŕã ÕƁŠ ëšţá ãpãĝãđã. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Vista.NoSePudo" xml:space="preserve">
+    <value>[Ñõ šë püđõ mõšţŕãŕ ľã ţŕãñšmïšïóñ.
+Ïñšţãľá ëľ ŕüñţïmë đë ŴëƀVïëŵ2 (Mïçŕõšõfţ Ëđĝë ŴëƀVïëŵ2) ý võľvé ã pŕõƀãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.VerComoQueda" xml:space="preserve">
+    <value>[▶  Vëŕ çómõ qüëđã ~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.VerComoQuedaAyuda" xml:space="preserve">
+    <value>[Müëšţŕã ëñ ľã vïšţã pŕëvïã ľã ëñţŕãđã, ëľ çãmƀïõ ý ľã šãľïđã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.VistaPreviaCamara" xml:space="preserve">
+    <value>[Vïšţã pŕëvïã (šõƀŕë üñã çámãŕã đë ëjëmpľõ) ~~~~~~~~~~~~~]</value>
   </data>
   <data name="Multivista.Publico" xml:space="preserve">
     <value>[PÚƁĽÏÇÕ · ĽÕ QÜË ŠË PŔÕÝËÇŢÃ ~~~~~~~~~]</value>

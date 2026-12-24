@@ -13,6 +13,21 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   cuadro deshace lo escrito y no la canción; Supr borra la diapositiva y manda a la papelera la canción
   o el sermón de la lista (preguntando, como siempre); y la grilla sigue a la diapositiva movida,
   duplicada o borrada.
+- La interfaz nueva, cuando corre en Windows, muestra la transmisión adentro del programa: en el
+  recuadro PREVIEW, en la Multivista y en «Estilos de la transmisión», con «Ver cómo queda». En Mac
+  todavía no, pero ya no olvida que se había elegido verla.
+- La interfaz nueva suma los botones de la cuenta regresiva abajo, el degradé en el editor de temas y
+  la miniatura del fondo en «Fondo», «Biblia» y los menús «Elegir…» de la cuenta regresiva.
+- En la interfaz nueva los avisos suenan con el sonido del sistema (Windows y Mac), y al dejar el
+  mouse sobre una tarjeta de Medios su imagen se va leyendo, así sale sin esperar.
+- La ventana de la interfaz nueva se abre como la de siempre: maximizada la primera vez y en pantallas
+  chicas, y si no, con el tamaño y el lugar en que se la dejó.
+- En la interfaz nueva, un carrusel vacío explica cómo arranca, «en transmisión» se guarda al achicar
+  la barra de medios, y Esc o doble clic sobre la salida traen de vuelta la ventana principal.
+- En la interfaz nueva en Windows, «Versión nueva» aparece en la fila del menú, y «Actualizar» suma el
+  título «Lo que trae» y las ayudas al dejar el mouse.
+- En la interfaz nueva las tarjetas de Medios se reordenan arrastrándolas dentro de su pestaña, con la
+  tarjeta siguiendo al mouse.
 - La interfaz nueva, cuando corre en Windows, ya busca, baja e instala la versión nueva como la de
   siempre (con los mismos controles sobre lo que baja y una copia de la biblioteca antes), y ofrece
   importar el paquete de Biblia elegido en el instalador. Desde que se controla lo bajado hasta que

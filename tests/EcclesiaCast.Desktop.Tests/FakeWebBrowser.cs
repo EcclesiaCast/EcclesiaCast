@@ -149,7 +149,15 @@ internal sealed class FakeWebBrowser(int width, int height) : IWebBrowser
 
     public Task CapturePngAsync(Stream target) => Task.CompletedTask;
 
-    public Task<string> RunScriptAsync(string script) => Task.FromResult(ScriptResult);
+    public List<string> Scripts { get; } = [];
+
+    public Task<string> RunScriptAsync(string script)
+    {
+        Scripts.Add(script);
+        return Task.FromResult(ScriptResult);
+    }
+
+    public bool DarkBackdrop { get; set; }
 
     public event EventHandler? PageChanged;
     public event EventHandler<WebMenuTarget>? MenuRequested;

@@ -45,11 +45,15 @@
                              Margin="2,0,0,0"
                              IsChecked="{Binding MergedTab, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"
                              ToolTip.Tip="Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida"/>
-                <!-- Multivista (batch 28h): el público y el escenario a la vez, en una ventana aparte -->
+                <RadioButton Content="{t:T Salida.Transmision.Pestana}" Theme="{StaticResource TabButton}" Padding="9,4" FontSize="11"
+                             Margin="2,0,0,0" IsVisible="{Binding HasBroadcastView}"
+                             IsChecked="{Binding MergedTab, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=3}"
+                             ToolTip.Tip="{t:T Salida.Transmision.Ayuda}"/>
+                <!-- Multivista (batch 28h): el público, el escenario y la transmisión a la vez, en una ventana aparte -->
                 <Button Content="⧉" Theme="{StaticResource DarkButton}" Padding="8,3" FontSize="11" Margin="4,0,0,0"
                         Command="{Binding OpenMultiviewCommand}"
                         AutomationProperties.Name="{t:T Multivista.Nombre}"
-                        ToolTip.Tip="{t:T Multivista.Boton.Ayuda}"/>
+                        ToolTip.Tip="{Binding MultiviewButtonHint}"/>
             </StackPanel>
         </DataTemplate>
 
@@ -268,7 +272,9 @@
     <Panel>
     <Grid Name="WindowContent" RowDefinitions="Auto,Auto,*,Auto">
 
-        <controls:MainMenu Name="OperatorMenu" Grid.Row="0"/>
+        <Panel Name="MenuRow" Grid.Row="0">
+            <controls:MainMenu Name="OperatorMenu"/>
+        </Panel>
 
         <!-- ══ Barra superior ══ -->
         <Border Name="TopBar" Grid.Row="1"
@@ -378,10 +384,10 @@
                 </StackPanel>
                 </LayoutTransformControl>
 
-                <!-- Hay una versión nueva (only on a Mac, batch 25: the WPF
-                     program has its own in the row of the menu). Discreet:
-                     it opens nothing by itself and stays until the version
-                     is put in or skipped. -->
+                <!-- Hay una versión nueva. Discreet: it opens nothing by itself
+                     and stays until the version is put in or skipped. Here on a
+                     Mac, whose menu is in the system's bar; on Windows it goes
+                     to the row of the menu, as WPF's (MainWindow.axaml.cs). -->
                 <Button Name="UpdateAvailableButton" DockPanel.Dock="Right"
                         Content="{t:T Actualizar.Boton}"
                         VerticalAlignment="Center" Margin="12,0,0,0" Padding="10,4" FontSize="12"
@@ -655,17 +661,21 @@
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,6,10,4">
                                 <RadioButton Content="Siguiente" Theme="{StaticResource TabButton}"
                                              Padding="8,3" FontSize="11"
-                                             IsChecked="{Binding !PreviewShowsStage}"
+                                             IsChecked="{Binding SplitPreviewMode, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0}"
                                              ToolTip.Tip="La diapositiva que va a salir después"/>
                                 <RadioButton Content="Escenario" Theme="{StaticResource TabButton}"
                                              Padding="8,3" FontSize="11" Margin="2,0,0,0"
-                                             IsChecked="{Binding PreviewShowsStage}"
+                                             IsChecked="{Binding SplitPreviewMode, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1}"
                                              ToolTip.Tip="Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida"/>
+                                <RadioButton Content="{t:T Salida.Transmision.Boton}" Theme="{StaticResource TabButton}"
+                                             Padding="8,3" FontSize="11" Margin="2,0,0,0" IsVisible="{Binding HasBroadcastView}"
+                                             IsChecked="{Binding SplitPreviewMode, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"
+                                             ToolTip.Tip="{t:T Salida.Transmision.Ayuda}"/>
                                 <!-- Multivista (batch 28h): también con los recuadros separados -->
                                 <Button Content="⧉" Theme="{StaticResource DarkButton}" Padding="8,3" FontSize="11" Margin="4,0,0,0"
                                         Command="{Binding OpenMultiviewCommand}"
                                         AutomationProperties.Name="{t:T Multivista.Nombre}"
-                                        ToolTip.Tip="{t:T Multivista.Boton.Ayuda}"/>
+                                        ToolTip.Tip="{Binding MultiviewButtonHint}"/>
                             </StackPanel>
                             <TextBlock Text="PREVIEW" Theme="{StaticResource PanelTitle}"/>
                         </DockPanel>
@@ -681,7 +691,7 @@
                                                             BackgroundBlur="{Binding Projection.BackgroundBlur}"
                                                             BackgroundBrightness="{Binding Projection.BackgroundBrightness}"
                                                             Logo="{Binding Projection.ActiveLogo}"
-                                                            IsVisible="{Binding !PreviewIsStage}">
+                                                            IsVisible="{Binding PreviewIsNext}">
                                         <!-- Un medio elegido con «Ver antes de proyectar» va primero;
                                              después la página que sigue en una presentación -->
                                         <controls:ProjectedView.BackgroundMedia>
@@ -705,7 +715,7 @@
                                         <Border.IsVisible>
                                             <MultiBinding Converter="{x:Static BoolConverters.And}">
                                                 <Binding Path="HasPreviewChosenMedia"/>
-                                                <Binding Path="!PreviewIsStage"/>
+                                                <Binding Path="PreviewIsNext"/>
                                             </MultiBinding>
                                         </Border.IsVisible>
                                         <DockPanel>
@@ -723,6 +733,10 @@
                                     <controls:StageView DataContext="{Binding Projection}"
                                                         Layout="{Binding $parent[Window].((vm:MainViewModel)DataContext).ActiveStageLayout}"
                                                         IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).PreviewIsStage}"/>
+                                    <!-- La página que carga OBS («/salida»), sobre el oscuro del recuadro -->
+                                    <controls:BroadcastView Name="PreviewBroadcast"
+                                                            Address="{Binding BroadcastPreviewAddress}"
+                                                            IsVisible="{Binding PreviewIsBroadcast}"/>
                                 </Panel>
                             </Border>
                         </controls:AspectFitBox>
@@ -982,6 +996,52 @@
                         Margin="6,6,4,6" Padding="8,2" VerticalAlignment="Center"
                         IsVisible="{Binding IsBroadcastOnlyLive}">
                     <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White"><Run Classes="sign" Text="📡"/><Run Text=" EN VIVO SÓLO EN LA TRANSMISIÓN · sin ventana de salida"/></TextBlock>
+                </Border>
+                <!-- Cuenta regresiva en marcha: abajo a la derecha, para pausarla, darle
+                     más tiempo o detenerla sin abrir su ventana -->
+                <Border Name="CountdownStatus" DockPanel.Dock="Right" Background="{StaticResource SurfaceAltBrush}"
+                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="4"
+                        Margin="4,3,6,3" Padding="8,2,4,2" VerticalAlignment="Center"
+                        AutomationProperties.Name="{t:T Cuenta.Barra.Controles}"
+                        IsVisible="{Binding IsCountdownRunning}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⏱" Classes="sign" FontSize="13" Foreground="White" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="{Binding CountdownRemaining}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="White" VerticalAlignment="Center" MinWidth="44"
+                                   ToolTip.Tip="{Binding CountdownPlaceText}"/>
+                        <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                                   Margin="4,0,8,0" Text="{t:T Cuenta.Barra.EnPausa}" IsVisible="{Binding IsCountdownPaused}"/>
+                        <Button Classes="sign" Content="{t:T Cuenta.Barra.Pausar}" Theme="{StaticResource DarkButton}" Padding="8,2"
+                                Margin="0,0,4,0" FontSize="12" IsVisible="{Binding !IsCountdownPaused}"
+                                Command="{Binding ToggleCountdownPauseCommand}"
+                                AutomationProperties.Name="{t:T Cuenta.Barra.PausarNombre}"
+                                ToolTip.Tip="{t:T Cuenta.Barra.PausarAyuda}"/>
+                        <Button Classes="sign" Content="{t:T Cuenta.Barra.Seguir}" Theme="{StaticResource DarkButton}" Padding="8,2"
+                                Margin="0,0,4,0" FontSize="12" IsVisible="{Binding IsCountdownPaused}"
+                                Command="{Binding ToggleCountdownPauseCommand}"
+                                AutomationProperties.Name="{t:T Cuenta.Barra.PausarNombre}"
+                                ToolTip.Tip="{t:T Cuenta.Barra.SeguirAyuda}"/>
+                        <Button Content="{t:T Cuenta.Pestana.Restar10}" Theme="{StaticResource DarkButton}" Padding="6,2"
+                                Margin="0,0,2,0" FontSize="12" Command="{Binding AddCountdownTimeCommand}" CommandParameter="-10"
+                                ToolTip.Tip="{t:T Cuenta.Barra.Restar10Ayuda}"/>
+                        <Button Content="{t:T Cuenta.Barra.Sumar10}" Theme="{StaticResource DarkButton}" Padding="6,2"
+                                Margin="0,0,2,0" FontSize="12" Command="{Binding AddCountdownTimeCommand}" CommandParameter="10"
+                                ToolTip.Tip="{t:T Cuenta.Barra.Sumar10Ayuda}"/>
+                        <Button Content="{t:T Cuenta.Pestana.Sumar30}" Theme="{StaticResource DarkButton}" Padding="6,2"
+                                Margin="0,0,2,0" FontSize="12" Command="{Binding AddCountdownTimeCommand}" CommandParameter="30"
+                                ToolTip.Tip="{t:T Cuenta.Barra.Sumar30Ayuda}"/>
+                        <Button Content="{t:T Cuenta.Pestana.Sumar60}" Theme="{StaticResource DarkButton}" Padding="6,2"
+                                Margin="0,0,4,0" FontSize="12" Command="{Binding AddCountdownTimeCommand}" CommandParameter="60"
+                                ToolTip.Tip="{t:T Cuenta.Barra.Sumar60Ayuda}"/>
+                        <Button Classes="sign" Content="⚙" Theme="{StaticResource DarkButton}" Padding="6,2" Margin="0,0,2,0" FontSize="12"
+                                Command="{Binding OpenCountdownCommand}"
+                                AutomationProperties.Name="{t:T Cuenta.Barra.Cambiar}"
+                                ToolTip.Tip="{t:T Cuenta.Barra.CambiarAyuda}"/>
+                        <Button Classes="sign" Content="✕" Theme="{StaticResource DarkButton}" Padding="6,2" FontSize="12"
+                                Command="{Binding StopCountdownCommand}"
+                                AutomationProperties.Name="{t:T Cuenta.Barra.Detener}"
+                                ToolTip.Tip="{t:T Cuenta.Barra.Detener}"/>
+                    </StackPanel>
                 </Border>
                 <!-- Mientras PowerPoint convierte una presentación (sólo en Windows) -->
                 <Button Name="CancelDeckButton" DockPanel.Dock="Right" Content="{t:T Medios.PowerPoint.Cancelar}"

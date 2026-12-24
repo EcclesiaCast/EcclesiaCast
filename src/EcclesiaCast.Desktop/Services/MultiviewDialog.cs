@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Services;
@@ -11,7 +12,7 @@ namespace EcclesiaCast.Desktop.Services;
 /// (<see cref="MainViewModel.MultiviewRequested"/>, from Ver → Multivista or
 /// the ⧉ next to the tabs of the box).
 /// </summary>
-public sealed class MultiviewDialog(MainViewModel main, ISettingsStore settings)
+public sealed class MultiviewDialog(MainViewModel main, ISettingsStore settings, IWebBrowserFactory? web = null)
 {
     /// <summary>The one that is open, or null.</summary>
     internal MultiviewWindow? Window { get; private set; }
@@ -40,21 +41,25 @@ public sealed class MultiviewDialog(MainViewModel main, ISettingsStore settings)
             return;
         }
 
-        // The stream view of WPF's Multivista needs the OBS output on
-        // (MainViewModel.IsMultiviewOpen); this one has none, so the program
-        // is left as it is: no server is started just to look.
-        var window = new MultiviewWindow(settings) { DataContext = main };
+        var window = new MultiviewWindow(settings) { DataContext = main, Web = web };
         if (!window.WasPlaced)
         {
             window.WindowStartupLocation =
                 owner is null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner;
         }
 
-        window.Closed += (_, _) => Window = null;
+        window.Closed += (_, _) =>
+        {
+            Window = null;
+            main.IsMultiviewOpen = false;
+        };
         Window = window;
         if (owner is null)
             window.Show();
         else
             window.Show(owner);
+        // As WPF: its stream cell needs the OBS output on. Where there is no
+        // view of the stream the view model leaves the output as it is.
+        main.IsMultiviewOpen = true;
     }
 }

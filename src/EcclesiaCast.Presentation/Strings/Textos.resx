@@ -155,6 +155,18 @@
     <value>Más tarde</value>
     <comment>Window of the update: closes it; the button of the top bar stays.</comment>
   </data>
+  <data name="Actualizar.LoQueTrae" xml:space="preserve">
+    <value>Lo que trae</value>
+    <comment>Window of the update: heading over what the new version brings.</comment>
+  </data>
+  <data name="Actualizar.DetallesAyuda" xml:space="preserve">
+    <value>Cada cambio explicado entero</value>
+    <comment>Window of the update: tooltip of «Ver los detalles».</comment>
+  </data>
+  <data name="Actualizar.SaltearAyuda" xml:space="preserve">
+    <value>No avisar más por esta versión. Cuando salga una más nueva, avisa de nuevo.</value>
+    <comment>Window of the update: tooltip of «Saltar esta versión».</comment>
+  </data>
   <data name="Actualizar.Saltear" xml:space="preserve">
     <value>Saltar esta versión</value>
     <comment>Window of the update: this version is not offered again by itself (a newer one is).</comment>
@@ -2108,6 +2120,24 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
   <data name="Medios.Configurar.TransmisionAyuda" xml:space="preserve">
     <value>Las imágenes y videos de la pestaña salen también en OBS y vMix cuando están solos en pantalla. Sin tildar, se ven sólo en el proyector. Es la misma casilla «📡 en transmisión» de arriba de Medios.</value>
   </data>
+  <data name="Temas.Degrade" xml:space="preserve">
+    <value>Degradé hacia un segundo color</value>
+  </data>
+  <data name="Temas.DegradeAyuda" xml:space="preserve">
+    <value>El fondo pasa de a poco del color de fondo a este otro</value>
+  </data>
+  <data name="Temas.DegradeSegundo" xml:space="preserve">
+    <value>Elegir el segundo color</value>
+  </data>
+  <data name="Temas.DegradeCostado" xml:space="preserve">
+    <value>→ De costado</value>
+  </data>
+  <data name="Temas.DegradeAbajo" xml:space="preserve">
+    <value>↓ De arriba abajo</value>
+  </data>
+  <data name="Temas.DegradeDiagonal" xml:space="preserve">
+    <value>↘ En diagonal</value>
+  </data>
   <data name="Temas.Transicion.Entrada" xml:space="preserve">
     <value>Entrada</value>
     <comment>Themes window, section «Transición»: title of the entrance of the words.</comment>
@@ -2365,6 +2395,51 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
   </data>
   <data name="Transmision.Salida.NotaAnuncios" xml:space="preserve">
     <value>Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie, en «Dónde sale» de la pestaña Cuenta regresiva y en cada pestaña de medios.</value>
+  </data>
+  <data name="Cuenta.Barra.Controles" xml:space="preserve">
+    <value>Controles de la cuenta regresiva</value>
+  </data>
+  <data name="Cuenta.Barra.EnPausa" xml:space="preserve">
+    <value>en pausa</value>
+  </data>
+  <data name="Cuenta.Barra.Pausar" xml:space="preserve">
+    <value>⏸ Pausar</value>
+  </data>
+  <data name="Cuenta.Barra.PausarAyuda" xml:space="preserve">
+    <value>Congela el número en pantalla hasta que la sigas.</value>
+  </data>
+  <data name="Cuenta.Barra.Seguir" xml:space="preserve">
+    <value>▶ Seguir</value>
+  </data>
+  <data name="Cuenta.Barra.SeguirAyuda" xml:space="preserve">
+    <value>Sigue contando desde donde quedó.</value>
+  </data>
+  <data name="Cuenta.Barra.PausarNombre" xml:space="preserve">
+    <value>Pausar o seguir la cuenta regresiva</value>
+  </data>
+  <data name="Cuenta.Barra.Restar10Ayuda" xml:space="preserve">
+    <value>Le saca 10 segundos</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar10" xml:space="preserve">
+    <value>+10 s</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar10Ayuda" xml:space="preserve">
+    <value>Le suma 10 segundos</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar30Ayuda" xml:space="preserve">
+    <value>Le suma 30 segundos</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar60Ayuda" xml:space="preserve">
+    <value>Le suma un minuto. Si ya había llegado a cero, vuelve a contar desde ahí.</value>
+  </data>
+  <data name="Cuenta.Barra.Cambiar" xml:space="preserve">
+    <value>Cambiar la cuenta regresiva</value>
+  </data>
+  <data name="Cuenta.Barra.CambiarAyuda" xml:space="preserve">
+    <value>Abre la cuenta regresiva para cambiar el texto, el estilo, el fondo o dónde sale.</value>
+  </data>
+  <data name="Cuenta.Barra.Detener" xml:space="preserve">
+    <value>Detener la cuenta regresiva</value>
   </data>
   <data name="Cuenta.Pestana.Titulo" xml:space="preserve">
     <value>Cuenta regresiva</value>
@@ -2905,6 +2980,52 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
   </data>
   <data name="Multivista.Titulo" xml:space="preserve">
     <value>Multivista · público y escenario</value>
+  </data>
+  <data name="Menu.Ver.Multivista.ConTransmision" xml:space="preserve">
+    <value>Multivista (público, escenario y OBS)…</value>
+  </data>
+  <data name="Menu.Ver.Multivista.ConTransmisionAyuda" xml:space="preserve">
+    <value>Una ventana con lo que se proyecta, la pantalla de escenario y lo que sale en OBS, a la vez</value>
+  </data>
+  <data name="Multivista.ConTransmision.Titulo" xml:space="preserve">
+    <value>Multivista · público, escenario y transmisión</value>
+  </data>
+  <data name="Multivista.ConTransmision.BotonAyuda" xml:space="preserve">
+    <value>Multivista: el público, el escenario y la transmisión (OBS) a la vez, en una ventana que se puede agrandar o llevar a otro monitor</value>
+  </data>
+  <data name="Multivista.Transmision" xml:space="preserve">
+    <value>TRANSMISIÓN · OBS</value>
+  </data>
+  <data name="Multivista.TransmisionAyuda" xml:space="preserve">
+    <value>Lo que sale en OBS o vMix: la misma página de la dirección «/salida»</value>
+  </data>
+  <data name="Salida.Transmision.Pestana" xml:space="preserve">
+    <value>TRANSMISIÓN</value>
+  </data>
+  <data name="Salida.Transmision.Boton" xml:space="preserve">
+    <value>Transmisión</value>
+  </data>
+  <data name="Salida.Transmision.Ayuda" xml:space="preserve">
+    <value>Lo que sale en OBS o vMix: la misma página de la dirección «/salida», con sus estilos, sus transiciones y las placas que van sólo a la transmisión</value>
+  </data>
+  <data name="Transmision.Vista.Preparando" xml:space="preserve">
+    <value>Preparando la vista de la transmisión…</value>
+  </data>
+  <data name="Transmision.Vista.Apagada" xml:space="preserve">
+    <value>La salida para OBS está apagada.</value>
+  </data>
+  <data name="Transmision.Vista.NoSePudo" xml:space="preserve">
+    <value>No se pudo mostrar la transmisión.
+Instalá el runtime de WebView2 (Microsoft Edge WebView2) y volvé a probar.</value>
+  </data>
+  <data name="Transmision.Estilos.VerComoQueda" xml:space="preserve">
+    <value>▶  Ver cómo queda</value>
+  </data>
+  <data name="Transmision.Estilos.VerComoQuedaAyuda" xml:space="preserve">
+    <value>Muestra en la vista previa la entrada, el cambio y la salida</value>
+  </data>
+  <data name="Transmision.Estilos.VistaPreviaCamara" xml:space="preserve">
+    <value>Vista previa (sobre una cámara de ejemplo)</value>
   </data>
   <data name="Multivista.Publico" xml:space="preserve">
     <value>PÚBLICO · LO QUE SE PROYECTA</value>

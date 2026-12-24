@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
 
@@ -27,6 +28,20 @@ public sealed partial class MultiviewWindow : Window
         Opened += (_, _) => Remember();
         PositionChanged += (_, _) => Remember();
         SizeChanged += (_, _) => Remember();
+    }
+
+    /// <summary>What draws the stream's cell; null leaves it saying it cannot.</summary>
+    internal IWebBrowserFactory? Web
+    {
+        set => BroadcastBox.Factory = value;
+    }
+
+    protected override void OnDataContextChanged(EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+        // With the stream under it the stage has the upper half, as in WPF.
+        var stream = DataContext is MainViewModel { HasBroadcastView: true };
+        Grid.SetRowSpan(StageCell, stream ? 1 : 3);
     }
 
     /// <summary>The window went to the place saved last time (it is not centred on anything).</summary>

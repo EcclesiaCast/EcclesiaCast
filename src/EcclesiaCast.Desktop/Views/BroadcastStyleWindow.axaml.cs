@@ -17,8 +17,9 @@ namespace EcclesiaCast.Desktop.Views;
 /// of WPF: the design of each of the four layers of the stream and its
 /// transitions. What it
 /// decides is in <see cref="BroadcastStyleViewModel"/>; this window only fills
-/// its controls and reads them back. Instead of WPF's preview (a WebView2,
-/// which the Mac does not have), it says how to see the layer in the browser.
+/// its controls and reads them back. The preview is in
+/// BroadcastStyleWindow.Preview.cs; without a browser (a Mac) the window says
+/// how to see the layer in the computer's one.
 /// Nothing is saved until «Guardar».
 /// </summary>
 public sealed partial class BroadcastStyleWindow : Window
@@ -29,7 +30,7 @@ public sealed partial class BroadcastStyleWindow : Window
     private bool _loading = true;
     private bool _ready;
 
-    public BroadcastStyleWindow(BroadcastStyleViewModel viewModel)
+    public BroadcastStyleWindow(BroadcastStyleViewModel viewModel, IWebBrowserFactory? web = null)
     {
         InitializeComponent();
         _vm = viewModel;
@@ -79,6 +80,8 @@ public sealed partial class BroadcastStyleWindow : Window
         Fill();
         FillTransitions();
         _ready = true;
+        if (web is not null)
+            StartPreview(web);
     }
 
     private BroadcastStyle Current => _vm.Current;
@@ -305,6 +308,7 @@ public sealed partial class BroadcastStyleWindow : Window
 
         _vm.ApplyTransitionPreset(preset);
         FillTransitions();
+        _ = PlayTransitionsAsync();
     }
 
     /// <summary>Updates what depends on the style: readouts and which rows show.</summary>
@@ -343,6 +347,8 @@ public sealed partial class BroadcastStyleWindow : Window
         // The look the layer wears is marked; none is once it has been touched up.
         foreach (var button in PresetPanel.Children.OfType<RadioButton>())
             button.IsChecked = button.Tag is BroadcastPreset preset && _vm.Wears(preset);
+
+        PushPreview();
     }
 
     private static void SetSwatch(Button button, string hex)

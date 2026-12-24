@@ -35,6 +35,9 @@ public sealed class MacMenuBar
         ProgramMenu.NeedsUpdate += (_, _) => FillProgramMenu();
         BuildWindowMenu();
         FillProgramMenu();
+        // Some rows take their words from the view model, which the window is
+        // given after this: read them again once they are written.
+        source.DataContextChanged += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(Refresh);
     }
 
     /// <summary>The first menu of the bar, named after the program by macOS: it goes on the Application.</summary>

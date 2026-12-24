@@ -242,10 +242,8 @@ public sealed partial class MainWindowTests
     public void A_PREVIEW_left_on_the_stream_in_Windows_shows_the_next_slide_here_and_nothing_is_asked()
     {
         using var open = new OpenWindow(split: true);
-        // The window takes a library whose PREVIEW was on «Transmisión».
-        open.Window.DataContext = null;
+        // A library brought from a computer where the PREVIEW was on «Transmisión».
         open.Vm.PreviewShowsBroadcast = true;
-        open.Window.DataContext = open.Vm;
         var asked = 0;
         open.Window.AskForPreview = (_, _, _) => asked++;
 
@@ -256,5 +254,8 @@ public sealed partial class MainWindowTests
         Assert.Equal(0, asked);
         open.Vm.PreviewShowsStage = true;
         Assert.True(open.Vm.PreviewIsStage);
+        // What was chosen on the other computer stays for it.
+        Assert.True(open.Vm.PreviewShowsBroadcast);
+        Assert.False(open.Vm.PreviewIsBroadcast);
     }
 }

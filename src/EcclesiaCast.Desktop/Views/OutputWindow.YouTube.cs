@@ -33,14 +33,14 @@ public sealed partial class OutputWindow
         Projected.YouTubeDoubleClicked += (_, _) =>
         {
             if (CoversOperator)
-                TurnOffFromYouTube();
+                TurnOffAndGoBack();
         };
         // Esc with the keyboard in the video (it was clicked): the same as in
         // the operator's window, on whatever screen this is.
         Projected.YouTubeEscapePressed += (_, _) =>
         {
             if (!IsFloating)
-                TurnOffFromYouTube();
+                TurnOffAndGoBack();
         };
     }
 
@@ -73,11 +73,15 @@ public sealed partial class OutputWindow
         menu.ClearValue(ContextMenu.PlacementRectProperty);
     }
 
-    private void TurnOffFromYouTube()
+    /// <summary>Brings the operator's window to the front (the tests say what that is).</summary>
+    internal Action BringOperatorBack { get; set; } = () =>
+        (Avalonia.Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow?.Activate();
+
+    /// <summary>Esc or a double click on the output: off, and back to the operator's window, as WPF.</summary>
+    private void TurnOffAndGoBack()
     {
         TurnOffRequested?.Invoke(this, EventArgs.Empty);
-        // The video had the keyboard, and it is not seen any more.
-        (Avalonia.Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow?.Activate();
+        BringOperatorBack();
     }
 
     /// <summary>The way back drawn by this window would be behind the video: the page shows it.</summary>

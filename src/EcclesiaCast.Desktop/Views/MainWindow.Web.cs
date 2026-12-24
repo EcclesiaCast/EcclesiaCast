@@ -21,6 +21,7 @@ public sealed partial class MainWindow
         if (browser is null || WebPanelView is not null || _vm is not { } vm)
             return;
 
+        PreviewBroadcast.Factory = browser;
         var panel = new WebPanel(browser);
         WebPanelView = panel;
         CenterPanel.Children.Add(panel);

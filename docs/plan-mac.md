@@ -2626,39 +2626,27 @@ se abrió ningún programa).** Arreglado en la misma tanda: «Qué falta en Mac�
 Esc en «Actualizar», «Líneas por diapositiva» con un sermón abierto, el tamaño de ventana guardado por
 WPF, el cartel «Esc ×2» y Ctrl+, para Ajustes.
 
+**Tanda 28v (24/12/2026): se cerró el resto de la lista.** Quedaron igual que en WPF la pantalla
+elegida para la salida y el escenario (las dos guardan lo mismo, y ante la duda no se tapa la del
+operador), las teclas (←/→ apretadas, Ctrl+Z en una caja, Supr), la grilla que sigue a la diapositiva,
+la vista «Transmisión», los botones de la cuenta regresiva, reordenar medios arrastrando, el degradé,
+las miniaturas de fondo, el sonido de los avisos, la precarga, cómo abre la ventana, el carrusel vacío,
+Esc y doble clic sobre la salida, «Versión nueva» y «Actualizar».
+
 *Falta*
-1. Los botones de la cuenta regresiva en la barra de estado (pausar, sumar y restar tiempo, ✕).
-2. La vista «Transmisión»: en LIVE/PREVIEW, en la Multivista y como vista previa en «Estilos de la
-   transmisión». La nueva además apaga la preferencia guardada (`PreviewShowsBroadcast`).
-3. Reordenar medios dentro de una pestaña arrastrando las tarjetas.
-4. Supr para borrar una diapositiva y para mandar a la papelera la canción o el sermón de la lista.
-5. El degradé del fondo en el editor de temas (se dibuja, pero no se puede cambiar).
-6. La miniatura del fondo en los botones «Fondo» y «Biblia» sobre la grilla.
-7. Las miniaturas en los menús «Elegir…» de la cuenta regresiva.
-8. El sonido de los avisos.
-9. El gotero del selector de color (quitado a propósito).
-10. Que la grilla siga a la diapositiva movida, duplicada o borrada.
-11. Soltar un archivo del Explorador sobre la página del panel web (deducido, sin probar).
-12. Precargar la imagen al dejar el mouse sobre una tarjeta.
+1. El gotero del selector de color (quitado a propósito).
+2. Soltar un archivo del Explorador sobre la página del panel web (deducido, sin probar).
+3. En Mac, la vista «Transmisión»: necesita un navegador que Mac no tiene. Sigue en «Qué falta en
+   Mac» y en `sitio/mac.html`.
 
 *Es distinto*
-1. **La pantalla elegida para la salida y el escenario no pasa de una interfaz a la otra:** WPF guarda
-   `\\.\DISPLAYn` y Avalonia el nombre del monitor. Con tres pantallas puede salir en la equivocada.
-2. La primera vez abre a 1280×800, sin maximizar, sin posición y sin achicarse en pantallas chicas.
-3. ←/→ mantenida apretada no frena al final del elemento de la lista.
-4. Ctrl+Z dentro de una caja de texto de la ventana principal podría deshacer la canción y no lo
-   escrito (sin probar).
-5. Pestaña de medios vacía: falta la explicación del carrusel.
-6. Con la barra de medios achicada queda visible «en transmisión».
-7. El corrector usa siempre el diccionario `es_AR`; WPF, el de Windows.
-8. Ajustes tiene una sección «General» (idioma), y desenchufar una pantalla avisa (agregados).
-9. Esc o doble clic sobre la salida no vuelven a traer la ventana principal.
+1. El corrector usa siempre el diccionario `es_AR`; WPF, el de Windows.
+2. Ajustes tiene una sección «General» (idioma), y desenchufar una pantalla avisa (agregados).
+3. En Mac, «Versión nueva» sigue en la barra de arriba, porque el menú va en la barra del sistema.
 
-*Se ve distinto*
-1. Multivista sin la tercera celda (el texto del menú dice sólo «público y escenario»).
-2. «Versión nueva» está en la barra de arriba y no en la fila del menú.
-3. Al arrastrar un medio no se ve la tarjeta siguiendo al mouse.
-4. «Actualizar» sin el título «Lo que trae» ni las ayudas emergentes.
+Sólo se confirma a mano: las pantallas con tres monitores y lo guardado por WPF, las flechas apretadas
+en un teclado real, la transmisión con WebView2 (recuadro, Multivista y «Estilos»), arrastrar medios,
+los sonidos y cómo abre la ventana en una pantalla de 1366×768.
 
 Sin revisar a fondo: el dibujo fino de la salida y el escenario (textos, sombras, curvas), los
 diseñadores control por control, los textos de las ayudas y el recorrido de bienvenida. Para eso hace

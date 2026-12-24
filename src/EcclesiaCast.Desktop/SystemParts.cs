@@ -19,6 +19,9 @@ public sealed class SystemParts
     /// </summary>
     public Func<int, int, int, int, string?>? ScreenName { get; init; }
 
+    /// <summary>The system's sound for a notice of each kind; without it (and outside a Mac) notices are silent.</summary>
+    public Action<Presentation.Platform.NoticeKind>? NoticeSound { get; init; }
+
     /// <summary>What starts an update's setup.exe; without it the program does not update itself this way.</summary>
     public Core.Updates.IInstallerLauncher? Installer { get; init; }
 

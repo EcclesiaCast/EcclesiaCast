@@ -227,6 +227,18 @@ public sealed class WebView2Browser : IWebBrowser
 
     // ── Los cuadros ──────────────────────────────────────────────
 
+    private bool _darkBackdrop;
+
+    public bool DarkBackdrop
+    {
+        get => _darkBackdrop;
+        set
+        {
+            _darkBackdrop = value;
+            Do(() => _controller.DefaultBackgroundColor = value ? Color.FromArgb(0x0B, 0x0D, 0x12) : Color.White);
+        }
+    }
+
     public bool IsVisible
     {
         get => Read(() => _controller.IsVisible);

@@ -2,6 +2,7 @@ using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Windows.Web;
 using EcclesiaCast.Platform.Windows;
 using EcclesiaCast.Platform.Windows.Listening;
+using EcclesiaCast.Presentation.Platform;
 
 namespace EcclesiaCast.Desktop.Windows;
 
@@ -22,6 +23,7 @@ internal static class Program
         new()
         {
             ScreenName = WindowsScreenNames.At,
+            NoticeSound = kind => WindowsSounds.Notice(kind == NoticeKind.Error, kind == NoticeKind.Warning),
             Web = new WebView2Factory(DesktopPlatform.SystemPaths.DataFolder),
             Documents = new WindowsPdfRenderer(),
             Decks = new PowerPointConverter(),

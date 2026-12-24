@@ -7,9 +7,9 @@
         Width="1120" Height="740" MinWidth="900" MinHeight="600"
         ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
     <!-- Copia de BroadcastStyleWindow.xaml de WPF; lo que decide está en
-         BroadcastStyleViewModel. La Mac no tiene la vista previa con WebView2:
-         en su lugar, un texto y «Ver en el navegador» (plan-mac.md); por eso
-         tampoco está «Ver cómo queda» de las transiciones. Los botones
+         BroadcastStyleViewModel. La Mac no tiene navegador adentro del programa:
+         en su lugar, un texto y «Ver en el navegador» (plan-mac.md), y no está
+         «Ver cómo queda» de las transiciones. Los botones
          de opción no llevan GroupName: cada grupo va solo en su panel (guía, 5). -->
     <Window.Resources>
         <!-- Botón de elección única (posición, placa, fondo) -->
@@ -152,7 +152,11 @@
                                    Text="{t:T Transmision.Estilos.AvisoCuentaAyuda}"/>
                     </StackPanel>
 
-                    <TextBlock Classes="field" TextWrapping="Wrap" Margin="0,16,0,0"
+                    <Button Name="PlayButton" Content="{t:T Transmision.Estilos.VerComoQueda}" Theme="{StaticResource DarkButton}"
+                            Padding="14,7" Margin="0,16,0,0" HorizontalAlignment="Left" IsVisible="False"
+                            Click="PlayTransitions_Click" ToolTip.Tip="{t:T Transmision.Estilos.VerComoQuedaAyuda}"/>
+
+                    <TextBlock Classes="field" TextWrapping="Wrap" Margin="0,12,0,0"
                                Text="{t:T Transmision.Estilos.GuardarAviso}"/>
                 </StackPanel>
             </ScrollViewer>
@@ -354,18 +358,24 @@
             </Grid>
             </DockPanel>
 
-            <!-- Vista previa: en la Mac, en el navegador -->
+            <!-- Vista previa: la misma página que carga OBS, sobre una cámara inventada.
+                 Sin navegador (una Mac), se ve en el navegador de la computadora. -->
             <Grid Grid.Column="2" RowDefinitions="Auto,*">
-                <TextBlock Classes="field" Text="Vista previa" Margin="0,0,0,6"/>
+                <TextBlock Name="PreviewTitle" Classes="field" Text="Vista previa" Margin="0,0,0,6"/>
                 <Border Grid.Row="1" Background="#0B0D12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
                         CornerRadius="6">
-                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420" Margin="20">
+                    <Panel>
+                    <controls:AspectFitBox Name="PreviewSlot" AspectRatio="1.7777777777777777" IsVisible="False" Margin="2">
+                        <controls:BroadcastView Name="Preview"/>
+                    </controls:AspectFitBox>
+                    <StackPanel Name="PreviewElsewhere" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420" Margin="20">
                         <TextBlock Name="PreviewNote" Foreground="{StaticResource MutedBrush}" FontSize="13"
                                    TextAlignment="Center" TextWrapping="Wrap"/>
                         <Button Name="BrowserButton" Content="Ver en el navegador" Theme="{StaticResource DarkButton}"
                                 Padding="14,8" Margin="0,14,0,0" HorizontalAlignment="Center"
                                 Click="Browser_Click"/>
                     </StackPanel>
+                    </Panel>
                 </Border>
             </Grid>
         </Grid>

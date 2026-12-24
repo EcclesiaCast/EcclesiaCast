@@ -46,6 +46,18 @@ public interface IWebBrowser : IDisposable
 
     double Zoom { get; set; }
 
+    /// <summary>
+    /// What a page with no background of its own is drawn over: the program's
+    /// dark instead of white (the page of the stream is see-through).
+    /// </summary>
+    bool DarkBackdrop
+    {
+        get => false;
+        set
+        {
+        }
+    }
+
     void Navigate(string address);
 
     void GoBack();

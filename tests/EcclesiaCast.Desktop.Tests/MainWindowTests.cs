@@ -49,6 +49,9 @@ public sealed partial class MainWindowTests
             if (hiddenFeature is not null)
                 Sample.TurnOn(hiddenFeature);
             Vm = Sample.Build(split, keyboard, platform);
+            // As where there is no browser: a test never turns the server of
+            // the stream on (it would listen on the network of this computer).
+            Vm.HasBroadcastView = false;
             if (video)
                 MainWindowSamples.PlayVideo(Vm);
             Settings = Sample.WindowSettings;

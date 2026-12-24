@@ -348,18 +348,31 @@ public sealed class BroadcastStyleViewModel
     /// layer: a call to the page's <c>paint</c>. <paramref name="backgroundUrl"/> is where
     /// the preview can load the background file from (null when it has none to load).
     /// </summary>
-    public string PreviewScript(Func<BroadcastStyle, string?> backgroundUrl)
+    /// <remarks>
+    /// <paramref name="main"/> and <paramref name="label"/> are the steps of «Ver cómo queda»
+    /// (empty takes the words away); without them, the sample of the layer.
+    /// </remarks>
+    public string PreviewScript(Func<BroadcastStyle, string?> backgroundUrl, string? main = null, string? label = null)
     {
         var style = Current.Clamp();
-        var (main, label) = Sample();
+        if (main is null)
+            (main, label) = Sample();
 
+        var transitions = _transitions.Clamp();
         var output = new JsonObject
         {
-            ["showText"] = true,
+            ["transitions"] = transitions == BroadcastTransitions.Default ? null : JsonSerializer.SerializeToNode(transitions, Json),
+            ["layer"] = Channel switch
+            {
+                OutputChannel.Bible => "bible",
+                OutputChannel.Songs or OutputChannel.Sermons => "songs",
+                _ => "announcements",
+            },
+            ["showText"] = main.Length > 0,
             ["mainText"] = main,
             ["secondaryText"] = string.Empty,
             ["caption"] = string.Empty,
-            ["label"] = label,
+            ["label"] = label ?? string.Empty,
             ["blank"] = false,
             ["mainMarks"] = new JsonArray(),
             ["secondaryMarks"] = new JsonArray(),

@@ -20,7 +20,8 @@ public sealed partial class MainWindowTests
         Assert.False(preview.IsVisible);
 
         // The PREVIEW tab of the strip on show.
-        var tabs = live.GetVisualDescendants().OfType<RadioButton>().ToList();
+        // TRANSMISIÓN is there only where the program can show the stream.
+        var tabs = live.GetVisualDescendants().OfType<RadioButton>().Where(t => t.IsVisible).ToList();
         Assert.Equal(3, tabs.Count);
         tabs[1].IsChecked = true;
         Dispatcher.UIThread.RunJobs();

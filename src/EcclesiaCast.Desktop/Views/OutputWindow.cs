@@ -85,7 +85,7 @@ public sealed partial class OutputWindow : FullScreenWindow
             if (!CoversOperator)
                 return;
             e.Handled = true;
-            TurnOffRequested?.Invoke(this, EventArgs.Empty);
+            TurnOffAndGoBack();
         };
         // The window never takes the keyboard on purpose, so Esc reaches the
         // operator's window; should a click give it the keyboard all the same,
@@ -95,7 +95,7 @@ public sealed partial class OutputWindow : FullScreenWindow
             if (e.Key != Key.Escape || !CoversOperator)
                 return;
             e.Handled = true;
-            TurnOffRequested?.Invoke(this, EventArgs.Empty);
+            TurnOffAndGoBack();
         };
         // The frames per second and the memory, in the log while it is on.
         _report = new VideoReport(() => Projected.Video);

@@ -396,10 +396,15 @@ public sealed class YouTubeOutputTests : IDisposable
         var off = 0;
         _output.TurnOffRequested += (_, _) => off++;
 
+        var back = 0;
+        _output.Window!.BringOperatorBack = () => back++;
+
         Browser.Say("dblclick");
         Assert.Equal(1, off);
         Browser.Say("esc");
         Assert.Equal(2, off);
+        // Each time the operator's window comes back to the front.
+        Assert.Equal(2, back);
         // No menu of a full screen.
         Browser.Say("menu");
     }

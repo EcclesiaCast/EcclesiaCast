@@ -123,10 +123,33 @@ public sealed partial class MainViewModel
         UpdateBroadcastPreview();
     }
 
+    /// <summary>
+    /// The interface can show the stream inside the window. False where it has
+    /// no browser (the Avalonia program on a Mac): what was chosen on a
+    /// computer that can stays remembered, and the box shows what it has.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewIsStage), nameof(PreviewIsBroadcast), nameof(PreviewIsNext), nameof(SplitPreviewMode),
+        nameof(MultiviewTitle), nameof(MultiviewMenuText), nameof(MultiviewMenuHint), nameof(MultiviewButtonHint))]
+    private bool _hasBroadcastView = true;
+
+    partial void OnHasBroadcastViewChanged(bool value) => UpdateBroadcastPreview();
+
+    // The Multivista names what it shows: two views without a browser.
+    public string MultiviewTitle => HasBroadcastView ? Textos.Multivista_ConTransmision_Titulo : Textos.Multivista_Titulo;
+
+    public string MultiviewMenuText => HasBroadcastView ? Textos.Menu_Ver_Multivista_ConTransmision : Textos.Menu_Ver_Multivista;
+
+    public string MultiviewMenuHint =>
+        HasBroadcastView ? Textos.Menu_Ver_Multivista_ConTransmisionAyuda : Textos.Menu_Ver_MultivistaAyuda;
+
+    public string MultiviewButtonHint =>
+        HasBroadcastView ? Textos.Multivista_ConTransmision_BotonAyuda : Textos.Multivista_Boton_Ayuda;
+
     /// <summary>What the split PREVIEW box shows: 0 = Siguiente, 1 = Escenario, 2 = Transmisión.</summary>
     public int SplitPreviewMode
     {
-        get => PreviewShowsBroadcast ? 2 : PreviewShowsStage ? 1 : 0;
+        get => HasBroadcastView && PreviewShowsBroadcast ? 2 : PreviewShowsStage ? 1 : 0;
         set
         {
             PreviewShowsBroadcast = value == 2;
@@ -169,13 +192,13 @@ public sealed partial class MainViewModel
     /// The PREVIEW box shows the stage screen instead of the next slide: the
     /// ESCENARIO tab when merged, the Siguiente / Escenario toggle when split.
     /// </summary>
-    public bool PreviewIsStage => IsOutputMerged ? MergedTab == 2 : PreviewShowsStage && !PreviewShowsBroadcast;
+    public bool PreviewIsStage => IsOutputMerged ? MergedTab == 2 : PreviewShowsStage && !PreviewIsBroadcast;
 
     /// <summary>
     /// The PREVIEW box shows the stream as OBS sees it (the page of
     /// «/salida»): the TRANSMISIÓN tab when merged, the Transmisión toggle when split.
     /// </summary>
-    public bool PreviewIsBroadcast => IsOutputMerged ? MergedTab == 3 : PreviewShowsBroadcast;
+    public bool PreviewIsBroadcast => HasBroadcastView && (IsOutputMerged ? MergedTab == 3 : PreviewShowsBroadcast);
 
     /// <summary>The PREVIEW box shows the slide that comes next.</summary>
     public bool PreviewIsNext => !PreviewIsStage && !PreviewIsBroadcast;
@@ -197,7 +220,8 @@ public sealed partial class MainViewModel
     {
         // The Multivista window (tanda 10) shows the same page, with its own view.
         var inBox = ShowPreviewPanel && PreviewIsBroadcast;
-        if (!inBox && !IsMultiviewOpen)
+        var inMultiview = IsMultiviewOpen && HasBroadcastView;
+        if (!inBox && !inMultiview)
         {
             BroadcastPreviewAddress = null;
             MultiviewBroadcastAddress = null;
@@ -214,7 +238,7 @@ public sealed partial class MainViewModel
 
         // «localhost»: the same address OBS on this computer uses.
         BroadcastPreviewAddress = inBox ? _remote!.BroadcastAddress : null;
-        MultiviewBroadcastAddress = IsMultiviewOpen ? _remote!.BroadcastAddress : null;
+        MultiviewBroadcastAddress = inMultiview ? _remote!.BroadcastAddress : null;
     }
 
     /// <summary>
