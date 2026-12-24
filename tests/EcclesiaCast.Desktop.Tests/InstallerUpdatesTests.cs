@@ -203,8 +203,17 @@ public sealed class InstallerUpdatesTests : IDisposable
         await running.StandardOutput.ReadToEndAsync(Cancel);
         await running.WaitForExitAsync(Cancel);
         Assert.Equal(0, running.ExitCode);
+    }
 
-        // Trying again downloads over the one that was held.
+    [Fact]
+    public async Task Trying_again_downloads_over_the_installer_that_was_held()
+    {
+        using var server = new LocalHttpServer(_ => ServerResponse.Ok(_installer));
+        var (updates, _, _) = Make();
+        var offer = Offer(server.BaseUrl + "/s.exe");
+
+        var path = await updates.PrepareAsync(offer, new Progress<UpdateProgress>(), Cancel);
+
         Assert.Equal(path, await updates.PrepareAsync(offer, new Progress<UpdateProgress>(), Cancel));
     }
 

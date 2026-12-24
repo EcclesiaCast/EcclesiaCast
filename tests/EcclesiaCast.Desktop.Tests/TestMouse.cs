@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Input.Raw;
+using Avalonia.Interactivity;
 using Avalonia.Platform;
 
 namespace EcclesiaCast.Desktop.Tests;
@@ -30,9 +31,15 @@ internal static class TestMouse
     public static void Click(TopLevel root, Point at, MouseButton button = MouseButton.Left,
         RawInputModifiers keys = RawInputModifiers.None)
     {
+        // The press's own stamp, not the time after it: what the press does (open
+        // a chapter) took longer than a double click with the computer busy.
+        ulong? stamp = null;
+        void Note(object? sender, PointerPressedEventArgs e) => stamp ??= e.Timestamp;
+        root.AddHandler(InputElement.PointerPressedEvent, Note, RoutingStrategies.Tunnel, handledEventsToo: true);
         root.MouseDown(at, button, keys);
-        // Read right after the press: a few milliseconds after its own stamp at most.
-        LastClick.AddOrUpdate(root.PlatformImpl!, new StrongBox<ulong>(Now(root)));
+        root.RemoveHandler(InputElement.PointerPressedEvent, Note);
+
+        LastClick.AddOrUpdate(root.PlatformImpl!, new StrongBox<ulong>(stamp ?? Now(root)));
         root.MouseUp(at, button, keys);
     }
 

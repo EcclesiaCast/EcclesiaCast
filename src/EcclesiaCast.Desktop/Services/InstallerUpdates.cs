@@ -97,16 +97,16 @@ public sealed class InstallerUpdates(
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            throw UpdateException.NotValid("No se pudo volver a leer el instalador: " + ex.Message);
+            // These words are for the log; the window has its own (UpdateWindow.MessageOf).
+            throw new UpdateException(UpdateFailure.Invalid, "No se pudo volver a leer el instalador", ex);
         }
 
-        if (problem is null && !await Task.Run(
-                () => SignaturePolicy.Accepts(InstalledSignature(), signatures.Read(path)), cancellation))
-        {
-            problem = "La firma del instalador cambió después de comprobarla";
-        }
+        if (problem is not null)
+            throw UpdateException.NotValid(problem);
+        if (!await Task.Run(() => SignaturePolicy.Accepts(InstalledSignature(), signatures.Read(path)), cancellation))
+            throw new UpdateException(UpdateFailure.Invalid, "La firma del instalador cambió después de comprobarla");
 
-        return problem is null ? path : throw UpdateException.NotValid(problem);
+        return path;
     }
 
     /// <summary>The path of an open file with every link on the way already followed.</summary>
