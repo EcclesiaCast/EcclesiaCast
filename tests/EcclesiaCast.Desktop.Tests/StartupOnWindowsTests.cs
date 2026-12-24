@@ -39,9 +39,10 @@ public sealed class StartupOnWindowsTests
     }
 
     [AvaloniaFact]
-    public void A_picture_already_in_its_place_is_not_written_over()
+    public void A_picture_already_there_is_not_written_over_and_the_installer_is_asked_what_was_chosen()
     {
-        using var program = new ProgramTests.TestProgram(data: folder =>
+        var choices = new Choices();
+        using var program = new ProgramTests.TestProgram(new SystemParts { InstallerChoices = choices }, folder =>
         {
             Directory.CreateDirectory(Path.Combine(folder, "logos"));
             File.WriteAllText(Path.Combine(folder, "logos", DefaultLogo.FileName), "la de la iglesia");
@@ -51,16 +52,6 @@ public sealed class StartupOnWindowsTests
 
         Assert.Equal("la de la iglesia", File.ReadAllText(LogoFile));
         Assert.DoesNotContain(program.Services.GetRequiredService<ILogoRepository>().GetAll(), l => l.Path == LogoFile);
-    }
-
-    [AvaloniaFact]
-    public void The_answers_given_to_the_installer_reach_the_program()
-    {
-        var choices = new Choices();
-        using var program = new ProgramTests.TestProgram(new SystemParts { InstallerChoices = choices });
-
-        program.Services.GetRequiredService<MainViewModel>();
-
         Assert.Contains(LowPerformance.InstallerValueName, choices.Asked);
     }
 
