@@ -13,6 +13,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - La interfaz nueva, cuando corre en Windows, ya puede «Seguir la canción» (beta) como la de
   siempre, donde esté activada: elegir de dónde escucha y qué hace, bajar el reconocedor de voz y
   verlo trabajar abajo. En Mac sigue sin estar.
+- La interfaz nueva, cuando corre en Windows, ya muestra las miniaturas de las imágenes y los
+  videos como la de siempre, la barra «Volumen» maneja el volumen del programa en Windows y el
+  sonido sigue al parlante cuando se cambia la salida.
 - La interfaz nueva, cuando corre en Windows, ya trae los PDF y las presentaciones de PowerPoint
   como la de siempre (antes pedía pasarlos a mano). Las presentaciones se convierten de a una, con
   un botón para cancelar; si la computadora no tiene PowerPoint, lo avisa. En las dos interfaces,

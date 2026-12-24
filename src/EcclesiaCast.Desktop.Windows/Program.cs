@@ -18,5 +18,8 @@ internal static class Program
             WindowCapture = () => new WindowsWindowCapture(),
             Listening = new SongListening(
                 new WindowsSoundInput(), new SpeechEarModel(), dispatcher => new SongListener(dispatcher)),
+            Thumbnails = paths => new WindowsThumbnailer(paths),
+            ProgramVolume = new WindowsProgramVolume(),
+            SoundOutputs = new SoundOutputWatch(AudioEndpointWatcher.Start, AudioEndpointWatcher.Stop),
         });
 }

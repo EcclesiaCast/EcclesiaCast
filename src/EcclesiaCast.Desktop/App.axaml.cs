@@ -185,6 +185,7 @@ public sealed partial class App : Application
         vm?.StopWindowCapture();
         vm?.ShutDownListening();
         _services.GetService<IPowerGuard>()?.EndProjecting();
+        Parts.SoundOutputs?.Stop();
         // A PowerPoint being converted is let end, so it does not stay running.
         (PlatformServices.Decks as QueuedDecks)?.Close(TimeSpan.FromSeconds(15));
         // A new version downloaded and waiting goes in now that the program

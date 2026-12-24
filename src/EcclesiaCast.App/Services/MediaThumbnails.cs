@@ -79,60 +79,16 @@ public static class MediaThumbnails
     }
 
     /// <summary>Deletes a generated thumbnail; ignores the media's own file.</summary>
-    public static void Delete(string? thumbnailPath)
-    {
-        if (string.IsNullOrWhiteSpace(thumbnailPath))
-            return;
-
-        try
-        {
-            // Only ever remove PNGs we generated into our own folder.
-            if (Path.GetDirectoryName(thumbnailPath)?.Equals(Directory, StringComparison.OrdinalIgnoreCase) == true
-                && File.Exists(thumbnailPath))
-                File.Delete(thumbnailPath);
-        }
-        catch (Exception ex)
-        {
-            Log.Debug(ex, "No se pudo borrar la miniatura {Path}", thumbnailPath);
-        }
-    }
+    public static void Delete(string? thumbnailPath) =>
+        Presentation.Services.ThumbnailFiles.Delete(Directory, thumbnailPath);
 
     /// <summary>
     /// Removes generated PNGs no longer referenced by any media item. Files WPF
     /// still has open (a poster currently on screen) simply fail to delete and
     /// get picked up on a later run.
     /// </summary>
-    public static void DeleteOrphans(IEnumerable<string?> referenced)
-    {
-        try
-        {
-            if (!System.IO.Directory.Exists(Directory))
-                return;
-
-            var inUse = new HashSet<string>(
-                referenced.Where(p => !string.IsNullOrWhiteSpace(p))!,
-                StringComparer.OrdinalIgnoreCase);
-
-            foreach (var file in System.IO.Directory.EnumerateFiles(Directory, "*.png"))
-            {
-                if (inUse.Contains(file))
-                    continue;
-
-                // A poster is written to disk a moment before its item is saved
-                // to the library; sweeping in between would delete the poster
-                // of an image that is just being imported.
-                if (DateTime.UtcNow - File.GetLastWriteTimeUtc(file) < TimeSpan.FromMinutes(2))
-                    continue;
-
-                try { File.Delete(file); }
-                catch (IOException) { /* still open in the UI; next run gets it */ }
-            }
-        }
-        catch (Exception ex)
-        {
-            Log.Debug(ex, "No se pudieron limpiar las miniaturas huérfanas");
-        }
-    }
+    public static void DeleteOrphans(IEnumerable<string?> referenced) =>
+        Presentation.Services.ThumbnailFiles.DeleteOrphans(Directory, referenced);
 
     /// <summary>
     /// The image shrunk to <see cref="PosterSize.LongSide"/> on its long side,

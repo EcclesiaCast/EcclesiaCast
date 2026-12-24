@@ -29,7 +29,19 @@ public sealed class SystemParts
 
     /// <summary>What «Seguir la canción» listens with.</summary>
     public SongListening? Listening { get; init; }
+
+    /// <summary>The poster pictures of the library. Without it the cards show none of their own.</summary>
+    public Func<IPlatformPaths, IThumbnailer>? Thumbnails { get; init; }
+
+    /// <summary>The volume the system keeps for the whole program.</summary>
+    public IProgramVolume? ProgramVolume { get; init; }
+
+    /// <summary>Watching for the speakers being changed, so the sound follows.</summary>
+    public SoundOutputWatch? SoundOutputs { get; init; }
 }
+
+/// <summary>Starts and ends the watch over the system's sound outputs.</summary>
+public sealed record SoundOutputWatch(Action Start, Action Stop);
 
 /// <summary>The sound inputs, the speech recogniser's model and what listens with it.</summary>
 public sealed record SongListening(

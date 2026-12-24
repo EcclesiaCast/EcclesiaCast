@@ -296,6 +296,7 @@ public sealed class ProgramTests
             PlatformServices.Video = _videoBefore;
             PlatformServices.Notices = _noticesBefore;
             PlatformServices.Spelling = null;
+            PlatformServices.ProgramVolume = null;
             // It would go on writing in this library, which is about to go.
             FloatingOutputSettings.Load(new MemorySettings());
             Environment.SetEnvironmentVariable(Variable, _variableBefore);

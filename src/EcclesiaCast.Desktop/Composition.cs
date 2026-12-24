@@ -117,6 +117,9 @@ public static class Composition
         PlatformServices.Notices = platform.Notices;
         PlatformServices.Paths = platform.Paths;
         PlatformServices.Video = videoEngine;
+        PlatformServices.ProgramVolume = platform.Parts.ProgramVolume;
+        // As WPF, before any player: it says when the speakers were changed.
+        platform.Parts.SoundOutputs?.Start();
         // PDF pages: the reader the project of the system brings (Windows), or
         // the Mac's own. PowerPoint only where it is brought, one at a time.
         PlatformServices.Documents = platform.Parts.Documents ?? MacPdfRenderer.ForThisSystem();
@@ -143,7 +146,10 @@ public static class Composition
         services.AddSingleton<IFontCatalog>(AvaloniaFontCatalog.Current);
         services.AddSingleton<AvaloniaClipboardText>();
         services.AddSingleton<IClipboardText>(sp => sp.GetRequiredService<AvaloniaClipboardText>());
-        services.AddSingleton<IThumbnailer, AvaloniaThumbnailer>();
+        if (platform.Parts.Thumbnails is { } thumbnails)
+            services.AddSingleton(_ => thumbnails(platform.Paths));
+        else
+            services.AddSingleton<IThumbnailer, AvaloniaThumbnailer>();
         services.AddSingleton<IInstallerSettings, NoInstallerSettings>();
         if (platform.Parts.Web is { } web)
             services.AddSingleton(web);
