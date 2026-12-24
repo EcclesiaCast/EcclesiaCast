@@ -19,6 +19,9 @@ public sealed class WindowsNowPlaying : INowPlaying
     private GlobalSystemMediaTransportControlsSession? _session;
     private bool _started;
 
+    /// <summary>A cover that takes long must not put the song before over the one that plays now.</summary>
+    private readonly NewestAnswer _reads = new();
+
     /// <summary>Bumped on every start and stop, so a slow answer from Windows is ignored when it is stale.</summary>
     private int _generation;
 
@@ -171,13 +174,17 @@ public sealed class WindowsNowPlaying : INowPlaying
 
     private async Task ReadTrackAsync(GlobalSystemMediaTransportControlsSession session)
     {
+        int read;
+        lock (_gate)
+            read = _reads.Ask();
+
         try
         {
             var properties = await session.TryGetMediaPropertiesAsync();
             var cover = await ReadCoverAsync(properties);
             lock (_gate)
             {
-                if (!ReferenceEquals(_session, session))
+                if (!ReferenceEquals(_session, session) || !_reads.Accept(read))
                     return;
 
                 Track = new PlayingTrack(
