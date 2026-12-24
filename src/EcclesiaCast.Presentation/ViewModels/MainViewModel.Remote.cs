@@ -262,6 +262,8 @@ public sealed partial class MainViewModel
         return PortablePath.IsInside(_thumbnails.Directory, poster) ? poster : null;
     }
 
+    IScreenPicture? IRemoteHost.CaptureScreen(int maxLongSide) => _projection.CaptureScreen(maxLongSide);
+
     /// <summary>
     /// What the streaming page draws: the words as the congregation sees
     /// them, with the theme's styling, and nothing else. Clear, Black and
@@ -297,7 +299,9 @@ public sealed partial class MainViewModel
         var onStream = IsProjecting ? _presentation.NamePlate : null;
         var plate = parts.DrawsPlate ? onStream : null;
         var plateFile = plate is null ? null : ((IRemoteHost)this).GetNamePlateFile();
-        var cover = parts.CoveredByPlate ? onStream : null;
+        // The quick text is the exception: it stays, above the plate.
+        var besidePlate = slide?.BesideNamePlate == true;
+        var cover = parts.CoveredByPlate && !besidePlate ? onStream : null;
 
         // The page of the plates gets the «aviso al pie» too, unseen: it only
         // needs to know how high to sit.
@@ -316,18 +320,25 @@ public sealed partial class MainViewModel
             ? SermonSlides.CardText(slide?.MainText ?? string.Empty, over)
             : slide?.MainText ?? string.Empty;
 
+        // Nor under a countdown that goes only to the stream, while the
+        // projector keeps them. The code of an announcement goes with its words,
+        // as a picture.
+        var showText = belongs && let && OutputChannels.HasWords(onAir) && slide is not null
+                       && !(overlays && countdown is not null);
+        var qr = showText && onAir == OnAirSource.Song && _liveIsSermon
+            ? over?.TextBoxes.FirstOrDefault(b => b.Qr)?.Text
+            : null;
+
         return new RemoteOutput(
             // With a picture, a video or a web page alone on the screen the
             // words are under it: the stream does not bring them back.
-            // Nor under a countdown that goes only to the stream, while the
-            // projector keeps them.
-            ShowText: belongs && let && OutputChannels.HasWords(onAir) && slide is not null
-                      && !(overlays && countdown is not null),
+            ShowText: showText,
             MainText: streamMain,
             SecondaryText: slide?.SecondaryText ?? string.Empty,
             Caption: theme.ShowCaption ? slide?.Caption ?? string.Empty : string.Empty,
             Overlay: overlays || liftsPlate ? overlayText : string.Empty,
             OverlayHidden: !overlays && liftsPlate,
+            Vertical: BroadcastShapeSettings.IsVertical,
             Countdown: overlays ? countdown?.Format(DateTimeOffset.Now) ?? string.Empty : string.Empty,
             CountdownHeading: !overlays || countdown is null || countdown.HasFinished(DateTimeOffset.Now)
                 ? string.Empty
@@ -343,6 +354,7 @@ public sealed partial class MainViewModel
             AlignV: (over?.AlignV ?? theme.AlignV).ToString().ToLowerInvariant(),
             MainMarks: withBoxes ? [] : Marks(_presentation.Highlight.Resolve(slide?.MainText)),
             SecondaryMarks: Marks(_presentation.Highlight.Resolve(slide?.SecondaryText, includeSpans: false)),
+            Emphasis: withBoxes ? null : EmphasisOf(slide, theme, over),
             Media: parts.Media && let ? OnAirMedia() : null,
             Style: channel != OutputChannel.Plates && style is { FollowProjector: false }
                 ? style with { BackgroundFile = Path.GetFileName(style.BackgroundFile) }
@@ -371,6 +383,7 @@ public sealed partial class MainViewModel
             PlateStyle: plate?.Look,
             PlateCover: cover is not null,
             PlateCoverMs: cover?.Look.ExitMs ?? 0,
+            PlateBesideWords: besidePlate && plate is not null,
             Transitions: transitions == BroadcastTransitions.Default ? null : transitions,
             // Whose transitions the words take: the page with everything takes
             // the ones of what is on the screen.
@@ -378,11 +391,27 @@ public sealed partial class MainViewModel
             // The countdown's look, and its background when it carries one.
             CountdownStyle: overlays && countdown is not null ? countdown.Style.Normalized() : null,
             CountdownBackdrop: countdownFile is null ? string.Empty : NamePlateMedia.IsVideo(countdownFile) ? "video" : "imagen",
-            CountdownBackdropKey: countdownFile is null ? string.Empty : PlateFileKey(countdownFile));
+            CountdownBackdropKey: countdownFile is null ? string.Empty : PlateFileKey(countdownFile),
+            Qr: Rendering.QrCodes.PngDataUri(qr),
+            DecorBehind: showText ? _streamElements.Key(over?.FreeElements, behind: true, BroadcastShapeSettings.IsVertical) : string.Empty,
+            DecorFront: showText ? _streamElements.Key(over?.FreeElements, behind: false, BroadcastShapeSettings.IsVertical) : string.Empty);
 
         // The page asks for the picture again only when it is another file.
         static string PlateFileKey(string file) =>
             $"{Path.GetFileName(file).GetHashCode():x}-{new FileInfo(file).Length}";
+
+        // The words between asterisks, in the projector's second letter.
+        static RemoteEmphasis? EmphasisOf(SlideContent? slide, SlideTheme theme, SlideOverride? over)
+        {
+            if (slide is not { Emphasis.Count: > 0 })
+                return null;
+            var look = EmphasisLook.Of(theme, over);
+            var color = string.Equals(look.Color, over?.TextColor ?? theme.TextColor, StringComparison.OrdinalIgnoreCase)
+                ? string.Empty
+                : look.Color;
+            return new RemoteEmphasis(Marks(slide.Emphasis), look.Heavier ? string.Empty : look.FontFamily,
+                look.Heavier, color);
+        }
 
         static IReadOnlyList<int[]> Marks(IReadOnlyList<TextSpan> spans) =>
             spans.Select(s => new[] { s.Start, s.Length }).ToList();
@@ -461,6 +490,10 @@ public sealed partial class MainViewModel
 
     string? IRemoteHost.GetCountdownBackdropFile() => CountdownBackdropFile();
 
+    private readonly StreamElements _streamElements = new();
+
+    byte[]? IRemoteHost.GetElementsPicture(string key) => _streamElements.Picture(key);
+
     string? IRemoteHost.GetNamePlateFile() =>
         _presentation.NamePlate is { } shown && shown.Look.Design != NamePlateDesign.Classic
             ? NamePlateArtFile(shown)
@@ -480,7 +513,10 @@ public sealed partial class MainViewModel
     {
         var style = plate.Look.Clamped();
         var picture = plate.HasImage && File.Exists(plate.ImagePath) ? File.GetLastWriteTimeUtc(plate.ImagePath!).Ticks : 0;
-        var key = $"{System.Text.Json.JsonSerializer.Serialize(plate)}{System.Text.Json.JsonSerializer.Serialize(style)}{picture}";
+        // The stream has its own shape (tanda T): a plate from side to side
+        // takes the width of a vertical stream, not the one of a 16:9.
+        var width = OutputCanvas.Broadcast.Current.Width;
+        var key = $"{System.Text.Json.JsonSerializer.Serialize(plate)}{System.Text.Json.JsonSerializer.Serialize(style)}{picture}{width}";
         if (_plateArtFile is { } made && made.Key == key && File.Exists(made.Path))
             return made.Path;
         if (PlatformServices.PlateArt is not { } draw)
@@ -490,7 +526,7 @@ public sealed partial class MainViewModel
         {
             var name = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(key)))[..16];
             var path = Path.Combine(Path.GetTempPath(), $"ecclesiacast-placa-{name}.png");
-            draw(plate, style, path);
+            draw(plate, style, path, width);
             if (_plateArtFile is { } old && old.Path != path)
                 File.Delete(old.Path);
             _plateArtFile = (key, path);

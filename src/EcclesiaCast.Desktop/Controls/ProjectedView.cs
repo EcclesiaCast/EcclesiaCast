@@ -141,6 +141,7 @@ public sealed partial class ProjectedView : UserControl
     private readonly Image _backgroundImage;
     private readonly Image _liveVideo;
     private readonly Rectangle _mediaVeil;
+    private readonly Rectangle _mediaTint;
     private readonly SlideView _slideView;
 
     public ProjectedView()
@@ -158,6 +159,7 @@ public sealed partial class ProjectedView : UserControl
         _backgroundImage = new Image { Stretch = Stretch.UniformToFill, IsVisible = false };
         _liveVideo = new Image { Stretch = Stretch.UniformToFill, IsVisible = false };
         _mediaVeil = new Rectangle { IsVisible = false, IsHitTestVisible = false };
+        _mediaTint = new Rectangle { IsVisible = false, IsHitTestVisible = false };
         _slideView = new SlideView();
 
         // Transparent: whatever is behind this control shows where nothing is.
@@ -167,10 +169,11 @@ public sealed partial class ProjectedView : UserControl
         _root.Children.Add(_fillImage);
         _root.Children.Add(_backgroundImage);
         _root.Children.Add(_liveVideo);
-        // The «Brillo» of the media's tab: a black or white veil over the
-        // media and under the text. On the output it covers the video too,
-        // whose players go below everything (EnsurePlayers).
+        // The «Brillo» of the media and its tab, a black or white veil over the
+        // media and under the text, and the media's own «Tinte». On the output
+        // they cover the video too, whose players go below everything (EnsurePlayers).
         _root.Children.Add(_mediaVeil);
+        _root.Children.Add(_mediaTint);
         // The operator's mouse arrow over a projected web page, which is drawn
         // in _liveVideo, and so is a captured window.
         _webPointerLayer.Children.Add(_webPointer);
@@ -212,6 +215,7 @@ public sealed partial class ProjectedView : UserControl
     internal Rectangle FillColorLayer => _fillColorLayer;
     internal Image LiveVideo => _liveVideo;
     internal Rectangle MediaVeil => _mediaVeil;
+    internal Rectangle MediaTint => _mediaTint;
 
     public MediaItem? BackgroundMedia { get => GetValue(BackgroundMediaProperty); set => SetValue(BackgroundMediaProperty, value); }
     public MediaItem? FillMedia { get => GetValue(FillMediaProperty); set => SetValue(FillMediaProperty, value); }
@@ -294,8 +298,8 @@ public sealed partial class ProjectedView : UserControl
             ApplyBlur(BackgroundBlur);
         else if (change.Property == BackgroundBrightnessProperty)
         {
-            BrightnessVeil.Apply(_mediaVeil, BackgroundBrightness);
-            YouTube?.SetBrightness(BackgroundBrightness);
+            ApplyColour(TimeSpan.Zero);
+            ApplyYouTubeColour();
         }
         else if (change.Property == LiveVideoFrameProperty)
             ApplyLiveVideo();
@@ -1092,6 +1096,30 @@ public sealed partial class ProjectedView : UserControl
         _fillColorLayer.IsVisible = needsFill && !showFillImage;
         _fillColorLayer.Fill = MediaFraming.FillBrush(media);
 
+        ShowColourOf(media);
         ApplyLiveVideo();
+    }
+
+    // ── Brillo y tinte ───────────────────────────────────────────
+
+    /// <summary>The media whose own brightness and tint the veils show.</summary>
+    private MediaItem? _colourMedia;
+
+    /// <summary>
+    /// Takes the colour of <paramref name="media"/>, when its picture is the one
+    /// being drawn. A change of media moves the veils at the pace of the fade.
+    /// </summary>
+    private void ShowColourOf(MediaItem? media)
+    {
+        var changed = media?.Id != _colourMedia?.Id;
+        _colourMedia = media;
+        ApplyColour(changed && AnimateTransitions ? TransitionSettings.Current.Media : TimeSpan.Zero);
+    }
+
+    /// <summary>The tab's brightness (<see cref="BackgroundBrightness"/>) plus the media's own, and its tint.</summary>
+    private void ApplyColour(TimeSpan fade)
+    {
+        BrightnessVeil.Apply(_mediaVeil, MediaColour.Brightness(BackgroundBrightness, _colourMedia), fade);
+        BrightnessVeil.ApplyTint(_mediaTint, _colourMedia, fade);
     }
 }

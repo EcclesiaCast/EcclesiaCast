@@ -53,6 +53,27 @@ public sealed class BroadcastView : Grid
         Focusable = false;
         Children.Add(_box);
         Children.Add(_message);
+
+        // The shape of the stream (tanda T): a vertical stream is laid out 540×960.
+        Loaded += (_, _) =>
+        {
+            BroadcastShapeSettings.Changed -= OnShapeChanged;
+            BroadcastShapeSettings.Changed += OnShapeChanged;
+            ApplyShape();
+        };
+        Unloaded += (_, _) => BroadcastShapeSettings.Changed -= OnShapeChanged;
+    }
+
+    private void OnShapeChanged(object? sender, EventArgs e) => ApplyShape();
+
+    private void ApplyShape()
+    {
+        if (_web is null)
+            return;
+
+        var vertical = BroadcastShapeSettings.IsVertical;
+        _web.Width = vertical ? PageHeight : PageWidth;
+        _web.Height = vertical ? PageWidth : PageHeight;
     }
 
     /// <summary>The address of the page to show; null leaves it empty.</summary>
@@ -101,6 +122,7 @@ public sealed class BroadcastView : Grid
                 Focusable = false,
             };
             _box.Child = _web;
+            ApplyShape();
 
             await _web.EnsureCoreWebView2Async(await WebViewProfile.GetEnvironmentAsync());
             var core = _web.CoreWebView2;

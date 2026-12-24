@@ -74,8 +74,18 @@ public sealed partial class ProjectedView
 
         YouTube.Play(BackgroundMedia);
         YouTube.SetBlur(BackgroundBlur);
-        YouTube.SetBrightness(BackgroundBrightness);
+        ApplyYouTubeColour();
         UpdateYouTubeCover();
+    }
+
+    /// <summary>
+    /// The same veils inside the page of YouTube, a window on top of these:
+    /// the tab's brightness plus the media's own, and its tint.
+    /// </summary>
+    private void ApplyYouTubeColour()
+    {
+        YouTube?.SetBrightness(MediaColour.Brightness(BackgroundBrightness, BackgroundMedia));
+        YouTube?.SetTint(BackgroundMedia);
     }
 
     /// <summary>

@@ -20,6 +20,7 @@ public sealed class LookGalleryModelTests
         IsSermon = true,
         Choices = LookChoices.ForSermon(Theme, false, null, [SermonDesigns.All[1] with { Name = "Mío" }]),
         Slides = slides.Length == 0 ? [Slide("Título"), Slide("Puntos"), Slide("Versículo", example: true)] : slides,
+        Canvas = SlideCanvas.Design,
         Focus = focus,
         InEditor = inEditor,
     };
@@ -35,7 +36,7 @@ public sealed class LookGalleryModelTests
 
         var song = new LookGalleryModel(new LookGalleryRequest
         {
-            Title = "Tema", Choices = [], Slides = [Slide("Coro")],
+            Title = "Tema", Choices = [], Slides = [Slide("Coro")], Canvas = SlideCanvas.Design,
         });
         Assert.Equal("TEMAS Y PLANTILLAS", song.CardsTitle);
         Assert.Equal("Retocar letra, colores y fondo…", song.RetouchText);

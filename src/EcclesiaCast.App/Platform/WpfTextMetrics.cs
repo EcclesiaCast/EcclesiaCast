@@ -19,7 +19,11 @@ public sealed class WpfTextMetrics : ITextMetrics
     private readonly ConcurrentDictionary<(string Family, int Weight, bool Italic), Typeface> _typefaces = new();
 
     public TextMeasure Measure(string text, string fontFamily, int weight, bool italic, double fontSize,
-        double maxWidth, double? lineHeight, double pixelsPerDip)
+        double maxWidth, double? lineHeight, double pixelsPerDip) =>
+        Measure(text, fontFamily, weight, italic, fontSize, maxWidth, lineHeight, pixelsPerDip, null);
+
+    public TextMeasure Measure(string text, string fontFamily, int weight, bool italic, double fontSize,
+        double maxWidth, double? lineHeight, double pixelsPerDip, TextEmphasis? emphasis)
     {
         var typeface = _typefaces.GetOrAdd((fontFamily, weight, italic), key => new Typeface(
             new FontFamily(key.Family),
@@ -30,6 +34,17 @@ public sealed class WpfTextMetrics : ITextMetrics
         var formatted = new FormattedText(
             text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
             typeface, fontSize, Brushes.White, pixelsPerDip);
+
+        if (emphasis is not null)
+        {
+            var family = new FontFamily(emphasis.FontFamily);
+            var emphasisWeight = FontWeight.FromOpenTypeWeight(emphasis.Weight);
+            foreach (var span in emphasis.Spans)
+            {
+                formatted.SetFontFamily(family, span.Start, span.Length);
+                formatted.SetFontWeight(emphasisWeight, span.Start, span.Length);
+            }
+        }
 
         if (!double.IsPositiveInfinity(maxWidth))
             formatted.MaxTextWidth = maxWidth;

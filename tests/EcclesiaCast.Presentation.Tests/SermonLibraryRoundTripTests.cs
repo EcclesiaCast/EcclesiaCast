@@ -158,7 +158,7 @@ public sealed class SermonLibraryRoundTripTests : IDisposable
         var design = SermonDesign.Of(theme)!;
         var editor = new SermonDesignEditor(new SermonDesignRequest
         {
-            Title = "Diseño", Design = design, Theme = theme, Slides = [],
+            Title = "Diseño", Song = song, Design = design, Theme = theme, Slides = [],
         }, AnyColor);
 
         // Every field of every block goes through the editor as the window loads and reads it back.
@@ -191,7 +191,7 @@ public sealed class SermonLibraryRoundTripTests : IDisposable
     {
         var editor = new SermonDesignEditor(new SermonDesignRequest
         {
-            Title = "Diseño", Design = Full(), Theme = new SlideTheme(), Slides = [],
+            Title = "Diseño", Song = new Song(), Design = Full(), Theme = new SlideTheme(), Slides = [],
         }, AnyColor);
         var form = editor.LoadPart();
 

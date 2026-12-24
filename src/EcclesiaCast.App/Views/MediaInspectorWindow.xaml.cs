@@ -23,10 +23,16 @@ public partial class MediaInspectorWindow : Window
 
     private string _fillColor = "#000000";
 
-    public MediaInspectorWindow(MediaInspectorViewModel viewModel)
+    /// <summary>The colour of the tint; null while none was ever picked.</summary>
+    private string? _tintColor;
+
+    private readonly Func<string, int> _tabBrightness;
+
+    public MediaInspectorWindow(MediaInspectorViewModel viewModel, Func<string, int> tabBrightness)
     {
         InitializeComponent();
         _viewModel = viewModel;
+        _tabBrightness = tabBrightness;
         var form = viewModel.Initial();
 
         // Encuadre.
@@ -42,6 +48,12 @@ public partial class MediaInspectorWindow : Window
 
         _fillColor = form.FillColor;
         UpdateFillSwatch();
+
+        // Color.
+        BrightnessField.SetSilently(form.Brightness ?? 0);
+        _tintColor = form.Tint;
+        TintField.SetSilently(form.TintStrength);
+        UpdateTintSwatch();
 
         // Recorte.
         TrimStartField.SetSilently(form.TrimStart);
@@ -64,6 +76,10 @@ public partial class MediaInspectorWindow : Window
 
         CategoryBox.ItemsSource = viewModel.Categories;
         CategoryBox.Text = form.Category;
+        // Another tab, another brightness to add to.
+        CategoryBox.AddHandler(System.Windows.Controls.Primitives.TextBoxBase.TextChangedEvent,
+            new TextChangedEventHandler((_, _) => ShowTabBrightness()));
+        ShowTabBrightness();
 
         BehaviorBox.SelectedIndex = form.BehaviorIndex;
         ScalingBox.SelectedIndex = form.ScalingIndex;
@@ -85,7 +101,40 @@ public partial class MediaInspectorWindow : Window
 
         // Opens with the picture's frame picked, so the arrow keys work at once.
         Loaded += (_, _) => PreviewFrame.Focus();
+
+        // The box around the screen follows the shape of the output: a wide
+        // LED gets a wide box, so its screen is not drawn as a thin strip.
+        PreviewBox.AspectRatio = Math.Max(1.66, OutputCanvas.Main.Current.Width / OutputCanvas.Main.Current.Height * 1.08);
+
+        // Only a video file plays here (YouTube has its own player).
+        PlayPreviewButton.Visibility = viewModel.IsVideoFile && App.VideoEngine is not null
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        Closed += (_, _) => Preview.StopVideo();
+
         RefreshPreview();
+    }
+
+    private void PlayPreview_Click(object sender, RoutedEventArgs e)
+    {
+        if (Preview.IsPlayingVideo)
+            Preview.StopVideo();
+        else
+            Preview.PlayVideo();
+
+        PlayPreviewButton.Content = Preview.IsPlayingVideo ? "⏹ Detener" : "▶ Reproducir";
+        PreviewFrame.Focus();
+    }
+
+    /// <summary>A new cut starts the playing preview again from its new beginning.</summary>
+    private void Trim_Changed(object sender, RoutedEventArgs e)
+    {
+        RefreshPreview();
+        if (!Preview.IsPlayingVideo)
+            return;
+
+        Preview.StopVideo();
+        Preview.PlayVideo();
     }
 
     public bool Saved { get; private set; }
@@ -114,7 +163,10 @@ public partial class MediaInspectorWindow : Window
         TrimStartField.Value,
         TrimEndField.Value,
         _fillColor,
-        (FillMediaBox.SelectedItem as MediaItem)?.Id);
+        (FillMediaBox.SelectedItem as MediaItem)?.Id,
+        BrightnessField.Value,
+        _tintColor,
+        TintField.Value);
 
     private void After_Changed(object sender, SelectionChangedEventArgs e) => UpdateAfterOptions();
 
@@ -144,6 +196,70 @@ public partial class MediaInspectorWindow : Window
         FixedSizeCheck.IsChecked = reframed.FixedSize;
         RefreshPreview();
     }
+
+    /// <summary>«Al borde»: the picture against one side of the screen, the other axis as it was.</summary>
+    private void Edge_Click(object sender, RoutedEventArgs e)
+    {
+        var side = (string)((FrameworkElement)sender).Tag;
+        if (Measure() is not { } size)
+            return;
+
+        var hold = side is "Left" or "Top" ? FramingSnap.Hold.Start : FramingSnap.Hold.End;
+        if (side is "Left" or "Right")
+            OffsetXField.Value = FramingSnap.Offset(hold, size.PictureWidth, size.AreaWidth, size.ScreenWidth) * 100;
+        else
+            OffsetYField.Value = FramingSnap.Offset(hold, size.PictureHeight, size.AreaHeight, size.ScreenHeight) * 100;
+    }
+
+    /// <summary>The picture as the fields leave it, measured on the output; null while it is not loaded.</summary>
+    private (double PictureWidth, double PictureHeight, double AreaWidth, double AreaHeight,
+        double ScreenWidth, double ScreenHeight)? Measure()
+    {
+        if (Preview.PictureShape is not { } shape)
+            return null;
+
+        var screen = OutputCanvas.Main.Current;
+        var shown = _viewModel.PreviewOf(ReadForm()).Media;
+        var size = FramingSnap.Measure(shape.Width, shape.Height, screen.Width, screen.Height,
+            shown.FrameWidth, shown.FrameHeight, shown.Scaling, shown.Zoom);
+        return (size.PictureWidth, size.PictureHeight, size.AreaWidth, size.AreaHeight, screen.Width, screen.Height);
+    }
+
+    // ── Color ────────────────────────────────────────────────────
+
+    private void ShowTabBrightness()
+    {
+        var tab = string.IsNullOrWhiteSpace(CategoryBox.Text) ? "Fondos" : CategoryBox.Text.Trim();
+        var brightness = _tabBrightness(tab);
+        TabBrightnessNote.Text = brightness == 0 ? string.Empty : $"la pestaña suma {brightness:+0;−0}";
+        Preview.TabBrightness = brightness;
+    }
+
+    private void PickTintColor_Click(object sender, RoutedEventArgs e)
+    {
+        if (ColorPickerHelper.Pick(_tintColor ?? "#1E3A8A") is not { } picked)
+            return;
+
+        _tintColor = picked;
+        UpdateTintSwatch();
+        // A colour with no strength would show nothing.
+        if (TintField.Value <= 0)
+            TintField.SetSilently(30);
+        RefreshPreview();
+    }
+
+    private void ResetColour_Click(object sender, RoutedEventArgs e)
+    {
+        BrightnessField.SetSilently(0);
+        TintField.SetSilently(0);
+        _tintColor = null;
+        UpdateTintSwatch();
+        RefreshPreview();
+    }
+
+    private void UpdateTintSwatch() =>
+        TintSwatch.Background = (System.Windows.Media.Brush?)BrightnessVeil.TintBrush(_tintColor)
+            ?? System.Windows.Media.Brushes.Transparent;
 
     // ── Vista previa en vivo ─────────────────────────────────────
 
@@ -231,8 +347,37 @@ public partial class MediaInspectorWindow : Window
             return;
 
         var now = e.GetPosition(PreviewFrame);
-        OffsetXField.Value = FramingGestures.Dragged(_dragStartX, now.X - from.X, Preview.ScreenWidth);
-        OffsetYField.Value = FramingGestures.Dragged(_dragStartY, now.Y - from.Y, Preview.ScreenHeight);
+        var x = FramingGestures.Dragged(_dragStartX, now.X - from.X, Preview.ScreenWidth);
+        var y = FramingGestures.Dragged(_dragStartY, now.Y - from.Y, Preview.ScreenHeight);
+
+        double? guideX = null, guideY = null;
+        if (Measure() is { } size)
+        {
+            // The magnet: within a few pixels of the middle or of an edge it holds there.
+            var across = FramingSnap.Snap(x / 100, size.PictureWidth, size.AreaWidth, size.ScreenWidth,
+                SnapPixels / Preview.ScreenWidth);
+            var down = FramingSnap.Snap(y / 100, size.PictureHeight, size.AreaHeight, size.ScreenHeight,
+                SnapPixels / Preview.ScreenHeight);
+            x = across.Offset * 100;
+            y = down.Offset * 100;
+            if (across.Hold != FramingSnap.Hold.None)
+                guideX = FramingSnap.Guide(across.Hold, size.AreaWidth, size.ScreenWidth);
+            if (down.Hold != FramingSnap.Hold.None)
+                guideY = FramingSnap.Guide(down.Hold, size.AreaHeight, size.ScreenHeight);
+        }
+
+        OffsetXField.Value = x;
+        OffsetYField.Value = y;
+        Preview.ShowGuides(guideX, guideY);
+    }
+
+    /// <summary>How close, in pixels of the preview, the magnet takes hold.</summary>
+    private const double SnapPixels = 7;
+
+    private void PreviewFrame_LostMouseCapture(object sender, MouseEventArgs e)
+    {
+        _dragFrom = null;
+        Preview.ShowGuides(null, null);
     }
 
     private void PreviewFrame_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)

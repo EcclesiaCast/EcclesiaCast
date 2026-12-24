@@ -280,6 +280,20 @@ public partial class MainWindow : Window, Views.ISettingsHost
 
     private static void AddRows(ItemsControl menu, IReadOnlyList<MenuRow> rows)
     {
+        // The pictures are read only when the submenu is opened: reading every
+        // tab's at once would make the button slow to answer.
+        var pending = new List<(MediaItem Media, Image Picture)>();
+        if (menu is MenuItem parent && rows.Any(r => r.Media is not null))
+        {
+            parent.SubmenuOpened += async (_, _) =>
+            {
+                var toLoad = pending.ToList();
+                pending.Clear();
+                foreach (var (media, picture) in toLoad)
+                    picture.Source = await Task.Run(() => Services.MediaThumbnails.LoadSmall(media));
+            };
+        }
+
         foreach (var row in rows)
         {
             if (row.Kind == MenuRowKind.Separator)
@@ -308,6 +322,21 @@ public partial class MainWindow : Window, Views.ISettingsHost
                 item.Click += (_, _) => click();
             if (row.ToolTip is { } tip)
                 item.ToolTip = tip;
+            if (row.Media is { } background)
+            {
+                var picture = new Image { Stretch = System.Windows.Media.Stretch.UniformToFill };
+                pending.Add((background, picture));
+                var withPicture = new StackPanel { Orientation = Orientation.Horizontal };
+                withPicture.Children.Add(ChoiceThumbnail(picture, background.Type == MediaType.Video));
+                withPicture.Children.Add(new ContentPresenter
+                {
+                    Content = row.OnTop ? HeaderOf(row) : new TextBlock { Text = row.Header },
+                    VerticalAlignment = VerticalAlignment.Center,
+                });
+                item.Header = withPicture;
+                System.Windows.Automation.AutomationProperties.SetName(item, row.Header);
+            }
+
             if (row.Rows is { } inside)
                 AddRows(item, inside);
             menu.Items.Add(item);
@@ -1712,6 +1741,9 @@ public partial class MainWindow : Window, Views.ISettingsHost
     /// The saved plate under the mouse; null off the list's rows and on their
     /// buttons (two quick clicks on ✏ must not put the plate on the screen).
     /// </summary>
+    /// <summary>The fields are at the top of the «Placas» scroll: ✏ brings them into sight.</summary>
+    private void EditSavedPlate_Click(object sender, RoutedEventArgs e) => PlatesScroll.ScrollToTop();
+
     private EcclesiaCast.Core.Presentation.NamePlate? SavedPlateUnder(object source)
     {
         for (var node = source as DependencyObject; node is not null && node != SavedPlatesList; node = ParentOf(node))

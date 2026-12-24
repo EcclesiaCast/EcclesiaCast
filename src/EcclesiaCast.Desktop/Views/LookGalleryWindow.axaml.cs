@@ -102,7 +102,10 @@ public sealed partial class LookGalleryWindow : Window
     private LookGalleryCard? _hovered;
 
     /// <summary>The window as the previewer makes it: no cards.</summary>
-    public LookGalleryWindow() : this(new LookGalleryRequest { Title = string.Empty, Choices = [], Slides = [] })
+    public LookGalleryWindow() : this(new LookGalleryRequest
+    {
+        Title = string.Empty, Choices = [], Slides = [], Canvas = SlideCanvas.Design,
+    })
     {
     }
 

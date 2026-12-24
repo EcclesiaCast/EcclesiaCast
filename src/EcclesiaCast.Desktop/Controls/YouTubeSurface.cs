@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
 using Serilog;
 
@@ -367,6 +368,20 @@ public sealed class YouTubeSurface : Panel
         Run($"veil('{(_brightness < 0 ? "#000" : "#fff")}', {Number(MediaTabRule.VeilOpacity(_brightness), "0.###")})");
     }
 
+    private string _tintColour = "#000";
+    private double _tintOpacity;
+
+    /// <summary>The media's own tint, washed over the video inside the page.</summary>
+    public void SetTint(MediaItem? media)
+    {
+        var colour = BrightnessVeil.TintBrush(media?.Tint)?.Color;
+        _tintColour = colour is { } c ? $"#{c.R:X2}{c.G:X2}{c.B:X2}" : "#000";
+        _tintOpacity = colour is null ? 0 : MediaColour.TintOpacity(media);
+        RunTint();
+    }
+
+    private void RunTint() => Run($"tint('{_tintColour}', {Number(_tintOpacity, "0.###")})");
+
     /// <summary>A line of text over the video for a few seconds. It appears with the video.</summary>
     public void ShowHint(string text) => _hint = text;
 
@@ -465,6 +480,7 @@ public sealed class YouTubeSurface : Panel
             _answer++;
             SetBlur(_blur);
             SetBrightness(_brightness);
+            RunTint();
             // Muted or un-muted, or the general volume moved, while it was loading.
             if (_loadedSound.Master != PlayerSound.Master)
                 Run($"setMaster({PlayerSound.Master})");

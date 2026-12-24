@@ -12,7 +12,9 @@ public sealed class NamePlateDesignerService(
     {
         var viewModel = new NamePlateDesignerViewModel(
             sample, NamePlateStyleSettings.Current, colorPicker, fonts, timers, dispatcher);
-        var window = new NamePlateDesignerWindow(viewModel) { Owner = Application.Current.MainWindow };
+        var owner = Application.Current.MainWindow;
+        var canvas = DesignShapes.CanvasFor(DesignShapeQuestion.Ask(owner, "las placas"));
+        var window = new NamePlateDesignerWindow(viewModel, canvas) { Owner = owner };
         return window.ShowDialog() == true ? window.Design : null;
     }
 }

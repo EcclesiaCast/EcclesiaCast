@@ -46,6 +46,10 @@ public sealed partial class MainViewModel
     [ObservableProperty]
     private bool _isCountdownPaused;
 
+    /// <summary>Stopped because it is not live: the output is off.</summary>
+    [ObservableProperty]
+    private bool _isCountdownHeld;
+
     /// <summary>Where it is going out, for the bar: «Pantalla y OBS», «Sólo pantalla», «Sólo OBS».</summary>
     [ObservableProperty]
     private string _countdownPlaceText = string.Empty;
@@ -120,10 +124,13 @@ public sealed partial class MainViewModel
             _textLiveTitle = null;
         }
 
+        SyncCountdownOutputs();
         _presentation.StartCountdown(countdown);
         StatusText = choice.KeepTime
             ? Textos.Cuenta_Cambiada
             : string.Format(Textos.Cuenta_Empezo, countdown.Format(DateTimeOffset.Now), PlaceText(choice.Settings.Place).ToLowerInvariant());
+        if (_presentation.Countdown?.IsHeld == true)
+            StatusText += " " + Textos.Cuenta_EmpiezaConLaSalida;
     }
 
     /// <summary>
@@ -188,15 +195,20 @@ public sealed partial class MainViewModel
         StatusText = Textos.Cuenta_Detenida;
     }
 
+    /// <summary>Tells the countdown whether it is live, so it only runs then.</summary>
+    private void SyncCountdownOutputs() => _presentation.SetCountdownOutputs(IsProjecting, StreamCountdown);
+
     /// <summary>Keeps the bar's number moving while a countdown runs; called on every change of the output.</summary>
     private void UpdateCountdownBar()
     {
         var countdown = _presentation.Countdown;
         IsCountdownRunning = countdown is not null;
         IsCountdownPaused = countdown?.IsPaused == true;
+        IsCountdownHeld = countdown is { IsHeld: true, IsPaused: false };
         CountdownPlaceText = countdown switch
         {
             null => string.Empty,
+            { IsHeld: true, IsPaused: false } => Textos.Cuenta_DetenidaSinSalida,
             // «Sólo en la transmisión» and then the 📡 box unticked.
             { OnScreen: false } when !StreamCountdown =>
                 Textos.Cuenta_NoSaleEnNingunLado,

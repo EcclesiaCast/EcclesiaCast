@@ -27,6 +27,17 @@ public sealed class PresentationService : IPresentationService
         OnChanged();
     }
 
+    public void Redraw(SlideContent slide)
+    {
+        // The same words drawn another way (the size of the live verse): the
+        // marks stay, and Black, Clear or Logo stay too.
+        if (CurrentSlide is null || Equals(slide, CurrentSlide))
+            return;
+
+        CurrentSlide = slide;
+        OnChanged();
+    }
+
     public void ClearText()
     {
         if (CurrentSlide is null && State == OutputState.Clear && Highlight.Equals(HighlightSet.None))
@@ -145,9 +156,35 @@ public sealed class PresentationService : IPresentationService
 
     public Countdown? Countdown { get; private set; }
 
+    private bool _outputOn = true;
+
+    private bool _streamsCountdown = true;
+
+    public void SetCountdownOutputs(bool outputOn, bool streamsCountdown)
+    {
+        _outputOn = outputOn;
+        _streamsCountdown = streamsCountdown;
+
+        if (Countdown is not { } countdown)
+            return;
+
+        var updated = HeldUnlessLive(countdown);
+        if (updated == countdown)
+            return;
+
+        Countdown = updated;
+        OnChanged();
+    }
+
+    /// <summary>A countdown only runs while it is live: on the screen or on the stream, with the output on.</summary>
+    private Countdown HeldUnlessLive(Countdown countdown) =>
+        _outputOn && (countdown.OnScreen || _streamsCountdown)
+            ? countdown.Release(DateTimeOffset.Now)
+            : countdown.Hold(DateTimeOffset.Now);
+
     public void StartCountdown(Countdown countdown)
     {
-        Countdown = countdown;
+        Countdown = HeldUnlessLive(countdown);
 
         // The words come off, and are forgotten so Clear (F2) does not bring
         // them back under the numbers. Black and Logo stay as they are.

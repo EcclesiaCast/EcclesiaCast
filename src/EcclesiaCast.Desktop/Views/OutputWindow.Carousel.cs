@@ -193,10 +193,11 @@ public sealed partial class OutputWindow
 
     /// <summary>
     /// A still copy of everything the screen shows now, at the screen's own
-    /// pixels. Null when there is nothing to copy (no size yet) or it failed:
+    /// pixels, or smaller when <paramref name="maxLongSide"/> asks for it (the
+    /// stream). Null when there is nothing to copy (no size yet) or it failed:
     /// then the step is a plain cut.
     /// </summary>
-    private RenderTargetBitmap? CaptureStage()
+    internal RenderTargetBitmap? CaptureStage(int maxLongSide = 0)
     {
         var width = _stage.Bounds.Width;
         var height = _stage.Bounds.Height;
@@ -206,6 +207,9 @@ public sealed partial class OutputWindow
         try
         {
             var scale = RenderScaling;
+            var longSide = Math.Max(width, height) * scale;
+            if (maxLongSide > 0 && longSide > maxLongSide)
+                scale *= maxLongSide / longSide;
             var size = new PixelSize((int)Math.Ceiling(width * scale), (int)Math.Ceiling(height * scale));
             var picture = new RenderTargetBitmap(size, new Vector(96 * scale, 96 * scale));
             picture.Render(_stage);

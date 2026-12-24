@@ -60,7 +60,8 @@ public sealed class MediaInspectorViewModelTests
         var form = Make(item).Initial();
 
         Assert.Equal(125, form.ZoomPercent);
-        Assert.Equal(3, form.OffsetXPercent);
+        // Whole since 1.7.0, as WPF: rounding it took a picture let go against an edge off it.
+        Assert.Equal(3.4, form.OffsetXPercent, 6);
         Assert.Equal(-50, form.OffsetYPercent);
         Assert.True(form.FixedSize);
         Assert.Equal(1280, form.FrameWidth);
@@ -271,6 +272,8 @@ public sealed class MediaInspectorViewModelTests
             TrimEnd = 7,
             FillColor = "#123456",
             FillMediaId = MediaItem.FillWithSelfId,
+            Brightness = 0,
+            TintStrength = 0,
         });
 
         Assert.Equal("Afiche", item.Name);
@@ -294,6 +297,38 @@ public sealed class MediaInspectorViewModelTests
         Assert.Equal(0, item.Brightness);
         Assert.Null(item.Tint);
         Assert.Equal(0, item.TintStrength);
+    }
+
+    [Fact]
+    public void Saving_keeps_the_brightness_and_the_tint_of_the_fields()
+    {
+        var item = Image();
+        item.Brightness = -20;
+        item.Tint = "#FF0000";
+        item.TintStrength = 50;
+        var vm = Make(item);
+
+        vm.Apply(vm.Initial());
+        Assert.Equal((-20, "#FF0000", 50), (item.Brightness, item.Tint, item.TintStrength));
+
+        var shown = vm.PreviewOf(vm.Initial() with { Brightness = 35, Tint = null, TintStrength = 10 }).Media;
+        // A strength with no colour picked washes with black; the item itself waits for «Guardar».
+        Assert.Equal((35, "#000000", 10), (shown.Brightness, shown.Tint, shown.TintStrength));
+        Assert.Equal(-20, item.Brightness);
+    }
+
+    [Fact]
+    public void A_window_without_colour_fields_leaves_the_colour_as_it_was()
+    {
+        var item = Image();
+        item.Brightness = -20;
+        item.Tint = "#FF0000";
+        item.TintStrength = 50;
+        var vm = Make(item);
+
+        vm.Apply(vm.Initial() with { Brightness = null, Tint = null, TintStrength = 0 });
+
+        Assert.Equal((-20, "#FF0000", 50), (item.Brightness, item.Tint, item.TintStrength));
     }
 
     [Fact]

@@ -53,6 +53,58 @@ public sealed class MediaBrightnessTests
         Assert.Equal(brightness != 0, view.MediaVeil.IsVisible);
     }
 
+    /// <summary>The media's own brightness (1.7.0) adds up with its tab's, and stops at the darkest.</summary>
+    [AvaloniaTheory]
+    [InlineData(-20, -30, -50)]
+    [InlineData(30, -30, 0)]
+    [InlineData(-80, -80, -100)]
+    public void The_brightness_of_the_media_adds_up_with_its_tabs(int tab, int own, int shown)
+    {
+        var view = new ProjectedView { BackgroundBrightness = tab };
+        using var drawing = new SlideDrawing(view);
+        view.BackgroundMedia = new MediaItem { Id = 9, Type = MediaType.Image, Path = GreyPicture(), Brightness = own };
+        WaitFor(() => view.BackgroundImage.IsVisible, drawing);
+
+        var expected = 128 * (1 - MediaTabRule.VeilOpacity(shown));
+        Assert.InRange(Pixel(drawing.Capture(), 960, 540).R, expected - 3, expected + 3);
+
+        // The next one has none of its own: only the tab's is left.
+        view.BackgroundMedia = null;
+        drawing.Settle();
+        Assert.Equal(MediaTabRule.VeilOpacity(tab), view.MediaVeil.Opacity, 3);
+    }
+
+    /// <summary>The tint washes the picture with its colour, 85 % at most, under the words.</summary>
+    [AvaloniaFact]
+    public void The_tint_of_the_media_washes_the_picture()
+    {
+        var view = new ProjectedView();
+        using var drawing = new SlideDrawing(view);
+        var media = new MediaItem
+        {
+            Id = 9, Type = MediaType.Image, Path = GreyPicture(), Tint = "#0000FF", TintStrength = 100,
+        };
+        view.BackgroundMedia = media;
+        WaitFor(() => view.BackgroundImage.IsVisible, drawing);
+
+        var (b, g, r) = Pixel(drawing.Capture(), 960, 540);
+        Assert.InRange(r, 128 * 0.15 - 3, 128 * 0.15 + 3);
+        Assert.InRange(g, 128 * 0.15 - 3, 128 * 0.15 + 3);
+        Assert.InRange(b, 128 * 0.15 + 255 * 0.85 - 3, 128 * 0.15 + 255 * 0.85 + 3);
+
+        var layers = (Panel)view.MediaTint.Parent!;
+        Assert.True(layers.Children.IndexOf(view.MediaTint) > layers.Children.IndexOf(view.MediaVeil));
+        Assert.True(layers.Children.IndexOf(view.MediaTint) < layers.Children.IndexOf(view.SlideView));
+
+        // Saved again without it, the same picture shows as it is.
+        var plain = media.Clone();
+        plain.Tint = null;
+        view.BackgroundMedia = plain;
+        drawing.Settle();
+        Assert.False(view.MediaTint.IsVisible);
+        Assert.InRange(Pixel(drawing.Capture(), 960, 540).B, 125, 131);
+    }
+
     [AvaloniaFact]
     public void The_veil_goes_over_the_media_and_under_the_words()
     {

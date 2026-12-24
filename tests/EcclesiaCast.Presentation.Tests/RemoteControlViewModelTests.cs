@@ -23,6 +23,9 @@ internal sealed class FakeRemoteAccess : IRemoteAccess
 
     public string NetworkBroadcastAddress => $"http://IGLESIA-PC:8090/salida?pin={ObsPin}";
 
+    public string StreamAddressFor(string path, StreamHost where) =>
+        StreamAddress.Build(where, "IGLESIA-PC", "192.168.0.25", 8090, path, ObsPin);
+
     public string BroadcastAddressFor(OutputChannel channel) =>
         $"http://localhost:8090{OutputChannels.Path(channel)}?pin={ObsPin}";
 

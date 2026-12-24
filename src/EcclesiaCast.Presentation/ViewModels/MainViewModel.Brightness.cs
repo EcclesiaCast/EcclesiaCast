@@ -78,20 +78,28 @@ public sealed partial class MainViewModel
     private void ClearBrightness() => BackgroundBrightness = 0;
 
     /// <summary>
-    /// The brightness of the tab of the picture the cards of the grid show
-    /// behind the words (<see cref="SlideCardBackdrop"/>): the song's own
-    /// background, or the Bible's. 0 when they show the theme's.
+    /// The picture the cards of the grid show behind the words
+    /// (<see cref="SlideCardBackdrop"/>): the song's own background, or the
+    /// Bible's. Null when they show the theme's.
     /// </summary>
-    public double SlideCardBrightness
-    {
-        get
-        {
-            var media = IsSongOpen ? OwnBackgroundOf(SelectedSong) : IsBibleOpen ? BibleBackgroundMedia : null;
-            return media is null || SlideCardBackdrop is null ? 0 : TabRule(media.Category).Brightness;
-        }
-    }
+    private MediaItem? SlideCardMedia =>
+        SlideCardBackdrop is null ? null
+        : IsSongOpen ? OwnBackgroundOf(SelectedSong)
+        : IsBibleOpen ? BibleBackgroundMedia
+        : null;
 
-    private void RefreshSlideCardBrightness() => OnPropertyChanged(nameof(SlideCardBrightness));
+    /// <summary>Its brightness: the one of its tab plus its own.</summary>
+    public double SlideCardBrightness =>
+        SlideCardMedia is { } media ? MediaColour.Brightness(TabRule(media.Category).Brightness, media) : 0;
+
+    /// <summary>Its tint, «#AARRGGBB» with its opacity in it; null without one.</summary>
+    public string? SlideCardTint => MediaColour.TintHex(SlideCardMedia);
+
+    private void RefreshSlideCardBrightness()
+    {
+        OnPropertyChanged(nameof(SlideCardBrightness));
+        OnPropertyChanged(nameof(SlideCardTint));
+    }
 
     /// <summary>The cards follow their picture: whenever it may have changed, so may its brightness.</summary>
     protected override void OnPropertyChanged(System.ComponentModel.PropertyChangedEventArgs e)

@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using EcclesiaCast.App.Views;
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
@@ -44,7 +45,8 @@ internal static class DesignerScreens
     private static FrameworkElement SermonVerses()
     {
         var window = new SongDesignerWindow(
-            DesignerSamples.SermonWithVerses(), DesignerSamples.SermonTheme(), selectIndex: 3, DesignerSamples.BibleLook());
+            DesignerSamples.SermonWithVerses(), DesignerSamples.SermonTheme(), selectIndex: 3,
+            SlideCanvas.Design, _ => { }, DesignerSamples.BibleLook());
         ((ToggleButton)window.FindName("VersesSectionPill")).IsChecked = true;
         return LibraryScreens.Take(window, 780 - TitleBar);
     }
@@ -77,7 +79,7 @@ internal static class DesignerScreens
 
     private static FrameworkElement SermonDesign()
     {
-        var window = new SermonDesignWindow(DesignerSamples.DesignRequest());
+        var window = new SermonDesignWindow(DesignerSamples.DesignRequest(), SlideCanvas.Design, _ => { });
         var thumbs = new[] { "TitleThumb", "PointsThumb", "VerseThumb" }
             .Select(name => (EcclesiaCast.App.Controls.SlideThumbnail)window.FindName(name))
             .ToList();
@@ -94,7 +96,8 @@ internal static class DesignerScreens
 
     private static FrameworkElement Sermon()
     {
-        var window = new SongDesignerWindow(DesignerSamples.Sermon(), DesignerSamples.SermonTheme(), selectIndex: 1);
+        var window = new SongDesignerWindow(DesignerSamples.Sermon(), DesignerSamples.SermonTheme(), selectIndex: 1,
+            SlideCanvas.Design, _ => { });
         return LibraryScreens.Take(window, 780 - TitleBar);
     }
 
@@ -132,7 +135,8 @@ internal static class DesignerScreens
     private static FrameworkElement Song(int box, bool boxSection)
     {
         // Since 1.6.1 the WPF designer keeps its own logic (sermons), as in main.
-        var window = new SongDesignerWindow(DesignerSamples.Song(), DesignerSamples.SongTheme(), selectIndex: 1);
+        var window = new SongDesignerWindow(DesignerSamples.Song(), DesignerSamples.SongTheme(), selectIndex: 1,
+            SlideCanvas.Design, _ => { });
         if (box > 0)
             ((ComboBox)window.FindName("BoxPicker")).SelectedIndex = box;
         if (boxSection)
@@ -148,5 +152,6 @@ internal static class DesignerScreens
     }
 
     private static FrameworkElement Plates() =>
-        LibraryScreens.Take(new NamePlateDesignerWindow(DesignerSamples.PlateDesigner(Fonts())), 780 - TitleBar);
+        LibraryScreens.Take(
+            new NamePlateDesignerWindow(DesignerSamples.PlateDesigner(Fonts()), SlideCanvas.Design), 780 - TitleBar);
 }

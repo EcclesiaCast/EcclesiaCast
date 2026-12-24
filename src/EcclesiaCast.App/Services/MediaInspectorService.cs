@@ -6,9 +6,11 @@ namespace EcclesiaCast.App.Services;
 
 public sealed class MediaInspectorService(IColorPicker colorPicker, IShell shell) : IMediaInspector
 {
-    public bool Edit(MediaItem item, IReadOnlyList<string> categories, IReadOnlyList<MediaItem> library)
+    public bool Edit(MediaItem item, IReadOnlyList<string> categories, IReadOnlyList<MediaItem> library,
+        Func<string, int> tabBrightness)
     {
-        var window = new MediaInspectorWindow(new MediaInspectorViewModel(item, categories, library, colorPicker, shell))
+        var window = new MediaInspectorWindow(
+            new MediaInspectorViewModel(item, categories, library, colorPicker, shell), tabBrightness)
         {
             Owner = System.Windows.Application.Current.MainWindow,
         };

@@ -38,13 +38,15 @@ public class LibraryFromDotNet8Tests : IDisposable
         {
             // What came after 1.4.0 (the song's own background and the verse
             // split, in 1.5.0; transitions, sermons, gradients, fills and the
-            // order of the media, in 1.6.x); nothing EF Core 10 made up on its own.
+            // order of the media, in 1.6.x; the colour of the media, the shape
+            // of the designs and the second font, in 1.7.0); nothing EF Core 10 made up on its own.
             Assert.Equal(
                 [
                     "20261119051117_AddSongBackground", "20261126031240_AddVerseSplit",
                     "20261130194418_AddEnterExitTransitions", "20261207144455_AddSermons",
                     "20261210232628_AddThemeGradientAndDesign", "20261211145040_AddSongBackgroundFill",
-                    "20261211153640_AddMediaSortOrder",
+                    "20261211153640_AddMediaSortOrder", "20261217120000_ResetMediaColour",
+                    "20261217192508_AddSongDesignShape", "20261221201751_AddEmphasisFont",
                 ],
                 db.Database.GetPendingMigrations());
             Assert.False(db.Database.HasPendingModelChanges());

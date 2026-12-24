@@ -302,4 +302,32 @@ public class PresentationServiceTests
 
         Assert.Equal(1, raised);
     }
+
+    [Fact]
+    public void Redraw_keeps_the_marks_and_the_black_screen()
+    {
+        _service.GoLive(new SlideContent("Jesús lloró."));
+        var mark = new HighlightSet(["lloró"], []);
+        _service.SetHighlight(mark);
+        _service.ToggleBlack();
+
+        var bigger = new SlideContent("Jesús lloró.", Override: new SlideOverride(FontSize: 120));
+        _service.Redraw(bigger);
+
+        Assert.Equal(bigger, _service.CurrentSlide);
+        Assert.Equal(mark, _service.Highlight);
+        Assert.Equal(OutputState.Black, _service.State);
+    }
+
+    [Fact]
+    public void Redraw_does_nothing_without_a_live_slide()
+    {
+        var raised = 0;
+        _service.Changed += (_, _) => raised++;
+
+        _service.Redraw(new SlideContent("Hola"));
+
+        Assert.Null(_service.CurrentSlide);
+        Assert.Equal(0, raised);
+    }
 }

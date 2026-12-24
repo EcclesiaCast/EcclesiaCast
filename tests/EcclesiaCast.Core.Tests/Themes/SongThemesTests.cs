@@ -302,6 +302,21 @@ public class SongThemesTests : IDisposable
     }
 
     [Fact]
+    public void Clearing_the_designs_keeps_each_slides_own_background()
+    {
+        var designed = NewSong("Con fondo en el coro", styleJson: "{\"FontSize\":80,\"BackgroundMediaId\":12}");
+        var onlyBackground = NewSong("Sólo el fondo", styleJson: "{\"BackgroundMediaId\":5}");
+
+        var changed = _songThemes.ApplyMainToAll(clearDesigns: true);
+
+        Assert.Equal(1, changed);
+        var kept = Reloaded(designed).Sections[0].GetOverride()!;
+        Assert.Null(kept.FontSize);
+        Assert.Equal(12, kept.BackgroundMediaId);
+        Assert.Equal(5, Reloaded(onlyBackground).Sections[0].GetOverride()!.BackgroundMediaId);
+    }
+
+    [Fact]
     public void The_look_ignores_name_id_kind_and_owner()
     {
         var a = new SlideTheme { Id = 3, Name = "Uno", Kind = ThemeKind.Song };

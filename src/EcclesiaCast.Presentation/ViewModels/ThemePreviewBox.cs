@@ -1,18 +1,26 @@
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Presentation.Services;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
 /// <summary>
-/// The text box as the theme editor draws it over its preview: a canvas of
-/// 960 × 540, half the size of the screen the theme measures on. The window
-/// keeps where the box is while it is dragged, with decimals; the theme only
-/// takes whole numbers (<see cref="ThemeManagerViewModel.CommitBox"/>).
+/// The text box as the theme editor draws it over its preview: a canvas half
+/// the size of the screen being designed for (960 × 540 on a 16:9 one). The
+/// theme keeps its box over 1920 × 1080 whatever the shape, so it is stretched
+/// on the way in and out. The window keeps where the box is while it is
+/// dragged, with decimals; the theme only takes whole numbers
+/// (<see cref="ThemeManagerViewModel.CommitBox"/>).
 /// </summary>
 public readonly record struct ThemePreviewBox(double X, double Y, double Width, double Height)
 {
     public const double Scale = 0.5;
-    public const double CanvasWidth = 960;
-    public const double CanvasHeight = 540;
+
+    /// <summary>The shape being designed in (tanda U); 16:9 unless the window says another.</summary>
+    public SlideCanvas Canvas { get; init; } = SlideCanvas.Design;
+
+    private double CanvasWidth => Canvas.Width * Scale;
+
+    private double CanvasHeight => Canvas.Height * Scale;
 
     /// <summary>What an arrow moves the box, on the canvas.</summary>
     public const double ArrowStep = 4;
@@ -43,25 +51,31 @@ public readonly record struct ThemePreviewBox(double X, double Y, double Width, 
     {
         var (x, y, width, height) = BoxGeometry.Resize(
             handle, X, Y, Width, Height, dx, dy, CanvasWidth, CanvasHeight);
-        return new ThemePreviewBox(x, y, width, height);
+        return this with { X = x, Y = y, Width = width, Height = height };
     }
 }
 
 public sealed partial class ThemeManagerViewModel
 {
     /// <summary>Where the editor draws the text box of the theme on its fields.</summary>
-    public ThemePreviewBox PreviewBox() => new(
-        BoxX * ThemePreviewBox.Scale,
-        BoxY * ThemePreviewBox.Scale,
-        BoxWidth * ThemePreviewBox.Scale,
-        BoxHeight * ThemePreviewBox.Scale);
+    /// <param name="canvas">The shape being designed in; null is 16:9.</param>
+    public ThemePreviewBox PreviewBox(SlideCanvas? canvas = null)
+    {
+        var shape = canvas ?? SlideCanvas.Design;
+        var (x, y, width, height) = shape.Place(BoxX, BoxY, BoxWidth, BoxHeight);
+        return new ThemePreviewBox(
+            x * ThemePreviewBox.Scale, y * ThemePreviewBox.Scale,
+            width * ThemePreviewBox.Scale, height * ThemePreviewBox.Scale) { Canvas = shape };
+    }
 
     /// <summary>Takes to the theme the box as it was left on the preview.</summary>
     public void CommitBox(ThemePreviewBox box)
     {
-        BoxX = Math.Round(box.X / ThemePreviewBox.Scale);
-        BoxY = Math.Round(box.Y / ThemePreviewBox.Scale);
-        BoxWidth = Math.Round(box.Width / ThemePreviewBox.Scale);
-        BoxHeight = Math.Round(box.Height / ThemePreviewBox.Scale);
+        var across = box.Canvas.ScaleX * ThemePreviewBox.Scale;
+        var down = box.Canvas.ScaleY * ThemePreviewBox.Scale;
+        BoxX = Math.Round(box.X / across);
+        BoxY = Math.Round(box.Y / down);
+        BoxWidth = Math.Round(box.Width / across);
+        BoxHeight = Math.Round(box.Height / down);
     }
 }

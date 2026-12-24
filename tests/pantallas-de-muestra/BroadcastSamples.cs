@@ -42,6 +42,9 @@ internal static class BroadcastSamples
         public string NetworkBroadcastAddress =>
             BroadcastSamples.NetworkBroadcastAddress.Replace(BroadcastSamples.ObsPin, ObsPin);
 
+        public string StreamAddressFor(string path, StreamHost where) =>
+            StreamAddress.Build(where, "IGLESIA-PC", "192.168.0.25", 8090, path, ObsPin);
+
         public string BroadcastAddressFor(OutputChannel channel) =>
             BroadcastSamples.BroadcastAddressFor(channel).Replace(BroadcastSamples.ObsPin, ObsPin);
 

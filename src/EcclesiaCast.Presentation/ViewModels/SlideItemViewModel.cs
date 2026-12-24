@@ -20,6 +20,16 @@ public sealed partial class SlideItemViewModel(
     public int SectionId { get; } = sectionId;
 
     /// <summary>
+    /// The title slide or the empty end slide of a song (Settings → Canciones):
+    /// projected as the song, but with no section behind it, so it cannot be
+    /// edited, copied, moved or deleted.
+    /// </summary>
+    public bool IsSongExtra { get; init; }
+
+    /// <summary>A slide of the open song: one of its sections or its title or end slide.</summary>
+    public bool IsSongSlide => SectionId != 0 || IsSongExtra;
+
+    /// <summary>
     /// Verses behind a Bible slide; null for everything else. Several slides
     /// share it when a long verse is split over them.
     /// </summary>
@@ -41,6 +51,19 @@ public sealed partial class SlideItemViewModel(
 
     /// <summary>What the card says when it is more than the main text: a sermon's slide with its boxes.</summary>
     public string? CardText { get; init; }
+
+    /// <summary>
+    /// The picture of the slide's own background (asked for on 20/12/2026):
+    /// the card shows it behind the words instead of the song's. Null on a
+    /// slide without one. It is the picture the screen knows how to draw (see
+    /// <see cref="IBackdropPictures"/>), kept as an object.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasOwnBackdrop))]
+    private object? _ownBackdrop;
+
+    /// <summary>The slide has a background of its own (its picture may still be on its way).</summary>
+    public bool HasOwnBackdrop => OwnBackdrop is not null;
 
     /// <summary>
     /// The media behind a card of a presentation (a page of a PDF, a picture,
@@ -104,6 +127,9 @@ public sealed partial class SlideItemViewModel(
         get
         {
             var wait = Textos.Tarjeta_Antes;
+            if (IsSongExtra)
+                return (PreviewFirst ? wait : "Clic: proyectar") + Textos.Tarjeta_LaAgregaElPrograma;
+
             if (PreviewFirst && JumpTarget == null)
             {
                 if (Page != null)

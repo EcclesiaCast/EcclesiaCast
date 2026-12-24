@@ -80,7 +80,7 @@ public static class LibraryMenus
                 Rows: tab.Items.Take(BackgroundsPerTab)
                     .Select(item => new MenuRow(MenuRowKind.Item, item.Media.Name,
                         Command: pick, CommandParameter: item.Media,
-                        OnTop: item.OnTop && !tab.TabOnTop, IsName: true))
+                        OnTop: item.OnTop && !tab.TabOnTop, IsName: true, Media: item.Media))
                     .ToList()))
             .ToList();
 

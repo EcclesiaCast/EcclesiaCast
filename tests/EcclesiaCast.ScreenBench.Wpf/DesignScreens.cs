@@ -68,7 +68,7 @@ internal static class DesignScreens
             forSong ? DesignSamples.ThemeSong(songs) : null);
         if (row is not null)
             viewModel.SelectedRow = viewModel.Rows.First(r => r.Name == row);
-        var window = new ThemeManagerWindow(viewModel);
+        var window = new ThemeManagerWindow(viewModel, Core.Presentation.SlideCanvas.Design, keepShape: null);
         // Never shown, so it is told it loaded: it puts the text box in place.
         window.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
         viewModel.SectionIndex = section;
@@ -78,7 +78,7 @@ internal static class DesignScreens
     private static FrameworkElement Inspector(MediaItem item) =>
         DialogScreens.Take(new MediaInspectorWindow(new MediaInspectorViewModel(
             item, DesignSamples.Categories, DesignSamples.Library(), Sample.Of<IColorPicker>(),
-            Sample.Of<IShell>())));
+            Sample.Of<IShell>()), _ => 0));
 
     private static FrameworkElement Logos(bool textFirst)
     {

@@ -151,6 +151,59 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
 - En el mismo resumen hay «VLC no pudo reproducir el video de fondo» (×2): falta el registro
   del 4/12 para saber cuál.
 
+### OBS en otra PC de la red (comentario de Instagram, 17/12/2026)
+
+Una usuaria con una PC para proyectar y otra para transmitir pegó el link en OBS, en el mismo wifi,
+y no le salió nada. Lo más probable es que haya copiado el de `localhost`. En **Transmisión →
+Salida para OBS o vMix…** el link para otra PC está en letra gris chica, sin botón para copiarlo.
+
+- [ ] **Link para otra PC a la vista**: ponerlo en su propio recuadro, con su botón
+  «Copiar» y un texto claro de cuál usar en cada caso: misma PC o otra PC.
+- [ ] **Sumar la dirección con la IP** (hoy sólo aparece en la ventana del celular), para cuando
+  el nombre de la PC no se encuentra en la red.
+- [ ] **Aviso del firewall** en esa ventana, igual que en la del celular: aceptar para redes
+  privadas y, si la red está como «pública», cambiarla a «privada».
+- [ ] Actualizar la guía de uso, en «Para la transmisión (OBS o vMix)», con el caso de OBS en otra PC.
+
+### Pedidos nuevos del formulario (12 al 17/12/2026)
+
+- [ ] **Dirección para OBS con la pantalla completa** (Guatemala, lo mandó dos veces el 17/12; se
+  le prometió para la próxima versión): lo mismo que ve la congregación, con el fondo y el diseño
+  (por ejemplo, los diseños de Sermones), no sólo el texto transparente de `/salida`. Que funcione
+  también con OBS en otra PC. Mientras tanto se le indicó «Captura de pantalla» del monitor del
+  proyector, o «En una ventana» + «Captura de ventana», con OBS en la misma PC.
+- [ ] **Brillo y tinte propios de cada imagen y video** (Keldir, Tierra Fértil, 13/12; se le prometió
+  para la próxima versión). Se sacaron de Propiedades el 15/10 (commit `431da3f`), pero
+  `MediaItem.Brightness` y `MediaItem.Tint` siguen en la base sin dibujarse. Revivirlos en
+  Propiedades y que se sumen al brillo de la pestaña. Ojo: los medios que nunca se volvieron a
+  guardar pueden traer valores viejos; ponerlos en cero con la migración, para que nada cambie solo
+  al actualizar. Sacar también la línea vieja de [guia-de-uso.md](guia-de-uso.md) («Color:
+  brillo… y un tinte», en Propiedades) o reescribirla cuando esté hecho.
+- [ ] **Fondo por parte de la canción, preparado de antemano** (16/12, viene de Holyrics): por
+  ejemplo, un fondo para las estrofas y otro para el coro, que se ponga solo al pasar. Hoy el fondo
+  propio es uno solo para toda la canción.
+
+- [ ] **Tanda X — Anuncios con QR** (pedido de Alexis en la 1.7.0-prueba.1 y .2, extra 4).
+  **Decidido el 17/12/2026: va como plantilla de Sermones**, no como un apartado propio: se reusan
+  la galería de diseños, los fondos, guardar y proyectar. Un QR grande generado por el programa
+  (por ejemplo «Tiempo de ofrendas» con el QR de la iglesia), con diseños listos y QR guardados
+  para volver a usarlos. Si se usa mucho, más adelante puede tener su apartado.
+
+### A quién avisar cuando salga (respuestas del 17/12/2026)
+
+El repositorio es público: acá no van correos ni usuarios. Los correos están en la hoja de
+respuestas del formulario («Contanos cómo te fue con EcclesiaCast»), en la fila de esa fecha.
+
+- **Link de OBS para otra PC con botón para copiar:** la persona del comentario de Instagram en el
+  carrusel «Le manda la letra a tu transmisión» (17/12). Se le contestó ahí y por privado.
+- **Dirección para OBS con la pantalla completa:** Dany, de Guatemala (formulario, 17/12, dos filas).
+- **Brillo y tinte propios de cada medio:** Keldir, Iglesia Congregacional Tierra Fértil
+  (formulario, 13/12).
+- **Letra con la forma real de la pantalla (LED vertical):** Fernando (formulario, 15/12). Sale con
+  las tandas de pantallas LED (1.7.0).
+- **Fondo por parte de la canción:** Nicolás (formulario, 16/12). Se le dijo «para una próxima
+  versión», sin fecha.
+
 ### Pedidos prometidos por mensaje y por correo (7/12/2026)
 
 A los tres se les contestó que se van a hacer, sin fecha. La cámara y la grabación quedan para
@@ -263,6 +316,48 @@ más adelante.
       escuchar ni reproducir nada, y «Seguir la canción» no toca el volumen
       ni la salida. Sin indicios de que sea del programa: avisar si se repite.
 - No se pudo probar: si el video de fondo se traba mientras escucha.
+
+### Respuestas de Alexis a la 1.7.0-prueba.1 y .2 (15/12/2026)
+
+Probó los 42 puntos: todos «ok» (placas nuevas, LIVE con transiciones, LED con área y letra con
+la forma de la pantalla, vista previa de Propiedades del medio). Arreglado ya en la rama de
+prueba: **el fondo propio de una canción quedaba en negro** al volver a proyectarla después de un
+video «encima de todo» (no era por la pantalla de 1920×1200; se veía en el registro del 15/12,
+13:57). Pedidos, agrupados en tandas:
+
+- **Tanda T — Pantallas y transmisión** (hecha el 16/12, en la 1.7.0-prueba.4, probada «ok» por Alexis):
+  - Área LED: botones o combo para el punto de partida (arriba izq., arriba centro, arriba der.,
+    medio…, abajo…) que calculen solos «Desde la izquierda» y «Desde arriba» (punto 14).
+  - La pantalla de escenario NO toma la forma de la LED: cada salida con su propia forma y su
+    propia área, independientes (punto 27). Hoy `OutputCanvas` es uno solo para todo.
+  - Transmisión con forma propia (16:9 horizontal o 9:16 vertical) en la configuración de la
+    transmisión, independiente de las pantallas (puntos 9 y 30).
+  - Pantallas LED verticales (formulario) y la del campamento de 2048×768: revisar que el área
+    sirva y explicarlo en la ayuda.
+- **Tanda U — Diseñar con la forma real** (hecha el 17/12, falta probar): los editores de diseño (canciones, sermones, temas,
+  placas) hoy dibujan en 16:9 aunque la salida tenga otra forma (punto 29). Preguntar al usuario si
+  diseña en 16:9 o en la forma de la pantalla, guardarlo por canción y mostrar bien a la vista en
+  qué formato está. En el título de la ventana «Diseño de la canción/sermón» poner el nombre de lo
+  que se edita (extra 11).
+- **Tanda V — Placas de nombre:** «Etiqueta» y «Enlace QR» arriba de los botones Mostrar/Guardar
+  (punto 3; se queda «Etiqueta» porque no siempre es un título: es la tercera línea chica); el
+  scroll de la pestaña Placas abarca todo (edición y guardadas, un solo bloque; extra 1); con QR
+  no se pone imagen y al revés (extra 2); vista previa de la placa en la forma de la salida, para
+  ajustar el tamaño de esa placa sin entrar a diseñar el estilo (extra 3).
+- **Tanda W — Propiedades del medio:** botones para llevar la imagen al borde izquierdo/derecho/
+  arriba/abajo además de «Reencuadrar», y al arrastrar un «imán» con líneas guía visibles cuando
+  queda centrada o pegada a un borde (punto 42.1).
+  **Hecha el 17/12, falta probar.** Se sumó el brillo y tinte propios de cada medio (prometido a
+  Keldir por el formulario del 13/12).
+- **Tanda X — Anuncios con QR:** hecha el 17/12 como plantilla de Sermones («Anuncio con QR», cuatro
+  diseños y QR guardados); falta que Alexis la pruebe con el programa abierto, en la pantalla y en
+  la transmisión (extra 4).
+- **Arreglos sueltos:** la cuenta regresiva sólo corre si está en vivo (pantalla o transmisión);
+  con la salida apagada se detiene (extra 10). Al moverse mucho entre Canciones, Biblia y Sermones,
+  a veces el panel del centro no sigue a la pestaña elegida: reproducir y arreglar (extra 7).
+- **Para más adelante:** avisar cuando se sube una versión nueva de una Biblia ya instalada
+  (actualizar desde el catálogo, extra 13). Letras animadas propias y, quizá, paquetes pagos para
+  canciones puntuales (extra 5; ojo con los derechos de cada canción).
 
 ## 4. Para versiones futuras
 

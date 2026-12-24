@@ -162,6 +162,7 @@ internal static class DesignerSamples
         return new SermonDesignRequest
         {
             Title = $"Diseño del sermón «{sermon.Title}»",
+            Song = sermon,
             Design = SermonDesign.Of(theme)!,
             Theme = theme,
             Slides = GallerySlidesForDesign.Pick(labels,
@@ -195,6 +196,7 @@ internal static class DesignerSamples
             IsSermon = true,
             Choices = LookChoices.ForSermon(theme, false, null, [own]),
             Slides = slides,
+            Canvas = SlideCanvas.Design,
         };
     }
 

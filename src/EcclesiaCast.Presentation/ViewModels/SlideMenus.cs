@@ -1,3 +1,5 @@
+using CommunityToolkit.Mvvm.Input;
+using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Presentation.Strings;
@@ -58,6 +60,8 @@ public static class SlideMenus
                     Click: () => vm.SeparatePointAsTitle(slide, point), IsName: true))]));
         }
 
+        rows.Add(OwnBackground(vm, slide));
+
         // The format goes only to a slide of the same kind: a title to a title, a verse to a verse.
         rows.Add(MenuRow.Separator);
         rows.Add(Row(Textos.Diapositivas_Sermon_CopiarFormato, vm.CopySlideFormatCommand));
@@ -116,6 +120,7 @@ public static class SlideMenus
             Row("Edición rápida (solo texto)", vm.QuickEditSlideCommand),
             Row("Editar como texto plano (canción)", vm.EditSongAsTextCommand),
             new MenuRow(MenuRowKind.Item, "Tema de esta canción…", Command: vm.EditSongThemeCommand),
+            OwnBackground(vm, slide),
             MenuRow.Separator,
             Row("Copiar", vm.CopySlideCommand),
             Row("Pegar", vm.PasteSlideCommand),
@@ -124,5 +129,36 @@ public static class SlideMenus
             MenuRow.Separator,
             Row("Eliminar", vm.DeleteSlideCommand),
         ];
+    }
+
+    /// <summary>
+    /// «Fondo de esta diapositiva» (asked for on 20/12/2026, as in Holyrics):
+    /// a background of the slide's own, which goes on by itself as it goes live.
+    /// </summary>
+    private static MenuRow OwnBackground(MainViewModel vm, SlideItemViewModel slide)
+    {
+        var own = vm.SlideBackgroundOf(slide);
+        var rows = new List<MenuRow>
+        {
+            new(MenuRowKind.Item, Textos.FondoDiapositiva_Menu_UsarElDePantalla,
+                Command: vm.UseCurrentBackgroundForSlideCommand, CommandParameter: slide),
+            LibraryMenus.BackgroundChoices(vm, new RelayCommand<MediaItem?>(media => vm.SetSlideBackground(slide, media))),
+            MenuRow.Separator,
+        };
+        if (vm.HasSlidesOfSameKind(slide))
+        {
+            rows.Add(new MenuRow(MenuRowKind.Item,
+                string.Format(
+                    own is null ? Textos.FondoDiapositiva_Menu_QuitarDeTodas : Textos.FondoDiapositiva_Menu_PonerEnTodas,
+                    slide.Label.Trim()),
+                Command: vm.SlideBackgroundToSameKindCommand, CommandParameter: slide, IsName: true));
+        }
+
+        rows.Add(new MenuRow(MenuRowKind.Item, Textos.FondoDiapositiva_Menu_Quitar,
+            Command: vm.RemoveSlideBackgroundCommand, CommandParameter: slide, IsEnabled: own is not null));
+
+        return new MenuRow(MenuRowKind.Item,
+            own is null ? Textos.FondoDiapositiva_Menu : string.Format(Textos.FondoDiapositiva_Menu_Con, own.Name),
+            ToolTip: Textos.FondoDiapositiva_Menu_Ayuda, Rows: rows, IsName: true);
     }
 }

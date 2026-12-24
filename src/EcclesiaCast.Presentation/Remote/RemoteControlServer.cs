@@ -54,7 +54,13 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
     private TcpListener? _listener;
     private CancellationTokenSource? _cancellation;
 
-    public RemoteControlServer(IRemoteHost host) => _host = host;
+    private readonly ScreenStream _screen;
+
+    public RemoteControlServer(IRemoteHost host)
+    {
+        _host = host;
+        _screen = new ScreenStream(host);
+    }
 
     public bool IsRunning => _listener is not null;
 
@@ -90,8 +96,12 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
     /// </summary>
     private string BroadcastBase => $"http://localhost:{Port}";
 
-    /// <summary>The same stream page for OBS on another PC of the network, by this PC's name (the IP can change).</summary>
-    public string NetworkBroadcastAddress => $"http://{Environment.MachineName}:{Port}/salida?pin={ObsPin}";
+    /// <summary>A streaming address (a path of the stream pages) for OBS or vMix wherever it runs.</summary>
+    public string StreamAddressFor(string path, StreamHost where) =>
+        StreamAddress.Build(where, Environment.MachineName, LocalAddress(), Port, path, ObsPin);
+
+    /// <summary>With no network there is no number to hand out.</summary>
+    public bool HasNetwork => LocalAddress() != "127.0.0.1";
 
     /// <summary>The address by this PC's name, for when the network's IP changed since the QR was scanned.</summary>
     public string NameAddress => $"http://{Environment.MachineName}.local:{Port}";
@@ -299,6 +309,37 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
             return;
         }
 
+        if (method == "GET" && path.TrimEnd('/').Equals(StreamAddress.ScreenPath, StringComparison.OrdinalIgnoreCase))
+        {
+            await WriteAsync(stream, 200, "text/html; charset=utf-8", ScreenPage.Html, cancellation);
+            return;
+        }
+
+        if (path == "/api/pantalla" && method == "GET")
+        {
+            var check = CheckPin(QueryValue(target, "pin"), caller, stream: true);
+            if (!check.Ok)
+            {
+                await WriteDeniedAsync(stream, check, cancellation);
+                return;
+            }
+
+            var (image, wait) = await _screen.GetAsync(cancellation);
+            var seen = QueryValue(target, "v") == image.Version.ToString();
+            var picture = seen ? [] : image.Jpeg;
+            var head = Encoding.ASCII.GetBytes(
+                (seen ? "HTTP/1.1 204 No Content\r\n" : "HTTP/1.1 200 OK\r\nContent-Type: image/jpeg\r\n" // no se traduce
+                    + $"Content-Length: {picture.Length}\r\n")
+                + $"X-Version: {image.Version}\r\n"
+                + $"X-Wait: {(int)wait.TotalMilliseconds}\r\n"
+                + "Cache-Control: no-store\r\n"
+                + "Connection: close\r\n\r\n");
+            await stream.WriteAsync(head, cancellation);
+            await stream.WriteAsync(picture, cancellation);
+            await stream.FlushAsync(cancellation);
+            return;
+        }
+
         if (path == "/api/output" && method == "GET")
         {
             var check = CheckPin(QueryValue(target, "pin"), caller, stream: true);
@@ -364,6 +405,29 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
             }
 
             await WriteFileAsync(stream, file, range, cancellation);
+            return;
+        }
+
+        // The pictures and shapes of the slide, drawn by the program. The key
+        // is of their contents and only finds what the state has offered.
+        if (path == "/api/elementos" && method == "GET")
+        {
+            var check = CheckPin(QueryValue(target, "pin"), caller, stream: true);
+            if (!check.Ok)
+            {
+                await WriteDeniedAsync(stream, check, cancellation);
+                return;
+            }
+
+            var key = QueryValue(target, "k") ?? string.Empty;
+            var picture = await OnUiThread(() => _host.GetElementsPicture(key));
+            if (picture is null)
+            {
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation); // no se traduce
+                return;
+            }
+
+            await WriteBytesAsync(stream, "image/png", picture, cancellation);
             return;
         }
 

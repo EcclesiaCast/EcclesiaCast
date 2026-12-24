@@ -444,7 +444,8 @@ internal sealed class MainWindowSamples : IDisposable
             namePlateDesigner: Nothing.Of<INamePlateDesigner>(),
             youTubeSession: Nothing.Of<IYouTubeSession>(),
             clipboardText: Nothing.Of<IClipboardText>(),
-            platformInfo: platform ?? new AllFeatures());
+            platformInfo: platform ?? new AllFeatures(),
+            qrAnnouncement: Nothing.Of<IQrAnnouncementDialog>());
         _vm = vm;
 
         if (_hasSongs)
@@ -647,7 +648,7 @@ internal sealed class MainWindowSamples : IDisposable
     {
         public IReadOnlyList<(string Main, string? Secondary)> SplitToFit(
             SlideContent slide, Func<string, string>? label = null, Func<string, string>? secondaryLabel = null,
-            int maxParts = 6) =>
+            int maxParts = 6, SlideCanvas? canvas = null) =>
             [(label?.Invoke(slide.MainText) ?? slide.MainText,
                 slide.SecondaryText is null ? null : secondaryLabel?.Invoke(slide.SecondaryText) ?? slide.SecondaryText)];
     }

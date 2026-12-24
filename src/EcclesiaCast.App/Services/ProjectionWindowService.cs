@@ -68,6 +68,11 @@ public sealed class ProjectionWindowService(ProjectionViewModel projectionViewMo
         _window?.FadeOutAndHide();
     }
 
+    public IScreenPicture? CaptureScreen(int maxLongSide) =>
+        _window is { IsVisible: true } window && window.CaptureStage(maxLongSide) is { } frame
+            ? new Platform.WpfScreenPicture(frame)
+            : null;
+
     // ── Transporte del video proyectado ──────────────────────────
 
     public PlaybackState Playback => _window?.PlaybackState ?? PlaybackState.None;

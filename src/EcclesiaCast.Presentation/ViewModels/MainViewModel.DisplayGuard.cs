@@ -17,12 +17,6 @@ public sealed partial class MainViewModel
     private bool _outputGuessed;
     private bool _stageGuessed;
 
-    partial void OnSelectedStageDisplayChanged(DisplayOption? value)
-    {
-        if (!_refreshingDisplays)
-            _stageGuessed = false;
-    }
-
     /// <summary>
     /// The name to look for in the new list: the screen chosen now, wherever it
     /// went, or the one remembered. Empty (which no screen is called) when it

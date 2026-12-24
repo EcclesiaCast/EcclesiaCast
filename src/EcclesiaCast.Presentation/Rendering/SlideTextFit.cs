@@ -19,8 +19,10 @@ public readonly record struct SlideTextLayout(TextMargin Margin, double Width, d
 /// </summary>
 public static class SlideTextFit
 {
-    public const double CanvasWidth = 1920;
-    public const double CanvasHeight = 1080;
+    /// <summary>The canvas of the designs (a song's box, a sermon's boxes): see <see cref="SlideCanvas"/>.</summary>
+    public const double CanvasWidth = SlideCanvas.DesignWidth;
+
+    public const double CanvasHeight = SlideCanvas.DesignHeight;
 
     /// <summary>The OpenType weight of normal letters.</summary>
     public const int NormalWeight = 400;
@@ -49,9 +51,11 @@ public static class SlideTextFit
     /// (and the second version, if any) fits there. <see cref="SlideTextLayout.Readable"/>
     /// is false when that took going under the theme's minimum.
     /// </summary>
-    public static SlideTextLayout Fit(ITextMetrics metrics, SlideContent? slide, string? main, string? secondary, double pixelsPerDip)
+    /// <param name="canvas">The canvas the slide goes on; null is the 1920×1080 of the designs.</param>
+    public static SlideTextLayout Fit(ITextMetrics metrics, SlideContent? slide, string? main, string? secondary, double pixelsPerDip,
+        SlideCanvas? canvas = null)
     {
-        var (style, margin, width, height) = Prepare(metrics, slide, pixelsPerDip);
+        var (style, margin, width, height) = Prepare(metrics, slide, pixelsPerDip, canvas ?? SlideCanvas.Design);
         var maxSize = style.MaxFontSize;
         if (string.IsNullOrEmpty(main))
             return new SlideTextLayout(margin, width, height, maxSize, true);
@@ -103,19 +107,20 @@ public static class SlideTextFit
     /// bigger. One measure, against the handful of finding the exact size:
     /// the slide builder asks this of every verse in a chapter.
     /// </summary>
-    public static bool IsReadable(ITextMetrics metrics, SlideContent slide, string? main, string? secondary)
+    public static bool IsReadable(ITextMetrics metrics, SlideContent slide, string? main, string? secondary,
+        SlideCanvas? canvas = null)
     {
-        var (style, _, width, height) = Prepare(metrics, slide, 1.0);
+        var (style, _, width, height) = Prepare(metrics, slide, 1.0, canvas ?? SlideCanvas.Design);
         return string.IsNullOrEmpty(main) || style.FitToWidth
             || Fits(metrics, style, main, secondary, MinimumSize(style), width, height, 1.0);
     }
 
     private static (Style Style, TextMargin Margin, double Width, double Height) Prepare(
-        ITextMetrics metrics, SlideContent? slide, double pixelsPerDip)
+        ITextMetrics metrics, SlideContent? slide, double pixelsPerDip, SlideCanvas canvas)
     {
         var style = new Style(slide);
         var hasCaption = style.Theme.ShowCaption && !string.IsNullOrEmpty(slide?.Caption);
-        var (margin, width, height) = TextArea(metrics, style, hasCaption ? slide!.Caption : null, pixelsPerDip);
+        var (margin, width, height) = TextArea(metrics, style, hasCaption ? slide!.Caption : null, pixelsPerDip, canvas);
         return (style, margin, width, height);
     }
 
@@ -134,7 +139,7 @@ public static class SlideTextFit
     /// </summary>
     public static IReadOnlyList<(string Main, string? Secondary)> SplitToFit(
         ITextMetrics metrics, SlideContent slide, Func<string, string>? label = null, Func<string, string>? secondaryLabel = null,
-        int maxParts = 6)
+        int maxParts = 6, SlideCanvas? canvas = null)
     {
         label ??= text => text;
         secondaryLabel ??= text => text;
@@ -161,7 +166,7 @@ public static class SlideTextFit
                 .Select((text, i) => (label(text), seconds is null ? null : secondaryLabel(seconds[i])))
                 .ToList();
 
-            var readable = parts.All(p => IsReadable(metrics, slide, ApplyCase(p.Item1, slide), ApplyCase(p.Item2, slide)));
+            var readable = parts.All(p => IsReadable(metrics, slide, ApplyCase(p.Item1, slide), ApplyCase(p.Item2, slide), canvas));
             if (readable)
                 break;
         }
@@ -259,10 +264,13 @@ public static class SlideTextFit
     /// Where the main text lives: the slide's own box if it has one, then the
     /// theme's box, else the theme margins. Either way it keeps clear of the
     /// caption, so the reference and the verse never sit on each other.
+    /// A box is drawn over 1920×1080 and stretched to the canvas; the margins
+    /// keep their pixels, so a wider screen gives the words more width.
     /// </summary>
     private static (TextMargin Margin, double Width, double Height) TextArea(
-        ITextMetrics metrics, Style style, string? caption, double pixelsPerDip)
+        ITextMetrics metrics, Style style, string? caption, double pixelsPerDip, SlideCanvas canvas)
     {
+        var (canvasWidth, canvasHeight) = (canvas.Width, canvas.Height);
         var theme = style.Theme;
         var over = style.Override;
 
@@ -277,8 +285,9 @@ public static class SlideTextFit
             var y = Math.Clamp(by.Value, 0, CanvasHeight - 60);
             var w = Math.Clamp(bw.Value, 100, CanvasWidth - x);
             var h = Math.Clamp(bh.Value, 60, CanvasHeight - y);
+            (x, y, w, h) = canvas.Place(x, y, w, h);
 
-            if (caption is not null && CaptionBounds(metrics, theme, caption, pixelsPerDip) is var c
+            if (caption is not null && CaptionBounds(metrics, theme, caption, pixelsPerDip, canvas) is var c
                 && c.Left < x + w && c.Right > x && c.Top < y + h && c.Bottom > y)
             {
                 // The box was drawn over the caption: give the caption its
@@ -295,8 +304,8 @@ public static class SlideTextFit
                 }
             }
 
-            (x, y, w, h) = AvoidExtraBoxes(over, x, y, w, h);
-            return (new TextMargin(x, y, CanvasWidth - x - w, CanvasHeight - y - h), w, h);
+            (x, y, w, h) = AvoidExtraBoxes(over, x, y, w, h, canvas);
+            return (new TextMargin(x, y, canvasWidth - x - w, canvasHeight - y - h), w, h);
         }
 
         var marginTop = theme.MarginVertical;
@@ -310,11 +319,11 @@ public static class SlideTextFit
                 marginBottom += band;
         }
 
-        var width = Math.Max(200, CanvasWidth - 2 * theme.MarginHorizontal);
-        var height = Math.Max(150, CanvasHeight - marginTop - marginBottom);
+        var width = Math.Max(200, canvasWidth - 2 * theme.MarginHorizontal);
+        var height = Math.Max(150, canvasHeight - marginTop - marginBottom);
 
-        var (ax, ay, aw, ah) = AvoidExtraBoxes(over, theme.MarginHorizontal, marginTop, width, height);
-        return (new TextMargin(ax, ay, CanvasWidth - ax - aw, CanvasHeight - ay - ah), aw, ah);
+        var (ax, ay, aw, ah) = AvoidExtraBoxes(over, theme.MarginHorizontal, marginTop, width, height, canvas);
+        return (new TextMargin(ax, ay, canvasWidth - ax - aw, canvasHeight - ay - ah), aw, ah);
     }
 
     /// <summary>
@@ -324,35 +333,37 @@ public static class SlideTextFit
     /// size the slide view draws them.
     /// </summary>
     private static (double X, double Y, double W, double H) AvoidExtraBoxes(
-        SlideOverride? over, double x, double y, double w, double h)
+        SlideOverride? over, double x, double y, double w, double h, SlideCanvas canvas)
     {
         if (over is null || over.TextBoxes.Count == 0)
             return (x, y, w, h);
 
         var carved = TextAreaCarver.Carve(
             new BoxRect(x, y, w, h),
-            over.TextBoxes.Select(b => new BoxRect(b.X, b.Y, Math.Max(20, b.Width), Math.Max(20, b.Height))));
+            over.TextBoxes.Select(canvas.Place)
+                .Select(b => new BoxRect(b.X, b.Y, Math.Max(20, b.Width), Math.Max(20, b.Height))));
         return (carved.X, carved.Y, carved.W, carved.H);
     }
 
-    /// <summary>Where the slide view draws the caption, on the 1920×1080 canvas.</summary>
+    /// <summary>Where the slide view draws the caption, on the slide's canvas.</summary>
     private static (double Left, double Top, double Right, double Bottom) CaptionBounds(
-        ITextMetrics metrics, SlideTheme theme, string caption, double pixelsPerDip)
+        ITextMetrics metrics, SlideTheme theme, string caption, double pixelsPerDip, SlideCanvas canvas)
     {
+        var (canvasWidth, canvasHeight) = (canvas.Width, canvas.Height);
         // The caption is measured in plain letters, whatever the theme's weight.
         var text = metrics.Measure(
             caption, theme.CaptionFontFamily ?? theme.FontFamily, NormalWeight, false,
             theme.CaptionFontSize, double.PositiveInfinity, null, pixelsPerDip);
 
         var inset = theme.MarginVertical * 0.5;
-        var width = Math.Min(text.Width, CanvasWidth - 2 * theme.MarginHorizontal);
+        var width = Math.Min(text.Width, canvasWidth - 2 * theme.MarginHorizontal);
         var left = theme.CaptionPosition switch
         {
             CaptionPosition.TopLeft or CaptionPosition.BottomLeft => theme.MarginHorizontal,
-            CaptionPosition.TopCenter or CaptionPosition.BottomCenter => (CanvasWidth - width) / 2,
-            _ => CanvasWidth - theme.MarginHorizontal - width,
+            CaptionPosition.TopCenter or CaptionPosition.BottomCenter => (canvasWidth - width) / 2,
+            _ => canvasWidth - theme.MarginHorizontal - width,
         };
-        var top = IsCaptionOnTop(theme.CaptionPosition) ? inset : CanvasHeight - inset - text.Height;
+        var top = IsCaptionOnTop(theme.CaptionPosition) ? inset : canvasHeight - inset - text.Height;
         return (left, top, left + width, top + text.Height);
     }
 
@@ -362,10 +373,13 @@ public static class SlideTextFit
     private static bool Fits(ITextMetrics metrics, Style style, string main, string? secondary, double size,
         double width, double height, double pixelsPerDip)
     {
-        var mainHeight = MeasureHeight(metrics, style, main, size, width, pixelsPerDip);
+        // The words in the second letter are measured in it: a wider letter
+        // must not push a long verse out of its box.
+        var emphasis = style.EmphasisFor(main);
+        var mainHeight = MeasureHeight(metrics, style, main, size, width, pixelsPerDip, emphasis);
         if (mainHeight > height)
             return false;
-        if (style.FitToWidth && WidestLine(metrics, style, main, size, pixelsPerDip) > width)
+        if (style.FitToWidth && WidestLine(metrics, style, main, size, pixelsPerDip, emphasis) > width)
             return false;
 
         if (string.IsNullOrEmpty(secondary))
@@ -378,27 +392,66 @@ public static class SlideTextFit
     }
 
     /// <summary>Width of the longest line (split on hard breaks) at a given size, unwrapped.</summary>
-    private static double WidestLine(ITextMetrics metrics, Style style, string text, double fontSize, double pixelsPerDip)
+    private static double WidestLine(ITextMetrics metrics, Style style, string text, double fontSize, double pixelsPerDip,
+        TextEmphasis? emphasis = null)
     {
         var widest = 0d;
+        var offset = 0;
         foreach (var line in text.Split('\n'))
         {
-            var measured = Format(metrics, style, line.Length == 0 ? " " : line, fontSize, double.PositiveInfinity, pixelsPerDip);
+            var measured = Format(metrics, style, line.Length == 0 ? " " : line, fontSize, double.PositiveInfinity, pixelsPerDip,
+                line.Length == 0 ? null : emphasis, offset);
             widest = Math.Max(widest, measured.Width);
+            offset += line.Length + 1;
         }
         return widest;
     }
 
-    private static double MeasureHeight(ITextMetrics metrics, Style style, string text, double fontSize, double maxWidth, double pixelsPerDip) =>
-        Format(metrics, style, text, fontSize, maxWidth, pixelsPerDip).Height;
+    private static double MeasureHeight(ITextMetrics metrics, Style style, string text, double fontSize, double maxWidth, double pixelsPerDip,
+        TextEmphasis? emphasis = null) =>
+        Format(metrics, style, text, fontSize, maxWidth, pixelsPerDip, emphasis).Height;
 
-    private static TextMeasure Format(ITextMetrics metrics, Style style, string text, double fontSize, double maxWidth, double pixelsPerDip)
+    /// <summary>
+    /// The text measured as the screen will lay it out; <paramref name="emphasis"/>
+    /// (places in the whole main text, of which this is the part starting at
+    /// <paramref name="offset"/>) goes in the second letter.
+    /// </summary>
+    private static TextMeasure Format(ITextMetrics metrics, Style style, string text, double fontSize, double maxWidth, double pixelsPerDip,
+        TextEmphasis? emphasis = null, int offset = 0)
     {
         // Same line height the text on the screen uses, or the measure and
         // the screen disagree as soon as a slide has its own line spacing.
         double? lineHeight = style.LineSpacing is double spacing && spacing > 0 ? fontSize * spacing : null;
+        if (PartOf(emphasis, offset, text.Length) is { } here)
+            return metrics.Measure(text, style.FontFamily, style.Weight, style.Italic, fontSize, maxWidth, lineHeight, pixelsPerDip, here);
         return metrics.Measure(text, style.FontFamily, style.Weight, style.Italic, fontSize, maxWidth, lineHeight, pixelsPerDip);
     }
+
+    /// <summary>The emphasised words that fall in a part of the main text, with their places in that part; null for none.</summary>
+    private static TextEmphasis? PartOf(TextEmphasis? emphasis, int offset, int length)
+    {
+        if (emphasis is null)
+            return null;
+
+        var spans = new List<TextSpan>();
+        foreach (var span in emphasis.Spans)
+        {
+            var start = Math.Max(span.Start, offset) - offset;
+            var end = Math.Min(span.End, offset + length) - offset;
+            if (end > start)
+                spans.Add(new TextSpan(start, end - start));
+        }
+        return spans.Count == 0 ? null : emphasis with { Spans = spans };
+    }
+
+    /// <summary>
+    /// The OpenType weight of the emphasised words. With no second letter
+    /// chosen they are the main letter, heavier: black over a bold text, bold
+    /// over a plain one.
+    /// </summary>
+    public static int EmphasisWeight(EmphasisLook look, bool mainBold) => look.Heavier
+        ? (mainBold ? 900 : 700)
+        : (mainBold ? BoldWeight : NormalWeight);
 
     /// <summary>The theme with the slide's own changes applied.</summary>
     private sealed class Style(SlideContent? slide)
@@ -413,6 +466,23 @@ public static class SlideTextFit
 
         public string FontFamily => Override?.FontFamily ?? Theme.FontFamily;
         public bool Italic => Override?.Italic ?? Theme.Italic;
-        public int Weight => (Override?.Bold ?? Theme.Bold) ? BoldWeight : NormalWeight;
+        public bool Bold => Override?.Bold ?? Theme.Bold;
+        public int Weight => Bold ? BoldWeight : NormalWeight;
+
+        private readonly SlideContent? _slide = slide;
+
+        /// <summary>
+        /// The emphasised words of the slide, when <paramref name="main"/> is its
+        /// whole text (with the casing applied); a part of it, as a verse cut in
+        /// two, has none.
+        /// </summary>
+        public TextEmphasis? EmphasisFor(string main)
+        {
+            if (_slide is not { Emphasis.Count: > 0 } s || s.MainText.Length != main.Length)
+                return null;
+
+            var look = EmphasisLook.Of(Theme, Override);
+            return new TextEmphasis(s.Emphasis, look.FontFamily, EmphasisWeight(look, Bold));
+        }
     }
 }

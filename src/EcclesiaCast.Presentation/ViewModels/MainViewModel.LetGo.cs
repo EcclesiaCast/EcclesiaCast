@@ -14,6 +14,18 @@ public sealed partial class MainViewModel
 {
     private void OnFloatingShapeChanged(object? sender, EventArgs e) => OnPropertyChanged(nameof(OutputAspectRatio));
 
+    private void OnOutputAreaChanged(object? sender, EventArgs e)
+    {
+        OnPropertyChanged(nameof(OutputAspectRatio));
+        SyncStageCanvas();
+    }
+
+    private void OnBroadcastShapeChanged(object? sender, EventArgs e)
+    {
+        OnPropertyChanged(nameof(OutputAspectRatio));
+        SyncBroadcastCanvas();
+    }
+
     private void OnNamePlateStylesChanged(object? sender, EventArgs e) => LoadNamePlateStyleNames();
 
     private void OnLightCopyMessage(string message) => _dispatcher.Post(() => StatusText = message);
@@ -22,6 +34,8 @@ public sealed partial class MainViewModel
     public void LetGo()
     {
         FloatingOutputSettings.ShapeChanged -= OnFloatingShapeChanged;
+        OutputAreaSettings.Changed -= OnOutputAreaChanged;
+        BroadcastShapeSettings.Changed -= OnBroadcastShapeChanged;
         NamePlateStyleSettings.Changed -= OnNamePlateStylesChanged;
         LightVideoCache.StatusChanged -= OnLightCopyMessage;
     }

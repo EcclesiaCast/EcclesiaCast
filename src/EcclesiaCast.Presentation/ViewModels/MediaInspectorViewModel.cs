@@ -27,8 +27,14 @@ public sealed record MediaForm(
     double TrimStart,
     double TrimEnd,
     string FillColor,
-    int? FillMediaId)
+    int? FillMediaId,
+    double? Brightness = null,
+    string? Tint = null,
+    double TintStrength = 0)
 {
+    // Brightness is null in a window that has no colour fields yet (the Mac's):
+    // the item keeps the brightness and the tint it has.
+
     /// <summary>«Reencuadrar»: back to 100 %, centred and over the whole screen.</summary>
     public MediaForm Reframed() =>
         this with { ZoomPercent = 100, OffsetXPercent = 0, OffsetYPercent = 0, FixedSize = false };
@@ -136,15 +142,19 @@ public sealed class MediaInspectorViewModel
             item.Volume,
             item.Blur,
             Math.Round((item.Zoom <= 0 ? 1 : item.Zoom) * 100),
-            Math.Round(item.OffsetX * 100),
-            Math.Round(item.OffsetY * 100),
+            // Not rounded: a picture held against an edge by the magnet would leave it.
+            item.OffsetX * 100,
+            item.OffsetY * 100,
             item.HasFrame,
             item.FrameWidth ?? 1920,
             item.FrameHeight ?? 1080,
             item.TrimStart,
             item.TrimEnd,
             string.IsNullOrWhiteSpace(item.FillColor) ? "#000000" : item.FillColor,
-            item.FillMediaId);
+            item.FillMediaId,
+            item.Brightness,
+            item.Tint,
+            item.Tint is null ? 0 : item.TintStrength);
     }
 
     // ── Small decisions ──────────────────────────────────────────
@@ -196,6 +206,9 @@ public sealed class MediaInspectorViewModel
         shown.FrameWidth = form.FixedSize ? (int)Math.Clamp(form.FrameWidth, 16, 1920) : null;
         shown.FrameHeight = form.FixedSize ? (int)Math.Clamp(form.FrameHeight, 16, 1080) : null;
         shown.FillColor = form.FillColor;
+        shown.TrimStart = form.TrimStart;
+        shown.TrimEnd = form.TrimEnd;
+        WriteColour(shown, form);
 
         var chosenFill = FillChosen(form.FillMediaId);
         shown.FillMediaId = chosenFill is { Id: not 0 } ? chosenFill.Id : null;
@@ -205,6 +218,19 @@ public sealed class MediaInspectorViewModel
 
     /// <summary>The option of the list the form points at, or null when it points at none.</summary>
     private MediaItem? FillChosen(int? id) => id is null ? null : FillOptions.FirstOrDefault(m => m.Id == id);
+
+    /// <summary>The colour fields, written on <paramref name="media"/>.</summary>
+    private static void WriteColour(MediaItem media, MediaForm form)
+    {
+        if (form.Brightness is not { } brightness)
+            return;
+
+        media.Brightness = brightness;
+        // A strength typed with no colour picked washes with black.
+        var tinted = form.TintStrength > 0;
+        media.Tint = tinted ? form.Tint ?? "#000000" : null;
+        media.TintStrength = tinted ? form.TintStrength : 0;
+    }
 
     // ── Save ─────────────────────────────────────────────────────
 
@@ -252,10 +278,7 @@ public sealed class MediaInspectorViewModel
             item.FrameHeight = null;
         }
 
-        // Brillo y tinte se sacaron (15/10/2026): lo que hubiera quedado guardado se borra.
-        item.Brightness = 0;
-        item.Tint = null;
-        item.TintStrength = 0;
+        WriteColour(item, form);
         item.TrimStart = Math.Max(0, form.TrimStart);
         item.TrimEnd = Math.Max(0, form.TrimEnd);
 

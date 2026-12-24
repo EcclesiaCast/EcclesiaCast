@@ -1,4 +1,5 @@
 using EcclesiaCast.App.Views;
+using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Presentation.ViewModels;
@@ -10,13 +11,16 @@ namespace EcclesiaCast.App.Services;
 /// window keeps its own logic again, as in main; <see cref="SongDesignerViewModel"/>
 /// is the Mac's, without the sermon parts yet (docs/plan-mac.md, pending).
 /// </summary>
-public sealed class SongDesignerService : ISongDesigner
+public sealed class SongDesignerService(ISongRepository songs) : ISongDesigner
 {
     public bool Edit(Song song, SlideTheme resolvedTheme, int selectIndex, SermonLook? look = null)
     {
-        var window = new SongDesignerWindow(song, resolvedTheme, selectIndex, look)
+        var owner = System.Windows.Application.Current.MainWindow;
+        var canvas = DesignShapeQuestion.For(song, songs, owner);
+        var window = new SongDesignerWindow(song, resolvedTheme, selectIndex, canvas,
+            onScreen => DesignShapes.Keep(song, onScreen, songs), look)
         {
-            Owner = System.Windows.Application.Current.MainWindow,
+            Owner = owner,
         };
         window.ShowDialog();
         return window.Saved;
@@ -36,10 +40,13 @@ public sealed class SongDesignerService : ISongDesigner
 
     public SermonDesignAnswer? EditSermonDesign(SermonDesignRequest request)
     {
-        var window = new SermonDesignWindow(request)
+        var owner = System.Windows.Application.Current.Windows.OfType<System.Windows.Window>().FirstOrDefault(w => w.IsActive)
+                    ?? System.Windows.Application.Current.MainWindow;
+        var song = request.Song;
+        var window = new SermonDesignWindow(request, DesignShapeQuestion.For(song, songs, owner),
+            onScreen => DesignShapes.Keep(song, onScreen, songs))
         {
-            Owner = System.Windows.Application.Current.Windows.OfType<System.Windows.Window>().FirstOrDefault(w => w.IsActive)
-                    ?? System.Windows.Application.Current.MainWindow,
+            Owner = owner,
         };
         return window.ShowDialog() == true ? window.Answer : null;
     }

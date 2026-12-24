@@ -40,6 +40,7 @@ public sealed class LookGalleryOwnDesignsTests : IDisposable
             IsSermon = true,
             Choices = LookChoices.ForSermon(theme, false, null, OwnSermonDesignSettings.All),
             Slides = [new GallerySlide("Título", new SlideContent("Uno", Theme: theme), null)],
+            Canvas = SlideCanvas.Design,
         });
     }
 

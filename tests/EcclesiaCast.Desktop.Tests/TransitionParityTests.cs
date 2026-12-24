@@ -71,10 +71,13 @@ public sealed class TransitionParityTests
         var mac = Mac("Services", "BrightnessVeil.cs");
         foreach (var line in new[]
                  {
-                     "var opacity = MediaTabRule.VeilOpacity(brightness);",
-                     "if (opacity <= 0.001)",
-                     "veil.Fill = brightness < 0 ? Brushes.Black : Brushes.White;",
-                     "veil.Opacity = opacity;",
+                     "Show(veil, brightness < 0 ? Brushes.Black : Brushes.White, MediaTabRule.VeilOpacity(brightness), fade);",
+                     "Show(layer, brush, brush is null ? 0 : MediaColour.TintOpacity(media), fade);",
+                     "var target = opacity <= 0.001 ? 0 : opacity;",
+                     "var keepsColour = shown && (sameColour || target == 0);",
+                     "var from = keepsColour ? veil.Opacity : 0;",
+                     "if (target == 0 && (fade <= TimeSpan.Zero || !shown))",
+                     "veil.Fill = brush;",
                  })
         {
             Assert.Contains(line, wpf, StringComparison.Ordinal);

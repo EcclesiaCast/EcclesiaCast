@@ -40,6 +40,14 @@ En la pestaña **Canciones**:
   `[Estrofa 1]` no se proyecta, solo le pone nombre a los párrafos que siguen:
   los botones **Coro**, **Estrofa**, **Puente** y **Final**, arriba de la letra,
   la escriben por vos sobre el párrafo donde está el cursor.
+  - **Destacar palabras con otra letra:** las palabras entre asteriscos, como
+    `Cristo *vive* en mí`, se proyectan con la **letra para destacar** del tema
+    (y sin los asteriscos). Elegí las palabras y tocá **Destacar** (o **Ctrl+B**);
+    otra vez, y los asteriscos se van. Un asterisco suelto, o con un espacio
+    pegado (`5 * 3`), se proyecta tal cual. Lo destacado no pasa de un renglón
+    al siguiente: si elegís varios renglones, cada uno lleva su par. En el
+    escenario, el celular y «Seguir la canción» la letra va sin asteriscos y con
+    la letra de siempre.
 - **➕ → Traer de otro programa…** trae **todas** las canciones de ProPresenter o de
   EasyWorship de una vez. Arriba elegís el programa (cada opción dice cuántas
   canciones encontró); la ventana busca sola dónde está instalado (ProPresenter
@@ -160,6 +168,28 @@ Lo mismo vale para las diapositivas de un sermón.
   (o «color», o «imagen»), y una canción con tema propio con fondo, **🎨 Fondo de
   su tema: …**. Ese fondo se ve mientras no haya un fondo de Medios en pantalla,
   que lo tapa. Sólo si no tiene ninguno de los dos dice **🖼 Sin fondo propio**.
+- **Fondo de cada diapositiva**: clic derecho en una diapositiva → **Fondo de esta diapositiva**.
+  Ahí elegís **Usar el fondo que está en pantalla** o uno de **Elegir un fondo de la biblioteca**
+  (una imagen, un video o un YouTube). Por ejemplo, un fondo para las estrofas y otro para el coro.
+  Al proyectar esa diapositiva el fondo cambia solo, y la siguiente que no tiene fondo propio
+  vuelve al de la canción (o, si la canción no tiene, al que estaba antes). Si en medio cambiás el
+  fondo a mano, se respeta. **Poner este fondo en todas las «Coro»** se lo pone a las demás
+  diapositivas con el mismo nombre, y **Quitar el fondo de esta diapositiva** lo saca. La tarjeta
+  de la grilla lo muestra detrás de la letra. Pegar un formato o volver todo al tema no lo borra.
+  Sirve también en los sermones.
+
+### Diapositiva de título y diapositiva final
+
+En **⚙ Ajustes → Canciones** hay dos casillas, apagadas de entrada. **Empezar cada
+canción con una diapositiva del título y el autor** suma antes de la letra una
+diapositiva con el nombre de la canción y, abajo, el autor (si no tiene autor, sólo
+el título), con el tema de la canción. **Terminar cada canción con una diapositiva
+vacía** suma al final una diapositiva sin letra: se ve sólo el fondo, para cuando
+terminan de cantar. Las pone el programa solo al abrir la canción y **no se guardan
+en la letra**: si apagás la casilla, desaparecen de todas las canciones. Funcionan
+como cualquier diapositiva (flechas, vista previa, escenario, celular y OBS), pero
+no se editan, no se copian, no se borran ni se arrastran a otro lugar. Los sermones
+no las llevan.
 
 ## Presentaciones y sermones
 
@@ -317,6 +347,28 @@ y abre el editor, ya con la diapositiva del título.
   **Sermones** de Transmisión → Estilos de la transmisión…. Tienen su propia
   dirección, `/salida/sermones` (ver el capítulo 10).
 
+### Anuncios con QR
+
+Para «Tiempo de ofrendas», «Sumate al grupo de jóvenes» y parecidos: un título
+grande, un texto corto si querés y un QR grande para escanear con el celular.
+
+- **Crearlo:** en la pestaña Sermones, **➕ QR** (o **Edición → Nuevo anuncio con
+  QR…**). Queda como un sermón con el nombre del título, listo para proyectar.
+  Para sumarlo dentro de un sermón que ya tenés, agregá una diapositiva y elegí
+  **Anuncio con QR…**.
+- **El QR:** pegá el enlace (o escribí un texto). Al costado se ve cómo queda.
+  Probalo con el celular antes del culto.
+- **QR guardados:** tildá **Guardar este QR para usarlo de nuevo** y ponele un
+  nombre («QR de ofrendas»). La próxima vez lo elegís de la lista. **Borrar** lo
+  saca de la lista; las diapositivas que ya lo usan no cambian.
+- **Cambiar el QR de una diapositiva:** en el editor, doble clic sobre el QR. El
+  título y el texto se cambian con doble clic, como siempre.
+- **Diseños:** con **🎨 Diseño** (o clic derecho → **Diseño del sermón…**)
+  aparecen primero los cuatro de anuncios: **QR · Ofrenda**, **QR · Bienvenida**,
+  **QR · Aviso claro** y **QR · Noche**. Los otros diez también sirven. El QR va
+  siempre oscuro sobre blanco, con su margen, para que se pueda leer.
+- En la transmisión salen el título, el texto y, debajo, el QR.
+
 ## 3. Biblia
 
 La Biblia tiene **su propia sección**: con la pestaña **Biblia** abierta, el
@@ -351,6 +403,13 @@ En la pestaña **Biblia**:
   diapositiva) parten los versículos largos en varias diapositivas, sin abrir el editor de temas. Es
   la misma opción del tema de la Biblia (ver **Temas**): queda guardada ahí, y el pasaje abierto se
   rearma sin salir del versículo que está en pantalla. También está en el celular.
+- **A− / A+**: al lado de **Dividir**, agrandan o achican la letra del versículo que está en
+  pantalla, sin tocar el tema de la Biblia (sirve para que un versículo corto no se vea chico). El
+  número del medio dice el tamaño, con 100 % para el del tema, y un clic en él vuelve al tema. El
+  tamaño dura mientras sigas en el mismo capítulo: el primer versículo de otro capítulo sale al
+  tamaño del tema. Si un versículo no entra, se achica solo como siempre. Se ve igual en la
+  pantalla, en las vistas previas, en el escenario (en la copia de la pantalla) y en OBS / vMix. Para
+  cambiarlo para siempre, está **Tamaño de la letra** en el tema de la Biblia (ver **Temas**).
 - **🕘 Historial**, a la derecha de la caja de la cita, tiene los versículos que proyectaste (con
   las flechas, los que quedaron en pantalla unos segundos): un
   clic lo carga y lo marca, doble clic lo proyecta (también se abre con la flecha ↓ en la caja
@@ -444,9 +503,18 @@ En la barra **MEDIOS**, abajo:
     pantalla** le das una medida exacta (1280×720, cuadrado, vertical…), para
     cuando la pantalla de la iglesia no tiene la forma de lo que tira el
     proyector.
-  - **Color**: **brillo** para oscurecer (negativo) o aclarar (positivo) el
-    fondo, y un **tinte** de color con su intensidad. Oscurecer es, junto con
-    el desenfoque, lo que hace que la letra se lea sobre un fondo cargado.
+  - **Al borde**: **← Izq.**, **Der. →**, **↑ Arriba** y **↓ Abajo** llevan la
+    imagen contra ese borde de la pantalla. Al arrastrarla en la vista previa,
+    un **imán** la sostiene cuando queda centrada o pegada a un borde, y una
+    línea de puntos muestra dónde se pegó (con las flechas del teclado se mueve
+    sin imán).
+  - **Color**: el **brillo** propio de esa imagen o video, de −100 a +100
+    (menos de 0 oscurece, más de 0 aclara), y un **tinte** de color con su
+    intensidad. El brillo **se suma** al de la pestaña (al lado dice cuánto
+    pone la pestaña). **Sin color** vuelve a 0 y saca el tinte. Se ve en la
+    pantalla, en PREVIEW y LIVE, y en las tarjetas; en la transmisión no se
+    aplica. Oscurecer es, junto con el desenfoque, lo que hace que la letra se
+    lea sobre un fondo cargado.
   - **Recorte del video**: desde qué segundo arranca y hasta cuál llega. Sirve
     para saltear la cortina o el logo del principio; el bucle respeta el
     recorte y vuelve al segundo que marcaste, no al cero.
@@ -468,7 +536,8 @@ En la barra **MEDIOS**, abajo:
   oscurece el medio y más de 0 lo aclara, para que resalte la letra; 0 lo deja
   como es y la **✕** vuelve a 0. A diferencia del desenfoque, queda guardado en
   la **pestaña**: todos sus medios salen con ese brillo (por ejemplo, «Fondos»
-  en −30). También se pone en clic derecho en la pestaña → **Configurar…** →
+  en −30). Para uno solo está el brillo de sus **Propiedades**, que se suma a
+  éste. También se pone en clic derecho en la pestaña → **Configurar…** →
   «Brillo de todos sus medios». Se ve igual en imágenes, videos y YouTube, en
   la vista previa y en las tarjetas de la grilla. No aparece cuando el fondo
   es un logo o una página web en vivo, que no son de ninguna pestaña. En la
@@ -678,6 +747,12 @@ Botón **🎨 Temas** en la barra superior:
   cualquiera de sus 8 manijas y se ajusta fino con las flechas.
 - La **leyenda** (título y artista en canciones, referencia en la Biblia) tiene
   su propia tipografía, color, tamaño y posición; podés ocultarla.
+- **Letra para destacar** (sección **Letra**, debajo del color): la segunda
+  tipografía, para las palabras que en la canción van entre asteriscos, y su
+  color. Vacía, esas palabras salen con la misma letra pero más gruesa; sin
+  color, del mismo color que el resto. En el diseñador de la canción cada
+  diapositiva puede tener la suya. El tamaño se ajusta contando la segunda
+  letra, así que un verso largo sigue entrando.
 - **Usar en canciones / Usar en Biblia** fija el tema por defecto de cada uno.
 - **Dividir versículos largos** (en un tema de Biblia, sección **Biblia**) viene
   apagada. Al tildarla elegís el **máximo de caracteres por diapositiva** (150
@@ -694,11 +769,39 @@ Botón **🎨 Temas** en la barra superior:
   en Biblia**.
 
 En el diseñador, arriba del panel de formato hay un selector: **Letra de la
-canción** o **Cuadro 1, 2, 3…**. Con **➕ Cuadro de texto** agregás otro cuadro
+canción** o **Cuadro 1, 2, 3…**. Con **➕ Texto** agregás otro cuadro
 a esa diapositiva — el nombre de la serie, la cita del pasaje, una traducción —
 y lo movés, lo estirás y lo escribís (doble clic) igual que la caja de la letra.
 Cada cuadro lleva su tipografía, tamaño, color y alineación; la papelera lo
 quita.
+
+### Imágenes, figuras, sombras y bordes
+
+En el mismo editor (canciones y sermones):
+
+- **🖼 Imagen…** pone una imagen (PNG sin fondo, JPG o BMP). El programa guarda
+  su propia copia, así que podés mover o borrar el archivo original. Al
+  cambiarle el tamaño no se deforma.
+- **◼ Figura ▾** agrega un rectángulo, un rectángulo redondeado, un círculo o
+  una línea (con **⟳ Horizontal / vertical** la girás).
+- En la pestaña **Elemento** están el color, la **Opacidad**, las **Esquinas**
+  del redondeado, el **Grosor** de la línea, la **Sombra** y el **Borde**.
+  **Detrás de la letra** la pone debajo de todo lo escrito; sin tildar, va
+  encima. **▲ Traer adelante** y **▼ Enviar atrás** ordenan las imágenes y
+  figuras entre sí.
+- **⧉ Repetir en todas las diapositivas** pone ese elemento en las demás, en el
+  mismo lugar (sirve para un logo).
+- Los cuadros de texto también tienen la pestaña **Elemento**: **Tarjeta de
+  fondo** (color y opacidad), sombra y borde. El **código QR**, sombra y borde.
+- **💾 Guardar como diseño…** guarda el armado entero de la diapositiva
+  (imágenes, figuras, cuadros con sus textos de ejemplo y lugares).
+  **Mis diseños ▾** lo pone en otra diapositiva, sin pisar lo que ya tiene
+  escrito, o lo borra.
+- En la **transmisión** (OBS o vMix) las imágenes y figuras salen igual, detrás o
+  delante de la letra. La sombra, el borde y las tarjetas de los cuadros de
+  texto y del QR se ven sólo en el proyector.
+- **Aplicar formato a todas** (o a las de este tipo) no copia ni borra imágenes
+  ni figuras; **Restablecer diapositiva** de una canción sí las quita.
 
 Cada **canción puede tener su propio tema**, y cada **diapositiva** su propio
 diseño (clic derecho sobre la canción → *Editar canción (diseño)*).
@@ -860,10 +963,12 @@ todos vacíos y andan con la ventana principal adelante.
   **cargo** («Pastor Juan Pérez» / «Predicación») y tocá **Mostrar** (o Enter).
   Aparece una tarjeta en el proyector y en la transmisión. En **Dura** elegís cuánto
   queda: hasta que toques **Quitar**, o 5, 10 o 15 segundos.
-  La placa **nunca tapa la letra ni el versículo**: mientras está, lo escrito (la
-  canción, la Biblia o el texto rápido) se esconde, y vuelve cuando la placa se va. Si
-  mientras tanto proyectás otra diapositiva o un texto rápido, la placa se va sola y se
-  ve lo que elegiste. **Clear**, **Black** y **Logo** también la sacan de todas las
+  La placa **nunca tapa la letra ni el versículo**: mientras está, la canción o la
+  Biblia se esconden, y vuelven cuando la placa se va. Si mientras tanto proyectás otra
+  diapositiva, la placa se va sola y se ve lo que elegiste. El **texto rápido** es la
+  excepción: queda junto con la placa, arriba de ella (y se achica si no entra), así
+  podés tener el nombre de quien predica en la placa y el tema del mensaje en el texto
+  rápido. Da igual qué ponés primero: proyectar el texto rápido no saca la placa. **Clear**, **Black** y **Logo** también la sacan de todas las
   pantallas; después podés mostrar otra encima, y cuando se va queda lo que diga el
   botón.
   Con la casilla **Esta placa sólo en la transmisión** sale sólo en OBS o vMix, y el
@@ -993,10 +1098,31 @@ costados. El programa recuerda la forma, el tamaño y el lugar para la próxima 
 
 ### Para la transmisión (OBS o vMix)
 
-En la misma ventana del 📱 está la dirección **para la transmisión**. Copiala y
-pegala en un **Browser Source** de OBS o en un **Web Input** de vMix: vas a ver
-la letra que está proyectada, sola, con el **fondo transparente**, lista para
-poner encima de la cámara. No hace falta placa capturadora ni otra computadora.
+En **Transmisión → Salida para OBS o vMix…** están las direcciones **para la
+transmisión**. Copiá la que te sirva y pegala en un **Browser Source** de OBS o en
+un **Web Input** de vMix: vas a ver la letra que está proyectada, sola, con el
+**fondo transparente**, lista para poner encima de la cámara. No hace falta placa
+capturadora ni otra computadora.
+
+**Si OBS está en esta misma PC**, usá la de **OBS en esta misma PC** (empieza con
+`http://localhost`). No cambia al reiniciar.
+
+**Si OBS está en otra PC de la red**, la dirección con `localhost` no sirve: en esa
+otra PC, «localhost» es ella misma. Usá la del recuadro **OBS en otra PC de la
+red**, que tiene dos:
+
+- la que lleva el **nombre** de la PC de EcclesiaCast (probá primero ésta);
+- la que lleva el **número (IP)**, por si la otra PC no encuentra el nombre. El
+  router puede cambiar ese número al reiniciar: si un día deja de funcionar, copiala
+  de nuevo.
+
+Las dos PC tienen que estar en la misma red. La primera vez, Windows puede
+preguntar si permitís que EcclesiaCast use la red: aceptá para **redes privadas**,
+y si tu red figura como «pública», cambiala a «privada».
+
+Para las capas y la pantalla completa, elegí primero **¿Dónde está el OBS?** (en
+esta PC, en otra PC, o en otra PC con el número IP): los botones **Copiar** dan la
+dirección que corresponde.
 
 - Se actualiza sola, tres veces por segundo.
 - Respeta el tema: tipografía, color, contorno y alineación.
@@ -1096,6 +1222,27 @@ body { background: transparent; }
 Los tres párrafos se llaman `#rlabel` (la cita), `#rmain` (el texto) y
 `#rsecondary` (la segunda versión). Sirve también con OBS en otra computadora.
 
+#### La pantalla completa, como la ve la congregación
+
+`/salida/pantalla` manda a OBS o vMix **la imagen de la salida**: el fondo
+(imagen, color, degradé o video), el diseño de la diapositiva (por ejemplo los de
+**Sermones**), las placas y todo lo demás, tal cual se ve en el proyector. Sirve
+con OBS en esta PC o en otra. La copiás en el recuadro **La pantalla completa**.
+
+- **No es transparente**: usala como una fuente aparte, a pantalla completa, no
+  encima de la cámara. Para letra encima de la cámara seguí usando `/salida`.
+- No mira las casillas de «Qué sale» ni la 📡 de los medios: sale lo que está en
+  la pantalla. Tampoco sus estilos de transmisión ni la forma vertical: tiene la
+  forma de tu pantalla (con una pantalla LED, la del área).
+- Los **videos** se ven con menos fluidez que en el proyector (unas pocas imágenes
+  por segundo) y **sin sonido**.
+- **YouTube sale en negro**: es una ventana aparte que el programa no puede copiar.
+- Con la salida apagada, o si elegiste **sólo la transmisión** (sin ventana de
+  salida), no hay nada que mostrar y se ve negro.
+- Mientras OBS la está mirando, la PC trabaja un poco más. Si la notebook va
+  justa, activá el **bajo rendimiento** (la imagen se manda más chica y menos
+  veces), o usá la letra sola de `/salida`.
+
 #### Cada cosa en su propia capa
 
 La dirección de arriba muestra **todo junto**. Si querés ponerlas en capas
@@ -1110,6 +1257,7 @@ un **Browser Source** distinto cada una:
 | `/salida/sermones` | sólo las diapositivas de los **sermones** (con el título y la cita), con su propio estilo |
 | `/salida/anuncios` | el texto rápido, las **imágenes y videos** que están solos en pantalla (también las páginas de una presentación), el aviso al pie y la cuenta regresiva; de cada uno, sólo lo que tengas tildado |
 | `/salida/placas` | sólo las **placas de nombre** |
+| `/salida/pantalla` | la **pantalla completa**, con fondo y diseño, tal cual se ve en el proyector (ver «La pantalla completa») |
 
 - En OBS, poné la fuente de las **placas arriba** de las otras. Mientras hay una
   placa, las capas de Biblia, canciones, sermones y texto rápido **esconden su letra**,
@@ -1191,7 +1339,7 @@ Botón **💾** en la barra de arriba:
   no se va a ver. Con videos la copia puede pesar varios GB. Se puede hacer
   con el programa abierto, incluso proyectando. Guardala fuera de la
   computadora (un pendrive, la nube): si se rompe el disco, la copia se va
-  con él.
+  con él. Las imágenes que pusiste en diapositivas van siempre.
 - **Restaurar desde una copia…** te muestra qué trae la copia (cuántas
   canciones, sermones, Biblias, temas, medios, playlists y archivos) antes
   de tocar nada, y te deja elegir:

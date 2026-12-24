@@ -1,5 +1,4 @@
 using EcclesiaCast.Core.Presentation;
-using QRCoder;
 
 namespace EcclesiaCast.Presentation.Services;
 
@@ -54,23 +53,13 @@ public static class NamePlateGlyphs
     /// </summary>
     public static bool[,]? QrModules(string? link)
     {
-        if (string.IsNullOrWhiteSpace(link))
+        if (Rendering.QrCodes.Modules(link) is not { } rows)
             return null;
 
-        try
-        {
-            using var generator = new QRCodeGenerator();
-            using var data = generator.CreateQrCode(link.Trim(), QRCodeGenerator.ECCLevel.M);
-            var rows = data.ModuleMatrix;
-            var modules = new bool[rows.Count, rows.Count];
-            for (var y = 0; y < rows.Count; y++)
-            for (var x = 0; x < rows.Count; x++)
-                modules[y, x] = rows[y][x];
-            return modules;
-        }
-        catch (Exception)
-        {
-            return null;
-        }
+        var modules = new bool[rows.Count, rows.Count];
+        for (var y = 0; y < rows.Count; y++)
+        for (var x = 0; x < rows.Count; x++)
+            modules[y, x] = rows[y][x];
+        return modules;
     }
 }

@@ -41,18 +41,63 @@ public sealed class SlideMenusTests
 
         Assert.Equal(
             ["Editar canción (diseño)", "Edición rápida (solo texto)", "Editar como texto plano (canción)",
-             "Tema de esta canción…", "", "Copiar", "Pegar", "Duplicar", "Nueva diapositiva después de esta…",
-             "", "Eliminar"],
+             "Tema de esta canción…", "Fondo de esta diapositiva", "", "Copiar", "Pegar", "Duplicar",
+             "Nueva diapositiva después de esta…", "", "Eliminar"],
             rows.Select(r => r.Header));
-        Assert.Equal([4, 9], rows.Select((r, i) => (r.Kind, i)).Where(r => r.Kind == MenuRowKind.Separator).Select(r => r.i));
+        Assert.Equal([5, 10], rows.Select((r, i) => (r.Kind, i)).Where(r => r.Kind == MenuRowKind.Separator).Select(r => r.i));
         var items = rows.Where(r => r.Kind == MenuRowKind.Item).ToList();
         Assert.Equal(
             [vm.EditSongDesignCommand, vm.QuickEditSlideCommand, vm.EditSongAsTextCommand, vm.EditSongThemeCommand,
-             vm.CopySlideCommand, vm.PasteSlideCommand, vm.DuplicateSlideCommand, vm.NewSlideCommand,
+             null, vm.CopySlideCommand, vm.PasteSlideCommand, vm.DuplicateSlideCommand, vm.NewSlideCommand,
              vm.DeleteSlideCommand],
             items.Select(r => r.Command));
         Assert.Null(items[3].CommandParameter);
-        Assert.All(items.Where((_, i) => i != 3), r => Assert.Same(slide, r.CommandParameter));
+        Assert.All(items.Where((_, i) => i is not (3 or 4)), r => Assert.Same(slide, r.CommandParameter));
+    }
+
+    /// <summary>«Fondo de esta diapositiva» (1.7.0): what it offers without one, and once it has one.</summary>
+    [Fact]
+    public void A_slide_of_a_song_can_have_a_background_of_its_own()
+    {
+        using var world = new ViewModelWorld();
+        var sky = world.Media.Add(new MediaItem { Name = "Cielo", Type = MediaType.Image, Path = "cielo.jpg" });
+        world.Songs.Save(new Song
+        {
+            Title = "Sublime gracia",
+            Sections =
+            {
+                new SongSection { Label = "Coro", Text = "Sublime gracia" },
+                new SongSection { Label = "Verso", Text = "Fui ciego", Order = 1 },
+                new SongSection { Label = "Coro", Text = "Del Señor", Order = 2 },
+            },
+        });
+        var vm = world.Build();
+        vm.SelectedSong = vm.Songs.Single();
+
+        MenuRow Own(int slide) => SlideMenus.Card(vm, vm.Slides[slide])[4];
+        Assert.Equal("Fondo de esta diapositiva", Own(0).Header);
+        Assert.Equal(["Usar el fondo que está en pantalla", "Quitar el fondo de esta diapositiva"],
+            Own(1).Rows!.Where(r => r.Rows is null && r.Kind == MenuRowKind.Item).Select(r => r.Header));
+        Assert.False(Own(0).Rows![^1].IsEnabled);
+
+        vm.SetSlideBackground(vm.Slides[0], sky);
+
+        var own = Own(0);
+        Assert.Equal("Fondo de esta diapositiva: Cielo", own.Header);
+        Assert.True(own.Rows![^1].IsEnabled);
+        var toAll = own.Rows[^2];
+        Assert.Equal("Poner este fondo en todas las «Coro»", toAll.Header);
+        Assert.Equal("Fondo de esta diapositiva", Own(2).Header);
+
+        toAll.Command!.Execute(toAll.CommandParameter);
+
+        Assert.Equal("Fondo de esta diapositiva: Cielo", Own(2).Header);
+        Assert.Equal("Fondo de esta diapositiva", Own(1).Header);
+
+        var remove = Own(0).Rows![^1];
+        remove.Command!.Execute(remove.CommandParameter);
+        Assert.Equal("Fondo de esta diapositiva", Own(0).Header);
+        Assert.Equal("Fondo de esta diapositiva: Cielo", Own(2).Header);
     }
 
     [Fact]

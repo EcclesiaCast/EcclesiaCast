@@ -4243,4 +4243,208 @@ Tocá ⟳ para abrirlo otra vez.</value>
     <value>Seguir la canción por lo que se escucha (beta). Clic para abrir sus opciones.</value>
     <comment>Tooltip of the button of the status bar while listening.</comment>
   </data>
+  <data name="Cuenta.EmpiezaConLaSalida" xml:space="preserve">
+    <value>Empieza a correr cuando prendas la salida.</value>
+    <comment>Added to the notice of a countdown started with the output off.</comment>
+  </data>
+  <data name="Cuenta.DetenidaSinSalida" xml:space="preserve">
+    <value>Detenida: sigue cuando la salida esté prendida y la cuenta salga en la pantalla o en la transmisión.</value>
+    <comment>In the bar of the countdown, in place of where it is seen.</comment>
+  </data>
+  <data name="Placas.SinImagen" xml:space="preserve">
+    <value>Sin imagen</value>
+    <comment>In place of the picture's name: the plate has none.</comment>
+  </data>
+  <data name="Placas.ConQrSinImagen" xml:space="preserve">
+    <value>Con QR no va imagen</value>
+    <comment>In place of the picture's name: a plate with a QR code takes none.</comment>
+  </data>
+  <data name="Tarjeta.LaAgregaElPrograma" xml:space="preserve">
+    <value> · La agrega el programa a cada canción (Ajustes → Canciones): no se edita ni se mueve</value>
+    <comment>What follows the click for a song's title or end slide (keep the space at the start).</comment>
+  </data>
+  <data name="Qr.AnuncioListo" xml:space="preserve">
+    <value>Anuncio con QR listo. Con clic derecho → «Diseño del sermón…» le cambiás el diseño.</value>
+    <comment>Status after making an announcement with a QR code.</comment>
+  </data>
+  <data name="Qr.AnuncioAgregado" xml:space="preserve">
+    <value>Se agregó el anuncio con QR.</value>
+    <comment>Status after adding the slide to a sermon.</comment>
+  </data>
+  <data name="Qr.Deshacer" xml:space="preserve">
+    <value>agregar un anuncio con QR</value>
+    <comment>What «Deshacer» would undo.</comment>
+  </data>
+  <data name="VersiculoTamano.DelTema" xml:space="preserve">
+    <value>Versículo al tamaño del tema</value>
+    <comment>The live verse went back to the theme's size.</comment>
+  </data>
+  <data name="VersiculoTamano.EnVivoAl" xml:space="preserve">
+    <value>Versículo en vivo al {0}</value>
+    <comment>The action noted. {0}: the size, «120 %».</comment>
+  </data>
+  <data name="VersiculoTamano.Aviso" xml:space="preserve">
+    <value>Versículo al {0} del tamaño del tema, hasta que pases a otro capítulo. Si no entra, se achica solo.</value>
+    <comment>Status after A− or A+. {0}: the size, «120 %».</comment>
+  </data>
+  <data name="FondoDiapositiva.Puesto" xml:space="preserve">
+    <value>«{0}» va a poner el fondo «{1}» cada vez que la proyectes.</value>
+    <comment>{0}: the slide's name; {1}: the picture or video.</comment>
+  </data>
+  <data name="FondoDiapositiva.NoHayEnPantalla" xml:space="preserve">
+    <value>No hay una imagen o un video de fondo en pantalla. Poné uno de Medios y volvé a tocar acá.</value>
+    <comment>«Usar el fondo que está en pantalla» with none on the screen.</comment>
+  </data>
+  <data name="FondoDiapositiva.Quitado" xml:space="preserve">
+    <value>«{0}» ya no tiene un fondo propio: usa el de la canción.</value>
+    <comment>{0}: the slide's name.</comment>
+  </data>
+  <data name="FondoDiapositiva.QuitadoDeTodas" xml:space="preserve">
+    <value>Las diapositivas «{0}» ya no tienen un fondo propio.</value>
+    <comment>{0}: the name the slides share, «Coro».</comment>
+  </data>
+  <data name="FondoDiapositiva.PuestoEnTodas" xml:space="preserve">
+    <value>Las {0} diapositivas «{1}» van a poner el fondo «{2}».</value>
+    <comment>{0}: how many; {1}: the name they share; {2}: the picture or video.</comment>
+  </data>
+  <data name="FondoDiapositiva.QueSirve" xml:space="preserve">
+    <value>Como fondo de una diapositiva sirve una imagen, un video o un YouTube.</value>
+    <comment>Another kind of media was chosen.</comment>
+  </data>
+  <data name="FondoDiapositiva.LaLetra" xml:space="preserve">
+    <value>la letra</value>
+    <comment>What would go over the video, inside «no sirve de fondo para…».</comment>
+  </data>
+  <data name="FondoDiapositiva.DeshacerQuitar" xml:space="preserve">
+    <value>quitar el fondo de la diapositiva</value>
+    <comment>What «Deshacer» would undo.</comment>
+  </data>
+  <data name="FondoDiapositiva.Deshacer" xml:space="preserve">
+    <value>el fondo de la diapositiva</value>
+    <comment>What «Deshacer» would undo.</comment>
+  </data>
+  <data name="FondoDiapositiva.AccionQuitar" xml:space="preserve">
+    <value>Quitar el fondo propio de {0} diapositiva(s) de «{1}»</value>
+    <comment>The action noted while saving. {0}: how many; {1}: the song.</comment>
+  </data>
+  <data name="FondoDiapositiva.Accion" xml:space="preserve">
+    <value>Fondo propio de {0} diapositiva(s) de «{1}»: {2}</value>
+    <comment>The action noted while saving. {0}: how many; {1}: the song; {2}: the picture or video.</comment>
+  </data>
+  <data name="FondoDiapositiva.Menu" xml:space="preserve">
+    <value>Fondo de esta diapositiva</value>
+    <comment>Right click on a slide of the grid: a submenu.</comment>
+  </data>
+  <data name="FondoDiapositiva.Menu.Con" xml:space="preserve">
+    <value>Fondo de esta diapositiva: {0}</value>
+    <comment>The same with a background put. {0}: its name.</comment>
+  </data>
+  <data name="FondoDiapositiva.Menu.Ayuda" xml:space="preserve">
+    <value>Un fondo sólo para esta diapositiva: se pone solo cuando la proyectás, y la siguiente sin fondo propio vuelve al de la canción</value>
+    <comment>Tooltip of «Fondo de esta diapositiva».</comment>
+  </data>
+  <data name="FondoDiapositiva.Menu.UsarElDePantalla" xml:space="preserve">
+    <value>Usar el fondo que está en pantalla</value>
+    <comment>Inside «Fondo de esta diapositiva».</comment>
+  </data>
+  <data name="FondoDiapositiva.Menu.QuitarDeTodas" xml:space="preserve">
+    <value>Quitar el fondo propio de todas las «{0}»</value>
+    <comment>{0}: the name the slides share, «Coro».</comment>
+  </data>
+  <data name="FondoDiapositiva.Menu.PonerEnTodas" xml:space="preserve">
+    <value>Poner este fondo en todas las «{0}»</value>
+    <comment>{0}: the name the slides share, «Coro».</comment>
+  </data>
+  <data name="FondoDiapositiva.Menu.Quitar" xml:space="preserve">
+    <value>Quitar el fondo de esta diapositiva</value>
+    <comment>Inside «Fondo de esta diapositiva».</comment>
+  </data>
+  <data name="Area.LaSalidaDeLaLista" xml:space="preserve">
+    <value>La salida (proyector o pantalla LED)</value>
+    <comment>Ajustes → Pantallas → «Pantalla LED»: the first output of the list.</comment>
+  </data>
+  <data name="Area.LaSalida" xml:space="preserve">
+    <value>La salida</value>
+    <comment>The same output at the start of a sentence.</comment>
+  </data>
+  <data name="Area.ElEscenario" xml:space="preserve">
+    <value>La pantalla del escenario</value>
+    <comment>The second output of the list, and at the start of a sentence.</comment>
+  </data>
+  <data name="Area.Lugar.ArribaIzquierda" xml:space="preserve">
+    <value>Arriba a la izquierda</value>
+    <comment>Where the picture goes inside the output.</comment>
+  </data>
+  <data name="Area.Lugar.ArribaCentro" xml:space="preserve">
+    <value>Arriba al centro</value>
+    <comment>Where the picture goes inside the output.</comment>
+  </data>
+  <data name="Area.Lugar.ArribaDerecha" xml:space="preserve">
+    <value>Arriba a la derecha</value>
+    <comment>Where the picture goes inside the output.</comment>
+  </data>
+  <data name="Area.Lugar.MedioIzquierda" xml:space="preserve">
+    <value>Al medio, a la izquierda</value>
+    <comment>Where the picture goes inside the output.</comment>
+  </data>
+  <data name="Area.Lugar.Medio" xml:space="preserve">
+    <value>En el medio</value>
+    <comment>Where the picture goes inside the output.</comment>
+  </data>
+  <data name="Area.Lugar.MedioDerecha" xml:space="preserve">
+    <value>Al medio, a la derecha</value>
+    <comment>Where the picture goes inside the output.</comment>
+  </data>
+  <data name="Area.Lugar.AbajoIzquierda" xml:space="preserve">
+    <value>Abajo a la izquierda</value>
+    <comment>Where the picture goes inside the output.</comment>
+  </data>
+  <data name="Area.Lugar.AbajoCentro" xml:space="preserve">
+    <value>Abajo al centro</value>
+    <comment>Where the picture goes inside the output.</comment>
+  </data>
+  <data name="Area.Lugar.AbajoDerecha" xml:space="preserve">
+    <value>Abajo a la derecha</value>
+    <comment>Where the picture goes inside the output.</comment>
+  </data>
+  <data name="Area.Lugar.Otro" xml:space="preserve">
+    <value>Otro lugar (los números de abajo)</value>
+    <comment>Numbers written by hand that match no place of the list.</comment>
+  </data>
+  <data name="Area.ElegiUnaPantalla" xml:space="preserve">
+    <value>Elegí una pantalla (no «En una ventana» ni «Sólo la transmisión») para usar esto.</value>
+    <comment>Under the fields, with no real screen chosen.</comment>
+  </data>
+  <data name="Area.EmpezandoEn" xml:space="preserve">
+    <value>empezando en X {0}, Y {1}</value>
+    <comment>Where the picture starts, in pixels.</comment>
+  </data>
+  <data name="Area.Entera" xml:space="preserve">
+    <value>{0} mide {1}×{2} y la imagen la ocupa entera. Escribí el tamaño de la pantalla LED.</value>
+    <comment>{0}: «La salida» or «La pantalla del escenario»; {1} and {2}: its size.</comment>
+  </data>
+  <data name="Area.Parte" xml:space="preserve">
+    <value>{0} mide {1}×{2}. La imagen va en {3}×{4} ({5}), {6}; el resto queda negro.</value>
+    <comment>{0}: the output; {1} and {2}: its size; {3} and {4}: the picture's; {5}: its shape, «3:2»; {6}: where.</comment>
+  </data>
+  <data name="Area.PrendeElEscenario" xml:space="preserve">
+    <value>Prendé primero la pantalla de escenario (▾ Escenario) para ver el patrón ahí.</value>
+    <comment>The test pattern was asked for on a stage screen that is off.</comment>
+  </data>
+  <data name="Area.PatronEnElEscenario" xml:space="preserve">
+    <value>Patrón de prueba en la pantalla del escenario.</value>
+    <comment>Status.</comment>
+  </data>
+  <data name="Area.PatronEnLaPantalla" xml:space="preserve">
+    <value>Patrón de prueba en la pantalla.</value>
+    <comment>Status.</comment>
+  </data>
+  <data name="Area.SacarPatron" xml:space="preserve">
+    <value>Sacar el patrón de prueba</value>
+    <comment>Button, with the pattern on.</comment>
+  </data>
+  <data name="Area.MostrarPatron" xml:space="preserve">
+    <value>Mostrar el patrón de prueba en la pantalla</value>
+    <comment>Button, with the pattern off.</comment>
+  </data>
 </root>

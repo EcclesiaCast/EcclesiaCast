@@ -115,7 +115,7 @@ internal sealed class FitsInOneSlide : ITextMeasurer
 {
     public IReadOnlyList<(string Main, string? Secondary)> SplitToFit(
         SlideContent slide, Func<string, string>? label = null, Func<string, string>? secondaryLabel = null,
-        int maxParts = 6) =>
+        int maxParts = 6, SlideCanvas? canvas = null) =>
         [(label?.Invoke(slide.MainText) ?? slide.MainText,
             slide.SecondaryText is null ? null : secondaryLabel?.Invoke(slide.SecondaryText) ?? slide.SecondaryText)];
 }

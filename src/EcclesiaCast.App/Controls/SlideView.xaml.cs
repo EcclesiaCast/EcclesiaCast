@@ -125,17 +125,93 @@ public partial class SlideView : UserControl
 
     private TextSpan? _selection;
 
-    private const double CanvasWidth = SlideTextFit.CanvasWidth;
-    private const double CanvasHeight = SlideTextFit.CanvasHeight;
     private const double SecondarySpacing = SlideTextFit.SecondarySpacing;
 
     private string? _lastBackgroundImagePath;
     private DispatcherTimer? _countdownTicker;
 
+    /// <summary>The canvas the slide is laid out on: 1920×1080, or the shape of the output.</summary>
+    private SlideCanvas _canvas = SlideCanvas.Design;
+
+    private double CanvasWidth => _canvas.Width;
+    private double CanvasHeight => _canvas.Height;
+
+    /// <summary>The output whose shape the slide follows; null keeps the 1920×1080 of the designs.</summary>
+    private OutputCanvas? _canvasSource;
+
     public SlideView()
     {
         InitializeComponent();
         OnStateChanged(State);
+        Loaded += (_, _) =>
+        {
+            if (_canvasSource is not { } source)
+                return;
+            source.Changed -= OnOutputCanvasChanged;
+            source.Changed += OnOutputCanvasChanged;
+            UseCanvas(source.Current);
+        };
+        Unloaded += (_, _) =>
+        {
+            if (_canvasSource is { } source)
+                source.Changed -= OnOutputCanvasChanged;
+        };
+    }
+
+    /// <summary>
+    /// Lays the slide out on the shape of the projector's output (an LED
+    /// area, the floating window, the monitor) instead of 1920×1080: what the
+    /// screen, LIVE and PREVIEW do. The designers leave it off, so their boxes
+    /// are drawn over the 1920×1080 of the designs.
+    /// </summary>
+    public bool FollowsOutput
+    {
+        get => _canvasSource is not null;
+        set => CanvasSource = value ? OutputCanvas.Main : null;
+    }
+
+    /// <summary>
+    /// The output whose shape the slide takes: the projector's
+    /// (<see cref="OutputCanvas.Main"/>), or another one, like a box of the
+    /// stage screen with its own shape. Null: the 1920×1080 of the designs.
+    /// </summary>
+    public OutputCanvas? CanvasSource
+    {
+        get => _canvasSource;
+        set
+        {
+            if (ReferenceEquals(_canvasSource, value))
+                return;
+            if (_canvasSource is { } old)
+                old.Changed -= OnOutputCanvasChanged;
+            _canvasSource = value;
+            if (value is not null && IsLoaded)
+                value.Changed += OnOutputCanvasChanged;
+            UseCanvas(value?.Current ?? SlideCanvas.Design);
+        }
+    }
+
+    private void OnOutputCanvasChanged(object? sender, EventArgs e) =>
+        UseCanvas(_canvasSource?.Current ?? SlideCanvas.Design);
+
+    /// <summary>Takes another canvas and draws everything on it again.</summary>
+    private void UseCanvas(SlideCanvas canvas)
+    {
+        if (canvas == _canvas)
+            return;
+
+        _canvas = canvas;
+        RootCanvas.Width = canvas.Width;
+        RootCanvas.Height = canvas.Height;
+
+        ApplyTheme();
+        RenderText();
+        RenderExtraBoxes();
+        RenderLogo();
+        if (Countdown is { OnScreen: true })
+            RenderCountdown();
+        if (NamePlate is { IsEmpty: false } plate && NamePlateLayer.Visibility == Visibility.Visible)
+            ShowPlateArt(plate, _plateStyle, _plateStyle.Design != NamePlateDesign.Classic);
     }
 
     public SlideContent? Slide
@@ -256,6 +332,7 @@ public partial class SlideView : UserControl
     private void RenderExtraBoxes()
     {
         ExtraBoxLayer.Children.Clear();
+        RenderElements();
 
         var mainFont = new FontFamily(EffectiveFontFamily);
         foreach (var box in Slide?.Override?.TextBoxes ?? [])
@@ -263,12 +340,36 @@ public partial class SlideView : UserControl
             // The box is a frame the text sits inside, exactly like the main
             // one: the vertical alignment decides where within it. Its card
             // and accent stroke are drawn as the cards draw them (SlideDecor).
-            var holder = SlideDecor.Box(box, mainFont, EffectiveCase);
-            Canvas.SetLeft(holder, box.X);
-            Canvas.SetTop(holder, box.Y);
+            // Drawn over 1920×1080: stretched to the canvas, its letters as they are.
+            var placed = _canvas.Place(box);
+            var holder = SlideDecor.Box(placed, mainFont, EffectiveCase);
+            Canvas.SetLeft(holder, placed.X);
+            Canvas.SetTop(holder, placed.Y);
             ExtraBoxLayer.Children.Add(holder);
         }
     }
+
+    private void RenderElements()
+    {
+        BehindLayer.Children.Clear();
+        FrontLayer.Children.Clear();
+        var elements = Slide?.Override?.FreeElements ?? [];
+        SlideDecor.AddElements(BehindLayer, elements, behind: true, _canvas);
+        SlideDecor.AddElements(FrontLayer, elements, behind: false, _canvas);
+    }
+
+    /// <summary>The pictures and shapes that come with a change of slide; the same ones stay still.</summary>
+    private void TransitionElements(TextMove arrive)
+    {
+        var now = Slide?.Override?.FreeElements ?? [];
+        if (now.SequenceEqual(_shownElements))
+            return;
+        _shownElements = now;
+        TransitionIn(BehindLayer, arrive);
+        TransitionIn(FrontLayer, arrive);
+    }
+
+    private IReadOnlyList<SlideElement> _shownElements = [];
 
     private static Brush BrushFrom(string? hex, Brush fallback)
     {
@@ -298,6 +399,7 @@ public partial class SlideView : UserControl
         var leaving = AnimateTransitions && State == OutputState.Content ? CopyOfText(leaveWith) : null;
 
         ApplyTheme();
+        CoverWordsForSlide();
         RenderText();
         RenderExtraBoxes();
 
@@ -306,6 +408,7 @@ public partial class SlideView : UserControl
             var arriveWith = change.Arrive ?? default;
             TransitionIn(TextLayer, arriveWith);
             TransitionIn(ExtraBoxLayer, arriveWith);
+            TransitionElements(arriveWith);
             if (leaving is not null)
                 TransitionOut(leaving, leaveWith);
         }
@@ -514,7 +617,9 @@ public partial class SlideView : UserControl
         MainText.TextWrapping = wrapping;
         SecondaryText.TextWrapping = wrapping;
 
-        var fit = SlideTextFit.Fit(WpfTextMetrics.Instance, Slide, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip);
+        // The quick text with a name plate up keeps to the space above it.
+        var fitted = Slide is { BesideNamePlate: true } quick ? QuickTextBesidePlate.Room(quick, PlateTop) : Slide;
+        var fit = SlideTextFit.Fit(WpfTextMetrics.Instance, fitted, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip, _canvas);
         TextLayer.Margin = new Thickness(fit.Margin.Left, fit.Margin.Top, fit.Margin.Right, fit.Margin.Bottom);
         MainText.FontSize = fit.FontSize;
         var secondaryScale = theme.SecondaryMatchesPrimary ? 1.0 : theme.SecondaryScale;
@@ -679,20 +784,28 @@ public partial class SlideView : UserControl
             ? swept
             : null;
 
-        if (marked.Count == 0 && selection is null)
+        // The words written between asterisks, in the second letter. Their
+        // places are in the slide's text: a text of another length (a verse
+        // cut in two) has none.
+        var emphasis = isMain && Slide is { } slide && slide.MainText.Length == text.Length
+            ? slide.Emphasis
+            : [];
+
+        if (marked.Count == 0 && selection is null && emphasis.Count == 0)
         {
             target.Inlines.Add(new Run(text));
             return;
         }
 
-        // The text is cut wherever a mark or the selection starts or stops;
-        // each piece is painted by what covers it.
+        // The text is cut wherever a mark, an emphasis or the selection starts
+        // or stops; each piece is painted by what covers it.
         var cuts = new SortedSet<int> { 0, text.Length };
-        foreach (var mark in marked)
+        foreach (var mark in marked.Concat(emphasis))
         {
-            cuts.Add(mark.Start);
+            cuts.Add(Math.Min(mark.Start, text.Length));
             cuts.Add(Math.Min(mark.End, text.Length));
         }
+        var look = emphasis.Count > 0 ? EmphasisLook.Of(CurrentTheme, Slide?.Override) : default;
         if (selection is { } picked)
         {
             cuts.Add(picked.Start);
@@ -703,7 +816,11 @@ public partial class SlideView : UserControl
         for (var i = 0; i + 1 < edges.Count; i++)
         {
             var piece = new TextSpan(edges[i], edges[i + 1] - edges[i]);
+            if (piece.Length == 0)
+                continue;
             var run = new Run(text.Substring(piece.Start, piece.Length));
+            if (emphasis.Any(e => e.Contains(piece)))
+                DressEmphasis(run, look);
             if (selection is { } chosen && chosen.Contains(piece))
             {
                 run.Background = SelectionBrush;
@@ -717,6 +834,10 @@ public partial class SlideView : UserControl
             target.Inlines.Add(run);
         }
     }
+
+    /// <summary>A piece of the main words in the second letter.</summary>
+    private void DressEmphasis(Run run, EmphasisLook look) =>
+        EmphasisRuns.Dress(run, look, EffectiveBold, EffectiveTextColor);
 
     // ── Logo ─────────────────────────────────────────────────────
 
@@ -876,6 +997,8 @@ public partial class SlideView : UserControl
         TextLayer.Visibility = contentVisible;
         CaptionLayer.Visibility = contentVisible;
         ExtraBoxLayer.Visibility = contentVisible;
+        BehindLayer.Visibility = contentVisible;
+        FrontLayer.Visibility = contentVisible;
         ApplyThemeBackdrop();
 
         var blackTarget = State == OutputState.Black ? 1d : 0d;
@@ -898,6 +1021,8 @@ public partial class SlideView : UserControl
                 var entrance = TextTransitions.Entrance(CurrentTheme);
                 TransitionIn(TextLayer, entrance);
                 TransitionIn(ExtraBoxLayer, entrance);
+                TransitionIn(BehindLayer, entrance);
+                TransitionIn(FrontLayer, entrance);
             }
             if (leaving is not null)
                 TransitionOut(leaving, exit);

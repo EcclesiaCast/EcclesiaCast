@@ -68,6 +68,14 @@ public interface IPresentationService
     void GoLive(SlideContent slide);
 
     /// <summary>
+    /// Replaces the live slide with the same words drawn another way (the
+    /// A− / A+ of the live verse), keeping the marks and the output state:
+    /// with Black on, the new size is waiting under it. Nothing happens
+    /// without a live slide.
+    /// </summary>
+    void Redraw(SlideContent slide);
+
+    /// <summary>
     /// Forgets the live slide and its marks and leaves the output on
     /// background-only. A page of a presentation is a picture, not a slide:
     /// the words shown before it must not come back when Clear is toggled.
@@ -126,6 +134,13 @@ public interface IPresentationService
 
     /// <summary>Puts a countdown on the output, replacing any earlier one.</summary>
     void StartCountdown(Countdown countdown);
+
+    /// <summary>
+    /// Says whether the output is on and whether the stream carries the
+    /// countdown. A countdown that is on neither screen nor stream stops until
+    /// it is live again (one that counts to a clock time does not).
+    /// </summary>
+    void SetCountdownOutputs(bool outputOn, bool streamsCountdown);
 
     /// <summary>Takes the countdown off the output.</summary>
     void StopCountdown();

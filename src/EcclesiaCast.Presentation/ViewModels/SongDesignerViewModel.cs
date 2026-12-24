@@ -266,6 +266,7 @@ public sealed partial class SongDesignerViewModel
             Slides = slides,
             Focus = Math.Max(0, picked.ToList().IndexOf(Math.Max(0, selected))),
             InEditor = true,
+            Canvas = DesignShapes.CanvasFor(_song.DesignOnScreenShape),
             Backdrop = _look.Backdrop,
         });
         if (answer is null)

@@ -52,6 +52,9 @@ public interface ISongRepository
     /// </summary>
     void SetBackgroundFill(int songId, string? fill);
 
+    /// <summary>Keeps the shape its design editors use (<see cref="Song.DesignOnScreenShape"/>).</summary>
+    void SetDesignShape(int songId, bool onScreenShape);
+
     /// <summary>
     /// Notes that a song went on the projector. Called every time a slide of
     /// it goes live, so it stays cheap: one column, no sections.

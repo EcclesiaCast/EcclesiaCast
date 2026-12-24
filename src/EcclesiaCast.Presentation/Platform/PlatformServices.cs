@@ -42,10 +42,18 @@ public static class PlatformServices
 
     /// <summary>
     /// Draws a name plate of a ready design (1.6.1) into a PNG at the path given,
-    /// for the stream page, which does not draw them. Null where nobody sets it
-    /// (some tests): the stream then gets no picture of the plate.
+    /// for the stream page, which does not draw them. The number is the width of
+    /// the stream's canvas. Null where nobody sets it (some tests): the stream
+    /// then gets no picture of the plate.
     /// </summary>
-    public static Action<Core.Presentation.NamePlate, Core.Presentation.NamePlateStyle, string>? PlateArt { get; set; }
+    public static Action<Core.Presentation.NamePlate, Core.Presentation.NamePlateStyle, string, double>? PlateArt { get; set; }
+
+    /// <summary>
+    /// The pictures and shapes of a slide as a transparent PNG for the stream
+    /// page: those behind the words (true) or those in front of them (false).
+    /// Null where nobody sets it: the stream then goes without them.
+    /// </summary>
+    public static Func<IReadOnlyList<Core.Presentation.SlideElement>, bool, Core.Presentation.SlideCanvas, byte[]>? ElementsArt { get; set; }
 
     /// <summary>The spelling checker of the text boxes; null in WPF, which uses the one of Windows, and in the tests.</summary>
     public static ISpellChecker? Spelling { get; set; }

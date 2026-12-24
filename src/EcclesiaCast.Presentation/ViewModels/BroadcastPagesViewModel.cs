@@ -68,21 +68,58 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
     }
 
     /// <summary>«Copiar: Biblia», «Canciones» or «Anuncios»: the page of that layer (the button gives its name).</summary>
-    public void CopyChannel(string channelName)
+    /// <param name="where">Where OBS runs: it decides the host of the address.</param>
+    public void CopyChannel(string channelName, StreamHost where = StreamHost.ThisPc)
     {
         if (!Enum.TryParse<OutputChannel>(channelName, out var channel))
             return;
 
         try
         {
-            _clipboard.SetText(_access.BroadcastAddressFor(channel));
+            _clipboard.SetText(where == StreamHost.ThisPc
+                ? _access.BroadcastAddressFor(channel)
+                : _access.StreamAddressFor(OutputChannels.Path(channel), where));
             CopiedMessage = "✓ Copiada. Pegala en un «Browser Source» nuevo de OBS.";
         }
         catch (Exception ex)
         {
             Log.Debug(ex, "No se pudo copiar la dirección del canal {Channel}", channelName);
-            CopiedMessage = "No se pudo copiar ahora: probá de nuevo.";
+            CopiedMessage = NotCopied;
         }
+    }
+
+    private const string NotCopied = "No se pudo copiar ahora: probá de nuevo.";
+
+    /// <summary>The address of a page of the stream for OBS wherever it runs.</summary>
+    public string AddressFor(string path, StreamHost where) => _access.StreamAddressFor(path, where);
+
+    /// <summary>There is an IP number to hand out.</summary>
+    public bool HasNetwork => _access.HasNetwork;
+
+    /// <summary>Copies an address as it is; returns what to say beside its button.</summary>
+    public string CopyAddress(string address)
+    {
+        try
+        {
+            _clipboard.SetText(address);
+            return "✓ Copiada.";
+        }
+        catch (Exception ex)
+        {
+            // The clipboard may be held by another program.
+            Log.Debug(ex, "No se pudo copiar la dirección de transmisión");
+            return NotCopied;
+        }
+    }
+
+    /// <summary>Forgets what was said about the layers, when another address is copied or another place chosen.</summary>
+    public void ClearCopied() => CopiedMessage = string.Empty;
+
+    /// <summary>Horizontal or vertical: saved at once; OBS takes it on its next poll.</summary>
+    public void SetVertical(bool vertical)
+    {
+        if (Settings is not null)
+            BroadcastShapeSettings.Set(vertical, Settings);
     }
 
     /// <summary>

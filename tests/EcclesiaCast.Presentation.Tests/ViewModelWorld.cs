@@ -138,7 +138,8 @@ public sealed class ViewModelWorld : IDisposable
             namePlateDesigner: Stub.Of<INamePlateDesigner>(),
             youTubeSession: Stub.Of<IYouTubeSession>(),
             clipboardText: Stub.Of<IClipboardText>(),
-            platformInfo: platformInfo ?? new AllFeatures());
+            platformInfo: platformInfo ?? new AllFeatures(),
+            qrAnnouncement: Stub.Of<IQrAnnouncementDialog>());
         _built.Add(vm);
         return vm;
     }

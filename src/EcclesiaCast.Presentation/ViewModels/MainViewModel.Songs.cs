@@ -28,11 +28,7 @@ public sealed partial class MainViewModel
     // ── Pestañas de biblioteca ───────────────────────────────────
 
     [RelayCommand]
-    private void ShowSongsTab()
-    {
-        IsSermonTab = false;
-        IsBibleTabActive = false;
-    }
+    private void ShowSongsTab() => ChooseLibraryTab(sermons: false);
 
     [RelayCommand]
     private void ShowBibleTab() => IsBibleTabActive = true;
@@ -118,16 +114,40 @@ public sealed partial class MainViewModel
         _songMaxLines = int.TryParse(_settings.Get(SongMaxLinesKey), out var lines)
             ? Math.Clamp(lines, 0, SlideSplitter.MaxLinesLimit)
             : 0;
+        _songTitleSlide = SongExtraSlides.IsOn(_settings.Get(SongExtraSlides.TitleKey));
+        _songEndSlide = SongExtraSlides.IsOn(_settings.Get(SongExtraSlides.EndKey));
 #pragma warning restore MVVMTK0034
     }
 
-    partial void OnSongMaxLinesChanged(int value)
+    /// <summary>
+    /// Settings → Canciones: every song starts with a slide of its title and
+    /// artist (asked for on 20/12/2026). Off unless turned on; never saved in the song.
+    /// </summary>
+    [ObservableProperty]
+    private bool _songTitleSlide;
+
+    /// <summary>Settings → Canciones: every song ends with an empty slide, only the background.</summary>
+    [ObservableProperty]
+    private bool _songEndSlide;
+
+    partial void OnSongTitleSlideChanged(bool value)
     {
-        _settings.Set(SongMaxLinesKey, value.ToString());
+        _settings.Set(SongExtraSlides.TitleKey, SongExtraSlides.Store(value));
+        RebuildOpenSongKeepingPlace();
+    }
+
+    partial void OnSongEndSlideChanged(bool value)
+    {
+        _settings.Set(SongExtraSlides.EndKey, SongExtraSlides.Store(value));
+        RebuildOpenSongKeepingPlace();
+    }
+
+    /// <summary>The song in the grid is built again, keeping the playlist place and the live slide.</summary>
+    private void RebuildOpenSongKeepingPlace()
+    {
         if (SelectedSong is null || !IsSongOpen)
             return;
 
-        // A song in the grid is cut again, keeping the playlist place and the live slide.
         var wasOpening = _openingPlaylistItem;
         _openingPlaylistItem = true;
         try
@@ -138,7 +158,16 @@ public sealed partial class MainViewModel
         {
             _openingPlaylistItem = wasOpening;
         }
+    }
 
+    partial void OnSongMaxLinesChanged(int value)
+    {
+        _settings.Set(SongMaxLinesKey, value.ToString());
+        if (SelectedSong is null || !IsSongOpen)
+            return;
+
+        // A song in the grid is cut again.
+        RebuildOpenSongKeepingPlace();
         StatusText = value == 0
             ? "Las canciones se ven con todas sus líneas por diapositiva."
             : $"Las canciones se parten en diapositivas de hasta {value} {(value == 1 ? "línea" : "líneas")}.";
@@ -206,6 +235,15 @@ public sealed partial class MainViewModel
         var sermon = SelectedSong.IsSermon;
         SlideTheme? bibleTheme = null;
 
+        // Settings → Canciones: the title slide first, in the song's theme.
+        // Added here and never saved, so turning it off takes it out of every song.
+        if (SongTitleSlide && SongExtraSlides.TitleText(SelectedSong) is { } titleText)
+            Slides.Add(new SlideItemViewModel(
+                _images, Slides.Count, SongExtraSlides.TitleLabel, new SlideContent(titleText, null, null, theme))
+            {
+                IsSongExtra = true,
+            });
+
         foreach (var section in SelectedSong.Sections)
         {
             // A sermon's verse in the Bible's look is drawn as the Bible tab
@@ -220,21 +258,35 @@ public sealed partial class MainViewModel
                 slideCaption = SermonVerses.CaptionOf(over, slideTheme.ShowVersionName);
             }
 
+            var ownBackground = SlideOwnBackground(over);
             foreach (var piece in SlideSplitter.Split(section.Text, sermon ? 0 : SongMaxLines))
             {
                 // A verse in two versions: the second goes under it, as in the Bible tab.
                 var (main, second) = sermon ? SermonVerses.Shown(piece, over) : (piece, null);
-                Slides.Add(new SlideItemViewModel(
+                var card = new SlideItemViewModel(
                     _images,
                     Slides.Count,
                     section.Label,
-                    new SlideContent(main, slideCaption, second, slideTheme, over),
+                    SlideContent.FromMarked(main, slideCaption, second, slideTheme, over),
                     sectionId: section.Id)
                 {
                     CardText = sermon ? SermonSlides.CardText(piece, section.GetOverride()) : null,
-                });
+                };
+
+                // Its own background behind its words; a video's frame comes a little later.
+                if (ownBackground is not null)
+                    card.OwnBackdrop = Backdrops.Backdrop(ownBackground, frame => card.OwnBackdrop = frame);
+                Slides.Add(card);
             }
         }
+
+        // And the empty one last: no words, only the background.
+        if (SongEndSlide && SongExtraSlides.HasEnd(SelectedSong) && Slides.Any(s => s.SectionId != 0))
+            Slides.Add(new SlideItemViewModel(
+                _images, Slides.Count, SongExtraSlides.EndLabel, new SlideContent(string.Empty, null, null, theme))
+            {
+                IsSongExtra = true,
+            });
 
         PreviewSlide = Slides.FirstOrDefault()?.Slide;
     }
@@ -467,7 +519,10 @@ public sealed partial class MainViewModel
         if (fromIndex < 0)
             return;
 
-        if (SlidePlaces.MoveTarget(sections.Count, fromIndex, gap) is not int toIndex)
+        // The gap is counted in cards: a long block takes several and the
+        // title and end slides none, so it is turned into a gap among blocks.
+        var blockGap = SlidePlaces.BlockGap(Slides.Select(s => s.SectionId).ToList(), gap);
+        if (SlidePlaces.MoveTarget(sections.Count, fromIndex, blockGap) is not int toIndex)
             return;
 
         var before = SongSnapshot.Of(SelectedSong);
@@ -537,6 +592,7 @@ public sealed partial class MainViewModel
             // Its own background travels with the copy (tanda R).
             BackgroundMediaId = source.BackgroundMediaId,
             BackgroundFill = source.BackgroundFill,
+            DesignOnScreenShape = source.DesignOnScreenShape,
             Sections = source.Sections
                 .Select(s => new SongSection { Order = s.Order, Label = s.Label, Text = s.Text, StyleJson = s.StyleJson })
                 .ToList(),

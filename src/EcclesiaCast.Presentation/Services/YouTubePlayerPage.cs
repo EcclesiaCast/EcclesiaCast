@@ -168,6 +168,19 @@ public static class YouTubePlayerPage
                   v.style.opacity = opacity;
                   v.style.display = opacity > 0 ? 'block' : 'none';
                 },
+                // The «Tinte» of the media, over the brightness.
+                tint: function (color, opacity) {
+                  var t = document.getElementById('ectint');
+                  if (!t) {
+                    t = document.createElement('div');
+                    t.id = 'ectint';
+                    t.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:5';
+                    document.body.appendChild(t);
+                  }
+                  t.style.background = color;
+                  t.style.opacity = opacity;
+                  t.style.display = opacity > 0 ? 'block' : 'none';
+                },
                 // The way back to the program, as the output shows it over
                 // anything else: on top, for six seconds, then it fades.
                 hint: function (text) {

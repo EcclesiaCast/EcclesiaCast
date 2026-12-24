@@ -121,6 +121,19 @@ public sealed class ProjectionWindowService : IProjectionWindowService
         _window?.FadeOutAndHide();
     }
 
+    /// <summary>
+    /// What the output shows, for «/salida/pantalla». YouTube's player and the
+    /// web pages are windows of the system over ours: they are not in it.
+    /// </summary>
+    public IScreenPicture? CaptureScreen(int maxLongSide)
+    {
+        if (!IsOutputVisible)
+            return null;
+
+        using var frame = _window!.CaptureStage(maxLongSide);
+        return frame is null ? null : new AvaloniaScreenPicture(frame);
+    }
+
     // ── Transporte del video proyectado ──────────────────────────
 
     public PlaybackState Playback => _window?.PlaybackState ?? PlaybackState.None;

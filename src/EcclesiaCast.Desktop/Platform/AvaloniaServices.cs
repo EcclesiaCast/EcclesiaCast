@@ -84,8 +84,8 @@ public sealed class AvaloniaTextMeasurer : ITextMeasurer
 {
     public IReadOnlyList<(string Main, string? Secondary)> SplitToFit(
         SlideContent slide, Func<string, string>? label = null, Func<string, string>? secondaryLabel = null,
-        int maxParts = 6) =>
-        SlideTextFit.SplitToFit(AvaloniaTextMetrics.Current, slide, label, secondaryLabel, maxParts);
+        int maxParts = 6, SlideCanvas? canvas = null) =>
+        SlideTextFit.SplitToFit(AvaloniaTextMetrics.Current, slide, label, secondaryLabel, maxParts, canvas);
 }
 
 /// <summary>Pictures for the screens, as Avalonia bitmaps.</summary>

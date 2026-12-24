@@ -3594,4 +3594,157 @@
   <data name="SeguirCancion.Escuchando.Ayuda" xml:space="preserve">
     <value>[Šëĝüïŕ ľã çãñçïóñ põŕ ľõ qüë šë ëšçüçĥã (ƀëţã). Çľïç pãŕã ãƀŕïŕ šüš õpçïõñëš. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Cuenta.EmpiezaConLaSalida" xml:space="preserve">
+    <value>[Ëmpïëžã ã çõŕŕëŕ çüãñđõ pŕëñđãš ľã šãľïđã. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.DetenidaSinSalida" xml:space="preserve">
+    <value>[Đëţëñïđã: šïĝüë çüãñđõ ľã šãľïđã ëšţé pŕëñđïđã ý ľã çüëñţã šãľĝã ëñ ľã pãñţãľľã õ ëñ ľã ţŕãñšmïšïóñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.SinImagen" xml:space="preserve">
+    <value>[Šïñ ïmãĝëñ ~~~]</value>
+  </data>
+  <data name="Placas.ConQrSinImagen" xml:space="preserve">
+    <value>[Çõñ QŔ ñõ vã ïmãĝëñ ~~~~~~]</value>
+  </data>
+  <data name="Tarjeta.LaAgregaElPrograma" xml:space="preserve">
+    <value>[ · Ľã ãĝŕëĝã ëľ pŕõĝŕãmã ã çãđã çãñçïóñ (Ãjüšţëš → Çãñçïõñëš): ñõ šë ëđïţã ñï šë müëvë ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.AnuncioListo" xml:space="preserve">
+    <value>[Ãñüñçïõ çõñ QŔ ľïšţõ. Çõñ çľïç đëŕëçĥõ → «Đïšëñõ đëľ šëŕmóñ…» ľë çãmƀïáš ëľ đïšëñõ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.AnuncioAgregado" xml:space="preserve">
+    <value>[Šë ãĝŕëĝó ëľ ãñüñçïõ çõñ QŔ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.Deshacer" xml:space="preserve">
+    <value>[ãĝŕëĝãŕ üñ ãñüñçïõ çõñ QŔ ~~~~~~~~]</value>
+  </data>
+  <data name="VersiculoTamano.DelTema" xml:space="preserve">
+    <value>[Vëŕšíçüľõ ãľ ţãmãñõ đëľ ţëmã ~~~~~~~~~]</value>
+  </data>
+  <data name="VersiculoTamano.EnVivoAl" xml:space="preserve">
+    <value>[Vëŕšíçüľõ ëñ vïvõ ãľ {0} ~~~~~~~~]</value>
+  </data>
+  <data name="VersiculoTamano.Aviso" xml:space="preserve">
+    <value>[Vëŕšíçüľõ ãľ {0} đëľ ţãmãñõ đëľ ţëmã, ĥãšţã qüë pãšëš ã õţŕõ çãpíţüľõ. Šï ñõ ëñţŕã, šë ãçĥïçã šõľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Puesto" xml:space="preserve">
+    <value>[«{0}» vã ã põñëŕ ëľ fõñđõ «{1}» çãđã vëž qüë ľã pŕõýëçţëš. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.NoHayEnPantalla" xml:space="preserve">
+    <value>[Ñõ ĥãý üñã ïmãĝëñ õ üñ vïđëõ đë fõñđõ ëñ pãñţãľľã. Põñé üñõ đë Mëđïõš ý võľvé ã ţõçãŕ ãçá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Quitado" xml:space="preserve">
+    <value>[«{0}» ýã ñõ ţïëñë üñ fõñđõ pŕõpïõ: üšã ëľ đë ľã çãñçïóñ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.QuitadoDeTodas" xml:space="preserve">
+    <value>[Ľãš đïãpõšïţïvãš «{0}» ýã ñõ ţïëñëñ üñ fõñđõ pŕõpïõ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.PuestoEnTodas" xml:space="preserve">
+    <value>[Ľãš {0} đïãpõšïţïvãš «{1}» vãñ ã põñëŕ ëľ fõñđõ «{2}». ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.QueSirve" xml:space="preserve">
+    <value>[Çõmõ fõñđõ đë üñã đïãpõšïţïvã šïŕvë üñã ïmãĝëñ, üñ vïđëõ õ üñ ÝõüŢüƀë. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.LaLetra" xml:space="preserve">
+    <value>[ľã ľëţŕã ~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.DeshacerQuitar" xml:space="preserve">
+    <value>[qüïţãŕ ëľ fõñđõ đë ľã đïãpõšïţïvã ~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Deshacer" xml:space="preserve">
+    <value>[ëľ fõñđõ đë ľã đïãpõšïţïvã ~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.AccionQuitar" xml:space="preserve">
+    <value>[Qüïţãŕ ëľ fõñđõ pŕõpïõ đë {0} đïãpõšïţïvã(š) đë «{1}» ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Accion" xml:space="preserve">
+    <value>[Fõñđõ pŕõpïõ đë {0} đïãpõšïţïvã(š) đë «{1}»: {2} ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Menu" xml:space="preserve">
+    <value>[Fõñđõ đë ëšţã đïãpõšïţïvã ~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.Con" xml:space="preserve">
+    <value>[Fõñđõ đë ëšţã đïãpõšïţïvã: {0} ~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.Ayuda" xml:space="preserve">
+    <value>[Üñ fõñđõ šóľõ pãŕã ëšţã đïãpõšïţïvã: šë põñë šõľõ çüãñđõ ľã pŕõýëçţáš, ý ľã šïĝüïëñţë šïñ fõñđõ pŕõpïõ vüëľvë ãľ đë ľã çãñçïóñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.UsarElDePantalla" xml:space="preserve">
+    <value>[Üšãŕ ëľ fõñđõ qüë ëšţá ëñ pãñţãľľã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.QuitarDeTodas" xml:space="preserve">
+    <value>[Qüïţãŕ ëľ fõñđõ pŕõpïõ đë ţõđãš ľãš «{0}» ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.PonerEnTodas" xml:space="preserve">
+    <value>[Põñëŕ ëšţë fõñđõ ëñ ţõđãš ľãš «{0}» ~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.Quitar" xml:space="preserve">
+    <value>[Qüïţãŕ ëľ fõñđõ đë ëšţã đïãpõšïţïvã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Area.LaSalidaDeLaLista" xml:space="preserve">
+    <value>[Ľã šãľïđã (pŕõýëçţõŕ õ pãñţãľľã ĽËĐ) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Area.LaSalida" xml:space="preserve">
+    <value>[Ľã šãľïđã ~~~]</value>
+  </data>
+  <data name="Area.ElEscenario" xml:space="preserve">
+    <value>[Ľã pãñţãľľã đëľ ëšçëñãŕïõ ~~~~~~~~]</value>
+  </data>
+  <data name="Area.Lugar.ArribaIzquierda" xml:space="preserve">
+    <value>[Ãŕŕïƀã ã ľã ïžqüïëŕđã ~~~~~~~]</value>
+  </data>
+  <data name="Area.Lugar.ArribaCentro" xml:space="preserve">
+    <value>[Ãŕŕïƀã ãľ çëñţŕõ ~~~~~]</value>
+  </data>
+  <data name="Area.Lugar.ArribaDerecha" xml:space="preserve">
+    <value>[Ãŕŕïƀã ã ľã đëŕëçĥã ~~~~~~]</value>
+  </data>
+  <data name="Area.Lugar.MedioIzquierda" xml:space="preserve">
+    <value>[Ãľ mëđïõ, ã ľã ïžqüïëŕđã ~~~~~~~~]</value>
+  </data>
+  <data name="Area.Lugar.Medio" xml:space="preserve">
+    <value>[Ëñ ëľ mëđïõ ~~~~]</value>
+  </data>
+  <data name="Area.Lugar.MedioDerecha" xml:space="preserve">
+    <value>[Ãľ mëđïõ, ã ľã đëŕëçĥã ~~~~~~~]</value>
+  </data>
+  <data name="Area.Lugar.AbajoIzquierda" xml:space="preserve">
+    <value>[Ãƀãjõ ã ľã ïžqüïëŕđã ~~~~~~]</value>
+  </data>
+  <data name="Area.Lugar.AbajoCentro" xml:space="preserve">
+    <value>[Ãƀãjõ ãľ çëñţŕõ ~~~~~]</value>
+  </data>
+  <data name="Area.Lugar.AbajoDerecha" xml:space="preserve">
+    <value>[Ãƀãjõ ã ľã đëŕëçĥã ~~~~~~]</value>
+  </data>
+  <data name="Area.Lugar.Otro" xml:space="preserve">
+    <value>[Õţŕõ ľüĝãŕ (ľõš ñúmëŕõš đë ãƀãjõ) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Area.ElegiUnaPantalla" xml:space="preserve">
+    <value>[Ëľëĝí üñã pãñţãľľã (ñõ «Ëñ üñã vëñţãñã» ñï «Šóľõ ľã ţŕãñšmïšïóñ») pãŕã üšãŕ ëšţõ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Area.EmpezandoEn" xml:space="preserve">
+    <value>[ëmpëžãñđõ ëñ Ẋ {0}, Ý {1} ~~~~~~~~]</value>
+  </data>
+  <data name="Area.Entera" xml:space="preserve">
+    <value>[{0} mïđë {1}×{2} ý ľã ïmãĝëñ ľã õçüpã ëñţëŕã. Ëšçŕïƀí ëľ ţãmãñõ đë ľã pãñţãľľã ĽËĐ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Area.Parte" xml:space="preserve">
+    <value>[{0} mïđë {1}×{2}. Ľã ïmãĝëñ vã ëñ {3}×{4} ({5}), {6}; ëľ ŕëšţõ qüëđã ñëĝŕõ. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Area.PrendeElEscenario" xml:space="preserve">
+    <value>[Pŕëñđé pŕïmëŕõ ľã pãñţãľľã đë ëšçëñãŕïõ (▾ Ëšçëñãŕïõ) pãŕã vëŕ ëľ pãţŕóñ ãĥí. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Area.PatronEnElEscenario" xml:space="preserve">
+    <value>[Pãţŕóñ đë pŕüëƀã ëñ ľã pãñţãľľã đëľ ëšçëñãŕïõ. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Area.PatronEnLaPantalla" xml:space="preserve">
+    <value>[Pãţŕóñ đë pŕüëƀã ëñ ľã pãñţãľľã. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Area.SacarPatron" xml:space="preserve">
+    <value>[Šãçãŕ ëľ pãţŕóñ đë pŕüëƀã ~~~~~~~~]</value>
+  </data>
+  <data name="Area.MostrarPatron" xml:space="preserve">
+    <value>[Mõšţŕãŕ ëľ pãţŕóñ đë pŕüëƀã ëñ ľã pãñţãľľã ~~~~~~~~~~~~~]</value>
+  </data>
 </root>

@@ -218,6 +218,20 @@ public partial class YouTubeSurface : UserControl
         Run($"veil('{(_brightness < 0 ? "#000" : "#fff")}', {opacity})");
     }
 
+    /// <summary>The media's own tint, washed over the video inside the page.</summary>
+    public void SetTint(MediaItem? media)
+    {
+        var colour = BrightnessVeil.TintBrush(media?.Tint)?.Color;
+        _tintColour = colour is { } c ? $"#{c.R:X2}{c.G:X2}{c.B:X2}" : "#000";
+        _tintOpacity = colour is null ? 0 : MediaColour.TintOpacity(media);
+        RunTint();
+    }
+
+    private void RunTint() =>
+        Run($"tint('{_tintColour}', {_tintOpacity.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)})");
+
+    private string _tintColour = "#000";
+    private double _tintOpacity;
     private double _brightness;
     private double _blur;
     private bool _blurApplied;
@@ -280,6 +294,7 @@ public partial class YouTubeSurface : UserControl
                 _blurApplied = true;
                 SetBlur(_blur);
                 SetBrightness(_brightness);
+                RunTint();
             }
 
             if (_hint is { } hint)

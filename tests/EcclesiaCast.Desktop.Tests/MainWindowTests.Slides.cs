@@ -265,9 +265,9 @@ public sealed partial class MainWindowTests
         var shared = SlideMenus.Card(open.Vm, open.Vm.Slides[1]);
         Assert.Equal(
             shared.Where(r => r.Kind == MenuRowKind.Item).Select(r => r.Header),
-            menu.Items.OfType<MenuItem>().Select(m => (string)m.Header!));
+            menu.Items.OfType<MenuItem>().Select(m => m.Header as string ?? ((TextBlock)m.Header!).Text));
         Assert.Equal(2, menu.Items.OfType<Separator>().Count());
-        var duplicate = menu.Items.OfType<MenuItem>().Single(m => (string)m.Header! == "Duplicar");
+        var duplicate = menu.Items.OfType<MenuItem>().Single(m => m.Header is "Duplicar");
         Assert.Same(open.Vm.DuplicateSlideCommand, duplicate.Command);
         Assert.Same(open.Vm.Slides[1], duplicate.CommandParameter);
         Assert.Equal(0, open.Vm.LiveSlideIndex);

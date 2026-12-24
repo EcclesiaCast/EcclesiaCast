@@ -117,7 +117,7 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>
-    /// Clicking the Songs or Bible tab brings that section's last thing back
+    /// Clicking the Songs, Sermons or Bible tab brings that section's last thing back
     /// to the centre: the song that was open, or the chapter that was open.
     /// Only when the centre is showing the other section; anything else
     /// (a presentation, a web page, a section already in place) is left alone.
@@ -125,12 +125,17 @@ public sealed partial class MainViewModel
     internal void ShowCenterOfTab(bool bible)
     {
         var lastId = IsSermonTab ? _lastOpenSermonId : _lastOpenSongId;
-        var song = lastId is int id ? Songs.FirstOrDefault(s => s.Id == id) : null;
+        // Looked up in the whole library: the search box may be hiding it from the list.
+        var song = lastId is int id
+            ? Songs.FirstOrDefault(s => s.Id == id)
+              ?? _songs.Search(string.Empty).FirstOrDefault(s => s.Id == id && s.IsSermon == IsSermonTab)
+            : null;
         var action = BibleCenterRules.OnTabChosen(
             bible, IsBibleOpen, IsSongOpen, IsPresentationOpen,
             hasLastPassage: _lastOpenPassage is not null && PrimaryVersion is not null,
             hasLastSong: song is not null,
-            songSelected: SelectedSong is not null);
+            songSelected: SelectedSong is not null,
+            otherKindSelected: SelectedSong is { } selected && selected.IsSermon != IsSermonTab);
 
         switch (action)
         {
@@ -139,6 +144,9 @@ public sealed partial class MainViewModel
                 break;
             case TabCenterAction.ReloadSong:
                 SelectedSong = song;
+                break;
+            case TabCenterAction.ClearSong:
+                SelectedSong = null;
                 break;
         }
     }

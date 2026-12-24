@@ -109,6 +109,28 @@ public sealed partial class MainViewModel
         EditSongDesign(null);
     }
 
+    /// <summary>
+    /// «Anuncio con QR…»: a new sermon with that one slide, named after its
+    /// title and already in a design made for it, ready to project.
+    /// </summary>
+    [RelayCommand]
+    private void NewQrAnnouncement()
+    {
+        if (_qrAnnouncement.Ask() is not { } asked)
+            return;
+
+        var design = SermonDesigns.ForQr[0];
+        NoteAction(string.Format(Textos.Formato_GuardarSermon, asked.Title));
+        var sermon = new Song { Title = asked.Title, IsSermon = true };
+        var color = ResolveSongTheme(sermon).TextColor;
+        sermon.Sections = [SermonSlides.QrAnnouncement(asked.Title, asked.Text, asked.Content, color, design)];
+        var saved = _songs.Save(sermon);
+        new SongThemes(_themes, _songs).SaveOwn(saved, design.ApplyTo(ResolveSongTheme(saved)));
+
+        ShowSermon(saved.Id);
+        StatusText = Textos.Qr_AnuncioListo;
+    }
+
     [RelayCommand]
     private void RenameSermon(Song? song)
     {
@@ -139,6 +161,17 @@ public sealed partial class MainViewModel
         if (format == SermonFormat.Verse && PrimaryVersion is not null)
         {
             AddVersesFromBible(after);
+            return;
+        }
+
+        if (format == SermonFormat.QrAnnouncement)
+        {
+            if (_qrAnnouncement.Ask() is not { } asked)
+                return;
+            var slide = SermonSlides.QrAnnouncement(
+                asked.Title, asked.Text, asked.Content, ResolveSongTheme(song).TextColor, DesignOf(song));
+            InsertSermonSlides(song, after, [slide], Textos.Qr_Deshacer);
+            StatusText = Textos.Qr_AnuncioAgregado;
             return;
         }
 
@@ -362,7 +395,7 @@ public sealed partial class MainViewModel
         look = new SermonLook
         {
             StartWith = start,
-            Choices = pending => LookChoicesFor(song, pending),
+            Choices = pending => LookChoicesFor(song, pending, look?.HasQrSlide?.Invoke() == true),
             ChooseLook = _songDesigner.ChooseLook,
             EditTheme = pending =>
             {

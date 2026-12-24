@@ -377,6 +377,9 @@ namespace EcclesiaCast.Data.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool?>("DesignOnScreenShape")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("IsSermon")
                         .HasColumnType("INTEGER");
 
@@ -487,6 +490,12 @@ namespace EcclesiaCast.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("DesignJson")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EmphasisColor")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EmphasisFontFamily")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("EnterTransition")

@@ -24,10 +24,12 @@ public sealed partial class MainViewModel
 
     /// <summary>First line of the plate: the name.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewNamePlate))]
     private string _namePlateName = string.Empty;
 
     /// <summary>Second line, optional: the role or what they do («Predicación», «Alabanza»).</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewNamePlate))]
     private string _namePlateRole = string.Empty;
 
     /// <summary>The saved plate the ✏ opened: showing or saving changes it where it is. Null when writing a new one.</summary>
@@ -57,10 +59,12 @@ public sealed partial class MainViewModel
 
     /// <summary>The small third line of some designs; empty, the style's own.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewNamePlate))]
     private string _namePlateTag = string.Empty;
 
     /// <summary>What the QR code of the «Redes con QR» design opens.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewNamePlate), nameof(CanUseNamePlateImage), nameof(NamePlateImageLabel))]
     private string _namePlateLink = string.Empty;
 
     /// <summary>The chosen style draws the small line: its field shows.</summary>
@@ -69,9 +73,39 @@ public sealed partial class MainViewModel
 
     public bool NamePlateUsesLink => NamePlateStyleSettings.Find(NamePlateStyleName).Design == NamePlateDesign.Social;
 
+    /// <summary>A plate with a QR code takes no picture, and one with a picture no QR code.</summary>
+    public bool CanUseNamePlateImage => NamePlateHasImage || !NamePlateUsesLink || string.IsNullOrWhiteSpace(NamePlateLink);
+
+    public bool CanUseNamePlateLink => !NamePlateHasImage;
+
+    /// <summary>The size of the plate being written, in percent of its style's.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewNamePlate))]
+    private int _namePlateSize = 100;
+
+    /// <summary>
+    /// What the preview of the tab draws: the plate being written, or an example
+    /// while the name and the role are empty.
+    /// </summary>
+    public NamePlate PreviewNamePlate
+    {
+        get
+        {
+            var plate = WrittenNamePlate()
+                ?? new NamePlate("Juan Pérez", "Predicación", NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName)
+                {
+                    Tag = NamePlateTag.Trim(),
+                    Link = NamePlateLink.Trim(),
+                    Size = NamePlateSize,
+                };
+            return plate with { Style = NamePlateStyleSettings.Find(plate.StyleName) };
+        }
+    }
+
     /// <summary>The picture or short video beside the words; null for words only.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(NamePlateImageLabel), nameof(NamePlateHasImage))]
+    [NotifyPropertyChangedFor(nameof(NamePlateImageLabel), nameof(NamePlateHasImage), nameof(PreviewNamePlate))]
+    [NotifyPropertyChangedFor(nameof(CanUseNamePlateImage), nameof(CanUseNamePlateLink))]
     private string? _namePlateImagePath;
 
     public bool NamePlateHasImage => !string.IsNullOrWhiteSpace(NamePlateImagePath);
@@ -80,11 +114,11 @@ public sealed partial class MainViewModel
     public string NamePlateImageLabel => NamePlateImagePath is { Length: > 0 } path
         ? GifImporter.IsConverted(path) ? "🎞 GIF animado"
         : (NamePlateMedia.IsVideo(path) ? "🎞 " : "🖼 ") + System.IO.Path.GetFileName(path)
-        : "Sin imagen";
+        : CanUseNamePlateImage ? Textos.Placas_SinImagen : Textos.Placas_ConQrSinImagen;
 
     /// <summary>0: the picture on the left of the words; 1: on the right.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(NamePlateImageSideLabel))]
+    [NotifyPropertyChangedFor(nameof(NamePlateImageSideLabel), nameof(PreviewNamePlate))]
     private int _namePlateImageSide;
 
     /// <summary>The small button beside «Elegir…»: which side the picture goes, one click switches it.</summary>
@@ -98,7 +132,8 @@ public sealed partial class MainViewModel
 
     /// <summary>The style of the plate being written (its look, its movement, where it is seen).</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(NamePlateUsesTag), nameof(NamePlateUsesLink))]
+    [NotifyPropertyChangedFor(nameof(NamePlateUsesTag), nameof(NamePlateUsesLink), nameof(PreviewNamePlate))]
+    [NotifyPropertyChangedFor(nameof(CanUseNamePlateImage), nameof(NamePlateImageLabel))]
     private string _namePlateStyleName = NamePlateStyle.Classic.Name;
 
     private void LoadNamePlateStyleNames()
@@ -110,6 +145,9 @@ public sealed partial class MainViewModel
         NamePlateStyleName = NamePlateStyleSettings.Find(keep).Name;
         OnPropertyChanged(nameof(NamePlateUsesTag));
         OnPropertyChanged(nameof(NamePlateUsesLink));
+        OnPropertyChanged(nameof(CanUseNamePlateImage));
+        OnPropertyChanged(nameof(NamePlateImageLabel));
+        OnPropertyChanged(nameof(PreviewNamePlate));
     }
 
     private void FillNamePlateFields(NamePlate plate)
@@ -119,6 +157,7 @@ public sealed partial class MainViewModel
         NamePlateRole = plate.Role;
         NamePlateTag = plate.Tag;
         NamePlateLink = plate.Link;
+        NamePlateSize = plate.Size;
         NamePlateImagePath = plate.ImagePath;
         NamePlateImageSide = plate.ImageRight ? 1 : 0;
         NamePlateStyleName = NamePlateStyleSettings.Find(plate.StyleName).Name;
@@ -137,6 +176,8 @@ public sealed partial class MainViewModel
                 Tag = NamePlateTag.Trim(),
                 Link = NamePlateLink.Trim(),
             };
+        // The designer shows the style itself, not this plate's own size.
+        sample = sample with { Size = 100 };
         if (_namePlateDesigner.Design(sample) is not { } design)
             return;
 
@@ -287,7 +328,7 @@ public sealed partial class MainViewModel
 
     private NamePlate? WrittenNamePlate() => NamePlate.Clean(
         NamePlateName, NamePlateRole, NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName, NamePlateStreamOnly,
-        NamePlateTag, NamePlateLink);
+        NamePlateTag, NamePlateLink, NamePlateSize);
 
     /// <summary>«Mostrar»: the plate written in the two lines goes on the screen (and into the list).</summary>
     [RelayCommand]
@@ -340,6 +381,7 @@ public sealed partial class MainViewModel
         NamePlateRole = string.Empty;
         NamePlateTag = string.Empty;
         NamePlateLink = string.Empty;
+        NamePlateSize = 100;
         NamePlateImagePath = null;
         NamePlateStreamOnly = false;
     }

@@ -23,7 +23,13 @@ public interface IRemoteAccess
     string BroadcastAddress { get; }
 
     /// <summary>The page for OBS or vMix from another computer of the network (by name: it does not change).</summary>
-    string NetworkBroadcastAddress { get; }
+    string NetworkBroadcastAddress => StreamAddressFor(OutputChannels.Path(OutputChannel.All), StreamHost.ByName);
+
+    /// <summary>A streaming address (a path of the stream pages) for OBS or vMix wherever it runs.</summary>
+    string StreamAddressFor(string path, StreamHost where);
+
+    /// <summary>This computer has a number on a network to hand out.</summary>
+    bool HasNetwork => true;
 
     /// <summary>The page of one layer of the stream.</summary>
     string BroadcastAddressFor(OutputChannel channel);

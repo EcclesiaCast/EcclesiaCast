@@ -32,7 +32,7 @@ public sealed partial class SermonDesignWindow : Window
         new SermonDesignEditor(
             new SermonDesignRequest
             {
-                Title = string.Empty, Design = SermonDesigns.All[0], Theme = new(), Slides = [],
+                Title = string.Empty, Song = new(), Design = SermonDesigns.All[0], Theme = new(), Slides = [],
             }, ColorOf),
         [], new NoPicker())
     {

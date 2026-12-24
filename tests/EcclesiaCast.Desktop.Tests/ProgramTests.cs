@@ -386,7 +386,7 @@ public sealed class ProgramTests
     }
 
     /// <summary>Answers every notice at once (the first button) and writes down what it said.</summary>
-    private sealed class RecordingNotices : INotices, IDisposable
+    internal sealed class RecordingNotices : INotices, IDisposable
     {
         private readonly INotices? _before = PlatformServices.Notices;
 

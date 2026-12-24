@@ -370,11 +370,31 @@ public sealed class YouTubeOutputTests : IDisposable
 
         // Calls made while the page was loading went nowhere: they are repeated.
         Report(0, playing: false);
-        Assert.Equal("blur(30) veil('#fff', 0)", Browser.Calls());
+        Assert.Equal("blur(30) veil('#fff', 0) tint('#000', 0)", Browser.Calls());
 
         _output.Window!.Projected.BackgroundBrightness = -40;
         Assert.Equal(
-            FormattableString.Invariant($"veil('#000', {MediaTabRule.VeilOpacity(-40):0.###})"), Browser.Calls());
+            FormattableString.Invariant($"veil('#000', {MediaTabRule.VeilOpacity(-40):0.###}) tint('#000', 0)"),
+            Browser.Calls());
+    }
+
+    /// <summary>1.7.0: the video's own brightness adds up with its tab's, and its tint goes inside the page too.</summary>
+    [AvaloniaFact]
+    public void The_colour_of_the_video_itself_goes_inside_the_page()
+    {
+        var video = Video();
+        video.Brightness = -30;
+        video.Tint = "#2040FF";
+        video.TintStrength = 50;
+        Project(video);
+        Browser.Calls();
+
+        _output.Window!.Projected.BackgroundBrightness = -10;
+
+        Assert.Equal(
+            FormattableString.Invariant(
+                $"veil('#000', {MediaTabRule.VeilOpacity(-40):0.###}) tint('#2040FF', {MediaColour.TintOpacity(video):0.###})"),
+            Browser.Calls());
     }
 
     [AvaloniaFact]

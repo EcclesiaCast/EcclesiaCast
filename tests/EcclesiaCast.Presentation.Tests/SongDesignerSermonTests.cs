@@ -37,7 +37,8 @@ public sealed class SongDesignerSermonTests
     public void The_new_slide_menu_offers_WPFs_formats_in_its_order()
     {
         Assert.Equal(
-            ["Título", "Título y texto", "Título y puntos", "Título, puntos y texto", "Versículos de la Biblia…", "En blanco"],
+            ["Título", "Título y texto", "Título y puntos", "Título, puntos y texto", "Versículos de la Biblia…",
+             "Anuncio con QR…", "En blanco"],
             SongDesignerViewModel.SermonFormats.Select(f => f.Name));
     }
 

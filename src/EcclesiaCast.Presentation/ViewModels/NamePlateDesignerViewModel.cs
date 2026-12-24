@@ -223,9 +223,8 @@ public sealed class NamePlateDesignerViewModel
 
     /// <summary>The plate shown with <paramref name="style"/>: a design that draws a QR needs a link to show one.</summary>
     private NamePlate SampleFor(NamePlateStyle style) =>
-        style.Design == NamePlateDesign.Social && _sample.Link.Length == 0
-            ? _sample with { Link = "https://ecclesiacast.org" }
-            : _sample;
+        style.Design != NamePlateDesign.Social ? _sample
+            : _sample with { ImagePath = null, Link = _sample.Link.Length > 0 ? _sample.Link : "https://ecclesiacast.org" };
 
     private void Show(NamePlatePreview preview)
     {

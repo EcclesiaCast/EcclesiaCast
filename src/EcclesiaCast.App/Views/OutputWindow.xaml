@@ -14,7 +14,9 @@
         MouseDoubleClick="Output_MouseDoubleClick">
     <!-- Frame: el interior de la ventana. Stage: la imagen. A pantalla completa son lo
          mismo; en la ventana flotante («En una ventana») Stage queda con la forma
-         elegida, centrada, y lo que sobra son bandas negras. -->
+         elegida, centrada, y lo que sobra son bandas negras. Con una pantalla LED
+         (Ajustes → Pantallas) Stage es sólo el rectángulo que muestra la
+         controladora, y el resto de la salida queda negro. -->
     <Grid x:Name="Frame" Background="Black" SizeChanged="Frame_SizeChanged">
     <Grid x:Name="Stage" ClipToBounds="True">
         <!-- Todo lo que se proyecta. Sólo se mueve en un paso de un carrusel con
@@ -68,6 +70,10 @@
              antes de cerrar la ventana (Proyección → Transiciones…) -->
         <Rectangle x:Name="ShutterLayer" Fill="Black" Opacity="0" Visibility="Collapsed"
                    IsHitTestVisible="False"/>
+
+        <!-- Patrón de prueba de la pantalla LED (Ajustes → Pantallas): tapa todo
+             mientras se ajusta el área de salida. -->
+        <controls:OutputTestPattern x:Name="TestPattern" Visibility="Collapsed" IsHitTestVisible="False"/>
 
         <!-- Cómo volver. Sólo cuando la salida tapa el panel del operador (una
              sola pantalla), una vez por sesión, y se desvanece sola. -->

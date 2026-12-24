@@ -100,6 +100,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
     private readonly ITextMeasurer _textMeasurer;
     private readonly IBibleFormatHelpDialog _bibleFormatHelp;
     private readonly INamePlateDesigner _namePlateDesigner;
+    private readonly IQrAnnouncementDialog _qrAnnouncement;
     private readonly IYouTubeSession _youTubeSession;
     private readonly IClipboardText _clipboardText;
     private readonly IPlatformInfo _platformInfo;
@@ -148,6 +149,8 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(OutputAspectRatio), nameof(IsBroadcastOnly), nameof(IsBroadcastOnlyLive))]
+    [NotifyPropertyChangedFor(nameof(IsOutputAreaAvailable), nameof(IsOutputAreaOn), nameof(OutputAreaWidth),
+        nameof(OutputAreaHeight), nameof(OutputAreaX), nameof(OutputAreaY), nameof(OutputAreaAnchor), nameof(OutputAreaSummary))]
     private DisplayOption? _selectedDisplay;
 
     /// <summary>The output is set to «only the stream»: no window opens, the pages for OBS carry the words.</summary>
@@ -161,9 +164,22 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
     {
         // The floating window has the shape chosen on it, and it can change while live.
         { Floating: true } => FloatingOutput.RatioOf(FloatingOutputSettings.Current.Shape),
+        // «Sólo la transmisión»: there is no screen, LIVE takes the shape of the stream.
+        { BroadcastOnly: true } => BroadcastShapeSettings.Ratio,
+        // An LED screen shows only its area of the output: LIVE takes its shape.
+        { Info: var info } when OutputAreaSettings.For(info) is { } area => area.Ratio,
         { Info: var info } => AspectFit.RatioOf(info.Width, info.Height),
         _ => AspectFit.DefaultRatio,
     };
+
+    /// <summary>Width over height of the stream: 16:9, or 9:16 when it is vertical (tanda T).</summary>
+    public double BroadcastAspectRatio => BroadcastShapeSettings.Ratio;
+
+    private void SyncBroadcastCanvas()
+    {
+        OutputCanvas.Broadcast.SetRatio(BroadcastAspectRatio);
+        OnPropertyChanged(nameof(BroadcastAspectRatio));
+    }
 
     [ObservableProperty]
     private string _statusText =
@@ -424,9 +440,11 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         INamePlateDesigner namePlateDesigner,
         IYouTubeSession youTubeSession,
         IClipboardText clipboardText,
-        IPlatformInfo platformInfo)
+        IPlatformInfo platformInfo,
+        IQrAnnouncementDialog qrAnnouncement)
     {
         _platformInfo = platformInfo;
+        _qrAnnouncement = qrAnnouncement;
         // The texts that are there from the start say their keys as this system does.
 #pragma warning disable MVVMTK0034
         _statusText = Keys(_statusText);
@@ -522,6 +540,16 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         // Closing the floating window too: the same as «Apagar salida».
         _projection.TurnOffRequested += (_, _) => HideOutput();
         FloatingOutputSettings.ShapeChanged += OnFloatingShapeChanged;
+        OutputAreaSettings.Changed += OnOutputAreaChanged;
+        BroadcastShapeSettings.Changed += OnBroadcastShapeChanged;
+        SyncBroadcastCanvas();
+        // The slides are laid out on the shape of the output (tanda 2 de pantallas LED).
+        PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(OutputAspectRatio))
+                SyncOutputCanvas();
+        };
+        SyncOutputCanvas();
         _stage.VisibilityChanged += (_, _) => IsStageVisible = _stage.IsVisible;
         LoadStageLayouts();
         LoadSongMaxLines();
@@ -561,6 +589,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         QuickTextFont = _settings.Get(QuickTextFontKey) ?? string.Empty;
         LoadOverlayStyle();
         LoadBroadcastContent();
+        SyncCountdownOutputs();
         _previewShowsStage = _settings.Get(PreviewShowsStageKey) == "1";
         _previewShowsBroadcast = _settings.Get(PreviewShowsBroadcastKey) == "1";
         RestoreRemote();

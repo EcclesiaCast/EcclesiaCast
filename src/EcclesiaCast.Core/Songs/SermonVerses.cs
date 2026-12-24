@@ -264,7 +264,7 @@ public static partial class SermonVerses
         // The reference is the first box that is not the second version; the
         // second version keeps its words.
         var reference = current.TextBoxes.FirstOrDefault(b => !b.SecondVersion)?.Text;
-        return Dress(verses with { Look = look }, color, design, reference, SecondBoxOf(current)?.Text);
+        return Dress(verses with { Look = look }, color, design, reference, SecondBoxOf(current)?.Text) with { Elements = current.Elements };
     }
 
     /// <summary>The passages of a sermon, in the order their first slides come.</summary>

@@ -16,6 +16,7 @@ using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Services;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -325,6 +326,14 @@ public sealed partial class SongDesignerWindow : Window
             if (f.Format == SermonFormat.Verse && _vm.HasBible)
             {
                 AskForPassage();
+                return;
+            }
+
+            // Its window (title, text and link) is not made here yet: it says so
+            // instead of leaving an announcement with an empty code.
+            if (f.Format == SermonFormat.QrAnnouncement)
+            {
+                NotOnMacYet.For<IQrAnnouncementDialog>().Ask();
                 return;
             }
 

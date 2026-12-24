@@ -77,6 +77,12 @@ public interface IRemoteHost
     RemoteOutput GetOutput(OutputChannel channel);
 
     /// <summary>
+    /// A frozen picture of the output window, its longer side no bigger than
+    /// <paramref name="maxLongSide"/>; null when there is no window on.
+    /// </summary>
+    Platform.IScreenPicture? CaptureScreen(int maxLongSide);
+
+    /// <summary>
     /// The file of a picture or video of the library, for the announcements page
     /// of the stream; null when it is not an image or video that exists. The path
     /// is never taken from the request: the page only names the media by its id.
@@ -104,6 +110,9 @@ public interface IRemoteHost
     /// </summary>
     string? GetCountdownBackdropFile();
 
+    /// <summary>The pictures and shapes of the slide on the stream, by the key the state gave; a PNG, or null.</summary>
+    byte[]? GetElementsPicture(string key);
+
     /// <summary>Runs one action; <paramref name="index"/> is used by the ones that take a target.</summary>
     void Execute(string action, int? index);
 }
@@ -127,6 +136,10 @@ public interface IRemoteHost
 /// <paramref name="OverlayHidden"/>: the «aviso al pie» is sent only to be measured
 /// (the plate sits over it), not drawn: the page of the plates, or the one with
 /// everything when its announcements are unticked.
+/// <paramref name="Vertical"/>: the stream is 9:16 (tanda T): the page draws everything in a
+/// vertical frame, whatever the size OBS gives it.
+/// <paramref name="PlateBesideWords"/>: the words are the quick text, which the
+/// plate does not hide: they keep to the space above it.
 /// </summary>
 public sealed record RemoteOutput(
     bool ShowText,
@@ -165,7 +178,21 @@ public sealed record RemoteOutput(
     EcclesiaCast.Core.Presentation.CountdownStyle? CountdownStyle = null,
     string CountdownBackdrop = "",
     string CountdownBackdropKey = "",
-    bool OverlayHidden = false);
+    bool OverlayHidden = false,
+    bool Vertical = false,
+    string Qr = "",
+    bool PlateBesideWords = false,
+    RemoteEmphasis? Emphasis = null,
+    string DecorBehind = "",
+    string DecorFront = "");
+
+/// <summary>
+/// The words of the main text written between asterisks, as [start, length]
+/// pairs like the highlight, and how to draw them: <paramref name="Font"/> is
+/// the second letter (empty: the same letter, <paramref name="Heavier"/>) and
+/// <paramref name="Color"/> theirs (empty: the text's own).
+/// </summary>
+public sealed record RemoteEmphasis(IReadOnlyList<int[]> Marks, string Font, bool Heavier, string Color);
 
 /// <summary>
 /// The picture or video that is alone on the screen, for the announcements page

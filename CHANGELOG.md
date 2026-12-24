@@ -672,23 +672,145 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Diseñar con la forma real de la pantalla.** Si la salida principal no es 16:9 (por ejemplo una
+  pantalla LED de 3:2), al abrir un editor de diseño (canciones, sermones, temas o placas) el
+  programa pregunta si querés diseñar en la forma de tu pantalla o en 16:9. En las canciones y los
+  sermones la respuesta queda guardada con cada uno. Arriba del lienzo un aviso dice en qué forma
+  estás diseñando, con un botón para cambiarla. El lienzo, la vista previa, las miniaturas y la
+  galería de diseños usan esa forma. Con una pantalla 16:9 no cambia nada.
+- El título de las ventanas de diseño dice qué canción o qué sermón estás editando.
+
+- **Imágenes y figuras en las diapositivas** (editor de canciones y sermones):
+  imágenes PNG sin fondo (o JPG), rectángulos, rectángulos redondeados,
+  círculos y líneas, con opacidad, delante o detrás de la letra.
+  - **Sombra y borde** para imágenes, figuras, QR y tarjetas de texto; los
+    cuadros de texto suman además **Tarjeta de fondo**.
+  - **Repetir en todas las diapositivas** y **diseños de diapositiva propios**
+    («Guardar como diseño…» / «Mis diseños»).
+  - Las imágenes se copian a la carpeta del programa y van siempre en la copia
+    de seguridad.
+  - Las imágenes y figuras salen también en la transmisión.
+- **Anuncios con QR, en Sermones:** un título grande, un texto corto opcional y un código QR grande
+  que genera el programa a partir de un enlace o un texto.
+  - Botón **➕ QR** de la pestaña Sermones (o **Edición → Nuevo anuncio con QR…**), y «Anuncio con
+    QR…» entre los formatos de diapositiva de un sermón.
+  - Cuatro diseños pensados para anuncios (Ofrenda, Bienvenida, Aviso claro y Noche), que aparecen
+    en la galería de los sermones que tienen un QR. Los otros diez diseños también lo acomodan.
+  - **QR guardados** con nombre, para volver a usarlos sin escribir el enlace.
+  - Sale en el proyector y en la transmisión. El QR va siempre oscuro sobre blanco, con su margen.
+- **Un fondo distinto para cada diapositiva de una canción.** Clic derecho en la diapositiva →
+  «Fondo de esta diapositiva»: el que está en pantalla o uno de la biblioteca (imagen, video o
+  YouTube). Al proyectarla el fondo cambia solo, y la siguiente sin fondo propio vuelve al de la
+  canción. «Poner este fondo en todas las «Coro»» lo copia a las del mismo nombre, y la tarjeta
+  lo muestra detrás de la letra. Funciona también en los sermones y viaja en las copias de
+  seguridad.
+- **Dos letras en un mismo verso, para destacar palabras.** Las palabras entre asteriscos, como
+  `Cristo *vive* en mí`, se proyectan con una segunda tipografía (sin los asteriscos). Pedido desde
+  Copiapó (Chile).
+  - En el editor de la canción: elegí las palabras y tocá **Destacar** o **Ctrl+B**; otra vez, y
+    se sacan. Un asterisco suelto o con un espacio pegado (`5 * 3`) se proyecta tal cual.
+  - En el tema, sección Letra: **Letra para destacar** y su color. Si no elegís ninguna, esas
+    palabras salen con la misma letra, más gruesa. En el diseñador de la canción, cada diapositiva
+    puede tener la suya.
+  - Sale igual en la pantalla, en las vistas previas, en las miniaturas y en la salida para OBS o
+    vMix. El escenario, el celular y «Seguir la canción» reciben la letra sin asteriscos.
+- **La pantalla completa en OBS o vMix (`/salida/pantalla`).** La dirección manda la imagen de la
+  salida tal cual la ve la congregación: fondo, diseño de la diapositiva (por ejemplo los de
+  Sermones), placas y videos. Los videos se ven menos fluidos y sin sonido, YouTube sale en negro y
+  con la salida apagada no hay imagen. Sólo gasta recursos mientras OBS la mira.
+- **Direcciones para OBS en otra PC de la red (Transmisión → Salida para OBS o vMix…).** La de otra
+  PC tiene su propio recuadro, con el nombre de la PC y con el número IP, cada una con su botón
+  «Copiar», y el aviso del firewall. Las capas y la pantalla completa se copian para esta PC o para
+  otra. La ventana pasó a dos columnas.
+
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.
   - En «✏ Diseñar…» se les cambian los colores, las letras, el ícono, la forma de la imagen, la
     etiqueta, la posición, la entrada, la salida y el tamaño de toda la placa (también a las
     clásicas).
-  - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan.
+  - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan, debajo del
+    estilo.
+  - **Vista previa en la pestaña**, con la forma de la pantalla, y **«Tamaño»** para agrandar o
+    achicar esa placa sola (se guarda con ella) sin tocar el estilo.
+  - Una placa lleva imagen o QR, no los dos.
+  - Toda la pestaña se desplaza junta: lo que se escribe y las guardadas.
   - Llevan imagen (no video). Si ya tenías estilos propios, los nuevos se agregan a tu lista.
+- **Cada imagen y cada video con su brillo y su tinte** (clic derecho → Propiedades → «Color»). El
+  brillo propio se suma al de la pestaña, y se ve en la pantalla, en PREVIEW, en LIVE y en las
+  tarjetas. Al actualizar arrancan todos en cero: nada cambia solo, ni aunque el medio tuviera
+  valores guardados de antes de octubre.
+- **Llevar la imagen a un borde** (Propiedades → «Al borde»: izquierda, derecha, arriba y abajo).
+  Al arrastrarla en la vista previa, un imán con líneas guía la sostiene centrada o contra un borde.
+- **Pantallas LED de cualquier tamaño (Ajustes → Pantallas → «Pantalla LED»).** Las controladoras
+  reciben 1920×1080 y muestran sólo un rectángulo del tamaño de la pantalla (por ejemplo 1152×768).
+  Escribís ese tamaño, y si hace falta dónde empieza, y la imagen va ahí con su forma: el resto de
+  la salida queda negro. El panel LIVE toma la misma forma. Se guarda por cada salida.
+  - **Patrón de prueba:** un borde rojo, las esquinas, una grilla y un círculo, con el tamaño en el
+    medio. Si falta un lado, la imagen está cortada o corrida para ese lado; si el círculo se ve
+    ovalado, la controladora estira la imagen. En los números, ↑ y ↓ suman o restan 1 (con Shift, 10).
+  - **La letra toma la forma de la pantalla.** La letra, la Biblia, las placas de nombre, la cuenta
+    regresiva y los avisos ya no se arman sobre un 16:9 fijo: en una LED de 3:2 la letra sale más
+    grande, y en una pantalla ancha (2,5:1) el fondo y la letra llegan de punta a punta. Lo mismo
+    con un monitor que no es 16:9 (por ejemplo 16:10) y con la ventana flotante. Las miniaturas de
+    las diapositivas, PREVIEW, LIVE y el espejo de la pantalla de escenario toman la misma forma.
+    Los cuadros que dibujaste en un diseño se estiran a la pantalla sin cambiar el tamaño de su
+    letra.
+  - **Cada salida con su forma.** La pantalla de escenario ya no copia la forma de la LED: toma la
+    de su monitor, y también puede tener su propia área («Ajustar: La pantalla del escenario»). Sus
+    cuadros se estiran a esa forma, y el cuadro «Igual a la pantalla principal» arma la letra con
+    la forma del cuadro, sin barras.
+  - **Dónde va la LED, de una lista:** arriba a la izquierda, al centro o a la derecha, en el medio
+    o abajo. «Desde la izquierda» y «Desde arriba» se calculan solos, y si después cambiás el
+    tamaño la imagen se queda en ese lugar.
+- **Transmisión horizontal o vertical (Transmisión → Salida para OBS o vMix…).** Elegís
+  «Horizontal 16:9» o «Vertical 9:16», aparte de las pantallas. En vertical la página de OBS
+  (/salida y las demás) arma la letra, las placas, la cuenta regresiva y los medios en un 9:16:
+  en OBS la fuente va en 1080×1920. La pestaña TRANSMISIÓN y la Multivista toman esa forma.
+
+- **Diapositiva de título y diapositiva final en las canciones** (pedido del formulario): en
+  Ajustes → Canciones, dos casillas apagadas de entrada. Una suma al principio de cada canción una
+  diapositiva con el título y el autor; la otra, al final, una vacía donde se ve sólo el fondo. Las
+  pone el programa al abrir la canción y no se guardan en la letra: al apagar la casilla
+  desaparecen de todas. Los sermones no las llevan.
 
 ### Cambiado
 
+- **La ventana «Salida para la transmisión» es más ancha que alta:** dos columnas (la dirección y
+  las capas a la izquierda; la forma, el PIN y los estilos a la derecha), para que entre en
+  pantallas bajas sin cortarse.
+- **Pestaña Placas de nombre: un solo scroll para todo**, del nombre hasta las placas guardadas
+  (antes sólo corría la lista de guardadas).
+- **La vista previa de «Propiedades del medio» tiene la forma de la pantalla.** El rectángulo
+  blanco ya no es siempre 16:9: en una LED de 3:2 (o una pantalla ancha) se ve con esa forma, así
+  que las barras, el recorte de «Rellenar» y el estirado se ven como van a salir. En un video,
+  **▶ Reproducir** lo muestra moviéndose ahí mismo, siempre sin sonido y con el recorte elegido.
+- **A− y A+ para el versículo en vivo.** Arriba de los versículos, al lado de «Dividir»: agrandan o
+  achican la letra del versículo proyectado sin tocar el tema de la Biblia, para que un versículo
+  corto no se vea chico. El número del medio dice el tamaño (100 % es el del tema) y un clic en él
+  vuelve al tema. Dura mientras sigas en el mismo capítulo; el primer versículo de otro sale al tamaño
+  del tema. Si el versículo no entra, se achica solo como siempre. Se ve igual en la pantalla, en las
+  vistas previas, en la copia de la pantalla del escenario y en la transmisión (OBS / vMix).
+- **La placa de nombre y el texto rápido, juntos.** Ahora podés poner el nombre de quien predica
+  en una placa y el tema del mensaje con «Texto rápido»: el texto se acomoda arriba de la placa (y
+  se achica si no entra), sin taparse. Proyectar el texto rápido ya no saca la placa, y poner una
+  placa ya no esconde el texto rápido. Se ve igual en la pantalla, en las vistas previas, en la
+  copia de la pantalla del escenario y en OBS. Las canciones y la Biblia siguen igual: la placa las
+  esconde, y proyectarlas la saca.
 - **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
   siempre de golpe, y parecía que el fundido del tema no andaba aunque en la pantalla de proyección
   sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.
 
 ### Corregido
 
+- La cuenta regresiva sólo corre si está en vivo, en la pantalla o en la transmisión. Con la salida
+  apagada (o si la cuenta no sale en ningún lado) queda detenida y sigue desde ahí al prenderla. La
+  cuenta «hasta una hora» (por ejemplo 10:30) sigue el reloj como antes.
+- El panel del centro a veces no seguía a la pestaña elegida: volvía vacío o con la Biblia si el
+  buscador escondía la última canción abierta, y el ícono «Canciones» de la columna achicada no
+  la traía de vuelta desde Sermones.
+- **El fondo propio de una canción ya no queda en negro** al volver a proyectarla después de un
+  video «encima de todo»: al sacarse el video, la canción vuelve a poner su fondo.
 - **Una copia hecha en una Mac se restaura bien en Windows.** Sus imágenes, videos y música que no
   vienen adentro cuentan como «archivos que faltan» y se pueden buscar en una carpeta (antes no
   aparecían). Un nombre con acento escrito en la Mac («Canción») ahora es el mismo que el escrito
@@ -700,6 +822,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - «Buscar fondos en Pixabay»: un video con un tamaño disparatado ya no puede cerrar el programa al
   pasarle el mouse por encima; se queda la miniatura.
 - La ayuda de «Buscar en internet…», en el menú de agregar canciones, nombra también el himnario.
+- **Arrastrar una diapositiva con «Líneas por diapositiva» la dejaba en otro lugar.** Con las
+  estrofas partidas en varias tarjetas, el lugar se contaba por tarjetas y no por estrofas, y la
+  diapositiva caía corrida. Ahora cae donde marca la raya.
+- **Cambiar la pantalla del escenario con el escenario prendido lo mueve en el momento.** Antes, elegir
+  otra pantalla en el ▾ al lado de 🎭 (o en Ajustes → Pantallas) no hacía nada hasta apagar y volver a
+  prender el escenario, y recién ahí se guardaba la elección. Ahora se mueve ahí mismo y queda guardada
+  para la próxima vez. Si la pantalla elegida es la misma de la salida, avisa y el escenario se queda
+  donde estaba.
 - **Control desde el celular y salida para OBS: una página web ajena ya no puede mandar órdenes.** El
   servidor sólo responde si se lo llama por una dirección IP, por «localhost» o por el nombre de la PC,
   y sólo acepta órdenes de sus propias páginas. Si usabas otra dirección (por ejemplo un nombre puesto

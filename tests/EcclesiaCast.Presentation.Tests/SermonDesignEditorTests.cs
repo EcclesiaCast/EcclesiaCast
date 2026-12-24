@@ -34,6 +34,7 @@ public sealed class SermonDesignEditorTests
         return new SermonDesignEditor(new SermonDesignRequest
         {
             Title = "Diseño del sermón «Uno»",
+            Song = new Song(),
             Design = start,
             Theme = theme,
             Slides = GallerySlidesForDesign.Pick(labels,

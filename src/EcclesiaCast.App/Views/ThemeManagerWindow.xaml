@@ -256,11 +256,11 @@
                         <DataTemplate>
                             <DockPanel>
                                 <!-- Cómo se ve el tema, sobre una «foto» para los de fondo transparente -->
-                                <Border DockPanel.Dock="Left" Width="76" Height="42.75" Margin="0,0,10,0"
+                                <Border DockPanel.Dock="Left" Width="{DynamicResource RowThumbWidth}" Height="{DynamicResource RowThumbHeight}" Margin="0,0,10,0"
                                         Background="{StaticResource PhotoDarkBrush}"
                                         BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
                                         ClipToBounds="True">
-                                    <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"/>
+                                    <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False" Loaded="Thumbnail_Loaded"/>
                                 </Border>
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"
@@ -320,10 +320,12 @@
             </Grid.RowDefinitions>
 
             <!-- Vista previa con caja arrastrable -->
-            <Border Grid.Row="0" Background="#0B0D12" CornerRadius="6"
+            <DockPanel Grid.Row="0">
+            <controls:DesignShapeBar x:Name="ShapeBar" DockPanel.Dock="Top"/>
+            <Border Background="#0B0D12" CornerRadius="6"
                     BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
                 <Viewbox Stretch="Uniform" Margin="6">
-                    <Grid Width="960" Height="540" ClipToBounds="True">
+                    <Grid x:Name="CanvasRoot" Width="960" Height="540" ClipToBounds="True">
                         <Rectangle>
                             <Rectangle.Style>
                                 <Style TargetType="Rectangle">
@@ -339,7 +341,7 @@
                                 </Style>
                             </Rectangle.Style>
                         </Rectangle>
-                        <controls:SlideView Slide="{Binding PreviewSlide}" AnimateTransitions="{Binding AnimatePreview}"/>
+                        <controls:SlideView x:Name="MainPreview" Slide="{Binding PreviewSlide}" AnimateTransitions="{Binding AnimatePreview}"/>
                         <Canvas x:Name="Overlay" Background="Transparent">
                             <Border x:Name="BoxBorder"
                                     BorderBrush="{StaticResource AccentBrush}" BorderThickness="1.5"
@@ -374,6 +376,7 @@
                     </Grid>
                 </Viewbox>
             </Border>
+            </DockPanel>
 
             <!-- Con qué se mira la vista previa, y la caja -->
             <WrapPanel Grid.Row="1" Margin="0,8,0,0">
@@ -430,9 +433,9 @@
                                             Command="{Binding DataContext.ApplyPresetCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding}">
                                         <StackPanel Width="118">
-                                            <Border Width="118" Height="66.4" ClipToBounds="True"
+                                            <Border Width="{DynamicResource PresetWidth}" Height="{DynamicResource PresetHeight}" ClipToBounds="True"
                                                     Background="{StaticResource PhotoDarkBrush}">
-                                                <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"/>
+                                                <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False" Loaded="Thumbnail_Loaded"/>
                                             </Border>
                                             <TextBlock Text="{Binding Preset.Name}" FontSize="11" Foreground="White"
                                                        TextTrimming="CharacterEllipsis" Margin="1,4,0,0"/>
@@ -550,6 +553,43 @@
                                 <TextBox Style="{StaticResource Field}" Text="{Binding TextColor, UpdateSourceTrigger=PropertyChanged}"
                                          ToolTip="El código del color, por si lo querés copiar o pegar"/>
                             </DockPanel>
+
+                            <TextBlock Text="Letra para destacar" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="EmphasisFontCombo" IsEditable="True" FontSize="12"
+                                      Text="{Binding EmphasisFontFamily, UpdateSourceTrigger=PropertyChanged}"
+                                      ToolTip="La segunda letra, para las palabras que en la canción están entre asteriscos. Vacío: la misma letra, más gruesa">
+                                <ComboBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <VirtualizingStackPanel/>
+                                    </ItemsPanelTemplate>
+                                </ComboBox.ItemsPanel>
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding}" Width="170" TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+                                            <TextBlock Text="Santo 123" FontFamily="{Binding}" FontSize="15"
+                                                       VerticalAlignment="Center" Opacity="0.85"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <DockPanel Margin="0,6,0,0">
+                                <Button DockPanel.Dock="Left" Padding="4" Margin="0,0,6,0"
+                                        Style="{StaticResource DarkButton}"
+                                        Command="{Binding PickEmphasisColorCommand}" ToolTip="Elegir el color de las palabras destacadas">
+                                    <Border Width="38" Height="18" CornerRadius="3"
+                                            Background="{Binding EmphasisColorShown, Converter={StaticResource HexToBrush}}"
+                                            BorderBrush="#66FFFFFF" BorderThickness="1"/>
+                                </Button>
+                                <Button DockPanel.Dock="Right" Content="Mismo color" Padding="8,2" Margin="6,0,0,0"
+                                        Style="{StaticResource DarkButton}" Command="{Binding ClearEmphasisColorCommand}"
+                                        ToolTip="Las palabras destacadas van del mismo color que el resto"/>
+                                <TextBox Style="{StaticResource Field}" Text="{Binding EmphasisColor, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="El color de las palabras destacadas. Vacío: el mismo que el resto"/>
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0" TextWrapping="Wrap"
+                                       Text="Para las palabras que en la canción escribís entre asteriscos: Cristo *vive* en mí. En el editor de la canción, elegí las palabras y tocá Ctrl+B."/>
 
                             <TextBlock Text="Alineación" Style="{StaticResource FieldLabel}"/>
                             <StackPanel Orientation="Horizontal">

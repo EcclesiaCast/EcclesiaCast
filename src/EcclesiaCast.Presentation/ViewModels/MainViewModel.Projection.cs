@@ -239,8 +239,9 @@ public sealed partial class MainViewModel
     }
 
     /// <param name="keepNamePlate">
-    /// True when the live slide is only drawn again (a theme change). Whatever
-    /// the operator projects takes the name plate off, so it is seen at once.
+    /// True when the live slide is only drawn again (a theme change). A song or
+    /// a verse the operator projects takes the name plate off, so it is seen at
+    /// once. (The quick text leaves it: see <see cref="GoLive"/>.)
     /// </param>
     private void GoLiveSlide(int index, bool keepNamePlate = false)
     {
@@ -288,6 +289,11 @@ public sealed partial class MainViewModel
             else
                 _presentation.SetBackground(null);
             Log.Debug("Fondo de primer plano «{Name}» retirado al proyectar texto", foreground.Name);
+
+            // The song's own (or drawn) background was put when it first went
+            // up, and the foreground has just taken it away with it: the song
+            // puts it back now, or the screen stays black behind the words.
+            _songBackgroundRunId = 0;
         }
 
         // Chapter jump cards never project themselves. Reached by the arrows
@@ -316,11 +322,13 @@ public sealed partial class MainViewModel
 
         var cameFromBible = _liveSlideOrigin == SlideOrigin.Bible;
         _liveSlideOrigin = item.Verses is not null ? SlideOrigin.Bible
-            : item.SectionId != 0 ? SlideOrigin.Song
+            : item.IsSongSlide ? SlideOrigin.Song
             : SlideOrigin.None;
         _liveIsSermon = item.SectionId != 0 && SelectedSong?.IsSermon == true;
         _textLiveTitle = GridTitle;
-        _presentation.GoLive(item.Slide);
+        // A verse goes up at the size chosen with A− / A+ for its chapter.
+        _liveVerseBase = null;
+        _presentation.GoLive(item.Verses is { } live ? SizedVerse(item.Slide, live.Chapter) : item.Slide);
         SyncHighlightBox();
         LiveTitle = GridTitle;
         ShowOutputWindow();
@@ -330,15 +338,24 @@ public sealed partial class MainViewModel
         // A song reaching the screen may draw its own background. Done after
         // going live so the slide already exists and the output doesn't dip
         // into "background only" on the way.
-        if (item.SectionId != 0)
+        // Its title and end slides too: the end one is there for the background.
+        if (item.IsSongSlide)
         {
+            // Another song: a slide's own background of the last one gives back what it covered.
+            if (SelectedSong?.Id != _songBackgroundRunId)
+                LeaveSlideBackground();
+
             // Its own background first; only a song without one draws at random.
-            if (!ApplySongOwnBackground())
+            // A slide with a background of its own puts that one instead.
+            var slideOwn = SlideBackgroundOf(item);
+            if (!ApplySongOwnBackground(put: slideOwn is null) && slideOwn is null)
                 ApplyRandomBackgroundForSong();
+            ApplySlideOwnBackground(slideOwn);
             NoteSongProjected();
         }
         else
         {
+            LeaveSlideBackground();
             _songBackgroundRunId = 0;
 
             // The first verse after something else puts the Bible's own background, if it has one.
@@ -385,11 +402,13 @@ public sealed partial class MainViewModel
 
     /// <summary>
     /// The quick text as a slide: the songs' theme, with the typeface chosen
-    /// for the quick text when there is one.
+    /// for the quick text when there is one. A name plate does not hide it: it
+    /// moves up above the plate (<see cref="QuickTextBesidePlate"/>).
     /// </summary>
     private SlideContent QuickSlide(string text) =>
         new(text, Theme: DefaultSongTheme,
-            Override: string.IsNullOrWhiteSpace(QuickTextFont) ? null : new SlideOverride(FontFamily: QuickTextFont.Trim()));
+            Override: string.IsNullOrWhiteSpace(QuickTextFont) ? null : new SlideOverride(FontFamily: QuickTextFont.Trim()),
+            BesideNamePlate: true);
 
     [RelayCommand]
     private void GoLive()
@@ -406,7 +425,8 @@ public sealed partial class MainViewModel
 
         _liveSlideOrigin = SlideOrigin.QuickText;
         _textLiveTitle = "Texto rápido";
-        _presentation.HideNamePlate();
+        // The name plate stays: the quick text goes above it (the subject of
+        // the message under the preacher's name). Songs and verses still take it off.
         _presentation.GoLive(QuickSlide(QuickText.Trim()));
         SyncHighlightBox();
         ShowOutputWindow();
