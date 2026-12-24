@@ -14,6 +14,8 @@
     <Nullable>enable</Nullable>
     <!-- The pictures of the page come from the video card through Direct3D. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Off as in the WPF program, until VLC, Whisper and WebView2 are tried with it on. -->
+    <CETCompat>false</CETCompat>
   </PropertyGroup>
 
   <ItemGroup>
@@ -37,5 +39,12 @@
   </ItemGroup>
 
   <Import Project="WebView2CoreOnly.targets" />
+
+  <!-- As the WPF program: Vulkan's recogniser also brings its Linux files, 58 MB for nobody. -->
+  <Target Name="LeaveOutLinuxSpeechFiles" BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <None Remove="@(None)" Condition="$([System.String]::Copy(&apos;%(None.TargetPath)&apos;).StartsWith(&apos;runtimes/vulkan/linux&apos;))" />
+    </ItemGroup>
+  </Target>
 
 </Project>
