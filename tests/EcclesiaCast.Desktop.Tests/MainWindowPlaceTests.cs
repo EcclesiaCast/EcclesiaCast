@@ -26,6 +26,19 @@ public sealed class MainWindowPlaceTests
     }
 
     [AvaloniaFact]
+    public void Closed_maximized_the_first_time_it_keeps_the_size_to_go_back_to()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        open.Window.FitToScreen(null, Wide);
+        // As the system leaves it: as big as the screen.
+        (open.Window.Width, open.Window.Height) = (1920, 1040);
+
+        open.Window.Close();
+
+        Assert.Equal("1280;800;max", open.Settings.ReadWindowText());
+    }
+
+    [AvaloniaFact]
     public void Left_not_maximized_it_comes_back_with_its_size_and_place_in_pixels()
     {
         using var open = new MainWindowTests.OpenWindow();

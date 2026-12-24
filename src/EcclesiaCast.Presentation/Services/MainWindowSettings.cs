@@ -73,13 +73,13 @@ public sealed class MainWindowSettings(ISettingsStore settings)
 
     public void WriteFlag(string key, bool value) => settings.Set(key, value ? "1" : "0");
 
-    /// <summary>The window as it was closed last time; null when nothing usable was saved.</summary>
     /// <summary>The size and place saved as they are, for <see cref="Core.Displays.WindowStart"/>.</summary>
     public string? ReadWindowText() => settings.Get(WindowKey);
 
     /// <summary>Saves what <see cref="Core.Displays.WindowStart.Format"/> wrote.</summary>
     public void WriteWindowText(string text) => settings.Set(WindowKey, text);
 
+    /// <summary>The window as it was closed last time; null when nothing usable was saved.</summary>
     public WindowBounds? ReadWindow()
     {
         if (settings.Get(WindowKey)?.Split(';') is [var w, var h, var state, .. var position] && position.Length is 0 or 2

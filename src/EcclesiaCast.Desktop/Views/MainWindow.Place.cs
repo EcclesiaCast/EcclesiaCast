@@ -43,6 +43,7 @@ public sealed partial class MainWindow
         MinHeight = fit.MinHeight;
         Width = fit.Width;
         Height = fit.Height;
+        _normalSize = new Size(fit.Width, fit.Height);
         if (start is { Left: double left, Top: double top })
         {
             WindowStartupLocation = WindowStartupLocation.Manual;
@@ -77,7 +78,12 @@ public sealed partial class MainWindow
         }
         else
         {
-            settings.WriteWindow(new WindowBounds(Width, Height, maximized));
+            // Never opened before: the size it would go back to, not the maximized one.
+            var size = maximized && _normalSize is { } normal ? normal : new Size(Width, Height);
+            settings.WriteWindow(new WindowBounds(size.Width, size.Height, maximized));
         }
     }
+
+    /// <summary>The size given at start, which a window that opens maximized goes back to.</summary>
+    private Size? _normalSize;
 }
