@@ -1872,7 +1872,7 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
   tanda (y de la 28k) fue otra cosa, probablemente el banco sacado antes del último commit.
 - **Corrida colgada.** No hay esperas sin tope: los bucles de las pruebas tienen límite de tiempo o
   de vueltas, y todo `ManualTweenClock` (el reloj de `Tweens`) va con `using`, así que el reloj
-  vuelve siempre. Lo único que puede quedar esperando para siempre es `Modal.Run`, si una prueba
+  vuelve siempre. (La causa se encontró en la revisión de la 28v: memoria.) Lo único que puede quedar esperando para siempre es `Modal.Run`, si una prueba
   abre una ventana de diálogo que nadie cierra. Ahora `Desktop.Tests` corre con
   `desktop.runsettings`: una prueba que pasa de 10 minutos corta la corrida y el colector «blame»
   escribe cuál era (en la salida y en `artifacts/TestResults/desktop/…/Sequence_*.xml`). Probado con
@@ -2701,3 +2701,29 @@ de título oscura, cuánto se quedan los cartelitos de ayuda, la instalación re
   puede cambiar el instalador bajado; si GitHub no da la huella (SHA-256) y el programa instalado no
   tiene firma, sólo se compara el tamaño (también en la nueva: la regla es de `Core`); y si la imagen
   del logo de fábrica queda a medio escribir, no se vuelve a hacer.
+
+**Revisión de la 28v, lo decidido (24/12/2026, rama `claude/mac-batch-28v-review-e575ad`).**
+
+- **La suite que se colgaba no estaba trabada: se quedaba sin memoria.** Tres avisos estáticos
+  (`LightVideoCache.StatusChanged`, `NamePlateStyleSettings.Changed` y
+  `FloatingOutputSettings.ShapeChanged`) retenían cada `MainViewModel`, y con él su ventana. En una
+  corrida quedaban vivas 310 ventanas y 12,7 GB, en una PC de 16. `MainViewModel.LetGo()` los suelta y
+  las pruebas la llaman al cerrar (`MainWindowMemoryTests`). La sospecha vieja (`Modal.Run`, revisión
+  de la 28l) no era. En el programa hay un solo view model para toda la corrida: ahí no molestaba.
+- **Pantallas, sólo en la nueva** (WPF y sus claves guardadas quedan igual): junto al nombre se guarda
+  qué monitor era (`output.monitor`, `stage.monitor`). Si Windows cambió los números, se busca el
+  monitor; si hay dos iguales y no se sabe cuál es, no se elige ninguno. Lo que se eligió por descarte
+  se suelta si el programa se abrió justo en esa pantalla (`MainViewModel.DisplayGuard.cs`).
+- **Desenchufar en vivo:** vuelve la pantalla que eligió el operador, salvo que mientras tanto haya
+  elegido otra. Lo que elige a mano se respeta aunque sea su propia pantalla, como en WPF.
+- **«Transmisión»:** el último cuadro de un navegador caído tapaba el aviso; y «Ver cómo queda» dejaba
+  de esperar en una computadora lenta.
+- **⌘ + borrar en Mac:** macOS puede no avisar que se soltó ⌫ con ⌘ apretada, y la segunda vez se
+  tomaba como tecla sostenida.
+- **Ventana:** cerrada maximizada la primera vez, guardaba como tamaño normal el de toda la pantalla.
+- **Revisado sin cambios:** Ctrl+Z y Supr, arrastre de medios, precarga (8 imágenes, como WPF),
+  miniaturas y degradé (las dos escriben y leen lo mismo).
+- **Ya estaba en WPF y no se tocó:** con tres pantallas, si se pierde la de la salida, la sustituta
+  puede ser la del escenario.
+- **Distinto de WPF, sin tocar:** el menú de la cuenta regresiva de WPF pone ▶ sobre los videos.
+- La lista para probar a mano está en `docs/pruebas-windows-avalonia.md`.

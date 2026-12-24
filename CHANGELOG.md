@@ -8,7 +8,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 ### Versión para Mac (en preparación)
 
 - En la interfaz nueva, cuando corre en Windows, la pantalla elegida para la salida y el escenario es la
-  misma que la de siempre (y al revés). Si la pantalla recordada no está, no elige la del operador.
+  misma que la de siempre (y al revés). Si la pantalla recordada no está, no elige la del operador;
+  tampoco con dos monitores iguales, si Windows les cambió el número o si el programa se abre en otra
+  pantalla. Y si se desenchufa el proyector y se elige otra, al volver se respeta lo elegido.
+- En la interfaz nueva, si la vista de la transmisión se cae queda el aviso a la vista, y «Ver cómo
+  queda» espera a una computadora lenta. Cerrada maximizada la primera vez, la ventana recuerda a qué
+  tamaño volver. En Mac, ⌘ + borrar funciona dos veces seguidas.
 - En la interfaz nueva: la flecha apretada frena al final del elemento de la lista; Ctrl+Z dentro de un
   cuadro deshace lo escrito y no la canción; Supr borra la diapositiva y manda a la papelera la canción
   o el sermón de la lista (preguntando, como siempre); y la grilla sigue a la diapositiva movida,
