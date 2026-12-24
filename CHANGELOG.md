@@ -7,6 +7,15 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- La interfaz nueva, cuando corre en Windows, ya busca, baja e instala la versión nueva como la de
+  siempre (con los mismos controles sobre lo que baja y una copia de la biblioteca antes), y ofrece
+  importar el paquete de Biblia elegido en el instalador.
+- La interfaz nueva trae el logo de fábrica (también en Mac), avisa si queda poco espacio en disco,
+  anota los problemas del video y si el programa se traba, y al cerrarse corta la copia liviana que
+  estaba haciendo. En Windows, abrirla por segunda vez trae al frente la que ya está abierta (aunque
+  sea la de siempre), y tiene el ícono y la versión del programa.
+- Edición de prueba de la interfaz nueva para Windows: se arma en un `.zip`, guarda todo en una
+  carpeta aparte (no toca tu biblioteca), lo dice en el título y no busca actualizaciones.
 - En las dos interfaces, si PowerPoint se queda trabado con una presentación, las siguientes avisan en
   vez de esperar para siempre; tu PowerPoint abierto no se cierra aunque esté ocupado; y si un PDF o
   una presentación falla a la mitad, no queda nada a medio hacer ocupando lugar.
@@ -627,6 +636,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Por dentro: pruebas de la Mac que comparan con el código de Windows cuánto se corre y se achica
   la letra, las curvas, el carrusel y dónde va el velo del brillo, y que la letra cortada a mitad
   de un movimiento (cambios rápidos, Black, Clear, cerrar la ventana) termina limpia.
+- Por dentro, sin cambios para quien usa el programa de siempre: el vigía de cuelgues y traer al
+  frente la otra copia pasaron a las partes que comparten las dos interfaces.
 
 ### Agregado
 

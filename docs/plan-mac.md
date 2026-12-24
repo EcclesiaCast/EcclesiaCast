@@ -2610,25 +2610,63 @@ cambió.
   capturar ventanas reales (cerrarlas, minimizarlas, cambiarlas de tamaño, el selector de Windows),
   el micrófono y la bajada del modelo, desenchufar un parlante y las miniaturas de videos propios.
 
-**Lo que en Windows todavía tiene WPF y la interfaz nueva no (revisado el 24/12/2026, sólo anotado).**
-Sale de comparar `Feature` y `App/App.xaml.cs` con el arranque de Avalonia; no es una comparación
-pantalla por pantalla.
+**Tanda 28u (24/12/2026): lo que faltaba del arranque en Windows y la edición de prueba.** Quedó
+hecho: buscar, bajar e instalar la versión nueva (`InstallerUpdates`), el paquete de Biblia del
+instalador, el logo de fábrica, el aviso de poco espacio, el registro de VLC, cortar la copia liviana
+al cerrar, el vigía de cuelgues, traer al frente la primera copia y el ícono y la versión del
+ejecutable. La edición de prueba se arma con `installer/armar-prueba-windows.ps1` (`TestEdition`):
+usa su carpeta de datos y comparte `%APPDATA%\EcclesiaCast\tools`, los modelos de voz y nada más.
 
-1. **Buscar e instalar la versión nueva** (`Feature.Updates`, `UpdateChecker`). Tiene tanda propia.
-2. **El paquete de Biblia elegido en el instalador** no se ofrece: la interfaz nueva usa
-   `NoInstallerSettings` en los dos sistemas.
-3. **El logo de fábrica** no se crea: nadie pone `PlatformServices.DefaultLogoPicture` (tampoco en
-   Mac).
-4. **El aviso de poco espacio en disco al abrir** (`DiskSpaceWarning`); sólo está al bajar de Pixabay.
-5. **El registro de VLC** (`VlcLog.Attach`) no va al registro del programa.
-6. **Al cerrar no se corta la copia liviana** que se esté haciendo (`LightVideoCache.Shutdown`).
-7. **El vigía de cuelgues** (`UiWatchdog`), que anota cuándo se traba la ventana.
-8. **Una segunda copia** no trae al frente la primera: avisa que ya está abierto. (Que las dos
-   interfaces se abrieran a la vez sobre la misma biblioteca quedó resuelto en la revisión.)
-9. **El ícono del ejecutable** de `Desktop.Windows` (y la versión, que pone el instalador).
+- El instalador de hoy instala WPF y vuelve a abrir `EcclesiaCast.App.exe`: actualizar desde la
+  interfaz nueva recién tiene sentido con el instalador de las dos (otra tanda).
+- Con la interfaz nueva abierta, una segunda copia de WPF sólo avisa que ya está abierto.
+
+**Comparación pantalla por pantalla, WPF contra Avalonia en Windows (24/12/2026, leyendo código; no
+se abrió ningún programa).** Arreglado en la misma tanda: «Qué falta en Mac» en la Ayuda de Windows,
+Esc en «Actualizar», «Líneas por diapositiva» con un sermón abierto, el tamaño de ventana guardado por
+WPF, el cartel «Esc ×2» y Ctrl+, para Ajustes.
+
+*Falta*
+1. Los botones de la cuenta regresiva en la barra de estado (pausar, sumar y restar tiempo, ✕).
+2. La vista «Transmisión»: en LIVE/PREVIEW, en la Multivista y como vista previa en «Estilos de la
+   transmisión». La nueva además apaga la preferencia guardada (`PreviewShowsBroadcast`).
+3. Reordenar medios dentro de una pestaña arrastrando las tarjetas.
+4. Supr para borrar una diapositiva y para mandar a la papelera la canción o el sermón de la lista.
+5. El degradé del fondo en el editor de temas (se dibuja, pero no se puede cambiar).
+6. La miniatura del fondo en los botones «Fondo» y «Biblia» sobre la grilla.
+7. Las miniaturas en los menús «Elegir…» de la cuenta regresiva.
+8. El sonido de los avisos.
+9. El gotero del selector de color (quitado a propósito).
+10. Que la grilla siga a la diapositiva movida, duplicada o borrada.
+11. Soltar un archivo del Explorador sobre la página del panel web (deducido, sin probar).
+12. Precargar la imagen al dejar el mouse sobre una tarjeta.
+
+*Es distinto*
+1. **La pantalla elegida para la salida y el escenario no pasa de una interfaz a la otra:** WPF guarda
+   `\\.\DISPLAYn` y Avalonia el nombre del monitor. Con tres pantallas puede salir en la equivocada.
+2. La primera vez abre a 1280×800, sin maximizar, sin posición y sin achicarse en pantallas chicas.
+3. ←/→ mantenida apretada no frena al final del elemento de la lista.
+4. Ctrl+Z dentro de una caja de texto de la ventana principal podría deshacer la canción y no lo
+   escrito (sin probar).
+5. Pestaña de medios vacía: falta la explicación del carrusel.
+6. Con la barra de medios achicada queda visible «en transmisión».
+7. El corrector usa siempre el diccionario `es_AR`; WPF, el de Windows.
+8. Ajustes tiene una sección «General» (idioma), y desenchufar una pantalla avisa (agregados).
+9. Esc o doble clic sobre la salida no vuelven a traer la ventana principal.
+
+*Se ve distinto*
+1. Multivista sin la tercera celda (el texto del menú dice sólo «público y escenario»).
+2. «Versión nueva» está en la barra de arriba y no en la fila del menú.
+3. Al arrastrar un medio no se ve la tarjeta siguiendo al mouse.
+4. «Actualizar» sin el título «Lo que trae» ni las ayudas emergentes.
+
+Sin revisar a fondo: el dibujo fino de la salida y el escenario (textos, sombras, curvas), los
+diseñadores control por control, los textos de las ayudas y el recorrido de bienvenida. Para eso hace
+falta mirar las ventanas.
 
 Sin comprobar en una ventana real: el cierre de sesión de Windows con el programa abierto, la barra
-de título oscura y cuánto se quedan los cartelitos de ayuda.
+de título oscura, cuánto se quedan los cartelitos de ayuda, la instalación real de una versión nueva
+(con el pedido de permiso), traer al frente la otra copia y abrir la edición de prueba con doble clic.
 
 **Revisión de la 28t, lo decidido (24/12/2026, rama `claude/mac-batch-28t-review-a30de1`).**
 
