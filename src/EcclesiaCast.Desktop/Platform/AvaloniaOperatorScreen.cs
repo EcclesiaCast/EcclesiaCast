@@ -13,6 +13,8 @@ public sealed class AvaloniaOperatorScreen : IOperatorScreen
 {
     public Window? Window { get; set; }
 
+    public bool GuardsTheChoice => true;
+
     public bool Holds(DisplayInfo display)
     {
         var screen = Window is { Screens: { } screens } window ? screens.ScreenFromWindow(window) : null;

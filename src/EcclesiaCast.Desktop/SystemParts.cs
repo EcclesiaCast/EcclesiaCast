@@ -12,6 +12,13 @@ public sealed class SystemParts
 {
     public static SystemParts None { get; } = new();
 
+    /// <summary>
+    /// The system's name of the screen at a place (x, y, width, height), the
+    /// one the WPF program remembers. Without it a screen goes by its
+    /// monitor's name.
+    /// </summary>
+    public Func<int, int, int, int, string?>? ScreenName { get; init; }
+
     /// <summary>What starts an update's setup.exe; without it the program does not update itself this way.</summary>
     public Core.Updates.IInstallerLauncher? Installer { get; init; }
 

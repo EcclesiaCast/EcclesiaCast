@@ -91,9 +91,9 @@ public sealed class StageWindowService : IStageWindowService
 
         if (AvaloniaDisplayProvider.Find(display, _screens.GetDisplays()) is not { } same)
         {
-            Log.Warning("Se desconectó la pantalla del escenario ({Display}): se apaga el escenario", display.DeviceName);
+            Log.Warning("Se desconectó la pantalla del escenario ({Display}): se apaga el escenario", display.Name);
             window.Hide();
-            StageScreenLost?.Invoke(this, display.DeviceName);
+            StageScreenLost?.Invoke(this, display.Name);
         }
         else if (same != display)
         {

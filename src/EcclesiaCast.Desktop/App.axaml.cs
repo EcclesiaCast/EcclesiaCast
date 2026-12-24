@@ -91,7 +91,9 @@ public sealed partial class App : Application
         var splash = new SplashWindow();
         splash.Show();
 
-        var screens = new AvaloniaDisplayProvider();
+        var screens = new AvaloniaDisplayProvider(Parts.ScreenName is { } name
+            ? bounds => name(bounds.X, bounds.Y, bounds.Width, bounds.Height)
+            : null);
         screens.Attach(splash);
         var operatorScreen = new AvaloniaOperatorScreen();
         var notices = new AvaloniaNotices();

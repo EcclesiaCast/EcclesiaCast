@@ -24,6 +24,14 @@ internal sealed record ScreenData(string? Name, PixelRect Bounds, double Scaling
 public sealed class AvaloniaDisplayProvider : IScreenList
 {
     private Screens? _screens;
+    private readonly Func<PixelRect, string?>? _systemName;
+
+    /// <param name="systemName">
+    /// The system's own name of the screen at that place (<c>\\.\DISPLAY2</c>
+    /// on Windows, what the WPF program remembers). Without it a screen goes
+    /// by its monitor's name.
+    /// </param>
+    public AvaloniaDisplayProvider(Func<PixelRect, string?>? systemName = null) => _systemName = systemName;
 
     public event EventHandler? Changed;
 
@@ -43,7 +51,9 @@ public sealed class AvaloniaDisplayProvider : IScreenList
     public IReadOnlyList<DisplayInfo> GetDisplays() =>
         _screens is null
             ? []
-            : ToDisplays(_screens.All.Select(s => new ScreenData(s.DisplayName, s.Bounds, s.Scaling, s.IsPrimary)));
+            : ToDisplays(
+                _screens.All.Select(s => new ScreenData(s.DisplayName, s.Bounds, s.Scaling, s.IsPrimary)),
+                _systemName);
 
     private void OnChanged()
     {
@@ -57,7 +67,8 @@ public sealed class AvaloniaDisplayProvider : IScreenList
     /// integrada»); two that share it get «(2)», «(3)» after, so the chosen
     /// screen can be told apart and remembered.
     /// </summary>
-    internal static IReadOnlyList<DisplayInfo> ToDisplays(IEnumerable<ScreenData> screens)
+    internal static IReadOnlyList<DisplayInfo> ToDisplays(IEnumerable<ScreenData> screens,
+        Func<PixelRect, string?>? systemName = null)
     {
         var seen = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var displays = new List<DisplayInfo>();
@@ -69,14 +80,16 @@ public sealed class AvaloniaDisplayProvider : IScreenList
             if (count > 1)
                 name = $"{name} ({count})";
 
+            var system = systemName?.Invoke(screen.Bounds);
             displays.Add(new DisplayInfo(
-                name,
+                system ?? name,
                 screen.Bounds.X,
                 screen.Bounds.Y,
                 screen.Bounds.Width,
                 screen.Bounds.Height,
                 screen.IsPrimary,
-                screen.Scaling > 0 ? screen.Scaling : 1));
+                screen.Scaling > 0 ? screen.Scaling : 1,
+                system is null ? null : name));
         }
 
         return displays;
@@ -86,9 +99,17 @@ public sealed class AvaloniaDisplayProvider : IScreenList
     /// The screen of <paramref name="wanted"/> in a new list: the one with
     /// its name. Null when it is gone. Its size may have changed (the
     /// projector came back in another mode): the window then follows it.
+    /// Windows may give its numbers out again after a cable is pulled, so
+    /// where the monitor's name is known it has to be the same one too.
     /// </summary>
     public static DisplayInfo? Find(DisplayInfo wanted, IReadOnlyList<DisplayInfo> now) =>
-        now.FirstOrDefault(d => string.Equals(d.DeviceName, wanted.DeviceName, StringComparison.OrdinalIgnoreCase));
+        now.FirstOrDefault(d => string.Equals(d.DeviceName, wanted.DeviceName, StringComparison.OrdinalIgnoreCase)
+            && SameMonitor(d, wanted))
+        ?? (wanted.Monitor is null ? null
+            : now.Where(d => SameMonitor(d, wanted) && d.Monitor is not null).Take(2).ToList() is [var moved] ? moved : null);
+
+    private static bool SameMonitor(DisplayInfo a, DisplayInfo b) =>
+        a.Monitor is null || b.Monitor is null || string.Equals(a.Monitor, b.Monitor, StringComparison.OrdinalIgnoreCase);
 
     internal static string Describe(IReadOnlyList<DisplayInfo> displays) =>
         displays.Count == 0

@@ -65,17 +65,50 @@ public sealed partial class MainViewModel
         // The remembered one; else, with a single screen, the window; else the
         // projector. The stream-only entry is only ever picked by hand.
         // (Refreshing the list keeps whatever is chosen, «only the stream» too.)
+        saved = DisplayMemory.Resolve(saved, all);
         var start = FloatingOutput.StartingChoice(all, saved);
-        SelectedDisplay =
+        var chosen =
             Displays.FirstOrDefault(o => o.Info.DeviceName == saved)
             ?? Displays.FirstOrDefault(o => o.Info.DeviceName == start)
             ?? Displays.FirstOrDefault();
+        if (_operatorScreen.GuardsTheChoice && Displays.All(o => o.Info.DeviceName != saved))
+            chosen = AwayFromTheOperator(all, saved, chosen);
+        SelectedDisplay = chosen;
         _refreshingDisplays = false;
 
         // The stage goes anywhere but the congregation's screen.
-        SelectedStageDisplay =
-            StageDisplays.FirstOrDefault(o => o.Info.DeviceName == savedStage)
-            ?? StageDisplays.FirstOrDefault(o => o.Info.DeviceName != SelectedDisplay?.Info.DeviceName);
+        savedStage = DisplayMemory.Resolve(savedStage, all);
+        var stage = StageDisplays.FirstOrDefault(o => o.Info.DeviceName == savedStage);
+        if (stage is null)
+        {
+            var others = StageDisplays.Where(o => o.Info.DeviceName != SelectedDisplay?.Info.DeviceName).ToList();
+            stage = others.FirstOrDefault();
+            if (_operatorScreen.GuardsTheChoice)
+            {
+                var spare = DisplayMemory.Spare(others.Select(o => o.Info), _operatorScreen.Holds);
+                stage = others.FirstOrDefault(o => o.Info == spare) ?? (savedStage is null ? stage : null);
+            }
+        }
+
+        SelectedStageDisplay = stage;
+    }
+
+    /// <summary>
+    /// The output when there is nothing remembered to go by: a screen that is
+    /// not the operator's; else the window; else, only if nothing was ever
+    /// chosen, the usual one. With a screen remembered and missing and only the
+    /// operator's left, none: the operator picks it.
+    /// </summary>
+    private DisplayOption? AwayFromTheOperator(IReadOnlyList<DisplayInfo> all, string? saved, DisplayOption? usual)
+    {
+        // With a single screen the window already goes first.
+        if (usual is null || usual.Floating || !_operatorScreen.Holds(usual.Info))
+            return usual;
+
+        if (DisplayMemory.Spare(all, _operatorScreen.Holds) is { } spare)
+            return Displays.First(o => o.Info == spare);
+
+        return Displays.FirstOrDefault(o => o.Floating) ?? (saved is null ? usual : null);
     }
 
     // ── Temas ────────────────────────────────────────────────────

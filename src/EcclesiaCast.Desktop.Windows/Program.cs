@@ -21,6 +21,7 @@ internal static class Program
     private static SystemParts Parts() =>
         new()
         {
+            ScreenName = WindowsScreenNames.At,
             Web = new WebView2Factory(DesktopPlatform.SystemPaths.DataFolder),
             Documents = new WindowsPdfRenderer(),
             Decks = new PowerPointConverter(),

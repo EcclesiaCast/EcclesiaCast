@@ -1,4 +1,5 @@
 using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Data.Persistence;
@@ -58,7 +59,8 @@ public sealed class ViewModelWorld : IDisposable
     /// <summary>Call after putting in the songs, Bibles and settings the test needs: the view model reads them when it is built.</summary>
     public MainViewModel Build(
         IPlatformInfo? platformInfo = null, ITextPrompt? textPrompt = null, IYouTubeDownloadDialog? youTubeDownload = null,
-        ICountdownDialog? countdownDialog = null)
+        ICountdownDialog? countdownDialog = null, IDisplayProvider? displayProvider = null,
+        IOperatorScreen? operatorScreen = null)
     {
         var paths = new TempPaths(_root);
 
@@ -74,7 +76,7 @@ public sealed class ViewModelWorld : IDisposable
         var prompt = textPrompt ?? Stub.Of<ITextPrompt>();
 
         return new MainViewModel(
-            displayProvider: new TwoScreens(),
+            displayProvider: displayProvider ?? new TwoScreens(),
             projection: Stub.Of<IProjectionWindowService>(),
             settings: Settings,
             presentation: presentation,
@@ -115,7 +117,7 @@ public sealed class ViewModelWorld : IDisposable
             video: Stub.Of<IVideoEngine>(),
             lightCopy: Stub.Of<ILightCopyDialog>(),
             installer: Stub.Of<IInstallerSettings>(),
-            operatorScreen: Stub.Of<IOperatorScreen>(),
+            operatorScreen: operatorScreen ?? Stub.Of<IOperatorScreen>(),
             broadcastDialog: Stub.Of<IBroadcastDialog>(),
             remoteDialog: Stub.Of<IRemoteControlDialog>(),
             trashDialog: Stub.Of<ITrashDialog>(),

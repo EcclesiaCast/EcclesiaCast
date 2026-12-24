@@ -9,6 +9,11 @@ namespace EcclesiaCast.Core.Displays;
 /// Retina screen. A window is sized in points, so it is the size in pixels
 /// over this. Windows (WPF) leaves it at 1: its windows are placed in pixels.
 /// </param>
+/// <param name="Monitor">
+/// What the monitor calls itself, when <paramref name="DeviceName"/> is the
+/// system's name of the screen (the Avalonia program on Windows). Null
+/// elsewhere: there the two are the same.
+/// </param>
 public sealed record DisplayInfo(
     string DeviceName,
     int X,
@@ -16,4 +21,9 @@ public sealed record DisplayInfo(
     int Width,
     int Height,
     bool IsPrimary,
-    double Scale = 1);
+    double Scale = 1,
+    string? Monitor = null)
+{
+    /// <summary>The name to say to people.</summary>
+    public string Name => Monitor ?? DeviceName;
+}

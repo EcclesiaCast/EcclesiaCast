@@ -50,6 +50,27 @@ public sealed class DisplayProviderTests
     }
 
     [Fact]
+    public void Where_the_system_names_the_screens_that_is_the_name_and_the_monitors_is_kept()
+    {
+        var displays = AvaloniaDisplayProvider.ToDisplays(
+            [new ScreenData("EPSON PJ", new PixelRect(1920, 0, 1920, 1080), 1, false)],
+            _ => @"\\.\DISPLAY2");
+
+        Assert.Equal((@"\\.\DISPLAY2", "EPSON PJ"), (displays[0].DeviceName, displays[0].Name));
+    }
+
+    [Fact]
+    public void A_name_given_to_another_monitor_is_not_followed()
+    {
+        var projector = new DisplayInfo(@"\\.\DISPLAY3", 3840, 0, 1920, 1080, false, Monitor: "EPSON PJ");
+        var other = new DisplayInfo(@"\\.\DISPLAY3", 3840, 0, 1920, 1080, false, Monitor: "Samsung");
+        var renumbered = projector with { DeviceName = @"\\.\DISPLAY2" };
+
+        Assert.Null(AvaloniaDisplayProvider.Find(projector, [other]));
+        Assert.Equal(renumbered, AvaloniaDisplayProvider.Find(projector, [other, renumbered]));
+    }
+
+    [Fact]
     public void Without_a_window_there_are_no_screens_yet()
     {
         Assert.Empty(new AvaloniaDisplayProvider().GetDisplays());

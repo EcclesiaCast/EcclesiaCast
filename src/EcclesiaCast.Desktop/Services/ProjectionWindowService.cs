@@ -158,10 +158,10 @@ public sealed class ProjectionWindowService : IProjectionWindowService
         var now = _screens.GetDisplays();
         if (AvaloniaDisplayProvider.Find(display, now) is not { } same)
         {
-            Log.Warning("Se desconectó la pantalla de la salida ({Display}): se apaga la salida", display.DeviceName);
+            Log.Warning("Se desconectó la pantalla de la salida ({Display}): se apaga la salida", display.Name);
             window.PauseForHiddenOutput();
             window.HideNow();
-            OutputScreenLost?.Invoke(this, display.DeviceName);
+            OutputScreenLost?.Invoke(this, display.Name);
             return;
         }
 
