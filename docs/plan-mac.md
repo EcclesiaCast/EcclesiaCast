@@ -1872,8 +1872,9 @@ el brillo de su fondo, `SlideCardBrightness`) y el marco y relleno de las cajas 
   tanda (y de la 28k) fue otra cosa, probablemente el banco sacado antes del último commit.
 - **Corrida colgada.** No hay esperas sin tope: los bucles de las pruebas tienen límite de tiempo o
   de vueltas, y todo `ManualTweenClock` (el reloj de `Tweens`) va con `using`, así que el reloj
-  vuelve siempre. (La causa se encontró en la revisión de la 28v: memoria.) Lo único que puede quedar esperando para siempre es `Modal.Run`, si una prueba
-  abre una ventana de diálogo que nadie cierra. Ahora `Desktop.Tests` corre con
+  vuelve siempre. (La causa se encontró en la revisión de la 28v: era la memoria.) Lo único que puede
+  quedar esperando para siempre es `Modal.Run`, si una prueba abre una ventana de diálogo que nadie
+  cierra. Ahora `Desktop.Tests` corre con
   `desktop.runsettings`: una prueba que pasa de 10 minutos corta la corrida y el colector «blame»
   escribe cuál era (en la salida y en `artifacts/TestResults/desktop/…/Sequence_*.xml`). Probado con
   una prueba trampa (un diálogo sin cerrar, límite de 30 s): cortó y la nombró. **Ojo:** el corte
