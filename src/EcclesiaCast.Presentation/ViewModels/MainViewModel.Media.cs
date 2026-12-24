@@ -110,10 +110,16 @@ public sealed partial class MainViewModel
     [ObservableProperty]
     private string _mediaEmptyHint = PlainEmptyHint;
 
-    private void UpdateMediaEmptyHint() =>
+    private void UpdateMediaEmptyHint()
+    {
         MediaEmptyHint = SlideshowMediaTabs.Contains(SelectedMediaTab ?? string.Empty)
             ? Textos.Medios_Carrusel_Vacio
             : PlainEmptyHint;
+        OnPropertyChanged(nameof(MediaEmptyIsCarousel));
+    }
+
+    /// <summary>True when what an empty tab says is the carrusel's explanation.</summary>
+    public bool MediaEmptyIsCarousel => MediaEmptyHint != PlainEmptyHint;
 
     /// <summary>True when everything in the tab goes on top of everything.</summary>
     public bool IsOnTopMediaTab(string? tab) =>

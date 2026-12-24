@@ -152,6 +152,37 @@ public static class Pictures
         }
     }
 
+    /// <summary>How many pictures read ahead are held: the cache alone keeps them only while somebody draws them.</summary>
+    private const int HeldAhead = 8;
+
+    private static readonly LinkedList<Bitmap> Ahead = new();
+
+    /// <summary>
+    /// Reads a picture ahead of time, in the background, because the operator is
+    /// about to project it (WPF's <c>ImageLoadCache.PrefetchAsync</c>). Does
+    /// nothing for what is not a local image.
+    /// </summary>
+    public static Task PrefetchAsync(MediaItem media)
+    {
+        if (media.Type != MediaType.Image || string.IsNullOrWhiteSpace(media.Path) || IsRemote(media.Path))
+            return Task.CompletedTask;
+
+        var path = media.Path;
+        return Task.Run(() =>
+        {
+            if (Load(path, DecodeWidthFor(media)) is not { } bitmap)
+                return;
+
+            lock (Sync)
+            {
+                Ahead.Remove(bitmap);
+                Ahead.AddFirst(bitmap);
+                while (Ahead.Count > HeldAhead)
+                    Ahead.RemoveLast();
+            }
+        });
+    }
+
     private static void Prune()
     {
         foreach (var dead in Cache.Where(pair => !pair.Value.TryGetTarget(out _)).Select(pair => pair.Key).ToList())

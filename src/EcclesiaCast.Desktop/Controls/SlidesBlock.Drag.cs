@@ -105,7 +105,7 @@ public sealed partial class SlidesBlock
         }
     }
 
-    private static RenderTargetBitmap? PictureOf(Control card)
+    internal static RenderTargetBitmap? PictureOf(Control card)
     {
         var scale = TopLevel.GetTopLevel(card)?.RenderScaling ?? 1;
         var size = new PixelSize(

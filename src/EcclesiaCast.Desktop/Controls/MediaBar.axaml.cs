@@ -111,6 +111,8 @@ public sealed partial class MediaBar : UserControl
             return;
 
         PaintCard(card, media);
+        card.PointerEntered -= OnCardEntered;
+        card.PointerEntered += OnCardEntered;
         // The few media that fill the screen around themselves: the fill
         // picture, as WPF's MediaCard_Loaded.
         if (_vm is not null && media.FillMediaId is int fillId
@@ -129,6 +131,26 @@ public sealed partial class MediaBar : UserControl
     }
 
     // ── El mouse ─────────────────────────────────────────────────
+
+    /// <summary>For the tests: the picture being read ahead, if any.</summary>
+    internal Task ReadingAhead { get; private set; } = Task.CompletedTask;
+
+    /// <summary>
+    /// The mouse stayed on a card: its picture is read ahead, so projecting it
+    /// does not wait for the file (WPF's MediaCard_MouseEnter).
+    /// </summary>
+    private void OnCardEntered(object? sender, PointerEventArgs e)
+    {
+        if (sender is Button { DataContext: MediaItem media } card)
+            ReadingAhead = ReadAheadAsync(card, media);
+    }
+
+    private static async Task ReadAheadAsync(Button card, MediaItem media)
+    {
+        await Task.Delay(150);
+        if (card.IsPointerOver)
+            await Services.Pictures.PrefetchAsync(media);
+    }
 
     private void OnCardPressed(object? sender, PointerPressedEventArgs e)
     {

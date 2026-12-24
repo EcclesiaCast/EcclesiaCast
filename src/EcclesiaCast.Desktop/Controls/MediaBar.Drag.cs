@@ -43,6 +43,90 @@ public sealed partial class MediaBar
         MediaTabsList.AddHandler(DragDrop.DragOverEvent, OnTabDragOver);
         MediaTabsList.AddHandler(DragDrop.DragLeaveEvent, OnTabDragLeave);
         MediaTabsList.AddHandler(DragDrop.DropEvent, OnTabDrop);
+
+        MediaScroll.AddHandler(DragDrop.DragOverEvent, OnReorderDragOver);
+        MediaScroll.AddHandler(DragDrop.DragLeaveEvent, (_, _) => ShowCarried(null, null));
+        MediaScroll.AddHandler(DragDrop.DropEvent, OnReorderDrop);
+    }
+
+    // ── Cambiar el orden arrastrando ─────────────────────────────
+
+    /// <summary>
+    /// The cards being dragged when they all belong to the tab that is open:
+    /// only then can they be dropped in another place of the bar. Anything else
+    /// (files among them) is left to whoever is around the bar.
+    /// </summary>
+    private IReadOnlyList<MediaItem>? ReorderDrag(DragEventArgs e) =>
+        _vm is { } vm
+        && e.DataTransfer.TryGetValue(PlaylistDrag.Media) is { Count: > 0 } media
+        && media.All(m => string.Equals(m.Category, vm.SelectedMediaTab, StringComparison.OrdinalIgnoreCase))
+            ? media
+            : null;
+
+    private void OnReorderDragOver(object? sender, DragEventArgs e)
+    {
+        if (ReorderDrag(e) is null)
+        {
+            ShowCarried(null, null);
+            return;
+        }
+
+        e.Handled = true;
+        e.DragEffects = DragDropEffects.Move;
+        var pointer = e.GetPosition(MediaScroll);
+        ShowCarried(pointer, DropGap(e)?.Bar);
+
+        // Near the top or bottom edge the bar scrolls, so a card can be carried
+        // to a place that is not in sight.
+        var scroll = SlideGestures.EdgeScroll(pointer.Y, MediaScroll.Bounds.Height, edge: 28, step: 10);
+        if (scroll != 0)
+            MediaScroll.Offset = MediaScroll.Offset.WithY(Math.Max(0, MediaScroll.Offset.Y + scroll));
+    }
+
+    private void OnReorderDrop(object? sender, DragEventArgs e)
+    {
+        ShowCarried(null, null);
+        if (ReorderDrag(e) is not { } media)
+            return;
+
+        e.Handled = true;
+        if (DropGap(e) is { } gap)
+            _vm!.MoveMediaWithinTab(media, gap.Index);
+    }
+
+    /// <summary>The gap the dragged cards would fall into and the bar that marks it, in the scroll's place.</summary>
+    private (int Index, SlideBox Bar)? DropGap(DragEventArgs e)
+    {
+        var hovered = (e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Control>()
+            .FirstOrDefault(c => MediaCards.IndexFromContainer(c) >= 0);
+        return SlideGestures.DropGap(
+            MediaCards.ItemCount,
+            hovered is null ? null : MediaCards.IndexFromContainer(hovered),
+            e.GetPosition(MediaScroll).X,
+            index => MediaCards.ContainerFromIndex(index) is { } container
+                && container.TranslatePoint(default, MediaScroll) is { } corner
+                    ? new SlideBox(corner.X, corner.Y, container.Bounds.Width, container.Bounds.Height)
+                    : null);
+    }
+
+    /// <summary>The copy of the card under the pointer and the bar in the gap; each goes away with null.</summary>
+    private void ShowCarried(Point? pointer, SlideBox? bar)
+    {
+        MediaGhost.IsVisible = pointer is not null && MediaGhost.Source is not null;
+        if (pointer is { } at)
+        {
+            Canvas.SetLeft(MediaGhost, at.X + 8);
+            Canvas.SetTop(MediaGhost, at.Y + 8);
+        }
+
+        MediaDropBar.IsVisible = bar is not null;
+        if (bar is { } box)
+        {
+            Canvas.SetLeft(MediaDropBar, box.Left);
+            Canvas.SetTop(MediaDropBar, box.Top);
+            MediaDropBar.Width = box.Width;
+            MediaDropBar.Height = box.Height;
+        }
     }
 
     // ── El rectángulo de selección ───────────────────────────────
@@ -159,6 +243,15 @@ public sealed partial class MediaBar
         _dragFrom = null;
         // Letting go must not project the card: it was a drag, not a click.
         e.Pointer.Capture(null);
+        // A picture of the card taken before it fades out in its place.
+        var card = Cards().FirstOrDefault(c => c.Media.Id == from.Media.Id).Card;
+        if (card is not null)
+        {
+            MediaGhost.Source = SlidesBlock.PictureOf(card);
+            MediaGhost.Width = card.Bounds.Width * 0.8;
+            MediaGhost.Height = card.Bounds.Height * 0.8;
+            card.Opacity = SlideGestures.CarriedCardOpacity;
+        }
         try
         {
             var carried = PlaylistDrag.Carrying(PlaylistDrag.Media, vm.MediaTargets(from.Media));
@@ -166,6 +259,10 @@ public sealed partial class MediaBar
         }
         finally
         {
+            if (card is not null)
+                card.Opacity = 1;
+            ShowCarried(null, null);
+            MediaGhost.Source = null;
             ClearTabHighlights();
             DragEnded?.Invoke(this, EventArgs.Empty);
         }

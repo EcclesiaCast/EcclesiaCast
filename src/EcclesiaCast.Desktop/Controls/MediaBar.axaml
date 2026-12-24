@@ -313,19 +313,26 @@
             <!-- El 📥 dibujado, como en el botón. En una fila y no dentro del
                  texto: un dibujo metido en un TextBlock rompe el dibujado de
                  Avalonia («Visual was invalidated during the render pass»). -->
-            <StackPanel Name="MediaEmptyText" Orientation="Horizontal" Margin="16,0,16,8"
-                        HorizontalAlignment="Center" VerticalAlignment="Center"
-                        IsVisible="{Binding !MediaItems.Count}">
-                <TextBlock Theme="{StaticResource PlaceholderText}" FontSize="11" Margin="0"
-                           Text="Agregá imágenes o videos con "/>
-                <PathIcon Data="{StaticResource TraySign}" Width="10" Height="10"
-                          Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
-                <TextBlock Theme="{StaticResource PlaceholderText}" FontSize="11" Margin="0"
-                           Text=" y aplicalos con un clic."/>
-            </StackPanel>
+            <Panel IsVisible="{Binding !MediaItems.Count}">
+                <StackPanel Name="MediaEmptyText" Orientation="Horizontal" Margin="16,0,16,8"
+                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                            IsVisible="{Binding !MediaEmptyIsCarousel}">
+                    <TextBlock Theme="{StaticResource PlaceholderText}" FontSize="11" Margin="0"
+                               Text="Agregá imágenes o videos con "/>
+                    <PathIcon Data="{StaticResource TraySign}" Width="10" Height="10"
+                              Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Theme="{StaticResource PlaceholderText}" FontSize="11" Margin="0"
+                               Text=" y aplicalos con un clic."/>
+                </StackPanel>
+                <!-- Un carrusel vacío explica cómo arranca, como en WPF -->
+                <TextBlock Name="MediaEmptyCarousel" Theme="{StaticResource PlaceholderText}" FontSize="11"
+                           Margin="16,0,16,8" TextWrapping="Wrap" TextAlignment="Center"
+                           VerticalAlignment="Center"
+                           Text="{Binding MediaEmptyHint}" IsVisible="{Binding MediaEmptyIsCarousel}"/>
+            </Panel>
             <!-- Fondo transparente: así el espacio vacío recibe el clic y se puede
                  arrastrar un rectángulo para elegir varias tarjetas -->
-            <ScrollViewer Name="MediaScroll" Background="Transparent" Focusable="True"
+            <ScrollViewer Name="MediaScroll" Background="Transparent" Focusable="True" DragDrop.AllowDrop="True"
                           HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <ItemsControl Name="MediaCards" ItemsSource="{Binding MediaItems}" Margin="0,0,0,6">
                     <ItemsControl.ItemsPanel>
@@ -396,6 +403,9 @@
             <Canvas IsHitTestVisible="False" ClipToBounds="True">
                 <Border Name="MediaBand" IsVisible="False"
                         Background="#332F63C9" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1"/>
+                <!-- Al cambiar el orden: la tarjeta que sigue al mouse y la barra donde va a caer -->
+                <Border Name="MediaDropBar" IsVisible="False" CornerRadius="2" Background="{StaticResource AccentBrush}"/>
+                <Image Name="MediaGhost" IsVisible="False" Opacity="0.85" Stretch="Fill"/>
             </Canvas>
         </Panel>
     </DockPanel>

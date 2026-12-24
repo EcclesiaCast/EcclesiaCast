@@ -104,6 +104,32 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
+    public void A_card_dragged_within_its_tab_changes_the_order_without_being_projected()
+    {
+        using var open = WithMediaBar();
+        // Only the dragged card: a picked one would take the others with it.
+        open.Vm.ClearMediaSelection();
+        var names = open.Vm.MediaItems.Where(m => m.Category == MainWindowSamples.BackgroundsTab)
+            .Select(m => m.Name).ToList();
+        var card = MediaCardOf(open, names[^1]);
+        var from = Middle(open, card);
+        // The left half of the first card: before it.
+        var first = MediaCardOf(open, names[0]);
+        var to = first.TranslatePoint(new Point(4, first.Bounds.Height / 2), open.Window)!.Value;
+        var bar = InBar<Border>(open, "MediaDropBar");
+
+        Drag(open, from, to);
+        Assert.True(bar.IsVisible, "No se ve la barra que marca dónde cae.");
+        Assert.True(InBar<Image>(open, "MediaGhost").IsVisible, "La tarjeta no sigue al mouse.");
+        LetGo(open, to);
+
+        Assert.Equal([names[^1], .. names[..^1]], open.Vm.MediaItems
+            .Where(m => m.Category == MainWindowSamples.BackgroundsTab).Select(m => m.Name));
+        Assert.Equal("Olas", open.Vm.Projection.Background?.Name);
+        Assert.False(bar.IsVisible);
+    }
+
+    [AvaloniaFact]
     public void A_card_that_is_not_picked_dragged_to_the_playlist_goes_alone_where_it_falls()
     {
         using var open = WithMediaBar();
