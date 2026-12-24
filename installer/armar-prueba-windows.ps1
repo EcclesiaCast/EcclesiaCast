@@ -19,8 +19,9 @@ $repo = Split-Path -Parent $PSScriptRoot
 if ($CarpetaDeDatos -notmatch '\AEcclesiaCast-[A-Za-z0-9_-]+\z') {
     throw "La carpeta de datos tiene que llamarse EcclesiaCast-Algo (llego: '$CarpetaDeDatos')."
 }
-if ($Nombre.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -ge 0) {
-    throw "El nombre '$Nombre' no sirve para un archivo."
+# It also names the folder inside the .zip: «..» would publish outside the work folder.
+if ($Nombre -notmatch '\A[A-Za-z0-9][A-Za-z0-9._-]*(?<!\.)\z') {
+    throw "El nombre '$Nombre' no sirve: usa letras, numeros, puntos y guiones."
 }
 if (-not $Version) {
     $found = Select-String -Path (Join-Path $repo 'CHANGELOG.md') -Pattern '^## \[(\d+\.\d+\.\d+[^\]]*)\]' |
@@ -43,7 +44,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'dotnet publish fallo.' }
 
     # Desktop's own executable comes along with the reference: it is not the Windows program.
-    foreach ($extra in 'EcclesiaCast.Desktop.exe', 'EcclesiaCast.Desktop.runtimeconfig.json') {
+    foreach ($extra in 'EcclesiaCast.Desktop.exe', 'EcclesiaCast.Desktop.runtimeconfig.json',
+        'EcclesiaCast.Desktop.deps.json', 'Microsoft.Web.WebView2.Core.xml') {
         $path = Join-Path $app $extra
         if (Test-Path $path) { Remove-Item $path }
     }
@@ -58,7 +60,13 @@ try {
     [IO.File]::WriteAllText((Join-Path $app 'LEEME.txt'), $leeme.Replace('@CARPETA@', $CarpetaDeDatos),
         (New-Object Text.UTF8Encoding($true)))
 
-    Compress-Archive -Path $app -DestinationPath $zip
+    # Our own symbols are for whoever writes the program.
+    Get-ChildItem $app -Filter '*.pdb' -Recurse | Remove-Item
+
+    # Made apart and moved when it is whole: half a .zip never stays where it was asked for.
+    $made = Join-Path $work 'armado.zip'
+    Compress-Archive -Path $app -DestinationPath $made
+    Move-Item $made $zip
     $mb = [math]::Round((Get-Item $zip).Length / 1MB)
     Write-Host "Listo: $zip ($mb MB), version $Version, datos en %APPDATA%\$CarpetaDeDatos"
 }

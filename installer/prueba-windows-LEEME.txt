@@ -1,21 +1,35 @@
 EcclesiaCast - edición de prueba para Windows (la interfaz nueva)
 
+Es para probar y contar qué ves raro. Para los cultos seguí usando tu EcclesiaCast de siempre:
+esta prueba no lo reemplaza ni lo modifica, y pueden estar los dos abiertos a la vez.
+
 Cómo se usa
-  1. Descomprimí TODO el .zip en una carpeta (no lo abras desde adentro del .zip).
-  2. Abrí EcclesiaCast.Desktop.Windows.exe. El título de la ventana dice «edición de prueba».
+  1. Clic derecho en el .zip, «Extraer todo...», y elegí una carpeta tuya (por ejemplo, Documentos).
+     No la abras desde adentro del .zip ni saques un archivo suelto: van todos juntos.
+  2. Entrá a la carpeta y abrí EcclesiaCast.Desktop.Windows.exe
+  3. Si Windows avisa «Windows protegió su PC», tocá «Más información» y «Ejecutar de todas formas».
+     Sale porque el programa no tiene firma digital.
+  4. Fijate en el título de la ventana: tiene que decir «edición de prueba». Si no lo dice, cerrala.
 
 No toca tu biblioteca
-  Todo lo que guarda (biblioteca, ajustes, registro, copias, navegador, descargas) va a
-  una carpeta aparte: %APPDATA%\@CARPETA@
-  El archivo EcclesiaCast-edicion-de-prueba.txt es el que lo decide: no lo borres ni lo cambies.
-  Si esa carpeta no se puede usar, el programa lo avisa y no abre.
+  Empieza vacía. Todo lo que guarda (canciones, ajustes, copias, descargas, programas para YouTube)
+  va a una carpeta suya: %APPDATA%\@CARPETA@
+  Para verla, pegá esa línea en la barra de direcciones del Explorador de archivos.
+  No borres ni cambies el archivo EcclesiaCast-edicion-de-prueba.txt: es el que le dice qué carpeta usar.
+  Si no puede usar esa carpeta, lo avisa y no abre.
+  Lo único que lee de tu EcclesiaCast es el archivo del reconocimiento de voz, si ya lo bajaste
+  (para no bajarlo dos veces). No lo cambia ni lo borra.
 
-  No busca actualizaciones.
+Para probar con tus canciones
+  En tu EcclesiaCast de siempre guardá una copia de la biblioteca y restaurala en la prueba.
+  Lo que cambies o borres en la prueba queda en la prueba.
 
-Lo que comparte con el EcclesiaCast que usás
-  Los programas auxiliares de YouTube (%APPDATA%\EcclesiaCast\tools) y los modelos del
-  reconocimiento de voz (%LOCALAPPDATA%\EcclesiaCast\modelos).
-  Los dos programas pueden estar abiertos a la vez: el control remoto y las salidas de
-  OBS de la prueba usan otro puerto.
+Bueno saber
+  - No busca actualizaciones.
+  - El control desde el celular y las salidas para OBS o vMix usan otra dirección que las de
+    siempre: copiala desde la prueba.
 
-Para empezar de cero, cerrá la prueba y borrá la carpeta %APPDATA%\@CARPETA@.
+Para terminar
+  Cerrá la prueba y borrá sólo su carpeta (la que tiene este archivo adentro). Para borrar también lo que guardó,
+  borrá %APPDATA%\@CARPETA@ (fijate bien en el nombre: la que se llama EcclesiaCast, sin nada más,
+  es la de verdad).
