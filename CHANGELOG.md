@@ -16,6 +16,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   sea la de siempre), y tiene el ícono y la versión del programa.
 - Edición de prueba de la interfaz nueva para Windows: se arma en un `.zip`, guarda todo en una
   carpeta aparte (no toca tu biblioteca), lo dice en el título y no busca actualizaciones.
+- En la interfaz nueva: Ctrl+, abre Ajustes, Esc cierra «Actualizar», el botón de salida dice «Esc»
+  (alcanza con una vez), «Líneas por diapositiva» no aparece con un sermón, abre con el tamaño de
+  ventana guardado por la de siempre y la Ayuda de Windows ya no muestra «Qué falta en Mac».
 - En las dos interfaces, si PowerPoint se queda trabado con una presentación, las siguientes avisan en
   vez de esperar para siempre; tu PowerPoint abierto no se cierra aunque esté ocupado; y si un PDF o
   una presentación falla a la mitad, no queda nada a medio hacer ocupando lugar.
