@@ -43,7 +43,7 @@
                     Padding="18,8" Margin="8,0,0,0" IsDefault="True" Click="Main_Click"/>
             <Button Name="SecondButton" DockPanel.Dock="Right" Content="{t:T Actualizar.MasTarde}"
                     Theme="{StaticResource DarkButton}"
-                    Padding="18,8" Click="Second_Click"/>
+                    Padding="18,8" IsCancel="True" Click="Second_Click"/>
         </DockPanel>
     </StackPanel>
 </Window>

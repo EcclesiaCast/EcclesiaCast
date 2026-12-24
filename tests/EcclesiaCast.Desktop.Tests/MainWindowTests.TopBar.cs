@@ -70,7 +70,7 @@ public sealed partial class MainWindowTests
         // The sample projects its first slide.
         Assert.True(open.Vm.IsProjecting);
         Assert.Equal("Apagar salida", text.Text);
-        Assert.Equal("Esc ×2", ShortcutHint.GetText(goLive));
+        Assert.Equal("Esc", ShortcutHint.GetText(goLive));
 
         open.Vm.ToggleOutputCommand.Execute(null);
         Dispatcher.UIThread.RunJobs();

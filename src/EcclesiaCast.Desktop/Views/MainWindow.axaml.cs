@@ -155,7 +155,11 @@ public sealed partial class MainWindow : Window
         Add(Key.Z, vm.UndoSongChangeCommand);
         Add(Key.Y, vm.RedoSongChangeCommand);
         if (!CommandKey.IsMac)
+        {
+            // On a Mac the native menu has its own ⌘, gesture.
+            Add(Key.OemComma, new CommunityToolkit.Mvvm.Input.RelayCommand(() => _dialogs?.ShowSettings()));
             return;
+        }
 
         // Only on a Mac. Redo there is ⇧⌘Z (⌘Y keeps working too). And without
         // fn, F1 to F4 are the screen's brightness and Mission Control, so the

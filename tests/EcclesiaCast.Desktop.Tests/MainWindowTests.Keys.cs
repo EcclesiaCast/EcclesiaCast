@@ -60,7 +60,8 @@ public sealed partial class MainWindowTests
         // A new view model brings its own commands, and the old ones go away.
         open.Window.DataContext = open.Sample.Build();
         Dispatcher.UIThread.RunJobs();
-        Assert.Equal(4, bindings.Count(b => b.Gesture.KeyModifiers == KeyModifiers.Control));
+        // Those four and Ctrl+, (the settings; on a Mac the native menu brings it).
+        Assert.Equal(OperatingSystem.IsMacOS() ? 4 : 5, bindings.Count(b => b.Gesture.KeyModifiers == KeyModifiers.Control));
         Assert.Same(((Presentation.ViewModels.MainViewModel)open.Window.DataContext!).SearchEverythingCommand, For(Key.K));
     }
 

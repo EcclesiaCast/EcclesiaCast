@@ -207,7 +207,7 @@
                 <!-- Sólo con una canción en la grilla: cuántas líneas lleva cada diapositiva -->
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0"
                             Background="Transparent"
-                            IsVisible="{Binding IsSongOpen}"
+                            IsVisible="{Binding ShowSongLines}"
                             ToolTip.Tip="Cuántas líneas como máximo muestra cada diapositiva. Un párrafo largo se parte en varias; la canción guardada no cambia.">
                     <TextBlock Text="Líneas por diapositiva:" FontSize="11" Foreground="{StaticResource MutedBrush}"
                                VerticalAlignment="Center" Margin="0,0,6,0"/>

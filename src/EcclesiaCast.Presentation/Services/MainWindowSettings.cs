@@ -76,7 +76,7 @@ public sealed class MainWindowSettings(ISettingsStore settings)
     /// <summary>The window as it was closed last time; null when nothing usable was saved.</summary>
     public WindowBounds? ReadWindow()
     {
-        if (settings.Get(WindowKey)?.Split(';') is [var w, var h, var state]
+        if (settings.Get(WindowKey)?.Split(';') is [var w, var h, var state, ..]
             && double.TryParse(w, out var width) && double.TryParse(h, out var height))
             return new WindowBounds(width, height, state == "max");
 
