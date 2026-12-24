@@ -103,18 +103,33 @@ public static partial class TestEdition
 
 /// <summary>
 /// The folders of a test edition: those of the system, but with what a
-/// download would leave in the person's Videos and Music, and the cache of
-/// sounds, inside the test folder. The helper programs and the speech models
-/// stay shared, as in every copy of the program.
+/// download would leave in the person's Videos and Music, the cache of sounds
+/// and the helper programs (yt-dlp updates itself in place) inside the test
+/// folder. Of the church's program it only reads the speech model, if it is there.
 /// </summary>
 internal sealed class TestEditionPaths(IPlatformPaths system, string dataFolder) : IPlatformPaths
 {
+    /// <summary>The file of <c>SpeechEar.ModelPath</c>, which this project does not see (a test compares them).</summary>
+    internal const string SpeechModel = "ggml-large-v3-turbo-q5_0.bin";
+
+    private string OwnModels => Path.Combine(dataFolder, "modelos");
+
     public string DataFolder => dataFolder;
     public string DownloadsFolder => Path.Combine(dataFolder, "descargas");
     public string MusicFolder => Path.Combine(dataFolder, "musica");
     public string AudioCacheFolder => Path.Combine(dataFolder, "audio-youtube");
-    public string ToolsFolder => system.ToolsFolder;
-    public string ModelsFolder => system.ModelsFolder;
+    public string ToolsFolder => Path.Combine(dataFolder, "tools");
+
+    /// <summary>
+    /// The church's, only while its model is whole there (half a gigabyte not
+    /// brought twice): nothing is downloaded over it. Otherwise its own, and
+    /// for good once it exists, so a download never ends in the other one.
+    /// </summary>
+    public string ModelsFolder =>
+        !Directory.Exists(OwnModels) && File.Exists(Path.Combine(system.ModelsFolder, SpeechModel))
+            ? system.ModelsFolder
+            : OwnModels;
+
     public string LightCopiesFolder => Path.Combine(dataFolder, "copias-livianas");
     public string BundledFolder => system.BundledFolder;
     public string SoftouchFolder => system.SoftouchFolder;

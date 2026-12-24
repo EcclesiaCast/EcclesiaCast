@@ -1,4 +1,5 @@
 using EcclesiaCast.Desktop.Services;
+using EcclesiaCast.Presentation.Platform;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -92,17 +93,53 @@ public sealed class TestEditionTests : IDisposable
     }
 
     [Fact]
-    public void Downloads_and_caches_stay_in_the_test_folder_and_the_helpers_are_shared()
+    public void Everything_it_writes_stays_in_the_test_folder_helpers_included()
     {
-        var system = new EcclesiaCast.Platform.Mac.MacPlatformPaths();
         var test = Path.Combine(_appData, TestEdition.DefaultName);
 
-        var paths = new TestEditionPaths(system, test);
+        var paths = new TestEditionPaths(new ChurchPaths(Path.Combine(_appData, "EcclesiaCast")), test);
 
         Assert.All(
-            new[] { paths.DataFolder, paths.DownloadsFolder, paths.MusicFolder, paths.AudioCacheFolder, paths.LightCopiesFolder },
+            new[]
+            {
+                paths.DataFolder, paths.DownloadsFolder, paths.MusicFolder, paths.AudioCacheFolder,
+                paths.LightCopiesFolder, paths.ToolsFolder, paths.ModelsFolder,
+            },
             folder => Assert.StartsWith(test, folder, StringComparison.Ordinal));
-        Assert.Equal(system.ToolsFolder, paths.ToolsFolder);
-        Assert.Equal(system.ModelsFolder, paths.ModelsFolder);
+    }
+
+    [Fact]
+    public void The_speech_model_of_the_church_is_only_read_and_never_downloaded_over()
+    {
+        var church = new ChurchPaths(Path.Combine(_appData, "EcclesiaCast"));
+        var test = Path.Combine(_appData, TestEdition.DefaultName);
+        var paths = new TestEditionPaths(church, test);
+        Directory.CreateDirectory(church.ModelsFolder);
+
+        // Half a download of the other program is not a model to share.
+        File.WriteAllText(Path.Combine(church.ModelsFolder, TestEditionPaths.SpeechModel + ".part"), "x");
+        Assert.StartsWith(test, paths.ModelsFolder, StringComparison.Ordinal);
+
+        File.WriteAllText(Path.Combine(church.ModelsFolder, TestEditionPaths.SpeechModel), "x");
+        Assert.Equal(church.ModelsFolder, paths.ModelsFolder);
+
+        // Its own download began: it ends in its own folder too.
+        Directory.CreateDirectory(Path.Combine(test, "modelos"));
+        Assert.StartsWith(test, paths.ModelsFolder, StringComparison.Ordinal);
+    }
+
+    /// <summary>The folders of the installed program, somewhere temporary.</summary>
+    private sealed class ChurchPaths(string root) : IPlatformPaths
+    {
+        public string DataFolder => root;
+        public string DownloadsFolder => Path.Combine(root, "Videos");
+        public string MusicFolder => Path.Combine(root, "Music");
+        public string AudioCacheFolder => Path.Combine(root, "audio-youtube");
+        public string ToolsFolder => Path.Combine(root, "tools");
+        public string ModelsFolder => Path.Combine(root, "modelos");
+        public string LightCopiesFolder => Path.Combine(root, "copias-livianas");
+        public string BundledFolder => root;
+        public string SoftouchFolder => root;
+        public IReadOnlyList<string> DocumentFolders => [];
     }
 }
