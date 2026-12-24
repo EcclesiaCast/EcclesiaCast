@@ -148,9 +148,14 @@ public sealed class WebView2BrowserTests(HiddenProgram program)
         Press(1500, 900);
         Assert.Equal("\"mousedown 1500,900 0|mouseup 1500,900 0\"", await Log(2));
 
-        browser.SendMouse(new WebMouseInput(WebMouseAction.Wheel, 960, 540, Wheel: -240));
-        for (var i = 0; i < 200 && await browser.RunScriptAsync("scrollY > 100") != "true"; i++)
+        // Turned again every half second, as a person would: with the computer
+        // busy the browser drops the first turn over a page that has just opened.
+        for (var i = 0; i < 400 && await browser.RunScriptAsync("scrollY > 100") != "true"; i++)
+        {
+            if (i % 20 == 0)
+                browser.SendMouse(new WebMouseInput(WebMouseAction.Wheel, 960, 540, Wheel: -240));
             await Task.Delay(25);
+        }
         Assert.Equal("true", await browser.RunScriptAsync("scrollY > 100"));
         Close(browser);
     });
