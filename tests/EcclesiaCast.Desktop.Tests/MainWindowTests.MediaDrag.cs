@@ -130,6 +130,28 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
+    public void A_card_let_go_outside_the_bar_leaves_the_order_and_the_playlist_as_they_were()
+    {
+        using var open = WithMediaBar();
+        open.Vm.ClearMediaSelection();
+        var order = open.Vm.MediaItems.Select(m => m.Name).ToList();
+        var playlist = Captions(open);
+        var over = MediaCardOf(open, order[0]);
+        var outside = new Point(open.Window.Bounds.Width / 2, 6);
+
+        // Past another card first: the bar was showing where it would fall.
+        Drag(open, Middle(open, MediaCardOf(open, "Olas")),
+            over.TranslatePoint(new Point(4, over.Bounds.Height / 2), open.Window)!.Value);
+        open.Window.MouseMove(outside, RawInputModifiers.LeftMouseButton);
+        LetGo(open, outside);
+
+        Assert.Equal(order, open.Vm.MediaItems.Select(m => m.Name));
+        Assert.Equal(playlist, Captions(open));
+        Assert.False(InBar<Border>(open, "MediaDropBar").IsVisible);
+        Assert.False(InBar<Image>(open, "MediaGhost").IsVisible);
+    }
+
+    [AvaloniaFact]
     public void A_card_that_is_not_picked_dragged_to_the_playlist_goes_alone_where_it_falls()
     {
         using var open = WithMediaBar();
