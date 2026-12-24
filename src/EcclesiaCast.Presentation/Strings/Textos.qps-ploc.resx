@@ -3290,4 +3290,10 @@
   <data name="Web.Imagenes.Pista" xml:space="preserve">
     <value>[Pãŕã ãĝŕëĝãŕ üñã ïmãĝëñ: ĥãçé çľïç ëñ ëľľã pãŕã vëŕľã ĝŕãñđë ý, šõƀŕë ľã ĝŕãñđë, çľïç đëŕëçĥõ → «Ãĝŕëĝãŕ ã mëđïõš». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Medios.PowerPoint.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ PõŵëŕPõïñţ ~~~~~~]</value>
+  </data>
+  <data name="Medios.PowerPoint.Cancelado" xml:space="preserve">
+    <value>[Šë çãñçëľó: ľã pŕëšëñţãçïóñ ñõ šë ãĝŕëĝó. ~~~~~~~~~~~~~]</value>
+  </data>
 </root>

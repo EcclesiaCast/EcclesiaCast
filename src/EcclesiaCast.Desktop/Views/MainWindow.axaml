@@ -983,6 +983,10 @@
                         IsVisible="{Binding IsBroadcastOnlyLive}">
                     <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White"><Run Classes="sign" Text="📡"/><Run Text=" EN VIVO SÓLO EN LA TRANSMISIÓN · sin ventana de salida"/></TextBlock>
                 </Border>
+                <!-- Mientras PowerPoint convierte una presentación (sólo en Windows) -->
+                <Button Name="CancelDeckButton" DockPanel.Dock="Right" Content="{t:T Medios.PowerPoint.Cancelar}"
+                        Theme="{StaticResource DarkButton}" FontSize="11" Padding="10,3" Margin="6,4"
+                        Command="{Binding CancelDeckCommand}" IsVisible="{Binding IsConvertingDeck}"/>
                 <TextBlock Name="StatusLine"
                            Text="{Binding StatusText}"
                            FontSize="12" Foreground="{StaticResource MutedBrush}"

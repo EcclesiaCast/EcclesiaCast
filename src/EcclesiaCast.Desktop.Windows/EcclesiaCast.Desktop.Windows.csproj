@@ -22,6 +22,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\EcclesiaCast.Desktop\EcclesiaCast.Desktop.csproj" />
+    <!-- PowerPoint, the PDF pages, the sound devices: the same as the WPF program. -->
+    <ProjectReference Include="..\EcclesiaCast.Platform.Windows\EcclesiaCast.Platform.Windows.csproj" />
   </ItemGroup>
 
   <ItemGroup>

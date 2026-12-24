@@ -16,10 +16,21 @@ public sealed record PowerPointSong(string Path, Song? Song, string? Problem);
 /// </summary>
 public static class PowerPointSongReader
 {
-    public static IReadOnlyList<PowerPointSong> Read(IReadOnlyList<string> paths)
+    public static IReadOnlyList<PowerPointSong> Read(
+        IReadOnlyList<string> paths, CancellationToken cancel = default)
     {
         var old = paths.Where(IsOld).ToList();
-        var converted = old.Count > 0 ? PlatformServices.Decks?.ToPptx(old) : [];
+        var converted = old.Count > 0 ? PlatformServices.Decks?.ToPptx(old, cancel) : [];
+        if (cancel.IsCancellationRequested)
+        {
+            foreach (var copy in converted ?? [])
+            {
+                if (copy is not null)
+                    TryDelete(copy);
+            }
+
+            throw new OperationCanceledException(cancel);
+        }
 
         var songs = new List<PowerPointSong>(paths.Count);
         foreach (var path in paths)

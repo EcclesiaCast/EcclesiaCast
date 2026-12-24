@@ -14,4 +14,10 @@ public sealed class SystemParts
 
     /// <summary>The browser: the web panel, YouTube over the internet and its account, the search of lyrics by a line.</summary>
     public IWebBrowserFactory? Web { get; init; }
+
+    /// <summary>What draws the pages of a PDF; null leaves the program's own choice (the Mac's reader).</summary>
+    public IDocumentRenderer? Documents { get; init; }
+
+    /// <summary>PowerPoint, to bring its presentations in.</summary>
+    public IDeckConverter? Decks { get; init; }
 }

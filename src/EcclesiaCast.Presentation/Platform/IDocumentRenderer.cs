@@ -25,9 +25,12 @@ public interface IDeckConverter
 {
     /// <summary>
     /// The PDF's path, or null when the program that opens decks is not
-    /// installed. Blocks while it works: call it off the screen's thread.
+    /// installed. Blocks while it works: call it off the screen's thread. A
+    /// conversion that is running cannot be cut short: <paramref name="cancel"/>
+    /// keeps one that has not started from starting, and whoever cancels
+    /// deletes what still comes out.
     /// </summary>
-    string? ToPdf(string deckPath);
+    string? ToPdf(string deckPath, CancellationToken cancel = default);
 
     /// <summary>
     /// Turns old decks (.ppt, .pps) into .pptx in one go. One path per deck,
@@ -35,5 +38,5 @@ public interface IDeckConverter
     /// program that opens decks is not installed. The files are temporary:
     /// whoever asked for them deletes them. Blocks like <see cref="ToPdf"/>.
     /// </summary>
-    IReadOnlyList<string?>? ToPptx(IReadOnlyList<string> deckPaths);
+    IReadOnlyList<string?>? ToPptx(IReadOnlyList<string> deckPaths, CancellationToken cancel = default);
 }

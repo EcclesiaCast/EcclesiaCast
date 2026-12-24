@@ -117,10 +117,10 @@ public static class Composition
         PlatformServices.Notices = platform.Notices;
         PlatformServices.Paths = platform.Paths;
         PlatformServices.Video = videoEngine;
-        // PDF pages: the Mac's own reader. The Avalonia program on Windows
-        // (only for trying it out) has none and says so when a PDF comes in;
-        // the WPF program keeps its WindowsPdfRenderer.
-        PlatformServices.Documents = MacPdfRenderer.ForThisSystem();
+        // PDF pages: the reader the project of the system brings (Windows), or
+        // the Mac's own. PowerPoint only where it is brought, one at a time.
+        PlatformServices.Documents = platform.Parts.Documents ?? MacPdfRenderer.ForThisSystem();
+        PlatformServices.Decks = platform.Parts.Decks is { } decks ? new QueuedDecks(decks) : null;
         // The stream page does not draw the ready name plate designs: it gets them as a picture.
         PlatformServices.PlateArt = Controls.NamePlateArt.SavePng;
         // The spelling checker of the text boxes. The dictionary is opened later,

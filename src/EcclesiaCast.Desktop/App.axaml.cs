@@ -183,6 +183,8 @@ public sealed partial class App : Application
         vm?.StopAudio();
         vm?.ShutDownListening();
         _services.GetService<IPowerGuard>()?.EndProjecting();
+        // A PowerPoint being converted is let end, so it does not stay running.
+        (PlatformServices.Decks as QueuedDecks)?.Close(TimeSpan.FromSeconds(15));
         // A new version downloaded and waiting goes in now that the program
         // closes: the helper waits for this process to end (batch 25).
         _services.GetService<MacUpdates>()?.HandOverOnExit();

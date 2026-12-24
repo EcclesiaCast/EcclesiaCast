@@ -113,6 +113,8 @@ oficial de cada una y las guarda junto a tu biblioteca.
   (abajo) y el nombre de Microsoft Corporation. El navegador no va adentro: es
   el Microsoft Edge WebView2 que ya tiene Windows.
   <https://www.nuget.org/packages/Microsoft.Web.WebView2>
+- **NAudio.Wasapi 2.2.1** (con NAudio.Core), para los dispositivos de sonido y
+  el volumen del programa. © Mark Heath. MIT. <https://github.com/naudio/NAudio>
 - **C#/WinRT** (`WinRT.Runtime`). © Microsoft Corporation. MIT. Código:
   <https://github.com/microsoft/CsWinRT>
 - **Microsoft.Windows.SDK.NET**, las llamadas a Windows desde .NET. © Microsoft

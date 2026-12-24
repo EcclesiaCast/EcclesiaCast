@@ -60,7 +60,8 @@ public sealed partial class SongImportWindow : Window
         // While files are being read or songs imported, nothing can be changed.
         // Reading presentations ends and gives everything back, so both ways are set.
         var free = !_viewModel.IsImporting;
-        CancelButton.IsEnabled = free;
+        // While PowerPoint reads, «Cancelar» stops the reading instead of closing.
+        CancelButton.IsEnabled = free || _viewModel.CanCancelDecks;
         BrowseButton.IsEnabled = free;
         ProPresenterChoice.IsEnabled = free;
         EasyWorshipChoice.IsEnabled = free;
@@ -196,5 +197,11 @@ public sealed partial class SongImportWindow : Window
         }
     }
 
-    private void Cancel_Click(object? sender, RoutedEventArgs e) => Close();
+    private void Cancel_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_viewModel.CanCancelDecks)
+            _viewModel.CancelDecks();
+        else
+            Close();
+    }
 }

@@ -1,4 +1,5 @@
 using EcclesiaCast.Desktop.Windows.Web;
+using EcclesiaCast.Platform.Windows;
 
 namespace EcclesiaCast.Desktop.Windows;
 
@@ -10,5 +11,7 @@ internal static class Program
         EcclesiaCast.Desktop.Program.Run(args, new SystemParts
         {
             Web = new WebView2Factory(DesktopPlatform.SystemPaths.DataFolder),
+            Documents = new WindowsPdfRenderer(),
+            Decks = new PowerPointConverter(),
         });
 }

@@ -360,10 +360,18 @@ public sealed partial class SongImportViewModel : ObservableObject
             : string.Format(Textos.Canciones_Importar_PowerPoint_LeyendoVarias, paths.Count);
         ProgressIndeterminate = true;
 
+        // Only the old format goes through PowerPoint, and only that can be slow.
+        using var cancel = new CancellationTokenSource();
+        _deckReading = cancel;
+        CanCancelDecks = PlatformServices.Decks is not null && paths.Any(p =>
+            PowerPointSongImporter.OldExtensions.Contains(Path.GetExtension(p).ToLowerInvariant()));
+
         try
         {
             // Off the screen's thread: PowerPoint, needed for the old .ppt, is slow to answer.
-            var found = await Task.Run(() => PowerPointSongReader.Read(paths));
+            // Cancelled, the window is given back at once; the reader deletes its copies when PowerPoint ends.
+            var found = await Task.Run(() => PowerPointSongReader.Read(paths, cancel.Token))
+                .WaitAsync(cancel.Token);
 
             _rows[SongImportSource.PowerPoint].Clear();
             _rows[SongImportSource.PowerPoint].AddRange(found.Select(PowerPointRow));
@@ -373,6 +381,10 @@ public sealed partial class SongImportViewModel : ObservableObject
             Log.Information("PowerPoint: {Count} presentaciones, {Songs} con letra",
                 found.Count, Total(SongImportSource.PowerPoint));
         }
+        catch (OperationCanceledException)
+        {
+            Log.Information("PowerPoint: se canceló la lectura de las presentaciones");
+        }
         catch (Exception ex)
         {
             Log.Error(ex, "No se pudieron leer las presentaciones");
@@ -381,11 +393,21 @@ public sealed partial class SongImportViewModel : ObservableObject
         }
         finally
         {
+            _deckReading = null;
+            CanCancelDecks = false;
             IsImporting = false;
         }
 
         ShowSource();
     }
+
+    private CancellationTokenSource? _deckReading;
+
+    /// <summary>True while PowerPoint is reading old presentations, which can be cancelled.</summary>
+    [ObservableProperty]
+    private bool _canCancelDecks;
+
+    public void CancelDecks() => _deckReading?.Cancel();
 
     private static SongLibraryRow PowerPointRow(PowerPointSong found)
     {

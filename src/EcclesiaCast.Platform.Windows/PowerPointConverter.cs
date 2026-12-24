@@ -25,8 +25,8 @@ public sealed class PowerPointConverter : IDeckConverter
     private const int PpSaveAsOpenXml = 24;
 
     /// <summary>Returns the PDF's path, or null when PowerPoint is not installed.</summary>
-    public string? ToPdf(string deckPath) =>
-        Convert([deckPath], PpSaveAsPdf, ".pdf")?[0];
+    public string? ToPdf(string deckPath, CancellationToken cancel = default) =>
+        Convert([deckPath], PpSaveAsPdf, ".pdf", cancel)?[0];
 
     /// <summary>
     /// Turns old decks (.ppt, .pps) into .pptx in one go, with a single
@@ -34,11 +34,14 @@ public sealed class PowerPointConverter : IDeckConverter
     /// null altogether when PowerPoint is not installed. The files are
     /// temporary: whoever asked for them deletes them.
     /// </summary>
-    public IReadOnlyList<string?>? ToPptx(IReadOnlyList<string> deckPaths) =>
-        Convert(deckPaths, PpSaveAsOpenXml, ".pptx");
+    public IReadOnlyList<string?>? ToPptx(IReadOnlyList<string> deckPaths, CancellationToken cancel = default) =>
+        Convert(deckPaths, PpSaveAsOpenXml, ".pptx", cancel);
 
-    private static string?[]? Convert(IReadOnlyList<string> deckPaths, int format, string extension)
+    private static string?[]? Convert(
+        IReadOnlyList<string> deckPaths, int format, string extension, CancellationToken cancel)
     {
+        cancel.ThrowIfCancellationRequested();
+
         var type = Type.GetTypeFromProgID("PowerPoint.Application");
         if (type is null)
         {
@@ -60,7 +63,8 @@ public sealed class PowerPointConverter : IDeckConverter
             if (presentations is null)
                 return null;
 
-            for (var i = 0; i < deckPaths.Count; i++)
+            // Cancelled half way: the ones already made are returned, so whoever asked can delete them.
+            for (var i = 0; i < deckPaths.Count && !cancel.IsCancellationRequested; i++)
                 converted[i] = SaveAs(presentations, deckPaths[i], format, extension);
 
             return converted;
@@ -80,7 +84,7 @@ public sealed class PowerPointConverter : IDeckConverter
         }
     }
 
-    private static string? SaveAs(object presentations, string deckPath, int format, string extension)
+    internal static string? SaveAs(object presentations, string deckPath, int format, string extension)
     {
         object? presentation = null;
         try
@@ -95,7 +99,6 @@ public sealed class PowerPointConverter : IDeckConverter
                 return null;
 
             Call(presentation, "SaveAs", target, format, 0);
-            Call(presentation, "Close");
 
             return File.Exists(target) ? target : null;
         }
@@ -106,7 +109,24 @@ public sealed class PowerPointConverter : IDeckConverter
         }
         finally
         {
+            // Closed even when saving failed: a deck left open would keep PowerPoint running, unseen.
+            Close(presentation);
             Release(presentation);
+        }
+    }
+
+    private static void Close(object? presentation)
+    {
+        if (presentation is null)
+            return;
+
+        try
+        {
+            Call(presentation, "Close");
+        }
+        catch (Exception ex) when (IsPowerPointFailure(ex))
+        {
+            Log.Debug(ex, "PowerPoint no pudo cerrar la presentación");
         }
     }
 

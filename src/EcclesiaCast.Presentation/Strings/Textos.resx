@@ -3874,4 +3874,12 @@ Tocá ⟳ para abrirlo otra vez.</value>
   <data name="Web.Imagenes.Pista" xml:space="preserve">
     <value>Para agregar una imagen: hacé clic en ella para verla grande y, sobre la grande, clic derecho → «Agregar a medios».</value>
   </data>
+  <data name="Medios.PowerPoint.Cancelar" xml:space="preserve">
+    <value>Cancelar PowerPoint</value>
+    <comment>Button of the status bar, while PowerPoint converts a presentation: stops it.</comment>
+  </data>
+  <data name="Medios.PowerPoint.Cancelado" xml:space="preserve">
+    <value>Se canceló: la presentación no se agregó.</value>
+    <comment>Status bar, after cancelling a PowerPoint being brought in.</comment>
+  </data>
 </root>

@@ -5,7 +5,11 @@ using Serilog;
 namespace EcclesiaCast.Presentation.Services;
 
 /// <summary>What came out of importing a document, page by page.</summary>
-public sealed record DocumentPages(IReadOnlyList<string> Pages, string? Error);
+public sealed record DocumentPages(IReadOnlyList<string> Pages, string? Error)
+{
+    /// <summary>The operator cancelled: nothing was brought in.</summary>
+    public bool Canceled { get; init; }
+}
 
 /// <summary>
 /// Turns a PDF — or a PowerPoint deck, through PowerPoint itself — into one
@@ -69,20 +73,21 @@ public static class DocumentImporter
     /// <paramref name="longEdge"/> is the long edge in pixels: a portrait page
     /// is that tall, a landscape one that wide.
     /// </summary>
-    public static async Task<DocumentPages> ImportAsync(string path, int longEdge = PageLongEdge)
+    public static async Task<DocumentPages> ImportAsync(
+        string path, int longEdge = PageLongEdge, CancellationToken cancel = default)
     {
         // Nothing is copied into the data folder for a document this system cannot read.
         if (CannotBringIn(path) is { } why)
             return new DocumentPages([], why);
 
+        var folder = Path.Combine(Root, Guid.NewGuid().ToString("N"));
         try
         {
-            var folder = Path.Combine(Root, Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(folder);
 
-            if (await KeepSourceAsync(path, folder) is { } failure)
+            if (await KeepSourceAsync(path, folder, cancel: cancel) is { } failure)
             {
-                try { Directory.Delete(folder, true); } catch (IOException) { /* se queda vacía */ }
+                DeleteFolder(folder);
                 return new DocumentPages([], failure);
             }
 
@@ -90,6 +95,7 @@ public static class DocumentImporter
             var pages = new List<string>();
             for (var index = 0; index < document.PageCount; index++)
             {
+                cancel.ThrowIfCancellationRequested();
                 var target = Path.Combine(folder, $"pagina-{index + 1:000}.png");
                 await document.RenderPageAsync(index, target, longEdge);
                 pages.Add(target);
@@ -97,6 +103,11 @@ public static class DocumentImporter
 
             Log.Information("Documento {Path} importado: {Pages} páginas", path, pages.Count);
             return new DocumentPages(pages, null);
+        }
+        catch (OperationCanceledException)
+        {
+            DeleteFolder(folder);
+            return new DocumentPages([], null) { Canceled = true };
         }
         catch (Exception ex)
         {
@@ -188,7 +199,8 @@ public static class DocumentImporter
     /// Puts the document, as a PDF, in the folder of its pages. A deck goes
     /// through PowerPoint first. Returns the message to show when it can't.
     /// </summary>
-    private static async Task<string?> KeepSourceAsync(string path, string folder, string? target = null)
+    private static async Task<string?> KeepSourceAsync(
+        string path, string folder, string? target = null, CancellationToken cancel = default)
     {
         target ??= Path.Combine(folder, SourceName);
 
@@ -197,7 +209,19 @@ public static class DocumentImporter
             // PowerPoint takes its time with a big deck, and it is driven
             // through COM, which blocks whoever calls it. Off the UI
             // thread, so the operator's window keeps answering.
-            if (await Task.Run(() => PlatformServices.Decks?.ToPdf(path)) is not { } converted)
+            var conversion = Task.Run(() => PlatformServices.Decks?.ToPdf(path, cancel));
+            try
+            {
+                await conversion.WaitAsync(cancel);
+            }
+            catch (OperationCanceledException)
+            {
+                // PowerPoint goes on until it ends this one: its copy is deleted then.
+                _ = conversion.ContinueWith(DeleteLateCopy, TaskScheduler.Default);
+                throw;
+            }
+
+            if (await conversion is not { } converted)
             {
                 return "Para traer una presentación de PowerPoint hace falta tener PowerPoint instalado en esta "
                     + "computadora. Si no lo tenés, abrila donde sí esté y guardala como PDF: el PDF entra sin problema.";
@@ -211,6 +235,35 @@ public static class DocumentImporter
         }
 
         return null;
+    }
+
+    private static void DeleteLateCopy(Task<string?> conversion)
+    {
+        // Read, so a conversion that failed after being cancelled is not reported as unobserved.
+        _ = conversion.Exception;
+        if (!conversion.IsCompletedSuccessfully || conversion.Result is not { } copy)
+            return;
+
+        try
+        {
+            File.Delete(copy);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Log.Debug(ex, "No se pudo borrar la copia temporal {Path}", copy);
+        }
+    }
+
+    private static void DeleteFolder(string folder)
+    {
+        try
+        {
+            Directory.Delete(folder, true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Log.Debug(ex, "No se pudo borrar la carpeta {Folder}", folder);
+        }
     }
 
     private static Task<IRenderableDocument> LoadAsync(string pdfPath) =>

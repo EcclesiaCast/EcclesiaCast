@@ -1089,6 +1089,20 @@ public sealed partial class MainViewModel
         RefreshLightCopies();
     }
 
+    private readonly List<CancellationTokenSource> _deckImports = [];
+
+    /// <summary>True while a PowerPoint deck is being brought into the media bar.</summary>
+    [ObservableProperty]
+    private bool _isConvertingDeck;
+
+    [RelayCommand]
+    private void CancelDeck()
+    {
+        // A copy: a cancelled import goes on at once and takes itself off the list.
+        foreach (var import in _deckImports.ToArray())
+            import.Cancel();
+    }
+
     /// <summary>
     /// Brings in a PDF or a PowerPoint deck as one background per page, in
     /// order. The pages are ordinary images from then on: they go in the
@@ -1103,8 +1117,18 @@ public sealed partial class MainViewModel
         string? presentationToOpen = null;
         string? lastTab = null;
         int? sameForAll = null;
+        var canceled = false;
 
-        for (var n = 0; n < paths.Count; n++)
+        // A deck takes PowerPoint a while: while it does, «Cancelar» is offered.
+        using var cancel = new CancellationTokenSource();
+        if (paths.Any(p => Path.GetExtension(p).ToLowerInvariant() is ".pptx" or ".ppt"
+                           && DocumentImporter.CannotBringIn(p) is null))
+        {
+            _deckImports.Add(cancel);
+            IsConvertingDeck = true;
+        }
+
+        for (var n = 0; n < paths.Count && !canceled; n++)
         {
             var path = paths[n];
             var name = Path.GetFileNameWithoutExtension(path);
@@ -1144,7 +1168,13 @@ public sealed partial class MainViewModel
             if (choice < 0)
                 continue;
 
-            var result = await DocumentImporter.ImportAsync(path);
+            var result = await DocumentImporter.ImportAsync(path, cancel: cancel.Token);
+
+            if (result.Canceled)
+            {
+                canceled = true;
+                continue;
+            }
 
             if (result.Error is not null)
             {
@@ -1182,6 +1212,11 @@ public sealed partial class MainViewModel
                 pagesAdded++;
             }
         }
+
+        _deckImports.Remove(cancel);
+        IsConvertingDeck = _deckImports.Count > 0;
+        if (canceled)
+            failure = Textos.Medios_PowerPoint_Cancelado;
 
         // The new presentation shows its tab, and its pages fill the grid
         // (without projecting anything).
