@@ -86,6 +86,11 @@ public static partial class TestEdition
                 return (null, string.Format(Textos.Prueba_CarpetaEsAcceso, folder));
 
             Directory.CreateDirectory(folder);
+            // So could one of its own folders (the clean-up of the thumbnails
+            // would empty the church's) or the file of the library.
+            if (info.EnumerateFileSystemInfos().FirstOrDefault(e => e.Attributes.HasFlag(FileAttributes.ReparsePoint)) is { } link)
+                return (null, string.Format(Textos.Prueba_CarpetaEsAcceso, link.FullName));
+
             var probe = Path.Combine(folder, $"prueba-de-escritura-{Guid.NewGuid():N}");
             File.WriteAllText(probe, string.Empty);
             File.Delete(probe);

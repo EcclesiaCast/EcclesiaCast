@@ -81,6 +81,39 @@ public sealed class TestEditionTests : IDisposable
         Assert.NotNull(refusal);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("thumbnails")]
+    public void A_link_to_the_real_folder_does_not_open(string? inside)
+    {
+        // A junction: Windows makes it without asking for an administrator.
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        Marker(string.Empty);
+        var real = Directory.CreateDirectory(Path.Combine(_appData, "EcclesiaCast", "thumbnails"));
+        File.WriteAllText(Path.Combine(real.FullName, "a.png"), "x");
+        var link = Path.Combine(_appData, TestEdition.DefaultName);
+        if (inside is not null)
+        {
+            Directory.CreateDirectory(link);
+            link = Path.Combine(link, inside);
+        }
+
+        using (var make = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
+                   "cmd.exe", $"/c mklink /J \"{link}\" \"{real.FullName}\"") { CreateNoWindow = true, UseShellExecute = false })!)
+            make.WaitForExit();
+        Assert.True(Directory.Exists(link));
+
+        var (folder, refusal) = Decide();
+        // Only the link goes, before the folders are cleaned up.
+        Directory.Delete(link);
+
+        Assert.Null(folder);
+        Assert.Contains(link, refusal);
+        Assert.True(File.Exists(Path.Combine(real.FullName, "a.png")));
+    }
+
     [Fact]
     public void A_marker_that_can_not_be_read_does_not_open()
     {
