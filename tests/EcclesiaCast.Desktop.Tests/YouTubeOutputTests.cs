@@ -141,6 +141,8 @@ public sealed class YouTubeOutputTests : IDisposable
             ["https://player.ecclesiacast.local/player.html?v=abc123def45&loop=1&muted=0&volume=80&master=60"], Browser.Asked);
         Assert.Equal((1920, 1080), Browser.Size);
         Assert.True(Seen);
+        // The keyboard does not go into the video by itself.
+        Assert.False(Player.GetVisualDescendants().OfType<WebWindowHost>().Single().Focusable);
 
         Report(12.5, playing: true);
         Assert.Equal(new PlaybackState(true, true, TimeSpan.FromSeconds(12.5), TimeSpan.FromSeconds(200)), _output.Playback);

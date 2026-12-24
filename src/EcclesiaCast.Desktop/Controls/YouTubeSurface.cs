@@ -41,7 +41,8 @@ public sealed class YouTubeSurface : Panel
 
     private readonly IWebBrowserFactory _factory;
     private readonly string _playerFolder;
-    private readonly WebWindowHost _host = new();
+    /// <summary>Tab in the output does not take the keyboard into the video, as in WPF.</summary>
+    private readonly WebWindowHost _host = new() { Focusable = false };
     private IWebWindow? _browser;
     private Task? _starting;
     private MediaItem? _current;
