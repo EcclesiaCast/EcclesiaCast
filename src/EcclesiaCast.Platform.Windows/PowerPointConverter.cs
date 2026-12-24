@@ -67,6 +67,7 @@ public sealed class PowerPointConverter : IDeckConverter
         object? macrosBefore = null;
         var converted = new string?[deckPaths.Count];
 
+        var alreadyRunning = IsRunning();
         try
         {
             application = Activator.CreateInstance(type);
@@ -94,14 +95,14 @@ public sealed class PowerPointConverter : IDeckConverter
         }
         finally
         {
+            Release(presentations);
             if (application is not null)
             {
                 // The one that answered may be the operator's own PowerPoint: as it was.
                 RestoreMacros(application, macrosBefore);
-                QuitIfIdle(application, presentations);
+                QuitIfIdle(application, alreadyRunning);
             }
 
-            Release(presentations);
             Release(application);
         }
     }
@@ -184,13 +185,15 @@ public sealed class PowerPointConverter : IDeckConverter
     /// <summary>
     /// PowerPoint runs only once: the one that answers may be the one the
     /// operator already has open, with their work in it. It is closed only
-    /// when no presentation is left open.
+    /// when no presentation is left open. A PowerPoint busy with a question of
+    /// its own does not say how many it has: then only the one started from
+    /// here is closed.
     /// </summary>
-    private static void QuitIfIdle(object application, object? presentations)
+    internal static void QuitIfIdle(object application, bool alreadyRunning)
     {
         try
         {
-            if (presentations is not null && Get(presentations, "Count") is int open && open > 0)
+            if (OpenDecks(application) is { } open ? open > 0 : alreadyRunning)
                 return;
 
             Call(application, "Quit");
@@ -199,6 +202,34 @@ public sealed class PowerPointConverter : IDeckConverter
         {
             /* ya se fue */
         }
+    }
+
+    /// <summary>How many presentations PowerPoint has open; null when it does not say.</summary>
+    private static int? OpenDecks(object application)
+    {
+        object? presentations = null;
+        try
+        {
+            presentations = Get(application, "Presentations");
+            return presentations is not null && Get(presentations, "Count") is int open ? open : null;
+        }
+        catch (Exception ex) when (IsPowerPointFailure(ex))
+        {
+            Log.Debug(ex, "PowerPoint no dijo cuántas presentaciones tiene abiertas");
+            return null;
+        }
+        finally
+        {
+            Release(presentations);
+        }
+    }
+
+    private static bool IsRunning()
+    {
+        var running = Process.GetProcessesByName("POWERPNT");
+        foreach (var process in running)
+            process.Dispose();
+        return running.Length > 0;
     }
 
     /// <summary>Called by name, PowerPoint's own errors arrive wrapped in a TargetInvocationException.</summary>

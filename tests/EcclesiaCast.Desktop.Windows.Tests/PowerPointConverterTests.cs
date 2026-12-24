@@ -28,10 +28,39 @@ public sealed class PowerPointConverterTests
         Assert.Equal(1, application.AutomationSecurity);
     }
 
+    [Theory]
+    // Presentations open, already running before; is it closed?
+    [InlineData(2, true, false)]
+    [InlineData(2, false, false)]
+    [InlineData(0, false, true)]
+    // It does not say how many: only the one started from here is closed.
+    [InlineData(null, true, false)]
+    [InlineData(null, false, true)]
+    public void The_operators_PowerPoint_is_left_open(int? open, bool alreadyRunning, bool closed)
+    {
+        var application = new RunningApplication(open);
+
+        PowerPointConverter.QuitIfIdle(application, alreadyRunning);
+
+        Assert.Equal(closed, application.Closed);
+    }
+
     public sealed class Application
     {
         public int AutomationSecurity { get; set; }
     }
+
+    public sealed class RunningApplication(int? open)
+    {
+        public bool Closed { get; private set; }
+
+        public OpenPresentations Presentations =>
+            open is { } count ? new(count) : throw new COMException("PowerPoint está ocupado");
+
+        public void Quit() => Closed = true;
+    }
+
+    public sealed record OpenPresentations(int Count);
 
     public sealed class Presentations
     {
