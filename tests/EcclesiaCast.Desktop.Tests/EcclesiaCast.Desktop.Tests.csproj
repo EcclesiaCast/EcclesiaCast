@@ -18,6 +18,12 @@
     <VSTestResultsDirectory>$(MSBuildThisFileDirectory)..\..\artifacts\TestResults\desktop</VSTestResultsDirectory>
   </PropertyGroup>
 
+  <!-- Hundreds of windows and pictures in one process: without this the memory
+       already freed stays taken (2.6 of 3.3 GB, measured). -->
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+  </ItemGroup>
+
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>

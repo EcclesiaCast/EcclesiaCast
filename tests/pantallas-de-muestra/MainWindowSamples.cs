@@ -536,6 +536,7 @@ internal sealed class MainWindowSamples : IDisposable
     public void Dispose()
     {
         _vm?.StopRemote();
+        _vm?.LetGo();
         if (_pathsBefore is not null)
             PlatformServices.Paths = _pathsBefore;
         PlatformServices.Video = _videoBefore;

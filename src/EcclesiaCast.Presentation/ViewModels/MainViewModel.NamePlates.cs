@@ -219,7 +219,7 @@ public sealed partial class MainViewModel
     private void LoadNamePlates()
     {
         LoadNamePlateStyleNames();
-        NamePlateStyleSettings.Changed += (_, _) => LoadNamePlateStyleNames();
+        NamePlateStyleSettings.Changed += OnNamePlateStylesChanged;
 
         foreach (var plate in NamePlateList.Parse(_settings.Get(NamePlateList.SettingKey)))
             SavedNamePlates.Add(plate);

@@ -521,7 +521,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         // A double click on an output that covers the panel: same as Esc.
         // Closing the floating window too: the same as «Apagar salida».
         _projection.TurnOffRequested += (_, _) => HideOutput();
-        FloatingOutputSettings.ShapeChanged += (_, _) => OnPropertyChanged(nameof(OutputAspectRatio));
+        FloatingOutputSettings.ShapeChanged += OnFloatingShapeChanged;
         _stage.VisibilityChanged += (_, _) => IsStageVisible = _stage.IsVisible;
         LoadStageLayouts();
         LoadSongMaxLines();
@@ -570,8 +570,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
 
         // Light copies of the heavy videos, made in the background; the
         // status bar says when one is being prepared or is ready.
-        LightVideoCache.StatusChanged += message =>
-            _dispatcher.Post(() => StatusText = message);
+        LightVideoCache.StatusChanged += OnLightCopyMessage;
         RefreshLightCopies();
 
         if (bundledNote is not null || backgroundsNote is not null)

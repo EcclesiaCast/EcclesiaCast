@@ -1,9 +1,11 @@
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Data.Persistence;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Platform.Mac;
@@ -36,7 +38,7 @@ public sealed class ProgramTests
     [AvaloniaFact]
     public void The_composition_root_makes_the_whole_main_view_model()
     {
-        using var program = new TestProgram();
+        using var program = new TestProgram(bibles: true);
 
         var vm = program.Services.GetRequiredService<MainViewModel>();
 
@@ -265,7 +267,11 @@ public sealed class ProgramTests
 
         /// <param name="parts">What the project of the system adds; nothing, as on a Mac.</param>
         /// <param name="data">Puts files in the data folder before the program reads it.</param>
-        public TestProgram(SystemParts? parts = null, Action<string>? data = null)
+        /// <param name="bibles">
+        /// Bring in the Bibles that come with the program, as the first start
+        /// does: 124,000 verses and some ten seconds, only for whoever looks at them.
+        /// </param>
+        public TestProgram(SystemParts? parts = null, Action<string>? data = null, bool bibles = false)
         {
             Environment.SetEnvironmentVariable(Variable, _root);
             Screens.Set(Mac, Projector);
@@ -276,6 +282,14 @@ public sealed class ProgramTests
             };
 
             var dbPath = Composition.PrepareLibrary(platform.Paths.DataFolder);
+            if (!bibles)
+            {
+                // As a library that had them and whose operator deleted them.
+                var bundled = Directory.GetFiles(Path.Combine(platform.Paths.BundledFolder, "bibles"), "*" + BiblePackage.Extension)
+                    .Select(file => Path.GetFileNameWithoutExtension(file)!);
+                new SqliteSettingsStore(dbPath).Set(BibleInstallPlanner.ImportedSettingKey, BibleInstallPlanner.Remember(null, bundled));
+            }
+
             data?.Invoke(platform.Paths.DataFolder);
             Services = Composition.Build(platform, dbPath);
             Composition.Start(Services);
@@ -288,6 +302,7 @@ public sealed class ProgramTests
         public void Dispose()
         {
             Services.GetService<MainViewModel>()?.StopRemote();
+            Services.GetService<MainViewModel>()?.LetGo();
             Services.Dispose();
             // The mode for slow computers is one for the whole process: a test
             // that turned it on would leave the tests after it without blur or

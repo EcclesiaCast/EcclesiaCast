@@ -21,6 +21,7 @@ public sealed class ViewModelWorld : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "ecclesiacast-vm-" + Guid.NewGuid().ToString("N"));
     private readonly string _dbPath;
+    private readonly List<MainViewModel> _built = [];
 
     internal ManualTimers Timers { get; } = new();
 
@@ -75,7 +76,7 @@ public sealed class ViewModelWorld : IDisposable
         var songs = Songs;
         var prompt = textPrompt ?? Stub.Of<ITextPrompt>();
 
-        return new MainViewModel(
+        var vm = new MainViewModel(
             displayProvider: displayProvider ?? new TwoScreens(),
             projection: Stub.Of<IProjectionWindowService>(),
             settings: Settings,
@@ -138,10 +139,14 @@ public sealed class ViewModelWorld : IDisposable
             youTubeSession: Stub.Of<IYouTubeSession>(),
             clipboardText: Stub.Of<IClipboardText>(),
             platformInfo: platformInfo ?? new AllFeatures());
+        _built.Add(vm);
+        return vm;
     }
 
     public void Dispose()
     {
+        foreach (var vm in _built)
+            vm.LetGo();
         SqliteConnection.ClearAllPools();
         try
         {
