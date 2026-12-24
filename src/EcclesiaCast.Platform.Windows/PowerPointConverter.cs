@@ -51,6 +51,7 @@ public sealed class PowerPointConverter : IDeckConverter
 
         object? application = null;
         object? presentations = null;
+        object? macrosBefore = null;
         var converted = new string?[deckPaths.Count];
 
         try
@@ -58,6 +59,10 @@ public sealed class PowerPointConverter : IDeckConverter
             application = Activator.CreateInstance(type);
             if (application is null)
                 return null;
+
+            // A deck may carry macros, and converting it never needs them. If
+            // they cannot be turned off, nothing is opened.
+            macrosBefore = DisableMacros(application);
 
             presentations = Get(application, "Presentations");
             if (presentations is null)
@@ -77,12 +82,45 @@ public sealed class PowerPointConverter : IDeckConverter
         finally
         {
             if (application is not null)
+            {
+                // The one that answered may be the operator's own PowerPoint: as it was.
+                RestoreMacros(application, macrosBefore);
                 QuitIfIdle(application, presentations);
+            }
 
             Release(presentations);
             Release(application);
         }
     }
+
+    /// <summary>Office's «msoAutomationSecurityForceDisable»: files opened by a program run no macros.</summary>
+    private const int ForceDisableMacros = 3;
+
+    /// <summary>Turns macros off for what is opened from here, and gives back what there was.</summary>
+    internal static object? DisableMacros(object application)
+    {
+        var before = Get(application, "AutomationSecurity");
+        Set(application, "AutomationSecurity", ForceDisableMacros);
+        return before;
+    }
+
+    internal static void RestoreMacros(object application, object? before)
+    {
+        if (before is null)
+            return;
+
+        try
+        {
+            Set(application, "AutomationSecurity", before);
+        }
+        catch (Exception ex) when (IsPowerPointFailure(ex))
+        {
+            Log.Debug(ex, "No se pudo devolver la seguridad de macros de PowerPoint");
+        }
+    }
+
+    private static void Set(object target, string name, object value) =>
+        target.GetType().InvokeMember(name, BindingFlags.SetProperty, null, target, [value]);
 
     internal static string? SaveAs(object presentations, string deckPath, int format, string extension)
     {

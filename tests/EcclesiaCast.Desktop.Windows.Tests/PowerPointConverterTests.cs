@@ -16,6 +16,23 @@ public sealed class PowerPointConverterTests
         Assert.True(presentations.Opened!.Closed);
     }
 
+    [Fact]
+    public void Macros_are_off_while_converting_and_as_before_afterwards()
+    {
+        var application = new Application { AutomationSecurity = 1 };
+
+        var before = PowerPointConverter.DisableMacros(application);
+        Assert.Equal(3, application.AutomationSecurity);
+        PowerPointConverter.RestoreMacros(application, before);
+
+        Assert.Equal(1, application.AutomationSecurity);
+    }
+
+    public sealed class Application
+    {
+        public int AutomationSecurity { get; set; }
+    }
+
     public sealed class Presentations
     {
         public Presentation? Opened { get; private set; }
