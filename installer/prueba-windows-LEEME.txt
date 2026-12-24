@@ -1,0 +1,21 @@
+EcclesiaCast - edición de prueba para Windows (la interfaz nueva)
+
+Cómo se usa
+  1. Descomprimí TODO el .zip en una carpeta (no lo abras desde adentro del .zip).
+  2. Abrí EcclesiaCast.Desktop.Windows.exe. El título de la ventana dice «edición de prueba».
+
+No toca tu biblioteca
+  Todo lo que guarda (biblioteca, ajustes, registro, copias, navegador, descargas) va a
+  una carpeta aparte: %APPDATA%\@CARPETA@
+  El archivo EcclesiaCast-edicion-de-prueba.txt es el que lo decide: no lo borres ni lo cambies.
+  Si esa carpeta no se puede usar, el programa lo avisa y no abre.
+
+  No busca actualizaciones.
+
+Lo que comparte con el EcclesiaCast que usás
+  Los programas auxiliares de YouTube (%APPDATA%\EcclesiaCast\tools) y los modelos del
+  reconocimiento de voz (%LOCALAPPDATA%\EcclesiaCast\modelos).
+  Los dos programas pueden estar abiertos a la vez: el control remoto y las salidas de
+  OBS de la prueba usan otro puerto.
+
+Para empezar de cero, cerrá la prueba y borrá la carpeta %APPDATA%\@CARPETA@.
