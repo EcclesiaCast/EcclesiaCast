@@ -99,6 +99,10 @@ public sealed class MainWindowSettingsTests : IDisposable
         settings.WriteWindow(new WindowBounds(1000, 600, Maximized: true));
         Assert.Equal("1000;600;max", _world.Settings.Get("layout.window"));
         Assert.Equal(new WindowBounds(1000, 600, true), settings.ReadWindow());
+
+        // What the WPF program saves carries the position too.
+        _world.Settings.Set("layout.window", "1000;600;max;-8;-8");
+        Assert.Equal(new WindowBounds(1000, 600, true), settings.ReadWindow());
     }
 
     [Theory]
