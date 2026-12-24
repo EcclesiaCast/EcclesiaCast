@@ -9,13 +9,15 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 - La interfaz nueva, cuando corre en Windows, ya busca, baja e instala la versión nueva como la de
   siempre (con los mismos controles sobre lo que baja y una copia de la biblioteca antes), y ofrece
-  importar el paquete de Biblia elegido en el instalador.
+  importar el paquete de Biblia elegido en el instalador. Desde que se controla lo bajado hasta que
+  se instala, ningún otro programa puede cambiarlo.
 - La interfaz nueva trae el logo de fábrica (también en Mac), avisa si queda poco espacio en disco,
   anota los problemas del video y si el programa se traba, y al cerrarse corta la copia liviana que
   estaba haciendo. En Windows, abrirla por segunda vez trae al frente la que ya está abierta (aunque
   sea la de siempre), y tiene el ícono y la versión del programa.
 - Edición de prueba de la interfaz nueva para Windows: se arma en un `.zip`, guarda todo en una
-  carpeta aparte (no toca tu biblioteca), lo dice en el título y no busca actualizaciones.
+  carpeta aparte (no toca tu biblioteca ni los programas auxiliares de la de siempre), usa otra
+  dirección para el control desde el celular, lo dice en el título y no busca actualizaciones.
 - En la interfaz nueva: Ctrl+, abre Ajustes, Esc cierra «Actualizar», el botón de salida dice «Esc»
   (alcanza con una vez), «Líneas por diapositiva» no aparece con un sermón, abre con el tamaño de
   ventana guardado por la de siempre y la Ayuda de Windows ya no muestra «Qué falta en Mac».

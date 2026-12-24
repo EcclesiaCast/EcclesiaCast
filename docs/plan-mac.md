@@ -2615,7 +2615,7 @@ hecho: buscar, bajar e instalar la versión nueva (`InstallerUpdates`), el paque
 instalador, el logo de fábrica, el aviso de poco espacio, el registro de VLC, cortar la copia liviana
 al cerrar, el vigía de cuelgues, traer al frente la primera copia y el ícono y la versión del
 ejecutable. La edición de prueba se arma con `installer/armar-prueba-windows.ps1` (`TestEdition`):
-usa su carpeta de datos y comparte `%APPDATA%\EcclesiaCast\tools`, los modelos de voz y nada más.
+usa su carpeta de datos (qué comparte: ver la revisión, al final).
 
 - El instalador de hoy instala WPF y vuelve a abrir `EcclesiaCast.App.exe`: actualizar desde la
   interfaz nueva recién tiene sentido con el instalador de las dos (otra tanda).
@@ -2689,3 +2689,27 @@ de título oscura, cuánto se quedan los cartelitos de ayuda, la instalación re
   elegir la pantalla entera, y entonces la salida se captura a sí misma; con la placa reiniciada WPF
   deja la última imagen fija sin avisar; y una presentación con contraseña o dañada dice que falta
   PowerPoint.
+
+**Revisión de la 28u, lo decidido (24/12/2026, rama `claude/mac-batch-28u-review-a22b3d`).**
+
+- **La edición de prueba no escribe nada en las carpetas de la real.** Todo sale de su carpeta de
+  datos, también `tools` (antes compartía los programas auxiliares y los podía actualizar). De la real
+  sólo lee el modelo de voz, y sólo si está entero; si falta, baja uno propio. Afuera de su carpeta
+  quedan los temporales de Windows, la lectura de lo que eligió el instalador (registro) y las
+  carpetas que el operador elige al importar o exportar.
+- **No abre** si su carpeta, o alguna de las de adentro, es un enlace a otro lugar.
+- **Control del celular:** prueba desde el puerto 8180 y lo guarda con otra clave
+  (`remote.port.prueba`). Antes, abierta primero o con una copia de la biblioteca real, tomaba el 8080
+  y dejaba al programa de siempre en otra dirección.
+- **Una copia de la biblioteca real restaurada en la prueba** trae rutas a los archivos reales: borrar
+  ahí un medio o una miniatura no borra el archivo (`TestEditionLibraryTests`).
+- **Actualizar, sólo en la nueva:** el instalador queda abierto sin permitir escritura desde el segundo
+  control hasta que corre, y se ejecuta desde su ruta real, no a través de un enlace.
+- **El `.zip`:** el nombre no puede sacar el armado de su carpeta temporal, sale sin símbolos y se
+  mueve a destino recién cuando está entero. `prueba-windows-LEEME.txt` se escribió de nuevo.
+- **La prueba que se trababa:** la 28u no tocó la causa posible (`Modal.Run`, ver la revisión de la 28l, y
+  `desktop.runsettings`, que corta a los 10 minutos y dice cuál fue).
+- **Ya estaba en WPF y no se tocó:** entre el control y la ejecución, otro programa del mismo usuario
+  puede cambiar el instalador bajado; si GitHub no da la huella (SHA-256) y el programa instalado no
+  tiene firma, sólo se compara el tamaño (también en la nueva: la regla es de `Core`); y si la imagen
+  del logo de fábrica queda a medio escribir, no se vuelve a hacer.
