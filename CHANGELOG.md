@@ -7,6 +7,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En las dos interfaces, si PowerPoint se queda trabado con una presentación, las siguientes avisan en
+  vez de esperar para siempre; tu PowerPoint abierto no se cierra aunque esté ocupado; y si un PDF o
+  una presentación falla a la mitad, no queda nada a medio hacer ocupando lugar.
+- En la interfaz nueva, cuando corre en Windows, una presentación con contraseña o dañada dice qué le
+  pasa y qué hacer (antes decía que faltaba PowerPoint).
+- En la interfaz nueva, cuando corre en Windows, la ventana que se está proyectando sigue en pantalla
+  si se reinicia la placa de video (antes se cortaba y decía que se había cerrado), y al pasar rápido
+  de canción ya no aparece la anterior en «Spotify u otro reproductor».
+- La interfaz nueva y la de siempre ya no se abren a la vez sobre la misma biblioteca: la segunda avisa
+  que EcclesiaCast ya está abierto.
 - La interfaz nueva, cuando corre en Windows, ya tiene el botón «🖥 Ventana», como la de siempre:
   elegir otra ventana (o usar el selector de Windows), mostrarla en vivo en la pantalla y en LIVE,
   PREVIEW y multivista, y guardarla en medios. En Mac sigue sin estar.

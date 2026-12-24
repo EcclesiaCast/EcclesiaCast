@@ -2623,10 +2623,31 @@ pantalla por pantalla.
 5. **El registro de VLC** (`VlcLog.Attach`) no va al registro del programa.
 6. **Al cerrar no se corta la copia liviana** que se esté haciendo (`LightVideoCache.Shutdown`).
 7. **El vigía de cuelgues** (`UiWatchdog`), que anota cuándo se traba la ventana.
-8. **Una segunda copia** no trae al frente la primera: avisa que ya está abierto. Además WPF usa un
-   mutex y la nueva un archivo (`DataFolderLock`), así que **las dos interfaces se pueden abrir a la
-   vez sobre la misma biblioteca**. Hay que resolverlo antes del instalador con las dos (tanda 33).
+8. **Una segunda copia** no trae al frente la primera: avisa que ya está abierto. (Que las dos
+   interfaces se abrieran a la vez sobre la misma biblioteca quedó resuelto en la revisión.)
 9. **El ícono del ejecutable** de `Desktop.Windows` (y la versión, que pone el instalador).
 
 Sin comprobar en una ventana real: el cierre de sesión de Windows con el programa abierto, la barra
 de título oscura y cuánto se quedan los cartelitos de ayuda.
+
+**Revisión de la 28t, lo decidido (24/12/2026, rama `claude/mac-batch-28t-review-a30de1`).**
+
+- **PowerPoint, en las dos interfaces:** `DeckTurns` reemplaza al candado. Una conversión no se puede
+  cortar, así que si PowerPoint se queda en una pregunta suya, las que esperan detrás avisan a los
+  5 minutos en vez de quedar para siempre. El PowerPoint del operador no se cierra si no contesta
+  cuántas presentaciones tiene.
+- **PowerPoint, sólo en la nueva:** una presentación con contraseña se reconoce antes (`DeckPassword`)
+  y no llega a PowerPoint; una dañada ya no dice que falta PowerPoint.
+- **Importar documentos, en las dos:** si falla a la mitad no queda la carpeta a medio hacer.
+- **Captura de ventanas:** si se reinicia la placa de video se sigue probando (`SteadyPictures`) con la
+  última imagen en pantalla. Sólo cerrar la ventana corta la captura.
+- **Lo que suena sigue duplicado, a propósito:** en WPF leer y dibujar están mezclados en un mismo
+  control, y separarlos arriesga lo que las iglesias usan hoy. Se va cuando se borre WPF.
+- **Una biblioteca, un solo programa:** la nueva toma además el mutex de WPF (`LibraryMutex`, por
+  `SystemParts.LibraryLock`). El nombre no se puede cambiar: lo buscan las versiones ya instaladas.
+- **`Desktop.Windows` se arma como `App`:** sin CET y sin los 58 MB de Whisper para Linux.
+- **Ya estaba en WPF y no se tocó:** al desenchufar el micrófono sigue diciendo que escucha; el modelo
+  bajado sólo se controla por tamaño y al cancelar queda el `.part`; el selector de Windows deja
+  elegir la pantalla entera, y entonces la salida se captura a sí misma; con la placa reiniciada WPF
+  deja la última imagen fija sin avisar; y una presentación con contraseña o dañada dice que falta
+  PowerPoint.
