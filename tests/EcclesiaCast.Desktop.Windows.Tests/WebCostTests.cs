@@ -125,10 +125,14 @@ public sealed class WebCostTests(HiddenProgram program, ITestOutputHelper output
         }
         else
         {
-            var own = (WebView2Window)await factory.CreateWindowAsync(window, WebWindowKind.Player);
+            // In the place the output gives it, which is a window of Avalonia's in between.
+            var place = new WebWindowHost { Width = 1536, Height = 864, HorizontalAlignment = HorizontalAlignment.Left };
+            root.Content = place;
+            await Task.Delay(300);
+            var own = (WebView2Window)await place.MakeAsync(factory, WebWindowKind.Player);
             made = own;
-            own.Resize(1920, 1080);
-            own.IsVisible = true;
+            place.Browser = own;
+            place.IsVisible = true;
             core = own.Core;
         }
 
