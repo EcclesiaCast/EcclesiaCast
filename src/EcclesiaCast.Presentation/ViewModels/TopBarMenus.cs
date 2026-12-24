@@ -36,7 +36,8 @@ public sealed record MenuRow(
     IReadOnlyList<MenuRow>? Rows = null,
     bool OnTop = false,
     bool IsName = false,
-    string? Gesture = null)
+    string? Gesture = null,
+    Core.Media.MediaItem? Media = null)
 {
     public static MenuRow Separator { get; } = new(MenuRowKind.Separator);
 

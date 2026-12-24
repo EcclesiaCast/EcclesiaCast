@@ -201,7 +201,13 @@
                             Click="BibleBackground_Click"
                             AutomationProperties.Name="Fondo de la Biblia"
                             ToolTip.Tip="{Binding BibleBackgroundHint}">
-                        <controls:SignedLabel Text="{Binding BibleBackgroundLabel}" MaxWidth="182"/>
+                        <DockPanel>
+                            <Border Name="BibleBackgroundThumb" DockPanel.Dock="Left" Width="28" Height="16" Margin="0,0,5,0" Background="Black" ClipToBounds="True"
+                                    IsVisible="{Binding BibleBackgroundPicture, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <Image Source="{Binding BibleBackgroundPicture}" Stretch="UniformToFill"/>
+                            </Border>
+                            <controls:SignedLabel Text="{Binding BibleBackgroundLabel}" MaxWidth="182"/>
+                        </DockPanel>
                     </Button>
                 </WrapPanel>
                 <!-- Sólo con una canción en la grilla: cuántas líneas lleva cada diapositiva -->
@@ -238,7 +244,13 @@
                         IsVisible="{Binding IsSongOpen}"
                         AutomationProperties.Name="Fondo de esta canción"
                         ToolTip.Tip="{Binding SongBackgroundHint}">
-                    <controls:SignedLabel Text="{Binding SongBackgroundLabel}" MaxWidth="182"/>
+                    <DockPanel>
+                        <Border Name="SongBackgroundThumb" DockPanel.Dock="Left" Width="28" Height="16" Margin="0,0,5,0" Background="Black" ClipToBounds="True"
+                                IsVisible="{Binding SongBackgroundPicture, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <Image Source="{Binding SongBackgroundPicture}" Stretch="UniformToFill"/>
+                        </Border>
+                        <controls:SignedLabel Text="{Binding SongBackgroundLabel}" MaxWidth="182"/>
+                    </DockPanel>
                 </Button>
                 <!-- Sólo con una presentación en la grilla -->
                 <Button Name="PresentationAddButton" DockPanel.Dock="Right" FontSize="11" Padding="8,3" Margin="10,0,0,0"

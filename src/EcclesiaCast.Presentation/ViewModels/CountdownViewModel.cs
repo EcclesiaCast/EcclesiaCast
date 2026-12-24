@@ -309,7 +309,7 @@ public sealed partial class CountdownViewModel : ObservableObject
                         _picked = true;
                         picked(item.Media);
                     },
-                    OnTop: item.OnTop && !tabOnTop, IsName: true))]));
+                    OnTop: item.OnTop && !tabOnTop, IsName: true, Media: item.Media))]));
         }
 
         return tabs.Count == 0

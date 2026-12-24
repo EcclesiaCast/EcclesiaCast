@@ -120,9 +120,61 @@ public sealed partial class CountdownWindow : Window
     private static void OpenMediaMenu(Control anchor, IReadOnlyList<EcclesiaCast.Presentation.ViewModels.MenuRow> rows, Action closed)
     {
         var menu = MainWindow.MenuOf(rows);
+        AddPictures(menu, rows);
         // A click on a row runs after Closed would otherwise be seen: look at it a moment later.
         menu.Closed += (_, _) => Dispatcher.UIThread.Post(closed);
         menu.Open(anchor);
+    }
+
+    /// <summary>
+    /// The small picture before each media's name, as WPF's menu has. Those of
+    /// a folder are read when its submenu opens, away from the screen's thread.
+    /// </summary>
+    internal static void AddPictures(ContextMenu menu, IReadOnlyList<EcclesiaCast.Presentation.ViewModels.MenuRow> rows)
+    {
+        var folders = menu.Items.OfType<MenuItem>().ToList();
+        for (var i = 0; i < folders.Count && i < rows.Count; i++)
+        {
+            var pending = new List<(MediaItem Media, Image Picture)>();
+            var entries = folders[i].Items.OfType<MenuItem>().ToList();
+            for (var j = 0; j < entries.Count && j < (rows[i].Rows?.Count ?? 0); j++)
+            {
+                if (rows[i].Rows![j].Media is not { } media)
+                    continue;
+
+                var picture = new Image { Stretch = Stretch.UniformToFill };
+                pending.Add((media, picture));
+                var name = new TextBlock { Text = media.Name, VerticalAlignment = VerticalAlignment.Center };
+                entries[j].Header = new StackPanel
+                {
+                    Orientation = Orientation.Horizontal,
+                    Children =
+                    {
+                        new Border
+                        {
+                            Width = 44, Height = 25, Margin = new Thickness(0, 0, 8, 0),
+                            Background = Brushes.Black, ClipToBounds = true, Child = picture,
+                        },
+                        name,
+                    },
+                };
+                AutomationProperties.SetName(entries[j], media.Name);
+            }
+
+            if (pending.Count == 0)
+                continue;
+
+            folders[i].SubmenuOpened += async (_, _) =>
+            {
+                var toLoad = pending.ToList();
+                pending.Clear();
+                foreach (var (media, picture) in toLoad)
+                {
+                    var path = media.Type == MediaType.Image ? media.Path : media.ThumbnailPath;
+                    picture.Source = await Task.Run(() => LoadSmall(path));
+                }
+            };
+        }
     }
 
     // ── Estilo ───────────────────────────────────────────────────
