@@ -27,7 +27,9 @@ internal sealed class WindowsWindowCapture : IWindowFrames
     private const int FullRate = 30;
     private const int LowRate = 12;
 
-    private PageCapture? _pictures;
+    private static readonly TimeSpan TryAgainEvery = TimeSpan.FromSeconds(1);
+
+    private SteadyPictures<PageCapture>? _pictures;
     private DispatcherTimer? _minimizedTimer;
     private nint _hwnd;
     private int _generation;
@@ -119,21 +121,13 @@ internal sealed class WindowsWindowCapture : IWindowFrames
         try
         {
             _hwnd = hwnd;
-            var size = item.Size;
             item.Closed += (_, _) => Dispatcher.UIThread.Post(() => End(generation));
-            _pictures = new PageCapture(
-                item, size.Width, size.Height,
-                frame =>
-                {
-                    if (FrameReady is not { } ready)
-                        return false;
-                    ready(frame);
-                    return true;
-                },
-                () => Dispatcher.UIThread.Post(() => End(generation)),
-                showCursor,
-                followSize: true,
-                every: () => TimeSpan.FromSeconds(1d / (PerformanceMode.IsLow ? LowRate : FullRate)));
+            // Only the window closing ends it: a video card that is reset does not.
+            _pictures = new SteadyPictures<PageCapture>(
+                onLost => Take(item, showCursor, onLost),
+                again => Dispatcher.UIThread.Post(() => _ = again()),
+                () => Task.Delay(TryAgainEvery));
+            _pictures.Start();
 
             if (hwnd != 0)
             {
@@ -155,7 +149,25 @@ internal sealed class WindowsWindowCapture : IWindowFrames
         }
     }
 
-    /// <summary>The window was closed (or its pictures ended by themselves) under this capture.</summary>
+    private PageCapture Take(GraphicsCaptureItem item, bool showCursor, Action onLost)
+    {
+        var size = item.Size;
+        return new PageCapture(
+            item, size.Width, size.Height,
+            frame =>
+            {
+                if (FrameReady is not { } ready)
+                    return false;
+                ready(frame);
+                return true;
+            },
+            onLost,
+            showCursor,
+            followSize: true,
+            every: () => TimeSpan.FromSeconds(1d / (PerformanceMode.IsLow ? LowRate : FullRate)));
+    }
+
+    /// <summary>The window was closed under this capture.</summary>
     private void End(int generation)
     {
         if (generation != _generation)
@@ -179,7 +191,7 @@ internal sealed class WindowsWindowCapture : IWindowFrames
             PictureGone?.Invoke();
     }
 
-    public void FrameShown() => _pictures?.Shown();
+    public void FrameShown() => _pictures?.Current?.Shown();
 
     private void CheckMinimized()
     {

@@ -254,7 +254,7 @@ internal sealed class PageCapture : IDisposable
             _lost = true;
         }
 
-        Log.Warning(ex, "Se cortó la imagen de la página web");
+        Log.Warning(ex, "Se cortó la imagen de la página web o de la ventana");
         _onLost();
     }
 
