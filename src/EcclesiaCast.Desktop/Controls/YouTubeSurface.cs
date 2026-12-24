@@ -214,6 +214,7 @@ public sealed class YouTubeSurface : Panel
     private void Load(IWebWindow browser)
     {
         _reported = false;
+        _played = false;
         browser.Navigate(YouTubePlayerPage.AddressOf(_current!, PlayerSound.Master));
 
         var asked = ++_answer;
@@ -273,14 +274,24 @@ public sealed class YouTubeSurface : Panel
     public void TogglePlayPause()
     {
         if (_state.IsPlaying)
+        {
             Pause();
-        else
-            Resume();
+            return;
+        }
+
+        // Asked for by hand, even with the output off.
+        _pausedForHiddenOutput = false;
+        Resume();
     }
 
+    /// <summary>
+    /// The output was switched off: a video that plays stops, and so does one
+    /// that is still loading, which would begin to sound with no screen. One
+    /// the operator had paused stays as it is.
+    /// </summary>
     public void PauseForHiddenOutput()
     {
-        if (_current is null || !_state.IsPlaying)
+        if (_current is null || _keepPaused || (_played && !_state.IsPlaying))
             return;
 
         _pausedForHiddenOutput = true;
@@ -293,7 +304,9 @@ public sealed class YouTubeSurface : Panel
             return;
 
         _pausedForHiddenOutput = false;
-        Resume();
+        // Under the logo it waits for it to go.
+        if (!_pausedForCover)
+            Resume();
     }
 
     /// <summary>
@@ -369,6 +382,9 @@ public sealed class YouTubeSurface : Panel
     /// <summary>The page of this video is alive.</summary>
     private bool _reported;
 
+    /// <summary>It got to play: until then, one that is not playing is one that is loading.</summary>
+    private bool _played;
+
     private void OnMessage(object? sender, WebMessage message)
     {
         // Only the program's own page gives orders. And the last words of the
@@ -423,8 +439,10 @@ public sealed class YouTubeSurface : Panel
                 Duration: TimeSpan.FromSeconds(Math.Max(0, duration)));
 
             // A video begins on its own (autoplay): under the logo or the black
-            // screen, or where a paused one fell, it is stopped again.
-            if (_state.IsPlaying && (_pausedForCover || _keepPaused))
+            // screen, with the output off, or where a paused one fell, it is
+            // stopped again.
+            _played |= _state.IsPlaying;
+            if (_state.IsPlaying && (_pausedForCover || _pausedForHiddenOutput || _keepPaused))
                 Pause();
 
             if (_resumeAt > TimeSpan.Zero && duration > 0)

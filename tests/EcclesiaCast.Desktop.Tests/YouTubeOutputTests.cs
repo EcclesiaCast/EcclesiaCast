@@ -280,6 +280,47 @@ public sealed class YouTubeOutputTests : IDisposable
     }
 
     [AvaloniaFact]
+    public void Switched_off_while_it_loads_it_does_not_begin_to_sound()
+    {
+        _output.EnsureVisible(Projector);
+        _presentation.ShowBackground(Video());
+        Settle();
+        // The page is there, but the video has not begun.
+        Report(0, playing: false);
+
+        _output.HideOutput();
+        Settle();
+        Browser.Calls();
+        Report(0.3, playing: true);
+        Assert.Equal("pause()", Browser.Calls());
+        Report(0.3, playing: false);
+
+        // Back on, it plays; under the logo it waits for it to go.
+        _presentation.ShowState(OutputState.Logo);
+        _output.EnsureVisible(Projector);
+        Settle();
+        Assert.DoesNotContain("play()", Browser.Calls());
+        _presentation.ShowState(OutputState.Content);
+        Settle();
+        Assert.Contains("play()", Browser.Calls());
+        Report(1, playing: true);
+        Assert.Equal("", Browser.Calls());
+    }
+
+    [AvaloniaFact]
+    public void Paused_by_the_operator_it_stays_so_when_the_output_comes_back()
+    {
+        Project(Video());
+        Report(20, playing: false);
+
+        _output.HideOutput();
+        _output.EnsureVisible(Projector);
+        Settle();
+
+        Assert.DoesNotContain("play()", Browser.Calls());
+    }
+
+    [AvaloniaFact]
     public void Taken_off_or_changed_for_a_picture_it_goes_silent_and_out_of_sight()
     {
         Project(Video());
