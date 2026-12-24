@@ -68,6 +68,9 @@ public sealed partial class MainWindow : Window
         {
             _heldShortcut = null;
             _keysDown.Remove(e.Key);
+            // The same for the key of ⌘+⌫: taken for held, the next one would do nothing.
+            if (e.Key is Key.LWin or Key.RWin)
+                _keysDown.Clear();
         }, RoutingStrategies.Tunnel, handledEventsToo: true);
         Deactivated += (_, _) =>
         {
