@@ -123,9 +123,14 @@ public sealed class InstallerUpdates(
 
         // The long form that Windows gives is not understood by what starts programs.
         var path = new string(name, 0, (int)length);
-        return path.StartsWith(@"\\?\UNC\", StringComparison.Ordinal) ? @"\\" + path[8..]
+        path = path.StartsWith(@"\\?\UNC\", StringComparison.Ordinal) ? @"\\" + path[8..]
             : path.StartsWith(@"\\?\", StringComparison.Ordinal) ? path[4..]
             : path;
+
+        // A name only the long form can say («carpeta.») would be another file in the short one.
+        return Path.GetFullPath(path) == path
+            ? path
+            : throw new IOException("El instalador quedó en una carpeta con un nombre que Windows no abre.");
     }
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "GetFinalPathNameByHandleW")]
