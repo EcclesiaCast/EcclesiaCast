@@ -48,9 +48,15 @@ public static class YouTubePlayerPage
     {
         var loop = media.EndBehavior == VideoEndBehavior.Loop ? "1" : "0";
         var muted = media.Muted ? "1" : "0";
-        return $"https://{Host}/{FileName}"
-            + $"?v={Uri.EscapeDataString(media.YouTubeId!)}&loop={loop}&muted={muted}&volume={media.Volume}&master={master}";
+        return StartOf(media.YouTubeId!)
+            + $"loop={loop}&muted={muted}&volume={media.Volume}&master={master}";
     }
+
+    /// <summary>Whether <paramref name="address"/> is this page, from its own host, with that video.</summary>
+    public static bool IsPageOf(string address, string videoId) =>
+        address.StartsWith(StartOf(videoId), StringComparison.Ordinal);
+
+    private static string StartOf(string videoId) => $"https://{Host}/{FileName}?v={Uri.EscapeDataString(videoId)}&";
 
     public const string Html = """
         <!doctype html>

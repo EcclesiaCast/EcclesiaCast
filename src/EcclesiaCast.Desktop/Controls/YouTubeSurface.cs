@@ -371,10 +371,10 @@ public sealed class YouTubeSurface : Panel
 
     private void OnMessage(object? sender, WebMessage message)
     {
-        // The last words of the video before are not this one's: its end would
-        // take the new one off.
+        // Only the program's own page gives orders. And the last words of the
+        // video before are not this one's: its end would take the new one off.
         if (!ReferenceEquals(sender, _browser) || _current is not { } current
-            || !message.Source.Contains($"?v={Uri.EscapeDataString(current.YouTubeId!)}&", StringComparison.Ordinal))
+            || !YouTubePlayerPage.IsPageOf(message.Source, current.YouTubeId!))
             return;
 
         var text = message.Text;

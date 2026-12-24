@@ -191,6 +191,31 @@ public sealed class YouTubeOutputTests : IDisposable
     }
 
     [AvaloniaFact]
+    public void Only_the_programs_own_page_gives_orders()
+    {
+        Project(Video(), Operator);
+        var orders = 0;
+        _output.VideoEnded += (_, _) => orders++;
+        _output.TurnOffRequested += (_, _) => orders++;
+
+        foreach (var strange in new[]
+                 {
+                     "https://otra.example/player.html?v=abc123def45&loop=0",
+                     "https://player.ecclesiacast.local.otra.example/player.html?v=abc123def45&loop=0",
+                     "http://player.ecclesiacast.local/player.html?v=abc123def45&loop=0",
+                     "https://otra.example/?a=https://player.ecclesiacast.local/player.html?v=abc123def45&loop=0",
+                 })
+        {
+            Browser.Say("ended", strange);
+            Browser.Say("esc", strange);
+            Browser.Say("t 90;200;0", strange);
+        }
+
+        Assert.Equal(0, orders);
+        Assert.Equal(TimeSpan.FromSeconds(1), _output.Playback.Position);
+    }
+
+    [AvaloniaFact]
     public void The_logo_and_the_black_screen_hide_it_and_stop_it()
     {
         Project(Video());
