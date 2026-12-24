@@ -215,7 +215,8 @@ public sealed class YouTubeSurface : Panel
     {
         _reported = false;
         _played = false;
-        browser.Navigate(YouTubePlayerPage.AddressOf(_current!, PlayerSound.Master));
+        _loadedSound = (_current!.Muted, PlayerSound.Master);
+        browser.Navigate(YouTubePlayerPage.AddressOf(_current, PlayerSound.Master));
 
         var asked = ++_answer;
         DispatcherTimer.RunOnce(() =>
@@ -382,6 +383,9 @@ public sealed class YouTubeSurface : Panel
     /// <summary>The page of this video is alive.</summary>
     private bool _reported;
 
+    /// <summary>The sound the page was loaded with.</summary>
+    private (bool Muted, int Master) _loadedSound;
+
     /// <summary>It got to play: until then, one that is not playing is one that is loading.</summary>
     private bool _played;
 
@@ -460,9 +464,11 @@ public sealed class YouTubeSurface : Panel
             _answer++;
             SetBlur(_blur);
             SetBrightness(_brightness);
-            // Muted or un-muted while it was loading.
-            if (_current!.Muted)
-                Run("mute()");
+            // Muted or un-muted, or the general volume moved, while it was loading.
+            if (_loadedSound.Master != PlayerSound.Master)
+                Run($"setMaster({PlayerSound.Master})");
+            if (_loadedSound.Muted != _current!.Muted)
+                Run(_current.Muted ? "mute()" : "unmute()");
         }
 
         if (_hint is { } hint)

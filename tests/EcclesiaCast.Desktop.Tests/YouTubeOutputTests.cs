@@ -216,6 +216,22 @@ public sealed class YouTubeOutputTests : IDisposable
     }
 
     [AvaloniaFact]
+    public void The_sound_changed_while_it_loads_reaches_it()
+    {
+        _output.EnsureVisible(Projector);
+        _presentation.ShowBackground(Video(muted: true));
+        Settle();
+        _presentation.RefreshBackground(Video(muted: false));
+        PlayerSound.Master = 35;
+        Settle();
+        // Said to a page that was not there yet.
+        Browser.Calls();
+
+        Report(0, playing: false);
+        Assert.EndsWith("setMaster(35) unmute()", Browser.Calls());
+    }
+
+    [AvaloniaFact]
     public void The_logo_and_the_black_screen_hide_it_and_stop_it()
     {
         Project(Video());
