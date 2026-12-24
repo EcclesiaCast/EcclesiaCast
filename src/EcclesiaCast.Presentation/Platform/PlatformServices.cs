@@ -50,6 +50,13 @@ public static class PlatformServices
     /// <summary>The spelling checker of the text boxes; null in WPF, which uses the one of Windows, and in the tests.</summary>
     public static ISpellChecker? Spelling { get; set; }
 
+    /// <summary>
+    /// A test edition, which runs next to the program the church uses: the
+    /// phone control and the pages for OBS keep to ports of their own, or the
+    /// one opened first would take the other's. False in WPF.
+    /// </summary>
+    public static bool IsTestEdition { get; set; }
+
     /// <summary>The paths, or null before the program set them (some tests never do).</summary>
     public static IPlatformPaths? PathsIfSet => _paths;
 

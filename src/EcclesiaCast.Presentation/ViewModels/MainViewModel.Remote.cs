@@ -30,8 +30,13 @@ public sealed partial class MainViewModel
 
     private const string RemotePinKey = "remote.pin";
     private const string RemoteObsPinKey = "remote.obsPin";
-    private const string RemotePortKey = "remote.port";
     private const string RemoteEnabledKey = "remote.enabled";
+
+    /// <summary>Apart in a test edition: a copy of the church's library brings the church's port in it.</summary>
+    internal static string RemotePortKey => PlatformServices.IsTestEdition ? "remote.port.prueba" : "remote.port";
+
+    /// <summary>Far enough from each other: a taken port tries the nine after it.</summary>
+    internal static int FirstRemotePort => PlatformServices.IsTestEdition ? 8180 : 8080;
 
     private RemoteControlServer? _remote;
 
@@ -82,7 +87,7 @@ public sealed partial class MainViewModel
             _settings.Set(RemotePinKey, pin);
         }
 
-        var port = int.TryParse(_settings.Get(RemotePortKey), out var saved) ? saved : 8080;
+        var port = int.TryParse(_settings.Get(RemotePortKey), out var saved) ? saved : FirstRemotePort;
 
         // Whoever had OBS set up before the two PINs were split keeps working: the
         // OBS PIN starts equal to the phone's until they ask for another.

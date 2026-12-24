@@ -132,6 +132,7 @@ public static class Composition
         PlatformServices.Timers = timers;
         PlatformServices.Notices = platform.Notices;
         PlatformServices.Paths = platform.Paths;
+        PlatformServices.IsTestEdition = TestEdition.IsTest;
         PlatformServices.Video = videoEngine;
         PlatformServices.ProgramVolume = platform.Parts.ProgramVolume;
         // The logo that comes with the program, the same picture as WPF's.
