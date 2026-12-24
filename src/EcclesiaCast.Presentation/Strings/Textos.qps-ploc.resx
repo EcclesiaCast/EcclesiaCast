@@ -208,6 +208,36 @@
   <data name="Actualizar.Aviso.GitHub" xml:space="preserve">
     <value>[Ñõ šë püđõ ƀüšçãŕ: ĜïţĤüƀ ñõ çõñţëšţó çõmõ šë ëšpëŕãƀã. Pŕõƀá đë ñüëvõ máš ţãŕđë. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Actualizar.GuardandoCopia" xml:space="preserve">
+    <value>[Ĝüãŕđãñđõ üñã çõpïã đë ţü ƀïƀľïõţëçã põŕ ľãš đüđãš… ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Instalando" xml:space="preserve">
+    <value>[Ïñšţãľãñđõ. ËççľëšïãÇãšţ šë çïëŕŕã ý šë vüëľvë ã ãƀŕïŕ šõľõ… ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Error.Permiso" xml:space="preserve">
+    <value>[Ŵïñđõŵš ñõ đïõ ëľ pëŕmïšõ pãŕã ïñšţãľãŕ ľã ãçţüãľïžãçïóñ, ãší qüë ñõ šë ïñšţãľó ñãđã. Põđéš pŕõƀãŕ đë ñüëvõ ý ãçëpţãŕ ëľ pëŕmïšõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Error.Instalador" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãƀŕïŕ ëľ ïñšţãľãđõŕ đë ľã ãçţüãľïžãçïóñ, ãší qüë ñõ šë ïñšţãľó ñãđã. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Prueba.Marca" xml:space="preserve">
+    <value>[ëđïçïóñ đë pŕüëƀã ~~~~~~]</value>
+  </data>
+  <data name="Prueba.Titulo" xml:space="preserve">
+    <value>[ËççľëšïãÇãšţ (ëđïçïóñ đë pŕüëƀã) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Prueba.NoAbre" xml:space="preserve">
+    <value>[Ľã ëđïçïóñ đë pŕüëƀã ñõ šë ãƀŕë põŕqüë ñõ püëđë üšãŕ šü pŕõpïã çãŕpëţã, ý ľã ţüýã ñõ šë ţõçã. {0} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Prueba.NombreNoSirve" xml:space="preserve">
+    <value>[«{0}» ñõ šïŕvë çõmõ ñõmƀŕë đë ľã çãŕpëţã đë pŕüëƀã. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Prueba.CarpetaEsAcceso" xml:space="preserve">
+    <value>[Ľã çãŕpëţã đë pŕüëƀã {0} ëš üñ ãççëšõ ã õţŕã çãŕpëţã. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Prueba.NoSePuedeUsar" xml:space="preserve">
+    <value>[Ŵïñđõŵš đïçë: {0} ~~~~~~]</value>
+  </data>
   <data name="Canciones.PowerPoint.SinPowerPoint" xml:space="preserve">
     <value>[Ëš đëľ fõŕmãţõ vïëjõ ý ëñ ëšţã çõmpüţãđõŕã ñõ ĥãý PõŵëŕPõïñţ: ĝüãŕđãľã çõmõ .ppţẋ ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>

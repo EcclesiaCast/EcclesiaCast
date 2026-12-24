@@ -214,8 +214,9 @@ public sealed class DesktopShell : IShell
 /// (<see cref="SystemParts.Web"/>). yt-dlp is
 /// (batch 24b): where this system has its helpers (<see cref="Presentation.Services.HelperTools"/>),
 /// 🔗, «Descargar para uso local», 💾 and YouTube in Música are offered.
-/// The updates are on the Mac only (batch 25, <see cref="Services.MacUpdates"/>):
-/// on Windows the program people install is the WPF one, which updates itself.
+/// The updates are on the Mac (batch 25, <see cref="Services.MacUpdates"/>) and
+/// where the system brings what starts an installer
+/// (<see cref="Services.InstallerUpdates"/>).
 /// </summary>
 public sealed class AvaloniaPlatformInfo(SystemParts? parts = null) : IPlatformInfo
 {
@@ -224,7 +225,7 @@ public sealed class AvaloniaPlatformInfo(SystemParts? parts = null) : IPlatformI
     public bool IsAvailable(Feature feature) => feature switch
     {
         Feature.YouTubeTools => Presentation.Services.HelperTools.Current is not null,
-        Feature.Updates => OperatingSystem.IsMacOS(),
+        Feature.Updates => OperatingSystem.IsMacOS() || parts?.Installer is not null,
         Feature.WebPanel or Feature.YouTubeLive or Feature.YouTubeBrowser => parts?.Web is not null,
         Feature.PowerPoint => parts?.Decks is not null,
         Feature.NowPlaying => parts?.NowPlaying is not null,

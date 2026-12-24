@@ -20,6 +20,17 @@ public static class Program
     public static int Run(string[] args, SystemParts parts)
     {
         App.Parts = parts;
+
+        // A test edition that cannot use its own folder says so and ends: no
+        // folder, log or library is touched.
+        Services.TestEdition.Start();
+        if (Services.TestEdition.Refusal is { } refusal)
+        {
+            App.Refusal = refusal;
+            BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+            return 1;
+        }
+
         var paths = DesktopPlatform.SystemPaths;
 
         // One copy per library, before the log and the library are touched
@@ -28,7 +39,12 @@ public static class Program
         using var library = TakeLibrary(paths.DataFolder, parts, TimeSpan.FromSeconds(1.5));
         if (library is null)
         {
-            if (DataFolderLock.Owner(paths.DataFolder) is { } first && EcclesiaCast.Platform.Mac.MacOtherCopy.BringToFront(first))
+            // On Windows the project of the system looks for it (the WPF one
+            // writes no process number); on a Mac, by that number.
+            var first = DataFolderLock.Owner(paths.DataFolder);
+            if (parts.BringOtherCopy is { } bring
+                    ? bring(first)
+                    : first is { } id && EcclesiaCast.Platform.Mac.MacOtherCopy.BringToFront(id))
                 return 0;
 
             App.AlreadyOpen = true;

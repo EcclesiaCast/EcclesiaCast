@@ -9,11 +9,12 @@ using Serilog;
 namespace EcclesiaCast.Desktop.Views;
 
 /// <summary>
-/// The notice of a new version on a Mac (batch 25), as WPF's UpdateWindow on
-/// Windows: what it brings and «Actualizar ahora», «Más tarde» or «Saltar esta
-/// versión». «Actualizar ahora» does not close it: the same window shows the
-/// download, the error if something fails, and then that the new version is
-/// ready, with the choice of closing now or when the program is closed.
+/// The notice of a new version, as WPF's UpdateWindow: what it brings and
+/// «Actualizar ahora», «Más tarde» or «Saltar esta versión». «Actualizar
+/// ahora» does not close it: the same window shows the download and the error
+/// if something fails. With an installer (Windows) it then starts it and the
+/// program closes; on a Mac (batch 25) it says the new version is ready, with
+/// the choice of closing now or when the program is closed.
 ///
 /// Not modal: updating is not urgent and the main window keeps working
 /// behind it. Downloading never touches the output; only closing does, and
@@ -25,6 +26,7 @@ public sealed partial class UpdateWindow : Window
 
     private readonly UpdateOffer _offer;
     private readonly IMacUpdateSteps _steps;
+    private readonly IInstallerUpdateSteps? _installer;
     private CancellationTokenSource? _cancellation;
     private bool _details;
     private Action? _main;
@@ -51,6 +53,18 @@ public sealed partial class UpdateWindow : Window
             ShowReady();
         else
             ShowOffer();
+    }
+
+    public UpdateWindow(UpdateOffer offer, string installedVersion, IInstallerUpdateSteps installer)
+    {
+        InitializeComponent();
+        _offer = offer;
+        _steps = null!;
+        _installer = installer;
+
+        VersionsText.Text = string.Format(Textos.Actualizar_Versiones, installedVersion, offer.Version);
+        ShowNotes(details: false);
+        ShowOffer();
     }
 
     /// <summary>Raised when the operator chooses «Saltar esta versión».</summary>
@@ -186,6 +200,12 @@ public sealed partial class UpdateWindow : Window
 
     private async Task UpdateAsync()
     {
+        if (_installer is not null)
+        {
+            await InstallAsync(_installer);
+            return;
+        }
+
         // Where the program is decides first: from the .dmg or Descargas
         // there is nothing to download, the Mac would not let it in.
         var place = _steps.Place();
@@ -225,12 +245,65 @@ public sealed partial class UpdateWindow : Window
         }
     }
 
+    /// <summary>
+    /// The update of Windows, as WPF's: asked before anything when the output
+    /// is on, and asked again if it went on while downloading; then the
+    /// installer starts and the program closes.
+    /// </summary>
+    private async Task InstallAsync(IInstallerUpdateSteps installer)
+    {
+        if (!ConfirmClosing(installer.IsProjecting))
+            return;
+
+        _cancellation?.Dispose();
+        _cancellation = new CancellationTokenSource();
+        var cancellation = _cancellation.Token;
+
+        ShowProgress(Textos.Actualizar_Preparando, -1);
+        try
+        {
+            var path = await installer.PrepareAsync(_offer, new Progress<UpdateProgress>(OnProgress), cancellation);
+            cancellation.ThrowIfCancellationRequested();
+
+            // The download can take minutes: the output may have gone on
+            // meanwhile, and it must not be closed without asking.
+            if (installer.IsProjecting && !ConfirmClosing(true))
+            {
+                ShowOffer();
+                return;
+            }
+
+            ShowProgress(Textos.Actualizar_Instalando, -1);
+            Log.Information("Instalando la versión {Version} desde {Path}", _offer.Version, path);
+            installer.InstallAndClose(path);
+        }
+        catch (OperationCanceledException)
+        {
+            Log.Information("Se canceló la actualización a {Version}", _offer.Version);
+            if (IsVisible)
+                ShowOffer();
+        }
+        catch (UpdateException ex)
+        {
+            Log.Warning(ex, "No se pudo actualizar a {Version} ({Step})", _offer.Version, ex.Failure);
+            ShowError(MessageOf(ex));
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Falló la actualización a {Version}", _offer.Version);
+            ShowError(Textos.Actualizar_Error_Inesperado);
+        }
+    }
+
+    /// <summary>Closing ends the output: whoever is projecting says so first.</summary>
+    private static bool ConfirmClosing(bool projecting) =>
+        !projecting
+        || Notice.Confirm(Textos.Actualizar_CerrarProyeccion, Textos.Actualizar_Si, Textos.Actualizar_AhoraNo,
+            Textos.Actualizar_Ventana);
+
     private void CloseAndUpdate()
     {
-        // Closing ends the output: whoever is projecting says so first.
-        if (_steps.IsProjecting
-            && !Notice.Confirm(Textos.Actualizar_CerrarProyeccion, Textos.Actualizar_Si, Textos.Actualizar_AhoraNo,
-                Textos.Actualizar_Ventana))
+        if (!ConfirmClosing(_steps.IsProjecting))
             return;
 
         ShowProgress(Textos.Actualizar_Cambiando, -1);
@@ -252,6 +325,10 @@ public sealed partial class UpdateWindow : Window
         UpdateFailure.Invalid => Textos.Actualizar_Error_Invalida,
         UpdateFailure.Backup => Textos.Actualizar_Error_Copia,
         UpdateFailure.Unpack => Textos.Actualizar_Error_Abrir,
+        // ERROR_CANCELLED (1223): the operator said no to Windows' permission.
+        UpdateFailure.Launch => ex.InnerException is System.ComponentModel.Win32Exception { NativeErrorCode: 1223 }
+            ? Textos.Actualizar_Error_Permiso
+            : Textos.Actualizar_Error_Instalador,
         _ => Textos.Actualizar_Error_Inesperado,
     };
 
@@ -270,6 +347,9 @@ public sealed partial class UpdateWindow : Window
                 break;
             case UpdateStep.Verifying:
                 ShowProgress(Textos.Actualizar_Comprobando, -1);
+                break;
+            case UpdateStep.BackingUp when _installer is not null:
+                ShowProgress(Textos.Actualizar_GuardandoCopia, -1);
                 break;
             case UpdateStep.Unpacking:
                 ShowProgress(Textos.Actualizar_Abriendo, -1);

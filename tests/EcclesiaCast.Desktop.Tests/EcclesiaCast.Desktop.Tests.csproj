@@ -25,6 +25,8 @@
   <!-- The made-up songs, Bibles and library that the WPF screens bench draws too. -->
   <ItemGroup>
     <Compile Include="..\pantallas-de-muestra\*.cs" LinkBase="Muestra" />
+    <!-- Core's local web server, so no update test ever goes to GitHub. -->
+    <Compile Include="..\EcclesiaCast.Core.Tests\Updates\LocalHttpServer.cs" LinkBase="Muestra" />
   </ItemGroup>
 
   <ItemGroup>

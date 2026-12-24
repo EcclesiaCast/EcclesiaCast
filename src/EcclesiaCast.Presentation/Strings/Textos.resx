@@ -283,6 +283,46 @@
     <value>No se pudo buscar: GitHub no contestó como se esperaba. Probá de nuevo más tarde.</value>
     <comment>Notice when GitHub answered something else than the list of versions (too many requests, for example).</comment>
   </data>
+  <data name="Actualizar.GuardandoCopia" xml:space="preserve">
+    <value>Guardando una copia de tu biblioteca por las dudas…</value>
+    <comment>Windows update: the library is copied before the installer starts.</comment>
+  </data>
+  <data name="Actualizar.Instalando" xml:space="preserve">
+    <value>Instalando. EcclesiaCast se cierra y se vuelve a abrir solo…</value>
+    <comment>Windows update: the installer is starting.</comment>
+  </data>
+  <data name="Actualizar.Error.Permiso" xml:space="preserve">
+    <value>Windows no dio el permiso para instalar la actualización, así que no se instaló nada. Podés probar de nuevo y aceptar el permiso.</value>
+    <comment>Windows update: the permission question was refused.</comment>
+  </data>
+  <data name="Actualizar.Error.Instalador" xml:space="preserve">
+    <value>No se pudo abrir el instalador de la actualización, así que no se instaló nada.</value>
+    <comment>Windows update: the installer did not start.</comment>
+  </data>
+  <data name="Prueba.Marca" xml:space="preserve">
+    <value>edición de prueba</value>
+    <comment>Added to the title of the operator's window in a test edition.</comment>
+  </data>
+  <data name="Prueba.Titulo" xml:space="preserve">
+    <value>EcclesiaCast (edición de prueba)</value>
+    <comment>Title of the notice of a test edition that cannot open.</comment>
+  </data>
+  <data name="Prueba.NoAbre" xml:space="preserve">
+    <value>La edición de prueba no se abre porque no puede usar su propia carpeta, y la tuya no se toca. {0}</value>
+    <comment>A test edition cannot use its folder. {0} is why.</comment>
+  </data>
+  <data name="Prueba.NombreNoSirve" xml:space="preserve">
+    <value>«{0}» no sirve como nombre de la carpeta de prueba.</value>
+    <comment>Why a test edition does not open. {0} is the name written in the marker file.</comment>
+  </data>
+  <data name="Prueba.CarpetaEsAcceso" xml:space="preserve">
+    <value>La carpeta de prueba {0} es un acceso a otra carpeta.</value>
+    <comment>Why a test edition does not open. {0} is the folder.</comment>
+  </data>
+  <data name="Prueba.NoSePuedeUsar" xml:space="preserve">
+    <value>Windows dice: {0}</value>
+    <comment>Why a test edition does not open: the system's own message.</comment>
+  </data>
   <data name="Canciones.PowerPoint.SinPowerPoint" xml:space="preserve">
     <value>Es del formato viejo y en esta computadora no hay PowerPoint: guardala como .pptx</value>
     <comment>Why an old presentation (.ppt) gave no song: nothing on this computer turns it into .pptx.</comment>

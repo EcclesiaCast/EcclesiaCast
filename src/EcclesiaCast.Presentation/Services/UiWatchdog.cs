@@ -1,8 +1,7 @@
-using System.Windows.Threading;
 using EcclesiaCast.Core.Diagnostics;
 using Serilog;
 
-namespace EcclesiaCast.App.Services;
+namespace EcclesiaCast.Presentation.Services;
 
 /// <summary>
 /// Notices when the operator window stops answering and writes it in the log
@@ -12,7 +11,11 @@ namespace EcclesiaCast.App.Services;
 /// window is frozen, and the answer that finally comes tells how long it lasted.
 /// While everything works it costs one cheap wake-up per half second.
 /// </summary>
-public sealed class UiWatchdog(Dispatcher dispatcher)
+/// <param name="post">
+/// Queues an action on the window's thread, at its normal priority. It may
+/// throw when that thread is ending with the program.
+/// </param>
+public sealed class UiWatchdog(Action<Action> post)
 {
     private static readonly TimeSpan Interval = TimeSpan.FromMilliseconds(500);
     private static readonly TimeSpan Threshold = TimeSpan.FromSeconds(2);
@@ -58,8 +61,7 @@ public sealed class UiWatchdog(Dispatcher dispatcher)
 
             if (_detector.Check(now) is { Kind: FreezeEventKind.Frozen } frozen)
             {
-                Log.Warning(
-                    "Ventana congelada: hace {Seconds:0.0} s que no responde. Últimas acciones: {Trail}",
+                Log.Warning("Ventana congelada: hace {Seconds:0.0} s que no responde. Últimas acciones: {Trail}",
                     frozen.Duration.TotalSeconds, ActionTrail.Shared.Describe(now));
             }
 
@@ -69,7 +71,7 @@ public sealed class UiWatchdog(Dispatcher dispatcher)
             _detector.PingSent(now);
             try
             {
-                dispatcher.BeginInvoke(DispatcherPriority.Normal, Answered);
+                post(Answered);
             }
             catch (Exception ex) when (ex is InvalidOperationException or TaskCanceledException)
             {
@@ -85,8 +87,7 @@ public sealed class UiWatchdog(Dispatcher dispatcher)
         var now = DateTimeOffset.Now;
         if (_detector.PingAnswered(now) is { Kind: FreezeEventKind.Recovered } recovered)
         {
-            Log.Warning(
-                "Ventana descongelada: estuvo {Seconds:0.0} s sin responder. Últimas acciones: {Trail}",
+            Log.Warning("Ventana descongelada: estuvo {Seconds:0.0} s sin responder. Últimas acciones: {Trail}",
                 recovered.Duration.TotalSeconds, ActionTrail.Shared.Describe(now));
         }
     }

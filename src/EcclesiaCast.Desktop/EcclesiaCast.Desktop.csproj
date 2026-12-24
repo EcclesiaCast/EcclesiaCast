@@ -58,6 +58,8 @@
        out next to the program. -->
   <ItemGroup>
     <AvaloniaResource Include="Assets\Fonts\**\*.ttf" />
+    <!-- The logo that comes with the program: WPF's own picture. -->
+    <AvaloniaResource Include="..\EcclesiaCast.App\Assets\logo-ecclesiacast.png" Link="Assets\logo-ecclesiacast.png" />
     <None Include="Assets\Fonts\**\OFL.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 

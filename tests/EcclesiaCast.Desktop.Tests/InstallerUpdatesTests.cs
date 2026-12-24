@@ -1,0 +1,210 @@
+using System.Security.Cryptography;
+using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
+using Avalonia.Interactivity;
+using Avalonia.Threading;
+using EcclesiaCast.Core.Tests.Updates;
+using EcclesiaCast.Core.Updates;
+using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Desktop.Services;
+using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
+
+namespace EcclesiaCast.Desktop.Tests;
+
+/// <summary>
+/// The update with an installer (Windows). Everything is local: a server on
+/// this computer gives the list and the file, and the launcher only writes
+/// down what it was asked to run. No installer is ever downloaded or started.
+/// </summary>
+public sealed class InstallerUpdatesTests : IDisposable
+{
+    private readonly string _folder = Directory.CreateTempSubdirectory("ecclesiacast-update-").FullName;
+    private readonly byte[] _installer = [.. Enumerable.Range(0, 4096).Select(i => (byte)i)];
+
+    private static CancellationToken Cancel => TestContext.Current.CancellationToken;
+
+    public void Dispose()
+    {
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        try { Directory.Delete(_folder, recursive: true); } catch (IOException) { }
+    }
+
+    private sealed class FakeLauncher : IInstallerLauncher
+    {
+        public List<(string Path, string Arguments)> Launched { get; } = [];
+
+        public void Launch(string installerPath, string arguments) => Launched.Add((installerPath, arguments));
+    }
+
+    private sealed class Signatures(SignatureInfo installed, SignatureInfo candidate) : ISignatureReader
+    {
+        public SignatureInfo Read(string path) => path.EndsWith("-setup.exe", StringComparison.Ordinal) ? candidate : installed;
+    }
+
+    private (InstallerUpdates Updates, FakeLauncher Launcher, List<string> Closed) Make(ISignatureReader? signatures = null)
+    {
+        var dbPath = Path.Combine(_folder, "ecclesiacast.db");
+        using (var db = new AppDbContext(dbPath))
+            db.Database.EnsureCreated();
+
+        var launcher = new FakeLauncher();
+        var closed = new List<string>();
+        var updates = new InstallerUpdates(
+            new MemorySettings(), () => false, new FeedbackSession(new MemorySettings(), _folder), launcher,
+            signatures ?? new Signatures(SignatureInfo.Unsigned, SignatureInfo.Unsigned), _folder, dbPath)
+        {
+            Work = Path.Combine(_folder, "bajada"),
+            Close = () => closed.Add("closed"),
+        };
+        return (updates, launcher, closed);
+    }
+
+    private UpdateOffer Offer(string url, byte[]? announced = null) => new(
+        AppVersion.TryParse("9.0.0")!, "v9.0.0", false, "• Algo.",
+        new ReleaseAsset("EcclesiaCast-9.0.0-setup.exe", url, _installer.Length,
+            Convert.ToHexString(SHA256.HashData(announced ?? _installer)).ToLowerInvariant()),
+        "• Algo.");
+
+    [Fact]
+    public async Task It_offers_the_installer_of_windows_and_not_the_one_of_the_mac()
+    {
+        var list = """
+            [{"tag_name":"v9.0.0","body":"- Algo","assets":[
+              {"name":"EcclesiaCast-9.0.0-mac-chip-apple.zip","browser_download_url":"https://example.com/m.zip","size":1},
+              {"name":"EcclesiaCast-9.0.0-setup.exe","browser_download_url":"https://example.com/s.exe","size":2}]}]
+            """;
+        using var server = new LocalHttpServer(_ => ServerResponse.Ok(list));
+        var (made, _, _) = Make();
+        var updates = new InstallerUpdates(new MemorySettings(), () => false, new FeedbackSession(new MemorySettings(), _folder),
+            new FakeLauncher(), new Signatures(SignatureInfo.Unsigned, SignatureInfo.Unsigned), _folder, "x.db")
+        {
+            FeedUrl = server.BaseUrl,
+        };
+
+        var offer = await updates.SearchAsync(AppVersion.TryParse("1.0.0")!, skipped: null);
+
+        Assert.Equal("EcclesiaCast-9.0.0-setup.exe", offer!.Installer.Name);
+    }
+
+    [Fact]
+    public async Task A_good_file_is_downloaded_the_library_copied_and_the_installer_run_before_closing()
+    {
+        using var server = new LocalHttpServer(_ => ServerResponse.Ok(_installer));
+        var (updates, launcher, closed) = Make();
+
+        var path = await updates.PrepareAsync(Offer(server.BaseUrl + "/s.exe"), new Progress<UpdateProgress>(), Cancel);
+
+        Assert.Equal(_installer, await File.ReadAllBytesAsync(path, Cancel));
+        Assert.True(File.Exists(Path.Combine(_folder, "respaldos", "antes-de-9.0.0.db")));
+        Assert.Empty(launcher.Launched);
+        Assert.Empty(closed);
+
+        updates.InstallAndClose(path);
+
+        Assert.Equal([(path, UpdateInstaller.InstallerArguments)], launcher.Launched);
+        Assert.Equal(["closed"], closed);
+    }
+
+    [Fact]
+    public async Task A_file_that_is_not_the_announced_one_is_thrown_away_and_nothing_runs()
+    {
+        using var server = new LocalHttpServer(_ => ServerResponse.Ok(_installer));
+        var (updates, launcher, _) = Make();
+
+        var failed = await Assert.ThrowsAsync<UpdateException>(() => updates.PrepareAsync(
+            Offer(server.BaseUrl + "/s.exe", announced: [1, 2, 3]), new Progress<UpdateProgress>(), Cancel));
+
+        Assert.Equal(UpdateFailure.Invalid, failed.Failure);
+        Assert.False(File.Exists(Path.Combine(_folder, "bajada", "EcclesiaCast-9.0.0-setup.exe")));
+        Assert.Empty(launcher.Launched);
+    }
+
+    [Fact]
+    public async Task An_unsigned_installer_is_refused_when_the_installed_program_is_signed()
+    {
+        using var server = new LocalHttpServer(_ => ServerResponse.Ok(_installer));
+        var (updates, launcher, _) = Make(new Signatures(new SignatureInfo("CN=EcclesiaCast", true), SignatureInfo.Unsigned));
+
+        var failed = await Assert.ThrowsAsync<UpdateException>(() => updates.PrepareAsync(
+            Offer(server.BaseUrl + "/s.exe"), new Progress<UpdateProgress>(), Cancel));
+
+        Assert.Equal(UpdateFailure.Invalid, failed.Failure);
+        Assert.Empty(launcher.Launched);
+    }
+
+    // ── La ventana ───────────────────────────────────────────────
+
+    private sealed class FakeSteps : IInstallerUpdateSteps
+    {
+        public bool IsProjecting { get; set; }
+
+        public Exception? PrepareFails { get; set; }
+
+        public List<string> Done { get; } = [];
+
+        public Task<string> PrepareAsync(UpdateOffer offer, IProgress<UpdateProgress> progress, CancellationToken cancellation)
+        {
+            Done.Add("prepare");
+            return PrepareFails is null ? Task.FromResult("setup.exe") : Task.FromException<string>(PrepareFails);
+        }
+
+        public void InstallAndClose(string installerPath) => Done.Add("install " + installerPath);
+    }
+
+    private UpdateWindow Open(FakeSteps steps)
+    {
+        var window = new UpdateWindow(Offer("https://example.com/s.exe"), "1.5.0", steps);
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        return window;
+    }
+
+    private static void Update(Window window)
+    {
+        window.FindControl<Button>("MainButton")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    [AvaloniaFact]
+    public void Update_now_downloads_and_runs_the_installer()
+    {
+        var steps = new FakeSteps();
+        var window = Open(steps);
+
+        Update(window);
+
+        Assert.Equal(["prepare", "install setup.exe"], steps.Done);
+        Assert.Equal(Textos.Actualizar_Instalando, window.FindControl<TextBlock>("StatusText")!.Text);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void While_projecting_it_asks_first_and_no_leaves_everything_as_it_was()
+    {
+        using var notices = new AnsweringNotices(yes: false);
+        var steps = new FakeSteps { IsProjecting = true };
+        var window = Open(steps);
+
+        Update(window);
+
+        Assert.Empty(steps.Done);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void A_refused_permission_is_said_in_words()
+    {
+        var steps = new FakeSteps
+        {
+            PrepareFails = new UpdateException(UpdateFailure.Launch, "x", new System.ComponentModel.Win32Exception(1223)),
+        };
+        var window = Open(steps);
+
+        Update(window);
+
+        Assert.Equal(Textos.Actualizar_Error_Permiso, window.FindControl<TextBlock>("ErrorText")!.Text);
+        window.Close();
+    }
+}

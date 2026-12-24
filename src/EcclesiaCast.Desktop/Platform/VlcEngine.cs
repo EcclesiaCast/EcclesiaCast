@@ -38,6 +38,8 @@ public static class VlcEngine
             // --no-volume-save: VLC must not keep a volume or a mute of its own
             // between runs (see PlayerSound).
             var engine = new LibVLC("--no-osd", "--quiet", "--no-volume-save");
+            // VLC's own errors go to the program's log, as in WPF.
+            EcclesiaCast.Presentation.Services.VlcLog.Attach(engine);
             Log.Information("LibVLC {Version} listo", engine.Version);
             return engine;
         }

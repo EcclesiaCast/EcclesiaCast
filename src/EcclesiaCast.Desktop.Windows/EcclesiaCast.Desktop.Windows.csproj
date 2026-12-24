@@ -16,7 +16,17 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Off as in the WPF program, until VLC, Whisper and WebView2 are tried with it on. -->
     <CETCompat>false</CETCompat>
+    <!-- The WPF program's icon and names; the version comes with -p:Version, as for App. -->
+    <ApplicationIcon>..\EcclesiaCast.App\app.ico</ApplicationIcon>
+    <AssemblyTitle>EcclesiaCast</AssemblyTitle>
+    <Product>EcclesiaCast</Product>
   </PropertyGroup>
+
+  <!-- A test edition built with -p:TestEdition=true knows it is one even if
+       the marker file next to it is lost (installer/armar-prueba-windows.ps1). -->
+  <ItemGroup Condition="'$(TestEdition)' == 'true'">
+    <AssemblyMetadata Include="TestEdition" Value="true" />
+  </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="EcclesiaCast.Desktop.Windows.Tests" />

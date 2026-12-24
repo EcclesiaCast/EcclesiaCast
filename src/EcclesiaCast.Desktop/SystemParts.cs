@@ -12,6 +12,19 @@ public sealed class SystemParts
 {
     public static SystemParts None { get; } = new();
 
+    /// <summary>What starts an update's setup.exe; without it the program does not update itself this way.</summary>
+    public Core.Updates.IInstallerLauncher? Installer { get; init; }
+
+    /// <summary>What the installer of this system left chosen (a Bible package to import).</summary>
+    public IInstallerSettings? InstallerChoices { get; init; }
+
+    /// <summary>
+    /// Brings to the front the copy that already has the data folder, given the
+    /// process number that copy wrote, if it wrote one (the WPF program does
+    /// not). False when it cannot be found.
+    /// </summary>
+    public Func<int?, bool>? BringOtherCopy { get; init; }
+
     /// <summary>The browser: the web panel, YouTube over the internet and its account, the search of lyrics by a line.</summary>
     public IWebBrowserFactory? Web { get; init; }
 

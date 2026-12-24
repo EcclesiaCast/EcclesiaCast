@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using EcclesiaCast.App.Platform;
 using EcclesiaCast.App.Services;
 using EcclesiaCast.Presentation.ViewModels;
@@ -359,7 +360,7 @@ public partial class App : Application
         _services.GetRequiredService<UpdateChecker>().StartAutomaticCheck();
 
         // Last, so the slow start-up is not mistaken for a freeze.
-        _watchdog = new UiWatchdog(Dispatcher);
+        _watchdog = new UiWatchdog(action => Dispatcher.BeginInvoke(DispatcherPriority.Normal, action));
         _watchdog.Start();
     }
 

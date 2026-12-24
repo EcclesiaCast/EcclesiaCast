@@ -8,6 +8,7 @@ using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
@@ -24,9 +25,13 @@ public sealed partial class App : Application
 {
     private ServiceProvider? _services;
     private ProgramRun? _run;
+    private UiWatchdog? _watchdog;
 
     /// <summary>Another copy holds this library (Program.cs): this one only says so and ends.</summary>
     public static bool AlreadyOpen { get; set; }
+
+    /// <summary>A test edition that cannot use its folder (Program.cs): this one only says why and ends.</summary>
+    public static string? Refusal { get; set; }
 
     /// <summary>What the project of this system adds (Program.cs).</summary>
     public static SystemParts Parts { get; set; } = SystemParts.None;
@@ -35,15 +40,18 @@ public sealed partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime alone && AlreadyOpen)
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime alone && (AlreadyOpen || Refusal is not null))
         {
             // Another copy has this library and could not be brought to the
-            // front: say where it is, and open nothing.
+            // front, or a test edition has no folder: say so, and open nothing.
             alone.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             Dispatcher.UIThread.Post(() =>
             {
                 PlatformServices.Notices = new AvaloniaNotices();
-                Notice.Show(SystemTexts.AlreadyOpen(CommandKey.System), "EcclesiaCast");
+                if (Refusal is { } why)
+                    Notice.Show(string.Format(Textos.Prueba_NoAbre, why), Textos.Prueba_Titulo, NoticeKind.Error);
+                else
+                    Notice.Show(SystemTexts.AlreadyOpen(CommandKey.System), "EcclesiaCast");
                 alone.Shutdown();
             });
         }
@@ -108,6 +116,9 @@ public sealed partial class App : Application
         _run = run;
 
         var main = new MainWindow { DataContext = vm };
+        // A test edition says so in the title, to tell it from the church's program.
+        if (TestEdition.IsTest)
+            main.Title = $"{main.Title} ({Textos.Prueba_Marca})";
         main.AttachLayoutPersistence(
             _services.GetRequiredService<Presentation.Services.MainWindowSettings>(),
             _services.GetRequiredService<Presentation.Services.UiModeChoice>());
@@ -133,6 +144,13 @@ public sealed partial class App : Application
             // itself waits for the operator, as WPF's ContentRendered does.
             Dispatcher.UIThread.Post(() =>
             {
+                // Last, so the slow start-up is not mistaken for a freeze.
+                _watchdog ??= new UiWatchdog(action => Dispatcher.UIThread.Post(action, DispatcherPriority.Normal));
+                _watchdog.Start();
+
+                if (DiskSpaceWarning.Check() is { } lowSpace)
+                    Notice.Show(lowSpace, DiskSpaceWarning.Title, NoticeKind.Warning);
+
                 // A copy made on another computer may point at pictures and
                 // videos that are not here (an old copy without its files, or
                 // tabs left out of it): asked first, as WPF does before its
@@ -152,8 +170,8 @@ public sealed partial class App : Application
                     () => run.Feedback.AskAfterCrash(run.LastRunCrashed));
             });
 
-            // The quiet search of a new version (only on a Mac, batch 25).
-            _services?.GetService<MacUpdates>()?.StartAutomaticCheck();
+            // The quiet search of a new version (Mac, and Windows where it installs).
+            _services?.GetService<ProgramUpdates>()?.StartAutomaticCheck();
         };
 
         // An error while the program is in use: a line in the status bar and
@@ -174,9 +192,13 @@ public sealed partial class App : Application
         // First the end of the session, as WPF's OnExit: the minutes once and
         // the mark of a run in progress taken away.
         _run?.End();
+        _watchdog?.Stop();
 
         if (_services is null)
             return;
+
+        // A light copy being made is cut: left running, ffmpeg would outlive the program.
+        LightVideoCache.Shutdown();
 
         // Stop listening on the network before the process goes away.
         var vm = _services.GetService<MainViewModel>();

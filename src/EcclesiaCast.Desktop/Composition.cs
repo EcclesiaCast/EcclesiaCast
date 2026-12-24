@@ -1,3 +1,4 @@
+using Avalonia.Platform;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Core.Presentation;
@@ -44,9 +45,24 @@ public sealed record DesktopPlatform(
             : new(SystemPaths, new MacOutputWindowNative(), new MacPowerGuard(),
                 screens, operatorScreen, notices, video);
 
-    /// <summary>The folders of this system, read once (the log needs them before anything else).</summary>
-    public static IPlatformPaths SystemPaths { get; } =
-        OperatingSystem.IsWindows() ? new WindowsPlatformPaths() : new MacPlatformPaths();
+    private static IPlatformPaths? _systemPaths;
+
+    /// <summary>
+    /// The folders of this system, read once (the log needs them before anything
+    /// else), and those of the test edition where the package is one.
+    /// </summary>
+    public static IPlatformPaths SystemPaths => _systemPaths ??= MakeSystemPaths();
+
+    private static IPlatformPaths MakeSystemPaths()
+    {
+        TestEdition.Start();
+        // A test edition that cannot open has no business knowing any folder.
+        if (TestEdition.Refusal is { } refusal)
+            throw new InvalidOperationException(refusal);
+
+        IPlatformPaths system = OperatingSystem.IsWindows() ? new WindowsPlatformPaths() : new MacPlatformPaths();
+        return TestEdition.DataFolder is { } folder ? new TestEditionPaths(system, folder) : system;
+    }
 }
 
 /// <summary>
@@ -118,6 +134,9 @@ public static class Composition
         PlatformServices.Paths = platform.Paths;
         PlatformServices.Video = videoEngine;
         PlatformServices.ProgramVolume = platform.Parts.ProgramVolume;
+        // The logo that comes with the program, the same picture as WPF's.
+        PlatformServices.DefaultLogoPicture = () => AssetLoader.Open(
+            new Uri("avares://EcclesiaCast.Desktop/Assets/logo-ecclesiacast.png"));
         // As WPF, before any player: it says when the speakers were changed.
         platform.Parts.SoundOutputs?.Start();
         // PDF pages: the reader the project of the system brings (Windows), or
@@ -150,7 +169,7 @@ public static class Composition
             services.AddSingleton(_ => thumbnails(platform.Paths));
         else
             services.AddSingleton<IThumbnailer, AvaloniaThumbnailer>();
-        services.AddSingleton<IInstallerSettings, NoInstallerSettings>();
+        services.AddSingleton(platform.Parts.InstallerChoices ?? new NoInstallerSettings());
         if (platform.Parts.Web is { } web)
             services.AddSingleton(web);
         Pictures.BringsRemote = platform.Parts.Web is not null;
@@ -264,9 +283,23 @@ public static class Composition
         services.AddSingleton<IPixabayWindow, AvaloniaPixabayWindow>();
         services.AddSingleton<IGlobalSearchDialog, AvaloniaGlobalSearchDialog>();
 
-        // The updates: on a Mac the program updates itself (batch 25); the
-        // Avalonia program on Windows is only for trying it out and does not.
-        if (OperatingSystem.IsMacOS())
+        // The updates: on a Mac the program updates itself (batch 25); on
+        // Windows it runs the new setup.exe, where the project of the system
+        // brings what starts it (a test edition does not).
+        if (platform.Parts.Installer is { } installer && !OperatingSystem.IsMacOS())
+        {
+            services.AddSingleton(sp => new InstallerUpdates(
+                sp.GetRequiredService<ISettingsStore>(),
+                IsProjecting(sp),
+                sp.GetRequiredService<FeedbackSession>(),
+                installer,
+                new EcclesiaCast.Core.Updates.WindowsSignatureReader(),
+                platform.Paths.DataFolder,
+                dbPath));
+            services.AddSingleton<IUpdates>(sp => sp.GetRequiredService<InstallerUpdates>());
+            services.AddSingleton<ProgramUpdates>(sp => sp.GetRequiredService<InstallerUpdates>());
+        }
+        else if (OperatingSystem.IsMacOS())
         {
             services.AddSingleton(sp => new MacUpdates(
                 sp.GetRequiredService<ISettingsStore>(),
@@ -276,6 +309,7 @@ public static class Composition
                 platform.Paths.DataFolder,
                 dbPath));
             services.AddSingleton<IUpdates>(sp => sp.GetRequiredService<MacUpdates>());
+            services.AddSingleton<ProgramUpdates>(sp => sp.GetRequiredService<MacUpdates>());
         }
         else
         {
@@ -302,6 +336,12 @@ public static class Composition
 
         services.AddSingleton<MainViewModel>();
         return services.BuildServiceProvider();
+    }
+
+    private static Func<bool> IsProjecting(IServiceProvider services)
+    {
+        var projection = services.GetRequiredService<IProjectionWindowService>();
+        return () => projection.IsOutputVisible;
     }
 
     /// <summary>
