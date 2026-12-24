@@ -472,11 +472,18 @@ sesión y las letras por una frase, en Avalonia cuando corre en Windows (es la
 tanda 29 de la tabla). En Mac siguen sin estar. Lo decidido y las medidas están
 al final. **Falta verlo en una ventana real y con internet.**
 
+**Tanda 28t (24/12, rama `claude/mac-batch-28t-windows-parts-a61b28`, sobre la
+revisión de la 28s):** en Avalonia cuando corre en Windows, **PowerPoint**, lo
+que suena y las teclas, la **captura de ventanas**, **seguir la canción**,
+miniaturas, volumen y parlante (es la tanda 30 de la tabla). Al final está lo
+decidido y **la lista de lo que todavía falta en Windows**. **Falta verlo en una
+ventana real.**
+
 | Tanda | Objetivo | Modelo | Tam. |
 |---|---|---|---|
 | **28** | Panel web en la interfaz nueva de Windows (WebView2 dibujando en una imagen). **Hecha el 23/12 como tanda 28r** | Opus | **G** |
 | **29** | YouTube, navegador de YouTube y búsqueda de musica.com en la interfaz nueva de Windows. **Hecha el 23/12 como tanda 28s** | Opus | M |
-| **30** | Conectar lo de Windows: captura de ventanas, lo que suena, teclas, miniaturas, seguir la canción | Sonnet | M |
+| **30** | Conectar lo de Windows: captura de ventanas, lo que suena, teclas, miniaturas, seguir la canción. **Hecha el 24/12 como tanda 28t** | Sonnet | M |
 | **31** | Corrector de ortografía con Hunspell, para los dos sistemas. **Hecha el 23/12 como tanda 28q** | Opus | M |
 | **32** | Medir el rendimiento de las dos interfaces en tu notebook | Sonnet | C |
 | **33** | Instalador con las dos interfaces y un acceso «interfaz anterior» de respaldo | Sonnet | C |
@@ -2579,3 +2586,47 @@ push, sobre b776d4f):
   (se compara sólo el final del nombre); si el programa se corta en plena descarga, el archivo de la
   sesión queda en la carpeta temporal; y las ventanas nuevas que abre la de YouTube son las del
   navegador, sin controles del programa.
+
+**Tanda 28t, lo decidido (24/12/2026, rama `claude/mac-batch-28t-windows-parts-a61b28`).**
+
+Se conectó en la interfaz nueva, cuando corre en Windows, lo que sólo tiene Windows (es la tanda 30
+de la tabla). Cada parte entra por `SystemParts`; en Mac siguen sin estar y `MissingOnMac.cs` no
+cambió.
+
+- **PowerPoint directo:** `PowerPointConverter` detrás de `QueuedDecks` (de a una, se puede cancelar,
+  al cerrar se espera a la que esté en curso) y las macros apagadas mientras convierte. El candado y
+  las macros valen también para WPF.
+- **Lo que suena y las teclas:** `WindowsNowPlaying` repite en `Platform.Windows` lo que WPF tiene en
+  `App/Controls/SystemMediaPlayer`, que no se tocó: hasta que WPF se borre hay dos copias.
+- **Captura de otra ventana:** mismos cuadros por segundo y avisos que WPF, con el camino de la 28r
+  (`PageCapture`). La enumeración de ventanas y el pedido de captura se mudaron a `Platform.Windows`
+  (`OpenWindows`, `CaptureItems`) y los usan las dos.
+- **Seguir la canción:** `SongListener` y el oído con Whisper se mudaron de `App` a
+  `Platform.Windows/Listening`, sin cambios; `Desktop.Windows` trae los paquetes de Whisper.
+- **Lo menor:** miniaturas (`WindowsThumbnailer`: Explorador y, si no, VLC con `VideoFrameGrabber`,
+  que usan las dos), volumen del programa y cambio de parlante. Que la PC no frene al programa ya
+  funcionaba.
+- **Sólo se confirma a mano:** convertir con el PowerPoint real y cancelarlo, Spotify y las teclas,
+  capturar ventanas reales (cerrarlas, minimizarlas, cambiarlas de tamaño, el selector de Windows),
+  el micrófono y la bajada del modelo, desenchufar un parlante y las miniaturas de videos propios.
+
+**Lo que en Windows todavía tiene WPF y la interfaz nueva no (revisado el 24/12/2026, sólo anotado).**
+Sale de comparar `Feature` y `App/App.xaml.cs` con el arranque de Avalonia; no es una comparación
+pantalla por pantalla.
+
+1. **Buscar e instalar la versión nueva** (`Feature.Updates`, `UpdateChecker`). Tiene tanda propia.
+2. **El paquete de Biblia elegido en el instalador** no se ofrece: la interfaz nueva usa
+   `NoInstallerSettings` en los dos sistemas.
+3. **El logo de fábrica** no se crea: nadie pone `PlatformServices.DefaultLogoPicture` (tampoco en
+   Mac).
+4. **El aviso de poco espacio en disco al abrir** (`DiskSpaceWarning`); sólo está al bajar de Pixabay.
+5. **El registro de VLC** (`VlcLog.Attach`) no va al registro del programa.
+6. **Al cerrar no se corta la copia liviana** que se esté haciendo (`LightVideoCache.Shutdown`).
+7. **El vigía de cuelgues** (`UiWatchdog`), que anota cuándo se traba la ventana.
+8. **Una segunda copia** no trae al frente la primera: avisa que ya está abierto. Además WPF usa un
+   mutex y la nueva un archivo (`DataFolderLock`), así que **las dos interfaces se pueden abrir a la
+   vez sobre la misma biblioteca**. Hay que resolverlo antes del instalador con las dos (tanda 33).
+9. **El ícono del ejecutable** de `Desktop.Windows` (y la versión, que pone el instalador).
+
+Sin comprobar en una ventana real: el cierre de sesión de Windows con el programa abierto, la barra
+de título oscura y cuánto se quedan los cartelitos de ayuda.
