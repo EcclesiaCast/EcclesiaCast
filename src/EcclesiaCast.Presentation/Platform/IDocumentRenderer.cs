@@ -23,6 +23,9 @@ public interface IRenderableDocument
 /// <summary>Turns a slide deck into a PDF with the program the church has for it.</summary>
 public interface IDeckConverter
 {
+    /// <summary>The program that opens decks is on this computer.</summary>
+    bool IsInstalled { get; }
+
     /// <summary>
     /// The PDF's path, or null when the program that opens decks is not
     /// installed. Blocks while it works: call it off the screen's thread. A

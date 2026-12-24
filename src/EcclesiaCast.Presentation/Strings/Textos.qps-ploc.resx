@@ -3296,6 +3296,15 @@
   <data name="Medios.PowerPoint.Cancelado" xml:space="preserve">
     <value>[Šë çãñçëľó: ľã pŕëšëñţãçïóñ ñõ šë ãĝŕëĝó. ~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Medios.PowerPoint.Ocupado" xml:space="preserve">
+    <value>[PõŵëŕPõïñţ šïĝüë õçüpãđõ çõñ õţŕã pŕëšëñţãçïóñ. Fïjãţë šï ţïëñë üñã vëñţãñã ãƀïëŕţã ëšpëŕãñđõ üñã ŕëšpüëšţã (põŕ ëjëmpľõ, üñã çõñţŕãšëñã), çëŕŕãľã ý pŕõƀá đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.PowerPoint.ConClave" xml:space="preserve">
+    <value>[ľã pŕëšëñţãçïóñ pïđë üñã çõñţŕãšëñã pãŕã ãƀŕïŕšë. Ãƀŕïľã ëñ PõŵëŕPõïñţ, šãçãľë ľã çõñţŕãšëñã õ ĝüãŕđãľã çõmõ PĐF, ý võľvé ã ţŕãëŕľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.PowerPoint.NoSePudo" xml:space="preserve">
+    <value>[PõŵëŕPõïñţ ñõ ľã püđõ ãƀŕïŕ õ çõñvëŕţïŕ. Pŕõƀá ãƀŕïŕľã ëñ PõŵëŕPõïñţ ý ĝüãŕđãŕľã çõmõ PĐF: ëľ PĐF ëñţŕã šïñ pŕõƀľëmã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Musica.Sonando.Titulo" xml:space="preserve">
     <value>[ŠPÕŢÏFÝ Ü ÕŢŔÕ ŔËPŔÕĐÜÇŢÕŔ ~~~~~~~~]</value>
   </data>

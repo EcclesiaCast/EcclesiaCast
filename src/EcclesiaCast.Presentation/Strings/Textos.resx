@@ -3882,6 +3882,18 @@ Tocá ⟳ para abrirlo otra vez.</value>
     <value>Se canceló: la presentación no se agregó.</value>
     <comment>Status bar, after cancelling a PowerPoint being brought in.</comment>
   </data>
+  <data name="Medios.PowerPoint.Ocupado" xml:space="preserve">
+    <value>PowerPoint sigue ocupado con otra presentación. Fijate si tiene una ventana abierta esperando una respuesta (por ejemplo, una contraseña), cerrala y probá de nuevo.</value>
+    <comment>Status bar: the presentation before this one does not end.</comment>
+  </data>
+  <data name="Medios.PowerPoint.ConClave" xml:space="preserve">
+    <value>la presentación pide una contraseña para abrirse. Abrila en PowerPoint, sacale la contraseña o guardala como PDF, y volvé a traerla.</value>
+    <comment>Status bar, after «No se pudo leer el documento: »: the presentation has a password.</comment>
+  </data>
+  <data name="Medios.PowerPoint.NoSePudo" xml:space="preserve">
+    <value>PowerPoint no la pudo abrir o convertir. Probá abrirla en PowerPoint y guardarla como PDF: el PDF entra sin problema.</value>
+    <comment>Status bar, after «No se pudo leer el documento: »: PowerPoint is there but failed (a damaged file, for one).</comment>
+  </data>
   <data name="Musica.Sonando.Titulo" xml:space="preserve">
     <value>SPOTIFY U OTRO REPRODUCTOR</value>
     <comment>Música tab (Windows): title of what other programs are playing. In capitals, like the other titles of the panel.</comment>

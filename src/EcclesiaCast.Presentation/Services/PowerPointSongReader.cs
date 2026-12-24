@@ -20,7 +20,19 @@ public static class PowerPointSongReader
         IReadOnlyList<string> paths, CancellationToken cancel = default)
     {
         var old = paths.Where(IsOld).ToList();
-        var converted = old.Count > 0 ? PlatformServices.Decks?.ToPptx(old, cancel) : [];
+        IReadOnlyList<string?>? converted = [];
+        string? busy = null;
+        try
+        {
+            if (old.Count > 0)
+                converted = PlatformServices.Decks?.ToPptx(old, cancel);
+        }
+        catch (DeckException ex)
+        {
+            // PowerPoint did not get to the old ones; the new ones are read all the same.
+            busy = ex.Message;
+        }
+
         if (cancel.IsCancellationRequested)
         {
             foreach (var copy in converted ?? [])
@@ -38,6 +50,10 @@ public static class PowerPointSongReader
             if (!IsOld(path))
             {
                 songs.Add(ReadOne(path, path));
+            }
+            else if (busy is not null)
+            {
+                songs.Add(new PowerPointSong(path, null, busy));
             }
             else if (converted is null)
             {

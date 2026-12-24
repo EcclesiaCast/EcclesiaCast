@@ -77,6 +77,8 @@ public sealed class DocumentImporterTests : IDisposable
 
     private sealed class Converter : IDeckConverter
     {
+        public bool IsInstalled => true;
+
         public string? ToPdf(string deckPath, CancellationToken cancel = default) => null;
 
         public IReadOnlyList<string?>? ToPptx(IReadOnlyList<string> deckPaths, CancellationToken cancel = default) => null;

@@ -128,6 +128,8 @@ public sealed class DeckImportTests : IDisposable
     {
         private int _running;
 
+        public bool IsInstalled => true;
+
         public TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
         public ManualResetEventSlim Let { get; } = new();

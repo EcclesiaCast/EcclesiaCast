@@ -1,7 +1,9 @@
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Services;
 using Serilog;
 
 namespace EcclesiaCast.Platform.Windows;
@@ -41,22 +43,20 @@ public sealed class PowerPointConverter : IDeckConverter
     /// One conversion at a time, whoever asks: they share one PowerPoint, and
     /// one finishing would turn macros back on, or close it, under the other.
     /// </summary>
-    private static readonly Lock OneAtATime = new();
+    private static readonly DeckTurns Turns = new(DeckTurns.LongestDeck);
+
+    private static Type? Program => Type.GetTypeFromProgID("PowerPoint.Application");
+
+    public bool IsInstalled => Program is not null;
 
     private static string?[]? Convert(
-        IReadOnlyList<string> deckPaths, int format, string extension, CancellationToken cancel)
-    {
-        lock (OneAtATime)
-            return ConvertAlone(deckPaths, format, extension, cancel);
-    }
+        IReadOnlyList<string> deckPaths, int format, string extension, CancellationToken cancel) =>
+        Turns.Run(deckPaths.Count, () => ConvertAlone(deckPaths, format, extension, cancel), cancel);
 
     private static string?[]? ConvertAlone(
         IReadOnlyList<string> deckPaths, int format, string extension, CancellationToken cancel)
     {
-        cancel.ThrowIfCancellationRequested();
-
-        var type = Type.GetTypeFromProgID("PowerPoint.Application");
-        if (type is null)
+        if (Program is not { } type)
         {
             Log.Information("No hay PowerPoint instalado: la presentación no se puede convertir sola");
             return null;

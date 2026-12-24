@@ -132,6 +132,8 @@ public sealed class WindowsPartsTests
 
     private sealed class NoDecks : IDeckConverter
     {
+        public bool IsInstalled => false;
+
         public string? ToPdf(string deckPath, CancellationToken cancel = default) => null;
 
         public IReadOnlyList<string?>? ToPptx(IReadOnlyList<string> deckPaths, CancellationToken cancel = default) => null;
