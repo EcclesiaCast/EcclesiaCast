@@ -39,10 +39,13 @@ public static class YouTubeCookies
             controller.IsVisible = false;
 
             var all = await controller.CoreWebView2.CookieManager.GetCookiesAsync(null);
-            return await YouTubeSessionFile.WriteAsync(all.Select(c => new BrowserCookie(
-                c.Domain, c.Path, c.Name, c.Value,
-                c.IsSession ? null : new DateTimeOffset(c.Expires.ToUniversalTime()),
-                c.IsSecure, c.IsHttpOnly)));
+            // The cookies of other pages are not even read.
+            return await YouTubeSessionFile.WriteAsync(all
+                .Where(c => YouTubeSessionFile.IsGoogleDomain(c.Domain))
+                .Select(c => new BrowserCookie(
+                    c.Domain, c.Path, c.Name, c.Value,
+                    c.IsSession ? null : new DateTimeOffset(c.Expires.ToUniversalTime()),
+                    c.IsSecure, c.IsHttpOnly)));
         }
         catch (Exception ex)
         {

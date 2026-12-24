@@ -43,6 +43,15 @@ public sealed class YouTubeSessionFileTests : IDisposable
         Assert.Equal(signedIn ? 1 : 0, Directory.GetFiles(_folder).Length);
     }
 
+    [Theory]
+    [InlineData(".youtube.com", true)]
+    [InlineData("accounts.google.com", true)]
+    [InlineData(".YouTube.com", true)]
+    [InlineData(".musica.com", false)]
+    [InlineData("google.com.prueba.example", false)]
+    public void What_is_of_the_session_is_known_by_its_domain(string domain, bool ofTheSession) =>
+        Assert.Equal(ofTheSession, YouTubeSessionFile.IsGoogleDomain(domain));
+
     [Fact]
     public async Task A_file_that_cannot_be_written_leaves_nothing()
     {

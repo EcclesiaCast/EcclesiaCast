@@ -47,7 +47,8 @@ public static class YouTubeSessionFile
         return path;
     }
 
-    private static bool IsGoogleDomain(string domain)
+    /// <summary>Of YouTube or Google: the others are of no use to yt-dlp.</summary>
+    public static bool IsGoogleDomain(string domain)
     {
         var host = domain.TrimStart('.');
         return host.EndsWith("youtube.com", StringComparison.OrdinalIgnoreCase)
