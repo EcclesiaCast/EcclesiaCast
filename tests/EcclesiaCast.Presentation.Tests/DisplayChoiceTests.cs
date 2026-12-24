@@ -14,12 +14,16 @@ public sealed class DisplayChoiceTests
 
     private sealed class Screens(params DisplayInfo[] all) : IDisplayProvider
     {
-        public IReadOnlyList<DisplayInfo> GetDisplays() => all;
+        public DisplayInfo[] All { get; set; } = all;
+
+        public IReadOnlyList<DisplayInfo> GetDisplays() => All;
     }
 
     private sealed class Operator(DisplayInfo on, bool guards) : IOperatorScreen
     {
-        public bool Holds(DisplayInfo display) => display.X == on.X && display.Y == on.Y;
+        public DisplayInfo On { get; set; } = on;
+
+        public bool Holds(DisplayInfo display) => display.X == On.X && display.Y == On.Y;
 
         public bool GuardsTheChoice => guards;
     }
@@ -84,6 +88,86 @@ public sealed class DisplayChoiceTests
             platform: new AllFeatures(Feature.FloatingOutput), screens: [Laptop]);
 
         Assert.Null(vm.SelectedDisplay);
+    }
+
+    [Fact]
+    public void A_number_given_to_the_operators_screen_while_open_is_not_followed()
+    {
+        using var world = new ViewModelWorld();
+        var screens = new Screens(Laptop, Projector);
+        var vm = world.Build(displayProvider: screens, operatorScreen: new Operator(Laptop, guards: true));
+        Assert.Equal(Projector, vm.SelectedDisplay?.Info);
+
+        // The projector's cable is pulled and Windows calls the laptop \\.\DISPLAY2.
+        screens.All = [Laptop with { DeviceName = Projector.DeviceName }];
+        vm.RefreshDisplaysCommand.Execute(null);
+
+        Assert.True(vm.SelectedDisplay is null or { Floating: true });
+    }
+
+    [Fact]
+    public void The_chosen_monitor_is_followed_to_its_new_number_the_next_time()
+    {
+        using var world = new ViewModelWorld();
+        var vm = Build(world, null, null, Laptop, screens: [Laptop, Projector, Tv]);
+        vm.SelectedDisplay = vm.Displays.Single(d => d.Info == Tv);
+        vm.SelectedDisplay = vm.Displays.Single(d => d.Info == Projector);
+        Assert.Equal(@"\\.\DISPLAY2", world.Settings.Get("output.choice"));
+
+        var laptop = Laptop with { DeviceName = @"\\.\DISPLAY2" };
+        var projector = Projector with { DeviceName = @"\\.\DISPLAY1" };
+        vm = Build(world, null, null, laptop, screens: [laptop, projector]);
+
+        Assert.Equal(projector, vm.SelectedDisplay?.Info);
+    }
+
+    [Fact]
+    public void Once_the_operators_window_is_in_place_what_was_guessed_leaves_its_screen()
+    {
+        using var world = new ViewModelWorld();
+        // At start the operator is taken to be on the main screen; the window comes back on the second.
+        var where = new Operator(Laptop, guards: true);
+        var vm = world.Build(displayProvider: new Screens(Laptop, Projector), operatorScreen: where);
+        Assert.Equal(Projector, vm.SelectedDisplay?.Info);
+
+        where.On = Projector;
+        vm.OperatorPlaced();
+
+        Assert.Equal(Laptop, vm.SelectedDisplay?.Info);
+        Assert.NotEqual(Laptop, vm.SelectedStageDisplay?.Info);
+        // It was the program's choice: nothing is written for the next time.
+        Assert.Null(world.Settings.Get("output.choice"));
+    }
+
+    [Fact]
+    public void What_the_operator_chose_is_left_alone_when_the_window_is_in_place()
+    {
+        using var world = new ViewModelWorld();
+        var where = new Operator(Laptop, guards: true);
+        var vm = world.Build(displayProvider: new Screens(Laptop, Projector, Tv), operatorScreen: where);
+        vm.SelectedDisplay = vm.Displays.Single(d => d.Info == Tv);
+
+        where.On = Tv;
+        vm.OperatorPlaced();
+
+        Assert.Equal(Tv, vm.SelectedDisplay?.Info);
+    }
+
+    [Fact]
+    public void Wpf_writes_and_follows_the_name_alone()
+    {
+        using var world = new ViewModelWorld();
+        var screens = new Screens(Laptop, Projector, Tv);
+        var vm = world.Build(displayProvider: screens, operatorScreen: new Operator(Laptop, guards: false));
+        vm.SelectedDisplay = vm.Displays.Single(d => d.Info == Tv);
+        vm.OperatorPlaced();
+        Assert.Null(world.Settings.Get("output.monitor"));
+
+        var renamed = Laptop with { DeviceName = Tv.DeviceName };
+        screens.All = [renamed, Projector];
+        vm.RefreshDisplaysCommand.Execute(null);
+
+        Assert.Equal(renamed, vm.SelectedDisplay?.Info);
     }
 
     [Fact]

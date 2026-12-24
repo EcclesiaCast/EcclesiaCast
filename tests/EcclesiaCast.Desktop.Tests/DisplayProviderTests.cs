@@ -36,6 +36,28 @@ public sealed class DisplayProviderTests
 
         Assert.Equal(["DELL U2415", "DELL U2415 (2)", "Pantalla"], displays.Select(d => d.DeviceName));
         Assert.Equal(1, displays[2].Scale);
+        // What the monitor calls itself goes without the number, which is only of now.
+        Assert.Equal([("DELL U2415", 2), ("DELL U2415", 2), ("Pantalla", 1)], displays.Select(d => (d.Name, d.Twins)));
+    }
+
+    [Fact]
+    public void Pulling_out_the_projector_never_leads_to_the_operators_equal_monitor()
+    {
+        var mine = new ScreenData("DELL U2415", new PixelRect(0, 0, 1920, 1200), 1, true);
+        var projector = new ScreenData("DELL U2415", new PixelRect(1920, 0, 1920, 1200), 1, false);
+
+        // As Windows lists them, by its own names, and as a Mac does, by the monitors'.
+        foreach (Func<PixelRect, string?>? system in new Func<PixelRect, string?>?[] { b => b.X == 0 ? @"\\.\DISPLAY1" : @"\\.\DISPLAY2", null })
+        {
+            var before = AvaloniaDisplayProvider.ToDisplays([mine, projector], system);
+            var after = AvaloniaDisplayProvider.ToDisplays([mine], system);
+            Assert.Null(AvaloniaDisplayProvider.Find(before[1], after));
+            Assert.Equal(before[1], AvaloniaDisplayProvider.Find(before[1], before));
+
+            // A Mac may list the projector first.
+            before = AvaloniaDisplayProvider.ToDisplays([projector, mine], system);
+            Assert.Null(AvaloniaDisplayProvider.Find(before[0], after));
+        }
     }
 
     [Fact]

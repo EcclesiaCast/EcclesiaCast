@@ -109,6 +109,53 @@ public sealed class ProgramTests
     }
 
     [AvaloniaFact]
+    public void A_projector_that_comes_back_does_not_undo_what_was_picked_meanwhile()
+    {
+        using var program = new TestProgram();
+        var vm = program.Services.GetRequiredService<MainViewModel>();
+        var tv = new DisplayInfo("Televisor", 4800, 0, 1920, 1080, IsPrimary: false);
+        var side = new DisplayInfo("Lateral", 6720, 0, 1920, 1080, IsPrimary: false);
+        program.Screens.Set(Mac, Projector, tv, side);
+        vm.SelectedDisplay = vm.Displays.Single(d => d.Info == Projector);
+
+        // Gone, and then what the program put in its place goes too: it still comes back.
+        program.Screens.Set(Mac, tv, side);
+        Assert.Equal(tv, vm.SelectedDisplay?.Info);
+        program.Screens.Set(Mac, side);
+        Assert.Equal(side, vm.SelectedDisplay?.Info);
+        program.Screens.Set(Mac, Projector, tv, side);
+        Assert.Equal(Projector, vm.SelectedDisplay?.Info);
+
+        // Gone again, and this time the operator picks another.
+        program.Screens.Set(Mac, tv, side);
+        vm.SelectedDisplay = vm.Displays.Single(d => d.Info == side);
+        program.Screens.Set(Mac, Projector, tv, side);
+        Assert.Equal(side, vm.SelectedDisplay?.Info);
+    }
+
+    [AvaloniaFact]
+    public void With_two_equal_monitors_the_output_goes_off_instead_of_moving_over_the_operator()
+    {
+        using var program = new TestProgram();
+        var vm = program.Services.GetRequiredService<MainViewModel>();
+        var output = program.Services.GetRequiredService<ProjectionWindowService>();
+        var mine = new DisplayInfo(@"\\.\DISPLAY1", 0, 0, 1920, 1200, IsPrimary: true, Monitor: "DELL U2415", Twins: 2);
+        var projector = new DisplayInfo(@"\\.\DISPLAY2", 1920, 0, 1920, 1200, IsPrimary: false, Monitor: "DELL U2415", Twins: 2);
+        program.Screens.Set(mine, projector);
+        vm.SelectedDisplay = vm.Displays.Single(d => d.Info == projector);
+        vm.ToggleOutputCommand.Execute(null);
+        Assert.True(output.IsOutputVisible);
+
+        program.Screens.Set(mine with { Twins = 1 });
+
+        Assert.False(output.IsOutputVisible);
+        Assert.NotEqual(mine.DeviceName, vm.SelectedDisplay?.Info.DeviceName);
+
+        program.Screens.Set(mine, projector);
+        Assert.Equal(projector, vm.SelectedDisplay?.Info);
+    }
+
+    [AvaloniaFact]
     public void The_output_in_a_window_is_offered_chosen_remembered_and_left_again()
     {
         using var program = new TestProgram();
@@ -333,6 +380,9 @@ public sealed class ProgramTests
     private sealed class PrimaryHoldsTheOperator : IOperatorScreen
     {
         public bool Holds(DisplayInfo display) => display.IsPrimary;
+
+        // As the program's own AvaloniaOperatorScreen.
+        public bool GuardsTheChoice => true;
     }
 
     /// <summary>Answers every notice at once (the first button) and writes down what it said.</summary>

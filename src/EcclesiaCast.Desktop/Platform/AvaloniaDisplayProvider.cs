@@ -70,15 +70,20 @@ public sealed class AvaloniaDisplayProvider : IScreenList
     internal static IReadOnlyList<DisplayInfo> ToDisplays(IEnumerable<ScreenData> screens,
         Func<PixelRect, string?>? systemName = null)
     {
+        static string MonitorOf(ScreenData screen) =>
+            string.IsNullOrWhiteSpace(screen.Name) ? "Pantalla" : screen.Name.Trim();
+
+        var all = screens.ToList();
+        var twins = all.GroupBy(MonitorOf, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.Count(), StringComparer.OrdinalIgnoreCase);
         var seen = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var displays = new List<DisplayInfo>();
-        foreach (var screen in screens)
+        foreach (var screen in all)
         {
-            var name = string.IsNullOrWhiteSpace(screen.Name) ? "Pantalla" : screen.Name.Trim();
-            var count = seen.TryGetValue(name, out var before) ? before + 1 : 1;
-            seen[name] = count;
-            if (count > 1)
-                name = $"{name} ({count})";
+            var monitor = MonitorOf(screen);
+            var count = seen.TryGetValue(monitor, out var before) ? before + 1 : 1;
+            seen[monitor] = count;
+            var name = count > 1 ? $"{monitor} ({count})" : monitor;
 
             var system = systemName?.Invoke(screen.Bounds);
             displays.Add(new DisplayInfo(
@@ -89,27 +94,15 @@ public sealed class AvaloniaDisplayProvider : IScreenList
                 screen.Bounds.Height,
                 screen.IsPrimary,
                 screen.Scaling > 0 ? screen.Scaling : 1,
-                system is null ? null : name));
+                system is null && twins[monitor] == 1 ? null : monitor,
+                twins[monitor]));
         }
 
         return displays;
     }
 
-    /// <summary>
-    /// The screen of <paramref name="wanted"/> in a new list: the one with
-    /// its name. Null when it is gone. Its size may have changed (the
-    /// projector came back in another mode): the window then follows it.
-    /// Windows may give its numbers out again after a cable is pulled, so
-    /// where the monitor's name is known it has to be the same one too.
-    /// </summary>
-    public static DisplayInfo? Find(DisplayInfo wanted, IReadOnlyList<DisplayInfo> now) =>
-        now.FirstOrDefault(d => string.Equals(d.DeviceName, wanted.DeviceName, StringComparison.OrdinalIgnoreCase)
-            && SameMonitor(d, wanted))
-        ?? (wanted.Monitor is null ? null
-            : now.Where(d => SameMonitor(d, wanted) && d.Monitor is not null).Take(2).ToList() is [var moved] ? moved : null);
-
-    private static bool SameMonitor(DisplayInfo a, DisplayInfo b) =>
-        a.Monitor is null || b.Monitor is null || string.Equals(a.Monitor, b.Monitor, StringComparison.OrdinalIgnoreCase);
+    /// <summary>The screen of <paramref name="wanted"/> in a new list (<see cref="DisplayMemory.Find"/>): the window follows it.</summary>
+    public static DisplayInfo? Find(DisplayInfo wanted, IReadOnlyList<DisplayInfo> now) => DisplayMemory.Find(wanted, now);
 
     internal static string Describe(IReadOnlyList<DisplayInfo> displays) =>
         displays.Count == 0

@@ -144,6 +144,8 @@ public sealed partial class App : Application
         main.Opened += (_, _) =>
         {
             splash.Close();
+            // Only now is it known which screen the operator's window came back on.
+            vm.OperatorPlaced();
 
             // With the window on screen, and after it is drawn: what opens by
             // itself waits for the operator, as WPF's ContentRendered does.

@@ -33,6 +33,12 @@ public sealed partial class MainViewModel
         var saved = SelectedDisplay?.Info.DeviceName
             ?? FloatingOutput.Remembered(all, _settings.Get(OutputChoiceKey), _settings.Get(OutputDisplayKey));
         var savedStage = SelectedStageDisplay?.Info.DeviceName ?? _settings.Get(StageDisplayKey);
+        if (_operatorScreen.GuardsTheChoice)
+        {
+            // Before the list is emptied: the box of the window lets go of its choice then.
+            saved = GuardedName(SelectedDisplay, all, saved, OutputMonitorKey, ref _outputGuessed);
+            savedStage = GuardedName(SelectedStageDisplay, all, savedStage, StageMonitorKey, ref _stageGuessed);
+        }
 
         _refreshingDisplays = true;
         Displays.Clear();
@@ -74,7 +80,6 @@ public sealed partial class MainViewModel
         if (_operatorScreen.GuardsTheChoice && Displays.All(o => o.Info.DeviceName != saved))
             chosen = AwayFromTheOperator(all, saved, chosen);
         SelectedDisplay = chosen;
-        _refreshingDisplays = false;
 
         // The stage goes anywhere but the congregation's screen.
         savedStage = DisplayMemory.Resolve(savedStage, all);
@@ -91,6 +96,7 @@ public sealed partial class MainViewModel
         }
 
         SelectedStageDisplay = stage;
+        _refreshingDisplays = false;
     }
 
     /// <summary>

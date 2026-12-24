@@ -295,6 +295,7 @@ public sealed partial class MainViewModel
 
         _stage.ShowOn(SelectedStageDisplay.Info, ActiveStageLayout);
         _settings.Set(StageDisplayKey, SelectedStageDisplay.Info.DeviceName);
+        RememberMonitor(StageMonitorKey, SelectedStageDisplay.Info);
         StatusText = $"Escenario en {SelectedStageDisplay.Label}.";
     }
 

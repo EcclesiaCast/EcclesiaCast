@@ -525,6 +525,7 @@ public sealed partial class MainViewModel
         // FloatingOutput.Remembered); the old one stays for an older version.
         _settings.Set(OutputChoiceKey, display.Info.DeviceName);
         _settings.Set(OutputDisplayKey, display.Info.DeviceName);
+        RememberMonitor(OutputMonitorKey, display.Info);
     }
 
     /// <summary>The list is being filled again: the choices it makes are not the operator's.</summary>
@@ -565,7 +566,10 @@ public sealed partial class MainViewModel
         // going live. (A choice the program makes while filling the list is
         // not kept: a projector still off at start must not lose its place.)
         if (!_refreshingDisplays)
+        {
+            _outputGuessed = false;
             RememberOutputDisplay();
+        }
 
         if (!IsProjecting || newValue is null)
             return;

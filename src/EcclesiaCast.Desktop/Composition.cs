@@ -397,36 +397,65 @@ public static class Composition
     /// <summary>
     /// The list of screens, read again whenever one is plugged in or out.
     /// A chosen screen that went away is remembered: when it comes back it
-    /// is chosen again by itself, so projecting is one click as always.
+    /// is chosen again by itself, so projecting is one click as always. If
+    /// meanwhile the operator picked another, that one stays.
     /// </summary>
     internal sealed class ScreenWatch(MainViewModel vm, IScreenList screens)
     {
-        private DisplayInfo? _missingOutput;
-        private DisplayInfo? _missingStage;
+        private readonly Missing _output = new();
+        private readonly Missing _stage = new();
 
         public void ScreensChanged()
         {
             var now = screens.GetDisplays();
-            if (vm.SelectedDisplay is { BroadcastOnly: false, Floating: false } output && AvaloniaDisplayProvider.Find(output.Info, now) is null)
-                _missingOutput = output.Info;
-            if (vm.SelectedStageDisplay is { } stage && AvaloniaDisplayProvider.Find(stage.Info, now) is null)
-                _missingStage = stage.Info;
+            _output.Before(vm.SelectedDisplay, now);
+            _stage.Before(vm.SelectedStageDisplay, now);
 
             vm.RefreshDisplaysCommand.Execute(null);
 
-            if (_missingOutput is { } wanted && vm.Displays.FirstOrDefault(d => !d.BroadcastOnly
-                    && AvaloniaDisplayProvider.Find(wanted, [d.Info]) is not null) is { } back)
-            {
+            if (_output.Back(now) is { } output && vm.Displays.FirstOrDefault(d => d.Info == output) is { } back)
                 vm.SelectedDisplay = back;
-                _missingOutput = null;
+            if (_stage.Back(now) is { } stage && vm.StageDisplays.FirstOrDefault(d => d.Info == stage) is { } stageBack)
+                vm.SelectedStageDisplay = stageBack;
+
+            _output.After(vm.SelectedDisplay);
+            _stage.After(vm.SelectedStageDisplay);
+        }
+
+        /// <summary>
+        /// The screens that went away, the one the operator chose first and then
+        /// what the program had put in its place and went too.
+        /// </summary>
+        private sealed class Missing
+        {
+            private readonly List<DisplayInfo> _gone = [];
+            private string? _instead;
+
+            public void Before(DisplayOption? chosen, IReadOnlyList<DisplayInfo> now)
+            {
+                // The operator picked another one while it was away.
+                if (chosen?.Info.DeviceName != _instead)
+                    _gone.Clear();
+
+                if (chosen is { BroadcastOnly: false, Floating: false } && DisplayMemory.Find(chosen.Info, now) is null)
+                    _gone.Add(chosen.Info);
             }
 
-            if (_missingStage is { } stageWanted && vm.StageDisplays.FirstOrDefault(d =>
-                    AvaloniaDisplayProvider.Find(stageWanted, [d.Info]) is not null) is { } stageBack)
+            public DisplayInfo? Back(IReadOnlyList<DisplayInfo> now)
             {
-                vm.SelectedStageDisplay = stageBack;
-                _missingStage = null;
+                for (var i = 0; i < _gone.Count; i++)
+                {
+                    if (DisplayMemory.Find(_gone[i], now) is not { } back)
+                        continue;
+                    // Those before it are still awaited.
+                    _gone.RemoveRange(i, _gone.Count - i);
+                    return back;
+                }
+
+                return null;
             }
+
+            public void After(DisplayOption? chosen) => _instead = chosen?.Info.DeviceName;
         }
     }
 
