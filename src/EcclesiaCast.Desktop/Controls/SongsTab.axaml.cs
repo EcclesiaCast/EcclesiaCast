@@ -1,8 +1,10 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
@@ -60,10 +62,42 @@ public sealed partial class SongsTab : UserControl
 
     private void OnListKey(object? sender, KeyEventArgs e)
     {
-        if (e.Key != Key.Enter || e.KeyModifiers != KeyModifiers.None || DataContext is not MainViewModel vm)
+        if (DataContext is not MainViewModel vm)
             return;
 
-        vm.ProjectFirstSlideCommand.Execute(null);
+        if (e.Key == Key.Enter && e.KeyModifiers == KeyModifiers.None)
+        {
+            vm.ProjectFirstSlideCommand.Execute(null);
+            e.Handled = true;
+            return;
+        }
+
+        if ((e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None) || RemoveKey.IsCommandBackspace(e))
+            DeleteChosen(vm, e);
+    }
+
+    /// <summary>
+    /// Supr on the list sends the chosen song or sermon to the bin, with the
+    /// question the menu asks (WPF's SongsList_PreviewKeyDown). Only from the
+    /// list itself, and a held key asks once.
+    /// </summary>
+    private void DeleteChosen(MainViewModel vm, KeyEventArgs e)
+    {
+        if (e.Source is not (ListBoxItem or ListBox) || SongsList.SelectedItem is not Song song
+            || (TopLevel.GetTopLevel(this) as MainWindow)?.IsKeyRepeating == true)
+            return;
+
         e.Handled = true;
+        var index = SongsList.SelectedIndex;
+        vm.DeleteSongForCommand.Execute(song);
+
+        // The one below takes its place, so Supr can go on down the list; if
+        // the question was answered «No», the same one stays.
+        if (SongsList.SelectedItem is null && SongsList.ItemCount > 0)
+        {
+            SongsList.SelectedIndex = Math.Min(index, SongsList.ItemCount - 1);
+            var next = SongsList.SelectedIndex;
+            Dispatcher.UIThread.Post(() => SongsList.ContainerFromIndex(next)?.Focus(), DispatcherPriority.Background);
+        }
     }
 }

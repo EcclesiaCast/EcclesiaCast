@@ -56,8 +56,16 @@ public sealed partial class MainWindow : Window
         AddHandler(KeyDownEvent, OnWindowKey, RoutingStrategies.Tunnel);
         // Any key up lets go. macOS keeps the letter of ⌘+letter going up to itself; Avalonia
         // passes it on (AvnApplication.sendEvent), and if it did not, ⌘ going up is enough.
-        AddHandler(KeyUpEvent, (_, _) => _heldShortcut = null, RoutingStrategies.Tunnel, handledEventsToo: true);
-        Deactivated += (_, _) => _heldShortcut = null;
+        AddHandler(KeyUpEvent, (_, e) =>
+        {
+            _heldShortcut = null;
+            _keysDown.Remove(e.Key);
+        }, RoutingStrategies.Tunnel, handledEventsToo: true);
+        Deactivated += (_, _) =>
+        {
+            _heldShortcut = null;
+            _keysDown.Clear();
+        };
         // The countdown tab is filled with what was chosen last time, each time it opens.
         TabCountdown.IsCheckedChanged += (_, _) =>
         {
@@ -130,11 +138,35 @@ public sealed partial class MainWindow : Window
 
     private readonly List<KeyBinding> _commandKeys = new();
 
+    /// <summary>A window's key that steps aside while the keyboard is in a box or in the web page.</summary>
+    internal sealed class TypingGuard(MainWindow window, System.Windows.Input.ICommand target) : System.Windows.Input.ICommand
+    {
+        public System.Windows.Input.ICommand Target => target;
+
+        public event EventHandler? CanExecuteChanged
+        {
+            add => target.CanExecuteChanged += value;
+            remove => target.CanExecuteChanged -= value;
+        }
+
+        public bool CanExecute(object? parameter) =>
+            window.FocusManager?.GetFocusedElement() is not TextBox && !window.WebHasKeyboard && target.CanExecute(parameter);
+
+        public void Execute(object? parameter) => target.Execute(parameter);
+    }
+
+    /// <summary>The keys pressed and not let go: Avalonia does not say a key is repeating.</summary>
+    private readonly HashSet<Key> _keysDown = new();
+
+    /// <summary>True while the key being handled is one already down, repeating (WPF's IsRepeat).</summary>
+    internal bool IsKeyRepeating { get; private set; }
+
     /// <summary>
     /// Ctrl+K and Ctrl+F search everything; Ctrl+Z and Ctrl+Y undo and redo
     /// the change of the song. On the Mac the same keys go with ⌘ (the
-    /// system's command key). Inside a text box Ctrl+Z is the box's own: the
-    /// box takes it before the window.
+    /// system's command key). Inside a text box, or with the web page in
+    /// front, Ctrl+Z and Ctrl+Y are theirs: the window's keys are tried before
+    /// the box in Avalonia, so these say they cannot run there.
     /// </summary>
     private void AddCommandKeys(MainViewModel vm)
     {
@@ -152,8 +184,10 @@ public sealed partial class MainWindow : Window
 
         Add(Key.K, vm.SearchEverythingCommand);
         Add(Key.F, vm.SearchEverythingCommand);
-        Add(Key.Z, vm.UndoSongChangeCommand);
-        Add(Key.Y, vm.RedoSongChangeCommand);
+        System.Windows.Input.ICommand LeftToTyping(System.Windows.Input.ICommand target) => new TypingGuard(this, target);
+
+        Add(Key.Z, LeftToTyping(vm.UndoSongChangeCommand));
+        Add(Key.Y, LeftToTyping(vm.RedoSongChangeCommand));
         if (!CommandKey.IsMac)
         {
             // On a Mac the native menu has its own ⌘, gesture.
@@ -164,7 +198,7 @@ public sealed partial class MainWindow : Window
         // Only on a Mac. Redo there is ⇧⌘Z (⌘Y keeps working too). And without
         // fn, F1 to F4 are the screen's brightness and Mission Control, so the
         // screen buttons also go with ⌘1 to ⌘4. On Windows Ctrl+1 to Ctrl+4 do not exist.
-        Add(Key.Z, vm.RedoSongChangeCommand, KeyModifiers.Shift);
+        Add(Key.Z, LeftToTyping(vm.RedoSongChangeCommand), KeyModifiers.Shift);
         Add(Key.D1, vm.ToggleBlackCommand);
         Add(Key.D2, vm.ToggleClearCommand);
         Add(Key.D3, vm.ToggleLogoCommand);
@@ -194,6 +228,7 @@ public sealed partial class MainWindow : Window
     private void OnWindowKey(object? sender, KeyEventArgs e)
     {
         var enterHeld = IsEnterHeld(e);
+        IsKeyRepeating = !_keysDown.Add(e.Key);
         if (Tour.IsRunning)
         {
             Tour.HandleKey(e);
@@ -225,7 +260,7 @@ public sealed partial class MainWindow : Window
 
             if (BibleCenterRules.ArrowStep(e.Key.ToString(), vm.IsBibleReading) is int verse)
             {
-                vm.Navigate(verse, isRepeat: false);
+                vm.Navigate(verse, IsKeyRepeating);
                 e.Handled = true;
             }
 
@@ -240,9 +275,8 @@ public sealed partial class MainWindow : Window
                 webHasKeyboard: WebHasKeyboard))
             return;
 
-        // Avalonia says nothing of a held key: every press counts as new, so
-        // a held arrow is not stopped at the edge of a playlist item.
-        vm.Navigate(SlideArrows.Step(e.Key == Key.Right), isRepeat: false);
+        // A held arrow stops at the edge of a playlist item.
+        vm.Navigate(SlideArrows.Step(e.Key == Key.Right), IsKeyRepeating);
         e.Handled = true;
     }
 

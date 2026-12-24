@@ -40,6 +40,7 @@ public sealed partial class SlidesBlock : UserControl
         SlidesScroll.AddHandler(PointerWheelChangedEvent, OnWheel, RoutingStrategies.Tunnel);
         // The right button, or the menu key on a card with the keyboard.
         SlideGrid.AddHandler(ContextRequestedEvent, OnCardMenu);
+        SlideGrid.AddHandler(KeyDownEvent, OnCardKey);
         // Tunnelling: the box takes its keys before it moves its own caret.
         LyricsSearchBox.AddHandler(KeyDownEvent, OnSearchKey, RoutingStrategies.Tunnel);
         // F3 (Logo) and Esc are shortcuts of the window, and shortcuts run
@@ -115,6 +116,7 @@ public sealed partial class SlidesBlock : UserControl
         {
             _vm.PropertyChanged -= OnViewModelChanged;
             _vm.LyricsMatchFocused -= OnLyricsMatchFocused;
+            _vm.SlideFocusRequested -= OnSlideFocusRequested;
             _vm.Slides.CollectionChanged -= OnSlidesChanged;
         }
 
@@ -124,7 +126,39 @@ public sealed partial class SlidesBlock : UserControl
 
         vm.PropertyChanged += OnViewModelChanged;
         vm.LyricsMatchFocused += OnLyricsMatchFocused;
+        vm.SlideFocusRequested += OnSlideFocusRequested;
         vm.Slides.CollectionChanged += OnSlidesChanged;
+    }
+
+    /// <summary>
+    /// After a slide was moved, duplicated, pasted or deleted the grid goes to
+    /// the card that matters and leaves the keyboard on it (WPF's FocusSlideCard).
+    /// </summary>
+    private void OnSlideFocusRequested(object? sender, SlideItemViewModel slide) =>
+        // After the cards are laid out: the grid was just rebuilt.
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (_vm is null || SlideGrid.ContainerFromIndex(_vm.Slides.IndexOf(slide)) is not { } container)
+                return;
+
+            container.BringIntoView();
+            container.GetVisualDescendants().OfType<Button>().FirstOrDefault(b => b.Classes.Contains("slide"))?.Focus();
+        }, DispatcherPriority.Background);
+
+    /// <summary>
+    /// Supr (⌘ + borrar on a Mac) on the focused card deletes that slide
+    /// (WPF's SlidesScroll_PreviewKeyDown). A held key deletes one.
+    /// </summary>
+    private void OnCardKey(object? sender, KeyEventArgs e)
+    {
+        var delete = (e.Key == Key.Delete && e.KeyModifiers == KeyModifiers.None) || RemoveKey.IsCommandBackspace(e);
+        if (!delete || _vm is null
+            || (TopLevel.GetTopLevel(this) as MainWindow)?.IsKeyRepeating == true
+            || e.Source is not Button { DataContext: SlideItemViewModel slide })
+            return;
+
+        if (_vm.DeleteSlideWithKey(slide))
+            e.Handled = true;
     }
 
     // ── La tarjeta que importa, a la vista ───────────────────────

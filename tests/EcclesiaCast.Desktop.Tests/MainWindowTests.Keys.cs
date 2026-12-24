@@ -54,8 +54,9 @@ public sealed partial class MainWindowTests
 
         Assert.Same(open.Vm.SearchEverythingCommand, For(Key.K));
         Assert.Same(open.Vm.SearchEverythingCommand, For(Key.F));
-        Assert.Same(open.Vm.UndoSongChangeCommand, For(Key.Z));
-        Assert.Same(open.Vm.RedoSongChangeCommand, For(Key.Y));
+        // Z and Y go through a guard that leaves them to a box (see OperatorKeys).
+        Assert.Same(open.Vm.UndoSongChangeCommand, ((Views.MainWindow.TypingGuard)For(Key.Z)!).Target);
+        Assert.Same(open.Vm.RedoSongChangeCommand, ((Views.MainWindow.TypingGuard)For(Key.Y)!).Target);
 
         // A new view model brings its own commands, and the old ones go away.
         open.Window.DataContext = open.Sample.Build();

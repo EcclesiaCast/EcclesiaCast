@@ -9,6 +9,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 - En la interfaz nueva, cuando corre en Windows, la pantalla elegida para la salida y el escenario es la
   misma que la de siempre (y al revés). Si la pantalla recordada no está, no elige la del operador.
+- En la interfaz nueva: la flecha apretada frena al final del elemento de la lista; Ctrl+Z dentro de un
+  cuadro deshace lo escrito y no la canción; Supr borra la diapositiva y manda a la papelera la canción
+  o el sermón de la lista (preguntando, como siempre); y la grilla sigue a la diapositiva movida,
+  duplicada o borrada.
 - La interfaz nueva, cuando corre en Windows, ya busca, baja e instala la versión nueva como la de
   siempre (con los mismos controles sobre lo que baja y una copia de la biblioteca antes), y ofrece
   importar el paquete de Biblia elegido en el instalador. Desde que se controla lo bajado hasta que

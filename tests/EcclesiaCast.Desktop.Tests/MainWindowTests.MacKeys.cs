@@ -228,6 +228,13 @@ public sealed partial class MainWindowTests
     }
 
     private static System.Windows.Input.ICommand? BindingOf(OpenWindow open, Key key, KeyModifiers modifiers) =>
+        Behind(RawBindingOf(open, key, modifiers));
+
+    /// <summary>Undo and redo go through the guard that leaves them to a box.</summary>
+    private static System.Windows.Input.ICommand? Behind(System.Windows.Input.ICommand? command) =>
+        command is Views.MainWindow.TypingGuard guard ? guard.Target : command;
+
+    private static System.Windows.Input.ICommand? RawBindingOf(OpenWindow open, Key key, KeyModifiers modifiers) =>
         open.Window.KeyBindings.SingleOrDefault(b => b.Gesture.Key == key && b.Gesture.KeyModifiers == modifiers)?.Command;
 
     private static string? HintOf(OpenWindow open, string button) =>
