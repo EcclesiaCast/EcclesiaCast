@@ -228,6 +228,7 @@ public sealed class AvaloniaPlatformInfo(SystemParts? parts = null) : IPlatformI
         Feature.WebPanel or Feature.YouTubeLive or Feature.YouTubeBrowser => parts?.Web is not null,
         Feature.PowerPoint => parts?.Decks is not null,
         Feature.NowPlaying => parts?.NowPlaying is not null,
+        Feature.WindowCapture => parts?.WindowCapture is not null,
         Feature.PreviewBeforeProject or Feature.StreamBoxes or Feature.FloatingOutput
             or Feature.SpellCheck => true,
         _ => false,

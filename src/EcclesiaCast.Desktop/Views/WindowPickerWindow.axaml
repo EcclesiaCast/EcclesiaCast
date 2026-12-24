@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        xmlns:v="using:EcclesiaCast.Desktop.Views"
+        x:Class="EcclesiaCast.Desktop.Views.WindowPickerWindow"
+        Title="{t:T Medios.Ventana.Titulo}"
+        Width="800" Height="520" MinWidth="760" MinHeight="380"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="18">
+        <TextBlock DockPanel.Dock="Top" Text="{t:T Medios.Ventana.Explicacion}"
+                   FontSize="12" Foreground="{StaticResource MutedBrush}"
+                   TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Left" Name="RefreshButton" Content="{t:T Medios.Ventana.Actualizar}"
+                    Theme="{StaticResource DarkButton}" Padding="12,8" Click="Refresh_Click"
+                    ToolTip.Tip="{t:T Medios.Ventana.Actualizar.Ayuda}"/>
+            <Button DockPanel.Dock="Left" Name="SystemPickerButton" Content="{t:T Medios.Ventana.Selector}"
+                    Theme="{StaticResource DarkButton}" Padding="12,8" Margin="8,0,0,0" Click="SystemPicker_Click"
+                    ToolTip.Tip="{t:T Medios.Ventana.Selector.Ayuda}"/>
+            <Button DockPanel.Dock="Right" Content="{t:T Medios.Ventana.Cancelar}"
+                    Theme="{StaticResource DarkButton}" Padding="14,8" IsCancel="True" Click="Cancel_Click"/>
+            <Button DockPanel.Dock="Right" Name="SaveButton" Content="{t:T Medios.Ventana.Guardar}"
+                    Theme="{StaticResource DarkButton}" Padding="12,8" Margin="0,0,8,0" IsEnabled="False"
+                    Click="Save_Click" ToolTip.Tip="{t:T Medios.Ventana.Guardar.Ayuda}"/>
+            <Button DockPanel.Dock="Right" Name="ProjectButton" Content="{t:T Medios.Ventana.Proyectar}"
+                    Theme="{StaticResource AccentButton}" Padding="16,8" Margin="0,0,8,0" IsDefault="True"
+                    IsEnabled="False" Click="Project_Click"/>
+        </DockPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <CheckBox Name="CursorBox" Content="{t:T Medios.Ventana.Puntero}" FontSize="12"
+                      ToolTip.Tip="{t:T Medios.Ventana.Puntero.Ayuda}"/>
+            <TextBlock Text="{t:T Medios.Ventana.Borde}" FontSize="11" Foreground="{StaticResource FaintBrush}"
+                       TextWrapping="Wrap" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <Border Theme="{StaticResource Panel}">
+            <Grid>
+                <ListBox Name="WindowList" Background="Transparent" BorderThickness="0" Margin="4"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionChanged="WindowList_SelectionChanged" DoubleTapped="WindowList_DoubleTapped"
+                         AutomationProperties.Name="{t:T Medios.Ventana.Lista}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="v:WindowChoice">
+                            <DockPanel>
+                                <Image DockPanel.Dock="Left" Source="{Binding Icon}" Width="20" Height="20"
+                                       Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Title}" FontSize="13" Foreground="White"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding ProcessLabel}" FontSize="11"
+                                               Foreground="{StaticResource FaintBrush}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock Name="EmptyText" IsVisible="False" Text="{t:T Medios.Ventana.Vacia}"
+                           Theme="{StaticResource PlaceholderText}" Margin="16"/>
+            </Grid>
+        </Border>
+    </DockPanel>
+</Window>

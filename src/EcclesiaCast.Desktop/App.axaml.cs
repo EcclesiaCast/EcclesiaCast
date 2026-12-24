@@ -182,6 +182,7 @@ public sealed partial class App : Application
         var vm = _services.GetService<MainViewModel>();
         vm?.StopRemote();
         vm?.StopAudio();
+        vm?.StopWindowCapture();
         vm?.ShutDownListening();
         _services.GetService<IPowerGuard>()?.EndProjecting();
         // A PowerPoint being converted is let end, so it does not stay running.

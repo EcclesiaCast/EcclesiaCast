@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using EcclesiaCast.Presentation.Platform;
 using Serilog;
@@ -27,8 +28,12 @@ internal sealed class PageCapture : IDisposable
 
     private readonly Func<WebFrame, bool> _onFrame;
     private readonly Action _onLost;
-    private readonly int _width;
-    private readonly int _height;
+    private readonly bool _followSize;
+    private readonly Func<TimeSpan>? _every;
+    private int _width;
+    private int _height;
+    private long _deliveredAt;
+    private Timer? _later;
     private readonly object _gate = new();
 
     private readonly Direct3D _card;
@@ -51,26 +56,34 @@ internal sealed class PageCapture : IDisposable
     /// <param name="onFrame">Takes a picture. False when nobody wanted it: it is kept until <see cref="Shown"/>.</param>
     /// <param name="onLost">The pictures ended by themselves.</param>
     public PageCapture(Visual visual, int width, int height, Func<WebFrame, bool> onFrame, Action onLost)
+        : this(GraphicsCaptureItem.CreateFromVisual(visual), width, height, onFrame, onLost, cursor: false)
+    {
+    }
+
+    /// <summary>The same of anything Windows can capture: another program's window.</summary>
+    /// <param name="cursor">Draw the mouse pointer (Windows 10 2004; before that it is always drawn).</param>
+    /// <param name="followSize">What is captured may change size: the pictures follow it.</param>
+    /// <param name="every">The least time between two pictures; the last one is never lost.</param>
+    public PageCapture(
+        GraphicsCaptureItem item, int width, int height, Func<WebFrame, bool> onFrame, Action onLost,
+        bool cursor, bool followSize = false, Func<TimeSpan>? every = null)
     {
         _onFrame = onFrame;
         _onLost = onLost;
-        _width = width;
-        _height = height;
+        _followSize = followSize;
+        _every = every;
 
         _card = new Direct3D();
         try
         {
-            _last = _card.CreateShrinkable(width, height);
-            _lastView = _card.CreateView(_last);
-            _full = _card.CreateReadable(width, height);
-            _half = _card.CreateReadable(width / 2, height / 2);
+            CreateTextures(width, height);
 
             _pool = Direct3D11CaptureFramePool.CreateFreeThreaded(
-                _card.Device, PixelFormat, Buffers, new SizeInt32 { Width = width, Height = height });
+                _card.Device, PixelFormat, Buffers, new SizeInt32 { Width = _width, Height = _height });
             _pool.FrameArrived += OnFrameArrived;
-            _session = _pool.CreateCaptureSession(GraphicsCaptureItem.CreateFromVisual(visual));
+            _session = _pool.CreateCaptureSession(item);
             if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
-                _session.IsCursorCaptureEnabled = false;
+                _session.IsCursorCaptureEnabled = cursor;
             _session.StartCapture();
             _watch = new Timer(_ => LookAtCard(), null, WatchEvery, WatchEvery);
         }
@@ -110,6 +123,17 @@ internal sealed class PageCapture : IDisposable
                 if (frame is null)
                     return;
 
+                // It changed size: everything is made again for the new one.
+                // This picture was drawn for the old one, so it goes.
+                if (_followSize && (Side(frame.ContentSize.Width) != _width || Side(frame.ContentSize.Height) != _height))
+                {
+                    ReleaseTextures();
+                    _waiting = false;
+                    CreateTextures(frame.ContentSize.Width, frame.ContentSize.Height);
+                    pool.Recreate(_card.Device, PixelFormat, Buffers, new SizeInt32 { Width = _width, Height = _height });
+                    return;
+                }
+
                 var texture = Direct3D.TextureOf(frame.Surface);
                 _card.Copy(_last, 0, texture, 0);
                 Marshal.Release(texture);
@@ -135,17 +159,39 @@ internal sealed class PageCapture : IDisposable
         }
 
         // Never on the caller's thread: it is the one that draws the windows.
-        ThreadPool.QueueUserWorkItem(_ =>
+        ThreadPool.QueueUserWorkItem(_ => DeliverOrLose());
+    }
+
+    private void DeliverOrLose()
+    {
+        try
         {
-            try
-            {
-                Deliver();
-            }
-            catch (Exception ex)
-            {
-                Lose(ex);
-            }
-        });
+            Deliver();
+        }
+        catch (Exception ex)
+        {
+            Lose(ex);
+        }
+    }
+
+    /// <summary>Sides of two pixels at least: there is a half of it.</summary>
+    private static int Side(int pixels) => Math.Max(2, pixels);
+
+    private void CreateTextures(int width, int height)
+    {
+        (_width, _height) = _followSize ? (Side(width), Side(height)) : (width, height);
+        _last = _card.CreateShrinkable(_width, _height);
+        _lastView = _card.CreateView(_last);
+        _full = _card.CreateReadable(_width, _height);
+        _half = _card.CreateReadable(_width / 2, _height / 2);
+    }
+
+    private void ReleaseTextures()
+    {
+        Direct3D.Release(ref _full);
+        Direct3D.Release(ref _half);
+        Direct3D.Release(ref _lastView);
+        Direct3D.Release(ref _last);
     }
 
     private void Deliver()
@@ -155,6 +201,15 @@ internal sealed class PageCapture : IDisposable
             if (_closed || _busy || !_waiting)
                 return;
 
+            // Too soon after the one before: it goes when its time comes.
+            if (_every is not null && _every() - Stopwatch.GetElapsedTime(_deliveredAt) is var wait && wait > TimeSpan.Zero)
+            {
+                _later ??= new Timer(_ => DeliverOrLose(), null, Timeout.Infinite, Timeout.Infinite);
+                _later.Change(wait, Timeout.InfiniteTimeSpan);
+                return;
+            }
+
+            _deliveredAt = Stopwatch.GetTimestamp();
             _busy = true;
             _waiting = false;
 
@@ -213,15 +268,13 @@ internal sealed class PageCapture : IDisposable
         }
 
         _watch?.Dispose();
+        _later?.Dispose();
         if (_pool is not null)
             _pool.FrameArrived -= OnFrameArrived;
         Close(_session);
         Close(_pool);
 
-        Direct3D.Release(ref _full);
-        Direct3D.Release(ref _half);
-        Direct3D.Release(ref _lastView);
-        Direct3D.Release(ref _last);
+        ReleaseTextures();
         _card.Dispose();
     }
 

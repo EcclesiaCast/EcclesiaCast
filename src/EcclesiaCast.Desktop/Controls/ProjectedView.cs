@@ -172,8 +172,7 @@ public sealed partial class ProjectedView : UserControl
         // whose players go below everything (EnsurePlayers).
         _root.Children.Add(_mediaVeil);
         // The operator's mouse arrow over a projected web page, which is drawn
-        // in _liveVideo. A captured window will go there too
-        // (Feature.WindowCapture): phase 5.
+        // in _liveVideo, and so is a captured window.
         _webPointerLayer.Children.Add(_webPointer);
         _root.Children.Add(_webPointerLayer);
         _root.Children.Add(_slideView);
@@ -1027,12 +1026,12 @@ public sealed partial class ProjectedView : UserControl
     /// </summary>
     private void ApplyLiveVideo()
     {
-        var isWeb = ShowsWeb;
-        HookWeb(isWeb);
+        var isFeed = ShowsFeed;
+        HookWeb(isFeed);
 
         // Only a video background has frames to show; anything else must never
         // sit under a leftover frame of the video that played before it.
-        var frame = isWeb
+        var frame = isFeed
             ? WebFrame()
             : IsLiveOutput || PerformanceMode.IsLow || _previewIsHeavy || BackgroundMedia?.Type != MediaType.Video
                 ? null
@@ -1040,7 +1039,7 @@ public sealed partial class ProjectedView : UserControl
         _liveVideo.Source = frame;
         _liveVideo.IsVisible = frame is not null;
         MediaFraming.Apply(_liveVideo, frame is null ? null : BackgroundMedia, ActualWidth, ActualHeight);
-        MediaFraming.SetBlur(_liveVideo, isWeb ? _blurRadius : 0);
+        MediaFraming.SetBlur(_liveVideo, isFeed ? _blurRadius : 0);
         ApplyWebPointer();
 
         // A poster underneath a live frame is just an older copy of it.

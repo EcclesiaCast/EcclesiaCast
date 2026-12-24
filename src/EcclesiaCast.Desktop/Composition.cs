@@ -247,7 +247,10 @@ public static class Composition
             Modal.Run(window);
             return window.Accepted;
         }));
-        services.AddSingleton(_ => NotOnMacYet.For<IWindowPickerDialog>());
+        if (platform.Parts.WindowCapture is not null)
+            services.AddSingleton<IWindowPickerDialog, AvaloniaWindowPickerDialog>();
+        else
+            services.AddSingleton(_ => NotOnMacYet.For<IWindowPickerDialog>());
         services.AddSingleton<IYouTubeDownloadDialog, AvaloniaYouTubeDownloadDialog>();
         services.AddSingleton<ITrashDialog, AvaloniaTrashDialog>();
         services.AddSingleton<IBroadcastDialog, AvaloniaBroadcastDialog>();
@@ -277,7 +280,16 @@ public static class Composition
         services.AddSingleton(_ => NotOnMacYet.Silent<ISoundInput>());
         services.AddSingleton(_ => NotOnMacYet.Silent<ISpeechEar>());
         services.AddSingleton<Func<ISongListener>>(_ => NotOnMacYet.Silent<ISongListener>);
-        services.AddSingleton<Func<IWindowCapture>>(_ => NotOnMacYet.Silent<IWindowCapture>);
+        services.AddSingleton<Func<IWindowCapture>>(provider => platform.Parts.WindowCapture is { } newCapture
+            ? () =>
+            {
+                var capture = newCapture();
+                // Windows' own picker opens over the operator's window.
+                capture.PickerOwner = () => Modal.Owner?.TryGetPlatformHandle()?.Handle ?? 0;
+                _ = new WindowCaptureWriter(capture);
+                return capture;
+            }
+            : NotOnMacYet.Silent<IWindowCapture>);
 
         services.AddSingleton<MainViewModel>();
         return services.BuildServiceProvider();

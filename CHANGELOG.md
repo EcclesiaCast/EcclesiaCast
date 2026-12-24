@@ -7,6 +7,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- La interfaz nueva, cuando corre en Windows, ya tiene el botón «🖥 Ventana», como la de siempre:
+  elegir otra ventana (o usar el selector de Windows), mostrarla en vivo en la pantalla y en LIVE,
+  PREVIEW y multivista, y guardarla en medios. En Mac sigue sin estar.
 - La interfaz nueva, cuando corre en Windows, ya trae los PDF y las presentaciones de PowerPoint
   como la de siempre (antes pedía pasarlos a mano). Las presentaciones se convierten de a una, con
   un botón para cancelar; si la computadora no tiene PowerPoint, lo avisa. En las dos interfaces,

@@ -3930,4 +3930,76 @@ Tocá ⟳ para abrirlo otra vez.</value>
     <value>Muestra y maneja lo que suene en esta computadora (Spotify o el reproductor que esté abierto). El volumen es el de toda la computadora, el mismo que sale por el proyector.</value>
     <comment>Música tab: the explanation shown in learning mode under the other player.</comment>
   </data>
+  <data name="Medios.Ventana.Titulo" xml:space="preserve">
+    <value>Proyectar otra ventana</value>
+    <comment>Title of the window that lists the open windows.</comment>
+  </data>
+  <data name="Medios.Ventana.Explicacion" xml:space="preserve">
+    <value>Elegí la ventana que querés poner en la pantalla. Se ve en vivo, tal como está en esta computadora: la imagen no sale de ella.</value>
+    <comment>Top of the window list.</comment>
+  </data>
+  <data name="Medios.Ventana.Actualizar" xml:space="preserve">
+    <value>↻ Actualizar</value>
+    <comment>Button: list the open windows again.</comment>
+  </data>
+  <data name="Medios.Ventana.Actualizar.Ayuda" xml:space="preserve">
+    <value>Volver a buscar las ventanas abiertas</value>
+    <comment>Tooltip of the refresh button.</comment>
+  </data>
+  <data name="Medios.Ventana.Selector" xml:space="preserve">
+    <value>Elegir con la ventana de Windows…</value>
+    <comment>Button: use the picker of Windows.</comment>
+  </data>
+  <data name="Medios.Ventana.Selector.Ayuda" xml:space="preserve">
+    <value>El selector de Windows: sirve también para proyectar una pantalla entera</value>
+    <comment>Tooltip of that button.</comment>
+  </data>
+  <data name="Medios.Ventana.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+    <comment>Button: close without choosing.</comment>
+  </data>
+  <data name="Medios.Ventana.Guardar" xml:space="preserve">
+    <value>💾 Guardar en medios</value>
+    <comment>Button: keep the window as a card.</comment>
+  </data>
+  <data name="Medios.Ventana.Guardar.Ayuda" xml:space="preserve">
+    <value>Deja una tarjeta con el nombre de la ventana en la pestaña de medios elegida. Un clic en la tarjeta la proyecta, si el programa está abierto.</value>
+    <comment>Tooltip of that button.</comment>
+  </data>
+  <data name="Medios.Ventana.Proyectar" xml:space="preserve">
+    <value>Proyectar ▶</value>
+    <comment>Button: put the window on the screen.</comment>
+  </data>
+  <data name="Medios.Ventana.Puntero" xml:space="preserve">
+    <value>Mostrar el puntero del mouse en la pantalla</value>
+    <comment>Check box of the window list.</comment>
+  </data>
+  <data name="Medios.Ventana.Puntero.Ayuda" xml:space="preserve">
+    <value>Si está tildado, la flecha del mouse también se ve en la ventana proyectada.</value>
+    <comment>Tooltip of that box.</comment>
+  </data>
+  <data name="Medios.Ventana.Borde" xml:space="preserve">
+    <value>Windows rodea la ventana elegida con un borde amarillo: se ve sólo en esta pantalla, no en la de la congregación.</value>
+    <comment>Note under the window list.</comment>
+  </data>
+  <data name="Medios.Ventana.Lista" xml:space="preserve">
+    <value>Ventanas abiertas</value>
+    <comment>Name of the list for screen readers.</comment>
+  </data>
+  <data name="Medios.Ventana.Vacia" xml:space="preserve">
+    <value>No hay otras ventanas abiertas para proyectar. Abrí el programa que querés mostrar y tocá «Actualizar».</value>
+    <comment>When the window list is empty.</comment>
+  </data>
+  <data name="Medios.Ventana.Cerrada" xml:space="preserve">
+    <value>Esa ventana ya no está abierta.</value>
+    <comment>Status bar: the window picked is gone.</comment>
+  </data>
+  <data name="Medios.Ventana.Negada" xml:space="preserve">
+    <value>Windows no dejó capturar esa ventana. Si es de un programa abierto «como administrador», tiene que abrirse EcclesiaCast también así, o probá con otra.</value>
+    <comment>Status bar: Windows refused the capture.</comment>
+  </data>
+  <data name="Medios.Ventana.SinSelector" xml:space="preserve">
+    <value>No se pudo abrir el selector de ventanas de Windows.</value>
+    <comment>Status bar: the picker of Windows failed.</comment>
+  </data>
 </root>

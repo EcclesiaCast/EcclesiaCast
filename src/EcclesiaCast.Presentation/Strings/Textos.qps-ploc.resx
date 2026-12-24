@@ -3332,4 +3332,58 @@
   <data name="Musica.Sonando.Ayuda" xml:space="preserve">
     <value>[Müëšţŕã ý mãñëjã ľõ qüë šüëñë ëñ ëšţã çõmpüţãđõŕã (Špõţïfý õ ëľ ŕëpŕõđüçţõŕ qüë ëšţé ãƀïëŕţõ). Ëľ võľümëñ ëš ëľ đë ţõđã ľã çõmpüţãđõŕã, ëľ mïšmõ qüë šãľë põŕ ëľ pŕõýëçţõŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Medios.Ventana.Titulo" xml:space="preserve">
+    <value>[Pŕõýëçţãŕ õţŕã vëñţãñã ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Explicacion" xml:space="preserve">
+    <value>[Ëľëĝí ľã vëñţãñã qüë qüëŕéš põñëŕ ëñ ľã pãñţãľľã. Šë vë ëñ vïvõ, ţãľ çõmõ ëšţá ëñ ëšţã çõmpüţãđõŕã: ľã ïmãĝëñ ñõ šãľë đë ëľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Actualizar" xml:space="preserve">
+    <value>[↻ Ãçţüãľïžãŕ ~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Actualizar.Ayuda" xml:space="preserve">
+    <value>[Võľvëŕ ã ƀüšçãŕ ľãš vëñţãñãš ãƀïëŕţãš ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Selector" xml:space="preserve">
+    <value>[Ëľëĝïŕ çõñ ľã vëñţãñã đë Ŵïñđõŵš… ~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Selector.Ayuda" xml:space="preserve">
+    <value>[Ëľ šëľëçţõŕ đë Ŵïñđõŵš: šïŕvë ţãmƀïéñ pãŕã pŕõýëçţãŕ üñã pãñţãľľã ëñţëŕã ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Guardar" xml:space="preserve">
+    <value>[💾 Ĝüãŕđãŕ ëñ mëđïõš ~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Guardar.Ayuda" xml:space="preserve">
+    <value>[Đëjã üñã ţãŕjëţã çõñ ëľ ñõmƀŕë đë ľã vëñţãñã ëñ ľã pëšţãñã đë mëđïõš ëľëĝïđã. Üñ çľïç ëñ ľã ţãŕjëţã ľã pŕõýëçţã, šï ëľ pŕõĝŕãmã ëšţá ãƀïëŕţõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Proyectar" xml:space="preserve">
+    <value>[Pŕõýëçţãŕ ▶ ~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Puntero" xml:space="preserve">
+    <value>[Mõšţŕãŕ ëľ püñţëŕõ đëľ mõüšë ëñ ľã pãñţãľľã ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Puntero.Ayuda" xml:space="preserve">
+    <value>[Šï ëšţá ţïľđãđõ, ľã fľëçĥã đëľ mõüšë ţãmƀïéñ šë vë ëñ ľã vëñţãñã pŕõýëçţãđã. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Borde" xml:space="preserve">
+    <value>[Ŵïñđõŵš ŕõđëã ľã vëñţãñã ëľëĝïđã çõñ üñ ƀõŕđë ãmãŕïľľõ: šë vë šóľõ ëñ ëšţã pãñţãľľã, ñõ ëñ ľã đë ľã çõñĝŕëĝãçïóñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Lista" xml:space="preserve">
+    <value>[Vëñţãñãš ãƀïëŕţãš ~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Vacia" xml:space="preserve">
+    <value>[Ñõ ĥãý õţŕãš vëñţãñãš ãƀïëŕţãš pãŕã pŕõýëçţãŕ. Ãƀŕí ëľ pŕõĝŕãmã qüë qüëŕéš mõšţŕãŕ ý ţõçá «Ãçţüãľïžãŕ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Cerrada" xml:space="preserve">
+    <value>[Ëšã vëñţãñã ýã ñõ ëšţá ãƀïëŕţã. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.Negada" xml:space="preserve">
+    <value>[Ŵïñđõŵš ñõ đëjó çãpţüŕãŕ ëšã vëñţãñã. Šï ëš đë üñ pŕõĝŕãmã ãƀïëŕţõ «çõmõ ãđmïñïšţŕãđõŕ», ţïëñë qüë ãƀŕïŕšë ËççľëšïãÇãšţ ţãmƀïéñ ãší, õ pŕõƀá çõñ õţŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Ventana.SinSelector" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãƀŕïŕ ëľ šëľëçţõŕ đë vëñţãñãš đë Ŵïñđõŵš. ~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

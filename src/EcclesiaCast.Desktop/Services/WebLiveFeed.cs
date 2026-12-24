@@ -155,7 +155,7 @@ public static class WebLiveFeed
     private static WriteableBitmap NewBitmap(PixelSize size) =>
         new(size, new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Opaque);
 
-    private static unsafe void CopyRows(nint from, int fromStride, nint to, int toStride, int rowBytes, int rows)
+    internal static unsafe void CopyRows(nint from, int fromStride, nint to, int toStride, int rowBytes, int rows)
     {
         if (fromStride == rowBytes && toStride == rowBytes)
         {

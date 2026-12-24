@@ -12,8 +12,9 @@ using EcclesiaCast.Presentation.Services;
 namespace EcclesiaCast.Desktop.Controls;
 
 /// <summary>
-/// The web page as a background: its moving picture (<see cref="WebLiveFeed"/>)
-/// in the layer of the live video, and the operator's mouse arrow over it.
+/// A web page or a captured window as a background: its moving picture
+/// (<see cref="WebLiveFeed"/>, <see cref="WindowCaptureFeed"/>) in the layer
+/// of the live video, and the operator's mouse arrow over a page.
 /// </summary>
 public sealed partial class ProjectedView
 {
@@ -38,17 +39,20 @@ public sealed partial class ProjectedView
     private bool _webHooked;
     private DispatcherTimer? _webSnapshotTimer;
     private IImage? _webSnapshot;
+    private bool _webSnapshotIsWindow;
 
     internal Canvas WebPointerLayer => _webPointerLayer;
     internal Polygon WebPointer => _webPointer;
 
     /// <summary>
-    /// A page is what this view shows. On the real output, with the logo or
-    /// black up, it is not listened to nor redrawn: nobody can see it.
+    /// A page or a window is what this view shows. On the real output, with
+    /// the logo or black up, it is not listened to nor redrawn: nobody can see it.
     /// </summary>
-    private bool ShowsWeb =>
-        BackgroundMedia?.Type == MediaType.Web
+    private bool ShowsFeed =>
+        BackgroundMedia?.Type is MediaType.Web or MediaType.Window
         && !(IsLiveOutput && State is OutputState.Logo or OutputState.Black);
+
+    private bool IsWindowBackground => BackgroundMedia?.Type == MediaType.Window;
 
     /// <summary>
     /// The output always gets the page moving. In «bajo rendimiento» the
@@ -56,12 +60,22 @@ public sealed partial class ProjectedView
     /// </summary>
     private IImage? WebFrame()
     {
-        if (!IsLiveOutput && PerformanceMode.IsLow)
-            return _webSnapshot ??= WebLiveFeed.Snapshot();
+        var window = IsWindowBackground;
+        // The still copy is of one feed: not of the other one if the background changed.
+        if (window != _webSnapshotIsWindow)
+        {
+            _webSnapshot = null;
+            _webSnapshotIsWindow = window;
+        }
 
-        return IsLiveOutput
-            ? WebLiveFeed.Source
-            : WebLiveFeed.SourceFor(ActualWidth * (TopLevel.GetTopLevel(this)?.RenderScaling ?? 1));
+        if (!IsLiveOutput && PerformanceMode.IsLow)
+            return _webSnapshot ??= window ? WindowCaptureFeed.Snapshot() : WebLiveFeed.Snapshot();
+
+        if (IsLiveOutput)
+            return window ? WindowCaptureFeed.Source : WebLiveFeed.Source;
+
+        var pixels = ActualWidth * (TopLevel.GetTopLevel(this)?.RenderScaling ?? 1);
+        return window ? WindowCaptureFeed.SourceFor(pixels) : WebLiveFeed.SourceFor(pixels);
     }
 
     /// <summary>
@@ -81,9 +95,13 @@ public sealed partial class ProjectedView
                 WebLiveFeed.SourceChanged += OnWebSourceChanged;
                 WebLiveFeed.FrameWritten += OnWebFrameWritten;
                 WebLiveFeed.PointerChanged += OnWebPointerChanged;
+                WindowCaptureFeed.SourceChanged += OnWindowSourceChanged;
+                WindowCaptureFeed.FrameWritten += OnWindowFrameWritten;
             }
             else
             {
+                WindowCaptureFeed.SourceChanged -= OnWindowSourceChanged;
+                WindowCaptureFeed.FrameWritten -= OnWindowFrameWritten;
                 WebLiveFeed.SourceChanged -= OnWebSourceChanged;
                 WebLiveFeed.FrameWritten -= OnWebFrameWritten;
                 WebLiveFeed.PointerChanged -= OnWebPointerChanged;
@@ -115,11 +133,33 @@ public sealed partial class ProjectedView
         (before as IDisposable)?.Dispose();
     }
 
-    private void OnWebSourceChanged(object? sender, EventArgs e) => RenewWebSnapshot();
+    private void OnWebSourceChanged(object? sender, EventArgs e)
+    {
+        if (!IsWindowBackground)
+            RenewWebSnapshot();
+    }
+
+    private void OnWindowSourceChanged(object? sender, EventArgs e)
+    {
+        if (IsWindowBackground)
+            RenewWebSnapshot();
+    }
 
     private void OnWebFrameWritten(object? sender, EventArgs e)
     {
-        // The still copy is not written over.
+        if (!IsWindowBackground)
+            RedrawFeed();
+    }
+
+    private void OnWindowFrameWritten(object? sender, EventArgs e)
+    {
+        if (IsWindowBackground)
+            RedrawFeed();
+    }
+
+    /// <summary>The same bitmaps were written again. The still copy is not written over.</summary>
+    private void RedrawFeed()
+    {
         if (_webSnapshot is null)
             _liveVideo.InvalidateVisual();
     }
@@ -134,6 +174,7 @@ public sealed partial class ProjectedView
     private void ApplyWebPointer()
     {
         if (!_webHooked
+            || IsWindowBackground
             || WebLiveFeed.Pointer is not { } at
             || _liveVideo.Source is not { Size: { Width: > 0, Height: > 0 } picture }
             || ActualWidth <= 0 || ActualHeight <= 0)

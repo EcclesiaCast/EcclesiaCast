@@ -37,8 +37,6 @@ public sealed class WindowCapture : IWindowCapture
     private const int Buffers = 2;
     private const DirectXPixelFormat PixelFormat = DirectXPixelFormat.B8G8R8A8UIntNormalized;
 
-    private static readonly Guid GraphicsCaptureItemIid = new("79C3F95B-31F7-4EC2-A464-632EF5D30760");
-
     private readonly Dispatcher _ui;
     private DispatcherTimer? _minimizedTimer;
 
@@ -91,7 +89,7 @@ public sealed class WindowCapture : IWindowCapture
     public long FramesPainted => Interlocked.Read(ref _frames);
 
     public IReadOnlyList<RawWindow> ListWindows() =>
-        WindowCandidates.Filter(WindowNative.EnumerateAll(), Environment.ProcessId);
+        WindowCandidates.Filter(OpenWindows.EnumerateAll(), Environment.ProcessId);
 
     // ── Empezar y parar ──────────────────────────────────────────
 
@@ -106,13 +104,13 @@ public sealed class WindowCapture : IWindowCapture
         GraphicsCaptureItem item;
         try
         {
-            if (!WindowNative.IsWindow((nint)window.Handle))
+            if (!OpenWindows.IsWindow((nint)window.Handle))
             {
                 error = "Esa ventana ya no está abierta.";
                 return false;
             }
 
-            item = CreateItemForWindow((nint)window.Handle);
+            item = CaptureItems.ForWindow((nint)window.Handle);
         }
         catch (Exception ex)
         {
@@ -237,7 +235,7 @@ public sealed class WindowCapture : IWindowCapture
 
     private void CheckMinimized()
     {
-        var minimized = _hwnd != 0 && WindowNative.IsIconic(_hwnd);
+        var minimized = _hwnd != 0 && OpenWindows.IsIconic(_hwnd);
         if (minimized == _minimized)
             return;
 
@@ -335,24 +333,7 @@ public sealed class WindowCapture : IWindowCapture
         }
     }
 
-    // ── Direct3D y el elemento de captura, por interoperabilidad ──
-
-    [ComImport, Guid("3628E81B-3CAC-4C60-B7F4-23CE0E0C3356"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IGraphicsCaptureItemInterop
-    {
-        nint CreateForWindow(nint window, [In] ref Guid iid);
-
-        nint CreateForMonitor(nint monitor, [In] ref Guid iid);
-    }
-
-    [DllImport("combase.dll", PreserveSig = false)]
-    private static extern void RoGetActivationFactory(nint classId, [In] ref Guid iid, out nint factory);
-
-    [DllImport("combase.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
-    private static extern void WindowsCreateString(string source, int length, out nint hstring);
-
-    [DllImport("combase.dll", PreserveSig = false)]
-    private static extern void WindowsDeleteString(nint hstring);
+    // ── Direct3D, por interoperabilidad ──
 
     [DllImport("d3d11.dll")]
     private static extern int D3D11CreateDevice(
@@ -362,41 +343,6 @@ public sealed class WindowCapture : IWindowCapture
 
     [DllImport("d3d11.dll", PreserveSig = false)]
     private static extern void CreateDirect3D11DeviceFromDXGIDevice(nint dxgiDevice, out nint graphicsDevice);
-
-    private static GraphicsCaptureItem CreateItemForWindow(nint hwnd)
-    {
-        var className = "Windows.Graphics.Capture.GraphicsCaptureItem";
-        WindowsCreateString(className, className.Length, out var hstring);
-        nint factory;
-        try
-        {
-            var interopIid = typeof(IGraphicsCaptureItemInterop).GUID;
-            RoGetActivationFactory(hstring, ref interopIid, out factory);
-        }
-        finally
-        {
-            WindowsDeleteString(hstring);
-        }
-
-        try
-        {
-            var interop = (IGraphicsCaptureItemInterop)Marshal.GetObjectForIUnknown(factory);
-            var itemIid = GraphicsCaptureItemIid;
-            var pointer = interop.CreateForWindow(hwnd, ref itemIid);
-            try
-            {
-                return MarshalInterface<GraphicsCaptureItem>.FromAbi(pointer);
-            }
-            finally
-            {
-                Marshal.Release(pointer);
-            }
-        }
-        finally
-        {
-            Marshal.Release(factory);
-        }
-    }
 
     private static IDirect3DDevice CreateDevice()
     {

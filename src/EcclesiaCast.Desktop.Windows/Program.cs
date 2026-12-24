@@ -14,5 +14,6 @@ internal static class Program
             Documents = new WindowsPdfRenderer(),
             Decks = new PowerPointConverter(),
             NowPlaying = new WindowsNowPlaying(),
+            WindowCapture = () => new WindowsWindowCapture(),
         });
 }

@@ -23,4 +23,7 @@ public sealed class SystemParts
 
     /// <summary>What other programs are playing, and the computer's volume keys.</summary>
     public INowPlaying? NowPlaying { get; init; }
+
+    /// <summary>Makes the capture of another program's window, when first needed.</summary>
+    public Func<Services.IWindowFrames>? WindowCapture { get; init; }
 }
