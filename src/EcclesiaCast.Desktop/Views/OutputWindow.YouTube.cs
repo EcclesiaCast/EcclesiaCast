@@ -1,5 +1,9 @@
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls.Primitives.PopupPositioning;
 using EcclesiaCast.Desktop.Controls;
+using EcclesiaCast.Platform.Windows;
 
 namespace EcclesiaCast.Desktop.Views;
 
@@ -25,7 +29,7 @@ public sealed partial class OutputWindow
     {
         Projected.YouTubeRefused += (_, code) => YouTubeRefused?.Invoke(this, code);
         Projected.YouTubeTroubled += (_, problem) => YouTubeTroubled?.Invoke(this, problem);
-        Projected.YouTubeMenuRequested += (_, _) => ContextMenu?.Open(this);
+        Projected.YouTubeMenuRequested += (_, _) => OpenMenuOverYouTube();
         Projected.YouTubeDoubleClicked += (_, _) =>
         {
             if (CoversOperator)
@@ -38,6 +42,35 @@ public sealed partial class OutputWindow
             if (!IsFloating)
                 TurnOffFromYouTube();
         };
+    }
+
+    /// <summary>Where the mouse is on the screens (the tests say it themselves).</summary>
+    internal Func<PixelPoint?> PointerPlace { get; set; } = () =>
+        OperatingSystem.IsWindows() && WindowsOutputWindowNative.PointerPosition() is { } at ? new PixelPoint(at.X, at.Y) : null;
+
+    /// <summary>
+    /// Avalonia opens a menu where it last heard the mouse, and over the
+    /// browser it hears nothing: the system is asked where it is.
+    /// </summary>
+    private void OpenMenuOverYouTube()
+    {
+        if (ContextMenu is not { } menu)
+            return;
+
+        if (PointerPlace() is { } at)
+        {
+            menu.Placement = PlacementMode.AnchorAndGravity;
+            menu.PlacementAnchor = PopupAnchor.TopLeft;
+            menu.PlacementGravity = PopupGravity.BottomRight;
+            menu.PlacementRect = new Rect(this.PointToClient(at), new Size(1, 1));
+        }
+
+        menu.Open(this);
+        // Only for this time: elsewhere in the window Avalonia does hear it.
+        menu.ClearValue(ContextMenu.PlacementProperty);
+        menu.ClearValue(ContextMenu.PlacementAnchorProperty);
+        menu.ClearValue(ContextMenu.PlacementGravityProperty);
+        menu.ClearValue(ContextMenu.PlacementRectProperty);
     }
 
     private void TurnOffFromYouTube()

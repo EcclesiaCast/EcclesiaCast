@@ -58,6 +58,19 @@ public sealed class WindowsOutputWindowNative : IOutputWindowNative
         return true;
     }
 
+    /// <summary>Where the mouse is, in pixels of the screens; null when Windows does not say.</summary>
+    public static (int X, int Y)? PointerPosition() => GetCursorPos(out var at) ? (at.X, at.Y) : null;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct POINT
+    {
+        public int X;
+        public int Y;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool GetCursorPos(out POINT point);
+
     [StructLayout(LayoutKind.Sequential)]
     private struct RECT
     {

@@ -444,10 +444,18 @@ public sealed class YouTubeOutputTests : IDisposable
         Browser.Say("dblclick");
         Assert.Equal(0, off);
 
+        // Where the mouse is, which Avalonia does not hear over the browser.
+        var window = _output.Window!;
+        window.PointerPlace = () => window.PointToScreen(new Point(120, 90));
         Browser.Say("menu");
         Settle();
-        Assert.True(_output.Window!.ContextMenu!.IsOpen);
-        _output.Window.ContextMenu.Close();
+        Assert.True(window.ContextMenu!.IsOpen);
+        var at = window.PointToClient(window.ContextMenu.PointToScreen(default));
+        Assert.InRange(at.X, 110, 135);
+        Assert.InRange(at.Y, 80, 105);
+        window.ContextMenu.Close();
+        // A right click Avalonia does hear goes by its own again.
+        Assert.Equal(PlacementMode.Pointer, window.ContextMenu.Placement);
     }
 
     [AvaloniaFact]
