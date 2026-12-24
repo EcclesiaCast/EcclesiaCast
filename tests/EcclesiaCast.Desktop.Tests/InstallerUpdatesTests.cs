@@ -25,8 +25,12 @@ public sealed class InstallerUpdatesTests : IDisposable
 
     private static CancellationToken Cancel => TestContext.Current.CancellationToken;
 
+    private readonly List<InstallerUpdates> _made = [];
+
     public void Dispose()
     {
+        // The program keeps the installer until it ends; here the folder has to go.
+        _made.ForEach(updates => updates.Release());
         Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
         try { Directory.Delete(_folder, recursive: true); } catch (IOException) { }
     }
@@ -65,6 +69,7 @@ public sealed class InstallerUpdatesTests : IDisposable
             Work = Path.Combine(_folder, "bajada"),
             Close = () => closed.Add("closed"),
         };
+        _made.Add(updates);
         return (updates, launcher, closed);
     }
 
@@ -201,6 +206,27 @@ public sealed class InstallerUpdatesTests : IDisposable
 
         // Trying again downloads over the one that was held.
         Assert.Equal(path, await updates.PrepareAsync(offer, new Progress<UpdateProgress>(), Cancel));
+    }
+
+    [Fact]
+    public async Task What_runs_is_the_file_that_was_checked_even_when_its_folder_was_a_link()
+    {
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "Los enlaces de carpeta son de Windows.");
+
+        var real = Directory.CreateDirectory(Path.Combine(_folder, "real"));
+        var link = Path.Combine(_folder, "bajada");
+        using (var make = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
+                   "cmd.exe", $"/c mklink /J \"{link}\" \"{real.FullName}\"") { CreateNoWindow = true, UseShellExecute = false })!)
+            await make.WaitForExitAsync(Cancel);
+        using var server = new LocalHttpServer(_ => ServerResponse.Ok(_installer));
+        var (updates, _, _) = Make();
+
+        var path = await updates.PrepareAsync(Offer(server.BaseUrl + "/s.exe"), new Progress<UpdateProgress>(), Cancel);
+
+        // The link can go anywhere now: it is not what runs.
+        Directory.Delete(link);
+        Assert.Equal("real", Path.GetFileName(Path.GetDirectoryName(path)));
+        Assert.Equal(_installer, await File.ReadAllBytesAsync(path, Cancel));
     }
 
     [Fact]

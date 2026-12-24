@@ -1,4 +1,5 @@
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using Avalonia.Controls.ApplicationLifetimes;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Updates;
@@ -6,6 +7,7 @@ using EcclesiaCast.Data.Persistence;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
+using Microsoft.Win32.SafeHandles;
 using Serilog;
 
 namespace EcclesiaCast.Desktop.Services;
@@ -62,7 +64,7 @@ public sealed class InstallerUpdates(
         var path = await Installer().PrepareAsync(offer, progress, cancellation);
         try
         {
-            await HoldAsync(path, offer, cancellation);
+            return await HoldAsync(path, offer, cancellation);
         }
         catch
         {
@@ -71,8 +73,6 @@ public sealed class InstallerUpdates(
             try { File.Delete(path); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             throw;
         }
-
-        return path;
     }
 
     /// <summary>
@@ -82,12 +82,17 @@ public sealed class InstallerUpdates(
     /// program could have put a different file in its place. Reading it and
     /// running it are still allowed.
     /// </summary>
-    private async Task HoldAsync(string path, UpdateOffer offer, CancellationToken cancellation)
+    /// <returns>
+    /// Where the held file really is, which is what has to be run: were its
+    /// folder a link, the link could be pointed at another one meanwhile.
+    /// </returns>
+    private async Task<string> HoldAsync(string path, UpdateOffer offer, CancellationToken cancellation)
     {
         string? problem;
         try
         {
             _held = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            path = RealPath(_held);
             problem = await UpdateVerifier.CheckAsync(path, offer.Installer, cancellation);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -101,11 +106,32 @@ public sealed class InstallerUpdates(
             problem = "La firma del instalador cambió después de comprobarla";
         }
 
-        if (problem is not null)
-            throw UpdateException.NotValid(problem);
+        return problem is null ? path : throw UpdateException.NotValid(problem);
     }
 
-    private void Release()
+    /// <summary>The path of an open file with every link on the way already followed.</summary>
+    private static string RealPath(FileStream file)
+    {
+        // Only Windows has this kind of update; elsewhere it is only tried out.
+        if (!OperatingSystem.IsWindows())
+            return file.Name;
+
+        var name = new char[32768];
+        var length = GetFinalPathNameByHandle(file.SafeFileHandle, name, (uint)name.Length, 0);
+        if (length == 0 || length >= name.Length)
+            throw new IOException("Windows no dijo dónde está el archivo.");
+
+        // The long form that Windows gives is not understood by what starts programs.
+        var path = new string(name, 0, (int)length);
+        return path.StartsWith(@"\\?\UNC\", StringComparison.Ordinal) ? @"\\" + path[8..]
+            : path.StartsWith(@"\\?\", StringComparison.Ordinal) ? path[4..]
+            : path;
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "GetFinalPathNameByHandleW")]
+    private static extern uint GetFinalPathNameByHandle(SafeFileHandle file, [Out] char[] path, uint size, uint flags);
+
+    internal void Release()
     {
         _held?.Dispose();
         _held = null;
