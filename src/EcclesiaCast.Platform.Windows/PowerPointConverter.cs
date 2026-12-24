@@ -37,7 +37,20 @@ public sealed class PowerPointConverter : IDeckConverter
     public IReadOnlyList<string?>? ToPptx(IReadOnlyList<string> deckPaths, CancellationToken cancel = default) =>
         Convert(deckPaths, PpSaveAsOpenXml, ".pptx", cancel);
 
+    /// <summary>
+    /// One conversion at a time, whoever asks: they share one PowerPoint, and
+    /// one finishing would turn macros back on, or close it, under the other.
+    /// </summary>
+    private static readonly Lock OneAtATime = new();
+
     private static string?[]? Convert(
+        IReadOnlyList<string> deckPaths, int format, string extension, CancellationToken cancel)
+    {
+        lock (OneAtATime)
+            return ConvertAlone(deckPaths, format, extension, cancel);
+    }
+
+    private static string?[]? ConvertAlone(
         IReadOnlyList<string> deckPaths, int format, string extension, CancellationToken cancel)
     {
         cancel.ThrowIfCancellationRequested();
