@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using EcclesiaCast.Platform.Windows;
 
 namespace EcclesiaCast.App.Services;
@@ -39,29 +38,6 @@ internal static class SingleInstance
     public static bool FocusExisting()
     {
         using var me = Process.GetCurrentProcess();
-        foreach (var other in Process.GetProcessesByName(me.ProcessName))
-        {
-            using (other)
-            {
-                if (other.Id == me.Id || other.MainWindowHandle == IntPtr.Zero)
-                    continue;
-
-                if (IsIconic(other.MainWindowHandle))
-                    ShowWindow(other.MainWindowHandle, 9); // SW_RESTORE
-
-                return SetForegroundWindow(other.MainWindowHandle);
-            }
-        }
-
-        return false;
+        return OtherCopy.BringToFront(me.ProcessName);
     }
-
-    [DllImport("user32.dll")]
-    private static extern bool SetForegroundWindow(IntPtr hWnd);
-
-    [DllImport("user32.dll")]
-    private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
-
-    [DllImport("user32.dll")]
-    private static extern bool IsIconic(IntPtr hWnd);
 }
