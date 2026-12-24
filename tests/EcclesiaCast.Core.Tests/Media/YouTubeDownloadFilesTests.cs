@@ -19,6 +19,20 @@ public class YouTubeDownloadFilesTests
     }
 
     [Fact]
+    public void With_several_qualities_of_a_video_the_tallest_is_taken()
+    {
+        var files = new[]
+        {
+            Path.Combine(Folder, "Rescate [DctG4SabK9k].mp4"),
+            Path.Combine(Folder, "Rescate (360p) [DctG4SabK9k].mp4"),
+            Path.Combine(Folder, "Rescate (1080p) [DctG4SabK9k].mp4"),
+            Path.Combine(Folder, "Rescate (720p) [DctG4SabK9k].mp4"),
+        };
+
+        Assert.Equal(files[2], YouTubeDownloadFiles.AlreadyDownloaded(files, "DctG4SabK9k"));
+    }
+
+    [Fact]
     public void Half_downloads_and_unjoined_pieces_are_not_the_video()
     {
         var files = new[]

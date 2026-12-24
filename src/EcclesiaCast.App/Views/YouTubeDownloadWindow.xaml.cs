@@ -16,6 +16,9 @@ public partial class YouTubeDownloadWindow : Window
     /// <summary>«Activar 1080p» was pressed: the download stops and starts over with ffmpeg.</summary>
     private bool _fullHdRequested;
 
+    /// <summary>«Cancelar» was pressed: it wins over «Activar 1080p», whichever came first.</summary>
+    private bool _cancelRequested;
+
     public YouTubeDownloadWindow(string videoId, string name)
     {
         InitializeComponent();
@@ -37,7 +40,7 @@ public partial class YouTubeDownloadWindow : Window
         var fullHd = YtDlp.HasFfmpeg();
         QualityText.Text = fullHd
             ? "Se baja la mejor calidad hasta 1080p."
-            : "Este video se baja en calidad normal (por lo general 720p). Con «Activar 1080p» "
+            : "Este video va a quedar en calidad baja (por lo general 360p). Con «Activar 1080p» "
             + "el programa baja solo lo que falta (unos 110 MB, una única vez) y el video "
             + "empieza de nuevo en la mejor calidad.";
         FullHdButton.Visibility = fullHd ? Visibility.Collapsed : Visibility.Visible;
@@ -61,20 +64,26 @@ public partial class YouTubeDownloadWindow : Window
 
         try
         {
+            string? path;
             try
             {
-                DownloadedPath = await YtDlp.DownloadAsync(
+                path = await YtDlp.DownloadAsync(
                     _videoId, YtDlp.DownloadsFolder, progress, _cancellation.Token);
+
+                // Pressed just as the video was finishing: it still counts.
+                if (_fullHdRequested)
+                    throw new OperationCanceledException();
             }
-            catch (OperationCanceledException) when (_fullHdRequested && !_closed)
+            catch (OperationCanceledException) when (_fullHdRequested && !_cancelRequested && !_closed)
             {
                 _cancellation.Dispose();
                 _cancellation = new CancellationTokenSource();
                 await InstallFullHdAsync(progress);
-                DownloadedPath = await YtDlp.DownloadAsync(
+                path = await YtDlp.DownloadAsync(
                     _videoId, YtDlp.DownloadsFolder, progress, _cancellation.Token);
             }
 
+            DownloadedPath = path;
             if (DownloadedPath is null)
             {
                 StatusText.Text = "yt-dlp terminó pero no encontré el archivo descargado.";
@@ -118,7 +127,7 @@ public partial class YouTubeDownloadWindow : Window
         {
             Log.Warning(ex, "No se pudo instalar ffmpeg");
             QualityText.Text = ex.Message
-                + "\nMientras tanto, este video se baja en calidad normal (por lo general 720p).";
+                + "\nMientras tanto, este video va a quedar en calidad baja (por lo general 360p).";
         }
     }
 
@@ -144,10 +153,16 @@ public partial class YouTubeDownloadWindow : Window
 
     private void Close_Click(object sender, RoutedEventArgs e)
     {
-        if (!_finished)
-            _cancellation.Cancel();
-        else
+        if (_finished)
+        {
             DialogResult = DownloadedPath is not null;
+            return;
+        }
+
+        _cancelRequested = true;
+        FullHdButton.Visibility = Visibility.Collapsed;
+        StatusText.Text = "Cancelando…";
+        _cancellation.Cancel();
     }
 
     protected override void OnClosed(EventArgs e)
