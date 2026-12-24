@@ -35,7 +35,14 @@ public sealed class InstallerUpdatesTests : IDisposable
     {
         public List<(string Path, string Arguments)> Launched { get; } = [];
 
-        public void Launch(string installerPath, string arguments) => Launched.Add((installerPath, arguments));
+        public Exception? Fails { get; set; }
+
+        public void Launch(string installerPath, string arguments)
+        {
+            if (Fails is not null)
+                throw Fails;
+            Launched.Add((installerPath, arguments));
+        }
     }
 
     private sealed class Signatures(SignatureInfo installed, SignatureInfo candidate) : ISignatureReader
@@ -132,6 +139,82 @@ public sealed class InstallerUpdatesTests : IDisposable
 
         Assert.Equal(UpdateFailure.Invalid, failed.Failure);
         Assert.Empty(launcher.Launched);
+    }
+
+    /// <summary>Swaps the file the moment its signature is read: right after the first check of its SHA-256.</summary>
+    private sealed class SwappingSignatures : ISignatureReader
+    {
+        public SignatureInfo Read(string path)
+        {
+            if (path.EndsWith("-setup.exe", StringComparison.Ordinal))
+            {
+                try { File.WriteAllBytes(path, new byte[4096]); } catch (IOException) { }
+            }
+
+            return SignatureInfo.Unsigned;
+        }
+    }
+
+    [Fact]
+    public async Task An_installer_changed_after_its_first_check_is_not_run()
+    {
+        using var server = new LocalHttpServer(_ => ServerResponse.Ok(_installer));
+        var (updates, launcher, _) = Make(new SwappingSignatures());
+
+        var failed = await Assert.ThrowsAsync<UpdateException>(() => updates.PrepareAsync(
+            Offer(server.BaseUrl + "/s.exe"), new Progress<UpdateProgress>(), Cancel));
+
+        Assert.Equal(UpdateFailure.Invalid, failed.Failure);
+        Assert.Empty(launcher.Launched);
+        Assert.False(File.Exists(Path.Combine(_folder, "bajada", "EcclesiaCast-9.0.0-setup.exe")));
+    }
+
+    [Fact]
+    public async Task Once_checked_nobody_can_change_the_installer_and_it_still_runs()
+    {
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "La edición con instalador es la de Windows.");
+
+        // A small program of Windows itself stands for the installer: it prints a line and ends, without a window.
+        var program = await File.ReadAllBytesAsync(Path.Combine(Environment.SystemDirectory, "whoami.exe"), Cancel);
+        using var server = new LocalHttpServer(_ => ServerResponse.Ok(program));
+        var (updates, _, _) = Make();
+        var offer = Offer(server.BaseUrl + "/s.exe") with
+        {
+            Installer = new ReleaseAsset("EcclesiaCast-9.0.0-setup.exe", server.BaseUrl + "/s.exe", program.Length,
+                Convert.ToHexString(SHA256.HashData(program)).ToLowerInvariant()),
+        };
+
+        var path = await updates.PrepareAsync(offer, new Progress<UpdateProgress>(), Cancel);
+
+        Assert.ThrowsAny<IOException>(() => File.WriteAllBytes(path, [1]));
+        Assert.ThrowsAny<IOException>(() => File.Delete(path));
+        Assert.ThrowsAny<IOException>(() => File.Move(path, path + ".otro"));
+        Assert.ThrowsAny<IOException>(() => Directory.Move(Path.GetDirectoryName(path)!, Path.Combine(_folder, "otra")));
+
+        using var running = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path)
+        {
+            UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true,
+        })!;
+        await running.StandardOutput.ReadToEndAsync(Cancel);
+        await running.WaitForExitAsync(Cancel);
+        Assert.Equal(0, running.ExitCode);
+
+        // Trying again downloads over the one that was held.
+        Assert.Equal(path, await updates.PrepareAsync(offer, new Progress<UpdateProgress>(), Cancel));
+    }
+
+    [Fact]
+    public async Task A_permission_refused_lets_go_of_the_installer_and_keeps_the_program_open()
+    {
+        using var server = new LocalHttpServer(_ => ServerResponse.Ok(_installer));
+        var (updates, launcher, closed) = Make();
+        launcher.Fails = new UpdateException(UpdateFailure.Launch, "x");
+        var path = await updates.PrepareAsync(Offer(server.BaseUrl + "/s.exe"), new Progress<UpdateProgress>(), Cancel);
+
+        Assert.Throws<UpdateException>(() => updates.InstallAndClose(path));
+
+        Assert.Empty(closed);
+        File.Delete(path);
     }
 
     // ── La ventana ───────────────────────────────────────────────
