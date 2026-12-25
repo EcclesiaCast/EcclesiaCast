@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.App.Services.Listening;
 using EcclesiaCast.Core.Diagnostics;
 using EcclesiaCast.Core.Listening;
+using EcclesiaCast.Core.Presentation;
 using Serilog;
 
 namespace EcclesiaCast.App.ViewModels;
@@ -313,7 +314,7 @@ public sealed partial class MainViewModel
         }
 
         Log.Information("Seguir la canción: pone la diapositiva {Slide} (estaba la {Live})", target + 1, live + 1);
-        GoLiveSlide(target);
+        _patternOutput.Happens(ScreenEvent.SongFollowed, () => GoLiveSlide(target));
         ListenStatus = $"Puse la diapositiva {target + 1}." + slow;
     }
 

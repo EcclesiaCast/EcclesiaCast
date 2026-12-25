@@ -284,8 +284,8 @@ public sealed partial class MainViewModel
                 return false;
         }
 
-        if (turningOn)
-            _patternStage.Taken(); // the operator's now: the test pattern does not close it
+        // Turned on, it is the operator's now: the test pattern does not close it.
+        _patternStage.Happens(turningOn ? ScreenEvent.Projected : ScreenEvent.Moved);
         _stage.ShowOn(display.Info, ActiveStageLayout);
         _settings.Set(StageDisplayKey, display.Info.DeviceName);
         StatusText = $"Escenario en {display.Label}.";

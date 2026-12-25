@@ -160,6 +160,7 @@ public sealed partial class MainViewModel
         else
         {
             _presentation.HideNamePlate();
+            _patternOutput.Happens(ScreenEvent.LogoChosen);
             StatusText = $"Logo: {logo.Name}.";
         }
     }

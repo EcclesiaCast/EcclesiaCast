@@ -128,8 +128,8 @@ public sealed partial class MainViewModel
 
         SyncCountdownOutputs();
         _presentation.StartCountdown(countdown);
-        if (countdown.OnScreen)
-            _patternOutput.Taken(); // on an output the test pattern turned on: it stays
+        // On an output the test pattern turned on: it stays.
+        _patternOutput.CountdownTouched(countdown.OnScreen, StreamCountdown);
         StatusText = choice.KeepTime
             ? "Cuenta regresiva cambiada; sigue con su tiempo."
             : $"Cuenta regresiva: {countdown.Format(DateTimeOffset.Now)} ({PlaceText(choice.Settings.Place).ToLowerInvariant()}).";
@@ -166,8 +166,7 @@ public sealed partial class MainViewModel
         if (countdown.IsPaused)
         {
             _presentation.StartCountdown(countdown.Resume(now));
-            if (countdown.OnScreen)
-                _patternOutput.Taken(); // as when it starts
+            _patternOutput.CountdownTouched(countdown.OnScreen, StreamCountdown); // as when it starts
             StatusText = "Cuenta regresiva: sigue.";
         }
         else if (!countdown.HasFinished(now))
@@ -188,6 +187,7 @@ public sealed partial class MainViewModel
         var now = DateTimeOffset.Now;
         var changed = countdown.AddTime(TimeSpan.FromSeconds(amount), now);
         _presentation.StartCountdown(changed);
+        _patternOutput.CountdownTouched(changed.OnScreen, StreamCountdown);
         StatusText = $"Cuenta regresiva: {changed.Format(now)}.";
     }
 
@@ -253,7 +253,7 @@ public sealed partial class MainViewModel
         {
             _countdownEndRan = true;
             var ran = false;
-            _patternOutput.ByItself(() => ran = RunCountdownEnd());
+            _patternOutput.Happens(ScreenEvent.CountdownEnded, () => ran = RunCountdownEnd());
             if (ran)
                 return;
         }

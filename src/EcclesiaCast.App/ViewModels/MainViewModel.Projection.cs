@@ -497,7 +497,7 @@ public sealed partial class MainViewModel
         var notes = StageNotesText.Trim();
         _presentation.SetStageNotes(notes);
         _settings.Set(StageNotesKey, notes);
-        _patternStage.Taken(); // on a stage the test pattern opened: it stays
+        _patternStage.Happens(ScreenEvent.NotesShown); // on a stage the test pattern opened: it stays
 
         StatusText = IsStageVisible
             ? "Notas en la pantalla de escenario."
@@ -566,8 +566,7 @@ public sealed partial class MainViewModel
             return;
 
         // The output is the operator's now: taking the test pattern away no longer turns it off.
-        if (goingLive)
-            _patternOutput.Taken();
+        _patternOutput.Happens(goingLive ? ScreenEvent.Projected : ScreenEvent.Moved);
 
         // Something goes on the air (the screen or only the stream): the
         // first time each day, the anonymous count of use hears about it.

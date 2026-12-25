@@ -1428,7 +1428,7 @@ public sealed partial class MainViewModel
     {
         StopAfterImageTimer();
         NoteAction($"Pasar de la imagen «{item.Name}» a lo que sigue");
-        _patternOutput.ByItself(() => FollowUp(item, isImage: true));
+        _patternOutput.Happens(ScreenEvent.MediaFollowed, () => FollowUp(item, isImage: true));
     }
 
     /// <summary>
@@ -1508,13 +1508,7 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void ClearBackground()
     {
-        NoteAction("Sacar el fondo");
-        StopAfterImageTimer();
-        _mediaUnderQuickText = null;
-        _presentation.SetBackground(null);
-
-        if (_presentation.State == OutputState.Clear && _presentation.CurrentSlide is not null)
-            _presentation.ToggleClear();
+        TakeBackgroundOff();
 
         // F4 with the output off turns it on showing the text, like F1 to F3.
         if (!IsProjecting)
@@ -1524,8 +1518,20 @@ public sealed partial class MainViewModel
             EnsureOutputOn();
         }
 
-        _patternOutput.Taken();
+        _patternOutput.Happens(ScreenEvent.BackgroundTakenOff);
         StatusText = "Fondo quitado; la letra sigue en pantalla.";
+    }
+
+    /// <summary>The background goes, and the output stays as it was: on or off.</summary>
+    private void TakeBackgroundOff()
+    {
+        NoteAction("Sacar el fondo");
+        StopAfterImageTimer();
+        _mediaUnderQuickText = null;
+        _presentation.SetBackground(null);
+
+        if (_presentation.State == OutputState.Clear && _presentation.CurrentSlide is not null)
+            _presentation.ToggleClear();
     }
 
     /// <summary>
@@ -1563,6 +1569,6 @@ public sealed partial class MainViewModel
         // In order: the media its Propiedades name, the carrusel of its tab,
         // the tab that plays through, the logo; nothing with the output off.
         if (_presentation.Background is { EndBehavior: not VideoEndBehavior.Loop } background)
-            _patternOutput.ByItself(() => FollowUp(background, isImage: false));
+            _patternOutput.Happens(ScreenEvent.MediaFollowed, () => FollowUp(background, isImage: false));
     }
 }

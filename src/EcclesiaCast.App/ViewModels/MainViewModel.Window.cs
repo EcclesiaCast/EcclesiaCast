@@ -159,7 +159,7 @@ public sealed partial class MainViewModel
     private void DropDeadWindowCapture()
     {
         if (IsWindowLive && !WindowCaptureService.IsRunning)
-            ClearBackground();
+            TakeBackgroundOff();
     }
 
     /// <summary>Frees the capture when the program closes (it holds the video card's resources).</summary>
@@ -239,7 +239,8 @@ public sealed partial class MainViewModel
                 return;
 
             var name = _presentation.Background?.Name ?? "la ventana";
-            _patternOutput.ByItself(ClearBackground);
+            // Not F4: with the output off, nobody asked to turn it on.
+            TakeBackgroundOff();
             StatusText = $"Se cerró «{name}»: se dejó de proyectar.";
         };
 

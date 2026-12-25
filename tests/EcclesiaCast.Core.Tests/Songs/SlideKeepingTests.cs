@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 
@@ -172,6 +173,25 @@ public class SlideKeepingTests
         SermonVerses.CarryOver([new SlideOverride(Verses: Verses(VerseLook.Sermon), Boxes: [Box("Juan 3:16"), Box("Nota")])], [slide]);
 
         Assert.Equal("ref|Nota", Texts(slide.GetOverride()));
+    }
+
+    /// <summary>With as many verses a slide as before, other verses of the chapter are another passage too.</summary>
+    [Theory]
+    [InlineData(20, 21, true)]  // none of the old ones
+    [InlineData(17, 20, false)] // 17 stays
+    [InlineData(16, 17, false)] // nothing changes
+    public void A_passage_with_none_of_its_verses_left_is_made_again(int first, int last, bool replaced)
+    {
+        SlideOverride?[] slides =
+        [
+            new SlideOverride(Verses: Verses(VerseLook.Sermon, 16, 16), Boxes: [Box("Juan 3:16")]),
+            new SlideOverride(Verses: Verses(VerseLook.Sermon, 17, 17), Boxes: [Box("Juan 3:17")]),
+        ];
+        var passage = Assert.Single(SermonVerses.Passages(slides));
+
+        var edit = SermonVerses.Reshape(passage, slides, new BibleReference(43, 3, first, last))!;
+
+        Assert.Equal(replaced, edit.Replaces(passage));
     }
 
     [Fact]
