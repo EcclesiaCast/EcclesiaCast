@@ -13,6 +13,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   con el ratón, las flechas o los números, y las imágenes y los círculos no se deforman.
 - También están «💾 Guardar como diseño…» y «Mis diseños ▾». Si poner un diseño le sacaría a la diapositiva
   imágenes o figuras, antes pregunta.
+- En la interfaz nueva, editar la letra de una canción ya no pierde las diapositivas que sólo tienen una
+  imagen, y cada diseño sigue a su letra aunque se agregue, se parta o se saque una parte antes.
+- También ahí, poner un diseño guardado, «Aplicar formato a las de este tipo», pegar un formato, rehacer un pasaje
+  o cambiar su formato ya no pierden cuadros, códigos QR ni imágenes.
+- Si se cancela el diseñador, las imágenes que se habían agregado no quedan ocupando lugar en las copias.
+- La actualización espera un momento si el antivirus está revisando el instalador recién bajado, en vez de
+  decir que no se pudo descargar.
 - «Propiedades del medio» de la interfaz nueva es la de Windows: la sección «Color» (brillo, tinte,
   «Sin color» y cuánto suma la pestaña), «Al borde», el imán al arrastrar con sus guías, decimales en la
   posición, la vista previa con la forma de la salida y «▶ Reproducir», que nunca suena ni toca lo que

@@ -651,4 +651,87 @@ public sealed class SongDesignerVersesTests : IDisposable
         songs.Save(again);
         Assert.Equal(stored, songs.Get(saved.Id)!.Sections.Select(s => (s.Label, s.Text, s.StyleJson)).ToList());
     }
+
+    // ── Lo puesto a mano (revisión de la 28ab) ───────────────────
+
+    private static readonly SlideTextBox Note = SlideTextBox.Fresh("Nota");
+    private static readonly SlideTextBox Code = new("https://a.org", 0, 0, 300, 300, Qr: true, Fill: "#FFFFFF");
+
+    private static SlideElement Shape(double x) => new(ElementKind.Circle, x, 20, 300, 300);
+
+    /// <summary>A sermon with verses 16 to 19, one a slide, each with something of its own.</summary>
+    private static (SongDesignerViewModel Vm, VerseList List) Dressed(VersesRequest? next = null)
+    {
+        var maker = New(TwoSlides(), new Asker(new VersesRequest("Juan 3:16-19")));
+        maker.AddPassage(0);
+        maker.Save();
+        var song = Sermon([.. Enumerable.Range(0, maker.SlideCount).Select(i => new SongSection
+        {
+            Label = maker.SlideLabel(i), Text = maker.BuildSlide(i).MainText, Order = i,
+        })]);
+        for (var i = 0; i < song.Sections.Count; i++)
+        {
+            var over = maker.OverrideOf(i)!;
+            if (i is >= 1 and <= 4)
+                over = over with
+                {
+                    Elements = [Shape(i)],
+                    Boxes = i == 2 ? [.. over.TextBoxes, Note, Code] : over.Boxes,
+                    BackgroundMediaId = i == 4 ? 7 : null,
+                };
+            song.Sections[i].SetOverride(over);
+        }
+
+        var vm = New(song, new Asker(next));
+        return (vm, vm.ListVerses(1, null, maker.OverrideOf(1)!.Verses!.Passage));
+    }
+
+    [Theory]
+    [InlineData(VerseLook.Sermon)]
+    [InlineData(VerseLook.Bible)]
+    public void Making_a_passage_again_loses_nothing_put_on_any_of_its_slides(VerseLook look)
+    {
+        var (vm, list) = Dressed(new VersesRequest("Juan 3:16-19", 2, look, null, "RVR"));
+
+        vm.EditPassage(1, list.Rows[0]);
+
+        Assert.Equal(4, vm.SlideCount);
+        Assert.Equal([1.0, 2], vm.OverrideOf(1)!.FreeElements.Select(e => e.X));
+        Assert.Equal([3.0, 4], vm.OverrideOf(2)!.FreeElements.Select(e => e.X));
+        Assert.Equal((null, 7), (vm.OverrideOf(1)!.BackgroundMediaId, vm.OverrideOf(2)!.BackgroundMediaId));
+        Assert.Equal([Note, Code], vm.OverrideOf(1)!.TextBoxes.TakeLast(2));
+        Assert.DoesNotContain(vm.OverrideOf(2)!.TextBoxes, b => b.Qr);
+    }
+
+    [Fact]
+    public void The_boxes_put_by_hand_survive_both_looks_and_reset()
+    {
+        var (vm, list) = Dressed();
+        var before = Json(vm.OverrideOf(2));
+
+        vm.RelookPassage(list.Rows[0], VerseLook.Bible);
+        Assert.Equal([Note, Code], vm.OverrideOf(2)!.TextBoxes);
+        vm.SelectSlide(2);
+        Assert.Equal([Note, Code], vm.ResetSlide(2).TextBoxes);
+        vm.RelookPassage(vm.ListVerses(1, null, list.Rows[0].Key).Rows[0], VerseLook.Sermon);
+
+        // The reference is the verse's again, not the first box.
+        Assert.Equal(before, Json(vm.OverrideOf(2)));
+    }
+
+    [Fact]
+    public void Pasting_a_format_never_turns_a_box_into_a_code_nor_loses_one()
+    {
+        var one = Made(SermonFormat.Title, "Uno");
+        var two = Made(SermonFormat.Title, "Dos");
+        one.SetOverride(one.GetOverride()! with { Boxes = [Code] });
+        two.SetOverride(two.GetOverride()! with { Boxes = [Note] });
+        var vm = Plain(Sermon(one, two));
+
+        vm.ApplyToAll(0);
+        Assert.Equal([Note], vm.OverrideOf(1)!.TextBoxes);
+        vm.CopyFormat(1);
+        vm.PasteFormat([0]);
+        Assert.Equal([Code], vm.OverrideOf(0)!.TextBoxes);
+    }
 }

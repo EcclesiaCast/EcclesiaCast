@@ -12,7 +12,8 @@ public static class BoxGeometry
 
     public static (double X, double Y, double W, double H) Resize(
         string handle, double x, double y, double w, double h,
-        double dx, double dy, double canvasW, double canvasH)
+        double dx, double dy, double canvasW, double canvasH,
+        double minWidth = MinWidth, double minHeight = MinHeight)
     {
         var left = handle is "NW" or "W" or "SW";
         var right = handle is "NE" or "E" or "SE";
@@ -23,13 +24,13 @@ public static class BoxGeometry
         {
             var nx = x + dx;
             var nw = w - dx;
-            if (nw < MinWidth) { nx = x + w - MinWidth; nw = MinWidth; }
+            if (nw < minWidth) { nx = x + w - minWidth; nw = minWidth; }
             if (nx < 0) { nw += nx; nx = 0; }
             x = nx; w = nw;
         }
         else if (right)
         {
-            w = Math.Max(MinWidth, w + dx);
+            w = Math.Max(minWidth, w + dx);
             if (x + w > canvasW) w = canvasW - x;
         }
 
@@ -37,13 +38,13 @@ public static class BoxGeometry
         {
             var ny = y + dy;
             var nh = h - dy;
-            if (nh < MinHeight) { ny = y + h - MinHeight; nh = MinHeight; }
+            if (nh < minHeight) { ny = y + h - minHeight; nh = minHeight; }
             if (ny < 0) { nh += ny; ny = 0; }
             y = ny; h = nh;
         }
         else if (bottom)
         {
-            h = Math.Max(MinHeight, h + dy);
+            h = Math.Max(minHeight, h + dy);
             if (y + h > canvasH) h = canvasH - y;
         }
 

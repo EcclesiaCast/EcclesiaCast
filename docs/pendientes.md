@@ -214,8 +214,23 @@ sigue (`Views/SongDesignerWindow.Elements.cs` y `.xaml.cs`).
 - Escribir la X, la Y, el ancho o el alto de una línea o un logo chico lo agranda: los campos no bajan de 100
   de ancho y 60 de alto.
 - Un archivo que no se pudo leer como imagen queda copiado en la carpeta de imágenes y viaja en las copias.
-- En las dos: al agarrar con el ratón la esquina de una imagen de menos de 120×80, salta a ese tamaño
-  (`BoxGeometry`).
+- Al agarrar con el ratón la esquina de una imagen de menos de 120×80, salta a ese tamaño (`BoxGeometry`).
+
+Encontrado al revisar la 28ab. En la interfaz nueva está arreglado; en la de siempre sigue:
+
+- **Editar la letra de una canción pierde las diapositivas sin letra** (las que sólo tienen una imagen) y les
+  pasa su diseño a las que siguen. Al agregar o partir un párrafo, los diseños de ahí en adelante se corren un
+  lugar (`SongEditorViewModel.TrySave`; la nueva usa `FollowsTheWords`).
+- Poner un diseño guardado pierde un cuadro cuando el diseño tiene un QR en su lugar, y al revés
+  (`OwnSlideLayouts.Apply`).
+- «Aplicar formato a las de este tipo» y «Pegar formato» pueden convertir un cuadro de texto en un código QR
+  (`SlideFormats.CopyFormat`).
+- Pasar un pasaje al formato de la Biblia borra los cuadros agregados a mano, y al volver el primero ocupa el
+  lugar de la referencia (`SermonVerses.Relook`). Rehacerlo con otra cantidad de versículos deja sólo lo que
+  tenía la primera diapositiva.
+- Al cancelar, las imágenes agregadas quedan copiadas en la carpeta. Una imagen cortada se acepta.
+- **La actualización dice «No se pudo descargar» si el antivirus tiene abierto el instalador recién bajado.**
+  Se arregla con `BusyFilePatience` en `Services/UpdateChecker.cs`; la Mac tampoco lo usa.
 
 ### Una placa con QR y nombre largo se sale de una salida vertical (24/12/2026)
 

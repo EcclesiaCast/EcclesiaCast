@@ -991,7 +991,7 @@ public sealed partial class SongDesignerViewModel
             {
                 if (i == slide || !SlideFormats.SameKind(label, _working[i].Label))
                     continue;
-                _overrides[i] = SlideFormats.CopyFormat(source, _overrides[i]);
+                _overrides[i] = CopyFormatKeeping(source, _overrides[i]);
                 _touched.Add(i);
             }
 
@@ -1032,6 +1032,7 @@ public sealed partial class SongDesignerViewModel
         {
             if (restored.Verses is { Look: VerseLook.Bible })
             {
+                restored = WithBoxes(restored, AddedBoxes(_overrides[slide]));
                 SetSlideDesign(slide, restored);
                 _overrides[slide] = EnsureBox(slide, restored);
             }

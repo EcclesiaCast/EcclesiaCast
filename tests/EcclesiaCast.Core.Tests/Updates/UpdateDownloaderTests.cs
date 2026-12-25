@@ -286,4 +286,39 @@ public class UpdateDownloaderTests : IDisposable
     {
         public void Report(double value) => report(value);
     }
+
+    /// <summary>As an antivirus does: the name is held for a moment when the file is ready.</summary>
+    [Theory]
+    [InlineData(10_000, true)]
+    [InlineData(0, false)]
+    public async Task A_file_held_for_a_moment_is_waited_for_only_when_asked(int patience, bool arrives)
+    {
+        if (!OperatingSystem.IsWindows())
+            return; // elsewhere an open file can be replaced
+
+        var content = Content();
+        FileStream? held = null;
+        var server = Serve(path =>
+        {
+            held = new FileStream(Path.Combine(_folder, Path.GetFileName(path)), FileMode.Create, FileAccess.Write, FileShare.None);
+            if (arrives)
+                _ = Task.Delay(700).ContinueWith(_ => held.Dispose());
+            return ServerResponse.Ok(content);
+        });
+        var client = new HttpClient();
+        _disposables.Add(client);
+        var downloader = new UpdateDownloader(client) { BusyFilePatience = TimeSpan.FromMilliseconds(patience) };
+        try
+        {
+            if (arrives)
+                Assert.Equal(content, await File.ReadAllBytesAsync(await downloader.DownloadAsync(Asset(server, content), _folder, null, CancellationToken.None)));
+            else
+                Assert.Equal(UpdateFailure.Download, (await Assert.ThrowsAsync<UpdateException>(
+                    () => downloader.DownloadAsync(Asset(server, content), _folder, null, CancellationToken.None))).Failure);
+        }
+        finally
+        {
+            held?.Dispose();
+        }
+    }
 }

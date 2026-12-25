@@ -205,6 +205,26 @@ public sealed class InstallerUpdatesTests : IDisposable
         Assert.Equal(0, running.ExitCode);
     }
 
+    /// <summary>What made the test above fail now and then: an antivirus still looking at the program just written.</summary>
+    [Fact]
+    public async Task A_file_the_antivirus_holds_for_a_moment_is_waited_for()
+    {
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "En otros sistemas un archivo abierto se puede reemplazar.");
+
+        var held = Path.Combine(_folder, "bajada", "EcclesiaCast-9.0.0-setup.exe");
+        using var server = new LocalHttpServer(request =>
+        {
+            var antivirus = new FileStream(held, FileMode.Create, FileAccess.Write, FileShare.None);
+            Task.Delay(500).ContinueWith(done => antivirus.Dispose());
+            return ServerResponse.Ok(_installer);
+        });
+        var (updates, _, _) = Make();
+
+        var path = await updates.PrepareAsync(Offer(server.BaseUrl + "/s.exe"), new Progress<UpdateProgress>(), Cancel);
+
+        Assert.Equal(_installer, await File.ReadAllBytesAsync(path, Cancel));
+    }
+
     [Fact]
     public async Task Trying_again_downloads_over_the_installer_that_was_held()
     {

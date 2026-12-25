@@ -276,6 +276,7 @@ public sealed partial class SongDesignerViewModel
                 return null;
             var slides = MakeVerseSlides(wanted, verses, asked.PerSlide, asked.Look, version, passage.Key,
                 SameVersion(asked.Second, version) ? null : asked.Second, _overrides[passage.StartsAt]);
+            CarryOver(passage.Slides.Select(i => _overrides[i]!).ToList(), slides);
             var at = passage.StartsAt;
             RemoveSlides(passage.Slides);
             InsertSlides(at, slides);
@@ -391,7 +392,82 @@ public sealed partial class SongDesignerViewModel
     {
         var design = SermonDesign.Of(_theme);
         foreach (var i in passage.Slides)
-            SetSlideDesign(i, SermonVerses.Relook(_overrides[i], look, _theme.TextColor, design));
+        {
+            var added = AddedBoxes(_overrides[i]);
+            // Without them: in the Bible's look the first would be taken for the reference.
+            SetSlideDesign(i, WithBoxes(SermonVerses.Relook(WithoutBoxes(_overrides[i], added), look, _theme.TextColor, design), added));
+        }
+    }
+
+    /// <summary>
+    /// The boxes put by hand on a verse slide: all but the second version and,
+    /// in the sermon's look, the reference, which is the first.
+    /// </summary>
+    private static List<SlideTextBox> AddedBoxes(SlideOverride? over) =>
+        over?.Verses is not { } verses
+            ? []
+            : over.TextBoxes.Where(b => !b.SecondVersion).Skip(verses.Look == VerseLook.Sermon ? 1 : 0).ToList();
+
+    private static SlideOverride? WithoutBoxes(SlideOverride? over, List<SlideTextBox> boxes) =>
+        over is null || boxes.Count == 0 ? over
+            : over with { Boxes = over.TextBoxes.Where(b => !boxes.Any(x => ReferenceEquals(x, b))).ToList() };
+
+    private static SlideOverride? WithBoxes(SlideOverride? over, List<SlideTextBox> boxes) =>
+        boxes.Count == 0 ? over : (over ?? new SlideOverride()) with { Boxes = [.. over?.TextBoxes ?? [], .. boxes] };
+
+    /// <summary>
+    /// The slides of a passage made again with another number of verses on each:
+    /// what was put on each old slide (pictures, shapes, its background, boxes)
+    /// goes on the new ones with its verses, not only that of the first.
+    /// </summary>
+    private static void CarryOver(IReadOnlyList<SlideOverride> before, IReadOnlyList<SongSection> slides)
+    {
+        var given = new HashSet<SlideOverride>(ReferenceEqualityComparer.Instance);
+        foreach (var slide in slides)
+        {
+            if (slide.GetOverride() is not { Verses: { } verses } design)
+                continue;
+
+            var from = before.Where(o => o.Verses!.First <= verses.Last && o.Verses.Last >= verses.First).ToList();
+            if (from.Count == 0)
+                continue; // verses the passage did not have: as its first slide
+
+            var elements = from.SelectMany(o => o.FreeElements).Distinct().ToList();
+            var boxes = from.Where(given.Add).SelectMany(AddedBoxes).ToList();
+            slide.SetOverride(WithBoxes(design, boxes)! with
+            {
+                Elements = elements.Count == 0 ? null : elements,
+                BackgroundMediaId = from.Select(o => o.BackgroundMediaId).FirstOrDefault(id => id is not null),
+            });
+        }
+    }
+
+    /// <summary>
+    /// <see cref="SlideFormats.CopyFormat"/> without losing boxes: a code never
+    /// takes the words of a box (nor the other way round), and the boxes put
+    /// by hand stay when the verse goes to the Bible's look.
+    /// </summary>
+    private static SlideOverride? CopyFormatKeeping(SlideOverride? source, SlideOverride? target)
+    {
+        var copied = SlideFormats.CopyFormat(source, target);
+        var theirs = (source?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
+        var own = (target?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
+        if (copied is not null)
+        {
+            var boxes = copied.TextBoxes.ToList();
+            for (var i = 0; i < theirs.Count && i < own.Count; i++)
+            {
+                if (theirs[i].Qr != own[i].Qr)
+                    boxes[i] = own[i];
+            }
+
+            if (boxes.Count > 0)
+                copied = copied with { Boxes = boxes };
+        }
+
+        return copied?.Verses?.Look == VerseLook.Bible && target?.Verses?.Look == VerseLook.Sermon
+            ? WithBoxes(copied, AddedBoxes(target).Skip(Math.Max(0, theirs.Count - 1)).ToList())
+            : copied;
     }
 
     // ── Copiar y pegar formato ───────────────────────────────────
@@ -416,7 +492,7 @@ public sealed partial class SongDesignerViewModel
 
         foreach (var i in slides.Where(i => i >= 0 && i < _working.Count
                                             && SlideFormats.SameKind(copied.Label, _working[i].Label)))
-            SetSlideDesign(i, SlideFormats.CopyFormat(copied.Format, _overrides[i]));
+            SetSlideDesign(i, CopyFormatKeeping(copied.Format, _overrides[i]));
     }
 
     // ── La lista de diapositivas ─────────────────────────────────

@@ -37,6 +37,7 @@ public sealed partial class SongDesignerWindow
 
     private void SetUpElements()
     {
+        Closed += (_, _) => DropUnusedPictures();
         foreach (var slider in new[]
                  {
                      OpacitySlider, CornerSlider, ThicknessSlider, CardOpacitySlider,
@@ -66,13 +67,20 @@ public sealed partial class SongDesignerWindow
 
         try
         {
+            // Looked at where it is: one that is no use is never copied, nor read whole.
+            if (!ThumbnailDecor.CanRead(path))
+            {
+                Notice.Show(Textos.DisenoCancion_Imagen_NoSeLee, Textos.DisenoCancion_Imagen_NoSePudo, NoticeKind.Error);
+                return;
+            }
+
             var had = PicturesKept();
             var name = SlideImages.Import(path);
+            if (!had.Contains(name))
+                _brought.Add(name);
             if (ThumbnailDecor.Picture(name) is not { } picture)
             {
-                // The copy just made is of no use: it would travel in every backup.
-                if (!had.Contains(name))
-                    File.Delete(Path.Combine(SlideImages.Folder, name));
+                DropUnusedPictures();
                 Notice.Show(Textos.DisenoCancion_Imagen_NoSeLee, Textos.DisenoCancion_Imagen_NoSePudo, NoticeKind.Error);
                 return;
             }
@@ -83,6 +91,39 @@ public sealed partial class SongDesignerWindow
         {
             Log.Error(ex, "The picture could not be copied: {Path}", path);
             Notice.Show(ex.Message, Textos.DisenoCancion_Imagen_NoSePudo, NoticeKind.Error);
+        }
+    }
+
+    /// <summary>The pictures this window copied into the folder, which nothing had used before.</summary>
+    private readonly HashSet<string> _brought = [];
+
+    /// <summary>
+    /// A picture brought here and not kept (the window was cancelled, or it was
+    /// taken off again) would travel in every backup. Only the copies this very
+    /// window made go, and never one that a slide or a saved design uses.
+    /// </summary>
+    private void DropUnusedPictures()
+    {
+        if (_brought.Count == 0)
+            return;
+
+        try
+        {
+            var used = (OwnSlideLayoutSettings.Current?.All ?? [])
+                .SelectMany(l => l.Look.FreeElements).Select(e => e.Image).ToHashSet();
+            if (_vm.Saved || IsVisible)
+                used.UnionWith(_vm.PicturesInUse());
+            foreach (var name in _brought.Where(n => !used.Contains(n)).ToList())
+            {
+                ThumbnailDecor.Forget(name);
+                File.Delete(Path.Combine(SlideImages.Folder, name));
+                _brought.Remove(name);
+            }
+        }
+        catch (Exception ex)
+        {
+            // Left over, and nothing worse: closing goes on.
+            Log.Warning(ex, "A picture not used could not be deleted");
         }
     }
 
@@ -285,14 +326,13 @@ public sealed partial class SongDesignerWindow
 
         if (AskLayoutName() is not { } name)
             return;
-        if (string.IsNullOrWhiteSpace(name))
-            name = Textos.DisenoCancion_Disenos_NombreInicial;
+        name = SongDesignerViewModel.LayoutName(name);
 
         var replace = false;
         if (layouts.Has(name))
         {
             // Closing the question keeps nothing, as the sermon's designs.
-            if (Notice.Choose(string.Format(Textos.DisenoCancion_Disenos_YaHay, name.Trim()),
+            if (Notice.Choose(string.Format(Textos.DisenoCancion_Disenos_YaHay, name),
                     Textos.DisenoCancion_Disenos_Reemplazarlo, Textos.DisenoCancion_Disenos_LosDos,
                     Textos.Qr_Ventana_Cancelar, Textos.DisenoCancion_Disenos_Guardar) is not { } answer)
                 return;

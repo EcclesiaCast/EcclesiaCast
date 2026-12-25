@@ -52,6 +52,12 @@ public sealed partial class SongDesignerWindow : Window
     private bool _loading;
     private bool _dragging;
     private Point _dragOffset;
+
+    /// <summary>The slide whose box is being dragged.</summary>
+    private int _dragSlide = -1;
+
+    /// <summary>The slide and the box whose handle is being pulled.</summary>
+    private (int Slide, int Box)? _pulling;
     private double _zoom = 1;
     private bool _fitMode = true;
     private bool _editing;
@@ -143,6 +149,8 @@ public sealed partial class SongDesignerWindow : Window
         BoxBorder.PointerReleased += Box_PointerReleased;
         BoxBorder.PointerCaptureLost += (_, _) => EndDrag();
         BoxBorder.AddHandler(KeyDownEvent, Box_KeyDown, RoutingStrategies.Tunnel);
+        BoxBorder.AddHandler(Thumb.DragStartedEvent, (_, _) => _pulling = (Selected, _vm.SelectedBox));
+        BoxBorder.AddHandler(Thumb.DragCompletedEvent, (_, _) => _pulling = null);
 
         InlineEditor.LostFocus += (_, _) => LeaveEditor();
         InlineEditor.AddHandler(KeyDownEvent, InlineEditor_KeyDown, RoutingStrategies.Tunnel);
@@ -167,6 +175,7 @@ public sealed partial class SongDesignerWindow : Window
     {
         if (_editing)
             CommitEdit();
+        EndDrag(); // half dragged: it stays where it was let go, on its own slide
 
         if (Selected < 0)
             return;
@@ -874,6 +883,7 @@ public sealed partial class SongDesignerWindow : Window
 
         BoxBorder.Focus(); // the arrows move it from here on
         _dragging = true;
+        _dragSlide = Selected;
         var p = e.GetPosition(Overlay);
         _dragOffset = new Point(p.X - Canvas.GetLeft(BoxBorder), p.Y - Canvas.GetTop(BoxBorder));
         e.Pointer.Capture(BoxBorder);
@@ -905,12 +915,28 @@ public sealed partial class SongDesignerWindow : Window
             return;
 
         _dragging = false;
+        if (_dragSlide != Selected)
+        {
+            // The view model still has the box of that slide as the chosen one.
+            if (_dragSlide >= 0 && _dragSlide < _thumbs.Count)
+            {
+                _vm.CommitBox(_dragSlide, CurrentBox());
+                _thumbs[_dragSlide].Slide = _vm.BuildSlide(_dragSlide);
+            }
+
+            return;
+        }
+
         CommitBox();
     }
 
     private void Handle_DragDelta(object? sender, VectorEventArgs e)
     {
         if (sender is not Control { Tag: string handle })
+            return;
+
+        // Another slide or box was chosen with the handle still held: it is not that one's.
+        if (_pulling is { } pulling && pulling != (Selected, _vm.SelectedBox))
             return;
 
         Show(_vm.ResizeChosen(Selected, CurrentBox(), handle, e.Vector.X, e.Vector.Y));
@@ -928,6 +954,7 @@ public sealed partial class SongDesignerWindow : Window
         {
             var next = _vm.NextBox(Selected, e.KeyModifiers.HasFlag(KeyModifiers.Shift));
 
+            EndDrag();
             CommitPendingFont();
             SelectBox(next);
             BoxBorder.Focus();

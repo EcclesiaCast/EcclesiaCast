@@ -2997,3 +2997,40 @@ cosas a propósito y cada una hizo fallar alguna prueba.
 Quedan anotadas en `docs/pendientes.md` dos cosas que no son de la tanda.
 
 Sin comprobar: el programa abierto, un trackpad, una LED y una Mac reales.
+
+### Revisión de la 28ab (25/12/2026)
+
+El punto 9 se comparó con el código de WPF, que no usa `SongDesignerViewModel` (sólo lo nombra un comentario)
+y se comporta igual que antes: lo que cambió en clases comunes es optativo. Se encontró y se arregló, todo en
+la interfaz nueva:
+
+- **Editar la letra perdía las diapositivas que sólo tienen una imagen** y le pasaba su diseño a la siguiente.
+  Ahora se quedan en su lugar, y cada diseño sigue a su letra al agregar, partir o sacar un párrafo
+  (`SongEditorViewModel.FollowsTheWords`).
+- **Cuadros y QR perdidos** al poner un diseño guardado, aplicar o pegar un formato, y pasar un pasaje de un
+  formato al otro. **Rehacer un pasaje** dejaba sólo las imágenes y el fondo de la primera diapositiva: ahora
+  cada una lleva lo suyo a la que tiene sus versículos.
+- **Cancelar dejaba las imágenes copiadas**, que viajaban en cada copia. Al cerrar se borran sólo las que copió
+  esa ventana y que no usan ni la diapositiva guardada ni un diseño. Las que ya estaban no se tocan nunca.
+- Una imagen se mira antes de copiarla: la de más de 150 millones de píxeles se rechaza leyendo sólo el
+  encabezado, y la cortada por la mitad también (antes se aceptaba).
+- Cambiar de diapositiva o apretar Tab a medio arrastrar movía lo que quedaba elegido después.
+- Un logo chico saltaba a 120×80 al tocarle una esquina. El nombre de un diseño se corta en 60 letras.
+
+**La prueba de las actualizaciones** (`Once_checked…`) mostró una falla del programa, no de la prueba. Al
+terminar de bajar, el archivo cambia de nombre; si en ese instante lo tiene abierto el antivirus, Windows no
+deja, y se avisaba «No se pudo descargar». Esa prueba baja un `.exe` de verdad, que es lo que el antivirus
+mira. En la 28u la misma clase ya había fallado con ese mensaje; el de la 28ab no quedó anotado, así que se
+supone que es el mismo. Ahora espera hasta 15 segundos (`UpdateDownloader.BusyFilePatience`), y dos pruebas lo
+repiten con un archivo tomado a propósito.
+
+Pruebas nuevas: copia y restauración de la biblioteca con imágenes puestas desde el diseñador, en una
+diapositiva y en un diseño; dos imágenes con el mismo nombre; el lienzo contra la pantalla, punto por punto,
+con transparencia, sombra, borde, opacidad y tarjeta; un diseño guardado en 16:9, 3:2 y 9:16; y el espacio
+también en el idioma de prueba. Se rompieron catorce cosas a propósito y cada una hizo fallar alguna.
+
+Doce fotos de 6000×4000 en una diapositiva suman unos 480 MB, unos 40 cada una (se guardan achicadas a 3840,
+como en WPF); mover un elemento encima llevó 180 ms por paso dibujando sin placa de video.
+
+Sin comprobar: el programa abierto, la fluidez con placa de video, un antivirus real reteniendo el archivo y
+una Mac. En 1366×768 con 150 % el diseñador sigue sin entrar (ver la revisión de la 28z).

@@ -227,7 +227,7 @@ public sealed class SongDesignerElementsWindowTests : IDisposable
         b.Window.AskImage = () => broken;
         b.Press("AddImageButton");
         Assert.Equal([Textos.DisenoCancion_Imagen_NoSeLee], _notices.Messages);
-        Assert.Empty(Directory.GetFiles(SlideImages.Folder));
+        Assert.Empty(Copies);
 
         b.Window.AskImage = () => System.IO.Path.Combine(_folder, "no-esta.png");
         b.Press("AddImageButton");
@@ -576,6 +576,7 @@ public sealed class SongDesignerElementsWindowTests : IDisposable
     [InlineData("en")]
     [InlineData("it")]
     [InlineData("pt-BR")]
+    [InlineData("qps-ploc")]
     public void Nothing_is_cut_in_a_small_window(string language)
     {
         using var _ = new LanguageSettingsTests.InLanguage(language);
@@ -633,5 +634,358 @@ public sealed class SongDesignerElementsWindowTests : IDisposable
             var foot = scroll.TranslatePoint(new Point(0, scroll.Bounds.Height), b.Window)!.Value.Y;
             Assert.True(foot <= b.Window.Bounds.Height && scroll.Bounds.Height > 80, $"{where}: {scroll.Bounds}");
         }
+    }
+
+    // ── Revisión de la 28ab ──────────────────────────────────────
+
+    private string[] Copies => Directory.Exists(SlideImages.Folder) ? Directory.GetFiles(SlideImages.Folder) : [];
+
+    [AvaloniaFact]
+    public void Cancelling_leaves_no_picture_behind_unless_a_design_or_another_song_uses_it()
+    {
+        var b = Open();
+        b.Window.AskImage = () => Png(300, 100);
+        b.Press("AddImageButton");
+        Assert.Single(Copies);
+        b.Press("CancelButton");
+        Assert.Empty(Copies);
+
+        // Brought and taken off again, then saved.
+        b = Open();
+        b.Window.AskImage = () => Png(300, 100);
+        b.Press("AddImageButton");
+        b.Press("RemoveBoxButton");
+        b.Press("SaveButton");
+        Assert.Empty(Copies);
+
+        // One a saved design has.
+        b = Open();
+        b.Window.AskImage = () => Png(300, 100);
+        b.Window.AskLayoutName = () => "Logo";
+        b.Press("AddImageButton");
+        Assert.NotNull(ThumbnailDecor.Picture(b.Element.Image));
+        b.Press("SaveLayoutButton");
+        b.Window.Close();
+        Assert.Single(Copies);
+
+        // One that was there before (another song's).
+        OwnSlideLayoutSettings.Current!.Delete("Logo");
+        b = Open();
+        b.Window.AskImage = () => Png(300, 100);
+        b.Press("AddImageButton");
+        b.Press("CancelButton");
+        Assert.Single(Copies);
+    }
+
+    [AvaloniaFact]
+    public void Two_pictures_with_one_name_are_two_files()
+    {
+        var b = Open();
+        b.Window.AskImage = () => Png(300, 100);
+        b.Press("AddImageButton");
+        var first = b.Element.Image;
+        b.Window.AskImage = () => Png(300, 100, Brushes.Red);
+        b.Press("AddImageButton");
+        Assert.NotEqual(first, b.Element.Image);
+        b.Press("SaveButton");
+        Assert.Equal(2, Copies.Length);
+    }
+
+    [AvaloniaFact]
+    public void A_huge_or_a_cut_picture_is_refused_without_a_copy()
+    {
+        // A real header of 20000×20000 and nothing else: it is refused for its size alone.
+        var huge = System.IO.Path.Combine(_folder, "enorme.png");
+        using (var tiny = new SkiaSharp.SKBitmap(1, 1))
+        {
+            var png = tiny.Encode(SkiaSharp.SKEncodedImageFormat.Png, 100).ToArray();
+            System.Buffers.Binary.BinaryPrimitives.WriteInt32BigEndian(png.AsSpan(16), 20000);
+            System.Buffers.Binary.BinaryPrimitives.WriteInt32BigEndian(png.AsSpan(20), 20000);
+            System.Buffers.Binary.BinaryPrimitives.WriteUInt32BigEndian(png.AsSpan(29), Crc(png.AsSpan(12, 17)));
+            File.WriteAllBytes(huge, png);
+            using var codec = SkiaSharp.SKCodec.Create(huge);
+            Assert.Equal(20000, codec.Info.Width);
+        }
+
+        static uint Crc(ReadOnlySpan<byte> bytes)
+        {
+            var crc = 0xFFFFFFFFu;
+            foreach (var x in bytes)
+            {
+                crc ^= x;
+                for (var i = 0; i < 8; i++)
+                    crc = (crc & 1) != 0 ? crc >> 1 ^ 0xEDB88320u : crc >> 1;
+            }
+
+            return ~crc;
+        }
+
+        // With an accent in its path too.
+        var cut = System.IO.Path.Combine(_folder, "cortáda.png");
+        using (var noise = new SkiaSharp.SKBitmap(300, 300))
+        {
+            var random = new Random(1);
+            for (var i = 0; i < 90000; i++)
+                noise.SetPixel(i % 300, i / 300, new SkiaSharp.SKColor((uint)random.Next() | 0xFF000000));
+            using var data = noise.Encode(SkiaSharp.SKEncodedImageFormat.Png, 100);
+            File.WriteAllBytes(cut, data.ToArray());
+            Assert.True(ThumbnailDecor.CanRead(cut));
+            File.WriteAllBytes(cut, data.ToArray()[..(int)(data.Size / 2)]);
+        }
+
+        var b = Open();
+        foreach (var file in new[] { huge, cut })
+        {
+            b.Window.AskImage = () => file;
+            b.Press("AddImageButton");
+        }
+
+        Assert.Equal([Textos.DisenoCancion_Imagen_NoSeLee, Textos.DisenoCancion_Imagen_NoSeLee], _notices.Messages);
+        Assert.Empty(Copies);
+        Assert.Empty(b.Vm.OverrideOf(0)!.FreeElements);
+        b.Window.Close();
+    }
+
+    [AvaloniaFact]
+    public void Half_dragged_when_the_slide_or_the_box_changes_it_stays_where_it_was_and_moves_nothing_else()
+    {
+        var b = Open();
+        b.Shape(2); // circle 760,340 400×400
+        var words = b.Vm.OverrideOf(0)!.BoxX;
+        void Drag()
+        {
+            b.Window.MouseDown(b.On(b.Element.X + 200, b.Element.Y + 200), MouseButton.Left);
+            b.Window.MouseMove(b.On(b.Element.X + 300, b.Element.Y + 200));
+        }
+
+        Drag();
+        b.Get<ListBox>("SlidesList").SelectedIndex = 1;
+        ScreenBenchTests.Settle();
+        var second = b.Vm.OverrideOf(1)!;
+        b.Window.MouseMove(b.On(300, 300));
+        b.Window.MouseUp(b.On(300, 300), MouseButton.Left);
+        ScreenBenchTests.Settle();
+        Assert.Equal(second, b.Vm.OverrideOf(1));
+        Assert.InRange(b.Vm.OverrideOf(0)!.FreeElements[0].X, 855, 865);
+
+        b.Get<ListBox>("SlidesList").SelectedIndex = 0;
+        ScreenBenchTests.Settle();
+        b.Choose(b.Get<ComboBox>("BoxPicker").Items.Count - 1);
+        Drag();
+        b.Window.KeyPressQwerty(PhysicalKey.Tab, RawInputModifiers.None);
+        ScreenBenchTests.Settle();
+        b.Window.MouseMove(b.On(300, 300));
+        b.Window.MouseUp(b.On(300, 300), MouseButton.Left);
+        ScreenBenchTests.Settle();
+        Assert.Equal(words, b.Vm.OverrideOf(0)!.BoxX);
+        Assert.InRange(b.Vm.OverrideOf(0)!.FreeElements[0].X, 955, 965);
+        b.Window.Close();
+    }
+
+    [AvaloniaFact]
+    public void A_handle_still_held_never_stretches_the_box_of_another_slide()
+    {
+        var b = Open();
+        b.Shape(0); // rectangle 560,340 800×400
+        b.Window.MouseDown(b.On(1360, 740), MouseButton.Left);
+        b.Window.MouseMove(b.On(1400, 760));
+        Assert.True(b.Element.Width > 800);
+        b.Get<ListBox>("SlidesList").SelectedIndex = 1;
+        ScreenBenchTests.Settle();
+        var second = b.Vm.OverrideOf(1)!;
+        b.Window.MouseMove(b.On(1000, 500));
+        b.Window.MouseUp(b.On(1000, 500), MouseButton.Left);
+        Assert.Equal(second, b.Vm.OverrideOf(1));
+        b.Window.Close();
+    }
+
+    [AvaloniaFact]
+    public void A_number_half_typed_belongs_to_the_one_it_was_typed_for()
+    {
+        var b = Open();
+        b.Shape(0);
+        b.Shape(2);
+        b.Get<RadioButton>("BoxSectionPill").IsChecked = true;
+        ScreenBenchTests.Settle();
+        var before = b.Vm.OverrideOf(0)!.FreeElements;
+        var entry = b.Get<NumericField>("BoxXField").GetVisualDescendants().OfType<TextBox>().First();
+        entry.Focus();
+        entry.Text = "-";
+        ScreenBenchTests.Settle();
+        b.Choose(b.Get<ComboBox>("BoxPicker").Items.Count - 2);
+        b.Get<Border>("BoxBorder").Focus();
+        ScreenBenchTests.Settle();
+        Assert.Equal(before, b.Vm.OverrideOf(0)!.FreeElements);
+        Assert.Equal("560", entry.Text);
+
+        entry.Focus();
+        entry.Text = "12";
+        b.Window.Close(); // ✕: the song is as it was
+        Assert.Empty(b.Song.Sections[0].GetOverride()?.FreeElements ?? []);
+    }
+
+    /// <summary>Pictures put from this designer, on a slide and in a design, go in the copy of the library and come back.</summary>
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void The_pictures_travel_in_the_copy_of_the_library_and_come_back(bool sermon)
+    {
+        var here = System.IO.Path.Combine(_folder, "ecclesiacast.db");
+        var there = System.IO.Path.Combine(Directory.CreateDirectory(System.IO.Path.Combine(_folder, "otra")).FullName, "ecclesiacast.db");
+        SlideImages.Folder = SlideImages.FolderFor(here);
+        try
+        {
+            using (var db = new EcclesiaCast.Data.Persistence.AppDbContext(here))
+                Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.Migrate(db.Database);
+            OwnSlideLayoutSettings.Load(new EcclesiaCast.Data.Persistence.SqliteSettingsStore(here));
+
+            var b = Open(sermon);
+            b.Window.AskLayoutName = () => "Logo";
+            b.Window.AskImage = () => Png(300, 100, Brushes.Red);
+            b.Press("AddImageButton");
+            b.Press("SaveLayoutButton");
+            b.Press("RemoveBoxButton");
+            b.Window.AskImage = () => Png(200, 200);
+            b.Press("AddImageButton");
+            b.Shape(1);
+            var kept = b.Vm.OverrideOf(0)!.FreeElements;
+            b.Press("SaveButton");
+            b.Song.Id = 0;
+            var id = new EcclesiaCast.Data.Persistence.SongRepository(here).Save(b.Song).Id;
+            var files = Copies.ToDictionary(f => System.IO.Path.GetFileName(f)!, File.ReadAllBytes);
+            Assert.Equal(2, files.Count);
+
+            var copy = System.IO.Path.Combine(_folder, "copia.ecbackup");
+            EcclesiaCast.Data.Persistence.LibraryPackage.Create(here, copy, []);
+            Directory.Delete(SlideImages.Folder, recursive: true);
+            EcclesiaCast.Data.Persistence.LibraryPackage.StageRestore(
+                copy, there, EcclesiaCast.Data.Persistence.LibraryPackage.RestoredFilesFolder(there));
+            EcclesiaCast.Data.Persistence.DatabaseBackup.ApplyPendingRestore(there);
+
+            SlideImages.Folder = SlideImages.FolderFor(there);
+            Assert.Equal(files.OrderBy(f => f.Key), Copies.ToDictionary(f => System.IO.Path.GetFileName(f)!, File.ReadAllBytes).OrderBy(f => f.Key));
+            var back = new EcclesiaCast.Data.Persistence.SongRepository(there).Get(id)!;
+            Assert.Equal(kept, back.Sections[0].GetOverride()!.FreeElements);
+            Assert.NotNull(ThumbnailDecor.Picture(kept[0].Image));
+            var layout = Assert.Single(new OwnSlideLayouts(new EcclesiaCast.Data.Persistence.SqliteSettingsStore(there)).All);
+            Assert.NotNull(ThumbnailDecor.Picture(layout.Look.FreeElements[0].Image));
+        }
+        finally
+        {
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        }
+    }
+
+    /// <summary>A saved design on each shape of screen: the picture keeps its proportion and nothing leaves the screen.</summary>
+    [AvaloniaTheory]
+    [InlineData(16, 9)]
+    [InlineData(3, 2)]
+    [InlineData(9, 16)]
+    public void A_saved_design_is_projected_whole_on_every_shape(int across, int down)
+    {
+        var b = Open();
+        b.Window.AskImage = () => Png(400, 200);
+        b.Press("AddImageButton");
+        b.Get<CheckBox>("BehindCheck").IsChecked = false;
+        b.Window.AskLayoutName = () => "Logo";
+        b.Press("SaveLayoutButton");
+        b.Get<ListBox>("SlidesList").SelectedIndex = 1;
+        ScreenBenchTests.Settle();
+        b.Window.LayoutRows()[0].Click!();
+        ScreenBenchTests.Settle();
+        b.Press("SaveButton");
+
+        var canvas = SlideCanvas.ForRatio((double)across / down);
+        var view = new SlideView
+        {
+            AnimateTransitions = false, CanvasSource = new OutputCanvas(canvas), Slide = b.Vm.BuildSlide(1), State = OutputState.Content,
+        };
+        var window = new Window { Width = canvas.Width / 2, Height = canvas.Height / 2, Content = view };
+        window.Show();
+        ScreenBenchTests.Settle();
+        using var frame = window.CaptureRenderedFrame()!;
+        var lime = new List<(int X, int Y)>();
+        for (var y = 0; y < frame.PixelSize.Height; y += 2)
+            for (var x = 0; x < frame.PixelSize.Width; x += 2)
+                if (IsLime(PixelAt(frame, new Point(x, y))))
+                    lime.Add((x, y));
+
+        // The green half of a 2:1 picture is a square.
+        var (w, h) = (lime.Max(p => p.X) - lime.Min(p => p.X) + 2.0, lime.Max(p => p.Y) - lime.Min(p => p.Y) + 2.0);
+        Assert.True(w > 40, $"{w}");
+        Assert.InRange(w / h, 0.94, 1.06);
+        Assert.InRange(lime.Max(p => p.X), frame.PixelSize.Width / 2 - 4, frame.PixelSize.Width / 2 + 2);
+        window.Close();
+    }
+
+    /// <summary>The canvas of the window against the screen, point by point: transparency, shadow, stroke, opacity and a card.</summary>
+    [AvaloniaFact]
+    public void The_screen_shows_what_the_canvas_shows()
+    {
+        var b = Open();
+        b.Window.AskImage = () => Png(400, 200);
+        b.Press("AddImageButton");
+        b.Get<Slider>("OpacitySlider").Value = 60;
+        b.Get<CheckBox>("ElementShadowCheck").IsChecked = true;
+        b.Get<CheckBox>("BorderCheck").IsChecked = true;
+        b.Shape(1);
+        b.Get<NumericField>("BoxXField").Value = 60;
+        b.Get<CheckBox>("ElementShadowCheck").IsChecked = true;
+        b.Get<Slider>("ShadowDistanceSlider").Value = 50;
+        b.Get<Slider>("OpacitySlider").Value = 70;
+        b.Press("AddTextButton");
+        b.Get<CheckBox>("CardCheck").IsChecked = true;
+        b.Get<TextBox>("CardColorBox").Text = "#802000";
+        ScreenBenchTests.Settle();
+
+        var window = new Window
+        {
+            Width = 960, Height = 540,
+            Content = new SlideView { AnimateTransitions = false, Slide = b.Vm.BuildSlide(0), State = OutputState.Content },
+        };
+        window.Show();
+        b.Get<Canvas>("Overlay").Opacity = 0;
+        ScreenBenchTests.Settle();
+        using var canvas = b.Window.CaptureRenderedFrame()!;
+        using var screen = window.CaptureRenderedFrame()!;
+        int points = 0, different = 0;
+        var colours = new HashSet<Color>();
+        for (var y = 9; y < 1080; y += 20)
+            for (var x = 11; x < 1920; x += 20)
+            {
+                var (one, other) = (PixelAt(canvas, b.On(x, y)), PixelAt(screen, new Point(x / 2, y / 2)));
+                colours.Add(other);
+                points++;
+                if (Math.Abs(one.R - other.R) + Math.Abs(one.G - other.G) + Math.Abs(one.B - other.B) > 36)
+                    different++;
+            }
+
+        Assert.True(colours.Count > 20, $"{colours.Count}");
+        Assert.True(different < points * 0.03, $"{different} / {points}"); // the edges, at another zoom
+        window.Close();
+        b.Window.Close();
+    }
+
+    /// <summary>A slide with only a picture is not in the lyrics: editing them must not take it away.</summary>
+    [AvaloniaFact]
+    public void A_slide_with_only_a_picture_survives_an_edit_of_the_lyrics()
+    {
+        var song = DesignerSamples.Song();
+        var slides = song.Sections.Count;
+        song.Sections.Insert(1, new SongSection { Label = "Nueva", Order = 1 });
+        song.Sections[1].SetOverride(new SlideOverride(Elements: [SlideElement.Fresh(ElementKind.Circle)]));
+        for (var i = 0; i < song.Sections.Count; i++)
+            song.Sections[i].Order = i;
+
+        var window = new SongEditorWindow(song, LibrarySamples.Themes());
+        window.Show();
+        ScreenBenchTests.Settle();
+        window.GetVisualDescendants().OfType<Button>().Single(x => x.IsDefault || Equals(x.Content, "Guardar"))
+            .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+        var saved = window.Result!.Sections;
+        Assert.Equal(slides + 1, saved.Count);
+        Assert.Equal(ElementKind.Circle, Assert.Single(saved[1].GetOverride()!.FreeElements).Kind);
+        Assert.Equal(song.Sections[2].StyleJson, saved[2].StyleJson);
     }
 }

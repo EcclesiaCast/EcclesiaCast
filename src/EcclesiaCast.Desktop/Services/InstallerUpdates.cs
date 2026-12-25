@@ -179,7 +179,7 @@ public sealed class InstallerUpdates(
         _downloadClient.DefaultRequestHeaders.UserAgent.ParseAdd($"EcclesiaCast/{AppInfo.Version}");
 
         _installer = new UpdateInstaller(
-            new UpdateDownloader(_downloadClient),
+            new UpdateDownloader(_downloadClient) { BusyFilePatience = TimeSpan.FromSeconds(15) },
             signatures,
             InstalledSignature,
             version => Log.Information("Copia de la biblioteca antes de actualizar: {Path}",

@@ -49,6 +49,31 @@ internal static partial class ThumbnailDecor
         }
     }
 
+    /// <summary>The picture is read again from its file if it is asked for once more.</summary>
+    public static void Forget(string name)
+    {
+        lock (Pictures)
+            Pictures.Remove(System.IO.Path.Combine(SlideImages.Folder, name));
+    }
+
+    /// <summary>
+    /// Whether a file is a whole picture of a size that can be used. Its size
+    /// is read before anything else, so a huge one is refused without opening it.
+    /// </summary>
+    public static bool CanRead(string path)
+    {
+        // By stream: a path with accents is not one Skia opens everywhere.
+        using var stream = File.OpenRead(path);
+        using var codec = SKCodec.Create(stream);
+        if (codec is null || (long)codec.Info.Width * codec.Info.Height > MaxPicturePixels)
+            return false;
+
+        // One cut short opens, and shows only a part. A JPG is checked at an eighth of its size.
+        var size = codec.GetScaledDimensions(1f / 8);
+        using var bitmap = new SKBitmap(codec.Info.WithSize(size.Width, size.Height));
+        return codec.GetPixels(bitmap.Info, bitmap.GetPixels()) == SKCodecResult.Success;
+    }
+
     private static Bitmap Read(string path)
     {
         int width, height;

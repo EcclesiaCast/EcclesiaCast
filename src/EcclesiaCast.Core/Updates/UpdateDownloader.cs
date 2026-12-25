@@ -51,6 +51,13 @@ public sealed class UpdateDownloader(HttpClient client)
     public TimeSpan StallTimeout { get; init; } = TimeSpan.FromSeconds(60);
 
     /// <summary>
+    /// How long to wait for the file just downloaded to be let go: an antivirus
+    /// opens a program the moment it is written, and meanwhile it cannot take
+    /// its name. Zero (WPF): it fails at once.
+    /// </summary>
+    public TimeSpan BusyFilePatience { get; init; }
+
+    /// <summary>
     /// Downloads <paramref name="asset"/> into <paramref name="folder"/> and returns the file's path.
     /// </summary>
     /// <param name="progress">Percent from 0 to 100, or -1 when the size is not known.</param>
@@ -105,7 +112,7 @@ public sealed class UpdateDownloader(HttpClient client)
                 }
             }
 
-            File.Move(partial, destination, overwrite: true);
+            await MoveAsync(partial, destination, cancellation);
             return destination;
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException
@@ -121,6 +128,24 @@ public sealed class UpdateDownloader(HttpClient client)
         {
             TryDelete(partial);
             throw;
+        }
+    }
+
+    private async Task MoveAsync(string from, string to, CancellationToken cancellation)
+    {
+        var started = Environment.TickCount64;
+        while (true)
+        {
+            try
+            {
+                File.Move(from, to, overwrite: true);
+                return;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
+                                       && Environment.TickCount64 - started < BusyFilePatience.TotalMilliseconds)
+            {
+                await Task.Delay(100, cancellation);
+            }
         }
     }
 

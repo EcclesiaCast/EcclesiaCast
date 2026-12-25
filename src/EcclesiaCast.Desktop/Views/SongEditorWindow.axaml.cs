@@ -22,7 +22,7 @@ public sealed partial class SongEditorWindow : Window
     {
         InitializeComponent();
         ScreenFit.Open(this);
-        _viewModel = new SongEditorViewModel(existing, themes);
+        _viewModel = new SongEditorViewModel(existing, themes) { FollowsTheWords = true };
         DataContext = _viewModel;
 
         Title = _viewModel.WindowTitle;

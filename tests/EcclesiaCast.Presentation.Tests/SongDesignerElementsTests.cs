@@ -259,4 +259,57 @@ public sealed class SongDesignerElementsTests
 
         public void Set(string key, string value) => _values[key] = value;
     }
+
+    [Fact]
+    public void Putting_an_arrangement_keeps_every_box_with_words_and_every_code()
+    {
+        var code = new SlideTextBox("https://a.org", 0, 0, 300, 300, Qr: true, Fill: "#FFFFFF");
+        var note = SlideTextBox.Fresh("Domingo 10 h");
+        SlideOverride Put(SlideTextBox[] own, params SlideTextBox[] places)
+        {
+            var song = Three();
+            song.Sections[0].SetOverride(new SlideOverride(Boxes: own, BackgroundMediaId: 5));
+            var vm = New(song);
+            vm.ApplyLayout(0, new SlideLayout("x", new SlideOverride(0, 0, 900, 500, Boxes: places)));
+            return vm.OverrideOf(0)!;
+        }
+
+        var text = SlideTextBox.Fresh("Muestra") with { X = 500 };
+        var other = code with { Text = "https://muestra.org", X = 900 };
+
+        Assert.Equal([text, code], Put([code], text).TextBoxes);
+        Assert.Equal([text, other with { Text = code.Text }], Put([code], text, other).TextBoxes);
+        Assert.Equal([text with { Text = note.Text }, other with { Text = code.Text }], Put([code, note], text, other).TextBoxes);
+        Assert.Equal([other, note], Put([note], other).TextBoxes);
+        Assert.Equal(5, Put([note], other).BackgroundMediaId);
+    }
+
+    [Fact]
+    public void A_small_logo_does_not_jump_when_its_handle_is_touched()
+    {
+        var vm = New(Three());
+        vm.AddElement(0, SlideElement.Picture(new string('a', 32) + ".png", 60, 30));
+        vm.CommitBox(0, vm.ResizeChosen(0, vm.PreviewBox(vm.OverrideOf(0)!), "SE", 1, 0));
+        Assert.Equal((62, 31), (Rect(vm).W, Rect(vm).H));
+
+        vm.AddElement(0, SlideElement.Fresh(ElementKind.Line));
+        vm.CommitBox(0, vm.ResizeChosen(0, vm.PreviewBox(vm.OverrideOf(0)!), "SE", 5, 0));
+        Assert.Equal((810, 40), (Rect(vm).W, Rect(vm).H));
+        vm.CommitBox(0, vm.ResizeChosen(0, vm.PreviewBox(vm.OverrideOf(0)!), "SE", -900, -900));
+        Assert.Equal((20, 20), (Rect(vm).W, Rect(vm).H));
+
+        // A box of text keeps the smallest size it always had.
+        vm.AddTextBox(0);
+        vm.CommitBox(0, vm.ResizeChosen(0, vm.PreviewBox(vm.OverrideOf(0)!), "SE", -900, -900));
+        Assert.Equal((120, 80), (vm.OverrideOf(0)!.TextBoxes[0].Width, vm.OverrideOf(0)!.TextBoxes[0].Height));
+    }
+
+    [Fact]
+    public void The_name_of_a_design_is_one_line_not_too_long_and_never_empty()
+    {
+        Assert.Equal("Mi diseño", SongDesignerViewModel.LayoutName(" \n "));
+        Assert.Equal("a b", SongDesignerViewModel.LayoutName(" a\r\n b "));
+        Assert.Equal(60, SongDesignerViewModel.LayoutName(new string('x', 500)).Length);
+        Assert.Equal(59, SongDesignerViewModel.LayoutName(new string('x', 59) + "🎵🎵").Length);
+    }
 }

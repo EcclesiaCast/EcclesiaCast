@@ -73,6 +73,93 @@ public sealed partial class SongEditorViewModel : ObservableObject
     public Song? Result { get; private set; }
 
     /// <summary>
+    /// The design of each slide stays with its words when one is added, split
+    /// or taken out before it, and a slide with no words (only a picture),
+    /// which the lyrics cannot show, stays in its place. False (WPF): designs
+    /// go by position, as always.
+    /// </summary>
+    public bool FollowsTheWords { get; init; }
+
+    private List<SongSection> KeepDesigns(List<SongSection> sections)
+    {
+        var worded = _existingSections.Where(s => Words(s).Length > 0).ToList();
+
+        // The slides with the same words in the same order (the longest run of them).
+        var run = new int[worded.Count + 1, sections.Count + 1];
+        for (var i = worded.Count - 1; i >= 0; i--)
+            for (var j = sections.Count - 1; j >= 0; j--)
+                run[i, j] = Words(worded[i]) == Words(sections[j])
+                    ? run[i + 1, j + 1] + 1
+                    : Math.Max(run[i + 1, j], run[i, j + 1]);
+
+        var goesTo = new int[worded.Count];
+        Array.Fill(goesTo, -1);
+        var taken = new bool[sections.Count];
+        void Pair(int from, int to) => (goesTo[from], taken[to]) = (to, true);
+
+        for (int i = 0, j = 0; i < worded.Count && j < sections.Count;)
+        {
+            if (Words(worded[i]) == Words(sections[j]))
+                Pair(i++, j++);
+            else if (run[i + 1, j] >= run[i, j + 1])
+                i++;
+            else
+                j++;
+        }
+
+        // The ones moved to another place, with the same words.
+        for (var i = 0; i < worded.Count; i++)
+        {
+            var at = goesTo[i] >= 0 ? -1 : sections.FindIndex(s => !taken[sections.IndexOf(s)] && Words(s) == Words(worded[i]));
+            if (at >= 0)
+                Pair(i, at);
+        }
+
+        // The ones rewritten: in order, between the same neighbours as before.
+        for (var i = 0; i < worded.Count; i++)
+        {
+            var next = i == 0 ? 0 : goesTo[i - 1] + 1;
+            if (goesTo[i] < 0 && (i == 0 || goesTo[i - 1] >= 0) && next < sections.Count && !taken[next])
+                Pair(i, next);
+        }
+
+        for (var i = 0; i < worded.Count; i++)
+        {
+            if (goesTo[i] >= 0)
+                sections[goesTo[i]].StyleJson = worded[i].StyleJson;
+        }
+
+        // Each slide with no words, after the one it followed.
+        var result = sections.ToList();
+        SongSection? before = null;
+        var passed = 0;
+        foreach (var old in _existingSections)
+        {
+            if (Words(old).Length > 0)
+            {
+                before = goesTo[passed] >= 0 ? sections[goesTo[passed]] : before;
+                passed++;
+                continue;
+            }
+
+            if (old.GetOverride() is null)
+                continue;
+
+            var kept = new SongSection { Label = old.Label, Text = old.Text, StyleJson = old.StyleJson };
+            result.Insert(before is null ? 0 : result.IndexOf(before) + 1, kept);
+            before = kept;
+        }
+
+        for (var i = 0; i < result.Count; i++)
+            result[i].Order = i;
+        return result;
+
+        // As the lyrics are read back: each line without its edges.
+        static string Words(SongSection s) =>
+            string.Join('\n', s.Text.Split('\n').Select(l => l.Trim())).Trim();
+    }
+
+    /// <summary>
     /// Makes the song with what the boxes hold. Returns null when it did
     /// (the song is in <see cref="Result"/>); otherwise the box that is
     /// missing something, for the window to put the cursor there, and
@@ -96,8 +183,11 @@ public sealed partial class SongEditorViewModel : ObservableObject
 
         // Best effort: los diseños por diapositiva sobreviven la edición de
         // la letra emparejando por posición.
-        for (var i = 0; i < sections.Count && i < _existingSections.Count; i++)
-            sections[i].StyleJson = _existingSections[i].StyleJson;
+        if (FollowsTheWords)
+            sections = KeepDesigns(sections);
+        else
+            for (var i = 0; i < sections.Count && i < _existingSections.Count; i++)
+                sections[i].StyleJson = _existingSections[i].StyleJson;
 
         Result = new Song
         {
