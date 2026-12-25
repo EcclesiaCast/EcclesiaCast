@@ -2742,8 +2742,9 @@ borde, cuadros con QR, «Destacar», brillo y tinte del medio, la forma de cada 
 PREVIEW, tarjetas, escenario y multivista), el área de la pantalla LED y el patrón de prueba, el texto
 rápido junto a la placa y la transmisión vertical. Al guardar, los editores no borran nada de eso.
 
-**Hechos en la 28x (24/12/2026):** 1, 2, 3 y 11, y «Qué falta en Mac» y `sitio/mac.html` (sin publicar)
-ya nombran del 4 al 10. Quedan del 4 al 10.
+**Hechos en la 28x (24/12/2026):** 1, 2, 3 y 11.
+**Hechos en la 28y (24/12/2026):** 4 y 5. Quedan del 6 al 10, que «Qué falta en Mac» y `sitio/mac.html`
+(sin publicar) siguen nombrando.
 
 1. ~~**Ajustes → Pantallas → «Pantalla LED»** (M).~~ Sin esto, una LED sólo se configura abriendo la de
    siempre. Falta la sección entera: a qué salida se aplica, la casilla, ancho, alto, desde dónde,
@@ -2756,12 +2757,12 @@ ya nombran del 4 al 10. Quedan del 4 al 10.
 3. ~~**Ajustes → «Canciones»** (C).~~ Las dos casillas: diapositiva del título y el autor al empezar, y
    diapositiva vacía al terminar. Si están prendidas desde la de siempre, ya funcionan.
    WPF: `Views/SettingsWindow.xaml` (`SongsPill`). Común: `SongTitleSlide`, `SongEndSlide`.
-4. **Anuncio con QR** (M). Falta la ventana (título, texto, QR guardados, vista del código) y sus
+4. ~~**Anuncio con QR** (M).~~ Falta la ventana (título, texto, QR guardados, vista del código) y sus
    puertas: el menú, «➕ QR» y el botón de la lista vacía de Sermones, el formato «Anuncio con QR» del
    diseñador (hoy avisa que todavía no está) y cambiar el enlace de un QR puesto. Los que ya existen se proyectan bien.
    WPF: `Views/QrAnnouncementWindow.xaml(.cs)`, `Services/QrAnnouncementDialogService.cs`,
    `MainWindow.xaml`, `Views/SongDesignerWindow.xaml.cs` (`ChangeQr`). Común: `IQrAnnouncementDialog`.
-5. **Pestaña Placas** (M). Vista previa con la forma de la salida, «Tamaño» de esa placa sola, imagen y
+5. ~~**Pestaña Placas** (M).~~ Vista previa con la forma de la salida, «Tamaño» de esa placa sola, imagen y
    QR que se excluyen (se apaga el campo que no va, con la explicación), un solo scroll para todo y ✏ que
    lleva arriba. El tamaño guardado ya se respeta al proyectar.
    WPF: `MainWindow.xaml` (`PlatesScroll`). Común: `MainViewModel.NamePlates.cs`. Avalonia:
@@ -2808,6 +2809,14 @@ ya nombran del 4 al 10. Quedan del 4 al 10.
 (vacío o con letras) vuelve al último bueno al apretar Enter o salir de la casilla; según el código, en la de siempre queda
 escrito y marcado en rojo. Y si se proyecta algo con el patrón puesto, al sacarlo la salida no se apaga
 (la de siempre la apaga: ver `docs/pendientes.md`).
+
+**Distinto a propósito (28y):** la pregunta para borrar un QR guardado tiene los botones «Borrar» y
+«Cancelar» (en la de siempre, «Sí» y «No»).
+
+**Para tener en cuenta (28y, Avalonia).** Una fila que cambia de contenido sin cambiar de tamaño puede no
+volver a acomodarse: al pasar a Sermones, los botones quedaban donde los de Canciones y 🗑 salía del panel
+(`SongsTab.axaml.cs` la invalida). Y el `Click` de una opción de menú con comando llega ya atendido: hay
+que sumarse con `handledEventsToo`.
 
 **Distinto a propósito:** Avalonia separa las letras de todo un párrafo por igual. Si en una Mac la
 letra de «Destacar» no tiene negrita propia y se simula, usa la separación de la letra principal; se

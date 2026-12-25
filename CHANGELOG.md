@@ -7,6 +7,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En la interfaz nueva ya se arma el anuncio con código QR, desde el menú, desde «➕ QR» en Sermones y
+  desde el diseñador, donde además se cambia el enlace de uno puesto. La pestaña «Placas» muestra la
+  placa en la forma de la salida, deja elegir el «Tamaño» de cada una, apaga la imagen o el QR cuando el
+  otro está puesto y tiene un solo desplazamiento; ✏ lleva arriba.
 - En la interfaz nueva ya se puede configurar una pantalla LED (Ajustes → Pantallas → «Pantalla LED»),
   con su patrón de prueba, que se va al cerrar Ajustes; achicar y agrandar la letra del versículo en
   vivo (A− y A+ en la barra de la Biblia); y prender las diapositivas del título y la vacía en Ajustes
