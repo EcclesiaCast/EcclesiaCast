@@ -166,6 +166,8 @@ public sealed partial class MainViewModel
         if (countdown.IsPaused)
         {
             _presentation.StartCountdown(countdown.Resume(now));
+            if (countdown.OnScreen)
+                _patternOutput.Taken(); // as when it starts
             StatusText = "Cuenta regresiva: sigue.";
         }
         else if (!countdown.HasFinished(now))
@@ -250,7 +252,9 @@ public sealed partial class MainViewModel
         if (CountdownEnd.ShouldFire(countdown, now, _countdownEndRan))
         {
             _countdownEndRan = true;
-            if (RunCountdownEnd())
+            var ran = false;
+            _patternOutput.ByItself(() => ran = RunCountdownEnd());
+            if (ran)
                 return;
         }
 

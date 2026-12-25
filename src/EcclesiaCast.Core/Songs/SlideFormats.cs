@@ -60,8 +60,9 @@ public static class SlideFormats
 
         // The second version of a verse goes to the other's second version,
         // whatever their places in the list of boxes (tanda N).
-        var theirBoxes = (source?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
-        var ownBoxes = (target?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
+        // The reference of a passage goes first, also when a code was before it.
+        var theirBoxes = SermonVerses.ReferenceFirst(source);
+        var ownBoxes = SermonVerses.ReferenceFirst(target);
         var theirSecond = SermonVerses.SecondBoxOf(source);
         // The reference is a box in the sermon's look and the caption in the
         // Bible's: going from one to the other, it does not pair with a box put by hand.

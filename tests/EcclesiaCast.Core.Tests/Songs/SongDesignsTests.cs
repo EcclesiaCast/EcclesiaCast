@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 
 namespace EcclesiaCast.Core.Tests.Songs;
@@ -55,6 +56,40 @@ public class SongDesignsTests
         var sections = SongDesigns.Keep(existing, LyricsParser.Parse(lyrics.Replace("|", "\n\n")));
 
         Assert.Equal(after, string.Join(' ', sections.Select(s => $":{s.GetOverride()?.BackgroundMediaId}")));
+    }
+
+    /// <summary>Two paragraphs joined, and only one of them had a design: it is not lost, whichever was longer.</summary>
+    [Theory]
+    [InlineData("uno dos", 1, "tres cuatro cinco seis", null)]
+    [InlineData("uno dos tres cuatro", null, "cinco seis", 1)]
+    public void The_only_design_of_two_joined_paragraphs_stays(string first, int? one, string second, int? two)
+    {
+        var existing = Designed("a:0 b:0");
+        (existing[0].Text, existing[1].Text) = (first, second);
+        existing[0].SetOverride(new SlideOverride(BackgroundMediaId: one));
+        existing[1].SetOverride(new SlideOverride(BackgroundMediaId: two));
+
+        Assert.Equal(1, Assert.Single(SongDesigns.Keep(existing, LyricsParser.Parse($"{first}\n{second}"))).GetOverride()?.BackgroundMediaId);
+        // One taken out is not one joined.
+        Assert.Null(SongDesigns.Keep(existing, LyricsParser.Parse(one is null ? first : second))[0].GetOverride());
+    }
+
+    /// <summary>«Nueva» with words, from the designer: the numbered ones after it go on being numbers.</summary>
+    [Theory]
+    [InlineData("A|N|B|C", "[Nueva]\nN", "1 Nueva 3 4")]
+    [InlineData("X|A|N|B|C", "[Nueva]\nN", "1 2 Nueva 4 5")]
+    [InlineData("A|N|B|C", "[Coro]\nN", "1 Coro Coro Coro")] // a name written by hand names what follows, as always
+    [InlineData("A|N|B|C", "[Nueva]\nN\n\nM", "1 Nueva Nueva 4 5")]
+    public void A_named_slide_does_not_name_the_numbered_ones_after_it(string lyrics, string named, string labels)
+    {
+        var existing = Designed("A:1 N:2 B:3 C:4");
+        foreach (var (section, label) in existing.Zip(["1", "Nueva", "2", "3"]))
+            section.Label = label;
+        Assert.Equal("A\n\n[Nueva]\nN\n\nB\n\nC", LyricsParser.ToTaggedText(existing));
+
+        var kept = SongDesigns.Keep(existing, LyricsParser.Parse(lyrics.Replace("|", "\n\n").Replace("N", named)));
+
+        Assert.Equal(labels, string.Join(' ', kept.Select(s => s.Label)));
     }
 
     [Fact]

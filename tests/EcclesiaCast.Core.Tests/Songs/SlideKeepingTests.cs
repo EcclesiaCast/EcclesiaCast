@@ -91,6 +91,28 @@ public class SlideKeepingTests
         Assert.Equal("Juan 3:16|Nota", Texts(SlideFormats.CopyFormat(inSermon, inBible)));
     }
 
+    /// <summary>A code put before the reference: the reference takes the letter of the reference, not the place of the code.</summary>
+    [Fact]
+    public void The_reference_is_found_after_a_code_when_pasting_and_resetting()
+    {
+        var code = new SlideTextBox("https://a.example", 0, 0, 300, 300, Qr: true, Fill: "#FFFFFF");
+        var source = new SlideOverride(Verses: Verses(VerseLook.Sermon), Boxes: [code, Box("Juan 1:1") with { X = 50 }]);
+
+        foreach (var target in new[]
+                 {
+                     new SlideOverride(Verses: Verses(VerseLook.Bible)),
+                     new SlideOverride(Verses: Verses(VerseLook.Sermon), Boxes: [Box("Juan 3:16")]),
+                 })
+        {
+            var reference = Assert.Single(SlideFormats.CopyFormat(source, target)!.TextBoxes);
+            Assert.Equal(("Juan 3:16", 50.0, false, null), (reference.Text, reference.X, reference.Qr, reference.Fill));
+        }
+
+        var restored = SermonSlides.Restore("Versículo", source, "#FFFFFF")!;
+        Assert.Equal("Juan 1:1|https://a.example", Texts(restored));
+        Assert.Equal([false, true], restored.TextBoxes.Select(b => b.Qr));
+    }
+
     /// <summary>In the Bible's look the reference is the caption: a box with it too would show it twice.</summary>
     [Theory]
     [InlineData("Nota")]
@@ -139,6 +161,17 @@ public class SlideKeepingTests
         AssertDecorated(one);
         Assert.Equal("ref|c", Texts(two));
         Assert.Equal((9, ElementKind.Rectangle), (two.BackgroundMediaId!.Value, Assert.Single(two.FreeElements).Kind));
+    }
+
+    [Fact]
+    public void Another_passage_keeps_the_boxes_of_the_first_slide()
+    {
+        var slide = new SongSection { Label = "Versículo" };
+        slide.SetOverride(new SlideOverride(Verses: Verses(VerseLook.Sermon, 1, 1), Boxes: [Box("ref")]));
+
+        SermonVerses.CarryOver([new SlideOverride(Verses: Verses(VerseLook.Sermon), Boxes: [Box("Juan 3:16"), Box("Nota")])], [slide]);
+
+        Assert.Equal("ref|Nota", Texts(slide.GetOverride()));
     }
 
     [Fact]

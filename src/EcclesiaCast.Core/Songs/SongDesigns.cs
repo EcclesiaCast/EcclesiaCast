@@ -11,6 +11,7 @@ public static class SongDesigns
     /// the designs of <paramref name="existing"/>. A design stays with its words
     /// when a slide is added, split or taken out before it, and a slide with no
     /// words (only a picture), which the lyrics cannot show, stays in its place.
+    /// A numbered slide does not take the name of the one before it.
     /// </summary>
     public static List<SongSection> Keep(IEnumerable<SongSection> existing, List<SongSection> sections)
     {
@@ -80,6 +81,37 @@ public static class SongDesigns
         {
             if (goesTo[i] >= 0)
                 sections[goesTo[i]].StyleJson = worded[i].StyleJson;
+        }
+
+        // Two joined into one: the design of the shorter is not lost when the longer has none.
+        for (var i = 0; i < worded.Count; i++)
+        {
+            if (goesTo[i] >= 0 || worded[i].StyleJson is null)
+                continue;
+
+            for (var k = 0; k < worded.Count; k++)
+            {
+                if (goesTo[k] < 0 || sections[goesTo[k]] is not { StyleJson: null } joined || Words(joined) == Words(worded[k]))
+                    continue;
+
+                var both = new SongSection { Text = worded[i].Text + "\n" + worded[k].Text };
+                if (Shared(worded[i], joined).OfShorter >= 0.5 && Shared(both, joined).OfBoth > Shared(worded[k], joined).OfBoth)
+                {
+                    joined.StyleJson = worded[i].StyleJson;
+                    break;
+                }
+            }
+        }
+
+        // A numbered slide behind one with a name of its own (added or moved in
+        // the designer) is read back with that name: it goes on being a number.
+        string? named = null;
+        for (var i = 0; i < worded.Count; i++)
+        {
+            if (!int.TryParse(worded[i].Label, out _))
+                named = worded[i].Label;
+            else if (goesTo[i] >= 0 && named is not null && sections[goesTo[i]].Label == named)
+                sections[goesTo[i]].Label = (goesTo[i] + 1).ToString();
         }
 
         // Each slide with no words, after the one it followed (after all of it, when it was split).

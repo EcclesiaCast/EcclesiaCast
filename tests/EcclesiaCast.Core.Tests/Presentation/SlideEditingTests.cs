@@ -128,6 +128,22 @@ public sealed class SlideEditingTests : IDisposable
         Assert.False(screen.GoesOff(true)); // once: the next pattern starts again
     }
 
+    /// <summary>What goes on by itself puts something up without taking the screen from the pattern.</summary>
+    [Theory]
+    [InlineData(false, true)]  // the pattern still has it
+    [InlineData(true, false)]  // the operator had taken it before
+    public void What_goes_on_by_itself_leaves_the_screen_with_whoever_had_it(bool taken, bool goesOff)
+    {
+        var screen = new PatternScreen();
+        screen.TurnedOn();
+        if (taken)
+            screen.Taken();
+
+        screen.ByItself(screen.Taken); // whatever goes up takes the screen
+
+        Assert.Equal(goesOff, screen.GoesOff(isOn: true));
+    }
+
     [Theory]
     [InlineData(50, 1920, 1920, 50)]
     [InlineData(50, 480, 1920, 12.5)]

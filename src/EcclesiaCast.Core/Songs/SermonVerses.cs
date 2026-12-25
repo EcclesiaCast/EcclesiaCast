@@ -122,6 +122,12 @@ public static partial class SermonVerses
         return (over?.TextBoxes ?? []).Where(b => !b.SecondVersion && !ReferenceEquals(b, reference)).ToList();
     }
 
+    /// <summary>The boxes of a slide without the second version; in the sermon's look, the reference before the others.</summary>
+    internal static List<SlideTextBox> ReferenceFirst(SlideOverride? over) =>
+        over?.Verses is { Look: VerseLook.Sermon } && ReferenceBoxOf(over) is { } reference
+            ? [reference, .. BesidesReference(over)]
+            : (over?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
+
     /// <summary><paramref name="over"/> with these boxes after its own.</summary>
     public static SlideOverride WithBoxes(SlideOverride over, IReadOnlyList<SlideTextBox> boxes) =>
         boxes.Count == 0 ? over : over with { Boxes = [.. over.TextBoxes, .. boxes] };
@@ -161,6 +167,11 @@ public static partial class SermonVerses
                 BackgroundMediaId = from.Select(o => o.BackgroundMediaId).FirstOrDefault(id => id is not null),
             });
         }
+
+        // Another passage altogether: the boxes of the first slide stay on the
+        // first, where its pictures and its background already are.
+        if (given.Count == 0 && slides.FirstOrDefault() is { } first && first.GetOverride() is { } over)
+            first.SetOverride(WithBoxes(over, AddedBoxes(before.FirstOrDefault())));
     }
 
     /// <summary>The box with the second version of a verse, or null.</summary>
