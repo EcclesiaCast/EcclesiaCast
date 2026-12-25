@@ -53,8 +53,10 @@ public sealed class SlideViewTests
         var outline = Assert.IsType<DropShadowEffect>(Named<TextBlock>(view, "MainText").Effect);
         Assert.Equal(0, outline.OffsetX);
         Assert.Equal(1, outline.Opacity);
-        var shadow = Assert.IsType<DropShadowDirectionEffect>(Named<Grid>(view, "MainTextShadow").Effect);
-        Assert.Equal(3, shadow.ShadowDepth);
+        // Three pixels down and to the right.
+        var shadow = Assert.IsType<DropShadowEffect>(Named<Grid>(view, "MainTextShadow").Effect);
+        Assert.Equal(3 / Math.Sqrt(2), shadow.OffsetX, 3);
+        Assert.Equal(3 / Math.Sqrt(2), shadow.OffsetY, 3);
 
         view.LowDetail = true;
         Assert.Null(Named<TextBlock>(view, "MainText").Effect);

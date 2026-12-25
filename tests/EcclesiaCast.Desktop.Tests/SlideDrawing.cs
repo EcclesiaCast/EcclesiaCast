@@ -44,6 +44,7 @@ internal sealed class SlideDrawing : IDisposable
             view.Overlay = overlay.Text;
         }
 
+        view.CanvasSource = c.BuildCanvas();
         view.Slide = c.BuildSlide(theme);
         view.Countdown = c.BuildCountdown(DateTimeOffset.Now);
         if (c.BuildLogo(theme) is { } logo)

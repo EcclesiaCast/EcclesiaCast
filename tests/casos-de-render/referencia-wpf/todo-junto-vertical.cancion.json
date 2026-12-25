@@ -1,0 +1,53 @@
+{
+  "Case": "todo-junto-vertical",
+  "Theme": "cancion",
+  "Width": 1920,
+  "Height": 1080,
+  "Texts": [
+    {
+      "Name": "main",
+      "FontSize": 51.75,
+      "FontUsed": "Segoe UI Semibold",
+      "Lines": [
+        "Vení a",
+        "celebrar",
+        "con",
+        "nosotros"
+      ],
+      "Rect": {
+        "X": 751.1,
+        "Y": 401.3,
+        "Width": 206.93,
+        "Height": 275.33
+      }
+    },
+    {
+      "Name": "caption",
+      "FontSize": 22.5,
+      "FontUsed": "Segoe UI Regular",
+      "Lines": [
+        "Todo junto"
+      ],
+      "Rect": {
+        "X": 1094.78,
+        "Y": 1027.57,
+        "Width": 107.09,
+        "Height": 29.93
+      }
+    },
+    {
+      "Name": "extra1",
+      "FontSize": 33.75,
+      "FontUsed": "Segoe UI Bold",
+      "Lines": [
+        "Domingo 10 h"
+      ],
+      "Rect": {
+        "X": 787.03,
+        "Y": 942.56,
+        "Width": 345.94,
+        "Height": 44.89
+      }
+    }
+  ]
+}

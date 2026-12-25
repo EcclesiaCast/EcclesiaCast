@@ -398,8 +398,7 @@ public static class NamePlateArt
             return element;
         }
 
-        private static DropShadowDirectionEffect Shadow(double blur, double opacity) =>
-            new() { BlurRadius = blur, ShadowDepth = 3, Direction = 315, Opacity = opacity, Color = Colors.Black };
+        private static DropShadowEffect Shadow(double blur, double opacity) => Shadows.Cast(3, blur, opacity);
 
         private static Color Color(string hex) =>
             Avalonia.Media.Color.TryParse((hex ?? string.Empty).Trim(), out var color) ? color : Colors.Gray;

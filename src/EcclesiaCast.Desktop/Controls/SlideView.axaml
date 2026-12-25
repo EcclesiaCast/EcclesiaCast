@@ -64,7 +64,8 @@
                            HorizontalAlignment="Right" VerticalAlignment="Bottom"
                            IsVisible="False">
                     <TextBlock.Effect>
-                        <DropShadowDirectionEffect BlurRadius="12" ShadowDepth="2" Direction="315" Color="Black" Opacity="0.75"/>
+                        <!-- 2 pixels at 315°, as in WPF (see Shadows). -->
+                        <DropShadowEffect BlurRadius="12" OffsetX="1.414" OffsetY="1.414" Color="Black" Opacity="0.75"/>
                     </TextBlock.Effect>
                 </TextBlock>
             </Grid>

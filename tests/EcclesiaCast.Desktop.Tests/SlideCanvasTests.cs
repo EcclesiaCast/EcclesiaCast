@@ -198,6 +198,44 @@ public sealed class SlideCanvasTests
         Assert.Equal(0, alpha);
     }
 
+    private static readonly SlideElement Shaded = new(ElementKind.Rectangle, 600, 300, 600, 400, Color: "#FFFFFF",
+        Shadow: new ElementShadow(Opacity: 1, Distance: 40, Blur: 4));
+
+    [AvaloniaFact]
+    public void The_shadow_of_a_shape_falls_down_and_to_the_right()
+    {
+        var slide = With(new SlideElement(ElementKind.Rectangle, 0, 0, 1920, 1080, Color: "#00FF00", Behind: true), Shaded);
+        using var drawing = new SlideDrawing(View(slide));
+
+        IsColour("#000000", At(drawing, 1212, 500));
+        IsColour("#000000", At(drawing, 900, 712));
+        IsColour("#00FF00", At(drawing, 588, 500));
+        IsColour("#00FF00", At(drawing, 900, 288));
+    }
+
+    [AvaloniaFact]
+    public void The_stream_gets_the_shadow_of_a_shape_too()
+    {
+        using var stream = new MemoryStream(ThumbnailDecor.ElementsPng([Shaded], behind: false, SlideCanvas.Design));
+        using var picture = WriteableBitmap.Decode(stream);
+        using var pixels = picture.Lock();
+        int Alpha(int x, int y) => Marshal.ReadByte(pixels.Address, y * pixels.RowBytes + x * 4 + 3);
+
+        Assert.True(Alpha(1212, 500) > 240);
+        Assert.True(Alpha(900, 712) > 240);
+        Assert.Equal(0, Alpha(588, 500));
+    }
+
+    [AvaloniaFact]
+    public void The_bold_of_a_box_is_a_real_bold_as_in_wpf()
+    {
+        var box = new SlideTextBox("Domingo", 100, 100, 800, 200, 60, Bold: true);
+        using var drawing = new SlideDrawing(View(new SlideContent("", Theme: Theme, Override: new SlideOverride { Boxes = [box] })));
+
+        var text = Assert.Single(drawing.Host.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "Domingo");
+        Assert.Equal(FontWeight.Bold, text.FontWeight);
+    }
+
     [AvaloniaFact]
     public void A_qr_box_draws_a_code_and_not_its_link()
     {

@@ -1,0 +1,53 @@
+{
+  "Case": "todo-junto-vertical",
+  "Theme": "selawik",
+  "Width": 1920,
+  "Height": 1080,
+  "Texts": [
+    {
+      "Name": "main",
+      "FontSize": 51.75,
+      "FontUsed": "Selawik Semibold + Selawik",
+      "Lines": [
+        "Vení a",
+        "celebrar",
+        "con",
+        "nosotros"
+      ],
+      "Rect": {
+        "X": 750.5,
+        "Y": 415.12,
+        "Width": 208.24,
+        "Height": 248.62
+      }
+    },
+    {
+      "Name": "caption",
+      "FontSize": 22.5,
+      "FontUsed": "Selawik",
+      "Lines": [
+        "Todo junto"
+      ],
+      "Rect": {
+        "X": 1091.94,
+        "Y": 1029.94,
+        "Width": 109.29,
+        "Height": 27.56
+      }
+    },
+    {
+      "Name": "extra1",
+      "FontSize": 33.75,
+      "FontUsed": "Selawik",
+      "Lines": [
+        "Domingo 10 h"
+      ],
+      "Rect": {
+        "X": 786.5,
+        "Y": 945,
+        "Width": 345.94,
+        "Height": 41.06
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "Case": "destacar-sin-segunda-letra",
+  "Theme": "impact",
+  "Width": 1920,
+  "Height": 1080,
+  "Texts": [
+    {
+      "Name": "main",
+      "FontSize": 110,
+      "FontUsed": "Impact Regular",
+      "Lines": [
+        "Cuán grande es Él, cuán grande es Él",
+        "Canta mi alma a Ti, Señor",
+        "Tu nombre alabaré"
+      ],
+      "Rect": {
+        "X": 130.59,
+        "Y": 304.74,
+        "Width": 1658.81,
+        "Height": 402.51
+      }
+    },
+    {
+      "Name": "caption",
+      "FontSize": 40,
+      "FontUsed": "Impact Regular",
+      "Lines": [
+        "Destacar"
+      ],
+      "Rect": {
+        "X": 1662.01,
+        "Y": 991.21,
+        "Width": 147.99,
+        "Height": 48.79
+      }
+    }
+  ]
+}

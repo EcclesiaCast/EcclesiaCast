@@ -270,6 +270,43 @@ Slide("cuadros-de-texto-extra", "La diapositiva trae dos cuadros de texto suelto
         new SlideTextBox("Domingo 18 de noviembre", 1160, 880, 700, 120, FontSize: 40, Bold: true, AlignH: HAlign.Right),
     ]));
 
+// ── What a slide of 1.7.0 adds ───────────────────────────────────
+
+IReadOnlyList<SlideElement> Shapes() =>
+[
+    new(ElementKind.Rounded, 160, 280, 1600, 520, Color: "#24406E", Corner: 60, Behind: true,
+        Shadow: new ElementShadow(0.8, 20, 30), Border: new ElementBorder(8, "#E8C34A")),
+    new(ElementKind.Circle, 60, 60, 260, 260, Color: "#B03A2E", Opacity: 0.6, Behind: true),
+    new(ElementKind.Line, 460, 860, 1000, 40, Color: "#E8C34A", Thickness: 10),
+    new(ElementKind.Rectangle, 1600, 80, 220, 160, Color: "#2E8B57", Shadow: new ElementShadow(0.6, 12, 24)),
+];
+
+SlideOverride Everything() => new(200, 320, 1050, 440, AlignH: HAlign.Left, Fill: "#A0000000", Bar: "#E8C34A",
+    BarPlace: BarPlace.Left, Elements: Shapes(), Boxes:
+    [
+        new SlideTextBox("https://ecclesiacast.org", 1320, 340, 380, 380, 40) { Qr = true, Shadow = new ElementShadow(0.8, 14, 20) },
+        new SlideTextBox("Domingo 10 h", 360, 900, 1200, 130, FontSize: 60, Bold: true, AlignH: HAlign.Center)
+            { Fill = "#E8C34A", Color = "#10141E", Border = new ElementBorder(6, "#FFFFFF") },
+    ]);
+
+void Grey(SlideTheme t) => (t.TransparentBackground, t.BackgroundColor) = (false, "#7A8499");
+
+Slide("figuras-sombra-borde", "Figuras detrás y delante de la letra, con sombra, borde y transparencia.", Two, "Figuras",
+    over: new SlideOverride(Elements: Shapes()), tweak: Grey);
+Slide("destacar", "Palabras entre asteriscos, con la segunda letra del tema y su color.",
+    "Cuán *grande* es Él, cuán *grande es Él*\nCanta mi alma a Ti, *Señor*\nTu nombre alabaré", "Destacar",
+    tweak: t => (t.EmphasisFontFamily, t.EmphasisColor) = ("Georgia", "#FFD400"));
+Slide("destacar-sin-segunda-letra", "Palabras entre asteriscos sin segunda letra: la misma, más pesada, y con contorno.",
+    "Cuán *grande* es Él, cuán *grande es Él*\nCanta mi alma a Ti, *Señor*\nTu nombre alabaré", "Destacar",
+    tweak: t => { Grey(t); t.OutlineWidth = 4; });
+Slide("todo-junto", "Figuras, tarjeta con franja, «Destacar», QR y un cuadro con borde en la misma diapositiva.",
+    "Vení a *celebrar*\ncon nosotros", "Todo junto", over: Everything(), tweak: Grey);
+Slide("todo-junto-3-2", "Lo mismo en una pantalla LED de 3:2.",
+    "Vení a *celebrar*\ncon nosotros", "Todo junto", over: Everything(), tweak: Grey, more: c => c.Ratio = 1.5);
+Slide("todo-junto-vertical", "Lo mismo en una pantalla vertical de 9:16.",
+    "Vení a *celebrar*\ncon nosotros", "Todo junto", over: Everything(), tweak: Grey, more: c => c.Ratio = 9.0 / 16);
+Slide("pantalla-ancha", "Cuatro renglones en una LED ancha de 2,5:1.", Four, "Cuán grande es Él", more: c => c.Ratio = 2.5);
+
 // ── Stage ────────────────────────────────────────────────────────
 
 void Stage(string id, string description, StageBox box) =>

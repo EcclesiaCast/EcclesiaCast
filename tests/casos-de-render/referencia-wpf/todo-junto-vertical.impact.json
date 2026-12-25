@@ -1,0 +1,53 @@
+{
+  "Case": "todo-junto-vertical",
+  "Theme": "impact",
+  "Width": 1920,
+  "Height": 1080,
+  "Texts": [
+    {
+      "Name": "main",
+      "FontSize": 61.875,
+      "FontUsed": "Impact Regular",
+      "Lines": [
+        "Vení a",
+        "celebrar",
+        "con",
+        "nosotros"
+      ],
+      "Rect": {
+        "X": 757.28,
+        "Y": 387.82,
+        "Width": 228.35,
+        "Height": 301.88
+      }
+    },
+    {
+      "Name": "caption",
+      "FontSize": 22.5,
+      "FontUsed": "Impact Regular",
+      "Lines": [
+        "Todo junto"
+      ],
+      "Rect": {
+        "X": 1104.67,
+        "Y": 1030.06,
+        "Width": 97.21,
+        "Height": 27.44
+      }
+    },
+    {
+      "Name": "extra1",
+      "FontSize": 33.75,
+      "FontUsed": "Impact Regular",
+      "Lines": [
+        "Domingo 10 h"
+      ],
+      "Rect": {
+        "X": 787.03,
+        "Y": 944.42,
+        "Width": 345.94,
+        "Height": 41.17
+      }
+    }
+  ]
+}

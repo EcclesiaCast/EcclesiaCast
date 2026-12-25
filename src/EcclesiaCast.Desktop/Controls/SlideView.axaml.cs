@@ -381,14 +381,7 @@ public partial class SlideView : UserControl
         if (LowDetail || !style.Shadow || opacity <= 0)
             return null;
 
-        return new DropShadowDirectionEffect
-        {
-            BlurRadius = Math.Clamp(CurrentTheme.ShadowBlur, 0, 80),
-            ShadowDepth = 3,
-            Direction = 315,
-            Color = Colors.Black,
-            Opacity = opacity,
-        };
+        return Shadows.Cast(3, Math.Clamp(CurrentTheme.ShadowBlur, 0, 80), opacity);
     }
 
     /// <summary>

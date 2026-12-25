@@ -1,0 +1,38 @@
+{
+  "Case": "destacar",
+  "Theme": "cancion",
+  "Width": 1920,
+  "Height": 1080,
+  "Texts": [
+    {
+      "Name": "main",
+      "FontSize": 92,
+      "FontUsed": "Segoe UI Semibold",
+      "Lines": [
+        "Cuán grande es Él, cuán grande es Él",
+        "Canta mi alma a Ti, Señor",
+        "Tu nombre alabaré"
+      ],
+      "Rect": {
+        "X": 144.97,
+        "Y": 322.45,
+        "Width": 1630.06,
+        "Height": 367.1
+      }
+    },
+    {
+      "Name": "caption",
+      "FontSize": 40,
+      "FontUsed": "Segoe UI Regular",
+      "Lines": [
+        "Destacar"
+      ],
+      "Rect": {
+        "X": 1657.43,
+        "Y": 986.8,
+        "Width": 152.57,
+        "Height": 53.2
+      }
+    }
+  ]
+}

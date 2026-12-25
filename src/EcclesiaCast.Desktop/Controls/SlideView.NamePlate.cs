@@ -249,10 +249,7 @@ public partial class SlideView
         NamePlateName.Foreground = new SolidColorBrush(ColorOf(style.NameColor, Colors.White));
         NamePlateRole.Foreground = new SolidColorBrush(ColorOf(style.RoleColor, Color.FromRgb(0xC9, 0xD3, 0xE6)));
         NamePlateText.Effect = style.TextShadow
-            ? new DropShadowDirectionEffect
-            {
-                BlurRadius = 22, ShadowDepth = 2, Direction = 315, Opacity = 0.85, Color = Colors.Black,
-            }
+            ? Shadows.Cast(depth: 2, blur: 22, opacity: 0.85)
             : null;
 
         // «Noticias»: the name on a block of the band's colour, the role on the box below.

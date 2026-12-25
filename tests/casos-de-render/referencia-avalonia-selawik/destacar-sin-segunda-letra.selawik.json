@@ -1,0 +1,38 @@
+{
+  "Case": "destacar-sin-segunda-letra",
+  "Theme": "selawik",
+  "Width": 1920,
+  "Height": 1080,
+  "Texts": [
+    {
+      "Name": "main",
+      "FontSize": 92,
+      "FontUsed": "Selawik Semibold + Selawik",
+      "Lines": [
+        "Cuán grande es Él, cuán grande es Él",
+        "Canta mi alma a Ti, Señor",
+        "Tu nombre alabaré"
+      ],
+      "Rect": {
+        "X": 182.45,
+        "Y": 340,
+        "Width": 1555.11,
+        "Height": 332
+      }
+    },
+    {
+      "Name": "caption",
+      "FontSize": 40,
+      "FontUsed": "Selawik",
+      "Lines": [
+        "Destacar"
+      ],
+      "Rect": {
+        "X": 1657,
+        "Y": 991,
+        "Width": 152.58,
+        "Height": 49
+      }
+    }
+  ]
+}

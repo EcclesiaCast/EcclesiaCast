@@ -4,6 +4,7 @@ using EcclesiaCast.Core.Logos;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Themes;
+using EcclesiaCast.Presentation.Services;
 
 namespace EcclesiaCast.Presentation.Rendering;
 
@@ -39,6 +40,9 @@ public sealed class RenderCase
     /// <summary>One box of the stage screen, when the case is one.</summary>
     public StageBox? StageBox { get; set; }
 
+    /// <summary>The shape of the output (width over height) when it is not 16:9: an LED, a vertical screen.</summary>
+    public double? Ratio { get; set; }
+
     /// <summary>The themes the case is drawn with, each complete. Always the same three.</summary>
     public List<RenderTheme> Themes { get; set; } = [];
 
@@ -48,7 +52,10 @@ public sealed class RenderCase
     public SlideContent? BuildSlide(RenderTheme theme) =>
         Slide is null
             ? null
-            : new SlideContent(Slide.MainText, Slide.Caption, Slide.SecondaryText, theme.Theme, Slide.Override);
+            : SlideContent.FromMarked(Slide.MainText, Slide.Caption, Slide.SecondaryText, theme.Theme, Slide.Override);
+
+    /// <summary>The output the case is drawn for, with its own shape; null for the usual 16:9.</summary>
+    public OutputCanvas? BuildCanvas() => Ratio is { } ratio ? new OutputCanvas(SlideCanvas.ForRatio(ratio)) : null;
 
     /// <summary>The countdown of the case, pinned to <paramref name="now"/>.</summary>
     public Countdown? BuildCountdown(DateTimeOffset now) =>

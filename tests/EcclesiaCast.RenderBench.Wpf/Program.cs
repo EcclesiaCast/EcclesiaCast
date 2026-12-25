@@ -161,6 +161,7 @@ public static class Program
             view.Overlay = overlay.Text;
         }
 
+        view.CanvasSource = c.BuildCanvas();
         view.Slide = c.BuildSlide(theme);
         view.Countdown = c.BuildCountdown(DateTimeOffset.Now);
         if (c.BuildLogo(theme) is { } logo)
@@ -206,12 +207,24 @@ public static class Program
         if (view.FindName("ExtraBoxLayer") is Canvas extras)
         {
             var n = 1;
-            foreach (var holder in extras.Children.OfType<Grid>())
+            foreach (UIElement holder in extras.Children)
             {
-                if (holder.Children.OfType<TextBlock>().FirstOrDefault() is { } box)
+                // The card, its side bar and its stroke are around the words.
+                if ((holder as TextBlock ?? FirstText(holder)) is { } box)
                     Add(result, host, "extra" + n++, box);
             }
         }
+    }
+
+    private static TextBlock? FirstText(DependencyObject parent)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if ((child as TextBlock ?? FirstText(child)) is { } text)
+                return text;
+        }
+        return null;
     }
 
     private static void Named(SlideView view, RenderResult result, Grid host, string name, string element)

@@ -1,0 +1,39 @@
+{
+  "Case": "pantalla-ancha",
+  "Theme": "biblia",
+  "Width": 1920,
+  "Height": 1080,
+  "Texts": [
+    {
+      "Name": "main",
+      "FontSize": 85.333,
+      "FontUsed": "Segoe UI Regular",
+      "Lines": [
+        "Cuán grande es Él, cuán grande es Él",
+        "Canta mi alma a Ti, Señor",
+        "Cuán grande es Él, cuán grande es Él",
+        "Tu nombre alabaré"
+      ],
+      "Rect": {
+        "X": 271.65,
+        "Y": 288.82,
+        "Width": 1376.7,
+        "Height": 454
+      }
+    },
+    {
+      "Name": "caption",
+      "FontSize": 28.444,
+      "FontUsed": "Segoe UI Regular",
+      "Lines": [
+        "Cuán grande es Él"
+      ],
+      "Rect": {
+        "X": 1617.08,
+        "Y": 857.72,
+        "Width": 224.7,
+        "Height": 37.83
+      }
+    }
+  ]
+}

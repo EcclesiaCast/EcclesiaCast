@@ -146,14 +146,7 @@ internal static partial class ThumbnailDecor
     private static IEffect? ShadowOf(ElementShadow? shadow) =>
         shadow is null || shadow.Opacity <= 0
             ? null
-            : new DropShadowDirectionEffect
-            {
-                Color = Colors.Black,
-                Direction = 315,
-                Opacity = Math.Clamp(shadow.Opacity, 0, 1),
-                ShadowDepth = Math.Max(0, shadow.Distance),
-                BlurRadius = Math.Max(0, shadow.Blur),
-            };
+            : Shadows.Cast(Math.Max(0, shadow.Distance), Math.Max(0, shadow.Blur), Math.Clamp(shadow.Opacity, 0, 1));
 
     /// <summary>
     /// A shadow and a stroke for a card or a code: the shadow is cast by

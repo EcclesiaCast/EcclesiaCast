@@ -1,0 +1,52 @@
+{
+  "Case": "todo-junto-3-2",
+  "Theme": "biblia",
+  "Width": 1920,
+  "Height": 1080,
+  "Texts": [
+    {
+      "Name": "main",
+      "FontSize": 120,
+      "FontUsed": "Segoe UI Regular",
+      "Lines": [
+        "Vení a",
+        "celebrar",
+        "con nosotros"
+      ],
+      "Rect": {
+        "X": 391.95,
+        "Y": 339.2,
+        "Width": 689.59,
+        "Height": 478.83
+      }
+    },
+    {
+      "Name": "caption",
+      "FontSize": 40,
+      "FontUsed": "Segoe UI Regular",
+      "Lines": [
+        "Todo junto"
+      ],
+      "Rect": {
+        "X": 1469.62,
+        "Y": 986.8,
+        "Width": 190.38,
+        "Height": 53.2
+      }
+    },
+    {
+      "Name": "extra1",
+      "FontSize": 60,
+      "FontUsed": "Segoe UI Bold",
+      "Lines": [
+        "Domingo 10 h"
+      ],
+      "Rect": {
+        "X": 483.75,
+        "Y": 925.1,
+        "Width": 952.5,
+        "Height": 79.8
+      }
+    }
+  ]
+}

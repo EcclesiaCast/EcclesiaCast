@@ -86,7 +86,8 @@ internal static partial class ThumbnailDecor
         var align = box.AlignH;
         var shown = SlideTextFit.ApplyCase(box.Text, box.Case ?? textCase) ?? string.Empty;
         var family = string.IsNullOrWhiteSpace(box.FontFamily) ? mainFont : box.FontFamily;
-        var weight = box.Bold ? SlideTextFit.BoldWeight : SlideTextFit.NormalWeight;
+        // A box's bold is a real bold, unlike the semibold of the main words.
+        var weight = box.Bold ? 700 : SlideTextFit.NormalWeight;
 
         // The second version of a verse is as long as the verse: it shrinks to
         // fit its box, as the main words do, instead of spilling out of it.
