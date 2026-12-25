@@ -740,6 +740,25 @@ public sealed class SongDesignerVersesTests : IDisposable
         Assert.DoesNotContain(vm.OverrideOf(2)!.TextBoxes, b => b.Qr);
     }
 
+    /// <summary>A code on the third slide stays on the third, or on the last when the new passage is shorter.</summary>
+    [Theory]
+    [InlineData("Juan 3:30-33", 4, 3)]
+    [InlineData("Juan 3:30-31", 2, 2)]
+    [InlineData("Juan 3:30", 1, 1)]
+    public void Another_passage_of_the_chapter_keeps_what_was_put_on_any_slide(string passage, int slides, int codeOn)
+    {
+        var (vm, list) = Dressed(new VersesRequest(passage, 1, VerseLook.Sermon, null, "RVR"), boxesOn: 3);
+
+        vm.EditPassage(1, list.Rows[0]);
+
+        Assert.Equal(2 + slides, vm.SlideCount);
+        Assert.Equal([codeOn], Enumerable.Range(1, slides).Where(i => vm.OverrideOf(i)!.TextBoxes.Any(b => b.Qr)));
+        Assert.Contains(Note, vm.OverrideOf(codeOn)!.TextBoxes);
+        // The shapes of the four and the background of the fourth are all there.
+        Assert.Equal([1d, 2, 3, 4], Enumerable.Range(1, slides).SelectMany(i => vm.OverrideOf(i)!.FreeElements).Select(e => e.X).Order());
+        Assert.Equal(7, vm.OverrideOf(slides)!.BackgroundMediaId);
+    }
+
     /// <summary>With one of its verses still there it is the same passage: that slide is not touched.</summary>
     [Fact]
     public void A_passage_that_keeps_one_of_its_verses_is_not_made_again()

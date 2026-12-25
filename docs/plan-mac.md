@@ -3156,7 +3156,8 @@ Se unió `claude/fixes-1-7-0-second-review-bbe817` (`aa12488a`). Las dos interfa
   uso; apagar «🔴 En vivo» de una página web con la salida apagada ya no la prende.
 - **Pruebas:** `PatternPathsTests` recorre los caminos con el programa entero sin pantalla, y `SettingsLedTests` el proyector que
   se desenchufa y la barra de avance. Sin los arreglos fallan 17.
-- **Como estaba acordado:** al poner un pasaje sin ningún versículo del anterior quedan los cuadros de su primera
-  diapositiva; los puestos en las otras se van.
+- **Revisión:** al poner un pasaje sin ningún versículo del anterior, sólo quedaba lo de su primera diapositiva. Ahora lo de
+  cada una pasa a la que ocupa su lugar y lo que sobra, a la última (`SermonVerses.CarryOver`, para las dos interfaces;
+  la 1.7.0 no lo tiene).
 
 Sin comprobar: el programa abierto, una LED, OBS y una ventana capturada de verdad.

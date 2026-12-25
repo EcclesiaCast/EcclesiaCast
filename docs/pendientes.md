@@ -157,6 +157,10 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
   suyo. En la salida está bien.
 - El desenfoque de la salida se mide en puntos de esa ventana, no en proporción a su ancho: en una salida de menos
   de 1920 puntos (una LED chica, o con escala de 150 %) el fondo se ve algo más borroso que en la vista previa.
+- Una cuenta regresiva «a una hora del reloj» con un video, un fondo o un anuncio al final prende la salida sola al llegar la
+  hora, aunque esté apagada. Decide Alexis: puede servir para arrancar solo, o molestar si apagaste con Esc.
+- Al cambiar un pasaje por otro que conserva algún versículo (de 16-18 a 17-20), la diapositiva del 16 se va con el QR, los cuadros
+  y las imágenes que tenía, sin avisar.
 
 ### Una caída suelta al correr las pruebas de la interfaz nueva (25/12/2026)
 

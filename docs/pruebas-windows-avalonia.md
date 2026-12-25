@@ -112,7 +112,8 @@ Anotá el número y qué viste. No la uses todavía en un culto.
     En un sermón, pegá el formato de un pasaje «como la Biblia» en uno «como el sermón», y al revés, desde la grilla y
     desde el editor. **Tiene que pasar:** la cita se ve una sola vez y no se pierden tus cuadros ni un QR.
     En la primera diapositiva de un pasaje agregá un QR y, con «✏ Editar pasaje…», poné otros versículos del mismo
-    capítulo. **Tiene que pasar:** el QR sigue en la primera.
+    capítulo. **Tiene que pasar:** el QR sigue en la primera. Repetilo con el QR en la tercera: sigue en la tercera o,
+    si el pasaje nuevo tiene menos diapositivas, queda en la última.
 
 **Código QR**
 

@@ -175,6 +175,34 @@ public class SlideKeepingTests
         Assert.Equal("ref|Nota", Texts(slide.GetOverride()));
     }
 
+    /// <summary>Another passage altogether: what each slide had goes to the one in its place, and the last takes the rest.</summary>
+    [Theory]
+    [InlineData(1, "ref|a|b|c", "7")]
+    [InlineData(2, "ref|a / ref|b|c", "- 7")]
+    [InlineData(3, "ref|a / ref|b / ref|c", "- 7 9")]
+    [InlineData(4, "ref|a / ref|b / ref|c / ref", "- 7 9 -")]
+    public void Another_passage_loses_nothing_put_on_any_slide(int count, string texts, string backgrounds)
+    {
+        var code = Box("https://a.example", qr: true);
+        SlideOverride Old(int verse, string text, int? background) =>
+            new(Verses: Verses(VerseLook.Sermon, verse, verse), Boxes: [Box("ref"), Box(text), code], BackgroundMediaId: background, Elements: [Circle]);
+        var slides = Enumerable.Range(1, count).Select(verse =>
+        {
+            var slide = new SongSection { Label = "Versículo" };
+            slide.SetOverride(new SlideOverride(Verses: Verses(VerseLook.Sermon, verse, verse), Boxes: [Box("ref")]));
+            return slide;
+        }).ToList();
+
+        SermonVerses.CarryOver([Old(16, "a", null), Old(17, "b", 7), Old(18, "c", 9)], slides);
+
+        var made = slides.Select(s => s.GetOverride()!).ToList();
+        Assert.Equal(texts, string.Join(" / ", made.Select(o => string.Join('|', o.TextBoxes.Where(b => !b.Qr).Select(b => b.Text)))));
+        Assert.Equal(backgrounds, string.Join(' ', made.Select(o => o.BackgroundMediaId?.ToString() ?? "-")));
+        // The same code and the same shape on all of them: once on each slide.
+        Assert.All(made.Take(3), o => Assert.Equal(code, Assert.Single(o.TextBoxes, b => b.Qr)));
+        Assert.All(made.Take(3), o => Assert.Single(o.FreeElements));
+    }
+
     /// <summary>With as many verses a slide as before, other verses of the chapter are another passage too.</summary>
     [Theory]
     [InlineData(20, 21, true)]  // none of the old ones

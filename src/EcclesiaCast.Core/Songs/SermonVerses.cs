@@ -146,35 +146,36 @@ public static partial class SermonVerses
     /// <summary>
     /// The slides of a passage made again with another number of verses on each:
     /// what was put on each old slide (pictures, shapes, its background, boxes)
-    /// goes on the new ones with its verses, not only that of the first.
+    /// goes on the new ones with its verses, not only that of the first. For
+    /// another passage altogether each slide gives it to the one in its place,
+    /// and those left over to the last (of several backgrounds, the first).
     /// </summary>
     public static void CarryOver(IReadOnlyList<SlideOverride?> before, IReadOnlyList<SongSection> slides)
     {
-        var given = new HashSet<SlideOverride>(ReferenceEqualityComparer.Instance);
-        foreach (var slide in slides)
-        {
-            if (slide.GetOverride() is not { Verses: { } verses } design)
-                continue;
+        var old = before.OfType<SlideOverride>().ToList();
+        var made = slides.Where(s => s.GetOverride()?.Verses is not null).ToList();
+        var another = !made.Any(s => old.Any(o => Share(o, s.GetOverride()!)));
 
-            var from = before.OfType<SlideOverride>()
-                .Where(o => o.Verses is { } old && old.First <= verses.Last && old.Last >= verses.First)
-                .ToList();
+        var given = new HashSet<SlideOverride>(ReferenceEqualityComparer.Instance);
+        for (var i = 0; i < made.Count; i++)
+        {
+            var design = made[i].GetOverride()!;
+            var from = old.Where((o, k) => another ? Math.Min(k, made.Count - 1) == i : Share(o, design)).ToList();
             if (from.Count == 0)
                 continue; // verses the passage did not have: as its first slide
 
+            // The same code on several slides that become one is there once.
             var elements = from.SelectMany(o => o.FreeElements).Distinct().ToList();
-            var boxes = from.Where(given.Add).SelectMany(AddedBoxes).ToList();
-            slide.SetOverride(WithBoxes(design, boxes) with
+            var boxes = from.Where(given.Add).SelectMany(AddedBoxes).Distinct().ToList();
+            made[i].SetOverride(WithBoxes(design, boxes) with
             {
                 Elements = elements.Count == 0 ? null : elements,
                 BackgroundMediaId = from.Select(o => o.BackgroundMediaId).FirstOrDefault(id => id is not null),
             });
         }
 
-        // Another passage altogether: the boxes of the first slide stay on the
-        // first, where its pictures and its background already are.
-        if (given.Count == 0 && slides.FirstOrDefault() is { } first && first.GetOverride() is { } over)
-            first.SetOverride(WithBoxes(over, AddedBoxes(before.FirstOrDefault())));
+        static bool Share(SlideOverride one, SlideOverride other) =>
+            one.Verses is { } a && other.Verses is { } b && a.First <= b.Last && a.Last >= b.First;
     }
 
     /// <summary>The box with the second version of a verse, or null.</summary>

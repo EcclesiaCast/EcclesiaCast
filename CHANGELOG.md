@@ -891,7 +891,9 @@ Las primeras, hasta la de «NaN», valen para las dos interfaces: la nueva y la 
   un texto o un QR cuando el diseño tiene en ese lugar un cuadro del otro tipo.
 - **Cambiar o rehacer un pasaje** conserva el fondo propio, las imágenes de cada diapositiva y los
   cuadros puestos a mano, también al pasarlo al formato de la Biblia o al poner otros versículos,
-  tengan o no la misma cantidad por diapositiva.
+  tengan o no la misma cantidad por diapositiva. Si no queda ningún versículo del anterior, lo de cada
+  diapositiva (cuadros, QR, imágenes, fondo) pasa a la que ocupa su lugar, y lo que sobra, a la última (de
+  varios fondos queda el primero).
 - **«Aplicar formato a las de este tipo» y «Pegar formato»** ya no convierten un cuadro de texto en un QR, ni
   repiten o pierden la cita o los cuadros propios entre un pasaje con el formato de la Biblia y uno con el
   del sermón. Desde la grilla y desde el editor da lo mismo.
