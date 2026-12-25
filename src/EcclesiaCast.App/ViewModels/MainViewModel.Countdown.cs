@@ -172,6 +172,7 @@ public sealed partial class MainViewModel
         else if (!countdown.HasFinished(now))
         {
             _presentation.StartCountdown(countdown.Pause(now));
+            _patternOutput.CountdownTouched(countdown.OnScreen, StreamCountdown); // as the pause of a video
             StatusText = $"Cuenta regresiva en pausa en {countdown.Format(now)}.";
         }
     }

@@ -171,12 +171,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   párrafos numerados que la siguen al guardar la letra.
 - **«Aplicar formato a todas» ya no cambia el fondo propio** de las demás diapositivas.
 - **Sacar el patrón de prueba ya no apaga la salida ni el escenario** si mientras tanto proyectaste
-  algo, diste play a un video o a una imagen con tiempo, pusiste o seguiste una cuenta regresiva,
-  mandaste notas al escenario o los prendiste vos. Tampoco si adelantaste el video, elegiste otro logo
-  o la cuenta sale sólo en la transmisión. Y si lo que cambió fue solo (terminó una imagen, un video o
+  algo, diste play a un video o a una imagen con tiempo, pusiste, pausaste o seguiste una cuenta regresiva,
+  mandaste notas al escenario o los prendiste vos. Tampoco si adelantaste el video, elegiste otro logo,
+  la cuenta sale sólo en la transmisión o le tildaste «📡 Sale en la transmisión». Y si lo que cambió fue solo (terminó una imagen, un video o
   la cuenta, «Seguir la canción» pasó de diapositiva, se redibujó la que estaba), la salida que prendió
   el patrón se apaga con él.
-- **Cerrar una ventana que estabas proyectando, con la salida apagada, ya no prende la salida.**
+- **Cerrar una ventana que estabas proyectando, o apagar «🔴 En vivo» de una página web, con la salida apagada, ya
+  no prende la salida.**
 - **«Destacar» ya no marca los títulos de sección** (`[Coro]`) ni deja asteriscos sueltos, y apretado
   otra vez saca el destacado de varios renglones.
 - **«Restablecer diapositiva» ya no borra** las imágenes, figuras, el fondo propio ni los cuadros con
@@ -186,7 +187,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   un texto o un QR cuando el diseño tiene en ese lugar un cuadro del otro tipo.
 - **Cambiar o rehacer un pasaje** conserva el fondo propio, las imágenes de cada diapositiva y los
   cuadros puestos a mano, también al pasarlo al formato de la Biblia o al poner otros versículos,
-  tengan o no la misma cantidad por diapositiva.
+  tengan o no la misma cantidad por diapositiva. Si no queda ningún versículo del anterior, lo de cada
+  diapositiva (cuadros, QR, imágenes, fondo) pasa a la que ocupa su lugar, y lo que sobra, a la última (de
+  varios fondos queda el primero).
 - **«Aplicar formato a las de este tipo» y «Pegar formato»** ya no convierten un cuadro de texto en un QR, y la
   cita toma el formato de la cita aunque haya un QR antes que ella.
 - **La actualización espera** si el antivirus tiene abierto el instalador recién bajado, en vez de decir

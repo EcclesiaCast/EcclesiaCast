@@ -92,7 +92,7 @@ public sealed class PatternScreen
     }
 
     /// <summary>
-    /// The operator started, changed or resumed the countdown. Only on the
+    /// The operator started, changed, paused or resumed the countdown. Only on the
     /// stream it needs the output on too; one that goes nowhere takes nothing.
     /// </summary>
     public void CountdownTouched(bool onScreen, bool onStream)

@@ -328,7 +328,7 @@ public partial class SongDesignerWindow
         // Another number of verses a slide, another version or another second
         // version: the slides are made again, in the look asked, with the
         // letter of each version as the passage had it. Also with none of its
-        // verses left: what was put on its first slide stays on the first.
+        // verses left: what was put on each slide goes to the one in its place.
         var sample = _overrides[passage.StartsAt]!.Verses!;
         var version = string.IsNullOrWhiteSpace(asked.Version) ? sample.Version ?? look.Version : asked.Version;
         var edit = SermonVerses.Reshape(passage, _overrides, wanted);
