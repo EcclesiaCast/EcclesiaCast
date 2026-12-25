@@ -3054,3 +3054,38 @@ como en WPF); mover un elemento encima llevó 180 ms por paso dibujando sin plac
 
 Sin comprobar: el programa abierto, la fluidez con placa de video, un antivirus real reteniendo el archivo y
 una Mac. En 1366×768 con 150 % el diseñador sigue sin entrar (ver la revisión de la 28z).
+
+### Revisión de la 28ac y cierre de la etapa (25/12/2026)
+
+El punto 10 se comparó con el código de WPF, que no cambió: de lo común sólo usa `ThemePreviewBox`, que da los
+mismos números. La forma elegida en la barra se guarda en el momento aunque se cancele, igual que en WPF
+(`DesignShapes.Keep`). En la geometría, la pregunta y lo que se guarda no apareció ninguna falla. Se encontró y
+se arregló:
+
+- **«Restablecer diapositiva» de una canción borraba los cuadros con su texto y los QR**, sin poder deshacerlo; las
+  imágenes y el fondo ya se conservaban. Ahora sólo saca el formato, como en los sermones. **Distinto de WPF, a
+  propósito.** Al pasar Windows a la 1.8.0 hay que corregir la guía de uso, que dice que las imágenes se quitan.
+- **El banco de WPF dibujaba mal las tarjetas de Temas:** `ShapeScreens` avisaba «cargado» antes de que
+  existieran y salían en 16:9 adentro de una forma vertical. El programa está bien. Corregido, coinciden.
+- **Una prueba de las actualizaciones falló una vez** al borrar su carpeta temporal, con Windows todavía ocupando
+  el programa que acababa de correr. Era la limpieza de la prueba, no el programa.
+
+**Con 16:9 no cambia nada.** Se dibujaron las mismas 98 pruebas de pantallas con el código de antes de la tanda y con
+el de ahora, y se compararon punto por punto: sólo cambian fracciones de píxel en la lista del diseñador y en la
+vista grande de «Diseño del sermón», que ahora usan la medida exacta, como WPF.
+
+Pruebas nuevas (`DesignJourneyTests`), con el programa armado, una LED de 3:2 y la biblioteca de verdad: una canción
+con fondo propio, imagen, QR y «Destacar» que se guarda, se le edita la letra, se aplica a todas, se restablece, se
+reabre y se proyecta; desenchufar la LED con el diseñador abierto; y la barra tocada cuando la pantalla ya no está.
+Además, el diseño del sermón, Temas, las placas, la galería y sus tarjetas contra lo proyectado, en 16:9, 3:2, 9:16 y
+2,5:1. Se rompieron tres cosas a propósito y las pruebas fallaron.
+
+**Los 11 puntos y lo que la lista no nombra.** Se sacaron de WPF todos los textos visibles, órdenes, enlaces a
+datos, ajustes, teclas, ventanas y controles con nombre, y se buscó cada uno en la interfaz nueva; y se leyó lo que
+cambió en las ventanas de WPF entre la 1.6.2 y la prueba.7. **No falta nada de la 1.7.0.** Lo único que está sólo en
+WPF es el gotero del selector de color, que ya se había dejado afuera.
+
+Las fallas de WPF para arreglar antes de publicar la 1.7.0 quedaron juntas y por gravedad en `docs/pendientes.md`.
+
+Sin comprobar: el programa abierto, una LED, una Mac y un OBS reales, un celular leyendo el QR desde lejos y la
+escala de 150 % en una pantalla de verdad.

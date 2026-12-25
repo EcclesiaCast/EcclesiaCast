@@ -151,93 +151,76 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
 - En el mismo resumen hay «VLC no pudo reproducir el video de fondo» (×2): falta el registro
   del 4/12 para saber cuál.
 
-### El diseñador de siempre y el fondo propio de cada diapositiva (24/12/2026)
+### Fallas de la interfaz de siempre (WPF) para arreglar antes de publicar la 1.7.0 (25/12/2026)
 
-Encontrado al revisar la 1.7.0-prueba.7; en la interfaz nueva ya está bien.
+Las encontraron las revisiones 28w a 28ac al comparar las dos interfaces. En la nueva ya están bien; en la de
+siempre siguen. Salen de leer el código: no se probaron con el programa abierto. Cada una dice de qué commit
+de esta línea tomar el arreglo.
 
-- **«Aplicar a todas» cambia el fondo de las demás.** Además de la letra, copia el fondo propio de esa
-  diapositiva a todas las otras o, si no tiene, se los saca. Confirmado en el código
-  (`Views/SongDesignerWindow.xaml.cs`, `ApplyToAll_Click`: el `with` conserva cuadros e imágenes, pero no
-  `BackgroundMediaId`). Es pérdida de datos: conviene arreglarlo antes de publicar la 1.7.0.
-- **«Restablecer» una diapositiva de una canción** le saca las imágenes y el fondo propio, y si ya tenía
-  un diseño guardado, vuelve al guardar (`ResetSlide_Click`).
-- **Cambiar el pasaje de una diapositiva de versículos** conserva las imágenes pero no el fondo propio
-  (`SongDesignerWindow.Verses.cs`).
-- Menor, en las dos interfaces: la tarjeta de una diapositiva con fondo propio usa el brillo y el tinte
-  del fondo de la canción, no los del suyo. En la salida está bien.
+**Ojo:** la 1.7.0 sale de la rama de la prueba.7 (`claude/test-1.7.0-prueba.7`), que no tiene el proyecto
+`Presentation`. Los archivos nombrados son los de esa rama, y se comprobó que las quince están ahí. Los commits
+no se pueden traer enteros: hay que copiar el arreglo a mano, con su prueba.
 
-### El patrón de prueba puede apagar la salida en uso (24/12/2026)
+**Pueden arruinar un culto o borrar trabajo (conviene arreglarlas sí o sí)**
 
-Encontrado al revisar la tanda 28x; en la interfaz nueva ya está bien, en la de siempre sigue.
+1. **Editar la letra pierde imágenes y corre los diseños.** Una canción con una diapositiva que sólo tiene
+   una imagen: abrir la letra y guardar. La diapositiva desaparece y su diseño pasa a la siguiente. Agregar o
+   partir un párrafo también corre un lugar los diseños que siguen. `Views/SongEditorWindow.xaml.cs`, al guardar.
+   Arreglo: `dd7b2940`, pasando `KeepDesigns` de `SongEditorViewModel.cs`. (En esta línea, WPF alcanza con
+   que abra el modelo con `FollowsTheWords = true`.)
+2. **«Aplicar formato a todas» cambia el fondo de las demás.** Ponerle fondo propio a una diapositiva y tocar el
+   botón: lo copia a todas; desde una sin fondo, se los saca. `Views/SongDesignerWindow.xaml.cs`,
+   `ApplyToAll_Click`: falta conservar `BackgroundMediaId`. Arreglo: `aa3e8683` (`KeepOwn`).
+3. **Sacar el patrón de prueba apaga la salida en uso.** Con la salida apagada, poner el patrón de la LED,
+   proyectar una canción sin sacarlo y cerrar Ajustes: se apaga con la canción en vivo.
+   `MainViewModel.OutputArea.cs` (`_patternTurnedOutputOn`). Lo mismo con el escenario. Arreglo: `b0c3f05c`,
+   sin la condición `GuardsTheChoice`, que ahí no existe. (En esta línea alcanza con quitar esa condición de
+   `OutputIsNoLongerThePatterns` y `StageIsNoLongerThePatterns` y ajustar su prueba en `DisplayChoiceTests`.)
+4. **«Destacar» con toda la canción elegida proyecta `[Coro]`.** Los títulos de sección quedan como `*[Coro]*` y
+   dejan de ser títulos. Sobre una parte de `*uno dos*` deja asteriscos que se ven, y varios renglones ya
+   destacados no se pueden volver atrás. `EmphasisText.Toggle`, desde `Views/SongEditorWindow.xaml.cs`. Arreglo:
+   `17123752`; llamar a `EmphasisText.ToggleGroups`, que recibe y devuelve lo mismo, y borrar `Toggle`.
+5. **«Restablecer diapositiva» de una canción** borra las imágenes, el fondo propio y los cuadros con su texto o su
+   QR; y si tenía un diseño guardado, al guardar vuelve ése. `ResetSlide_Click`. Arreglo: `aa3e8683`, y los
+   cuadros en la revisión de la 28ac. En un sermón pierde el fondo propio, y un versículo con el formato de la
+   Biblia también las imágenes (`SermonSlides.Restore`, en `Core`: en esta línea ya está arreglado en las dos,
+   `aa3e8683`). La guía de uso dice que las imágenes se quitan: corregirla también.
+6. **Poner un diseño de «Mis diseños»** saca sin avisar las imágenes y figuras de la diapositiva, y no hay
+   deshacer. También pierde un cuadro cuando el diseño tiene un QR en ese lugar, y al revés.
+   `Views/SongDesignerWindow.Elements.cs`, `ApplyLayout`, y `OwnSlideLayouts.Apply`. Arreglo: `59764597` (la
+   pregunta) y `dd7b2940` (los cuadros).
+7. **Cambiar o rehacer un pasaje en un sermón.** Rehacerlo pierde el fondo propio
+   (`Views/SongDesignerWindow.Verses.cs`) y, con otra cantidad de versículos, deja sólo las imágenes de la
+   primera diapositiva. Pasarlo al formato de la Biblia borra los cuadros puestos a mano
+   (`SermonVerses.Relook`). Arreglo: `aa3e8683` y `dd7b2940`.
+8. **«Aplicar formato a las de este tipo» y «Pegar formato»** pueden convertir un cuadro de texto en un código QR.
+   `SlideFormats.CopyFormat`. Arreglo: `dd7b2940` (`CopyFormatKeeping`).
 
-- Con la salida apagada, se pone el patrón de la LED (que la prende) y, sin sacarlo, se proyecta una
-  canción. Al sacar el patrón o cerrar Ajustes, la salida se apaga con la canción en vivo. Para
-  arreglarlo alcanza con quitar la condición `GuardsTheChoice` de `OutputIsNoLongerThePatterns` y
-  `StageIsNoLongerThePatterns` (`MainViewModel.OutputArea.cs`) y ajustar su prueba en `DisplayChoiceTests`.
+**Molestan, pero no pierden nada**
 
-### «Destacar» rompe la letra en la interfaz de siempre (25/12/2026)
+9. **La actualización dice «No se pudo descargar»** si el antivirus tiene abierto el instalador recién bajado.
+   `Services/UpdateChecker.cs`: pasar `BusyFilePatience` a `UpdateDownloader`. Arreglo: `dd7b2940`. La Mac
+   tampoco lo usa.
+10. **«Tamaño de la caja (%)» deforma** imágenes y círculos cuando se diseña en una pantalla que no es 16:9: el
+    círculo queda ovalado. `SizePercent_Changed`. Arreglo: `5c6cabf1` (`PercentChosen`).
+11. **Imágenes y líneas chicas.** Escribir la X o la Y de una línea la agranda (los campos no bajan de 100×60), y
+    agarrar la esquina de un logo de menos de 120×80 lo hace saltar a ese tamaño. `BoxField_Changed` y
+    `Handle_DragDelta`. Arreglo: `59764597` y `dd7b2940`.
+12. **Imágenes que sobran en la carpeta** y viajan en las copias: las que no se pudieron leer y las agregadas
+    antes de cancelar. Una imagen cortada por la mitad se acepta. `AddImage_Click`. Arreglo: `59764597` y
+    `dd7b2940`.
+13. **Con un nombre de diseño ya usado, Esc guarda igual** (un segundo diseño). `SaveLayout_Click`. Arreglo:
+    `59764597`.
+14. **«▶ Reproducir» en «Propiedades del medio»** muestra el video mucho más borroso que en la salida.
+    `Controls/FramedMediaPreview.cs`. Arreglo: `b23b851b`.
+15. **Escribir «NaN»** en un campo de números se toma como valor. `Controls/NumericField.xaml.cs`, `TryParse`. Arreglo: `42bb0af8`.
 
-Encontrado al revisar la tanda 28z; en la interfaz nueva ya está bien, en la de siempre sigue
-(`EmphasisText.Toggle`, que usa `SongEditorWindow.xaml.cs`).
+### En las dos interfaces, encontradas en las mismas revisiones (25/12/2026)
 
-- Con toda la canción elegida, los renglones de sección quedan como `*[Coro]*`: dejan de ser una sección y se
-  proyectan. **Conviene arreglarlo antes de publicar la 1.7.0.**
-- Sobre una parte de `*uno dos*` deja `**uno* dos*`, con asteriscos que se ven.
-- Varios renglones ya destacados no se pueden volver atrás de una vez.
-- Para arreglarlo alcanza con llamar a `EmphasisText.ToggleGroups`, que recibe y devuelve lo mismo, y borrar
-  `Toggle` con sus pruebas.
-
-### La vista previa de «Propiedades del medio» exagera el desenfoque en la interfaz de siempre (25/12/2026)
-
-Encontrado al portar la tanda 28aa; en la interfaz nueva ya está bien, en la de siempre sigue (se ve en
-el código, no se probó abierta).
-
-- Con «▶ Reproducir», el desenfoque se aplica al video del recuadro sin achicarlo, así que se ve mucho
-  más borroso que en la salida (`Controls/FramedMediaPreview.cs`).
-
-Encontrado al revisar la 28aa, leyendo el código:
-
-- En la interfaz de siempre, escribir «NaN» en un campo de números se acepta como valor
-  (`NumberFieldText.TryParse`). La nueva lo ignora.
-- En las dos: el desenfoque de la salida se mide en puntos de esa ventana, no en proporción a su ancho.
-  En una salida de menos de 1920 puntos (una LED chica, o una pantalla con escala de 150 %) el fondo se ve
-  algo más borroso que en la vista previa.
-
-### Imágenes, figuras y diseños en el diseñador de siempre (25/12/2026)
-
-Encontrado al portar la tanda 28ab, leyendo el código; en la interfaz nueva ya está bien, en la de siempre
-sigue (`Views/SongDesignerWindow.Elements.cs` y `.xaml.cs`).
-
-- **Poner un diseño de «Mis diseños» saca las imágenes y figuras de la diapositiva** sin avisar, y no se
-  puede deshacer.
-- Con un nombre de diseño ya usado, cerrar la pregunta con Esc guarda igual (un segundo diseño).
-- Escribir la X, la Y, el ancho o el alto de una línea o un logo chico lo agranda: los campos no bajan de 100
-  de ancho y 60 de alto.
-- Un archivo que no se pudo leer como imagen queda copiado en la carpeta de imágenes y viaja en las copias.
-- Al agarrar con el ratón la esquina de una imagen de menos de 120×80, salta a ese tamaño (`BoxGeometry`).
-
-Encontrado al revisar la 28ab. En la interfaz nueva está arreglado; en la de siempre sigue:
-
-- **Editar la letra de una canción pierde las diapositivas sin letra** (las que sólo tienen una imagen) y les
-  pasa su diseño a las que siguen. Al agregar o partir un párrafo, los diseños de ahí en adelante se corren un
-  lugar (`SongEditorViewModel.TrySave`; la nueva usa `FollowsTheWords`).
-- Poner un diseño guardado pierde un cuadro cuando el diseño tiene un QR en su lugar, y al revés
-  (`OwnSlideLayouts.Apply`).
-- «Aplicar formato a las de este tipo» y «Pegar formato» pueden convertir un cuadro de texto en un código QR
-  (`SlideFormats.CopyFormat`).
-- Pasar un pasaje al formato de la Biblia borra los cuadros agregados a mano, y al volver el primero ocupa el
-  lugar de la referencia (`SermonVerses.Relook`). Rehacerlo con otra cantidad de versículos deja sólo lo que
-  tenía la primera diapositiva.
-- Al cancelar, las imágenes agregadas quedan copiadas en la carpeta. Una imagen cortada se acepta.
-- **La actualización dice «No se pudo descargar» si el antivirus tiene abierto el instalador recién bajado.**
-  Se arregla con `BusyFilePatience` en `Services/UpdateChecker.cs`; la Mac tampoco lo usa.
-
-### «Tamaño de la caja (%)» en una pantalla que no es 16:9, en el diseñador de siempre (25/12/2026)
-
-Encontrado al portar la tanda 28ac, leyendo el código; en la interfaz nueva ya está bien. Diseñando en la forma
-de una pantalla que no es 16:9, cambiar «Tamaño de la caja (%)» de una imagen o un círculo calcula el alto en
-puntos del lienzo y no sobre 1920×1080: la caja cambia de proporción y el círculo queda ovalado
-(`Views/SongDesignerWindow.xaml.cs`, `SizePercent_Changed`).
+- La tarjeta de una diapositiva con fondo propio usa el brillo y el tinte del fondo de la canción, no los del
+  suyo. En la salida está bien.
+- El desenfoque de la salida se mide en puntos de esa ventana, no en proporción a su ancho: en una salida de menos
+  de 1920 puntos (una LED chica, o con escala de 150 %) el fondo se ve algo más borroso que en la vista previa.
 
 ### Una placa con QR y nombre largo se sale de una salida vertical (24/12/2026)
 

@@ -12,6 +12,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   Temas y en los estilos de placa pregunta cada vez. Una barra dice en qué forma se está diseñando y la
   cambia, sin mover ni deformar cuadros, imágenes ni códigos QR. También la galería de diseños se ve en esa
   forma. Con una pantalla 16:9 no cambia nada.
+- En el diseñador de la interfaz nueva, «Restablecer diapositiva» de una canción ya no borra los cuadros con
+  su texto ni los códigos QR: sólo saca el formato.
 - El diseñador de canciones y sermones de la interfaz nueva ya suma imágenes y figuras: «🖼 Imagen…»,
   «◼ Figura ▾» (rectángulo, redondeado, círculo y línea) y la sección «Elemento», con color, opacidad,
   esquinas, grosor, detrás de la letra, repetir en todas, tarjeta, sombra y borde. Se mueven y se agrandan
