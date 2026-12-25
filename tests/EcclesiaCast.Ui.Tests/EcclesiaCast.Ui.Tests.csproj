@@ -17,6 +17,11 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
   </ItemGroup>
 
+  <!-- El archivo solo, sin el programa: no toca la ventana ni la biblioteca. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\EcclesiaCast.App\Services\SingleInstance.cs" Link="SingleInstance.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>

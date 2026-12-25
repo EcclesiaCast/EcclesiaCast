@@ -105,12 +105,22 @@ public static partial class SermonVerses
 
     /// <summary>
     /// The boxes put by hand on a verse slide: all but the second version and,
-    /// in the sermon's look, the reference, which is the first.
+    /// in the sermon's look, the reference.
     /// </summary>
     public static IReadOnlyList<SlideTextBox> AddedBoxes(SlideOverride? over) =>
-        over?.Verses is not { } verses
-            ? []
-            : over.TextBoxes.Where(b => !b.SecondVersion).Skip(verses.Look == VerseLook.Sermon ? 1 : 0).ToList();
+        over?.Verses is not { } verses ? []
+        : verses.Look == VerseLook.Sermon ? BesidesReference(over)
+        : over.TextBoxes.Where(b => !b.SecondVersion).ToList();
+
+    /// <summary>The box with the reference in the sermon's look: the first of words (a code may have gone before it).</summary>
+    private static SlideTextBox? ReferenceBoxOf(SlideOverride? over) =>
+        over?.TextBoxes.FirstOrDefault(b => !b.SecondVersion && !b.Qr);
+
+    private static List<SlideTextBox> BesidesReference(SlideOverride? over)
+    {
+        var reference = ReferenceBoxOf(over);
+        return (over?.TextBoxes ?? []).Where(b => !b.SecondVersion && !ReferenceEquals(b, reference)).ToList();
+    }
 
     /// <summary><paramref name="over"/> with these boxes after its own.</summary>
     public static SlideOverride WithBoxes(SlideOverride over, IReadOnlyList<SlideTextBox> boxes) =>
@@ -121,13 +131,8 @@ public static partial class SermonVerses
     /// that was <paramref name="waiting"/> for it: what was put on that one (its
     /// pictures, its background, the boxes besides the reference) goes on it.
     /// </summary>
-    public static SlideOverride? InPlaceOf(SlideOverride? waiting, SlideOverride? verses)
-    {
-        var boxes = (waiting?.TextBoxes ?? []).ToList();
-        if (boxes is [{ Qr: false }, ..])
-            boxes.RemoveAt(0);
-        return SlideFormats.KeepOwn(WithBoxes(verses ?? new SlideOverride(), boxes), waiting);
-    }
+    public static SlideOverride? InPlaceOf(SlideOverride? waiting, SlideOverride? verses) =>
+        SlideFormats.KeepOwn(WithBoxes(verses ?? new SlideOverride(), BesidesReference(waiting)), waiting);
 
     /// <summary>
     /// The slides of a passage made again with another number of verses on each:
@@ -322,7 +327,7 @@ public static partial class SermonVerses
         // The reference is the first box that is not the second version; the
         // second version keeps its words.
         var reference = verses.Look == VerseLook.Sermon
-            ? current.TextBoxes.FirstOrDefault(b => !b.SecondVersion)?.Text
+            ? ReferenceBoxOf(current)?.Text
             : null;
         var dressed = Dress(verses with { Look = look }, color, design, reference, SecondBoxOf(current)?.Text) with
         {

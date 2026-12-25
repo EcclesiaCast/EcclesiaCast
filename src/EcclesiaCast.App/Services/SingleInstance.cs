@@ -17,6 +17,14 @@ internal static class SingleInstance
 {
     private static Mutex? _mutex;
 
+    /// <summary>The name of the mark of a data folder. Never to be changed: the versions already installed look for it.</summary>
+    internal static string NameOf(string dataDir)
+    {
+        var hash = Convert.ToHexString(
+            SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(dataDir).ToLowerInvariant())))[..12];
+        return $"Local\\EcclesiaCast-{hash}";
+    }
+
     /// <summary>
     /// True when this is the only copy. Waits a moment so a copy that is still
     /// closing (a restart after an update) does not make the new one give up.
@@ -24,18 +32,20 @@ internal static class SingleInstance
     /// </summary>
     public static bool TryAcquire(string dataDir, TimeSpan wait)
     {
-        var hash = Convert.ToHexString(
-            SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(dataDir).ToLowerInvariant())))[..12];
-
-        _mutex = new Mutex(initiallyOwned: false, $"Local\\EcclesiaCast-{hash}");
         try
         {
+            _mutex = new Mutex(initiallyOwned: false, NameOf(dataDir));
             return _mutex.WaitOne(wait);
         }
         catch (AbandonedMutexException)
         {
             // The previous copy was killed: the lock is ours now.
             return true;
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // A copy opened as administrator has it, and does not let this one look.
+            return false;
         }
     }
 

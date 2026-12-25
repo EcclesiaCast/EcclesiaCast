@@ -68,7 +68,7 @@ public static class SlideFormats
         if (verses is not null && target?.Verses is { } before && before.Look != verses.Look)
         {
             if (verses.Look == VerseLook.Bible)
-                ownBoxes = ownBoxes.Skip(1).ToList();
+                ownBoxes = SermonVerses.AddedBoxes(target).ToList();
             else if (theirBoxes.Count > 0)
                 ownBoxes.Insert(0, theirBoxes[0] with { Text = verses.Reference, Qr = false });
         }

@@ -172,6 +172,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **«Aplicar formato a las de este tipo» y «Pegar formato»** ya no convierten un cuadro de texto en un QR.
 - **La actualización espera** si el antivirus tiene abierto el instalador recién bajado, en vez de decir
   que no se pudo descargar.
+- **Abrir el programa cuando ya está abierto como administrador** avisa que ya está abierto, en vez de dar error.
+- **Al apagar Windows o al instalar una versión**, el programa se cierra sin quedarse preguntando por los comentarios.
 - **«Tamaño de la caja (%)» ya no deforma** imágenes y círculos en pantallas que no son 16:9.
 - **Las líneas y los logos chicos ya no se agrandan** al escribir su X o Y ni al agarrar una esquina.
 - **Las imágenes que no se pudieron leer o que no se guardaron ya no quedan en la carpeta**, y si

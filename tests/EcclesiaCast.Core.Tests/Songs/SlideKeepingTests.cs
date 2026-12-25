@@ -91,6 +91,31 @@ public class SlideKeepingTests
         Assert.Equal("Juan 3:16|Nota", Texts(SlideFormats.CopyFormat(inSermon, inBible)));
     }
 
+    /// <summary>In the Bible's look the reference is the caption: a box with it too would show it twice.</summary>
+    [Theory]
+    [InlineData("Nota")]
+    [InlineData("Nota|Otra nota")]
+    [InlineData("qr:https://b.example")]
+    public void The_reference_never_shows_twice_after_pasting_the_Bibles_look(string onSource)
+    {
+        SlideOverride With(VerseLook look, string boxes) => new(Verses: Verses(look),
+            Boxes: [.. boxes.Split('|').Select(t => Box(t.Replace("qr:", ""), t.StartsWith("qr:")))]);
+        var source = With(VerseLook.Bible, onSource);
+
+        foreach (var (target, left) in new[]
+                 {
+                     ("Juan 3:16", ""), ("Juan 3:16|Mía", "Mía"), ("Juan 3:16 (mía)|Mía|qr:https://a.example", "Mía|https://a.example"),
+                     ("qr:https://a.example|Juan 3:16", "https://a.example"), ("qr:https://a.example", "https://a.example"),
+                 })
+        {
+            var pasted = SlideFormats.CopyFormat(source, With(VerseLook.Sermon, target));
+            Assert.Equal(left, Texts(pasted));
+            Assert.Equal("Juan 3:16", SermonVerses.CaptionOf(pasted, showVersion: false));
+
+            Assert.Equal(left, Texts(SermonVerses.Relook(With(VerseLook.Sermon, target), VerseLook.Bible, "#FFFFFF")));
+        }
+    }
+
     [Fact]
     public void Each_new_slide_of_a_passage_takes_what_was_on_its_verses()
     {
