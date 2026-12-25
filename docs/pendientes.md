@@ -151,6 +151,21 @@ las respuestas automáticas de la tabla); toca dar estos pasos.
 - En el mismo resumen hay «VLC no pudo reproducir el video de fondo» (×2): falta el registro
   del 4/12 para saber cuál.
 
+### El diseñador de siempre y el fondo propio de cada diapositiva (24/12/2026)
+
+Encontrado al revisar la 1.7.0-prueba.7; en la interfaz nueva ya está bien.
+
+- **«Aplicar a todas» cambia el fondo de las demás.** Además de la letra, copia el fondo propio de esa
+  diapositiva a todas las otras o, si no tiene, se los saca. Confirmado en el código
+  (`Views/SongDesignerWindow.xaml.cs`, `ApplyToAll_Click`: el `with` conserva cuadros e imágenes, pero no
+  `BackgroundMediaId`). Es pérdida de datos: conviene arreglarlo antes de publicar la 1.7.0.
+- **«Restablecer» una diapositiva de una canción** le saca las imágenes y el fondo propio, y si ya tenía
+  un diseño guardado, vuelve al guardar (`ResetSlide_Click`).
+- **Cambiar el pasaje de una diapositiva de versículos** conserva las imágenes pero no el fondo propio
+  (`SongDesignerWindow.Verses.cs`).
+- Menor, en las dos interfaces: la tarjeta de una diapositiva con fondo propio usa el brillo y el tinte
+  del fondo de la canción, no los del suyo. En la salida está bien.
+
 ### OBS en otra PC de la red (comentario de Instagram, 17/12/2026)
 
 Una usuaria con una PC para proyectar y otra para transmitir pegó el link en OBS, en el mismo wifi,

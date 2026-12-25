@@ -2785,16 +2785,20 @@ rápido junto a la placa y la transmisión vertical. Al guardar, los editores no
    «Elemento» (color, opacidad, esquinas, grosor, detrás de la letra, repetir en todas, tarjeta, sombra,
    borde), mover y agrandar en el lienzo, «💾 Guardar como diseño…» y «Mis diseños ▾».
    WPF: `Views/SongDesignerWindow.Elements.cs`, `.xaml(.cs)`. Común: `SlideImages`,
-   `OwnSlideLayoutSettings` (ya se carga al abrir).
+   `OwnSlideLayoutSettings` (ya se carga al abrir), `OwnSlideLayouts`. Ojo al portarlo: aplicar un diseño
+   guardado cambia las imágenes de la diapositiva por las del diseño, aunque el diseño no tenga ninguna;
+   conviene preguntar o conservarlas.
 10. **Diseñar en la forma de la pantalla** (G). Con una pantalla que no es 16:9: la pregunta «Forma del
     diseño», la barra para cambiarla, y el lienzo, las miniaturas y las cajas en esa forma, en el
     diseñador, «Diseño del sermón», Temas, el editor de placas y la galería de diseños. Hoy esos editores
-    muestran 16:9 y la salida acomoda las cajas. WPF: `Services/DesignShapes.cs`,
+    muestran 16:9 y la salida acomoda las cajas. Común: `Services/DesignShapes.cs` (en `Presentation`). WPF:
     `Services/SongDesignerService.cs`, `Services/ThemeManagerDialogService.cs`,
-    `Controls/DesignShapeBar.cs`, `Views/{SongDesigner,SermonDesign,ThemeManager,NamePlateDesigner,LookGallery}Window`.
+    `Controls/DesignShapeBar.cs`, `Services/DesignShapeQuestion.cs`, `Views/{SongDesigner,SermonDesign,ThemeManager,NamePlateDesigner,LookGallery}Window`.
     Avalonia: `SlideView.CanvasSource` ya existe; a `SlideThumbnail` le falta `CanvasShape`.
-11. **Cuenta regresiva «detenida»** (C). El aviso al lado del reloj cuando la cuenta no corre porque no
-    está en vivo. WPF: `MainWindow.xaml`. Común: `IsCountdownHeld`, `CountdownPlaceText`.
+11. **Cuenta regresiva «detenida»** (C, un renglón). La palabra al lado del reloj de la barra de abajo
+    cuando la cuenta no corre porque no está en vivo. La explicación ya sale al dejar el mouse sobre el
+    reloj y en la pestaña. WPF: `MainWindow.xaml`. Común: `IsCountdownHeld`. Avalonia:
+    `Views/MainWindow.axaml`, al lado de «en pausa».
 
 **Distinto a propósito:** Avalonia separa las letras de todo un párrafo por igual. Si en una Mac la
 letra de «Destacar» no tiene negrita propia y se simula, usa la separación de la letra principal; se
@@ -2806,3 +2810,41 @@ puntos. Los que no se porten antes de la beta hay que sumarlos ahí.
 **Quedó igual que en la prueba.7, por corregir en las dos líneas:** en el diseñador de WPF, «Aplicar a
 todas» copia también el fondo propio de esa diapositiva a las demás, o se los saca
 (`Views/SongDesignerWindow.xaml.cs`, `ApplyToAll`). En la interfaz nueva cada una conserva el suyo.
+
+### Revisión de la 28w (24/12/2026)
+
+Los 11 puntos se compararon con el código: faltan los 11 y no apareció ninguno más. Al unir no se perdió
+ningún cambio, y las pruebas adaptadas piden lo mismo que antes. Se encontró y se arregló:
+
+- **Datos.** En el diseñador común, «Restablecer» y rehacer un pasaje perdían las imágenes, las figuras y
+  el fondo propio; además un diseño ya guardado volvía al guardar. En sermones pasaba en las dos
+  interfaces (`SermonSlides.Restore`, `SermonVerses.Relook`).
+- **Sombras.** `DropShadowDirectionEffect` de Avalonia no entiende los 315° como WPF: la sombra salía
+  arriba y a la izquierda, también la de la letra, desde las primeras tandas. Ahora todo pasa por
+  `Controls/Shadows.cs`, con el desplazamiento escrito. **No usar `DropShadowDirectionEffect`.**
+- **Negrita de los cuadros.** Salía seminegra; en WPF es negrita. El banco de WPF había dejado de medir
+  los cuadros sueltos y por eso no se veía.
+- **Casos de render nuevos** (7): figuras con sombra y borde, «Destacar» con y sin segunda letra, todo
+  junto en 16:9, 3:2 y 9:16, y una pantalla de 2,5:1. Al regenerar los casos con `generar.cs`, los viejos
+  cambian de formato (el tema tiene campos nuevos): guardar sólo los que se agregan.
+- **Biblioteca de la 1.6.2** (34 migraciones) con un dato en cada columna: se abre entera, también desde una
+  copia (`Library162UpgradeTests`). Lo único que cambia es el color de los medios, a propósito.
+
+Diferencias chicas con WPF que quedan: si una diapositiva tiene un renglón entero en la segunda letra y
+esa letra es más baja que la principal, el bloque queda hasta 12 píxeles más arriba.
+
+**Reparto propuesto.** Cada tanda porta lo suyo, saca sus textos de `MacPending.cs` y sus filas de «Qué
+falta en Mac».
+
+| Tanda | Puntos | Archivos de Avalonia |
+| --- | --- | --- |
+| 28x | 1, 2, 3, 11 y nombrar el resto en «Qué falta en Mac» | `Views/SettingsWindow`, `Views/MainWindow`, `MissingOnMac.cs`, `sitio/mac.html` |
+| 28y | 4 y 5 | `Views/QrAnnouncementWindow` y su servicio (nuevos), `Composition.cs`, `Views/MainWindow`, `Views/SongDesignerWindow`, `Controls/PlatesTab` |
+| 28z | 6 y 7 | `Views/BroadcastWindow`, `Views/SongEditorWindow`, `Views/ThemeManagerWindow`, `Views/SongDesignerWindow` |
+| 28aa | 8 | `Views/MediaInspectorWindow` y su vista, `Controls/SlideThumbnail`, `Services/BrightnessVeil.cs` |
+| 28ab | 9 | `Views/SongDesignerWindow` y un `SongDesignerWindow.Elements.cs` nuevo |
+| 28ac | 10 | `Controls/DesignShapeBar` (nuevo), `Controls/SlideThumbnail`, `Views/{SongDesigner,SermonDesign,ThemeManager,NamePlateDesigner,LookGallery}Window` |
+
+Van en ese orden: la 28y, la 28z, la 28ab y la 28ac tocan el diseñador, así que no conviene hacerlas a la
+vez. La 28x y la 28aa sí pueden ir en paralelo con otra. Para la primera prueba en una iglesia con LED
+alcanza con la 28x.

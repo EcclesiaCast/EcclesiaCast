@@ -13,6 +13,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   LED, con su patrón de prueba. El fondo de cada diapositiva se elige ahí mismo; lo demás, por ahora,
   se arma y se ajusta en la de siempre. Cuando corre en Windows ofrece «Activar 1080p» al bajar un
   video de YouTube; en Mac ffmpeg no se baja solo: se usa el que haya instalado.
+- En la interfaz nueva las sombras (de la letra, las figuras, los QR, las placas) caen abajo y a la
+  derecha, como en la de siempre: caían arriba y a la izquierda. Y la negrita de los cuadros de texto
+  es tan gruesa como ahí.
+- En el diseñador de la interfaz nueva, «Restablecer» una diapositiva y rehacer un pasaje conservan sus
+  imágenes, figuras y fondo propio, y un diseño quitado ya no vuelve al guardar. En las dos interfaces,
+  restablecer una diapositiva de un sermón tampoco los borra.
 - En la interfaz nueva, cuando corre en Windows, la pantalla elegida para la salida y el escenario es la
   misma que la de siempre (y al revés). Si la pantalla recordada no está, no elige la del operador;
   tampoco con dos monitores iguales, si Windows les cambió el número o si el programa se abre en otra
