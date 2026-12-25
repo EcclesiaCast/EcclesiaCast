@@ -46,6 +46,7 @@ public static class KeyNames
         ("esta PC", "esta Mac"),
         // The window of the addresses for OBS (batch 28z).
         ("esta misma PC", "esta misma Mac"), // no se traduce: regla sobre el español
+        ("En otra PC", "En otra computadora"), // no se traduce: regla sobre el español
         ("desde otra PC", "desde otra computadora"), // no se traduce: regla sobre el español
         ("la otra PC no encuentra", "la otra computadora no encuentra"), // no se traduce: regla sobre el español
         ("Trabaja más la PC", "Trabaja más la Mac"), // no se traduce: regla sobre el español

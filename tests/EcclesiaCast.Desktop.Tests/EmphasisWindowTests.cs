@@ -153,6 +153,110 @@ public sealed class EmphasisWindowTests
         window.Close();
     }
 
+    /// <summary>Review of batch 28z: on something already marked, on the section lines and on several lines, and back with Ctrl+Z.</summary>
+    [AvaloniaFact]
+    public void It_leaves_no_loose_asterisk_nor_touches_the_section_lines()
+    {
+        var (window, box) = Editor("*Santo es* el Señor");
+        Select(box, 1, 6);
+        Press(window, PhysicalKey.B, RawInputModifiers.Control);
+        Assert.Equal("Santo es el Señor", box.Text);
+        Assert.Equal("Santo es", Selected(box));
+
+        const string song = "[Coro]\nCristo vive\nen mí";
+        box.Text = song;
+        Select(box, 0, song.Length);
+        Press(window, PhysicalKey.B, RawInputModifiers.Control);
+        Assert.Equal("[Coro]\n*Cristo vive*\n*en mí*", box.Text);
+        Press(window, PhysicalKey.B, RawInputModifiers.Control);
+        Assert.Equal(song, box.Text);
+        Press(window, PhysicalKey.Z, RawInputModifiers.Control);
+        Assert.Equal("[Coro]\n*Cristo vive*\n*en mí*", box.Text);
+        Press(window, PhysicalKey.Z, RawInputModifiers.Control);
+        Assert.Equal(song, box.Text);
+        Assert.True(box.IsFocused);
+        window.Close();
+    }
+
+    /// <summary>Review of batch 28z: the row of buttons in the narrowest window, in every language.</summary>
+    [AvaloniaTheory]
+    [InlineData("es")]
+    [InlineData("en")]
+    [InlineData("it")]
+    [InlineData("pt-BR")]
+    [InlineData("qps-ploc")]
+    public void In_the_smallest_editor_no_button_covers_another_nor_the_lyrics(string language)
+    {
+        using var _ = new LanguageSettingsTests.InLanguage(language);
+        var (window, box) = Editor("Cristo vive");
+        (window.Width, window.Height) = (window.MinWidth, window.MinHeight);
+        ScreenBenchTests.Settle();
+        ScreenBenchTests.Settle();
+
+        Rect Place(Control control) => new(control.TranslatePoint(default, window)!.Value, control.Bounds.Size);
+        var row = window.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("tag")).Select(Place).ToList();
+        Assert.Equal(5, row.Count);
+        var others = row.Append(Place(box)).Append(Place(Named<TextBlock>(window, "LyricsHelp"))).ToList();
+        foreach (var button in row)
+        {
+            Assert.True(button.X >= 0 && button.Right <= window.Bounds.Width);
+            Assert.All(others.Where(o => o != button), o => Assert.False(o.Intersects(button), $"{o} tapa {button}"));
+        }
+
+        var save = window.GetVisualDescendants().OfType<Button>().Single(b => Equals(b.Content, "Guardar"));
+        Assert.True(Place(save).Bottom <= window.Bounds.Height && Place(box).Bottom <= Place(save).Y);
+        window.Close();
+    }
+
+    /// <summary>
+    /// Review of batch 28z: a screen of 1920×1080 at 150 % (1280×720) leaves 616
+    /// for a window. The themes and the designer keep the second letter and
+    /// their bottom buttons within reach there.
+    /// </summary>
+    [AvaloniaTheory]
+    [InlineData("es")]
+    [InlineData("en")]
+    [InlineData("it")]
+    [InlineData("pt-BR")]
+    [InlineData("qps-ploc")]
+    public void The_themes_and_the_designer_fit_at_150_percent(string language)
+    {
+        using var _ = new LanguageSettingsTests.InLanguage(language);
+        var (width, height) = ScreenFit.Room(1920, 1008, 1.5);
+        Assert.Equal((1264, 616), (width, height));
+
+        var (themes, vm) = Themes((new IThemeRepositoryLibrary(DesignSamples.ThemeLibrary()), new FakeColorPicker()));
+        Fits(themes, "EmphasisFontCombo", "EmphasisColorButton", "EmphasisColorBox", "SameColorButton");
+        vm.RevertChangesCommand.Execute(null);
+        Fits(Designer().Window, "EmphasisFontCombo");
+
+        void Fits(Window window, params string[] names)
+        {
+            Assert.True(window.MinWidth <= width && window.MinHeight <= height, $"{window.MinWidth}x{window.MinHeight}");
+            (window.Width, window.Height) = (window.MinWidth, window.MinHeight);
+            ScreenBenchTests.Settle();
+            foreach (var name in names)
+            {
+                var control = Named<Control>(window, name);
+                control.BringIntoView();
+                ScreenBenchTests.Settle();
+                var scroll = control.FindAncestorOfType<ScrollViewer>()!;
+                var at = control.TranslatePoint(default, scroll)!.Value;
+                Assert.True(at.X >= -0.5 && at.X + control.Bounds.Width <= scroll.Bounds.Width + 0.5
+                            && at.Y >= -0.5 && at.Y + control.Bounds.Height <= scroll.Bounds.Height + 0.5, $"{name}: {at} {control.Bounds.Size}");
+            }
+
+            foreach (var button in window.GetVisualDescendants().OfType<Button>()
+                         .Where(b => b.IsEffectivelyVisible && b.Content is "Guardar" or "Cancelar" or "Guardar tema" or "Cerrar"))
+            {
+                var at = button.TranslatePoint(new Point(button.Bounds.Width, button.Bounds.Height), window)!.Value;
+                Assert.True(at.X <= window.Bounds.Width && at.Y <= window.Bounds.Height, $"{button.Content}: {at}");
+            }
+
+            window.Close();
+        }
+    }
+
     // ── The themes ───────────────────────────────────────────────
 
     private static (ThemeManagerWindow Window, ThemeManagerViewModel Vm) Themes(
@@ -219,6 +323,34 @@ public sealed class EmphasisWindowTests
         again.Close();
     }
 
+    /// <summary>Review of batch 28z: leaving without saving keeps the theme as it was.</summary>
+    [AvaloniaFact]
+    public void What_is_not_saved_leaves_the_theme_as_it_was()
+    {
+        var from = (new IThemeRepositoryLibrary(DesignSamples.ThemeLibrary()), new FakeColorPicker { Answer = "#FF0000" });
+        var (window, vm) = Themes(from);
+        Named<ComboBox>(window, "EmphasisFontCombo").SelectedItem = "Arial";
+        Click(window, Named<Button>(window, "EmphasisColorButton"));
+        Assert.True(vm.IsDirty);
+
+        vm.RevertChangesCommand.Execute(null);
+        ScreenBenchTests.Settle();
+        Assert.True(string.IsNullOrEmpty(Named<ComboBox>(window, "EmphasisFontCombo").Text));
+        Assert.True(string.IsNullOrEmpty(Named<TextBox>(window, "EmphasisColorBox").Text));
+        Assert.False(vm.IsDirty);
+
+        // And closing over a change, saying that it is not to be saved.
+        Named<TextBox>(window, "EmphasisColorBox").Text = "#00FF00";
+        ScreenBenchTests.Settle();
+        Assert.True(vm.IsDirty);
+        vm.AskToSave = _ => false;
+        window.Close();
+
+        var (again, _) = Themes(from);
+        Assert.True(string.IsNullOrEmpty(Named<TextBox>(again, "EmphasisColorBox").Text));
+        again.Close();
+    }
+
     // ── The designer ─────────────────────────────────────────────
 
     private static (SongDesignerWindow Window, SongDesignerViewModel Vm, Song Song) Designer(
@@ -281,6 +413,35 @@ public sealed class EmphasisWindowTests
         ScreenBenchTests.Settle();
         Assert.Null(Chosen(again));
         again.Close();
+    }
+
+    /// <summary>Review of batch 28z: the two buttons below take the second letter with the rest.</summary>
+    [AvaloniaFact]
+    public void Apply_to_all_gives_it_to_every_slide_and_reset_takes_it_from_one()
+    {
+        var (window, vm, song) = Designer(themeEmphasis: "Segoe UI");
+        var combo = Named<ComboBox>(window, "EmphasisFontCombo");
+        combo.SelectedItem = "Arial";
+        ScreenBenchTests.Settle();
+
+        Click(window, Named<Button>(window, "ApplyToAllButton"));
+        for (var i = 0; i < vm.SlideCount; i++)
+        {
+            Slide(window, i);
+            Assert.Equal("Arial", combo.Text);
+            Assert.Equal("Arial", Chosen(window));
+        }
+
+        Slide(window, 0);
+        Click(window, Named<Button>(window, "ResetSlideButton"));
+        Assert.Null(Chosen(window));
+        Assert.Equal("Segoe UI", combo.Text);
+        Slide(window, 1);
+        Assert.Equal("Arial", combo.Text);
+
+        Click(window, window.GetVisualDescendants().OfType<Button>().Single(b => Equals(b.Content, "Guardar")));
+        Assert.Null(song.Sections[0].GetOverride()?.EmphasisFontFamily);
+        Assert.Equal("Arial", song.Sections[1].GetOverride()!.EmphasisFontFamily);
     }
 
     [AvaloniaFact]

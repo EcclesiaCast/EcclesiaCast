@@ -7,6 +7,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using EcclesiaCast.Core.Remote;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
@@ -223,6 +224,87 @@ public sealed class BroadcastPagesWindowTests
         window.Close();
     }
 
+    /// <summary>
+    /// Review of batch 28z: on a notebook of 1366×768 at 150 % the window (910
+    /// wide and less than 460 tall) scrolls, nothing is cut to the sides and
+    /// the last button is reached.
+    /// </summary>
+    [AvaloniaTheory]
+    [InlineData("es")]
+    [InlineData("en")]
+    [InlineData("it")]
+    [InlineData("pt-BR")]
+    [InlineData("qps-ploc")]
+    public void On_a_small_screen_it_scrolls_and_nothing_is_cut(string language)
+    {
+        using var _ = new LanguageSettingsTests.InLanguage(language);
+        var window = Shown(new BroadcastSamples.Access(), new RecordingClipboard());
+        (window.MaxWidth, window.MaxHeight) = ScreenFit.Room(1366, 720, 1.5);
+        ScreenBenchTests.Settle();
+        ScreenBenchTests.Settle();
+        Assert.InRange(window.Bounds.Width, 880, 910);
+        Assert.InRange(window.Bounds.Height, 400, 464);
+
+        var scroll = Named<ScrollViewer>(window, "Scroller");
+        Assert.True(scroll.Extent.Height > scroll.Viewport.Height);
+        foreach (var control in window.GetVisualDescendants().OfType<Control>()
+                     .Where(c => c is Button or TextBox or CheckBox or RadioButton or TextBlock && c.IsEffectivelyVisible))
+        {
+            var parent = (Control)control.GetVisualParent()!;
+            var left = control.TranslatePoint(default, window)!.Value.X;
+            Assert.True(left >= -0.5 && left + control.Bounds.Width <= window.Bounds.Width + 0.5,
+                $"{control.GetType().Name} {control.Name}: {left} + {control.Bounds.Width}");
+            if (control is TextBlock text)
+                Assert.True(text.TextLayout.Width <= text.Bounds.Width + 0.5, $"Cortado: {text.Text}");
+            else
+                Assert.True(control.Bounds.Right <= parent.Bounds.Width + 0.5, $"{control.Name} se sale de su lugar");
+        }
+
+        var closed = false;
+        window.Closed += (_, _) => closed = true;
+        Click(window, Named<Button>(window, "DoneButton"));
+        Assert.True(closed);
+    }
+
+    /// <summary>It is placed with the size it has before it opens, so the limit cannot wait until it is open.</summary>
+    [AvaloniaFact]
+    public void It_knows_the_size_of_the_screen_before_it_opens()
+    {
+        var window = new BroadcastWindow(new BroadcastPagesViewModel(new BroadcastSamples.Access(), _ => { }, new RecordingClipboard()), () => { });
+        var screen = window.Screens.Primary!;
+        var room = ScreenFit.Room(screen.WorkingArea.Width, screen.WorkingArea.Height, screen.Scaling);
+
+        Assert.Equal(room, (window.MaxWidth, window.MaxHeight));
+        Assert.True(room.Height < screen.WorkingArea.Height);
+    }
+
+    /// <summary>A Mac hands out its name with «.local»: the server lets that name in, and no other.</summary>
+    [AvaloniaFact]
+    public async Task The_address_a_Mac_hands_out_is_answered()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        using var server = new RemoteControlServer((IRemoteHost)open.Vm) { ListenOn = IPAddress.Loopback };
+        Assert.True(server.Start(FreePort(), "1111", "2222"));
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+        string Address(string host) => StreamAddress.Build(StreamHost.ByName, host, "", server.Port, "/salida", "2222");
+
+        await Ask(http, Address(StreamAddress.NetworkName(Environment.MachineName, mac: true)));
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, Address("127.0.0.1"));
+        request.Headers.Host = "otra-iglesia.local";
+        using var refused = await http.SendAsync(request);
+        Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
+    }
+
+    /// <summary>The program itself listens to the network, as always: only the tests keep it to this computer.</summary>
+    [AvaloniaFact]
+    public void The_program_listens_to_the_network_and_the_tests_do_not_change_that()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        using var server = new RemoteControlServer((IRemoteHost)open.Vm);
+        Assert.Equal(IPAddress.Any, server.ListenOn);
+    }
+
     [AvaloniaFact]
     public void On_a_Mac_the_window_speaks_of_the_Mac()
     {
@@ -234,6 +316,7 @@ public sealed class BroadcastPagesWindowTests
         Assert.Contains("macOS", said);
         Assert.DoesNotContain("Windows", said);
         Assert.DoesNotContain("esta misma PC", said);
+        Assert.DoesNotContain("otra PC", said + string.Join('\n', window.GetVisualDescendants().OfType<RadioButton>().Select(r => r.Content)));
         Assert.Contains("esta misma Mac", said);
         Assert.Contains("al reiniciar la Mac", said);
         window.Close();

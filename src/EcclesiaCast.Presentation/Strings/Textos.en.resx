@@ -373,7 +373,7 @@ The separate addresses keep working the same. Sermons have their own (/salida/se
     <value>The whole screen</value>
   </data>
   <data name="Transmision.Salida.PantallaDetalle" xml:space="preserve">
-    <value>The same the congregation sees, with the background, the design and the name plates; it has no transparency, so it goes alone, without the camera behind. Background videos look less smooth and have no sound, YouTube comes out black, and with the output off (or «stream only») there is nothing to show. The computer works harder while OBS is watching it.</value>
+    <value>The same picture the congregation sees, with the background, the design and the name plates; it has no transparency, so it goes alone, without the camera behind. Background videos look less smooth and have no sound, YouTube comes out black, and with the output off (or «stream only») there is nothing to show. The computer works harder while OBS is watching it.</value>
   </data>
   <data name="Transmision.Salida.CapasTitulo" xml:space="preserve">
     <value>Each thing in its own layer</value>

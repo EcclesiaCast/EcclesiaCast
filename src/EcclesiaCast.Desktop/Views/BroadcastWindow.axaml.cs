@@ -36,15 +36,8 @@ public sealed partial class BroadcastWindow : Window
                 box.IsChecked = viewModel.IsInGeneral(name);
         }
 
-        // Never taller than the screen: what does not fit scrolls.
-        Opened += (_, _) =>
-        {
-            if (Screens.ScreenFromWindow(this) is { } screen)
-            {
-                MaxHeight = BibleFormatHelpWindow.HeightLimit(
-                    double.PositiveInfinity, screen.WorkingArea.Height, screen.Scaling);
-            }
-        };
+        // Never bigger than the screen: what does not fit scrolls.
+        ScreenFit.Limit(this);
 
         // 1.6.1: the first time after the update, what changed here.
         Opened += (_, _) =>

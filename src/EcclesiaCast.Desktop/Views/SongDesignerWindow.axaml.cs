@@ -66,6 +66,7 @@ public sealed partial class SongDesignerWindow : Window
     public SongDesignerWindow(SongDesignerViewModel viewModel, int selectIndex)
     {
         InitializeComponent();
+        ScreenFit.Open(this);
         _vm = viewModel;
         if (_vm.IsSermon)
         {

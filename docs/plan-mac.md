@@ -2815,6 +2815,8 @@ que sumarse con `handledEventsToo`.
 **Distinto a propósito (28z):** en una Mac, la dirección por nombre lleva «.local»
 (`StreamAddress.NetworkName`) y el aviso del firewall habla de macOS. Sin red, si estaba elegido «con el
 número IP» pasa a «En esta PC». La fila de botones del editor de la canción baja de renglón si no entra.
+«Destacar» usa `EmphasisText.ToggleGroups` y no `Toggle`, que queda para WPF: ver la revisión.
+Temas y el diseñador se achican hasta 600 de alto (en WPF, 680 y 640).
 
 **Distinto a propósito:** Avalonia separa las letras de todo un párrafo por igual. Si en una Mac la
 letra de «Destacar» no tiene negrita propia y se simula, usa la separación de la letra principal; se
@@ -2885,6 +2887,38 @@ Los puntos 1, 2, 3 y 11 se compararon con el código de WPF. A−/A+, las casill
   cuatro idiomas.
 
 Sin comprobar: el programa abierto, una LED y una Mac reales.
+
+### Revisión de la 28z (25/12/2026)
+
+Los puntos 6 y 7 se compararon con el código de WPF. En Windows no cambió nada de lo común: direcciones,
+nombre del equipo, puerto, PIN y quién puede entrar son los mismos, y el programa escucha donde escuchaba
+(sólo las pruebas se limitan a esta PC). Se encontró y se arregló:
+
+- **«Destacar» rompía la letra** (igual que en WPF). Con toda la canción elegida marcaba también `[Coro]`,
+  que dejaba de ser una sección y se proyectaba; sobre una parte de `*uno dos*` dejaba asteriscos sueltos, y
+  varios renglones destacados no se podían volver atrás. La interfaz nueva usa `EmphasisText.ToggleGroups`;
+  WPF no se tocó y quedó en `docs/pendientes.md`.
+- **Ventanas más altas que la pantalla.** A 1920×1080 con 150 % no entraban Temas ni el diseñador, y la de OBS
+  se achicaba recién después de ubicarse, así que la barra del título podía quedar afuera. `ScreenFit` les
+  da la medida antes de abrir, también al editor de la canción.
+- En una Mac, «En otra PC» seguía diciendo PC. Dos textos en italiano y uno en inglés.
+
+**La prueba de las 25 placas** era un problema de la prueba. En la serie, `InputHitTest` contesta con el
+dibujo anterior al desplazamiento hasta el segundo redibujado, pero un clic de verdad enseguida de
+desplazar dio siempre en el botón correcto. La espera que puso la tanda está bien.
+
+Pruebas nuevas: las tres ventanas y el editor en los cuatro idiomas y el de prueba en su medida más
+chica, «Aplicar a todas», «Restablecer», el cuadro QR y salir de Temas sin guardar. Se rompieron ocho
+cosas a propósito y cada una hizo fallar alguna prueba.
+
+Con el servidor apagado, abrir la ventana lo prende; si no hay puerto libre, avisa y no se abre. Con varias
+placas de red se ofrece la primera Ethernet o Wi-Fi con puerta de enlace, como antes.
+
+**No entra:** en 1366×768 con 150 % quedan unos 910×460; Temas (1100×600), el diseñador (1120×600) y el
+editor de canciones (520×480) piden más. En WPF pasa lo mismo. La de OBS sí entra, con desplazamiento.
+
+Sin comprobar: el programa abierto, un OBS y una Mac reales, dos placas de red a la vez y la escala de
+150 % en una pantalla de verdad.
 
 ### Revisión de la 28y (24/12/2026)
 

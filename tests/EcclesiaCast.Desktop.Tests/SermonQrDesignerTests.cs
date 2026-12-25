@@ -85,7 +85,7 @@ public sealed class SermonQrDesignerTests
         ChooseQrFormat(window);
         var picker = window.FindControl<ComboBox>("BoxPicker")!;
         var qr = vm.OverrideOf(2)!.TextBoxes.ToList().FindIndex(b => b.Qr);
-        Control[] letters = [.. new[] { "FontCombo", "SizeField", "BoldToggle", "ItalicToggle", "ColorBox" }
+        Control[] letters = [.. new[] { "FontCombo", "SizeField", "BoldToggle", "ItalicToggle", "ColorBox", "EmphasisFontCombo" }
             .Select(n => window.FindControl<Control>(n)!)];
 
         Assert.Equal("Código QR", picker.Items[qr + 1]);
@@ -95,10 +95,11 @@ public sealed class SermonQrDesignerTests
         Dispatcher.UIThread.RunJobs();
         Assert.All(letters, c => Assert.False(c.IsEnabled));
 
-        // The text beside it, and the title, have theirs.
+        // The text beside it has its own, but not the second letter, which is the slide's.
         picker.SelectedIndex = qr == 0 ? 2 : 1;
         Dispatcher.UIThread.RunJobs();
-        Assert.All(letters, c => Assert.True(c.IsEnabled));
+        Assert.All(letters.SkipLast(1), c => Assert.True(c.IsEnabled));
+        Assert.False(letters[^1].IsEnabled);
         picker.SelectedIndex = qr + 1;
         picker.SelectedIndex = 0;
         Dispatcher.UIThread.RunJobs();

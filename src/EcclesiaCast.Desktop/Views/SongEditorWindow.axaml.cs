@@ -21,6 +21,7 @@ public sealed partial class SongEditorWindow : Window
     public SongEditorWindow(Song? existing, IReadOnlyList<SlideTheme> themes)
     {
         InitializeComponent();
+        ScreenFit.Open(this);
         _viewModel = new SongEditorViewModel(existing, themes);
         DataContext = _viewModel;
 
@@ -80,7 +81,7 @@ public sealed partial class SongEditorWindow : Window
         var before = LyricsBox.Text ?? string.Empty;
         var from = Math.Min(LyricsBox.SelectionStart, LyricsBox.SelectionEnd);
         var chosen = Math.Abs(LyricsBox.SelectionEnd - LyricsBox.SelectionStart);
-        var (after, start, length) = EmphasisText.Toggle(before, chosen == 0 ? LyricsBox.CaretIndex : from, chosen);
+        var (after, start, length) = EmphasisText.ToggleGroups(before, chosen == 0 ? LyricsBox.CaretIndex : from, chosen);
         LyricsBox.Focus();
         if (after == before)
             return;

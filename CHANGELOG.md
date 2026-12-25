@@ -15,6 +15,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la interfaz nueva ya está «Destacar»: el botón y Ctrl+B (⌘B en Mac) en el editor de la canción,
   «Letra para destacar» y su color en Temas, y la letra para destacar de cada diapositiva en el
   diseñador.
+- En la interfaz nueva, «Destacar» sobre una parte de lo ya destacado lo saca entero, sin dejar
+  asteriscos sueltos; con varios renglones destacados los saca de todos, y no toca los renglones de
+  sección, como `[Coro]`.
+- En pantallas chicas o con la escala de Windows en 150 %, las ventanas de la salida para OBS, Temas, el
+  diseñador y el editor de canciones de la interfaz nueva se abren del tamaño que entra en la pantalla.
 - En la interfaz nueva ya se arma el anuncio con código QR, desde el menú, desde «➕ QR» en Sermones y
   desde el diseñador, donde además se cambia el enlace de uno puesto. La pestaña «Placas» muestra la
   placa en la forma de la salida, deja elegir el «Tamaño» de cada una, apaga la imagen o el QR cuando el

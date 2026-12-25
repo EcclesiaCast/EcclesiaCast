@@ -175,6 +175,18 @@ Encontrado al revisar la tanda 28x; en la interfaz nueva ya está bien, en la de
   arreglarlo alcanza con quitar la condición `GuardsTheChoice` de `OutputIsNoLongerThePatterns` y
   `StageIsNoLongerThePatterns` (`MainViewModel.OutputArea.cs`) y ajustar su prueba en `DisplayChoiceTests`.
 
+### «Destacar» rompe la letra en la interfaz de siempre (25/12/2026)
+
+Encontrado al revisar la tanda 28z; en la interfaz nueva ya está bien, en la de siempre sigue
+(`EmphasisText.Toggle`, que usa `SongEditorWindow.xaml.cs`).
+
+- Con toda la canción elegida, los renglones de sección quedan como `*[Coro]*`: dejan de ser una sección y se
+  proyectan. **Conviene arreglarlo antes de publicar la 1.7.0.**
+- Sobre una parte de `*uno dos*` deja `**uno* dos*`, con asteriscos que se ven.
+- Varios renglones ya destacados no se pueden volver atrás de una vez.
+- Para arreglarlo alcanza con llamar a `EmphasisText.ToggleGroups`, que recibe y devuelve lo mismo, y borrar
+  `Toggle` con sus pruebas.
+
 ### Una placa con QR y nombre largo se sale de una salida vertical (24/12/2026)
 
 Encontrado al revisar la tanda 28y, dibujando la interfaz nueva; la de siempre usa las mismas medidas,

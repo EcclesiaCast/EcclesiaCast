@@ -373,7 +373,7 @@ Gli indirizzi separati continuano a funzionare come prima. Le prediche hanno il 
     <value>Lo schermo intero</value>
   </data>
   <data name="Transmision.Salida.PantallaDetalle" xml:space="preserve">
-    <value>Lo stesso che vede la comunità, con lo sfondo, la grafica e le targhette dei nomi; non ha trasparenza, quindi va da sola, senza la telecamera dietro. I video di sfondo si vedono meno fluidi e senza audio, YouTube esce nero, e con l’uscita spenta (o «solo la diretta») non c’è niente da mostrare. Il computer lavora di più mentre OBS la guarda.</value>
+    <value>Lo stesso che vede la comunità, con lo sfondo, la grafica e le targhette dei nomi; non ha trasparenza, quindi va da solo, senza la telecamera dietro. I video di sfondo si vedono meno fluidi e senza audio, YouTube esce nero, e con l’uscita spenta (o «solo la diretta») non c’è niente da mostrare. Il computer lavora di più mentre OBS lo guarda.</value>
   </data>
   <data name="Transmision.Salida.CapasTitulo" xml:space="preserve">
     <value>Ogni cosa nel suo livello</value>

@@ -150,6 +150,58 @@ public class EmphasisTextTests
         Assert.Equal("*el gran amor*", after);
     }
 
+    /// <summary>
+    /// Review of batch 28z: what the new interface does. «‹» and «›» are the
+    /// ends of the selection (alone, «|» is the caret).
+    /// </summary>
+    [Theory]
+    [InlineData("Cristo ‹vive› en mí", "Cristo ‹*vive*› en mí")]
+    [InlineData("Cristo vi|ve en mí", "Cristo ‹*vive*› en mí")]
+    [InlineData("Cristo *‹vive›* en mí", "Cristo ‹vive› en mí")]
+    [InlineData("Cristo ‹*vive*› en mí", "Cristo ‹vive› en mí")]
+    [InlineData("Cristo *vi|ve* en mí", "Cristo ‹vive› en mí")]
+    // Part of a marked group, or the caret in it, unmarks it whole.
+    [InlineData("*‹uno› dos*", "‹uno dos›")]
+    [InlineData("*uno d|os*", "‹uno dos›")]
+    [InlineData("a ‹*uno› dos* b", "a ‹uno dos› b")]
+    // Words on both sides of the edge of a group: one group.
+    [InlineData("a *b ‹c* d› e", "a ‹*b c d*› e")]
+    [InlineData("‹el *gran* amor›", "‹*el gran amor*›")]
+    // Several lines, one of them marked already; and again, out they all come.
+    [InlineData("‹uno\r\n*dos*›\r\ntres", "‹*uno*\r\n*dos*›\r\ntres")]
+    [InlineData("‹*uno*\r\n*dos*›\r\ntres", "‹uno\r\ndos›\r\ntres")]
+    [InlineData("‹uno\n\ndos›", "‹*uno*\n\n*dos*›")]
+    // The section lines name the slides: marked, they would be projected.
+    [InlineData("‹[Coro]\r\nCristo vive\r\n\r\n[Estrofa 1]\r\nSan›to", "[Coro]\r\n‹*Cristo vive*\r\n\r\n[Estrofa 1]\r\n*San*›to")]
+    [InlineData("[Co|ro]\nCristo", "[Co|ro]\nCristo")]
+    // An asterisk of the song that would leave the pair without effect.
+    [InlineData("‹5 * 3›", "‹5 * 3›")]
+    [InlineData("‹   ›uno", "‹   ›uno")]
+    [InlineData("|", "|")]
+    public void The_groups_toggle_leaves_no_loose_asterisk(string before, string expected)
+    {
+        var (text, start, length) = Read(before);
+
+        var (after, at, count) = EmphasisText.ToggleGroups(text, start, length);
+
+        var (wanted, from, chosen) = Read(expected);
+        Assert.Equal(wanted, after);
+        if (wanted != text)
+            Assert.Equal((from, chosen), (at, count));
+        if (!text.Contains(" * "))
+            Assert.DoesNotContain('*', EmphasisText.Strip(after));
+
+        static (string Text, int Start, int Length) Read(string marked)
+        {
+            if (marked.IndexOf('|') is >= 0 and var caret)
+                return (marked.Remove(caret, 1), caret, 0);
+            var open = marked.IndexOf('‹');
+            var text = marked.Remove(open, 1);
+            var close = text.IndexOf('›');
+            return (text.Remove(close, 1), open, close - open);
+        }
+    }
+
     [Fact]
     public void With_no_second_letter_the_main_one_goes_heavier()
     {

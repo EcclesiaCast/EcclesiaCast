@@ -32,6 +32,7 @@ public sealed partial class ThemeManagerWindow : Window
     public ThemeManagerWindow(ThemeManagerViewModel viewModel, IFontCatalog fonts)
     {
         InitializeComponent();
+        ScreenFit.Open(this);
         _viewModel = viewModel;
 
         var families = fonts.InstalledFamilies().OrderBy(name => name, StringComparer.CurrentCulture).ToList();

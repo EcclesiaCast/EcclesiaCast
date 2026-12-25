@@ -9,7 +9,7 @@
         x:DataType="vm:ThemeManagerViewModel"
         Title="{Binding WindowTitle}"
         Width="1240" Height="790"
-        MinWidth="1100" MinHeight="680">
+        MinWidth="1100" MinHeight="600">
     <Window.Resources>
         <!-- Cada letra de una lista, con su muestra -->
         <DataTemplate x:Key="FontSample" x:DataType="x:String">

@@ -53,6 +53,7 @@
         <Style Selector="CheckBox, RadioButton">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
         </Style>
     </Window.Styles>
     <!-- Con la pantalla chica (una notebook al 150 %) se desplaza en vez de cortarse -->

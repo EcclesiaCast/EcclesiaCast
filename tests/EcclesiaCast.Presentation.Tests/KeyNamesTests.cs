@@ -41,6 +41,7 @@ public sealed class KeyNamesTests
     [InlineData("Si OBS está en otra PC de la red, usá esta: ", "Si OBS está en otra computadora de la red, usá esta: ")]
     [InlineData("no se graba ni sale de esta PC.", "no se graba ni sale de esta Mac.")]
     [InlineData("OBS en esta misma PC", "OBS en esta misma Mac")]
+    [InlineData("En otra PC (con el número IP)", "En otra computadora (con el número IP)")]
     [InlineData("no sirve desde otra PC: usá ésta.", "no sirve desde otra computadora: usá ésta.")]
     [InlineData("Si la otra PC no encuentra a ésta", "Si la otra computadora no encuentra a ésta")]
     [InlineData("Trabaja más la PC mientras OBS la mira.", "Trabaja más la Mac mientras OBS la mira.")]
