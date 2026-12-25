@@ -19,6 +19,8 @@ public sealed class MissingOnMacTests
         // The Multivista is there since batch 28h, without the cell of OBS: its row keeps
         // another name until the stream is seen inside the program, which is this line.
         ["Transmision"] = "Multivista (público, escenario y OBS)…",
+        ["Qr"] = "Nuevo anuncio con QR…",
+        ["Placas"] = "Tamaño de la placa",
     };
 
     [AvaloniaFact]

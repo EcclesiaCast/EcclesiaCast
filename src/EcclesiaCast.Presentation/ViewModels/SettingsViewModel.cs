@@ -29,6 +29,9 @@ public sealed class SettingsViewModel(MainViewModel main, IPlatformInfo platform
 
     public string SoundText => SystemTexts.RestartSound(platform.System);
 
+    /// <summary>«Pantalla LED»: what to do with a wider screen names where the resolution is set.</summary>
+    public string LedVerticalText => IsMac ? Textos.Ajustes_Led_VerticalMac : Textos.Ajustes_Led_Vertical;
+
     /// <summary>What the «Atajos» section says about which keys can be given.</summary>
     public string ShortcutsText => IsMac ? Strings.Textos.Ajustes_Atajos_ExplicacionMac : Strings.Textos.Ajustes_Atajos_Explicacion;
 

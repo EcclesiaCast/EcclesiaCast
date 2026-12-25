@@ -28,4 +28,154 @@
   <data name="Ajustes.General.IdiomaReiniciar" xml:space="preserve">
     <value>Pronto. O programa vai aparecer neste idioma na próxima vez que você abri-lo; não é preciso fechá-lo agora.</value>
   </data>
+  <data name="Ajustes.Led.Titulo" xml:space="preserve">
+    <value>Tela de LED</value>
+  </data>
+  <data name="Ajustes.Led.Explicacion" xml:space="preserve">
+    <value>As controladoras de telas de LED recebem 1920×1080 e mostram só um retângulo do tamanho da tela (por exemplo 1152×768), quase sempre a partir do canto superior esquerdo. Digite esse tamanho e a imagem vai para ali, com a forma dele; o resto da saída fica preto.</value>
+  </data>
+  <data name="Ajustes.Led.Vertical" xml:space="preserve">
+    <value>Um LED vertical (por exemplo 768×1152) se escreve do mesmo jeito, com a altura maior que a largura. Um mais largo que a saída (por exemplo 2048×768 com uma saída de 1920×1080) não cabe inteiro: coloque no Windows uma resolução que o comporte, ou digite um tamanho com a mesma forma que caiba (2048×768 é 8:3, igual a 1920×720) e deixe a controladora ampliar. Nos dois casos a letra toma a forma da tela.</value>
+  </data>
+  <data name="Ajustes.Led.VerticalMac" xml:space="preserve">
+    <value>Um LED vertical (por exemplo 768×1152) se escreve do mesmo jeito, com a altura maior que a largura. Um mais largo que a saída (por exemplo 2048×768 com uma saída de 1920×1080) não cabe inteiro: coloque no Mac uma resolução que o comporte, ou digite um tamanho com a mesma forma que caiba (2048×768 é 8:3, igual a 1920×720) e deixe a controladora ampliar. Nos dois casos a letra toma a forma da tela.</value>
+  </data>
+  <data name="Ajustes.Led.Ajustar" xml:space="preserve">
+    <value>Ajustar</value>
+  </data>
+  <data name="Ajustes.Led.QuePantalla" xml:space="preserve">
+    <value>Qual tela é ajustada</value>
+  </data>
+  <data name="Ajustes.Led.AjustarAyuda" xml:space="preserve">
+    <value>A saída e a tela do palco têm cada uma a sua área e a sua forma: o que se muda em uma não mexe na outra</value>
+  </data>
+  <data name="Ajustes.Led.Parte" xml:space="preserve">
+    <value>A imagem ocupa só uma parte desta saída</value>
+  </data>
+  <data name="Ajustes.Led.Ancho" xml:space="preserve">
+    <value>Largura</value>
+  </data>
+  <data name="Ajustes.Led.AnchoNombre" xml:space="preserve">
+    <value>Largura da tela de LED, em pixels</value>
+  </data>
+  <data name="Ajustes.Led.Alto" xml:space="preserve">
+    <value>Altura</value>
+  </data>
+  <data name="Ajustes.Led.AltoNombre" xml:space="preserve">
+    <value>Altura da tela de LED, em pixels</value>
+  </data>
+  <data name="Ajustes.Led.Izquierda" xml:space="preserve">
+    <value>Da esquerda</value>
+  </data>
+  <data name="Ajustes.Led.IzquierdaNombre" xml:space="preserve">
+    <value>Pixels a partir da esquerda da saída</value>
+  </data>
+  <data name="Ajustes.Led.Arriba" xml:space="preserve">
+    <value>Do alto</value>
+  </data>
+  <data name="Ajustes.Led.ArribaNombre" xml:space="preserve">
+    <value>Pixels a partir do alto da saída</value>
+  </data>
+  <data name="Ajustes.Led.DondeVa" xml:space="preserve">
+    <value>Onde fica</value>
+  </data>
+  <data name="Ajustes.Led.DondeVaNombre" xml:space="preserve">
+    <value>Onde a imagem fica dentro da saída</value>
+  </data>
+  <data name="Ajustes.Led.DondeVaAyuda" xml:space="preserve">
+    <value>Escolha onde a tela de LED começa dentro da saída: os números de «Da esquerda» e «Do alto» são calculados sozinhos, e se você mudar o tamanho a imagem continua naquele lugar</value>
+  </data>
+  <data name="Ajustes.Led.PatronAyuda" xml:space="preserve">
+    <value>Uma borda vermelha, os cantos e um círculo: se faltar um lado, a imagem está cortada ou deslocada para aquele lado; se o círculo parecer oval, a controladora está esticando a imagem</value>
+  </data>
+  <data name="Ajustes.Led.PatronExplicacion" xml:space="preserve">
+    <value>Com o padrão na tela, ajuste os números até ver a borda vermelha inteira e o círculo redondo. Nos números, as setas ↑ e ↓ somam ou tiram 1 (com Shift, 10). O padrão sai ao fechar esta janela.</value>
+  </data>
+  <data name="Ajustes.Canciones.Titulo" xml:space="preserve">
+    <value>Músicas</value>
+  </data>
+  <data name="Ajustes.Canciones.Explicacion" xml:space="preserve">
+    <value>Slides que o programa acrescenta sozinho a cada música ao abri-la. Não são salvos na letra: se você desmarcar a caixa, somem de todas as músicas. Os sermões não os recebem.</value>
+  </data>
+  <data name="Ajustes.Canciones.TituloAutor" xml:space="preserve">
+    <value>Começar cada música com um slide do título e do autor</value>
+  </data>
+  <data name="Ajustes.Canciones.TituloAutorExplicacion" xml:space="preserve">
+    <value>Com o tema da música. Se não tiver autor, só o título.</value>
+  </data>
+  <data name="Ajustes.Canciones.Vacia" xml:space="preserve">
+    <value>Terminar cada música com um slide vazio (só o fundo)</value>
+  </data>
+  <data name="Ajustes.Canciones.VaciaExplicacion" xml:space="preserve">
+    <value>Para deixar o fundo sem letra quando o canto termina, sem desligar a tela.</value>
+  </data>
+  <data name="Biblia.Versiculo.Achicar" xml:space="preserve">
+    <value>A−</value>
+  </data>
+  <data name="Biblia.Versiculo.AchicarNombre" xml:space="preserve">
+    <value>Diminuir a letra do versículo ao vivo</value>
+  </data>
+  <data name="Biblia.Versiculo.AchicarAyuda" xml:space="preserve">
+    <value>Diminui a letra do versículo ao vivo, sem mexer no tema. Dura enquanto você continuar no mesmo capítulo.</value>
+  </data>
+  <data name="Biblia.Versiculo.TamanoNombre" xml:space="preserve">
+    <value>Tamanho da letra do versículo</value>
+  </data>
+  <data name="Biblia.Versiculo.TamanoAyuda" xml:space="preserve">
+    <value>O tamanho da letra do versículo, comparado com o do tema da Bíblia. Clique: volta ao tamanho do tema.</value>
+  </data>
+  <data name="Biblia.Versiculo.Agrandar" xml:space="preserve">
+    <value>A+</value>
+  </data>
+  <data name="Biblia.Versiculo.AgrandarNombre" xml:space="preserve">
+    <value>Aumentar a letra do versículo ao vivo</value>
+  </data>
+  <data name="Biblia.Versiculo.AgrandarAyuda" xml:space="preserve">
+    <value>Aumenta a letra do versículo ao vivo, sem mexer no tema. Dura enquanto você continuar no mesmo capítulo; se o versículo não couber, ele diminui sozinho.</value>
+  </data>
+  <data name="Cuenta.Barra.Detenida" xml:space="preserve">
+    <value>parada</value>
+  </data>
+  <data name="Falta.Qr.Titulo" xml:space="preserve">
+    <value>Anúncios com código QR</value>
+  </data>
+  <data name="Falta.Qr.Detalle" xml:space="preserve">
+    <value>ainda não dá para criar um novo nem mudar o link. Os que você já fez no Windows são projetados normalmente.</value>
+  </data>
+  <data name="Falta.Placas.Titulo" xml:space="preserve">
+    <value>Legendas com QR, pré-visualização e tamanho próprio</value>
+  </data>
+  <data name="Falta.Placas.Detalle" xml:space="preserve">
+    <value>na aba Legendas não dá para colocar um código QR em uma legenda, ver como fica antes de mostrar nem mudar o tamanho de uma só.</value>
+  </data>
+  <data name="Falta.Direcciones.Titulo" xml:space="preserve">
+    <value>Endereços para o OBS e transmissão vertical</value>
+  </data>
+  <data name="Falta.Direcciones.Detalle" xml:space="preserve">
+    <value>a janela da transmissão não mostra os endereços para um OBS em outro computador nem o da tela inteira, e não deixa escolher entre horizontal e vertical (16:9 ou 9:16).</value>
+  </data>
+  <data name="Falta.Destacar.Titulo" xml:space="preserve">
+    <value>Destacar palavras com outra letra</value>
+  </data>
+  <data name="Falta.Destacar.Detalle" xml:space="preserve">
+    <value>não há o botão «Destacar» nem dá para escolher a segunda letra. Palavras entre *asteriscos* já saem destacadas.</value>
+  </data>
+  <data name="Falta.Medios.Titulo" xml:space="preserve">
+    <value>Ajustes de cor e enquadramento de fotos e vídeos</value>
+  </data>
+  <data name="Falta.Medios.Detalle" xml:space="preserve">
+    <value>nas propriedades de uma mídia não dá para mudar o brilho nem a tonalidade, nem usar o ímã e as guias para posicioná-la. A cor que ela já tinha aparece e é mantida.</value>
+  </data>
+  <data name="Falta.Imagenes.Titulo" xml:space="preserve">
+    <value>Acrescentar imagens, figuras e designs salvos</value>
+  </data>
+  <data name="Falta.Imagenes.Detalle" xml:space="preserve">
+    <value>ao desenhar um slide não dá para acrescentar nem mover uma imagem ou figura, nem salvar o design para usar em outros. Os que já as têm são projetados normalmente.</value>
+  </data>
+  <data name="Falta.Forma.Titulo" xml:space="preserve">
+    <value>Desenhar no formato da tela</value>
+  </data>
+  <data name="Falta.Forma.Detalle" xml:space="preserve">
+    <value>com uma tela que não é 16:9, os editores mostram 16:9 e na hora de projetar o programa acomoda as caixas na sua tela.</value>
+  </data>
 </root>

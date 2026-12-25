@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using EcclesiaCast.Core.Ui;
@@ -50,11 +51,72 @@ public sealed partial class SettingsWindow : Window
         LanguageList.SelectionChanged += Language_Changed;
 
         ShortcutsText.Text = viewModel.ShortcutsText;
+        LedVerticalText.Text = viewModel.LedVerticalText;
         ShortcutsPill.IsCheckedChanged += (_, _) => LoadShortcutRows();
 
         AddHandler(KeyDownEvent, Capture_KeyDown, RoutingStrategies.Tunnel);
         AddHandler(KeyDownEvent, Enter_KeyDown, RoutingStrategies.Tunnel);
+
+        foreach (var box in new[] { AreaWidth, AreaHeight, AreaX, AreaY })
+        {
+            box.AddHandler(KeyDownEvent, AreaField_ArrowKeys, RoutingStrategies.Tunnel);
+            box.KeyDown += AreaField_Enter;
+            box.LostFocus += (_, _) => ShowTaken(box);
+        }
     }
+
+    /// <summary>The test pattern is only for while the LED area is being set: it goes with the window.</summary>
+    protected override void OnClosed(EventArgs e)
+    {
+        if (_viewModel.Main.IsTestPatternShown)
+            _viewModel.Main.IsTestPatternShown = false;
+        base.OnClosed(e);
+    }
+
+    // ── Pantalla LED ─────────────────────────────────────────────
+
+    private void TestPattern_Click(object? sender, RoutedEventArgs e) =>
+        _viewModel.Main.IsTestPatternShown = !_viewModel.Main.IsTestPatternShown;
+
+    /// <summary>↑ and ↓ move the number by 1 (10 with Shift), so the pattern can be lined up watching the screen.</summary>
+    private void AreaField_ArrowKeys(object? sender, KeyEventArgs e)
+    {
+        if (sender is not TextBox box || e.Key is not (Key.Up or Key.Down))
+            return;
+
+        e.Handled = true;
+        if (!int.TryParse(box.Text, out var value))
+            return;
+
+        var step = e.KeyModifiers.HasFlag(KeyModifiers.Shift) ? 10 : 1;
+        box.Text = Math.Max(0, value + (e.Key == Key.Up ? step : -step)).ToString();
+        Commit(box);
+        box.CaretIndex = box.Text?.Length ?? 0;
+    }
+
+    /// <summary>Enter takes the number without leaving the field (nor closing the window).</summary>
+    private void AreaField_Enter(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter || sender is not TextBox box)
+            return;
+
+        e.Handled = true;
+        Commit(box);
+    }
+
+    private static void Commit(TextBox box)
+    {
+        BindingOperations.GetBindingExpressionBase(box, TextBox.TextProperty)?.UpdateSource();
+        ShowTaken(box);
+    }
+
+    /// <summary>
+    /// What was really taken, in the box. A number that does not fit comes back
+    /// as the closest one that does; when that is the one there was, the binding
+    /// does not write it again by itself (WPF does).
+    /// </summary>
+    private static void ShowTaken(TextBox box) =>
+        BindingOperations.GetBindingExpressionBase(box, TextBox.TextProperty)?.UpdateTarget();
 
     // ── Atajos ───────────────────────────────────────────────────
 

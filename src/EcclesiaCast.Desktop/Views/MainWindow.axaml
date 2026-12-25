@@ -1011,6 +1011,9 @@
                                    ToolTip.Tip="{Binding CountdownPlaceText}"/>
                         <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
                                    Margin="4,0,8,0" Text="{t:T Cuenta.Barra.EnPausa}" IsVisible="{Binding IsCountdownPaused}"/>
+                        <TextBlock Name="CountdownHeldText" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                                   VerticalAlignment="Center" Margin="4,0,8,0" Text="{t:T Cuenta.Barra.Detenida}"
+                                   ToolTip.Tip="{Binding CountdownPlaceText}" IsVisible="{Binding IsCountdownHeld}"/>
                         <Button Classes="sign" Content="{t:T Cuenta.Barra.Pausar}" Theme="{StaticResource DarkButton}" Padding="8,2"
                                 Margin="0,0,4,0" FontSize="12" IsVisible="{Binding !IsCountdownPaused}"
                                 Command="{Binding ToggleCountdownPauseCommand}"

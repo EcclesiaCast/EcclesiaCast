@@ -3798,4 +3798,154 @@
   <data name="YouTube.Ffmpeg.NoEsElEsperado" xml:space="preserve">
     <value>[Ëľ çõmpõñëñţë pãŕã 1080p ƀãjãđõ ñõ ëš ëľ ëšpëŕãđõ. ~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Ajustes.Led.Titulo" xml:space="preserve">
+    <value>[Pãñţãľľã ĽËĐ ~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.Explicacion" xml:space="preserve">
+    <value>[Ľãš çõñţŕõľãđõŕãš đë pãñţãľľãš ĽËĐ ŕëçïƀëñ 1920×1080 ý müëšţŕãñ šóľõ üñ ŕëçţáñĝüľõ đëľ ţãmãñõ đë ľã pãñţãľľã (põŕ ëjëmpľõ 1152×768), çãšï šïëmpŕë đëšđë ľã ëšqüïñã đë ãŕŕïƀã ã ľã ïžqüïëŕđã. Ëšçŕïƀí ëšë ţãmãñõ ý ľã ïmãĝëñ vã ãĥí, çõñ šü fõŕmã; ëľ ŕëšţõ đë ľã šãľïđã qüëđã ñëĝŕõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.Vertical" xml:space="preserve">
+    <value>[Üñã ĽËĐ vëŕţïçãľ (põŕ ëjëmpľõ 768×1152) šë ëšçŕïƀë ïĝüãľ, çõñ ëľ ãľţõ máš ĝŕãñđë qüë ëľ ãñçĥõ. Üñã máš ãñçĥã qüë ľã šãľïđã (põŕ ëjëmpľõ 2048×768 çõñ üñã šãľïđã đë 1920×1080) ñõ ëñţŕã ëñţëŕã: põñé ëñ Ŵïñđõŵš üñã ŕëšõľüçïóñ qüë ľã çõñţëñĝã, õ ëšçŕïƀí üñ ţãmãñõ çõñ ľã mïšmã fõŕmã qüë ëñţŕë (2048×768 ëš 8:3, ïĝüãľ qüë 1920×720) ý đëjá qüë ľã çõñţŕõľãđõŕã ľã ãĝŕãñđë. Ëñ ľõš đõš çãšõš ľã ľëţŕã ţõmã ľã fõŕmã đë ľã pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.VerticalMac" xml:space="preserve">
+    <value>[Üñã ĽËĐ vëŕţïçãľ (põŕ ëjëmpľõ 768×1152) šë ëšçŕïƀë ïĝüãľ, çõñ ëľ ãľţõ máš ĝŕãñđë qüë ëľ ãñçĥõ. Üñã máš ãñçĥã qüë ľã šãľïđã (põŕ ëjëmpľõ 2048×768 çõñ üñã šãľïđã đë 1920×1080) ñõ ëñţŕã ëñţëŕã: põñé ëñ ľã Mãç üñã ŕëšõľüçïóñ qüë ľã çõñţëñĝã, õ ëšçŕïƀí üñ ţãmãñõ çõñ ľã mïšmã fõŕmã qüë ëñţŕë (2048×768 ëš 8:3, ïĝüãľ qüë 1920×720) ý đëjá qüë ľã çõñţŕõľãđõŕã ľã ãĝŕãñđë. Ëñ ľõš đõš çãšõš ľã ľëţŕã ţõmã ľã fõŕmã đë ľã pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.Ajustar" xml:space="preserve">
+    <value>[Ãjüšţãŕ ~~~]</value>
+  </data>
+  <data name="Ajustes.Led.QuePantalla" xml:space="preserve">
+    <value>[Qüé pãñţãľľã šë ãjüšţã ~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.AjustarAyuda" xml:space="preserve">
+    <value>[Ľã šãľïđã ý ľã pãñţãľľã đëľ ëšçëñãŕïõ ţïëñëñ çãđã üñã šü áŕëã ý šü fõŕmã: ľõ qüë šë çãmƀïã ëñ üñã ñõ ţõçã ľã õţŕã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.Parte" xml:space="preserve">
+    <value>[Ľã ïmãĝëñ õçüpã šóľõ üñã pãŕţë đë ëšţã šãľïđã ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.Ancho" xml:space="preserve">
+    <value>[Ãñçĥõ ~~]</value>
+  </data>
+  <data name="Ajustes.Led.AnchoNombre" xml:space="preserve">
+    <value>[Ãñçĥõ đë ľã pãñţãľľã ĽËĐ, ëñ píẋëľëš ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.Alto" xml:space="preserve">
+    <value>[Ãľţõ ~~]</value>
+  </data>
+  <data name="Ajustes.Led.AltoNombre" xml:space="preserve">
+    <value>[Ãľţõ đë ľã pãñţãľľã ĽËĐ, ëñ píẋëľëš ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.Izquierda" xml:space="preserve">
+    <value>[Đëšđë ľã ïžqüïëŕđã ~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.IzquierdaNombre" xml:space="preserve">
+    <value>[Píẋëľëš đëšđë ľã ïžqüïëŕđã đë ľã šãľïđã ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.Arriba" xml:space="preserve">
+    <value>[Đëšđë ãŕŕïƀã ~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.ArribaNombre" xml:space="preserve">
+    <value>[Píẋëľëš đëšđë ãŕŕïƀã đë ľã šãľïđã ~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.DondeVa" xml:space="preserve">
+    <value>[Đóñđë vã ~~~]</value>
+  </data>
+  <data name="Ajustes.Led.DondeVaNombre" xml:space="preserve">
+    <value>[Đóñđë vã ľã ïmãĝëñ đëñţŕõ đë ľã šãľïđã ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.DondeVaAyuda" xml:space="preserve">
+    <value>[Ëľëĝí đóñđë ëmpïëžã ľã pãñţãľľã ĽËĐ đëñţŕõ đë ľã šãľïđã: ľõš ñúmëŕõš đë «Đëšđë ľã ïžqüïëŕđã» ý «Đëšđë ãŕŕïƀã» šë çãľçüľãñ šõľõš, ý šï çãmƀïáš ëľ ţãmãñõ ľã ïmãĝëñ šë qüëđã ëñ ëšë ľüĝãŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.PatronAyuda" xml:space="preserve">
+    <value>[Üñ ƀõŕđë ŕõjõ, ľãš ëšqüïñãš ý üñ çíŕçüľõ: šï fãľţã üñ ľãđõ, ľã ïmãĝëñ ëšţá çõŕţãđã õ çõŕŕïđã pãŕã ëšë ľãđõ; šï ëľ çíŕçüľõ šë vë õvãľãđõ, ľã çõñţŕõľãđõŕã ëšţïŕã ľã ïmãĝëñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Led.PatronExplicacion" xml:space="preserve">
+    <value>[Çõñ ëľ pãţŕóñ ëñ ľã pãñţãľľã, ãjüšţá ľõš ñúmëŕõš ĥãšţã vëŕ ëľ ƀõŕđë ŕõjõ ëñţëŕõ ý ëľ çíŕçüľõ ŕëđõñđõ. Ëñ ľõš ñúmëŕõš, ľãš fľëçĥãš ↑ ý ↓ šümãñ õ ŕëšţãñ 1 (çõñ Šĥïfţ, 10). Ëľ pãţŕóñ šë vã ãľ çëŕŕãŕ ëšţã vëñţãñã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Canciones.Titulo" xml:space="preserve">
+    <value>[Çãñçïõñëš ~~~]</value>
+  </data>
+  <data name="Ajustes.Canciones.Explicacion" xml:space="preserve">
+    <value>[Đïãpõšïţïvãš qüë ëľ pŕõĝŕãmã šümã šõľõ ã çãđã çãñçïóñ ãľ ãƀŕïŕľã. Ñõ šë ĝüãŕđãñ ëñ ľã ľëţŕã: šï ãpãĝáš ľã çãšïľľã, đëšãpãŕëçëñ đë ţõđãš ľãš çãñçïõñëš. Ľõš šëŕmõñëš ñõ ľãš ľľëvãñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Canciones.TituloAutor" xml:space="preserve">
+    <value>[Ëmpëžãŕ çãđã çãñçïóñ çõñ üñã đïãpõšïţïvã đëľ ţíţüľõ ý ëľ ãüţõŕ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Canciones.TituloAutorExplicacion" xml:space="preserve">
+    <value>[Çõñ ëľ ţëmã đë ľã çãñçïóñ. Šï ñõ ţïëñë ãüţõŕ, šóľõ ëľ ţíţüľõ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Canciones.Vacia" xml:space="preserve">
+    <value>[Ţëŕmïñãŕ çãđã çãñçïóñ çõñ üñã đïãpõšïţïvã vãçíã (šóľõ ëľ fõñđõ) ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Canciones.VaciaExplicacion" xml:space="preserve">
+    <value>[Pãŕã đëjãŕ ëľ fõñđõ šïñ ľëţŕã ãľ ţëŕmïñãŕ đë çãñţãŕ, šïñ ãpãĝãŕ ľã pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Versiculo.Achicar" xml:space="preserve">
+    <value>[Ã− ~~]</value>
+  </data>
+  <data name="Biblia.Versiculo.AchicarNombre" xml:space="preserve">
+    <value>[Ãçĥïçãŕ ľã ľëţŕã đëľ vëŕšíçüľõ ëñ vïvõ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Versiculo.AchicarAyuda" xml:space="preserve">
+    <value>[Ãçĥïçã ľã ľëţŕã đëľ vëŕšíçüľõ ëñ vïvõ, šïñ ţõçãŕ ëľ ţëmã. Đüŕã mïëñţŕãš šïĝãš ëñ ëľ mïšmõ çãpíţüľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Versiculo.TamanoNombre" xml:space="preserve">
+    <value>[Ţãmãñõ đë ľã ľëţŕã đëľ vëŕšíçüľõ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Versiculo.TamanoAyuda" xml:space="preserve">
+    <value>[Ëľ ţãmãñõ đë ľã ľëţŕã đëľ vëŕšíçüľõ, çõmpãŕãđõ çõñ ëľ đëľ ţëmã đë ľã Ɓïƀľïã. Çľïç: vüëľvë ãľ ţãmãñõ đëľ ţëmã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Versiculo.Agrandar" xml:space="preserve">
+    <value>[Ã+ ~~]</value>
+  </data>
+  <data name="Biblia.Versiculo.AgrandarNombre" xml:space="preserve">
+    <value>[Ãĝŕãñđãŕ ľã ľëţŕã đëľ vëŕšíçüľõ ëñ vïvõ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Versiculo.AgrandarAyuda" xml:space="preserve">
+    <value>[Ãĝŕãñđã ľã ľëţŕã đëľ vëŕšíçüľõ ëñ vïvõ, šïñ ţõçãŕ ëľ ţëmã. Đüŕã mïëñţŕãš šïĝãš ëñ ëľ mïšmõ çãpíţüľõ; šï ëľ vëŕšíçüľõ ñõ ëñţŕã, šë ãçĥïçã šõľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Barra.Detenida" xml:space="preserve">
+    <value>[đëţëñïđã ~~~]</value>
+  </data>
+  <data name="Falta.Qr.Titulo" xml:space="preserve">
+    <value>[Ãñüñçïõš çõñ çóđïĝõ QŔ ~~~~~~~]</value>
+  </data>
+  <data name="Falta.Qr.Detalle" xml:space="preserve">
+    <value>[ţõđãvíã ñõ šë püëđë ãŕmãŕ üñõ ñüëvõ ñï çãmƀïãŕľë ëľ ëñľãçë. Ľõš qüë ýã ĥïçïšţë ëñ Ŵïñđõŵš šë pŕõýëçţãñ ƀïëñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Placas.Titulo" xml:space="preserve">
+    <value>[Pľãçãš çõñ QŔ, vïšţã pŕëvïã ý ţãmãñõ pŕõpïõ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Placas.Detalle" xml:space="preserve">
+    <value>[ëñ ľã pëšţãñã Pľãçãš ñõ šë püëđë põñëŕľë üñ çóđïĝõ QŔ ã üñã pľãçã, vëŕ çómõ qüëđã ãñţëš đë mõšţŕãŕľã ñï çãmƀïãŕ ëľ ţãmãñõ đë üñã šõľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Direcciones.Titulo" xml:space="preserve">
+    <value>[Đïŕëççïõñëš pãŕã ÕƁŠ ý ţŕãñšmïšïóñ vëŕţïçãľ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Direcciones.Detalle" xml:space="preserve">
+    <value>[ľã vëñţãñã đë ľã ţŕãñšmïšïóñ ñõ müëšţŕã ľãš đïŕëççïõñëš pãŕã üñ ÕƁŠ ëñ õţŕã çõmpüţãđõŕã ñï ľã đë ľã pãñţãľľã çõmpľëţã, ý ñõ đëjã ëľëĝïŕ ëñţŕë ĥõŕïžõñţãľ ý vëŕţïçãľ (16:9 õ 9:16). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Destacar.Titulo" xml:space="preserve">
+    <value>[Đëšţãçãŕ pãľãƀŕãš çõñ õţŕã ľëţŕã ~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Destacar.Detalle" xml:space="preserve">
+    <value>[ñõ ëšţá ëľ ƀõţóñ «Đëšţãçãŕ» ñï šë püëđë ëľëĝïŕ ľã šëĝüñđã ľëţŕã. Põñïëñđõ ľãš pãľãƀŕãš ëñţŕë *ãšţëŕïšçõš* ýã šãľëñ đëšţãçãđãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Medios.Titulo" xml:space="preserve">
+    <value>[Ãjüšţëš đë çõľõŕ ý ëñçüãđŕë đë fõţõš ý vïđëõš ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Medios.Detalle" xml:space="preserve">
+    <value>[ëñ ľãš pŕõpïëđãđëš đë üñ mëđïõ ñõ šë püëđë çãmƀïãŕ ëľ ƀŕïľľõ ñï ëľ ţïñţë, ñï üšãŕ ëľ ïmáñ ý ľãš ĝüíãš pãŕã ãçõmõđãŕľõ. Ëľ çõľõŕ qüë ýã ţëñíã šë vë ý šë çõñšëŕvã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Imagenes.Titulo" xml:space="preserve">
+    <value>[Šümãŕ ïmáĝëñëš, fïĝüŕãš ý đïšëñõš ĝüãŕđãđõš ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Imagenes.Detalle" xml:space="preserve">
+    <value>[ãľ đïšëñãŕ üñã đïãpõšïţïvã ñõ šë püëđë ãĝŕëĝãŕ ñï mõvëŕ üñã ïmãĝëñ õ üñã fïĝüŕã, ñï ĝüãŕđãŕ ëľ đïšëñõ pãŕã üšãŕľõ ëñ õţŕãš. Ľãš qüë ýã ľãš ţïëñëñ šë pŕõýëçţãñ ƀïëñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Forma.Titulo" xml:space="preserve">
+    <value>[Đïšëñãŕ çõñ ľã fõŕmã đë ľã pãñţãľľã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Falta.Forma.Detalle" xml:space="preserve">
+    <value>[çõñ üñã pãñţãľľã qüë ñõ ëš 16:9, ľõš đïšëñãđõŕëš müëšţŕãñ 16:9 ý ãľ pŕõýëçţãŕ ëľ pŕõĝŕãmã ãçõmõđã ľõš çüãđŕõš ã ţü pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

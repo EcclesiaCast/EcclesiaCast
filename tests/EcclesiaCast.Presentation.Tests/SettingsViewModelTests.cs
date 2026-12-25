@@ -37,6 +37,7 @@ public sealed class SettingsViewModelTests : IDisposable
         Assert.Equal("Actualizaciones", settings.UpdatesTitle);
         Assert.Contains("salida de audio de Windows", settings.SoundText);
         Assert.EndsWith("Los videos de YouTube siguen solos la salida de Windows.", settings.SoundText);
+        Assert.Contains("poné en Windows una resolución", settings.LedVerticalText);
         // The hidden switch of «Seguir la canción» is off in a new library.
         Assert.False(settings.ShowFollowSong);
     }
@@ -52,6 +53,8 @@ public sealed class SettingsViewModelTests : IDisposable
         Assert.Contains("salida de audio de la Mac", settings.SoundText);
         Assert.DoesNotContain("Windows", settings.SoundText);
         Assert.DoesNotContain("YouTube", settings.SoundText);
+        Assert.Contains("poné en la Mac una resolución", settings.LedVerticalText);
+        Assert.DoesNotContain("Windows", settings.LedVerticalText);
     }
 
     [Theory]

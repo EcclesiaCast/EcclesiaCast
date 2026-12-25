@@ -19,22 +19,12 @@ internal static class MacPending
         // escenario)…» y su ayuda no nombra OBS. Sale de acá cuando la transmisión se vea.
         "Multivista (público, escenario y OBS)…",
 
-        // 1.7.0, para la tanda 28x (docs/plan-mac.md): la ventana del anuncio con QR y sus puertas.
+        // 1.7.0, para la tanda 28y (docs/plan-mac.md): la ventana del anuncio con QR y sus puertas.
         "Nuevo anuncio con QR…",
         "Nuevo anuncio con QR",
         "Nuevo anuncio con QR: un título, un texto corto y un código QR grande",
         "Anuncio con QR",
         "➕ QR",
-
-        // 1.7.0: A− y A+ del versículo en vivo.
-        "A−",
-        "A+",
-        "Achicar la letra del versículo en vivo",
-        "Achica la letra del versículo en vivo, sin tocar el tema.",
-        "Tamaño de la letra del versículo",
-        "El tamaño de la letra del versículo, comparado con el del tema de la Biblia.",
-        "Agrandar la letra del versículo en vivo",
-        "Agranda la letra del versículo en vivo, sin tocar el tema.",
 
         // 1.7.0: lo que suma la pestaña Placas (el QR, la vista previa y el tamaño de esa placa).
         "Opcional: uno de tus logos, o una imagen, un GIF o un video corto de la computadora (el video va en bucle y sin sonido). Con QR",
@@ -57,26 +47,6 @@ internal static class MacPending
             "Cada párrafo es una diapositiva: separá las diapositivas con una línea en blanco.",
             "Destacar",
             "Pone las palabras elegidas entre asteriscos, para proyectarlas con la segunda letra del tema (Ctrl+B).",
-        ],
-        // Pantallas → «Pantalla LED», and the page «Canciones».
-        ["SettingsWindow"] =
-        [
-            "Pantalla LED",
-            "Las controladoras de pantallas LED reciben 1920×1080",
-            "Una LED vertical (por ejemplo 768×1152) se escribe igual",
-            "Ajustar",
-            "La salida y la pantalla del escenario tienen cada una su área y su forma",
-            "La imagen ocupa sólo una parte de esta salida",
-            "Ancho", "Alto", "Desde la izquierda", "Desde arriba", "Dónde va",
-            "Elegí dónde empieza la pantalla LED dentro de la salida",
-            "Un borde rojo, las esquinas y un círculo",
-            "Con el patrón en la pantalla, ajustá los números",
-            "Canciones",
-            "Diapositivas que el programa suma solo a cada canción al abrirla.",
-            "Empezar cada canción con una diapositiva del título y el autor",
-            "Con el tema de la canción. Si no tiene autor, sólo el título.",
-            "Terminar cada canción con una diapositiva vacía (sólo el fondo)",
-            "Para dejar el fondo sin letra al terminar de cantar",
         ],
     };
 

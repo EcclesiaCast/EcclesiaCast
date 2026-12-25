@@ -30,6 +30,10 @@
     </UserControl.Resources>
 
     <UserControl.Styles>
+        <!-- The verse is not at the theme's size: the box between A− and A+ lights up. -->
+        <Style Selector="Button.versesize.changed">
+            <Setter Property="Foreground" Value="#F0B842"/>
+        </Style>
         <!-- Signs in one ink, as WPF draws them (guía 2.1, «Íconos sin color») -->
         <Style Selector="TextBlock.sign">
             <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
@@ -192,6 +196,25 @@
                                                IsEnabled="{Binding BibleSplitOn}"
                                                AutomationProperties.Name="Máximo de caracteres por diapositiva"
                                                ToolTip.Tip="Máximo de caracteres por diapositiva, de 50 a 500"/>
+                    </StackPanel>
+                    <!-- A− / A+: the live verse bigger or smaller, without touching the
+                         theme; it lasts while the verses come from the same chapter. -->
+                    <StackPanel Name="VerseSizeButtons" Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <Button Name="SmallerVerseButton" Content="{t:T Biblia.Versiculo.Achicar}" FontSize="11" Padding="7,3"
+                                Theme="{StaticResource DarkButton}" Command="{Binding SmallerVerseCommand}"
+                                AutomationProperties.Name="{t:T Biblia.Versiculo.AchicarNombre}"
+                                ToolTip.Tip="{t:T Biblia.Versiculo.AchicarAyuda}"/>
+                        <Button Name="VerseSizeButton" FontSize="11" Padding="6,3" Margin="2,0" MinWidth="50"
+                                HorizontalContentAlignment="Center"
+                                Classes="versesize" Classes.changed="{Binding IsVerseSizeChanged}"
+                                Theme="{StaticResource DarkButton}" Command="{Binding ResetVerseSizeCommand}"
+                                Content="{Binding VerseSizeLabel}"
+                                AutomationProperties.Name="{t:T Biblia.Versiculo.TamanoNombre}"
+                                ToolTip.Tip="{t:T Biblia.Versiculo.TamanoAyuda}"/>
+                        <Button Name="BiggerVerseButton" Content="{t:T Biblia.Versiculo.Agrandar}" FontSize="11" Padding="7,3"
+                                Theme="{StaticResource DarkButton}" Command="{Binding BiggerVerseCommand}"
+                                AutomationProperties.Name="{t:T Biblia.Versiculo.AgrandarNombre}"
+                                ToolTip.Tip="{t:T Biblia.Versiculo.AgrandarAyuda}"/>
                     </StackPanel>
                     <!-- El fondo propio de la Biblia, en el mismo lugar que el de las canciones
                          (también: clic derecho en un medio) -->

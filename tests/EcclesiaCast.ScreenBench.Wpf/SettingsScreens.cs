@@ -18,13 +18,16 @@ internal static class SettingsScreens
         yield return ("ajustes", () => Settings("ScreensPill"), 720);
         yield return ("ajustes-videos", () => Settings("VideosPill"), 720);
         yield return ("ajustes-contador", () => Settings("UpdatesPill"), 720);
+        // Tall enough for the whole of «Pantalla LED», under the two screens.
+        yield return ("ajustes-led", () => Settings("ScreensPill", 1040), 720);
+        yield return ("ajustes-canciones", () => Settings("SongsPill"), 720);
     }
 
-    private static FrameworkElement Settings(string pill)
+    private static FrameworkElement Settings(string pill, double height = 480 - 39)
     {
         var window = new SettingsWindow(new Host()) { DataContext = new Values() };
         ((RadioButton)window.FindName(pill)).IsChecked = true;
-        return LibraryScreens.Take(window, 480 - 39);
+        return LibraryScreens.Take(window, height);
     }
 
     private sealed class Host : ISettingsHost
@@ -67,6 +70,39 @@ internal static class SettingsScreens
         public DisplayOption SelectedStageDisplay { get => Displays[0]; set { } }
 
         public bool IsListeningAvailable => false;
+
+        public bool CanChooseAreaTarget => true;
+
+        public string[] OutputAreaTargets { get; } =
+            [Presentation.Strings.Textos.Area_LaSalidaDeLaLista, Presentation.Strings.Textos.Area_ElEscenario];
+
+        public int OutputAreaTarget { get; set; }
+
+        public bool IsOutputAreaAvailable => true;
+
+        public bool IsOutputAreaOn { get; set; } = true;
+
+        public int OutputAreaWidth { get; set; } = 1152;
+
+        public int OutputAreaHeight { get; set; } = 768;
+
+        public int OutputAreaX { get; set; }
+
+        public int OutputAreaY { get; set; }
+
+        public string[] OutputAreaAnchors { get; } = [Presentation.Strings.Textos.Area_Lugar_ArribaIzquierda];
+
+        public int OutputAreaAnchor { get; set; }
+
+        public string OutputAreaSummary => string.Format(Presentation.Strings.Textos.Area_Parte,
+            Presentation.Strings.Textos.Area_LaSalida, 1920, 1080, 1152, 768, "3:2",
+            Presentation.Strings.Textos.Area_Lugar_ArribaIzquierda.ToLowerInvariant());
+
+        public string TestPatternButtonText => Presentation.Strings.Textos.Area_MostrarPatron;
+
+        public bool SongTitleSlide { get; set; } = true;
+
+        public bool SongEndSlide { get; set; }
 
         public string[] NewVideoFitChoices { get; } = ["Ajustar con los bordes desenfocados (recomendado)", "Ajustar con color de fondo"];
 

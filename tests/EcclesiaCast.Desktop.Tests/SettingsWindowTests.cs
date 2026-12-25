@@ -38,6 +38,8 @@ public sealed class SettingsWindowTests
     [InlineData("VideosPill", "ajustes-videos")]
     [InlineData("UpdatesPill", "ajustes-contador")]
     [InlineData("ShortcutsPill", "ajustes-atajos")]
+    [InlineData("ScreensPill", "ajustes-led")]
+    [InlineData("SongsPill", "ajustes-canciones")]
     public void The_settings_are_drawn(string pill, string name)
     {
         using var program = new ProgramTests.TestProgram();
@@ -50,6 +52,18 @@ public sealed class SettingsWindowTests
             vm.NewVideoFitColor = "#1E3A5F";
         }
 
+        if (name == "ajustes-led")
+        {
+            vm.SelectedStageDisplay = vm.StageDisplays.First(d => d.Info.DeviceName != vm.SelectedDisplay!.Info.DeviceName);
+            vm.IsOutputAreaOn = true;
+            vm.OutputAreaWidth = 1152;
+            vm.OutputAreaHeight = 768;
+        }
+        else if (name == "ajustes-canciones")
+        {
+            vm.SongTitleSlide = true;
+        }
+
         var window = new Views.SettingsWindow(
             new SettingsViewModel(vm, program.Services.GetRequiredService<Presentation.Platform.IPlatformInfo>(),
                 program.Services.GetRequiredService<ISettingsStore>()),
@@ -58,7 +72,8 @@ public sealed class SettingsWindowTests
             program.Services.GetRequiredService<MenuDialogs>());
         Named<RadioButton>(window, pill).IsChecked = true;
 
-        ScreenBenchTests.DrawWindow(window, name, 480 - 39);
+        // Tall enough for the whole of «Pantalla LED», under the two screens.
+        ScreenBenchTests.DrawWindow(window, name, name == "ajustes-led" ? 1040 : 480 - 39);
         Assert.Null(settings.Window);
     }
 

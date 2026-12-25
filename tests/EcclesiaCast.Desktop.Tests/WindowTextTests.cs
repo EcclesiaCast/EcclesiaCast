@@ -23,8 +23,9 @@ public sealed class WindowTextTests
     [InlineData("SongImportWindow", "Abrir la carpeta en el Explorador")]
     // The line under the search box depends on the system: WebSongSearchViewModel.Hint.
     [InlineData("WebSongSearchWindow", "una frase de la letra o el número de un himno y apretá Enter")]
-    // The texts of the sound and of the keys name the system: SettingsViewModel.
-    [InlineData("SettingsWindow", "Si no suena nada después de cambiar", "Dale una tecla a lo que usás seguido")]
+    // The texts of the sound, of the keys and of a vertical LED name the system: SettingsViewModel.
+    [InlineData("SettingsWindow", "Si no suena nada después de cambiar", "Dale una tecla a lo que usás seguido",
+        "Una LED vertical")]
     // The note of the network names the system: RemoteControlViewModel.NetworkNote.
     [InlineData("RemoteControlWindow", "La primera vez, Windows puede preguntar")]
     // The Mac has no preview inside the window (WebView2), so neither «Ver cómo queda»
