@@ -860,7 +860,7 @@ búsqueda y la elección (`Core/Updates`) sirven igual. Cambia el final:
 | Salida «En una ventana» (Discord, una sola pantalla) | Hecha en la tanda 28p, sin probar en una Mac real | Nada distinto |
 | YouTube | Sólo descargado | Pegar el link y «Descargar para uso local» funcionan igual; «Reproducir directo» y el botón ▶ YouTube (buscar e iniciar sesión) no aparecen |
 | yt-dlp y deno | Se bajan solos, en su versión de Mac | Nada distinto |
-| ffmpeg (GIF animados, copias livianas) | Se usa si la Mac lo tiene (Homebrew); el programa no lo instala, igual que en Windows | Si no está: el GIF queda fijo y se explica |
+| ffmpeg (GIF animados, copias livianas, YouTube a 1080p) | Se usa si la Mac lo tiene (Homebrew); el programa no lo instala. En Windows, desde la 1.7.0, lo baja «Activar 1080p» | Si no está: el GIF queda fijo y se explica; YouTube no baja a 1080p |
 | Buscador de letras | Búsqueda simple y LRCLIB | La búsqueda «por una frase» no aparece |
 | Teclas multimedia y Spotify | Todavía no | La pestaña no aparece |
 | Seguir la canción | Todavía no | No aparece |
@@ -2728,3 +2728,81 @@ de título oscura, cuánto se quedan los cartelitos de ayuda, la instalación re
   puede ser la del escenario.
 - **Distinto de WPF, sin tocar:** el menú de la cuenta regresiva de WPF pone ▶ sobre los videos.
 - La lista para probar a mano está en `docs/pruebas-windows-avalonia.md`.
+
+## 22. Lo que Windows tiene de la 1.7.0 y la interfaz nueva no (tanda 28w, 24/12/2026)
+
+La rama `claude/mac-batch-28w-merge-1-7-0-2e7a87` unió la 1.7.0-prueba.7 y YouTube a 1080p. La lógica
+está toda en `Core` y `Presentation`, así que lo que sigue son **pantallas y controles**: casi siempre
+alcanza con enlazar propiedades y comandos que ya existen. Está ordenado por lo que importa en un
+culto. Al portar cada punto se sacan sus textos de `MacPending.cs`. Tamaño: C chico, M mediano, G grande.
+
+**Ya se dibuja en la interfaz nueva (28w)**, aunque se haya armado en Windows: fondo propio por
+diapositiva (también se elige, con el botón derecho en la tarjeta), imágenes y figuras con sombra y
+borde, cuadros con QR, «Destacar», brillo y tinte del medio, la forma de cada salida (pantalla, LIVE,
+PREVIEW, tarjetas, escenario y multivista), el área de la pantalla LED y el patrón de prueba, el texto
+rápido junto a la placa y la transmisión vertical. Al guardar, los editores no borran nada de eso.
+
+1. **Ajustes → Pantallas → «Pantalla LED»** (M). Sin esto, una LED sólo se configura abriendo la de
+   siempre. Falta la sección entera: a qué salida se aplica, la casilla, ancho, alto, desde dónde,
+   «Dónde va», el resumen y el botón del patrón (que se apaga al cerrar Ajustes); en los números, ↑ y ↓
+   de a 1 y con Shift de a 10, y Enter toma el valor.
+   WPF: `Views/SettingsWindow.xaml(.cs)`. Común: `MainViewModel.OutputArea.cs`.
+2. **A− / A+ del versículo en vivo** (C). Tres botones en la barra de la Biblia, con el tamaño en
+   amarillo cuando cambió. WPF: `MainWindow.xaml` («SmallerVerseCommand»). Común:
+   `MainViewModel.VerseSize.cs`.
+3. **Ajustes → «Canciones»** (C). Las dos casillas: diapositiva del título y el autor al empezar, y
+   diapositiva vacía al terminar. Si están prendidas desde la de siempre, ya funcionan.
+   WPF: `Views/SettingsWindow.xaml` (`SongsPill`). Común: `SongTitleSlide`, `SongEndSlide`.
+4. **Anuncio con QR** (M). Falta la ventana (título, texto, QR guardados, vista del código) y sus
+   puertas: el menú, «➕ QR» y el botón de la lista vacía de Sermones, el formato «Anuncio con QR» del
+   diseñador (hoy avisa que todavía no está) y cambiar el enlace de un QR puesto. Los que ya existen se proyectan bien.
+   WPF: `Views/QrAnnouncementWindow.xaml(.cs)`, `Services/QrAnnouncementDialogService.cs`,
+   `MainWindow.xaml`, `Views/SongDesignerWindow.xaml.cs` (`ChangeQr`). Común: `IQrAnnouncementDialog`.
+5. **Pestaña Placas** (M). Vista previa con la forma de la salida, «Tamaño» de esa placa sola, imagen y
+   QR que se excluyen (se apaga el campo que no va, con la explicación), un solo scroll para todo y ✏ que
+   lleva arriba. El tamaño guardado ya se respeta al proyectar.
+   WPF: `MainWindow.xaml` (`PlatesScroll`). Común: `MainViewModel.NamePlates.cs`. Avalonia:
+   `Controls/PlatesTab.axaml`.
+6. **Salida para OBS o vMix** (M). Direcciones para OBS en otra PC (por nombre y por IP, con el aviso
+   del firewall), «La pantalla completa» (`/salida/pantalla`), «¿Dónde está el OBS?» para copiar las
+   capas, y «Forma de la transmisión» (16:9 o 9:16) con el tamaño que hay que poner en OBS; la ventana
+   en dos columnas. Las páginas ya responden y la forma guardada ya se respeta: falta dónde verlas y
+   elegirla. WPF: `Views/BroadcastWindow.xaml(.cs)`. Común: `BroadcastShapeSettings`,
+   `Remote/ScreenPage.cs`, `Remote/ScreenStream.cs`.
+7. **«Destacar» para escribir y elegir la letra** (M). En el editor de la canción, el botón y Ctrl+B
+   (⌘B en Mac) y la ayuda que nombra los asteriscos; en Temas, «Letra para destacar», su color y «Mismo
+   color»; en el diseñador, la letra de esa diapositiva. A mano, los asteriscos ya funcionan.
+   WPF: `Views/SongEditorWindow.xaml(.cs)`, `Views/ThemeManagerWindow.xaml(.cs)`,
+   `Views/SongDesignerWindow.xaml(.cs)` (`EmphasisFontCombo`). Común: `EmphasisText.Toggle`,
+   `ThemeManagerViewModel`.
+8. **Propiedades del medio** (M). «Color» (brillo, tinte, «Sin color» y cuánto suma la pestaña), «Al
+   borde», el imán al arrastrar con sus guías, la vista con la forma de la salida y sus dos veladuras,
+   «▶ Reproducir» sin sonido, y decimales en la posición. En las tarjetas de Medios falta además la
+   veladura del color propio. Al guardar se conserva el color que tenía.
+   WPF: `Views/MediaInspectorWindow.xaml(.cs)`, `Controls/FramedMediaPreview.cs`. Común: `FramingSnap`,
+   `BrightnessVeil`.
+9. **Imágenes, figuras y diseños guardados en el diseñador** (G). «🖼 Imagen…», «◼ Figura ▾», la sección
+   «Elemento» (color, opacidad, esquinas, grosor, detrás de la letra, repetir en todas, tarjeta, sombra,
+   borde), mover y agrandar en el lienzo, «💾 Guardar como diseño…» y «Mis diseños ▾».
+   WPF: `Views/SongDesignerWindow.Elements.cs`, `.xaml(.cs)`. Común: `SlideImages`,
+   `OwnSlideLayoutSettings` (ya se carga al abrir).
+10. **Diseñar en la forma de la pantalla** (G). Con una pantalla que no es 16:9: la pregunta «Forma del
+    diseño», la barra para cambiarla, y el lienzo, las miniaturas y las cajas en esa forma, en el
+    diseñador, «Diseño del sermón», Temas, el editor de placas y la galería de diseños. Hoy esos editores
+    muestran 16:9 y la salida acomoda las cajas. WPF: `Services/DesignShapes.cs`,
+    `Services/SongDesignerService.cs`, `Services/ThemeManagerDialogService.cs`,
+    `Controls/DesignShapeBar.cs`, `Views/{SongDesigner,SermonDesign,ThemeManager,NamePlateDesigner,LookGallery}Window`.
+    Avalonia: `SlideView.CanvasSource` ya existe; a `SlideThumbnail` le falta `CanvasShape`.
+11. **Cuenta regresiva «detenida»** (C). El aviso al lado del reloj cuando la cuenta no corre porque no
+    está en vivo. WPF: `MainWindow.xaml`. Común: `IsCountdownHeld`, `CountdownPlaceText`.
+
+**Distinto a propósito:** Avalonia separa las letras de todo un párrafo por igual. Si en una Mac la
+letra de «Destacar» no tiene negrita propia y se simula, usa la separación de la letra principal; se
+mide y se dibuja igual, así que nada se corta.
+
+**Para la 28x:** «Qué falta en Mac» (`MissingOnMac.cs` y `sitio/mac.html`) todavía no nombra estos
+puntos. Los que no se porten antes de la beta hay que sumarlos ahí.
+
+**Quedó igual que en la prueba.7, por corregir en las dos líneas:** en el diseñador de WPF, «Aplicar a
+todas» copia también el fondo propio de esa diapositiva a las demás, o se los saca
+(`Views/SongDesignerWindow.xaml.cs`, `ApplyToAll`). En la interfaz nueva cada una conserva el suyo.
