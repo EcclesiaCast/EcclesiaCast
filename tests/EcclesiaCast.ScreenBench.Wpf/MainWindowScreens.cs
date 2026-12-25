@@ -350,7 +350,30 @@ internal static class MainWindowScreens
     /// into view.
     /// </summary>
     private static FrameworkElement Slides(Action<MainViewModel>? set = null, bool songs = true) =>
-        Block("SlidesPanel", SlidesHeight, set: null, songs, before: set);
+        Block("SlidesPanel", SlidesHeight, set: null, songs, before: set, laidOut: PlaceBibleTools);
+
+    /// <summary>
+    /// The Bible's tools beside the title or under it, by the program's own rule.
+    /// MainWindow.PlaceBibleGridTools leaves at once in a window that is never
+    /// shown (its IsVisible is false), so without this the picture has them
+    /// always beside the title, over it, as the program never does.
+    /// </summary>
+    private static void PlaceBibleTools(MainWindow window)
+    {
+        var tools = (WrapPanel)window.FindName("BibleGridTools");
+        if (tools.Visibility != Visibility.Visible)
+            return;
+
+        var wanted = tools.Children.OfType<FrameworkElement>().Sum(child =>
+        {
+            child.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            return child.DesiredSize.Width;
+        });
+        var header = (FrameworkElement)window.FindName("GridHeader");
+        var below = MainLayout.BibleToolsGoBelowTitle(header.ActualWidth, wanted);
+        DockPanel.SetDock(tools, below ? Dock.Bottom : Dock.Right);
+        tools.Margin = new Thickness(0, below ? 6 : 0, 0, 0);
+    }
 
     /// <summary>The width of the left column and the heights the two blocks are drawn at (the same in Avalonia).</summary>
     private const double LeftWidth = 270;
