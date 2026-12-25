@@ -185,7 +185,9 @@ public sealed class FramedMediaPreview : Grid
         silent.Muted = true;
         silent.EndBehavior = VideoEndBehavior.Loop;
         _video.Show(silent);
-        _video.SetBlur(Blur);
+        // In the proportion of this preview, as the still below it: the whole
+        // amount on a small picture looks far blurrier than on the output.
+        _video.SetBlur(Blur * (ScreenWidth / CanvasWidth));
     }
 
     public MediaItem? Media
@@ -361,9 +363,9 @@ public sealed class FramedMediaPreview : Grid
 
     private void ApplyBlur()
     {
-        // The output's radius is in pixels of a 1920-wide screen; the same
+        // The output's radius is in pixels of its canvas; the same
         // proportion is kept at whatever size this preview has.
-        var radius = Math.Clamp(Blur, 0, 100) * 0.6 * (ScreenWidth / 1920);
+        var radius = Math.Clamp(Blur, 0, 100) * 0.6 * (ScreenWidth / CanvasWidth);
 
         // Through the framing, which knows how much it scales the picture.
         MediaFraming.SetBlur(_picture, radius < 0.3 ? 0 : radius);
