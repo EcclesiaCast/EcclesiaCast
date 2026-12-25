@@ -6,6 +6,7 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Threading;
 using EcclesiaCast.Desktop.Services;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
@@ -92,6 +93,8 @@ public sealed class BroadcastView : Panel
     {
         base.OnAttachedToVisualTree(e);
         _attached = true;
+        BroadcastShapeSettings.Changed -= OnShapeChanged;
+        BroadcastShapeSettings.Changed += OnShapeChanged;
         Go();
     }
 
@@ -99,8 +102,21 @@ public sealed class BroadcastView : Panel
     {
         base.OnDetachedFromVisualTree(e);
         _attached = false;
+        BroadcastShapeSettings.Changed -= OnShapeChanged;
         Drop();
     }
+
+    /// <summary>The shape of the stream: a vertical one is laid out 540×960, in a browser made again at that size.</summary>
+    private void OnShapeChanged(object? sender, EventArgs e)
+    {
+        if (_browser is null || _madeVertical == BroadcastShapeSettings.IsVertical)
+            return;
+
+        Drop();
+        Go();
+    }
+
+    private bool _madeVertical;
 
     private void Go()
     {
@@ -128,7 +144,9 @@ public sealed class BroadcastView : Panel
         try
         {
             var window = TopLevel.GetTopLevel(this)?.TryGetPlatformHandle()?.Handle ?? 0;
-            var browser = await Factory!.CreateAsync(window, PageWidth, PageHeight);
+            var vertical = _madeVertical = BroadcastShapeSettings.IsVertical;
+            var browser = await Factory!.CreateAsync(window,
+                vertical ? PageHeight : PageWidth, vertical ? PageWidth : PageHeight);
             if (!_attached)
             {
                 browser.Dispose();
@@ -141,6 +159,8 @@ public sealed class BroadcastView : Panel
             browser.FrameReady += OnFrame;
             browser.Failed += OnFailed;
             Show(browser);
+            // Changed while it was being made.
+            OnShapeChanged(this, EventArgs.Empty);
         }
         catch (Exception ex)
         {
@@ -151,6 +171,8 @@ public sealed class BroadcastView : Panel
         finally
         {
             _starting = null;
+            if (_attached && !_failed && _browser is null)
+                Go();
         }
     }
 

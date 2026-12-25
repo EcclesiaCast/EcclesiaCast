@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Presentation.Services;
@@ -14,6 +15,9 @@ namespace EcclesiaCast.Desktop.Controls;
 /// card with who is speaking and, if it has one, a picture beside it. How it
 /// looks, where it sits and how it comes and goes all come from its style
 /// (<see cref="NamePlateStyle"/>). With the «aviso al pie» on, it sits above it.
+/// It never lies over the words: while it is up the slide's text is hidden,
+/// except the quick text (<see cref="QuickTextBesidePlate"/>), which stays in
+/// the space above the card.
 /// The picture may be a short video, played over and over without sound (WPF
 /// plays it with a <c>MediaElement</c>; here it is <see cref="Controls.PlateVideo"/>).
 /// </summary>
@@ -77,10 +81,11 @@ public partial class SlideView
             if (!art)
                 ShowPlateMedia(plate, style);
             PlaceNamePlate();
-            CoverWords(true, Math.Min(200, style.EnterMs));
+            CoverWords(QuickTextBesidePlate.HiddenByPlate(Slide), Math.Min(200, style.EnterMs));
 
             var wasHidden = !NamePlateLayer.IsVisible;
             NamePlateLayer.IsVisible = true;
+            MakeRoomForPlate();
             if (AnimateTransitions && wasHidden && style.EnterMs > 0)
                 AnimatePlateIn(style);
             else if (wasHidden || restyled)
@@ -99,9 +104,58 @@ public partial class SlideView
         StopPlateMedia();
         NamePlateArtHost.Child = null;
         CoverWords(false, (int)MessageFade.TotalMilliseconds);
+        MakeRoomForPlate();
     }
 
     private bool _wordsCovered;
+
+    /// <summary>
+    /// The top edge of the card while it is on the screen (leaving too), on the
+    /// 1920×1080 of the designs; NaN without one. Measured without the movement
+    /// of its way in or out, so the words do not jump with it. The style's size
+    /// is drawn from the bottom edge (<see cref="ShowPlateArt"/>).
+    /// </summary>
+    private double PlateTop
+    {
+        get
+        {
+            if (!NamePlateLayer.IsVisible || NamePlateLayer.DesiredSize.Height <= 0)
+                return double.NaN;
+
+            var margin = NamePlateLayer.Margin.Bottom;
+            var card = (NamePlateLayer.DesiredSize.Height - margin) * NamePlateSize.ScaleY;
+            return (CanvasHeight - margin - card) / _canvas.ScaleY;
+        }
+    }
+
+    private bool _plateRoomPending;
+
+    /// <summary>
+    /// The quick text moves up above the card, or back down once it has gone.
+    /// Done once the card has its size, after layout.
+    /// </summary>
+    private void MakeRoomForPlate()
+    {
+        if (Slide?.BesideNamePlate != true || _plateRoomPending)
+            return;
+
+        _plateRoomPending = true;
+        Dispatcher.UIThread.Post(() =>
+        {
+            _plateRoomPending = false;
+            RenderText();
+        }, DispatcherPriority.Loaded);
+    }
+
+    /// <summary>
+    /// A slide that arrives with the card up (or still on its way out): the
+    /// quick text shows beside it, anything else is hidden until it has gone.
+    /// </summary>
+    private void CoverWordsForSlide()
+    {
+        if (NamePlate is { IsEmpty: false } || NamePlateLayer.IsVisible)
+            CoverWords(QuickTextBesidePlate.HiddenByPlate(Slide), (int)MessageFade.TotalMilliseconds);
+    }
 
     /// <summary>Takes the slide's words off while a plate is up, and gives them back after it.</summary>
     private void CoverWords(bool cover, int milliseconds)
@@ -135,9 +189,9 @@ public partial class SlideView
         // divided by the size, so a big plate wraps its words instead of running
         // off the screen; a drawn scale does not, so the room is given here.
         var side = style.Align == NamePlateAlign.Center ? 0 : style.MarginSide;
-        NamePlateLayer.MaxWidth = Math.Min(art ? 1920 : 1800, Math.Max(1, CanvasWidth - side) / scale);
+        NamePlateLayer.MaxWidth = Math.Min(art ? CanvasWidth : CanvasWidth - 120, Math.Max(1, CanvasWidth - side) / scale);
         NamePlateArtHost.IsVisible = art;
-        NamePlateArtHost.Child = art ? NamePlateArt.Build(plate, style) : null;
+        NamePlateArtHost.Child = art ? NamePlateArt.Build(plate, style, CanvasWidth) : null;
         NamePlateCard.IsVisible = !art;
         if (!art)
             return;
@@ -263,7 +317,7 @@ public partial class SlideView
     /// <summary>The blind widens from the left edge and goes once it has uncovered the card.</summary>
     private async Task OpenBlind(TimeSpan time)
     {
-        if (await Fades.Animate(this, PlateBlindProperty, 0, 2000, time, Fades.EaseIn))
+        if (await Fades.Animate(this, PlateBlindProperty, 0, Math.Max(2000, CanvasWidth), time, Fades.EaseIn))
             PlateBlind = -1;
     }
 
@@ -400,12 +454,14 @@ public partial class SlideView
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        FollowCanvas(true);
         WatchPlateVideo();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnDetachedFromVisualTree(e);
+        FollowCanvas(false);
         LeavePlateVideo();
     }
 
@@ -441,6 +497,7 @@ public partial class SlideView
                 if (NamePlateLayer.IsVisible)
                     PlaceNamePlate();
             };
+            NamePlateLayer.SizeChanged += (_, _) => MakeRoomForPlate();
         }
 
         var bottom = (double)_plateStyle.MarginBottom;
@@ -454,5 +511,6 @@ public partial class SlideView
             NamePlateAlign.Center => new Thickness(0, 0, 0, bottom),
             _ => new Thickness(side, 0, 0, bottom),
         };
+        MakeRoomForPlate();
     }
 }

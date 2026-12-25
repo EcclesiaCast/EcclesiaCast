@@ -18,7 +18,7 @@ namespace EcclesiaCast.Desktop.Views;
 /// a <see cref="ProjectedView"/> (which brings its own three players: the
 /// background video, its fill and the video logo) and, above it, the black
 /// shutter of «apagar la salida» and the way back with a single screen. The
-/// slide is laid out on 1920×1080 and scaled to the screen by the view.
+/// slide is laid out with the shape of the screen and scaled to it by the view.
 /// </summary>
 public sealed partial class OutputWindow : FullScreenWindow
 {
@@ -62,6 +62,8 @@ public sealed partial class OutputWindow : FullScreenWindow
         layers.Children.Add(_stage);
         layers.Children.Add(_shutter);
         layers.Children.Add(_wayBack);
+        if (!floating)
+            AddTestPattern(layers);
         Content = layers;
         if (floating)
             MakeFloating(layers);
@@ -121,6 +123,8 @@ public sealed partial class OutputWindow : FullScreenWindow
     }
 
     private readonly VideoReport _report;
+
+    protected override Avalonia.Layout.Layoutable? AreaContent => IsFloating ? null : _stage;
 
     /// <summary>The projected picture, with its players.</summary>
     public ProjectedView Projected { get; }

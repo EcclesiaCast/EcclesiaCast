@@ -8,6 +8,7 @@ using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Platform.Mac;
+using EcclesiaCast.Presentation.Services;
 using Serilog;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -38,6 +39,12 @@ public abstract class FullScreenWindow : Window
         Cursor = new Cursor(StandardCursorType.None);
         FontFamily = AvaloniaFontCatalog.Current.Resolve("Segoe UI");
 
+        // The area of an LED screen is in pixels: laid out again when it changes
+        // in «Ajustes», or when the window lands on a screen of another scale.
+        OutputAreaSettings.Changed += OnOutputAreaChanged;
+        ScalingChanged += OnOutputAreaChanged;
+        Closed += (_, _) => OutputAreaSettings.Changed -= OnOutputAreaChanged;
+
         // On Windows the plain «always on top» is enough. On a Mac Avalonia's
         // Topmost sets its own (lower) level, which would undo the native one.
         Topmost = !OperatingSystem.IsMacOS();
@@ -54,6 +61,7 @@ public abstract class FullScreenWindow : Window
     protected void ShowOnDisplay(DisplayInfo display)
     {
         Display = display;
+        ApplyOutputArea();
         var scale = display.Scale > 0 ? display.Scale : 1;
         Position = new PixelPoint(display.X, display.Y);
         Width = display.Width / scale;
@@ -86,6 +94,72 @@ public abstract class FullScreenWindow : Window
                     () => MacOutputWindowNative.Describe(NativeHandle(), "un segundo después"),
                     TimeSpan.FromSeconds(1));
         }
+    }
+
+    // ── Pantalla LED: el área de la salida donde va la imagen ────
+
+    /// <summary>What goes only in the area of the screen, when it has one; null leaves it alone (the floating window).</summary>
+    protected virtual Layoutable? AreaContent => null;
+
+    private OutputTestPattern? _pattern;
+
+    /// <summary>
+    /// The test pattern above everything in <paramref name="layers"/>, words
+    /// and shutter included, when «Ajustes» puts it on this screen.
+    /// </summary>
+    protected void AddTestPattern(Panel layers)
+    {
+        _pattern = new OutputTestPattern { IsVisible = false, IsHitTestVisible = false };
+        layers.Children.Add(_pattern);
+    }
+
+    /// <summary>For the tests.</summary>
+    internal OutputTestPattern? TestPattern => _pattern;
+
+    private void OnOutputAreaChanged(object? sender, EventArgs e) => ApplyOutputArea();
+
+    /// <summary>
+    /// An LED controller shows only a rectangle of what it gets (Ajustes →
+    /// Pantallas → «Pantalla LED»): the picture goes in that rectangle, at its
+    /// shape, and the rest stays black. Without an area it fills the screen, as
+    /// always. The output and the stage each have their own.
+    /// </summary>
+    private void ApplyOutputArea()
+    {
+        if (AreaContent is not { } content || Display is not { } display)
+            return;
+
+        var area = OutputAreaSettings.For(display);
+        PlaceInArea(content, area, display);
+        if (_pattern is not { } pattern)
+            return;
+
+        PlaceInArea(pattern, area, display);
+        pattern.PixelWidth = area?.Width ?? display.Width;
+        pattern.PixelHeight = area?.Height ?? display.Height;
+        pattern.IsVisible = OutputAreaSettings.ShowsTestPatternOn(display);
+    }
+
+    private void PlaceInArea(Layoutable content, OutputArea? saved, DisplayInfo display)
+    {
+        if (saved is not { } area)
+        {
+            content.ClearValue(HorizontalAlignmentProperty);
+            content.ClearValue(VerticalAlignmentProperty);
+            content.ClearValue(MarginProperty);
+            content.ClearValue(WidthProperty);
+            content.ClearValue(HeightProperty);
+            return;
+        }
+
+        // The area is in pixels of the output; Avalonia lays out in its own
+        // units. The screen's own scale until the window is on it.
+        var scale = IsVisible && RenderScaling > 0 ? RenderScaling : display.Scale > 0 ? display.Scale : 1;
+        content.HorizontalAlignment = HorizontalAlignment.Left;
+        content.VerticalAlignment = VerticalAlignment.Top;
+        content.Margin = new Thickness(area.X / scale, area.Y / scale, 0, 0);
+        content.Width = area.Width / scale;
+        content.Height = area.Height / scale;
     }
 
     private NativeWindowHandle NativeHandle() =>

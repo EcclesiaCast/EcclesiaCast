@@ -17,7 +17,7 @@ namespace EcclesiaCast.Desktop.Controls;
 /// under the words, the extra boxes of a slide). The numbers are WPF's and
 /// <c>ThumbnailTests</c> reads them from its source.
 /// </summary>
-internal static class ThumbnailDecor
+internal static partial class ThumbnailDecor
 {
     /// <summary>How thick the accent stroke of words of this size is.</summary>
     public static double StrokeOf(double fontSize) => Math.Clamp(fontSize * 0.11, 6, 18);
@@ -66,6 +66,22 @@ internal static class ThumbnailDecor
     /// </summary>
     public static Control Box(SlideTextBox box, string mainFont, TextCase textCase)
     {
+        if (box.Qr)
+        {
+            // As big as fits the box, in its middle.
+            var holder = new Grid { Width = Math.Max(20, box.Width), Height = Math.Max(20, box.Height) };
+            var side = Math.Max(20, Math.Min(box.Width, box.Height));
+            if (QrArt.Draw(box.Text, side) is { } code)
+            {
+                var framed = Framed(code, new Rectangle { Fill = Brushes.White }, side, side, box.Shadow, box.Border);
+                framed.HorizontalAlignment = HorizontalAlignment.Center;
+                framed.VerticalAlignment = VerticalAlignment.Center;
+                holder.Children.Add(framed);
+            }
+
+            return holder;
+        }
+
         var size = Math.Max(8, box.FontSize);
         var align = box.AlignH;
         var shown = SlideTextFit.ApplyCase(box.Text, box.Case ?? textCase) ?? string.Empty;
@@ -130,14 +146,17 @@ internal static class ThumbnailDecor
             words.Children.Add(Rule(barBrush, size, align));
 
         var fill = Brush(box.Fill);
-        return new Border
+        var width = Math.Max(20, box.Width);
+        var height = Math.Max(20, box.Height);
+        var card = new Border
         {
-            Width = Math.Max(20, box.Width),
-            Height = Math.Max(20, box.Height),
+            Width = width,
+            Height = height,
             Background = fill,
             Padding = fill is null ? new Thickness(0) : new Thickness(size * 0.5, 0, size * 0.5, 0),
             Child = words,
         };
+        return Framed(card, fill is null ? null : new Rectangle { Fill = fill }, width, height, box.Shadow, box.Border);
     }
 
     /// <summary>

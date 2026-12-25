@@ -1,5 +1,7 @@
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
+using Avalonia.Utilities;
+using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Rendering;
 
 namespace EcclesiaCast.Desktop.Platform;
@@ -21,9 +23,14 @@ public sealed class AvaloniaTextMetrics(AvaloniaFontCatalog fonts) : ITextMetric
     /// screen, so <paramref name="pixelsPerDip"/> changes nothing here.
     /// </remarks>
     public TextMeasure Measure(string text, string fontFamily, int weight, bool italic, double fontSize,
-        double maxWidth, double? lineHeight, double pixelsPerDip)
+        double maxWidth, double? lineHeight, double pixelsPerDip) =>
+        Measure(text, fontFamily, weight, italic, fontSize, maxWidth, lineHeight, pixelsPerDip, null);
+
+    /// <summary>The same with some of the words in the second letter («Letra para destacar»).</summary>
+    public TextMeasure Measure(string text, string fontFamily, int weight, bool italic, double fontSize,
+        double maxWidth, double? lineHeight, double pixelsPerDip, TextEmphasis? emphasis)
     {
-        using var layout = Layout(text, fontFamily, weight, italic, fontSize, maxWidth, lineHeight);
+        using var layout = Layout(text, fontFamily, weight, italic, fontSize, maxWidth, lineHeight, emphasis);
         return new TextMeasure(layout.WidthIncludingTrailingWhitespace, layout.Height);
     }
 
@@ -46,12 +53,12 @@ public sealed class AvaloniaTextMetrics(AvaloniaFontCatalog fonts) : ITextMetric
     /// The text keeps its length (the highlighted words keep their places).
     /// </summary>
     public string BreakWhereWrapped(string text, string fontFamily, int weight, bool italic, double fontSize,
-        double maxWidth, double? lineHeight)
+        double maxWidth, double? lineHeight, TextEmphasis? emphasis = null)
     {
         if (string.IsNullOrEmpty(text) || double.IsPositiveInfinity(maxWidth))
             return text;
 
-        using var layout = Layout(text, fontFamily, weight, italic, fontSize, maxWidth, lineHeight);
+        using var layout = Layout(text, fontFamily, weight, italic, fontSize, maxWidth, lineHeight, emphasis);
         char[]? chars = null;
         foreach (var line in layout.TextLines.Take(layout.TextLines.Count - 1))
         {
@@ -66,7 +73,7 @@ public sealed class AvaloniaTextMetrics(AvaloniaFontCatalog fonts) : ITextMetric
     }
 
     private TextLayout Layout(string text, string fontFamily, int weight, bool italic, double fontSize,
-        double maxWidth, double? lineHeight)
+        double maxWidth, double? lineHeight, TextEmphasis? emphasis = null)
     {
         var face = fonts.Face(fontFamily, weight, italic);
         return new(
@@ -77,6 +84,17 @@ public sealed class AvaloniaTextMetrics(AvaloniaFontCatalog fonts) : ITextMetric
             textWrapping: double.IsPositiveInfinity(maxWidth) ? TextWrapping.NoWrap : TextWrapping.Wrap,
             maxWidth: maxWidth,
             lineHeight: lineHeight ?? double.NaN,
-            letterSpacing: face.LetterSpacing(fontSize));
+            letterSpacing: face.LetterSpacing(fontSize),
+            textStyleOverrides: emphasis is null ? null : Emphasised(emphasis, italic, fontSize));
+    }
+
+    private List<ValueSpan<TextRunProperties>> Emphasised(TextEmphasis emphasis, bool italic, double fontSize)
+    {
+        var face = fonts.Face(emphasis.FontFamily, emphasis.Weight, italic);
+        // Avalonia spaces the letters of a whole paragraph alike, so a thickened
+        // second letter keeps the spacing of the main one, here as on the screen.
+        var letter = new GenericTextRunProperties(face.Typeface, fontSize, foregroundBrush: Brushes.White);
+        return emphasis.Spans.OrderBy(s => s.Start)
+            .Select(s => new ValueSpan<TextRunProperties>(s.Start, s.Length, letter)).ToList();
     }
 }

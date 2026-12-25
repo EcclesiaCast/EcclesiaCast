@@ -73,8 +73,6 @@ public partial class SlideView : UserControl
 
     private static readonly IBrush HighlightBrush = new SolidColorBrush(Color.FromRgb(0xE8, 0xC3, 0x4A));
 
-    private const double CanvasWidth = SlideTextFit.CanvasWidth;
-    private const double CanvasHeight = SlideTextFit.CanvasHeight;
     private const double SecondarySpacing = SlideTextFit.SecondarySpacing;
 
     /// <summary>How long the announcement and the countdown take to fade, as in WPF.</summary>
@@ -260,6 +258,7 @@ public partial class SlideView : UserControl
     private void RenderExtraBoxes()
     {
         ExtraBoxLayer.Children.Clear();
+        RenderElements();
         var style = Style;
 
         foreach (var box in Slide?.Override?.TextBoxes ?? [])
@@ -268,9 +267,11 @@ public partial class SlideView : UserControl
             // one: the vertical alignment decides where within it. Its card
             // and accent stroke are drawn as the cards draw them, as WPF's
             // SlideDecor.Box (tanda 28n: a sermon's titles lost their stroke).
-            var holder = ThumbnailDecor.Box(box, style.FontFamily, style.Case);
-            Canvas.SetLeft(holder, box.X);
-            Canvas.SetTop(holder, box.Y);
+            // Drawn over 1920×1080: stretched to the canvas, its letters as they are.
+            var placed = _canvas.Place(box);
+            var holder = ThumbnailDecor.Box(placed, style.FontFamily, style.Case);
+            Canvas.SetLeft(holder, placed.X);
+            Canvas.SetTop(holder, placed.Y);
             ExtraBoxLayer.Children.Add(holder);
         }
     }
@@ -288,6 +289,7 @@ public partial class SlideView : UserControl
         var leaving = AnimateTransitions && State == OutputState.Content ? CopyOfText(leaveWith) : null;
 
         ApplyTheme();
+        CoverWordsForSlide();
         RenderText();
         RenderExtraBoxes();
 
@@ -296,6 +298,7 @@ public partial class SlideView : UserControl
             var arriveWith = change.Arrive ?? default;
             TransitionIn(TextLayer, arriveWith);
             TransitionIn(ExtraBoxLayer, arriveWith);
+            TransitionElements(arriveWith);
             if (leaving is not null)
                 TransitionOut(leaving, leaveWith);
         }
@@ -463,7 +466,9 @@ public partial class SlideView : UserControl
         var writtenMain = main;
         var writtenSecondary = secondary;
 
-        var fit = SlideTextFit.Fit(AvaloniaTextMetrics.Current, Slide, main, secondary, 1.0);
+        // The quick text with a name plate up keeps to the space above it.
+        var fitted = Slide is { BesideNamePlate: true } quick ? QuickTextBesidePlate.Room(quick, PlateTop) : Slide;
+        var fit = SlideTextFit.Fit(AvaloniaTextMetrics.Current, fitted, main, secondary, 1.0, _canvas);
         TextLayer.Margin = new Thickness(fit.Margin.Left, fit.Margin.Top, fit.Margin.Right, fit.Margin.Bottom);
         MainText.FontSize = fit.FontSize;
         SecondaryText.FontSize = style.SecondarySize(fit.FontSize);
@@ -485,7 +490,8 @@ public partial class SlideView : UserControl
             var matches = CurrentTheme.SecondaryMatchesPrimary;
             if (main is not null)
                 main = metrics.BreakWhereWrapped(main, style.FontFamily, style.Weight, style.Italic,
-                    fit.FontSize, fit.Width, double.IsNaN(MainText.LineHeight) ? null : MainText.LineHeight);
+                    fit.FontSize, fit.Width, double.IsNaN(MainText.LineHeight) ? null : MainText.LineHeight,
+                    EmphasisRuns.Of(Slide, main));
             if (secondary is not null)
                 secondary = metrics.BreakWhereWrapped(secondary, style.FontFamily,
                     matches ? style.Weight : SlideTextFit.NormalWeight,
@@ -559,16 +565,19 @@ public partial class SlideView : UserControl
             ? swept
             : null;
 
-        if (marked.Count == 0 && selection is null)
+        // The words written between asterisks, in the second letter.
+        var emphasis = isMain ? EmphasisRuns.Of(Slide, text) : null;
+
+        if (marked.Count == 0 && selection is null && emphasis is null)
         {
             target.Text = text;
             return;
         }
 
         var cuts = new SortedSet<int> { 0, text.Length };
-        foreach (var mark in marked)
+        foreach (var mark in marked.Concat(emphasis?.Spans ?? []))
         {
-            cuts.Add(mark.Start);
+            cuts.Add(Math.Min(mark.Start, text.Length));
             cuts.Add(Math.Min(mark.End, text.Length));
         }
 
@@ -583,7 +592,11 @@ public partial class SlideView : UserControl
         for (var i = 0; i + 1 < edges.Count; i++)
         {
             var piece = new TextSpan(edges[i], edges[i + 1] - edges[i]);
+            if (piece.Length == 0)
+                continue;
             var run = new Run(text.Substring(piece.Start, piece.Length));
+            if (emphasis is not null && emphasis.Spans.Any(e => e.Contains(piece)))
+                EmphasisRuns.Dress(run, emphasis, Slide);
             if (selection is { } chosen && chosen.Contains(piece))
             {
                 run.Background = SelectionBrush;
@@ -805,6 +818,8 @@ public partial class SlideView : UserControl
         TextLayer.IsVisible = contentVisible;
         CaptionLayer.IsVisible = contentVisible;
         ExtraBoxLayer.IsVisible = contentVisible;
+        BehindLayer.IsVisible = contentVisible;
+        FrontLayer.IsVisible = contentVisible;
         ApplyThemeBackdrop();
 
         var blackTarget = State == OutputState.Black ? 1d : 0d;
@@ -819,6 +834,8 @@ public partial class SlideView : UserControl
                 var entrance = TextTransitions.Entrance(CurrentTheme);
                 TransitionIn(TextLayer, entrance);
                 TransitionIn(ExtraBoxLayer, entrance);
+                TransitionIn(BehindLayer, entrance);
+                TransitionIn(FrontLayer, entrance);
             }
             if (leaving is not null)
                 TransitionOut(leaving, exit);
@@ -1069,7 +1086,8 @@ public partial class SlideView : UserControl
     /// </summary>
     private void TransitionOut(Image copy, TextMove how)
     {
-        RootCanvas.Children.Insert(RootCanvas.Children.IndexOf(TextLayer) + 1, copy);
+        // Beside the words, as WPF: over the theme's picture, and hidden with them by a name plate.
+        WordsLayer.Children.Insert(WordsLayer.Children.IndexOf(TextLayer) + 1, copy);
 
         var kind = how.Kind;
         var from = copy.Opacity;
@@ -1079,7 +1097,7 @@ public partial class SlideView : UserControl
             t => Pose(copy, TextTransitionSteps.Leave(kind, t, from, CanvasWidth, CanvasHeight)),
             () =>
             {
-                RootCanvas.Children.Remove(copy);
+                WordsLayer.Children.Remove(copy);
                 (copy.Source as IDisposable)?.Dispose();
             });
     }

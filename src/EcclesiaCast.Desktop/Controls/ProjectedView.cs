@@ -160,7 +160,9 @@ public sealed partial class ProjectedView : UserControl
         _liveVideo = new Image { Stretch = Stretch.UniformToFill, IsVisible = false };
         _mediaVeil = new Rectangle { IsVisible = false, IsHitTestVisible = false };
         _mediaTint = new Rectangle { IsVisible = false, IsHitTestVisible = false };
-        _slideView = new SlideView();
+        // Everything that copies the output draws the words on its shape (an LED
+        // area, the floating window, the monitor), not on 16:9.
+        _slideView = new SlideView { CanvasSource = OutputCanvas.Main };
 
         // Transparent: whatever is behind this control shows where nothing is.
         _root = new Grid { Background = Brushes.Transparent, ClipToBounds = true };
@@ -195,6 +197,16 @@ public sealed partial class ProjectedView : UserControl
             _onScreen = false;
             HookWeb(false);
         };
+    }
+
+    /// <summary>
+    /// Whose shape the words take: the projector's by default; a box of the
+    /// stage screen gives its own, so the stage never copies the LED.
+    /// </summary>
+    public OutputCanvas CanvasSource
+    {
+        get => _slideView.CanvasSource ?? OutputCanvas.Main;
+        set => _slideView.CanvasSource = value;
     }
 
     /// <summary>The slide renderer, so callers can reach its members.</summary>

@@ -2119,6 +2119,21 @@
   <data name="Salida.Ventana.Apagar" xml:space="preserve">
     <value>[Ãpãĝãŕ ľã šãľïđã ~~~~~]</value>
   </data>
+  <data name="Salida.Patron.Ayuda" xml:space="preserve">
+    <value>[Ţïëñë qüë vëŕšë ëľ ƀõŕđë ŕõjõ ëñţëŕõ ý ëľ çíŕçüľõ ŕëđõñđõ ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Salida.Patron.Arriba" xml:space="preserve">
+    <value>[Ãŕŕïƀã ~~]</value>
+  </data>
+  <data name="Salida.Patron.Abajo" xml:space="preserve">
+    <value>[Ãƀãjõ ~~]</value>
+  </data>
+  <data name="Salida.Patron.Izquierda" xml:space="preserve">
+    <value>[Ïžqüïëŕđã ~~~]</value>
+  </data>
+  <data name="Salida.Patron.Derecha" xml:space="preserve">
+    <value>[Đëŕëçĥã ~~~]</value>
+  </data>
   <data name="Salida.YouTube.NoAbre" xml:space="preserve">
     <value>[Ñõ šë püđõ ãƀŕïŕ ëľ ŕëpŕõđüçţõŕ đë ÝõüŢüƀë. Ïñšţãľá ŴëƀVïëŵ2 (Mïçŕõšõfţ Ëđĝë ŴëƀVïëŵ2) ý võľvé ã põñëŕ ëľ vïđëõ, õ đëšçãŕĝãľõ pãŕã üšãŕľõ šïñ ïñţëŕñëţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>

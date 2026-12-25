@@ -12,6 +12,7 @@ using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Rendering;
+using EcclesiaCast.Presentation.Services;
 
 namespace EcclesiaCast.Desktop.Controls;
 
@@ -19,7 +20,7 @@ namespace EcclesiaCast.Desktop.Controls;
 /// The card of a slide in the grid, drawn the way the screen shows it: the
 /// WPF <c>SlideThumbnail</c>. The words go on the same 1920×1080 canvas, in
 /// the same box, letter and size <see cref="SlideTextFit"/> picks for the
-/// projector, so the lines break in the same places; and behind them the
+/// projector (or on the shape of the output, <see cref="FollowsOutput"/>), so the lines break in the same places; and behind them the
 /// song's own background (with the veil of its tab's «Brillo»), or the theme's
 /// picture or colour, and its dimmer.
 /// <para>
@@ -48,8 +49,58 @@ public sealed class SlideThumbnail : Border
 
     public double BackdropBrightness { get => GetValue(BackdropBrightnessProperty); set => SetValue(BackdropBrightnessProperty, value); }
 
-    private const double CanvasWidth = SlideTextFit.CanvasWidth;
-    private const double CanvasHeight = SlideTextFit.CanvasHeight;
+    /// <summary>The slide's own background, when it has one: it goes instead of <see cref="Backdrop"/>.</summary>
+    public static readonly StyledProperty<IImage?> OwnBackdropProperty =
+        AvaloniaProperty.Register<SlideThumbnail, IImage?>(nameof(OwnBackdrop));
+
+    /// <summary>The tint of the picture behind, as «#AARRGGBB» with its opacity already in it; null for none.</summary>
+    public static readonly StyledProperty<string?> BackdropTintProperty =
+        AvaloniaProperty.Register<SlideThumbnail, string?>(nameof(BackdropTint));
+
+    /// <summary>
+    /// The card takes the shape of the output (an LED screen, the floating
+    /// window, the monitor), as the grid of the main window does. The cards of
+    /// the designers keep the 1920×1080 of the designs.
+    /// </summary>
+    public static readonly StyledProperty<bool> FollowsOutputProperty =
+        AvaloniaProperty.Register<SlideThumbnail, bool>(nameof(FollowsOutput));
+
+    public IImage? OwnBackdrop { get => GetValue(OwnBackdropProperty); set => SetValue(OwnBackdropProperty, value); }
+
+    public string? BackdropTint { get => GetValue(BackdropTintProperty); set => SetValue(BackdropTintProperty, value); }
+
+    public bool FollowsOutput { get => GetValue(FollowsOutputProperty); set => SetValue(FollowsOutputProperty, value); }
+
+    /// <summary>The picture behind the words: the slide's own, or the song's.</summary>
+    private IImage? ShownBackdrop => OwnBackdrop ?? Backdrop;
+
+    /// <summary>The canvas the card is drawn on: 1920×1080, or the shape of the output.</summary>
+    private SlideCanvas _shape = SlideCanvas.Design;
+
+    private double CanvasWidth => _shape.Width;
+    private double CanvasHeight => _shape.Height;
+
+    /// <summary>Listens only while on a screen: the output lives as long as the program.</summary>
+    private void FollowOutput(bool listen)
+    {
+        OutputCanvas.Main.Changed -= OnOutputCanvasChanged;
+        if (listen && FollowsOutput)
+            OutputCanvas.Main.Changed += OnOutputCanvasChanged;
+        UseShape(FollowsOutput ? OutputCanvas.Main.Current : SlideCanvas.Design);
+    }
+
+    private void OnOutputCanvasChanged(object? sender, EventArgs e) => UseShape(OutputCanvas.Main.Current);
+
+    private void UseShape(SlideCanvas shape)
+    {
+        if (shape == _shape)
+            return;
+
+        _shape = shape;
+        _canvas.Width = shape.Width;
+        _canvas.Height = shape.Height;
+        QueueRender();
+    }
 
     private static readonly IBrush DefaultBackground = new SolidColorBrush(Color.FromRgb(0x10, 0x14, 0x1E));
 
@@ -59,7 +110,7 @@ public sealed class SlideThumbnail : Border
     /// </summary>
     private static readonly IBrush NoBackground = CheckerBoard();
 
-    private readonly Grid _canvas = new() { Width = CanvasWidth, Height = CanvasHeight, ClipToBounds = true };
+    private readonly Grid _canvas = new() { Width = SlideCanvas.DesignWidth, Height = SlideCanvas.DesignHeight, ClipToBounds = true };
     private bool _queued;
 
     public SlideThumbnail()
@@ -72,15 +123,25 @@ public sealed class SlideThumbnail : Border
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        FollowOutput(listen: true);
         DrawNowOrQueue();
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        OutputCanvas.Main.Changed -= OnOutputCanvasChanged;
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == SlideProperty || change.Property == BackdropProperty
-            || change.Property == BackdropBrightnessProperty || change.Property == IsVisibleProperty)
+            || change.Property == BackdropBrightnessProperty || change.Property == IsVisibleProperty
+            || change.Property == OwnBackdropProperty || change.Property == BackdropTintProperty)
             QueueRender();
+        else if (change.Property == FollowsOutputProperty)
+            FollowOutput(listen: IsAttachedToVisualTree());
     }
 
     // ── Sin pestañeo, y sin trabar una lista larga ───────────────
@@ -101,7 +162,7 @@ public sealed class SlideThumbnail : Border
     /// </summary>
     private void DrawNowOrQueue()
     {
-        if (!IsVisible || KeyOf(Slide, Backdrop, BackdropBrightness) is not { } key || !Drawn.Contains(key) || !TakeDrawNow())
+        if (!IsVisible || Key() is not { } key || !Drawn.Contains(key) || !TakeDrawNow())
         {
             QueueRender();
             return;
@@ -135,15 +196,18 @@ public sealed class SlideThumbnail : Border
     }
 
     /// <summary>Everything that changes the drawing of a card, as text; null when it cannot be read.</summary>
-    private static string? KeyOf(SlideContent? slide, IImage? backdrop, double brightness)
+    private string? Key()
     {
+        var slide = Slide;
+        var backdrop = ShownBackdrop;
         if (slide is null)
             return null;
         try
         {
             // The picture by its identity: the same object is the same picture.
             var picture = backdrop is null ? 0 : System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(backdrop);
-            return System.Text.Json.JsonSerializer.Serialize(slide) + "|" + picture + "|" + brightness;
+            return System.Text.Json.JsonSerializer.Serialize(slide) + "|" + picture + "|" + BackdropBrightness
+                   + "|" + BackdropTint + "|" + _shape.Width + "x" + _shape.Height;
         }
         catch (Exception)
         {
@@ -181,7 +245,7 @@ public sealed class SlideThumbnail : Border
     {
         _canvas.Children.Clear();
         var slide = Slide;
-        Remember(KeyOf(slide, Backdrop, BackdropBrightness));
+        Remember(Key());
         var theme = slide?.Theme ?? SlideTheme.Fallback;
         var over = slide?.Override;
         var style = new SlideStyle(slide);
@@ -191,18 +255,22 @@ public sealed class SlideThumbnail : Border
         // With nothing of its own (a song without a background, on a
         // transparent theme) the card shows the checkerboard of «sin fondo»
         // of the Themes window, not a plain black.
-        IImage? picture = Backdrop ?? ThemePicture(theme.BackgroundImagePath);
-        _canvas.Background = Backdrop is null && !theme.TransparentBackground
+        var backdrop = ShownBackdrop;
+        IImage? picture = backdrop ?? ThemePicture(theme.BackgroundImagePath);
+        _canvas.Background = backdrop is null && !theme.TransparentBackground
             ? BackgroundBrush.Of(theme, DefaultBackground)
             : picture is null ? NoBackground : DefaultBackground;
         if (picture is not null)
             _canvas.Children.Add(new Image { Source = picture, Stretch = Stretch.UniformToFill });
-        if (Backdrop is not null && MediaTabRule.VeilOpacity(BackdropBrightness) > 0.001)
+        if (ShownBackdrop is not null && MediaTabRule.VeilOpacity(BackdropBrightness) > 0.001)
         {
             var veil = new Rectangle { Width = CanvasWidth, Height = CanvasHeight };
             BrightnessVeil.Apply(veil, BackdropBrightness);
             _canvas.Children.Add(veil);
         }
+
+        if (ShownBackdrop is not null && ThumbnailDecor.Brush(BackdropTint) is { } tint)
+            _canvas.Children.Add(new Rectangle { Width = CanvasWidth, Height = CanvasHeight, Fill = tint });
 
         if (theme.BackgroundDim > 0)
             _canvas.Children.Add(new Rectangle { Fill = Brushes.Black, Opacity = Math.Clamp(theme.BackgroundDim, 0, 1) });
@@ -212,7 +280,7 @@ public sealed class SlideThumbnail : Border
 
         var main = SlideTextFit.ApplyCase(slide.MainText, style.Case);
         var secondary = SlideTextFit.ApplyCase(slide.SecondaryText, style.Case);
-        var fit = SlideTextFit.Fit(AvaloniaTextMetrics.Current, slide, main, secondary, 1.0);
+        var fit = SlideTextFit.Fit(AvaloniaTextMetrics.Current, slide, main, secondary, 1.0, _shape);
 
         var alignH = style.AlignH;
         var alignV = style.AlignV;
@@ -235,7 +303,7 @@ public sealed class SlideThumbnail : Border
             var metrics = AvaloniaTextMetrics.Current;
             if (main is not null)
                 main = metrics.BreakWhereWrapped(main, style.FontFamily, style.Weight, style.Italic,
-                    fit.FontSize, fit.Width, double.IsNaN(lineHeight) ? null : lineHeight);
+                    fit.FontSize, fit.Width, double.IsNaN(lineHeight) ? null : lineHeight, EmphasisRuns.Of(slide, main));
             if (secondary is not null)
                 secondary = metrics.BreakWhereWrapped(secondary, style.FontFamily,
                     matches ? style.Weight : SlideTextFit.NormalWeight,
@@ -278,6 +346,8 @@ public sealed class SlideThumbnail : Border
         };
         var face = AvaloniaFontCatalog.Current.Face(style.FontFamily, style.Weight, style.Italic);
         face.ApplyTo(mainText);
+        if (EmphasisRuns.Of(slide, main) is { } emphasis)
+            EmphasisRuns.Fill(mainText, main!, emphasis, slide);
         if (!double.IsNaN(lineHeight))
         {
             mainText.LineHeight = lineHeight;
@@ -310,6 +380,7 @@ public sealed class SlideThumbnail : Border
             stack.Children.Add(host);
         }
 
+        AddElements(over, behind: true);
         _canvas.Children.Add(new Grid
         {
             Margin = new Thickness(fit.Margin.Left, fit.Margin.Top, fit.Margin.Right, fit.Margin.Bottom),
@@ -321,17 +392,30 @@ public sealed class SlideThumbnail : Border
             var layer = new Canvas();
             foreach (var box in boxes)
             {
-                var holder = ThumbnailDecor.Box(box, style.FontFamily, style.Case);
-                Canvas.SetLeft(holder, box.X);
-                Canvas.SetTop(holder, box.Y);
+                var placed = _shape.Place(box);
+                var holder = ThumbnailDecor.Box(placed, style.FontFamily, style.Case);
+                Canvas.SetLeft(holder, placed.X);
+                Canvas.SetTop(holder, placed.Y);
                 layer.Children.Add(holder);
             }
 
             _canvas.Children.Add(layer);
         }
 
+        AddElements(over, behind: false);
         if (theme.ShowCaption && !string.IsNullOrEmpty(slide.Caption))
             _canvas.Children.Add(Caption(theme, slide.Caption));
+    }
+
+    /// <summary>The slide's pictures and shapes, behind the words or in front of them.</summary>
+    private void AddElements(SlideOverride? over, bool behind)
+    {
+        if (over is null || over.FreeElements.Count == 0)
+            return;
+
+        var layer = new Canvas();
+        ThumbnailDecor.AddElements(layer, over.FreeElements, behind, _shape);
+        _canvas.Children.Add(layer);
     }
 
     /// <summary>
@@ -357,7 +441,7 @@ public sealed class SlideThumbnail : Border
     private void DrawBands(Canvas canvas, TextBlock text, SlideTheme theme)
     {
         canvas.Children.Clear();
-        if (text.Bounds.Width <= 0 || string.IsNullOrEmpty(text.Text))
+        if (text.Bounds.Width <= 0 || (string.IsNullOrEmpty(text.Text) && text.Inlines is not { Count: > 0 }))
             return;
 
         var lines = LineBandLayout.Lines(LineBoxes(text, canvas));

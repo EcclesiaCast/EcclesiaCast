@@ -361,6 +361,12 @@ public sealed class ProgramTests
             PlatformServices.ProgramVolume = null;
             // It would go on writing in this library, which is about to go.
             FloatingOutputSettings.Load(new MemorySettings());
+            OutputAreaSettings.ShowTestPattern(null);
+            OutputAreaSettings.Load(new MemorySettings());
+            BroadcastShapeSettings.Load(new MemorySettings());
+            OwnSlideLayoutSettings.Load(new MemorySettings());
+            SavedQrSettings.Load(new MemorySettings());
+            Core.Presentation.SlideImages.Folder = string.Empty;
             Environment.SetEnvironmentVariable(Variable, _variableBefore);
             SqliteConnection.ClearAllPools();
             try

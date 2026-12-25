@@ -86,6 +86,8 @@ public static class Composition
     {
         Directory.CreateDirectory(dataFolder);
         var dbPath = Path.Combine(dataFolder, "ecclesiacast.db");
+        // Where the pictures of the slides are, for whoever draws them.
+        EcclesiaCast.Core.Presentation.SlideImages.Folder = EcclesiaCast.Core.Presentation.SlideImages.FolderFor(dbPath);
 
         var restore = DatabaseBackup.ApplyPendingRestore(dbPath);
         restored = restore.Restored;
@@ -146,6 +148,7 @@ public static class Composition
         PlatformServices.Decks = platform.Parts.Decks is { } decks ? new QueuedDecks(decks) : null;
         // The stream page does not draw the ready name plate designs: it gets them as a picture.
         PlatformServices.PlateArt = Controls.NamePlateArt.SavePng;
+        PlatformServices.ElementsArt = Controls.ThumbnailDecor.ElementsPng;
         // The spelling checker of the text boxes. The dictionary is opened later,
         // with the first word; the church's own words are next to the library.
         PlatformServices.Spelling = new SpellChecker(
@@ -364,6 +367,12 @@ public static class Composition
         OwnSermonDesignSettings.Load(settings);
         // «En una ventana»: its shape and place, before the list of screens is read.
         FloatingOutputSettings.Load(settings);
+        // 1.7.0: the area of an LED screen, the shape of the stream, and the
+        // slide layouts and QR codes kept by the church, as in WPF.
+        OutputAreaSettings.Load(settings);
+        BroadcastShapeSettings.Load(settings);
+        OwnSlideLayoutSettings.Load(settings);
+        SavedQrSettings.Load(settings);
         services.GetRequiredService<UiModeChoice>().Restore();
 
         var vm = services.GetRequiredService<MainViewModel>();

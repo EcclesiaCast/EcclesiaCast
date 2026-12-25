@@ -26,12 +26,15 @@ public sealed class StageWindow : FullScreenWindow
         var layers = new Grid();
         layers.Children.Add(View);
         layers.Children.Add(_help);
+        AddTestPattern(layers);
         Content = layers;
 
         DoubleTapped += (_, _) => CloseRequested?.Invoke(this, EventArgs.Empty);
     }
 
     public StageView View { get; }
+
+    protected override Avalonia.Layout.Layoutable? AreaContent => View;
 
     /// <summary>Which arrangement is drawn; the operator picks it under ▾ Escenario.</summary>
     public void ApplyLayout(StageLayout layout) => View.Layout = layout;

@@ -8,8 +8,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 ### Versión para Mac (en preparación)
 
 - La interfaz nueva recibe la 1.7.0 de Windows. Ya dibuja en la salida el brillo y el tinte propios de
-  cada medio, y ofrece «Activar 1080p» al bajar un video de YouTube cuando corre en Windows. En Mac
-  ffmpeg no se baja solo: se usa el que haya instalado.
+  cada medio, el fondo propio de cada diapositiva, las imágenes, figuras y códigos QR, las palabras
+  para destacar, el texto rápido junto a la placa, la forma de cada salida y el área de una pantalla
+  LED, con su patrón de prueba. El fondo de cada diapositiva se elige ahí mismo; lo demás, por ahora,
+  se arma y se ajusta en la de siempre. Cuando corre en Windows ofrece «Activar 1080p» al bajar un
+  video de YouTube; en Mac ffmpeg no se baja solo: se usa el que haya instalado.
 - En la interfaz nueva, cuando corre en Windows, la pantalla elegida para la salida y el escenario es la
   misma que la de siempre (y al revés). Si la pantalla recordada no está, no elige la del operador;
   tampoco con dos monitores iguales, si Windows les cambió el número o si el programa se abre en otra

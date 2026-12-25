@@ -2658,6 +2658,26 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
   <data name="Salida.Ventana.Apagar" xml:space="preserve">
     <value>Apagar la salida</value>
   </data>
+  <data name="Salida.Patron.Ayuda" xml:space="preserve">
+    <value>Tiene que verse el borde rojo entero y el círculo redondo</value>
+    <comment>On the test pattern of an LED screen.</comment>
+  </data>
+  <data name="Salida.Patron.Arriba" xml:space="preserve">
+    <value>Arriba</value>
+    <comment>The side of the screen, on the test pattern.</comment>
+  </data>
+  <data name="Salida.Patron.Abajo" xml:space="preserve">
+    <value>Abajo</value>
+    <comment>The side of the screen, on the test pattern.</comment>
+  </data>
+  <data name="Salida.Patron.Izquierda" xml:space="preserve">
+    <value>Izquierda</value>
+    <comment>The side of the screen, on the test pattern.</comment>
+  </data>
+  <data name="Salida.Patron.Derecha" xml:space="preserve">
+    <value>Derecha</value>
+    <comment>The side of the screen, on the test pattern.</comment>
+  </data>
   <data name="Salida.YouTube.NoAbre" xml:space="preserve">
     <value>No se pudo abrir el reproductor de YouTube. Instalá WebView2 (Microsoft Edge WebView2) y volvé a poner el video, o descargalo para usarlo sin internet.</value>
     <comment>In the status bar, while projecting.</comment>

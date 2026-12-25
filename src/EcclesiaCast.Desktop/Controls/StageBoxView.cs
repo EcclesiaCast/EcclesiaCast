@@ -3,10 +3,12 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Rendering;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Controls;
@@ -25,8 +27,12 @@ public sealed class StageBoxView : Border
 
     private TextBlock? _text;
 
-    public StageBoxView(StageBox box, ProjectionViewModel? projection)
+    /// <summary>The canvas of the stage screen the box is stretched to (the editor's is 1920×1080).</summary>
+    private readonly SlideCanvas _canvas;
+
+    public StageBoxView(StageBox box, ProjectionViewModel? projection, SlideCanvas? canvas = null)
     {
+        _canvas = canvas ?? SlideCanvas.Design;
         Box = box;
         Projection = projection;
         ClipToBounds = true;
@@ -44,10 +50,11 @@ public sealed class StageBoxView : Border
     /// <summary>Rebuilds the box from its settings: kind, size, font, colour, alignment.</summary>
     public void Apply()
     {
-        Width = Box.Width;
-        Height = Box.Height;
-        Canvas.SetLeft(this, Box.X);
-        Canvas.SetTop(this, Box.Y);
+        var (x, y, width, height) = _canvas.Place(Box.X, Box.Y, Box.Width, Box.Height);
+        Width = width;
+        Height = height;
+        Canvas.SetLeft(this, x);
+        Canvas.SetTop(this, y);
         Padding = new Thickness(8, 4, 8, 4);
 
         _text = null;
@@ -87,7 +94,7 @@ public sealed class StageBoxView : Border
                 Box.Bold ? SlideTextFit.BoldWeight : SlideTextFit.NormalWeight, false)
             .ApplyTo(_text);
         if (!single)
-            _text.MaxWidth = Math.Max(20, Box.Width - Padding.Left - Padding.Right);
+            _text.MaxWidth = Math.Max(20, Width - Padding.Left - Padding.Right);
 
         // Nobody can scroll this screen, so a text that does not fit has to
         // get smaller rather than be cut off unnoticed.
@@ -219,7 +226,13 @@ public sealed class StageBoxView : Border
             };
         }
 
-        var view = new ProjectedView { Width = StageLayout.CanvasWidth, Height = StageLayout.CanvasHeight };
+        // The slide is laid out with the shape of this box on the stage screen: a
+        // box across the whole stage gets the shape of the stage monitor, not the
+        // one of the LED, so it has no bars. It is drawn at that size and scaled
+        // down into the rectangle.
+        var shape = new OutputCanvas(SlideCanvas.ForRatio(Width / Math.Max(1, Height)));
+        var view = new ProjectedView { CanvasSource = shape };
+        shape.SizeToCanvas(view);
         void Copy()
         {
             view.Slide = vm.Slide;
@@ -251,8 +264,6 @@ public sealed class StageBoxView : Border
             LiveFrames.LogoWritten -= logo;
         };
 
-        // The slide is laid out on 1920×1080 whatever the size of the box, so
-        // it is drawn at that size and scaled down into the rectangle.
         return new Viewbox { Stretch = Stretch.Uniform, Child = view };
     }
 

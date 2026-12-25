@@ -2,8 +2,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="EcclesiaCast.Desktop.Controls.SlideView">
     <!-- La diapositiva, igual que SlideView.xaml de WPF: se dibuja en un lienzo
-         fijo de 1920×1080 y se escala entera, así el proyector y las vistas
-         chicas se ven iguales. -->
+         de 1920×1080 (o con la forma de la salida, ver CanvasSource) y se escala
+         entera, así el proyector y las vistas chicas se ven iguales. -->
     <Viewbox Stretch="Uniform">
         <Grid x:Name="RootCanvas" Width="1920" Height="1080" Background="#10141E" ClipToBounds="True">
 
@@ -13,6 +13,9 @@
 
             <!-- Todo lo escrito junto: se esconde mientras hay una placa de nombre (como WPF) -->
             <Grid x:Name="WordsLayer">
+            <!-- Imágenes y figuras que van detrás de la letra -->
+            <Canvas x:Name="BehindLayer" IsHitTestVisible="False"/>
+
             <!-- Capa de texto -->
             <Grid x:Name="TextLayer" Margin="110,80">
                 <!-- El cuadro y la barra de acento de un diseño de sermón abrazan la letra (como en WPF) -->
@@ -49,6 +52,9 @@
 
             <!-- Cuadros de texto extra del diseño de esta diapositiva -->
             <Canvas x:Name="ExtraBoxLayer" IsHitTestVisible="False"/>
+
+            <!-- Imágenes y figuras que van delante de todo lo escrito -->
+            <Canvas x:Name="FrontLayer" IsHitTestVisible="False"/>
 
             <!-- Capa de leyenda: separada del texto para que nunca se pisen -->
             <Grid x:Name="CaptionLayer" Margin="110,40" IsHitTestVisible="False">

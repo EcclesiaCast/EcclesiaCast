@@ -443,7 +443,10 @@
                                                                      IsVisible="{Binding !IsJump}"
                                                                      Slide="{Binding Slide}"
                                                                      Backdrop="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardBackdrop}"
-                                                                     BackdropBrightness="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardBrightness}"/>
+                                                                     BackdropBrightness="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardBrightness}"
+                                                                     BackdropTint="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardTint}"
+                                                                     OwnBackdrop="{Binding OwnBackdrop}"
+                                                                     FollowsOutput="True"/>
                                             <!-- Las tarjetas de capítulo anterior/siguiente: sólo el texto -->
                                             <controls:FittedText IsVisible="{Binding IsJump}" ClipToBounds="True" Margin="9"
                                                                  MaxFontSize="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SlideCardFontSize}">
