@@ -1,6 +1,7 @@
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.Services;
 
@@ -18,6 +19,14 @@ public static class DesignShapes
     /// <summary>The canvas for a choice: 16:9 only when it was chosen.</summary>
     public static SlideCanvas CanvasFor(bool? onScreenShape) =>
         onScreenShape == false ? SlideCanvas.Design : Screen;
+
+    /// <summary>
+    /// The name of a shape (<see cref="SlideCanvas.ShapeName"/>, «2,5:1») with
+    /// the decimal sign of the program's language: «2.5:1» in English.
+    /// </summary>
+    public static string NameOf(SlideCanvas canvas) =>
+        canvas.ShapeName.Replace(",", (Textos.Culture ?? System.Globalization.CultureInfo.InvariantCulture)
+            .NumberFormat.NumberDecimalSeparator);
 
     public static void Keep(Song song, bool onScreenShape, ISongRepository songs)
     {

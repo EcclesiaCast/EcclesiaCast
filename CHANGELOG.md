@@ -7,6 +7,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En la interfaz nueva, con una pantalla que no es 16:9 (una LED, una vertical), ya se diseña en la forma de
+  la pantalla: la primera vez pregunta en qué forma querés diseñar esa canción o ese sermón y lo recuerda; en
+  Temas y en los estilos de placa pregunta cada vez. Una barra dice en qué forma se está diseñando y la
+  cambia, sin mover ni deformar cuadros, imágenes ni códigos QR. También la galería de diseños se ve en esa
+  forma. Con una pantalla 16:9 no cambia nada.
 - El diseñador de canciones y sermones de la interfaz nueva ya suma imágenes y figuras: «🖼 Imagen…»,
   «◼ Figura ▾» (rectángulo, redondeado, círculo y línea) y la sección «Elemento», con color, opacidad,
   esquinas, grosor, detrás de la letra, repetir en todas, tarjeta, sombra y borde. Se mueven y se agrandan

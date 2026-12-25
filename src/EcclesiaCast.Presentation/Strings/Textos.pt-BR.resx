@@ -136,15 +136,6 @@
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>parada</value>
   </data>
-  <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
-    <value>O que chegou ao Windows na 1.7</value>
-  </data>
-  <data name="Falta.Forma.Titulo" xml:space="preserve">
-    <value>Desenhar no formato da tela</value>
-  </data>
-  <data name="Falta.Forma.Detalle" xml:space="preserve">
-    <value>Com uma tela que não é 16:9, os editores mostram 16:9 e na hora de projetar o programa acomoda as caixas na sua tela.</value>
-  </data>
   <data name="Menu.Edicion.NuevoQr" xml:space="preserve">
     <value>Novo anúncio com QR…</value>
   </data>
@@ -659,5 +650,44 @@ Os endereços separados continuam funcionando igual. Os sermões têm o seu (/sa
   </data>
   <data name="DisenoCancion.Disenos.PonerSi" xml:space="preserve">
     <value>Usar o design</value>
+  </data>
+  <data name="FormaDiseno.Titulo" xml:space="preserve">
+    <value>Formato do design</value>
+  </data>
+  <data name="FormaDiseno.PreguntaCancion" xml:space="preserve">
+    <value>Sua tela não é 16:9 (é {0}). Em que formato você quer desenhar esta música?</value>
+  </data>
+  <data name="FormaDiseno.PreguntaSermon" xml:space="preserve">
+    <value>Sua tela não é 16:9 (é {0}). Em que formato você quer desenhar este sermão?</value>
+  </data>
+  <data name="FormaDiseno.PreguntaTemas" xml:space="preserve">
+    <value>Sua tela não é 16:9 (é {0}). Em que formato você quer desenhar os temas?</value>
+  </data>
+  <data name="FormaDiseno.PreguntaPlacas" xml:space="preserve">
+    <value>Sua tela não é 16:9 (é {0}). Em que formato você quer desenhar as placas?</value>
+  </data>
+  <data name="FormaDiseno.QuedaGuardado" xml:space="preserve">
+    <value>A escolha fica salva; você pode mudar no editor quando quiser.</value>
+  </data>
+  <data name="FormaDiseno.Opcion.Pantalla" xml:space="preserve">
+    <value>No formato da sua tela ({0})</value>
+  </data>
+  <data name="FormaDiseno.Opcion.169" xml:space="preserve">
+    <value>Em 16:9, como sempre</value>
+  </data>
+  <data name="FormaDiseno.Barra.EnPantalla" xml:space="preserve">
+    <value>Desenhando no formato da sua tela ({0})</value>
+  </data>
+  <data name="FormaDiseno.Barra.En169" xml:space="preserve">
+    <value>Desenhando em 16:9 · sua tela é {0}</value>
+  </data>
+  <data name="FormaDiseno.Barra.MuestraEnPantalla" xml:space="preserve">
+    <value>Aparece no formato da sua tela ({0})</value>
+  </data>
+  <data name="FormaDiseno.Barra.MuestraEn169" xml:space="preserve">
+    <value>Aparece em 16:9 · sua tela é {0}</value>
+  </data>
+  <data name="FormaDiseno.Barra.Cambiar" xml:space="preserve">
+    <value>Mudar para {0}</value>
   </data>
 </root>

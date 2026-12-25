@@ -287,19 +287,19 @@ public sealed partial class SongDesignerViewModel
 
         // The smallest box of text is bigger than many a logo: one already
         // smaller than that must not jump to it when a handle is touched.
-        var (left, top, w, h) = BoxGeometry.Resize(handle, box.X, box.Y, box.Width, box.Height, dx, dy, CanvasW, CanvasH,
+        var (left, top, w, h) = BoxGeometry.Resize(handle, box.X, box.Y, box.Width, box.Height, dx, dy, box.CanvasWidth, box.CanvasHeight,
             Math.Min(SmallestPull, box.Width), Math.Min(SmallestPull, box.Height));
         var pulled = box with { X = left, Y = top, Width = w, Height = h };
         if (!element.KeepsProportion)
             return pulled;
 
-        var (width, height) = Proportional(element, pulled.Width, pulled.Height);
+        var (width, height) = Proportional(element, pulled);
         var x = handle.Contains('W') ? box.X + box.Width - width : box.X;
         var y = handle.Contains('N') ? box.Y + box.Height - height : box.Y;
         return pulled with
         {
-            X = Math.Clamp(x, 0, CanvasW - width),
-            Y = Math.Clamp(y, 0, CanvasH - height),
+            X = ThemePreviewBox.Keep(x, box.CanvasWidth - width),
+            Y = ThemePreviewBox.Keep(y, box.CanvasHeight - height),
             Width = width,
             Height = height,
         };
@@ -310,21 +310,17 @@ public sealed partial class SongDesignerViewModel
     {
         if (ChosenElement(slide) is not { KeepsProportion: true, Width: > 0, Height: > 0 } element)
         {
-            var (left, top, w, h) = ResizeToPercent(box.X, box.Y, box.Width, box.Height, percent);
-            return box with { X = left, Y = top, Width = w, Height = h };
+            return ResizeToPercent(box, percent);
         }
 
-        var width = CanvasW * Math.Clamp(percent / 100, 0.01, 1);
-        var height = width * element.Height / element.Width;
-        if (height > CanvasH)
-            (width, height) = (width * CanvasH / height, CanvasH);
-        return box with
-        {
-            X = Math.Clamp(box.X + (box.Width - width) / 2, 0, CanvasW - width),
-            Y = Math.Clamp(box.Y + (box.Height - height) / 2, 0, CanvasH - height),
-            Width = width,
-            Height = height,
-        };
+        // The proportion is the one of its box over 1920 × 1080: on a screen
+        // of another shape the box is drawn stretched, and the picture whole inside.
+        var width = box.CanvasWidth * Math.Clamp(percent / 100, 0.01, 1);
+        var height = width / box.Across * element.Height / element.Width * box.Down;
+        if (height > box.CanvasHeight)
+            (width, height) = (width * box.CanvasHeight / height, box.CanvasHeight);
+        return (box with { Width = width, Height = height }).MovedTo(
+            box.X + (box.Width - width) / 2, box.Y + (box.Height - height) / 2);
     }
 
     /// <summary>
@@ -336,24 +332,23 @@ public sealed partial class SongDesignerViewModel
     {
         var element = ChosenElement(slide);
         if (element is null)
+            return FromTypedFields(box, x, y, width, height);
+
+        double Side(double typed, double now, double scale, double most) =>
+            typed == Math.Max(SmallestElement, Math.Round(now / scale)) ? now : Math.Clamp(typed * scale, SmallestElement * scale, most);
+
+        var sized = box with
         {
-            var (left, top, w, h) = FromTypedFields(x, y, width, height);
-            return box with { X = left, Y = top, Width = w, Height = h };
+            Width = Side(width, box.Width, box.Across, box.CanvasWidth),
+            Height = Side(height, box.Height, box.Down, box.CanvasHeight),
+        };
+        if (sized != box)
+        {
+            var (newWidth, newHeight) = Proportional(element, sized);
+            sized = sized with { Width = newWidth, Height = newHeight };
         }
 
-        double Side(double typed, double now, double most) =>
-            typed == Math.Max(SmallestElement, Math.Round(now / Scale)) ? now : Math.Clamp(typed * Scale, SmallestElement * Scale, most);
-
-        var (newWidth, newHeight) = (Side(width, box.Width, CanvasW), Side(height, box.Height, CanvasH));
-        if (newWidth != box.Width || newHeight != box.Height)
-            (newWidth, newHeight) = Proportional(element, newWidth, newHeight);
-        return box with
-        {
-            X = Math.Clamp(x * Scale, 0, Math.Max(0, CanvasW - newWidth)),
-            Y = Math.Clamp(y * Scale, 0, Math.Max(0, CanvasH - newHeight)),
-            Width = newWidth,
-            Height = newHeight,
-        };
+        return sized.MovedTo(x * box.Across, y * box.Down);
     }
 
     /// <summary>
@@ -365,11 +360,11 @@ public sealed partial class SongDesignerViewModel
     /// <summary>The smallest side a picture or a shape is pulled to with the mouse, in canvas pixels (20 on the slide).</summary>
     private const double SmallestPull = 10;
 
-    /// <summary>A size in canvas pixels, in the element's proportion and never a hair over the canvas.</summary>
-    private static (double Width, double Height) Proportional(SlideElement element, double width, double height)
+    /// <summary>The size of a box on the canvas, in the element's proportion and never a hair over the canvas.</summary>
+    private static (double Width, double Height) Proportional(SlideElement element, ThemePreviewBox box)
     {
-        var (w, h) = element.Proportional(width / Scale, height / Scale);
-        return (Math.Min(w * Scale, CanvasW), Math.Min(h * Scale, CanvasH));
+        var (w, h) = element.Proportional(box.Width / box.Across, box.Height / box.Down);
+        return (Math.Min(w * box.Across, box.CanvasWidth), Math.Min(h * box.Down, box.CanvasHeight));
     }
 
     // ── Diseños propios de diapositiva ───────────────────────────

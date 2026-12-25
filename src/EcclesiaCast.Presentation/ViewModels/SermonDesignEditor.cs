@@ -185,11 +185,13 @@ public sealed class SermonDesignEditor
     /// it shows what the width, the height and «Arriba ↕ abajo» change; the
     /// block retouched is marked. Only over the preview.
     /// </summary>
-    public IReadOnlyList<SermonBlockOutline> Outlines() =>
+    /// <param name="canvas">The shape being designed in; null is 16:9. The parts are always kept over 1920×1080.</param>
+    public IReadOnlyList<SermonBlockOutline> Outlines(SlideCanvas? canvas = null) =>
         Kinds[Kind].Parts
             .Select(p => (p, part: Design.Part(p.Kind)))
-            .Select(x => new SermonBlockOutline(x.p.Name, x.part.X, x.part.Y,
-                Math.Max(1, x.part.Width), Math.Max(1, x.part.Height), x.p.Kind == Part))
+            .Select(x => (x.p, place: (canvas ?? SlideCanvas.Design).Place(x.part.X, x.part.Y, x.part.Width, x.part.Height)))
+            .Select(x => new SermonBlockOutline(x.p.Name, x.place.X, x.place.Y,
+                Math.Max(1, x.place.Width), Math.Max(1, x.place.Height), x.p.Kind == Part))
             .ToList();
 
     // ── Fondo ────────────────────────────────────────────────────

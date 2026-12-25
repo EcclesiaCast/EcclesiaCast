@@ -284,11 +284,12 @@
                         <DataTemplate x:DataType="vm:ThemeRow">
                             <DockPanel>
                                 <!-- Cómo se ve el tema, sobre una «foto» para los de fondo transparente -->
-                                <Border DockPanel.Dock="Left" Width="76" Height="42.75" Margin="0,0,10,0"
+                                <Border DockPanel.Dock="Left" Width="{DynamicResource RowThumbWidth}" Height="{DynamicResource RowThumbHeight}" Margin="0,0,10,0"
                                         Background="{StaticResource PhotoDarkBrush}"
                                         BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
                                         ClipToBounds="True">
-                                    <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"/>
+                                    <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"
+                                                        AttachedToVisualTree="Thumbnail_Attached"/>
                                 </Border>
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"
@@ -345,10 +346,12 @@
             </Grid.RowDefinitions>
 
             <!-- Vista previa con caja arrastrable -->
-            <Border Grid.Row="0" Background="#0B0D12" CornerRadius="6"
+            <DockPanel Grid.Row="0">
+            <controls:DesignShapeBar Name="ShapeBar" DockPanel.Dock="Top"/>
+            <Border Background="#0B0D12" CornerRadius="6"
                     BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
                 <Viewbox Stretch="Uniform" Margin="6">
-                    <Grid Width="960" Height="540" ClipToBounds="True">
+                    <Grid Name="CanvasRoot" Width="960" Height="540" ClipToBounds="True">
                         <Rectangle Fill="{StaticResource CheckerBrush}"/>
                         <Rectangle Name="DarkBackdrop" Fill="{StaticResource PhotoDarkBrush}"
                                    IsVisible="{Binding BackdropIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1, Mode=OneWay}"/>
@@ -386,6 +389,7 @@
                     </Grid>
                 </Viewbox>
             </Border>
+            </DockPanel>
 
             <!-- Con qué se mira la vista previa, y la caja -->
             <WrapPanel Grid.Row="1" Margin="0,8,0,0">
@@ -446,9 +450,10 @@
                                             Command="{Binding $parent[ItemsControl].((vm:ThemeManagerViewModel)DataContext).ApplyPresetCommand}"
                                             CommandParameter="{Binding}">
                                         <StackPanel Width="118">
-                                            <Border Width="118" Height="66.4" ClipToBounds="True"
+                                            <Border Width="{DynamicResource PresetWidth}" Height="{DynamicResource PresetHeight}" ClipToBounds="True"
                                                     Background="{StaticResource PhotoDarkBrush}">
-                                                <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"/>
+                                                <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"
+                                                                    AttachedToVisualTree="Thumbnail_Attached"/>
                                             </Border>
                                             <TextBlock Text="{Binding Preset.Name}" FontSize="11" Foreground="White"
                                                        TextTrimming="CharacterEllipsis" Margin="1,4,0,0"/>

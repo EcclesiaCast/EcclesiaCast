@@ -339,7 +339,7 @@ public sealed class SongDesignerViewModelTests
     [Fact]
     public void Box_numbers_for_the_fields_are_rounded_slide_pixels()
     {
-        var (x, y, w, h, percent) = SongDesignerViewModel.BoxInfo(55.2, 40, 480, 270);
+        var (x, y, w, h, percent) = SongDesignerViewModel.BoxInfo(new ThemePreviewBox(55.2, 40, 480, 270));
 
         Assert.Equal((110d, 80d, 960d, 540d), (x, y, w, h));
         Assert.Equal(50, percent);
@@ -348,23 +348,23 @@ public sealed class SongDesignerViewModelTests
     [Fact]
     public void A_percent_resizes_the_box_around_its_centre_inside_the_canvas()
     {
-        var (left, top, w, h) = SongDesignerViewModel.ResizeToPercent(100, 100, 200, 100, 50);
+        var (left, top, w, h) = SongDesignerViewModel.ResizeToPercent(new ThemePreviewBox(100, 100, 200, 100), 50);
 
         Assert.Equal((480d, 270d), (w, h));
         Assert.Equal(0d, left); // centre 200 - half of 480 would be -40
         Assert.Equal(15d, top); // centre 150 - half of 270
 
-        var big = SongDesignerViewModel.ResizeToPercent(0, 0, 960, 540, 5000);
-        Assert.Equal((0d, 0d, 960d, 540d), big);
+        var big = SongDesignerViewModel.ResizeToPercent(new ThemePreviewBox(0, 0, 960, 540), 5000);
+        Assert.Equal(new ThemePreviewBox(0, 0, 960, 540), big);
 
-        var small = SongDesignerViewModel.ResizeToPercent(400, 200, 100, 100, 0);
+        var small = SongDesignerViewModel.ResizeToPercent(new ThemePreviewBox(400, 200, 100, 100), 0);
         Assert.Equal((96d, 54d), (small.Width, small.Height));
     }
 
     [Fact]
     public void Typed_fields_become_a_box_inside_the_canvas()
     {
-        var (left, top, w, h) = SongDesignerViewModel.FromTypedFields(1800, 1000, 600, 5);
+        var (left, top, w, h) = SongDesignerViewModel.FromTypedFields(new ThemePreviewBox(0, 0, 0, 0), 1800, 1000, 600, 5);
 
         Assert.Equal((300d, 20d), (w, h));
         Assert.Equal(660d, left);
@@ -383,9 +383,7 @@ public sealed class SongDesignerViewModelTests
     [InlineData(null, 10, 50)]
     public void The_alignment_buttons_put_a_200x100_box_in_its_place(string? tag, double x, double y)
     {
-        var (left, top) = SongDesignerViewModel.AlignBox(tag, 10, 50, 200, 100);
-
-        Assert.Equal((x, y), (left, top));
+        Assert.Equal(new ThemePreviewBox(x, y, 200, 100), SongDesignerViewModel.AlignBox(tag, new ThemePreviewBox(10, 50, 200, 100)));
     }
 
     // ── Writing on the slide ─────────────────────────────────────
@@ -708,13 +706,13 @@ public sealed class SongDesignerViewModelTests
     [InlineData(1920, 400, 0.7185)]
     [InlineData(10, 10, 0.1)]
     public void Fitting_the_canvas_uses_the_side_that_is_short_with_a_small_margin(double width, double height, double zoom) =>
-        Assert.Equal(zoom, SongDesignerViewModel.FitZoom(width, height)!.Value, 4);
+        Assert.Equal(zoom, New(TwoSlides()).FitZoom(width, height)!.Value, 4);
 
     [Fact]
     public void There_is_nothing_to_fit_before_the_canvas_has_its_size()
     {
-        Assert.Null(SongDesignerViewModel.FitZoom(0, 300));
-        Assert.Null(SongDesignerViewModel.FitZoom(300, 0));
+        Assert.Null(New(TwoSlides()).FitZoom(0, 300));
+        Assert.Null(New(TwoSlides()).FitZoom(300, 0));
     }
 
     [Fact]

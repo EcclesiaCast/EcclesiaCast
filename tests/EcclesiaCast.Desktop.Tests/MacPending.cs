@@ -30,13 +30,6 @@ internal static class MacPending
     };
 
     /// <summary>
-    /// The named controls of a WPF window its Avalonia pair does not have yet:
-    /// the bar that tells the shape a designer draws in, and the box that takes
-    /// that shape (1.7.0, tanda U).
-    /// </summary>
-    public static readonly string[] Fields = ["DesignShapeBar ShapeBar", "AspectFitBox BigBox"];
-
-    /// <summary>
     /// True for a text of 1.6.x the Mac does not show yet. A «TabQuick: …»
     /// in front (how some tests name where it is) is left aside.
     /// </summary>

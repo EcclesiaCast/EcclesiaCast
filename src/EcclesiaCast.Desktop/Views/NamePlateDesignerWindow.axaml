@@ -104,6 +104,7 @@
 
         <!-- ── Vista previa ── -->
         <DockPanel Grid.Column="2">
+            <controls:DesignShapeBar Name="ShapeBar" DockPanel.Dock="Top"/>
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
                 <Button Name="PlayInButton" Theme="{StaticResource DarkButton}" Padding="12,6" Click="PlayIn_Click">
                     <TextBlock><Run Classes="sign" Text="▶"/><Run Text=" Ver cómo entra"/></TextBlock>
@@ -115,7 +116,7 @@
             <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8"
                        Text="Así se ve la placa sobre la pantalla. Los cambios se ven al instante; «Guardar» los deja para todas las placas que usan este estilo."/>
             <Border Background="#0B0D12" CornerRadius="6" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
-                <controls:AspectFitBox AspectRatio="1.7777" MaxBoxHeight="2000" VerticalAlignment="Center" Margin="10">
+                <controls:AspectFitBox Name="PreviewBox" AspectRatio="1.7777" MaxBoxHeight="2000" FitsHeight="True" Margin="10">
                     <!-- Con una letra de ejemplo detrás, como en el proyector -->
                     <controls:SlideView Name="Preview"/>
                 </controls:AspectFitBox>

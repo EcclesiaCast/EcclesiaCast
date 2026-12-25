@@ -103,7 +103,7 @@ public sealed class SermonDesignParityTests
         var wpf = Fields(XDocument.Load(WpfPath("SermonDesignWindow.xaml")), "{http://schemas.microsoft.com/winfx/2006/xaml}Name");
         var mac = Fields(XDocument.Load(MacPath("SermonDesignWindow.axaml")), "Name");
 
-        Assert.Equal(wpf.Where(f => !MacPending.Fields.Contains(f)), mac);
+        Assert.Equal(wpf, mac);
     }
 
     [Fact]

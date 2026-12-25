@@ -6,6 +6,7 @@ using Avalonia.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
+using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
@@ -27,6 +28,9 @@ public sealed partial class SermonDesignWindow : Window
     private readonly Func<string, bool?> _askReplace;
     private bool _loading;
 
+    /// <summary>The shape being designed in (tanda U); the parts are always kept over 1920×1080.</summary>
+    private readonly OutputCanvas _shape = new();
+
     /// <summary>The window as the bench and the tests make it: without a picker and without questions.</summary>
     public SermonDesignWindow() : this(
         new SermonDesignEditor(
@@ -40,11 +44,22 @@ public sealed partial class SermonDesignWindow : Window
 
     /// <param name="askName">Asks the name of a new design (null: cancelled); by default, the window of a short text.</param>
     /// <param name="askReplace">Asks about a name already taken: replace (true), another (false), stop (null).</param>
+    /// <param name="canvas">The shape to design in; null is 16:9.</param>
+    /// <param name="keepShape">Keeps with the sermon the shape chosen here.</param>
     public SermonDesignWindow(SermonDesignEditor editor, IReadOnlyList<string> fonts, IColorPicker colorPicker,
-        Func<string, string?>? askName = null, Func<string, bool?>? askReplace = null)
+        Func<string, string?>? askName = null, Func<string, bool?>? askReplace = null,
+        SlideCanvas? canvas = null, Action<bool>? keepShape = null)
     {
         InitializeComponent();
         _editor = editor;
+        BigView.CanvasSource = _shape;
+        ShapeBar.Chosen += onScreenShape =>
+        {
+            keepShape?.Invoke(onScreenShape);
+            ApplyShape(DesignShapes.CanvasFor(onScreenShape));
+            DrawBoxes();
+        };
+        ApplyShape(canvas ?? SlideCanvas.Design);
         _colorPicker = colorPicker;
         _askName = askName ?? AskName;
         _askReplace = askReplace ?? (name => Notice.Choose(SermonDesignEditor.TakenQuestion(name),
@@ -136,6 +151,21 @@ public sealed partial class SermonDesignWindow : Window
 
     // ── Dibujo ───────────────────────────────────────────────────
 
+    private void ApplyShape(SlideCanvas canvas)
+    {
+        _shape.SetRatio(canvas.Ratio);
+        BoxesCanvas.Width = canvas.Width;
+        BoxesCanvas.Height = canvas.Height;
+        BigBox.AspectRatio = canvas.Ratio;
+        foreach (var thumb in new[] { TitleThumb, PointsThumb, VerseThumb })
+        {
+            thumb.CanvasShape = canvas;
+            ((AspectFitBox)thumb.Parent!).AspectRatio = canvas.Ratio;
+        }
+
+        ShapeBar.Show(canvas);
+    }
+
     private void Redraw()
     {
         if (_editor.Dressed(_editor.Kind) is not { } big)
@@ -152,7 +182,7 @@ public sealed partial class SermonDesignWindow : Window
     private void DrawBoxes()
     {
         BoxesCanvas.Children.Clear();
-        foreach (var outline in _editor.Outlines())
+        foreach (var outline in _editor.Outlines(_shape.Current))
         {
             var color = outline.IsRetouched ? Color.FromRgb(0xFF, 0xC8, 0x3D) : Color.FromArgb(0xB0, 0xFF, 0xFF, 0xFF);
             var box = new Rectangle

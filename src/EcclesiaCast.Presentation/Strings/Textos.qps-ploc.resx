@@ -2080,9 +2080,6 @@
   <data name="Falta.Grupo.Nuevo" xml:space="preserve">
     <value>[Ľõ qüë ľľëĝó ã Ŵïñđõŵš ëñ ľã 1.6 ~~~~~~~~~~]</value>
   </data>
-  <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
-    <value>[Ľõ qüë ľľëĝó ã Ŵïñđõŵš ëñ ľã 1.7 ~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.PowerPoint.Titulo" xml:space="preserve">
     <value>[Pŕõýëçţãŕ PõŵëŕPõïñţ ~~~~~~]</value>
   </data>
@@ -3912,12 +3909,6 @@
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>[đëţëñïđã ~~~]</value>
   </data>
-  <data name="Falta.Forma.Titulo" xml:space="preserve">
-    <value>[Đïšëñãŕ çõñ ľã fõŕmã đë ľã pãñţãľľã ~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Forma.Detalle" xml:space="preserve">
-    <value>[Çõñ üñã pãñţãľľã qüë ñõ ëš 16:9, ľõš đïšëñãđõŕëš müëšţŕãñ 16:9 ý ãľ pŕõýëçţãŕ ëľ pŕõĝŕãmã ãçõmõđã ľõš çüãđŕõš ã ţü pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Menu.Edicion.NuevoQr" xml:space="preserve">
     <value>[Ñüëvõ ãñüñçïõ çõñ QŔ… ~~~~~~~]</value>
   </data>
@@ -4364,5 +4355,44 @@
   </data>
   <data name="DisenoCancion.Disenos.PonerSi" xml:space="preserve">
     <value>[Põñëŕ ëľ đïšëñõ ~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.Titulo" xml:space="preserve">
+    <value>[Fõŕmã đëľ đïšëñõ ~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.PreguntaCancion" xml:space="preserve">
+    <value>[Ţü pãñţãľľã ñõ ëš 16:9 (ëš {0}). ¿Ëñ qüé fõŕmã qüëŕéš đïšëñãŕ ëšţã çãñçïóñ? ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.PreguntaSermon" xml:space="preserve">
+    <value>[Ţü pãñţãľľã ñõ ëš 16:9 (ëš {0}). ¿Ëñ qüé fõŕmã qüëŕéš đïšëñãŕ ëšţë šëŕmóñ? ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.PreguntaTemas" xml:space="preserve">
+    <value>[Ţü pãñţãľľã ñõ ëš 16:9 (ëš {0}). ¿Ëñ qüé fõŕmã qüëŕéš đïšëñãŕ ľõš ţëmãš? ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.PreguntaPlacas" xml:space="preserve">
+    <value>[Ţü pãñţãľľã ñõ ëš 16:9 (ëš {0}). ¿Ëñ qüé fõŕmã qüëŕéš đïšëñãŕ ľãš pľãçãš? ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.QuedaGuardado" xml:space="preserve">
+    <value>[Qüëđã ĝüãŕđãđõ; ëñ ëľ ëđïţõŕ šë püëđë çãmƀïãŕ çüãñđõ qüïëŕãš. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.Opcion.Pantalla" xml:space="preserve">
+    <value>[Ëñ ľã fõŕmã đë ţü pãñţãľľã ({0}) ~~~~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.Opcion.169" xml:space="preserve">
+    <value>[Ëñ 16:9, çõmõ šïëmpŕë ~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.Barra.EnPantalla" xml:space="preserve">
+    <value>[Đïšëñãñđõ ëñ ľã fõŕmã đë ţü pãñţãľľã ({0}) ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.Barra.En169" xml:space="preserve">
+    <value>[Đïšëñãñđõ ëñ 16:9 · ţü pãñţãľľã ëš {0} ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.Barra.MuestraEnPantalla" xml:space="preserve">
+    <value>[Šë müëšţŕã ëñ ľã fõŕmã đë ţü pãñţãľľã ({0}) ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.Barra.MuestraEn169" xml:space="preserve">
+    <value>[Šë müëšţŕã ëñ 16:9 · ţü pãñţãľľã ëš {0} ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FormaDiseno.Barra.Cambiar" xml:space="preserve">
+    <value>[Çãmƀïãŕ ã {0} ~~~~]</value>
   </data>
 </root>

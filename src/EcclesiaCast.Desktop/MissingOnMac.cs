@@ -33,9 +33,5 @@ internal static class MissingOnMac
         [
             new("Transmision", Textos.Falta_Transmision_Titulo, Textos.Falta_Transmision_Detalle),
         ]),
-        new(Textos.Falta_Grupo_Nuevo17,
-        [
-            new("Forma", Textos.Falta_Forma_Titulo, Textos.Falta_Forma_Detalle),
-        ]),
     ];
 }

@@ -7,9 +7,11 @@ using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Rendering;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -25,15 +27,30 @@ public sealed partial class ThemeManagerWindow : Window
     public static readonly IValueConverter FontOf =
         new FuncValueConverter<string?, FontFamily>(name => AvaloniaFontCatalog.Current.Resolve(name));
 
+    /// <summary>The shape being designed in (tanda U); the theme's box is kept over 1920×1080.</summary>
+    private SlideCanvas _canvas = SlideCanvas.Design;
+    private readonly OutputCanvas _shape = new();
+
     private readonly ThemeManagerViewModel _viewModel;
     private bool _dragging;
     private Point _dragOffset;
 
-    public ThemeManagerWindow(ThemeManagerViewModel viewModel, IFontCatalog fonts)
+    /// <param name="canvas">The shape to design in; null is 16:9.</param>
+    /// <param name="keepShape">Keeps the shape chosen here with the song; null for the themes.</param>
+    public ThemeManagerWindow(ThemeManagerViewModel viewModel, IFontCatalog fonts,
+        SlideCanvas? canvas = null, Action<bool>? keepShape = null)
     {
         InitializeComponent();
         ScreenFit.Open(this);
         _viewModel = viewModel;
+        PreviewView.CanvasSource = _shape;
+        ShapeBar.Chosen += onScreenShape =>
+        {
+            keepShape?.Invoke(onScreenShape);
+            ApplyShape(DesignShapes.CanvasFor(onScreenShape));
+            PlaceBox();
+        };
+        ApplyShape(canvas ?? SlideCanvas.Design);
 
         var families = fonts.InstalledFamilies().OrderBy(name => name, StringComparer.CurrentCulture).ToList();
         FontCombo.ItemsSource = families;
@@ -75,6 +92,26 @@ public sealed partial class ThemeManagerWindow : Window
         WpfEnter.IgnoredByTogglesAndLists(this);
     }
 
+    private void ApplyShape(SlideCanvas canvas)
+    {
+        EndDrag();
+        _canvas = canvas;
+        _shape.SetRatio(canvas.Ratio);
+        CanvasRoot.Width = ThemePreviewBox.WidthOf(canvas);
+        CanvasRoot.Height = ThemePreviewBox.HeightOf(canvas);
+
+        var row = DesignShapes.Fit(canvas, 76, 52);
+        Resources["RowThumbWidth"] = row.Width;
+        Resources["RowThumbHeight"] = row.Height;
+        var preset = DesignShapes.Fit(canvas, 118, 100);
+        Resources["PresetWidth"] = preset.Width;
+        Resources["PresetHeight"] = preset.Height;
+        ShapeBar.Show(canvas);
+    }
+
+    private void Thumbnail_Attached(object? sender, VisualTreeAttachmentEventArgs e) =>
+        ((Controls.SlideView)sender!).CanvasSource = _shape;
+
     private void Close_Click(object? sender, RoutedEventArgs e) => Close();
 
     private void CenterBoxH_Click(object? sender, RoutedEventArgs e) => Commit(CurrentBox().CenteredAcross());
@@ -89,11 +126,11 @@ public sealed partial class ThemeManagerWindow : Window
             PlaceBox();
     }
 
-    private void PlaceBox() => Show(_viewModel.PreviewBox());
+    private void PlaceBox() => Show(_viewModel.PreviewBox(_canvas));
 
     /// <summary>The box where the preview has it now.</summary>
     private ThemePreviewBox CurrentBox() => new(
-        Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height);
+        Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height) { Canvas = _canvas };
 
     private void Show(ThemePreviewBox box)
     {

@@ -215,9 +215,10 @@
                             <StackPanel>
                                 <TextBlock Text="{Binding Label}" FontSize="10" FontWeight="SemiBold"
                                            Foreground="{StaticResource MutedBrush}" Margin="2,0,0,3"/>
-                                <Border Width="150" Height="84" CornerRadius="4" ClipToBounds="True"
+                                <Border Width="{DynamicResource ThumbWidth}" Height="{DynamicResource ThumbHeight}" CornerRadius="4" ClipToBounds="True"
                                         BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
-                                    <controls:SlideView Slide="{Binding Slide}" IsHitTestVisible="False"/>
+                                    <controls:SlideView Slide="{Binding Slide}" IsHitTestVisible="False"
+                                                        AttachedToVisualTree="Thumbnail_Attached"/>
                                 </Border>
                             </StackPanel>
                         </DataTemplate>
@@ -232,6 +233,7 @@
 
         <!-- ── Lienzo de edición ── -->
         <DockPanel Grid.Row="0" Grid.Column="2">
+            <controls:DesignShapeBar Name="ShapeBar" DockPanel.Dock="Top"/>
             <Border DockPanel.Dock="Top" Theme="{StaticResource Panel}" Padding="8,6" Margin="0,0,0,8">
                 <TextBlock Text="Clic en un cuadro para elegirlo · doble clic para escribir · Tab pasa al siguiente · arrastrá la caja para moverla y las esquinas para el tamaño · el panel derecho da formato."
                            FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>

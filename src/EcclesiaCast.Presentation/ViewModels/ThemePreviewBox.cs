@@ -18,9 +18,30 @@ public readonly record struct ThemePreviewBox(double X, double Y, double Width, 
     /// <summary>The shape being designed in (tanda U); 16:9 unless the window says another.</summary>
     public SlideCanvas Canvas { get; init; } = SlideCanvas.Design;
 
-    private double CanvasWidth => Canvas.Width * Scale;
+    /// <summary>The size of the canvas the box is on.</summary>
+    public double CanvasWidth => WidthOf(Canvas);
 
-    private double CanvasHeight => Canvas.Height * Scale;
+    public double CanvasHeight => HeightOf(Canvas);
+
+    /// <summary>From the 1920 the places are kept over to the pixels of the canvas, across.</summary>
+    public double Across => AcrossOf(Canvas);
+
+    /// <summary>The same, down: over the 1080.</summary>
+    public double Down => DownOf(Canvas);
+
+    public static double WidthOf(SlideCanvas canvas) => canvas.Width * Scale;
+
+    public static double HeightOf(SlideCanvas canvas) => canvas.Height * Scale;
+
+    public static double AcrossOf(SlideCanvas canvas) => canvas.ScaleX * Scale;
+
+    public static double DownOf(SlideCanvas canvas) => canvas.ScaleY * Scale;
+
+    /// <summary>
+    /// A place kept on the canvas. A box as wide as the screen can come out a
+    /// hair wider than a canvas that is not 16:9 (1920 × 1620 / 1920).
+    /// </summary>
+    internal static double Keep(double place, double most) => Math.Clamp(place, 0, Math.Max(0, most));
 
     /// <summary>What an arrow moves the box, on the canvas.</summary>
     public const double ArrowStep = 4;
@@ -31,8 +52,8 @@ public readonly record struct ThemePreviewBox(double X, double Y, double Width, 
     /// <summary>Moved to a place, without leaving the canvas.</summary>
     public ThemePreviewBox MovedTo(double x, double y) => this with
     {
-        X = Math.Clamp(x, 0, CanvasWidth - Width),
-        Y = Math.Clamp(y, 0, CanvasHeight - Height),
+        X = Keep(x, CanvasWidth - Width),
+        Y = Keep(y, CanvasHeight - Height),
     };
 
     /// <summary>An arrow: <paramref name="right"/> and <paramref name="down"/> are -1, 0 or 1.</summary>
@@ -71,11 +92,9 @@ public sealed partial class ThemeManagerViewModel
     /// <summary>Takes to the theme the box as it was left on the preview.</summary>
     public void CommitBox(ThemePreviewBox box)
     {
-        var across = box.Canvas.ScaleX * ThemePreviewBox.Scale;
-        var down = box.Canvas.ScaleY * ThemePreviewBox.Scale;
-        BoxX = Math.Round(box.X / across);
-        BoxY = Math.Round(box.Y / down);
-        BoxWidth = Math.Round(box.Width / across);
-        BoxHeight = Math.Round(box.Height / down);
+        BoxX = Math.Round(box.X / box.Across);
+        BoxY = Math.Round(box.Y / box.Down);
+        BoxWidth = Math.Round(box.Width / box.Across);
+        BoxHeight = Math.Round(box.Height / box.Down);
     }
 }

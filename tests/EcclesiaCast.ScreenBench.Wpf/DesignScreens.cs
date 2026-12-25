@@ -59,7 +59,8 @@ internal static class DesignScreens
         return DialogScreens.Take(window);
     }
 
-    private static FrameworkElement Themes(int section, string? row = null, bool forSong = false)
+    internal static FrameworkElement Themes(
+        int section, string? row = null, bool forSong = false, Core.Presentation.SlideCanvas? canvas = null)
     {
         var (themes, settings, songs) = DesignSamples.ThemeLibrary();
         var viewModel = new ThemeManagerViewModel(
@@ -68,7 +69,7 @@ internal static class DesignScreens
             forSong ? DesignSamples.ThemeSong(songs) : null);
         if (row is not null)
             viewModel.SelectedRow = viewModel.Rows.First(r => r.Name == row);
-        var window = new ThemeManagerWindow(viewModel, Core.Presentation.SlideCanvas.Design, keepShape: null);
+        var window = new ThemeManagerWindow(viewModel, canvas ?? Core.Presentation.SlideCanvas.Design, keepShape: null);
         // Never shown, so it is told it loaded: it puts the text box in place.
         window.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
         viewModel.SectionIndex = section;

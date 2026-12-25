@@ -23,8 +23,8 @@ public partial class SlideView
     /// <summary>
     /// The output whose shape the slide takes: the projector's
     /// (<see cref="OutputCanvas.Main"/>), or another one, like a box of the
-    /// stage screen with its own shape. Null: the 1920×1080 of the designs,
-    /// which is what the designers draw on.
+    /// stage screen with its own shape, or the shape a designer draws in. Null:
+    /// the 1920×1080 of the designs.
     /// </summary>
     public OutputCanvas? CanvasSource
     {

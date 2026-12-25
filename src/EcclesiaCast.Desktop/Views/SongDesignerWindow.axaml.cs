@@ -37,8 +37,9 @@ public sealed class SongDesignerThumb(string label, SlideContent slide) : Observ
 }
 
 /// <summary>
-/// The song designer: the slide list on the left, the box over the 960 × 540
-/// canvas in the middle and the format panel on the right. What it decides is
+/// The song designer: the slide list on the left, the box over the canvas in
+/// the middle (16:9, or the shape of the screen; the boxes are always kept
+/// over 1920×1080) and the format panel on the right. What it decides is
 /// in <see cref="SongDesignerViewModel"/>; here only the mouse, the keys and
 /// the drawing.
 /// </summary>
@@ -47,6 +48,10 @@ public sealed partial class SongDesignerWindow : Window
     private const double Scale = SongDesignerViewModel.Scale;
 
     private readonly SongDesignerViewModel _vm;
+
+    /// <summary>The shape being designed in (tanda U), the same one for every preview here.</summary>
+    private readonly OutputCanvas _shape = new();
+    private readonly Action<bool>? _keepShape;
     private readonly ObservableCollection<SongDesignerThumb> _thumbs = [];
 
     private bool _loading;
@@ -69,11 +74,18 @@ public sealed partial class SongDesignerWindow : Window
     /// <summary>True while the box fields are being written from the canvas.</summary>
     private bool _syncingBox;
 
-    public SongDesignerWindow(SongDesignerViewModel viewModel, int selectIndex)
+    /// <param name="canvas">The shape to design in; null is 16:9.</param>
+    /// <param name="keepShape">Keeps with the song the shape chosen here.</param>
+    public SongDesignerWindow(SongDesignerViewModel viewModel, int selectIndex,
+        SlideCanvas? canvas = null, Action<bool>? keepShape = null)
     {
         InitializeComponent();
         ScreenFit.Open(this);
         _vm = viewModel;
+        _keepShape = keepShape;
+        Preview.CanvasSource = _shape;
+        ShapeBar.Chosen += ChooseShape;
+        ApplyShape(canvas ?? SlideCanvas.Design);
         if (_vm.IsSermon)
         {
             // A sermon (as WPF): its title, the marks, and the buttons work on its kinds of slide.
@@ -168,6 +180,46 @@ public sealed partial class SongDesignerWindow : Window
     }
 
     private int Selected => SlidesList.SelectedIndex;
+
+    /// <summary>What it works on, for the tests.</summary>
+    internal SongDesignerViewModel ViewModel => _vm;
+
+    // ── Forma del lienzo ─────────────────────────────────────────
+
+    /// <summary>
+    /// Lays the canvas, the slide list and the previews out in
+    /// <paramref name="canvas"/>. The boxes are only drawn again: nothing of
+    /// the slides changes.
+    /// </summary>
+    private void ApplyShape(SlideCanvas canvas)
+    {
+        EndDrag();
+        _vm.Canvas = canvas;
+        _shape.SetRatio(canvas.Ratio);
+        CanvasRoot.Width = ThemePreviewBox.WidthOf(canvas);
+        CanvasRoot.Height = ThemePreviewBox.HeightOf(canvas);
+
+        var thumb = DesignShapes.Fit(canvas, 150, 150);
+        Resources["ThumbWidth"] = thumb.Width;
+        Resources["ThumbHeight"] = thumb.Height;
+        ShapeBar.Show(canvas);
+
+        if (Selected >= 0 && _vm.OverrideOf(Selected) is { } over)
+            PlaceBox(over);
+        if (_fitMode)
+            FitZoom();
+    }
+
+    private void ChooseShape(bool onScreenShape)
+    {
+        if (_editing)
+            CommitEdit();
+        _keepShape?.Invoke(onScreenShape);
+        ApplyShape(DesignShapes.CanvasFor(onScreenShape));
+    }
+
+    private void Thumbnail_Attached(object? sender, VisualTreeAttachmentEventArgs e) =>
+        ((Controls.SlideView)sender!).CanvasSource = _shape;
 
     // ── Selección de diapositiva ─────────────────────────────────
 
@@ -437,6 +489,7 @@ public sealed partial class SongDesignerWindow : Window
         if (_editing)
             CommitEdit();
         _vm.EditTheme();
+        ApplyShape(_vm.SongShape); // the editor that opened has the same bar
         RedrawAll();
     }
 
@@ -720,7 +773,7 @@ public sealed partial class SongDesignerWindow : Window
     {
         var availW = CanvasScroll.Viewport.Width > 0 ? CanvasScroll.Viewport.Width : CanvasScroll.Bounds.Width;
         var availH = CanvasScroll.Viewport.Height > 0 ? CanvasScroll.Viewport.Height : CanvasScroll.Bounds.Height;
-        if (SongDesignerViewModel.FitZoom(availW, availH) is not { } zoom)
+        if (_vm.FitZoom(availW, availH) is not { } zoom)
             return;
 
         _zoom = zoom;
@@ -764,7 +817,7 @@ public sealed partial class SongDesignerWindow : Window
 
     /// <summary>The box where the canvas has it now.</summary>
     private ThemePreviewBox CurrentBox() => new(
-        Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height);
+        Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height) { Canvas = _vm.Canvas };
 
     private void Show(ThemePreviewBox box)
     {
@@ -780,16 +833,17 @@ public sealed partial class SongDesignerWindow : Window
         GhostLayer.Children.Clear();
         foreach (var ghost in _vm.Ghosts(Selected))
         {
+            var place = _vm.OnCanvas(ghost.X, ghost.Y, ghost.Width, ghost.Height);
             var outline = new Rectangle
             {
-                Width = ghost.Width * Scale,
-                Height = ghost.Height * Scale,
+                Width = place.Width,
+                Height = place.Height,
                 Stroke = new SolidColorBrush(Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF)),
                 StrokeThickness = 1,
                 StrokeDashArray = new AvaloniaList<double> { 4, 3 },
             };
-            Canvas.SetLeft(outline, ghost.X * Scale);
-            Canvas.SetTop(outline, ghost.Y * Scale);
+            Canvas.SetLeft(outline, place.X);
+            Canvas.SetTop(outline, place.Y);
             GhostLayer.Children.Add(outline);
 
             var tag = new Border
@@ -803,8 +857,8 @@ public sealed partial class SongDesignerWindow : Window
                     Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)),
                 },
             };
-            Canvas.SetLeft(tag, ghost.X * Scale);
-            Canvas.SetTop(tag, ghost.Y * Scale);
+            Canvas.SetLeft(tag, place.X);
+            Canvas.SetTop(tag, place.Y);
             GhostLayer.Children.Add(tag);
         }
     }
@@ -982,8 +1036,7 @@ public sealed partial class SongDesignerWindow : Window
     /// <summary>Mirrors the box the canvas shows into the numeric fields.</summary>
     private void UpdateBoxInfo()
     {
-        var (x, y, w, h, percent) = SongDesignerViewModel.BoxInfo(
-            Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height);
+        var (x, y, w, h, percent) = SongDesignerViewModel.BoxInfo(CurrentBox());
 
         _syncingBox = true;
         // A thin logo or a line is smaller than any box of text.
@@ -1026,9 +1079,7 @@ public sealed partial class SongDesignerWindow : Window
         if (Selected < 0 || sender is not Control control)
             return;
 
-        var box = CurrentBox();
-        var (x, y) = SongDesignerViewModel.AlignBox(control.Tag as string, box.X, box.Y, box.Width, box.Height);
-        Show(box with { X = x, Y = y });
+        Show(SongDesignerViewModel.AlignBox(control.Tag as string, CurrentBox()));
         CommitBox();
     }
 

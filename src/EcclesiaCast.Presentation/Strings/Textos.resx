@@ -2619,9 +2619,6 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
   <data name="Falta.Grupo.Nuevo" xml:space="preserve">
     <value>Lo que llegó a Windows en la 1.6</value>
   </data>
-  <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
-    <value>Lo que llegó a Windows en la 1.7</value>
-  </data>
   <data name="Falta.PowerPoint.Titulo" xml:space="preserve">
     <value>Proyectar PowerPoint</value>
   </data>
@@ -4630,12 +4627,6 @@ Tocá ⟳ para abrirlo otra vez.</value>
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>detenida</value>
   </data>
-  <data name="Falta.Forma.Titulo" xml:space="preserve">
-    <value>Diseñar con la forma de la pantalla</value>
-  </data>
-  <data name="Falta.Forma.Detalle" xml:space="preserve">
-    <value>Con una pantalla que no es 16:9, los diseñadores muestran 16:9 y al proyectar el programa acomoda los cuadros a tu pantalla.</value>
-  </data>
   <data name="Menu.Edicion.NuevoQr" xml:space="preserve">
     <value>Nuevo anuncio con QR…</value>
     <comment>Row of the Edit menu.</comment>
@@ -5132,5 +5123,57 @@ Tocá ⟳ para abrirlo otra vez.</value>
   <data name="DisenoCancion.Disenos.PonerSi" xml:space="preserve">
     <value>Poner el diseño</value>
     <comment>The yes of that question.</comment>
+  </data>
+  <data name="FormaDiseno.Titulo" xml:space="preserve">
+    <value>Forma del diseño</value>
+    <comment>Title of the question asked with a screen that is not 16:9.</comment>
+  </data>
+  <data name="FormaDiseno.PreguntaCancion" xml:space="preserve">
+    <value>Tu pantalla no es 16:9 (es {0}). ¿En qué forma querés diseñar esta canción?</value>
+    <comment>{0} is the shape of the screen: 3:2, 9:16…</comment>
+  </data>
+  <data name="FormaDiseno.PreguntaSermon" xml:space="preserve">
+    <value>Tu pantalla no es 16:9 (es {0}). ¿En qué forma querés diseñar este sermón?</value>
+    <comment>The same for a sermon.</comment>
+  </data>
+  <data name="FormaDiseno.PreguntaTemas" xml:space="preserve">
+    <value>Tu pantalla no es 16:9 (es {0}). ¿En qué forma querés diseñar los temas?</value>
+    <comment>The same for the themes, asked every time.</comment>
+  </data>
+  <data name="FormaDiseno.PreguntaPlacas" xml:space="preserve">
+    <value>Tu pantalla no es 16:9 (es {0}). ¿En qué forma querés diseñar las placas?</value>
+    <comment>The same for the name plates, asked every time.</comment>
+  </data>
+  <data name="FormaDiseno.QuedaGuardado" xml:space="preserve">
+    <value>Queda guardado; en el editor se puede cambiar cuando quieras.</value>
+    <comment>Under the question, for a song or a sermon.</comment>
+  </data>
+  <data name="FormaDiseno.Opcion.Pantalla" xml:space="preserve">
+    <value>En la forma de tu pantalla ({0})</value>
+    <comment>First button of the question.</comment>
+  </data>
+  <data name="FormaDiseno.Opcion.169" xml:space="preserve">
+    <value>En 16:9, como siempre</value>
+    <comment>Second button of the question.</comment>
+  </data>
+  <data name="FormaDiseno.Barra.EnPantalla" xml:space="preserve">
+    <value>Diseñando en la forma de tu pantalla ({0})</value>
+    <comment>The strip over the design editors.</comment>
+  </data>
+  <data name="FormaDiseno.Barra.En169" xml:space="preserve">
+    <value>Diseñando en 16:9 · tu pantalla es {0}</value>
+    <comment>The same, when 16:9 was chosen.</comment>
+  </data>
+  <data name="FormaDiseno.Barra.MuestraEnPantalla" xml:space="preserve">
+    <value>Se muestra en la forma de tu pantalla ({0})</value>
+    <comment>The strip over the gallery of designs, where it cannot be changed.</comment>
+  </data>
+  <data name="FormaDiseno.Barra.MuestraEn169" xml:space="preserve">
+    <value>Se muestra en 16:9 · tu pantalla es {0}</value>
+    <comment>The same, when 16:9 was chosen.</comment>
+  </data>
+  <data name="FormaDiseno.Barra.Cambiar" xml:space="preserve">
+    <value>Cambiar a {0}</value>
+    <comment>The button of the strip. {0} is a shape: 16:9, 3:2…</comment>
   </data>
 </root>

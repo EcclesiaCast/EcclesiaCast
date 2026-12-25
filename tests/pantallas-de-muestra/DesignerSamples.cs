@@ -197,7 +197,7 @@ internal static class DesignerSamples
     /// asks for it: the ready designs and one of the church's own, the one
     /// it wears marked, and its slides of each kind (tanda 28n).
     /// </summary>
-    public static LookGalleryRequest GalleryRequest()
+    public static LookGalleryRequest GalleryRequest(SlideCanvas? canvas = null)
     {
         var sermon = Sermon();
         var theme = SermonTheme();
@@ -216,7 +216,7 @@ internal static class DesignerSamples
             IsSermon = true,
             Choices = LookChoices.ForSermon(theme, false, null, [own]),
             Slides = slides,
-            Canvas = SlideCanvas.Design,
+            Canvas = canvas ?? SlideCanvas.Design,
         };
     }
 

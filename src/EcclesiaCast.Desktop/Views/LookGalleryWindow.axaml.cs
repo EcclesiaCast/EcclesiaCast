@@ -101,6 +101,15 @@ public sealed partial class LookGalleryWindow : Window
     private readonly Func<string, string, bool> _confirm;
     private LookGalleryCard? _hovered;
 
+    /// <summary>The shape the cards are drawn in (tanda U), read by their templates.</summary>
+    public SlideCanvas Shape { get; }
+
+    public double ShapeRatio => Shape.Ratio;
+
+    public double CardWidth => DesignShapes.Fit(Shape, 186, 150).Width;
+
+    public double CardHeight => DesignShapes.Fit(Shape, 186, 150).Height;
+
     /// <summary>The window as the previewer makes it: no cards.</summary>
     public LookGalleryWindow() : this(new LookGalleryRequest
     {
@@ -114,7 +123,11 @@ public sealed partial class LookGalleryWindow : Window
     public LookGalleryWindow(LookGalleryRequest request,
         Func<string, string, string, string?>? ask = null, Func<string, string, bool>? confirm = null)
     {
+        Shape = request.Canvas;
         InitializeComponent();
+        BigView.CanvasSource = new OutputCanvas(Shape);
+        BigBox.AspectRatio = Shape.Ratio;
+        ShapeBar.Show(Shape, canSwitch: false);
         _model = new LookGalleryModel(request);
         _backdrop = request.Backdrop as IImage;
         _ask = ask ?? AskText;

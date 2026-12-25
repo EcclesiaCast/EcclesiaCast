@@ -70,7 +70,7 @@ internal static class DesignerScreens
         return content;
     }
 
-    private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
+    internal static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
     {
         for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
         {
@@ -133,7 +133,7 @@ internal static class DesignerScreens
         return panel;
     }
 
-    private static IFontCatalog Fonts() =>
+    internal static IFontCatalog Fonts() =>
         Sample.Of<IFontCatalog>(("InstalledFamilies", (IReadOnlyList<string>)["Arial", "Segoe UI"]));
 
     /// <param name="box">What the picker edits: 0 the words, 1 the first extra box.</param>

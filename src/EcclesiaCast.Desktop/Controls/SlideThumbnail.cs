@@ -60,10 +60,16 @@ public sealed class SlideThumbnail : Border
     /// <summary>
     /// The card takes the shape of the output (an LED screen, the floating
     /// window, the monitor), as the grid of the main window does. The cards of
-    /// the designers keep the 1920×1080 of the designs.
+    /// the designers keep the 1920×1080 of the designs, or <see cref="CanvasShape"/>.
     /// </summary>
     public static readonly StyledProperty<bool> FollowsOutputProperty =
         AvaloniaProperty.Register<SlideThumbnail, bool>(nameof(FollowsOutput));
+
+    /// <summary>A shape given by a designer (tanda U), instead of following the output.</summary>
+    public static readonly StyledProperty<SlideCanvas> CanvasShapeProperty =
+        AvaloniaProperty.Register<SlideThumbnail, SlideCanvas>(nameof(CanvasShape), SlideCanvas.Design);
+
+    public SlideCanvas CanvasShape { get => GetValue(CanvasShapeProperty); set => SetValue(CanvasShapeProperty, value); }
 
     public IImage? OwnBackdrop { get => GetValue(OwnBackdropProperty); set => SetValue(OwnBackdropProperty, value); }
 
@@ -86,7 +92,7 @@ public sealed class SlideThumbnail : Border
         OutputCanvas.Main.Changed -= OnOutputCanvasChanged;
         if (listen && FollowsOutput)
             OutputCanvas.Main.Changed += OnOutputCanvasChanged;
-        UseShape(FollowsOutput ? OutputCanvas.Main.Current : SlideCanvas.Design);
+        UseShape(FollowsOutput ? OutputCanvas.Main.Current : CanvasShape);
     }
 
     private void OnOutputCanvasChanged(object? sender, EventArgs e) => UseShape(OutputCanvas.Main.Current);
@@ -140,7 +146,7 @@ public sealed class SlideThumbnail : Border
             || change.Property == BackdropBrightnessProperty || change.Property == IsVisibleProperty
             || change.Property == OwnBackdropProperty || change.Property == BackdropTintProperty)
             QueueRender();
-        else if (change.Property == FollowsOutputProperty)
+        else if (change.Property == FollowsOutputProperty || change.Property == CanvasShapeProperty)
             FollowOutput(listen: IsAttachedToVisualTree());
     }
 

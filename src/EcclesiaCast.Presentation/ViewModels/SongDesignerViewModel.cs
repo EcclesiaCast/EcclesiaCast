@@ -80,11 +80,15 @@ public sealed partial class SongDesignerViewModel
     /// <summary>The canvas of the window is half the size of the slide.</summary>
     public const double Scale = 0.5;
 
-    /// <summary>Size of the canvas of the window.</summary>
-    public const double CanvasW = 960;
+    /// <summary>
+    /// The shape being designed in (tanda U): 16:9 unless the window says
+    /// another. The boxes, the pictures and the codes are kept over 1920 ×
+    /// 1080 whatever it is, so changing it moves nothing.
+    /// </summary>
+    public SlideCanvas Canvas { get; set; } = SlideCanvas.Design;
 
-    /// <summary>Size of the canvas of the window.</summary>
-    public const double CanvasH = 540;
+    /// <summary>The canvas for the shape kept with the song: the editors opened from here can change it.</summary>
+    public SlideCanvas SongShape => DesignShapes.CanvasFor(_song.DesignOnScreenShape);
 
     private readonly Song _song;
     private SlideTheme _theme;
@@ -300,7 +304,7 @@ public sealed partial class SongDesignerViewModel
             Slides = slides,
             Focus = Math.Max(0, picked.ToList().IndexOf(Math.Max(0, selected))),
             InEditor = true,
-            Canvas = DesignShapes.CanvasFor(_song.DesignOnScreenShape),
+            Canvas = Canvas,
             Backdrop = _look.Backdrop,
         });
         if (answer is null)
@@ -819,11 +823,12 @@ public sealed partial class SongDesignerViewModel
 
         int? best = null;
         var bestArea = double.MaxValue;
+        var (across, down) = (ThemePreviewBox.AcrossOf(Canvas), ThemePreviewBox.DownOf(Canvas));
 
         void Consider(int index, double x, double y, double w, double h)
         {
             var area = w * h;
-            if (pointX >= x * Scale && pointX <= (x + w) * Scale && pointY >= y * Scale && pointY <= (y + h) * Scale
+            if (pointX >= x * across && pointX <= (x + w) * across && pointY >= y * down && pointY <= (y + h) * down
                 && area <= bestArea)
             {
                 best = index;
@@ -869,13 +874,23 @@ public sealed partial class SongDesignerViewModel
 
     /// <summary>
     /// The chosen box as the canvas draws it. The canvas is the theme editor's
-    /// (960 × 540, half the slide), so dragging, the arrows (4 pixels, 1 with
-    /// Ctrl or ⌘) and the handles are those of <see cref="ThemePreviewBox"/>.
+    /// (half the slide: 960 × 540 on a 16:9 one), so dragging, the arrows (4
+    /// pixels, 1 with Ctrl or ⌘) and the handles are those of <see cref="ThemePreviewBox"/>.
     /// </summary>
     public ThemePreviewBox PreviewBox(SlideOverride over)
     {
         var (x, y, w, h) = BoxRect(over);
-        return new ThemePreviewBox(x * Scale, y * Scale, w * Scale, h * Scale);
+        return OnCanvas(x, y, w, h);
+    }
+
+    /// <summary>A place in pixels of the slide, on the canvas being designed on.</summary>
+    public ThemePreviewBox OnCanvas(double x, double y, double width, double height)
+    {
+        var placed = Canvas.Place(x, y, width, height);
+        return new ThemePreviewBox(placed.X * Scale, placed.Y * Scale, placed.Width * Scale, placed.Height * Scale)
+        {
+            Canvas = Canvas,
+        };
     }
 
     /// <summary>
@@ -888,19 +903,20 @@ public sealed partial class SongDesignerViewModel
         var decimals = ElementIndex(slide) >= 0 ? 2 : 0;
         SetBoxGeometry(
             slide,
-            Math.Round(box.X / Scale),
-            Math.Round(box.Y / Scale),
-            Math.Round(box.Width / Scale, decimals),
-            Math.Round(box.Height / Scale, decimals));
+            Math.Round(box.X / box.Across),
+            Math.Round(box.Y / box.Down),
+            Math.Round(box.Width / box.Across, decimals),
+            Math.Round(box.Height / box.Down, decimals));
     }
 
     // ── Zoom of the canvas ───────────────────────────────────────
 
     /// <summary>The zoom that fits the whole canvas in the space there is, with a small margin; null when there is no space yet.</summary>
-    public static double? FitZoom(double availableWidth, double availableHeight) =>
+    public double? FitZoom(double availableWidth, double availableHeight) =>
         availableWidth <= 0 || availableHeight <= 0
             ? null
-            : Math.Max(0.1, Math.Min(availableWidth / CanvasW, availableHeight / CanvasH) * 0.97);
+            : Math.Max(0.1, Math.Min(availableWidth / ThemePreviewBox.WidthOf(Canvas),
+                availableHeight / ThemePreviewBox.HeightOf(Canvas)) * 0.97);
 
     /// <summary>«+»: ten points more, up to 300 %.</summary>
     public static double ZoomIn(double zoom) => Math.Min(3, zoom + 0.1);
@@ -911,63 +927,49 @@ public sealed partial class SongDesignerViewModel
     /// <summary>What the label beside the zoom buttons says.</summary>
     public static string ZoomText(double zoom) => $"{zoom * 100:0}%";
 
-    /// <summary>The numbers the box fields show for a box on the canvas (left, top, width, height in canvas pixels).</summary>
-    public static (double X, double Y, double Width, double Height, double Percent) BoxInfo(
-        double left, double top, double width, double height)
-    {
-        var x = left / Scale;
-        var y = top / Scale;
-        var w = width / Scale;
-        var h = height / Scale;
-        return (Math.Round(x), Math.Round(y), Math.Round(w), Math.Round(h), Math.Round(w / CanvasW * Scale * 100));
-    }
+    /// <summary>The numbers the box fields show for a box on the canvas: pixels of the 1920 × 1080 it is kept over.</summary>
+    public static (double X, double Y, double Width, double Height, double Percent) BoxInfo(ThemePreviewBox box) =>
+        (Math.Round(box.X / box.Across), Math.Round(box.Y / box.Down),
+            Math.Round(box.Width / box.Across), Math.Round(box.Height / box.Down),
+            Math.Round(box.Width / box.CanvasWidth * 100));
 
     /// <summary>
     /// The box resized to a percentage of the screen, keeping its current
     /// centre so stepping 80 → 81 → 82 % grows it in place instead of
     /// snapping back to the middle of the slide. In canvas pixels.
     /// </summary>
-    public static (double Left, double Top, double Width, double Height) ResizeToPercent(
-        double left, double top, double width, double height, double percentField)
+    public static ThemePreviewBox ResizeToPercent(ThemePreviewBox box, double percentField)
     {
         var percent = Math.Clamp(percentField / 100, 0.1, 1);
-        var w = CanvasW * percent;
-        var h = CanvasH * percent;
-        var centerX = left + width / 2;
-        var centerY = top + height / 2;
-
-        return (Math.Clamp(centerX - w / 2, 0, CanvasW - w), Math.Clamp(centerY - h / 2, 0, CanvasH - h), w, h);
+        var w = box.CanvasWidth * percent;
+        var h = box.CanvasHeight * percent;
+        return (box with { Width = w, Height = h }).MovedTo(
+            box.X + box.Width / 2 - w / 2, box.Y + box.Height / 2 - h / 2);
     }
 
-    /// <summary>The box for the X / Y / width / height typed (in pixels of the slide), in canvas pixels, kept inside the canvas.</summary>
-    public static (double Left, double Top, double Width, double Height) FromTypedFields(
-        double x, double y, double width, double height)
-    {
-        var w = Math.Clamp(width * Scale, 20, CanvasW);
-        var h = Math.Clamp(height * Scale, 20, CanvasH);
-        return (Math.Clamp(x * Scale, 0, CanvasW - w), Math.Clamp(y * Scale, 0, CanvasH - h), w, h);
-    }
+    /// <summary><paramref name="box"/> with the X / Y / width / height typed (in pixels of the slide), kept inside the canvas.</summary>
+    public static ThemePreviewBox FromTypedFields(ThemePreviewBox box, double x, double y, double width, double height) =>
+        (box with
+        {
+            Width = Math.Clamp(width * box.Across, 20, box.CanvasWidth),
+            Height = Math.Clamp(height * box.Down, 20, box.CanvasHeight),
+        }).MovedTo(x * box.Across, y * box.Down);
 
     /// <summary>
     /// Where a box goes for one of the alignment buttons («HL», «HC», «HR», «VT», «VC», «VB»,
-    /// «CC»); an unknown name leaves it where it is. In canvas pixels.
+    /// «CC»); an unknown name leaves it where it is.
     /// </summary>
-    public static (double Left, double Top) AlignBox(string? tag, double left, double top, double width, double height)
+    public static ThemePreviewBox AlignBox(string? tag, ThemePreviewBox box) => tag switch
     {
-        double x = left, y = top;
-        switch (tag)
-        {
-            case "HL": x = 0; break;
-            case "HC": x = (CanvasW - width) / 2; break;
-            case "HR": x = CanvasW - width; break;
-            case "VT": y = 0; break;
-            case "VC": y = (CanvasH - height) / 2; break;
-            case "VB": y = CanvasH - height; break;
-            case "CC": x = (CanvasW - width) / 2; y = (CanvasH - height) / 2; break;
-        }
-
-        return (x, y);
-    }
+        "HL" => box with { X = 0 },
+        "HC" => box.CenteredAcross(),
+        "HR" => box with { X = box.CanvasWidth - box.Width },
+        "VT" => box with { Y = 0 },
+        "VC" => box.CenteredDown(),
+        "VB" => box with { Y = box.CanvasHeight - box.Height },
+        "CC" => box.CenteredAcross().CenteredDown(),
+        _ => box,
+    };
 
     // ── Actions ──────────────────────────────────────────────────
 

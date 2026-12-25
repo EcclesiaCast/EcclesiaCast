@@ -169,6 +169,8 @@
                     <TextBlock Text="{t:T DisenoSermon.VistaPrevia}" Theme="{StaticResource PanelTitle}"/>
                 </DockPanel>
 
+                <controls:DesignShapeBar Name="ShapeBar" DockPanel.Dock="Top" Margin="14,0,14,8"/>
+
                 <StackPanel DockPanel.Dock="Bottom" Margin="14,12,14,12">
                     <TextBlock Classes="hint" Margin="0,0,0,6" Text="{t:T DisenoSermon.ElegiQue}"/>
                     <UniformGrid Rows="1" Columns="3">
@@ -202,7 +204,7 @@
                     </UniformGrid>
                 </StackPanel>
 
-                <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
+                <controls:AspectFitBox Name="BigBox" FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
                     <Grid ClipToBounds="True">
                         <Border Background="{StaticResource CheckerBrush}"/>
                         <Image Name="BigBackdrop" Stretch="UniformToFill"/>

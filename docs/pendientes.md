@@ -232,6 +232,13 @@ Encontrado al revisar la 28ab. En la interfaz nueva está arreglado; en la de si
 - **La actualización dice «No se pudo descargar» si el antivirus tiene abierto el instalador recién bajado.**
   Se arregla con `BusyFilePatience` en `Services/UpdateChecker.cs`; la Mac tampoco lo usa.
 
+### «Tamaño de la caja (%)» en una pantalla que no es 16:9, en el diseñador de siempre (25/12/2026)
+
+Encontrado al portar la tanda 28ac, leyendo el código; en la interfaz nueva ya está bien. Diseñando en la forma
+de una pantalla que no es 16:9, cambiar «Tamaño de la caja (%)» de una imagen o un círculo calcula el alto en
+puntos del lienzo y no sobre 1920×1080: la caja cambia de proporción y el círculo queda ovalado
+(`Views/SongDesignerWindow.xaml.cs`, `SizePercent_Changed`).
+
 ### Una placa con QR y nombre largo se sale de una salida vertical (24/12/2026)
 
 Encontrado al revisar la tanda 28y, dibujando la interfaz nueva; la de siempre usa las mismas medidas,

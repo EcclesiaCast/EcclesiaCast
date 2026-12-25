@@ -136,15 +136,6 @@
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>on hold</value>
   </data>
-  <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
-    <value>What came to Windows in 1.7</value>
-  </data>
-  <data name="Falta.Forma.Titulo" xml:space="preserve">
-    <value>Designing in the shape of the screen</value>
-  </data>
-  <data name="Falta.Forma.Detalle" xml:space="preserve">
-    <value>With a screen that is not 16:9, the designers show 16:9 and the program fits the boxes to your screen when projecting.</value>
-  </data>
   <data name="Menu.Edicion.NuevoQr" xml:space="preserve">
     <value>New announcement with QR…</value>
   </data>
@@ -659,5 +650,44 @@ The separate addresses keep working the same. Sermons have their own (/salida/se
   </data>
   <data name="DisenoCancion.Disenos.PonerSi" xml:space="preserve">
     <value>Use the design</value>
+  </data>
+  <data name="FormaDiseno.Titulo" xml:space="preserve">
+    <value>Shape of the design</value>
+  </data>
+  <data name="FormaDiseno.PreguntaCancion" xml:space="preserve">
+    <value>Your screen is not 16:9 (it is {0}). In which shape do you want to design this song?</value>
+  </data>
+  <data name="FormaDiseno.PreguntaSermon" xml:space="preserve">
+    <value>Your screen is not 16:9 (it is {0}). In which shape do you want to design this sermon?</value>
+  </data>
+  <data name="FormaDiseno.PreguntaTemas" xml:space="preserve">
+    <value>Your screen is not 16:9 (it is {0}). In which shape do you want to design the themes?</value>
+  </data>
+  <data name="FormaDiseno.PreguntaPlacas" xml:space="preserve">
+    <value>Your screen is not 16:9 (it is {0}). In which shape do you want to design the plates?</value>
+  </data>
+  <data name="FormaDiseno.QuedaGuardado" xml:space="preserve">
+    <value>It is saved; you can change it in the editor whenever you want.</value>
+  </data>
+  <data name="FormaDiseno.Opcion.Pantalla" xml:space="preserve">
+    <value>In the shape of your screen ({0})</value>
+  </data>
+  <data name="FormaDiseno.Opcion.169" xml:space="preserve">
+    <value>In 16:9, as always</value>
+  </data>
+  <data name="FormaDiseno.Barra.EnPantalla" xml:space="preserve">
+    <value>Designing in the shape of your screen ({0})</value>
+  </data>
+  <data name="FormaDiseno.Barra.En169" xml:space="preserve">
+    <value>Designing in 16:9 · your screen is {0}</value>
+  </data>
+  <data name="FormaDiseno.Barra.MuestraEnPantalla" xml:space="preserve">
+    <value>Shown in the shape of your screen ({0})</value>
+  </data>
+  <data name="FormaDiseno.Barra.MuestraEn169" xml:space="preserve">
+    <value>Shown in 16:9 · your screen is {0}</value>
+  </data>
+  <data name="FormaDiseno.Barra.Cambiar" xml:space="preserve">
+    <value>Change to {0}</value>
   </data>
 </root>

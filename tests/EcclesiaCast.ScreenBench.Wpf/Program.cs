@@ -137,6 +137,8 @@ public static class Program
             yield return screen;
         foreach (var screen in DesignScreens.All())
             yield return screen;
+        foreach (var screen in ShapeScreens.All())
+            yield return screen;
         foreach (var screen in DesignerScreens.All())
             yield return screen;
         foreach (var screen in TransmissionScreens.All())

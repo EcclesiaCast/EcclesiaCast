@@ -98,6 +98,8 @@
                     <TextBlock Text="{t:T Galeria.VistaPrevia}" Theme="{StaticResource PanelTitle}"/>
                 </DockPanel>
 
+                <controls:DesignShapeBar Name="ShapeBar" DockPanel.Dock="Top" Margin="14,0,14,8"/>
+
                 <StackPanel DockPanel.Dock="Bottom" Margin="14,10,14,12">
                     <!-- El nombre y qué hace el que se está mirando -->
                     <StackPanel Orientation="Horizontal">
@@ -146,9 +148,10 @@
                                         ToolTip.Tip="{t:T Galeria.VerlaGrande}"
                                         AutomationProperties.Name="{Binding Label}">
                                     <StackPanel>
-                                        <controls:AspectFitBox AspectRatio="1.7777777" MaxBoxHeight="160">
+                                        <controls:AspectFitBox AspectRatio="{Binding $parent[views:LookGalleryWindow].ShapeRatio}" MaxBoxHeight="160">
                                             <Border CornerRadius="3" ClipToBounds="True">
                                                 <controls:SlideThumbnail Slide="{Binding Preview}" Backdrop="{Binding Backdrop}"
+                                                                         CanvasShape="{Binding $parent[views:LookGalleryWindow].Shape}"
                                                                          IsHitTestVisible="False"/>
                                             </Border>
                                         </controls:AspectFitBox>
@@ -161,7 +164,7 @@
                     </ItemsControl>
                 </StackPanel>
 
-                <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
+                <controls:AspectFitBox Name="BigBox" FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
                     <Grid ClipToBounds="True">
                         <!-- Sin fondo propio, lo que no tiene fondo se ve a cuadros, como en Temas -->
                         <Border Background="{StaticResource CheckerBrush}"/>
@@ -197,9 +200,11 @@
                                 <!-- Una tarjeta -->
                                 <StackPanel Width="186" IsVisible="{Binding IsCard}"
                                             ToolTip.Tip="{Binding Description}">
-                                    <Grid Height="104.6">
+                                    <Grid Width="{Binding $parent[views:LookGalleryWindow].CardWidth}"
+                                          Height="{Binding $parent[views:LookGalleryWindow].CardHeight}">
                                         <Border CornerRadius="3" ClipToBounds="True">
                                             <controls:SlideThumbnail Slide="{Binding Preview}" Backdrop="{Binding Backdrop}"
+                                                                     CanvasShape="{Binding $parent[views:LookGalleryWindow].Shape}"
                                                                      IsHitTestVisible="False"/>
                                         </Border>
                                         <Border Background="{StaticResource OnBrush}" CornerRadius="3" Padding="6,1"

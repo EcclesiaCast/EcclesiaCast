@@ -21,9 +21,12 @@ public sealed partial class NamePlateDesignerWindow : Window
     private readonly NamePlateDesignerViewModel _vm;
     private bool _loading;
 
-    public NamePlateDesignerWindow(NamePlateDesignerViewModel viewModel)
+    /// <param name="canvas">The shape to look at the plate in; null is 16:9.</param>
+    public NamePlateDesignerWindow(NamePlateDesignerViewModel viewModel, SlideCanvas? canvas = null)
     {
         InitializeComponent();
+        ShapeBar.Chosen += onScreenShape => ApplyShape(DesignShapes.CanvasFor(onScreenShape));
+        ApplyShape(canvas ?? SlideCanvas.Design);
         _vm = viewModel;
         Preview.Slide = new SlideContent(NamePlateDesignerViewModel.SampleLyric);
 
@@ -87,6 +90,14 @@ public sealed partial class NamePlateDesignerWindow : Window
 
     /// <summary>What «Guardar» hands back.</summary>
     public NamePlateDesignerResult Design => _vm.Design;
+
+    /// <summary>The shape the plate is looked at in (tanda U).</summary>
+    private void ApplyShape(SlideCanvas canvas)
+    {
+        Preview.CanvasSource = new OutputCanvas(canvas);
+        PreviewBox.AspectRatio = canvas.Ratio;
+        ShapeBar.Show(canvas);
+    }
 
     // ── La lista ─────────────────────────────────────────────────
 

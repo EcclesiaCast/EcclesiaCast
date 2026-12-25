@@ -2746,8 +2746,8 @@ rápido junto a la placa y la transmisión vertical. Al guardar, los editores no
 **Hechos en la 28y (24/12/2026):** 4 y 5.
 **Hechos en la 28z (24/12/2026):** 6 y 7.
 **Hechos en la 28aa (25/12/2026):** 8.
-**Hechos en la 28ab (25/12/2026):** 9. Queda el 10, que «Qué falta en Mac» y `sitio/mac.html`
-(sin publicar) sigue nombrando.
+**Hechos en la 28ab (25/12/2026):** 9.
+**Hecho en la 28ac (25/12/2026):** 10. **No queda ninguno de los 11.**
 
 1. ~~**Ajustes → Pantallas → «Pantalla LED»** (M).~~ Sin esto, una LED sólo se configura abriendo la de
    siempre. Falta la sección entera: a qué salida se aplica, la casilla, ancho, alto, desde dónde,
@@ -2788,7 +2788,7 @@ rápido junto a la placa y la transmisión vertical. Al guardar, los editores no
    `OwnSlideLayoutSettings` (ya se carga al abrir), `OwnSlideLayouts`. Ojo al portarlo: aplicar un diseño
    guardado cambia las imágenes de la diapositiva por las del diseño, aunque el diseño no tenga ninguna.
    Resuelto en la 28ab: el diseñador no tiene Ctrl+Z, así que pregunta antes.
-10. **Diseñar en la forma de la pantalla** (G). Con una pantalla que no es 16:9: la pregunta «Forma del
+10. ~~**Diseñar en la forma de la pantalla** (G).~~ Con una pantalla que no es 16:9: la pregunta «Forma del
     diseño», la barra para cambiarla, y el lienzo, las miniaturas y las cajas en esa forma, en el
     diseñador, «Diseño del sermón», Temas, el editor de placas y la galería de diseños. Hoy esos editores
     muestran 16:9 y la salida acomoda las cajas. Común: `Services/DesignShapes.cs` (en `Presentation`). WPF:
@@ -2968,6 +2968,26 @@ las tarjetas de Medios la pone `FramedMediaPreview`; `SlideThumbnail` ya la ten�
 
 Igual que en WPF: no hay «dejar de repetir» (se borra en cada diapositiva), ni duplicar, ni tecla para borrar
 en el lienzo. Quitar una imagen de una diapositiva no borra el archivo, que otra puede estar usando.
+
+**Tanda 28ac (25/12/2026): diseñar en la forma de la pantalla.** `Controls/DesignShapeBar.cs` y
+`Services/DesignShapeQuestion.cs` son los de WPF; los textos están en `FormaDiseno.*`, en los cuatro idiomas.
+
+- Todo se sigue guardando sobre 1920×1080: `ThemePreviewBox.Canvas` y `SongDesignerViewModel.Canvas` sólo dicen
+  cómo se dibuja. Cambiar la forma no escribe nada en la canción, salvo la forma elegida.
+- Igual que en WPF: cerrar la pregunta sin contestar diseña en la forma de la pantalla y vuelve a preguntar la
+  próxima vez; la forma se guarda al apretar la barra, aunque después se cancele el diseñador; y si la pantalla
+  se desenchufa con un editor abierto, ese editor sigue en la forma con la que se abrió.
+- Distinto de WPF, a propósito: en inglés la forma se escribe «2.5:1»; y «Tamaño de la caja (%)» no deforma
+  imágenes ni círculos en una pantalla que no es 16:9 (en WPF sí: ver `docs/pendientes.md`).
+- El banco de WPF nunca «carga» los controles y dibujaba las diapositivas en 16:9: `ShapeScreens` les avisa a
+  mano. Con eso las cinco ventanas coinciden en 3:2, 9:16 y 2,5:1. Queda la letra Sitka en negrita, que
+  Avalonia dibuja más ancha (ya se sabía): en 3:2 el título de muestra pasa a dos renglones.
+
+**Repaso de los 11 puntos contra el código (28ac).** Se compararon los controles con nombre, los textos y las
+órdenes de las once ventanas de WPF que nombra esta sección: no falta ninguno. «Qué falta en Mac» ya no nombra
+nada de la 1.7.
+
+Sin comprobar: el programa abierto, una LED y una Mac reales.
 
 ### Revisión de la 28aa (25/12/2026)
 
