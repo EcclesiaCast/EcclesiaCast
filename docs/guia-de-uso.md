@@ -779,6 +779,7 @@ En el mismo editor (canciones y sermones):
 - **🖼 Imagen…** pone una imagen (PNG sin fondo, JPG o BMP). El programa guarda
   su propia copia, así que podés mover o borrar el archivo original. Al
   cambiarle el tamaño no se deforma.
+  Si el archivo parece incompleto (una descarga cortada), pregunta antes de agregarlo.
 - **◼ Figura ▾** agrega un rectángulo, un rectángulo redondeado, un círculo o
   una línea (con **⟳ Horizontal / vertical** la girás).
 - En la pestaña **Elemento** están el color, la **Opacidad**, las **Esquinas**
