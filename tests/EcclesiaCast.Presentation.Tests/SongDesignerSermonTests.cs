@@ -147,6 +147,31 @@ public sealed class SongDesignerSermonTests
         Assert.Equal(120, reset.BoxX);
     }
 
+    /// <summary>The pictures and the slide's own background are not its format: no reset takes them away.</summary>
+    [Theory]
+    [InlineData("Puntos", null)]
+    [InlineData("Versículo", VerseLook.Sermon)]
+    [InlineData("Versículo", VerseLook.Bible)]
+    [InlineData("Mía", null)]
+    public void Resetting_a_sermon_slide_keeps_its_pictures_and_its_background(string label, VerseLook? look)
+    {
+        var slide = new SongSection { Label = label, Text = "Algo" };
+        var verses = look is { } l ? new SlideVerses("p1", 43, "Juan", 3, 16, 16) { Look = l } : null;
+        slide.SetOverride(new SlideOverride(TextColor: "#FF0000", Verses: verses, BackgroundMediaId: 7,
+            Elements: [new SlideElement(ElementKind.Circle, 10, 20, 300, 300)]));
+        var song = Sermon(slide);
+        var vm = New(song);
+
+        vm.SelectSlide(0);
+        vm.ResetSlide(0);
+        vm.Save();
+
+        var saved = song.Sections[0].GetOverride()!;
+        Assert.NotEqual("#FF0000", saved.TextColor);
+        Assert.Equal(7, saved.BackgroundMediaId);
+        Assert.Equal(ElementKind.Circle, Assert.Single(saved.FreeElements).Kind);
+    }
+
     [Fact]
     public void Resetting_a_slide_with_no_format_puts_it_back_under_the_theme()
     {

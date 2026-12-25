@@ -559,6 +559,35 @@ public sealed class SongDesignerViewModelTests
         Assert.Null(song.Sections[0].StyleJson);
     }
 
+    /// <summary>
+    /// A design saved before goes away for good, but not the slide's pictures
+    /// or its own background, whether it is worked on again afterwards or not.
+    /// </summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Resetting_a_slide_saved_with_a_design_keeps_its_pictures_and_its_background(bool editedAfter)
+    {
+        var song = TwoSlides(System.Text.Json.JsonSerializer.Serialize(new SlideOverride(FontFamily: "Georgia",
+            TextColor: "#FF0000", BackgroundMediaId: 7, Elements: [new SlideElement(ElementKind.Circle, 10, 20, 300, 300)])));
+        var vm = New(song);
+        vm.SelectSlide(1);
+
+        var shown = vm.ResetSlide(1);
+        Assert.Equal((7, 1), (shown.BackgroundMediaId!.Value, shown.FreeElements.Count));
+        // Cancelling has to leave the song as it was.
+        Assert.Equal("Georgia", song.Sections[1].GetOverride()!.FontFamily);
+        if (editedAfter)
+            vm.ApplyStyle(1, Form(font: "Arial"));
+        vm.Save();
+
+        var saved = song.Sections[1].GetOverride()!;
+        Assert.Equal(editedAfter ? "Arial" : null, saved.FontFamily);
+        Assert.Equal(editedAfter, saved.HasBox);
+        Assert.Equal(7, saved.BackgroundMediaId);
+        Assert.Equal(ElementKind.Circle, Assert.Single(saved.FreeElements).Kind);
+    }
+
     [Fact]
     public void A_new_slide_goes_after_the_chosen_one_and_the_edits_stay_with_their_slides()
     {

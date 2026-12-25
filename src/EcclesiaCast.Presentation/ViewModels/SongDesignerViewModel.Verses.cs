@@ -167,7 +167,12 @@ public sealed partial class SongDesignerViewModel
                     && SermonVerses.IsUnfilled(_working[selected].Label, _texts[selected], _overrides[selected]);
         var at = selected < 0 ? _working.Count : fills ? selected : selected + 1;
         if (fills)
+        {
+            // What was put on it (pictures, its background) goes to the slide that takes its place.
+            slides[0].SetOverride(KeepOwn(slides[0].GetOverride(), _overrides[selected]));
             RemoveSlides([selected]);
+        }
+
         InsertSlides(at, slides);
         return new ListChange(_cursor, slides[0].GetOverride()!.Verses!.Passage, at);
     }
@@ -187,13 +192,14 @@ public sealed partial class SongDesignerViewModel
             passage, secondVerses.Count > 0 ? second : null, secondVerses);
 
         // Verses added to a passage look like its other slides: the letter of
-        // each version, the places and the colours (tanda N).
-        if (sample?.Verses?.Look == look)
+        // each version, the places and the colours (tanda N). Its pictures and
+        // its own background go on them too, also when the look changes.
+        if (sample is not null)
         {
             foreach (var slide in slides)
             {
-                var copied = SlideFormats.CopyFormat(sample, slide.GetOverride());
-                slide.SetOverride(copied is null ? null : copied with { Elements = sample.Elements });
+                var own = slide.GetOverride();
+                slide.SetOverride(KeepOwn(sample.Verses?.Look == look ? SlideFormats.CopyFormat(sample, own) : own, sample));
             }
         }
 

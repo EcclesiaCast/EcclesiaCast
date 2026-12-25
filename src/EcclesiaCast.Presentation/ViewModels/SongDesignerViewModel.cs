@@ -873,18 +873,27 @@ public sealed partial class SongDesignerViewModel
         for (var i = 0; i < _overrides.Count; i++)
         {
             var own = _overrides[i];
-            var kept = new SlideOverride(Elements: own?.Elements, BackgroundMediaId: own?.BackgroundMediaId);
-            _overrides[i] = source is null
-                ? kept.IsEmpty ? null : kept
-                : source with { Boxes = own?.Boxes, Elements = own?.Elements, BackgroundMediaId = own?.BackgroundMediaId };
+            _overrides[i] = KeepOwn(source is null ? null : source with { Boxes = own?.Boxes }, own);
             _touched.Add(i);
         }
+    }
+
+    /// <summary>
+    /// <paramref name="design"/> with the pictures, the shapes and the background
+    /// of <paramref name="own"/>, which are the slide's and not format: no change
+    /// of look takes them away. Null when nothing is left.
+    /// </summary>
+    private static SlideOverride? KeepOwn(SlideOverride? design, SlideOverride? own)
+    {
+        var kept = (design ?? new SlideOverride()) with { Elements = own?.Elements, BackgroundMediaId = own?.BackgroundMediaId };
+        return kept.IsEmpty ? null : kept;
     }
 
     /// <summary>
     /// Puts the slide back under the theme's control, dropping its own design.
     /// A sermon's slide goes back to its format instead (title, points,
     /// verse…), keeping its words; a verse in the Bible's look, to the Bible theme.
+    /// Its pictures, shapes and own background stay in every case.
     /// </summary>
     public SlideOverride ResetSlide(int slide)
     {
@@ -907,8 +916,10 @@ public sealed partial class SongDesignerViewModel
             return _overrides[slide]!;
         }
 
-        _overrides[slide] = EnsureBox(slide, null);
-        _touched.Remove(slide);
+        // On its section too: a slide that is not touched is saved as it came,
+        // and a design saved before would come back.
+        SetSlideDesign(slide, KeepOwn(null, _overrides[slide]));
+        _overrides[slide] = EnsureBox(slide, _overrides[slide]);
         return _overrides[slide]!;
     }
 

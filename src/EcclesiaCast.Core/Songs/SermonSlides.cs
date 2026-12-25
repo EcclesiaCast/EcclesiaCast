@@ -276,7 +276,8 @@ public static class SermonSlides
     /// boxes, sizes and places of its format, as when it was new, keeping the
     /// words. The main text is not part of the result (it stays as it is);
     /// each box of the format keeps the words of the box that was in its
-    /// place, and boxes added by hand stay after them as they were. Null when
+    /// place, and boxes added by hand stay after them as they were. Its
+    /// pictures, shapes and own background are not format: they stay. Null when
     /// the label says no format: the slide then follows the theme.
     /// </summary>
     public static SlideOverride? Restore(string? label, SlideOverride? current, string color, SermonDesign? design = null)
@@ -285,7 +286,10 @@ public static class SermonSlides
         // The second version of a verse goes back under the words, keeping its words.
         var second = SermonVerses.SecondBoxOf(current)?.Text;
         if (current?.Verses is { Look: VerseLook.Bible } bible)
-            return SermonVerses.WithSecond(new SlideOverride(Verses: bible), color, second);
+        {
+            var plain = new SlideOverride(Verses: bible, Elements: current.Elements, BackgroundMediaId: current.BackgroundMediaId);
+            return SermonVerses.WithSecond(plain, color, second);
+        }
 
         if (FormatOf(label) is not { } format || Create(format, color, design: design).GetOverride() is not { } fresh)
             return null;
@@ -295,7 +299,13 @@ public static class SermonSlides
             .Select((box, i) => i < old.Count && !string.IsNullOrWhiteSpace(old[i].Text) ? box with { Text = old[i].Text } : box)
             .Concat(old.Skip(fresh.TextBoxes.Count))
             .ToList();
-        var restored = fresh with { Boxes = boxes.Count == 0 ? null : boxes, Verses = current?.Verses, Elements = current?.Elements };
+        var restored = fresh with
+        {
+            Boxes = boxes.Count == 0 ? null : boxes,
+            Verses = current?.Verses,
+            Elements = current?.Elements,
+            BackgroundMediaId = current?.BackgroundMediaId,
+        };
 
         // The places of an announcement depend on whether it has a text: again with its words.
         if (format == SermonFormat.QrAnnouncement)

@@ -412,6 +412,45 @@ public sealed class SongDesignerVersesTests : IDisposable
         Assert.Equal(VerseLook.Sermon, Assert.Single(vm.Passages).Look);
     }
 
+    private static SlideOverride Decorated(SlideOverride over) =>
+        over with { BackgroundMediaId = 7, Elements = [new SlideElement(ElementKind.Circle, 10, 20, 300, 300)] };
+
+    private static void AssertDecorated(SlideOverride? over)
+    {
+        Assert.Equal(7, over!.BackgroundMediaId);
+        Assert.Equal(ElementKind.Circle, Assert.Single(over.FreeElements).Kind);
+    }
+
+    /// <summary>What was put on a passage's slide stays when the passage changes its look or is made again.</summary>
+    [Fact]
+    public void A_passage_keeps_its_pictures_and_its_background_in_every_change()
+    {
+        var verse = Made(SermonFormat.Verse);
+        verse.SetOverride(Decorated(verse.GetOverride()!));
+        var again = new Asker(new VersesRequest("Juan 3:16-17"), new VersesRequest("Juan 3:16-17", 2, VerseLook.Bible, null, "RVR"),
+            new VersesRequest("Juan 3:16-17", 1, VerseLook.Bible, null, "RVR"));
+        var vm = New(Sermon(verse), again);
+
+        // On the empty verse slide: the first verse takes its place and what it had.
+        vm.AddPassage(0);
+        AssertDecorated(vm.OverrideOf(0));
+        Assert.Null(vm.OverrideOf(1)!.BackgroundMediaId);
+
+        var row = vm.ListVerses(0, null).Rows[0];
+        Assert.True(vm.RelookPassage(row, VerseLook.Bible));
+        AssertDecorated(vm.OverrideOf(0));
+        Assert.True(vm.RelookPassage(row, VerseLook.Sermon));
+        AssertDecorated(vm.OverrideOf(0));
+
+        // Two verses a slide and the other look at once, and back to one.
+        vm.EditPassage(0, row);
+        Assert.Equal(1, vm.SlideCount);
+        AssertDecorated(vm.OverrideOf(0));
+        vm.EditPassage(0, vm.ListVerses(0, null).Rows[0]);
+        Assert.Equal(2, vm.SlideCount);
+        Assert.All(Enumerable.Range(0, 2), i => AssertDecorated(vm.OverrideOf(i)));
+    }
+
     // ── La lista de diapositivas ─────────────────────────────────
 
     private static SongDesignerViewModel Three()
