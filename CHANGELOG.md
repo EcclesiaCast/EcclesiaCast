@@ -128,6 +128,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   pone el programa al abrir la canción y no se guardan en la letra: al apagar la casilla
   desaparecen de todas. Los sermones no las llevan.
 
+- **Videos de YouTube en 1080p con un botón.** Si falta ffmpeg, la ventana de la descarga muestra
+  «Activar 1080p»: el programa lo baja solo (unos 110 MB, una única vez) y empieza el video de nuevo en
+  la mejor calidad. También sirve para las copias livianas y los GIF animados. Si no se puede bajar, el
+  video sigue en calidad baja (por lo general 360p).
+  - El archivo lleva la calidad en el nombre, «Título (1080p)»: si ya tenías el video en una calidad
+    menor, el nuevo se baja aparte y el anterior queda como estaba.
+  - La ventana de la descarga muestra el porcentaje, que no se veía.
+
 ### Cambiado
 
 - **La vista previa de «Propiedades del medio» tiene la forma de la pantalla.** El rectángulo
