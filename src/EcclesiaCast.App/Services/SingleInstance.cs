@@ -34,10 +34,14 @@ internal static class SingleInstance
         }
     }
 
-    /// <summary>Brings the window of the copy that is already open to the front. False when it cannot be found.</summary>
+    /// <summary>
+    /// Brings the window of the copy that is already open to the front: one of
+    /// this program or, installed side by side, the other interface's. False
+    /// when it cannot be found.
+    /// </summary>
     public static bool FocusExisting()
     {
         using var me = Process.GetCurrentProcess();
-        return OtherCopy.BringToFront(me.ProcessName);
+        return OtherCopy.BringToFront([me.ProcessName]) || OtherCopy.BringInstalledToFront();
     }
 }

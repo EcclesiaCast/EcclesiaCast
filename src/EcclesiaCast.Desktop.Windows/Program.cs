@@ -50,6 +50,6 @@ internal static class Program
     {
         using var me = System.Diagnostics.Process.GetCurrentProcess();
         return (first is { } id && OtherCopy.BringToFront(id, me.ProcessName))
-            || (!testEdition && OtherCopy.BringToFront(OtherCopy.WpfProcessName, onlyIfAlone: true));
+            || (!testEdition && OtherCopy.BringInstalledToFront());
     }
 }

@@ -57,6 +57,40 @@ public sealed class Library162UpgradeTests : IDisposable
         Assert.Equal(StartsFromZero, changed);
     }
 
+    /// <summary>
+    /// Going back to 1.6.2 or 1.7.0: they open a library already brought up to
+    /// date (EF does not mind a migration it does not know) as long as their
+    /// columns are still there and the new ones can be left out when they save.
+    /// A migration that breaks this has to be told in docs/instalador-1.8.0.md.
+    /// </summary>
+    [Fact]
+    public void An_older_version_can_still_read_and_write_it()
+    {
+        var path = Path.Combine(_folder, "vuelta.db");
+        Dictionary<string, List<string>> before;
+        using (var old = new AppDbContext(path))
+        {
+            old.GetService<IMigrator>().Migrate(Last162);
+            using var db = Open(path);
+            before = Tables(db).ToDictionary(t => t, t => Columns(db, t).Select(c => c.Name).ToList());
+            old.Database.Migrate();
+        }
+
+        using var now = Open(path);
+        foreach (var (table, columns) in before)
+        {
+            using var info = now.CreateCommand();
+            info.CommandText = $"SELECT name, \"notnull\", dflt_value FROM pragma_table_info('{table}')";
+            using var reader = info.ExecuteReader();
+            var today = new Dictionary<string, bool>();
+            while (reader.Read())
+                today[reader.GetString(0)] = reader.GetInt64(1) == 0 || !reader.IsDBNull(2);
+
+            Assert.Empty(columns.Except(today.Keys));
+            Assert.All(today.Where(c => !columns.Contains(c.Key)), c => Assert.True(c.Value, $"{table}.{c.Key} es obligatoria."));
+        }
+    }
+
     private static void FillEveryTable(string path)
     {
         using var db = Open(path);

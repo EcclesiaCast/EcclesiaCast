@@ -9,8 +9,22 @@ namespace EcclesiaCast.Platform.Windows;
 /// </summary>
 public static class OtherCopy
 {
-    /// <summary>The name of the process of the WPF program.</summary>
-    public const string WpfProcessName = "EcclesiaCast.App";
+    /// <summary>
+    /// The process of the program as installed: WPF until 1.7.0, the Avalonia
+    /// one from 1.8.0 on (installer/armar-dos-interfaces.ps1).
+    /// </summary>
+    public const string ProgramProcessName = "EcclesiaCast.App";
+
+    /// <summary>The process of «EcclesiaCast (interfaz anterior)», the WPF program installed beside the new one.</summary>
+    public const string PreviousProcessName = "EcclesiaCast.Anterior";
+
+    /// <summary>
+    /// The window of the other interface, or of any copy whose number is not
+    /// known. Only when there is just one, so another library's window is not
+    /// brought up. False when there is none or it cannot be told.
+    /// </summary>
+    public static bool BringInstalledToFront() =>
+        BringToFront([ProgramProcessName, PreviousProcessName], onlyIfAlone: true);
 
     /// <summary>
     /// The window of the process <paramref name="processId"/>, only if it is a
@@ -35,12 +49,12 @@ public static class OtherCopy
     }
 
     /// <summary>
-    /// The window of another process named <paramref name="processName"/>. With
+    /// The window of another process with one of these names. With
     /// <paramref name="onlyIfAlone"/>, nothing is guessed when there are several.
     /// </summary>
-    public static bool BringToFront(string processName, bool onlyIfAlone = false)
+    public static bool BringToFront(IReadOnlyList<string> processNames, bool onlyIfAlone = false)
     {
-        var processes = Process.GetProcessesByName(processName);
+        var processes = processNames.SelectMany(Process.GetProcessesByName).ToList();
         try
         {
             var windows = processes
