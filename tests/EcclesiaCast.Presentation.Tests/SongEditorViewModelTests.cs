@@ -133,12 +133,14 @@ public sealed class SongEditorViewModelTests
     public void The_label_of_a_picture_alone_does_not_name_the_paragraphs_after_it()
     {
         var song = Designed("A:1", ":9", "B:2");
+        song.Sections[0].Label = "1";
         song.Sections[1].Label = "Nueva";
+        song.Sections[2].Label = "2";
 
         var editor = new SongEditorViewModel(song, Themes);
         editor.TrySave("Una", "", "", editor.InitialLyrics);
 
-        Assert.Equal(["Verso", "Nueva", "Verso"], editor.Result!.Sections.Select(s => s.Label));
+        Assert.Equal(["1", "Nueva", "2"], editor.Result!.Sections.Select(s => s.Label));
     }
 
     /// <summary>A song that is only pictures has no lyrics to ask for; one that had them cannot lose them all.</summary>

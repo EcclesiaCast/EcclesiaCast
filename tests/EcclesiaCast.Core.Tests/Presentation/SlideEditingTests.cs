@@ -97,6 +97,25 @@ public sealed class SlideEditingTests : IDisposable
     }
 
     [Fact]
+    public void A_full_disk_leaves_no_half_picture_with_the_name_of_the_whole_one()
+    {
+        var source = Path.Combine(_folder, "logo.png");
+        File.WriteAllBytes(source, [1, 2, 3, 4]);
+        var images = Path.Combine(_folder, "imagenes");
+
+        Assert.Throws<IOException>(() => SlideImages.Import(source, images, out _, (path, bytes) =>
+        {
+            File.WriteAllBytes(path, bytes[..2]);
+            throw new IOException("disk full");
+        }));
+        Assert.Empty(Directory.GetFiles(images));
+
+        var name = SlideImages.Import(source, images, out var added);
+        Assert.True(added);
+        Assert.Equal(4, new FileInfo(Path.Combine(images, name)).Length);
+    }
+
+    [Fact]
     public void Nothing_outside_the_folder_is_ever_taken_out()
     {
         var library = Path.Combine(_folder, "imagenes");

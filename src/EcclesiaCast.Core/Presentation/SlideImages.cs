@@ -29,7 +29,10 @@ public static class SlideImages
     public static string Import(string source, string folder) => Import(source, folder, out _);
 
     /// <summary>As <see cref="Import(string)"/>; <paramref name="added"/> says whether the folder did not have it.</summary>
-    public static string Import(string source, string folder, out bool added)
+    public static string Import(string source, string folder, out bool added) =>
+        Import(source, folder, out added, File.WriteAllBytes);
+
+    internal static string Import(string source, string folder, out bool added, Action<string, byte[]> write)
     {
         var extension = Path.GetExtension(source).ToLowerInvariant();
         if (!Extensions.Contains(extension))
@@ -44,7 +47,7 @@ public static class SlideImages
         {
             try
             {
-                File.WriteAllBytes(target, bytes);
+                write(target, bytes);
             }
             catch
             {
