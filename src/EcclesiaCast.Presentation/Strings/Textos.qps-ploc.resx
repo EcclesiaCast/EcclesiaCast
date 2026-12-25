@@ -4209,6 +4209,12 @@
   <data name="DisenoCancion.Imagen.NoSeLee" xml:space="preserve">
     <value>[Ëľ ãŕçĥïvõ ñõ šë püđõ ľëëŕ çõmõ ïmãĝëñ, õ ëš đëmãšïãđõ ĝŕãñđë (máš đë 12000×12000). ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="DisenoCancion.Imagen.Incompleta" xml:space="preserve">
+    <value>[Ľã ïmãĝëñ pãŕëçë ëšţãŕ ïñçõmpľëţã (üñã đëšçãŕĝã õ üñã çõpïã qüë šë çõŕţó). Šï ľã ãĝŕëĝáš, fïjãţë qüë šë vëã ëñţëŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Imagen.AgregarIgual" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕľã ïĝüãľ ~~~~~]</value>
+  </data>
   <data name="DisenoCancion.Imagen.NoSePudo" xml:space="preserve">
     <value>[Ñõ šë püđõ ãĝŕëĝãŕ ľã ïmãĝëñ ~~~~~~~~~]</value>
   </data>

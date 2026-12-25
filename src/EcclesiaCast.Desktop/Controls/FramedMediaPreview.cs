@@ -282,7 +282,7 @@ public sealed class FramedMediaPreview : Grid
         _video.Show(silent);
 
         // In proportion to this preview, like the blur of the poster.
-        _video.SetBlur(Blur * (ScreenWidth / CanvasWidth));
+        _video.SetBlur(PreviewBlur.Amount(Blur, ScreenWidth, CanvasWidth));
     }
 
     /// <summary>Loads the picture again (the media changed) and lays it out.</summary>
@@ -351,7 +351,7 @@ public sealed class FramedMediaPreview : Grid
 
         // The output's radius is in pixels of a 1920-wide screen; the same
         // proportion is kept at whatever size this preview has.
-        var radius = Math.Clamp(Blur, 0, 100) * 0.6 * (ScreenWidth / CanvasWidth);
+        var radius = PreviewBlur.Amount(Blur, ScreenWidth, CanvasWidth) * 0.6;
         MediaFraming.SetBlur(_picture, radius < 0.3 ? 0 : radius);
 
         ApplyColour();

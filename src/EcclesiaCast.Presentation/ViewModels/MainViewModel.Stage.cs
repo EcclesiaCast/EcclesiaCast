@@ -277,7 +277,8 @@ public sealed partial class MainViewModel
     /// Puts the stage on a screen, after the checks: never the congregation's
     /// screen, and a warning before it covers the operator's panel.
     /// </summary>
-    private bool ShowStageOn(DisplayOption display)
+    /// <param name="turningOn">The operator turned it on (not just moved it to another screen).</param>
+    private bool ShowStageOn(DisplayOption display, bool turningOn = true)
     {
         if (display.Info.DeviceName == SelectedDisplay?.Info.DeviceName)
         {
@@ -302,7 +303,8 @@ public sealed partial class MainViewModel
                 return false;
         }
 
-        StageIsNoLongerThePatterns();
+        if (turningOn)
+            _patternStage.Taken(); // the operator's now: the test pattern does not close it
         _stage.ShowOn(display.Info, ActiveStageLayout);
         _settings.Set(StageDisplayKey, display.Info.DeviceName);
         RememberMonitor(StageMonitorKey, display.Info);
@@ -332,7 +334,7 @@ public sealed partial class MainViewModel
 
         // Refused (the congregation's screen, or «Cancelar»): the list goes
         // back to where the stage still is.
-        if (!ShowStageOn(newValue))
+        if (!ShowStageOn(newValue, turningOn: false))
             _dispatcher.Post(() =>
             {
                 _revertingStageDisplay = true;

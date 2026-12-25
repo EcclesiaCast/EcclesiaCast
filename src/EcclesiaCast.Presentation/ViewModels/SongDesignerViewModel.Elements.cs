@@ -211,6 +211,10 @@ public sealed partial class SongDesignerViewModel
     public IReadOnlySet<string> PicturesInUse() =>
         _overrides.SelectMany(o => o?.FreeElements ?? []).Select(e => e.Image).OfType<string>().ToHashSet();
 
+    /// <summary>The pictures of the song as it is kept, whatever is done here.</summary>
+    public IReadOnlyCollection<string> PicturesKept() =>
+        _song.Sections.SelectMany(s => s.GetOverride()?.FreeElements ?? []).Select(e => e.Image).OfType<string>().ToHashSet();
+
     // ── La sección «Elemento» ────────────────────────────────────
 
     /// <summary>What the section shows for what is chosen; null on the slide's own words, which have none.</summary>
@@ -316,7 +320,7 @@ public sealed partial class SongDesignerViewModel
         // The proportion is the one of its box over 1920 × 1080: on a screen
         // of another shape the box is drawn stretched, and the picture whole inside.
         var width = box.CanvasWidth * Math.Clamp(percent / 100, 0.01, 1);
-        var height = width / box.Across * element.Height / element.Width * box.Down;
+        var height = element.HeightFor(width, box.Across, box.Down);
         if (height > box.CanvasHeight)
             (width, height) = (width * box.CanvasHeight / height, box.CanvasHeight);
         return (box with { Width = width, Height = height }).MovedTo(
@@ -334,13 +338,10 @@ public sealed partial class SongDesignerViewModel
         if (element is null)
             return FromTypedFields(box, x, y, width, height);
 
-        double Side(double typed, double now, double scale, double most) =>
-            typed == Math.Max(SmallestElement, Math.Round(now / scale)) ? now : Math.Clamp(typed * scale, SmallestElement * scale, most);
-
         var sized = box with
         {
-            Width = Side(width, box.Width, box.Across, box.CanvasWidth),
-            Height = Side(height, box.Height, box.Down, box.CanvasHeight),
+            Width = SlideElement.TypedSide(width, box.Width, box.Across, box.CanvasWidth),
+            Height = SlideElement.TypedSide(height, box.Height, box.Down, box.CanvasHeight),
         };
         if (sized != box)
         {
@@ -350,12 +351,6 @@ public sealed partial class SongDesignerViewModel
 
         return sized.MovedTo(x * box.Across, y * box.Down);
     }
-
-    /// <summary>
-    /// The smallest side of a picture or a shape that can be typed, in pixels
-    /// of the slide: a thin logo or a line is less than the smallest text box.
-    /// </summary>
-    public const double SmallestElement = 1;
 
     /// <summary>The smallest side a picture or a shape is pulled to with the mouse, in canvas pixels (20 on the slide).</summary>
     private const double SmallestPull = 10;
@@ -371,9 +366,10 @@ public sealed partial class SongDesignerViewModel
 
     /// <summary>
     /// «💾 Guardar como diseño…»: the slide's arrangement with a name. Null when
-    /// there is nowhere to keep it.
+    /// there is nowhere to keep it, or when <paramref name="replace"/>, asked
+    /// only for a name already used, gives no answer.
     /// </summary>
-    public SlideLayout? SaveLayout(int slide, string name, bool replace)
+    public SlideLayout? SaveLayout(int slide, string name, Func<bool?> replace)
     {
         if (OwnSlideLayoutSettings.Current is not { } layouts || slide < 0 || _overrides[slide] is not { } over)
             return null;
@@ -399,7 +395,7 @@ public sealed partial class SongDesignerViewModel
     /// the editor has no way back. The window asks first.
     /// </summary>
     public bool LayoutTakesElements(int slide, SlideLayout layout) =>
-        _overrides[slide]?.FreeElements.Except(layout.Look.FreeElements).Any() == true;
+        OwnSlideLayouts.TakesElements(layout.Look, _overrides[slide]);
 
     /// <summary>
     /// Puts a saved arrangement on the slide: its words stay (<see cref="OwnSlideLayouts.Apply"/>),
@@ -409,31 +405,7 @@ public sealed partial class SongDesignerViewModel
     public void ApplyLayout(int slide, SlideLayout layout)
     {
         _touched.Add(slide);
-        var now = _overrides[slide];
-        var put = OwnSlideLayouts.Apply(layout.Look, now);
-        var own = (now?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
-        var places = layout.Look.TextBoxes;
-        var boxes = put.TextBoxes.ToList();
-        bool Kept(int i) => i < own.Count && !string.IsNullOrWhiteSpace(own[i].Text) && own[i].Qr == places[i].Qr;
-        var free = Enumerable.Range(0, places.Count).Where(i => !Kept(i)).ToList();
-        for (var i = 0; i < own.Count && i < places.Count; i++)
-        {
-            if (string.IsNullOrWhiteSpace(own[i].Text) || Kept(i))
-                continue;
-
-            // In a place of its own sort that still has the sample, or as it was.
-            var at = free.FindIndex(p => places[p].Qr == own[i].Qr);
-            if (at < 0)
-            {
-                boxes.Add(own[i]);
-                continue;
-            }
-
-            boxes[free[at]] = boxes[free[at]] with { Text = own[i].Text };
-            free.RemoveAt(at);
-        }
-
-        _overrides[slide] = EnsureBox(slide, put with { Boxes = boxes.Count == 0 ? null : boxes });
+        _overrides[slide] = EnsureBox(slide, OwnSlideLayouts.Apply(layout.Look, _overrides[slide]));
         SelectedBox = -1;
     }
 

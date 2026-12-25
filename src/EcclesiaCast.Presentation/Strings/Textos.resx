@@ -4962,6 +4962,12 @@ Tocá ⟳ para abrirlo otra vez.</value>
   <data name="DisenoCancion.Imagen.NoSeLee" xml:space="preserve">
     <value>El archivo no se pudo leer como imagen, o es demasiado grande (más de 12000×12000).</value>
   </data>
+  <data name="DisenoCancion.Imagen.Incompleta" xml:space="preserve">
+    <value>La imagen parece estar incompleta (una descarga o una copia que se cortó). Si la agregás, fijate que se vea entera.</value>
+  </data>
+  <data name="DisenoCancion.Imagen.AgregarIgual" xml:space="preserve">
+    <value>Agregarla igual</value>
+  </data>
   <data name="DisenoCancion.Imagen.NoSePudo" xml:space="preserve">
     <value>No se pudo agregar la imagen</value>
   </data>

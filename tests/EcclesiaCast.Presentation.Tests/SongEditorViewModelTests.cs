@@ -67,7 +67,7 @@ public sealed class SongEditorViewModelTests
     }
 
     [Fact]
-    public void The_song_is_made_trimmed_and_keeps_the_designs_by_position()
+    public void The_song_is_made_trimmed_and_a_text_written_again_keeps_the_design_of_its_place()
     {
         var editor = new SongEditorViewModel(Existing(), Themes);
         editor.SelectedTheme = editor.Themes[1];
@@ -109,7 +109,7 @@ public sealed class SongEditorViewModelTests
     [InlineData("A:1 B:2 A:3", "A|B|X|A", "A:1 B:2 X: A:3")]
     public void Each_design_stays_with_its_words(string before, string lyrics, string after)
     {
-        var editor = new SongEditorViewModel(Designed(before.Split(' ')), Themes) { FollowsTheWords = true };
+        var editor = new SongEditorViewModel(Designed(before.Split(' ')), Themes);
 
         Assert.Null(editor.TrySave("Una", "", "", lyrics.Replace("|", "\n\n")));
 
@@ -118,11 +118,38 @@ public sealed class SongEditorViewModelTests
         Assert.Equal(Enumerable.Range(0, sections.Count), sections.Select(s => s.Order));
     }
 
+    /// <summary>A paragraph corrected while another is added before it: the designs do not cross.</summary>
     [Fact]
-    public void Without_asking_for_it_designs_go_by_position_as_always()
+    public void A_design_follows_its_corrected_words_past_a_new_paragraph()
     {
-        var editor = new SongEditorViewModel(Designed("A:1", "B:2"), Themes);
-        editor.TrySave("Una", "", "", "N\n\nA\n\nB");
-        Assert.Equal([1, 2, null], editor.Result!.Sections.Select(s => s.GetOverride()?.BackgroundMediaId));
+        var editor = new SongEditorViewModel(Designed("Cristo vive hoy en mi:1", "Santo santo es el Señor:2"), Themes);
+
+        editor.TrySave("Una", "", "", "Un comienzo nuevo\n\nCristo vive hoy en mí\n\nSanto santo es Dios el Señor");
+
+        Assert.Equal([null, 1, 2], editor.Result!.Sections.Select(s => s.GetOverride()?.BackgroundMediaId));
+    }
+
+    [Fact]
+    public void The_label_of_a_picture_alone_does_not_name_the_paragraphs_after_it()
+    {
+        var song = Designed("A:1", ":9", "B:2");
+        song.Sections[1].Label = "Nueva";
+
+        var editor = new SongEditorViewModel(song, Themes);
+        editor.TrySave("Una", "", "", editor.InitialLyrics);
+
+        Assert.Equal(["Verso", "Nueva", "Verso"], editor.Result!.Sections.Select(s => s.Label));
+    }
+
+    /// <summary>A song that is only pictures has no lyrics to ask for; one that had them cannot lose them all.</summary>
+    [Fact]
+    public void A_song_of_only_pictures_is_saved_and_one_left_without_its_words_is_not()
+    {
+        var pictures = new SongEditorViewModel(Designed(":8", ":9"), Themes);
+        Assert.Null(pictures.TrySave("Otro título", "", "", pictures.InitialLyrics));
+        Assert.Equal([8, 9], pictures.Result!.Sections.Select(s => s.GetOverride()!.BackgroundMediaId!.Value));
+
+        var words = new SongEditorViewModel(Designed("A:1", ":9"), Themes);
+        Assert.Equal(SongEditorField.Lyrics, words.TrySave("Una", "", "", " "));
     }
 }

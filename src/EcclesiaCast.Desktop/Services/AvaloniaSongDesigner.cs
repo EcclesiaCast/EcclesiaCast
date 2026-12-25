@@ -22,7 +22,7 @@ public sealed class AvaloniaSongDesigner(
         var viewModel = new SongDesignerViewModel(song, resolvedTheme, colorPicker, fonts, look);
         var canvas = DesignShapeQuestion.For(song, songs, prompt);
         Modal.Run(new SongDesignerWindow(viewModel, selectIndex, canvas,
-            onScreen => DesignShapes.Keep(song, onScreen, songs)));
+            onScreen => DesignShapes.Keep(song, onScreen, songs)) { PictureInUse = songs.UsesPicture });
         return viewModel.Saved;
     }
 

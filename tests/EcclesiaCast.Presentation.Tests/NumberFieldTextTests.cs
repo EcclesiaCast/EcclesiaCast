@@ -37,6 +37,10 @@ public sealed class NumberFieldTextTests
     [InlineData("-")]
     [InlineData("")]
     [InlineData("a")]
+    [InlineData("NaN")]
+    [InlineData("Infinity")]
+    [InlineData("-∞")]
+    [InlineData("1e999")]
     public void Half_typed_text_is_not_a_number(string text) =>
         Assert.False(NumberFieldText.TryParse(text, out _));
 

@@ -692,7 +692,7 @@ public sealed class SongDesignerElementsWindowTests : IDisposable
     }
 
     [AvaloniaFact]
-    public void A_huge_or_a_cut_picture_is_refused_without_a_copy()
+    public void A_huge_picture_is_refused_and_a_cut_one_is_asked_about()
     {
         // A real header of 20000×20000 and nothing else: it is refused for its size alone.
         var huge = System.IO.Path.Combine(_folder, "enorme.png");
@@ -729,7 +729,8 @@ public sealed class SongDesignerElementsWindowTests : IDisposable
                 noise.SetPixel(i % 300, i / 300, new SkiaSharp.SKColor((uint)random.Next() | 0xFF000000));
             using var data = noise.Encode(SkiaSharp.SKEncodedImageFormat.Png, 100);
             File.WriteAllBytes(cut, data.ToArray());
-            Assert.True(ThumbnailDecor.CanRead(cut));
+            Assert.True(ThumbnailDecor.CanRead(cut, out var partial));
+            Assert.False(partial);
             File.WriteAllBytes(cut, data.ToArray()[..(int)(data.Size / 2)]);
         }
 
@@ -740,10 +741,62 @@ public sealed class SongDesignerElementsWindowTests : IDisposable
             b.Press("AddImageButton");
         }
 
-        Assert.Equal([Textos.DisenoCancion_Imagen_NoSeLee, Textos.DisenoCancion_Imagen_NoSeLee], _notices.Messages);
+        Assert.Equal([Textos.DisenoCancion_Imagen_NoSeLee, Textos.DisenoCancion_Imagen_Incompleta], _notices.Messages);
         Assert.Empty(Copies);
         Assert.Empty(b.Vm.OverrideOf(0)!.FreeElements);
+
+        // «Agregarla igual»: some whole pictures only look cut.
+        _notices.Press = Textos.DisenoCancion_Imagen_AgregarIgual;
+        b.Press("AddImageButton");
+        Assert.Single(Copies);
+        Assert.Single(b.Vm.OverrideOf(0)!.FreeElements);
+        _notices.Press = null;
         b.Window.Close();
+    }
+
+    /// <summary>A JPG whose end mark a phone left out is whole: it is asked about, not refused.</summary>
+    [AvaloniaFact]
+    public void A_picture_without_its_end_mark_can_be_added()
+    {
+        var path = System.IO.Path.Combine(_folder, "celular.jpg");
+        using (var picture = new SkiaSharp.SKBitmap(300, 200))
+        using (var data = picture.Encode(SkiaSharp.SKEncodedImageFormat.Jpeg, 90))
+            File.WriteAllBytes(path, data.ToArray()[..^2]);
+        var b = Open();
+        b.Window.AskImage = () => path;
+
+        b.Press("AddImageButton");
+        Assert.Equal([Textos.DisenoCancion_Imagen_Incompleta], _notices.Messages);
+        Assert.Empty(Copies);
+
+        _notices.Press = Textos.DisenoCancion_Imagen_AgregarIgual;
+        b.Press("AddImageButton");
+        Assert.Single(b.Vm.OverrideOf(0)!.FreeElements);
+        _notices.Press = null;
+        b.Window.Close();
+    }
+
+    /// <summary>The folder had lost the picture of another song: adding it here brought it back, and cancelling must not take it again.</summary>
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Cancelling_never_takes_a_picture_the_library_uses(bool known)
+    {
+        var song = DesignerSamples.Song();
+        var vm = new SongDesignerViewModel(song, DesignerSamples.SongTheme(), _picker, SampleFonts.Two());
+        var window = new SongDesignerWindow(vm, 0)
+        {
+            PictureInUse = _ => known ? true : throw new IOException("the library cannot be read"),
+        };
+        window.Show();
+        ScreenBenchTests.Settle();
+        var b = new Bench(window, vm, song);
+        b.Window.AskImage = () => Png(300, 100);
+        b.Press("AddImageButton");
+
+        b.Press("CancelButton");
+
+        Assert.Single(Copies);
     }
 
     [AvaloniaFact]

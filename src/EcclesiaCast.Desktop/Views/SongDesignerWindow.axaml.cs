@@ -1041,8 +1041,8 @@ public sealed partial class SongDesignerWindow : Window
         _syncingBox = true;
         // A thin logo or a line is smaller than any box of text.
         var element = _vm.ChosenElement(Selected) is not null;
-        BoxWField.Minimum = element ? SongDesignerViewModel.SmallestElement : 100;
-        BoxHField.Minimum = element ? SongDesignerViewModel.SmallestElement : 60;
+        BoxWField.Minimum = element ? SlideElement.SmallestTyped : 100;
+        BoxHField.Minimum = element ? SlideElement.SmallestTyped : 60;
         BoxPercentField.Minimum = element ? 1 : 10;
         BoxXField.SetSilently(x);
         BoxYField.SetSilently(y);

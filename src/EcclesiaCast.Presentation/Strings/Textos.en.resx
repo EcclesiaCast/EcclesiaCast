@@ -504,6 +504,12 @@ The separate addresses keep working the same. Sermons have their own (/salida/se
   <data name="DisenoCancion.Imagen.NoSeLee" xml:space="preserve">
     <value>The file could not be read as a picture, or it is too big (over 12000×12000).</value>
   </data>
+  <data name="DisenoCancion.Imagen.Incompleta" xml:space="preserve">
+    <value>The picture seems to be incomplete (a download or a copy that was cut short). If you add it, check that all of it shows.</value>
+  </data>
+  <data name="DisenoCancion.Imagen.AgregarIgual" xml:space="preserve">
+    <value>Add it anyway</value>
+  </data>
   <data name="DisenoCancion.Imagen.NoSePudo" xml:space="preserve">
     <value>The picture could not be added</value>
   </data>

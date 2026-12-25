@@ -3118,3 +3118,17 @@ Cómo se arma, qué pasa al actualizar o volver atrás y las pruebas a mano: [in
 - **Del armado:** una carpeta equivocada o una versión escrita «1.8» pasaban en silencio, y `-ActualizarLista` olvidaba lo que
   instaló una versión anterior.
 - **Sin fallas:** ningún archivo de la 1.6.2 ni de la 1.7.0 queda mezclado, tampoco saltando directo a la nueva sola.
+
+### Las correcciones de la 1.7.0 en las dos interfaces (25/12/2026)
+
+Se unió `claude/fixes-1-7-0-review-02e722` (`28d5f406`): las quince fallas de WPF y las quince que sumó su revisión.
+
+- **Una sola versión, en `Core`:** `SongDesigns.Keep`, `SlideFormats` (`CopyFormat`, `KeepOwn`, `Reset`),
+  `SermonVerses` (`Relook`, `CarryOver`, `InPlaceOf`), `OwnSlideLayouts`, `PatternScreen`, `PreviewBlur` y `NumberText`.
+  De `Presentation` se sacaron las copias, `CopyFormatKeeping` y `FollowsTheWords`.
+- **Pegar formato** desde la grilla y desde el editor pasa por `SlideFormats.CopyFormat`.
+- **Patrón de prueba:** la regla vale para las dos interfaces, ya no depende de `GuardsTheChoice`.
+- **Imagen que parece cortada:** la interfaz nueva la rechazaba; ahora pregunta, como WPF.
+- **`SingleInstance`** sigue usando `LibraryMutex` (tanda 33), que ya cubría la copia abierta como administrador.
+
+Sin comprobar: el programa abierto, una LED y un disco lleno de verdad.

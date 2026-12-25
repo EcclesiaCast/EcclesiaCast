@@ -1,4 +1,5 @@
 using System.Globalization;
+using EcclesiaCast.Core.Ui;
 
 namespace EcclesiaCast.Presentation.Services;
 
@@ -16,13 +17,8 @@ public static class NumberFieldText
     public static string Format(double value, int decimals) =>
         value.ToString("F" + Places(decimals), CultureInfo.CurrentCulture);
 
-    /// <summary>Accepts both decimal separators, so "1.15" and "1,15" both work.</summary>
-    public static bool TryParse(string text, out double value)
-    {
-        text = text.Trim();
-        return double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value)
-            || double.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
-    }
+    /// <summary>What is typed, as <see cref="NumberText.TryParse"/> reads it.</summary>
+    public static bool TryParse(string text, out double value) => NumberText.TryParse(text, out value);
 
     private static int Places(int decimals) => Math.Clamp(decimals, 0, 6);
 }

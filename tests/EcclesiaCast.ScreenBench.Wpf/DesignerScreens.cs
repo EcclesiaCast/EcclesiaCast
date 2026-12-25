@@ -51,7 +51,7 @@ internal static class DesignerScreens
     {
         var window = new SongDesignerWindow(
             DesignerSamples.SermonWithVerses(), DesignerSamples.SermonTheme(), selectIndex: 3,
-            SlideCanvas.Design, _ => { }, DesignerSamples.BibleLook());
+            SlideCanvas.Design, _ => { }, DesignerSamples.BibleLook()) { PictureInUse = _ => true };
         ((ToggleButton)window.FindName("VersesSectionPill")).IsChecked = true;
         return LibraryScreens.Take(window, 780 - TitleBar);
     }
@@ -102,7 +102,7 @@ internal static class DesignerScreens
     private static FrameworkElement Sermon()
     {
         var window = new SongDesignerWindow(DesignerSamples.Sermon(), DesignerSamples.SermonTheme(), selectIndex: 1,
-            SlideCanvas.Design, _ => { });
+            SlideCanvas.Design, _ => { }) { PictureInUse = _ => true };
         return LibraryScreens.Take(window, 780 - TitleBar);
     }
 
@@ -141,7 +141,7 @@ internal static class DesignerScreens
     {
         // Since 1.6.1 the WPF designer keeps its own logic (sermons), as in main.
         var window = new SongDesignerWindow(DesignerSamples.Song(), DesignerSamples.SongTheme(), selectIndex: 1,
-            SlideCanvas.Design, _ => { });
+            SlideCanvas.Design, _ => { }) { PictureInUse = _ => true };
         if (box > 0)
             ((ComboBox)window.FindName("BoxPicker")).SelectedIndex = box;
         if (boxSection)
@@ -153,7 +153,7 @@ internal static class DesignerScreens
     private static FrameworkElement Element(int box)
     {
         var window = new SongDesignerWindow(DesignerSamples.SongWithElements(), DesignerSamples.SongTheme(), selectIndex: 1,
-            SlideCanvas.Design, _ => { });
+            SlideCanvas.Design, _ => { }) { PictureInUse = _ => true };
         ((ComboBox)window.FindName("BoxPicker")).SelectedIndex = box;
         ((ToggleButton)window.FindName("ElementSectionPill")).IsChecked = true;
         return LibraryScreens.Take(window, 780 - TitleBar);

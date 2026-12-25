@@ -61,7 +61,7 @@ public sealed class ViewModelWorld : IDisposable
     public MainViewModel Build(
         IPlatformInfo? platformInfo = null, ITextPrompt? textPrompt = null, IYouTubeDownloadDialog? youTubeDownload = null,
         ICountdownDialog? countdownDialog = null, IDisplayProvider? displayProvider = null,
-        IOperatorScreen? operatorScreen = null)
+        IOperatorScreen? operatorScreen = null, IStageWindowService? stage = null)
     {
         var paths = new TempPaths(_root);
 
@@ -99,7 +99,7 @@ public sealed class ViewModelWorld : IDisposable
             logoManager: Stub.Of<ILogoManagerDialog>(),
             songImport: Stub.Of<ISongImportDialog>(),
             webSongSearch: Stub.Of<IWebSongSearchDialog>(),
-            stage: Stub.Of<IStageWindowService>(),
+            stage: stage ?? Stub.Of<IStageWindowService>(),
             stageDesigner: Stub.Of<IStageDesigner>(),
             backup: Stub.Of<IBackupDialog>(),
             countdownDialog: countdownDialog ?? Stub.Of<ICountdownDialog>(),

@@ -12,28 +12,17 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   encima de lo que haya, sin perder accesos ni permisos, y pesa menos: 134 MB en vez de 172. Una vez que
   empezó a copiar ya no se puede cancelar, para no dejar el programa a medias.
 - La interfaz nueva se cierra cuando se lo pide un instalador o al cerrar la sesión de Windows. Antes contestaba que no, y la
-  actualización quedaba trabada. La de siempre, en ese caso, ya no pregunta por los comentarios.
-- Si una interfaz está abierta como administrador, la de siempre avisa que ya está abierto en vez de dar un error.
+  actualización quedaba trabada.
 - En la interfaz nueva, con una pantalla que no es 16:9 (una LED, una vertical), ya se diseña en la forma de
   la pantalla: la primera vez pregunta en qué forma querés diseñar esa canción o ese sermón y lo recuerda; en
   Temas y en los estilos de placa pregunta cada vez. Una barra dice en qué forma se está diseñando y la
   cambia, sin mover ni deformar cuadros, imágenes ni códigos QR. También la galería de diseños se ve en esa
   forma. Con una pantalla 16:9 no cambia nada.
-- En el diseñador de la interfaz nueva, «Restablecer diapositiva» de una canción ya no borra los cuadros con
-  su texto ni los códigos QR: sólo saca el formato.
 - El diseñador de canciones y sermones de la interfaz nueva ya suma imágenes y figuras: «🖼 Imagen…»,
   «◼ Figura ▾» (rectángulo, redondeado, círculo y línea) y la sección «Elemento», con color, opacidad,
   esquinas, grosor, detrás de la letra, repetir en todas, tarjeta, sombra y borde. Se mueven y se agrandan
   con el ratón, las flechas o los números, y las imágenes y los círculos no se deforman.
-- También están «💾 Guardar como diseño…» y «Mis diseños ▾». Si poner un diseño le sacaría a la diapositiva
-  imágenes o figuras, antes pregunta.
-- En la interfaz nueva, editar la letra de una canción ya no pierde las diapositivas que sólo tienen una
-  imagen, y cada diseño sigue a su letra aunque se agregue, se parta o se saque una parte antes.
-- También ahí, poner un diseño guardado, «Aplicar formato a las de este tipo», pegar un formato, rehacer un pasaje
-  o cambiar su formato ya no pierden cuadros, códigos QR ni imágenes.
-- Si se cancela el diseñador, las imágenes que se habían agregado no quedan ocupando lugar en las copias.
-- La actualización espera un momento si el antivirus está revisando el instalador recién bajado, en vez de
-  decir que no se pudo descargar.
+- También están «💾 Guardar como diseño…» y «Mis diseños ▾».
 - «Propiedades del medio» de la interfaz nueva es la de Windows: la sección «Color» (brillo, tinte,
   «Sin color» y cuánto suma la pestaña), «Al borde», el imán al arrastrar con sus guías, decimales en la
   posición, la vista previa con la forma de la salida y «▶ Reproducir», que nunca suena ni toca lo que
@@ -50,9 +39,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la interfaz nueva ya está «Destacar»: el botón y Ctrl+B (⌘B en Mac) en el editor de la canción,
   «Letra para destacar» y su color en Temas, y la letra para destacar de cada diapositiva en el
   diseñador.
-- En la interfaz nueva, «Destacar» sobre una parte de lo ya destacado lo saca entero, sin dejar
-  asteriscos sueltos; con varios renglones destacados los saca de todos, y no toca los renglones de
-  sección, como `[Coro]`.
 - En pantallas chicas o con la escala de Windows en 150 %, las ventanas de la salida para OBS, Temas, el
   diseñador y el editor de canciones de la interfaz nueva se abren del tamaño que entra en la pantalla.
 - En la interfaz nueva ya se arma el anuncio con código QR, desde el menú, desde «➕ QR» en Sermones y
@@ -67,8 +53,7 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   → «Canciones». Con la cuenta regresiva esperando la salida, la barra de abajo dice «detenida».
   «Qué falta en Mac» y la página de Mac nombran lo que todavía no está de la 1.7.0.
 - En la «Pantalla LED» de la interfaz nueva, un número a medio escribir ya no pasa a otra salida al
-  cambiarla o al desenchufar el proyector, ni se toma al cerrar Ajustes con Esc. Y si se proyecta algo
-  con el patrón de prueba puesto, al sacarlo o cerrar Ajustes la salida queda prendida. «Qué falta en
+  cambiarla o al desenchufar el proyector, ni se toma al cerrar Ajustes con Esc. «Qué falta en
   Mac» muestra aparte lo que llegó con la 1.7, y se corrigieron sus textos en los cuatro idiomas.
 - La interfaz nueva recibe la 1.7.0 de Windows. Ya dibuja en la salida el brillo y el tinte propios de
   cada medio, el fondo propio de cada diapositiva, las imágenes, figuras y códigos QR, las palabras
@@ -79,9 +64,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la interfaz nueva las sombras (de la letra, las figuras, los QR, las placas) caen abajo y a la
   derecha, como en la de siempre: caían arriba y a la izquierda. Y la negrita de los cuadros de texto
   es tan gruesa como ahí.
-- En el diseñador de la interfaz nueva, «Restablecer» una diapositiva y rehacer un pasaje conservan sus
-  imágenes, figuras y fondo propio, y un diseño quitado ya no vuelve al guardar. En las dos interfaces,
-  restablecer una diapositiva de un sermón tampoco los borra.
 - En la interfaz nueva, cuando corre en Windows, la pantalla elegida para la salida y el escenario es la
   misma que la de siempre (y al revés). Si la pantalla recordada no está, no elige la del operador;
   tampoco con dos monitores iguales, si Windows les cambió el número o si el programa se abre en otra
@@ -886,6 +868,36 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+Las primeras, hasta la de «NaN», valen para las dos interfaces: la nueva y la anterior.
+
+- **Editar la letra ya no pierde las diapositivas que sólo tienen imagen**, y cada diseño sigue a
+  sus palabras aunque agregues, partas, saques o corrijas párrafos, también todo a la vez. Una canción
+  que es sólo de imágenes también se puede abrir y guardar.
+- **«Aplicar formato a todas» ya no cambia el fondo propio** de las demás diapositivas.
+- **Sacar el patrón de prueba ya no apaga la salida ni el escenario** si mientras tanto proyectaste
+  algo, diste play a un video, sacaste el fondo (F4), pusiste una cuenta regresiva o los prendiste vos.
+- **«Destacar» ya no marca los títulos de sección** (`[Coro]`) ni deja asteriscos sueltos, y apretado
+  otra vez saca el destacado de varios renglones.
+- **«Restablecer diapositiva» ya no borra** las imágenes, figuras, el fondo propio ni los cuadros con
+  su texto o su QR, y no vuelve el diseño guardado antes.
+- **Poner un diseño de «Mis diseños»** pregunta antes si va a sacar imágenes o figuras, y ya no pierde
+  un texto o un QR cuando el diseño tiene en ese lugar un cuadro del otro tipo.
+- **Cambiar o rehacer un pasaje** conserva el fondo propio, las imágenes de cada diapositiva y los
+  cuadros puestos a mano, también al pasarlo al formato de la Biblia.
+- **«Aplicar formato a las de este tipo» y «Pegar formato»** ya no convierten un cuadro de texto en un QR, ni
+  repiten o pierden la cita o los cuadros propios entre un pasaje con el formato de la Biblia y uno con el
+  del sermón. Desde la grilla y desde el editor da lo mismo.
+- **La actualización espera** si el antivirus tiene abierto el instalador recién bajado, en vez de decir
+  que no se pudo descargar.
+- **Abrir el programa cuando ya está abierto como administrador** avisa que ya está abierto, en vez de dar error.
+- **Al apagar Windows o al instalar una versión**, el programa se cierra sin quedarse preguntando por los comentarios.
+- **«Tamaño de la caja (%)» ya no deforma** imágenes y círculos en pantallas que no son 16:9.
+- **Las líneas y los logos chicos ya no se agrandan** al escribir su X o Y ni al agarrar una esquina.
+- **Las imágenes que no se pudieron leer o que no se guardaron ya no quedan en la carpeta**, y si
+  una imagen parece incompleta el programa avisa antes de agregarla. Cancelar no borra una que usa otra canción.
+- **Con un nombre de diseño ya usado, Esc cancela** en vez de guardar un segundo diseño.
+- **«▶ Reproducir» en «Propiedades del medio»** muestra el desenfoque como en la salida, no mucho más borroso.
+- **Escribir «NaN» o «Infinity»** en un campo de números ya no se toma como valor.
 - La cuenta regresiva sólo corre si está en vivo, en la pantalla o en la transmisión. Con la salida
   apagada (o si la cuenta no sale en ningún lado) queda detenida y sigue desde ahí al prenderla. La
   cuenta «hasta una hora» (por ejemplo 10:30) sigue el reloj como antes.

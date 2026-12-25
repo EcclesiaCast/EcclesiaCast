@@ -216,7 +216,12 @@ public partial class SongDesignerWindow
                     && SermonVerses.IsUnfilled(_working[Selected].Label, _texts[Selected], _overrides[Selected]);
         var at = Selected < 0 ? _working.Count : fills ? Selected : Selected + 1;
         if (fills)
+        {
+            // What was put on it goes to the slide that takes its place.
+            slides[0].SetOverride(SermonVerses.InPlaceOf(_overrides[Selected], slides[0].GetOverride()));
             RemoveSlides([Selected]);
+        }
+
         InsertSlides(at, slides);
         ListVerses(slides[0].GetOverride()!.Verses!.Passage, at);
         return true;
@@ -238,13 +243,15 @@ public partial class SongDesignerWindow
             passage, secondVerses.Count > 0 ? second : null, secondVerses);
 
         // Verses added to a passage look like its other slides: the letter of
-        // each version, the places and the colours (tanda N).
-        if (sample?.Verses?.Look == look)
+        // each version, the places and the colours (tanda N). Its pictures and
+        // its own background go on them too, also when the look changes.
+        if (sample is not null)
         {
             foreach (var slide in slides)
             {
-                var copied = SlideFormats.CopyFormat(sample, slide.GetOverride());
-                slide.SetOverride(copied is null ? null : copied with { Elements = sample.Elements });
+                var own = slide.GetOverride();
+                slide.SetOverride(SlideFormats.KeepOwn(
+                    sample.Verses?.Look == look ? SlideFormats.CopyFormat(sample, own) : own, sample));
             }
         }
 
@@ -331,6 +338,7 @@ public partial class SongDesignerWindow
                 return;
             var slides = MakeVerseSlides(wanted, verses, asked.PerSlide, asked.Look, version, passage.Key,
                 SameVersion(asked.Second, version) ? null : asked.Second, _overrides[passage.StartsAt]);
+            SermonVerses.CarryOver(passage.Slides.Select(i => _overrides[i]).ToList(), slides);
             var at = passage.StartsAt;
             RemoveSlides(passage.Slides);
             InsertSlides(at, slides);

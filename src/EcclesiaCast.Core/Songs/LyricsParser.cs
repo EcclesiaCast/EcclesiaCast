@@ -67,13 +67,17 @@ public static partial class LyricsParser
         return sections;
     }
 
-    /// <summary>Serializes sections back to the text shown in the editor.</summary>
+    /// <summary>
+    /// Serializes sections back to the text shown in the editor. A slide with no
+    /// words (only a picture) is left out: its label alone would name the
+    /// paragraphs after it.
+    /// </summary>
     public static string ToTaggedText(IEnumerable<SongSection> sections)
     {
         var builder = new StringBuilder();
         string? currentLabel = null;
 
-        foreach (var section in sections.OrderBy(s => s.Order))
+        foreach (var section in sections.OrderBy(s => s.Order).Where(s => !string.IsNullOrWhiteSpace(s.Text)))
         {
             if (builder.Length > 0)
                 builder.Append('\n');

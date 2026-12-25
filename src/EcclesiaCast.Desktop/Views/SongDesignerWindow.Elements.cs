@@ -68,15 +68,20 @@ public sealed partial class SongDesignerWindow
         try
         {
             // Looked at where it is: one that is no use is never copied, nor read whole.
-            if (!ThumbnailDecor.CanRead(path))
+            if (!ThumbnailDecor.CanRead(path, out var partial))
             {
                 Notice.Show(Textos.DisenoCancion_Imagen_NoSeLee, Textos.DisenoCancion_Imagen_NoSePudo, NoticeKind.Error);
                 return;
             }
 
-            var had = PicturesKept();
-            var name = SlideImages.Import(path);
-            if (!had.Contains(name))
+            // Some phones and programs write whole pictures that look cut: the operator decides.
+            if ((partial || !SlideImages.IsWhole(path))
+                && !Notice.Confirm(Textos.DisenoCancion_Imagen_Incompleta, Textos.DisenoCancion_Imagen_AgregarIgual,
+                    Textos.Qr_Ventana_Cancelar))
+                return;
+
+            var name = SlideImages.Import(path, SlideImages.Folder, out var added);
+            if (added)
                 _brought.Add(name);
             if (ThumbnailDecor.Picture(name) is not { } picture)
             {
@@ -97,10 +102,15 @@ public sealed partial class SongDesignerWindow
     /// <summary>The pictures this window copied into the folder, which nothing had used before.</summary>
     private readonly HashSet<string> _brought = [];
 
+    /// <summary>Whether a song or a sermon of the library has a picture; asked before taking it out of the folder.</summary>
+    public Func<string, bool> PictureInUse { get; init; } = _ => false;
+
     /// <summary>
     /// A picture brought here and not kept (the window was cancelled, or it was
     /// taken off again) would travel in every backup. Only the copies this very
-    /// window made go, and never one that a slide or a saved design uses.
+    /// window made go, and never one a slide kept, a saved design or another
+    /// song uses: the folder may have lost the picture of another song, and
+    /// adding it here brought it back.
     /// </summary>
     private void DropUnusedPictures()
     {
@@ -110,26 +120,21 @@ public sealed partial class SongDesignerWindow
         try
         {
             var used = (OwnSlideLayoutSettings.Current?.All ?? [])
-                .SelectMany(l => l.Look.FreeElements).Select(e => e.Image).ToHashSet();
+                .SelectMany(l => l.Look.FreeElements).Select(e => e.Image).Concat(_vm.PicturesKept()).ToHashSet();
             if (_vm.Saved || IsVisible)
                 used.UnionWith(_vm.PicturesInUse());
-            foreach (var name in _brought.Where(n => !used.Contains(n)).ToList())
-            {
+            var left = _brought.Where(n => !used.Contains(n) && !PictureInUse(n)).ToList();
+            foreach (var name in left)
                 ThumbnailDecor.Forget(name);
-                File.Delete(Path.Combine(SlideImages.Folder, name));
-                _brought.Remove(name);
-            }
+            SlideImages.DropUnused(left, [], SlideImages.Folder);
+            _brought.ExceptWith(left);
         }
         catch (Exception ex)
         {
-            // Left over, and nothing worse: closing goes on.
+            // Not known whether they are used: they stay, and closing goes on.
             Log.Warning(ex, "A picture not used could not be deleted");
         }
     }
-
-    private static HashSet<string> PicturesKept() => Directory.Exists(SlideImages.Folder)
-        ? [.. Directory.EnumerateFiles(SlideImages.Folder).Select(f => Path.GetFileName(f))]
-        : [];
 
     private void AddShape_Click(object? sender, RoutedEventArgs e) => MainWindow.OpenRows(AddShapeButton, ShapeRows());
 
@@ -317,7 +322,7 @@ public sealed partial class SongDesignerWindow
 
     private void SaveLayout_Click(object? sender, RoutedEventArgs e)
     {
-        if (Selected < 0 || OwnSlideLayoutSettings.Current is not { } layouts)
+        if (Selected < 0 || OwnSlideLayoutSettings.Current is null)
             return;
 
         if (_editing)
@@ -328,18 +333,10 @@ public sealed partial class SongDesignerWindow
             return;
         name = SongDesignerViewModel.LayoutName(name);
 
-        var replace = false;
-        if (layouts.Has(name))
-        {
-            // Closing the question keeps nothing, as the sermon's designs.
-            if (Notice.Choose(string.Format(Textos.DisenoCancion_Disenos_YaHay, name),
-                    Textos.DisenoCancion_Disenos_Reemplazarlo, Textos.DisenoCancion_Disenos_LosDos,
-                    Textos.Qr_Ventana_Cancelar, Textos.DisenoCancion_Disenos_Guardar) is not { } answer)
-                return;
-            replace = answer;
-        }
-
-        if (_vm.SaveLayout(Selected, name, replace) is { } saved)
+        // Closing the question keeps nothing, as the sermon's designs.
+        if (_vm.SaveLayout(Selected, name, () => Notice.Choose(string.Format(Textos.DisenoCancion_Disenos_YaHay, name),
+                Textos.DisenoCancion_Disenos_Reemplazarlo, Textos.DisenoCancion_Disenos_LosDos,
+                Textos.Qr_Ventana_Cancelar, Textos.DisenoCancion_Disenos_Guardar)) is { } saved)
             Notice.Show(string.Format(Textos.DisenoCancion_Disenos_Quedo, saved.Name), Textos.DisenoCancion_Disenos_Guardado);
     }
 
@@ -363,7 +360,7 @@ public sealed partial class SongDesignerWindow
         if (_editing)
             CommitEdit();
 
-        // The editor has no way back: what the slide would lose is asked first (WPF swaps it unasked).
+        // The editor has no way back: what the slide would lose is asked first.
         if (_vm.LayoutTakesElements(Selected, layout)
             && !Notice.Confirm(string.Format(Textos.DisenoCancion_Disenos_PonerPregunta, layout.Name),
                 Textos.DisenoCancion_Disenos_PonerSi, Textos.Qr_Ventana_Cancelar, destructive: true))

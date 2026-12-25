@@ -1,6 +1,10 @@
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Displays;
+using EcclesiaCast.Core.Media;
+using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Presentation.Tests;
@@ -181,31 +185,123 @@ public sealed class DisplayChoiceTests
     }
 
     /// <summary>
-    /// The test pattern turned the output on and then the operator went live on
-    /// it: taking the pattern away leaves it on. WPF still turns it off.
+    /// The test pattern turned the output on. What the operator does on it
+    /// meanwhile keeps it on when the pattern goes; moving it to another
+    /// screen does not make it theirs. The same in both interfaces.
     /// </summary>
     [Theory]
-    [InlineData(true, true, true)]
-    [InlineData(true, false, false)]
-    [InlineData(false, true, false)]
-    [InlineData(false, false, false)]
-    public void The_pattern_only_turns_off_the_output_nobody_took(bool guards, bool wentLive, bool staysOn)
+    [InlineData("nothing", false)]
+    [InlineData("logo", true)]
+    [InlineData("play", true)]
+    [InlineData("F4", true)]
+    [InlineData("countdown", true)]
+    [InlineData("countdown on the stream", false)]
+    [InlineData("off and on", true)]
+    [InlineData("another screen", false)]
+    public void The_pattern_only_turns_off_the_output_nobody_took(string meanwhile, bool staysOn)
+    {
+        foreach (var guards in new[] { true, false })
+        {
+            using var world = new ViewModelWorld();
+            world.Settings.Set("output.choice", Projector.DeviceName);
+            world.Settings.Set("output.display", Projector.DeviceName);
+            var vm = world.Build(displayProvider: new Screens(Laptop, Projector, Tv), operatorScreen: new Operator(Laptop, guards),
+                countdownDialog: new Countdowns(meanwhile == "countdown"));
+            Assert.False(vm.IsProjecting);
+            try
+            {
+                vm.IsTestPatternShown = true;
+                Assert.True(vm.IsProjecting);
+                switch (meanwhile)
+                {
+                    case "logo": vm.ToggleLogoCommand.Execute(null); break;
+                    case "play": vm.TogglePlayPauseCommand.Execute(null); break;
+                    case "F4": vm.ClearBackgroundCommand.Execute(null); break;
+                    case "countdown" or "countdown on the stream": vm.OpenCountdownCommand.Execute(null); break;
+                    case "off and on": vm.ToggleOutputCommand.Execute(null); vm.ToggleOutputCommand.Execute(null); break;
+                    case "another screen": vm.SelectedDisplay = vm.Displays.Single(d => d.Info == Tv); break;
+                }
+            }
+            finally
+            {
+                vm.IsTestPatternShown = false;
+            }
+
+            Assert.Equal(staysOn, vm.IsProjecting);
+        }
+    }
+
+    /// <summary>The same with the stage, which the pattern opened.</summary>
+    [Theory]
+    [InlineData("nothing", false)]
+    [InlineData("another screen", false)]
+    [InlineData("off and on", true)]
+    public void The_pattern_only_closes_the_stage_nobody_took(string meanwhile, bool staysOn)
     {
         using var world = new ViewModelWorld();
-        var vm = Build(world, Projector.DeviceName, null, Laptop, guards, screens: [Laptop, Projector]);
-        Assert.False(vm.IsProjecting);
+        var fourth = Tv with { DeviceName = @"\\.\DISPLAY4", X = 5760 };
+        world.Settings.Set("output.choice", Projector.DeviceName);
+        world.Settings.Set("stage.display", Tv.DeviceName);
+        var stage = new Stage();
+        var vm = world.Build(displayProvider: new Screens(Laptop, Projector, Tv, fourth),
+            operatorScreen: new Operator(Laptop, guards: true), stage: stage);
+        vm.OutputAreaTarget = 1;
         try
         {
             vm.IsTestPatternShown = true;
-            Assert.True(vm.IsProjecting);
-            if (wentLive)
-                vm.ToggleLogoCommand.Execute(null);
+            Assert.Equal(Tv, stage.On);
+            if (meanwhile == "another screen")
+            {
+                vm.SelectedStageDisplay = vm.StageDisplays.Single(d => d.Info == fourth);
+                Assert.Equal(fourth, stage.On);
+            }
+            else if (meanwhile == "off and on")
+            {
+                vm.ToggleStageCommand.Execute(null);
+                Assert.Null(stage.On);
+                vm.ToggleStageCommand.Execute(null);
+            }
         }
         finally
         {
             vm.IsTestPatternShown = false;
         }
 
-        Assert.Equal(staysOn, vm.IsProjecting);
+        Assert.Equal(staysOn, stage.IsVisible);
+    }
+
+    private sealed class Stage : IStageWindowService
+    {
+        public DisplayInfo? On { get; private set; }
+
+        public bool IsVisible => On is not null;
+
+        public event EventHandler? VisibilityChanged;
+
+        public void ShowOn(DisplayInfo display, StageLayout layout) => Put(display);
+
+        public void Hide() => Put(null);
+
+        public void ApplyLayout(StageLayout layout) { }
+
+        public void ResetTimer() { }
+
+        private void Put(DisplayInfo? display)
+        {
+            On = display;
+            VisibilityChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    private sealed class Countdowns(bool onScreen) : ICountdownDialog
+    {
+        public CountdownChoice Show(CountdownSettings settings, bool isRunning,
+            IReadOnlyList<(string Tab, bool TabOnTop, IReadOnlyList<(MediaItem Media, bool OnTop)> Items)> backgrounds)
+        {
+            var window = new CountdownViewModel(settings with { Place = onScreen ? CountdownPlace.Screen : CountdownPlace.Stream },
+                isRunning, () => DateTimeOffset.Now);
+            window.Start();
+            return window.Choice!;
+        }
     }
 }

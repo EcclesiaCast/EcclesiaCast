@@ -288,7 +288,7 @@ public static class SermonSlides
         if (current?.Verses is { Look: VerseLook.Bible } bible)
         {
             var plain = new SlideOverride(Verses: bible, Elements: current.Elements, BackgroundMediaId: current.BackgroundMediaId);
-            return SermonVerses.WithSecond(plain, color, second);
+            return SermonVerses.WithSecond(SermonVerses.WithBoxes(plain, SermonVerses.AddedBoxes(current)), color, second);
         }
 
         if (FormatOf(label) is not { } format || Create(format, color, design: design).GetOverride() is not { } fresh)

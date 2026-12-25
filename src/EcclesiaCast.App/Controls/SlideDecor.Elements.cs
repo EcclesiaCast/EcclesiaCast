@@ -65,6 +65,38 @@ public static partial class SlideDecor
     }
 
     /// <summary>
+    /// Whether a file is a picture that can be read, of a size that can be used. Its size is
+    /// read before anything else, so a huge one is refused without opening it.
+    /// </summary>
+    public static bool CanRead(string path)
+    {
+        try
+        {
+            using var stream = File.OpenRead(path);
+            var header = BitmapDecoder.Create(stream, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None).Frames[0];
+            if ((long)header.PixelWidth * header.PixelHeight > MaxPicturePixels)
+                return false;
+
+            // A small reading is enough to know the rest of it can be read.
+            stream.Position = 0;
+            var image = new BitmapImage();
+            image.BeginInit();
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.DecodePixelWidth = 64;
+            image.StreamSource = stream;
+            image.EndInit();
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or NotSupportedException or FileFormatException
+                                       or UnauthorizedAccessException or ArgumentException or OverflowException
+                                       or System.Runtime.InteropServices.COMException)
+        {
+            Serilog.Log.Warning(ex, "No se pudo leer la imagen {Path}", path);
+            return false;
+        }
+    }
+
+    /// <summary>
     /// The elements of one side of the words (<paramref name="behind"/> or in
     /// front), placed on <paramref name="canvas"/>.
     /// </summary>

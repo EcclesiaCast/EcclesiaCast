@@ -99,7 +99,7 @@ public class EmphasisTextTests
     {
         const string text = "Cristo vive en mí";
 
-        var (after, start, length) = EmphasisText.Toggle(text, 7, 4);
+        var (after, start, length) = EmphasisText.ToggleGroups(text, 7, 4);
 
         Assert.Equal("Cristo *vive* en mí", after);
         Assert.Equal("*vive*", after.Substring(start, length));
@@ -108,7 +108,7 @@ public class EmphasisTextTests
     [Fact]
     public void The_toggle_leaves_spaces_outside()
     {
-        var (after, _, _) = EmphasisText.Toggle("Cristo vive en mí", 6, 6);
+        var (after, _, _) = EmphasisText.ToggleGroups("Cristo vive en mí", 6, 6);
 
         Assert.Equal("Cristo *vive* en mí", after);
     }
@@ -116,7 +116,7 @@ public class EmphasisTextTests
     [Fact]
     public void The_toggle_takes_the_word_under_the_caret()
     {
-        var (after, _, _) = EmphasisText.Toggle("Cristo vive en mí", 9, 0);
+        var (after, _, _) = EmphasisText.ToggleGroups("Cristo vive en mí", 9, 0);
 
         Assert.Equal("Cristo *vive* en mí", after);
     }
@@ -127,7 +127,7 @@ public class EmphasisTextTests
     [InlineData(9, 0)]   // the caret inside it
     public void Pressed_again_the_toggle_takes_the_asterisks_out(int start, int length)
     {
-        var (after, at, count) = EmphasisText.Toggle("Cristo *vive* en mí", start, length);
+        var (after, at, count) = EmphasisText.ToggleGroups("Cristo *vive* en mí", start, length);
 
         Assert.Equal("Cristo vive en mí", after);
         Assert.Equal("vive", after.Substring(at, count));
@@ -136,7 +136,7 @@ public class EmphasisTextTests
     [Fact]
     public void Over_several_lines_each_line_gets_its_own_pair()
     {
-        var (after, _, _) = EmphasisText.Toggle("Santo santo\nSeñor", 0, 17);
+        var (after, _, _) = EmphasisText.ToggleGroups("Santo santo\nSeñor", 0, 17);
 
         Assert.Equal("*Santo santo*\n*Señor*", after);
         Assert.Equal(["Santo santo", "Señor"], Words(EmphasisText.Strip(after), EmphasisText.Parse(after).Spans));
@@ -145,13 +145,13 @@ public class EmphasisTextTests
     [Fact]
     public void Marks_inside_a_selection_become_one_pair()
     {
-        var (after, _, _) = EmphasisText.Toggle("el *gran* amor", 0, 14);
+        var (after, _, _) = EmphasisText.ToggleGroups("el *gran* amor", 0, 14);
 
         Assert.Equal("*el gran amor*", after);
     }
 
     /// <summary>
-    /// Review of batch 28z: what the new interface does. «‹» and «›» are the
+    /// Review of batch 28z: what the editor does. «‹» and «›» are the
     /// ends of the selection (alone, «|» is the caret).
     /// </summary>
     [Theory]
@@ -177,6 +177,9 @@ public class EmphasisTextTests
     // An asterisk of the song that would leave the pair without effect.
     [InlineData("‹5 * 3›", "‹5 * 3›")]
     [InlineData("‹   ›uno", "‹   ›uno")]
+    // One beside them would pair with the new mark and leave the other loose.
+    [InlineData("*uno-‹dos›", "*uno-‹dos›")]
+    [InlineData("*uno ‹dos›", "*uno ‹*dos*›")]
     [InlineData("|", "|")]
     public void The_groups_toggle_leaves_no_loose_asterisk(string before, string expected)
     {
@@ -188,7 +191,8 @@ public class EmphasisTextTests
         Assert.Equal(wanted, after);
         if (wanted != text)
             Assert.Equal((from, chosen), (at, count));
-        if (!text.Contains(" * "))
+        Assert.Equal(EmphasisText.Strip(text), EmphasisText.Strip(after)); // what is projected does not change
+        if (!text.Contains(" * ") && !text.StartsWith("*uno-") && !text.StartsWith("*uno dos", StringComparison.Ordinal))
             Assert.DoesNotContain('*', EmphasisText.Strip(after));
 
         static (string Text, int Start, int Length) Read(string marked)

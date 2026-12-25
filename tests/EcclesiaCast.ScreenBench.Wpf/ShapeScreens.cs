@@ -74,7 +74,7 @@ internal static class ShapeScreens
     private static FrameworkElement Song(SlideCanvas canvas)
     {
         var window = new SongDesignerWindow(DesignerSamples.SongWithElements(), DesignerSamples.SongTheme(), selectIndex: 1,
-            canvas, _ => { });
+            canvas, _ => { }) { PictureInUse = _ => true };
         ((ComboBox)window.FindName("BoxPicker")).SelectedIndex = 2;
         return LibraryScreens.Take(window, 780 - TitleBar);
     }

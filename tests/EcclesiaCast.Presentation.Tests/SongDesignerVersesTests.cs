@@ -159,6 +159,22 @@ public sealed class SongDesignerVersesTests : IDisposable
     }
 
     [Fact]
+    public void A_passage_put_on_a_waiting_slide_keeps_what_was_put_on_it()
+    {
+        var waiting = Made(SermonFormat.Verse);
+        var over = waiting.GetOverride()!;
+        waiting.SetOverride(over with { Boxes = [.. over.TextBoxes, Note, Code], Elements = [Shape(1)], BackgroundMediaId = 7 });
+        var vm = New(Sermon(Made(SermonFormat.Title, "La gracia"), waiting), new Asker(new VersesRequest("Juan 3:16-17")));
+
+        vm.AddPassage(1);
+
+        var first = vm.OverrideOf(1)!;
+        Assert.Equal([Note, Code], first.TextBoxes.TakeLast(2));
+        Assert.Equal((7, 1.0), (first.BackgroundMediaId!.Value, Assert.Single(first.FreeElements).X));
+        Assert.DoesNotContain(vm.OverrideOf(2)!.TextBoxes, b => b.Qr);
+    }
+
+    [Fact]
     public void Adding_does_nothing_when_the_question_is_cancelled_or_the_passage_has_no_verses()
     {
         var vm = New(TwoSlides(), new Asker(null, new VersesRequest("Juan 3:99")));

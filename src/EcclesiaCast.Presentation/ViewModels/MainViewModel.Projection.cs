@@ -563,8 +563,9 @@ public sealed partial class MainViewModel
         if (SelectedDisplay is null)
             return;
 
+        // The output is the operator's now: taking the test pattern away no longer turns it off.
         if (goingLive)
-            OutputIsNoLongerThePatterns();
+            _patternOutput.Taken();
 
         // Something goes on the air (the screen or only the stream): the
         // first time each day, the anonymous count of use hears about it.

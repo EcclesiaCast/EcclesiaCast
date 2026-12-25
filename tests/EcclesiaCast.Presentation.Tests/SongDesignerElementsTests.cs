@@ -227,8 +227,9 @@ public sealed class SongDesignerElementsTests
             Assert.False(Assert.Single(SongDesignerViewModel.LayoutMenu(_ => { }, _ => { })).IsEnabled);
 
             vm.AddElement(0, SlideElement.Fresh(ElementKind.Circle));
-            var layout = vm.SaveLayout(0, "Marco", replace: false)!;
-            Assert.Equal("Marco 2", vm.SaveLayout(0, "marco", replace: false)!.Name.Replace("marco", "Marco"));
+            var layout = vm.SaveLayout(0, "Marco", () => throw new InvalidOperationException("not asked"))!;
+            Assert.Null(vm.SaveLayout(0, "marco", () => null)); // the question closed
+            Assert.Equal("Marco 2", vm.SaveLayout(0, "marco", () => false)!.Name.Replace("marco", "Marco"));
             vm.SelectSlide(1);
             Assert.False(vm.LayoutTakesElements(1, layout));
             vm.ApplyLayout(1, layout);

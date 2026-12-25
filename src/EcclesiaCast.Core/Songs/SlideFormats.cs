@@ -21,6 +21,29 @@ public static class SlideFormats
         string.Equals(KindOf(one), KindOf(other), StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
+    /// <paramref name="design"/> with the pictures, the shapes and the background
+    /// of <paramref name="own"/>, which are the slide's and not format: no change
+    /// of look takes them away. Null when nothing is left.
+    /// </summary>
+    public static SlideOverride? KeepOwn(SlideOverride? design, SlideOverride? own)
+    {
+        var kept = (design ?? new SlideOverride()) with { Elements = own?.Elements, BackgroundMediaId = own?.BackgroundMediaId };
+        return kept.IsEmpty ? null : kept;
+    }
+
+    /// <summary>
+    /// «Restablecer diapositiva» on a song: its format goes, and its pictures,
+    /// shapes, own background and the boxes and codes put on it stay.
+    /// </summary>
+    public static SlideOverride? Reset(SlideOverride? own)
+    {
+        var written = (own?.TextBoxes ?? []).Where(b => !b.SecondVersion && !string.IsNullOrWhiteSpace(b.Text)).ToList();
+        return written.Count == 0 ? KeepOwn(null, own) : KeepOwn(null, own) is { } kept
+            ? kept with { Boxes = written }
+            : new SlideOverride(Boxes: written);
+    }
+
+    /// <summary>
     /// <paramref name="target"/> with the look of <paramref name="source"/>:
     /// the main box and its lettering, and each extra box in its place and
     /// with its letter, keeping the words of the box it replaces. Boxes the
@@ -40,20 +63,28 @@ public static class SlideFormats
         var theirBoxes = (source?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
         var ownBoxes = (target?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
         var theirSecond = SermonVerses.SecondBoxOf(source);
+        // The reference is a box in the sermon's look and the caption in the
+        // Bible's: going from one to the other, it does not pair with a box put by hand.
+        if (verses is not null && target?.Verses is { } before && before.Look != verses.Look)
+        {
+            if (verses.Look == VerseLook.Bible)
+                ownBoxes = SermonVerses.AddedBoxes(target).ToList();
+            else if (theirBoxes.Count > 0)
+                ownBoxes.Insert(0, theirBoxes[0] with { Text = verses.Reference, Qr = false });
+        }
+
         var ownSecond = SermonVerses.SecondBoxOf(target);
         var boxes = new List<SlideTextBox>();
         for (var i = 0; i < theirBoxes.Count; i++)
         {
+            // A code never takes the words of a box, nor the other way round.
             if (i < ownBoxes.Count)
-                boxes.Add(theirBoxes[i] with { Text = ownBoxes[i].Text });
+                boxes.Add(theirBoxes[i].Qr == ownBoxes[i].Qr ? theirBoxes[i] with { Text = ownBoxes[i].Text } : ownBoxes[i]);
             else if (i == 0 && verses is { Look: VerseLook.Sermon })
                 boxes.Add(theirBoxes[i] with { Text = verses.Reference });
         }
 
-        // In the Bible's look the reference is the caption: the box that held it goes.
-        var keepOwn = !(verses?.Look == VerseLook.Bible && target?.Verses?.Look != VerseLook.Bible);
-        if (keepOwn)
-            boxes.AddRange(ownBoxes.Skip(theirBoxes.Count));
+        boxes.AddRange(ownBoxes.Skip(theirBoxes.Count));
 
         // The letter of the second version on the target's own words. A verse
         // of before the tanda N (its second version still under the first)

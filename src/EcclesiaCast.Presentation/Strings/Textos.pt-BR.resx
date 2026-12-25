@@ -504,6 +504,12 @@ Os endereços separados continuam funcionando igual. Os sermões têm o seu (/sa
   <data name="DisenoCancion.Imagen.NoSeLee" xml:space="preserve">
     <value>O arquivo não pôde ser lido como imagem, ou é grande demais (mais de 12000×12000).</value>
   </data>
+  <data name="DisenoCancion.Imagen.Incompleta" xml:space="preserve">
+    <value>A imagem parece estar incompleta (um download ou uma cópia que foi interrompida). Se você adicioná-la, confira se ela aparece inteira.</value>
+  </data>
+  <data name="DisenoCancion.Imagen.AgregarIgual" xml:space="preserve">
+    <value>Adicionar mesmo assim</value>
+  </data>
   <data name="DisenoCancion.Imagen.NoSePudo" xml:space="preserve">
     <value>Não foi possível acrescentar a imagem</value>
   </data>

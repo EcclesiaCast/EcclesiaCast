@@ -993,7 +993,7 @@ public sealed partial class SongDesignerViewModel
             {
                 if (i == slide || !SlideFormats.SameKind(label, _working[i].Label))
                     continue;
-                _overrides[i] = CopyFormatKeeping(source, _overrides[i]);
+                _overrides[i] = SlideFormats.CopyFormat(source, _overrides[i]);
                 _touched.Add(i);
             }
 
@@ -1003,20 +1003,9 @@ public sealed partial class SongDesignerViewModel
         for (var i = 0; i < _overrides.Count; i++)
         {
             var own = _overrides[i];
-            _overrides[i] = KeepOwn(source is null ? null : source with { Boxes = own?.Boxes }, own);
+            _overrides[i] = SlideFormats.KeepOwn(source is null ? null : source with { Boxes = own?.Boxes }, own);
             _touched.Add(i);
         }
-    }
-
-    /// <summary>
-    /// <paramref name="design"/> with the pictures, the shapes and the background
-    /// of <paramref name="own"/>, which are the slide's and not format: no change
-    /// of look takes them away. Null when nothing is left.
-    /// </summary>
-    private static SlideOverride? KeepOwn(SlideOverride? design, SlideOverride? own)
-    {
-        var kept = (design ?? new SlideOverride()) with { Elements = own?.Elements, BackgroundMediaId = own?.BackgroundMediaId };
-        return kept.IsEmpty ? null : kept;
     }
 
     /// <summary>
@@ -1035,7 +1024,6 @@ public sealed partial class SongDesignerViewModel
         {
             if (restored.Verses is { Look: VerseLook.Bible })
             {
-                restored = WithBoxes(restored, AddedBoxes(_overrides[slide]));
                 SetSlideDesign(slide, restored);
                 _overrides[slide] = EnsureBox(slide, restored);
             }
@@ -1050,9 +1038,7 @@ public sealed partial class SongDesignerViewModel
 
         // On its section too: a slide that is not touched is saved as it came,
         // and a design saved before would come back.
-        var own = _overrides[slide];
-        var written = (own?.TextBoxes ?? []).Where(b => !b.SecondVersion && !string.IsNullOrWhiteSpace(b.Text)).ToList();
-        SetSlideDesign(slide, WithBoxes(KeepOwn(null, own), written));
+        SetSlideDesign(slide, SlideFormats.Reset(_overrides[slide]));
         _overrides[slide] = EnsureBox(slide, _overrides[slide]);
         return _overrides[slide]!;
     }

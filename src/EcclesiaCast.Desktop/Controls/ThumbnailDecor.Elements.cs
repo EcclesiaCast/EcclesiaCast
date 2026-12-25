@@ -57,21 +57,26 @@ internal static partial class ThumbnailDecor
     }
 
     /// <summary>
-    /// Whether a file is a whole picture of a size that can be used. Its size
+    /// Whether a file is a picture that can be read, of a size that can be used;
+    /// <paramref name="partial"/> when it ends before the picture does. Its size
     /// is read before anything else, so a huge one is refused without opening it.
     /// </summary>
-    public static bool CanRead(string path)
+    public static bool CanRead(string path, out bool partial)
     {
+        partial = false;
+
         // By stream: a path with accents is not one Skia opens everywhere.
         using var stream = File.OpenRead(path);
         using var codec = SKCodec.Create(stream);
         if (codec is null || (long)codec.Info.Width * codec.Info.Height > MaxPicturePixels)
             return false;
 
-        // One cut short opens, and shows only a part. A JPG is checked at an eighth of its size.
+        // One cut short is read as far as it goes. A JPG is checked at an eighth of its size.
         var size = codec.GetScaledDimensions(1f / 8);
         using var bitmap = new SKBitmap(codec.Info.WithSize(size.Width, size.Height));
-        return codec.GetPixels(bitmap.Info, bitmap.GetPixels()) == SKCodecResult.Success;
+        var result = codec.GetPixels(bitmap.Info, bitmap.GetPixels());
+        partial = result == SKCodecResult.IncompleteInput;
+        return partial || result == SKCodecResult.Success;
     }
 
     private static Bitmap Read(string path)

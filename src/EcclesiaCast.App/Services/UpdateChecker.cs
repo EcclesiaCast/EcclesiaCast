@@ -194,7 +194,7 @@ public sealed class UpdateChecker(
 
         var reader = new WindowsSignatureReader();
         return new UpdateInstaller(
-            new UpdateDownloader(_downloadClient),
+            new UpdateDownloader(_downloadClient) { BusyFilePatience = TimeSpan.FromSeconds(15) },
             reader,
             () => SignaturePolicy.OfInstalled(
                 reader,

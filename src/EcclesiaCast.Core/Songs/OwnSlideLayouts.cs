@@ -49,6 +49,14 @@ public sealed class OwnSlideLayouts(ISettingsStore settings)
         return saved;
     }
 
+    /// <summary>
+    /// «Guardar como diseño»: with a name already used, <paramref name="replace"/>
+    /// says whether it is replaced (true) or both are kept (false). Null, the
+    /// question closed or Esc: nothing is saved, and nothing comes back.
+    /// </summary>
+    public SlideLayout? Add(SlideOverride look, string name, Func<bool?> replace) =>
+        !Has(name) ? Add(look, name) : replace() is { } answer ? Add(look, name, answer) : null;
+
     public bool Has(string name) => All.Any(l => SameName(l.Name, name));
 
     public bool Delete(string name)
@@ -64,22 +72,48 @@ public sealed class OwnSlideLayouts(ISettingsStore settings)
     /// Puts an arrangement on a slide. What is written stays: a box of the
     /// slide with words puts them in the box of the arrangement in the same
     /// place (the sample text stays where the slide had none), the boxes the
-    /// slide has beyond those stay, and so do its verses.
+    /// slide has beyond those stay, and so do its verses. Where the place is
+    /// of the other sort (a code where the arrangement has words, or the other
+    /// way round), they go to another place of their sort, or stay as they were.
     /// </summary>
     public static SlideOverride Apply(SlideOverride layout, SlideOverride? target)
     {
         var own = (target?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
-        var boxes = layout.TextBoxes
-            .Select((box, i) => i < own.Count && !string.IsNullOrWhiteSpace(own[i].Text) && own[i].Qr == box.Qr
-                ? box with { Text = own[i].Text }
-                : box)
-            .Concat(own.Skip(layout.TextBoxes.Count))
-            .ToList();
+        var places = layout.TextBoxes;
+        bool Kept(int i) => i < own.Count && !string.IsNullOrWhiteSpace(own[i].Text) && own[i].Qr == places[i].Qr;
+        var boxes = places.Select((box, i) => Kept(i) ? box with { Text = own[i].Text } : box).ToList();
+        var free = Enumerable.Range(0, places.Count).Where(i => !Kept(i)).ToList();
+        var left = new List<SlideTextBox>();
+        for (var i = 0; i < own.Count && i < places.Count; i++)
+        {
+            if (string.IsNullOrWhiteSpace(own[i].Text) || Kept(i))
+                continue;
+
+            var at = free.FindIndex(p => places[p].Qr == own[i].Qr);
+            if (at < 0)
+            {
+                left.Add(own[i]);
+                continue;
+            }
+
+            boxes[free[at]] = boxes[free[at]] with { Text = own[i].Text };
+            free.RemoveAt(at);
+        }
+
+        boxes.AddRange(own.Skip(places.Count));
+        boxes.AddRange(left);
         if (SermonVerses.SecondBoxOf(target) is { } second)
             boxes.Add(second);
 
         return layout with { Boxes = boxes.Count == 0 ? null : boxes, Verses = target?.Verses, BackgroundMediaId = target?.BackgroundMediaId };
     }
+
+    /// <summary>
+    /// True when putting <paramref name="layout"/> on the slide would take away
+    /// pictures or shapes it has: the arrangement brings its own, or none.
+    /// </summary>
+    public static bool TakesElements(SlideOverride layout, SlideOverride? target) =>
+        target?.FreeElements.Except(layout.FreeElements).Any() == true;
 
     public static IReadOnlyList<SlideLayout> Parse(string? json)
     {

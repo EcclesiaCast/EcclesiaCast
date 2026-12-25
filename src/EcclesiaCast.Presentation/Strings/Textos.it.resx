@@ -504,6 +504,12 @@ Gli indirizzi separati continuano a funzionare come prima. Le prediche hanno il 
   <data name="DisenoCancion.Imagen.NoSeLee" xml:space="preserve">
     <value>Il file non si è potuto leggere come immagine, o è troppo grande (più di 12000×12000).</value>
   </data>
+  <data name="DisenoCancion.Imagen.Incompleta" xml:space="preserve">
+    <value>L'immagine sembra incompleta (un download o una copia che si è interrotta). Se la aggiungi, controlla che si veda intera.</value>
+  </data>
+  <data name="DisenoCancion.Imagen.AgregarIgual" xml:space="preserve">
+    <value>Aggiungila comunque</value>
+  </data>
   <data name="DisenoCancion.Imagen.NoSePudo" xml:space="preserve">
     <value>Impossibile aggiungere l'immagine</value>
   </data>

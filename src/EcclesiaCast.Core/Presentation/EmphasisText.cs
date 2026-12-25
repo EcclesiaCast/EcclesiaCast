@@ -82,76 +82,12 @@ public static class EmphasisText
     /// <summary>
     /// What the editor's «Destacar» button does to a selection: puts it
     /// between asterisks, or takes them away when it already was. Spaces at
-    /// the edges of the selection stay outside (a pair touching a space would
-    /// not count). Returns the new text and the selection over the words.
-    /// With nothing selected, the word under the caret is taken.
-    /// </summary>
-    public static (string Text, int Start, int Length) Toggle(string text, int start, int length)
-    {
-        text ??= string.Empty;
-        start = Math.Clamp(start, 0, text.Length);
-        length = Math.Clamp(length, 0, text.Length - start);
-
-        if (length == 0)
-            (start, length) = WordAt(text, start);
-
-        // Spaces and line breaks at the edges stay out.
-        while (length > 0 && char.IsWhiteSpace(text[start]))
-        {
-            start++;
-            length--;
-        }
-        while (length > 0 && char.IsWhiteSpace(text[start + length - 1]))
-            length--;
-        if (length == 0)
-            return (text, start, 0);
-
-        var end = start + length;
-
-        // Already marked, with the asterisks just outside or taken in the selection.
-        if (start > 0 && end < text.Length && text[start - 1] == Mark && text[end] == Mark
-            && ClosingOf(text, start - 1) == end)
-        {
-            var bare = text.Remove(end, 1).Remove(start - 1, 1);
-            return (bare, start - 1, length);
-        }
-        if (length >= 3 && text[start] == Mark && text[end - 1] == Mark && ClosingOf(text, start) == end - 1)
-        {
-            var bare = text.Remove(end - 1, 1).Remove(start, 1);
-            return (bare, start, length - 2);
-        }
-
-        // Marks inside the selection go: the whole of it gets one pair.
-        var piece = text.Substring(start, length);
-        if (piece.Contains('\n') || piece.Contains('\r'))
-        {
-            // A pair can't cross a line: each line gets its own.
-            var lines = piece.Split('\n').Select(l => Wrap(Strip(l.TrimEnd('\r')).Trim(), l)).ToList();
-            var wrapped = string.Join("\n", lines);
-            return (text[..start] + wrapped + text[end..], start, wrapped.Length);
-        }
-
-        var inner = Strip(piece);
-        var marked = Mark + inner + Mark;
-        return (text[..start] + marked + text[end..], start, marked.Length);
-
-        static string Wrap(string clean, string original)
-        {
-            if (clean.Length == 0)
-                return original;
-            var lead = original.Length - original.TrimStart().Length;
-            var trail = original.Length - original.TrimEnd().Length;
-            return original[..lead] + Mark + clean + Mark + original[(original.Length - trail)..];
-        }
-    }
-
-    /// <summary>
-    /// The toggle of the new interface: as <see cref="Toggle"/>, but it never
-    /// leaves loose asterisks. A selection that touches a marked group takes
+    /// the edges of the selection stay outside. Returns the new text and the
+    /// selection over the words; with nothing selected, the word under the
+    /// caret is taken. It never leaves loose asterisks. A selection that touches a marked group takes
     /// the whole group (part of <c>*uno dos*</c> unmarks it), several lines
     /// already marked are all unmarked, the section lines (<c>[Coro]</c>) are
-    /// left as they are, and what a pair cannot mark is not touched. The WPF
-    /// editor keeps <see cref="Toggle"/> (docs/pendientes.md).
+    /// left as they are, and what a pair cannot mark is not touched.
     /// </summary>
     public static (string Text, int Start, int Length) ToggleGroups(string text, int start, int length)
     {
@@ -214,9 +150,11 @@ public static class EmphasisText
                     i = close;
                 }
 
-                // An asterisk of the song inside the words can make the pair fail.
-                if (marked || Parse(Mark + Strip(text[start..stop]) + Mark) is { Spans: [{ Start: 0 } only], Text: var clean }
-                    && only.Length == clean.Length)
+                // An asterisk of the song, inside the words or beside them, can
+                // make the pair fail or take one of its marks.
+                var put = Mark + Strip(text[start..stop]) + Mark;
+                if (marked || Parse(put) is { Spans: [{ Start: 0 } only], Text: var clean } && only.Length == clean.Length
+                    && Strip(text[line..start] + put + text[stop..end]) == Strip(text[line..end]))
                     pieces.Add(new Piece(start, stop, marked));
             }
 

@@ -151,8 +151,7 @@ public sealed partial class NumericField : UserControl
 
         // Half-typed values ("-", "1,") just wait; the box keeps what was typed
         // until it parses, so nothing is rewritten under the caret.
-        // «NaN» parses, but it is no number to keep.
-        if (!NumberFieldText.TryParse(Entry.Text ?? string.Empty, out var parsed) || double.IsNaN(parsed))
+        if (!NumberFieldText.TryParse(Entry.Text ?? string.Empty, out var parsed))
             return;
 
         _writing = true;

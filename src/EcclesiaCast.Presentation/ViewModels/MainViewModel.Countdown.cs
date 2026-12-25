@@ -126,6 +126,8 @@ public sealed partial class MainViewModel
 
         SyncCountdownOutputs();
         _presentation.StartCountdown(countdown);
+        if (countdown.OnScreen)
+            _patternOutput.Taken(); // on an output the test pattern turned on: it stays
         StatusText = choice.KeepTime
             ? Textos.Cuenta_Cambiada
             : string.Format(Textos.Cuenta_Empezo, countdown.Format(DateTimeOffset.Now), PlaceText(choice.Settings.Place).ToLowerInvariant());

@@ -53,7 +53,7 @@ public sealed class UpdateDownloader(HttpClient client)
     /// <summary>
     /// How long to wait for the file just downloaded to be let go: an antivirus
     /// opens a program the moment it is written, and meanwhile it cannot take
-    /// its name. Zero (WPF): it fails at once.
+    /// its name. Zero: it fails at once.
     /// </summary>
     public TimeSpan BusyFilePatience { get; init; }
 

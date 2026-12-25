@@ -287,6 +287,36 @@ public class UpdateDownloaderTests : IDisposable
         public void Report(double value) => report(value);
     }
 
+    [Fact]
+    public async Task Cancelling_while_the_file_is_held_stops_at_once()
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        var content = Content();
+        FileStream? held = null;
+        using var cancellation = new CancellationTokenSource();
+        var server = Serve(path =>
+        {
+            held = new FileStream(Path.Combine(_folder, Path.GetFileName(path)), FileMode.Create, FileAccess.Write, FileShare.None);
+            cancellation.CancelAfter(500);
+            return ServerResponse.Ok(content);
+        });
+        var client = new HttpClient();
+        _disposables.Add(client);
+        var downloader = new UpdateDownloader(client) { BusyFilePatience = TimeSpan.FromSeconds(60) };
+        try
+        {
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(
+                () => downloader.DownloadAsync(Asset(server, content), _folder, null, cancellation.Token).WaitAsync(TimeSpan.FromSeconds(20)));
+            Assert.Empty(Directory.GetFiles(_folder, "*.part"));
+        }
+        finally
+        {
+            held?.Dispose();
+        }
+    }
+
     /// <summary>As an antivirus does: the name is held for a moment when the file is ready.</summary>
     [Theory]
     [InlineData(10_000, true)]
