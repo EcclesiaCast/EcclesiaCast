@@ -49,6 +49,9 @@ public sealed partial class MainViewModel
     {
         SaveStreamBox(BroadcastContent.CountdownKey, value, Textos.Transmision_Que_CuentaRegresiva);
         SyncCountdownOutputs();
+        // Ticked with a countdown up, it goes out on the stream from now on.
+        if (value && _presentation.Countdown is { } countdown)
+            _patternOutput.CountdownTouched(countdown.OnScreen, onStream: true);
         UpdateCountdownBar();
     }
 

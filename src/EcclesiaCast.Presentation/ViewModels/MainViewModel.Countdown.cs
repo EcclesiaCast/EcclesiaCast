@@ -126,8 +126,8 @@ public sealed partial class MainViewModel
 
         SyncCountdownOutputs();
         _presentation.StartCountdown(countdown);
-        if (countdown.OnScreen)
-            _patternOutput.Taken(); // on an output the test pattern turned on: it stays
+        // On an output the test pattern turned on: it stays.
+        _patternOutput.CountdownTouched(countdown.OnScreen, StreamCountdown);
         StatusText = choice.KeepTime
             ? Textos.Cuenta_Cambiada
             : string.Format(Textos.Cuenta_Empezo, countdown.Format(DateTimeOffset.Now), PlaceText(choice.Settings.Place).ToLowerInvariant());
@@ -164,13 +164,13 @@ public sealed partial class MainViewModel
         if (countdown.IsPaused)
         {
             _presentation.StartCountdown(countdown.Resume(now));
-            if (countdown.OnScreen)
-                _patternOutput.Taken(); // as when it starts
+            _patternOutput.CountdownTouched(countdown.OnScreen, StreamCountdown); // as when it starts
             StatusText = Textos.Cuenta_Sigue;
         }
         else if (!countdown.HasFinished(now))
         {
             _presentation.StartCountdown(countdown.Pause(now));
+            _patternOutput.CountdownTouched(countdown.OnScreen, StreamCountdown); // as the pause of a video
             StatusText = string.Format(Textos.Cuenta_EnPausa, countdown.Format(now));
         }
     }
@@ -186,6 +186,7 @@ public sealed partial class MainViewModel
         var now = DateTimeOffset.Now;
         var changed = countdown.AddTime(TimeSpan.FromSeconds(amount), now);
         _presentation.StartCountdown(changed);
+        _patternOutput.CountdownTouched(changed.OnScreen, StreamCountdown);
         StatusText = string.Format(Textos.Cuenta_Ahora, changed.Format(now));
     }
 
@@ -251,7 +252,7 @@ public sealed partial class MainViewModel
         {
             _countdownEndRan = true;
             var ran = false;
-            _patternOutput.ByItself(() => ran = RunCountdownEnd());
+            _patternOutput.Happens(ScreenEvent.CountdownEnded, () => ran = RunCountdownEnd());
             if (ran)
                 return;
         }

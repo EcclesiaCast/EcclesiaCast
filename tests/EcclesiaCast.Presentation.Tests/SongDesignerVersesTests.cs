@@ -676,7 +676,7 @@ public sealed class SongDesignerVersesTests : IDisposable
     private static SlideElement Shape(double x) => new(ElementKind.Circle, x, 20, 300, 300);
 
     /// <summary>A sermon with verses 16 to 19, one a slide, each with something of its own.</summary>
-    private static (SongDesignerViewModel Vm, VerseList List) Dressed(VersesRequest? next = null)
+    private static (SongDesignerViewModel Vm, VerseList List) Dressed(VersesRequest? next = null, int boxesOn = 2)
     {
         var maker = New(TwoSlides(), new Asker(new VersesRequest("Juan 3:16-19")));
         maker.AddPassage(0);
@@ -692,7 +692,7 @@ public sealed class SongDesignerVersesTests : IDisposable
                 over = over with
                 {
                     Elements = [Shape(i)],
-                    Boxes = i == 2 ? [.. over.TextBoxes, Note, Code] : over.Boxes,
+                    Boxes = i == boxesOn ? [.. over.TextBoxes, Note, Code] : over.Boxes,
                     BackgroundMediaId = i == 4 ? 7 : null,
                 };
             song.Sections[i].SetOverride(over);
@@ -717,6 +717,40 @@ public sealed class SongDesignerVersesTests : IDisposable
         Assert.Equal((null, 7), (vm.OverrideOf(1)!.BackgroundMediaId, vm.OverrideOf(2)!.BackgroundMediaId));
         Assert.Equal([Note, Code], vm.OverrideOf(1)!.TextBoxes.TakeLast(2));
         Assert.DoesNotContain(vm.OverrideOf(2)!.TextBoxes, b => b.Qr);
+    }
+
+    /// <summary>
+    /// Other verses of the chapter with as many a slide as before: what was
+    /// put on the first slide (its boxes, its code, its pictures) stays on the first.
+    /// </summary>
+    [Theory]
+    [InlineData(VerseLook.Sermon)]
+    [InlineData(VerseLook.Bible)]
+    public void Another_passage_of_the_chapter_with_as_many_a_slide_keeps_the_added_boxes(VerseLook look)
+    {
+        var (vm, list) = Dressed(new VersesRequest("Juan 3:30-33", 1, look, null, "RVR"), boxesOn: 1);
+
+        vm.EditPassage(1, list.Rows[0]);
+
+        Assert.Equal(6, vm.SlideCount);
+        Assert.Equal(["RVR 3:30", "RVR 3:31", "RVR 3:32", "RVR 3:33"], Enumerable.Range(1, 4).Select(i => vm.BuildSlide(i).MainText));
+        Assert.All(Enumerable.Range(1, 4), i => Assert.Equal(look, vm.OverrideOf(i)!.Verses!.Look));
+        Assert.Equal([Note, Code], vm.OverrideOf(1)!.TextBoxes.TakeLast(2));
+        Assert.Equal(1, vm.OverrideOf(1)!.FreeElements[0].X);
+        Assert.DoesNotContain(vm.OverrideOf(2)!.TextBoxes, b => b.Qr);
+    }
+
+    /// <summary>With one of its verses still there it is the same passage: that slide is not touched.</summary>
+    [Fact]
+    public void A_passage_that_keeps_one_of_its_verses_is_not_made_again()
+    {
+        var (vm, list) = Dressed(new VersesRequest("Juan 3:19-21", 1, VerseLook.Sermon, null, "RVR"), boxesOn: 4);
+        var kept = vm.OverrideOf(4);
+
+        vm.EditPassage(1, list.Rows[0]);
+
+        Assert.Equal(["RVR 3:19", "RVR 3:20", "RVR 3:21"], Enumerable.Range(1, 3).Select(i => vm.BuildSlide(i).MainText));
+        Assert.Equal(Json(kept), Json(vm.OverrideOf(1)));
     }
 
     [Fact]

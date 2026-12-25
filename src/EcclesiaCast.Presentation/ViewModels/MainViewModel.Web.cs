@@ -227,7 +227,11 @@ public sealed partial class MainViewModel
     {
         if (IsWebLive)
         {
-            ClearBackground();
+            // Not F4: with the output off, letting go of the page does not turn it on.
+            if (IsProjecting)
+                ClearBackground();
+            else
+                TakeBackgroundOff();
             StatusText = "La página dejó de proyectarse en vivo.";
             return;
         }

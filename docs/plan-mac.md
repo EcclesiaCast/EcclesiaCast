@@ -3143,3 +3143,20 @@ Sin comprobar: el programa abierto, una LED y un disco lleno de verdad.
 - **Medido:** 24.000 ediciones al azar de la letra, con uno a tres cambios: diseños mal puestos en 4.016 con la regla anterior y en
   1.376 con ésta (hay 185 en las que la anterior acertaba más). La consulta de imágenes en uso no se nota: con 30.000 diapositivas con diseño tarda unos 30 ms (medido con SQLite en memoria).
 - **Imagen incompleta:** el diseñador sólo agrega imágenes con el botón; no tiene arrastrar ni pegar. Es el mismo código en Mac.
+
+### Segunda unión de los arreglos de la 1.7.0 (25/12/2026)
+
+Se unió `claude/fixes-1-7-0-second-review-bbe817` (`aa12488a`). Las dos interfaces usan el mismo `MainViewModel` de
+`Presentation`, así que los avisos al patrón valen para las dos.
+
+- **La regla, una sola vez en `Core`:** `ScreenEvent`, `PatternScreen.Happens` y `CountdownTouched`. Lo que hace el operador
+  deja la salida prendida; lo que cambia solo, no.
+- **En el editor de Avalonia** faltaba lo del pasaje cambiado por otros versículos del capítulo (`PassageEdit.Replaces`).
+- **Tres casos que la 1.7.0 no tiene:** pausar la cuenta y tildar «📡 Sale en la transmisión» con una cuenta puesta cuentan como
+  uso; apagar «🔴 En vivo» de una página web con la salida apagada ya no la prende.
+- **Pruebas:** `PatternPathsTests` recorre los caminos con el programa entero sin pantalla, y `SettingsLedTests` el proyector que
+  se desenchufa y la barra de avance. Sin los arreglos fallan 17.
+- **Como estaba acordado:** al poner un pasaje sin ningún versículo del anterior quedan los cuadros de su primera
+  diapositiva; los puestos en las otras se van.
+
+Sin comprobar: el programa abierto, una LED, OBS y una ventana capturada de verdad.

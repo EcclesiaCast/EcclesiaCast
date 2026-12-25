@@ -68,6 +68,9 @@ public sealed record VerseGap(BibleReference Verses, int At);
 public sealed record PassageEdit(IReadOnlyList<VerseGap> Add, IReadOnlyList<int> Remove)
 {
     public bool IsNothing => Add.Count == 0 && Remove.Count == 0;
+
+    /// <summary>No slide of the passage stays: it is another passage, made again as a whole.</summary>
+    public bool Replaces(SermonPassage passage) => passage.Slides.All(Remove.Contains);
 }
 
 /// <summary>

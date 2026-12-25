@@ -195,7 +195,7 @@ public sealed class DisplayChoiceTests
     [InlineData("play", true)]
     [InlineData("F4", true)]
     [InlineData("countdown", true)]
-    [InlineData("countdown on the stream", false)]
+    [InlineData("countdown on the stream", true)]
     [InlineData("off and on", true)]
     [InlineData("another screen", false)]
     public void The_pattern_only_turns_off_the_output_nobody_took(string meanwhile, bool staysOn)

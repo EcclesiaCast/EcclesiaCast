@@ -877,9 +877,12 @@ Las primeras, hasta la de «NaN», valen para las dos interfaces: la nueva y la 
   la siguen al guardar la letra.
 - **«Aplicar formato a todas» ya no cambia el fondo propio** de las demás diapositivas.
 - **Sacar el patrón de prueba ya no apaga la salida ni el escenario** si mientras tanto proyectaste
-  algo, diste play a un video o a una imagen con tiempo, sacaste el fondo (F4), pusiste o seguiste una cuenta
-  regresiva, mandaste notas al escenario o los prendiste vos. Y si lo que cambió fue solo (terminó una imagen, un
-  video o la cuenta), la salida que prendió el patrón se apaga con él.
+  algo, diste play o adelantaste un video o una imagen con tiempo, sacaste el fondo (F4), elegiste otro logo,
+  pusiste, cambiaste o pausaste una cuenta regresiva (también si sale sólo en la transmisión), mandaste notas al
+  escenario o los prendiste vos. Y si lo que cambió fue solo (terminó una imagen, un video o la cuenta, «Seguir la
+  canción» pasó de diapositiva, se redibujó la que estaba), la salida que prendió el patrón se apaga con él.
+- **Cerrar una ventana que estabas proyectando, o apagar «🔴 En vivo» de una página web, con la salida apagada, ya
+  no prende la salida.**
 - **«Destacar» ya no marca los títulos de sección** (`[Coro]`) ni deja asteriscos sueltos, y apretado
   otra vez saca el destacado de varios renglones.
 - **«Restablecer diapositiva» ya no borra** las imágenes, figuras, el fondo propio ni los cuadros con
@@ -887,7 +890,8 @@ Las primeras, hasta la de «NaN», valen para las dos interfaces: la nueva y la 
 - **Poner un diseño de «Mis diseños»** pregunta antes si va a sacar imágenes o figuras, y ya no pierde
   un texto o un QR cuando el diseño tiene en ese lugar un cuadro del otro tipo.
 - **Cambiar o rehacer un pasaje** conserva el fondo propio, las imágenes de cada diapositiva y los
-  cuadros puestos a mano, también al pasarlo al formato de la Biblia o al poner otros versículos.
+  cuadros puestos a mano, también al pasarlo al formato de la Biblia o al poner otros versículos,
+  tengan o no la misma cantidad por diapositiva.
 - **«Aplicar formato a las de este tipo» y «Pegar formato»** ya no convierten un cuadro de texto en un QR, ni
   repiten o pierden la cita o los cuadros propios entre un pasaje con el formato de la Biblia y uno con el
   del sermón. Desde la grilla y desde el editor da lo mismo.

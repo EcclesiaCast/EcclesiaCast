@@ -274,6 +274,84 @@ public sealed class SettingsLedTests
         Assert.False(vm.IsProjecting);
     }
 
+    /// <summary>
+    /// The projector unplugged with the pattern on turns the output off, and
+    /// nothing turns it on again by itself; in another mode it is still the
+    /// pattern's. Only what the operator projects keeps it.
+    /// </summary>
+    [AvaloniaTheory]
+    [InlineData("another mode", false)]
+    [InlineData("unplugged", false)]
+    [InlineData("unplugged and projected again", true)]
+    public void The_pattern_and_a_projector_that_comes_and_goes(string what, bool staysOn)
+    {
+        using var program = new ProgramTests.TestProgram();
+        var vm = Vm(program);
+        var all = program.Screens.GetDisplays().ToArray();
+        var projector = vm.SelectedDisplay!.Info;
+        var window = OpenSettings(program);
+        Click(window, Named<Button>(window, "TestPatternButton"));
+        Assert.True(vm.IsProjecting);
+
+        if (what == "another mode")
+        {
+            program.Screens.Set([.. all.Select(d => d == projector ? d with { Width = 1280, Height = 720 } : d)]);
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(vm.IsProjecting);
+        }
+        else
+        {
+            program.Screens.Set([.. all.Where(d => d != projector)]);
+            Dispatcher.UIThread.RunJobs();
+            Assert.False(vm.IsProjecting);
+            program.Screens.Set(all);
+            Dispatcher.UIThread.RunJobs();
+            Assert.False(vm.IsProjecting);
+            Assert.Equal(projector, vm.SelectedDisplay?.Info);
+            if (staysOn)
+                vm.ToggleBlackCommand.Execute(null);
+        }
+
+        window.Close();
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(vm.IsTestPatternShown);
+        Assert.Equal(staysOn, vm.IsProjecting);
+    }
+
+    /// <summary>
+    /// The progress bar of the window follows the video by itself, also into a
+    /// shorter one (the bar corrects its own value then): only a hand on it is a use.
+    /// </summary>
+    [AvaloniaFact]
+    public void The_progress_bar_keeps_the_output_on_only_when_the_operator_moves_it()
+    {
+        using var open = new MainWindowTests.OpenWindow(video: true);
+        var vm = open.Vm;
+        var bar = open.Window.GetVisualDescendants().OfType<Slider>().First(s => s.Name == "TransportProgress");
+        var tick = typeof(MainViewModel).GetMethod("OnPlaybackTick", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+        try
+        {
+            vm.HideOutputCommand.Execute(null); // the sample is projecting
+            vm.IsTestPatternShown = true;
+            Assert.True(vm.IsProjecting);
+            Assert.Equal(42, bar.Value);
+            tick.Invoke(vm, [null, EventArgs.Empty]); // no video any more: 42 of 190 becomes 0 of 0.001
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(0, bar.Value);
+            vm.IsTestPatternShown = false;
+            Assert.False(vm.IsProjecting);
+
+            vm.IsTestPatternShown = true;
+            bar.Value = bar.Maximum;
+            vm.IsTestPatternShown = false;
+            Assert.True(vm.IsProjecting);
+        }
+        finally
+        {
+            vm.IsTestPatternShown = false;
+        }
+    }
+
     [AvaloniaFact]
     public void The_stage_screen_has_its_own_area()
     {

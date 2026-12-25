@@ -327,10 +327,12 @@ public partial class SongDesignerWindow
 
         // Another number of verses a slide, another version or another second
         // version: the slides are made again, in the look asked, with the
-        // letter of each version as the passage had it.
+        // letter of each version as the passage had it. Also with none of its
+        // verses left: what was put on its first slide stays on the first.
         var sample = _overrides[passage.StartsAt]!.Verses!;
         var version = string.IsNullOrWhiteSpace(asked.Version) ? sample.Version ?? look.Version : asked.Version;
-        if (asked.PerSlide != passage.PerSlide || !SameVersion(asked.Second, passage.SecondVersion)
+        var edit = SermonVerses.Reshape(passage, _overrides, wanted);
+        if (edit?.Replaces(passage) == true || asked.PerSlide != passage.PerSlide || !SameVersion(asked.Second, passage.SecondVersion)
             || !SameVersion(version, sample.Version ?? look.Version))
         {
             var verses = VersesFor(wanted, version);
@@ -346,7 +348,7 @@ public partial class SongDesignerWindow
             return;
         }
 
-        if (SermonVerses.Reshape(passage, _overrides, wanted) is { IsNothing: false } edit)
+        if (edit is { IsNothing: false })
             ApplyEdit(passage, edit);
 
         if (asked.Look != passage.Look && CurrentPassages().FirstOrDefault(p => p.Key == passage.Key) is { } now)

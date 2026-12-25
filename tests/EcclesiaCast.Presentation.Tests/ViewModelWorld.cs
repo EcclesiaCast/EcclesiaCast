@@ -25,6 +25,9 @@ public sealed class ViewModelWorld : IDisposable
 
     internal ManualTimers Timers { get; } = new();
 
+    /// <summary>The data folder of the program: what turns a hidden function on goes here.</summary>
+    public string DataFolder => new TempPaths(_root).DataFolder;
+
     public ISettingsStore Settings { get; }
 
     public ISongRepository Songs { get; }
@@ -61,7 +64,8 @@ public sealed class ViewModelWorld : IDisposable
     public MainViewModel Build(
         IPlatformInfo? platformInfo = null, ITextPrompt? textPrompt = null, IYouTubeDownloadDialog? youTubeDownload = null,
         ICountdownDialog? countdownDialog = null, IDisplayProvider? displayProvider = null,
-        IOperatorScreen? operatorScreen = null, IStageWindowService? stage = null)
+        IOperatorScreen? operatorScreen = null, IStageWindowService? stage = null,
+        IProjectionWindowService? projection = null, ISongListener? listener = null, ISpeechEar? speechEar = null)
     {
         var paths = new TempPaths(_root);
 
@@ -78,7 +82,7 @@ public sealed class ViewModelWorld : IDisposable
 
         var vm = new MainViewModel(
             displayProvider: displayProvider ?? new TwoScreens(),
-            projection: Stub.Of<IProjectionWindowService>(),
+            projection: projection ?? Stub.Of<IProjectionWindowService>(),
             settings: Settings,
             presentation: presentation,
             songs: songs,
@@ -127,9 +131,9 @@ public sealed class ViewModelWorld : IDisposable
             shell: Stub.Of<IShell>(),
             newWindowCapture: Stub.Of<IWindowCapture>,
             windowPicker: Stub.Of<IWindowPickerDialog>(),
-            newListener: Stub.Of<ISongListener>,
+            newListener: () => listener ?? Stub.Of<ISongListener>(),
             soundInput: Stub.Of<ISoundInput>(),
-            speechEar: Stub.Of<ISpeechEar>(),
+            speechEar: speechEar ?? Stub.Of<ISpeechEar>(),
             biblePackageDialog: Stub.Of<IBiblePackageDialog>(),
             keyboard: new NoKeys(),
             listFilter: new UnfilteredLists(),

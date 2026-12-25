@@ -40,8 +40,9 @@ Anotá el número y qué viste. No la uses todavía en un culto.
    el ancho y el alto de tu LED y poné el patrón. Movelo con ↑ y ↓. **Tiene que pasar:** en la LED se ve el
    borde rojo entero y el círculo redondo. Al cerrar Ajustes el patrón se va.
 7. Con el patrón puesto, proyectá una canción y después cerrá Ajustes. **Tiene que pasar:** la canción sigue
-   en la pantalla. Lo mismo con ▶ en un video, con F4 y con la cuenta regresiva. Después, con la salida apagada,
-   poné el patrón y cerrá Ajustes sin tocar nada más: la salida se apaga.
+   en la pantalla. Lo mismo con ▶ o adelantando un video, con F4, eligiendo otro logo y con la cuenta regresiva
+   (también «sólo en la transmisión»: sigue corriendo en OBS). Después, con la salida apagada, poné el patrón y
+   cerrá Ajustes sin tocar nada más: la salida se apaga.
 8. Cerrá la prueba y volvé a abrirla. **Tiene que pasar:** la LED queda ajustada; la letra no se corta y LIVE,
    PREVIEW y las tarjetas tienen la forma de tu LED.
 
@@ -110,6 +111,8 @@ Anotá el número y qué viste. No la uses todavía en un culto.
     de la otra no cambia, y si vas a perder una imagen pregunta antes.
     En un sermón, pegá el formato de un pasaje «como la Biblia» en uno «como el sermón», y al revés, desde la grilla y
     desde el editor. **Tiene que pasar:** la cita se ve una sola vez y no se pierden tus cuadros ni un QR.
+    En la primera diapositiva de un pasaje agregá un QR y, con «✏ Editar pasaje…», poné otros versículos del mismo
+    capítulo. **Tiene que pasar:** el QR sigue en la primera.
 
 **Código QR**
 
@@ -162,7 +165,8 @@ Anotá el número y qué viste. No la uses todavía en un culto.
     Tab. **Tiene que pasar:** se escribe bien y las teclas F siguen manejando el programa.
 47. Suspendé la compu con la página en la salida y volvé. **Tiene que pasar:** la imagen vuelve.
 48. Capturá una ventana (por ejemplo, el navegador): achicala, minimizala y cerrala. **Tiene que
-    pasar:** sigue el tamaño y, al cerrarla, avisa.
+    pasar:** sigue el tamaño y, al cerrarla, avisa. Capturala de nuevo, apagá la salida con Esc y cerrá la
+    ventana: la salida sigue apagada. Lo mismo al apagar «🔴 En vivo» de una página web con la salida apagada.
 49. Importá un PowerPoint real y cancelá otro a la mitad. **Tiene que pasar:** quedan las páginas como en
     PowerPoint, y el que cancelaste no deja nada.
 50. Buscá una letra por una frase y bajá un video de YouTube. **Tiene que pasar:** trae resultados y el

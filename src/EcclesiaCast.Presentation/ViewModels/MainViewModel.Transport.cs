@@ -121,6 +121,7 @@ public sealed partial class MainViewModel
         if (_updatingPlayback)
             return;
 
+        _patternOutput.Happens(ScreenEvent.PlaybackMoved);
         if (_imageClock is { } clock)
         {
             clock.Seek(TimeSpan.FromSeconds(value), DateTime.UtcNow);
@@ -158,7 +159,7 @@ public sealed partial class MainViewModel
     {
         if (_imageClock is { } clock)
         {
-            _patternOutput.Taken(); // as with a video, below
+            _patternOutput.Happens(ScreenEvent.PlaybackMoved); // as with a video, below
             clock.TogglePause(DateTime.UtcNow);
             OnPlaybackTick(null, EventArgs.Empty);
             return;
@@ -169,7 +170,7 @@ public sealed partial class MainViewModel
             return;
 
         // With the output on for the test pattern, the video is what stays on it.
-        _patternOutput.Taken();
+        _patternOutput.Happens(ScreenEvent.PlaybackMoved);
         _projection.TogglePlayPause();
         OnPlaybackTick(null, EventArgs.Empty);
     }
@@ -182,6 +183,7 @@ public sealed partial class MainViewModel
 
     private void Skip(TimeSpan by)
     {
+        _patternOutput.Happens(ScreenEvent.PlaybackMoved);
         if (_imageClock is { } clock)
         {
             var now = DateTime.UtcNow;
@@ -196,6 +198,7 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void RestartVideo()
     {
+        _patternOutput.Happens(ScreenEvent.PlaybackMoved);
         if (_imageClock is { } clock)
         {
             clock.Seek(TimeSpan.Zero, DateTime.UtcNow);
