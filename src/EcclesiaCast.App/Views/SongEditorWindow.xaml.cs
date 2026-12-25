@@ -119,10 +119,9 @@ public partial class SongEditorWindow : Window
             return;
         }
 
-        // Best effort: los diseños por diapositiva sobreviven la edición de
-        // la letra emparejando por posición.
-        for (var i = 0; i < sections.Count && i < _existingSections.Count; i++)
-            sections[i].StyleJson = _existingSections[i].StyleJson;
+        // Los diseños por diapositiva siguen a sus palabras, y las que sólo
+        // tienen imagen (la letra no las muestra) quedan en su lugar.
+        sections = SongDesigns.Keep(_existingSections, sections);
 
         Result = new Song
         {
