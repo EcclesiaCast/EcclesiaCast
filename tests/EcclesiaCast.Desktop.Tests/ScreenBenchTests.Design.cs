@@ -119,10 +119,11 @@ internal static class LogoSample
 internal static class MediaInspectorSample
 {
     public static MediaInspectorWindow Make(
-        MediaItem item, IColorPicker? colorPicker = null, IShell? shell = null) =>
+        MediaItem item, IColorPicker? colorPicker = null, IShell? shell = null,
+        Func<string, int>? tabBrightness = null) =>
         new(new MediaInspectorViewModel(
             item, DesignSamples.Categories, DesignSamples.Library(),
-            colorPicker ?? Sample.Of<IColorPicker>(), shell ?? Sample.Of<IShell>()));
+            colorPicker ?? Sample.Of<IColorPicker>(), shell ?? Sample.Of<IShell>()), tabBrightness ?? (_ => 0));
 }
 
 /// <summary>The theme editor over the sample themes, with services that answer nothing.</summary>

@@ -4,7 +4,11 @@ using Avalonia.Controls.Shapes;
 using Avalonia.Layout;
 using Avalonia.Media;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Desktop.Platform;
 using EcclesiaCast.Desktop.Services;
+using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Services;
+using MediaType = EcclesiaCast.Core.Media.MediaType;
 using Path = Avalonia.Controls.Shapes.Path;
 
 namespace EcclesiaCast.Desktop.Controls;
@@ -12,13 +16,14 @@ namespace EcclesiaCast.Desktop.Controls;
 /// <summary>
 /// A media item drawn the way it will come out on the screen: scaled, zoomed,
 /// shifted and at its fixed size, over its fill colour or fill picture, with
-/// its blur. The Avalonia side of the WPF <c>FramedMediaPreview</c>, with the
+/// its blur, brightness and tint. The Avalonia side of the WPF <c>FramedMediaPreview</c>, with the
 /// same <see cref="MediaFraming"/> as <see cref="ProjectedView"/>, so what the
 /// cards and the logos show is what projects.
 ///
-/// Videos show their poster; there is no moving picture here. It is built to
-/// be cheap in the hundreds: the fill layers only exist once a media needs
-/// them, and the pictures come from the shared <see cref="Pictures"/> cache.
+/// Videos show their poster; only the properties window plays one
+/// (<see cref="PlayVideo"/>). It is built to be cheap in the hundreds: the fill
+/// and colour layers only exist once a media needs them, and the pictures come
+/// from the shared <see cref="Pictures"/> cache.
 /// </summary>
 public sealed class FramedMediaPreview : Grid
 {
@@ -54,9 +59,29 @@ public sealed class FramedMediaPreview : Grid
     public static readonly StyledProperty<bool> ShowOutsideProperty =
         AvaloniaProperty.Register<FramedMediaPreview, bool>(nameof(ShowOutside));
 
-    /// <summary>The canvas the framing numbers are expressed over.</summary>
-    private const double CanvasWidth = 1920;
-    private const double CanvasHeight = 1080;
+    /// <summary>
+    /// Brightness added to the media's own: the one of its tab. The properties
+    /// window passes it so the preview is what goes out; the cards leave it at 0.
+    /// </summary>
+    public static readonly StyledProperty<double> TabBrightnessProperty =
+        AvaloniaProperty.Register<FramedMediaPreview, double>(nameof(TabBrightness));
+
+    /// <summary>
+    /// The screen the framing is drawn over. With <see cref="ShowOutside"/>
+    /// (the properties window) it has the shape of the output — a 3:2 LED
+    /// shows a 3:2 rectangle — so what is seen there is what comes out. The
+    /// cards keep the 16:9 they always had.
+    /// </summary>
+    private double CanvasWidth => ShowOutside ? OutputCanvas.Main.Current.Width : 1920;
+    private double CanvasHeight => ShowOutside ? OutputCanvas.Main.Current.Height : 1080;
+
+    // Layers, bottom to top. The picture is always there; the rest are made
+    // the first time they are needed.
+    private const int FillLayer = 0;
+    private const int PictureLayer = 1;
+    private const int VideoLayer = 2;
+    private const int VeilLayer = 3;
+    private const int TintLayer = 4;
 
     private readonly Image _picture = new()
     {
@@ -75,11 +100,22 @@ public sealed class FramedMediaPreview : Grid
 
     private Rectangle? _fillColour;
     private Image? _fillImage;
+    private Rectangle? _veil;
+    private Rectangle? _tint;
     private Size _arranged;
+
+    // The guide lines of the magnet, over everything (only with ShowOutside).
+    private Line? _guideX;
+    private Line? _guideY;
+
+    // The video playing with no sound, and which media it is.
+    private VlcVideoSurface? _video;
+    private int _videoMedia;
 
     public FramedMediaPreview()
     {
         ClipToBounds = true;
+        _picture.ZIndex = PictureLayer;
         Children.Add(_picture);
     }
 
@@ -90,6 +126,24 @@ public sealed class FramedMediaPreview : Grid
     public double Blur { get => GetValue(BlurProperty); set => SetValue(BlurProperty, value); }
 
     public bool ShowOutside { get => GetValue(ShowOutsideProperty); set => SetValue(ShowOutsideProperty, value); }
+
+    public double TabBrightness { get => GetValue(TabBrightnessProperty); set => SetValue(TabBrightnessProperty, value); }
+
+    /// <summary>The shape of the picture drawn, null while there is none.</summary>
+    public Size? PictureShape =>
+        _picture.Source is { Size: { Width: > 0, Height: > 0 } size } ? size : null;
+
+    /// <summary>The screen rectangle, inside this control (for the tests).</summary>
+    internal Rect Screen => _screen;
+
+    /// <summary>The veils of brightness and tint, once a media needed them (for the tests).</summary>
+    internal (Rectangle? Brightness, Rectangle? Tint) Veils => (_veil, _tint);
+
+    /// <summary>The guide lines of the magnet, once shown (for the tests).</summary>
+    internal (Line? Across, Line? Down) Guides => (_guideX, _guideY);
+
+    /// <summary>The player of the preview, only while it plays (for the tests).</summary>
+    internal VlcVideoSurface? VideoSurface => _video;
 
     /// <summary>Width of the screen rectangle inside this control (the whole control when it shows nothing off screen).</summary>
     public double ScreenWidth => _stage is not null && _screen.Width > 0 ? _screen.Width : _arranged.Width;
@@ -108,6 +162,8 @@ public sealed class FramedMediaPreview : Grid
             Refresh();
         else if (change.Property == FillMediaProperty || change.Property == BlurProperty)
             Reframe();
+        else if (change.Property == TabBrightnessProperty)
+            ApplyColour();
         else if (change.Property == ShowOutsideProperty)
             ShowOutsideChanged();
     }
@@ -127,10 +183,107 @@ public sealed class FramedMediaPreview : Grid
         return arranged;
     }
 
+    // The output can change shape while the window is open (an LED area set in
+    // Ajustes, a floating window resized). Only while on a screen: the output
+    // lives as long as the program.
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        OutputCanvas.Main.Changed -= OnCanvasChanged;
+        if (!ShowOutside)
+            return;
+
+        OutputCanvas.Main.Changed += OnCanvasChanged;
+        Reframe();
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        Release();
+    }
+
+    /// <summary>
+    /// Lets go of the player, its file and the output: when it leaves its window
+    /// (closing one does that), and the properties window asks for it on closing too.
+    /// </summary>
+    public void Release()
+    {
+        OutputCanvas.Main.Changed -= OnCanvasChanged;
+        StopVideo();
+    }
+
+    private void OnCanvasChanged(object? sender, EventArgs e) => Reframe();
+
+    // ── The video moving, with no sound ──────────────────────────
+
+    /// <summary>True while a video plays in the preview.</summary>
+    public bool IsPlayingVideo => _video is not null;
+
+    /// <summary>
+    /// Plays the video in the preview, looping and always without sound, with
+    /// the framing being edited. The poster stays under it (and, off the screen,
+    /// darkened). It is a player of its own: what is on the screen, even the
+    /// same file, is not touched. Nothing for an image or a YouTube link.
+    /// </summary>
+    public void PlayVideo()
+    {
+        if (Media is not { Type: MediaType.Video } media || PlatformServices.Video?.Instance is null)
+            return;
+
+        if (_video is null)
+        {
+            _video = AddLayer(
+                new VlcVideoSurface { HoldFade = TimeSpan.Zero, LogName = "Video de la vista previa" }, // no se traduce
+                VideoLayer);
+        }
+
+        _videoMedia = media.Id;
+        ShowVideo();
+    }
+
+    /// <summary>Stops the video and lets its player and its file go.</summary>
+    public void StopVideo()
+    {
+        if (_video is not { } video)
+            return;
+
+        _video = null;
+        video.Dispose();
+        (_stage ?? (Panel)this).Children.Remove(video);
+    }
+
+    /// <summary>Plays the video again from its beginning (a new cut).</summary>
+    public void RestartVideo()
+    {
+        if (_video is null)
+            return;
+
+        _video.Stop();
+        ShowVideo();
+    }
+
+    private void ShowVideo()
+    {
+        if (_video is null || Media is not { Type: MediaType.Video } media)
+            return;
+
+        var silent = media.Clone();
+        silent.Muted = true;
+        silent.EndBehavior = VideoEndBehavior.Loop;
+        _video.Show(silent);
+
+        // In proportion to this preview, like the blur of the poster.
+        _video.SetBlur(Blur * (ScreenWidth / CanvasWidth));
+    }
+
     /// <summary>Loads the picture again (the media changed) and lays it out.</summary>
     private void Refresh()
     {
         var media = Media;
+        if (_video is not null && (media is not { Type: MediaType.Video } || media.Id != _videoMedia))
+            StopVideo();
+
         var path = PathFor(media, UseOriginal);
         _picture.Source = Pictures.Load(path, WidthFor(media, path, DecodeWidth));
         _picture.IsVisible = _picture.Source is not null;
@@ -166,7 +319,7 @@ public sealed class FramedMediaPreview : Grid
 
         if (needsFill && fillSource is null)
         {
-            var colour = _fillColour ??= AddFillLayer(new Rectangle());
+            var colour = _fillColour ??= AddLayer(new Rectangle(), FillLayer);
             colour.Fill = MediaFraming.FillBrush(media);
             colour.IsVisible = true;
         }
@@ -177,7 +330,7 @@ public sealed class FramedMediaPreview : Grid
 
         if (fillSource is not null)
         {
-            var image = _fillImage ??= AddFillLayer(new Image { Stretch = Stretch.UniformToFill });
+            var image = _fillImage ??= AddLayer(new Image { Stretch = Stretch.UniformToFill }, FillLayer);
             image.Source = media is { FillsWithSelf: true } or { FillsWithOwnVideo: true }
                 ? MediaFraming.BlurredFill(fillSource) ?? fillSource
                 : fillSource;
@@ -190,16 +343,76 @@ public sealed class FramedMediaPreview : Grid
 
         // The output's radius is in pixels of a 1920-wide screen; the same
         // proportion is kept at whatever size this preview has.
-        var radius = Math.Clamp(Blur, 0, 100) * 0.6 * (ScreenWidth / 1920);
+        var radius = Math.Clamp(Blur, 0, 100) * 0.6 * (ScreenWidth / CanvasWidth);
         MediaFraming.SetBlur(_picture, radius < 0.3 ? 0 : radius);
+
+        ApplyColour();
+        ShowVideo();
     }
 
-    /// <summary>The fill layers go under the picture, made the first time they are needed.</summary>
-    private T AddFillLayer<T>(T layer) where T : Control
+    /// <summary>The veils of brightness and tint, over the picture as the output puts them.</summary>
+    private void ApplyColour()
+    {
+        // Made only when a media needs them: most cards never do.
+        var media = Media;
+        var brightness = MediaColour.Brightness(TabBrightness, media);
+        if (_veil is not null || Math.Abs(brightness) > 0.001)
+            BrightnessVeil.Apply(_veil ??= AddLayer(new Rectangle(), VeilLayer), brightness);
+        if (_tint is not null || MediaColour.TintOpacity(media) > 0.001)
+            BrightnessVeil.ApplyTint(_tint ??= AddLayer(new Rectangle(), TintLayer), media);
+    }
+
+    private T AddLayer<T>(T layer, int z) where T : Control
     {
         layer.IsHitTestVisible = false;
-        (_stage ?? (Panel)this).Children.Insert(0, layer);
+        layer.ZIndex = z;
+        (_stage ?? (Panel)this).Children.Add(layer);
         return layer;
+    }
+
+    // ── The guides of the magnet ─────────────────────────────────
+
+    /// <summary>
+    /// The guide lines, at these fractions of the screen's width and height;
+    /// null hides one.
+    /// </summary>
+    public void ShowGuides(double? x, double? y)
+    {
+        if (_stage is null || (_guideX is null && x is null && y is null))
+            return;
+
+        _guideX ??= NewGuide();
+        _guideY ??= NewGuide();
+
+        _guideX.IsVisible = x is not null;
+        if (x is { } across)
+        {
+            var at = _screen.X + across * _screen.Width;
+            _guideX.StartPoint = new Point(at, 0);
+            _guideX.EndPoint = new Point(at, _arranged.Height);
+        }
+
+        _guideY.IsVisible = y is not null;
+        if (y is { } down)
+        {
+            var at = _screen.Y + down * _screen.Height;
+            _guideY.StartPoint = new Point(0, at);
+            _guideY.EndPoint = new Point(_arranged.Width, at);
+        }
+    }
+
+    private Line NewGuide()
+    {
+        var line = new Line
+        {
+            Stroke = new SolidColorBrush(Color.FromRgb(0xFF, 0x3D, 0xD8)),
+            StrokeThickness = 1,
+            StrokeDashArray = [6, 3],
+            IsHitTestVisible = false,
+            ZIndex = 4,
+        };
+        Children.Add(line);
+        return line;
     }
 
     // ── What is off the screen ───────────────────────────────────
@@ -221,6 +434,9 @@ public sealed class FramedMediaPreview : Grid
             _scrim = new Path { Fill = new SolidColorBrush(Color.FromArgb(150, 0, 0, 0)), IsHitTestVisible = false };
             _outlineShadow = NewOutline(new SolidColorBrush(Color.FromArgb(150, 0, 0, 0)), 3.5);
             _outline = NewOutline(Brushes.White, 1.5);
+            _scrim.ZIndex = 1;
+            _outlineShadow.ZIndex = 2;
+            _outline.ZIndex = 3;
 
             // In this order they are painted: the scrim over the picture, the
             // outline over everything.
@@ -236,6 +452,8 @@ public sealed class FramedMediaPreview : Grid
             _scrim = null;
             _outline = null;
             _outlineShadow = null;
+            _guideX = null;
+            _guideY = null;
             _screen = default;
         }
 

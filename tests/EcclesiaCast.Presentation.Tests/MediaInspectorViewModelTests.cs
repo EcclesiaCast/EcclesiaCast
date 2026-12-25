@@ -395,6 +395,46 @@ public sealed class MediaInspectorViewModelTests
         Assert.Null(item.NextMediaId);
     }
 
+    private sealed class AskedColorPicker(string? answer) : Services.IColorPicker
+    {
+        public List<string?> Offered { get; } = [];
+
+        public string Transparent => "Transparent";
+
+        public string? Pick(string? currentHex, bool allowTransparent = false)
+        {
+            Offered.Add(currentHex);
+            return answer;
+        }
+    }
+
+    [Fact]
+    public void The_tint_picker_starts_on_the_colour_there_is_or_on_a_first_one()
+    {
+        var picker = new AskedColorPicker(null);
+        var vm = new MediaInspectorViewModel(Image(), [], [], picker, new RememberingShell());
+
+        Assert.Null(vm.PickTintColor(null));
+        Assert.Null(vm.PickTintColor("#102030"));
+
+        Assert.Equal([MediaInspectorViewModel.FirstTint, "#102030"], picker.Offered);
+    }
+
+    [Theory]
+    [InlineData(null, "Fondos")]
+    [InlineData("   ", "Fondos")]
+    [InlineData(" Afiches ", "Afiches")]
+    public void The_tab_is_the_one_typed_or_the_backgrounds_one(string? typed, string tab) =>
+        Assert.Equal(tab, MediaInspectorViewModel.TabFor(typed));
+
+    [Fact]
+    public void The_tab_brightness_note_is_empty_when_the_tab_adds_nothing()
+    {
+        Assert.Empty(MediaInspectorViewModel.TabBrightnessNote(0));
+        Assert.Contains("+20", MediaInspectorViewModel.TabBrightnessNote(20));
+        Assert.Contains("\u221215", MediaInspectorViewModel.TabBrightnessNote(-15));
+    }
+
     [Fact]
     public void Cancelling_leaves_the_item_as_it_was()
     {

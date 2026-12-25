@@ -127,6 +127,12 @@ public sealed class VlcVideoSurface : Panel
     /// <summary>The engine every player shares; null leaves the video off.</summary>
     private static LibVLC? Engine => PlatformServices.Video?.Instance;
 
+    /// <summary>Whether a player is open (for the tests).</summary>
+    internal bool HasPlayer => _player is not null;
+
+    /// <summary>Whether what plays was opened with no sound at all (for the tests).</summary>
+    internal bool OpenedSilent => _openedSilent;
+
     /// <summary>The picture the frames are drawn in (for the tests).</summary>
     internal Image Surface => _surface;
 

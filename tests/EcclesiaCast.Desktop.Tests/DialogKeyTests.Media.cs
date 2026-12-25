@@ -129,14 +129,15 @@ public sealed partial class DialogKeyTests
         Assert.InRange(preview.ScreenHeight, 50, frame.Bounds.Height - 10);
 
         window.MouseDown(middle, MouseButton.Left);
-        window.MouseMove(middle + new Point(preview.ScreenWidth / 10, -preview.ScreenHeight / 5));
+        // Far enough from the middle and the edges, where the magnet holds.
+        window.MouseMove(middle + new Point(preview.ScreenWidth / 10, -preview.ScreenHeight * 0.3));
         window.MouseUp(middle, MouseButton.Left);
         window.MouseMove(middle + new Point(40, 40));
         window.MouseWheel(middle, new Vector(0, 1));
         Dispatcher.UIThread.RunJobs();
 
         Assert.Equal(10, Named<NumericField>(window, "OffsetXField").Value, 1);
-        Assert.Equal(-20, Named<NumericField>(window, "OffsetYField").Value, 1);
+        Assert.Equal(-30, Named<NumericField>(window, "OffsetYField").Value, 1);
         Assert.Equal(105, Named<NumericField>(window, "ZoomField").Value);
         Assert.Equal(1.05, preview.Media!.Zoom, 3);
 

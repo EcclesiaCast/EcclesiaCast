@@ -139,12 +139,6 @@
   <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
     <value>What came to Windows in 1.7</value>
   </data>
-  <data name="Falta.Medios.Titulo" xml:space="preserve">
-    <value>Color and framing settings for pictures and videos</value>
-  </data>
-  <data name="Falta.Medios.Detalle" xml:space="preserve">
-    <value>In the properties of a picture or a video you cannot change the brightness or the tint, or use snapping and guides to place it. The color it already had shows and is kept.</value>
-  </data>
   <data name="Falta.Imagenes.Titulo" xml:space="preserve">
     <value>Adding pictures, shapes and saved designs</value>
   </data>
@@ -443,5 +437,65 @@ The separate addresses keep working the same. Sermons have their own (/salida/se
   </data>
   <data name="Destacar.DiapositivaAyuda" xml:space="preserve">
     <value>The second font of this slide, for the words between asterisks. Empty: the theme’s</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde" xml:space="preserve">
+    <value>To the edge</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Izquierda" xml:space="preserve">
+    <value>← Left</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Derecha" xml:space="preserve">
+    <value>Right →</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Arriba" xml:space="preserve">
+    <value>↑ Top</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Abajo" xml:space="preserve">
+    <value>↓ Bottom</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.IzquierdaAyuda" xml:space="preserve">
+    <value>The left edge of the picture against the left edge of the screen</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.DerechaAyuda" xml:space="preserve">
+    <value>The right edge of the picture against the right edge of the screen</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.ArribaAyuda" xml:space="preserve">
+    <value>The top edge of the picture against the top edge of the screen</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.AbajoAyuda" xml:space="preserve">
+    <value>The bottom edge of the picture against the bottom edge of the screen</value>
+  </data>
+  <data name="Medios.Propiedades.Reproducir" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="Medios.Propiedades.Detener" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Medios.Propiedades.ReproducirAyuda" xml:space="preserve">
+    <value>Shows the video moving, without sound, the way it will look on the screen</value>
+  </data>
+  <data name="Medios.Propiedades.Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Medios.Propiedades.BrilloAyuda" xml:space="preserve">
+    <value>Below 0 darkens (helps read the lyrics on top), above 0 lightens. It adds to the brightness of the tab.</value>
+  </data>
+  <data name="Medios.Propiedades.LaPestanaSuma" xml:space="preserve">
+    <value>the tab adds {0}</value>
+  </data>
+  <data name="Medios.Propiedades.Tinte" xml:space="preserve">
+    <value>Tint</value>
+  </data>
+  <data name="Medios.Propiedades.ElegirColor" xml:space="preserve">
+    <value>Color…</value>
+  </data>
+  <data name="Medios.Propiedades.TinteAyuda" xml:space="preserve">
+    <value>How strong the tint is. 0 = no tint.</value>
+  </data>
+  <data name="Medios.Propiedades.SinColor" xml:space="preserve">
+    <value>No color</value>
+  </data>
+  <data name="Medios.Propiedades.SinColorAyuda" xml:space="preserve">
+    <value>Brightness at 0 and no tint</value>
   </data>
 </root>

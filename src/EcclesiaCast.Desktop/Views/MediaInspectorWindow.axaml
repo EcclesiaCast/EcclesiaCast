@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:media="using:EcclesiaCast.Core.Media"
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.MediaInspectorWindow"
         Title="Propiedades del medio"
         Width="820" SizeToContent="Height"
@@ -31,12 +32,18 @@
             <Setter Property="Cursor" Value="Hand"/>
         </Style>
     </Window.Styles>
-    <Grid Margin="18" RowDefinitions="Auto,Auto">
+    <DockPanel Margin="18,18,4,18">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,14,0">
+            <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" Click="Save_Click" Padding="20,8"/>
+            <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True"
+                    Click="Cancel_Click" Padding="20,8" Margin="8,0,0,0"/>
+        </StackPanel>
+        <ScrollViewer Name="Columns" HorizontalScrollBarVisibility="Disabled">
 
         <!-- Dos columnas: a la izquierda qué es y cómo se encuadra, a la derecha
              cómo se ve y qué pasa después. Una sola columna quedaba más alta
              que la pantalla de una notebook. -->
-        <Grid Grid.Row="0" ColumnDefinitions="*,20,*">
+        <Grid ColumnDefinitions="*,20,*" Margin="0,0,14,0">
 
             <StackPanel Grid.Column="0">
                 <TextBlock Classes="label" Text="Nombre" Margin="0,0,0,3"/>
@@ -102,16 +109,36 @@
                         <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                             <TextBlock Text="Correr" FontSize="11" Width="64" VerticalAlignment="Center"
                                        Foreground="{StaticResource MutedBrush}"/>
-                            <controls:NumericField x:Name="OffsetXField" Minimum="-1000" Maximum="1000" Step="2" Decimals="1"
+                            <controls:NumericField x:Name="OffsetXField" Minimum="-1000" Maximum="1000" Step="2" Decimals="2"
                                                    ToolTip.Tip="Hacia los lados, en % de la pantalla"/>
                             <TextBlock Text="↔" FontSize="12" VerticalAlignment="Center" Margin="6,0,10,0"
                                        Foreground="{StaticResource MutedBrush}"/>
-                            <controls:NumericField x:Name="OffsetYField" Minimum="-1000" Maximum="1000" Step="2" Decimals="1"
+                            <controls:NumericField x:Name="OffsetYField" Minimum="-1000" Maximum="1000" Step="2" Decimals="2"
                                                    ToolTip.Tip="Hacia arriba y abajo, en % de la pantalla"/>
                             <TextBlock Text="↕" FontSize="12" VerticalAlignment="Center" Margin="6,0,0,0"
                                        FontFamily="Segoe UI Symbol, Apple Symbols"
                                        Foreground="{StaticResource MutedBrush}"/>
                         </StackPanel>
+
+                        <!-- Llevar la imagen contra un borde de la pantalla -->
+                        <Grid ColumnDefinitions="Auto,*" Margin="0,6,0,0">
+                            <TextBlock Text="{t:T Medios.Propiedades.AlBorde}" FontSize="11" MinWidth="64" Margin="0,0,4,0"
+                                       VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"/>
+                            <WrapPanel Name="EdgeButtons" Grid.Column="1">
+                                <Button Content="{t:T Medios.Propiedades.AlBorde.Izquierda}" Tag="Left" Click="Edge_Click"
+                                        Theme="{StaticResource DarkButton}" FontSize="11" Padding="6,3" Margin="0,0,4,0"
+                                        ToolTip.Tip="{t:T Medios.Propiedades.AlBorde.IzquierdaAyuda}"/>
+                                <Button Content="{t:T Medios.Propiedades.AlBorde.Derecha}" Tag="Right" Click="Edge_Click"
+                                        Theme="{StaticResource DarkButton}" FontSize="11" Padding="6,3" Margin="0,0,4,0"
+                                        ToolTip.Tip="{t:T Medios.Propiedades.AlBorde.DerechaAyuda}"/>
+                                <Button Content="{t:T Medios.Propiedades.AlBorde.Arriba}" Tag="Top" Click="Edge_Click"
+                                        Theme="{StaticResource DarkButton}" FontSize="11" Padding="6,3" Margin="0,0,4,0"
+                                        ToolTip.Tip="{t:T Medios.Propiedades.AlBorde.ArribaAyuda}"/>
+                                <Button Content="{t:T Medios.Propiedades.AlBorde.Abajo}" Tag="Bottom" Click="Edge_Click"
+                                        Theme="{StaticResource DarkButton}" FontSize="11" Padding="6,3"
+                                        ToolTip.Tip="{t:T Medios.Propiedades.AlBorde.AbajoAyuda}"/>
+                            </WrapPanel>
+                        </Grid>
 
                         <CheckBox Name="FixedSizeCheck" Content="Tamaño fijo en pantalla" Margin="0,12,0,0"
                                   ToolTip.Tip="Para cuando la pantalla de la iglesia no tiene la forma de la imagen del proyector"/>
@@ -158,17 +185,66 @@
                      de al lado cambian juntos. -->
                 <!-- El cuadro es un poco más alto que 16:9: alrededor del rectángulo de
                      la pantalla se ve el resto de la imagen, oscurecido. -->
-                <controls:AspectFitBox AspectRatio="1.66" MaxBoxHeight="232">
+                <controls:AspectFitBox Name="PreviewBox" AspectRatio="1.66" MaxBoxHeight="232">
                     <Border Name="PreviewFrame" CornerRadius="4" Background="#10141E" Cursor="SizeAll"
                             BorderBrush="{StaticResource LineBrush}" BorderThickness="1" ClipToBounds="True"
                             Focusable="True" FocusAdorner="{x:Null}"
-                            ToolTip.Tip="El rectángulo con borde blanco es la pantalla; lo oscurecido queda afuera. Arrastrá para correr la imagen; la ruedita hace zoom. Con el cuadro elegido, las flechas del teclado la corren de a poquito (con Mayús, más).">
-                        <controls:FramedMediaPreview x:Name="Preview" UseOriginal="True" ShowOutside="True" DecodeWidth="960"/>
+                            ToolTip.Tip="El rectángulo con borde blanco es la pantalla; lo oscurecido queda afuera. Arrastrá para correr la imagen (se pega al centro y a los bordes); la ruedita hace zoom. Con el cuadro elegido, las flechas del teclado la corren de a poquito (con Mayús, más).">
+                        <Panel>
+                            <controls:FramedMediaPreview x:Name="Preview" UseOriginal="True" ShowOutside="True" DecodeWidth="960"/>
+                            <!-- Reproducir el video acá mismo, siempre sin sonido, con el encuadre que se está tocando. -->
+                            <Button Name="PlayPreviewButton" Click="PlayPreview_Click" IsVisible="False"
+                                    Theme="{StaticResource DarkButton}" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                    Margin="6" Padding="8,3" FontSize="11" Cursor="Hand"
+                                    ToolTip.Tip="{t:T Medios.Propiedades.ReproducirAyuda}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Name="PlaySign" Text="▶" FontFamily="Segoe UI Symbol, Apple Symbols"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Name="PlayText" Text="{t:T Medios.Propiedades.Reproducir}" Margin="4,0,0,0"/>
+                                </StackPanel>
+                            </Button>
+                        </Panel>
                     </Border>
                 </controls:AspectFitBox>
                 <TextBlock Text="Blanco = la pantalla · arrastrá para correr · ruedita = zoom · flechas = ajuste fino (Mayús: más)"
                            FontSize="10" Foreground="{StaticResource FaintBrush}" Margin="0,4,0,0"
                            TextWrapping="Wrap"/>
+
+                <!-- ── Color: oscurecer, aclarar, teñir ── -->
+                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="4"
+                        Padding="12,4,12,10" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock Classes="label" Text="{t:T Medios.Propiedades.Color}" Margin="0,4,0,4"/>
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                            <TextBlock Text="{t:T Medios.Brillo.Titulo}" FontSize="11" MinWidth="40" Margin="0,0,4,0"
+                                       VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"/>
+                            <WrapPanel Grid.Column="1">
+                                <controls:NumericField x:Name="BrightnessField" Minimum="-100" Maximum="100" Step="5" Decimals="0"
+                                                       ToolTip.Tip="{t:T Medios.Propiedades.BrilloAyuda}"/>
+                                <TextBlock Name="TabBrightnessNote" FontSize="10.5" VerticalAlignment="Center" Margin="8,0,0,0"
+                                           Foreground="{StaticResource FaintBrush}"/>
+                            </WrapPanel>
+                            <TextBlock Grid.Row="1" Text="{t:T Medios.Propiedades.Tinte}" FontSize="11" MinWidth="40" Margin="0,8,4,0"
+                                       VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"/>
+                            <WrapPanel Grid.Row="1" Grid.Column="1" Margin="0,8,0,0">
+                                <Border Name="TintSwatch" Width="28" Height="24" CornerRadius="3"
+                                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                                        VerticalAlignment="Center"/>
+                                <Button Name="TintColorButton" Content="{t:T Medios.Propiedades.ElegirColor}" Theme="{StaticResource DarkButton}"
+                                        FontSize="11" Padding="8,3" Margin="6,0,0,0" Click="PickTintColor_Click"/>
+                                <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
+                                    <controls:NumericField x:Name="TintField" Minimum="0" Maximum="100" Step="5" Decimals="0"
+                                                           ToolTip.Tip="{t:T Medios.Propiedades.TinteAyuda}"/>
+                                    <TextBlock Text="%" FontSize="11" VerticalAlignment="Center" Margin="4,0,0,0"
+                                               Foreground="{StaticResource MutedBrush}"/>
+                                </StackPanel>
+                                <Button Name="ResetColourButton" Content="{t:T Medios.Propiedades.SinColor}" Theme="{StaticResource DarkButton}"
+                                        FontSize="11" Padding="8,3" Margin="8,0,0,0" Click="ResetColour_Click"
+                                        ToolTip.Tip="{t:T Medios.Propiedades.SinColorAyuda}"/>
+                            </WrapPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
 
                 <StackPanel Name="TrimOptions">
                     <TextBlock Classes="label" Text="Recorte del video (segundos)"/>
@@ -253,10 +329,6 @@
             </StackPanel>
 
         </Grid>
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
-            <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" Click="Save_Click" Padding="20,8"/>
-            <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True"
-                    Click="Cancel_Click" Padding="20,8" Margin="8,0,0,0"/>
-        </StackPanel>
-    </Grid>
+        </ScrollViewer>
+    </DockPanel>
 </Window>

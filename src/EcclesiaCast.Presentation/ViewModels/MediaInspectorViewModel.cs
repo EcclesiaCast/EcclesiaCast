@@ -1,4 +1,5 @@
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 using MediaType = EcclesiaCast.Core.Media.MediaType;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -32,8 +33,8 @@ public sealed record MediaForm(
     string? Tint = null,
     double TintStrength = 0)
 {
-    // Brightness is null in a window that has no colour fields yet (the Mac's):
-    // the item keeps the brightness and the tint it has.
+    // Brightness is null for a form without colour fields: the item keeps the
+    // brightness and the tint it has.
 
     /// <summary>«Reencuadrar»: back to 100 %, centred and over the whole screen.</summary>
     public MediaForm Reframed() =>
@@ -182,6 +183,24 @@ public sealed class MediaInspectorViewModel
     /// <summary>Opens the colour picker on the colour shown; null when the operator cancelled.</summary>
     public string? PickFillColor(string current) => _colorPicker.Pick(current);
 
+    /// <summary>The tint offered the first time, when the media has none.</summary>
+    public const string FirstTint = "#1E3A8A";
+
+    /// <summary>The strength a tint takes when its colour is picked with none: a colour with no strength would show nothing.</summary>
+    public const double FirstTintStrength = 30;
+
+    /// <summary>Opens the colour picker for the tint; null when the operator cancelled.</summary>
+    public string? PickTintColor(string? current) => _colorPicker.Pick(current ?? FirstTint);
+
+    /// <summary>The tab the media ends up in with «Pestaña» written like that.</summary>
+    public static string TabFor(string? typed) => string.IsNullOrWhiteSpace(typed) ? "Fondos" : typed.Trim();
+
+    /// <summary>What says, beside the brightness, what the tab adds to it; empty when it adds nothing.</summary>
+    public static string TabBrightnessNote(int brightness) =>
+        brightness == 0
+            ? string.Empty
+            : string.Format(Textos.Medios_Propiedades_LaPestanaSuma, brightness.ToString("+0;−0"));
+
     /// <summary>«Abrir ubicación del archivo»: shows it in its folder, if it is still there.</summary>
     public void ShowFile()
     {
@@ -241,7 +260,7 @@ public sealed class MediaInspectorViewModel
         item.EventDate = form.EventDate?.Date;
         item.ArchiveAfterDays = (int)Math.Clamp(form.ArchiveDays, 0, 365);
         item.Name = string.IsNullOrWhiteSpace(form.Name) ? item.Name : form.Name.Trim();
-        item.Category = string.IsNullOrWhiteSpace(form.Category) ? "Fondos" : form.Category.Trim();
+        item.Category = TabFor(form.Category);
         item.Behavior = (MediaBehavior)Math.Max(0, form.BehaviorIndex);
         item.Scaling = (MediaScaling)Math.Max(0, form.ScalingIndex);
         item.EndBehavior = IsVideo

@@ -3912,12 +3912,6 @@
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>[đëţëñïđã ~~~]</value>
   </data>
-  <data name="Falta.Medios.Titulo" xml:space="preserve">
-    <value>[Ãjüšţëš đë çõľõŕ ý ëñçüãđŕë đë fõţõš ý vïđëõš ~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Medios.Detalle" xml:space="preserve">
-    <value>[Ëñ ľãš pŕõpïëđãđëš đë üñ mëđïõ ñõ šë püëđë çãmƀïãŕ ëľ ƀŕïľľõ ñï ëľ ţïñţë, ñï üšãŕ ëľ ïmáñ ý ľãš ĝüíãš pãŕã ãçõmõđãŕľõ. Ëľ çõľõŕ qüë ýã ţëñíã šë vë ý šë çõñšëŕvã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.Imagenes.Titulo" xml:space="preserve">
     <value>[Šümãŕ ïmáĝëñëš, fïĝüŕãš ý đïšëñõš ĝüãŕđãđõš ~~~~~~~~~~~~~]</value>
   </data>
@@ -4151,5 +4145,65 @@
   </data>
   <data name="Destacar.DiapositivaAyuda" xml:space="preserve">
     <value>[Ľã šëĝüñđã ľëţŕã đë ëšţã đïãpõšïţïvã, pãŕã ľãš pãľãƀŕãš ëñţŕë ãšţëŕïšçõš. Vãçíõ: ľã đëľ ţëmã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde" xml:space="preserve">
+    <value>[Ãľ ƀõŕđë ~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Izquierda" xml:space="preserve">
+    <value>[← Ïžq. ~~]</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Derecha" xml:space="preserve">
+    <value>[Đëŕ. → ~~]</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Arriba" xml:space="preserve">
+    <value>[↑ Ãŕŕïƀã ~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Abajo" xml:space="preserve">
+    <value>[↓ Ãƀãjõ ~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.IzquierdaAyuda" xml:space="preserve">
+    <value>[Ëľ ƀõŕđë ïžqüïëŕđõ đë ľã ïmãĝëñ çõñţŕã ëľ ƀõŕđë ïžqüïëŕđõ đë ľã pãñţãľľã ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.DerechaAyuda" xml:space="preserve">
+    <value>[Ëľ ƀõŕđë đëŕëçĥõ đë ľã ïmãĝëñ çõñţŕã ëľ ƀõŕđë đëŕëçĥõ đë ľã pãñţãľľã ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.ArribaAyuda" xml:space="preserve">
+    <value>[Ëľ ƀõŕđë đë ãŕŕïƀã đë ľã ïmãĝëñ çõñţŕã ëľ ƀõŕđë đë ãŕŕïƀã đë ľã pãñţãľľã ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.AbajoAyuda" xml:space="preserve">
+    <value>[Ëľ ƀõŕđë đë ãƀãjõ đë ľã ïmãĝëñ çõñţŕã ëľ ƀõŕđë đë ãƀãjõ đë ľã pãñţãľľã ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.Reproducir" xml:space="preserve">
+    <value>[Ŕëpŕõđüçïŕ ~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.Detener" xml:space="preserve">
+    <value>[Đëţëñëŕ ~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.ReproducirAyuda" xml:space="preserve">
+    <value>[Müëšţŕã ëľ vïđëõ mõvïéñđõšë, šïñ šõñïđõ, ţãľ çõmõ vã ã šãľïŕ ëñ ľã pãñţãľľã ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.Color" xml:space="preserve">
+    <value>[Çõľõŕ ~~]</value>
+  </data>
+  <data name="Medios.Propiedades.BrilloAyuda" xml:space="preserve">
+    <value>[Mëñõš đë 0 õšçüŕëçë (ãýüđã ã ľëëŕ ľã ľëţŕã ëñçïmã), máš đë 0 ãçľãŕã. Šë šümã ãľ ƀŕïľľõ đë ľã pëšţãñã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.LaPestanaSuma" xml:space="preserve">
+    <value>[ľã pëšţãñã šümã {0} ~~~~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.Tinte" xml:space="preserve">
+    <value>[Ţïñţë ~~]</value>
+  </data>
+  <data name="Medios.Propiedades.ElegirColor" xml:space="preserve">
+    <value>[Çõľõŕ… ~~]</value>
+  </data>
+  <data name="Medios.Propiedades.TinteAyuda" xml:space="preserve">
+    <value>[Çüáñţõ pëšã ëľ ţïñţë. 0 = šïñ ţïñţë. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.SinColor" xml:space="preserve">
+    <value>[Šïñ çõľõŕ ~~~]</value>
+  </data>
+  <data name="Medios.Propiedades.SinColorAyuda" xml:space="preserve">
+    <value>[Ɓŕïľľõ ëñ 0 ý šïñ ţïñţë ~~~~~~~]</value>
   </data>
 </root>

@@ -187,6 +187,14 @@ Encontrado al revisar la tanda 28z; en la interfaz nueva ya está bien, en la de
 - Para arreglarlo alcanza con llamar a `EmphasisText.ToggleGroups`, que recibe y devuelve lo mismo, y borrar
   `Toggle` con sus pruebas.
 
+### La vista previa de «Propiedades del medio» exagera el desenfoque en la interfaz de siempre (25/12/2026)
+
+Encontrado al portar la tanda 28aa; en la interfaz nueva ya está bien, en la de siempre sigue (se ve en
+el código, no se probó abierta).
+
+- Con «▶ Reproducir», el desenfoque se aplica al video del recuadro sin achicarlo, así que se ve mucho
+  más borroso que en la salida (`Controls/FramedMediaPreview.cs`).
+
 ### Una placa con QR y nombre largo se sale de una salida vertical (24/12/2026)
 
 Encontrado al revisar la tanda 28y, dibujando la interfaz nueva; la de siempre usa las mismas medidas,

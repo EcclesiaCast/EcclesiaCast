@@ -4630,12 +4630,6 @@ Tocá ⟳ para abrirlo otra vez.</value>
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>detenida</value>
   </data>
-  <data name="Falta.Medios.Titulo" xml:space="preserve">
-    <value>Ajustes de color y encuadre de fotos y videos</value>
-  </data>
-  <data name="Falta.Medios.Detalle" xml:space="preserve">
-    <value>En las propiedades de un medio no se puede cambiar el brillo ni el tinte, ni usar el imán y las guías para acomodarlo. El color que ya tenía se ve y se conserva.</value>
-  </data>
   <data name="Falta.Imagenes.Titulo" xml:space="preserve">
     <value>Sumar imágenes, figuras y diseños guardados</value>
   </data>
@@ -4880,5 +4874,85 @@ Tocá ⟳ para abrirlo otra vez.</value>
   </data>
   <data name="Destacar.DiapositivaAyuda" xml:space="preserve">
     <value>La segunda letra de esta diapositiva, para las palabras entre asteriscos. Vacío: la del tema</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde" xml:space="preserve">
+    <value>Al borde</value>
+    <comment>Media properties: the label of the four buttons that put the picture against a side of the screen.</comment>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Izquierda" xml:space="preserve">
+    <value>← Izq.</value>
+    <comment>Button: left edge.</comment>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Derecha" xml:space="preserve">
+    <value>Der. →</value>
+    <comment>Button: right edge.</comment>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Arriba" xml:space="preserve">
+    <value>↑ Arriba</value>
+    <comment>Button: top edge.</comment>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Abajo" xml:space="preserve">
+    <value>↓ Abajo</value>
+    <comment>Button: bottom edge.</comment>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.IzquierdaAyuda" xml:space="preserve">
+    <value>El borde izquierdo de la imagen contra el borde izquierdo de la pantalla</value>
+    <comment>Its tooltip.</comment>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.DerechaAyuda" xml:space="preserve">
+    <value>El borde derecho de la imagen contra el borde derecho de la pantalla</value>
+    <comment>Its tooltip.</comment>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.ArribaAyuda" xml:space="preserve">
+    <value>El borde de arriba de la imagen contra el borde de arriba de la pantalla</value>
+    <comment>Its tooltip.</comment>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.AbajoAyuda" xml:space="preserve">
+    <value>El borde de abajo de la imagen contra el borde de abajo de la pantalla</value>
+    <comment>Its tooltip.</comment>
+  </data>
+  <data name="Medios.Propiedades.Reproducir" xml:space="preserve">
+    <value>Reproducir</value>
+    <comment>Button over the preview: plays the video there, without sound.</comment>
+  </data>
+  <data name="Medios.Propiedades.Detener" xml:space="preserve">
+    <value>Detener</value>
+    <comment>The same button while it plays.</comment>
+  </data>
+  <data name="Medios.Propiedades.ReproducirAyuda" xml:space="preserve">
+    <value>Muestra el video moviéndose, sin sonido, tal como va a salir en la pantalla</value>
+    <comment>Its tooltip.</comment>
+  </data>
+  <data name="Medios.Propiedades.Color" xml:space="preserve">
+    <value>Color</value>
+    <comment>Title of the colour section.</comment>
+  </data>
+  <data name="Medios.Propiedades.BrilloAyuda" xml:space="preserve">
+    <value>Menos de 0 oscurece (ayuda a leer la letra encima), más de 0 aclara. Se suma al brillo de la pestaña.</value>
+    <comment>Tooltip of the brightness of this one media.</comment>
+  </data>
+  <data name="Medios.Propiedades.LaPestanaSuma" xml:space="preserve">
+    <value>la pestaña suma {0}</value>
+    <comment>Beside the brightness: what the tab adds to it. {0} is +20 or −20.</comment>
+  </data>
+  <data name="Medios.Propiedades.Tinte" xml:space="preserve">
+    <value>Tinte</value>
+    <comment>Label of the tint: a colour over the media.</comment>
+  </data>
+  <data name="Medios.Propiedades.ElegirColor" xml:space="preserve">
+    <value>Color…</value>
+    <comment>Button that opens the colour picker for the tint.</comment>
+  </data>
+  <data name="Medios.Propiedades.TinteAyuda" xml:space="preserve">
+    <value>Cuánto pesa el tinte. 0 = sin tinte.</value>
+    <comment>Tooltip of how strong the tint is.</comment>
+  </data>
+  <data name="Medios.Propiedades.SinColor" xml:space="preserve">
+    <value>Sin color</value>
+    <comment>Button: brightness 0 and no tint.</comment>
+  </data>
+  <data name="Medios.Propiedades.SinColorAyuda" xml:space="preserve">
+    <value>Brillo en 0 y sin tinte</value>
+    <comment>Its tooltip.</comment>
   </data>
 </root>

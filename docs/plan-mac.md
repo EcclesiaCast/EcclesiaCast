@@ -2744,7 +2744,8 @@ rápido junto a la placa y la transmisión vertical. Al guardar, los editores no
 
 **Hechos en la 28x (24/12/2026):** 1, 2, 3 y 11.
 **Hechos en la 28y (24/12/2026):** 4 y 5.
-**Hechos en la 28z (24/12/2026):** 6 y 7. Quedan del 8 al 10, que «Qué falta en Mac» y `sitio/mac.html`
+**Hechos en la 28z (24/12/2026):** 6 y 7.
+**Hechos en la 28aa (25/12/2026):** 8. Quedan el 9 y el 10, que «Qué falta en Mac» y `sitio/mac.html`
 (sin publicar) siguen nombrando.
 
 1. ~~**Ajustes → Pantallas → «Pantalla LED»** (M).~~ Sin esto, una LED sólo se configura abriendo la de
@@ -2773,7 +2774,7 @@ rápido junto a la placa y la transmisión vertical. Al guardar, los editores no
    WPF: `Views/BroadcastWindow.xaml(.cs)`. Avalonia: `Views/BroadcastWindow`.
 7. ~~**«Destacar» para escribir y elegir la letra** (M).~~ Editor de la canción, Temas y diseñador.
    WPF: `Views/{SongEditor,ThemeManager,SongDesigner}Window`. Común: `EmphasisText.Toggle`.
-8. **Propiedades del medio** (M). «Color» (brillo, tinte, «Sin color» y cuánto suma la pestaña), «Al
+8. ~~**Propiedades del medio** (M).~~ «Color» (brillo, tinte, «Sin color» y cuánto suma la pestaña), «Al
    borde», el imán al arrastrar con sus guías, la vista con la forma de la salida y sus dos veladuras,
    «▶ Reproducir» sin sonido, y decimales en la posición. En las tarjetas de Medios falta además la
    veladura del color propio. Al guardar se conserva el color que tenía.
@@ -2945,3 +2946,8 @@ se leen en la imagen, pero a un celular desde lejos le puede costar.
 `docs/pendientes.md` que una placa con QR y nombre muy largo se sale de una salida vertical, en las dos.
 
 Sin comprobar: el programa abierto, un celular leyendo la pantalla y una Mac reales.
+
+**Distinto de WPF, a propósito (28aa).** En la vista previa el desenfoque del video y del póster se
+achica a la escala del recuadro (WPF se lo aplica entero al video, que se ve mucho más borroso que
+proyectado). La ventana se desplaza en pantallas chicas y los botones quedan fijos abajo. La veladura de
+las tarjetas de Medios la pone `FramedMediaPreview`; `SlideThumbnail` ya la tenía.

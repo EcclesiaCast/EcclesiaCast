@@ -139,12 +139,6 @@
   <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
     <value>O que chegou ao Windows na 1.7</value>
   </data>
-  <data name="Falta.Medios.Titulo" xml:space="preserve">
-    <value>Ajustes de cor e enquadramento de fotos e vídeos</value>
-  </data>
-  <data name="Falta.Medios.Detalle" xml:space="preserve">
-    <value>Nas propriedades de uma mídia não dá para mudar o brilho nem a tonalidade, nem usar o ímã e as guias para posicioná-la. A cor que ela já tinha aparece e é mantida.</value>
-  </data>
   <data name="Falta.Imagenes.Titulo" xml:space="preserve">
     <value>Acrescentar imagens, figuras e designs salvos</value>
   </data>
@@ -443,5 +437,65 @@ Os endereços separados continuam funcionando igual. Os sermões têm o seu (/sa
   </data>
   <data name="Destacar.DiapositivaAyuda" xml:space="preserve">
     <value>A segunda fonte deste slide, para as palavras entre asteriscos. Vazio: a do tema</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde" xml:space="preserve">
+    <value>Na borda</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Izquierda" xml:space="preserve">
+    <value>← Esq.</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Derecha" xml:space="preserve">
+    <value>Dir. →</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Arriba" xml:space="preserve">
+    <value>↑ Topo</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Abajo" xml:space="preserve">
+    <value>↓ Base</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.IzquierdaAyuda" xml:space="preserve">
+    <value>A borda esquerda da imagem contra a borda esquerda da tela</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.DerechaAyuda" xml:space="preserve">
+    <value>A borda direita da imagem contra a borda direita da tela</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.ArribaAyuda" xml:space="preserve">
+    <value>A borda de cima da imagem contra a borda de cima da tela</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.AbajoAyuda" xml:space="preserve">
+    <value>A borda de baixo da imagem contra a borda de baixo da tela</value>
+  </data>
+  <data name="Medios.Propiedades.Reproducir" xml:space="preserve">
+    <value>Reproduzir</value>
+  </data>
+  <data name="Medios.Propiedades.Detener" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="Medios.Propiedades.ReproducirAyuda" xml:space="preserve">
+    <value>Mostra o vídeo em movimento, sem som, como vai aparecer na tela</value>
+  </data>
+  <data name="Medios.Propiedades.Color" xml:space="preserve">
+    <value>Cor</value>
+  </data>
+  <data name="Medios.Propiedades.BrilloAyuda" xml:space="preserve">
+    <value>Abaixo de 0 escurece (ajuda a ler a letra por cima), acima de 0 clareia. Soma com o brilho da aba.</value>
+  </data>
+  <data name="Medios.Propiedades.LaPestanaSuma" xml:space="preserve">
+    <value>a aba soma {0}</value>
+  </data>
+  <data name="Medios.Propiedades.Tinte" xml:space="preserve">
+    <value>Tonalidade</value>
+  </data>
+  <data name="Medios.Propiedades.ElegirColor" xml:space="preserve">
+    <value>Cor…</value>
+  </data>
+  <data name="Medios.Propiedades.TinteAyuda" xml:space="preserve">
+    <value>Quanto pesa a tonalidade. 0 = sem tonalidade.</value>
+  </data>
+  <data name="Medios.Propiedades.SinColor" xml:space="preserve">
+    <value>Sem cor</value>
+  </data>
+  <data name="Medios.Propiedades.SinColorAyuda" xml:space="preserve">
+    <value>Brilho em 0 e sem tonalidade</value>
   </data>
 </root>

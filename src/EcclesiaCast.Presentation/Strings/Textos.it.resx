@@ -139,12 +139,6 @@
   <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
     <value>Le novità arrivate su Windows con la 1.7</value>
   </data>
-  <data name="Falta.Medios.Titulo" xml:space="preserve">
-    <value>Regolazioni di colore e inquadratura di foto e video</value>
-  </data>
-  <data name="Falta.Medios.Detalle" xml:space="preserve">
-    <value>Nelle proprietà di una foto o di un video non si possono cambiare luminosità e tinta, né usare l'aggancio e le guide per sistemarli. Il colore che avevano si vede e resta.</value>
-  </data>
   <data name="Falta.Imagenes.Titulo" xml:space="preserve">
     <value>Aggiungere immagini, forme e design salvati</value>
   </data>
@@ -443,5 +437,65 @@ Gli indirizzi separati continuano a funzionare come prima. Le prediche hanno il 
   </data>
   <data name="Destacar.DiapositivaAyuda" xml:space="preserve">
     <value>Il secondo carattere di questa diapositiva, per le parole tra asterischi. Vuoto: quello del tema</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde" xml:space="preserve">
+    <value>Al bordo</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Izquierda" xml:space="preserve">
+    <value>← Sin.</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Derecha" xml:space="preserve">
+    <value>Des. →</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Arriba" xml:space="preserve">
+    <value>↑ Alto</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.Abajo" xml:space="preserve">
+    <value>↓ Basso</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.IzquierdaAyuda" xml:space="preserve">
+    <value>Il bordo sinistro dell'immagine contro il bordo sinistro dello schermo</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.DerechaAyuda" xml:space="preserve">
+    <value>Il bordo destro dell'immagine contro il bordo destro dello schermo</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.ArribaAyuda" xml:space="preserve">
+    <value>Il bordo superiore dell'immagine contro il bordo superiore dello schermo</value>
+  </data>
+  <data name="Medios.Propiedades.AlBorde.AbajoAyuda" xml:space="preserve">
+    <value>Il bordo inferiore dell'immagine contro il bordo inferiore dello schermo</value>
+  </data>
+  <data name="Medios.Propiedades.Reproducir" xml:space="preserve">
+    <value>Riproduci</value>
+  </data>
+  <data name="Medios.Propiedades.Detener" xml:space="preserve">
+    <value>Ferma</value>
+  </data>
+  <data name="Medios.Propiedades.ReproducirAyuda" xml:space="preserve">
+    <value>Mostra il video in movimento, senza audio, come apparirà sullo schermo</value>
+  </data>
+  <data name="Medios.Propiedades.Color" xml:space="preserve">
+    <value>Colore</value>
+  </data>
+  <data name="Medios.Propiedades.BrilloAyuda" xml:space="preserve">
+    <value>Sotto 0 scurisce (aiuta a leggere il testo sopra), sopra 0 schiarisce. Si somma alla luminosità della scheda.</value>
+  </data>
+  <data name="Medios.Propiedades.LaPestanaSuma" xml:space="preserve">
+    <value>la scheda aggiunge {0}</value>
+  </data>
+  <data name="Medios.Propiedades.Tinte" xml:space="preserve">
+    <value>Tinta</value>
+  </data>
+  <data name="Medios.Propiedades.ElegirColor" xml:space="preserve">
+    <value>Colore…</value>
+  </data>
+  <data name="Medios.Propiedades.TinteAyuda" xml:space="preserve">
+    <value>Quanto pesa la tinta. 0 = senza tinta.</value>
+  </data>
+  <data name="Medios.Propiedades.SinColor" xml:space="preserve">
+    <value>Senza colore</value>
+  </data>
+  <data name="Medios.Propiedades.SinColorAyuda" xml:space="preserve">
+    <value>Luminosità a 0 e senza tinta</value>
   </data>
 </root>
