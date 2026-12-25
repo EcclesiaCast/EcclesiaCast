@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -15,25 +16,35 @@ public sealed partial class YouTubeDownloadViewModel : ObservableObject
     private readonly string _name;
     private readonly Func<IProgress<(double Percent, string Message)>, CancellationToken, Task<string?>> _download;
     private readonly Func<Exception, string> _explain;
-    private readonly CancellationTokenSource _cancellation = new();
+    private readonly Func<IProgress<(double Percent, string Message)>, CancellationToken, Task>? _installFfmpeg;
+    private CancellationTokenSource _cancellation = new();
     private bool _finished;
     private bool _closed;
 
+    /// <summary>«Activar 1080p» was pressed: the download stops and starts over with ffmpeg.</summary>
+    private bool _fullHdRequested;
+
+    /// <summary>«Cancelar» was pressed: it wins over «Activar 1080p», whichever came first.</summary>
+    private bool _cancelRequested;
+
     /// <param name="explain">Turns a failure into something the operator can act on.</param>
+    /// <param name="installFfmpeg">
+    /// Fetches ffmpeg, for «Activar 1080p»; null where the program cannot (the
+    /// Mac), and then there is no such button.
+    /// </param>
     public YouTubeDownloadViewModel(
         string videoId, string name, bool hasFfmpeg,
         Func<IProgress<(double Percent, string Message)>, CancellationToken, Task<string?>> download,
-        Func<Exception, string>? explain = null)
+        Func<Exception, string>? explain = null,
+        Func<IProgress<(double Percent, string Message)>, CancellationToken, Task>? installFfmpeg = null)
     {
         _videoId = videoId;
         _name = name;
         _download = download;
         _explain = explain ?? YtDlp.Explain;
         Title = $"Descargando «{name}»";
-        Quality = hasFfmpeg
-            ? "Se baja la mejor calidad hasta 1080p."
-            : "Sin ffmpeg instalado se baja la mejor calidad en un solo archivo "
-            + "(por lo general 720p). Instalando ffmpeg se llega a 1080p.";
+        _installFfmpeg = installFfmpeg;
+        ShowQuality(hasFfmpeg);
     }
 
     /// <summary>The one that really downloads the video into the downloads folder.</summary>
@@ -41,12 +52,18 @@ public sealed partial class YouTubeDownloadViewModel : ObservableObject
     public static YouTubeDownloadViewModel For(string videoId, string name, Func<Task<string?>> exportCookies) =>
         new(videoId, name, YtDlp.HasFfmpeg(),
             (progress, cancellation) => YtDlp.DownloadAsync(
-                videoId, YtDlp.DownloadsFolder, exportCookies, progress, cancellation));
+                videoId, YtDlp.DownloadsFolder, exportCookies, progress, cancellation),
+            installFfmpeg: YtDlp.CanInstallFfmpeg ? YtDlp.InstallFfmpegAsync : null);
 
     public string Title { get; }
 
     /// <summary>What quality will come down.</summary>
-    public string Quality { get; }
+    [ObservableProperty]
+    private string _quality = string.Empty;
+
+    /// <summary>Whether «Activar 1080p» is offered.</summary>
+    [ObservableProperty]
+    private bool _canActivateFullHd;
 
     [ObservableProperty]
     private string _status = "Preparando…";
@@ -90,7 +107,22 @@ public sealed partial class YouTubeDownloadViewModel : ObservableObject
 
         try
         {
-            var path = await _download(progress, _cancellation.Token);
+            string? path;
+            try
+            {
+                path = await _download(progress, _cancellation.Token);
+
+                // Pressed just as the video was finishing: it still counts.
+                if (_fullHdRequested)
+                    throw new OperationCanceledException();
+            }
+            catch (OperationCanceledException) when (_fullHdRequested && !_cancelRequested && !_closed)
+            {
+                _cancellation.Dispose();
+                _cancellation = new CancellationTokenSource();
+                await InstallFullHdAsync(progress);
+                path = await _download(progress, _cancellation.Token);
+            }
 
             // Closed while the last of it arrived: nobody is waiting for it.
             if (_closed)
@@ -124,13 +156,59 @@ public sealed partial class YouTubeDownloadViewModel : ObservableObject
         }
     }
 
-    /// <summary>The one button: «Cancelar» while it downloads, «Cerrar» after it stopped.</summary>
+    /// <summary>«Activar 1080p»: what was coming down stops, ffmpeg is fetched and the video starts over.</summary>
+    public void ActivateFullHd()
+    {
+        if (!CanActivateFullHd)
+            return;
+
+        CanActivateFullHd = false;
+        Status = Textos.YouTube_Activando1080;
+        IsIndeterminate = true;
+        _fullHdRequested = true;
+        _cancellation.Cancel();
+    }
+
+    /// <summary>«Cancelar» while it downloads, «Cerrar» after it stopped.</summary>
     public void PressClose()
     {
         if (_finished)
+        {
             CloseRequested?.Invoke();
-        else
-            _cancellation.Cancel();
+            return;
+        }
+
+        _cancelRequested = true;
+        CanActivateFullHd = false;
+        Status = Textos.YouTube_Cancelando;
+        _cancellation.Cancel();
+    }
+
+    private void ShowQuality(bool hasFfmpeg)
+    {
+        Quality = hasFfmpeg ? Textos.YouTube_Calidad_Mejor
+            : _installFfmpeg is null ? Textos.YouTube_Calidad_SinFfmpeg
+            : Textos.YouTube_Calidad_Baja;
+        CanActivateFullHd = !hasFfmpeg && _installFfmpeg is not null;
+    }
+
+    /// <summary>
+    /// Brings ffmpeg in. If it can't, the video is still downloaded, in the
+    /// normal quality, and the text says so.
+    /// </summary>
+    private async Task InstallFullHdAsync(IProgress<(double Percent, string Message)> progress)
+    {
+        Quality = Textos.YouTube_Calidad_UnaVez;
+        try
+        {
+            await _installFfmpeg!(progress, _cancellation.Token);
+            ShowQuality(hasFfmpeg: true);
+        }
+        catch (ToolDownloadException ex)
+        {
+            Log.Warning(ex, "No se pudo instalar ffmpeg");
+            Quality = ex.Message + "\n" + Textos.YouTube_Calidad_Mientras;
+        }
     }
 
     /// <summary>The window closed, however it did.</summary>
@@ -148,6 +226,7 @@ public sealed partial class YouTubeDownloadViewModel : ObservableObject
     private void Finish()
     {
         _finished = true;
+        CanActivateFullHd = false;
         IsIndeterminate = false;
         CloseText = "Cerrar";
     }

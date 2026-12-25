@@ -1,4 +1,7 @@
+using System.IO.Compression;
+using System.Net;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
 
@@ -21,6 +24,8 @@ public sealed class HelperToolsTests
         Assert.Equal("https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip", windows.DenoUrl);
         Assert.Equal("ffmpeg.exe", windows.FfmpegFile);
         Assert.Equal("ffprobe.exe", windows.FfprobeFile);
+        Assert.Equal("https://github.com/GyanD/codexffmpeg/releases/download/8.1.1/ffmpeg-8.1.1-essentials_build.zip", windows.FfmpegUrl);
+        Assert.Equal("6f58ce889f59c311410f7d2b18895b33c03456463486f3b1ebc93d97a0f54541", windows.FfmpegSha256);
         Assert.Empty(windows.ExtraFolders);
         Assert.False(windows.NeedsExecutePermission);
     }
@@ -34,6 +39,8 @@ public sealed class HelperToolsTests
         Assert.Equal("deno", apple.DenoFile);
         Assert.Equal("https://github.com/denoland/deno/releases/latest/download/deno-aarch64-apple-darwin.zip", apple.DenoUrl);
         Assert.Equal("ffmpeg", apple.FfmpegFile);
+        Assert.Null(apple.FfmpegUrl); // only one the Mac already has: no «Activar 1080p»
+        Assert.False(new ToolInstaller("x", apple).CanInstallFfmpeg);
         Assert.Contains("/opt/homebrew/bin", apple.ExtraFolders);
         Assert.True(apple.NeedsExecutePermission);
 
@@ -84,6 +91,98 @@ public sealed class HelperToolsTests
         var mac = new ToolInstaller(folder, HelperTools.For(PlatformSystem.Mac));
         Assert.Equal(Path.Combine(folder, "yt-dlp_macos"), mac.YtDlpPath);
         Assert.Equal(Path.Combine(folder, "deno"), mac.DenoPath);
+    }
+
+    /// <summary>Serves <paramref name="file"/> once from this computer and tries to install it as ffmpeg.</summary>
+    private static async Task<(ToolDownloadException? Error, string[] Files)> Install(
+        byte[] file, string? sha256 = null, bool withOld = false)
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "ecclesiacast-tools-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        using var server = new System.Net.Sockets.TcpListener(IPAddress.Loopback, 0);
+        server.Start();
+        var serving = Task.Run(async () =>
+        {
+            using var client = await server.AcceptTcpClientAsync();
+            var stream = client.GetStream();
+            _ = await stream.ReadAsync(new byte[4096]);
+            await stream.WriteAsync(System.Text.Encoding.ASCII.GetBytes(
+                $"HTTP/1.1 200 OK\r\nContent-Length: {file.Length}\r\nConnection: close\r\n\r\n"));
+            await stream.WriteAsync(file);
+        });
+        try
+        {
+            if (withOld)
+                await File.WriteAllTextAsync(Path.Combine(folder, "ffmpeg.exe"), "viejo");
+            var installer = new ToolInstaller(folder, HelperTools.Windows)
+            {
+                FfmpegUrl = $"http://127.0.0.1:{((IPEndPoint)server.LocalEndpoint).Port}/ffmpeg.zip",
+                FfmpegSha256 = sha256 ?? Convert.ToHexString(SHA256.HashData(file)),
+            };
+            ToolDownloadException? error = null;
+            try { await installer.DownloadFfmpegAsync(new Progress<(double, string)>(), CancellationToken.None); }
+            catch (ToolDownloadException ex) { error = ex; }
+            await serving;
+            return (error, [.. Directory.GetFiles(folder)
+                .Select(f => Path.GetFileName(f) + "=" + File.ReadAllText(f)).Order()]);
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    private static byte[] Zip(params string[] entries)
+    {
+        using var memory = new MemoryStream();
+        using (var zip = new ZipArchive(memory, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            foreach (var entry in entries)
+            {
+                using var writer = new StreamWriter(zip.CreateEntry(entry).Open());
+                writer.Write("nuevo");
+            }
+        }
+        return memory.ToArray();
+    }
+
+    [Fact]
+    public async Task Ffmpeg_comes_out_of_its_zip_with_only_its_two_programs()
+    {
+        var (error, files) = await Install(
+            Zip("ffmpeg-8/README.txt", "ffmpeg-8/bin/ffmpeg.exe", "ffmpeg-8/bin/ffplay.exe", "ffmpeg-8/bin/ffprobe.exe"),
+            withOld: true);
+
+        Assert.Null(error);
+        Assert.Equal(["ffmpeg.exe=nuevo", "ffprobe.exe=nuevo"], files);
+    }
+
+    /// <summary>Another file than the one checked never gets to be a program, and leaves nothing behind.</summary>
+    [Fact]
+    public async Task A_file_that_is_not_the_ffmpeg_expected_installs_nothing()
+    {
+        var good = Zip("bin/ffmpeg.exe", "bin/ffprobe.exe");
+        var (error, files) = await Install(good, sha256: new string('0', 64));
+        Assert.Equal("El componente para 1080p bajado no es el esperado.", error?.Message);
+        Assert.Empty(files);
+
+        (error, files) = await Install(Zip("bin/ffmpeg.exe"));
+        Assert.Equal("El componente para 1080p bajado no es el esperado.", error?.Message);
+        Assert.Empty(files);
+
+        (error, files) = await Install([1, 2, 3]);
+        Assert.Equal("No se pudo bajar el componente para 1080p.", error?.Message);
+        Assert.Empty(files);
+    }
+
+    [Fact]
+    public async Task On_the_Mac_no_ffmpeg_is_downloaded()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "ecclesiacast-tools-" + Guid.NewGuid().ToString("N"));
+        await Assert.ThrowsAsync<ToolDownloadException>(() =>
+            new ToolInstaller(folder, HelperTools.For(PlatformSystem.Mac))
+                .DownloadFfmpegAsync(new Progress<(double, string)>(), CancellationToken.None));
+        Assert.False(Directory.Exists(folder));
     }
 
     [Fact]

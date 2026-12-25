@@ -33,6 +33,18 @@ public sealed record HelperTools(
     public bool NeedsExecutePermission { get; init; }
 
     /// <summary>
+    /// A zip with ffmpeg and ffprobe that the program can fetch by itself
+    /// («Activar 1080p»), or null where there is none and only one the computer
+    /// already has is used. A fixed version, unlike the other two: ffmpeg does
+    /// not go stale, and that way the file can be checked against its SHA-256.
+    /// Change both together.
+    /// </summary>
+    public string? FfmpegUrl { get; init; }
+
+    /// <summary>The SHA-256 of the file at <see cref="FfmpegUrl"/>.</summary>
+    public string? FfmpegSha256 { get; init; }
+
+    /// <summary>
     /// The ones of this system: Windows and the Mac (batch 24b). On any other
     /// system there are none and nothing is downloaded or run.
     /// </summary>
@@ -53,7 +65,12 @@ public sealed record HelperTools(
         DenoFile: "deno.exe",
         DenoUrl: "https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip",
         FfmpegFile: "ffmpeg.exe",
-        FfprobeFile: "ffprobe.exe");
+        FfprobeFile: "ffprobe.exe")
+    {
+        // The GitHub releases of the Windows build that ffmpeg.org links to.
+        FfmpegUrl = "https://github.com/GyanD/codexffmpeg/releases/download/8.1.1/ffmpeg-8.1.1-essentials_build.zip",
+        FfmpegSha256 = "6f58ce889f59c311410f7d2b18895b33c03456463486f3b1ebc93d97a0f54541",
+    };
 
     /// <summary>
     /// The Mac's, checked on the projects' own pages on 13/12/2026: yt-dlp's

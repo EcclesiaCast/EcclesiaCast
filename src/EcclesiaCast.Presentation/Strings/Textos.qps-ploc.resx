@@ -3747,4 +3747,40 @@
   <data name="Area.MostrarPatron" xml:space="preserve">
     <value>[Mõšţŕãŕ ëľ pãţŕóñ đë pŕüëƀã ëñ ľã pãñţãľľã ~~~~~~~~~~~~~]</value>
   </data>
+  <data name="YouTube.Activar1080" xml:space="preserve">
+    <value>[Ãçţïvãŕ 1080p ~~~~]</value>
+  </data>
+  <data name="YouTube.Activando1080" xml:space="preserve">
+    <value>[Ãçţïvãñđõ 1080p… ~~~~~]</value>
+  </data>
+  <data name="YouTube.Cancelando" xml:space="preserve">
+    <value>[Çãñçëľãñđõ… ~~~~]</value>
+  </data>
+  <data name="YouTube.Calidad.Mejor" xml:space="preserve">
+    <value>[Šë ƀãjã ľã mëjõŕ çãľïđãđ ĥãšţã 1080p. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Calidad.SinFfmpeg" xml:space="preserve">
+    <value>[Šïñ ffmpëĝ ïñšţãľãđõ šë ƀãjã ľã mëjõŕ çãľïđãđ ëñ üñ šõľõ ãŕçĥïvõ (põŕ ľõ ĝëñëŕãľ 360p). Ïñšţãľãñđõ ffmpëĝ šë ľľëĝã ã 1080p. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Calidad.Baja" xml:space="preserve">
+    <value>[Ëšţë vïđëõ vã ã qüëđãŕ ëñ çãľïđãđ ƀãjã (põŕ ľõ ĝëñëŕãľ 360p). Çõñ «Ãçţïvãŕ 1080p» ëľ pŕõĝŕãmã ƀãjã šõľõ ľõ qüë fãľţã (üñõš 110 MƁ, üñã úñïçã vëž) ý ëľ vïđëõ ëmpïëžã đë ñüëvõ ëñ ľã mëjõŕ çãľïđãđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Calidad.UnaVez" xml:space="preserve">
+    <value>[Šë ƀãjã üñã úñïçã vëž; đëšpüéš ëľ vïđëõ šïĝüë šõľõ, ĥãšţã 1080p. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Calidad.Mientras" xml:space="preserve">
+    <value>[Mïëñţŕãš ţãñţõ, ëšţë vïđëõ vã ã qüëđãŕ ëñ çãľïđãđ ƀãjã (põŕ ľõ ĝëñëŕãľ 360p). ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Ffmpeg.Bajando" xml:space="preserve">
+    <value>[Ɓãjãñđõ ëľ çõmpõñëñţë pãŕã 1080p ~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Ffmpeg.Preparando" xml:space="preserve">
+    <value>[Pŕëpãŕãñđõ ëľ çõmpõñëñţë pãŕã 1080p… ~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Ffmpeg.NoSePudo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ƀãjãŕ ëľ çõmpõñëñţë pãŕã 1080p. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Ffmpeg.NoEsElEsperado" xml:space="preserve">
+    <value>[Ëľ çõmpõñëñţë pãŕã 1080p ƀãjãđõ ñõ ëš ëľ ëšpëŕãđõ. ~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

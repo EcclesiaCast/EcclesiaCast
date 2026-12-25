@@ -21,6 +21,8 @@ public partial class YouTubeDownloadWindow : Window
         Loaded += async (_, _) => await download.RunAsync();
     }
 
+    private void FullHd_Click(object sender, RoutedEventArgs e) => _download.ActivateFullHd();
+
     private void Close_Click(object sender, RoutedEventArgs e) => _download.PressClose();
 
     protected override void OnClosed(EventArgs e)

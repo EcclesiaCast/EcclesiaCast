@@ -1,6 +1,8 @@
 using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
+using System.Security.Cryptography;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.Services;
@@ -13,8 +15,8 @@ public sealed class ToolDownloadException(string message, Exception? inner = nul
     : Exception(message, inner);
 
 /// <summary>
-/// Fetches the helper programs EcclesiaCast manages for itself (yt-dlp and the
-/// JavaScript runtime it needs for YouTube), so the operator never has to
+/// Fetches the helper programs EcclesiaCast manages for itself (yt-dlp, the
+/// JavaScript runtime it needs for YouTube, and ffmpeg), so the operator never has to
 /// install anything by hand. The addresses are properties so a test can point
 /// them at a local server instead of GitHub. The names and addresses of each
 /// system come from <see cref="HelperTools"/>.
@@ -38,6 +40,14 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
     /// JavaScript challenges. It is a single executable inside a zip.
     /// </summary>
     public string DenoUrl { get; init; } = tools?.DenoUrl ?? string.Empty;
+
+    /// <summary>ffmpeg and ffprobe in one zip (see <see cref="HelperTools.FfmpegUrl"/>).</summary>
+    public string FfmpegUrl { get; init; } = tools?.FfmpegUrl ?? string.Empty;
+
+    public string FfmpegSha256 { get; init; } = tools?.FfmpegSha256 ?? string.Empty;
+
+    /// <summary>False where the program has no ffmpeg to fetch (the Mac): only one already installed is used.</summary>
+    public bool CanInstallFfmpeg => FfmpegUrl.Length > 0;
 
     public string? YtDlpPath => tools is null ? null : Path.Combine(folder, tools.YtDlpFile);
 
@@ -90,6 +100,69 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
     }
 
     /// <summary>
+    /// Downloads ffmpeg and ffprobe. ffmpeg is put in place last: it is what
+    /// the program looks for, so an interrupted install never passes for a good one.
+    /// </summary>
+    public async Task DownloadFfmpegAsync(
+        IProgress<(double Percent, string Message)> progress, CancellationToken cancellation)
+    {
+        string[] programs = [Tools.FfprobeFile, Tools.FfmpegFile];
+        if (!CanInstallFfmpeg)
+            throw new ToolDownloadException(Textos.YouTube_Ffmpeg_NoSePudo);
+
+        var zip = Path.Combine(folder, "ffmpeg.zip.part");
+        try
+        {
+            Directory.CreateDirectory(folder);
+            await DownloadAsync(
+                FfmpegUrl, zip, Textos.YouTube_Ffmpeg_Bajando, progress, cancellation, Textos.YouTube_Ffmpeg_NoSePudo);
+            progress.Report((-1, Textos.YouTube_Ffmpeg_Preparando));
+
+            // Two programs of 100 MB each: off the window's thread.
+            await Task.Run(() =>
+            {
+                using (var stream = File.OpenRead(zip))
+                {
+                    var hash = Convert.ToHexString(SHA256.HashData(stream));
+                    if (!hash.Equals(FfmpegSha256, StringComparison.OrdinalIgnoreCase))
+                        throw new ToolDownloadException(Textos.YouTube_Ffmpeg_NoEsElEsperado);
+                }
+
+                using var archive = ZipFile.OpenRead(zip);
+                foreach (var program in programs)
+                {
+                    cancellation.ThrowIfCancellationRequested();
+                    var entry = archive.Entries.FirstOrDefault(e => e.Name == program)
+                        ?? throw new ToolDownloadException(Textos.YouTube_Ffmpeg_NoEsElEsperado);
+                    var partial = Path.Combine(folder, program + ".part");
+                    entry.ExtractToFile(partial, overwrite: true);
+                    MakeRunnable(partial);
+                }
+
+                foreach (var program in programs)
+                {
+                    var path = Path.Combine(folder, program);
+                    File.Move(path + ".part", path, overwrite: true);
+                }
+            }, cancellation);
+            Log.Information("ffmpeg instalado en {Path}", folder);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
+        {
+            // A full disk, or an antivirus holding the file.
+            throw new ToolDownloadException(Textos.YouTube_Ffmpeg_NoSePudo, ex);
+        }
+        finally
+        {
+            foreach (var leftover in programs.Select(p => Path.Combine(folder, p + ".part")).Append(zip))
+            {
+                try { File.Delete(leftover); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { /* ya se limpiará */ }
+            }
+        }
+    }
+
+    /// <summary>
     /// Leaves a downloaded helper ready to run where the system asks for it
     /// (the Mac): marked as a program (rwxr-xr-x, as chmod 755) and without
     /// the quarantine mark, so Gatekeeper does not stop it the first time. A
@@ -136,7 +209,8 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
         string destination,
         string label,
         IProgress<(double Percent, string Message)> progress,
-        CancellationToken cancellation)
+        CancellationToken cancellation,
+        string failure = "No pude bajar el programa que descarga los videos.")
     {
         try
         {
@@ -183,8 +257,7 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
             Log.Warning(ex, "No se pudo bajar {Url}", url);
             try { File.Delete(destination); } catch (IOException) { /* ya se limpiará */ }
             throw new ToolDownloadException(
-                "No pude bajar el programa que descarga los videos. "
-                + "Revisá que la computadora tenga internet y probá de nuevo.", ex);
+                failure + " Revisá que la computadora tenga internet y probá de nuevo.", ex);
         }
     }
 }

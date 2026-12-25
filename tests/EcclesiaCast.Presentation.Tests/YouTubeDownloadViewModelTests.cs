@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Presentation.Tests;
@@ -39,6 +40,133 @@ public sealed class YouTubeDownloadViewModelTests
         Assert.Equal("Descargando «Himno»", New().Download.Title);
         Assert.Equal("Se baja la mejor calidad hasta 1080p.", New().Download.Quality);
         Assert.StartsWith("Sin ffmpeg instalado", New(hasFfmpeg: false).Download.Quality);
+        Assert.False(New(hasFfmpeg: false).Download.CanActivateFullHd); // the program cannot fetch it (the Mac)
+    }
+
+    /// <summary>Every download it starts and the fetching of ffmpeg, ended by the test.</summary>
+    private sealed class FullHd
+    {
+        public List<TaskCompletionSource<string?>> Downloads { get; } = [];
+
+        public TaskCompletionSource Install { get; } = new();
+
+        public bool Installing { get; private set; }
+
+        public YouTubeDownloadViewModel Window { get; }
+
+        public int Closes { get; private set; }
+
+        public FullHd(bool stopsWhenCancelled = true)
+        {
+            Window = new YouTubeDownloadViewModel("abc", "Himno", hasFfmpeg: false,
+                (_, cancellation) =>
+                {
+                    var work = new TaskCompletionSource<string?>();
+                    if (stopsWhenCancelled)
+                        cancellation.Register(() => work.TrySetCanceled(cancellation));
+                    Downloads.Add(work);
+                    return work.Task;
+                },
+                _ => "Probá de nuevo más tarde.",
+                (_, cancellation) =>
+                {
+                    Installing = true;
+                    cancellation.Register(() => Install.TrySetCanceled(cancellation));
+                    return Install.Task;
+                });
+            Window.CloseRequested += () => Closes++;
+        }
+    }
+
+    [Fact]
+    public async Task Activar_1080p_fetches_ffmpeg_and_starts_the_video_over()
+    {
+        var hd = new FullHd();
+        Assert.True(hd.Window.CanActivateFullHd);
+        Assert.StartsWith("Este video va a quedar en calidad baja", hd.Window.Quality);
+        var running = hd.Window.RunAsync();
+
+        hd.Window.ActivateFullHd();
+        Assert.False(hd.Window.CanActivateFullHd);
+        Assert.True(hd.Installing);
+        Assert.Single(hd.Downloads);
+        Assert.StartsWith("Se baja una única vez", hd.Window.Quality);
+
+        hd.Install.SetResult();
+        Assert.Equal(2, hd.Downloads.Count);
+        Assert.Equal("Se baja la mejor calidad hasta 1080p.", hd.Window.Quality);
+        Assert.False(hd.Window.CanActivateFullHd);
+
+        hd.Downloads[1].SetResult("/videos/himno (1080p).mp4");
+        await running;
+        Assert.Equal("/videos/himno (1080p).mp4", hd.Window.DownloadedPath);
+        Assert.Equal(1, hd.Closes);
+    }
+
+    [Fact]
+    public async Task Pressed_just_as_the_video_finished_it_still_counts()
+    {
+        var hd = new FullHd(stopsWhenCancelled: false);
+        var running = hd.Window.RunAsync();
+
+        hd.Window.ActivateFullHd();
+        hd.Downloads[0].SetResult("/videos/himno (360p).mp4");
+        hd.Install.SetResult();
+        hd.Downloads[1].SetResult("/videos/himno (1080p).mp4");
+        await running;
+
+        Assert.Equal("/videos/himno (1080p).mp4", hd.Window.DownloadedPath);
+    }
+
+    [Fact]
+    public async Task Without_ffmpeg_after_all_the_video_comes_down_in_the_normal_quality_and_it_says_so()
+    {
+        var hd = new FullHd();
+        var running = hd.Window.RunAsync();
+        hd.Window.ActivateFullHd();
+
+        hd.Install.SetException(new ToolDownloadException("No hay internet."));
+        Assert.Equal("No hay internet.\nMientras tanto, este video va a quedar en calidad baja (por lo general 360p).",
+            hd.Window.Quality);
+        hd.Downloads[1].SetResult("/videos/himno (360p).mp4");
+        await running;
+
+        Assert.Equal("/videos/himno (360p).mp4", hd.Window.DownloadedPath);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Cancelar_wins_over_Activar_1080p(bool whileInstalling)
+    {
+        var hd = new FullHd(stopsWhenCancelled: whileInstalling);
+        var running = hd.Window.RunAsync();
+
+        hd.Window.ActivateFullHd();
+        hd.Window.PressClose();
+        if (!whileInstalling)
+            hd.Downloads[0].SetResult("/videos/himno (360p).mp4");
+        await running;
+
+        Assert.Equal(whileInstalling, hd.Installing);
+        Assert.Single(hd.Downloads);
+        Assert.Equal("Descarga cancelada.", hd.Window.Status);
+        Assert.Null(hd.Window.DownloadedPath);
+        Assert.False(hd.Window.CanActivateFullHd);
+    }
+
+    [Fact]
+    public async Task Closing_the_window_while_ffmpeg_comes_down_starts_nothing_else()
+    {
+        var hd = new FullHd();
+        var running = hd.Window.RunAsync();
+        hd.Window.ActivateFullHd();
+
+        hd.Window.Closed();
+        await running;
+
+        Assert.Single(hd.Downloads);
+        Assert.Equal(0, hd.Closes);
     }
 
     [Fact]

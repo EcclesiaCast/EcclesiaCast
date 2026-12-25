@@ -7,6 +7,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- La interfaz nueva recibe la 1.7.0 de Windows. Ya dibuja en la salida el brillo y el tinte propios de
+  cada medio, y ofrece «Activar 1080p» al bajar un video de YouTube cuando corre en Windows. En Mac
+  ffmpeg no se baja solo: se usa el que haya instalado.
 - En la interfaz nueva, cuando corre en Windows, la pantalla elegida para la salida y el escenario es la
   misma que la de siempre (y al revés). Si la pantalla recordada no está, no elige la del operador;
   tampoco con dos monitores iguales, si Windows les cambió el número o si el programa se abre en otra
@@ -773,6 +776,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   diapositiva con el título y el autor; la otra, al final, una vacía donde se ve sólo el fondo. Las
   pone el programa al abrir la canción y no se guardan en la letra: al apagar la casilla
   desaparecen de todas. Los sermones no las llevan.
+
+- **Videos de YouTube en 1080p con un botón.** Si falta ffmpeg, la ventana de la descarga muestra
+  «Activar 1080p»: el programa lo baja solo (unos 110 MB, una única vez) y empieza el video de nuevo en
+  la mejor calidad. También sirve para las copias livianas y los GIF animados. Si no se puede bajar, el
+  video sigue en calidad baja (por lo general 360p).
+  - El archivo lleva la calidad en el nombre, «Título (1080p)»: si ya tenías el video en una calidad
+    menor, el nuevo se baja aparte y el anterior queda como estaba.
+  - La ventana de la descarga muestra el porcentaje, que no se veía.
 
 ### Cambiado
 

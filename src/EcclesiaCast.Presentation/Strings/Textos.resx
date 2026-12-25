@@ -4447,4 +4447,52 @@ Tocá ⟳ para abrirlo otra vez.</value>
     <value>Mostrar el patrón de prueba en la pantalla</value>
     <comment>Button, with the pattern off.</comment>
   </data>
+  <data name="YouTube.Activar1080" xml:space="preserve">
+    <value>Activar 1080p</value>
+    <comment>Button of the window that downloads a YouTube video, where ffmpeg is missing: it fetches it and starts the video over.</comment>
+  </data>
+  <data name="YouTube.Activando1080" xml:space="preserve">
+    <value>Activando 1080p…</value>
+    <comment>Status, right after «Activar 1080p» was pressed.</comment>
+  </data>
+  <data name="YouTube.Cancelando" xml:space="preserve">
+    <value>Cancelando…</value>
+    <comment>Status, right after «Cancelar» was pressed.</comment>
+  </data>
+  <data name="YouTube.Calidad.Mejor" xml:space="preserve">
+    <value>Se baja la mejor calidad hasta 1080p.</value>
+    <comment>Under the progress bar: ffmpeg is there.</comment>
+  </data>
+  <data name="YouTube.Calidad.SinFfmpeg" xml:space="preserve">
+    <value>Sin ffmpeg instalado se baja la mejor calidad en un solo archivo (por lo general 360p). Instalando ffmpeg se llega a 1080p.</value>
+    <comment>Under the progress bar, where ffmpeg is missing and the program cannot fetch it (the Mac).</comment>
+  </data>
+  <data name="YouTube.Calidad.Baja" xml:space="preserve">
+    <value>Este video va a quedar en calidad baja (por lo general 360p). Con «Activar 1080p» el programa baja solo lo que falta (unos 110 MB, una única vez) y el video empieza de nuevo en la mejor calidad.</value>
+    <comment>Under the progress bar, where ffmpeg is missing and the button offers to fetch it.</comment>
+  </data>
+  <data name="YouTube.Calidad.UnaVez" xml:space="preserve">
+    <value>Se baja una única vez; después el video sigue solo, hasta 1080p.</value>
+    <comment>Under the progress bar, while ffmpeg comes down.</comment>
+  </data>
+  <data name="YouTube.Calidad.Mientras" xml:space="preserve">
+    <value>Mientras tanto, este video va a quedar en calidad baja (por lo general 360p).</value>
+    <comment>Under the progress bar, after the reason why ffmpeg could not be fetched.</comment>
+  </data>
+  <data name="YouTube.Ffmpeg.Bajando" xml:space="preserve">
+    <value>Bajando el componente para 1080p</value>
+    <comment>Status while ffmpeg comes down; the program adds «… 37%».</comment>
+  </data>
+  <data name="YouTube.Ffmpeg.Preparando" xml:space="preserve">
+    <value>Preparando el componente para 1080p…</value>
+    <comment>Status while ffmpeg is checked and unpacked.</comment>
+  </data>
+  <data name="YouTube.Ffmpeg.NoSePudo" xml:space="preserve">
+    <value>No se pudo bajar el componente para 1080p.</value>
+    <comment>ffmpeg did not come down; another sentence follows.</comment>
+  </data>
+  <data name="YouTube.Ffmpeg.NoEsElEsperado" xml:space="preserve">
+    <value>El componente para 1080p bajado no es el esperado.</value>
+    <comment>The file that came down is not the ffmpeg it should be.</comment>
+  </data>
 </root>

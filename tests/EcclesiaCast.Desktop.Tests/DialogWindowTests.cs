@@ -363,6 +363,40 @@ public sealed class DialogWindowTests
         Assert.Null(download.DownloadedPath);
     }
 
+    /// <summary>The button of 1.7.0 («Activar 1080p») shows only where ffmpeg is missing and can be fetched.</summary>
+    [AvaloniaTheory]
+    [InlineData(false, true, true)]
+    [InlineData(false, false, false)]
+    [InlineData(true, true, false)]
+    public void Activar_1080p_is_offered_only_where_it_serves(bool hasFfmpeg, bool canInstall, bool shown)
+    {
+        var installs = 0;
+        var window = new YouTubeDownloadWindow(new YouTubeDownloadViewModel(
+            "abcdefghijk", "Alabanza", hasFfmpeg,
+            (_, cancellation) =>
+            {
+                var work = new TaskCompletionSource<string?>();
+                cancellation.Register(() => work.TrySetCanceled(cancellation));
+                return work.Task;
+            },
+            _ => "No se pudo.",
+            canInstall ? (_, _) => { installs++; return new TaskCompletionSource().Task; } : null));
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        var button = window.FindControl<Button>("FullHdButton")!;
+        Assert.Equal(shown, button.IsVisible);
+        Assert.Equal("Activar 1080p", button.Content);
+        if (shown)
+        {
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(1, installs);
+            Assert.False(button.IsVisible);
+        }
+        window.Close();
+    }
+
     [AvaloniaFact]
     public void Cancelling_a_prompt_accepts_nothing()
     {
