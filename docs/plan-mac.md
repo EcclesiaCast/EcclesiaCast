@@ -3107,3 +3107,14 @@ Cómo se arma, qué pasa al actualizar o volver atrás y las pruebas a mano: [in
   con la 1.6.2 y la 1.7.0 debajo, y con la 1.7.0 encima; el retiro de la tanda 34; y el código de la 1.6.2 leyendo y
   escribiendo una biblioteca ya migrada.
 - **Sin comprobar:** el instalador corriendo, el cierre del programa abierto, los accesos y el firewall de verdad.
+
+**Revisión de la 33 (25/12/2026).** Detalle y pruebas a mano: [instalador-1.8.0.md](instalador-1.8.0.md).
+
+- **Grave:** la interfaz nueva le contestaba «no» al instalador que pide cerrarla, y a Windows al cerrar la sesión. Avalonia 12.1.6
+  sólo marca como «del sistema» el apagado; ahora en Windows todo pedido de cierre lo es (`SystemEnding`). Se midió con la
+  Avalonia de verdad y sus ventanas ocultas, mandándole los mismos avisos que Windows.
+- **Medianas:** `System.Drawing.Common` no cargaba en la interfaz nueva dentro de la carpeta compartida; la interfaz anterior
+  se caía si la otra estaba abierta como administrador, y al pedirle el instalador que se cerrara podía quedarse preguntando.
+- **Del armado:** una carpeta equivocada o una versión escrita «1.8» pasaban en silencio, y `-ActualizarLista` olvidaba lo que
+  instaló una versión anterior.
+- **Sin fallas:** ningún archivo de la 1.6.2 ni de la 1.7.0 queda mezclado, tampoco saltando directo a la nueva sola.

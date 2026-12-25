@@ -11,6 +11,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   de siempre a mano en Inicio, como «EcclesiaCast (interfaz anterior)», con la misma biblioteca. Se actualiza
   encima de lo que haya, sin perder accesos ni permisos, y pesa menos: 134 MB en vez de 172. Una vez que
   empezó a copiar ya no se puede cancelar, para no dejar el programa a medias.
+- La interfaz nueva se cierra cuando se lo pide un instalador o al cerrar la sesión de Windows. Antes contestaba que no, y la
+  actualización quedaba trabada. La de siempre, en ese caso, ya no pregunta por los comentarios.
+- Si una interfaz está abierta como administrador, la de siempre avisa que ya está abierto en vez de dar un error.
 - En la interfaz nueva, con una pantalla que no es 16:9 (una LED, una vertical), ya se diseña en la forma de
   la pantalla: la primera vez pregunta en qué forma querés diseñar esa canción o ese sermón y lo recuerda; en
   Temas y en los estilos de placa pregunta cada vez. Una barra dice en qué forma se está diseñando y la

@@ -12,7 +12,7 @@ namespace EcclesiaCast.App.Services;
 /// </summary>
 internal static class SingleInstance
 {
-    private static Mutex? _mutex;
+    private static IDisposable? _mark;
 
     /// <summary>
     /// True when this is the only copy. Waits a moment so a copy that is still
@@ -21,17 +21,10 @@ internal static class SingleInstance
     /// </summary>
     public static bool TryAcquire(string dataDir, TimeSpan wait)
     {
-        // The Avalonia program looks for the same name (LibraryMutex.TryTake).
-        _mutex = new Mutex(initiallyOwned: false, LibraryMutex.NameOf(dataDir));
-        try
-        {
-            return _mutex.WaitOne(wait);
-        }
-        catch (AbandonedMutexException)
-        {
-            // The previous copy was killed: the lock is ours now.
-            return true;
-        }
+        // The Avalonia program takes the same one. It also covers a copy opened
+        // as administrator, whose mark cannot even be looked at from here.
+        _mark = LibraryMutex.TryTake(dataDir, wait);
+        return _mark is not null;
     }
 
     /// <summary>

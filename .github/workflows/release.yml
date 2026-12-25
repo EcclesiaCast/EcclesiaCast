@@ -34,6 +34,8 @@ jobs:
           } else {
             '${{ github.event.inputs.version }}'
           }
+          # «1.8» would count as less than 1.8.0 and go out with WPF alone.
+          if ($v -notmatch '^\d+\.\d+\.\d+([-+][0-9A-Za-z.+-]+)?$') { throw "«$v» is not a version like 1.8.0 or 1.8.0-beta.1." }
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           # From 1.8.0 on Windows gets both interfaces (the new one and, as a
           # way back, the one before); up to 1.7.x, WPF alone as always.

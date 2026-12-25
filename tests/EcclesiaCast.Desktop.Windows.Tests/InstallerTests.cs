@@ -86,6 +86,39 @@ public sealed class InstallerTests
         }
     }
 
+    /// <summary>The two expressions of «Resolve version», run here with the same engine PowerShell uses.</summary>
+    [Theory]
+    [InlineData("1.7.0", "wpf")]
+    [InlineData("1.7.12", "wpf")]
+    [InlineData("1.7.0-prueba.9", "wpf")]
+    [InlineData("1.8.0-beta.1", "ambas")]
+    [InlineData("1.8.0", "ambas")]
+    [InlineData("1.10.0", "ambas")]
+    [InlineData("2.0.0+abc", "ambas")]
+    [InlineData("1.8", null)]
+    [InlineData("v1.8.0", null)]
+    [InlineData("1.8.0'; exit", null)]
+    public void Each_version_gets_its_interfaces_or_stops(string version, string? expected)
+    {
+        var valid = Regex.Match(Release, @"if \(\$v -notmatch '([^']+)'\) \{ throw").Groups[1].Value;
+        var suffix = Regex.Match(Release, @"\(\$v -replace '([^']+)', ''\) -ge").Groups[1].Value;
+        Assert.NotEmpty(valid);
+        Assert.NotEmpty(suffix);
+
+        var interfaces = !Regex.IsMatch(version, valid) ? null
+            : Version.Parse(Regex.Replace(version, suffix, "")) >= new Version("1.8.0") ? "ambas" : "wpf";
+
+        Assert.Equal(expected, interfaces);
+    }
+
+    [Fact]
+    public void A_folder_that_is_not_the_one_asked_for_stops_the_installer()
+    {
+        foreach (var file in new[] { Program, "EcclesiaCast.Desktop.Windows.dll", Previous })
+            Assert.Contains($"!FileExists(Armado + \"\\{file}\")", Script);
+        Assert.Contains($"\"nueva\" && FileExists(Armado + \"\\{Previous}\")", Script);
+    }
+
     [Fact]
     public void What_leaves_with_the_interface_before_is_only_its_own()
     {

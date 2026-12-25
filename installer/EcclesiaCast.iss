@@ -31,6 +31,17 @@
   #if Interfaces != "ambas" && Interfaces != "nueva"
     #error /DInterfaces tiene que ser ambas o nueva
   #endif
+  ; Que la carpeta sea la que se pidió: si no, se instalaría un acceso que no abre nada.
+  #define Armado (Pos(":", Publicado) > 0 ? Publicado : AddBackslash(SourcePath) + Publicado)
+  #if !FileExists(Armado + "\EcclesiaCast.App.exe") || !FileExists(Armado + "\EcclesiaCast.Desktop.Windows.dll")
+    #error Lo publicado no trae la interfaz nueva: armalo con installer\armar-dos-interfaces.ps1
+  #endif
+  #if Interfaces == "ambas" && !FileExists(Armado + "\EcclesiaCast.Anterior.exe")
+    #error Lo publicado no trae la interfaz anterior: armalo con -Interfaces ambas
+  #endif
+  #if Interfaces == "nueva" && FileExists(Armado + "\EcclesiaCast.Anterior.exe")
+    #error Lo publicado trae todavía la interfaz anterior: armalo con -Interfaces nueva
+  #endif
 #endif
 
 [Setup]

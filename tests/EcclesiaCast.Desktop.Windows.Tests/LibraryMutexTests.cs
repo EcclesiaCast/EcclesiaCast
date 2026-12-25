@@ -1,3 +1,5 @@
+using System.Security.AccessControl;
+using System.Security.Principal;
 using EcclesiaCast.Platform.Windows;
 
 namespace EcclesiaCast.Desktop.Windows.Tests;
@@ -41,6 +43,18 @@ public sealed class LibraryMutexTests
         using var mine = LibraryMutex.TryTake(_folder, TimeSpan.FromSeconds(30));
         Assert.NotNull(mine);
         wpf.Join();
+    }
+
+    /// <summary>The other copy was opened as administrator: this one says it is open, it does not fall.</summary>
+    [Fact]
+    public void One_that_cannot_be_looked_at_counts_as_taken()
+    {
+        var nobody = new MutexSecurity();
+        nobody.AddAccessRule(new MutexAccessRule(
+            new SecurityIdentifier(WellKnownSidType.WorldSid, null), MutexRights.FullControl, AccessControlType.Deny));
+        using var elevated = MutexAcl.Create(initiallyOwned: false, LibraryMutex.NameOf(_folder), out _, nobody);
+
+        Assert.Null(LibraryMutex.TryTake(_folder, TimeSpan.Zero));
     }
 
     [Fact]

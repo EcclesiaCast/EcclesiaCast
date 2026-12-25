@@ -78,10 +78,17 @@ public sealed partial class ThemeManagerWindow : Window
         };
 
         // Closing with changes asks first; «Seguir editando» keeps the window open.
+        // When the program or the system is ending, Avalonia asks this window
+        // twice (with its owner and by itself): the first answer counts.
+        var answered = false;
         Closing += (_, e) =>
         {
+            if (answered)
+                return;
             if (!viewModel.ResolveUnsaved())
                 e.Cancel = true;
+            else
+                answered = e.CloseReason != WindowCloseReason.WindowClosing;
         };
 
         BoxBorder.PointerPressed += Box_PointerPressed;

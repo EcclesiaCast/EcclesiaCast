@@ -322,7 +322,13 @@ public partial class App : Application
         FeedbackCoordinator.LastRunCrashed = lastRunCrashed;
         if (lastRunCrashed)
             Log.Warning("La vez anterior el programa no se cerró bien");
-        SessionEnding += (_, _) => crashMarker.End();
+        SessionEnding += (_, _) =>
+        {
+            crashMarker.End();
+            // Also an installer asking for the program's files: the farewell
+            // question would leave it waiting for an answer nobody is giving.
+            FeedbackCoordinator.Quiet = true;
+        };
 
         // The splash was the first window opened, so WPF took it for the main
         // one: hand the title over before closing it, or the program would exit.

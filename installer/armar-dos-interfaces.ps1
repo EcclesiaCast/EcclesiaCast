@@ -13,7 +13,8 @@
 #
 # With -Interfaces nueva only the new one is left (batch 34, when WPF goes); the
 # installer (/DInterfaces=nueva) then deletes what archivos-interfaz-anterior.txt
-# lists. That list is checked here on every build; -ActualizarLista writes it.
+# lists. That list is checked here on every build with both; -ActualizarLista
+# adds what is missing and never forgets what an earlier version installed.
 #
 # It never opens the program.
 param(
@@ -31,11 +32,23 @@ if ((Test-Path $Salida) -and (Get-ChildItem $Salida -Force | Select-Object -Firs
     throw "La carpeta $Salida ya tiene algo adentro: vaciala o elegi otra con -Salida."
 }
 
-# .NET for WPF brings its own, fuller edition of these; the new interface works
-# with them too. Any other difference between the two would mean that one of the
+# .NET for WPF brings its own, fuller edition of these, and that is the one that
+# stays. Any other difference between the two would mean that one of the
 # interfaces runs with a library it was not tried with, so it stops the build.
 $fromWpf = 'Microsoft.VisualBasic.dll', 'Microsoft.Win32.SystemEvents.dll',
     'System.Drawing.Common.dll', 'System.Drawing.dll', 'WindowsBase.dll'
+
+# WPF's System.Drawing.Common needs these two, which the new interface does not
+# know of: .NET only loads what its deps.json names, even with the file there.
+$drawingParts = 'System.Private.Windows.Core.dll', 'System.Private.Windows.GdiPlus.dll'
+
+function Add-ToRuntime([string] $deps, [string[]] $files) {
+    $text = [IO.File]::ReadAllText($deps)
+    $runtime = [regex]::Match($text, '"runtimepack\.Microsoft\.NETCore\.App\.Runtime\.win-x64/[^"]+":\s*\{\s*"runtime":\s*\{')
+    if (-not $runtime.Success) { throw "No encontre las piezas de .NET en $deps." }
+    $new = -join ($files | Where-Object { -not $text.Contains("`"$_`"") } | ForEach-Object { "`"$_`": {}," })
+    [IO.File]::WriteAllText($deps, $text.Insert($runtime.Index + $runtime.Length, $new))
+}
 
 function Publish-Program([string] $project, [string] $to) {
     # Out-Host: what dotnet says must not become the result of the function.
@@ -105,17 +118,21 @@ try {
         # What goes away with the interface before, for the installer that retires it.
         $only = @($oldFiles | Where-Object { -not $newFiles.Contains($_) -and $_ -ne 'EcclesiaCast.App.exe' }) +
             'EcclesiaCast.Anterior.exe' | Sort-Object
+        # A line of a file that no longer comes stays: someone may jump from the
+        # version that had it. One that the new interface brings now has to go.
+        $listed = @(Get-Content $list | Where-Object { $_ })
         if ($ActualizarLista) {
-            [IO.File]::WriteAllLines($list, [string[]] $only, (New-Object Text.UTF8Encoding($false)))
+            $listed = @($listed + $only | Where-Object { -not $newFiles.Contains($_) } | Sort-Object -Unique)
+            [IO.File]::WriteAllLines($list, [string[]] $listed, (New-Object Text.UTF8Encoding($false)))
         }
-        $difference = Compare-Object @(Get-Content $list) $only
-        if ($difference) {
-            throw ("installer\archivos-interfaz-anterior.txt no esta al dia (correlo con -ActualizarLista): " +
-                (($difference | ForEach-Object { $_.InputObject }) -join ', '))
+        $wrong = @($only | Where-Object { $listed -notcontains $_ }) + @($listed | Where-Object { $newFiles.Contains($_) })
+        if ($wrong) {
+            throw "installer\archivos-interfaz-anterior.txt no esta al dia (correlo con -ActualizarLista): $($wrong -join ', ')"
         }
 
         Rename-Item (Join-Path $old 'EcclesiaCast.App.exe') 'EcclesiaCast.Anterior.exe'
         Copy-Item (Join-Path $old '*') $whole -Recurse -Force
+        Add-ToRuntime (Join-Path $whole 'EcclesiaCast.Desktop.Windows.deps.json') $drawingParts
         Assert-Complete $whole 'EcclesiaCast.App'
         Assert-Starts (Join-Path $whole 'EcclesiaCast.Anterior.exe') 'EcclesiaCast.App.dll'
     }

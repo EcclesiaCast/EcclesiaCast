@@ -275,6 +275,35 @@ public sealed partial class DialogKeyTests
         Assert.False(vm.ChangesMade);
     }
 
+    /// <summary>Avalonia raises Closing again when the whole program ends (an update, the system shutting down).</summary>
+    [AvaloniaFact]
+    public void Ending_the_program_asks_only_once()
+    {
+        var (window, vm) = ThemeEditorSample.Make(forSong: false);
+        var closed = false;
+        window.Closed += (_, _) => closed = true;
+        var asked = 0;
+        vm.AskToSave = _ => { asked++; return false; };
+        var owner = new Window();
+        var hold = true;
+        owner.Closing += (_, e) => e.Cancel = hold;
+        owner.Show();
+        _ = window.ShowDialog(owner);
+        Dispatcher.UIThread.RunJobs();
+        Named<TextBox>(window, "NameBox").Text = "Otro nombre";
+        Dispatcher.UIThread.RunJobs();
+
+        owner.Close();
+        Assert.False(closed);
+        Assert.Equal(1, asked);
+
+        hold = false;
+        owner.Close();
+
+        Assert.True(closed);
+        Assert.Equal(1, asked);
+    }
+
     [AvaloniaTheory]
     [InlineData(PhysicalKey.ArrowRight, false, 8, 0)]
     [InlineData(PhysicalKey.ArrowDown, false, 0, 8)]

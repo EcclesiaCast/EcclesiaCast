@@ -345,7 +345,11 @@ public sealed partial class MainWindowTests
         // If an update of Avalonia takes it away, every request would count as
         // the system ending (never held up) and the Dock's «Salir» would not ask.
         Assert.True(Services.SystemEnding.CanTell);
-        Assert.False(Services.SystemEnding.Of(new Avalonia.Controls.ApplicationLifetimes.ShutdownRequestedEventArgs()));
+        var request = new Avalonia.Controls.ApplicationLifetimes.ShutdownRequestedEventArgs();
+        Assert.False(Services.SystemEnding.Of(request, onWindows: false));
+        // On Windows it is the installer of an update or a log-off, which Avalonia
+        // does not tell from «Salir»: holding it would leave the update stuck.
+        Assert.True(Services.SystemEnding.Of(request, onWindows: true));
     }
 
     [AvaloniaFact]
