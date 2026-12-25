@@ -200,6 +200,7 @@ public sealed partial class SongDesignerWindow : Window
         }
 
         EnableSongOnlyControls(!panel.IsExtraBox);
+        EnableLetterControls(!panel.IsQr);
         PlaceBox(over);
         UpdateColorSwatch();
         _loading = false;
@@ -227,6 +228,16 @@ public sealed partial class SongDesignerWindow : Window
         OutlineField.IsEnabled = enabled;
         OutlineColorBox.IsEnabled = enabled;
         FitWidthCheck.IsEnabled = enabled;
+    }
+
+    /// <summary>A QR code has no letter, size or colour of its own: only its place.</summary>
+    private void EnableLetterControls(bool enabled)
+    {
+        FontCombo.IsEnabled = enabled;
+        SizeField.IsEnabled = enabled;
+        BoldToggle.IsEnabled = enabled;
+        ItalicToggle.IsEnabled = enabled;
+        ColorBox.IsEnabled = enabled;
     }
 
     // ── Escritura de cambios de formato ──────────────────────────

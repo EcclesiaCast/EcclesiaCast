@@ -19,7 +19,7 @@ public sealed class SongDesignerQrTests
         new SlideTheme { Name = "Principal", TextColor = "#FFFFFF", FontFamily = "Segoe UI" },
         new FixedColorPicker("#123456"), new NoFonts(),
         // Not asked here.
-        new SermonLook { Choices = _ => [], ChooseLook = _ => null, EditTheme = _ => null });
+        new SermonLook { Choices = _ => [], ChooseLook = _ => null, EditTheme = _ => null! });
 
     private static int BoxWithTheCode(SongDesignerViewModel vm, int slide)
     {
@@ -61,5 +61,20 @@ public sealed class SongDesignerQrTests
 
         vm.SelectedBox = code;
         Assert.Equal("https://uno.example", vm.QrContent(at));
+    }
+
+    [Fact]
+    public void The_code_is_called_by_its_name_in_the_list_and_over_its_outline()
+    {
+        var vm = Designer();
+        var at = vm.InsertQrAnnouncement(0, new QrAnnouncementAnswer("Ofrendas", "Gracias", "https://uno.example"));
+        var code = BoxWithTheCode(vm, at);
+
+        Assert.Equal("Código QR", vm.BoxNames(at)[code + 1]);
+        Assert.Single(vm.BoxNames(at), "Código QR");
+        Assert.True(vm.Panel(vm.OverrideOf(at)!, at).IsQr);
+        vm.SelectedBox = -1;
+        Assert.Single(vm.Ghosts(at), g => g.Label == "Código QR");
+        Assert.False(vm.Panel(vm.OverrideOf(at)!, at).IsQr);
     }
 }

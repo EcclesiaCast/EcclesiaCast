@@ -23,8 +23,12 @@ public sealed partial class MainWindowTests
 
     private static void ChooseTool(OpenWindow open, string tab)
     {
+        // A window just resized takes two passes to put the tabs in their place, and a click that
+        // misses the tab leaves a test looking at nothing (review of batch 28y).
+        ScreenBenchTests.Settle();
         Click(open, open.Named<RadioButton>(tab));
         Dispatcher.UIThread.RunJobs();
+        Assert.True(open.Named<RadioButton>(tab).IsChecked, $"El clic no llegó a la pestaña {tab}");
     }
 
     /// <summary>A box with the keyboard, as after clicking in it.</summary>

@@ -268,4 +268,7 @@
   <data name="Placas.TamanoAyuda" xml:space="preserve">
     <value>The size of this plate only, without changing its style. It is saved with it</value>
   </data>
+  <data name="DisenoCancion.CodigoQr" xml:space="preserve">
+    <value>QR code</value>
+  </data>
 </root>

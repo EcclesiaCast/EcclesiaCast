@@ -233,6 +233,7 @@ public sealed partial class MainWindowTests
         open.Vm.NamePlateName = "Ana Ruiz";
         ScreenBenchTests.Settle();
         var scroll = InTool<ScrollViewer>(open, "PlatesBody", "PlatesScroll");
+        Assert.True(scroll.Extent.Height > scroll.Viewport.Height && scroll.Viewport.Height > 100, $"{scroll.Viewport} de {scroll.Extent}");
 
         foreach (var control in scroll.GetVisualDescendants().OfType<Control>()
                      .Where(c => c is Button or TextBox or CheckBox or ComboBox or Slider && c.IsEffectivelyVisible
@@ -266,7 +267,158 @@ public sealed partial class MainWindowTests
         {
             var left = button.TranslatePoint(new Point(0, 0), header)!.Value.X;
             Assert.True(left >= -0.5 && left + button.Bounds.Width <= header.Bounds.Width + 0.5,
-                $"{button.Name}: {left} + {button.Bounds.Width} > {header.Bounds.Width}" + string.Join("", header.Children.Select(c => $" [{c.Bounds} want {c.DesiredSize} m {c.IsMeasureValid} a {c.IsArrangeValid}]")) + $" hdr {header.IsMeasureValid} {header.IsArrangeValid} {header.DesiredSize}");
+                $"{button.Name}: {left} + {button.Bounds.Width} > {header.Bounds.Width}");
         }
+    }
+
+    /// <summary>Review of batch 28y: another output, or another shape of the same one, with the tab open.</summary>
+    [AvaloniaFact]
+    public void The_preview_follows_another_shape_of_the_output_at_once()
+    {
+        using var open = OpenPlates(1100);
+        var preview = PlatePreview(open);
+        open.Vm.NamePlateName = "Ana Ruiz";
+        var before = open.Vm.SelectedDisplay;
+        foreach (var (width, height) in new[] { (1152, 768), (1080, 1920), (1920, 1080) })
+        {
+            var led = new Presentation.ViewModels.DisplayOption(
+                new Core.Displays.DisplayInfo($"LED{width}", 0, 0, width, height, IsPrimary: false), "LED");
+            open.Vm.Displays.Add(led);
+            open.Vm.SelectedDisplay = led;
+            ScreenBenchTests.Settle();
+
+            // The box falls on whole pixels.
+            Assert.InRange(preview.Bounds.Width / preview.Bounds.Height, (double)width / height * 0.985, (double)width / height * 1.015);
+            Assert.Equal((double)width / height, preview.CanvasInUse.Ratio, 2);
+            Assert.True(preview.Bounds.Height <= 220.5);
+            Assert.Equal("Ana Ruiz", preview.NamePlate?.Name);
+        }
+
+        open.Vm.SelectedDisplay = before;
+        ScreenBenchTests.Settle();
+    }
+
+    /// <summary>As in WPF: what is on the screen changes with «Mostrar», not while it is being written.</summary>
+    [AvaloniaFact]
+    public void Editing_the_plate_on_the_screen_changes_it_there_only_with_Mostrar()
+    {
+        using var open = OpenPlates(1400);
+        var saved = open.Vm.SavedNamePlates[0];
+        var count = open.Vm.SavedNamePlates.Count;
+        open.Vm.ShowSavedNamePlateCommand.Execute(saved);
+        var live = open.Named<ProjectedView>("LiveView").SlideView;
+        Click(open, RowButton(open, saved, "Cargar esta placa arriba para cambiarla"));
+
+        InTool<Slider>(open, "PlatesBody", "PlateSizeSlider").Value = 150;
+        open.Vm.NamePlateName = "Otro nombre";
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(saved.Size, live.NamePlate!.Size);
+        Assert.Equal(saved.Name, live.NamePlate.Name);
+        Assert.Equal(150, PlatePreview(open).NamePlate!.Size);
+
+        Click(open, InTool<Button>(open, "PlatesBody", "PlateShowButton"));
+        Assert.Equal(150, live.NamePlate!.Size);
+        Assert.Equal("Otro nombre", live.NamePlate.Name);
+        Assert.Equal(count, open.Vm.SavedNamePlates.Count);
+        Assert.Equal(150, open.Vm.SavedNamePlates[0].Size);
+        open.Vm.HideNamePlateCommand.Execute(null);
+    }
+
+    /// <summary>
+    /// Review of batch 28y: at every width of the panel and coming from every
+    /// tab, the buttons of the songs and the sermons stay inside it.
+    /// </summary>
+    [AvaloniaTheory]
+    [InlineData(200, "es")]
+    [InlineData(230, "es")]
+    [InlineData(270, "es")]
+    [InlineData(420, "es")]
+    [InlineData(200, "en")]
+    [InlineData(200, "it")]
+    [InlineData(200, "pt-BR")]
+    [InlineData(270, "qps-ploc")]
+    [InlineData(420, "qps-ploc")]
+    public void The_header_keeps_its_buttons_inside_whatever_tab_it_comes_from(double panel, string language)
+    {
+        using var _ = new LanguageSettingsTests.InLanguage(language);
+        using var open = new OpenWindow();
+        open.Window.Width = 1366;
+        open.Window.Height = 768;
+        var column = open.Named<Grid>("MainArea").ColumnDefinitions[0];
+        var songs = SongsOf(open);
+        var header = songs.FindControl<DockPanel>("SongsHeaderRow")!;
+
+        void Fits(string when)
+        {
+            ScreenBenchTests.Settle();
+            foreach (var button in header.GetVisualDescendants().OfType<Button>().Where(b => b.IsEffectivelyVisible))
+            {
+                var left = button.TranslatePoint(new Point(0, 0), header)!.Value.X;
+                Assert.True(left >= -0.5 && left + button.Bounds.Width <= header.Bounds.Width + 0.5,
+                    $"{when}, {panel}: {Avalonia.Automation.AutomationProperties.GetName(button)} {left} + {button.Bounds.Width} > {header.Bounds.Width}");
+            }
+        }
+
+        // From wide to the width of the test: the words of the buttons come and go.
+        column.Width = new GridLength(520);
+        ScreenBenchTests.Settle();
+        column.Width = new GridLength(panel);
+        Fits("Canciones");
+        open.Vm.ChooseSermonsTabCommand.Execute(null);
+        Fits("Sermones desde Canciones");
+        column.Width = new GridLength(520);
+        ScreenBenchTests.Settle();
+        column.Width = new GridLength(panel);
+        Fits("Sermones angostado");
+        open.Vm.ShowBibleTabCommand.Execute(null);
+        ScreenBenchTests.Settle();
+        open.Vm.ChooseSermonsTabCommand.Execute(null);
+        Fits("Sermones desde Biblia");
+        open.Vm.ShowSongsTabCommand.Execute(null);
+        Fits("Canciones desde Sermones");
+    }
+
+    /// <summary>
+    /// Review of batch 28y: the other tests of the tab use a tall window; on a
+    /// notebook every button of the last of many plates is reached by scrolling.
+    /// </summary>
+    [AvaloniaFact]
+    public void With_many_plates_the_buttons_of_the_last_one_are_reached_at_1366x768()
+    {
+        using var open = new OpenWindow();
+        open.Window.Width = 1366;
+        open.Window.Height = 768;
+        ChooseTool(open, "TabPlates");
+        for (var i = 1; i <= 25; i++)
+        {
+            open.Vm.NamePlateName = $"Persona {i}";
+            open.Vm.SaveNamePlateCommand.Execute(null);
+        }
+
+        ScreenBenchTests.Settle();
+        var scroll = InTool<ScrollViewer>(open, "PlatesBody", "PlatesScroll");
+        scroll.ScrollToEnd();
+        ScreenBenchTests.Settle();
+        var last = open.Vm.SavedNamePlates[^1];
+        var buttons = PlatesList(open).ContainerFromItem(last)!.GetVisualDescendants().OfType<Button>()
+            .Where(b => b.IsEffectivelyVisible).ToList();
+        Assert.NotEmpty(buttons);
+        foreach (var button in buttons)
+        {
+            var hit = open.Window.InputHitTest(Middle(open, button)) as Visual;
+            Assert.True(hit is not null && (hit == button || button.IsVisualAncestorOf(hit)), $"{ToolTip.GetTip(button)}: no se llega");
+        }
+
+        // And the button that shows what is written, right after its pencil.
+        Click(open, RowButton(open, last, "Cargar esta placa arriba para cambiarla"));
+        ScreenBenchTests.Settle();
+        Assert.Equal(0, scroll.Offset.Y);
+        Assert.Equal(last.Name, open.Vm.NamePlateName);
+        var show = InTool<Button>(open, "PlatesBody", "PlateShowButton");
+        show.BringIntoView();
+        ScreenBenchTests.Settle();
+        Click(open, show);
+        Assert.Equal(last.Name, open.Named<ProjectedView>("LiveView").SlideView.NamePlate?.Name);
+        open.Vm.HideNamePlateCommand.Execute(null);
     }
 }

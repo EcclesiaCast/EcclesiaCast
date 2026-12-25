@@ -3327,6 +3327,10 @@ Instalá el runtime de WebView2 (Microsoft Edge WebView2) y volvé a probar.</va
     <value>Texto principal</value>
     <comment>The sermon slide's own words, in the list of boxes of the designer.</comment>
   </data>
+  <data name="DisenoCancion.CodigoQr" xml:space="preserve">
+    <value>Código QR</value>
+    <comment>Name of the box with the QR code, in the list of boxes and over its outline on the canvas.</comment>
+  </data>
   <data name="DisenoCancion.Texto" xml:space="preserve">
     <value>Texto</value>
     <comment>Name over the outline of the sermon slide's own words on the canvas.</comment>

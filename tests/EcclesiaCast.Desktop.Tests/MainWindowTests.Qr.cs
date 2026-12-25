@@ -362,4 +362,29 @@ public sealed partial class MainWindowTests
         QrPixels.Reads(screen, Assert.Single(QrPixels.CodesIn(screen)), Link);
         screen.Close();
     }
+
+    /// <summary>Review of batch 28y: «Nueva diapositiva» of the open sermon, with its undo; cancelled, nothing.</summary>
+    [AvaloniaFact]
+    public void An_announcement_added_to_the_open_sermon_can_be_undone_and_cancel_adds_none()
+    {
+        LoadSavedQrs();
+        using var open = new OpenWindow(qr: new AvaloniaQrAnnouncementDialog());
+        using (WhenQrOpens(Fill))
+            open.Vm.NewQrAnnouncementCommand.Execute(null);
+        var id = open.Vm.SelectedSong!.Id;
+        int Slides() => open.Sample.Songs.Get(id)!.Sections.Count;
+        Assert.Equal(1, Slides());
+
+        using (WhenQrOpens(w => w.Close()))
+            open.Vm.NewSermonSlide(SermonFormat.QrAnnouncement, open.Vm.Slides[0]);
+        Assert.Equal(1, Slides());
+
+        using (WhenQrOpens(Fill))
+            open.Vm.NewSermonSlide(SermonFormat.QrAnnouncement, open.Vm.Slides[0]);
+        Assert.Equal(2, Slides());
+
+        open.Vm.SlidesOrderLocked = false;
+        open.Vm.UndoSongChangeCommand.Execute(null);
+        Assert.Equal(1, Slides());
+    }
 }

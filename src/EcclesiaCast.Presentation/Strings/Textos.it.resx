@@ -254,7 +254,7 @@
     <value>Elimina QR salvato</value>
   </data>
   <data name="Placas.ElegirImagenAyuda" xml:space="preserve">
-    <value>Facoltativo: uno dei tuoi loghi, o un’immagine, una GIF o un breve video del computer (il video va in ciclo e senza audio). Con il QR non c’è immagine: cancella il link</value>
+    <value>Facoltativo: uno dei tuoi loghi, o un’immagine, una GIF o un breve video del computer (il video va in ciclo e senza audio). Con il QR l’immagine non va: cancella il link</value>
   </data>
   <data name="Placas.VistaPrevia" xml:space="preserve">
     <value>Anteprima</value>
@@ -266,6 +266,9 @@
     <value>Dimensione della targhetta</value>
   </data>
   <data name="Placas.TamanoAyuda" xml:space="preserve">
-    <value>La dimensione solo di questa targhetta, senza cambiarne lo stile. Si salva con lei</value>
+    <value>La dimensione di questa sola targhetta, senza cambiarne lo stile. Viene salvata con la targhetta</value>
+  </data>
+  <data name="DisenoCancion.CodigoQr" xml:space="preserve">
+    <value>Codice QR</value>
   </data>
 </root>

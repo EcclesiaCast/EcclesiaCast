@@ -268,4 +268,7 @@
   <data name="Placas.TamanoAyuda" xml:space="preserve">
     <value>O tamanho só desta tarja, sem mudar o estilo. É salvo com ela</value>
   </data>
+  <data name="DisenoCancion.CodigoQr" xml:space="preserve">
+    <value>Código QR</value>
+  </data>
 </root>

@@ -47,7 +47,8 @@ public sealed record SongStylePanel(
     string OutlineColor,
     int CaseIndex,
     double LineSpacing,
-    bool FitToWidth);
+    bool FitToWidth,
+    bool IsQr = false);
 
 /// <summary>How the text on the slide is written while the operator types on it (the sizes are those of the slide, not of the canvas).</summary>
 public sealed record SongInlineEdit(
@@ -463,9 +464,15 @@ public sealed partial class SongDesignerViewModel
         };
         var count = here?.TextBoxes.Count ?? 0;
         for (var i = 0; i < count; i++)
-            names.Add(SermonVerses.VersionNameOf(here, i) ?? $"Cuadro {i + 1}");
+            names.Add(ExtraBoxName(here, i));
         return names;
     }
+
+    /// <summary>«Código QR», the version of a verse or «Cuadro 2» (WPF's BoxName).</summary>
+    private static string ExtraBoxName(SlideOverride? over, int index) =>
+        over is not null && index < over.TextBoxes.Count && over.TextBoxes[index].Qr
+            ? Textos.DisenoCancion_CodigoQr
+            : SermonVerses.VersionNameOf(over, index) ?? $"Cuadro {index + 1}";
 
     /// <summary>Remove and order buttons only mean something on an extra box, and the order ones need a neighbour.</summary>
     public (bool Remove, bool BringForward, bool SendBack) BoxButtons(int extraCount) =>
@@ -555,7 +562,8 @@ public sealed partial class SongDesignerViewModel
                 extra.FontFamily ?? theme.FontFamily, extra.FontSize, extra.Bold, extra.Italic, extra.Color,
                 extra.AlignH, extra.AlignV,
                 Underline: false, Strikethrough: false, Shadow: false, ShadowPercent: 0, OutlineWidth: 0,
-                OutlineColor: string.Empty, CaseIndex: 0, LineSpacing: 1, FitToWidth: false);
+                OutlineColor: string.Empty, CaseIndex: 0, LineSpacing: 1, FitToWidth: false,
+                IsQr: extra.Qr);
         }
 
         return new SongStylePanel(
@@ -720,7 +728,7 @@ public sealed partial class SongDesignerViewModel
                 continue;
 
             var b = over.TextBoxes[i];
-            ghosts.Add(new SongGhostBox(SermonVerses.VersionNameOf(over, i) ?? $"Cuadro {i + 1}", b.X, b.Y, b.Width, b.Height));
+            ghosts.Add(new SongGhostBox(ExtraBoxName(over, i), b.X, b.Y, b.Width, b.Height));
         }
 
         return ghosts;

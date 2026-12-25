@@ -2762,6 +2762,9 @@
   <data name="DisenoCancion.TextoPrincipal" xml:space="preserve">
     <value>[Ţëẋţõ pŕïñçïpãľ ~~~~~]</value>
   </data>
+  <data name="DisenoCancion.CodigoQr" xml:space="preserve">
+    <value>[Çóđïĝõ QŔ ~~~]</value>
+  </data>
   <data name="DisenoCancion.Texto" xml:space="preserve">
     <value>[Ţëẋţõ ~~]</value>
   </data>

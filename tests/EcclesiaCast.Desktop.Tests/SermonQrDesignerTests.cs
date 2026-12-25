@@ -75,4 +75,34 @@ public sealed class SermonQrDesignerTests
         Assert.False(window.FindControl<Control>("InlineEditor")!.IsVisible);
         window.Close();
     }
+
+    /// <summary>Review of batch 28y: as WPF, the box says what it is and has no letter to change.</summary>
+    [AvaloniaFact]
+    public void The_box_of_the_code_has_its_name_and_no_letter_controls()
+    {
+        var (window, vm) = Open();
+        window.AskQr = () => new QrAnnouncementAnswer("Ofrendas", "Gracias", Link);
+        ChooseQrFormat(window);
+        var picker = window.FindControl<ComboBox>("BoxPicker")!;
+        var qr = vm.OverrideOf(2)!.TextBoxes.ToList().FindIndex(b => b.Qr);
+        Control[] letters = [.. new[] { "FontCombo", "SizeField", "BoldToggle", "ItalicToggle", "ColorBox" }
+            .Select(n => window.FindControl<Control>(n)!)];
+
+        Assert.Equal("Código QR", picker.Items[qr + 1]);
+        Assert.All(letters, c => Assert.True(c.IsEnabled));
+
+        picker.SelectedIndex = qr + 1;
+        Dispatcher.UIThread.RunJobs();
+        Assert.All(letters, c => Assert.False(c.IsEnabled));
+
+        // The text beside it, and the title, have theirs.
+        picker.SelectedIndex = qr == 0 ? 2 : 1;
+        Dispatcher.UIThread.RunJobs();
+        Assert.All(letters, c => Assert.True(c.IsEnabled));
+        picker.SelectedIndex = qr + 1;
+        picker.SelectedIndex = 0;
+        Dispatcher.UIThread.RunJobs();
+        Assert.All(letters, c => Assert.True(c.IsEnabled));
+        window.Close();
+    }
 }
