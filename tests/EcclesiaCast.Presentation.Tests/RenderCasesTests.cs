@@ -106,7 +106,7 @@ public class RenderCasesTests
     [Fact]
     public void The_references_keep_the_lines_of_the_text_in_order()
     {
-        // The words of a slide, minus spaces and breaks, are the words of its lines:
+        // The words of a slide (without the asterisks of «Destacar»), minus spaces and breaks, are the words of its lines:
         // a line cut never loses or repeats a letter.
         foreach (var c in RenderCase.LoadAll(CasesFolder).Where(c => c.Slide is not null))
         {
@@ -115,7 +115,7 @@ public class RenderCasesTests
                 var path = Path.Combine(ReferenceFolder, RenderResult.FileKey(c.Id, theme.Key) + ".json");
                 var main = RenderResult.Load(path).Texts.Single(t => t.Name == "main");
 
-                Assert.Equal(Squeeze(c.Slide!.MainText), Squeeze(string.Concat(main.Lines)));
+                Assert.Equal(Squeeze(c.BuildSlide(theme)!.MainText), Squeeze(string.Concat(main.Lines)));
             }
         }
 
