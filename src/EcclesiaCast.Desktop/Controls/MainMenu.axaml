@@ -33,6 +33,7 @@
             <MenuItem Header="Nueva canción" Command="{Binding NewSongCommand}"/>
             <MenuItem Header="Editar la canción elegida" Command="{Binding EditSongCommand}"/>
             <MenuItem Header="{t:T Menu.Edicion.NuevoSermon}" Command="{Binding NewSermonCommand}"/>
+            <MenuItem Header="{t:T Menu.Edicion.NuevoQr}" Command="{Binding NewQrAnnouncementCommand}"/>
             <Separator/>
             <MenuItem Header="Nueva playlist" Command="{Binding NewPlaylistCommand}"/>
             <Separator/>

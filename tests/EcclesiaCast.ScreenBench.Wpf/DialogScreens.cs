@@ -26,6 +26,10 @@ internal static class DialogScreens
             ["Guardar las dos", "Reemplazar la que estaba", "Saltear esta"],
             "Hacer lo mismo con las que quedan")), 440);
 
+        // Tanda 28y: the announcement with a QR code, new and changing the link of one made.
+        yield return ("anuncio-qr", () => Take(Qr(onlyCode: false, "https://ecclesiacast.org")), 640);
+        yield return ("anuncio-qr-cambiar", () => Take(Qr(onlyCode: true, "https://ecclesiacast.org")), 640);
+
         yield return ("texto-pedir", () => Take(new TextPromptWindow(
             "Nueva pestaña", "Nombre de la pestaña", "Campamento")), 420);
 
@@ -129,6 +133,12 @@ internal static class DialogScreens
         var dataFolder = Path.Combine(Path.GetTempPath(), "ecclesiacast-banco-sin-registro");
         return new FeedbackWindow(new FeedbackSession(new MemorySettings(), dataFolder).CreateForm(reason));
     }
+
+    /// <summary>Its constructor is private: the program only asks through it.</summary>
+    private static Window Qr(bool onlyCode, string content) =>
+        (Window)Activator.CreateInstance(typeof(QrAnnouncementWindow),
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
+            null, [onlyCode, content], null)!;
 
     /// <summary>
     /// What the window shows, free to be drawn alone. The height is for the

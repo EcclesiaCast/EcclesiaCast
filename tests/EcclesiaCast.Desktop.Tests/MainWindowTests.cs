@@ -33,7 +33,7 @@ public sealed partial class MainWindowTests
         public OpenWindow(
             bool split = false, bool video = false, bool songs = true, AvaloniaKeyboardState? keyboard = null,
             IPlatformInfo? platform = null, bool mac = false, string? hiddenFeature = null,
-            Action<MainWindowSettings>? saved = null)
+            Action<MainWindowSettings>? saved = null, IQrAnnouncementDialog? qr = null)
         {
             if (mac)
             {
@@ -48,6 +48,8 @@ public sealed partial class MainWindowTests
             saved?.Invoke(Sample.WindowSettings);
             if (hiddenFeature is not null)
                 Sample.TurnOn(hiddenFeature);
+            if (qr is not null)
+                Sample.QrDialog = qr;
             Vm = Sample.Build(split, keyboard, platform);
             // As where there is no browser: a test never turns the server of
             // the stream on (it would listen on the network of this computer).

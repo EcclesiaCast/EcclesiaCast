@@ -51,6 +51,14 @@ public sealed partial class ScreenBenchTests
             new EcclesiaCast.Presentation.Services.VersesRequest(string.Empty, 2, EcclesiaCast.Core.Presentation.VerseLook.Sermon, "NTV", "RVR"),
             true, (_, _) => null, ["RVR", "NTV", "NVI"]), "pregunta-versiculos");
 
+    /// <summary>Tanda 28y: the announcement with a QR code, new and changing the link of one made.</summary>
+    [AvaloniaFact]
+    public void The_announcement_with_a_QR_code_is_drawn()
+    {
+        DrawWindow(new QrAnnouncementWindow(content: "https://ecclesiacast.org"), "anuncio-qr");
+        DrawWindow(new QrAnnouncementWindow(onlyCode: true, "https://ecclesiacast.org"), "anuncio-qr-cambiar");
+    }
+
     /// <summary>Tanda 28o: the windows of the copies, with the BackupSamples both benches compile.</summary>
     [AvaloniaFact]
     public void The_window_that_saves_a_copy_is_drawn() =>

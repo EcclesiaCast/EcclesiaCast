@@ -329,11 +329,10 @@ public sealed partial class SongDesignerWindow : Window
                 return;
             }
 
-            // Its window (title, text and link) is not made here yet: it says so
-            // instead of leaving an announcement with an empty code.
             if (f.Format == SermonFormat.QrAnnouncement)
             {
-                NotOnMacYet.For<IQrAnnouncementDialog>().Ask();
+                if (AskQr() is { } asked)
+                    ShowNewSlide(_vm.InsertQrAnnouncement(Selected, asked), write: false);
                 return;
             }
 
@@ -445,6 +444,14 @@ public sealed partial class SongDesignerWindow : Window
         if (Selected < 0 || !_vm.CanWrite(Selected))
             return;
 
+        // A QR code is not written on the slide: its link is asked in a window.
+        if (_vm.QrContent(Selected) is not null)
+        {
+            // Later, so the double click that asked for it is over first.
+            Dispatcher.UIThread.Post(ChangeQr, DispatcherPriority.Input);
+            return;
+        }
+
         _editing = true;
         _editingIndex = Selected;
 
@@ -472,6 +479,20 @@ public sealed partial class SongDesignerWindow : Window
         InlineEditor.IsVisible = true;
         InlineEditor.Focus();
         InlineEditor.SelectAll();
+    }
+
+    /// <summary>The window of «Anuncio con QR…» and the one of another link (the tests answer them).</summary>
+    internal Func<QrAnnouncementAnswer?> AskQr { get; set; } = QrAnnouncementWindow.Ask;
+
+    internal Func<string, string?> AskQrContent { get; set; } = QrAnnouncementWindow.AskCode;
+
+    private void ChangeQr()
+    {
+        if (Selected < 0 || _vm.QrContent(Selected) is not { } current || AskQrContent(current) is not { } content)
+            return;
+
+        _vm.ChangeQr(Selected, content);
+        RefreshSelected();
     }
 
     /// <summary>

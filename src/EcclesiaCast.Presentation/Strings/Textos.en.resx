@@ -139,18 +139,6 @@
   <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
     <value>What came to Windows in 1.7</value>
   </data>
-  <data name="Falta.Qr.Titulo" xml:space="preserve">
-    <value>Announcements with a QR code</value>
-  </data>
-  <data name="Falta.Qr.Detalle" xml:space="preserve">
-    <value>You cannot make a new one yet, or change its link. The ones you made on Windows are projected fine.</value>
-  </data>
-  <data name="Falta.Placas.Titulo" xml:space="preserve">
-    <value>Name plates with QR, preview and their own size</value>
-  </data>
-  <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>In the Plates tab you cannot put a QR code on a plate, see how it looks before showing it, or change the size of just one.</value>
-  </data>
   <data name="Falta.Direcciones.Titulo" xml:space="preserve">
     <value>Addresses for OBS and vertical streaming</value>
   </data>
@@ -180,5 +168,104 @@
   </data>
   <data name="Falta.Forma.Detalle" xml:space="preserve">
     <value>With a screen that is not 16:9, the designers show 16:9 and the program fits the boxes to your screen when projecting.</value>
+  </data>
+  <data name="Menu.Edicion.NuevoQr" xml:space="preserve">
+    <value>New announcement with QR…</value>
+  </data>
+  <data name="Biblioteca.Sermones.Qr" xml:space="preserve">
+    <value> QR</value>
+  </data>
+  <data name="Biblioteca.Sermones.QrNombre" xml:space="preserve">
+    <value>New announcement with QR</value>
+  </data>
+  <data name="Biblioteca.Sermones.QrAyuda" xml:space="preserve">
+    <value>New announcement with QR: a title, a short text and a large QR code</value>
+  </data>
+  <data name="Biblioteca.Sermones.VaciaQr" xml:space="preserve">
+    <value>Announcement with QR</value>
+  </data>
+  <data name="Qr.Ventana.Titulo" xml:space="preserve">
+    <value>Announcement with QR</value>
+  </data>
+  <data name="Qr.Ventana.Cambiar" xml:space="preserve">
+    <value>Change the QR</value>
+  </data>
+  <data name="Qr.Ventana.CampoTitulo" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Qr.Ventana.TituloInicial" xml:space="preserve">
+    <value>Offering time</value>
+  </data>
+  <data name="Qr.Ventana.Texto" xml:space="preserve">
+    <value>Short text (optional)</value>
+  </data>
+  <data name="Qr.Ventana.TextoNombre" xml:space="preserve">
+    <value>Short text</value>
+  </data>
+  <data name="Qr.Ventana.Guardados" xml:space="preserve">
+    <value>Saved QR codes</value>
+  </data>
+  <data name="Qr.Ventana.Borrar" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Qr.Ventana.BorrarAyuda" xml:space="preserve">
+    <value>Deletes this QR from the list; the slides that already use it do not change</value>
+  </data>
+  <data name="Qr.Ventana.Enlace" xml:space="preserve">
+    <value>Link or text of the QR</value>
+  </data>
+  <data name="Qr.Ventana.Guardar" xml:space="preserve">
+    <value>Save this QR to use it again</value>
+  </data>
+  <data name="Qr.Ventana.Nombre" xml:space="preserve">
+    <value>Name (for example «Offering QR»)</value>
+  </data>
+  <data name="Qr.Ventana.NombreDelQr" xml:space="preserve">
+    <value>Name of the QR</value>
+  </data>
+  <data name="Qr.Ventana.AcaSeVe" xml:space="preserve">
+    <value>The QR shows here</value>
+  </data>
+  <data name="Qr.Ventana.Probalo" xml:space="preserve">
+    <value>Try it with your phone before the service.</value>
+  </data>
+  <data name="Qr.Ventana.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Qr.Ventana.Aceptar" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Qr.Ventana.SinTitulo" xml:space="preserve">
+    <value>Write a title.</value>
+  </data>
+  <data name="Qr.Ventana.SinEnlace" xml:space="preserve">
+    <value>Write the link or the text of the QR, or choose a saved one.</value>
+  </data>
+  <data name="Qr.Ventana.DemasiadoLargo" xml:space="preserve">
+    <value>It is too long for a QR. Try a shorter link.</value>
+  </data>
+  <data name="Qr.Ventana.SinNombre" xml:space="preserve">
+    <value>Give the QR a name to save it.</value>
+  </data>
+  <data name="Qr.Ventana.BorrarPregunta" xml:space="preserve">
+    <value>Delete «{0}» from the saved QR codes?</value>
+  </data>
+  <data name="Qr.Ventana.BorrarTitulo" xml:space="preserve">
+    <value>Delete saved QR</value>
+  </data>
+  <data name="Placas.ElegirImagenAyuda" xml:space="preserve">
+    <value>Optional: one of your logos, or a picture, a GIF or a short video from the computer (the video loops without sound). No picture with a QR: clear the link</value>
+  </data>
+  <data name="Placas.VistaPrevia" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Placas.Tamano" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Placas.TamanoNombre" xml:space="preserve">
+    <value>Size of the plate</value>
+  </data>
+  <data name="Placas.TamanoAyuda" xml:space="preserve">
+    <value>The size of this plate only, without changing its style. It is saved with it</value>
   </data>
 </root>

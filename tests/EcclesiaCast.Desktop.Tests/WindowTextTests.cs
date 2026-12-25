@@ -19,6 +19,7 @@ public sealed class WindowTextTests
     [InlineData("BibleFormatHelpWindow", "para abrirlo con el Bloc de notas")]
     [InlineData("GlobalSearchWindow")]
     [InlineData("TrashWindow")]
+    [InlineData("QrAnnouncementWindow")]
     // It names the system's file browser: SongImportViewModel.OpenFolderText.
     [InlineData("SongImportWindow", "Abrir la carpeta en el Explorador")]
     // The line under the search box depends on the system: WebSongSearchViewModel.Hint.

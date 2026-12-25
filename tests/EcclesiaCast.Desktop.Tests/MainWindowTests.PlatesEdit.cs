@@ -24,7 +24,7 @@ public sealed partial class MainWindowTests
     public void The_pencil_of_a_saved_plate_loads_it_above_and_Guardar_changes_it_where_it_is()
     {
         using var open = new OpenWindow();
-        open.Window.Height = 1100;
+        open.Window.Height = 1500;
         ChooseTool(open, "TabPlates");
         var before = SavedNames(open);
         var plate = open.Vm.SavedNamePlates[1];
@@ -55,7 +55,7 @@ public sealed partial class MainWindowTests
     public void Limpiar_empties_what_is_written_and_leaves_the_saved_plates_as_they_are()
     {
         using var open = new OpenWindow();
-        open.Window.Height = 1100;
+        open.Window.Height = 1500;
         ChooseTool(open, "TabPlates");
         var before = open.Vm.SavedNamePlates.ToList();
         Click(open, RowButton(open, before[0], "Cargar esta placa arriba para cambiarla"));
@@ -75,7 +75,7 @@ public sealed partial class MainWindowTests
     public void The_right_click_menu_of_a_plate_shows_edits_and_moves_it()
     {
         using var open = new OpenWindow();
-        open.Window.Height = 1100;
+        open.Window.Height = 1500;
         ChooseTool(open, "TabPlates");
         var tab = (PlatesTab)open.Named<UserControl>("PlatesBody");
         var plate = open.Vm.SavedNamePlates[1];
@@ -103,7 +103,7 @@ public sealed partial class MainWindowTests
     public void A_plate_dragged_over_another_takes_its_place_and_the_order_is_kept()
     {
         using var open = new OpenWindow();
-        open.Window.Height = 1100;
+        open.Window.Height = 1500;
         ChooseTool(open, "TabPlates");
         var names = SavedNames(open);
         var list = PlatesList(open);

@@ -73,6 +73,17 @@
                         <TextBlock Text="{t:T Biblioteca.Sermones.Nuevo}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
+                <Button Name="SermonsQrButton" FontSize="11" Padding="7,4" Margin="4,0,0,0"
+                        Theme="{StaticResource DarkButton}"
+                        AutomationProperties.Name="{t:T Biblioteca.Sermones.QrNombre}"
+                        IsVisible="{Binding IsSermonTab}"
+                        Command="{Binding NewQrAnnouncementCommand}"
+                        ToolTip.Tip="{t:T Biblioteca.Sermones.QrAyuda}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
+                        <TextBlock Text="{t:T Biblioteca.Sermones.Qr}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
                 <Button FontSize="11" Padding="7,4" Margin="4,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding EditSongCommand}"
@@ -210,6 +221,9 @@
                 <Button Content="{t:T Biblioteca.Sermones.NuevoNombre}" Padding="10,6"
                         Theme="{StaticResource DarkButton}" HorizontalAlignment="Stretch"
                         Command="{Binding NewSermonCommand}"/>
+                <Button Content="{t:T Biblioteca.Sermones.VaciaQr}" Padding="10,6" Margin="0,6,0,0"
+                        Theme="{StaticResource DarkButton}" HorizontalAlignment="Stretch"
+                        Command="{Binding NewQrAnnouncementCommand}"/>
             </StackPanel>
             <!-- El buscador no encontró nada -->
             <TextBlock Name="NoMatches" Text="{t:T Biblioteca.SinResultados}" IsHitTestVisible="False"

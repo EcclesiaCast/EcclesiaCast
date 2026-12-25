@@ -18,20 +18,6 @@ internal static class MacPending
         // «/salida» adentro del programa), así que su fila se llama «Multivista (público y
         // escenario)…» y su ayuda no nombra OBS. Sale de acá cuando la transmisión se vea.
         "Multivista (público, escenario y OBS)…",
-
-        // 1.7.0, para la tanda 28y (docs/plan-mac.md): la ventana del anuncio con QR y sus puertas.
-        "Nuevo anuncio con QR…",
-        "Nuevo anuncio con QR",
-        "Nuevo anuncio con QR: un título, un texto corto y un código QR grande",
-        "Anuncio con QR",
-        "➕ QR",
-
-        // 1.7.0: lo que suma la pestaña Placas (el QR, la vista previa y el tamaño de esa placa).
-        "Opcional: uno de tus logos, o una imagen, un GIF o un video corto de la computadora (el video va en bucle y sin sonido). Con QR",
-        "La dirección que abre el código QR (tu Instagram, tu página).",
-        "Vista previa",
-        "Tamaño de la placa",
-        "El tamaño de esta placa sola, sin cambiar su estilo.",
     ];
 
     /// <summary>

@@ -341,6 +341,9 @@ internal sealed class MainWindowSamples : IDisposable
 
     public string Database { get; }
 
+    /// <summary>The window of «Anuncio con QR…»: cancelled unless a test puts its own.</summary>
+    public IQrAnnouncementDialog QrDialog { get; set; } = Nothing.Of<IQrAnnouncementDialog>();
+
     public ISettingsStore Settings { get; }
 
     public ISongRepository Songs { get; }
@@ -445,7 +448,7 @@ internal sealed class MainWindowSamples : IDisposable
             youTubeSession: Nothing.Of<IYouTubeSession>(),
             clipboardText: Nothing.Of<IClipboardText>(),
             platformInfo: platform ?? new AllFeatures(),
-            qrAnnouncement: Nothing.Of<IQrAnnouncementDialog>());
+            qrAnnouncement: QrDialog);
         _vm = vm;
 
         if (_hasSongs)

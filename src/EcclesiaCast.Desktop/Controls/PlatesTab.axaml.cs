@@ -1,10 +1,14 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Desktop.Views;
+using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Controls;
@@ -29,7 +33,46 @@ public sealed partial class PlatesTab : UserControl
             : null);
         DragDrop.AddDragOverHandler(SavedPlatesList, OnDragOver);
         DragDrop.AddDropHandler(SavedPlatesList, OnDrop);
+
+        // The preview is drawn in the shape of the output, like the LIVE.
+        PlatePreview.CanvasSource = OutputCanvas.Main;
+        ShowPreview();
     }
+
+    private IDisposable? _previewed;
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == IsVisibleProperty)
+            ShowPreview();
+    }
+
+    /// <summary>
+    /// The plate being written is drawn only while the tab is up: a video is
+    /// not decoded out of sight (as WPF's trigger).
+    /// </summary>
+    private void ShowPreview()
+    {
+        if (PlatePreview is null)
+            return;
+
+        if (IsVisible)
+        {
+            _previewed ??= PlatePreview.Bind(SlideView.NamePlateProperty,
+                new Binding(nameof(MainViewModel.PreviewNamePlate)));
+            return;
+        }
+
+        _previewed?.Dispose();
+        _previewed = null;
+        PlatePreview.NamePlate = null;
+    }
+
+    /// <summary>✏ and «Editar»: the plate is loaded in the fields, which are at the top.</summary>
+    private void EditPlate_Click(object? sender, RoutedEventArgs e) =>
+        // Afterwards: a menu that closes gives the keyboard back to the row, which scrolls to it.
+        Dispatcher.UIThread.Post(PlatesScroll.ScrollToHome, DispatcherPriority.Background);
 
     /// <summary>A saved plate carried inside the program from one place of the list to another.</summary>
     private static readonly DataFormat<NamePlate> PlateRow =
@@ -48,6 +91,9 @@ public sealed partial class PlatesTab : UserControl
 
         OpenRowMenu?.Close();
         OpenRowMenu = MainWindow.MenuOf(NamePlateMenus.Saved(vm, plate));
+        foreach (var item in OpenRowMenu.Items.OfType<MenuItem>().Where(m => m.Header as string == Textos.Placas_Menu_Editar))
+            // Its command marks the click as handled before we hear of it
+            item.AddHandler(MenuItem.ClickEvent, EditPlate_Click, handledEventsToo: true);
         OpenRowMenu.Placement = PlacementMode.Pointer;
         OpenRowMenu.PlacementTarget = row;
         OpenRowMenu.Open(row);

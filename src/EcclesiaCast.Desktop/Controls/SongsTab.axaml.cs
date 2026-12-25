@@ -23,6 +23,13 @@ public sealed partial class SongsTab : UserControl
     {
         InitializeComponent();
         SongsHeaderRow.SizeChanged += (_, e) => AddWord.IsVisible = e.NewSize.Width >= MainLayout.SongsAddWordWidth;
+        // Changing tab changes the title and the buttons but not the size of the row, and then
+        // it is not arranged again: «➕ QR» pushed 🗑 out of the panel (batch 28y).
+        SongsTitle.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == TextBlock.TextProperty)
+                SongsHeaderRow.InvalidateArrange();
+        };
         // Tunnelling: the row takes the press for itself, and the list takes
         // Enter, before a handler on the way back would see either.
         SongsList.AddHandler(PointerPressedEvent, OnRowPressed, RoutingStrategies.Tunnel);

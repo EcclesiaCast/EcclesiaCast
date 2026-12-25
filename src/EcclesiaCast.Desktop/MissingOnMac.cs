@@ -35,8 +35,6 @@ internal static class MissingOnMac
         ]),
         new(Textos.Falta_Grupo_Nuevo17,
         [
-            new("Qr", Textos.Falta_Qr_Titulo, Textos.Falta_Qr_Detalle),
-            new("Placas", Textos.Falta_Placas_Titulo, Textos.Falta_Placas_Detalle),
             new("Direcciones", Textos.Falta_Direcciones_Titulo, Textos.Falta_Direcciones_Detalle),
             new("Destacar", Textos.Falta_Destacar_Titulo, Textos.Falta_Destacar_Detalle),
             new("Medios", Textos.Falta_Medios_Titulo, Textos.Falta_Medios_Detalle),

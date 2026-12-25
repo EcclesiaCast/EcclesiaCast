@@ -1,0 +1,92 @@
+<!--
+  «Anuncio con QR…» (App/Views/QrAnnouncementWindow.xaml): el título y el texto
+  del anuncio y su código, tomado de los guardados o escrito acá. También cambia
+  sólo el enlace de un QR ya puesto en una diapositiva.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:songs="using:EcclesiaCast.Core.Songs"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
+        x:Class="EcclesiaCast.Desktop.Views.QrAnnouncementWindow"
+        Title="{t:T Qr.Ventana.Titulo}"
+        Width="640" SizeToContent="Height" CanResize="False">
+    <Window.Styles>
+        <Style Selector="TextBox.field">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,12,0,6"/>
+        </Style>
+    </Window.Styles>
+
+    <StackPanel Margin="20">
+        <StackPanel Name="WordsPanel">
+            <TextBlock Text="{t:T Qr.Ventana.CampoTitulo}" Classes="label" Margin="0,0,0,6"/>
+            <TextBox Name="TitleBox" Classes="field" MaxLength="80"
+                     AutomationProperties.Name="{t:T Qr.Ventana.CampoTitulo}"/>
+            <TextBlock Text="{t:T Qr.Ventana.Texto}" Classes="label"/>
+            <TextBox Name="TextField" Classes="field" MaxLength="200" AcceptsReturn="True"
+                     TextWrapping="Wrap" MinLines="2" MaxLines="3"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     AutomationProperties.Name="{t:T Qr.Ventana.TextoNombre}"/>
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,16,190">
+            <StackPanel>
+                <StackPanel Name="SavedPanel">
+                    <TextBlock Text="{t:T Qr.Ventana.Guardados}" Classes="label"/>
+                    <DockPanel>
+                        <Button Name="DeleteButton" DockPanel.Dock="Right" Content="{t:T Qr.Ventana.Borrar}"
+                                Margin="8,0,0,0" Theme="{StaticResource DarkButton}" Padding="12,4"
+                                Click="Delete_Click"
+                                ToolTip.Tip="{t:T Qr.Ventana.BorrarAyuda}"/>
+                        <ComboBox Name="SavedCombo" FontSize="13" HorizontalAlignment="Stretch"
+                                  AutomationProperties.Name="{t:T Qr.Ventana.Guardados}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="songs:SavedQr">
+                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </DockPanel>
+                </StackPanel>
+                <TextBlock Text="{t:T Qr.Ventana.Enlace}" Classes="label"/>
+                <TextBox Name="ContentBox" Classes="field" MaxLength="600"
+                         AutomationProperties.Name="{t:T Qr.Ventana.Enlace}"/>
+                <CheckBox Name="KeepCheck" FontSize="13" Margin="0,12,0,0">
+                    <TextBlock Text="{t:T Qr.Ventana.Guardar}" TextWrapping="Wrap"/>
+                </CheckBox>
+                <StackPanel Name="KeepPanel" IsVisible="False">
+                    <TextBlock Text="{t:T Qr.Ventana.Nombre}" Classes="label"/>
+                    <TextBox Name="NameBox" Classes="field" MaxLength="60"
+                             AutomationProperties.Name="{t:T Qr.Ventana.NombreDelQr}"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Margin="0,12,0,0">
+                <Border Width="190" Height="190" Background="{StaticResource SurfaceAltBrush}" CornerRadius="6">
+                    <Panel Name="CodeHost">
+                        <TextBlock Name="NoCodeText" Text="{t:T Qr.Ventana.AcaSeVe}" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource FaintBrush}"
+                                   TextWrapping="Wrap" TextAlignment="Center" Margin="8"/>
+                    </Panel>
+                </Border>
+                <TextBlock Text="{t:T Qr.Ventana.Probalo}" FontSize="11" TextWrapping="Wrap"
+                           Foreground="{StaticResource FaintBrush}" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Name="ProblemText" FontSize="12" Foreground="#F2A65A" TextWrapping="Wrap"
+                   Margin="0,10,0,0" IsVisible="False"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Name="CancelButton" Content="{t:T Qr.Ventana.Cancelar}" Theme="{StaticResource DarkButton}"
+                    IsCancel="True" Padding="18,9" Click="Cancel_Click"/>
+            <Button Name="AcceptButton" Content="{t:T Qr.Ventana.Aceptar}" Theme="{StaticResource AccentButton}"
+                    IsDefault="True" Padding="18,9" Margin="10,0,0,0" Click="Accept_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

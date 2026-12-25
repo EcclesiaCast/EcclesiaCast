@@ -266,8 +266,7 @@ public static class Composition
         services.AddSingleton<IColorPicker, AvaloniaColorPicker>();
         services.AddSingleton<IBibleFormatHelpDialog, AvaloniaBibleFormatHelpDialog>();
         services.AddSingleton<INamePlateDesigner, AvaloniaNamePlateDesigner>();
-        // Its window is of the 1.7.0 and not made here yet (docs/plan-mac.md).
-        services.AddSingleton(_ => NotOnMacYet.For<IQrAnnouncementDialog>());
+        services.AddSingleton<IQrAnnouncementDialog, AvaloniaQrAnnouncementDialog>();
         // Without a browser with a YouTube account (a Mac), yt-dlp goes without one.
         if (platform.Parts.Web is not null)
             services.AddSingleton<IYouTubeSession, BrowserYouTubeSession>();

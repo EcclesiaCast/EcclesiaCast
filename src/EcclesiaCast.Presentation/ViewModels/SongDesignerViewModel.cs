@@ -186,6 +186,34 @@ public sealed partial class SongDesignerViewModel
         return (InsertSlide(selected, section), format == SermonFormat.Blank);
     }
 
+    /// <summary>
+    /// «Anuncio con QR…» of the menu, with what its window answered: the slide
+    /// after the selected one, dressed with the sermon's design.
+    /// </summary>
+    public int InsertQrAnnouncement(int selected, QrAnnouncementAnswer asked) => InsertSlide(selected,
+        SermonSlides.QrAnnouncement(asked.Title, asked.Text, asked.Content, _theme.TextColor, SermonDesign.Of(_theme)));
+
+    /// <summary>
+    /// What the QR code carries when the chosen box of the slide is one; null
+    /// otherwise. Such a box is not written on the slide: its link is asked in
+    /// a window.
+    /// </summary>
+    public string? QrContent(int slide) =>
+        slide >= 0 && slide < _overrides.Count && _overrides[slide] is { } over
+        && SelectedBox >= 0 && SelectedBox < over.TextBoxes.Count && over.TextBoxes[SelectedBox].Qr
+            ? over.TextBoxes[SelectedBox].Text
+            : null;
+
+    /// <summary>Another link for the chosen QR code (WPF's ChangeQr).</summary>
+    public void ChangeQr(int slide, string content)
+    {
+        if (QrContent(slide) is null)
+            return;
+
+        _touched.Add(slide);
+        _overrides[slide] = ReplaceBox(_overrides[slide]!, SelectedBox, b => b with { Text = content });
+    }
+
     private int InsertSlide(int selected, SongSection section)
     {
         var at = selected < 0 ? _working.Count : selected + 1;

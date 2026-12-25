@@ -91,7 +91,7 @@ public sealed partial class MainWindowTests
     {
         using var open = new OpenWindow();
         // Tall enough for the list under the form.
-        open.Window.Height = 1100;
+        open.Window.Height = 1500;
         ChooseTool(open, "TabPlates");
         var plate = open.Vm.SavedNamePlates[1];
         Assert.False(InTool<TextBlock>(open, "PlatesBody", "NoPlatesText").IsVisible);
@@ -146,7 +146,7 @@ public sealed partial class MainWindowTests
         using var open = new OpenWindow();
         // Tall enough for the stopwatch under the section: at the window's own height the status
         // bar covers it, and the click landed on it or not depending on when the layout settled.
-        open.Window.Height = 1100;
+        open.Window.Height = 1500;
         ChooseTool(open, "TabTimes");
         var clock = InTool<TextBlock>(open, "TimesBody", "SectionClock");
         var toggle = InTool<Button>(open, "TimesBody", "SectionToggleButton");

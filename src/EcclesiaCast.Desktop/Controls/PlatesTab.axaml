@@ -2,14 +2,16 @@
   La pestaña «Placas» (App/MainWindow.xaml, «lower third»): los datos de la
   placa (un renglón cada uno), su estilo y cuánto dura, y las guardadas
   (doble clic para mostrar). Qué hace cada cosa es de MainViewModel; las filas
-  de «Elegir…» son de NamePlateMenus.Image. En la Mac una placa con video
-  todavía no lo muestra en la salida.
+  de «Elegir…» son de NamePlateMenus.Image. Como en WPF, un solo scroll para
+  todo: lo que se escribe, la vista previa y las guardadas. En la Mac una placa
+  con video todavía no lo muestra en la salida.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
              xmlns:core="using:EcclesiaCast.Core.Presentation"
              xmlns:t="using:EcclesiaCast.Desktop.Texts"
+             xmlns:controls="using:EcclesiaCast.Desktop.Controls"
              x:Class="EcclesiaCast.Desktop.Controls.PlatesTab"
              x:DataType="vm:MainViewModel">
     <UserControl.Styles>
@@ -37,14 +39,14 @@
         </Style>
     </UserControl.Styles>
 
-    <DockPanel>
-        <TextBlock DockPanel.Dock="Top"
-                   Theme="{StaticResource LearningHint}"
+    <ScrollViewer Name="PlatesScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel>
+        <TextBlock Theme="{StaticResource LearningHint}"
                    Text="Una tarjeta con el nombre de quien habla o canta. Su estilo dice cómo se ve y dónde sale; queda guardada en la lista para la próxima."
                    FontSize="11" Foreground="{StaticResource FaintBrush}"
                    TextWrapping="Wrap" Margin="12,0,12,8"/>
 
-        <Grid DockPanel.Dock="Top" Margin="12,0,12,0" ColumnDefinitions="Auto,*"
+        <Grid Margin="12,0,12,0" ColumnDefinitions="Auto,*"
               RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
             <TextBlock Text="Nombre" Classes="plate"/>
             <TextBox Name="PlateNameBox" Grid.Column="1" Text="{Binding NamePlateName}"
@@ -79,8 +81,9 @@
                 <Button Name="PlateImageButton" DockPanel.Dock="Right" Content="Elegir…" FontSize="11" Padding="9,3" Margin="4,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Click="ChooseImage_Click"
+                        IsEnabled="{Binding CanUseNamePlateImage}" ToolTip.ShowOnDisabled="True"
                         AutomationProperties.Name="Elegir la imagen de la placa"
-                        ToolTip.Tip="Opcional: uno de tus logos, o una imagen, un GIF o un video corto de la computadora (el video va en bucle y sin sonido)"/>
+                        ToolTip.Tip="{t:T Placas.ElegirImagenAyuda}"/>
                 <Button Name="PlateSideButton" DockPanel.Dock="Right" Classes="sign" Content="{Binding NamePlateImageSideLabel}" FontSize="13" Padding="6,0" Margin="6,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding ToggleNamePlateImageSideCommand}"
@@ -111,8 +114,27 @@
                           ToolTip.Tip="{t:T Placas.EstiloAyuda}"/>
             </DockPanel>
 
-            <TextBlock Grid.Row="4" Text="Dura" Classes="plate below"/>
-            <ComboBox Name="PlateTimeBox" Grid.Row="4" Grid.Column="1" Margin="0,8,0,0" FontSize="12" HorizontalAlignment="Stretch"
+            <!-- Sólo con los diseños que los dibujan (como en WPF, debajo del estilo y arriba de los botones) -->
+            <TextBlock Grid.Row="4" Text="{t:T Placas.Etiqueta}" Classes="plate below"
+                       IsVisible="{Binding NamePlateUsesTag}"/>
+            <TextBox Name="PlateTagBox" Grid.Row="4" Grid.Column="1" Margin="0,8,0,0"
+                     IsVisible="{Binding NamePlateUsesTag}"
+                     Text="{Binding NamePlateTag}"
+                     Padding="8,5" FontSize="12"
+                     AutomationProperties.Name="{t:T Placas.EtiquetaNombre}"
+                     ToolTip.Tip="{t:T Placas.EtiquetaAyuda}"/>
+            <TextBlock Grid.Row="5" Text="{t:T Placas.Enlace}" Classes="plate below"
+                       IsVisible="{Binding NamePlateUsesLink}"/>
+            <TextBox Name="PlateLinkBox" Grid.Row="5" Grid.Column="1" Margin="0,8,0,0"
+                     IsVisible="{Binding NamePlateUsesLink}"
+                     Text="{Binding NamePlateLink}"
+                     Padding="8,5" FontSize="12"
+                     AutomationProperties.Name="{t:T Placas.EnlaceNombre}"
+                     IsEnabled="{Binding CanUseNamePlateLink}" ToolTip.ShowOnDisabled="True"
+                     ToolTip.Tip="{t:T Placas.EnlaceAyuda}"/>
+
+            <TextBlock Grid.Row="6" Text="Dura" Classes="plate below"/>
+            <ComboBox Name="PlateTimeBox" Grid.Row="6" Grid.Column="1" Margin="0,8,0,0" FontSize="12" HorizontalAlignment="Stretch"
                       SelectedIndex="{Binding NamePlateAutoHide, Mode=TwoWay}"
                       AutomationProperties.Name="Cuánto dura la placa"
                       ToolTip.Tip="Cuánto queda la placa en pantalla">
@@ -123,7 +145,7 @@
             </ComboBox>
 
             <!-- Dónde sale esta placa -->
-            <DockPanel Grid.Row="5" Grid.ColumnSpan="2" Margin="0,10,0,0">
+            <DockPanel Grid.Row="7" Grid.ColumnSpan="2" Margin="0,10,0,0">
                 <Button Name="PlateClearButton" DockPanel.Dock="Right" Content="{t:T Placas.Limpiar}" FontSize="11" Padding="9,3" Margin="6,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding ClearNamePlateFieldsCommand}"
@@ -137,7 +159,7 @@
             </DockPanel>
 
             <!-- Mostrar, Guardar y Quitar, anchos y a la par -->
-            <UniformGrid Grid.Row="6" Grid.ColumnSpan="2" Rows="1" Columns="3" Margin="0,10,0,0">
+            <UniformGrid Grid.Row="8" Grid.ColumnSpan="2" Rows="1" Columns="3" Margin="0,10,0,0">
                 <Button Name="PlateShowButton" Content="Mostrar" Command="{Binding ShowNamePlateCommand}" Padding="14,8" Margin="0,0,4,0"
                         Theme="{StaticResource DarkButton}" Classes.lit="{Binding IsNamePlateActive}"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
@@ -152,32 +174,33 @@
                         ToolTip.Tip="Saca la placa de la pantalla"/>
             </UniformGrid>
 
-            <!-- Sólo con los diseños que los dibujan (como en WPF, bajo los botones) -->
-            <TextBlock Grid.Row="7" Text="{t:T Placas.Etiqueta}" Classes="plate below"
-                       IsVisible="{Binding NamePlateUsesTag}"/>
-            <TextBox Name="PlateTagBox" Grid.Row="7" Grid.Column="1" Margin="0,8,0,0"
-                     IsVisible="{Binding NamePlateUsesTag}"
-                     Text="{Binding NamePlateTag}"
-                     Padding="8,5" FontSize="12"
-                     AutomationProperties.Name="{t:T Placas.EtiquetaNombre}"
-                     ToolTip.Tip="{t:T Placas.EtiquetaAyuda}"/>
-            <TextBlock Grid.Row="8" Text="{t:T Placas.Enlace}" Classes="plate below"
-                       IsVisible="{Binding NamePlateUsesLink}"/>
-            <TextBox Name="PlateLinkBox" Grid.Row="8" Grid.Column="1" Margin="0,8,0,0"
-                     IsVisible="{Binding NamePlateUsesLink}"
-                     Text="{Binding NamePlateLink}"
-                     Padding="8,5" FontSize="12"
-                     AutomationProperties.Name="{t:T Placas.EnlaceNombre}"
-                     ToolTip.Tip="{t:T Placas.EnlaceAyuda}"/>
         </Grid>
 
-        <TextBlock Name="EditingPlateText" DockPanel.Dock="Top" Text="{Binding EditingNamePlateLabel}"
+        <TextBlock Name="EditingPlateText" Text="{Binding EditingNamePlateLabel}"
                    IsVisible="{Binding IsEditingNamePlate}"
                    FontSize="11" Foreground="#E8C34A" TextWrapping="Wrap" Margin="12,6,12,0"/>
-        <TextBlock DockPanel.Dock="Top" Text="Guardadas · doble clic para mostrar" Foreground="{StaticResource MutedBrush}"
+        <!-- La placa en la forma de la salida, y el tamaño de ésta sola -->
+        <TextBlock Text="{t:T Placas.VistaPrevia}" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="12,12,12,4"/>
+        <Border Background="#0B0D12" CornerRadius="4" Margin="12,0,12,0"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+            <controls:AspectFitBox AspectRatio="{Binding OutputAspectRatio}" MaxBoxHeight="220" Margin="4">
+                <controls:SlideView Name="PlatePreview"/>
+            </controls:AspectFitBox>
+        </Border>
+        <DockPanel Margin="12,6,12,0">
+            <TextBlock Text="{t:T Placas.Tamano}" Foreground="{StaticResource MutedBrush}" FontSize="11"
+                       VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBlock Name="PlateSizeText" DockPanel.Dock="Right" Text="{Binding NamePlateSize, StringFormat={}{0} %}"
+                       Foreground="White" FontSize="11" Width="40" TextAlignment="Right" VerticalAlignment="Center"/>
+            <Slider Name="PlateSizeSlider" Minimum="50" Maximum="160" TickFrequency="5" IsSnapToTickEnabled="True"
+                    Value="{Binding NamePlateSize}" AutomationProperties.Name="{t:T Placas.TamanoNombre}"
+                    ToolTip.Tip="{t:T Placas.TamanoAyuda}"/>
+        </DockPanel>
+
+        <TextBlock Text="Guardadas · doble clic para mostrar" Foreground="{StaticResource MutedBrush}"
                    FontSize="11" Margin="12,14,12,4"
                    ToolTip.Tip="{t:T Placas.Lista.Ayuda}"/>
-        <CheckBox Name="AllStreamOnlyCheck" DockPanel.Dock="Top" Content="{t:T Placas.Casilla.Todas}" FontSize="12"
+        <CheckBox Name="AllStreamOnlyCheck" Content="{t:T Placas.Casilla.Todas}" FontSize="12"
                   Margin="12,0,12,6" HorizontalAlignment="Left"
                   IsChecked="{Binding AllNamePlatesStreamOnly}"
                   ToolTip.Tip="{t:T Placas.Casilla.TodasAyuda}"/>
@@ -185,7 +208,14 @@
             <ListBox Name="SavedPlatesList" ItemsSource="{Binding SavedNamePlates}" DragDrop.AllowDrop="True"
                      Background="Transparent" BorderThickness="0" Padding="0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Disabled"
                      AutomationProperties.Name="Placas guardadas">
+                <!-- All the rows at once: the one scroll is of the whole tab -->
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="core:NamePlate">
                         <DockPanel>
@@ -199,6 +229,7 @@
                             </Button>
                             <Button DockPanel.Dock="Right" Padding="5,1" Margin="0,0,4,0" Classes="edit"
                                     Theme="{StaticResource DarkButton}"
+                                    Click="EditPlate_Click"
                                     Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).EditSavedNamePlateCommand}"
                                     CommandParameter="{Binding}"
                                     AutomationProperties.Name="{t:T Placas.Lista.EditarNombre}"
@@ -222,5 +253,6 @@
                        Theme="{StaticResource PlaceholderText}"
                        IsVisible="{Binding !SavedNamePlates.Count}"/>
         </Panel>
-    </DockPanel>
+    </StackPanel>
+    </ScrollViewer>
 </UserControl>

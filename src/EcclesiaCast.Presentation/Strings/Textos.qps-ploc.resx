@@ -1379,7 +1379,7 @@
     <value>[Ëñľãçë đëľ çóđïĝõ QŔ ~~~~~~]</value>
   </data>
   <data name="Placas.EnlaceAyuda" xml:space="preserve">
-    <value>[Ľã đïŕëççïóñ qüë ãƀŕë ëľ çóđïĝõ QŔ (ţü Ïñšţãĝŕãm, ţü páĝïñã). Vãçíõ, šïñ çóđïĝõ ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ľã đïŕëççïóñ qüë ãƀŕë ëľ çóđïĝõ QŔ (ţü Ïñšţãĝŕãm, ţü páĝïñã). Vãçíõ, šïñ çóđïĝõ. Çõñ ïmãĝëñ ñõ vã QŔ: šãçãľã çõñ ✕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Placas.DisenarAyuda" xml:space="preserve">
     <value>[Çõľõŕëš, ţãmãñõ đëľ ŕëçüãđŕõ, ľëţŕãš, ľüĝãŕ, ý çómõ ëñţŕã ý çómõ šãľë ~~~~~~~~~~~~~~~~~~~~~]</value>
@@ -3909,18 +3909,6 @@
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>[đëţëñïđã ~~~]</value>
   </data>
-  <data name="Falta.Qr.Titulo" xml:space="preserve">
-    <value>[Ãñüñçïõš çõñ çóđïĝõ QŔ ~~~~~~~]</value>
-  </data>
-  <data name="Falta.Qr.Detalle" xml:space="preserve">
-    <value>[Ţõđãvíã ñõ šë püëđë ãŕmãŕ üñõ ñüëvõ ñï çãmƀïãŕľë ëľ ëñľãçë. Ľõš qüë ýã ĥïçïšţë ëñ Ŵïñđõŵš šë pŕõýëçţãñ ƀïëñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Placas.Titulo" xml:space="preserve">
-    <value>[Pľãçãš çõñ QŔ, vïšţã pŕëvïã ý ţãmãñõ pŕõpïõ ~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>[Ëñ ľã pëšţãñã Pľãçãš ñõ šë ľë püëđë põñëŕ üñ çóđïĝõ QŔ ã üñã pľãçã, ñï vëŕ çómõ qüëđã ãñţëš đë mõšţŕãŕľã, ñï çãmƀïãŕľë ëľ ţãmãñõ ã üñã šõľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.Direcciones.Titulo" xml:space="preserve">
     <value>[Đïŕëççïõñëš pãŕã ÕƁŠ ý ţŕãñšmïšïóñ vëŕţïçãľ ~~~~~~~~~~~~~]</value>
   </data>
@@ -3950,5 +3938,104 @@
   </data>
   <data name="Falta.Forma.Detalle" xml:space="preserve">
     <value>[Çõñ üñã pãñţãľľã qüë ñõ ëš 16:9, ľõš đïšëñãđõŕëš müëšţŕãñ 16:9 ý ãľ pŕõýëçţãŕ ëľ pŕõĝŕãmã ãçõmõđã ľõš çüãđŕõš ã ţü pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Menu.Edicion.NuevoQr" xml:space="preserve">
+    <value>[Ñüëvõ ãñüñçïõ çõñ QŔ… ~~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.Qr" xml:space="preserve">
+    <value>[ QŔ ~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.QrNombre" xml:space="preserve">
+    <value>[Ñüëvõ ãñüñçïõ çõñ QŔ ~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.QrAyuda" xml:space="preserve">
+    <value>[Ñüëvõ ãñüñçïõ çõñ QŔ: üñ ţíţüľõ, üñ ţëẋţõ çõŕţõ ý üñ çóđïĝõ QŔ ĝŕãñđë ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblioteca.Sermones.VaciaQr" xml:space="preserve">
+    <value>[Ãñüñçïõ çõñ QŔ ~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Titulo" xml:space="preserve">
+    <value>[Ãñüñçïõ çõñ QŔ ~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Cambiar" xml:space="preserve">
+    <value>[Çãmƀïãŕ ëľ QŔ ~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.CampoTitulo" xml:space="preserve">
+    <value>[Ţíţüľõ ~~]</value>
+  </data>
+  <data name="Qr.Ventana.TituloInicial" xml:space="preserve">
+    <value>[Ţïëmpõ đë õfŕëñđãš ~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Texto" xml:space="preserve">
+    <value>[Ţëẋţõ çõŕţõ (õpçïõñãľ) ~~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.TextoNombre" xml:space="preserve">
+    <value>[Ţëẋţõ çõŕţõ ~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Guardados" xml:space="preserve">
+    <value>[QŔ ĝüãŕđãđõš ~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Borrar" xml:space="preserve">
+    <value>[Ɓõŕŕãŕ ~~]</value>
+  </data>
+  <data name="Qr.Ventana.BorrarAyuda" xml:space="preserve">
+    <value>[Ɓõŕŕã ëšţë QŔ đë ľã ľïšţã; ľãš đïãpõšïţïvãš qüë ýã ľõ üšãñ ñõ çãmƀïãñ ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Enlace" xml:space="preserve">
+    <value>[Ëñľãçë õ ţëẋţõ đëľ QŔ ~~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Guardar" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ëšţë QŔ pãŕã üšãŕľõ đë ñüëvõ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Nombre" xml:space="preserve">
+    <value>[Ñõmƀŕë (põŕ ëjëmpľõ «QŔ đë õfŕëñđãš») ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.NombreDelQr" xml:space="preserve">
+    <value>[Ñõmƀŕë đëľ QŔ ~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.AcaSeVe" xml:space="preserve">
+    <value>[Ãçá šë vë ëľ QŔ ~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Probalo" xml:space="preserve">
+    <value>[Pŕõƀãľõ çõñ ëľ çëľüľãŕ ãñţëš đëľ çüľţõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Cancelar" xml:space="preserve">
+    <value>[Çãñçëľãŕ ~~~]</value>
+  </data>
+  <data name="Qr.Ventana.Aceptar" xml:space="preserve">
+    <value>[Ãçëpţãŕ ~~~]</value>
+  </data>
+  <data name="Qr.Ventana.SinTitulo" xml:space="preserve">
+    <value>[Ëšçŕïƀí üñ ţíţüľõ. ~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.SinEnlace" xml:space="preserve">
+    <value>[Ëšçŕïƀí ëľ ëñľãçë õ ëľ ţëẋţõ đëľ QŔ, õ ëľëĝí üñõ ĝüãŕđãđõ. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.DemasiadoLargo" xml:space="preserve">
+    <value>[Ëš đëmãšïãđõ ľãŕĝõ pãŕã üñ QŔ. Pŕõƀá çõñ üñ ëñľãçë máš çõŕţõ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.SinNombre" xml:space="preserve">
+    <value>[Põñé üñ ñõmƀŕë pãŕã ĝüãŕđãŕ ëľ QŔ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.BorrarPregunta" xml:space="preserve">
+    <value>[¿Ɓõŕŕõ «{0}» đë ľõš QŔ ĝüãŕđãđõš? ~~~~~~~~~~]</value>
+  </data>
+  <data name="Qr.Ventana.BorrarTitulo" xml:space="preserve">
+    <value>[Ɓõŕŕãŕ QŔ ĝüãŕđãđõ ~~~~~~]</value>
+  </data>
+  <data name="Placas.ElegirImagenAyuda" xml:space="preserve">
+    <value>[Õpçïõñãľ: üñõ đë ţüš ľõĝõš, õ üñã ïmãĝëñ, üñ ĜÏF õ üñ vïđëõ çõŕţõ đë ľã çõmpüţãđõŕã (ëľ vïđëõ vã ëñ ƀüçľë ý šïñ šõñïđõ). Çõñ QŔ ñõ vã ïmãĝëñ: ƀõŕŕá ëľ ëñľãçë ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.VistaPrevia" xml:space="preserve">
+    <value>[Vïšţã pŕëvïã ~~~~]</value>
+  </data>
+  <data name="Placas.Tamano" xml:space="preserve">
+    <value>[Ţãmãñõ ~~]</value>
+  </data>
+  <data name="Placas.TamanoNombre" xml:space="preserve">
+    <value>[Ţãmãñõ đë ľã pľãçã ~~~~~~]</value>
+  </data>
+  <data name="Placas.TamanoAyuda" xml:space="preserve">
+    <value>[Ëľ ţãmãñõ đë ëšţã pľãçã šõľã, šïñ çãmƀïãŕ šü ëšţïľõ. Šë ĝüãŕđã çõñ ëľľã ~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

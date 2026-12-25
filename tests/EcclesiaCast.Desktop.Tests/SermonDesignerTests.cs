@@ -82,21 +82,6 @@ public sealed class SermonDesignerTests
         window.Close();
     }
 
-    /// <summary>1.7.0: the window that asks for the title and the link is of batch 28x; until then nothing is added.</summary>
-    [AvaloniaFact]
-    public void An_announcement_with_a_QR_says_it_is_not_here_yet_and_adds_no_empty_slide()
-    {
-        using var notices = new ProgramTests.RecordingNotices();
-        var (window, vm, _) = Open(select: 0);
-        var before = vm.SlideCount;
-
-        window.SermonFormatRows().Single(r => r.Header == "Anuncio con QR…").Click!();
-
-        Assert.Equal([EcclesiaCast.Desktop.Services.NotOnMacYet.Message], notices.Shown);
-        Assert.Equal(before, vm.SlideCount);
-        window.Close();
-    }
-
     [AvaloniaFact]
     public void The_bullets_mark_every_line_of_the_box()
     {

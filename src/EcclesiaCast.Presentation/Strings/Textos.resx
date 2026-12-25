@@ -1836,7 +1836,7 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
     <comment>Name of that box for VoiceOver.</comment>
   </data>
   <data name="Placas.EnlaceAyuda" xml:space="preserve">
-    <value>La dirección que abre el código QR (tu Instagram, tu página). Vacío, sin código</value>
+    <value>La dirección que abre el código QR (tu Instagram, tu página). Vacío, sin código. Con imagen no va QR: sacala con ✕</value>
     <comment>Help of that box.</comment>
   </data>
   <data name="Placas.DisenarAyuda" xml:space="preserve">
@@ -4626,18 +4626,6 @@ Tocá ⟳ para abrirlo otra vez.</value>
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>detenida</value>
   </data>
-  <data name="Falta.Qr.Titulo" xml:space="preserve">
-    <value>Anuncios con código QR</value>
-  </data>
-  <data name="Falta.Qr.Detalle" xml:space="preserve">
-    <value>Todavía no se puede armar uno nuevo ni cambiarle el enlace. Los que ya hiciste en Windows se proyectan bien.</value>
-  </data>
-  <data name="Falta.Placas.Titulo" xml:space="preserve">
-    <value>Placas con QR, vista previa y tamaño propio</value>
-  </data>
-  <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>En la pestaña Placas no se le puede poner un código QR a una placa, ni ver cómo queda antes de mostrarla, ni cambiarle el tamaño a una sola.</value>
-  </data>
   <data name="Falta.Direcciones.Titulo" xml:space="preserve">
     <value>Direcciones para OBS y transmisión vertical</value>
   </data>
@@ -4667,5 +4655,115 @@ Tocá ⟳ para abrirlo otra vez.</value>
   </data>
   <data name="Falta.Forma.Detalle" xml:space="preserve">
     <value>Con una pantalla que no es 16:9, los diseñadores muestran 16:9 y al proyectar el programa acomoda los cuadros a tu pantalla.</value>
+  </data>
+  <data name="Menu.Edicion.NuevoQr" xml:space="preserve">
+    <value>Nuevo anuncio con QR…</value>
+    <comment>Row of the Edit menu.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.Qr" xml:space="preserve">
+    <value> QR</value>
+    <comment>The word next to the ➕ of the button that makes an announcement with a QR code. Starts with a space.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.QrNombre" xml:space="preserve">
+    <value>Nuevo anuncio con QR</value>
+    <comment>Name of that button for the screen reader.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.QrAyuda" xml:space="preserve">
+    <value>Nuevo anuncio con QR: un título, un texto corto y un código QR grande</value>
+    <comment>Help of that button.</comment>
+  </data>
+  <data name="Biblioteca.Sermones.VaciaQr" xml:space="preserve">
+    <value>Anuncio con QR</value>
+    <comment>Button of the empty list of sermons.</comment>
+  </data>
+  <data name="Qr.Ventana.Titulo" xml:space="preserve">
+    <value>Anuncio con QR</value>
+    <comment>Title of the window.</comment>
+  </data>
+  <data name="Qr.Ventana.Cambiar" xml:space="preserve">
+    <value>Cambiar el QR</value>
+    <comment>Title of the window when only the link of a slide changes.</comment>
+  </data>
+  <data name="Qr.Ventana.CampoTitulo" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Qr.Ventana.TituloInicial" xml:space="preserve">
+    <value>Tiempo de ofrendas</value>
+    <comment>The title the box starts with.</comment>
+  </data>
+  <data name="Qr.Ventana.Texto" xml:space="preserve">
+    <value>Texto corto (opcional)</value>
+  </data>
+  <data name="Qr.Ventana.TextoNombre" xml:space="preserve">
+    <value>Texto corto</value>
+  </data>
+  <data name="Qr.Ventana.Guardados" xml:space="preserve">
+    <value>QR guardados</value>
+  </data>
+  <data name="Qr.Ventana.Borrar" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="Qr.Ventana.BorrarAyuda" xml:space="preserve">
+    <value>Borra este QR de la lista; las diapositivas que ya lo usan no cambian</value>
+  </data>
+  <data name="Qr.Ventana.Enlace" xml:space="preserve">
+    <value>Enlace o texto del QR</value>
+  </data>
+  <data name="Qr.Ventana.Guardar" xml:space="preserve">
+    <value>Guardar este QR para usarlo de nuevo</value>
+  </data>
+  <data name="Qr.Ventana.Nombre" xml:space="preserve">
+    <value>Nombre (por ejemplo «QR de ofrendas»)</value>
+  </data>
+  <data name="Qr.Ventana.NombreDelQr" xml:space="preserve">
+    <value>Nombre del QR</value>
+  </data>
+  <data name="Qr.Ventana.AcaSeVe" xml:space="preserve">
+    <value>Acá se ve el QR</value>
+  </data>
+  <data name="Qr.Ventana.Probalo" xml:space="preserve">
+    <value>Probalo con el celular antes del culto.</value>
+  </data>
+  <data name="Qr.Ventana.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Qr.Ventana.Aceptar" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="Qr.Ventana.SinTitulo" xml:space="preserve">
+    <value>Escribí un título.</value>
+  </data>
+  <data name="Qr.Ventana.SinEnlace" xml:space="preserve">
+    <value>Escribí el enlace o el texto del QR, o elegí uno guardado.</value>
+  </data>
+  <data name="Qr.Ventana.DemasiadoLargo" xml:space="preserve">
+    <value>Es demasiado largo para un QR. Probá con un enlace más corto.</value>
+  </data>
+  <data name="Qr.Ventana.SinNombre" xml:space="preserve">
+    <value>Poné un nombre para guardar el QR.</value>
+  </data>
+  <data name="Qr.Ventana.BorrarPregunta" xml:space="preserve">
+    <value>¿Borro «{0}» de los QR guardados?</value>
+    <comment>{0} is the name of the code.</comment>
+  </data>
+  <data name="Qr.Ventana.BorrarTitulo" xml:space="preserve">
+    <value>Borrar QR guardado</value>
+  </data>
+  <data name="Placas.ElegirImagenAyuda" xml:space="preserve">
+    <value>Opcional: uno de tus logos, o una imagen, un GIF o un video corto de la computadora (el video va en bucle y sin sonido). Con QR no va imagen: borrá el enlace</value>
+    <comment>Help of «Elegir…» of the picture of a plate.</comment>
+  </data>
+  <data name="Placas.VistaPrevia" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="Placas.Tamano" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="Placas.TamanoNombre" xml:space="preserve">
+    <value>Tamaño de la placa</value>
+    <comment>Name of that bar for the screen reader.</comment>
+  </data>
+  <data name="Placas.TamanoAyuda" xml:space="preserve">
+    <value>El tamaño de esta placa sola, sin cambiar su estilo. Se guarda con ella</value>
   </data>
 </root>
