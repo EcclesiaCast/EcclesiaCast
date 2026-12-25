@@ -1838,7 +1838,7 @@
     <value>[Ľãš pľãçãš đë ñõmƀŕë ~~~~~~]</value>
   </data>
   <data name="Transmision.Salida.Capas" xml:space="preserve">
-    <value>[¿Qüëŕéš çãđã çõšã ëñ šü pŕõpïã çãpã đë ľã ţŕãñšmïšïóñ? Ţãmƀïéñ ĥãý üñã đïŕëççïóñ pãŕã çãđã üñã: ľã Ɓïƀľïã, ľãš çãñçïõñëš, ľõš šëŕmõñëš, ľõš ãñüñçïõš (ţëẋţõ ŕápïđõ, ïmáĝëñëš, vïđëõš, ëľ ãvïšõ ãľ pïë ý ľã çüëñţã ŕëĝŕëšïvã) ý ľãš pľãçãš đë ñõmƀŕë. Ãší põđéš mõšţŕãŕ ü õçüľţãŕ çãđã üñã põŕ šëpãŕãđõ ëñ ÕƁŠ. Põñé ľã çãpã đë ľãš pľãçãš ãŕŕïƀã đë ľãš õţŕãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ĥãý üñã đïŕëççïóñ pãŕã çãđã üñã: ľã Ɓïƀľïã, ľãš çãñçïõñëš, ľõš šëŕmõñëš, ľõš ãñüñçïõš (ţëẋţõ ŕápïđõ, ïmáĝëñëš, vïđëõš, ëľ ãvïšõ ãľ pïë ý ľã çüëñţã ŕëĝŕëšïvã) ý ľãš pľãçãš đë ñõmƀŕë. Ãší põđéš mõšţŕãŕ ü õçüľţãŕ çãđã üñã põŕ šëpãŕãđõ ëñ ÕƁŠ. Põñé ľã çãpã đë ľãš pľãçãš ãŕŕïƀã đë ľãš õţŕãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Transmision.Salida.CopiarBiblia" xml:space="preserve">
     <value>[Çõpïãŕ: Ɓïƀľïã ~~~~~]</value>
@@ -1859,7 +1859,7 @@
     <value>[Çõñ ëľ vïđëõ šë õýë ëľ šõñïđõ ëñ ľã ţŕãñšmïšïóñ šóľõ šï ãĝŕëĝáš «&amp;šõñïđõ=1» ãľ fïñãľ: põŕ đëfëçţõ vã šïñ šõñïđõ pãŕã ñõ ŕëpëţïŕ ëľ qüë šãľë põŕ ëľ pŕõýëçţõŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Transmision.Salida.NotaAnuncios" xml:space="preserve">
-    <value>[Ľõš ãñüñçïõš šãľëñ šóľõ šï ţïëñëñ ţïľđãđã šü çãšïľľã «📡»: ëñ ľãš pëšţãñãš Ţëẋţõ ŕápïđõ ý Ãvïšõ ãľ pïë, ëñ «Đóñđë šãľë» đë ľã pëšţãñã Çüëñţã ŕëĝŕëšïvã ý ëñ çãđã pëšţãñã đë mëđïõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ľõš ãñüñçïõš šãľëñ šóľõ šï ţïëñëñ ţïľđãđã šü çãšïľľã «📡»: ëñ ľãš pëšţãñãš Ţëẋţõ ŕápïđõ ý Ãvïšõ ãľ pïë, ëñ «Đóñđë šãľë» đë ľã vëñţãñã đë ľã çüëñţã ŕëĝŕëšïvã ý ëñ çãđã pëšţãñã đë mëđïõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Cuenta.Barra.Controles" xml:space="preserve">
     <value>[Çõñţŕõľëš đë ľã çüëñţã ŕëĝŕëšïvã ~~~~~~~~~~]</value>
@@ -3912,18 +3912,6 @@
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>[đëţëñïđã ~~~]</value>
   </data>
-  <data name="Falta.Direcciones.Titulo" xml:space="preserve">
-    <value>[Đïŕëççïõñëš pãŕã ÕƁŠ ý ţŕãñšmïšïóñ vëŕţïçãľ ~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Direcciones.Detalle" xml:space="preserve">
-    <value>[Ľã vëñţãñã đë ľã ţŕãñšmïšïóñ ñõ müëšţŕã ľãš đïŕëççïõñëš pãŕã üñ ÕƁŠ ëñ õţŕã çõmpüţãđõŕã ñï ľã đë ľã pãñţãľľã çõmpľëţã, ý ñõ đëjã ëľëĝïŕ ëñţŕë ĥõŕïžõñţãľ ý vëŕţïçãľ (16:9 õ 9:16). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Destacar.Titulo" xml:space="preserve">
-    <value>[Đëšţãçãŕ pãľãƀŕãš çõñ õţŕã ľëţŕã ~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Destacar.Detalle" xml:space="preserve">
-    <value>[Ñõ ëšţá ëľ ƀõţóñ «Đëšţãçãŕ» ñï šë püëđë ëľëĝïŕ çõñ qüé ľëţŕã šë đëšţãçãñ. Põñïëñđõ ľãš pãľãƀŕãš ëñţŕë *ãšţëŕïšçõš* ýã šãľëñ đëšţãçãđãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.Medios.Titulo" xml:space="preserve">
     <value>[Ãjüšţëš đë çõľõŕ ý ëñçüãđŕë đë fõţõš ý vïđëõš ~~~~~~~~~~~~~~]</value>
   </data>
@@ -4040,5 +4028,128 @@
   </data>
   <data name="Placas.TamanoAyuda" xml:space="preserve">
     <value>[Ëľ ţãmãñõ đë ëšţã pľãçã šõľã, šïñ çãmƀïãŕ šü ëšţïľõ. Šë ĝüãŕđã çõñ ëľľã ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.Titulo" xml:space="preserve">
+    <value>[Šãľïđã pãŕã ľã ţŕãñšmïšïóñ ~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.ParaLaTransmision" xml:space="preserve">
+    <value>[Pãŕã ľã ţŕãñšmïšïóñ (ÕƁŠ õ vMïẋ) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.Pegar" xml:space="preserve">
+    <value>[Pëĝá ľã đïŕëççïóñ ëñ üñ «Ɓŕõŵšëŕ Šõüŕçë» đë ÕƁŠ õ ëñ üñ «Ŵëƀ Ïñpüţ» đë vMïẋ: šãľë ľã ľëţŕã šõľã, çõñ ëľ fõñđõ ţŕãñšpãŕëñţë, pãŕã põñëŕľã ëñçïmã đë ľã çámãŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.EstaPc" xml:space="preserve">
+    <value>[ÕƁŠ ëñ ëšţã mïšmã PÇ ~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.Copiar" xml:space="preserve">
+    <value>[Çõpïãŕ ~~]</value>
+  </data>
+  <data name="Transmision.Salida.FondoAyuda" xml:space="preserve">
+    <value>[Ãĝŕëĝãľë «&amp;fõñđõ=ñëĝŕõ» ãľ fïñãľ šï ţü pŕõĝŕãmã ñõ mãñëjã ţŕãñšpãŕëñçïã ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.NoCambia" xml:space="preserve">
+    <value>[Ñõ çãmƀïã ãľ ŕëïñïçïãŕ ľã PÇ: šë pëĝã üñã šõľã vëž. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.OtraPc" xml:space="preserve">
+    <value>[ÕƁŠ ëñ õţŕã PÇ đë ľã ŕëđ ~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.LocalhostNoSirve" xml:space="preserve">
+    <value>[Ľã đïŕëççïóñ «ľõçãľĥõšţ» ñõ šïŕvë đëšđë õţŕã PÇ: üšá éšţã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.ProbarIp" xml:space="preserve">
+    <value>[Šï ľã õţŕã PÇ ñõ ëñçüëñţŕã ã éšţã põŕ ëľ ñõmƀŕë, pŕõƀá çõñ ëľ ñúmëŕõ (ÏP). Ëľ ŕõüţëŕ püëđë çãmƀïãŕľõ ãľ ŕëïñïçïãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.Firewall" xml:space="preserve">
+    <value>[Ľã pŕïmëŕã vëž, Ŵïñđõŵš püëđë pŕëĝüñţãŕ šï pëŕmïţíš qüë ËççľëšïãÇãšţ üšë ľã ŕëđ: ãçëpţá pãŕã ŕëđëš pŕïvãđãš. Šï ţü ŕëđ fïĝüŕã çõmõ «púƀľïçã», çãmƀïãľã ã «pŕïvãđã». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.FirewallMac" xml:space="preserve">
+    <value>[Ľã pŕïmëŕã vëž, mãçÕŠ püëđë pŕëĝüñţãŕ šï pëŕmïţíš qüë ËççľëšïãÇãšţ ãçëpţë çõñëẋïõñëš ëñţŕãñţëš: ţõçá «Pëŕmïţïŕ». Šï ñõ pŕëĝüñţó ý ľã õţŕã çõmpüţãđõŕã ñõ ľľëĝã, ŕëvïšá ëľ fïŕëŵãľľ ëñ Ãjüšţëš đëľ Šïšţëmã → Ŕëđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.DondeEsta" xml:space="preserve">
+    <value>[¿Đóñđë ëšţá ëľ ÕƁŠ? (pãŕã ľõ đë ãƀãjõ) ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.EnEstaPc" xml:space="preserve">
+    <value>[Ëñ ëšţã PÇ ~~~]</value>
+  </data>
+  <data name="Transmision.Salida.EnOtraPc" xml:space="preserve">
+    <value>[Ëñ õţŕã PÇ ~~~]</value>
+  </data>
+  <data name="Transmision.Salida.EnOtraPcIp" xml:space="preserve">
+    <value>[Ëñ õţŕã PÇ (çõñ ëľ ñúmëŕõ ÏP) ~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.Pantalla" xml:space="preserve">
+    <value>[Ľã pãñţãľľã çõmpľëţã ~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.PantallaDetalle" xml:space="preserve">
+    <value>[Ľõ mïšmõ qüë vë ľã çõñĝŕëĝãçïóñ, çõñ ëľ fõñđõ, ëľ đïšëñõ ý ľãš pľãçãš; ñõ ľľëvã ţŕãñšpãŕëñçïã, ãší qüë vã šõľã, šïñ ľã çámãŕã đëţŕáš. Ľõš vïđëõš đë fõñđõ šë vëñ mëñõš fľüïđõš ý šïñ šõñïđõ, ÝõüŢüƀë šãľë ëñ ñëĝŕõ, ý çõñ ľã šãľïđã ãpãĝãđã (õ «šóľõ ľã ţŕãñšmïšïóñ») ñõ ĥãý ñãđã qüë mõšţŕãŕ. Ţŕãƀãjã máš ľã PÇ mïëñţŕãš ÕƁŠ ľã mïŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.CapasTitulo" xml:space="preserve">
+    <value>[Çãđã çõšã ëñ šü pŕõpïã çãpã ~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.FormaTitulo" xml:space="preserve">
+    <value>[Fõŕmã đë ľã ţŕãñšmïšïóñ ~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.FormaDetalle" xml:space="preserve">
+    <value>[Ëš ãpãŕţë đë ľãš pãñţãľľãš: üñã pãñţãľľã ĽËĐ đë õţŕã fõŕmã ñõ çãmƀïã ľã ţŕãñšmïšïóñ, ý üñã ţŕãñšmïšïóñ vëŕţïçãľ ñõ çãmƀïã ľõ qüë vë ľã çõñĝŕëĝãçïóñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.Horizontal" xml:space="preserve">
+    <value>[Ĥõŕïžõñţãľ 16:9 (ÝõüŢüƀë, Fãçëƀõõķ, üñã pãñţãľľã çõmúñ) ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.Vertical" xml:space="preserve">
+    <value>[Vëŕţïçãľ 9:16 (Ïñšţãĝŕãm, ŢïķŢõķ, ëľ çëľüľãŕ pãŕãđõ) ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.ObsHorizontal" xml:space="preserve">
+    <value>[Ëñ ÕƁŠ: Füëñţëš → ➕ → Ñãvëĝãđõŕ, pëĝá ľã đïŕëççïóñ, ãñçĥõ 1920 ý ãľţõ 1080, ý põñé ëšã füëñţë ãŕŕïƀã đë ľã çámãŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.ObsVertical" xml:space="preserve">
+    <value>[Ëñ ÕƁŠ: Füëñţëš → ➕ → Ñãvëĝãđõŕ, pëĝá ľã đïŕëççïóñ, ãñçĥõ 1080 ý ãľţõ 1920, ý põñé ëšã füëñţë ãŕŕïƀã đë ľã çámãŕã. Ľã ëšçëñã (Ãjüšţëš → Vïđëõ) ţãmƀïéñ vã ëñ 1080×1920. Šï ľã füëñţë qüëđã ëñ 1920×1080, ľã ľëţŕã šãľë ëñ üñã fŕãñjã vëŕţïçãľ ëñ ëľ mëđïõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.CambiarPin" xml:space="preserve">
+    <value>[Çãmƀïãŕ ëľ PÏÑ đë ÕƁŠ ~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.CambiarPinAyuda" xml:space="preserve">
+    <value>[Ëš đïšţïñţõ đëľ PÏÑ đëľ çëľüľãŕ: šóľõ ãƀŕë ëšţãš páĝïñãš đë šãľïđã ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.EditarEstilos" xml:space="preserve">
+    <value>[Ëđïţãŕ ľõš ëšţïľõš… ~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.Listo" xml:space="preserve">
+    <value>[Ľïšţõ ~~]</value>
+  </data>
+  <data name="Destacar.Boton" xml:space="preserve">
+    <value>[Đëšţãçãŕ ~~~]</value>
+  </data>
+  <data name="Destacar.BotonAyuda" xml:space="preserve">
+    <value>[Põñë ľãš pãľãƀŕãš ëľëĝïđãš ëñţŕë ãšţëŕïšçõš, pãŕã pŕõýëçţãŕľãš çõñ ľã šëĝüñđã ľëţŕã đëľ ţëmã (Çţŕľ+Ɓ). Šï ýã ëšţãƀãñ, ľõš šãçã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Destacar.AyudaLetra" xml:space="preserve">
+    <value>[Çãđã páŕŕãfõ ëš üñã đïãpõšïţïvã: šëpãŕá ľãš đïãpõšïţïvãš çõñ üñã ľíñëã ëñ ƀľãñçõ. Pãŕã mãŕçãŕ ëľ çõŕõ ý ľãš ëšţŕõfãš, põñé ëľ çüŕšõŕ ëñ ëľ páŕŕãfõ ý ţõçá üñ ƀõţóñ: ãĝŕëĝã ãŕŕïƀã üñã ľíñëã çõmõ [Çõŕõ] õ [Ëšţŕõfã 1], qüë ñõ šë pŕõýëçţã ý ľë põñë ñõmƀŕë ã ľõš páŕŕãfõš qüë šïĝüëñ. Ľãš pãľãƀŕãš ëñţŕë ãšţëŕïšçõš, çõmõ Çŕïšţõ *vïvë* ëñ mí, šë pŕõýëçţãñ çõñ ľã ľëţŕã pãŕã đëšţãçãŕ đëľ ţëmã (šïñ ľõš ãšţëŕïšçõš): ëľëĝïľãš ý ţõçá Đëšţãçãŕ õ Çţŕľ+Ɓ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Destacar.Letra" xml:space="preserve">
+    <value>[Ľëţŕã pãŕã đëšţãçãŕ ~~~~~~]</value>
+  </data>
+  <data name="Destacar.LetraAyuda" xml:space="preserve">
+    <value>[Ľã šëĝüñđã ľëţŕã, pãŕã ľãš pãľãƀŕãš qüë ëñ ľã çãñçïóñ ëšţáñ ëñţŕë ãšţëŕïšçõš. Vãçíõ: ľã mïšmã ľëţŕã, máš ĝŕüëšã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Destacar.ElegirColor" xml:space="preserve">
+    <value>[Ëľëĝïŕ ëľ çõľõŕ đë ľãš pãľãƀŕãš đëšţãçãđãš ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Destacar.MismoColor" xml:space="preserve">
+    <value>[Mïšmõ çõľõŕ ~~~~]</value>
+  </data>
+  <data name="Destacar.MismoColorAyuda" xml:space="preserve">
+    <value>[Ľãš pãľãƀŕãš đëšţãçãđãš vãñ đëľ mïšmõ çõľõŕ qüë ëľ ŕëšţõ ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Destacar.ColorAyuda" xml:space="preserve">
+    <value>[Ëľ çõľõŕ đë ľãš pãľãƀŕãš đëšţãçãđãš. Vãçíõ: ëľ mïšmõ qüë ëľ ŕëšţõ ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Destacar.ColorNombre" xml:space="preserve">
+    <value>[Çõľõŕ đë ľãš pãľãƀŕãš đëšţãçãđãš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Destacar.TemaNota" xml:space="preserve">
+    <value>[Pãŕã ľãš pãľãƀŕãš qüë ëñ ľã çãñçïóñ ëšçŕïƀíš ëñţŕë ãšţëŕïšçõš: Çŕïšţõ *vïvë* ëñ mí. Ëñ ëľ ëđïţõŕ đë ľã çãñçïóñ, ëľëĝí ľãš pãľãƀŕãš ý ţõçá Çţŕľ+Ɓ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Destacar.DiapositivaAyuda" xml:space="preserve">
+    <value>[Ľã šëĝüñđã ľëţŕã đë ëšţã đïãpõšïţïvã, pãŕã ľãš pãľãƀŕãš ëñţŕë ãšţëŕïšçõš. Vãçíõ: ľã đëľ ţëmã ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

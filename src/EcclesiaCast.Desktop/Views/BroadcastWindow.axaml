@@ -5,95 +5,190 @@
         x:Class="EcclesiaCast.Desktop.Views.BroadcastWindow"
         x:DataType="vm:BroadcastPagesViewModel"
         Title="Salida para OBS o vMix"
-        Width="480" SizeToContent="Height" CanResize="False" ShowInTaskbar="False">
+        Width="940" SizeToContent="Height" CanResize="False" ShowInTaskbar="False">
     <Window.Styles>
-        <Style Selector="Run.sign">
-            <Setter Property="FontFamily" Value="Segoe UI Symbol, Apple Symbols"/>
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="14,10"/>
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource FaintBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.said">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentSoftBrush}"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+        <!-- Una dirección para copiar, con su botón al lado -->
+        <Style Selector="TextBox.address">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.copy">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+        </Style>
+        <Style Selector="Button.layer">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+        </Style>
+        <Style Selector="CheckBox, RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
         </Style>
     </Window.Styles>
-    <StackPanel Margin="22">
-        <TextBlock Text="Salida para la transmisión"
-                   FontSize="17" FontWeight="SemiBold" Foreground="White"/>
+    <!-- Con la pantalla chica (una notebook al 150 %) se desplaza en vez de cortarse -->
+    <ScrollViewer Name="Scroller" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="22">
+            <TextBlock Text="{t:T Transmision.Salida.Titulo}" FontSize="17" FontWeight="SemiBold" Foreground="White"/>
 
-        <Border Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
-                CornerRadius="6" Padding="14,10" Margin="0,14,0,0">
-            <StackPanel>
-                <TextBlock Text="Para la transmisión (OBS o vMix)"
-                           FontSize="12" FontWeight="SemiBold" Foreground="White"/>
-                <TextBlock Text="Pegá esta dirección en un «Browser Source» de OBS o en un «Web Input» de vMix: sale la letra sola, con el fondo transparente, para ponerla encima de la cámara."
-                           FontSize="11" Foreground="{StaticResource FaintBrush}"
-                           TextWrapping="Wrap" Margin="0,4,0,6"/>
-                <TextBox Name="BroadcastBox" IsReadOnly="True" Text="{Binding BroadcastAddress, Mode=OneWay}"
-                         FontSize="12" Padding="8,6" TextWrapping="Wrap"
-                         ToolTip.Tip="Agregale «&amp;fondo=negro» al final si tu programa no maneja transparencia"/>
-                <Button Name="CopyButton" Content="Copiar la dirección" Theme="{StaticResource DarkButton}"
-                        FontSize="11" Padding="10,4" Margin="0,8,0,0"
-                        HorizontalAlignment="Left" Click="CopyBroadcast_Click"/>
-                <TextBlock Text="{Binding StableNote}" FontSize="11" Foreground="{StaticResource FaintBrush}"
-                           TextWrapping="Wrap" Margin="0,8,0,0"/>
+            <Grid Margin="0,14,0,0" ColumnDefinitions="*,10,*">
+                <Border Grid.Column="0" Classes="card" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Classes="title" Text="{t:T Transmision.Salida.ParaLaTransmision}"/>
+                        <TextBlock Classes="hint" Margin="0,4,0,6" Text="{t:T Transmision.Salida.Pegar}"/>
+                        <TextBlock Classes="title" Margin="0,4,0,4" Text="{t:T Transmision.Salida.EstaPc}"/>
+                        <DockPanel>
+                            <Button Name="CopyButton" Classes="copy" DockPanel.Dock="Right" Content="{t:T Transmision.Salida.Copiar}"
+                                    Tag="BroadcastBox" Theme="{StaticResource DarkButton}" Click="CopyAddress_Click"/>
+                            <TextBox Name="BroadcastBox" Classes="address" ToolTip.Tip="{t:T Transmision.Salida.FondoAyuda}"/>
+                        </DockPanel>
+                        <TextBlock Classes="hint" Margin="0,4,0,0" Text="{t:T Transmision.Salida.NoCambia}"/>
 
-                <TextBlock Text="{t:T Transmision.Salida.QueSale}"
-                           FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,12,0,0"/>
-                <TextBlock Text="{t:T Transmision.Salida.QueSaleDetalle}"
-                           FontSize="11" Foreground="{StaticResource FaintBrush}"
-                           TextWrapping="Wrap" Margin="0,4,0,4"/>
-                <WrapPanel Name="GeneralPanel">
-                    <CheckBox Content="{t:T Transmision.Salida.Biblia}" Tag="Bible" Margin="0,4,14,0" FontSize="12" Click="General_Click"/>
-                    <CheckBox Content="{t:T Transmision.Salida.Canciones}" Tag="Songs" Margin="0,4,14,0" FontSize="12" Click="General_Click"/>
-                    <CheckBox Content="{t:T Transmision.Salida.Sermones}" Tag="Sermons" Margin="0,4,14,0" FontSize="12" Click="General_Click"/>
-                    <CheckBox Content="{t:T Transmision.Salida.Anuncios}" Tag="Announcements" Margin="0,4,14,0" FontSize="12" Click="General_Click"
-                              ToolTip.Tip="{t:T Transmision.Salida.AnunciosAyuda}"/>
-                    <CheckBox Content="{t:T Transmision.Salida.Placas}" Tag="Plates" Margin="0,4,14,0" FontSize="12" Click="General_Click"
-                              ToolTip.Tip="{t:T Transmision.Salida.PlacasAyuda}"/>
-                </WrapPanel>
+                        <Border BorderBrush="{StaticResource AccentSoftBrush}" BorderThickness="1"
+                                CornerRadius="6" Padding="10,8" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock Classes="title" Margin="0,0,0,4" Text="{t:T Transmision.Salida.OtraPc}"/>
+                                <TextBlock Classes="hint" Margin="0,0,0,4" Text="{t:T Transmision.Salida.LocalhostNoSirve}"/>
+                                <DockPanel>
+                                    <Button Name="CopyNameButton" Classes="copy" DockPanel.Dock="Right" Content="{t:T Transmision.Salida.Copiar}"
+                                            Tag="NameBox" Theme="{StaticResource DarkButton}" Click="CopyAddress_Click"/>
+                                    <TextBox Name="NameBox" Classes="address" ToolTip.Tip="{t:T Transmision.Salida.FondoAyuda}"/>
+                                </DockPanel>
+                                <StackPanel Name="IpPanel">
+                                    <TextBlock Classes="hint" Margin="0,8,0,4" Text="{t:T Transmision.Salida.ProbarIp}"/>
+                                    <DockPanel>
+                                        <Button Name="CopyIpButton" Classes="copy" DockPanel.Dock="Right" Content="{t:T Transmision.Salida.Copiar}"
+                                                Tag="IpBox" Theme="{StaticResource DarkButton}" Click="CopyAddress_Click"/>
+                                        <TextBox Name="IpBox" Classes="address" ToolTip.Tip="{t:T Transmision.Salida.FondoAyuda}"/>
+                                    </DockPanel>
+                                </StackPanel>
+                                <TextBlock Name="FirewallNote" Classes="hint" Margin="0,8,0,0" Text="{Binding FirewallNote}"/>
+                                <TextBlock Name="AddressCopied" Classes="said"/>
+                            </StackPanel>
+                        </Border>
 
-                <TextBlock Text="{t:T Transmision.Salida.Capas}"
-                           FontSize="11" Foreground="{StaticResource FaintBrush}"
-                           TextWrapping="Wrap" Margin="0,12,0,6"/>
-                <WrapPanel>
-                    <Button Name="CopyBibleButton" Content="{t:T Transmision.Salida.CopiarBiblia}" Tag="Bible" Theme="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
-                    <Button Content="{t:T Transmision.Salida.CopiarCanciones}" Tag="Songs" Theme="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
-                    <Button Content="{t:T Transmision.Salida.CopiarSermones}" Tag="Sermons" Theme="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
-                    <Button Content="{t:T Transmision.Salida.CopiarAnuncios}" Tag="Announcements" Theme="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"
-                            ToolTip.Tip="{t:T Transmision.Salida.SonidoAyuda}"/>
-                    <Button Content="{t:T Transmision.Salida.CopiarPlacas}" Tag="Plates" Theme="{StaticResource DarkButton}"
-                            FontSize="11" Padding="10,4" Margin="0,0,6,6" Click="CopyChannel_Click"/>
-                </WrapPanel>
-                <TextBlock Text="{t:T Transmision.Salida.NotaAnuncios}"
-                           FontSize="11" Foreground="White"
-                           TextWrapping="Wrap" Margin="0,6,0,0"/>
-                <TextBlock Name="ChannelCopied" Text="{Binding CopiedMessage}" FontSize="11"
-                           Foreground="{StaticResource AccentSoftBrush}" Margin="0,6,0,0"/>
-            </StackPanel>
-        </Border>
+                        <TextBlock Classes="title" Margin="0,12,0,0" Text="{t:T Transmision.Salida.QueSale}"/>
+                        <TextBlock Classes="hint" Margin="0,4,0,4" Text="{t:T Transmision.Salida.QueSaleDetalle}"/>
+                        <WrapPanel Name="GeneralPanel">
+                            <CheckBox Content="{t:T Transmision.Salida.Biblia}" Tag="Bible" Margin="0,4,14,0" Click="General_Click"/>
+                            <CheckBox Content="{t:T Transmision.Salida.Canciones}" Tag="Songs" Margin="0,4,14,0" Click="General_Click"/>
+                            <CheckBox Content="{t:T Transmision.Salida.Sermones}" Tag="Sermons" Margin="0,4,14,0" Click="General_Click"/>
+                            <CheckBox Content="{t:T Transmision.Salida.Anuncios}" Tag="Announcements" Margin="0,4,14,0" Click="General_Click"
+                                      ToolTip.Tip="{t:T Transmision.Salida.AnunciosAyuda}"/>
+                            <CheckBox Content="{t:T Transmision.Salida.Placas}" Tag="Plates" Margin="0,4,14,0" Click="General_Click"
+                                      ToolTip.Tip="{t:T Transmision.Salida.PlacasAyuda}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
 
-        <Button Name="ChangeObsPinButton" Content="Cambiar el PIN de OBS" Theme="{StaticResource DarkButton}"
-                FontSize="11" Padding="10,4" Margin="0,10,0,0" HorizontalAlignment="Left"
-                Click="ChangeObsPin_Click"
-                ToolTip.Tip="Es distinto del PIN del celular: sólo abre estas páginas de salida"/>
+                <StackPanel Grid.Column="2">
+                    <Border Classes="card">
+                        <StackPanel>
+                            <TextBlock Classes="title" Margin="0,0,0,4" Text="{t:T Transmision.Salida.DondeEsta}"/>
+                            <WrapPanel>
+                                <RadioButton Name="ThisPcTarget" GroupName="StreamTarget" Content="{t:T Transmision.Salida.EnEstaPc}"
+                                             IsChecked="True" Margin="0,2,14,0" Click="Target_Click"/>
+                                <RadioButton Name="NameTarget" GroupName="StreamTarget" Content="{t:T Transmision.Salida.EnOtraPc}"
+                                             Margin="0,2,14,0" Click="Target_Click"/>
+                                <RadioButton Name="IpTarget" GroupName="StreamTarget" Content="{t:T Transmision.Salida.EnOtraPcIp}"
+                                             Margin="0,2,0,0" Click="Target_Click"/>
+                            </WrapPanel>
+                            <TextBlock Classes="title" Margin="0,12,0,0" Text="{t:T Transmision.Salida.Pantalla}"/>
+                            <TextBlock Classes="hint" Margin="0,4,0,6" Text="{t:T Transmision.Salida.PantallaDetalle}"/>
+                            <DockPanel>
+                                <Button Name="CopyScreenButton" Classes="copy" DockPanel.Dock="Right" Content="{t:T Transmision.Salida.Copiar}"
+                                        Tag="ScreenBox" Theme="{StaticResource DarkButton}" Click="CopyAddress_Click"/>
+                                <TextBox Name="ScreenBox" Classes="address"/>
+                            </DockPanel>
+                            <TextBlock Name="ScreenCopied" Classes="said"/>
+                        </StackPanel>
+                    </Border>
 
-        <TextBlock Text="{t:T Transmision.Salida.UsaSuEstilo}"
-                   FontSize="11" Foreground="{StaticResource MutedBrush}"
-                   TextWrapping="Wrap" Margin="0,14,0,0"/>
-        <Button Name="EditStylesButton" Theme="{StaticResource DarkButton}"
-                FontSize="12" Padding="12,6" Margin="0,8,0,0"
-                HorizontalAlignment="Left" Click="EditStyles_Click">
-            <StackPanel Orientation="Horizontal">
-                <PathIcon Data="{StaticResource PaletteSign}" Width="12" Height="12" VerticalAlignment="Center"/>
-                <TextBlock Text="Editar los estilos…" Margin="4,0,0,0"/>
-            </StackPanel>
-        </Button>
+                    <Border Classes="card" Margin="0,10,0,0">
+                        <StackPanel>
+                            <TextBlock Classes="title" Text="{t:T Transmision.Salida.CapasTitulo}"/>
+                            <TextBlock Classes="hint" Margin="0,12,0,6" Text="{t:T Transmision.Salida.Capas}"/>
+                            <WrapPanel>
+                                <Button Name="CopyBibleButton" Classes="layer" Content="{t:T Transmision.Salida.CopiarBiblia}" Tag="Bible"
+                                        Theme="{StaticResource DarkButton}" Click="CopyChannel_Click"/>
+                                <Button Classes="layer" Content="{t:T Transmision.Salida.CopiarCanciones}" Tag="Songs"
+                                        Theme="{StaticResource DarkButton}" Click="CopyChannel_Click"/>
+                                <Button Classes="layer" Content="{t:T Transmision.Salida.CopiarSermones}" Tag="Sermons"
+                                        Theme="{StaticResource DarkButton}" Click="CopyChannel_Click"/>
+                                <Button Classes="layer" Content="{t:T Transmision.Salida.CopiarAnuncios}" Tag="Announcements"
+                                        Theme="{StaticResource DarkButton}" Click="CopyChannel_Click"
+                                        ToolTip.Tip="{t:T Transmision.Salida.SonidoAyuda}"/>
+                                <Button Classes="layer" Content="{t:T Transmision.Salida.CopiarPlacas}" Tag="Plates"
+                                        Theme="{StaticResource DarkButton}" Click="CopyChannel_Click"/>
+                            </WrapPanel>
+                            <TextBlock FontSize="11" Foreground="White" Margin="0,6,0,0" Text="{t:T Transmision.Salida.NotaAnuncios}"/>
+                            <TextBlock Name="ChannelCopied" Classes="said" Text="{Binding CopiedMessage}"/>
+                        </StackPanel>
+                    </Border>
 
-        <TextBlock FontSize="11" Foreground="{StaticResource FaintBrush}"
-                   TextWrapping="Wrap" Margin="0,14,0,0"><Run Text="En OBS: Fuentes → "/><Run Classes="sign" Text="➕"/><Run Text=" → Navegador, pegá la dirección, ancho 1920 y alto 1080, y poné esa fuente arriba de la cámara."/></TextBlock>
+                    <!-- La forma de la transmisión: aparte de las pantallas -->
+                    <Border Classes="card" Margin="0,10,0,0">
+                        <StackPanel>
+                            <TextBlock Classes="title" Text="{t:T Transmision.Salida.FormaTitulo}"/>
+                            <TextBlock Classes="hint" Margin="0,4,0,6" Text="{t:T Transmision.Salida.FormaDetalle}"/>
+                            <RadioButton Name="HorizontalShape" GroupName="BroadcastShape" Margin="0,2,0,0" Click="Shape_Click"
+                                         Content="{t:T Transmision.Salida.Horizontal}"/>
+                            <RadioButton Name="VerticalShape" GroupName="BroadcastShape" Margin="0,6,0,0" Click="Shape_Click"
+                                         Content="{t:T Transmision.Salida.Vertical}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
 
-        <Button Name="DoneButton" HorizontalAlignment="Right" Content="Listo"
-                Theme="{StaticResource AccentButton}" Padding="24,8" Margin="0,18,0,0"
-                IsDefault="True" IsCancel="True" Click="Done_Click"/>
-    </StackPanel>
+            <Button Name="ChangeObsPinButton" Content="{t:T Transmision.Salida.CambiarPin}" Theme="{StaticResource DarkButton}"
+                    FontSize="11" Padding="10,4" Margin="0,10,0,0" HorizontalAlignment="Left"
+                    Click="ChangeObsPin_Click" ToolTip.Tip="{t:T Transmision.Salida.CambiarPinAyuda}"/>
+
+            <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,14,0,0"
+                       Text="{t:T Transmision.Salida.UsaSuEstilo}"/>
+            <Button Name="EditStylesButton" Theme="{StaticResource DarkButton}" FontSize="12" Padding="12,6" Margin="0,8,0,0"
+                    HorizontalAlignment="Left" Click="EditStyles_Click">
+                <StackPanel Orientation="Horizontal">
+                    <PathIcon Data="{StaticResource PaletteSign}" Width="12" Height="12" VerticalAlignment="Center"/>
+                    <TextBlock Text="{t:T Transmision.Salida.EditarEstilos}" Margin="4,0,0,0" TextWrapping="NoWrap"/>
+                </StackPanel>
+            </Button>
+
+            <TextBlock Name="ObsSizeText" Classes="hint" Margin="0,14,0,0"
+                       FontFamily="Segoe UI, Segoe UI Symbol, Apple Symbols"/>
+
+            <Button Name="DoneButton" HorizontalAlignment="Right" Content="{t:T Transmision.Salida.Listo}"
+                    Theme="{StaticResource AccentButton}" Padding="24,8" Margin="0,18,0,0"
+                    IsDefault="True" IsCancel="True" Click="Done_Click"/>
+        </StackPanel>
+    </ScrollViewer>
 </Window>

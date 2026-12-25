@@ -2373,7 +2373,7 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
     <value>Las placas de nombre</value>
   </data>
   <data name="Transmision.Salida.Capas" xml:space="preserve">
-    <value>¿Querés cada cosa en su propia capa de la transmisión? También hay una dirección para cada una: la Biblia, las canciones, los sermones, los anuncios (texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva) y las placas de nombre. Así podés mostrar u ocultar cada una por separado en OBS. Poné la capa de las placas arriba de las otras.</value>
+    <value>Hay una dirección para cada una: la Biblia, las canciones, los sermones, los anuncios (texto rápido, imágenes, videos, el aviso al pie y la cuenta regresiva) y las placas de nombre. Así podés mostrar u ocultar cada una por separado en OBS. Poné la capa de las placas arriba de las otras.</value>
   </data>
   <data name="Transmision.Salida.CopiarBiblia" xml:space="preserve">
     <value>Copiar: Biblia</value>
@@ -2394,7 +2394,7 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
     <value>Con el video se oye el sonido en la transmisión sólo si agregás «&amp;sonido=1» al final: por defecto va sin sonido para no repetir el que sale por el proyector.</value>
   </data>
   <data name="Transmision.Salida.NotaAnuncios" xml:space="preserve">
-    <value>Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie, en «Dónde sale» de la pestaña Cuenta regresiva y en cada pestaña de medios.</value>
+    <value>Los anuncios salen sólo si tienen tildada su casilla «📡»: en las pestañas Texto rápido y Aviso al pie, en «Dónde sale» de la ventana de la cuenta regresiva y en cada pestaña de medios.</value>
   </data>
   <data name="Cuenta.Barra.Controles" xml:space="preserve">
     <value>Controles de la cuenta regresiva</value>
@@ -4630,18 +4630,6 @@ Tocá ⟳ para abrirlo otra vez.</value>
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>detenida</value>
   </data>
-  <data name="Falta.Direcciones.Titulo" xml:space="preserve">
-    <value>Direcciones para OBS y transmisión vertical</value>
-  </data>
-  <data name="Falta.Direcciones.Detalle" xml:space="preserve">
-    <value>La ventana de la transmisión no muestra las direcciones para un OBS en otra computadora ni la de la pantalla completa, y no deja elegir entre horizontal y vertical (16:9 o 9:16).</value>
-  </data>
-  <data name="Falta.Destacar.Titulo" xml:space="preserve">
-    <value>Destacar palabras con otra letra</value>
-  </data>
-  <data name="Falta.Destacar.Detalle" xml:space="preserve">
-    <value>No está el botón «Destacar» ni se puede elegir con qué letra se destacan. Poniendo las palabras entre *asteriscos* ya salen destacadas.</value>
-  </data>
   <data name="Falta.Medios.Titulo" xml:space="preserve">
     <value>Ajustes de color y encuadre de fotos y videos</value>
   </data>
@@ -4769,5 +4757,128 @@ Tocá ⟳ para abrirlo otra vez.</value>
   </data>
   <data name="Placas.TamanoAyuda" xml:space="preserve">
     <value>El tamaño de esta placa sola, sin cambiar su estilo. Se guarda con ella</value>
+  </data>
+  <data name="Transmision.Salida.Titulo" xml:space="preserve">
+    <value>Salida para la transmisión</value>
+  </data>
+  <data name="Transmision.Salida.ParaLaTransmision" xml:space="preserve">
+    <value>Para la transmisión (OBS o vMix)</value>
+  </data>
+  <data name="Transmision.Salida.Pegar" xml:space="preserve">
+    <value>Pegá la dirección en un «Browser Source» de OBS o en un «Web Input» de vMix: sale la letra sola, con el fondo transparente, para ponerla encima de la cámara.</value>
+  </data>
+  <data name="Transmision.Salida.EstaPc" xml:space="preserve">
+    <value>OBS en esta misma PC</value>
+  </data>
+  <data name="Transmision.Salida.Copiar" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Transmision.Salida.FondoAyuda" xml:space="preserve">
+    <value>Agregale «&amp;fondo=negro» al final si tu programa no maneja transparencia</value>
+  </data>
+  <data name="Transmision.Salida.NoCambia" xml:space="preserve">
+    <value>No cambia al reiniciar la PC: se pega una sola vez.</value>
+  </data>
+  <data name="Transmision.Salida.OtraPc" xml:space="preserve">
+    <value>OBS en otra PC de la red</value>
+  </data>
+  <data name="Transmision.Salida.LocalhostNoSirve" xml:space="preserve">
+    <value>La dirección «localhost» no sirve desde otra PC: usá ésta.</value>
+  </data>
+  <data name="Transmision.Salida.ProbarIp" xml:space="preserve">
+    <value>Si la otra PC no encuentra a ésta por el nombre, probá con el número (IP). El router puede cambiarlo al reiniciar.</value>
+  </data>
+  <data name="Transmision.Salida.Firewall" xml:space="preserve">
+    <value>La primera vez, Windows puede preguntar si permitís que EcclesiaCast use la red: aceptá para redes privadas. Si tu red figura como «pública», cambiala a «privada».</value>
+  </data>
+  <data name="Transmision.Salida.FirewallMac" xml:space="preserve">
+    <value>La primera vez, macOS puede preguntar si permitís que EcclesiaCast acepte conexiones entrantes: tocá «Permitir». Si no preguntó y la otra computadora no llega, revisá el firewall en Ajustes del Sistema → Red.</value>
+  </data>
+  <data name="Transmision.Salida.DondeEsta" xml:space="preserve">
+    <value>¿Dónde está el OBS? (para lo de abajo)</value>
+  </data>
+  <data name="Transmision.Salida.EnEstaPc" xml:space="preserve">
+    <value>En esta PC</value>
+  </data>
+  <data name="Transmision.Salida.EnOtraPc" xml:space="preserve">
+    <value>En otra PC</value>
+  </data>
+  <data name="Transmision.Salida.EnOtraPcIp" xml:space="preserve">
+    <value>En otra PC (con el número IP)</value>
+  </data>
+  <data name="Transmision.Salida.Pantalla" xml:space="preserve">
+    <value>La pantalla completa</value>
+  </data>
+  <data name="Transmision.Salida.PantallaDetalle" xml:space="preserve">
+    <value>Lo mismo que ve la congregación, con el fondo, el diseño y las placas; no lleva transparencia, así que va sola, sin la cámara detrás. Los videos de fondo se ven menos fluidos y sin sonido, YouTube sale en negro, y con la salida apagada (o «sólo la transmisión») no hay nada que mostrar. Trabaja más la PC mientras OBS la mira.</value>
+  </data>
+  <data name="Transmision.Salida.CapasTitulo" xml:space="preserve">
+    <value>Cada cosa en su propia capa</value>
+  </data>
+  <data name="Transmision.Salida.FormaTitulo" xml:space="preserve">
+    <value>Forma de la transmisión</value>
+  </data>
+  <data name="Transmision.Salida.FormaDetalle" xml:space="preserve">
+    <value>Es aparte de las pantallas: una pantalla LED de otra forma no cambia la transmisión, y una transmisión vertical no cambia lo que ve la congregación.</value>
+  </data>
+  <data name="Transmision.Salida.Horizontal" xml:space="preserve">
+    <value>Horizontal 16:9 (YouTube, Facebook, una pantalla común)</value>
+  </data>
+  <data name="Transmision.Salida.Vertical" xml:space="preserve">
+    <value>Vertical 9:16 (Instagram, TikTok, el celular parado)</value>
+  </data>
+  <data name="Transmision.Salida.ObsHorizontal" xml:space="preserve">
+    <value>En OBS: Fuentes → ➕ → Navegador, pegá la dirección, ancho 1920 y alto 1080, y poné esa fuente arriba de la cámara.</value>
+  </data>
+  <data name="Transmision.Salida.ObsVertical" xml:space="preserve">
+    <value>En OBS: Fuentes → ➕ → Navegador, pegá la dirección, ancho 1080 y alto 1920, y poné esa fuente arriba de la cámara. La escena (Ajustes → Video) también va en 1080×1920. Si la fuente queda en 1920×1080, la letra sale en una franja vertical en el medio.</value>
+  </data>
+  <data name="Transmision.Salida.CambiarPin" xml:space="preserve">
+    <value>Cambiar el PIN de OBS</value>
+  </data>
+  <data name="Transmision.Salida.CambiarPinAyuda" xml:space="preserve">
+    <value>Es distinto del PIN del celular: sólo abre estas páginas de salida</value>
+  </data>
+  <data name="Transmision.Salida.EditarEstilos" xml:space="preserve">
+    <value>Editar los estilos…</value>
+  </data>
+  <data name="Transmision.Salida.Listo" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="Destacar.Boton" xml:space="preserve">
+    <value>Destacar</value>
+  </data>
+  <data name="Destacar.BotonAyuda" xml:space="preserve">
+    <value>Pone las palabras elegidas entre asteriscos, para proyectarlas con la segunda letra del tema (Ctrl+B). Si ya estaban, los saca</value>
+  </data>
+  <data name="Destacar.AyudaLetra" xml:space="preserve">
+    <value>Cada párrafo es una diapositiva: separá las diapositivas con una línea en blanco. Para marcar el coro y las estrofas, poné el cursor en el párrafo y tocá un botón: agrega arriba una línea como [Coro] o [Estrofa 1], que no se proyecta y le pone nombre a los párrafos que siguen. Las palabras entre asteriscos, como Cristo *vive* en mí, se proyectan con la letra para destacar del tema (sin los asteriscos): elegilas y tocá Destacar o Ctrl+B.</value>
+  </data>
+  <data name="Destacar.Letra" xml:space="preserve">
+    <value>Letra para destacar</value>
+  </data>
+  <data name="Destacar.LetraAyuda" xml:space="preserve">
+    <value>La segunda letra, para las palabras que en la canción están entre asteriscos. Vacío: la misma letra, más gruesa</value>
+  </data>
+  <data name="Destacar.ElegirColor" xml:space="preserve">
+    <value>Elegir el color de las palabras destacadas</value>
+  </data>
+  <data name="Destacar.MismoColor" xml:space="preserve">
+    <value>Mismo color</value>
+  </data>
+  <data name="Destacar.MismoColorAyuda" xml:space="preserve">
+    <value>Las palabras destacadas van del mismo color que el resto</value>
+  </data>
+  <data name="Destacar.ColorAyuda" xml:space="preserve">
+    <value>El color de las palabras destacadas. Vacío: el mismo que el resto</value>
+  </data>
+  <data name="Destacar.ColorNombre" xml:space="preserve">
+    <value>Color de las palabras destacadas</value>
+  </data>
+  <data name="Destacar.TemaNota" xml:space="preserve">
+    <value>Para las palabras que en la canción escribís entre asteriscos: Cristo *vive* en mí. En el editor de la canción, elegí las palabras y tocá Ctrl+B.</value>
+  </data>
+  <data name="Destacar.DiapositivaAyuda" xml:space="preserve">
+    <value>La segunda letra de esta diapositiva, para las palabras entre asteriscos. Vacío: la del tema</value>
   </data>
 </root>

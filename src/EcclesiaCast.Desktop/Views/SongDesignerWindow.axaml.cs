@@ -81,6 +81,7 @@ public sealed partial class SongDesignerWindow : Window
             SetUpLook();
 
         FontCombo.ItemsSource = _vm.FontNames;
+        EmphasisFontCombo.ItemsSource = _vm.FontNames;
 
         for (var i = 0; i < _vm.SlideCount; i++)
             _thumbs.Add(new SongDesignerThumb(_vm.SlideLabel(i), _vm.BuildSlide(i)));
@@ -98,6 +99,9 @@ public sealed partial class SongDesignerWindow : Window
         // The format panel: whatever is touched is written to the chosen box.
         FontCombo.SelectionChanged += (_, _) => StyleChanged(FontCombo.SelectedItem as string);
         FontCombo.LostFocus += (_, _) => StyleChanged();
+        // A pick from the list is read from the list: the box's text may not follow yet.
+        EmphasisFontCombo.SelectionChanged += (_, _) => StyleChanged(emphasis: EmphasisFontCombo.SelectedItem as string);
+        EmphasisFontCombo.LostFocus += (_, _) => StyleChanged();
         SizeField.ValueChanged += (_, _) => StyleChanged();
         foreach (var toggle in new[] { BoldToggle, ItalicToggle, UnderlineToggle, StrikeToggle })
             toggle.Click += (_, _) => StyleChanged();
@@ -179,6 +183,15 @@ public sealed partial class SongDesignerWindow : Window
         var panel = _vm.Panel(over, Selected);
 
         FontCombo.Text = panel.FontFamily;
+        // An extra box has no second letter (its combo is off): the slide's stays on show.
+        if (!panel.IsExtraBox)
+        {
+            // The list's choice too, or picking the one chosen for another slide would change nothing.
+            EmphasisFontCombo.SelectedItem = _vm.FontNames.FirstOrDefault(
+                name => string.Equals(name, panel.EmphasisFont, StringComparison.OrdinalIgnoreCase));
+            EmphasisFontCombo.Text = panel.EmphasisFont;
+        }
+
         SizeField.SetSilently(panel.FontSize);
         BoldToggle.IsChecked = panel.Bold;
         ItalicToggle.IsChecked = panel.Italic;
@@ -228,6 +241,7 @@ public sealed partial class SongDesignerWindow : Window
         OutlineField.IsEnabled = enabled;
         OutlineColorBox.IsEnabled = enabled;
         FitWidthCheck.IsEnabled = enabled;
+        EmphasisFontCombo.IsEnabled = enabled;
     }
 
     /// <summary>A QR code has no letter, size or colour of its own: only its place.</summary>
@@ -243,7 +257,8 @@ public sealed partial class SongDesignerWindow : Window
     // ── Escritura de cambios de formato ──────────────────────────
 
     /// <param name="font">The typeface just chosen in the list, when that is what changed.</param>
-    private void StyleChanged(string? font = null)
+    /// <param name="emphasis">The same for «Letra para destacar».</param>
+    private void StyleChanged(string? font = null, string? emphasis = null)
     {
         if (_loading || Selected < 0)
             return;
@@ -269,7 +284,8 @@ public sealed partial class SongDesignerWindow : Window
             OutlineColorBox.Text ?? string.Empty,
             CaseCombo.SelectedIndex,
             LineField.Value,
-            FitWidthCheck.IsChecked == true));
+            FitWidthCheck.IsChecked == true,
+            emphasis ?? EmphasisFontCombo.Text ?? string.Empty));
 
         RefreshSelected();
     }
@@ -670,7 +686,8 @@ public sealed partial class SongDesignerWindow : Window
         if (_loading || Selected < 0)
             return;
 
-        if (_vm.FontDiffers(Selected, FontCombo.Text ?? string.Empty))
+        if (_vm.FontDiffers(Selected, FontCombo.Text ?? string.Empty)
+            || _vm.EmphasisFontDiffers(Selected, EmphasisFontCombo.Text ?? string.Empty))
             StyleChanged();
     }
 

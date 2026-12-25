@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Remote;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -18,42 +19,29 @@ public sealed class BroadcastPagesViewModelTests
         }
     }
 
-    [Fact]
-    public void Shows_the_address_and_that_it_does_not_change()
+    [Theory]
+    [InlineData(PlatformSystem.Windows, "Windows", "macOS")]
+    [InlineData(PlatformSystem.Mac, "macOS", "Windows")]
+    public void The_firewall_note_speaks_of_the_system_it_runs_on(PlatformSystem system, string named, string other)
     {
-        var vm = new BroadcastPagesViewModel(new FakeRemoteAccess(), _ => { }, new Clipboard());
+        var vm = new BroadcastPagesViewModel(new FakeRemoteAccess(), _ => { }, new Clipboard(), system);
 
-        Assert.Equal("http://localhost:8090/salida?pin=7315", vm.BroadcastAddress);
-        Assert.Equal(
-            "Esta dirección no cambia al reiniciar la PC: se pega una sola vez en OBS o vMix. " +
-            "Si OBS está en otra PC de la red, usá esta: http://IGLESIA-PC:8090/salida?pin=7315",
-            vm.StableNote);
+        Assert.Contains(named, vm.FirewallNote);
+        Assert.DoesNotContain(other, vm.FirewallNote);
         Assert.Empty(vm.CopiedMessage);
     }
 
     [Fact]
-    public void On_a_Mac_the_note_says_Mac_and_keeps_the_address_as_it_is()
-    {
-        var vm = new BroadcastPagesViewModel(new FakeRemoteAccess(), _ => { }, new Clipboard(), PlatformSystem.Mac);
-
-        Assert.Equal(
-            "Esta dirección no cambia al reiniciar la Mac: se pega una sola vez en OBS o vMix. " +
-            "Si OBS está en otra computadora de la red, usá esta: http://IGLESIA-PC:8090/salida?pin=7315",
-            vm.StableNote);
-    }
-
-    [Fact]
-    public void Copies_the_address_and_says_nothing()
+    public void An_address_is_copied_as_it_is_and_says_so()
     {
         var clipboard = new Clipboard();
         var vm = new BroadcastPagesViewModel(new FakeRemoteAccess(), _ => { }, clipboard);
 
-        vm.CopyBroadcast();
+        Assert.Equal("✓ Copiada.", vm.CopyAddress("http://IGLESIA-PC:8090/salida?pin=7315"));
 
-        Assert.Equal(["http://localhost:8090/salida?pin=7315"], clipboard.Copied);
-        Assert.Empty(vm.CopiedMessage);
-        // A clipboard held by another program is no error to show.
-        new BroadcastPagesViewModel(new FakeRemoteAccess(), _ => { }, new Clipboard(fails: true)).CopyBroadcast();
+        Assert.Equal(["http://IGLESIA-PC:8090/salida?pin=7315"], clipboard.Copied);
+        Assert.Equal("No se pudo copiar ahora: probá de nuevo.",
+            new BroadcastPagesViewModel(new FakeRemoteAccess(), _ => { }, new Clipboard(fails: true)).CopyAddress("x"));
     }
 
     [Theory]
@@ -92,8 +80,7 @@ public sealed class BroadcastPagesViewModelTests
 
         Assert.Equal("Cambiar el PIN de OBS", Assert.Single(notices.Asked).Title);
         Assert.Equal(["2648"], kept);
-        Assert.Equal("http://localhost:8090/salida?pin=2648", vm.BroadcastAddress);
-        Assert.EndsWith("http://IGLESIA-PC:8090/salida?pin=2648", vm.StableNote);
+        Assert.Equal("http://localhost:8090/salida?pin=2648", vm.AddressFor("/salida", StreamHost.ThisPc));
         Assert.Equal("✓ PIN de OBS cambiado. Copiá las direcciones nuevas.", vm.CopiedMessage);
     }
 
@@ -109,7 +96,6 @@ public sealed class BroadcastPagesViewModelTests
 
         Assert.Empty(kept);
         Assert.Equal("7315", access.ObsPin);
-        Assert.Equal("http://localhost:8090/salida?pin=7315", vm.BroadcastAddress);
         Assert.Empty(vm.CopiedMessage);
     }
 }

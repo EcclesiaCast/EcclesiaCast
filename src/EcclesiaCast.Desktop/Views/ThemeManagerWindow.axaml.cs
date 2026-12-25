@@ -37,6 +37,7 @@ public sealed partial class ThemeManagerWindow : Window
         var families = fonts.InstalledFamilies().OrderBy(name => name, StringComparer.CurrentCulture).ToList();
         FontCombo.ItemsSource = families;
         CaptionFontCombo.ItemsSource = families;
+        EmphasisFontCombo.ItemsSource = families;
 
         DataContext = viewModel;
         if (viewModel.IsThemeMode)

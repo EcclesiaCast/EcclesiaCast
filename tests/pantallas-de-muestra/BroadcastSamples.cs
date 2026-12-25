@@ -51,6 +51,9 @@ internal static class BroadcastSamples
         public string ChangePin() => Pin = "5930";
 
         public string ChangeObsPin() => ObsPin = "2648";
+
+        /// <summary>False is a computer with no network: there is no number to hand out.</summary>
+        public bool HasNetwork { get; set; } = true;
     }
 
     /// <summary>What was typed in the search box of the Pixabay window.</summary>

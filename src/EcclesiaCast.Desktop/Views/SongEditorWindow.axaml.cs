@@ -1,7 +1,10 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
+using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -27,6 +30,9 @@ public sealed partial class SongEditorWindow : Window
         CopyrightBox.Text = _viewModel.InitialCopyright;
         LyricsBox.Text = _viewModel.InitialLyrics;
 
+        // Before the box, which would otherwise take the keys for itself.
+        LyricsBox.AddHandler(KeyDownEvent, Lyrics_KeyDown, RoutingStrategies.Tunnel);
+
         Opened += (_, _) => TitleBox.Focus();
     }
 
@@ -50,6 +56,49 @@ public sealed partial class SongEditorWindow : Window
         LyricsBox.CaretIndex = change.Caret;
         LyricsBox.SelectionStart = change.Caret;
         LyricsBox.SelectionEnd = change.Caret;
+    }
+
+    /// <summary>
+    /// «Destacar» (Ctrl+B, ⌘B on a Mac): the chosen words go between asterisks,
+    /// which project them in the theme's second letter; pressed again, they
+    /// come out.
+    /// </summary>
+    private void Emphasis_Click(object? sender, RoutedEventArgs e) => ToggleEmphasis();
+
+    private void Lyrics_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.B && e.KeyModifiers == CommandKey.Modifiers)
+        {
+            ToggleEmphasis();
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>Only the part that changes is replaced, so Ctrl+Z takes it back.</summary>
+    private void ToggleEmphasis()
+    {
+        var before = LyricsBox.Text ?? string.Empty;
+        var from = Math.Min(LyricsBox.SelectionStart, LyricsBox.SelectionEnd);
+        var chosen = Math.Abs(LyricsBox.SelectionEnd - LyricsBox.SelectionStart);
+        var (after, start, length) = EmphasisText.Toggle(before, chosen == 0 ? LyricsBox.CaretIndex : from, chosen);
+        LyricsBox.Focus();
+        if (after == before)
+            return;
+
+        var same = 0;
+        while (same < before.Length && same < after.Length && before[same] == after[same])
+            same++;
+        var tail = 0;
+        while (tail < before.Length - same && tail < after.Length - same
+               && before[before.Length - 1 - tail] == after[after.Length - 1 - tail])
+            tail++;
+
+        LyricsBox.SelectionStart = same;
+        LyricsBox.SelectionEnd = before.Length - tail;
+        LyricsBox.SelectedText = after.Substring(same, after.Length - same - tail);
+        LyricsBox.CaretIndex = start + length;
+        LyricsBox.SelectionStart = start;
+        LyricsBox.SelectionEnd = start + length;
     }
 
     private void Save_Click(object? sender, RoutedEventArgs e)

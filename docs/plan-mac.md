@@ -2743,7 +2743,8 @@ PREVIEW, tarjetas, escenario y multivista), el área de la pantalla LED y el pat
 rápido junto a la placa y la transmisión vertical. Al guardar, los editores no borran nada de eso.
 
 **Hechos en la 28x (24/12/2026):** 1, 2, 3 y 11.
-**Hechos en la 28y (24/12/2026):** 4 y 5. Quedan del 6 al 10, que «Qué falta en Mac» y `sitio/mac.html`
+**Hechos en la 28y (24/12/2026):** 4 y 5.
+**Hechos en la 28z (24/12/2026):** 6 y 7. Quedan del 8 al 10, que «Qué falta en Mac» y `sitio/mac.html`
 (sin publicar) siguen nombrando.
 
 1. ~~**Ajustes → Pantallas → «Pantalla LED»** (M).~~ Sin esto, una LED sólo se configura abriendo la de
@@ -2767,18 +2768,11 @@ rápido junto a la placa y la transmisión vertical. Al guardar, los editores no
    lleva arriba. El tamaño guardado ya se respeta al proyectar.
    WPF: `MainWindow.xaml` (`PlatesScroll`). Común: `MainViewModel.NamePlates.cs`. Avalonia:
    `Controls/PlatesTab.axaml`.
-6. **Salida para OBS o vMix** (M). Direcciones para OBS en otra PC (por nombre y por IP, con el aviso
-   del firewall), «La pantalla completa» (`/salida/pantalla`), «¿Dónde está el OBS?» para copiar las
-   capas, y «Forma de la transmisión» (16:9 o 9:16) con el tamaño que hay que poner en OBS; la ventana
-   en dos columnas. Las páginas ya responden y la forma guardada ya se respeta: falta dónde verlas y
-   elegirla. WPF: `Views/BroadcastWindow.xaml(.cs)`. Común: `BroadcastShapeSettings`,
-   `Remote/ScreenPage.cs`, `Remote/ScreenStream.cs`.
-7. **«Destacar» para escribir y elegir la letra** (M). En el editor de la canción, el botón y Ctrl+B
-   (⌘B en Mac) y la ayuda que nombra los asteriscos; en Temas, «Letra para destacar», su color y «Mismo
-   color»; en el diseñador, la letra de esa diapositiva. A mano, los asteriscos ya funcionan.
-   WPF: `Views/SongEditorWindow.xaml(.cs)`, `Views/ThemeManagerWindow.xaml(.cs)`,
-   `Views/SongDesignerWindow.xaml(.cs)` (`EmphasisFontCombo`). Común: `EmphasisText.Toggle`,
-   `ThemeManagerViewModel`.
+6. ~~**Salida para OBS o vMix** (M).~~ Direcciones para OBS en otra PC, «La pantalla completa», «¿Dónde
+   está el OBS?» y «Forma de la transmisión».
+   WPF: `Views/BroadcastWindow.xaml(.cs)`. Avalonia: `Views/BroadcastWindow`.
+7. ~~**«Destacar» para escribir y elegir la letra** (M).~~ Editor de la canción, Temas y diseñador.
+   WPF: `Views/{SongEditor,ThemeManager,SongDesigner}Window`. Común: `EmphasisText.Toggle`.
 8. **Propiedades del medio** (M). «Color» (brillo, tinte, «Sin color» y cuánto suma la pestaña), «Al
    borde», el imán al arrastrar con sus guías, la vista con la forma de la salida y sus dos veladuras,
    «▶ Reproducir» sin sonido, y decimales en la posición. En las tarjetas de Medios falta además la
@@ -2817,6 +2811,10 @@ escrito y marcado en rojo. Y si se proyecta algo con el patrón puesto, al sacar
 volver a acomodarse: al pasar a Sermones, los botones quedaban donde los de Canciones y 🗑 salía del panel
 (`SongsTab.axaml.cs` la invalida). Y el `Click` de una opción de menú con comando llega ya atendido: hay
 que sumarse con `handledEventsToo`.
+
+**Distinto a propósito (28z):** en una Mac, la dirección por nombre lleva «.local»
+(`StreamAddress.NetworkName`) y el aviso del firewall habla de macOS. Sin red, si estaba elegido «con el
+número IP» pasa a «En esta PC». La fila de botones del editor de la canción baja de renglón si no entra.
 
 **Distinto a propósito:** Avalonia separa las letras de todo un párrafo por igual. Si en una Mac la
 letra de «Destacar» no tiene negrita propia y se simula, usa la separación de la letra principal; se

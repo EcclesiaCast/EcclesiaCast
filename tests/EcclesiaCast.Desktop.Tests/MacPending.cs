@@ -27,13 +27,6 @@ internal static class MacPending
     /// </summary>
     private static readonly Dictionary<string, string[]> InWindow = new()
     {
-        // «Destacar» (Ctrl+B), and the help that names the asterisks.
-        ["SongEditorWindow"] =
-        [
-            "Cada párrafo es una diapositiva: separá las diapositivas con una línea en blanco.",
-            "Destacar",
-            "Pone las palabras elegidas entre asteriscos, para proyectarlas con la segunda letra del tema (Ctrl+B).",
-        ],
     };
 
     /// <summary>

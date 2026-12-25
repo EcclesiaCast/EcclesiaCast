@@ -7,6 +7,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- La ventana «Salida para OBS o vMix» de la interfaz nueva es la de Windows: direcciones para un OBS en
+  otra computadora (por nombre y por IP, con el aviso del firewall, que en Mac habla de la Mac), «La
+  pantalla completa», «¿Dónde está el OBS?» para copiar las capas y «Forma de la transmisión» (16:9 o
+  9:16). En una Mac, la dirección por nombre termina en «.local», que es como la encuentra otra
+  computadora.
+- En la interfaz nueva ya está «Destacar»: el botón y Ctrl+B (⌘B en Mac) en el editor de la canción,
+  «Letra para destacar» y su color en Temas, y la letra para destacar de cada diapositiva en el
+  diseñador.
 - En la interfaz nueva ya se arma el anuncio con código QR, desde el menú, desde «➕ QR» en Sermones y
   desde el diseñador, donde además se cambia el enlace de uno puesto. La pestaña «Placas» muestra la
   placa en la forma de la salida, deja elegir el «Tamaño» de cada una, apaga la imagen o el QR cuando el

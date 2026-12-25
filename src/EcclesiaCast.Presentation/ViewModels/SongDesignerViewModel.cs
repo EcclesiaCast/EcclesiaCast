@@ -27,7 +27,8 @@ public sealed record SongStyleForm(
     string OutlineColor = "",
     int CaseIndex = 0,
     double LineSpacing = 1,
-    bool FitToWidth = false);
+    bool FitToWidth = false,
+    string EmphasisFont = "");
 
 /// <summary>What the format panel shows for the chosen box: the slide's own values, or the theme's where it has none.</summary>
 public sealed record SongStylePanel(
@@ -48,7 +49,8 @@ public sealed record SongStylePanel(
     int CaseIndex,
     double LineSpacing,
     bool FitToWidth,
-    bool IsQr = false);
+    bool IsQr = false,
+    string EmphasisFont = "");
 
 /// <summary>How the text on the slide is written while the operator types on it (the sizes are those of the slide, not of the canvas).</summary>
 public sealed record SongInlineEdit(
@@ -583,7 +585,8 @@ public sealed partial class SongDesignerViewModel
             over.OutlineColor ?? theme.OutlineColor,
             (int)(over.Case ?? theme.TextCase),
             over.LineSpacing is > 0 ? over.LineSpacing.Value : 1,
-            over.FitToWidth ?? theme.FitToWidth);
+            over.FitToWidth ?? theme.FitToWidth,
+            EmphasisFont: over.EmphasisFontFamily ?? theme.EmphasisFontFamily ?? string.Empty);
     }
 
     /// <summary>Writes what the panel holds into the chosen box of the slide, and marks the slide as edited.</summary>
@@ -608,8 +611,15 @@ public sealed partial class SongDesignerViewModel
             return;
         }
 
+        // The second letter is kept only when it is not the theme's: empty
+        // goes back to the theme.
+        var emphasis = form.EmphasisFont.Trim();
         _overrides[slide] = _overrides[slide]! with
         {
+            EmphasisFontFamily = emphasis.Length == 0
+                                 || string.Equals(emphasis, ThemeAt(slide).EmphasisFontFamily, StringComparison.OrdinalIgnoreCase)
+                ? null
+                : emphasis,
             FontFamily = string.IsNullOrWhiteSpace(form.FontText) ? ThemeAt(slide).FontFamily : form.FontText.Trim(),
             FontSize = Math.Round(form.FontSize),
             Bold = form.Bold,
@@ -646,6 +656,25 @@ public sealed partial class SongDesignerViewModel
             : over.FontFamily ?? theme.FontFamily;
 
         return !string.Equals(typed.Trim(), current, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// The same for «Letra para destacar»: what is written differs from what
+    /// the slide shows. Empty counts too (it goes back to the theme's), and an
+    /// extra box has no second letter.
+    /// </summary>
+    public bool EmphasisFontDiffers(int slide, string typed)
+    {
+        if (slide < 0)
+            return false;
+
+        var over = _overrides[slide]!;
+        if (SelectedBox >= 0 && SelectedBox < over.TextBoxes.Count)
+            return false;
+
+        var theme = ThemeAt(slide).EmphasisFontFamily ?? string.Empty;
+        var written = typed.Trim().Length == 0 ? theme : typed.Trim();
+        return !string.Equals(written, over.EmphasisFontFamily ?? theme, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>Opens the colour picker on the colour shown; null when the operator cancelled.</summary>

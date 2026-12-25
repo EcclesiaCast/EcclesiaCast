@@ -403,10 +403,19 @@ public sealed partial class MainWindowTests
         var buttons = PlatesList(open).ContainerFromItem(last)!.GetVisualDescendants().OfType<Button>()
             .Where(b => b.IsEffectivelyVisible).ToList();
         Assert.NotEmpty(buttons);
+        bool Reached(Button button) =>
+            open.Window.InputHitTest(Middle(open, button)) is Visual hit && (hit == button || button.IsVisualAncestorOf(hit));
+
+        // The hit test reads what was last drawn, which can still be the list before the scroll.
+        for (var tick = 0; tick < 20 && !buttons.All(Reached); tick++)
+        {
+            Thread.Sleep(20);
+            ScreenBenchTests.Settle();
+        }
+
         foreach (var button in buttons)
         {
-            var hit = open.Window.InputHitTest(Middle(open, button)) as Visual;
-            Assert.True(hit is not null && (hit == button || button.IsVisualAncestorOf(hit)), $"{ToolTip.GetTip(button)}: no se llega");
+            Assert.True(Reached(button), $"{ToolTip.GetTip(button)}: no se llega");
         }
 
         // And the button that shows what is written, right after its pencil.

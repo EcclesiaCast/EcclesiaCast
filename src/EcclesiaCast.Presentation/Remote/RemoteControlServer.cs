@@ -56,6 +56,12 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
 
     private readonly ScreenStream _screen;
 
+    /// <summary>
+    /// Where it listens: every network of the computer, so that a phone and
+    /// another computer reach it. The tests keep it to this computer only.
+    /// </summary>
+    public IPAddress ListenOn { get; init; } = IPAddress.Any;
+
     public RemoteControlServer(IRemoteHost host)
     {
         _host = host;
@@ -98,7 +104,9 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
 
     /// <summary>A streaming address (a path of the stream pages) for OBS or vMix wherever it runs.</summary>
     public string StreamAddressFor(string path, StreamHost where) =>
-        StreamAddress.Build(where, Environment.MachineName, LocalAddress(), Port, path, ObsPin);
+        StreamAddress.Build(
+            where, StreamAddress.NetworkName(Environment.MachineName, OperatingSystem.IsMacOS()),
+            LocalAddress(), Port, path, ObsPin);
 
     /// <summary>With no network there is no number to hand out.</summary>
     public bool HasNetwork => LocalAddress() != "127.0.0.1";
@@ -159,7 +167,7 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
         {
             try
             {
-                var listener = new TcpListener(IPAddress.Any, port);
+                var listener = new TcpListener(ListenOn, port);
                 listener.Start();
                 _listener = listener;
                 Port = port;

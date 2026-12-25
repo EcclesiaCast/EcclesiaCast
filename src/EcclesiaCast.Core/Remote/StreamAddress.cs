@@ -18,6 +18,15 @@ public static class StreamAddress
     /// <summary>The page with the picture of the output window, exactly as the congregation sees it.</summary>
     public const string ScreenPath = "/salida/pantalla";
 
+    /// <summary>
+    /// The name another computer finds this one by. A Mac answers to its name
+    /// only with «.local» behind; a Windows PC, as it is.
+    /// </summary>
+    public static string NetworkName(string machineName, bool mac) =>
+        mac && !machineName.EndsWith(".local", StringComparison.OrdinalIgnoreCase)
+            ? machineName + ".local"
+            : machineName;
+
     /// <summary>The address to paste into OBS or vMix, with the PIN a browser source cannot type.</summary>
     public static string Build(StreamHost where, string machineName, string ip, int port, string path, string pin)
     {

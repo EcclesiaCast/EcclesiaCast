@@ -10,9 +10,9 @@ using Serilog;
 namespace EcclesiaCast.Presentation.ViewModels;
 
 /// <summary>
-/// Backs «Transmisión → Salida para OBS o vMix…»: the address of the page for
-/// OBS, the note that it does not change, copying it and the address of each
-/// layer, and changing the PIN of OBS. The window only shows what is here.
+/// Backs «Transmisión → Salida para OBS o vMix…»: the addresses of the pages
+/// for OBS, copying them, the shape of the stream and changing the PIN of OBS.
+/// The window only shows what is here.
 /// </summary>
 public sealed partial class BroadcastPagesViewModel : ObservableObject
 {
@@ -28,44 +28,17 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
         _access = access;
         _obsPinChanged = obsPinChanged;
         _clipboard = clipboard;
-        _system = system;
-        _broadcastAddress = access.BroadcastAddress;
-        _stableNote = StableNoteFor(access, system);
+        FirewallNote = system == PlatformSystem.Mac
+            ? Textos.Transmision_Salida_FirewallMac
+            : Textos.Transmision_Salida_Firewall;
     }
 
-    private readonly PlatformSystem _system;
-
-    /// <summary>The page with every layer, to paste in OBS or vMix.</summary>
-    [ObservableProperty]
-    private string _broadcastAddress;
-
-    /// <summary>That the address does not change, and the one to use from another computer.</summary>
-    [ObservableProperty]
-    private string _stableNote;
+    /// <summary>What the system may ask the first time somebody from the network connects.</summary>
+    public string FirewallNote { get; }
 
     /// <summary>The line under the layer buttons: what was copied, or that it could not be.</summary>
     [ObservableProperty]
     private string _copiedMessage = string.Empty;
-
-    /// <summary>The note, with the system's words; the address (with the computer's name) as it is.</summary>
-    private static string StableNoteFor(IRemoteAccess access, PlatformSystem system) =>
-        KeyNames.Text(system,
-            "Esta dirección no cambia al reiniciar la PC: se pega una sola vez en OBS o vMix. " +
-            "Si OBS está en otra PC de la red, usá esta: ") + access.NetworkBroadcastAddress;
-
-    /// <summary>«Copiar la dirección». If the clipboard is taken nothing is said, as before.</summary>
-    public void CopyBroadcast()
-    {
-        try
-        {
-            _clipboard.SetText(BroadcastAddress);
-        }
-        catch (Exception ex)
-        {
-            // The clipboard may be held by another program.
-            Log.Debug(ex, "No se pudo copiar la dirección de transmisión");
-        }
-    }
 
     /// <summary>«Copiar: Biblia», «Canciones» or «Anuncios»: the page of that layer (the button gives its name).</summary>
     /// <param name="where">Where OBS runs: it decides the host of the address.</param>
@@ -138,8 +111,6 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
             return false;
 
         _obsPinChanged(_access.ChangeObsPin());
-        BroadcastAddress = _access.BroadcastAddress;
-        StableNote = StableNoteFor(_access, _system);
         CopiedMessage = "✓ PIN de OBS cambiado. Copiá las direcciones nuevas.";
         return true;
     }

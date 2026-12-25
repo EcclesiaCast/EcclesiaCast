@@ -11,6 +11,16 @@
         Width="1240" Height="790"
         MinWidth="1100" MinHeight="680">
     <Window.Resources>
+        <!-- Cada letra de una lista, con su muestra -->
+        <DataTemplate x:Key="FontSample" x:DataType="x:String">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding}" Width="170" TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text="Santo 123"
+                           FontFamily="{Binding Converter={x:Static views:ThemeManagerWindow.FontOf}}"
+                           FontSize="15" VerticalAlignment="Center" Opacity="0.85"/>
+            </StackPanel>
+        </DataTemplate>
         <!-- Lo que se pone detrás de la vista previa para probar un tema de
              fondo transparente: una «foto» oscura y una clara. -->
         <LinearGradientBrush x:Key="PhotoDarkBrush" StartPoint="0%,0%" EndPoint="100%,100%">
@@ -499,19 +509,8 @@
                         <StackPanel Name="LetterSection"
                                     IsVisible="{Binding SectionIndex, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0, Mode=OneWay}">
                             <TextBlock Classes="fieldLabel" Text="Tipografía" Margin="0,4,0,4"/>
-                            <ComboBox Name="FontCombo" IsEditable="True"
+                            <ComboBox Name="FontCombo" IsEditable="True" ItemTemplate="{StaticResource FontSample}"
                                       Text="{Binding FontFamily, Mode=TwoWay}">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate x:DataType="x:String">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding}" Width="170" TextTrimming="CharacterEllipsis"
-                                                       VerticalAlignment="Center"/>
-                                            <TextBlock Text="Santo 123"
-                                                       FontFamily="{Binding Converter={x:Static views:ThemeManagerWindow.FontOf}}"
-                                                       FontSize="15" VerticalAlignment="Center" Opacity="0.85"/>
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
                             </ComboBox>
 
                             <Grid ColumnDefinitions="*,*">
@@ -549,6 +548,28 @@
                                 <TextBox Name="TextColorBox" Classes="field" Text="{Binding TextColor}"
                                          ToolTip.Tip="El código del color, por si lo querés copiar o pegar"/>
                             </DockPanel>
+
+                            <TextBlock Classes="fieldLabel" Text="{t:T Destacar.Letra}"/>
+                            <ComboBox Name="EmphasisFontCombo" IsEditable="True" ItemTemplate="{StaticResource FontSample}"
+                                      Text="{Binding EmphasisFontFamily, Mode=TwoWay}"
+                                      ToolTip.Tip="{t:T Destacar.LetraAyuda}">
+                            </ComboBox>
+                            <DockPanel Margin="0,6,0,0">
+                                <Button Name="EmphasisColorButton" DockPanel.Dock="Left" Classes="swatch"
+                                        Theme="{StaticResource DarkButton}"
+                                        Command="{Binding PickEmphasisColorCommand}" ToolTip.Tip="{t:T Destacar.ElegirColor}"
+                                        AutomationProperties.Name="{t:T Destacar.ColorNombre}">
+                                    <Border Theme="{StaticResource ColorChip}"
+                                            Background="{Binding EmphasisColorShown, Converter={x:Static conv:Converters.HexToBrush}}"/>
+                                </Button>
+                                <Button Name="SameColorButton" DockPanel.Dock="Right" Content="{t:T Destacar.MismoColor}"
+                                        FontSize="11" Padding="8,2" Margin="6,0,0,0"
+                                        Theme="{StaticResource DarkButton}" Command="{Binding ClearEmphasisColorCommand}"
+                                        ToolTip.Tip="{t:T Destacar.MismoColorAyuda}"/>
+                                <TextBox Name="EmphasisColorBox" Classes="field" Text="{Binding EmphasisColor}" MinWidth="0"
+                                         ToolTip.Tip="{t:T Destacar.ColorAyuda}"/>
+                            </DockPanel>
+                            <TextBlock Classes="hint" Margin="0,2,0,0" TextWrapping="Wrap" Text="{t:T Destacar.TemaNota}"/>
 
                             <TextBlock Classes="fieldLabel" Text="Alineación"/>
                             <StackPanel Orientation="Horizontal">

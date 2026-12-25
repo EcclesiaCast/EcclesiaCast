@@ -25,7 +25,7 @@ public sealed partial class ScreenBenchTests
 
     [AvaloniaFact]
     public void The_obs_output_is_drawn() =>
-        Assert.Equal(480, DrawWindow(BroadcastSample.Make().Window, "transmision-obs").Width);
+        Assert.Equal(940, DrawWindow(BroadcastSample.Make().Window, "transmision-obs").Width);
 
     /// <summary>With the stream on: where WPF has its preview, the Mac offers the browser.</summary>
     [AvaloniaFact]

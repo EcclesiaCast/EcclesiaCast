@@ -27,7 +27,7 @@ internal static class TransmissionScreens
     public static IEnumerable<(string Name, Func<FrameworkElement> Make, double Width)> All()
     {
         yield return ("celular", Remote, 460);
-        yield return ("transmision-obs", Broadcast, 480);
+        yield return ("transmision-obs", Broadcast, 940);
         yield return ("transmision-estilos", Styles, 1120);
         yield return ("transmision-estilos-transiciones", StylesTransitions, 1120);
         yield return ("transmision-estilos-sermones", StylesSermons, 1120);

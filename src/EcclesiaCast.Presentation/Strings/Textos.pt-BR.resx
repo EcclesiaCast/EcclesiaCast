@@ -139,18 +139,6 @@
   <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
     <value>O que chegou ao Windows na 1.7</value>
   </data>
-  <data name="Falta.Direcciones.Titulo" xml:space="preserve">
-    <value>Endereços para o OBS e transmissão vertical</value>
-  </data>
-  <data name="Falta.Direcciones.Detalle" xml:space="preserve">
-    <value>A janela da transmissão não mostra os endereços para um OBS em outro computador nem o da tela inteira, e não deixa escolher entre horizontal e vertical (16:9 ou 9:16).</value>
-  </data>
-  <data name="Falta.Destacar.Titulo" xml:space="preserve">
-    <value>Destacar palavras com outra fonte</value>
-  </data>
-  <data name="Falta.Destacar.Detalle" xml:space="preserve">
-    <value>Não há o botão «Destacar» nem dá para escolher a fonte do destaque. Palavras entre *asteriscos* já saem destacadas.</value>
-  </data>
   <data name="Falta.Medios.Titulo" xml:space="preserve">
     <value>Ajustes de cor e enquadramento de fotos e vídeos</value>
   </data>
@@ -270,5 +258,190 @@
   </data>
   <data name="DisenoCancion.CodigoQr" xml:space="preserve">
     <value>Código QR</value>
+  </data>
+  <data name="Transmision.Salida.Capas" xml:space="preserve">
+    <value>Há um endereço para cada uma: a Bíblia, as músicas, os sermões, os avisos (texto rápido, imagens, vídeos, o aviso no rodapé e a contagem regressiva) e as tarjas de nome. Assim você pode mostrar ou ocultar cada uma separadamente no OBS. Coloque a camada das tarjas acima das outras.</value>
+  </data>
+  <data name="Transmision.Salida.NovedadGeneral" xml:space="preserve">
+    <value>Agora você pode escolher o que sai no endereço geral (/salida): a Bíblia, as músicas, os sermões, os avisos e as tarjas de nome. Marca-se aqui mesmo, em «O que sai neste endereço», e não é preciso colar um endereço para cada coisa. Por padrão sai tudo, como antes.
+
+Os endereços separados continuam funcionando igual. Os sermões têm o seu (/salida/sermones) e o seu próprio estilo em «Editar os estilos…».</value>
+  </data>
+  <data name="Transmision.Salida.NovedadGeneralTitulo" xml:space="preserve">
+    <value>Novidades da saída para OBS ou vMix</value>
+  </data>
+  <data name="Transmision.Salida.QueSale" xml:space="preserve">
+    <value>O que sai neste endereço</value>
+  </data>
+  <data name="Transmision.Salida.QueSaleDetalle" xml:space="preserve">
+    <value>Desmarque o que não quiser na transmissão. A mudança aparece no OBS em um segundo, sem mexer em nada lá.</value>
+  </data>
+  <data name="Transmision.Salida.Biblia" xml:space="preserve">
+    <value>Bíblia</value>
+  </data>
+  <data name="Transmision.Salida.Canciones" xml:space="preserve">
+    <value>Músicas</value>
+  </data>
+  <data name="Transmision.Salida.Sermones" xml:space="preserve">
+    <value>Sermões</value>
+  </data>
+  <data name="Transmision.Salida.Anuncios" xml:space="preserve">
+    <value>Avisos</value>
+  </data>
+  <data name="Transmision.Salida.Placas" xml:space="preserve">
+    <value>Tarjas</value>
+  </data>
+  <data name="Transmision.Salida.AnunciosAyuda" xml:space="preserve">
+    <value>Texto rápido, imagens, vídeos, o aviso no rodapé e a contagem regressiva</value>
+  </data>
+  <data name="Transmision.Salida.PlacasAyuda" xml:space="preserve">
+    <value>As tarjas de nome</value>
+  </data>
+  <data name="Transmision.Salida.CopiarBiblia" xml:space="preserve">
+    <value>Copiar: Bíblia</value>
+  </data>
+  <data name="Transmision.Salida.CopiarCanciones" xml:space="preserve">
+    <value>Copiar: Músicas</value>
+  </data>
+  <data name="Transmision.Salida.CopiarSermones" xml:space="preserve">
+    <value>Copiar: Sermões</value>
+  </data>
+  <data name="Transmision.Salida.CopiarAnuncios" xml:space="preserve">
+    <value>Copiar: Avisos</value>
+  </data>
+  <data name="Transmision.Salida.CopiarPlacas" xml:space="preserve">
+    <value>Copiar: Tarjas</value>
+  </data>
+  <data name="Transmision.Salida.SonidoAyuda" xml:space="preserve">
+    <value>Com vídeo, o som só é ouvido na transmissão se você acrescentar «&amp;sonido=1» no final: por padrão vai sem som, para não repetir o que sai pelo projetor.</value>
+  </data>
+  <data name="Transmision.Salida.NotaAnuncios" xml:space="preserve">
+    <value>Os avisos só saem se tiverem a caixa «📡» marcada: nas abas Texto rápido e Aviso no rodapé, em «Onde sai» da janela da contagem regressiva e em cada aba de mídia.</value>
+  </data>
+  <data name="Transmision.Salida.UsaSuEstilo" xml:space="preserve">
+    <value>A Bíblia, as músicas, os sermões e os avisos saem cada um com o seu estilo de Transmissão → Estilos da transmissão…, no endereço geral e no seu.</value>
+  </data>
+  <data name="Transmision.Salida.Titulo" xml:space="preserve">
+    <value>Saída para a transmissão</value>
+  </data>
+  <data name="Transmision.Salida.ParaLaTransmision" xml:space="preserve">
+    <value>Para a transmissão (OBS ou vMix)</value>
+  </data>
+  <data name="Transmision.Salida.Pegar" xml:space="preserve">
+    <value>Cole o endereço em um «Browser Source» do OBS ou em um «Web Input» do vMix: sai só a letra, com fundo transparente, para colocar por cima da câmera.</value>
+  </data>
+  <data name="Transmision.Salida.EstaPc" xml:space="preserve">
+    <value>OBS neste mesmo computador</value>
+  </data>
+  <data name="Transmision.Salida.Copiar" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Transmision.Salida.FondoAyuda" xml:space="preserve">
+    <value>Acrescente «&amp;fondo=negro» no final se o seu programa não lida com transparência</value>
+  </data>
+  <data name="Transmision.Salida.NoCambia" xml:space="preserve">
+    <value>Não muda ao reiniciar o computador: cola-se uma única vez.</value>
+  </data>
+  <data name="Transmision.Salida.OtraPc" xml:space="preserve">
+    <value>OBS em outro computador da rede</value>
+  </data>
+  <data name="Transmision.Salida.LocalhostNoSirve" xml:space="preserve">
+    <value>O endereço «localhost» não serve em outro computador: use este.</value>
+  </data>
+  <data name="Transmision.Salida.ProbarIp" xml:space="preserve">
+    <value>Se o outro computador não encontrar este pelo nome, tente com o número (IP). O roteador pode mudá-lo ao reiniciar.</value>
+  </data>
+  <data name="Transmision.Salida.Firewall" xml:space="preserve">
+    <value>Na primeira vez, o Windows pode perguntar se você permite que o EcclesiaCast use a rede: aceite para redes privadas. Se a sua rede aparecer como «pública», mude para «privada».</value>
+  </data>
+  <data name="Transmision.Salida.FirewallMac" xml:space="preserve">
+    <value>Na primeira vez, o macOS pode perguntar se você permite que o EcclesiaCast aceite conexões de entrada: clique em «Permitir». Se não perguntou e o outro computador não chega, verifique o firewall em Ajustes do Sistema → Rede.</value>
+  </data>
+  <data name="Transmision.Salida.DondeEsta" xml:space="preserve">
+    <value>Onde está o OBS? (para o que vem abaixo)</value>
+  </data>
+  <data name="Transmision.Salida.EnEstaPc" xml:space="preserve">
+    <value>Neste computador</value>
+  </data>
+  <data name="Transmision.Salida.EnOtraPc" xml:space="preserve">
+    <value>Em outro computador</value>
+  </data>
+  <data name="Transmision.Salida.EnOtraPcIp" xml:space="preserve">
+    <value>Em outro computador (com o número IP)</value>
+  </data>
+  <data name="Transmision.Salida.Pantalla" xml:space="preserve">
+    <value>A tela inteira</value>
+  </data>
+  <data name="Transmision.Salida.PantallaDetalle" xml:space="preserve">
+    <value>O mesmo que a congregação vê, com o fundo, o design e as tarjas de nome; não tem transparência, então vai sozinha, sem a câmera atrás. Os vídeos de fundo ficam menos fluidos e sem som, o YouTube sai preto, e com a saída desligada (ou «somente a transmissão») não há nada para mostrar. O computador trabalha mais enquanto o OBS está olhando.</value>
+  </data>
+  <data name="Transmision.Salida.CapasTitulo" xml:space="preserve">
+    <value>Cada coisa na sua própria camada</value>
+  </data>
+  <data name="Transmision.Salida.FormaTitulo" xml:space="preserve">
+    <value>Formato da transmissão</value>
+  </data>
+  <data name="Transmision.Salida.FormaDetalle" xml:space="preserve">
+    <value>É separado das telas: uma tela de LED com outro formato não muda a transmissão, e uma transmissão vertical não muda o que a congregação vê.</value>
+  </data>
+  <data name="Transmision.Salida.Horizontal" xml:space="preserve">
+    <value>Horizontal 16:9 (YouTube, Facebook, uma tela comum)</value>
+  </data>
+  <data name="Transmision.Salida.Vertical" xml:space="preserve">
+    <value>Vertical 9:16 (Instagram, TikTok, o celular em pé)</value>
+  </data>
+  <data name="Transmision.Salida.ObsHorizontal" xml:space="preserve">
+    <value>No OBS: Fontes → ➕ → Navegador, cole o endereço, largura 1920 e altura 1080, e coloque essa fonte acima da câmera.</value>
+  </data>
+  <data name="Transmision.Salida.ObsVertical" xml:space="preserve">
+    <value>No OBS: Fontes → ➕ → Navegador, cole o endereço, largura 1080 e altura 1920, e coloque essa fonte acima da câmera. A cena (Configurações → Vídeo) também fica em 1080×1920. Se a fonte ficar em 1920×1080, a letra sai em uma faixa vertical no meio.</value>
+  </data>
+  <data name="Transmision.Salida.CambiarPin" xml:space="preserve">
+    <value>Mudar o PIN do OBS</value>
+  </data>
+  <data name="Transmision.Salida.CambiarPinAyuda" xml:space="preserve">
+    <value>É diferente do PIN do celular: só abre estas páginas de saída</value>
+  </data>
+  <data name="Transmision.Salida.EditarEstilos" xml:space="preserve">
+    <value>Editar os estilos…</value>
+  </data>
+  <data name="Transmision.Salida.Listo" xml:space="preserve">
+    <value>Pronto</value>
+  </data>
+  <data name="Destacar.Boton" xml:space="preserve">
+    <value>Destacar</value>
+  </data>
+  <data name="Destacar.BotonAyuda" xml:space="preserve">
+    <value>Coloca as palavras escolhidas entre asteriscos, para projetá-las com a segunda fonte do tema (Ctrl+B). Se já estavam, tira-os</value>
+  </data>
+  <data name="Destacar.AyudaLetra" xml:space="preserve">
+    <value>Cada parágrafo é um slide: separe os slides com uma linha em branco. Para marcar o coro e as estrofes, coloque o cursor no parágrafo e clique em um botão: ele acrescenta acima uma linha como [Coro] ou [Estrofa 1], que não é projetada e dá nome aos parágrafos seguintes. As palavras entre asteriscos, como Cristo *vive* em mim, são projetadas com a fonte de destaque do tema (sem os asteriscos): selecione-as e clique em Destacar ou Ctrl+B.</value>
+  </data>
+  <data name="Destacar.Letra" xml:space="preserve">
+    <value>Fonte para destacar</value>
+  </data>
+  <data name="Destacar.LetraAyuda" xml:space="preserve">
+    <value>A segunda fonte, para as palavras que na música estão entre asteriscos. Vazio: a mesma fonte, mais grossa</value>
+  </data>
+  <data name="Destacar.ElegirColor" xml:space="preserve">
+    <value>Escolher a cor das palavras destacadas</value>
+  </data>
+  <data name="Destacar.MismoColor" xml:space="preserve">
+    <value>Mesma cor</value>
+  </data>
+  <data name="Destacar.MismoColorAyuda" xml:space="preserve">
+    <value>As palavras destacadas ficam da mesma cor que o resto</value>
+  </data>
+  <data name="Destacar.ColorAyuda" xml:space="preserve">
+    <value>A cor das palavras destacadas. Vazio: a mesma do resto</value>
+  </data>
+  <data name="Destacar.ColorNombre" xml:space="preserve">
+    <value>Cor das palavras destacadas</value>
+  </data>
+  <data name="Destacar.TemaNota" xml:space="preserve">
+    <value>Para as palavras que você escreve entre asteriscos na música: Cristo *vive* em mim. No editor da música, selecione as palavras e pressione Ctrl+B.</value>
+  </data>
+  <data name="Destacar.DiapositivaAyuda" xml:space="preserve">
+    <value>A segunda fonte deste slide, para as palavras entre asteriscos. Vazio: a do tema</value>
   </data>
 </root>

@@ -37,4 +37,11 @@ public class ScreenPacingTests
         Assert.Equal(500, ScreenPacing.Interval(TimeSpan.Zero, Now, lowPerformance: true).TotalMilliseconds);
         Assert.True(ScreenPacing.LongSide(true) < ScreenPacing.LongSide(false));
     }
+
+    [Theory]
+    [InlineData("IGLESIA-PC", false, "IGLESIA-PC")]
+    [InlineData("Mac-de-la-iglesia", true, "Mac-de-la-iglesia.local")]
+    [InlineData("Mac-de-la-iglesia.local", true, "Mac-de-la-iglesia.local")]
+    public void A_Mac_is_found_by_its_name_with_local_behind(string machine, bool mac, string expected) =>
+        Assert.Equal(expected, StreamAddress.NetworkName(machine, mac));
 }

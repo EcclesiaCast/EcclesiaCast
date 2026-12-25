@@ -333,6 +333,10 @@
                                 <TextBlock Classes="fieldLabel" Text="Tipografía"/>
                                 <ComboBox Name="FontCombo" IsEditable="True"/>
 
+                                <TextBlock Classes="fieldLabel" Text="{t:T Destacar.Letra}"/>
+                                <ComboBox Name="EmphasisFontCombo" IsEditable="True"
+                                          ToolTip.Tip="{t:T Destacar.DiapositivaAyuda}"/>
+
                                 <TextBlock Classes="fieldLabel" Text="Tamaño de letra (puntos)"/>
                                 <controls:NumericField Name="SizeField" HorizontalAlignment="Left"
                                                        Minimum="8" Maximum="400" Step="1" Decimals="0"/>

@@ -2,7 +2,7 @@
 # (LooseTextTests). This list only goes down: a new text goes to
 # src/EcclesiaCast.Presentation/Strings/Textos.resx. After taking texts out,
 # run the tests with ECCLESIACAST_REGENERAR_TEXTOS=1 to write it again.
-# Total: 2258 lines in 148 files.
+# Total: 2245 lines in 148 files.
 1	src/EcclesiaCast.Desktop/App.axaml.cs
 10	src/EcclesiaCast.Desktop/Composition.cs
 48	src/EcclesiaCast.Desktop/Controls/BibleTab.axaml
@@ -36,7 +36,7 @@
 8	src/EcclesiaCast.Desktop/Views/BibleImportWindow.axaml
 4	src/EcclesiaCast.Desktop/Views/BiblePackageWindow.axaml
 80	src/EcclesiaCast.Desktop/Views/BroadcastStyleWindow.axaml
-11	src/EcclesiaCast.Desktop/Views/BroadcastWindow.axaml
+1	src/EcclesiaCast.Desktop/Views/BroadcastWindow.axaml
 1	src/EcclesiaCast.Desktop/Views/ChoiceWindow.axaml
 12	src/EcclesiaCast.Desktop/Views/ColorPickerWindow.axaml
 13	src/EcclesiaCast.Desktop/Views/FeedbackWindow.axaml
@@ -55,7 +55,7 @@
 13	src/EcclesiaCast.Desktop/Views/RemoteControlWindow.axaml
 50	src/EcclesiaCast.Desktop/Views/SettingsWindow.axaml
 83	src/EcclesiaCast.Desktop/Views/SongDesignerWindow.axaml
-19	src/EcclesiaCast.Desktop/Views/SongEditorWindow.axaml
+18	src/EcclesiaCast.Desktop/Views/SongEditorWindow.axaml
 15	src/EcclesiaCast.Desktop/Views/SongImportWindow.axaml
 4	src/EcclesiaCast.Desktop/Views/SplashWindow.axaml
 1	src/EcclesiaCast.Desktop/Views/SplashWindow.axaml.cs
@@ -90,7 +90,7 @@
 9	src/EcclesiaCast.Presentation/ViewModels/BibleFormatHelpViewModel.cs
 2	src/EcclesiaCast.Presentation/ViewModels/BibleImportViewModel.cs
 2	src/EcclesiaCast.Presentation/ViewModels/BiblePackageViewModel.cs
-9	src/EcclesiaCast.Presentation/ViewModels/BroadcastPagesViewModel.cs
+7	src/EcclesiaCast.Presentation/ViewModels/BroadcastPagesViewModel.cs
 12	src/EcclesiaCast.Presentation/ViewModels/BroadcastStyleViewModel.cs
 2	src/EcclesiaCast.Presentation/ViewModels/CountdownViewModel.cs
 12	src/EcclesiaCast.Presentation/ViewModels/FeedbackViewModel.cs
