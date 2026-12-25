@@ -254,7 +254,9 @@ y abre el editor, ya con la diapositiva del título.
   de seguridad.
 - **Restablecer diapositiva** (abajo, en el editor) devuelve la diapositiva a su
   formato: un título a título, un versículo a versículo, unos puntos a puntos,
-  con los cuadros en su lugar y el diseño del sermón. Lo que escribiste queda.
+  con los cuadros en su lugar y el diseño del sermón. Lo que escribiste queda,
+  y también las imágenes, las figuras, el fondo propio y los cuadros que
+  agregaste.
 - **Versículos de la Biblia:** **➕ Diapositiva** (arriba de la grilla) o
   **➕ Nueva diapositiva** (en el editor) → **Versículos de la Biblia…**.
   Escribí el pasaje (por ejemplo `Juan 2:3-7`), cuántos versículos van en cada
@@ -791,12 +793,14 @@ En el mismo editor (canciones y sermones):
 - **💾 Guardar como diseño…** guarda el armado entero de la diapositiva
   (imágenes, figuras, cuadros con sus textos de ejemplo y lugares).
   **Mis diseños ▾** lo pone en otra diapositiva, sin pisar lo que ya tiene
-  escrito, o lo borra.
+  escrito, o lo borra. Si esa diapositiva tiene imágenes o figuras que el
+  diseño no trae, antes pregunta.
 - En la **transmisión** (OBS o vMix) las imágenes y figuras salen igual, detrás o
   delante de la letra. La sombra, el borde y las tarjetas de los cuadros de
   texto y del QR se ven sólo en el proyector.
 - **Aplicar formato a todas** (o a las de este tipo) no copia ni borra imágenes
-  ni figuras; **Restablecer diapositiva** de una canción sí las quita.
+  ni figuras, ni el fondo propio de cada diapositiva; **Restablecer
+  diapositiva** tampoco las saca.
 
 Cada **canción puede tener su propio tema**, y cada **diapositiva** su propio
 diseño (clic derecho sobre la canción → *Editar canción (diseño)*).

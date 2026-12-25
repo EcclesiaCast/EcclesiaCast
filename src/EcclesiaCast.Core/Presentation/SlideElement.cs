@@ -100,6 +100,25 @@ public sealed record SlideElement(
     }
 
     /// <summary>
+    /// The height that keeps this element's proportion at <paramref name="width"/>
+    /// on an editor canvas that draws one slide pixel as <paramref name="scaleX"/>
+    /// across and <paramref name="scaleY"/> down. The proportion is the one of its
+    /// box over 1920×1080: on a screen of another shape the box is drawn stretched.
+    /// </summary>
+    public double HeightFor(double width, double scaleX, double scaleY) =>
+        width / scaleX * Height / Width * scaleY;
+
+    /// <summary>
+    /// A side typed in the numeric fields, in canvas units. One whose number was
+    /// not changed keeps its decimals, and a thin line is not made thicker.
+    /// </summary>
+    public static double TypedSide(double typed, double now, double scale, double most) =>
+        typed == Math.Max(SmallestTyped, Math.Round(now / scale)) ? now : Math.Clamp(typed * scale, SmallestTyped * scale, most);
+
+    /// <summary>The smallest side the fields take for a picture or a shape, in slide pixels.</summary>
+    public const double SmallestTyped = 1;
+
+    /// <summary>
     /// This element on another canvas: its box stretched with the screen, but
     /// a picture or a circle keeps its shape, in the middle of that box.
     /// </summary>

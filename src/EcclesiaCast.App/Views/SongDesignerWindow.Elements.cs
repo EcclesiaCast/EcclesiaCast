@@ -82,10 +82,19 @@ public partial class SongDesignerWindow
 
         try
         {
-            var name = SlideImages.Import(dialog.FileName);
+            // Looked at where it is: one that is no use is never copied into the folder.
+            if (!Controls.SlideDecor.CanRead(dialog.FileName))
+            {
+                NotAPicture();
+                return;
+            }
+
+            var name = SlideImages.Import(dialog.FileName, SlideImages.Folder, out var added);
+            if (added)
+                _brought.Add(name);
             if (Controls.SlideDecor.Picture(name) is not { } picture)
             {
-                Notice.Show("El archivo no se pudo leer como imagen, o es demasiado grande (más de 12000×12000).", "No se pudo agregar la imagen", NoticeKind.Error);
+                NotAPicture();
                 return;
             }
 
@@ -96,6 +105,30 @@ public partial class SongDesignerWindow
             Log.Error(ex, "No se pudo copiar la imagen {Path}", dialog.FileName);
             Notice.Show(ex.Message, "No se pudo agregar la imagen", NoticeKind.Error);
         }
+    }
+
+    private static void NotAPicture() => Notice.Show(
+        "El archivo no se pudo leer como imagen: está incompleto, o es demasiado grande (más de 12000×12000).",
+        "No se pudo agregar la imagen", NoticeKind.Error);
+
+    /// <summary>The pictures this window copied into the folder, which nothing had used before.</summary>
+    private readonly HashSet<string> _brought = [];
+
+    /// <summary>
+    /// A picture brought here and not kept (the window was cancelled, or it was
+    /// taken off again) would travel in every backup. Never one a slide kept or
+    /// a saved design uses.
+    /// </summary>
+    protected override void OnClosed(EventArgs e)
+    {
+        base.OnClosed(e);
+        if (_brought.Count == 0)
+            return;
+
+        var kept = (OwnSlideLayoutSettings.Current?.All ?? []).Select(l => l.Look);
+        if (Saved)
+            kept = kept.Concat(_overrides.OfType<SlideOverride>());
+        SlideImages.DropUnused(_brought, kept.SelectMany(o => o.FreeElements).Select(el => el.Image), SlideImages.Folder);
     }
 
     private void AddShape_Click(object sender, RoutedEventArgs e)
@@ -367,8 +400,16 @@ public partial class SongDesignerWindow
         if (prompt.ShowDialog() != true)
             return;
 
-        var replace = layouts.Has(prompt.Value)
-                      && Notice.Confirm($"Ya hay un diseño que se llama «{prompt.Value}».", "Reemplazarlo", "Guardar los dos");
+        var replace = false;
+        if (layouts.Has(prompt.Value))
+        {
+            // Esc and closing the question keep nothing.
+            if (Notice.Choose($"Ya hay un diseño que se llama «{prompt.Value}».", "Reemplazarlo", "Guardar los dos")
+                is not { } answer)
+                return;
+            replace = answer;
+        }
+
         var saved = layouts.Add(_overrides[Selected]!, prompt.Value, replace);
         Notice.Show($"Quedó guardado como «{saved.Name}». Lo encontrás en «Mis diseños».", "Diseño guardado");
     }
@@ -417,6 +458,12 @@ public partial class SongDesignerWindow
 
         if (_editing)
             CommitEdit();
+
+        // The design brings its own pictures and shapes, and there is no undo.
+        if (OwnSlideLayouts.TakesElements(layout.Look, _overrides[Selected])
+            && !Notice.Confirm($"Poner «{layout.Name}» saca las imágenes y figuras que tiene esta diapositiva. No se puede deshacer.",
+                "Ponerlo igual", destructive: true))
+            return;
 
         _touched.Add(Selected);
         _overrides[Selected] = EnsureBox(Selected, OwnSlideLayouts.Apply(layout.Look, _overrides[Selected]));

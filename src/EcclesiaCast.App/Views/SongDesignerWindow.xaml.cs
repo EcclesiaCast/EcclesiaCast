@@ -1186,9 +1186,14 @@ public partial class SongDesignerWindow : Window
         if (sender is not FrameworkElement { Tag: string handle })
             return;
 
+        // The smallest box of text is bigger than many a logo: a picture or a
+        // shape already smaller than that must not jump to it.
+        var (minWidth, minHeight) = OnElement
+            ? (Math.Min(10, BoxBorder.Width), Math.Min(10, BoxBorder.Height))
+            : (BoxGeometry.MinWidth, BoxGeometry.MinHeight);
         var (x, y, w, h) = BoxGeometry.Resize(handle,
             Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height,
-            e.HorizontalChange, e.VerticalChange, CanvasW, CanvasH);
+            e.HorizontalChange, e.VerticalChange, CanvasW, CanvasH, minWidth, minHeight);
 
         if (CurrentElement is { KeepsProportion: true } element)
         {
@@ -1259,6 +1264,8 @@ public partial class SongDesignerWindow : Window
         var h = BoxBorder.Height / Sy;
 
         _syncingBox = true;
+        BoxWField.Minimum = OnElement ? SlideElement.SmallestTyped : 100;
+        BoxHField.Minimum = OnElement ? SlideElement.SmallestTyped : 60;
         BoxXField.SetSilently(Math.Round(x));
         BoxYField.SetSilently(Math.Round(y));
         BoxWField.SetSilently(Math.Round(w));
@@ -1286,7 +1293,7 @@ public partial class SongDesignerWindow : Window
         var w = CanvasW * percent;
         var h = CanvasH * percent;
         if (CurrentElement is { KeepsProportion: true } element)
-            h = w * element.Height / element.Width;
+            h = element.HeightFor(w, Sx, Sy);
         if (h > CanvasH)
             (w, h) = (w * CanvasH / h, CanvasH);
         var centerX = Canvas.GetLeft(BoxBorder) + BoxBorder.Width / 2;
@@ -1307,10 +1314,16 @@ public partial class SongDesignerWindow : Window
 
         var w = Math.Clamp(BoxWField.Value * Sx, 20, CanvasW);
         var h = Math.Clamp(BoxHField.Value * Sy, 20, CanvasH);
-        if (CurrentElement is { KeepsProportion: true } element)
+        if (CurrentElement is { } element)
         {
-            var (pw, ph) = element.Proportional(w / Sx, h / Sy);
-            (w, h) = (pw * Sx, ph * Sy);
+            // Writing the X or the Y of a thin line leaves it as thin.
+            w = SlideElement.TypedSide(BoxWField.Value, BoxBorder.Width, Sx, CanvasW);
+            h = SlideElement.TypedSide(BoxHField.Value, BoxBorder.Height, Sy, CanvasH);
+            if (element.KeepsProportion && (w != BoxBorder.Width || h != BoxBorder.Height))
+            {
+                var (pw, ph) = element.Proportional(w / Sx, h / Sy);
+                (w, h) = (pw * Sx, ph * Sy);
+            }
         }
 
         Canvas.SetLeft(BoxBorder, Math.Clamp(BoxXField.Value * Sx, 0, CanvasW - w));

@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using EcclesiaCast.Core.Ui;
 
 namespace EcclesiaCast.App.Controls;
 
@@ -140,7 +141,7 @@ public partial class NumericField : UserControl
 
         // Half-typed values ("-", "1,") just wait; the box keeps what was typed
         // until it parses, so nothing is rewritten under the caret.
-        if (!TryParse(Entry.Text, out var parsed))
+        if (!NumberText.TryParse(Entry.Text, out var parsed))
             return;
 
         _writing = true;
@@ -186,13 +187,5 @@ public partial class NumericField : UserControl
         var step = Step * ((Keyboard.Modifiers & ModifierKeys.Shift) != 0 ? 10 : 1);
         Value = Clamp(Value + direction * step);
         ShowValue();
-    }
-
-    /// <summary>Accepts both decimal separators, so "1.15" and "1,15" both work.</summary>
-    private static bool TryParse(string text, out double value)
-    {
-        text = text.Trim();
-        return double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value)
-            || double.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
     }
 }

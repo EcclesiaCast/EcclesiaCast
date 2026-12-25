@@ -1,0 +1,91 @@
+using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Ui;
+
+namespace EcclesiaCast.Core.Tests.Presentation;
+
+/// <summary>What the slide designer works out: sizes of pictures, typed numbers and pictures brought in.</summary>
+public sealed class SlideEditingTests : IDisposable
+{
+    private readonly string _folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+
+    public SlideEditingTests() => Directory.CreateDirectory(_folder);
+
+    public void Dispose() => Directory.Delete(_folder, recursive: true);
+
+    [Theory]
+    [InlineData(1, 1)]
+    [InlineData(0.5, 0.5)]
+    [InlineData(1, 1.5)] // a 3:2 screen: drawn taller, as the box over 1920×1080 is
+    public void A_circle_resized_by_percent_stays_round_on_the_slide(double scaleX, double scaleY)
+    {
+        var circle = new SlideElement(ElementKind.Circle, 0, 0, 300, 300);
+
+        var height = circle.HeightFor(600 * scaleX, scaleX, scaleY);
+
+        Assert.Equal(600, height / scaleY, 6);
+    }
+
+    [Fact]
+    public void A_side_not_typed_keeps_its_size_however_thin()
+    {
+        // The field shows the rounded number of what the canvas has.
+        Assert.Equal(3.2, SlideElement.TypedSide(typed: 6, now: 3.2, scale: 0.5, most: 540));
+        Assert.Equal(50, SlideElement.TypedSide(typed: 100, now: 3.2, scale: 0.5, most: 540));
+        Assert.Equal(0.5, SlideElement.TypedSide(typed: 0, now: 3.2, scale: 0.5, most: 540));
+        Assert.Equal(540, SlideElement.TypedSide(typed: 5000, now: 3.2, scale: 0.5, most: 540));
+    }
+
+    [Theory]
+    [InlineData("1.15", true)]
+    [InlineData(" 92 ", true)]
+    [InlineData("NaN", false)]
+    [InlineData("-", false)]
+    public void Only_a_number_is_taken_as_one(string text, bool taken) =>
+        Assert.Equal(taken, NumberText.TryParse(text, out _));
+
+    private static readonly byte[] Png =
+    [
+        0x89, (byte)'P', (byte)'N', (byte)'G', 13, 10, 26, 10,
+        0, 0, 0, 2, (byte)'I', (byte)'D', (byte)'A', (byte)'T', 1, 2, 0, 0, 0, 0,
+        0, 0, 0, 0, (byte)'I', (byte)'E', (byte)'N', (byte)'D', 0, 0, 0, 0,
+    ];
+
+    // A header with a thumbnail's end mark inside, then the picture.
+    private static readonly byte[] Jpg = [0xFF, 0xD8, 0xFF, 0xE1, 0, 4, 0xFF, 0xD9, 0xFF, 0xDA, 0, 2, 1, 2, 3, 0xFF, 0xD9, 9];
+
+    private static readonly byte[] Bmp = [(byte)'B', (byte)'M', 10, 0, 0, 0, 1, 2, 3, 4];
+
+    private string File_(string name, byte[] bytes)
+    {
+        var path = Path.Combine(_folder, name);
+        File.WriteAllBytes(path, bytes);
+        return path;
+    }
+
+    [Fact]
+    public void A_picture_cut_short_is_not_whole()
+    {
+        foreach (var (name, bytes, cut) in new[] { ("a.png", Png, 14), ("a.jpg", Jpg, 4), ("a.bmp", Bmp, 3) })
+        {
+            Assert.True(SlideImages.IsWhole(File_(name, bytes)), name);
+            Assert.False(SlideImages.IsWhole(File_(name, bytes[..^cut])), name + " cut");
+        }
+    }
+
+    [Fact]
+    public void Only_the_pictures_brought_and_not_used_are_taken_out()
+    {
+        var library = Path.Combine(_folder, "imagenes");
+        var had = SlideImages.Import(File_("one.png", Png), library, out var first);
+        SlideImages.Import(File_("same.png", Png), library, out var again);
+        var used = SlideImages.Import(File_("two.jpg", Jpg), library, out _);
+        var unused = SlideImages.Import(File_("three.bmp", Bmp), library, out _);
+        Assert.Equal((true, false), (first, again));
+
+        SlideImages.DropUnused([used, unused], [used, null], library);
+
+        Assert.True(File.Exists(Path.Combine(library, had)));
+        Assert.True(File.Exists(Path.Combine(library, used)));
+        Assert.False(File.Exists(Path.Combine(library, unused)));
+    }
+}
