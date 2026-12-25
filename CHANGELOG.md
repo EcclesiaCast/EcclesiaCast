@@ -12,6 +12,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   posición, la vista previa con la forma de la salida y «▶ Reproducir», que nunca suena ni toca lo que
   está en vivo. En las tarjetas de Medios se ve la veladura del color propio. En pantallas chicas la
   ventana se desplaza, con «Guardar» y «Cancelar» siempre a la vista.
+- En esa ventana, un video sin miniatura también se puede encuadrar mientras se reproduce: «Al borde», el
+  imán y el relleno de los bordes ya funcionan. «El mismo video, desenfocado» se mueve en los bordes como
+  en la salida, y deslizar de costado en un trackpad no cambia el zoom.
 - La ventana «Salida para OBS o vMix» de la interfaz nueva es la de Windows: direcciones para un OBS en
   otra computadora (por nombre y por IP, con el aviso del firewall, que en Mac habla de la Mac), «La
   pantalla completa», «¿Dónde está el OBS?» para copiar las capas y «Forma de la transmisión» (16:9 o

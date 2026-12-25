@@ -477,6 +477,9 @@ Os endereços separados continuam funcionando igual. Os sermões têm o seu (/sa
   <data name="Medios.Propiedades.Color" xml:space="preserve">
     <value>Cor</value>
   </data>
+  <data name="Medios.Brillo.Titulo" xml:space="preserve">
+    <value>Brilho</value>
+  </data>
   <data name="Medios.Propiedades.BrilloAyuda" xml:space="preserve">
     <value>Abaixo de 0 escurece (ajuda a ler a letra por cima), acima de 0 clareia. Soma com o brilho da aba.</value>
   </data>

@@ -477,6 +477,9 @@ The separate addresses keep working the same. Sermons have their own (/salida/se
   <data name="Medios.Propiedades.Color" xml:space="preserve">
     <value>Color</value>
   </data>
+  <data name="Medios.Brillo.Titulo" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
   <data name="Medios.Propiedades.BrilloAyuda" xml:space="preserve">
     <value>Below 0 darkens (helps read the lyrics on top), above 0 lightens. It adds to the brightness of the tab.</value>
   </data>

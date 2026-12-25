@@ -25,7 +25,7 @@ namespace EcclesiaCast.Desktop.Tests;
 /// The media properties of 1.7.0 (batch 28aa): «Color», «Al borde», the magnet
 /// of the drag, the shape of the output and «Reproducir» with no sound.
 /// </summary>
-public sealed class MediaInspectorWindowTests
+public sealed partial class MediaInspectorWindowTests
 {
     private static T Named<T>(Window window, string name) where T : Control =>
         window.FindControl<T>(name) ?? throw new InvalidOperationException(name);
@@ -708,7 +708,7 @@ public sealed class MediaInspectorWindowTests
                 .Where(c => c is Button or TextBlock or ComboBox or CheckBox or NumericField && c.IsEffectivelyVisible);
             foreach (var control in controls)
             {
-                // Sideways nothing scrolls: it has to be inside as it is, and no narrower than it asks.
+                // Sideways nothing scrolls: it has to be inside as it is (that its letters are whole is in the review's test).
                 var at = control.TranslatePoint(default, scroll)!.Value;
                 Assert.True(at.X >= -0.5 && at.X + control.Bounds.Width <= scroll.Bounds.Width + 0.5,
                     $"{language} {control.GetType().Name} {control.Name} {(control as TextBlock)?.Text}: {at.X}+{control.Bounds.Width}");

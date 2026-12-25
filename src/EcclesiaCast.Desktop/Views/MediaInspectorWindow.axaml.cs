@@ -65,9 +65,6 @@ public sealed partial class MediaInspectorWindow : Window
         // Only a video file plays here (YouTube has its own player).
         PlayPreviewButton.IsVisible = viewModel.IsVideoFile && PlatformServices.Video?.Instance is not null;
 
-        // However it closes: the player and its file are let go.
-        Closed += (_, _) => Preview.Release();
-
         // A short screen (a notebook at 150 %) scrolls the two columns.
         ScreenFit.Limit(this);
         RefreshPreview();
@@ -405,7 +402,9 @@ public sealed partial class MediaInspectorWindow : Window
     /// <summary>The wheel moves the «Zoom» field by its own step.</summary>
     private void PreviewFrame_Wheel(object? sender, PointerWheelEventArgs e)
     {
-        ZoomField.Value += e.Delta.Y > 0 ? FramingGestures.WheelZoomStep : -FramingGestures.WheelZoomStep;
+        // A trackpad also slides sideways, which is no zoom.
+        if (e.Delta.Y != 0)
+            ZoomField.Value += e.Delta.Y > 0 ? FramingGestures.WheelZoomStep : -FramingGestures.WheelZoomStep;
         e.Handled = true;
     }
 

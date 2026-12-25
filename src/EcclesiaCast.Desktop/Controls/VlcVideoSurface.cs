@@ -133,6 +133,16 @@ public sealed class VlcVideoSurface : Panel
     /// <summary>Whether what plays was opened with no sound at all (for the tests).</summary>
     internal bool OpenedSilent => _openedSilent;
 
+    /// <summary>How many blocks of sound were decoded of what plays (for the tests).</summary>
+    internal int SoundDecoded
+    {
+        get
+        {
+            using var playing = _player?.Media;
+            return playing?.Statistics.DecodedAudio ?? 0;
+        }
+    }
+
     /// <summary>The picture the frames are drawn in (for the tests).</summary>
     internal Image Surface => _surface;
 

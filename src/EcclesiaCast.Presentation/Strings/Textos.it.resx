@@ -477,6 +477,9 @@ Gli indirizzi separati continuano a funzionare come prima. Le prediche hanno il 
   <data name="Medios.Propiedades.Color" xml:space="preserve">
     <value>Colore</value>
   </data>
+  <data name="Medios.Brillo.Titulo" xml:space="preserve">
+    <value>Luminosità</value>
+  </data>
   <data name="Medios.Propiedades.BrilloAyuda" xml:space="preserve">
     <value>Sotto 0 scurisce (aiuta a leggere il testo sopra), sopra 0 schiarisce. Si somma alla luminosità della scheda.</value>
   </data>

@@ -129,9 +129,12 @@ public sealed class FramedMediaPreview : Grid
 
     public double TabBrightness { get => GetValue(TabBrightnessProperty); set => SetValue(TabBrightnessProperty, value); }
 
-    /// <summary>The shape of the picture drawn, null while there is none.</summary>
+    /// <summary>
+    /// The shape of the picture drawn, null while there is none. A video with
+    /// no poster has the one of its frames, once it plays.
+    /// </summary>
     public Size? PictureShape =>
-        _picture.Source is { Size: { Width: > 0, Height: > 0 } size } ? size : null;
+        (_picture.Source ?? _video?.Surface.Source) is { Size: { Width: > 0, Height: > 0 } size } ? size : null;
 
     /// <summary>The screen rectangle, inside this control (for the tests).</summary>
     internal Rect Screen => _screen;
@@ -200,15 +203,9 @@ public sealed class FramedMediaPreview : Grid
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnDetachedFromVisualTree(e);
-        Release();
-    }
 
-    /// <summary>
-    /// Lets go of the player, its file and the output: when it leaves its window
-    /// (closing one does that), and the properties window asks for it on closing too.
-    /// </summary>
-    public void Release()
-    {
+        // Closing its window, however it closes, takes it out of the tree: the
+        // player, its file and the output are let go here and nowhere else.
         OutputCanvas.Main.Changed -= OnCanvasChanged;
         StopVideo();
     }
@@ -233,9 +230,18 @@ public sealed class FramedMediaPreview : Grid
 
         if (_video is null)
         {
-            _video = AddLayer(
-                new VlcVideoSurface { HoldFade = TimeSpan.Zero, LogName = "Video de la vista previa" }, // no se traduce
-                VideoLayer);
+            // «El mismo video, desenfocado» moves in the bars, as on the output.
+            var video = new VlcVideoSurface
+            {
+                HoldFade = TimeSpan.Zero, DrawsOwnBackdrop = true, LogName = "Video de la vista previa", // no se traduce
+            };
+            // With no poster, only now is it known what shape it has.
+            video.FirstFrame += (_, _) =>
+            {
+                if (_video == video && _picture.Source is null)
+                    Reframe();
+            };
+            _video = AddLayer(video, VideoLayer);
         }
 
         _videoMedia = media.Id;
@@ -251,6 +257,8 @@ public sealed class FramedMediaPreview : Grid
         _video = null;
         video.Dispose();
         (_stage ?? (Panel)this).Children.Remove(video);
+        if (_picture.Source is null)
+            Reframe(); // its fill goes with it
     }
 
     /// <summary>Plays the video again from its beginning (a new cut).</summary>
@@ -312,7 +320,7 @@ public sealed class FramedMediaPreview : Grid
 
         // Same rule as the projector: the fill is painted only where the
         // picture leaves the screen uncovered.
-        var needsFill = _picture.Source is not null && MediaFraming.NeedsFill(media);
+        var needsFill = PictureShape is not null && MediaFraming.NeedsFill(media);
         var fillPath = needsFill && FillMedia is { } fill ? PathFor(fill, UseOriginal) : null;
         var fillSource = fillPath is null ? null
             : Pictures.Load(fillPath, WidthFor(FillMedia, fillPath, UseOriginal ? DecodeWidth : 0));
@@ -484,8 +492,7 @@ public sealed class FramedMediaPreview : Grid
         if (width <= 0 || height <= 0)
             return;
 
-        Size? shape = _picture.Source is { Size: { Width: > 0, Height: > 0 } size } ? size : null;
-        var natural = MediaFraming.NaturalBounds(Media, shape, CanvasWidth, CanvasHeight);
+        var natural = MediaFraming.NaturalBounds(Media, PictureShape, CanvasWidth, CanvasHeight);
 
         // A hopelessly long strip must not shrink the screen to a speck.
         var world = new Rect(0, 0, CanvasWidth, CanvasHeight)

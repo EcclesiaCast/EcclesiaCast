@@ -195,6 +195,14 @@ el código, no se probó abierta).
 - Con «▶ Reproducir», el desenfoque se aplica al video del recuadro sin achicarlo, así que se ve mucho
   más borroso que en la salida (`Controls/FramedMediaPreview.cs`).
 
+Encontrado al revisar la 28aa, leyendo el código:
+
+- En la interfaz de siempre, escribir «NaN» en un campo de números se acepta como valor
+  (`NumberFieldText.TryParse`). La nueva lo ignora.
+- En las dos: el desenfoque de la salida se mide en puntos de esa ventana, no en proporción a su ancho.
+  En una salida de menos de 1920 puntos (una LED chica, o una pantalla con escala de 150 %) el fondo se ve
+  algo más borroso que en la vista previa.
+
 ### Una placa con QR y nombre largo se sale de una salida vertical (24/12/2026)
 
 Encontrado al revisar la tanda 28y, dibujando la interfaz nueva; la de siempre usa las mismas medidas,

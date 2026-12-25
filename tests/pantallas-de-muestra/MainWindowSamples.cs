@@ -344,6 +344,9 @@ internal sealed class MainWindowSamples : IDisposable
     /// <summary>The window of «Anuncio con QR…»: cancelled unless a test puts its own.</summary>
     public IQrAnnouncementDialog QrDialog { get; set; } = Nothing.Of<IQrAnnouncementDialog>();
 
+    /// <summary>«Propiedades…» of a media: cancelled unless a test puts its own.</summary>
+    public IMediaInspector MediaInspector { get; set; } = Nothing.Of<IMediaInspector>();
+
     public ISettingsStore Settings { get; }
 
     public ISongRepository Songs { get; }
@@ -401,7 +404,7 @@ internal sealed class MainWindowSamples : IDisposable
             songDesigner: Nothing.Of<ISongDesigner>(),
             quickTextEditor: Nothing.Of<IQuickTextEditor>(),
             media: new MediaRepository(Database),
-            mediaInspector: Nothing.Of<IMediaInspector>(),
+            mediaInspector: MediaInspector,
             playlists: new PlaylistRepository(Database),
             youTube: Nothing.Of<IYouTubeBrowser>(),
             logos: new LogoRepository(Database),

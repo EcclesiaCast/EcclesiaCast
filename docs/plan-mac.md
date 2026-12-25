@@ -2951,3 +2951,32 @@ Sin comprobar: el programa abierto, un celular leyendo la pantalla y una Mac rea
 achica a la escala del recuadro (WPF se lo aplica entero al video, que se ve mucho más borroso que
 proyectado). La ventana se desplaza en pantallas chicas y los botones quedan fijos abajo. La veladura de
 las tarjetas de Medios la pone `FramedMediaPreview`; `SlideThumbnail` ya la tenía.
+
+### Revisión de la 28aa (25/12/2026)
+
+El punto 8 se comparó con el código de WPF, que se comporta igual que antes: en `MediaInspectorViewModel`
+sólo hay agregados, y en `VlcVideoSurface` (que usan las salidas) sólo lecturas para las pruebas. Se
+encontró y se arregló, todo en la interfaz nueva:
+
+- **Un video sin miniatura no se podía encuadrar.** «Al borde», el imán y el relleno necesitan la forma de
+  la imagen, y sin miniatura no había. Ahora, mientras se reproduce, la toman del video.
+- «El mismo video, desenfocado» quedaba quieto en los bordes de la vista previa; en la salida se mueve.
+- Deslizar de costado en un trackpad achicaba el zoom (de antes de la tanda).
+- «NaN» escrito en un campo de números se guardaba como posición.
+- «Brillo» salía en español en los otros tres idiomas, al lado de «Tinte» ya traducido.
+
+**`Closed += Preview.Release()` sobraba**, no faltaba una prueba: cerrar de cualquier forma saca el
+recuadro de la ventana, y ahí se sueltan el reproductor y el archivo. Se sacó, y las pruebas fallan si se
+quita lo que queda.
+
+Pruebas nuevas: ni un bloque de sonido decodificado con un archivo que sí trae audio (en silencio, por la
+salida «dummy» de VLC); cerrar mientras carga; archivo que falta, roto, cortado o con el recorte pasado
+del final; cambiar de medio; cerrar la ventana de la que salió; números con coma, con punto y a medio
+escribir; «Al borde» medido en la salida con fotos chica, panorámica y vertical; la vista previa contra la
+salida, píxel por píxel, en 16:9, 3:2 y 9:16 con las dos veladuras y el desenfoque; que lo guardado llegue
+a la pantalla y a la tarjeta; y que ninguna letra quede cortada en los cinco idiomas. Se rompieron doce
+cosas a propósito y cada una hizo fallar alguna prueba.
+
+Quedan anotadas en `docs/pendientes.md` dos cosas que no son de la tanda.
+
+Sin comprobar: el programa abierto, un trackpad, una LED y una Mac reales.
