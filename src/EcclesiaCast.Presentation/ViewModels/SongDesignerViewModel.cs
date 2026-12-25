@@ -117,6 +117,8 @@ public sealed partial class SongDesignerViewModel
         _song = song;
         _theme = theme;
         _look = look;
+        if (look is not null)
+            look.HasQrSlide = () => _working!.Any(s => SermonSlides.FormatOf(s.Label) == SermonFormat.QrAnnouncement);
         _colorPicker = colorPicker;
         FontNames = fonts.InstalledFamilies();
         _overrides = song.Sections.Select(s => s.GetOverride()).ToList();
@@ -357,7 +359,7 @@ public sealed partial class SongDesignerViewModel
     public SlideContent BuildSlide(int slide)
     {
         var (main, second) = SermonVerses.Shown(_texts[slide], _overrides[slide]);
-        return new SlideContent(main, CaptionAt(slide), second, ThemeAt(slide), _overrides[slide]);
+        return SlideContent.FromMarked(main, CaptionAt(slide), second, ThemeAt(slide), _overrides[slide]);
     }
 
     /// <summary>The theme a slide is drawn with: the sermon's, or the Bible's for a verse in the Bible's look.</summary>
@@ -629,7 +631,7 @@ public sealed partial class SongDesignerViewModel
             return new SongInlineEdit(
                 extra.Text, extra.FontFamily ?? theme.FontFamily, extra.FontSize, extra.Bold, extra.Italic,
                 extra.Color, extra.AlignH, extra.AlignV,
-                new SlideContent(main, CaptionAt(slide), second, theme,
+                SlideContent.FromMarked(main, CaptionAt(slide), second, theme,
                     ReplaceBox(over, SelectedBox, b => b with { Text = string.Empty })));
         }
 
@@ -844,7 +846,8 @@ public sealed partial class SongDesignerViewModel
     /// <summary>
     /// Gives every slide the design of this one. The extra boxes are words belonging to
     /// one slide — copying them everywhere would stamp "Serie: …" across the whole song —
-    /// so each slide keeps its own. A slide under the theme has no format to hand out;
+    /// so each slide keeps its own, as it does its pictures and shapes and its own
+    /// background, which are not format either. A slide under the theme has no format to hand out;
     /// the button then means "put them all back under the theme".
     /// </summary>
     public void ApplyToAll(int slide)
@@ -869,7 +872,11 @@ public sealed partial class SongDesignerViewModel
 
         for (var i = 0; i < _overrides.Count; i++)
         {
-            _overrides[i] = source is null ? null : source with { Boxes = _overrides[i]?.Boxes };
+            var own = _overrides[i];
+            var kept = new SlideOverride(Elements: own?.Elements, BackgroundMediaId: own?.BackgroundMediaId);
+            _overrides[i] = source is null
+                ? kept.IsEmpty ? null : kept
+                : source with { Boxes = own?.Boxes, Elements = own?.Elements, BackgroundMediaId = own?.BackgroundMediaId };
             _touched.Add(i);
         }
     }
@@ -914,7 +921,8 @@ public sealed partial class SongDesignerViewModel
             var section = _working[i];
             var text = _texts[i].Trim();
             if (text.Length == 0 && _added.Contains(section)
-                && (_overrides[i]?.TextBoxes.All(b => string.IsNullOrWhiteSpace(b.Text)) ?? true))
+                && (_overrides[i]?.TextBoxes.All(b => string.IsNullOrWhiteSpace(b.Text)) ?? true)
+                && (_overrides[i]?.FreeElements.Count ?? 0) == 0)
                 continue; // a new slide left empty is not kept
 
             // A song keeps its words when its box is left empty; a sermon's

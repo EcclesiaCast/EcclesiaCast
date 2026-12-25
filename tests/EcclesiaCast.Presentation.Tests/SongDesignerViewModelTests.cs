@@ -488,6 +488,49 @@ public sealed class SongDesignerViewModelTests
         Assert.Empty(song.Sections[0].GetOverride()!.TextBoxes);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Applying_to_all_keeps_the_pictures_and_the_background_of_each_slide(bool withDesign)
+    {
+        var own = new SlideOverride(FontFamily: "Arial", BackgroundMediaId: 7,
+            Elements: [new SlideElement(ElementKind.Circle, 10, 20, 300, 300)]);
+        var song = TwoSlides(System.Text.Json.JsonSerializer.Serialize(own));
+        song.Sections[0].SetOverride(withDesign
+            ? new SlideOverride(FontFamily: "Georgia", BackgroundMediaId: 3,
+                Elements: [new SlideElement(ElementKind.Line, 0, 0, 900, 10)])
+            : null);
+        var vm = New(song);
+
+        vm.ApplyToAll(0);
+        vm.Save();
+
+        var second = song.Sections[1].GetOverride()!;
+        Assert.Equal(withDesign ? "Georgia" : null, second.FontFamily);
+        Assert.Equal(7, second.BackgroundMediaId);
+        Assert.Equal(ElementKind.Circle, Assert.Single(second.FreeElements).Kind);
+        if (withDesign)
+        {
+            Assert.Equal(3, song.Sections[0].GetOverride()!.BackgroundMediaId);
+            Assert.Equal(ElementKind.Line, Assert.Single(song.Sections[0].GetOverride()!.FreeElements).Kind);
+        }
+    }
+
+    [Fact]
+    public void The_words_between_asterisks_are_shown_as_emphasis_and_saved_as_written()
+    {
+        var song = TwoSlides();
+        song.Sections[0].Text = "Santo es *el Señor*";
+        var vm = New(song);
+
+        var slide = vm.BuildSlide(0);
+        vm.Save();
+
+        Assert.Equal("Santo es el Señor", slide.MainText);
+        Assert.Equal(new TextSpan(9, 8), Assert.Single(slide.Emphasis));
+        Assert.Equal("Santo es *el Señor*", song.Sections[0].Text);
+    }
+
     [Fact]
     public void Applying_a_slide_that_follows_the_theme_puts_all_back_under_it()
     {
