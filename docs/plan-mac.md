@@ -2742,15 +2742,18 @@ borde, cuadros con QR, «Destacar», brillo y tinte del medio, la forma de cada 
 PREVIEW, tarjetas, escenario y multivista), el área de la pantalla LED y el patrón de prueba, el texto
 rápido junto a la placa y la transmisión vertical. Al guardar, los editores no borran nada de eso.
 
-1. **Ajustes → Pantallas → «Pantalla LED»** (M). Sin esto, una LED sólo se configura abriendo la de
+**Hechos en la 28x (24/12/2026):** 1, 2, 3 y 11, y «Qué falta en Mac» y `sitio/mac.html` (sin publicar)
+ya nombran del 4 al 10. Quedan del 4 al 10.
+
+1. ~~**Ajustes → Pantallas → «Pantalla LED»** (M).~~ Sin esto, una LED sólo se configura abriendo la de
    siempre. Falta la sección entera: a qué salida se aplica, la casilla, ancho, alto, desde dónde,
    «Dónde va», el resumen y el botón del patrón (que se apaga al cerrar Ajustes); en los números, ↑ y ↓
    de a 1 y con Shift de a 10, y Enter toma el valor.
    WPF: `Views/SettingsWindow.xaml(.cs)`. Común: `MainViewModel.OutputArea.cs`.
-2. **A− / A+ del versículo en vivo** (C). Tres botones en la barra de la Biblia, con el tamaño en
+2. ~~**A− / A+ del versículo en vivo** (C).~~ Tres botones en la barra de la Biblia, con el tamaño en
    amarillo cuando cambió. WPF: `MainWindow.xaml` («SmallerVerseCommand»). Común:
    `MainViewModel.VerseSize.cs`.
-3. **Ajustes → «Canciones»** (C). Las dos casillas: diapositiva del título y el autor al empezar, y
+3. ~~**Ajustes → «Canciones»** (C).~~ Las dos casillas: diapositiva del título y el autor al empezar, y
    diapositiva vacía al terminar. Si están prendidas desde la de siempre, ya funcionan.
    WPF: `Views/SettingsWindow.xaml` (`SongsPill`). Común: `SongTitleSlide`, `SongEndSlide`.
 4. **Anuncio con QR** (M). Falta la ventana (título, texto, QR guardados, vista del código) y sus
@@ -2795,17 +2798,17 @@ rápido junto a la placa y la transmisión vertical. Al guardar, los editores no
     `Services/SongDesignerService.cs`, `Services/ThemeManagerDialogService.cs`,
     `Controls/DesignShapeBar.cs`, `Services/DesignShapeQuestion.cs`, `Views/{SongDesigner,SermonDesign,ThemeManager,NamePlateDesigner,LookGallery}Window`.
     Avalonia: `SlideView.CanvasSource` ya existe; a `SlideThumbnail` le falta `CanvasShape`.
-11. **Cuenta regresiva «detenida»** (C, un renglón). La palabra al lado del reloj de la barra de abajo
+11. ~~**Cuenta regresiva «detenida»** (C, un renglón).~~ La palabra al lado del reloj de la barra de abajo
     cuando la cuenta no corre porque no está en vivo. La explicación ya sale al dejar el mouse sobre el
     reloj y en la pestaña. WPF: `MainWindow.xaml`. Común: `IsCountdownHeld`. Avalonia:
     `Views/MainWindow.axaml`, al lado de «en pausa».
 
+**Distinto a propósito (28x):** la ayuda de la LED vertical nombra la Mac cuando corre en una
+(«poné en la Mac una resolución…»); en Windows dice lo mismo que la de siempre.
+
 **Distinto a propósito:** Avalonia separa las letras de todo un párrafo por igual. Si en una Mac la
 letra de «Destacar» no tiene negrita propia y se simula, usa la separación de la letra principal; se
 mide y se dibuja igual, así que nada se corta.
-
-**Para la 28x:** «Qué falta en Mac» (`MissingOnMac.cs` y `sitio/mac.html`) todavía no nombra estos
-puntos. Los que no se porten antes de la beta hay que sumarlos ahí.
 
 **Quedó igual que en la prueba.7, por corregir en las dos líneas:** en el diseñador de WPF, «Aplicar a
 todas» copia también el fondo propio de esa diapositiva a las demás, o se los saca

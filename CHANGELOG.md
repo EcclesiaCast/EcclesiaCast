@@ -7,6 +7,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En la interfaz nueva ya se puede configurar una pantalla LED (Ajustes → Pantallas → «Pantalla LED»),
+  con su patrón de prueba, que se va al cerrar Ajustes; achicar y agrandar la letra del versículo en
+  vivo (A− y A+ en la barra de la Biblia); y prender las diapositivas del título y la vacía en Ajustes
+  → «Canciones». Con la cuenta regresiva esperando la salida, la barra de abajo dice «detenida».
+  «Qué falta en Mac» y la página de Mac nombran lo que todavía no está de la 1.7.0.
 - La interfaz nueva recibe la 1.7.0 de Windows. Ya dibuja en la salida el brillo y el tinte propios de
   cada medio, el fondo propio de cada diapositiva, las imágenes, figuras y códigos QR, las palabras
   para destacar, el texto rápido junto a la placa, la forma de cada salida y el área de una pantalla
