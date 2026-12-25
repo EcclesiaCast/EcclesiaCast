@@ -2804,7 +2804,10 @@ ya nombran del 4 al 10. Quedan del 4 al 10.
     `Views/MainWindow.axaml`, al lado de «en pausa».
 
 **Distinto a propósito (28x):** la ayuda de la LED vertical nombra la Mac cuando corre en una
-(«poné en la Mac una resolución…»); en Windows dice lo mismo que la de siempre.
+(«poné en la Mac una resolución…»); en Windows dice lo mismo que la de siempre. Un número que no sirve
+(vacío o con letras) vuelve al último bueno al apretar Enter o salir de la casilla; según el código, en la de siempre queda
+escrito y marcado en rojo. Y si se proyecta algo con el patrón puesto, al sacarlo la salida no se apaga
+(la de siempre la apaga: ver `docs/pendientes.md`).
 
 **Distinto a propósito:** Avalonia separa las letras de todo un párrafo por igual. Si en una Mac la
 letra de «Destacar» no tiene negrita propia y se simula, usa la separación de la letra principal; se
@@ -2851,3 +2854,27 @@ falta en Mac».
 Van en ese orden: la 28y, la 28z, la 28ab y la 28ac tocan el diseñador, así que no conviene hacerlas a la
 vez. La 28x y la 28aa sí pueden ir en paralelo con otra. Para la primera prueba en una iglesia con LED
 alcanza con la 28x.
+
+### Revisión de la 28x (24/12/2026)
+
+Los puntos 1, 2, 3 y 11 se compararon con el código de WPF. A−/A+, las casillas de «Canciones» y la palabra
+«detenida» estaban bien. Se encontró y se arregló:
+
+- **Número a medio escribir en la LED.** Al cambiar de salida, o al desenchufarla, se escribía en la que
+  quedaba y le prendía el área. Avalonia avisa que la casilla perdió el foco también cuando se apaga o se
+  cierra su ventana; WPF no toma el número en esos casos. Por lo mismo, Esc y ✕ lo tomaban. Ahora las cuatro
+  casillas sólo escriben con Enter, con las flechas o al pasar a otra (`UpdateSourceTrigger=Explicit`).
+  **Tenerlo en cuenta en toda casilla que se tome al salir.**
+- **El patrón apagaba la salida en uso.** Si el patrón la había prendido y después se proyectaba algo, al
+  sacarlo o cerrar Ajustes se apagaba. El arreglo está en el modelo común, pero sólo vale para la interfaz
+  nueva (`GuardsTheChoice`); una prueba fija las dos conductas.
+- **«Otro lugar»** se podía elegir a mano y quedaba escrito aunque el área estuviera en otro lado.
+- **«Qué falta en Mac».** Lo de la 1.7 estaba bajo «1.6»: tiene grupo propio. Se corrigieron textos en
+  español, inglés, portugués e italiano.
+- **La barra de la Biblia no estaba mal en Avalonia: estaba mal la imagen de WPF.** El banco no muestra la
+  ventana, y con la ventana oculta WPF no acomoda los botones. Con la regla del programa
+  (`MainLayout.BibleToolsGoBelowTitle`) las dos los bajan a un segundo renglón en los mismos anchos: abajo a
+  1280, 1366 y 1500, al lado del título a 1920. Se corrigió el banco, y una prueba mira que entren en los
+  cuatro idiomas.
+
+Sin comprobar: el programa abierto, una LED y una Mac reales.

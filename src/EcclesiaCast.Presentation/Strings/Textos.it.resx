@@ -32,13 +32,13 @@
     <value>Schermo LED</value>
   </data>
   <data name="Ajustes.Led.Explicacion" xml:space="preserve">
-    <value>I controller degli schermi LED ricevono 1920×1080 e mostrano solo un rettangolo grande quanto lo schermo (per esempio 1152×768), quasi sempre dall’angolo in alto a sinistra. Scrivi quella misura e l’immagine va lì, con la sua forma; il resto dell’uscita resta nero.</value>
+    <value>I controller degli schermi LED ricevono 1920×1080 e mostrano solo un rettangolo grande quanto lo schermo (per esempio 1152×768), quasi sempre dall'angolo in alto a sinistra. Scrivi quella misura e l'immagine va lì, con la sua forma; il resto dell'uscita resta nero.</value>
   </data>
   <data name="Ajustes.Led.Vertical" xml:space="preserve">
-    <value>Un LED verticale (per esempio 768×1152) si scrive allo stesso modo, con l’altezza maggiore della larghezza. Uno più largo dell’uscita (per esempio 2048×768 con un’uscita di 1920×1080) non ci sta intero: imposta in Windows una risoluzione che lo contenga, oppure scrivi una misura con la stessa forma che ci stia (2048×768 è 8:3, come 1920×720) e lascia che il controller la ingrandisca. In entrambi i casi il testo prende la forma dello schermo.</value>
+    <value>Uno schermo LED verticale (per esempio 768×1152) si scrive allo stesso modo, con l'altezza maggiore della larghezza. Uno più largo dell'uscita (per esempio 2048×768 con un'uscita di 1920×1080) non ci sta intero: imposta in Windows una risoluzione che lo contenga, oppure scrivi una misura con la stessa forma che ci stia (2048×768 è 8:3, come 1920×720) e lascia che il controller la ingrandisca. In entrambi i casi il testo prende la forma dello schermo.</value>
   </data>
   <data name="Ajustes.Led.VerticalMac" xml:space="preserve">
-    <value>Un LED verticale (per esempio 768×1152) si scrive allo stesso modo, con l’altezza maggiore della larghezza. Uno più largo dell’uscita (per esempio 2048×768 con un’uscita di 1920×1080) non ci sta intero: imposta sul Mac una risoluzione che lo contenga, oppure scrivi una misura con la stessa forma che ci stia (2048×768 è 8:3, come 1920×720) e lascia che il controller la ingrandisca. In entrambi i casi il testo prende la forma dello schermo.</value>
+    <value>Uno schermo LED verticale (per esempio 768×1152) si scrive allo stesso modo, con l'altezza maggiore della larghezza. Uno più largo dell'uscita (per esempio 2048×768 con un'uscita di 1920×1080) non ci sta intero: imposta sul Mac una risoluzione che lo contenga, oppure scrivi una misura con la stessa forma che ci stia (2048×768 è 8:3, come 1920×720) e lascia che il controller la ingrandisca. In entrambi i casi il testo prende la forma dello schermo.</value>
   </data>
   <data name="Ajustes.Led.Ajustar" xml:space="preserve">
     <value>Regola</value>
@@ -47,10 +47,10 @@
     <value>Quale schermo si regola</value>
   </data>
   <data name="Ajustes.Led.AjustarAyuda" xml:space="preserve">
-    <value>L’uscita e lo schermo del palco hanno ciascuno la propria area e la propria forma: ciò che cambi in uno non tocca l’altro</value>
+    <value>L'uscita e lo schermo del palco hanno ciascuno la propria area e la propria forma: ciò che cambi in uno non tocca l'altro</value>
   </data>
   <data name="Ajustes.Led.Parte" xml:space="preserve">
-    <value>L’immagine occupa solo una parte di questa uscita</value>
+    <value>L'immagine occupa solo una parte di questa uscita</value>
   </data>
   <data name="Ajustes.Led.Ancho" xml:space="preserve">
     <value>Larghezza</value>
@@ -68,25 +68,25 @@
     <value>Da sinistra</value>
   </data>
   <data name="Ajustes.Led.IzquierdaNombre" xml:space="preserve">
-    <value>Pixel dal lato sinistro dell’uscita</value>
+    <value>Pixel dal lato sinistro dell'uscita</value>
   </data>
   <data name="Ajustes.Led.Arriba" xml:space="preserve">
-    <value>Dall’alto</value>
+    <value>Dall'alto</value>
   </data>
   <data name="Ajustes.Led.ArribaNombre" xml:space="preserve">
-    <value>Pixel dall’alto dell’uscita</value>
+    <value>Pixel dall'alto dell'uscita</value>
   </data>
   <data name="Ajustes.Led.DondeVa" xml:space="preserve">
     <value>Dove va</value>
   </data>
   <data name="Ajustes.Led.DondeVaNombre" xml:space="preserve">
-    <value>Dove va l’immagine dentro l’uscita</value>
+    <value>Dove va l'immagine dentro l'uscita</value>
   </data>
   <data name="Ajustes.Led.DondeVaAyuda" xml:space="preserve">
-    <value>Scegli dove comincia lo schermo LED dentro l’uscita: i numeri di «Da sinistra» e «Dall’alto» si calcolano da soli, e se cambi la misura l’immagine resta in quel posto</value>
+    <value>Scegli dove comincia lo schermo LED dentro l'uscita: i numeri di «Da sinistra» e «Dall'alto» si calcolano da soli, e se cambi la misura l'immagine resta in quel posto</value>
   </data>
   <data name="Ajustes.Led.PatronAyuda" xml:space="preserve">
-    <value>Un bordo rosso, gli angoli e un cerchio: se manca un lato, l’immagine è tagliata o spostata da quella parte; se il cerchio sembra ovale, il controller allunga l’immagine</value>
+    <value>Un bordo rosso, gli angoli e un cerchio: se manca un lato, l'immagine è tagliata o spostata da quella parte; se il cerchio sembra ovale, il controller allunga l'immagine</value>
   </data>
   <data name="Ajustes.Led.PatronExplicacion" xml:space="preserve">
     <value>Con il motivo di prova sullo schermo, regola i numeri finché vedi tutto il bordo rosso e il cerchio è rotondo. Nei numeri, le frecce ↑ e ↓ aggiungono o tolgono 1 (con Shift, 10). Il motivo se ne va chiudendo questa finestra.</value>
@@ -136,46 +136,49 @@
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>ferma</value>
   </data>
+  <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
+    <value>Le novità arrivate su Windows con la 1.7</value>
+  </data>
   <data name="Falta.Qr.Titulo" xml:space="preserve">
     <value>Annunci con codice QR</value>
   </data>
   <data name="Falta.Qr.Detalle" xml:space="preserve">
-    <value>non si può ancora crearne uno nuovo né cambiarne il link. Quelli fatti su Windows si proiettano bene.</value>
+    <value>Non si può ancora crearne uno nuovo né cambiarne il link. Quelli fatti su Windows si proiettano bene.</value>
   </data>
   <data name="Falta.Placas.Titulo" xml:space="preserve">
     <value>Targhette con QR, anteprima e dimensione propria</value>
   </data>
   <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>nella scheda Targhette non si può mettere un codice QR a una targhetta, vedere come viene prima di mostrarla né cambiare la dimensione di una sola.</value>
+    <value>Nella scheda Targhette non si può mettere un codice QR su una targhetta, vedere come viene prima di mostrarla né cambiare la dimensione di una sola.</value>
   </data>
   <data name="Falta.Direcciones.Titulo" xml:space="preserve">
     <value>Indirizzi per OBS e diretta verticale</value>
   </data>
   <data name="Falta.Direcciones.Detalle" xml:space="preserve">
-    <value>la finestra della diretta non mostra gli indirizzi per un OBS su un altro computer né quello a schermo intero, e non lascia scegliere tra orizzontale e verticale (16:9 o 9:16).</value>
+    <value>La finestra della diretta non mostra gli indirizzi per un OBS su un altro computer né quello a schermo intero, e non lascia scegliere tra orizzontale e verticale (16:9 o 9:16).</value>
   </data>
   <data name="Falta.Destacar.Titulo" xml:space="preserve">
     <value>Mettere in risalto parole con un altro carattere</value>
   </data>
   <data name="Falta.Destacar.Detalle" xml:space="preserve">
-    <value>manca il pulsante «Risalta» e non si può scegliere il secondo carattere. Le parole tra *asterischi* escono già in risalto.</value>
+    <value>Manca il pulsante «Metti in risalto» e non si può scegliere il carattere da usare. Le parole tra *asterischi* escono già in risalto.</value>
   </data>
   <data name="Falta.Medios.Titulo" xml:space="preserve">
     <value>Regolazioni di colore e inquadratura di foto e video</value>
   </data>
   <data name="Falta.Medios.Detalle" xml:space="preserve">
-    <value>nelle proprietà di un contenuto non si possono cambiare luminosità e tinta, né usare la calamita e le guide per sistemarlo. Il colore che aveva si vede e resta.</value>
+    <value>Nelle proprietà di una foto o di un video non si possono cambiare luminosità e tinta, né usare l'aggancio e le guide per sistemarli. Il colore che avevano si vede e resta.</value>
   </data>
   <data name="Falta.Imagenes.Titulo" xml:space="preserve">
     <value>Aggiungere immagini, forme e design salvati</value>
   </data>
   <data name="Falta.Imagenes.Detalle" xml:space="preserve">
-    <value>progettando una diapositiva non si può aggiungere né spostare un’immagine o una forma, né salvare il design per usarlo altrove. Quelle che le hanno già si proiettano bene.</value>
+    <value>Progettando una diapositiva non si può aggiungere né spostare un'immagine o una forma, né salvare il design per usarlo in altre. Quelle che le hanno già si proiettano bene.</value>
   </data>
   <data name="Falta.Forma.Titulo" xml:space="preserve">
     <value>Progettare con la forma dello schermo</value>
   </data>
   <data name="Falta.Forma.Detalle" xml:space="preserve">
-    <value>con uno schermo che non è 16:9, gli editor mostrano 16:9 e al momento di proiettare il programma adatta i riquadri al tuo schermo.</value>
+    <value>Con uno schermo che non è 16:9, gli editor mostrano 16:9 e al momento di proiettare il programma adatta i riquadri al tuo schermo.</value>
   </data>
 </root>

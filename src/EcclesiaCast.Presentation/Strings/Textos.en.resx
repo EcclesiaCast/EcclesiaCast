@@ -35,10 +35,10 @@
     <value>LED screen controllers receive 1920×1080 and show only a rectangle the size of the screen (for example 1152×768), almost always from the top left corner. Type that size and the picture goes there, in its shape; the rest of the output stays black.</value>
   </data>
   <data name="Ajustes.Led.Vertical" xml:space="preserve">
-    <value>A vertical LED (for example 768×1152) is typed the same way, with the height larger than the width. One wider than the output (for example 2048×768 with a 1920×1080 output) does not fit whole: set a resolution that holds it in Windows, or type a size of the same shape that fits (2048×768 is 8:3, like 1920×720) and let the controller enlarge it. Either way the lyrics take the shape of the screen.</value>
+    <value>A vertical LED screen (for example 768×1152) is typed the same way, with the height larger than the width. One wider than the output (for example 2048×768 with a 1920×1080 output) does not fit whole: set a resolution in Windows that holds it, or type a size of the same shape that fits (2048×768 is 8:3, like 1920×720) and let the controller enlarge it. Either way the text takes the shape of the screen.</value>
   </data>
   <data name="Ajustes.Led.VerticalMac" xml:space="preserve">
-    <value>A vertical LED (for example 768×1152) is typed the same way, with the height larger than the width. One wider than the output (for example 2048×768 with a 1920×1080 output) does not fit whole: set a resolution that holds it on the Mac, or type a size of the same shape that fits (2048×768 is 8:3, like 1920×720) and let the controller enlarge it. Either way the lyrics take the shape of the screen.</value>
+    <value>A vertical LED screen (for example 768×1152) is typed the same way, with the height larger than the width. One wider than the output (for example 2048×768 with a 1920×1080 output) does not fit whole: set a resolution on the Mac that holds it, or type a size of the same shape that fits (2048×768 is 8:3, like 1920×720) and let the controller enlarge it. Either way the text takes the shape of the screen.</value>
   </data>
   <data name="Ajustes.Led.Ajustar" xml:space="preserve">
     <value>Adjust</value>
@@ -95,13 +95,13 @@
     <value>Songs</value>
   </data>
   <data name="Ajustes.Canciones.Explicacion" xml:space="preserve">
-    <value>Slides the program adds by itself to each song when it opens. They are not saved in the lyrics: untick the box and they disappear from every song. Sermons do not get them.</value>
+    <value>Slides the program adds by itself to each song when it opens. They are not saved in the lyrics: untick the box and they disappear from every song. Sermons do not have them.</value>
   </data>
   <data name="Ajustes.Canciones.TituloAutor" xml:space="preserve">
     <value>Start each song with a slide of its title and author</value>
   </data>
   <data name="Ajustes.Canciones.TituloAutorExplicacion" xml:space="preserve">
-    <value>With the song’s theme. If it has no author, just the title.</value>
+    <value>With the song's theme. If it has no author, just the title.</value>
   </data>
   <data name="Ajustes.Canciones.Vacia" xml:space="preserve">
     <value>End each song with an empty slide (only the background)</value>
@@ -122,7 +122,7 @@
     <value>Size of the verse text</value>
   </data>
   <data name="Biblia.Versiculo.TamanoAyuda" xml:space="preserve">
-    <value>The size of the verse text, compared with the Bible theme’s. Click: back to the theme’s size.</value>
+    <value>The size of the verse text, compared with the Bible theme's. Click: back to the theme's size.</value>
   </data>
   <data name="Biblia.Versiculo.Agrandar" xml:space="preserve">
     <value>A+</value>
@@ -134,48 +134,51 @@
     <value>Makes the live verse text bigger, without touching the theme. It lasts while you stay in the same chapter; if the verse does not fit, it shrinks by itself.</value>
   </data>
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
-    <value>stopped</value>
+    <value>on hold</value>
+  </data>
+  <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
+    <value>What came to Windows in 1.7</value>
   </data>
   <data name="Falta.Qr.Titulo" xml:space="preserve">
     <value>Announcements with a QR code</value>
   </data>
   <data name="Falta.Qr.Detalle" xml:space="preserve">
-    <value>you cannot make a new one yet, or change its link. The ones you made on Windows project fine.</value>
+    <value>You cannot make a new one yet, or change its link. The ones you made on Windows are projected fine.</value>
   </data>
   <data name="Falta.Placas.Titulo" xml:space="preserve">
     <value>Name plates with QR, preview and their own size</value>
   </data>
   <data name="Falta.Placas.Detalle" xml:space="preserve">
-    <value>in the Plates tab you cannot put a QR code on a plate, see how it looks before showing it, or change the size of just one.</value>
+    <value>In the Plates tab you cannot put a QR code on a plate, see how it looks before showing it, or change the size of just one.</value>
   </data>
   <data name="Falta.Direcciones.Titulo" xml:space="preserve">
     <value>Addresses for OBS and vertical streaming</value>
   </data>
   <data name="Falta.Direcciones.Detalle" xml:space="preserve">
-    <value>the streaming window does not show the addresses for OBS on another computer or the full-screen one, and does not let you choose between horizontal and vertical (16:9 or 9:16).</value>
+    <value>The streaming window does not show the addresses for OBS on another computer or the full-screen one, and does not let you choose between horizontal and vertical (16:9 or 9:16).</value>
   </data>
   <data name="Falta.Destacar.Titulo" xml:space="preserve">
-    <value>Highlighting words in another font</value>
+    <value>Emphasizing words with another font</value>
   </data>
   <data name="Falta.Destacar.Detalle" xml:space="preserve">
-    <value>there is no «Highlight» button and the second font cannot be chosen. Words between *asterisks* already come out highlighted.</value>
+    <value>There is no «Emphasize» button and the font for it cannot be chosen. Words between *asterisks* already come out emphasized.</value>
   </data>
   <data name="Falta.Medios.Titulo" xml:space="preserve">
-    <value>Colour and framing settings for pictures and videos</value>
+    <value>Color and framing settings for pictures and videos</value>
   </data>
   <data name="Falta.Medios.Detalle" xml:space="preserve">
-    <value>in a media’s properties you cannot change brightness or tint, or use snapping and guides to place it. The colour it already had shows and is kept.</value>
+    <value>In the properties of a picture or a video you cannot change the brightness or the tint, or use snapping and guides to place it. The color it already had shows and is kept.</value>
   </data>
   <data name="Falta.Imagenes.Titulo" xml:space="preserve">
     <value>Adding pictures, shapes and saved designs</value>
   </data>
   <data name="Falta.Imagenes.Detalle" xml:space="preserve">
-    <value>when designing a slide you cannot add or move a picture or a shape, or save the design to use it elsewhere. Slides that already have them project fine.</value>
+    <value>When designing a slide you cannot add or move a picture or a shape, or save the design to use it on others. Slides that already have them are projected fine.</value>
   </data>
   <data name="Falta.Forma.Titulo" xml:space="preserve">
     <value>Designing in the shape of the screen</value>
   </data>
   <data name="Falta.Forma.Detalle" xml:space="preserve">
-    <value>with a screen that is not 16:9, the designers show 16:9 and the program fits the boxes to your screen when projecting.</value>
+    <value>With a screen that is not 16:9, the designers show 16:9 and the program fits the boxes to your screen when projecting.</value>
   </data>
 </root>

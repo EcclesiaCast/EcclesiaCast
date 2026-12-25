@@ -38,7 +38,7 @@
     </Window.Resources>
 
     <Window.Styles>
-        <!-- The numbers of «Pantalla LED». -->
+        <!-- The numbers of «Pantalla LED». When they are taken: SettingsWindow.axaml.cs (Take). -->
         <Style Selector="TextBox.area">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="Padding" Value="6,4"/>
@@ -164,22 +164,22 @@
                         <TextBlock Text="{t:T Ajustes.Led.Ancho}" Foreground="White" FontSize="12"
                                    VerticalAlignment="Center" Margin="0,0,8,0"/>
                         <TextBox Name="AreaWidth" Grid.Column="1" Classes="area"
-                                 Text="{Binding OutputAreaWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                 Text="{Binding OutputAreaWidth, Mode=TwoWay, UpdateSourceTrigger=Explicit}"
                                  AutomationProperties.Name="{t:T Ajustes.Led.AnchoNombre}"/>
                         <TextBlock Grid.Column="3" Text="{t:T Ajustes.Led.Alto}" Foreground="White" FontSize="12"
                                    VerticalAlignment="Center" Margin="0,0,8,0"/>
                         <TextBox Name="AreaHeight" Grid.Column="4" Classes="area"
-                                 Text="{Binding OutputAreaHeight, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                 Text="{Binding OutputAreaHeight, Mode=TwoWay, UpdateSourceTrigger=Explicit}"
                                  AutomationProperties.Name="{t:T Ajustes.Led.AltoNombre}"/>
                         <TextBlock Grid.Row="1" Text="{t:T Ajustes.Led.Izquierda}" Foreground="White" FontSize="12"
                                    VerticalAlignment="Center" Margin="0,8,8,0"/>
                         <TextBox Name="AreaX" Grid.Row="1" Grid.Column="1" Classes="area" Margin="0,8,0,0"
-                                 Text="{Binding OutputAreaX, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                 Text="{Binding OutputAreaX, Mode=TwoWay, UpdateSourceTrigger=Explicit}"
                                  AutomationProperties.Name="{t:T Ajustes.Led.IzquierdaNombre}"/>
                         <TextBlock Grid.Row="1" Grid.Column="3" Text="{t:T Ajustes.Led.Arriba}" Foreground="White" FontSize="12"
                                    VerticalAlignment="Center" Margin="0,8,8,0"/>
                         <TextBox Name="AreaY" Grid.Row="1" Grid.Column="4" Classes="area" Margin="0,8,0,0"
-                                 Text="{Binding OutputAreaY, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                 Text="{Binding OutputAreaY, Mode=TwoWay, UpdateSourceTrigger=Explicit}"
                                  AutomationProperties.Name="{t:T Ajustes.Led.ArribaNombre}"/>
                         <!-- Where it goes: it works out the two numbers above by itself. -->
                         <TextBlock Grid.Row="2" Text="{t:T Ajustes.Led.DondeVa}" Foreground="White" FontSize="12"

@@ -302,6 +302,7 @@ public sealed partial class MainViewModel
                 return false;
         }
 
+        StageIsNoLongerThePatterns();
         _stage.ShowOn(display.Info, ActiveStageLayout);
         _settings.Set(StageDisplayKey, display.Info.DeviceName);
         RememberMonitor(StageMonitorKey, display.Info);

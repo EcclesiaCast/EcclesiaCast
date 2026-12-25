@@ -270,6 +270,25 @@ public sealed partial class MainViewModel
     /// <summary>The stage screen was closed when the pattern came up on it: it closes again with it.</summary>
     private bool _patternOpenedStage;
 
+    /// <summary>
+    /// The operator sent something to the output, or turned it on: taking the
+    /// pattern away no longer turns it off. Only for the interface that asks
+    /// for it (<c>IOperatorScreen.GuardsTheChoice</c>, the Avalonia program):
+    /// WPF still turns it off (docs/pendientes.md).
+    /// </summary>
+    private void OutputIsNoLongerThePatterns()
+    {
+        if (_operatorScreen.GuardsTheChoice)
+            _patternTurnedOutputOn = false;
+    }
+
+    /// <summary>The same for the stage screen, when the operator opens it.</summary>
+    private void StageIsNoLongerThePatterns()
+    {
+        if (_operatorScreen.GuardsTheChoice)
+            _patternOpenedStage = false;
+    }
+
     /// <summary>The test pattern is on the output whose fields are shown.</summary>
     public bool IsTestPatternShown
     {

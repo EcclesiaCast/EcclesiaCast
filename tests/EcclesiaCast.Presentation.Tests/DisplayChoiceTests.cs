@@ -179,4 +179,33 @@ public sealed class DisplayChoiceTests
 
         Assert.Equal(Projector, vm.SelectedDisplay?.Info);
     }
+
+    /// <summary>
+    /// The test pattern turned the output on and then the operator went live on
+    /// it: taking the pattern away leaves it on. WPF still turns it off.
+    /// </summary>
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    [InlineData(false, false, false)]
+    public void The_pattern_only_turns_off_the_output_nobody_took(bool guards, bool wentLive, bool staysOn)
+    {
+        using var world = new ViewModelWorld();
+        var vm = Build(world, Projector.DeviceName, null, Laptop, guards, screens: [Laptop, Projector]);
+        Assert.False(vm.IsProjecting);
+        try
+        {
+            vm.IsTestPatternShown = true;
+            Assert.True(vm.IsProjecting);
+            if (wentLive)
+                vm.ToggleLogoCommand.Execute(null);
+        }
+        finally
+        {
+            vm.IsTestPatternShown = false;
+        }
+
+        Assert.Equal(staysOn, vm.IsProjecting);
+    }
 }

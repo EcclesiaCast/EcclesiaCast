@@ -166,6 +166,15 @@ Encontrado al revisar la 1.7.0-prueba.7; en la interfaz nueva ya está bien.
 - Menor, en las dos interfaces: la tarjeta de una diapositiva con fondo propio usa el brillo y el tinte
   del fondo de la canción, no los del suyo. En la salida está bien.
 
+### El patrón de prueba puede apagar la salida en uso (24/12/2026)
+
+Encontrado al revisar la tanda 28x; en la interfaz nueva ya está bien, en la de siempre sigue.
+
+- Con la salida apagada, se pone el patrón de la LED (que la prende) y, sin sacarlo, se proyecta una
+  canción. Al sacar el patrón o cerrar Ajustes, la salida se apaga con la canción en vivo. Para
+  arreglarlo alcanza con quitar la condición `GuardsTheChoice` de `OutputIsNoLongerThePatterns` y
+  `StageIsNoLongerThePatterns` (`MainViewModel.OutputArea.cs`) y ajustar su prueba en `DisplayChoiceTests`.
+
 ### OBS en otra PC de la red (comentario de Instagram, 17/12/2026)
 
 Una usuaria con una PC para proyectar y otra para transmitir pegó el link en OBS, en el mismo wifi,

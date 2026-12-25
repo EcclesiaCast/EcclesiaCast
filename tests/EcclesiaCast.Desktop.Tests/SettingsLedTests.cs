@@ -63,6 +63,21 @@ public sealed class SettingsLedTests
         Dispatcher.UIThread.RunJobs();
     }
 
+    /// <summary>Writes over what the box has, as <see cref="Type"/>, also when it is nothing.</summary>
+    private static void Write(Window window, string name, string text)
+    {
+        if (text.Length > 0)
+        {
+            Type(window, name, text);
+            return;
+        }
+
+        var box = Named<TextBox>(window, name);
+        box.Focus();
+        box.SelectAll();
+        Press(window, PhysicalKey.Delete);
+    }
+
     private static MainViewModel Vm(ProgramTests.TestProgram program) =>
         program.Services.GetRequiredService<MainViewModel>();
 
@@ -285,6 +300,195 @@ public sealed class SettingsLedTests
         Assert.False(Named<CheckBox>(window, "AreaOn").IsChecked);
         Assert.Equal("1920", Named<TextBox>(window, "AreaWidth").Text);
         window.Close();
+    }
+
+    /// <summary>What is no number is left out, and one out of the screen comes back as the closest that fits.</summary>
+    [AvaloniaTheory]
+    [InlineData("", 1152)]
+    [InlineData("abc", 1152)]
+    [InlineData("12.5", 1152)]
+    [InlineData("0", OutputArea.MinSide)]
+    [InlineData("-5", OutputArea.MinSide)]
+    [InlineData("99999", 1920)]
+    public void A_wrong_number_never_stays_in_the_box(string typed, int taken)
+    {
+        using var program = new ProgramTests.TestProgram();
+        var vm = Vm(program);
+        var window = OpenSettings(program);
+        Click(window, Named<CheckBox>(window, "AreaOn"));
+
+        foreach (var enter in new[] { true, false })
+        {
+            vm.OutputAreaWidth = 1152;
+            Write(window, "AreaWidth", typed);
+            if (enter)
+                Press(window, PhysicalKey.Enter);
+            else
+                Named<TextBox>(window, "AreaX").Focus();
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(taken, vm.OutputAreaWidth);
+            Assert.Equal(taken.ToString(), Named<TextBox>(window, "AreaWidth").Text);
+            Assert.False(DataValidationErrors.GetHasErrors(Named<TextBox>(window, "AreaWidth")));
+        }
+
+        window.Close();
+    }
+
+    /// <summary>
+    /// The output changes (or its cable is pulled) with a number half written:
+    /// it is not written on the one that comes in its place, nor does its area go on.
+    /// </summary>
+    [AvaloniaTheory]
+    [InlineData("500", false)]
+    [InlineData("500", true)]
+    [InlineData(null, false)] // the box has the focus, nothing written
+    public void A_half_written_number_never_goes_to_another_output(string? typed, bool unplugged)
+    {
+        using var program = new ProgramTests.TestProgram();
+        var vm = Vm(program);
+        var (laptop, projector) = (program.Screens.GetDisplays()[0], program.Screens.GetDisplays()[1]);
+        var other = new DisplayInfo("Otra", 4800, 0, projector.Width, projector.Height, IsPrimary: false);
+        program.Screens.Set(laptop, projector, other);
+        vm.RefreshDisplaysCommand.Execute(null);
+        vm.SelectedDisplay = vm.Displays.Single(d => d.Info.DeviceName == projector.DeviceName);
+        var window = OpenSettings(program);
+        Click(window, Named<CheckBox>(window, "AreaOn"));
+        Named<TextBox>(window, "AreaWidth").Focus();
+        if (typed is not null)
+            Write(window, "AreaWidth", typed);
+        Assert.True(Named<TextBox>(window, "AreaWidth").IsFocused);
+
+        if (unplugged)
+        {
+            program.Screens.Set(laptop, other);
+            vm.RefreshDisplaysCommand.Execute(null);
+        }
+        else
+        {
+            vm.SelectedDisplay = vm.Displays.Single(d => d.Info.DeviceName == "Otra");
+        }
+
+        Dispatcher.UIThread.RunJobs();
+        Assert.NotEqual(projector.DeviceName, vm.SelectedDisplay?.Info.DeviceName);
+        Assert.False(vm.IsOutputAreaOn);
+        Assert.Null(OutputAreaSettings.Saved(other));
+        Assert.Null(OutputAreaSettings.Saved(laptop));
+        Assert.Equal(1920, OutputAreaSettings.Saved(projector)!.Value.Width);
+        window.Close();
+        Assert.Null(OutputAreaSettings.Saved(other));
+    }
+
+    /// <summary>As in WPF: only Enter, or leaving the box, takes a number.</summary>
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_half_written_number_goes_when_the_window_closes(bool escape)
+    {
+        using var program = new ProgramTests.TestProgram();
+        var vm = Vm(program);
+        var window = OpenSettings(program);
+        Click(window, Named<CheckBox>(window, "AreaOn"));
+        Write(window, "AreaWidth", "777");
+        Assert.True(Named<TextBox>(window, "AreaWidth").IsFocused);
+
+        if (escape)
+            DialogKeyTests.Hit(window, PhysicalKey.Escape);
+        else
+            window.Close();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Null(program.Services.GetRequiredService<SettingsDialog>().Window);
+        Assert.Equal(1920, vm.OutputAreaWidth);
+    }
+
+    /// <summary>«Otro lugar» is only for numbers written by hand: picked, the list goes back to the real place.</summary>
+    [AvaloniaFact]
+    public void The_other_place_cannot_be_picked_from_the_list()
+    {
+        using var program = new ProgramTests.TestProgram();
+        var vm = Vm(program);
+        var window = OpenSettings(program);
+        Click(window, Named<CheckBox>(window, "AreaOn"));
+        vm.OutputAreaWidth = 1152;
+        var anchor = Named<ComboBox>(window, "AreaAnchor");
+        anchor.SelectedIndex = 1;
+        Dispatcher.UIThread.RunJobs();
+
+        anchor.SelectedIndex = 9;
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal(1, vm.OutputAreaAnchor);
+        Assert.Equal(1, anchor.SelectedIndex);
+        window.Close();
+    }
+
+    /// <summary>The operator's window closes with «Ajustes» open and the pattern up: both go.</summary>
+    [AvaloniaFact]
+    public void The_pattern_goes_away_with_the_program()
+    {
+        using var program = new ProgramTests.TestProgram();
+        var vm = Vm(program);
+        var main = new MainWindow { DataContext = vm };
+        main.Show();
+        Dispatcher.UIThread.RunJobs();
+        var settings = new SettingsWindow(
+            new SettingsViewModel(vm, program.Services.GetRequiredService<Presentation.Platform.IPlatformInfo>(),
+                program.Services.GetRequiredService<ISettingsStore>()),
+            program.Services.GetRequiredService<UiModeChoice>(),
+            program.Services.GetRequiredService<IColorPicker>(),
+            program.Services.GetRequiredService<MenuDialogs>());
+        settings.Show(main);
+        Dispatcher.UIThread.RunJobs();
+        vm.IsTestPatternShown = true;
+        Assert.True(vm.IsProjecting);
+
+        main.Close();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.False(settings.IsVisible);
+        Assert.False(vm.IsTestPatternShown);
+        Assert.False(vm.IsProjecting);
+    }
+
+    /// <summary>
+    /// The pattern never turns off an output that is in use: neither one that
+    /// was on before it, nor one it turned on where a song was projected since.
+    /// </summary>
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Closing_the_settings_leaves_what_is_live_on_the_screen(bool liveBefore)
+    {
+        using var program = new ProgramTests.TestProgram();
+        var vm = Vm(program);
+        var song = new Song { Title = "Prueba", Artist = "Autor" };
+        song.Sections.Add(new SongSection { Label = "Estrofa", Text = "Primera línea" });
+        program.Services.GetRequiredService<ISongRepository>().Save(song);
+        vm.SearchText = "Prueba";
+        vm.SelectedSong = vm.Songs.Single();
+        var presentation = program.Services.GetRequiredService<IPresentationService>();
+
+        if (liveBefore)
+            vm.ProjectSlideCommand.Execute(vm.Slides[0]);
+        var window = OpenSettings(program);
+        Click(window, Named<Button>(window, "TestPatternButton"));
+        Assert.True(vm.IsTestPatternShown);
+        if (!liveBefore)
+            vm.ProjectSlideCommand.Execute(vm.Slides[0]);
+        Dispatcher.UIThread.RunJobs();
+        var live = presentation.CurrentSlide;
+        Assert.NotNull(live);
+
+        window.Close();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.False(vm.IsTestPatternShown);
+        Assert.True(vm.IsProjecting);
+        Assert.True(Output(program)!.IsVisible);
+        Assert.False(Output(program)!.TestPattern?.IsVisible == true);
+        Assert.Same(live, presentation.CurrentSlide);
+        Assert.Equal(OutputState.Content, presentation.State);
     }
 
     [AvaloniaFact]

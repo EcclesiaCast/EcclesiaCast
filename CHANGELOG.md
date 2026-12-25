@@ -12,6 +12,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   vivo (A− y A+ en la barra de la Biblia); y prender las diapositivas del título y la vacía en Ajustes
   → «Canciones». Con la cuenta regresiva esperando la salida, la barra de abajo dice «detenida».
   «Qué falta en Mac» y la página de Mac nombran lo que todavía no está de la 1.7.0.
+- En la «Pantalla LED» de la interfaz nueva, un número a medio escribir ya no pasa a otra salida al
+  cambiarla o al desenchufar el proyector, ni se toma al cerrar Ajustes con Esc. Y si se proyecta algo
+  con el patrón de prueba puesto, al sacarlo o cerrar Ajustes la salida queda prendida. «Qué falta en
+  Mac» muestra aparte lo que llegó con la 1.7, y se corrigieron sus textos en los cuatro idiomas.
 - La interfaz nueva recibe la 1.7.0 de Windows. Ya dibuja en la salida el brillo y el tinte propios de
   cada medio, el fondo propio de cada diapositiva, las imágenes, figuras y códigos QR, las palabras
   para destacar, el texto rápido junto a la placa, la forma de cada salida y el área de una pantalla

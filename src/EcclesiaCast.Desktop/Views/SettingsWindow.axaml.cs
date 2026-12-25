@@ -1,7 +1,9 @@
+using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using EcclesiaCast.Core.Ui;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Platform;
@@ -57,12 +59,25 @@ public sealed partial class SettingsWindow : Window
         AddHandler(KeyDownEvent, Capture_KeyDown, RoutingStrategies.Tunnel);
         AddHandler(KeyDownEvent, Enter_KeyDown, RoutingStrategies.Tunnel);
 
-        foreach (var box in new[] { AreaWidth, AreaHeight, AreaX, AreaY })
+        foreach (var box in AreaBoxes)
         {
             box.AddHandler(KeyDownEvent, AreaField_ArrowKeys, RoutingStrategies.Tunnel);
             box.KeyDown += AreaField_Enter;
-            box.LostFocus += (_, _) => ShowTaken(box);
+            box.LostFocus += (_, _) => Take(box);
         }
+        AreaAnchor.SelectionChanged += AreaAnchor_Changed;
+        viewModel.Main.PropertyChanged += Main_PropertyChanged;
+    }
+
+    /// <summary>
+    /// A number half written is left out when the window closes with Esc or its
+    /// ✕, as in WPF: Avalonia takes the focus away on closing, which would take it.
+    /// </summary>
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        base.OnClosing(e);
+        if (!e.Cancel)
+            ShowSaved();
     }
 
     /// <summary>The test pattern is only for while the LED area is being set: it goes with the window.</summary>
@@ -70,10 +85,13 @@ public sealed partial class SettingsWindow : Window
     {
         if (_viewModel.Main.IsTestPatternShown)
             _viewModel.Main.IsTestPatternShown = false;
+        _viewModel.Main.PropertyChanged -= Main_PropertyChanged;
         base.OnClosed(e);
     }
 
     // ── Pantalla LED ─────────────────────────────────────────────
+
+    private TextBox[] AreaBoxes => [AreaWidth, AreaHeight, AreaX, AreaY];
 
     private void TestPattern_Click(object? sender, RoutedEventArgs e) =>
         _viewModel.Main.IsTestPatternShown = !_viewModel.Main.IsTestPatternShown;
@@ -90,7 +108,7 @@ public sealed partial class SettingsWindow : Window
 
         var step = e.KeyModifiers.HasFlag(KeyModifiers.Shift) ? 10 : 1;
         box.Text = Math.Max(0, value + (e.Key == Key.Up ? step : -step)).ToString();
-        Commit(box);
+        Take(box);
         box.CaretIndex = box.Text?.Length ?? 0;
     }
 
@@ -101,10 +119,42 @@ public sealed partial class SettingsWindow : Window
             return;
 
         e.Handled = true;
-        Commit(box);
+        Take(box);
     }
 
-    private static void Commit(TextBox box)
+    /// <summary>
+    /// The fields are now of another output (changed in a list, or unplugged),
+    /// or the area changed: whatever was half written goes. It has to go before
+    /// the fields are switched off, because that takes the focus away and the
+    /// number would be written on the output that came in its place. These names
+    /// are the first ones the program tells of, ahead of IsOutputAreaOn.
+    /// </summary>
+    private void Main_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(MainViewModel.SelectedDisplay) or nameof(MainViewModel.OutputAreaTarget))
+            ShowSaved();
+    }
+
+    private void ShowSaved()
+    {
+        foreach (var box in AreaBoxes)
+            ShowTaken(box);
+    }
+
+    /// <summary>
+    /// «Otro lugar» is only what the list says for numbers written by hand:
+    /// picked, it changes nothing and the list goes back to the real place (WPF
+    /// does it by itself).
+    /// </summary>
+    private void AreaAnchor_Changed(object? sender, SelectionChangedEventArgs e) =>
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (AreaAnchor.SelectedIndex != _viewModel.Main.OutputAreaAnchor)
+                AreaAnchor.SelectedIndex = _viewModel.Main.OutputAreaAnchor;
+        });
+
+    /// <summary>Takes the number of the box; one that was not touched is not written.</summary>
+    private static void Take(TextBox box)
     {
         BindingOperations.GetBindingExpressionBase(box, TextBox.TextProperty)?.UpdateSource();
         ShowTaken(box);
