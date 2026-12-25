@@ -40,7 +40,8 @@ Anotá el número y qué viste. No la uses todavía en un culto.
    el ancho y el alto de tu LED y poné el patrón. Movelo con ↑ y ↓. **Tiene que pasar:** en la LED se ve el
    borde rojo entero y el círculo redondo. Al cerrar Ajustes el patrón se va.
 7. Con el patrón puesto, proyectá una canción y después cerrá Ajustes. **Tiene que pasar:** la canción sigue
-   en la pantalla. Lo mismo con ▶ en un video, con F4 y con la cuenta regresiva.
+   en la pantalla. Lo mismo con ▶ en un video, con F4 y con la cuenta regresiva. Después, con la salida apagada,
+   poné el patrón y cerrá Ajustes sin tocar nada más: la salida se apaga.
 8. Cerrá la prueba y volvé a abrirla. **Tiene que pasar:** la LED queda ajustada; la letra no se corta y LIVE,
    PREVIEW y las tarjetas tienen la forma de tu LED.
 
@@ -67,6 +68,7 @@ Anotá el número y qué viste. No la uses todavía en un culto.
     diseñador agregale una imagen y una figura, y guardá. Después editá la letra: sumá una estrofa al principio
     y corregí una palabra de la que tiene la imagen.
     **Tiene que pasar:** el fondo, la imagen y la figura siguen en la misma diapositiva, con su letra.
+    Después borrá el renglón vacío entre esa estrofa y la siguiente, para unirlas, y guardá: la imagen queda en la unida.
 17. En el diseñador de esa canción tocá «Aplicar formato a todas» y, en la diapositiva de la imagen,
     «Restablecer diapositiva». Guardá y proyectala entera. **Tiene que pasar:** cada diapositiva conserva sus
     imágenes, sus cuadros y su fondo; sólo cambia la letra.

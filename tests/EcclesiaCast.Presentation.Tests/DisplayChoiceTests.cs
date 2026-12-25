@@ -231,11 +231,69 @@ public sealed class DisplayChoiceTests
         }
     }
 
+    /// <summary>
+    /// What was on before the pattern came up and goes on by itself (an image
+    /// whose seconds are up, a countdown that ends) does not keep the output
+    /// on; the operator who takes it up again does.
+    /// </summary>
+    [Theory]
+    [InlineData("image ends", false)]
+    [InlineData("image goes to the next", false)]
+    [InlineData("image paused or played", true)]
+    [InlineData("countdown goes on", true)]
+    public void What_goes_on_by_itself_does_not_take_the_output_from_the_pattern(string meanwhile, bool staysOn)
+    {
+        using var world = new ViewModelWorld();
+        world.Settings.Set("output.choice", Projector.DeviceName);
+        world.Settings.Set("output.display", Projector.DeviceName);
+        var next = world.Media.Add(new MediaItem { Name = "Dos", Path = "dos.png", Type = MediaType.Image });
+        var image = world.Media.Add(new MediaItem
+        {
+            Name = "Uno", Path = "uno.png", Type = MediaType.Image, ShowSeconds = 1, NextMediaId = next.Id,
+            EndBehavior = meanwhile == "image goes to the next" ? VideoEndBehavior.NextMedia : VideoEndBehavior.Stop,
+        });
+        var vm = world.Build(displayProvider: new Screens(Laptop, Projector, Tv), operatorScreen: new Operator(Laptop, guards: true),
+            countdownDialog: new Countdowns(onScreen: true));
+        if (meanwhile == "countdown goes on")
+        {
+            vm.OpenCountdownCommand.Execute(null);
+            vm.ToggleCountdownPauseCommand.Execute(null);
+        }
+        else
+        {
+            vm.ApplyBackgroundCommand.Execute(image);
+            vm.HideOutputCommand.Execute(null);
+        }
+
+        Assert.False(vm.IsProjecting);
+        try
+        {
+            vm.IsTestPatternShown = true;
+            if (meanwhile == "countdown goes on")
+                vm.ToggleCountdownPauseCommand.Execute(null);
+            else if (meanwhile == "image paused or played")
+                vm.TogglePlayPauseCommand.Execute(null);
+            else
+            {
+                Thread.Sleep(1100);
+                world.Timers.Created.Where(t => t.IsEnabled).ToList().ForEach(t => t.RaiseTick());
+                Assert.Contains(meanwhile == "image goes to the next" ? "Dos" : "quitado", vm.StatusText);
+            }
+        }
+        finally
+        {
+            vm.IsTestPatternShown = false;
+        }
+
+        Assert.Equal(staysOn, vm.IsProjecting);
+    }
+
     /// <summary>The same with the stage, which the pattern opened.</summary>
     [Theory]
     [InlineData("nothing", false)]
     [InlineData("another screen", false)]
     [InlineData("off and on", true)]
+    [InlineData("notes", true)]
     public void The_pattern_only_closes_the_stage_nobody_took(string meanwhile, bool staysOn)
     {
         using var world = new ViewModelWorld();
@@ -254,6 +312,11 @@ public sealed class DisplayChoiceTests
             {
                 vm.SelectedStageDisplay = vm.StageDisplays.Single(d => d.Info == fourth);
                 Assert.Equal(fourth, stage.On);
+            }
+            else if (meanwhile == "notes")
+            {
+                vm.StageNotesText = "Tres puntos";
+                vm.ShowStageNotesCommand.Execute(null);
             }
             else if (meanwhile == "off and on")
             {

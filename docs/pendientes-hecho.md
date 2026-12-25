@@ -717,3 +717,9 @@ no se pueden traer enteros: hay que copiar el arreglo a mano, con su prueba.
 14. **«▶ Reproducir» en «Propiedades del medio»** muestra el video mucho más borroso que en la salida.
     `Controls/FramedMediaPreview.cs`. Arreglo: `b23b851b`.
 15. **Escribir «NaN»** en un campo de números se toma como valor. `Controls/NumericField.xaml.cs`, `TryParse`. Arreglo: `42bb0af8`.
+
+### Encontrada en las mismas revisiones, arreglada en la revisión de la unión (25/12/2026)
+
+- Una diapositiva **con letra** agregada desde el diseño se llama «Nueva»; al guardar la letra, los párrafos numerados
+  que la siguen también pasan a llamarse «Nueva». Es sólo el nombre.
+  Arreglo: `SongDesigns.Keep`.

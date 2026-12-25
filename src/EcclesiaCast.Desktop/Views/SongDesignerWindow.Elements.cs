@@ -102,8 +102,8 @@ public sealed partial class SongDesignerWindow
     /// <summary>The pictures this window copied into the folder, which nothing had used before.</summary>
     private readonly HashSet<string> _brought = [];
 
-    /// <summary>Whether a song or a sermon of the library has a picture; asked before taking it out of the folder.</summary>
-    public Func<string, bool> PictureInUse { get; init; } = _ => false;
+    /// <summary>Whether a song or a sermon of the library has a picture; asked before taking it out of the folder. Not told, it is taken to be used: nothing is deleted.</summary>
+    public Func<string, bool> PictureInUse { get; init; } = _ => true;
 
     /// <summary>
     /// A picture brought here and not kept (the window was cancelled, or it was

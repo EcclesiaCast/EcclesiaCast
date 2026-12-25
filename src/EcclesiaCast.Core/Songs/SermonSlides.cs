@@ -294,11 +294,18 @@ public static class SermonSlides
         if (FormatOf(label) is not { } format || Create(format, color, design: design).GetOverride() is not { } fresh)
             return null;
 
+        // Words to words and code to code: a link never ends up written as a title.
         var old = (current?.TextBoxes ?? []).Where(b => !b.SecondVersion).ToList();
-        var boxes = fresh.TextBoxes
-            .Select((box, i) => i < old.Count && !string.IsNullOrWhiteSpace(old[i].Text) ? box with { Text = old[i].Text } : box)
-            .Concat(old.Skip(fresh.TextBoxes.Count))
-            .ToList();
+        var boxes = new List<SlideTextBox>();
+        foreach (var box in fresh.TextBoxes)
+        {
+            var at = old.FindIndex(b => b.Qr == box.Qr);
+            boxes.Add(at >= 0 && !string.IsNullOrWhiteSpace(old[at].Text) ? box with { Text = old[at].Text } : box);
+            if (at >= 0)
+                old.RemoveAt(at);
+        }
+
+        boxes.AddRange(old);
         var restored = fresh with
         {
             Boxes = boxes.Count == 0 ? null : boxes,

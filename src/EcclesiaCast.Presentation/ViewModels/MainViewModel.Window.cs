@@ -238,7 +238,7 @@ public sealed partial class MainViewModel
                 return;
 
             var name = _presentation.Background?.Name ?? "la ventana";
-            ClearBackground();
+            _patternOutput.ByItself(ClearBackground);
             StatusText = $"Se cerró «{name}»: se dejó de proyectar.";
         };
 

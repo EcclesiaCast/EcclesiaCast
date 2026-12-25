@@ -3132,3 +3132,14 @@ Se unió `claude/fixes-1-7-0-review-02e722` (`28d5f406`): las quince fallas de W
 - **`SingleInstance`** sigue usando `LibraryMutex` (tanda 33), que ya cubría la copia abierta como administrador.
 
 Sin comprobar: el programa abierto, una LED y un disco lleno de verdad.
+
+**Revisión de esa unión (25/12/2026).** Comparada contra los dos padres: no se perdió código ni pruebas.
+
+- **Medianas:** al unir dos párrafos se perdía el diseño si el más largo no tenía (`SongDesigns.Keep`); lo que cambia solo (una
+  imagen o un video que terminan, la cuenta en cero, una ventana que se cierra) dejaba prendida la salida del patrón
+  (`PatternScreen.ByItself`); seguir una cuenta en pausa, ▶ en una imagen con tiempo y las notas del escenario no la conservaban;
+  «Restablecer» en un sermón escribía el enlace de un QR como título; poner otro pasaje perdía los cuadros puestos a mano.
+- **Menores:** la cita tomaba el lugar de un QR puesto antes que ella; `PictureInUse` sin dar borraba (ahora conserva); «Nueva».
+- **Medido:** 24.000 ediciones al azar de la letra, con uno a tres cambios: diseños mal puestos en 4.016 con la regla anterior y en
+  1.376 con ésta (hay 185 en las que la anterior acertaba más). La consulta de imágenes en uso no se nota: con 30.000 diapositivas con diseño tarda unos 30 ms (medido con SQLite en memoria).
+- **Imagen incompleta:** el diseñador sólo agrega imágenes con el botón; no tiene arrastrar ni pegar. Es el mismo código en Mac.

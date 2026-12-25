@@ -872,18 +872,22 @@ Las primeras, hasta la de «NaN», valen para las dos interfaces: la nueva y la 
 
 - **Editar la letra ya no pierde las diapositivas que sólo tienen imagen**, y cada diseño sigue a
   sus palabras aunque agregues, partas, saques o corrijas párrafos, también todo a la vez. Una canción
-  que es sólo de imágenes también se puede abrir y guardar.
+  que es sólo de imágenes también se puede abrir y guardar. Al unir dos párrafos, si uno solo tenía diseño, queda ése.
+- **Una diapositiva con letra agregada desde el diseño («Nueva») ya no les pasa su nombre** a los párrafos numerados que
+  la siguen al guardar la letra.
 - **«Aplicar formato a todas» ya no cambia el fondo propio** de las demás diapositivas.
 - **Sacar el patrón de prueba ya no apaga la salida ni el escenario** si mientras tanto proyectaste
-  algo, diste play a un video, sacaste el fondo (F4), pusiste una cuenta regresiva o los prendiste vos.
+  algo, diste play a un video o a una imagen con tiempo, sacaste el fondo (F4), pusiste o seguiste una cuenta
+  regresiva, mandaste notas al escenario o los prendiste vos. Y si lo que cambió fue solo (terminó una imagen, un
+  video o la cuenta), la salida que prendió el patrón se apaga con él.
 - **«Destacar» ya no marca los títulos de sección** (`[Coro]`) ni deja asteriscos sueltos, y apretado
   otra vez saca el destacado de varios renglones.
 - **«Restablecer diapositiva» ya no borra** las imágenes, figuras, el fondo propio ni los cuadros con
-  su texto o su QR, y no vuelve el diseño guardado antes.
+  su texto o su QR, y no vuelve el diseño guardado antes. En un sermón, el enlace de un QR ya no aparece escrito como título.
 - **Poner un diseño de «Mis diseños»** pregunta antes si va a sacar imágenes o figuras, y ya no pierde
   un texto o un QR cuando el diseño tiene en ese lugar un cuadro del otro tipo.
 - **Cambiar o rehacer un pasaje** conserva el fondo propio, las imágenes de cada diapositiva y los
-  cuadros puestos a mano, también al pasarlo al formato de la Biblia.
+  cuadros puestos a mano, también al pasarlo al formato de la Biblia o al poner otros versículos.
 - **«Aplicar formato a las de este tipo» y «Pegar formato»** ya no convierten un cuadro de texto en un QR, ni
   repiten o pierden la cita o los cuadros propios entre un pasaje con el formato de la Biblia y uno con el
   del sermón. Desde la grilla y desde el editor da lo mismo.

@@ -158,6 +158,7 @@ public sealed partial class MainViewModel
     {
         if (_imageClock is { } clock)
         {
+            _patternOutput.Taken(); // as with a video, below
             clock.TogglePause(DateTime.UtcNow);
             OnPlaybackTick(null, EventArgs.Empty);
             return;

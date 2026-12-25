@@ -1493,7 +1493,7 @@ public sealed partial class MainViewModel
     {
         StopAfterImageTimer();
         NoteAction($"Pasar de la imagen «{item.Name}» a lo que sigue");
-        FollowUp(item, isImage: true);
+        _patternOutput.ByItself(() => FollowUp(item, isImage: true));
     }
 
     /// <summary>
@@ -1628,6 +1628,6 @@ public sealed partial class MainViewModel
         // In order: the media its Propiedades name, the carrusel of its tab,
         // the tab that plays through, the logo; nothing with the output off.
         if (_presentation.Background is { EndBehavior: not VideoEndBehavior.Loop } background)
-            FollowUp(background, isImage: false);
+            _patternOutput.ByItself(() => FollowUp(background, isImage: false));
     }
 }

@@ -495,6 +495,7 @@ public sealed partial class MainViewModel
         var notes = StageNotesText.Trim();
         _presentation.SetStageNotes(notes);
         _settings.Set(StageNotesKey, notes);
+        _patternStage.Taken(); // on a stage the test pattern opened: it stays
 
         StatusText = IsStageVisible
             ? "Notas en la pantalla de escenario."

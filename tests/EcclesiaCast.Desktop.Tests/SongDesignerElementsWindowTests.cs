@@ -99,7 +99,7 @@ public sealed class SongDesignerElementsWindowTests : IDisposable
         song ??= sermon ? DesignerSamples.Sermon() : DesignerSamples.Song();
         var vm = new SongDesignerViewModel(song,
             sermon ? DesignerSamples.SermonTheme() : DesignerSamples.SongTheme(), _picker, SampleFonts.Two());
-        var window = new SongDesignerWindow(vm, 0);
+        var window = new SongDesignerWindow(vm, 0) { PictureInUse = _ => false };
         window.Show();
         ScreenBenchTests.Settle();
         return new Bench(window, vm, song);
@@ -778,15 +778,16 @@ public sealed class SongDesignerElementsWindowTests : IDisposable
 
     /// <summary>The folder had lost the picture of another song: adding it here brought it back, and cancelling must not take it again.</summary>
     [AvaloniaTheory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void Cancelling_never_takes_a_picture_the_library_uses(bool known)
+    [InlineData("used")]
+    [InlineData("cannot be read")]
+    [InlineData("not told")]
+    public void Cancelling_never_takes_a_picture_the_library_may_use(string library)
     {
         var song = DesignerSamples.Song();
         var vm = new SongDesignerViewModel(song, DesignerSamples.SongTheme(), _picker, SampleFonts.Two());
-        var window = new SongDesignerWindow(vm, 0)
+        var window = library == "not told" ? new SongDesignerWindow(vm, 0) : new SongDesignerWindow(vm, 0)
         {
-            PictureInUse = _ => known ? true : throw new IOException("the library cannot be read"),
+            PictureInUse = _ => library == "used" ? true : throw new IOException("the library cannot be read"),
         };
         window.Show();
         ScreenBenchTests.Settle();
