@@ -117,6 +117,43 @@ public class SlideKeepingTests
     }
 
     [Fact]
+    public void A_passage_put_on_a_slide_waiting_for_it_keeps_what_the_slide_had()
+    {
+        var waiting = new SlideOverride(Boxes: [Box("Juan 3:16"), Box("Nota"), Box("https://a.example", qr: true)],
+            BackgroundMediaId: 7, Elements: [Circle]);
+        var made = new SlideOverride(Verses: Verses(VerseLook.Sermon), Boxes: [Box("Juan 3:16")]);
+
+        var put = SermonVerses.InPlaceOf(waiting, made);
+
+        Assert.Equal("Juan 3:16|Nota|https://a.example", Texts(put));
+        Assert.NotNull(put!.Verses);
+        AssertDecorated(put);
+    }
+
+    private sealed class Settings : EcclesiaCast.Core.Abstractions.ISettingsStore
+    {
+        private readonly Dictionary<string, string> _values = [];
+        public string? Get(string key) => _values.GetValueOrDefault(key);
+        public void Set(string key, string value) => _values[key] = value;
+    }
+
+    [Theory]
+    [InlineData(null, "Mío")] // Esc
+    [InlineData(true, "Mío")]
+    [InlineData(false, "Mío|Mío 2")]
+    public void A_name_already_used_is_saved_only_with_an_answer(bool? answer, string names)
+    {
+        var layouts = new OwnSlideLayouts(new Settings());
+        layouts.Add(new SlideOverride(TextColor: "#111111"), "Mío", () => throw new InvalidOperationException("not asked"));
+
+        var saved = layouts.Add(new SlideOverride(TextColor: "#222222"), "Mío", () => answer);
+
+        Assert.Equal(answer is null, saved is null);
+        Assert.Equal(names, string.Join('|', layouts.All.Select(l => l.Name)));
+        Assert.Equal(answer == true ? "#222222" : "#111111", layouts.All[0].Look.TextColor);
+    }
+
+    [Fact]
     public void A_saved_design_puts_each_text_in_a_place_of_its_sort()
     {
         var layout = new SlideOverride(Boxes: [Box("https://muestra.example", qr: true), Box("Título de muestra")]);

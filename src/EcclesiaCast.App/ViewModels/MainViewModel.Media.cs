@@ -1524,6 +1524,7 @@ public sealed partial class MainViewModel
             EnsureOutputOn();
         }
 
+        _patternOutput.Taken();
         StatusText = "Fondo quitado; la letra sigue en pantalla.";
     }
 

@@ -89,6 +89,12 @@ public partial class SongDesignerWindow
                 return;
             }
 
+            // Some phones and programs write whole pictures that look cut: the operator decides.
+            if (!SlideImages.IsWhole(dialog.FileName)
+                && !Notice.Confirm("La imagen parece estar incompleta (una descarga o una copia que se cortó). "
+                                   + "Si la agregás, fijate que se vea entera.", "Agregarla igual"))
+                return;
+
             var name = SlideImages.Import(dialog.FileName, SlideImages.Folder, out var added);
             if (added)
                 _brought.Add(name);
@@ -108,16 +114,20 @@ public partial class SongDesignerWindow
     }
 
     private static void NotAPicture() => Notice.Show(
-        "El archivo no se pudo leer como imagen: está incompleto, o es demasiado grande (más de 12000×12000).",
+        "El archivo no se pudo leer como imagen, o es demasiado grande (más de 12000×12000).",
         "No se pudo agregar la imagen", NoticeKind.Error);
+
+    /// <summary>Whether a song or a sermon of the library has a picture; asked before taking it out of the folder.</summary>
+    public required Func<string, bool> PictureInUse { get; init; }
 
     /// <summary>The pictures this window copied into the folder, which nothing had used before.</summary>
     private readonly HashSet<string> _brought = [];
 
     /// <summary>
     /// A picture brought here and not kept (the window was cancelled, or it was
-    /// taken off again) would travel in every backup. Never one a slide kept or
-    /// a saved design uses.
+    /// taken off again) would travel in every backup. Never one a slide kept, a
+    /// saved design or another song uses: the folder may have lost the picture
+    /// of another song, and adding it here brought it back.
     /// </summary>
     protected override void OnClosed(EventArgs e)
     {
@@ -125,10 +135,20 @@ public partial class SongDesignerWindow
         if (_brought.Count == 0)
             return;
 
-        var kept = (OwnSlideLayoutSettings.Current?.All ?? []).Select(l => l.Look);
+        var kept = (OwnSlideLayoutSettings.Current?.All ?? []).Select(l => l.Look)
+            .Concat(_song.Sections.Select(s => s.GetOverride()).OfType<SlideOverride>());
         if (Saved)
             kept = kept.Concat(_overrides.OfType<SlideOverride>());
-        SlideImages.DropUnused(_brought, kept.SelectMany(o => o.FreeElements).Select(el => el.Image), SlideImages.Folder);
+        try
+        {
+            SlideImages.DropUnused(_brought.Where(name => !PictureInUse(name)).ToList(),
+                kept.SelectMany(o => o.FreeElements).Select(el => el.Image), SlideImages.Folder);
+        }
+        catch (Exception ex)
+        {
+            // Not known whether they are used: they stay.
+            Log.Warning(ex, "No se pudo comprobar qué imágenes sobran");
+        }
     }
 
     private void AddShape_Click(object sender, RoutedEventArgs e)
@@ -400,17 +420,12 @@ public partial class SongDesignerWindow
         if (prompt.ShowDialog() != true)
             return;
 
-        var replace = false;
-        if (layouts.Has(prompt.Value))
-        {
-            // Esc and closing the question keep nothing.
-            if (Notice.Choose($"Ya hay un diseño que se llama «{prompt.Value}».", "Reemplazarlo", "Guardar los dos")
-                is not { } answer)
-                return;
-            replace = answer;
-        }
+        // Esc and closing the question keep nothing.
+        if (layouts.Add(_overrides[Selected]!, prompt.Value,
+                () => Notice.Choose($"Ya hay un diseño que se llama «{prompt.Value}».", "Reemplazarlo", "Guardar los dos"))
+            is not { } saved)
+            return;
 
-        var saved = layouts.Add(_overrides[Selected]!, prompt.Value, replace);
         Notice.Show($"Quedó guardado como «{saved.Name}». Lo encontrás en «Mis diseños».", "Diseño guardado");
     }
 

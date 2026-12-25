@@ -258,11 +258,11 @@ public sealed partial class MainViewModel
 
     // ── Patrón de prueba ─────────────────────────────────────────
 
-    /// <summary>The output was off when the pattern came up: it goes off again with it.</summary>
-    private bool _patternTurnedOutputOn;
+    /// <summary>The output, off when the pattern came up: it goes off again with it.</summary>
+    private readonly PatternScreen _patternOutput = new();
 
-    /// <summary>The stage screen was closed when the pattern came up on it: it closes again with it.</summary>
-    private bool _patternOpenedStage;
+    /// <summary>The stage screen, closed when the pattern came up on it: it closes again with it.</summary>
+    private readonly PatternScreen _patternStage = new();
 
     /// <summary>The test pattern is on the output whose fields are shown.</summary>
     public bool IsTestPatternShown
@@ -289,7 +289,7 @@ public sealed partial class MainViewModel
                         }
 
                         _stage.ShowOn(d, ActiveStageLayout);
-                        _patternOpenedStage = true;
+                        _patternStage.TurnedOn();
                     }
 
                     OutputAreaSettings.ShowTestPattern(d);
@@ -300,7 +300,8 @@ public sealed partial class MainViewModel
                     OutputAreaSettings.ShowTestPattern(d);
                     if (!IsProjecting)
                     {
-                        _patternTurnedOutputOn = EnsureOutputOn();
+                        if (EnsureOutputOn())
+                            _patternOutput.TurnedOn();
                         StatusText = "Patrón de prueba en la pantalla.";
                     }
                 }
@@ -308,12 +309,10 @@ public sealed partial class MainViewModel
             else
             {
                 OutputAreaSettings.ShowTestPattern(null);
-                if (_patternTurnedOutputOn && IsProjecting)
+                if (_patternOutput.GoesOff(IsProjecting))
                     HideOutput();
-                if (_patternOpenedStage && _stage.IsVisible)
+                if (_patternStage.GoesOff(_stage.IsVisible))
                     _stage.Hide();
-                _patternTurnedOutputOn = false;
-                _patternOpenedStage = false;
             }
 
             OnPropertyChanged();

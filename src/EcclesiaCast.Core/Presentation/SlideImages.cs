@@ -41,7 +41,20 @@ public static class SlideImages
         var target = Path.Combine(folder, name);
         added = !File.Exists(target);
         if (added)
-            File.WriteAllBytes(target, bytes);
+        {
+            try
+            {
+                File.WriteAllBytes(target, bytes);
+            }
+            catch
+            {
+                // A full disk leaves half a picture with the name of the whole
+                // one, which would be taken for it from then on.
+                File.Delete(target);
+                throw;
+            }
+        }
+
         return name;
     }
 
@@ -68,7 +81,8 @@ public static class SlideImages
     /// <summary>
     /// False for a picture cut short (a download or a copy that stopped half
     /// way): it often opens and shows only a part. A PNG has to reach its end
-    /// chunk, a JPG its end mark, a BMP the size its header says.
+    /// chunk, a JPG its end mark, a BMP the size of its picture. Some programs
+    /// leave the end mark out of a good JPG, so false is a doubt, not a refusal.
     /// </summary>
     public static bool IsWhole(string path)
     {
@@ -107,7 +121,14 @@ public static class SlideImages
         }
 
         if (b.Length > 6 && b[0] == 'B' && b[1] == 'M')
-            return System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(b.AsSpan(2)) <= b.Length;
+        {
+            // The size it says is often wrong; that of the picture is not, when it is not compressed.
+            static int Read(byte[] b, int at) => System.Buffers.Binary.BinaryPrimitives.ReadInt32LittleEndian(b.AsSpan(at));
+            if (b.Length < 54 || Read(b, 14) < 40 || Read(b, 30) is not (0 or 3))
+                return (uint)Read(b, 2) <= b.Length;
+            var row = ((long)Read(b, 18) * (b[28] | b[29] << 8) + 31) / 32 * 4;
+            return Read(b, 10) + row * Math.Abs((long)Read(b, 22)) <= b.Length;
+        }
 
         return true; // not one of the three: the decoder says
     }

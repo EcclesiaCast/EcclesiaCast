@@ -33,4 +33,55 @@ public class SongDesignsTests
         Assert.Equal(after, string.Join(' ', sections.Select(s => $"{s.Text}:{s.GetOverride()?.BackgroundMediaId}")));
         Assert.Equal(Enumerable.Range(0, sections.Count), sections.Select(s => s.Order));
     }
+
+    /// <summary>As above with whole lines («_» is a space, «/» a line break) and more than one change at once.</summary>
+    [Theory]
+    // One taken out and the next one corrected; one added and the next one corrected.
+    [InlineData("Cristo_vive:1 Grande_es_tu_fiel_amor:2", "Grande es tu fiel amór, Señor", ":2")]
+    [InlineData("Cristo_vive:1 Grande_es_tu_fiel_amor:2", "Cristo vive|Santo, santo|Grande es tu amor", ":1 : :2")]
+    // Corrected and moved.
+    [InlineData("Cristo_vive:1 Santo_santo:3 Grande_es_tu_fiel_amor:2", "Grande es tu amor|Cristo vive|Santo santo", ":2 :1 :3")]
+    // Split: the picture after it stays after both halves. Joined: the first design.
+    [InlineData("uno_dos/tres_cuatro:1 :9 cinco_seis:2", "uno dos|tres cuatro|cinco seis", ":1 : :9 :2")]
+    [InlineData("uno_dos/tres_cuatro:1 :9 :8", "uno dos|tres cuatro", ":1 : :9 :8")]
+    [InlineData("uno_dos:1 tres_cuatro:2 cinco_seis:3", "uno dos\ntres cuatro|cinco seis", ":1 :3")]
+    // The same chorus three times, the middle one taken out.
+    [InlineData("coro_x:1 estrofa_a:2 coro_x:3 estrofa_b:4 coro_x:5", "coro x|estrofa a|estrofa b|coro x", ":1 :2 :4 :5")]
+    public void Designs_follow_their_words_through_several_changes(string before, string lyrics, string after)
+    {
+        var existing = Designed(before);
+        existing.ForEach(s => s.Text = s.Text.Replace('_', ' ').Replace("/", "\r\n"));
+
+        var sections = SongDesigns.Keep(existing, LyricsParser.Parse(lyrics.Replace("|", "\n\n")));
+
+        Assert.Equal(after, string.Join(' ', sections.Select(s => $":{s.GetOverride()?.BackgroundMediaId}")));
+    }
+
+    [Fact]
+    public void Saving_without_changes_changes_nothing()
+    {
+        var song = Designed("A:1 :9 B:2 :8 :7 A:3");
+        for (var i = 0; i < song.Count; i++)
+            song[i].Label = song[i].Text.Length == 0 ? "Nueva" : "123456"[i].ToString();
+
+        // The numbers count the slides with words, once.
+        var once = Save(song);
+        var twice = Save(once);
+
+        Assert.Equal("1:A:1 Nueva::9 2:B:2 Nueva::8 Nueva::7 3:A:3", Written(once));
+        Assert.Equal(Written(once), Written(twice));
+
+        static List<SongSection> Save(List<SongSection> s) => SongDesigns.Keep(s, LyricsParser.Parse(LyricsParser.ToTaggedText(s)));
+        static string Written(List<SongSection> s) =>
+            string.Join(' ', s.Select(x => $"{x.Label}:{x.Text}:{x.GetOverride()?.BackgroundMediaId}"));
+    }
+
+    [Fact]
+    public void A_song_of_pictures_alone_has_no_lyrics_and_keeps_them()
+    {
+        var song = Designed(":9 :8");
+
+        Assert.Equal(string.Empty, LyricsParser.ToTaggedText(song));
+        Assert.Equal(2, SongDesigns.Keep(song, []).Count);
+    }
 }

@@ -177,6 +177,9 @@ public class EmphasisTextTests
     // An asterisk of the song that would leave the pair without effect.
     [InlineData("‹5 * 3›", "‹5 * 3›")]
     [InlineData("‹   ›uno", "‹   ›uno")]
+    // One beside them would pair with the new mark and leave the other loose.
+    [InlineData("*uno-‹dos›", "*uno-‹dos›")]
+    [InlineData("*uno ‹dos›", "*uno ‹*dos*›")]
     [InlineData("|", "|")]
     public void The_groups_toggle_leaves_no_loose_asterisk(string before, string expected)
     {
@@ -188,7 +191,8 @@ public class EmphasisTextTests
         Assert.Equal(wanted, after);
         if (wanted != text)
             Assert.Equal((from, chosen), (at, count));
-        if (!text.Contains(" * "))
+        Assert.Equal(EmphasisText.Strip(text), EmphasisText.Strip(after)); // what is projected does not change
+        if (!text.Contains(" * ") && !text.StartsWith("*uno-") && !text.StartsWith("*uno dos", StringComparison.Ordinal))
             Assert.DoesNotContain('*', EmphasisText.Strip(after));
 
         static (string Text, int Start, int Length) Read(string marked)

@@ -150,9 +150,11 @@ public static class EmphasisText
                     i = close;
                 }
 
-                // An asterisk of the song inside the words can make the pair fail.
-                if (marked || Parse(Mark + Strip(text[start..stop]) + Mark) is { Spans: [{ Start: 0 } only], Text: var clean }
-                    && only.Length == clean.Length)
+                // An asterisk of the song, inside the words or beside them, can
+                // make the pair fail or take one of its marks.
+                var put = Mark + Strip(text[start..stop]) + Mark;
+                if (marked || Parse(put) is { Spans: [{ Start: 0 } only], Text: var clean } && only.Length == clean.Length
+                    && Strip(text[line..start] + put + text[stop..end]) == Strip(text[line..end]))
                     pieces.Add(new Piece(start, stop, marked));
             }
 

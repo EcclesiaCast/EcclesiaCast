@@ -128,6 +128,8 @@ public sealed partial class MainViewModel
 
         SyncCountdownOutputs();
         _presentation.StartCountdown(countdown);
+        if (countdown.OnScreen)
+            _patternOutput.Taken(); // on an output the test pattern turned on: it stays
         StatusText = choice.KeepTime
             ? "Cuenta regresiva cambiada; sigue con su tiempo."
             : $"Cuenta regresiva: {countdown.Format(DateTimeOffset.Now)} ({PlaceText(choice.Settings.Place).ToLowerInvariant()}).";

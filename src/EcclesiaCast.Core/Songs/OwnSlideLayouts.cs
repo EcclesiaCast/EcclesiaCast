@@ -49,6 +49,14 @@ public sealed class OwnSlideLayouts(ISettingsStore settings)
         return saved;
     }
 
+    /// <summary>
+    /// «Guardar como diseño»: with a name already used, <paramref name="replace"/>
+    /// says whether it is replaced (true) or both are kept (false). Null, the
+    /// question closed or Esc: nothing is saved, and nothing comes back.
+    /// </summary>
+    public SlideLayout? Add(SlideOverride look, string name, Func<bool?> replace) =>
+        !Has(name) ? Add(look, name) : replace() is { } answer ? Add(look, name, answer) : null;
+
     public bool Has(string name) => All.Any(l => SameName(l.Name, name));
 
     public bool Delete(string name)

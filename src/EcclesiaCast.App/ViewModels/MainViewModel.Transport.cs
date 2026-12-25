@@ -172,6 +172,8 @@ public sealed partial class MainViewModel
         if (!IsVideoPlaying && !IsProjecting && !EnsureOutputOn())
             return;
 
+        // With the output on for the test pattern, the video is what stays on it.
+        _patternOutput.Taken();
         _projection.TogglePlayPause();
         OnPlaybackTick(null, EventArgs.Empty);
     }

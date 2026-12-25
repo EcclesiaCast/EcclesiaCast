@@ -217,8 +217,8 @@ public partial class SongDesignerWindow
         var at = Selected < 0 ? _working.Count : fills ? Selected : Selected + 1;
         if (fills)
         {
-            // What was put on it (pictures, its background) goes to the slide that takes its place.
-            slides[0].SetOverride(SlideFormats.KeepOwn(slides[0].GetOverride(), _overrides[Selected]));
+            // What was put on it goes to the slide that takes its place.
+            slides[0].SetOverride(SermonVerses.InPlaceOf(_overrides[Selected], slides[0].GetOverride()));
             RemoveSlides([Selected]);
         }
 

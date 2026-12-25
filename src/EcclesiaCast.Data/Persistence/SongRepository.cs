@@ -49,6 +49,12 @@ public sealed class SongRepository(string dbPath) : ISongRepository
         return song;
     }
 
+    public bool UsesPicture(string name)
+    {
+        using var db = new AppDbContext(dbPath);
+        return db.SongSections.Any(s => s.StyleJson != null && s.StyleJson.Contains(name));
+    }
+
     public Song Save(Song song)
     {
         using var db = new AppDbContext(dbPath);

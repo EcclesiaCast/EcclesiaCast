@@ -111,17 +111,17 @@ public partial class SongEditorWindow : Window
             return;
         }
 
-        var sections = LyricsParser.Parse(LyricsBox.Text);
-        if (sections.Count == 0)
+        // Los diseños por diapositiva siguen a sus palabras, y las que sólo
+        // tienen imagen (la letra no las muestra) quedan en su lugar. Una
+        // canción sólo de imágenes no tiene letra que pedir.
+        var sections = SongDesigns.Keep(_existingSections, LyricsParser.Parse(LyricsBox.Text));
+        if (sections.TrueForAll(s => string.IsNullOrWhiteSpace(s.Text))
+            && (sections.Count == 0 || _existingSections.Exists(s => !string.IsNullOrWhiteSpace(s.Text))))
         {
             ErrorText.Text = "La letra está vacía.";
             LyricsBox.Focus();
             return;
         }
-
-        // Los diseños por diapositiva siguen a sus palabras, y las que sólo
-        // tienen imagen (la letra no las muestra) quedan en su lugar.
-        sections = SongDesigns.Keep(_existingSections, sections);
 
         Result = new Song
         {

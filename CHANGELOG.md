@@ -156,7 +156,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 ### Corregido
 
 - **Editar la letra ya no pierde las diapositivas que sólo tienen imagen**, y cada diseño sigue a
-  sus palabras aunque agregues, partas o saques párrafos antes.
+  sus palabras aunque agregues, partas, saques o corrijas párrafos, también todo a la vez. Una canción
+  que es sólo de imágenes también se puede abrir y guardar.
 - **«Aplicar formato a todas» ya no cambia el fondo propio** de las demás diapositivas.
 - **Sacar el patrón de prueba ya no apaga la salida ni el escenario** si mientras tanto proyectaste
   algo o los prendiste vos.
@@ -173,11 +174,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   que no se pudo descargar.
 - **«Tamaño de la caja (%)» ya no deforma** imágenes y círculos en pantallas que no son 16:9.
 - **Las líneas y los logos chicos ya no se agrandan** al escribir su X o Y ni al agarrar una esquina.
-- **Las imágenes que no se pudieron leer o que no se guardaron ya no quedan en la carpeta**, y una
-  imagen incompleta no se agrega.
+- **Las imágenes que no se pudieron leer o que no se guardaron ya no quedan en la carpeta**, y si
+  una imagen parece incompleta el programa avisa antes de agregarla.
 - **Con un nombre de diseño ya usado, Esc cancela** en vez de guardar un segundo diseño.
 - **«▶ Reproducir» en «Propiedades del medio»** muestra el desenfoque como en la salida, no mucho más borroso.
-- **Escribir «NaN»** en un campo de números ya no se toma como valor.
+- **Escribir «NaN» o «Infinity»** en un campo de números ya no se toma como valor.
 - **Arrastrar una diapositiva con «Líneas por diapositiva» la dejaba en otro lugar.** Con las
   estrofas partidas en varias tarjetas, el lugar se contaba por tarjetas y no por estrofas, y la
   diapositiva caía corrida. Ahora cae donde marca la raya.

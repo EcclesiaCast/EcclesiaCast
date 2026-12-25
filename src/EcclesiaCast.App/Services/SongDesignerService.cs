@@ -15,6 +15,7 @@ public sealed class SongDesignerService(ISongRepository songs) : ISongDesigner
             onScreen => DesignShapes.Keep(song, onScreen, songs), look)
         {
             Owner = owner,
+            PictureInUse = songs.UsesPicture,
         };
         window.ShowDialog();
         return window.Saved;

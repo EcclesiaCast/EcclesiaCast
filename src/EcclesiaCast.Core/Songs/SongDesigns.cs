@@ -40,6 +40,8 @@ public static class SongDesigns
                 j++;
         }
 
+        var unchanged = (int[])goesTo.Clone();
+
         // The ones moved to another place, with the same words.
         for (var i = 0; i < worded.Count; i++)
         {
@@ -48,6 +50,22 @@ public static class SongDesigns
                 if (!taken[j] && Words(sections[j]) == Words(worded[i]))
                     Pair(i, j);
             }
+        }
+
+        // The ones corrected, split or joined: the slide with most of their words.
+        // Between the same neighbours as before half of the shorter one is enough.
+        var likely =
+            from i in Enumerable.Range(0, worded.Count).Where(i => goesTo[i] < 0)
+            from j in Enumerable.Range(0, sections.Count).Where(j => !taken[j])
+            let shared = Shared(worded[i], sections[j])
+            let between = !unchanged.Where((to, k) => to >= 0 && (k < i) != (to < j)).Any()
+            where between ? shared.OfShorter >= 0.5 : shared.OfBoth >= 0.6
+            orderby shared.OfBoth descending, between descending, i, j
+            select (i, j);
+        foreach (var (i, j) in likely.ToList())
+        {
+            if (goesTo[i] < 0 && !taken[j])
+                Pair(i, j);
         }
 
         // The ones rewritten: in order, between the same neighbours as before.
@@ -64,7 +82,7 @@ public static class SongDesigns
                 sections[goesTo[i]].StyleJson = worded[i].StyleJson;
         }
 
-        // Each slide with no words, after the one it followed.
+        // Each slide with no words, after the one it followed (after all of it, when it was split).
         var result = sections.ToList();
         SongSection? last = null;
         var passed = 0;
@@ -72,8 +90,14 @@ public static class SongDesigns
         {
             if (Words(old).Length > 0)
             {
-                last = goesTo[passed] >= 0 ? sections[goesTo[passed]] : last;
-                passed++;
+                var to = goesTo[passed++];
+                if (to < 0)
+                    continue;
+
+                while (Words(old) != Words(sections[to]) && to + 1 < sections.Count && !taken[to + 1]
+                       && Shared(old, sections[to + 1]).OfSecond >= 0.5)
+                    to++;
+                last = sections[to];
                 continue;
             }
 
@@ -88,6 +112,19 @@ public static class SongDesigns
         for (var i = 0; i < result.Count; i++)
             result[i].Order = i;
         return result;
+    }
+
+    /// <summary>How much two slides have the same words: of the shorter one, of both together and of the second one.</summary>
+    private static (double OfShorter, double OfBoth, double OfSecond) Shared(SongSection one, SongSection other)
+    {
+        var words = LyricsSearch.Normalize(one.Text).Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
+        var others = LyricsSearch.Normalize(other.Text).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (words.Count == 0 || others.Length == 0)
+            return default;
+
+        double count = words.Count;
+        double same = others.Count(words.Remove);
+        return (same / Math.Min(count, others.Length), 2 * same / (count + others.Length), same / others.Length);
     }
 
     /// <summary>As the lyrics are read back: each line without its edges.</summary>

@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Ui;
 
@@ -39,6 +40,8 @@ public sealed class SlideEditingTests : IDisposable
     [InlineData("1.15", true)]
     [InlineData(" 92 ", true)]
     [InlineData("NaN", false)]
+    [InlineData("Infinity", false)]
+    [InlineData("1e999", false)]
     [InlineData("-", false)]
     public void Only_a_number_is_taken_as_one(string text, bool taken) =>
         Assert.Equal(taken, NumberText.TryParse(text, out _));
@@ -71,6 +74,68 @@ public sealed class SlideEditingTests : IDisposable
             Assert.False(SlideImages.IsWhole(File_(name, bytes[..^cut])), name + " cut");
         }
     }
+
+    [Fact]
+    public void A_bitmap_that_says_a_wrong_size_is_whole_when_its_picture_is()
+    {
+        // 2×2 of 24 bits: a header of 54 and two rows of 8 bytes. It says it is 5000 long.
+        var bmp = new byte[70];
+        (bmp[0], bmp[1], bmp[2], bmp[3]) = ((byte)'B', (byte)'M', 0x88, 0x13);
+        (bmp[10], bmp[14], bmp[18], bmp[22], bmp[28]) = (54, 40, 2, 2, 24);
+
+        Assert.True(SlideImages.IsWhole(File_("a.bmp", bmp)));
+        Assert.False(SlideImages.IsWhole(File_("cut.bmp", bmp[..^3])));
+    }
+
+    [Fact]
+    public void Another_kind_of_picture_is_left_to_the_decoder()
+    {
+        // A WebP or a GIF with the name of a JPG, as some programs save them.
+        Assert.True(SlideImages.IsWhole(File_("w.jpg", [.. "RIFF\0\0\0\0WEBPVP8 "u8])));
+        Assert.True(SlideImages.IsWhole(File_("g.png", [.. "GIF89a"u8, 1, 0, 1, 0])));
+        Assert.Throws<NotSupportedException>(() => SlideImages.Import(File_("w.webp", [1]), _folder));
+    }
+
+    [Fact]
+    public void Nothing_outside_the_folder_is_ever_taken_out()
+    {
+        var library = Path.Combine(_folder, "imagenes");
+        var original = File_("mine.png", Png);
+        var name = SlideImages.Import(original, library);
+        var sibling = File_(name, Png);
+
+        SlideImages.DropUnused(["mine.png", original, "../" + name, name], [], library);
+
+        Assert.True(File.Exists(original));
+        Assert.True(File.Exists(sibling));
+        Assert.False(File.Exists(Path.Combine(library, name)));
+    }
+
+    [Theory]
+    [InlineData(false, false, false, false)] // the screen was on before the pattern
+    [InlineData(true, false, true, true)]    // the pattern turned it on
+    [InlineData(true, true, true, false)]    // and the operator went live on it
+    [InlineData(true, false, false, false)]  // or turned it off by hand
+    public void The_pattern_only_takes_with_it_a_screen_nobody_took(bool turnedOn, bool taken, bool isOn, bool goesOff)
+    {
+        var screen = new PatternScreen();
+        if (turnedOn)
+            screen.TurnedOn();
+        if (taken)
+            screen.Taken();
+
+        Assert.Equal(goesOff, screen.GoesOff(isOn));
+        Assert.False(screen.GoesOff(true)); // once: the next pattern starts again
+    }
+
+    [Theory]
+    [InlineData(50, 1920, 1920, 50)]
+    [InlineData(50, 480, 1920, 12.5)]
+    [InlineData(500, 960, 1920, 50)]
+    [InlineData(50, 0, 1920, 0)] // not laid out yet
+    [InlineData(50, 480, 0, 0)]
+    public void The_blur_of_a_small_preview_is_in_its_proportion(double amount, double shown, double canvas, double expected) =>
+        Assert.Equal(expected, PreviewBlur.Amount(amount, shown, canvas));
 
     [Fact]
     public void Only_the_pictures_brought_and_not_used_are_taken_out()

@@ -12,6 +12,9 @@ public interface ISongRepository
 
     Song? Get(int id);
 
+    /// <summary>Whether a slide of any song or sermon, also in the trash, has this picture (its name in the images folder).</summary>
+    bool UsesPicture(string name);
+
     /// <summary>Id and title of every song (not the sermons), without their lyrics: the cheap way to ask whether a title is taken.</summary>
     IReadOnlyList<SongTitle> GetTitles();
 

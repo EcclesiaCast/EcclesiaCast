@@ -117,6 +117,19 @@ public static partial class SermonVerses
         boxes.Count == 0 ? over : over with { Boxes = [.. over.TextBoxes, .. boxes] };
 
     /// <summary>
+    /// The first slide of a passage in the place of one of the format «Versículo»
+    /// that was <paramref name="waiting"/> for it: what was put on that one (its
+    /// pictures, its background, the boxes besides the reference) goes on it.
+    /// </summary>
+    public static SlideOverride? InPlaceOf(SlideOverride? waiting, SlideOverride? verses)
+    {
+        var boxes = (waiting?.TextBoxes ?? []).ToList();
+        if (boxes is [{ Qr: false }, ..])
+            boxes.RemoveAt(0);
+        return SlideFormats.KeepOwn(WithBoxes(verses ?? new SlideOverride(), boxes), waiting);
+    }
+
+    /// <summary>
     /// The slides of a passage made again with another number of verses on each:
     /// what was put on each old slide (pictures, shapes, its background, boxes)
     /// goes on the new ones with its verses, not only that of the first.
