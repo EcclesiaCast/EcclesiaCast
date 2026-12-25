@@ -155,6 +155,29 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **Editar la letra ya no pierde las diapositivas que sólo tienen imagen**, y cada diseño sigue a
+  sus palabras aunque agregues, partas o saques párrafos antes.
+- **«Aplicar formato a todas» ya no cambia el fondo propio** de las demás diapositivas.
+- **Sacar el patrón de prueba ya no apaga la salida ni el escenario** si mientras tanto proyectaste
+  algo o los prendiste vos.
+- **«Destacar» ya no marca los títulos de sección** (`[Coro]`) ni deja asteriscos sueltos, y apretado
+  otra vez saca el destacado de varios renglones.
+- **«Restablecer diapositiva» ya no borra** las imágenes, figuras, el fondo propio ni los cuadros con
+  su texto o su QR, y no vuelve el diseño guardado antes.
+- **Poner un diseño de «Mis diseños»** pregunta antes si va a sacar imágenes o figuras, y ya no pierde
+  un texto o un QR cuando el diseño tiene en ese lugar un cuadro del otro tipo.
+- **Cambiar o rehacer un pasaje** conserva el fondo propio, las imágenes de cada diapositiva y los
+  cuadros puestos a mano, también al pasarlo al formato de la Biblia.
+- **«Aplicar formato a las de este tipo» y «Pegar formato»** ya no convierten un cuadro de texto en un QR.
+- **La actualización espera** si el antivirus tiene abierto el instalador recién bajado, en vez de decir
+  que no se pudo descargar.
+- **«Tamaño de la caja (%)» ya no deforma** imágenes y círculos en pantallas que no son 16:9.
+- **Las líneas y los logos chicos ya no se agrandan** al escribir su X o Y ni al agarrar una esquina.
+- **Las imágenes que no se pudieron leer o que no se guardaron ya no quedan en la carpeta**, y una
+  imagen incompleta no se agrega.
+- **Con un nombre de diseño ya usado, Esc cancela** en vez de guardar un segundo diseño.
+- **«▶ Reproducir» en «Propiedades del medio»** muestra el desenfoque como en la salida, no mucho más borroso.
+- **Escribir «NaN»** en un campo de números ya no se toma como valor.
 - **Arrastrar una diapositiva con «Líneas por diapositiva» la dejaba en otro lugar.** Con las
   estrofas partidas en varias tarjetas, el lugar se contaba por tarjetas y no por estrofas, y la
   diapositiva caía corrida. Ahora cae donde marca la raya.
