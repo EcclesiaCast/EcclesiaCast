@@ -58,8 +58,15 @@ internal static class ShapeScreens
     {
         content.Measure(new Size(width, 780 - TitleBar));
         content.Arrange(new Rect(0, 0, width, 780 - TitleBar));
-        foreach (var view in DesignerScreens.Descendants<SlideView>(content).ToList())
-            view.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
+        // The lists of the themes are bound, and make their cards in the layout after the first.
+        var told = new HashSet<SlideView>();
+        for (var pass = 0; pass < 3; pass++)
+        {
+            content.UpdateLayout();
+            foreach (var view in DesignerScreens.Descendants<SlideView>(content).Where(told.Add).ToList())
+                view.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
+        }
+
         content.UpdateLayout();
         return content;
     }

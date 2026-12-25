@@ -1023,7 +1023,8 @@ public sealed partial class SongDesignerViewModel
     /// Puts the slide back under the theme's control, dropping its own design.
     /// A sermon's slide goes back to its format instead (title, points,
     /// verse…), keeping its words; a verse in the Bible's look, to the Bible theme.
-    /// Its pictures, shapes and own background stay in every case.
+    /// Its pictures, shapes, own background and the boxes and codes put by hand
+    /// stay in every case: they are not format, and there is no way back here.
     /// </summary>
     public SlideOverride ResetSlide(int slide)
     {
@@ -1049,7 +1050,9 @@ public sealed partial class SongDesignerViewModel
 
         // On its section too: a slide that is not touched is saved as it came,
         // and a design saved before would come back.
-        SetSlideDesign(slide, KeepOwn(null, _overrides[slide]));
+        var own = _overrides[slide];
+        var written = (own?.TextBoxes ?? []).Where(b => !b.SecondVersion && !string.IsNullOrWhiteSpace(b.Text)).ToList();
+        SetSlideDesign(slide, WithBoxes(KeepOwn(null, own), written));
         _overrides[slide] = EnsureBox(slide, _overrides[slide]);
         return _overrides[slide]!;
     }

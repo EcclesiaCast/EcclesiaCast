@@ -32,7 +32,10 @@ public sealed class InstallerUpdatesTests : IDisposable
         // The program keeps the installer until it ends; here the folder has to go.
         _made.ForEach(updates => updates.Release());
         Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
-        try { Directory.Delete(_folder, recursive: true); } catch (IOException) { }
+        // Windows or the antivirus may still hold the program one of them has just run:
+        // a temporary folder left behind is not worth failing a test.
+        try { Directory.Delete(_folder, recursive: true); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
     private sealed class FakeLauncher : IInstallerLauncher

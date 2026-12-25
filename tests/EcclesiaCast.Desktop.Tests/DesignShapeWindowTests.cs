@@ -635,6 +635,67 @@ public sealed class DesignShapeWindowTests
         shown.Close();
     }
 
+    /// <summary>
+    /// The sermon's design, the themes, the plates and the gallery, each against the same slide
+    /// projected at the size it has there; and the small ones, against the big one.
+    /// </summary>
+    [AvaloniaTheory]
+    [MemberData(nameof(Every))]
+    public void The_other_editors_show_what_is_projected_too(double ratio)
+    {
+        using var screen = new Screen(ratio);
+        var canvas = DesignShapes.Screen;
+        foreach (var (editor, make, big) in Editors(canvas).Skip(1))
+        {
+            var window = make();
+            window.Show();
+            Settle();
+            foreach (var over in new[] { "BoxesCanvas", "BoxBorder" })
+                if (window.FindControl<Control>(over) is { } drawn)
+                    drawn.Opacity = 0;
+
+            var view = Named<SlideView>(window, big);
+            Compare(editor, view, view.Slide, view.NamePlate, 0.025); // the edges of the letters, half a pixel away
+            foreach (var thumb in window.GetVisualDescendants().OfType<SlideThumbnail>()
+                         .Where(t => t.IsEffectivelyVisible && t.Slide?.Theme is { BackgroundColor: not null }).Take(3))
+                Compare($"{editor}, tarjeta", thumb, thumb.Slide, null, 0.06);
+            window.Close();
+
+            void Compare(string where, Control shownThere, SlideContent? slide, NamePlate? plate, double most)
+            {
+                var from = shownThere.TranslatePoint(default, window)!.Value;
+                var to = shownThere.TranslatePoint(new Point(shownThere.Bounds.Width, shownThere.Bounds.Height), window)!.Value;
+                var projected = new Window
+                {
+                    Width = Math.Round(to.X - from.X), Height = Math.Round(to.Y - from.Y),
+                    Content = new ProjectedView { Slide = slide, NamePlate = plate, State = OutputState.Content },
+                };
+                projected.Show();
+                Settle();
+                using var one = window.CaptureRenderedFrame()!;
+                using var other = projected.CaptureRenderedFrame()!;
+                int points = 0, different = 0;
+                var colours = new HashSet<Avalonia.Media.Color>();
+                for (var y = 3d; y < projected.Height - 3; y += 5)
+                    for (var x = 3d; x < projected.Width - 3; x += 5)
+                    {
+                        var at = from + new Point(x, y);
+                        if (at.X >= window.Bounds.Width || at.Y >= window.Bounds.Height)
+                            continue;
+                        var (a, b) = (Pixel(one, at), Pixel(other, new Point(x, y)));
+                        colours.Add(b);
+                        points++;
+                        if (Math.Abs(a.R - b.R) + Math.Abs(a.G - b.G) + Math.Abs(a.B - b.B) > 90)
+                            different++;
+                    }
+
+                projected.Close();
+                Assert.True(points > 50 && colours.Count > 1, $"{where}: {points} puntos, {colours.Count} colores");
+                Assert.True(different <= points * most, $"{where} {ratio:0.##}: {different} de {points}");
+            }
+        }
+    }
+
     private static Avalonia.Media.Color Pixel(WriteableBitmap frame, Point at)
     {
         using var buffer = frame.Lock();

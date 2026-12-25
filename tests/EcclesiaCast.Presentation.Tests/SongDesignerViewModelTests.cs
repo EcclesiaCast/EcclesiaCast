@@ -586,6 +586,24 @@ public sealed class SongDesignerViewModelTests
         Assert.Equal(ElementKind.Circle, Assert.Single(saved.FreeElements).Kind);
     }
 
+    /// <summary>The words and the codes put by hand are not format, and nothing here brings them back.</summary>
+    [Fact]
+    public void Resetting_a_slide_of_a_song_keeps_its_boxes_and_its_code()
+    {
+        SlideTextBox[] boxes = [new("Serie: Gracia", 10, 20, 400, 80), new("https://ecclesiacast.org", 10, 600, 300, 300) { Qr = true }];
+        var song = TwoSlides(System.Text.Json.JsonSerializer.Serialize(new SlideOverride(FontFamily: "Georgia", Boxes: boxes)));
+        var vm = New(song);
+        vm.SelectSlide(1);
+
+        Assert.Equal(boxes, vm.ResetSlide(1).TextBoxes);
+        vm.Save();
+
+        var saved = song.Sections[1].GetOverride()!;
+        Assert.Equal(boxes, saved.TextBoxes);
+        Assert.Null(saved.FontFamily);
+        Assert.False(saved.HasBox);
+    }
+
     [Fact]
     public void A_new_slide_goes_after_the_chosen_one_and_the_edits_stay_with_their_slides()
     {
