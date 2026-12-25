@@ -99,7 +99,7 @@ public class EmphasisTextTests
     {
         const string text = "Cristo vive en mí";
 
-        var (after, start, length) = EmphasisText.Toggle(text, 7, 4);
+        var (after, start, length) = EmphasisText.ToggleGroups(text, 7, 4);
 
         Assert.Equal("Cristo *vive* en mí", after);
         Assert.Equal("*vive*", after.Substring(start, length));
@@ -108,7 +108,7 @@ public class EmphasisTextTests
     [Fact]
     public void The_toggle_leaves_spaces_outside()
     {
-        var (after, _, _) = EmphasisText.Toggle("Cristo vive en mí", 6, 6);
+        var (after, _, _) = EmphasisText.ToggleGroups("Cristo vive en mí", 6, 6);
 
         Assert.Equal("Cristo *vive* en mí", after);
     }
@@ -116,7 +116,7 @@ public class EmphasisTextTests
     [Fact]
     public void The_toggle_takes_the_word_under_the_caret()
     {
-        var (after, _, _) = EmphasisText.Toggle("Cristo vive en mí", 9, 0);
+        var (after, _, _) = EmphasisText.ToggleGroups("Cristo vive en mí", 9, 0);
 
         Assert.Equal("Cristo *vive* en mí", after);
     }
@@ -127,7 +127,7 @@ public class EmphasisTextTests
     [InlineData(9, 0)]   // the caret inside it
     public void Pressed_again_the_toggle_takes_the_asterisks_out(int start, int length)
     {
-        var (after, at, count) = EmphasisText.Toggle("Cristo *vive* en mí", start, length);
+        var (after, at, count) = EmphasisText.ToggleGroups("Cristo *vive* en mí", start, length);
 
         Assert.Equal("Cristo vive en mí", after);
         Assert.Equal("vive", after.Substring(at, count));
@@ -136,7 +136,7 @@ public class EmphasisTextTests
     [Fact]
     public void Over_several_lines_each_line_gets_its_own_pair()
     {
-        var (after, _, _) = EmphasisText.Toggle("Santo santo\nSeñor", 0, 17);
+        var (after, _, _) = EmphasisText.ToggleGroups("Santo santo\nSeñor", 0, 17);
 
         Assert.Equal("*Santo santo*\n*Señor*", after);
         Assert.Equal(["Santo santo", "Señor"], Words(EmphasisText.Strip(after), EmphasisText.Parse(after).Spans));
@@ -145,9 +145,61 @@ public class EmphasisTextTests
     [Fact]
     public void Marks_inside_a_selection_become_one_pair()
     {
-        var (after, _, _) = EmphasisText.Toggle("el *gran* amor", 0, 14);
+        var (after, _, _) = EmphasisText.ToggleGroups("el *gran* amor", 0, 14);
 
         Assert.Equal("*el gran amor*", after);
+    }
+
+    /// <summary>
+    /// Review of batch 28z: what the editor does. «‹» and «›» are the
+    /// ends of the selection (alone, «|» is the caret).
+    /// </summary>
+    [Theory]
+    [InlineData("Cristo ‹vive› en mí", "Cristo ‹*vive*› en mí")]
+    [InlineData("Cristo vi|ve en mí", "Cristo ‹*vive*› en mí")]
+    [InlineData("Cristo *‹vive›* en mí", "Cristo ‹vive› en mí")]
+    [InlineData("Cristo ‹*vive*› en mí", "Cristo ‹vive› en mí")]
+    [InlineData("Cristo *vi|ve* en mí", "Cristo ‹vive› en mí")]
+    // Part of a marked group, or the caret in it, unmarks it whole.
+    [InlineData("*‹uno› dos*", "‹uno dos›")]
+    [InlineData("*uno d|os*", "‹uno dos›")]
+    [InlineData("a ‹*uno› dos* b", "a ‹uno dos› b")]
+    // Words on both sides of the edge of a group: one group.
+    [InlineData("a *b ‹c* d› e", "a ‹*b c d*› e")]
+    [InlineData("‹el *gran* amor›", "‹*el gran amor*›")]
+    // Several lines, one of them marked already; and again, out they all come.
+    [InlineData("‹uno\r\n*dos*›\r\ntres", "‹*uno*\r\n*dos*›\r\ntres")]
+    [InlineData("‹*uno*\r\n*dos*›\r\ntres", "‹uno\r\ndos›\r\ntres")]
+    [InlineData("‹uno\n\ndos›", "‹*uno*\n\n*dos*›")]
+    // The section lines name the slides: marked, they would be projected.
+    [InlineData("‹[Coro]\r\nCristo vive\r\n\r\n[Estrofa 1]\r\nSan›to", "[Coro]\r\n‹*Cristo vive*\r\n\r\n[Estrofa 1]\r\n*San*›to")]
+    [InlineData("[Co|ro]\nCristo", "[Co|ro]\nCristo")]
+    // An asterisk of the song that would leave the pair without effect.
+    [InlineData("‹5 * 3›", "‹5 * 3›")]
+    [InlineData("‹   ›uno", "‹   ›uno")]
+    [InlineData("|", "|")]
+    public void The_groups_toggle_leaves_no_loose_asterisk(string before, string expected)
+    {
+        var (text, start, length) = Read(before);
+
+        var (after, at, count) = EmphasisText.ToggleGroups(text, start, length);
+
+        var (wanted, from, chosen) = Read(expected);
+        Assert.Equal(wanted, after);
+        if (wanted != text)
+            Assert.Equal((from, chosen), (at, count));
+        if (!text.Contains(" * "))
+            Assert.DoesNotContain('*', EmphasisText.Strip(after));
+
+        static (string Text, int Start, int Length) Read(string marked)
+        {
+            if (marked.IndexOf('|') is >= 0 and var caret)
+                return (marked.Remove(caret, 1), caret, 0);
+            var open = marked.IndexOf('‹');
+            var text = marked.Remove(open, 1);
+            var close = text.IndexOf('›');
+            return (text.Remove(close, 1), open, close - open);
+        }
     }
 
     [Fact]

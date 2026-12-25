@@ -83,7 +83,7 @@ public partial class SongEditorWindow : Window
     private void ToggleEmphasis()
     {
         var before = LyricsBox.Text;
-        var (after, start, length) = EmphasisText.Toggle(before, LyricsBox.SelectionStart, LyricsBox.SelectionLength);
+        var (after, start, length) = EmphasisText.ToggleGroups(before, LyricsBox.SelectionStart, LyricsBox.SelectionLength);
         LyricsBox.Focus();
         if (after == before)
             return;

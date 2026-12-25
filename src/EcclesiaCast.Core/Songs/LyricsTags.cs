@@ -28,6 +28,9 @@ public static partial class LyricsTags
     [GeneratedRegex(@"^\s*\[[^\]]+\]\s*$")]
     private static partial Regex TagLine();
 
+    /// <summary>A line like <c>[Coro]</c>: it names what follows and is not projected.</summary>
+    public static bool IsTagLine(string line) => TagLine().IsMatch(line);
+
     [GeneratedRegex(@"^\s*\[\s*Estrofa(?:\s+(?<n>\d+))?\s*\]\s*$", RegexOptions.IgnoreCase)]
     private static partial Regex VerseLine();
 

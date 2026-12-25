@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
 
 namespace EcclesiaCast.Core.Presentation;
@@ -81,67 +82,84 @@ public static class EmphasisText
     /// <summary>
     /// What the editor's «Destacar» button does to a selection: puts it
     /// between asterisks, or takes them away when it already was. Spaces at
-    /// the edges of the selection stay outside (a pair touching a space would
-    /// not count). Returns the new text and the selection over the words.
-    /// With nothing selected, the word under the caret is taken.
+    /// the edges of the selection stay outside. Returns the new text and the
+    /// selection over the words; with nothing selected, the word under the
+    /// caret is taken. It never leaves loose asterisks. A selection that touches a marked group takes
+    /// the whole group (part of <c>*uno dos*</c> unmarks it), several lines
+    /// already marked are all unmarked, the section lines (<c>[Coro]</c>) are
+    /// left as they are, and what a pair cannot mark is not touched.
     /// </summary>
-    public static (string Text, int Start, int Length) Toggle(string text, int start, int length)
+    public static (string Text, int Start, int Length) ToggleGroups(string text, int start, int length)
     {
         text ??= string.Empty;
         start = Math.Clamp(start, 0, text.Length);
         length = Math.Clamp(length, 0, text.Length - start);
-
         if (length == 0)
             (start, length) = WordAt(text, start);
 
-        // Spaces and line breaks at the edges stay out.
-        while (length > 0 && char.IsWhiteSpace(text[start]))
-        {
-            start++;
-            length--;
-        }
-        while (length > 0 && char.IsWhiteSpace(text[start + length - 1]))
-            length--;
-        if (length == 0)
-            return (text, start, 0);
+        var pieces = PiecesOf(text, start, start + length);
+        if (pieces.Count == 0)
+            return (text, start, length);
 
-        var end = start + length;
+        var unmark = pieces.TrueForAll(p => p.Marked);
+        var (from, to) = (pieces[0].Start, pieces[^1].End);
+        for (var i = pieces.Count - 1; i >= 0; i--)
+        {
+            var piece = pieces[i];
+            if (piece.Marked && !unmark)
+                continue;
 
-        // Already marked, with the asterisks just outside or taken in the selection.
-        if (start > 0 && end < text.Length && text[start - 1] == Mark && text[end] == Mark
-            && ClosingOf(text, start - 1) == end)
-        {
-            var bare = text.Remove(end, 1).Remove(start - 1, 1);
-            return (bare, start - 1, length);
-        }
-        if (length >= 3 && text[start] == Mark && text[end - 1] == Mark && ClosingOf(text, start) == end - 1)
-        {
-            var bare = text.Remove(end - 1, 1).Remove(start, 1);
-            return (bare, start, length - 2);
+            var words = text[piece.Start..piece.End];
+            var put = unmark ? words[1..^1] : Mark + Strip(words) + Mark;
+            text = text[..piece.Start] + put + text[piece.End..];
+            to += put.Length - words.Length;
         }
 
-        // Marks inside the selection go: the whole of it gets one pair.
-        var piece = text.Substring(start, length);
-        if (piece.Contains('\n') || piece.Contains('\r'))
+        return (text, from, to - from);
+    }
+
+    /// <summary>A stretch of one line to mark or unmark; <see cref="Marked"/> when it is exactly one marked group.</summary>
+    private readonly record struct Piece(int Start, int End, bool Marked);
+
+    /// <summary>What the selection takes of each line, with the marked groups it touches whole.</summary>
+    private static List<Piece> PiecesOf(string text, int from, int to)
+    {
+        var pieces = new List<Piece>();
+        for (var line = 0; line < text.Length && line < to;)
         {
-            // A pair can't cross a line: each line gets its own.
-            var lines = piece.Split('\n').Select(l => Wrap(Strip(l.TrimEnd('\r')).Trim(), l)).ToList();
-            var wrapped = string.Join("\n", lines);
-            return (text[..start] + wrapped + text[end..], start, wrapped.Length);
+            var next = text.IndexOf('\n', line);
+            var end = next < 0 ? text.Length : next;
+            var (start, stop) = (Math.Max(from, line), Math.Min(to, end));
+            while (start < stop && char.IsWhiteSpace(text[start]))
+                start++;
+            while (start < stop && char.IsWhiteSpace(text[stop - 1]))
+                stop--;
+
+            if (start < stop && !LyricsTags.IsTagLine(text[line..end]))
+            {
+                var marked = false;
+                for (var i = line; i < end; i++)
+                {
+                    if (text[i] != Mark || ClosingOf(text, i) is not int close)
+                        continue;
+                    if (i < stop && close >= start)
+                    {
+                        (start, stop) = (Math.Min(start, i), Math.Max(stop, close + 1));
+                        marked = start == i && stop == close + 1;
+                    }
+                    i = close;
+                }
+
+                // An asterisk of the song inside the words can make the pair fail.
+                if (marked || Parse(Mark + Strip(text[start..stop]) + Mark) is { Spans: [{ Start: 0 } only], Text: var clean }
+                    && only.Length == clean.Length)
+                    pieces.Add(new Piece(start, stop, marked));
+            }
+
+            line = end + 1;
         }
 
-        var inner = Strip(piece);
-        var marked = Mark + inner + Mark;
-        return (text[..start] + marked + text[end..], start, marked.Length);
-
-        static string Wrap(string clean, string original)
-        {
-            if (clean.Length == 0)
-                return original;
-            var lead = original.Length - original.TrimStart().Length;
-            var trail = original.Length - original.TrimEnd().Length;
-            return original[..lead] + Mark + clean + Mark + original[(original.Length - trail)..];
-        }
+        return pieces;
     }
 
     private static (int Start, int Length) WordAt(string text, int at)
