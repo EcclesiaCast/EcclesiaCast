@@ -558,10 +558,15 @@ public sealed partial class MainViewModel
     /// phone and the stage carry the words, and a window left open from before
     /// comes down so it stops covering the program.
     /// </summary>
-    private void ShowOutputWindow()
+    /// <param name="goingLive">Something was sent to the output (not just the output changing place).</param>
+    private void ShowOutputWindow(bool goingLive = true)
     {
         if (SelectedDisplay is null)
             return;
+
+        // The output is the operator's now: taking the test pattern away no longer turns it off.
+        if (goingLive)
+            _patternTurnedOutputOn = false;
 
         // Something goes on the air (the screen or only the stream): the
         // first time each day, the anonymous count of use hears about it.
@@ -594,13 +599,13 @@ public sealed partial class MainViewModel
 
         if (newValue.BroadcastOnly)
         {
-            ShowOutputWindow();
+            ShowOutputWindow(goingLive: false);
             StatusText = "En vivo sólo en la transmisión: no hay ventana de salida.";
         }
         else if (oldValue?.BroadcastOnly == true || newValue.Floating || oldValue?.Floating == true)
         {
             // Into or out of the floating window: the output moves to the new place.
-            ShowOutputWindow();
+            ShowOutputWindow(goingLive: false);
             StatusText = newValue.Floating
                 ? "Salida en vivo en una ventana: se mueve, se agranda y se comparte como cualquier otra."
                 : $"Salida en vivo en {newValue.Label}.";

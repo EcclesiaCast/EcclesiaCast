@@ -283,6 +283,7 @@ public sealed partial class MainViewModel
                 return false;
         }
 
+        _patternOpenedStage = false; // the operator's now: the test pattern does not close it
         _stage.ShowOn(display.Info, ActiveStageLayout);
         _settings.Set(StageDisplayKey, display.Info.DeviceName);
         StatusText = $"Escenario en {display.Label}.";
