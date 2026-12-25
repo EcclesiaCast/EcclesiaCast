@@ -103,6 +103,48 @@ public static partial class SermonVerses
     /// <summary>The colour of the second version in the Bible's look, as the Bible theme draws it by default.</summary>
     public const string BibleSecondColor = "#C9D4E8";
 
+    /// <summary>
+    /// The boxes put by hand on a verse slide: all but the second version and,
+    /// in the sermon's look, the reference, which is the first.
+    /// </summary>
+    public static IReadOnlyList<SlideTextBox> AddedBoxes(SlideOverride? over) =>
+        over?.Verses is not { } verses
+            ? []
+            : over.TextBoxes.Where(b => !b.SecondVersion).Skip(verses.Look == VerseLook.Sermon ? 1 : 0).ToList();
+
+    /// <summary><paramref name="over"/> with these boxes after its own.</summary>
+    public static SlideOverride WithBoxes(SlideOverride over, IReadOnlyList<SlideTextBox> boxes) =>
+        boxes.Count == 0 ? over : over with { Boxes = [.. over.TextBoxes, .. boxes] };
+
+    /// <summary>
+    /// The slides of a passage made again with another number of verses on each:
+    /// what was put on each old slide (pictures, shapes, its background, boxes)
+    /// goes on the new ones with its verses, not only that of the first.
+    /// </summary>
+    public static void CarryOver(IReadOnlyList<SlideOverride?> before, IReadOnlyList<SongSection> slides)
+    {
+        var given = new HashSet<SlideOverride>(ReferenceEqualityComparer.Instance);
+        foreach (var slide in slides)
+        {
+            if (slide.GetOverride() is not { Verses: { } verses } design)
+                continue;
+
+            var from = before.OfType<SlideOverride>()
+                .Where(o => o.Verses is { } old && old.First <= verses.Last && old.Last >= verses.First)
+                .ToList();
+            if (from.Count == 0)
+                continue; // verses the passage did not have: as its first slide
+
+            var elements = from.SelectMany(o => o.FreeElements).Distinct().ToList();
+            var boxes = from.Where(given.Add).SelectMany(AddedBoxes).ToList();
+            slide.SetOverride(WithBoxes(design, boxes) with
+            {
+                Elements = elements.Count == 0 ? null : elements,
+                BackgroundMediaId = from.Select(o => o.BackgroundMediaId).FirstOrDefault(id => id is not null),
+            });
+        }
+    }
+
     /// <summary>The box with the second version of a verse, or null.</summary>
     public static SlideTextBox? SecondBoxOf(SlideOverride? over) =>
         over?.TextBoxes.FirstOrDefault(b => b.SecondVersion);
@@ -261,10 +303,20 @@ public static partial class SermonVerses
         if (current?.Verses is not { } verses || verses.Look == look)
             return current;
 
+        // The boxes put by hand stay, also in the Bible's look, where the
+        // first box would otherwise be taken for the reference on the way back.
+        var added = AddedBoxes(current);
         // The reference is the first box that is not the second version; the
         // second version keeps its words.
-        var reference = current.TextBoxes.FirstOrDefault(b => !b.SecondVersion)?.Text;
-        return Dress(verses with { Look = look }, color, design, reference, SecondBoxOf(current)?.Text) with { Elements = current.Elements };
+        var reference = verses.Look == VerseLook.Sermon
+            ? current.TextBoxes.FirstOrDefault(b => !b.SecondVersion)?.Text
+            : null;
+        var dressed = Dress(verses with { Look = look }, color, design, reference, SecondBoxOf(current)?.Text) with
+        {
+            Elements = current.Elements,
+            BackgroundMediaId = current.BackgroundMediaId,
+        };
+        return WithBoxes(dressed, added);
     }
 
     /// <summary>The passages of a sermon, in the order their first slides come.</summary>

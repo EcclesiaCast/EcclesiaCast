@@ -1,0 +1,140 @@
+using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Core.Songs;
+
+namespace EcclesiaCast.Core.Tests.Songs;
+
+/// <summary>What is put on a slide by hand is not format: no change of look takes it away.</summary>
+public class SlideKeepingTests
+{
+    private static readonly SlideElement Circle = new(ElementKind.Circle, 10, 20, 300, 300);
+
+    private static SlideTextBox Box(string text, bool qr = false) => new(text, 100, 100, 600, 200, Qr: qr);
+
+    private static SlideVerses Verses(VerseLook look, int first = 16, int last = 16) =>
+        new("p1", 43, "Juan", 3, first, last) { Look = look };
+
+    private static string Texts(SlideOverride? over) => string.Join('|', over!.TextBoxes.Select(b => b.Text));
+
+    private static void AssertDecorated(SlideOverride? over)
+    {
+        Assert.Equal(7, over!.BackgroundMediaId);
+        Assert.Equal(ElementKind.Circle, Assert.Single(over.FreeElements).Kind);
+    }
+
+    [Theory]
+    [InlineData("Puntos", null)]
+    [InlineData("Versículo", VerseLook.Sermon)]
+    [InlineData("Versículo", VerseLook.Bible)]
+    public void Resetting_a_sermon_slide_keeps_its_pictures_and_its_background(string label, VerseLook? look)
+    {
+        var current = new SlideOverride(TextColor: "#FF0000", BackgroundMediaId: 7, Elements: [Circle],
+            Verses: look is { } l ? Verses(l) : null);
+
+        var restored = SermonSlides.Restore(label, current, "#FFFFFF");
+
+        Assert.NotEqual("#FF0000", restored!.TextColor);
+        AssertDecorated(restored);
+    }
+
+    [Fact]
+    public void Resetting_a_verse_in_the_Bibles_look_keeps_the_boxes_put_by_hand()
+    {
+        var current = new SlideOverride(Verses: Verses(VerseLook.Bible), Boxes: [Box("Nota"), Box("https://a.example", qr: true)]);
+
+        Assert.Equal("Nota|https://a.example", Texts(SermonSlides.Restore("Versículo", current, "#FFFFFF")));
+    }
+
+    [Fact]
+    public void Another_look_and_back_keeps_the_background_and_the_boxes_put_by_hand()
+    {
+        var sermon = new SlideOverride(Verses: Verses(VerseLook.Sermon), Boxes: [Box("Juan 3:16 (mía)"), Box("Nota")],
+            BackgroundMediaId: 7, Elements: [Circle]);
+
+        var bible = SermonVerses.Relook(sermon, VerseLook.Bible, "#FFFFFF");
+        Assert.Equal("Nota", Texts(bible));
+        AssertDecorated(bible);
+
+        var back = SermonVerses.Relook(bible, VerseLook.Sermon, "#FFFFFF");
+        Assert.Equal("Juan 3:16|Nota", Texts(back));
+        AssertDecorated(back);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_pasted_format_never_turns_words_into_a_code(bool sourceIsCode)
+    {
+        var source = new SlideOverride(Boxes: [Box("ejemplo", sourceIsCode)]);
+        var target = new SlideOverride(Boxes: [Box("lo mío", !sourceIsCode)]);
+
+        var box = Assert.Single(SlideFormats.CopyFormat(source, target)!.TextBoxes);
+
+        Assert.Equal(("lo mío", !sourceIsCode), (box.Text, box.Qr));
+    }
+
+    [Fact]
+    public void A_pasted_format_of_the_Bibles_look_keeps_the_boxes_put_by_hand()
+    {
+        var source = new SlideOverride(Verses: Verses(VerseLook.Bible));
+        var target = new SlideOverride(Verses: Verses(VerseLook.Sermon), Boxes: [Box("Juan 3:16"), Box("Nota")]);
+
+        Assert.Equal("Nota", Texts(SlideFormats.CopyFormat(source, target)));
+    }
+
+    [Fact]
+    public void Pasting_between_looks_does_not_mix_the_reference_with_a_box_put_by_hand()
+    {
+        var inBible = new SlideOverride(Verses: Verses(VerseLook.Bible), Boxes: [Box("Nota")]);
+        var inSermon = new SlideOverride(Verses: Verses(VerseLook.Sermon), Boxes: [Box("Juan 3:16"), Box("Otra")]);
+
+        Assert.Equal("Otra", Texts(SlideFormats.CopyFormat(inBible, inSermon)));
+        Assert.Equal("Juan 3:16|Nota", Texts(SlideFormats.CopyFormat(inSermon, inBible)));
+    }
+
+    [Fact]
+    public void Each_new_slide_of_a_passage_takes_what_was_on_its_verses()
+    {
+        SlideOverride Old(int verse, string note, SlideElement? element, int? background) => new(
+            Verses: Verses(VerseLook.Sermon, verse, verse), Boxes: [Box($"Juan 3:{verse}"), Box(note)],
+            Elements: element is null ? null : [element], BackgroundMediaId: background);
+        SongSection New(int first, int last)
+        {
+            var slide = new SongSection { Label = "Versículo" };
+            slide.SetOverride(new SlideOverride(Verses: Verses(VerseLook.Sermon, first, last), Boxes: [Box("ref")]));
+            return slide;
+        }
+
+        var square = Circle with { Kind = ElementKind.Rectangle };
+        var slides = new[] { New(16, 17), New(18, 19) };
+        SermonVerses.CarryOver([Old(16, "a", null, null), Old(17, "b", Circle, 7), Old(18, "c", square, 9)], slides);
+
+        var one = slides[0].GetOverride()!;
+        var two = slides[1].GetOverride()!;
+        Assert.Equal("ref|a|b", Texts(one));
+        AssertDecorated(one);
+        Assert.Equal("ref|c", Texts(two));
+        Assert.Equal((9, ElementKind.Rectangle), (two.BackgroundMediaId!.Value, Assert.Single(two.FreeElements).Kind));
+    }
+
+    [Fact]
+    public void A_saved_design_puts_each_text_in_a_place_of_its_sort()
+    {
+        var layout = new SlideOverride(Boxes: [Box("https://muestra.example", qr: true), Box("Título de muestra")]);
+        var slide = new SlideOverride(Boxes: [Box("Mi aviso"), Box("https://mio.example", qr: true)]);
+
+        var put = OwnSlideLayouts.Apply(layout, slide);
+
+        Assert.Equal("https://mio.example|Mi aviso", Texts(put));
+        Assert.Equal([true, false], put.TextBoxes.Select(b => b.Qr));
+    }
+
+    [Fact]
+    public void A_saved_design_with_no_place_for_a_text_leaves_its_box()
+    {
+        var layout = new SlideOverride(Boxes: [Box("https://muestra.example", qr: true)]);
+
+        var put = OwnSlideLayouts.Apply(layout, new SlideOverride(Boxes: [Box("Mi aviso")]));
+
+        Assert.Equal("https://muestra.example|Mi aviso", Texts(put));
+    }
+}

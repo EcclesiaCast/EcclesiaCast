@@ -1379,13 +1379,12 @@ public partial class SongDesignerWindow : Window
         {
             // The button applies format. The extra boxes are words belonging to
             // one slide — copying them everywhere would stamp "Serie: …" across
-            // the whole song — so each slide keeps its own.
+            // the whole song — so each slide keeps its own, as it does its
+            // pictures and its background.
             // A slide under the theme has no format to hand out; the button
             // then means "put them all back under the theme".
-            var (boxes, elements) = (_overrides[i]?.Boxes, _overrides[i]?.Elements);
-            _overrides[i] = source is null
-                ? elements is null ? null : new SlideOverride(Elements: elements)
-                : source with { Boxes = boxes, Elements = elements };
+            var own = _overrides[i];
+            _overrides[i] = SlideFormats.KeepOwn(source is null ? null : source with { Boxes = own?.Boxes }, own);
             _touched.Add(i);
             _thumbs[i].Slide = BuildSlide(i);
         }
@@ -1422,8 +1421,10 @@ public partial class SongDesignerWindow : Window
         }
         else
         {
-            _overrides[Selected] = EnsureBox(Selected, null);
-            _touched.Remove(Selected);
+            // On its section too: a slide that is not touched is saved as it
+            // came, and a design saved before would come back.
+            SetSlideDesign(Selected, SlideFormats.Reset(_overrides[Selected]));
+            _overrides[Selected] = EnsureBox(Selected, _overrides[Selected]);
         }
 
         _selectedBox = -1;
