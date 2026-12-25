@@ -175,6 +175,16 @@ Encontrado al revisar la tanda 28x; en la interfaz nueva ya está bien, en la de
   arreglarlo alcanza con quitar la condición `GuardsTheChoice` de `OutputIsNoLongerThePatterns` y
   `StageIsNoLongerThePatterns` (`MainViewModel.OutputArea.cs`) y ajustar su prueba en `DisplayChoiceTests`.
 
+### Una placa con QR y nombre largo se sale de una salida vertical (24/12/2026)
+
+Encontrado al revisar la tanda 28y, dibujando la interfaz nueva; la de siempre usa las mismas medidas,
+así que por el código le pasa lo mismo (no se dibujó).
+
+- En 9:16, la placa del diseño con QR («Seguinos») con un nombre muy largo («Iglesia Evangélica Bautista
+  Central de la Ciudad») queda más ancha que la pantalla y el código no se ve entero. Con un nombre corto
+  entra y se lee. El texto tiene un ancho máximo fijo de 1300 (`NamePlateArt.cs`, `Text`) y el lienzo
+  vertical mide 1080: hay que limitarlo por el ancho del lienzo menos el QR, en las dos interfaces a la vez.
+
 ### OBS en otra PC de la red (comentario de Instagram, 17/12/2026)
 
 Una usuaria con una PC para proyectar y otra para transmitir pegó el link en OBS, en el mismo wifi,

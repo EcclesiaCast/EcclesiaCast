@@ -2887,3 +2887,29 @@ Los puntos 1, 2, 3 y 11 se compararon con el código de WPF. A−/A+, las casill
   cuatro idiomas.
 
 Sin comprobar: el programa abierto, una LED y una Mac reales.
+
+### Revisión de la 28y (24/12/2026)
+
+Los puntos 4 y 5 se compararon con el código de WPF: la ventana del anuncio, sus puertas, los QR guardados,
+los enlaces, cancelar, deshacer y la pestaña «Placas» hacen lo mismo. Se encontró y se arregló:
+
+- **El cuadro del QR en el diseñador** se llamaba «Cuadro 2» y dejaba cambiar letra, tamaño, negrita,
+  cursiva y color. Ahora dice «Código QR» y los apaga, como en la de siempre.
+- **Una prueba no miraba nada.** «Nada de las placas se corta a 1366×768» achicaba la ventana y hacía clic
+  antes de que las pestañas quedaran en su lugar: el clic caía al lado y revisaba una pestaña sin abrir. Al
+  arreglarla pasa en los cinco idiomas: no había nada cortado. `ChooseTool` ahora falla si el clic no llega.
+- **Textos en italiano** de «Tamaño» y de la imagen de la placa.
+- Una prueba de «Tiempos» se había agrandado de 1100 a 1500 sin necesidad: volvió a 1100. Las de placas sí
+  necesitan la ventana alta porque el formulario creció; se sumó una con 25 placas a 1366×768, que llega a
+  los botones de la última con el desplazamiento.
+
+**Los QR se leen de verdad.** `QrReader` (sólo en las pruebas, sin dependencias nuevas) decodifica el código
+desde la imagen dibujada: todos los diseños de anuncio en 16:9, 3:2 y 9:16, con acentos y con 600 letras, y
+la placa al 50, 100 y 160 %, con el lado corto en 768. Todos conservan los cuatro módulos de margen, con uno o dos píxeles de error de medición. Los
+más justos son la placa al 50 % (menos de 2 píxeles por módulo) y el enlace de 600 letras (entre 2 y 3):
+se leen en la imagen, pero a un celular desde lejos le puede costar.
+
+«Borrar / Cancelar» se deja: es como preguntan las demás ventanas de la interfaz nueva. Queda anotado en
+`docs/pendientes.md` que una placa con QR y nombre muy largo se sale de una salida vertical, en las dos.
+
+Sin comprobar: el programa abierto, un celular leyendo la pantalla y una Mac reales.
