@@ -2745,8 +2745,9 @@ rápido junto a la placa y la transmisión vertical. Al guardar, los editores no
 **Hechos en la 28x (24/12/2026):** 1, 2, 3 y 11.
 **Hechos en la 28y (24/12/2026):** 4 y 5.
 **Hechos en la 28z (24/12/2026):** 6 y 7.
-**Hechos en la 28aa (25/12/2026):** 8. Quedan el 9 y el 10, que «Qué falta en Mac» y `sitio/mac.html`
-(sin publicar) siguen nombrando.
+**Hechos en la 28aa (25/12/2026):** 8.
+**Hechos en la 28ab (25/12/2026):** 9. Queda el 10, que «Qué falta en Mac» y `sitio/mac.html`
+(sin publicar) sigue nombrando.
 
 1. ~~**Ajustes → Pantallas → «Pantalla LED»** (M).~~ Sin esto, una LED sólo se configura abriendo la de
    siempre. Falta la sección entera: a qué salida se aplica, la casilla, ancho, alto, desde dónde,
@@ -2780,13 +2781,13 @@ rápido junto a la placa y la transmisión vertical. Al guardar, los editores no
    veladura del color propio. Al guardar se conserva el color que tenía.
    WPF: `Views/MediaInspectorWindow.xaml(.cs)`, `Controls/FramedMediaPreview.cs`. Común: `FramingSnap`,
    `BrightnessVeil`.
-9. **Imágenes, figuras y diseños guardados en el diseñador** (G). «🖼 Imagen…», «◼ Figura ▾», la sección
+9. ~~**Imágenes, figuras y diseños guardados en el diseñador** (G).~~ «🖼 Imagen…», «◼ Figura ▾», la sección
    «Elemento» (color, opacidad, esquinas, grosor, detrás de la letra, repetir en todas, tarjeta, sombra,
    borde), mover y agrandar en el lienzo, «💾 Guardar como diseño…» y «Mis diseños ▾».
    WPF: `Views/SongDesignerWindow.Elements.cs`, `.xaml(.cs)`. Común: `SlideImages`,
    `OwnSlideLayoutSettings` (ya se carga al abrir), `OwnSlideLayouts`. Ojo al portarlo: aplicar un diseño
-   guardado cambia las imágenes de la diapositiva por las del diseño, aunque el diseño no tenga ninguna;
-   conviene preguntar o conservarlas.
+   guardado cambia las imágenes de la diapositiva por las del diseño, aunque el diseño no tenga ninguna.
+   Resuelto en la 28ab: el diseñador no tiene Ctrl+Z, así que pregunta antes.
 10. **Diseñar en la forma de la pantalla** (G). Con una pantalla que no es 16:9: la pregunta «Forma del
     diseño», la barra para cambiarla, y el lienzo, las miniaturas y las cajas en esa forma, en el
     diseñador, «Diseño del sermón», Temas, el editor de placas y la galería de diseños. Hoy esos editores
@@ -2951,6 +2952,22 @@ Sin comprobar: el programa abierto, un celular leyendo la pantalla y una Mac rea
 achica a la escala del recuadro (WPF se lo aplica entero al video, que se ve mucho más borroso que
 proyectado). La ventana se desplaza en pantallas chicas y los botones quedan fijos abajo. La veladura de
 las tarjetas de Medios la pone `FramedMediaPreview`; `SlideThumbnail` ya la tenía.
+
+**Distinto de WPF, a propósito (28ab).** Lo común está en `SongDesignerViewModel.Elements.cs`.
+
+- **Poner un diseño guardado pregunta antes** si la diapositiva perdería imágenes o figuras que el diseño no
+  trae. En WPF las cambia sin avisar, y en ninguno de los dos diseñadores hay deshacer: sólo queda «Cancelar»,
+  que pierde todo lo demás. Si no se pierde nada, no pregunta.
+- Con un nombre de diseño ya usado se suma «Cancelar»; cerrar la pregunta no guarda nada (en WPF, Esc guarda
+  los dos).
+- Los números exactos de una imagen o figura bajan hasta 1 (en WPF, 100 de ancho y 60 de alto: escribir la X
+  de una línea la engorda), y ancho y alto mantienen la proporción, como con el ratón.
+- Una imagen que no se puede leer no deja su copia en la carpeta. La figura repetida no sale de la
+  diapositiva. Un color a medio escribir vuelve al que hay al salir del campo.
+- «Viñetas» y «Números» se apagan sobre una imagen, una figura o un QR. «Caja» se desplaza en pantallas bajas.
+
+Igual que en WPF: no hay «dejar de repetir» (se borra en cada diapositiva), ni duplicar, ni tecla para borrar
+en el lienzo. Quitar una imagen de una diapositiva no borra el archivo, que otra puede estar usando.
 
 ### Revisión de la 28aa (25/12/2026)
 

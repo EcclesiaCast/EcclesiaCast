@@ -142,7 +142,8 @@ public sealed partial class SongDesignerViewModel
 
     /// <summary>
     /// What the box on the canvas is editing: -1 is the song's own words,
-    /// 0 and up are the extra boxes of the selected slide. One box with a
+    /// 0 and up are the extra boxes of the selected slide and, after them, its
+    /// pictures and shapes (<see cref="ChosenElement"/>). One box with a
     /// changing target, rather than a canvas full of boxes, keeps dragging,
     /// the handles and the arrow keys working exactly as they did.
     /// </summary>
@@ -369,7 +370,8 @@ public sealed partial class SongDesignerViewModel
 
     /// <summary>The words of a verse are the Bible's: only its reference and its format change (WPF's EnterEdit).</summary>
     public bool CanWrite(int slide) =>
-        slide >= 0 && slide < _overrides.Count && (SelectedBox >= 0 || _overrides[slide]?.Verses is null);
+        slide >= 0 && slide < _overrides.Count && ElementIndex(slide) < 0
+        && (SelectedBox >= 0 || _overrides[slide]?.Verses is null);
 
     /// <summary>
     /// «• Viñetas» and «1. Números» of a sermon: the marks of the lines
@@ -454,7 +456,7 @@ public sealed partial class SongDesignerViewModel
 
     /// <summary>
     /// The names in the box picker: the song's words (a sermon's main text)
-    /// plus one entry per extra box; on a verse in two versions, each by its
+    /// plus one entry per extra box and per picture or shape; on a verse in two versions, each by its
     /// version, as WPF's picker.
     /// </summary>
     public IReadOnlyList<string> BoxNames(int slide)
@@ -467,6 +469,9 @@ public sealed partial class SongDesignerViewModel
         var count = here?.TextBoxes.Count ?? 0;
         for (var i = 0; i < count; i++)
             names.Add(ExtraBoxName(here, i));
+        var elements = here?.FreeElements ?? [];
+        for (var i = 0; i < elements.Count; i++)
+            names.Add(ElementName(elements, i));
         return names;
     }
 
@@ -476,14 +481,19 @@ public sealed partial class SongDesignerViewModel
             ? Textos.DisenoCancion_CodigoQr
             : SermonVerses.VersionNameOf(over, index) ?? $"Cuadro {index + 1}";
 
-    /// <summary>Remove and order buttons only mean something on an extra box, and the order ones need a neighbour.</summary>
-    public (bool Remove, bool BringForward, bool SendBack) BoxButtons(int extraCount) =>
-        (SelectedBox >= 0, SelectedBox >= 0 && SelectedBox < extraCount - 1, SelectedBox > 0);
+    /// <summary>
+    /// Remove and order buttons only mean something on an extra box, a picture
+    /// or a shape, and the order ones need a neighbour of the same sort.
+    /// </summary>
+    public (bool Remove, bool BringForward, bool SendBack) BoxButtons(int extraCount, int elementCount = 0) =>
+        SelectedBox - extraCount is >= 0 and var element && element < elementCount
+            ? (true, element < elementCount - 1, element > 0)
+            : (SelectedBox >= 0, SelectedBox >= 0 && SelectedBox < extraCount - 1, SelectedBox > 0);
 
-    /// <summary>The box a Tab press goes to: the words first, then each extra box; Shift goes backwards.</summary>
+    /// <summary>The box a Tab press goes to: the words first, then each extra box and each picture or shape; Shift goes backwards.</summary>
     public int NextBox(int slide, bool backwards)
     {
-        var count = (_overrides[slide]?.TextBoxes.Count ?? 0) + 1;
+        var count = (_overrides[slide]?.TextBoxes.Count ?? 0) + (_overrides[slide]?.FreeElements.Count ?? 0) + 1;
         var position = SelectedBox + 1;
         return (position + (backwards ? count - 1 : 1)) % count - 1;
     }
@@ -502,9 +512,12 @@ public sealed partial class SongDesignerViewModel
         SelectedBox = boxes.Count - 1;
     }
 
-    /// <summary>Removes the chosen extra box and goes back to the words. False when there was none.</summary>
+    /// <summary>Removes the chosen extra box, picture or shape and goes back to the words. False when there was none.</summary>
     public bool RemoveTextBox(int slide)
     {
+        if (ElementIndex(slide) is >= 0 and var element)
+            return RemoveElement(slide, element);
+
         var over = _overrides[slide]!;
         var boxes = over.TextBoxes.ToList();
         if (SelectedBox < 0 || SelectedBox >= boxes.Count)
@@ -517,9 +530,15 @@ public sealed partial class SongDesignerViewModel
         return true;
     }
 
-    /// <summary>Moves the chosen extra box one place in the drawing order: later boxes are drawn over earlier ones.</summary>
+    /// <summary>
+    /// Moves the chosen extra box, picture or shape one place in the drawing
+    /// order of its own sort: later ones are drawn over earlier ones.
+    /// </summary>
     public bool MoveBoxOrder(int slide, int direction)
     {
+        if (ElementIndex(slide) is >= 0 and var element)
+            return MoveElementOrder(slide, element, direction);
+
         var over = _overrides[slide]!;
         var boxes = over.TextBoxes.ToList();
         var target = SelectedBox + direction;
@@ -592,6 +611,10 @@ public sealed partial class SongDesignerViewModel
     /// <summary>Writes what the panel holds into the chosen box of the slide, and marks the slide as edited.</summary>
     public void ApplyStyle(int slide, SongStyleForm form)
     {
+        // A picture or a shape has no lettering.
+        if (ElementIndex(slide) >= 0)
+            return;
+
         _touched.Add(slide);
 
         // An extra box carries only the handful of settings that make sense on
@@ -646,7 +669,7 @@ public sealed partial class SongDesignerViewModel
     /// </summary>
     public bool FontDiffers(int slide, string typed)
     {
-        if (slide < 0 || string.IsNullOrWhiteSpace(typed))
+        if (slide < 0 || ElementIndex(slide) >= 0 || string.IsNullOrWhiteSpace(typed))
             return false;
 
         var over = _overrides[slide]!;
@@ -665,7 +688,7 @@ public sealed partial class SongDesignerViewModel
     /// </summary>
     public bool EmphasisFontDiffers(int slide, string typed)
     {
-        if (slide < 0)
+        if (slide < 0 || ElementIndex(slide) >= 0)
             return false;
 
         var over = _overrides[slide]!;
@@ -714,6 +737,9 @@ public sealed partial class SongDesignerViewModel
         if (slide < 0 || slide >= _texts.Count)
             return false;
 
+        if (ElementIndex(slide) >= 0)
+            return false;
+
         if (SelectedBox >= 0)
         {
             _touched.Add(slide);
@@ -730,11 +756,20 @@ public sealed partial class SongDesignerViewModel
     // ── Where the box is ─────────────────────────────────────────
 
     /// <summary>Where the chosen box is, in pixels of the slide.</summary>
-    public (double X, double Y, double Width, double Height) BoxRect(SlideOverride over) =>
-        SelectedBox < 0 || SelectedBox >= over.TextBoxes.Count
+    public (double X, double Y, double Width, double Height) BoxRect(SlideOverride over)
+    {
+        var element = SelectedBox - over.TextBoxes.Count;
+        if (SelectedBox >= 0 && element >= 0 && element < over.FreeElements.Count)
+        {
+            var e = over.FreeElements[element];
+            return (e.X, e.Y, e.Width, e.Height);
+        }
+
+        return SelectedBox < 0 || element >= 0
             ? (over.BoxX ?? 0, over.BoxY ?? 0, over.BoxWidth ?? 1920, over.BoxHeight ?? 1080)
             : (over.TextBoxes[SelectedBox].X, over.TextBoxes[SelectedBox].Y,
                over.TextBoxes[SelectedBox].Width, over.TextBoxes[SelectedBox].Height);
+    }
 
     /// <summary>
     /// Every box that is not the chosen one, for the dotted outlines. With several boxes on a
@@ -760,12 +795,21 @@ public sealed partial class SongDesignerViewModel
             ghosts.Add(new SongGhostBox(ExtraBoxName(over, i), b.X, b.Y, b.Width, b.Height));
         }
 
+        for (var i = 0; i < over.FreeElements.Count; i++)
+        {
+            if (over.TextBoxes.Count + i == SelectedBox)
+                continue;
+
+            var e = over.FreeElements[i];
+            ghosts.Add(new SongGhostBox(ElementName(over.FreeElements, i), e.X, e.Y, e.Width, e.Height));
+        }
+
         return ghosts;
     }
 
     /// <summary>
     /// Which box lies under a point of the window's canvas: -1 is the song's words, 0
-    /// and up the extra boxes, null is none. The smallest wins, so a small box
+    /// and up the extra boxes and then the pictures and shapes, null is none. The smallest wins, so a small box
     /// sitting inside the big one of the words can still be reached.
     /// </summary>
     public int? BoxAt(int slide, double pointX, double pointY)
@@ -797,12 +841,24 @@ public sealed partial class SongDesignerViewModel
             Consider(i, b.X, b.Y, b.Width, b.Height);
         }
 
+        for (var i = 0; i < over.FreeElements.Count; i++)
+        {
+            var e = over.FreeElements[i];
+            Consider(over.TextBoxes.Count + i, e.X, e.Y, e.Width, e.Height);
+        }
+
         return best;
     }
 
     /// <summary>The box was moved or stretched: its place, in pixels of the slide, is written and the slide counts as edited.</summary>
     public void SetBoxGeometry(int slide, double x, double y, double width, double height)
     {
+        if (ChosenElement(slide) is { } element)
+        {
+            ReplaceElement(slide, ElementIndex(slide), element with { X = x, Y = y, Width = width, Height = height });
+            return;
+        }
+
         _touched.Add(slide);
 
         var over = _overrides[slide]!;
@@ -822,14 +878,21 @@ public sealed partial class SongDesignerViewModel
         return new ThemePreviewBox(x * Scale, y * Scale, w * Scale, h * Scale);
     }
 
-    /// <summary>The box was left there on the canvas: its place, in whole pixels of the slide, is written.</summary>
-    public void CommitBox(int slide, ThemePreviewBox box) =>
+    /// <summary>
+    /// The box was left there on the canvas: its place, in whole pixels of the
+    /// slide, is written. The size of a picture or a shape keeps two decimals:
+    /// resized little by little, a picture would drift out of its proportion.
+    /// </summary>
+    public void CommitBox(int slide, ThemePreviewBox box)
+    {
+        var decimals = ElementIndex(slide) >= 0 ? 2 : 0;
         SetBoxGeometry(
             slide,
             Math.Round(box.X / Scale),
             Math.Round(box.Y / Scale),
-            Math.Round(box.Width / Scale),
-            Math.Round(box.Height / Scale));
+            Math.Round(box.Width / Scale, decimals),
+            Math.Round(box.Height / Scale, decimals));
+    }
 
     // ── Zoom of the canvas ───────────────────────────────────────
 

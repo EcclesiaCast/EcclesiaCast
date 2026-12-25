@@ -76,7 +76,7 @@
             </Style>
         </ControlTheme>
 
-        <!-- Las dos secciones del panel derecho (Texto, Caja): una pastilla por sección -->
+        <!-- Las secciones del panel derecho (Texto, Elemento, Caja, Versículos): una pastilla por sección -->
         <ControlTheme x:Key="SectionPill" TargetType="RadioButton" BasedOn="{StaticResource TabButton}">
             <Setter Property="Margin" Value="0,0,4,4"/>
         </ControlTheme>
@@ -113,6 +113,29 @@
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
         </Style>
+        <!-- «Elemento»: el nombre de cada control, su barra y el número a la derecha -->
+        <Style Selector="DockPanel.elementRow">
+            <Setter Property="Margin" Value="0,4,0,0"/>
+        </Style>
+        <Style Selector="DockPanel.elementRow > TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+        </Style>
+        <Style Selector="DockPanel.elementRow > TextBlock.name">
+            <Setter Property="Width" Value="72"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style Selector="DockPanel.elementRow > TextBlock.value">
+            <Setter Property="DockPanel.Dock" Value="Right"/>
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+        </Style>
+        <Style Selector="DockPanel.elementRow > Slider">
+            <Setter Property="IsSnapToTickEnabled" Value="True"/>
+            <Setter Property="TickFrequency" Value="1"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
         <Style Selector="CheckBox">
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Margin" Value="0,4,14,4"/>
@@ -129,6 +152,9 @@
         <Style Selector="Button.small">
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="Padding" Value="10,4"/>
+        </Style>
+        <Style Selector="Button.small.tight">
+            <Setter Property="Padding" Value="8,4"/>
         </Style>
         <Style Selector="Button.place">
             <Setter Property="FontSize" Value="11"/>
@@ -284,29 +310,54 @@
                 <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                     <ComboBox Name="BoxPicker"
                               ToolTip.Tip="Lo que edita la caja del lienzo: la letra de la canción o uno de los cuadros agregados"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                        <Button Classes="small" Theme="{StaticResource DarkButton}" Click="AddTextBox_Click"
+                    <!-- En otros idiomas los botones bajan de renglón en vez de cortarse -->
+                    <WrapPanel Margin="0,6,0,0" ItemSpacing="6" LineSpacing="6">
+                        <Button Name="AddTextButton" Classes="small tight" Theme="{StaticResource DarkButton}" Click="AddTextBox_Click"
                                 ToolTip.Tip="Agrega otro cuadro a esta diapositiva: un título, una referencia, una traducción">
-                            <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" Cuadro de texto"/></TextBlock>
+                            <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" "/><Run Text="{t:T DisenoCancion.AgregarTexto}"/></TextBlock>
+                        </Button>
+                        <Button Name="AddImageButton" Classes="small tight" Theme="{StaticResource DarkButton}" Click="AddImage_Click"
+                                ToolTip.Tip="{t:T DisenoCancion.Imagen.Ayuda}">
+                            <StackPanel Orientation="Horizontal">
+                                <PathIcon Data="{StaticResource PictureSign}" Width="12" Height="11" Margin="0,0,4,0"/>
+                                <TextBlock Text="{t:T DisenoCancion.Imagen}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Name="AddShapeButton" Classes="small tight" Theme="{StaticResource DarkButton}" Click="AddShape_Click"
+                                ToolTip.Tip="{t:T DisenoCancion.Figura.Ayuda}">
+                            <TextBlock><Run Classes="sign" Text="◼"/><Run Text=" "/><Run Text="{t:T DisenoCancion.Figura}"/><Run Text=" "/><Run Classes="sign" Text="▾"/></TextBlock>
                         </Button>
                         <Button Name="RemoveBoxButton" Classes="small" Theme="{StaticResource DarkButton}"
-                                Margin="6,0,0,0" IsEnabled="False" Click="RemoveTextBox_Click"
-                                ToolTip.Tip="Quita el cuadro elegido" AutomationProperties.Name="Quita el cuadro elegido">
+                                IsEnabled="False" Click="RemoveTextBox_Click"
+                                ToolTip.Tip="{t:T DisenoCancion.QuitarElegido}" AutomationProperties.Name="{t:T DisenoCancion.QuitarElegido}">
                             <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
                         </Button>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                    </WrapPanel>
+                    <WrapPanel Margin="0,6,0,0" ItemSpacing="6" LineSpacing="6">
                         <Button Name="BringForwardButton" Classes="small" Theme="{StaticResource DarkButton}"
                                 IsEnabled="False" Click="BringForward_Click"
                                 ToolTip.Tip="Dibuja el cuadro elegido encima de los demás, un lugar">
                             <TextBlock><Run Classes="sign" Text="▲"/><Run Text=" Traer adelante"/></TextBlock>
                         </Button>
                         <Button Name="SendBackButton" Classes="small" Theme="{StaticResource DarkButton}"
-                                Margin="6,0,0,0" IsEnabled="False" Click="SendBack_Click"
+                                IsEnabled="False" Click="SendBack_Click"
                                 ToolTip.Tip="Dibuja el cuadro elegido debajo de los demás, un lugar">
                             <TextBlock><Run Classes="sign" Text="▼"/><Run Text=" Enviar atrás"/></TextBlock>
                         </Button>
-                    </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,6,0,0" ItemSpacing="6" LineSpacing="6">
+                        <Button Name="SaveLayoutButton" Classes="small tight" Theme="{StaticResource DarkButton}" Click="SaveLayout_Click"
+                                ToolTip.Tip="{t:T DisenoCancion.Disenos.GuardarAyuda}">
+                            <StackPanel Orientation="Horizontal">
+                                <PathIcon Data="{StaticResource DiskSign}" Width="11" Height="11" Margin="0,0,4,0"/>
+                                <TextBlock Text="{t:T DisenoCancion.Disenos.GuardarBoton}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Name="LayoutsButton" Classes="small tight" Theme="{StaticResource DarkButton}" Click="Layouts_Click"
+                                ToolTip.Tip="{t:T DisenoCancion.Disenos.MisAyuda}">
+                            <TextBlock><Run Text="{t:T DisenoCancion.Disenos.Mis}"/><Run Text=" "/><Run Classes="sign" Text="▾"/></TextBlock>
+                        </Button>
+                    </WrapPanel>
                     <!-- Sin foco: así el editor sigue abierto, con su selección (sólo en un sermón) -->
                     <StackPanel Name="MarksPanel" Orientation="Horizontal" Margin="0,6,0,0" IsVisible="False">
                         <Button Name="BulletsButton" Classes="small" Theme="{StaticResource DarkButton}"
@@ -320,15 +371,18 @@
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                     <RadioButton Name="TextSectionPill" Content="Texto" IsChecked="True"
                                  Theme="{StaticResource SectionPill}"/>
+                    <RadioButton Name="ElementSectionPill" Content="{t:T DisenoCancion.Elemento}" IsVisible="False"
+                                 Theme="{StaticResource SectionPill}" ToolTip.Tip="{t:T DisenoCancion.Elemento.Ayuda}"/>
                     <RadioButton Name="BoxSectionPill" Content="Caja" Theme="{StaticResource SectionPill}"/>
                     <RadioButton Name="VersesSectionPill" Content="{t:T DisenoCancion.Versiculos.Pestana}"
                                  Theme="{StaticResource SectionPill}" IsVisible="False"
                                  ToolTip.Tip="{t:T DisenoCancion.Versiculos.PestanaAyuda}"/>
                 </WrapPanel>
+                <!-- 12 a la derecha: la barra va encima del contenido y taparía los números -->
                 <!-- Los dos paneles siguen dentro de la ventana aunque uno esté oculto: el código usa sus controles por nombre -->
                 <Grid DockPanel.Dock="Top">
                     <Grid IsVisible="{Binding #TextSectionPill.IsChecked}">
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,6,0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,12,0">
                             <StackPanel>
                                 <TextBlock Classes="fieldLabel" Text="Tipografía"/>
                                 <ComboBox Name="FontCombo" IsEditable="True"/>
@@ -440,8 +494,123 @@
                         </ScrollViewer>
                     </Grid>
 
+                    <!-- Imagen, figura, tarjeta o QR: su color, su sombra y su borde -->
+                    <Grid IsVisible="{Binding #ElementSectionPill.IsChecked}">
+                        <ScrollViewer Name="ElementScroll" VerticalScrollBarVisibility="Auto" Padding="0,4,12,0">
+                            <StackPanel>
+                                <StackPanel Name="ShapeColorPanel">
+                                    <DockPanel Classes="elementRow">
+                                        <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Color}"/>
+                                        <Button Name="ShapeColorButton" DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
+                                                Theme="{StaticResource DarkButton}" Click="PickShapeColor_Click"
+                                                ToolTip.Tip="{t:T DisenoCancion.Elemento.ElegirColor}" AutomationProperties.Name="{t:T DisenoCancion.Elemento.ElegirColor}">
+                                            <Border Name="ShapeSwatch" Width="16" Height="16" CornerRadius="3"
+                                                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
+                                        </Button>
+                                        <TextBox Name="ShapeColorBox" Classes="field" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Color}"/>
+                                    </DockPanel>
+                                </StackPanel>
+                                <StackPanel Name="OpacityPanel">
+                                    <DockPanel Classes="elementRow">
+                                        <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Opacidad}"/>
+                                        <TextBlock Classes="value" Text="{Binding #OpacitySlider.Value, StringFormat={}{0:0}}"/>
+                                        <Slider Name="OpacitySlider" Minimum="0" Maximum="100" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Opacidad}"/>
+                                    </DockPanel>
+                                </StackPanel>
+                                <StackPanel Name="CornerPanel">
+                                    <DockPanel Classes="elementRow">
+                                        <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Esquinas}"/>
+                                        <TextBlock Classes="value" Text="{Binding #CornerSlider.Value, StringFormat={}{0:0}}"/>
+                                        <Slider Name="CornerSlider" Minimum="0" Maximum="200" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Esquinas}"/>
+                                    </DockPanel>
+                                </StackPanel>
+                                <StackPanel Name="ThicknessPanel">
+                                    <DockPanel Classes="elementRow">
+                                        <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Grosor}"/>
+                                        <TextBlock Classes="value" Text="{Binding #ThicknessSlider.Value, StringFormat={}{0:0}}"/>
+                                        <Slider Name="ThicknessSlider" Minimum="1" Maximum="60" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Grosor}"/>
+                                    </DockPanel>
+                                    <Button Name="TurnLineButton" Classes="small" Theme="{StaticResource DarkButton}" Margin="0,6,0,0"
+                                            HorizontalAlignment="Left" Click="TurnLine_Click">
+                                        <TextBlock><Run Classes="sign" Text="⟳"/><Run Text=" "/><Run Text="{t:T DisenoCancion.Elemento.Girar}"/></TextBlock>
+                                    </Button>
+                                </StackPanel>
+                                <StackPanel Name="LayerPanel">
+                                    <CheckBox Name="BehindCheck" Content="{t:T DisenoCancion.Elemento.Detras}" Margin="0,10,0,0"/>
+                                    <Button Name="RepeatButton" Classes="small" Theme="{StaticResource DarkButton}" Margin="0,8,0,0"
+                                            HorizontalAlignment="Left" Click="RepeatElement_Click" ToolTip.Tip="{t:T DisenoCancion.Elemento.RepetirAyuda}">
+                                        <TextBlock TextWrapping="Wrap"><Run Classes="sign" Text="⧉"/><Run Text=" "/><Run Text="{t:T DisenoCancion.Elemento.Repetir}"/></TextBlock>
+                                    </Button>
+                                </StackPanel>
+
+                                <StackPanel Name="CardPanel">
+                                    <CheckBox Name="CardCheck" Content="{t:T DisenoCancion.Elemento.Tarjeta}" Margin="0,4,0,0"/>
+                                    <StackPanel IsEnabled="{Binding #CardCheck.IsChecked}">
+                                        <DockPanel Classes="elementRow">
+                                            <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Color}"/>
+                                            <Button Name="CardColorButton" DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
+                                                    Theme="{StaticResource DarkButton}" Click="PickCardColor_Click"
+                                                    ToolTip.Tip="{t:T DisenoCancion.Elemento.ElegirColorTarjeta}" AutomationProperties.Name="{t:T DisenoCancion.Elemento.ElegirColorTarjeta}">
+                                                <Border Name="CardSwatch" Width="16" Height="16" CornerRadius="3"
+                                                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
+                                            </Button>
+                                            <TextBox Name="CardColorBox" Classes="field" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Color}"/>
+                                        </DockPanel>
+                                        <DockPanel Classes="elementRow">
+                                            <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Opacidad}"/>
+                                            <TextBlock Classes="value" Text="{Binding #CardOpacitySlider.Value, StringFormat={}{0:0}}"/>
+                                            <Slider Name="CardOpacitySlider" Minimum="0" Maximum="100" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Opacidad}"/>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <CheckBox Name="ElementShadowCheck" Content="{t:T DisenoCancion.Elemento.Sombra}" Margin="0,12,0,0"/>
+                                <StackPanel IsEnabled="{Binding #ElementShadowCheck.IsChecked}">
+                                    <DockPanel Classes="elementRow">
+                                        <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Intensidad}"/>
+                                        <TextBlock Classes="value" Text="{Binding #ShadowStrengthSlider.Value, StringFormat={}{0:0}}"/>
+                                        <Slider Name="ShadowStrengthSlider" Minimum="0" Maximum="100" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Intensidad}"/>
+                                    </DockPanel>
+                                    <DockPanel Classes="elementRow">
+                                        <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Distancia}"/>
+                                        <TextBlock Classes="value" Text="{Binding #ShadowDistanceSlider.Value, StringFormat={}{0:0}}"/>
+                                        <Slider Name="ShadowDistanceSlider" Minimum="0" Maximum="60" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Distancia}"/>
+                                    </DockPanel>
+                                    <DockPanel Classes="elementRow">
+                                        <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Difuminado}"/>
+                                        <TextBlock Classes="value" Text="{Binding #ShadowBlurSlider.Value, StringFormat={}{0:0}}"/>
+                                        <Slider Name="ShadowBlurSlider" Minimum="0" Maximum="100" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Difuminado}"/>
+                                    </DockPanel>
+                                </StackPanel>
+
+                                <CheckBox Name="BorderCheck" Content="{t:T DisenoCancion.Elemento.Borde}" Margin="0,12,0,0"/>
+                                <StackPanel IsEnabled="{Binding #BorderCheck.IsChecked}">
+                                    <DockPanel Classes="elementRow">
+                                        <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Grosor}"/>
+                                        <TextBlock Classes="value" Text="{Binding #BorderWidthSlider.Value, StringFormat={}{0:0}}"/>
+                                        <Slider Name="BorderWidthSlider" Minimum="1" Maximum="40" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Grosor}"/>
+                                    </DockPanel>
+                                    <DockPanel Classes="elementRow">
+                                        <TextBlock Classes="name" Text="{t:T DisenoCancion.Elemento.Color}"/>
+                                        <Button Name="BorderColorButton" DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
+                                                Theme="{StaticResource DarkButton}" Click="PickBorderColor_Click"
+                                                ToolTip.Tip="{t:T DisenoCancion.Elemento.ElegirColorBorde}" AutomationProperties.Name="{t:T DisenoCancion.Elemento.ElegirColorBorde}">
+                                            <Border Name="BorderSwatch" Width="16" Height="16" CornerRadius="3"
+                                                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
+                                        </Button>
+                                        <TextBox Name="BorderColorBox" Classes="field" AutomationProperties.Name="{t:T DisenoCancion.Elemento.Color}"/>
+                                    </DockPanel>
+                                </StackPanel>
+                                <TextBlock Name="CardHint" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0"
+                                           Foreground="{StaticResource FaintBrush}" Text="{t:T DisenoCancion.Elemento.TarjetaPista}"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+
                     <Grid IsVisible="{Binding #BoxSectionPill.IsChecked}">
-                        <StackPanel Margin="0,4,6,0">
+                        <!-- Con barra: en una pantalla baja los botones de arriba le dejan poco alto -->
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,12,0">
+                        <StackPanel>
                             <TextBlock Classes="fieldLabel" Text="Tamaño de la caja (% de la pantalla)"/>
                             <StackPanel Orientation="Horizontal">
                                 <controls:NumericField Name="BoxPercentField"
@@ -492,25 +661,26 @@
                                     ToolTip.Tip="Centra la caja horizontal y verticalmente de una vez"/>
 
                             <TextBlock Classes="fieldLabel" Text="Posición y tamaño exactos (px sobre 1920×1080)"/>
-                            <UniformGrid Columns="2" Rows="2">
-                                <StackPanel Orientation="Horizontal" Margin="0,0,8,6">
+                            <Grid ColumnDefinitions="Auto,4,Auto" RowDefinitions="Auto,6,Auto">
+                                <StackPanel Orientation="Horizontal">
                                     <TextBlock Classes="sideLabel" Text="X" Width="34"/>
                                     <controls:NumericField Name="BoxXField" Minimum="0" Maximum="1920" Step="1"/>
                                 </StackPanel>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                    <TextBlock Classes="sideLabel" Text="Y" Width="34"/>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <TextBlock Classes="sideLabel" Text="Y" Width="24"/>
                                     <controls:NumericField Name="BoxYField" Minimum="0" Maximum="1080" Step="1"/>
                                 </StackPanel>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
+                                <StackPanel Grid.Row="2" Orientation="Horizontal">
                                     <TextBlock Classes="sideLabel" Text="Ancho" Width="34"/>
                                     <controls:NumericField Name="BoxWField" Minimum="100" Maximum="1920" Step="1"/>
                                 </StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Classes="sideLabel" Text="Alto" Width="34"/>
+                                <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal">
+                                    <TextBlock Classes="sideLabel" Text="Alto" Width="24"/>
                                     <controls:NumericField Name="BoxHField" Minimum="60" Maximum="1080" Step="1"/>
                                 </StackPanel>
-                            </UniformGrid>
+                            </Grid>
                         </StackPanel>
+                        </ScrollViewer>
                     </Grid>
 
                     <!-- Versículos de la Biblia del sermón, por pasaje -->

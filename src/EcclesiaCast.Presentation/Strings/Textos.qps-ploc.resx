@@ -3912,12 +3912,6 @@
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>[đëţëñïđã ~~~]</value>
   </data>
-  <data name="Falta.Imagenes.Titulo" xml:space="preserve">
-    <value>[Šümãŕ ïmáĝëñëš, fïĝüŕãš ý đïšëñõš ĝüãŕđãđõš ~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Falta.Imagenes.Detalle" xml:space="preserve">
-    <value>[Ãľ đïšëñãŕ üñã đïãpõšïţïvã ñõ šë püëđë ãĝŕëĝãŕ ñï mõvëŕ üñã ïmãĝëñ õ üñã fïĝüŕã, ñï ĝüãŕđãŕ ëľ đïšëñõ pãŕã üšãŕľõ ëñ õţŕãš. Ľãš qüë ýã ľãš ţïëñëñ šë pŕõýëçţãñ ƀïëñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Falta.Forma.Titulo" xml:space="preserve">
     <value>[Đïšëñãŕ çõñ ľã fõŕmã đë ľã pãñţãľľã ~~~~~~~~~~~]</value>
   </data>
@@ -4205,5 +4199,170 @@
   </data>
   <data name="Medios.Propiedades.SinColorAyuda" xml:space="preserve">
     <value>[Ɓŕïľľõ ëñ 0 ý šïñ ţïñţë ~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.AgregarTexto" xml:space="preserve">
+    <value>[Ţëẋţõ ~~]</value>
+  </data>
+  <data name="DisenoCancion.Imagen" xml:space="preserve">
+    <value>[Ïmãĝëñ… ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Imagen.Ayuda" xml:space="preserve">
+    <value>[Ãĝŕëĝã üñã ïmãĝëñ (üñ PÑĜ šïñ fõñđõ, üñ ľõĝõ, üñã fõţõ). Ëľ pŕõĝŕãmã ĝüãŕđã šü pŕõpïã çõpïã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Imagen.Elegir" xml:space="preserve">
+    <value>[Ëľëĝïŕ üñã ïmãĝëñ ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Imagen.Archivos" xml:space="preserve">
+    <value>[Ïmáĝëñëš (*.pñĝ;*.jpĝ;*.jpëĝ;*.ƀmp) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Imagen.NoSeLee" xml:space="preserve">
+    <value>[Ëľ ãŕçĥïvõ ñõ šë püđõ ľëëŕ çõmõ ïmãĝëñ, õ ëš đëmãšïãđõ ĝŕãñđë (máš đë 12000×12000). ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Imagen.NoSePudo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãĝŕëĝãŕ ľã ïmãĝëñ ~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Figura" xml:space="preserve">
+    <value>[Fïĝüŕã ~~]</value>
+  </data>
+  <data name="DisenoCancion.Figura.Ayuda" xml:space="preserve">
+    <value>[Ãĝŕëĝã üñ ŕëçţáñĝüľõ, üñ çíŕçüľõ õ üñã ľíñëã ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Figura.Imagen" xml:space="preserve">
+    <value>[Ïmãĝëñ ~~]</value>
+  </data>
+  <data name="DisenoCancion.Figura.Rectangulo" xml:space="preserve">
+    <value>[Ŕëçţáñĝüľõ ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Figura.Redondeado" xml:space="preserve">
+    <value>[Ŕëçţáñĝüľõ ŕëđõñđëãđõ ~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Figura.Circulo" xml:space="preserve">
+    <value>[Çíŕçüľõ ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Figura.Linea" xml:space="preserve">
+    <value>[Ľíñëã ~~]</value>
+  </data>
+  <data name="DisenoCancion.QuitarElegido" xml:space="preserve">
+    <value>[Qüïţã ľõ ëľëĝïđõ ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento" xml:space="preserve">
+    <value>[Ëľëmëñţõ ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Ayuda" xml:space="preserve">
+    <value>[Çõľõŕ, õpãçïđãđ, šõmƀŕã ý ƀõŕđë đë ľõ ëľëĝïđõ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Color" xml:space="preserve">
+    <value>[Çõľõŕ ~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.ElegirColor" xml:space="preserve">
+    <value>[Ëľëĝïŕ ëľ çõľõŕ ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Opacidad" xml:space="preserve">
+    <value>[Õpãçïđãđ ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Esquinas" xml:space="preserve">
+    <value>[Ëšqüïñãš ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Grosor" xml:space="preserve">
+    <value>[Ĝŕõšõŕ ~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Girar" xml:space="preserve">
+    <value>[Ĥõŕïžõñţãľ / vëŕţïçãľ ~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Detras" xml:space="preserve">
+    <value>[Đëţŕáš đë ľã ľëţŕã ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Repetir" xml:space="preserve">
+    <value>[Ŕëpëţïŕ ëñ ţõđãš ľãš đïãpõšïţïvãš ~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.RepetirAyuda" xml:space="preserve">
+    <value>[Põñë ëšţë ëľëmëñţõ, ïĝüãľ ý ëñ ëľ mïšmõ ľüĝãŕ, ëñ ľãš đëmáš đïãpõšïţïvãš ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.YaLoTenian" xml:space="preserve">
+    <value>[Ľãš đëmáš đïãpõšïţïvãš ýã ľõ ţëñíãñ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.SePusoEn" xml:space="preserve">
+    <value>[Šë püšõ ëñ {0} đïãpõšïţïvãš máš. ~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Tarjeta" xml:space="preserve">
+    <value>[Ţãŕjëţã đë fõñđõ ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.ElegirColorTarjeta" xml:space="preserve">
+    <value>[Ëľëĝïŕ ëľ çõľõŕ đë ľã ţãŕjëţã ~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Sombra" xml:space="preserve">
+    <value>[Šõmƀŕã ~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Intensidad" xml:space="preserve">
+    <value>[Ïñţëñšïđãđ ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Distancia" xml:space="preserve">
+    <value>[Đïšţãñçïã ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Difuminado" xml:space="preserve">
+    <value>[Đïfümïñãđõ ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Borde" xml:space="preserve">
+    <value>[Ɓõŕđë ~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.ElegirColorBorde" xml:space="preserve">
+    <value>[Ëľëĝïŕ ëľ çõľõŕ đëľ ƀõŕđë ~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Elemento.TarjetaPista" xml:space="preserve">
+    <value>[Ëñ üñ çüãđŕõ đë ţëẋţõ, ľã šõmƀŕã ëš đë ľã ţãŕjëţã: šïñ ţãŕjëţã ñõ šë vë. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.GuardarBoton" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ çõmõ đïšëñõ… ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.GuardarAyuda" xml:space="preserve">
+    <value>[Ĝüãŕđã ëľ ãŕmãđõ đë ëšţã đïãpõšïţïvã (ïmáĝëñëš, fïĝüŕãš, çüãđŕõš ý ľüĝãŕëš) çõñ üñ ñõmƀŕë, pãŕã üšãŕľõ ëñ õţŕãš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Guardar" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ çõmõ đïšëñõ ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Nombre" xml:space="preserve">
+    <value>[Ñõmƀŕë đëľ đïšëñõ: ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.NombreInicial" xml:space="preserve">
+    <value>[Mï đïšëñõ ~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.YaHay" xml:space="preserve">
+    <value>[Ýã ĥãý üñ đïšëñõ qüë šë ľľãmã «{0}». ~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Reemplazarlo" xml:space="preserve">
+    <value>[Ŕëëmpľãžãŕľõ ~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.LosDos" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ľõš đõš ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Guardado" xml:space="preserve">
+    <value>[Đïšëñõ ĝüãŕđãđõ ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Quedo" xml:space="preserve">
+    <value>[Qüëđó ĝüãŕđãđõ çõmõ «{0}». Ľõ ëñçõñţŕáš ëñ «Mïš đïšëñõš». ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Mis" xml:space="preserve">
+    <value>[Mïš đïšëñõš ~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.MisAyuda" xml:space="preserve">
+    <value>[Põñë ëñ ëšţã đïãpõšïţïvã üñ đïšëñõ qüë ĝüãŕđãšţë, õ ľõ ƀõŕŕã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Ninguno" xml:space="preserve">
+    <value>[Ţõđãvíã ñõ ĝüãŕđãšţë ñïñĝüñõ ~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Borrar" xml:space="preserve">
+    <value>[Ɓõŕŕãŕ üñ đïšëñõ ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.BorrarPregunta" xml:space="preserve">
+    <value>[¿Ɓõŕŕãŕ ëľ đïšëñõ «{0}»? Ľãš đïãpõšïţïvãš qüë ýã ľõ üšãñ ñõ çãmƀïãñ. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.BorrarSi" xml:space="preserve">
+    <value>[Ɓõŕŕãŕ ~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.PonerPregunta" xml:space="preserve">
+    <value>[Ãľ põñëŕ ëľ đïšëñõ «{0}», ëšţã đïãpõšïţïvã pïëŕđë ľãš ïmáĝëñëš ý fïĝüŕãš qüë ţïëñë ãĥõŕã. Ľõ ëšçŕïţõ qüëđã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Disenos.PonerSi" xml:space="preserve">
+    <value>[Põñëŕ ëľ đïšëñõ ~~~~~]</value>
   </data>
 </root>

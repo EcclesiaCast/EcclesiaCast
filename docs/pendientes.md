@@ -203,6 +203,20 @@ Encontrado al revisar la 28aa, leyendo el código:
   En una salida de menos de 1920 puntos (una LED chica, o una pantalla con escala de 150 %) el fondo se ve
   algo más borroso que en la vista previa.
 
+### Imágenes, figuras y diseños en el diseñador de siempre (25/12/2026)
+
+Encontrado al portar la tanda 28ab, leyendo el código; en la interfaz nueva ya está bien, en la de siempre
+sigue (`Views/SongDesignerWindow.Elements.cs` y `.xaml.cs`).
+
+- **Poner un diseño de «Mis diseños» saca las imágenes y figuras de la diapositiva** sin avisar, y no se
+  puede deshacer.
+- Con un nombre de diseño ya usado, cerrar la pregunta con Esc guarda igual (un segundo diseño).
+- Escribir la X, la Y, el ancho o el alto de una línea o un logo chico lo agranda: los campos no bajan de 100
+  de ancho y 60 de alto.
+- Un archivo que no se pudo leer como imagen queda copiado en la carpeta de imágenes y viaja en las copias.
+- En las dos: al agarrar con el ratón la esquina de una imagen de menos de 120×80, salta a ese tamaño
+  (`BoxGeometry`).
+
 ### Una placa con QR y nombre largo se sale de una salida vertical (24/12/2026)
 
 Encontrado al revisar la tanda 28y, dibujando la interfaz nueva; la de siempre usa las mismas medidas,

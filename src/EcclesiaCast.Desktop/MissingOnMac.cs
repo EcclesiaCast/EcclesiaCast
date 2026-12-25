@@ -35,7 +35,6 @@ internal static class MissingOnMac
         ]),
         new(Textos.Falta_Grupo_Nuevo17,
         [
-            new("Imagenes", Textos.Falta_Imagenes_Titulo, Textos.Falta_Imagenes_Detalle),
             new("Forma", Textos.Falta_Forma_Titulo, Textos.Falta_Forma_Detalle),
         ]),
     ];

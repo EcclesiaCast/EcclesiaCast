@@ -66,6 +66,26 @@ internal static class DesignerSamples
         return new Song { Title = "Cuán grande es Él", Sections = [verse, chorus, bridge] };
     }
 
+    /// <summary>The sample song with a frame, a circle and a line on its chorus, and a card in its box (batch 28ab).</summary>
+    public static Song SongWithElements()
+    {
+        var song = Song();
+        var chorus = song.Sections[1];
+        var over = chorus.GetOverride()!;
+        chorus.SetOverride(over with
+        {
+            Boxes = [over.TextBoxes[0] with { Fill = "#B31D4ED8", Shadow = new ElementShadow(), Border = new ElementBorder() }],
+            Elements =
+            [
+                new SlideElement(ElementKind.Rounded, 240, 260, 1440, 440, Color: "#7C3AED", Opacity: 0.6, Behind: true,
+                    Shadow: new ElementShadow(0.8, 20, 30), Border: new ElementBorder(6, "#F4B942")),
+                new SlideElement(ElementKind.Circle, 1480, 60, 240, 240, Color: "#10B981"),
+                new SlideElement(ElementKind.Line, 560, 780, 800, 40, Color: "#FFFFFF", Thickness: 10),
+            ],
+        });
+        return song;
+    }
+
     /// <summary>The theme of the sample sermon: the song's, wearing the first ready design (tanda 28n).</summary>
     public static SlideTheme SermonTheme() => SermonDesigns.All[0].ApplyTo(SongTheme());
 

@@ -30,6 +30,22 @@ public sealed partial class ScreenBenchTests
         Assert.Equal(1320, DrawWindow(window, name, 780 - 39).Width);
     }
 
+    /// <summary>Batch 28ab: the «Elemento» section for a frame, a line and the card of a box (their places in the picker).</summary>
+    [AvaloniaTheory]
+    [InlineData("disenador-elemento-figura", 2)]
+    [InlineData("disenador-elemento-linea", 4)]
+    [InlineData("disenador-elemento-tarjeta", 1)]
+    public void The_song_designer_is_drawn_on_an_element(string name, int box)
+    {
+        var viewModel = new SongDesignerViewModel(
+            DesignerSamples.SongWithElements(), DesignerSamples.SongTheme(), Sample.Of<IColorPicker>(), SampleFonts.Two());
+        var window = new SongDesignerWindow(viewModel, selectIndex: 1);
+        window.FindControl<ComboBox>("BoxPicker")!.SelectedIndex = box;
+        window.FindControl<RadioButton>("ElementSectionPill")!.IsChecked = true;
+
+        Assert.Equal(1320, DrawWindow(window, name, 780 - 39).Width);
+    }
+
     /// <summary>Tanda 28n: the designer on the sample sermon, on its slide of points.</summary>
     [AvaloniaFact]
     public void The_song_designer_is_drawn_on_a_sermon()

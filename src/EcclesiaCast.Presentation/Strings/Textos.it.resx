@@ -139,12 +139,6 @@
   <data name="Falta.Grupo.Nuevo17" xml:space="preserve">
     <value>Le novità arrivate su Windows con la 1.7</value>
   </data>
-  <data name="Falta.Imagenes.Titulo" xml:space="preserve">
-    <value>Aggiungere immagini, forme e design salvati</value>
-  </data>
-  <data name="Falta.Imagenes.Detalle" xml:space="preserve">
-    <value>Progettando una diapositiva non si può aggiungere né spostare un'immagine o una forma, né salvare il design per usarlo in altre. Quelle che le hanno già si proiettano bene.</value>
-  </data>
   <data name="Falta.Forma.Titulo" xml:space="preserve">
     <value>Progettare con la forma dello schermo</value>
   </data>
@@ -500,5 +494,170 @@ Gli indirizzi separati continuano a funzionare come prima. Le prediche hanno il 
   </data>
   <data name="Medios.Propiedades.SinColorAyuda" xml:space="preserve">
     <value>Luminosità a 0 e senza tinta</value>
+  </data>
+  <data name="DisenoCancion.AgregarTexto" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="DisenoCancion.Imagen" xml:space="preserve">
+    <value>Immagine…</value>
+  </data>
+  <data name="DisenoCancion.Imagen.Ayuda" xml:space="preserve">
+    <value>Aggiunge un'immagine (un PNG senza sfondo, un logo, una foto). Il programma conserva la propria copia.</value>
+  </data>
+  <data name="DisenoCancion.Imagen.Elegir" xml:space="preserve">
+    <value>Scegliere un'immagine</value>
+  </data>
+  <data name="DisenoCancion.Imagen.Archivos" xml:space="preserve">
+    <value>Immagini (*.png;*.jpg;*.jpeg;*.bmp)</value>
+  </data>
+  <data name="DisenoCancion.Imagen.NoSeLee" xml:space="preserve">
+    <value>Il file non si è potuto leggere come immagine, o è troppo grande (più di 12000×12000).</value>
+  </data>
+  <data name="DisenoCancion.Imagen.NoSePudo" xml:space="preserve">
+    <value>Impossibile aggiungere l'immagine</value>
+  </data>
+  <data name="DisenoCancion.Figura" xml:space="preserve">
+    <value>Forma</value>
+  </data>
+  <data name="DisenoCancion.Figura.Ayuda" xml:space="preserve">
+    <value>Aggiunge un rettangolo, un cerchio o una linea</value>
+  </data>
+  <data name="DisenoCancion.Figura.Imagen" xml:space="preserve">
+    <value>Immagine</value>
+  </data>
+  <data name="DisenoCancion.Figura.Rectangulo" xml:space="preserve">
+    <value>Rettangolo</value>
+  </data>
+  <data name="DisenoCancion.Figura.Redondeado" xml:space="preserve">
+    <value>Rettangolo arrotondato</value>
+  </data>
+  <data name="DisenoCancion.Figura.Circulo" xml:space="preserve">
+    <value>Cerchio</value>
+  </data>
+  <data name="DisenoCancion.Figura.Linea" xml:space="preserve">
+    <value>Linea</value>
+  </data>
+  <data name="DisenoCancion.QuitarElegido" xml:space="preserve">
+    <value>Toglie ciò che è scelto</value>
+  </data>
+  <data name="DisenoCancion.Elemento" xml:space="preserve">
+    <value>Elemento</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Ayuda" xml:space="preserve">
+    <value>Colore, opacità, ombra e bordo di ciò che è scelto</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Color" xml:space="preserve">
+    <value>Colore</value>
+  </data>
+  <data name="DisenoCancion.Elemento.ElegirColor" xml:space="preserve">
+    <value>Scegliere il colore</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Opacidad" xml:space="preserve">
+    <value>Opacità</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Esquinas" xml:space="preserve">
+    <value>Angoli</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Grosor" xml:space="preserve">
+    <value>Spessore</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Girar" xml:space="preserve">
+    <value>Orizzontale / verticale</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Detras" xml:space="preserve">
+    <value>Dietro il testo</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Repetir" xml:space="preserve">
+    <value>Ripetere su tutte le diapositive</value>
+  </data>
+  <data name="DisenoCancion.Elemento.RepetirAyuda" xml:space="preserve">
+    <value>Mette questo elemento, uguale e nello stesso posto, sulle altre diapositive</value>
+  </data>
+  <data name="DisenoCancion.Elemento.YaLoTenian" xml:space="preserve">
+    <value>Le altre diapositive lo avevano già.</value>
+  </data>
+  <data name="DisenoCancion.Elemento.SePusoEn" xml:space="preserve">
+    <value>È stato messo su altre {0} diapositive.</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Tarjeta" xml:space="preserve">
+    <value>Riquadro di sfondo</value>
+  </data>
+  <data name="DisenoCancion.Elemento.ElegirColorTarjeta" xml:space="preserve">
+    <value>Scegliere il colore del riquadro</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Sombra" xml:space="preserve">
+    <value>Ombra</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Intensidad" xml:space="preserve">
+    <value>Intensità</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Distancia" xml:space="preserve">
+    <value>Distanza</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Difuminado" xml:space="preserve">
+    <value>Sfocatura</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Borde" xml:space="preserve">
+    <value>Bordo</value>
+  </data>
+  <data name="DisenoCancion.Elemento.ElegirColorBorde" xml:space="preserve">
+    <value>Scegliere il colore del bordo</value>
+  </data>
+  <data name="DisenoCancion.Elemento.TarjetaPista" xml:space="preserve">
+    <value>In un riquadro di testo l'ombra è dello sfondo: senza riquadro di sfondo non si vede.</value>
+  </data>
+  <data name="DisenoCancion.Disenos.GuardarBoton" xml:space="preserve">
+    <value>Salvare come design…</value>
+  </data>
+  <data name="DisenoCancion.Disenos.GuardarAyuda" xml:space="preserve">
+    <value>Salva la composizione di questa diapositiva (immagini, forme, riquadri e posizioni) con un nome, per usarla in altre</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Guardar" xml:space="preserve">
+    <value>Salvare come design</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Nombre" xml:space="preserve">
+    <value>Nome del design:</value>
+  </data>
+  <data name="DisenoCancion.Disenos.NombreInicial" xml:space="preserve">
+    <value>Il mio design</value>
+  </data>
+  <data name="DisenoCancion.Disenos.YaHay" xml:space="preserve">
+    <value>C'è già un design che si chiama «{0}».</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Reemplazarlo" xml:space="preserve">
+    <value>Sostituirlo</value>
+  </data>
+  <data name="DisenoCancion.Disenos.LosDos" xml:space="preserve">
+    <value>Conservare entrambi</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Guardado" xml:space="preserve">
+    <value>Design salvato</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Quedo" xml:space="preserve">
+    <value>È stato salvato come «{0}». Lo trovi in «I miei design».</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Mis" xml:space="preserve">
+    <value>I miei design</value>
+  </data>
+  <data name="DisenoCancion.Disenos.MisAyuda" xml:space="preserve">
+    <value>Mette su questa diapositiva un design che hai salvato, o lo elimina</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Ninguno" xml:space="preserve">
+    <value>Non ne hai ancora salvato nessuno</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Borrar" xml:space="preserve">
+    <value>Eliminare un design</value>
+  </data>
+  <data name="DisenoCancion.Disenos.BorrarPregunta" xml:space="preserve">
+    <value>Eliminare il design «{0}»? Le diapositive che lo usano già non cambiano.</value>
+  </data>
+  <data name="DisenoCancion.Disenos.BorrarSi" xml:space="preserve">
+    <value>Eliminare</value>
+  </data>
+  <data name="DisenoCancion.Disenos.PonerPregunta" xml:space="preserve">
+    <value>Con il design «{0}», questa diapositiva perde le immagini e le forme che ha ora. Ciò che è scritto resta.</value>
+  </data>
+  <data name="DisenoCancion.Disenos.PonerSi" xml:space="preserve">
+    <value>Usare il design</value>
   </data>
 </root>

@@ -28,6 +28,11 @@ internal static class DesignerScreens
         yield return ("disenador-cancion-cuadro", () => Song(box: 1, boxSection: false), 1320);
         yield return ("disenador-cancion-caja", () => Song(box: 0, boxSection: true), 1320);
 
+        // Batch 28ab: the «Elemento» section for a frame, a line and the card of a box.
+        yield return ("disenador-elemento-figura", () => Element(box: 2), 1320);
+        yield return ("disenador-elemento-linea", () => Element(box: 4), 1320);
+        yield return ("disenador-elemento-tarjeta", () => Element(box: 1), 1320);
+
         yield return ("disenador-escenario", Stage, 1400);
 
         yield return ("disenador-placas", Plates, 1180);
@@ -141,6 +146,16 @@ internal static class DesignerScreens
             ((ComboBox)window.FindName("BoxPicker")).SelectedIndex = box;
         if (boxSection)
             ((ToggleButton)window.FindName("BoxSectionPill")).IsChecked = true;
+        return LibraryScreens.Take(window, 780 - TitleBar);
+    }
+
+    /// <param name="box">What the picker edits: 1 the box, 2 the frame, 3 the circle, 4 the line.</param>
+    private static FrameworkElement Element(int box)
+    {
+        var window = new SongDesignerWindow(DesignerSamples.SongWithElements(), DesignerSamples.SongTheme(), selectIndex: 1,
+            SlideCanvas.Design, _ => { });
+        ((ComboBox)window.FindName("BoxPicker")).SelectedIndex = box;
+        ((ToggleButton)window.FindName("ElementSectionPill")).IsChecked = true;
         return LibraryScreens.Take(window, 780 - TitleBar);
     }
 

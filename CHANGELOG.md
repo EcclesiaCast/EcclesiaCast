@@ -7,6 +7,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- El diseñador de canciones y sermones de la interfaz nueva ya suma imágenes y figuras: «🖼 Imagen…»,
+  «◼ Figura ▾» (rectángulo, redondeado, círculo y línea) y la sección «Elemento», con color, opacidad,
+  esquinas, grosor, detrás de la letra, repetir en todas, tarjeta, sombra y borde. Se mueven y se agrandan
+  con el ratón, las flechas o los números, y las imágenes y los círculos no se deforman.
+- También están «💾 Guardar como diseño…» y «Mis diseños ▾». Si poner un diseño le sacaría a la diapositiva
+  imágenes o figuras, antes pregunta.
 - «Propiedades del medio» de la interfaz nueva es la de Windows: la sección «Color» (brillo, tinte,
   «Sin color» y cuánto suma la pestaña), «Al borde», el imán al arrastrar con sus guías, decimales en la
   posición, la vista previa con la forma de la salida y «▶ Reproducir», que nunca suena ni toca lo que

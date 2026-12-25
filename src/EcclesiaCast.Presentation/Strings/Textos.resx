@@ -4630,12 +4630,6 @@ Tocá ⟳ para abrirlo otra vez.</value>
   <data name="Cuenta.Barra.Detenida" xml:space="preserve">
     <value>detenida</value>
   </data>
-  <data name="Falta.Imagenes.Titulo" xml:space="preserve">
-    <value>Sumar imágenes, figuras y diseños guardados</value>
-  </data>
-  <data name="Falta.Imagenes.Detalle" xml:space="preserve">
-    <value>Al diseñar una diapositiva no se puede agregar ni mover una imagen o una figura, ni guardar el diseño para usarlo en otras. Las que ya las tienen se proyectan bien.</value>
-  </data>
   <data name="Falta.Forma.Titulo" xml:space="preserve">
     <value>Diseñar con la forma de la pantalla</value>
   </data>
@@ -4954,5 +4948,189 @@ Tocá ⟳ para abrirlo otra vez.</value>
   <data name="Medios.Propiedades.SinColorAyuda" xml:space="preserve">
     <value>Brillo en 0 y sin tinte</value>
     <comment>Its tooltip.</comment>
+  </data>
+  <data name="DisenoCancion.AgregarTexto" xml:space="preserve">
+    <value>Texto</value>
+    <comment>Song and sermon designer: button that adds a text box.</comment>
+  </data>
+  <data name="DisenoCancion.Imagen" xml:space="preserve">
+    <value>Imagen…</value>
+    <comment>Song and sermon designer: button that adds a picture.</comment>
+  </data>
+  <data name="DisenoCancion.Imagen.Ayuda" xml:space="preserve">
+    <value>Agrega una imagen (un PNG sin fondo, un logo, una foto). El programa guarda su propia copia.</value>
+  </data>
+  <data name="DisenoCancion.Imagen.Elegir" xml:space="preserve">
+    <value>Elegir una imagen</value>
+    <comment>Title of the dialog that opens a file.</comment>
+  </data>
+  <data name="DisenoCancion.Imagen.Archivos" xml:space="preserve">
+    <value>Imágenes (*.png;*.jpg;*.jpeg;*.bmp)</value>
+    <comment>The kinds of file in that dialog.</comment>
+  </data>
+  <data name="DisenoCancion.Imagen.NoSeLee" xml:space="preserve">
+    <value>El archivo no se pudo leer como imagen, o es demasiado grande (más de 12000×12000).</value>
+  </data>
+  <data name="DisenoCancion.Imagen.NoSePudo" xml:space="preserve">
+    <value>No se pudo agregar la imagen</value>
+  </data>
+  <data name="DisenoCancion.Figura" xml:space="preserve">
+    <value>Figura</value>
+    <comment>Song and sermon designer: button that opens the list of shapes.</comment>
+  </data>
+  <data name="DisenoCancion.Figura.Ayuda" xml:space="preserve">
+    <value>Agrega un rectángulo, un círculo o una línea</value>
+  </data>
+  <data name="DisenoCancion.Figura.Imagen" xml:space="preserve">
+    <value>Imagen</value>
+    <comment>Name of a picture in the list of what the slide has.</comment>
+  </data>
+  <data name="DisenoCancion.Figura.Rectangulo" xml:space="preserve">
+    <value>Rectángulo</value>
+  </data>
+  <data name="DisenoCancion.Figura.Redondeado" xml:space="preserve">
+    <value>Rectángulo redondeado</value>
+  </data>
+  <data name="DisenoCancion.Figura.Circulo" xml:space="preserve">
+    <value>Círculo</value>
+  </data>
+  <data name="DisenoCancion.Figura.Linea" xml:space="preserve">
+    <value>Línea</value>
+  </data>
+  <data name="DisenoCancion.QuitarElegido" xml:space="preserve">
+    <value>Quita lo elegido</value>
+  </data>
+  <data name="DisenoCancion.Elemento" xml:space="preserve">
+    <value>Elemento</value>
+    <comment>Section of the designer for a picture, a shape or the card of a text box.</comment>
+  </data>
+  <data name="DisenoCancion.Elemento.Ayuda" xml:space="preserve">
+    <value>Color, opacidad, sombra y borde de lo elegido</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="DisenoCancion.Elemento.ElegirColor" xml:space="preserve">
+    <value>Elegir el color</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Opacidad" xml:space="preserve">
+    <value>Opacidad</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Esquinas" xml:space="preserve">
+    <value>Esquinas</value>
+    <comment>How round the corners of a rectangle are.</comment>
+  </data>
+  <data name="DisenoCancion.Elemento.Grosor" xml:space="preserve">
+    <value>Grosor</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Girar" xml:space="preserve">
+    <value>Horizontal / vertical</value>
+    <comment>Button that turns a line.</comment>
+  </data>
+  <data name="DisenoCancion.Elemento.Detras" xml:space="preserve">
+    <value>Detrás de la letra</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Repetir" xml:space="preserve">
+    <value>Repetir en todas las diapositivas</value>
+  </data>
+  <data name="DisenoCancion.Elemento.RepetirAyuda" xml:space="preserve">
+    <value>Pone este elemento, igual y en el mismo lugar, en las demás diapositivas</value>
+  </data>
+  <data name="DisenoCancion.Elemento.YaLoTenian" xml:space="preserve">
+    <value>Las demás diapositivas ya lo tenían.</value>
+  </data>
+  <data name="DisenoCancion.Elemento.SePusoEn" xml:space="preserve">
+    <value>Se puso en {0} diapositivas más.</value>
+    <comment>{0} is a number.</comment>
+  </data>
+  <data name="DisenoCancion.Elemento.Tarjeta" xml:space="preserve">
+    <value>Tarjeta de fondo</value>
+    <comment>The coloured ground of a text box.</comment>
+  </data>
+  <data name="DisenoCancion.Elemento.ElegirColorTarjeta" xml:space="preserve">
+    <value>Elegir el color de la tarjeta</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Sombra" xml:space="preserve">
+    <value>Sombra</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Intensidad" xml:space="preserve">
+    <value>Intensidad</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Distancia" xml:space="preserve">
+    <value>Distancia</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Difuminado" xml:space="preserve">
+    <value>Difuminado</value>
+  </data>
+  <data name="DisenoCancion.Elemento.Borde" xml:space="preserve">
+    <value>Borde</value>
+  </data>
+  <data name="DisenoCancion.Elemento.ElegirColorBorde" xml:space="preserve">
+    <value>Elegir el color del borde</value>
+  </data>
+  <data name="DisenoCancion.Elemento.TarjetaPista" xml:space="preserve">
+    <value>En un cuadro de texto, la sombra es de la tarjeta: sin tarjeta no se ve.</value>
+  </data>
+  <data name="DisenoCancion.Disenos.GuardarBoton" xml:space="preserve">
+    <value>Guardar como diseño…</value>
+    <comment>Button: keeps the arrangement of the slide with a name.</comment>
+  </data>
+  <data name="DisenoCancion.Disenos.GuardarAyuda" xml:space="preserve">
+    <value>Guarda el armado de esta diapositiva (imágenes, figuras, cuadros y lugares) con un nombre, para usarlo en otras</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Guardar" xml:space="preserve">
+    <value>Guardar como diseño</value>
+    <comment>Title of the window that asks for the name.</comment>
+  </data>
+  <data name="DisenoCancion.Disenos.Nombre" xml:space="preserve">
+    <value>Nombre del diseño:</value>
+  </data>
+  <data name="DisenoCancion.Disenos.NombreInicial" xml:space="preserve">
+    <value>Mi diseño</value>
+  </data>
+  <data name="DisenoCancion.Disenos.YaHay" xml:space="preserve">
+    <value>Ya hay un diseño que se llama «{0}».</value>
+    <comment>{0} is the name typed.</comment>
+  </data>
+  <data name="DisenoCancion.Disenos.Reemplazarlo" xml:space="preserve">
+    <value>Reemplazarlo</value>
+  </data>
+  <data name="DisenoCancion.Disenos.LosDos" xml:space="preserve">
+    <value>Guardar los dos</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Guardado" xml:space="preserve">
+    <value>Diseño guardado</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Quedo" xml:space="preserve">
+    <value>Quedó guardado como «{0}». Lo encontrás en «Mis diseños».</value>
+    <comment>{0} is the name of the design.</comment>
+  </data>
+  <data name="DisenoCancion.Disenos.Mis" xml:space="preserve">
+    <value>Mis diseños</value>
+    <comment>Button that opens the list of saved arrangements.</comment>
+  </data>
+  <data name="DisenoCancion.Disenos.MisAyuda" xml:space="preserve">
+    <value>Pone en esta diapositiva un diseño que guardaste, o lo borra</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Ninguno" xml:space="preserve">
+    <value>Todavía no guardaste ninguno</value>
+  </data>
+  <data name="DisenoCancion.Disenos.Borrar" xml:space="preserve">
+    <value>Borrar un diseño</value>
+  </data>
+  <data name="DisenoCancion.Disenos.BorrarPregunta" xml:space="preserve">
+    <value>¿Borrar el diseño «{0}»? Las diapositivas que ya lo usan no cambian.</value>
+    <comment>{0} is the name of the design.</comment>
+  </data>
+  <data name="DisenoCancion.Disenos.BorrarSi" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="DisenoCancion.Disenos.PonerPregunta" xml:space="preserve">
+    <value>Al poner el diseño «{0}», esta diapositiva pierde las imágenes y figuras que tiene ahora. Lo escrito queda.</value>
+    <comment>Question before a saved arrangement takes away what the slide has. {0} is its name.</comment>
+  </data>
+  <data name="DisenoCancion.Disenos.PonerSi" xml:space="preserve">
+    <value>Poner el diseño</value>
+    <comment>The yes of that question.</comment>
   </data>
 </root>

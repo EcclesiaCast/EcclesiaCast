@@ -95,6 +95,7 @@ public sealed partial class SongDesignerWindow : Window
         };
         SetUpSlideList();
         SetUpVerses();
+        SetUpElements();
         BoxPicker.SelectionChanged += (_, _) => BoxPickerChanged();
 
         // The format panel: whatever is touched is written to the chosen box.
@@ -181,6 +182,16 @@ public sealed partial class SongDesignerWindow : Window
     private void LoadControls(SlideOverride over)
     {
         _loading = true;
+        if (LoadElementPanel())
+        {
+            // A picture or a shape: there is no lettering to load.
+            EnableSongOnlyControls(false);
+            EnableLetterControls(false);
+            PlaceBox(over);
+            _loading = false;
+            return;
+        }
+
         var panel = _vm.Panel(over, Selected);
 
         FontCombo.Text = panel.FontFamily;
@@ -245,7 +256,7 @@ public sealed partial class SongDesignerWindow : Window
         EmphasisFontCombo.IsEnabled = enabled;
     }
 
-    /// <summary>A QR code has no letter, size or colour of its own: only its place.</summary>
+    /// <summary>A QR code, a picture and a shape have no letter, size or marks of their own.</summary>
     private void EnableLetterControls(bool enabled)
     {
         FontCombo.IsEnabled = enabled;
@@ -253,6 +264,7 @@ public sealed partial class SongDesignerWindow : Window
         BoldToggle.IsEnabled = enabled;
         ItalicToggle.IsEnabled = enabled;
         ColorBox.IsEnabled = enabled;
+        MarksPanel.IsEnabled = enabled;
     }
 
     // ── Escritura de cambios de formato ──────────────────────────
@@ -638,26 +650,27 @@ public sealed partial class SongDesignerWindow : Window
         RefreshSelected();
     }
 
-    /// <summary>Fills the picker with the song's words plus one entry per extra box.</summary>
+    /// <summary>Fills the picker with the song's words plus one entry per extra box and per picture or shape.</summary>
     private void RebuildBoxPicker()
     {
         var previous = _loading;
         _loading = true;
 
         BoxPicker.Items.Clear();
-        var names = _vm.BoxNames(Selected);
-        foreach (var name in names)
+        foreach (var name in _vm.BoxNames(Selected))
             BoxPicker.Items.Add(name);
 
         BoxPicker.SelectedIndex = Math.Clamp(_vm.SelectedBox + 1, 0, BoxPicker.Items.Count - 1);
-        UpdateBoxButtons(names.Count - 1);
+        UpdateBoxButtons();
 
         _loading = previous;
     }
 
-    private void UpdateBoxButtons(int extraCount)
+    private void UpdateBoxButtons()
     {
-        var (remove, bringForward, sendBack) = _vm.BoxButtons(extraCount);
+        var over = _vm.OverrideOf(Selected);
+        var (remove, bringForward, sendBack) =
+            _vm.BoxButtons(over?.TextBoxes.Count ?? 0, over?.FreeElements.Count ?? 0);
         RemoveBoxButton.IsEnabled = remove;
         BringForwardButton.IsEnabled = bringForward;
         SendBackButton.IsEnabled = sendBack;
@@ -676,7 +689,7 @@ public sealed partial class SongDesignerWindow : Window
 
         _vm.SelectedBox = BoxPicker.SelectedIndex - 1;
         var over = _vm.OverrideOf(Selected)!;
-        UpdateBoxButtons(over.TextBoxes.Count);
+        UpdateBoxButtons();
         LoadControls(over);
         RefreshSelected();
     }
@@ -812,7 +825,7 @@ public sealed partial class SongDesignerWindow : Window
         return true;
     }
 
-    /// <summary>Makes <paramref name="index"/> (-1 the words, 0 and up the extra boxes) the one being edited.</summary>
+    /// <summary>Makes <paramref name="index"/> (-1 the words, 0 and up the extra boxes, then the pictures and shapes) the one being edited.</summary>
     private void SelectBox(int index)
     {
         _vm.SelectedBox = index;
@@ -900,7 +913,7 @@ public sealed partial class SongDesignerWindow : Window
         if (sender is not Control { Tag: string handle })
             return;
 
-        Show(CurrentBox().Resized(handle, e.Vector.X, e.Vector.Y));
+        Show(_vm.ResizeChosen(Selected, CurrentBox(), handle, e.Vector.X, e.Vector.Y));
         UpdateBoxInfo();
         CommitBox();
     }
@@ -946,6 +959,11 @@ public sealed partial class SongDesignerWindow : Window
             Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height);
 
         _syncingBox = true;
+        // A thin logo or a line is smaller than any box of text.
+        var element = _vm.ChosenElement(Selected) is not null;
+        BoxWField.Minimum = element ? SongDesignerViewModel.SmallestElement : 100;
+        BoxHField.Minimum = element ? SongDesignerViewModel.SmallestElement : 60;
+        BoxPercentField.Minimum = element ? 1 : 10;
         BoxXField.SetSilently(x);
         BoxYField.SetSilently(y);
         BoxWField.SetSilently(w);
@@ -961,10 +979,7 @@ public sealed partial class SongDesignerWindow : Window
         if (_loading || _syncingBox || Selected < 0)
             return;
 
-        var (left, top, w, h) = SongDesignerViewModel.ResizeToPercent(
-            Canvas.GetLeft(BoxBorder), Canvas.GetTop(BoxBorder), BoxBorder.Width, BoxBorder.Height,
-            BoxPercentField.Value);
-        Show(new ThemePreviewBox(left, top, w, h));
+        Show(_vm.PercentChosen(Selected, CurrentBox(), BoxPercentField.Value));
         CommitBox();
     }
 
@@ -974,9 +989,8 @@ public sealed partial class SongDesignerWindow : Window
         if (_loading || _syncingBox || Selected < 0)
             return;
 
-        var (left, top, w, h) = SongDesignerViewModel.FromTypedFields(
-            BoxXField.Value, BoxYField.Value, BoxWField.Value, BoxHField.Value);
-        Show(new ThemePreviewBox(left, top, w, h));
+        Show(_vm.TypedChosen(Selected, CurrentBox(),
+            BoxXField.Value, BoxYField.Value, BoxWField.Value, BoxHField.Value));
         CommitBox();
     }
 
