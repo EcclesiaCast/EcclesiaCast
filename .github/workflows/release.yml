@@ -35,11 +35,16 @@ jobs:
             '${{ github.event.inputs.version }}'
           }
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          # From 1.8.0 on Windows gets both interfaces (the new one and, as a
+          # way back, the one before); up to 1.7.x, WPF alone as always.
+          $interfaces = if ([version]($v -replace '[-+].*$', '') -ge [version]'1.8.0') { 'ambas' } else { 'wpf' }
+          "interfaces=$interfaces" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Test
         run: dotnet test --configuration Release
 
       - name: Publish (self-contained x64)
+        if: steps.version.outputs.interfaces == 'wpf'
         run: >
           dotnet publish src/EcclesiaCast.App/EcclesiaCast.App.csproj
           --configuration Release
@@ -48,6 +53,13 @@ jobs:
           -p:PublishSingleFile=false
           -p:Version=${{ steps.version.outputs.version }}
           --output publish
+
+      # In publish\, the new interface is EcclesiaCast.App.exe and the one
+      # before EcclesiaCast.Anterior.exe, over the same libraries.
+      - name: Publish both interfaces (self-contained x64)
+        if: steps.version.outputs.interfaces == 'ambas'
+        shell: pwsh
+        run: ./installer/armar-dos-interfaces.ps1 -Version '${{ steps.version.outputs.version }}' -Salida publish
 
       # The program itself is signed BEFORE the installer is built, so the
       # signed EcclesiaCast.App.exe is what goes inside it. The updater only
@@ -58,11 +70,24 @@ jobs:
       # Both wait for a hand approval in SignPath. Off until SignPath is set up.
       - name: Upload unsigned application
         id: unsigned-app
-        if: vars.SIGNPATH_ORGANIZATION_ID != ''
+        if: vars.SIGNPATH_ORGANIZATION_ID != '' && steps.version.outputs.interfaces == 'wpf'
         uses: actions/upload-artifact@v7
         with:
           name: EcclesiaCast-app-unsigned
           path: publish/EcclesiaCast.App.exe
+
+      # With both interfaces the same single request signs the two programs
+      # (.signpath/artifact-configuration-apps.xml, slug «app-exes»).
+      - name: Upload both unsigned applications
+        id: unsigned-apps
+        if: vars.SIGNPATH_ORGANIZATION_ID != '' && steps.version.outputs.interfaces == 'ambas'
+        uses: actions/upload-artifact@v7
+        with:
+          name: EcclesiaCast-app-unsigned
+          path: |
+            publish/EcclesiaCast.App.exe
+            publish/EcclesiaCast.Anterior.exe
+          if-no-files-found: error
 
       - name: Sign application (SignPath)
         if: vars.SIGNPATH_ORGANIZATION_ID != ''
@@ -72,8 +97,8 @@ jobs:
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
           project-slug: EcclesiaCast
           signing-policy-slug: release-signing
-          artifact-configuration-slug: app-exe
-          github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
+          artifact-configuration-slug: ${{ steps.version.outputs.interfaces == 'ambas' && 'app-exes' || 'app-exe' }}
+          github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id || steps.unsigned-apps.outputs.artifact-id }}
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: signed-app
 
@@ -81,18 +106,30 @@ jobs:
         if: vars.SIGNPATH_ORGANIZATION_ID != ''
         shell: pwsh
         run: |
-          Copy-Item signed-app\EcclesiaCast.App.exe publish\ -Force
-          $signature = Get-AuthenticodeSignature publish\EcclesiaCast.App.exe
-          $signature | Format-List Path, Status, SignerCertificate
-          # An installer must never go out with an unsigned program inside it
-          # when signing is on: that would turn the updater's check into a lie.
-          if (-not $signature.SignerCertificate) { throw 'EcclesiaCast.App.exe came back from SignPath without a signature.' }
+          $programs = @('EcclesiaCast.App.exe')
+          if ('${{ steps.version.outputs.interfaces }}' -eq 'ambas') { $programs += 'EcclesiaCast.Anterior.exe' }
+          foreach ($program in $programs) {
+            Copy-Item "signed-app\$program" publish\ -Force
+            $signature = Get-AuthenticodeSignature "publish\$program"
+            $signature | Format-List Path, Status, SignerCertificate
+            # An installer must never go out with an unsigned program inside it
+            # when signing is on: that would turn the updater's check into a lie.
+            if (-not $signature.SignerCertificate) { throw "$program came back from SignPath without a signature." }
+          }
 
       - name: Build installer
+        if: steps.version.outputs.interfaces == 'wpf'
         shell: pwsh
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           & $iscc /DAppVersion=${{ steps.version.outputs.version }} installer\EcclesiaCast.iss
+
+      - name: Build installer (both interfaces)
+        if: steps.version.outputs.interfaces == 'ambas'
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc /DInterfaces=ambas /DAppVersion=${{ steps.version.outputs.version }} installer\EcclesiaCast.iss
 
       # Signing through SignPath Foundation (see «Code signing policy» in the
       # README). It stays off until the repository has the SIGNPATH_API_TOKEN

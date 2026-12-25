@@ -486,8 +486,8 @@ ventana real.**
 | **30** | Conectar lo de Windows: captura de ventanas, lo que suena, teclas, miniaturas, seguir la canción. **Hecha el 24/12 como tanda 28t** | Sonnet | M |
 | **31** | Corrector de ortografía con Hunspell, para los dos sistemas. **Hecha el 23/12 como tanda 28q** | Opus | M |
 | **32** | Medir el rendimiento de las dos interfaces en tu notebook | Sonnet | C |
-| **33** | Instalador con las dos interfaces y un acceso «interfaz anterior» de respaldo | Sonnet | C |
-| **34** | Borrar el proyecto WPF, una versión después | Haiku | C |
+| **33** | Instalador con las dos interfaces y un acceso «interfaz anterior» de respaldo. **Hecha el 25/12, sin instalarlo en ninguna PC**: [instalador-1.8.0.md](instalador-1.8.0.md) | Opus | C |
+| **34** | Borrar el proyecto WPF, una versión después. El instalador que lo retira ya está preparado (`/DInterfaces=nueva`); no borrar `installer/archivos-interfaz-anterior.txt` | Haiku | C |
 
 - **Terminado:** lista de igualdad completa (cada función de la 1.4.0 marcada
   «igual» o «mejor»); el video no rinde peor (ni 10 % más de procesador ni más
@@ -3089,3 +3089,21 @@ Las fallas de WPF para arreglar antes de publicar la 1.7.0 quedaron juntas y por
 
 Sin comprobar: el programa abierto, una LED, una Mac y un OBS reales, un celular leyendo el QR desde lejos y la
 escala de 150 % en una pantalla de verdad.
+
+### Tanda 33: el instalador con las dos interfaces (25/12/2026, rama `claude/mac-batch-33-installer-both-34c031`)
+
+Cómo se arma, qué pasa al actualizar o volver atrás y las pruebas a mano: [instalador-1.8.0.md](instalador-1.8.0.md).
+
+- **La nueva se instala como `EcclesiaCast.App.exe`** y WPF pasa a `EcclesiaCast.Anterior.exe`. Las versiones ya
+  instaladas, los accesos, la barra de tareas y el firewall apuntan a ese nombre. El programa no se registra para
+  arrancar con Windows ni asocia archivos.
+- **Una sola carpeta.** Las dos traen las mismas bibliotecas, salvo cinco de .NET, donde queda la de WPF.
+- **No se abren las dos:** el mutex de la 28t sirve. Se agregó que cada una traiga al frente a la otra con los
+  nombres nuevos (`OtherCopy.BringInstalledToFront`). De los ajustes, los que sólo escribe la nueva
+  (`output.monitor`, `stage.monitor`) se ignoran solos si WPF cambió la pantalla.
+- **La 1.7.0 no cambia:** sin `/DInterfaces`, el guion que compila Inno Setup es igual, renglón por renglón, al de antes.
+- **Comprobado sin instalar:** el contenido del instalador contra lo armado; los dos ejecutables, con un programa de
+  prueba en lugar del nuestro, cargando todas las bibliotecas, VLC, Skia, Whisper y WebView2; lo mismo sobre carpetas
+  con la 1.6.2 y la 1.7.0 debajo, y con la 1.7.0 encima; el retiro de la tanda 34; y el código de la 1.6.2 leyendo y
+  escribiendo una biblioteca ya migrada.
+- **Sin comprobar:** el instalador corriendo, el cierre del programa abierto, los accesos y el firewall de verdad.

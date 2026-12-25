@@ -7,12 +7,30 @@
 ; lleva adentro ese paquete de Biblias (las que tienen derechos) y se llama
 ; EcclesiaCast-<versión>-con-biblias-setup.exe. La primera vez que se abre el
 ; programa ofrece traerlas, igual que con un paquete elegido al instalar.
+;
+; Qué interfaz instala (/DInterfaces=..., sólo desde la 1.8.0):
+;   sin nada   la de siempre (WPF) sola, de `dotnet publish`: así sale la 1.7.0.
+;   ambas      la nueva como EcclesiaCast y la de siempre como «EcclesiaCast (interfaz
+;              anterior)». publish\ se arma con installer\armar-dos-interfaces.ps1
+;   nueva      sólo la nueva (tanda 34): además borra lo que haya quedado de la anterior.
 
 #define AppName "EcclesiaCast"
 #define AppPublisher "EcclesiaCast"
 #define AppUrl "https://github.com/EcclesiaCast/EcclesiaCast"
 #ifndef AppVersion
   #define AppVersion "1.0.0"
+#endif
+; Lo que se instala, ya armado. Otra carpeta: /DPublicado="C:\ruta"
+#ifndef Publicado
+  #define Publicado "..\publish"
+#endif
+
+; El acceso se llama igual en los dos idiomas: así la versión que lo retire lo encuentra.
+#define AccesoAnterior "EcclesiaCast (interfaz anterior)"
+#ifdef Interfaces
+  #if Interfaces != "ambas" && Interfaces != "nueva"
+    #error /DInterfaces tiene que ser ambas o nueva
+  #endif
 #endif
 
 [Setup]
@@ -44,6 +62,11 @@ SetupIconFile=..\src\EcclesiaCast.App\app.ico
 ; archivos (en silencio no pregunta). Que no lo reabra solo: de eso se ocupa /RELANZAR.
 CloseApplications=yes
 RestartApplications=no
+#ifdef Interfaces
+; Cancelar con los archivos a medio copiar dejaría el programa roto (Inno Setup no repone los
+; que ya pisó). Hasta «Instalar» se puede cancelar y no cambió nada; después, no.
+AllowCancelDuringInstall=no
+#endif
 
 [Languages]
 Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"; InfoBeforeFile: "privacidad-es.txt"
@@ -138,9 +161,38 @@ Root: HKCU; Subkey: "Software\EcclesiaCast"; ValueType: dword; ValueName: "Usage
 Root: HKCU; Subkey: "Software\EcclesiaCast"; ValueType: dword; ValueName: "UsageCount"; ValueData: 1; Tasks: usagecount; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\EcclesiaCast"; Flags: uninsdeletekeyifempty
 
+#ifdef Interfaces
+[InstallDelete]
+; Lo que dejaron las versiones anteriores y ya nadie usa: VLC y el reconocimiento de voz para
+; otros procesadores (el programa es sólo x64) y piezas de .NET 8 con la versión en el nombre.
+Type: filesandordirs; Name: "{app}\libvlc\win-x86"
+Type: filesandordirs; Name: "{app}\libvlc\win-arm64"
+Type: filesandordirs; Name: "{app}\runtimes\win-x86"
+Type: filesandordirs; Name: "{app}\runtimes\win-arm64"
+Type: files; Name: "{app}\mscordaccore_amd64_amd64_*.dll"
+Type: files; Name: "{app}\Microsoft.Web.WebView2.*.xml"
+#if Interfaces == "nueva"
+; La interfaz anterior se va entera: su acceso y los archivos que sólo usaba ella.
+Type: files; Name: "{group}\{#AccesoAnterior}.lnk"
+#define Lista FileOpen(AddBackslash(SourcePath) + "archivos-interfaz-anterior.txt")
+#define Linea ""
+#sub BorrarLinea
+  #define Linea Trim(FileRead(Lista))
+  #if Linea != ""
+Type: files; Name: "{app}\{#Linea}"
+    #if ExtractFileDir(Linea) != ""
+Type: dirifempty; Name: "{app}\{#ExtractFileDir(Linea)}"
+    #endif
+  #endif
+#endsub
+#for {0; !FileEof(Lista); 0} BorrarLinea
+#expr FileClose(Lista)
+#endif
+#endif
+
 [Files]
 ; Todo el resultado de `dotnet publish` (incluye .NET y las librerías de VLC)
-Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#Publicado}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; Las Biblias que se eligieron: el programa las trae a su biblioteca al arrancar
 ; (las que todavía no tiene) y deja anotado cuáles, para no volver a traer una borrada.
 Source: "bibles\RV1909.ecbiblias"; DestDir: "{app}\bibles"; Flags: ignoreversion; Components: rv1909
@@ -162,6 +214,11 @@ Source: "{code:PackagePath}"; DestDir: "{app}\bibles\paquete"; DestName: "paquet
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\EcclesiaCast.App.exe"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\EcclesiaCast.App.exe"; Tasks: desktopicon
+#ifdef Interfaces
+  #if Interfaces == "ambas"
+Name: "{group}\{#AccesoAnterior}"; Filename: "{app}\EcclesiaCast.Anterior.exe"
+  #endif
+#endif
 
 [Run]
 ; WebView2 runtime (needed for YouTube, web pages and the full online song search). The

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What SignPath signs in the first request of a release from 1.8.0 on: the
+     two programs the installer carries, the new interface (EcclesiaCast.App.exe)
+     and the one before (EcclesiaCast.Anterior.exe). Create it in the SignPath
+     project as an extra artifact configuration with the slug «app-exes». Up to
+     1.7.x it is artifact-configuration-app.xml («app-exe»). -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file path="EcclesiaCast.App.exe">
+      <authenticode-sign/>
+    </pe-file>
+    <pe-file path="EcclesiaCast.Anterior.exe">
+      <authenticode-sign/>
+    </pe-file>
+  </zip-file>
+</artifact-configuration>
