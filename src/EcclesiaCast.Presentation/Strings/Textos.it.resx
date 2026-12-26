@@ -8774,7 +8774,7 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
     <value>Elimina lo stile scelto. Le targhette che lo usavano passano al primo dell'elenco.</value>
   </data>
   <data name="Placas.Disenador.VolverAyuda" xml:space="preserve">
-    <value>Riaggiunge gli stili inclusi nel programma (Classico, Moderno, Notizie…) che sono stati eliminati</value>
+    <value>Riaggiunge gli stili inclusi nel programma (Clásica, Moderna, Noticias…) che sono stati eliminati</value>
   </data>
   <data name="Placas.Disenador.Volver" xml:space="preserve">
     <value> Ripristina gli stili pronti</value>
@@ -9251,7 +9251,7 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
     <value>Sfumatura scura dal bordo, dietro la targa</value>
   </data>
   <data name="Transmision.Editor.DegradeExtraAyuda" xml:space="preserve">
-    <value>La stessa sfumatura di «Classica», aggiunta a qualsiasi targa. Usa colore e opacità della targa.</value>
+    <value>La stessa sfumatura di «Clásica», aggiunta a qualsiasi targa. Usa colore e opacità della targa.</value>
   </data>
   <data name="Transmision.Editor.IntensidadAyuda" xml:space="preserve">
     <value>Quanto è scura la sfumatura dal bordo. 100 % è come la disegna la targa; meno, più tenue.</value>

@@ -104,6 +104,7 @@
 
     <Window.Styles>
         <Style Selector="TextBlock.fieldLabel">
+            <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
             <Setter Property="Margin" Value="0,12,0,3"/>
@@ -614,18 +615,18 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,12,0">
                         <StackPanel>
                             <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.TamanoCaja}"/>
-                            <StackPanel Orientation="Horizontal">
+                            <WrapPanel>
                                 <controls:NumericField Name="BoxPercentField"
                                                        Minimum="10" Maximum="100" Step="1" Decimals="0"
                                                        Value="100"/>
                                 <TextBlock Text="{t:T DisenoCancion.Ventana.AlInstante}" FontSize="11" VerticalAlignment="Center"
                                            Foreground="{StaticResource FaintBrush}" Margin="8,0,0,0"/>
-                            </StackPanel>
+                            </WrapPanel>
 
                             <TextBlock Classes="fieldLabel">
                                 <Run Text="{t:T DisenoCancion.Ventana.PosHAntes}"/><Run Classes="sign" Text="↔"/><Run Text="{t:T DisenoCancion.Ventana.PosHDespues}"/>
                             </TextBlock>
-                            <StackPanel Orientation="Horizontal">
+                            <WrapPanel>
                                 <Button Classes="place" Theme="{StaticResource DarkButton}"
                                         Tag="HL" Click="AlignBox_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.PegarIzqAyuda}">
                                     <TextBlock><Run Classes="sign" Text="⭰"/><Run Text="{t:T DisenoCancion.Ventana.PegarIzq}"/></TextBlock>
@@ -638,12 +639,12 @@
                                         Tag="HR" Click="AlignBox_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.PegarDerAyuda}">
                                     <TextBlock><Run Classes="sign" Text="⭲"/><Run Text="{t:T DisenoCancion.Ventana.PegarDer}"/></TextBlock>
                                 </Button>
-                            </StackPanel>
+                            </WrapPanel>
 
                             <TextBlock Classes="fieldLabel">
                                 <Run Text="{t:T DisenoCancion.Ventana.PosVAntes}"/><Run Classes="sign" Text="↕"/><Run Text="{t:T DisenoCancion.Ventana.PosVDespues}"/>
                             </TextBlock>
-                            <StackPanel Orientation="Horizontal">
+                            <WrapPanel>
                                 <Button Classes="place" Theme="{StaticResource DarkButton}"
                                         Tag="VT" Click="AlignBox_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.PegarArribaAyuda}">
                                     <TextBlock><Run Classes="sign" Text="⭱"/><Run Text="{t:T DisenoCancion.Ventana.PegarArriba}"/></TextBlock>
@@ -656,31 +657,36 @@
                                         Tag="VB" Click="AlignBox_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.PegarAbajoAyuda}">
                                     <TextBlock><Run Classes="sign" Text="⭳"/><Run Text="{t:T DisenoCancion.Ventana.PegarAbajo}"/></TextBlock>
                                 </Button>
-                            </StackPanel>
+                            </WrapPanel>
 
                             <Button Content="{t:T DisenoCancion.Ventana.CentrarTodo}" Theme="{StaticResource DarkButton}"
                                     Tag="CC" Click="AlignBox_Click" Margin="0,12,0,0" HorizontalAlignment="Left" Padding="12,6"
                                     ToolTip.Tip="{t:T DisenoCancion.Ventana.CentrarTodoAyuda}"/>
 
                             <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.Exactos}"/>
-                            <Grid ColumnDefinitions="Auto,4,Auto" RowDefinitions="Auto,6,Auto">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Classes="sideLabel" Text="{t:T DisenoCancion.Ventana.EjeX}" Width="34"/>
-                                    <controls:NumericField Name="BoxXField" Minimum="0" Maximum="1920" Step="1"/>
-                                </StackPanel>
-                                <StackPanel Grid.Column="2" Orientation="Horizontal">
-                                    <TextBlock Classes="sideLabel" Text="{t:T DisenoCancion.Ventana.EjeY}" Width="24"/>
-                                    <controls:NumericField Name="BoxYField" Minimum="0" Maximum="1080" Step="1"/>
-                                </StackPanel>
-                                <StackPanel Grid.Row="2" Orientation="Horizontal">
-                                    <TextBlock Classes="sideLabel" Text="{t:T DisenoSermon.Ancho}" Width="34"/>
-                                    <controls:NumericField Name="BoxWField" Minimum="100" Maximum="1920" Step="1"/>
-                                </StackPanel>
-                                <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal">
-                                    <TextBlock Classes="sideLabel" Text="{t:T DisenoSermon.Alto}" Width="24"/>
-                                    <controls:NumericField Name="BoxHField" Minimum="60" Maximum="1080" Step="1"/>
-                                </StackPanel>
-                            </Grid>
+                            <!-- Con palabras largas (otro idioma) el segundo campo baja de renglón -->
+                            <StackPanel Spacing="6">
+                                <WrapPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,4,0">
+                                        <TextBlock Classes="sideLabel" Text="{t:T DisenoCancion.Ventana.EjeX}" MinWidth="34"/>
+                                        <controls:NumericField Name="BoxXField" Minimum="0" Maximum="1920" Step="1"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Classes="sideLabel" Text="{t:T DisenoCancion.Ventana.EjeY}" MinWidth="24"/>
+                                        <controls:NumericField Name="BoxYField" Minimum="0" Maximum="1080" Step="1"/>
+                                    </StackPanel>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,4,0">
+                                        <TextBlock Classes="sideLabel" Text="{t:T DisenoSermon.Ancho}" MinWidth="34"/>
+                                        <controls:NumericField Name="BoxWField" Minimum="100" Maximum="1920" Step="1"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Classes="sideLabel" Text="{t:T DisenoSermon.Alto}" MinWidth="24"/>
+                                        <controls:NumericField Name="BoxHField" Minimum="60" Maximum="1080" Step="1"/>
+                                    </StackPanel>
+                                </WrapPanel>
+                            </StackPanel>
                         </StackPanel>
                         </ScrollViewer>
                     </Grid>

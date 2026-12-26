@@ -107,3 +107,7 @@ Nombres que aparecen dentro de otras frases. Las partes 2 a 4 (`Desktop`) usan e
 | Bajar los elegidos | Baixar os escolhidos | Download the selected | Scarica quelli scelti |
 | Buscar en internet | Procurar na internet | Search online | Cerca su internet |
 | Dividir (versículos largos) | Dividir | Split | Dividi |
+| Guardar tema | Salvar tema | Save theme | Salva tema |
+| Usar este escenario | Usar este palco | Use this stage | Usa questo palco |
+| Volver a los estilos listos | Voltar aos estilos prontos | Restore built-in styles | Ripristina gli stili pronti |
+| Usar en Biblia / Usar en canciones | Usar na Bíblia / Usar nas músicas | Use for Bible / Use for songs | Usa nella Bibbia / Usa nei canti |

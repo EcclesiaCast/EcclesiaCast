@@ -54,7 +54,7 @@
                 <ComboBox Name="CategoryBox" IsEditable="True"/>
 
                 <TextBlock Classes="label" Text="{t:T Medios.Inspector.Fecha}"/>
-                <StackPanel Orientation="Horizontal">
+                <WrapPanel>
                     <!-- Un selector de fecha: se elige en el calendario, no se escribe -->
                     <CalendarDatePicker Name="EventDatePicker" Width="132" FontSize="13" MinHeight="0"
                                         FirstDayOfWeek="Monday" SelectedDateFormat="Custom"
@@ -71,12 +71,18 @@
                                            ToolTip.Tip="{t:T Medios.Inspector.DiasAyuda}"/>
                     <TextBlock Text="{t:T Medios.Inspector.DiasMas}" FontSize="11" Margin="6,0,0,0" VerticalAlignment="Center"
                                Foreground="{StaticResource MutedBrush}"/>
-                </StackPanel>
+                </WrapPanel>
                 <TextBlock Name="EventDateNote" FontSize="10.5" Foreground="{StaticResource FaintBrush}"
                            TextWrapping="Wrap" Margin="0,4,0,0"/>
 
                 <TextBlock Classes="label" Text="{t:T Medios.Inspector.Comportamiento}"/>
                 <ComboBox Name="BehaviorBox">
+                    <ComboBox.Styles>
+                        <!-- Con palabras largas (otro idioma) pasa a dos renglones -->
+                        <Style Selector="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </ComboBox.Styles>
                     <ComboBoxItem Content="{t:T Medios.Inspector.Fondo}"/>
                     <ComboBoxItem Content="{t:T Medios.Inspector.PrimerPlano}"/>
                 </ComboBox>
@@ -249,7 +255,7 @@
                 <StackPanel Name="TrimOptions">
                     <TextBlock Classes="label" Text="{t:T Medios.Inspector.Recorte}"/>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{t:T Medios.Inspector.Desde}" FontSize="11" Width="44" VerticalAlignment="Center"
+                        <TextBlock Text="{t:T Medios.Inspector.Desde}" FontSize="11" MinWidth="44" VerticalAlignment="Center"
                                    Foreground="{StaticResource MutedBrush}"/>
                         <controls:NumericField x:Name="TrimStartField" Minimum="0" Maximum="36000" Step="1" Decimals="1"
                                                ToolTip.Tip="{t:T Medios.Inspector.DesdeAyuda}"/>

@@ -8774,7 +8774,7 @@ Clique: usar só esta · Ctrl+clique: adicioná-la como segunda versão</value>
     <value>Exclui o estilo escolhido. As tarjas que o usavam passam para o primeiro da lista.</value>
   </data>
   <data name="Placas.Disenador.VolverAyuda" xml:space="preserve">
-    <value>Volta a adicionar os estilos que vêm com o programa (Clássica, Moderna, Noticiário…) que foram excluídos</value>
+    <value>Volta a adicionar os estilos que vêm com o programa (Clásica, Moderna, Noticias…) que foram excluídos</value>
   </data>
   <data name="Placas.Disenador.Volver" xml:space="preserve">
     <value> Voltar aos estilos prontos</value>
@@ -9251,7 +9251,7 @@ Clique: usar só esta · Ctrl+clique: adicioná-la como segunda versão</value>
     <value>Degradê escuro a partir da borda, atrás da placa</value>
   </data>
   <data name="Transmision.Editor.DegradeExtraAyuda" xml:space="preserve">
-    <value>O mesmo degradê de «Clássica», somado a qualquer placa. Usa a cor e a opacidade da placa.</value>
+    <value>O mesmo degradê de «Clásica», somado a qualquer placa. Usa a cor e a opacidade da placa.</value>
   </data>
   <data name="Transmision.Editor.IntensidadAyuda" xml:space="preserve">
     <value>O quanto o degradê fica escuro a partir da borda. 100 % é como a placa o desenha; menos, mais suave.</value>

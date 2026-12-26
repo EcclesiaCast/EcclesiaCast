@@ -2,44 +2,20 @@
 # (LooseTextTests). This list only goes down: a new text goes to
 # src/EcclesiaCast.Presentation/Strings/Textos.resx. After taking texts out,
 # run the tests with ECCLESIACAST_REGENERAR_TEXTOS=1 to write it again.
-# Total: 1014 lines in 59 files.
-1	src/EcclesiaCast.Desktop/App.axaml.cs
-10	src/EcclesiaCast.Desktop/Composition.cs
+# Total: 430 lines in 35 files.
 3	src/EcclesiaCast.Desktop/Controls/HighlightTab.axaml
 90	src/EcclesiaCast.Desktop/Controls/MainMenu.axaml
 21	src/EcclesiaCast.Desktop/Controls/MediaBar.axaml
 33	src/EcclesiaCast.Desktop/Controls/MusicTab.axaml
 6	src/EcclesiaCast.Desktop/Controls/NotesTab.axaml
-3	src/EcclesiaCast.Desktop/Controls/NumericField.axaml
 10	src/EcclesiaCast.Desktop/Controls/OverlayTab.axaml
 36	src/EcclesiaCast.Desktop/Controls/PlatesTab.axaml
 5	src/EcclesiaCast.Desktop/Controls/QuickTextTab.axaml
-1	src/EcclesiaCast.Desktop/Controls/SlideView.NamePlate.cs
-1	src/EcclesiaCast.Desktop/Controls/SlideView.axaml
-3	src/EcclesiaCast.Desktop/Controls/SlideView.axaml.cs
-3	src/EcclesiaCast.Desktop/Controls/StageBoxView.cs
 29	src/EcclesiaCast.Desktop/Controls/TimesTab.axaml
 3	src/EcclesiaCast.Desktop/Controls/TutorialPicture.cs
-1	src/EcclesiaCast.Desktop/Controls/VlcVideoSurface.cs
 3	src/EcclesiaCast.Desktop/Controls/WelcomeTourOverlay.axaml
-1	src/EcclesiaCast.Desktop/Platform/AvaloniaFontCatalog.cs
-2	src/EcclesiaCast.Desktop/Services/NotOnMacYet.cs
-3	src/EcclesiaCast.Desktop/Services/VideoReport.cs
-1	src/EcclesiaCast.Desktop/Styles/EcclesiaCastTheme.axaml.cs
-80	src/EcclesiaCast.Desktop/Views/BroadcastStyleWindow.axaml
-1	src/EcclesiaCast.Desktop/Views/BroadcastWindow.axaml
-2	src/EcclesiaCast.Desktop/Views/FullScreenWindow.cs
-53	src/EcclesiaCast.Desktop/Views/LogoManagerWindow.axaml
 124	src/EcclesiaCast.Desktop/Views/MainWindow.axaml
 1	src/EcclesiaCast.Desktop/Views/MainWindow.axaml.cs
-67	src/EcclesiaCast.Desktop/Views/MediaInspectorWindow.axaml
-67	src/EcclesiaCast.Desktop/Views/NamePlateDesignerWindow.axaml
-1	src/EcclesiaCast.Desktop/Views/OutputWindow.cs
-13	src/EcclesiaCast.Desktop/Views/RemoteControlWindow.axaml
-81	src/EcclesiaCast.Desktop/Views/SongDesignerWindow.axaml
-37	src/EcclesiaCast.Desktop/Views/StageDesignerWindow.axaml
-1	src/EcclesiaCast.Desktop/Views/StageWindow.cs
-151	src/EcclesiaCast.Desktop/Views/ThemeManagerWindow.axaml
 15	src/EcclesiaCast.Presentation/Platform/KeyNames.cs
 1	src/EcclesiaCast.Presentation/Platform/PlatformServices.cs
 12	src/EcclesiaCast.Presentation/Platform/SystemTexts.cs

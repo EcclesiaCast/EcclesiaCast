@@ -2333,7 +2333,7 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>Make the top bar smaller</value>
   </data>
   <data name="Menu.Ver.BarraArribaAyuda" xml:space="preserve">
-    <value>Black, Clear, Logo, Themes, Stage, the output and “Go live” get smaller, in a slim bar. Everything can still be clicked.</value>
+    <value>Black, Clear, Logo, Themes, Stage, the output and «Go live» get smaller, in a slim bar. Everything can still be clicked.</value>
   </data>
   <data name="Salida.Divisor.Cajas" xml:space="preserve">
     <value>Drag to change the height of the boxes</value>
@@ -4371,7 +4371,7 @@ Click ⟳ to open it again.</value>
     <value>Design saved</value>
   </data>
   <data name="DisenoCancion.Disenos.Quedo" xml:space="preserve">
-    <value>It was saved as “{0}”. You will find it in “My designs”.</value>
+    <value>It was saved as “{0}”. You will find it in «My designs».</value>
   </data>
   <data name="DisenoCancion.Disenos.Mis" xml:space="preserve">
     <value>My designs</value>
@@ -4542,10 +4542,10 @@ Click ⟳ to open it again.</value>
     <value>I don't recognize the book “{0}”.</value>
   </data>
   <data name="Biblia.Estado.SegiEscribiendo" xml:space="preserve">
-    <value>Keep typing: “john 3 16” or “john 3:16”.</value>
+    <value>Keep typing: «john 3 16» or «john 3:16».</value>
   </data>
   <data name="Biblia.Estado.EscribiCapitulo" xml:space="preserve">
-    <value>{0}: type the chapter (“{1} 3”) or pick it below.</value>
+    <value>{0}: type the chapter («{1} 3») or pick it below.</value>
   </data>
   <data name="Biblia.Estado.BuscaEnTodo" xml:space="preserve">
     <value>Ctrl+K searches everything.</value>
@@ -4557,7 +4557,7 @@ Click ⟳ to open it again.</value>
     <value>{0} books · Enter opens {1}.</value>
   </data>
   <data name="Biblia.Estado.Ayuda" xml:space="preserve">
-    <value>Book, chapter and verse: “john 3 16”, “ps 23”. With ? in front it searches the text (?peace). Ctrl+K searches everything.</value>
+    <value>Book, chapter and verse: «john 3 16», «ps 23». With ? in front it searches the text (?peace). Ctrl+K searches everything.</value>
   </data>
   <data name="Biblia.Estado.TresLetras" xml:space="preserve">
     <value>Type at least 3 letters after the ? to search the text.</value>
@@ -4592,7 +4592,7 @@ Click ⟳ to open it again.</value>
   <data name="Biblia.Importar.HayEjemplo" xml:space="preserve">
     <value>
 
-In “Bibles → How to prepare a Bible for importing…” there's an example of each format.</value>
+In «Bibles → How to prepare a Bible for importing…» there's an example of each format.</value>
   </data>
   <data name="Biblia.Importar.Titulo" xml:space="preserve">
     <value>Import Bible</value>
@@ -4655,10 +4655,10 @@ In “Bibles → How to prepare a Bible for importing…” there's an example o
     <value>When you project a verse after something else, “{0}” comes in as the background on its own. Click to change or remove it.</value>
   </data>
   <data name="FondoBiblia.AyudaSinFondo" xml:space="preserve">
-    <value>The Bible has no background of its own: whatever is on stays. Click to choose one from the library or use the one on screen (also: with the Bible tab open, right-click an image or video in Media → “Use as Bible background”).</value>
+    <value>The Bible has no background of its own: whatever is on stays. Click to choose one from the library or use the one on screen (also: with the Bible tab open, right-click an image or video in Media → «Use as Bible background»).</value>
   </data>
   <data name="FondoBiblia.MoveloOtra" xml:space="preserve">
-    <value>To use it as a background: move it to another tab (right-click → “Move to tab…”)</value>
+    <value>To use it as a background: move it to another tab (right-click → «Move to tab…»)</value>
   </data>
   <data name="FondoBiblia.PestanaEsPresentacion" xml:space="preserve">
     <value>The “{0}” tab is a presentation: its pages go on top of everything.
@@ -4666,14 +4666,14 @@ In “Bibles → How to prepare a Bible for importing…” there's an example o
 {1}.</value>
   </data>
   <data name="FondoBiblia.PestanaPrimerPlano" xml:space="preserve">
-    <value>The “{0}” tab is set to “Everything in the foreground”, that is, on top of everything.
+    <value>The “{0}” tab is set to «Everything in the foreground», that is, on top of everything.
 
-{1}, or change the tab (right-click its name → “Configure…”).</value>
+{1}, or change the tab (right-click its name → «Configure…»).</value>
   </data>
   <data name="FondoBiblia.ElementoPrimerPlano" xml:space="preserve">
-    <value>In its Properties it's set to “foreground”, that is, on top of everything.
+    <value>In its Properties it's set to «foreground», that is, on top of everything.
 
-To use it as a background: right-click → “Properties” and change it to “Background”.</value>
+To use it as a background: right-click → «Properties» and change it to «Background».</value>
   </data>
   <data name="FondoBiblia.NoSePuedeEstado" xml:space="preserve">
     <value>“{0}” can't be used as a background: it goes on top of everything and would cover {1}.</value>
@@ -4707,7 +4707,7 @@ Folders with {3} next to their name go on top of everything: that way you can sp
     <value>The Bible no longer has a background of its own.</value>
   </data>
   <data name="BajarBiblias.NoHayPaquete" xml:space="preserve">
-    <value>There are no Bibles to download yet. If you have a package (.ecbiblias), use “Import Bible package…”.</value>
+    <value>There are no Bibles to download yet. If you have a package (.ecbiblias), use «Import Bible package…».</value>
   </data>
   <data name="BajarBiblias.Buscando" xml:space="preserve">
     <value>Looking for Bibles to download…</value>
@@ -4770,10 +4770,10 @@ Folders with {3} next to their name go on top of everything: that way you can sp
     <value>Couldn't save the Bible package.</value>
   </data>
   <data name="PaqueteBiblias.GuardadoUna" xml:space="preserve">
-    <value>Package saved with 1 Bible. Open it with “Import Bible package” in the Bibles menu.</value>
+    <value>Package saved with 1 Bible. Open it with «Import Bible package» in the Bibles menu.</value>
   </data>
   <data name="PaqueteBiblias.GuardadoVarias" xml:space="preserve">
-    <value>Package saved with {0} Bibles. Open it with “Import Bible package” in the Bibles menu.</value>
+    <value>Package saved with {0} Bibles. Open it with «Import Bible package» in the Bibles menu.</value>
   </data>
   <data name="PaqueteBiblias.ImportarTitulo" xml:space="preserve">
     <value>Import Bible package</value>
@@ -5258,7 +5258,7 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>The name plate can have an image (PNG, JPG, GIF…) or a short video (MP4, WEBM…).</value>
   </data>
   <data name="Placas.Estado.Llevara" xml:space="preserve">
-    <value>The name plate will have “{0}”. Click “Show” to see it.</value>
+    <value>The name plate will have “{0}”. Click «Show» to see it.</value>
   </data>
   <data name="Placas.Estado.PreparandoGif" xml:space="preserve">
     <value>Preparing the GIF “{0}” for the name plate…</value>
@@ -5267,7 +5267,7 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>Couldn't convert the GIF “{0}”: the name plate shows it still, as an image.</value>
   </data>
   <data name="Placas.Estado.GifEnMovimiento" xml:space="preserve">
-    <value>The name plate will have the GIF “{0}”, animated. Click “Show” to see it.</value>
+    <value>The name plate will have the GIF “{0}”, animated. Click «Show» to see it.</value>
   </data>
   <data name="Placas.Estado.ElegirImagen" xml:space="preserve">
     <value>Image or video for the name plate</value>
@@ -5288,7 +5288,7 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>{0}: {1}. It goes away on its own in {2} seconds.</value>
   </data>
   <data name="Placas.Estado.Quitar" xml:space="preserve">
-    <value>{0}: {1}. “Remove” takes it off.</value>
+    <value>{0}: {1}. «Remove» takes it off.</value>
   </data>
   <data name="Placas.Estado.Retirada" xml:space="preserve">
     <value>Name plate removed.</value>
@@ -5357,10 +5357,10 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>First choose a Bible version.</value>
   </data>
   <data name="Playlist.EscribiCita" xml:space="preserve">
-    <value>Type a reference, for example “john 8 5 to 10”.</value>
+    <value>Type a reference, for example «john 8 5 to 10».</value>
   </data>
   <data name="Playlist.CitaNoSeEntiende" xml:space="preserve">
-    <value>That reference isn't clear. Try “john 8 5 to 10” or “ps 23”.</value>
+    <value>That reference isn't clear. Try «john 8 5 to 10» or «ps 23».</value>
   </data>
   <data name="Playlist.CitaNoExiste" xml:space="preserve">
     <value>{0} — doesn't exist in this version.</value>
@@ -5399,7 +5399,7 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>The media "{0}" is no longer in the library.</value>
   </data>
   <data name="Playlist.YaNoEsPresentacion" xml:space="preserve">
-    <value>“{0}” is no longer a presentation. To use it again: right-click its tab → “Use as presentation and open it”.</value>
+    <value>“{0}” is no longer a presentation. To use it again: right-click its tab → «Use as presentation and open it».</value>
   </data>
   <data name="Playlist.PresentacionSinPaginas" xml:space="preserve">
     <value>The presentation "{0}" has no pages left in the library.</value>
@@ -5507,7 +5507,7 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>“{0}” will use the background “{1}” whenever you project it.</value>
   </data>
   <data name="Canciones.Orden.Trabado" xml:space="preserve">
-    <value>🔒 The slide order is locked. To move them, click “🔒 Order locked” above the slides.</value>
+    <value>🔒 The slide order is locked. To move them, click «🔒 Order locked» above the slides.</value>
   </data>
   <data name="Canciones.Deshacer.Ayuda" xml:space="preserve">
     <value>Undo the last change to the song (Ctrl+Z)</value>
@@ -5543,7 +5543,7 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>↷ Redone: {0}.</value>
   </data>
   <data name="Canciones.Deshacer.TrabadoEstado" xml:space="preserve">
-    <value>🔒 With the order locked you can't undo or redo. Click “🔒 Order locked” to unlock it.</value>
+    <value>🔒 With the order locked you can't undo or redo. Click «🔒 Order locked» to unlock it.</value>
   </data>
   <data name="Canciones.Deshacer.GuardarAccion" xml:space="preserve">
     <value>Save the song “{0}” (undo/redo)</value>
@@ -5788,7 +5788,7 @@ To close it, double-click on it.</value>
     <value>Verses are no longer split by character count (saved in the Bible theme).</value>
   </data>
   <data name="Principal.CreaUnaCancion" xml:space="preserve">
-    <value>Create a song with “➕ Add”, or type a quick text and press Ctrl+Enter.</value>
+    <value>Create a song with «➕ Add», or type a quick text and press Ctrl+Enter.</value>
   </data>
   <data name="SeguirCancion.HayQueBajar" xml:space="preserve">
     <value>You need to download the speech recognizer just once ({0}). It stays on this PC; what it hears never leaves it.</value>
@@ -5883,16 +5883,16 @@ You can download it for free from Microsoft's site; Windows 11 usually has it in
     <value>Open image search</value>
   </data>
   <data name="Web.Imagenes.Ayuda" xml:space="preserve">
-    <value>Google Images in the web panel. Click an image to see it large and, on the large one, right-click → “Add to media” (goes to “{0}”).</value>
+    <value>Google Images in the web panel. Click an image to see it large and, on the large one, right-click → «Add to media» (goes to “{0}”).</value>
   </data>
   <data name="Web.Imagenes.SinTexto" xml:space="preserve">
     <value>Type what image you're looking for (for example: cross, dove, fire).</value>
   </data>
   <data name="Web.Imagenes.Buscando" xml:space="preserve">
-    <value>Searching for “{0}” on Google Images. Click an image to see it large and, on the large one, right-click → “Add to media” (goes to “{1}”).</value>
+    <value>Searching for “{0}” on Google Images. Click an image to see it large and, on the large one, right-click → «Add to media» (goes to “{1}”).</value>
   </data>
   <data name="Web.Imagenes.NoEncontre" xml:space="preserve">
-    <value>I didn't find an image to add. Click an image on Google to open it large on the right and try again (right-click it or “➕ Add the open one”).</value>
+    <value>I didn't find an image to add. Click an image on Google to open it large on the right and try again (right-click it or «➕ Add the open one»).</value>
   </data>
   <data name="Web.Imagenes.EsMiniatura" xml:space="preserve">
     <value>That's Google's thumbnail and would look blurry. Click the image to see it large on the right and right-click the large one.</value>
@@ -6077,7 +6077,7 @@ You can download it for free from Microsoft's site; Windows 11 usually has it in
     <value>No repeat: the music stops after the last audio file on the list.</value>
   </data>
   <data name="Musica.YouTube.SinTexto" xml:space="preserve">
-    <value>Type an artist, a song or, for example, “pad in D”.</value>
+    <value>Type an artist, a song or, for example, «pad in D».</value>
   </data>
   <data name="Musica.YouTube.EsLink" xml:space="preserve">
     <value>YouTube link: click ▶ to listen, ➕ to add it to the list or 💾 to save it.</value>
@@ -6164,7 +6164,7 @@ You can download it for free from Microsoft's site; Windows 11 usually has it in
     <value>The abbreviation is required.</value>
   </data>
   <data name="Transmision.Salida.CopiadaObs" xml:space="preserve">
-    <value>✓ Copied. Paste it into a new “Browser Source” in OBS.</value>
+    <value>✓ Copied. Paste it into a new «Browser Source» in OBS.</value>
   </data>
   <data name="Transmision.Salida.Copiada" xml:space="preserve">
     <value>✓ Copied.</value>
@@ -6181,7 +6181,7 @@ The phone PIN doesn't change.</value>
     <value>Stream background</value>
   </data>
   <data name="Transmision.Estilos.SinPreviaMac" xml:space="preserve">
-    <value>On the Mac there's no preview inside the program. “View in browser” opens this layer's page as OBS receives it: it shows what's on screen with the saved design, so changes appear there after “Save”.</value>
+    <value>On the Mac there's no preview inside the program. «View in browser» opens this layer's page as OBS receives it: it shows what's on screen with the saved design, so changes appear there after «Save».</value>
   </data>
   <data name="Transmision.Estilos.SinPreviaMacApagada" xml:space="preserve">
     <value>On the Mac there's no preview inside the program. To see this layer in the browser, turn on the stream with Stream → Output for OBS or vMix… and reopen this window.</value>
@@ -6208,7 +6208,7 @@ The phone PIN doesn't change.</value>
     <value>The program closed unexpectedly last time</value>
   </data>
   <data name="Comentarios.Texto.Cierre" xml:space="preserve">
-    <value>Sorry about that. If you tell us what you were doing, we can fix it. Tick “Attach the usage summary” so we can see the latest errors.</value>
+    <value>Sorry about that. If you tell us what you were doing, we can fix it. Tick «Attach the usage summary» so we can see the latest errors.</value>
   </data>
   <data name="Comentarios.Titulo.Enviar" xml:space="preserve">
     <value>Send feedback</value>
@@ -6217,13 +6217,13 @@ The phone PIN doesn't change.</value>
     <value>Tell us what worked well, what failed or what you missed. A person reads it, not a program.</value>
   </data>
   <data name="Comentarios.Estado.FaltaTexto" xml:space="preserve">
-    <value>Write what happened or what you want to tell us. If you don't want to send anything, click “Not now”.</value>
+    <value>Write what happened or what you want to tell us. If you don't want to send anything, click «Not now».</value>
   </data>
   <data name="Comentarios.Estado.Enviando" xml:space="preserve">
     <value>Sending…</value>
   </data>
   <data name="Comentarios.Estado.NoSeEnvio" xml:space="preserve">
-    <value>Couldn't send it. Is there internet? Try again, or click “Not now” to continue without sending.</value>
+    <value>Couldn't send it. Is there internet? Try again, or click «Not now» to continue without sending.</value>
   </data>
   <data name="Comentarios.Estado.Gracias" xml:space="preserve">
     <value>Thank you! We got your feedback.</value>
@@ -6328,7 +6328,7 @@ The phone PIN doesn't change.</value>
     <value>YouTube · {0}</value>
   </data>
   <data name="Medios.Inspector.SinFecha" xml:space="preserve">
-    <value>No date: it doesn't expire. With an event date, it moves to “Past events” on its own a few days later.</value>
+    <value>No date: it doesn't expire. With an event date, it moves to «Past events» on its own a few days later.</value>
   </data>
   <data name="Medios.Inspector.FechaPasada" xml:space="preserve">
     <value>That date already passed: on saving it moves to “{0}”.</value>
@@ -6373,7 +6373,7 @@ The phone PIN doesn't change.</value>
     <value>Use as background of “{0}”</value>
   </data>
   <data name="Medios.Menu.FondoDeCancionAyuda" xml:space="preserve">
-    <value>Every time you project that song, this background comes in on its own (it beats “random per song”).</value>
+    <value>Every time you project that song, this background comes in on its own (it beats «random per song»).</value>
   </data>
   <data name="Medios.Menu.FondoBiblia" xml:space="preserve">
     <value>Use as Bible background</value>
@@ -6508,7 +6508,7 @@ The phone PIN doesn't change.</value>
     <value>The first time, Windows may ask whether you allow EcclesiaCast to use the network: accept for private networks.</value>
   </data>
   <data name="Remoto.Ventana.PermisoMac" xml:space="preserve">
-    <value>The first time, the Mac may ask whether you allow EcclesiaCast to receive connections: click “Allow”.</value>
+    <value>The first time, the Mac may ask whether you allow EcclesiaCast to receive connections: click «Allow».</value>
   </data>
   <data name="Remoto.Ventana.PinNuevo" xml:space="preserve">
     <value>A new PIN is generated. Phones that were already connected will ask for the new PIN.
@@ -6612,10 +6612,10 @@ The OBS and vMix addresses aren't touched: they have their own PIN.</value>
     <value>I didn't find {0} on this computer.</value>
   </data>
   <data name="Canciones.Traer.OtraCarpetaPro" xml:space="preserve">
-    <value>If your songs are in another folder (an external drive, a copy from another machine), find it with “Choose folder…”. Either the whole ProPresenter folder or a single library full of .pro files works.</value>
+    <value>If your songs are in another folder (an external drive, a copy from another machine), find it with «Choose folder…». Either the whole ProPresenter folder or a single library full of .pro files works.</value>
   </data>
   <data name="Canciones.Traer.OtraCarpetaEasy" xml:space="preserve">
-    <value>If your songs are in another folder (a copy, another computer), find it with “Choose folder…”: the one with the Songs.db and SongWords.db files (in EasyWorship it's “Databases\\Data”).</value>
+    <value>If your songs are in another folder (a copy, another computer), find it with «Choose folder…»: the one with the Songs.db and SongWords.db files (in EasyWorship it's «Databases\\Data»).</value>
   </data>
   <data name="Canciones.Traer.Encontre" xml:space="preserve">
     <value>I found {0} song(s) in {1} library(ies) from {2}. Import them all?</value>
@@ -6640,9 +6640,9 @@ The OBS and vMix addresses aren't touched: they have their own PIN.</value>
   </data>
   <data name="Canciones.Traer.HolyricsPasos" xml:space="preserve">
     <value>Holyrics saves its songs encrypted, so they're brought in from a file that Holyrics itself saves:
-1. In Holyrics, go to Song → Export → “Batch export…”.
+1. In Holyrics, go to Song → Export → «Batch export…».
 2. Choose the songs (the → arrow moves them to the right), JSON type, and click Save.
-3. Down here, click “Open files…” and choose that file.
+3. Down here, click «Open files…» and choose that file.
 .json and .txt files of a single song also work (File → Save → Song).</value>
   </data>
   <data name="Canciones.Traer.HolyricsTitulo" xml:space="preserve">
@@ -6672,7 +6672,7 @@ The OBS and vMix addresses aren't touched: they have their own PIN.</value>
   <data name="Canciones.Traer.NubeAlgunas" xml:space="preserve">
     <value>{0} of those songs are on OneDrive and haven't downloaded to this computer yet. As they are, they can't be read.
 
-Open the folder in {1}, right-click it and choose “Always keep on this device”. Wait for it to finish downloading (the icon changes from a cloud ☁ to a green check ✓) and try again.</value>
+Open the folder in {1}, right-click it and choose «Always keep on this device». Wait for it to finish downloading (the icon changes from a cloud ☁ to a green check ✓) and try again.</value>
   </data>
   <data name="Canciones.Traer.ImportarTodas" xml:space="preserve">
     <value>{0} song(s) in {1} library(ies). Import them all?</value>
@@ -6704,7 +6704,7 @@ Open the folder in {1}, right-click it and choose “Always keep on this device�
   <data name="Canciones.Traer.NubeTodas" xml:space="preserve">
     <value>The {0} songs are on OneDrive and haven't downloaded to this computer yet.
 
-Open the folder in {1}, right-click it → “Always keep on this device”, wait for it to finish downloading and try again.</value>
+Open the folder in {1}, right-click it → «Always keep on this device», wait for it to finish downloading and try again.</value>
   </data>
   <data name="Canciones.Traer.TodasRepetidas" xml:space="preserve">
     <value>They were all already in your library and you skipped them.</value>
@@ -6758,7 +6758,7 @@ Open the folder in {1}, right-click it → “Always keep on this device”, wai
     <value>The notes you write in the Notes tab. The congregation never sees them.</value>
   </data>
   <data name="Escenario.Cuadro.Nombre" xml:space="preserve">
-    <value>The name of what's live: “Chorus”, “John 3:16”.</value>
+    <value>The name of what's live: «Chorus», «John 3:16».</value>
   </data>
   <data name="Escenario.Cuadro.TextoFijo" xml:space="preserve">
     <value>A text that doesn't change: a title or a reminder.</value>
@@ -6803,7 +6803,7 @@ Open the folder in {1}, right-click it → “Always keep on this device”, wai
     <value>Follows the main theme: if you change the main one, it changes here too. If you change something here, the song gets its own theme.</value>
   </data>
   <data name="Temas.Estado.TienePropio" xml:space="preserve">
-    <value>It has its own theme: changing the main theme doesn't affect it. To follow it again, “Back to the main theme”.</value>
+    <value>It has its own theme: changing the main theme doesn't affect it. To follow it again, «Back to the main theme».</value>
   </data>
   <data name="Temas.Estado.SigueA" xml:space="preserve">
     <value>Uses the “{0}” theme and follows its changes. If you change something here, the song gets its own theme.</value>
@@ -6844,7 +6844,7 @@ If you don't save it, the theme stays as it was.</value>
     <value>• {0} song(s) with another theme chosen will switch to this one.</value>
   </data>
   <data name="Temas.Aplicar.Disenadas" xml:space="preserve">
-    <value>• {0} song(s) have hand-designed slides (text, color or box changed in “Edit song (design)”).</value>
+    <value>• {0} song(s) have hand-designed slides (text, color or box changed in «Edit song (design)»).</value>
   </data>
   <data name="Temas.Aplicar.Pregunta" xml:space="preserve">
     <value>All songs will follow the main theme “{0}”, with what you have in the editor.
@@ -7173,7 +7173,7 @@ The video can still be projected over the internet: it stays in the library and 
     <value>There's no internet connection, or it dropped during the download.</value>
   </data>
   <data name="YouTube.Error.Cuenta" xml:space="preserve">
-    <value>YouTube requires an account for this video. Sign in with the church's account from the “▶ YouTube” button and try again.</value>
+    <value>YouTube requires an account for this video. Sign in with the church's account from the «▶ YouTube» button and try again.</value>
   </data>
   <data name="YouTube.Error.Privado" xml:space="preserve">
     <value>The video is private or isn't available for this account.</value>
@@ -7401,9 +7401,9 @@ The video can still be projected over the internet: it stays in the library and 
     <value>YouTube couldn't play the video</value>
   </data>
   <data name="YouTube.Reproductor.ExplicaBloqueado" xml:space="preserve">
-    <value>Its owner doesn't allow it to be shown inside other programs (usually because of copyright), so “from the internet” doesn't work.
+    <value>Its owner doesn't allow it to be shown inside other programs (usually because of copyright), so «from the internet» doesn't work.
 
-Download it and project the copy: right-click the video in Media → “Download for local use”.
+Download it and project the copy: right-click the video in Media → «Download for local use».
 
 Meanwhile, the screen stayed black.</value>
   </data>
@@ -7413,7 +7413,7 @@ Meanwhile, the screen stayed black.</value>
 Meanwhile, the screen stayed black.</value>
   </data>
   <data name="YouTube.Reproductor.ExplicaOtro" xml:space="preserve">
-    <value>YouTube rejected it (error {0}). Try downloading it: right-click the video in Media → “Download for local use”.
+    <value>YouTube rejected it (error {0}). Try downloading it: right-click the video in Media → «Download for local use».
 
 Meanwhile, the screen stayed black.</value>
   </data>
@@ -7913,7 +7913,7 @@ Click: use only this one · Ctrl+click: add it as the second version</value>
     <value>The program listens to the microphone or line input and suggests or moves through the slides of the open song. It is in testing: it works better with slow songs and clear voices. What it hears isn't recorded and never leaves this computer.</value>
   </data>
   <data name="Ajustes.Seguir.Abrir" xml:space="preserve">
-    <value>Open “Follow the song”…</value>
+    <value>Open «Follow the song»…</value>
   </data>
   <data name="Ajustes.Seguir.AbrirAyuda" xml:space="preserve">
     <value>There you choose where it listens from, what it does with what it hears, and turn it on and off</value>
@@ -8774,7 +8774,7 @@ Click: use only this one · Ctrl+click: add it as the second version</value>
     <value>Deletes the chosen style. The plates that used it move to the first in the list.</value>
   </data>
   <data name="Placas.Disenador.VolverAyuda" xml:space="preserve">
-    <value>Adds back the styles that come with the program (Classic, Modern, News…) that were deleted</value>
+    <value>Adds back the styles that come with the program (Clásica, Moderna, Noticias…) that were deleted</value>
   </data>
   <data name="Placas.Disenador.Volver" xml:space="preserve">
     <value> Restore built-in styles</value>
@@ -9251,7 +9251,7 @@ Click: use only this one · Ctrl+click: add it as the second version</value>
     <value>Dark gradient from the edge, behind the plate</value>
   </data>
   <data name="Transmision.Editor.DegradeExtraAyuda" xml:space="preserve">
-    <value>The same gradient as «Classic», added to any plate. It uses the plate's color and opacity.</value>
+    <value>The same gradient as «Clásica», added to any plate. It uses the plate's color and opacity.</value>
   </data>
   <data name="Transmision.Editor.IntensidadAyuda" xml:space="preserve">
     <value>How dark the gradient is from the edge. 100 % is how the plate draws it; less, softer.</value>
