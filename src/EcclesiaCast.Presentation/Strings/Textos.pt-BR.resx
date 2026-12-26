@@ -7115,7 +7115,7 @@ Isso não pode ser desfeito.</value>
     <value>👁  SEM TEXTO NA TELA</value>
   </data>
   <data name="Escenario.Muestra.Coro" xml:space="preserve">
-    <value>Refrão</value>
+    <value>Coro</value>
   </data>
   <data name="Escenario.Muestra.Notas" xml:space="preserve">
     <value>Os pontos da mensagem:
@@ -7323,7 +7323,7 @@ Mesmo assim, o vídeo pode ser projetado pela internet: ele fica na biblioteca e
     <value>Colocar um fundo</value>
   </data>
   <data name="Cuenta.AlTerminar.Anuncio" xml:space="preserve">
-    <value>Colocar um anúncio</value>
+    <value>Colocar um aviso</value>
   </data>
   <data name="Cuenta.AlTerminar.Logo" xml:space="preserve">
     <value>Colocar o logo</value>

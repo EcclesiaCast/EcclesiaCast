@@ -7124,7 +7124,7 @@ This can't be undone.</value>
 3. The response</value>
   </data>
   <data name="Escenario.Muestra.Aviso" xml:space="preserve">
-    <value>Lower notice</value>
+    <value>Ticker</value>
   </data>
   <data name="Escenario.Muestra.TextoFijo" xml:space="preserve">
     <value>Fixed text</value>
@@ -7362,7 +7362,7 @@ The video can still be projected over the internet: it stays in the library and 
     <value>Fixed text</value>
   </data>
   <data name="Escenario.Tipo.Aviso" xml:space="preserve">
-    <value>Lower notice</value>
+    <value>Ticker</value>
   </data>
   <data name="Escenario.Tipo.Espejo" xml:space="preserve">
     <value>Same as the main screen</value>
