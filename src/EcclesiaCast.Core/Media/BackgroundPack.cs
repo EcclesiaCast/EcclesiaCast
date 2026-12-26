@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.IO.Compression;
 
 namespace EcclesiaCast.Core.Media;
@@ -35,7 +36,7 @@ public static class BackgroundPack
         using var zip = ZipFile.OpenRead(zipPath);
         var wanted = zip.Entries.Where(e => e.Name.Length > 0 && IsBackground(e.Name)).ToList();
         if (wanted.Sum(e => e.Length) > MaxUnpackedBytes)
-            throw new InvalidDataException("El paquete es demasiado grande.");
+            throw new InvalidDataException(Say.T("El paquete es demasiado grande."));
 
         Directory.CreateDirectory(destination);
         var written = new List<string>();

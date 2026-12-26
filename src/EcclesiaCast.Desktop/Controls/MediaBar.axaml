@@ -271,7 +271,7 @@
                                         </MultiBinding>
                                     </Path.IsVisible>
                                 </Path>
-                                <TextBlock Classes="tabname" Text="{Binding}" FontSize="12" FontWeight="SemiBold"
+                                <TextBlock Classes="tabname" Text="{Binding Converter={x:Static conv:FactoryNameConverter.MediaTab}}" FontSize="12" FontWeight="SemiBold"
                                            TextTrimming="CharacterEllipsis"/>
                             </DockPanel>
                         </Border>

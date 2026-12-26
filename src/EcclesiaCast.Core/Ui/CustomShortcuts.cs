@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Text.Json;
 using EcclesiaCast.Core.Abstractions;
 
@@ -42,7 +43,7 @@ public readonly record struct ShortcutGesture(bool Ctrl, bool Shift, string Key)
 /// <summary>Which keys can be given, and why the others cannot.</summary>
 public static class ShortcutRules
 {
-    private const string WhatIsAllowed = "Usá F5 a F12, o Ctrl con una letra o un número (también con Shift).";
+    private static string WhatIsAllowed => Say.T("Usá F5 a F12, o Ctrl con una letra o un número (también con Shift).");
 
     /// <summary>
     /// Null when the key can be given to an action; otherwise, in words for
@@ -54,38 +55,38 @@ public static class ShortcutRules
         key = (key ?? string.Empty).Trim().ToUpperInvariant();
 
         if (alt)
-            return "Alt abre los menús del programa. " + WhatIsAllowed;
+            return Say.T("Alt abre los menús del programa. ") + WhatIsAllowed;
 
         switch (key)
         {
-            case "F1": return "F1 ya es Black (pantalla negra). " + WhatIsAllowed;
-            case "F2": return "F2 ya es Clear (sacar la letra). " + WhatIsAllowed;
-            case "F3": return "F3 ya es Logo. " + WhatIsAllowed;
-            case "F4": return "F4 ya es Sin fondo. " + WhatIsAllowed;
-            case "F10": return "F10 abre el menú en Windows. " + WhatIsAllowed;
+            case "F1": return Say.T("F1 ya es Black (pantalla negra). ") + WhatIsAllowed;
+            case "F2": return Say.T("F2 ya es Clear (sacar la letra). ") + WhatIsAllowed;
+            case "F3": return Say.T("F3 ya es Logo. ") + WhatIsAllowed;
+            case "F4": return Say.T("F4 ya es Sin fondo. ") + WhatIsAllowed;
+            case "F10": return Say.T("F10 abre el menú en Windows. ") + WhatIsAllowed;
         }
 
         if (IsFunctionKey(key, out var number))
             return number is >= 5 and <= 12 ? null : WhatIsAllowed;
 
         if (!IsLetterOrDigit(key))
-            return "Esa tecla ya la usa el programa o Windows. " + WhatIsAllowed;
+            return Say.T("Esa tecla ya la usa el programa o Windows. ") + WhatIsAllowed;
 
         if (!ctrl)
-            return "Una letra o un número solos sirven para escribir: sumale Ctrl. " + WhatIsAllowed;
+            return Say.T("Una letra o un número solos sirven para escribir: sumale Ctrl. ") + WhatIsAllowed;
 
         if (shift)
-            return key == "Z" ? "Ctrl+Shift+Z rehace lo escrito en las cajas de texto. " + WhatIsAllowed : null;
+            return key == "Z" ? Say.T("Ctrl+Shift+Z rehace lo escrito en las cajas de texto. ") + WhatIsAllowed : null;
 
         return key switch
         {
-            "K" or "F" => $"Ctrl+{key} ya es «Buscar en todo». " + WhatIsAllowed,
-            "Z" => "Ctrl+Z ya es Deshacer. " + WhatIsAllowed,
-            "Y" => "Ctrl+Y ya es Rehacer. " + WhatIsAllowed,
-            "A" => "Ctrl+A ya elige todo (los medios, o el texto de una caja). " + WhatIsAllowed,
-            "C" => "Ctrl+C ya es Copiar. " + WhatIsAllowed,
-            "V" => "Ctrl+V ya es Pegar. " + WhatIsAllowed,
-            "X" => "Ctrl+X ya es Cortar. " + WhatIsAllowed,
+            "K" or "F" => Say.F("Ctrl+{0} ya es «Buscar en todo». ", key) + WhatIsAllowed,
+            "Z" => Say.T("Ctrl+Z ya es Deshacer. ") + WhatIsAllowed,
+            "Y" => Say.T("Ctrl+Y ya es Rehacer. ") + WhatIsAllowed,
+            "A" => Say.T("Ctrl+A ya elige todo (los medios, o el texto de una caja). ") + WhatIsAllowed,
+            "C" => Say.T("Ctrl+C ya es Copiar. ") + WhatIsAllowed,
+            "V" => Say.T("Ctrl+V ya es Pegar. ") + WhatIsAllowed,
+            "X" => Say.T("Ctrl+X ya es Cortar. ") + WhatIsAllowed,
             _ => null,
         };
     }
@@ -124,27 +125,27 @@ public static class ShortcutCatalog
     /// <summary>Followed by the layout's name: «stage.layout:Cantantes».</summary>
     public const string StageLayoutPrefix = "stage.layout:";
 
-    private const string StageGroup = "Escenario";
-    private const string TimesGroup = "Tiempos";
-    private const string CountdownGroup = "Cuenta regresiva";
+    private static string StageGroup => Say.T("Escenario");
+    private static string TimesGroup => Say.T("Tiempos");
+    private static string CountdownGroup => Say.T("Cuenta regresiva");
 
-    public static IReadOnlyList<ShortcutAction> Fixed { get; } =
+    public static IReadOnlyList<ShortcutAction> Fixed =>
     [
-        new(StageToggle, "Prender o apagar la pantalla del escenario", StageGroup),
-        new(StopwatchToggle, "Cronómetro: arrancar o pausar", TimesGroup),
-        new(StopwatchReset, "Cronómetro: volver a cero", TimesGroup),
-        new(SectionToggle, "Temporizador de la sección: arrancar o pausar", TimesGroup),
-        new(SectionNext, "Temporizador: pasar a la sección siguiente", TimesGroup),
-        new(SectionAddMinute, "Temporizador: sumar un minuto", TimesGroup),
-        new(SectionTakeMinute, "Temporizador: restar un minuto", TimesGroup),
-        new(CountdownPause, "Pausar o seguir", CountdownGroup),
-        new(CountdownAdd30, "Sumar 30 segundos", CountdownGroup),
-        new(CountdownAdd60, "Sumar 1 minuto", CountdownGroup),
-        new(CountdownStop, "Detener", CountdownGroup),
+        new(StageToggle, Say.T("Prender o apagar la pantalla del escenario"), StageGroup),
+        new(StopwatchToggle, Say.T("Cronómetro: arrancar o pausar"), TimesGroup),
+        new(StopwatchReset, Say.T("Cronómetro: volver a cero"), TimesGroup),
+        new(SectionToggle, Say.T("Temporizador de la sección: arrancar o pausar"), TimesGroup),
+        new(SectionNext, Say.T("Temporizador: pasar a la sección siguiente"), TimesGroup),
+        new(SectionAddMinute, Say.T("Temporizador: sumar un minuto"), TimesGroup),
+        new(SectionTakeMinute, Say.T("Temporizador: restar un minuto"), TimesGroup),
+        new(CountdownPause, Say.T("Pausar o seguir"), CountdownGroup),
+        new(CountdownAdd30, Say.T("Sumar 30 segundos"), CountdownGroup),
+        new(CountdownAdd60, Say.T("Sumar 1 minuto"), CountdownGroup),
+        new(CountdownStop, Say.T("Detener"), CountdownGroup),
     ];
 
     public static ShortcutAction ForStageLayout(string layoutName) =>
-        new(StageLayoutPrefix + layoutName, $"Poner el escenario «{layoutName}»", StageGroup);
+        new(StageLayoutPrefix + layoutName, Say.F("Poner el escenario «{0}»", layoutName), StageGroup);
 
     /// <summary>The stage layouts first (one per layout), then the fixed ones.</summary>
     public static IReadOnlyList<ShortcutAction> All(IEnumerable<string> stageLayoutNames)
@@ -196,7 +197,7 @@ public sealed class ShortcutMap
             return reason;
 
         if (ActionFor(key) is { } owner && owner != actionId)
-            return $"{key} ya es el atajo de «{nameOf?.Invoke(owner) ?? owner}». Sacáselo primero o elegí otro.";
+            return Say.F("{0} ya es el atajo de «{1}». Sacáselo primero o elegí otro.", key, nameOf?.Invoke(owner) ?? owner);
 
         _byAction[actionId] = key;
         return null;

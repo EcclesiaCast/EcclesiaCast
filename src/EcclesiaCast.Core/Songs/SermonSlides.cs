@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Themes;
@@ -28,15 +29,15 @@ public enum SermonFormat
 /// </summary>
 public static class SermonSlides
 {
-    public static readonly IReadOnlyList<(SermonFormat Format, string Name)> Formats =
+    public static IReadOnlyList<(SermonFormat Format, string Name)> Formats =>
     [
-        (SermonFormat.Title, "Título"),
-        (SermonFormat.TitleAndText, "Título y texto"),
-        (SermonFormat.TitleAndPoints, "Título y puntos"),
-        (SermonFormat.TitlePointsAndText, "Título, puntos y texto"),
-        (SermonFormat.Verse, "Versículos de la Biblia…"),
-        (SermonFormat.QrAnnouncement, "Anuncio con QR…"),
-        (SermonFormat.Blank, "En blanco"),
+        (SermonFormat.Title, Say.T("Título")),
+        (SermonFormat.TitleAndText, Say.T("Título y texto")),
+        (SermonFormat.TitleAndPoints, Say.T("Título y puntos")),
+        (SermonFormat.TitlePointsAndText, Say.T("Título, puntos y texto")),
+        (SermonFormat.Verse, Say.T("Versículos de la Biblia…")),
+        (SermonFormat.QrAnnouncement, Say.T("Anuncio con QR…")),
+        (SermonFormat.Blank, Say.T("En blanco")),
     ];
 
     /// <summary>The label of the slides made as an announcement with a QR code.</summary>

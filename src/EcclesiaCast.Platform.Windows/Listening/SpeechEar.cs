@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.IO;
 using System.Text;
 using EcclesiaCast.Presentation.Platform;
@@ -22,7 +23,7 @@ public sealed class SpeechEar : IDisposable
     private const string ModelFile = "ggml-large-v3-turbo-q5_0.bin";
 
     /// <summary>About how much is downloaded, for the operator to know before starting.</summary>
-    public const string ModelSizeText = "unos 550 MB";
+    public static string ModelSizeText => Say.T("unos 550 MB");
 
     /// <summary>More pieces of words than this in a few seconds is the recogniser looping, not singing.</summary>
     private const int MaxTokens = 64;

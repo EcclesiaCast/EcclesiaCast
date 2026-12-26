@@ -1,3 +1,5 @@
+using EcclesiaCast.Core.Localization;
+
 namespace EcclesiaCast.Core.Updates;
 
 /// <summary>The stages <see cref="UpdateInstaller.PrepareAsync"/> goes through, in order.</summary>
@@ -88,7 +90,7 @@ public sealed class UpdateInstaller(
             // goes wrong, so the update does not go ahead.
             TryDelete(path);
             throw new UpdateException(UpdateFailure.Backup,
-                "No se pudo hacer la copia de seguridad de la biblioteca; no se instaló nada.", ex);
+                Say.T("No se pudo hacer la copia de seguridad de la biblioteca; no se instaló nada."), ex);
         }
 
         return path;
@@ -123,10 +125,10 @@ public sealed class UpdateInstaller(
         if (!SignaturePolicy.Accepts(installed, candidate))
         {
             throw UpdateException.NotValid(
-                $"La firma no coincide: el programa instalado está firmado por «{installed.Signer}» "
+                Say.F("La firma no coincide: el programa instalado está firmado por «{0}» ", installed.Signer)
                 + (candidate.IsSigned
-                    ? $"y el instalador por «{candidate.Signer}» (confiable: {candidate.IsTrusted})"
-                    : "y el instalador no está firmado"));
+                    ? Say.F("y el instalador por «{0}» (confiable: {1})", candidate.Signer, candidate.IsTrusted)
+                    : Say.T("y el instalador no está firmado")));
         }
     }
 

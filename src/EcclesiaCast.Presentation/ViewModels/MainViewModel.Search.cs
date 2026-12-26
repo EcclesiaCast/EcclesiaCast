@@ -103,10 +103,11 @@ public sealed partial class MainViewModel
         {
             foreach (var verse in BibleTextCleaner.ForList(_bibles.SearchText(option.Info.Id, query, perVersion), ShowSelahAndTitles))
             {
+                var shown = Shown(verse);
                 hits.Add(new SearchHit(
                     SearchHitKind.Verse, option.Info.Id, "†",
-                    $"{verse.Reference} · {option.Info.Abbreviation}", Shorten(verse.Text),
-                    verse.BookNumber, verse.Chapter, verse.Verse, verse.Reference));
+                    $"{shown.Reference} · {option.Info.Abbreviation}", Shorten(verse.Text),
+                    verse.BookNumber, verse.Chapter, verse.Verse, shown.Reference));
             }
         }
 
@@ -160,6 +161,9 @@ public sealed partial class MainViewModel
             : reference.VerseEnd is { } end && end != reference.VerseStart
                 ? $"{first.BookName} {reference.Chapter}:{reference.VerseStart}-{end}"
                 : $"{first.BookName} {reference.Chapter}:{reference.VerseStart}";
+
+        if (BibleBookLanguages.Has(UiLanguage.Current))
+            place = FormatReference(reference);
 
         var detail = reference.VerseStart is null
             ? string.Format(Textos.Busqueda_CapituloCompleto, passage.Count)

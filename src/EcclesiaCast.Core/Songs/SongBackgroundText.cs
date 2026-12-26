@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using EcclesiaCast.Core.Themes;
 
 namespace EcclesiaCast.Core.Songs;
@@ -31,46 +32,43 @@ public static class SongBackgroundText
     /// </summary>
     public static (string Label, string Hint) WithoutMedia(SlideTheme theme, bool isSermon, SongThemeState state)
     {
-        var what = isSermon ? "Este sermón" : "Esta canción";
-        var choose = "Clic para elegir un fondo propio de la biblioteca o usar el que está en pantalla "
-                     + "(también: clic derecho en una imagen o video de Medios → «Usar como fondo de…»).";
+        var choose = Say.T("Clic para elegir un fondo propio de la biblioteca o usar el que está en pantalla "
+                     + "(también: clic derecho en una imagen o video de Medios → «Usar como fondo de…»).");
         // Only a look of its own counts: one that follows the main theme or a
         // shared one has no background of its own, whatever that theme brings.
         if (state != SongThemeState.Own || KindOf(theme) is not { } kind)
         {
-            return ("🖼 Sin fondo propio",
-                $"{what} no tiene un fondo propio: se queda el que esté puesto. {choose}");
+            return (Say.T("🖼 Sin fondo propio"), isSermon
+                ? Say.F("Este sermón no tiene un fondo propio: se queda el que esté puesto. {0}", choose)
+                : Say.F("Esta canción no tiene un fondo propio: se queda el que esté puesto. {0}", choose));
         }
 
-        var whose = isSermon ? "del diseño" : "de su tema";
-        var source = isSermon ? "su diseño" : "su tema propio";
-        return ($"🎨 Fondo {whose}: {kind}",
-            $"{what} lleva el fondo de {source} ({kind}): se ve mientras no haya un fondo de Medios en pantalla, "
-            + $"que lo tapa. {choose}");
+        var shown = Say.T(kind);
+        return isSermon
+            ? (Say.F("🎨 Fondo del diseño: {0}", shown),
+                Say.F("Este sermón lleva el fondo de su diseño ({0}): se ve mientras no haya un fondo de Medios en pantalla, que lo tapa. {1}", shown, choose))
+            : (Say.F("🎨 Fondo de su tema: {0}", shown),
+                Say.F("Esta canción lleva el fondo de su tema propio ({0}): se ve mientras no haya un fondo de Medios en pantalla, que lo tapa. {1}", shown, choose));
     }
 
     /// <summary>
     /// The label and the tooltip for a song or a sermon whose own background
     /// is a colour or a gradient (tanda R): «🎨 Fondo: color» / «🎨 Fondo: degradé».
     /// </summary>
-    public static (string Label, string Hint) WithFill(BackgroundFill fill, bool isSermon)
-    {
-        var what = isSermon ? "este sermón" : "esta canción";
-        return ($"🎨 Fondo: {fill.Kind}",
-            $"Cuando proyectás {what} se pone sola de fondo {Described(fill)} (le gana al fondo del tema "
-            + "y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.");
-    }
+    public static (string Label, string Hint) WithFill(BackgroundFill fill, bool isSermon) =>
+        (Say.F("🎨 Fondo: {0}", fill.Kind), isSermon
+            ? Say.F("Cuando proyectás este sermón se pone sola de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.", Described(fill))
+            : Say.F("Cuando proyectás esta canción se pone sola de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.", Described(fill)));
 
     /// <summary>The same for the Bible's button: «🎨 Biblia: color» / «🎨 Biblia: degradé».</summary>
     public static (string Label, string Hint) BibleWithFill(BackgroundFill fill) =>
-        ($"🎨 Biblia: {fill.Kind}",
-            $"Cuando proyectás un versículo después de otra cosa, se pone solo de fondo {Described(fill)} "
-            + "(le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.");
+        (Say.F("🎨 Biblia: {0}", fill.Kind),
+            Say.F("Cuando proyectás un versículo después de otra cosa, se pone solo de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.", Described(fill)));
 
     /// <summary>«un color (#0B1A33)» or «un degradé (#0B1A33 → #1E3A8A)», for the tooltips.</summary>
     public static string Described(BackgroundFill fill) => fill.Color2 is { } second
-        ? $"un degradé ({fill.Color} → {second})"
-        : $"un color ({fill.Color})";
+        ? Say.F("un degradé ({0} → {1})", fill.Color, second)
+        : Say.F("un color ({0})", fill.Color);
 
     /// <summary>True for a colour that cannot be seen (fully transparent) or that is not a colour.</summary>
     private static bool IsClear(string? hex)

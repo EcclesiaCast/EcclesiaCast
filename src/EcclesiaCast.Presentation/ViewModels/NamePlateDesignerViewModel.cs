@@ -142,7 +142,8 @@ public sealed class NamePlateDesignerViewModel
         if (Index < 0 || _styles.Count <= 1)
             return false;
 
-        if (!Notice.Confirm(string.Format(Textos.Placas_Disenador_BorrarPregunta, Selected.Name, _styles.First(s => s != Selected).Name),
+        if (!Notice.Confirm(string.Format(Textos.Placas_Disenador_BorrarPregunta, FactoryNames.Name(FactoryKind.NamePlate, Selected.Name),
+                    FactoryNames.Name(FactoryKind.NamePlate, _styles.First(s => s != Selected).Name)),
                 Textos.Galeria_Borrar, title: Textos.Placas_Disenador_BorrarTitulo, destructive: true))
             return false;
 

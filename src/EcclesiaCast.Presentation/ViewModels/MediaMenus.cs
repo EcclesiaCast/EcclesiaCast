@@ -185,7 +185,7 @@ public static class MediaMenus
     {
         var rows = vm.MediaTabs
             .Where(t => !string.Equals(t, media.Category, StringComparison.OrdinalIgnoreCase))
-            .Select(tab => new MenuRow(MenuRowKind.Item, tab,
+            .Select(tab => new MenuRow(MenuRowKind.Item, FactoryNames.Name(FactoryKind.MediaTab, tab),
                 Click: () => vm.MoveMediaToTab(vm.MediaTargets(media), tab), IsName: true))
             .ToList();
 

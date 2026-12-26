@@ -1,3 +1,5 @@
+using EcclesiaCast.Core.Localization;
+
 namespace EcclesiaCast.Data.Persistence;
 
 /// <summary>What a restore does with the library that is already there.</summary>
@@ -137,13 +139,13 @@ public sealed class RestoreConflict
     /// <summary>The kind as the operator reads it.</summary>
     public string KindName => Kind switch
     {
-        ConflictKind.Song => "Canción",
-        ConflictKind.Sermon => "Sermón",
+        ConflictKind.Song => Say.T("Canción"),
+        ConflictKind.Sermon => Say.T("Sermón"),
         ConflictKind.Bible => "Biblia",
         ConflictKind.Theme => "Tema",
         ConflictKind.Logo => "Logo",
-        ConflictKind.Music => "Música",
-        _ => string.IsNullOrWhiteSpace(Tab) ? "Medio" : $"Medio · {Tab}",
+        ConflictKind.Music => Say.T("Música"),
+        _ => string.IsNullOrWhiteSpace(Tab) ? Say.T("Medio") : Say.F("Medio · {0}", Tab),
     };
 }
 

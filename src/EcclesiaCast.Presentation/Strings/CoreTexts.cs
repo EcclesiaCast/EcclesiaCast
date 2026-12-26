@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Stage;
@@ -51,6 +52,20 @@ public static class CoreTexts
             Skip = welcome && first ? Textos.Recorrido_Tarjeta_AhoraNo : welcome ? Textos.Recorrido_Tarjeta_Saltar : Textos.Recorrido_Tarjeta_SalirTutorial,
         };
     }
+
+    public static string BibleGroupName(BibleBookGroup group) => group switch
+    {
+        BibleBookGroup.Law => Textos.Biblia_Grupo_Ley,
+        BibleBookGroup.History => Textos.Biblia_Grupo_Historicos,
+        BibleBookGroup.Poetry => Textos.Biblia_Grupo_Poeticos,
+        BibleBookGroup.MajorProphets => Textos.Biblia_Grupo_ProfetasMayores,
+        BibleBookGroup.MinorProphets => Textos.Biblia_Grupo_ProfetasMenores,
+        BibleBookGroup.Gospels => Textos.Biblia_Grupo_Evangelios,
+        BibleBookGroup.Acts => Textos.Biblia_Grupo_Hechos,
+        BibleBookGroup.PaulLetters => Textos.Biblia_Grupo_CartasDePablo,
+        BibleBookGroup.GeneralLetters => Textos.Biblia_Grupo_CartasGenerales,
+        _ => Textos.Biblia_Grupo_Apocalipsis,
+    };
 
     public static string CountdownEndName(CountdownEndAction action) => action switch
     {

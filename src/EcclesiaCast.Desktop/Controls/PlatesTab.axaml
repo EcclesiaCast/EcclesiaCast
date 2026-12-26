@@ -8,6 +8,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="using:EcclesiaCast.Desktop.Converters"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
              xmlns:core="using:EcclesiaCast.Core.Presentation"
              xmlns:t="using:EcclesiaCast.Desktop.Texts"
@@ -111,7 +112,13 @@
                           ItemsSource="{Binding NamePlateStyleNames}"
                           SelectedItem="{Binding NamePlateStyleName, Mode=TwoWay}"
                           AutomationProperties.Name="{t:T Placas.Pestana.EstiloNombre}"
-                          ToolTip.Tip="{t:T Placas.EstiloAyuda}"/>
+                          ToolTip.Tip="{t:T Placas.EstiloAyuda}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <TextBlock Text="{Binding Converter={x:Static conv:FactoryNameConverter.NamePlate}}" TextTrimming="CharacterEllipsis"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
             </DockPanel>
 
             <!-- Sólo con los diseños que los dibujan (como en WPF, debajo del estilo y arriba de los botones) -->

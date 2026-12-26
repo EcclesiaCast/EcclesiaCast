@@ -159,7 +159,8 @@ public sealed partial class MainViewModel
         }
 
         // Each version's own names: an Italian Bible lists «Genesi», not «Génesis».
-        foreach (var info in BibleBookNames.ForVersion(_bibles.GetBookNames(PrimaryVersion.Id)))
+        _versionBooks = BibleBookNames.ForVersion(_bibles.GetBookNames(PrimaryVersion.Id));
+        foreach (var info in BibleBookLanguages.Localize(_versionBooks, UiLanguage.Current))
         {
             BibleBooksAvailable.Add(info);
             BibleBookTiles.Add(new BibleBookTile(info) { Format = BibleGridFormat });
@@ -459,7 +460,8 @@ public sealed partial class MainViewModel
         if (System.Text.RegularExpressions.Regex.IsMatch(query, @"\p{L}.*\d"))
         {
             var bookPart = System.Text.RegularExpressions.Regex.Match(query, @"^\s*(\d\s*)?\p{L}[\p{L}\s.]*").Value;
-            BibleStatusText = BibleBookCatalog.FindByName(bookPart, BibleBooksAvailable) is null
+            BibleStatusText = BibleBookLanguages.Find(bookPart, UiLanguage.Current) is null
+                    && BibleBookCatalog.FindByName(bookPart, BibleBooksAvailable) is null
                 ? string.Format(Textos.Biblia_Estado_LibroDesconocido, bookPart.Trim())
                 : Textos.Biblia_Estado_SegiEscribiendo;
             UpdateBibleViewState();
@@ -502,7 +504,7 @@ public sealed partial class MainViewModel
         }
 
         foreach (var result in BibleTextCleaner.ForList(_bibles.SearchText(PrimaryVersion.Id, words), ShowSelahAndTitles))
-            BibleSearchResults.Add(result);
+            BibleSearchResults.Add(Shown(result));
 
         BibleStatusText = BibleSearchResults.Count == 0
             ? string.Format(Textos.Biblia_Estado_NingunVersiculo, words)
@@ -613,9 +615,11 @@ public sealed partial class MainViewModel
         IsWebPanelOpen = false;
         PreviewMedia = null;
         LeavePresentation();
+        // The title is of the interface; the cards below are what gets projected.
+        var shownName = BibleBookLanguages.Has(UiLanguage.Current) ? BookName(reference.BookNumber) : bookName;
         GridTitle = secondary is null
-            ? $"{bookName} {reference.Chapter} · {primary.Abbreviation}"
-            : $"{bookName} {reference.Chapter} · {primary.Abbreviation} + {secondary.Abbreviation}";
+            ? $"{shownName} {reference.Chapter} · {primary.Abbreviation}"
+            : $"{shownName} {reference.Chapter} · {primary.Abbreviation} + {secondary.Abbreviation}";
 
         foreach (var stored in VerseGrouping.Group(verses, secondaryTexts))
         {
@@ -714,13 +718,30 @@ public sealed partial class MainViewModel
         ?? BibleBookCatalog.FindByNumber(number)?.Name
         ?? string.Format(Textos.Biblia_LibroNumero, number);
 
+    /// <summary>
+    /// The books in the language of the program; with none from the version
+    /// (no longer installed), all of them, so the name is still in that language.
+    /// </summary>
+    private static IReadOnlyList<BibleBookInfo> BooksToShow(IReadOnlyList<BibleBookInfo> books) =>
+        BibleBookLanguages.Localize(
+            books.Count == 0 && BibleBookLanguages.Has(UiLanguage.Current) ? BibleBookCatalog.Books : books,
+            UiLanguage.Current);
+
+    /// <summary>A verse found, as the lists of the interface name it.</summary>
+    private BibleVerseResult Shown(BibleVerseResult verse) => BibleBookLanguages.Has(UiLanguage.Current)
+        ? verse with { BookName = BookName(verse.BookNumber), VerseSeparator = BibleBookLanguages.Separator(UiLanguage.Current) }
+        : verse;
+
+    /// <summary>The books of the version in use with its own names: what is saved.</summary>
+    private IReadOnlyList<BibleBookInfo> _versionBooks = [];
+
     /// <summary>A typed reference, read with the names of the version in use as well as the Spanish ones.</summary>
     private BibleReference? ParseReference(string? text) =>
-        BibleReferenceParser.TryParse(text, BibleBooksAvailable);
+        BibleReferenceParser.TryParse(text, BibleBooksAvailable, UiLanguage.Current);
 
     /// <summary>A reference written with the names of the version in use.</summary>
     private string FormatReference(BibleReference reference) =>
-        BibleReferenceFormatter.Format(reference, BibleBooksAvailable);
+        BibleReferenceFormatter.Format(reference, BibleBooksAvailable, BibleBookLanguages.Separator(UiLanguage.Current));
 
     /// <summary>Previous chapter before a reference: within the book, or the previous book's last chapter.</summary>
     private (int Book, int Chapter, string Name)? GetPreviousChapter(BibleReference current)
@@ -965,7 +986,8 @@ public sealed partial class MainViewModel
     private void ShowBibleHistory(IEnumerable<BibleHistoryEntry> entries)
     {
         var named = BibleHistoryList.WithBookNames(
-            entries, id => BibleBookNames.ForVersion(_bibles.GetBookNames(id)));
+            entries, id => BooksToShow(BibleBookNames.ForVersion(_bibles.GetBookNames(id))),
+            BibleBookLanguages.Separator(UiLanguage.Current));
         BibleHistory.Clear();
         foreach (var entry in named)
             BibleHistory.Add(entry);

@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Text.Json;
 
 namespace EcclesiaCast.Core.Bible;
@@ -30,8 +31,7 @@ public static class JsonBibleImporter
             return ParseYouVersionExport(booksEl);
 
         throw new FormatException(
-            "No se reconoce la estructura del JSON: se esperaba un arreglo de libros, " +
-            "o un objeto con una propiedad \"books\".");
+            Say.T("No se reconoce la estructura del JSON: se esperaba un arreglo de libros, o un objeto con una propiedad \"books\"."));
     }
 
     private static ParsedBible ParseBookArray(JsonElement root)

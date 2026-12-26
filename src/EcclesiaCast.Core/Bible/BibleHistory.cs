@@ -25,11 +25,16 @@ public sealed record BibleHistoryEntry(
     [JsonIgnore]
     public string? BookName { get; init; }
 
+    /// <summary>What goes between chapter and verse in this language; not saved.</summary>
+    [JsonIgnore]
+    public string VerseSeparator { get; init; } = ":";
+
     /// <summary>The reference as it is typed: «Juan 3:16-18», «Giovanni 3:16».</summary>
     [JsonIgnore]
     public string Reference => BibleReferenceFormatter.Format(
         ToReference(),
-        string.IsNullOrWhiteSpace(BookName) ? null : [new BibleBookInfo(BookNumber, BookName.Trim(), default, [])]);
+        string.IsNullOrWhiteSpace(BookName) ? null : [new BibleBookInfo(BookNumber, BookName.Trim(), default, [])],
+        VerseSeparator);
 
     /// <summary>What the history list shows: «Juan 3:16 · NTV».</summary>
     [JsonIgnore]
@@ -75,18 +80,21 @@ public static class BibleHistoryList
     /// installed gives none, and then the Spanish name is shown.
     /// </summary>
     public static IReadOnlyList<BibleHistoryEntry> WithBookNames(
-        IEnumerable<BibleHistoryEntry> list, Func<int, IReadOnlyList<BibleBookInfo>> booksOf)
+        IEnumerable<BibleHistoryEntry> list, Func<int, IReadOnlyList<BibleBookInfo>> booksOf, string separator = ":")
     {
         var books = new Dictionary<int, IReadOnlyList<BibleBookInfo>>();
         return list.Select(entry =>
         {
-            if (entry.VersionId is not int id)
-                return entry with { BookName = null };
+            var id = entry.VersionId ?? 0;
 
             if (!books.TryGetValue(id, out var version))
                 books[id] = version = booksOf(id);
 
-            return entry with { BookName = version.FirstOrDefault(b => b.Number == entry.BookNumber)?.Name };
+            return entry with
+            {
+                BookName = version.FirstOrDefault(b => b.Number == entry.BookNumber)?.Name,
+                VerseSeparator = separator,
+            };
         }).ToList();
     }
 

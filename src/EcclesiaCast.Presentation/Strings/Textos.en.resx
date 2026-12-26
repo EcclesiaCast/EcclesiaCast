@@ -10406,4 +10406,957 @@ Detail: {0}</value>
   <data name="Principal.Salida.EnVentana" xml:space="preserve">
     <value>⧉ In a window</value>
   </data>
+  <data name="Biblia.Grupo.Ley" xml:space="preserve">
+    <value>Law</value>
+  </data>
+  <data name="Biblia.Grupo.Historicos" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Biblia.Grupo.Poeticos" xml:space="preserve">
+    <value>Poetry</value>
+  </data>
+  <data name="Biblia.Grupo.ProfetasMayores" xml:space="preserve">
+    <value>Major prophets</value>
+  </data>
+  <data name="Biblia.Grupo.ProfetasMenores" xml:space="preserve">
+    <value>Minor prophets</value>
+  </data>
+  <data name="Biblia.Grupo.Evangelios" xml:space="preserve">
+    <value>Gospels</value>
+  </data>
+  <data name="Biblia.Grupo.Hechos" xml:space="preserve">
+    <value>Acts</value>
+  </data>
+  <data name="Biblia.Grupo.CartasDePablo" xml:space="preserve">
+    <value>Paul’s letters</value>
+  </data>
+  <data name="Biblia.Grupo.CartasGenerales" xml:space="preserve">
+    <value>General letters</value>
+  </data>
+  <data name="Biblia.Grupo.Apocalipsis" xml:space="preserve">
+    <value>Revelation</value>
+  </data>
+  <data name="Fabrica.Theme.Clasico" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="Fabrica.Theme.Clasico.Descripcion" xml:space="preserve">
+    <value>Bold white letters on a night-blue gradient, with a shadow</value>
+  </data>
+  <data name="Fabrica.Theme.Aurora" xml:space="preserve">
+    <value>Aurora</value>
+  </data>
+  <data name="Fabrica.Theme.Aurora.Descripcion" xml:space="preserve">
+    <value>White letters on a blue-to-violet gradient, centered</value>
+  </data>
+  <data name="Fabrica.Theme.Claro" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Fabrica.Theme.Claro.Descripcion" xml:space="preserve">
+    <value>Dark letters on warm paper, for bright rooms</value>
+  </data>
+  <data name="Fabrica.Theme.SobreVideo" xml:space="preserve">
+    <value>Over video</value>
+  </data>
+  <data name="Fabrica.Theme.SobreVideo.Descripcion" xml:space="preserve">
+    <value>No background and outlined letters, to put a video or a photo behind</value>
+  </data>
+  <data name="Fabrica.Theme.TercioInferior" xml:space="preserve">
+    <value>Lower third</value>
+  </data>
+  <data name="Fabrica.Theme.TercioInferior.Descripcion" xml:space="preserve">
+    <value>Just a band at the bottom, leaving the rest of the picture free</value>
+  </data>
+  <data name="Fabrica.Theme.TercioSuperior" xml:space="preserve">
+    <value>Upper third</value>
+  </data>
+  <data name="Fabrica.Theme.TercioSuperior.Descripcion" xml:space="preserve">
+    <value>Just a band at the top, leaving the lower part of the picture free</value>
+  </data>
+  <data name="Fabrica.Theme.Elegante" xml:space="preserve">
+    <value>Elegant</value>
+  </data>
+  <data name="Fabrica.Theme.Elegante.Descripcion" xml:space="preserve">
+    <value>A light, thin serif on an almost black gradient with a touch of plum</value>
+  </data>
+  <data name="Fabrica.Theme.AltoContraste" xml:space="preserve">
+    <value>High contrast</value>
+  </data>
+  <data name="Fabrica.Theme.AltoContraste.Descripcion" xml:space="preserve">
+    <value>Yellow letters on black: readable from the back of the room</value>
+  </data>
+  <data name="Fabrica.Theme.ALaIzquierda" xml:space="preserve">
+    <value>To the left</value>
+  </data>
+  <data name="Fabrica.Theme.ALaIzquierda.Descripcion" xml:space="preserve">
+    <value>Text top left, on a teal gradient</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasNegras" xml:space="preserve">
+    <value>Black bars</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasNegras.Descripcion" xml:space="preserve">
+    <value>Each line on a black bar, like a subtitle: readable over any video or photo</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasBlancas" xml:space="preserve">
+    <value>White bars</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasBlancas.Descripcion" xml:space="preserve">
+    <value>Black letters on one white bar per line, over the video or the photo</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaNegraDeBordeABorde" xml:space="preserve">
+    <value>Full-width black bar</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaNegraDeBordeABorde.Descripcion" xml:space="preserve">
+    <value>Each line on a black bar across the whole screen</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaBlancaDeBordeABorde" xml:space="preserve">
+    <value>Full-width white bar</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaBlancaDeBordeABorde.Descripcion" xml:space="preserve">
+    <value>Black letters on white bars across the whole screen</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasAbajo" xml:space="preserve">
+    <value>Bars at the bottom</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasAbajo.Descripcion" xml:space="preserve">
+    <value>Black bars in the lower third, leaving the rest of the video in sight</value>
+  </data>
+  <data name="Fabrica.Theme.Moderno" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="Fabrica.Theme.Moderno.Descripcion" xml:space="preserve">
+    <value>Straight, spaced capitals on a deep blue gradient</value>
+  </data>
+  <data name="Fabrica.Theme.Calido" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="Fabrica.Theme.Calido.Descripcion" xml:space="preserve">
+    <value>A cream serif on a brown gradient that lights up towards the bottom</value>
+  </data>
+  <data name="Fabrica.Theme.Pizarra" xml:space="preserve">
+    <value>Slate</value>
+  </data>
+  <data name="Fabrica.Theme.Pizarra.Descripcion" xml:space="preserve">
+    <value>Light, round letters on slate gray, no shadow</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QROfrenda" xml:space="preserve">
+    <value>QR · Offering</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QROfrenda.Descripcion" xml:space="preserve">
+    <value>Green gradient, title with a gold rule and the large QR on the right</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRBienvenida" xml:space="preserve">
+    <value>QR · Welcome</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRBienvenida.Descripcion" xml:space="preserve">
+    <value>Blue with everything centered: the title on top and the large QR below</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRAvisoClaro" xml:space="preserve">
+    <value>QR · Light notice</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRAvisoClaro.Descripcion" xml:space="preserve">
+    <value>Light background, night-blue letters and the QR on the left: for bright rooms</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRNoche" xml:space="preserve">
+    <value>QR · Night</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRNoche.Descripcion" xml:space="preserve">
+    <value>Black with a very bold yellow title and the QR on the right: the highest contrast</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Amanecer" xml:space="preserve">
+    <value>Sunrise</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Amanecer.Descripcion" xml:space="preserve">
+    <value>Indigo-to-plum gradient, serif titles with an amber rule below, on the left</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Cartel" xml:space="preserve">
+    <value>Poster</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Cartel.Descripcion" xml:space="preserve">
+    <value>Narrow capital letters, titles on a yellow block, graphite background</value>
+  </data>
+  <data name="Fabrica.SermonDesign.MarProfundo" xml:space="preserve">
+    <value>Deep sea</value>
+  </data>
+  <data name="Fabrica.SermonDesign.MarProfundo.Descripcion" xml:space="preserve">
+    <value>Navy-to-aqua gradient, centered, titles on a translucent bar</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Bosque" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Bosque.Descripcion" xml:space="preserve">
+    <value>Forest-green gradient, a light serif and a leaf-green bar beside the titles</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Vino" xml:space="preserve">
+    <value>Wine</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Vino.Descripcion" xml:space="preserve">
+    <value>Burgundy darkening downwards, a classic serif, gold rules, centered</value>
+  </data>
+  <data name="Fabrica.SermonDesign.AltoContraste" xml:space="preserve">
+    <value>High contrast</value>
+  </data>
+  <data name="Fabrica.SermonDesign.AltoContraste.Descripcion" xml:space="preserve">
+    <value>White on black with very bold yellow titles: readable from the back of the room</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Atardecer" xml:space="preserve">
+    <value>Sunset</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Atardecer.Descripcion" xml:space="preserve">
+    <value>Violet-to-coral gradient, everything on the right, titles on a dark box</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pizarra" xml:space="preserve">
+    <value>Slate</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pizarra.Descripcion" xml:space="preserve">
+    <value>Slate gray, straight and spaced letters, a turquoise bar beside the titles</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pergamino" xml:space="preserve">
+    <value>Parchment</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pergamino.Descripcion" xml:space="preserve">
+    <value>Warm paper with brown letters and a brick-colored rule: for bright rooms</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Luz" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Luz.Descripcion" xml:space="preserve">
+    <value>White to cool gray, night-blue letters and a blue bar: clean and bright</value>
+  </data>
+  <data name="Fabrica.Broadcast.Moderna" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="Fabrica.Broadcast.Moderna.Descripcion" xml:space="preserve">
+    <value>Dark plate with a tab and a turquoise line</value>
+  </data>
+  <data name="Fabrica.Broadcast.Vidrio" xml:space="preserve">
+    <value>Glass</value>
+  </data>
+  <data name="Fabrica.Broadcast.Vidrio.Descripcion" xml:space="preserve">
+    <value>Translucent plate that lets the camera show through</value>
+  </data>
+  <data name="Fabrica.Broadcast.Clasica" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="Fabrica.Broadcast.Clasica.Descripcion" xml:space="preserve">
+    <value>Dark gradient from the edge and serif letters</value>
+  </data>
+  <data name="Fabrica.Broadcast.Minimalista" xml:space="preserve">
+    <value>Minimalist</value>
+  </data>
+  <data name="Fabrica.Broadcast.Minimalista.Descripcion" xml:space="preserve">
+    <value>No plate, with a soft halo behind the words</value>
+  </data>
+  <data name="Fabrica.Broadcast.Noticiero" xml:space="preserve">
+    <value>Newscast</value>
+  </data>
+  <data name="Fabrica.Broadcast.Noticiero.Descripcion" xml:space="preserve">
+    <value>Shadowed letters with a yellow line at the side</value>
+  </data>
+  <data name="Fabrica.Broadcast.Elegante" xml:space="preserve">
+    <value>Elegant</value>
+  </data>
+  <data name="Fabrica.Broadcast.Elegante.Descripcion" xml:space="preserve">
+    <value>A thin gold line under the words</value>
+  </data>
+  <data name="Fabrica.Transition.Agil" xml:space="preserve">
+    <value>Quick</value>
+  </data>
+  <data name="Fabrica.Transition.Agil.Descripcion" xml:space="preserve">
+    <value>A short fade everywhere: the default.</value>
+  </data>
+  <data name="Fabrica.Transition.Suave" xml:space="preserve">
+    <value>Soft</value>
+  </data>
+  <data name="Fabrica.Transition.Suave.Descripcion" xml:space="preserve">
+    <value>Slow fades: the words come and go without hurry.</value>
+  </data>
+  <data name="Fabrica.Transition.Elegante" xml:space="preserve">
+    <value>Elegant</value>
+  </data>
+  <data name="Fabrica.Transition.Elegante.Descripcion" xml:space="preserve">
+    <value>Rises in slowly, changes with a fade and fades out.</value>
+  </data>
+  <data name="Fabrica.Transition.Ascenso" xml:space="preserve">
+    <value>Ascent</value>
+  </data>
+  <data name="Fabrica.Transition.Ascenso.Descripcion" xml:space="preserve">
+    <value>Each new text rises from below and the previous one keeps rising as it leaves.</value>
+  </data>
+  <data name="Fabrica.Transition.Noticiero" xml:space="preserve">
+    <value>Newscast</value>
+  </data>
+  <data name="Fabrica.Transition.Noticiero.Descripcion" xml:space="preserve">
+    <value>Comes in and changes sliding from the left, like a news lower third.</value>
+  </data>
+  <data name="Fabrica.Transition.Cine" xml:space="preserve">
+    <value>Cinema</value>
+  </data>
+  <data name="Fabrica.Transition.Cine.Descripcion" xml:space="preserve">
+    <value>Settles from slightly larger, with long fades.</value>
+  </data>
+  <data name="Fabrica.Transition.AlCorte" xml:space="preserve">
+    <value>Hard cut</value>
+  </data>
+  <data name="Fabrica.Transition.AlCorte.Descripcion" xml:space="preserve">
+    <value>No motion: the words appear and vanish at once.</value>
+  </data>
+  <data name="Fabrica.NamePlate.Clasica" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="Fabrica.NamePlate.Moderna" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="Fabrica.NamePlate.Noticias" xml:space="preserve">
+    <value>News</value>
+  </data>
+  <data name="Fabrica.NamePlate.Vidrio" xml:space="preserve">
+    <value>Glass</value>
+  </data>
+  <data name="Fabrica.NamePlate.Minima" xml:space="preserve">
+    <value>Minimal</value>
+  </data>
+  <data name="Fabrica.NamePlate.Centrada" xml:space="preserve">
+    <value>Centered</value>
+  </data>
+  <data name="Fabrica.NamePlate.FotoYDegrade" xml:space="preserve">
+    <value>Photo and gradient</value>
+  </data>
+  <data name="Fabrica.NamePlate.Bloques" xml:space="preserve">
+    <value>Blocks</value>
+  </data>
+  <data name="Fabrica.NamePlate.TarjetaConFoto" xml:space="preserve">
+    <value>Photo card</value>
+  </data>
+  <data name="Fabrica.NamePlate.Evento" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="Fabrica.NamePlate.MensajeDeHoy" xml:space="preserve">
+    <value>Today’s message</value>
+  </data>
+  <data name="Fabrica.NamePlate.Cancion" xml:space="preserve">
+    <value>Song</value>
+  </data>
+  <data name="Fabrica.NamePlate.RedesConQR" xml:space="preserve">
+    <value>Social with QR</value>
+  </data>
+  <data name="Fabrica.NamePlate.Elegante" xml:space="preserve">
+    <value>Elegant</value>
+  </data>
+  <data name="Fabrica.Countdown.Clasico" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="Fabrica.Countdown.Grande" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Fabrica.Countdown.Elegante" xml:space="preserve">
+    <value>Elegant</value>
+  </data>
+  <data name="Fabrica.Countdown.Moderno" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="Fabrica.Countdown.Neon" xml:space="preserve">
+    <value>Neon</value>
+  </data>
+  <data name="Fabrica.Countdown.Sobrio" xml:space="preserve">
+    <value>Plain</value>
+  </data>
+  <data name="Fabrica.Stage.Cantantes" xml:space="preserve">
+    <value>Singers</value>
+  </data>
+  <data name="Fabrica.Stage.Predicador" xml:space="preserve">
+    <value>Preacher</value>
+  </data>
+  <data name="Fabrica.Stage.IgualALaPantallaPrincipal" xml:space="preserve">
+    <value>Same as the main screen</value>
+  </data>
+  <data name="Fabrica.MediaTab.Fondos" xml:space="preserve">
+    <value>Backgrounds</value>
+  </data>
+  <data name="Fabrica.MediaTab.Anuncios" xml:space="preserve">
+    <value>Announcements</value>
+  </data>
+  <data name="Fabrica.MediaTab.YouTube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="Fabrica.MediaTab.EventosPasados" xml:space="preserve">
+    <value>Past events</value>
+  </data>
+  <data name="Fabrica.MediaTab.FondosDeEjemplo" xml:space="preserve">
+    <value>Sample backgrounds</value>
+  </data>
+  <data name="Fabrica.MediaTab.FondosAgregados" xml:space="preserve">
+    <value>Added backgrounds</value>
+  </data>
+  <data name="Nucleo.LaListaDeBiblias" xml:space="preserve">
+    <value>The list of Bibles could not be read.</value>
+  </data>
+  <data name="Nucleo.LaListaDeBibliasEs" xml:space="preserve">
+    <value>The list of Bibles is in another format: a newer version of the program is needed.</value>
+  </data>
+  <data name="Nucleo.Espanol" xml:space="preserve">
+    <value>Spanish</value>
+  </data>
+  <data name="Nucleo.Ingles" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Nucleo.Portugues" xml:space="preserve">
+    <value>Portuguese</value>
+  </data>
+  <data name="Nucleo.Frances" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="Nucleo.Aleman" xml:space="preserve">
+    <value>German</value>
+  </data>
+  <data name="Nucleo.Italiano" xml:space="preserve">
+    <value>Italian</value>
+  </data>
+  <data name="Nucleo.Guarani" xml:space="preserve">
+    <value>Guarani</value>
+  </data>
+  <data name="Nucleo.Quechua" xml:space="preserve">
+    <value>Quechua</value>
+  </data>
+  <data name="Nucleo.CriolloHaitiano" xml:space="preserve">
+    <value>Haitian Creole</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEs" xml:space="preserve">
+    <value>The file is not a Bible package: the manifest is missing.</value>
+  </data>
+  <data name="Nucleo.ElManifiestoDelPaquete" xml:space="preserve">
+    <value>The package manifest has no list of versions.</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUn" xml:space="preserve">
+    <value>The file is not a Bible package (it is not a valid zip).</value>
+  </data>
+  <data name="Nucleo.ElManifiestoDelPaqueteEsta" xml:space="preserve">
+    <value>The package manifest is damaged.</value>
+  </data>
+  <data name="Nucleo.ElPaqueteNoTrae" xml:space="preserve">
+    <value>The package does not include the file of “{0}”.</value>
+  </data>
+  <data name="Nucleo.ElPaqueteEstaDanado" xml:space="preserve">
+    <value>The package is damaged.</value>
+  </data>
+  <data name="Nucleo.LaBibliaDelPaquete" xml:space="preserve">
+    <value>The Bible “{0}” in the package is damaged.</value>
+  </data>
+  <data name="Nucleo.ElPaqueteTraeUn" xml:space="preserve">
+    <value>The package contains a file that is too large.</value>
+  </data>
+  <data name="Nucleo.NoSeReconoceLa" xml:space="preserve">
+    <value>The structure of the JSON is not recognized: a list of books was expected, or an object with a "books" property.</value>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTrae" xml:space="preserve">
+    <value>This Bible does not include the book {0}.</value>
+  </data>
+  <data name="Nucleo.TieneUnSoloCapitulo" xml:space="preserve">
+    <value>{0} has only one chapter: write it as “{1} 1:{2}”.</value>
+  </data>
+  <data name="Nucleo.TieneCapitulosNoHay" xml:space="preserve">
+    <value>{0} has {1} chapters: there is no chapter {2}.</value>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTraeEl" xml:space="preserve">
+    <value>This Bible does not include chapter {0} of {1}.</value>
+  </data>
+  <data name="Nucleo.TieneUnSoloVersiculo" xml:space="preserve">
+    <value>{0} {1} has only one verse: there is no verse {2}.</value>
+  </data>
+  <data name="Nucleo.TieneVersiculosNoHay" xml:space="preserve">
+    <value>{0} {1} has {2} verses: there is no verse {3}.</value>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTraeVersiculos" xml:space="preserve">
+    <value>This Bible has no verses in {0} {1}.</value>
+  </data>
+  <data name="Nucleo.ElArchivoXMLNo" xml:space="preserve">
+    <value>The XML file is not a Bible in a known format (it starts with &lt;{0}&gt;). Zefania (&lt;XMLBIBLE&gt;) and OpenSong (&lt;bible&gt;) are read.</value>
+  </data>
+  <data name="Nucleo.LaPestanaNecesitaUn" xml:space="preserve">
+    <value>The tab needs a name.</value>
+  </data>
+  <data name="Nucleo.YaHayUnaPestana" xml:space="preserve">
+    <value>There is already a tab called “{0}”.</value>
+  </data>
+  <data name="Nucleo.VaEncimaDeTodo" xml:space="preserve">
+    <value>Goes on top of everything: it is projected in the foreground, covering the rest, and cannot be a background.</value>
+  </data>
+  <data name="Nucleo.FotosYVideosDe" xml:space="preserve">
+    <value>Photos and videos from Pixabay</value>
+  </data>
+  <data name="Nucleo.LaRespuestaDeLa" xml:space="preserve">
+    <value>The search result could not be read.</value>
+  </data>
+  <data name="Nucleo.EnVivo" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Nucleo.ImagenesYVideos" xml:space="preserve">
+    <value>Pictures and videos</value>
+  </data>
+  <data name="Nucleo.EseTipoDeArchivo" xml:space="preserve">
+    <value>That kind of file is not a picture that can be used (PNG, JPG or BMP).</value>
+  </data>
+  <data name="Nucleo.NoEsUnArchivo" xml:space="preserve">
+    <value>“{0}” is not a Holyrics JSON file.</value>
+  </data>
+  <data name="Nucleo.DisenosParaSermones" xml:space="preserve">
+    <value>Sermon designs</value>
+  </data>
+  <data name="Nucleo.TusDisenos" xml:space="preserve">
+    <value>Your designs</value>
+  </data>
+  <data name="Nucleo.PlantillasListas" xml:space="preserve">
+    <value>Ready templates</value>
+  </data>
+  <data name="Nucleo.TusTemas" xml:space="preserve">
+    <value>Your themes</value>
+  </data>
+  <data name="Nucleo.TemaPrincipal" xml:space="preserve">
+    <value>Main theme</value>
+  </data>
+  <data name="Nucleo.ComoEstaAhora" xml:space="preserve">
+    <value>As it is now</value>
+  </data>
+  <data name="Nucleo.TodaviaNoTieneDiseno" xml:space="preserve">
+    <value>No design yet: it uses the main song theme</value>
+  </data>
+  <data name="Nucleo.SuTemaRetocadoA" xml:space="preserve">
+    <value>Its theme, touched up by hand</value>
+  </data>
+  <data name="Nucleo.TuDisenoRetocadoEn" xml:space="preserve">
+    <value>Your design, touched up in the sermon design editor</value>
+  </data>
+  <data name="Nucleo.TuDisenoGuardadoDesde" xml:space="preserve">
+    <value>Your design, saved from the sermon design editor</value>
+  </data>
+  <data name="Nucleo.SuTemaPropio" xml:space="preserve">
+    <value>Its own theme</value>
+  </data>
+  <data name="Nucleo.ComoLaDejasteEs" xml:space="preserve">
+    <value>As you left it: it belongs to this song only and changing the main theme does not touch it</value>
+  </data>
+  <data name="Nucleo.LaCancionLoSigue" xml:space="preserve">
+    <value>“{0}”: the song follows it, and if you change the main theme it changes here too</value>
+  </data>
+  <data name="Nucleo.UnoDeTusTemas" xml:space="preserve">
+    <value>One of your themes: the song uses it and follows its changes</value>
+  </data>
+  <data name="Nucleo.QuedaComoTemaPropio" xml:space="preserve">
+    <value>. It becomes the song’s own theme</value>
+  </data>
+  <data name="Nucleo.LaPresentacionEstaDanada" xml:space="preserve">
+    <value>The presentation is damaged.</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUna" xml:space="preserve">
+    <value>The file is not a PowerPoint presentation.</value>
+  </data>
+  <data name="Nucleo.ClicParaElegirUn" xml:space="preserve">
+    <value>Click to choose its own background from the library or use the one on screen (also: right-click a picture or video in Media → “Use as background of…”).</value>
+  </data>
+  <data name="Nucleo.SinFondoPropio" xml:space="preserve">
+    <value>🖼 No own background</value>
+  </data>
+  <data name="Nucleo.EsteSermonNoTiene" xml:space="preserve">
+    <value>This sermon has no background of its own: whatever is up stays. {0}</value>
+  </data>
+  <data name="Nucleo.EstaCancionNoTiene" xml:space="preserve">
+    <value>This song has no background of its own: whatever is up stays. {0}</value>
+  </data>
+  <data name="Nucleo.FondoDelDiseno" xml:space="preserve">
+    <value>🎨 Design background: {0}</value>
+  </data>
+  <data name="Nucleo.EsteSermonLlevaEl" xml:space="preserve">
+    <value>This sermon carries the background of its design ({0}): it shows while there is no background from Media on screen, which covers it. {1}</value>
+  </data>
+  <data name="Nucleo.FondoDeSuTema" xml:space="preserve">
+    <value>🎨 Theme background: {0}</value>
+  </data>
+  <data name="Nucleo.EstaCancionLlevaEl" xml:space="preserve">
+    <value>This song carries the background of its own theme ({0}): it shows while there is no background from Media on screen, which covers it. {1}</value>
+  </data>
+  <data name="Nucleo.Fondo" xml:space="preserve">
+    <value>🎨 Background: {0}</value>
+  </data>
+  <data name="Nucleo.CuandoProyectasEsteSermon" xml:space="preserve">
+    <value>When you project this sermon, {0} goes up by itself as the background (it wins over the theme’s background and removes any picture or video). Click to change or remove it.</value>
+  </data>
+  <data name="Nucleo.CuandoProyectasEstaCancion" xml:space="preserve">
+    <value>When you project this song, {0} goes up by itself as the background (it wins over the theme’s background and removes any picture or video). Click to change or remove it.</value>
+  </data>
+  <data name="Nucleo.Biblia" xml:space="preserve">
+    <value>🎨 Bible: {0}</value>
+  </data>
+  <data name="Nucleo.CuandoProyectasUnVersiculo" xml:space="preserve">
+    <value>When you project a verse after something else, {0} goes up by itself as the background (it wins over the theme’s background and removes any picture or video). Click to change or remove it.</value>
+  </data>
+  <data name="Nucleo.UnDegrade" xml:space="preserve">
+    <value>a gradient ({0} → {1})</value>
+  </data>
+  <data name="Nucleo.UnColor" xml:space="preserve">
+    <value>a colour ({0})</value>
+  </data>
+  <data name="Nucleo.Degrade" xml:space="preserve">
+    <value>gradient</value>
+  </data>
+  <data name="Nucleo.Color" xml:space="preserve">
+    <value>color</value>
+  </data>
+  <data name="Nucleo.Carbon" xml:space="preserve">
+    <value>Charcoal</value>
+  </data>
+  <data name="Nucleo.AzulNoche" xml:space="preserve">
+    <value>Night blue</value>
+  </data>
+  <data name="Nucleo.Azul" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Nucleo.Petroleo" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="Nucleo.VerdeBosque" xml:space="preserve">
+    <value>Forest green</value>
+  </data>
+  <data name="Nucleo.Bordo" xml:space="preserve">
+    <value>Burgundy</value>
+  </data>
+  <data name="Nucleo.RojoOscuro" xml:space="preserve">
+    <value>Dark red</value>
+  </data>
+  <data name="Nucleo.Violeta" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="Nucleo.Purpura" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Nucleo.Cafe" xml:space="preserve">
+    <value>Coffee</value>
+  </data>
+  <data name="Nucleo.DoradoViejo" xml:space="preserve">
+    <value>Old gold</value>
+  </data>
+  <data name="Nucleo.Crema" xml:space="preserve">
+    <value>Cream</value>
+  </data>
+  <data name="Nucleo.Blanco" xml:space="preserve">
+    <value>White</value>
+  </data>
+  <data name="Nucleo.Noche" xml:space="preserve">
+    <value>Night</value>
+  </data>
+  <data name="Nucleo.Amanecer" xml:space="preserve">
+    <value>Sunrise</value>
+  </data>
+  <data name="Nucleo.Oceano" xml:space="preserve">
+    <value>Ocean</value>
+  </data>
+  <data name="Nucleo.Brasas" xml:space="preserve">
+    <value>Embers</value>
+  </data>
+  <data name="Nucleo.Bosque" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="Nucleo.Realeza" xml:space="preserve">
+    <value>Royalty</value>
+  </data>
+  <data name="Nucleo.Grafito" xml:space="preserve">
+    <value>Graphite</value>
+  </data>
+  <data name="Nucleo.Oro" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="Nucleo.DeArribaHaciaAbajo" xml:space="preserve">
+    <value>Top to bottom</value>
+  </data>
+  <data name="Nucleo.DeIzquierdaADerecha" xml:space="preserve">
+    <value>Left to right</value>
+  </data>
+  <data name="Nucleo.EnDiagonal" xml:space="preserve">
+    <value>Diagonal</value>
+  </data>
+  <data name="Nucleo.UsaF5AF12" xml:space="preserve">
+    <value>Use F5 to F12, or Ctrl with a letter or a number (also with Shift).</value>
+  </data>
+  <data name="Nucleo.AltAbreLosMenus" xml:space="preserve">
+    <value>Alt opens the program menus. </value>
+  </data>
+  <data name="Nucleo.F1YaEsBlack" xml:space="preserve">
+    <value>F1 is already Black (black screen). </value>
+  </data>
+  <data name="Nucleo.F2YaEsClear" xml:space="preserve">
+    <value>F2 is already Clear (remove the lyrics). </value>
+  </data>
+  <data name="Nucleo.F3YaEsLogo" xml:space="preserve">
+    <value>F3 is already Logo. </value>
+  </data>
+  <data name="Nucleo.F4YaEsSin" xml:space="preserve">
+    <value>F4 is already No background. </value>
+  </data>
+  <data name="Nucleo.F10AbreElMenu" xml:space="preserve">
+    <value>F10 opens the menu on Windows. </value>
+  </data>
+  <data name="Nucleo.EsaTeclaYaLa" xml:space="preserve">
+    <value>That key is already used by the program or by Windows. </value>
+  </data>
+  <data name="Nucleo.UnaLetraOUn" xml:space="preserve">
+    <value>A letter or a number alone is for typing: add Ctrl. </value>
+  </data>
+  <data name="Nucleo.CtrlShiftZRehace" xml:space="preserve">
+    <value>Ctrl+Shift+Z redoes what was typed in text boxes. </value>
+  </data>
+  <data name="Nucleo.CtrlYaEsBuscar" xml:space="preserve">
+    <value>Ctrl+{0} is already “Search everything”. </value>
+  </data>
+  <data name="Nucleo.CtrlZYaEs" xml:space="preserve">
+    <value>Ctrl+Z is already Undo. </value>
+  </data>
+  <data name="Nucleo.CtrlYYaEs" xml:space="preserve">
+    <value>Ctrl+Y is already Redo. </value>
+  </data>
+  <data name="Nucleo.CtrlAYaElige" xml:space="preserve">
+    <value>Ctrl+A already selects everything (the media, or the text of a box). </value>
+  </data>
+  <data name="Nucleo.CtrlCYaEs" xml:space="preserve">
+    <value>Ctrl+C is already Copy. </value>
+  </data>
+  <data name="Nucleo.CtrlVYaEs" xml:space="preserve">
+    <value>Ctrl+V is already Paste. </value>
+  </data>
+  <data name="Nucleo.CtrlXYaEs" xml:space="preserve">
+    <value>Ctrl+X is already Cut. </value>
+  </data>
+  <data name="Nucleo.Escenario" xml:space="preserve">
+    <value>Stage</value>
+  </data>
+  <data name="Nucleo.Tiempos" xml:space="preserve">
+    <value>Timers</value>
+  </data>
+  <data name="Nucleo.CuentaRegresiva" xml:space="preserve">
+    <value>Countdown</value>
+  </data>
+  <data name="Nucleo.PrenderOApagarLa" xml:space="preserve">
+    <value>Turn the stage screen on or off</value>
+  </data>
+  <data name="Nucleo.CronometroArrancarOPausar" xml:space="preserve">
+    <value>Stopwatch: start or pause</value>
+  </data>
+  <data name="Nucleo.CronometroVolverACero" xml:space="preserve">
+    <value>Stopwatch: reset to zero</value>
+  </data>
+  <data name="Nucleo.TemporizadorDeLaSeccion" xml:space="preserve">
+    <value>Section timer: start or pause</value>
+  </data>
+  <data name="Nucleo.TemporizadorPasarALa" xml:space="preserve">
+    <value>Timer: go to the next section</value>
+  </data>
+  <data name="Nucleo.TemporizadorSumarUnMinuto" xml:space="preserve">
+    <value>Timer: add a minute</value>
+  </data>
+  <data name="Nucleo.TemporizadorRestarUnMinuto" xml:space="preserve">
+    <value>Timer: take off a minute</value>
+  </data>
+  <data name="Nucleo.PausarOSeguir" xml:space="preserve">
+    <value>Pause or resume</value>
+  </data>
+  <data name="Nucleo.Sumar30Segundos" xml:space="preserve">
+    <value>Add 30 seconds</value>
+  </data>
+  <data name="Nucleo.Sumar1Minuto" xml:space="preserve">
+    <value>Add 1 minute</value>
+  </data>
+  <data name="Nucleo.Detener" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Nucleo.PonerElEscenario" xml:space="preserve">
+    <value>Show the stage “{0}”</value>
+  </data>
+  <data name="Nucleo.YaEsElAtajo" xml:space="preserve">
+    <value>{0} is already the shortcut of “{1}”. Remove it first or choose another.</value>
+  </data>
+  <data name="Nucleo.GitHubNoDioLa" xml:space="preserve">
+    <value>GitHub did not give the SHA-256 fingerprint of the file</value>
+  </data>
+  <data name="Nucleo.NoSePudoAbrir" xml:space="preserve">
+    <value>The downloaded update could not be opened; nothing was changed.</value>
+  </data>
+  <data name="Nucleo.ElZipTraeProgramas" xml:space="preserve">
+    <value>The .zip holds {0} .app programs and should hold one</value>
+  </data>
+  <data name="Nucleo.LaFirmaDelPrograma" xml:space="preserve">
+    <value>The signature of the downloaded program is not valid: {0}</value>
+  </data>
+  <data name="Nucleo.ElProgramaDescargadoDice" xml:space="preserve">
+    <value>The downloaded program says it is version “{0}” and should be {1}</value>
+  </data>
+  <data name="Nucleo.LaVersionNuevaYa" xml:space="preserve">
+    <value>The new version is no longer there; check for updates again.</value>
+  </data>
+  <data name="Nucleo.NoSePudoHacer" xml:space="preserve">
+    <value>The library could not be backed up; nothing was installed.</value>
+  </data>
+  <data name="Nucleo.NoSePudoEmpezar" xml:space="preserve">
+    <value>The program could not start to be replaced; you keep the version you have.</value>
+  </data>
+  <data name="Nucleo.GitHubPusoUnLimite" xml:space="preserve">
+    <value>GitHub put a limit on requests ({0})</value>
+  </data>
+  <data name="Nucleo.GitHubContesto" xml:space="preserve">
+    <value>GitHub answered {0} {1}</value>
+  </data>
+  <data name="Nucleo.GitHubMandoAlgoQue" xml:space="preserve">
+    <value>GitHub sent something that is not the list of versions</value>
+  </data>
+  <data name="Nucleo.NoHayConexionCon" xml:space="preserve">
+    <value>No connection to GitHub</value>
+  </data>
+  <data name="Nucleo.GitHubNoContestoA" xml:space="preserve">
+    <value>GitHub did not answer in time</value>
+  </data>
+  <data name="Nucleo.GitHubNoMandoUna" xml:space="preserve">
+    <value>GitHub did not send a list of versions.</value>
+  </data>
+  <data name="Nucleo.NoSePudoDescargar" xml:space="preserve">
+    <value>The update could not be downloaded. Check the internet connection and try again.</value>
+  </data>
+  <data name="Nucleo.LaActualizacionDescargadaNo" xml:space="preserve">
+    <value>The downloaded update is not valid; nothing was installed.</value>
+  </data>
+  <data name="Nucleo.ElNombreDelArchivo" xml:space="preserve">
+    <value>The file name is no good: {0}</value>
+  </data>
+  <data name="Nucleo.ElTamanoEsY" xml:space="preserve">
+    <value>The size is {0} and should be {1}</value>
+  </data>
+  <data name="Nucleo.ElSHA256Es" xml:space="preserve">
+    <value>The SHA-256 is {0} and should be {1}</value>
+  </data>
+  <data name="Nucleo.LaFirmaNoCoincide" xml:space="preserve">
+    <value>The signature does not match: the installed program is signed by “{0}” </value>
+  </data>
+  <data name="Nucleo.YElInstaladorPor" xml:space="preserve">
+    <value>and the installer by “{0}” (trusted: {1})</value>
+  </data>
+  <data name="Nucleo.YElInstaladorNo" xml:space="preserve">
+    <value>and the installer is not signed</value>
+  </data>
+  <data name="Nucleo.Version" xml:space="preserve">
+    <value>Version {0}
+
+{1}</value>
+  </data>
+  <data name="Nucleo.NoSeEncontroLa" xml:space="preserve">
+    <value>The song table was not found in </value>
+  </data>
+  <data name="Nucleo.NoSeEncontroLaTabla" xml:space="preserve">
+    <value>The lyrics table was not found in </value>
+  </data>
+  <data name="Nucleo.Musica" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="Nucleo.LaCopiaNoTiene" xml:space="preserve">
+    <value>The backup does not have the library inside.</value>
+  </data>
+  <data name="Nucleo.Cancion" xml:space="preserve">
+    <value>Song</value>
+  </data>
+  <data name="Nucleo.Sermon" xml:space="preserve">
+    <value>Sermon</value>
+  </data>
+  <data name="Nucleo.Medio" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="Nucleo.Medio2" xml:space="preserve">
+    <value>Media · {0}</value>
+  </data>
+  <data name="Nucleo.NoSeEncontroEl" xml:space="preserve">
+    <value>the file was not found.</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUnPDF" xml:space="preserve">
+    <value>the file is not a PDF or is damaged.</value>
+  </data>
+  <data name="Nucleo.ElPDFTieneContrasena" xml:space="preserve">
+    <value>the PDF has a password. Open it in Preview, type the password and save it again without it.</value>
+  </data>
+  <data name="Nucleo.NoSePudoLeer" xml:space="preserve">
+    <value>page {0} could not be read.</value>
+  </data>
+  <data name="Nucleo.NoHayMemoriaPara" xml:space="preserve">
+    <value>not enough memory to draw page {0}.</value>
+  </data>
+  <data name="Nucleo.NoSePudoDibujar" xml:space="preserve">
+    <value>page {0} could not be drawn.</value>
+  </data>
+  <data name="Nucleo.NoSePudoGuardar" xml:space="preserve">
+    <value>page {0} could not be saved in {1}.</value>
+  </data>
+  <data name="Nucleo.LaPaginaDelPDF" xml:space="preserve">
+    <value>The PDF page has no size.</value>
+  </data>
+  <data name="Nucleo.WindowsNoDioEl" xml:space="preserve">
+    <value>Windows did not give permission to install the update, so nothing was installed. You can try again and accept the permission.</value>
+  </data>
+  <data name="Nucleo.NoSePudoAbrirEl" xml:space="preserve">
+    <value>The update installer could not be opened, so nothing was installed.</value>
+  </data>
+  <data name="Nucleo.EstaPCNoPuede" xml:space="preserve">
+    <value>This computer cannot run the speech recognizer.</value>
+  </data>
+  <data name="Nucleo.SeDetuvo" xml:space="preserve">
+    <value>It stopped: {0}</value>
+  </data>
+  <data name="Nucleo.LaEntradaPredeterminadaDe" xml:space="preserve">
+    <value>The Windows default input</value>
+  </data>
+  <data name="Nucleo.LoQueSuenaEn" xml:space="preserve">
+    <value>What is playing on this computer: {0} (for testing)</value>
+  </data>
+  <data name="Nucleo.Unos550MB" xml:space="preserve">
+    <value>about 550 MB</value>
+  </data>
+  <data name="Nucleo.ComentarioProblema" xml:space="preserve">
+    <value>Something did not work</value>
+  </data>
+  <data name="Nucleo.ComentarioIdea" xml:space="preserve">
+    <value>I have an idea</value>
+  </data>
+  <data name="Nucleo.ComentarioGusto" xml:space="preserve">
+    <value>I liked something</value>
+  </data>
+  <data name="Nucleo.ComentarioOtro" xml:space="preserve">
+    <value>Something else</value>
+  </data>
+  <data name="Nucleo.FormatoTitulo" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Nucleo.FormatoTituloTexto" xml:space="preserve">
+    <value>Title and text</value>
+  </data>
+  <data name="Nucleo.FormatoTituloPuntos" xml:space="preserve">
+    <value>Title and points</value>
+  </data>
+  <data name="Nucleo.FormatoTituloPuntosTexto" xml:space="preserve">
+    <value>Title, points and text</value>
+  </data>
+  <data name="Nucleo.FormatoVersiculos" xml:space="preserve">
+    <value>Bible verses…</value>
+  </data>
+  <data name="Nucleo.FormatoAnuncioQr" xml:space="preserve">
+    <value>Announcement with QR…</value>
+  </data>
+  <data name="Nucleo.FormatoEnBlanco" xml:space="preserve">
+    <value>Blank</value>
+  </data>
+  <data name="Nucleo.VersionPrincipal" xml:space="preserve">
+    <value>Main version</value>
+  </data>
+  <data name="Nucleo.VersionNombre" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Nucleo.PaqueteDemasiadoGrande" xml:space="preserve">
+    <value>The package is too large.</value>
+  </data>
+  <data name="Nucleo.PlacaVideoReinicio" xml:space="preserve">
+    <value>The video card restarted</value>
+  </data>
+  <data name="Nucleo.PlacaVideoSinRespuesta" xml:space="preserve">
+    <value>The video card stopped responding</value>
+  </data>
 </root>

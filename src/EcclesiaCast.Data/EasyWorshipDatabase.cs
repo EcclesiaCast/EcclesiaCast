@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Text;
 using EcclesiaCast.Core.Songs;
 using Microsoft.Data.Sqlite;
@@ -89,7 +90,7 @@ public static class EasyWorshipDatabase
 
         using var connection = Open(songsPath);
         var table = FindTable(connection, ["title"])
-            ?? throw new InvalidDataException("No se encontró la tabla de canciones en " + Path.GetFileName(songsPath));
+            ?? throw new InvalidDataException(Say.T("No se encontró la tabla de canciones en ") + Path.GetFileName(songsPath));
         var columns = Columns(connection, table);
         string? Pick(params string[] names) => names.FirstOrDefault(n => columns.Contains(n));
 
@@ -128,7 +129,7 @@ public static class EasyWorshipDatabase
     {
         using var connection = Open(wordsPath);
         var table = FindTable(connection, ["song_id", "words"])
-            ?? throw new InvalidDataException("No se encontró la tabla de letras en " + Path.GetFileName(wordsPath));
+            ?? throw new InvalidDataException(Say.T("No se encontró la tabla de letras en ") + Path.GetFileName(wordsPath));
 
         var words = new Dictionary<long, List<string>>();
         using var command = connection.CreateCommand();

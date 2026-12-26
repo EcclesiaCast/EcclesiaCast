@@ -59,11 +59,13 @@ public sealed class StageDesignerViewModel
 
     /// <summary>The line of the picker for an arrangement.</summary>
     public string LayoutText(StageLayout layout) =>
-        ReferenceEquals(layout, InUse) ? string.Format(Textos.Escenario_Disenador_EnUsoMarca, layout.Name) : layout.Name;
+        ReferenceEquals(layout, InUse) ? string.Format(Textos.Escenario_Disenador_EnUsoMarca, Shown(layout)) : Shown(layout);
+
+    private static string Shown(StageLayout layout) => FactoryNames.Name(FactoryKind.Stage, layout.Name);
 
     /// <summary>What the window says about the arrangement the stage uses.</summary>
     public string InUseText =>
-        string.Format(Textos.Escenario_Disenador_SeUsa, InUse.Name);
+        string.Format(Textos.Escenario_Disenador_SeUsa, Shown(InUse));
 
     /// <summary>Whether «Usar este» does anything: the open arrangement is not the one in use.</summary>
     public bool CanUseCurrent => !ReferenceEquals(Current, InUse);
@@ -129,7 +131,7 @@ public sealed class StageDesignerViewModel
             return false;
         }
 
-        if (!Notice.Confirm(string.Format(Textos.Escenario_Disenador_Eliminar, Current.Name), Textos.Biblioteca_Sermones_MenuEliminar, destructive: true))
+        if (!Notice.Confirm(string.Format(Textos.Escenario_Disenador_Eliminar, Shown(Current)), Textos.Biblioteca_Sermones_MenuEliminar, destructive: true))
             return false;
 
         var index = _layouts.IndexOf(Current);

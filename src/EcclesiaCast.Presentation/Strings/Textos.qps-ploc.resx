@@ -10406,4 +10406,957 @@ Mïëñţŕãš ţãñţõ, ëñ ľã pãñţãľľã qüëđó ñëĝŕõ. ~~~~
   <data name="Principal.Salida.EnVentana" xml:space="preserve">
     <value>[⧉ Ëñ üñã vëñţãñã ~~~~~]</value>
   </data>
+  <data name="Biblia.Grupo.Ley" xml:space="preserve">
+    <value>[Ľëý ~~]</value>
+  </data>
+  <data name="Biblia.Grupo.Historicos" xml:space="preserve">
+    <value>[Ĥïšţóŕïçõš ~~~]</value>
+  </data>
+  <data name="Biblia.Grupo.Poeticos" xml:space="preserve">
+    <value>[Põéţïçõš ~~~]</value>
+  </data>
+  <data name="Biblia.Grupo.ProfetasMayores" xml:space="preserve">
+    <value>[Pŕõfëţãš mãýõŕëš ~~~~~]</value>
+  </data>
+  <data name="Biblia.Grupo.ProfetasMenores" xml:space="preserve">
+    <value>[Pŕõfëţãš mëñõŕëš ~~~~~]</value>
+  </data>
+  <data name="Biblia.Grupo.Evangelios" xml:space="preserve">
+    <value>[Ëvãñĝëľïõš ~~~]</value>
+  </data>
+  <data name="Biblia.Grupo.Hechos" xml:space="preserve">
+    <value>[Ĥëçĥõš ~~]</value>
+  </data>
+  <data name="Biblia.Grupo.CartasDePablo" xml:space="preserve">
+    <value>[Çãŕţãš đë Pãƀľõ ~~~~~]</value>
+  </data>
+  <data name="Biblia.Grupo.CartasGenerales" xml:space="preserve">
+    <value>[Çãŕţãš ĝëñëŕãľëš ~~~~~]</value>
+  </data>
+  <data name="Biblia.Grupo.Apocalipsis" xml:space="preserve">
+    <value>[Ãpõçãľïpšïš ~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Clasico" xml:space="preserve">
+    <value>[Çľášïçõ ~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Clasico.Descripcion" xml:space="preserve">
+    <value>[Ľëţŕã ƀľãñçã ý ĝŕüëšã šõƀŕë üñ đëĝŕãđé ãžüľ ñõçĥë, çõñ šõmƀŕã ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Aurora" xml:space="preserve">
+    <value>[Ãüŕõŕã ~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Aurora.Descripcion" xml:space="preserve">
+    <value>[Ľëţŕã ƀľãñçã šõƀŕë üñ đëĝŕãđé đë ãžüľ ã vïõľëţã, çëñţŕãđã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Claro" xml:space="preserve">
+    <value>[Çľãŕõ ~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Claro.Descripcion" xml:space="preserve">
+    <value>[Ľëţŕã õšçüŕã šõƀŕë üñ pãpëľ çáľïđõ, pãŕã šãľãš çõñ ľüž ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.SobreVideo" xml:space="preserve">
+    <value>[Šõƀŕë vïđëõ ~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.SobreVideo.Descripcion" xml:space="preserve">
+    <value>[Šïñ fõñđõ ý çõñ ľëţŕã çõñţõŕñëãđã, pãŕã põñëŕ üñ vïđëõ õ üñã fõţõ đëţŕáš ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.TercioInferior" xml:space="preserve">
+    <value>[Ţëŕçïõ ïñfëŕïõŕ ~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.TercioInferior.Descripcion" xml:space="preserve">
+    <value>[Šóľõ üñã fŕãñjã ãƀãjõ, pãŕã đëjãŕ ľïƀŕë ëľ ŕëšţõ đë ľã ïmãĝëñ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.TercioSuperior" xml:space="preserve">
+    <value>[Ţëŕçïõ šüpëŕïõŕ ~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.TercioSuperior.Descripcion" xml:space="preserve">
+    <value>[Šóľõ üñã fŕãñjã ãŕŕïƀã, pãŕã đëjãŕ ľïƀŕë ľã pãŕţë đë ãƀãjõ đë ľã ïmãĝëñ ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Elegante" xml:space="preserve">
+    <value>[Ëľëĝãñţë ~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Elegante.Descripcion" xml:space="preserve">
+    <value>[Šëŕïfã çľãŕã ý đëľĝãđã šõƀŕë üñ đëĝŕãđé çãšï ñëĝŕõ çõñ üñ ţõqüë çïŕüëľã ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.AltoContraste" xml:space="preserve">
+    <value>[Ãľţõ çõñţŕãšţë ~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.AltoContraste.Descripcion" xml:space="preserve">
+    <value>[Ľëţŕã ãmãŕïľľã šõƀŕë ñëĝŕõ: šë ľëë đëšđë ëľ fõñđõ đë ľã šãľã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.ALaIzquierda" xml:space="preserve">
+    <value>[Ã ľã ïžqüïëŕđã ~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.ALaIzquierda.Descripcion" xml:space="preserve">
+    <value>[Ţëẋţõ ã ľã ïžqüïëŕđã ý ãŕŕïƀã, šõƀŕë üñ đëĝŕãđé ãžüľ pëţŕóľëõ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasNegras" xml:space="preserve">
+    <value>[Fŕãñjãš ñëĝŕãš ~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasNegras.Descripcion" xml:space="preserve">
+    <value>[Çãđã ŕëñĝľóñ šõƀŕë üñã fŕãñjã ñëĝŕã, çõmõ üñ šüƀţíţüľõ: šë ľëë šõƀŕë çüãľqüïëŕ vïđëõ õ fõţõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasBlancas" xml:space="preserve">
+    <value>[Fŕãñjãš ƀľãñçãš ~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasBlancas.Descripcion" xml:space="preserve">
+    <value>[Ľëţŕã ñëĝŕã šõƀŕë üñã fŕãñjã ƀľãñçã põŕ ŕëñĝľóñ, ëñçïmã đëľ vïđëõ õ ľã fõţõ ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaNegraDeBordeABorde" xml:space="preserve">
+    <value>[Fŕãñjã ñëĝŕã đë ƀõŕđë ã ƀõŕđë ~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaNegraDeBordeABorde.Descripcion" xml:space="preserve">
+    <value>[Çãđã ŕëñĝľóñ šõƀŕë üñã fŕãñjã ñëĝŕã qüë çŕüžã ţõđã ľã pãñţãľľã ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaBlancaDeBordeABorde" xml:space="preserve">
+    <value>[Fŕãñjã ƀľãñçã đë ƀõŕđë ã ƀõŕđë ~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaBlancaDeBordeABorde.Descripcion" xml:space="preserve">
+    <value>[Ľëţŕã ñëĝŕã šõƀŕë fŕãñjãš ƀľãñçãš qüë çŕüžãñ ţõđã ľã pãñţãľľã ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasAbajo" xml:space="preserve">
+    <value>[Fŕãñjãš ãƀãjõ ~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasAbajo.Descripcion" xml:space="preserve">
+    <value>[Fŕãñjãš ñëĝŕãš ëñ ëľ ţëŕçïõ đë ãƀãjõ, pãŕã đëjãŕ vëŕ ëľ ŕëšţõ đëľ vïđëõ ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Moderno" xml:space="preserve">
+    <value>[Mõđëŕñõ ~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Moderno.Descripcion" xml:space="preserve">
+    <value>[Mãýúšçüľãš ŕëçţãš ý ëšpãçïõšãš šõƀŕë üñ đëĝŕãđé ãžüľ pŕõfüñđõ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Calido" xml:space="preserve">
+    <value>[Çáľïđõ ~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Calido.Descripcion" xml:space="preserve">
+    <value>[Šëŕïfã çŕëmã šõƀŕë üñ đëĝŕãđé mãŕŕóñ qüë šë ëñçïëñđë ĥãçïã ãƀãjõ ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Pizarra" xml:space="preserve">
+    <value>[Pïžãŕŕã ~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Pizarra.Descripcion" xml:space="preserve">
+    <value>[Ľëţŕã çľãŕã ý ŕëđõñđã šõƀŕë ĝŕïš pïžãŕŕã, šïñ šõmƀŕã ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QROfrenda" xml:space="preserve">
+    <value>[QŔ · Õfŕëñđã ~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QROfrenda.Descripcion" xml:space="preserve">
+    <value>[Đëĝŕãđé vëŕđë, ţíţüľõ çõñ ŕãýã đõŕãđã ý ëľ QŔ ĝŕãñđë ã ľã đëŕëçĥã ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRBienvenida" xml:space="preserve">
+    <value>[QŔ · Ɓïëñvëñïđã ~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRBienvenida.Descripcion" xml:space="preserve">
+    <value>[Ãžüľ çõñ ţõđõ çëñţŕãđõ: ëľ ţíţüľõ ãŕŕïƀã ý ëľ QŔ ĝŕãñđë ãƀãjõ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRAvisoClaro" xml:space="preserve">
+    <value>[QŔ · Ãvïšõ çľãŕõ ~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRAvisoClaro.Descripcion" xml:space="preserve">
+    <value>[Fõñđõ çľãŕõ, ľëţŕã ãžüľ ñõçĥë ý ëľ QŔ ã ľã ïžqüïëŕđã: pãŕã šãľãš çõñ ľüž ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRNoche" xml:space="preserve">
+    <value>[QŔ · Ñõçĥë ~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRNoche.Descripcion" xml:space="preserve">
+    <value>[Ñëĝŕõ çõñ ţíţüľõ ãmãŕïľľõ ƀïëñ ĝŕüëšõ ý ëľ QŔ ã ľã đëŕëçĥã: ëľ đë máš çõñţŕãšţë ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Amanecer" xml:space="preserve">
+    <value>[Ãmãñëçëŕ ~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Amanecer.Descripcion" xml:space="preserve">
+    <value>[Đëĝŕãđé íñđïĝõ ã çïŕüëľã, ţíţüľõš çõñ šëŕïfã ý üñã ŕãýã ámƀãŕ đëƀãjõ, ã ľã ïžqüïëŕđã ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Cartel" xml:space="preserve">
+    <value>[Çãŕţëľ ~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Cartel.Descripcion" xml:space="preserve">
+    <value>[Ľëţŕã ãñĝõšţã ëñ mãýúšçüľãš, ţíţüľõš ëñ üñ ƀľõqüë ãmãŕïľľõ, fõñđõ ĝŕãfïţõ ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.MarProfundo" xml:space="preserve">
+    <value>[Mãŕ pŕõfüñđõ ~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.MarProfundo.Descripcion" xml:space="preserve">
+    <value>[Đëĝŕãđé ãžüľ mãŕïñõ ã vëŕđë ãĝüã, çëñţŕãđõ, ţíţüľõš šõƀŕë üñã fŕãñjã ţŕãñšľúçïđã ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Bosque" xml:space="preserve">
+    <value>[Ɓõšqüë ~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Bosque.Descripcion" xml:space="preserve">
+    <value>[Đëĝŕãđé vëŕđë ƀõšqüë, šëŕïfã çľãŕã ý üñã ƀãŕŕã vëŕđë ĥõjã ãľ ľãđõ đë ľõš ţíţüľõš ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Vino" xml:space="preserve">
+    <value>[Vïñõ ~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Vino.Descripcion" xml:space="preserve">
+    <value>[Ɓõŕŕãvïñõ qüë šë õšçüŕëçë ĥãçïã ãƀãjõ, šëŕïfã çľášïçã, ŕãýãš đõŕãđãš, çëñţŕãđõ ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.AltoContraste" xml:space="preserve">
+    <value>[Ãľţõ çõñţŕãšţë ~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.AltoContraste.Descripcion" xml:space="preserve">
+    <value>[Ɓľãñçõ šõƀŕë ñëĝŕõ çõñ ţíţüľõš ãmãŕïľľõš ƀïëñ ĝŕüëšõš: šë ľëë đëšđë ëľ fõñđõ đë ľã šãľã ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Atardecer" xml:space="preserve">
+    <value>[Ãţãŕđëçëŕ ~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Atardecer.Descripcion" xml:space="preserve">
+    <value>[Đëĝŕãđé vïõľëţã ã çõŕãľ, ţõđõ ã ľã đëŕëçĥã, ţíţüľõš šõƀŕë üñ çüãđŕõ õšçüŕõ ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pizarra" xml:space="preserve">
+    <value>[Pïžãŕŕã ~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pizarra.Descripcion" xml:space="preserve">
+    <value>[Ĝŕïš pïžãŕŕã, ľëţŕã ŕëçţã ý ëšpãçïõšã, ƀãŕŕã ţüŕqüëšã ãľ ľãđõ đë ľõš ţíţüľõš ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pergamino" xml:space="preserve">
+    <value>[Pëŕĝãmïñõ ~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pergamino.Descripcion" xml:space="preserve">
+    <value>[Pãpëľ çáľïđõ çõñ ľëţŕã mãŕŕóñ ý üñã ŕãýã çõľõŕ ľãđŕïľľõ: pãŕã šãľãš çõñ ľüž ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Luz" xml:space="preserve">
+    <value>[Ľüž ~~]</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Luz.Descripcion" xml:space="preserve">
+    <value>[Ɓľãñçõ ã ĝŕïš fŕíõ, ľëţŕã ãžüľ ñõçĥë ý üñã ƀãŕŕã ãžüľ: ľïmpïõ ý ľümïñõšõ ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Moderna" xml:space="preserve">
+    <value>[Mõđëŕñã ~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Moderna.Descripcion" xml:space="preserve">
+    <value>[Pľãçã õšçüŕã çõñ pëšţãñã ý ľíñëã ţüŕqüëšã ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Vidrio" xml:space="preserve">
+    <value>[Vïđŕïõ ~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Vidrio.Descripcion" xml:space="preserve">
+    <value>[Pľãçã ţŕãñšľúçïđã qüë đëjã vëŕ ľã çámãŕã ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Clasica" xml:space="preserve">
+    <value>[Çľášïçã ~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Clasica.Descripcion" xml:space="preserve">
+    <value>[Đëĝŕãđé õšçüŕõ đëšđë ëľ ƀõŕđë ý ľëţŕã çõñ šëŕïfã ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Minimalista" xml:space="preserve">
+    <value>[Mïñïmãľïšţã ~~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Minimalista.Descripcion" xml:space="preserve">
+    <value>[Šïñ pľãçã, çõñ üñ ĥãľõ šüãvë đëţŕáš đë ľã ľëţŕã ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Noticiero" xml:space="preserve">
+    <value>[Ñõţïçïëŕõ ~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Noticiero.Descripcion" xml:space="preserve">
+    <value>[Ľëţŕã çõñ šõmƀŕã ý üñã ľíñëã ãmãŕïľľã ãľ çõšţãđõ ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Elegante" xml:space="preserve">
+    <value>[Ëľëĝãñţë ~~~]</value>
+  </data>
+  <data name="Fabrica.Broadcast.Elegante.Descripcion" xml:space="preserve">
+    <value>[Ľíñëã đõŕãđã fïñã đëƀãjõ đë ľã ľëţŕã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Agil" xml:space="preserve">
+    <value>[Áĝïľ ~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Agil.Descripcion" xml:space="preserve">
+    <value>[Üñ füñđïđõ çõŕţõ ëñ ţõđõ: ľã đë fáƀŕïçã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Suave" xml:space="preserve">
+    <value>[Šüãvë ~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Suave.Descripcion" xml:space="preserve">
+    <value>[Füñđïđõš ľëñţõš: ľã ľëţŕã ãpãŕëçë ý šë vã šïñ ãpüŕõ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Elegante" xml:space="preserve">
+    <value>[Ëľëĝãñţë ~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Elegante.Descripcion" xml:space="preserve">
+    <value>[Ëñţŕã šüƀïëñđõ đëšpãçïõ, çãmƀïã çõñ üñ füñđïđõ ý šë vã füñđïéñđõšë. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Ascenso" xml:space="preserve">
+    <value>[Ãšçëñšõ ~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Ascenso.Descripcion" xml:space="preserve">
+    <value>[Çãđã ţëẋţõ ñüëvõ šüƀë đëšđë ãƀãjõ ý ëľ ãñţëŕïõŕ šïĝüë šüƀïëñđõ ãľ ïŕšë. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Noticiero" xml:space="preserve">
+    <value>[Ñõţïçïëŕõ ~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Noticiero.Descripcion" xml:space="preserve">
+    <value>[Ëñţŕã ý çãmƀïã đëšľïžáñđõšë đëšđë ľã ïžqüïëŕđã, çõmõ üñ žóçãľõ đë ñõţïçïãš. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Cine" xml:space="preserve">
+    <value>[Çïñë ~~]</value>
+  </data>
+  <data name="Fabrica.Transition.Cine.Descripcion" xml:space="preserve">
+    <value>[Šë ãçõmõđã đëšđë üñ põçõ máš ĝŕãñđë, çõñ füñđïđõš ľãŕĝõš. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.AlCorte" xml:space="preserve">
+    <value>[Ãľ çõŕţë ~~~]</value>
+  </data>
+  <data name="Fabrica.Transition.AlCorte.Descripcion" xml:space="preserve">
+    <value>[Šïñ mõvïmïëñţõ: ľã ľëţŕã ãpãŕëçë ý đëšãpãŕëçë đë ĝõľpë. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.Clasica" xml:space="preserve">
+    <value>[Çľášïçã ~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.Moderna" xml:space="preserve">
+    <value>[Mõđëŕñã ~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.Noticias" xml:space="preserve">
+    <value>[Ñõţïçïãš ~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.Vidrio" xml:space="preserve">
+    <value>[Vïđŕïõ ~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.Minima" xml:space="preserve">
+    <value>[Míñïmã ~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.Centrada" xml:space="preserve">
+    <value>[Çëñţŕãđã ~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.FotoYDegrade" xml:space="preserve">
+    <value>[Fõţõ ý đëĝŕãđé ~~~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.Bloques" xml:space="preserve">
+    <value>[Ɓľõqüëš ~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.TarjetaConFoto" xml:space="preserve">
+    <value>[Ţãŕjëţã çõñ fõţõ ~~~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.Evento" xml:space="preserve">
+    <value>[Ëvëñţõ ~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.MensajeDeHoy" xml:space="preserve">
+    <value>[Mëñšãjë đë ĥõý ~~~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.Cancion" xml:space="preserve">
+    <value>[Çãñçïóñ ~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.RedesConQR" xml:space="preserve">
+    <value>[Ŕëđëš çõñ QŔ ~~~~]</value>
+  </data>
+  <data name="Fabrica.NamePlate.Elegante" xml:space="preserve">
+    <value>[Ëľëĝãñţë ~~~]</value>
+  </data>
+  <data name="Fabrica.Countdown.Clasico" xml:space="preserve">
+    <value>[Çľášïçõ ~~~]</value>
+  </data>
+  <data name="Fabrica.Countdown.Grande" xml:space="preserve">
+    <value>[Ĝŕãñđë ~~]</value>
+  </data>
+  <data name="Fabrica.Countdown.Elegante" xml:space="preserve">
+    <value>[Ëľëĝãñţë ~~~]</value>
+  </data>
+  <data name="Fabrica.Countdown.Moderno" xml:space="preserve">
+    <value>[Mõđëŕñõ ~~~]</value>
+  </data>
+  <data name="Fabrica.Countdown.Neon" xml:space="preserve">
+    <value>[Ñëóñ ~~]</value>
+  </data>
+  <data name="Fabrica.Countdown.Sobrio" xml:space="preserve">
+    <value>[Šõƀŕïõ ~~]</value>
+  </data>
+  <data name="Fabrica.Stage.Cantantes" xml:space="preserve">
+    <value>[Çãñţãñţëš ~~~]</value>
+  </data>
+  <data name="Fabrica.Stage.Predicador" xml:space="preserve">
+    <value>[Pŕëđïçãđõŕ ~~~]</value>
+  </data>
+  <data name="Fabrica.Stage.IgualALaPantallaPrincipal" xml:space="preserve">
+    <value>[Ïĝüãľ ã ľã pãñţãľľã pŕïñçïpãľ ~~~~~~~~~]</value>
+  </data>
+  <data name="Fabrica.MediaTab.Fondos" xml:space="preserve">
+    <value>[Fõñđõš ~~]</value>
+  </data>
+  <data name="Fabrica.MediaTab.Anuncios" xml:space="preserve">
+    <value>[Ãñüñçïõš ~~~]</value>
+  </data>
+  <data name="Fabrica.MediaTab.YouTube" xml:space="preserve">
+    <value>[ÝõüŢüƀë ~~~]</value>
+  </data>
+  <data name="Fabrica.MediaTab.EventosPasados" xml:space="preserve">
+    <value>[Ëvëñţõš pãšãđõš ~~~~~]</value>
+  </data>
+  <data name="Fabrica.MediaTab.FondosDeEjemplo" xml:space="preserve">
+    <value>[Fõñđõš đë ëjëmpľõ ~~~~~~]</value>
+  </data>
+  <data name="Fabrica.MediaTab.FondosAgregados" xml:space="preserve">
+    <value>[Fõñđõš ãĝŕëĝãđõš ~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaListaDeBiblias" xml:space="preserve">
+    <value>[Ľã ľïšţã đë Ɓïƀľïãš ñõ šë püđõ ľëëŕ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaListaDeBibliasEs" xml:space="preserve">
+    <value>[Ľã ľïšţã đë Ɓïƀľïãš ëš đë õţŕõ fõŕmãţõ: ĥãçë fãľţã üñã vëŕšïóñ máš ñüëvã đëľ pŕõĝŕãmã. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.Espanol" xml:space="preserve">
+    <value>[Ëšpãñõľ ~~~]</value>
+  </data>
+  <data name="Nucleo.Ingles" xml:space="preserve">
+    <value>[Ïñĝľéš ~~]</value>
+  </data>
+  <data name="Nucleo.Portugues" xml:space="preserve">
+    <value>[Põŕţüĝüéš ~~~]</value>
+  </data>
+  <data name="Nucleo.Frances" xml:space="preserve">
+    <value>[Fŕãñçéš ~~~]</value>
+  </data>
+  <data name="Nucleo.Aleman" xml:space="preserve">
+    <value>[Ãľëmáñ ~~]</value>
+  </data>
+  <data name="Nucleo.Italiano" xml:space="preserve">
+    <value>[Ïţãľïãñõ ~~~]</value>
+  </data>
+  <data name="Nucleo.Guarani" xml:space="preserve">
+    <value>[Ĝüãŕãñí ~~~]</value>
+  </data>
+  <data name="Nucleo.Quechua" xml:space="preserve">
+    <value>[Qüëçĥüã ~~~]</value>
+  </data>
+  <data name="Nucleo.CriolloHaitiano" xml:space="preserve">
+    <value>[Çŕïõľľõ ĥãïţïãñõ ~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEs" xml:space="preserve">
+    <value>[Ëľ ãŕçĥïvõ ñõ ëš üñ pãqüëţë đë Ɓïƀľïãš: fãľţã ëľ mãñïfïëšţõ. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElManifiestoDelPaquete" xml:space="preserve">
+    <value>[Ëľ mãñïfïëšţõ đëľ pãqüëţë ñõ ţïëñë ľã ľïšţã đë vëŕšïõñëš. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUn" xml:space="preserve">
+    <value>[Ëľ ãŕçĥïvõ ñõ ëš üñ pãqüëţë đë Ɓïƀľïãš (ñõ ëš üñ žïp váľïđõ). ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElManifiestoDelPaqueteEsta" xml:space="preserve">
+    <value>[Ëľ mãñïfïëšţõ đëľ pãqüëţë ëšţá đãñãđõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElPaqueteNoTrae" xml:space="preserve">
+    <value>[Ëľ pãqüëţë ñõ ţŕãë ëľ ãŕçĥïvõ đë «{0}». ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElPaqueteEstaDanado" xml:space="preserve">
+    <value>[Ëľ pãqüëţë ëšţá đãñãđõ. ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaBibliaDelPaquete" xml:space="preserve">
+    <value>[Ľã Ɓïƀľïã «{0}» đëľ pãqüëţë ëšţá đãñãđã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElPaqueteTraeUn" xml:space="preserve">
+    <value>[Ëľ pãqüëţë ţŕãë üñ ãŕçĥïvõ đëmãšïãđõ ĝŕãñđë. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSeReconoceLa" xml:space="preserve">
+    <value>[Ñõ šë ŕëçõñõçë ľã ëšţŕüçţüŕã đëľ JŠÕÑ: šë ëšpëŕãƀã üñ ãŕŕëĝľõ đë ľïƀŕõš, õ üñ õƀjëţõ çõñ üñã pŕõpïëđãđ &quot;ƀõõķš&quot;. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTrae" xml:space="preserve">
+    <value>[Ëšţã Ɓïƀľïã ñõ ţŕãë ëľ ľïƀŕõ {0}. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TieneUnSoloCapitulo" xml:space="preserve">
+    <value>[{0} ţïëñë üñ šõľõ çãpíţüľõ: ëšçŕïƀïľõ çõmõ «{1} 1:{2}». ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TieneCapitulosNoHay" xml:space="preserve">
+    <value>[{0} ţïëñë {1} çãpíţüľõš: ñõ ĥãý çãpíţüľõ {2}. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTraeEl" xml:space="preserve">
+    <value>[Ëšţã Ɓïƀľïã ñõ ţŕãë ëľ çãpíţüľõ {0} đë {1}. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TieneUnSoloVersiculo" xml:space="preserve">
+    <value>[{0} {1} ţïëñë üñ šõľõ vëŕšíçüľõ: ñõ ĥãý vëŕšíçüľõ {2}. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TieneVersiculosNoHay" xml:space="preserve">
+    <value>[{0} {1} ţïëñë {2} vëŕšíçüľõš: ñõ ĥãý vëŕšíçüľõ {3}. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTraeVersiculos" xml:space="preserve">
+    <value>[Ëšţã Ɓïƀľïã ñõ ţŕãë vëŕšíçüľõš ëñ {0} {1}. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElArchivoXMLNo" xml:space="preserve">
+    <value>[Ëľ ãŕçĥïvõ ẊMĽ ñõ ëš üñã Ɓïƀľïã ëñ üñ fõŕmãţõ çõñõçïđõ (ëmpïëžã çõñ &lt;{0}&gt;). Šë ľëëñ Žëfãñïã (&lt;ẊMĽƁÏƁĽË&gt;) ý ÕpëñŠõñĝ (&lt;ƀïƀľë&gt;). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaPestanaNecesitaUn" xml:space="preserve">
+    <value>[Ľã pëšţãñã ñëçëšïţã üñ ñõmƀŕë. ~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.YaHayUnaPestana" xml:space="preserve">
+    <value>[Ýã ĥãý üñã pëšţãñã ľľãmãđã «{0}». ~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.VaEncimaDeTodo" xml:space="preserve">
+    <value>[Vã ëñçïmã đë ţõđõ: šë pŕõýëçţã ëñ pŕïmëŕ pľãñõ, ţãpãñđõ ľõ đëmáš, ý ñõ šïŕvë đë fõñđõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.FotosYVideosDe" xml:space="preserve">
+    <value>[Fõţõš ý vïđëõš đë Pïẋãƀãý ~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaRespuestaDeLa" xml:space="preserve">
+    <value>[Ľã ŕëšpüëšţã đë ľã ƀúšqüëđã ñõ šë püđõ ľëëŕ. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EnVivo" xml:space="preserve">
+    <value>[Ëñ vïvõ ~~~]</value>
+  </data>
+  <data name="Nucleo.ImagenesYVideos" xml:space="preserve">
+    <value>[Ïmáĝëñëš ý vïđëõš ~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EseTipoDeArchivo" xml:space="preserve">
+    <value>[Ëšë ţïpõ đë ãŕçĥïvõ ñõ ëš üñã ïmãĝëñ qüë šë püëđã üšãŕ (PÑĜ, JPĜ õ ƁMP). ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoEsUnArchivo" xml:space="preserve">
+    <value>[«{0}» ñõ ëš üñ ãŕçĥïvõ JŠÕÑ đë Ĥõľýŕïçš. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.DisenosParaSermones" xml:space="preserve">
+    <value>[Đïšëñõš pãŕã šëŕmõñëš ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TusDisenos" xml:space="preserve">
+    <value>[Ţüš đïšëñõš ~~~~]</value>
+  </data>
+  <data name="Nucleo.PlantillasListas" xml:space="preserve">
+    <value>[Pľãñţïľľãš ľïšţãš ~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TusTemas" xml:space="preserve">
+    <value>[Ţüš ţëmãš ~~~]</value>
+  </data>
+  <data name="Nucleo.TemaPrincipal" xml:space="preserve">
+    <value>[Ţëmã pŕïñçïpãľ ~~~~~]</value>
+  </data>
+  <data name="Nucleo.ComoEstaAhora" xml:space="preserve">
+    <value>[Çõmõ ëšţá ãĥõŕã ~~~~~]</value>
+  </data>
+  <data name="Nucleo.TodaviaNoTieneDiseno" xml:space="preserve">
+    <value>[Ţõđãvíã ñõ ţïëñë đïšëñõ: üšã ëľ ţëmã pŕïñçïpãľ đë ľãš çãñçïõñëš ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.SuTemaRetocadoA" xml:space="preserve">
+    <value>[Šü ţëmã, ŕëţõçãđõ ã mãñõ ~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TuDisenoRetocadoEn" xml:space="preserve">
+    <value>[Ţü đïšëñõ, ŕëţõçãđõ ëñ ëľ ëđïţõŕ đë đïšëñõ đëľ šëŕmóñ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TuDisenoGuardadoDesde" xml:space="preserve">
+    <value>[Ţü đïšëñõ, ĝüãŕđãđõ đëšđë ëľ ëđïţõŕ đëľ đïšëñõ đëľ šëŕmóñ ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.SuTemaPropio" xml:space="preserve">
+    <value>[Šü ţëmã pŕõpïõ ~~~~~]</value>
+  </data>
+  <data name="Nucleo.ComoLaDejasteEs" xml:space="preserve">
+    <value>[Çõmõ ľã đëjãšţë: ëš šóľõ đë ëšţã çãñçïóñ ý çãmƀïãŕ ëľ ţëmã pŕïñçïpãľ ñõ ľã ţõçã ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaCancionLoSigue" xml:space="preserve">
+    <value>[«{0}»: ľã çãñçïóñ ľõ šïĝüë, ý šï çãmƀïáš ëľ ţëmã pŕïñçïpãľ çãmƀïã ţãmƀïéñ ãçá ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.UnoDeTusTemas" xml:space="preserve">
+    <value>[Üñõ đë ţüš ţëmãš: ľã çãñçïóñ ľõ üšã ý šïĝüë šüš çãmƀïõš ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.QuedaComoTemaPropio" xml:space="preserve">
+    <value>[. Qüëđã çõmõ ţëmã pŕõpïõ đë ľã çãñçïóñ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaPresentacionEstaDanada" xml:space="preserve">
+    <value>[Ľã pŕëšëñţãçïóñ ëšţá đãñãđã. ~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUna" xml:space="preserve">
+    <value>[Ëľ ãŕçĥïvõ ñõ ëš üñã pŕëšëñţãçïóñ đë PõŵëŕPõïñţ. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ClicParaElegirUn" xml:space="preserve">
+    <value>[Çľïç pãŕã ëľëĝïŕ üñ fõñđõ pŕõpïõ đë ľã ƀïƀľïõţëçã õ üšãŕ ëľ qüë ëšţá ëñ pãñţãľľã (ţãmƀïéñ: çľïç đëŕëçĥõ ëñ üñã ïmãĝëñ õ vïđëõ đë Mëđïõš → «Üšãŕ çõmõ fõñđõ đë…»). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.SinFondoPropio" xml:space="preserve">
+    <value>[🖼 Šïñ fõñđõ pŕõpïõ ~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EsteSermonNoTiene" xml:space="preserve">
+    <value>[Ëšţë šëŕmóñ ñõ ţïëñë üñ fõñđõ pŕõpïõ: šë qüëđã ëľ qüë ëšţé püëšţõ. {0} ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EstaCancionNoTiene" xml:space="preserve">
+    <value>[Ëšţã çãñçïóñ ñõ ţïëñë üñ fõñđõ pŕõpïõ: šë qüëđã ëľ qüë ëšţé püëšţõ. {0} ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.FondoDelDiseno" xml:space="preserve">
+    <value>[🎨 Fõñđõ đëľ đïšëñõ: {0} ~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EsteSermonLlevaEl" xml:space="preserve">
+    <value>[Ëšţë šëŕmóñ ľľëvã ëľ fõñđõ đë šü đïšëñõ ({0}): šë vë mïëñţŕãš ñõ ĥãýã üñ fõñđõ đë Mëđïõš ëñ pãñţãľľã, qüë ľõ ţãpã. {1} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.FondoDeSuTema" xml:space="preserve">
+    <value>[🎨 Fõñđõ đë šü ţëmã: {0} ~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EstaCancionLlevaEl" xml:space="preserve">
+    <value>[Ëšţã çãñçïóñ ľľëvã ëľ fõñđõ đë šü ţëmã pŕõpïõ ({0}): šë vë mïëñţŕãš ñõ ĥãýã üñ fõñđõ đë Mëđïõš ëñ pãñţãľľã, qüë ľõ ţãpã. {1} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.Fondo" xml:space="preserve">
+    <value>[🎨 Fõñđõ: {0} ~~~~]</value>
+  </data>
+  <data name="Nucleo.CuandoProyectasEsteSermon" xml:space="preserve">
+    <value>[Çüãñđõ pŕõýëçţáš ëšţë šëŕmóñ šë põñë šõľã đë fõñđõ {0} (ľë ĝãñã ãľ fõñđõ đëľ ţëmã ý šãçã ľã ïmãĝëñ õ ëľ vïđëõ qüë ĥüƀïëŕã). Çľïç pãŕã çãmƀïãŕľõ õ qüïţãŕľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CuandoProyectasEstaCancion" xml:space="preserve">
+    <value>[Çüãñđõ pŕõýëçţáš ëšţã çãñçïóñ šë põñë šõľã đë fõñđõ {0} (ľë ĝãñã ãľ fõñđõ đëľ ţëmã ý šãçã ľã ïmãĝëñ õ ëľ vïđëõ qüë ĥüƀïëŕã). Çľïç pãŕã çãmƀïãŕľõ õ qüïţãŕľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.Biblia" xml:space="preserve">
+    <value>[🎨 Ɓïƀľïã: {0} ~~~~~]</value>
+  </data>
+  <data name="Nucleo.CuandoProyectasUnVersiculo" xml:space="preserve">
+    <value>[Çüãñđõ pŕõýëçţáš üñ vëŕšíçüľõ đëšpüéš đë õţŕã çõšã, šë põñë šõľõ đë fõñđõ {0} (ľë ĝãñã ãľ fõñđõ đëľ ţëmã ý šãçã ľã ïmãĝëñ õ ëľ vïđëõ qüë ĥüƀïëŕã). Çľïç pãŕã çãmƀïãŕľõ õ qüïţãŕľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.UnDegrade" xml:space="preserve">
+    <value>[üñ đëĝŕãđé ({0} → {1}) ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.UnColor" xml:space="preserve">
+    <value>[üñ çõľõŕ ({0}) ~~~~~]</value>
+  </data>
+  <data name="Nucleo.Degrade" xml:space="preserve">
+    <value>[đëĝŕãđé ~~~]</value>
+  </data>
+  <data name="Nucleo.Color" xml:space="preserve">
+    <value>[çõľõŕ ~~]</value>
+  </data>
+  <data name="Nucleo.Carbon" xml:space="preserve">
+    <value>[Çãŕƀóñ ~~]</value>
+  </data>
+  <data name="Nucleo.AzulNoche" xml:space="preserve">
+    <value>[Ãžüľ ñõçĥë ~~~]</value>
+  </data>
+  <data name="Nucleo.Azul" xml:space="preserve">
+    <value>[Ãžüľ ~~]</value>
+  </data>
+  <data name="Nucleo.Petroleo" xml:space="preserve">
+    <value>[Pëţŕóľëõ ~~~]</value>
+  </data>
+  <data name="Nucleo.VerdeBosque" xml:space="preserve">
+    <value>[Vëŕđë ƀõšqüë ~~~~]</value>
+  </data>
+  <data name="Nucleo.Bordo" xml:space="preserve">
+    <value>[Ɓõŕđó ~~]</value>
+  </data>
+  <data name="Nucleo.RojoOscuro" xml:space="preserve">
+    <value>[Ŕõjõ õšçüŕõ ~~~~]</value>
+  </data>
+  <data name="Nucleo.Violeta" xml:space="preserve">
+    <value>[Vïõľëţã ~~~]</value>
+  </data>
+  <data name="Nucleo.Purpura" xml:space="preserve">
+    <value>[Púŕpüŕã ~~~]</value>
+  </data>
+  <data name="Nucleo.Cafe" xml:space="preserve">
+    <value>[Çãfé ~~]</value>
+  </data>
+  <data name="Nucleo.DoradoViejo" xml:space="preserve">
+    <value>[Đõŕãđõ vïëjõ ~~~~]</value>
+  </data>
+  <data name="Nucleo.Crema" xml:space="preserve">
+    <value>[Çŕëmã ~~]</value>
+  </data>
+  <data name="Nucleo.Blanco" xml:space="preserve">
+    <value>[Ɓľãñçõ ~~]</value>
+  </data>
+  <data name="Nucleo.Noche" xml:space="preserve">
+    <value>[Ñõçĥë ~~]</value>
+  </data>
+  <data name="Nucleo.Amanecer" xml:space="preserve">
+    <value>[Ãmãñëçëŕ ~~~]</value>
+  </data>
+  <data name="Nucleo.Oceano" xml:space="preserve">
+    <value>[Õçéãñõ ~~]</value>
+  </data>
+  <data name="Nucleo.Brasas" xml:space="preserve">
+    <value>[Ɓŕãšãš ~~]</value>
+  </data>
+  <data name="Nucleo.Bosque" xml:space="preserve">
+    <value>[Ɓõšqüë ~~]</value>
+  </data>
+  <data name="Nucleo.Realeza" xml:space="preserve">
+    <value>[Ŕëãľëžã ~~~]</value>
+  </data>
+  <data name="Nucleo.Grafito" xml:space="preserve">
+    <value>[Ĝŕãfïţõ ~~~]</value>
+  </data>
+  <data name="Nucleo.Oro" xml:space="preserve">
+    <value>[Õŕõ ~~]</value>
+  </data>
+  <data name="Nucleo.DeArribaHaciaAbajo" xml:space="preserve">
+    <value>[Đë ãŕŕïƀã ĥãçïã ãƀãjõ ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.DeIzquierdaADerecha" xml:space="preserve">
+    <value>[Đë ïžqüïëŕđã ã đëŕëçĥã ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EnDiagonal" xml:space="preserve">
+    <value>[Ëñ đïãĝõñãľ ~~~~]</value>
+  </data>
+  <data name="Nucleo.UsaF5AF12" xml:space="preserve">
+    <value>[Üšá F5 ã F12, õ Çţŕľ çõñ üñã ľëţŕã õ üñ ñúmëŕõ (ţãmƀïéñ çõñ Šĥïfţ). ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.AltAbreLosMenus" xml:space="preserve">
+    <value>[Ãľţ ãƀŕë ľõš mëñúš đëľ pŕõĝŕãmã.  ~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.F1YaEsBlack" xml:space="preserve">
+    <value>[F1 ýã ëš Ɓľãçķ (pãñţãľľã ñëĝŕã).  ~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.F2YaEsClear" xml:space="preserve">
+    <value>[F2 ýã ëš Çľëãŕ (šãçãŕ ľã ľëţŕã).  ~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.F3YaEsLogo" xml:space="preserve">
+    <value>[F3 ýã ëš Ľõĝõ.  ~~~~~]</value>
+  </data>
+  <data name="Nucleo.F4YaEsSin" xml:space="preserve">
+    <value>[F4 ýã ëš Šïñ fõñđõ.  ~~~~~~]</value>
+  </data>
+  <data name="Nucleo.F10AbreElMenu" xml:space="preserve">
+    <value>[F10 ãƀŕë ëľ mëñú ëñ Ŵïñđõŵš.  ~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EsaTeclaYaLa" xml:space="preserve">
+    <value>[Ëšã ţëçľã ýã ľã üšã ëľ pŕõĝŕãmã õ Ŵïñđõŵš.  ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.UnaLetraOUn" xml:space="preserve">
+    <value>[Üñã ľëţŕã õ üñ ñúmëŕõ šõľõš šïŕvëñ pãŕã ëšçŕïƀïŕ: šümãľë Çţŕľ.  ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CtrlShiftZRehace" xml:space="preserve">
+    <value>[Çţŕľ+Šĥïfţ+Ž ŕëĥãçë ľõ ëšçŕïţõ ëñ ľãš çãjãš đë ţëẋţõ.  ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CtrlYaEsBuscar" xml:space="preserve">
+    <value>[Çţŕľ+{0} ýã ëš «Ɓüšçãŕ ëñ ţõđõ».  ~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CtrlZYaEs" xml:space="preserve">
+    <value>[Çţŕľ+Ž ýã ëš Đëšĥãçëŕ.  ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CtrlYYaEs" xml:space="preserve">
+    <value>[Çţŕľ+Ý ýã ëš Ŕëĥãçëŕ.  ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CtrlAYaElige" xml:space="preserve">
+    <value>[Çţŕľ+Ã ýã ëľïĝë ţõđõ (ľõš mëđïõš, õ ëľ ţëẋţõ đë üñã çãjã).  ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CtrlCYaEs" xml:space="preserve">
+    <value>[Çţŕľ+Ç ýã ëš Çõpïãŕ.  ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CtrlVYaEs" xml:space="preserve">
+    <value>[Çţŕľ+V ýã ëš Pëĝãŕ.  ~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CtrlXYaEs" xml:space="preserve">
+    <value>[Çţŕľ+Ẋ ýã ëš Çõŕţãŕ.  ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.Escenario" xml:space="preserve">
+    <value>[Ëšçëñãŕïõ ~~~]</value>
+  </data>
+  <data name="Nucleo.Tiempos" xml:space="preserve">
+    <value>[Ţïëmpõš ~~~]</value>
+  </data>
+  <data name="Nucleo.CuentaRegresiva" xml:space="preserve">
+    <value>[Çüëñţã ŕëĝŕëšïvã ~~~~~]</value>
+  </data>
+  <data name="Nucleo.PrenderOApagarLa" xml:space="preserve">
+    <value>[Pŕëñđëŕ õ ãpãĝãŕ ľã pãñţãľľã đëľ ëšçëñãŕïõ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CronometroArrancarOPausar" xml:space="preserve">
+    <value>[Çŕõñómëţŕõ: ãŕŕãñçãŕ õ pãüšãŕ ~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.CronometroVolverACero" xml:space="preserve">
+    <value>[Çŕõñómëţŕõ: võľvëŕ ã çëŕõ ~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TemporizadorDeLaSeccion" xml:space="preserve">
+    <value>[Ţëmpõŕïžãđõŕ đë ľã šëççïóñ: ãŕŕãñçãŕ õ pãüšãŕ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TemporizadorPasarALa" xml:space="preserve">
+    <value>[Ţëmpõŕïžãđõŕ: pãšãŕ ã ľã šëççïóñ šïĝüïëñţë ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TemporizadorSumarUnMinuto" xml:space="preserve">
+    <value>[Ţëmpõŕïžãđõŕ: šümãŕ üñ mïñüţõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.TemporizadorRestarUnMinuto" xml:space="preserve">
+    <value>[Ţëmpõŕïžãđõŕ: ŕëšţãŕ üñ mïñüţõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.PausarOSeguir" xml:space="preserve">
+    <value>[Pãüšãŕ õ šëĝüïŕ ~~~~~]</value>
+  </data>
+  <data name="Nucleo.Sumar30Segundos" xml:space="preserve">
+    <value>[Šümãŕ 30 šëĝüñđõš ~~~~~~]</value>
+  </data>
+  <data name="Nucleo.Sumar1Minuto" xml:space="preserve">
+    <value>[Šümãŕ 1 mïñüţõ ~~~~~]</value>
+  </data>
+  <data name="Nucleo.Detener" xml:space="preserve">
+    <value>[Đëţëñëŕ ~~~]</value>
+  </data>
+  <data name="Nucleo.PonerElEscenario" xml:space="preserve">
+    <value>[Põñëŕ ëľ ëšçëñãŕïõ «{0}» ~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.YaEsElAtajo" xml:space="preserve">
+    <value>[{0} ýã ëš ëľ ãţãjõ đë «{1}». Šãçášëľõ pŕïmëŕõ õ ëľëĝí õţŕõ. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.GitHubNoDioLa" xml:space="preserve">
+    <value>[ĜïţĤüƀ ñõ đïõ ľã ĥüëľľã ŠĤÃ-256 đëľ ãŕçĥïvõ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSePudoAbrir" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãƀŕïŕ ľã ãçţüãľïžãçïóñ đëšçãŕĝãđã; ñõ šë çãmƀïó ñãđã. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElZipTraeProgramas" xml:space="preserve">
+    <value>[Ëľ .žïp ţŕãë {0} pŕõĝŕãmãš .ãpp ý ţëñđŕíã qüë ţŕãëŕ üñõ ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaFirmaDelPrograma" xml:space="preserve">
+    <value>[Ľã fïŕmã đëľ pŕõĝŕãmã đëšçãŕĝãđõ ñõ ëš váľïđã: {0} ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElProgramaDescargadoDice" xml:space="preserve">
+    <value>[Ëľ pŕõĝŕãmã đëšçãŕĝãđõ đïçë šëŕ ľã vëŕšïóñ «{0}» ý ţëñđŕíã qüë šëŕ ľã {1} ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaVersionNuevaYa" xml:space="preserve">
+    <value>[Ľã vëŕšïóñ ñüëvã ýã ñõ ëšţá; ƀüšçá ľã ãçţüãľïžãçïóñ đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSePudoHacer" xml:space="preserve">
+    <value>[Ñõ šë püđõ ĥãçëŕ ľã çõpïã đë šëĝüŕïđãđ đë ľã ƀïƀľïõţëçã; ñõ šë ïñšţãľó ñãđã. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSePudoEmpezar" xml:space="preserve">
+    <value>[Ñõ šë püđõ ëmpëžãŕ ã çãmƀïãŕ ëľ pŕõĝŕãmã; qüëđã ľã vëŕšïóñ qüë ţëñéš. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.GitHubPusoUnLimite" xml:space="preserve">
+    <value>[ĜïţĤüƀ püšõ üñ ľímïţë đë pëđïđõš ({0}) ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.GitHubContesto" xml:space="preserve">
+    <value>[ĜïţĤüƀ çõñţëšţó {0} {1} ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.GitHubMandoAlgoQue" xml:space="preserve">
+    <value>[ĜïţĤüƀ mãñđó ãľĝõ qüë ñõ ëš ľã ľïšţã đë vëŕšïõñëš ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoHayConexionCon" xml:space="preserve">
+    <value>[Ñõ ĥãý çõñëẋïóñ çõñ ĜïţĤüƀ ~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.GitHubNoContestoA" xml:space="preserve">
+    <value>[ĜïţĤüƀ ñõ çõñţëšţó ã ţïëmpõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.GitHubNoMandoUna" xml:space="preserve">
+    <value>[ĜïţĤüƀ ñõ mãñđó üñã ľïšţã đë vëŕšïõñëš. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSePudoDescargar" xml:space="preserve">
+    <value>[Ñõ šë püđõ đëšçãŕĝãŕ ľã ãçţüãľïžãçïóñ. Ŕëvïšá ľã çõñëẋïóñ ã ïñţëŕñëţ ý pŕõƀá đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaActualizacionDescargadaNo" xml:space="preserve">
+    <value>[Ľã ãçţüãľïžãçïóñ đëšçãŕĝãđã ñõ ëš váľïđã; ñõ šë ïñšţãľó ñãđã. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElNombreDelArchivo" xml:space="preserve">
+    <value>[Ëľ ñõmƀŕë đëľ ãŕçĥïvõ ñõ šïŕvë: {0} ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElTamanoEsY" xml:space="preserve">
+    <value>[Ëľ ţãmãñõ ëš {0} ý ţëñđŕíã qüë šëŕ {1} ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElSHA256Es" xml:space="preserve">
+    <value>[Ëľ ŠĤÃ-256 ëš {0} ý ţëñđŕíã qüë šëŕ {1} ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaFirmaNoCoincide" xml:space="preserve">
+    <value>[Ľã fïŕmã ñõ çõïñçïđë: ëľ pŕõĝŕãmã ïñšţãľãđõ ëšţá fïŕmãđõ põŕ «{0}»  ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.YElInstaladorPor" xml:space="preserve">
+    <value>[ý ëľ ïñšţãľãđõŕ põŕ «{0}» (çõñfïãƀľë: {1}) ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.YElInstaladorNo" xml:space="preserve">
+    <value>[ý ëľ ïñšţãľãđõŕ ñõ ëšţá fïŕmãđõ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.Version" xml:space="preserve">
+    <value>[Vëŕšïóñ {0}
+
+{1} ~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSeEncontroLa" xml:space="preserve">
+    <value>[Ñõ šë ëñçõñţŕó ľã ţãƀľã đë çãñçïõñëš ëñ  ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSeEncontroLaTabla" xml:space="preserve">
+    <value>[Ñõ šë ëñçõñţŕó ľã ţãƀľã đë ľëţŕãš ëñ  ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.Musica" xml:space="preserve">
+    <value>[Múšïçã ~~]</value>
+  </data>
+  <data name="Nucleo.LaCopiaNoTiene" xml:space="preserve">
+    <value>[Ľã çõpïã ñõ ţïëñë ľã ƀïƀľïõţëçã ãđëñţŕõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.Cancion" xml:space="preserve">
+    <value>[Çãñçïóñ ~~~]</value>
+  </data>
+  <data name="Nucleo.Sermon" xml:space="preserve">
+    <value>[Šëŕmóñ ~~]</value>
+  </data>
+  <data name="Nucleo.Medio" xml:space="preserve">
+    <value>[Mëđïõ ~~]</value>
+  </data>
+  <data name="Nucleo.Medio2" xml:space="preserve">
+    <value>[Mëđïõ · {0} ~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSeEncontroEl" xml:space="preserve">
+    <value>[ñõ šë ëñçõñţŕó ëľ ãŕçĥïvõ. ~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUnPDF" xml:space="preserve">
+    <value>[ëľ ãŕçĥïvõ ñõ ëš üñ PĐF õ ëšţá đãñãđõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.ElPDFTieneContrasena" xml:space="preserve">
+    <value>[ëľ PĐF ţïëñë çõñţŕãšëñã. Ãƀŕïľõ ëñ Vïšţã Pŕëvïã, ëšçŕïƀí ľã çõñţŕãšëñã ý ĝüãŕđãľõ đë ñüëvõ šïñ ëľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSePudoLeer" xml:space="preserve">
+    <value>[ñõ šë püđõ ľëëŕ ľã páĝïñã {0}. ~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoHayMemoriaPara" xml:space="preserve">
+    <value>[ñõ ĥãý mëmõŕïã pãŕã đïƀüjãŕ ľã páĝïñã {0}. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSePudoDibujar" xml:space="preserve">
+    <value>[ñõ šë püđõ đïƀüjãŕ ľã páĝïñã {0}. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSePudoGuardar" xml:space="preserve">
+    <value>[ñõ šë püđõ ĝüãŕđãŕ ľã páĝïñã {0} ëñ {1}. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaPaginaDelPDF" xml:space="preserve">
+    <value>[Ľã páĝïñã đëľ PĐF ñõ ţïëñë ţãmãñõ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.WindowsNoDioEl" xml:space="preserve">
+    <value>[Ŵïñđõŵš ñõ đïõ ëľ pëŕmïšõ pãŕã ïñšţãľãŕ ľã ãçţüãľïžãçïóñ, ãší qüë ñõ šë ïñšţãľó ñãđã. Põđéš pŕõƀãŕ đë ñüëvõ ý ãçëpţãŕ ëľ pëŕmïšõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.NoSePudoAbrirEl" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãƀŕïŕ ëľ ïñšţãľãđõŕ đë ľã ãçţüãľïžãçïóñ, ãší qüë ñõ šë ïñšţãľó ñãđã. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.EstaPCNoPuede" xml:space="preserve">
+    <value>[Ëšţã PÇ ñõ püëđë çõŕŕëŕ ëľ ŕëçõñõçëđõŕ đë võž. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.SeDetuvo" xml:space="preserve">
+    <value>[Šë đëţüvõ: {0} ~~~~~]</value>
+  </data>
+  <data name="Nucleo.LaEntradaPredeterminadaDe" xml:space="preserve">
+    <value>[Ľã ëñţŕãđã pŕëđëţëŕmïñãđã đë Ŵïñđõŵš ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.LoQueSuenaEn" xml:space="preserve">
+    <value>[Ľõ qüë šüëñã ëñ ëšţã PÇ: {0} (pãŕã pŕõƀãŕ) ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.Unos550MB" xml:space="preserve">
+    <value>[üñõš 550 MƁ ~~~~]</value>
+  </data>
+  <data name="Nucleo.ComentarioProblema" xml:space="preserve">
+    <value>[Ãľĝõ ñõ füñçïõñó ~~~~~]</value>
+  </data>
+  <data name="Nucleo.ComentarioIdea" xml:space="preserve">
+    <value>[Ţëñĝõ üñã ïđëã ~~~~~]</value>
+  </data>
+  <data name="Nucleo.ComentarioGusto" xml:space="preserve">
+    <value>[Më ĝüšţó ãľĝõ ~~~~]</value>
+  </data>
+  <data name="Nucleo.ComentarioOtro" xml:space="preserve">
+    <value>[Õţŕã çõšã ~~~]</value>
+  </data>
+  <data name="Nucleo.FormatoTitulo" xml:space="preserve">
+    <value>[Ţíţüľõ ~~]</value>
+  </data>
+  <data name="Nucleo.FormatoTituloTexto" xml:space="preserve">
+    <value>[Ţíţüľõ ý ţëẋţõ ~~~~~]</value>
+  </data>
+  <data name="Nucleo.FormatoTituloPuntos" xml:space="preserve">
+    <value>[Ţíţüľõ ý püñţõš ~~~~~]</value>
+  </data>
+  <data name="Nucleo.FormatoTituloPuntosTexto" xml:space="preserve">
+    <value>[Ţíţüľõ, püñţõš ý ţëẋţõ ~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.FormatoVersiculos" xml:space="preserve">
+    <value>[Vëŕšíçüľõš đë ľã Ɓïƀľïã… ~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.FormatoAnuncioQr" xml:space="preserve">
+    <value>[Ãñüñçïõ çõñ QŔ… ~~~~~]</value>
+  </data>
+  <data name="Nucleo.FormatoEnBlanco" xml:space="preserve">
+    <value>[Ëñ ƀľãñçõ ~~~]</value>
+  </data>
+  <data name="Nucleo.VersionPrincipal" xml:space="preserve">
+    <value>[Vëŕšïóñ pŕïñçïpãľ ~~~~~~]</value>
+  </data>
+  <data name="Nucleo.VersionNombre" xml:space="preserve">
+    <value>[Vëŕšïóñ {0} ~~~~]</value>
+  </data>
+  <data name="Nucleo.PaqueteDemasiadoGrande" xml:space="preserve">
+    <value>[Ëľ pãqüëţë ëš đëmãšïãđõ ĝŕãñđë. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.PlacaVideoReinicio" xml:space="preserve">
+    <value>[Ľã pľãçã đë vïđëõ šë ŕëïñïçïó ~~~~~~~~~]</value>
+  </data>
+  <data name="Nucleo.PlacaVideoSinRespuesta" xml:space="preserve">
+    <value>[Ľã pľãçã đë vïđëõ đëjó đë ŕëšpõñđëŕ ~~~~~~~~~~~]</value>
+  </data>
 </root>

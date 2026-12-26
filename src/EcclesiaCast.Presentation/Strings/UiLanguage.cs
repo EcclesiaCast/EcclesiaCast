@@ -89,5 +89,9 @@ public static class UiLanguage
 #pragma warning disable CA2255 // The texts of this assembly need a language before anything reads them.
     [ModuleInitializer]
 #pragma warning restore CA2255
-    internal static void StartInSpanish() => Textos.Culture = CultureInfo.GetCultureInfo(Spanish);
+    internal static void StartInSpanish()
+    {
+        Textos.Culture = CultureInfo.GetCultureInfo(Spanish);
+        CoreMessages.Install();
+    }
 }

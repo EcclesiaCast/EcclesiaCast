@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Security.Cryptography;
 
 namespace EcclesiaCast.Core.Presentation;
@@ -36,7 +37,7 @@ public static class SlideImages
     {
         var extension = Path.GetExtension(source).ToLowerInvariant();
         if (!Extensions.Contains(extension))
-            throw new NotSupportedException("Ese tipo de archivo no es una imagen que se pueda usar (PNG, JPG o BMP).");
+            throw new NotSupportedException(Say.T("Ese tipo de archivo no es una imagen que se pueda usar (PNG, JPG o BMP)."));
 
         var bytes = File.ReadAllBytes(source);
         var name = Convert.ToHexString(SHA256.HashData(bytes), 0, 16).ToLowerInvariant() + extension;

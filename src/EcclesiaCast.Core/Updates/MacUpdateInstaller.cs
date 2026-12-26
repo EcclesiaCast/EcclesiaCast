@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Diagnostics;
 using System.Xml.Linq;
 
@@ -112,7 +113,7 @@ public sealed class MacUpdateInstaller(
             // as Windows does: the SHA-256 is the proof, so without one the
             // file is not used.
             if (offer.Installer.Sha256 is null)
-                throw UpdateException.NotValid("GitHub no dio la huella SHA-256 del archivo");
+                throw UpdateException.NotValid(Say.T("GitHub no dio la huella SHA-256 del archivo"));
 
             var problem = await UpdateVerifier.CheckAsync(zip, offer.Installer, cancellation);
             if (problem is not null)
@@ -141,7 +142,7 @@ public sealed class MacUpdateInstaller(
         {
             TryDeleteFolder(folder);
             throw new UpdateException(UpdateFailure.Unpack,
-                "No se pudo abrir la actualización descargada; no se cambió nada.",
+                Say.T("No se pudo abrir la actualización descargada; no se cambió nada."),
                 new IOException($"ditto terminó con {unpacked.ExitCode}: {unpacked.Output}"));
         }
 
@@ -149,7 +150,7 @@ public sealed class MacUpdateInstaller(
         if (apps.Length != 1)
         {
             TryDeleteFolder(folder);
-            throw UpdateException.NotValid($"El .zip trae {apps.Length} programas .app y tendría que traer uno");
+            throw UpdateException.NotValid(Say.F("El .zip trae {0} programas .app y tendría que traer uno", apps.Length));
         }
 
         var app = apps[0];
@@ -157,7 +158,7 @@ public sealed class MacUpdateInstaller(
         if (signature.ExitCode != 0)
         {
             TryDeleteFolder(folder);
-            throw UpdateException.NotValid($"La firma del programa descargado no es válida: {signature.Output}");
+            throw UpdateException.NotValid(Say.F("La firma del programa descargado no es válida: {0}", signature.Output));
         }
 
         var inside = BundleVersion(app);
@@ -165,7 +166,7 @@ public sealed class MacUpdateInstaller(
         if (inside != expected)
         {
             TryDeleteFolder(folder);
-            throw UpdateException.NotValid($"El programa descargado dice ser la versión «{inside}» y tendría que ser la {expected}");
+            throw UpdateException.NotValid(Say.F("El programa descargado dice ser la versión «{0}» y tendría que ser la {1}", inside, expected));
         }
 
         // «Cancelar» pressed while codesign was ending: it finished, but the
@@ -190,7 +191,7 @@ public sealed class MacUpdateInstaller(
     public void HandOver(string newApp, string targetApp, AppVersion version, int processId, bool reopen)
     {
         if (!Directory.Exists(newApp))
-            throw new UpdateException(UpdateFailure.Unpack, "La versión nueva ya no está; buscá la actualización de nuevo.",
+            throw new UpdateException(UpdateFailure.Unpack, Say.T("La versión nueva ya no está; buscá la actualización de nuevo."),
                 new DirectoryNotFoundException(newApp));
 
         try
@@ -202,7 +203,7 @@ public sealed class MacUpdateInstaller(
             // As on Windows: without a copy there is no way back from a
             // migration that goes wrong, so the update does not go ahead.
             throw new UpdateException(UpdateFailure.Backup,
-                "No se pudo hacer la copia de seguridad de la biblioteca; no se instaló nada.", ex);
+                Say.T("No se pudo hacer la copia de seguridad de la biblioteca; no se instaló nada."), ex);
         }
 
         try
@@ -220,7 +221,7 @@ public sealed class MacUpdateInstaller(
                                        or System.ComponentModel.Win32Exception)
         {
             throw new UpdateException(UpdateFailure.Unpack,
-                "No se pudo empezar a cambiar el programa; queda la versión que tenés.", ex);
+                Say.T("No se pudo empezar a cambiar el programa; queda la versión que tenés."), ex);
         }
     }
 

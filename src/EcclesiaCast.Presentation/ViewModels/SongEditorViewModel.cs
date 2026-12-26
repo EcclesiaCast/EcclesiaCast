@@ -25,7 +25,7 @@ public sealed partial class SongEditorViewModel : ObservableObject
     public SongEditorViewModel(Song? existing, IReadOnlyList<SlideTheme> themes)
     {
         var choices = new List<SongThemeChoice> { new(null, Textos.Canciones_Editor_TemaPrincipal) };
-        choices.AddRange(themes.Select(t => new SongThemeChoice(t.Id, t.Name)));
+        choices.AddRange(themes.Select(t => new SongThemeChoice(t.Id, FactoryNames.Name(FactoryKind.Theme, t.Name))));
 
         // The song's own theme is not among the shared ones: offered apart, so
         // saving the lyrics does not take it away. Picking another one does.

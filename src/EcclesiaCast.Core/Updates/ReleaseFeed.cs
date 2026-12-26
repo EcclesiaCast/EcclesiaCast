@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
@@ -55,8 +56,8 @@ public sealed class ReleaseFeed(HttpClient client, string url = GitHubReleases.D
                 throw new UpdateCheckException(
                     UpdateCheckFailure.Unexpected,
                     limited
-                        ? $"GitHub puso un límite de pedidos ({(int)response.StatusCode})"
-                        : $"GitHub contestó {(int)response.StatusCode} {response.ReasonPhrase}");
+                        ? Say.F("GitHub puso un límite de pedidos ({0})", (int)response.StatusCode)
+                        : Say.F("GitHub contestó {0} {1}", (int)response.StatusCode, response.ReasonPhrase));
             }
 
             var json = await response.Content.ReadAsStringAsync(cancellation);
@@ -64,16 +65,16 @@ public sealed class ReleaseFeed(HttpClient client, string url = GitHubReleases.D
         }
         catch (JsonException ex)
         {
-            throw new UpdateCheckException(UpdateCheckFailure.Unexpected, "GitHub mandó algo que no es la lista de versiones", ex);
+            throw new UpdateCheckException(UpdateCheckFailure.Unexpected, Say.T("GitHub mandó algo que no es la lista de versiones"), ex);
         }
         catch (HttpRequestException ex)
         {
-            throw new UpdateCheckException(UpdateCheckFailure.NoConnection, "No hay conexión con GitHub", ex);
+            throw new UpdateCheckException(UpdateCheckFailure.NoConnection, Say.T("No hay conexión con GitHub"), ex);
         }
         catch (OperationCanceledException ex) when (!cancellation.IsCancellationRequested)
         {
             // HttpClient reports its own time limit as a cancellation.
-            throw new UpdateCheckException(UpdateCheckFailure.NoConnection, "GitHub no contestó a tiempo", ex);
+            throw new UpdateCheckException(UpdateCheckFailure.NoConnection, Say.T("GitHub no contestó a tiempo"), ex);
         }
     }
 }

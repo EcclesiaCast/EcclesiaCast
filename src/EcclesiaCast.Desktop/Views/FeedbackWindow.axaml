@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="using:EcclesiaCast.Desktop.Converters"
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
@@ -26,7 +27,13 @@
 
         <TextBlock Classes="label" Text="{t:T Comentarios.Tipo}"/>
         <ComboBox Name="KindBox" ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind}"
-                  HorizontalAlignment="Stretch" Margin="0,0,0,12"/>
+                  HorizontalAlignment="Stretch" Margin="0,0,0,12">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <TextBlock Text="{Binding Converter={x:Static conv:FactoryNameConverter.Message}}"/>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
 
         <TextBlock Classes="label" Text="{t:T Comentarios.Texto}"/>
         <TextBox Name="CommentBox" Classes="field" Height="110" AcceptsReturn="True" TextWrapping="Wrap"
