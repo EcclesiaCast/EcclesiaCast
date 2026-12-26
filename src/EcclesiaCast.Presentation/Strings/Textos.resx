@@ -6614,4 +6614,412 @@ La copia se parece al original y es la que se proyecta; tu archivo queda como es
     <value>«{0}» de fondo, con {1:0} % de desenfoque.</value>
     <comment>Buscar en todo. {0}: logo.Name. {1}: logo.BackgroundBlur.</comment>
   </data>
+  <data name="FondoCancion.SinFondo" xml:space="preserve">
+    <value>🖼 Sin fondo propio</value>
+    <comment>Fondo propio de una canción.</comment>
+  </data>
+  <data name="FondoCancion.Etiqueta" xml:space="preserve">
+    <value>🖼 Fondo: {0}</value>
+    <comment>Fondo propio de una canción. {0}: media.Name.</comment>
+  </data>
+  <data name="FondoCancion.EtiquetaSinIcono" xml:space="preserve">
+    <value>Fondo: {0}</value>
+    <comment>Fondo propio de una canción. {0}: media.Name.</comment>
+  </data>
+  <data name="FondoCancion.Ayuda" xml:space="preserve">
+    <value>Cuando proyectás esta canción se pone sola de fondo «{0}». Clic para cambiarlo o quitarlo.</value>
+    <comment>Fondo propio de una canción. {0}: media.Name.</comment>
+  </data>
+  <data name="FondoCancion.SirveImagen" xml:space="preserve">
+    <value>Como fondo de una canción sirve una imagen, un video o un YouTube.</value>
+    <comment>Fondo propio de una canción.</comment>
+  </data>
+  <data name="FondoCancion.Quitado" xml:space="preserve">
+    <value>«{0}» ya no tiene un fondo propio.</value>
+    <comment>Fondo propio de una canción. {0}: song.Title.</comment>
+  </data>
+  <data name="FondoCancion.VaAUsar" xml:space="preserve">
+    <value>«{0}» va a usar el fondo «{1}» cada vez que la proyectes.</value>
+    <comment>Fondo propio de una canción. {0}: song.Title. {1}: media.Name.</comment>
+  </data>
+  <data name="Canciones.Orden.Trabado" xml:space="preserve">
+    <value>🔒 El orden de las diapositivas está trabado. Para moverlas, tocá «🔒 Orden trabado» arriba de las diapositivas.</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Deshacer.Ayuda" xml:space="preserve">
+    <value>Deshacer el último cambio de la canción (Ctrl+Z)</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Rehacer.Ayuda" xml:space="preserve">
+    <value>Rehacer lo que se deshizo (Ctrl+Y)</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Deshacer.Trabado" xml:space="preserve">
+    <value>Con el orden trabado (🔒) no se deshace ni se rehace. Destrabá el candado para usar Ctrl+Z / Ctrl+Y.</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Deshacer.Con" xml:space="preserve">
+    <value>Deshacer: {0} ({1})</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas. {0}: undo. {1}: Keys("Ctrl+Z").</comment>
+  </data>
+  <data name="Canciones.Deshacer.Nada" xml:space="preserve">
+    <value>No hay cambios para deshacer en esta canción (Ctrl+Z)</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Rehacer.Con" xml:space="preserve">
+    <value>Rehacer: {0} ({1})</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas. {0}: redo. {1}: Keys("Ctrl+Y").</comment>
+  </data>
+  <data name="Canciones.Rehacer.Nada" xml:space="preserve">
+    <value>No hay nada para rehacer (Ctrl+Y)</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Deshacer.NadaEstado" xml:space="preserve">
+    <value>No hay cambios para deshacer en esta canción.</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Deshacer.Hecho" xml:space="preserve">
+    <value>↶ Se deshizo: {0}. {1}</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas. {0}: step.What. {1}: Keys(Textos.Canciones_Deshacer_CtrlY).</comment>
+  </data>
+  <data name="Canciones.Rehacer.NadaEstado" xml:space="preserve">
+    <value>No hay nada para rehacer en esta canción.</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Rehacer.Hecho" xml:space="preserve">
+    <value>↷ Se volvió a hacer: {0}.</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas. {0}: step.What.</comment>
+  </data>
+  <data name="Canciones.Deshacer.TrabadoEstado" xml:space="preserve">
+    <value>🔒 Con el orden trabado no se deshace ni se rehace. Tocá «🔒 Orden trabado» para destrabarlo.</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Deshacer.GuardarAccion" xml:space="preserve">
+    <value>Guardar la canción «{0}» (deshacer/rehacer)</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas. {0}: song.Title.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.Nueva" xml:space="preserve">
+    <value>Nueva diapositiva</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.NuevaTexto" xml:space="preserve">
+    <value>Escribí la letra de la diapositiva nueva. Un renglón en blanco no la parte: queda todo en esta.</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Buscar.Contador" xml:space="preserve">
+    <value>{0} de {1}</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas. {0}: _lyricsMatchIndex + 1. {1}: _lyricsMatches.Count.</comment>
+  </data>
+  <data name="Canciones.Deshacer.CtrlY" xml:space="preserve">
+    <value>Ctrl+Y lo vuelve a hacer.</value>
+    <comment>Editar la canción abierta: deshacer, orden trabado y diapositivas.</comment>
+  </data>
+  <data name="Canciones.Tema.Propio" xml:space="preserve">
+    <value>🎨 Tema propio</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Tema.PropioAyuda" xml:space="preserve">
+    <value>Esta canción tiene su propio tema: cambiar el tema principal no la toca. Clic para elegir otro viéndola con cada uno, o volver al principal.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Tema.Con" xml:space="preserve">
+    <value>🎨 Tema: {0}</value>
+    <comment>Canciones y sermones. {0}: ResolveSongTheme(song).Name.</comment>
+  </data>
+  <data name="Canciones.Tema.ConAyuda" xml:space="preserve">
+    <value>Esta canción usa otro tema, no el principal. Clic para elegir otro viéndola con cada uno, o volver al principal.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Tema.Principal" xml:space="preserve">
+    <value>🎨 Tema principal</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Tema.PrincipalAyuda" xml:space="preserve">
+    <value>Esta canción sigue al tema principal. Clic para elegirle otro viéndola con cada uno: tus temas o una plantilla lista.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Lineas.Todas" xml:space="preserve">
+    <value>Las canciones se ven con todas sus líneas por diapositiva.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Accion.Abrir" xml:space="preserve">
+    <value>Abrir la canción «{0}»</value>
+    <comment>Canciones y sermones. {0}: SelectedSong?.Title.</comment>
+  </data>
+  <data name="Canciones.DisenoSoloCanciones" xml:space="preserve">
+    <value>El diseño es para canciones; la Biblia usa su tema global (🎨 Temas).</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Cambio.Diseno" xml:space="preserve">
+    <value>los cambios del diseño</value>
+    <comment>Canciones y sermones. Entra en «Deshacer: {0}».</comment>
+  </data>
+  <data name="Canciones.Accion.Guardar" xml:space="preserve">
+    <value>Guardar la canción «{0}»</value>
+    <comment>Canciones y sermones. {0}: SelectedSong.Title.</comment>
+  </data>
+  <data name="Canciones.DisenoGuardado" xml:space="preserve">
+    <value>Diseño de la canción guardado.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.TextoVacio" xml:space="preserve">
+    <value>El texto no puede quedar vacío.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Cambio.Texto" xml:space="preserve">
+    <value>corregir el texto de «{0}»</value>
+    <comment>Canciones y sermones. Entra en «Deshacer: {0}». {0}: section.Label.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.Corregida" xml:space="preserve">
+    <value>Texto de la diapositiva corregido.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.Copiada" xml:space="preserve">
+    <value>Diapositiva copiada.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.Pegada" xml:space="preserve">
+    <value>Diapositiva pegada.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Cambio.Pegar" xml:space="preserve">
+    <value>pegar «{0}»</value>
+    <comment>Canciones y sermones. {0}: c.Label.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.Duplicada" xml:space="preserve">
+    <value>Diapositiva duplicada.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Cambio.Duplicar" xml:space="preserve">
+    <value>duplicar «{0}»</value>
+    <comment>Canciones y sermones. {0}: section.Label.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.AlMenosUna" xml:space="preserve">
+    <value>Tiene que quedar al menos una diapositiva.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.DestrabaParaVolver" xml:space="preserve">
+    <value>Para traerla de vuelta: destrabá el candado (🔒) y apretá Ctrl+Z.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.CtrlZVuelve" xml:space="preserve">
+    <value>Ctrl+Z la trae de vuelta.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.Eliminada" xml:space="preserve">
+    <value>Diapositiva eliminada. {0}</value>
+    <comment>Canciones y sermones. {0}: Keys(undo).</comment>
+  </data>
+  <data name="Canciones.Cambio.Eliminar" xml:space="preserve">
+    <value>eliminar «{0}»</value>
+    <comment>Canciones y sermones. {0}: section.Label.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.EliminarPregunta" xml:space="preserve">
+    <value>¿Eliminar la diapositiva «{0}»?
+
+El orden está trabado (🔒): para deshacerlo después hay que destrabar el candado y apretar Ctrl+Z.</value>
+    <comment>Canciones y sermones. {0}: section.Label.</comment>
+  </data>
+  <data name="Canciones.Diapositiva.Movida" xml:space="preserve">
+    <value>«{0}» pasó al lugar {1}. {2}</value>
+    <comment>Canciones y sermones. {0}: from.Label. {1}: toIndex + 1. {2}: Keys(Textos.Canciones_Deshacer_CtrlZ).</comment>
+  </data>
+  <data name="Canciones.Cambio.Mover" xml:space="preserve">
+    <value>mover «{0}» al lugar {1}</value>
+    <comment>Canciones y sermones. {0}: from.Label. {1}: toIndex + 1.</comment>
+  </data>
+  <data name="Canciones.NoSeGuardoRepetida" xml:space="preserve">
+    <value>No se guardó «{0}»: ya había una canción con ese título.</value>
+    <comment>Canciones y sermones. {0}: created.Title.</comment>
+  </data>
+  <data name="Canciones.Reemplazada" xml:space="preserve">
+    <value>Canción "{0}" reemplazada.</value>
+    <comment>Canciones y sermones. {0}: saved.Title.</comment>
+  </data>
+  <data name="Canciones.GuardadaComo" xml:space="preserve">
+    <value>Canción guardada como "{0}".</value>
+    <comment>Canciones y sermones. {0}: saved.Title.</comment>
+  </data>
+  <data name="Canciones.Guardada" xml:space="preserve">
+    <value>Canción "{0}" guardada.</value>
+    <comment>Canciones y sermones. {0}: saved.Title.</comment>
+  </data>
+  <data name="Canciones.Cambio.Letra" xml:space="preserve">
+    <value>los cambios de la letra</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Actualizada" xml:space="preserve">
+    <value>Canción "{0}" actualizada.</value>
+    <comment>Canciones y sermones. {0}: saved.Title.</comment>
+  </data>
+  <data name="Canciones.EliminarPregunta" xml:space="preserve">
+    <value>¿Eliminar "{0}" de la biblioteca?
+
+Va a la papelera y se guarda 30 días: la podés recuperar desde Edición → Papelera.</value>
+    <comment>Canciones y sermones. {0}: SelectedSong.Title.</comment>
+  </data>
+  <data name="Canciones.MandarPapelera" xml:space="preserve">
+    <value>Mandar a la papelera</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Sermones.EnviadoPapelera" xml:space="preserve">
+    <value>Sermón enviado a la papelera (se guarda 30 días).</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.EnviadaPapelera" xml:space="preserve">
+    <value>Canción enviada a la papelera (se guarda 30 días).</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.PapeleraCerrada" xml:space="preserve">
+    <value>Papelera cerrada.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.ImportadaInternet" xml:space="preserve">
+    <value>«{0}» importada de internet.</value>
+    <comment>Canciones y sermones. {0}: imported[0].Title.</comment>
+  </data>
+  <data name="Canciones.ImportadasInternet" xml:space="preserve">
+    <value>{0} canciones importadas de internet.</value>
+    <comment>Canciones y sermones. {0}: imported.Count.</comment>
+  </data>
+  <data name="Canciones.ImportarArchivos.Titulo" xml:space="preserve">
+    <value>Importar canciones</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Importar.Filtro" xml:space="preserve">
+    <value>Canciones (*.txt, *.pro)</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Importar.FiltroTexto" xml:space="preserve">
+    <value>Texto plano (*.txt)</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Importar.Importadas" xml:space="preserve">
+    <value>{0} canciones importadas</value>
+    <comment>Canciones y sermones. Parte de una lista separada por comas. {0}: imported.</comment>
+  </data>
+  <data name="Canciones.Importar.Reemplazadas" xml:space="preserve">
+    <value>{0} reemplazadas</value>
+    <comment>Canciones y sermones. {0}: replaced.</comment>
+  </data>
+  <data name="Canciones.Importar.Descartadas" xml:space="preserve">
+    <value>{0} descartadas por repetidas</value>
+    <comment>Canciones y sermones. {0}: discarded.</comment>
+  </data>
+  <data name="Canciones.Importar.Omitidas" xml:space="preserve">
+    <value>{0} omitidas (vacías)</value>
+    <comment>Canciones y sermones. {0}: skipped.</comment>
+  </data>
+  <data name="Canciones.Importar.ConError" xml:space="preserve">
+    <value>{0} con error (ver log)</value>
+    <comment>Canciones y sermones. {0}: failed.</comment>
+  </data>
+  <data name="Canciones.Deshacer.CtrlZ" xml:space="preserve">
+    <value>Ctrl+Z lo deshace.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Lineas.Una" xml:space="preserve">
+    <value>Las canciones se parten en diapositivas de hasta {0} línea.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Lineas.Varias" xml:space="preserve">
+    <value>Las canciones se parten en diapositivas de hasta {0} líneas.</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Canciones.Duplicada" xml:space="preserve">
+    <value>Canción duplicada: "{0}".</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Sermones.Duplicado" xml:space="preserve">
+    <value>Sermón duplicado: "{0}".</value>
+    <comment>Canciones y sermones.</comment>
+  </data>
+  <data name="Escenario.Estado.Elegido" xml:space="preserve">
+    <value>Escenario: {0}.</value>
+    <comment>Pantalla de escenario. {0}: layout.Name.</comment>
+  </data>
+  <data name="Escenario.Estado.Guardados" xml:space="preserve">
+    <value>Escenarios guardados.</value>
+    <comment>Pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Estado.Apagado" xml:space="preserve">
+    <value>Pantalla de escenario apagada.</value>
+    <comment>Pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Estado.ElegiPantalla" xml:space="preserve">
+    <value>Elegí en qué pantalla va el escenario.</value>
+    <comment>Pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.TapariaSalida" xml:space="preserve">
+    <value>La vista de los músicos taparía lo que ve la congregación.
+
+Elegí otro monitor para el escenario.</value>
+    <comment>Pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.MismaPantalla" xml:space="preserve">
+    <value>El escenario y la salida no pueden ir en la misma pantalla</value>
+    <comment>Pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.TapariaPanel" xml:space="preserve">
+    <value>El escenario va a ocupar esta misma pantalla y va a tapar el panel del operador.
+
+Para cerrarlo, hacé doble clic sobre él.</value>
+    <comment>Pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.PrenderIgual" xml:space="preserve">
+    <value>Prender igual</value>
+    <comment>Pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Estado.En" xml:space="preserve">
+    <value>Escenario en {0}.</value>
+    <comment>Pantalla de escenario. {0}: display.Label.</comment>
+  </data>
+  <data name="Escenario.Estado.Cronometro" xml:space="preserve">
+    <value>Cronómetro del escenario en cero.</value>
+    <comment>Pantalla de escenario.</comment>
+  </data>
+  <data name="Temas.Actualizados" xml:space="preserve">
+    <value>Temas actualizados.</value>
+    <comment>Temas y pantallas.</comment>
+  </data>
+  <data name="Salida.Pantalla.Principal" xml:space="preserve">
+    <value>Pantalla {0} · {1}×{2} (principal)</value>
+    <comment>Temas y pantallas. Pantalla en la lista de salidas. {0}: número; {1} y {2}: tamaño.</comment>
+  </data>
+  <data name="Salida.Pantalla.Otra" xml:space="preserve">
+    <value>Pantalla {0} · {1}×{2}</value>
+    <comment>Temas y pantallas. Pantalla en la lista de salidas. {0}: número; {1} y {2}: tamaño.</comment>
+  </data>
+  <data name="Tiempos.AgregaSeccion" xml:space="preserve">
+    <value>Agregá una sección</value>
+    <comment>Pestaña Tiempos.</comment>
+  </data>
+  <data name="Tiempos.UltimaSeccion" xml:space="preserve">
+    <value>«{0}» es la última sección.</value>
+    <comment>Pestaña Tiempos. {0}: row.Name.</comment>
+  </data>
+  <data name="Actualizar.HayNueva" xml:space="preserve">
+    <value>Hay una versión nueva de EcclesiaCast: la {0}. Tocá para ver qué trae y actualizar.</value>
+    <comment>Actualizaciones. {0}: pending.Version.</comment>
+  </data>
+  <data name="Actualizar.Buscando" xml:space="preserve">
+    <value>Buscando actualizaciones…</value>
+    <comment>Actualizaciones.</comment>
+  </data>
+  <data name="Versiculos.Dividir.Si" xml:space="preserve">
+    <value>Versículos largos divididos en diapositivas de hasta {0} caracteres (queda en el tema de la Biblia).</value>
+    <comment>Versículos largos. {0}: (int)BibleSplitChars.</comment>
+  </data>
+  <data name="Versiculos.Dividir.No" xml:space="preserve">
+    <value>Los versículos ya no se dividen por cantidad de caracteres (queda en el tema de la Biblia).</value>
+    <comment>Versículos largos.</comment>
+  </data>
+  <data name="Principal.CreaUnaCancion" xml:space="preserve">
+    <value>Creá una canción con «➕ Agregar», o escribí un texto rápido y presioná Ctrl+Enter.</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="SeguirCancion.HayQueBajar" xml:space="preserve">
+    <value>Hace falta bajar una sola vez el reconocedor de voz ({0}). Queda en esta PC; lo que escucha no sale de acá.</value>
+    <comment>Ventana principal. {0}: speechEar.ModelSizeText.</comment>
+  </data>
 </root>

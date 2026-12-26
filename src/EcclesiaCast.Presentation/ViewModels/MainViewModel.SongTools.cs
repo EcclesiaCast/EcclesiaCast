@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -50,7 +51,7 @@ public sealed partial class MainViewModel
 
     /// <summary>Someone tried to drag a slide with the order locked: says how to unlock it.</summary>
     public void TellSlidesOrderIsLocked() =>
-        StatusText = "🔒 El orden de las diapositivas está trabado. Para moverlas, tocá «🔒 Orden trabado» arriba de las diapositivas.";
+        StatusText = Textos.Canciones_Orden_Trabado;
 
     /// <summary>A song slide that could be moved if the order were unlocked.</summary>
     public bool IsSongSlide(SlideItemViewModel? item) => SectionOf(item) is not null;
@@ -66,10 +67,10 @@ public sealed partial class MainViewModel
     private bool _canRedoSongChange;
 
     [ObservableProperty]
-    private string _undoSongHint = "Deshacer el último cambio de la canción (Ctrl+Z)";
+    private string _undoSongHint = Textos.Canciones_Deshacer_Ayuda;
 
     [ObservableProperty]
-    private string _redoSongHint = "Rehacer lo que se deshizo (Ctrl+Y)";
+    private string _redoSongHint = Textos.Canciones_Rehacer_Ayuda;
 
     private void UpdateSongUndoState()
     {
@@ -81,18 +82,18 @@ public sealed partial class MainViewModel
         {
             CanUndoSongChange = false;
             CanRedoSongChange = false;
-            UndoSongHint = RedoSongHint = Keys("Con el orden trabado (🔒) no se deshace ni se rehace. Destrabá el candado para usar Ctrl+Z / Ctrl+Y.");
+            UndoSongHint = RedoSongHint = Keys(Textos.Canciones_Deshacer_Trabado);
             return;
         }
 
         CanUndoSongChange = _songHistory.CanUndo(id);
         CanRedoSongChange = _songHistory.CanRedo(id);
         UndoSongHint = _songHistory.NextUndo(id) is { } undo
-            ? $"Deshacer: {undo} ({Keys("Ctrl+Z")})"
-            : Keys("No hay cambios para deshacer en esta canción (Ctrl+Z)");
+            ? string.Format(Textos.Canciones_Deshacer_Con, undo, Keys("Ctrl+Z"))
+            : Keys(Textos.Canciones_Deshacer_Nada);
         RedoSongHint = _songHistory.NextRedo(id) is { } redo
-            ? $"Rehacer: {redo} ({Keys("Ctrl+Y")})"
-            : Keys("No hay nada para rehacer (Ctrl+Y)");
+            ? string.Format(Textos.Canciones_Rehacer_Con, redo, Keys("Ctrl+Y"))
+            : Keys(Textos.Canciones_Rehacer_Nada);
     }
 
     /// <summary>
@@ -116,12 +117,12 @@ public sealed partial class MainViewModel
 
         if (SelectedSong is not { Id: > 0 } song || _songHistory.Undo(song.Id, SongSnapshot.Of(song)) is not { } step)
         {
-            StatusText = "No hay cambios para deshacer en esta canción.";
+            StatusText = Textos.Canciones_Deshacer_NadaEstado;
             return;
         }
 
         PutSongState(song, step.State);
-        StatusText = $"↶ Se deshizo: {step.What}. {Keys("Ctrl+Y lo vuelve a hacer.")}";
+        StatusText = string.Format(Textos.Canciones_Deshacer_Hecho, step.What, Keys(Textos.Canciones_Deshacer_CtrlY));
     }
 
     [RelayCommand]
@@ -132,12 +133,12 @@ public sealed partial class MainViewModel
 
         if (SelectedSong is not { Id: > 0 } song || _songHistory.Redo(song.Id, SongSnapshot.Of(song)) is not { } step)
         {
-            StatusText = "No hay nada para rehacer en esta canción.";
+            StatusText = Textos.Canciones_Rehacer_NadaEstado;
             return;
         }
 
         PutSongState(song, step.State);
-        StatusText = $"↷ Se volvió a hacer: {step.What}.";
+        StatusText = string.Format(Textos.Canciones_Rehacer_Hecho, step.What);
     }
 
     /// <summary>With the order locked, Ctrl+Z / Ctrl+Y only say how to unlock it.</summary>
@@ -146,14 +147,14 @@ public sealed partial class MainViewModel
         if (!SlidesOrderLocked)
             return false;
 
-        StatusText = "🔒 Con el orden trabado no se deshace ni se rehace. Tocá «🔒 Orden trabado» para destrabarlo.";
+        StatusText = Textos.Canciones_Deshacer_TrabadoEstado;
         return true;
     }
 
     private void PutSongState(Song song, SongSnapshot state)
     {
         state.ApplyTo(song);
-        NoteAction($"Guardar la canción «{song.Title}» (deshacer/rehacer)");
+        NoteAction(string.Format(Textos.Canciones_Deshacer_GuardarAccion, song.Title));
         var saved = _songs.Save(song);
         ReloadSongKeepingPlace(saved.Id);
         UpdateSongUndoState();
@@ -174,8 +175,8 @@ public sealed partial class MainViewModel
 
         var text = _quickTextEditor.Edit(
             string.Empty,
-            "Nueva diapositiva",
-            "Escribí la letra de la diapositiva nueva. Un renglón en blanco no la parte: queda todo en esta.");
+            Textos.Canciones_Diapositiva_Nueva,
+            Textos.Canciones_Diapositiva_NuevaTexto);
         if (string.IsNullOrWhiteSpace(text))
             return;
 
@@ -229,7 +230,7 @@ public sealed partial class MainViewModel
         if (_lyricsMatches.Count == 0)
         {
             _lyricsMatchIndex = -1;
-            LyricsSearchStatus = "Ninguna";
+            LyricsSearchStatus = Textos.Versiculos_Pregunta_Ninguna;
             return;
         }
 
@@ -247,7 +248,7 @@ public sealed partial class MainViewModel
 
         var current = _lyricsMatches[_lyricsMatchIndex];
         current.IsSearchCurrent = true;
-        LyricsSearchStatus = $"{_lyricsMatchIndex + 1} de {_lyricsMatches.Count}";
+        LyricsSearchStatus = string.Format(Textos.Canciones_Buscar_Contador, _lyricsMatchIndex + 1, _lyricsMatches.Count);
         LyricsMatchFocused?.Invoke(this, current);
     }
 

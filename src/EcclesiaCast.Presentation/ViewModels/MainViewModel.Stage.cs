@@ -18,6 +18,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -70,7 +71,7 @@ public sealed partial class MainViewModel
         ActiveStageLayout = layout;
         StageLayoutStore.Save(_settings, _stageLayouts, layout.Name);
         _stage.ApplyLayout(layout);
-        StatusText = $"Escenario: {layout.Name}.";
+        StatusText = string.Format(Textos.Escenario_Estado_Elegido, layout.Name);
     }
 
     /// <summary>Opens the editor; what it returns replaces the saved arrangements.</summary>
@@ -90,7 +91,7 @@ public sealed partial class MainViewModel
         ActiveStageLayout = result.Active.Clone();
         _stageLayouts[_stageLayouts.FindIndex(l => l.Name == result.Active.Name)] = ActiveStageLayout;
         _stage.ApplyLayout(ActiveStageLayout);
-        StatusText = "Escenarios guardados.";
+        StatusText = Textos.Escenario_Estado_Guardados;
     }
 
     private const string PreviewShowsStageKey = "layout.preview.stage";
@@ -260,13 +261,13 @@ public sealed partial class MainViewModel
         if (IsStageVisible)
         {
             _stage.Hide();
-            StatusText = "Pantalla de escenario apagada.";
+            StatusText = Textos.Escenario_Estado_Apagado;
             return;
         }
 
         if (SelectedStageDisplay is null)
         {
-            StatusText = "Elegí en qué pantalla va el escenario.";
+            StatusText = Textos.Escenario_Estado_ElegiPantalla;
             return;
         }
 
@@ -283,9 +284,8 @@ public sealed partial class MainViewModel
         if (display.Info.DeviceName == SelectedDisplay?.Info.DeviceName)
         {
             Notice.Show(
-                "La vista de los músicos taparía lo que ve la congregación.\n\n"
-                + "Elegí otro monitor para el escenario.",
-                "El escenario y la salida no pueden ir en la misma pantalla",
+                Textos.Escenario_TapariaSalida,
+                Textos.Escenario_MismaPantalla,
                 NoticeKind.Warning);
             return false;
         }
@@ -296,9 +296,8 @@ public sealed partial class MainViewModel
         if (_operatorScreen.Holds(display.Info))
         {
             var answer = Notice.Confirm(
-                "El escenario va a ocupar esta misma pantalla y va a tapar el panel del operador.\n\n"
-                + "Para cerrarlo, hacé doble clic sobre él.",
-                "Prender igual", "Cancelar", destructive: true);
+                Textos.Escenario_TapariaPanel,
+                Textos.Escenario_PrenderIgual, Textos.Actualizar_Cancelar, destructive: true);
             if (!answer)
                 return false;
         }
@@ -308,7 +307,7 @@ public sealed partial class MainViewModel
         _stage.ShowOn(display.Info, ActiveStageLayout);
         _settings.Set(StageDisplayKey, display.Info.DeviceName);
         RememberMonitor(StageMonitorKey, display.Info);
-        StatusText = $"Escenario en {display.Label}.";
+        StatusText = string.Format(Textos.Escenario_Estado_En, display.Label);
         return true;
     }
 
@@ -350,6 +349,6 @@ public sealed partial class MainViewModel
     {
         _stage.ResetTimer();
         UpdateTimes();
-        StatusText = "Cronómetro del escenario en cero.";
+        StatusText = Textos.Escenario_Estado_Cronometro;
     }
 }

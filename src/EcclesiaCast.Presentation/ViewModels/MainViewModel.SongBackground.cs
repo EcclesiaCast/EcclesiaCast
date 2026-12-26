@@ -4,6 +4,7 @@ using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -29,7 +30,7 @@ public sealed partial class MainViewModel
 
     /// <summary>«Fondo: Atardecer» (beside its picture) or «🖼 Sin fondo propio», over the slides.</summary>
     [ObservableProperty]
-    private string _songBackgroundLabel = "🖼 Sin fondo propio";
+    private string _songBackgroundLabel = Textos.FondoCancion_SinFondo;
 
     [ObservableProperty]
     private string _songBackgroundHint = string.Empty;
@@ -101,8 +102,8 @@ public sealed partial class MainViewModel
                 if (SelectedSong?.Id == songId && OwnBackgroundOf(SelectedSong)?.Id == media.Id)
                     SetSongCardBackdrop(frame);
             }));
-            SongBackgroundLabel = SongBackgroundPicture is null ? $"🖼 Fondo: {media.Name}" : $"Fondo: {media.Name}";
-            SongBackgroundHint = $"Cuando proyectás esta canción se pone sola de fondo «{media.Name}». Clic para cambiarlo o quitarlo.";
+            SongBackgroundLabel = SongBackgroundPicture is null ? string.Format(Textos.FondoCancion_Etiqueta, media.Name) : string.Format(Textos.FondoCancion_EtiquetaSinIcono, media.Name);
+            SongBackgroundHint = string.Format(Textos.FondoCancion_Ayuda, media.Name);
         }
         else if (song is not null && FillOf(song) is { } fill)
         {
@@ -120,7 +121,7 @@ public sealed partial class MainViewModel
             // Tanda M: a sermon whose design (or a song whose own theme) brings
             // a colour, a gradient or a picture says so, not «Sin fondo propio».
             var (label, hint) = song is null
-                ? ("🖼 Sin fondo propio", string.Empty)
+                ? (Textos.FondoCancion_SinFondo, string.Empty)
                 : SongBackgroundText.WithoutMedia(ResolveSongTheme(song), song.IsSermon,
                     new Core.Themes.SongThemes(_themes, _songs).StateOf(song));
             SongBackgroundLabel = label;
@@ -137,13 +138,13 @@ public sealed partial class MainViewModel
 
         if (media.Type is not (MediaType.Image or MediaType.Video or MediaType.YouTube))
         {
-            StatusText = "Como fondo de una canción sirve una imagen, un video o un YouTube.";
+            StatusText = Textos.FondoCancion_SirveImagen;
             return;
         }
 
         if (Playable(media).Behavior == MediaBehavior.Foreground)
         {
-            ExplainWhyNotABackground(media, "la letra");
+            ExplainWhyNotABackground(media, Textos.FondoDiapositiva_LaLetra);
             return;
         }
 
@@ -161,13 +162,13 @@ public sealed partial class MainViewModel
         var media = current is { Id: > 0 } ? _allMedia.FirstOrDefault(m => m.Id == current.Id) : null;
         if (media is not null && current!.Behavior == MediaBehavior.Foreground)
         {
-            ExplainWhyNotABackground(media, "la letra");
+            ExplainWhyNotABackground(media, Textos.FondoDiapositiva_LaLetra);
             return;
         }
 
         if (media is null || media.Type is not (MediaType.Image or MediaType.Video or MediaType.YouTube))
         {
-            StatusText = "No hay una imagen o un video de fondo en pantalla. Poné uno de Medios y volvé a tocar acá.";
+            StatusText = Textos.FondoDiapositiva_NoHayEnPantalla;
             return;
         }
 
@@ -187,19 +188,19 @@ public sealed partial class MainViewModel
         UpdateSongBackgroundLabel();
         if (hadFill)
             ReloadSongKeepingPlace(song.Id);
-        StatusText = $"«{song.Title}» ya no tiene un fondo propio.";
+        StatusText = string.Format(Textos.FondoCancion_Quitado, song.Title);
     }
 
     private void SetSongBackground(Song song, MediaItem media)
     {
-        NoteAction($"Fondo propio de «{song.Title}»: {media.Name}");
+        NoteAction(string.Format(Textos.Fondo_Accion_Propio, song.Title, media.Name));
         _songs.SetBackground(song.Id, media.Id);
         song.BackgroundMediaId = media.Id;
         var hadFill = DropSongFill(song);
         UpdateSongBackgroundLabel();
         if (hadFill)
             ReloadSongKeepingPlace(song.Id);
-        StatusText = $"«{song.Title}» va a usar el fondo «{media.Name}» cada vez que la proyectes.";
+        StatusText = string.Format(Textos.FondoCancion_VaAUsar, song.Title, media.Name);
 
         // The song is on the screen right now: the background changes now too.
         if (IsGridOnAir && _presentation.Background?.Id != media.Id)

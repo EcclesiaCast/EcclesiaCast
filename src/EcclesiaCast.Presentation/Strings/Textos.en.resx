@@ -5485,4 +5485,312 @@ The copy looks like the original and is the one that gets projected; your file s
   <data name="Busqueda.LogoDeFondo" xml:space="preserve">
     <value>“{0}” as the background, with {1:0}% blur.</value>
   </data>
+  <data name="FondoCancion.SinFondo" xml:space="preserve">
+    <value>🖼 No background of its own</value>
+  </data>
+  <data name="FondoCancion.Etiqueta" xml:space="preserve">
+    <value>🖼 Background: {0}</value>
+  </data>
+  <data name="FondoCancion.EtiquetaSinIcono" xml:space="preserve">
+    <value>Background: {0}</value>
+  </data>
+  <data name="FondoCancion.Ayuda" xml:space="preserve">
+    <value>When you project this song, “{0}” comes in as the background on its own. Click to change or remove it.</value>
+  </data>
+  <data name="FondoCancion.SirveImagen" xml:space="preserve">
+    <value>A song background can be an image, a video or a YouTube item.</value>
+  </data>
+  <data name="FondoCancion.Quitado" xml:space="preserve">
+    <value>“{0}” no longer has a background of its own.</value>
+  </data>
+  <data name="FondoCancion.VaAUsar" xml:space="preserve">
+    <value>“{0}” will use the background “{1}” whenever you project it.</value>
+  </data>
+  <data name="Canciones.Orden.Trabado" xml:space="preserve">
+    <value>🔒 The slide order is locked. To move them, click “🔒 Order locked” above the slides.</value>
+  </data>
+  <data name="Canciones.Deshacer.Ayuda" xml:space="preserve">
+    <value>Undo the last change to the song (Ctrl+Z)</value>
+  </data>
+  <data name="Canciones.Rehacer.Ayuda" xml:space="preserve">
+    <value>Redo what was undone (Ctrl+Y)</value>
+  </data>
+  <data name="Canciones.Deshacer.Trabado" xml:space="preserve">
+    <value>With the order locked (🔒) you can't undo or redo. Unlock it to use Ctrl+Z / Ctrl+Y.</value>
+  </data>
+  <data name="Canciones.Deshacer.Con" xml:space="preserve">
+    <value>Undo: {0} ({1})</value>
+  </data>
+  <data name="Canciones.Deshacer.Nada" xml:space="preserve">
+    <value>There are no changes to undo in this song (Ctrl+Z)</value>
+  </data>
+  <data name="Canciones.Rehacer.Con" xml:space="preserve">
+    <value>Redo: {0} ({1})</value>
+  </data>
+  <data name="Canciones.Rehacer.Nada" xml:space="preserve">
+    <value>There is nothing to redo (Ctrl+Y)</value>
+  </data>
+  <data name="Canciones.Deshacer.NadaEstado" xml:space="preserve">
+    <value>There are no changes to undo in this song.</value>
+  </data>
+  <data name="Canciones.Deshacer.Hecho" xml:space="preserve">
+    <value>↶ Undone: {0}. {1}</value>
+  </data>
+  <data name="Canciones.Rehacer.NadaEstado" xml:space="preserve">
+    <value>There is nothing to redo in this song.</value>
+  </data>
+  <data name="Canciones.Rehacer.Hecho" xml:space="preserve">
+    <value>↷ Redone: {0}.</value>
+  </data>
+  <data name="Canciones.Deshacer.TrabadoEstado" xml:space="preserve">
+    <value>🔒 With the order locked you can't undo or redo. Click “🔒 Order locked” to unlock it.</value>
+  </data>
+  <data name="Canciones.Deshacer.GuardarAccion" xml:space="preserve">
+    <value>Save the song “{0}” (undo/redo)</value>
+  </data>
+  <data name="Canciones.Diapositiva.Nueva" xml:space="preserve">
+    <value>New slide</value>
+  </data>
+  <data name="Canciones.Diapositiva.NuevaTexto" xml:space="preserve">
+    <value>Type the lyrics of the new slide. A blank line doesn't split it: everything stays in this one.</value>
+  </data>
+  <data name="Canciones.Buscar.Contador" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Canciones.Deshacer.CtrlY" xml:space="preserve">
+    <value>Ctrl+Y does it again.</value>
+  </data>
+  <data name="Canciones.Tema.Propio" xml:space="preserve">
+    <value>🎨 Own theme</value>
+  </data>
+  <data name="Canciones.Tema.PropioAyuda" xml:space="preserve">
+    <value>This song has its own theme: changing the main theme doesn't affect it. Click to pick another while seeing it with each one, or go back to the main one.</value>
+  </data>
+  <data name="Canciones.Tema.Con" xml:space="preserve">
+    <value>🎨 Theme: {0}</value>
+  </data>
+  <data name="Canciones.Tema.ConAyuda" xml:space="preserve">
+    <value>This song uses a different theme, not the main one. Click to pick another while seeing it with each one, or go back to the main one.</value>
+  </data>
+  <data name="Canciones.Tema.Principal" xml:space="preserve">
+    <value>🎨 Main theme</value>
+  </data>
+  <data name="Canciones.Tema.PrincipalAyuda" xml:space="preserve">
+    <value>This song follows the main theme. Click to choose another while seeing it with each one: your themes or a ready-made template.</value>
+  </data>
+  <data name="Canciones.Lineas.Todas" xml:space="preserve">
+    <value>Songs show all their lines on each slide.</value>
+  </data>
+  <data name="Canciones.Accion.Abrir" xml:space="preserve">
+    <value>Open the song “{0}”</value>
+  </data>
+  <data name="Canciones.DisenoSoloCanciones" xml:space="preserve">
+    <value>The design is for songs; the Bible uses its global theme (🎨 Themes).</value>
+  </data>
+  <data name="Canciones.Cambio.Diseno" xml:space="preserve">
+    <value>the design changes</value>
+  </data>
+  <data name="Canciones.Accion.Guardar" xml:space="preserve">
+    <value>Save the song “{0}”</value>
+  </data>
+  <data name="Canciones.DisenoGuardado" xml:space="preserve">
+    <value>Song design saved.</value>
+  </data>
+  <data name="Canciones.TextoVacio" xml:space="preserve">
+    <value>The text can't be left empty.</value>
+  </data>
+  <data name="Canciones.Cambio.Texto" xml:space="preserve">
+    <value>fix the text of “{0}”</value>
+  </data>
+  <data name="Canciones.Diapositiva.Corregida" xml:space="preserve">
+    <value>Slide text fixed.</value>
+  </data>
+  <data name="Canciones.Diapositiva.Copiada" xml:space="preserve">
+    <value>Slide copied.</value>
+  </data>
+  <data name="Canciones.Diapositiva.Pegada" xml:space="preserve">
+    <value>Slide pasted.</value>
+  </data>
+  <data name="Canciones.Cambio.Pegar" xml:space="preserve">
+    <value>paste “{0}”</value>
+  </data>
+  <data name="Canciones.Diapositiva.Duplicada" xml:space="preserve">
+    <value>Slide duplicated.</value>
+  </data>
+  <data name="Canciones.Cambio.Duplicar" xml:space="preserve">
+    <value>duplicate “{0}”</value>
+  </data>
+  <data name="Canciones.Diapositiva.AlMenosUna" xml:space="preserve">
+    <value>At least one slide has to remain.</value>
+  </data>
+  <data name="Canciones.Diapositiva.DestrabaParaVolver" xml:space="preserve">
+    <value>To bring it back: unlock (🔒) and press Ctrl+Z.</value>
+  </data>
+  <data name="Canciones.Diapositiva.CtrlZVuelve" xml:space="preserve">
+    <value>Ctrl+Z brings it back.</value>
+  </data>
+  <data name="Canciones.Diapositiva.Eliminada" xml:space="preserve">
+    <value>Slide deleted. {0}</value>
+  </data>
+  <data name="Canciones.Cambio.Eliminar" xml:space="preserve">
+    <value>delete “{0}”</value>
+  </data>
+  <data name="Canciones.Diapositiva.EliminarPregunta" xml:space="preserve">
+    <value>Delete the slide “{0}”?
+
+The order is locked (🔒): to undo it later, you'll have to unlock it and press Ctrl+Z.</value>
+  </data>
+  <data name="Canciones.Diapositiva.Movida" xml:space="preserve">
+    <value>“{0}” moved to position {1}. {2}</value>
+  </data>
+  <data name="Canciones.Cambio.Mover" xml:space="preserve">
+    <value>move “{0}” to position {1}</value>
+  </data>
+  <data name="Canciones.NoSeGuardoRepetida" xml:space="preserve">
+    <value>“{0}” wasn't saved: there was already a song with that title.</value>
+  </data>
+  <data name="Canciones.Reemplazada" xml:space="preserve">
+    <value>Song "{0}" replaced.</value>
+  </data>
+  <data name="Canciones.GuardadaComo" xml:space="preserve">
+    <value>Song saved as "{0}".</value>
+  </data>
+  <data name="Canciones.Guardada" xml:space="preserve">
+    <value>Song "{0}" saved.</value>
+  </data>
+  <data name="Canciones.Cambio.Letra" xml:space="preserve">
+    <value>the lyrics changes</value>
+  </data>
+  <data name="Canciones.Actualizada" xml:space="preserve">
+    <value>Song "{0}" updated.</value>
+  </data>
+  <data name="Canciones.EliminarPregunta" xml:space="preserve">
+    <value>Delete "{0}" from the library?
+
+It goes to the trash and is kept for 30 days: you can recover it from Edit → Trash.</value>
+  </data>
+  <data name="Canciones.MandarPapelera" xml:space="preserve">
+    <value>Move to trash</value>
+  </data>
+  <data name="Sermones.EnviadoPapelera" xml:space="preserve">
+    <value>Sermon moved to the trash (kept for 30 days).</value>
+  </data>
+  <data name="Canciones.EnviadaPapelera" xml:space="preserve">
+    <value>Song moved to the trash (kept for 30 days).</value>
+  </data>
+  <data name="Canciones.PapeleraCerrada" xml:space="preserve">
+    <value>Trash closed.</value>
+  </data>
+  <data name="Canciones.ImportadaInternet" xml:space="preserve">
+    <value>“{0}” imported from the internet.</value>
+  </data>
+  <data name="Canciones.ImportadasInternet" xml:space="preserve">
+    <value>{0} songs imported from the internet.</value>
+  </data>
+  <data name="Canciones.ImportarArchivos.Titulo" xml:space="preserve">
+    <value>Import songs</value>
+  </data>
+  <data name="Canciones.Importar.Filtro" xml:space="preserve">
+    <value>Songs (*.txt, *.pro)</value>
+  </data>
+  <data name="Canciones.Importar.FiltroTexto" xml:space="preserve">
+    <value>Plain text (*.txt)</value>
+  </data>
+  <data name="Canciones.Importar.Importadas" xml:space="preserve">
+    <value>{0} songs imported</value>
+  </data>
+  <data name="Canciones.Importar.Reemplazadas" xml:space="preserve">
+    <value>{0} replaced</value>
+  </data>
+  <data name="Canciones.Importar.Descartadas" xml:space="preserve">
+    <value>{0} skipped as duplicates</value>
+  </data>
+  <data name="Canciones.Importar.Omitidas" xml:space="preserve">
+    <value>{0} skipped (empty)</value>
+  </data>
+  <data name="Canciones.Importar.ConError" xml:space="preserve">
+    <value>{0} with errors (see the log)</value>
+  </data>
+  <data name="Canciones.Deshacer.CtrlZ" xml:space="preserve">
+    <value>Ctrl+Z undoes it.</value>
+  </data>
+  <data name="Canciones.Lineas.Una" xml:space="preserve">
+    <value>Songs are split into slides of up to {0} line.</value>
+  </data>
+  <data name="Canciones.Lineas.Varias" xml:space="preserve">
+    <value>Songs are split into slides of up to {0} lines.</value>
+  </data>
+  <data name="Canciones.Duplicada" xml:space="preserve">
+    <value>Song duplicated: "{0}".</value>
+  </data>
+  <data name="Sermones.Duplicado" xml:space="preserve">
+    <value>Sermon duplicated: "{0}".</value>
+  </data>
+  <data name="Escenario.Estado.Elegido" xml:space="preserve">
+    <value>Stage: {0}.</value>
+  </data>
+  <data name="Escenario.Estado.Guardados" xml:space="preserve">
+    <value>Stage layouts saved.</value>
+  </data>
+  <data name="Escenario.Estado.Apagado" xml:space="preserve">
+    <value>Stage screen off.</value>
+  </data>
+  <data name="Escenario.Estado.ElegiPantalla" xml:space="preserve">
+    <value>Choose which screen the stage goes on.</value>
+  </data>
+  <data name="Escenario.TapariaSalida" xml:space="preserve">
+    <value>The musicians' view would cover what the congregation sees.
+
+Choose another monitor for the stage.</value>
+  </data>
+  <data name="Escenario.MismaPantalla" xml:space="preserve">
+    <value>The stage and the output can't be on the same screen</value>
+  </data>
+  <data name="Escenario.TapariaPanel" xml:space="preserve">
+    <value>The stage will take over this same screen and cover the operator panel.
+
+To close it, double-click on it.</value>
+  </data>
+  <data name="Escenario.PrenderIgual" xml:space="preserve">
+    <value>Turn it on anyway</value>
+  </data>
+  <data name="Escenario.Estado.En" xml:space="preserve">
+    <value>Stage on {0}.</value>
+  </data>
+  <data name="Escenario.Estado.Cronometro" xml:space="preserve">
+    <value>Stage timer reset.</value>
+  </data>
+  <data name="Temas.Actualizados" xml:space="preserve">
+    <value>Themes updated.</value>
+  </data>
+  <data name="Salida.Pantalla.Principal" xml:space="preserve">
+    <value>Screen {0} · {1}×{2} (primary)</value>
+  </data>
+  <data name="Salida.Pantalla.Otra" xml:space="preserve">
+    <value>Screen {0} · {1}×{2}</value>
+  </data>
+  <data name="Tiempos.AgregaSeccion" xml:space="preserve">
+    <value>Add a section</value>
+  </data>
+  <data name="Tiempos.UltimaSeccion" xml:space="preserve">
+    <value>“{0}” is the last section.</value>
+  </data>
+  <data name="Actualizar.HayNueva" xml:space="preserve">
+    <value>There's a new version of EcclesiaCast: {0}. Click to see what's new and update.</value>
+  </data>
+  <data name="Actualizar.Buscando" xml:space="preserve">
+    <value>Checking for updates…</value>
+  </data>
+  <data name="Versiculos.Dividir.Si" xml:space="preserve">
+    <value>Long verses split into slides of up to {0} characters (saved in the Bible theme).</value>
+  </data>
+  <data name="Versiculos.Dividir.No" xml:space="preserve">
+    <value>Verses are no longer split by character count (saved in the Bible theme).</value>
+  </data>
+  <data name="Principal.CreaUnaCancion" xml:space="preserve">
+    <value>Create a song with “➕ Add”, or type a quick text and press Ctrl+Enter.</value>
+  </data>
+  <data name="SeguirCancion.HayQueBajar" xml:space="preserve">
+    <value>You need to download the speech recognizer just once ({0}). It stays on this PC; what it hears never leaves it.</value>
+  </data>
 </root>

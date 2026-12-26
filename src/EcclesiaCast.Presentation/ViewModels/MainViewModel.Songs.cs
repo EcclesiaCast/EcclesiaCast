@@ -19,6 +19,7 @@ using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -61,16 +62,16 @@ public sealed partial class MainViewModel
         switch (new SongThemes(_themes, _songs).StateOf(song))
         {
             case SongThemeState.Own:
-                SongThemeLabel = "🎨 Tema propio";
-                SongThemeHint = "Esta canción tiene su propio tema: cambiar el tema principal no la toca. Clic para elegir otro viéndola con cada uno, o volver al principal.";
+                SongThemeLabel = Textos.Canciones_Tema_Propio;
+                SongThemeHint = Textos.Canciones_Tema_PropioAyuda;
                 break;
             case SongThemeState.Chosen:
-                SongThemeLabel = $"🎨 Tema: {ResolveSongTheme(song).Name}";
-                SongThemeHint = "Esta canción usa otro tema, no el principal. Clic para elegir otro viéndola con cada uno, o volver al principal.";
+                SongThemeLabel = string.Format(Textos.Canciones_Tema_Con, ResolveSongTheme(song).Name);
+                SongThemeHint = Textos.Canciones_Tema_ConAyuda;
                 break;
             default:
-                SongThemeLabel = "🎨 Tema principal";
-                SongThemeHint = "Esta canción sigue al tema principal. Clic para elegirle otro viéndola con cada uno: tus temas o una plantilla lista.";
+                SongThemeLabel = Textos.Canciones_Tema_Principal;
+                SongThemeHint = Textos.Canciones_Tema_PrincipalAyuda;
                 break;
         }
     }
@@ -169,8 +170,8 @@ public sealed partial class MainViewModel
         // A song in the grid is cut again.
         RebuildOpenSongKeepingPlace();
         StatusText = value == 0
-            ? "Las canciones se ven con todas sus líneas por diapositiva."
-            : $"Las canciones se parten en diapositivas de hasta {value} {(value == 1 ? "línea" : "líneas")}.";
+            ? Textos.Canciones_Lineas_Todas
+            : string.Format(value == 1 ? Textos.Canciones_Lineas_Una : Textos.Canciones_Lineas_Varias, value);
     }
 
     partial void OnSearchTextChanged(string value) => LoadSongs();
@@ -209,7 +210,7 @@ public sealed partial class MainViewModel
 
     private void BuildSongSlides()
     {
-        NoteAction($"Abrir la canción «{SelectedSong?.Title}»");
+        NoteAction(string.Format(Textos.Canciones_Accion_Abrir, SelectedSong?.Title));
         Slides.Clear();
         LiveSlideIndex = -1;
         PreviewSlideIndex = -1;
@@ -328,7 +329,7 @@ public sealed partial class MainViewModel
     {
         if (SelectedSong is null || (item is not null && item.SectionId == 0))
         {
-            StatusText = "El diseño es para canciones; la Biblia usa su tema global (🎨 Temas).";
+            StatusText = Textos.Canciones_DisenoSoloCanciones;
             return;
         }
 
@@ -349,12 +350,12 @@ public sealed partial class MainViewModel
             return;
         }
 
-        RememberSongChange(before, "los cambios del diseño");
+        RememberSongChange(before, Textos.Canciones_Cambio_Diseno);
         SaveChosenLook(song, look.PendingChoice);
-        NoteAction($"Guardar la canción «{SelectedSong.Title}»");
+        NoteAction(string.Format(Textos.Canciones_Accion_Guardar, SelectedSong.Title));
         var saved = _songs.Save(SelectedSong);
         ReloadSongKeepingPlace(saved.Id);
-        StatusText = SelectedSong?.IsSermon == true ? "Sermón guardado." : "Diseño de la canción guardado.";
+        StatusText = SelectedSong?.IsSermon == true ? Textos.Sermones_Guardado : Textos.Canciones_DisenoGuardado;
     }
 
     /// <summary>Right-click → "Editar como texto plano": the lyrics editor.</summary>
@@ -379,17 +380,17 @@ public sealed partial class MainViewModel
 
         if (edited.Length == 0)
         {
-            StatusText = "El texto no puede quedar vacío.";
+            StatusText = Textos.Canciones_TextoVacio;
             return;
         }
 
         var before = SongSnapshot.Of(SelectedSong!);
         section.Text = edited;
-        RememberSongChange(before, $"corregir el texto de «{section.Label}»");
-        NoteAction($"Guardar la canción «{SelectedSong!.Title}»");
+        RememberSongChange(before, string.Format(Textos.Canciones_Cambio_Texto, section.Label));
+        NoteAction(string.Format(Textos.Canciones_Accion_Guardar, SelectedSong!.Title));
         var saved = _songs.Save(SelectedSong!);
         ReloadSongKeepingPlace(saved.Id);
-        StatusText = "Texto de la diapositiva corregido.";
+        StatusText = Textos.Canciones_Diapositiva_Corregida;
     }
 
     // ── Copiar / pegar / duplicar / eliminar diapositivas ────────
@@ -401,7 +402,7 @@ public sealed partial class MainViewModel
         if (section is null)
             return;
         _clipboardSlide = (section.Label, section.Text, section.StyleJson);
-        StatusText = "Diapositiva copiada.";
+        StatusText = Textos.Canciones_Diapositiva_Copiada;
     }
 
     [RelayCommand]
@@ -420,7 +421,7 @@ public sealed partial class MainViewModel
         var before = SongSnapshot.Of(SelectedSong);
         SelectedSong.Sections.Insert(at,
             new SongSection { Label = c.Label, Text = c.Text, StyleJson = c.StyleJson });
-        ReindexAndSaveSong("Diapositiva pegada.", before, $"pegar «{c.Label}»", focusSection: at);
+        ReindexAndSaveSong(Textos.Canciones_Diapositiva_Pegada, before, string.Format(Textos.Canciones_Cambio_Pegar, c.Label), focusSection: at);
     }
 
     [RelayCommand]
@@ -434,7 +435,7 @@ public sealed partial class MainViewModel
         var before = SongSnapshot.Of(SelectedSong);
         SelectedSong.Sections.Insert(at,
             new SongSection { Label = section.Label, Text = section.Text, StyleJson = section.StyleJson });
-        ReindexAndSaveSong("Diapositiva duplicada.", before, $"duplicar «{section.Label}»", focusSection: at);
+        ReindexAndSaveSong(Textos.Canciones_Diapositiva_Duplicada, before, string.Format(Textos.Canciones_Cambio_Duplicar, section.Label), focusSection: at);
     }
 
     [RelayCommand]
@@ -446,7 +447,7 @@ public sealed partial class MainViewModel
 
         if (SelectedSong.Sections.Count <= 1)
         {
-            StatusText = "Tiene que quedar al menos una diapositiva.";
+            StatusText = Textos.Canciones_Diapositiva_AlMenosUna;
             return;
         }
 
@@ -455,9 +456,9 @@ public sealed partial class MainViewModel
         var focus = SlidePlaces.AfterDelete(SelectedSong.Sections.Count, removed);
         SelectedSong.Sections.RemoveAll(s => s.Id == section.Id);
         var undo = SlidesOrderLocked
-            ? "Para traerla de vuelta: destrabá el candado (🔒) y apretá Ctrl+Z."
-            : "Ctrl+Z la trae de vuelta.";
-        ReindexAndSaveSong($"Diapositiva eliminada. {Keys(undo)}", before, $"eliminar «{section.Label}»", focusSection: focus);
+            ? Textos.Canciones_Diapositiva_DestrabaParaVolver
+            : Textos.Canciones_Diapositiva_CtrlZVuelve;
+        ReindexAndSaveSong(string.Format(Textos.Canciones_Diapositiva_Eliminada, Keys(undo)), before, string.Format(Textos.Canciones_Cambio_Eliminar, section.Label), focusSection: focus);
     }
 
     /// <summary>
@@ -475,9 +476,8 @@ public sealed partial class MainViewModel
 
         if (SlidesOrderLocked && SelectedSong.Sections.Count > 1
             && !Notice.Confirm(
-                $"¿Eliminar la diapositiva «{section.Label}»?\n\n"
-                + "El orden está trabado (🔒): para deshacerlo después hay que destrabar el candado y apretar Ctrl+Z.",
-                "Eliminar"))
+                string.Format(Textos.Canciones_Diapositiva_EliminarPregunta, section.Label),
+                Textos.Biblioteca_Sermones_MenuEliminar))
             return true;
 
         DeleteSlide(item);
@@ -528,8 +528,8 @@ public sealed partial class MainViewModel
         var before = SongSnapshot.Of(SelectedSong);
         sections.RemoveAt(fromIndex);
         sections.Insert(toIndex, from);
-        ReindexAndSaveSong($"«{from.Label}» pasó al lugar {toIndex + 1}. {Keys("Ctrl+Z lo deshace.")}", before,
-            $"mover «{from.Label}» al lugar {toIndex + 1}", focusSection: toIndex);
+        ReindexAndSaveSong(string.Format(Textos.Canciones_Diapositiva_Movida, from.Label, toIndex + 1, Keys(Textos.Canciones_Deshacer_CtrlZ)), before,
+            string.Format(Textos.Canciones_Cambio_Mover, from.Label, toIndex + 1), focusSection: toIndex);
     }
 
     /// <summary>
@@ -548,7 +548,7 @@ public sealed partial class MainViewModel
 
         RememberSongChange(before, what);
 
-        NoteAction($"Guardar la canción «{SelectedSong.Title}»");
+        NoteAction(string.Format(Textos.Canciones_Accion_Guardar, SelectedSong.Title));
         var saved = _songs.Save(SelectedSong);
         LoadSongs();
         SelectedSong = Songs.FirstOrDefault(s => s.Id == saved.Id);
@@ -598,7 +598,7 @@ public sealed partial class MainViewModel
                 .ToList(),
         };
 
-        NoteAction($"Guardar la canción «{copy.Title}»");
+        NoteAction(string.Format(Textos.Canciones_Accion_Guardar, copy.Title));
         var saved = _songs.Save(copy);
 
         // An own theme is copied, not shared: each song keeps its own.
@@ -606,7 +606,7 @@ public sealed partial class MainViewModel
             new SongThemes(_themes, _songs).CopyTheme(source, saved);
         LoadSongs();
         SelectedSong = Songs.FirstOrDefault(s => s.Id == saved.Id);
-        StatusText = $"{(saved.IsSermon ? "Sermón duplicado" : "Canción duplicada")}: \"{saved.Title}\".";
+        StatusText = string.Format(saved.IsSermon ? Textos.Sermones_Duplicado : Textos.Canciones_Duplicada, saved.Title);
     }
 
     [RelayCommand]
@@ -625,11 +625,11 @@ public sealed partial class MainViewModel
         if (created is null)
             return;
 
-        NoteAction($"Guardar la canción «{created.Title}»");
+        NoteAction(string.Format(Textos.Canciones_Accion_Guardar, created.Title));
         var outcome = _songSaver.Begin().Save(created);
         if (outcome.Song is not { } saved)
         {
-            StatusText = $"No se guardó «{created.Title}»: ya había una canción con ese título.";
+            StatusText = string.Format(Textos.Canciones_NoSeGuardoRepetida, created.Title);
             return;
         }
 
@@ -638,9 +638,9 @@ public sealed partial class MainViewModel
         SelectedSong = Songs.FirstOrDefault(s => s.Id == saved.Id);
         StatusText = outcome.Result switch
         {
-            SongSaveResult.Replaced => $"Canción \"{saved.Title}\" reemplazada.",
-            SongSaveResult.SavedAsCopy => $"Canción guardada como \"{saved.Title}\".",
-            _ => $"Canción \"{saved.Title}\" guardada.",
+            SongSaveResult.Replaced => string.Format(Textos.Canciones_Reemplazada, saved.Title),
+            SongSaveResult.SavedAsCopy => string.Format(Textos.Canciones_GuardadaComo, saved.Title),
+            _ => string.Format(Textos.Canciones_Guardada, saved.Title),
         };
     }
 
@@ -663,11 +663,11 @@ public sealed partial class MainViewModel
             return;
 
         if (edited.Id == SelectedSong.Id && edited.Id > 0 && !before.SameAs(SongSnapshot.Of(edited)))
-            _songHistory.Record(edited.Id, before, "los cambios de la letra");
-        NoteAction($"Guardar la canción «{edited.Title}»");
+            _songHistory.Record(edited.Id, before, Textos.Canciones_Cambio_Letra);
+        NoteAction(string.Format(Textos.Canciones_Accion_Guardar, edited.Title));
         var saved = _songs.Save(edited);
         ReloadSongKeepingPlace(saved.Id);
-        StatusText = $"Canción \"{saved.Title}\" actualizada.";
+        StatusText = string.Format(Textos.Canciones_Actualizada, saved.Title);
     }
 
     [RelayCommand]
@@ -677,9 +677,8 @@ public sealed partial class MainViewModel
             return;
 
         var confirm = Notice.Confirm(
-            $"¿Eliminar \"{SelectedSong.Title}\" de la biblioteca?\n\n"
-            + "Va a la papelera y se guarda 30 días: la podés recuperar desde Edición → Papelera.",
-            "Mandar a la papelera");
+            string.Format(Textos.Canciones_EliminarPregunta, SelectedSong.Title),
+            Textos.Canciones_MandarPapelera);
         if (!confirm)
             return;
 
@@ -687,7 +686,7 @@ public sealed partial class MainViewModel
         _songs.Delete(SelectedSong.Id);
         SelectedSong = null;
         LoadSongs();
-        StatusText = sermon ? "Sermón enviado a la papelera (se guarda 30 días)." : "Canción enviada a la papelera (se guarda 30 días).";
+        StatusText = sermon ? Textos.Sermones_EnviadoPapelera : Textos.Canciones_EnviadaPapelera;
     }
 
     /// <summary>Edición → «Papelera…»: lo borrado en los últimos 30 días, para recuperarlo.</summary>
@@ -697,7 +696,7 @@ public sealed partial class MainViewModel
         _trashDialog.Show();
         LoadSongs();
         ThemeSeeder.EnsureDefaults(_themes, _settings);
-        StatusText = "Papelera cerrada.";
+        StatusText = Textos.Canciones_PapeleraCerrada;
     }
 
     /// <summary>Brings the libraries of another program (ProPresenter, EasyWorship) over, on the window's own choice.</summary>
@@ -731,17 +730,17 @@ public sealed partial class MainViewModel
         LoadSongs();
         SelectedSong = Songs.FirstOrDefault(s => s.Id == imported[^1].Id) ?? SelectedSong;
         StatusText = imported.Count == 1
-            ? $"«{imported[0].Title}» importada de internet."
-            : $"{imported.Count} canciones importadas de internet.";
+            ? string.Format(Textos.Canciones_ImportadaInternet, imported[0].Title)
+            : string.Format(Textos.Canciones_ImportadasInternet, imported.Count);
     }
 
     [RelayCommand]
     private void ImportSongs()
     {
-        var files = _dialogs.OpenFiles(new OpenFileRequest("Importar canciones",
+        var files = _dialogs.OpenFiles(new OpenFileRequest(Textos.Canciones_ImportarArchivos_Titulo,
         [
-            new FileFilter("Canciones (*.txt, *.pro)", ["*.txt", "*.pro"]),
-            new FileFilter("Texto plano (*.txt)", ["*.txt"]),
+            new FileFilter(Textos.Canciones_Importar_Filtro, ["*.txt", "*.pro"]),
+            new FileFilter(Textos.Canciones_Importar_FiltroTexto, ["*.txt"]),
             new FileFilter("ProPresenter 7 (*.pro)", ["*.pro"]),
         ]));
         if (files is null)
@@ -784,15 +783,15 @@ public sealed partial class MainViewModel
 
         LoadSongs();
 
-        var parts = new List<string> { $"{imported} canciones importadas" };
+        var parts = new List<string> { string.Format(Textos.Canciones_Importar_Importadas, imported) };
         if (replaced > 0)
-            parts.Add($"{replaced} reemplazadas");
+            parts.Add(string.Format(Textos.Canciones_Importar_Reemplazadas, replaced));
         if (discarded > 0)
-            parts.Add($"{discarded} descartadas por repetidas");
+            parts.Add(string.Format(Textos.Canciones_Importar_Descartadas, discarded));
         if (skipped > 0)
-            parts.Add($"{skipped} omitidas (vacías)");
+            parts.Add(string.Format(Textos.Canciones_Importar_Omitidas, skipped));
         if (failed > 0)
-            parts.Add($"{failed} con error (ver log)");
+            parts.Add(string.Format(Textos.Canciones_Importar_ConError, failed));
         StatusText = string.Join(" · ", parts) + ".";
     }
 
