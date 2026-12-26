@@ -61,8 +61,8 @@ public sealed partial class MacTextsTests
     {
         var texts = TextsOfEveryScreen().Select(t => t.Text).ToList();
 
-        Assert.Contains("Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla.", texts);
-        Assert.Contains("Pantalla negra (F1)", texts);
+        Assert.Contains("Manda lo escrito a la pantalla, con el tema de las canciones (teclas Ctrl+Enter)", texts);
+        Assert.Contains("Pantalla en negro (tecla F1): tapa todo (letra y fondo) sin apagar la salida.", texts);
         Assert.Contains("Black", texts);
     }
 

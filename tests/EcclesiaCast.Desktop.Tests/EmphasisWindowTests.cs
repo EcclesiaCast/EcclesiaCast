@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -203,7 +204,7 @@ public sealed class EmphasisWindowTests
             Assert.All(others.Where(o => o != button), o => Assert.False(o.Intersects(button), $"{o} tapa {button}"));
         }
 
-        var save = window.GetVisualDescendants().OfType<Button>().Single(b => Equals(b.Content, "Guardar"));
+        var save = window.GetVisualDescendants().OfType<Button>().Single(b => Equals(b.Content, TextLookup.Get("Canciones.Editor.Guardar")));
         Assert.True(Place(save).Bottom <= window.Bounds.Height && Place(box).Bottom <= Place(save).Y);
         window.Close();
     }
