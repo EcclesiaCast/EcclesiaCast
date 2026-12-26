@@ -9522,4 +9522,249 @@ en Biblia y medios con clic derecho · doble clic proyecta.</value>
     <value>Quitar de la playlist</value>
     <comment>Playlist de la ventana principal.</comment>
   </data>
+  <data name="Biblia.Panel.AgregarPasajeAyuda" xml:space="preserve">
+    <value>Abre una cajita para agregar un pasaje a la playlist: ya trae el tramo escrito en el buscador, o el versículo que está en pantalla, o el capítulo; se puede escribir otro («juan 8 del 5 al 10»). También: clic derecho sobre un versículo.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.AgregarBibliasNombre" xml:space="preserve">
+    <value>Agregar Biblias</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.AgregarBibliasAyuda" xml:space="preserve">
+    <value>Agregar Biblias: bajarlas de internet, abrir un paquete (.ecbiblias) o importar una Biblia. Una versión instalada se exporta con el clic derecho sobre ella.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Biblias" xml:space="preserve">
+    <value> Biblias</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Bajar" xml:space="preserve">
+    <value>Bajar Biblias de internet…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.BajarAyuda" xml:space="preserve">
+    <value>Baja el paquete de Biblias sólo a esta computadora y elegís cuáles agregar.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.ImportarPaquete" xml:space="preserve">
+    <value>Importar paquete de Biblias (.ecbiblias)…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.ImportarUna" xml:space="preserve">
+    <value>Importar una Biblia (JSON o XML)…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.ComoPreparar" xml:space="preserve">
+    <value>Cómo preparar una Biblia para importar…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.NombresNombre" xml:space="preserve">
+    <value>Mostrar los nombres completos de las versiones</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.NombresAyuda" xml:space="preserve">
+    <value>Abrir la lista con los nombres completos de las versiones</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Versiones" xml:space="preserve">
+    <value>VERSIONES</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.VersionesAyuda" xml:space="preserve">
+    <value>Clic: usar sólo esa versión · Ctrl+clic: sumar o sacar la segunda · Clic derecho: editar, exportar o eliminar</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.CitaNombre" xml:space="preserve">
+    <value>Cita a agregar</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.CitaAyuda" xml:space="preserve">
+    <value>Por ejemplo: juan 8 del 5 al 10, sal 23, 1 co 13</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Agregar" xml:space="preserve">
+    <value>Agregar</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Editar" xml:space="preserve">
+    <value>Editar nombre y abreviatura…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Exportar" xml:space="preserve">
+    <value>Exportar a un archivo…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.ExportarPaquete" xml:space="preserve">
+    <value>Exportar un paquete de Biblias…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Eliminar" xml:space="preserve">
+    <value>Eliminar versión…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.SumarSegunda" xml:space="preserve">
+    <value>Ctrl+clic: sumar una segunda versión</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.UsarSoloEsta" xml:space="preserve">
+    <value>Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.HistorialNombre" xml:space="preserve">
+    <value>Historial de versículos</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.HistorialAyuda" xml:space="preserve">
+    <value>Historial de los versículos que proyectaste: clic carga y marca el versículo, doble clic lo proyecta. También: flecha ↓ en la caja vacía.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Hist" xml:space="preserve">
+    <value> Hist.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.VistaNombre" xml:space="preserve">
+    <value>Cambiar la vista de la Biblia</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Lista" xml:space="preserve">
+    <value> Lista ⇄</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Grilla" xml:space="preserve">
+    <value> Grilla ⇄</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.BuscadorAyuda" xml:space="preserve">
+    <value>Escribí el libro y se filtra la lista («ju» → Jueces, Juan, Judas; Enter abre el primero). «juan 3» abre el capítulo, «juan 3 16» marca el versículo y Enter lo proyecta. Con ? adelante busca palabras en los versículos (?paz). Ctrl+K busca en canciones, Biblia y medios a la vez.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Proyectados" xml:space="preserve">
+    <value>Versículos proyectados</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.BorrarHistorial" xml:space="preserve">
+    <value>Borrar historial</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.SinHistorial" xml:space="preserve">
+    <value>Todavía no proyectaste ningún versículo desde el buscador.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Libros" xml:space="preserve">
+    <value>◀ Libros</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.FormaNombre" xml:space="preserve">
+    <value>Forma de las fichas</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.FormaAyuda" xml:space="preserve">
+    <value>Cambia cómo se ven las fichas: sólo la abreviatura, abreviatura y nombre, o el nombre. Cada toque pasa a la siguiente.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.OcultarNombre" xml:space="preserve">
+    <value>Mostrar u ocultar capítulos y versículos</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.OcultarAyuda" xml:space="preserve">
+    <value>Oculta los capítulos y versículos para ver todos los libros más grandes</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.VersiculoAyuda" xml:space="preserve">
+    <value>Doble clic proyecta el versículo y carga el capítulo</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Formatos.Titulo" xml:space="preserve">
+    <value>Cómo preparar una Biblia para importar</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Intro" xml:space="preserve">
+    <value>EcclesiaCast lee Biblias en tres formatos de archivo.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.IntroImportar" xml:space="preserve">
+    <value> Si la tuya ya está en uno de los tres, usá «Biblias → Importar una Biblia».</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Json" xml:space="preserve">
+    <value>1.  JSON (el más simple)</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.JsonDetalle" xml:space="preserve">
+    <value>Un arreglo con los 66 libros, de Génesis a Apocalipsis. Cada libro tiene su nombre y sus capítulos; cada capítulo es la lista de los textos de sus versículos. Es el mismo formato que usa el programa al exportar una versión.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.GuardarEjemplo" xml:space="preserve">
+    <value>Guardar este ejemplo…</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Zefania" xml:space="preserve">
+    <value>2.  Zefania XML</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.ZefaniaDetalle" xml:space="preserve">
+    <value>Un formato muy usado por los programas de Biblia gratuitos. Cada libro lleva su número (de 1 a 66), y adentro los capítulos y los versículos.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.OpenSong" xml:space="preserve">
+    <value>3.  XML de OpenSong (ProPresenter, Holyrics, FreeShow)</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.OpenSongDetalle" xml:space="preserve">
+    <value>El XML que usan esos programas y muchas páginas de Biblias para bajar (Beblia, entre otras). Cada libro va con su nombre, en el orden de siempre, y adentro los capítulos y los versículos. Si tu Biblia ya está en uno de esos programas, exportala o buscá su archivo .xml e importalo tal cual.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.OtroFormato" xml:space="preserve">
+    <value>¿Tu Biblia está en otro formato (Word, PDF, un texto, una página)?</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Ia" xml:space="preserve">
+    <value>Una IA (ChatGPT, Claude, Gemini…) te puede armar un programita que la convierta. Copiá estas instrucciones, pegalas en el chat y contale cómo es tu archivo.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Copiar" xml:space="preserve">
+    <value>Copiar instrucciones para una IA</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Derechos" xml:space="preserve">
+    <value>Usá sólo una Biblia que tengas derecho a usar: una versión libre, o una que ya tenga licencia para tu iglesia. Las instrucciones no incluyen ningún texto de Biblia, ni lo mandan a ningún lado: sólo las pegás vos donde quieras.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Importar" xml:space="preserve">
+    <value>Importar una Biblia…</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Importar.Nombre" xml:space="preserve">
+    <value>Nombre *</value>
+    <comment>Datos de la Biblia que se importa.</comment>
+  </data>
+  <data name="Biblia.Importar.Abreviatura" xml:space="preserve">
+    <value>Abreviatura *</value>
+    <comment>Datos de la Biblia que se importa.</comment>
+  </data>
+  <data name="Biblia.Importar.AbreviaturaAyuda" xml:space="preserve">
+    <value>Se muestra junto a cada versículo proyectado, ej. RVR1960</value>
+    <comment>Datos de la Biblia que se importa.</comment>
+  </data>
+  <data name="Biblia.Importar.Idioma" xml:space="preserve">
+    <value>Idioma</value>
+    <comment>Datos de la Biblia que se importa.</comment>
+  </data>
+  <data name="PaqueteBiblias.Idioma" xml:space="preserve">
+    <value>Idioma:</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="PaqueteBiblias.Todas" xml:space="preserve">
+    <value>Todas</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="PaqueteBiblias.Ninguna" xml:space="preserve">
+    <value>Ninguna</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="Biblia.Panel.VersionAyuda" xml:space="preserve">
+    <value>{0}
+Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
+    <comment>Ayuda de cada versión en la pestaña Biblia. {0}: nombre de la versión.</comment>
+  </data>
 </root>
