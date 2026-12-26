@@ -9,6 +9,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 - En la interfaz nueva, la placa de nombre vuelve a entrar y salir con su movimiento. Y si mostrás otra mientras
   la anterior se está yendo, la nueva entra y queda, en vez de no verse.
+- En la interfaz nueva, la salida cubre toda la pantalla desde la primera vez que se prende. Con Windows en una
+  escala distinta en cada pantalla (125 % en la tuya y 100 % en el proyector) quedaba más chica y se veía el
+  escritorio a la derecha y abajo, hasta apagarla y prenderla de nuevo.
 - En la interfaz nueva, Mayús+F10 abre los menús del clic derecho, y la tecla Menú ahora también los abre en la
   lista de canciones y sermones y en la del culto.
 - En la interfaz nueva, si la Multivista quedó guardada en la pantalla de la salida o del escenario y están

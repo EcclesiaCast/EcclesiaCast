@@ -43,6 +43,7 @@ public abstract class FullScreenWindow : Window
         // in «Ajustes», or when the window lands on a screen of another scale.
         OutputAreaSettings.Changed += OnOutputAreaChanged;
         ScalingChanged += OnOutputAreaChanged;
+        ScalingChanged += (_, _) => CoverDisplayAgain();
         Closed += (_, _) => OutputAreaSettings.Changed -= OnOutputAreaChanged;
 
         // On Windows the plain «always on top» is enough. On a Mac Avalonia's
@@ -95,6 +96,32 @@ public abstract class FullScreenWindow : Window
                     TimeSpan.FromSeconds(1));
         }
     }
+
+    /// <summary>
+    /// Windows gives the window the scale of its screen once it is already
+    /// there, and Avalonia then resizes it by the difference: with the
+    /// operator's screen at 125 % and the projector at 100 %, the first time
+    /// it was left at 1536×864 with the desktop showing around it. That resize
+    /// comes right after this event, so the screen is covered again after it.
+    /// </summary>
+    private void CoverDisplayAgain()
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (!IsVisible || Display is not { } display)
+                return;
+
+            TimesCoveredAgain++;
+            if (NativeHandle() is { IsEmpty: false } handle)
+                _native.Place(handle, display);
+        });
+    }
+
+    /// <summary>For the tests, where there is no window of the system to look at.</summary>
+    internal int TimesCoveredAgain { get; private set; }
 
     // ── Pantalla LED: el área de la salida donde va la imagen ────
 

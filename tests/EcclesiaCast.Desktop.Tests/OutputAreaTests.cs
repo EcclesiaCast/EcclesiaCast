@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
@@ -58,6 +59,32 @@ public sealed class OutputAreaTests : IDisposable
         Dispatcher.UIThread.RunJobs();
         Assert.Equal(new Rect(0, 0, 1920, 1080), Stage(window).Bounds);
 
+        window.Close();
+    }
+
+    /// <summary>
+    /// The operator's screen at 125 %, the projector at 100 %: Windows changes
+    /// the window's scale once it is there and it shrinks. It must be put over
+    /// the whole screen again, and not once it is hidden.
+    /// </summary>
+    [AvaloniaFact]
+    public void A_change_of_scale_covers_the_whole_screen_again()
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        var window = Output();
+        window.ShowOn(Led);
+        Dispatcher.UIThread.RunJobs();
+
+        window.SetRenderScaling(1.25);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(1, window.TimesCoveredAgain);
+
+        window.Hide();
+        window.SetRenderScaling(1);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(1, window.TimesCoveredAgain);
         window.Close();
     }
 
