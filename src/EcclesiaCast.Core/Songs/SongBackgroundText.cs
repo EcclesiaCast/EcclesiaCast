@@ -57,8 +57,8 @@ public static class SongBackgroundText
     /// </summary>
     public static (string Label, string Hint) WithFill(BackgroundFill fill, bool isSermon) =>
         (Say.F("🎨 Fondo: {0}", fill.Kind), isSermon
-            ? Say.F("Cuando proyectás este sermón se pone sola de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.", Described(fill))
-            : Say.F("Cuando proyectás esta canción se pone sola de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.", Described(fill)));
+            ? Say.F("Cuando proyectás este sermón se pone solo de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.", Described(fill))
+            : Say.F("Cuando proyectás esta canción se pone solo de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.", Described(fill)));
 
     /// <summary>The same for the Bible's button: «🎨 Biblia: color» / «🎨 Biblia: degradé».</summary>
     public static (string Label, string Hint) BibleWithFill(BackgroundFill fill) =>

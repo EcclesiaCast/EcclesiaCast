@@ -1,6 +1,8 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using EcclesiaCast.Core.Localization;
+using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.Tests;
@@ -15,6 +17,29 @@ public partial class CoreMessagesTests
         "(?:[^"\\]|\\.)*"
         """)]
     private static partial Regex Literal();
+
+    /// <summary>The card of a ready template says what it is and what choosing it does: both halves in the same language.</summary>
+    [Fact]
+    public void A_template_in_the_gallery_is_described_whole_in_the_language()
+    {
+        IReadOnlyList<string> Templates() => [.. LookChoices.ForSong(SongThemeState.FollowsMain, SlideTheme.Fallback, SlideTheme.Fallback, [])
+            .Where(c => c.Kind == LookKind.Preset).Select(c => c.Description)];
+
+        var spanish = Templates();
+        try
+        {
+            UiLanguage.Apply("en");
+            var english = Templates();
+            Assert.Equal(ThemePresets.All.Count, english.Count);
+            Assert.All(ThemePresets.All.Zip(english), t => Assert.False(t.Second.StartsWith(t.First.Description, StringComparison.Ordinal), t.Second));
+        }
+        finally
+        {
+            UiLanguage.Apply("es");
+        }
+
+        Assert.Equal(spanish, Templates());
+    }
 
     /// <summary>A message with no text in Textos.resx would stay in Spanish in every language.</summary>
     [Fact]

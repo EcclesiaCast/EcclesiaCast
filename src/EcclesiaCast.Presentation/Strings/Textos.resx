@@ -6627,7 +6627,7 @@ La copia se parece al original y es la que se proyecta; tu archivo queda como es
     <comment>Fondo propio de una canción. {0}: media.Name.</comment>
   </data>
   <data name="FondoCancion.Ayuda" xml:space="preserve">
-    <value>Cuando proyectás esta canción se pone sola de fondo «{0}». Clic para cambiarlo o quitarlo.</value>
+    <value>Cuando proyectás esta canción se pone solo de fondo «{0}». Clic para cambiarlo o quitarlo.</value>
     <comment>Fondo propio de una canción. {0}: media.Name.</comment>
   </data>
   <data name="FondoCancion.SirveImagen" xml:space="preserve">
@@ -13916,11 +13916,11 @@ Detalle: {0}</value>
     <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
   </data>
   <data name="Nucleo.CuandoProyectasEsteSermon" xml:space="preserve">
-    <value>Cuando proyectás este sermón se pone sola de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.</value>
+    <value>Cuando proyectás este sermón se pone solo de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.</value>
     <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
   </data>
   <data name="Nucleo.CuandoProyectasEstaCancion" xml:space="preserve">
-    <value>Cuando proyectás esta canción se pone sola de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.</value>
+    <value>Cuando proyectás esta canción se pone solo de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.</value>
     <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
   </data>
   <data name="Nucleo.Biblia" xml:space="preserve">

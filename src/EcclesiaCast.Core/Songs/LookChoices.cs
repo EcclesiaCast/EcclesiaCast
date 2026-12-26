@@ -183,7 +183,7 @@ public static class LookChoices
             var look = preset.ApplyTo(saved);
             look.Kind = ThemeKind.Song;
             list.Add(new LookChoice(LookKind.Preset, preset.Name,
-                preset.Description + Say.T(". Queda como tema propio de la canción"), look));
+                Say.T(preset.Description) + Say.T(". Queda como tema propio de la canción"), look));
         }
 
         return MarkOn(list, pending is null ? null : pending.SameAs);
