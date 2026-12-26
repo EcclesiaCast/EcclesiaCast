@@ -26,7 +26,7 @@ public static class YouTubePlayerError
     public static string Explain(int code) => code switch
     {
         101 or 150 =>
-            "Su dueño no deja que se vea dentro de otros programas (suele ser por derechos de autor), así que «desde internet» no anda.\n\n"
+            "Su dueño no deja que se vea dentro de otros programas (suele ser por derechos de autor), así que «desde internet» no funciona.\n\n"
             + "Descargalo y proyectá la copia: clic derecho sobre el video en Medios → «Descargar para uso local».\n\n"
             + "Mientras tanto, en la pantalla quedó negro.",
         100 =>

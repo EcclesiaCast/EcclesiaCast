@@ -9154,7 +9154,7 @@ El video se puede proyectar por internet igual: queda en la biblioteca y se repr
     <comment>Aviso cuando YouTube no deja reproducir un video.</comment>
   </data>
   <data name="YouTube.Reproductor.ExplicaBloqueado" xml:space="preserve">
-    <value>Su dueño no deja que se vea dentro de otros programas (suele ser por derechos de autor), así que «desde internet» no anda.
+    <value>Su dueño no deja que se vea dentro de otros programas (suele ser por derechos de autor), así que «desde internet» no funciona.
 
 Descargalo y proyectá la copia: clic derecho sobre el video en Medios → «Descargar para uso local».
 
