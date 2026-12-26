@@ -170,6 +170,8 @@ public sealed partial class MainWindow : ITourStage
         {
             var menu = MenuOf(LibraryMenus.AddSong(vm));
             menu.PlacementTarget = button;
+            // Only to be looked at: the keys go on being the tour's.
+            menu.Focusable = false;
             menu.Open(button);
             _tourContext = menu;
         }

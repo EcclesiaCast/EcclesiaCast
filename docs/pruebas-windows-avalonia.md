@@ -29,7 +29,8 @@ Anotá el número y qué viste. No la uses todavía en un culto.
 3. Lo mismo, pero mientras está desenchufado elegí otra opción en «Salida». **Tiene que pasar:** al
    volver el proyector se respeta lo que elegiste.
 4. Pasá la ventana del programa a la otra pantalla, cerrala ahí y volvé a abrir la prueba. **Tiene que
-   pasar:** la salida no queda elegida justo donde está el programa.
+   pasar:** si la salida la elegiste vos, sigue siendo esa; si la eligió el programa, no queda justo donde
+   está él.
 5. Si podés, con tres pantallas (o dos monitores iguales): salida en una y escenario en otra. Cerrá,
    abrí, desenchufá una. **Tiene que pasar:** no se cruzan ni tapan la tuya. Con dos iguales, si no
    puede saber cuál es cuál, prefiere no elegir ninguna: la elegís vos.

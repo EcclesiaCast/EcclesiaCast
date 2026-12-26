@@ -187,10 +187,11 @@ public sealed partial class MainWindow : Window
     /// True inside a menu or a drop-down that is open now. One already closed
     /// may keep the keyboard: that one owns nothing.
     /// </summary>
-    internal static bool IsInOpenMenu(object? focused) =>
+    internal static bool IsInOpenMenu(object? focused, bool onlyRightClick = false) =>
         focused is Avalonia.LogicalTree.ILogical logical
         && Avalonia.LogicalTree.LogicalExtensions.GetSelfAndLogicalAncestors(logical).Any(l =>
-            l is MenuBase { IsOpen: true } or MenuFlyoutPresenter or ComboBox { IsDropDownOpen: true });
+            l is ContextMenu { IsOpen: true } or MenuFlyoutPresenter
+            || (!onlyRightClick && l is MenuBase { IsOpen: true } or ComboBox { IsDropDownOpen: true }));
 
     /// <summary>The keys pressed and not let go: Avalonia does not say a key is repeating.</summary>
     private readonly HashSet<Key> _keysDown = new();
@@ -276,8 +277,9 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        // An open menu keeps its keys: the arrows move in it, not the slides on the screen.
-        if (IsInOpenMenu(e.Source))
+        // An open right-click menu keeps its keys: the arrows move in it, not the
+        // slides on the screen. The menu bar and the lists are as in WPF.
+        if (IsInOpenMenu(e.Source, onlyRightClick: true))
             return;
 
         // The keys the operator gave to actions (Ajustes → Atajos). They can
