@@ -121,6 +121,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   la traía de vuelta desde Sermones.
 - **El fondo propio de una canción ya no queda en negro** al volver a proyectarla después de un
   video «encima de todo»: al sacarse el video, la canción vuelve a poner su fondo.
+- **El desenfoque se ve igual en LIVE, PREVIEW, la Multivista y «Propiedades» que en la pantalla.** Antes las
+  vistas chicas lo mostraban mucho más fuerte de lo que salía.
+- **La Multivista ya no queda tapada:** si está en la pantalla de la salida o del escenario, vuelve sola a la tuya.
+- **YouTube:** si pegás otra vez el link de un video que quedó sin bajar, el programa ofrece descargarlo en vez
+  de decir sólo que ya estaba.
+- Los avisos con opciones largas (el nombre de un documento, por ejemplo) ya no se cortan.
 - **Cambiar rápido una placa de nombre por otra ya no la deja invisible.** Si mostrabas una placa
   mientras la anterior todavía se estaba yendo, la nueva desaparecía con ella; ahora entra y se ve.
 

@@ -157,17 +157,24 @@ public partial class ProjectedView : UserControl
         // The framing is expressed over a 1920×1080 canvas, so it has to be
         // recomputed whenever this control changes size — the same design
         // shows in a small preview box and on the projector.
-        SizeChanged += (_, _) => ApplyFraming();
+        SizeChanged += (_, _) =>
+        {
+            ApplyFraming();
+            OnOutputSizeChanged(this, EventArgs.Empty);
+        };
 
         // «Modo PC de bajo rendimiento»: listened to only while on screen.
         Loaded += (_, _) =>
         {
             PerformanceMode.Changed += OnPerformanceChanged;
+            OutputCanvas.Main.Changed -= OnOutputSizeChanged;
+            OutputCanvas.Main.Changed += OnOutputSizeChanged;
             ApplyPerformance();
         };
         Unloaded += (_, _) =>
         {
             PerformanceMode.Changed -= OnPerformanceChanged;
+            OutputCanvas.Main.Changed -= OnOutputSizeChanged;
             HookFeed(null);
         };
     }
@@ -281,8 +288,20 @@ public partial class ProjectedView : UserControl
 
     private double _blurRadius;
 
-    private void ApplyBlur(double amount)
+    private void OnOutputSizeChanged(object? sender, EventArgs e)
     {
+        if (!IsLiveOutput && BackgroundBlur > 0)
+            ApplyBlur(BackgroundBlur);
+    }
+
+    /// <summary>
+    /// The blur is measured in the units of the screen: the whole amount on a
+    /// small copy (LIVE, PREVIEW, the Multivista) looked far blurrier than
+    /// what the congregation sees.
+    /// </summary>
+    private void ApplyBlur(double wanted)
+    {
+        var amount = IsLiveOutput ? wanted : PreviewBlur.Amount(wanted, ActualWidth, OutputCanvas.Main.PictureWidth);
         var radius = Math.Clamp(amount, 0, 100) * 0.6;
         _blurRadius = radius;
         // Through the framing, which knows how much it scales the picture.
