@@ -28,6 +28,21 @@
   <data name="Ajustes.General.IdiomaReiniciar" xml:space="preserve">
     <value>[Ľïšţõ. Ëľ pŕõĝŕãmã šë vã ã vëŕ ëñ ëšţë ïđïõmã ľã pŕóẋïmã vëž qüë ľõ ãƀŕãš; ñõ ĥãçë fãľţã çëŕŕãŕľõ ãĥõŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Medios.YouTube.Repetido.Titulo" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ đë ÝõüŢüƀë ~~~~~~]</value>
+  </data>
+  <data name="Medios.YouTube.Repetido.Pregunta" xml:space="preserve">
+    <value>[«{0}» ýã ëšţá ëñ «{1}», pãŕã ŕëpŕõđüçïŕ põŕ ïñţëŕñëţ. ¿Qüé qüëŕéš ĥãçëŕ? ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.YouTube.Repetido.Descargar" xml:space="preserve">
+    <value>[💾  Đëšçãŕĝãŕľõ pãŕã üšãŕ šïñ ïñţëŕñëţ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.YouTube.Repetido.Dejar" xml:space="preserve">
+    <value>[🌐  Đëjãŕľõ çõmõ ëšţá ~~~~~~~]</value>
+  </data>
+  <data name="Medios.YouTube.Repetido.YaEstaba" xml:space="preserve">
+    <value>[«{0}» ýã ëšţãƀã ëñ «{1}». ~~~~~~~~]</value>
+  </data>
   <data name="Medios.YouTube.SinBajarSinReproducir" xml:space="preserve">
     <value>[Šë ƀãjãŕõñ {0} đë {1}. Ľõš qüë ñõ, qüëđãŕõñ ëñ «{2}»: šë ƀãjãñ đëšpüéš çõñ çľïç đëŕëçĥõ → «Đëšçãŕĝãŕ pãŕã üšõ ľõçãľ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
