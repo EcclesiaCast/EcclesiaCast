@@ -7159,4 +7159,62 @@ Questo non si può annullare.</value>
   <data name="Biblioteca.Titulo.Canciones" xml:space="preserve">
     <value>CANTI</value>
   </data>
+  <data name="YouTube.Error.MientrasTanto" xml:space="preserve">
+    <value>
+
+Nel frattempo, il video si può proiettare via internet.</value>
+  </data>
+  <data name="YouTube.Error.PorInternet" xml:space="preserve">
+    <value>
+
+Il video si può comunque proiettare via internet: resta nella libreria e si riproduce quando c'è la connessione.</value>
+  </data>
+  <data name="YouTube.Error.Red" xml:space="preserve">
+    <value>Non c'è connessione a internet, oppure è caduta durante il download.</value>
+  </data>
+  <data name="YouTube.Error.Cuenta" xml:space="preserve">
+    <value>YouTube richiede un account per questo video. Accedi con l'account della chiesa dal pulsante «▶ YouTube» e riprova.</value>
+  </data>
+  <data name="YouTube.Error.Privado" xml:space="preserve">
+    <value>Il video è privato o non è disponibile per questo account.</value>
+  </data>
+  <data name="YouTube.Error.NoDejo" xml:space="preserve">
+    <value>YouTube non ha permesso di scaricare questo video, anche dopo che il programma ha cercato una nuova versione del programma di download. Di solito si risolve da solo in pochi giorni.</value>
+  </data>
+  <data name="YouTube.Error.NoSePudo" xml:space="preserve">
+    <value>Impossibile scaricare il video.</value>
+  </data>
+  <data name="YouTube.Progreso.BuscandoVersion" xml:space="preserve">
+    <value>Cerco una nuova versione del programma di download…</value>
+  </data>
+  <data name="YouTube.Progreso.Reintentando" xml:space="preserve">
+    <value>Riprovo il download…</value>
+  </data>
+  <data name="YouTube.Progreso.Descargando" xml:space="preserve">
+    <value>Scarico… {0:0}%</value>
+  </data>
+  <data name="YouTube.Progreso.Uniendo" xml:space="preserve">
+    <value>Unisco video e audio…</value>
+  </data>
+  <data name="Musica.YouTube.BuscandoTexto" xml:space="preserve">
+    <value>Cerco «{0}» su YouTube…</value>
+  </data>
+  <data name="Musica.YouTube.BuscandoVideo" xml:space="preserve">
+    <value>Cerco il video su YouTube…</value>
+  </data>
+  <data name="Musica.YouTube.SinRed" xml:space="preserve">
+    <value>Non c'è connessione a internet, oppure YouTube non ha risposto.</value>
+  </data>
+  <data name="Musica.YouTube.PideCuenta" xml:space="preserve">
+    <value>YouTube richiede un account per questo video: provane un altro.</value>
+  </data>
+  <data name="Musica.YouTube.Privado" xml:space="preserve">
+    <value>Quel video è privato o non è più disponibile.</value>
+  </data>
+  <data name="Musica.YouTube.SinAudio" xml:space="preserve">
+    <value>YouTube non ha permesso di prendere l'audio in questo momento. Di solito si risolve da solo in pochi giorni; nel frattempo prova un altro video.</value>
+  </data>
+  <data name="Musica.YouTube.Inesperado" xml:space="preserve">
+    <value>YouTube non ha risposto come previsto. Riprova tra poco.</value>
+  </data>
 </root>

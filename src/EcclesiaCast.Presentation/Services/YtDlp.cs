@@ -6,6 +6,8 @@ using EcclesiaCast.Core.Media;
 using EcclesiaCast.Presentation.Platform;
 using Serilog;
 
+using EcclesiaCast.Presentation.Strings;
+
 namespace EcclesiaCast.Presentation.Services;
 
 /// <summary>
@@ -183,7 +185,7 @@ public static partial class YtDlp
             return true;
         _lastUpdateAttempt = DateTimeOffset.UtcNow;
 
-        progress.Report((-1, "Buscando una versión nueva del descargador…"));
+        progress.Report((-1, Textos.YouTube_Progreso_BuscandoVersion));
         try
         {
             var info = new ProcessStartInfo(executable)
@@ -238,25 +240,17 @@ public static partial class YtDlp
     public static string Explain(Exception exception)
     {
         if (exception is ToolDownloadException)
-            return exception.Message + "\n\nMientras tanto, el video se puede proyectar por internet.";
+            return exception.Message + Textos.YouTube_Error_MientrasTanto;
 
-        const string Fallback = "\n\nEl video se puede proyectar por internet igual: "
-            + "queda en la biblioteca y se reproduce con conexión.";
+        var fallback = Textos.YouTube_Error_PorInternet;
 
         return DownloadFailure.Classify(exception.Message) switch
         {
-            DownloadFailureKind.Network =>
-                "No hay conexión a internet, o se cortó en medio de la descarga." + Fallback,
-            DownloadFailureKind.SignInRequired =>
-                "YouTube pide una cuenta para este video. Entrá con la cuenta de la iglesia "
-                + "desde el botón «▶ YouTube» y volvé a intentar." + Fallback,
-            DownloadFailureKind.Unavailable =>
-                "El video es privado o no está disponible para esta cuenta." + Fallback,
-            DownloadFailureKind.Forbidden or DownloadFailureKind.Challenge =>
-                "YouTube no dejó descargar este video, aunque el programa ya buscó una "
-                + "versión nueva del descargador. Suele arreglarse solo en unos días." + Fallback,
-            _ =>
-                "No se pudo descargar el video." + Fallback,
+            DownloadFailureKind.Network => Textos.YouTube_Error_Red + fallback,
+            DownloadFailureKind.SignInRequired => Textos.YouTube_Error_Cuenta + fallback,
+            DownloadFailureKind.Unavailable => Textos.YouTube_Error_Privado + fallback,
+            DownloadFailureKind.Forbidden or DownloadFailureKind.Challenge => Textos.YouTube_Error_NoDejo + fallback,
+            _ => Textos.YouTube_Error_NoSePudo + fallback,
         };
     }
 
@@ -278,7 +272,7 @@ public static partial class YtDlp
     {
         await EnsureToolsAsync(progress, cancellation);
 
-        progress.Report((-1, "Preparando la descarga…"));
+        progress.Report((-1, Textos.Actualizar_Preparando));
         var cookies = exportCookies is not null ? await exportCookies() : null;
         try
         {
@@ -294,7 +288,7 @@ public static partial class YtDlp
                 // try once more before giving up.
                 Log.Warning("YouTube rechazó la descarga; se actualiza yt-dlp y se reintenta: {Error}", ex.Message);
                 await UpdateAsync(progress, cancellation);
-                progress.Report((-1, "Reintentando la descarga…"));
+                progress.Report((-1, Textos.YouTube_Progreso_Reintentando));
                 return await RunWithFastClientAsync(videoId, targetFolder, cookies, progress, cancellation, audioOnly);
             }
         }
@@ -465,14 +459,14 @@ public static partial class YtDlp
                     && double.TryParse(match.Groups[1].Value.Replace(',', '.'),
                         NumberStyles.Float, CultureInfo.InvariantCulture, out var percent))
                 {
-                    progress.Report((percent, $"Descargando… {percent:0}%"));
+                    progress.Report((percent, string.Format(Textos.YouTube_Progreso_Descargando, percent)));
                     continue;
                 }
 
                 if (line.StartsWith("[Merger]", StringComparison.Ordinal)
                     || line.StartsWith("[ExtractAudio]", StringComparison.Ordinal))
                 {
-                    progress.Report((-1, "Uniendo video y audio…"));
+                    progress.Report((-1, Textos.YouTube_Progreso_Uniendo));
                     continue;
                 }
 

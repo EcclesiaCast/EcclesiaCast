@@ -8833,4 +8833,80 @@ Esto no se puede deshacer.</value>
     <value>CANCIONES</value>
     <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
   </data>
+  <data name="YouTube.Error.MientrasTanto" xml:space="preserve">
+    <value>
+
+Mientras tanto, el video se puede proyectar por internet.</value>
+    <comment>Descargar un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Error.PorInternet" xml:space="preserve">
+    <value>
+
+El video se puede proyectar por internet igual: queda en la biblioteca y se reproduce con conexión.</value>
+    <comment>Descargar un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Error.Red" xml:space="preserve">
+    <value>No hay conexión a internet, o se cortó en medio de la descarga.</value>
+    <comment>Descargar un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Error.Cuenta" xml:space="preserve">
+    <value>YouTube pide una cuenta para este video. Entrá con la cuenta de la iglesia desde el botón «▶ YouTube» y volvé a intentar.</value>
+    <comment>Descargar un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Error.Privado" xml:space="preserve">
+    <value>El video es privado o no está disponible para esta cuenta.</value>
+    <comment>Descargar un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Error.NoDejo" xml:space="preserve">
+    <value>YouTube no dejó descargar este video, aunque el programa ya buscó una versión nueva del descargador. Suele arreglarse solo en unos días.</value>
+    <comment>Descargar un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Error.NoSePudo" xml:space="preserve">
+    <value>No se pudo descargar el video.</value>
+    <comment>Descargar un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Progreso.BuscandoVersion" xml:space="preserve">
+    <value>Buscando una versión nueva del descargador…</value>
+    <comment>Descargar un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Progreso.Reintentando" xml:space="preserve">
+    <value>Reintentando la descarga…</value>
+    <comment>Descargar un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Progreso.Descargando" xml:space="preserve">
+    <value>Descargando… {0:0}%</value>
+    <comment>Descargar un video de YouTube. {0}: percent.</comment>
+  </data>
+  <data name="YouTube.Progreso.Uniendo" xml:space="preserve">
+    <value>Uniendo video y audio…</value>
+    <comment>Descargar un video de YouTube.</comment>
+  </data>
+  <data name="Musica.YouTube.BuscandoTexto" xml:space="preserve">
+    <value>Buscando «{0}» en YouTube…</value>
+    <comment>Música desde YouTube. {0}: query.</comment>
+  </data>
+  <data name="Musica.YouTube.BuscandoVideo" xml:space="preserve">
+    <value>Buscando el video en YouTube…</value>
+    <comment>Música desde YouTube.</comment>
+  </data>
+  <data name="Musica.YouTube.SinRed" xml:space="preserve">
+    <value>No hay conexión a internet, o YouTube no respondió.</value>
+    <comment>Música desde YouTube.</comment>
+  </data>
+  <data name="Musica.YouTube.PideCuenta" xml:space="preserve">
+    <value>YouTube pide una cuenta para este video: probá con otro.</value>
+    <comment>Música desde YouTube.</comment>
+  </data>
+  <data name="Musica.YouTube.Privado" xml:space="preserve">
+    <value>Ese video es privado o ya no está disponible.</value>
+    <comment>Música desde YouTube.</comment>
+  </data>
+  <data name="Musica.YouTube.SinAudio" xml:space="preserve">
+    <value>YouTube no dejó sacar el audio ahora. Suele arreglarse solo en unos días; mientras tanto probá con otro video.</value>
+    <comment>Música desde YouTube.</comment>
+  </data>
+  <data name="Musica.YouTube.Inesperado" xml:space="preserve">
+    <value>YouTube no respondió como se esperaba. Probá de nuevo en un rato.</value>
+    <comment>Música desde YouTube.</comment>
+  </data>
 </root>

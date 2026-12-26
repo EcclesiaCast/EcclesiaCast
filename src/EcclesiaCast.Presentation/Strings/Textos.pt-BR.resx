@@ -7159,4 +7159,62 @@ Isso não pode ser desfeito.</value>
   <data name="Biblioteca.Titulo.Canciones" xml:space="preserve">
     <value>MÚSICAS</value>
   </data>
+  <data name="YouTube.Error.MientrasTanto" xml:space="preserve">
+    <value>
+
+Enquanto isso, o vídeo pode ser projetado pela internet.</value>
+  </data>
+  <data name="YouTube.Error.PorInternet" xml:space="preserve">
+    <value>
+
+Mesmo assim, o vídeo pode ser projetado pela internet: ele fica na biblioteca e é reproduzido com conexão.</value>
+  </data>
+  <data name="YouTube.Error.Red" xml:space="preserve">
+    <value>Sem conexão com a internet, ou ela caiu no meio do download.</value>
+  </data>
+  <data name="YouTube.Error.Cuenta" xml:space="preserve">
+    <value>O YouTube pede uma conta para este vídeo. Entre com a conta da igreja pelo botão «▶ YouTube» e tente de novo.</value>
+  </data>
+  <data name="YouTube.Error.Privado" xml:space="preserve">
+    <value>O vídeo é privado ou não está disponível para esta conta.</value>
+  </data>
+  <data name="YouTube.Error.NoDejo" xml:space="preserve">
+    <value>O YouTube não deixou baixar este vídeo, mesmo depois de o programa buscar uma versão nova do programa de download. Costuma se resolver sozinho em alguns dias.</value>
+  </data>
+  <data name="YouTube.Error.NoSePudo" xml:space="preserve">
+    <value>Não foi possível baixar o vídeo.</value>
+  </data>
+  <data name="YouTube.Progreso.BuscandoVersion" xml:space="preserve">
+    <value>Buscando uma versão nova do programa de download…</value>
+  </data>
+  <data name="YouTube.Progreso.Reintentando" xml:space="preserve">
+    <value>Tentando o download de novo…</value>
+  </data>
+  <data name="YouTube.Progreso.Descargando" xml:space="preserve">
+    <value>Baixando… {0:0}%</value>
+  </data>
+  <data name="YouTube.Progreso.Uniendo" xml:space="preserve">
+    <value>Juntando vídeo e áudio…</value>
+  </data>
+  <data name="Musica.YouTube.BuscandoTexto" xml:space="preserve">
+    <value>Buscando «{0}» no YouTube…</value>
+  </data>
+  <data name="Musica.YouTube.BuscandoVideo" xml:space="preserve">
+    <value>Buscando o vídeo no YouTube…</value>
+  </data>
+  <data name="Musica.YouTube.SinRed" xml:space="preserve">
+    <value>Sem conexão com a internet, ou o YouTube não respondeu.</value>
+  </data>
+  <data name="Musica.YouTube.PideCuenta" xml:space="preserve">
+    <value>O YouTube pede uma conta para este vídeo: tente outro.</value>
+  </data>
+  <data name="Musica.YouTube.Privado" xml:space="preserve">
+    <value>Esse vídeo é privado ou não está mais disponível.</value>
+  </data>
+  <data name="Musica.YouTube.SinAudio" xml:space="preserve">
+    <value>O YouTube não deixou pegar o áudio agora. Costuma se resolver sozinho em alguns dias; enquanto isso, tente outro vídeo.</value>
+  </data>
+  <data name="Musica.YouTube.Inesperado" xml:space="preserve">
+    <value>O YouTube não respondeu como esperado. Tente de novo daqui a pouco.</value>
+  </data>
 </root>
