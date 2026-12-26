@@ -7532,10 +7532,10 @@ Nel frattempo, lo schermo è rimasto nero.</value>
     <value> Aggiungi</value>
   </data>
   <data name="Canciones.Panel.AchicarAyuda" xml:space="preserve">
-    <value>Clic: rimpicciolisci questo pannello per fare spazio alla scaletta</value>
+    <value>Clic: rimpicciolisci questo pannello per fare spazio alla playlist</value>
   </data>
   <data name="Canciones.Panel.ListaAyuda" xml:space="preserve">
-    <value>Il doppio clic proietta · trascinalo nella scaletta · clic destro: altre opzioni</value>
+    <value>Il doppio clic proietta · trascinalo nella playlist · clic destro: altre opzioni</value>
   </data>
   <data name="Canciones.Menu.EditarTexto" xml:space="preserve">
     <value>Modifica come testo semplice</value>
@@ -7589,13 +7589,13 @@ Nel frattempo, lo schermo è rimasto nero.</value>
     <value>Sfondo di questo canto</value>
   </data>
   <data name="Diapositivas.Barra.PlaylistNombre" xml:space="preserve">
-    <value>➕ Scaletta</value>
+    <value>➕ Playlist</value>
   </data>
   <data name="Diapositivas.Barra.PlaylistAyuda" xml:space="preserve">
-    <value>Aggiungi tutta la presentazione alla scaletta: le frecce passano le sue pagine e continuano con ciò che viene dopo</value>
+    <value>Aggiungi tutta la presentazione alla playlist: le frecce passano le sue pagine e continuano con ciò che viene dopo</value>
   </data>
   <data name="Diapositivas.Barra.Playlist" xml:space="preserve">
-    <value> Scaletta</value>
+    <value> Playlist</value>
   </data>
   <data name="Diapositivas.Barra.AhoraAyuda" xml:space="preserve">
     <value>Ciò che si vede ora sullo schermo</value>
@@ -7650,7 +7650,7 @@ Clic su una diapositiva per proiettarla · il doppio clic nell'elenco parte dall
 · le frecce ←→ scorrono in diretta.</value>
   </data>
   <data name="Diapositivas.Barra.MedioAyuda" xml:space="preserve">
-    <value>Il doppio clic nella scaletta, o questo pulsante, lo mette sullo schermo.</value>
+    <value>Il doppio clic nella playlist, o questo pulsante, lo mette sullo schermo.</value>
   </data>
   <data name="Diapositivas.Barra.ProyectarNombre" xml:space="preserve">
     <value>▶  Proietta</value>
@@ -7665,23 +7665,23 @@ Clic su una diapositiva per proiettarla · il doppio clic nell'elenco parte dall
     <value>Dimensione delle diapositive. Anche: Ctrl + rotellina del mouse sulla griglia.</value>
   </data>
   <data name="Playlist.ElegirAyuda" xml:space="preserve">
-    <value>Ordine della riunione: scegli la scaletta che userai oggi</value>
+    <value>Ordine della riunione: scegli la playlist che userai oggi</value>
   </data>
   <data name="Playlist.Vacia.Antes" xml:space="preserve">
     <value>Trascina qui i canti (o clic destro), i passi con «</value>
   </data>
   <data name="Playlist.Vacia.Despues" xml:space="preserve">
-    <value> Scaletta»
+    <value> Playlist»
 in Bibbia e i media con il clic destro · il doppio clic proietta.</value>
   </data>
   <data name="Playlist.ListaAyuda" xml:space="preserve">
     <value>Clic: vedi senza proiettare · doppio clic: proietta · trascina: cambia l'ordine · Canc: togli</value>
   </data>
   <data name="Playlist.Menu.Quitar" xml:space="preserve">
-    <value>Togli dalla scaletta</value>
+    <value>Togli dalla playlist</value>
   </data>
   <data name="Biblia.Panel.AgregarPasajeAyuda" xml:space="preserve">
-    <value>Apre una casella per aggiungere un passo alla scaletta: porta già l'intervallo scritto nella ricerca, o il versetto sullo schermo, o il capitolo; se ne può scrivere un altro («giovanni 8 dal 5 al 10»). Anche: clic destro su un versetto.</value>
+    <value>Apre una casella per aggiungere un passo alla playlist: porta già l'intervallo scritto nella ricerca, o il versetto sullo schermo, o il capitolo; se ne può scrivere un altro («giovanni 8 dal 5 al 10»). Anche: clic destro su un versetto.</value>
   </data>
   <data name="Biblia.Panel.AgregarBibliasNombre" xml:space="preserve">
     <value>Aggiungi Bibbie</value>

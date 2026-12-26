@@ -7913,7 +7913,7 @@ Clique: usar só esta · Ctrl+clique: adicioná-la como segunda versão</value>
     <value>O programa escuta o microfone ou a entrada de linha e sugere ou passa os slides da música aberta. Está em teste: funciona melhor com músicas lentas e vozes claras. O que ele escuta não é gravado nem sai deste computador.</value>
   </data>
   <data name="Ajustes.Seguir.Abrir" xml:space="preserve">
-    <value>Abrir «Seguir a música»…</value>
+    <value>Abrir «Acompanhar a música»…</value>
   </data>
   <data name="Ajustes.Seguir.AbrirAyuda" xml:space="preserve">
     <value>Lá se escolhe de onde ele escuta, o que faz com o que escuta, e se liga e desliga</value>

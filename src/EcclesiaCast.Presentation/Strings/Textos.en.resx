@@ -7436,7 +7436,7 @@ Meanwhile, the screen stayed black.</value>
     <value>Projection theme</value>
   </data>
   <data name="Canciones.Editor.TemaAyuda" xml:space="preserve">
-    <value>'(Main theme)' follows the main theme for songs. To adjust this song's theme: right-click the song → This song's theme…</value>
+    <value>'(Main theme)' follows the main theme for songs. To adjust this song's theme: right-click the song → Theme of this song…</value>
   </data>
   <data name="Canciones.Editor.CampoLetra" xml:space="preserve">
     <value>Lyrics *</value>
@@ -7583,7 +7583,7 @@ Meanwhile, the screen stayed black.</value>
     <value>All</value>
   </data>
   <data name="Diapositivas.Barra.TemaCancion" xml:space="preserve">
-    <value>This song's theme</value>
+    <value>Theme of this song</value>
   </data>
   <data name="Diapositivas.Barra.FondoCancion" xml:space="preserve">
     <value>This song's background</value>
@@ -8078,7 +8078,7 @@ Click: use only this one · Ctrl+click: add it as the second version</value>
     <value>Show more results</value>
   </data>
   <data name="Medios.Pixabay.Vacio" xml:space="preserve">
-    <value>Search for a background above. Pixabay videos and photos can be used free in church. Choose the ones you want with a click and press «Download the chosen ones».</value>
+    <value>Search for a background above. Pixabay videos and photos can be used free in church. Choose the ones you want with a click and press «Download the selected».</value>
   </data>
   <data name="Color.Titulo" xml:space="preserve">
     <value>Choose color</value>
