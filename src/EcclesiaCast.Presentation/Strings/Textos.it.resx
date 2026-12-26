@@ -9212,7 +9212,7 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
     <value>Questo livello usa il design della diapositiva, come prima. Spegne tutto il resto.</value>
   </data>
   <data name="Transmision.Editor.PlantillasAyuda" xml:space="preserve">
-    <value>Un clic cambia la targhetta, i colori e il carattere. Posizione, maiuscole e sfondo restano come sono.</value>
+    <value>Un clic cambia la targa, i colori e il carattere. Posizione, maiuscole e sfondo restano come sono.</value>
   </data>
   <data name="Transmision.Editor.Posicion" xml:space="preserve">
     <value>1 · Posizione</value>
@@ -9224,7 +9224,7 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
     <value>In basso</value>
   </data>
   <data name="Transmision.Editor.Placa" xml:space="preserve">
-    <value>2 · Targhetta</value>
+    <value>2 · Targa</value>
   </data>
   <data name="Transmision.Editor.Ninguna" xml:space="preserve">
     <value>Nessuna</value>
@@ -9248,13 +9248,13 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
     <value>Filetto</value>
   </data>
   <data name="Transmision.Editor.DegradeExtra" xml:space="preserve">
-    <value>Sfumatura scura dal bordo, dietro la targhetta</value>
+    <value>Sfumatura scura dal bordo, dietro la targa</value>
   </data>
   <data name="Transmision.Editor.DegradeExtraAyuda" xml:space="preserve">
-    <value>La stessa sfumatura di «Clásica», aggiunta a qualsiasi targhetta. Usa colore e opacità della targhetta.</value>
+    <value>La stessa sfumatura di «Clásica», aggiunta a qualsiasi targa. Usa colore e opacità della targa.</value>
   </data>
   <data name="Transmision.Editor.IntensidadAyuda" xml:space="preserve">
-    <value>Quanto è scura la sfumatura dal bordo. 100 % è come la disegna la targhetta; meno, più tenue.</value>
+    <value>Quanto è scura la sfumatura dal bordo. 100 % è come la disegna la targa; meno, più tenue.</value>
   </data>
   <data name="Transmision.Editor.Letra" xml:space="preserve">
     <value>3 · Testo</value>
@@ -9269,13 +9269,13 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
     <value>La linguetta, il filetto e la linea</value>
   </data>
   <data name="Transmision.Editor.ColorPlaca" xml:space="preserve">
-    <value>Targhetta</value>
+    <value>Targa</value>
   </data>
   <data name="Transmision.Editor.OpacidadAyuda" xml:space="preserve">
-    <value>Quanto si vede la targhetta (o la sua ombra, alone o sfumatura). Con «Nessuna» non c'è niente da attenuare</value>
+    <value>Quanto si vede la targa (o la sua ombra, alone o sfumatura). Con «Nessuna» non c'è niente da attenuare</value>
   </data>
   <data name="Transmision.Editor.TamanoPlaca" xml:space="preserve">
-    <value>Dimensione della targhetta</value>
+    <value>Dimensione della targa</value>
   </data>
   <data name="Transmision.Editor.Margen" xml:space="preserve">
     <value>Margine</value>
@@ -9302,10 +9302,10 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
     <value>Sfondo, sfumatura, bordo, angoli e sfocatura del riquadro, con tutto quello che vuoi</value>
   </data>
   <data name="Transmision.Editor.SegunPlacaAyuda" xml:space="preserve">
-    <value>«Secondo la targa» lascia il riquadro come lo disegna la targhetta scelta. Ogni altra opzione lo sostituisce con il tuo, con colore e opacità di «Colori».</value>
+    <value>«Secondo la targa» lascia il riquadro come lo disegna la targa scelta. Ogni altra opzione lo sostituisce con il tuo, con colore e opacità di «Colori».</value>
   </data>
   <data name="Transmision.Editor.SegunPlaca" xml:space="preserve">
-    <value>Secondo la targhetta</value>
+    <value>Secondo la targa</value>
   </data>
   <data name="Transmision.Editor.SinRecuadro" xml:space="preserve">
     <value>Senza riquadro</value>

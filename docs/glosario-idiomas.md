@@ -16,6 +16,7 @@ Un texto nuevo usa éstas; para cambiar una, se cambia en todos sus textos.
 | Multivista | Multiview | Multiview | Multiview |
 | diapositiva | slide | slide | diapositiva |
 | placa de nombre | tarja de nome | name plate | targhetta del nome |
+| placa (detrás de la letra, en la transmisión) | placa | plate | targa |
 | aviso al pie | aviso no rodapé | ticker | avviso in basso |
 | texto rápido | texto rápido | quick text | testo rapido |
 | anuncio | aviso (con QR: anúncio) | announcement | annuncio |
