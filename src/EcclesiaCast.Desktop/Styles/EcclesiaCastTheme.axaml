@@ -610,8 +610,10 @@
                 </Style>
             </ControlTheme>
 
-            <!-- A right click menu -->
+            <!-- A right click menu. Without Focusable the keyboard stays behind it,
+                 and the arrows, Enter and Esc go to the window instead. -->
             <ControlTheme x:Key="{x:Type ContextMenu}" TargetType="ContextMenu">
+                <Setter Property="Focusable" Value="True"/>
                 <Setter Property="Foreground" Value="White"/>
                 <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
                 <Setter Property="FontSize" Value="12"/>

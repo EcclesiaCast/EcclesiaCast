@@ -153,7 +153,6 @@
         <KeyBinding Gesture="F2" Command="{Binding ToggleClearCommand}"/>
         <KeyBinding Gesture="F3" Command="{Binding ToggleLogoCommand}"/>
         <KeyBinding Gesture="F4" Command="{Binding ClearBackgroundCommand}"/>
-        <KeyBinding Gesture="Escape" Command="{Binding EscapeOutputCommand}"/>
     </Window.KeyBindings>
     <Window.Styles>
         <!-- Signs in one ink, as WPF draws them (guía 2.1, «Íconos sin color») -->

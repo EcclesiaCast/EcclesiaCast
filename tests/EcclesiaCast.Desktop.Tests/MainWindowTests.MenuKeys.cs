@@ -50,6 +50,39 @@ public sealed partial class MainWindowTests
         Assert.Single(AskForMenu(open, item, key, modifiers, () => VisibleMenuIn(item)));
     }
 
+    /// <summary>
+    /// With a menu open the keys are its own: Esc used to turn the output off
+    /// and leave the menu open, and the arrows moved the slide on the screen.
+    /// </summary>
+    [AvaloniaFact]
+    public void With_a_menu_open_escape_only_closes_it_and_the_arrows_leave_the_screen_alone()
+    {
+        using var open = new OpenWindow();
+        open.Vm.Navigate(1, false);
+        Assert.True(open.Vm.IsProjecting);
+        var live = open.Vm.Slides.FirstOrDefault(s => s.IsLive);
+        Assert.NotNull(live);
+
+        Assert.True(CardOf(open, 1).Focus());
+        Press(open, PhysicalKey.F10, RawInputModifiers.Shift);
+        var menu = GridOf(open).CardMenu!;
+        Assert.True(menu.IsOpen);
+
+        Press(open, PhysicalKey.ArrowRight);
+        Press(open, PhysicalKey.ArrowLeft);
+        Press(open, PhysicalKey.ArrowRight);
+        Assert.Same(live, open.Vm.Slides.FirstOrDefault(s => s.IsLive));
+
+        Press(open, PhysicalKey.Escape);
+        Assert.False(menu.IsOpen);
+        Assert.True(open.Vm.IsProjecting);
+        Assert.True(CardOf(open, 1).IsKeyboardFocusWithin); // the keyboard is back where it was
+
+        // Closed, the keys are the window's again.
+        Press(open, PhysicalKey.Escape);
+        Assert.False(open.Vm.IsProjecting);
+    }
+
     [AvaloniaTheory]
     [MemberData(nameof(MenuKeys))]
     public void The_menu_keys_open_the_menu_of_a_slide_card(PhysicalKey key, RawInputModifiers modifiers)

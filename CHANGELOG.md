@@ -12,6 +12,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la interfaz nueva, la salida cubre toda la pantalla desde la primera vez que se prende. Con Windows en una
   escala distinta en cada pantalla (125 % en la tuya y 100 % en el proyector) quedaba más chica y se veía el
   escritorio a la derecha y abajo, hasta apagarla y prenderla de nuevo.
+- En la interfaz nueva, con un menú del clic derecho abierto, Esc sólo lo cierra. Antes lo dejaba abierto y
+  apagaba la salida, y las flechas cambiaban la diapositiva en vivo. Ahora las flechas y Enter eligen dentro del
+  menú, y Esc tampoco apaga la salida con una lista desplegada.
 - En la interfaz nueva, Mayús+F10 abre los menús del clic derecho, y la tecla Menú ahora también los abre en la
   lista de canciones y sermones y en la del culto.
 - En la interfaz nueva, si la Multivista quedó guardada en la pantalla de la salida o del escenario y están

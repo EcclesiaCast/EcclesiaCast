@@ -163,6 +163,35 @@ public sealed partial class MainWindow : Window
         public void Execute(object? parameter) => target.Execute(parameter);
     }
 
+    /// <summary>
+    /// Esc, that turns the output off, unless a menu or a drop-down is open:
+    /// then it only closes it. In Avalonia the window's keys are tried before
+    /// the menu sees them, so closing a menu used to leave the church without
+    /// the words.
+    /// </summary>
+    internal sealed class MenuGuard(MainWindow window, System.Windows.Input.ICommand target) : System.Windows.Input.ICommand
+    {
+        public event EventHandler? CanExecuteChanged
+        {
+            add => target.CanExecuteChanged += value;
+            remove => target.CanExecuteChanged -= value;
+        }
+
+        public bool CanExecute(object? parameter) =>
+            !IsInOpenMenu(window.FocusManager?.GetFocusedElement()) && target.CanExecute(parameter);
+
+        public void Execute(object? parameter) => target.Execute(parameter);
+    }
+
+    /// <summary>
+    /// True inside a menu or a drop-down that is open now. One already closed
+    /// may keep the keyboard: that one owns nothing.
+    /// </summary>
+    internal static bool IsInOpenMenu(object? focused) =>
+        focused is Avalonia.LogicalTree.ILogical logical
+        && Avalonia.LogicalTree.LogicalExtensions.GetSelfAndLogicalAncestors(logical).Any(l =>
+            l is MenuBase { IsOpen: true } or MenuFlyoutPresenter or ComboBox { IsDropDownOpen: true });
+
     /// <summary>The keys pressed and not let go: Avalonia does not say a key is repeating.</summary>
     private readonly HashSet<Key> _keysDown = new();
 
@@ -189,6 +218,10 @@ public sealed partial class MainWindow : Window
             _commandKeys.Add(binding);
             KeyBindings.Add(binding);
         }
+
+        var escape = new KeyBinding { Gesture = new KeyGesture(Key.Escape), Command = new MenuGuard(this, vm.EscapeOutputCommand) };
+        _commandKeys.Add(escape);
+        KeyBindings.Add(escape);
 
         Add(Key.K, vm.SearchEverythingCommand);
         Add(Key.F, vm.SearchEverythingCommand);
@@ -242,6 +275,10 @@ public sealed partial class MainWindow : Window
             Tour.HandleKey(e);
             return;
         }
+
+        // An open menu keeps its keys: the arrows move in it, not the slides on the screen.
+        if (IsInOpenMenu(e.Source))
+            return;
 
         // The keys the operator gave to actions (Ajustes → Atajos). They can
         // never be one the program already uses, so they go first.
