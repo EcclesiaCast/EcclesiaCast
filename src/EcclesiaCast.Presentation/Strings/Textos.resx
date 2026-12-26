@@ -11131,4 +11131,348 @@ Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
     <value>FORMATO — {0}</value>
     <comment>Título del panel de formato. {0}: nombre de la diapositiva.</comment>
   </data>
+  <data name="Medios.Inspector.Titulo" xml:space="preserve">
+    <value>Propiedades del medio</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Pestana" xml:space="preserve">
+    <value>Pestaña</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Fecha" xml:space="preserve">
+    <value>Fecha del evento (opcional)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.FechaAyuda" xml:space="preserve">
+    <value>El día del evento que anuncia. Se elige en el calendario. Sin fecha: no vence nunca.</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.SacarFechaNombre" xml:space="preserve">
+    <value>Sacar la fecha del evento</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.SacarFechaAyuda" xml:space="preserve">
+    <value>Sacar la fecha: no vence nunca</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.SeQueda" xml:space="preserve">
+    <value>se queda</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DiasAyuda" xml:space="preserve">
+    <value>Cuántos días después del evento sigue en esta pestaña antes de pasar a «Eventos pasados»</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DiasMas" xml:space="preserve">
+    <value>días más</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Comportamiento" xml:space="preserve">
+    <value>Comportamiento</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Fondo" xml:space="preserve">
+    <value>Fondo (detrás del texto, en bucle)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.PrimerPlano" xml:space="preserve">
+    <value>Primer plano (pantalla completa, tapa el texto)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Escala" xml:space="preserve">
+    <value>Escala (si no tiene la forma de la pantalla)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.AjustarEntero" xml:space="preserve">
+    <value>Ajustar (entero, con bordes)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Estirar" xml:space="preserve">
+    <value>Estirar (deforma)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Encuadre" xml:space="preserve">
+    <value>Encuadre</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Zoom" xml:space="preserve">
+    <value>Zoom</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.ZoomAyuda" xml:space="preserve">
+    <value>100 % es como está. Más acerca y recorta; menos aleja y deja ver el relleno.</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Reencuadrar" xml:space="preserve">
+    <value>Reencuadrar</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.ReencuadrarAyuda" xml:space="preserve">
+    <value>Vuelve a 100 %, centrado y a pantalla completa</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Correr" xml:space="preserve">
+    <value>Correr</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.CorrerLadosAyuda" xml:space="preserve">
+    <value>Hacia los lados, en % de la pantalla</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.CorrerAltoAyuda" xml:space="preserve">
+    <value>Hacia arriba y abajo, en % de la pantalla</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.TamanoFijo" xml:space="preserve">
+    <value>Tamaño fijo en pantalla</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.TamanoFijoAyuda" xml:space="preserve">
+    <value>Para cuando la pantalla de la iglesia no tiene la forma de la imagen del proyector</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Medida" xml:space="preserve">
+    <value>Medida</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Px" xml:space="preserve">
+    <value>px</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.MedidasAyuda" xml:space="preserve">
+    <value>Medidas comunes, por si no querés escribirlas</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Medidas" xml:space="preserve">
+    <value>Medidas comunes…</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Medida1080" xml:space="preserve">
+    <value>1920 × 1080 (16:9, toda la pantalla)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Medida720" xml:space="preserve">
+    <value>1280 × 720 (16:9 más chico)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.MedidaCuadrado" xml:space="preserve">
+    <value>1080 × 1080 (cuadrado)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.MedidaVertical" xml:space="preserve">
+    <value>1080 × 1920 (vertical, celular)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Bordes" xml:space="preserve">
+    <value>Los bordes se rellenan con</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.BordesAyuda" xml:space="preserve">
+    <value>O, en lugar del color: la misma imagen o el mismo video, desenfocado (así parece uno solo, sin bordes), o una imagen o video de la biblioteca detrás</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.LienzoAyuda" xml:space="preserve">
+    <value>El rectángulo con borde blanco es la pantalla; lo oscurecido queda afuera. Arrastrá para correr la imagen (se pega al centro y a los bordes); la ruedita hace zoom. Con el cuadro elegido, las flechas del teclado la corren de a poquito (con Mayús, más).</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.LienzoPista" xml:space="preserve">
+    <value>Blanco = la pantalla · arrastrá para correr · ruedita = zoom · flechas = ajuste fino (Mayús: más)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Recorte" xml:space="preserve">
+    <value>Recorte del video (segundos)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Desde" xml:space="preserve">
+    <value>Desde</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DesdeAyuda" xml:space="preserve">
+    <value>Saltea el principio: la cortina o el logo con que arrancan muchos videos</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Hasta" xml:space="preserve">
+    <value>hasta</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.HastaAyuda" xml:space="preserve">
+    <value>0 = hasta el final</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Desenfoque" xml:space="preserve">
+    <value>Desenfoque del fondo</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DesenfoqueAyuda" xml:space="preserve">
+    <value>Difumina este fondo para que la letra encima se lea. 0 = nítido.</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DesenfoqueVivo" xml:space="preserve">
+    <value>%  · también se puede cambiar en vivo desde la barra de medios</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.AlTerminar" xml:space="preserve">
+    <value>Qué sigue cuando termina el video</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Bucle" xml:space="preserve">
+    <value>Repetir en bucle</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.UltimoCuadro" xml:space="preserve">
+    <value>Nada: queda en el último cuadro</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.MostrarLogo" xml:space="preserve">
+    <value>Mostrar el logo</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Seguir" xml:space="preserve">
+    <value>Seguir con otro medio de la biblioteca</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Duracion" xml:space="preserve">
+    <value>Cuánto tiempo se ve</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DuracionAyuda" xml:space="preserve">
+    <value>0 = se queda hasta que cambies. Con un tiempo, se ve correr en la barra de reproducción (como un video): se puede pausar, adelantar o volver al principio.</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Segundos" xml:space="preserve">
+    <value>segundos (0 = hasta que cambies)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.AlPasar" xml:space="preserve">
+    <value>Qué sigue pasados esos segundos</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Sale" xml:space="preserve">
+    <value>Nada: sale de la pantalla</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Siguiente" xml:space="preserve">
+    <value>Medio que sigue</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.SiguienteAyuda" xml:space="preserve">
+    <value>Se elige de la biblioteca; arranca solo cuando termina éste</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Silenciar" xml:space="preserve">
+    <value>Silenciar audio</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.VolumenInicial" xml:space="preserve">
+    <value>Volumen: 100</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Logos.Titulo" xml:space="preserve">
+    <value>Logos de la iglesia</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Nuevo" xml:space="preserve">
+    <value>Nuevo logo</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Duplicar" xml:space="preserve">
+    <value>Duplicar el logo elegido</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Eliminar" xml:space="preserve">
+    <value>Eliminar el logo elegido</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Lista" xml:space="preserve">
+    <value>LOGOS</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Subir" xml:space="preserve">
+    <value>Subir en la lista</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Bajar" xml:space="preserve">
+    <value>Bajar en la lista</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.LienzoAyuda" xml:space="preserve">
+    <value>Con una imagen o un video: arrastrá para correrlo, la ruedita hace zoom, las flechas lo corren de a poquito (con Mayús, más).</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Nombre" xml:space="preserve">
+    <value>Nombre (el que ves al elegirlo)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Tipo" xml:space="preserve">
+    <value>Tipo de logo</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.TipoImagen" xml:space="preserve">
+    <value>Imagen (PNG, JPG…)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.TipoVideo" xml:space="preserve">
+    <value>Video en bucle</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.TipoTexto" xml:space="preserve">
+    <value>Texto libre</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Archivo" xml:space="preserve">
+    <value>Archivo</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Acomodo" xml:space="preserve">
+    <value>Cómo se acomoda en la pantalla</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Entero" xml:space="preserve">
+    <value>Entero (con bordes del color de fondo)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.BordesAyuda" xml:space="preserve">
+    <value>El color de fondo (más abajo), la misma imagen desenfocada (así parece una sola imagen, sin bordes), o una imagen de la biblioteca</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Silenciar" xml:space="preserve">
+    <value>Silenciar el audio del video</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Texto" xml:space="preserve">
+    <value>Texto a mostrar</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.TextoAyuda" xml:space="preserve">
+    <value>Podés usar varios renglones (ej. el nombre de la iglesia y el lema)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.TamanoLetra" xml:space="preserve">
+    <value>Tamaño de letra</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Paleta" xml:space="preserve">
+    <value>Paleta…</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.ColorFondo" xml:space="preserve">
+    <value>Color de fondo de la pantalla (y de los bordes)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Desenfoque" xml:space="preserve">
+    <value>Desenfoque al usarlo como fondo (%)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.DesenfoqueAyuda" xml:space="preserve">
+    <value>Cuando ponés el logo detrás de la letra conviene difuminarlo para que se lea</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.GuardaAlCerrar" xml:space="preserve">
+    <value>Los cambios se guardan al cerrar.</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Medios.Inspector.Volumen" xml:space="preserve">
+    <value>Volumen: {0:0}</value>
+    <comment>Volumen del medio. {0}: de 0 a 100.</comment>
+  </data>
 </root>

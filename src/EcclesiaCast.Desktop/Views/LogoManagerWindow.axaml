@@ -2,8 +2,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         xmlns:views="using:EcclesiaCast.Desktop.Views"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.LogoManagerWindow"
-        Title="Logos de la iglesia"
+        Title="{t:T Logos.Titulo}"
         Width="900" Height="640"
         MinWidth="760" MinHeight="540"
         WindowStartupLocation="CenterOwner">
@@ -63,25 +64,25 @@
                                 VerticalAlignment="Center" Margin="0,8,10,6">
                         <Button Name="NewButton" Classes="sign" Content="➕" FontSize="11" Padding="6,3"
                                 Theme="{StaticResource DarkButton}" Click="New_Click"
-                                ToolTip.Tip="Nuevo logo" AutomationProperties.Name="Nuevo logo"/>
+                                ToolTip.Tip="{t:T Logos.Nuevo}" AutomationProperties.Name="{t:T Logos.Nuevo}"/>
                         <Button Name="DuplicateButton" Classes="sign" Content="⧉" FontSize="11" Padding="6,3" Margin="4,0,0,0"
                                 Theme="{StaticResource DarkButton}" Click="Duplicate_Click"
-                                ToolTip.Tip="Duplicar el logo elegido" AutomationProperties.Name="Duplicar el logo elegido"/>
+                                ToolTip.Tip="{t:T Logos.Duplicar}" AutomationProperties.Name="{t:T Logos.Duplicar}"/>
                         <Button Name="DeleteButton" FontSize="11" Padding="6,3" Margin="4,0,0,0"
                                 Theme="{StaticResource DarkButton}" Click="Delete_Click"
-                                ToolTip.Tip="Eliminar el logo elegido" AutomationProperties.Name="Eliminar el logo elegido">
+                                ToolTip.Tip="{t:T Logos.Eliminar}" AutomationProperties.Name="{t:T Logos.Eliminar}">
                             <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
                         </Button>
                     </StackPanel>
-                    <TextBlock Text="LOGOS" Theme="{StaticResource PanelTitle}"/>
+                    <TextBlock Text="{t:T Logos.Lista}" Theme="{StaticResource PanelTitle}"/>
                 </DockPanel>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="12,4,12,10">
                     <Button Name="UpButton" Content="↑" FontSize="11" Padding="8,3"
                             Theme="{StaticResource DarkButton}" Click="MoveUp_Click"
-                            ToolTip.Tip="Subir en la lista"/>
+                            ToolTip.Tip="{t:T Logos.Subir}"/>
                     <Button Name="DownButton" Content="↓" FontSize="11" Padding="8,3" Margin="4,0,0,0"
                             Theme="{StaticResource DarkButton}" Click="MoveDown_Click"
-                            ToolTip.Tip="Bajar en la lista"/>
+                            ToolTip.Tip="{t:T Logos.Bajar}"/>
                 </StackPanel>
                 <ListBox Name="LogosList" Background="Transparent" BorderThickness="0" Padding="0"
                          ItemContainerTheme="{StaticResource LogoItem}"
@@ -106,138 +107,138 @@
                     BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
                     Height="230" Margin="0,0,0,10" ClipToBounds="True"
                     Focusable="True" FocusAdorner="{x:Null}"
-                    ToolTip.Tip="Con una imagen o un video: arrastrá para correrlo, la ruedita hace zoom, las flechas lo corren de a poquito (con Mayús, más).">
+                    ToolTip.Tip="{t:T Logos.LienzoAyuda}">
                 <controls:SlideView x:Name="Preview" State="Logo"/>
             </Border>
 
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                 <StackPanel Name="Fields" Margin="2,0,10,0">
-                    <TextBlock Classes="label" Text="Nombre (el que ves al elegirlo)"/>
+                    <TextBlock Classes="label" Text="{t:T Logos.Nombre}"/>
                     <TextBox Name="NameBox" Classes="field"/>
 
-                    <TextBlock Classes="label" Text="Tipo de logo"/>
+                    <TextBlock Classes="label" Text="{t:T Logos.Tipo}"/>
                     <ComboBox Name="KindBox">
-                        <ComboBoxItem Content="Imagen (PNG, JPG…)"/>
-                        <ComboBoxItem Content="Video en bucle"/>
-                        <ComboBoxItem Content="Texto libre"/>
+                        <ComboBoxItem Content="{t:T Logos.TipoImagen}"/>
+                        <ComboBoxItem Content="{t:T Logos.TipoVideo}"/>
+                        <ComboBoxItem Content="{t:T Logos.TipoTexto}"/>
                     </ComboBox>
 
                     <!-- Archivo: imagen o video -->
                     <StackPanel Name="FilePanel">
-                        <TextBlock Classes="label" Text="Archivo"/>
+                        <TextBlock Classes="label" Text="{t:T Logos.Archivo}"/>
                         <DockPanel>
-                            <Button Name="BrowseButton" DockPanel.Dock="Right" Content="Examinar…" FontSize="11"
+                            <Button Name="BrowseButton" DockPanel.Dock="Right" Content="{t:T Temas.Editor.Examinar}" FontSize="11"
                                     Padding="10,4" Margin="6,0,0,0"
                                     Theme="{StaticResource DarkButton}" Click="Browse_Click"/>
                             <TextBox Name="PathBox" Classes="field" IsReadOnly="True"/>
                         </DockPanel>
 
-                        <TextBlock Classes="label" Text="Cómo se acomoda en la pantalla"/>
+                        <TextBlock Classes="label" Text="{t:T Logos.Acomodo}"/>
                         <ComboBox Name="ScalingBox">
-                            <ComboBoxItem Content="Rellenar (recorta lo que sobra)"/>
-                            <ComboBoxItem Content="Entero (con bordes del color de fondo)"/>
-                            <ComboBoxItem Content="Estirar (deforma)"/>
+                            <ComboBoxItem Content="{t:T Ajustes.Videos.Rellenar}"/>
+                            <ComboBoxItem Content="{t:T Logos.Entero}"/>
+                            <ComboBoxItem Content="{t:T Medios.Inspector.Estirar}"/>
                         </ComboBox>
 
                         <!-- ── Encuadre: lo mismo que en Propiedades de un medio ── -->
                         <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="4"
                                 Padding="12,4,12,12" Margin="0,14,0,0">
                             <StackPanel>
-                                <TextBlock Classes="label" Text="Encuadre"/>
+                                <TextBlock Classes="label" Text="{t:T Medios.Inspector.Encuadre}"/>
 
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Zoom" FontSize="11" Width="64" VerticalAlignment="Center"
+                                    <TextBlock Text="{t:T Medios.Inspector.Zoom}" FontSize="11" Width="64" VerticalAlignment="Center"
                                                Foreground="{StaticResource MutedBrush}"/>
                                     <controls:NumericField x:Name="ZoomField" Minimum="10" Maximum="400" Step="5" Decimals="0"
-                                                           ToolTip.Tip="100 % es como está. Más acerca y recorta; menos aleja y deja ver el relleno."/>
+                                                           ToolTip.Tip="{t:T Medios.Inspector.ZoomAyuda}"/>
                                     <TextBlock Text="%" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"
                                                Foreground="{StaticResource MutedBrush}"/>
-                                    <Button Name="ResetButton" Content="Reencuadrar" Theme="{StaticResource DarkButton}"
+                                    <Button Name="ResetButton" Content="{t:T Medios.Inspector.Reencuadrar}" Theme="{StaticResource DarkButton}"
                                             FontSize="11" Padding="10,3" Margin="12,0,0,0" Click="ResetFraming_Click"
-                                            ToolTip.Tip="Vuelve a 100 %, centrado y a pantalla completa"/>
+                                            ToolTip.Tip="{t:T Medios.Inspector.ReencuadrarAyuda}"/>
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                    <TextBlock Text="Correr" FontSize="11" Width="64" VerticalAlignment="Center"
+                                    <TextBlock Text="{t:T Medios.Inspector.Correr}" FontSize="11" Width="64" VerticalAlignment="Center"
                                                Foreground="{StaticResource MutedBrush}"/>
                                     <controls:NumericField x:Name="OffsetXField" Minimum="-1000" Maximum="1000" Step="2" Decimals="1"
-                                                           ToolTip.Tip="Hacia los lados, en % de la pantalla"/>
+                                                           ToolTip.Tip="{t:T Medios.Inspector.CorrerLadosAyuda}"/>
                                     <TextBlock Text="↔" FontSize="12" VerticalAlignment="Center" Margin="6,0,10,0"
                                                Foreground="{StaticResource MutedBrush}"/>
                                     <controls:NumericField x:Name="OffsetYField" Minimum="-1000" Maximum="1000" Step="2" Decimals="1"
-                                                           ToolTip.Tip="Hacia arriba y abajo, en % de la pantalla"/>
+                                                           ToolTip.Tip="{t:T Medios.Inspector.CorrerAltoAyuda}"/>
                                     <TextBlock Text="↕" FontSize="12" VerticalAlignment="Center" Margin="6,0,0,0"
                                                FontFamily="Segoe UI Symbol, Apple Symbols"
                                                Foreground="{StaticResource MutedBrush}"/>
                                 </StackPanel>
 
-                                <CheckBox Name="FixedSizeCheck" Content="Tamaño fijo en pantalla" Margin="0,12,0,0"
-                                          ToolTip.Tip="Para cuando la pantalla de la iglesia no tiene la forma de la imagen del proyector"/>
+                                <CheckBox Name="FixedSizeCheck" Content="{t:T Medios.Inspector.TamanoFijo}" Margin="0,12,0,0"
+                                          ToolTip.Tip="{t:T Medios.Inspector.TamanoFijoAyuda}"/>
                                 <StackPanel Name="SizeRow" Orientation="Horizontal" Margin="0,6,0,0" IsEnabled="False">
-                                    <TextBlock Text="Medida" FontSize="11" Width="64" VerticalAlignment="Center"
+                                    <TextBlock Text="{t:T Medios.Inspector.Medida}" FontSize="11" Width="64" VerticalAlignment="Center"
                                                Foreground="{StaticResource MutedBrush}"/>
                                     <controls:NumericField x:Name="FrameWidthField" Minimum="16" Maximum="1920" Step="16" Decimals="0"/>
                                     <TextBlock Text="×" FontSize="12" VerticalAlignment="Center" Margin="6,0,6,0"
                                                Foreground="{StaticResource MutedBrush}"/>
                                     <controls:NumericField x:Name="FrameHeightField" Minimum="16" Maximum="1080" Step="16" Decimals="0"/>
-                                    <TextBlock Text="px" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"
+                                    <TextBlock Text="{t:T Medios.Inspector.Px}" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"
                                                Foreground="{StaticResource MutedBrush}"/>
                                 </StackPanel>
                                 <ComboBox Name="PresetBox" Margin="64,6,0,0" FontSize="11" IsEnabled="False"
-                                          ToolTip.Tip="Medidas comunes, por si no querés escribirlas">
-                                    <ComboBoxItem Content="Medidas comunes…"/>
-                                    <ComboBoxItem Content="1920 × 1080 (16:9, toda la pantalla)"/>
-                                    <ComboBoxItem Content="1280 × 720 (16:9 más chico)"/>
+                                          ToolTip.Tip="{t:T Medios.Inspector.MedidasAyuda}">
+                                    <ComboBoxItem Content="{t:T Medios.Inspector.Medidas}"/>
+                                    <ComboBoxItem Content="{t:T Medios.Inspector.Medida1080}"/>
+                                    <ComboBoxItem Content="{t:T Medios.Inspector.Medida720}"/>
                                     <ComboBoxItem Content="1440 × 1080 (4:3)"/>
-                                    <ComboBoxItem Content="1080 × 1080 (cuadrado)"/>
-                                    <ComboBoxItem Content="1080 × 1920 (vertical, celular)"/>
+                                    <ComboBoxItem Content="{t:T Medios.Inspector.MedidaCuadrado}"/>
+                                    <ComboBoxItem Content="{t:T Medios.Inspector.MedidaVertical}"/>
                                 </ComboBox>
 
-                                <TextBlock Classes="label" Text="Los bordes se rellenan con"/>
+                                <TextBlock Classes="label" Text="{t:T Medios.Inspector.Bordes}"/>
                                 <ComboBox Name="FillMediaBox"
-                                          ToolTip.Tip="El color de fondo (más abajo), la misma imagen desenfocada (así parece una sola imagen, sin bordes), o una imagen de la biblioteca"/>
+                                          ToolTip.Tip="{t:T Logos.BordesAyuda}"/>
                             </StackPanel>
                         </Border>
 
-                        <CheckBox Name="MuteCheck" Content="Silenciar el audio del video"/>
+                        <CheckBox Name="MuteCheck" Content="{t:T Logos.Silenciar}"/>
                     </StackPanel>
 
                     <!-- Texto libre -->
                     <StackPanel Name="TextPanel">
-                        <TextBlock Classes="label" Text="Texto a mostrar"/>
+                        <TextBlock Classes="label" Text="{t:T Logos.Texto}"/>
                         <TextBox Name="TextBoxField" Classes="field" AcceptsReturn="True" TextWrapping="Wrap"
                                  Height="70" VerticalContentAlignment="Top"
                                  controls:SpellChecking.Enabled="True"
-                                 ToolTip.Tip="Podés usar varios renglones (ej. el nombre de la iglesia y el lema)"/>
+                                 ToolTip.Tip="{t:T Logos.TextoAyuda}"/>
 
-                        <TextBlock Classes="label" Text="Tipografía"/>
+                        <TextBlock Classes="label" Text="{t:T Temas.Editor.Tipografia}"/>
                         <ComboBox Name="FontCombo" IsEditable="True"/>
 
-                        <TextBlock Classes="label" Text="Tamaño de letra"/>
+                        <TextBlock Classes="label" Text="{t:T Logos.TamanoLetra}"/>
                         <StackPanel Orientation="Horizontal">
                             <controls:NumericField x:Name="SizeField" Minimum="10" Maximum="400" Step="2" Value="120"/>
-                            <CheckBox Name="BoldCheck" Content="Negrita" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            <CheckBox Name="BoldCheck" Content="{t:T DisenoSermon.Negrita}" Margin="12,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
 
-                        <TextBlock Classes="label" Text="Color del texto"/>
+                        <TextBlock Classes="label" Text="{t:T DisenoCancion.Ventana.ColorTexto}"/>
                         <DockPanel>
-                            <Button Name="TextColorButton" DockPanel.Dock="Right" Content="Paleta…" FontSize="11"
+                            <Button Name="TextColorButton" DockPanel.Dock="Right" Content="{t:T Logos.Paleta}" FontSize="11"
                                     Padding="8,3" Margin="6,0,0,0"
                                     Theme="{StaticResource DarkButton}" Click="PickTextColor_Click"/>
                             <TextBox Name="TextColorBox" Classes="field"/>
                         </DockPanel>
                     </StackPanel>
 
-                    <TextBlock Classes="label" Text="Color de fondo de la pantalla (y de los bordes)"/>
+                    <TextBlock Classes="label" Text="{t:T Logos.ColorFondo}"/>
                     <DockPanel>
-                        <Button Name="BackColorButton" DockPanel.Dock="Right" Content="Paleta…" FontSize="11"
+                        <Button Name="BackColorButton" DockPanel.Dock="Right" Content="{t:T Logos.Paleta}" FontSize="11"
                                 Padding="8,3" Margin="6,0,0,0"
                                 Theme="{StaticResource DarkButton}" Click="PickBackColor_Click"/>
                         <TextBox Name="BackColorBox" Classes="field"/>
                     </DockPanel>
 
-                    <TextBlock Classes="label" Text="Desenfoque al usarlo como fondo (%)"
-                               ToolTip.Tip="Cuando ponés el logo detrás de la letra conviene difuminarlo para que se lea"/>
+                    <TextBlock Classes="label" Text="{t:T Logos.Desenfoque}"
+                               ToolTip.Tip="{t:T Logos.DesenfoqueAyuda}"/>
                     <controls:NumericField x:Name="BlurField" Minimum="0" Maximum="100" Step="5"
                                            Value="40" HorizontalAlignment="Left"/>
                 </StackPanel>
@@ -247,10 +248,10 @@
         <!-- ── Acciones ── -->
         <DockPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,12,0,0">
             <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center"
-                       Text="Los cambios se guardan al cerrar."
+                       Text="{t:T Logos.GuardaAlCerrar}"
                        FontSize="11" Foreground="{StaticResource FaintBrush}"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Name="DoneButton" Content="Listo" Theme="{StaticResource AccentButton}" Padding="22,8"
+                <Button Name="DoneButton" Content="{t:T Copias.Faltan.Listo}" Theme="{StaticResource AccentButton}" Padding="22,8"
                         Click="Done_Click"/>
             </StackPanel>
         </DockPanel>

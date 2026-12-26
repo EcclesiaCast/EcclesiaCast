@@ -8887,4 +8887,262 @@ Click: use only this one · Ctrl+click: add it as the second version</value>
   <data name="DisenoCancion.Ventana.FormatoDe" xml:space="preserve">
     <value>FORMAT — {0}</value>
   </data>
+  <data name="Medios.Inspector.Titulo" xml:space="preserve">
+    <value>Media properties</value>
+  </data>
+  <data name="Medios.Inspector.Pestana" xml:space="preserve">
+    <value>Tab</value>
+  </data>
+  <data name="Medios.Inspector.Fecha" xml:space="preserve">
+    <value>Event date (optional)</value>
+  </data>
+  <data name="Medios.Inspector.FechaAyuda" xml:space="preserve">
+    <value>The day of the event it announces. Pick it in the calendar. No date: it never expires.</value>
+  </data>
+  <data name="Medios.Inspector.SacarFechaNombre" xml:space="preserve">
+    <value>Remove the event date</value>
+  </data>
+  <data name="Medios.Inspector.SacarFechaAyuda" xml:space="preserve">
+    <value>Remove the date: it never expires</value>
+  </data>
+  <data name="Medios.Inspector.SeQueda" xml:space="preserve">
+    <value>stays</value>
+  </data>
+  <data name="Medios.Inspector.DiasAyuda" xml:space="preserve">
+    <value>How many days after the event it stays in this tab before moving to «Past events»</value>
+  </data>
+  <data name="Medios.Inspector.DiasMas" xml:space="preserve">
+    <value>more days</value>
+  </data>
+  <data name="Medios.Inspector.Comportamiento" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="Medios.Inspector.Fondo" xml:space="preserve">
+    <value>Background (behind the text, looping)</value>
+  </data>
+  <data name="Medios.Inspector.PrimerPlano" xml:space="preserve">
+    <value>Foreground (full screen, covers the text)</value>
+  </data>
+  <data name="Medios.Inspector.Escala" xml:space="preserve">
+    <value>Scaling (if its shape differs from the screen)</value>
+  </data>
+  <data name="Medios.Inspector.AjustarEntero" xml:space="preserve">
+    <value>Fit (whole, with borders)</value>
+  </data>
+  <data name="Medios.Inspector.Estirar" xml:space="preserve">
+    <value>Stretch (distorts)</value>
+  </data>
+  <data name="Medios.Inspector.Encuadre" xml:space="preserve">
+    <value>Framing</value>
+  </data>
+  <data name="Medios.Inspector.Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="Medios.Inspector.ZoomAyuda" xml:space="preserve">
+    <value>100 % is as is. More zooms in and crops; less zooms out and shows the fill.</value>
+  </data>
+  <data name="Medios.Inspector.Reencuadrar" xml:space="preserve">
+    <value>Reframe</value>
+  </data>
+  <data name="Medios.Inspector.ReencuadrarAyuda" xml:space="preserve">
+    <value>Back to 100 %, centered and full screen</value>
+  </data>
+  <data name="Medios.Inspector.Correr" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="Medios.Inspector.CorrerLadosAyuda" xml:space="preserve">
+    <value>Sideways, in % of the screen</value>
+  </data>
+  <data name="Medios.Inspector.CorrerAltoAyuda" xml:space="preserve">
+    <value>Up and down, in % of the screen</value>
+  </data>
+  <data name="Medios.Inspector.TamanoFijo" xml:space="preserve">
+    <value>Fixed size on screen</value>
+  </data>
+  <data name="Medios.Inspector.TamanoFijoAyuda" xml:space="preserve">
+    <value>For when the church screen doesn't have the shape of the projector's picture</value>
+  </data>
+  <data name="Medios.Inspector.Medida" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Medios.Inspector.Px" xml:space="preserve">
+    <value>px</value>
+  </data>
+  <data name="Medios.Inspector.MedidasAyuda" xml:space="preserve">
+    <value>Common sizes, if you'd rather not type them</value>
+  </data>
+  <data name="Medios.Inspector.Medidas" xml:space="preserve">
+    <value>Common sizes…</value>
+  </data>
+  <data name="Medios.Inspector.Medida1080" xml:space="preserve">
+    <value>1920 × 1080 (16:9, full screen)</value>
+  </data>
+  <data name="Medios.Inspector.Medida720" xml:space="preserve">
+    <value>1280 × 720 (smaller 16:9)</value>
+  </data>
+  <data name="Medios.Inspector.MedidaCuadrado" xml:space="preserve">
+    <value>1080 × 1080 (square)</value>
+  </data>
+  <data name="Medios.Inspector.MedidaVertical" xml:space="preserve">
+    <value>1080 × 1920 (vertical, phone)</value>
+  </data>
+  <data name="Medios.Inspector.Bordes" xml:space="preserve">
+    <value>Borders are filled with</value>
+  </data>
+  <data name="Medios.Inspector.BordesAyuda" xml:space="preserve">
+    <value>Or, instead of the color: the same picture or video, blurred (so it looks like one, without borders), or a picture or video from the library behind</value>
+  </data>
+  <data name="Medios.Inspector.LienzoAyuda" xml:space="preserve">
+    <value>The white-bordered rectangle is the screen; the dimmed part stays out. Drag to move the picture (it snaps to the center and edges); the wheel zooms. With the box chosen, the arrow keys nudge it (with Shift, more).</value>
+  </data>
+  <data name="Medios.Inspector.LienzoPista" xml:space="preserve">
+    <value>White = the screen · drag to move · wheel = zoom · arrows = fine tuning (Shift: more)</value>
+  </data>
+  <data name="Medios.Inspector.Recorte" xml:space="preserve">
+    <value>Video trim (seconds)</value>
+  </data>
+  <data name="Medios.Inspector.Desde" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Medios.Inspector.DesdeAyuda" xml:space="preserve">
+    <value>Skips the start: the intro or logo many videos open with</value>
+  </data>
+  <data name="Medios.Inspector.Hasta" xml:space="preserve">
+    <value>to</value>
+  </data>
+  <data name="Medios.Inspector.HastaAyuda" xml:space="preserve">
+    <value>0 = to the end</value>
+  </data>
+  <data name="Medios.Inspector.Desenfoque" xml:space="preserve">
+    <value>Background blur</value>
+  </data>
+  <data name="Medios.Inspector.DesenfoqueAyuda" xml:space="preserve">
+    <value>Blurs this background so the text on top can be read. 0 = sharp.</value>
+  </data>
+  <data name="Medios.Inspector.DesenfoqueVivo" xml:space="preserve">
+    <value>%  · can also be changed live from the media bar</value>
+  </data>
+  <data name="Medios.Inspector.AlTerminar" xml:space="preserve">
+    <value>What happens when the video ends</value>
+  </data>
+  <data name="Medios.Inspector.Bucle" xml:space="preserve">
+    <value>Loop</value>
+  </data>
+  <data name="Medios.Inspector.UltimoCuadro" xml:space="preserve">
+    <value>Nothing: stays on the last frame</value>
+  </data>
+  <data name="Medios.Inspector.MostrarLogo" xml:space="preserve">
+    <value>Show the logo</value>
+  </data>
+  <data name="Medios.Inspector.Seguir" xml:space="preserve">
+    <value>Continue with another media item from the library</value>
+  </data>
+  <data name="Medios.Inspector.Duracion" xml:space="preserve">
+    <value>How long it shows</value>
+  </data>
+  <data name="Medios.Inspector.DuracionAyuda" xml:space="preserve">
+    <value>0 = stays until you change it. With a time, it runs in the playback bar (like a video): you can pause, skip ahead or go back to the start.</value>
+  </data>
+  <data name="Medios.Inspector.Segundos" xml:space="preserve">
+    <value>seconds (0 = until you change)</value>
+  </data>
+  <data name="Medios.Inspector.AlPasar" xml:space="preserve">
+    <value>What happens after those seconds</value>
+  </data>
+  <data name="Medios.Inspector.Sale" xml:space="preserve">
+    <value>Nothing: leaves the screen</value>
+  </data>
+  <data name="Medios.Inspector.Siguiente" xml:space="preserve">
+    <value>Next media</value>
+  </data>
+  <data name="Medios.Inspector.SiguienteAyuda" xml:space="preserve">
+    <value>Chosen from the library; it starts on its own when this one ends</value>
+  </data>
+  <data name="Medios.Inspector.Silenciar" xml:space="preserve">
+    <value>Mute audio</value>
+  </data>
+  <data name="Medios.Inspector.VolumenInicial" xml:space="preserve">
+    <value>Volume: 100</value>
+  </data>
+  <data name="Logos.Titulo" xml:space="preserve">
+    <value>Church logos</value>
+  </data>
+  <data name="Logos.Nuevo" xml:space="preserve">
+    <value>New logo</value>
+  </data>
+  <data name="Logos.Duplicar" xml:space="preserve">
+    <value>Duplicate the chosen logo</value>
+  </data>
+  <data name="Logos.Eliminar" xml:space="preserve">
+    <value>Delete the chosen logo</value>
+  </data>
+  <data name="Logos.Lista" xml:space="preserve">
+    <value>LOGOS</value>
+  </data>
+  <data name="Logos.Subir" xml:space="preserve">
+    <value>Move up in the list</value>
+  </data>
+  <data name="Logos.Bajar" xml:space="preserve">
+    <value>Move down in the list</value>
+  </data>
+  <data name="Logos.LienzoAyuda" xml:space="preserve">
+    <value>With an image or video: drag to move it, the wheel zooms, the arrows nudge it (with Shift, more).</value>
+  </data>
+  <data name="Logos.Nombre" xml:space="preserve">
+    <value>Name (what you see when choosing it)</value>
+  </data>
+  <data name="Logos.Tipo" xml:space="preserve">
+    <value>Logo type</value>
+  </data>
+  <data name="Logos.TipoImagen" xml:space="preserve">
+    <value>Image (PNG, JPG…)</value>
+  </data>
+  <data name="Logos.TipoVideo" xml:space="preserve">
+    <value>Looping video</value>
+  </data>
+  <data name="Logos.TipoTexto" xml:space="preserve">
+    <value>Free text</value>
+  </data>
+  <data name="Logos.Archivo" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Logos.Acomodo" xml:space="preserve">
+    <value>How it fits the screen</value>
+  </data>
+  <data name="Logos.Entero" xml:space="preserve">
+    <value>Whole (borders in the background color)</value>
+  </data>
+  <data name="Logos.BordesAyuda" xml:space="preserve">
+    <value>The background color (further down), the same image blurred (so it looks like one, without borders), or an image from the library</value>
+  </data>
+  <data name="Logos.Silenciar" xml:space="preserve">
+    <value>Mute the video's audio</value>
+  </data>
+  <data name="Logos.Texto" xml:space="preserve">
+    <value>Text to show</value>
+  </data>
+  <data name="Logos.TextoAyuda" xml:space="preserve">
+    <value>You can use several lines (e.g. the church name and motto)</value>
+  </data>
+  <data name="Logos.TamanoLetra" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="Logos.Paleta" xml:space="preserve">
+    <value>Palette…</value>
+  </data>
+  <data name="Logos.ColorFondo" xml:space="preserve">
+    <value>Screen background color (and borders)</value>
+  </data>
+  <data name="Logos.Desenfoque" xml:space="preserve">
+    <value>Blur when used as background (%)</value>
+  </data>
+  <data name="Logos.DesenfoqueAyuda" xml:space="preserve">
+    <value>When you put the logo behind the text, blur it so it reads</value>
+  </data>
+  <data name="Logos.GuardaAlCerrar" xml:space="preserve">
+    <value>Changes are saved on closing.</value>
+  </data>
+  <data name="Medios.Inspector.Volumen" xml:space="preserve">
+    <value>Volume: {0:0}</value>
+  </data>
 </root>

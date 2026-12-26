@@ -97,7 +97,7 @@ public sealed partial class MediaInspectorWindow : Window
         };
         ArchiveDaysField.ValueChanged += (_, _) => UpdateEventNote();
         EventDatePicker.SelectedDateChanged += (_, _) => UpdateEventNote();
-        VolSlider.ValueChanged += (_, _) => VolumeLabel.Text = $"Volumen: {VolSlider.Value:0}";
+        VolSlider.ValueChanged += (_, _) => VolumeLabel.Text = string.Format(Textos.Medios_Inspector_Volumen, VolSlider.Value);
 
         // A click anywhere on the date opens the calendar: the date is chosen there, never typed.
         EventDatePicker.AddHandler(PointerReleasedEvent, (_, e) =>
@@ -171,7 +171,7 @@ public sealed partial class MediaInspectorWindow : Window
         UpdateAfterOptions();
         MuteCheck.IsChecked = form.Muted;
         VolSlider.Value = form.Volume;
-        VolumeLabel.Text = $"Volumen: {VolSlider.Value:0}";
+        VolumeLabel.Text = string.Format(Textos.Medios_Inspector_Volumen, VolSlider.Value);
         BlurField.SetSilently(form.Blur);
 
         // Expiry: the day of the event and how long it stays after it.
