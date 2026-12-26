@@ -139,7 +139,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
         var isNumber = query.Length > 0 && query.All(char.IsAsciiDigit);
         if (query.Length < 2 && !isNumber)
         {
-            SearchStatus = "Escribí al menos un par de letras.";
+            SearchStatus = Textos.Canciones_Web_EscribiAlgo;
             return;
         }
 
@@ -172,12 +172,12 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
 
         var searches = new List<Task>
         {
-            Collect(isNumber ? HymnNumberRank : HymnalRank, "el himnario", () => _source.SearchHymnalAsync(query, cancel)),
+            Collect(isNumber ? HymnNumberRank : HymnalRank, Textos.Canciones_Web_ElHimnario, () => _source.SearchHymnalAsync(query, cancel)),
             Collect(QuickRank, "musica.com", () => _source.SearchMusicaComAsync(query, cancel)),
             Collect(FallbackRank, "lrclib.net", () => _source.SearchLrclibAsync(query, cancel)),
         };
         if (BrowserSearch is { } browser)
-            searches.Add(Collect(FullRank, "musica.com (por frase)", () => browser(query, cancel)));
+            searches.Add(Collect(FullRank, Textos.Canciones_Web_PorFrase, () => browser(query, cancel)));
 
         await Task.WhenAll(searches);
         if (cancel.IsCancellationRequested)
@@ -186,16 +186,16 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
         SearchStatus = Results.Count switch
         {
             0 when failures.Count == searches.Count =>
-                "No me pude conectar. ¿Hay internet en esta computadora?",
+                Textos.Canciones_Web_SinConexion,
             0 => PhraseSearchPromised
-                ? "No encontré nada. Probá con otras palabras, o con una frase distinta de la letra."
-                : "No encontré nada. Probá con el nombre de la canción o con quién la canta.",
-            1 => "1 resultado.",
-            _ => $"{Results.Count} resultados.",
+                ? Textos.Canciones_Web_NadaFrase
+                : Textos.Canciones_Web_NadaNombre,
+            1 => Textos.Busqueda_UnResultado,
+            _ => string.Format(Textos.Busqueda_Resultados, Results.Count),
         };
 
         if (failures.Count > 0 && Results.Count > 0)
-            SearchStatus += $" (No respondió: {string.Join(", ", failures)}.)";
+            SearchStatus += string.Format(Textos.Canciones_Web_NoRespondio, string.Join(", ", failures));
     }
 
     /// <summary>
@@ -219,7 +219,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
 
         if (Results.Count > 0)
         {
-            SearchStatus = $"{Results.Count} resultados hasta ahora… sigo buscando.";
+            SearchStatus = string.Format(Textos.Canciones_Web_HastaAhora, Results.Count);
             SelectRequested?.Invoke(Results[0]);
         }
     }
@@ -240,8 +240,8 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
         CanImport = false;
         PreviewTextChanged?.Invoke(row.Hit.Title, row.Hit.Artist, string.Empty, false);
         SourceLinkVisible = true;
-        SourceLinkText = $"Ver en {row.Hit.SourceName}";
-        PreviewInfo = "Trayendo la letra…";
+        SourceLinkText = string.Format(Textos.Canciones_Web_VerEn, row.Hit.SourceName);
+        PreviewInfo = Textos.Canciones_Web_Trayendo;
 
         WebSong? song;
         try
@@ -261,7 +261,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
         {
             // Mostly no connection or a timeout; nothing here is worth crashing over.
             Log.Warning(ex, "No se pudo traer la letra de {Url}", row.Hit.Url);
-            PreviewInfo = "No pude traer la letra. Revisá la conexión y volvé a elegirla.";
+            PreviewInfo = Textos.Canciones_Web_NoPudoTraer;
             _previewRow = null;
             return;
         }
@@ -271,7 +271,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
 
         if (song is null)
         {
-            PreviewInfo = "Esa página no tiene la letra. Probá con otro resultado.";
+            PreviewInfo = Textos.Canciones_Web_SinLetra;
             return;
         }
 
@@ -291,12 +291,12 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
         var slides = LyricsParser.Parse(lyrics).Count;
         var title = titleText.Trim();
 
-        var info = slides == 1 ? "1 diapositiva." : $"{slides} diapositivas.";
+        var info = slides == 1 ? Textos.Canciones_Web_UnaDiapositiva : string.Format(Textos.Canciones_Web_Diapositivas, slides);
         var artist = artistText.Trim();
         if (_previewRow is { Imported: true })
             info = Textos.Canciones_Web_YaImportada + info;
         else if (title.Length > 0 && SongTitles.FindSame(_libraryTitles, title, artist) is not null)
-            info += $"  Ojo: ya tenés una canción llamada «{title}» en la biblioteca; al importar te pregunto qué hacer.";
+            info += string.Format(Textos.Canciones_Web_YaHayOtra, title);
 
         PreviewInfo = info;
         CanImport = slides > 0 && title.Length > 0;
@@ -309,7 +309,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
         _previewRow = null;
         PreviewTextChanged?.Invoke(string.Empty, string.Empty, string.Empty, false);
         SourceLinkVisible = false;
-        PreviewInfo = "Elegí un resultado para ver la letra.";
+        PreviewInfo = Textos.Canciones_Web_Elegi;
         CanImport = false;
     }
 
@@ -349,7 +349,7 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
             if (outcome.Song is not { } song)
             {
                 StatusIsGood = false;
-                Status = $"«{title}» no se importó: ya estaba en tu biblioteca.";
+                Status = string.Format(Textos.Canciones_Web_NoSeImporto, title);
                 return;
             }
 
@@ -366,8 +366,8 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
             Log.Information("Canción importada de {Url}: {Title}", _previewRow?.Hit.Url, title);
             StatusIsGood = true;
             Status = _imported.Count == 1
-                ? $"«{title}» ya está en tu biblioteca. Podés buscar otra o cerrar."
-                : $"«{title}» ya está en tu biblioteca ({_imported.Count} importadas). Podés buscar otra o cerrar.";
+                ? string.Format(Textos.Canciones_Web_YaEsta, title)
+                : string.Format(Textos.Canciones_Web_YaEstaVarias, title, _imported.Count);
             UpdatePreviewInfo(titleText, artistText, lyrics);
             ImportedBanner?.Invoke(string.Format(Textos.Canciones_Web_CartelImportada, title));
             ImportDone?.Invoke();
@@ -375,8 +375,8 @@ public sealed partial class WebSongSearchViewModel : ObservableObject, IDisposab
         catch (Exception ex)
         {
             Log.Error(ex, "No se pudo guardar la canción {Title}", title);
-            Notice.Show("El detalle está en el registro de la aplicación.",
-                "No se pudo guardar la canción", NoticeKind.Error);
+            Notice.Show(Textos.Canciones_Web_DetalleEnRegistro,
+                Textos.Canciones_Web_NoSeGuardo, NoticeKind.Error);
         }
     }
 

@@ -8342,4 +8342,288 @@ Abrí la carpeta en {1}, clic derecho sobre ella → «Conservar siempre en este
     <value>quedan {0} días</value>
     <comment>Papelera.</comment>
   </data>
+  <data name="Temas.Titulo" xml:space="preserve">
+    <value>Temas de proyección</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.PropioDeCancion" xml:space="preserve">
+    <value>Tema propio de esta canción</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.PrincipalConNombre" xml:space="preserve">
+    <value>Tema principal ({0})</value>
+    <comment>Temas. {0}: main.Name.</comment>
+  </data>
+  <data name="Temas.Estado.ConCambios" xml:space="preserve">
+    <value>Con cambios: al guardar, este pasa a ser el tema propio de la canción. Cambiar el tema principal ya no la va a tocar.</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Estado.SigueAlPrincipal" xml:space="preserve">
+    <value>Sigue al tema principal: si cambiás el principal, cambia también acá. Si cambiás algo acá, la canción pasa a tener su tema propio.</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Estado.TienePropio" xml:space="preserve">
+    <value>Tiene tema propio: cambiar el tema principal no la toca. Para que lo vuelva a seguir, «Volver al tema principal».</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Estado.SigueA" xml:space="preserve">
+    <value>Usa el tema «{0}» y sigue sus cambios. Si cambiás algo acá, la canción pasa a tener su tema propio.</value>
+    <comment>Temas. {0}: option.Theme.Name.</comment>
+  </data>
+  <data name="Temas.EnUso.Ambos" xml:space="preserve">
+    <value>En uso: canciones y Biblia</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.EnUso.Canciones" xml:space="preserve">
+    <value>En uso: canciones</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.EnUso.Biblia" xml:space="preserve">
+    <value>En uso: Biblia</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Guardar.Pregunta" xml:space="preserve">
+    <value>Cambiaste el tema «{0}» y todavía no lo guardaste.
+
+Si no lo guardás, el tema queda como estaba.</value>
+    <comment>Temas. {0}: themeName.</comment>
+  </data>
+  <data name="Temas.Guardar.No" xml:space="preserve">
+    <value>No guardar</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Guardar.Seguir" xml:space="preserve">
+    <value>Seguir editando</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Guardar.Titulo" xml:space="preserve">
+    <value>¿Guardar los cambios?</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Estado.Revertido" xml:space="preserve">
+    <value>El tema volvió a como estaba guardado.</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Aplicar.TodasYaSiguen" xml:space="preserve">
+    <value>Todas las canciones ya siguen este tema.</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Aplicar.Propios" xml:space="preserve">
+    <value>• {0} canción(es) con tema propio lo pierden.</value>
+    <comment>Temas. {0}: survey.Own.</comment>
+  </data>
+  <data name="Temas.Aplicar.Elegidos" xml:space="preserve">
+    <value>• {0} canción(es) con otro tema elegido pasan a este.</value>
+    <comment>Temas. {0}: survey.Chosen.</comment>
+  </data>
+  <data name="Temas.Aplicar.Disenadas" xml:space="preserve">
+    <value>• {0} canción(es) tienen diapositivas diseñadas a mano (letra, color o caja cambiados en «Editar canción (diseño)»).</value>
+    <comment>Temas. {0}: survey.Designed.</comment>
+  </data>
+  <data name="Temas.Aplicar.Pregunta" xml:space="preserve">
+    <value>Todas las canciones van a seguir el tema principal «{0}», con lo que tenés en el editor.
+
+</value>
+    <comment>Temas. {0}: name.</comment>
+  </data>
+  <data name="Temas.Aplicar.SinVuelta" xml:space="preserve">
+    <value>
+
+No se puede deshacer.</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Aplicar.SinDisenos" xml:space="preserve">
+    <value>Aplicar el tema (los diseños por diapositiva se quedan)</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Aplicar.ATodas" xml:space="preserve">
+    <value>Aplicar el tema a todas las canciones</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Aplicar.BorrandoDisenos" xml:space="preserve">
+    <value>Aplicar el tema y borrar también los diseños por diapositiva</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Aplicar.Titulo" xml:space="preserve">
+    <value>Aplicar a todas las canciones</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Aplicar.Listo" xml:space="preserve">
+    <value>Listo: {0} canción(es) vuelven a seguir este tema.</value>
+    <comment>Temas. {0}: changed.</comment>
+  </data>
+  <data name="Temas.Estado.PlantillaPuesta" xml:space="preserve">
+    <value>Plantilla «{0}» puesta. Guardá para conservarla.</value>
+    <comment>Temas. {0}: card.Preset.Name.</comment>
+  </data>
+  <data name="Temas.Estado.TemaNuevo" xml:space="preserve">
+    <value>Tema nuevo: elegí una plantilla y retocala.</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.QuedaUno" xml:space="preserve">
+    <value>Tiene que quedar al menos un tema.</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Temas.Eliminar.Pregunta" xml:space="preserve">
+    <value>¿Eliminar el tema "{0}"? Las canciones que lo usen vuelven al tema por defecto.
+
+Va a la papelera y se guarda 30 días (Edición → Papelera).</value>
+    <comment>Temas. {0}: SelectedRow.Name.</comment>
+  </data>
+  <data name="Temas.Estado.CancionesUsan" xml:space="preserve">
+    <value>Las canciones ahora usan «{0}».</value>
+    <comment>Temas. {0}: SelectedRow.Name.</comment>
+  </data>
+  <data name="Temas.Estado.BibliaUsa" xml:space="preserve">
+    <value>La Biblia ahora usa «{0}».</value>
+    <comment>Temas. {0}: SelectedRow.Name.</comment>
+  </data>
+  <data name="Temas.ImagenFondo" xml:space="preserve">
+    <value>Imagen de fondo</value>
+    <comment>Temas.</comment>
+  </data>
+  <data name="Menu.Logos.Ninguno" xml:space="preserve">
+    <value>(todavía no hay logos)</value>
+    <comment>Menús de la barra de arriba.</comment>
+  </data>
+  <data name="Menu.Logos.Administrar" xml:space="preserve">
+    <value>Administrar logos…</value>
+    <comment>Menús de la barra de arriba.</comment>
+  </data>
+  <data name="Menu.Escenario.Titulo" xml:space="preserve">
+    <value>Escenario</value>
+    <comment>Menús de la barra de arriba.</comment>
+  </data>
+  <data name="Menu.Escenario.Editar" xml:space="preserve">
+    <value>✏️  Editar los escenarios…</value>
+    <comment>Menús de la barra de arriba.</comment>
+  </data>
+  <data name="Menu.Escenario.Pantalla" xml:space="preserve">
+    <value>Pantalla del escenario</value>
+    <comment>Menús de la barra de arriba.</comment>
+  </data>
+  <data name="Menu.Escenario.Cronometro" xml:space="preserve">
+    <value>⟲  Poner el cronómetro en cero</value>
+    <comment>Menús de la barra de arriba.</comment>
+  </data>
+  <data name="Papelera.Borrar.Pregunta" xml:space="preserve">
+    <value>¿Borrar del todo «{0}»?
+
+Esto no se puede deshacer.</value>
+    <comment>Papelera. {0}: entry.Title.</comment>
+  </data>
+  <data name="Papelera.Borrar.Titulo" xml:space="preserve">
+    <value>Borrar del todo</value>
+    <comment>Papelera.</comment>
+  </data>
+  <data name="Papelera.Vaciar.Pregunta" xml:space="preserve">
+    <value>¿Vaciar la papelera? Se borran del todo {0} elemento(s).
+
+Esto no se puede deshacer.</value>
+    <comment>Papelera. {0}: Entries.Count.</comment>
+  </data>
+  <data name="Papelera.Vaciar.Titulo" xml:space="preserve">
+    <value>Vaciar la papelera</value>
+    <comment>Papelera.</comment>
+  </data>
+  <data name="Canciones.Web.EscribiAlgo" xml:space="preserve">
+    <value>Escribí al menos un par de letras.</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.ElHimnario" xml:space="preserve">
+    <value>el himnario</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.PorFrase" xml:space="preserve">
+    <value>musica.com (por frase)</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.SinConexion" xml:space="preserve">
+    <value>No me pude conectar. ¿Hay internet en esta computadora?</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.NadaFrase" xml:space="preserve">
+    <value>No encontré nada. Probá con otras palabras, o con una frase distinta de la letra.</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.NadaNombre" xml:space="preserve">
+    <value>No encontré nada. Probá con el nombre de la canción o con quién la canta.</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.NoRespondio" xml:space="preserve">
+    <value> (No respondió: {0}.)</value>
+    <comment>Buscar letras en internet. {0}: string.Join(", ", failures).</comment>
+  </data>
+  <data name="Canciones.Web.HastaAhora" xml:space="preserve">
+    <value>{0} resultados hasta ahora… sigo buscando.</value>
+    <comment>Buscar letras en internet. {0}: Results.Count.</comment>
+  </data>
+  <data name="Canciones.Web.VerEn" xml:space="preserve">
+    <value>Ver en {0}</value>
+    <comment>Buscar letras en internet. {0}: row.Hit.SourceName.</comment>
+  </data>
+  <data name="Canciones.Web.Trayendo" xml:space="preserve">
+    <value>Trayendo la letra…</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.NoPudoTraer" xml:space="preserve">
+    <value>No pude traer la letra. Revisá la conexión y volvé a elegirla.</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.SinLetra" xml:space="preserve">
+    <value>Esa página no tiene la letra. Probá con otro resultado.</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.UnaDiapositiva" xml:space="preserve">
+    <value>1 diapositiva.</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.Diapositivas" xml:space="preserve">
+    <value>{0} diapositivas.</value>
+    <comment>Buscar letras en internet. {0}: slides.</comment>
+  </data>
+  <data name="Canciones.Web.YaHayOtra" xml:space="preserve">
+    <value>  Ojo: ya tenés una canción llamada «{0}» en la biblioteca; al importar te pregunto qué hacer.</value>
+    <comment>Buscar letras en internet. {0}: title.</comment>
+  </data>
+  <data name="Canciones.Web.Elegi" xml:space="preserve">
+    <value>Elegí un resultado para ver la letra.</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.NoSeImporto" xml:space="preserve">
+    <value>«{0}» no se importó: ya estaba en tu biblioteca.</value>
+    <comment>Buscar letras en internet. {0}: title.</comment>
+  </data>
+  <data name="Canciones.Web.YaEsta" xml:space="preserve">
+    <value>«{0}» ya está en tu biblioteca. Podés buscar otra o cerrar.</value>
+    <comment>Buscar letras en internet. {0}: title.</comment>
+  </data>
+  <data name="Canciones.Web.YaEstaVarias" xml:space="preserve">
+    <value>«{0}» ya está en tu biblioteca ({1} importadas). Podés buscar otra o cerrar.</value>
+    <comment>Buscar letras en internet. {0}: title. {1}: _imported.Count.</comment>
+  </data>
+  <data name="Canciones.Web.DetalleEnRegistro" xml:space="preserve">
+    <value>El detalle está en el registro de la aplicación.</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="Canciones.Web.NoSeGuardo" xml:space="preserve">
+    <value>No se pudo guardar la canción</value>
+    <comment>Buscar letras en internet.</comment>
+  </data>
+  <data name="YouTube.Descarga.Titulo" xml:space="preserve">
+    <value>Descargando «{0}»</value>
+    <comment>Descarga de un video de YouTube. {0}: name.</comment>
+  </data>
+  <data name="YouTube.Descarga.Preparando" xml:space="preserve">
+    <value>Preparando…</value>
+    <comment>Descarga de un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Descarga.SinArchivo" xml:space="preserve">
+    <value>yt-dlp terminó pero no encontré el archivo descargado.</value>
+    <comment>Descarga de un video de YouTube.</comment>
+  </data>
+  <data name="YouTube.Descarga.Listo" xml:space="preserve">
+    <value>Listo.</value>
+    <comment>Descarga de un video de YouTube.</comment>
+  </data>
 </root>

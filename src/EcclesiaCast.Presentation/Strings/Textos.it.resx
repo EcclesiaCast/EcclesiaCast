@@ -6787,4 +6787,220 @@ Apri la cartella in {1}, clic destro su di essa → «Mantieni sempre su questo 
   <data name="Papelera.Dias" xml:space="preserve">
     <value>restano {0} giorni</value>
   </data>
+  <data name="Temas.Titulo" xml:space="preserve">
+    <value>Temi di proiezione</value>
+  </data>
+  <data name="Temas.PropioDeCancion" xml:space="preserve">
+    <value>Tema proprio di questo canto</value>
+  </data>
+  <data name="Temas.PrincipalConNombre" xml:space="preserve">
+    <value>Tema principale ({0})</value>
+  </data>
+  <data name="Temas.Estado.ConCambios" xml:space="preserve">
+    <value>Con modifiche: salvando, questo diventa il tema proprio del canto. Cambiare il tema principale non lo toccherà più.</value>
+  </data>
+  <data name="Temas.Estado.SigueAlPrincipal" xml:space="preserve">
+    <value>Segue il tema principale: se cambi quello principale, cambia anche qui. Se cambi qualcosa qui, il canto avrà un tema proprio.</value>
+  </data>
+  <data name="Temas.Estado.TienePropio" xml:space="preserve">
+    <value>Ha un tema proprio: cambiare il tema principale non lo tocca. Per tornare a seguirlo, «Torna al tema principale».</value>
+  </data>
+  <data name="Temas.Estado.SigueA" xml:space="preserve">
+    <value>Usa il tema «{0}» e ne segue le modifiche. Se cambi qualcosa qui, il canto avrà un tema proprio.</value>
+  </data>
+  <data name="Temas.EnUso.Ambos" xml:space="preserve">
+    <value>In uso: canti e Bibbia</value>
+  </data>
+  <data name="Temas.EnUso.Canciones" xml:space="preserve">
+    <value>In uso: canti</value>
+  </data>
+  <data name="Temas.EnUso.Biblia" xml:space="preserve">
+    <value>In uso: Bibbia</value>
+  </data>
+  <data name="Temas.Guardar.Pregunta" xml:space="preserve">
+    <value>Hai modificato il tema «{0}» e non l'hai ancora salvato.
+
+Se non lo salvi, il tema resta com'era.</value>
+  </data>
+  <data name="Temas.Guardar.No" xml:space="preserve">
+    <value>Non salvare</value>
+  </data>
+  <data name="Temas.Guardar.Seguir" xml:space="preserve">
+    <value>Continua a modificare</value>
+  </data>
+  <data name="Temas.Guardar.Titulo" xml:space="preserve">
+    <value>Salvare le modifiche?</value>
+  </data>
+  <data name="Temas.Estado.Revertido" xml:space="preserve">
+    <value>Il tema è tornato com'era salvato.</value>
+  </data>
+  <data name="Temas.Aplicar.TodasYaSiguen" xml:space="preserve">
+    <value>Tutti i canti seguono già questo tema.</value>
+  </data>
+  <data name="Temas.Aplicar.Propios" xml:space="preserve">
+    <value>• {0} canto/i con un tema proprio lo perderanno.</value>
+  </data>
+  <data name="Temas.Aplicar.Elegidos" xml:space="preserve">
+    <value>• {0} canto/i con un altro tema scelto passeranno a questo.</value>
+  </data>
+  <data name="Temas.Aplicar.Disenadas" xml:space="preserve">
+    <value>• {0} canto/i hanno diapositive progettate a mano (testo, colore o riquadro modificati in «Modifica canto (design)»).</value>
+  </data>
+  <data name="Temas.Aplicar.Pregunta" xml:space="preserve">
+    <value>Tutti i canti seguiranno il tema principale «{0}», con quello che hai nell'editor.
+
+</value>
+  </data>
+  <data name="Temas.Aplicar.SinVuelta" xml:space="preserve">
+    <value>
+
+Non si può annullare.</value>
+  </data>
+  <data name="Temas.Aplicar.SinDisenos" xml:space="preserve">
+    <value>Applica il tema (i design per diapositiva restano)</value>
+  </data>
+  <data name="Temas.Aplicar.ATodas" xml:space="preserve">
+    <value>Applica il tema a tutti i canti</value>
+  </data>
+  <data name="Temas.Aplicar.BorrandoDisenos" xml:space="preserve">
+    <value>Applica il tema ed elimina anche i design per diapositiva</value>
+  </data>
+  <data name="Temas.Aplicar.Titulo" xml:space="preserve">
+    <value>Applica a tutti i canti</value>
+  </data>
+  <data name="Temas.Aplicar.Listo" xml:space="preserve">
+    <value>Fatto: {0} canto/i tornano a seguire questo tema.</value>
+  </data>
+  <data name="Temas.Estado.PlantillaPuesta" xml:space="preserve">
+    <value>Modello «{0}» applicato. Salva per conservarlo.</value>
+  </data>
+  <data name="Temas.Estado.TemaNuevo" xml:space="preserve">
+    <value>Nuovo tema: scegli un modello e ritoccalo.</value>
+  </data>
+  <data name="Temas.QuedaUno" xml:space="preserve">
+    <value>Deve restare almeno un tema.</value>
+  </data>
+  <data name="Temas.Eliminar.Pregunta" xml:space="preserve">
+    <value>Eliminare il tema "{0}"? I canti che lo usano tornano al tema predefinito.
+
+Va nel cestino e viene conservato per 30 giorni (Modifica → Cestino).</value>
+  </data>
+  <data name="Temas.Estado.CancionesUsan" xml:space="preserve">
+    <value>Ora i canti usano «{0}».</value>
+  </data>
+  <data name="Temas.Estado.BibliaUsa" xml:space="preserve">
+    <value>Ora la Bibbia usa «{0}».</value>
+  </data>
+  <data name="Temas.ImagenFondo" xml:space="preserve">
+    <value>Immagine di sfondo</value>
+  </data>
+  <data name="Menu.Logos.Ninguno" xml:space="preserve">
+    <value>(non ci sono ancora loghi)</value>
+  </data>
+  <data name="Menu.Logos.Administrar" xml:space="preserve">
+    <value>Gestisci loghi…</value>
+  </data>
+  <data name="Menu.Escenario.Titulo" xml:space="preserve">
+    <value>Palco</value>
+  </data>
+  <data name="Menu.Escenario.Editar" xml:space="preserve">
+    <value>✏️  Modifica le schermate del palco…</value>
+  </data>
+  <data name="Menu.Escenario.Pantalla" xml:space="preserve">
+    <value>Schermo del palco</value>
+  </data>
+  <data name="Menu.Escenario.Cronometro" xml:space="preserve">
+    <value>⟲  Azzera il cronometro</value>
+  </data>
+  <data name="Papelera.Borrar.Pregunta" xml:space="preserve">
+    <value>Eliminare definitivamente «{0}»?
+
+Questo non si può annullare.</value>
+  </data>
+  <data name="Papelera.Borrar.Titulo" xml:space="preserve">
+    <value>Elimina definitivamente</value>
+  </data>
+  <data name="Papelera.Vaciar.Pregunta" xml:space="preserve">
+    <value>Svuotare il cestino? {0} elemento/i verranno eliminati definitivamente.
+
+Questo non si può annullare.</value>
+  </data>
+  <data name="Papelera.Vaciar.Titulo" xml:space="preserve">
+    <value>Svuota il cestino</value>
+  </data>
+  <data name="Canciones.Web.EscribiAlgo" xml:space="preserve">
+    <value>Scrivi almeno un paio di lettere.</value>
+  </data>
+  <data name="Canciones.Web.ElHimnario" xml:space="preserve">
+    <value>l'innario</value>
+  </data>
+  <data name="Canciones.Web.PorFrase" xml:space="preserve">
+    <value>musica.com (per frase)</value>
+  </data>
+  <data name="Canciones.Web.SinConexion" xml:space="preserve">
+    <value>Non sono riuscito a connettermi. Questo computer ha internet?</value>
+  </data>
+  <data name="Canciones.Web.NadaFrase" xml:space="preserve">
+    <value>Non ho trovato niente. Prova con altre parole, o con un'altra frase del testo.</value>
+  </data>
+  <data name="Canciones.Web.NadaNombre" xml:space="preserve">
+    <value>Non ho trovato niente. Prova con il titolo del canto o con chi lo canta.</value>
+  </data>
+  <data name="Canciones.Web.NoRespondio" xml:space="preserve">
+    <value> (Non ha risposto: {0}.)</value>
+  </data>
+  <data name="Canciones.Web.HastaAhora" xml:space="preserve">
+    <value>{0} risultati finora… continuo a cercare.</value>
+  </data>
+  <data name="Canciones.Web.VerEn" xml:space="preserve">
+    <value>Vedi su {0}</value>
+  </data>
+  <data name="Canciones.Web.Trayendo" xml:space="preserve">
+    <value>Recupero il testo…</value>
+  </data>
+  <data name="Canciones.Web.NoPudoTraer" xml:space="preserve">
+    <value>Non sono riuscito a recuperare il testo. Controlla la connessione e sceglilo di nuovo.</value>
+  </data>
+  <data name="Canciones.Web.SinLetra" xml:space="preserve">
+    <value>Quella pagina non ha il testo. Prova un altro risultato.</value>
+  </data>
+  <data name="Canciones.Web.UnaDiapositiva" xml:space="preserve">
+    <value>1 diapositiva.</value>
+  </data>
+  <data name="Canciones.Web.Diapositivas" xml:space="preserve">
+    <value>{0} diapositive.</value>
+  </data>
+  <data name="Canciones.Web.YaHayOtra" xml:space="preserve">
+    <value>  Attenzione: hai già un canto chiamato «{0}» nella libreria; al momento di importare ti chiedo cosa fare.</value>
+  </data>
+  <data name="Canciones.Web.Elegi" xml:space="preserve">
+    <value>Scegli un risultato per vedere il testo.</value>
+  </data>
+  <data name="Canciones.Web.NoSeImporto" xml:space="preserve">
+    <value>«{0}» non è stato importato: era già nella tua libreria.</value>
+  </data>
+  <data name="Canciones.Web.YaEsta" xml:space="preserve">
+    <value>«{0}» è già nella tua libreria. Puoi cercarne un altro o chiudere.</value>
+  </data>
+  <data name="Canciones.Web.YaEstaVarias" xml:space="preserve">
+    <value>«{0}» è già nella tua libreria ({1} importati). Puoi cercarne un altro o chiudere.</value>
+  </data>
+  <data name="Canciones.Web.DetalleEnRegistro" xml:space="preserve">
+    <value>I dettagli sono nel registro dell'applicazione.</value>
+  </data>
+  <data name="Canciones.Web.NoSeGuardo" xml:space="preserve">
+    <value>Impossibile salvare il canto</value>
+  </data>
+  <data name="YouTube.Descarga.Titulo" xml:space="preserve">
+    <value>Scarico «{0}»</value>
+  </data>
+  <data name="YouTube.Descarga.Preparando" xml:space="preserve">
+    <value>Preparazione…</value>
+  </data>
+  <data name="YouTube.Descarga.SinArchivo" xml:space="preserve">
+    <value>yt-dlp ha finito ma non ho trovato il file scaricato.</value>
+  </data>
+  <data name="YouTube.Descarga.Listo" xml:space="preserve">
+    <value>Fatto.</value>
+  </data>
 </root>

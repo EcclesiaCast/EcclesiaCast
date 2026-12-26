@@ -102,8 +102,8 @@ public sealed partial class TrashViewModel : ObservableObject
     public bool Purge(TrashEntry entry)
     {
         var answer = Notice.Confirm(
-            $"¿Borrar del todo «{entry.Title}»?\n\nEsto no se puede deshacer.",
-            "Borrar del todo", destructive: true);
+            string.Format(Textos.Papelera_Borrar_Pregunta, entry.Title),
+            Textos.Papelera_Borrar_Titulo, destructive: true);
         if (!answer)
             return false;
 
@@ -119,8 +119,8 @@ public sealed partial class TrashViewModel : ObservableObject
     public bool EmptyAll()
     {
         var answer = Notice.Confirm(
-            $"¿Vaciar la papelera? Se borran del todo {Entries.Count} elemento(s).\n\nEsto no se puede deshacer.",
-            "Vaciar la papelera", destructive: true);
+            string.Format(Textos.Papelera_Vaciar_Pregunta, Entries.Count),
+            Textos.Papelera_Vaciar_Titulo, destructive: true);
         if (!answer)
             return false;
 

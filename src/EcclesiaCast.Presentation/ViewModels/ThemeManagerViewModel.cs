@@ -9,6 +9,7 @@ using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -23,7 +24,7 @@ public sealed partial class ThemeRow(SlideTheme theme) : ObservableObject
 
     public string Name => Theme.Name;
 
-    public string KindLabel => Theme.Kind == ThemeKind.Bible ? "Biblia" : "Canciones";
+    public string KindLabel => Theme.Kind == ThemeKind.Bible ? Textos.Placas_Icono_Biblia : Textos.Copias_Restaurar_Canciones;
 
     /// <summary>«En uso: canciones», «En uso: Biblia»… or empty when nothing uses it by default.</summary>
     [ObservableProperty]
@@ -343,7 +344,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
     public bool IsThemeMode => _song is null;
 
-    public string WindowTitle => _song is null ? "Temas de proyección" : $"Tema de la canción «{_song.Title}»";
+    public string WindowTitle => _song is null ? Textos.Temas_Titulo : string.Format(Textos.Looks_TituloCancion, _song.Title);
 
     /// <summary>The themes the song can start from: its own, the main one and the other shared ones.</summary>
     public ObservableCollection<SongThemeOption> SongThemeOptions { get; } = [];
@@ -392,8 +393,8 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         var main = (mainId is int id ? _themes.Get(id) : null) ?? SlideTheme.Fallback;
 
         if (_songThemes.OwnThemeOf(song) is { } own)
-            SongThemeOptions.Add(new SongThemeOption(own.Id, "Tema propio de esta canción", own));
-        SongThemeOptions.Add(new SongThemeOption(null, $"Tema principal ({main.Name})", main));
+            SongThemeOptions.Add(new SongThemeOption(own.Id, Textos.Temas_PropioDeCancion, own));
+        SongThemeOptions.Add(new SongThemeOption(null, string.Format(Textos.Temas_PrincipalConNombre, main.Name), main));
 
         // The other shared song themes, and the one chosen for this song even
         // when it is not a song theme.
@@ -440,16 +441,12 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
             return;
 
         SongThemeNote = HasSongEdits
-            ? "Con cambios: al guardar, este pasa a ser el tema propio de la canción. "
-              + "Cambiar el tema principal ya no la va a tocar."
+            ? Textos.Temas_Estado_ConCambios
             : option.Id is null
-                ? "Sigue al tema principal: si cambiás el principal, cambia también acá. "
-                  + "Si cambiás algo acá, la canción pasa a tener su tema propio."
+                ? Textos.Temas_Estado_SigueAlPrincipal
                 : option.Theme.OwnerSongId is not null
-                    ? "Tiene tema propio: cambiar el tema principal no la toca. "
-                      + "Para que lo vuelva a seguir, «Volver al tema principal»."
-                    : $"Usa el tema «{option.Theme.Name}» y sigue sus cambios. "
-                      + "Si cambiás algo acá, la canción pasa a tener su tema propio.";
+                    ? Textos.Temas_Estado_TienePropio
+                    : string.Format(Textos.Temas_Estado_SigueA, option.Theme.Name);
     }
 
     private void UpdateIsMainSongTheme() =>
@@ -791,9 +788,9 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
             var bible = row.Theme.Id == bibleId;
             row.DefaultLabel = (songs, bible) switch
             {
-                (true, true) => "En uso: canciones y Biblia",
-                (true, false) => "En uso: canciones",
-                (false, true) => "En uso: Biblia",
+                (true, true) => Textos.Temas_EnUso_Ambos,
+                (true, false) => Textos.Temas_EnUso_Canciones,
+                (false, true) => Textos.Temas_EnUso_Biblia,
                 _ => string.Empty,
             };
         }
@@ -899,10 +896,9 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
     private static bool? AskWithDialog(string themeName)
     {
         return Notice.Choose(
-            $"Cambiaste el tema «{themeName}» y todavía no lo guardaste.\n\n"
-            + "Si no lo guardás, el tema queda como estaba.",
-            "Guardar", "No guardar", "Seguir editando",
-            "¿Guardar los cambios?");
+            string.Format(Textos.Temas_Guardar_Pregunta, themeName),
+            Textos.Musica_YouTube_Guardar, Textos.Temas_Guardar_No, Textos.Temas_Guardar_Seguir,
+            Textos.Temas_Guardar_Titulo);
     }
 
     /// <summary>Puts the fields back as the theme is saved.</summary>
@@ -914,7 +910,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
         LoadEditorFrom(SelectedRow.Theme);
         BoxReplaced?.Invoke(this, EventArgs.Empty);
-        StatusText = "El tema volvió a como estaba guardado.";
+        StatusText = Textos.Temas_Estado_Revertido;
     }
 
     /// <summary>
@@ -934,41 +930,40 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         if (survey.Apart == 0 && survey.Designed == 0)
         {
             SaveSelectedKeepingOpen();
-            StatusText = "Todas las canciones ya siguen este tema.";
+            StatusText = Textos.Temas_Aplicar_TodasYaSiguen;
             return;
         }
 
         var lines = new List<string>();
         if (survey.Own > 0)
-            lines.Add($"• {survey.Own} canción(es) con tema propio lo pierden.");
+            lines.Add(string.Format(Textos.Temas_Aplicar_Propios, survey.Own));
         if (survey.Chosen > 0)
-            lines.Add($"• {survey.Chosen} canción(es) con otro tema elegido pasan a este.");
+            lines.Add(string.Format(Textos.Temas_Aplicar_Elegidos, survey.Chosen));
         if (survey.Designed > 0)
-            lines.Add($"• {survey.Designed} canción(es) tienen diapositivas diseñadas a mano "
-                + "(letra, color o caja cambiados en «Editar canción (diseño)»).");
+            lines.Add(string.Format(Textos.Temas_Aplicar_Disenadas, survey.Designed));
 
         var message =
-            $"Todas las canciones van a seguir el tema principal «{name}», con lo que tenés en el editor.\n\n"
+            string.Format(Textos.Temas_Aplicar_Pregunta, name)
             + string.Join("\n", lines)
-            + "\n\nNo se puede deshacer.";
+            + Textos.Temas_Aplicar_SinVuelta;
 
         // Each answer says what it does; the last one always backs out.
         var options = new List<(string Label, bool? ClearDesigns)>();
         if (survey.Apart > 0)
             options.Add((survey.Designed > 0
-                ? "Aplicar el tema (los diseños por diapositiva se quedan)"
-                : "Aplicar el tema a todas las canciones", false));
+                ? Textos.Temas_Aplicar_SinDisenos
+                : Textos.Temas_Aplicar_ATodas, false));
         if (survey.Designed > 0)
-            options.Add(("Aplicar el tema y borrar también los diseños por diapositiva", true));
-        options.Add(("Cancelar", null));
+            options.Add((Textos.Temas_Aplicar_BorrandoDisenos, true));
+        options.Add((Textos.Actualizar_Cancelar, null));
 
-        var chosen = _prompt.Choose("Aplicar a todas las canciones", message, options.Select(o => o.Label).ToList());
+        var chosen = _prompt.Choose(Textos.Temas_Aplicar_Titulo, message, options.Select(o => o.Label).ToList());
         if (chosen < 0 || options[chosen].ClearDesigns is not bool clear)
             return;
 
         SaveSelectedKeepingOpen();
         var changed = _songThemes.ApplyMainToAll(clear);
-        StatusText = $"Listo: {changed} canción(es) vuelven a seguir este tema.";
+        StatusText = string.Format(Textos.Temas_Aplicar_Listo, changed);
     }
 
     /// <summary>What «Dividir versículos largos» said when the fields were filled.</summary>
@@ -1038,7 +1033,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
         var look = card.Preset.ApplyTo(BuildTheme(SelectedRow.Theme.Id));
         LoadFieldsKeepingBaseline(look);
-        StatusText = $"Plantilla «{card.Preset.Name}» puesta. Guardá para conservarla.";
+        StatusText = string.Format(Textos.Temas_Estado_PlantillaPuesta, card.Preset.Name);
     }
 
     /// <summary>The text box back to the whole screen, with the usual margins.</summary>
@@ -1075,7 +1070,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         var created = _themes.Save(new SlideTheme { Name = "Nuevo tema", Kind = ThemeKind.Song, TransparentBackground = true }); // no se traduce (se guarda)
         ChangesMade = true;
         LoadThemes(created.Id);
-        StatusText = "Tema nuevo: elegí una plantilla y retocala.";
+        StatusText = Textos.Temas_Estado_TemaNuevo;
     }
 
     [RelayCommand]
@@ -1101,14 +1096,13 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
         if (Rows.Count <= 1)
         {
-            Notice.Show("Tiene que quedar al menos un tema.");
+            Notice.Show(Textos.Temas_QuedaUno);
             return;
         }
 
         var confirm = Notice.Confirm(
-            $"¿Eliminar el tema \"{SelectedRow.Name}\"? Las canciones que lo usen vuelven al tema por defecto.\n\n"
-            + "Va a la papelera y se guarda 30 días (Edición → Papelera).",
-            "Eliminar", destructive: true);
+            string.Format(Textos.Temas_Eliminar_Pregunta, SelectedRow.Name),
+            Textos.Biblioteca_Sermones_MenuEliminar, destructive: true);
         if (!confirm)
             return;
 
@@ -1134,7 +1128,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         _settings.Set(ThemeSeeder.DefaultSongThemeKey, SelectedRow.Theme.Id.ToString());
         ChangesMade = true;
         UpdateDefaults();
-        StatusText = $"Las canciones ahora usan «{SelectedRow.Name}».";
+        StatusText = string.Format(Textos.Temas_Estado_CancionesUsan, SelectedRow.Name);
     }
 
     [RelayCommand(CanExecute = nameof(CanSetDefaultForBible))]
@@ -1145,14 +1139,14 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         _settings.Set(ThemeSeeder.DefaultBibleThemeKey, SelectedRow.Theme.Id.ToString());
         ChangesMade = true;
         UpdateDefaults();
-        StatusText = $"La Biblia ahora usa «{SelectedRow.Name}».";
+        StatusText = string.Format(Textos.Temas_Estado_BibliaUsa, SelectedRow.Name);
     }
 
     [RelayCommand]
     private void BrowseBackgroundImage()
     {
-        var file = _dialogs.OpenFile(new OpenFileRequest("Imagen de fondo",
-            [new FileFilter("Imágenes", ["*.jpg", "*.jpeg", "*.png", "*.bmp", "*.webp"])]));
+        var file = _dialogs.OpenFile(new OpenFileRequest(Textos.Temas_ImagenFondo,
+            [new FileFilter(Textos.Web_Imagenes_Buscar, ["*.jpg", "*.jpeg", "*.png", "*.bmp", "*.webp"])]));
         if (file is not null)
             BackgroundImagePath = file;
     }
