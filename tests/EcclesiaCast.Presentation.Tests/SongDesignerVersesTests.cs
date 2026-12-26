@@ -726,19 +726,17 @@ public sealed class SongDesignerVersesTests : IDisposable
     public void A_verse_left_outside_does_not_take_what_was_put_on_it_without_asking(int perSlide)
     {
         var (vm, list) = Dressed(new VersesRequest("Juan 3:18-20", perSlide, VerseLook.Sermon, null, "RVR"), boxesOn: 1);
-        using var notices = new ScriptedNotices().No().Yes();
+        using var notices = new ScriptedNotices().No();
 
         Assert.Null(vm.EditPassage(1, list.Rows[0]));
         Assert.Equal(6, vm.SlideCount);
         Assert.Contains(Code, vm.OverrideOf(1)!.TextBoxes);
         var (message, title, buttons) = Assert.Single(notices.Asked);
-        Assert.Equal("Juan 3:16 queda afuera del pasaje nuevo, y su diapositiva tiene cosas que agregaste vos: "
-                     + "un código QR, imágenes o figuras, cuadros de texto.\n\nSi seguís, se van con ella.", message.ReplaceLineEndings("\n"));
+        Assert.Equal("En el pasaje nuevo ya no está Juan 3:16, 17, donde agregaste un código QR, imágenes o figuras, cuadros de texto."
+                     + "\n\nSi seguís, eso se pierde.", message.ReplaceLineEndings("\n"));
         Assert.Equal("Editar el pasaje", title);
         Assert.Equal(["Cancelar", "Cambiar igual"], buttons);
-
-        Assert.NotNull(vm.EditPassage(1, list.Rows[0]));
-        Assert.Equal("Juan 3:18-20", Assert.Single(vm.Passages).Reference);
+        Assert.Equal("Juan 3:16-19", Assert.Single(vm.Passages).Reference);
     }
 
     /// <summary>

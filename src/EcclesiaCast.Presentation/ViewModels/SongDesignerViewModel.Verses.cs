@@ -307,9 +307,8 @@ public sealed partial class SongDesignerViewModel
             things.Add(Textos.DisenoCancion_Versiculos_SePierdeImagenes);
         if (lost.Boxes)
             things.Add(Textos.DisenoCancion_Versiculos_SePierdeCuadros);
-        var verses = lost.Verses.First == lost.Verses.Last ? $"{lost.Verses.First}" : $"{lost.Verses.First}-{lost.Verses.Last}";
         return Notice.Confirm(
-            string.Format(Textos.DisenoCancion_Versiculos_SePierde, $"{passage.BookName} {passage.Chapter}:{verses}", string.Join(", ", things)),
+            string.Format(Textos.DisenoCancion_Versiculos_SePierde, $"{passage.BookName} {passage.Chapter}:{lost.Verses}", string.Join(", ", things)),
             Textos.DisenoCancion_Versiculos_CambiarIgual, Textos.Qr_Ventana_Cancelar,
             Textos.DisenoCancion_Versiculos_EditarTitulo, destructive: true);
     }

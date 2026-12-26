@@ -174,10 +174,14 @@ public class SlideKeepingTests
         var john = new Core.Bible.BibleReference(43, 3, 17, 20);
 
         var lost = SermonVerses.LostBy([Old(16, code), Old(17), Old(18)], john)!;
-        Assert.Equal((16, true, false, false), (lost.Verses.First, lost.Qr, lost.Boxes, lost.Elements));
+        Assert.Equal(("16", true, false, false), (lost.Verses, lost.Qr, lost.Boxes, lost.Elements));
 
         lost = SermonVerses.LostBy([Old(16, Box("Nota")) with { Elements = [Circle] }, Old(17, code)], john)!;
-        Assert.Equal((16, false, true, true), (lost.Verses.First, lost.Qr, lost.Boxes, lost.Elements));
+        Assert.Equal(("16", false, true, true), (lost.Verses, lost.Qr, lost.Boxes, lost.Elements));
+
+        // Of several slides, all are said.
+        lost = SermonVerses.LostBy([Old(15, code), Old(16, Box("Nota")), Old(17)], john)!;
+        Assert.Equal(("15, 16", true, true, false), (lost.Verses, lost.Qr, lost.Boxes, lost.Elements));
 
         // On one that stays too, nothing by hand, or nothing left out: nothing is lost.
         Assert.Null(SermonVerses.LostBy([Old(16, code), Old(17, code), Old(18)], john));

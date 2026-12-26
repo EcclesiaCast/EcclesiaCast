@@ -3444,10 +3444,10 @@ Instalá el runtime de WebView2 (Microsoft Edge WebView2) y volvé a probar.</va
     <comment>{0}: the passage now; {1}: its book; {2}: chapter; {3} and {4}: the example range.</comment>
   </data>
   <data name="DisenoCancion.Versiculos.SePierde" xml:space="preserve">
-    <value>{0} queda afuera del pasaje nuevo, y su diapositiva tiene cosas que agregaste vos: {1}.
+    <value>En el pasaje nuevo ya no está {0}, donde agregaste {1}.
 
-Si seguís, se van con ella.</value>
-    <comment>Question before changing a passage. {0}: the verse left outside, as «Juan 3:16»; {1}: what its slide has, a list of the next three texts.</comment>
+Si seguís, eso se pierde.</value>
+    <comment>Question before changing a passage. {0}: the verses left outside, as «Juan 3:16, 17»; {1}: what their slides have, a list of the next three texts.</comment>
   </data>
   <data name="DisenoCancion.Versiculos.SePierdeQr" xml:space="preserve">
     <value>un código QR</value>
