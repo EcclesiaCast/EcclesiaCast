@@ -4843,4 +4843,325 @@ No: only the ones you don't have are downloaded.</value>
 Yes: they're replaced.
 No: only the ones you don't have are imported.</value>
   </data>
+  <data name="FondosEjemplo.AgregadoUno" xml:space="preserve">
+    <value>A sample background was added to the “{0}” tab.</value>
+  </data>
+  <data name="FondosEjemplo.Agregados" xml:space="preserve">
+    <value>{0} sample backgrounds were added to the “{1}” tab.</value>
+  </data>
+  <data name="FondosEjemplo.BajadoUno" xml:space="preserve">
+    <value>A background was added to the “{0}” tab.</value>
+  </data>
+  <data name="FondosEjemplo.Bajados" xml:space="preserve">
+    <value>{0} backgrounds were added to the “{1}” tab.</value>
+  </data>
+  <data name="FondosEjemplo.Bajar.Pregunta" xml:space="preserve">
+    <value>9 video backgrounds (about 22 MB) will be downloaded from GitHub and added to the “{0}” tab.</value>
+  </data>
+  <data name="FondosEjemplo.Bajar.Boton" xml:space="preserve">
+    <value>Download the backgrounds</value>
+  </data>
+  <data name="FondosEjemplo.Bajar.Titulo" xml:space="preserve">
+    <value>Download more backgrounds</value>
+  </data>
+  <data name="FondosEjemplo.Abriendo" xml:space="preserve">
+    <value>Opening the background package…</value>
+  </data>
+  <data name="FondosEjemplo.YaEstaban" xml:space="preserve">
+    <value>You already had all the backgrounds in that package.</value>
+  </data>
+  <data name="FondosEjemplo.NoSeBajo" xml:space="preserve">
+    <value>Couldn't download the background package. Check your connection and try again.</value>
+  </data>
+  <data name="FondosEjemplo.Bajando" xml:space="preserve">
+    <value>Downloading the backgrounds… {0}%</value>
+  </data>
+  <data name="SeguirCancion.Estado.Apagado" xml:space="preserve">
+    <value>Off.</value>
+  </data>
+  <data name="SeguirCancion.Boton.Dejar" xml:space="preserve">
+    <value>Stop listening</value>
+  </data>
+  <data name="SeguirCancion.Boton.Empezar" xml:space="preserve">
+    <value>Start listening</value>
+  </data>
+  <data name="SeguirCancion.Modelo.Bajando" xml:space="preserve">
+    <value>Downloading the speech recognizer… {0:0} MB</value>
+  </data>
+  <data name="SeguirCancion.Modelo.Listo" xml:space="preserve">
+    <value>Speech recognizer ready.</value>
+  </data>
+  <data name="SeguirCancion.Modelo.Cancelado" xml:space="preserve">
+    <value>Download canceled.</value>
+  </data>
+  <data name="SeguirCancion.Modelo.NoSeBajo" xml:space="preserve">
+    <value>Couldn't download: {0}</value>
+  </data>
+  <data name="SeguirCancion.Estado.FaltaModelo" xml:space="preserve">
+    <value>You need to download the speech recognizer first.</value>
+  </data>
+  <data name="SeguirCancion.Estado.SinEntrada" xml:space="preserve">
+    <value>There is no sound input.</value>
+  </data>
+  <data name="SeguirCancion.Estado.Escuchando" xml:space="preserve">
+    <value>Listening.</value>
+  </data>
+  <data name="SeguirCancion.Estado.Cargando" xml:space="preserve">
+    <value>Loading the speech recognizer…</value>
+  </data>
+  <data name="SeguirCancion.Estado.NoSeAbrio" xml:space="preserve">
+    <value>Couldn't open that input: {0}</value>
+  </data>
+  <data name="SeguirCancion.Oido.SinSonido" xml:space="preserve">
+    <value>(no sound is coming from this input: check that it isn't muted in Windows)</value>
+  </data>
+  <data name="SeguirCancion.Oido.SinPalabras" xml:space="preserve">
+    <value>(can't make out any words)</value>
+  </data>
+  <data name="SeguirCancion.Lento.Justa" xml:space="preserve">
+    <value> · this PC is struggling: the recognizer is slow</value>
+  </data>
+  <data name="SeguirCancion.Lento.SinPlaca" xml:space="preserve">
+    <value> · running slowly: this PC has no graphics card to help</value>
+  </data>
+  <data name="SeguirCancion.Estado.PoneLaPrimera" xml:space="preserve">
+    <value>Listening. Put up the first slide of a song and I'll follow from there.</value>
+  </data>
+  <data name="SeguirCancion.Estado.VoyPor" xml:space="preserve">
+    <value>I'm on slide {0}</value>
+  </data>
+  <data name="SeguirCancion.Estado.NoUbico" xml:space="preserve">
+    <value>I haven't located the lyrics yet</value>
+  </data>
+  <data name="SeguirCancion.Estado.Sugiero" xml:space="preserve">
+    <value>I suggest slide {0} (Enter puts it up).</value>
+  </data>
+  <data name="SeguirCancion.Estado.Puse" xml:space="preserve">
+    <value>I put up slide {0}.</value>
+  </data>
+  <data name="Logos.SinLogo" xml:space="preserve">
+    <value>no logo</value>
+  </data>
+  <data name="Logos.Elegido" xml:space="preserve">
+    <value>Logo: {0}.</value>
+  </data>
+  <data name="Logos.YaEra" xml:space="preserve">
+    <value>“{0}” was already a logo; it's now selected ({1} shows it).</value>
+  </data>
+  <data name="Logos.Agregado" xml:space="preserve">
+    <value>“{0}” added as a logo ({1} shows it).</value>
+  </data>
+  <data name="Medios.Pestana.AhoraSuena" xml:space="preserve">
+    <value>“{0}”: sound is now on (each item follows its own Properties).</value>
+  </data>
+  <data name="Medios.Pestana.Silenciada" xml:space="preserve">
+    <value>“{0}”: muted, its media are projected without sound.</value>
+  </data>
+  <data name="Medios.Continuo.Si" xml:space="preserve">
+    <value>“{0}”: videos play one after another.</value>
+  </data>
+  <data name="Medios.Continuo.No" xml:space="preserve">
+    <value>“{0}”: continuous playback turned off.</value>
+  </data>
+  <data name="Medios.Azar.Si" xml:space="preserve">
+    <value>Each song gets a different background from “{0}”.</value>
+  </data>
+  <data name="Medios.Azar.No" xml:space="preserve">
+    <value>Random background per song turned off.</value>
+  </data>
+  <data name="Medios.Azar.SinFondos" xml:space="preserve">
+    <value>“{0}” has no backgrounds to pick from.</value>
+  </data>
+  <data name="Medios.Azar.Elegido" xml:space="preserve">
+    <value>Random background: {0}.</value>
+  </data>
+  <data name="Medios.Carrusel" xml:space="preserve">
+    <value>Carousel “{0}” → {1}.</value>
+  </data>
+  <data name="Medios.Vencido.Uno" xml:space="preserve">
+    <value>“{0}” is over (its event ended) and was moved to “{1}”.</value>
+  </data>
+  <data name="Medios.Vencido.Varios" xml:space="preserve">
+    <value>{0} items are over (their events ended) and were moved to “{1}”.</value>
+  </data>
+  <data name="Medios.Pestana.Nueva.Titulo" xml:space="preserve">
+    <value>New tab</value>
+  </data>
+  <data name="Medios.Pestana.Nueva.Pregunta" xml:space="preserve">
+    <value>Tab name (e.g. Youth):</value>
+  </data>
+  <data name="Medios.Pestana.Renombrar.Titulo" xml:space="preserve">
+    <value>Rename tab</value>
+  </data>
+  <data name="Medios.Pestana.Renombrar.Pregunta" xml:space="preserve">
+    <value>New name (you can use emojis):</value>
+  </data>
+  <data name="Medios.Pestana.Renombrar.Accion" xml:space="preserve">
+    <value>Rename the tab “{0}” to “{1}”</value>
+  </data>
+  <data name="Medios.Pestana.Renombrada" xml:space="preserve">
+    <value>The tab “{0}” is now called “{1}”.</value>
+  </data>
+  <data name="Medios.Pestana.Eliminar.Titulo" xml:space="preserve">
+    <value>Delete the tab “{0}”</value>
+  </data>
+  <data name="Medios.Pestana.Eliminar.Aviso" xml:space="preserve">
+    <value>The media in this tab will no longer show in the program (the files aren't deleted).</value>
+  </data>
+  <data name="Medios.Pestana.Eliminar.Cuantos" xml:space="preserve">
+    <value>
+
+That's {0} item(s).</value>
+  </data>
+  <data name="Medios.Pestana.Eliminar.Boton" xml:space="preserve">
+    <value>Delete tab</value>
+  </data>
+  <data name="Medios.Pestana.Eliminada" xml:space="preserve">
+    <value>Tab “{0}” deleted.</value>
+  </data>
+  <data name="Medios.Pestana.EsPresentacion" xml:space="preserve">
+    <value>“{0}” is a presentation: clicking one of its cards opens it in the center box.</value>
+  </data>
+  <data name="Medios.Modo.Fondo" xml:space="preserve">
+    <value>“{0}”: everything goes as a background.</value>
+  </data>
+  <data name="Medios.Modo.PrimerPlanoLogo" xml:space="preserve">
+    <value>“{0}”: everything goes in the foreground and the logo shows when it ends.</value>
+  </data>
+  <data name="Medios.Modo.PrimerPlano" xml:space="preserve">
+    <value>“{0}”: everything goes in the foreground.</value>
+  </data>
+  <data name="Medios.Modo.CadaUno" xml:space="preserve">
+    <value>“{0}”: each item decides how it goes.</value>
+  </data>
+  <data name="Medios.Modo.SinSonido" xml:space="preserve">
+    <value> No sound.</value>
+  </data>
+  <data name="Medios.Agregar.Titulo" xml:space="preserve">
+    <value>Add to “{0}”</value>
+  </data>
+  <data name="Medios.Filtro.Todos" xml:space="preserve">
+    <value>Images, videos and documents</value>
+  </data>
+  <data name="Medios.Filtro.Imagenes" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="Medios.Filtro.Videos" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="Medios.Filtro.Documentos" xml:space="preserve">
+    <value>PDF and PowerPoint</value>
+  </data>
+  <data name="Medios.Agregar.NoEntraron" xml:space="preserve">
+    <value> {0} file(s) weren't added: only images, videos, PDF and PowerPoint can be added.</value>
+  </data>
+  <data name="Medios.Agregar.Nada" xml:space="preserve">
+    <value>Nothing was added: only images, videos, PDF and PowerPoint can be added.</value>
+  </data>
+  <data name="Medios.Gif.Convirtiendo" xml:space="preserve">
+    <value> Converting {0} animated GIF(s) to video…</value>
+  </data>
+  <data name="Medios.Gif.Quietos" xml:space="preserve">
+    <value> {0} animated GIF(s) stay still: moving them needs ffmpeg, which wasn't found on this computer.</value>
+  </data>
+  <data name="Medios.Agregar.ConDocumentos" xml:space="preserve">
+    <value>{0} item(s) added. Preparing {1} document(s)…{2}{3}</value>
+  </data>
+  <data name="Medios.Agregar.Agregados" xml:space="preserve">
+    <value>{0} item(s) added to “{1}”.{2}{3}</value>
+  </data>
+  <data name="Medios.Gif.Convertidos" xml:space="preserve">
+    <value>{0} animated GIF(s) converted to video, looping and silent, in “{1}”.</value>
+  </data>
+  <data name="Medios.Gif.ConvertidosYFallidos" xml:space="preserve">
+    <value>{0} GIF(s) converted to video; {1} couldn't be converted and stayed as still images (details are in the log).</value>
+  </data>
+  <data name="Medios.Liviana.Titulo" xml:space="preserve">
+    <value>Very heavy video</value>
+  </data>
+  <data name="Medios.Liviana.Pregunta" xml:space="preserve">
+    <value>This video is too heavy to project. Should I make a lighter copy?
+
+“{0}” ({1})
+
+The copy looks like the original and is the one that gets projected; your file stays as it is and the library keeps both. Without a copy, the video may stutter on a slow computer.</value>
+  </data>
+  <data name="Medios.Liviana.Si" xml:space="preserve">
+    <value>Yes, make the copy now (takes a few minutes)</value>
+  </data>
+  <data name="Medios.Liviana.No" xml:space="preserve">
+    <value>No, project the original</value>
+  </data>
+  <data name="Medios.Liviana.Todos" xml:space="preserve">
+    <value>Do the same with the other heavy videos</value>
+  </data>
+  <data name="Medios.Liviana.Lista" xml:space="preserve">
+    <value>Light copy ready: “{0}”. The library keeps the original and the copy.</value>
+  </data>
+  <data name="Medios.Liviana.SinCopia" xml:space="preserve">
+    <value>No light copy of “{0}”: the original is projected. Right-click the video → Make a light copy, if you want to make it later.</value>
+  </data>
+  <data name="Medios.Liviana.Fallo" xml:space="preserve">
+    <value>Couldn't make the light copy of “{0}”: the original is projected.</value>
+  </data>
+  <data name="Medios.Liviana.FaltaFfmpeg" xml:space="preserve">
+    <value>Making light copies needs ffmpeg, which wasn't found on this computer.</value>
+  </data>
+  <data name="Medios.NoSeLeyo" xml:space="preserve">
+    <value>Couldn't read “{0}”.</value>
+  </data>
+  <data name="Medios.Liviana.YaEsLiviano" xml:space="preserve">
+    <value>“{0}” ({1}) is already light: no copy needed.</value>
+  </data>
+  <data name="Medios.Liviana.YaTiene" xml:space="preserve">
+    <value>“{0}” already has its light copy.</value>
+  </data>
+  <data name="Medios.Documento.DondeTitulo" xml:space="preserve">
+    <value>Where to put the pages</value>
+  </data>
+  <data name="Medios.Documento.DondePregunta" xml:space="preserve">
+    <value>“{0}” will be imported as one image per page. Where should I put them?</value>
+  </data>
+  <data name="Medios.Documento.PestanaNueva" xml:space="preserve">
+    <value>📑 New tab “{0}”, as a presentation (recommended)</value>
+  </data>
+  <data name="Medios.Documento.EnActual" xml:space="preserve">
+    <value>Add the pages to “{0}”</value>
+  </data>
+  <data name="Medios.Documento.Todos" xml:space="preserve">
+    <value>Do the same with the other documents</value>
+  </data>
+  <data name="Medios.Documento.Presentacion" xml:space="preserve">
+    <value>{0} page(s) in the “{1}” tab, opened as a presentation: clicking a page projects it and the arrows move one at a time.</value>
+  </data>
+  <data name="Medios.Documento.Ninguno" xml:space="preserve">
+    <value>No documents were imported.</value>
+  </data>
+  <data name="Medios.Documento.Agregadas" xml:space="preserve">
+    <value>{0} page(s) added to “{1}”. Each one is a background: drag them to the playlist to step through them with the arrows.</value>
+  </data>
+  <data name="Medios.Accion.PonerFondo" xml:space="preserve">
+    <value>Put up the background “{0}”</value>
+  </data>
+  <data name="Medios.PrimerPlano" xml:space="preserve">
+    <value>Foreground: {0} (full screen).</value>
+  </data>
+  <data name="Medios.FondoPuesto" xml:space="preserve">
+    <value>Background: {0}.</value>
+  </data>
+  <data name="Medios.Accion.PasarImagen" xml:space="preserve">
+    <value>Move on from the image “{0}”</value>
+  </data>
+  <data name="Medios.Termino" xml:space="preserve">
+    <value>"{0}" ended → {1}.</value>
+  </data>
+  <data name="Medios.FondoQuitado" xml:space="preserve">
+    <value>Background removed; the lyrics stay on screen.</value>
+  </data>
+  <data name="Medios.Accion.SacarFondo" xml:space="preserve">
+    <value>Remove the background</value>
+  </data>
+  <data name="Medios.DescargarAhora" xml:space="preserve">
+    <value>Download now</value>
+  </data>
 </root>

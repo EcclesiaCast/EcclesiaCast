@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.Input;
 using System.IO;
 using System.Net.Http;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -83,8 +84,8 @@ public sealed partial class MainViewModel
 
             Log.Information("Fondos de ejemplo traídos a la biblioteca: {Count}", added);
             return added == 1
-                ? $"Se agregó un fondo de ejemplo en la pestaña «{BundledBackgrounds.Tab}»."
-                : $"Se agregaron {added} fondos de ejemplo en la pestaña «{BundledBackgrounds.Tab}».";
+                ? string.Format(Textos.FondosEjemplo_AgregadoUno, BundledBackgrounds.Tab)
+                : string.Format(Textos.FondosEjemplo_Agregados, added, BundledBackgrounds.Tab);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -119,8 +120,8 @@ public sealed partial class MainViewModel
         LoadMedia();
         Log.Information("Paquete de fondos agregado: {Count}", files.Count);
         StatusText = files.Count == 1
-            ? $"Se agregó un fondo en la pestaña «{BackgroundPack.Tab}»."
-            : $"Se agregaron {files.Count} fondos en la pestaña «{BackgroundPack.Tab}».";
+            ? string.Format(Textos.FondosEjemplo_BajadoUno, BackgroundPack.Tab)
+            : string.Format(Textos.FondosEjemplo_Bajados, files.Count, BackgroundPack.Tab);
     }
 
     private bool _downloadingBackgroundPack;
@@ -137,9 +138,8 @@ public sealed partial class MainViewModel
             return;
 
         if (!Notice.Confirm(
-                "Se van a bajar 9 fondos en video (unos 22 MB) desde GitHub y a agregar a la pestaña «"
-                + BackgroundPack.Tab + "».",
-                "Bajar los fondos", "Ahora no", title: "Bajar más fondos"))
+                string.Format(Textos.FondosEjemplo_Bajar_Pregunta, BackgroundPack.Tab),
+                Textos.FondosEjemplo_Bajar_Boton, Textos.Actualizar_AhoraNo, title: Textos.FondosEjemplo_Bajar_Titulo))
             return;
 
         _downloadingBackgroundPack = true;
@@ -150,7 +150,7 @@ public sealed partial class MainViewModel
             var zip = Path.Combine(work, "paquete.zip");
             await DownloadBackgroundPackFile(zip);
 
-            StatusText = "Abriendo el paquete de fondos…";
+            StatusText = Textos.FondosEjemplo_Abriendo;
             var added = await Task.Run(() =>
             {
                 // Unzipped apart: the ones the library already has are left out,
@@ -171,7 +171,7 @@ public sealed partial class MainViewModel
             });
 
             if (added.Count == 0)
-                StatusText = "Ya tenías todos los fondos de ese paquete.";
+                StatusText = Textos.FondosEjemplo_YaEstaban;
             else
                 AddPackBackgrounds(added);
         }
@@ -179,7 +179,7 @@ public sealed partial class MainViewModel
                                        or HttpRequestException or TaskCanceledException)
         {
             Log.Warning(ex, "No se pudo bajar el paquete de fondos");
-            StatusText = "No se pudo bajar el paquete de fondos. Revisá la conexión y probá de nuevo.";
+            StatusText = Textos.FondosEjemplo_NoSeBajo;
         }
         finally
         {
@@ -211,7 +211,7 @@ public sealed partial class MainViewModel
                 if (percent != lastPercent)
                 {
                     lastPercent = percent;
-                    StatusText = $"Bajando los fondos… {percent}%";
+                    StatusText = string.Format(Textos.FondosEjemplo_Bajando, percent);
                 }
             }
         }

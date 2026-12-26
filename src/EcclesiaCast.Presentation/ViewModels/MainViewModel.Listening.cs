@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Diagnostics;
 using EcclesiaCast.Core.Listening;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -61,7 +62,7 @@ public sealed partial class MainViewModel
     private bool _isListening;
 
     [ObservableProperty]
-    private string _listenStatus = "Apagado.";
+    private string _listenStatus = Textos.SeguirCancion_Estado_Apagado;
 
     /// <summary>The last words the recogniser made out, for the operator to see that it hears.</summary>
     [ObservableProperty]
@@ -83,7 +84,7 @@ public sealed partial class MainViewModel
     [ObservableProperty]
     private string _listenModelText = string.Empty;
 
-    public string ListenButtonText => IsListening ? "Dejar de escuchar" : "Empezar a escuchar";
+    public string ListenButtonText => IsListening ? Textos.SeguirCancion_Boton_Dejar : Textos.SeguirCancion_Boton_Empezar;
 
     partial void OnListenModeIndexChanged(int value)
     {
@@ -150,19 +151,19 @@ public sealed partial class MainViewModel
         _modelDownload = new CancellationTokenSource();
         try
         {
-            var progress = new Progress<double>(mb => ListenModelText = $"Bajando el reconocedor de voz… {mb:0} MB");
+            var progress = new Progress<double>(mb => ListenModelText = string.Format(Textos.SeguirCancion_Modelo_Bajando, mb));
             await _speechEar.DownloadModelAsync(progress, _modelDownload.Token);
             HasListenModel = true;
-            ListenModelText = "Reconocedor de voz listo.";
+            ListenModelText = Textos.SeguirCancion_Modelo_Listo;
         }
         catch (OperationCanceledException)
         {
-            ListenModelText = "Descarga cancelada.";
+            ListenModelText = Textos.SeguirCancion_Modelo_Cancelado;
         }
         catch (Exception ex)
         {
             Log.Error(ex, "No se pudo bajar el modelo de voz");
-            ListenModelText = $"No se pudo bajar: {ex.Message}";
+            ListenModelText = string.Format(Textos.SeguirCancion_Modelo_NoSeBajo, ex.Message);
         }
         finally
         {
@@ -174,7 +175,7 @@ public sealed partial class MainViewModel
     private void ToggleListening()
     {
         if (IsListening)
-            StopListening("Apagado.");
+            StopListening(Textos.SeguirCancion_Estado_Apagado);
         else
             StartListening();
     }
@@ -187,7 +188,7 @@ public sealed partial class MainViewModel
 
         if (!_speechEar.HasModel)
         {
-            ListenStatus = "Primero hay que bajar el reconocedor de voz.";
+            ListenStatus = Textos.SeguirCancion_Estado_FaltaModelo;
             return;
         }
 
@@ -195,7 +196,7 @@ public sealed partial class MainViewModel
             RefreshListenDevices();
         if (SelectedListenDevice is not { } device)
         {
-            ListenStatus = "No hay ninguna entrada de sonido.";
+            ListenStatus = Textos.SeguirCancion_Estado_SinEntrada;
             return;
         }
 
@@ -210,7 +211,7 @@ public sealed partial class MainViewModel
                 {
                     _listenOnCard = onCard;
                     if (IsListening)
-                        ListenStatus = "Escuchando.";
+                        ListenStatus = Textos.SeguirCancion_Estado_Escuchando;
                 };
             }
 
@@ -218,7 +219,7 @@ public sealed partial class MainViewModel
             _listener.Start(device);
             IsListening = true;
             ListenHeard = string.Empty;
-            ListenStatus = "Cargando el reconocedor de voz…";
+            ListenStatus = Textos.SeguirCancion_Estado_Cargando;
             Log.Information("Seguir la canción: encendido ({Device}, modo {Mode})", device.Name, ListenModeIndex);
 
             _listenMeter ??= CreateListenMeter();
@@ -227,7 +228,7 @@ public sealed partial class MainViewModel
         catch (Exception ex)
         {
             Log.Error(ex, "No se pudo empezar a escuchar");
-            StopListening($"No se pudo abrir esa entrada: {ex.Message}");
+            StopListening(string.Format(Textos.SeguirCancion_Estado_NoSeAbrio, ex.Message));
         }
     }
 
@@ -261,10 +262,10 @@ public sealed partial class MainViewModel
             return;
 
         ListenHeard = heard.Text.Length > 0 ? heard.Text
-            : heard.Level < ISongListener.Silence ? "(no llega sonido por esta entrada: revisá que no esté silenciada en Windows)"
-            : "(no distingo palabras)";
+            : heard.Level < ISongListener.Silence ? Textos.SeguirCancion_Oido_SinSonido
+            : Textos.SeguirCancion_Oido_SinPalabras;
         var slow = heard.Cost > 2.5
-            ? _listenOnCard ? " · esta PC va justa: el reconocedor tarda" : " · va lento: esta PC no tiene placa de video que lo ayude"
+            ? _listenOnCard ? Textos.SeguirCancion_Lento_Justa : Textos.SeguirCancion_Lento_SinPlaca
             : string.Empty;
 
         // Only a song with one of its slides on screen is followed: the pilot
@@ -273,7 +274,7 @@ public sealed partial class MainViewModel
         if (!IsGridOnAir || live < 0 || live >= Slides.Count || Slides[live].SectionId == 0)
         {
             _pilot = null;
-            ListenStatus = "Escuchando. Poné la primera diapositiva de una canción y sigo desde ahí." + slow;
+            ListenStatus = Textos.SeguirCancion_Estado_PoneLaPrimera + slow;
             return;
         }
 
@@ -292,8 +293,8 @@ public sealed partial class MainViewModel
             heard.Text, heard.Cost, heard.Level, decision.Position);
 
         var where = decision.Position is { } at && at.Confidence >= 0.3
-            ? $"Voy por la diapositiva {at.Slide + 1}"
-            : "No ubico la letra todavía";
+            ? string.Format(Textos.SeguirCancion_Estado_VoyPor, at.Slide + 1)
+            : Textos.SeguirCancion_Estado_NoUbico;
 
         if (decision.GoTo is not { } target)
         {
@@ -307,14 +308,14 @@ public sealed partial class MainViewModel
 
             // Nothing went up: the song is still where the operator has it.
             pilot.OperatorMoved(live, now, byHand: false);
-            ListenStatus = $"Sugiero la diapositiva {target + 1} (Enter la pone)." + slow;
+            ListenStatus = string.Format(Textos.SeguirCancion_Estado_Sugiero, target + 1) + slow;
             Log.Information("Seguir la canción: sugiere la diapositiva {Slide} (en vivo: {Live})", target + 1, live + 1);
             return;
         }
 
         Log.Information("Seguir la canción: pone la diapositiva {Slide} (estaba la {Live})", target + 1, live + 1);
         _patternOutput.Happens(ScreenEvent.SongFollowed, () => GoLiveSlide(target));
-        ListenStatus = $"Puse la diapositiva {target + 1}." + slow;
+        ListenStatus = string.Format(Textos.SeguirCancion_Estado_Puse, target + 1) + slow;
     }
 
     /// <summary>The pilot for the song on the grid; a new one when the song, its slides or the mode changed.</summary>

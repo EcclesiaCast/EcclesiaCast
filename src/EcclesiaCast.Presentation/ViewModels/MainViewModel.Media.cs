@@ -19,6 +19,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -163,8 +164,8 @@ public sealed partial class MainViewModel
         var rule = TabRule(tab);
         SaveMediaTabRule(tab, rule with { Muted = !rule.Muted });
         StatusText = rule.Muted
-            ? $"«{tab}»: ahora suena (cada medio con lo que dice en sus Propiedades)."
-            : $"«{tab}»: silenciada, sus medios se proyectan sin sonido.";
+            ? string.Format(Textos.Medios_Pestana_AhoraSuena, tab)
+            : string.Format(Textos.Medios_Pestana_Silenciada, tab);
     }
 
     private void SaveMediaTabs(IEnumerable<string> tabs) =>
@@ -180,8 +181,8 @@ public sealed partial class MainViewModel
 
         _settings.Set(ContinuousKey(SelectedMediaTab), value ? "1" : "0");
         StatusText = value
-            ? $"«{SelectedMediaTab}»: los videos se reproducen uno atrás del otro."
-            : $"«{SelectedMediaTab}»: reproducción continua desactivada.";
+            ? string.Format(Textos.Medios_Continuo_Si, SelectedMediaTab)
+            : string.Format(Textos.Medios_Continuo_No, SelectedMediaTab);
     }
 
     /// <summary>True while the tab's own setting is being read into the checkbox.</summary>
@@ -228,8 +229,8 @@ public sealed partial class MainViewModel
         _randomBackgroundSongId = 0;
 
         StatusText = value
-            ? $"Cada canción se lleva un fondo distinto de «{SelectedMediaTab}»."
-            : "Fondo al azar por canción desactivado.";
+            ? string.Format(Textos.Medios_Azar_Si, SelectedMediaTab)
+            : Textos.Medios_Azar_No;
     }
 
     /// <summary>
@@ -250,7 +251,7 @@ public sealed partial class MainViewModel
         var pool = BackgroundPool(SelectedMediaTab);
         if (pool.Count == 0)
         {
-            StatusText = $"«{SelectedMediaTab}» no tiene fondos para sortear.";
+            StatusText = string.Format(Textos.Medios_Azar_SinFondos, SelectedMediaTab);
             return;
         }
 
@@ -260,7 +261,7 @@ public sealed partial class MainViewModel
 
         ApplyBackground(picked);
         _randomBackgroundId = picked.Id;
-        StatusText = $"Fondo al azar: {picked.Name}.";
+        StatusText = string.Format(Textos.Medios_Azar_Elegido, picked.Name);
     }
 
     /// <summary>
@@ -392,7 +393,7 @@ public sealed partial class MainViewModel
             Projection.PrepareMediaTransition(MediaTransition.None, TimeSpan.Zero);
         }
 
-        StatusText = $"Carrusel «{finished.Category}» → {next.Name}.";
+        StatusText = string.Format(Textos.Medios_Carrusel, finished.Category, next.Name);
         return true;
     }
 
@@ -430,8 +431,8 @@ public sealed partial class MainViewModel
         if (overdue.Count > 0)
         {
             StatusText = overdue.Count == 1
-                ? $"«{overdue[0].Name}» ya pasó (su evento terminó) y se movió a «{MediaExpiry.ArchiveTab}»."
-                : $"{overdue.Count} medios ya pasaron (sus eventos terminaron) y se movieron a «{MediaExpiry.ArchiveTab}».";
+                ? string.Format(Textos.Medios_Vencido_Uno, overdue[0].Name, MediaExpiry.ArchiveTab)
+                : string.Format(Textos.Medios_Vencido_Varios, overdue.Count, MediaExpiry.ArchiveTab);
         }
 
         // An item with no tab name belongs to no tab and would never be shown
@@ -602,7 +603,7 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void NewMediaTab()
     {
-        var name = _textPrompt.Ask("Nueva pestaña", "Nombre de la pestaña (ej. Jóvenes):");
+        var name = _textPrompt.Ask(Textos.Medios_Pestana_Nueva_Titulo, Textos.Medios_Pestana_Nueva_Pregunta);
         if (string.IsNullOrWhiteSpace(name))
             return;
         name = name.Trim();
@@ -625,7 +626,7 @@ public sealed partial class MainViewModel
         if (string.IsNullOrWhiteSpace(tab))
             return;
 
-        var typed = _textPrompt.Ask("Cambiar nombre de la pestaña", "Nombre nuevo (se pueden usar emojis):", tab);
+        var typed = _textPrompt.Ask(Textos.Medios_Pestana_Renombrar_Titulo, Textos.Medios_Pestana_Renombrar_Pregunta, tab);
         if (typed is null || typed.Trim() == tab)
             return;
 
@@ -636,7 +637,7 @@ public sealed partial class MainViewModel
             return;
         }
 
-        NoteAction($"Cambiar el nombre de la pestaña «{tab}» a «{name}»");
+        NoteAction(string.Format(Textos.Medios_Pestana_Renombrar_Accion, tab, name));
         foreach (var item in _allMedia.Where(m => string.Equals(m.Category, tab, StringComparison.OrdinalIgnoreCase)).ToList())
         {
             item.Category = name;
@@ -677,7 +678,7 @@ public sealed partial class MainViewModel
 
         SaveMediaTabs(MediaTabs.Select(t => string.Equals(t, tab, StringComparison.OrdinalIgnoreCase) ? name : t));
         LoadMedia(string.Equals(SelectedMediaTab, tab, StringComparison.OrdinalIgnoreCase) ? name : null);
-        StatusText = $"La pestaña «{tab}» ahora se llama «{name}».";
+        StatusText = string.Format(Textos.Medios_Pestana_Renombrada, tab, name);
     }
 
     /// <summary>
@@ -695,14 +696,14 @@ public sealed partial class MainViewModel
             .ToList();
 
         var answer = _textPrompt.Choose(
-            $"Eliminar la pestaña «{tab}»",
-            "Los medios de esta pestaña ya no se van a ver en el programa (los archivos no se borran)."
-            + (items.Count > 0 ? $"\n\nSon {items.Count} medio(s)." : string.Empty),
-            ["Eliminar la pestaña"]);
+            string.Format(Textos.Medios_Pestana_Eliminar_Titulo, tab),
+            Textos.Medios_Pestana_Eliminar_Aviso
+            + (items.Count > 0 ? string.Format(Textos.Medios_Pestana_Eliminar_Cuantos, items.Count) : string.Empty),
+            [Textos.Medios_Pestana_Eliminar_Boton]);
         if (answer != 0)
             return;
 
-        NoteAction($"Eliminar la pestaña «{tab}»");
+        NoteAction(string.Format(Textos.Medios_Pestana_Eliminar_Titulo, tab));
         foreach (var item in items)
             RemoveMediaCore(item);
 
@@ -714,7 +715,7 @@ public sealed partial class MainViewModel
         LoadMedia(string.Equals(SelectedMediaTab, tab, StringComparison.OrdinalIgnoreCase)
             ? MediaTabs.FirstOrDefault(t => !string.Equals(t, tab, StringComparison.OrdinalIgnoreCase))
             : null);
-        StatusText = $"Pestaña «{tab}» eliminada.";
+        StatusText = string.Format(Textos.Medios_Pestana_Eliminada, tab);
     }
 
     /// <summary>Right click on a tab → «Configurar…»: where everything in it goes, and what follows.</summary>
@@ -743,7 +744,7 @@ public sealed partial class MainViewModel
             SetPresentationTab(tab, presentation);
             if (presentation)
             {
-                StatusText = $"«{tab}» es una presentación: un clic en una de sus tarjetas la abre en el cuadro central.";
+                StatusText = string.Format(Textos.Medios_Pestana_EsPresentacion, tab);
                 return;
             }
         }
@@ -759,30 +760,30 @@ public sealed partial class MainViewModel
 
         StatusText = rule.Mode switch
         {
-            MediaTabMode.Background => $"«{tab}»: todo va como fondo.",
+            MediaTabMode.Background => string.Format(Textos.Medios_Modo_Fondo, tab),
             MediaTabMode.Foreground => rule.LogoAtEnd
-                ? $"«{tab}»: todo va en primer plano y al terminar se muestra el logo."
-                : $"«{tab}»: todo va en primer plano.",
-            _ => $"«{tab}»: cada medio dice cómo va.",
+                ? string.Format(Textos.Medios_Modo_PrimerPlanoLogo, tab)
+                : string.Format(Textos.Medios_Modo_PrimerPlano, tab),
+            _ => string.Format(Textos.Medios_Modo_CadaUno, tab),
         };
         if (rule.Muted)
-            StatusText += " Sin sonido.";
+            StatusText += Textos.Medios_Modo_SinSonido;
     }
 
     [RelayCommand]
     private void ImportMedia()
     {
-        var files = _dialogs.OpenFiles(new OpenFileRequest($"Agregar a «{SelectedMediaTab}»",
+        var files = _dialogs.OpenFiles(new OpenFileRequest(string.Format(Textos.Medios_Agregar_Titulo, SelectedMediaTab),
         [
-            new FileFilter("Imágenes, videos y documentos",
+            new FileFilter(Textos.Medios_Filtro_Todos,
             [
                 "*.jpg", "*.jpeg", "*.png", "*.bmp", "*.webp", "*.gif",
                 "*.mp4", "*.mov", "*.m4v", "*.avi", "*.mkv", "*.wmv", "*.webm",
                 "*.pdf", "*.pptx", "*.ppt",
             ]),
-            new FileFilter("Imágenes", ["*.jpg", "*.jpeg", "*.png", "*.bmp", "*.webp", "*.gif"]),
-            new FileFilter("Videos", ["*.mp4", "*.mov", "*.m4v", "*.avi", "*.mkv", "*.wmv", "*.webm"]),
-            new FileFilter("PDF y PowerPoint", ["*.pdf", "*.pptx", "*.ppt"]),
+            new FileFilter(Textos.Medios_Filtro_Imagenes, ["*.jpg", "*.jpeg", "*.png", "*.bmp", "*.webp", "*.gif"]),
+            new FileFilter(Textos.Medios_Filtro_Videos, ["*.mp4", "*.mov", "*.m4v", "*.avi", "*.mkv", "*.wmv", "*.webm"]),
+            new FileFilter(Textos.Medios_Filtro_Documentos, ["*.pdf", "*.pptx", "*.ppt"]),
         ]));
         if (files is null)
             return;
@@ -872,18 +873,18 @@ public sealed partial class MainViewModel
 
         LoadMedia();
         var ignored = skipped > 0
-            ? " " + skipped + " archivo(s) no se agregaron: " + Keys("sólo entran imágenes, videos, PDF y PowerPoint.")
+            ? Keys(string.Format(Textos.Medios_Agregar_NoEntraron, skipped))
             : string.Empty;
         var gifNote = animatedGifs.Count > 0
-            ? $" Convirtiendo {animatedGifs.Count} GIF animado(s) en video…"
+            ? string.Format(Textos.Medios_Gif_Convirtiendo, animatedGifs.Count)
             : stillGifs > 0
-                ? $" {stillGifs} GIF animado(s) quedan quietos: para moverse hace falta ffmpeg y no se encontró en esta computadora."
+                ? string.Format(Textos.Medios_Gif_Quietos, stillGifs)
                 : string.Empty;
         StatusText = documents.Count > 0
-            ? $"{added} medio(s) agregado(s). Preparando {documents.Count} documento(s)…{ignored}{gifNote}"
+            ? string.Format(Textos.Medios_Agregar_ConDocumentos, added, documents.Count, ignored, gifNote)
             : added == 0 && skipped > 0 && animatedGifs.Count == 0
-                ? "No se agregó nada: " + Keys("sólo entran imágenes, videos, PDF y PowerPoint.")
-                : $"{added} medio(s) agregado(s) a «{SelectedMediaTab}».{ignored}{gifNote}";
+                ? Keys(Textos.Medios_Agregar_Nada)
+                : string.Format(Textos.Medios_Agregar_Agregados, added, SelectedMediaTab, ignored, gifNote);
         _ = RefreshVideoThumbnailsAsync();
 
         if (animatedGifs.Count > 0)
@@ -964,8 +965,8 @@ public sealed partial class MainViewModel
         RefreshLightCopies();
 
         StatusText = kept == 0
-            ? $"{converted} GIF animado(s) convertido(s) en video, en bucle y sin sonido, en «{tab}»."
-            : $"{converted} GIF convertido(s) en video; {kept} no se pudo convertir y quedó como imagen fija (el detalle está en el registro).";
+            ? string.Format(Textos.Medios_Gif_Convertidos, converted, tab)
+            : string.Format(Textos.Medios_Gif_ConvertidosYFallidos, converted, kept);
     }
 
     /// <summary>
@@ -1004,16 +1005,13 @@ public sealed partial class MainViewModel
                 {
                     var more = i < heavy.Count - 1;
                     var (index, repeat) = _textPrompt.ChooseAndRemember(
-                        "Video muy pesado",
-                        "Este video es muy pesado para proyectar. ¿Hago una copia más liviana?\n\n"
-                        + $"«{name}» ({LightCopyPolicy.Describe(info)})\n\n"
-                        + "La copia se parece al original y es la que se proyecta; tu archivo queda como está "
-                        + "y la biblioteca guarda los dos. Sin copia, en una computadora lenta el video puede andar a los saltos.",
+                        Textos.Medios_Liviana_Titulo,
+                        string.Format(Textos.Medios_Liviana_Pregunta, name, LightCopyPolicy.Describe(info)),
                         [
-                            "Sí, hacer la copia ahora (tarda unos minutos)",
-                            "No, proyectar el original",
+                            Textos.Medios_Liviana_Si,
+                            Textos.Medios_Liviana_No,
                         ],
-                        more ? "Hacer lo mismo con los demás videos pesados" : null);
+                        more ? Textos.Medios_Liviana_Todos : null);
                     choice = index;
                     if (repeat)
                         sameForAll = index;
@@ -1043,7 +1041,7 @@ public sealed partial class MainViewModel
 
         if (result == LightCopyResult.Done)
         {
-            StatusText = $"Copia liviana lista: «{name}». La biblioteca guarda el original y la copia.";
+            StatusText = string.Format(Textos.Medios_Liviana_Lista, name);
             return;
         }
 
@@ -1052,8 +1050,8 @@ public sealed partial class MainViewModel
             LightVideoCache.Decline(path);
 
         StatusText = cancelled
-            ? $"Sin copia liviana de «{name}»: se proyecta el original. Clic derecho sobre el video → Hacer una copia liviana, si querés hacerla después."
-            : $"No se pudo hacer la copia liviana de «{name}»: se proyecta el original.";
+            ? string.Format(Textos.Medios_Liviana_SinCopia, name)
+            : string.Format(Textos.Medios_Liviana_Fallo, name);
     }
 
     /// <summary>
@@ -1068,26 +1066,26 @@ public sealed partial class MainViewModel
 
         if (!LightVideoCache.IsAvailable)
         {
-            StatusText = "Para hacer copias livianas hace falta ffmpeg, y no se encontró en esta computadora.";
+            StatusText = Textos.Medios_Liviana_FaltaFfmpeg;
             return;
         }
 
         var info = await LightVideoCache.ProbeAsync(item.Path);
         if (info is null)
         {
-            StatusText = $"No se pudo leer «{item.Name}».";
+            StatusText = string.Format(Textos.Medios_NoSeLeyo, item.Name);
             return;
         }
 
         if (!LightCopyPolicy.IsHeavy(info))
         {
-            StatusText = $"«{item.Name}» ({LightCopyPolicy.Describe(info)}) ya es liviano: no hace falta una copia.";
+            StatusText = string.Format(Textos.Medios_Liviana_YaEsLiviano, item.Name, LightCopyPolicy.Describe(info));
             return;
         }
 
         if (LightVideoCache.HasCopy(item.Path))
         {
-            StatusText = $"«{item.Name}» ya tiene su copia liviana.";
+            StatusText = string.Format(Textos.Medios_Liviana_YaTiene, item.Name);
             return;
         }
 
@@ -1178,13 +1176,13 @@ public sealed partial class MainViewModel
             {
                 var more = n < paths.Count - 1;
                 var (index, repeat) = _textPrompt.ChooseAndRemember(
-                    "Dónde poner las páginas",
-                    $"«{Path.GetFileName(path)}» se va a importar como una imagen por página. ¿Dónde las pongo?",
+                    Textos.Medios_Documento_DondeTitulo,
+                    string.Format(Textos.Medios_Documento_DondePregunta, Path.GetFileName(path)),
                     [
-                        $"📑 Pestaña nueva «{name}», como presentación (recomendado)",
-                        $"Agregar las páginas a «{currentTab}»",
+                        string.Format(Textos.Medios_Documento_PestanaNueva, name),
+                        string.Format(Textos.Medios_Documento_EnActual, currentTab),
                     ],
-                    more ? "Hacer lo mismo con los demás documentos" : null);
+                    more ? Textos.Medios_Documento_Todos : null);
                 choice = index;
                 if (repeat)
                     sameForAll = index;
@@ -1251,15 +1249,15 @@ public sealed partial class MainViewModel
             OpenPresentation(presentationToOpen, null);
             StatusText = failure is not null
                 ? failure
-                : $"{pagesAdded} página(s) en la pestaña «{presentationToOpen}», abierta como presentación: clic en una página la proyecta y las flechas pasan de a una.";
+                : string.Format(Textos.Medios_Documento_Presentacion, pagesAdded, presentationToOpen);
             return;
         }
 
         StatusText = failure is not null
             ? failure
             : lastTab is null
-                ? "No se importó ningún documento."
-                : $"{pagesAdded} página(s) agregada(s) a «{lastTab}». Cada una es un fondo: arrastralas a la playlist para pasarlas con las flechas.";
+                ? Textos.Medios_Documento_Ninguno
+                : string.Format(Textos.Medios_Documento_Agregadas, pagesAdded, lastTab);
     }
 
     /// <summary>
@@ -1427,7 +1425,7 @@ public sealed partial class MainViewModel
 
         item = Resolved(item);
 
-        NoteAction($"Poner el fondo «{item.Name}»");
+        NoteAction(string.Format(Textos.Medios_Accion_PonerFondo, item.Name));
         _presentation.SetBackground(item, ResolveFill(item));
 
         // A media on the whole screen is what is live now: «En vivo: …» says it.
@@ -1448,8 +1446,8 @@ public sealed partial class MainViewModel
             IsProjecting = true;
         }
         StatusText = item.Behavior == MediaBehavior.Foreground
-            ? $"Primer plano: {item.Name} (a pantalla completa)."
-            : $"Fondo: {item.Name}.";
+            ? string.Format(Textos.Medios_PrimerPlano, item.Name)
+            : string.Format(Textos.Medios_FondoPuesto, item.Name);
 
         StartAfterImageTimer(item);
     }
@@ -1492,7 +1490,7 @@ public sealed partial class MainViewModel
     private void FinishImage(MediaItem item)
     {
         StopAfterImageTimer();
-        NoteAction($"Pasar de la imagen «{item.Name}» a lo que sigue");
+        NoteAction(string.Format(Textos.Medios_Accion_PasarImagen, item.Name));
         _patternOutput.Happens(ScreenEvent.MediaFollowed, () => FollowUp(item, isImage: true));
     }
 
@@ -1561,7 +1559,7 @@ public sealed partial class MainViewModel
             return false;
 
         ApplyBackground(next);
-        StatusText = $"\"{media.Name}\" terminó → {next.Name}.";
+        StatusText = string.Format(Textos.Medios_Termino, media.Name, next.Name);
         return true;
     }
 
@@ -1584,13 +1582,13 @@ public sealed partial class MainViewModel
         }
 
         _patternOutput.Happens(ScreenEvent.BackgroundTakenOff);
-        StatusText = "Fondo quitado; la letra sigue en pantalla.";
+        StatusText = Textos.Medios_FondoQuitado;
     }
 
     /// <summary>The background goes, and the output stays as it was: on or off.</summary>
     private void TakeBackgroundOff()
     {
-        NoteAction("Sacar el fondo");
+        NoteAction(Textos.Medios_Accion_SacarFondo);
         StopAfterImageTimer();
         _mediaUnderQuickText = null;
         _presentation.SetBackground(null);
@@ -1616,7 +1614,7 @@ public sealed partial class MainViewModel
         _dispatcher.Post(() =>
         {
             if (media is { Type: MediaType.YouTube }
-                && Notice.Confirm(YouTubePlayerError.Explain(code), "Descargar ahora", "Ahora no",
+                && Notice.Confirm(YouTubePlayerError.Explain(code), Textos.Medios_DescargarAhora, Textos.Actualizar_AhoraNo,
                     YouTubePlayerError.Title(code)))
             {
                 DownloadYouTubeCommand.Execute(media);
