@@ -4643,7 +4643,7 @@ In “Bibles → How to prepare a Bible for importing…” there's an example o
     <value>“{0}” exported. Use the 📥 button to bring it back.</value>
   </data>
   <data name="FondoBiblia.SinFondo" xml:space="preserve">
-    <value>🖼 Bible: no background of its own</value>
+    <value>🖼 Bible: no background</value>
   </data>
   <data name="FondoBiblia.Etiqueta" xml:space="preserve">
     <value>🖼 Bible: {0}</value>
@@ -5486,7 +5486,7 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>“{0}” as the background, with {1:0}% blur.</value>
   </data>
   <data name="FondoCancion.SinFondo" xml:space="preserve">
-    <value>🖼 No background of its own</value>
+    <value>🖼 No own background</value>
   </data>
   <data name="FondoCancion.Etiqueta" xml:space="preserve">
     <value>🖼 Background: {0}</value>

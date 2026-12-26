@@ -4643,7 +4643,7 @@ In «Bibbie → Come preparare una Bibbia per l'importazione…» c'è un esempi
     <value>«{0}» esportata. Si reimporta con il pulsante 📥.</value>
   </data>
   <data name="FondoBiblia.SinFondo" xml:space="preserve">
-    <value>🖼 Bibbia: nessuno sfondo proprio</value>
+    <value>🖼 Bibbia: senza sfondo</value>
   </data>
   <data name="FondoBiblia.Etiqueta" xml:space="preserve">
     <value>🖼 Bibbia: {0}</value>
