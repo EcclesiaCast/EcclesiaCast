@@ -5793,4 +5793,269 @@ Per chiuderlo, fai doppio clic sopra.</value>
   <data name="SeguirCancion.HayQueBajar" xml:space="preserve">
     <value>Bisogna scaricare il riconoscimento vocale una sola volta ({0}). Resta su questo PC; quello che ascolta non esce da qui.</value>
   </data>
+  <data name="Web.Panel.AbiertoSigue" xml:space="preserve">
+    <value>Pannello web aperto: la pagina resta in diretta sullo schermo.</value>
+  </data>
+  <data name="Web.Panel.Ayuda" xml:space="preserve">
+    <value>Pannello web: scrivi un indirizzo o quello che vuoi cercare. Si proietta con 📷 o con 🔴 In diretta.</value>
+  </data>
+  <data name="Web.Panel.CerradoSigue" xml:space="preserve">
+    <value>Pannello web chiuso: la pagina resta in diretta sullo schermo.</value>
+  </data>
+  <data name="Web.Panel.Cerrado" xml:space="preserve">
+    <value>Pannello web chiuso.</value>
+  </data>
+  <data name="Web.WebView2.Explicacion" xml:space="preserve">
+    <value>È Microsoft Edge WebView2, che EcclesiaCast usa per YouTube e le pagine web.
+
+Si scarica gratis dal sito di Microsoft; su Windows 11 di solito è già installato.</value>
+  </data>
+  <data name="Web.WebView2.Titulo" xml:space="preserve">
+    <value>Manca il runtime di WebView2</value>
+  </data>
+  <data name="Web.Accion.Abrir" xml:space="preserve">
+    <value>Apri la pagina «{0}» nel pannello web</value>
+  </data>
+  <data name="Web.Abierta" xml:space="preserve">
+    <value>«{0}» aperta nel pannello web. Si proietta con 📷 o con 🔴 In diretta.</value>
+  </data>
+  <data name="Web.Foto.SinPagina" xml:space="preserve">
+    <value>Apri una pagina per fotografarla.</value>
+  </data>
+  <data name="Web.Foto.Accion" xml:space="preserve">
+    <value>Fai una foto della pagina «{0}»</value>
+  </data>
+  <data name="Web.Foto.Fallo" xml:space="preserve">
+    <value>Impossibile fare la foto della pagina.</value>
+  </data>
+  <data name="Web.Foto.Titulo" xml:space="preserve">
+    <value>🌐 {0} (foto)</value>
+  </data>
+  <data name="Web.Foto.EnPantalla" xml:space="preserve">
+    <value>Foto di «{0}» sullo schermo. Continua a navigare: lo schermo non cambia fino alla prossima foto.</value>
+  </data>
+  <data name="Web.EnVivo.Terminado" xml:space="preserve">
+    <value>La pagina non è più proiettata in diretta.</value>
+  </data>
+  <data name="Web.EnVivo.SinPagina" xml:space="preserve">
+    <value>Apri una pagina per proiettarla in diretta.</value>
+  </data>
+  <data name="Web.EnVivo.Accion" xml:space="preserve">
+    <value>Proietta in diretta la pagina «{0}»</value>
+  </data>
+  <data name="Web.EnVivo.Titulo" xml:space="preserve">
+    <value>🌐 {0} (in diretta)</value>
+  </data>
+  <data name="Web.EnVivo.Estado" xml:space="preserve">
+    <value>«{0}» in diretta: lo schermo segue ciò che fai sulla pagina.</value>
+  </data>
+  <data name="Web.Guardar.SinPagina" xml:space="preserve">
+    <value>Apri una pagina per salvarla nei media.</value>
+  </data>
+  <data name="Web.Guardar.FotoAccion" xml:space="preserve">
+    <value>Salva la foto di «{0}» nei media</value>
+  </data>
+  <data name="Web.Guardar.FotoGuardada" xml:space="preserve">
+    <value>Foto di «{0}» salvata in «{1}» come immagine.</value>
+  </data>
+  <data name="Web.Guardar.YaEsta" xml:space="preserve">
+    <value>Quella pagina è già in «{0}».</value>
+  </data>
+  <data name="Web.Guardar.Accion" xml:space="preserve">
+    <value>Salva la pagina «{0}» nei media</value>
+  </data>
+  <data name="Web.Guardar.Guardada" xml:space="preserve">
+    <value>Pagina «{0}» salvata in «{1}». Un clic sulla scheda la apre nel pannello web.</value>
+  </data>
+  <data name="Web.Tarjeta.Titulo" xml:space="preserve">
+    <value>Cambia nome</value>
+  </data>
+  <data name="Web.Tarjeta.Pregunta" xml:space="preserve">
+    <value>Nome della scheda:</value>
+  </data>
+  <data name="Web.Tarjeta.Accion" xml:space="preserve">
+    <value>Cambia il nome di «{0}» in «{1}»</value>
+  </data>
+  <data name="Web.Tarjeta.Renombrada" xml:space="preserve">
+    <value>Ora si chiama «{0}».</value>
+  </data>
+  <data name="Web.Imagenes.Accion.Abrir" xml:space="preserve">
+    <value>Apri la ricerca di immagini</value>
+  </data>
+  <data name="Web.Imagenes.Ayuda" xml:space="preserve">
+    <value>Google Immagini nel pannello web. Clicca un'immagine per vederla grande e, su quella grande, clic destro → «Aggiungi ai media» (va in «{0}»).</value>
+  </data>
+  <data name="Web.Imagenes.SinTexto" xml:space="preserve">
+    <value>Scrivi quale immagine cerchi (per esempio: croce, colomba, fuoco).</value>
+  </data>
+  <data name="Web.Imagenes.Buscando" xml:space="preserve">
+    <value>Ricerca di «{0}» su Google Immagini. Clicca un'immagine per vederla grande e, su quella grande, clic destro → «Aggiungi ai media» (va in «{1}»).</value>
+  </data>
+  <data name="Web.Imagenes.NoEncontre" xml:space="preserve">
+    <value>Non ho trovato un'immagine da aggiungere. Clicca un'immagine di Google per aprirla grande a destra e riprova (clic destro sopra o «➕ Aggiungi quella aperta»).</value>
+  </data>
+  <data name="Web.Imagenes.EsMiniatura" xml:space="preserve">
+    <value>Quella è la miniatura di Google e si vedrebbe sfocata. Clicca l'immagine per vederla grande a destra e prova col clic destro su quella grande.</value>
+  </data>
+  <data name="Web.Imagenes.Bajando" xml:space="preserve">
+    <value>Download dell'immagine…</value>
+  </data>
+  <data name="Web.Imagenes.NoSeBajo" xml:space="preserve">
+    <value>Impossibile scaricare l'immagine: il sito non l'ha permesso. Prova con un'altra.</value>
+  </data>
+  <data name="Web.Imagenes.NoEsImagen" xml:space="preserve">
+    <value>Quella non è un'immagine che si possa aggiungere. Clicca l'immagine per vederla grande e prova su quella grande.</value>
+  </data>
+  <data name="Web.Imagenes.AgregarAccion" xml:space="preserve">
+    <value>Aggiungi l'immagine «{0}» di Google ai media</value>
+  </data>
+  <data name="Web.Imagenes.Chica" xml:space="preserve">
+    <value>Immagine «{0}» aggiunta a «{1}», ma è piccola ({2}×{3}): su uno schermo grande si vedrà sgranata. Se puoi, scegline una più grande.</value>
+  </data>
+  <data name="Web.Imagenes.SinConexion" xml:space="preserve">
+    <value>Impossibile scaricare l'immagine. Controlla la connessione a internet e riprova.</value>
+  </data>
+  <data name="Web.Imagenes.BuscarGif" xml:space="preserve">
+    <value>Cerca GIF di «{0}»</value>
+  </data>
+  <data name="Web.Imagenes.BuscarImagenes" xml:space="preserve">
+    <value>Cerca immagini di «{0}»</value>
+  </data>
+  <data name="Ventana.FaltaWindows" xml:space="preserve">
+    <value>Serve Windows 10 versione 1903 (di maggio 2019) o più recente. Se il tuo Windows è più recente e vedi questo messaggio, aggiorna i driver video.</value>
+  </data>
+  <data name="Ventana.NoPermiteTitulo" xml:space="preserve">
+    <value>Questa versione di Windows non permette di proiettare un'altra finestra</value>
+  </data>
+  <data name="Ventana.NoPermite" xml:space="preserve">
+    <value>Questa versione di Windows non permette di proiettare un'altra finestra.</value>
+  </data>
+  <data name="Ventana.YaEsta" xml:space="preserve">
+    <value>Quella finestra è già in «{0}».</value>
+  </data>
+  <data name="Ventana.Accion.Guardar" xml:space="preserve">
+    <value>Salva la finestra «{0}» nei media</value>
+  </data>
+  <data name="Ventana.Guardada" xml:space="preserve">
+    <value>Finestra «{0}» salvata in «{1}». Un clic sulla scheda la proietta, se il programma è aperto.</value>
+  </data>
+  <data name="Ventana.NoEncontrada" xml:space="preserve">
+    <value>Non trovo la finestra «{0}»: apri il programma e clicca di nuovo la scheda.</value>
+  </data>
+  <data name="Ventana.Accion.ProyectarGuardada" xml:space="preserve">
+    <value>Proietta in diretta la finestra salvata «{0}»</value>
+  </data>
+  <data name="Ventana.NoSePudo" xml:space="preserve">
+    <value>Impossibile proiettare quella finestra.</value>
+  </data>
+  <data name="Ventana.EnVivoTitulo" xml:space="preserve">
+    <value>🖥 {0} (in diretta)</value>
+  </data>
+  <data name="Ventana.EnVivoEstado" xml:space="preserve">
+    <value>«{0}» in diretta: lo schermo mostra quella finestra.</value>
+  </data>
+  <data name="Ventana.Accion.Proyectar" xml:space="preserve">
+    <value>Proietta in diretta la finestra «{0}»</value>
+  </data>
+  <data name="Ventana.Accion.Selector" xml:space="preserve">
+    <value>Proietta in diretta ciò che si sceglie nel selettore di Windows</value>
+  </data>
+  <data name="Ventana.EnVivoSacar" xml:space="preserve">
+    <value>«{0}» in diretta: lo schermo mostra quella finestra. Per smettere di proiettarla, togli lo sfondo (F4) o mettine un altro.</value>
+  </data>
+  <data name="Ventana.LaVentana" xml:space="preserve">
+    <value>la finestra</value>
+  </data>
+  <data name="Ventana.SeCerro" xml:space="preserve">
+    <value>«{0}» è stata chiusa: non viene più proiettata.</value>
+  </data>
+  <data name="Ventana.LaVentanaMayuscula" xml:space="preserve">
+    <value>La finestra</value>
+  </data>
+  <data name="Ventana.Minimizada" xml:space="preserve">
+    <value>«{0}» è ridotta a icona: sullo schermo resta l'ultimo fotogramma. Ripristinala perché resti in diretta.</value>
+  </data>
+  <data name="Ventana.Volvio" xml:space="preserve">
+    <value>«{0}» è tornata: resta in diretta.</value>
+  </data>
+  <data name="YouTube.WebView2.Explicacion" xml:space="preserve">
+    <value>È Microsoft Edge WebView2, che EcclesiaCast usa per YouTube.
+
+Si scarica gratis dal sito di Microsoft; su Windows 11 di solito è già installato.</value>
+  </data>
+  <data name="YouTube.PegaLink" xml:space="preserve">
+    <value>Incolla il link del video:</value>
+  </data>
+  <data name="YouTube.LinkInvalido" xml:space="preserve">
+    <value>Quel link non sembra un video di YouTube.</value>
+  </data>
+  <data name="YouTube.YaEstaban" xml:space="preserve">
+    <value>Quei video erano già nella libreria.</value>
+  </data>
+  <data name="YouTube.ComoUsar.Uno" xml:space="preserve">
+    <value>Come vuoi usare questo video?</value>
+  </data>
+  <data name="YouTube.ComoUsar.Varios" xml:space="preserve">
+    <value>Come vuoi usare questi {0} video?</value>
+  </data>
+  <data name="YouTube.PorInternet" xml:space="preserve">
+    <value>🌐  Riproduci da internet</value>
+  </data>
+  <data name="YouTube.Descargar" xml:space="preserve">
+    <value>💾  Scarica per usarlo senza internet</value>
+  </data>
+  <data name="YouTube.Bajados" xml:space="preserve">
+    <value>Scaricati {0} di {1}. Gli altri sono rimasti in «{2}» da riprodurre da internet.</value>
+  </data>
+  <data name="YouTube.ElegiVideo" xml:space="preserve">
+    <value>Scegli un video di YouTube da scaricare.</value>
+  </data>
+  <data name="YouTube.NoSeCompleto" xml:space="preserve">
+    <value>Il download non è stato completato.</value>
+  </data>
+  <data name="YouTube.Descargado" xml:space="preserve">
+    <value>«{0}» scaricato e aggiunto a «{1}».</value>
+  </data>
+  <data name="Medios.Actualizado" xml:space="preserve">
+    <value>«{0}» aggiornato.</value>
+  </data>
+  <data name="Medios.Documento.ElegiOriginal" xml:space="preserve">
+    <value>Scegli il documento originale di «{0}»</value>
+  </data>
+  <data name="Medios.Documento.ReimportarAccion" xml:space="preserve">
+    <value>Reimporta in alta qualità «{0}»</value>
+  </data>
+  <data name="Medios.Documento.Redibujando" xml:space="preserve">
+    <value>Ridisegno delle pagine del documento… può richiedere un po'.</value>
+  </data>
+  <data name="Medios.Documento.Redibujadas" xml:space="preserve">
+    <value>{0} pagine ridisegnate in alta qualità.</value>
+  </data>
+  <data name="Medios.Quitar.Titulo" xml:space="preserve">
+    <value>Rimuovi dalla libreria</value>
+  </data>
+  <data name="Medios.Quitar.Pregunta" xml:space="preserve">
+    <value>Verrà rimosso {0} dalla libreria. I file del tuo computer non vengono cancellati (solo le pagine di un PDF o di una presentazione che il programma ha disegnato).</value>
+  </data>
+  <data name="Medios.Quitar.Boton" xml:space="preserve">
+    <value>Rimuovi</value>
+  </data>
+  <data name="Medios.Quitar.AccionUno" xml:space="preserve">
+    <value>Rimuovi il media «{0}»</value>
+  </data>
+  <data name="Medios.Quitar.AccionVarios" xml:space="preserve">
+    <value>Rimuovi {0} media</value>
+  </data>
+  <data name="Medios.Quitar.Hecho" xml:space="preserve">
+    <value>«{0}» rimosso dalla libreria.</value>
+  </data>
+  <data name="Medios.Quitar.HechoVarios" xml:space="preserve">
+    <value>{0} media rimossi dalla libreria.</value>
+  </data>
+  <data name="YouTube.Agregados.Navegador" xml:space="preserve">
+    <value>{0} video di YouTube aggiunti dal browser, da riprodurre da internet. Tra un momento prendono il titolo del video.</value>
+  </data>
+  <data name="YouTube.Agregados.Link" xml:space="preserve">
+    <value>{0} video di YouTube aggiunti tramite link, da riprodurre da internet. Tra un momento prendono il titolo del video.</value>
+  </data>
 </root>

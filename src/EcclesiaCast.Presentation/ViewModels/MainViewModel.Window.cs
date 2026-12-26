@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Capture;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -56,10 +57,9 @@ public sealed partial class MainViewModel
         if (!capture.IsSupported)
         {
             Notice.Show(
-                "Hace falta Windows 10 versión 1903 (de mayo de 2019) o más nueva. " +
-                "Si tu Windows es más nuevo y ves este mensaje, actualizá los controladores de video.",
-                "Esta versión de Windows no permite proyectar otra ventana");
-            StatusText = "Esta versión de Windows no permite proyectar otra ventana.";
+                Textos.Ventana_FaltaWindows,
+                Textos.Ventana_NoPermiteTitulo);
+            StatusText = Textos.Ventana_NoPermite;
             return;
         }
 
@@ -94,11 +94,11 @@ public sealed partial class MainViewModel
         if (_allMedia.Any(m => m.Type == MediaType.Window && m.Path == path
                                && string.Equals(m.Category, tab, StringComparison.OrdinalIgnoreCase)))
         {
-            StatusText = $"Esa ventana ya está en «{tab}».";
+            StatusText = string.Format(Textos.Ventana_YaEsta, tab);
             return;
         }
 
-        NoteAction($"Guardar la ventana «{window.Title}» en los medios");
+        NoteAction(string.Format(Textos.Ventana_Accion_Guardar, window.Title));
         _media.Add(new MediaItem
         {
             Name = window.Title,
@@ -110,7 +110,7 @@ public sealed partial class MainViewModel
             EndBehavior = VideoEndBehavior.Stop,
         });
         LoadMedia();
-        StatusText = $"Ventana «{window.Title}» guardada en «{tab}». Un clic en la tarjeta la proyecta, si el programa está abierto.";
+        StatusText = string.Format(Textos.Ventana_Guardada, window.Title, tab);
     }
 
     /// <summary>
@@ -121,23 +121,23 @@ public sealed partial class MainViewModel
     {
         if (!WindowCaptureService.IsSupported)
         {
-            StatusText = "Esta versión de Windows no permite proyectar otra ventana.";
+            StatusText = Textos.Ventana_NoPermite;
             return;
         }
 
         if (!WindowTarget.TryParse(saved.Path, out var target)
             || WindowTarget.Best(WindowCaptureService.ListWindows(), target) is not { } window)
         {
-            StatusText = $"No encuentro la ventana «{saved.Name}»: abrí el programa y tocá la tarjeta de nuevo.";
+            StatusText = string.Format(Textos.Ventana_NoEncontrada, saved.Name);
             return;
         }
 
         HookWindowEvents();
-        NoteAction($"Proyectar en vivo la ventana guardada «{saved.Name}»");
+        NoteAction(string.Format(Textos.Ventana_Accion_ProyectarGuardada, saved.Name));
         if (!WindowCaptureService.Start(window, _settings.Get(WindowCursorKey) == "1", out var error))
         {
             DropDeadWindowCapture();
-            StatusText = error ?? "No se pudo proyectar esa ventana.";
+            StatusText = error ?? Textos.Ventana_NoSePudo;
             return;
         }
 
@@ -146,8 +146,8 @@ public sealed partial class MainViewModel
         var live = saved.Clone();
         live.Id = WindowLiveId;
         ApplyBackgroundCore(live);
-        LiveTitle = $"🖥 {window.Title} (en vivo)";
-        StatusText = $"«{window.Title}» en vivo: la pantalla muestra esa ventana.";
+        LiveTitle = string.Format(Textos.Ventana_EnVivoTitulo, window.Title);
+        StatusText = string.Format(Textos.Ventana_EnVivoEstado, window.Title);
     }
 
     /// <summary>
@@ -174,11 +174,11 @@ public sealed partial class MainViewModel
         string path;
         if (pick.Window is { } window)
         {
-            NoteAction($"Proyectar en vivo la ventana «{window.Title}»");
+            NoteAction(string.Format(Textos.Ventana_Accion_Proyectar, window.Title));
             if (!capture.Start(window, pick.ShowCursor, out var error))
             {
                 DropDeadWindowCapture();
-                StatusText = error ?? "No se pudo proyectar esa ventana.";
+                StatusText = error ?? Textos.Ventana_NoSePudo;
                 return;
             }
 
@@ -187,7 +187,7 @@ public sealed partial class MainViewModel
         }
         else
         {
-            NoteAction("Proyectar en vivo lo que se elija en el selector de Windows");
+            NoteAction(Textos.Ventana_Accion_Selector);
             var (name, error) = await capture.StartFromPickerAsync(pick.ShowCursor);
             if (name is null)
             {
@@ -219,8 +219,8 @@ public sealed partial class MainViewModel
             Behavior = MediaBehavior.Foreground,
             EndBehavior = VideoEndBehavior.Stop,
         });
-        LiveTitle = $"🖥 {title} (en vivo)";
-        StatusText = $"«{title}» en vivo: la pantalla muestra esa ventana. Para dejar de proyectarla, sacá el fondo (F4) o poné otro.";
+        LiveTitle = string.Format(Textos.Ventana_EnVivoTitulo, title);
+        StatusText = string.Format(Textos.Ventana_EnVivoSacar, title);
     }
 
     private void HookWindowEvents()
@@ -237,10 +237,10 @@ public sealed partial class MainViewModel
             if (!IsWindowLive)
                 return;
 
-            var name = _presentation.Background?.Name ?? "la ventana";
+            var name = _presentation.Background?.Name ?? Textos.Ventana_LaVentana;
             // Not F4: with the output off, nobody asked to turn it on.
             TakeBackgroundOff();
-            StatusText = $"Se cerró «{name}»: se dejó de proyectar.";
+            StatusText = string.Format(Textos.Ventana_SeCerro, name);
         };
 
         // A minimized window stops sending pictures: the last one stays.
@@ -249,10 +249,10 @@ public sealed partial class MainViewModel
             if (!IsWindowLive)
                 return;
 
-            var name = _presentation.Background?.Name ?? "La ventana";
+            var name = _presentation.Background?.Name ?? Textos.Ventana_LaVentanaMayuscula;
             StatusText = capture.IsMinimized
-                ? $"«{name}» está minimizada: en la pantalla queda el último cuadro. Restaurala para que siga en vivo."
-                : $"«{name}» volvió: sigue en vivo.";
+                ? string.Format(Textos.Ventana_Minimizada, name)
+                : string.Format(Textos.Ventana_Volvio, name);
         };
     }
 }

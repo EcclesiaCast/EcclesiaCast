@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Web;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -134,8 +135,8 @@ public sealed partial class MainViewModel
 
         IsWebPanelOpen = true;
         StatusText = IsWebLive
-            ? "Panel web abierto: la página sigue en vivo en la pantalla."
-            : "Panel web: escribí una dirección o lo que quieras buscar. Se proyecta con 📷 o con 🔴 En vivo.";
+            ? Textos.Web_Panel_AbiertoSigue
+            : Textos.Web_Panel_Ayuda;
     }
 
     /// <summary>«✕ Cerrar»: back to the slides. A page that is live keeps being projected.</summary>
@@ -144,8 +145,8 @@ public sealed partial class MainViewModel
     {
         IsWebPanelOpen = false;
         StatusText = IsWebLive
-            ? "Panel web cerrado: la página sigue en vivo en la pantalla."
-            : "Panel web cerrado.";
+            ? Textos.Web_Panel_CerradoSigue
+            : Textos.Web_Panel_Cerrado;
     }
 
     private bool EnsureWebRuntime()
@@ -154,9 +155,8 @@ public sealed partial class MainViewModel
             return true;
 
         Notice.Show(
-            "Es el Microsoft Edge WebView2, que EcclesiaCast usa para YouTube y las páginas web.\n\n" +
-            "Se descarga gratis desde el sitio de Microsoft; en Windows 11 suele venir instalado.",
-            "Falta el runtime de WebView2");
+            Textos.Web_WebView2_Explicacion,
+            Textos.Web_WebView2_Titulo);
         return false;
     }
 
@@ -166,10 +166,10 @@ public sealed partial class MainViewModel
         if (!EnsureWebRuntime() || WebHost is null)
             return;
 
-        NoteAction($"Abrir la página «{name}» en el panel web");
+        NoteAction(string.Format(Textos.Web_Accion_Abrir, name));
         IsWebPanelOpen = true;
         WebHost.Open(address);
-        StatusText = $"«{name}» abierta en el panel web. Se proyecta con 📷 o con 🔴 En vivo.";
+        StatusText = string.Format(Textos.Web_Abierta, name);
     }
 
     // ── Modo foto ────────────────────────────────────────────────
@@ -185,18 +185,18 @@ public sealed partial class MainViewModel
     {
         if (WebHost is not { IsReady: true, CurrentAddress: { } address } host)
         {
-            StatusText = "Abrí una página para sacarle una foto.";
+            StatusText = Textos.Web_Foto_SinPagina;
             return;
         }
 
         var name = host.CurrentTitle ?? AddressInput.DisplayName(address);
-        NoteAction($"Sacar una foto de la página «{name}»");
+        NoteAction(string.Format(Textos.Web_Foto_Accion, name));
 
         var folder = WebCapturesFolder;
         var path = Path.Combine(folder, WebCaptures.UniqueFileName(DateTime.Now, file => File.Exists(Path.Combine(folder, file))));
         if (!await host.CaptureAsync(path))
         {
-            StatusText = "No se pudo sacar la foto de la página.";
+            StatusText = Textos.Web_Foto_Fallo;
             return;
         }
 
@@ -215,8 +215,8 @@ public sealed partial class MainViewModel
             Behavior = MediaBehavior.Foreground,
             EndBehavior = VideoEndBehavior.Stop,
         });
-        LiveTitle = $"🌐 {name} (foto)";
-        StatusText = $"Foto de «{name}» en pantalla. Seguí navegando: la pantalla no cambia hasta la próxima foto.";
+        LiveTitle = string.Format(Textos.Web_Foto_Titulo, name);
+        StatusText = string.Format(Textos.Web_Foto_EnPantalla, name);
     }
 
     // ── Modo en vivo ─────────────────────────────────────────────
@@ -232,13 +232,13 @@ public sealed partial class MainViewModel
                 ClearBackground();
             else
                 TakeBackgroundOff();
-            StatusText = "La página dejó de proyectarse en vivo.";
+            StatusText = Textos.Web_EnVivo_Terminado;
             return;
         }
 
         if (WebHost is not { CurrentAddress: { } address } host)
         {
-            StatusText = "Abrí una página para proyectarla en vivo.";
+            StatusText = Textos.Web_EnVivo_SinPagina;
             return;
         }
 
@@ -252,7 +252,7 @@ public sealed partial class MainViewModel
     /// </summary>
     private void StartWebLive(string address, string name)
     {
-        NoteAction($"Proyectar en vivo la página «{name}»");
+        NoteAction(string.Format(Textos.Web_EnVivo_Accion, name));
         ApplyBackgroundCore(new MediaItem
         {
             Id = WebLiveId,
@@ -263,8 +263,8 @@ public sealed partial class MainViewModel
             Behavior = MediaBehavior.Foreground,
             EndBehavior = VideoEndBehavior.Stop,
         });
-        LiveTitle = $"🌐 {name} (en vivo)";
-        StatusText = $"«{name}» en vivo: la pantalla sigue lo que hacés en la página.";
+        LiveTitle = string.Format(Textos.Web_EnVivo_Titulo, name);
+        StatusText = string.Format(Textos.Web_EnVivo_Estado, name);
     }
 
     // ── Guardar en los medios ────────────────────────────────────
@@ -279,7 +279,7 @@ public sealed partial class MainViewModel
     {
         if (WebHost is not { IsReady: true, CurrentAddress: { } address } host)
         {
-            StatusText = "Abrí una página para guardarla en los medios.";
+            StatusText = Textos.Web_Guardar_SinPagina;
             return;
         }
 
@@ -287,7 +287,7 @@ public sealed partial class MainViewModel
 
         if (_lastWebPhoto is { } photo && photo.Address == address && File.Exists(photo.Path))
         {
-            NoteAction($"Guardar la foto de «{photo.Name}» en los medios");
+            NoteAction(string.Format(Textos.Web_Guardar_FotoAccion, photo.Name));
             _media.Add(new MediaItem
             {
                 Name = photo.Name,
@@ -300,19 +300,19 @@ public sealed partial class MainViewModel
             });
             _lastWebPhoto = null;
             LoadMedia();
-            StatusText = $"Foto de «{photo.Name}» guardada en «{tab}» como imagen.";
+            StatusText = string.Format(Textos.Web_Guardar_FotoGuardada, photo.Name, tab);
             return;
         }
 
         if (_allMedia.Any(m => m.Type == MediaType.Web && m.Path == address
                                && string.Equals(m.Category, tab, StringComparison.OrdinalIgnoreCase)))
         {
-            StatusText = $"Esa página ya está en «{tab}».";
+            StatusText = string.Format(Textos.Web_Guardar_YaEsta, tab);
             return;
         }
 
         var name = host.CurrentTitle ?? AddressInput.DisplayName(address);
-        NoteAction($"Guardar la página «{name}» en los medios");
+        NoteAction(string.Format(Textos.Web_Guardar_Accion, name));
         var thumbnail = await MakeWebThumbnailAsync(host);
 
         _media.Add(new MediaItem
@@ -327,7 +327,7 @@ public sealed partial class MainViewModel
             EndBehavior = VideoEndBehavior.Stop,
         });
         LoadMedia();
-        StatusText = $"Página «{name}» guardada en «{tab}». Un clic en la tarjeta la abre en el panel web.";
+        StatusText = string.Format(Textos.Web_Guardar_Guardada, name, tab);
     }
 
     /// <summary>The card's picture: a photo of the page, made small like the other posters. Null if it could not be taken.</summary>
@@ -377,14 +377,14 @@ public sealed partial class MainViewModel
         if (item is null)
             return;
 
-        var typed = _textPrompt.Ask("Cambiar nombre", "Nombre de la tarjeta:", item.Name);
+        var typed = _textPrompt.Ask(Textos.Web_Tarjeta_Titulo, Textos.Web_Tarjeta_Pregunta, item.Name);
         if (string.IsNullOrWhiteSpace(typed) || typed.Trim() == item.Name)
             return;
 
-        NoteAction($"Cambiar el nombre de «{item.Name}» a «{typed.Trim()}»");
+        NoteAction(string.Format(Textos.Web_Tarjeta_Accion, item.Name, typed.Trim()));
         item.Name = typed.Trim();
         _media.Update(item);
         LoadMedia();
-        StatusText = $"Ahora se llama «{item.Name}».";
+        StatusText = string.Format(Textos.Web_Tarjeta_Renombrada, item.Name);
     }
 }
