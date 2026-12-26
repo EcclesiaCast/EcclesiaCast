@@ -51,10 +51,10 @@ public sealed class NamePlateDesignerViewModel
     public IReadOnlyList<string> FontNames { get; }
 
     /// <summary>The ways in, in the order of their box.</summary>
-    public static IReadOnlyList<string> EnterNames { get; } = [.. NamePlateMedia.Animations.Select(a => a.Label)];
+    public static IReadOnlyList<string> EnterNames { get; } = [.. NamePlateMedia.Animations.Select(a => CoreTexts.NamePlateEnterName(a.Animation))];
 
     /// <summary>The ways out, in the order of their box.</summary>
-    public static IReadOnlyList<string> ExitNames { get; } = [.. NamePlateMedia.Exits.Select(a => a.Label)];
+    public static IReadOnlyList<string> ExitNames { get; } = [.. NamePlateMedia.Exits.Select(a => CoreTexts.NamePlateExitName(a.Exit))];
 
     /// <summary>The designs, in the order of <see cref="NamePlateDesign"/>: the index is the value.</summary>
     public static IReadOnlyList<string> DesignNames { get; } =

@@ -7316,4 +7316,108 @@ The video can still be projected over the internet: it stays in the library and 
   <data name="Remoto.Salida.TituloPagina" xml:space="preserve">
     <value>EcclesiaCast — Stream output</value>
   </data>
+  <data name="Cuenta.AlTerminar.Video" xml:space="preserve">
+    <value>Play a video</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Fondo" xml:space="preserve">
+    <value>Set a background</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Anuncio" xml:space="preserve">
+    <value>Show an announcement</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Logo" xml:space="preserve">
+    <value>Show the logo</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Negro" xml:space="preserve">
+    <value>Go to black</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Nada" xml:space="preserve">
+    <value>Do nothing (the closing message stays)</value>
+  </data>
+  <data name="Escenario.Tipo.LetraEnVivo" xml:space="preserve">
+    <value>Live lyrics</value>
+  </data>
+  <data name="Escenario.Tipo.Proxima" xml:space="preserve">
+    <value>Next slide</value>
+  </data>
+  <data name="Escenario.Tipo.Hora" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Escenario.Tipo.Cronometro" xml:space="preserve">
+    <value>Stopwatch</value>
+  </data>
+  <data name="Escenario.Tipo.CuentaRegresiva" xml:space="preserve">
+    <value>Countdown (before starting)</value>
+  </data>
+  <data name="Escenario.Tipo.Temporizador" xml:space="preserve">
+    <value>Timer (time left in the section)</value>
+  </data>
+  <data name="Escenario.Tipo.Notas" xml:space="preserve">
+    <value>Notes for the preacher</value>
+  </data>
+  <data name="Escenario.Tipo.Nombre" xml:space="preserve">
+    <value>Name of what is live</value>
+  </data>
+  <data name="Escenario.Tipo.TextoFijo" xml:space="preserve">
+    <value>Fixed text</value>
+  </data>
+  <data name="Escenario.Tipo.Aviso" xml:space="preserve">
+    <value>Lower notice</value>
+  </data>
+  <data name="Escenario.Tipo.Espejo" xml:space="preserve">
+    <value>Same as the main screen</value>
+  </data>
+  <data name="Placas.Entrada.Deslizar" xml:space="preserve">
+    <value>Slide in from the side</value>
+  </data>
+  <data name="Placas.Entrada.Subir" xml:space="preserve">
+    <value>Rise from below</value>
+  </data>
+  <data name="Placas.Entrada.Persiana" xml:space="preserve">
+    <value>Wipe open</value>
+  </data>
+  <data name="Placas.Entrada.Aparecer" xml:space="preserve">
+    <value>Just appear</value>
+  </data>
+  <data name="Placas.Salida.Desvanecerse" xml:space="preserve">
+    <value>Fade out</value>
+  </data>
+  <data name="Placas.Salida.Costado" xml:space="preserve">
+    <value>Slide out to the side</value>
+  </data>
+  <data name="Placas.Salida.Bajar" xml:space="preserve">
+    <value>Drop</value>
+  </data>
+  <data name="Placas.Salida.Persiana" xml:space="preserve">
+    <value>Wipe closed</value>
+  </data>
+  <data name="YouTube.Reproductor.SoloDescargado" xml:space="preserve">
+    <value>This video can only be used downloaded</value>
+  </data>
+  <data name="YouTube.Reproductor.YaNoEsta" xml:space="preserve">
+    <value>The video is no longer on YouTube</value>
+  </data>
+  <data name="YouTube.Reproductor.NoSePudo" xml:space="preserve">
+    <value>YouTube couldn't play the video</value>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaBloqueado" xml:space="preserve">
+    <value>Its owner doesn't allow it to be shown inside other programs (usually because of copyright), so “from the internet” doesn't work.
+
+Download it and project the copy: right-click the video in Media → “Download for local use”.
+
+Meanwhile, the screen stayed black.</value>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaNoExiste" xml:space="preserve">
+    <value>It no longer exists, or its owner made it private.
+
+Meanwhile, the screen stayed black.</value>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaOtro" xml:space="preserve">
+    <value>YouTube rejected it (error {0}). Try downloading it: right-click the video in Media → “Download for local use”.
+
+Meanwhile, the screen stayed black.</value>
+  </data>
+  <data name="Medios.Liviana.Video" xml:space="preserve">
+    <value>{0}×{1}, {2:0} frames per second</value>
+  </data>
 </root>

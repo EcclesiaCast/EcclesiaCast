@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using System.Globalization;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -307,7 +308,7 @@ public sealed partial class MainViewModel
         }
 
         Log.Information("La cuenta regresiva llegó a cero: {Action}", action);
-        StatusText = string.Format(Textos.Cuenta_EnCero, CountdownEnd.Name(action).ToLowerInvariant());
+        StatusText = string.Format(Textos.Cuenta_EnCero, CoreTexts.CountdownEndName(action).ToLowerInvariant());
         return true;
     }
 

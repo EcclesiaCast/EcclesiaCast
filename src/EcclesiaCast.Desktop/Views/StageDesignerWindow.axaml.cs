@@ -34,7 +34,7 @@ public sealed partial class StageDesignerWindow : Window
     private readonly StageDesignerViewModel _vm;
     private readonly Dictionary<StageBox, StageBoxView> _views = [];
     private readonly List<StageKindChoice> _kinds =
-        [.. StageDesignerViewModel.Kinds.Select(k => new StageKindChoice(k, StageBox.KindName(k)))];
+        [.. StageDesignerViewModel.Kinds.Select(k => new StageKindChoice(k, CoreTexts.StageBoxKindName(k)))];
 
     /// <summary>The lines of the fill box, made once so the box finds its choice by identity.</summary>
     private readonly IReadOnlyList<StageFillChoice> _fills = StageDesignerViewModel.FillChoices;

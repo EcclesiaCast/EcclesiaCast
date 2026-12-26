@@ -7316,4 +7316,108 @@ Il video si può comunque proiettare via internet: resta nella libreria e si rip
   <data name="Remoto.Salida.TituloPagina" xml:space="preserve">
     <value>EcclesiaCast — Uscita per la diretta</value>
   </data>
+  <data name="Cuenta.AlTerminar.Video" xml:space="preserve">
+    <value>Metti un video</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Fondo" xml:space="preserve">
+    <value>Metti uno sfondo</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Anuncio" xml:space="preserve">
+    <value>Metti un annuncio</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Logo" xml:space="preserve">
+    <value>Metti il logo</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Negro" xml:space="preserve">
+    <value>Vai al nero</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Nada" xml:space="preserve">
+    <value>Non fare niente (resta il messaggio finale)</value>
+  </data>
+  <data name="Escenario.Tipo.LetraEnVivo" xml:space="preserve">
+    <value>Testo in diretta</value>
+  </data>
+  <data name="Escenario.Tipo.Proxima" xml:space="preserve">
+    <value>Prossima diapositiva</value>
+  </data>
+  <data name="Escenario.Tipo.Hora" xml:space="preserve">
+    <value>Ora</value>
+  </data>
+  <data name="Escenario.Tipo.Cronometro" xml:space="preserve">
+    <value>Cronometro</value>
+  </data>
+  <data name="Escenario.Tipo.CuentaRegresiva" xml:space="preserve">
+    <value>Conto alla rovescia (prima di iniziare)</value>
+  </data>
+  <data name="Escenario.Tipo.Temporizador" xml:space="preserve">
+    <value>Timer (tempo rimasto della sezione)</value>
+  </data>
+  <data name="Escenario.Tipo.Notas" xml:space="preserve">
+    <value>Note per il predicatore</value>
+  </data>
+  <data name="Escenario.Tipo.Nombre" xml:space="preserve">
+    <value>Nome di ciò che è in diretta</value>
+  </data>
+  <data name="Escenario.Tipo.TextoFijo" xml:space="preserve">
+    <value>Testo fisso</value>
+  </data>
+  <data name="Escenario.Tipo.Aviso" xml:space="preserve">
+    <value>Avviso in basso</value>
+  </data>
+  <data name="Escenario.Tipo.Espejo" xml:space="preserve">
+    <value>Uguale allo schermo principale</value>
+  </data>
+  <data name="Placas.Entrada.Deslizar" xml:space="preserve">
+    <value>Scorre dal lato</value>
+  </data>
+  <data name="Placas.Entrada.Subir" xml:space="preserve">
+    <value>Sale dal basso</value>
+  </data>
+  <data name="Placas.Entrada.Persiana" xml:space="preserve">
+    <value>Si apre a tendina</value>
+  </data>
+  <data name="Placas.Entrada.Aparecer" xml:space="preserve">
+    <value>Solo comparire</value>
+  </data>
+  <data name="Placas.Salida.Desvanecerse" xml:space="preserve">
+    <value>Dissolvenza</value>
+  </data>
+  <data name="Placas.Salida.Costado" xml:space="preserve">
+    <value>Esce di lato</value>
+  </data>
+  <data name="Placas.Salida.Bajar" xml:space="preserve">
+    <value>Scende</value>
+  </data>
+  <data name="Placas.Salida.Persiana" xml:space="preserve">
+    <value>Si chiude a tendina</value>
+  </data>
+  <data name="YouTube.Reproductor.SoloDescargado" xml:space="preserve">
+    <value>Questo video si può usare solo scaricato</value>
+  </data>
+  <data name="YouTube.Reproductor.YaNoEsta" xml:space="preserve">
+    <value>Il video non è più su YouTube</value>
+  </data>
+  <data name="YouTube.Reproductor.NoSePudo" xml:space="preserve">
+    <value>YouTube non è riuscito a riprodurre il video</value>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaBloqueado" xml:space="preserve">
+    <value>Il proprietario non permette di vederlo dentro altri programmi (di solito per il diritto d'autore), quindi «da internet» non funziona.
+
+Scaricalo e proietta la copia: clic destro sul video in Media → «Scarica per uso locale».
+
+Nel frattempo, lo schermo è rimasto nero.</value>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaNoExiste" xml:space="preserve">
+    <value>Non esiste più, oppure il proprietario l'ha reso privato.
+
+Nel frattempo, lo schermo è rimasto nero.</value>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaOtro" xml:space="preserve">
+    <value>YouTube l'ha rifiutato (errore {0}). Prova a scaricarlo: clic destro sul video in Media → «Scarica per uso locale».
+
+Nel frattempo, lo schermo è rimasto nero.</value>
+  </data>
+  <data name="Medios.Liviana.Video" xml:space="preserve">
+    <value>{0}×{1}, {2:0} fotogrammi al secondo</value>
+  </data>
 </root>

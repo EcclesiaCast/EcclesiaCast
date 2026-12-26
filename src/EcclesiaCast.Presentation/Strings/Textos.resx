@@ -9041,4 +9041,140 @@ El video se puede proyectar por internet igual: queda en la biblioteca y se repr
     <value>EcclesiaCast — Salida para transmisión</value>
     <comment>Título de la pestaña de la salida para transmisión.</comment>
   </data>
+  <data name="Cuenta.AlTerminar.Video" xml:space="preserve">
+    <value>Poner un video</value>
+    <comment>Cuenta regresiva: qué hacer al llegar a cero.</comment>
+  </data>
+  <data name="Cuenta.AlTerminar.Fondo" xml:space="preserve">
+    <value>Poner un fondo</value>
+    <comment>Cuenta regresiva: qué hacer al llegar a cero.</comment>
+  </data>
+  <data name="Cuenta.AlTerminar.Anuncio" xml:space="preserve">
+    <value>Poner un anuncio</value>
+    <comment>Cuenta regresiva: qué hacer al llegar a cero.</comment>
+  </data>
+  <data name="Cuenta.AlTerminar.Logo" xml:space="preserve">
+    <value>Poner el logo</value>
+    <comment>Cuenta regresiva: qué hacer al llegar a cero.</comment>
+  </data>
+  <data name="Cuenta.AlTerminar.Negro" xml:space="preserve">
+    <value>Ir a negro</value>
+    <comment>Cuenta regresiva: qué hacer al llegar a cero.</comment>
+  </data>
+  <data name="Cuenta.AlTerminar.Nada" xml:space="preserve">
+    <value>No hacer nada (queda el mensaje de cierre)</value>
+    <comment>Cuenta regresiva: qué hacer al llegar a cero.</comment>
+  </data>
+  <data name="Escenario.Tipo.LetraEnVivo" xml:space="preserve">
+    <value>Letra en vivo</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Escenario.Tipo.Proxima" xml:space="preserve">
+    <value>Próxima diapositiva</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Escenario.Tipo.Hora" xml:space="preserve">
+    <value>Hora</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Escenario.Tipo.Cronometro" xml:space="preserve">
+    <value>Cronómetro</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Escenario.Tipo.CuentaRegresiva" xml:space="preserve">
+    <value>Cuenta regresiva (antes de empezar)</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Escenario.Tipo.Temporizador" xml:space="preserve">
+    <value>Temporizador (lo que queda de la sección)</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Escenario.Tipo.Notas" xml:space="preserve">
+    <value>Notas para el predicador</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Escenario.Tipo.Nombre" xml:space="preserve">
+    <value>Nombre de lo que está en vivo</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Escenario.Tipo.TextoFijo" xml:space="preserve">
+    <value>Texto fijo</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Escenario.Tipo.Aviso" xml:space="preserve">
+    <value>Aviso al pie</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Escenario.Tipo.Espejo" xml:space="preserve">
+    <value>Igual a la pantalla principal</value>
+    <comment>Editor del escenario: tipos de recuadro.</comment>
+  </data>
+  <data name="Placas.Entrada.Deslizar" xml:space="preserve">
+    <value>Deslizar desde el costado</value>
+    <comment>Diseño de placas: cómo entra y cómo sale.</comment>
+  </data>
+  <data name="Placas.Entrada.Subir" xml:space="preserve">
+    <value>Subir desde abajo</value>
+    <comment>Diseño de placas: cómo entra y cómo sale.</comment>
+  </data>
+  <data name="Placas.Entrada.Persiana" xml:space="preserve">
+    <value>Abrirse como persiana</value>
+    <comment>Diseño de placas: cómo entra y cómo sale.</comment>
+  </data>
+  <data name="Placas.Entrada.Aparecer" xml:space="preserve">
+    <value>Sólo aparecer</value>
+    <comment>Diseño de placas: cómo entra y cómo sale.</comment>
+  </data>
+  <data name="Placas.Salida.Desvanecerse" xml:space="preserve">
+    <value>Desvanecerse</value>
+    <comment>Diseño de placas: cómo entra y cómo sale.</comment>
+  </data>
+  <data name="Placas.Salida.Costado" xml:space="preserve">
+    <value>Irse hacia el costado</value>
+    <comment>Diseño de placas: cómo entra y cómo sale.</comment>
+  </data>
+  <data name="Placas.Salida.Bajar" xml:space="preserve">
+    <value>Bajar</value>
+    <comment>Diseño de placas: cómo entra y cómo sale.</comment>
+  </data>
+  <data name="Placas.Salida.Persiana" xml:space="preserve">
+    <value>Cerrarse como persiana</value>
+    <comment>Diseño de placas: cómo entra y cómo sale.</comment>
+  </data>
+  <data name="YouTube.Reproductor.SoloDescargado" xml:space="preserve">
+    <value>Este video sólo se puede usar descargado</value>
+    <comment>Aviso cuando YouTube no deja reproducir un video.</comment>
+  </data>
+  <data name="YouTube.Reproductor.YaNoEsta" xml:space="preserve">
+    <value>El video ya no está en YouTube</value>
+    <comment>Aviso cuando YouTube no deja reproducir un video.</comment>
+  </data>
+  <data name="YouTube.Reproductor.NoSePudo" xml:space="preserve">
+    <value>YouTube no pudo reproducir el video</value>
+    <comment>Aviso cuando YouTube no deja reproducir un video.</comment>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaBloqueado" xml:space="preserve">
+    <value>Su dueño no deja que se vea dentro de otros programas (suele ser por derechos de autor), así que «desde internet» no anda.
+
+Descargalo y proyectá la copia: clic derecho sobre el video en Medios → «Descargar para uso local».
+
+Mientras tanto, en la pantalla quedó negro.</value>
+    <comment>Aviso cuando YouTube no deja reproducir un video.</comment>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaNoExiste" xml:space="preserve">
+    <value>No existe más, o su dueño lo hizo privado.
+
+Mientras tanto, en la pantalla quedó negro.</value>
+    <comment>Aviso cuando YouTube no deja reproducir un video.</comment>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaOtro" xml:space="preserve">
+    <value>YouTube lo rechazó (error {0}). Probá descargarlo: clic derecho sobre el video en Medios → «Descargar para uso local».
+
+Mientras tanto, en la pantalla quedó negro.</value>
+    <comment>Aviso cuando YouTube no deja reproducir un video.</comment>
+  </data>
+  <data name="Medios.Liviana.Video" xml:space="preserve">
+    <value>{0}×{1}, {2:0} cuadros por segundo</value>
+    <comment>Video pesado que se puede copiar más liviano.</comment>
+  </data>
 </root>

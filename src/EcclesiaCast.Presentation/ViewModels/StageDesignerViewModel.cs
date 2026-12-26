@@ -148,7 +148,7 @@ public sealed class StageDesignerViewModel
     /// <summary>The line of the box list: the kind, and the start of the text of a fixed text.</summary>
     public static string BoxTitle(StageBox box)
     {
-        var name = StageBox.KindName(box.Kind);
+        var name = CoreTexts.StageBoxKindName(box.Kind);
         if (box.Kind != StageBoxKind.FixedText || string.IsNullOrWhiteSpace(box.Text))
             return name;
 

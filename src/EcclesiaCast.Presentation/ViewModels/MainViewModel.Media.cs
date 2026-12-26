@@ -1006,7 +1006,7 @@ public sealed partial class MainViewModel
                     var more = i < heavy.Count - 1;
                     var (index, repeat) = _textPrompt.ChooseAndRemember(
                         Textos.Medios_Liviana_Titulo,
-                        string.Format(Textos.Medios_Liviana_Pregunta, name, LightCopyPolicy.Describe(info)),
+                        string.Format(Textos.Medios_Liviana_Pregunta, name, CoreTexts.LightCopyVideo(info)),
                         [
                             Textos.Medios_Liviana_Si,
                             Textos.Medios_Liviana_No,
@@ -1079,7 +1079,7 @@ public sealed partial class MainViewModel
 
         if (!LightCopyPolicy.IsHeavy(info))
         {
-            StatusText = string.Format(Textos.Medios_Liviana_YaEsLiviano, item.Name, LightCopyPolicy.Describe(info));
+            StatusText = string.Format(Textos.Medios_Liviana_YaEsLiviano, item.Name, CoreTexts.LightCopyVideo(info));
             return;
         }
 
@@ -1607,21 +1607,21 @@ public sealed partial class MainViewModel
         var media = _presentation.Background is { Id: > 0 } on
             ? _allMedia.FirstOrDefault(m => m.Id == on.Id) ?? on
             : null;
-        StatusText = YouTubePlayerError.Title(code) + ".";
+        StatusText = CoreTexts.YouTubeErrorTitle(code) + ".";
         StatusAlert++;
 
         // After the page's message has been handled: the notice waits for an answer.
         _dispatcher.Post(() =>
         {
             if (media is { Type: MediaType.YouTube }
-                && Notice.Confirm(YouTubePlayerError.Explain(code), Textos.Medios_DescargarAhora, Textos.Actualizar_AhoraNo,
-                    YouTubePlayerError.Title(code)))
+                && Notice.Confirm(CoreTexts.YouTubeErrorExplain(code), Textos.Medios_DescargarAhora, Textos.Actualizar_AhoraNo,
+                    CoreTexts.YouTubeErrorTitle(code)))
             {
                 DownloadYouTubeCommand.Execute(media);
             }
             else if (media is not { Type: MediaType.YouTube })
             {
-                Notice.Show(YouTubePlayerError.Explain(code), YouTubePlayerError.Title(code), NoticeKind.Warning);
+                Notice.Show(CoreTexts.YouTubeErrorExplain(code), CoreTexts.YouTubeErrorTitle(code), NoticeKind.Warning);
             }
         });
     }

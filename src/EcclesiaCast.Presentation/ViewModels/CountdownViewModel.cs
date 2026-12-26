@@ -219,7 +219,7 @@ public sealed partial class CountdownViewModel : ObservableObject
 
     /// <summary>Every action at zero, with the name the operator reads.</summary>
     public static IReadOnlyList<CountdownEndChoice> EndChoices { get; } =
-        [.. Enum.GetValues<CountdownEndAction>().Select(a => new CountdownEndChoice(a, CountdownEnd.Name(a)))];
+        [.. Enum.GetValues<CountdownEndAction>().Select(a => new CountdownEndChoice(a, CoreTexts.CountdownEndName(a)))];
 
     /// <summary>What happens when it reaches zero.</summary>
     [ObservableProperty]
