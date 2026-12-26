@@ -7522,4 +7522,162 @@ Nel frattempo, lo schermo è rimasto nero.</value>
   <data name="Canciones.Web.Importar" xml:space="preserve">
     <value>Importa nella libreria</value>
   </data>
+  <data name="Canciones.Panel.AgregarNombre" xml:space="preserve">
+    <value>Aggiungi canti</value>
+  </data>
+  <data name="Canciones.Panel.AgregarAyuda" xml:space="preserve">
+    <value>Aggiungi canti: scriverne uno nuovo da zero, cercarlo su internet, portarli da ProPresenter o EasyWorship, o importare file</value>
+  </data>
+  <data name="Canciones.Panel.Agregar" xml:space="preserve">
+    <value> Aggiungi</value>
+  </data>
+  <data name="Canciones.Panel.AchicarAyuda" xml:space="preserve">
+    <value>Clic: rimpicciolisci questo pannello per fare spazio alla scaletta</value>
+  </data>
+  <data name="Canciones.Panel.ListaAyuda" xml:space="preserve">
+    <value>Il doppio clic proietta · trascinalo nella scaletta · clic destro: altre opzioni</value>
+  </data>
+  <data name="Canciones.Menu.EditarTexto" xml:space="preserve">
+    <value>Modifica come testo semplice</value>
+  </data>
+  <data name="Canciones.Menu.Duplicar" xml:space="preserve">
+    <value>Duplica canto</value>
+  </data>
+  <data name="Canciones.Menu.Eliminar" xml:space="preserve">
+    <value>Elimina canto</value>
+  </data>
+  <data name="Canciones.Panel.Vacio" xml:space="preserve">
+    <value>Non ci sono ancora canti.</value>
+  </data>
+  <data name="Canciones.Panel.BuscarInternet" xml:space="preserve">
+    <value>Cerca su internet</value>
+  </data>
+  <data name="Canciones.Panel.Traer" xml:space="preserve">
+    <value>Porta da un altro programma</value>
+  </data>
+  <data name="Canciones.Panel.Escribir" xml:space="preserve">
+    <value>Scrivine uno nuovo</value>
+  </data>
+  <data name="Diapositivas.Barra.Dividir" xml:space="preserve">
+    <value>Dividi</value>
+  </data>
+  <data name="Diapositivas.Barra.DividirAyuda" xml:space="preserve">
+    <value>Dividi i versetti lunghi: un versetto che supera il massimo di caratteri esce in più diapositive. Resta salvato nel tema della Bibbia (🎨 Temi → Bibbia).</value>
+  </data>
+  <data name="Diapositivas.Barra.MaximoAyuda" xml:space="preserve">
+    <value>Massimo di caratteri per diapositiva, da 50 a 500</value>
+  </data>
+  <data name="Diapositivas.Barra.FondoBiblia" xml:space="preserve">
+    <value>Sfondo della Bibbia</value>
+  </data>
+  <data name="Diapositivas.Barra.LineasAyuda" xml:space="preserve">
+    <value>Quante righe al massimo mostra ogni diapositiva. Un paragrafo lungo si divide in più parti; il canto salvato non cambia.</value>
+  </data>
+  <data name="Diapositivas.Barra.Lineas" xml:space="preserve">
+    <value>Righe per diapositiva:</value>
+  </data>
+  <data name="Diapositivas.Barra.LineasNombre" xml:space="preserve">
+    <value>Righe per diapositiva</value>
+  </data>
+  <data name="Diapositivas.Barra.LineasTodas" xml:space="preserve">
+    <value>Tutte</value>
+  </data>
+  <data name="Diapositivas.Barra.TemaCancion" xml:space="preserve">
+    <value>Tema di questo canto</value>
+  </data>
+  <data name="Diapositivas.Barra.FondoCancion" xml:space="preserve">
+    <value>Sfondo di questo canto</value>
+  </data>
+  <data name="Diapositivas.Barra.PlaylistNombre" xml:space="preserve">
+    <value>➕ Scaletta</value>
+  </data>
+  <data name="Diapositivas.Barra.PlaylistAyuda" xml:space="preserve">
+    <value>Aggiungi tutta la presentazione alla scaletta: le frecce passano le sue pagine e continuano con ciò che viene dopo</value>
+  </data>
+  <data name="Diapositivas.Barra.Playlist" xml:space="preserve">
+    <value> Scaletta</value>
+  </data>
+  <data name="Diapositivas.Barra.AhoraAyuda" xml:space="preserve">
+    <value>Ciò che si vede ora sullo schermo</value>
+  </data>
+  <data name="Diapositivas.Barra.EnVivo" xml:space="preserve">
+    <value>In diretta: </value>
+  </data>
+  <data name="Diapositivas.Barra.Insignia" xml:space="preserve">
+    <value>IN DIRETTA</value>
+  </data>
+  <data name="Diapositivas.Barra.TrabarNombre" xml:space="preserve">
+    <value>Blocca o sblocca l'ordine delle diapositive</value>
+  </data>
+  <data name="Diapositivas.Barra.TrabadoAyuda" xml:space="preserve">
+    <value>L'ordine delle diapositive è bloccato: trascinarle non le sposta (così non si scompigliano per sbaglio). Clicca per sbloccarlo e poterle spostare.</value>
+  </data>
+  <data name="Diapositivas.Barra.OrdenTrabado" xml:space="preserve">
+    <value>Ordine bloccato</value>
+  </data>
+  <data name="Diapositivas.Barra.DestrabadoAyuda" xml:space="preserve">
+    <value>Ora puoi trascinare le diapositive per spostarle. Clicca per bloccare di nuovo l'ordine.</value>
+  </data>
+  <data name="Diapositivas.Barra.OrdenDestrabado" xml:space="preserve">
+    <value>Ordine sbloccato</value>
+  </data>
+  <data name="Diapositivas.Barra.Rehacer" xml:space="preserve">
+    <value>Ripeti</value>
+  </data>
+  <data name="Diapositivas.Barra.Deshacer" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Diapositivas.Barra.NuevaNombre" xml:space="preserve">
+    <value>Nuova diapositiva</value>
+  </data>
+  <data name="Diapositivas.Barra.Nueva" xml:space="preserve">
+    <value> Diapositiva</value>
+  </data>
+  <data name="Diapositivas.Barra.BuscarNombre" xml:space="preserve">
+    <value>Cerca nel testo</value>
+  </data>
+  <data name="Diapositivas.Barra.BuscarAyuda" xml:space="preserve">
+    <value>Cerca nel testo di questo canto: segna le diapositive con quelle parole. Invio la proietta · ↓ o F3 la successiva · ↑ la precedente · Esc cancella.</value>
+  </data>
+  <data name="Diapositivas.Barra.Buscar" xml:space="preserve">
+    <value>Cerca nel testo…</value>
+  </data>
+  <data name="Diapositivas.Barra.Vacio" xml:space="preserve">
+    <value>Scegli un canto o cerca un passo biblico (es. "Giovanni 3,16")
+e le sue diapositive compaiono qui.
+
+Clic su una diapositiva per proiettarla · il doppio clic nell'elenco parte dalla prima
+· le frecce ←→ scorrono in diretta.</value>
+  </data>
+  <data name="Diapositivas.Barra.MedioAyuda" xml:space="preserve">
+    <value>Il doppio clic nella scaletta, o questo pulsante, lo mette sullo schermo.</value>
+  </data>
+  <data name="Diapositivas.Barra.ProyectarNombre" xml:space="preserve">
+    <value>▶  Proietta</value>
+  </data>
+  <data name="Diapositivas.Barra.Proyectar" xml:space="preserve">
+    <value>  Proietta</value>
+  </data>
+  <data name="Diapositivas.Barra.Tamano" xml:space="preserve">
+    <value>Dimensione delle diapositive</value>
+  </data>
+  <data name="Diapositivas.Barra.TamanoAyuda" xml:space="preserve">
+    <value>Dimensione delle diapositive. Anche: Ctrl + rotellina del mouse sulla griglia.</value>
+  </data>
+  <data name="Playlist.ElegirAyuda" xml:space="preserve">
+    <value>Ordine della riunione: scegli la scaletta che userai oggi</value>
+  </data>
+  <data name="Playlist.Vacia.Antes" xml:space="preserve">
+    <value>Trascina qui i canti (o clic destro), i passi con «</value>
+  </data>
+  <data name="Playlist.Vacia.Despues" xml:space="preserve">
+    <value> Scaletta»
+in Bibbia e i media con il clic destro · il doppio clic proietta.</value>
+  </data>
+  <data name="Playlist.ListaAyuda" xml:space="preserve">
+    <value>Clic: vedi senza proiettare · doppio clic: proietta · trascina: cambia l'ordine · Canc: togli</value>
+  </data>
+  <data name="Playlist.Menu.Quitar" xml:space="preserve">
+    <value>Togli dalla scaletta</value>
+  </data>
 </root>

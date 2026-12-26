@@ -7522,4 +7522,162 @@ Enquanto isso, a tela ficou preta.</value>
   <data name="Canciones.Web.Importar" xml:space="preserve">
     <value>Importar para a biblioteca</value>
   </data>
+  <data name="Canciones.Panel.AgregarNombre" xml:space="preserve">
+    <value>Adicionar músicas</value>
+  </data>
+  <data name="Canciones.Panel.AgregarAyuda" xml:space="preserve">
+    <value>Adicionar músicas: escrever uma nova do zero, procurar na internet, trazer do ProPresenter ou EasyWorship, ou importar arquivos</value>
+  </data>
+  <data name="Canciones.Panel.Agregar" xml:space="preserve">
+    <value> Adicionar</value>
+  </data>
+  <data name="Canciones.Panel.AchicarAyuda" xml:space="preserve">
+    <value>Clique: diminuir este painel para dar espaço à playlist</value>
+  </data>
+  <data name="Canciones.Panel.ListaAyuda" xml:space="preserve">
+    <value>Clique duplo projeta · arraste para a playlist · clique direito: mais opções</value>
+  </data>
+  <data name="Canciones.Menu.EditarTexto" xml:space="preserve">
+    <value>Editar como texto simples</value>
+  </data>
+  <data name="Canciones.Menu.Duplicar" xml:space="preserve">
+    <value>Duplicar música</value>
+  </data>
+  <data name="Canciones.Menu.Eliminar" xml:space="preserve">
+    <value>Excluir música</value>
+  </data>
+  <data name="Canciones.Panel.Vacio" xml:space="preserve">
+    <value>Ainda não há músicas.</value>
+  </data>
+  <data name="Canciones.Panel.BuscarInternet" xml:space="preserve">
+    <value>Procurar na internet</value>
+  </data>
+  <data name="Canciones.Panel.Traer" xml:space="preserve">
+    <value>Trazer de outro programa</value>
+  </data>
+  <data name="Canciones.Panel.Escribir" xml:space="preserve">
+    <value>Escrever uma nova</value>
+  </data>
+  <data name="Diapositivas.Barra.Dividir" xml:space="preserve">
+    <value>Dividir</value>
+  </data>
+  <data name="Diapositivas.Barra.DividirAyuda" xml:space="preserve">
+    <value>Dividir versículos longos: um versículo que passa do máximo de caracteres sai em vários slides. Fica salvo no tema da Bíblia (🎨 Temas → Bíblia).</value>
+  </data>
+  <data name="Diapositivas.Barra.MaximoAyuda" xml:space="preserve">
+    <value>Máximo de caracteres por slide, de 50 a 500</value>
+  </data>
+  <data name="Diapositivas.Barra.FondoBiblia" xml:space="preserve">
+    <value>Fundo da Bíblia</value>
+  </data>
+  <data name="Diapositivas.Barra.LineasAyuda" xml:space="preserve">
+    <value>Quantas linhas, no máximo, cada slide mostra. Um parágrafo longo é dividido em vários; a música salva não muda.</value>
+  </data>
+  <data name="Diapositivas.Barra.Lineas" xml:space="preserve">
+    <value>Linhas por slide:</value>
+  </data>
+  <data name="Diapositivas.Barra.LineasNombre" xml:space="preserve">
+    <value>Linhas por slide</value>
+  </data>
+  <data name="Diapositivas.Barra.LineasTodas" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="Diapositivas.Barra.TemaCancion" xml:space="preserve">
+    <value>Tema desta música</value>
+  </data>
+  <data name="Diapositivas.Barra.FondoCancion" xml:space="preserve">
+    <value>Fundo desta música</value>
+  </data>
+  <data name="Diapositivas.Barra.PlaylistNombre" xml:space="preserve">
+    <value>➕ Playlist</value>
+  </data>
+  <data name="Diapositivas.Barra.PlaylistAyuda" xml:space="preserve">
+    <value>Adicionar a apresentação inteira à playlist: as setas passam pelas páginas e seguem com o que vem depois</value>
+  </data>
+  <data name="Diapositivas.Barra.Playlist" xml:space="preserve">
+    <value> Playlist</value>
+  </data>
+  <data name="Diapositivas.Barra.AhoraAyuda" xml:space="preserve">
+    <value>O que está aparecendo na tela agora</value>
+  </data>
+  <data name="Diapositivas.Barra.EnVivo" xml:space="preserve">
+    <value>Ao vivo: </value>
+  </data>
+  <data name="Diapositivas.Barra.Insignia" xml:space="preserve">
+    <value>AO VIVO</value>
+  </data>
+  <data name="Diapositivas.Barra.TrabarNombre" xml:space="preserve">
+    <value>Travar ou destravar a ordem dos slides</value>
+  </data>
+  <data name="Diapositivas.Barra.TrabadoAyuda" xml:space="preserve">
+    <value>A ordem dos slides está travada: arrastá-los não os move (assim não saem do lugar sem querer). Clique para destravar e poder movê-los.</value>
+  </data>
+  <data name="Diapositivas.Barra.OrdenTrabado" xml:space="preserve">
+    <value>Ordem travada</value>
+  </data>
+  <data name="Diapositivas.Barra.DestrabadoAyuda" xml:space="preserve">
+    <value>Agora dá para arrastar os slides para mudá-los de lugar. Clique para travar a ordem de novo.</value>
+  </data>
+  <data name="Diapositivas.Barra.OrdenDestrabado" xml:space="preserve">
+    <value>Ordem destravada</value>
+  </data>
+  <data name="Diapositivas.Barra.Rehacer" xml:space="preserve">
+    <value>Refazer</value>
+  </data>
+  <data name="Diapositivas.Barra.Deshacer" xml:space="preserve">
+    <value>Desfazer</value>
+  </data>
+  <data name="Diapositivas.Barra.NuevaNombre" xml:space="preserve">
+    <value>Novo slide</value>
+  </data>
+  <data name="Diapositivas.Barra.Nueva" xml:space="preserve">
+    <value> Slide</value>
+  </data>
+  <data name="Diapositivas.Barra.BuscarNombre" xml:space="preserve">
+    <value>Procurar na letra</value>
+  </data>
+  <data name="Diapositivas.Barra.BuscarAyuda" xml:space="preserve">
+    <value>Procurar na letra desta música: marca os slides que têm essas palavras. Enter projeta · ↓ ou F3 o próximo · ↑ o anterior · Esc apaga.</value>
+  </data>
+  <data name="Diapositivas.Barra.Buscar" xml:space="preserve">
+    <value>Procurar na letra…</value>
+  </data>
+  <data name="Diapositivas.Barra.Vacio" xml:space="preserve">
+    <value>Escolha uma música ou procure uma passagem bíblica (ex.: "João 3:16")
+e os slides aparecem aqui.
+
+Clique em um slide para projetá-lo · o clique duplo na lista começa no primeiro
+· as setas ←→ navegam ao vivo.</value>
+  </data>
+  <data name="Diapositivas.Barra.MedioAyuda" xml:space="preserve">
+    <value>Clique duplo na playlist ou este botão coloca na tela.</value>
+  </data>
+  <data name="Diapositivas.Barra.ProyectarNombre" xml:space="preserve">
+    <value>▶  Projetar</value>
+  </data>
+  <data name="Diapositivas.Barra.Proyectar" xml:space="preserve">
+    <value>  Projetar</value>
+  </data>
+  <data name="Diapositivas.Barra.Tamano" xml:space="preserve">
+    <value>Tamanho dos slides</value>
+  </data>
+  <data name="Diapositivas.Barra.TamanoAyuda" xml:space="preserve">
+    <value>Tamanho dos slides. Também: Ctrl + roda do mouse sobre a grade.</value>
+  </data>
+  <data name="Playlist.ElegirAyuda" xml:space="preserve">
+    <value>Ordem da reunião: escolha a playlist que você vai usar hoje</value>
+  </data>
+  <data name="Playlist.Vacia.Antes" xml:space="preserve">
+    <value>Arraste músicas para cá (ou clique direito), passagens com «</value>
+  </data>
+  <data name="Playlist.Vacia.Despues" xml:space="preserve">
+    <value> Playlist»
+na Bíblia e mídias com clique direito · clique duplo projeta.</value>
+  </data>
+  <data name="Playlist.ListaAyuda" xml:space="preserve">
+    <value>Clique: ver sem projetar · clique duplo: projetar · arrastar: mudar a ordem · Delete: remover</value>
+  </data>
+  <data name="Playlist.Menu.Quitar" xml:space="preserve">
+    <value>Remover da playlist</value>
+  </data>
 </root>

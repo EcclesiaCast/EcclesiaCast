@@ -9313,4 +9313,213 @@ Mientras tanto, en la pantalla quedó negro.</value>
     <value>Importar a la biblioteca</value>
     <comment>Buscar canciones en internet.</comment>
   </data>
+  <data name="Canciones.Panel.AgregarNombre" xml:space="preserve">
+    <value>Agregar canciones</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.AgregarAyuda" xml:space="preserve">
+    <value>Agregar canciones: escribir una nueva desde cero, buscarla en internet, traerlas de ProPresenter o EasyWorship, o importar archivos</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.Agregar" xml:space="preserve">
+    <value> Agregar</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.AchicarAyuda" xml:space="preserve">
+    <value>Clic: achicar este panel para darle lugar a la playlist</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.ListaAyuda" xml:space="preserve">
+    <value>Doble clic proyecta · arrastrala a la playlist · clic derecho: más opciones</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Menu.EditarTexto" xml:space="preserve">
+    <value>Editar como texto plano</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Menu.Duplicar" xml:space="preserve">
+    <value>Duplicar canción</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Menu.Eliminar" xml:space="preserve">
+    <value>Eliminar canción</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.Vacio" xml:space="preserve">
+    <value>Todavía no hay canciones.</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.BuscarInternet" xml:space="preserve">
+    <value>Buscar en internet</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.Traer" xml:space="preserve">
+    <value>Traer de otro programa</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.Escribir" xml:space="preserve">
+    <value>Escribir una nueva</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Dividir" xml:space="preserve">
+    <value>Dividir</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.DividirAyuda" xml:space="preserve">
+    <value>Dividir versículos largos: un versículo que pasa el máximo de caracteres sale en varias diapositivas. Queda guardado en el tema de la Biblia (🎨 Temas → Biblia).</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.MaximoAyuda" xml:space="preserve">
+    <value>Máximo de caracteres por diapositiva, de 50 a 500</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.FondoBiblia" xml:space="preserve">
+    <value>Fondo de la Biblia</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.LineasAyuda" xml:space="preserve">
+    <value>Cuántas líneas como máximo muestra cada diapositiva. Un párrafo largo se parte en varias; la canción guardada no cambia.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Lineas" xml:space="preserve">
+    <value>Líneas por diapositiva:</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.LineasNombre" xml:space="preserve">
+    <value>Líneas por diapositiva</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.LineasTodas" xml:space="preserve">
+    <value>Todas</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.TemaCancion" xml:space="preserve">
+    <value>Tema de esta canción</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.FondoCancion" xml:space="preserve">
+    <value>Fondo de esta canción</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.PlaylistNombre" xml:space="preserve">
+    <value>➕ Playlist</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.PlaylistAyuda" xml:space="preserve">
+    <value>Agregar la presentación entera a la playlist: las flechas pasan por sus páginas y siguen con lo que viene después</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Playlist" xml:space="preserve">
+    <value> Playlist</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.AhoraAyuda" xml:space="preserve">
+    <value>Lo que se está viendo en la pantalla ahora</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.EnVivo" xml:space="preserve">
+    <value>En vivo: </value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Insignia" xml:space="preserve">
+    <value>EN VIVO</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.TrabarNombre" xml:space="preserve">
+    <value>Trabar o destrabar el orden de las diapositivas</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.TrabadoAyuda" xml:space="preserve">
+    <value>El orden de las diapositivas está trabado: arrastrarlas no las mueve (así no se desacomodan sin querer). Clic para destrabarlo y poder moverlas.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.OrdenTrabado" xml:space="preserve">
+    <value>Orden trabado</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.DestrabadoAyuda" xml:space="preserve">
+    <value>Ahora se pueden arrastrar las diapositivas para cambiarlas de lugar. Clic para trabar el orden otra vez.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.OrdenDestrabado" xml:space="preserve">
+    <value>Orden destrabado</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Rehacer" xml:space="preserve">
+    <value>Rehacer</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Deshacer" xml:space="preserve">
+    <value>Deshacer</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.NuevaNombre" xml:space="preserve">
+    <value>Diapositiva nueva</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Nueva" xml:space="preserve">
+    <value> Diapositiva</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.BuscarNombre" xml:space="preserve">
+    <value>Buscar en la letra</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.BuscarAyuda" xml:space="preserve">
+    <value>Buscar en la letra de esta canción: marca las diapositivas que tienen esas palabras. Enter la proyecta · ↓ o F3 la siguiente · ↑ la anterior · Esc borra.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Buscar" xml:space="preserve">
+    <value>Buscar en la letra…</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Vacio" xml:space="preserve">
+    <value>Elegí una canción o buscá un pasaje bíblico (ej. "Juan 3:16")
+y sus diapositivas aparecen acá.
+
+Clic en una diapositiva la proyecta · doble clic en la lista arranca desde la primera
+· flechas ←→ navegan en vivo.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.MedioAyuda" xml:space="preserve">
+    <value>Doble clic en la playlist o este botón lo pone en pantalla.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.ProyectarNombre" xml:space="preserve">
+    <value>▶  Proyectar</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Proyectar" xml:space="preserve">
+    <value>  Proyectar</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Tamano" xml:space="preserve">
+    <value>Tamaño de las diapositivas</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.TamanoAyuda" xml:space="preserve">
+    <value>Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Playlist.ElegirAyuda" xml:space="preserve">
+    <value>Orden de la reunión: elegí la playlist que vas a usar hoy</value>
+    <comment>Playlist de la ventana principal.</comment>
+  </data>
+  <data name="Playlist.Vacia.Antes" xml:space="preserve">
+    <value>Arrastrá canciones acá (o clic derecho), pasajes con «</value>
+    <comment>Playlist de la ventana principal.</comment>
+  </data>
+  <data name="Playlist.Vacia.Despues" xml:space="preserve">
+    <value> Playlist»
+en Biblia y medios con clic derecho · doble clic proyecta.</value>
+    <comment>Playlist de la ventana principal.</comment>
+  </data>
+  <data name="Playlist.ListaAyuda" xml:space="preserve">
+    <value>Clic: ver sin proyectar · doble clic: proyectar · arrastrar: cambiar el orden · Supr: quitar</value>
+    <comment>Playlist de la ventana principal.</comment>
+  </data>
+  <data name="Playlist.Menu.Quitar" xml:space="preserve">
+    <value>Quitar de la playlist</value>
+    <comment>Playlist de la ventana principal.</comment>
+  </data>
 </root>

@@ -185,17 +185,17 @@
                     <!-- «Dividir versículos largos» del tema de la Biblia en uso, sin abrir el editor -->
                     <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center"
                                 IsEnabled="{Binding CanSplitBibleVerses}">
-                        <CheckBox Name="BibleSplitCheck" Content="Dividir" FontSize="11"
+                        <CheckBox Name="BibleSplitCheck" Content="{t:T Diapositivas.Barra.Dividir}" FontSize="11"
                                   Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
                                   IsChecked="{Binding BibleSplitOn}"
-                                  AutomationProperties.Name="Dividir versículos largos"
-                                  ToolTip.Tip="Dividir versículos largos: un versículo que pasa el máximo de caracteres sale en varias diapositivas. Queda guardado en el tema de la Biblia (🎨 Temas → Biblia)."/>
+                                  AutomationProperties.Name="{t:T Remoto.Pagina.Dividir}"
+                                  ToolTip.Tip="{t:T Diapositivas.Barra.DividirAyuda}"/>
                         <controls:NumericField Name="BibleSplitBox" Minimum="50" Maximum="500" Step="10"
                                                Width="112" Margin="6,0,0,0" VerticalAlignment="Center"
                                                Value="{Binding BibleSplitChars}"
                                                IsEnabled="{Binding BibleSplitOn}"
-                                               AutomationProperties.Name="Máximo de caracteres por diapositiva"
-                                               ToolTip.Tip="Máximo de caracteres por diapositiva, de 50 a 500"/>
+                                               AutomationProperties.Name="{t:T Remoto.Pagina.MaximoCaracteres}"
+                                               ToolTip.Tip="{t:T Diapositivas.Barra.MaximoAyuda}"/>
                     </StackPanel>
                     <!-- A− / A+: the live verse bigger or smaller, without touching the
                          theme; it lasts while the verses come from the same chapter. -->
@@ -222,7 +222,7 @@
                             MaxWidth="200"
                             Theme="{StaticResource DarkButton}"
                             Click="BibleBackground_Click"
-                            AutomationProperties.Name="Fondo de la Biblia"
+                            AutomationProperties.Name="{t:T Diapositivas.Barra.FondoBiblia}"
                             ToolTip.Tip="{Binding BibleBackgroundHint}">
                         <DockPanel>
                             <Border Name="BibleBackgroundThumb" DockPanel.Dock="Left" Width="28" Height="16" Margin="0,0,5,0" Background="Black" ClipToBounds="True"
@@ -237,12 +237,12 @@
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0"
                             Background="Transparent"
                             IsVisible="{Binding ShowSongLines}"
-                            ToolTip.Tip="Cuántas líneas como máximo muestra cada diapositiva. Un párrafo largo se parte en varias; la canción guardada no cambia.">
-                    <TextBlock Text="Líneas por diapositiva:" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                            ToolTip.Tip="{t:T Diapositivas.Barra.LineasAyuda}">
+                    <TextBlock Text="{t:T Diapositivas.Barra.Lineas}" FontSize="11" Foreground="{StaticResource MutedBrush}"
                                VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <ComboBox Name="SongLinesBox" Width="68" FontSize="11" SelectedIndex="{Binding SongMaxLines}"
-                              AutomationProperties.Name="Líneas por diapositiva">
-                        <ComboBoxItem Content="Todas"/>
+                              AutomationProperties.Name="{t:T Diapositivas.Barra.LineasNombre}">
+                        <ComboBoxItem Content="{t:T Diapositivas.Barra.LineasTodas}"/>
                         <ComboBoxItem Content="1"/>
                         <ComboBoxItem Content="2"/>
                         <ComboBoxItem Content="3"/>
@@ -255,7 +255,7 @@
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding EditSongThemeCommand}"
                         IsVisible="{Binding IsSongOpen}"
-                        AutomationProperties.Name="Tema de esta canción"
+                        AutomationProperties.Name="{t:T Diapositivas.Barra.TemaCancion}"
                         ToolTip.Tip="{Binding SongThemeHint}">
                     <controls:SignedLabel Text="{Binding SongThemeLabel}"/>
                 </Button>
@@ -265,7 +265,7 @@
                         Theme="{StaticResource DarkButton}"
                         Click="SongBackground_Click"
                         IsVisible="{Binding IsSongOpen}"
-                        AutomationProperties.Name="Fondo de esta canción"
+                        AutomationProperties.Name="{t:T Diapositivas.Barra.FondoCancion}"
                         ToolTip.Tip="{Binding SongBackgroundHint}">
                     <DockPanel>
                         <Border Name="SongBackgroundThumb" DockPanel.Dock="Left" Width="28" Height="16" Margin="0,0,5,0" Background="Black" ClipToBounds="True"
@@ -280,20 +280,20 @@
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding AddPresentationToPlaylistCommand}"
                         IsVisible="{Binding IsPresentationOpen}"
-                        AutomationProperties.Name="➕ Playlist"
-                        ToolTip.Tip="Agregar la presentación entera a la playlist: las flechas pasan por sus páginas y siguen con lo que viene después">
+                        AutomationProperties.Name="{t:T Diapositivas.Barra.PlaylistNombre}"
+                        ToolTip.Tip="{t:T Diapositivas.Barra.PlaylistAyuda}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
-                        <TextBlock Text=" Playlist" VerticalAlignment="Center"/>
+                        <TextBlock Text="{t:T Diapositivas.Barra.Playlist}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
                 <StackPanel Name="OtherLive" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
                             Background="Transparent"
                             IsVisible="{Binding ShowOtherLive}"
-                            ToolTip.Tip="Lo que se está viendo en la pantalla ahora">
+                            ToolTip.Tip="{t:T Diapositivas.Barra.AhoraAyuda}">
                     <Ellipse Width="8" Height="8" Fill="{StaticResource LiveBrush}" Margin="0,0,6,0"
                              VerticalAlignment="Center"/>
-                    <TextBlock Text="En vivo: " FontSize="12" Foreground="{StaticResource MutedBrush}"
+                    <TextBlock Text="{t:T Diapositivas.Barra.EnVivo}" FontSize="12" Foreground="{StaticResource MutedBrush}"
                                VerticalAlignment="Center"/>
                     <TextBlock Name="OtherLiveTitle" Text="{Binding LiveTitle}" FontSize="12" FontWeight="SemiBold"
                                Foreground="White" MaxWidth="320" TextTrimming="CharacterEllipsis"
@@ -305,7 +305,7 @@
                 <Border Name="GridLiveBadge" DockPanel.Dock="Left" Margin="10,0,0,0" Padding="6,1" CornerRadius="3"
                         Background="{StaticResource LiveBrush}" VerticalAlignment="Center"
                         IsVisible="{Binding ShowGridLiveBadge}">
-                    <TextBlock Text="EN VIVO" FontSize="10" FontWeight="SemiBold" Foreground="White"/>
+                    <TextBlock Text="{t:T Diapositivas.Barra.Insignia}" FontSize="10" FontWeight="SemiBold" Foreground="White"/>
                 </Border>
             </DockPanel>
 
@@ -317,19 +317,19 @@
                         Classes="lock" Classes.unlocked="{Binding !SlidesOrderLocked}"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding ToggleSlidesOrderLockCommand}"
-                        AutomationProperties.Name="Trabar o destrabar el orden de las diapositivas">
+                        AutomationProperties.Name="{t:T Diapositivas.Barra.TrabarNombre}">
                     <Panel>
                         <StackPanel Name="LockedFace" Orientation="Horizontal" Background="Transparent"
                                     IsVisible="{Binding SlidesOrderLocked}"
-                                    ToolTip.Tip="El orden de las diapositivas está trabado: arrastrarlas no las mueve (así no se desacomodan sin querer). Clic para destrabarlo y poder moverlas.">
+                                    ToolTip.Tip="{t:T Diapositivas.Barra.TrabadoAyuda}">
                             <PathIcon Data="{StaticResource LockSign}" Width="11" Height="12" Margin="0,0,5,0"/>
-                            <TextBlock Text="Orden trabado" VerticalAlignment="Center"/>
+                            <TextBlock Text="{t:T Diapositivas.Barra.OrdenTrabado}" VerticalAlignment="Center"/>
                         </StackPanel>
                         <StackPanel Name="UnlockedFace" Orientation="Horizontal" Background="Transparent"
                                     IsVisible="{Binding !SlidesOrderLocked}"
-                                    ToolTip.Tip="Ahora se pueden arrastrar las diapositivas para cambiarlas de lugar. Clic para trabar el orden otra vez.">
+                                    ToolTip.Tip="{t:T Diapositivas.Barra.DestrabadoAyuda}">
                             <PathIcon Data="{StaticResource UnlockSign}" Width="11" Height="12" Margin="0,0,5,0"/>
-                            <TextBlock Text="Orden destrabado" VerticalAlignment="Center"/>
+                            <TextBlock Text="{t:T Diapositivas.Barra.OrdenDestrabado}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Panel>
                 </Button>
@@ -338,23 +338,23 @@
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding RedoSongChangeCommand}"
                         IsEnabled="{Binding CanRedoSongChange}"
-                        AutomationProperties.Name="Rehacer"
+                        AutomationProperties.Name="{t:T Diapositivas.Barra.Rehacer}"
                         ToolTip.Tip="{Binding RedoSongHint}" ToolTip.ShowOnDisabled="True"/>
                 <Button Name="UndoButton" DockPanel.Dock="Right" Classes="sign" Content="↶" FontSize="13" Padding="8,2"
                         Margin="6,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding UndoSongChangeCommand}"
                         IsEnabled="{Binding CanUndoSongChange}"
-                        AutomationProperties.Name="Deshacer"
+                        AutomationProperties.Name="{t:T Diapositivas.Barra.Deshacer}"
                         ToolTip.Tip="{Binding UndoSongHint}" ToolTip.ShowOnDisabled="True"/>
                 <Button Name="NewSlideButton" DockPanel.Dock="Right" FontSize="11" Padding="8,4" Margin="6,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Click="NewSlide_Click"
-                        AutomationProperties.Name="Diapositiva nueva"
+                        AutomationProperties.Name="{t:T Diapositivas.Barra.NuevaNombre}"
                         ToolTip.Tip="{t:T Diapositivas.NuevaAyuda}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
-                        <TextBlock Text=" Diapositiva" VerticalAlignment="Center"/>
+                        <TextBlock Text="{t:T Diapositivas.Barra.Nueva}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
                 <TextBlock Name="LyricsStatus" DockPanel.Dock="Right" Text="{Binding LyricsSearchStatus}" FontSize="11"
@@ -362,14 +362,14 @@
                 <Panel>
                     <TextBox Name="LyricsSearchBox" Text="{Binding LyricsSearchText}"
                              Padding="6,3" FontSize="12"
-                             AutomationProperties.Name="Buscar en la letra"
-                             ToolTip.Tip="{controls:Keys 'Buscar en la letra de esta canción: marca las diapositivas que tienen esas palabras. Enter la proyecta · ↓ o F3 la siguiente · ↑ la anterior · Esc borra.'}"/>
+                             AutomationProperties.Name="{t:T Diapositivas.Barra.BuscarNombre}"
+                             ToolTip.Tip="{t:T Diapositivas.Barra.BuscarAyuda}"/>
                     <StackPanel Name="LyricsHint" Orientation="Horizontal" IsHitTestVisible="False"
                                 Margin="9,0,0,0" VerticalAlignment="Center"
                                 IsVisible="{Binding !LyricsSearchText.Length}">
                         <PathIcon Data="{StaticResource SearchSign}" Width="11" Height="11"
                                   Foreground="{StaticResource FaintBrush}" Margin="0,0,5,0"/>
-                        <TextBlock Text="Buscar en la letra…" FontSize="12" Foreground="{StaticResource FaintBrush}"
+                        <TextBlock Text="{t:T Diapositivas.Barra.Buscar}" FontSize="12" Foreground="{StaticResource FaintBrush}"
                                    TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
                 </Panel>
@@ -379,7 +379,7 @@
         <Border Grid.Row="1" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0">
             <Panel>
                 <TextBlock Name="SlidesEmpty" Theme="{StaticResource PlaceholderText}"
-                           Text="Elegí una canción o buscá un pasaje bíblico (ej. &quot;Juan 3:16&quot;)&#10;y sus diapositivas aparecen acá.&#10;&#10;Clic en una diapositiva la proyecta · doble clic en la lista arranca desde la primera&#10;· flechas ←→ navegan en vivo.">
+                           Text="{t:T Diapositivas.Barra.Vacio}">
                     <TextBlock.IsVisible>
                         <MultiBinding Converter="{x:Static BoolConverters.And}">
                             <Binding Path="!HasSlides"/>
@@ -527,15 +527,15 @@
                         </Panel>
                     </Border>
                     <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0">
-                        <TextBlock Text="Doble clic en la playlist o este botón lo pone en pantalla."
+                        <TextBlock Text="{t:T Diapositivas.Barra.MedioAyuda}"
                                    FontSize="12" Foreground="{StaticResource MutedBrush}"
                                    VerticalAlignment="Center" Margin="0,0,12,0"/>
                         <Button Name="ProjectPreviewButton" Theme="{StaticResource AccentButton}" Padding="16,7"
                                 Command="{Binding ProjectPreviewMediaCommand}"
-                                AutomationProperties.Name="▶  Proyectar">
+                                AutomationProperties.Name="{t:T Diapositivas.Barra.ProyectarNombre}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Classes="sign" Text="▶" VerticalAlignment="Center"/>
-                                <TextBlock Text="  Proyectar" VerticalAlignment="Center"/>
+                                <TextBlock Text="{t:T Diapositivas.Barra.Proyectar}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -551,8 +551,8 @@
                           Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                 <Slider Name="SlideSizeSlider" Width="110" Minimum="0.6" Maximum="1.8" TickFrequency="0.1"
                         IsSnapToTickEnabled="True" Value="{Binding SlideCardScale}"
-                        AutomationProperties.Name="Tamaño de las diapositivas"
-                        ToolTip.Tip="{controls:Keys 'Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla.'}"/>
+                        AutomationProperties.Name="{t:T Diapositivas.Barra.Tamano}"
+                        ToolTip.Tip="{t:T Diapositivas.Barra.TamanoAyuda}"/>
             </StackPanel>
             <CheckBox Name="PreviewFirstCheck" DockPanel.Dock="Left" Content="{t:T Antes.Casilla}"
                       FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"

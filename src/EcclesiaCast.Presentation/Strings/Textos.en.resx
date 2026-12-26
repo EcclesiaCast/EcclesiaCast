@@ -7522,4 +7522,162 @@ Meanwhile, the screen stayed black.</value>
   <data name="Canciones.Web.Importar" xml:space="preserve">
     <value>Import to library</value>
   </data>
+  <data name="Canciones.Panel.AgregarNombre" xml:space="preserve">
+    <value>Add songs</value>
+  </data>
+  <data name="Canciones.Panel.AgregarAyuda" xml:space="preserve">
+    <value>Add songs: write a new one from scratch, search online, bring them from ProPresenter or EasyWorship, or import files</value>
+  </data>
+  <data name="Canciones.Panel.Agregar" xml:space="preserve">
+    <value> Add</value>
+  </data>
+  <data name="Canciones.Panel.AchicarAyuda" xml:space="preserve">
+    <value>Click: shrink this panel to make room for the playlist</value>
+  </data>
+  <data name="Canciones.Panel.ListaAyuda" xml:space="preserve">
+    <value>Double-click projects · drag it to the playlist · right-click: more options</value>
+  </data>
+  <data name="Canciones.Menu.EditarTexto" xml:space="preserve">
+    <value>Edit as plain text</value>
+  </data>
+  <data name="Canciones.Menu.Duplicar" xml:space="preserve">
+    <value>Duplicate song</value>
+  </data>
+  <data name="Canciones.Menu.Eliminar" xml:space="preserve">
+    <value>Delete song</value>
+  </data>
+  <data name="Canciones.Panel.Vacio" xml:space="preserve">
+    <value>There are no songs yet.</value>
+  </data>
+  <data name="Canciones.Panel.BuscarInternet" xml:space="preserve">
+    <value>Search online</value>
+  </data>
+  <data name="Canciones.Panel.Traer" xml:space="preserve">
+    <value>Bring from another program</value>
+  </data>
+  <data name="Canciones.Panel.Escribir" xml:space="preserve">
+    <value>Write a new one</value>
+  </data>
+  <data name="Diapositivas.Barra.Dividir" xml:space="preserve">
+    <value>Split</value>
+  </data>
+  <data name="Diapositivas.Barra.DividirAyuda" xml:space="preserve">
+    <value>Split long verses: a verse over the character maximum comes out in several slides. It is saved in the Bible theme (🎨 Themes → Bible).</value>
+  </data>
+  <data name="Diapositivas.Barra.MaximoAyuda" xml:space="preserve">
+    <value>Maximum characters per slide, from 50 to 500</value>
+  </data>
+  <data name="Diapositivas.Barra.FondoBiblia" xml:space="preserve">
+    <value>Bible background</value>
+  </data>
+  <data name="Diapositivas.Barra.LineasAyuda" xml:space="preserve">
+    <value>The most lines each slide shows. A long paragraph is split into several; the saved song doesn't change.</value>
+  </data>
+  <data name="Diapositivas.Barra.Lineas" xml:space="preserve">
+    <value>Lines per slide:</value>
+  </data>
+  <data name="Diapositivas.Barra.LineasNombre" xml:space="preserve">
+    <value>Lines per slide</value>
+  </data>
+  <data name="Diapositivas.Barra.LineasTodas" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Diapositivas.Barra.TemaCancion" xml:space="preserve">
+    <value>This song's theme</value>
+  </data>
+  <data name="Diapositivas.Barra.FondoCancion" xml:space="preserve">
+    <value>This song's background</value>
+  </data>
+  <data name="Diapositivas.Barra.PlaylistNombre" xml:space="preserve">
+    <value>➕ Playlist</value>
+  </data>
+  <data name="Diapositivas.Barra.PlaylistAyuda" xml:space="preserve">
+    <value>Add the whole presentation to the playlist: the arrows go through its pages and continue with what comes next</value>
+  </data>
+  <data name="Diapositivas.Barra.Playlist" xml:space="preserve">
+    <value> Playlist</value>
+  </data>
+  <data name="Diapositivas.Barra.AhoraAyuda" xml:space="preserve">
+    <value>What is showing on the screen now</value>
+  </data>
+  <data name="Diapositivas.Barra.EnVivo" xml:space="preserve">
+    <value>Live: </value>
+  </data>
+  <data name="Diapositivas.Barra.Insignia" xml:space="preserve">
+    <value>LIVE</value>
+  </data>
+  <data name="Diapositivas.Barra.TrabarNombre" xml:space="preserve">
+    <value>Lock or unlock the slide order</value>
+  </data>
+  <data name="Diapositivas.Barra.TrabadoAyuda" xml:space="preserve">
+    <value>The slide order is locked: dragging doesn't move them (so they don't get shuffled by accident). Click to unlock and move them.</value>
+  </data>
+  <data name="Diapositivas.Barra.OrdenTrabado" xml:space="preserve">
+    <value>Order locked</value>
+  </data>
+  <data name="Diapositivas.Barra.DestrabadoAyuda" xml:space="preserve">
+    <value>Now you can drag the slides to move them. Click to lock the order again.</value>
+  </data>
+  <data name="Diapositivas.Barra.OrdenDestrabado" xml:space="preserve">
+    <value>Order unlocked</value>
+  </data>
+  <data name="Diapositivas.Barra.Rehacer" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="Diapositivas.Barra.Deshacer" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Diapositivas.Barra.NuevaNombre" xml:space="preserve">
+    <value>New slide</value>
+  </data>
+  <data name="Diapositivas.Barra.Nueva" xml:space="preserve">
+    <value> Slide</value>
+  </data>
+  <data name="Diapositivas.Barra.BuscarNombre" xml:space="preserve">
+    <value>Search the lyrics</value>
+  </data>
+  <data name="Diapositivas.Barra.BuscarAyuda" xml:space="preserve">
+    <value>Search the lyrics of this song: marks the slides with those words. Enter projects it · ↓ or F3 the next · ↑ the previous · Esc clears.</value>
+  </data>
+  <data name="Diapositivas.Barra.Buscar" xml:space="preserve">
+    <value>Search the lyrics…</value>
+  </data>
+  <data name="Diapositivas.Barra.Vacio" xml:space="preserve">
+    <value>Choose a song or search for a Bible passage (e.g. "John 3:16")
+and its slides show up here.
+
+Click a slide to project it · double-click in the list starts from the first
+· ←→ arrows move live.</value>
+  </data>
+  <data name="Diapositivas.Barra.MedioAyuda" xml:space="preserve">
+    <value>Double-click in the playlist, or this button, puts it on screen.</value>
+  </data>
+  <data name="Diapositivas.Barra.ProyectarNombre" xml:space="preserve">
+    <value>▶  Project</value>
+  </data>
+  <data name="Diapositivas.Barra.Proyectar" xml:space="preserve">
+    <value>  Project</value>
+  </data>
+  <data name="Diapositivas.Barra.Tamano" xml:space="preserve">
+    <value>Slide size</value>
+  </data>
+  <data name="Diapositivas.Barra.TamanoAyuda" xml:space="preserve">
+    <value>Slide size. Also: Ctrl + mouse wheel over the grid.</value>
+  </data>
+  <data name="Playlist.ElegirAyuda" xml:space="preserve">
+    <value>Order of the meeting: choose the playlist you'll use today</value>
+  </data>
+  <data name="Playlist.Vacia.Antes" xml:space="preserve">
+    <value>Drag songs here (or right-click), passages with «</value>
+  </data>
+  <data name="Playlist.Vacia.Despues" xml:space="preserve">
+    <value> Playlist»
+in Bible and media with right-click · double-click projects.</value>
+  </data>
+  <data name="Playlist.ListaAyuda" xml:space="preserve">
+    <value>Click: view without projecting · double-click: project · drag: change the order · Delete: remove</value>
+  </data>
+  <data name="Playlist.Menu.Quitar" xml:space="preserve">
+    <value>Remove from playlist</value>
+  </data>
 </root>

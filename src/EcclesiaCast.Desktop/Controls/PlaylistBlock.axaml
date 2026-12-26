@@ -9,6 +9,7 @@
              xmlns:controls="using:EcclesiaCast.Desktop.Controls"
              xmlns:playlists="using:EcclesiaCast.Core.Playlists"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.PlaylistBlock"
              x:DataType="vm:MainViewModel">
     <UserControl.Resources>
@@ -52,7 +53,7 @@
                   HorizontalAlignment="Stretch" FontSize="12"
                   ItemsSource="{Binding Playlists}"
                   SelectedItem="{Binding SelectedPlaylist}"
-                  ToolTip.Tip="Orden de la reunión: elegí la playlist que vas a usar hoy">
+                  ToolTip.Tip="{t:T Playlist.ElegirAyuda}">
             <ComboBox.ItemTemplate>
                 <DataTemplate x:DataType="playlists:Playlist">
                     <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
@@ -63,26 +64,26 @@
             <!-- El ➕ va en su propio tramo, con la letra de los signos: si no,
                  en la Mac sale como emoji de colores -->
             <TextBlock Name="PlaylistEmpty" Theme="{StaticResource PlaceholderText}" FontSize="10"
-                       IsVisible="{Binding !PlaylistItems.Count}"><Run Text="Arrastrá canciones acá (o clic derecho), pasajes con «"/><Run Text="➕" FontFamily="Segoe UI Symbol, Apple Symbols"/><Run Text=" Playlist»&#10;en Biblia y medios con clic derecho · doble clic proyecta."/></TextBlock>
+                       IsVisible="{Binding !PlaylistItems.Count}"><Run Text="{t:T Playlist.Vacia.Antes}"/><Run Text="➕" FontFamily="Segoe UI Symbol, Apple Symbols"/><Run Text="{t:T Playlist.Vacia.Despues}"/></TextBlock>
             <ListBox Name="PlaylistList" ItemsSource="{Binding PlaylistItems}"
                      SelectedItem="{Binding SelectedPlaylistItem}"
                      ItemContainerTheme="{StaticResource PlaylistRow}"
                      Background="Transparent" BorderThickness="0" Padding="0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                     ToolTip.Tip="{controls:Keys 'Clic: ver sin proyectar · doble clic: proyectar · arrastrar: cambiar el orden · Supr: quitar'}">
+                     ToolTip.Tip="{t:T Playlist.ListaAyuda}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="playlists:PlaylistItem">
                         <Border Padding="8,4" Background="Transparent">
                             <Border.ContextMenu>
                                 <ContextMenu>
-                                    <MenuItem Header="Subir"
+                                    <MenuItem Header="{t:T Placas.Menu.Subir}"
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).MovePlaylistItemUpCommand}"
                                               CommandParameter="{Binding}"/>
-                                    <MenuItem Header="Bajar"
+                                    <MenuItem Header="{t:T Placas.Menu.Bajar}"
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).MovePlaylistItemDownCommand}"
                                               CommandParameter="{Binding}"/>
                                     <Separator/>
-                                    <MenuItem Header="Quitar de la playlist"
+                                    <MenuItem Header="{t:T Playlist.Menu.Quitar}"
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).RemovePlaylistItemCommand}"
                                               CommandParameter="{Binding}"/>
                                 </ContextMenu>
