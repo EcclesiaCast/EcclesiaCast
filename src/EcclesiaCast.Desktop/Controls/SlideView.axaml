@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.SlideView">
     <!-- La diapositiva, igual que SlideView.xaml de WPF: se dibuja en un lienzo
          de 1920×1080 (o con la forma de la salida, ver CanvasSource) y se escala
@@ -77,7 +78,7 @@
             <Grid x:Name="LogoLayer" Background="#10141E" IsVisible="False" ClipToBounds="True">
                 <Image x:Name="LogoFillImage" Stretch="UniformToFill" IsVisible="False"/>
                 <Image x:Name="LogoImage" Stretch="Uniform" IsVisible="False"/>
-                <TextBlock x:Name="LogoText" Text="EcclesiaCast"
+                <TextBlock x:Name="LogoText" Text="{t:T Marca.EcclesiaCast}"
                            FontSize="120" FontWeight="SemiBold"
                            Foreground="White"
                            TextWrapping="Wrap" TextAlignment="Center"

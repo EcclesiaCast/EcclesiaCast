@@ -4,7 +4,7 @@
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.BroadcastWindow"
         x:DataType="vm:BroadcastPagesViewModel"
-        Title="Salida para OBS o vMix"
+        Title="{t:T Transmision.Ventana.Titulo}"
         Width="940" SizeToContent="Height" CanResize="False" ShowInTaskbar="False">
     <Window.Styles>
         <Style Selector="Border.card">

@@ -10211,4 +10211,1664 @@ Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
     <value>es</value>
     <comment>Código de idioma propuesto, se guarda con la Biblia: igual en los cuatro idiomas, no traducir.</comment>
   </data>
+  <data name="Temas.Editor.AplicarTodas" xml:space="preserve">
+    <value>Aplicar a todas las canciones…</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.AplicarTodasAyuda" xml:space="preserve">
+    <value>Guarda este tema y hace que todas las canciones lo sigan, también las que tienen tema propio. Antes pregunta.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Nuevo" xml:space="preserve">
+    <value>Nuevo tema</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DuplicarAyuda" xml:space="preserve">
+    <value>Duplicar: una copia de lo que se ve, para probar sin tocar el original</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Eliminar" xml:space="preserve">
+    <value>Eliminar tema</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Lista" xml:space="preserve">
+    <value>TEMAS</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TemaCancionTitulo" xml:space="preserve">
+    <value>TEMA DE LA CANCIÓN</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PartirDe" xml:space="preserve">
+    <value>Partir de</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PartirDeAyuda" xml:space="preserve">
+    <value>El tema que toma la canción. Si después cambiás algo, queda como tema propio de la canción.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Volver" xml:space="preserve">
+    <value>↺ Volver al tema principal</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.VolverAyuda" xml:space="preserve">
+    <value>La canción deja su tema y vuelve a seguir al principal</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.LienzoAyuda" xml:space="preserve">
+    <value>Arrastrá para mover · manijas para el tamaño · flechas para ajuste fino</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ProbarSobre" xml:space="preserve">
+    <value>Probar sobre</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Tablero" xml:space="preserve">
+    <value>Tablero</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TableroAyuda" xml:space="preserve">
+    <value>El tablero marca dónde el tema deja ver lo que haya detrás</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FotoOscura" xml:space="preserve">
+    <value>Foto oscura</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FotoOscuraAyuda" xml:space="preserve">
+    <value>Cómo se lee la letra sobre un video o una foto oscuros</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FotoClara" xml:space="preserve">
+    <value>Foto clara</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FotoClaraAyuda" xml:space="preserve">
+    <value>Cómo se lee la letra sobre un video o una foto claros</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TextoLargo" xml:space="preserve">
+    <value>Texto largo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TextoLargoAyuda" xml:space="preserve">
+    <value>Muestra cuatro renglones o un versículo entero, para ver hasta dónde se achica la letra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.VerCaja" xml:space="preserve">
+    <value>Ver la caja</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.VerCajaAyuda" xml:space="preserve">
+    <value>Muestra u oculta la caja del texto, para ver el tema limpio</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CentrarH" xml:space="preserve">
+    <value>Centrar ↔</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CentrarHAyuda" xml:space="preserve">
+    <value>Centrar la caja a lo ancho</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CentrarVAyuda" xml:space="preserve">
+    <value>Centrar la caja a lo alto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CentrarV" xml:space="preserve">
+    <value>Centrar ↕</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CentrarVAntes" xml:space="preserve">
+    <value>Centrar </value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CajaCompleta" xml:space="preserve">
+    <value>Caja completa</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CajaCompletaAyuda" xml:space="preserve">
+    <value>La caja vuelve a ocupar toda la pantalla, con los márgenes de siempre</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PlantillasAyuda" xml:space="preserve">
+    <value>Un clic la pone; después se retoca a la derecha</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Plantillas" xml:space="preserve">
+    <value>PLANTILLAS LISTAS</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Nombre" xml:space="preserve">
+    <value>Nombre del tema</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.EsPara" xml:space="preserve">
+    <value>Es para</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ParaCanciones" xml:space="preserve">
+    <value>Canciones</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ParaBiblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ParaBibliaAyuda" xml:space="preserve">
+    <value>Un tema de Biblia suma lo de la cita, el número de versículo y la segunda versión</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaLetra" xml:space="preserve">
+    <value>Letra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaSombra" xml:space="preserve">
+    <value>Sombra y franjas</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaFondo" xml:space="preserve">
+    <value>Fondo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaLeyenda" xml:space="preserve">
+    <value>Leyenda</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaTransicion" xml:space="preserve">
+    <value>Transición</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaBiblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Tipografia" xml:space="preserve">
+    <value>Tipografía</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TamanoLetra" xml:space="preserve">
+    <value>Tamaño de la letra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TamanoLetraAyuda" xml:space="preserve">
+    <value>El tamaño que se usa cuando el texto entra. En puntos, sobre una pantalla de 1920 × 1080</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SeAchica" xml:space="preserve">
+    <value>Se achica hasta</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SeAchicaAyuda" xml:space="preserve">
+    <value>Si el texto es largo la letra se achica sola, pero nunca menos que esto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Estilo" xml:space="preserve">
+    <value>Estilo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Negrita" xml:space="preserve">
+    <value>Negrita</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Cursiva" xml:space="preserve">
+    <value>Cursiva</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CodigoColorAyuda" xml:space="preserve">
+    <value>El código del color, por si lo querés copiar o pegar</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Izquierda" xml:space="preserve">
+    <value>Izquierda</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Centro" xml:space="preserve">
+    <value>Centro</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Derecha" xml:space="preserve">
+    <value>Derecha</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Arriba" xml:space="preserve">
+    <value>Arriba</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.AlMedio" xml:space="preserve">
+    <value>Al medio</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Abajo" xml:space="preserve">
+    <value>Abajo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Mayusculas" xml:space="preserve">
+    <value>Mayúsculas</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.MayusculasAyuda" xml:space="preserve">
+    <value>Cómo se proyecta la letra, sin tocar el texto guardado</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ComoEscrito" xml:space="preserve">
+    <value>Como está escrito</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TodasMayusculas" xml:space="preserve">
+    <value>TODAS MAYÚSCULAS</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CadaPalabra" xml:space="preserve">
+    <value>Mayúscula En Cada Palabra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Oracion" xml:space="preserve">
+    <value>Mayúscula inicial (como oración)</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Minusculas" xml:space="preserve">
+    <value>todas minúsculas</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UnaLinea" xml:space="preserve">
+    <value>Cada renglón en una sola línea</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UnaLineaAyuda" xml:space="preserve">
+    <value>Achica la letra hasta que ningún renglón se parta en dos</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DondeVaTexto" xml:space="preserve">
+    <value>Dónde va el texto se decide arrastrando la caja en la vista previa.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SombraAyuda" xml:space="preserve">
+    <value>Tres ayudas para que la letra se lea sobre cualquier fondo.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Sombra" xml:space="preserve">
+    <value>Sombra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SombraBajo" xml:space="preserve">
+    <value>Sombra bajo la letra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.IntensidadAyuda" xml:space="preserve">
+    <value>0 % = invisible · 100 % = negro pleno</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Difusion" xml:space="preserve">
+    <value>Difusión</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DifusionAyuda" xml:space="preserve">
+    <value>Chico = sombra dura y marcada · grande = difuminada</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Contorno" xml:space="preserve">
+    <value>Contorno</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ContornoAyuda" xml:space="preserve">
+    <value>Un borde alrededor de cada letra: la salva cuando el fondo tiene el mismo color que el texto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.GrosorAyuda" xml:space="preserve">
+    <value>0 = sin contorno</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ColorContorno" xml:space="preserve">
+    <value>Color del contorno</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Franjas" xml:space="preserve">
+    <value>Franjas detrás de cada renglón</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FranjasAyuda" xml:space="preserve">
+    <value>Una franja de color detrás de cada renglón, como un subtítulo: la letra se lee sobre cualquier video o foto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SinFranjas" xml:space="preserve">
+    <value>Sin franjas</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FranjasTexto" xml:space="preserve">
+    <value>Al ancho del texto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FranjasPantalla" xml:space="preserve">
+    <value>De borde a borde de la pantalla</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FranjasNegras" xml:space="preserve">
+    <value>Negras, letra blanca</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FranjasBlancas" xml:space="preserve">
+    <value>Blancas, letra negra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ColorFranja" xml:space="preserve">
+    <value>Color de la franja</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Opacidad" xml:space="preserve">
+    <value>Opacidad</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.OpacidadAyuda" xml:space="preserve">
+    <value>100 = franja llena · menos = se ve el fondo a través</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FondoTransparente" xml:space="preserve">
+    <value>Fondo transparente</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FondoTransparenteAyuda" xml:space="preserve">
+    <value>Con el fondo transparente, detrás de la letra se ve el video o la imagen que pongas desde Medios. Es lo que conviene casi siempre.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ImagenPropia" xml:space="preserve">
+    <value>Imagen de fondo propia del tema</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.QuitarImagen" xml:space="preserve">
+    <value>Quitar la imagen</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Examinar" xml:space="preserve">
+    <value>Examinar…</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Oscurecer" xml:space="preserve">
+    <value>Oscurecer el fondo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.OscurecerAyuda" xml:space="preserve">
+    <value>Una capa negra sobre el fondo, para que la letra se lea mejor</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.LeyendaAyuda" xml:space="preserve">
+    <value>La leyenda es el renglón chico: en las canciones, el título y el autor; en la Biblia, la cita.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.MostrarLeyenda" xml:space="preserve">
+    <value>Mostrar la leyenda</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.LeyendaDonde" xml:space="preserve">
+    <value>Dónde va</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.LeyendaTamano" xml:space="preserve">
+    <value>Tamaño</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ColorLeyenda" xml:space="preserve">
+    <value>Color de la leyenda</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CitaVersiculo" xml:space="preserve">
+    <value>La cita y el versículo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.MostrarVersion" xml:space="preserve">
+    <value>Mostrar la versión junto a la cita</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.NumeroVersiculo" xml:space="preserve">
+    <value>Número de versículo en el texto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Selah" xml:space="preserve">
+    <value>Mostrar «Selah» y los títulos de los Salmos</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SelahAyuda" xml:space="preserve">
+    <value>Destildada (lo normal), «Selah» y los títulos de los Salmos que traen algunas Biblias no se proyectan.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DividirAyuda" xml:space="preserve">
+    <value>Un versículo largo pasa en varias diapositivas, con la cita marcada (1/2), (2/2). Se corta de preferencia en un punto, después en una coma, y nunca en medio de una palabra.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.MaximoAyuda" xml:space="preserve">
+    <value>Cuentan las letras, los espacios y los signos. El tamaño de la letra y «Se achica hasta» siguen valiendo para cada parte.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DosVersiones" xml:space="preserve">
+    <value>Cuando se proyectan dos versiones</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SegundaIgual" xml:space="preserve">
+    <value>La segunda se ve igual que la primera</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SegundaTamano" xml:space="preserve">
+    <value>Tamaño de la segunda (% de la primera)</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SegundaCursiva" xml:space="preserve">
+    <value>En cursiva</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SegundaColor" xml:space="preserve">
+    <value>Color de la segunda</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UsarCanciones" xml:space="preserve">
+    <value>Usar en canciones</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UsarCancionesAyuda" xml:space="preserve">
+    <value>Este tema pasa a ser el de todas las canciones que no tengan uno propio</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UsarBiblia" xml:space="preserve">
+    <value>Usar en Biblia</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UsarBibliaAyuda" xml:space="preserve">
+    <value>Este tema pasa a ser el que usa toda la Biblia</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Deshacer" xml:space="preserve">
+    <value>Deshacer cambios</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DeshacerAyuda" xml:space="preserve">
+    <value>El tema vuelve a como estaba guardado</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Guardar" xml:space="preserve">
+    <value>Guardar tema</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.GuardarAyuda" xml:space="preserve">
+    <value>Guarda y cierra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SinGuardar" xml:space="preserve">
+    <value>●  Cambios sin guardar</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Titulo" xml:space="preserve">
+    <value>Diseño de la canción</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Diapositivas" xml:space="preserve">
+    <value>DIAPOSITIVAS</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.NuevaAyuda" xml:space="preserve">
+    <value>Agrega una diapositiva vacía después de la elegida, lista para escribir. Si queda vacía, no se guarda.</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Nueva" xml:space="preserve">
+    <value> Nueva diapositiva</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Pista" xml:space="preserve">
+    <value>Clic en un cuadro para elegirlo · doble clic para escribir · Tab pasa al siguiente · arrastrá la caja para moverla y las esquinas para el tamaño · el panel derecho da formato.</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.LienzoAyuda" xml:space="preserve">
+    <value>Doble clic para escribir · flechas para ajustar fino</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Formato" xml:space="preserve">
+    <value>FORMATO — </value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.QueEditaAyuda" xml:space="preserve">
+    <value>Lo que edita la caja del lienzo: la letra de la canción o uno de los cuadros agregados</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AgregarTextoAyuda" xml:space="preserve">
+    <value>Agrega otro cuadro a esta diapositiva: un título, una referencia, una traducción</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.TraerAyuda" xml:space="preserve">
+    <value>Dibuja el cuadro elegido encima de los demás, un lugar</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Traer" xml:space="preserve">
+    <value> Traer adelante</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.EnviarAyuda" xml:space="preserve">
+    <value>Dibuja el cuadro elegido debajo de los demás, un lugar</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Enviar" xml:space="preserve">
+    <value> Enviar atrás</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Caja" xml:space="preserve">
+    <value>Caja</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Tamano" xml:space="preserve">
+    <value>Tamaño de letra (puntos)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraNegrita" xml:space="preserve">
+    <value>B</value>
+    <comment>Diseñador de la canción. inicial del botón, igual en los cuatro</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraCursiva" xml:space="preserve">
+    <value>I</value>
+    <comment>Diseñador de la canción. inicial del botón, igual en los cuatro</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraSubrayado" xml:space="preserve">
+    <value>U</value>
+    <comment>Diseñador de la canción. inicial del botón, igual en los cuatro</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraTachado" xml:space="preserve">
+    <value>S</value>
+    <comment>Diseñador de la canción. inicial del botón, igual en los cuatro</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Mayusculas" xml:space="preserve">
+    <value>Uso de mayúscula</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Ninguno" xml:space="preserve">
+    <value>Ninguno</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.TodasMayusculas" xml:space="preserve">
+    <value>Todas mayúsculas</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CadaPalabra" xml:space="preserve">
+    <value>Mayúscula en cada palabra</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Inicial" xml:space="preserve">
+    <value>Mayúscula inicial</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Minusculas" xml:space="preserve">
+    <value>Todas minúsculas</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.ColorTexto" xml:space="preserve">
+    <value>Color del texto</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AlinH" xml:space="preserve">
+    <value>Alineación horizontal</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Izq" xml:space="preserve">
+    <value> Izq</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Centro" xml:space="preserve">
+    <value> Centro</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Der" xml:space="preserve">
+    <value> Der</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AlinV" xml:space="preserve">
+    <value>Alineación vertical</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Arriba" xml:space="preserve">
+    <value> Arriba</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Abajo" xml:space="preserve">
+    <value> Abajo</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Interlineado" xml:space="preserve">
+    <value>Interlineado (1,00 = normal)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Contorno" xml:space="preserve">
+    <value>Contorno de la letra</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.ContornoAyuda" xml:space="preserve">
+    <value>Un borde alrededor de cada letra: sirve cuando la letra blanca cae sobre un fondo blanco</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.ColorContorno" xml:space="preserve">
+    <value>Elegir el color del contorno</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.UnaLinea" xml:space="preserve">
+    <value>Ajustar a una línea</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.UnaLineaAyuda" xml:space="preserve">
+    <value>Achica el texto hasta que cada renglón entre en una sola línea</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.TamanoCaja" xml:space="preserve">
+    <value>Tamaño de la caja (% de la pantalla)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AlInstante" xml:space="preserve">
+    <value>%  · aplica al instante</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PosHAntes" xml:space="preserve">
+    <value>Posición horizontal (izquierda </value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PosHDespues" xml:space="preserve">
+    <value> derecha)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarIzqAyuda" xml:space="preserve">
+    <value>Pegar la caja al borde izquierdo</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarIzq" xml:space="preserve">
+    <value>  Izquierda</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarHAyuda" xml:space="preserve">
+    <value>Centrar la caja entre los bordes izquierdo y derecho</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarBoton" xml:space="preserve">
+    <value>  Centro</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarDerAyuda" xml:space="preserve">
+    <value>Pegar la caja al borde derecho</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarDer" xml:space="preserve">
+    <value>  Derecha</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PosVAntes" xml:space="preserve">
+    <value>Posición vertical (arriba </value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PosVDespues" xml:space="preserve">
+    <value> abajo)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarArribaAyuda" xml:space="preserve">
+    <value>Pegar la caja al borde de arriba</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarArriba" xml:space="preserve">
+    <value>  Arriba</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarVAyuda" xml:space="preserve">
+    <value>Centrar la caja entre arriba y abajo</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarAbajoAyuda" xml:space="preserve">
+    <value>Pegar la caja al borde de abajo</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarAbajo" xml:space="preserve">
+    <value>  Abajo</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarTodo" xml:space="preserve">
+    <value>Centrar en toda la pantalla</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarTodoAyuda" xml:space="preserve">
+    <value>Centra la caja horizontal y verticalmente de una vez</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Exactos" xml:space="preserve">
+    <value>Posición y tamaño exactos (px sobre 1920×1080)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.EjeX" xml:space="preserve">
+    <value>X</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.EjeY" xml:space="preserve">
+    <value>Y</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AplicarTodas" xml:space="preserve">
+    <value>Aplicar formato a todas</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AplicarTodasAyuda" xml:space="preserve">
+    <value>Copia el formato (y la caja) de esta diapositiva al resto de la canción</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Restablecer" xml:space="preserve">
+    <value>Restablecer diapositiva</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.RestablecerAyuda" xml:space="preserve">
+    <value>Esta diapositiva vuelve a seguir el tema</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="Placas.Disenador.Estilos" xml:space="preserve">
+    <value>ESTILOS</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.NuevoAyuda" xml:space="preserve">
+    <value>Un estilo nuevo, empezando por el clásico</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Nuevo" xml:space="preserve">
+    <value> Nuevo estilo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.DuplicarAyuda" xml:space="preserve">
+    <value>Una copia del estilo elegido, para probar cambios sin tocarlo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Duplicar" xml:space="preserve">
+    <value> Duplicar</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.BorrarAyuda" xml:space="preserve">
+    <value>Borra el estilo elegido. Las placas que lo usaban pasan al primero de la lista.</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.VolverAyuda" xml:space="preserve">
+    <value>Vuelve a sumar los estilos que trae el programa (Clásica, Moderna, Noticias…) que se hayan borrado</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Volver" xml:space="preserve">
+    <value> Volver a los estilos listos</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.VerEntrada" xml:space="preserve">
+    <value> Ver cómo entra</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.VerSalida" xml:space="preserve">
+    <value> Ver cómo sale</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.VistaAyuda" xml:space="preserve">
+    <value>Así se ve la placa sobre la pantalla. Los cambios se ven al instante; «Guardar» los deja para todas las placas que usan este estilo.</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.NombreEstilo" xml:space="preserve">
+    <value>NOMBRE DEL ESTILO</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Recuadro" xml:space="preserve">
+    <value>RECUADRO</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.ColorRecuadro" xml:space="preserve">
+    <value>Color del recuadro</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.SinRecuadroAyuda" xml:space="preserve">
+    <value>0: sin recuadro (sólo las letras)</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.AnchoAyuda" xml:space="preserve">
+    <value>0: el ancho que pidan las palabras</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.AltoAyuda" xml:space="preserve">
+    <value>0: el alto que pidan las palabras</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.TamanoAuto" xml:space="preserve">
+    <value>0 en el ancho o el alto: se acomoda a las palabras.</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.FranjaDonde" xml:space="preserve">
+    <value>Dónde</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.ALaIzquierda" xml:space="preserve">
+    <value>A la izquierda</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Abajo" xml:space="preserve">
+    <value>Abajo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Arriba" xml:space="preserve">
+    <value>Arriba</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.SinFranja" xml:space="preserve">
+    <value>Sin franja</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.SobreBloque" xml:space="preserve">
+    <value>El nombre sobre un bloque de este color</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Letras" xml:space="preserve">
+    <value>LETRAS</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Nombre" xml:space="preserve">
+    <value>Nombre</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.TamanoNombre" xml:space="preserve">
+    <value>Tamaño del nombre</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.ColorNombre" xml:space="preserve">
+    <value>Color del nombre</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Cargo" xml:space="preserve">
+    <value>Cargo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.TamanoCargo" xml:space="preserve">
+    <value>Tamaño del cargo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.ColorCargo" xml:space="preserve">
+    <value>Color del cargo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.NombreNegrita" xml:space="preserve">
+    <value>Nombre en negrita</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Mayusculas" xml:space="preserve">
+    <value>Todo en mayúsculas</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.SombraAyuda" xml:space="preserve">
+    <value>Una sombra suave detrás de las letras, para un estilo sin recuadro</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Lugar" xml:space="preserve">
+    <value>LUGAR</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Posicion" xml:space="preserve">
+    <value>Posición</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.DesdeAbajo" xml:space="preserve">
+    <value>Desde abajo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.DelCostado" xml:space="preserve">
+    <value>Del costado</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Movimiento" xml:space="preserve">
+    <value>MOVIMIENTO</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Milesimas" xml:space="preserve">
+    <value>milésimas</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.EntradaAyuda" xml:space="preserve">
+    <value>Cuánto tarda en entrar, en milésimas de segundo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.SalidaAyuda" xml:space="preserve">
+    <value>Cuánto tarda en irse, en milésimas de segundo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.MilesimasAyuda" xml:space="preserve">
+    <value>400 milésimas es casi medio segundo; 0, sin movimiento.</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.FormatoDe" xml:space="preserve">
+    <value>FORMATO — {0}</value>
+    <comment>Título del panel de formato. {0}: nombre de la diapositiva.</comment>
+  </data>
+  <data name="Medios.Inspector.Titulo" xml:space="preserve">
+    <value>Propiedades del medio</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Pestana" xml:space="preserve">
+    <value>Pestaña</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Fecha" xml:space="preserve">
+    <value>Fecha del evento (opcional)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.FechaAyuda" xml:space="preserve">
+    <value>El día del evento que anuncia. Se elige en el calendario. Sin fecha: no vence nunca.</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.SacarFechaNombre" xml:space="preserve">
+    <value>Sacar la fecha del evento</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.SacarFechaAyuda" xml:space="preserve">
+    <value>Sacar la fecha: no vence nunca</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.SeQueda" xml:space="preserve">
+    <value>se queda</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DiasAyuda" xml:space="preserve">
+    <value>Cuántos días después del evento sigue en esta pestaña antes de pasar a «Eventos pasados»</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DiasMas" xml:space="preserve">
+    <value>días más</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Comportamiento" xml:space="preserve">
+    <value>Comportamiento</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Fondo" xml:space="preserve">
+    <value>Fondo (detrás del texto, en bucle)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.PrimerPlano" xml:space="preserve">
+    <value>Primer plano (pantalla completa, tapa el texto)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Escala" xml:space="preserve">
+    <value>Escala (si no tiene la forma de la pantalla)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.AjustarEntero" xml:space="preserve">
+    <value>Ajustar (entero, con bordes)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Estirar" xml:space="preserve">
+    <value>Estirar (deforma)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Encuadre" xml:space="preserve">
+    <value>Encuadre</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Zoom" xml:space="preserve">
+    <value>Zoom</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.ZoomAyuda" xml:space="preserve">
+    <value>100 % es como está. Más acerca y recorta; menos aleja y deja ver el relleno.</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Reencuadrar" xml:space="preserve">
+    <value>Reencuadrar</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.ReencuadrarAyuda" xml:space="preserve">
+    <value>Vuelve a 100 %, centrado y a pantalla completa</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Correr" xml:space="preserve">
+    <value>Correr</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.CorrerLadosAyuda" xml:space="preserve">
+    <value>Hacia los lados, en % de la pantalla</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.CorrerAltoAyuda" xml:space="preserve">
+    <value>Hacia arriba y abajo, en % de la pantalla</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.TamanoFijo" xml:space="preserve">
+    <value>Tamaño fijo en pantalla</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.TamanoFijoAyuda" xml:space="preserve">
+    <value>Para cuando la pantalla de la iglesia no tiene la forma de la imagen del proyector</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Medida" xml:space="preserve">
+    <value>Medida</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Px" xml:space="preserve">
+    <value>px</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.MedidasAyuda" xml:space="preserve">
+    <value>Medidas comunes, por si no querés escribirlas</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Medidas" xml:space="preserve">
+    <value>Medidas comunes…</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Medida1080" xml:space="preserve">
+    <value>1920 × 1080 (16:9, toda la pantalla)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Medida720" xml:space="preserve">
+    <value>1280 × 720 (16:9 más chico)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.MedidaCuadrado" xml:space="preserve">
+    <value>1080 × 1080 (cuadrado)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.MedidaVertical" xml:space="preserve">
+    <value>1080 × 1920 (vertical, celular)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Bordes" xml:space="preserve">
+    <value>Los bordes se rellenan con</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.BordesAyuda" xml:space="preserve">
+    <value>O, en lugar del color: la misma imagen o el mismo video, desenfocado (así parece uno solo, sin bordes), o una imagen o video de la biblioteca detrás</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.LienzoAyuda" xml:space="preserve">
+    <value>El rectángulo con borde blanco es la pantalla; lo oscurecido queda afuera. Arrastrá para correr la imagen (se pega al centro y a los bordes); la ruedita hace zoom. Con el cuadro elegido, las flechas del teclado la corren de a poquito (con Mayús, más).</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.LienzoPista" xml:space="preserve">
+    <value>Blanco = la pantalla · arrastrá para correr · ruedita = zoom · flechas = ajuste fino (Mayús: más)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Recorte" xml:space="preserve">
+    <value>Recorte del video (segundos)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Desde" xml:space="preserve">
+    <value>Desde</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DesdeAyuda" xml:space="preserve">
+    <value>Saltea el principio: la cortina o el logo con que arrancan muchos videos</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Hasta" xml:space="preserve">
+    <value>hasta</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.HastaAyuda" xml:space="preserve">
+    <value>0 = hasta el final</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Desenfoque" xml:space="preserve">
+    <value>Desenfoque del fondo</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DesenfoqueAyuda" xml:space="preserve">
+    <value>Difumina este fondo para que la letra encima se lea. 0 = nítido.</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DesenfoqueVivo" xml:space="preserve">
+    <value>%  · también se puede cambiar en vivo desde la barra de medios</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.AlTerminar" xml:space="preserve">
+    <value>Qué sigue cuando termina el video</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Bucle" xml:space="preserve">
+    <value>Repetir en bucle</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.UltimoCuadro" xml:space="preserve">
+    <value>Nada: queda en el último cuadro</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.MostrarLogo" xml:space="preserve">
+    <value>Mostrar el logo</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Seguir" xml:space="preserve">
+    <value>Seguir con otro medio de la biblioteca</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Duracion" xml:space="preserve">
+    <value>Cuánto tiempo se ve</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.DuracionAyuda" xml:space="preserve">
+    <value>0 = se queda hasta que cambies. Con un tiempo, se ve correr en la barra de reproducción (como un video): se puede pausar, adelantar o volver al principio.</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Segundos" xml:space="preserve">
+    <value>segundos (0 = hasta que cambies)</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.AlPasar" xml:space="preserve">
+    <value>Qué sigue pasados esos segundos</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Sale" xml:space="preserve">
+    <value>Nada: sale de la pantalla</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Siguiente" xml:space="preserve">
+    <value>Medio que sigue</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.SiguienteAyuda" xml:space="preserve">
+    <value>Se elige de la biblioteca; arranca solo cuando termina éste</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Silenciar" xml:space="preserve">
+    <value>Silenciar audio</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.VolumenInicial" xml:space="preserve">
+    <value>Volumen: 100</value>
+    <comment>Propiedades de un medio.</comment>
+  </data>
+  <data name="Logos.Titulo" xml:space="preserve">
+    <value>Logos de la iglesia</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Nuevo" xml:space="preserve">
+    <value>Nuevo logo</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Duplicar" xml:space="preserve">
+    <value>Duplicar el logo elegido</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Eliminar" xml:space="preserve">
+    <value>Eliminar el logo elegido</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Lista" xml:space="preserve">
+    <value>LOGOS</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Subir" xml:space="preserve">
+    <value>Subir en la lista</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Bajar" xml:space="preserve">
+    <value>Bajar en la lista</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.LienzoAyuda" xml:space="preserve">
+    <value>Con una imagen o un video: arrastrá para correrlo, la ruedita hace zoom, las flechas lo corren de a poquito (con Mayús, más).</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Nombre" xml:space="preserve">
+    <value>Nombre (el que ves al elegirlo)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Tipo" xml:space="preserve">
+    <value>Tipo de logo</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.TipoImagen" xml:space="preserve">
+    <value>Imagen (PNG, JPG…)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.TipoVideo" xml:space="preserve">
+    <value>Video en bucle</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.TipoTexto" xml:space="preserve">
+    <value>Texto libre</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Archivo" xml:space="preserve">
+    <value>Archivo</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Acomodo" xml:space="preserve">
+    <value>Cómo se acomoda en la pantalla</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Entero" xml:space="preserve">
+    <value>Entero (con bordes del color de fondo)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.BordesAyuda" xml:space="preserve">
+    <value>El color de fondo (más abajo), la misma imagen desenfocada (así parece una sola imagen, sin bordes), o una imagen de la biblioteca</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Silenciar" xml:space="preserve">
+    <value>Silenciar el audio del video</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Texto" xml:space="preserve">
+    <value>Texto a mostrar</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.TextoAyuda" xml:space="preserve">
+    <value>Podés usar varios renglones (ej. el nombre de la iglesia y el lema)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.TamanoLetra" xml:space="preserve">
+    <value>Tamaño de letra</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Paleta" xml:space="preserve">
+    <value>Paleta…</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.ColorFondo" xml:space="preserve">
+    <value>Color de fondo de la pantalla (y de los bordes)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.Desenfoque" xml:space="preserve">
+    <value>Desenfoque al usarlo como fondo (%)</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.DesenfoqueAyuda" xml:space="preserve">
+    <value>Cuando ponés el logo detrás de la letra conviene difuminarlo para que se lea</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Logos.GuardaAlCerrar" xml:space="preserve">
+    <value>Los cambios se guardan al cerrar.</value>
+    <comment>Ventana de logos.</comment>
+  </data>
+  <data name="Medios.Inspector.Volumen" xml:space="preserve">
+    <value>Volumen: {0:0}</value>
+    <comment>Volumen del medio. {0}: de 0 a 100.</comment>
+  </data>
+  <data name="Escenario.Editor.Titulo" xml:space="preserve">
+    <value>Editor del escenario</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Lista" xml:space="preserve">
+    <value>ESCENARIOS</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.ListaAyuda" xml:space="preserve">
+    <value>Cada escenario es una pantalla armada: elegí cuál editar</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Nuevo" xml:space="preserve">
+    <value>Un escenario nuevo, en blanco</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Duplicar" xml:space="preserve">
+    <value>Duplicar este escenario para armar uno parecido</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Renombrar" xml:space="preserve">
+    <value>Cambiarle el nombre</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Eliminar" xml:space="preserve">
+    <value>Eliminar este escenario</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Usar" xml:space="preserve">
+    <value>Usar este escenario</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.UsarAyuda" xml:space="preserve">
+    <value>Es el que se muestra en la pantalla de escenario. Se cambia también desde el ▾ junto al botón Escenario.</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Recuadros" xml:space="preserve">
+    <value>RECUADROS</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.AgregarAyuda" xml:space="preserve">
+    <value>Agregar un recuadro: elegís qué muestra</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Agregar" xml:space="preserve">
+    <value> Recuadro ▾</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.DuplicarRecuadro" xml:space="preserve">
+    <value>Duplicar el recuadro elegido</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Quitar" xml:space="preserve">
+    <value>Quitar el recuadro elegido (Suprimir)</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Pista" xml:space="preserve">
+    <value>Arrastrá un recuadro para moverlo y sus manijas para agrandarlo. Flechas: mover de a 1 (con Mayús, de a 10). Suprimir lo quita. El tamaño de letra se achica solo si el texto no entra.</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.QueMuestra" xml:space="preserve">
+    <value>Qué muestra</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Lugar" xml:space="preserve">
+    <value>Lugar y tamaño del recuadro</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Transmision.Editor.Titulo" xml:space="preserve">
+    <value>Estilos de la transmisión</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Biblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Canciones" xml:space="preserve">
+    <value>Canciones</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ComoProyector" xml:space="preserve">
+    <value>Igual que en el proyector</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ComoProyectorAyuda" xml:space="preserve">
+    <value>Esta capa usa el diseño de la diapositiva, como antes. Apaga todo lo demás.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.PlantillasAyuda" xml:space="preserve">
+    <value>Un clic cambia la placa, los colores y la letra. La posición, las mayúsculas y el fondo quedan como están.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Posicion" xml:space="preserve">
+    <value>1 · Posición</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Superior" xml:space="preserve">
+    <value>Superior</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Inferior" xml:space="preserve">
+    <value>Inferior</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Placa" xml:space="preserve">
+    <value>2 · Placa</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Ninguna" xml:space="preserve">
+    <value>Ninguna</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.PlacaPestana" xml:space="preserve">
+    <value>Pestaña</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Vidrio" xml:space="preserve">
+    <value>Vidrio</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Solida" xml:space="preserve">
+    <value>Sólida</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Degrade" xml:space="preserve">
+    <value>Degradé</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Halo" xml:space="preserve">
+    <value>Halo</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Filete" xml:space="preserve">
+    <value>Filete</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.DegradeExtra" xml:space="preserve">
+    <value>Degradé oscuro desde el borde, detrás de la placa</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.DegradeExtraAyuda" xml:space="preserve">
+    <value>El mismo degradé de «Clásica», sumado a cualquier placa. Usa el color y la opacidad de la placa.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.IntensidadAyuda" xml:space="preserve">
+    <value>Qué tan oscuro se ve el degradé desde el borde. 100 % es como lo dibuja la placa; menos, más suave.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Letra" xml:space="preserve">
+    <value>3 · Letra</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Colores" xml:space="preserve">
+    <value>Colores</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Acento" xml:space="preserve">
+    <value>Acento</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.AcentoAyuda" xml:space="preserve">
+    <value>La pestaña, el filete y la línea</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ColorPlaca" xml:space="preserve">
+    <value>Placa</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.OpacidadAyuda" xml:space="preserve">
+    <value>Cuánto se ve la placa (o su sombra, su halo o su degradé). Con «Ninguna» no hay nada que atenuar</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.TamanoPlaca" xml:space="preserve">
+    <value>Tamaño de la placa</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Margen" xml:space="preserve">
+    <value>Margen</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.MargenAyuda" xml:space="preserve">
+    <value>Distancia que se deja libre desde el borde de la pantalla</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.MostrarEtiqueta" xml:space="preserve">
+    <value>Mostrar la etiqueta (CORO / la cita)</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.EtiquetaAyuda" xml:space="preserve">
+    <value>Tamaño de la etiqueta (CORO / la cita). 100 % es el tamaño de siempre</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ArribaLetra" xml:space="preserve">
+    <value>Arriba de la letra</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.AbajoLetra" xml:space="preserve">
+    <value>Abajo de la letra</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Extra" xml:space="preserve">
+    <value>▸  Configuración extra del recuadro</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ExtraAyuda" xml:space="preserve">
+    <value>Fondo, degradé, borde, esquinas y desenfoque del recuadro, con todo lo que quieras</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.SegunPlacaAyuda" xml:space="preserve">
+    <value>«Según la placa» deja el recuadro como lo dibuja la placa elegida. Cualquier otra opción lo reemplaza por el tuyo, con el color y la opacidad de «Colores».</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.SegunPlaca" xml:space="preserve">
+    <value>Según la placa</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.SinRecuadro" xml:space="preserve">
+    <value>Sin recuadro</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.DegradeTransparente" xml:space="preserve">
+    <value>Degradé a transparente</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.DireccionAyuda" xml:space="preserve">
+    <value>Hacia dónde se desvanece el degradé: 0° hacia arriba, 90° hacia la derecha, 180° hacia abajo, 270° hacia la izquierda</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ColorBorde" xml:space="preserve">
+    <value>Color del borde</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Espacio" xml:space="preserve">
+    <value>Espacio adentro</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.EspacioAyuda" xml:space="preserve">
+    <value>Aire entre el borde del recuadro y la letra. 100 % es el de siempre</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Desenfoque" xml:space="preserve">
+    <value>Desenfoque</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.DesenfoqueAyuda" xml:space="preserve">
+    <value>Desenfoca lo que hay detrás del recuadro (la cámara). Se nota con una opacidad baja</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.FondoFijo" xml:space="preserve">
+    <value>Fondo fijo</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ImagenVideo" xml:space="preserve">
+    <value>Imagen o video…</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ColorFondo" xml:space="preserve">
+    <value>Color del fondo</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ElegirArchivo" xml:space="preserve">
+    <value>Elegir archivo…</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.FondoAyuda" xml:space="preserve">
+    <value>El fondo queda fijo detrás de la letra mientras la transmisión esté prendida. Un video va en bucle y sin sonido.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.VerNavegador" xml:space="preserve">
+    <value>Ver en el navegador</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Fabrica" xml:space="preserve">
+    <value>Volver a los de fábrica</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Ventana.Titulo" xml:space="preserve">
+    <value>Salida para OBS o vMix</value>
+    <comment>Ventana de la salida para OBS o vMix.</comment>
+  </data>
+  <data name="Remoto.Ventana.Titulo" xml:space="preserve">
+    <value>Controlar desde el celular</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.Encabezado" xml:space="preserve">
+    <value>Control desde el celular</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.MismaRed" xml:space="preserve">
+    <value>El celular tiene que estar en la misma red wifi que esta computadora.</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.Escanea" xml:space="preserve">
+    <value>Escaneá el código, o escribí esta dirección en el navegador del celular:</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.DireccionAyuda" xml:space="preserve">
+    <value>Podés copiarla y mandársela por mensaje a quien vaya a manejar</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.Pin" xml:space="preserve">
+    <value>PIN</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.PinUnaVez" xml:space="preserve">
+    <value>Se pide una sola vez en cada celular.</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.CambiarPinAyuda" xml:space="preserve">
+    <value>Genera un PIN nuevo: los celulares que tenían el anterior tienen que escribir el nuevo</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.SalidaAntes" xml:space="preserve">
+    <value>La salida para OBS o vMix ahora está en el menú </value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.Apagar" xml:space="preserve">
+    <value>Apagar el control remoto</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.ApagarAyuda" xml:space="preserve">
+    <value>Deja de escuchar en la red hasta que lo vuelvas a prender</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Controles.Numero.Bajar" xml:space="preserve">
+    <value>Bajar (Shift = paso grande)</value>
+    <comment>Campo numérico.</comment>
+  </data>
+  <data name="Controles.Numero.Subir" xml:space="preserve">
+    <value>Subir (Shift = paso grande)</value>
+    <comment>Campo numérico.</comment>
+  </data>
+  <data name="Controles.Numero.Ayuda" xml:space="preserve">
+    <value>Escribí el número, o usá − / + · rueda del mouse y flechas ↑↓ también</value>
+    <comment>Campo numérico.</comment>
+  </data>
+  <data name="Salida.Ventana.Volver" xml:space="preserve">
+    <value>Para volver al programa: tecla Esc o doble clic en esta pantalla</value>
+    <comment>Cartel del programa sobre la salida.</comment>
+  </data>
+  <data name="Escenario.Ventana.Cerrar" xml:space="preserve">
+    <value>Doble clic en esta pantalla para cerrar el escenario</value>
+    <comment>Cartel del programa sobre el escenario.</comment>
+  </data>
+  <data name="Escenario.Ventana.IgualPrincipal" xml:space="preserve">
+    <value>Igual a la pantalla principal</value>
+    <comment>Texto del escenario cuando repite la pantalla principal.</comment>
+  </data>
+  <data name="Falta.Mac.Mensaje" xml:space="preserve">
+    <value>Esto todavía no está en la versión de Mac.</value>
+    <comment>Aviso de algo que todavía no está en la Mac.</comment>
+  </data>
+  <data name="Falta.Mac.Titulo" xml:space="preserve">
+    <value>Todavía no</value>
+    <comment>Aviso de algo que todavía no está en la Mac.</comment>
+  </data>
+  <data name="Principal.Estado.HuboError" xml:space="preserve">
+    <value>Hubo un error; el programa sigue. Quedó anotado en el registro.</value>
+    <comment>Barra de estado después de un error.</comment>
+  </data>
+  <data name="Copias.Restaurar.Hecha" xml:space="preserve">
+    <value>Por las dudas, la biblioteca que tenías antes quedó guardada en:
+
+{0}</value>
+    <comment>Aviso al abrir después de restaurar una copia. {0}: ruta.</comment>
+  </data>
+  <data name="Copias.Restaurar.HechaTitulo" xml:space="preserve">
+    <value>Se restauró la copia de seguridad</value>
+    <comment>Aviso al abrir después de restaurar una copia. {0}: ruta.</comment>
+  </data>
+  <data name="Copias.Restaurar.Fallo" xml:space="preserve">
+    <value>Suele ser otra ventana de EcclesiaCast abierta. Cerralas todas y volvé a abrir el programa; la copia sigue esperando y se restaura sola.
+
+Detalle: {0}</value>
+    <comment>Aviso al abrir si no se pudo restaurar. {0}: detalle del error.</comment>
+  </data>
+  <data name="Copias.Restaurar.FalloTitulo" xml:space="preserve">
+    <value>No se pudo restaurar la copia: algo está usando la biblioteca</value>
+    <comment>Aviso al abrir si no se pudo restaurar. {0}: detalle del error.</comment>
+  </data>
+  <data name="Salida.Desconectada.Mensaje" xml:space="preserve">
+    <value>Se desconectó la pantalla de la salida ({0}) y la salida se apagó. Cuando la vuelvas a enchufar, prendé la salida otra vez.</value>
+    <comment>Aviso de pantalla desconectada. {0}: nombre de la pantalla.</comment>
+  </data>
+  <data name="Salida.Desconectada.Titulo" xml:space="preserve">
+    <value>Se desconectó la pantalla de la salida</value>
+    <comment>Aviso de pantalla desconectada. {0}: nombre de la pantalla.</comment>
+  </data>
+  <data name="Escenario.Desconectada.Mensaje" xml:space="preserve">
+    <value>Se desconectó la pantalla del escenario ({0}) y el escenario se apagó.</value>
+    <comment>Aviso de pantalla del escenario desconectada. {0}: nombre de la pantalla.</comment>
+  </data>
+  <data name="Escenario.Desconectada.Titulo" xml:space="preserve">
+    <value>Se desconectó la pantalla del escenario</value>
+    <comment>Aviso de pantalla del escenario desconectada. {0}: nombre de la pantalla.</comment>
+  </data>
 </root>

@@ -46,7 +46,7 @@ public sealed class AvaloniaFontCatalog : IFontCatalog
 
     /// <summary>The name of the font drawn for <paramref name="family"/> on this computer.</summary>
     public string ResolveName(string? family) =>
-        FontSubstitutes.Resolve(string.IsNullOrWhiteSpace(family) ? "Segoe UI" : family, _system, Installed.Contains);
+        FontSubstitutes.Resolve(string.IsNullOrWhiteSpace(family) ? "Segoe UI" : family, _system, Installed.Contains); // no se traduce: font name
 
     /// <summary>
     /// The font drawn for <paramref name="family"/>: the installed one, or the

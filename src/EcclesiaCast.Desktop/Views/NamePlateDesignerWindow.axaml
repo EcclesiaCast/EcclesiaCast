@@ -3,7 +3,7 @@
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.NamePlateDesignerWindow"
-        Title="Estilos de placa"
+        Title="{t:T Placas.Disenador.EstilosTitulo}"
         Width="1180" Height="780" MinWidth="980" MinHeight="620">
     <!-- Los estilos de las placas de nombre (GitHub #37, pedido del 19/11): a la izquierda
          la lista, en el medio cómo se ve, a la derecha todas las opciones. Copia de
@@ -72,29 +72,29 @@
         <!-- ── Lista de estilos ── -->
         <Border Theme="{StaticResource Panel}">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Top" Text="ESTILOS" Theme="{StaticResource PanelTitle}"/>
+                <TextBlock DockPanel.Dock="Top" Text="{t:T Placas.Disenador.Estilos}" Theme="{StaticResource PanelTitle}"/>
                 <StackPanel DockPanel.Dock="Bottom" Margin="8,6,8,10">
                     <Button Theme="{StaticResource DarkButton}" Padding="8,6" HorizontalAlignment="Stretch"
-                            Click="New_Click" ToolTip.Tip="Un estilo nuevo, empezando por el clásico">
-                        <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" Nuevo estilo"/></TextBlock>
+                            Click="New_Click" ToolTip.Tip="{t:T Placas.Disenador.NuevoAyuda}">
+                        <TextBlock><Run Classes="sign" Text="➕"/><Run Text="{t:T Placas.Disenador.Nuevo}"/></TextBlock>
                     </Button>
                     <Button Theme="{StaticResource DarkButton}" Padding="8,6" Margin="0,6,0,0" HorizontalAlignment="Stretch"
                             Click="Duplicate_Click"
-                            ToolTip.Tip="Una copia del estilo elegido, para probar cambios sin tocarlo">
-                        <TextBlock><Run Classes="sign" Text="⧉"/><Run Text=" Duplicar"/></TextBlock>
+                            ToolTip.Tip="{t:T Placas.Disenador.DuplicarAyuda}">
+                        <TextBlock><Run Classes="sign" Text="⧉"/><Run Text="{t:T Placas.Disenador.Duplicar}"/></TextBlock>
                     </Button>
                     <Button Name="DeleteButton" Theme="{StaticResource DarkButton}" Padding="8,6" Margin="0,6,0,0"
                             HorizontalAlignment="Stretch" Click="Delete_Click"
-                            ToolTip.Tip="Borra el estilo elegido. Las placas que lo usaban pasan al primero de la lista.">
+                            ToolTip.Tip="{t:T Placas.Disenador.BorrarAyuda}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                             <PathIcon Data="{StaticResource TrashSign}" Width="12" Height="12" VerticalAlignment="Center"/>
-                            <TextBlock Text="Borrar" Margin="4,0,0,0"/>
+                            <TextBlock Text="{t:T Galeria.Borrar}" Margin="4,0,0,0"/>
                         </StackPanel>
                     </Button>
                     <Button Theme="{StaticResource DarkButton}" Padding="8,6" Margin="0,14,0,0" HorizontalAlignment="Stretch"
                             FontSize="11" Click="Restore_Click"
-                            ToolTip.Tip="Vuelve a sumar los estilos que trae el programa (Clásica, Moderna, Noticias…) que se hayan borrado">
-                        <TextBlock><Run Classes="sign" Text="↺"/><Run Text=" Volver a los estilos listos"/></TextBlock>
+                            ToolTip.Tip="{t:T Placas.Disenador.VolverAyuda}">
+                        <TextBlock><Run Classes="sign" Text="↺"/><Run Text="{t:T Placas.Disenador.Volver}"/></TextBlock>
                     </Button>
                 </StackPanel>
                 <ListBox Name="StyleList" Background="Transparent" BorderThickness="0" Foreground="White" FontSize="13"
@@ -107,14 +107,14 @@
             <controls:DesignShapeBar Name="ShapeBar" DockPanel.Dock="Top"/>
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
                 <Button Name="PlayInButton" Theme="{StaticResource DarkButton}" Padding="12,6" Click="PlayIn_Click">
-                    <TextBlock><Run Classes="sign" Text="▶"/><Run Text=" Ver cómo entra"/></TextBlock>
+                    <TextBlock><Run Classes="sign" Text="▶"/><Run Text="{t:T Placas.Disenador.VerEntrada}"/></TextBlock>
                 </Button>
                 <Button Name="PlayOutButton" Theme="{StaticResource DarkButton}" Padding="12,6" Margin="8,0,0,0" Click="PlayOut_Click">
-                    <TextBlock><Run Classes="sign" Text="◼"/><Run Text=" Ver cómo sale"/></TextBlock>
+                    <TextBlock><Run Classes="sign" Text="◼"/><Run Text="{t:T Placas.Disenador.VerSalida}"/></TextBlock>
                 </Button>
             </StackPanel>
             <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8"
-                       Text="Así se ve la placa sobre la pantalla. Los cambios se ven al instante; «Guardar» los deja para todas las placas que usan este estilo."/>
+                       Text="{t:T Placas.Disenador.VistaAyuda}"/>
             <Border Background="#0B0D12" CornerRadius="6" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
                 <controls:AspectFitBox Name="PreviewBox" AspectRatio="1.7777" MaxBoxHeight="2000" FitsHeight="True" Margin="10">
                     <!-- Con una letra de ejemplo detrás, como en el proyector -->
@@ -127,7 +127,7 @@
         <Border Grid.Column="4" Theme="{StaticResource Panel}">
             <ScrollViewer Name="OptionsScroll" VerticalScrollBarVisibility="Auto" Padding="14,4,14,12">
                 <StackPanel>
-                    <TextBlock Text="NOMBRE DEL ESTILO" Classes="section" Margin="0,8,0,6"/>
+                    <TextBlock Text="{t:T Placas.Disenador.NombreEstilo}" Classes="section" Margin="0,8,0,6"/>
                     <TextBox Name="NameBox" Classes="field"/>
 
                     <TextBlock Text="{t:T Placas.Disenador.Diseno}" Classes="section"/>
@@ -169,65 +169,65 @@
                         <CheckBox Name="DecorCheck" Content="{t:T Placas.Disenador.Adornos}" Margin="0,6,0,0"/>
                     </StackPanel>
 
-                    <TextBlock Text="RECUADRO" Classes="section"/>
+                    <TextBlock Text="{t:T Placas.Disenador.Recuadro}" Classes="section"/>
                     <DockPanel>
-                        <TextBlock Text="Color" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T Fondo.Ventana.Color}" Classes="label" Width="92"/>
                         <Button DockPanel.Dock="Right" Name="BackSwatch" Theme="{StaticResource Swatch}" Click="Pick_Click"
-                                Tag="BackColorBox" ToolTip.Tip="Elegir de una paleta"
-                                AutomationProperties.Name="Color del recuadro"/>
+                                Tag="BackColorBox" ToolTip.Tip="{t:T Placas.Disenador.Paleta}"
+                                AutomationProperties.Name="{t:T Placas.Disenador.ColorRecuadro}"/>
                         <TextBox Name="BackColorBox" Classes="field"/>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
-                        <TextBlock Text="Opacidad" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T Temas.Editor.Opacidad}" Classes="label" Width="92"/>
                         <TextBlock DockPanel.Dock="Right" Text="{Binding #OpacitySlider.Value, StringFormat='{}{0:0} %'}"
                                    Foreground="{StaticResource MutedBrush}" FontSize="11" Width="40" TextAlignment="Right"
                                    VerticalAlignment="Center"/>
                         <Slider Name="OpacitySlider" Minimum="0" Maximum="100" VerticalAlignment="Center"
-                                ToolTip.Tip="0: sin recuadro (sólo las letras)"/>
+                                ToolTip.Tip="{t:T Placas.Disenador.SinRecuadroAyuda}"/>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
-                        <TextBlock Text="Esquinas" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T DisenoCancion.Elemento.Esquinas}" Classes="label" Width="92"/>
                         <controls:NumericField Name="CornerField" Minimum="0" Maximum="80" Step="2"/>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
-                        <TextBlock Text="Ancho" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T DisenoSermon.Ancho}" Classes="label" Width="92"/>
                         <controls:NumericField Name="WidthField" Minimum="0" Maximum="1800" Step="20"
-                                               ToolTip.Tip="0: el ancho que pidan las palabras"/>
+                                               ToolTip.Tip="{t:T Placas.Disenador.AnchoAyuda}"/>
                     </DockPanel>
                     <DockPanel Name="HeightRow" Margin="0,6,0,0">
-                        <TextBlock Text="Alto" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T DisenoSermon.Alto}" Classes="label" Width="92"/>
                         <controls:NumericField Name="HeightField" Minimum="0" Maximum="600" Step="10"
-                                               ToolTip.Tip="0: el alto que pidan las palabras"/>
+                                               ToolTip.Tip="{t:T Placas.Disenador.AltoAyuda}"/>
                     </DockPanel>
-                    <TextBlock Text="0 en el ancho o el alto: se acomoda a las palabras." FontSize="11"
+                    <TextBlock Text="{t:T Placas.Disenador.TamanoAuto}" FontSize="11"
                                Foreground="{StaticResource FaintBrush}" Margin="92,4,0,0" TextWrapping="Wrap"/>
 
                     <TextBlock Text="{t:T Placas.Disenador.SeccionColor}" Classes="section"/>
                     <DockPanel Name="AccentWhereRow">
-                        <TextBlock Text="Dónde" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T Placas.Disenador.FranjaDonde}" Classes="label" Width="92"/>
                         <ComboBox Name="AccentBox" HorizontalAlignment="Stretch">
-                            <ComboBoxItem Content="A la izquierda"/>
-                            <ComboBoxItem Content="Abajo"/>
-                            <ComboBoxItem Content="Arriba"/>
-                            <ComboBoxItem Content="Sin franja"/>
+                            <ComboBoxItem Content="{t:T Placas.Disenador.ALaIzquierda}"/>
+                            <ComboBoxItem Content="{t:T Placas.Disenador.Abajo}"/>
+                            <ComboBoxItem Content="{t:T Placas.Disenador.Arriba}"/>
+                            <ComboBoxItem Content="{t:T Placas.Disenador.SinFranja}"/>
                         </ComboBox>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
-                        <TextBlock Text="Color" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T Fondo.Ventana.Color}" Classes="label" Width="92"/>
                         <Button DockPanel.Dock="Right" Name="AccentSwatch" Theme="{StaticResource Swatch}" Click="Pick_Click"
-                                Tag="AccentColorBox" ToolTip.Tip="Elegir de una paleta"
-                                AutomationProperties.Name="Color de la franja"/>
+                                Tag="AccentColorBox" ToolTip.Tip="{t:T Placas.Disenador.Paleta}"
+                                AutomationProperties.Name="{t:T Temas.Editor.ColorFranja}"/>
                         <TextBox Name="AccentColorBox" Classes="field"/>
                     </DockPanel>
                     <DockPanel Name="AccentThicknessRow" Margin="0,6,0,0">
-                        <TextBlock Text="Grosor" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T DisenoCancion.Elemento.Grosor}" Classes="label" Width="92"/>
                         <controls:NumericField Name="AccentField" Minimum="0" Maximum="60" Step="2"/>
                     </DockPanel>
-                    <CheckBox Name="NameOnAccentCheck" Content="El nombre sobre un bloque de este color" Margin="0,8,0,0"/>
+                    <CheckBox Name="NameOnAccentCheck" Content="{t:T Placas.Disenador.SobreBloque}" Margin="0,8,0,0"/>
 
-                    <TextBlock Text="LETRAS" Classes="section"/>
+                    <TextBlock Text="{t:T Placas.Disenador.Letras}" Classes="section"/>
                     <DockPanel>
-                        <TextBlock Text="Tipografía" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T Temas.Editor.Tipografia}" Classes="label" Width="92"/>
                         <ComboBox Name="FontBox" IsEditable="True" HorizontalAlignment="Stretch"/>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
@@ -237,77 +237,77 @@
                     </DockPanel>
                     <!-- Nombre y cargo: tamaño, color y paleta -->
                     <DockPanel Margin="0,6,0,0">
-                        <TextBlock Text="Nombre" Classes="label" Width="72"/>
+                        <TextBlock Text="{t:T Placas.Disenador.Nombre}" Classes="label" Width="72"/>
                         <controls:NumericField DockPanel.Dock="Left" Width="104" Name="NameSizeField" Minimum="20" Maximum="160" Step="2"
-                                               ToolTip.Tip="Tamaño del nombre"/>
+                                               ToolTip.Tip="{t:T Placas.Disenador.TamanoNombre}"/>
                         <Button DockPanel.Dock="Right" Name="NameSwatch" Theme="{StaticResource Swatch}" Click="Pick_Click"
-                                Tag="NameColorBox" ToolTip.Tip="Color del nombre" AutomationProperties.Name="Color del nombre"/>
-                        <TextBox Name="NameColorBox" Classes="field" Margin="6,0,0,0" ToolTip.Tip="Color del nombre"/>
+                                Tag="NameColorBox" ToolTip.Tip="{t:T Placas.Disenador.ColorNombre}" AutomationProperties.Name="{t:T Placas.Disenador.ColorNombre}"/>
+                        <TextBox Name="NameColorBox" Classes="field" Margin="6,0,0,0" ToolTip.Tip="{t:T Placas.Disenador.ColorNombre}"/>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
-                        <TextBlock Text="Cargo" Classes="label" Width="72"/>
+                        <TextBlock Text="{t:T Placas.Disenador.Cargo}" Classes="label" Width="72"/>
                         <controls:NumericField DockPanel.Dock="Left" Width="104" Name="RoleSizeField" Minimum="14" Maximum="120" Step="2"
-                                               ToolTip.Tip="Tamaño del cargo"/>
+                                               ToolTip.Tip="{t:T Placas.Disenador.TamanoCargo}"/>
                         <Button DockPanel.Dock="Right" Name="RoleSwatch" Theme="{StaticResource Swatch}" Click="Pick_Click"
-                                Tag="RoleColorBox" ToolTip.Tip="Color del cargo" AutomationProperties.Name="Color del cargo"/>
-                        <TextBox Name="RoleColorBox" Classes="field" Margin="6,0,0,0" ToolTip.Tip="Color del cargo"/>
+                                Tag="RoleColorBox" ToolTip.Tip="{t:T Placas.Disenador.ColorCargo}" AutomationProperties.Name="{t:T Placas.Disenador.ColorCargo}"/>
+                        <TextBox Name="RoleColorBox" Classes="field" Margin="6,0,0,0" ToolTip.Tip="{t:T Placas.Disenador.ColorCargo}"/>
                     </DockPanel>
                     <WrapPanel Margin="0,8,0,0">
-                        <CheckBox Name="BoldCheck" Content="Nombre en negrita" Margin="0,0,14,6"/>
-                        <CheckBox Name="UpperCheck" Content="Todo en mayúsculas" Margin="0,0,14,6"/>
-                        <CheckBox Name="ShadowCheck" Content="Sombra" Margin="0,0,0,6"
-                                  ToolTip.Tip="Una sombra suave detrás de las letras, para un estilo sin recuadro"/>
+                        <CheckBox Name="BoldCheck" Content="{t:T Placas.Disenador.NombreNegrita}" Margin="0,0,14,6"/>
+                        <CheckBox Name="UpperCheck" Content="{t:T Placas.Disenador.Mayusculas}" Margin="0,0,14,6"/>
+                        <CheckBox Name="ShadowCheck" Content="{t:T DisenoCancion.Elemento.Sombra}" Margin="0,0,0,6"
+                                  ToolTip.Tip="{t:T Placas.Disenador.SombraAyuda}"/>
                     </WrapPanel>
 
-                    <TextBlock Text="LUGAR" Classes="section"/>
+                    <TextBlock Text="{t:T Placas.Disenador.Lugar}" Classes="section"/>
                     <DockPanel>
-                        <TextBlock Text="Posición" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T Placas.Disenador.Posicion}" Classes="label" Width="92"/>
                         <ComboBox Name="AlignBox" HorizontalAlignment="Stretch">
-                            <ComboBoxItem Content="Abajo a la izquierda"/>
-                            <ComboBoxItem Content="Abajo al centro"/>
-                            <ComboBoxItem Content="Abajo a la derecha"/>
+                            <ComboBoxItem Content="{t:T Area.Lugar.AbajoIzquierda}"/>
+                            <ComboBoxItem Content="{t:T Area.Lugar.AbajoCentro}"/>
+                            <ComboBoxItem Content="{t:T Area.Lugar.AbajoDerecha}"/>
                         </ComboBox>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
-                        <TextBlock Text="Desde abajo" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T Placas.Disenador.DesdeAbajo}" Classes="label" Width="92"/>
                         <controls:NumericField Name="BottomField" Minimum="0" Maximum="900" Step="10"/>
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
-                        <TextBlock Text="Del costado" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T Placas.Disenador.DelCostado}" Classes="label" Width="92"/>
                         <controls:NumericField Name="SideField" Minimum="0" Maximum="800" Step="10"/>
                     </DockPanel>
 
-                    <TextBlock Text="MOVIMIENTO" Classes="section"/>
+                    <TextBlock Text="{t:T Placas.Disenador.Movimiento}" Classes="section"/>
                     <DockPanel>
-                        <TextBlock Text="Entrada" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T Temas.Transicion.Entrada}" Classes="label" Width="92"/>
                         <ComboBox Name="EnterBox" HorizontalAlignment="Stretch"/>
                     </DockPanel>
                     <DockPanel Margin="92,4,0,0">
-                        <TextBlock DockPanel.Dock="Right" Text="milésimas" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                        <TextBlock DockPanel.Dock="Right" Text="{t:T Placas.Disenador.Milesimas}" FontSize="11" Foreground="{StaticResource MutedBrush}"
                                    VerticalAlignment="Center" Margin="8,0,0,0"/>
                         <controls:NumericField Name="EnterMsField" Minimum="0" Maximum="3000" Step="50"
-                                               ToolTip.Tip="Cuánto tarda en entrar, en milésimas de segundo"/>
+                                               ToolTip.Tip="{t:T Placas.Disenador.EntradaAyuda}"/>
                     </DockPanel>
                     <DockPanel Margin="0,8,0,0">
-                        <TextBlock Text="Salida" Classes="label" Width="92"/>
+                        <TextBlock Text="{t:T Temas.Transicion.Salida}" Classes="label" Width="92"/>
                         <ComboBox Name="ExitBox" HorizontalAlignment="Stretch"/>
                     </DockPanel>
                     <DockPanel Margin="92,4,0,0">
-                        <TextBlock DockPanel.Dock="Right" Text="milésimas" FontSize="11" Foreground="{StaticResource MutedBrush}"
+                        <TextBlock DockPanel.Dock="Right" Text="{t:T Placas.Disenador.Milesimas}" FontSize="11" Foreground="{StaticResource MutedBrush}"
                                    VerticalAlignment="Center" Margin="8,0,0,0"/>
                         <controls:NumericField Name="ExitMsField" Minimum="0" Maximum="3000" Step="50"
-                                               ToolTip.Tip="Cuánto tarda en irse, en milésimas de segundo"/>
+                                               ToolTip.Tip="{t:T Placas.Disenador.SalidaAyuda}"/>
                     </DockPanel>
-                    <TextBlock Text="400 milésimas es casi medio segundo; 0, sin movimiento." FontSize="11"
+                    <TextBlock Text="{t:T Placas.Disenador.MilesimasAyuda}" FontSize="11"
                                Foreground="{StaticResource FaintBrush}" Margin="92,4,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
             </ScrollViewer>
         </Border>
 
         <StackPanel Grid.Row="1" Grid.ColumnSpan="5" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-            <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True" Padding="20,8"
+            <Button Name="CancelButton" Content="{t:T Actualizar.Cancelar}" Theme="{StaticResource DarkButton}" IsCancel="True" Padding="20,8"
                     Click="Cancel_Click"/>
-            <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" Padding="24,8" Margin="10,0,0,0"
+            <Button Name="SaveButton" Content="{t:T Musica.YouTube.Guardar}" Theme="{StaticResource AccentButton}" Padding="24,8" Margin="10,0,0,0"
                     Click="Save_Click"/>
         </StackPanel>
     </Grid>

@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using System.Reflection;
 using EcclesiaCast.Presentation.Services;
 using Serilog;
@@ -19,7 +20,7 @@ namespace EcclesiaCast.Desktop.Services;
 /// </summary>
 public class NotOnMacYet : DispatchProxy
 {
-    public const string Message = "Esto todavía no está en la versión de Mac.";
+    public static string Message => Textos.Falta_Mac_Mensaje;
 
     private string _name = string.Empty;
     private bool _silent;
@@ -48,7 +49,7 @@ public class NotOnMacYet : DispatchProxy
         {
             Log.Information("Todavía no está en Mac: {Service}.{Method}", _name, method.Name);
             if (!_silent)
-                Notice.Show(Message, "Todavía no", NoticeKind.Info);
+                Notice.Show(Message, Textos.Falta_Mac_Titulo, NoticeKind.Info);
         }
 
         return Nothing(method.ReturnType);

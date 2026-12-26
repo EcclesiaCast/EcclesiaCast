@@ -320,7 +320,7 @@ public sealed class VlcVideoSurface : Panel
         if (resumeAt is not null)
             return;
 
-        var sound = silent ? "sin sonido" : $"con sonido al {Math.Clamp(media.Volume, 0, 100)} %";
+        var sound = silent ? "sin sonido" : $"con sonido al {Math.Clamp(media.Volume, 0, 100)} %"; // no se traduce: log only
         if (playable == media.Path)
             Log.Information("{What:l}: {Name} ({Path}), {Sound}", LogName, media.Name, media.Path, sound);
         else

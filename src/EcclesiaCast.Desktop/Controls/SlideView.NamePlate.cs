@@ -248,7 +248,7 @@ public partial class SlideView
         };
 
         // The words.
-        var family = string.IsNullOrWhiteSpace(style.FontFamily) ? "Segoe UI" : style.FontFamily;
+        var family = string.IsNullOrWhiteSpace(style.FontFamily) ? "Segoe UI" : style.FontFamily; // no se traduce: font name
         var name = plate.Name.Trim();
         var role = plate.Role.Trim();
         NamePlateName.Text = style.Uppercase ? name.ToUpperInvariant() : name;

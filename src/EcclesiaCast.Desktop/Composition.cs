@@ -95,18 +95,15 @@ public static class Composition
         {
             Log.Information("Biblioteca restaurada desde una copia de seguridad");
             Notice.Show(
-                "Por las dudas, la biblioteca que tenías antes quedó guardada en:\n\n"
-                + DatabaseBackup.ReplacedLibraryPath(dbPath),
-                "Se restauró la copia de seguridad");
+                string.Format(Textos.Copias_Restaurar_Hecha, DatabaseBackup.ReplacedLibraryPath(dbPath)),
+                Textos.Copias_Restaurar_HechaTitulo);
         }
         else if (restore.WasStaged)
         {
             Log.Error("No se pudo aplicar la restauración pendiente: {Error}", restore.Error);
             Notice.Show(
-                "Suele ser otra ventana de EcclesiaCast abierta. Cerralas todas y volvé a abrir el "
-                + "programa; la copia sigue esperando y se restaura sola.\n\n"
-                + $"Detalle: {restore.Error}",
-                "No se pudo restaurar la copia: algo está usando la biblioteca",
+                string.Format(Textos.Copias_Restaurar_Fallo, restore.Error),
+                Textos.Copias_Restaurar_FalloTitulo,
                 NoticeKind.Warning);
         }
 
@@ -383,9 +380,8 @@ public static class Composition
         var watch = new ScreenWatch(vm, screens);
         screens.Changed += (_, _) => watch.ScreensChanged();
         projection.OutputScreenLost += (_, name) => Warn(vm, dispatcher,
-            $"Se desconectó la pantalla de la salida ({name}) y la salida se apagó. "
-            + "Cuando la vuelvas a enchufar, prendé la salida otra vez.",
-            "Se desconectó la pantalla de la salida");
+            string.Format(Textos.Salida_Desconectada_Mensaje, name),
+                    Textos.Salida_Desconectada_Titulo);
         // In the status bar, with its red flash, and no notice to answer: it
         // happens in the middle of the service.
         projection.YouTubeTroubled += (_, problem) =>
@@ -400,8 +396,8 @@ public static class Composition
             vm.StatusAlert++;
         };
         stage.StageScreenLost += (_, name) => Warn(vm, dispatcher,
-            $"Se desconectó la pantalla del escenario ({name}) y el escenario se apagó.",
-            "Se desconectó la pantalla del escenario");
+            string.Format(Textos.Escenario_Desconectada_Mensaje, name),
+                    Textos.Escenario_Desconectada_Titulo);
     }
 
     /// <summary>

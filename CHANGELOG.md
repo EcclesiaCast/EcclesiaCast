@@ -7,6 +7,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En la interfaz nueva, los temas, los diseñadores de canción, placa, escenario y transmisión, los logos, las
+  propiedades de un medio, el control desde el celular y los carteles de la salida salen en portugués de Brasil,
+  inglés e italiano. Falta que lo revise una persona de cada idioma.
 - En la interfaz nueva, las ventanas de canciones y de Biblia, Ajustes y las demás ventanas chicas salen en
   portugués de Brasil, inglés e italiano. Falta que lo revise una persona de cada idioma.
 - En la interfaz nueva ya salen en portugués de Brasil, inglés e italiano los avisos, preguntas y mensajes de

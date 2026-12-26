@@ -232,7 +232,7 @@ public sealed partial class SongDesignerWindow : Window
         if (Selected < 0)
             return;
 
-        FormatTitle.Text = $"FORMATO — {_thumbs[Selected].Label}";
+        FormatTitle.Text = string.Format(Textos.DisenoCancion_Ventana_FormatoDe, _thumbs[Selected].Label);
         var over = _vm.SelectSlide(Selected);
         RebuildBoxPicker();
         LoadControls(over);
