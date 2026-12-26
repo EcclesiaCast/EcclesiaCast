@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -30,13 +31,12 @@ public sealed class ProcessInstallerLauncher : IInstallerLauncher
         catch (Win32Exception ex) when (ex.NativeErrorCode == PermissionRefused)
         {
             throw new UpdateException(UpdateFailure.Launch,
-                "Windows no dio el permiso para instalar la actualización, así que no se instaló nada. "
-                + "Podés probar de nuevo y aceptar el permiso.", ex);
+                Say.T("Windows no dio el permiso para instalar la actualización, así que no se instaló nada. Podés probar de nuevo y aceptar el permiso."), ex);
         }
         catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or IOException)
         {
             throw new UpdateException(UpdateFailure.Launch,
-                "No se pudo abrir el instalador de la actualización, así que no se instaló nada.", ex);
+                Say.T("No se pudo abrir el instalador de la actualización, así que no se instaló nada."), ex);
         }
     }
 }

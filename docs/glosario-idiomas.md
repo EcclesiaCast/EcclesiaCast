@@ -121,3 +121,7 @@ Nombres que aparecen dentro de otras frases. Las partes 2 a 4 (`Desktop`) usan e
 | 📡 Sólo la transmisión (sin ventana) | 📡 Só a transmissão (sem janela) | 📡 Stream only (no window) | 📡 Solo la diretta (senza finestra) |
 | Placas (pestaña) | Tarjas | Plates | Targhette |
 | Resaltar | Destacar | Highlight | Evidenzia |
+| Ley, Históricos, Poéticos, Profetas mayores, Profetas menores, Evangelios, Hechos, Cartas de Pablo, Cartas generales, Apocalipsis (grupos de la Biblia) | Lei, Históricos, Poéticos, Profetas maiores, Profetas menores, Evangelhos, Atos, Cartas de Paulo, Cartas gerais, Apocalipse | Law, History, Poetry, Major prophets, Minor prophets, Gospels, Acts, Paul’s letters, General letters, Revelation | Legge, Storici, Poetici, Profeti maggiori, Profeti minori, Vangeli, Atti, Lettere di Paolo, Lettere generali, Apocalisse |
+| cita (de la Biblia) | referência | reference | riferimento |
+| degradé | degradê | gradient | sfumatura |
+| Cantantes, Predicador (escenarios de fábrica) | ver `Fabrica.Stage.*` | ver `Fabrica.Stage.*` | ver `Fabrica.Stage.*` |

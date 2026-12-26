@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Xml.Linq;
 
 namespace EcclesiaCast.Core.Bible;
@@ -21,7 +22,6 @@ public static class XmlBibleImporter
             return OpenSongBibleImporter.Parse(doc);
 
         throw new FormatException(
-            $"El archivo XML no es una Biblia en un formato conocido (empieza con <{root}>). "
-            + "Se leen Zefania (<XMLBIBLE>) y OpenSong (<bible>).");
+            Say.F("El archivo XML no es una Biblia en un formato conocido (empieza con <{0}>). Se leen Zefania (<XMLBIBLE>) y OpenSong (<bible>).", root));
     }
 }

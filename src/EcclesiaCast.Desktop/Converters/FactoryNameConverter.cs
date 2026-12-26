@@ -1,5 +1,6 @@
 using System.Globalization;
 using Avalonia.Data.Converters;
+using EcclesiaCast.Core.Localization;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Presentation.Strings;
 
@@ -17,6 +18,9 @@ public sealed class FactoryNameConverter(Func<object, string> show) : IValueConv
     public static readonly IValueConverter Theme = Of(FactoryKind.Theme);
     public static readonly IValueConverter ThemeDescription =
         new FactoryNameConverter(v => FactoryNames.Description(FactoryKind.Theme, (string)v));
+
+    /// <summary>A text of Core that stays in Spanish as a value (the kind of a comment).</summary>
+    public static readonly IValueConverter Message = new FactoryNameConverter(v => Say.T((string)v));
 
     /// <summary>The name and the tip of a card of the gallery of looks, which says what kind it is.</summary>
     public static readonly IValueConverter LookName = new FactoryNameConverter(v =>

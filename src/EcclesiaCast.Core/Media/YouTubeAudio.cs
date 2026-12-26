@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Globalization;
 
 namespace EcclesiaCast.Core.Media;
@@ -9,7 +10,7 @@ public sealed record YouTubeSearchResult(string VideoId, string Title, string Ch
     public string DurationText => Duration is { } length
         ? (length.TotalHours >= 1 ? length.ToString(@"h\:mm\:ss", CultureInfo.InvariantCulture)
                                   : length.ToString(@"m\:ss", CultureInfo.InvariantCulture))
-        : "En vivo";
+        : Say.T("En vivo");
 
     public string ThumbnailUrl => $"https://i.ytimg.com/vi/{VideoId}/mqdefault.jpg";
 }

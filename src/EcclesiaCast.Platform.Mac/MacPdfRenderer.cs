@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using EcclesiaCast.Presentation.Platform;
 using static EcclesiaCast.Platform.Mac.ObjC;
 using static EcclesiaCast.Platform.Mac.Quartz;
@@ -48,7 +49,7 @@ public sealed class MacPdfRenderer : IDocumentRenderer
 
             var url = FileUrl(path);
             if (url == IntPtr.Zero)
-                throw new FileNotFoundException("no se encontró el archivo.", path);
+                throw new FileNotFoundException(Say.T("no se encontró el archivo."), path);
 
             IntPtr document;
             try
@@ -62,7 +63,7 @@ public sealed class MacPdfRenderer : IDocumentRenderer
             }
 
             if (document == IntPtr.Zero)
-                throw new InvalidOperationException("el archivo no es un PDF o está dañado.");
+                throw new InvalidOperationException(Say.T("el archivo no es un PDF o está dañado."));
 
             // One with a password only to be printed or copied opens with an empty one, as in Vista Previa.
             if (SendBoolResult(document, "isLocked")
@@ -70,7 +71,7 @@ public sealed class MacPdfRenderer : IDocumentRenderer
             {
                 SendVoid(document, "release");
                 throw new InvalidOperationException(
-                    "el PDF tiene contraseña. Abrilo en Vista Previa, escribí la contraseña y guardalo de nuevo sin ella.");
+                    Say.T("el PDF tiene contraseña. Abrilo en Vista Previa, escribí la contraseña y guardalo de nuevo sin ella."));
             }
 
             return new Document(document, (int)SendULong(document, "pageCount"));
@@ -101,7 +102,7 @@ public sealed class MacPdfRenderer : IDocumentRenderer
 
             var page = SendPtrLong(_document, "pageAtIndex:", index);
             if (page == IntPtr.Zero)
-                throw new InvalidOperationException($"no se pudo leer la página {index + 1}.");
+                throw new InvalidOperationException(Say.F("no se pudo leer la página {0}.", index + 1));
 
             // The crop box, already cut to the paper, before the page is turned.
             var box = SendRectLong(page, "boundsForBox:", CropBox);
@@ -114,7 +115,7 @@ public sealed class MacPdfRenderer : IDocumentRenderer
             {
                 context = CGBitmapContextCreate(IntPtr.Zero, (nuint)layout.Width, (nuint)layout.Height, 8, 0, space, RgbWithoutAlpha);
                 if (context == IntPtr.Zero)
-                    throw new InvalidOperationException($"no hay memoria para dibujar la página {index + 1}.");
+                    throw new InvalidOperationException(Say.F("no hay memoria para dibujar la página {0}.", index + 1));
 
                 // White paper first, as Windows draws it.
                 CGContextSetRGBFillColor(context, 1, 1, 1, 1);
@@ -127,12 +128,12 @@ public sealed class MacPdfRenderer : IDocumentRenderer
 
                 image = CGBitmapContextCreateImage(context);
                 if (image == IntPtr.Zero)
-                    throw new InvalidOperationException($"no se pudo dibujar la página {index + 1}.");
+                    throw new InvalidOperationException(Say.F("no se pudo dibujar la página {0}.", index + 1));
 
                 // The importer draws over a page that was there before.
                 File.Delete(target);
                 if (!WritePng(image, target))
-                    throw new IOException($"no se pudo guardar la página {index + 1} en {target}.");
+                    throw new IOException(Say.F("no se pudo guardar la página {0} en {1}.", index + 1, target));
             }
             finally
             {

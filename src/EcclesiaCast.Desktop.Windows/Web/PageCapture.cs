@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using EcclesiaCast.Presentation.Platform;
@@ -107,7 +108,7 @@ internal sealed class PageCapture : IDisposable
                 return;
         }
 
-        Lose(new InvalidOperationException("La placa de video se reinició"));
+        Lose(new InvalidOperationException(Say.T("La placa de video se reinició")));
     }
 
     private void OnFrameArrived(Direct3D11CaptureFramePool pool, object args)
@@ -218,11 +219,11 @@ internal sealed class PageCapture : IDisposable
             _card.Copy(_half, 0, _last, 1);
 
             if (!_card.TryMap(_full, out var full, out var fullStride))
-                throw new InvalidOperationException("La placa de video dejó de responder");
+                throw new InvalidOperationException(Say.T("La placa de video dejó de responder"));
             try
             {
                 if (!_card.TryMap(_half, out var half, out var halfStride))
-                    throw new InvalidOperationException("La placa de video dejó de responder");
+                    throw new InvalidOperationException(Say.T("La placa de video dejó de responder"));
                 try
                 {
                     // With nobody there to say it was shown it goes on

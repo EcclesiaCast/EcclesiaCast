@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Text;
@@ -47,7 +48,7 @@ public sealed record PixabayPage(
 public static partial class PixabayBackgrounds
 {
     /// <summary>What the search window shows under the results, as Pixabay asks.</summary>
-    public const string Credit = "Fotos y videos de Pixabay";
+    public static string Credit => Say.T("Fotos y videos de Pixabay");
 
     public const string Site = "https://pixabay.com";
 
@@ -65,11 +66,11 @@ public static partial class PixabayBackgrounds
         }
         catch (JsonException ex)
         {
-            throw new FormatException("La respuesta de la búsqueda no se pudo leer.", ex);
+            throw new FormatException(Say.T("La respuesta de la búsqueda no se pudo leer."), ex);
         }
 
         if (page?.Hits is null)
-            throw new FormatException("La respuesta de la búsqueda no se pudo leer.");
+            throw new FormatException(Say.T("La respuesta de la búsqueda no se pudo leer."));
 
         var usable = page.Hits
             .Where(h => h.File is { } f && IsPixabayAddress(f.Url) && IsPixabayAddress(h.Thumbnail))

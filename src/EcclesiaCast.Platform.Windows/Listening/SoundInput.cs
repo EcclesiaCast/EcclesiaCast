@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
 using EcclesiaCast.Presentation.Platform;
@@ -50,14 +51,14 @@ public sealed class SoundInput : IDisposable
     /// <summary>The inputs Windows has now, the default one first, and the outputs to listen to for a trial.</summary>
     public static IReadOnlyList<SoundInputDevice> Devices()
     {
-        var list = new List<SoundInputDevice> { new(string.Empty, "La entrada predeterminada de Windows", false) };
+        var list = new List<SoundInputDevice> { new(string.Empty, Say.T("La entrada predeterminada de Windows"), false) };
         try
         {
             using var enumerator = new MMDeviceEnumerator();
             foreach (var device in enumerator.EnumerateAudioEndPoints(DataFlow.Capture, DeviceState.Active))
                 list.Add(new SoundInputDevice(device.ID, device.FriendlyName, false));
             foreach (var device in enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active))
-                list.Add(new SoundInputDevice(device.ID, $"Lo que suena en esta PC: {device.FriendlyName} (para probar)", true));
+                list.Add(new SoundInputDevice(device.ID, Say.F("Lo que suena en esta PC: {0} (para probar)", device.FriendlyName), true));
         }
         catch (Exception ex)
         {

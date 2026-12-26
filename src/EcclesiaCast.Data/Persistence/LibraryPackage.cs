@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.IO.Compression;
 using System.Text.Json;
 using EcclesiaCast.Core.IO;
@@ -343,7 +344,7 @@ public static class LibraryPackage
         {
             using var zip = ZipFile.OpenRead(package);
             var dbEntry = zip.GetEntry(DatabaseEntry)
-                ?? throw new InvalidDataException("La copia no tiene la biblioteca adentro.");
+                ?? throw new InvalidDataException(Say.T("La copia no tiene la biblioteca adentro."));
 
             DeleteIfThere(prepared);
             dbEntry.ExtractToFile(prepared);

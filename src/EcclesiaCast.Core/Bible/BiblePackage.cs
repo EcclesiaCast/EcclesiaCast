@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
@@ -71,13 +72,13 @@ public static class BiblePackage
         {
             using var zip = new ZipArchive(package, ZipArchiveMode.Read, leaveOpen: true);
             var manifestEntry = zip.GetEntry(ManifestName)
-                ?? throw new FormatException("El archivo no es un paquete de Biblias: falta el manifiesto.");
+                ?? throw new FormatException(Say.T("El archivo no es un paquete de Biblias: falta el manifiesto."));
 
             using var doc = JsonDocument.Parse(ReadCapped(manifestEntry, MaxManifestBytes));
             if (doc.RootElement.ValueKind != JsonValueKind.Object
                 || !doc.RootElement.TryGetProperty("versions", out var versionsEl)
                 || versionsEl.ValueKind != JsonValueKind.Array)
-                throw new FormatException("El manifiesto del paquete no tiene la lista de versiones.");
+                throw new FormatException(Say.T("El manifiesto del paquete no tiene la lista de versiones."));
 
             var entries = new List<BiblePackageEntry>();
             foreach (var el in versionsEl.EnumerateArray())
@@ -105,11 +106,11 @@ public static class BiblePackage
         }
         catch (InvalidDataException ex)
         {
-            throw new FormatException("El archivo no es un paquete de Biblias (no es un zip válido).", ex);
+            throw new FormatException(Say.T("El archivo no es un paquete de Biblias (no es un zip válido)."), ex);
         }
         catch (JsonException ex)
         {
-            throw new FormatException("El manifiesto del paquete está dañado.", ex);
+            throw new FormatException(Say.T("El manifiesto del paquete está dañado."), ex);
         }
     }
 
@@ -120,17 +121,17 @@ public static class BiblePackage
         {
             using var zip = new ZipArchive(package, ZipArchiveMode.Read, leaveOpen: true);
             var zipEntry = zip.GetEntry(entry.File)
-                ?? throw new FormatException($"El paquete no trae el archivo de «{entry.Name}».");
+                ?? throw new FormatException(Say.F("El paquete no trae el archivo de «{0}».", entry.Name));
             var json = ReadCapped(zipEntry, MaxVersionBytes);
             return JsonBibleImporter.Parse(Encoding.UTF8.GetString(json));
         }
         catch (InvalidDataException ex)
         {
-            throw new FormatException("El paquete está dañado.", ex);
+            throw new FormatException(Say.T("El paquete está dañado."), ex);
         }
         catch (JsonException ex)
         {
-            throw new FormatException($"La Biblia «{entry.Name}» del paquete está dañada.", ex);
+            throw new FormatException(Say.F("La Biblia «{0}» del paquete está dañada.", entry.Name), ex);
         }
     }
 
@@ -149,7 +150,7 @@ public static class BiblePackage
     private static byte[] ReadCapped(ZipArchiveEntry entry, long max)
     {
         if (entry.Length > max)
-            throw new FormatException("El paquete trae un archivo demasiado grande.");
+            throw new FormatException(Say.T("El paquete trae un archivo demasiado grande."));
 
         using var source = entry.Open();
         using var buffer = new MemoryStream();
@@ -158,7 +159,7 @@ public static class BiblePackage
         while ((read = source.Read(chunk, 0, chunk.Length)) > 0)
         {
             if (buffer.Length + read > max)
-                throw new FormatException("El paquete trae un archivo demasiado grande.");
+                throw new FormatException(Say.T("El paquete trae un archivo demasiado grande."));
             buffer.Write(chunk, 0, read);
         }
 

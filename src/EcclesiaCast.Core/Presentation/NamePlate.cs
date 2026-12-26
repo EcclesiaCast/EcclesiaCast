@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Text.Json;
 
 namespace EcclesiaCast.Core.Presentation;
@@ -138,8 +139,8 @@ public static class NamePlateMedia
         { ".mp4", ".webm", ".mov", ".m4v", ".wmv", ".avi", ".mkv" };
 
     /// <summary>For the file dialog: every picture and video a plate can carry.</summary>
-    public const string DialogFilter =
-        "Imágenes y videos|*.png;*.jpg;*.jpeg;*.gif;*.bmp;*.webp;*.mp4;*.webm;*.mov;*.m4v;*.wmv;*.avi;*.mkv";
+    public static string DialogFilter =>
+        Say.T("Imágenes y videos") + "|*.png;*.jpg;*.jpeg;*.gif;*.bmp;*.webp;*.mp4;*.webm;*.mov;*.m4v;*.wmv;*.avi;*.mkv";
 
     public static bool IsImage(string? path) => path is not null && Images.Contains(System.IO.Path.GetExtension(path));
 

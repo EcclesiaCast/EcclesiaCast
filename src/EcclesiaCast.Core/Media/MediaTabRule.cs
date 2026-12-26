@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Text.Json;
 
 namespace EcclesiaCast.Core.Media;
@@ -305,12 +306,12 @@ public static class MediaTabNames
     {
         var wanted = name?.Trim();
         if (string.IsNullOrEmpty(wanted))
-            return "La pestaña necesita un nombre.";
+            return Say.T("La pestaña necesita un nombre.");
 
         var taken = tabs.Any(t =>
             string.Equals(t, wanted, StringComparison.OrdinalIgnoreCase)
             && !string.Equals(t, current, StringComparison.OrdinalIgnoreCase));
-        return taken ? $"Ya hay una pestaña llamada «{wanted}»." : null;
+        return taken ? Say.F("Ya hay una pestaña llamada «{0}».", wanted) : null;
     }
 
     /// <summary>

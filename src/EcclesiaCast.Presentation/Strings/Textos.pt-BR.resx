@@ -10787,4 +10787,576 @@ Detalhe: {0}</value>
   <data name="Fabrica.MediaTab.FondosAgregados" xml:space="preserve">
     <value>Fundos adicionados</value>
   </data>
+  <data name="Nucleo.LaListaDeBiblias" xml:space="preserve">
+    <value>A lista de Bíblias não pôde ser lida.</value>
+  </data>
+  <data name="Nucleo.LaListaDeBibliasEs" xml:space="preserve">
+    <value>A lista de Bíblias está em outro formato: é preciso uma versão mais nova do programa.</value>
+  </data>
+  <data name="Nucleo.Espanol" xml:space="preserve">
+    <value>Espanhol</value>
+  </data>
+  <data name="Nucleo.Ingles" xml:space="preserve">
+    <value>Inglês</value>
+  </data>
+  <data name="Nucleo.Portugues" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="Nucleo.Frances" xml:space="preserve">
+    <value>Francês</value>
+  </data>
+  <data name="Nucleo.Aleman" xml:space="preserve">
+    <value>Alemão</value>
+  </data>
+  <data name="Nucleo.Italiano" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="Nucleo.Guarani" xml:space="preserve">
+    <value>Guarani</value>
+  </data>
+  <data name="Nucleo.Quechua" xml:space="preserve">
+    <value>Quíchua</value>
+  </data>
+  <data name="Nucleo.CriolloHaitiano" xml:space="preserve">
+    <value>Crioulo haitiano</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEs" xml:space="preserve">
+    <value>O arquivo não é um pacote de Bíblias: falta o manifesto.</value>
+  </data>
+  <data name="Nucleo.ElManifiestoDelPaquete" xml:space="preserve">
+    <value>O manifesto do pacote não tem a lista de versões.</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUn" xml:space="preserve">
+    <value>O arquivo não é um pacote de Bíblias (não é um zip válido).</value>
+  </data>
+  <data name="Nucleo.ElManifiestoDelPaqueteEsta" xml:space="preserve">
+    <value>O manifesto do pacote está danificado.</value>
+  </data>
+  <data name="Nucleo.ElPaqueteNoTrae" xml:space="preserve">
+    <value>O pacote não traz o arquivo de «{0}».</value>
+  </data>
+  <data name="Nucleo.ElPaqueteEstaDanado" xml:space="preserve">
+    <value>O pacote está danificado.</value>
+  </data>
+  <data name="Nucleo.LaBibliaDelPaquete" xml:space="preserve">
+    <value>A Bíblia «{0}» do pacote está danificada.</value>
+  </data>
+  <data name="Nucleo.ElPaqueteTraeUn" xml:space="preserve">
+    <value>O pacote traz um arquivo grande demais.</value>
+  </data>
+  <data name="Nucleo.NoSeReconoceLa" xml:space="preserve">
+    <value>A estrutura do JSON não é reconhecida: esperava-se uma lista de livros, ou um objeto com uma propriedade "books".</value>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTrae" xml:space="preserve">
+    <value>Esta Bíblia não traz o livro {0}.</value>
+  </data>
+  <data name="Nucleo.TieneUnSoloCapitulo" xml:space="preserve">
+    <value>{0} tem um só capítulo: escreva como «{1} 1:{2}».</value>
+  </data>
+  <data name="Nucleo.TieneCapitulosNoHay" xml:space="preserve">
+    <value>{0} tem {1} capítulos: não há capítulo {2}.</value>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTraeEl" xml:space="preserve">
+    <value>Esta Bíblia não traz o capítulo {0} de {1}.</value>
+  </data>
+  <data name="Nucleo.TieneUnSoloVersiculo" xml:space="preserve">
+    <value>{0} {1} tem um só versículo: não há versículo {2}.</value>
+  </data>
+  <data name="Nucleo.TieneVersiculosNoHay" xml:space="preserve">
+    <value>{0} {1} tem {2} versículos: não há versículo {3}.</value>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTraeVersiculos" xml:space="preserve">
+    <value>Esta Bíblia não traz versículos em {0} {1}.</value>
+  </data>
+  <data name="Nucleo.ElArchivoXMLNo" xml:space="preserve">
+    <value>O arquivo XML não é uma Bíblia num formato conhecido (começa com &lt;{0}&gt;). São lidos Zefania (&lt;XMLBIBLE&gt;) e OpenSong (&lt;bible&gt;).</value>
+  </data>
+  <data name="Nucleo.LaPestanaNecesitaUn" xml:space="preserve">
+    <value>A aba precisa de um nome.</value>
+  </data>
+  <data name="Nucleo.YaHayUnaPestana" xml:space="preserve">
+    <value>Já existe uma aba chamada «{0}».</value>
+  </data>
+  <data name="Nucleo.VaEncimaDeTodo" xml:space="preserve">
+    <value>Fica acima de tudo: é projetado em primeiro plano, cobrindo o resto, e não serve de fundo.</value>
+  </data>
+  <data name="Nucleo.FotosYVideosDe" xml:space="preserve">
+    <value>Fotos e vídeos do Pixabay</value>
+  </data>
+  <data name="Nucleo.LaRespuestaDeLa" xml:space="preserve">
+    <value>A resposta da busca não pôde ser lida.</value>
+  </data>
+  <data name="Nucleo.EnVivo" xml:space="preserve">
+    <value>Ao vivo</value>
+  </data>
+  <data name="Nucleo.ImagenesYVideos" xml:space="preserve">
+    <value>Imagens e vídeos</value>
+  </data>
+  <data name="Nucleo.EseTipoDeArchivo" xml:space="preserve">
+    <value>Esse tipo de arquivo não é uma imagem que se possa usar (PNG, JPG ou BMP).</value>
+  </data>
+  <data name="Nucleo.NoEsUnArchivo" xml:space="preserve">
+    <value>«{0}» não é um arquivo JSON do Holyrics.</value>
+  </data>
+  <data name="Nucleo.DisenosParaSermones" xml:space="preserve">
+    <value>Modelos para sermões</value>
+  </data>
+  <data name="Nucleo.TusDisenos" xml:space="preserve">
+    <value>Seus modelos</value>
+  </data>
+  <data name="Nucleo.PlantillasListas" xml:space="preserve">
+    <value>Modelos prontos</value>
+  </data>
+  <data name="Nucleo.TusTemas" xml:space="preserve">
+    <value>Seus temas</value>
+  </data>
+  <data name="Nucleo.TemaPrincipal" xml:space="preserve">
+    <value>Tema principal</value>
+  </data>
+  <data name="Nucleo.ComoEstaAhora" xml:space="preserve">
+    <value>Como está agora</value>
+  </data>
+  <data name="Nucleo.TodaviaNoTieneDiseno" xml:space="preserve">
+    <value>Ainda não tem modelo: usa o tema principal das músicas</value>
+  </data>
+  <data name="Nucleo.SuTemaRetocadoA" xml:space="preserve">
+    <value>Seu tema, retocado à mão</value>
+  </data>
+  <data name="Nucleo.TuDisenoRetocadoEn" xml:space="preserve">
+    <value>Seu modelo, retocado no editor de design do sermão</value>
+  </data>
+  <data name="Nucleo.TuDisenoGuardadoDesde" xml:space="preserve">
+    <value>Seu modelo, salvo a partir do editor de design do sermão</value>
+  </data>
+  <data name="Nucleo.SuTemaPropio" xml:space="preserve">
+    <value>Seu tema próprio</value>
+  </data>
+  <data name="Nucleo.ComoLaDejasteEs" xml:space="preserve">
+    <value>Como você deixou: é só desta música e mudar o tema principal não a altera</value>
+  </data>
+  <data name="Nucleo.LaCancionLoSigue" xml:space="preserve">
+    <value>«{0}»: a música o segue, e se você mudar o tema principal muda aqui também</value>
+  </data>
+  <data name="Nucleo.UnoDeTusTemas" xml:space="preserve">
+    <value>Um dos seus temas: a música o usa e acompanha as mudanças</value>
+  </data>
+  <data name="Nucleo.QuedaComoTemaPropio" xml:space="preserve">
+    <value>. Fica como tema próprio da música</value>
+  </data>
+  <data name="Nucleo.LaPresentacionEstaDanada" xml:space="preserve">
+    <value>A apresentação está danificada.</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUna" xml:space="preserve">
+    <value>O arquivo não é uma apresentação do PowerPoint.</value>
+  </data>
+  <data name="Nucleo.ClicParaElegirUn" xml:space="preserve">
+    <value>Clique para escolher um fundo próprio da biblioteca ou usar o que está na tela (também: clique direito numa imagem ou vídeo de Mídia → «Usar como fundo de…»).</value>
+  </data>
+  <data name="Nucleo.SinFondoPropio" xml:space="preserve">
+    <value>🖼 Sem fundo próprio</value>
+  </data>
+  <data name="Nucleo.EsteSermonNoTiene" xml:space="preserve">
+    <value>Este sermão não tem um fundo próprio: fica o que estiver colocado. {0}</value>
+  </data>
+  <data name="Nucleo.EstaCancionNoTiene" xml:space="preserve">
+    <value>Esta música não tem um fundo próprio: fica o que estiver colocado. {0}</value>
+  </data>
+  <data name="Nucleo.FondoDelDiseno" xml:space="preserve">
+    <value>🎨 Fundo do modelo: {0}</value>
+  </data>
+  <data name="Nucleo.EsteSermonLlevaEl" xml:space="preserve">
+    <value>Este sermão leva o fundo do seu modelo ({0}): aparece enquanto não houver um fundo de Mídia na tela, que o cobre. {1}</value>
+  </data>
+  <data name="Nucleo.FondoDeSuTema" xml:space="preserve">
+    <value>🎨 Fundo do seu tema: {0}</value>
+  </data>
+  <data name="Nucleo.EstaCancionLlevaEl" xml:space="preserve">
+    <value>Esta música leva o fundo do seu tema próprio ({0}): aparece enquanto não houver um fundo de Mídia na tela, que o cobre. {1}</value>
+  </data>
+  <data name="Nucleo.Fondo" xml:space="preserve">
+    <value>🎨 Fundo: {0}</value>
+  </data>
+  <data name="Nucleo.CuandoProyectasEsteSermon" xml:space="preserve">
+    <value>Quando você projeta este sermão, entra sozinho como fundo {0} (tem prioridade sobre o fundo do tema e tira a imagem ou o vídeo que houver). Clique para mudar ou remover.</value>
+  </data>
+  <data name="Nucleo.CuandoProyectasEstaCancion" xml:space="preserve">
+    <value>Quando você projeta esta música, entra sozinho como fundo {0} (tem prioridade sobre o fundo do tema e tira a imagem ou o vídeo que houver). Clique para mudar ou remover.</value>
+  </data>
+  <data name="Nucleo.Biblia" xml:space="preserve">
+    <value>🎨 Bíblia: {0}</value>
+  </data>
+  <data name="Nucleo.CuandoProyectasUnVersiculo" xml:space="preserve">
+    <value>Quando você projeta um versículo depois de outra coisa, entra sozinho como fundo {0} (tem prioridade sobre o fundo do tema e tira a imagem ou o vídeo que houver). Clique para mudar ou remover.</value>
+  </data>
+  <data name="Nucleo.UnDegrade" xml:space="preserve">
+    <value>um degradê ({0} → {1})</value>
+  </data>
+  <data name="Nucleo.UnColor" xml:space="preserve">
+    <value>uma cor ({0})</value>
+  </data>
+  <data name="Nucleo.Degrade" xml:space="preserve">
+    <value>degradê</value>
+  </data>
+  <data name="Nucleo.Color" xml:space="preserve">
+    <value>cor</value>
+  </data>
+  <data name="Nucleo.Carbon" xml:space="preserve">
+    <value>Carvão</value>
+  </data>
+  <data name="Nucleo.AzulNoche" xml:space="preserve">
+    <value>Azul-noite</value>
+  </data>
+  <data name="Nucleo.Azul" xml:space="preserve">
+    <value>Azul</value>
+  </data>
+  <data name="Nucleo.Petroleo" xml:space="preserve">
+    <value>Petróleo</value>
+  </data>
+  <data name="Nucleo.VerdeBosque" xml:space="preserve">
+    <value>Verde-floresta</value>
+  </data>
+  <data name="Nucleo.Bordo" xml:space="preserve">
+    <value>Bordô</value>
+  </data>
+  <data name="Nucleo.RojoOscuro" xml:space="preserve">
+    <value>Vermelho escuro</value>
+  </data>
+  <data name="Nucleo.Violeta" xml:space="preserve">
+    <value>Violeta</value>
+  </data>
+  <data name="Nucleo.Purpura" xml:space="preserve">
+    <value>Púrpura</value>
+  </data>
+  <data name="Nucleo.Cafe" xml:space="preserve">
+    <value>Café</value>
+  </data>
+  <data name="Nucleo.DoradoViejo" xml:space="preserve">
+    <value>Dourado velho</value>
+  </data>
+  <data name="Nucleo.Crema" xml:space="preserve">
+    <value>Creme</value>
+  </data>
+  <data name="Nucleo.Blanco" xml:space="preserve">
+    <value>Branco</value>
+  </data>
+  <data name="Nucleo.Noche" xml:space="preserve">
+    <value>Noite</value>
+  </data>
+  <data name="Nucleo.Amanecer" xml:space="preserve">
+    <value>Amanhecer</value>
+  </data>
+  <data name="Nucleo.Oceano" xml:space="preserve">
+    <value>Oceano</value>
+  </data>
+  <data name="Nucleo.Brasas" xml:space="preserve">
+    <value>Brasas</value>
+  </data>
+  <data name="Nucleo.Bosque" xml:space="preserve">
+    <value>Floresta</value>
+  </data>
+  <data name="Nucleo.Realeza" xml:space="preserve">
+    <value>Realeza</value>
+  </data>
+  <data name="Nucleo.Grafito" xml:space="preserve">
+    <value>Grafite</value>
+  </data>
+  <data name="Nucleo.Oro" xml:space="preserve">
+    <value>Ouro</value>
+  </data>
+  <data name="Nucleo.DeArribaHaciaAbajo" xml:space="preserve">
+    <value>De cima para baixo</value>
+  </data>
+  <data name="Nucleo.DeIzquierdaADerecha" xml:space="preserve">
+    <value>Da esquerda para a direita</value>
+  </data>
+  <data name="Nucleo.EnDiagonal" xml:space="preserve">
+    <value>Na diagonal</value>
+  </data>
+  <data name="Nucleo.UsaF5AF12" xml:space="preserve">
+    <value>Use F5 a F12, ou Ctrl com uma letra ou um número (também com Shift).</value>
+  </data>
+  <data name="Nucleo.AltAbreLosMenus" xml:space="preserve">
+    <value>Alt abre os menus do programa. </value>
+  </data>
+  <data name="Nucleo.F1YaEsBlack" xml:space="preserve">
+    <value>F1 já é Black (tela preta). </value>
+  </data>
+  <data name="Nucleo.F2YaEsClear" xml:space="preserve">
+    <value>F2 já é Clear (tirar a letra). </value>
+  </data>
+  <data name="Nucleo.F3YaEsLogo" xml:space="preserve">
+    <value>F3 já é Logo. </value>
+  </data>
+  <data name="Nucleo.F4YaEsSin" xml:space="preserve">
+    <value>F4 já é Sem fundo. </value>
+  </data>
+  <data name="Nucleo.F10AbreElMenu" xml:space="preserve">
+    <value>F10 abre o menu no Windows. </value>
+  </data>
+  <data name="Nucleo.EsaTeclaYaLa" xml:space="preserve">
+    <value>Essa tecla já é usada pelo programa ou pelo Windows. </value>
+  </data>
+  <data name="Nucleo.UnaLetraOUn" xml:space="preserve">
+    <value>Uma letra ou um número sozinhos servem para escrever: acrescente Ctrl. </value>
+  </data>
+  <data name="Nucleo.CtrlShiftZRehace" xml:space="preserve">
+    <value>Ctrl+Shift+Z refaz o que foi escrito nas caixas de texto. </value>
+  </data>
+  <data name="Nucleo.CtrlYaEsBuscar" xml:space="preserve">
+    <value>Ctrl+{0} já é «Procurar em tudo». </value>
+  </data>
+  <data name="Nucleo.CtrlZYaEs" xml:space="preserve">
+    <value>Ctrl+Z já é Desfazer. </value>
+  </data>
+  <data name="Nucleo.CtrlYYaEs" xml:space="preserve">
+    <value>Ctrl+Y já é Refazer. </value>
+  </data>
+  <data name="Nucleo.CtrlAYaElige" xml:space="preserve">
+    <value>Ctrl+A já seleciona tudo (a mídia, ou o texto de uma caixa). </value>
+  </data>
+  <data name="Nucleo.CtrlCYaEs" xml:space="preserve">
+    <value>Ctrl+C já é Copiar. </value>
+  </data>
+  <data name="Nucleo.CtrlVYaEs" xml:space="preserve">
+    <value>Ctrl+V já é Colar. </value>
+  </data>
+  <data name="Nucleo.CtrlXYaEs" xml:space="preserve">
+    <value>Ctrl+X já é Recortar. </value>
+  </data>
+  <data name="Nucleo.Escenario" xml:space="preserve">
+    <value>Palco</value>
+  </data>
+  <data name="Nucleo.Tiempos" xml:space="preserve">
+    <value>Tempos</value>
+  </data>
+  <data name="Nucleo.CuentaRegresiva" xml:space="preserve">
+    <value>Contagem regressiva</value>
+  </data>
+  <data name="Nucleo.PrenderOApagarLa" xml:space="preserve">
+    <value>Ligar ou desligar a tela do palco</value>
+  </data>
+  <data name="Nucleo.CronometroArrancarOPausar" xml:space="preserve">
+    <value>Cronômetro: iniciar ou pausar</value>
+  </data>
+  <data name="Nucleo.CronometroVolverACero" xml:space="preserve">
+    <value>Cronômetro: zerar</value>
+  </data>
+  <data name="Nucleo.TemporizadorDeLaSeccion" xml:space="preserve">
+    <value>Timer da seção: iniciar ou pausar</value>
+  </data>
+  <data name="Nucleo.TemporizadorPasarALa" xml:space="preserve">
+    <value>Timer: passar para a próxima seção</value>
+  </data>
+  <data name="Nucleo.TemporizadorSumarUnMinuto" xml:space="preserve">
+    <value>Timer: somar um minuto</value>
+  </data>
+  <data name="Nucleo.TemporizadorRestarUnMinuto" xml:space="preserve">
+    <value>Timer: tirar um minuto</value>
+  </data>
+  <data name="Nucleo.PausarOSeguir" xml:space="preserve">
+    <value>Pausar ou continuar</value>
+  </data>
+  <data name="Nucleo.Sumar30Segundos" xml:space="preserve">
+    <value>Somar 30 segundos</value>
+  </data>
+  <data name="Nucleo.Sumar1Minuto" xml:space="preserve">
+    <value>Somar 1 minuto</value>
+  </data>
+  <data name="Nucleo.Detener" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="Nucleo.PonerElEscenario" xml:space="preserve">
+    <value>Colocar o palco «{0}»</value>
+  </data>
+  <data name="Nucleo.YaEsElAtajo" xml:space="preserve">
+    <value>{0} já é o atalho de «{1}». Tire-o primeiro ou escolha outro.</value>
+  </data>
+  <data name="Nucleo.GitHubNoDioLa" xml:space="preserve">
+    <value>O GitHub não informou a impressão SHA-256 do arquivo</value>
+  </data>
+  <data name="Nucleo.NoSePudoAbrir" xml:space="preserve">
+    <value>Não foi possível abrir a atualização baixada; nada foi alterado.</value>
+  </data>
+  <data name="Nucleo.ElZipTraeProgramas" xml:space="preserve">
+    <value>O .zip traz {0} programas .app e deveria trazer um</value>
+  </data>
+  <data name="Nucleo.LaFirmaDelPrograma" xml:space="preserve">
+    <value>A assinatura do programa baixado não é válida: {0}</value>
+  </data>
+  <data name="Nucleo.ElProgramaDescargadoDice" xml:space="preserve">
+    <value>O programa baixado diz ser a versão «{0}» e deveria ser a {1}</value>
+  </data>
+  <data name="Nucleo.LaVersionNuevaYa" xml:space="preserve">
+    <value>A versão nova não está mais lá; procure a atualização de novo.</value>
+  </data>
+  <data name="Nucleo.NoSePudoHacer" xml:space="preserve">
+    <value>Não foi possível fazer a cópia de segurança da biblioteca; nada foi instalado.</value>
+  </data>
+  <data name="Nucleo.NoSePudoEmpezar" xml:space="preserve">
+    <value>Não foi possível começar a trocar o programa; fica a versão que você tem.</value>
+  </data>
+  <data name="Nucleo.GitHubPusoUnLimite" xml:space="preserve">
+    <value>O GitHub impôs um limite de pedidos ({0})</value>
+  </data>
+  <data name="Nucleo.GitHubContesto" xml:space="preserve">
+    <value>O GitHub respondeu {0} {1}</value>
+  </data>
+  <data name="Nucleo.GitHubMandoAlgoQue" xml:space="preserve">
+    <value>O GitHub enviou algo que não é a lista de versões</value>
+  </data>
+  <data name="Nucleo.NoHayConexionCon" xml:space="preserve">
+    <value>Sem conexão com o GitHub</value>
+  </data>
+  <data name="Nucleo.GitHubNoContestoA" xml:space="preserve">
+    <value>O GitHub não respondeu a tempo</value>
+  </data>
+  <data name="Nucleo.GitHubNoMandoUna" xml:space="preserve">
+    <value>O GitHub não enviou uma lista de versões.</value>
+  </data>
+  <data name="Nucleo.NoSePudoDescargar" xml:space="preserve">
+    <value>Não foi possível baixar a atualização. Verifique a conexão com a internet e tente de novo.</value>
+  </data>
+  <data name="Nucleo.LaActualizacionDescargadaNo" xml:space="preserve">
+    <value>A atualização baixada não é válida; nada foi instalado.</value>
+  </data>
+  <data name="Nucleo.ElNombreDelArchivo" xml:space="preserve">
+    <value>O nome do arquivo não serve: {0}</value>
+  </data>
+  <data name="Nucleo.ElTamanoEsY" xml:space="preserve">
+    <value>O tamanho é {0} e deveria ser {1}</value>
+  </data>
+  <data name="Nucleo.ElSHA256Es" xml:space="preserve">
+    <value>O SHA-256 é {0} e deveria ser {1}</value>
+  </data>
+  <data name="Nucleo.LaFirmaNoCoincide" xml:space="preserve">
+    <value>A assinatura não confere: o programa instalado está assinado por «{0}» </value>
+  </data>
+  <data name="Nucleo.YElInstaladorPor" xml:space="preserve">
+    <value>e o instalador por «{0}» (confiável: {1})</value>
+  </data>
+  <data name="Nucleo.YElInstaladorNo" xml:space="preserve">
+    <value>e o instalador não está assinado</value>
+  </data>
+  <data name="Nucleo.Version" xml:space="preserve">
+    <value>Versão {0}
+
+{1}</value>
+  </data>
+  <data name="Nucleo.NoSeEncontroLa" xml:space="preserve">
+    <value>Não foi encontrada a tabela de músicas em </value>
+  </data>
+  <data name="Nucleo.NoSeEncontroLaTabla" xml:space="preserve">
+    <value>Não foi encontrada a tabela de letras em </value>
+  </data>
+  <data name="Nucleo.Musica" xml:space="preserve">
+    <value>Música</value>
+  </data>
+  <data name="Nucleo.LaCopiaNoTiene" xml:space="preserve">
+    <value>A cópia não tem a biblioteca dentro.</value>
+  </data>
+  <data name="Nucleo.Cancion" xml:space="preserve">
+    <value>Música</value>
+  </data>
+  <data name="Nucleo.Sermon" xml:space="preserve">
+    <value>Sermão</value>
+  </data>
+  <data name="Nucleo.Medio" xml:space="preserve">
+    <value>Mídia</value>
+  </data>
+  <data name="Nucleo.Medio2" xml:space="preserve">
+    <value>Mídia · {0}</value>
+  </data>
+  <data name="Nucleo.NoSeEncontroEl" xml:space="preserve">
+    <value>o arquivo não foi encontrado.</value>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUnPDF" xml:space="preserve">
+    <value>o arquivo não é um PDF ou está danificado.</value>
+  </data>
+  <data name="Nucleo.ElPDFTieneContrasena" xml:space="preserve">
+    <value>o PDF tem senha. Abra no Visualizador (Pré-Visualização), digite a senha e salve de novo sem ela.</value>
+  </data>
+  <data name="Nucleo.NoSePudoLeer" xml:space="preserve">
+    <value>não foi possível ler a página {0}.</value>
+  </data>
+  <data name="Nucleo.NoHayMemoriaPara" xml:space="preserve">
+    <value>não há memória para desenhar a página {0}.</value>
+  </data>
+  <data name="Nucleo.NoSePudoDibujar" xml:space="preserve">
+    <value>não foi possível desenhar a página {0}.</value>
+  </data>
+  <data name="Nucleo.NoSePudoGuardar" xml:space="preserve">
+    <value>não foi possível salvar a página {0} em {1}.</value>
+  </data>
+  <data name="Nucleo.LaPaginaDelPDF" xml:space="preserve">
+    <value>A página do PDF não tem tamanho.</value>
+  </data>
+  <data name="Nucleo.WindowsNoDioEl" xml:space="preserve">
+    <value>O Windows não deu a permissão para instalar a atualização, então nada foi instalado. Você pode tentar de novo e aceitar a permissão.</value>
+  </data>
+  <data name="Nucleo.NoSePudoAbrirEl" xml:space="preserve">
+    <value>Não foi possível abrir o instalador da atualização, então nada foi instalado.</value>
+  </data>
+  <data name="Nucleo.EstaPCNoPuede" xml:space="preserve">
+    <value>Este PC não consegue rodar o reconhecedor de voz.</value>
+  </data>
+  <data name="Nucleo.SeDetuvo" xml:space="preserve">
+    <value>Parou: {0}</value>
+  </data>
+  <data name="Nucleo.LaEntradaPredeterminadaDe" xml:space="preserve">
+    <value>A entrada padrão do Windows</value>
+  </data>
+  <data name="Nucleo.LoQueSuenaEn" xml:space="preserve">
+    <value>O que está tocando neste PC: {0} (para testar)</value>
+  </data>
+  <data name="Nucleo.Unos550MB" xml:space="preserve">
+    <value>cerca de 550 MB</value>
+  </data>
+  <data name="Nucleo.ComentarioProblema" xml:space="preserve">
+    <value>Algo não funcionou</value>
+  </data>
+  <data name="Nucleo.ComentarioIdea" xml:space="preserve">
+    <value>Tenho uma ideia</value>
+  </data>
+  <data name="Nucleo.ComentarioGusto" xml:space="preserve">
+    <value>Gostei de algo</value>
+  </data>
+  <data name="Nucleo.ComentarioOtro" xml:space="preserve">
+    <value>Outra coisa</value>
+  </data>
+  <data name="Nucleo.FormatoTitulo" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Nucleo.FormatoTituloTexto" xml:space="preserve">
+    <value>Título e texto</value>
+  </data>
+  <data name="Nucleo.FormatoTituloPuntos" xml:space="preserve">
+    <value>Título e tópicos</value>
+  </data>
+  <data name="Nucleo.FormatoTituloPuntosTexto" xml:space="preserve">
+    <value>Título, tópicos e texto</value>
+  </data>
+  <data name="Nucleo.FormatoVersiculos" xml:space="preserve">
+    <value>Versículos da Bíblia…</value>
+  </data>
+  <data name="Nucleo.FormatoAnuncioQr" xml:space="preserve">
+    <value>Anúncio com QR…</value>
+  </data>
+  <data name="Nucleo.FormatoEnBlanco" xml:space="preserve">
+    <value>Em branco</value>
+  </data>
+  <data name="Nucleo.VersionPrincipal" xml:space="preserve">
+    <value>Versão principal</value>
+  </data>
+  <data name="Nucleo.VersionNombre" xml:space="preserve">
+    <value>Versão {0}</value>
+  </data>
+  <data name="Nucleo.PaqueteDemasiadoGrande" xml:space="preserve">
+    <value>O pacote é grande demais.</value>
+  </data>
+  <data name="Nucleo.PlacaVideoReinicio" xml:space="preserve">
+    <value>A placa de vídeo reiniciou</value>
+  </data>
+  <data name="Nucleo.PlacaVideoSinRespuesta" xml:space="preserve">
+    <value>A placa de vídeo parou de responder</value>
+  </data>
 </root>

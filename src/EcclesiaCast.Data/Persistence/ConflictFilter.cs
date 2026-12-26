@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using EcclesiaCast.Core.Songs;
 
 namespace EcclesiaCast.Data.Persistence;
@@ -84,7 +85,7 @@ public sealed class ConflictFilter
                      .OrderBy(group => group.Key, StringComparer.CurrentCultureIgnoreCase))
             groups.Add(new ConflictGroup("media:" + tab.Key, tab.Key, tab.Count()));
         Add(ConflictKind.Logo, "Logos");
-        Add(ConflictKind.Music, "Música");
+        Add(ConflictKind.Music, Say.T("Música"));
         return groups;
     }
 

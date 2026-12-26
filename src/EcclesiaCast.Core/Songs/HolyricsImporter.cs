@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using EcclesiaCast.Core.Localization;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -118,7 +119,7 @@ public static partial class HolyricsImporter
             }
             catch (JsonException)
             {
-                throw new HolyricsException($"«{Path.GetFileName(path)}» no es un archivo JSON de Holyrics.");
+                throw new HolyricsException(Say.F("«{0}» no es un archivo JSON de Holyrics.", Path.GetFileName(path)));
             }
 
             using (document)

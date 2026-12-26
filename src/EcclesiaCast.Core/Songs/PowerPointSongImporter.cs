@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.IO.Compression;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -58,7 +59,7 @@ public static partial class PowerPointSongImporter
         }
         catch (XmlException ex)
         {
-            throw new InvalidDataException("La presentación está dañada.", ex);
+            throw new InvalidDataException(Say.T("La presentación está dañada."), ex);
         }
     }
 
@@ -133,12 +134,12 @@ public static partial class PowerPointSongImporter
     private static XDocument Load(ZipArchive zip, string path)
     {
         var entry = zip.GetEntry(path)
-            ?? throw new InvalidDataException("El archivo no es una presentación de PowerPoint.");
+            ?? throw new InvalidDataException(Say.T("El archivo no es una presentación de PowerPoint."));
 
         // The size written in the ZIP is checked, and the reader has its own
         // limit in case that number lies.
         if (entry.Length > MaxXmlBytes)
-            throw new InvalidDataException("La presentación está dañada.");
+            throw new InvalidDataException(Say.T("La presentación está dañada."));
 
         using var stream = entry.Open();
         using var reader = XmlReader.Create(stream, new XmlReaderSettings

@@ -13663,4 +13663,766 @@ Detalle: {0}</value>
     <value>Fondos agregados</value>
     <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
   </data>
+  <data name="Nucleo.LaListaDeBiblias" xml:space="preserve">
+    <value>La lista de Biblias no se pudo leer.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaListaDeBibliasEs" xml:space="preserve">
+    <value>La lista de Biblias es de otro formato: hace falta una versión más nueva del programa.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Espanol" xml:space="preserve">
+    <value>Español</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Ingles" xml:space="preserve">
+    <value>Inglés</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Portugues" xml:space="preserve">
+    <value>Portugués</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Frances" xml:space="preserve">
+    <value>Francés</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Aleman" xml:space="preserve">
+    <value>Alemán</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Italiano" xml:space="preserve">
+    <value>Italiano</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Guarani" xml:space="preserve">
+    <value>Guaraní</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Quechua" xml:space="preserve">
+    <value>Quechua</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CriolloHaitiano" xml:space="preserve">
+    <value>Criollo haitiano</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElArchivoNoEs" xml:space="preserve">
+    <value>El archivo no es un paquete de Biblias: falta el manifiesto.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElManifiestoDelPaquete" xml:space="preserve">
+    <value>El manifiesto del paquete no tiene la lista de versiones.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUn" xml:space="preserve">
+    <value>El archivo no es un paquete de Biblias (no es un zip válido).</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElManifiestoDelPaqueteEsta" xml:space="preserve">
+    <value>El manifiesto del paquete está dañado.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElPaqueteNoTrae" xml:space="preserve">
+    <value>El paquete no trae el archivo de «{0}».</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElPaqueteEstaDanado" xml:space="preserve">
+    <value>El paquete está dañado.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaBibliaDelPaquete" xml:space="preserve">
+    <value>La Biblia «{0}» del paquete está dañada.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElPaqueteTraeUn" xml:space="preserve">
+    <value>El paquete trae un archivo demasiado grande.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSeReconoceLa" xml:space="preserve">
+    <value>No se reconoce la estructura del JSON: se esperaba un arreglo de libros, o un objeto con una propiedad "books".</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTrae" xml:space="preserve">
+    <value>Esta Biblia no trae el libro {0}.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TieneUnSoloCapitulo" xml:space="preserve">
+    <value>{0} tiene un solo capítulo: escribilo como «{1} 1:{2}».</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TieneCapitulosNoHay" xml:space="preserve">
+    <value>{0} tiene {1} capítulos: no hay capítulo {2}.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTraeEl" xml:space="preserve">
+    <value>Esta Biblia no trae el capítulo {0} de {1}.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TieneUnSoloVersiculo" xml:space="preserve">
+    <value>{0} {1} tiene un solo versículo: no hay versículo {2}.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TieneVersiculosNoHay" xml:space="preserve">
+    <value>{0} {1} tiene {2} versículos: no hay versículo {3}.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EstaBibliaNoTraeVersiculos" xml:space="preserve">
+    <value>Esta Biblia no trae versículos en {0} {1}.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElArchivoXMLNo" xml:space="preserve">
+    <value>El archivo XML no es una Biblia en un formato conocido (empieza con &lt;{0}&gt;). Se leen Zefania (&lt;XMLBIBLE&gt;) y OpenSong (&lt;bible&gt;).</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaPestanaNecesitaUn" xml:space="preserve">
+    <value>La pestaña necesita un nombre.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.YaHayUnaPestana" xml:space="preserve">
+    <value>Ya hay una pestaña llamada «{0}».</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.VaEncimaDeTodo" xml:space="preserve">
+    <value>Va encima de todo: se proyecta en primer plano, tapando lo demás, y no sirve de fondo.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.FotosYVideosDe" xml:space="preserve">
+    <value>Fotos y videos de Pixabay</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaRespuestaDeLa" xml:space="preserve">
+    <value>La respuesta de la búsqueda no se pudo leer.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EnVivo" xml:space="preserve">
+    <value>En vivo</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ImagenesYVideos" xml:space="preserve">
+    <value>Imágenes y videos</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EseTipoDeArchivo" xml:space="preserve">
+    <value>Ese tipo de archivo no es una imagen que se pueda usar (PNG, JPG o BMP).</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoEsUnArchivo" xml:space="preserve">
+    <value>«{0}» no es un archivo JSON de Holyrics.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.DisenosParaSermones" xml:space="preserve">
+    <value>Diseños para sermones</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TusDisenos" xml:space="preserve">
+    <value>Tus diseños</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.PlantillasListas" xml:space="preserve">
+    <value>Plantillas listas</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TusTemas" xml:space="preserve">
+    <value>Tus temas</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TemaPrincipal" xml:space="preserve">
+    <value>Tema principal</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ComoEstaAhora" xml:space="preserve">
+    <value>Como está ahora</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TodaviaNoTieneDiseno" xml:space="preserve">
+    <value>Todavía no tiene diseño: usa el tema principal de las canciones</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.SuTemaRetocadoA" xml:space="preserve">
+    <value>Su tema, retocado a mano</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TuDisenoRetocadoEn" xml:space="preserve">
+    <value>Tu diseño, retocado en el editor de diseño del sermón</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TuDisenoGuardadoDesde" xml:space="preserve">
+    <value>Tu diseño, guardado desde el editor del diseño del sermón</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.SuTemaPropio" xml:space="preserve">
+    <value>Su tema propio</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ComoLaDejasteEs" xml:space="preserve">
+    <value>Como la dejaste: es sólo de esta canción y cambiar el tema principal no la toca</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaCancionLoSigue" xml:space="preserve">
+    <value>«{0}»: la canción lo sigue, y si cambiás el tema principal cambia también acá</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.UnoDeTusTemas" xml:space="preserve">
+    <value>Uno de tus temas: la canción lo usa y sigue sus cambios</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.QuedaComoTemaPropio" xml:space="preserve">
+    <value>. Queda como tema propio de la canción</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaPresentacionEstaDanada" xml:space="preserve">
+    <value>La presentación está dañada.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUna" xml:space="preserve">
+    <value>El archivo no es una presentación de PowerPoint.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ClicParaElegirUn" xml:space="preserve">
+    <value>Clic para elegir un fondo propio de la biblioteca o usar el que está en pantalla (también: clic derecho en una imagen o video de Medios → «Usar como fondo de…»).</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.SinFondoPropio" xml:space="preserve">
+    <value>🖼 Sin fondo propio</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EsteSermonNoTiene" xml:space="preserve">
+    <value>Este sermón no tiene un fondo propio: se queda el que esté puesto. {0}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EstaCancionNoTiene" xml:space="preserve">
+    <value>Esta canción no tiene un fondo propio: se queda el que esté puesto. {0}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.FondoDelDiseno" xml:space="preserve">
+    <value>🎨 Fondo del diseño: {0}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EsteSermonLlevaEl" xml:space="preserve">
+    <value>Este sermón lleva el fondo de su diseño ({0}): se ve mientras no haya un fondo de Medios en pantalla, que lo tapa. {1}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.FondoDeSuTema" xml:space="preserve">
+    <value>🎨 Fondo de su tema: {0}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EstaCancionLlevaEl" xml:space="preserve">
+    <value>Esta canción lleva el fondo de su tema propio ({0}): se ve mientras no haya un fondo de Medios en pantalla, que lo tapa. {1}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Fondo" xml:space="preserve">
+    <value>🎨 Fondo: {0}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CuandoProyectasEsteSermon" xml:space="preserve">
+    <value>Cuando proyectás este sermón se pone sola de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CuandoProyectasEstaCancion" xml:space="preserve">
+    <value>Cuando proyectás esta canción se pone sola de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Biblia" xml:space="preserve">
+    <value>🎨 Biblia: {0}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CuandoProyectasUnVersiculo" xml:space="preserve">
+    <value>Cuando proyectás un versículo después de otra cosa, se pone solo de fondo {0} (le gana al fondo del tema y saca la imagen o el video que hubiera). Clic para cambiarlo o quitarlo.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.UnDegrade" xml:space="preserve">
+    <value>un degradé ({0} → {1})</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.UnColor" xml:space="preserve">
+    <value>un color ({0})</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Degrade" xml:space="preserve">
+    <value>degradé</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Color" xml:space="preserve">
+    <value>color</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Carbon" xml:space="preserve">
+    <value>Carbón</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.AzulNoche" xml:space="preserve">
+    <value>Azul noche</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Azul" xml:space="preserve">
+    <value>Azul</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Petroleo" xml:space="preserve">
+    <value>Petróleo</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.VerdeBosque" xml:space="preserve">
+    <value>Verde bosque</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Bordo" xml:space="preserve">
+    <value>Bordó</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.RojoOscuro" xml:space="preserve">
+    <value>Rojo oscuro</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Violeta" xml:space="preserve">
+    <value>Violeta</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Purpura" xml:space="preserve">
+    <value>Púrpura</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Cafe" xml:space="preserve">
+    <value>Café</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.DoradoViejo" xml:space="preserve">
+    <value>Dorado viejo</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Crema" xml:space="preserve">
+    <value>Crema</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Blanco" xml:space="preserve">
+    <value>Blanco</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Noche" xml:space="preserve">
+    <value>Noche</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Amanecer" xml:space="preserve">
+    <value>Amanecer</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Oceano" xml:space="preserve">
+    <value>Océano</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Brasas" xml:space="preserve">
+    <value>Brasas</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Bosque" xml:space="preserve">
+    <value>Bosque</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Realeza" xml:space="preserve">
+    <value>Realeza</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Grafito" xml:space="preserve">
+    <value>Grafito</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Oro" xml:space="preserve">
+    <value>Oro</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.DeArribaHaciaAbajo" xml:space="preserve">
+    <value>De arriba hacia abajo</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.DeIzquierdaADerecha" xml:space="preserve">
+    <value>De izquierda a derecha</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EnDiagonal" xml:space="preserve">
+    <value>En diagonal</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.UsaF5AF12" xml:space="preserve">
+    <value>Usá F5 a F12, o Ctrl con una letra o un número (también con Shift).</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.AltAbreLosMenus" xml:space="preserve">
+    <value>Alt abre los menús del programa. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.F1YaEsBlack" xml:space="preserve">
+    <value>F1 ya es Black (pantalla negra). </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.F2YaEsClear" xml:space="preserve">
+    <value>F2 ya es Clear (sacar la letra). </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.F3YaEsLogo" xml:space="preserve">
+    <value>F3 ya es Logo. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.F4YaEsSin" xml:space="preserve">
+    <value>F4 ya es Sin fondo. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.F10AbreElMenu" xml:space="preserve">
+    <value>F10 abre el menú en Windows. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EsaTeclaYaLa" xml:space="preserve">
+    <value>Esa tecla ya la usa el programa o Windows. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.UnaLetraOUn" xml:space="preserve">
+    <value>Una letra o un número solos sirven para escribir: sumale Ctrl. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CtrlShiftZRehace" xml:space="preserve">
+    <value>Ctrl+Shift+Z rehace lo escrito en las cajas de texto. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CtrlYaEsBuscar" xml:space="preserve">
+    <value>Ctrl+{0} ya es «Buscar en todo». </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CtrlZYaEs" xml:space="preserve">
+    <value>Ctrl+Z ya es Deshacer. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CtrlYYaEs" xml:space="preserve">
+    <value>Ctrl+Y ya es Rehacer. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CtrlAYaElige" xml:space="preserve">
+    <value>Ctrl+A ya elige todo (los medios, o el texto de una caja). </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CtrlCYaEs" xml:space="preserve">
+    <value>Ctrl+C ya es Copiar. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CtrlVYaEs" xml:space="preserve">
+    <value>Ctrl+V ya es Pegar. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CtrlXYaEs" xml:space="preserve">
+    <value>Ctrl+X ya es Cortar. </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Escenario" xml:space="preserve">
+    <value>Escenario</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Tiempos" xml:space="preserve">
+    <value>Tiempos</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CuentaRegresiva" xml:space="preserve">
+    <value>Cuenta regresiva</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.PrenderOApagarLa" xml:space="preserve">
+    <value>Prender o apagar la pantalla del escenario</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CronometroArrancarOPausar" xml:space="preserve">
+    <value>Cronómetro: arrancar o pausar</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.CronometroVolverACero" xml:space="preserve">
+    <value>Cronómetro: volver a cero</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TemporizadorDeLaSeccion" xml:space="preserve">
+    <value>Temporizador de la sección: arrancar o pausar</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TemporizadorPasarALa" xml:space="preserve">
+    <value>Temporizador: pasar a la sección siguiente</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TemporizadorSumarUnMinuto" xml:space="preserve">
+    <value>Temporizador: sumar un minuto</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.TemporizadorRestarUnMinuto" xml:space="preserve">
+    <value>Temporizador: restar un minuto</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.PausarOSeguir" xml:space="preserve">
+    <value>Pausar o seguir</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Sumar30Segundos" xml:space="preserve">
+    <value>Sumar 30 segundos</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Sumar1Minuto" xml:space="preserve">
+    <value>Sumar 1 minuto</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Detener" xml:space="preserve">
+    <value>Detener</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.PonerElEscenario" xml:space="preserve">
+    <value>Poner el escenario «{0}»</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.YaEsElAtajo" xml:space="preserve">
+    <value>{0} ya es el atajo de «{1}». Sacáselo primero o elegí otro.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.GitHubNoDioLa" xml:space="preserve">
+    <value>GitHub no dio la huella SHA-256 del archivo</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSePudoAbrir" xml:space="preserve">
+    <value>No se pudo abrir la actualización descargada; no se cambió nada.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElZipTraeProgramas" xml:space="preserve">
+    <value>El .zip trae {0} programas .app y tendría que traer uno</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaFirmaDelPrograma" xml:space="preserve">
+    <value>La firma del programa descargado no es válida: {0}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElProgramaDescargadoDice" xml:space="preserve">
+    <value>El programa descargado dice ser la versión «{0}» y tendría que ser la {1}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaVersionNuevaYa" xml:space="preserve">
+    <value>La versión nueva ya no está; buscá la actualización de nuevo.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSePudoHacer" xml:space="preserve">
+    <value>No se pudo hacer la copia de seguridad de la biblioteca; no se instaló nada.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSePudoEmpezar" xml:space="preserve">
+    <value>No se pudo empezar a cambiar el programa; queda la versión que tenés.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.GitHubPusoUnLimite" xml:space="preserve">
+    <value>GitHub puso un límite de pedidos ({0})</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.GitHubContesto" xml:space="preserve">
+    <value>GitHub contestó {0} {1}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.GitHubMandoAlgoQue" xml:space="preserve">
+    <value>GitHub mandó algo que no es la lista de versiones</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoHayConexionCon" xml:space="preserve">
+    <value>No hay conexión con GitHub</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.GitHubNoContestoA" xml:space="preserve">
+    <value>GitHub no contestó a tiempo</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.GitHubNoMandoUna" xml:space="preserve">
+    <value>GitHub no mandó una lista de versiones.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSePudoDescargar" xml:space="preserve">
+    <value>No se pudo descargar la actualización. Revisá la conexión a internet y probá de nuevo.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaActualizacionDescargadaNo" xml:space="preserve">
+    <value>La actualización descargada no es válida; no se instaló nada.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElNombreDelArchivo" xml:space="preserve">
+    <value>El nombre del archivo no sirve: {0}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElTamanoEsY" xml:space="preserve">
+    <value>El tamaño es {0} y tendría que ser {1}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElSHA256Es" xml:space="preserve">
+    <value>El SHA-256 es {0} y tendría que ser {1}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaFirmaNoCoincide" xml:space="preserve">
+    <value>La firma no coincide: el programa instalado está firmado por «{0}» </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.YElInstaladorPor" xml:space="preserve">
+    <value>y el instalador por «{0}» (confiable: {1})</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.YElInstaladorNo" xml:space="preserve">
+    <value>y el instalador no está firmado</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Version" xml:space="preserve">
+    <value>Versión {0}
+
+{1}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSeEncontroLa" xml:space="preserve">
+    <value>No se encontró la tabla de canciones en </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSeEncontroLaTabla" xml:space="preserve">
+    <value>No se encontró la tabla de letras en </value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Musica" xml:space="preserve">
+    <value>Música</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaCopiaNoTiene" xml:space="preserve">
+    <value>La copia no tiene la biblioteca adentro.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Cancion" xml:space="preserve">
+    <value>Canción</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Sermon" xml:space="preserve">
+    <value>Sermón</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Medio" xml:space="preserve">
+    <value>Medio</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Medio2" xml:space="preserve">
+    <value>Medio · {0}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSeEncontroEl" xml:space="preserve">
+    <value>no se encontró el archivo.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElArchivoNoEsUnPDF" xml:space="preserve">
+    <value>el archivo no es un PDF o está dañado.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ElPDFTieneContrasena" xml:space="preserve">
+    <value>el PDF tiene contraseña. Abrilo en Vista Previa, escribí la contraseña y guardalo de nuevo sin ella.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSePudoLeer" xml:space="preserve">
+    <value>no se pudo leer la página {0}.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoHayMemoriaPara" xml:space="preserve">
+    <value>no hay memoria para dibujar la página {0}.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSePudoDibujar" xml:space="preserve">
+    <value>no se pudo dibujar la página {0}.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSePudoGuardar" xml:space="preserve">
+    <value>no se pudo guardar la página {0} en {1}.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaPaginaDelPDF" xml:space="preserve">
+    <value>La página del PDF no tiene tamaño.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.WindowsNoDioEl" xml:space="preserve">
+    <value>Windows no dio el permiso para instalar la actualización, así que no se instaló nada. Podés probar de nuevo y aceptar el permiso.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.NoSePudoAbrirEl" xml:space="preserve">
+    <value>No se pudo abrir el instalador de la actualización, así que no se instaló nada.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.EstaPCNoPuede" xml:space="preserve">
+    <value>Esta PC no puede correr el reconocedor de voz.</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.SeDetuvo" xml:space="preserve">
+    <value>Se detuvo: {0}</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LaEntradaPredeterminadaDe" xml:space="preserve">
+    <value>La entrada predeterminada de Windows</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.LoQueSuenaEn" xml:space="preserve">
+    <value>Lo que suena en esta PC: {0} (para probar)</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Unos550MB" xml:space="preserve">
+    <value>unos 550 MB</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ComentarioProblema" xml:space="preserve">
+    <value>Algo no funcionó</value>
+    <comment>Tipo de comentario: se muestra traducido y se envía en español.</comment>
+  </data>
+  <data name="Nucleo.ComentarioIdea" xml:space="preserve">
+    <value>Tengo una idea</value>
+    <comment>Tipo de comentario: se muestra traducido y se envía en español.</comment>
+  </data>
+  <data name="Nucleo.ComentarioGusto" xml:space="preserve">
+    <value>Me gustó algo</value>
+    <comment>Tipo de comentario: se muestra traducido y se envía en español.</comment>
+  </data>
+  <data name="Nucleo.ComentarioOtro" xml:space="preserve">
+    <value>Otra cosa</value>
+    <comment>Tipo de comentario: se muestra traducido y se envía en español.</comment>
+  </data>
+  <data name="Nucleo.FormatoTitulo" xml:space="preserve">
+    <value>Título</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.FormatoTituloTexto" xml:space="preserve">
+    <value>Título y texto</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.FormatoTituloPuntos" xml:space="preserve">
+    <value>Título y puntos</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.FormatoTituloPuntosTexto" xml:space="preserve">
+    <value>Título, puntos y texto</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.FormatoVersiculos" xml:space="preserve">
+    <value>Versículos de la Biblia…</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.FormatoAnuncioQr" xml:space="preserve">
+    <value>Anuncio con QR…</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.FormatoEnBlanco" xml:space="preserve">
+    <value>En blanco</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.VersionPrincipal" xml:space="preserve">
+    <value>Versión principal</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.VersionNombre" xml:space="preserve">
+    <value>Versión {0}</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.PaqueteDemasiadoGrande" xml:space="preserve">
+    <value>El paquete es demasiado grande.</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.PlacaVideoReinicio" xml:space="preserve">
+    <value>La placa de video se reinició</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.PlacaVideoSinRespuesta" xml:space="preserve">
+    <value>La placa de video dejó de responder</value>
+    <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
 </root>

@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Text.RegularExpressions;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Bible;
@@ -273,9 +274,9 @@ public static partial class SermonVerses
         if (over?.Verses is not { SecondInBox: true } verses)
             return null;
         if (box < 0)
-            return string.IsNullOrWhiteSpace(verses.Version) ? "Versión principal" : $"Versión {verses.Version}";
+            return string.IsNullOrWhiteSpace(verses.Version) ? Say.T("Versión principal") : Say.F("Versión {0}", verses.Version);
         return box < over.TextBoxes.Count && over.TextBoxes[box].SecondVersion
-            ? $"Versión {verses.SecondVersion}"
+            ? Say.F("Versión {0}", verses.SecondVersion)
             : null;
     }
 

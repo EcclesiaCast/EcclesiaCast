@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Themes;
 
@@ -58,10 +59,10 @@ public sealed record LookChoice(
     /// <summary>The heading the card goes under.</summary>
     public string Group => Kind switch
     {
-        LookKind.Design => "Diseños para sermones",
-        LookKind.OwnDesign => "Tus diseños",
-        LookKind.Preset => "Plantillas listas",
-        _ => "Tus temas",
+        LookKind.Design => Say.T("Diseños para sermones"),
+        LookKind.OwnDesign => Say.T("Tus diseños"),
+        LookKind.Preset => Say.T("Plantillas listas"),
+        _ => Say.T("Tus temas"),
     };
 
     /// <summary>The same card, whatever was marked on it.</summary>
@@ -104,17 +105,17 @@ public static class LookChoices
         if (wearing is null)
         {
             list.Add(new LookChoice(LookKind.AsItIs,
-                followsMain ? "Tema principal" : "Como está ahora",
+                followsMain ? Say.T("Tema principal") : Say.T("Como está ahora"),
                 followsMain
-                    ? "Todavía no tiene diseño: usa el tema principal de las canciones"
-                    : "Su tema, retocado a mano",
+                    ? Say.T("Todavía no tiene diseño: usa el tema principal de las canciones")
+                    : Say.T("Su tema, retocado a mano"),
                 saved) { IsSaved = true });
         }
         else if (!SermonDesigns.Known.Contains(wearing) && wearingOwn is null)
         {
             // A design retouched in the sermon design editor: its own card, first.
             list.Add(new LookChoice(LookKind.AsItIs, wearing.Name,
-                "Tu diseño, retocado en el editor de diseño del sermón", saved, wearing) { IsSaved = true });
+                Say.T("Tu diseño, retocado en el editor de diseño del sermón"), saved, wearing) { IsSaved = true });
         }
 
         // The designs of the church's own (tanda M), before the program's.
@@ -122,7 +123,7 @@ public static class LookChoices
         {
             var isSaved = design == wearingOwn;
             list.Add(new LookChoice(LookKind.OwnDesign, design.Name,
-                "Tu diseño, guardado desde el editor del diseño del sermón",
+                Say.T("Tu diseño, guardado desde el editor del diseño del sermón"),
                 isSaved ? saved : design.ApplyTo(saved), design) { IsSaved = isSaved });
         }
 
@@ -156,13 +157,13 @@ public static class LookChoices
         var list = new List<LookChoice>();
         if (state == SongThemeState.Own)
         {
-            list.Add(new LookChoice(LookKind.AsItIs, "Su tema propio",
-                "Como la dejaste: es sólo de esta canción y cambiar el tema principal no la toca",
+            list.Add(new LookChoice(LookKind.AsItIs, Say.T("Su tema propio"),
+                Say.T("Como la dejaste: es sólo de esta canción y cambiar el tema principal no la toca"),
                 saved, ThemeId: saved.Id) { IsSaved = true });
         }
 
-        list.Add(new LookChoice(LookKind.MainTheme, "Tema principal",
-            $"«{main.Name}»: la canción lo sigue, y si cambiás el tema principal cambia también acá",
+        list.Add(new LookChoice(LookKind.MainTheme, Say.T("Tema principal"),
+            Say.F("«{0}»: la canción lo sigue, y si cambiás el tema principal cambia también acá", main.Name),
             main) { IsSaved = state == SongThemeState.FollowsMain });
 
         foreach (var theme in shared)
@@ -171,7 +172,7 @@ public static class LookChoices
             if (theme.Id == main.Id || theme.OwnerSongId is not null || (theme.Kind != ThemeKind.Song && !chosen))
                 continue;
             list.Add(new LookChoice(LookKind.SharedTheme, theme.Name,
-                "Uno de tus temas: la canción lo usa y sigue sus cambios", theme, ThemeId: theme.Id)
+                Say.T("Uno de tus temas: la canción lo usa y sigue sus cambios"), theme, ThemeId: theme.Id)
             {
                 IsSaved = chosen,
             });
@@ -182,7 +183,7 @@ public static class LookChoices
             var look = preset.ApplyTo(saved);
             look.Kind = ThemeKind.Song;
             list.Add(new LookChoice(LookKind.Preset, preset.Name,
-                preset.Description + ". Queda como tema propio de la canción", look));
+                preset.Description + Say.T(". Queda como tema propio de la canción"), look));
         }
 
         return MarkOn(list, pending is null ? null : pending.SameAs);

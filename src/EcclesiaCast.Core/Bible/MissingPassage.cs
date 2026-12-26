@@ -1,3 +1,5 @@
+using EcclesiaCast.Core.Localization;
+
 namespace EcclesiaCast.Core.Bible;
 
 /// <summary>
@@ -14,7 +16,7 @@ public static class MissingPassage
     public static string Explain(BibleReference reference, string bookName, IReadOnlyList<int> chapters, int versesInChapter)
     {
         if (chapters.Count == 0)
-            return $"Esta Biblia no trae el libro {bookName}.";
+            return Say.F("Esta Biblia no trae el libro {0}.", bookName);
 
         if (!chapters.Contains(reference.Chapter))
         {
@@ -22,20 +24,20 @@ public static class MissingPassage
             if (reference.Chapter > last)
             {
                 return last == 1
-                    ? $"{bookName} tiene un solo capítulo: escribilo como «{bookName} 1:{Math.Max(1, reference.Chapter)}»."
-                    : $"{bookName} tiene {last} capítulos: no hay capítulo {reference.Chapter}.";
+                    ? Say.F("{0} tiene un solo capítulo: escribilo como «{1} 1:{2}».", bookName, bookName, Math.Max(1, reference.Chapter))
+                    : Say.F("{0} tiene {1} capítulos: no hay capítulo {2}.", bookName, last, reference.Chapter);
             }
 
-            return $"Esta Biblia no trae el capítulo {reference.Chapter} de {bookName}.";
+            return Say.F("Esta Biblia no trae el capítulo {0} de {1}.", reference.Chapter, bookName);
         }
 
         if (reference.VerseStart is int start && versesInChapter > 0 && start > versesInChapter)
         {
             return versesInChapter == 1
-                ? $"{bookName} {reference.Chapter} tiene un solo versículo: no hay versículo {start}."
-                : $"{bookName} {reference.Chapter} tiene {versesInChapter} versículos: no hay versículo {start}.";
+                ? Say.F("{0} {1} tiene un solo versículo: no hay versículo {2}.", bookName, reference.Chapter, start)
+                : Say.F("{0} {1} tiene {2} versículos: no hay versículo {3}.", bookName, reference.Chapter, versesInChapter, start);
         }
 
-        return $"Esta Biblia no trae versículos en {bookName} {reference.Chapter}.";
+        return Say.F("Esta Biblia no trae versículos en {0} {1}.", bookName, reference.Chapter);
     }
 }

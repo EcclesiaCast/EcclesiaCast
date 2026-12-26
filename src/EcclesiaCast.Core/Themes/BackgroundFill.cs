@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
@@ -39,7 +40,7 @@ public sealed partial record BackgroundFill
     public bool IsGradient => Color2 is not null;
 
     /// <summary>What the button over the slides says: «color» or «degradé».</summary>
-    public string Kind => IsGradient ? "degradé" : "color";
+    public string Kind => IsGradient ? Say.T("degradé") : Say.T("color");
 
     /// <summary>The text it is kept as.</summary>
     public string Format() => Color2 is null
@@ -107,43 +108,43 @@ public sealed partial record BackgroundFill
     /// (a light colour washes out on a projector and tires the eyes). White
     /// and cream are there for themes with dark letters.
     /// </summary>
-    public static IReadOnlyList<(string Name, string Hex)> Palette { get; } =
+    public static IReadOnlyList<(string Name, string Hex)> Palette =>
     [
         ("Negro", "#000000"),
-        ("Carbón", "#1F2328"),
-        ("Azul noche", "#0B1A33"),
-        ("Azul", "#1E3A8A"),
-        ("Petróleo", "#0F5257"),
-        ("Verde bosque", "#14532D"),
-        ("Bordó", "#5B1A2B"),
-        ("Rojo oscuro", "#7F1D1D"),
-        ("Violeta", "#3B1F5C"),
-        ("Púrpura", "#581C87"),
-        ("Café", "#3E2A1E"),
-        ("Dorado viejo", "#6B4F1D"),
-        ("Crema", "#F5EFE0"),
-        ("Blanco", "#FFFFFF"),
+        (Say.T("Carbón"), "#1F2328"),
+        (Say.T("Azul noche"), "#0B1A33"),
+        (Say.T("Azul"), "#1E3A8A"),
+        (Say.T("Petróleo"), "#0F5257"),
+        (Say.T("Verde bosque"), "#14532D"),
+        (Say.T("Bordó"), "#5B1A2B"),
+        (Say.T("Rojo oscuro"), "#7F1D1D"),
+        (Say.T("Violeta"), "#3B1F5C"),
+        (Say.T("Púrpura"), "#581C87"),
+        (Say.T("Café"), "#3E2A1E"),
+        (Say.T("Dorado viejo"), "#6B4F1D"),
+        (Say.T("Crema"), "#F5EFE0"),
+        (Say.T("Blanco"), "#FFFFFF"),
     ];
 
     /// <summary>Gradients ready to use, of the same kind of colours.</summary>
-    public static IReadOnlyList<(string Name, BackgroundFill Fill)> SuggestedGradients { get; } =
+    public static IReadOnlyList<(string Name, BackgroundFill Fill)> SuggestedGradients =>
     [
-        ("Noche", new BackgroundFill("#0B1A33", "#1E3A8A", 90)),
-        ("Amanecer", new BackgroundFill("#3B1F5C", "#B45309", 90)),
-        ("Océano", new BackgroundFill("#0F5257", "#0B1A33", 45)),
-        ("Brasas", new BackgroundFill("#7F1D1D", "#1F0A0A", 90)),
-        ("Bosque", new BackgroundFill("#14532D", "#052E16", 90)),
-        ("Realeza", new BackgroundFill("#581C87", "#1E3A8A", 45)),
-        ("Grafito", new BackgroundFill("#374151", "#0B0F14", 90)),
-        ("Oro", new BackgroundFill("#6B4F1D", "#1F1608", 90)),
+        (Say.T("Noche"), new BackgroundFill("#0B1A33", "#1E3A8A", 90)),
+        (Say.T("Amanecer"), new BackgroundFill("#3B1F5C", "#B45309", 90)),
+        (Say.T("Océano"), new BackgroundFill("#0F5257", "#0B1A33", 45)),
+        (Say.T("Brasas"), new BackgroundFill("#7F1D1D", "#1F0A0A", 90)),
+        (Say.T("Bosque"), new BackgroundFill("#14532D", "#052E16", 90)),
+        (Say.T("Realeza"), new BackgroundFill("#581C87", "#1E3A8A", 45)),
+        (Say.T("Grafito"), new BackgroundFill("#374151", "#0B0F14", 90)),
+        (Say.T("Oro"), new BackgroundFill("#6B4F1D", "#1F1608", 90)),
     ];
 
     /// <summary>The ways a gradient can run, as the theme editor offers them.</summary>
-    public static IReadOnlyList<(string Name, double Angle)> Directions { get; } =
+    public static IReadOnlyList<(string Name, double Angle)> Directions =>
     [
-        ("De arriba hacia abajo", 90),
-        ("De izquierda a derecha", 0),
-        ("En diagonal", 45),
+        (Say.T("De arriba hacia abajo"), 90),
+        (Say.T("De izquierda a derecha"), 0),
+        (Say.T("En diagonal"), 45),
     ];
 
     /// <summary>The offered direction nearest to <paramref name="angle"/> (its index in <see cref="Directions"/>).</summary>

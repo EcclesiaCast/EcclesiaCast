@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Security.Cryptography;
 using EcclesiaCast.Core.IO;
 
@@ -33,10 +34,10 @@ public sealed class UpdateException(UpdateFailure failure, string message, Excep
 
     public static UpdateException DownloadFailed(Exception? inner = null) =>
         new(UpdateFailure.Download,
-            "No se pudo descargar la actualización. Revisá la conexión a internet y probá de nuevo.", inner);
+            Say.T("No se pudo descargar la actualización. Revisá la conexión a internet y probá de nuevo."), inner);
 
     public static UpdateException NotValid(string reason) =>
-        new(UpdateFailure.Invalid, "La actualización descargada no es válida; no se instaló nada.",
+        new(UpdateFailure.Invalid, Say.T("La actualización descargada no es válida; no se instaló nada."),
             new InvalidDataException(reason));
 }
 
@@ -70,7 +71,7 @@ public sealed class UpdateDownloader(HttpClient client)
         // crafted one can not walk out of the folder.
         var name = Path.GetFileName(asset.Name);
         if (string.IsNullOrWhiteSpace(name) || FileNameRules.HasInvalid(name))
-            throw UpdateException.NotValid($"El nombre del archivo no sirve: {asset.Name}");
+            throw UpdateException.NotValid(Say.F("El nombre del archivo no sirve: {0}", asset.Name));
 
         Directory.CreateDirectory(folder);
         var destination = Path.Combine(folder, name);
@@ -167,14 +168,14 @@ public static class UpdateVerifier
     {
         var length = new FileInfo(path).Length;
         if (asset.Size > 0 && length != asset.Size)
-            return $"El tamaño es {length} y tendría que ser {asset.Size}";
+            return Say.F("El tamaño es {0} y tendría que ser {1}", length, asset.Size);
 
         if (asset.Sha256 is not null)
         {
             await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, useAsync: true);
             var hash = Convert.ToHexString(await SHA256.HashDataAsync(stream, cancellation)).ToLowerInvariant();
             if (hash != asset.Sha256)
-                return $"El SHA-256 es {hash} y tendría que ser {asset.Sha256}";
+                return Say.F("El SHA-256 es {0} y tendría que ser {1}", hash, asset.Sha256);
         }
 
         return null;

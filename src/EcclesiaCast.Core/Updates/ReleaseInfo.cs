@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Text.Json;
 
 namespace EcclesiaCast.Core.Updates;
@@ -34,7 +35,7 @@ public static class GitHubReleases
     {
         using var document = JsonDocument.Parse(json);
         if (document.RootElement.ValueKind != JsonValueKind.Array)
-            throw new JsonException("GitHub no mandó una lista de versiones.");
+            throw new JsonException(Say.T("GitHub no mandó una lista de versiones."));
 
         var releases = new List<ReleaseInfo>();
         foreach (var element in document.RootElement.EnumerateArray())

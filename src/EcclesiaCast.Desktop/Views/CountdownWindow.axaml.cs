@@ -184,6 +184,7 @@ public sealed partial class CountdownWindow : Window
     {
         foreach (var preset in _countdown.Presets)
         {
+            var name = FactoryNames.Name(FactoryKind.Countdown, preset.Name);
             var glow = Color.Parse(preset.GlowColor);
             var heading = new TextBlock
             {
@@ -238,7 +239,7 @@ public sealed partial class CountdownWindow : Window
                         box,
                         new TextBlock
                         {
-                            Text = preset.Name,
+                            Text = name,
                             Foreground = Brushes.White,
                             FontSize = 11,
                             Margin = new Thickness(0, 4, 0, 0),
@@ -247,8 +248,8 @@ public sealed partial class CountdownWindow : Window
                     },
                 },
             };
-            ToolTip.SetTip(button, string.Format(Textos.Cuenta_Ventana_PonerEstilo, preset.Name));
-            AutomationProperties.SetName(button, preset.Name);
+            ToolTip.SetTip(button, string.Format(Textos.Cuenta_Ventana_PonerEstilo, name));
+            AutomationProperties.SetName(button, name);
             button.Click += (_, _) => _countdown.UseStyle(preset);
             PresetPanel.Children.Add(button);
         }

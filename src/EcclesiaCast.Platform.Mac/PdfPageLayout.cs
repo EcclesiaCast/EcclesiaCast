@@ -1,3 +1,5 @@
+using EcclesiaCast.Core.Localization;
+
 namespace EcclesiaCast.Platform.Mac;
 
 /// <summary>
@@ -19,7 +21,7 @@ internal readonly record struct PdfPageLayout(int Width, int Height, double Scal
     public static PdfPageLayout For(double width, double height, int rotation, int longEdge)
     {
         if (width <= 0 || height <= 0)
-            throw new InvalidOperationException("La página del PDF no tiene tamaño.");
+            throw new InvalidOperationException(Say.T("La página del PDF no tiene tamaño."));
         if (longEdge <= 0)
             throw new ArgumentOutOfRangeException(nameof(longEdge));
 

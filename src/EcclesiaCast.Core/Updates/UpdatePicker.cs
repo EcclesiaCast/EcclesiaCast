@@ -1,3 +1,5 @@
+using EcclesiaCast.Core.Localization;
+
 namespace EcclesiaCast.Core.Updates;
 
 /// <summary>A newer version the operator can install.</summary>
@@ -115,7 +117,7 @@ public static class UpdatePicker
 
         return string.Join(
             "\n\n",
-            included.Select(n => $"Versión {n.Version}\n\n{n.Notes}"));
+            included.Select(n => Say.F("Versión {0}\n\n{1}", n.Version, n.Notes)));
     }
 
     /// <summary>

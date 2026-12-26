@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -65,11 +66,11 @@ public static class BibleCatalog
         }
         catch (JsonException ex)
         {
-            throw new FormatException("La lista de Biblias no se pudo leer.", ex);
+            throw new FormatException(Say.T("La lista de Biblias no se pudo leer."), ex);
         }
 
         if (file is null || file.Format != Format)
-            throw new FormatException("La lista de Biblias es de otro formato: hace falta una versión más nueva del programa.");
+            throw new FormatException(Say.T("La lista de Biblias es de otro formato: hace falta una versión más nueva del programa."));
 
         var items = new List<BibleCatalogItem>();
         foreach (var line in file.Versions ?? [])
@@ -131,15 +132,15 @@ public static class BibleCatalog
     /// <summary>The name of a language as the operator reads it.</summary>
     public static string LanguageName(string code) => code.ToLowerInvariant() switch
     {
-        "es" => "Español",
-        "en" => "Inglés",
-        "pt" => "Portugués",
-        "fr" => "Francés",
-        "de" => "Alemán",
-        "it" => "Italiano",
-        "gn" => "Guaraní",
-        "qu" => "Quechua",
-        "ht" => "Criollo haitiano",
+        "es" => Say.T("Español"),
+        "en" => Say.T("Inglés"),
+        "pt" => Say.T("Portugués"),
+        "fr" => Say.T("Francés"),
+        "de" => Say.T("Alemán"),
+        "it" => Say.T("Italiano"),
+        "gn" => Say.T("Guaraní"),
+        "qu" => Say.T("Quechua"),
+        "ht" => Say.T("Criollo haitiano"),
         _ => code.ToUpperInvariant(),
     };
 

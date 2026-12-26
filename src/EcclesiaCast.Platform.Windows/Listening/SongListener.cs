@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Diagnostics;
 using EcclesiaCast.Core.Listening;
 using EcclesiaCast.Presentation.Platform;
@@ -137,8 +138,8 @@ public sealed class SongListener(IUiDispatcher dispatcher) : ISongListener
         {
             Log.Error(ex, "El seguimiento por audio se detuvo");
             var reason = ex is DllNotFoundException or BadImageFormatException or TypeInitializationException
-                ? "Esta PC no puede correr el reconocedor de voz."
-                : $"Se detuvo: {ex.Message}";
+                ? Say.T("Esta PC no puede correr el reconocedor de voz.")
+                : Say.F("Se detuvo: {0}", ex.Message);
             dispatcher.Post(() => Failed?.Invoke(reason));
         }
     }
