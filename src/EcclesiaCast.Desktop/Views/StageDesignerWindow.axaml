@@ -5,7 +5,7 @@
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.StageDesignerWindow"
-        Title="Editor del escenario"
+        Title="{t:T Escenario.Editor.Titulo}"
         Width="1400" Height="820"
         MinWidth="1180" MinHeight="680">
     <!-- Copia de StageDesignerWindow.xaml de WPF; lo que decide está en StageDesignerViewModel. -->
@@ -70,9 +70,9 @@
         <!-- ── Escenarios y recuadros ── -->
         <Border Grid.Row="0" Grid.Column="0" Theme="{StaticResource Panel}">
             <DockPanel Margin="10">
-                <TextBlock DockPanel.Dock="Top" Text="ESCENARIOS" Theme="{StaticResource PanelTitle}" Margin="2,0,0,6"/>
+                <TextBlock DockPanel.Dock="Top" Text="{t:T Escenario.Editor.Lista}" Theme="{StaticResource PanelTitle}" Margin="2,0,0,6"/>
                 <ComboBox DockPanel.Dock="Top" Name="LayoutPicker" HorizontalAlignment="Stretch"
-                          ToolTip.Tip="Cada escenario es una pantalla armada: elegí cuál editar">
+                          ToolTip.Tip="{t:T Escenario.Editor.ListaAyuda}">
                     <ComboBox.ItemTemplate>
                         <DataTemplate x:DataType="views:StageLayoutChoice">
                             <TextBlock Text="{Binding Text}"/>
@@ -81,36 +81,36 @@
                 </ComboBox>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,6,0,0">
                     <Button Content="＋" Classes="sign" Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4"
-                            Click="NewLayout_Click" ToolTip.Tip="Un escenario nuevo, en blanco"/>
+                            Click="NewLayout_Click" ToolTip.Tip="{t:T Escenario.Editor.Nuevo}"/>
                     <Button Content="⧉" Classes="sign" Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
-                            Click="DuplicateLayout_Click" ToolTip.Tip="Duplicar este escenario para armar uno parecido"/>
+                            Click="DuplicateLayout_Click" ToolTip.Tip="{t:T Escenario.Editor.Duplicar}"/>
                     <Button Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
-                            Click="RenameLayout_Click" ToolTip.Tip="Cambiarle el nombre"
-                            AutomationProperties.Name="Cambiarle el nombre">
+                            Click="RenameLayout_Click" ToolTip.Tip="{t:T Escenario.Editor.Renombrar}"
+                            AutomationProperties.Name="{t:T Escenario.Editor.Renombrar}">
                         <PathIcon Data="{StaticResource PencilSign}" Width="16" Height="12"/>
                     </Button>
                     <Button Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
-                            Click="DeleteLayout_Click" ToolTip.Tip="Eliminar este escenario"
-                            AutomationProperties.Name="Eliminar este escenario">
+                            Click="DeleteLayout_Click" ToolTip.Tip="{t:T Escenario.Editor.Eliminar}"
+                            AutomationProperties.Name="{t:T Escenario.Editor.Eliminar}">
                         <PathIcon Data="{StaticResource TrashSign}" Width="16" Height="12"/>
                     </Button>
                 </StackPanel>
-                <Button DockPanel.Dock="Top" Name="UseButton" Content="Usar este escenario" Theme="{StaticResource DarkButton}"
+                <Button DockPanel.Dock="Top" Name="UseButton" Content="{t:T Escenario.Editor.Usar}" Theme="{StaticResource DarkButton}"
                         FontSize="11" Padding="10,5" Margin="0,6,0,0" HorizontalAlignment="Left"
                         Click="UseLayout_Click"
-                        ToolTip.Tip="Es el que se muestra en la pantalla de escenario. Se cambia también desde el ▾ junto al botón Escenario."/>
+                        ToolTip.Tip="{t:T Escenario.Editor.UsarAyuda}"/>
 
-                <TextBlock DockPanel.Dock="Top" Text="RECUADROS" Theme="{StaticResource PanelTitle}" Margin="2,18,0,6"/>
+                <TextBlock DockPanel.Dock="Top" Text="{t:T Escenario.Editor.Recuadros}" Theme="{StaticResource PanelTitle}" Margin="2,18,0,6"/>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
                     <Button Name="AddBoxButton" Theme="{StaticResource DarkButton}" FontSize="11" Padding="10,5"
-                            Click="AddBox_Click" ToolTip.Tip="Agregar un recuadro: elegís qué muestra">
-                        <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" Recuadro ▾"/></TextBlock>
+                            Click="AddBox_Click" ToolTip.Tip="{t:T Escenario.Editor.AgregarAyuda}">
+                        <TextBlock><Run Classes="sign" Text="➕"/><Run Text="{t:T Escenario.Editor.Agregar}"/></TextBlock>
                     </Button>
                     <Button Content="⧉" Classes="sign" Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
-                            Click="DuplicateBox_Click" ToolTip.Tip="Duplicar el recuadro elegido"/>
+                            Click="DuplicateBox_Click" ToolTip.Tip="{t:T Escenario.Editor.DuplicarRecuadro}"/>
                     <Button Theme="{StaticResource DarkButton}" FontSize="12" Padding="9,4" Margin="4,0,0,0"
-                            Click="DeleteBox_Click" ToolTip.Tip="{controls:Keys 'Quitar el recuadro elegido (Suprimir)'}"
-                            AutomationProperties.Name="{controls:Keys 'Quitar el recuadro elegido (Suprimir)'}">
+                            Click="DeleteBox_Click" ToolTip.Tip="{t:T Escenario.Editor.Quitar}"
+                            AutomationProperties.Name="{t:T Escenario.Editor.Quitar}">
                         <PathIcon Data="{StaticResource TrashSign}" Width="16" Height="12"/>
                     </Button>
                 </StackPanel>
@@ -131,7 +131,7 @@
         <Border Grid.Row="0" Grid.Column="2" Theme="{StaticResource Panel}" Padding="10">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Bottom" FontSize="11" Foreground="{StaticResource FaintBrush}" Margin="0,8,0,0" TextWrapping="Wrap"
-                           Text="{controls:Keys 'Arrastrá un recuadro para moverlo y sus manijas para agrandarlo. Flechas: mover de a 1 (con Mayús, de a 10). Suprimir lo quita. El tamaño de letra se achica solo si el texto no entra.'}"/>
+                           Text="{t:T Escenario.Editor.Pista}"/>
                 <Viewbox Stretch="Uniform">
                     <Grid Width="1920" Height="1080" Background="Black" ClipToBounds="True">
                         <Canvas Name="Surface" Width="1920" Height="1080"/>
@@ -159,9 +159,9 @@
         <Border Grid.Row="0" Grid.Column="4" Theme="{StaticResource Panel}">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="12,10,12,12" Name="Props" IsEnabled="False">
-                    <TextBlock Text="RECUADRO" Theme="{StaticResource PanelTitle}" Margin="0,0,0,2"/>
+                    <TextBlock Text="{t:T Placas.Disenador.Recuadro}" Theme="{StaticResource PanelTitle}" Margin="0,0,0,2"/>
 
-                    <TextBlock Text="Qué muestra" Classes="fieldLabel"/>
+                    <TextBlock Text="{t:T Escenario.Editor.QueMuestra}" Classes="fieldLabel"/>
                     <ComboBox Name="KindBox" HorizontalAlignment="Stretch">
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="views:StageKindChoice">
@@ -170,36 +170,36 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
 
-                    <TextBlock Name="TextLabel" Text="Texto" Classes="fieldLabel"/>
+                    <TextBlock Name="TextLabel" Text="{t:T Cuenta.Ventana.Texto}" Classes="fieldLabel"/>
                     <TextBox Name="FixedTextBox" Classes="field" AcceptsReturn="True" TextWrapping="Wrap"
                              MinHeight="54" MaxHeight="120" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
 
-                    <TextBlock Text="Tipografía" Classes="fieldLabel"/>
+                    <TextBlock Text="{t:T Temas.Editor.Tipografia}" Classes="fieldLabel"/>
                     <ComboBox Name="FontBox" IsEditable="True" HorizontalAlignment="Stretch"/>
 
-                    <TextBlock Text="Tamaño de letra" Classes="fieldLabel"/>
+                    <TextBlock Text="{t:T Logos.TamanoLetra}" Classes="fieldLabel"/>
                     <controls:NumericField Name="FontSizeField" Minimum="8" Maximum="600" Step="4" Decimals="0"
                                            HorizontalAlignment="Left"/>
 
-                    <TextBlock Text="Color de la letra" Classes="fieldLabel"/>
+                    <TextBlock Text="{t:T DisenoSermon.ColorDeLaLetra}" Classes="fieldLabel"/>
                     <Button Name="ColorButton" Theme="{StaticResource DarkButton}" Padding="12,6" HorizontalAlignment="Left"
-                            Click="Color_Click" ToolTip.Tip="Elegir el color">
+                            Click="Color_Click" ToolTip.Tip="{t:T DisenoSermon.ElegirColor}">
                         <StackPanel Orientation="Horizontal">
                             <Border Name="ColorSwatch" Width="18" Height="18" CornerRadius="3" BorderBrush="White" BorderThickness="1"/>
                             <TextBlock Name="ColorText" Margin="8,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
-                    <TextBlock Text="Alineación" Classes="fieldLabel"/>
+                    <TextBlock Text="{t:T DisenoSermon.Alineacion}" Classes="fieldLabel"/>
                     <StackPanel Orientation="Horizontal">
-                        <RadioButton Name="AlignLeft" Content="Izquierda" Theme="{StaticResource TabButton}"
+                        <RadioButton Name="AlignLeft" Content="{t:T Temas.Editor.Izquierda}" Theme="{StaticResource TabButton}"
                                      Click="Align_Click" Tag="Left"/>
-                        <RadioButton Name="AlignCenter" Content="Centro" Theme="{StaticResource TabButton}"
+                        <RadioButton Name="AlignCenter" Content="{t:T DisenoSermon.Centro}" Theme="{StaticResource TabButton}"
                                      Margin="4,0,0,0" Click="Align_Click" Tag="Center"/>
-                        <RadioButton Name="AlignRight" Content="Derecha" Theme="{StaticResource TabButton}"
+                        <RadioButton Name="AlignRight" Content="{t:T Temas.Editor.Derecha}" Theme="{StaticResource TabButton}"
                                      Margin="4,0,0,0" Click="Align_Click" Tag="Right"/>
                     </StackPanel>
-                    <CheckBox Name="BoldBox" Content="Negrita" Click="Bold_Click"/>
+                    <CheckBox Name="BoldBox" Content="{t:T DisenoSermon.Negrita}" Click="Bold_Click"/>
 
                     <!-- Borde: separa la letra de la próxima diapositiva (pedido del issue #52) -->
                     <TextBlock Text="{t:T Escenario.Borde}" Classes="fieldLabel"/>
@@ -261,18 +261,18 @@
                             FontSize="11" Padding="10,5" Margin="0,6,0,0" HorizontalAlignment="Left" IsVisible="False"
                             Click="FixContrast_Click" ToolTip.Tip="{t:T Escenario.Contraste.Ajustar.Ayuda}"/>
 
-                    <TextBlock Text="Lugar y tamaño del recuadro" Classes="fieldLabel" Margin="0,18,0,3"/>
+                    <TextBlock Text="{t:T Escenario.Editor.Lugar}" Classes="fieldLabel" Margin="0,18,0,3"/>
                     <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
-                        <TextBlock Grid.Row="0" Text="Izquierda" Classes="sideLabel" Margin="0,0,10,4"/>
+                        <TextBlock Grid.Row="0" Text="{t:T Temas.Editor.Izquierda}" Classes="sideLabel" Margin="0,0,10,4"/>
                         <controls:NumericField Grid.Row="0" Grid.Column="1" Name="XField" Minimum="0" Maximum="1920" Step="10" Decimals="0"
                                                HorizontalAlignment="Left" Margin="0,0,0,4"/>
-                        <TextBlock Grid.Row="1" Text="Arriba" Classes="sideLabel" Margin="0,0,10,4"/>
+                        <TextBlock Grid.Row="1" Text="{t:T Temas.Editor.Arriba}" Classes="sideLabel" Margin="0,0,10,4"/>
                         <controls:NumericField Grid.Row="1" Grid.Column="1" Name="YField" Minimum="0" Maximum="1080" Step="10" Decimals="0"
                                                HorizontalAlignment="Left" Margin="0,0,0,4"/>
-                        <TextBlock Grid.Row="2" Text="Ancho" Classes="sideLabel" Margin="0,0,10,4"/>
+                        <TextBlock Grid.Row="2" Text="{t:T DisenoSermon.Ancho}" Classes="sideLabel" Margin="0,0,10,4"/>
                         <controls:NumericField Grid.Row="2" Grid.Column="1" Name="WField" Minimum="60" Maximum="1920" Step="10" Decimals="0"
                                                HorizontalAlignment="Left" Margin="0,0,0,4"/>
-                        <TextBlock Grid.Row="3" Text="Alto" Classes="sideLabel" Margin="0,0,10,0"/>
+                        <TextBlock Grid.Row="3" Text="{t:T DisenoSermon.Alto}" Classes="sideLabel" Margin="0,0,10,0"/>
                         <controls:NumericField Grid.Row="3" Grid.Column="1" Name="HField" Minimum="40" Maximum="1080" Step="10" Decimals="0"
                                                HorizontalAlignment="Left"/>
                     </Grid>
@@ -285,9 +285,9 @@
         <!-- ── Guardar ── -->
         <DockPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,12,0,0">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" Padding="20,8" IsCancel="True"
+                <Button Name="CancelButton" Content="{t:T Actualizar.Cancelar}" Theme="{StaticResource DarkButton}" Padding="20,8" IsCancel="True"
                         Click="Cancel_Click"/>
-                <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" Padding="24,8" Margin="8,0,0,0"
+                <Button Name="SaveButton" Content="{t:T Musica.YouTube.Guardar}" Theme="{StaticResource AccentButton}" Padding="24,8" Margin="8,0,0,0"
                         IsDefault="True" Click="Save_Click"/>
             </StackPanel>
             <TextBlock Name="InUseText" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource MutedBrush}"/>

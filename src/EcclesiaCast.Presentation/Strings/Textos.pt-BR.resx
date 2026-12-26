@@ -9145,4 +9145,211 @@ Clique: usar só esta · Ctrl+clique: adicioná-la como segunda versão</value>
   <data name="Medios.Inspector.Volumen" xml:space="preserve">
     <value>Volume: {0:0}</value>
   </data>
+  <data name="Escenario.Editor.Titulo" xml:space="preserve">
+    <value>Editor do palco</value>
+  </data>
+  <data name="Escenario.Editor.Lista" xml:space="preserve">
+    <value>PALCOS</value>
+  </data>
+  <data name="Escenario.Editor.ListaAyuda" xml:space="preserve">
+    <value>Cada palco é uma tela montada: escolha qual editar</value>
+  </data>
+  <data name="Escenario.Editor.Nuevo" xml:space="preserve">
+    <value>Um palco novo, em branco</value>
+  </data>
+  <data name="Escenario.Editor.Duplicar" xml:space="preserve">
+    <value>Duplicar este palco para montar um parecido</value>
+  </data>
+  <data name="Escenario.Editor.Renombrar" xml:space="preserve">
+    <value>Mudar o nome</value>
+  </data>
+  <data name="Escenario.Editor.Eliminar" xml:space="preserve">
+    <value>Excluir este palco</value>
+  </data>
+  <data name="Escenario.Editor.Usar" xml:space="preserve">
+    <value>Usar este palco</value>
+  </data>
+  <data name="Escenario.Editor.UsarAyuda" xml:space="preserve">
+    <value>É o que aparece na tela do palco. Também se troca pelo ▾ ao lado do botão Palco.</value>
+  </data>
+  <data name="Escenario.Editor.Recuadros" xml:space="preserve">
+    <value>QUADROS</value>
+  </data>
+  <data name="Escenario.Editor.AgregarAyuda" xml:space="preserve">
+    <value>Adicionar um quadro: você escolhe o que mostra</value>
+  </data>
+  <data name="Escenario.Editor.Agregar" xml:space="preserve">
+    <value> Quadro ▾</value>
+  </data>
+  <data name="Escenario.Editor.DuplicarRecuadro" xml:space="preserve">
+    <value>Duplicar o quadro escolhido</value>
+  </data>
+  <data name="Escenario.Editor.Quitar" xml:space="preserve">
+    <value>Remover o quadro escolhido (Delete)</value>
+  </data>
+  <data name="Escenario.Editor.Pista" xml:space="preserve">
+    <value>Arraste um quadro para movê-lo e as alças para aumentá-lo. Setas: mover de 1 em 1 (com Shift, de 10 em 10). Delete o remove. O tamanho da fonte diminui sozinho se o texto não couber.</value>
+  </data>
+  <data name="Escenario.Editor.QueMuestra" xml:space="preserve">
+    <value>O que mostra</value>
+  </data>
+  <data name="Escenario.Editor.Lugar" xml:space="preserve">
+    <value>Posição e tamanho do quadro</value>
+  </data>
+  <data name="Transmision.Editor.Titulo" xml:space="preserve">
+    <value>Estilos da transmissão</value>
+  </data>
+  <data name="Transmision.Editor.Biblia" xml:space="preserve">
+    <value>Bíblia</value>
+  </data>
+  <data name="Transmision.Editor.Canciones" xml:space="preserve">
+    <value>Músicas</value>
+  </data>
+  <data name="Transmision.Editor.ComoProyector" xml:space="preserve">
+    <value>Igual ao projetor</value>
+  </data>
+  <data name="Transmision.Editor.ComoProyectorAyuda" xml:space="preserve">
+    <value>Esta camada usa o design do slide, como antes. Desliga todo o resto.</value>
+  </data>
+  <data name="Transmision.Editor.PlantillasAyuda" xml:space="preserve">
+    <value>Um clique muda a placa, as cores e a fonte. A posição, as maiúsculas e o fundo ficam como estão.</value>
+  </data>
+  <data name="Transmision.Editor.Posicion" xml:space="preserve">
+    <value>1 · Posição</value>
+  </data>
+  <data name="Transmision.Editor.Superior" xml:space="preserve">
+    <value>Superior</value>
+  </data>
+  <data name="Transmision.Editor.Inferior" xml:space="preserve">
+    <value>Inferior</value>
+  </data>
+  <data name="Transmision.Editor.Placa" xml:space="preserve">
+    <value>2 · Placa</value>
+  </data>
+  <data name="Transmision.Editor.Ninguna" xml:space="preserve">
+    <value>Nenhuma</value>
+  </data>
+  <data name="Transmision.Editor.PlacaPestana" xml:space="preserve">
+    <value>Aba</value>
+  </data>
+  <data name="Transmision.Editor.Vidrio" xml:space="preserve">
+    <value>Vidro</value>
+  </data>
+  <data name="Transmision.Editor.Solida" xml:space="preserve">
+    <value>Sólida</value>
+  </data>
+  <data name="Transmision.Editor.Degrade" xml:space="preserve">
+    <value>Degradê</value>
+  </data>
+  <data name="Transmision.Editor.Halo" xml:space="preserve">
+    <value>Halo</value>
+  </data>
+  <data name="Transmision.Editor.Filete" xml:space="preserve">
+    <value>Filete</value>
+  </data>
+  <data name="Transmision.Editor.DegradeExtra" xml:space="preserve">
+    <value>Degradê escuro a partir da borda, atrás da placa</value>
+  </data>
+  <data name="Transmision.Editor.DegradeExtraAyuda" xml:space="preserve">
+    <value>O mesmo degradê de «Clássica», somado a qualquer placa. Usa a cor e a opacidade da placa.</value>
+  </data>
+  <data name="Transmision.Editor.IntensidadAyuda" xml:space="preserve">
+    <value>O quanto o degradê fica escuro a partir da borda. 100 % é como a placa o desenha; menos, mais suave.</value>
+  </data>
+  <data name="Transmision.Editor.Letra" xml:space="preserve">
+    <value>3 · Letra</value>
+  </data>
+  <data name="Transmision.Editor.Colores" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="Transmision.Editor.Acento" xml:space="preserve">
+    <value>Destaque</value>
+  </data>
+  <data name="Transmision.Editor.AcentoAyuda" xml:space="preserve">
+    <value>A aba, o filete e a linha</value>
+  </data>
+  <data name="Transmision.Editor.ColorPlaca" xml:space="preserve">
+    <value>Placa</value>
+  </data>
+  <data name="Transmision.Editor.OpacidadAyuda" xml:space="preserve">
+    <value>O quanto a placa aparece (ou sua sombra, halo ou degradê). Com «Nenhuma» não há o que atenuar</value>
+  </data>
+  <data name="Transmision.Editor.TamanoPlaca" xml:space="preserve">
+    <value>Tamanho da placa</value>
+  </data>
+  <data name="Transmision.Editor.Margen" xml:space="preserve">
+    <value>Margem</value>
+  </data>
+  <data name="Transmision.Editor.MargenAyuda" xml:space="preserve">
+    <value>Distância livre a partir da borda da tela</value>
+  </data>
+  <data name="Transmision.Editor.MostrarEtiqueta" xml:space="preserve">
+    <value>Mostrar a etiqueta (CORO / a referência)</value>
+  </data>
+  <data name="Transmision.Editor.EtiquetaAyuda" xml:space="preserve">
+    <value>Tamanho da etiqueta (CORO / a referência). 100 % é o tamanho de sempre</value>
+  </data>
+  <data name="Transmision.Editor.ArribaLetra" xml:space="preserve">
+    <value>Acima da letra</value>
+  </data>
+  <data name="Transmision.Editor.AbajoLetra" xml:space="preserve">
+    <value>Abaixo da letra</value>
+  </data>
+  <data name="Transmision.Editor.Extra" xml:space="preserve">
+    <value>▸  Configuração extra do quadro</value>
+  </data>
+  <data name="Transmision.Editor.ExtraAyuda" xml:space="preserve">
+    <value>Fundo, degradê, borda, cantos e desfoque do quadro, com tudo o que você quiser</value>
+  </data>
+  <data name="Transmision.Editor.SegunPlacaAyuda" xml:space="preserve">
+    <value>«Conforme a placa» deixa o quadro como a placa escolhida o desenha. Qualquer outra opção o troca pelo seu, com a cor e a opacidade de «Cores».</value>
+  </data>
+  <data name="Transmision.Editor.SegunPlaca" xml:space="preserve">
+    <value>Conforme a placa</value>
+  </data>
+  <data name="Transmision.Editor.SinRecuadro" xml:space="preserve">
+    <value>Sem quadro</value>
+  </data>
+  <data name="Transmision.Editor.DegradeTransparente" xml:space="preserve">
+    <value>Degradê até transparente</value>
+  </data>
+  <data name="Transmision.Editor.DireccionAyuda" xml:space="preserve">
+    <value>Para onde o degradê some: 0° para cima, 90° para a direita, 180° para baixo, 270° para a esquerda</value>
+  </data>
+  <data name="Transmision.Editor.ColorBorde" xml:space="preserve">
+    <value>Cor da borda</value>
+  </data>
+  <data name="Transmision.Editor.Espacio" xml:space="preserve">
+    <value>Espaço interno</value>
+  </data>
+  <data name="Transmision.Editor.EspacioAyuda" xml:space="preserve">
+    <value>Respiro entre a borda do quadro e a letra. 100 % é o de sempre</value>
+  </data>
+  <data name="Transmision.Editor.Desenfoque" xml:space="preserve">
+    <value>Desfoque</value>
+  </data>
+  <data name="Transmision.Editor.DesenfoqueAyuda" xml:space="preserve">
+    <value>Desfoca o que está atrás do quadro (a câmera). Nota-se com opacidade baixa</value>
+  </data>
+  <data name="Transmision.Editor.FondoFijo" xml:space="preserve">
+    <value>Fundo fixo</value>
+  </data>
+  <data name="Transmision.Editor.ImagenVideo" xml:space="preserve">
+    <value>Imagem ou vídeo…</value>
+  </data>
+  <data name="Transmision.Editor.ColorFondo" xml:space="preserve">
+    <value>Cor do fundo</value>
+  </data>
+  <data name="Transmision.Editor.ElegirArchivo" xml:space="preserve">
+    <value>Escolher arquivo…</value>
+  </data>
+  <data name="Transmision.Editor.FondoAyuda" xml:space="preserve">
+    <value>O fundo fica fixo atrás da letra enquanto a transmissão estiver ligada. Um vídeo toca em loop e sem som.</value>
+  </data>
+  <data name="Transmision.Editor.VerNavegador" xml:space="preserve">
+    <value>Ver no navegador</value>
+  </data>
+  <data name="Transmision.Editor.Fabrica" xml:space="preserve">
+    <value>Voltar aos de fábrica</value>
+  </data>
 </root>

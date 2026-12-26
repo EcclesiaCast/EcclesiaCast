@@ -9145,4 +9145,211 @@ Click: use only this one · Ctrl+click: add it as the second version</value>
   <data name="Medios.Inspector.Volumen" xml:space="preserve">
     <value>Volume: {0:0}</value>
   </data>
+  <data name="Escenario.Editor.Titulo" xml:space="preserve">
+    <value>Stage editor</value>
+  </data>
+  <data name="Escenario.Editor.Lista" xml:space="preserve">
+    <value>STAGES</value>
+  </data>
+  <data name="Escenario.Editor.ListaAyuda" xml:space="preserve">
+    <value>Each stage is a set-up screen: choose which to edit</value>
+  </data>
+  <data name="Escenario.Editor.Nuevo" xml:space="preserve">
+    <value>A new, blank stage</value>
+  </data>
+  <data name="Escenario.Editor.Duplicar" xml:space="preserve">
+    <value>Duplicate this stage to build a similar one</value>
+  </data>
+  <data name="Escenario.Editor.Renombrar" xml:space="preserve">
+    <value>Rename it</value>
+  </data>
+  <data name="Escenario.Editor.Eliminar" xml:space="preserve">
+    <value>Delete this stage</value>
+  </data>
+  <data name="Escenario.Editor.Usar" xml:space="preserve">
+    <value>Use this stage</value>
+  </data>
+  <data name="Escenario.Editor.UsarAyuda" xml:space="preserve">
+    <value>The one shown on the stage screen. It can also be switched from the ▾ next to the Stage button.</value>
+  </data>
+  <data name="Escenario.Editor.Recuadros" xml:space="preserve">
+    <value>BOXES</value>
+  </data>
+  <data name="Escenario.Editor.AgregarAyuda" xml:space="preserve">
+    <value>Add a box: you choose what it shows</value>
+  </data>
+  <data name="Escenario.Editor.Agregar" xml:space="preserve">
+    <value> Box ▾</value>
+  </data>
+  <data name="Escenario.Editor.DuplicarRecuadro" xml:space="preserve">
+    <value>Duplicate the chosen box</value>
+  </data>
+  <data name="Escenario.Editor.Quitar" xml:space="preserve">
+    <value>Remove the chosen box (Delete)</value>
+  </data>
+  <data name="Escenario.Editor.Pista" xml:space="preserve">
+    <value>Drag a box to move it and its handles to resize it. Arrows: move 1 at a time (with Shift, 10). Delete removes it. The text shrinks by itself if it doesn't fit.</value>
+  </data>
+  <data name="Escenario.Editor.QueMuestra" xml:space="preserve">
+    <value>What it shows</value>
+  </data>
+  <data name="Escenario.Editor.Lugar" xml:space="preserve">
+    <value>Box position and size</value>
+  </data>
+  <data name="Transmision.Editor.Titulo" xml:space="preserve">
+    <value>Stream styles</value>
+  </data>
+  <data name="Transmision.Editor.Biblia" xml:space="preserve">
+    <value>Bible</value>
+  </data>
+  <data name="Transmision.Editor.Canciones" xml:space="preserve">
+    <value>Songs</value>
+  </data>
+  <data name="Transmision.Editor.ComoProyector" xml:space="preserve">
+    <value>Same as projector</value>
+  </data>
+  <data name="Transmision.Editor.ComoProyectorAyuda" xml:space="preserve">
+    <value>This layer uses the slide's design, as before. It turns everything else off.</value>
+  </data>
+  <data name="Transmision.Editor.PlantillasAyuda" xml:space="preserve">
+    <value>One click changes the plate, colors and font. Position, capitals and background stay as they are.</value>
+  </data>
+  <data name="Transmision.Editor.Posicion" xml:space="preserve">
+    <value>1 · Position</value>
+  </data>
+  <data name="Transmision.Editor.Superior" xml:space="preserve">
+    <value>Top</value>
+  </data>
+  <data name="Transmision.Editor.Inferior" xml:space="preserve">
+    <value>Bottom</value>
+  </data>
+  <data name="Transmision.Editor.Placa" xml:space="preserve">
+    <value>2 · Plate</value>
+  </data>
+  <data name="Transmision.Editor.Ninguna" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Transmision.Editor.PlacaPestana" xml:space="preserve">
+    <value>Tab</value>
+  </data>
+  <data name="Transmision.Editor.Vidrio" xml:space="preserve">
+    <value>Glass</value>
+  </data>
+  <data name="Transmision.Editor.Solida" xml:space="preserve">
+    <value>Solid</value>
+  </data>
+  <data name="Transmision.Editor.Degrade" xml:space="preserve">
+    <value>Gradient</value>
+  </data>
+  <data name="Transmision.Editor.Halo" xml:space="preserve">
+    <value>Halo</value>
+  </data>
+  <data name="Transmision.Editor.Filete" xml:space="preserve">
+    <value>Rule</value>
+  </data>
+  <data name="Transmision.Editor.DegradeExtra" xml:space="preserve">
+    <value>Dark gradient from the edge, behind the plate</value>
+  </data>
+  <data name="Transmision.Editor.DegradeExtraAyuda" xml:space="preserve">
+    <value>The same gradient as «Classic», added to any plate. It uses the plate's color and opacity.</value>
+  </data>
+  <data name="Transmision.Editor.IntensidadAyuda" xml:space="preserve">
+    <value>How dark the gradient is from the edge. 100 % is how the plate draws it; less, softer.</value>
+  </data>
+  <data name="Transmision.Editor.Letra" xml:space="preserve">
+    <value>3 · Text</value>
+  </data>
+  <data name="Transmision.Editor.Colores" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="Transmision.Editor.Acento" xml:space="preserve">
+    <value>Accent</value>
+  </data>
+  <data name="Transmision.Editor.AcentoAyuda" xml:space="preserve">
+    <value>The tab, rule and line</value>
+  </data>
+  <data name="Transmision.Editor.ColorPlaca" xml:space="preserve">
+    <value>Plate</value>
+  </data>
+  <data name="Transmision.Editor.OpacidadAyuda" xml:space="preserve">
+    <value>How much the plate shows (or its shadow, halo or gradient). With «None» there's nothing to dim</value>
+  </data>
+  <data name="Transmision.Editor.TamanoPlaca" xml:space="preserve">
+    <value>Plate size</value>
+  </data>
+  <data name="Transmision.Editor.Margen" xml:space="preserve">
+    <value>Margin</value>
+  </data>
+  <data name="Transmision.Editor.MargenAyuda" xml:space="preserve">
+    <value>Space left free from the screen edge</value>
+  </data>
+  <data name="Transmision.Editor.MostrarEtiqueta" xml:space="preserve">
+    <value>Show the label (CORO / the reference)</value>
+  </data>
+  <data name="Transmision.Editor.EtiquetaAyuda" xml:space="preserve">
+    <value>Label size (CORO / the reference). 100 % is the usual size</value>
+  </data>
+  <data name="Transmision.Editor.ArribaLetra" xml:space="preserve">
+    <value>Above the text</value>
+  </data>
+  <data name="Transmision.Editor.AbajoLetra" xml:space="preserve">
+    <value>Below the text</value>
+  </data>
+  <data name="Transmision.Editor.Extra" xml:space="preserve">
+    <value>▸  Extra box settings</value>
+  </data>
+  <data name="Transmision.Editor.ExtraAyuda" xml:space="preserve">
+    <value>Box background, gradient, border, corners and blur, with everything you want</value>
+  </data>
+  <data name="Transmision.Editor.SegunPlacaAyuda" xml:space="preserve">
+    <value>«Per the plate» leaves the box as the chosen plate draws it. Any other option replaces it with yours, using the color and opacity in «Colors».</value>
+  </data>
+  <data name="Transmision.Editor.SegunPlaca" xml:space="preserve">
+    <value>Per the plate</value>
+  </data>
+  <data name="Transmision.Editor.SinRecuadro" xml:space="preserve">
+    <value>No box</value>
+  </data>
+  <data name="Transmision.Editor.DegradeTransparente" xml:space="preserve">
+    <value>Gradient to transparent</value>
+  </data>
+  <data name="Transmision.Editor.DireccionAyuda" xml:space="preserve">
+    <value>Which way the gradient fades: 0° up, 90° right, 180° down, 270° left</value>
+  </data>
+  <data name="Transmision.Editor.ColorBorde" xml:space="preserve">
+    <value>Border color</value>
+  </data>
+  <data name="Transmision.Editor.Espacio" xml:space="preserve">
+    <value>Inner space</value>
+  </data>
+  <data name="Transmision.Editor.EspacioAyuda" xml:space="preserve">
+    <value>Air between the box edge and the text. 100 % is the usual</value>
+  </data>
+  <data name="Transmision.Editor.Desenfoque" xml:space="preserve">
+    <value>Blur</value>
+  </data>
+  <data name="Transmision.Editor.DesenfoqueAyuda" xml:space="preserve">
+    <value>Blurs what is behind the box (the camera). Noticeable at low opacity</value>
+  </data>
+  <data name="Transmision.Editor.FondoFijo" xml:space="preserve">
+    <value>Fixed background</value>
+  </data>
+  <data name="Transmision.Editor.ImagenVideo" xml:space="preserve">
+    <value>Image or video…</value>
+  </data>
+  <data name="Transmision.Editor.ColorFondo" xml:space="preserve">
+    <value>Background color</value>
+  </data>
+  <data name="Transmision.Editor.ElegirArchivo" xml:space="preserve">
+    <value>Choose file…</value>
+  </data>
+  <data name="Transmision.Editor.FondoAyuda" xml:space="preserve">
+    <value>The background stays behind the text while the stream is on. A video loops with no sound.</value>
+  </data>
+  <data name="Transmision.Editor.VerNavegador" xml:space="preserve">
+    <value>View in browser</value>
+  </data>
+  <data name="Transmision.Editor.Fabrica" xml:space="preserve">
+    <value>Restore defaults</value>
+  </data>
 </root>

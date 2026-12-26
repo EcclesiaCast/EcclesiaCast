@@ -11475,4 +11475,280 @@ Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
     <value>Volumen: {0:0}</value>
     <comment>Volumen del medio. {0}: de 0 a 100.</comment>
   </data>
+  <data name="Escenario.Editor.Titulo" xml:space="preserve">
+    <value>Editor del escenario</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Lista" xml:space="preserve">
+    <value>ESCENARIOS</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.ListaAyuda" xml:space="preserve">
+    <value>Cada escenario es una pantalla armada: elegí cuál editar</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Nuevo" xml:space="preserve">
+    <value>Un escenario nuevo, en blanco</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Duplicar" xml:space="preserve">
+    <value>Duplicar este escenario para armar uno parecido</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Renombrar" xml:space="preserve">
+    <value>Cambiarle el nombre</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Eliminar" xml:space="preserve">
+    <value>Eliminar este escenario</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Usar" xml:space="preserve">
+    <value>Usar este escenario</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.UsarAyuda" xml:space="preserve">
+    <value>Es el que se muestra en la pantalla de escenario. Se cambia también desde el ▾ junto al botón Escenario.</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Recuadros" xml:space="preserve">
+    <value>RECUADROS</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.AgregarAyuda" xml:space="preserve">
+    <value>Agregar un recuadro: elegís qué muestra</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Agregar" xml:space="preserve">
+    <value> Recuadro ▾</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.DuplicarRecuadro" xml:space="preserve">
+    <value>Duplicar el recuadro elegido</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Quitar" xml:space="preserve">
+    <value>Quitar el recuadro elegido (Suprimir)</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Pista" xml:space="preserve">
+    <value>Arrastrá un recuadro para moverlo y sus manijas para agrandarlo. Flechas: mover de a 1 (con Mayús, de a 10). Suprimir lo quita. El tamaño de letra se achica solo si el texto no entra.</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.QueMuestra" xml:space="preserve">
+    <value>Qué muestra</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Editor.Lugar" xml:space="preserve">
+    <value>Lugar y tamaño del recuadro</value>
+    <comment>Editor de la pantalla de escenario.</comment>
+  </data>
+  <data name="Transmision.Editor.Titulo" xml:space="preserve">
+    <value>Estilos de la transmisión</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Biblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Canciones" xml:space="preserve">
+    <value>Canciones</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ComoProyector" xml:space="preserve">
+    <value>Igual que en el proyector</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ComoProyectorAyuda" xml:space="preserve">
+    <value>Esta capa usa el diseño de la diapositiva, como antes. Apaga todo lo demás.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.PlantillasAyuda" xml:space="preserve">
+    <value>Un clic cambia la placa, los colores y la letra. La posición, las mayúsculas y el fondo quedan como están.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Posicion" xml:space="preserve">
+    <value>1 · Posición</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Superior" xml:space="preserve">
+    <value>Superior</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Inferior" xml:space="preserve">
+    <value>Inferior</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Placa" xml:space="preserve">
+    <value>2 · Placa</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Ninguna" xml:space="preserve">
+    <value>Ninguna</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.PlacaPestana" xml:space="preserve">
+    <value>Pestaña</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Vidrio" xml:space="preserve">
+    <value>Vidrio</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Solida" xml:space="preserve">
+    <value>Sólida</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Degrade" xml:space="preserve">
+    <value>Degradé</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Halo" xml:space="preserve">
+    <value>Halo</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Filete" xml:space="preserve">
+    <value>Filete</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.DegradeExtra" xml:space="preserve">
+    <value>Degradé oscuro desde el borde, detrás de la placa</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.DegradeExtraAyuda" xml:space="preserve">
+    <value>El mismo degradé de «Clásica», sumado a cualquier placa. Usa el color y la opacidad de la placa.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.IntensidadAyuda" xml:space="preserve">
+    <value>Qué tan oscuro se ve el degradé desde el borde. 100 % es como lo dibuja la placa; menos, más suave.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Letra" xml:space="preserve">
+    <value>3 · Letra</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Colores" xml:space="preserve">
+    <value>Colores</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Acento" xml:space="preserve">
+    <value>Acento</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.AcentoAyuda" xml:space="preserve">
+    <value>La pestaña, el filete y la línea</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ColorPlaca" xml:space="preserve">
+    <value>Placa</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.OpacidadAyuda" xml:space="preserve">
+    <value>Cuánto se ve la placa (o su sombra, su halo o su degradé). Con «Ninguna» no hay nada que atenuar</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.TamanoPlaca" xml:space="preserve">
+    <value>Tamaño de la placa</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Margen" xml:space="preserve">
+    <value>Margen</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.MargenAyuda" xml:space="preserve">
+    <value>Distancia que se deja libre desde el borde de la pantalla</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.MostrarEtiqueta" xml:space="preserve">
+    <value>Mostrar la etiqueta (CORO / la cita)</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.EtiquetaAyuda" xml:space="preserve">
+    <value>Tamaño de la etiqueta (CORO / la cita). 100 % es el tamaño de siempre</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ArribaLetra" xml:space="preserve">
+    <value>Arriba de la letra</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.AbajoLetra" xml:space="preserve">
+    <value>Abajo de la letra</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Extra" xml:space="preserve">
+    <value>▸  Configuración extra del recuadro</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ExtraAyuda" xml:space="preserve">
+    <value>Fondo, degradé, borde, esquinas y desenfoque del recuadro, con todo lo que quieras</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.SegunPlacaAyuda" xml:space="preserve">
+    <value>«Según la placa» deja el recuadro como lo dibuja la placa elegida. Cualquier otra opción lo reemplaza por el tuyo, con el color y la opacidad de «Colores».</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.SegunPlaca" xml:space="preserve">
+    <value>Según la placa</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.SinRecuadro" xml:space="preserve">
+    <value>Sin recuadro</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.DegradeTransparente" xml:space="preserve">
+    <value>Degradé a transparente</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.DireccionAyuda" xml:space="preserve">
+    <value>Hacia dónde se desvanece el degradé: 0° hacia arriba, 90° hacia la derecha, 180° hacia abajo, 270° hacia la izquierda</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ColorBorde" xml:space="preserve">
+    <value>Color del borde</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Espacio" xml:space="preserve">
+    <value>Espacio adentro</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.EspacioAyuda" xml:space="preserve">
+    <value>Aire entre el borde del recuadro y la letra. 100 % es el de siempre</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Desenfoque" xml:space="preserve">
+    <value>Desenfoque</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.DesenfoqueAyuda" xml:space="preserve">
+    <value>Desenfoca lo que hay detrás del recuadro (la cámara). Se nota con una opacidad baja</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.FondoFijo" xml:space="preserve">
+    <value>Fondo fijo</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ImagenVideo" xml:space="preserve">
+    <value>Imagen o video…</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ColorFondo" xml:space="preserve">
+    <value>Color del fondo</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.ElegirArchivo" xml:space="preserve">
+    <value>Elegir archivo…</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.FondoAyuda" xml:space="preserve">
+    <value>El fondo queda fijo detrás de la letra mientras la transmisión esté prendida. Un video va en bucle y sin sonido.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.VerNavegador" xml:space="preserve">
+    <value>Ver en el navegador</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Editor.Fabrica" xml:space="preserve">
+    <value>Volver a los de fábrica</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
 </root>

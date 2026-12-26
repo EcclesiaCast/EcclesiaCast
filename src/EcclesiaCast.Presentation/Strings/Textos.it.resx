@@ -9145,4 +9145,211 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
   <data name="Medios.Inspector.Volumen" xml:space="preserve">
     <value>Volume: {0:0}</value>
   </data>
+  <data name="Escenario.Editor.Titulo" xml:space="preserve">
+    <value>Editor del palco</value>
+  </data>
+  <data name="Escenario.Editor.Lista" xml:space="preserve">
+    <value>PALCHI</value>
+  </data>
+  <data name="Escenario.Editor.ListaAyuda" xml:space="preserve">
+    <value>Ogni palco è una schermata preparata: scegli quale modificare</value>
+  </data>
+  <data name="Escenario.Editor.Nuevo" xml:space="preserve">
+    <value>Un nuovo palco, vuoto</value>
+  </data>
+  <data name="Escenario.Editor.Duplicar" xml:space="preserve">
+    <value>Duplica questo palco per prepararne uno simile</value>
+  </data>
+  <data name="Escenario.Editor.Renombrar" xml:space="preserve">
+    <value>Cambiagli nome</value>
+  </data>
+  <data name="Escenario.Editor.Eliminar" xml:space="preserve">
+    <value>Elimina questo palco</value>
+  </data>
+  <data name="Escenario.Editor.Usar" xml:space="preserve">
+    <value>Usa questo palco</value>
+  </data>
+  <data name="Escenario.Editor.UsarAyuda" xml:space="preserve">
+    <value>È quello mostrato sullo schermo del palco. Si cambia anche dal ▾ accanto al pulsante Palco.</value>
+  </data>
+  <data name="Escenario.Editor.Recuadros" xml:space="preserve">
+    <value>RIQUADRI</value>
+  </data>
+  <data name="Escenario.Editor.AgregarAyuda" xml:space="preserve">
+    <value>Aggiungi un riquadro: scegli cosa mostra</value>
+  </data>
+  <data name="Escenario.Editor.Agregar" xml:space="preserve">
+    <value> Riquadro ▾</value>
+  </data>
+  <data name="Escenario.Editor.DuplicarRecuadro" xml:space="preserve">
+    <value>Duplica il riquadro scelto</value>
+  </data>
+  <data name="Escenario.Editor.Quitar" xml:space="preserve">
+    <value>Togli il riquadro scelto (Canc)</value>
+  </data>
+  <data name="Escenario.Editor.Pista" xml:space="preserve">
+    <value>Trascina un riquadro per spostarlo e le maniglie per ingrandirlo. Frecce: sposta di 1 (con Maiusc, di 10). Canc lo toglie. Il carattere si riduce da solo se il testo non ci sta.</value>
+  </data>
+  <data name="Escenario.Editor.QueMuestra" xml:space="preserve">
+    <value>Cosa mostra</value>
+  </data>
+  <data name="Escenario.Editor.Lugar" xml:space="preserve">
+    <value>Posizione e dimensioni del riquadro</value>
+  </data>
+  <data name="Transmision.Editor.Titulo" xml:space="preserve">
+    <value>Stili della diretta</value>
+  </data>
+  <data name="Transmision.Editor.Biblia" xml:space="preserve">
+    <value>Bibbia</value>
+  </data>
+  <data name="Transmision.Editor.Canciones" xml:space="preserve">
+    <value>Canti</value>
+  </data>
+  <data name="Transmision.Editor.ComoProyector" xml:space="preserve">
+    <value>Come il proiettore</value>
+  </data>
+  <data name="Transmision.Editor.ComoProyectorAyuda" xml:space="preserve">
+    <value>Questo livello usa il design della diapositiva, come prima. Spegne tutto il resto.</value>
+  </data>
+  <data name="Transmision.Editor.PlantillasAyuda" xml:space="preserve">
+    <value>Un clic cambia la targa, i colori e il carattere. Posizione, maiuscole e sfondo restano come sono.</value>
+  </data>
+  <data name="Transmision.Editor.Posicion" xml:space="preserve">
+    <value>1 · Posizione</value>
+  </data>
+  <data name="Transmision.Editor.Superior" xml:space="preserve">
+    <value>In alto</value>
+  </data>
+  <data name="Transmision.Editor.Inferior" xml:space="preserve">
+    <value>In basso</value>
+  </data>
+  <data name="Transmision.Editor.Placa" xml:space="preserve">
+    <value>2 · Targa</value>
+  </data>
+  <data name="Transmision.Editor.Ninguna" xml:space="preserve">
+    <value>Nessuna</value>
+  </data>
+  <data name="Transmision.Editor.PlacaPestana" xml:space="preserve">
+    <value>Linguetta</value>
+  </data>
+  <data name="Transmision.Editor.Vidrio" xml:space="preserve">
+    <value>Vetro</value>
+  </data>
+  <data name="Transmision.Editor.Solida" xml:space="preserve">
+    <value>Piena</value>
+  </data>
+  <data name="Transmision.Editor.Degrade" xml:space="preserve">
+    <value>Sfumatura</value>
+  </data>
+  <data name="Transmision.Editor.Halo" xml:space="preserve">
+    <value>Alone</value>
+  </data>
+  <data name="Transmision.Editor.Filete" xml:space="preserve">
+    <value>Filetto</value>
+  </data>
+  <data name="Transmision.Editor.DegradeExtra" xml:space="preserve">
+    <value>Sfumatura scura dal bordo, dietro la targa</value>
+  </data>
+  <data name="Transmision.Editor.DegradeExtraAyuda" xml:space="preserve">
+    <value>La stessa sfumatura di «Classica», aggiunta a qualsiasi targa. Usa colore e opacità della targa.</value>
+  </data>
+  <data name="Transmision.Editor.IntensidadAyuda" xml:space="preserve">
+    <value>Quanto è scura la sfumatura dal bordo. 100 % è come la disegna la targa; meno, più tenue.</value>
+  </data>
+  <data name="Transmision.Editor.Letra" xml:space="preserve">
+    <value>3 · Testo</value>
+  </data>
+  <data name="Transmision.Editor.Colores" xml:space="preserve">
+    <value>Colori</value>
+  </data>
+  <data name="Transmision.Editor.Acento" xml:space="preserve">
+    <value>Accento</value>
+  </data>
+  <data name="Transmision.Editor.AcentoAyuda" xml:space="preserve">
+    <value>La linguetta, il filetto e la linea</value>
+  </data>
+  <data name="Transmision.Editor.ColorPlaca" xml:space="preserve">
+    <value>Targa</value>
+  </data>
+  <data name="Transmision.Editor.OpacidadAyuda" xml:space="preserve">
+    <value>Quanto si vede la targa (o la sua ombra, alone o sfumatura). Con «Nessuna» non c'è niente da attenuare</value>
+  </data>
+  <data name="Transmision.Editor.TamanoPlaca" xml:space="preserve">
+    <value>Dimensione della targa</value>
+  </data>
+  <data name="Transmision.Editor.Margen" xml:space="preserve">
+    <value>Margine</value>
+  </data>
+  <data name="Transmision.Editor.MargenAyuda" xml:space="preserve">
+    <value>Distanza lasciata libera dal bordo dello schermo</value>
+  </data>
+  <data name="Transmision.Editor.MostrarEtiqueta" xml:space="preserve">
+    <value>Mostra l'etichetta (CORO / la citazione)</value>
+  </data>
+  <data name="Transmision.Editor.EtiquetaAyuda" xml:space="preserve">
+    <value>Dimensione dell'etichetta (CORO / la citazione). 100 % è quella solita</value>
+  </data>
+  <data name="Transmision.Editor.ArribaLetra" xml:space="preserve">
+    <value>Sopra il testo</value>
+  </data>
+  <data name="Transmision.Editor.AbajoLetra" xml:space="preserve">
+    <value>Sotto il testo</value>
+  </data>
+  <data name="Transmision.Editor.Extra" xml:space="preserve">
+    <value>▸  Opzioni extra del riquadro</value>
+  </data>
+  <data name="Transmision.Editor.ExtraAyuda" xml:space="preserve">
+    <value>Sfondo, sfumatura, bordo, angoli e sfocatura del riquadro, con tutto quello che vuoi</value>
+  </data>
+  <data name="Transmision.Editor.SegunPlacaAyuda" xml:space="preserve">
+    <value>«Secondo la targa» lascia il riquadro come lo disegna la targa scelta. Ogni altra opzione lo sostituisce con il tuo, con colore e opacità di «Colori».</value>
+  </data>
+  <data name="Transmision.Editor.SegunPlaca" xml:space="preserve">
+    <value>Secondo la targa</value>
+  </data>
+  <data name="Transmision.Editor.SinRecuadro" xml:space="preserve">
+    <value>Senza riquadro</value>
+  </data>
+  <data name="Transmision.Editor.DegradeTransparente" xml:space="preserve">
+    <value>Sfumatura al trasparente</value>
+  </data>
+  <data name="Transmision.Editor.DireccionAyuda" xml:space="preserve">
+    <value>Verso dove sfuma: 0° in alto, 90° a destra, 180° in basso, 270° a sinistra</value>
+  </data>
+  <data name="Transmision.Editor.ColorBorde" xml:space="preserve">
+    <value>Colore del bordo</value>
+  </data>
+  <data name="Transmision.Editor.Espacio" xml:space="preserve">
+    <value>Spazio interno</value>
+  </data>
+  <data name="Transmision.Editor.EspacioAyuda" xml:space="preserve">
+    <value>Aria tra il bordo del riquadro e il testo. 100 % è quello solito</value>
+  </data>
+  <data name="Transmision.Editor.Desenfoque" xml:space="preserve">
+    <value>Sfocatura</value>
+  </data>
+  <data name="Transmision.Editor.DesenfoqueAyuda" xml:space="preserve">
+    <value>Sfoca ciò che sta dietro il riquadro (la videocamera). Si nota con opacità bassa</value>
+  </data>
+  <data name="Transmision.Editor.FondoFijo" xml:space="preserve">
+    <value>Sfondo fisso</value>
+  </data>
+  <data name="Transmision.Editor.ImagenVideo" xml:space="preserve">
+    <value>Immagine o video…</value>
+  </data>
+  <data name="Transmision.Editor.ColorFondo" xml:space="preserve">
+    <value>Colore dello sfondo</value>
+  </data>
+  <data name="Transmision.Editor.ElegirArchivo" xml:space="preserve">
+    <value>Scegli file…</value>
+  </data>
+  <data name="Transmision.Editor.FondoAyuda" xml:space="preserve">
+    <value>Lo sfondo resta fisso dietro il testo finché la diretta è accesa. Un video va in loop e senza audio.</value>
+  </data>
+  <data name="Transmision.Editor.VerNavegador" xml:space="preserve">
+    <value>Vedi nel browser</value>
+  </data>
+  <data name="Transmision.Editor.Fabrica" xml:space="preserve">
+    <value>Torna a quelli di fabbrica</value>
+  </data>
 </root>
