@@ -23,7 +23,8 @@ Anotá el número y qué viste. No la uses todavía en un culto.
 **Pantallas** (con el proyector o el televisor enchufado)
 
 1. Elegí la salida, proyectá una canción, cerrá la prueba y volvé a abrirla. **Tiene que pasar:** queda
-   elegida la misma pantalla y nunca se tapa la tuya.
+   elegida la misma pantalla y nunca se tapa la tuya. La primera vez que proyectás después de abrir, la imagen
+   cubre el proyector entero, sin que se vea el escritorio a la derecha ni abajo.
 2. Proyectando, desenchufá el proyector y volvé a enchufarlo. **Tiene que pasar:** avisa, tu pantalla no
    se tapa y, al volver, queda elegido otra vez el mismo proyector.
 3. Lo mismo, pero mientras está desenchufado elegí otra opción en «Salida». **Tiene que pasar:** al
@@ -154,6 +155,7 @@ Anotá el número y qué viste. No la uses todavía en un culto.
     **Tiene que pasar:** se ve lo mismo que en OBS, también con «Ver cómo queda». Después cerrá las
     ventanas: la compu no queda pesada. Dejá la Multivista en la pantalla del proyector, cerrala, proyectá y abrila
     de nuevo (y lo mismo con el escenario prendido). **Tiene que pasar:** se abre en tu pantalla, a la vista.
+    Dejala en el proyector con la salida apagada y prendela: la Multivista vuelve sola a tu pantalla.
 42. Si transmitís con otra computadora: en «Salida para OBS o vMix…» copiá la dirección de «En otra PC» y pegala en
     el OBS de la otra. **Tiene que pasar:** se ve allá. Si Windows pregunta por la red, aceptá en redes privadas.
 43. En la misma ventana copiá la dirección de «La pantalla completa» y pegala en OBS. **Tiene que pasar:** se ve la
@@ -196,7 +198,8 @@ Anotá el número y qué viste. No la uses todavía en un culto.
 60. Dejá el mouse sobre varios botones y mirá los avisos. **Tiene que pasar:** los cartelitos se leen
     enteros y los avisos suenan una vez. Con el teclado, parate en una canción, en una de la lista del culto y en
     una diapositiva y apretá Mayús+F10, y después la tecla Menú. **Tiene que pasar:** sale el menú del clic derecho,
-    una sola vez.
+    una sola vez. Mientras proyectás, abrí uno y apretá las flechas y Esc: las flechas se mueven en el menú y Esc
+    sólo lo cierra, sin cambiar la diapositiva ni apagar la salida.
 
 ## Lo que no hace falta probar
 

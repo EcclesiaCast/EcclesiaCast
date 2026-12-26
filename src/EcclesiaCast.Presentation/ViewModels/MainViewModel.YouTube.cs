@@ -146,12 +146,9 @@ public sealed partial class MainViewModel
         // Where YouTube cannot play over the internet, it is downloaded without asking, as the first time.
         var tab = string.IsNullOrWhiteSpace(online.Category) ? "YouTube" : online.Category;
         var choice = !_platformInfo.IsAvailable(Feature.YouTubeLive) ? 0 : _textPrompt.Choose(
-            "Agregar de YouTube",
-            $"«{online.Name}» ya está en «{tab}», para reproducir por internet. ¿Qué querés hacer?",
-            [
-                "💾  Descargarlo para usar sin internet",
-                "🌐  Dejarlo como está",
-            ]);
+            Textos.Medios_YouTube_Repetido_Titulo,
+            string.Format(System.Globalization.CultureInfo.CurrentCulture, Textos.Medios_YouTube_Repetido_Pregunta, online.Name, tab),
+            [Textos.Medios_YouTube_Repetido_Descargar, Textos.Medios_YouTube_Repetido_Dejar]);
         if (choice == 0)
         {
             DownloadYouTubeCore(online, SelectedMediaTab, removeOnlineEntry: true);
@@ -159,7 +156,7 @@ public sealed partial class MainViewModel
         }
 
         SelectedMediaTab = tab;
-        StatusText = $"«{online.Name}» ya estaba en «{tab}».";
+        StatusText = string.Format(System.Globalization.CultureInfo.CurrentCulture, Textos.Medios_YouTube_Repetido_YaEstaba, online.Name, tab);
     }
 
     private bool _fillingYouTubeTitles;

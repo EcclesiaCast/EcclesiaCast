@@ -259,7 +259,7 @@ public sealed partial class WelcomeTourOverlay : UserControl
         FillCard(index, step);
         PlaceCard(spot, cardArea);
         if (animate)
-            _ = Fades.Watched(FadeIn().RunAsync(Card), "la tarjeta del tutorial");
+            _ = Fades.Watched(FadeIn().RunAsync(Card), nameof(Card));
 
         GlideTo(target, animate || (onlyIfMoved && _frames.IsEnabled));
     }

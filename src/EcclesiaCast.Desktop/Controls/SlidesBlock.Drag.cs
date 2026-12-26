@@ -204,6 +204,6 @@ public sealed partial class SlidesBlock
                 new KeyFrame { Cue = new Cue(1), Setters = { new Setter(OpacityProperty, 0.25) } },
             },
         };
-        LockBlink = Fades.Watched(blink.RunAsync(SlidesLockButton), "el candado del orden");
+        LockBlink = Fades.Watched(blink.RunAsync(SlidesLockButton), nameof(SlidesLockButton));
     }
 }

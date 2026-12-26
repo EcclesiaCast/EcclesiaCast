@@ -6,8 +6,8 @@ namespace EcclesiaCast.Desktop.Tests;
 /// A clock for the movements of <see cref="Tweens"/> that only goes forward
 /// when the test says so (batch 28j): the start, the middle and the end of a
 /// transition are drawn without waiting for the real time, so a busy computer
-/// never makes these tests fail. It starts at the real time, so a movement
-/// begun before it neither jumps nor stalls; put back when disposed.
+/// never makes these tests fail. It starts at the real time and ends whatever
+/// was still moving; put back when disposed.
 /// </summary>
 internal sealed class ManualTweenClock : IDisposable
 {
@@ -15,6 +15,9 @@ internal sealed class ManualTweenClock : IDisposable
     {
         Time = Tweens.RealNow();
         Tweens.Now = () => Time;
+        // One that another test left half way ends here: these count the ones that run.
+        for (var i = 0; i < 5 && Tweens.Count > 0; i++)
+            Advance(TimeSpan.FromMinutes(1));
     }
 
     public TimeSpan Time { get; private set; }
