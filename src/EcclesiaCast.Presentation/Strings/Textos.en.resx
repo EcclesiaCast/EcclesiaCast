@@ -7864,4 +7864,196 @@ in Bible and media with right-click · double-click projects.</value>
     <value>{0}
 Click: use only this one · Ctrl+click: add it as the second version</value>
   </data>
+  <data name="Ajustes.Titulo" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Ajustes.Pantallas.Seccion" xml:space="preserve">
+    <value>Screens</value>
+  </data>
+  <data name="Ajustes.Sonido.Seccion" xml:space="preserve">
+    <value>Sound</value>
+  </data>
+  <data name="Ajustes.Celular.Seccion" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Ajustes.Rendimiento.Seccion" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="Ajustes.Aspecto.Seccion" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Ajustes.Pantallas.Titulo" xml:space="preserve">
+    <value>Screens</value>
+  </data>
+  <data name="Ajustes.Pantallas.Ayuda" xml:space="preserve">
+    <value>Choose where the picture goes: the projector or screen for the congregation, and the stage screen.</value>
+  </data>
+  <data name="Ajustes.Pantallas.Salida" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="Ajustes.Pantallas.SalidaAyuda" xml:space="preserve">
+    <value>Monitor or projector where the picture goes</value>
+  </data>
+  <data name="Ajustes.Pantallas.EscenarioAyuda" xml:space="preserve">
+    <value>Monitor showing the stage screen (lyrics, clock and messages for those up front)</value>
+  </data>
+  <data name="Ajustes.Pantallas.Actualizar" xml:space="preserve">
+    <value>Refresh the screen list</value>
+  </data>
+  <data name="Ajustes.Pantallas.ActualizarAyuda" xml:space="preserve">
+    <value>If you plugged in a projector with the program open and it doesn't show up</value>
+  </data>
+  <data name="Ajustes.Sonido.Titulo" xml:space="preserve">
+    <value>Sound</value>
+  </data>
+  <data name="Ajustes.Sonido.Reiniciar" xml:space="preserve">
+    <value>Restart the sound</value>
+  </data>
+  <data name="Ajustes.Seguir.Ayuda" xml:space="preserve">
+    <value>The program listens to the microphone or line input and suggests or moves through the slides of the open song. It is in testing: it works better with slow songs and clear voices. What it hears isn't recorded and never leaves this computer.</value>
+  </data>
+  <data name="Ajustes.Seguir.Abrir" xml:space="preserve">
+    <value>Open “Follow the song”…</value>
+  </data>
+  <data name="Ajustes.Seguir.AbrirAyuda" xml:space="preserve">
+    <value>There you choose where it listens from, what it does with what it hears, and turn it on and off</value>
+  </data>
+  <data name="Ajustes.Transiciones.Ayuda" xml:space="preserve">
+    <value>How many seconds the logo, picture or video changes, the black screen and turning off the output take to appear and disappear.</value>
+  </data>
+  <data name="Ajustes.Transiciones.Cambiar" xml:space="preserve">
+    <value>Change the transitions…</value>
+  </data>
+  <data name="Ajustes.Videos.Ayuda" xml:space="preserve">
+    <value>How a video with a different shape from the screen comes in (vertical, square, 4:3). It applies to videos you add from now on: existing ones don't change. Each video can be changed in its Properties.</value>
+  </data>
+  <data name="Ajustes.Videos.Nuevos" xml:space="preserve">
+    <value>New videos</value>
+  </data>
+  <data name="Ajustes.Videos.BordesAyuda" xml:space="preserve">
+    <value>The blurred edges are a copy of the same video, enlarged and blurred: that way there are no black bars</value>
+  </data>
+  <data name="Ajustes.Videos.Color" xml:space="preserve">
+    <value>Background color…</value>
+  </data>
+  <data name="Ajustes.Celular.Titulo" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Ajustes.Celular.Ayuda" xml:space="preserve">
+    <value>Control the projection from a phone connected to the church's network.</value>
+  </data>
+  <data name="Ajustes.Celular.Controlar" xml:space="preserve">
+    <value>Control from your phone…</value>
+  </data>
+  <data name="Ajustes.Rendimiento.Titulo" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="Ajustes.Rendimiento.Modo" xml:space="preserve">
+    <value>Low-performance mode</value>
+  </data>
+  <data name="Ajustes.Rendimiento.Ayuda" xml:space="preserve">
+    <value>For old computers or ones without a graphics card: transitions cut, the LIVE panel shows a still image of the video and previews are drawn without shadow or outline. What the congregation sees keeps its design.</value>
+  </data>
+  <data name="Ajustes.Actualizaciones.AlAbrir" xml:space="preserve">
+    <value>Check for updates at startup</value>
+  </data>
+  <data name="Ajustes.Actualizaciones.Ayuda" xml:space="preserve">
+    <value>Once a day, a few seconds after the program opens, it checks GitHub for a new version. It sends nothing of yours. It never interrupts while projecting.</value>
+  </data>
+  <data name="Ajustes.Actualizaciones.Ahora" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="Ajustes.Actualizaciones.Contar" xml:space="preserve">
+    <value>Count anonymously that it was used</value>
+  </data>
+  <data name="Ajustes.Actualizaciones.ContarAyuda" xml:space="preserve">
+    <value>The first time you project something in a day, the program reports «one installation was used today», with a random number and the version. Only the country is noted. Nothing else: not the city, not songs, not what you type. It helps us know how many churches use it and keep improving it. If you turn it off, the number is deleted.</value>
+  </data>
+  <data name="Ajustes.Actualizaciones.Iglesia" xml:space="preserve">
+    <value>Church name (optional)</value>
+  </data>
+  <data name="Ajustes.Aspecto.Titulo" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Ajustes.Aspecto.Ayuda" xml:space="preserve">
+    <value>Only what you read in the window changes: keyboard shortcuts work the same in both designs.</value>
+  </data>
+  <data name="Ajustes.Aspecto.Aprendizaje" xml:space="preserve">
+    <value>Learning design (shortcuts shown)</value>
+  </data>
+  <data name="Ajustes.Aspecto.Avanzado" xml:space="preserve">
+    <value>Advanced design (less text, no shortcuts)</value>
+  </data>
+  <data name="Transiciones.Titulo" xml:space="preserve">
+    <value>Screen transitions</value>
+  </data>
+  <data name="Transiciones.Ayuda" xml:space="preserve">
+    <value>How long each thing takes to appear or disappear, in seconds. With 0 it cuts. The lyrics transition is chosen in each theme (Projection → Themes…).</value>
+  </data>
+  <data name="Transiciones.Logo" xml:space="preserve">
+    <value>Logo (F3)</value>
+  </data>
+  <data name="Transiciones.LogoAyuda" xml:space="preserve">
+    <value>The logo fades in and out over this time.</value>
+  </data>
+  <data name="Transiciones.Cambio" xml:space="preserve">
+    <value>Picture or video change</value>
+  </data>
+  <data name="Transiciones.CambioAyuda" xml:space="preserve">
+    <value>How long the new picture takes to replace the previous one. With a heavy video, keep it short.</value>
+  </data>
+  <data name="Transiciones.Negro" xml:space="preserve">
+    <value>Black screen (F1)</value>
+  </data>
+  <data name="Transiciones.NegroAyuda" xml:space="preserve">
+    <value>The screen goes to black and back over this time.</value>
+  </data>
+  <data name="Transiciones.Apagar" xml:space="preserve">
+    <value>Turn off the output (Esc)</value>
+  </data>
+  <data name="Transiciones.ApagarAyuda" xml:space="preserve">
+    <value>When you turn off the projection, the screen fades to black before closing. With 0 it turns off at once.</value>
+  </data>
+  <data name="Transiciones.BajoRendimiento" xml:space="preserve">
+    <value>In low-performance mode everything cuts, whatever these times are.</value>
+  </data>
+  <data name="Transiciones.Fabrica" xml:space="preserve">
+    <value>Factory values</value>
+  </data>
+  <data name="Comentarios.Titulo" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="Comentarios.Tipo" xml:space="preserve">
+    <value>What do you want to tell us</value>
+  </data>
+  <data name="Comentarios.Texto" xml:space="preserve">
+    <value>Your comment</value>
+  </data>
+  <data name="Comentarios.FaltaTexto" xml:space="preserve">
+    <value>Write at least one sentence to be able to send: with only the usage summary we don't know what happened or how to answer you.</value>
+  </data>
+  <data name="Comentarios.Iglesia" xml:space="preserve">
+    <value>Your church (optional)</value>
+  </data>
+  <data name="Comentarios.Correo" xml:space="preserve">
+    <value>Email so we can reply (optional)</value>
+  </data>
+  <data name="Comentarios.Adjuntar" xml:space="preserve">
+    <value>Attach the usage summary</value>
+  </data>
+  <data name="Comentarios.AdjuntarAyuda" xml:space="preserve">
+    <value>How many times you opened the program, the version, computer details and the latest errors. It includes none of your songs, names or files.</value>
+  </data>
+  <data name="Comentarios.AyudaResumen" xml:space="preserve">
+    <value>It helps us understand how much and how it is used. </value>
+  </data>
+  <data name="Comentarios.VerEnvio" xml:space="preserve">
+    <value>See what is sent</value>
+  </data>
+  <data name="Comentarios.NoMostrar" xml:space="preserve">
+    <value>Don't show this notice again on closing</value>
+  </data>
+  <data name="Comentarios.Enviar" xml:space="preserve">
+    <value>Send</value>
+  </data>
 </root>

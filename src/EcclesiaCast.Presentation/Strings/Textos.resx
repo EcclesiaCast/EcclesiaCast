@@ -9767,4 +9767,260 @@ en Biblia y medios con clic derecho · doble clic proyecta.</value>
 Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
     <comment>Ayuda de cada versión en la pestaña Biblia. {0}: nombre de la versión.</comment>
   </data>
+  <data name="Ajustes.Titulo" xml:space="preserve">
+    <value>Ajustes</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.Seccion" xml:space="preserve">
+    <value>Pantallas</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Sonido.Seccion" xml:space="preserve">
+    <value>Sonido</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Celular.Seccion" xml:space="preserve">
+    <value>Celular</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Rendimiento.Seccion" xml:space="preserve">
+    <value>Rendimiento</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Aspecto.Seccion" xml:space="preserve">
+    <value>Aspecto</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.Titulo" xml:space="preserve">
+    <value>Pantallas</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.Ayuda" xml:space="preserve">
+    <value>Elegí dónde sale la imagen: el proyector o la pantalla para la congregación, y la pantalla del escenario.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.Salida" xml:space="preserve">
+    <value>Salida</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.SalidaAyuda" xml:space="preserve">
+    <value>Monitor o proyector donde sale la imagen</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.EscenarioAyuda" xml:space="preserve">
+    <value>Monitor donde se ve el escenario (letra, reloj y mensajes para quienes están adelante)</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.Actualizar" xml:space="preserve">
+    <value>Actualizar la lista de pantallas</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.ActualizarAyuda" xml:space="preserve">
+    <value>Si conectaste un proyector con el programa abierto y no aparece</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Sonido.Titulo" xml:space="preserve">
+    <value>Sonido</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Sonido.Reiniciar" xml:space="preserve">
+    <value>Reiniciar el sonido</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Seguir.Ayuda" xml:space="preserve">
+    <value>El programa escucha el micrófono o la entrada de línea y sugiere o pasa las diapositivas de la canción abierta. Está en prueba: anda mejor con canciones lentas y voces claras. Lo que escucha no se graba ni sale de esta PC.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Seguir.Abrir" xml:space="preserve">
+    <value>Abrir «Seguir la canción»…</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Seguir.AbrirAyuda" xml:space="preserve">
+    <value>Ahí se elige de dónde escucha, qué hace con lo que escucha, y se prende y se apaga</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Transiciones.Ayuda" xml:space="preserve">
+    <value>Cuántos segundos tardan en aparecer y desaparecer el logo, los cambios de imagen o video, la pantalla negra y el apagado de la salida.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Transiciones.Cambiar" xml:space="preserve">
+    <value>Cambiar las transiciones…</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Videos.Ayuda" xml:space="preserve">
+    <value>Cómo entra en la pantalla un video que no tiene su misma forma (vertical, cuadrado, 4:3). Vale para los videos que agregues desde ahora: los que ya están no cambian. Cada video se puede cambiar en sus Propiedades.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Videos.Nuevos" xml:space="preserve">
+    <value>Videos nuevos</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Videos.BordesAyuda" xml:space="preserve">
+    <value>Los bordes desenfocados son una copia del mismo video, agrandada y borrosa: así no quedan franjas negras</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Videos.Color" xml:space="preserve">
+    <value>Color de fondo…</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Celular.Titulo" xml:space="preserve">
+    <value>Celular</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Celular.Ayuda" xml:space="preserve">
+    <value>Controlar la proyección desde un celular conectado a la misma red de la iglesia.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Celular.Controlar" xml:space="preserve">
+    <value>Controlar desde el celular…</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Rendimiento.Titulo" xml:space="preserve">
+    <value>Rendimiento</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Rendimiento.Modo" xml:space="preserve">
+    <value>Modo PC de bajo rendimiento</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Rendimiento.Ayuda" xml:space="preserve">
+    <value>Para computadoras viejas o sin placa de video: las transiciones cortan, el panel LIVE muestra la imagen fija del video y las vistas previas se dibujan sin sombra ni contorno. Lo que ve la congregación conserva su diseño.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.AlAbrir" xml:space="preserve">
+    <value>Buscar actualizaciones al abrir</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.Ayuda" xml:space="preserve">
+    <value>Una vez por día, a los pocos segundos de abrir el programa, mira en GitHub si hay una versión nueva. No manda nada tuyo. Nunca interrumpe mientras se proyecta.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.Ahora" xml:space="preserve">
+    <value>Buscar ahora</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.Contar" xml:space="preserve">
+    <value>Contar en forma anónima que se usó</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.ContarAyuda" xml:space="preserve">
+    <value>La primera vez que proyectás algo en el día, el programa avisa «una instalación se usó hoy», con un número al azar y la versión. Del lugar se anota sólo el país. Nada más: ni la ciudad, ni canciones, ni lo que escribís. Sirve para saber cuántas iglesias lo usan y seguir mejorándolo. Si lo apagás, el número se borra.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.Iglesia" xml:space="preserve">
+    <value>Nombre de la iglesia (opcional)</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Aspecto.Titulo" xml:space="preserve">
+    <value>Aspecto</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Aspecto.Ayuda" xml:space="preserve">
+    <value>Cambia sólo lo que se lee en la ventana: los atajos de teclado andan igual en los dos diseños.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Aspecto.Aprendizaje" xml:space="preserve">
+    <value>Diseño de aprendizaje (con atajos a la vista)</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Aspecto.Avanzado" xml:space="preserve">
+    <value>Diseño avanzado (menos texto, sin atajos)</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Transiciones.Titulo" xml:space="preserve">
+    <value>Transiciones de la pantalla</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Ayuda" xml:space="preserve">
+    <value>Cuánto tarda en aparecer o desaparecer cada cosa, en segundos. Con 0 corta de golpe. La transición de la letra se elige en cada tema (Proyección → Temas…).</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Logo" xml:space="preserve">
+    <value>Logo (F3)</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.LogoAyuda" xml:space="preserve">
+    <value>El logo aparece y desaparece fundiéndose en este tiempo.</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Cambio" xml:space="preserve">
+    <value>Cambio de imagen o video</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.CambioAyuda" xml:space="preserve">
+    <value>Cuánto tarda la imagen nueva en reemplazar a la anterior. Con un video pesado conviene dejarlo corto.</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Negro" xml:space="preserve">
+    <value>Pantalla negra (F1)</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.NegroAyuda" xml:space="preserve">
+    <value>La pantalla se va a negro y vuelve en este tiempo.</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Apagar" xml:space="preserve">
+    <value>Apagar la salida (Esc)</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.ApagarAyuda" xml:space="preserve">
+    <value>Al apagar la proyección, la pantalla se funde a negro antes de cerrarse. Con 0 se apaga de golpe.</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.BajoRendimiento" xml:space="preserve">
+    <value>Con el modo PC de bajo rendimiento todo corta de golpe, sin importar estos tiempos.</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Fabrica" xml:space="preserve">
+    <value>Valores de fábrica</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Comentarios.Titulo" xml:space="preserve">
+    <value>Comentarios</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Tipo" xml:space="preserve">
+    <value>Qué querés contarnos</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Texto" xml:space="preserve">
+    <value>Tu comentario</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.FaltaTexto" xml:space="preserve">
+    <value>Escribí aunque sea una frase para poder enviar: con sólo el resumen de uso no sabemos qué pasó ni cómo contestarte.</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Iglesia" xml:space="preserve">
+    <value>Tu iglesia (opcional)</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Correo" xml:space="preserve">
+    <value>Correo para responderte (opcional)</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Adjuntar" xml:space="preserve">
+    <value>Adjuntar el resumen de uso</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.AdjuntarAyuda" xml:space="preserve">
+    <value>Cuántas veces abriste el programa, la versión, datos de la computadora y los últimos errores. No incluye canciones, nombres ni archivos tuyos.</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.AyudaResumen" xml:space="preserve">
+    <value>Nos ayuda a entender cuánto y cómo se usa. </value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.VerEnvio" xml:space="preserve">
+    <value>Ver qué se envía</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.NoMostrar" xml:space="preserve">
+    <value>No volver a mostrar este aviso al cerrar</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Enviar" xml:space="preserve">
+    <value>Enviar</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
 </root>
