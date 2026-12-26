@@ -283,6 +283,22 @@ public sealed class PatternPathsTests : IDisposable
         AssertStays(on: true);
     }
 
+    /// <summary>«Hasta una hora» goes on with the output off: the hour comes and the output stays off, with a word about it.</summary>
+    [Fact]
+    public void A_countdown_to_an_hour_does_not_turn_the_output_on()
+    {
+        _countdowns.Left = TimeSpan.FromMilliseconds(600);
+        _countdowns.ToClock = true;
+        Before(() => StartCountdown(CountdownPlace.Screen));
+
+        Thread.Sleep(700);
+        Tick();
+
+        Assert.False(_vm.IsProjecting);
+        Assert.Null(_vm.Projection.Background);
+        Assert.Equal("La cuenta regresiva llegó a cero con la salida apagada: no se puso «Dos».", _vm.StatusText);
+    }
+
     [Theory]
     [InlineData(CountdownPlace.Screen)]
     [InlineData(CountdownPlace.Stream)]
@@ -565,9 +581,11 @@ public sealed class PatternPathsTests : IDisposable
 
         public MediaItem? EndMedia { get; set; }
 
+        public bool ToClock { get; set; }
+
         public CountdownChoice Show(CountdownSettings settings, bool isRunning,
             IReadOnlyList<(string Tab, bool TabOnTop, IReadOnlyList<(MediaItem Media, bool OnTop)> Items)> backgrounds) =>
-            new(new Countdown(DateTimeOffset.Now + Left, "Empezamos en", string.Empty) { OnScreen = Place.OnScreen() },
+            new(new Countdown(DateTimeOffset.Now + Left, "Empezamos en", string.Empty) { OnScreen = Place.OnScreen(), ToClock = ToClock },
                 settings with { Place = Place, EndAction = CountdownEndAction.Video, EndMedia = EndMedia }, Stop: false);
     }
 }

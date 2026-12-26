@@ -164,6 +164,29 @@ public class SlideKeepingTests
         Assert.Equal((9, ElementKind.Rectangle), (two.BackgroundMediaId!.Value, Assert.Single(two.FreeElements).Kind));
     }
 
+    /// <summary>From 16-18 to 17-20: the slide of the 16 goes, and what only it had is said before.</summary>
+    [Fact]
+    public void What_would_go_with_a_verse_left_outside_is_said()
+    {
+        var code = Box("https://a.example", qr: true);
+        SlideOverride Old(int verse, params SlideTextBox[] boxes) =>
+            new(Verses: Verses(VerseLook.Sermon, verse, verse), Boxes: [Box($"Juan 3:{verse}"), .. boxes]);
+        var john = new Core.Bible.BibleReference(43, 3, 17, 20);
+
+        var lost = SermonVerses.LostBy([Old(16, code), Old(17), Old(18)], john)!;
+        Assert.Equal((16, true, false, false), (lost.Verses.First, lost.Qr, lost.Boxes, lost.Elements));
+
+        lost = SermonVerses.LostBy([Old(16, Box("Nota")) with { Elements = [Circle] }, Old(17, code)], john)!;
+        Assert.Equal((16, false, true, true), (lost.Verses.First, lost.Qr, lost.Boxes, lost.Elements));
+
+        // On one that stays too, nothing by hand, or nothing left out: nothing is lost.
+        Assert.Null(SermonVerses.LostBy([Old(16, code), Old(17, code), Old(18)], john));
+        Assert.Null(SermonVerses.LostBy([Old(16), Old(17, code)], john));
+        Assert.Null(SermonVerses.LostBy([Old(17, code), Old(18)], john));
+        // Another passage altogether: each slide gives it to the one in its place.
+        Assert.Null(SermonVerses.LostBy([Old(1, code), Old(2)], john));
+    }
+
     [Fact]
     public void Another_passage_keeps_the_boxes_of_the_first_slide()
     {

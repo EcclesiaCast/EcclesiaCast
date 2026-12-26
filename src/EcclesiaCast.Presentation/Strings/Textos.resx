@@ -1495,6 +1495,10 @@ La biblioteca de ahora queda guardada aparte por las dudas, y EcclesiaCast se va
     <value>No sale en ningún lado: la casilla 📡 de la cuenta regresiva está destildada.</value>
     <comment>The countdown goes only to the stream, and its 📡 box is unticked.</comment>
   </data>
+  <data name="Cuenta.CeroSinSalida" xml:space="preserve">
+    <value>La cuenta regresiva llegó a cero con la salida apagada: no se puso «{0}».</value>
+    <comment>Status bar: the countdown reached zero with the output off, so what was chosen for the end was not put on. {0}: its name.</comment>
+  </data>
   <data name="Cuenta.EnCero" xml:space="preserve">
     <value>Cuenta regresiva en cero: {0}.</value>
     <comment>The countdown reached zero. {0}: what happened then («mostrar el logo»).</comment>
@@ -3438,6 +3442,28 @@ Instalá el runtime de WebView2 (Microsoft Edge WebView2) y volvé a probar.</va
   <data name="DisenoCancion.Versiculos.EditarMensaje" xml:space="preserve">
     <value>Escribí el pasaje como lo querés. Hoy es {0}: por ejemplo «{1} {2}:{3}-{4}» suma dos versículos antes y dos después. Lo que ya tiene queda como está.</value>
     <comment>{0}: the passage now; {1}: its book; {2}: chapter; {3} and {4}: the example range.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierde" xml:space="preserve">
+    <value>{0} queda afuera del pasaje nuevo, y su diapositiva tiene cosas que agregaste vos: {1}.
+
+Si seguís, se van con ella.</value>
+    <comment>Question before changing a passage. {0}: the verse left outside, as «Juan 3:16»; {1}: what its slide has, a list of the next three texts.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierdeQr" xml:space="preserve">
+    <value>un código QR</value>
+    <comment>One of the things of that question.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierdeImagenes" xml:space="preserve">
+    <value>imágenes o figuras</value>
+    <comment>One of the things of that question.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierdeCuadros" xml:space="preserve">
+    <value>cuadros de texto</value>
+    <comment>One of the things of that question.</comment>
+  </data>
+  <data name="DisenoCancion.Versiculos.CambiarIgual" xml:space="preserve">
+    <value>Cambiar igual</value>
+    <comment>Button of that question: goes on and loses them.</comment>
   </data>
   <data name="DisenoCancion.Versiculos.OtroCapitulo" xml:space="preserve">
     <value>«{0}» es de otro capítulo. Para sumarlo usá «➕ Agregar pasaje…».</value>

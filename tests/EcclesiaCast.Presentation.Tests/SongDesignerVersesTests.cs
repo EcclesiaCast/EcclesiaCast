@@ -719,6 +719,28 @@ public sealed class SongDesignerVersesTests : IDisposable
         Assert.DoesNotContain(vm.OverrideOf(2)!.TextBoxes, b => b.Qr);
     }
 
+    /// <summary>From 16-19 to 18-20 the slides of the 16 and the 17 go: it says what they had, and «Cancelar» leaves all as it was.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void A_verse_left_outside_does_not_take_what_was_put_on_it_without_asking(int perSlide)
+    {
+        var (vm, list) = Dressed(new VersesRequest("Juan 3:18-20", perSlide, VerseLook.Sermon, null, "RVR"), boxesOn: 1);
+        using var notices = new ScriptedNotices().No().Yes();
+
+        Assert.Null(vm.EditPassage(1, list.Rows[0]));
+        Assert.Equal(6, vm.SlideCount);
+        Assert.Contains(Code, vm.OverrideOf(1)!.TextBoxes);
+        var (message, title, buttons) = Assert.Single(notices.Asked);
+        Assert.Equal("Juan 3:16 queda afuera del pasaje nuevo, y su diapositiva tiene cosas que agregaste vos: "
+                     + "un código QR, imágenes o figuras, cuadros de texto.\n\nSi seguís, se van con ella.", message.ReplaceLineEndings("\n"));
+        Assert.Equal("Editar el pasaje", title);
+        Assert.Equal(["Cancelar", "Cambiar igual"], buttons);
+
+        Assert.NotNull(vm.EditPassage(1, list.Rows[0]));
+        Assert.Equal("Juan 3:18-20", Assert.Single(vm.Passages).Reference);
+    }
+
     /// <summary>
     /// Other verses of the chapter with as many a slide as before: what was
     /// put on the first slide (its boxes, its code, its pictures) stays on the first.
@@ -764,6 +786,7 @@ public sealed class SongDesignerVersesTests : IDisposable
     public void A_passage_that_keeps_one_of_its_verses_is_not_made_again()
     {
         var (vm, list) = Dressed(new VersesRequest("Juan 3:19-21", 1, VerseLook.Sermon, null, "RVR"), boxesOn: 4);
+        using var notices = new ScriptedNotices().Yes(); // the pictures of the 16, 17 and 18 go
         var kept = vm.OverrideOf(4);
 
         vm.EditPassage(1, list.Rows[0]);

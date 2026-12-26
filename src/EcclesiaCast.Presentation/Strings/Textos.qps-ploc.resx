@@ -1123,6 +1123,9 @@
   <data name="Cuenta.NoSaleEnNingunLado" xml:space="preserve">
     <value>[Ñõ šãľë ëñ ñïñĝúñ ľãđõ: ľã çãšïľľã 📡 đë ľã çüëñţã ŕëĝŕëšïvã ëšţá đëšţïľđãđã. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Cuenta.CeroSinSalida" xml:space="preserve">
+    <value>[Ľã çüëñţã ŕëĝŕëšïvã ľľëĝó ã çëŕõ çõñ ľã šãľïđã ãpãĝãđã: ñõ šë püšõ «{0}». ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Cuenta.EnCero" xml:space="preserve">
     <value>[Çüëñţã ŕëĝŕëšïvã ëñ çëŕõ: {0}. ~~~~~~~~~]</value>
   </data>
@@ -2857,6 +2860,23 @@
   </data>
   <data name="DisenoCancion.Versiculos.EditarMensaje" xml:space="preserve">
     <value>[Ëšçŕïƀí ëľ pãšãjë çõmõ ľõ qüëŕéš. Ĥõý ëš {0}: põŕ ëjëmpľõ «{1} {2}:{3}-{4}» šümã đõš vëŕšíçüľõš ãñţëš ý đõš đëšpüéš. Ľõ qüë ýã ţïëñë qüëđã çõmõ ëšţá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierde" xml:space="preserve">
+    <value>[{0} qüëđã ãfüëŕã đëľ pãšãjë ñüëvõ, ý šü đïãpõšïţïvã ţïëñë çõšãš qüë ãĝŕëĝãšţë võš: {1}.
+
+Šï šëĝüíš, šë vãñ çõñ ëľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierdeQr" xml:space="preserve">
+    <value>[üñ çóđïĝõ QŔ ~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierdeImagenes" xml:space="preserve">
+    <value>[ïmáĝëñëš õ fïĝüŕãš ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierdeCuadros" xml:space="preserve">
+    <value>[çüãđŕõš đë ţëẋţõ ~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.CambiarIgual" xml:space="preserve">
+    <value>[Çãmƀïãŕ ïĝüãľ ~~~~]</value>
   </data>
   <data name="DisenoCancion.Versiculos.OtroCapitulo" xml:space="preserve">
     <value>[«{0}» ëš đë õţŕõ çãpíţüľõ. Pãŕã šümãŕľõ üšá «➕ Ãĝŕëĝãŕ pãšãjë…». ~~~~~~~~~~~~~~~~~~~~]</value>

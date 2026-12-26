@@ -273,6 +273,12 @@ public sealed partial class MainViewModel
         if (action == CountdownEndAction.Nothing)
             return false;
 
+        if (CountdownEnd.NeedsTheOutputOn(action, IsProjecting))
+        {
+            StatusText = string.Format(Textos.Cuenta_CeroSinSalida, _countdownEndMedia!.Name);
+            return false;
+        }
+
         _presentation.StopCountdown();
 
         var media = _countdownEndMedia is { } chosen ? CurrentMedia(chosen) : null;

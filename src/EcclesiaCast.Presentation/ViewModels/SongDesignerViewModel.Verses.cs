@@ -262,6 +262,10 @@ public sealed partial class SongDesignerViewModel
             return null;
         }
 
+        // A verse left outside takes its slide with it: not without saying what was on it.
+        if (SermonVerses.LostBy(passage.Slides.Select(i => _overrides[i]).ToList(), wanted) is { } lost && !ConfirmLosing(passage, lost))
+            return null;
+
         _cursor = selected;
 
         // Another number of verses a slide, another version or another second
@@ -292,6 +296,22 @@ public sealed partial class SongDesignerViewModel
         if (asked.Look != passage.Look && Passages.FirstOrDefault(p => p.Key == passage.Key) is { } now)
             Relook(now, asked.Look);
         return new ListChange(_cursor, passage.Key);
+    }
+
+    private static bool ConfirmLosing(SermonPassage passage, LostWithPassage lost)
+    {
+        var things = new List<string>();
+        if (lost.Qr)
+            things.Add(Textos.DisenoCancion_Versiculos_SePierdeQr);
+        if (lost.Elements)
+            things.Add(Textos.DisenoCancion_Versiculos_SePierdeImagenes);
+        if (lost.Boxes)
+            things.Add(Textos.DisenoCancion_Versiculos_SePierdeCuadros);
+        var verses = lost.Verses.First == lost.Verses.Last ? $"{lost.Verses.First}" : $"{lost.Verses.First}-{lost.Verses.Last}";
+        return Notice.Confirm(
+            string.Format(Textos.DisenoCancion_Versiculos_SePierde, $"{passage.BookName} {passage.Chapter}:{verses}", string.Join(", ", things)),
+            Textos.DisenoCancion_Versiculos_CambiarIgual, Textos.Qr_Ventana_Cancelar,
+            Textos.DisenoCancion_Versiculos_EditarTitulo, destructive: true);
     }
 
     private static bool SameVersion(string? a, string? b) =>
