@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using Avalonia.Controls;
 using EcclesiaCast.Presentation.Services;
 
@@ -9,6 +10,6 @@ public sealed partial class SplashWindow : Window
     public SplashWindow()
     {
         InitializeComponent();
-        VersionText.Text = $"versión {AppInfo.Version}";
+        VersionText.Text = string.Format(Textos.AcercaDe_Version, AppInfo.Version);
     }
 }

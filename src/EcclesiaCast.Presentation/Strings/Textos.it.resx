@@ -8056,4 +8056,124 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
   <data name="Comentarios.Enviar" xml:space="preserve">
     <value>Invia</value>
   </data>
+  <data name="Medios.Pixabay.Titulo" xml:space="preserve">
+    <value>Cerca sfondi su Pixabay</value>
+  </data>
+  <data name="Medios.Pixabay.Fotos" xml:space="preserve">
+    <value>Foto</value>
+  </data>
+  <data name="Medios.Pixabay.Pista" xml:space="preserve">
+    <value>Che sfondo cerchi: croce, cielo, luci, montagne, particelle…</value>
+  </data>
+  <data name="Medios.Pixabay.Aviso" xml:space="preserve">
+    <value>Attenzione: questa ricerca è lenta (può richiedere qualche secondo) ed è un servizio di terzi: Pixabay è loro, non di EcclesiaCast.</value>
+  </data>
+  <data name="Medios.Pixabay.AgregarA" xml:space="preserve">
+    <value>Aggiungi a</value>
+  </data>
+  <data name="Medios.Pixabay.YaEsta" xml:space="preserve">
+    <value>Già nei tuoi media</value>
+  </data>
+  <data name="Medios.Pixabay.VerMas" xml:space="preserve">
+    <value>Mostra altri risultati</value>
+  </data>
+  <data name="Medios.Pixabay.Vacio" xml:space="preserve">
+    <value>Cerca uno sfondo qui sopra. I video e le foto di Pixabay si possono usare gratis in chiesa. Scegli quelli che vuoi con un clic e premi «Scarica quelli scelti».</value>
+  </data>
+  <data name="Color.Titulo" xml:space="preserve">
+    <value>Scegli colore</value>
+  </data>
+  <data name="Color.Codigo" xml:space="preserve">
+    <value>Codice (hex)</value>
+  </data>
+  <data name="Color.Recientes" xml:space="preserve">
+    <value>Usati di recente</value>
+  </data>
+  <data name="Color.Ajuste" xml:space="preserve">
+    <value>Regolazione ▾</value>
+  </data>
+  <data name="Color.AjusteAyuda" xml:space="preserve">
+    <value>Cambia a poco a poco tonalità, intensità e luminosità</value>
+  </data>
+  <data name="Color.Tono" xml:space="preserve">
+    <value>Tonalità</value>
+  </data>
+  <data name="Color.Claridad" xml:space="preserve">
+    <value>Luminosità</value>
+  </data>
+  <data name="Color.Transparente" xml:space="preserve">
+    <value>Trasparente</value>
+  </data>
+  <data name="Color.TransparenteAyuda" xml:space="preserve">
+    <value>Senza colore di sfondo: si vedrà il video o l'immagine dietro</value>
+  </data>
+  <data name="AcercaDe.Titulo" xml:space="preserve">
+    <value>Informazioni su EcclesiaCast</value>
+  </data>
+  <data name="AcercaDe.Lema" xml:space="preserve">
+    <value>Software libero di proiezione per le chiese.</value>
+  </data>
+  <data name="AcercaDe.DesarrolladoPor" xml:space="preserve">
+    <value>Sviluppato da </value>
+  </data>
+  <data name="AcercaDe.Lugar" xml:space="preserve">
+    <value> · Montevideo, Uruguay.</value>
+  </data>
+  <data name="AcercaDe.Bendecir" xml:space="preserve">
+    <value>Fatto per benedire altre chiese con ciò che abbiamo ricevuto.</value>
+  </data>
+  <data name="AcercaDe.Versiculo" xml:space="preserve">
+    <value>«Gratuitamente avete ricevuto, gratuitamente date.»  — Matteo 10:8</value>
+  </data>
+  <data name="AcercaDe.Licencia" xml:space="preserve">
+    <value>Licenza GPL-3.0  ·  </value>
+  </data>
+  <data name="AcercaDe.Ayudar" xml:space="preserve">
+    <value>Se ti è utile e vuoi aiutare a portarlo avanti:  </value>
+  </data>
+  <data name="AcercaDe.Colaborar" xml:space="preserve">
+    <value>sostieni EcclesiaCast</value>
+  </data>
+  <data name="Papelera.Titulo" xml:space="preserve">
+    <value>Cestino</value>
+  </data>
+  <data name="Papelera.Ayuda" xml:space="preserve">
+    <value>Ciò che elimini dalla libreria resta qui 30 giorni. Poi viene eliminato definitivamente.</value>
+  </data>
+  <data name="Papelera.Restaurar" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
+  <data name="Papelera.Vacia" xml:space="preserve">
+    <value>Il cestino è vuoto.</value>
+  </data>
+  <data name="Busqueda.Ventana.Ayuda" xml:space="preserve">
+    <value>Canti, versetti e media, tutto insieme. ↑↓ per scegliere, Invio per caricarlo.</value>
+  </data>
+  <data name="Busqueda.Ventana.Cargar" xml:space="preserve">
+    <value>Carica</value>
+  </data>
+  <data name="Diapositivas.TextoRapido.Titulo" xml:space="preserve">
+    <value>Modifica rapida</value>
+  </data>
+  <data name="Diapositivas.TextoRapido.Ayuda" xml:space="preserve">
+    <value>Correggi il testo di questa diapositiva (solo il testo — il formato non cambia).</value>
+  </data>
+  <data name="Medios.CopiaLiviana.Titulo" xml:space="preserve">
+    <value>Copia leggera</value>
+  </data>
+  <data name="Medios.CopiaLiviana.Ayuda" xml:space="preserve">
+    <value>Il tuo file originale non viene toccato: la copia si salva a parte ed è quella usata per proiettare.</value>
+  </data>
+  <data name="YouTube.Descarga.Ventana" xml:space="preserve">
+    <value>Scarica video</value>
+  </data>
+  <data name="Arranque.Lema" xml:space="preserve">
+    <value>Proiezione gratuita per la tua chiesa</value>
+  </data>
+  <data name="AcercaDe.Version" xml:space="preserve">
+    <value>versione {0}</value>
+  </data>
+  <data name="Color.Muestra" xml:space="preserve">
+    <value>Colore {0}</value>
+  </data>
 </root>

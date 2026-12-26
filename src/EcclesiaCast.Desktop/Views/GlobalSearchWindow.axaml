@@ -2,8 +2,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:svc="using:EcclesiaCast.Presentation.Services"
         xmlns:conv="using:EcclesiaCast.Desktop.Converters"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.GlobalSearchWindow"
-        Title="Buscar"
+        Title="{t:T Canciones.Web.Buscar}"
         Width="720" Height="520">
     <Window.Styles>
         <!-- The rows as close together as WPF's, so as many results fit. -->
@@ -16,7 +17,7 @@
     <Grid Margin="16" RowDefinitions="Auto,Auto,*,Auto">
         <TextBox Grid.Row="0" Name="QueryBox" FontSize="20" Padding="12,10"/>
 
-        <TextBlock Grid.Row="1" Text="Canciones, versículos y medios, todo junto. ↑↓ para elegir, Enter para cargarlo."
+        <TextBlock Grid.Row="1" Text="{t:T Busqueda.Ventana.Ayuda}"
                    FontSize="11" Foreground="{StaticResource FaintBrush}" Margin="2,6,0,8"
                    TextWrapping="Wrap"/>
 
@@ -48,9 +49,9 @@
             <TextBlock Name="SummaryText" DockPanel.Dock="Left" VerticalAlignment="Center"
                        FontSize="11" Foreground="{StaticResource FaintBrush}"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Name="OpenButton" Content="Cargar" Theme="{StaticResource AccentButton}" Padding="20,8"
+                <Button Name="OpenButton" Content="{t:T Busqueda.Ventana.Cargar}" Theme="{StaticResource AccentButton}" Padding="20,8"
                         IsDefault="True" Click="Open_Click"/>
-                <Button Content="Cerrar" Theme="{StaticResource DarkButton}" Padding="18,8"
+                <Button Content="{t:T Actualizar.Cerrar}" Theme="{StaticResource DarkButton}" Padding="18,8"
                         Margin="8,0,0,0" IsCancel="True" Click="Close_Click"/>
             </StackPanel>
         </DockPanel>
