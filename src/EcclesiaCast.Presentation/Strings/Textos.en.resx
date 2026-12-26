@@ -44,7 +44,7 @@
     <value>«{0}» was already in «{1}».</value>
   </data>
   <data name="Medios.YouTube.SinBajarSinReproducir" xml:space="preserve">
-    <value>{0} of {1} were downloaded. The others stayed in «{2}»: download them later with right-click → «Descargar para uso local».</value>
+    <value>{0} of {1} were downloaded. The others stayed in «{2}»: download them later with right-click → «Download for local use».</value>
   </data>
   <data name="Musica.YouTube.Titulo" xml:space="preserve">
     <value>SEARCH YOUTUBE (AUDIO ONLY)</value>
@@ -576,7 +576,7 @@ If you have them in another folder or on a USB stick, choose it and EcclesiaCast
     <value>Not found</value>
   </data>
   <data name="Copias.Faltan.Encontre" xml:space="preserve">
-    <value>Found {0} file(s) and the library now uses them from there. Still missing: {1}. You can search another folder from Archivo → Find missing files…</value>
+    <value>Found {0} file(s) and the library now uses them from there. Still missing: {1}. You can search another folder from File → Find missing files…</value>
   </data>
   <data name="Copias.Faltan.Listo" xml:space="preserve">
     <value>Done</value>
@@ -1064,7 +1064,7 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>Stopwatch reset.</value>
   </data>
   <data name="Atajos.SinSeccion" xml:space="preserve">
-    <value>No section is chosen in the Tiempos tab.</value>
+    <value>No section is chosen in the Times tab.</value>
   </data>
   <data name="Formato.Copiado" xml:space="preserve">
     <value>«{0}» format copied: paste it on another «{0}» slide.</value>
@@ -1616,7 +1616,7 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>📡 Goes on the stream (OBS or vMix)</value>
   </data>
   <data name="Medios.Configurar.TransmisionAyuda" xml:space="preserve">
-    <value>The tab's pictures and videos also go out in OBS and vMix when they are alone on the screen. Unticked, they show only on the projector. It is the same «📡 on the stream» box at the top of Medios.</value>
+    <value>The tab's pictures and videos also go out in OBS and vMix when they are alone on the screen. Unticked, they show only on the projector. It is the same «📡 on the stream» box at the top of Media.</value>
   </data>
   <data name="Temas.Degrade" xml:space="preserve">
     <value>Gradient to a second color</value>
@@ -1760,7 +1760,7 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>Brightness of all the tab's media</value>
   </data>
   <data name="Medios.Regla.BrilloAyuda" xml:space="preserve">
-    <value>Below 0 darkens them and above 0 lightens them, so the lyrics stand out (for example −30 for backgrounds). 0 = as they are. It can also be changed live with «Brightness», at the bottom of Medios.</value>
+    <value>Below 0 darkens them and above 0 lightens them, so the lyrics stand out (for example −30 for backgrounds). 0 = as they are. It can also be changed live with «Brightness», at the bottom of Media.</value>
   </data>
   <data name="Medios.Regla.Carrusel" xml:space="preserve">
     <value>▶  Carousel: go through the media by itself</value>
@@ -2102,7 +2102,7 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>Project PowerPoint</value>
   </data>
   <data name="Falta.PowerPoint.Detalle" xml:space="preserve">
-    <value>.pptx files are not projected: to show a presentation, export it to PDF (File → Export → PDF) and load the PDF. Songs can be brought in from .pptx (Canciones → Import songs from PowerPoint…); those in the old format (.ppt) have to be saved as .pptx.</value>
+    <value>.pptx files are not projected: to show a presentation, export it to PDF (File → Export → PDF) and load the PDF. Songs can be brought in from .pptx (Songs → Import songs from PowerPoint…); those in the old format (.ppt) have to be saved as .pptx.</value>
   </data>
   <data name="Falta.Web.Titulo" xml:space="preserve">
     <value>Web pages</value>
@@ -2333,7 +2333,7 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>Make the top bar smaller</value>
   </data>
   <data name="Menu.Ver.BarraArribaAyuda" xml:space="preserve">
-    <value>Black, Clear, Logo, Temas, Escenario, the output and «Poner en vivo» get smaller, in a slim bar. Everything can still be clicked.</value>
+    <value>Black, Clear, Logo, Themes, Stage, the output and “Go live” get smaller, in a slim bar. Everything can still be clicked.</value>
   </data>
   <data name="Salida.Divisor.Cajas" xml:space="preserve">
     <value>Drag to change the height of the boxes</value>
@@ -3660,7 +3660,7 @@ Click ⟳ to open it again.</value>
     <value>No picture with a QR</value>
   </data>
   <data name="Tarjeta.LaAgregaElPrograma" xml:space="preserve">
-    <value> · The program adds it to each song (Ajustes → Songs): it cannot be edited or moved</value>
+    <value> · The program adds it to each song (Settings → Songs): it cannot be edited or moved</value>
   </data>
   <data name="Qr.AnuncioListo" xml:space="preserve">
     <value>Announcement with QR ready. With right-click → «Sermon design…» you change its design.</value>
@@ -3684,7 +3684,7 @@ Click ⟳ to open it again.</value>
     <value>«{0}» will put up the background «{1}» each time you project it.</value>
   </data>
   <data name="FondoDiapositiva.NoHayEnPantalla" xml:space="preserve">
-    <value>There is no background picture or video on the screen. Put one up from Medios and click here again.</value>
+    <value>There is no background picture or video on the screen. Put one up from Media and click here again.</value>
   </data>
   <data name="FondoDiapositiva.Quitado" xml:space="preserve">
     <value>«{0}» no longer has its own background: it uses the song's.</value>
@@ -3786,7 +3786,7 @@ Click ⟳ to open it again.</value>
     <value>{0} measures {1}×{2}. The picture goes in {3}×{4} ({5}), {6}; the rest stays black.</value>
   </data>
   <data name="Area.PrendeElEscenario" xml:space="preserve">
-    <value>First turn on the stage screen (▾ Escenario) to see the pattern there.</value>
+    <value>First turn on the stage screen (▾ Stage) to see the pattern there.</value>
   </data>
   <data name="Area.PatronEnElEscenario" xml:space="preserve">
     <value>Test pattern on the stage screen.</value>

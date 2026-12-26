@@ -187,3 +187,171 @@ Con el ritmo medido (3 o 4 tandas por semana) y la fase 3 todavía abierta
   Windows y Mac a la vez.
 - **Riesgos:** las fiestas; una versión de Windows en el medio (como la 1.5.0
   y la 1.6.0); y la I7 si las citas en otros idiomas traen casos raros.
+
+## Textos que quedan en Core
+
+Lo que la interfaz nueva puede mostrar y sigue escrito en `Core`, `Data` y `Platform.*`, para la parte 5. La interfaz de Windows (WPF) usa los mismos textos y tiene que seguir en español, y `Core` no conoce `Presentation`: hay que traducirlos del lado de `Presentation` (por valor, como en `Strings/CoreTexts.cs`) o hacer que `Core` devuelva un código en vez de la frase.
+
+Ya resueltos así: qué hacer al terminar la cuenta regresiva, tipos de recuadro del escenario, entrada y salida de las placas, avisos del reproductor de YouTube, la descripción del video pesado y la pregunta de reemplazar una Biblia.
+
+La lista sale de buscar frases en el código: puede incluir renglones que no se muestran (errores internos) y no incluye palabras sueltas. Quedan afuera a propósito el diccionario de ortografía y lo que sólo sirve para reconocer texto de afuera (páginas de letras, mensajes de yt-dlp, cookies).
+
+Palabras sueltas que importan: `FeedbackForm.Kinds` (`Core/Feedback/FeedbackForm.cs:22-24`, se envían al formulario) y `MediaExpiry.ArchiveTab` (`Core/Media/MediaExpiry.cs:14`, nombre de pestaña guardado: no traducir).
+
+### Biblia: nombres de libros y grupos, ayuda para importar, avisos de importadores y paquetes, textos que faltan (los libros y las citas son de la parte 5)
+
+- `Core/Bible/BibleBookCatalog.cs`: 12, 14-15, 17, 24-25, 27, 32, 34-35, 41-43, 45, 47, 49-50, 61, 70
+- `Core/Bible/BibleBookGroups.cs`: 38-41, 44-45
+- `Core/Bible/BibleBookNames.cs`: 84
+- `Core/Bible/BibleCatalog.cs`: 68, 72, 134-138, 140, 142
+- `Core/Bible/BibleHistory.cs`: 37
+- `Core/Bible/BibleImportHelp.cs`: 21, 23-25, 29-30, 41-42, 45, 48, 50, 68, 72, 75, 77, 92, 101, 115-117
+- `Core/Bible/BibleInstallPlanner.cs`: 97-98, 101-102
+- `Core/Bible/BiblePackage.cs`: 74, 80, 108, 112, 123, 129, 133, 152, 161
+- `Core/Bible/BibleReferenceFormatter.cs`: 15, 17, 20-21
+- `Core/Bible/BibleTextCleaner.cs`: 123
+- `Core/Bible/JsonBibleExporter.cs`: 30
+- `Core/Bible/JsonBibleImporter.cs`: 33-34, 52, 97
+- `Core/Bible/MissingPassage.cs`: 17, 25-26, 29, 35-36, 39
+- `Core/Bible/OpenSongBibleImporter.cs`: 45
+- `Core/Bible/XmlBibleImporter.cs`: 24-25
+- `Core/Bible/ZefaniaBibleImporter.cs`: 25
+
+### Canciones y sermones: importadores, opciones de «Aspecto», diseños y diapositivas de sermón, fondos de canción
+
+- `Core/Songs/Bullets.cs`: 80
+- `Core/Songs/EasyWorshipImporter.cs`: 37
+- `Core/Songs/HolyricsImporter.cs`: 39, 41, 43, 55, 57, 95, 121, 160, 180, 209
+- `Core/Songs/LookChoices.cs`: 61-64, 107, 109-110, 117, 125, 159-160, 164-165, 174, 185
+- `Core/Songs/LookSamples.cs`: 57, 61, 66-67
+- `Core/Songs/LyricsTags.cs`: 65
+- `Core/Songs/OwnSermonDesigns.cs`: 39, 128
+- `Core/Songs/OwnSlideLayouts.cs`: 32
+- `Core/Songs/PowerPointSongImporter.cs`: 61, 76, 136, 141
+- `Core/Songs/ProPresenterImporter.cs`: 40
+- `Core/Songs/SermonDesign.cs`: 342-344, 348, 359-361, 365, 377-379, 383, 395-397, 399, 412-413, 417, 432, 437, 445, 448, 456-458, 466, 477, 496-497, 514-516, 518, 533-534, 542, 552, 557, 571, 590-591, 595
+- `Core/Songs/SermonSlides.cs`: 33-39, 43, 104, 107, 116, 126, 129, 132, 138, 141, 146, 152, 200, 217, 265, 268-269
+- `Core/Songs/SermonVerses.cs`: 28-29, 34, 240, 276, 278, 305, 320, 325
+- `Core/Songs/SlideFormats.cs`: 96
+- `Core/Songs/SongBackgroundText.cs`: 25, 34-36, 41-42, 45-49, 58-61, 66-68, 72-73
+- `Core/Songs/SongExtraSlides.cs`: 17
+- `Core/Songs/TxtSongImporter.cs`: 25
+- `Core/Songs/Web/WebLyricsFormatter.cs`: 24
+- `Core/Songs/Web/WebSongClient.cs`: 29
+- `Core/Songs/Web/WebSongHit.cs`: 26
+
+### Temas: nombres de plantillas y de fondos de color
+
+- `Core/Themes/BackgroundFill.cs`: 25-26, 42, 113-114, 116-119, 121-123, 133, 144-146
+- `Core/Themes/SlideTheme.cs`: 102
+- `Core/Themes/SongThemes.cs`: 94
+- `Core/Themes/ThemePreset.cs`: 27-28, 31-32, 35, 39-40, 43, 46, 60, 63, 75, 79, 83, 86, 94, 97, 100, 103, 106, 121, 124, 130, 134, 192
+
+### Placas, cuenta regresiva y lienzo: nombres de estilos y avisos
+
+- `Core/Presentation/CountdownStyle.cs`: 14, 16, 19, 40-42, 69, 74, 79
+- `Core/Presentation/NamePlate.cs`: 73, 142
+- `Core/Presentation/NamePlateStyle.cs`: 73, 100, 165, 173, 233, 244, 255, 264, 269, 272, 276, 282, 290
+- `Core/Presentation/OverlayStyle.cs`: 15
+- `Core/Presentation/SlideCanvas.cs`: 84
+- `Core/Presentation/SlideImages.cs`: 39
+- `Core/Presentation/SlideVerses.cs`: 41-42
+
+### Transmisión: estilos listos y transiciones (nombre y descripción)
+
+- `Core/Remote/BroadcastPreset.cs`: 45, 47-48, 50-51, 54, 56-57, 59-60
+- `Core/Remote/BroadcastStyle.cs`: 54, 181
+- `Core/Remote/BroadcastTransitions.cs`: 234-235, 237, 239, 241, 243, 245
+
+### Escenario: nombres de las pantallas de fábrica
+
+- `Core/Stage/StageLayoutStore.cs`: 27, 218
+
+### Atajos de teclado, recorrido de bienvenida y tutoriales
+
+- `Core/Ui/CustomShortcuts.cs`: 45, 57, 61-65, 72, 75, 78, 82-88, 129, 133-142, 147, 199
+- `Core/Ui/TourCard.cs`: 17-18, 20
+- `Core/Ui/Tutorial.cs`: 87, 95, 103, 105, 110, 115, 119
+- `Core/Ui/WelcomeTour.cs`: 51-52, 54, 56-59, 61, 63-64, 66-74
+
+### Actualizaciones: avisos y notas de versión
+
+- `Core/Updates/MacUpdateInstaller.cs`: 36, 58, 115, 144-145, 152, 160, 168, 193, 205, 223, 236
+- `Core/Updates/ReleaseFeed.cs`: 58-59, 67, 71, 76
+- `Core/Updates/ReleaseInfo.cs`: 37
+- `Core/Updates/ReleaseNotesText.cs`: 66, 173, 265
+- `Core/Updates/UpdateDownloader.cs`: 36, 39, 73, 170, 177
+- `Core/Updates/UpdateInstaller.cs`: 49, 91, 126, 128-129
+- `Core/Updates/UpdatePicker.cs`: 118
+
+### Comentarios: tipos y datos del resumen de uso (los tipos se envían tal cual al formulario)
+
+- `Core/Feedback/ComputerInfo.cs`: 18, 23, 28, 30, 33, 35-36
+- `Core/Feedback/ErrorJournal.cs`: 73-74, 76-77
+- `Core/Feedback/ErrorOrigin.cs`: 29-30, 34, 64, 78
+- `Core/Feedback/FeedbackForm.cs`: 22, 24
+- `Core/Feedback/UsageStats.cs`: 51-54, 57-61, 63-64
+
+### Medios: fondos incluidos, pestañas, YouTube y Pixabay
+
+- `Core/Media/BackgroundPack.cs`: 13, 38, 58
+- `Core/Media/BundledBackgrounds.cs`: 16
+- `Core/Media/MediaExpiry.cs`: 14
+- `Core/Media/MediaTabRule.cs`: 308, 313, 330
+- `Core/Media/NewVideoFit.cs`: 49
+- `Core/Media/OnTopIcon.cs`: 15
+- `Core/Media/PixabayBackgrounds.cs`: 50, 68, 72, 134
+- `Core/Media/YouTubeAudio.cs`: 12, 51, 70
+- `Core/Media/YouTubeTitles.cs`: 15
+
+### Diagnóstico
+
+- `Core/Diagnostics/ActionTrail.cs`: 46, 54
+- `Core/Diagnostics/DiskSpace.cs`: 11
+
+### Pantallas
+
+- `Core/Displays/BroadcastOnlyOutput.cs`: 17
+- `Core/Displays/FloatingOutput.cs`: 43
+
+### Logos
+
+- `Core/Logos/Logo.cs`: 43
+
+### Plan de la reunión
+
+- `Core/Timing/MeetingPlan.cs`: 18, 23
+
+### Ventana web y enlaces
+
+- `Core/Web/AddressInput.cs`: 48
+- `Core/Web/WebImages.cs`: 70, 91
+
+### Interfaces
+
+- `Core/Abstractions/IBibleRepository.cs`: 9
+
+### Biblioteca: copias, restauración y unión (`Data`)
+
+- `Data/EasyWorshipDatabase.cs`: 74, 92, 101, 131, 135, 188, 204
+- `Data/Persistence/AppDbContext.cs`: 32
+- `Data/Persistence/ConflictFilter.cs`: 87
+- `Data/Persistence/DatabaseBackup.cs`: 41, 50, 52, 62, 122, 226, 233, 251, 263
+- `Data/Persistence/LibraryMerge.cs`: 48, 59, 62, 67-71, 121-123, 129, 138-139, 153-155, 161, 171, 174, 191-192, 197, 207-208, 213, 315, 360, 368, 376, 381, 387, 513, 517, 526, 528, 537, 545, 556, 560, 567, 570, 574, 581, 584, 586, 593, 597, 600-601, 611-615, 624, 631, 635-636, 651, 654, 659, 674, 678, 684, 688-689, 696, 735, 737, 739, 741, 743, 746, 748, 750, 764-767, 770-773, 776-777, 780-785, 788, 791, 794-795, 805, 808-809, 812-813, 816, 916-917, 926, 936-938, 955, 964, 973-974, 997, 1055, 1063, 1076-1077, 1086, 1096, 1102
+- `Data/Persistence/LibraryPackage.cs`: 60-61, 145, 149, 153, 156, 346, 575, 604, 622, 626, 630, 633, 680, 702, 714
+- `Data/Persistence/RestoreModels.cs`: 140-141, 145-146
+
+### Mac (`Platform.Mac`)
+
+- `Platform.Mac/MacComputerInfo.cs`: 82
+- `Platform.Mac/MacOutputWindowNative.cs`: 72, 120-121
+- `Platform.Mac/MacPdfRenderer.cs`: 23, 51, 65, 73, 104, 117, 130, 135
+- `Platform.Mac/MacPowerGuard.cs`: 62, 108
+- `Platform.Mac/PdfPageLayout.cs`: 22
+
+### Windows (`Platform.Windows`)
+
+- `Platform.Windows/Listening/SongListener.cs`: 140-141
+- `Platform.Windows/Listening/SoundInput.cs`: 53, 60
+- `Platform.Windows/Listening/SpeechEar.cs`: 25, 104
+- `Platform.Windows/ProcessInstallerLauncher.cs`: 33-34, 39

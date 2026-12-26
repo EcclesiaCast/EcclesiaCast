@@ -44,7 +44,7 @@
     <value>«{0}» era già in «{1}».</value>
   </data>
   <data name="Medios.YouTube.SinBajarSinReproducir" xml:space="preserve">
-    <value>Scaricati {0} di {1}. Gli altri sono rimasti in «{2}»: si scaricano dopo con clic destro → «Descargar para uso local».</value>
+    <value>Scaricati {0} di {1}. Gli altri sono rimasti in «{2}»: si scaricano dopo con clic destro → «Scarica per uso locale».</value>
   </data>
   <data name="Musica.YouTube.Titulo" xml:space="preserve">
     <value>CERCA SU YOUTUBE (SOLO AUDIO)</value>
@@ -576,7 +576,7 @@ Se li hai in un'altra cartella o su una chiavetta USB, sceglila ed EcclesiaCast 
     <value>Non trovati</value>
   </data>
   <data name="Copias.Faltan.Encontre" xml:space="preserve">
-    <value>Trovati {0} file e la libreria ora li usa da lì. Ne mancano ancora {1}: puoi cercare in un'altra cartella da Archivo → Cerca file mancanti…</value>
+    <value>Trovati {0} file e la libreria ora li usa da lì. Ne mancano ancora {1}: puoi cercare in un'altra cartella da File → Cerca file mancanti…</value>
   </data>
   <data name="Copias.Faltan.Listo" xml:space="preserve">
     <value>Fatto</value>
@@ -1064,7 +1064,7 @@ La libreria attuale viene messa da parte, per sicurezza, ed EcclesiaCast si chiu
     <value>Cronometro azzerato.</value>
   </data>
   <data name="Atajos.SinSeccion" xml:space="preserve">
-    <value>Nessuna sezione scelta nella scheda Tiempos.</value>
+    <value>Nessuna sezione scelta nella scheda Tempi.</value>
   </data>
   <data name="Formato.Copiado" xml:space="preserve">
     <value>Formato di «{0}» copiato: incollalo su un'altra diapositiva di «{0}».</value>
@@ -1616,7 +1616,7 @@ La libreria attuale viene messa da parte, per sicurezza, ed EcclesiaCast si chiu
     <value>📡 Va in diretta (OBS o vMix)</value>
   </data>
   <data name="Medios.Configurar.TransmisionAyuda" xml:space="preserve">
-    <value>Le immagini e i video della scheda vanno anche in OBS e vMix quando sono soli sullo schermo. Se non spuntato, si vedono solo nel proiettore. È la stessa casella «📡 in diretta» in alto a Medios.</value>
+    <value>Le immagini e i video della scheda vanno anche in OBS e vMix quando sono soli sullo schermo. Se non spuntato, si vedono solo nel proiettore. È la stessa casella «📡 in diretta» in alto in Media.</value>
   </data>
   <data name="Temas.Degrade" xml:space="preserve">
     <value>Sfumatura verso un secondo colore</value>
@@ -1760,7 +1760,7 @@ La libreria attuale viene messa da parte, per sicurezza, ed EcclesiaCast si chiu
     <value>Luminosità di tutti i media della scheda</value>
   </data>
   <data name="Medios.Regla.BrilloAyuda" xml:space="preserve">
-    <value>Sotto 0 li scurisce e sopra 0 li schiarisce, per far risaltare il testo (per esempio −30 per gli sfondi). 0 = come sono. Si cambia anche in diretta con «Luminosità», in basso a Medios.</value>
+    <value>Sotto 0 li scurisce e sopra 0 li schiarisce, per far risaltare il testo (per esempio −30 per gli sfondi). 0 = come sono. Si cambia anche in diretta con «Luminosità», in basso a Media.</value>
   </data>
   <data name="Medios.Regla.Carrusel" xml:space="preserve">
     <value>▶  Carosello: scorrere i media da solo</value>
@@ -2102,7 +2102,7 @@ La libreria attuale viene messa da parte, per sicurezza, ed EcclesiaCast si chiu
     <value>Proiettare PowerPoint</value>
   </data>
   <data name="Falta.PowerPoint.Detalle" xml:space="preserve">
-    <value>I file .pptx non si proiettano: per mostrare una presentazione, esportala in PDF (File → Esporta → PDF) e carica il PDF. I canti invece si importano da .pptx (Canciones → Importa canti da PowerPoint…); quelli nel vecchio formato (.ppt) vanno salvati come .pptx.</value>
+    <value>I file .pptx non si proiettano: per mostrare una presentazione, esportala in PDF (File → Esporta → PDF) e carica il PDF. I canti invece si importano da .pptx (Canti → Importa canti da PowerPoint…); quelli nel vecchio formato (.ppt) vanno salvati come .pptx.</value>
   </data>
   <data name="Falta.Web.Titulo" xml:space="preserve">
     <value>Pagine web</value>
@@ -2333,7 +2333,7 @@ La libreria attuale viene messa da parte, per sicurezza, ed EcclesiaCast si chiu
     <value>Riduci la barra in alto</value>
   </data>
   <data name="Menu.Ver.BarraArribaAyuda" xml:space="preserve">
-    <value>Black, Clear, Logo, Temas, Escenario, l'uscita e «Poner en vivo» diventano più piccoli, in una barra sottile. Tutto resta cliccabile.</value>
+    <value>Black, Clear, Logo, Temi, Palco, l'uscita e «Manda in diretta» diventano più piccoli, in una barra sottile. Tutto resta cliccabile.</value>
   </data>
   <data name="Salida.Divisor.Cajas" xml:space="preserve">
     <value>Trascina per cambiare l'altezza dei riquadri</value>
@@ -3660,7 +3660,7 @@ Clicca ⟳ per riaprirlo.</value>
     <value>Con il QR niente immagine</value>
   </data>
   <data name="Tarjeta.LaAgregaElPrograma" xml:space="preserve">
-    <value> · La aggiunge il programma a ogni canto (Ajustes → Canti): non si modifica né si sposta</value>
+    <value> · La aggiunge il programma a ogni canto (Impostazioni → Canti): non si modifica né si sposta</value>
   </data>
   <data name="Qr.AnuncioListo" xml:space="preserve">
     <value>Annuncio con QR pronto. Con clic destro → «Design della predica…» cambi il design.</value>
@@ -3684,7 +3684,7 @@ Clicca ⟳ per riaprirlo.</value>
     <value>«{0}» metterà lo sfondo «{1}» ogni volta che la proietti.</value>
   </data>
   <data name="FondoDiapositiva.NoHayEnPantalla" xml:space="preserve">
-    <value>Non c'è un'immagine o un video di sfondo sullo schermo. Mettine uno da Medios e clicca di nuovo qui.</value>
+    <value>Non c'è un'immagine o un video di sfondo sullo schermo. Mettine uno da Media e clicca di nuovo qui.</value>
   </data>
   <data name="FondoDiapositiva.Quitado" xml:space="preserve">
     <value>«{0}» non ha più uno sfondo proprio: usa quello del canto.</value>
@@ -3786,7 +3786,7 @@ Clicca ⟳ per riaprirlo.</value>
     <value>{0} misura {1}×{2}. L'immagine va in {3}×{4} ({5}), {6}; il resto resta nero.</value>
   </data>
   <data name="Area.PrendeElEscenario" xml:space="preserve">
-    <value>Accendi prima lo schermo del palco (▾ Escenario) per vedere il motivo lì.</value>
+    <value>Accendi prima lo schermo del palco (▾ Palco) per vedere il motivo lì.</value>
   </data>
   <data name="Area.PatronEnElEscenario" xml:space="preserve">
     <value>Motivo di prova sullo schermo del palco.</value>

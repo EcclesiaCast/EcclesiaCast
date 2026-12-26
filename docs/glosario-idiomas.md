@@ -54,5 +54,50 @@ Un texto nuevo usa éstas; para cambiar una, se cambia en todos sus textos.
 - No cambian: `{0}`, `{1}`, emojis y signos, saltos de línea, teclas, nombres propios,
   direcciones (`/salida`) y extensiones.
 - Cuando un texto nombra un botón o menú: la traducción exacta de su clave; si ese botón
-  todavía está escrito en español en el código, el nombre queda en español.
+  todavía está escrito en español en el código, va igual traducido, con la palabra de la tabla
+  «Botones y menús», que es la que va a llevar cuando se saque.
 - Citas bíblicas de ejemplo: «John 2:3-7», «João 2:3-7», «Giovanni 2,3-7».
+
+## Botones y menús
+
+Nombres que aparecen dentro de otras frases. Las partes 2 a 4 (`Desktop`) usan estas mismas palabras.
+
+| Español | Portugués (Brasil) | Inglés (EE. UU.) | Italiano |
+|---|---|---|---|
+| Archivo | Arquivo | File | File |
+| Editar (menú «Edición») | Editar | Edit | Modifica |
+| Ajustes | Ajustes | Settings | Impostazioni |
+| Canciones | Músicas | Songs | Canti |
+| Biblias | Bíblias | Bibles | Bibbie |
+| Fondos | Fundos | Backgrounds | Sfondi |
+| Medios | Mídia | Media | Media |
+| Transmisión | Transmissão | Stream | Diretta |
+| Temas | Temas | Themes | Temi |
+| Escenario | Palco | Stage | Palco |
+| Tiempos | Tempos | Times | Tempi |
+| Proyección | Projeção | Projection | Proiezione |
+| Papelera | Lixeira | Trash | Cestino |
+| Propiedades | Propriedades | Properties | Proprietà |
+| Poner en vivo | Colocar ao vivo | Go live | Manda in diretta |
+| Proyectar | Projetar | Project | Proietta |
+| En vivo | Ao vivo | Live | In diretta |
+| Guardar | Salvar | Save | Salva |
+| Mostrar | Mostrar | Show | Mostra |
+| Quitar | Remover | Remove | Togli |
+| ➕ Agregar | ➕ Adicionar | ➕ Add | ➕ Aggiungi |
+| Permitir | Permitir | Allow | Consenti |
+| Salida para OBS o vMix | Saída para OBS ou vMix | Output for OBS or vMix | Uscita per OBS o vMix |
+| Importar paquete de Biblias | Importar pacote de Bíblias | Import Bible package | Importa pacchetto di Bibbie |
+| Cómo preparar una Biblia para importar… | Como preparar uma Bíblia para importar… | How to prepare a Bible for importing… | Come preparare una Bibbia per l'importazione… |
+| Bajar más fondos… | Baixar mais fundos… | Download more backgrounds | Scarica altri sfondi |
+| primer plano | primeiro plano | foreground | primo piano |
+| Mover a la pestaña… | Mover para a aba… | Move to tab… | Sposta nella scheda… |
+| Hacer una copia liviana | Fazer uma cópia leve | Make a light copy | Fai una copia leggera |
+| Descargar para uso local | Baixar para uso local | Download for local use | Scarica per uso locale |
+| 🔒 Orden trabado | 🔒 Ordem travada | 🔒 Order locked | 🔒 Ordine bloccato |
+| Volver al tema principal | Voltar ao tema principal | Back to the main theme | Torna al tema principale |
+| Editar canción (diseño) | Editar música (design) | Edit song (design) | Modifica canto (design) |
+| Elegir carpeta… | Escolher pasta… | Choose folder… | Scegli cartella… |
+| Buscar archivos que faltan… | Procurar arquivos que faltam… | Find missing files… | Cerca file mancanti… |
+| Adjuntar el resumen de uso | Anexar o resumo de uso | Attach the usage summary | Allega il riepilogo d'uso |
+| Conservar siempre en este dispositivo (OneDrive) | Sempre manter neste dispositivo | Always keep on this device | Mantieni sempre su questo dispositivo |

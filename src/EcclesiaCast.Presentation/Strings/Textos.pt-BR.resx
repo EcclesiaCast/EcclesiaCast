@@ -44,7 +44,7 @@
     <value>«{0}» já estava em «{1}».</value>
   </data>
   <data name="Medios.YouTube.SinBajarSinReproducir" xml:space="preserve">
-    <value>Foram baixados {0} de {1}. Os que não foram ficaram em «{2}»: podem ser baixados depois com clique direito → «Descargar para uso local».</value>
+    <value>Foram baixados {0} de {1}. Os que não foram ficaram em «{2}»: podem ser baixados depois com clique direito → «Baixar para uso local».</value>
   </data>
   <data name="Musica.YouTube.Titulo" xml:space="preserve">
     <value>BUSCAR NO YOUTUBE (SÓ O ÁUDIO)</value>
@@ -576,7 +576,7 @@ Se você os tem em outra pasta ou em um pendrive, escolha-a e o EcclesiaCast os 
     <value>Não apareceram</value>
   </data>
   <data name="Copias.Faltan.Encontre" xml:space="preserve">
-    <value>Encontrei {0} arquivo(s) e a biblioteca já os usa a partir de lá. Ainda faltam {1}: você pode procurar em outra pasta por Archivo → Procurar arquivos que faltam…</value>
+    <value>Encontrei {0} arquivo(s) e a biblioteca já os usa a partir de lá. Ainda faltam {1}: você pode procurar em outra pasta por Arquivo → Procurar arquivos que faltam…</value>
   </data>
   <data name="Copias.Faltan.Listo" xml:space="preserve">
     <value>Pronto</value>
@@ -1616,7 +1616,7 @@ A biblioteca atual fica guardada à parte, por precaução, e o EcclesiaCast vai
     <value>📡 Sai na transmissão (OBS ou vMix)</value>
   </data>
   <data name="Medios.Configurar.TransmisionAyuda" xml:space="preserve">
-    <value>As imagens e vídeos da aba também saem no OBS e no vMix quando estão sozinhos na tela. Sem marcar, aparecem só no projetor. É a mesma caixa «📡 na transmissão» acima de Medios.</value>
+    <value>As imagens e vídeos da aba também saem no OBS e no vMix quando estão sozinhos na tela. Sem marcar, aparecem só no projetor. É a mesma caixa «📡 na transmissão» acima de Mídia.</value>
   </data>
   <data name="Temas.Degrade" xml:space="preserve">
     <value>Degradê para uma segunda cor</value>
@@ -1760,7 +1760,7 @@ A biblioteca atual fica guardada à parte, por precaução, e o EcclesiaCast vai
     <value>Brilho de todas as mídias da aba</value>
   </data>
   <data name="Medios.Regla.BrilloAyuda" xml:space="preserve">
-    <value>Abaixo de 0 escurece e acima de 0 clareia, para a letra se destacar (por exemplo −30 para os fundos). 0 = como são. Também se muda ao vivo com «Brilho», embaixo de Medios.</value>
+    <value>Abaixo de 0 escurece e acima de 0 clareia, para a letra se destacar (por exemplo −30 para os fundos). 0 = como são. Também se muda ao vivo com «Brilho», embaixo de Mídia.</value>
   </data>
   <data name="Medios.Regla.Carrusel" xml:space="preserve">
     <value>▶  Carrossel: passar as mídias sozinhas</value>
@@ -2102,7 +2102,7 @@ A biblioteca atual fica guardada à parte, por precaução, e o EcclesiaCast vai
     <value>Projetar PowerPoint</value>
   </data>
   <data name="Falta.PowerPoint.Detalle" xml:space="preserve">
-    <value>Não se projetam arquivos .pptx: para mostrar uma apresentação, exporte para PDF (Arquivo → Exportar → PDF) e carregue o PDF. As músicas sim podem ser trazidas de .pptx (Canciones → Importar músicas do PowerPoint…); as do formato antigo (.ppt) precisam ser salvas como .pptx.</value>
+    <value>Não se projetam arquivos .pptx: para mostrar uma apresentação, exporte para PDF (Arquivo → Exportar → PDF) e carregue o PDF. As músicas sim podem ser trazidas de .pptx (Músicas → Importar músicas do PowerPoint…); as do formato antigo (.ppt) precisam ser salvas como .pptx.</value>
   </data>
   <data name="Falta.Web.Titulo" xml:space="preserve">
     <value>Páginas web</value>
@@ -2333,7 +2333,7 @@ A biblioteca atual fica guardada à parte, por precaução, e o EcclesiaCast vai
     <value>Diminuir a barra de cima</value>
   </data>
   <data name="Menu.Ver.BarraArribaAyuda" xml:space="preserve">
-    <value>Black, Clear, Logo, Temas, Escenario, a saída e «Poner en vivo» ficam menores, em uma barra fininha. Dá para clicar em tudo do mesmo jeito.</value>
+    <value>Black, Clear, Logo, Temas, Palco, a saída e «Colocar ao vivo» ficam menores, em uma barra fininha. Dá para clicar em tudo do mesmo jeito.</value>
   </data>
   <data name="Salida.Divisor.Cajas" xml:space="preserve">
     <value>Arraste para mudar a altura dos quadros</value>
@@ -3684,7 +3684,7 @@ Clique em ⟳ para abri-lo de novo.</value>
     <value>«{0}» vai colocar o fundo «{1}» sempre que você a projetar.</value>
   </data>
   <data name="FondoDiapositiva.NoHayEnPantalla" xml:space="preserve">
-    <value>Não há uma imagem ou um vídeo de fundo na tela. Coloque um de Medios e clique aqui de novo.</value>
+    <value>Não há uma imagem ou um vídeo de fundo na tela. Coloque um de Mídia e clique aqui de novo.</value>
   </data>
   <data name="FondoDiapositiva.Quitado" xml:space="preserve">
     <value>«{0}» não tem mais um fundo próprio: usa o da música.</value>
@@ -3786,7 +3786,7 @@ Clique em ⟳ para abri-lo de novo.</value>
     <value>{0} mede {1}×{2}. A imagem vai em {3}×{4} ({5}), {6}; o resto fica preto.</value>
   </data>
   <data name="Area.PrendeElEscenario" xml:space="preserve">
-    <value>Ligue primeiro a tela do palco (▾ Escenario) para ver o padrão ali.</value>
+    <value>Ligue primeiro a tela do palco (▾ Palco) para ver o padrão ali.</value>
   </data>
   <data name="Area.PatronEnElEscenario" xml:space="preserve">
     <value>Padrão de teste na tela do palco.</value>
