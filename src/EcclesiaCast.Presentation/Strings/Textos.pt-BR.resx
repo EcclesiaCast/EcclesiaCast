@@ -8755,4 +8755,136 @@ Clique: usar só esta · Ctrl+clique: adicioná-la como segunda versão</value>
   <data name="DisenoCancion.Ventana.RestablecerAyuda" xml:space="preserve">
     <value>Este slide volta a seguir o tema</value>
   </data>
+  <data name="Placas.Disenador.Estilos" xml:space="preserve">
+    <value>ESTILOS</value>
+  </data>
+  <data name="Placas.Disenador.NuevoAyuda" xml:space="preserve">
+    <value>Um estilo novo, começando pelo clássico</value>
+  </data>
+  <data name="Placas.Disenador.Nuevo" xml:space="preserve">
+    <value> Novo estilo</value>
+  </data>
+  <data name="Placas.Disenador.DuplicarAyuda" xml:space="preserve">
+    <value>Uma cópia do estilo escolhido, para testar mudanças sem mexer nele</value>
+  </data>
+  <data name="Placas.Disenador.Duplicar" xml:space="preserve">
+    <value> Duplicar</value>
+  </data>
+  <data name="Placas.Disenador.BorrarAyuda" xml:space="preserve">
+    <value>Exclui o estilo escolhido. As tarjas que o usavam passam para o primeiro da lista.</value>
+  </data>
+  <data name="Placas.Disenador.VolverAyuda" xml:space="preserve">
+    <value>Volta a adicionar os estilos que vêm com o programa (Clássica, Moderna, Noticiário…) que foram excluídos</value>
+  </data>
+  <data name="Placas.Disenador.Volver" xml:space="preserve">
+    <value> Voltar aos estilos prontos</value>
+  </data>
+  <data name="Placas.Disenador.VerEntrada" xml:space="preserve">
+    <value> Ver como entra</value>
+  </data>
+  <data name="Placas.Disenador.VerSalida" xml:space="preserve">
+    <value> Ver como sai</value>
+  </data>
+  <data name="Placas.Disenador.VistaAyuda" xml:space="preserve">
+    <value>Assim a tarja aparece sobre a tela. As mudanças aparecem na hora; «Salvar» as deixa para todas as tarjas que usam este estilo.</value>
+  </data>
+  <data name="Placas.Disenador.NombreEstilo" xml:space="preserve">
+    <value>NOME DO ESTILO</value>
+  </data>
+  <data name="Placas.Disenador.Recuadro" xml:space="preserve">
+    <value>QUADRO</value>
+  </data>
+  <data name="Placas.Disenador.ColorRecuadro" xml:space="preserve">
+    <value>Cor do quadro</value>
+  </data>
+  <data name="Placas.Disenador.SinRecuadroAyuda" xml:space="preserve">
+    <value>0: sem quadro (só as letras)</value>
+  </data>
+  <data name="Placas.Disenador.AnchoAyuda" xml:space="preserve">
+    <value>0: a largura que as palavras pedirem</value>
+  </data>
+  <data name="Placas.Disenador.AltoAyuda" xml:space="preserve">
+    <value>0: a altura que as palavras pedirem</value>
+  </data>
+  <data name="Placas.Disenador.TamanoAuto" xml:space="preserve">
+    <value>0 na largura ou na altura: se ajusta às palavras.</value>
+  </data>
+  <data name="Placas.Disenador.FranjaDonde" xml:space="preserve">
+    <value>Onde</value>
+  </data>
+  <data name="Placas.Disenador.ALaIzquierda" xml:space="preserve">
+    <value>À esquerda</value>
+  </data>
+  <data name="Placas.Disenador.Abajo" xml:space="preserve">
+    <value>Embaixo</value>
+  </data>
+  <data name="Placas.Disenador.Arriba" xml:space="preserve">
+    <value>Em cima</value>
+  </data>
+  <data name="Placas.Disenador.SinFranja" xml:space="preserve">
+    <value>Sem faixa</value>
+  </data>
+  <data name="Placas.Disenador.SobreBloque" xml:space="preserve">
+    <value>O nome sobre um bloco desta cor</value>
+  </data>
+  <data name="Placas.Disenador.Letras" xml:space="preserve">
+    <value>LETRAS</value>
+  </data>
+  <data name="Placas.Disenador.Nombre" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Placas.Disenador.TamanoNombre" xml:space="preserve">
+    <value>Tamanho do nome</value>
+  </data>
+  <data name="Placas.Disenador.ColorNombre" xml:space="preserve">
+    <value>Cor do nome</value>
+  </data>
+  <data name="Placas.Disenador.Cargo" xml:space="preserve">
+    <value>Cargo</value>
+  </data>
+  <data name="Placas.Disenador.TamanoCargo" xml:space="preserve">
+    <value>Tamanho do cargo</value>
+  </data>
+  <data name="Placas.Disenador.ColorCargo" xml:space="preserve">
+    <value>Cor do cargo</value>
+  </data>
+  <data name="Placas.Disenador.NombreNegrita" xml:space="preserve">
+    <value>Nome em negrito</value>
+  </data>
+  <data name="Placas.Disenador.Mayusculas" xml:space="preserve">
+    <value>Tudo em maiúsculas</value>
+  </data>
+  <data name="Placas.Disenador.SombraAyuda" xml:space="preserve">
+    <value>Uma sombra suave atrás das letras, para um estilo sem quadro</value>
+  </data>
+  <data name="Placas.Disenador.Lugar" xml:space="preserve">
+    <value>LUGAR</value>
+  </data>
+  <data name="Placas.Disenador.Posicion" xml:space="preserve">
+    <value>Posição</value>
+  </data>
+  <data name="Placas.Disenador.DesdeAbajo" xml:space="preserve">
+    <value>De baixo</value>
+  </data>
+  <data name="Placas.Disenador.DelCostado" xml:space="preserve">
+    <value>Da lateral</value>
+  </data>
+  <data name="Placas.Disenador.Movimiento" xml:space="preserve">
+    <value>MOVIMENTO</value>
+  </data>
+  <data name="Placas.Disenador.Milesimas" xml:space="preserve">
+    <value>milésimos</value>
+  </data>
+  <data name="Placas.Disenador.EntradaAyuda" xml:space="preserve">
+    <value>Quanto tempo leva para entrar, em milésimos de segundo</value>
+  </data>
+  <data name="Placas.Disenador.SalidaAyuda" xml:space="preserve">
+    <value>Quanto tempo leva para sair, em milésimos de segundo</value>
+  </data>
+  <data name="Placas.Disenador.MilesimasAyuda" xml:space="preserve">
+    <value>400 milésimos é quase meio segundo; 0, sem movimento.</value>
+  </data>
+  <data name="DisenoCancion.Ventana.FormatoDe" xml:space="preserve">
+    <value>FORMATO — {0}</value>
+  </data>
 </root>

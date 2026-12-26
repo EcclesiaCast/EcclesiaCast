@@ -10955,4 +10955,180 @@ Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
     <value>Esta diapositiva vuelve a seguir el tema</value>
     <comment>Diseñador de la canción.</comment>
   </data>
+  <data name="Placas.Disenador.Estilos" xml:space="preserve">
+    <value>ESTILOS</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.NuevoAyuda" xml:space="preserve">
+    <value>Un estilo nuevo, empezando por el clásico</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Nuevo" xml:space="preserve">
+    <value> Nuevo estilo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.DuplicarAyuda" xml:space="preserve">
+    <value>Una copia del estilo elegido, para probar cambios sin tocarlo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Duplicar" xml:space="preserve">
+    <value> Duplicar</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.BorrarAyuda" xml:space="preserve">
+    <value>Borra el estilo elegido. Las placas que lo usaban pasan al primero de la lista.</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.VolverAyuda" xml:space="preserve">
+    <value>Vuelve a sumar los estilos que trae el programa (Clásica, Moderna, Noticias…) que se hayan borrado</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Volver" xml:space="preserve">
+    <value> Volver a los estilos listos</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.VerEntrada" xml:space="preserve">
+    <value> Ver cómo entra</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.VerSalida" xml:space="preserve">
+    <value> Ver cómo sale</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.VistaAyuda" xml:space="preserve">
+    <value>Así se ve la placa sobre la pantalla. Los cambios se ven al instante; «Guardar» los deja para todas las placas que usan este estilo.</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.NombreEstilo" xml:space="preserve">
+    <value>NOMBRE DEL ESTILO</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Recuadro" xml:space="preserve">
+    <value>RECUADRO</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.ColorRecuadro" xml:space="preserve">
+    <value>Color del recuadro</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.SinRecuadroAyuda" xml:space="preserve">
+    <value>0: sin recuadro (sólo las letras)</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.AnchoAyuda" xml:space="preserve">
+    <value>0: el ancho que pidan las palabras</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.AltoAyuda" xml:space="preserve">
+    <value>0: el alto que pidan las palabras</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.TamanoAuto" xml:space="preserve">
+    <value>0 en el ancho o el alto: se acomoda a las palabras.</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.FranjaDonde" xml:space="preserve">
+    <value>Dónde</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.ALaIzquierda" xml:space="preserve">
+    <value>A la izquierda</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Abajo" xml:space="preserve">
+    <value>Abajo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Arriba" xml:space="preserve">
+    <value>Arriba</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.SinFranja" xml:space="preserve">
+    <value>Sin franja</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.SobreBloque" xml:space="preserve">
+    <value>El nombre sobre un bloque de este color</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Letras" xml:space="preserve">
+    <value>LETRAS</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Nombre" xml:space="preserve">
+    <value>Nombre</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.TamanoNombre" xml:space="preserve">
+    <value>Tamaño del nombre</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.ColorNombre" xml:space="preserve">
+    <value>Color del nombre</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Cargo" xml:space="preserve">
+    <value>Cargo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.TamanoCargo" xml:space="preserve">
+    <value>Tamaño del cargo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.ColorCargo" xml:space="preserve">
+    <value>Color del cargo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.NombreNegrita" xml:space="preserve">
+    <value>Nombre en negrita</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Mayusculas" xml:space="preserve">
+    <value>Todo en mayúsculas</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.SombraAyuda" xml:space="preserve">
+    <value>Una sombra suave detrás de las letras, para un estilo sin recuadro</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Lugar" xml:space="preserve">
+    <value>LUGAR</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Posicion" xml:space="preserve">
+    <value>Posición</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.DesdeAbajo" xml:space="preserve">
+    <value>Desde abajo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.DelCostado" xml:space="preserve">
+    <value>Del costado</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Movimiento" xml:space="preserve">
+    <value>MOVIMIENTO</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.Milesimas" xml:space="preserve">
+    <value>milésimas</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.EntradaAyuda" xml:space="preserve">
+    <value>Cuánto tarda en entrar, en milésimas de segundo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.SalidaAyuda" xml:space="preserve">
+    <value>Cuánto tarda en irse, en milésimas de segundo</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.MilesimasAyuda" xml:space="preserve">
+    <value>400 milésimas es casi medio segundo; 0, sin movimiento.</value>
+    <comment>Diseñador de estilos de placa de nombre.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.FormatoDe" xml:space="preserve">
+    <value>FORMATO — {0}</value>
+    <comment>Título del panel de formato. {0}: nombre de la diapositiva.</comment>
+  </data>
 </root>

@@ -8755,4 +8755,136 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
   <data name="DisenoCancion.Ventana.RestablecerAyuda" xml:space="preserve">
     <value>Questa diapositiva torna a seguire il tema</value>
   </data>
+  <data name="Placas.Disenador.Estilos" xml:space="preserve">
+    <value>STILI</value>
+  </data>
+  <data name="Placas.Disenador.NuevoAyuda" xml:space="preserve">
+    <value>Un nuovo stile, partendo da quello classico</value>
+  </data>
+  <data name="Placas.Disenador.Nuevo" xml:space="preserve">
+    <value> Nuovo stile</value>
+  </data>
+  <data name="Placas.Disenador.DuplicarAyuda" xml:space="preserve">
+    <value>Una copia dello stile scelto, per provare modifiche senza toccarlo</value>
+  </data>
+  <data name="Placas.Disenador.Duplicar" xml:space="preserve">
+    <value> Duplica</value>
+  </data>
+  <data name="Placas.Disenador.BorrarAyuda" xml:space="preserve">
+    <value>Elimina lo stile scelto. Le targhette che lo usavano passano al primo dell'elenco.</value>
+  </data>
+  <data name="Placas.Disenador.VolverAyuda" xml:space="preserve">
+    <value>Riaggiunge gli stili inclusi nel programma (Classico, Moderno, Notizie…) che sono stati eliminati</value>
+  </data>
+  <data name="Placas.Disenador.Volver" xml:space="preserve">
+    <value> Ripristina gli stili pronti</value>
+  </data>
+  <data name="Placas.Disenador.VerEntrada" xml:space="preserve">
+    <value> Vedi l'entrata</value>
+  </data>
+  <data name="Placas.Disenador.VerSalida" xml:space="preserve">
+    <value> Vedi l'uscita</value>
+  </data>
+  <data name="Placas.Disenador.VistaAyuda" xml:space="preserve">
+    <value>Così appare la targhetta sullo schermo. Le modifiche si vedono subito; «Salva» le lascia a tutte le targhette che usano questo stile.</value>
+  </data>
+  <data name="Placas.Disenador.NombreEstilo" xml:space="preserve">
+    <value>NOME DELLO STILE</value>
+  </data>
+  <data name="Placas.Disenador.Recuadro" xml:space="preserve">
+    <value>RIQUADRO</value>
+  </data>
+  <data name="Placas.Disenador.ColorRecuadro" xml:space="preserve">
+    <value>Colore del riquadro</value>
+  </data>
+  <data name="Placas.Disenador.SinRecuadroAyuda" xml:space="preserve">
+    <value>0: senza riquadro (solo il testo)</value>
+  </data>
+  <data name="Placas.Disenador.AnchoAyuda" xml:space="preserve">
+    <value>0: la larghezza richiesta dalle parole</value>
+  </data>
+  <data name="Placas.Disenador.AltoAyuda" xml:space="preserve">
+    <value>0: l'altezza richiesta dalle parole</value>
+  </data>
+  <data name="Placas.Disenador.TamanoAuto" xml:space="preserve">
+    <value>0 in larghezza o altezza: si adatta alle parole.</value>
+  </data>
+  <data name="Placas.Disenador.FranjaDonde" xml:space="preserve">
+    <value>Dove</value>
+  </data>
+  <data name="Placas.Disenador.ALaIzquierda" xml:space="preserve">
+    <value>A sinistra</value>
+  </data>
+  <data name="Placas.Disenador.Abajo" xml:space="preserve">
+    <value>Sotto</value>
+  </data>
+  <data name="Placas.Disenador.Arriba" xml:space="preserve">
+    <value>Sopra</value>
+  </data>
+  <data name="Placas.Disenador.SinFranja" xml:space="preserve">
+    <value>Senza fascia</value>
+  </data>
+  <data name="Placas.Disenador.SobreBloque" xml:space="preserve">
+    <value>Il nome su un blocco di questo colore</value>
+  </data>
+  <data name="Placas.Disenador.Letras" xml:space="preserve">
+    <value>TESTO</value>
+  </data>
+  <data name="Placas.Disenador.Nombre" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Placas.Disenador.TamanoNombre" xml:space="preserve">
+    <value>Dimensione del nome</value>
+  </data>
+  <data name="Placas.Disenador.ColorNombre" xml:space="preserve">
+    <value>Colore del nome</value>
+  </data>
+  <data name="Placas.Disenador.Cargo" xml:space="preserve">
+    <value>Ruolo</value>
+  </data>
+  <data name="Placas.Disenador.TamanoCargo" xml:space="preserve">
+    <value>Dimensione del ruolo</value>
+  </data>
+  <data name="Placas.Disenador.ColorCargo" xml:space="preserve">
+    <value>Colore del ruolo</value>
+  </data>
+  <data name="Placas.Disenador.NombreNegrita" xml:space="preserve">
+    <value>Nome in grassetto</value>
+  </data>
+  <data name="Placas.Disenador.Mayusculas" xml:space="preserve">
+    <value>Tutto maiuscolo</value>
+  </data>
+  <data name="Placas.Disenador.SombraAyuda" xml:space="preserve">
+    <value>Un'ombra leggera dietro il testo, per uno stile senza riquadro</value>
+  </data>
+  <data name="Placas.Disenador.Lugar" xml:space="preserve">
+    <value>POSIZIONE</value>
+  </data>
+  <data name="Placas.Disenador.Posicion" xml:space="preserve">
+    <value>Posizione</value>
+  </data>
+  <data name="Placas.Disenador.DesdeAbajo" xml:space="preserve">
+    <value>Dal basso</value>
+  </data>
+  <data name="Placas.Disenador.DelCostado" xml:space="preserve">
+    <value>Dal lato</value>
+  </data>
+  <data name="Placas.Disenador.Movimiento" xml:space="preserve">
+    <value>MOVIMENTO</value>
+  </data>
+  <data name="Placas.Disenador.Milesimas" xml:space="preserve">
+    <value>millesimi</value>
+  </data>
+  <data name="Placas.Disenador.EntradaAyuda" xml:space="preserve">
+    <value>Quanto impiega a entrare, in millesimi di secondo</value>
+  </data>
+  <data name="Placas.Disenador.SalidaAyuda" xml:space="preserve">
+    <value>Quanto impiega a uscire, in millesimi di secondo</value>
+  </data>
+  <data name="Placas.Disenador.MilesimasAyuda" xml:space="preserve">
+    <value>400 millesimi è quasi mezzo secondo; 0, senza movimento.</value>
+  </data>
+  <data name="DisenoCancion.Ventana.FormatoDe" xml:space="preserve">
+    <value>FORMATO — {0}</value>
+  </data>
 </root>
