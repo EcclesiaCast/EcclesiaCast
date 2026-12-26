@@ -9177,4 +9177,140 @@ Mientras tanto, en la pantalla quedó negro.</value>
     <value>{0}×{1}, {2:0} cuadros por segundo</value>
     <comment>Video pesado que se puede copiar más liviano.</comment>
   </data>
+  <data name="Canciones.Editor.Titulo" xml:space="preserve">
+    <value>Canción</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CampoTitulo" xml:space="preserve">
+    <value>Título *</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CampoArtista" xml:space="preserve">
+    <value>Artista</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CampoCopyright" xml:space="preserve">
+    <value>Copyright / CCLI</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CampoTema" xml:space="preserve">
+    <value>Tema de proyección</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.TemaAyuda" xml:space="preserve">
+    <value>'(Tema principal)' sigue al tema principal de las canciones. Para retocar el tema de esta canción: clic derecho en la canción → Tema de esta canción…</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CampoLetra" xml:space="preserve">
+    <value>Letra *</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.MarcarComo" xml:space="preserve">
+    <value>Marcar como:</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.Coro" xml:space="preserve">
+    <value>Coro</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CoroAyuda" xml:space="preserve">
+    <value>Pone [Coro] arriba del párrafo donde está el cursor</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.Estrofa" xml:space="preserve">
+    <value>Estrofa</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.EstrofaAyuda" xml:space="preserve">
+    <value>Pone [Estrofa 1], [Estrofa 2]… arriba del párrafo donde está el cursor: se numera sola</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.Puente" xml:space="preserve">
+    <value>Puente</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.PuenteAyuda" xml:space="preserve">
+    <value>Pone [Puente] arriba del párrafo donde está el cursor</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.Final" xml:space="preserve">
+    <value>Final</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.FinalAyuda" xml:space="preserve">
+    <value>Pone [Final] arriba del párrafo donde está el cursor</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.Guardar" xml:space="preserve">
+    <value>Guardar</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Importar.Buscando" xml:space="preserve">
+    <value>Buscando…</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.Holyrics.AbrirAyuda" xml:space="preserve">
+    <value>Elegí los archivos .json o .txt que guardaste desde Holyrics</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.Holyrics.Panel" xml:space="preserve">
+    <value>Los archivos .json o .txt que guardaste desde Holyrics.</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.Todas" xml:space="preserve">
+    <value>Todas</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.TodasAyuda" xml:space="preserve">
+    <value>Marcar todas</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.Ninguna" xml:space="preserve">
+    <value>Ninguna</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.YaEsta" xml:space="preserve">
+    <value>Si una canción ya está en la biblioteca (mismo título), el programa pregunta qué hacer: reemplazarla, guardar las dos o descartar la nueva.</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.ElegirCarpeta" xml:space="preserve">
+    <value>Elegir carpeta…</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.Boton" xml:space="preserve">
+    <value>Importar</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Web.Titulo" xml:space="preserve">
+    <value>Buscar canciones en internet</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.Buscar" xml:space="preserve">
+    <value>Buscar</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.YaImportadaAyuda" xml:space="preserve">
+    <value>Ya la importaste</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.CampoTitulo" xml:space="preserve">
+    <value>Título</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.CampoArtista" xml:space="preserve">
+    <value>Artista</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.VerEnLaWeb" xml:space="preserve">
+    <value>Ver en la web</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.LetraAyuda" xml:space="preserve">
+    <value>Letra · cada párrafo es una diapositiva. Revisala antes de importar: podés corregirla acá mismo.</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.Importar" xml:space="preserve">
+    <value>Importar a la biblioteca</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
 </root>

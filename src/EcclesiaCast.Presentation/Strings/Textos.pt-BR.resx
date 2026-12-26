@@ -7420,4 +7420,106 @@ Enquanto isso, a tela ficou preta.</value>
   <data name="Medios.Liviana.Video" xml:space="preserve">
     <value>{0}×{1}, {2:0} quadros por segundo</value>
   </data>
+  <data name="Canciones.Editor.Titulo" xml:space="preserve">
+    <value>Música</value>
+  </data>
+  <data name="Canciones.Editor.CampoTitulo" xml:space="preserve">
+    <value>Título *</value>
+  </data>
+  <data name="Canciones.Editor.CampoArtista" xml:space="preserve">
+    <value>Artista</value>
+  </data>
+  <data name="Canciones.Editor.CampoCopyright" xml:space="preserve">
+    <value>Copyright / CCLI</value>
+  </data>
+  <data name="Canciones.Editor.CampoTema" xml:space="preserve">
+    <value>Tema de projeção</value>
+  </data>
+  <data name="Canciones.Editor.TemaAyuda" xml:space="preserve">
+    <value>'(Tema principal)' segue o tema principal das músicas. Para ajustar o tema desta música: clique direito na música → Tema desta música…</value>
+  </data>
+  <data name="Canciones.Editor.CampoLetra" xml:space="preserve">
+    <value>Letra *</value>
+  </data>
+  <data name="Canciones.Editor.MarcarComo" xml:space="preserve">
+    <value>Marcar como:</value>
+  </data>
+  <data name="Canciones.Editor.Coro" xml:space="preserve">
+    <value>Coro</value>
+  </data>
+  <data name="Canciones.Editor.CoroAyuda" xml:space="preserve">
+    <value>Coloca [Coro] acima do parágrafo onde está o cursor</value>
+  </data>
+  <data name="Canciones.Editor.Estrofa" xml:space="preserve">
+    <value>Estrofe</value>
+  </data>
+  <data name="Canciones.Editor.EstrofaAyuda" xml:space="preserve">
+    <value>Coloca [Estrofa 1], [Estrofa 2]… acima do parágrafo onde está o cursor: a numeração é automática</value>
+  </data>
+  <data name="Canciones.Editor.Puente" xml:space="preserve">
+    <value>Ponte</value>
+  </data>
+  <data name="Canciones.Editor.PuenteAyuda" xml:space="preserve">
+    <value>Coloca [Puente] acima do parágrafo onde está o cursor</value>
+  </data>
+  <data name="Canciones.Editor.Final" xml:space="preserve">
+    <value>Final</value>
+  </data>
+  <data name="Canciones.Editor.FinalAyuda" xml:space="preserve">
+    <value>Coloca [Final] acima do parágrafo onde está o cursor</value>
+  </data>
+  <data name="Canciones.Editor.Guardar" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="Canciones.Importar.Buscando" xml:space="preserve">
+    <value>Procurando…</value>
+  </data>
+  <data name="Canciones.Importar.Holyrics.AbrirAyuda" xml:space="preserve">
+    <value>Escolha os arquivos .json ou .txt que você salvou no Holyrics</value>
+  </data>
+  <data name="Canciones.Importar.Holyrics.Panel" xml:space="preserve">
+    <value>Os arquivos .json ou .txt que você salvou no Holyrics.</value>
+  </data>
+  <data name="Canciones.Importar.Todas" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="Canciones.Importar.TodasAyuda" xml:space="preserve">
+    <value>Marcar todas</value>
+  </data>
+  <data name="Canciones.Importar.Ninguna" xml:space="preserve">
+    <value>Nenhuma</value>
+  </data>
+  <data name="Canciones.Importar.YaEsta" xml:space="preserve">
+    <value>Se uma música já está na biblioteca (mesmo título), o programa pergunta o que fazer: substituí-la, salvar as duas ou descartar a nova.</value>
+  </data>
+  <data name="Canciones.Importar.ElegirCarpeta" xml:space="preserve">
+    <value>Escolher pasta…</value>
+  </data>
+  <data name="Canciones.Importar.Boton" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="Canciones.Web.Titulo" xml:space="preserve">
+    <value>Procurar músicas na internet</value>
+  </data>
+  <data name="Canciones.Web.Buscar" xml:space="preserve">
+    <value>Procurar</value>
+  </data>
+  <data name="Canciones.Web.YaImportadaAyuda" xml:space="preserve">
+    <value>Você já a importou</value>
+  </data>
+  <data name="Canciones.Web.CampoTitulo" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Canciones.Web.CampoArtista" xml:space="preserve">
+    <value>Artista</value>
+  </data>
+  <data name="Canciones.Web.VerEnLaWeb" xml:space="preserve">
+    <value>Ver na web</value>
+  </data>
+  <data name="Canciones.Web.LetraAyuda" xml:space="preserve">
+    <value>Letra · cada parágrafo é um slide. Confira antes de importar: você pode corrigir aqui mesmo.</value>
+  </data>
+  <data name="Canciones.Web.Importar" xml:space="preserve">
+    <value>Importar para a biblioteca</value>
+  </data>
 </root>
