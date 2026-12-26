@@ -10436,4 +10436,355 @@ Dettaglio: {0}</value>
   <data name="Biblia.Grupo.Apocalipsis" xml:space="preserve">
     <value>Apocalisse</value>
   </data>
+  <data name="Fabrica.Theme.Clasico" xml:space="preserve">
+    <value>Classico</value>
+  </data>
+  <data name="Fabrica.Theme.Clasico.Descripcion" xml:space="preserve">
+    <value>Lettere bianche e spesse su una sfumatura blu notte, con ombra</value>
+  </data>
+  <data name="Fabrica.Theme.Aurora" xml:space="preserve">
+    <value>Aurora</value>
+  </data>
+  <data name="Fabrica.Theme.Aurora.Descripcion" xml:space="preserve">
+    <value>Lettere bianche su una sfumatura dal blu al viola, centrate</value>
+  </data>
+  <data name="Fabrica.Theme.Claro" xml:space="preserve">
+    <value>Chiaro</value>
+  </data>
+  <data name="Fabrica.Theme.Claro.Descripcion" xml:space="preserve">
+    <value>Lettere scure su carta calda, per sale illuminate</value>
+  </data>
+  <data name="Fabrica.Theme.SobreVideo" xml:space="preserve">
+    <value>Sopra il video</value>
+  </data>
+  <data name="Fabrica.Theme.SobreVideo.Descripcion" xml:space="preserve">
+    <value>Senza sfondo e con lettere contornate, per mettere dietro un video o una foto</value>
+  </data>
+  <data name="Fabrica.Theme.TercioInferior" xml:space="preserve">
+    <value>Terzo inferiore</value>
+  </data>
+  <data name="Fabrica.Theme.TercioInferior.Descripcion" xml:space="preserve">
+    <value>Solo una fascia in basso, per lasciare libero il resto dell’immagine</value>
+  </data>
+  <data name="Fabrica.Theme.TercioSuperior" xml:space="preserve">
+    <value>Terzo superiore</value>
+  </data>
+  <data name="Fabrica.Theme.TercioSuperior.Descripcion" xml:space="preserve">
+    <value>Solo una fascia in alto, per lasciare libera la parte bassa dell’immagine</value>
+  </data>
+  <data name="Fabrica.Theme.Elegante" xml:space="preserve">
+    <value>Elegante</value>
+  </data>
+  <data name="Fabrica.Theme.Elegante.Descripcion" xml:space="preserve">
+    <value>Un carattere con grazie chiaro e sottile su una sfumatura quasi nera con un tocco prugna</value>
+  </data>
+  <data name="Fabrica.Theme.AltoContraste" xml:space="preserve">
+    <value>Alto contrasto</value>
+  </data>
+  <data name="Fabrica.Theme.AltoContraste.Descripcion" xml:space="preserve">
+    <value>Lettere gialle su nero: si leggono dal fondo della sala</value>
+  </data>
+  <data name="Fabrica.Theme.ALaIzquierda" xml:space="preserve">
+    <value>A sinistra</value>
+  </data>
+  <data name="Fabrica.Theme.ALaIzquierda.Descripcion" xml:space="preserve">
+    <value>Testo a sinistra e in alto, su una sfumatura blu petrolio</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasNegras" xml:space="preserve">
+    <value>Fasce nere</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasNegras.Descripcion" xml:space="preserve">
+    <value>Ogni riga su una fascia nera, come un sottotitolo: si legge sopra qualsiasi video o foto</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasBlancas" xml:space="preserve">
+    <value>Fasce bianche</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasBlancas.Descripcion" xml:space="preserve">
+    <value>Lettere nere su una fascia bianca per riga, sopra il video o la foto</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaNegraDeBordeABorde" xml:space="preserve">
+    <value>Fascia nera da bordo a bordo</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaNegraDeBordeABorde.Descripcion" xml:space="preserve">
+    <value>Ogni riga su una fascia nera che attraversa tutto lo schermo</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaBlancaDeBordeABorde" xml:space="preserve">
+    <value>Fascia bianca da bordo a bordo</value>
+  </data>
+  <data name="Fabrica.Theme.FranjaBlancaDeBordeABorde.Descripcion" xml:space="preserve">
+    <value>Lettere nere su fasce bianche che attraversano tutto lo schermo</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasAbajo" xml:space="preserve">
+    <value>Fasce in basso</value>
+  </data>
+  <data name="Fabrica.Theme.FranjasAbajo.Descripcion" xml:space="preserve">
+    <value>Fasce nere nel terzo in basso, per lasciar vedere il resto del video</value>
+  </data>
+  <data name="Fabrica.Theme.Moderno" xml:space="preserve">
+    <value>Moderno</value>
+  </data>
+  <data name="Fabrica.Theme.Moderno.Descripcion" xml:space="preserve">
+    <value>Maiuscole dritte e spaziate su una sfumatura blu profondo</value>
+  </data>
+  <data name="Fabrica.Theme.Calido" xml:space="preserve">
+    <value>Caldo</value>
+  </data>
+  <data name="Fabrica.Theme.Calido.Descripcion" xml:space="preserve">
+    <value>Un carattere con grazie color crema su una sfumatura marrone che si accende verso il basso</value>
+  </data>
+  <data name="Fabrica.Theme.Pizarra" xml:space="preserve">
+    <value>Ardesia</value>
+  </data>
+  <data name="Fabrica.Theme.Pizarra.Descripcion" xml:space="preserve">
+    <value>Lettere chiare e tonde su grigio ardesia, senza ombra</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QROfrenda" xml:space="preserve">
+    <value>QR · Offerta</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QROfrenda.Descripcion" xml:space="preserve">
+    <value>Sfumatura verde, titolo con riga dorata e il QR grande a destra</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRBienvenida" xml:space="preserve">
+    <value>QR · Benvenuto</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRBienvenida.Descripcion" xml:space="preserve">
+    <value>Blu con tutto centrato: il titolo in alto e il QR grande in basso</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRAvisoClaro" xml:space="preserve">
+    <value>QR · Avviso chiaro</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRAvisoClaro.Descripcion" xml:space="preserve">
+    <value>Sfondo chiaro, lettere blu notte e il QR a sinistra: per sale illuminate</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRNoche" xml:space="preserve">
+    <value>QR · Notte</value>
+  </data>
+  <data name="Fabrica.SermonDesign.QRNoche.Descripcion" xml:space="preserve">
+    <value>Nero con titolo giallo molto spesso e il QR a destra: quello con più contrasto</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Amanecer" xml:space="preserve">
+    <value>Alba</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Amanecer.Descripcion" xml:space="preserve">
+    <value>Sfumatura dall’indaco al prugna, titoli con grazie e una riga ambra sotto, a sinistra</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Cartel" xml:space="preserve">
+    <value>Manifesto</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Cartel.Descripcion" xml:space="preserve">
+    <value>Lettere strette in maiuscolo, titoli in un blocco giallo, sfondo grafite</value>
+  </data>
+  <data name="Fabrica.SermonDesign.MarProfundo" xml:space="preserve">
+    <value>Mare profondo</value>
+  </data>
+  <data name="Fabrica.SermonDesign.MarProfundo.Descripcion" xml:space="preserve">
+    <value>Sfumatura dal blu marino al verde acqua, centrato, titoli su una fascia traslucida</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Bosque" xml:space="preserve">
+    <value>Bosco</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Bosque.Descripcion" xml:space="preserve">
+    <value>Sfumatura verde bosco, un carattere con grazie chiaro e una barra verde foglia accanto ai titoli</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Vino" xml:space="preserve">
+    <value>Vino</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Vino.Descripcion" xml:space="preserve">
+    <value>Bordeaux che si scurisce verso il basso, carattere con grazie classico, righe dorate, centrato</value>
+  </data>
+  <data name="Fabrica.SermonDesign.AltoContraste" xml:space="preserve">
+    <value>Alto contrasto</value>
+  </data>
+  <data name="Fabrica.SermonDesign.AltoContraste.Descripcion" xml:space="preserve">
+    <value>Bianco su nero con titoli gialli molto spessi: si legge dal fondo della sala</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Atardecer" xml:space="preserve">
+    <value>Tramonto</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Atardecer.Descripcion" xml:space="preserve">
+    <value>Sfumatura dal viola al corallo, tutto a destra, titoli su un riquadro scuro</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pizarra" xml:space="preserve">
+    <value>Ardesia</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pizarra.Descripcion" xml:space="preserve">
+    <value>Grigio ardesia, lettere dritte e spaziate, barra turchese accanto ai titoli</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pergamino" xml:space="preserve">
+    <value>Pergamena</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Pergamino.Descripcion" xml:space="preserve">
+    <value>Carta calda con lettere marroni e una riga color mattone: per sale illuminate</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Luz" xml:space="preserve">
+    <value>Luce</value>
+  </data>
+  <data name="Fabrica.SermonDesign.Luz.Descripcion" xml:space="preserve">
+    <value>Dal bianco al grigio freddo, lettere blu notte e una barra blu: pulito e luminoso</value>
+  </data>
+  <data name="Fabrica.Broadcast.Moderna" xml:space="preserve">
+    <value>Moderna</value>
+  </data>
+  <data name="Fabrica.Broadcast.Moderna.Descripcion" xml:space="preserve">
+    <value>Targa scura con linguetta e linea turchese</value>
+  </data>
+  <data name="Fabrica.Broadcast.Vidrio" xml:space="preserve">
+    <value>Vetro</value>
+  </data>
+  <data name="Fabrica.Broadcast.Vidrio.Descripcion" xml:space="preserve">
+    <value>Targa traslucida che lascia vedere la telecamera</value>
+  </data>
+  <data name="Fabrica.Broadcast.Clasica" xml:space="preserve">
+    <value>Classica</value>
+  </data>
+  <data name="Fabrica.Broadcast.Clasica.Descripcion" xml:space="preserve">
+    <value>Sfumatura scura dal bordo e lettere con grazie</value>
+  </data>
+  <data name="Fabrica.Broadcast.Minimalista" xml:space="preserve">
+    <value>Minimalista</value>
+  </data>
+  <data name="Fabrica.Broadcast.Minimalista.Descripcion" xml:space="preserve">
+    <value>Senza targa, con un alone morbido dietro le parole</value>
+  </data>
+  <data name="Fabrica.Broadcast.Noticiero" xml:space="preserve">
+    <value>Telegiornale</value>
+  </data>
+  <data name="Fabrica.Broadcast.Noticiero.Descripcion" xml:space="preserve">
+    <value>Lettere con ombra e una linea gialla al lato</value>
+  </data>
+  <data name="Fabrica.Broadcast.Elegante" xml:space="preserve">
+    <value>Elegante</value>
+  </data>
+  <data name="Fabrica.Broadcast.Elegante.Descripcion" xml:space="preserve">
+    <value>Una sottile linea dorata sotto le parole</value>
+  </data>
+  <data name="Fabrica.Transition.Agil" xml:space="preserve">
+    <value>Rapida</value>
+  </data>
+  <data name="Fabrica.Transition.Agil.Descripcion" xml:space="preserve">
+    <value>Una breve dissolvenza ovunque: quella predefinita.</value>
+  </data>
+  <data name="Fabrica.Transition.Suave" xml:space="preserve">
+    <value>Morbida</value>
+  </data>
+  <data name="Fabrica.Transition.Suave.Descripcion" xml:space="preserve">
+    <value>Dissolvenze lente: le parole compaiono e se ne vanno senza fretta.</value>
+  </data>
+  <data name="Fabrica.Transition.Elegante" xml:space="preserve">
+    <value>Elegante</value>
+  </data>
+  <data name="Fabrica.Transition.Elegante.Descripcion" xml:space="preserve">
+    <value>Entra salendo piano, cambia con una dissolvenza e se ne va dissolvendosi.</value>
+  </data>
+  <data name="Fabrica.Transition.Ascenso" xml:space="preserve">
+    <value>Salita</value>
+  </data>
+  <data name="Fabrica.Transition.Ascenso.Descripcion" xml:space="preserve">
+    <value>Ogni nuovo testo sale dal basso e il precedente continua a salire mentre esce.</value>
+  </data>
+  <data name="Fabrica.Transition.Noticiero" xml:space="preserve">
+    <value>Telegiornale</value>
+  </data>
+  <data name="Fabrica.Transition.Noticiero.Descripcion" xml:space="preserve">
+    <value>Entra e cambia scorrendo da sinistra, come una fascia del telegiornale.</value>
+  </data>
+  <data name="Fabrica.Transition.Cine" xml:space="preserve">
+    <value>Cinema</value>
+  </data>
+  <data name="Fabrica.Transition.Cine.Descripcion" xml:space="preserve">
+    <value>Si assesta partendo un po’ più grande, con dissolvenze lunghe.</value>
+  </data>
+  <data name="Fabrica.Transition.AlCorte" xml:space="preserve">
+    <value>Taglio netto</value>
+  </data>
+  <data name="Fabrica.Transition.AlCorte.Descripcion" xml:space="preserve">
+    <value>Senza movimento: le parole compaiono e spariscono di colpo.</value>
+  </data>
+  <data name="Fabrica.NamePlate.Clasica" xml:space="preserve">
+    <value>Classica</value>
+  </data>
+  <data name="Fabrica.NamePlate.Moderna" xml:space="preserve">
+    <value>Moderna</value>
+  </data>
+  <data name="Fabrica.NamePlate.Noticias" xml:space="preserve">
+    <value>Notizie</value>
+  </data>
+  <data name="Fabrica.NamePlate.Vidrio" xml:space="preserve">
+    <value>Vetro</value>
+  </data>
+  <data name="Fabrica.NamePlate.Minima" xml:space="preserve">
+    <value>Minima</value>
+  </data>
+  <data name="Fabrica.NamePlate.Centrada" xml:space="preserve">
+    <value>Centrata</value>
+  </data>
+  <data name="Fabrica.NamePlate.FotoYDegrade" xml:space="preserve">
+    <value>Foto e sfumatura</value>
+  </data>
+  <data name="Fabrica.NamePlate.Bloques" xml:space="preserve">
+    <value>Blocchi</value>
+  </data>
+  <data name="Fabrica.NamePlate.TarjetaConFoto" xml:space="preserve">
+    <value>Scheda con foto</value>
+  </data>
+  <data name="Fabrica.NamePlate.Evento" xml:space="preserve">
+    <value>Evento</value>
+  </data>
+  <data name="Fabrica.NamePlate.MensajeDeHoy" xml:space="preserve">
+    <value>Messaggio di oggi</value>
+  </data>
+  <data name="Fabrica.NamePlate.Cancion" xml:space="preserve">
+    <value>Canto</value>
+  </data>
+  <data name="Fabrica.NamePlate.RedesConQR" xml:space="preserve">
+    <value>Social con QR</value>
+  </data>
+  <data name="Fabrica.NamePlate.Elegante" xml:space="preserve">
+    <value>Elegante</value>
+  </data>
+  <data name="Fabrica.Countdown.Clasico" xml:space="preserve">
+    <value>Classico</value>
+  </data>
+  <data name="Fabrica.Countdown.Grande" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="Fabrica.Countdown.Elegante" xml:space="preserve">
+    <value>Elegante</value>
+  </data>
+  <data name="Fabrica.Countdown.Moderno" xml:space="preserve">
+    <value>Moderno</value>
+  </data>
+  <data name="Fabrica.Countdown.Neon" xml:space="preserve">
+    <value>Neon</value>
+  </data>
+  <data name="Fabrica.Countdown.Sobrio" xml:space="preserve">
+    <value>Sobrio</value>
+  </data>
+  <data name="Fabrica.Stage.Cantantes" xml:space="preserve">
+    <value>Cantanti</value>
+  </data>
+  <data name="Fabrica.Stage.Predicador" xml:space="preserve">
+    <value>Predicatore</value>
+  </data>
+  <data name="Fabrica.Stage.IgualALaPantallaPrincipal" xml:space="preserve">
+    <value>Uguale allo schermo principale</value>
+  </data>
+  <data name="Fabrica.MediaTab.Fondos" xml:space="preserve">
+    <value>Sfondi</value>
+  </data>
+  <data name="Fabrica.MediaTab.Anuncios" xml:space="preserve">
+    <value>Annunci</value>
+  </data>
+  <data name="Fabrica.MediaTab.YouTube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="Fabrica.MediaTab.EventosPasados" xml:space="preserve">
+    <value>Eventi passati</value>
+  </data>
+  <data name="Fabrica.MediaTab.FondosDeEjemplo" xml:space="preserve">
+    <value>Sfondi di esempio</value>
+  </data>
+  <data name="Fabrica.MediaTab.FondosAgregados" xml:space="preserve">
+    <value>Sfondi aggiunti</value>
+  </data>
 </root>

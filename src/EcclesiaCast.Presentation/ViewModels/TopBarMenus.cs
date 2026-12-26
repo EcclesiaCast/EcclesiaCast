@@ -80,7 +80,7 @@ public static class TopBarMenus
         var rows = new List<MenuRow> { MenuRow.Title(Textos.Menu_Escenario_Titulo) };
         foreach (var layout in vm.StageLayouts)
         {
-            rows.Add(new MenuRow(MenuRowKind.Item, layout.Name, Checkable: true,
+            rows.Add(new MenuRow(MenuRowKind.Item, FactoryNames.Name(FactoryKind.Stage, layout.Name), Checkable: true,
                 IsChecked: ReferenceEquals(layout, vm.ActiveStageLayout),
                 Click: () => vm.SelectStageLayoutCommand.Execute(layout)));
         }

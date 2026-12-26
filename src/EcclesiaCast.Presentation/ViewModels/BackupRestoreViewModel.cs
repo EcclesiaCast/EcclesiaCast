@@ -56,7 +56,7 @@ public sealed partial class BackupRestoreViewModel : ObservableObject
                 ? new BackupRestorePart(name, tab.Count, Textos.Copias_Restaurar_UnLogo, Textos.Copias_Restaurar_VariosLogos, s => s.MediaTabs.Add(name))
                 : name == LibraryPackage.MusicGroup
                     ? new BackupRestorePart(name, tab.Count, Textos.Copias_Restaurar_UnaPista, Textos.Copias_Restaurar_VariasPistas, s => s.MediaTabs.Add(name))
-                    : new BackupRestorePart(string.Format(Textos.Copias_Restaurar_MediosDe, name), tab.Count,
+                    : new BackupRestorePart(string.Format(Textos.Copias_Restaurar_MediosDe, FactoryNames.Name(FactoryKind.MediaTab, name)), tab.Count,
                         Textos.Copias_Restaurar_UnMedio, Textos.Copias_Restaurar_VariosMedios, s => s.MediaTabs.Add(name)));
         }
 

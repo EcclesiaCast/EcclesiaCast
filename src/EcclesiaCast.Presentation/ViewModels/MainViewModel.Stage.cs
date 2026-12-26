@@ -71,7 +71,7 @@ public sealed partial class MainViewModel
         ActiveStageLayout = layout;
         StageLayoutStore.Save(_settings, _stageLayouts, layout.Name);
         _stage.ApplyLayout(layout);
-        StatusText = string.Format(Textos.Escenario_Estado_Elegido, layout.Name);
+        StatusText = string.Format(Textos.Escenario_Estado_Elegido, FactoryNames.Name(FactoryKind.Stage, layout.Name));
     }
 
     /// <summary>Opens the editor; what it returns replaces the saved arrangements.</summary>

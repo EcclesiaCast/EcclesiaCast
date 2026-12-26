@@ -68,10 +68,10 @@ public sealed partial class MainViewModel
                 .Select(p => new CountdownOption<CountdownPlace>(PlaceText(p), p)),
             saved.Place);
 
-        var styles = CountdownStyle.Presets.Select(s => new CountdownOption<CountdownStyle>(s.Name, s)).ToList();
+        var styles = CountdownStyle.Presets.Select(s => new CountdownOption<CountdownStyle>(FactoryNames.Name(FactoryKind.Countdown, s.Name), s)).ToList();
         // One that was touched up in the window is offered as it is.
         if (styles.All(s => s.Value != saved.Style))
-            styles.Insert(0, new(string.Format(Textos.Cuenta_Panel_ATuGusto, saved.Style.Name), saved.Style));
+            styles.Insert(0, new(string.Format(Textos.Cuenta_Panel_ATuGusto, FactoryNames.Name(FactoryKind.Countdown, saved.Style.Name)), saved.Style));
         PanelCountdownStyle = Fill(PanelCountdownStyles, styles, saved.Style);
 
         var backdrops = new List<CountdownOption<CountdownBackdrop>>

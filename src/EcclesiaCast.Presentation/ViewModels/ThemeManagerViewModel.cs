@@ -394,14 +394,14 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
         if (_songThemes.OwnThemeOf(song) is { } own)
             SongThemeOptions.Add(new SongThemeOption(own.Id, Textos.Temas_PropioDeCancion, own));
-        SongThemeOptions.Add(new SongThemeOption(null, string.Format(Textos.Temas_PrincipalConNombre, main.Name), main));
+        SongThemeOptions.Add(new SongThemeOption(null, string.Format(Textos.Temas_PrincipalConNombre, FactoryNames.Name(FactoryKind.Theme, main.Name)), main));
 
         // The other shared song themes, and the one chosen for this song even
         // when it is not a song theme.
         foreach (var theme in _themes.GetAll())
         {
             if (theme.Id != main.Id && (theme.Kind == ThemeKind.Song || theme.Id == song.ThemeId))
-                SongThemeOptions.Add(new SongThemeOption(theme.Id, theme.Name, theme));
+                SongThemeOptions.Add(new SongThemeOption(theme.Id, FactoryNames.Name(FactoryKind.Theme, theme.Name), theme));
         }
 
         SelectedSongThemeOption =
@@ -446,7 +446,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
                 ? Textos.Temas_Estado_SigueAlPrincipal
                 : option.Theme.OwnerSongId is not null
                     ? Textos.Temas_Estado_TienePropio
-                    : string.Format(Textos.Temas_Estado_SigueA, option.Theme.Name);
+                    : string.Format(Textos.Temas_Estado_SigueA, FactoryNames.Name(FactoryKind.Theme, option.Theme.Name));
     }
 
     private void UpdateIsMainSongTheme() =>
@@ -514,7 +514,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         // Leaving a theme with changes: they are not thrown away in silence.
         if (!_reloadingList && oldValue is not null && IsDirty)
         {
-            switch (AskToSave(oldValue.Name))
+            switch (AskToSave(FactoryNames.Name(FactoryKind.Theme, oldValue.Name)))
             {
                 case null:
                     // Stay on the theme being edited. The list is put back once
@@ -881,7 +881,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         if (!IsDirty || SelectedRow is null)
             return true;
 
-        switch (AskToSave(SelectedRow.Name))
+        switch (AskToSave(FactoryNames.Name(FactoryKind.Theme, SelectedRow.Name)))
         {
             case null:
                 return false;
@@ -1033,7 +1033,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
         var look = card.Preset.ApplyTo(BuildTheme(SelectedRow.Theme.Id));
         LoadFieldsKeepingBaseline(look);
-        StatusText = string.Format(Textos.Temas_Estado_PlantillaPuesta, card.Preset.Name);
+        StatusText = string.Format(Textos.Temas_Estado_PlantillaPuesta, FactoryNames.Name(FactoryKind.Theme, card.Preset.Name));
     }
 
     /// <summary>The text box back to the whole screen, with the usual margins.</summary>
@@ -1101,7 +1101,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         }
 
         var confirm = Notice.Confirm(
-            string.Format(Textos.Temas_Eliminar_Pregunta, SelectedRow.Name),
+            string.Format(Textos.Temas_Eliminar_Pregunta, FactoryNames.Name(FactoryKind.Theme, SelectedRow.Name)),
             Textos.Biblioteca_Sermones_MenuEliminar, destructive: true);
         if (!confirm)
             return;
@@ -1128,7 +1128,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         _settings.Set(ThemeSeeder.DefaultSongThemeKey, SelectedRow.Theme.Id.ToString());
         ChangesMade = true;
         UpdateDefaults();
-        StatusText = string.Format(Textos.Temas_Estado_CancionesUsan, SelectedRow.Name);
+        StatusText = string.Format(Textos.Temas_Estado_CancionesUsan, FactoryNames.Name(FactoryKind.Theme, SelectedRow.Name));
     }
 
     [RelayCommand(CanExecute = nameof(CanSetDefaultForBible))]
@@ -1139,7 +1139,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         _settings.Set(ThemeSeeder.DefaultBibleThemeKey, SelectedRow.Theme.Id.ToString());
         ChangesMade = true;
         UpdateDefaults();
-        StatusText = string.Format(Textos.Temas_Estado_BibliaUsa, SelectedRow.Name);
+        StatusText = string.Format(Textos.Temas_Estado_BibliaUsa, FactoryNames.Name(FactoryKind.Theme, SelectedRow.Name));
     }
 
     [RelayCommand]

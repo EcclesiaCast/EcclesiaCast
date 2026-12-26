@@ -13195,4 +13195,472 @@ Detalle: {0}</value>
     <value>Apocalipsis</value>
     <comment>Grupo de libros en la grilla de la Biblia.</comment>
   </data>
+  <data name="Fabrica.Theme.Clasico" xml:space="preserve">
+    <value>Clásico</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Clasico.Descripcion" xml:space="preserve">
+    <value>Letra blanca y gruesa sobre un degradé azul noche, con sombra</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Aurora" xml:space="preserve">
+    <value>Aurora</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Aurora.Descripcion" xml:space="preserve">
+    <value>Letra blanca sobre un degradé de azul a violeta, centrada</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Claro" xml:space="preserve">
+    <value>Claro</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Claro.Descripcion" xml:space="preserve">
+    <value>Letra oscura sobre un papel cálido, para salas con luz</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.SobreVideo" xml:space="preserve">
+    <value>Sobre video</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.SobreVideo.Descripcion" xml:space="preserve">
+    <value>Sin fondo y con letra contorneada, para poner un video o una foto detrás</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.TercioInferior" xml:space="preserve">
+    <value>Tercio inferior</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.TercioInferior.Descripcion" xml:space="preserve">
+    <value>Sólo una franja abajo, para dejar libre el resto de la imagen</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.TercioSuperior" xml:space="preserve">
+    <value>Tercio superior</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.TercioSuperior.Descripcion" xml:space="preserve">
+    <value>Sólo una franja arriba, para dejar libre la parte de abajo de la imagen</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Elegante" xml:space="preserve">
+    <value>Elegante</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Elegante.Descripcion" xml:space="preserve">
+    <value>Serifa clara y delgada sobre un degradé casi negro con un toque ciruela</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.AltoContraste" xml:space="preserve">
+    <value>Alto contraste</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.AltoContraste.Descripcion" xml:space="preserve">
+    <value>Letra amarilla sobre negro: se lee desde el fondo de la sala</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.ALaIzquierda" xml:space="preserve">
+    <value>A la izquierda</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.ALaIzquierda.Descripcion" xml:space="preserve">
+    <value>Texto a la izquierda y arriba, sobre un degradé azul petróleo</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.FranjasNegras" xml:space="preserve">
+    <value>Franjas negras</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.FranjasNegras.Descripcion" xml:space="preserve">
+    <value>Cada renglón sobre una franja negra, como un subtítulo: se lee sobre cualquier video o foto</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.FranjasBlancas" xml:space="preserve">
+    <value>Franjas blancas</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.FranjasBlancas.Descripcion" xml:space="preserve">
+    <value>Letra negra sobre una franja blanca por renglón, encima del video o la foto</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.FranjaNegraDeBordeABorde" xml:space="preserve">
+    <value>Franja negra de borde a borde</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.FranjaNegraDeBordeABorde.Descripcion" xml:space="preserve">
+    <value>Cada renglón sobre una franja negra que cruza toda la pantalla</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.FranjaBlancaDeBordeABorde" xml:space="preserve">
+    <value>Franja blanca de borde a borde</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.FranjaBlancaDeBordeABorde.Descripcion" xml:space="preserve">
+    <value>Letra negra sobre franjas blancas que cruzan toda la pantalla</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.FranjasAbajo" xml:space="preserve">
+    <value>Franjas abajo</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.FranjasAbajo.Descripcion" xml:space="preserve">
+    <value>Franjas negras en el tercio de abajo, para dejar ver el resto del video</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Moderno" xml:space="preserve">
+    <value>Moderno</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Moderno.Descripcion" xml:space="preserve">
+    <value>Mayúsculas rectas y espaciosas sobre un degradé azul profundo</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Calido" xml:space="preserve">
+    <value>Cálido</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Calido.Descripcion" xml:space="preserve">
+    <value>Serifa crema sobre un degradé marrón que se enciende hacia abajo</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Pizarra" xml:space="preserve">
+    <value>Pizarra</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Pizarra.Descripcion" xml:space="preserve">
+    <value>Letra clara y redonda sobre gris pizarra, sin sombra</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.QROfrenda" xml:space="preserve">
+    <value>QR · Ofrenda</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.QROfrenda.Descripcion" xml:space="preserve">
+    <value>Degradé verde, título con raya dorada y el QR grande a la derecha</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.QRBienvenida" xml:space="preserve">
+    <value>QR · Bienvenida</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.QRBienvenida.Descripcion" xml:space="preserve">
+    <value>Azul con todo centrado: el título arriba y el QR grande abajo</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.QRAvisoClaro" xml:space="preserve">
+    <value>QR · Aviso claro</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.QRAvisoClaro.Descripcion" xml:space="preserve">
+    <value>Fondo claro, letra azul noche y el QR a la izquierda: para salas con luz</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.QRNoche" xml:space="preserve">
+    <value>QR · Noche</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.QRNoche.Descripcion" xml:space="preserve">
+    <value>Negro con título amarillo bien grueso y el QR a la derecha: el de más contraste</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Amanecer" xml:space="preserve">
+    <value>Amanecer</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Amanecer.Descripcion" xml:space="preserve">
+    <value>Degradé índigo a ciruela, títulos con serifa y una raya ámbar debajo, a la izquierda</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Cartel" xml:space="preserve">
+    <value>Cartel</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Cartel.Descripcion" xml:space="preserve">
+    <value>Letra angosta en mayúsculas, títulos en un bloque amarillo, fondo grafito</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.MarProfundo" xml:space="preserve">
+    <value>Mar profundo</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.MarProfundo.Descripcion" xml:space="preserve">
+    <value>Degradé azul marino a verde agua, centrado, títulos sobre una franja translúcida</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Bosque" xml:space="preserve">
+    <value>Bosque</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Bosque.Descripcion" xml:space="preserve">
+    <value>Degradé verde bosque, serifa clara y una barra verde hoja al lado de los títulos</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Vino" xml:space="preserve">
+    <value>Vino</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Vino.Descripcion" xml:space="preserve">
+    <value>Borravino que se oscurece hacia abajo, serifa clásica, rayas doradas, centrado</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.AltoContraste" xml:space="preserve">
+    <value>Alto contraste</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.AltoContraste.Descripcion" xml:space="preserve">
+    <value>Blanco sobre negro con títulos amarillos bien gruesos: se lee desde el fondo de la sala</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Atardecer" xml:space="preserve">
+    <value>Atardecer</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Atardecer.Descripcion" xml:space="preserve">
+    <value>Degradé violeta a coral, todo a la derecha, títulos sobre un cuadro oscuro</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Pizarra" xml:space="preserve">
+    <value>Pizarra</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Pizarra.Descripcion" xml:space="preserve">
+    <value>Gris pizarra, letra recta y espaciosa, barra turquesa al lado de los títulos</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Pergamino" xml:space="preserve">
+    <value>Pergamino</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Pergamino.Descripcion" xml:space="preserve">
+    <value>Papel cálido con letra marrón y una raya color ladrillo: para salas con luz</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Luz" xml:space="preserve">
+    <value>Luz</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.SermonDesign.Luz.Descripcion" xml:space="preserve">
+    <value>Blanco a gris frío, letra azul noche y una barra azul: limpio y luminoso</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Moderna" xml:space="preserve">
+    <value>Moderna</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Moderna.Descripcion" xml:space="preserve">
+    <value>Placa oscura con pestaña y línea turquesa</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Vidrio" xml:space="preserve">
+    <value>Vidrio</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Vidrio.Descripcion" xml:space="preserve">
+    <value>Placa translúcida que deja ver la cámara</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Clasica" xml:space="preserve">
+    <value>Clásica</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Clasica.Descripcion" xml:space="preserve">
+    <value>Degradé oscuro desde el borde y letra con serifa</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Minimalista" xml:space="preserve">
+    <value>Minimalista</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Minimalista.Descripcion" xml:space="preserve">
+    <value>Sin placa, con un halo suave detrás de la letra</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Noticiero" xml:space="preserve">
+    <value>Noticiero</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Noticiero.Descripcion" xml:space="preserve">
+    <value>Letra con sombra y una línea amarilla al costado</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Elegante" xml:space="preserve">
+    <value>Elegante</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Broadcast.Elegante.Descripcion" xml:space="preserve">
+    <value>Línea dorada fina debajo de la letra</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Agil" xml:space="preserve">
+    <value>Ágil</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Agil.Descripcion" xml:space="preserve">
+    <value>Un fundido corto en todo: la de fábrica.</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Suave" xml:space="preserve">
+    <value>Suave</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Suave.Descripcion" xml:space="preserve">
+    <value>Fundidos lentos: la letra aparece y se va sin apuro.</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Elegante" xml:space="preserve">
+    <value>Elegante</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Elegante.Descripcion" xml:space="preserve">
+    <value>Entra subiendo despacio, cambia con un fundido y se va fundiéndose.</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Ascenso" xml:space="preserve">
+    <value>Ascenso</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Ascenso.Descripcion" xml:space="preserve">
+    <value>Cada texto nuevo sube desde abajo y el anterior sigue subiendo al irse.</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Noticiero" xml:space="preserve">
+    <value>Noticiero</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Noticiero.Descripcion" xml:space="preserve">
+    <value>Entra y cambia deslizándose desde la izquierda, como un zócalo de noticias.</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Cine" xml:space="preserve">
+    <value>Cine</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.Cine.Descripcion" xml:space="preserve">
+    <value>Se acomoda desde un poco más grande, con fundidos largos.</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.AlCorte" xml:space="preserve">
+    <value>Al corte</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Transition.AlCorte.Descripcion" xml:space="preserve">
+    <value>Sin movimiento: la letra aparece y desaparece de golpe.</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.Clasica" xml:space="preserve">
+    <value>Clásica</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.Moderna" xml:space="preserve">
+    <value>Moderna</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.Noticias" xml:space="preserve">
+    <value>Noticias</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.Vidrio" xml:space="preserve">
+    <value>Vidrio</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.Minima" xml:space="preserve">
+    <value>Mínima</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.Centrada" xml:space="preserve">
+    <value>Centrada</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.FotoYDegrade" xml:space="preserve">
+    <value>Foto y degradé</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.Bloques" xml:space="preserve">
+    <value>Bloques</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.TarjetaConFoto" xml:space="preserve">
+    <value>Tarjeta con foto</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.Evento" xml:space="preserve">
+    <value>Evento</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.MensajeDeHoy" xml:space="preserve">
+    <value>Mensaje de hoy</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.Cancion" xml:space="preserve">
+    <value>Canción</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.RedesConQR" xml:space="preserve">
+    <value>Redes con QR</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.NamePlate.Elegante" xml:space="preserve">
+    <value>Elegante</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Countdown.Clasico" xml:space="preserve">
+    <value>Clásico</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Countdown.Grande" xml:space="preserve">
+    <value>Grande</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Countdown.Elegante" xml:space="preserve">
+    <value>Elegante</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Countdown.Moderno" xml:space="preserve">
+    <value>Moderno</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Countdown.Neon" xml:space="preserve">
+    <value>Neón</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Countdown.Sobrio" xml:space="preserve">
+    <value>Sobrio</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Stage.Cantantes" xml:space="preserve">
+    <value>Cantantes</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Stage.Predicador" xml:space="preserve">
+    <value>Predicador</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Stage.IgualALaPantallaPrincipal" xml:space="preserve">
+    <value>Igual a la pantalla principal</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.MediaTab.Fondos" xml:space="preserve">
+    <value>Fondos</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.MediaTab.Anuncios" xml:space="preserve">
+    <value>Anuncios</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.MediaTab.YouTube" xml:space="preserve">
+    <value>YouTube</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.MediaTab.EventosPasados" xml:space="preserve">
+    <value>Eventos pasados</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.MediaTab.FondosDeEjemplo" xml:space="preserve">
+    <value>Fondos de ejemplo</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.MediaTab.FondosAgregados" xml:space="preserve">
+    <value>Fondos agregados</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
 </root>

@@ -292,7 +292,7 @@
                                                         AttachedToVisualTree="Thumbnail_Attached"/>
                                 </Border>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"
+                                    <TextBlock Text="{Binding Name, Converter={x:Static conv:FactoryNameConverter.Theme}}" FontSize="13" Foreground="White"
                                                TextTrimming="CharacterEllipsis"/>
                                     <TextBlock Text="{Binding KindLabel}" FontSize="10.5"
                                                Foreground="{StaticResource MutedBrush}" Margin="0,1,0,0"/>
@@ -446,7 +446,7 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:PresetCard">
                                     <Button Theme="{StaticResource PresetCardButton}"
-                                            ToolTip.Tip="{Binding Preset.Description}"
+                                            ToolTip.Tip="{Binding Preset.Description, Converter={x:Static conv:FactoryNameConverter.ThemeDescription}}"
                                             Command="{Binding $parent[ItemsControl].((vm:ThemeManagerViewModel)DataContext).ApplyPresetCommand}"
                                             CommandParameter="{Binding}">
                                         <StackPanel Width="118">
@@ -455,7 +455,7 @@
                                                 <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"
                                                                     AttachedToVisualTree="Thumbnail_Attached"/>
                                             </Border>
-                                            <TextBlock Text="{Binding Preset.Name}" FontSize="11" Foreground="White"
+                                            <TextBlock Text="{Binding Preset.Name, Converter={x:Static conv:FactoryNameConverter.Theme}}" FontSize="11" Foreground="White"
                                                        TextTrimming="CharacterEllipsis" Margin="1,4,0,0"/>
                                         </StackPanel>
                                     </Button>

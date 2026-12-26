@@ -7,6 +7,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Core.Remote;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -39,11 +40,11 @@ public sealed partial class BroadcastStyleWindow : Window
         {
             var button = new RadioButton
             {
-                Content = preset.Name,
+                Content = FactoryNames.Name(FactoryKind.Broadcast, preset.Name),
                 Tag = preset,
                 Theme = (ControlTheme)this.FindResource("Choice")!,
             };
-            ToolTip.SetTip(button, preset.Description);
+            ToolTip.SetTip(button, FactoryNames.Description(FactoryKind.Broadcast, preset.Description));
             // Click, not a change of IsChecked: clicking the look already chosen puts it back after a touch-up.
             button.Click += Preset_Click;
             PresetPanel.Children.Add(button);
@@ -59,11 +60,11 @@ public sealed partial class BroadcastStyleWindow : Window
         {
             var button = new RadioButton
             {
-                Content = preset.Name,
+                Content = FactoryNames.Name(FactoryKind.Transition, preset.Name),
                 Tag = preset,
                 Theme = (ControlTheme)this.FindResource("Choice")!,
             };
-            ToolTip.SetTip(button, preset.Description);
+            ToolTip.SetTip(button, FactoryNames.Description(FactoryKind.Transition, preset.Description));
             button.Click += TransitionPreset_Click;
             TransitionPresetPanel.Children.Add(button);
         }
