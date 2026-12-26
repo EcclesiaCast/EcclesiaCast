@@ -19,6 +19,7 @@ using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -400,7 +401,7 @@ public sealed partial class MainViewModel
 
         if (PrimaryVersion is null)
         {
-            BibleStatusText = "Importá una Biblia con 📥 y marcá su casilla.";
+            BibleStatusText = Textos.Biblia_Estado_Importa;
             UpdateBibleViewState();
             return;
         }
@@ -444,7 +445,7 @@ public sealed partial class MainViewModel
                 var index = FindVerseSlide(reference.Chapter, verse);
                 SetPreviewIndex(index);
                 if (index >= 0)
-                    BibleStatusText = $"Versículo {verse} seleccionado — Enter lo proyecta.";
+                    BibleStatusText = string.Format(Textos.Biblia_Estado_Seleccionado, verse);
             }
             else
             {
@@ -459,8 +460,8 @@ public sealed partial class MainViewModel
         {
             var bookPart = System.Text.RegularExpressions.Regex.Match(query, @"^\s*(\d\s*)?\p{L}[\p{L}\s.]*").Value;
             BibleStatusText = BibleBookCatalog.FindByName(bookPart, BibleBooksAvailable) is null
-                ? $"No reconozco el libro «{bookPart.Trim()}»."
-                : "Seguí escribiendo: «juan 3 16» o «juan 3:16».";
+                ? string.Format(Textos.Biblia_Estado_LibroDesconocido, bookPart.Trim())
+                : Textos.Biblia_Estado_SegiEscribiendo;
             UpdateBibleViewState();
             return;
         }
@@ -473,21 +474,21 @@ public sealed partial class MainViewModel
         {
             if (SelectedBibleBook?.Number != fits[0].Number)
                 SelectedBibleBook = fits[0];
-            BibleStatusText = $"{fits[0].Name}: escribí el capítulo («{fits[0].Name} 3») o elegilo abajo.";
+            BibleStatusText = string.Format(Textos.Biblia_Estado_EscribiCapitulo, fits[0].Name, fits[0].Name);
         }
         else
         {
             SelectedBibleBook = null;
             BibleStatusText = fits.Count == 0
-                ? $"Ningún libro empieza con «{query}». Para buscar esa palabra en los versículos: ?{query} · {Keys("Ctrl+K busca en todo.")}"
-                : $"{fits.Count} libros · Enter abre {fits[0].Name}.";
+                ? string.Format(Textos.Biblia_Estado_NingunLibro, query, query, Keys(Textos.Biblia_Estado_BuscaEnTodo))
+                : string.Format(Textos.Biblia_Estado_Libros, fits.Count, fits[0].Name);
         }
 
         UpdateBibleViewState();
     }
 
-    private const string BibleHint =
-        "Libro, capítulo y versículo: «juan 3 16», «sal 23». Con ? adelante busca en el texto (?paz). Ctrl+K busca en todo.";
+    private static string BibleHint =>
+        Textos.Biblia_Estado_Ayuda;
 
     private void SearchBibleText(string words)
     {
@@ -496,7 +497,7 @@ public sealed partial class MainViewModel
 
         if (words.Length < 3)
         {
-            BibleStatusText = "Escribí al menos 3 letras después del ? para buscar en el texto.";
+            BibleStatusText = Textos.Biblia_Estado_TresLetras;
             return;
         }
 
@@ -504,8 +505,8 @@ public sealed partial class MainViewModel
             BibleSearchResults.Add(result);
 
         BibleStatusText = BibleSearchResults.Count == 0
-            ? $"Ningún versículo dice «{words}»."
-            : $"{BibleSearchResults.Count} versículo(s) con «{words}». Enter proyecta el primero, doble clic cualquiera.";
+            ? string.Format(Textos.Biblia_Estado_NingunVersiculo, words)
+            : string.Format(Textos.Biblia_Estado_Encontrados, BibleSearchResults.Count, words);
     }
 
     /// <summary>
@@ -535,7 +536,7 @@ public sealed partial class MainViewModel
         var verses = BibleTextCleaner.WithoutHiddenTitles(_bibles.GetPassage(primary.Id, reference), showSelah);
         if (verses.Count == 0)
         {
-            BibleStatusText = "No se encontraron versículos para esa referencia.";
+            BibleStatusText = Textos.Biblia_Estado_SinReferencia;
             return;
         }
 
@@ -602,8 +603,8 @@ public sealed partial class MainViewModel
             Slides.Add(new SlideItemViewModel(
                 _images,
                 Slides.Count,
-                "ANTERIOR",
-                new SlideContent($"◀  {prevName} {prevChapter}", "Volver al capítulo anterior", Theme: theme),
+                Textos.Biblia_Grilla_Anterior,
+                new SlideContent($"◀  {prevName} {prevChapter}", Textos.Biblia_Grilla_VolverCapitulo, Theme: theme),
                 new BibleReference(prevBook, prevChapter, null, null),
                 jumpToEnd: true));
         }
@@ -685,8 +686,8 @@ public sealed partial class MainViewModel
             Slides.Add(new SlideItemViewModel(
                 _images,
                 Slides.Count,
-                "SIGUIENTE",
-                new SlideContent($"▶  {nextName} {nextChapter}", "Pasar al siguiente capítulo", Theme: theme),
+                Textos.Biblia_Grilla_Siguiente,
+                new SlideContent($"▶  {nextName} {nextChapter}", Textos.Biblia_Grilla_PasarCapitulo, Theme: theme),
                 new BibleReference(nextBook, nextChapter, null, null)));
         }
     }
@@ -711,7 +712,7 @@ public sealed partial class MainViewModel
     private string BookName(int number) =>
         BibleBooksAvailable.FirstOrDefault(b => b.Number == number)?.Name
         ?? BibleBookCatalog.FindByNumber(number)?.Name
-        ?? $"Libro {number}";
+        ?? string.Format(Textos.Biblia_LibroNumero, number);
 
     /// <summary>A typed reference, read with the names of the version in use as well as the Spanish ones.</summary>
     private BibleReference? ParseReference(string? text) =>
@@ -1090,7 +1091,7 @@ public sealed partial class MainViewModel
     {
         BibleHistory.Clear();
         _settings.Set(BibleHistoryKey, BibleHistoryList.Serialize(BibleHistory));
-        StatusText = "Historial de versículos borrado.";
+        StatusText = Textos.Biblia_Estado_HistorialBorrado;
     }
 
     /// <summary>
@@ -1160,8 +1161,8 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>Added to the messages of an import that did not work: where the formats are explained.</summary>
-    private const string HelpHint =
-        "\n\nEn «Biblias → Cómo preparar una Biblia para importar…» hay un ejemplo de cada formato.";
+    private static string HelpHint =>
+        Textos.Biblia_Importar_HayEjemplo;
 
     /// <summary>
     /// «Cómo preparar una Biblia para importar…»: the two formats, an example of
@@ -1177,11 +1178,11 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void ImportBible()
     {
-        var file = _dialogs.OpenFile(new OpenFileRequest("Importar Biblia",
+        var file = _dialogs.OpenFile(new OpenFileRequest(Textos.Biblia_Importar_Titulo,
         [
-            new FileFilter("Biblias (*.json, *.xml)", ["*.json", "*.xml"]),
+            new FileFilter(Textos.Biblia_Importar_Filtro, ["*.json", "*.xml"]),
             new FileFilter("JSON", ["*.json"]),
-            new FileFilter("XML (Zefania u OpenSong)", ["*.xml"]),
+            new FileFilter(Textos.Biblia_Importar_FiltroXml, ["*.xml"]),
         ]));
         if (file is null)
             return;
@@ -1197,14 +1198,14 @@ public sealed partial class MainViewModel
         catch (Exception ex)
         {
             Log.Error(ex, "Falló el análisis de la Biblia {Path}", file);
-            Notice.Show(ex.Message + HelpHint, "No se pudo leer el archivo", NoticeKind.Error);
+            Notice.Show(ex.Message + HelpHint, Textos.Biblia_Importar_NoSeLeyo, NoticeKind.Error);
             return;
         }
 
         if (parsed.VerseCount == 0)
         {
             Notice.Show(
-                "El archivo no contiene versículos reconocibles."
+                Textos.Biblia_Importar_SinVersiculos
                 + HelpHint,
                 kind: NoticeKind.Warning);
             return;
@@ -1237,9 +1238,9 @@ public sealed partial class MainViewModel
                 imported.IsSelected = true;
         }
 
-        var message = $"\"{saved.Name}\" importada: {parsed.VerseCount} versículos.";
+        var message = string.Format(Textos.Biblia_Importar_Importada, saved.Name, parsed.VerseCount);
         if (parsed.MissingBookNumbers.Count > 0)
-            message += $" Faltan {parsed.MissingBookNumbers.Count} de los 66 libros.";
+            message += string.Format(Textos.Biblia_Importar_Faltan, parsed.MissingBookNumbers.Count);
         BibleStatusText = message;
         Log.Information(
             "Biblia importada: {Name} ({Abbreviation}), {Verses} versículos, {Missing} libros faltantes",
@@ -1254,9 +1255,9 @@ public sealed partial class MainViewModel
             return;
 
         var answer = _textPrompt.AskTwo(
-            "Editar versión",
-            "Nombre:", target.Name,
-            "Abreviatura (la que sale en la referencia, por ejemplo RVR1960):", target.Abbreviation);
+            Textos.Biblia_Version_Editar,
+            Textos.Sermones_Renombrar_Nombre, target.Name,
+            Textos.Biblia_Version_Abreviatura, target.Abbreviation);
         if (answer is not var (name, abbreviation))
             return;
 
@@ -1277,7 +1278,7 @@ public sealed partial class MainViewModel
                 RebuildSlidesPreservingLive(() => LoadBiblePassage(_currentPassage));
         }
 
-        BibleStatusText = "Versión actualizada.";
+        BibleStatusText = Textos.Biblia_Version_Actualizada;
     }
 
     [RelayCommand]
@@ -1288,8 +1289,8 @@ public sealed partial class MainViewModel
             return;
 
         var confirm = Notice.Confirm(
-            $"¿Eliminar la versión \"{target.Name}\" y sus {target.VerseCount} versículos?",
-            "Eliminar", destructive: true);
+            string.Format(Textos.Biblia_Version_Eliminar, target.Name, target.VerseCount),
+            Textos.Biblioteca_Sermones_MenuEliminar, destructive: true);
         if (!confirm)
             return;
 
@@ -1300,7 +1301,7 @@ public sealed partial class MainViewModel
         // The text on the grid came from the version that is gone.
         if (wasActive)
             RefreshAfterVersionChange();
-        BibleStatusText = "Versión eliminada.";
+        BibleStatusText = Textos.Biblia_Version_Eliminada;
     }
 
     /// <summary>
@@ -1316,8 +1317,8 @@ public sealed partial class MainViewModel
 
         var invalid = Path.GetInvalidFileNameChars();
         var fileName = new string(target.Name.Select(c => invalid.Contains(c) ? '_' : c).ToArray());
-        var path = _dialogs.SaveFile(new SaveFileRequest("Exportar Biblia",
-            [new FileFilter("Biblia (*.json)", ["*.json"])])
+        var path = _dialogs.SaveFile(new SaveFileRequest(Textos.Biblia_Exportar_Titulo,
+            [new FileFilter(Textos.Biblia_Exportar_Filtro, ["*.json"])])
         {
             FileName = fileName + ".json",
             AddExtension = true,
@@ -1334,11 +1335,11 @@ public sealed partial class MainViewModel
         catch (Exception ex)
         {
             Log.Error(ex, "Falló la exportación de la Biblia {Name}", target.Name);
-            Notice.Show(ex.Message, "No se pudo guardar el archivo", NoticeKind.Error);
+            Notice.Show(ex.Message, Textos.Biblia_Exportar_NoSeGuardo, NoticeKind.Error);
             return;
         }
 
-        BibleStatusText = $"«{target.Name}» exportada. Se vuelve a traer con el botón 📥.";
+        BibleStatusText = string.Format(Textos.Biblia_Exportar_Exportada, target.Name);
         Log.Information("Biblia exportada: {Name} a {Path}", target.Name, path);
     }
 }

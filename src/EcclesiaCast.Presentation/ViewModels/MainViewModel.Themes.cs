@@ -18,6 +18,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -56,7 +57,7 @@ public sealed partial class MainViewModel
         for (var i = 0; i < all.Count; i++)
         {
             var d = all[i];
-            var label = $"Pantalla {i + 1} · {d.Width}×{d.Height}{(d.IsPrimary ? " (principal)" : string.Empty)}";
+            var label = string.Format(d.IsPrimary ? Textos.Salida_Pantalla_Principal : Textos.Salida_Pantalla_Otra, i + 1, d.Width, d.Height);
             Displays.Add(new DisplayOption(d, label));
             StageDisplays.Add(new DisplayOption(d, label));
         }
@@ -155,7 +156,7 @@ public sealed partial class MainViewModel
             else if (SelectedSong is not null)
                 BuildSongSlides();
         });
-        StatusText = "Temas actualizados.";
+        StatusText = Textos.Temas_Actualizados;
     }
 
     /// <summary>Rebuilds the slide grid and re-projects the slide that was live.</summary>

@@ -69,9 +69,9 @@ public sealed partial class TrashViewModel : ObservableObject
         var entries = new List<(DateTime When, TrashEntry Entry)>();
 
         foreach (var song in _songs.GetDeleted())
-            entries.Add((song.DeletedAt ?? nowUtc, new TrashEntry(true, song.Id, (song.IsSermon ? Textos.Papelera_Sermon : "Canción: ") + song.Title, Describe(song.DeletedAt, nowUtc))));
+            entries.Add((song.DeletedAt ?? nowUtc, new TrashEntry(true, song.Id, (song.IsSermon ? Textos.Papelera_Sermon : Textos.Papelera_Cancion) + song.Title, Describe(song.DeletedAt, nowUtc))));
         foreach (var theme in _themes.GetDeleted())
-            entries.Add((theme.DeletedAt ?? nowUtc, new TrashEntry(false, theme.Id, "Tema: " + theme.Name, Describe(theme.DeletedAt, nowUtc))));
+            entries.Add((theme.DeletedAt ?? nowUtc, new TrashEntry(false, theme.Id, Textos.Papelera_Tema + theme.Name, Describe(theme.DeletedAt, nowUtc))));
 
         // The list is a new one, so nothing in it is chosen yet.
         Selected = null;
@@ -84,8 +84,8 @@ public sealed partial class TrashViewModel : ObservableObject
             return string.Empty;
 
         var days = TrashPolicy.DaysLeft(at, nowUtc);
-        return $"Borrada el {at.ToLocalTime():dd/MM/yyyy HH:mm} · "
-            + (days == 0 ? "se borra del todo hoy" : days == 1 ? "queda 1 día" : $"quedan {days} días");
+        return string.Format(Textos.Papelera_BorradaEl, at.ToLocalTime())
+            + (days == 0 ? Textos.Papelera_Hoy : days == 1 ? Textos.Papelera_UnDia : string.Format(Textos.Papelera_Dias, days));
     }
 
     /// <summary>Brings the entry back to the library.</summary>
@@ -102,8 +102,8 @@ public sealed partial class TrashViewModel : ObservableObject
     public bool Purge(TrashEntry entry)
     {
         var answer = Notice.Confirm(
-            $"¿Borrar del todo «{entry.Title}»?\n\nEsto no se puede deshacer.",
-            "Borrar del todo", destructive: true);
+            string.Format(Textos.Papelera_Borrar_Pregunta, entry.Title),
+            Textos.Papelera_Borrar_Titulo, destructive: true);
         if (!answer)
             return false;
 
@@ -119,8 +119,8 @@ public sealed partial class TrashViewModel : ObservableObject
     public bool EmptyAll()
     {
         var answer = Notice.Confirm(
-            $"¿Vaciar la papelera? Se borran del todo {Entries.Count} elemento(s).\n\nEsto no se puede deshacer.",
-            "Vaciar la papelera", destructive: true);
+            string.Format(Textos.Papelera_Vaciar_Pregunta, Entries.Count),
+            Textos.Papelera_Vaciar_Titulo, destructive: true);
         if (!answer)
             return false;
 

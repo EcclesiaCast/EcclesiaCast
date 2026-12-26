@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -23,13 +24,13 @@ public sealed partial class SongEditorViewModel : ObservableObject
 
     public SongEditorViewModel(Song? existing, IReadOnlyList<SlideTheme> themes)
     {
-        var choices = new List<SongThemeChoice> { new(null, "(Tema principal)") };
+        var choices = new List<SongThemeChoice> { new(null, Textos.Canciones_Editor_TemaPrincipal) };
         choices.AddRange(themes.Select(t => new SongThemeChoice(t.Id, t.Name)));
 
         // The song's own theme is not among the shared ones: offered apart, so
         // saving the lyrics does not take it away. Picking another one does.
         if (existing?.ThemeId is int own && choices.All(c => c.Id != own))
-            choices.Insert(1, new SongThemeChoice(own, "(Tema propio de esta canción)"));
+            choices.Insert(1, new SongThemeChoice(own, Textos.Canciones_Editor_TemaPropio));
 
         Themes = choices;
         SelectedTheme = choices.FirstOrDefault(c => c.Id == existing?.ThemeId) ?? choices[0];
@@ -38,7 +39,7 @@ public sealed partial class SongEditorViewModel : ObservableObject
         {
             _songId = existing.Id;
             _existingSections = existing.Sections;
-            WindowTitle = "Editar canción";
+            WindowTitle = Textos.Canciones_Editor_TituloEditar;
             InitialTitle = existing.Title;
             InitialArtist = existing.Artist;
             InitialCopyright = existing.Copyright ?? string.Empty;
@@ -46,7 +47,7 @@ public sealed partial class SongEditorViewModel : ObservableObject
         }
         else
         {
-            WindowTitle = "Nueva canción";
+            WindowTitle = Textos.Canciones_Editor_TituloNueva;
         }
     }
 
@@ -83,7 +84,7 @@ public sealed partial class SongEditorViewModel : ObservableObject
         var title = (titleText ?? string.Empty).Trim();
         if (title.Length == 0)
         {
-            Error = "La canción necesita un título.";
+            Error = Textos.Canciones_Editor_FaltaTitulo;
             return SongEditorField.Title;
         }
 
@@ -94,7 +95,7 @@ public sealed partial class SongEditorViewModel : ObservableObject
         if (sections.TrueForAll(s => string.IsNullOrWhiteSpace(s.Text))
             && (sections.Count == 0 || _existingSections.Exists(s => !string.IsNullOrWhiteSpace(s.Text))))
         {
-            Error = "La letra está vacía.";
+            Error = Textos.Canciones_Editor_LetraVacia;
             return SongEditorField.Lyrics;
         }
 

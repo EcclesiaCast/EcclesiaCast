@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -80,7 +81,7 @@ public sealed partial class MainViewModel
         HasUpdate = pending is not null;
         UpdateToolTip = pending is null
             ? string.Empty
-            : $"Hay una versión nueva de EcclesiaCast: la {pending.Version}. Tocá para ver qué trae y actualizar.";
+            : string.Format(Textos.Actualizar_HayNueva, pending.Version);
     }
 
     [RelayCommand]
@@ -90,7 +91,7 @@ public sealed partial class MainViewModel
     private async Task CheckForUpdatesAsync()
     {
         var before = StatusText;
-        StatusText = "Buscando actualizaciones…";
+        StatusText = Textos.Actualizar_Buscando;
         try
         {
             await _updates.CheckNowAsync();
@@ -98,7 +99,7 @@ public sealed partial class MainViewModel
         finally
         {
             // Only if nothing else has spoken in the meantime.
-            if (StatusText == "Buscando actualizaciones…")
+            if (StatusText == Textos.Actualizar_Buscando)
                 StatusText = before;
         }
     }

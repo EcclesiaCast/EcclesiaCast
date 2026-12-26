@@ -18,6 +18,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -186,7 +187,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
 
     [ObservableProperty]
     private string _statusText =
-        "Creá una canción con «➕ Agregar», o escribí un texto rápido y presioná Ctrl+Enter.";
+        Textos.Principal_CreaUnaCancion;
 
     /// <summary>Goes up by one every time something went wrong that the operator has to see: the window makes the status bar flash.</summary>
     [ObservableProperty]
@@ -469,7 +470,7 @@ public sealed partial class MainViewModel : ObservableObject, IRemoteHost
         IsListeningAvailable = HiddenFeatures.IsEnabled(paths.DataFolder, HiddenFeatures.FollowTheSong);
         _hasListenModel = speechEar.HasModel;
         _listenModelText =
-            $"Hace falta bajar una sola vez el reconocedor de voz ({speechEar.ModelSizeText}). Queda en esta PC; lo que escucha no sale de acá.";
+            string.Format(Textos.SeguirCancion_HayQueBajar, speechEar.ModelSizeText);
         _newWindowCapture = newWindowCapture;
         WindowPicker = windowPicker;
         _youTubeDownload = youTubeDownload;

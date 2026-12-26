@@ -18,6 +18,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -35,7 +36,7 @@ public sealed partial class MainViewModel
     private Logo? _selectedLogo;
 
     /// <summary>Name shown next to the Logo button; falls back when none is set up.</summary>
-    public string ActiveLogoName => SelectedLogo?.Name ?? "sin logo";
+    public string ActiveLogoName => SelectedLogo?.Name ?? Textos.Logos_SinLogo;
 
     /// <summary>True when the active logo is a file that can go behind the lyrics.</summary>
     public bool CanUseLogoAsBackground => SelectedLogo?.CanBeBackground == true;
@@ -61,9 +62,9 @@ public sealed partial class MainViewModel
             {
                 var starter = _logos.Save(new Logo
                 {
-                    Name = "Reunión general",
+                    Name = "Reunión general", // no se traduce (se guarda en la biblioteca)
                     Kind = LogoKind.Text,
-                    Text = "Bienvenidos",
+                    Text = "Bienvenidos", // no se traduce (se guarda y se proyecta)
                     Order = 0,
                 });
                 keepId ??= starter.Id;
@@ -157,7 +158,7 @@ public sealed partial class MainViewModel
         {
             _presentation.HideNamePlate();
             _patternOutput.Happens(ScreenEvent.LogoChosen);
-            StatusText = $"Logo: {logo.Name}.";
+            StatusText = string.Format(Textos.Logos_Elegido, logo.Name);
         }
     }
 
@@ -183,7 +184,7 @@ public sealed partial class MainViewModel
         if (existing is not null)
         {
             SelectedLogo = existing;
-            StatusText = $"«{existing.Name}» ya era un logo; quedó elegido ({Keys("F3")} lo muestra).";
+            StatusText = string.Format(Textos.Logos_YaEra, existing.Name, Keys("F3"));
             return;
         }
 
@@ -208,6 +209,6 @@ public sealed partial class MainViewModel
 
         LoadLogos(created.Id);
         RefreshLightCopies();
-        StatusText = $"«{created.Name}» agregado como logo ({Keys("F3")} lo muestra).";
+        StatusText = string.Format(Textos.Logos_Agregado, created.Name, Keys("F3"));
     }
 }

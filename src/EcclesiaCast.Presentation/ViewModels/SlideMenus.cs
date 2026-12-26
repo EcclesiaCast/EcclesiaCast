@@ -18,7 +18,7 @@ public static class SlideMenus
     {
         // A page of a presentation has no text to edit: only its properties.
         if (slide.Page is { } page)
-            return [new MenuRow(MenuRowKind.Item, "Propiedades…", Command: vm.InspectMediaCommand, CommandParameter: page)];
+            return [new MenuRow(MenuRowKind.Item, Textos.Diapositivas_Menu_Propiedades, Command: vm.InspectMediaCommand, CommandParameter: page)];
 
         if (slide.Verses is { } verses)
             return Verse(vm, slide, verses.Chapter, verses.Numbers);
@@ -79,12 +79,12 @@ public static class SlideMenus
         }
 
         rows.Add(MenuRow.Separator);
-        rows.Add(Row("Copiar", vm.CopySlideCommand));
-        rows.Add(Row("Pegar", vm.PasteSlideCommand));
-        rows.Add(Row("Duplicar", vm.DuplicateSlideCommand));
+        rows.Add(Row(Textos.Texto_Copiar, vm.CopySlideCommand));
+        rows.Add(Row(Textos.Texto_Pegar, vm.PasteSlideCommand));
+        rows.Add(Row(Textos.Biblioteca_Sermones_MenuDuplicar, vm.DuplicateSlideCommand));
         rows.Add(new MenuRow(MenuRowKind.Item, Textos.Diapositivas_Sermon_Nueva, Rows: SermonFormats(vm, slide)));
         rows.Add(MenuRow.Separator);
-        rows.Add(Row("Eliminar", vm.DeleteSlideCommand));
+        rows.Add(Row(Textos.Biblioteca_Sermones_MenuEliminar, vm.DeleteSlideCommand));
         return rows;
     }
 
@@ -96,13 +96,13 @@ public static class SlideMenus
     {
         var rows = new List<MenuRow>
         {
-            new(MenuRowKind.Item, $"Agregar {chapter}:{numbers} a la playlist",
+            new(MenuRowKind.Item, string.Format(Textos.Diapositivas_Menu_AgregarVersiculo, chapter, numbers),
                 Command: vm.AddVerseSlideToPlaylistCommand, CommandParameter: slide),
         };
 
         if (vm.RangeFromLive(slide) is var (first, last))
         {
-            rows.Add(new MenuRow(MenuRowKind.Item, $"Agregar {chapter}:{first}-{last} a la playlist",
+            rows.Add(new MenuRow(MenuRowKind.Item, string.Format(Textos.Diapositivas_Menu_AgregarPasaje, chapter, first, last),
                 Command: vm.AddRangeToSlideToPlaylistCommand, CommandParameter: slide));
         }
 
@@ -116,18 +116,18 @@ public static class SlideMenus
 
         return
         [
-            Row("Editar canción (diseño)", vm.EditSongDesignCommand),
-            Row("Edición rápida (solo texto)", vm.QuickEditSlideCommand),
-            Row("Editar como texto plano (canción)", vm.EditSongAsTextCommand),
-            new MenuRow(MenuRowKind.Item, "Tema de esta canción…", Command: vm.EditSongThemeCommand),
+            Row(Textos.Diapositivas_Menu_EditarDiseno, vm.EditSongDesignCommand),
+            Row(Textos.Diapositivas_Menu_EdicionRapida, vm.QuickEditSlideCommand),
+            Row(Textos.Diapositivas_Menu_TextoPlano, vm.EditSongAsTextCommand),
+            new MenuRow(MenuRowKind.Item, Textos.Diapositivas_Menu_Tema, Command: vm.EditSongThemeCommand),
             OwnBackground(vm, slide),
             MenuRow.Separator,
-            Row("Copiar", vm.CopySlideCommand),
-            Row("Pegar", vm.PasteSlideCommand),
-            Row("Duplicar", vm.DuplicateSlideCommand),
-            Row("Nueva diapositiva después de esta…", vm.NewSlideCommand),
+            Row(Textos.Texto_Copiar, vm.CopySlideCommand),
+            Row(Textos.Texto_Pegar, vm.PasteSlideCommand),
+            Row(Textos.Biblioteca_Sermones_MenuDuplicar, vm.DuplicateSlideCommand),
+            Row(Textos.Diapositivas_Menu_NuevaDespues, vm.NewSlideCommand),
             MenuRow.Separator,
-            Row("Eliminar", vm.DeleteSlideCommand),
+            Row(Textos.Biblioteca_Sermones_MenuEliminar, vm.DeleteSlideCommand),
         ];
     }
 

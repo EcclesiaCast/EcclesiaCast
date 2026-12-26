@@ -21,7 +21,7 @@ public static class NamePlateMenus
         var logos = vm.NamePlateLogoChoices();
         if (logos.Count > 0)
         {
-            rows.Add(new MenuRow(MenuRowKind.Item, "Tus logos", IsEnabled: false));
+            rows.Add(new MenuRow(MenuRowKind.Item, Textos.Placas_Menu_TusLogos, IsEnabled: false));
             foreach (var (name, path) in logos)
             {
                 rows.Add(new MenuRow(MenuRowKind.Item, (NamePlateMedia.IsVideo(path) ? "🎞 " : "🖼 ") + name,
@@ -31,7 +31,7 @@ public static class NamePlateMenus
             rows.Add(MenuRow.Separator);
         }
 
-        rows.Add(new MenuRow(MenuRowKind.Item, "Otra imagen o video de la computadora…",
+        rows.Add(new MenuRow(MenuRowKind.Item, Textos.Placas_Menu_OtraImagen,
             Command: vm.ChooseNamePlateFileCommand));
         return rows;
     }

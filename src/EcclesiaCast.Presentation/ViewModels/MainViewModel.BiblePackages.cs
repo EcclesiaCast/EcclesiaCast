@@ -1,6 +1,7 @@
 using System.IO;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Bible;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -51,8 +52,8 @@ public sealed partial class MainViewModel
 
             Log.Information("Biblias del instalador traídas a la biblioteca: {Names}", string.Join(", ", result.Imported));
             return result.Imported.Count == 1
-                ? $"Se instaló la Biblia «{result.Imported[0]}», que venía con el instalador."
-                : $"Se instalaron {result.Imported.Count} Biblias que venían con el instalador: {string.Join(", ", result.Imported)}.";
+                ? string.Format(Textos.PaqueteBiblias_InstaladaUna, result.Imported[0])
+                : string.Format(Textos.PaqueteBiblias_InstaladasVarias, result.Imported.Count, string.Join(", ", result.Imported));
         }
         catch (Exception ex)
         {
@@ -72,7 +73,7 @@ public sealed partial class MainViewModel
         var versions = _bibles.GetVersions();
         if (versions.Count == 0)
         {
-            StatusText = "No hay Biblias instaladas para guardar en un paquete.";
+            StatusText = Textos.PaqueteBiblias_NadaParaGuardar;
             return;
         }
 
@@ -80,17 +81,17 @@ public sealed partial class MainViewModel
         if (chosen is null)
             return;
 
-        var path = _dialogs.SaveFile(new SaveFileRequest("Exportar paquete de Biblias",
-            [new FileFilter("Paquete de Biblias (*.ecbiblias)", ["*.ecbiblias"])])
+        var path = _dialogs.SaveFile(new SaveFileRequest(Textos.PaqueteBiblias_ExportarTitulo,
+            [new FileFilter(Textos.PaqueteBiblias_Filtro, ["*.ecbiblias"])])
         {
-            FileName = "Biblias" + BiblePackage.Extension,
+            FileName = Textos.Copias_Restaurar_Biblias + BiblePackage.Extension,
             AddExtension = true,
             DefaultExtension = BiblePackage.Extension,
         });
         if (path is null)
             return;
 
-        StatusText = "Guardando el paquete de Biblias…";
+        StatusText = Textos.PaqueteBiblias_Guardando;
         try
         {
             await Task.Run(() =>
@@ -116,14 +117,14 @@ public sealed partial class MainViewModel
         catch (Exception ex)
         {
             Log.Error(ex, "Falló la exportación del paquete de Biblias a {Path}", path);
-            StatusText = "No se pudo guardar el paquete de Biblias.";
-            Notice.Show(ex.Message, "No se pudo guardar el archivo", NoticeKind.Error);
+            StatusText = Textos.PaqueteBiblias_NoSeGuardo;
+            Notice.Show(ex.Message, Textos.Biblia_Exportar_NoSeGuardo, NoticeKind.Error);
             return;
         }
 
         StatusText = chosen.Count == 1
-            ? "Paquete guardado con 1 Biblia. Se abre con «Importar paquete de Biblias» en el menú Biblias."
-            : $"Paquete guardado con {chosen.Count} Biblias. Se abre con «Importar paquete de Biblias» en el menú Biblias.";
+            ? Textos.PaqueteBiblias_GuardadoUna
+            : string.Format(Textos.PaqueteBiblias_GuardadoVarias, chosen.Count);
         Log.Information("Paquete de Biblias exportado: {Count} versiones a {Path}", chosen.Count, path);
     }
 
@@ -131,8 +132,8 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private async Task ImportBiblePackageAsync()
     {
-        var file = _dialogs.OpenFile(new OpenFileRequest("Importar paquete de Biblias",
-            [new FileFilter("Paquete de Biblias (*.ecbiblias)", ["*.ecbiblias"])]));
+        var file = _dialogs.OpenFile(new OpenFileRequest(Textos.PaqueteBiblias_ImportarTitulo,
+            [new FileFilter(Textos.PaqueteBiblias_Filtro, ["*.ecbiblias"])]));
         if (file is null)
             return;
 
@@ -150,13 +151,13 @@ public sealed partial class MainViewModel
         catch (Exception ex) when (ex is IOException or FormatException or UnauthorizedAccessException)
         {
             Log.Warning(ex, "No se pudo leer el paquete de Biblias {Path}", path);
-            Notice.Show(ex.Message, "No se pudo leer el paquete", NoticeKind.Error);
+            Notice.Show(ex.Message, Textos.PaqueteBiblias_NoSeLeyo, NoticeKind.Error);
             return;
         }
 
         if (entries.Count == 0)
         {
-            Notice.Show("El paquete no trae ninguna Biblia.", kind: NoticeKind.Warning);
+            Notice.Show(Textos.PaqueteBiblias_Vacio, kind: NoticeKind.Warning);
             return;
         }
 
@@ -170,7 +171,7 @@ public sealed partial class MainViewModel
             return;
 
         var hadVersions = BibleVersionOptions.Count > 0;
-        StatusText = "Importando Biblias del paquete…";
+        StatusText = Textos.PaqueteBiblias_Importando;
         var imported = new List<string>();
         var failed = new List<string>();
         var replaced = new List<(IReadOnlyList<int> OldIds, int NewId)>();
@@ -212,13 +213,13 @@ public sealed partial class MainViewModel
 
         StatusText = imported.Count switch
         {
-            0 => "No se importó ninguna Biblia del paquete.",
-            1 => $"Se importó la Biblia «{imported[0]}».",
-            _ => $"Se importaron {imported.Count} Biblias: {string.Join(", ", imported)}.",
+            0 => Textos.PaqueteBiblias_NadaImportado,
+            1 => string.Format(Textos.PaqueteBiblias_ImportadaUna, imported[0]),
+            _ => string.Format(Textos.PaqueteBiblias_ImportadasVarias, imported.Count, string.Join(", ", imported)),
         };
         if (failed.Count > 0)
         {
-            Notice.Show($"No se pudo leer: {string.Join(", ", failed)}.", kind: NoticeKind.Warning);
+            Notice.Show(string.Format(Textos.PaqueteBiblias_NoSeLeyeron, string.Join(", ", failed)), kind: NoticeKind.Warning);
         }
 
         Log.Information("Paquete de Biblias importado: {Imported} (fallaron {Failed})",
@@ -245,13 +246,13 @@ public sealed partial class MainViewModel
             return plan;
 
         var othersToo = repeated.Count < plan.Count;
-        var question = BibleInstallPlanner.ReplaceQuestion(
+        var question = ReplaceQuestion(
             repeated.Select(p => entryOf(p.Item).Abbreviation).ToList(), verb, othersToo);
 
         if (othersToo)
         {
             // Yes / No / Cancel; closing the notice counts as Cancel.
-            return Notice.Choose(question, "Sí", "No", "Cancelar", "EcclesiaCast") switch
+            return Notice.Choose(question, Textos.DisenoSermon_Si, Textos.DisenoSermon_No, Textos.Actualizar_Cancelar, "EcclesiaCast") switch
             {
                 true => plan,
                 false => plan.Where(p => p.Replaces.Count == 0).ToList(),
@@ -261,7 +262,26 @@ public sealed partial class MainViewModel
 
         // Yes / No: anything but Yes brings nothing in. With the system box the
         // window could not be closed any other way; here closing counts as No.
-        return Notice.Confirm(question, "Sí", "No", "EcclesiaCast") ? plan : null;
+        return Notice.Confirm(question, Textos.DisenoSermon_Si, Textos.DisenoSermon_No, "EcclesiaCast") ? plan : null;
+    }
+
+    /// <summary>
+    /// The question of <see cref="BibleInstallPlanner.ReplaceQuestion"/> (Core,
+    /// which only speaks Spanish and also serves WPF), in the language of the
+    /// program. <paramref name="verb"/> is «bajar» or «importar».
+    /// </summary>
+    private static string ReplaceQuestion(IReadOnlyList<string> names, string verb, bool othersToo)
+    {
+        var one = names.Count == 1;
+        var download = verb == "bajar";
+        var text = one
+            ? string.Format(download ? Textos.Biblia_Reemplazar_UnaBajar : Textos.Biblia_Reemplazar_UnaImportar, names[0])
+            : string.Format(download ? Textos.Biblia_Reemplazar_VariasBajar : Textos.Biblia_Reemplazar_VariasImportar, string.Join(", ", names));
+        if (othersToo)
+            text += one
+                ? download ? Textos.Biblia_Reemplazar_SiNoUnaBajar : Textos.Biblia_Reemplazar_SiNoUnaImportar
+                : download ? Textos.Biblia_Reemplazar_SiNoVariasBajar : Textos.Biblia_Reemplazar_SiNoVariasImportar;
+        return text;
     }
 
     /// <summary>

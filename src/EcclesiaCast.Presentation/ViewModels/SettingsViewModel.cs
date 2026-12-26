@@ -25,7 +25,7 @@ public sealed class SettingsViewModel(MainViewModel main, IPlatformInfo platform
     public bool ShowUpdateCheck => platform.IsAvailable(Feature.Updates);
 
     /// <summary>The name of that section: its pill and its title.</summary>
-    public string UpdatesTitle => ShowUpdateCheck ? "Actualizaciones" : "Contador de uso";
+    public string UpdatesTitle => ShowUpdateCheck ? Textos.Actualizar_Aviso_Titulo : Textos.Ajustes_Actualizaciones_Contador;
 
     public string SoundText => SystemTexts.RestartSound(platform.System);
 

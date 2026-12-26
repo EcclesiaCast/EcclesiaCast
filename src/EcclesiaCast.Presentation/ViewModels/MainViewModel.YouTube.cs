@@ -35,35 +35,34 @@ public sealed partial class MainViewModel
         if (!_webEngine.IsRuntimeAvailable())
         {
             Notice.Show(
-                "Es el Microsoft Edge WebView2, que EcclesiaCast usa para YouTube.\n\n" +
-                "Se descarga gratis desde el sitio de Microsoft; en Windows 11 suele venir instalado.",
-                "Falta el runtime de WebView2");
+                Textos.YouTube_WebView2_Explicacion,
+                Textos.Web_WebView2_Titulo);
             return;
         }
 
         var ids = _youTube.Browse();
-        AddYouTubeVideos(ids, "desde el navegador");
+        AddYouTubeVideos(ids, fromBrowser: true);
     }
 
     /// <summary>Adds a video from a pasted link.</summary>
     [RelayCommand]
     private void AddYouTubeLink()
     {
-        var text = _textPrompt.Ask("Agregar de YouTube", "Pegá el link del video:");
+        var text = _textPrompt.Ask(Textos.Medios_YouTube_Repetido_Titulo, Textos.YouTube_PegaLink);
         if (string.IsNullOrWhiteSpace(text))
             return;
 
         var id = YouTubeUrl.TryParseVideoId(text);
         if (id is null)
         {
-            StatusText = "Ese link no parece un video de YouTube.";
+            StatusText = Textos.YouTube_LinkInvalido;
             return;
         }
 
-        AddYouTubeVideos([id], "por link");
+        AddYouTubeVideos([id], fromBrowser: false);
     }
 
-    private void AddYouTubeVideos(IReadOnlyList<string> videoIds, string source)
+    private void AddYouTubeVideos(IReadOnlyList<string> videoIds, bool fromBrowser)
     {
         var fresh = videoIds
             .Distinct()
@@ -74,7 +73,7 @@ public sealed partial class MainViewModel
             if (videoIds.Distinct().ToList() is [var only])
                 OfferYouTubeAgain(only);
             else if (videoIds.Count > 0)
-                StatusText = "Esos videos ya estaban en la biblioteca.";
+                StatusText = Textos.YouTube_YaEstaban;
             return;
         }
 
@@ -85,13 +84,13 @@ public sealed partial class MainViewModel
         // 5) there is nothing to pick: it is downloaded.
         var canPlayOnline = _platformInfo.IsAvailable(Feature.YouTubeLive);
         var choice = !canPlayOnline ? 1 : _textPrompt.Choose(
-            "Agregar de YouTube",
+            Textos.Medios_YouTube_Repetido_Titulo,
             fresh.Count == 1
-                ? "¿Cómo querés usar este video?"
-                : $"¿Cómo querés usar estos {fresh.Count} videos?",
+                ? Textos.YouTube_ComoUsar_Uno
+                : string.Format(Textos.YouTube_ComoUsar_Varios, fresh.Count),
             [
-                "🌐  Reproducir por internet",
-                "💾  Descargar para usar sin internet",
+                Textos.YouTube_PorInternet,
+                Textos.YouTube_Descargar,
             ]);
         if (choice < 0)
             return;
@@ -110,8 +109,7 @@ public sealed partial class MainViewModel
 
         if (choice == 0)
         {
-            StatusText = $"{fresh.Count} video(s) de YouTube agregado(s) {source}, para reproducir por internet. "
-                       + "En un momento toman el título del video.";
+            StatusText = string.Format(fromBrowser ? Textos.YouTube_Agregados_Navegador : Textos.YouTube_Agregados_Link, fresh.Count);
             _ = FillYouTubeTitlesAsync();
             return;
         }
@@ -128,7 +126,7 @@ public sealed partial class MainViewModel
         StatusText = downloaded == fresh.Count
             ? StatusText
             : canPlayOnline
-                ? $"Se bajaron {downloaded} de {fresh.Count}. Los que no, quedaron en «{tab}» para reproducir por internet."
+                ? string.Format(Textos.YouTube_Bajados, downloaded, fresh.Count, tab)
                 : string.Format(System.Globalization.CultureInfo.CurrentCulture,
                     Textos.Medios_YouTube_SinBajarSinReproducir, downloaded, fresh.Count, tab);
     }
@@ -234,7 +232,7 @@ public sealed partial class MainViewModel
     {
         if (item is not { Type: MediaType.YouTube } || string.IsNullOrWhiteSpace(item.YouTubeId))
         {
-            StatusText = "Elegí un video de YouTube para descargar.";
+            StatusText = Textos.YouTube_ElegiVideo;
             return;
         }
 
@@ -252,7 +250,7 @@ public sealed partial class MainViewModel
     {
         if (_youTubeDownload.Download(item.YouTubeId!, item.Name) is not { } path)
         {
-            StatusText = "La descarga no se completó.";
+            StatusText = Textos.YouTube_NoSeCompleto;
             return false;
         }
 
@@ -270,7 +268,7 @@ public sealed partial class MainViewModel
         LoadMedia();
         SelectedMediaTab = targetTab;
         RefreshLightCopies();
-        StatusText = $"«{name}» descargado y agregado a «{targetTab}».";
+        StatusText = string.Format(Textos.YouTube_Descargado, name, targetTab);
         return true;
     }
 
@@ -304,7 +302,7 @@ public sealed partial class MainViewModel
             // notice the change.
             if (_presentation.Background?.Id == item.Id)
                 _presentation.RefreshBackground(Resolved(item).Clone(), ResolveFill(item));
-            StatusText = $"«{item.Name}» actualizado.";
+            StatusText = string.Format(Textos.Medios_Actualizado, item.Name);
         }
     }
 
@@ -323,14 +321,14 @@ public sealed partial class MainViewModel
         string? original = null;
         if (!DocumentImporter.HasSource(item.Path))
         {
-            original = _dialogs.OpenFile(new OpenFileRequest($"Elegí el documento original de «{item.Name}»",
-                [new FileFilter("PDF y PowerPoint", ["*.pdf", "*.pptx", "*.ppt"])]));
+            original = _dialogs.OpenFile(new OpenFileRequest(string.Format(Textos.Medios_Documento_ElegiOriginal, item.Name),
+                [new FileFilter(Textos.Medios_Filtro_Documentos, ["*.pdf", "*.pptx", "*.ppt"])]));
             if (original is null)
                 return;
         }
 
-        NoteAction($"Volver a importar en alta calidad «{item.Name}»");
-        StatusText = "Dibujando de nuevo las páginas del documento… puede tardar un rato.";
+        NoteAction(string.Format(Textos.Medios_Documento_ReimportarAccion, item.Name));
+        StatusText = Textos.Medios_Documento_Redibujando;
         var result = await DocumentImporter.ReimportAsync(item.Path, original);
         if (result.Error is not null)
         {
@@ -358,7 +356,7 @@ public sealed partial class MainViewModel
         if (pages.FirstOrDefault(p => p.Id == _presentation.Background?.Id) is { } onScreen)
             _presentation.RefreshBackground(Resolved(onScreen).Clone(), ResolveFill(onScreen));
 
-        StatusText = $"{pages.Count} página(s) dibujadas de nuevo en alta calidad.";
+        StatusText = string.Format(Textos.Medios_Documento_Redibujadas, pages.Count);
     }
 
     [RelayCommand]
@@ -366,7 +364,7 @@ public sealed partial class MainViewModel
     {
         if (item is null || !File.Exists(item.Path))
         {
-            StatusText = "No se encuentra el archivo.";
+            StatusText = Textos.Audio_NoSeEncuentra;
             return;
         }
 
@@ -393,25 +391,24 @@ public sealed partial class MainViewModel
 
         if (alwaysAsk || items.Count > 1)
         {
-            var what = items.Count == 1 ? $"«{items[0].Name}»" : $"{items.Count} medios";
+            var what = items.Count == 1 ? $"«{items[0].Name}»" : string.Format(Textos.Copias_Restaurar_VariosMedios, items.Count);
             var answer = _textPrompt.Choose(
-                "Quitar de la biblioteca",
-                $"Se va a quitar {what} de la biblioteca. Los archivos de tu computadora no se borran "
-                + "(sólo las páginas de un PDF o una presentación que el programa dibujó).",
-                ["Quitar"]);
+                Textos.Medios_Quitar_Titulo,
+                string.Format(Textos.Medios_Quitar_Pregunta, what),
+                [Textos.Medios_Quitar_Boton]);
             if (answer != 0)
                 return;
         }
 
-        NoteAction(items.Count == 1 ? $"Quitar el medio «{items[0].Name}»" : $"Quitar {items.Count} medios");
+        NoteAction(items.Count == 1 ? string.Format(Textos.Medios_Quitar_AccionUno, items[0].Name) : string.Format(Textos.Medios_Quitar_AccionVarios, items.Count));
         foreach (var item in items)
             RemoveMediaCore(item);
 
         MediaSelection.Clear();
         LoadMedia();
         StatusText = items.Count == 1
-            ? $"«{items[0].Name}» quitado de la biblioteca."
-            : $"{items.Count} medios quitados de la biblioteca.";
+            ? string.Format(Textos.Medios_Quitar_Hecho, items[0].Name)
+            : string.Format(Textos.Medios_Quitar_HechoVarios, items.Count);
     }
 
     private void RemoveMediaCore(MediaItem item)

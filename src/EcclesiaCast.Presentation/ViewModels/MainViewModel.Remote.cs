@@ -20,6 +20,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -54,8 +55,8 @@ public sealed partial class MainViewModel
         if (!StartRemote())
         {
             Notice.Show(
-                "Puede que otro programa los esté usando.",
-                "No se pudo abrir ningún puerto para la salida de OBS",
+                Textos.Remoto_PuertosOcupados,
+                Textos.Remoto_SinPuertoObs,
                 NoticeKind.Warning);
             return;
         }
@@ -130,8 +131,8 @@ public sealed partial class MainViewModel
         if (!StartRemote())
         {
             Notice.Show(
-                "Puede que otro programa los esté usando.",
-                "No se pudo abrir ningún puerto para el control remoto",
+                Textos.Remoto_PuertosOcupados,
+                Textos.Remoto_SinPuertoControl,
                 NoticeKind.Warning);
             return;
         }
@@ -145,11 +146,11 @@ public sealed partial class MainViewModel
             IsRemoteRunning = false;
             // The TRANSMISIÓN view goes blank; showing it again turns the server back on.
             BroadcastPreviewAddress = null;
-            StatusText = "Control desde el celular apagado.";
+            StatusText = Textos.Remoto_Apagado;
         }
         else
         {
-            StatusText = $"Control desde el celular activo en {_remote!.Address}.";
+            StatusText = string.Format(Textos.Remoto_Activo, _remote!.Address);
         }
     }
 
@@ -189,13 +190,13 @@ public sealed partial class MainViewModel
         return new RemoteState(
             IsProjecting: IsProjecting,
             OutputState: _presentation.State.ToString(),
-            SlideLabel: Projection.SlideLabel ?? "En vivo",
+            SlideLabel: Projection.SlideLabel ?? Textos.Remoto_EnVivo,
             LiveText: Projection.Slide?.MainText ?? string.Empty,
             NextText: Projection.NextSlide?.MainText ?? string.Empty,
             Status: StatusText,
             Slides: slides,
             Playlist: playlist,
-            SongTitle: SelectedSong?.Title ?? (IsBibleTabActive ? "Biblia" : "EcclesiaCast"),
+            SongTitle: SelectedSong?.Title ?? (IsBibleTabActive ? Textos.Remoto_Biblia : "EcclesiaCast"),
             Presentations: presentations,
             // A page (or a media) on the air shows as its poster on the phone,
             // not as the words that were up before it.

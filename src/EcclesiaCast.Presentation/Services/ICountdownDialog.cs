@@ -6,7 +6,7 @@ namespace EcclesiaCast.Presentation.Services;
 /// <summary>What the operator chose last time, so they do not choose it again.</summary>
 public sealed record CountdownSettings(int Minutes, string Clock, string Heading, string FinishedMessage)
 {
-    public static readonly CountdownSettings Default = new(5, "10:30", "Empezamos en", "¡Bienvenidos!");
+    public static readonly CountdownSettings Default = new(5, "10:30", "Empezamos en", "¡Bienvenidos!"); // no se traduce: se proyecta
 
     /// <summary>The main screen, the stream (OBS / vMix) or both.</summary>
     public CountdownPlace Place { get; init; } = CountdownPlace.Screen;

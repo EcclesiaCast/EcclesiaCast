@@ -1,4 +1,5 @@
 using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.Services;
 
@@ -14,29 +15,29 @@ public static class Notice
 
     /// <summary>A notice with a single button.</summary>
     public static void Show(string message, string? title = null,
-        NoticeKind kind = NoticeKind.Info, string ok = "Entendido")
+        NoticeKind kind = NoticeKind.Info, string? ok = null)
     {
-        Run(message, title, kind, [ok], defaultIndex: 0, cancelIndex: 0, destructive: false);
+        Run(message, title, kind, [ok ?? Textos.Avisos_Entendido], defaultIndex: 0, cancelIndex: 0, destructive: false);
     }
 
     /// <summary>
     /// A two-button question: true when <paramref name="yes"/> was chosen. The texts
     /// are verbs of what happens ("Eliminar" / "Cancelar"), never "Sí" / "No".
     /// </summary>
-    public static bool Confirm(string message, string yes, string no = "Cancelar",
+    public static bool Confirm(string message, string yes, string? no = null,
         string? title = null, bool destructive = false)
     {
         var chosen = Run(message, title, destructive ? NoticeKind.Warning : NoticeKind.Question,
-            [no, yes], defaultIndex: 1, cancelIndex: 0, destructive);
+            [no ?? Textos.Actualizar_Cancelar, yes], defaultIndex: 1, cancelIndex: 0, destructive);
         return chosen == 1;
     }
 
     /// <summary>Three ways out: true = yes, false = no, null = cancel or the window was closed.</summary>
     public static bool? Choose(string message, string yes, string no,
-        string cancel = "Cancelar", string? title = null)
+        string? cancel = null, string? title = null)
     {
         var chosen = Run(message, title, NoticeKind.Question,
-            [cancel, no, yes], defaultIndex: 2, cancelIndex: 0, destructive: false);
+            [cancel ?? Textos.Actualizar_Cancelar, no, yes], defaultIndex: 2, cancelIndex: 0, destructive: false);
         return chosen switch { 2 => true, 1 => false, _ => null };
     }
 

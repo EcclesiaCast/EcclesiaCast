@@ -51,10 +51,10 @@ public sealed class NamePlateDesignerViewModel
     public IReadOnlyList<string> FontNames { get; }
 
     /// <summary>The ways in, in the order of their box.</summary>
-    public static IReadOnlyList<string> EnterNames { get; } = [.. NamePlateMedia.Animations.Select(a => a.Label)];
+    public static IReadOnlyList<string> EnterNames { get; } = [.. NamePlateMedia.Animations.Select(a => CoreTexts.NamePlateEnterName(a.Animation))];
 
     /// <summary>The ways out, in the order of their box.</summary>
-    public static IReadOnlyList<string> ExitNames { get; } = [.. NamePlateMedia.Exits.Select(a => a.Label)];
+    public static IReadOnlyList<string> ExitNames { get; } = [.. NamePlateMedia.Exits.Select(a => CoreTexts.NamePlateExitName(a.Exit))];
 
     /// <summary>The designs, in the order of <see cref="NamePlateDesign"/>: the index is the value.</summary>
     public static IReadOnlyList<string> DesignNames { get; } =
@@ -142,8 +142,8 @@ public sealed class NamePlateDesignerViewModel
         if (Index < 0 || _styles.Count <= 1)
             return false;
 
-        if (!Notice.Confirm($"¿Borrar el estilo «{Selected.Name}»? Las placas que lo usan pasan a «{_styles.First(s => s != Selected).Name}».",
-                "Borrar", title: "Borrar estilo", destructive: true))
+        if (!Notice.Confirm(string.Format(Textos.Placas_Disenador_BorrarPregunta, Selected.Name, _styles.First(s => s != Selected).Name),
+                Textos.Galeria_Borrar, title: Textos.Placas_Disenador_BorrarTitulo, destructive: true))
             return false;
 
         _styles.RemoveAt(Index);
@@ -162,7 +162,7 @@ public sealed class NamePlateDesignerViewModel
             .ToList();
         if (missing.Count == 0)
         {
-            Notice.Show("Ya están todos los estilos listos.", "Estilos de placa");
+            Notice.Show(Textos.Placas_Disenador_EstanTodos, Textos.Placas_Disenador_EstilosTitulo);
             return false;
         }
 

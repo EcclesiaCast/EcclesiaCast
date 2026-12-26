@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Bible;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -26,8 +27,7 @@ public sealed partial class BibleFormatHelpViewModel(IDialogs dialogs, IClipboar
 
     /// <summary>The help of «Guardar este ejemplo…» under the first format, naming the editor of this system.</summary>
     public string ExampleTip =>
-        "Guarda un archivo de ejemplo (Salmo 23 y Juan 3:16-17, Reina-Valera 1909) para abrirlo con "
-        + (IsMac ? "TextEdit" : "el Bloc de notas");
+        IsMac ? Textos.Biblia_Ejemplo_AyudaMac : Textos.Biblia_Ejemplo_AyudaWindows;
 
     /// <summary>What the last button did: «✓ Guardado: …», «✓ Copiado…».</summary>
     [ObservableProperty]
@@ -45,11 +45,11 @@ public sealed partial class BibleFormatHelpViewModel(IDialogs dialogs, IClipboar
         Save("Biblia-ejemplo.xml", new FileFilter("Zefania XML (*.xml)", ["*.xml"]), BibleImportHelp.ExampleZefaniaXml());
 
     public void SaveOpenSong() => Save("Biblia-ejemplo-opensong.xml",
-        new FileFilter("XML de OpenSong (*.xml)", ["*.xml"]), BibleImportHelp.ExampleOpenSongXml());
+        new FileFilter(Textos.Biblia_Ejemplo_FiltroOpenSong, ["*.xml"]), BibleImportHelp.ExampleOpenSongXml());
 
     private void Save(string suggestedName, FileFilter filter, string content)
     {
-        var path = dialogs.SaveFile(new SaveFileRequest("Guardar el ejemplo", [filter])
+        var path = dialogs.SaveFile(new SaveFileRequest(Textos.Biblia_Ejemplo_GuardarTitulo, [filter])
         {
             FileName = suggestedName,
             DefaultExtension = Path.GetExtension(suggestedName),
@@ -61,12 +61,12 @@ public sealed partial class BibleFormatHelpViewModel(IDialogs dialogs, IClipboar
         {
             // Without a byte-order mark: every importer and every editor reads it the same.
             File.WriteAllText(path, content, new UTF8Encoding(false));
-            Status = $"✓ Guardado: {Path.GetFileName(path)}";
+            Status = string.Format(Textos.Biblia_Ejemplo_Guardado, Path.GetFileName(path));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             Log.Warning(ex, "No se pudo guardar el ejemplo de Biblia {Path}", path);
-            Notice.Show(ex.Message, "No se pudo guardar el archivo", NoticeKind.Warning);
+            Notice.Show(ex.Message, Textos.Biblia_Exportar_NoSeGuardo, NoticeKind.Warning);
         }
     }
 
@@ -74,13 +74,13 @@ public sealed partial class BibleFormatHelpViewModel(IDialogs dialogs, IClipboar
     {
         try
         {
-            clipboard.SetText(BibleImportHelp.InstructionsForAi(IsMac ? "en una Mac" : "en Windows"));
-            Status = $"✓ Copiado. Pegalo en el chat de la IA ({(IsMac ? "⌘V" : "Ctrl+V")}).";
+            clipboard.SetText(BibleImportHelp.InstructionsForAi(IsMac ? "en una Mac" : "en Windows")); // no se traduce (va dentro del texto de Core)
+            Status = string.Format(Textos.Biblia_Ejemplo_Copiado, (IsMac ? "⌘V" : "Ctrl+V"));
         }
         catch (Exception ex) when (ex is COMException or InvalidOperationException or TimeoutException)
         {
             // Another program has the clipboard for a moment.
-            Status = "No se pudo copiar ahora: probá de nuevo.";
+            Status = Textos.Transmision_Salida_NoSeCopio;
         }
     }
 }

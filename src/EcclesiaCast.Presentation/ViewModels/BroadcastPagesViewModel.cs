@@ -52,7 +52,7 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
             _clipboard.SetText(where == StreamHost.ThisPc
                 ? _access.BroadcastAddressFor(channel)
                 : _access.StreamAddressFor(OutputChannels.Path(channel), where));
-            CopiedMessage = "✓ Copiada. Pegala en un «Browser Source» nuevo de OBS.";
+            CopiedMessage = Textos.Transmision_Salida_CopiadaObs;
         }
         catch (Exception ex)
         {
@@ -61,7 +61,7 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
         }
     }
 
-    private const string NotCopied = "No se pudo copiar ahora: probá de nuevo.";
+    private static string NotCopied => Textos.Transmision_Salida_NoSeCopio;
 
     /// <summary>The address of a page of the stream for OBS wherever it runs.</summary>
     public string AddressFor(string path, StreamHost where) => _access.StreamAddressFor(path, where);
@@ -75,7 +75,7 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
         try
         {
             _clipboard.SetText(address);
-            return "✓ Copiada.";
+            return Textos.Transmision_Salida_Copiada;
         }
         catch (Exception ex)
         {
@@ -103,15 +103,14 @@ public sealed partial class BroadcastPagesViewModel : ObservableObject
     public bool ChangeObsPin()
     {
         var confirmed = Notice.Confirm(
-            "Se genera un PIN nuevo para OBS y vMix. Las direcciones que ya pegaste dejan de funcionar " +
-            "hasta que copies las nuevas.\n\nEl PIN del celular no cambia.",
-            yes: "Cambiar el PIN de OBS",
-            title: "Cambiar el PIN de OBS");
+            Textos.Transmision_Salida_PinNuevo,
+            yes: Textos.Transmision_Salida_CambiarPin,
+            title: Textos.Transmision_Salida_CambiarPin);
         if (!confirmed)
             return false;
 
         _obsPinChanged(_access.ChangeObsPin());
-        CopiedMessage = "✓ PIN de OBS cambiado. Copiá las direcciones nuevas.";
+        CopiedMessage = Textos.Transmision_Salida_PinCambiado;
         return true;
     }
 

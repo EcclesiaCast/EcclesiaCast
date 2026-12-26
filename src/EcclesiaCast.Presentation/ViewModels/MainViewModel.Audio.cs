@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Audio;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -68,7 +69,7 @@ public sealed partial class MainViewModel
     [ObservableProperty]
     private int _audioVolume = 80;
 
-    public string AudioNowPlayingText => CurrentAudio is { } track ? track.Name : "Elegí un audio de la lista";
+    public string AudioNowPlayingText => CurrentAudio is { } track ? track.Name : Textos.Audio_ElegiUno;
 
     partial void OnCurrentAudioChanged(AudioTrackItem? oldValue, AudioTrackItem? newValue)
     {
@@ -143,9 +144,9 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void ImportAudio()
     {
-        var files = _dialogs.OpenFiles(new OpenFileRequest("Agregar audios",
+        var files = _dialogs.OpenFiles(new OpenFileRequest(Textos.Audio_Agregar,
         [
-            new FileFilter("Audios (mp3, wav, m4a, ogg, flac)", ["*.mp3", "*.wav", "*.m4a", "*.ogg", "*.flac"]),
+            new FileFilter(Textos.Audio_Filtro, ["*.mp3", "*.wav", "*.m4a", "*.ogg", "*.flac"]),
         ]));
         if (files is null)
             return;
@@ -185,11 +186,11 @@ public sealed partial class MainViewModel
 
         LoadAudioTracks();
 
-        var extra = (notAudio > 0 ? $" {notAudio} archivo(s) no se agregaron: sólo entran mp3, wav, m4a, ogg y flac." : string.Empty)
-                    + (repeated > 0 ? $" {repeated} ya estaba(n) en la lista." : string.Empty);
+        var extra = (notAudio > 0 ? string.Format(Textos.Audio_NoEntraron, notAudio) : string.Empty)
+                    + (repeated > 0 ? string.Format(Textos.Audio_Repetidos, repeated) : string.Empty);
         StatusText = added > 0
-            ? $"{added} audio(s) agregado(s) a la lista.{extra}"
-            : $"No se agregó ningún audio.{extra}";
+            ? string.Format(Textos.Audio_Agregados, added, extra)
+            : string.Format(Textos.Audio_NingunoAgregado, extra);
     }
 
     [RelayCommand]
@@ -197,7 +198,7 @@ public sealed partial class MainViewModel
     {
         if (SelectedAudio is not { } item)
         {
-            StatusText = "Elegí en la lista el audio que querés quitar.";
+            StatusText = Textos.Audio_ElegiQuitar;
             return;
         }
 
@@ -213,8 +214,8 @@ public sealed partial class MainViewModel
             SelectedAudio = AudioTracks[Math.Min(index, AudioTracks.Count - 1)];
 
         StatusText = item.IsYouTube
-            ? $"«{item.Name}» salió de la lista."
-            : $"«{item.Name}» salió de la lista. El archivo sigue en su lugar.";
+            ? string.Format(Textos.Audio_Salio, item.Name)
+            : string.Format(Textos.Audio_SalioArchivoSigue, item.Name);
     }
 
     [RelayCommand]
@@ -252,7 +253,7 @@ public sealed partial class MainViewModel
 
         SelectedAudio = selected;
         SaveAudioOrder();
-        StatusText = "Audios ordenados por nombre.";
+        StatusText = Textos.Audio_Ordenados;
     }
 
     /// <summary>
@@ -263,7 +264,7 @@ public sealed partial class MainViewModel
     public void RestartSound()
     {
         AudioOutputChanges.RequestRestart();
-        StatusText = "Sonido reiniciado: la música y los videos vuelven a abrir la salida de audio.";
+        StatusText = Textos.Audio_SonidoReiniciado;
     }
 
     // ── Clic derecho en un audio de la lista ─────────────────────
@@ -277,7 +278,7 @@ public sealed partial class MainViewModel
 
         AudioRepeat = AudioRepeatMode.One;
         PlayAudio(item);
-        StatusText = $"«{item.Name}» suena en bucle. Con 🔁 se vuelve a cambiar.";
+        StatusText = string.Format(Textos.Audio_EnBucle, item.Name);
     }
 
     /// <summary>Right click → «Guardar para usar sin internet»: the same as 💾, on the row that was clicked.</summary>
@@ -319,7 +320,7 @@ public sealed partial class MainViewModel
     {
         if (item is null || !File.Exists(item.Path))
         {
-            StatusText = "No se encuentra el archivo.";
+            StatusText = Textos.Audio_NoSeEncuentra;
             return;
         }
 
@@ -335,12 +336,12 @@ public sealed partial class MainViewModel
         try
         {
             _clipboardText.SetText($"https://www.youtube.com/watch?v={videoId}");
-            StatusText = "El link de YouTube quedó copiado.";
+            StatusText = Textos.Audio_LinkCopiado;
         }
         catch (Exception ex)
         {
             Log.Debug(ex, "No se pudo copiar el link");
-            StatusText = "No se pudo copiar el link: el portapapeles está ocupado.";
+            StatusText = Textos.Audio_LinkNoCopiado;
         }
     }
 
@@ -356,7 +357,7 @@ public sealed partial class MainViewModel
 
         if (!_audioPlayer.IsAvailable)
         {
-            StatusText = "El reproductor de audio no arrancó en esta computadora: no se puede reproducir.";
+            StatusText = Textos.Audio_ReproductorNoArranco;
             return;
         }
 
@@ -371,7 +372,7 @@ public sealed partial class MainViewModel
 
         if (!File.Exists(item.Path))
         {
-            StatusText = $"No se encuentra el archivo de «{item.Name}»: ¿lo movieron o lo borraron?";
+            StatusText = string.Format(Textos.Audio_NoSeEncuentraDe, item.Name);
             return;
         }
 
@@ -391,7 +392,7 @@ public sealed partial class MainViewModel
         catch (Exception ex)
         {
             Log.Error(ex, "No se pudo reproducir el audio {Path}", item.Path);
-            StatusText = $"No se pudo reproducir «{item.Name}».";
+            StatusText = string.Format(Textos.Audio_NoSePudo, item.Name);
             return false;
         }
 
@@ -402,8 +403,8 @@ public sealed partial class MainViewModel
         _audioTimer.Start();
         RefreshAudioProgress();
         StatusText = item.IsYouTube
-            ? $"Sonando de YouTube: «{item.Name}»."
-            : $"Sonando: «{item.Name}».";
+            ? string.Format(Textos.Audio_SonandoYouTube, item.Name)
+            : string.Format(Textos.Audio_Sonando, item.Name);
         return true;
     }
 
@@ -416,7 +417,7 @@ public sealed partial class MainViewModel
             var first = SelectedAudio ?? AudioTracks.FirstOrDefault();
             if (first is null)
             {
-                StatusText = "Agregá audios a la lista con ➕ para reproducirlos.";
+                StatusText = Textos.Audio_AgregaPara;
                 return;
             }
 
@@ -461,7 +462,7 @@ public sealed partial class MainViewModel
         if (AudioNavigator.NextPressed(AudioTracks.Count, index, AudioRepeat) is { } target)
             PlayAudio(AudioTracks[target]);
         else if (AudioTracks.Count > 0)
-            StatusText = "Es el último audio de la lista.";
+            StatusText = Textos.Audio_EsElUltimo;
     }
 
     [RelayCommand]
@@ -510,7 +511,7 @@ public sealed partial class MainViewModel
                 return;
             }
 
-            FinishAudio("Terminó el audio de YouTube.");
+            FinishAudio(Textos.Audio_TerminoYouTube);
             return;
         }
 
@@ -523,7 +524,7 @@ public sealed partial class MainViewModel
         }
 
         // The last one, and no repeat: the music does not start over by itself.
-        FinishAudio("Terminó el último audio de la lista.");
+        FinishAudio(Textos.Audio_TerminoUltimo);
     }
 
     private void FinishAudio(string message)
@@ -538,7 +539,7 @@ public sealed partial class MainViewModel
     private void OnAudioFailed()
     {
         var current = CurrentAudio;
-        var name = current?.Name ?? "el audio";
+        var name = current?.Name ?? Textos.Audio_ElAudio;
         StopAudio();
 
         if (current is not null && YouTubeAudio.TrackVideoId(current.Path) is { } videoId)
@@ -556,11 +557,11 @@ public sealed partial class MainViewModel
             // The sound brought from YouTube came damaged (a download cut short):
             // it is thrown away so the next ▶ brings it again.
             YtDlp.ForgetCachedAudio(videoId);
-            StatusText = $"No se pudo reproducir «{name}»: el audio llegó incompleto de YouTube. Tocá ▶ de nuevo y se vuelve a traer.";
+            StatusText = string.Format(Textos.Audio_IncompletoYouTube, name);
             return;
         }
 
-        StatusText = $"No se pudo reproducir «{name}»: el archivo puede estar dañado.";
+        StatusText = string.Format(Textos.Audio_Danado, name);
     }
 
     private void RefreshAudioProgress()

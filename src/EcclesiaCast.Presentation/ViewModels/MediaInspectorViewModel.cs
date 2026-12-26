@@ -68,15 +68,15 @@ public sealed class MediaInspectorViewModel
 
         // "Sin nada" first, then everything except this very item — filling a
         // background with itself would be a mirror facing a mirror.
-        var options = new List<MediaItem> { new() { Id = 0, Name = "(sólo el color)" } };
+        var options = new List<MediaItem> { new() { Id = 0, Name = Textos.Medios_Inspector_SoloColor } };
 
         // A picture or a video can fill its own bars with a soft copy of itself,
         // which makes it look like one picture with no border. The video's copy
         // is made from the frames it already decodes: no second player.
         if (item.Type == MediaType.Image)
-            options.Add(new MediaItem { Id = MediaItem.FillWithSelfId, Name = "(la misma imagen, desenfocada)" });
+            options.Add(new MediaItem { Id = MediaItem.FillWithSelfId, Name = Textos.Medios_Inspector_MismaImagen });
         else if (item.Type == MediaType.Video)
-            options.Add(new MediaItem { Id = MediaItem.FillWithSelfId, Name = "(el mismo video, desenfocado)" });
+            options.Add(new MediaItem { Id = MediaItem.FillWithSelfId, Name = Textos.Medios_Inspector_MismoVideo });
 
         options.AddRange(library
             .Where(m => m.Id != item.Id && m.Type != MediaType.YouTube)
@@ -106,9 +106,9 @@ public sealed class MediaInspectorViewModel
 
     public string TypeText => Item.Type switch
     {
-        MediaType.Video => "Video",
-        MediaType.YouTube => $"YouTube · {Item.YouTubeId}",
-        _ => "Imagen",
+        MediaType.Video => Textos.Medios_Inspector_Video,
+        MediaType.YouTube => string.Format(Textos.Medios_Inspector_YouTube, Item.YouTubeId),
+        _ => Textos.DisenoCancion_Figura_Imagen,
     };
 
     /// <summary>The choice in the list of fills for an id (the first one, the colour, when it is not there).</summary>
@@ -172,12 +172,12 @@ public sealed class MediaInspectorViewModel
     public static string EventNote(DateTime? date, double archiveDays, DateTime today)
     {
         if (date is not { } chosen)
-            return "Sin fecha: no vence. Con la fecha de un evento, pasa sola a «Eventos pasados» unos días después.";
+            return Textos.Medios_Inspector_SinFecha;
 
         var day = MediaExpiry.MovesOn(chosen, (int)archiveDays)!.Value;
         return day <= today
-            ? $"Esa fecha ya pasó: al guardar se mueve a «{MediaExpiry.ArchiveTab}»."
-            : $"Pasa a «{MediaExpiry.ArchiveTab}» el {MediaExpiry.Format(day)}.";
+            ? string.Format(Textos.Medios_Inspector_FechaPasada, MediaExpiry.ArchiveTab)
+            : string.Format(Textos.Medios_Inspector_PasaA, MediaExpiry.ArchiveTab, MediaExpiry.Format(day));
     }
 
     /// <summary>Opens the colour picker on the colour shown; null when the operator cancelled.</summary>

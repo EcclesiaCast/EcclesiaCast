@@ -42,7 +42,7 @@ public sealed partial class YouTubeDownloadViewModel : ObservableObject
         _name = name;
         _download = download;
         _explain = explain ?? YtDlp.Explain;
-        Title = $"Descargando «{name}»";
+        Title = string.Format(Textos.YouTube_Descarga_Titulo, name);
         _installFfmpeg = installFfmpeg;
         ShowQuality(hasFfmpeg);
     }
@@ -66,7 +66,7 @@ public sealed partial class YouTubeDownloadViewModel : ObservableObject
     private bool _canActivateFullHd;
 
     [ObservableProperty]
-    private string _status = "Preparando…";
+    private string _status = Textos.YouTube_Descarga_Preparando;
 
     [ObservableProperty]
     private bool _isIndeterminate = true;
@@ -76,7 +76,7 @@ public sealed partial class YouTubeDownloadViewModel : ObservableObject
     private double _percent;
 
     [ObservableProperty]
-    private string _closeText = "Cancelar";
+    private string _closeText = Textos.Actualizar_Cancelar;
 
     /// <summary>The window has to close now.</summary>
     public event Action? CloseRequested;
@@ -131,19 +131,19 @@ public sealed partial class YouTubeDownloadViewModel : ObservableObject
 
             if (DownloadedPath is null)
             {
-                Status = "yt-dlp terminó pero no encontré el archivo descargado.";
+                Status = Textos.YouTube_Descarga_SinArchivo;
                 Log.Warning("yt-dlp no informó el archivo de {Id}", _videoId);
                 Finish();
                 return;
             }
 
-            Status = "Listo.";
+            Status = Textos.YouTube_Descarga_Listo;
             Percent = 100;
             CloseRequested?.Invoke();
         }
         catch (OperationCanceledException)
         {
-            Status = "Descarga cancelada.";
+            Status = Textos.SeguirCancion_Modelo_Cancelado;
             Finish();
         }
         catch (Exception ex)
@@ -228,6 +228,6 @@ public sealed partial class YouTubeDownloadViewModel : ObservableObject
         _finished = true;
         CanActivateFullHd = false;
         IsIndeterminate = false;
-        CloseText = "Cerrar";
+        CloseText = Textos.Actualizar_Cerrar;
     }
 }

@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -63,10 +64,10 @@ public static class TopBarMenus
         }
 
         if (vm.Logos.Count == 0)
-            rows.Add(new MenuRow(MenuRowKind.Item, "(todavía no hay logos)", IsEnabled: false));
+            rows.Add(new MenuRow(MenuRowKind.Item, Textos.Menu_Logos_Ninguno, IsEnabled: false));
 
         rows.Add(MenuRow.Separator);
-        rows.Add(new MenuRow(MenuRowKind.Item, "Administrar logos…", Command: vm.OpenLogosCommand));
+        rows.Add(new MenuRow(MenuRowKind.Item, Textos.Menu_Logos_Administrar, Command: vm.OpenLogosCommand));
         return rows;
     }
 
@@ -76,7 +77,7 @@ public static class TopBarMenus
     /// </summary>
     public static IReadOnlyList<MenuRow> Stage(MainViewModel vm)
     {
-        var rows = new List<MenuRow> { MenuRow.Title("Escenario") };
+        var rows = new List<MenuRow> { MenuRow.Title(Textos.Menu_Escenario_Titulo) };
         foreach (var layout in vm.StageLayouts)
         {
             rows.Add(new MenuRow(MenuRowKind.Item, layout.Name, Checkable: true,
@@ -84,10 +85,10 @@ public static class TopBarMenus
                 Click: () => vm.SelectStageLayoutCommand.Execute(layout)));
         }
 
-        rows.Add(new MenuRow(MenuRowKind.Item, "✏️  Editar los escenarios…", Command: vm.EditStageCommand));
+        rows.Add(new MenuRow(MenuRowKind.Item, Textos.Menu_Escenario_Editar, Command: vm.EditStageCommand));
 
         rows.Add(MenuRow.Separator);
-        rows.Add(MenuRow.Title("Pantalla del escenario"));
+        rows.Add(MenuRow.Title(Textos.Menu_Escenario_Pantalla));
         foreach (var display in vm.StageDisplays)
         {
             rows.Add(new MenuRow(MenuRowKind.Item, display.Label, Checkable: true,
@@ -96,7 +97,7 @@ public static class TopBarMenus
         }
 
         rows.Add(MenuRow.Separator);
-        rows.Add(new MenuRow(MenuRowKind.Item, "⟲  Poner el cronómetro en cero", Command: vm.ResetStageTimerCommand));
+        rows.Add(new MenuRow(MenuRowKind.Item, Textos.Menu_Escenario_Cronometro, Command: vm.ResetStageTimerCommand));
         return rows;
     }
 }

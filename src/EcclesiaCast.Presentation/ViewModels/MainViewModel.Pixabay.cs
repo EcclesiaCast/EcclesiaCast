@@ -2,6 +2,7 @@ using System.IO;
 using System.Net;
 using System.Net.Http;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -119,7 +120,7 @@ public sealed partial class MainViewModel : Services.IPixabayLibrary
         cancel.ThrowIfCancellationRequested();
         if (ready.Count > 0)
         {
-            NoteAction($"Agregar {ready.Count} fondo(s) de Pixabay a «{SelectedMediaTab}»");
+            NoteAction(string.Format(Textos.Medios_Pixabay_Accion, ready.Count, SelectedMediaTab));
             ImportMediaFiles(ready);
             Log.Information("Fondos de Pixabay agregados: {Count} (fallaron {Failed})", ready.Count, failed);
         }
@@ -153,8 +154,8 @@ public sealed partial class MainViewModel : Services.IPixabayLibrary
                     {
                         lastPercent = percent;
                         progress.Report(total == 1
-                            ? $"Bajando… {Math.Max(percent, 0)}%"
-                            : $"Bajando {number} de {total}… {Math.Max(percent, 0)}%");
+                            ? string.Format(Textos.Medios_Pixabay_Bajando, Math.Max(percent, 0))
+                            : string.Format(Textos.Medios_Pixabay_BajandoDe, number, total, Math.Max(percent, 0)));
                     }
                 }
             }

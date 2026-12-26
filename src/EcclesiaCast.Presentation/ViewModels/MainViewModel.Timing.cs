@@ -18,6 +18,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -35,7 +36,7 @@ public sealed partial class MainViewModel
 
     /// <summary>Name of the section the timer is on.</summary>
     [ObservableProperty]
-    private string _currentSectionName = "Agregá una sección";
+    private string _currentSectionName = Textos.Tiempos_AgregaSeccion;
 
     /// <summary>What is left of that section; «-2:15» once it is over.</summary>
     [ObservableProperty]
@@ -125,7 +126,7 @@ public sealed partial class MainViewModel
             Clocks.HasSection = false;
             Clocks.SectionName = string.Empty;
             Clocks.Section.Load(TimeSpan.Zero);
-            CurrentSectionName = "Agregá una sección";
+            CurrentSectionName = Textos.Tiempos_AgregaSeccion;
         }
         else
         {
@@ -195,7 +196,7 @@ public sealed partial class MainViewModel
         var index = MeetingSections.IndexOf(row);
         if (MeetingPlan.NextIndex(index, MeetingSections.Count) is not int next)
         {
-            StatusText = $"«{row.Name}» es la última sección.";
+            StatusText = string.Format(Textos.Tiempos_UltimaSeccion, row.Name);
             return;
         }
 
@@ -216,7 +217,7 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void AddSection()
     {
-        var row = new MeetingSectionRow(new MeetingSection("Sección nueva", 10));
+        var row = new MeetingSectionRow(new MeetingSection("Sección nueva", 10)); // no se traduce (se guarda)
         AddSectionRow(row);
         SaveMeetingSections();
         if (MeetingSections.Count == 1)

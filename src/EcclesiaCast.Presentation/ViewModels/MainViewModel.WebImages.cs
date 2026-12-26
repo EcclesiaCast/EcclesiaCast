@@ -3,6 +3,7 @@ using System.Net.Http;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Web;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -49,7 +50,7 @@ public sealed partial class MainViewModel
         if (!EnsureWebRuntime() || WebHost is null)
             return;
 
-        NoteAction("Abrir la búsqueda de imágenes");
+        NoteAction(Textos.Web_Imagenes_Accion_Abrir);
         IsWebPanelOpen = true;
         var query = WebImageQuery.Trim();
         if (query.Length > 0)
@@ -57,8 +58,7 @@ public sealed partial class MainViewModel
         else
             WebHost.Open("https://www.google.com/imghp?hl=es");
 
-        StatusText = $"Google Imágenes en el panel web. Clic en una imagen para verla grande y, sobre la grande, "
-                     + $"clic derecho → «Agregar a medios» (va a «{SelectedMediaTab}»).";
+        StatusText = string.Format(Textos.Web_Imagenes_Ayuda, SelectedMediaTab);
     }
 
     /// <summary>The buttons of the image row: <paramref name="kind"/> is «images» or «gifs».</summary>
@@ -68,7 +68,7 @@ public sealed partial class MainViewModel
         var query = WebImageQuery.Trim();
         if (query.Length == 0)
         {
-            StatusText = "Escribí qué imagen buscás (por ejemplo: cruz, paloma, fuego).";
+            StatusText = Textos.Web_Imagenes_SinTexto;
             return;
         }
 
@@ -76,11 +76,10 @@ public sealed partial class MainViewModel
             return;
 
         var animated = kind == "gifs";
-        NoteAction($"Buscar {(animated ? "GIF" : "imágenes")} de «{query}»");
+        NoteAction(string.Format(animated ? Textos.Web_Imagenes_BuscarGif : Textos.Web_Imagenes_BuscarImagenes, query));
         IsWebPanelOpen = true;
         WebHost.Open(WebImages.SearchUrl(query, animated, WebImageFreeOnly).AbsoluteUri);
-        StatusText = $"Buscando «{query}» en Google Imágenes. Clic en una imagen para verla grande y, sobre la grande, "
-                     + $"clic derecho → «Agregar a medios» (va a «{SelectedMediaTab}»).";
+        StatusText = string.Format(Textos.Web_Imagenes_Buscando, query, SelectedMediaTab);
     }
 
     private void OnWebImageChosen(object? sender, WebImageChosen chosen) => _ = AddWebImageAsync(chosen);
@@ -94,8 +93,7 @@ public sealed partial class MainViewModel
     {
         if (string.IsNullOrEmpty(chosen.Source))
         {
-            ShowStatusError("No encontré una imagen para agregar. Hacé clic en una imagen de Google para abrirla en grande "
-                         + "a la derecha y probá de nuevo (clic derecho sobre ella o «➕ Agregar la abierta»).");
+            ShowStatusError(Textos.Web_Imagenes_NoEncontre);
             return;
         }
 
@@ -103,25 +101,24 @@ public sealed partial class MainViewModel
         // in the library. Better to say how to get the real one.
         if (chosen.IsThumbnail)
         {
-            ShowStatusError("Eso es la miniatura de Google y se vería borrosa. Hacé clic en la imagen para verla grande "
-                         + "a la derecha y probá con clic derecho sobre la grande.");
+            ShowStatusError(Textos.Web_Imagenes_EsMiniatura);
             return;
         }
 
-        StatusText = "Bajando la imagen…";
+        StatusText = Textos.Web_Imagenes_Bajando;
         try
         {
             var bytes = WebImages.FromDataUri(chosen.Source) ?? await DownloadWebImageAsync(chosen);
             if (bytes is null)
             {
-                ShowStatusError("No se pudo bajar la imagen: el sitio no la dejó. Probá con otra.");
+                ShowStatusError(Textos.Web_Imagenes_NoSeBajo);
                 return;
             }
 
             var extension = WebImages.ExtensionFor(bytes.AsSpan(0, Math.Min(bytes.Length, 16)));
             if (extension is null)
             {
-                ShowStatusError("Eso no es una imagen que se pueda agregar. Hacé clic en la imagen para verla grande y probá sobre la grande.");
+                ShowStatusError(Textos.Web_Imagenes_NoEsImagen);
                 return;
             }
 
@@ -133,17 +130,16 @@ public sealed partial class MainViewModel
             await File.WriteAllBytesAsync(path, bytes);
 
             var size = _images.ReadSize(bytes);
-            NoteAction($"Agregar la imagen «{baseName}» de Google a los medios");
+            NoteAction(string.Format(Textos.Web_Imagenes_AgregarAccion, baseName));
             ImportMediaFiles([path]);
 
             if (size is { Width: < WebImages.SmallWidth } small)
-                StatusText = $"Imagen «{baseName}» agregada a «{SelectedMediaTab}», pero es chica ({small.Width}×{small.Height}): "
-                             + "en una pantalla grande se va a ver pixelada. Si podés, elegí una más grande.";
+                StatusText = string.Format(Textos.Web_Imagenes_Chica, baseName, SelectedMediaTab, small.Width, small.Height);
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or UnauthorizedAccessException)
         {
             Log.Warning(ex, "No se pudo agregar la imagen {Source}", chosen.Source);
-            ShowStatusError("No se pudo bajar la imagen. Revisá la conexión a internet y probá de nuevo.");
+            ShowStatusError(Textos.Web_Imagenes_SinConexion);
         }
     }
 

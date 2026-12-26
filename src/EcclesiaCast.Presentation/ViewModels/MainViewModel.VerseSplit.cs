@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -92,8 +93,8 @@ public sealed partial class MainViewModel
         }
 
         StatusText = BibleSplitOn
-            ? $"Versículos largos divididos en diapositivas de hasta {(int)BibleSplitChars} caracteres (queda en el tema de la Biblia)."
-            : "Los versículos ya no se dividen por cantidad de caracteres (queda en el tema de la Biblia).";
+            ? string.Format(Textos.Versiculos_Dividir_Si, (int)BibleSplitChars)
+            : Textos.Versiculos_Dividir_No;
     }
 
     /// <summary>The phone's «Dividir»: 0 turns it off, −1 on with the number there is, any other is the number.</summary>

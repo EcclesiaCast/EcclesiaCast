@@ -26,11 +26,11 @@ public sealed partial class PixabayCardViewModel(PixabayHit hit, bool alreadyHav
 
     public bool HasDuration => Hit.DurationText.Length > 0;
 
-    public string AuthorLine => string.IsNullOrWhiteSpace(Hit.Author) ? "Pixabay" : $"de {Hit.Author}";
+    public string AuthorLine => string.IsNullOrWhiteSpace(Hit.Author) ? "Pixabay" : string.Format(Textos.Medios_Pixabay_De, Hit.Author);
 
     public string Tip => Hit.IsVideo
-        ? $"Video de {Hit.Width}×{Hit.Height}, {Hit.DurationText}. Clic para elegirlo."
-        : $"Foto de {Hit.Width}×{Hit.Height}. Clic para elegirla.";
+        ? string.Format(Textos.Medios_Pixabay_AyudaVideo, Hit.Width, Hit.Height, Hit.DurationText)
+        : string.Format(Textos.Medios_Pixabay_AyudaFoto, Hit.Width, Hit.Height);
 
     [ObservableProperty]
     private bool _isSelected;
@@ -137,9 +137,9 @@ public sealed partial class PixabayViewModel : ObservableObject
 
     public string AddText => SelectedCount switch
     {
-        0 => "Bajar los elegidos",
-        1 => "Bajar 1",
-        _ => $"Bajar {SelectedCount}",
+        0 => Textos.Medios_Pixabay_BajarElegidos,
+        1 => Textos.Medios_Pixabay_BajarUno,
+        _ => string.Format(Textos.Medios_Pixabay_BajarVarios, SelectedCount),
     };
 
     /// <summary>Raised when a new search empties the list, so the window goes back to the top.</summary>
@@ -160,7 +160,7 @@ public sealed partial class PixabayViewModel : ObservableObject
             var query = queryText.Trim();
             if (query.Length < 2)
             {
-                StatusText = "Escribí qué fondo buscás.";
+                StatusText = Textos.Medios_Pixabay_SinTexto;
                 return;
             }
 
@@ -179,7 +179,7 @@ public sealed partial class PixabayViewModel : ObservableObject
         }
 
         _centerMessage = null;
-        Busy("Buscando…");
+        Busy(Textos.Medios_Pixabay_Buscando);
         _work = new CancellationTokenSource();
         try
         {
@@ -193,7 +193,7 @@ public sealed partial class PixabayViewModel : ObservableObject
             HasMore = page.HasMore;
             StatusText = string.Empty;
             if (Cards.Count == 0)
-                _centerMessage = $"No encontré {(_photos ? "fotos" : "videos")} con «{_query}». Probá con otra palabra.";
+                _centerMessage = string.Format(_photos ? Textos.Medios_Pixabay_SinFotos : Textos.Medios_Pixabay_SinVideos, _query);
         }
         catch (PixabaySearchException ex)
         {
@@ -230,7 +230,7 @@ public sealed partial class PixabayViewModel : ObservableObject
             return;
         }
 
-        Busy("Bajando…");
+        Busy(Textos.Medios_Pixabay_BajandoSimple);
         _work = new CancellationTokenSource();
         try
         {
@@ -241,10 +241,10 @@ public sealed partial class PixabayViewModel : ObservableObject
 
             StatusText = (added, failed) switch
             {
-                (0, 0) => "Ya los tenías todos.",
-                (_, 0) => $"Listo: {added} en la pestaña «{_main.SelectedMediaTab}».",
+                (0, 0) => Textos.Medios_Pixabay_YaTenias,
+                (_, 0) => string.Format(Textos.Medios_Pixabay_Listo, added, _main.SelectedMediaTab),
                 (0, _) => Textos.Pixabay_NoSePudoBajar,
-                _ => $"Se agregaron {added}; {failed} no se pudieron bajar.",
+                _ => string.Format(Textos.Medios_Pixabay_ConFallos, added, failed),
             };
         }
         catch (OperationCanceledException)

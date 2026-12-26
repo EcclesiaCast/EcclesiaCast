@@ -6,6 +6,8 @@ using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
 
+using EcclesiaCast.Presentation.Strings;
+
 namespace EcclesiaCast.Presentation.ViewModels;
 
 /// <summary>
@@ -28,7 +30,7 @@ public sealed partial class MainViewModel
 
     private int? _lastOpenSermonId;
 
-    public string LibraryTitle => IsSermonTab ? "SERMONES" : "CANCIONES";
+    public string LibraryTitle => IsSermonTab ? Textos.Biblioteca_Titulo_Sermones : Textos.Biblioteca_Titulo_Canciones;
 
     // The tab buttons only report being chosen; being unchosen is the other button's job.
     public bool IsSongsTabChecked

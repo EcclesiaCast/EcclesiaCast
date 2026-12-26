@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -84,12 +85,12 @@ public sealed partial class MainViewModel
 
         var ends = new List<CountdownOption<CountdownEndAction>>
         {
-            new(CountdownEnd.Name(CountdownEndAction.Nothing), CountdownEndAction.Nothing),
-            new(CountdownEnd.Name(CountdownEndAction.Logo), CountdownEndAction.Logo),
-            new(CountdownEnd.Name(CountdownEndAction.Black), CountdownEndAction.Black),
+            new(CoreTexts.CountdownEndName(CountdownEndAction.Nothing), CountdownEndAction.Nothing),
+            new(CoreTexts.CountdownEndName(CountdownEndAction.Logo), CountdownEndAction.Logo),
+            new(CoreTexts.CountdownEndName(CountdownEndAction.Black), CountdownEndAction.Black),
         };
         if (saved.EndAction.NeedsMedia() && saved.EndMedia is { } endMedia)
-            ends.Add(new($"{CountdownEnd.Name(saved.EndAction)}: {endMedia.Name}", saved.EndAction));
+            ends.Add(new($"{CoreTexts.CountdownEndName(saved.EndAction)}: {endMedia.Name}", saved.EndAction));
         PanelCountdownEnd = Fill(PanelCountdownEnds, ends, saved.EndAction);
     }
 

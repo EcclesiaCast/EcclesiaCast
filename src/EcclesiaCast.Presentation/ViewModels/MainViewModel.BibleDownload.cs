@@ -3,6 +3,7 @@ using System.Net.Http;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Bible;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -28,7 +29,7 @@ public sealed partial class MainViewModel
         if (!Uri.TryCreate(AppInfo.CurrentBibleCatalogUrl, UriKind.Absolute, out var catalogUrl)
             || !BibleCatalog.IsAllowed(catalogUrl))
         {
-            StatusText = "Todavía no hay Biblias para bajar. Si tenés un paquete (.ecbiblias), usá «Importar paquete de Biblias…».";
+            StatusText = Textos.BajarBiblias_NoHayPaquete;
             return;
         }
 
@@ -39,11 +40,11 @@ public sealed partial class MainViewModel
             using var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
             client.DefaultRequestHeaders.UserAgent.ParseAdd($"EcclesiaCast/{AppInfo.Version}");
 
-            StatusText = "Buscando las Biblias para bajar…";
+            StatusText = Textos.BajarBiblias_Buscando;
             var items = BibleCatalog.Parse(await ReadCatalog(client, catalogUrl), catalogUrl);
             if (items.Count == 0)
             {
-                StatusText = "Todavía no hay Biblias para bajar.";
+                StatusText = Textos.BajarBiblias_Ninguna;
                 return;
             }
 
@@ -74,7 +75,7 @@ public sealed partial class MainViewModel
                 {
                     var file = Path.Combine(work, $"{n}{BiblePackage.Extension}");
                     await DownloadBible(client, item, file, n + 1, chosen.Count);
-                    StatusText = $"Agregando {item.Abbreviation}…";
+                    StatusText = string.Format(Textos.BajarBiblias_Agregando, item.Abbreviation);
                     // The old copy goes only once the new one is downloaded,
                     // checked and in: a failed download leaves it as it was.
                     var saved = await Task.Run(() =>
@@ -102,19 +103,19 @@ public sealed partial class MainViewModel
 
             StatusText = imported.Count switch
             {
-                0 when skipped.Count > 0 => $"Ya tenías {string.Join(", ", skipped)}: no se bajó de nuevo.",
-                0 => "No se agregó ninguna Biblia.",
-                1 => $"Se agregó la Biblia «{imported[0]}».",
-                _ => $"Se agregaron {imported.Count} Biblias: {string.Join(", ", imported)}.",
+                0 when skipped.Count > 0 => string.Format(Textos.BajarBiblias_YaTenias, string.Join(", ", skipped)),
+                0 => Textos.BajarBiblias_NingunaAgregada,
+                1 => string.Format(Textos.BajarBiblias_SeAgregoUna, imported[0]),
+                _ => string.Format(Textos.BajarBiblias_SeAgregaron, imported.Count, string.Join(", ", imported)),
             };
             if (imported.Count > 0 && skipped.Count > 0)
-                StatusText += $" {string.Join(", ", skipped)} ya estaba: no se bajó de nuevo.";
+                StatusText += string.Format(Textos.BajarBiblias_YaEstaba, string.Join(", ", skipped));
             if (failed.Count > 0)
-                StatusText += $" No se pudo bajar: {string.Join(", ", failed)} (revisá la conexión y probá de nuevo).";
+                StatusText += string.Format(Textos.BajarBiblias_NoSeBajo, string.Join(", ", failed));
             // Lo que no salió como se esperaba se avisa en una ventana: el texto
             // del pie del programa no lo lee nadie.
             if (skipped.Count > 0 || failed.Count > 0)
-                Notice.Show(StatusText, "Bajar Biblias",
+                Notice.Show(StatusText, Textos.BajarBiblias_Titulo,
                     failed.Count > 0 ? NoticeKind.Warning : NoticeKind.Info);
             Log.Information("Biblias bajadas: {Imported} (fallaron {Failed})",
                 string.Join(", ", imported), string.Join(", ", failed));
@@ -125,7 +126,7 @@ public sealed partial class MainViewModel
             Log.Warning(ex, "No se pudo leer la lista de Biblias de {Url}", catalogUrl);
             StatusText = ex is FormatException
                 ? ex.Message
-                : "No se pudo ver qué Biblias hay para bajar. Revisá la conexión y probá de nuevo.";
+                : Textos.BajarBiblias_NoSeVio;
         }
         finally
         {
@@ -179,8 +180,8 @@ public sealed partial class MainViewModel
                 {
                     lastPercent = percent;
                     StatusText = total == 1
-                        ? $"Bajando {item.Abbreviation}… {percent}%"
-                        : $"Bajando {item.Abbreviation} ({number} de {total})… {percent}%";
+                        ? string.Format(Textos.BajarBiblias_Bajando, item.Abbreviation, percent)
+                        : string.Format(Textos.BajarBiblias_BajandoDe, item.Abbreviation, number, total, percent);
                 }
             }
         }

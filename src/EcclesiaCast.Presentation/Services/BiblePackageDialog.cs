@@ -1,5 +1,6 @@
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Bible;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Presentation.Services;
@@ -34,23 +35,23 @@ public sealed class BiblePackageDialog(Func<BiblePackageViewModel, bool> show) :
     }
 
     public static BiblePackageViewModel ForExport(IReadOnlyList<BibleVersionInfo> versions) => new(
-        "Exportar paquete de Biblias",
-        "Marcá las versiones que querés guardar en un solo archivo (.ecbiblias) para llevarlas a otra computadora.",
-        "Usalo sólo en tus propias computadoras: las versiones con derechos de autor (RVR1960, NVI, NTV…) no se pueden repartir a otras personas.",
-        "Guardar…",
+        Textos.PaqueteBiblias_ExportarTitulo,
+        Textos.PaqueteBiblias_ExportarAyuda,
+        Textos.PaqueteBiblias_ExportarAviso,
+        Textos.PaqueteBiblias_BotonGuardar,
         versions
-            .Select(v => new BiblePackageRow($"{v.Name}  ({v.Abbreviation})", $"{v.VerseCount:N0} versículos", isChecked: true))
+            .Select(v => new BiblePackageRow($"{v.Name}  ({v.Abbreviation})", string.Format(Textos.PaqueteBiblias_Versiculos, v.VerseCount), isChecked: true))
             .ToList());
 
     public static BiblePackageViewModel ForImport(string packageFileName, IReadOnlyList<BiblePackageChoice> choices) => new(
-        "Importar paquete de Biblias",
-        $"El paquete «{packageFileName}» trae estas versiones. Marcá las que querés traer.",
+        Textos.PaqueteBiblias_ImportarTitulo,
+        string.Format(Textos.PaqueteBiblias_ImportarAyuda, packageFileName),
         null,
-        "Importar",
+        Textos.PaqueteBiblias_BotonImportar,
         choices
             .Select(c => new BiblePackageRow(
                 $"{c.Entry.Name}  ({c.Entry.Abbreviation})",
-                c.AlreadyInstalled ? "ya está en la biblioteca" : "se va a agregar",
+                c.AlreadyInstalled ? Textos.PaqueteBiblias_YaEsta : Textos.PaqueteBiblias_SeAgrega,
                 isChecked: !c.AlreadyInstalled))
             .ToList());
 
@@ -71,16 +72,16 @@ public sealed class BiblePackageDialog(Func<BiblePackageViewModel, bool> show) :
                 if (!string.IsNullOrWhiteSpace(o.Item.License))
                     parts.Add(o.Item.License);
                 if (have)
-                    parts.Add("ya está en la biblioteca");
+                    parts.Add(Textos.PaqueteBiblias_YaEsta);
                 return new BiblePackageRow($"{o.Item.Name}  ({o.Item.Abbreviation})", string.Join(" · ", parts),
                     isChecked: false, group: o.Language);
             })
             .ToList();
         var list = new BiblePackageViewModel(
-            "Bajar Biblias",
-            "Marcá las que querés bajar a esta computadora. Se baja sólo lo que marques.",
+            Textos.BajarBiblias_Titulo,
+            Textos.BajarBiblias_Ayuda,
             null,
-            "Descargar",
+            Textos.BajarBiblias_Boton,
             rows,
             groups: byLanguage.Select(g => g.Language).ToList(),
             group: BibleCatalog.LanguageName(AppLanguage));

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -92,7 +93,8 @@ public sealed partial class MainViewModel
         get
         {
             var plate = WrittenNamePlate()
-                ?? new NamePlate("Juan Pérez", "Predicación", NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName)
+                ?? new NamePlate("Juan Pérez", // no se traduce (nombre de ejemplo)
+                    Textos.Placas_Ejemplo_Cargo, NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName)
                 {
                     Tag = NamePlateTag.Trim(),
                     Link = NamePlateLink.Trim(),
@@ -112,7 +114,7 @@ public sealed partial class MainViewModel
 
     /// <summary>«logo.png», «🎞 intro.mp4» or «Sin imagen», beside the «Elegir…» button.</summary>
     public string NamePlateImageLabel => NamePlateImagePath is { Length: > 0 } path
-        ? GifImporter.IsConverted(path) ? "🎞 GIF animado"
+        ? GifImporter.IsConverted(path) ? Textos.Placas_Imagen_Gif
         : (NamePlateMedia.IsVideo(path) ? "🎞 " : "🖼 ") + System.IO.Path.GetFileName(path)
         : CanUseNamePlateImage ? Textos.Placas_SinImagen : Textos.Placas_ConQrSinImagen;
 
@@ -171,7 +173,8 @@ public sealed partial class MainViewModel
     private void DesignNamePlateStyles()
     {
         var sample = WrittenNamePlate()
-            ?? new NamePlate("Juan Pérez", "Predicación", NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName)
+            ?? new NamePlate("Juan Pérez", // no se traduce (nombre de ejemplo)
+                Textos.Placas_Ejemplo_Cargo, NamePlateImagePath, NamePlateImageSide == 1, NamePlateStyleName)
             {
                 Tag = NamePlateTag.Trim(),
                 Link = NamePlateLink.Trim(),
@@ -187,7 +190,7 @@ public sealed partial class MainViewModel
         // A plate on the screen takes its style's new look at once.
         if (_presentation.NamePlate is { } shown)
             _presentation.ShowNamePlate(shown with { Style = NamePlateStyleSettings.Find(shown.StyleName) });
-        StatusText = $"Estilos de placa guardados. Estilo elegido: «{NamePlateStyleName}».";
+        StatusText = string.Format(Textos.Placas_Estado_EstilosGuardados, NamePlateStyleName);
     }
 
     /// <summary>The logos of the library that are a picture or a video: the first choices for a plate.</summary>
@@ -202,7 +205,7 @@ public sealed partial class MainViewModel
     {
         if (path is not null && !NamePlateMedia.CanCarry(path))
         {
-            StatusText = "La placa puede llevar una imagen (PNG, JPG, GIF…) o un video corto (MP4, WEBM…).";
+            StatusText = Textos.Placas_Estado_TipoImagen;
             return;
         }
 
@@ -219,18 +222,18 @@ public sealed partial class MainViewModel
 
         NamePlateImagePath = path;
         if (path is not null)
-            StatusText = $"La placa va a llevar «{System.IO.Path.GetFileName(path)}». Tocá «Mostrar» para verla.";
+            StatusText = string.Format(Textos.Placas_Estado_Llevara, System.IO.Path.GetFileName(path));
     }
 
     private async Task UseNamePlateGifAsync(string gif)
     {
         var name = System.IO.Path.GetFileName(gif);
-        StatusText = $"Preparando el GIF «{name}» para la placa…";
+        StatusText = string.Format(Textos.Placas_Estado_PreparandoGif, name);
         var video = await GifImporter.ConvertAsync(gif);
         NamePlateImagePath = video ?? gif;
         StatusText = video is null
-            ? $"El GIF «{name}» no se pudo convertir: la placa lo lleva quieto, como imagen."
-            : $"La placa va a llevar el GIF «{name}», en movimiento. Tocá «Mostrar» para verla.";
+            ? string.Format(Textos.Placas_Estado_GifQuieto, name)
+            : string.Format(Textos.Placas_Estado_GifEnMovimiento, name);
     }
 
     /// <summary>«Otra imagen o video…»: a file from the computer.</summary>
@@ -239,7 +242,7 @@ public sealed partial class MainViewModel
     {
         var filter = NamePlateMedia.DialogFilter.Split('|');
         var file = _dialogs.OpenFile(new OpenFileRequest(
-            "Imagen o video para la placa", [new FileFilter(filter[0], filter[1].Split(';'))]));
+            Textos.Placas_Estado_ElegirImagen, [new FileFilter(filter[0], filter[1].Split(';'))]));
         if (file is not null)
             UseNamePlateImage(file);
     }
@@ -336,7 +339,7 @@ public sealed partial class MainViewModel
     {
         if (WrittenNamePlate() is not { } plate)
         {
-            StatusText = "Escribí el nombre (y si querés, el cargo) para mostrar la placa.";
+            StatusText = Textos.Placas_Estado_EscribiMostrar;
             return;
         }
 
@@ -357,13 +360,13 @@ public sealed partial class MainViewModel
     {
         if (WrittenNamePlate() is not { } plate)
         {
-            StatusText = "Escribí el nombre (y si querés, el cargo) para guardar la placa.";
+            StatusText = Textos.Placas_Estado_EscribiGuardar;
             return;
         }
 
         KeepNamePlate(plate, EditingNamePlate);
         EmptyNamePlateFields();
-        StatusText = $"Placa «{plate}» guardada en la lista. Doble clic para mostrarla.";
+        StatusText = string.Format(Textos.Placas_Estado_Guardada, plate);
     }
 
     /// <summary>«Limpiar»: empties what is written; the saved plates stay as they are.</summary>
@@ -428,11 +431,11 @@ public sealed partial class MainViewModel
     {
         if (SelectedDisplay is null)
         {
-            StatusText = "No hay pantalla de salida seleccionada.";
+            StatusText = Textos.Proyeccion_SinPantalla;
             return false;
         }
 
-        NoteAction($"Placa: {plate}");
+        NoteAction(string.Format(Textos.Placas_Accion, plate));
         // The style goes along by name in the list, and whole to the screen.
         var style = NamePlateStyleSettings.Find(plate.StyleName);
         _shownPlateStreamOnly = plate.StreamOnly;
@@ -451,8 +454,8 @@ public sealed partial class MainViewModel
 
         var where = streamOnly ? Textos.Placas_SoloTransmision : Textos.Placas_EnPantalla;
         StatusText = seconds > 0
-            ? $"{where}: {plate}. Se va sola en {seconds} segundos."
-            : $"{where}: {plate}. «Quitar» la saca.";
+            ? string.Format(Textos.Placas_Estado_SeVaSola, where, plate, seconds)
+            : string.Format(Textos.Placas_Estado_Quitar, where, plate);
         return true;
     }
 
@@ -461,7 +464,7 @@ public sealed partial class MainViewModel
     {
         _namePlateTimer.Stop();
         _presentation.HideNamePlate();
-        StatusText = "Placa retirada.";
+        StatusText = Textos.Placas_Estado_Retirada;
     }
 
     /// <summary>The 🗑 of a plate in the list.</summary>
@@ -474,7 +477,7 @@ public sealed partial class MainViewModel
         if (Equals(plate, EditingNamePlate))
             EditingNamePlate = null;
         SetSavedNamePlates(NamePlateList.Removing(SavedNamePlates.ToList(), plate));
-        StatusText = $"Placa «{plate}» borrada de la lista.";
+        StatusText = string.Format(Textos.Placas_Estado_Borrada, plate);
     }
 
     private void KeepNamePlate(NamePlate plate, NamePlate? replacing) =>

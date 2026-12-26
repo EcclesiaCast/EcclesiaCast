@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Audio;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -50,9 +51,9 @@ public sealed partial class MainViewModel
 
     public string AudioRepeatTip => AudioRepeat switch
     {
-        AudioRepeatMode.All => "Repite la lista: después del último vuelve al primero. Clic: repetir sólo esta",
-        AudioRepeatMode.One => "Repite esta canción una y otra vez (ideal para un pad). Clic: sin repetir",
-        _ => "Sin repetir: la música para después del último. Clic: repetir la lista",
+        AudioRepeatMode.All => Textos.Musica_Repetir_AyudaLista,
+        AudioRepeatMode.One => Textos.Musica_Repetir_AyudaUna,
+        _ => Textos.Musica_Repetir_AyudaNo,
     };
 
     partial void OnAudioRepeatChanged(AudioRepeatMode value) =>
@@ -72,9 +73,9 @@ public sealed partial class MainViewModel
         AudioRepeat = AudioNavigator.Cycle(AudioRepeat);
         StatusText = AudioRepeat switch
         {
-            AudioRepeatMode.All => "Repetir la lista: después del último audio vuelve al primero.",
-            AudioRepeatMode.One => "Repetir esta: el audio que suena vuelve a empezar al terminar.",
-            _ => "Sin repetir: la música para después del último audio de la lista.",
+            AudioRepeatMode.All => Textos.Musica_Repetir_Lista,
+            AudioRepeatMode.One => Textos.Musica_Repetir_Una,
+            _ => Textos.Musica_Repetir_No,
         };
     }
 
@@ -90,7 +91,7 @@ public sealed partial class MainViewModel
         var query = YouTubeMusicQuery.Trim();
         if (query.Length == 0)
         {
-            StatusText = "Escribí un artista, una canción o, por ejemplo, «pad en Re».";
+            StatusText = Textos.Musica_YouTube_SinTexto;
             return;
         }
 
@@ -115,10 +116,10 @@ public sealed partial class MainViewModel
                 YouTubeMusicResults.Add(result);
 
             StatusText = linkedId is not null
-                ? "Link de YouTube: tocá ▶ para escucharlo, ➕ para sumarlo a la lista o 💾 para guardarlo."
+                ? Textos.Musica_YouTube_EsLink
                 : results.Count > 0
-                    ? $"{results.Count} resultado(s) de YouTube para «{query}». ▶ escucha, ➕ suma a la lista, 💾 guarda para usar sin internet."
-                    : $"YouTube no encontró nada para «{query}».";
+                    ? string.Format(Textos.Musica_YouTube_ResultadosDe, results.Count, query)
+                    : string.Format(Textos.Musica_YouTube_Nada, query);
 
             // While the person reads the titles, the first ones are brought
             // ahead: pressing ▶ on one of them then plays at once.
@@ -132,7 +133,7 @@ public sealed partial class MainViewModel
         catch (Exception ex)
         {
             Log.Warning(ex, "Falló la búsqueda de YouTube {Query}", query);
-            StatusText = $"No se pudo buscar en YouTube. {YtDlp.ExplainMusic(ex)}";
+            StatusText = string.Format(Textos.Musica_YouTube_NoSeBusco, YtDlp.ExplainMusic(ex));
         }
         finally
         {
@@ -200,8 +201,8 @@ public sealed partial class MainViewModel
             return;
 
         StatusText = AddYouTubeTracks([result]) > 0
-            ? $"«{result.Title}» se sumó a la lista (suena por internet; con 💾 queda guardado para usar sin internet)."
-            : $"«{result.Title}» ya estaba en la lista.";
+            ? string.Format(Textos.Musica_YouTube_Sumado, result.Title)
+            : string.Format(Textos.Musica_YouTube_YaEstaba, result.Title);
     }
 
     /// <summary>«Sumar todos»: every result to the list, for an hour of background music in one click.</summary>
@@ -213,8 +214,8 @@ public sealed partial class MainViewModel
 
         var added = AddYouTubeTracks(YouTubeMusicResults.ToList());
         var repeated = YouTubeMusicResults.Count - added;
-        StatusText = $"{added} audio(s) de YouTube sumado(s) a la lista."
-                     + (repeated > 0 ? $" {repeated} ya estaba(n)." : string.Empty);
+        StatusText = string.Format(Textos.Musica_YouTube_Sumados, added)
+                     + (repeated > 0 ? string.Format(Textos.Musica_YouTube_Repetidos, repeated) : string.Empty);
     }
 
     private int AddYouTubeTracks(IReadOnlyList<YouTubeSearchResult> results)
@@ -245,7 +246,7 @@ public sealed partial class MainViewModel
     {
         if (SelectedAudio is not { } item || YouTubeAudio.TrackVideoId(item.Path) is not { } videoId)
         {
-            StatusText = "Elegí en la lista un audio de YouTube (los que tienen 🌐) para guardarlo en la computadora.";
+            StatusText = Textos.Musica_YouTube_ElegiParaGuardar;
             return Task.CompletedTask;
         }
 
@@ -256,7 +257,7 @@ public sealed partial class MainViewModel
     {
         if (!_youTubeSaving.Add(videoId))
         {
-            StatusText = $"«{title}» ya se está guardando…";
+            StatusText = string.Format(Textos.Musica_YouTube_YaSeGuarda, title);
             return;
         }
 
@@ -264,13 +265,13 @@ public sealed partial class MainViewModel
         {
             var progress = new Progress<(double Percent, string Message)>(p =>
                 StatusText = p.Percent >= 0
-                    ? $"Guardando «{title}»… {p.Percent:0}%"
+                    ? string.Format(Textos.Musica_YouTube_Guardando, title, p.Percent)
                     : p.Message);
 
             var file = await YtDlp.SaveAudioAsync(videoId, _youTubeSession.ExportCookiesAsync, progress);
             if (file is null || !File.Exists(file))
             {
-                StatusText = $"No se pudo guardar «{title}».";
+                StatusText = string.Format(Textos.Musica_YouTube_NoSeGuardo, title);
                 return;
             }
 
@@ -288,12 +289,12 @@ public sealed partial class MainViewModel
             }
 
             LoadAudioTracks();
-            StatusText = $"«{title}» quedó guardado: ahora funciona sin internet (está en Música › EcclesiaCast).";
+            StatusText = string.Format(Textos.Musica_YouTube_Guardado, title);
         }
         catch (Exception ex)
         {
             Log.Warning(ex, "No se pudo guardar el audio de YouTube {Id}", videoId);
-            StatusText = $"No se pudo guardar «{title}». {YtDlp.ExplainMusic(ex)}";
+            StatusText = string.Format(Textos.Musica_YouTube_NoSeGuardoMotivo, title, YtDlp.ExplainMusic(ex));
         }
         finally
         {
@@ -324,7 +325,7 @@ public sealed partial class MainViewModel
         SetAudioProgress(TimeSpan.Zero, TimeSpan.Zero);
         _audioOpeningUntil = DateTime.UtcNow + TimeSpan.FromSeconds(75);
         IsAudioPlaying = true;
-        StatusText = $"Buscando el audio de «{item.Name}» en YouTube…";
+        StatusText = string.Format(Textos.Musica_YouTube_BuscandoAudio, item.Name);
 
         try
         {
@@ -364,7 +365,7 @@ public sealed partial class MainViewModel
             }
 
             var file = await YtDlp.GetAudioFileAsync(videoId, _youTubeSession.ExportCookiesAsync, new Progress<(double Percent, string Message)>(p =>
-                StatusText = p.Percent >= 0 ? $"Trayendo «{item.Name}» de YouTube… {p.Percent:0}%" : p.Message));
+                StatusText = p.Percent >= 0 ? string.Format(Textos.Musica_YouTube_TrayendoAudio, item.Name, p.Percent) : p.Message));
             if (request != _audioPlayRequest)
                 return;
 
@@ -382,7 +383,7 @@ public sealed partial class MainViewModel
             Log.Warning(ex, "No se pudo reproducir de YouTube {Id}", videoId);
             var name = item.Name;
             StopAudio();
-            StatusText = $"No se pudo reproducir «{name}». {YtDlp.ExplainMusic(ex)}";
+            StatusText = string.Format(Textos.Musica_YouTube_NoSeReprodujo, name, YtDlp.ExplainMusic(ex));
         }
     }
 

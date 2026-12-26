@@ -4436,4 +4436,2988 @@
   <data name="FormaDiseno.Barra.Cambiar" xml:space="preserve">
     <value>[Çãmƀïãŕ ã {0} ~~~~]</value>
   </data>
+  <data name="Audio.ElegiUno" xml:space="preserve">
+    <value>[Ëľëĝí üñ ãüđïõ đë ľã ľïšţã ~~~~~~~~]</value>
+  </data>
+  <data name="Audio.Agregar" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ ãüđïõš ~~~~~]</value>
+  </data>
+  <data name="Audio.Filtro" xml:space="preserve">
+    <value>[Ãüđïõš (mp3, ŵãv, m4ã, õĝĝ, fľãç) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.NoEntraron" xml:space="preserve">
+    <value>[ {0} ãŕçĥïvõ(š) ñõ šë ãĝŕëĝãŕõñ: šóľõ ëñţŕãñ mp3, ŵãv, m4ã, õĝĝ ý fľãç. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.Repetidos" xml:space="preserve">
+    <value>[ {0} ýã ëšţãƀã(ñ) ëñ ľã ľïšţã. ~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.Agregados" xml:space="preserve">
+    <value>[{0} ãüđïõ(š) ãĝŕëĝãđõ(š) ã ľã ľïšţã.{1} ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.NingunoAgregado" xml:space="preserve">
+    <value>[Ñõ šë ãĝŕëĝó ñïñĝúñ ãüđïõ.{0} ~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.ElegiQuitar" xml:space="preserve">
+    <value>[Ëľëĝí ëñ ľã ľïšţã ëľ ãüđïõ qüë qüëŕéš qüïţãŕ. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.Salio" xml:space="preserve">
+    <value>[«{0}» šãľïó đë ľã ľïšţã. ~~~~~~~~]</value>
+  </data>
+  <data name="Audio.SalioArchivoSigue" xml:space="preserve">
+    <value>[«{0}» šãľïó đë ľã ľïšţã. Ëľ ãŕçĥïvõ šïĝüë ëñ šü ľüĝãŕ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.Ordenados" xml:space="preserve">
+    <value>[Ãüđïõš õŕđëñãđõš põŕ ñõmƀŕë. ~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.SonidoReiniciado" xml:space="preserve">
+    <value>[Šõñïđõ ŕëïñïçïãđõ: ľã múšïçã ý ľõš vïđëõš vüëľvëñ ã ãƀŕïŕ ľã šãľïđã đë ãüđïõ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.EnBucle" xml:space="preserve">
+    <value>[«{0}» šüëñã ëñ ƀüçľë. Çõñ 🔁 šë vüëľvë ã çãmƀïãŕ. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.NoSeEncuentra" xml:space="preserve">
+    <value>[Ñõ šë ëñçüëñţŕã ëľ ãŕçĥïvõ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.LinkCopiado" xml:space="preserve">
+    <value>[Ëľ ľïñķ đë ÝõüŢüƀë qüëđó çõpïãđõ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.LinkNoCopiado" xml:space="preserve">
+    <value>[Ñõ šë püđõ çõpïãŕ ëľ ľïñķ: ëľ põŕţãpãpëľëš ëšţá õçüpãđõ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.ReproductorNoArranco" xml:space="preserve">
+    <value>[Ëľ ŕëpŕõđüçţõŕ đë ãüđïõ ñõ ãŕŕãñçó ëñ ëšţã çõmpüţãđõŕã: ñõ šë püëđë ŕëpŕõđüçïŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.NoSeEncuentraDe" xml:space="preserve">
+    <value>[Ñõ šë ëñçüëñţŕã ëľ ãŕçĥïvõ đë «{0}»: ¿ľõ mõvïëŕõñ õ ľõ ƀõŕŕãŕõñ? ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.NoSePudo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ŕëpŕõđüçïŕ «{0}». ~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.SonandoYouTube" xml:space="preserve">
+    <value>[Šõñãñđõ đë ÝõüŢüƀë: «{0}». ~~~~~~~~]</value>
+  </data>
+  <data name="Audio.Sonando" xml:space="preserve">
+    <value>[Šõñãñđõ: «{0}». ~~~~~]</value>
+  </data>
+  <data name="Audio.AgregaPara" xml:space="preserve">
+    <value>[Ãĝŕëĝá ãüđïõš ã ľã ľïšţã çõñ ➕ pãŕã ŕëpŕõđüçïŕľõš. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.EsElUltimo" xml:space="preserve">
+    <value>[Ëš ëľ úľţïmõ ãüđïõ đë ľã ľïšţã. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.TerminoYouTube" xml:space="preserve">
+    <value>[Ţëŕmïñó ëľ ãüđïõ đë ÝõüŢüƀë. ~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.TerminoUltimo" xml:space="preserve">
+    <value>[Ţëŕmïñó ëľ úľţïmõ ãüđïõ đë ľã ľïšţã. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.ElAudio" xml:space="preserve">
+    <value>[ëľ ãüđïõ ~~~]</value>
+  </data>
+  <data name="Audio.IncompletoYouTube" xml:space="preserve">
+    <value>[Ñõ šë püđõ ŕëpŕõđüçïŕ «{0}»: ëľ ãüđïõ ľľëĝó ïñçõmpľëţõ đë ÝõüŢüƀë. Ţõçá ▶ đë ñüëvõ ý šë vüëľvë ã ţŕãëŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.Danado" xml:space="preserve">
+    <value>[Ñõ šë püđõ ŕëpŕõđüçïŕ «{0}»: ëľ ãŕçĥïvõ püëđë ëšţãŕ đãñãđõ. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.FondoEsLogo" xml:space="preserve">
+    <value>[Ëšţë vïđëõ ëš üñ ľõĝõ: šü šõñïđõ šë çãmƀïã ëñ ëľ ãđmïñïšţŕãđõŕ đë ľõĝõš. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.TambienPestana" xml:space="preserve">
+    <value>[ Ţãmƀïéñ šë ľë qüïţó ëľ šïľëñçïõ ã ľã pëšţãñã «{0}». ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.FondoSuena" xml:space="preserve">
+    <value>[«{0}» šüëñã (qüëđã ãší ëñ šüš Pŕõpïëđãđëš).{1} ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Audio.FondoMudo" xml:space="preserve">
+    <value>[«{0}» šïñ šõñïđõ (qüëđã ãší ëñ šüš Pŕõpïëđãđëš). ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.Importa" xml:space="preserve">
+    <value>[Ïmpõŕţá üñã Ɓïƀľïã çõñ 📥 ý mãŕçá šü çãšïľľã. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.Seleccionado" xml:space="preserve">
+    <value>[Vëŕšíçüľõ {0} šëľëççïõñãđõ — Ëñţëŕ ľõ pŕõýëçţã. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.LibroDesconocido" xml:space="preserve">
+    <value>[Ñõ ŕëçõñõžçõ ëľ ľïƀŕõ «{0}». ~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.SegiEscribiendo" xml:space="preserve">
+    <value>[Šëĝüí ëšçŕïƀïëñđõ: «jüãñ 3 16» õ «jüãñ 3:16». ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.EscribiCapitulo" xml:space="preserve">
+    <value>[{0}: ëšçŕïƀí ëľ çãpíţüľõ («{1} 3») õ ëľëĝïľõ ãƀãjõ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.BuscaEnTodo" xml:space="preserve">
+    <value>[Çţŕľ+Ķ ƀüšçã ëñ ţõđõ. ~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.NingunLibro" xml:space="preserve">
+    <value>[Ñïñĝúñ ľïƀŕõ ëmpïëžã çõñ «{0}». Pãŕã ƀüšçãŕ ëšã pãľãƀŕã ëñ ľõš vëŕšíçüľõš: ?{1} · {2} ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.Libros" xml:space="preserve">
+    <value>[{0} ľïƀŕõš · Ëñţëŕ ãƀŕë {1}. ~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.Ayuda" xml:space="preserve">
+    <value>[Ľïƀŕõ, çãpíţüľõ ý vëŕšíçüľõ: «jüãñ 3 16», «šãľ 23». Çõñ ? ãđëľãñţë ƀüšçã ëñ ëľ ţëẋţõ (?pãž). Çţŕľ+Ķ ƀüšçã ëñ ţõđõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.TresLetras" xml:space="preserve">
+    <value>[Ëšçŕïƀí ãľ mëñõš 3 ľëţŕãš đëšpüéš đëľ ? pãŕã ƀüšçãŕ ëñ ëľ ţëẋţõ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.NingunVersiculo" xml:space="preserve">
+    <value>[Ñïñĝúñ vëŕšíçüľõ đïçë «{0}». ~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.Encontrados" xml:space="preserve">
+    <value>[{0} vëŕšíçüľõ(š) çõñ «{1}». Ëñţëŕ pŕõýëçţã ëľ pŕïmëŕõ, đõƀľë çľïç çüãľqüïëŕã. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Estado.SinReferencia" xml:space="preserve">
+    <value>[Ñõ šë ëñçõñţŕãŕõñ vëŕšíçüľõš pãŕã ëšã ŕëfëŕëñçïã. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Grilla.Anterior" xml:space="preserve">
+    <value>[ÃÑŢËŔÏÕŔ ~~~]</value>
+  </data>
+  <data name="Biblia.Grilla.VolverCapitulo" xml:space="preserve">
+    <value>[Võľvëŕ ãľ çãpíţüľõ ãñţëŕïõŕ ~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Grilla.Siguiente" xml:space="preserve">
+    <value>[ŠÏĜÜÏËÑŢË ~~~]</value>
+  </data>
+  <data name="Biblia.Grilla.PasarCapitulo" xml:space="preserve">
+    <value>[Pãšãŕ ãľ šïĝüïëñţë çãpíţüľõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.LibroNumero" xml:space="preserve">
+    <value>[Ľïƀŕõ {0} ~~~]</value>
+  </data>
+  <data name="Biblia.Estado.HistorialBorrado" xml:space="preserve">
+    <value>[Ĥïšţõŕïãľ đë vëŕšíçüľõš ƀõŕŕãđõ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Importar.HayEjemplo" xml:space="preserve">
+    <value>[
+
+Ëñ «Ɓïƀľïãš → Çómõ pŕëpãŕãŕ üñã Ɓïƀľïã pãŕã ïmpõŕţãŕ…» ĥãý üñ ëjëmpľõ đë çãđã fõŕmãţõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Importar.Titulo" xml:space="preserve">
+    <value>[Ïmpõŕţãŕ Ɓïƀľïã ~~~~~]</value>
+  </data>
+  <data name="Biblia.Importar.Filtro" xml:space="preserve">
+    <value>[Ɓïƀľïãš (*.jšõñ, *.ẋmľ) ~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Importar.FiltroXml" xml:space="preserve">
+    <value>[ẊMĽ (Žëfãñïã ü ÕpëñŠõñĝ) ~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Importar.NoSeLeyo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ľëëŕ ëľ ãŕçĥïvõ ~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Importar.SinVersiculos" xml:space="preserve">
+    <value>[Ëľ ãŕçĥïvõ ñõ çõñţïëñë vëŕšíçüľõš ŕëçõñõçïƀľëš. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Importar.Importada" xml:space="preserve">
+    <value>[&quot;{0}&quot; ïmpõŕţãđã: {1} vëŕšíçüľõš. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Importar.Faltan" xml:space="preserve">
+    <value>[ Fãľţãñ {0} đë ľõš 66 ľïƀŕõš. ~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Version.Editar" xml:space="preserve">
+    <value>[Ëđïţãŕ vëŕšïóñ ~~~~~]</value>
+  </data>
+  <data name="Biblia.Version.Abreviatura" xml:space="preserve">
+    <value>[Ãƀŕëvïãţüŕã (ľã qüë šãľë ëñ ľã ŕëfëŕëñçïã, põŕ ëjëmpľõ ŔVŔ1960): ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Version.Actualizada" xml:space="preserve">
+    <value>[Vëŕšïóñ ãçţüãľïžãđã. ~~~~~~]</value>
+  </data>
+  <data name="Biblia.Version.Eliminar" xml:space="preserve">
+    <value>[¿Ëľïmïñãŕ ľã vëŕšïóñ &quot;{0}&quot; ý šüš {1} vëŕšíçüľõš? ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Version.Eliminada" xml:space="preserve">
+    <value>[Vëŕšïóñ ëľïmïñãđã. ~~~~~~]</value>
+  </data>
+  <data name="Biblia.Exportar.Titulo" xml:space="preserve">
+    <value>[Ëẋpõŕţãŕ Ɓïƀľïã ~~~~~]</value>
+  </data>
+  <data name="Biblia.Exportar.Filtro" xml:space="preserve">
+    <value>[Ɓïƀľïã (*.jšõñ) ~~~~~]</value>
+  </data>
+  <data name="Biblia.Exportar.NoSeGuardo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ĝüãŕđãŕ ëľ ãŕçĥïvõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Exportar.Exportada" xml:space="preserve">
+    <value>[«{0}» ëẋpõŕţãđã. Šë vüëľvë ã ţŕãëŕ çõñ ëľ ƀõţóñ 📥. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.SinFondo" xml:space="preserve">
+    <value>[🖼 Ɓïƀľïã: šïñ fõñđõ pŕõpïõ ~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.Etiqueta" xml:space="preserve">
+    <value>[🖼 Ɓïƀľïã: {0} ~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.EtiquetaSinIcono" xml:space="preserve">
+    <value>[Ɓïƀľïã: {0} ~~~~]</value>
+  </data>
+  <data name="FondoBiblia.Ayuda" xml:space="preserve">
+    <value>[Çüãñđõ pŕõýëçţáš üñ vëŕšíçüľõ đëšpüéš đë õţŕã çõšã, šë põñë šõľõ đë fõñđõ «{0}». Çľïç pãŕã çãmƀïãŕľõ õ qüïţãŕľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.AyudaSinFondo" xml:space="preserve">
+    <value>[Ľã Ɓïƀľïã ñõ ţïëñë üñ fõñđõ pŕõpïõ: šë qüëđã ëľ qüë ëšţé püëšţõ. Çľïç pãŕã ëľëĝïŕ üñõ đë ľã ƀïƀľïõţëçã õ üšãŕ ëľ qüë ëšţá ëñ pãñţãľľã (ţãmƀïéñ: çõñ ľã pëšţãñã Ɓïƀľïã ãƀïëŕţã, çľïç đëŕëçĥõ ëñ üñã ïmãĝëñ õ vïđëõ đë Mëđïõš → «Üšãŕ çõmõ fõñđõ đë ľã Ɓïƀľïã»). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.MoveloOtra" xml:space="preserve">
+    <value>[Pãŕã üšãŕľõ đë fõñđõ: mõvëľõ ã õţŕã pëšţãñã (çľïç đëŕëçĥõ → «Mõvëŕ ã ľã pëšţãñã…») ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.PestanaEsPresentacion" xml:space="preserve">
+    <value>[Ľã pëšţãñã «{0}» ëš üñã pŕëšëñţãçïóñ: šüš páĝïñãš vãñ ëñçïmã đë ţõđõ.
+
+{1}. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.PestanaPrimerPlano" xml:space="preserve">
+    <value>[Ľã pëšţãñã «{0}» ëšţá çõñfïĝüŕãđã çõmõ «Ţõđõ vã ëñ pŕïmëŕ pľãñõ», õ šëã ëñçïmã đë ţõđõ.
+
+{1}, õ çãmƀïá ľã pëšţãñã (çľïç đëŕëçĥõ ëñ šü ñõmƀŕë → «Çõñfïĝüŕãŕ…»). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.ElementoPrimerPlano" xml:space="preserve">
+    <value>[Ëñ šüš Pŕõpïëđãđëš ëšţá püëšţõ çõmõ «pŕïmëŕ pľãñõ», õ šëã ëñçïmã đë ţõđõ.
+
+Pãŕã üšãŕľõ đë fõñđõ: çľïç đëŕëçĥõ → «Pŕõpïëđãđëš» ý çãmƀïãľõ ã «Fõñđõ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.NoSePuedeEstado" xml:space="preserve">
+    <value>[«{0}» ñõ šë püëđë üšãŕ đë fõñđõ: vã ëñçïmã đë ţõđõ ý ţãpãŕíã {1}. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.NoSePuedeAviso" xml:space="preserve">
+    <value>[«{0}» ţãpãŕíã {1}, põŕ ëšõ ñõ šë püëđë üšãŕ đë fõñđõ.
+
+{2}
+
+Ľãš çãŕpëţãš qüë ţïëñëñ {3} ãľ ľãđõ đëľ ñõmƀŕë vãñ ëñçïmã đë ţõđõ: ãší ľãš ŕëçõñõçéš đë üñ vïšţãžõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.NoSePuedeTitulo" xml:space="preserve">
+    <value>[Ñõ šë püëđë üšãŕ đë fõñđõ ~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.SirveImagen" xml:space="preserve">
+    <value>[Çõmõ fõñđõ đë ľã Ɓïƀľïã šïŕvë üñã ïmãĝëñ, üñ vïđëõ õ üñ ÝõüŢüƀë. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.ElTexto" xml:space="preserve">
+    <value>[ëľ ţëẋţõ ~~~]</value>
+  </data>
+  <data name="FondoBiblia.Accion" xml:space="preserve">
+    <value>[Fõñđõ đë ľã Ɓïƀľïã: {0} ~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.VaAUsar" xml:space="preserve">
+    <value>[Ľã Ɓïƀľïã vã ã üšãŕ ëľ fõñđõ «{0}» çãđã vëž qüë pŕõýëçţëš üñ vëŕšíçüľõ đëšpüéš đë õţŕã çõšã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.NoHayEnPantalla" xml:space="preserve">
+    <value>[Ñõ ĥãý üñã ïmãĝëñ õ üñ vïđëõ đë fõñđõ ëñ pãñţãľľã. Ëľëĝí üñõ đë ľã ľïšţã õ põñé üñõ đë Mëđïõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoBiblia.Quitado" xml:space="preserve">
+    <value>[Ľã Ɓïƀľïã ýã ñõ ţïëñë üñ fõñđõ pŕõpïõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.NoHayPaquete" xml:space="preserve">
+    <value>[Ţõđãvíã ñõ ĥãý Ɓïƀľïãš pãŕã ƀãjãŕ. Šï ţëñéš üñ pãqüëţë (.ëçƀïƀľïãš), üšá «Ïmpõŕţãŕ pãqüëţë đë Ɓïƀľïãš…». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.Buscando" xml:space="preserve">
+    <value>[Ɓüšçãñđõ ľãš Ɓïƀľïãš pãŕã ƀãjãŕ… ~~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.Ninguna" xml:space="preserve">
+    <value>[Ţõđãvíã ñõ ĥãý Ɓïƀľïãš pãŕã ƀãjãŕ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.Agregando" xml:space="preserve">
+    <value>[Ãĝŕëĝãñđõ {0}… ~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.YaTenias" xml:space="preserve">
+    <value>[Ýã ţëñíãš {0}: ñõ šë ƀãjó đë ñüëvõ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.NingunaAgregada" xml:space="preserve">
+    <value>[Ñõ šë ãĝŕëĝó ñïñĝüñã Ɓïƀľïã. ~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.SeAgregoUna" xml:space="preserve">
+    <value>[Šë ãĝŕëĝó ľã Ɓïƀľïã «{0}». ~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.SeAgregaron" xml:space="preserve">
+    <value>[Šë ãĝŕëĝãŕõñ {0} Ɓïƀľïãš: {1}. ~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.YaEstaba" xml:space="preserve">
+    <value>[ {0} ýã ëšţãƀã: ñõ šë ƀãjó đë ñüëvõ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.NoSeBajo" xml:space="preserve">
+    <value>[ Ñõ šë püđõ ƀãjãŕ: {0} (ŕëvïšá ľã çõñëẋïóñ ý pŕõƀá đë ñüëvõ). ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.Titulo" xml:space="preserve">
+    <value>[Ɓãjãŕ Ɓïƀľïãš ~~~~]</value>
+  </data>
+  <data name="BajarBiblias.NoSeVio" xml:space="preserve">
+    <value>[Ñõ šë püđõ vëŕ qüé Ɓïƀľïãš ĥãý pãŕã ƀãjãŕ. Ŕëvïšá ľã çõñëẋïóñ ý pŕõƀá đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.Bajando" xml:space="preserve">
+    <value>[Ɓãjãñđõ {0}… {1}% ~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.BajandoDe" xml:space="preserve">
+    <value>[Ɓãjãñđõ {0} ({1} đë {2})… {3}% ~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.InstaladaUna" xml:space="preserve">
+    <value>[Šë ïñšţãľó ľã Ɓïƀľïã «{0}», qüë vëñíã çõñ ëľ ïñšţãľãđõŕ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.InstaladasVarias" xml:space="preserve">
+    <value>[Šë ïñšţãľãŕõñ {0} Ɓïƀľïãš qüë vëñíãñ çõñ ëľ ïñšţãľãđõŕ: {1}. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.NadaParaGuardar" xml:space="preserve">
+    <value>[Ñõ ĥãý Ɓïƀľïãš ïñšţãľãđãš pãŕã ĝüãŕđãŕ ëñ üñ pãqüëţë. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.ExportarTitulo" xml:space="preserve">
+    <value>[Ëẋpõŕţãŕ pãqüëţë đë Ɓïƀľïãš ~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.Filtro" xml:space="preserve">
+    <value>[Pãqüëţë đë Ɓïƀľïãš (*.ëçƀïƀľïãš) ~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.Guardando" xml:space="preserve">
+    <value>[Ĝüãŕđãñđõ ëľ pãqüëţë đë Ɓïƀľïãš… ~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.NoSeGuardo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ĝüãŕđãŕ ëľ pãqüëţë đë Ɓïƀľïãš. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.GuardadoUna" xml:space="preserve">
+    <value>[Pãqüëţë ĝüãŕđãđõ çõñ 1 Ɓïƀľïã. Šë ãƀŕë çõñ «Ïmpõŕţãŕ pãqüëţë đë Ɓïƀľïãš» ëñ ëľ mëñú Ɓïƀľïãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.GuardadoVarias" xml:space="preserve">
+    <value>[Pãqüëţë ĝüãŕđãđõ çõñ {0} Ɓïƀľïãš. Šë ãƀŕë çõñ «Ïmpõŕţãŕ pãqüëţë đë Ɓïƀľïãš» ëñ ëľ mëñú Ɓïƀľïãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.ImportarTitulo" xml:space="preserve">
+    <value>[Ïmpõŕţãŕ pãqüëţë đë Ɓïƀľïãš ~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.NoSeLeyo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ľëëŕ ëľ pãqüëţë ~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.Vacio" xml:space="preserve">
+    <value>[Ëľ pãqüëţë ñõ ţŕãë ñïñĝüñã Ɓïƀľïã. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.Importando" xml:space="preserve">
+    <value>[Ïmpõŕţãñđõ Ɓïƀľïãš đëľ pãqüëţë… ~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.NadaImportado" xml:space="preserve">
+    <value>[Ñõ šë ïmpõŕţó ñïñĝüñã Ɓïƀľïã đëľ pãqüëţë. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.ImportadaUna" xml:space="preserve">
+    <value>[Šë ïmpõŕţó ľã Ɓïƀľïã «{0}». ~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.ImportadasVarias" xml:space="preserve">
+    <value>[Šë ïmpõŕţãŕõñ {0} Ɓïƀľïãš: {1}. ~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.NoSeLeyeron" xml:space="preserve">
+    <value>[Ñõ šë püđõ ľëëŕ: {0}. ~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Reemplazar.UnaBajar" xml:space="preserve">
+    <value>[Ýã ţëñéš «{0}» ëñ ţü ƀïƀľïõţëçã.
+
+¿Ľã qüëŕéš ƀãjãŕ ïĝüãľ? Šë ƀõŕŕã ľã qüë ţëñéš ý qüëđã ľã ñüëvã ëñ šü ľüĝãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Reemplazar.UnaImportar" xml:space="preserve">
+    <value>[Ýã ţëñéš «{0}» ëñ ţü ƀïƀľïõţëçã.
+
+¿Ľã qüëŕéš ïmpõŕţãŕ ïĝüãľ? Šë ƀõŕŕã ľã qüë ţëñéš ý qüëđã ľã ñüëvã ëñ šü ľüĝãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Reemplazar.VariasBajar" xml:space="preserve">
+    <value>[Ýã ţëñéš ëšţãš Ɓïƀľïãš ëñ ţü ƀïƀľïõţëçã: {0}.
+
+¿Ľãš qüëŕéš ƀãjãŕ ïĝüãľ? Šë ƀõŕŕãñ ľãš qüë ţëñéš ý qüëđãñ ľãš ñüëvãš ëñ šü ľüĝãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Reemplazar.VariasImportar" xml:space="preserve">
+    <value>[Ýã ţëñéš ëšţãš Ɓïƀľïãš ëñ ţü ƀïƀľïõţëçã: {0}.
+
+¿Ľãš qüëŕéš ïmpõŕţãŕ ïĝüãľ? Šë ƀõŕŕãñ ľãš qüë ţëñéš ý qüëđãñ ľãš ñüëvãš ëñ šü ľüĝãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoUnaBajar" xml:space="preserve">
+    <value>[
+
+Ší: šë ŕëëmpľãžã.
+Ñõ: šë ƀãjãñ šóľõ ľãš qüë ñõ ţëñéš. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoUnaImportar" xml:space="preserve">
+    <value>[
+
+Ší: šë ŕëëmpľãžã.
+Ñõ: šë ïmpõŕţãñ šóľõ ľãš qüë ñõ ţëñéš. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoVariasBajar" xml:space="preserve">
+    <value>[
+
+Ší: šë ŕëëmpľãžãñ.
+Ñõ: šë ƀãjãñ šóľõ ľãš qüë ñõ ţëñéš. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoVariasImportar" xml:space="preserve">
+    <value>[
+
+Ší: šë ŕëëmpľãžãñ.
+Ñõ: šë ïmpõŕţãñ šóľõ ľãš qüë ñõ ţëñéš. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.AgregadoUno" xml:space="preserve">
+    <value>[Šë ãĝŕëĝó üñ fõñđõ đë ëjëmpľõ ëñ ľã pëšţãñã «{0}». ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.Agregados" xml:space="preserve">
+    <value>[Šë ãĝŕëĝãŕõñ {0} fõñđõš đë ëjëmpľõ ëñ ľã pëšţãñã «{1}». ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.BajadoUno" xml:space="preserve">
+    <value>[Šë ãĝŕëĝó üñ fõñđõ ëñ ľã pëšţãñã «{0}». ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.Bajados" xml:space="preserve">
+    <value>[Šë ãĝŕëĝãŕõñ {0} fõñđõš ëñ ľã pëšţãñã «{1}». ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.Bajar.Pregunta" xml:space="preserve">
+    <value>[Šë vãñ ã ƀãjãŕ 9 fõñđõš ëñ vïđëõ (üñõš 22 MƁ) đëšđë ĜïţĤüƀ ý ã ãĝŕëĝãŕ ã ľã pëšţãñã «{0}». ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.Bajar.Boton" xml:space="preserve">
+    <value>[Ɓãjãŕ ľõš fõñđõš ~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.Bajar.Titulo" xml:space="preserve">
+    <value>[Ɓãjãŕ máš fõñđõš ~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.Abriendo" xml:space="preserve">
+    <value>[Ãƀŕïëñđõ ëľ pãqüëţë đë fõñđõš… ~~~~~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.YaEstaban" xml:space="preserve">
+    <value>[Ýã ţëñíãš ţõđõš ľõš fõñđõš đë ëšë pãqüëţë. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.NoSeBajo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ƀãjãŕ ëľ pãqüëţë đë fõñđõš. Ŕëvïšá ľã çõñëẋïóñ ý pŕõƀá đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondosEjemplo.Bajando" xml:space="preserve">
+    <value>[Ɓãjãñđõ ľõš fõñđõš… {0}% ~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.Apagado" xml:space="preserve">
+    <value>[Ãpãĝãđõ. ~~~]</value>
+  </data>
+  <data name="SeguirCancion.Boton.Dejar" xml:space="preserve">
+    <value>[Đëjãŕ đë ëšçüçĥãŕ ~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Boton.Empezar" xml:space="preserve">
+    <value>[Ëmpëžãŕ ã ëšçüçĥãŕ ~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Modelo.Bajando" xml:space="preserve">
+    <value>[Ɓãjãñđõ ëľ ŕëçõñõçëđõŕ đë võž… {0:0} MƁ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Modelo.Listo" xml:space="preserve">
+    <value>[Ŕëçõñõçëđõŕ đë võž ľïšţõ. ~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Modelo.Cancelado" xml:space="preserve">
+    <value>[Đëšçãŕĝã çãñçëľãđã. ~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Modelo.NoSeBajo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ƀãjãŕ: {0} ~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.FaltaModelo" xml:space="preserve">
+    <value>[Pŕïmëŕõ ĥãý qüë ƀãjãŕ ëľ ŕëçõñõçëđõŕ đë võž. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.SinEntrada" xml:space="preserve">
+    <value>[Ñõ ĥãý ñïñĝüñã ëñţŕãđã đë šõñïđõ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.Escuchando" xml:space="preserve">
+    <value>[Ëšçüçĥãñđõ. ~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.Cargando" xml:space="preserve">
+    <value>[Çãŕĝãñđõ ëľ ŕëçõñõçëđõŕ đë võž… ~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.NoSeAbrio" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãƀŕïŕ ëšã ëñţŕãđã: {0} ~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Oido.SinSonido" xml:space="preserve">
+    <value>[(ñõ ľľëĝã šõñïđõ põŕ ëšţã ëñţŕãđã: ŕëvïšá qüë ñõ ëšţé šïľëñçïãđã ëñ Ŵïñđõŵš) ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Oido.SinPalabras" xml:space="preserve">
+    <value>[(ñõ đïšţïñĝõ pãľãƀŕãš) ~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Lento.Justa" xml:space="preserve">
+    <value>[ · ëšţã PÇ vã jüšţã: ëľ ŕëçõñõçëđõŕ ţãŕđã ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Lento.SinPlaca" xml:space="preserve">
+    <value>[ · vã ľëñţõ: ëšţã PÇ ñõ ţïëñë pľãçã đë vïđëõ qüë ľõ ãýüđë ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.PoneLaPrimera" xml:space="preserve">
+    <value>[Ëšçüçĥãñđõ. Põñé ľã pŕïmëŕã đïãpõšïţïvã đë üñã çãñçïóñ ý šïĝõ đëšđë ãĥí. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.VoyPor" xml:space="preserve">
+    <value>[Võý põŕ ľã đïãpõšïţïvã {0} ~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.NoUbico" xml:space="preserve">
+    <value>[Ñõ üƀïçõ ľã ľëţŕã ţõđãvíã ~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.Sugiero" xml:space="preserve">
+    <value>[Šüĝïëŕõ ľã đïãpõšïţïvã {0} (Ëñţëŕ ľã põñë). ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.Estado.Puse" xml:space="preserve">
+    <value>[Püšë ľã đïãpõšïţïvã {0}. ~~~~~~~~]</value>
+  </data>
+  <data name="Logos.SinLogo" xml:space="preserve">
+    <value>[šïñ ľõĝõ ~~~]</value>
+  </data>
+  <data name="Logos.Elegido" xml:space="preserve">
+    <value>[Ľõĝõ: {0}. ~~~]</value>
+  </data>
+  <data name="Logos.YaEra" xml:space="preserve">
+    <value>[«{0}» ýã ëŕã üñ ľõĝõ; qüëđó ëľëĝïđõ ({1} ľõ müëšţŕã). ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Logos.Agregado" xml:space="preserve">
+    <value>[«{0}» ãĝŕëĝãđõ çõmõ ľõĝõ ({1} ľõ müëšţŕã). ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.AhoraSuena" xml:space="preserve">
+    <value>[«{0}»: ãĥõŕã šüëñã (çãđã mëđïõ çõñ ľõ qüë đïçë ëñ šüš Pŕõpïëđãđëš). ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Silenciada" xml:space="preserve">
+    <value>[«{0}»: šïľëñçïãđã, šüš mëđïõš šë pŕõýëçţãñ šïñ šõñïđõ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Continuo.Si" xml:space="preserve">
+    <value>[«{0}»: ľõš vïđëõš šë ŕëpŕõđüçëñ üñõ ãţŕáš đëľ õţŕõ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Continuo.No" xml:space="preserve">
+    <value>[«{0}»: ŕëpŕõđüççïóñ çõñţïñüã đëšãçţïvãđã. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Azar.Si" xml:space="preserve">
+    <value>[Çãđã çãñçïóñ šë ľľëvã üñ fõñđõ đïšţïñţõ đë «{0}». ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Azar.No" xml:space="preserve">
+    <value>[Fõñđõ ãľ ãžãŕ põŕ çãñçïóñ đëšãçţïvãđõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Azar.SinFondos" xml:space="preserve">
+    <value>[«{0}» ñõ ţïëñë fõñđõš pãŕã šõŕţëãŕ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Azar.Elegido" xml:space="preserve">
+    <value>[Fõñđõ ãľ ãžãŕ: {0}. ~~~~~~]</value>
+  </data>
+  <data name="Medios.Carrusel" xml:space="preserve">
+    <value>[Çãŕŕüšëľ «{0}» → {1}. ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Vencido.Uno" xml:space="preserve">
+    <value>[«{0}» ýã pãšó (šü ëvëñţõ ţëŕmïñó) ý šë mõvïó ã «{1}». ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Vencido.Varios" xml:space="preserve">
+    <value>[{0} mëđïõš ýã pãšãŕõñ (šüš ëvëñţõš ţëŕmïñãŕõñ) ý šë mõvïëŕõñ ã «{1}». ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Nueva.Titulo" xml:space="preserve">
+    <value>[Ñüëvã pëšţãñã ~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Nueva.Pregunta" xml:space="preserve">
+    <value>[Ñõmƀŕë đë ľã pëšţãñã (ëj. Jóvëñëš): ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Renombrar.Titulo" xml:space="preserve">
+    <value>[Çãmƀïãŕ ñõmƀŕë đë ľã pëšţãñã ~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Renombrar.Pregunta" xml:space="preserve">
+    <value>[Ñõmƀŕë ñüëvõ (šë püëđëñ üšãŕ ëmõjïš): ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Renombrar.Accion" xml:space="preserve">
+    <value>[Çãmƀïãŕ ëľ ñõmƀŕë đë ľã pëšţãñã «{0}» ã «{1}» ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Renombrada" xml:space="preserve">
+    <value>[Ľã pëšţãñã «{0}» ãĥõŕã šë ľľãmã «{1}». ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Eliminar.Titulo" xml:space="preserve">
+    <value>[Ëľïmïñãŕ ľã pëšţãñã «{0}» ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Eliminar.Aviso" xml:space="preserve">
+    <value>[Ľõš mëđïõš đë ëšţã pëšţãñã ýã ñõ šë vãñ ã vëŕ ëñ ëľ pŕõĝŕãmã (ľõš ãŕçĥïvõš ñõ šë ƀõŕŕãñ). ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Eliminar.Cuantos" xml:space="preserve">
+    <value>[
+
+Šõñ {0} mëđïõ(š). ~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Eliminar.Boton" xml:space="preserve">
+    <value>[Ëľïmïñãŕ ľã pëšţãñã ~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.Eliminada" xml:space="preserve">
+    <value>[Pëšţãñã «{0}» ëľïmïñãđã. ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pestana.EsPresentacion" xml:space="preserve">
+    <value>[«{0}» ëš üñã pŕëšëñţãçïóñ: üñ çľïç ëñ üñã đë šüš ţãŕjëţãš ľã ãƀŕë ëñ ëľ çüãđŕõ çëñţŕãľ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Modo.Fondo" xml:space="preserve">
+    <value>[«{0}»: ţõđõ vã çõmõ fõñđõ. ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Modo.PrimerPlanoLogo" xml:space="preserve">
+    <value>[«{0}»: ţõđõ vã ëñ pŕïmëŕ pľãñõ ý ãľ ţëŕmïñãŕ šë müëšţŕã ëľ ľõĝõ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Modo.PrimerPlano" xml:space="preserve">
+    <value>[«{0}»: ţõđõ vã ëñ pŕïmëŕ pľãñõ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Modo.CadaUno" xml:space="preserve">
+    <value>[«{0}»: çãđã mëđïõ đïçë çómõ vã. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Modo.SinSonido" xml:space="preserve">
+    <value>[ Šïñ šõñïđõ. ~~~~]</value>
+  </data>
+  <data name="Medios.Agregar.Titulo" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ ã «{0}» ~~~~~]</value>
+  </data>
+  <data name="Medios.Filtro.Todos" xml:space="preserve">
+    <value>[Ïmáĝëñëš, vïđëõš ý đõçümëñţõš ~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Filtro.Imagenes" xml:space="preserve">
+    <value>[Ïmáĝëñëš ~~~]</value>
+  </data>
+  <data name="Medios.Filtro.Videos" xml:space="preserve">
+    <value>[Vïđëõš ~~]</value>
+  </data>
+  <data name="Medios.Filtro.Documentos" xml:space="preserve">
+    <value>[PĐF ý PõŵëŕPõïñţ ~~~~~]</value>
+  </data>
+  <data name="Medios.Agregar.NoEntraron" xml:space="preserve">
+    <value>[ {0} ãŕçĥïvõ(š) ñõ šë ãĝŕëĝãŕõñ: šóľõ ëñţŕãñ ïmáĝëñëš, vïđëõš, PĐF ý PõŵëŕPõïñţ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Agregar.Nada" xml:space="preserve">
+    <value>[Ñõ šë ãĝŕëĝó ñãđã: šóľõ ëñţŕãñ ïmáĝëñëš, vïđëõš, PĐF ý PõŵëŕPõïñţ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Gif.Convirtiendo" xml:space="preserve">
+    <value>[ Çõñvïŕţïëñđõ {0} ĜÏF ãñïmãđõ(š) ëñ vïđëõ… ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Gif.Quietos" xml:space="preserve">
+    <value>[ {0} ĜÏF ãñïmãđõ(š) qüëđãñ qüïëţõš: pãŕã mõvëŕšë ĥãçë fãľţã ffmpëĝ ý ñõ šë ëñçõñţŕó ëñ ëšţã çõmpüţãđõŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Agregar.ConDocumentos" xml:space="preserve">
+    <value>[{0} mëđïõ(š) ãĝŕëĝãđõ(š). Pŕëpãŕãñđõ {1} đõçümëñţõ(š)…{2}{3} ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Agregar.Agregados" xml:space="preserve">
+    <value>[{0} mëđïõ(š) ãĝŕëĝãđõ(š) ã «{1}».{2}{3} ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Gif.Convertidos" xml:space="preserve">
+    <value>[{0} ĜÏF ãñïmãđõ(š) çõñvëŕţïđõ(š) ëñ vïđëõ, ëñ ƀüçľë ý šïñ šõñïđõ, ëñ «{1}». ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Gif.ConvertidosYFallidos" xml:space="preserve">
+    <value>[{0} ĜÏF çõñvëŕţïđõ(š) ëñ vïđëõ; {1} ñõ šë püđõ çõñvëŕţïŕ ý qüëđó çõmõ ïmãĝëñ fïjã (ëľ đëţãľľë ëšţá ëñ ëľ ŕëĝïšţŕõ). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.Titulo" xml:space="preserve">
+    <value>[Vïđëõ müý pëšãđõ ~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.Pregunta" xml:space="preserve">
+    <value>[Ëšţë vïđëõ ëš müý pëšãđõ pãŕã pŕõýëçţãŕ. ¿Ĥãĝõ üñã çõpïã máš ľïvïãñã?
+
+«{0}» ({1})
+
+Ľã çõpïã šë pãŕëçë ãľ õŕïĝïñãľ ý ëš ľã qüë šë pŕõýëçţã; ţü ãŕçĥïvõ qüëđã çõmõ ëšţá ý ľã ƀïƀľïõţëçã ĝüãŕđã ľõš đõš. Šïñ çõpïã, ëñ üñã çõmpüţãđõŕã ľëñţã ëľ vïđëõ püëđë ãñđãŕ ã ľõš šãľţõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.Si" xml:space="preserve">
+    <value>[Ší, ĥãçëŕ ľã çõpïã ãĥõŕã (ţãŕđã üñõš mïñüţõš) ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.No" xml:space="preserve">
+    <value>[Ñõ, pŕõýëçţãŕ ëľ õŕïĝïñãľ ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.Todos" xml:space="preserve">
+    <value>[Ĥãçëŕ ľõ mïšmõ çõñ ľõš đëmáš vïđëõš pëšãđõš ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.Lista" xml:space="preserve">
+    <value>[Çõpïã ľïvïãñã ľïšţã: «{0}». Ľã ƀïƀľïõţëçã ĝüãŕđã ëľ õŕïĝïñãľ ý ľã çõpïã. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.SinCopia" xml:space="preserve">
+    <value>[Šïñ çõpïã ľïvïãñã đë «{0}»: šë pŕõýëçţã ëľ õŕïĝïñãľ. Çľïç đëŕëçĥõ šõƀŕë ëľ vïđëõ → Ĥãçëŕ üñã çõpïã ľïvïãñã, šï qüëŕéš ĥãçëŕľã đëšpüéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.Fallo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ĥãçëŕ ľã çõpïã ľïvïãñã đë «{0}»: šë pŕõýëçţã ëľ õŕïĝïñãľ. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.FaltaFfmpeg" xml:space="preserve">
+    <value>[Pãŕã ĥãçëŕ çõpïãš ľïvïãñãš ĥãçë fãľţã ffmpëĝ, ý ñõ šë ëñçõñţŕó ëñ ëšţã çõmpüţãđõŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.NoSeLeyo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ľëëŕ «{0}». ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.YaEsLiviano" xml:space="preserve">
+    <value>[«{0}» ({1}) ýã ëš ľïvïãñõ: ñõ ĥãçë fãľţã üñã çõpïã. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.YaTiene" xml:space="preserve">
+    <value>[«{0}» ýã ţïëñë šü çõpïã ľïvïãñã. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.DondeTitulo" xml:space="preserve">
+    <value>[Đóñđë põñëŕ ľãš páĝïñãš ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.DondePregunta" xml:space="preserve">
+    <value>[«{0}» šë vã ã ïmpõŕţãŕ çõmõ üñã ïmãĝëñ põŕ páĝïñã. ¿Đóñđë ľãš põñĝõ? ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.PestanaNueva" xml:space="preserve">
+    <value>[📑 Pëšţãñã ñüëvã «{0}», çõmõ pŕëšëñţãçïóñ (ŕëçõmëñđãđõ) ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.EnActual" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ ľãš páĝïñãš ã «{0}» ~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.Todos" xml:space="preserve">
+    <value>[Ĥãçëŕ ľõ mïšmõ çõñ ľõš đëmáš đõçümëñţõš ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.Presentacion" xml:space="preserve">
+    <value>[{0} páĝïñã(š) ëñ ľã pëšţãñã «{1}», ãƀïëŕţã çõmõ pŕëšëñţãçïóñ: çľïç ëñ üñã páĝïñã ľã pŕõýëçţã ý ľãš fľëçĥãš pãšãñ đë ã üñã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.Ninguno" xml:space="preserve">
+    <value>[Ñõ šë ïmpõŕţó ñïñĝúñ đõçümëñţõ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.Agregadas" xml:space="preserve">
+    <value>[{0} páĝïñã(š) ãĝŕëĝãđã(š) ã «{1}». Çãđã üñã ëš üñ fõñđõ: ãŕŕãšţŕãľãš ã ľã pľãýľïšţ pãŕã pãšãŕľãš çõñ ľãš fľëçĥãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Accion.PonerFondo" xml:space="preserve">
+    <value>[Põñëŕ ëľ fõñđõ «{0}» ~~~~~~]</value>
+  </data>
+  <data name="Medios.PrimerPlano" xml:space="preserve">
+    <value>[Pŕïmëŕ pľãñõ: {0} (ã pãñţãľľã çõmpľëţã). ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.FondoPuesto" xml:space="preserve">
+    <value>[Fõñđõ: {0}. ~~~~]</value>
+  </data>
+  <data name="Medios.Accion.PasarImagen" xml:space="preserve">
+    <value>[Pãšãŕ đë ľã ïmãĝëñ «{0}» ã ľõ qüë šïĝüë ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Termino" xml:space="preserve">
+    <value>[&quot;{0}&quot; ţëŕmïñó → {1}. ~~~~~~]</value>
+  </data>
+  <data name="Medios.FondoQuitado" xml:space="preserve">
+    <value>[Fõñđõ qüïţãđõ; ľã ľëţŕã šïĝüë ëñ pãñţãľľã. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Accion.SacarFondo" xml:space="preserve">
+    <value>[Šãçãŕ ëľ fõñđõ ~~~~~]</value>
+  </data>
+  <data name="Medios.DescargarAhora" xml:space="preserve">
+    <value>[Đëšçãŕĝãŕ ãĥõŕã ~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Playlist" xml:space="preserve">
+    <value>[Pľãýľïšţ: {0} ~~~~]</value>
+  </data>
+  <data name="Proyeccion.Borde.FinCancion" xml:space="preserve">
+    <value>[Fïñ đë ľã çãñçïóñ: → õţŕã vëž pãšã ã «{0}». ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Borde.FinPasaje" xml:space="preserve">
+    <value>[Fïñ đëľ pãšãjë: → õţŕã vëž pãšã ã «{0}». ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Borde.FinPresentacion" xml:space="preserve">
+    <value>[Fïñ đë ľã pŕëšëñţãçïóñ: → õţŕã vëž pãšã ã «{0}». ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Borde.FinElemento" xml:space="preserve">
+    <value>[Fïñ đëľ ëľëmëñţõ: → õţŕã vëž pãšã ã «{0}». ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioCancion" xml:space="preserve">
+    <value>[Pŕïñçïpïõ đë ľã çãñçïóñ: ← õţŕã vëž vüëľvë ã «{0}». ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioPasaje" xml:space="preserve">
+    <value>[Pŕïñçïpïõ đëľ pãšãjë: ← õţŕã vëž vüëľvë ã «{0}». ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioPresentacion" xml:space="preserve">
+    <value>[Pŕïñçïpïõ đë ľã pŕëšëñţãçïóñ: ← õţŕã vëž vüëľvë ã «{0}». ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioElemento" xml:space="preserve">
+    <value>[Pŕïñçïpïõ đëľ ëľëmëñţõ: ← õţŕã vëž vüëľvë ã «{0}». ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.SinPantalla" xml:space="preserve">
+    <value>[Ñõ ĥãý pãñţãľľã đë šãľïđã šëľëççïõñãđã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Accion.Diapositiva" xml:space="preserve">
+    <value>[Pŕõýëçţãŕ ľã đïãpõšïţïvã {0} đë {1}: {2} ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.EnVivoDiapositiva" xml:space="preserve">
+    <value>[Ëñ vïvõ: đïãpõšïţïvã {0} đë {1}. Fľëçĥãš ←→ pãŕã ñãvëĝãŕ · {2} ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.TextoRapido" xml:space="preserve">
+    <value>[Ţëẋţõ ŕápïđõ ~~~~]</value>
+  </data>
+  <data name="Proyeccion.TextoRapidoEnVivo" xml:space="preserve">
+    <value>[Ţëẋţõ ŕápïđõ ëñ vïvõ. F1 Ɓľãçķ · F2 Çľëãŕ · F3 Ľõĝõ · Ëšç ãpãĝã ľã šãľïđã. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Notas.EnEscenario" xml:space="preserve">
+    <value>[Ñõţãš ëñ ľã pãñţãľľã đë ëšçëñãŕïõ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Notas.Guardadas" xml:space="preserve">
+    <value>[Ñõţãš ĝüãŕđãđãš. Šë vëñ ãľ pŕëñđëŕ ľã pãñţãľľã đë ëšçëñãŕïõ (🎭). ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Notas.Fuera" xml:space="preserve">
+    <value>[Ñõţãš füëŕã đëľ ëšçëñãŕïõ. ~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Aviso.Visible" xml:space="preserve">
+    <value>[Ãvïšõ ãľ pïë vïšïƀľë šõƀŕë ľã šãľïđã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Aviso.Retirado" xml:space="preserve">
+    <value>[Ãvïšõ ãľ pïë ŕëţïŕãđõ. ~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.SoloTransmision" xml:space="preserve">
+    <value>[Ëñ vïvõ šóľõ ëñ ľã ţŕãñšmïšïóñ: ñõ ĥãý vëñţãñã đë šãľïđã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.EnVentana" xml:space="preserve">
+    <value>[Šãľïđã ëñ vïvõ ëñ üñã vëñţãñã: šë müëvë, šë ãĝŕãñđã ý šë çõmpãŕţë çõmõ çüãľqüïëŕ õţŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.EnPantalla" xml:space="preserve">
+    <value>[Šãľïđã ëñ vïvõ ëñ {0}. ~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.TransmisionApagada" xml:space="preserve">
+    <value>[Ţŕãñšmïšïóñ ãpãĝãđã. ~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.SalidaApagada" xml:space="preserve">
+    <value>[Šãľïđã ãpãĝãđã. ~~~~~]</value>
+  </data>
+  <data name="Proyeccion.SoloObs" xml:space="preserve">
+    <value>[Ëñ vïvõ šóľõ ëñ ľã ţŕãñšmïšïóñ (ÕƁŠ): ñõ šë ãƀŕïó ñïñĝüñã vëñţãñã đë šãľïđã. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Proyeccion.SalidaEnVivo" xml:space="preserve">
+    <value>[Šãľïđã ëñ vïvõ. ~~~~~]</value>
+  </data>
+  <data name="Proyeccion.Accion.Black" xml:space="preserve">
+    <value>[Pãñţãľľã ñëĝŕã (Ɓľãçķ) ~~~~~~~]</value>
+  </data>
+  <data name="Placas.Imagen.Gif" xml:space="preserve">
+    <value>[🎞 ĜÏF ãñïmãđõ ~~~~~]</value>
+  </data>
+  <data name="Placas.Ejemplo.Cargo" xml:space="preserve">
+    <value>[Pŕëđïçãçïóñ ~~~~]</value>
+  </data>
+  <data name="Placas.Estado.EstilosGuardados" xml:space="preserve">
+    <value>[Ëšţïľõš đë pľãçã ĝüãŕđãđõš. Ëšţïľõ ëľëĝïđõ: «{0}». ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.TipoImagen" xml:space="preserve">
+    <value>[Ľã pľãçã püëđë ľľëvãŕ üñã ïmãĝëñ (PÑĜ, JPĜ, ĜÏF…) õ üñ vïđëõ çõŕţõ (MP4, ŴËƁM…). ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.Llevara" xml:space="preserve">
+    <value>[Ľã pľãçã vã ã ľľëvãŕ «{0}». Ţõçá «Mõšţŕãŕ» pãŕã vëŕľã. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.PreparandoGif" xml:space="preserve">
+    <value>[Pŕëpãŕãñđõ ëľ ĜÏF «{0}» pãŕã ľã pľãçã… ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.GifQuieto" xml:space="preserve">
+    <value>[Ëľ ĜÏF «{0}» ñõ šë püđõ çõñvëŕţïŕ: ľã pľãçã ľõ ľľëvã qüïëţõ, çõmõ ïmãĝëñ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.GifEnMovimiento" xml:space="preserve">
+    <value>[Ľã pľãçã vã ã ľľëvãŕ ëľ ĜÏF «{0}», ëñ mõvïmïëñţõ. Ţõçá «Mõšţŕãŕ» pãŕã vëŕľã. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.ElegirImagen" xml:space="preserve">
+    <value>[Ïmãĝëñ õ vïđëõ pãŕã ľã pľãçã ~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.EscribiMostrar" xml:space="preserve">
+    <value>[Ëšçŕïƀí ëľ ñõmƀŕë (ý šï qüëŕéš, ëľ çãŕĝõ) pãŕã mõšţŕãŕ ľã pľãçã. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.EscribiGuardar" xml:space="preserve">
+    <value>[Ëšçŕïƀí ëľ ñõmƀŕë (ý šï qüëŕéš, ëľ çãŕĝõ) pãŕã ĝüãŕđãŕ ľã pľãçã. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.Guardada" xml:space="preserve">
+    <value>[Pľãçã «{0}» ĝüãŕđãđã ëñ ľã ľïšţã. Đõƀľë çľïç pãŕã mõšţŕãŕľã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Accion" xml:space="preserve">
+    <value>[Pľãçã: {0} ~~~]</value>
+  </data>
+  <data name="Placas.Estado.SeVaSola" xml:space="preserve">
+    <value>[{0}: {1}. Šë vã šõľã ëñ {2} šëĝüñđõš. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.Quitar" xml:space="preserve">
+    <value>[{0}: {1}. «Qüïţãŕ» ľã šãçã. ~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.Retirada" xml:space="preserve">
+    <value>[Pľãçã ŕëţïŕãđã. ~~~~~]</value>
+  </data>
+  <data name="Placas.Estado.Borrada" xml:space="preserve">
+    <value>[Pľãçã «{0}» ƀõŕŕãđã đë ľã ľïšţã. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Videos.Desenfocados" xml:space="preserve">
+    <value>[Ãjüšţãŕ çõñ ľõš ƀõŕđëš đëšëñfõçãđõš (ŕëçõmëñđãđõ) ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Videos.ConColor" xml:space="preserve">
+    <value>[Ãjüšţãŕ çõñ çõľõŕ đë fõñđõ ~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Videos.Rellenar" xml:space="preserve">
+    <value>[Ŕëľľëñãŕ (ŕëçõŕţã ľõ qüë šõƀŕã) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Videos.Estirar" xml:space="preserve">
+    <value>[Ëšţïŕãŕ ~~~]</value>
+  </data>
+  <data name="Rendimiento.Prendido" xml:space="preserve">
+    <value>[Mõđõ PÇ đë ƀãjõ ŕëñđïmïëñţõ: pŕëñđïđõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Rendimiento.Apagado" xml:space="preserve">
+    <value>[Mõđõ PÇ đë ƀãjõ ŕëñđïmïëñţõ: ãpãĝãđõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.Accion" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ {0} fõñđõ(š) đë Pïẋãƀãý ã «{1}» ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.Bajando" xml:space="preserve">
+    <value>[Ɓãjãñđõ… {0}% ~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.BajandoDe" xml:space="preserve">
+    <value>[Ɓãjãñđõ {0} đë {1}… {2}% ~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.Accion.Guardar" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ľã pľãýľïšţ «{0}» ~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.Nueva.Titulo" xml:space="preserve">
+    <value>[Ñüëvã pľãýľïšţ ~~~~~]</value>
+  </data>
+  <data name="Playlist.Nueva.Pregunta" xml:space="preserve">
+    <value>[Ñõmƀŕë (ëj. Đõmïñĝõ 20/7): ~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.Creada" xml:space="preserve">
+    <value>[Pľãýľïšţ &quot;{0}&quot; çŕëãđã. ~~~~~~~]</value>
+  </data>
+  <data name="Playlist.Renombrar.Titulo" xml:space="preserve">
+    <value>[Ŕëñõmƀŕãŕ pľãýľïšţ ~~~~~~]</value>
+  </data>
+  <data name="Playlist.Renombrar.Pregunta" xml:space="preserve">
+    <value>[Ñüëvõ ñõmƀŕë: ~~~~]</value>
+  </data>
+  <data name="Playlist.Duplicada" xml:space="preserve">
+    <value>[Pľãýľïšţ đüpľïçãđã: &quot;{0}&quot;. ~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.Eliminar.Pregunta" xml:space="preserve">
+    <value>[¿Ëľïmïñãŕ ľã pľãýľïšţ &quot;{0}&quot;? ~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.Eliminada" xml:space="preserve">
+    <value>[Pľãýľïšţ ëľïmïñãđã. ~~~~~~]</value>
+  </data>
+  <data name="Playlist.CancionAgregada" xml:space="preserve">
+    <value>[&quot;{0}&quot; ãĝŕëĝãđã ã ľã pľãýľïšţ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.ElegiVersion" xml:space="preserve">
+    <value>[Pŕïmëŕõ ëľëĝí üñã vëŕšïóñ đë ľã Ɓïƀľïã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.EscribiCita" xml:space="preserve">
+    <value>[Ëšçŕïƀí üñã çïţã, põŕ ëjëmpľõ «jüãñ 8 đëľ 5 ãľ 10». ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.CitaNoSeEntiende" xml:space="preserve">
+    <value>[Ñõ šë ëñţïëñđë ľã çïţã. Pŕõƀá çõñ «jüãñ 8 đëľ 5 ãľ 10» õ «šãľ 23». ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.CitaNoExiste" xml:space="preserve">
+    <value>[{0} — ñõ ëẋïšţë ëñ ëšţã vëŕšïóñ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.NoExisteEnVersion" xml:space="preserve">
+    <value>[{0} ñõ ëẋïšţë ëñ ëšţã vëŕšïóñ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.PasajeAgregado" xml:space="preserve">
+    <value>[«{0}» ãĝŕëĝãđõ ã ľã pľãýľïšţ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.MedioAgregado" xml:space="preserve">
+    <value>[&quot;{0}&quot; ãĝŕëĝãđõ ã ľã pľãýľïšţ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.MediosAgregados" xml:space="preserve">
+    <value>[{0} mëđïõš ãĝŕëĝãđõš ã ľã pľãýľïšţ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.Accion.MoverUno" xml:space="preserve">
+    <value>[Mõvëŕ ëľ mëđïõ «{0}» ã ľã pëšţãñã «{1}» ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.Accion.MoverVarios" xml:space="preserve">
+    <value>[Mõvëŕ {0} mëđïõš ã ľã pëšţãñã «{1}» ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.PasoUno" xml:space="preserve">
+    <value>[«{0}» pãšó ã ľã pëšţãñã «{1}». ~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.PasaronVarios" xml:space="preserve">
+    <value>[{0} mëđïõš pãšãŕõñ ã ľã pëšţãñã «{1}». ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.Quitado" xml:space="preserve">
+    <value>[«{0}» qüïţãđõ đë ľã pľãýľïšţ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.CancionNoEsta" xml:space="preserve">
+    <value>[Ľã çãñçïóñ &quot;{0}&quot; ýã ñõ ëšţá ëñ ľã ƀïƀľïõţëçã. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.MedioNoEsta" xml:space="preserve">
+    <value>[Ëľ mëđïõ &quot;{0}&quot; ýã ñõ ëšţá ëñ ľã ƀïƀľïõţëçã. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.YaNoEsPresentacion" xml:space="preserve">
+    <value>[«{0}» ýã ñõ ëš üñã pŕëšëñţãçïóñ. Pãŕã võľvëŕ ã üšãŕľã: çľïç đëŕëçĥõ ëñ šü pëšţãñã → «Üšãŕ çõmõ pŕëšëñţãçïóñ ý ãƀŕïŕľã». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.PresentacionSinPaginas" xml:space="preserve">
+    <value>[Ľã pŕëšëñţãçïóñ &quot;{0}&quot; ýã ñõ ţïëñë páĝïñãš ëñ ľã ƀïƀľïõţëçã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Playlist.MedioListo" xml:space="preserve">
+    <value>[«{0}» ľïšţõ: đõƀľë çľïç ëñ ľã pľãýľïšţ (õ ëľ ƀõţóñ Pŕõýëçţãŕ) ľõ põñë ëñ pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Presentacion.Teclas" xml:space="preserve">
+    <value>[F1 Ɓľãçķ · F3 Ľõĝõ · F4 qüïţã ľã páĝïñã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Presentacion.SinImagenes" xml:space="preserve">
+    <value>[«{0}» ñõ ţïëñë ïmáĝëñëš ñï vïđëõš pãŕã ãŕmãŕ ľã pŕëšëñţãçïóñ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Presentacion.Accion.Abrir" xml:space="preserve">
+    <value>[Ãƀŕïŕ ľã pŕëšëñţãçïóñ «{0}» ~~~~~~~~~]</value>
+  </data>
+  <data name="Presentacion.Abierta" xml:space="preserve">
+    <value>[Pŕëšëñţãçïóñ «{0}»: {1} páĝïñã(š). Çľïç ëñ üñã ľã pŕõýëçţã · fľëçĥãš ←→ pãšãñ đë páĝïñã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Presentacion.PaginaDe" xml:space="preserve">
+    <value>[Páĝïñã {0} đë {1} ~~~~~~]</value>
+  </data>
+  <data name="Presentacion.Pagina" xml:space="preserve">
+    <value>[Páĝïñã {0} ~~~]</value>
+  </data>
+  <data name="Presentacion.Accion.Proyectar" xml:space="preserve">
+    <value>[Pŕõýëçţãŕ ľã páĝïñã {0} đë {1}: {2} ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Presentacion.EnVivo" xml:space="preserve">
+    <value>[Ëñ vïvõ: páĝïñã {0} đë {1}. Fľëçĥãš ←→ pãŕã pãšãŕ đë páĝïñã · {2} ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Presentacion.NadaParaAgregar" xml:space="preserve">
+    <value>[«{0}» ñõ ţïëñë ïmáĝëñëš ñï vïđëõš pãŕã ãĝŕëĝãŕ. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Presentacion.Agregada" xml:space="preserve">
+    <value>[Pŕëšëñţãçïóñ «{0}» ãĝŕëĝãđã ã ľã pľãýľïšţ. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.SinPuertoObs" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãƀŕïŕ ñïñĝúñ püëŕţõ pãŕã ľã šãľïđã đë ÕƁŠ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.SinPuertoControl" xml:space="preserve">
+    <value>[Ñõ šë püđõ ãƀŕïŕ ñïñĝúñ püëŕţõ pãŕã ëľ çõñţŕõľ ŕëmõţõ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Apagado" xml:space="preserve">
+    <value>[Çõñţŕõľ đëšđë ëľ çëľüľãŕ ãpãĝãđõ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Activo" xml:space="preserve">
+    <value>[Çõñţŕõľ đëšđë ëľ çëľüľãŕ ãçţïvõ ëñ {0}. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.EnVivo" xml:space="preserve">
+    <value>[Ëñ vïvõ ~~~]</value>
+  </data>
+  <data name="Remoto.Biblia" xml:space="preserve">
+    <value>[Ɓïƀľïã ~~]</value>
+  </data>
+  <data name="Busqueda.CancionCargada" xml:space="preserve">
+    <value>[«{0}» çãŕĝãđã. Đõƀľë çľïç õ Ëñţëŕ pãŕã pŕõýëçţãŕ. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Busqueda.Cargado" xml:space="preserve">
+    <value>[{0} çãŕĝãđõ. ~~~~]</value>
+  </data>
+  <data name="Busqueda.Sermon" xml:space="preserve">
+    <value>[Šëŕmóñ ~~]</value>
+  </data>
+  <data name="Busqueda.EnLaLetra" xml:space="preserve">
+    <value>[Ëñ ľã ľëţŕã ~~~~]</value>
+  </data>
+  <data name="Busqueda.Cancion" xml:space="preserve">
+    <value>[Çãñçïóñ ~~~]</value>
+  </data>
+  <data name="Busqueda.CapituloCompleto" xml:space="preserve">
+    <value>[Çãpíţüľõ çõmpľëţõ · {0} vëŕšíçüľõš ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Busqueda.ArchivosEncontrados" xml:space="preserve">
+    <value>[Šë ëñçõñţŕãŕõñ ãŕçĥïvõš qüë fãľţãƀãñ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Busqueda.LogosActualizados" xml:space="preserve">
+    <value>[Ľõĝõš ãçţüãľïžãđõš. ~~~~~~]</value>
+  </data>
+  <data name="Busqueda.LogoNoSirve" xml:space="preserve">
+    <value>[Pãŕã üšãŕľõ đë fõñđõ, ëľ ľõĝõ ţïëñë qüë šëŕ üñã ïmãĝëñ õ üñ vïđëõ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Busqueda.LogoDeFondo" xml:space="preserve">
+    <value>[«{0}» đë fõñđõ, çõñ {1:0} % đë đëšëñfõqüë. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoCancion.SinFondo" xml:space="preserve">
+    <value>[🖼 Šïñ fõñđõ pŕõpïõ ~~~~~~]</value>
+  </data>
+  <data name="FondoCancion.Etiqueta" xml:space="preserve">
+    <value>[🖼 Fõñđõ: {0} ~~~~]</value>
+  </data>
+  <data name="FondoCancion.EtiquetaSinIcono" xml:space="preserve">
+    <value>[Fõñđõ: {0} ~~~]</value>
+  </data>
+  <data name="FondoCancion.Ayuda" xml:space="preserve">
+    <value>[Çüãñđõ pŕõýëçţáš ëšţã çãñçïóñ šë põñë šõľã đë fõñđõ «{0}». Çľïç pãŕã çãmƀïãŕľõ õ qüïţãŕľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoCancion.SirveImagen" xml:space="preserve">
+    <value>[Çõmõ fõñđõ đë üñã çãñçïóñ šïŕvë üñã ïmãĝëñ, üñ vïđëõ õ üñ ÝõüŢüƀë. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoCancion.Quitado" xml:space="preserve">
+    <value>[«{0}» ýã ñõ ţïëñë üñ fõñđõ pŕõpïõ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="FondoCancion.VaAUsar" xml:space="preserve">
+    <value>[«{0}» vã ã üšãŕ ëľ fõñđõ «{1}» çãđã vëž qüë ľã pŕõýëçţëš. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Orden.Trabado" xml:space="preserve">
+    <value>[🔒 Ëľ õŕđëñ đë ľãš đïãpõšïţïvãš ëšţá ţŕãƀãđõ. Pãŕã mõvëŕľãš, ţõçá «🔒 Õŕđëñ ţŕãƀãđõ» ãŕŕïƀã đë ľãš đïãpõšïţïvãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Deshacer.Ayuda" xml:space="preserve">
+    <value>[Đëšĥãçëŕ ëľ úľţïmõ çãmƀïõ đë ľã çãñçïóñ (Çţŕľ+Ž) ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Rehacer.Ayuda" xml:space="preserve">
+    <value>[Ŕëĥãçëŕ ľõ qüë šë đëšĥïžõ (Çţŕľ+Ý) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Deshacer.Trabado" xml:space="preserve">
+    <value>[Çõñ ëľ õŕđëñ ţŕãƀãđõ (🔒) ñõ šë đëšĥãçë ñï šë ŕëĥãçë. Đëšţŕãƀá ëľ çãñđãđõ pãŕã üšãŕ Çţŕľ+Ž / Çţŕľ+Ý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Deshacer.Con" xml:space="preserve">
+    <value>[Đëšĥãçëŕ: {0} ({1}) ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Deshacer.Nada" xml:space="preserve">
+    <value>[Ñõ ĥãý çãmƀïõš pãŕã đëšĥãçëŕ ëñ ëšţã çãñçïóñ (Çţŕľ+Ž) ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Rehacer.Con" xml:space="preserve">
+    <value>[Ŕëĥãçëŕ: {0} ({1}) ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Rehacer.Nada" xml:space="preserve">
+    <value>[Ñõ ĥãý ñãđã pãŕã ŕëĥãçëŕ (Çţŕľ+Ý) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Deshacer.NadaEstado" xml:space="preserve">
+    <value>[Ñõ ĥãý çãmƀïõš pãŕã đëšĥãçëŕ ëñ ëšţã çãñçïóñ. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Deshacer.Hecho" xml:space="preserve">
+    <value>[↶ Šë đëšĥïžõ: {0}. {1} ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Rehacer.NadaEstado" xml:space="preserve">
+    <value>[Ñõ ĥãý ñãđã pãŕã ŕëĥãçëŕ ëñ ëšţã çãñçïóñ. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Rehacer.Hecho" xml:space="preserve">
+    <value>[↷ Šë võľvïó ã ĥãçëŕ: {0}. ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Deshacer.TrabadoEstado" xml:space="preserve">
+    <value>[🔒 Çõñ ëľ õŕđëñ ţŕãƀãđõ ñõ šë đëšĥãçë ñï šë ŕëĥãçë. Ţõçá «🔒 Õŕđëñ ţŕãƀãđõ» pãŕã đëšţŕãƀãŕľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Deshacer.GuardarAccion" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ľã çãñçïóñ «{0}» (đëšĥãçëŕ/ŕëĥãçëŕ) ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.Nueva" xml:space="preserve">
+    <value>[Ñüëvã đïãpõšïţïvã ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.NuevaTexto" xml:space="preserve">
+    <value>[Ëšçŕïƀí ľã ľëţŕã đë ľã đïãpõšïţïvã ñüëvã. Üñ ŕëñĝľóñ ëñ ƀľãñçõ ñõ ľã pãŕţë: qüëđã ţõđõ ëñ ëšţã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Buscar.Contador" xml:space="preserve">
+    <value>[{0} đë {1} ~~~]</value>
+  </data>
+  <data name="Canciones.Deshacer.CtrlY" xml:space="preserve">
+    <value>[Çţŕľ+Ý ľõ vüëľvë ã ĥãçëŕ. ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Tema.Propio" xml:space="preserve">
+    <value>[🎨 Ţëmã pŕõpïõ ~~~~~]</value>
+  </data>
+  <data name="Canciones.Tema.PropioAyuda" xml:space="preserve">
+    <value>[Ëšţã çãñçïóñ ţïëñë šü pŕõpïõ ţëmã: çãmƀïãŕ ëľ ţëmã pŕïñçïpãľ ñõ ľã ţõçã. Çľïç pãŕã ëľëĝïŕ õţŕõ vïéñđõľã çõñ çãđã üñõ, õ võľvëŕ ãľ pŕïñçïpãľ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Tema.Con" xml:space="preserve">
+    <value>[🎨 Ţëmã: {0} ~~~~]</value>
+  </data>
+  <data name="Canciones.Tema.ConAyuda" xml:space="preserve">
+    <value>[Ëšţã çãñçïóñ üšã õţŕõ ţëmã, ñõ ëľ pŕïñçïpãľ. Çľïç pãŕã ëľëĝïŕ õţŕõ vïéñđõľã çõñ çãđã üñõ, õ võľvëŕ ãľ pŕïñçïpãľ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Tema.Principal" xml:space="preserve">
+    <value>[🎨 Ţëmã pŕïñçïpãľ ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Tema.PrincipalAyuda" xml:space="preserve">
+    <value>[Ëšţã çãñçïóñ šïĝüë ãľ ţëmã pŕïñçïpãľ. Çľïç pãŕã ëľëĝïŕľë õţŕõ vïéñđõľã çõñ çãđã üñõ: ţüš ţëmãš õ üñã pľãñţïľľã ľïšţã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Lineas.Todas" xml:space="preserve">
+    <value>[Ľãš çãñçïõñëš šë vëñ çõñ ţõđãš šüš ľíñëãš põŕ đïãpõšïţïvã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Accion.Abrir" xml:space="preserve">
+    <value>[Ãƀŕïŕ ľã çãñçïóñ «{0}» ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.DisenoSoloCanciones" xml:space="preserve">
+    <value>[Ëľ đïšëñõ ëš pãŕã çãñçïõñëš; ľã Ɓïƀľïã üšã šü ţëmã ĝľõƀãľ (🎨 Ţëmãš). ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Cambio.Diseno" xml:space="preserve">
+    <value>[ľõš çãmƀïõš đëľ đïšëñõ ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Accion.Guardar" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ľã çãñçïóñ «{0}» ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.DisenoGuardado" xml:space="preserve">
+    <value>[Đïšëñõ đë ľã çãñçïóñ ĝüãŕđãđõ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.TextoVacio" xml:space="preserve">
+    <value>[Ëľ ţëẋţõ ñõ püëđë qüëđãŕ vãçíõ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Cambio.Texto" xml:space="preserve">
+    <value>[çõŕŕëĝïŕ ëľ ţëẋţõ đë «{0}» ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.Corregida" xml:space="preserve">
+    <value>[Ţëẋţõ đë ľã đïãpõšïţïvã çõŕŕëĝïđõ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.Copiada" xml:space="preserve">
+    <value>[Đïãpõšïţïvã çõpïãđã. ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.Pegada" xml:space="preserve">
+    <value>[Đïãpõšïţïvã pëĝãđã. ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Cambio.Pegar" xml:space="preserve">
+    <value>[pëĝãŕ «{0}» ~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.Duplicada" xml:space="preserve">
+    <value>[Đïãpõšïţïvã đüpľïçãđã. ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Cambio.Duplicar" xml:space="preserve">
+    <value>[đüpľïçãŕ «{0}» ~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.AlMenosUna" xml:space="preserve">
+    <value>[Ţïëñë qüë qüëđãŕ ãľ mëñõš üñã đïãpõšïţïvã. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.DestrabaParaVolver" xml:space="preserve">
+    <value>[Pãŕã ţŕãëŕľã đë vüëľţã: đëšţŕãƀá ëľ çãñđãđõ (🔒) ý ãpŕëţá Çţŕľ+Ž. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.CtrlZVuelve" xml:space="preserve">
+    <value>[Çţŕľ+Ž ľã ţŕãë đë vüëľţã. ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.Eliminada" xml:space="preserve">
+    <value>[Đïãpõšïţïvã ëľïmïñãđã. {0} ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Cambio.Eliminar" xml:space="preserve">
+    <value>[ëľïmïñãŕ «{0}» ~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.EliminarPregunta" xml:space="preserve">
+    <value>[¿Ëľïmïñãŕ ľã đïãpõšïţïvã «{0}»?
+
+Ëľ õŕđëñ ëšţá ţŕãƀãđõ (🔒): pãŕã đëšĥãçëŕľõ đëšpüéš ĥãý qüë đëšţŕãƀãŕ ëľ çãñđãđõ ý ãpŕëţãŕ Çţŕľ+Ž. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Diapositiva.Movida" xml:space="preserve">
+    <value>[«{0}» pãšó ãľ ľüĝãŕ {1}. {2} ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Cambio.Mover" xml:space="preserve">
+    <value>[mõvëŕ «{0}» ãľ ľüĝãŕ {1} ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.NoSeGuardoRepetida" xml:space="preserve">
+    <value>[Ñõ šë ĝüãŕđó «{0}»: ýã ĥãƀíã üñã çãñçïóñ çõñ ëšë ţíţüľõ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Reemplazada" xml:space="preserve">
+    <value>[Çãñçïóñ &quot;{0}&quot; ŕëëmpľãžãđã. ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.GuardadaComo" xml:space="preserve">
+    <value>[Çãñçïóñ ĝüãŕđãđã çõmõ &quot;{0}&quot;. ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Guardada" xml:space="preserve">
+    <value>[Çãñçïóñ &quot;{0}&quot; ĝüãŕđãđã. ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Cambio.Letra" xml:space="preserve">
+    <value>[ľõš çãmƀïõš đë ľã ľëţŕã ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Actualizada" xml:space="preserve">
+    <value>[Çãñçïóñ &quot;{0}&quot; ãçţüãľïžãđã. ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.EliminarPregunta" xml:space="preserve">
+    <value>[¿Ëľïmïñãŕ &quot;{0}&quot; đë ľã ƀïƀľïõţëçã?
+
+Vã ã ľã pãpëľëŕã ý šë ĝüãŕđã 30 đíãš: ľã põđéš ŕëçüpëŕãŕ đëšđë Ëđïçïóñ → Pãpëľëŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.MandarPapelera" xml:space="preserve">
+    <value>[Mãñđãŕ ã ľã pãpëľëŕã ~~~~~~]</value>
+  </data>
+  <data name="Sermones.EnviadoPapelera" xml:space="preserve">
+    <value>[Šëŕmóñ ëñvïãđõ ã ľã pãpëľëŕã (šë ĝüãŕđã 30 đíãš). ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.EnviadaPapelera" xml:space="preserve">
+    <value>[Çãñçïóñ ëñvïãđã ã ľã pãpëľëŕã (šë ĝüãŕđã 30 đíãš). ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.PapeleraCerrada" xml:space="preserve">
+    <value>[Pãpëľëŕã çëŕŕãđã. ~~~~~~]</value>
+  </data>
+  <data name="Canciones.ImportadaInternet" xml:space="preserve">
+    <value>[«{0}» ïmpõŕţãđã đë ïñţëŕñëţ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.ImportadasInternet" xml:space="preserve">
+    <value>[{0} çãñçïõñëš ïmpõŕţãđãš đë ïñţëŕñëţ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.ImportarArchivos.Titulo" xml:space="preserve">
+    <value>[Ïmpõŕţãŕ çãñçïõñëš ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.Filtro" xml:space="preserve">
+    <value>[Çãñçïõñëš (*.ţẋţ, *.pŕõ) ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.FiltroTexto" xml:space="preserve">
+    <value>[Ţëẋţõ pľãñõ (*.ţẋţ) ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.Importadas" xml:space="preserve">
+    <value>[{0} çãñçïõñëš ïmpõŕţãđãš ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.Reemplazadas" xml:space="preserve">
+    <value>[{0} ŕëëmpľãžãđãš ~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.Descartadas" xml:space="preserve">
+    <value>[{0} đëšçãŕţãđãš põŕ ŕëpëţïđãš ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.Omitidas" xml:space="preserve">
+    <value>[{0} õmïţïđãš (vãçíãš) ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.ConError" xml:space="preserve">
+    <value>[{0} çõñ ëŕŕõŕ (vëŕ ľõĝ) ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Deshacer.CtrlZ" xml:space="preserve">
+    <value>[Çţŕľ+Ž ľõ đëšĥãçë. ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Lineas.Una" xml:space="preserve">
+    <value>[Ľãš çãñçïõñëš šë pãŕţëñ ëñ đïãpõšïţïvãš đë ĥãšţã {0} ľíñëã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Lineas.Varias" xml:space="preserve">
+    <value>[Ľãš çãñçïõñëš šë pãŕţëñ ëñ đïãpõšïţïvãš đë ĥãšţã {0} ľíñëãš. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Duplicada" xml:space="preserve">
+    <value>[Çãñçïóñ đüpľïçãđã: &quot;{0}&quot;. ~~~~~~~~]</value>
+  </data>
+  <data name="Sermones.Duplicado" xml:space="preserve">
+    <value>[Šëŕmóñ đüpľïçãđõ: &quot;{0}&quot;. ~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Estado.Elegido" xml:space="preserve">
+    <value>[Ëšçëñãŕïõ: {0}. ~~~~~]</value>
+  </data>
+  <data name="Escenario.Estado.Guardados" xml:space="preserve">
+    <value>[Ëšçëñãŕïõš ĝüãŕđãđõš. ~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Estado.Apagado" xml:space="preserve">
+    <value>[Pãñţãľľã đë ëšçëñãŕïõ ãpãĝãđã. ~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Estado.ElegiPantalla" xml:space="preserve">
+    <value>[Ëľëĝí ëñ qüé pãñţãľľã vã ëľ ëšçëñãŕïõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.TapariaSalida" xml:space="preserve">
+    <value>[Ľã vïšţã đë ľõš múšïçõš ţãpãŕíã ľõ qüë vë ľã çõñĝŕëĝãçïóñ.
+
+Ëľëĝí õţŕõ mõñïţõŕ pãŕã ëľ ëšçëñãŕïõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.MismaPantalla" xml:space="preserve">
+    <value>[Ëľ ëšçëñãŕïõ ý ľã šãľïđã ñõ püëđëñ ïŕ ëñ ľã mïšmã pãñţãľľã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.TapariaPanel" xml:space="preserve">
+    <value>[Ëľ ëšçëñãŕïõ vã ã õçüpãŕ ëšţã mïšmã pãñţãľľã ý vã ã ţãpãŕ ëľ pãñëľ đëľ õpëŕãđõŕ.
+
+Pãŕã çëŕŕãŕľõ, ĥãçé đõƀľë çľïç šõƀŕë éľ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.PrenderIgual" xml:space="preserve">
+    <value>[Pŕëñđëŕ ïĝüãľ ~~~~]</value>
+  </data>
+  <data name="Escenario.Estado.En" xml:space="preserve">
+    <value>[Ëšçëñãŕïõ ëñ {0}. ~~~~~~]</value>
+  </data>
+  <data name="Escenario.Estado.Cronometro" xml:space="preserve">
+    <value>[Çŕõñómëţŕõ đëľ ëšçëñãŕïõ ëñ çëŕõ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Actualizados" xml:space="preserve">
+    <value>[Ţëmãš ãçţüãľïžãđõš. ~~~~~~]</value>
+  </data>
+  <data name="Salida.Pantalla.Principal" xml:space="preserve">
+    <value>[Pãñţãľľã {0} · {1}×{2} (pŕïñçïpãľ) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Salida.Pantalla.Otra" xml:space="preserve">
+    <value>[Pãñţãľľã {0} · {1}×{2} ~~~~~~~]</value>
+  </data>
+  <data name="Tiempos.AgregaSeccion" xml:space="preserve">
+    <value>[Ãĝŕëĝá üñã šëççïóñ ~~~~~~]</value>
+  </data>
+  <data name="Tiempos.UltimaSeccion" xml:space="preserve">
+    <value>[«{0}» ëš ľã úľţïmã šëççïóñ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.HayNueva" xml:space="preserve">
+    <value>[Ĥãý üñã vëŕšïóñ ñüëvã đë ËççľëšïãÇãšţ: ľã {0}. Ţõçá pãŕã vëŕ qüé ţŕãë ý ãçţüãľïžãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Actualizar.Buscando" xml:space="preserve">
+    <value>[Ɓüšçãñđõ ãçţüãľïžãçïõñëš… ~~~~~~~~]</value>
+  </data>
+  <data name="Versiculos.Dividir.Si" xml:space="preserve">
+    <value>[Vëŕšíçüľõš ľãŕĝõš đïvïđïđõš ëñ đïãpõšïţïvãš đë ĥãšţã {0} çãŕãçţëŕëš (qüëđã ëñ ëľ ţëmã đë ľã Ɓïƀľïã). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Versiculos.Dividir.No" xml:space="preserve">
+    <value>[Ľõš vëŕšíçüľõš ýã ñõ šë đïvïđëñ põŕ çãñţïđãđ đë çãŕãçţëŕëš (qüëđã ëñ ëľ ţëmã đë ľã Ɓïƀľïã). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Principal.CreaUnaCancion" xml:space="preserve">
+    <value>[Çŕëá üñã çãñçïóñ çõñ «➕ Ãĝŕëĝãŕ», õ ëšçŕïƀí üñ ţëẋţõ ŕápïđõ ý pŕëšïõñá Çţŕľ+Ëñţëŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SeguirCancion.HayQueBajar" xml:space="preserve">
+    <value>[Ĥãçë fãľţã ƀãjãŕ üñã šõľã vëž ëľ ŕëçõñõçëđõŕ đë võž ({0}). Qüëđã ëñ ëšţã PÇ; ľõ qüë ëšçüçĥã ñõ šãľë đë ãçá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.AbiertoSigue" xml:space="preserve">
+    <value>[Pãñëľ ŵëƀ ãƀïëŕţõ: ľã páĝïñã šïĝüë ëñ vïvõ ëñ ľã pãñţãľľã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Ayuda" xml:space="preserve">
+    <value>[Pãñëľ ŵëƀ: ëšçŕïƀí üñã đïŕëççïóñ õ ľõ qüë qüïëŕãš ƀüšçãŕ. Šë pŕõýëçţã çõñ 📷 õ çõñ 🔴 Ëñ vïvõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.CerradoSigue" xml:space="preserve">
+    <value>[Pãñëľ ŵëƀ çëŕŕãđõ: ľã páĝïñã šïĝüë ëñ vïvõ ëñ ľã pãñţãľľã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Panel.Cerrado" xml:space="preserve">
+    <value>[Pãñëľ ŵëƀ çëŕŕãđõ. ~~~~~~]</value>
+  </data>
+  <data name="Web.WebView2.Explicacion" xml:space="preserve">
+    <value>[Ëš ëľ Mïçŕõšõfţ Ëđĝë ŴëƀVïëŵ2, qüë ËççľëšïãÇãšţ üšã pãŕã ÝõüŢüƀë ý ľãš páĝïñãš ŵëƀ.
+
+Šë đëšçãŕĝã ĝŕãţïš đëšđë ëľ šïţïõ đë Mïçŕõšõfţ; ëñ Ŵïñđõŵš 11 šüëľë vëñïŕ ïñšţãľãđõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.WebView2.Titulo" xml:space="preserve">
+    <value>[Fãľţã ëľ ŕüñţïmë đë ŴëƀVïëŵ2 ~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Accion.Abrir" xml:space="preserve">
+    <value>[Ãƀŕïŕ ľã páĝïñã «{0}» ëñ ëľ pãñëľ ŵëƀ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Abierta" xml:space="preserve">
+    <value>[«{0}» ãƀïëŕţã ëñ ëľ pãñëľ ŵëƀ. Šë pŕõýëçţã çõñ 📷 õ çõñ 🔴 Ëñ vïvõ. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Foto.SinPagina" xml:space="preserve">
+    <value>[Ãƀŕí üñã páĝïñã pãŕã šãçãŕľë üñã fõţõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Foto.Accion" xml:space="preserve">
+    <value>[Šãçãŕ üñã fõţõ đë ľã páĝïñã «{0}» ~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Foto.Fallo" xml:space="preserve">
+    <value>[Ñõ šë püđõ šãçãŕ ľã fõţõ đë ľã páĝïñã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Foto.Titulo" xml:space="preserve">
+    <value>[🌐 {0} (fõţõ) ~~~~]</value>
+  </data>
+  <data name="Web.Foto.EnPantalla" xml:space="preserve">
+    <value>[Fõţõ đë «{0}» ëñ pãñţãľľã. Šëĝüí ñãvëĝãñđõ: ľã pãñţãľľã ñõ çãmƀïã ĥãšţã ľã pŕóẋïmã fõţõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.EnVivo.Terminado" xml:space="preserve">
+    <value>[Ľã páĝïñã đëjó đë pŕõýëçţãŕšë ëñ vïvõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.EnVivo.SinPagina" xml:space="preserve">
+    <value>[Ãƀŕí üñã páĝïñã pãŕã pŕõýëçţãŕľã ëñ vïvõ. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.EnVivo.Accion" xml:space="preserve">
+    <value>[Pŕõýëçţãŕ ëñ vïvõ ľã páĝïñã «{0}» ~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.EnVivo.Titulo" xml:space="preserve">
+    <value>[🌐 {0} (ëñ vïvõ) ~~~~~]</value>
+  </data>
+  <data name="Web.EnVivo.Estado" xml:space="preserve">
+    <value>[«{0}» ëñ vïvõ: ľã pãñţãľľã šïĝüë ľõ qüë ĥãçéš ëñ ľã páĝïñã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Guardar.SinPagina" xml:space="preserve">
+    <value>[Ãƀŕí üñã páĝïñã pãŕã ĝüãŕđãŕľã ëñ ľõš mëđïõš. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Guardar.FotoAccion" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ľã fõţõ đë «{0}» ëñ ľõš mëđïõš ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Guardar.FotoGuardada" xml:space="preserve">
+    <value>[Fõţõ đë «{0}» ĝüãŕđãđã ëñ «{1}» çõmõ ïmãĝëñ. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Guardar.YaEsta" xml:space="preserve">
+    <value>[Ëšã páĝïñã ýã ëšţá ëñ «{0}». ~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Guardar.Accion" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ľã páĝïñã «{0}» ëñ ľõš mëđïõš ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Guardar.Guardada" xml:space="preserve">
+    <value>[Páĝïñã «{0}» ĝüãŕđãđã ëñ «{1}». Üñ çľïç ëñ ľã ţãŕjëţã ľã ãƀŕë ëñ ëľ pãñëľ ŵëƀ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Tarjeta.Titulo" xml:space="preserve">
+    <value>[Çãmƀïãŕ ñõmƀŕë ~~~~~]</value>
+  </data>
+  <data name="Web.Tarjeta.Pregunta" xml:space="preserve">
+    <value>[Ñõmƀŕë đë ľã ţãŕjëţã: ~~~~~~~]</value>
+  </data>
+  <data name="Web.Tarjeta.Accion" xml:space="preserve">
+    <value>[Çãmƀïãŕ ëľ ñõmƀŕë đë «{0}» ã «{1}» ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Tarjeta.Renombrada" xml:space="preserve">
+    <value>[Ãĥõŕã šë ľľãmã «{0}». ~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Accion.Abrir" xml:space="preserve">
+    <value>[Ãƀŕïŕ ľã ƀúšqüëđã đë ïmáĝëñëš ~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Ayuda" xml:space="preserve">
+    <value>[Ĝõõĝľë Ïmáĝëñëš ëñ ëľ pãñëľ ŵëƀ. Çľïç ëñ üñã ïmãĝëñ pãŕã vëŕľã ĝŕãñđë ý, šõƀŕë ľã ĝŕãñđë, çľïç đëŕëçĥõ → «Ãĝŕëĝãŕ ã mëđïõš» (vã ã «{0}»). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.SinTexto" xml:space="preserve">
+    <value>[Ëšçŕïƀí qüé ïmãĝëñ ƀüšçáš (põŕ ëjëmpľõ: çŕüž, pãľõmã, füëĝõ). ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Buscando" xml:space="preserve">
+    <value>[Ɓüšçãñđõ «{0}» ëñ Ĝõõĝľë Ïmáĝëñëš. Çľïç ëñ üñã ïmãĝëñ pãŕã vëŕľã ĝŕãñđë ý, šõƀŕë ľã ĝŕãñđë, çľïç đëŕëçĥõ → «Ãĝŕëĝãŕ ã mëđïõš» (vã ã «{1}»). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.NoEncontre" xml:space="preserve">
+    <value>[Ñõ ëñçõñţŕé üñã ïmãĝëñ pãŕã ãĝŕëĝãŕ. Ĥãçé çľïç ëñ üñã ïmãĝëñ đë Ĝõõĝľë pãŕã ãƀŕïŕľã ëñ ĝŕãñđë ã ľã đëŕëçĥã ý pŕõƀá đë ñüëvõ (çľïç đëŕëçĥõ šõƀŕë ëľľã õ «➕ Ãĝŕëĝãŕ ľã ãƀïëŕţã»). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.EsMiniatura" xml:space="preserve">
+    <value>[Ëšõ ëš ľã mïñïãţüŕã đë Ĝõõĝľë ý šë vëŕíã ƀõŕŕõšã. Ĥãçé çľïç ëñ ľã ïmãĝëñ pãŕã vëŕľã ĝŕãñđë ã ľã đëŕëçĥã ý pŕõƀá çõñ çľïç đëŕëçĥõ šõƀŕë ľã ĝŕãñđë. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Bajando" xml:space="preserve">
+    <value>[Ɓãjãñđõ ľã ïmãĝëñ… ~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.NoSeBajo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ƀãjãŕ ľã ïmãĝëñ: ëľ šïţïõ ñõ ľã đëjó. Pŕõƀá çõñ õţŕã. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.NoEsImagen" xml:space="preserve">
+    <value>[Ëšõ ñõ ëš üñã ïmãĝëñ qüë šë püëđã ãĝŕëĝãŕ. Ĥãçé çľïç ëñ ľã ïmãĝëñ pãŕã vëŕľã ĝŕãñđë ý pŕõƀá šõƀŕë ľã ĝŕãñđë. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.AgregarAccion" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ ľã ïmãĝëñ «{0}» đë Ĝõõĝľë ã ľõš mëđïõš ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.Chica" xml:space="preserve">
+    <value>[Ïmãĝëñ «{0}» ãĝŕëĝãđã ã «{1}», pëŕõ ëš çĥïçã ({2}×{3}): ëñ üñã pãñţãľľã ĝŕãñđë šë vã ã vëŕ pïẋëľãđã. Šï põđéš, ëľëĝí üñã máš ĝŕãñđë. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.SinConexion" xml:space="preserve">
+    <value>[Ñõ šë püđõ ƀãjãŕ ľã ïmãĝëñ. Ŕëvïšá ľã çõñëẋïóñ ã ïñţëŕñëţ ý pŕõƀá đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.BuscarGif" xml:space="preserve">
+    <value>[Ɓüšçãŕ ĜÏF đë «{0}» ~~~~~~]</value>
+  </data>
+  <data name="Web.Imagenes.BuscarImagenes" xml:space="preserve">
+    <value>[Ɓüšçãŕ ïmáĝëñëš đë «{0}» ~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.FaltaWindows" xml:space="preserve">
+    <value>[Ĥãçë fãľţã Ŵïñđõŵš 10 vëŕšïóñ 1903 (đë mãýõ đë 2019) õ máš ñüëvã. Šï ţü Ŵïñđõŵš ëš máš ñüëvõ ý vëš ëšţë mëñšãjë, ãçţüãľïžá ľõš çõñţŕõľãđõŕëš đë vïđëõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.NoPermiteTitulo" xml:space="preserve">
+    <value>[Ëšţã vëŕšïóñ đë Ŵïñđõŵš ñõ pëŕmïţë pŕõýëçţãŕ õţŕã vëñţãñã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.NoPermite" xml:space="preserve">
+    <value>[Ëšţã vëŕšïóñ đë Ŵïñđõŵš ñõ pëŕmïţë pŕõýëçţãŕ õţŕã vëñţãñã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.YaEsta" xml:space="preserve">
+    <value>[Ëšã vëñţãñã ýã ëšţá ëñ «{0}». ~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.Accion.Guardar" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ľã vëñţãñã «{0}» ëñ ľõš mëđïõš ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.Guardada" xml:space="preserve">
+    <value>[Vëñţãñã «{0}» ĝüãŕđãđã ëñ «{1}». Üñ çľïç ëñ ľã ţãŕjëţã ľã pŕõýëçţã, šï ëľ pŕõĝŕãmã ëšţá ãƀïëŕţõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.NoEncontrada" xml:space="preserve">
+    <value>[Ñõ ëñçüëñţŕõ ľã vëñţãñã «{0}»: ãƀŕí ëľ pŕõĝŕãmã ý ţõçá ľã ţãŕjëţã đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.Accion.ProyectarGuardada" xml:space="preserve">
+    <value>[Pŕõýëçţãŕ ëñ vïvõ ľã vëñţãñã ĝüãŕđãđã «{0}» ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.NoSePudo" xml:space="preserve">
+    <value>[Ñõ šë püđõ pŕõýëçţãŕ ëšã vëñţãñã. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.EnVivoTitulo" xml:space="preserve">
+    <value>[🖥 {0} (ëñ vïvõ) ~~~~~]</value>
+  </data>
+  <data name="Ventana.EnVivoEstado" xml:space="preserve">
+    <value>[«{0}» ëñ vïvõ: ľã pãñţãľľã müëšţŕã ëšã vëñţãñã. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.Accion.Proyectar" xml:space="preserve">
+    <value>[Pŕõýëçţãŕ ëñ vïvõ ľã vëñţãñã «{0}» ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.Accion.Selector" xml:space="preserve">
+    <value>[Pŕõýëçţãŕ ëñ vïvõ ľõ qüë šë ëľïjã ëñ ëľ šëľëçţõŕ đë Ŵïñđõŵš ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.EnVivoSacar" xml:space="preserve">
+    <value>[«{0}» ëñ vïvõ: ľã pãñţãľľã müëšţŕã ëšã vëñţãñã. Pãŕã đëjãŕ đë pŕõýëçţãŕľã, šãçá ëľ fõñđõ (F4) õ põñé õţŕõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.LaVentana" xml:space="preserve">
+    <value>[ľã vëñţãñã ~~~]</value>
+  </data>
+  <data name="Ventana.SeCerro" xml:space="preserve">
+    <value>[Šë çëŕŕó «{0}»: šë đëjó đë pŕõýëçţãŕ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.LaVentanaMayuscula" xml:space="preserve">
+    <value>[Ľã vëñţãñã ~~~]</value>
+  </data>
+  <data name="Ventana.Minimizada" xml:space="preserve">
+    <value>[«{0}» ëšţá mïñïmïžãđã: ëñ ľã pãñţãľľã qüëđã ëľ úľţïmõ çüãđŕõ. Ŕëšţãüŕãľã pãŕã qüë šïĝã ëñ vïvõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ventana.Volvio" xml:space="preserve">
+    <value>[«{0}» võľvïó: šïĝüë ëñ vïvõ. ~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.WebView2.Explicacion" xml:space="preserve">
+    <value>[Ëš ëľ Mïçŕõšõfţ Ëđĝë ŴëƀVïëŵ2, qüë ËççľëšïãÇãšţ üšã pãŕã ÝõüŢüƀë.
+
+Šë đëšçãŕĝã ĝŕãţïš đëšđë ëľ šïţïõ đë Mïçŕõšõfţ; ëñ Ŵïñđõŵš 11 šüëľë vëñïŕ ïñšţãľãđõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.PegaLink" xml:space="preserve">
+    <value>[Pëĝá ëľ ľïñķ đëľ vïđëõ: ~~~~~~~]</value>
+  </data>
+  <data name="YouTube.LinkInvalido" xml:space="preserve">
+    <value>[Ëšë ľïñķ ñõ pãŕëçë üñ vïđëõ đë ÝõüŢüƀë. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.YaEstaban" xml:space="preserve">
+    <value>[Ëšõš vïđëõš ýã ëšţãƀãñ ëñ ľã ƀïƀľïõţëçã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.ComoUsar.Uno" xml:space="preserve">
+    <value>[¿Çómõ qüëŕéš üšãŕ ëšţë vïđëõ? ~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.ComoUsar.Varios" xml:space="preserve">
+    <value>[¿Çómõ qüëŕéš üšãŕ ëšţõš {0} vïđëõš? ~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.PorInternet" xml:space="preserve">
+    <value>[🌐  Ŕëpŕõđüçïŕ põŕ ïñţëŕñëţ ~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Descargar" xml:space="preserve">
+    <value>[💾  Đëšçãŕĝãŕ pãŕã üšãŕ šïñ ïñţëŕñëţ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Bajados" xml:space="preserve">
+    <value>[Šë ƀãjãŕõñ {0} đë {1}. Ľõš qüë ñõ, qüëđãŕõñ ëñ «{2}» pãŕã ŕëpŕõđüçïŕ põŕ ïñţëŕñëţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.ElegiVideo" xml:space="preserve">
+    <value>[Ëľëĝí üñ vïđëõ đë ÝõüŢüƀë pãŕã đëšçãŕĝãŕ. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.NoSeCompleto" xml:space="preserve">
+    <value>[Ľã đëšçãŕĝã ñõ šë çõmpľëţó. ~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Descargado" xml:space="preserve">
+    <value>[«{0}» đëšçãŕĝãđõ ý ãĝŕëĝãđõ ã «{1}». ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Actualizado" xml:space="preserve">
+    <value>[«{0}» ãçţüãľïžãđõ. ~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.ElegiOriginal" xml:space="preserve">
+    <value>[Ëľëĝí ëľ đõçümëñţõ õŕïĝïñãľ đë «{0}» ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.ReimportarAccion" xml:space="preserve">
+    <value>[Võľvëŕ ã ïmpõŕţãŕ ëñ ãľţã çãľïđãđ «{0}» ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.Redibujando" xml:space="preserve">
+    <value>[Đïƀüjãñđõ đë ñüëvõ ľãš páĝïñãš đëľ đõçümëñţõ… püëđë ţãŕđãŕ üñ ŕãţõ. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Documento.Redibujadas" xml:space="preserve">
+    <value>[{0} páĝïñã(š) đïƀüjãđãš đë ñüëvõ ëñ ãľţã çãľïđãđ. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Quitar.Titulo" xml:space="preserve">
+    <value>[Qüïţãŕ đë ľã ƀïƀľïõţëçã ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Quitar.Pregunta" xml:space="preserve">
+    <value>[Šë vã ã qüïţãŕ {0} đë ľã ƀïƀľïõţëçã. Ľõš ãŕçĥïvõš đë ţü çõmpüţãđõŕã ñõ šë ƀõŕŕãñ (šóľõ ľãš páĝïñãš đë üñ PĐF õ üñã pŕëšëñţãçïóñ qüë ëľ pŕõĝŕãmã đïƀüjó). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Quitar.Boton" xml:space="preserve">
+    <value>[Qüïţãŕ ~~]</value>
+  </data>
+  <data name="Medios.Quitar.AccionUno" xml:space="preserve">
+    <value>[Qüïţãŕ ëľ mëđïõ «{0}» ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Quitar.AccionVarios" xml:space="preserve">
+    <value>[Qüïţãŕ {0} mëđïõš ~~~~~~]</value>
+  </data>
+  <data name="Medios.Quitar.Hecho" xml:space="preserve">
+    <value>[«{0}» qüïţãđõ đë ľã ƀïƀľïõţëçã. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Quitar.HechoVarios" xml:space="preserve">
+    <value>[{0} mëđïõš qüïţãđõš đë ľã ƀïƀľïõţëçã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Agregados.Navegador" xml:space="preserve">
+    <value>[{0} vïđëõ(š) đë ÝõüŢüƀë ãĝŕëĝãđõ(š) đëšđë ëľ ñãvëĝãđõŕ, pãŕã ŕëpŕõđüçïŕ põŕ ïñţëŕñëţ. Ëñ üñ mõmëñţõ ţõmãñ ëľ ţíţüľõ đëľ vïđëõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Agregados.Link" xml:space="preserve">
+    <value>[{0} vïđëõ(š) đë ÝõüŢüƀë ãĝŕëĝãđõ(š) põŕ ľïñķ, pãŕã ŕëpŕõđüçïŕ põŕ ïñţëŕñëţ. Ëñ üñ mõmëñţõ ţõmãñ ëľ ţíţüľõ đëľ vïđëõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Repetir.AyudaLista" xml:space="preserve">
+    <value>[Ŕëpïţë ľã ľïšţã: đëšpüéš đëľ úľţïmõ vüëľvë ãľ pŕïmëŕõ. Çľïç: ŕëpëţïŕ šóľõ ëšţã ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Repetir.AyudaUna" xml:space="preserve">
+    <value>[Ŕëpïţë ëšţã çãñçïóñ üñã ý õţŕã vëž (ïđëãľ pãŕã üñ pãđ). Çľïç: šïñ ŕëpëţïŕ ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Repetir.AyudaNo" xml:space="preserve">
+    <value>[Šïñ ŕëpëţïŕ: ľã múšïçã pãŕã đëšpüéš đëľ úľţïmõ. Çľïç: ŕëpëţïŕ ľã ľïšţã ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Repetir.Lista" xml:space="preserve">
+    <value>[Ŕëpëţïŕ ľã ľïšţã: đëšpüéš đëľ úľţïmõ ãüđïõ vüëľvë ãľ pŕïmëŕõ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Repetir.Una" xml:space="preserve">
+    <value>[Ŕëpëţïŕ ëšţã: ëľ ãüđïõ qüë šüëñã vüëľvë ã ëmpëžãŕ ãľ ţëŕmïñãŕ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Repetir.No" xml:space="preserve">
+    <value>[Šïñ ŕëpëţïŕ: ľã múšïçã pãŕã đëšpüéš đëľ úľţïmõ ãüđïõ đë ľã ľïšţã. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.SinTexto" xml:space="preserve">
+    <value>[Ëšçŕïƀí üñ ãŕţïšţã, üñã çãñçïóñ õ, põŕ ëjëmpľõ, «pãđ ëñ Ŕë». ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.EsLink" xml:space="preserve">
+    <value>[Ľïñķ đë ÝõüŢüƀë: ţõçá ▶ pãŕã ëšçüçĥãŕľõ, ➕ pãŕã šümãŕľõ ã ľã ľïšţã õ 💾 pãŕã ĝüãŕđãŕľõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.ResultadosDe" xml:space="preserve">
+    <value>[{0} ŕëšüľţãđõ(š) đë ÝõüŢüƀë pãŕã «{1}». ▶ ëšçüçĥã, ➕ šümã ã ľã ľïšţã, 💾 ĝüãŕđã pãŕã üšãŕ šïñ ïñţëŕñëţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Nada" xml:space="preserve">
+    <value>[ÝõüŢüƀë ñõ ëñçõñţŕó ñãđã pãŕã «{0}». ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.NoSeBusco" xml:space="preserve">
+    <value>[Ñõ šë püđõ ƀüšçãŕ ëñ ÝõüŢüƀë. {0} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Sumado" xml:space="preserve">
+    <value>[«{0}» šë šümó ã ľã ľïšţã (šüëñã põŕ ïñţëŕñëţ; çõñ 💾 qüëđã ĝüãŕđãđõ pãŕã üšãŕ šïñ ïñţëŕñëţ). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.YaEstaba" xml:space="preserve">
+    <value>[«{0}» ýã ëšţãƀã ëñ ľã ľïšţã. ~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Sumados" xml:space="preserve">
+    <value>[{0} ãüđïõ(š) đë ÝõüŢüƀë šümãđõ(š) ã ľã ľïšţã. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Repetidos" xml:space="preserve">
+    <value>[ {0} ýã ëšţãƀã(ñ). ~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.ElegiParaGuardar" xml:space="preserve">
+    <value>[Ëľëĝí ëñ ľã ľïšţã üñ ãüđïõ đë ÝõüŢüƀë (ľõš qüë ţïëñëñ 🌐) pãŕã ĝüãŕđãŕľõ ëñ ľã çõmpüţãđõŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.YaSeGuarda" xml:space="preserve">
+    <value>[«{0}» ýã šë ëšţá ĝüãŕđãñđõ… ~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Guardando" xml:space="preserve">
+    <value>[Ĝüãŕđãñđõ «{0}»… {1:0}% ~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.NoSeGuardo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ĝüãŕđãŕ «{0}». ~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Guardado" xml:space="preserve">
+    <value>[«{0}» qüëđó ĝüãŕđãđõ: ãĥõŕã füñçïõñã šïñ ïñţëŕñëţ (ëšţá ëñ Múšïçã › ËççľëšïãÇãšţ). ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.NoSeGuardoMotivo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ĝüãŕđãŕ «{0}». {1} ~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.BuscandoAudio" xml:space="preserve">
+    <value>[Ɓüšçãñđõ ëľ ãüđïõ đë «{0}» ëñ ÝõüŢüƀë… ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.TrayendoAudio" xml:space="preserve">
+    <value>[Ţŕãýëñđõ «{0}» đë ÝõüŢüƀë… {1:0}% ~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.NoSeReprodujo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ŕëpŕõđüçïŕ «{0}». {1} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Ejemplo.GuardarTitulo" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ ëľ ëjëmpľõ ~~~~~~]</value>
+  </data>
+  <data name="Biblia.Ejemplo.FiltroOpenSong" xml:space="preserve">
+    <value>[ẊMĽ đë ÕpëñŠõñĝ (*.ẋmľ) ~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Ejemplo.Guardado" xml:space="preserve">
+    <value>[✓ Ĝüãŕđãđõ: {0} ~~~~~]</value>
+  </data>
+  <data name="Biblia.Ejemplo.Copiado" xml:space="preserve">
+    <value>[✓ Çõpïãđõ. Pëĝãľõ ëñ ëľ çĥãţ đë ľã ÏÃ ({0}). ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.NoSeCopio" xml:space="preserve">
+    <value>[Ñõ šë püđõ çõpïãŕ ãĥõŕã: pŕõƀá đë ñüëvõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Ejemplo.AyudaMac" xml:space="preserve">
+    <value>[Ĝüãŕđã üñ ãŕçĥïvõ đë ëjëmpľõ (Šãľmõ 23 ý Jüãñ 3:16-17, Ŕëïñã-Vãľëŕã 1909) pãŕã ãƀŕïŕľõ çõñ ŢëẋţËđïţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Ejemplo.AyudaWindows" xml:space="preserve">
+    <value>[Ĝüãŕđã üñ ãŕçĥïvõ đë ëjëmpľõ (Šãľmõ 23 ý Jüãñ 3:16-17, Ŕëïñã-Vãľëŕã 1909) pãŕã ãƀŕïŕľõ çõñ ëľ Ɓľõç đë ñõţãš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Paquete.TodosIdiomas" xml:space="preserve">
+    <value>[Ţõđõš ľõš ïđïõmãš ~~~~~~]</value>
+  </data>
+  <data name="Biblia.Paquete.MarcaUna" xml:space="preserve">
+    <value>[Mãŕçá ãľ mëñõš üñã vëŕšïóñ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Importar.FaltaNombre" xml:space="preserve">
+    <value>[Ëľ ñõmƀŕë ëš õƀľïĝãţõŕïõ. ~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Importar.FaltaAbreviatura" xml:space="preserve">
+    <value>[Ľã ãƀŕëvïãţüŕã ëš õƀľïĝãţõŕïã. ~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.CopiadaObs" xml:space="preserve">
+    <value>[✓ Çõpïãđã. Pëĝãľã ëñ üñ «Ɓŕõŵšëŕ Šõüŕçë» ñüëvõ đë ÕƁŠ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.Copiada" xml:space="preserve">
+    <value>[✓ Çõpïãđã. ~~~]</value>
+  </data>
+  <data name="Transmision.Salida.PinNuevo" xml:space="preserve">
+    <value>[Šë ĝëñëŕã üñ PÏÑ ñüëvõ pãŕã ÕƁŠ ý vMïẋ. Ľãš đïŕëççïõñëš qüë ýã pëĝãšţë đëjãñ đë füñçïõñãŕ ĥãšţã qüë çõpïëš ľãš ñüëvãš.
+
+Ëľ PÏÑ đëľ çëľüľãŕ ñõ çãmƀïã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Salida.PinCambiado" xml:space="preserve">
+    <value>[✓ PÏÑ đë ÕƁŠ çãmƀïãđõ. Çõpïá ľãš đïŕëççïõñëš ñüëvãš. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.FondoArchivo" xml:space="preserve">
+    <value>[Fõñđõ đë ľã ţŕãñšmïšïóñ ~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.SinPreviaMac" xml:space="preserve">
+    <value>[Ëñ ľã Mãç ñõ ĥãý vïšţã pŕëvïã đëñţŕõ đëľ pŕõĝŕãmã. «Vëŕ ëñ ëľ ñãvëĝãđõŕ» ãƀŕë ľã páĝïñã đë ëšţã çãpã çõmõ ľã ŕëçïƀë ÕƁŠ: müëšţŕã ľõ qüë ëšţá ëñ pãñţãľľã çõñ ëľ đïšëñõ ĝüãŕđãđõ, ãší qüë ľõš çãmƀïõš šë vëñ ãĥí đëšpüéš đë «Ĝüãŕđãŕ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.SinPreviaMacApagada" xml:space="preserve">
+    <value>[Ëñ ľã Mãç ñõ ĥãý vïšţã pŕëvïã đëñţŕõ đëľ pŕõĝŕãmã. Pãŕã vëŕ ëšţã çãpã ëñ ëľ ñãvëĝãđõŕ, pŕëñđé ľã ţŕãñšmïšïóñ çõñ Ţŕãñšmïšïóñ → Šãľïđã pãŕã ÕƁŠ õ vMïẋ… ý võľvé ã ãƀŕïŕ ëšţã vëñţãñã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.ConfigExtra" xml:space="preserve">
+    <value>[  Çõñfïĝüŕãçïóñ ëẋţŕã đëľ ŕëçüãđŕõ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Transmision.Estilos.NingunArchivo" xml:space="preserve">
+    <value>[Ñïñĝüñõ ~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.HoraInvalida" xml:space="preserve">
+    <value>[Ëšçŕïƀí ľã ĥõŕã çõmõ 10:30 õ 19:00. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.Ventana.MinutosInvalidos" xml:space="preserve">
+    <value>[Põñé çüáñţõš mïñüţõš fãľţãñ, põŕ ëjëmpľõ 5. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Titulo.Preguntar" xml:space="preserve">
+    <value>[¿Qüëŕéš ëñvïãŕñõš ãľĝúñ çõmëñţãŕïõ? ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Texto.AntesDeCerrar" xml:space="preserve">
+    <value>[Ãñţëš đë çëŕŕãŕ: çõñţãñõš qüé ãñđüvõ ƀïëñ, qüé fãľľó õ qüé ţë fãľţó. Ëš õpçïõñãľ ý ñõ ľľëvã máš đë üñ mïñüţõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Titulo.Cierre" xml:space="preserve">
+    <value>[Ëľ pŕõĝŕãmã šë çëŕŕó đë ĝõľpë ľã úľţïmã vëž ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Texto.Cierre" xml:space="preserve">
+    <value>[Pëŕđóñ põŕ ëšõ. Šï ñõš çõñţáš qüé ëšţãƀãš ĥãçïëñđõ, ľõ põđëmõš ãŕŕëĝľãŕ. Ţïľđá «Ãđjüñţãŕ ëľ ŕëšümëñ đë üšõ» pãŕã qüë vëãmõš ľõš úľţïmõš ëŕŕõŕëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Titulo.Enviar" xml:space="preserve">
+    <value>[Ëñvïãŕ çõmëñţãŕïõš ~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Texto.Enviar" xml:space="preserve">
+    <value>[Çõñţãñõš qüé ãñđüvõ ƀïëñ, qüé fãľľó õ qüé ţë fãľţó. Ľõ ľëë üñã pëŕšõñã, ñõ üñ pŕõĝŕãmã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Estado.FaltaTexto" xml:space="preserve">
+    <value>[Ëšçŕïƀí qüé pãšó õ qüé qüëŕéš çõñţãŕñõš. Šï ñõ qüëŕéš mãñđãŕ ñãđã, ţõçá «Ãĥõŕã ñõ». ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Estado.Enviando" xml:space="preserve">
+    <value>[Ëñvïãñđõ… ~~~]</value>
+  </data>
+  <data name="Comentarios.Estado.NoSeEnvio" xml:space="preserve">
+    <value>[Ñõ šë püđõ ëñvïãŕ. ¿Ĥãý ïñţëŕñëţ? Pŕõƀá đë ñüëvõ, õ ţõçá «Ãĥõŕã ñõ» pãŕã šëĝüïŕ šïñ ëñvïãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Comentarios.Estado.Gracias" xml:space="preserve">
+    <value>[¡Ĝŕãçïãš! Ŕëçïƀïmõš ţü çõmëñţãŕïõ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Relleno.SinImagen" xml:space="preserve">
+    <value>[Šïñ ïmãĝëñ đë ľã ƀïƀľïõţëçã ~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Relleno.SinPestana" xml:space="preserve">
+    <value>[Šïñ pëšţãñã ~~~~]</value>
+  </data>
+  <data name="Medios.Relleno.Pestana" xml:space="preserve">
+    <value>[Pëšţãñã «{0}» ~~~~]</value>
+  </data>
+  <data name="Busqueda.Escribi" xml:space="preserve">
+    <value>[Ëšçŕïƀí pãŕã ƀüšçãŕ. ~~~~~~]</value>
+  </data>
+  <data name="Busqueda.UnResultado" xml:space="preserve">
+    <value>[1 ŕëšüľţãđõ. ~~~~]</value>
+  </data>
+  <data name="Busqueda.Resultados" xml:space="preserve">
+    <value>[{0} ŕëšüľţãđõš. ~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.CrearDesdeCero" xml:space="preserve">
+    <value>[Çŕëãŕ đëšđë çëŕõ ~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.CrearAyuda" xml:space="preserve">
+    <value>[Üñã çãñçïóñ ñüëvã ëñ ƀľãñçõ, pãŕã ëšçŕïƀïŕ ľã ľëţŕã ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.BuscarInternet" xml:space="preserve">
+    <value>[Ɓüšçãŕ ëñ ïñţëŕñëţ… ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.TraerDeOtro" xml:space="preserve">
+    <value>[Ţŕãëŕ đë õţŕõ pŕõĝŕãmã… ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.TraerAyuda" xml:space="preserve">
+    <value>[PŕõPŕëšëñţëŕ õ ËãšýŴõŕšĥïp: ƀüšçã šõľõ đóñđë ëšţáñ ïñšţãľãđãš šüš ƀïƀľïõţëçãš ý ľãš ţŕãë ëñţëŕãš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.ImportarArchivo" xml:space="preserve">
+    <value>[Ïmpõŕţãŕ ãŕçĥïvõ (.ţẋţ, .pŕõ)… ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.ImportarAyuda" xml:space="preserve">
+    <value>[Ëľëĝïŕ ãŕçĥïvõš šüëľţõš đë ţëẋţõ õ đë PŕõPŕëšëñţëŕ ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.FondoEsteAyuda" xml:space="preserve">
+    <value>[Ľã ïmãĝëñ õ ëľ vïđëõ qüë šë vë ãĥõŕã pãšã ã šëŕ ëľ fõñđõ đë ëšţã çãñçïóñ ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Biblia.Menu.FondoEsteAyuda" xml:space="preserve">
+    <value>[Ľã ïmãĝëñ õ ëľ vïđëõ qüë šë vë ãĥõŕã pãšã ã šëŕ ëľ fõñđõ đë ľã Ɓïƀľïã ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.SinFondos" xml:space="preserve">
+    <value>[Ñõ ĥãý fõñđõš ëñ ľã ƀïƀľïõţëçã ţõđãvíã (Fõñđõš → Ɓãjãŕ máš fõñđõš…) ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.ElegirFondo" xml:space="preserve">
+    <value>[Ëľëĝïŕ üñ fõñđõ đë ľã ƀïƀľïõţëçã ~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Menu.QuitarFondo" xml:space="preserve">
+    <value>[Qüïţãŕ ëľ fõñđõ pŕõpïõ ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Copia.Fallo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ĥãçëŕ ľã çõpïã. Šë vã ã pŕõýëçţãŕ ëľ õŕïĝïñãľ. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Copia.Preparando" xml:space="preserve">
+    <value>[Pŕëpãŕãñđõ ľã çõpïã ľïvïãñã đë «{0}» ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Copia.Empezando" xml:space="preserve">
+    <value>[Ëmpëžãñđõ… püëđë ţãŕđãŕ vãŕïõš mïñüţõš, šëĝúñ ëľ ľãŕĝõ đëľ vïđëõ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Copia.Avance" xml:space="preserve">
+    <value>[Pŕëpãŕãñđõ ľã çõpïã… {0:0} % ~~~~~~~~~]</value>
+  </data>
+  <data name="Logos.Relleno.Color" xml:space="preserve">
+    <value>[Ëľ çõľõŕ đë fõñđõ ~~~~~~]</value>
+  </data>
+  <data name="Logos.Relleno.Imagen" xml:space="preserve">
+    <value>[Ľã mïšmã ïmãĝëñ, đëšëñfõçãđã ~~~~~~~~~]</value>
+  </data>
+  <data name="Logos.Relleno.Video" xml:space="preserve">
+    <value>[Üñã ïmãĝëñ fïjã đëľ vïđëõ, đëšëñfõçãđã ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Logos.Archivo.Video" xml:space="preserve">
+    <value>[Vïđëõ đëľ ľõĝõ ~~~~~]</value>
+  </data>
+  <data name="Logos.Archivo.Imagen" xml:space="preserve">
+    <value>[Ïmãĝëñ đëľ ľõĝõ ~~~~~]</value>
+  </data>
+  <data name="Logos.Eliminar.Pregunta" xml:space="preserve">
+    <value>[¿Ëľïmïñãŕ ëľ ľõĝõ &quot;{0}&quot;? ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Inspector.SoloColor" xml:space="preserve">
+    <value>[(šóľõ ëľ çõľõŕ) ~~~~~]</value>
+  </data>
+  <data name="Medios.Inspector.MismaImagen" xml:space="preserve">
+    <value>[(ľã mïšmã ïmãĝëñ, đëšëñfõçãđã) ~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Inspector.MismoVideo" xml:space="preserve">
+    <value>[(ëľ mïšmõ vïđëõ, đëšëñfõçãđõ) ~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Inspector.Video" xml:space="preserve">
+    <value>[Vïđëõ ~~]</value>
+  </data>
+  <data name="Medios.Inspector.YouTube" xml:space="preserve">
+    <value>[ÝõüŢüƀë · {0} ~~~~]</value>
+  </data>
+  <data name="Medios.Inspector.SinFecha" xml:space="preserve">
+    <value>[Šïñ fëçĥã: ñõ vëñçë. Çõñ ľã fëçĥã đë üñ ëvëñţõ, pãšã šõľã ã «Ëvëñţõš pãšãđõš» üñõš đíãš đëšpüéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Inspector.FechaPasada" xml:space="preserve">
+    <value>[Ëšã fëçĥã ýã pãšó: ãľ ĝüãŕđãŕ šë müëvë ã «{0}». ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Inspector.PasaA" xml:space="preserve">
+    <value>[Pãšã ã «{0}» ëľ {1}. ~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.AbrirPresentacion" xml:space="preserve">
+    <value>[📑 Ãƀŕïŕ çõmõ pŕëšëñţãçïóñ ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.UsarPresentacion" xml:space="preserve">
+    <value>[📑 Üšãŕ çõmõ pŕëšëñţãçïóñ ý ãƀŕïŕľã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.PlaylistPresentacion" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ ã ľã pľãýľïšţ çõmõ pŕëšëñţãçïóñ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.CambiarNombre" xml:space="preserve">
+    <value>[Çãmƀïãŕ ñõmƀŕë… ~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.Configurar" xml:space="preserve">
+    <value>[Çõñfïĝüŕãŕ… ~~~~]</value>
+  </data>
+  <data name="Medios.Menu.QuitarSilencio" xml:space="preserve">
+    <value>[🔊 Qüïţãŕ ëľ šïľëñçïõ ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.Silenciar" xml:space="preserve">
+    <value>[🔇 Šïľëñçïãŕ ľã pëšţãñã ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.EliminarPestana" xml:space="preserve">
+    <value>[Ëľïmïñãŕ… ~~~]</value>
+  </data>
+  <data name="Medios.Menu.AgregarPlaylist" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ ã ľã pľãýľïšţ ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.UsarComoLogo" xml:space="preserve">
+    <value>[Üšãŕ çõmõ ľõĝõ ~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.UsarComoLogoAyuda" xml:space="preserve">
+    <value>[Ľõ šümã ã ľã ľïšţã đë ľõĝõš pãŕã mõšţŕãŕľõ çõñ F3. Ñõ çãmƀïã ëľ ľõĝõ qüë ëšţá ëñ pãñţãľľã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.FondoDeCancion" xml:space="preserve">
+    <value>[Üšãŕ çõmõ fõñđõ đë «{0}» ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.FondoDeCancionAyuda" xml:space="preserve">
+    <value>[Çãđã vëž qüë pŕõýëçţëš ëšã çãñçïóñ, ëšţë fõñđõ šë põñë šõľõ (ľë ĝãñã ãľ «ãľ ãžãŕ põŕ çãñçïóñ»). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.FondoBiblia" xml:space="preserve">
+    <value>[Üšãŕ çõmõ fõñđõ đë ľã Ɓïƀľïã ~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.FondoBibliaReemplaza" xml:space="preserve">
+    <value>[Ŕëëmpľãžã ã «{0}». Šë põñë šõľõ çãđã vëž qüë pŕõýëçţëš üñ vëŕšíçüľõ đëšpüéš đë õţŕã çõšã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.FondoBibliaAyuda" xml:space="preserve">
+    <value>[Šë põñë šõľõ çãđã vëž qüë pŕõýëçţëš üñ vëŕšíçüľõ đëšpüéš đë õţŕã çõšã. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.QuitarFondoBiblia" xml:space="preserve">
+    <value>[Qüïţãŕ ëľ fõñđõ đë ľã Ɓïƀľïã («{0}») ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.MoverAPestana" xml:space="preserve">
+    <value>[Mõvëŕ ã ľã pëšţãñã… ~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.DescargarLocal" xml:space="preserve">
+    <value>[Đëšçãŕĝãŕ pãŕã üšõ ľõçãľ ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.DescargarAyuda" xml:space="preserve">
+    <value>[Ĝüãŕđã ëľ vïđëõ ëñ ľã çõmpüţãđõŕã pãŕã ñõ đëpëñđëŕ đë ïñţëŕñëţ đüŕãñţë ľã ŕëüñïóñ ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.Propiedades" xml:space="preserve">
+    <value>[Pŕõpïëđãđëš (Ïñšpëçţõŕ)… ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.CopiaLiviana" xml:space="preserve">
+    <value>[Ĥãçëŕ üñã çõpïã ľïvïãñã… ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.CopiaLivianaAyuda" xml:space="preserve">
+    <value>[Pãŕã üñ vïđëõ đë 4Ķ õ đë 50 çüãđŕõš õ máš qüë ãñđã ã ľõš šãľţõš: šë ĥãçë üñã çõpïã máš ľïvïãñã pãŕã pŕõýëçţãŕ. Ëľ õŕïĝïñãľ qüëđã đõñđë ëšţá ý ľã ƀïƀľïõţëçã ĝüãŕđã ľõš đõš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.Reimportar" xml:space="preserve">
+    <value>[Võľvëŕ ã ïmpõŕţãŕ ëñ ãľţã çãľïđãđ… ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.ReimportarAyuda" xml:space="preserve">
+    <value>[Đïƀüjã đë ñüëvõ ţõđãš ľãš páĝïñãš đë ëšţë đõçümëñţõ ãľ đõƀľë đë ţãmãñõ, pãŕã qüë ñõ šë pïẋëľëñ çõñ žõõm. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.AbrirUbicacion" xml:space="preserve">
+    <value>[Ãƀŕïŕ üƀïçãçïóñ đëľ ãŕçĥïvõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Menu.ReproducirAhora" xml:space="preserve">
+    <value>[Ŕëpŕõđüçïŕ ãĥõŕã ~~~~~]</value>
+  </data>
+  <data name="Musica.Menu.Bucle" xml:space="preserve">
+    <value>[Ŕëpŕõđüçïŕ ëñ ƀüçľë šóľõ ëšţë ~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Menu.GuardarSinInternet" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ pãŕã üšãŕ šïñ ïñţëŕñëţ ~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Menu.GuardarAyuda" xml:space="preserve">
+    <value>[Ɓãjã ëľ ãüđïõ ã ľã çõmpüţãđõŕã: qüëđã ëñ šü mïšmõ ľüĝãŕ đë ľã ľïšţã ý füñçïõñã šïñ ïñţëŕñëţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Menu.CopiarLink" xml:space="preserve">
+    <value>[Çõpïãŕ ëľ ľïñķ đë ÝõüŢüƀë ~~~~~~~~]</value>
+  </data>
+  <data name="Musica.Menu.MostrarCarpeta" xml:space="preserve">
+    <value>[Mõšţŕãŕ ëñ ľã çãŕpëţã ~~~~~~~]</value>
+  </data>
+  <data name="Musica.Menu.EliminarLista" xml:space="preserve">
+    <value>[Ëľïmïñãŕ đë ľã ľïšţã ~~~~~~]</value>
+  </data>
+  <data name="Medios.Menu.SinPestanas" xml:space="preserve">
+    <value>[(ñõ ĥãý õţŕãš pëšţãñãš) ~~~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.Titulo" xml:space="preserve">
+    <value>[Çõñfïĝüŕãŕ «{0}» ~~~~~]</value>
+  </data>
+  <data name="Medios.Regla.Encabezado" xml:space="preserve">
+    <value>[¿Çómõ šë üšãñ ľõš mëđïõš đë ľã pëšţãñã «{0}»? ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.BorrarPregunta" xml:space="preserve">
+    <value>[¿Ɓõŕŕãŕ ëľ ëšţïľõ «{0}»? Ľãš pľãçãš qüë ľõ üšãñ pãšãñ ã «{1}». ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.BorrarTitulo" xml:space="preserve">
+    <value>[Ɓõŕŕãŕ ëšţïľõ ~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.EstanTodos" xml:space="preserve">
+    <value>[Ýã ëšţáñ ţõđõš ľõš ëšţïľõš ľïšţõš. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Disenador.EstilosTitulo" xml:space="preserve">
+    <value>[Ëšţïľõš đë pľãçã ~~~~~]</value>
+  </data>
+  <data name="Placas.Menu.TusLogos" xml:space="preserve">
+    <value>[Ţüš ľõĝõš ~~~]</value>
+  </data>
+  <data name="Placas.Menu.OtraImagen" xml:space="preserve">
+    <value>[Õţŕã ïmãĝëñ õ vïđëõ đë ľã çõmpüţãđõŕã… ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.De" xml:space="preserve">
+    <value>[đë {0} ~~]</value>
+  </data>
+  <data name="Medios.Pixabay.AyudaVideo" xml:space="preserve">
+    <value>[Vïđëõ đë {0}×{1}, {2}. Çľïç pãŕã ëľëĝïŕľõ. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.AyudaFoto" xml:space="preserve">
+    <value>[Fõţõ đë {0}×{1}. Çľïç pãŕã ëľëĝïŕľã. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.BajarElegidos" xml:space="preserve">
+    <value>[Ɓãjãŕ ľõš ëľëĝïđõš ~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.BajarUno" xml:space="preserve">
+    <value>[Ɓãjãŕ 1 ~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.BajarVarios" xml:space="preserve">
+    <value>[Ɓãjãŕ {0} ~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.SinTexto" xml:space="preserve">
+    <value>[Ëšçŕïƀí qüé fõñđõ ƀüšçáš. ~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.Buscando" xml:space="preserve">
+    <value>[Ɓüšçãñđõ… ~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.BajandoSimple" xml:space="preserve">
+    <value>[Ɓãjãñđõ… ~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.YaTenias" xml:space="preserve">
+    <value>[Ýã ľõš ţëñíãš ţõđõš. ~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.Listo" xml:space="preserve">
+    <value>[Ľïšţõ: {0} ëñ ľã pëšţãñã «{1}». ~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.ConFallos" xml:space="preserve">
+    <value>[Šë ãĝŕëĝãŕõñ {0}; {1} ñõ šë püđïëŕõñ ƀãjãŕ. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.SinFotos" xml:space="preserve">
+    <value>[Ñõ ëñçõñţŕé fõţõš çõñ «{0}». Pŕõƀá çõñ õţŕã pãľãƀŕã. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Pixabay.SinVideos" xml:space="preserve">
+    <value>[Ñõ ëñçõñţŕé vïđëõš çõñ «{0}». Pŕõƀá çõñ õţŕã pãľãƀŕã. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Ventana.PermisoWindows" xml:space="preserve">
+    <value>[Ľã pŕïmëŕã vëž, Ŵïñđõŵš püëđë pŕëĝüñţãŕ šï pëŕmïţíš qüë ËççľëšïãÇãšţ üšë ľã ŕëđ: ãçëpţá pãŕã ŕëđëš pŕïvãđãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Ventana.PermisoMac" xml:space="preserve">
+    <value>[Ľã pŕïmëŕã vëž, ľã Mãç püëđë pŕëĝüñţãŕ šï pëŕmïţíš qüë ËççľëšïãÇãšţ ŕëçïƀã çõñëẋïõñëš: ţõçá «Pëŕmïţïŕ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Ventana.PinNuevo" xml:space="preserve">
+    <value>[Šë ĝëñëŕã üñ PÏÑ ñüëvõ. Ľõš çëľüľãŕëš qüë ýã ëšţãƀãñ çõñëçţãđõš vãñ ã pëđïŕ ëľ PÏÑ ñüëvõ.
+
+Ľãš đïŕëççïõñëš đë ÕƁŠ ý vMïẋ ñõ šë ţõçãñ: ţïëñëñ šü pŕõpïõ PÏÑ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Ventana.CambiarPin" xml:space="preserve">
+    <value>[Çãmƀïãŕ ëľ PÏÑ ~~~~~]</value>
+  </data>
+  <data name="Remoto.Ventana.CambiarPinCelular" xml:space="preserve">
+    <value>[Çãmƀïãŕ ëľ PÏÑ đëľ çëľüľãŕ ~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Ventana.NotaNombre" xml:space="preserve">
+    <value>[Šï ëľ çëľüľãŕ đëjã đë ëñçõñţŕãŕ ľã çõmpüţãđõŕã (ëľ ŕõüţëŕ ľë çãmƀïó ľã đïŕëççïóñ), võľvé ã ëšçãñëãŕ ëšţë çóđïĝõ. Ţãmƀïéñ põđéš pŕõƀãŕ çõñ ëľ ñõmƀŕë đë ľã PÇ: {0} (šüëľë füñçïõñãŕ ëñ ïPĥõñë ý ëñ Ãñđŕõïđ ŕëçïëñţëš). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Ajustes.Actualizaciones.Contador" xml:space="preserve">
+    <value>[Çõñţãđõŕ đë üšõ ~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Tip.Proyectar" xml:space="preserve">
+    <value>[Çľïç: pŕõýëçţãŕ ~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Tip.Pagina" xml:space="preserve">
+    <value>[Çľïç: pŕõýëçţãŕ ëšţã páĝïñã · Çľïç đëŕëçĥõ: Pŕõpïëđãđëš ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Tip.Versiculo" xml:space="preserve">
+    <value>[Çľïç: pŕõýëçţãŕ · Çľïç đëŕëçĥõ: ãĝŕëĝãŕ ã ľã pľãýľïšţ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Tip.Cancion" xml:space="preserve">
+    <value>[Çľïç: pŕõýëçţãŕ · Ãŕŕãšţŕãŕ (çõñ ëľ õŕđëñ đëšţŕãƀãđõ 🔓): çãmƀïãŕľã đë ľüĝãŕ · Çľïç đëŕëçĥõ: máš õpçïõñëš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Menu.Propiedades" xml:space="preserve">
+    <value>[Pŕõpïëđãđëš… ~~~~]</value>
+  </data>
+  <data name="Diapositivas.Menu.AgregarVersiculo" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ {0}:{1} ã ľã pľãýľïšţ ~~~~~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Menu.AgregarPasaje" xml:space="preserve">
+    <value>[Ãĝŕëĝãŕ {0}:{1}-{2} ã ľã pľãýľïšţ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Menu.EditarDiseno" xml:space="preserve">
+    <value>[Ëđïţãŕ çãñçïóñ (đïšëñõ) ~~~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Menu.EdicionRapida" xml:space="preserve">
+    <value>[Ëđïçïóñ ŕápïđã (šõľõ ţëẋţõ) ~~~~~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Menu.TextoPlano" xml:space="preserve">
+    <value>[Ëđïţãŕ çõmõ ţëẋţõ pľãñõ (çãñçïóñ) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Menu.Tema" xml:space="preserve">
+    <value>[Ţëmã đë ëšţã çãñçïóñ… ~~~~~~~]</value>
+  </data>
+  <data name="Diapositivas.Menu.NuevaDespues" xml:space="preserve">
+    <value>[Ñüëvã đïãpõšïţïvã đëšpüéš đë ëšţã… ~~~~~~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.LetraDeLaCancion" xml:space="preserve">
+    <value>[Ľëţŕã đë ľã çãñçïóñ ~~~~~~]</value>
+  </data>
+  <data name="DisenoCancion.CuadroNumero" xml:space="preserve">
+    <value>[Çüãđŕõ {0} ~~~]</value>
+  </data>
+  <data name="Canciones.Editor.TemaPrincipal" xml:space="preserve">
+    <value>[(Ţëmã pŕïñçïpãľ) ~~~~~]</value>
+  </data>
+  <data name="Canciones.Editor.TemaPropio" xml:space="preserve">
+    <value>[(Ţëmã pŕõpïõ đë ëšţã çãñçïóñ) ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Editor.TituloEditar" xml:space="preserve">
+    <value>[Ëđïţãŕ çãñçïóñ ~~~~~]</value>
+  </data>
+  <data name="Canciones.Editor.TituloNueva" xml:space="preserve">
+    <value>[Ñüëvã çãñçïóñ ~~~~]</value>
+  </data>
+  <data name="Canciones.Editor.FaltaTitulo" xml:space="preserve">
+    <value>[Ľã çãñçïóñ ñëçëšïţã üñ ţíţüľõ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Editor.LetraVacia" xml:space="preserve">
+    <value>[Ľã ľëţŕã ëšţá vãçíã. ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.BibliotecaSinDescargar" xml:space="preserve">
+    <value>[{0}  ·  {1} çãñçïóñ(ëš)  ·  ☁ {2} šïñ đëšçãŕĝãŕ ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.Biblioteca" xml:space="preserve">
+    <value>[{0}  ·  {1} çãñçïóñ(ëš) ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.Finder" xml:space="preserve">
+    <value>[ëľ Fïñđëŕ ~~~]</value>
+  </data>
+  <data name="Canciones.Traer.Explorador" xml:space="preserve">
+    <value>[ëľ Ëẋpľõŕãđõŕ ~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.CancionesEncontradas" xml:space="preserve">
+    <value>[ÇÃÑÇÏÕÑËŠ ËÑÇÕÑŢŔÃĐÃŠ ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.BibliotecasEncontradas" xml:space="preserve">
+    <value>[ƁÏƁĽÏÕŢËÇÃŠ ËÑÇÕÑŢŔÃĐÃŠ ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.Ilegible" xml:space="preserve">
+    <value>[(çãñçïóñ ïľëĝïƀľë) ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.NoEncontre" xml:space="preserve">
+    <value>[Ñõ ëñçõñţŕé {0} ëñ ëšţã çõmpüţãđõŕã. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.OtraCarpetaPro" xml:space="preserve">
+    <value>[Šï ţüš çãñçïõñëš ëšţáñ ëñ õţŕã çãŕpëţã (üñ đïšçõ ëẋţëŕñõ, üñã çõpïã đë õţŕã máqüïñã), ƀüšçãľã çõñ «Ëľëĝïŕ çãŕpëţã…». Šïŕvë ţãñţõ ľã çãŕpëţã PŕõPŕëšëñţëŕ ëñţëŕã çõmõ üñã ƀïƀľïõţëçã šüëľţã ľľëñã đë ãŕçĥïvõš .pŕõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.OtraCarpetaEasy" xml:space="preserve">
+    <value>[Šï ţüš çãñçïõñëš ëšţáñ ëñ õţŕã çãŕpëţã (üñã çõpïã, õţŕã çõmpüţãđõŕã), ƀüšçãľã çõñ «Ëľëĝïŕ çãŕpëţã…»: ľã qüë ţïëñë ľõš ãŕçĥïvõš Šõñĝš.đƀ ý ŠõñĝŴõŕđš.đƀ (ëñ ËãšýŴõŕšĥïp ëš «Đãţãƀãšëš\Đãţã»). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.Encontre" xml:space="preserve">
+    <value>[Ëñçõñţŕé {0} çãñçïóñ(ëš) ëñ {1} ƀïƀľïõţëçã(š) đë {2}. ¿Ľãš ïmpõŕţõ ţõđãš? ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.Vacias" xml:space="preserve">
+    <value>[Ëñçõñţŕé {0}, pëŕõ šüš ƀïƀľïõţëçãš ëšţáñ vãçíãš. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.OtroLadoPro" xml:space="preserve">
+    <value>[Šï ţüš çãñçïõñëš ëšţáñ ëñ õţŕõ ľãđõ (üñ đïšçõ ëẋţëŕñõ, üñã çõpïã), ëľëĝí ľã çãŕpëţã ã mãñõ ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.OtroLadoEasy" xml:space="preserve">
+    <value>[Šï ţüš çãñçïõñëš ëšţáñ ëñ õţŕõ ľãđõ (üñã çõpïã, õţŕã çõmpüţãđõŕã), ëľëĝí ľã çãŕpëţã qüë ţïëñë Šõñĝš.đƀ ý ŠõñĝŴõŕđš.đƀ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsEncontre" xml:space="preserve">
+    <value>[Ëñçõñţŕé {0} çãñçïóñ(ëš) ëñ Ĥõľýŕïçš. Mãŕçá ľãš qüë qüëŕéš ïmpõŕţãŕ. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsSinCanciones" xml:space="preserve">
+    <value>[Ëšë ãŕçĥïvõ ñõ ţïëñë çãñçïõñëš. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsElegi" xml:space="preserve">
+    <value>[Ëľëĝí ľõš ãŕçĥïvõš qüë ĝüãŕđãšţë đëšđë Ĥõľýŕïçš. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsPasos" xml:space="preserve">
+    <value>[Ĥõľýŕïçš ĝüãŕđã šüš çãñçïõñëš çïfŕãđãš, ãší qüë šë ţŕãëñ đëšđë üñ ãŕçĥïvõ qüë Ĥõľýŕïçš mïšmõ ĝüãŕđã:
+1. Ëñ Ĥõľýŕïçš, ëñţŕá ëñ Çãñçïóñ → Ëẋpõŕţãŕ → «Ëẋpõŕţãçïóñ ëñ ľõţë…».
+2. Ëľëĝí ľãš çãñçïõñëš (ľã fľëçĥã → ľãš pãšã ã ľã đëŕëçĥã), ţïpõ JŠÕÑ, ý ţõçá Ĝüãŕđãŕ.
+3. Ãçá ãƀãjõ ţõçá «Ãƀŕïŕ ãŕçĥïvõš…» ý ëľëĝí ëšë ãŕçĥïvõ.
+Ţãmƀïéñ šïŕvëñ ľõš .jšõñ ý .ţẋţ đë üñã šõľã çãñçïóñ (Ãŕçĥïvõ → Ĝüãŕđãŕ → Çãñçïóñ). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsTitulo" xml:space="preserve">
+    <value>[Çãñçïõñëš ĝüãŕđãđãš đëšđë Ĥõľýŕïçš ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsFiltro" xml:space="preserve">
+    <value>[Çãñçïõñëš đë Ĥõľýŕïçš (*.jšõñ;*.ţẋţ) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsNada" xml:space="preserve">
+    <value>[Ñõ ëñçõñţŕé çãñçïõñëš ëñ ëšë ãŕçĥïvõ. Ţïëñë qüë šëŕ üñ .jšõñ õ .ţẋţ ĝüãŕđãđõ đëšđë Ĥõľýŕïçš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsUnArchivo" xml:space="preserve">
+    <value>[Ãŕçĥïvõ đë Ĥõľýŕïçš: {0} ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsVarios" xml:space="preserve">
+    <value>[{0} ãŕçĥïvõš đë Ĥõľýŕïçš ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.NoSeLeyo" xml:space="preserve">
+    <value>[  ·  ñõ šë püđõ ľëëŕ: {0} ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.CarpetaPro" xml:space="preserve">
+    <value>[Çãŕpëţã đë PŕõPŕëšëñţëŕ (õ üñã ƀïƀľïõţëçã šüëľţã) ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.CarpetaEasy" xml:space="preserve">
+    <value>[Çãŕpëţã đë ËãšýŴõŕšĥïp çõñ Šõñĝš.đƀ ý ŠõñĝŴõŕđš.đƀ (Đãţãƀãšëš\Đãţã) ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.NubeAlgunas" xml:space="preserve">
+    <value>[{0} đë ëšãš çãñçïõñëš ëšţáñ ëñ ÕñëĐŕïvë ý ţõđãvíã ñõ ƀãjãŕõñ ã ëšţã çõmpüţãđõŕã. Ãší çõmõ ëšţáñ ñõ šë püëđëñ ľëëŕ.
+
+Ãƀŕí ľã çãŕpëţã ëñ {1}, ĥãçé çľïç đëŕëçĥõ šõƀŕë ëľľã ý ëľëĝí «Çõñšëŕvãŕ šïëmpŕë ëñ ëšţë đïšpõšïţïvõ». Ëšpëŕá ã qüë ţëŕmïñë đë ƀãjãŕ (ëľ íçõñõ pãšã đë ñüƀë ☁ ã ţïľđë vëŕđë ✓) ý võľvé ã ïñţëñţãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.ImportarTodas" xml:space="preserve">
+    <value>[{0} çãñçïóñ(ëš) ëñ {1} ƀïƀľïõţëçã(š). ¿Ľãš ïmpõŕţõ ţõđãš? ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.SinPro" xml:space="preserve">
+    <value>[Ëñ ëšã çãŕpëţã ñõ ĥãý ãŕçĥïvõš .pŕõ đë PŕõPŕëšëñţëŕ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.SinEasy" xml:space="preserve">
+    <value>[Ëñ ëšã çãŕpëţã ñõ ëšţáñ ľõš ãŕçĥïvõš Šõñĝš.đƀ ý ŠõñĝŴõŕđš.đƀ đë ËãšýŴõŕšĥïp. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.MarcaCancion" xml:space="preserve">
+    <value>[Mãŕçá ãľ mëñõš üñã çãñçïóñ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.MarcaBiblioteca" xml:space="preserve">
+    <value>[Mãŕçá ãľ mëñõš üñã ƀïƀľïõţëçã. ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.Leyendo" xml:space="preserve">
+    <value>[Ľëýëñđõ ľãš ƀïƀľïõţëçãš đë {0}… ~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.Importando" xml:space="preserve">
+    <value>[Ïmpõŕţãñđõ {0} đë {1}: {2} ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.Importadas" xml:space="preserve">
+    <value>[{0} çãñçïõñëš ïmpõŕţãđãš đë {1} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.ConError" xml:space="preserve">
+    <value>[{0} çõñ ëŕŕõŕ (vëŕ ëľ ľõĝ) ~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.NubeTodas" xml:space="preserve">
+    <value>[Ľãš {0} çãñçïõñëš ëšţáñ ëñ ÕñëĐŕïvë ý ţõđãvíã ñõ ƀãjãŕõñ ã ëšţã çõmpüţãđõŕã.
+
+Ãƀŕí ľã çãŕpëţã ëñ {1}, çľïç đëŕëçĥõ šõƀŕë ëľľã → «Çõñšëŕvãŕ šïëmpŕë ëñ ëšţë đïšpõšïţïvõ», ëšpëŕá ã qüë ţëŕmïñë đë ƀãjãŕ ý võľvé ã ïñţëñţãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.TodasRepetidas" xml:space="preserve">
+    <value>[Ţõđãš ýã ëšţãƀãñ ëñ ţü ƀïƀľïõţëçã ý ľãš đëšçãŕţãšţë. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.NingunaLegible" xml:space="preserve">
+    <value>[Ñõ šë püđõ ľëëŕ ñïñĝüñã. Ëľ đëţãľľë ëšţá ëñ ëľ ŕëĝïšţŕõ đë ľã ãpľïçãçïóñ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Traer.NingunaImportada" xml:space="preserve">
+    <value>[Ñõ šë ïmpõŕţó ñïñĝüñã çãñçïóñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Importar.AbrirCarpeta" xml:space="preserve">
+    <value>[Ãƀŕïŕ ľã çãŕpëţã ëñ {0} ~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Disenador.EnUsoMarca" xml:space="preserve">
+    <value>[{0}  ·  ëñ üšõ ~~~~~]</value>
+  </data>
+  <data name="Escenario.Disenador.SeUsa" xml:space="preserve">
+    <value>[Ëñ ľã pãñţãľľã đë ëšçëñãŕïõ šë üšã: «{0}». Šë çãmƀïã ţãmƀïéñ đëšđë ëľ ▾ jüñţõ ãľ ƀõţóñ Ëšçëñãŕïõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Disenador.Nuevo" xml:space="preserve">
+    <value>[Ñüëvõ ëšçëñãŕïõ ~~~~~]</value>
+  </data>
+  <data name="Escenario.Disenador.Nombre" xml:space="preserve">
+    <value>[Ñõmƀŕë đëľ ëšçëñãŕïõ ~~~~~~]</value>
+  </data>
+  <data name="Escenario.Disenador.AlMenosUno" xml:space="preserve">
+    <value>[Ţïëñë qüë qüëđãŕ ãľ mëñõš üñ ëšçëñãŕïõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Disenador.Eliminar" xml:space="preserve">
+    <value>[¿Ëľïmïñãŕ ëľ ëšçëñãŕïõ «{0}»? ~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.Palabras" xml:space="preserve">
+    <value>[Ľãš pãľãƀŕãš qüë ëšţáñ ëñ pãñţãľľã ãĥõŕã. Đüŕãñţë üñã çüëñţã ŕëĝŕëšïvã müëšţŕã ľã çüëñţã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.Siguiente" xml:space="preserve">
+    <value>[Ľã đïãpõšïţïvã qüë šïĝüë, pãŕã qüë ľõš çãñţãñţëš šë pŕëpãŕëñ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.Hora" xml:space="preserve">
+    <value>[Ľã ĥõŕã đë ľã çõmpüţãđõŕã. ~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.Servicio" xml:space="preserve">
+    <value>[Çüáñţõ ľľëvã ëľ šëŕvïçïõ. Šë mãñëjã đëšđë ľã pëšţãñã Ţïëmpõš õ ëľ mëñú Pŕõýëççïóñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.Cuenta" xml:space="preserve">
+    <value>[Ľõ qüë fãľţã đë ľã çüëñţã ŕëĝŕëšïvã qüë šë pŕõýëçţã ãñţëš đë ëmpëžãŕ. Qüëđã vãçíõ šï ñõ ĥãý ñïñĝüñã çõŕŕïëñđõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.Seccion" xml:space="preserve">
+    <value>[Ľõ qüë ľë qüëđã ã ľã šëççïóñ ëñ mãŕçĥã (pëšţãñã Ţïëmpõš). Pãšãđõ ëľ ţïëmpõ šïĝüë çõñţãñđõ ëñ ñëĝãţïvõ ý šë põñë ëñ ŕõjõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.Notas" xml:space="preserve">
+    <value>[Ľãš ñõţãš qüë ëšçŕïƀíš ëñ ľã pëšţãñã Ñõţãš. Ľã çõñĝŕëĝãçïóñ ñüñçã ľãš vë. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.Nombre" xml:space="preserve">
+    <value>[Ëľ ñõmƀŕë đë ľõ qüë ëšţá ëñ vïvõ: «Çõŕõ», «Jüãñ 3:16». ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.TextoFijo" xml:space="preserve">
+    <value>[Üñ ţëẋţõ qüë ñõ çãmƀïã: üñ ţíţüľõ õ üñ ŕëçõŕđãţõŕïõ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.Aviso" xml:space="preserve">
+    <value>[Ëľ ãvïšõ ãľ pïë, ëľ mïšmõ qüë vë ľã çõñĝŕëĝãçïóñ. Šóľõ ãpãŕëçë mïëñţŕãš ĥãý üñõ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Cuadro.Proyectado" xml:space="preserve">
+    <value>[Ëẋãçţãmëñţë ľõ qüë šë pŕõýëçţã, çõñ šü fõñđõ. Ëľ ţãmãñõ đë ľëţŕã ñõ çüëñţã ãçá. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Papelera.Cancion" xml:space="preserve">
+    <value>[Çãñçïóñ:  ~~~]</value>
+  </data>
+  <data name="Papelera.Tema" xml:space="preserve">
+    <value>[Ţëmã:  ~~]</value>
+  </data>
+  <data name="Papelera.BorradaEl" xml:space="preserve">
+    <value>[Ɓõŕŕãđã ëľ {0:dd/MM/yyyy HH:mm} ·  ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Papelera.Hoy" xml:space="preserve">
+    <value>[šë ƀõŕŕã đëľ ţõđõ ĥõý ~~~~~~~]</value>
+  </data>
+  <data name="Papelera.UnDia" xml:space="preserve">
+    <value>[qüëđã 1 đíã ~~~~]</value>
+  </data>
+  <data name="Papelera.Dias" xml:space="preserve">
+    <value>[qüëđãñ {0} đíãš ~~~~~]</value>
+  </data>
+  <data name="Temas.Titulo" xml:space="preserve">
+    <value>[Ţëmãš đë pŕõýëççïóñ ~~~~~~]</value>
+  </data>
+  <data name="Temas.PropioDeCancion" xml:space="preserve">
+    <value>[Ţëmã pŕõpïõ đë ëšţã çãñçïóñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.PrincipalConNombre" xml:space="preserve">
+    <value>[Ţëmã pŕïñçïpãľ ({0}) ~~~~~~]</value>
+  </data>
+  <data name="Temas.Estado.ConCambios" xml:space="preserve">
+    <value>[Çõñ çãmƀïõš: ãľ ĝüãŕđãŕ, ëšţë pãšã ã šëŕ ëľ ţëmã pŕõpïõ đë ľã çãñçïóñ. Çãmƀïãŕ ëľ ţëmã pŕïñçïpãľ ýã ñõ ľã vã ã ţõçãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Estado.SigueAlPrincipal" xml:space="preserve">
+    <value>[Šïĝüë ãľ ţëmã pŕïñçïpãľ: šï çãmƀïáš ëľ pŕïñçïpãľ, çãmƀïã ţãmƀïéñ ãçá. Šï çãmƀïáš ãľĝõ ãçá, ľã çãñçïóñ pãšã ã ţëñëŕ šü ţëmã pŕõpïõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Estado.TienePropio" xml:space="preserve">
+    <value>[Ţïëñë ţëmã pŕõpïõ: çãmƀïãŕ ëľ ţëmã pŕïñçïpãľ ñõ ľã ţõçã. Pãŕã qüë ľõ vüëľvã ã šëĝüïŕ, «Võľvëŕ ãľ ţëmã pŕïñçïpãľ». ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Estado.SigueA" xml:space="preserve">
+    <value>[Üšã ëľ ţëmã «{0}» ý šïĝüë šüš çãmƀïõš. Šï çãmƀïáš ãľĝõ ãçá, ľã çãñçïóñ pãšã ã ţëñëŕ šü ţëmã pŕõpïõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.EnUso.Ambos" xml:space="preserve">
+    <value>[Ëñ üšõ: çãñçïõñëš ý Ɓïƀľïã ~~~~~~~~]</value>
+  </data>
+  <data name="Temas.EnUso.Canciones" xml:space="preserve">
+    <value>[Ëñ üšõ: çãñçïõñëš ~~~~~~]</value>
+  </data>
+  <data name="Temas.EnUso.Biblia" xml:space="preserve">
+    <value>[Ëñ üšõ: Ɓïƀľïã ~~~~~]</value>
+  </data>
+  <data name="Temas.Guardar.Pregunta" xml:space="preserve">
+    <value>[Çãmƀïãšţë ëľ ţëmã «{0}» ý ţõđãvíã ñõ ľõ ĝüãŕđãšţë.
+
+Šï ñõ ľõ ĝüãŕđáš, ëľ ţëmã qüëđã çõmõ ëšţãƀã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Guardar.No" xml:space="preserve">
+    <value>[Ñõ ĝüãŕđãŕ ~~~]</value>
+  </data>
+  <data name="Temas.Guardar.Seguir" xml:space="preserve">
+    <value>[Šëĝüïŕ ëđïţãñđõ ~~~~~]</value>
+  </data>
+  <data name="Temas.Guardar.Titulo" xml:space="preserve">
+    <value>[¿Ĝüãŕđãŕ ľõš çãmƀïõš? ~~~~~~~]</value>
+  </data>
+  <data name="Temas.Estado.Revertido" xml:space="preserve">
+    <value>[Ëľ ţëmã võľvïó ã çõmõ ëšţãƀã ĝüãŕđãđõ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.TodasYaSiguen" xml:space="preserve">
+    <value>[Ţõđãš ľãš çãñçïõñëš ýã šïĝüëñ ëšţë ţëmã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.Propios" xml:space="preserve">
+    <value>[• {0} çãñçïóñ(ëš) çõñ ţëmã pŕõpïõ ľõ pïëŕđëñ. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.Elegidos" xml:space="preserve">
+    <value>[• {0} çãñçïóñ(ëš) çõñ õţŕõ ţëmã ëľëĝïđõ pãšãñ ã ëšţë. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.Disenadas" xml:space="preserve">
+    <value>[• {0} çãñçïóñ(ëš) ţïëñëñ đïãpõšïţïvãš đïšëñãđãš ã mãñõ (ľëţŕã, çõľõŕ õ çãjã çãmƀïãđõš ëñ «Ëđïţãŕ çãñçïóñ (đïšëñõ)»). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.Pregunta" xml:space="preserve">
+    <value>[Ţõđãš ľãš çãñçïõñëš vãñ ã šëĝüïŕ ëľ ţëmã pŕïñçïpãľ «{0}», çõñ ľõ qüë ţëñéš ëñ ëľ ëđïţõŕ.
+
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.SinVuelta" xml:space="preserve">
+    <value>[
+
+Ñõ šë püëđë đëšĥãçëŕ. ~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.SinDisenos" xml:space="preserve">
+    <value>[Ãpľïçãŕ ëľ ţëmã (ľõš đïšëñõš põŕ đïãpõšïţïvã šë qüëđãñ) ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.ATodas" xml:space="preserve">
+    <value>[Ãpľïçãŕ ëľ ţëmã ã ţõđãš ľãš çãñçïõñëš ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.BorrandoDisenos" xml:space="preserve">
+    <value>[Ãpľïçãŕ ëľ ţëmã ý ƀõŕŕãŕ ţãmƀïéñ ľõš đïšëñõš põŕ đïãpõšïţïvã ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.Titulo" xml:space="preserve">
+    <value>[Ãpľïçãŕ ã ţõđãš ľãš çãñçïõñëš ~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Aplicar.Listo" xml:space="preserve">
+    <value>[Ľïšţõ: {0} çãñçïóñ(ëš) vüëľvëñ ã šëĝüïŕ ëšţë ţëmã. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Estado.PlantillaPuesta" xml:space="preserve">
+    <value>[Pľãñţïľľã «{0}» püëšţã. Ĝüãŕđá pãŕã çõñšëŕvãŕľã. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Estado.TemaNuevo" xml:space="preserve">
+    <value>[Ţëmã ñüëvõ: ëľëĝí üñã pľãñţïľľã ý ŕëţõçãľã. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.QuedaUno" xml:space="preserve">
+    <value>[Ţïëñë qüë qüëđãŕ ãľ mëñõš üñ ţëmã. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Eliminar.Pregunta" xml:space="preserve">
+    <value>[¿Ëľïmïñãŕ ëľ ţëmã &quot;{0}&quot;? Ľãš çãñçïõñëš qüë ľõ üšëñ vüëľvëñ ãľ ţëmã põŕ đëfëçţõ.
+
+Vã ã ľã pãpëľëŕã ý šë ĝüãŕđã 30 đíãš (Ëđïçïóñ → Pãpëľëŕã). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Estado.CancionesUsan" xml:space="preserve">
+    <value>[Ľãš çãñçïõñëš ãĥõŕã üšãñ «{0}». ~~~~~~~~~~]</value>
+  </data>
+  <data name="Temas.Estado.BibliaUsa" xml:space="preserve">
+    <value>[Ľã Ɓïƀľïã ãĥõŕã üšã «{0}». ~~~~~~~~]</value>
+  </data>
+  <data name="Temas.ImagenFondo" xml:space="preserve">
+    <value>[Ïmãĝëñ đë fõñđõ ~~~~~]</value>
+  </data>
+  <data name="Menu.Logos.Ninguno" xml:space="preserve">
+    <value>[(ţõđãvíã ñõ ĥãý ľõĝõš) ~~~~~~~]</value>
+  </data>
+  <data name="Menu.Logos.Administrar" xml:space="preserve">
+    <value>[Ãđmïñïšţŕãŕ ľõĝõš… ~~~~~~]</value>
+  </data>
+  <data name="Menu.Escenario.Titulo" xml:space="preserve">
+    <value>[Ëšçëñãŕïõ ~~~]</value>
+  </data>
+  <data name="Menu.Escenario.Editar" xml:space="preserve">
+    <value>[✏️  Ëđïţãŕ ľõš ëšçëñãŕïõš… ~~~~~~~~]</value>
+  </data>
+  <data name="Menu.Escenario.Pantalla" xml:space="preserve">
+    <value>[Pãñţãľľã đëľ ëšçëñãŕïõ ~~~~~~~]</value>
+  </data>
+  <data name="Menu.Escenario.Cronometro" xml:space="preserve">
+    <value>[⟲  Põñëŕ ëľ çŕõñómëţŕõ ëñ çëŕõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Papelera.Borrar.Pregunta" xml:space="preserve">
+    <value>[¿Ɓõŕŕãŕ đëľ ţõđõ «{0}»?
+
+Ëšţõ ñõ šë püëđë đëšĥãçëŕ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Papelera.Borrar.Titulo" xml:space="preserve">
+    <value>[Ɓõŕŕãŕ đëľ ţõđõ ~~~~~]</value>
+  </data>
+  <data name="Papelera.Vaciar.Pregunta" xml:space="preserve">
+    <value>[¿Vãçïãŕ ľã pãpëľëŕã? Šë ƀõŕŕãñ đëľ ţõđõ {0} ëľëmëñţõ(š).
+
+Ëšţõ ñõ šë püëđë đëšĥãçëŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Papelera.Vaciar.Titulo" xml:space="preserve">
+    <value>[Vãçïãŕ ľã pãpëľëŕã ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.EscribiAlgo" xml:space="preserve">
+    <value>[Ëšçŕïƀí ãľ mëñõš üñ pãŕ đë ľëţŕãš. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.ElHimnario" xml:space="preserve">
+    <value>[ëľ ĥïmñãŕïõ ~~~~]</value>
+  </data>
+  <data name="Canciones.Web.PorFrase" xml:space="preserve">
+    <value>[müšïçã.çõm (põŕ fŕãšë) ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.SinConexion" xml:space="preserve">
+    <value>[Ñõ më püđë çõñëçţãŕ. ¿Ĥãý ïñţëŕñëţ ëñ ëšţã çõmpüţãđõŕã? ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.NadaFrase" xml:space="preserve">
+    <value>[Ñõ ëñçõñţŕé ñãđã. Pŕõƀá çõñ õţŕãš pãľãƀŕãš, õ çõñ üñã fŕãšë đïšţïñţã đë ľã ľëţŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.NadaNombre" xml:space="preserve">
+    <value>[Ñõ ëñçõñţŕé ñãđã. Pŕõƀá çõñ ëľ ñõmƀŕë đë ľã çãñçïóñ õ çõñ qüïéñ ľã çãñţã. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.NoRespondio" xml:space="preserve">
+    <value>[ (Ñõ ŕëšpõñđïó: {0}.) ~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.HastaAhora" xml:space="preserve">
+    <value>[{0} ŕëšüľţãđõš ĥãšţã ãĥõŕã… šïĝõ ƀüšçãñđõ. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.VerEn" xml:space="preserve">
+    <value>[Vëŕ ëñ {0} ~~~]</value>
+  </data>
+  <data name="Canciones.Web.Trayendo" xml:space="preserve">
+    <value>[Ţŕãýëñđõ ľã ľëţŕã… ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.NoPudoTraer" xml:space="preserve">
+    <value>[Ñõ püđë ţŕãëŕ ľã ľëţŕã. Ŕëvïšá ľã çõñëẋïóñ ý võľvé ã ëľëĝïŕľã. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.SinLetra" xml:space="preserve">
+    <value>[Ëšã páĝïñã ñõ ţïëñë ľã ľëţŕã. Pŕõƀá çõñ õţŕõ ŕëšüľţãđõ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.UnaDiapositiva" xml:space="preserve">
+    <value>[1 đïãpõšïţïvã. ~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.Diapositivas" xml:space="preserve">
+    <value>[{0} đïãpõšïţïvãš. ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.YaHayOtra" xml:space="preserve">
+    <value>[  Õjõ: ýã ţëñéš üñã çãñçïóñ ľľãmãđã «{0}» ëñ ľã ƀïƀľïõţëçã; ãľ ïmpõŕţãŕ ţë pŕëĝüñţõ qüé ĥãçëŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.Elegi" xml:space="preserve">
+    <value>[Ëľëĝí üñ ŕëšüľţãđõ pãŕã vëŕ ľã ľëţŕã. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.NoSeImporto" xml:space="preserve">
+    <value>[«{0}» ñõ šë ïmpõŕţó: ýã ëšţãƀã ëñ ţü ƀïƀľïõţëçã. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.YaEsta" xml:space="preserve">
+    <value>[«{0}» ýã ëšţá ëñ ţü ƀïƀľïõţëçã. Põđéš ƀüšçãŕ õţŕã õ çëŕŕãŕ. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.YaEstaVarias" xml:space="preserve">
+    <value>[«{0}» ýã ëšţá ëñ ţü ƀïƀľïõţëçã ({1} ïmpõŕţãđãš). Põđéš ƀüšçãŕ õţŕã õ çëŕŕãŕ. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.DetalleEnRegistro" xml:space="preserve">
+    <value>[Ëľ đëţãľľë ëšţá ëñ ëľ ŕëĝïšţŕõ đë ľã ãpľïçãçïóñ. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Web.NoSeGuardo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ĝüãŕđãŕ ľã çãñçïóñ ~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Descarga.Titulo" xml:space="preserve">
+    <value>[Đëšçãŕĝãñđõ «{0}» ~~~~~~]</value>
+  </data>
+  <data name="YouTube.Descarga.Preparando" xml:space="preserve">
+    <value>[Pŕëpãŕãñđõ… ~~~~]</value>
+  </data>
+  <data name="YouTube.Descarga.SinArchivo" xml:space="preserve">
+    <value>[ýţ-đľp ţëŕmïñó pëŕõ ñõ ëñçõñţŕé ëľ ãŕçĥïvõ đëšçãŕĝãđõ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Descarga.Listo" xml:space="preserve">
+    <value>[Ľïšţõ. ~~]</value>
+  </data>
+  <data name="PaqueteBiblias.ExportarAyuda" xml:space="preserve">
+    <value>[Mãŕçá ľãš vëŕšïõñëš qüë qüëŕéš ĝüãŕđãŕ ëñ üñ šõľõ ãŕçĥïvõ (.ëçƀïƀľïãš) pãŕã ľľëvãŕľãš ã õţŕã çõmpüţãđõŕã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.ExportarAviso" xml:space="preserve">
+    <value>[Üšãľõ šóľõ ëñ ţüš pŕõpïãš çõmpüţãđõŕãš: ľãš vëŕšïõñëš çõñ đëŕëçĥõš đë ãüţõŕ (ŔVŔ1960, ÑVÏ, ÑŢV…) ñõ šë püëđëñ ŕëpãŕţïŕ ã õţŕãš pëŕšõñãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.BotonGuardar" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ… ~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.Versiculos" xml:space="preserve">
+    <value>[{0:N0} vëŕšíçüľõš ~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.ImportarAyuda" xml:space="preserve">
+    <value>[Ëľ pãqüëţë «{0}» ţŕãë ëšţãš vëŕšïõñëš. Mãŕçá ľãš qüë qüëŕéš ţŕãëŕ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.BotonImportar" xml:space="preserve">
+    <value>[Ïmpõŕţãŕ ~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.YaEsta" xml:space="preserve">
+    <value>[ýã ëšţá ëñ ľã ƀïƀľïõţëçã ~~~~~~~~]</value>
+  </data>
+  <data name="PaqueteBiblias.SeAgrega" xml:space="preserve">
+    <value>[šë vã ã ãĝŕëĝãŕ ~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.Ayuda" xml:space="preserve">
+    <value>[Mãŕçá ľãš qüë qüëŕéš ƀãjãŕ ã ëšţã çõmpüţãđõŕã. Šë ƀãjã šóľõ ľõ qüë mãŕqüëš. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="BajarBiblias.Boton" xml:space="preserve">
+    <value>[Đëšçãŕĝãŕ ~~~]</value>
+  </data>
+  <data name="Documentos.MacSinPdf" xml:space="preserve">
+    <value>[Ëñ ľã vëŕšïóñ đë Mãç ţõđãvíã ñõ šë püëđëñ ţŕãëŕ PĐF ñï pŕëšëñţãçïõñëš. Mïëñţŕãš ţãñţõ, ĝüãŕđá çãđã páĝïñã çõmõ ïmãĝëñ (PõŵëŕPõïñţ, Ķëýñõţë ý Vïšţã Pŕëvïã ľõ ĥãçëñ đëšđë Ãŕçĥïvõ → Ëẋpõŕţãŕ) ý šümá ëšãš ïmáĝëñëš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Documentos.MacPowerPoint" xml:space="preserve">
+    <value>[Ëñ ľã Mãç, üñã pŕëšëñţãçïóñ đë PõŵëŕPõïñţ ĥãý qüë pãšãŕľã ã PĐF: ãƀŕïľã ëñ PõŵëŕPõïñţ õ Ķëýñõţë, Ãŕçĥïvõ → Ëẋpõŕţãŕ → PĐF, ý çãŕĝá ëšë ãŕçĥïvõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Documentos.NoSeLeyo" xml:space="preserve">
+    <value>[Ñõ šë püđõ ľëëŕ ëľ đõçümëñţõ: {0} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Documentos.NoEsPagina" xml:space="preserve">
+    <value>[Ëšţã ïmãĝëñ ñõ ëš üñã páĝïñã ïmpõŕţãđã đë üñ đõçümëñţõ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Documentos.FaltaOriginal" xml:space="preserve">
+    <value>[Fãľţã ëľ đõçümëñţõ õŕïĝïñãľ pãŕã đïƀüjãŕ ľãš páĝïñãš đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Documentos.OtraCantidad" xml:space="preserve">
+    <value>[Ëšë đõçümëñţõ ţïëñë {0} páĝïñãš ý ëñ ľã ƀïƀľïõţëçã ĥãý {1}: ñõ pãŕëçë šëŕ ëľ mïšmõ. Ëľëĝí ëľ õŕïĝïñãľ đë ëšţãš páĝïñãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Documentos.FaltaPowerPoint" xml:space="preserve">
+    <value>[Pãŕã ţŕãëŕ üñã pŕëšëñţãçïóñ đë PõŵëŕPõïñţ ĥãçë fãľţã ţëñëŕ PõŵëŕPõïñţ ïñšţãľãđõ ëñ ëšţã çõmpüţãđõŕã. Šï ñõ ľõ ţëñéš, ãƀŕïľã đõñđë ší ëšţé ý ĝüãŕđãľã çõmõ PĐF: ëľ PĐF ëñţŕã šïñ pŕõƀľëmã. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.CopiaLiviana.Preparando" xml:space="preserve">
+    <value>[Pŕëpãŕãñđõ çõpïã ľïvïãñã đë «{0}»… ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.CopiaLiviana.Lista" xml:space="preserve">
+    <value>[Çõpïã ľïvïãñã ľïšţã: «{0}». Šë üšã đëšđë ľã pŕóẋïmã vëž qüë ľõ pŕõýëçţëš. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.CopiaLiviana.Fallo" xml:space="preserve">
+    <value>[Ñõ šë püđõ pŕëpãŕãŕ ľã çõpïã ľïvïãñã đë «{0}»; šë šïĝüë üšãñđõ ëľ õŕïĝïñãľ. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Avisos.Entendido" xml:space="preserve">
+    <value>[Ëñţëñđïđõ ~~~]</value>
+  </data>
+  <data name="Canciones.Repetida.GuardarCopia" xml:space="preserve">
+    <value>[Ĝüãŕđãŕ çõmõ «{0}» (ľãš đõš qüëđãñ) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Repetida.Reemplazar" xml:space="preserve">
+    <value>[Ŕëëmpľãžãŕ ľã qüë ýã ëšţá (šë pïëŕđë šü ľëţŕã) ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Repetida.Descartar" xml:space="preserve">
+    <value>[Đëšçãŕţãŕ ľã ñüëvã ~~~~~~]</value>
+  </data>
+  <data name="Canciones.Repetida.Pregunta" xml:space="preserve">
+    <value>[Ýã ĥãý üñã çãñçïóñ ľľãmãđã «{0}» ëñ ľã ƀïƀľïõţëçã. ¿Qüé ĥãĝõ çõñ ľã ñüëvã? ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Repetida.PreguntaConAutor" xml:space="preserve">
+    <value>[Ýã ĥãý üñã çãñçïóñ ľľãmãđã «{0}» đë {1} ëñ ľã ƀïƀľïõţëçã. ¿Qüé ĥãĝõ çõñ ľã ñüëvã? ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Canciones.Repetida.Titulo" xml:space="preserve">
+    <value>[Çãñçïóñ ŕëpëţïđã ~~~~~]</value>
+  </data>
+  <data name="Canciones.Repetida.ConLasDemas" xml:space="preserve">
+    <value>[Ĥãçëŕ ľõ mïšmõ çõñ ľãš đëmáš ~~~~~~~~~]</value>
+  </data>
+  <data name="Herramientas.BajandoDescargador" xml:space="preserve">
+    <value>[Ɓãjãñđõ ëľ đëšçãŕĝãđõŕ đë vïđëõš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Herramientas.BajandoComponente" xml:space="preserve">
+    <value>[Ɓãjãñđõ üñ çõmpõñëñţë đë ÝõüŢüƀë ~~~~~~~~~~]</value>
+  </data>
+  <data name="Herramientas.PreparandoComponente" xml:space="preserve">
+    <value>[Pŕëpãŕãñđõ ëľ çõmpõñëñţë đë ÝõüŢüƀë… ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Herramientas.NoPudeBajar" xml:space="preserve">
+    <value>[Ñõ püđë ƀãjãŕ ëľ pŕõĝŕãmã qüë đëšçãŕĝã ľõš vïđëõš. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Herramientas.RevisaInternet" xml:space="preserve">
+    <value>[{0} Ŕëvïšá qüë ľã çõmpüţãđõŕã ţëñĝã ïñţëŕñëţ ý pŕõƀá đë ñüëvõ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Recuadro.CuentaRegresiva" xml:space="preserve">
+    <value>[⏱  ÇÜËÑŢÃ ŔËĜŔËŠÏVÃ ~~~~~~]</value>
+  </data>
+  <data name="Escenario.Recuadro.PantallaNegra" xml:space="preserve">
+    <value>[⏸  PÃÑŢÃĽĽÃ ËÑ ÑËĜŔÕ ~~~~~~]</value>
+  </data>
+  <data name="Escenario.Recuadro.Logo" xml:space="preserve">
+    <value>[🖼  ĽÕĜÕ ~~~]</value>
+  </data>
+  <data name="Escenario.Recuadro.SinTexto" xml:space="preserve">
+    <value>[👁  ŠÏÑ ŢËẊŢÕ ËÑ PÃÑŢÃĽĽÃ ~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Muestra.Coro" xml:space="preserve">
+    <value>[Çõŕõ ~~]</value>
+  </data>
+  <data name="Escenario.Muestra.Notas" xml:space="preserve">
+    <value>[Ľõš püñţõš đëľ mëñšãjë:
+1. Ľã ĝŕãçïã
+2. Ľã fë
+3. Ľã ŕëšpüëšţã ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Muestra.Aviso" xml:space="preserve">
+    <value>[Ãvïšõ ãľ pïë ~~~~]</value>
+  </data>
+  <data name="Escenario.Muestra.TextoFijo" xml:space="preserve">
+    <value>[Ţëẋţõ fïjõ ~~~]</value>
+  </data>
+  <data name="Biblia.Historial.Largo" xml:space="preserve">
+    <value>[🕘 Ĥïšţõŕïãľ ~~~~]</value>
+  </data>
+  <data name="Biblia.Historial.Corto" xml:space="preserve">
+    <value>[🕘 Ĥïšţ. ~~~]</value>
+  </data>
+  <data name="Principal.Medios.Plegado" xml:space="preserve">
+    <value>[▸  MËĐÏÕŠ ~~~]</value>
+  </data>
+  <data name="Principal.Medios.Abierto" xml:space="preserve">
+    <value>[▾  MËĐÏÕŠ ~~~]</value>
+  </data>
+  <data name="Principal.Audios.Plegado" xml:space="preserve">
+    <value>[▸  ÃÜĐÏÕŠ ~~~]</value>
+  </data>
+  <data name="Principal.Audios.Abierto" xml:space="preserve">
+    <value>[▾  ÃÜĐÏÕŠ ~~~]</value>
+  </data>
+  <data name="Principal.Playlist.Plegado" xml:space="preserve">
+    <value>[▸  PĽÃÝĽÏŠŢ ~~~~]</value>
+  </data>
+  <data name="Principal.Playlist.Abierto" xml:space="preserve">
+    <value>[▾  PĽÃÝĽÏŠŢ ~~~~]</value>
+  </data>
+  <data name="Biblioteca.Titulo.Sermones" xml:space="preserve">
+    <value>[ŠËŔMÕÑËŠ ~~~]</value>
+  </data>
+  <data name="Biblioteca.Titulo.Canciones" xml:space="preserve">
+    <value>[ÇÃÑÇÏÕÑËŠ ~~~]</value>
+  </data>
+  <data name="YouTube.Error.MientrasTanto" xml:space="preserve">
+    <value>[
+
+Mïëñţŕãš ţãñţõ, ëľ vïđëõ šë püëđë pŕõýëçţãŕ põŕ ïñţëŕñëţ. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Error.PorInternet" xml:space="preserve">
+    <value>[
+
+Ëľ vïđëõ šë püëđë pŕõýëçţãŕ põŕ ïñţëŕñëţ ïĝüãľ: qüëđã ëñ ľã ƀïƀľïõţëçã ý šë ŕëpŕõđüçë çõñ çõñëẋïóñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Error.Red" xml:space="preserve">
+    <value>[Ñõ ĥãý çõñëẋïóñ ã ïñţëŕñëţ, õ šë çõŕţó ëñ mëđïõ đë ľã đëšçãŕĝã. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Error.Cuenta" xml:space="preserve">
+    <value>[ÝõüŢüƀë pïđë üñã çüëñţã pãŕã ëšţë vïđëõ. Ëñţŕá çõñ ľã çüëñţã đë ľã ïĝľëšïã đëšđë ëľ ƀõţóñ «▶ ÝõüŢüƀë» ý võľvé ã ïñţëñţãŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Error.Privado" xml:space="preserve">
+    <value>[Ëľ vïđëõ ëš pŕïvãđõ õ ñõ ëšţá đïšpõñïƀľë pãŕã ëšţã çüëñţã. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Error.NoDejo" xml:space="preserve">
+    <value>[ÝõüŢüƀë ñõ đëjó đëšçãŕĝãŕ ëšţë vïđëõ, ãüñqüë ëľ pŕõĝŕãmã ýã ƀüšçó üñã vëŕšïóñ ñüëvã đëľ đëšçãŕĝãđõŕ. Šüëľë ãŕŕëĝľãŕšë šõľõ ëñ üñõš đíãš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Error.NoSePudo" xml:space="preserve">
+    <value>[Ñõ šë püđõ đëšçãŕĝãŕ ëľ vïđëõ. ~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Progreso.BuscandoVersion" xml:space="preserve">
+    <value>[Ɓüšçãñđõ üñã vëŕšïóñ ñüëvã đëľ đëšçãŕĝãđõŕ… ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Progreso.Reintentando" xml:space="preserve">
+    <value>[Ŕëïñţëñţãñđõ ľã đëšçãŕĝã… ~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Progreso.Descargando" xml:space="preserve">
+    <value>[Đëšçãŕĝãñđõ… {0:0}% ~~~~~~]</value>
+  </data>
+  <data name="YouTube.Progreso.Uniendo" xml:space="preserve">
+    <value>[Üñïëñđõ vïđëõ ý ãüđïõ… ~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.BuscandoTexto" xml:space="preserve">
+    <value>[Ɓüšçãñđõ «{0}» ëñ ÝõüŢüƀë… ~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.BuscandoVideo" xml:space="preserve">
+    <value>[Ɓüšçãñđõ ëľ vïđëõ ëñ ÝõüŢüƀë… ~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.SinRed" xml:space="preserve">
+    <value>[Ñõ ĥãý çõñëẋïóñ ã ïñţëŕñëţ, õ ÝõüŢüƀë ñõ ŕëšpõñđïó. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.PideCuenta" xml:space="preserve">
+    <value>[ÝõüŢüƀë pïđë üñã çüëñţã pãŕã ëšţë vïđëõ: pŕõƀá çõñ õţŕõ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Privado" xml:space="preserve">
+    <value>[Ëšë vïđëõ ëš pŕïvãđõ õ ýã ñõ ëšţá đïšpõñïƀľë. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.SinAudio" xml:space="preserve">
+    <value>[ÝõüŢüƀë ñõ đëjó šãçãŕ ëľ ãüđïõ ãĥõŕã. Šüëľë ãŕŕëĝľãŕšë šõľõ ëñ üñõš đíãš; mïëñţŕãš ţãñţõ pŕõƀá çõñ õţŕõ vïđëõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Musica.YouTube.Inesperado" xml:space="preserve">
+    <value>[ÝõüŢüƀë ñõ ŕëšpõñđïó çõmõ šë ëšpëŕãƀã. Pŕõƀá đë ñüëvõ ëñ üñ ŕãţõ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Pin" xml:space="preserve">
+    <value>[Ëšçŕïƀí ëľ PÏÑ qüë müëšţŕã ľã çõmpüţãđõŕã. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Entrar" xml:space="preserve">
+    <value>[Ëñţŕãŕ ~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Buscar" xml:space="preserve">
+    <value>[Ɓüšçãŕ çãñçïóñ õ vëŕšíçüľõ… ~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.EnVivo" xml:space="preserve">
+    <value>[Ëñ vïvõ ~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Sigue" xml:space="preserve">
+    <value>[Šïĝüë ~~]</value>
+  </data>
+  <data name="Remoto.Pagina.SinFondo" xml:space="preserve">
+    <value>[Šïñ fõñđõ ~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Salida" xml:space="preserve">
+    <value>[Šãľïđã ~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Medios" xml:space="preserve">
+    <value>[🖼 Fõñđõš ý mëđïõš ~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.TocaUno" xml:space="preserve">
+    <value>[Ţõçá üñõ pãŕã põñëŕľõ ëñ pãñţãľľã ~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.CarpetasEncima" xml:space="preserve">
+    <value>[Ľãš çãŕpëţãš çõñ ëšţë íçõñõ vãñ ëñçïmã đë ţõđõ. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Presentaciones" xml:space="preserve">
+    <value>[Pŕëšëñţãçïõñëš ~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Biblia" xml:space="preserve">
+    <value>[Ɓïƀľïã ~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Dividir" xml:space="preserve">
+    <value>[Đïvïđïŕ vëŕšíçüľõš ľãŕĝõš ~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.MenosCaracteres" xml:space="preserve">
+    <value>[Mëñõš çãŕãçţëŕëš ~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.MaximoCaracteres" xml:space="preserve">
+    <value>[Máẋïmõ đë çãŕãçţëŕëš põŕ đïãpõšïţïvã ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.MasCaracteres" xml:space="preserve">
+    <value>[Máš çãŕãçţëŕëš ~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.MaximoAyuda" xml:space="preserve">
+    <value>[Máẋïmõ đë çãŕãçţëŕëš põŕ đïãpõšïţïvã. Ëš ľã mïšmã õpçïóñ đëľ ţëmã đë ľã Ɓïƀľïã. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Diapositivas" xml:space="preserve">
+    <value>[Đïãpõšïţïvãš ~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Playlist" xml:space="preserve">
+    <value>[Pľãýľïšţ ~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.CuatroNumeros" xml:space="preserve">
+    <value>[Šõñ 4 ñúmëŕõš. ~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.PinIncorrecto" xml:space="preserve">
+    <value>[PÏÑ ïñçõŕŕëçţõ. ~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.PinCambio" xml:space="preserve">
+    <value>[Ëľ PÏÑ çãmƀïó. Pëđïľë ëľ ñüëvõ ã qüïëñ mãñëjã ľã çõmpüţãđõŕã. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Nada" xml:space="preserve">
+    <value>[Ñõ ëñçõñţŕé ñãđã. ~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Cargando" xml:space="preserve">
+    <value>[Çãŕĝãñđõ… ~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.NoSeCargo" xml:space="preserve">
+    <value>[Ñõ šë püđõ çãŕĝãŕ ľã ľïšţã. ~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.SinCarpeta" xml:space="preserve">
+    <value>[Šïñ çãŕpëţã ~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.Encima" xml:space="preserve">
+    <value>[Vã ëñçïmã đë ţõđõ ~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.SinMedios" xml:space="preserve">
+    <value>[Ľã ƀïƀľïõţëçã ñõ ţïëñë ïmáĝëñëš ñï vïđëõš. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.EsperaMinutos" xml:space="preserve">
+    <value>[Đëmãšïãđõš ïñţëñţõš. Pŕõƀá đë ñüëvõ ëñ {0} mïñüţõš. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.EsperaUnMinuto" xml:space="preserve">
+    <value>[Đëmãšïãđõš ïñţëñţõš. Pŕõƀá đë ñüëvõ ëñ üñ mïñüţõ. ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.SinConexion" xml:space="preserve">
+    <value>[Šïñ çõñëẋïóñ çõñ ľã çõmpüţãđõŕã… Šï ëľ ŕõüţëŕ ľë çãmƀïó ľã đïŕëççïóñ, võľvé ã ëšçãñëãŕ ëľ çóđïĝõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Remoto.Pagina.EnPantalla" xml:space="preserve">
+    <value>[Ëñ pãñţãľľã ~~~~]</value>
+  </data>
+  <data name="Remoto.Salida.TituloPagina" xml:space="preserve">
+    <value>[ËççľëšïãÇãšţ — Šãľïđã pãŕã ţŕãñšmïšïóñ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Video" xml:space="preserve">
+    <value>[Põñëŕ üñ vïđëõ ~~~~~]</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Fondo" xml:space="preserve">
+    <value>[Põñëŕ üñ fõñđõ ~~~~~]</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Anuncio" xml:space="preserve">
+    <value>[Põñëŕ üñ ãñüñçïõ ~~~~~]</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Logo" xml:space="preserve">
+    <value>[Põñëŕ ëľ ľõĝõ ~~~~]</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Negro" xml:space="preserve">
+    <value>[Ïŕ ã ñëĝŕõ ~~~]</value>
+  </data>
+  <data name="Cuenta.AlTerminar.Nada" xml:space="preserve">
+    <value>[Ñõ ĥãçëŕ ñãđã (qüëđã ëľ mëñšãjë đë çïëŕŕë) ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Tipo.LetraEnVivo" xml:space="preserve">
+    <value>[Ľëţŕã ëñ vïvõ ~~~~]</value>
+  </data>
+  <data name="Escenario.Tipo.Proxima" xml:space="preserve">
+    <value>[Pŕóẋïmã đïãpõšïţïvã ~~~~~~]</value>
+  </data>
+  <data name="Escenario.Tipo.Hora" xml:space="preserve">
+    <value>[Ĥõŕã ~~]</value>
+  </data>
+  <data name="Escenario.Tipo.Cronometro" xml:space="preserve">
+    <value>[Çŕõñómëţŕõ ~~~]</value>
+  </data>
+  <data name="Escenario.Tipo.CuentaRegresiva" xml:space="preserve">
+    <value>[Çüëñţã ŕëĝŕëšïvã (ãñţëš đë ëmpëžãŕ) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Tipo.Temporizador" xml:space="preserve">
+    <value>[Ţëmpõŕïžãđõŕ (ľõ qüë qüëđã đë ľã šëççïóñ) ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Tipo.Notas" xml:space="preserve">
+    <value>[Ñõţãš pãŕã ëľ pŕëđïçãđõŕ ~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Tipo.Nombre" xml:space="preserve">
+    <value>[Ñõmƀŕë đë ľõ qüë ëšţá ëñ vïvõ ~~~~~~~~~]</value>
+  </data>
+  <data name="Escenario.Tipo.TextoFijo" xml:space="preserve">
+    <value>[Ţëẋţõ fïjõ ~~~]</value>
+  </data>
+  <data name="Escenario.Tipo.Aviso" xml:space="preserve">
+    <value>[Ãvïšõ ãľ pïë ~~~~]</value>
+  </data>
+  <data name="Escenario.Tipo.Espejo" xml:space="preserve">
+    <value>[Ïĝüãľ ã ľã pãñţãľľã pŕïñçïpãľ ~~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Entrada.Deslizar" xml:space="preserve">
+    <value>[Đëšľïžãŕ đëšđë ëľ çõšţãđõ ~~~~~~~~]</value>
+  </data>
+  <data name="Placas.Entrada.Subir" xml:space="preserve">
+    <value>[Šüƀïŕ đëšđë ãƀãjõ ~~~~~~]</value>
+  </data>
+  <data name="Placas.Entrada.Persiana" xml:space="preserve">
+    <value>[Ãƀŕïŕšë çõmõ pëŕšïãñã ~~~~~~~]</value>
+  </data>
+  <data name="Placas.Entrada.Aparecer" xml:space="preserve">
+    <value>[Šóľõ ãpãŕëçëŕ ~~~~]</value>
+  </data>
+  <data name="Placas.Salida.Desvanecerse" xml:space="preserve">
+    <value>[Đëšvãñëçëŕšë ~~~~]</value>
+  </data>
+  <data name="Placas.Salida.Costado" xml:space="preserve">
+    <value>[Ïŕšë ĥãçïã ëľ çõšţãđõ ~~~~~~~]</value>
+  </data>
+  <data name="Placas.Salida.Bajar" xml:space="preserve">
+    <value>[Ɓãjãŕ ~~]</value>
+  </data>
+  <data name="Placas.Salida.Persiana" xml:space="preserve">
+    <value>[Çëŕŕãŕšë çõmõ pëŕšïãñã ~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Reproductor.SoloDescargado" xml:space="preserve">
+    <value>[Ëšţë vïđëõ šóľõ šë püëđë üšãŕ đëšçãŕĝãđõ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Reproductor.YaNoEsta" xml:space="preserve">
+    <value>[Ëľ vïđëõ ýã ñõ ëšţá ëñ ÝõüŢüƀë ~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Reproductor.NoSePudo" xml:space="preserve">
+    <value>[ÝõüŢüƀë ñõ püđõ ŕëpŕõđüçïŕ ëľ vïđëõ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaBloqueado" xml:space="preserve">
+    <value>[Šü đüëñõ ñõ đëjã qüë šë vëã đëñţŕõ đë õţŕõš pŕõĝŕãmãš (šüëľë šëŕ põŕ đëŕëçĥõš đë ãüţõŕ), ãší qüë «đëšđë ïñţëŕñëţ» ñõ ãñđã.
+
+Đëšçãŕĝãľõ ý pŕõýëçţá ľã çõpïã: çľïç đëŕëçĥõ šõƀŕë ëľ vïđëõ ëñ Mëđïõš → «Đëšçãŕĝãŕ pãŕã üšõ ľõçãľ».
+
+Mïëñţŕãš ţãñţõ, ëñ ľã pãñţãľľã qüëđó ñëĝŕõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaNoExiste" xml:space="preserve">
+    <value>[Ñõ ëẋïšţë máš, õ šü đüëñõ ľõ ĥïžõ pŕïvãđõ.
+
+Mïëñţŕãš ţãñţõ, ëñ ľã pãñţãľľã qüëđó ñëĝŕõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="YouTube.Reproductor.ExplicaOtro" xml:space="preserve">
+    <value>[ÝõüŢüƀë ľõ ŕëçĥãžó (ëŕŕõŕ {0}). Pŕõƀá đëšçãŕĝãŕľõ: çľïç đëŕëçĥõ šõƀŕë ëľ vïđëõ ëñ Mëđïõš → «Đëšçãŕĝãŕ pãŕã üšõ ľõçãľ».
+
+Mïëñţŕãš ţãñţõ, ëñ ľã pãñţãľľã qüëđó ñëĝŕõ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Medios.Liviana.Video" xml:space="preserve">
+    <value>[{0}×{1}, {2:0} çüãđŕõš põŕ šëĝüñđõ ~~~~~~~~~~~]</value>
+  </data>
 </root>

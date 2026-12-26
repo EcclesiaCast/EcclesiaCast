@@ -4,6 +4,7 @@ using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -25,7 +26,7 @@ public sealed partial class MainViewModel
     private object? _bibleBackgroundPicture;
 
     [ObservableProperty]
-    private string _bibleBackgroundLabel = "🖼 Biblia: sin fondo propio";
+    private string _bibleBackgroundLabel = Textos.FondoBiblia_SinFondo;
 
     [ObservableProperty]
     private string _bibleBackgroundHint = string.Empty;
@@ -45,8 +46,8 @@ public sealed partial class MainViewModel
         {
             BibleHasOwnBackground = true;
             BibleBackgroundPicture = Backdrops.Small(media);
-            BibleBackgroundLabel = BibleBackgroundPicture is null ? $"🖼 Biblia: {media.Name}" : $"Biblia: {media.Name}";
-            BibleBackgroundHint = $"Cuando proyectás un versículo después de otra cosa, se pone solo de fondo «{media.Name}». Clic para cambiarlo o quitarlo.";
+            BibleBackgroundLabel = BibleBackgroundPicture is null ? string.Format(Textos.FondoBiblia_Etiqueta, media.Name) : string.Format(Textos.FondoBiblia_EtiquetaSinIcono, media.Name);
+            BibleBackgroundHint = string.Format(Textos.FondoBiblia_Ayuda, media.Name);
         }
         else if (BibleFill is { } fill)
         {
@@ -59,8 +60,8 @@ public sealed partial class MainViewModel
         {
             BibleHasOwnBackground = false;
             BibleBackgroundPicture = null;
-            BibleBackgroundLabel = "🖼 Biblia: sin fondo propio";
-            BibleBackgroundHint = "La Biblia no tiene un fondo propio: se queda el que esté puesto. Clic para elegir uno de la biblioteca o usar el que está en pantalla (también: con la pestaña Biblia abierta, clic derecho en una imagen o video de Medios → «Usar como fondo de la Biblia»).";
+            BibleBackgroundLabel = Textos.FondoBiblia_SinFondo;
+            BibleBackgroundHint = Textos.FondoBiblia_AyudaSinFondo;
         }
     }
 
@@ -88,21 +89,17 @@ public sealed partial class MainViewModel
     /// </summary>
     private void ExplainWhyNotABackground(MediaItem media, string covered)
     {
-        const string move = "Para usarlo de fondo: movelo a otra pestaña (clic derecho → «Mover a la pestaña…»)";
+        var move = Textos.FondoBiblia_MoveloOtra;
         var fix = IsPresentationTab(media.Category)
-            ? $"La pestaña «{media.Category}» es una presentación: sus páginas van encima de todo.\n\n{move}."
+            ? string.Format(Textos.FondoBiblia_PestanaEsPresentacion, media.Category, move)
             : TabRule(media.Category).Mode == MediaTabMode.Foreground
-                ? $"La pestaña «{media.Category}» está configurada como «Todo va en primer plano», o sea encima de todo.\n\n"
-                  + $"{move}, o cambiá la pestaña (clic derecho en su nombre → «Configurar…»)."
-                : "En sus Propiedades está puesto como «primer plano», o sea encima de todo.\n\n"
-                  + "Para usarlo de fondo: clic derecho → «Propiedades» y cambialo a «Fondo».";
+                ? string.Format(Textos.FondoBiblia_PestanaPrimerPlano, media.Category, move)
+                : Textos.FondoBiblia_ElementoPrimerPlano;
 
-        StatusText = $"«{media.Name}» no se puede usar de fondo: va encima de todo y taparía {covered}.";
+        StatusText = string.Format(Textos.FondoBiblia_NoSePuedeEstado, media.Name, covered);
         Notice.Show(
-            $"«{media.Name}» taparía {covered}, por eso no se puede usar de fondo.\n\n{fix}\n\n"
-            + $"Las carpetas que tienen {Notice.OnTopIconMark} al lado del nombre van encima de todo: "
-            + "así las reconocés de un vistazo.",
-            "No se puede usar de fondo", NoticeKind.Warning);
+            string.Format(Textos.FondoBiblia_NoSePuedeAviso, media.Name, covered, fix, Notice.OnTopIconMark),
+            Textos.FondoBiblia_NoSePuedeTitulo, NoticeKind.Warning);
     }
 
     /// <summary>A background picked for the Bible (from the menu of the button over the verses, or a media card's right click).</summary>
@@ -114,21 +111,21 @@ public sealed partial class MainViewModel
 
         if (media.Type is not (MediaType.Image or MediaType.Video or MediaType.YouTube))
         {
-            StatusText = "Como fondo de la Biblia sirve una imagen, un video o un YouTube.";
+            StatusText = Textos.FondoBiblia_SirveImagen;
             return;
         }
 
         if (Playable(media).Behavior == MediaBehavior.Foreground)
         {
-            ExplainWhyNotABackground(media, "el texto");
+            ExplainWhyNotABackground(media, Textos.FondoBiblia_ElTexto);
             return;
         }
 
-        NoteAction($"Fondo de la Biblia: {media.Name}");
+        NoteAction(string.Format(Textos.FondoBiblia_Accion, media.Name));
         _settings.Set(BibleBackgroundKey, media.Id.ToString());
         var hadFill = DropBibleFill();
         UpdateBibleBackgroundLabel();
-        StatusText = $"La Biblia va a usar el fondo «{media.Name}» cada vez que proyectes un versículo después de otra cosa.";
+        StatusText = string.Format(Textos.FondoBiblia_VaAUsar, media.Name);
 
         if (hadFill)
             RedrawBiblePassage();
@@ -147,13 +144,13 @@ public sealed partial class MainViewModel
         var media = current is { Id: > 0 } ? _allMedia.FirstOrDefault(m => m.Id == current.Id) : null;
         if (media is not null && current!.Behavior == MediaBehavior.Foreground)
         {
-            ExplainWhyNotABackground(media, "el texto");
+            ExplainWhyNotABackground(media, Textos.FondoBiblia_ElTexto);
             return;
         }
 
         if (media is null)
         {
-            StatusText = "No hay una imagen o un video de fondo en pantalla. Elegí uno de la lista o poné uno de Medios.";
+            StatusText = Textos.FondoBiblia_NoHayEnPantalla;
             return;
         }
 
@@ -172,7 +169,7 @@ public sealed partial class MainViewModel
         UpdateBibleBackgroundLabel();
         if (hadFill)
             RedrawBiblePassage();
-        StatusText = "La Biblia ya no tiene un fondo propio.";
+        StatusText = Textos.FondoBiblia_Quitado;
     }
 
     /// <summary>Called when a verse goes live after something that was not the Bible: puts the Bible's own background.</summary>

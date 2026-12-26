@@ -1,3 +1,5 @@
+using EcclesiaCast.Presentation.Strings;
+
 namespace EcclesiaCast.Presentation.Services;
 
 /// <summary>How a row or a column of the main window is sized: as its content, a fixed size or what is left.</summary>
@@ -111,7 +113,7 @@ public sealed class MainLayout
 
     /// <summary>The words of the history button for a row of the Bible's box that wide.</summary>
     public static string BibleHistoryLabel(double rowWidth) =>
-        rowWidth >= BibleHistoryWordWidth ? "🕘 Historial" : "🕘 Hist.";
+        rowWidth >= BibleHistoryWordWidth ? Textos.Biblia_Historial_Largo : Textos.Biblia_Historial_Corto;
 
     /// <summary>Room the title and the «EN VIVO» badge keep beside the Bible's tools over the slides.</summary>
     public const double GridTitleRoom = 340;
@@ -530,7 +532,7 @@ public sealed class MainLayout
             MediaHeight: MediaCollapsed ? LayoutLength.Auto : LayoutLength.Pixels(MediaHeight),
             MediaMinHeight: MediaCollapsed ? 0 : MediaMinHeight,
             MediaOpen: !MediaCollapsed,
-            MediaTitle: MediaCollapsed ? "▸  MEDIOS" : "▾  MEDIOS",
+            MediaTitle: MediaCollapsed ? Textos.Principal_Medios_Plegado : Textos.Principal_Medios_Abierto,
             // The media bar sits under (or over) the library and the slides.
             MediaColumn: Mirrored ? 2 : 0,
             // The text tools: a strip of icons, or the tabs with their bodies.
@@ -540,7 +542,7 @@ public sealed class MainLayout
             ToolsFoldSign: ToolsCollapsed ? "▸" : "▾",
             // Music tab: the list of audios folds to its title.
             AudioListOpen: !AudioListCollapsed,
-            AudioTitle: AudioListCollapsed ? "▸  AUDIOS" : "▾  AUDIOS",
+            AudioTitle: AudioListCollapsed ? Textos.Principal_Audios_Plegado : Textos.Principal_Audios_Abierto,
             // The splitter beside the live block runs its full height; the
             // other one only spans the row the slides are in. The one beside
             // the library has nothing to drag while it is a fixed rail.
@@ -561,7 +563,7 @@ public sealed class MainLayout
             LibraryOpen: !LibraryCollapsed,
             LibraryFoldSign: LibraryCollapsed ? "▸" : "▾",
             PlaylistOpen: !PlaylistCollapsed,
-            PlaylistTitle: PlaylistCollapsed ? "▸  PLAYLIST" : "▾  PLAYLIST",
+            PlaylistTitle: PlaylistCollapsed ? Textos.Principal_Playlist_Plegado : Textos.Principal_Playlist_Abierto,
             // Nothing to drag between them while either one is folded.
             PlaylistSplitterVisible: !LibraryCollapsed && !PlaylistCollapsed,
             // Live and preview: one box or two. Their rows and heights are the

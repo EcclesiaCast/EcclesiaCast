@@ -11,13 +11,14 @@ namespace EcclesiaCast.Presentation.Remote;
 internal static class RemotePage
 {
     private const string OnTopSvg =
-        "<svg class=\"ontop\" viewBox=\"0 0 16 16\" aria-label=\"Va encima de todo\"><path d=\"" + OnTopIcon.PathData + "\"/></svg>";
+        "<svg class=\"ontop\" viewBox=\"0 0 16 16\" aria-label=\"§Remoto.Pagina.Encima§\"><path d=\"" + OnTopIcon.PathData + "\"/></svg>";
 
-    internal static readonly string Html = Template.Replace("__ONTOP__", OnTopSvg);
+    /// <summary>The page in the language the program is in.</summary>
+    internal static string Html => PageTexts.Fill(Template.Replace("__ONTOP__", OnTopSvg));
 
     private const string Template = """
         <!doctype html>
-        <html lang="es">
+        <html lang="__LANG__">
         <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -85,10 +86,10 @@ internal static class RemotePage
 
         <div class="pin" id="pinView">
           <h2>EcclesiaCast</h2>
-          <p style="color:#9aa1b2">Escribí el PIN que muestra la computadora.</p>
+          <p style="color:#9aa1b2">§Remoto.Pagina.Pin§</p>
           <input id="pinInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="····">
           <div class="err" id="pinError"></div>
-          <button style="margin-top:14px;width:100%" onclick="savePin()">Entrar</button>
+          <button style="margin-top:14px;width:100%" onclick="savePin()">§Remoto.Pagina.Entrar§</button>
         </div>
 
         <div id="app" class="hide">
@@ -101,19 +102,19 @@ internal static class RemotePage
 
           <main>
             <div class="card search">
-              <input id="q" type="search" placeholder="Buscar canción o versículo…" autocomplete="off"
+              <input id="q" type="search" placeholder="§Remoto.Pagina.Buscar§" autocomplete="off"
                      enterkeyhint="search" oninput="searchSoon()">
               <div class="hits" id="hits"></div>
             </div>
 
             <div class="card">
-              <div class="label" id="slideLabel">En vivo</div>
+              <div class="label" id="slideLabel">§Remoto.Pagina.EnVivo§</div>
               <div class="live" id="live"></div>
               <img class="shot" id="liveImg" alt="">
             </div>
 
             <div class="card">
-              <div class="label">Sigue</div>
+              <div class="label">§Remoto.Pagina.Sigue§</div>
               <div class="next" id="next"></div>
               <img class="shot" id="nextImg" alt="">
             </div>
@@ -130,45 +131,45 @@ internal static class RemotePage
             </div>
 
             <div class="row" style="margin-bottom:12px">
-              <button onclick="cmd('nobackground')">Sin fondo</button>
-              <button id="bOutput" onclick="cmd('output')">Salida</button>
+              <button onclick="cmd('nobackground')">§Remoto.Pagina.SinFondo§</button>
+              <button id="bOutput" onclick="cmd('output')">§Remoto.Pagina.Salida§</button>
             </div>
 
             <div class="row" style="margin-bottom:12px">
-              <button id="bMedias" onclick="toggleMedias()">🖼 Fondos y medios</button>
+              <button id="bMedias" onclick="toggleMedias()">§Remoto.Pagina.Medios§</button>
             </div>
 
             <div class="card hide" id="mediaCard">
-              <div class="label">Tocá uno para ponerlo en pantalla</div>
+              <div class="label">§Remoto.Pagina.TocaUno§</div>
               <div class="folders hide" id="mediaTabs"></div>
-              <div class="none hide" id="onTopHint">__ONTOP__ Las carpetas con este ícono van encima de todo.</div>
+              <div class="none hide" id="onTopHint">__ONTOP__ §Remoto.Pagina.CarpetasEncima§</div>
               <div id="mediaList"></div>
             </div>
 
             <div class="card hide" id="presCard">
-              <div class="label">Presentaciones</div>
+              <div class="label">§Remoto.Pagina.Presentaciones§</div>
               <div id="presList"></div>
             </div>
 
             <div class="card hide" id="splitCard">
-              <div class="label">Biblia</div>
-              <label class="split"><input type="checkbox" id="splitOn" onchange="splitToggled()"> Dividir versículos largos</label>
+              <div class="label">§Remoto.Pagina.Biblia§</div>
+              <label class="split"><input type="checkbox" id="splitOn" onchange="splitToggled()"> §Remoto.Pagina.Dividir§</label>
               <div class="splitrow">
-                <button onclick="splitStep(-10)" aria-label="Menos caracteres">−</button>
+                <button onclick="splitStep(-10)" aria-label="§Remoto.Pagina.MenosCaracteres§">−</button>
                 <input type="number" id="splitChars" min="50" max="500" step="10" inputmode="numeric"
-                       onchange="splitTyped()" aria-label="Máximo de caracteres por diapositiva">
-                <button onclick="splitStep(10)" aria-label="Más caracteres">+</button>
+                       onchange="splitTyped()" aria-label="§Remoto.Pagina.MaximoCaracteres§">
+                <button onclick="splitStep(10)" aria-label="§Remoto.Pagina.MasCaracteres§">+</button>
               </div>
-              <div class="none">Máximo de caracteres por diapositiva. Es la misma opción del tema de la Biblia.</div>
+              <div class="none">§Remoto.Pagina.MaximoAyuda§</div>
             </div>
 
             <div class="card">
-              <div class="label">Diapositivas</div>
+              <div class="label">§Remoto.Pagina.Diapositivas§</div>
               <div class="grid" id="slides"></div>
             </div>
 
             <div class="card">
-              <div class="label">Playlist</div>
+              <div class="label">§Remoto.Pagina.Playlist§</div>
               <div id="playlist"></div>
             </div>
 
@@ -182,7 +183,7 @@ internal static class RemotePage
 
         function savePin() {
           var value = document.getElementById('pinInput').value.trim();
-          if (value.length !== 4) { document.getElementById('pinError').textContent = 'Son 4 números.'; return; }
+          if (value.length !== 4) { document.getElementById('pinError').textContent = '¤Remoto.Pagina.CuatroNumeros¤'; return; }
           pin = value;
           localStorage.setItem('ec-pin', pin);
           poll(true);
@@ -200,8 +201,8 @@ internal static class RemotePage
           localStorage.removeItem('ec-pin');
           document.getElementById('pinInput').value = '';
           document.getElementById('pinError').textContent = first
-            ? 'PIN incorrecto.'
-            : 'El PIN cambió. Pedile el nuevo a quien maneja la computadora.';
+            ? '¤Remoto.Pagina.PinIncorrecto¤'
+            : '¤Remoto.Pagina.PinCambio¤';
           show(false);
         }
 
@@ -232,7 +233,7 @@ internal static class RemotePage
           if (!list.length && text) {
             var none = document.createElement('div');
             none.className = 'none';
-            none.textContent = 'No encontré nada.';
+            none.textContent = '¤Remoto.Pagina.Nada¤';
             box.appendChild(none);
             return;
           }
@@ -273,12 +274,12 @@ internal static class RemotePage
           card.className = 'card';
           button.className = 'on';
           var box = document.getElementById('mediaList');
-          box.innerHTML = '<div class="none">Cargando…</div>';
+          box.innerHTML = '<div class="none">§Remoto.Pagina.Cargando§</div>';
           fetch('/api/medias?pin=' + encodeURIComponent(pin)).then(function (r) {
             if (r.status === 403) { pinGone(false); return null; }
             return r.ok ? r.json() : null;
           }).then(function (list) { if (list) setMedias(list); })
-            .catch(function () { box.innerHTML = '<div class="none">No se pudo cargar la lista.</div>'; });
+            .catch(function () { box.innerHTML = '<div class="none">§Remoto.Pagina.NoSeCargo§</div>'; });
         }
 
         var allMedias = [];
@@ -303,10 +304,10 @@ internal static class RemotePage
           box.innerHTML = '';
           tabs.forEach(function (t) {
             var b = document.createElement('button');
-            b.textContent = t || 'Sin carpeta';
+            b.textContent = t || '¤Remoto.Pagina.SinCarpeta¤';
             if (onTop.indexOf(t) >= 0) {
               b.insertAdjacentHTML('beforeend', onTopSvg);
-              b.title = 'Va encima de todo';
+              b.title = '¤Remoto.Pagina.Encima¤';
             }
             b.setAttribute('data-tab', t);
             b.onclick = function () { mediaFolder = t; showMedias(); };
@@ -326,7 +327,7 @@ internal static class RemotePage
           var box = document.getElementById('mediaList');
           box.innerHTML = '';
           var items = allMedias.filter(function (m) { return m.tab === tab; });
-          if (!items.length) { box.innerHTML = '<div class="none">La biblioteca no tiene imágenes ni videos.</div>'; return; }
+          if (!items.length) { box.innerHTML = '<div class="none">§Remoto.Pagina.SinMedios§</div>'; return; }
           var grid = document.createElement('div');
           grid.className = 'grid';
           box.appendChild(grid);
@@ -374,7 +375,7 @@ internal static class RemotePage
               return r.json().then(function (e) {
                 var left = Math.ceil(((e && e.retryAfter) || 0) / 60);
                 document.getElementById('pinError').textContent =
-                  'Demasiados intentos. Probá de nuevo en ' + (left > 1 ? left + ' minutos.' : 'un minuto.');
+                  left > 1 ? '¤Remoto.Pagina.EsperaMinutos¤'.replace('{0}', left) : '¤Remoto.Pagina.EsperaUnMinuto¤';
                 return null;
               }).catch(function () { return null; });
             }
@@ -389,7 +390,7 @@ internal static class RemotePage
             render(s);
           }).catch(function () {
             document.getElementById('status').textContent =
-              'Sin conexión con la computadora… Si el router le cambió la dirección, volvé a escanear el código.';
+              '¤Remoto.Pagina.SinConexion¤';
           });
         }
 
@@ -502,10 +503,10 @@ internal static class RemotePage
           document.getElementById('song').textContent = s.songTitle || 'EcclesiaCast';
           document.getElementById('live').textContent = s.liveText || '';
           document.getElementById('next').textContent = s.nextText || '—';
-          document.getElementById('slideLabel').textContent = s.slideLabel || 'En vivo';
+          document.getElementById('slideLabel').textContent = s.slideLabel || '¤Remoto.Pagina.EnVivo¤';
           document.getElementById('status').textContent = s.status || '';
           document.getElementById('dot').className = 'dot' + (s.isProjecting ? ' on' : '');
-          document.getElementById('stateLabel').textContent = ({Content: 'En pantalla', Clear: 'Clear', Black: 'Black', Logo: 'Logo'})[s.outputState] || s.outputState;
+          document.getElementById('stateLabel').textContent = ({Content: '¤Remoto.Pagina.EnPantalla¤', Clear: 'Clear', Black: 'Black', Logo: 'Logo'})[s.outputState] || s.outputState;
 
           document.getElementById('bClear').className = s.outputState === 'Clear' ? 'on' : '';
           document.getElementById('bBlack').className = s.outputState === 'Black' ? 'on' : '';

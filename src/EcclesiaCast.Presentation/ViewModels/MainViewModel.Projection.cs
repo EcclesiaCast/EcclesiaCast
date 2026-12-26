@@ -18,6 +18,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -124,16 +125,15 @@ public sealed partial class MainViewModel
         var current = _currentPlaylistIndex >= 0 && _currentPlaylistIndex < PlaylistItems.Count
             ? PlaylistItems[_currentPlaylistIndex].Type
             : PlaylistItemType.Media;
-        var edge = (direction > 0 ? "Fin" : "Principio") + current switch
+        var forward = direction > 0;
+        var message = current switch
         {
-            PlaylistItemType.Song => " de la canción",
-            PlaylistItemType.BiblePassage => " del pasaje",
-            PlaylistItemType.Presentation => " de la presentación",
-            _ => " del elemento",
+            PlaylistItemType.Song => forward ? Textos.Proyeccion_Borde_FinCancion : Textos.Proyeccion_Borde_PrincipioCancion,
+            PlaylistItemType.BiblePassage => forward ? Textos.Proyeccion_Borde_FinPasaje : Textos.Proyeccion_Borde_PrincipioPasaje,
+            PlaylistItemType.Presentation => forward ? Textos.Proyeccion_Borde_FinPresentacion : Textos.Proyeccion_Borde_PrincipioPresentacion,
+            _ => forward ? Textos.Proyeccion_Borde_FinElemento : Textos.Proyeccion_Borde_PrincipioElemento,
         };
-        var arrow = direction > 0 ? "→" : "←";
-        var verb = direction > 0 ? "pasa a" : "vuelve a";
-        return $"{edge}: {arrow} otra vez {verb} «{neighbour.Caption}».";
+        return string.Format(message, neighbour.Caption);
     }
 
     private bool CurrentPlaylistItemIsMedia
@@ -205,7 +205,7 @@ public sealed partial class MainViewModel
             }
         }
 
-        StatusText = $"Playlist: {item.Caption}";
+        StatusText = string.Format(Textos.Proyeccion_Playlist, item.Caption);
         return true;
     }
 
@@ -248,7 +248,7 @@ public sealed partial class MainViewModel
         if (SelectedDisplay is null)
         {
             Log.Warning("GoLiveSlide({Index}) rechazado: no hay pantalla de salida seleccionada", index);
-            StatusText = "No hay pantalla de salida seleccionada.";
+            StatusText = Textos.Proyeccion_SinPantalla;
             return;
         }
 
@@ -270,7 +270,7 @@ public sealed partial class MainViewModel
             return;
         }
 
-        NoteAction($"Proyectar la diapositiva {index + 1} de {Slides.Count}: {item.Label}");
+        NoteAction(string.Format(Textos.Proyeccion_Accion_Diapositiva, index + 1, Slides.Count, item.Label));
 
         // Lyrics or a verse after the quick text: the media it sent away stays
         // off, as any foreground does when words go up.
@@ -382,7 +382,7 @@ public sealed partial class MainViewModel
             .FirstOrDefault(s => s.JumpTarget is null)?.Slide;
 
         Log.Debug("Slide {Index} en vivo: {Label}", index, item.Label);
-        StatusText = $"En vivo: diapositiva {index + 1} de {Slides.Count}. Flechas ←→ para navegar · {Keys("F1 Black · F2 Clear · F3 Logo.")}";
+        StatusText = string.Format(Textos.Proyeccion_EnVivoDiapositiva, index + 1, Slides.Count, Keys("F1 Black · F2 Clear · F3 Logo."));
     }
 
     // ── Texto rápido ─────────────────────────────────────────────
@@ -424,7 +424,7 @@ public sealed partial class MainViewModel
             StepAsideForQuickText();
 
         _liveSlideOrigin = SlideOrigin.QuickText;
-        _textLiveTitle = "Texto rápido";
+        _textLiveTitle = Textos.Proyeccion_TextoRapido;
         // The name plate stays: the quick text goes above it (the subject of
         // the message under the preacher's name). Songs and verses still take it off.
         _presentation.GoLive(QuickSlide(QuickText.Trim()));
@@ -439,11 +439,11 @@ public sealed partial class MainViewModel
         RefreshSlideOnAir();
 
         // Quick text stands alone: nothing follows it on the stage display.
-        Projection.SlideLabel = "Texto rápido";
-        LiveTitle = "Texto rápido";
+        Projection.SlideLabel = Textos.Proyeccion_TextoRapido;
+        LiveTitle = Textos.Proyeccion_TextoRapido;
         Projection.NextSlide = null;
 
-        StatusText = Keys("Texto rápido en vivo. F1 Black · F2 Clear · F3 Logo · Esc apaga la salida.");
+        StatusText = Keys(Textos.Proyeccion_TextoRapidoEnVivo);
     }
 
     /// <summary>
@@ -498,15 +498,15 @@ public sealed partial class MainViewModel
         _patternStage.Happens(ScreenEvent.NotesShown); // on a stage the test pattern opened: it stays
 
         StatusText = IsStageVisible
-            ? "Notas en la pantalla de escenario."
-            : "Notas guardadas. Se ven al prender la pantalla de escenario (🎭).";
+            ? Textos.Proyeccion_Notas_EnEscenario
+            : Textos.Proyeccion_Notas_Guardadas;
     }
 
     [RelayCommand]
     private void HideStageNotes()
     {
         _presentation.SetStageNotes(null);
-        StatusText = "Notas fuera del escenario.";
+        StatusText = Textos.Proyeccion_Notas_Fuera;
     }
 
     // ── Aviso al pie ─────────────────────────────────────────────
@@ -520,14 +520,14 @@ public sealed partial class MainViewModel
         _presentation.ShowOverlay(OverlayText.Trim());
         ShowOutputWindow();
         IsProjecting = true;
-        StatusText = "Aviso al pie visible sobre la salida.";
+        StatusText = Textos.Proyeccion_Aviso_Visible;
     }
 
     [RelayCommand]
     private void HideOverlay()
     {
         _presentation.HideOverlay();
-        StatusText = "Aviso al pie retirado.";
+        StatusText = Textos.Proyeccion_Aviso_Retirado;
     }
 
     // ── Estados de salida ────────────────────────────────────────
@@ -602,15 +602,15 @@ public sealed partial class MainViewModel
         if (newValue.BroadcastOnly)
         {
             ShowOutputWindow(goingLive: false);
-            StatusText = "En vivo sólo en la transmisión: no hay ventana de salida.";
+            StatusText = Textos.Proyeccion_SoloTransmision;
         }
         else if (oldValue?.BroadcastOnly == true || newValue.Floating || oldValue?.Floating == true)
         {
             // Into or out of the floating window: the output moves to the new place.
             ShowOutputWindow(goingLive: false);
             StatusText = newValue.Floating
-                ? "Salida en vivo en una ventana: se mueve, se agranda y se comparte como cualquier otra."
-                : $"Salida en vivo en {newValue.Label}.";
+                ? Textos.Proyeccion_EnVentana
+                : string.Format(Textos.Proyeccion_EnPantalla, newValue.Label);
         }
     }
 
@@ -619,7 +619,7 @@ public sealed partial class MainViewModel
     {
         if (SelectedDisplay is null)
         {
-            StatusText = "No hay pantalla de salida seleccionada.";
+            StatusText = Textos.Proyeccion_SinPantalla;
             return false;
         }
 
@@ -635,13 +635,13 @@ public sealed partial class MainViewModel
         {
             _projection.HideOutput();
             IsProjecting = false;
-            StatusText = IsBroadcastOnly ? "Transmisión apagada." : "Salida apagada.";
+            StatusText = IsBroadcastOnly ? Textos.Proyeccion_TransmisionApagada : Textos.Proyeccion_SalidaApagada;
         }
         else if (EnsureOutputOn())
         {
             StatusText = IsBroadcastOnly
-                ? "En vivo sólo en la transmisión (OBS): no se abrió ninguna ventana de salida."
-                : "Salida en vivo.";
+                ? Textos.Proyeccion_SoloObs
+                : Textos.Proyeccion_SalidaEnVivo;
         }
     }
 
@@ -667,7 +667,7 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void ToggleBlack()
     {
-        NoteAction("Pantalla negra (Black)");
+        NoteAction(Textos.Proyeccion_Accion_Black);
         if (IsProjecting) _presentation.ToggleBlack(); else _presentation.ShowState(OutputState.Black);
         _presentation.HideNamePlate();
         EnsureOutputOn();
@@ -697,7 +697,7 @@ public sealed partial class MainViewModel
     {
         _projection.HideOutput();
         IsProjecting = false;
-        StatusText = IsBroadcastOnly ? "Transmisión apagada." : "Salida apagada.";
+        StatusText = IsBroadcastOnly ? Textos.Proyeccion_TransmisionApagada : Textos.Proyeccion_SalidaApagada;
     }
 
     private void UpdateStateFlags()

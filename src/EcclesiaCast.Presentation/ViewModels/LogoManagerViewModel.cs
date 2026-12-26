@@ -1,6 +1,7 @@
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Logos;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 using MediaType = EcclesiaCast.Core.Media.MediaType;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -193,11 +194,11 @@ public sealed class LogoManagerViewModel
     /// </summary>
     public IReadOnlyList<MediaItem> FillOptions(LogoKind kind)
     {
-        var options = new List<MediaItem> { new() { Id = 0, Name = "El color de fondo" } };
+        var options = new List<MediaItem> { new() { Id = 0, Name = Textos.Logos_Relleno_Color } };
         if (kind == LogoKind.Image)
-            options.Add(new MediaItem { Id = MediaItem.FillWithSelfId, Name = "La misma imagen, desenfocada" });
+            options.Add(new MediaItem { Id = MediaItem.FillWithSelfId, Name = Textos.Logos_Relleno_Imagen });
         else if (kind == LogoKind.Video)
-            options.Add(new MediaItem { Id = MediaItem.FillWithSelfId, Name = "Una imagen fija del video, desenfocada" });
+            options.Add(new MediaItem { Id = MediaItem.FillWithSelfId, Name = Textos.Logos_Relleno_Video });
         options.AddRange(MediaLookup.All()
             .Where(m => m.Type == MediaType.Image)
             .OrderBy(m => m.Name));
@@ -220,10 +221,10 @@ public sealed class LogoManagerViewModel
     public bool Browse(Logo logo)
     {
         var request = logo.Kind == LogoKind.Video
-            ? new OpenFileRequest("Video del logo",
-                [new FileFilter("Videos", ["*.mp4", "*.mov", "*.m4v", "*.avi", "*.mkv", "*.wmv", "*.webm"])])
-            : new OpenFileRequest("Imagen del logo",
-                [new FileFilter("Imágenes", ["*.png", "*.jpg", "*.jpeg", "*.bmp", "*.webp", "*.gif"])]);
+            ? new OpenFileRequest(Textos.Logos_Archivo_Video,
+                [new FileFilter(Textos.Medios_Filtro_Videos, ["*.mp4", "*.mov", "*.m4v", "*.avi", "*.mkv", "*.wmv", "*.webm"])])
+            : new OpenFileRequest(Textos.Logos_Archivo_Imagen,
+                [new FileFilter(Textos.Medios_Filtro_Imagenes, ["*.png", "*.jpg", "*.jpeg", "*.bmp", "*.webp", "*.gif"])]);
         if (_dialogs.OpenFile(request) is not { } file)
             return false;
 
@@ -248,7 +249,7 @@ public sealed class LogoManagerViewModel
             ? _thumbnails.Create(fileName, MediaType.Video, PlatformServices.Video?.Instance)
             : null;
 
-        if (string.IsNullOrWhiteSpace(logo.Name) || logo.Name == "Logo nuevo")
+        if (string.IsNullOrWhiteSpace(logo.Name) || logo.Name == "Logo nuevo") // no se traduce (se guarda y se compara)
             logo.Name = System.IO.Path.GetFileNameWithoutExtension(fileName);
 
         Save(logo);
@@ -265,7 +266,7 @@ public sealed class LogoManagerViewModel
         FlushSave();
         var created = _logos.Save(new Logo
         {
-            Name = "Logo nuevo",
+            Name = "Logo nuevo", // no se traduce (se guarda)
             Kind = LogoKind.Image,
             Order = Items.Count,
         });
@@ -293,8 +294,8 @@ public sealed class LogoManagerViewModel
     {
         FlushSave();
         var confirm = Notice.Confirm(
-            $"¿Eliminar el logo \"{logo.Name}\"?",
-            "Eliminar", destructive: true);
+            string.Format(Textos.Logos_Eliminar_Pregunta, logo.Name),
+            Textos.Biblioteca_Sermones_MenuEliminar, destructive: true);
         if (!confirm)
             return false;
 

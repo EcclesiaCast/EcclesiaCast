@@ -219,7 +219,7 @@ public sealed partial class CountdownViewModel : ObservableObject
 
     /// <summary>Every action at zero, with the name the operator reads.</summary>
     public static IReadOnlyList<CountdownEndChoice> EndChoices { get; } =
-        [.. Enum.GetValues<CountdownEndAction>().Select(a => new CountdownEndChoice(a, CountdownEnd.Name(a)))];
+        [.. Enum.GetValues<CountdownEndAction>().Select(a => new CountdownEndChoice(a, CoreTexts.CountdownEndName(a)))];
 
     /// <summary>What happens when it reaches zero.</summary>
     [ObservableProperty]
@@ -415,14 +415,14 @@ public sealed partial class CountdownViewModel : ObservableObject
         if (ByClock)
         {
             if (!TimeOnly.TryParse(clockText, CultureInfo.CurrentCulture, out var clock))
-                return Fail("Escribí la hora como 10:30 o 19:00.");
+                return Fail(Textos.Cuenta_Ventana_HoraInvalida);
 
             countdown = Countdown.UntilClock(clock, now, heading, finished);
         }
         else
         {
             if (!int.TryParse(minutesText, out var minutes) || minutes <= 0)
-                return Fail("Poné cuántos minutos faltan, por ejemplo 5.");
+                return Fail(Textos.Cuenta_Ventana_MinutosInvalidos);
 
             countdown = Countdown.ForMinutes(minutes, now, heading, finished);
         }

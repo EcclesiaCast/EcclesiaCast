@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.Services;
@@ -63,7 +64,7 @@ public static partial class YtDlp
         CancellationToken cancellation)
     {
         await EnsureToolsQuietlyAsync(progress, cancellation);
-        progress.Report((-1, $"Buscando «{query}» en YouTube…"));
+        progress.Report((-1, string.Format(Textos.Musica_YouTube_BuscandoTexto, query)));
 
         // «ytsearch» takes everything after the colon as the search, so the
         // text needs no escaping; a line break would end the argument though.
@@ -98,7 +99,7 @@ public static partial class YtDlp
         try
         {
             await EnsureToolsQuietlyAsync(progress, cancellation);
-            progress.Report((-1, "Buscando el video en YouTube…"));
+            progress.Report((-1, Textos.Musica_YouTube_BuscandoVideo));
 
             var arguments = new List<string>
             {
@@ -492,12 +493,12 @@ public static partial class YtDlp
 
         return DownloadFailure.Classify(exception.Message) switch
         {
-            DownloadFailureKind.Network => "No hay conexión a internet, o YouTube no respondió.",
-            DownloadFailureKind.SignInRequired => "YouTube pide una cuenta para este video: probá con otro.",
-            DownloadFailureKind.Unavailable => "Ese video es privado o ya no está disponible.",
+            DownloadFailureKind.Network => Textos.Musica_YouTube_SinRed,
+            DownloadFailureKind.SignInRequired => Textos.Musica_YouTube_PideCuenta,
+            DownloadFailureKind.Unavailable => Textos.Musica_YouTube_Privado,
             DownloadFailureKind.Forbidden or DownloadFailureKind.Challenge =>
-                "YouTube no dejó sacar el audio ahora. Suele arreglarse solo en unos días; mientras tanto probá con otro video.",
-            _ => "YouTube no respondió como se esperaba. Probá de nuevo en un rato.",
+                Textos.Musica_YouTube_SinAudio,
+            _ => Textos.Musica_YouTube_Inesperado,
         };
     }
 }

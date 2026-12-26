@@ -1,4 +1,5 @@
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -35,7 +36,7 @@ public static class FramingGestures
 /// </summary>
 public static class FillOptionGroups
 {
-    private const string SpecialGroup = "Sin imagen de la biblioteca";
+    private static string SpecialGroup => Textos.Medios_Relleno_SinImagen;
 
     /// <summary>
     /// <paramref name="options"/> in the order the list shows them: the special
@@ -55,8 +56,8 @@ public static class FillOptionGroups
 
     /// <summary>The heading an option goes under.</summary>
     public static string GroupOf(MediaItem item) =>
-        item.Id > 0 ? "Pestaña «" + TabOf(item) + "»" : SpecialGroup;
+        item.Id > 0 ? string.Format(Textos.Medios_Relleno_Pestana, TabOf(item)) : SpecialGroup;
 
     private static string TabOf(MediaItem item) =>
-        string.IsNullOrWhiteSpace(item.Category) ? "Sin pestaña" : item.Category!;
+        string.IsNullOrWhiteSpace(item.Category) ? Textos.Medios_Relleno_SinPestana : item.Category!;
 }

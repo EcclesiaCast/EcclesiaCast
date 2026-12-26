@@ -31,18 +31,15 @@ public sealed class BroadcastStyleViewModel
 
     /// <summary>What «Elegir archivo…» lets through: pictures and videos.</summary>
     public static readonly OpenFileRequest BackgroundRequest = new(
-        "Fondo de la transmisión",
-        [new FileFilter("Imágenes y videos",
+        Textos.Transmision_Estilos_FondoArchivo,
+        [new FileFilter(Textos.Transmision_Estilos_ImagenesVideos,
             ["*.jpg", "*.jpeg", "*.png", "*.gif", "*.webp", "*.bmp", "*.mp4", "*.m4v", "*.webm", "*.mov"])]);
 
-    public const string BrowserNote =
-        "En la Mac no hay vista previa dentro del programa. «Ver en el navegador» abre la página de "
-        + "esta capa como la recibe OBS: muestra lo que está en pantalla con el diseño guardado, así "
-        + "que los cambios se ven ahí después de «Guardar».";
+    public static string BrowserNote =>
+        Textos.Transmision_Estilos_SinPreviaMac;
 
-    public const string StreamOffNote =
-        "En la Mac no hay vista previa dentro del programa. Para ver esta capa en el navegador, "
-        + "prendé la transmisión con Transmisión → Salida para OBS o vMix… y volvé a abrir esta ventana.";
+    public static string StreamOffNote =>
+        Textos.Transmision_Estilos_SinPreviaMacApagada;
 
     private readonly ISettingsStore _settings;
     private readonly IColorPicker _colorPicker;
@@ -97,7 +94,7 @@ public sealed class BroadcastStyleViewModel
     public bool OpensBoxPanel => Current.Box != BroadcastBox.Auto;
 
     /// <summary>The title that opens and closes the extra settings of the box.</summary>
-    public static string BoxToggleText(bool open) => (open ? "▾" : "▸") + "  Configuración extra del recuadro";
+    public static string BoxToggleText(bool open) => (open ? "▾" : "▸") + Textos.Transmision_Estilos_ConfigExtra;
 
     /// <summary>What the controls show besides the style itself: readouts and which rows are seen.</summary>
     public BroadcastStyleReadout Readout()
@@ -123,7 +120,7 @@ public sealed class BroadcastStyleViewModel
             ControlsEnabled = !s.FollowProjector,
             ShowsBackgroundColor = s.Background == BroadcastBackground.Color,
             ShowsBackgroundFile = s.Background == BroadcastBackground.File,
-            BackgroundFileName = string.IsNullOrEmpty(s.BackgroundFile) ? "Ninguno" : Path.GetFileName(s.BackgroundFile),
+            BackgroundFileName = string.IsNullOrEmpty(s.BackgroundFile) ? Textos.Transmision_Estilos_NingunArchivo : Path.GetFileName(s.BackgroundFile),
         };
     }
 
@@ -326,11 +323,11 @@ public sealed class BroadcastStyleViewModel
     /// <summary>The text the preview shows on the open layer, with its label.</summary>
     public (string Main, string Label) Sample() => Channel switch
     {
-        OutputChannel.Songs => ("Santo, santo, santo, Señor omnipotente", "CORO"),
+        OutputChannel.Songs => ("Santo, santo, santo, Señor omnipotente", "CORO"), // no se traduce
         OutputChannel.Sermons => ("La gracia que nos alcanza\nNo depende de lo que hacemos, sino de lo que Él hizo.", "PUNTO 1"), // no se traduce
-        OutputChannel.Announcements => ("Reunión de jóvenes · Sábado 19 h", string.Empty),
-        _ => ("Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
-            "JUAN 3:16 · RV1909"),
+        OutputChannel.Announcements => ("Reunión de jóvenes · Sábado 19 h", string.Empty), // no se traduce
+        _ => ("Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.", // no se traduce
+            "JUAN 3:16 · RV1909"), // no se traduce
     };
 
     /// <summary>The text that follows the sample, to show the change (sample words, like the ones above: they are not translated).</summary>

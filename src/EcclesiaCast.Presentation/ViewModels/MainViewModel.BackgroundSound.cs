@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -38,7 +39,7 @@ public sealed partial class MainViewModel
 
         if (background.Id <= 0)
         {
-            StatusText = "Este video es un logo: su sonido se cambia en el administrador de logos.";
+            StatusText = Textos.Audio_FondoEsLogo;
             return;
         }
 
@@ -60,18 +61,18 @@ public sealed partial class MainViewModel
             {
                 var tab = original.Category!;
                 SaveMediaTabRule(tab, TabRule(tab) with { Muted = false });
-                tabNote = $" También se le quitó el silencio a la pestaña «{tab}».";
+                tabNote = string.Format(Textos.Audio_TambienPestana, tab);
             }
 
             _presentation.RefreshBackground(Resolved(original).Clone(), ResolveFill(original));
-            StatusText = $"«{original.Name}» suena (queda así en sus Propiedades).{tabNote}";
+            StatusText = string.Format(Textos.Audio_FondoSuena, original.Name, tabNote);
         }
         else
         {
             original.Muted = true;
             _media.Update(original);
             _presentation.RefreshBackground(Resolved(original).Clone(), ResolveFill(original));
-            StatusText = $"«{original.Name}» sin sonido (queda así en sus Propiedades).";
+            StatusText = string.Format(Textos.Audio_FondoMudo, original.Name);
         }
 
         UpdateBackgroundSoundFlags();

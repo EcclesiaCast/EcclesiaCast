@@ -7,6 +7,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En la interfaz nueva ya salen en portugués de Brasil, inglés e italiano los avisos, preguntas y mensajes de
+  abajo de la ventana, además de la página del celular. Faltan los textos escritos en las propias pantallas.
 - La interfaz nueva está traducida entera en lo que ya sale del archivo de textos: portugués de Brasil,
   inglés e italiano tienen los 1455 textos (antes 227). Falta que la revise una persona de cada idioma.
 - En la interfaz nueva, la placa de nombre vuelve a entrar y salir con su movimiento. Y si mostrás otra mientras

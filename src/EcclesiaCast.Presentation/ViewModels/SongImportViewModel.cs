@@ -31,8 +31,8 @@ public sealed partial class SongLibraryRow(
     public bool CanSelect => songCount > 0;
 
     public string Name => single ? title : cloudOnlyCount > 0
-        ? $"{title}  ·  {songCount} canción(es)  ·  ☁ {cloudOnlyCount} sin descargar"
-        : $"{title}  ·  {songCount} canción(es)";
+        ? string.Format(Textos.Canciones_Traer_BibliotecaSinDescargar, title, songCount, cloudOnlyCount)
+        : string.Format(Textos.Canciones_Traer_Biblioteca, title, songCount);
 
     public string Detail => detail;
 
@@ -91,10 +91,10 @@ public sealed partial class SongImportViewModel : ObservableObject
     }
 
     /// <summary>What the system calls the window of a folder.</summary>
-    private string FileBrowser => _system == PlatformSystem.Mac ? "el Finder" : "el Explorador";
+    private string FileBrowser => _system == PlatformSystem.Mac ? Textos.Canciones_Traer_Finder : Textos.Canciones_Traer_Explorador;
 
     /// <summary>The button under the OneDrive warning.</summary>
-    public string OpenFolderText => $"Abrir la carpeta en {FileBrowser}";
+    public string OpenFolderText => string.Format(Textos.Canciones_Importar_AbrirCarpeta, FileBrowser);
 
     /// <summary>The program chosen.</summary>
     public SongImportSource Source { get; private set; } = SongImportSource.ProPresenter;
@@ -118,12 +118,12 @@ public sealed partial class SongImportViewModel : ObservableObject
         SongImportSource.ProPresenter => "ProPresenter",
         SongImportSource.EasyWorship => "EasyWorship",
         SongImportSource.Holyrics => "Holyrics",
-        _ => "PowerPoint",
+        _ => Textos.Canciones_Importar_PowerPoint_Nombre,
     };
 
     /// <summary>The heading above the list.</summary>
     public string ListTitle =>
-        IsFromFiles ? "CANCIONES ENCONTRADAS" : "BIBLIOTECAS ENCONTRADAS";
+        IsFromFiles ? Textos.Canciones_Traer_CancionesEncontradas : Textos.Canciones_Traer_BibliotecasEncontradas;
 
     /// <summary>The PowerPoint choice has its own panel, to open presentations, and no «Elegir carpeta…».</summary>
     public bool IsPowerPoint => Source == SongImportSource.PowerPoint;
@@ -132,7 +132,7 @@ public sealed partial class SongImportViewModel : ObservableObject
     public bool IsFromFiles => IsHolyrics || IsPowerPoint;
 
     [ObservableProperty]
-    private string _headerText = "Buscando…";
+    private string _headerText = Textos.Medios_Pixabay_Buscando;
 
     [ObservableProperty]
     private string _rootText = string.Empty;
@@ -259,7 +259,7 @@ public sealed partial class SongImportViewModel : ObservableObject
                     .Select(song => new SongImportItem(song.Title, null, () => song))
                     .ToList();
                 for (var i = 0; i < bad; i++)
-                    items.Add(new SongImportItem("(canción ilegible)", null, () => throw new InvalidDataException("Fila ilegible de EasyWorship")));
+                    items.Add(new SongImportItem(Textos.Canciones_Traer_Ilegible, null, () => throw new InvalidDataException("Fila ilegible de EasyWorship")));
                 return items;
             }));
     }
@@ -290,28 +290,24 @@ public sealed partial class SongImportViewModel : ObservableObject
         }
         else if (Rows.Count == 0)
         {
-            HeaderText = $"No encontré {SourceName} en esta computadora.";
+            HeaderText = string.Format(Textos.Canciones_Traer_NoEncontre, SourceName);
             RootText = Source == SongImportSource.ProPresenter
-                ? "Si tus canciones están en otra carpeta (un disco externo, una copia de otra máquina), "
-                  + "buscala con «Elegir carpeta…». Sirve tanto la carpeta ProPresenter entera como una "
-                  + "biblioteca suelta llena de archivos .pro."
-                : "Si tus canciones están en otra carpeta (una copia, otra computadora), buscala con "
-                  + "«Elegir carpeta…»: la que tiene los archivos Songs.db y SongWords.db "
-                  + "(en EasyWorship es «Databases\\Data»).";
+                ? Textos.Canciones_Traer_OtraCarpetaPro
+                : Textos.Canciones_Traer_OtraCarpetaEasy;
             CanImport = false;
         }
         else
         {
             HeaderText = total > 0
-                ? $"Encontré {total} canción(es) en {Rows.Count} biblioteca(s) de {SourceName}. ¿Las importo todas?"
-                : $"Encontré {SourceName}, pero sus bibliotecas están vacías.";
+                ? string.Format(Textos.Canciones_Traer_Encontre, total, Rows.Count, SourceName)
+                : string.Format(Textos.Canciones_Traer_Vacias, SourceName);
             RootText = _roots[Source];
             CanImport = total > 0;
         }
 
         BrowseTip = Source == SongImportSource.ProPresenter
-            ? "Si tus canciones están en otro lado (un disco externo, una copia), elegí la carpeta a mano"
-            : "Si tus canciones están en otro lado (una copia, otra computadora), elegí la carpeta que tiene Songs.db y SongWords.db";
+            ? Textos.Canciones_Traer_OtroLadoPro
+            : Textos.Canciones_Traer_OtroLadoEasy;
         ShowCloudWarning();
     }
 
@@ -431,8 +427,8 @@ public sealed partial class SongImportViewModel : ObservableObject
         if (Rows.Count > 0)
         {
             HeaderText = total > 0
-                ? $"Encontré {total} canción(es) en Holyrics. Marcá las que querés importar."
-                : "Ese archivo no tiene canciones.";
+                ? string.Format(Textos.Canciones_Traer_HolyricsEncontre, total)
+                : Textos.Canciones_Traer_HolyricsSinCanciones;
             RootText = _roots[SongImportSource.Holyrics];
             CanImport = total > 0;
             return;
@@ -440,13 +436,9 @@ public sealed partial class SongImportViewModel : ObservableObject
 
         HeaderText = _holyricsError.Length > 0
             ? _holyricsError
-            : "Elegí los archivos que guardaste desde Holyrics.";
+            : Textos.Canciones_Traer_HolyricsElegi;
         RootText =
-            "Holyrics guarda sus canciones cifradas, así que se traen desde un archivo que Holyrics mismo guarda:\n"
-            + "1. En Holyrics, entrá en Canción → Exportar → «Exportación en lote…».\n"
-            + "2. Elegí las canciones (la flecha → las pasa a la derecha), tipo JSON, y tocá Guardar.\n"
-            + "3. Acá abajo tocá «Abrir archivos…» y elegí ese archivo.\n"
-            + "También sirven los .json y .txt de una sola canción (Archivo → Guardar → Canción).";
+            Textos.Canciones_Traer_HolyricsPasos;
         CanImport = false;
     }
 
@@ -456,8 +448,8 @@ public sealed partial class SongImportViewModel : ObservableObject
     /// not there, in Documents.
     /// </summary>
     public OpenFileRequest HolyricsFilesRequest() => new(
-        "Canciones guardadas desde Holyrics",
-        [new FileFilter("Canciones de Holyrics (*.json;*.txt)", ["*.json", "*.txt"])])
+        Textos.Canciones_Traer_HolyricsTitulo,
+        [new FileFilter(Textos.Canciones_Traer_HolyricsFiltro, ["*.json", "*.txt"])])
     {
         InitialDirectory = _system == PlatformSystem.Windows && Directory.Exists(@"C:\Holyrics")
             ? @"C:\Holyrics"
@@ -491,16 +483,16 @@ public sealed partial class SongImportViewModel : ObservableObject
         }
 
         _holyricsError = found.Count == 0
-            ? "No encontré canciones en ese archivo. Tiene que ser un .json o .txt guardado desde Holyrics."
+            ? Textos.Canciones_Traer_HolyricsNada
             : string.Empty;
 
         if (found.Count > 0)
         {
             var detail = paths.Count == 1
-                ? $"Archivo de Holyrics: {Path.GetFileName(paths[0])}"
-                : $"{paths.Count} archivos de Holyrics";
+                ? string.Format(Textos.Canciones_Traer_HolyricsUnArchivo, Path.GetFileName(paths[0]))
+                : string.Format(Textos.Canciones_Traer_HolyricsVarios, paths.Count);
             if (failed.Count > 0)
-                detail += $"  ·  no se pudo leer: {string.Join(", ", failed)}";
+                detail += string.Format(Textos.Canciones_Traer_NoSeLeyo, string.Join(", ", failed));
 
             // One row per song, each with its own tick box, so the operator picks which come over.
             _rows[SongImportSource.Holyrics].Clear();
@@ -522,8 +514,8 @@ public sealed partial class SongImportViewModel : ObservableObject
 
     /// <summary>The text of the dialog that asks for a folder.</summary>
     public string BrowseTitle => Source == SongImportSource.ProPresenter
-        ? "Carpeta de ProPresenter (o una biblioteca suelta)"
-        : "Carpeta de EasyWorship con Songs.db y SongWords.db (Databases\\Data)";
+        ? Textos.Canciones_Traer_CarpetaPro
+        : Textos.Canciones_Traer_CarpetaEasy;
 
     /// <summary>
     /// Warns when the songs are OneDrive placeholders. Without this the import
@@ -542,11 +534,7 @@ public sealed partial class SongImportViewModel : ObservableObject
 
         CloudWarningVisible = true;
         CloudWarningText =
-            $"{cloudOnly} de esas canciones están en OneDrive y todavía no bajaron a esta computadora. "
-            + "Así como están no se pueden leer.\n\n"
-            + $"Abrí la carpeta en {FileBrowser}, hacé clic derecho sobre ella y elegí "
-            + "«Conservar siempre en este dispositivo». Esperá a que termine de bajar "
-            + "(el ícono pasa de nube ☁ a tilde verde ✓) y volvé a intentar.";
+            string.Format(Textos.Canciones_Traer_NubeAlgunas, cloudOnly, FileBrowser);
     }
 
     // ── A folder chosen by hand ──────────────────────────────────
@@ -564,7 +552,7 @@ public sealed partial class SongImportViewModel : ObservableObject
 
         _roots[Source] = folder;
         ShowSource();
-        HeaderText = $"{Total(Source)} canción(es) en {Rows.Count} biblioteca(s). ¿Las importo todas?";
+        HeaderText = string.Format(Textos.Canciones_Traer_ImportarTodas, Total(Source), Rows.Count);
         return true;
     }
 
@@ -577,7 +565,7 @@ public sealed partial class SongImportViewModel : ObservableObject
             var single = ProPresenterLocator.ReadFolder(folder);
             if (single.SongCount == 0)
             {
-                Notice.Show("En esa carpeta no hay archivos .pro de ProPresenter.");
+                Notice.Show(Textos.Canciones_Traer_SinPro);
                 return false;
             }
             libraries = [single];
@@ -597,7 +585,7 @@ public sealed partial class SongImportViewModel : ObservableObject
     {
         if (EasyWorshipDatabase.FindFiles(folder) is null)
         {
-            Notice.Show("En esa carpeta no están los archivos Songs.db y SongWords.db de EasyWorship.");
+            Notice.Show(Textos.Canciones_Traer_SinEasy);
             return false;
         }
 
@@ -633,13 +621,13 @@ public sealed partial class SongImportViewModel : ObservableObject
         if (chosen.Count == 0)
         {
             Notice.Show(IsFromFiles
-                ? "Marcá al menos una canción."
-                : "Marcá al menos una biblioteca.");
+                ? Textos.Canciones_Traer_MarcaCancion
+                : Textos.Canciones_Traer_MarcaBiblioteca);
             return false;
         }
 
         IsImporting = true;
-        ProgressText = $"Leyendo las bibliotecas de {SourceName}…";
+        ProgressText = string.Format(Textos.Canciones_Traer_Leyendo, SourceName);
         ProgressIndeterminate = true;
 
         await repaint();
@@ -673,7 +661,7 @@ public sealed partial class SongImportViewModel : ObservableObject
         {
             var item = items[i];
             ProgressValue = i + 1;
-            ProgressText = $"Importando {i + 1} de {items.Count}: {item.Label}";
+            ProgressText = string.Format(Textos.Canciones_Traer_Importando, i + 1, items.Count, item.Label);
 
             // Let the window repaint between songs.
             await repaint();
@@ -712,15 +700,15 @@ public sealed partial class SongImportViewModel : ObservableObject
 
         Imported = imported + replaced;
 
-        var parts = new List<string> { $"{imported} canciones importadas de {SourceName}" };
+        var parts = new List<string> { string.Format(Textos.Canciones_Traer_Importadas, imported, SourceName) };
         if (replaced > 0)
-            parts.Add($"{replaced} reemplazadas");
+            parts.Add(string.Format(Textos.Canciones_Importar_Reemplazadas, replaced));
         if (discarded > 0)
-            parts.Add($"{discarded} descartadas por repetidas");
+            parts.Add(string.Format(Textos.Canciones_Importar_Descartadas, discarded));
         if (skipped > 0)
-            parts.Add($"{skipped} omitidas (vacías)");
+            parts.Add(string.Format(Textos.Canciones_Importar_Omitidas, skipped));
         if (failed > 0)
-            parts.Add($"{failed} con error (ver el log)");
+            parts.Add(string.Format(Textos.Canciones_Traer_ConError, failed));
         Summary = string.Join(" · ", parts) + ".";
 
         Log.Information(
@@ -732,14 +720,12 @@ public sealed partial class SongImportViewModel : ObservableObject
         if (imported + replaced == 0)
         {
             var reason = cloudOnly > 0
-                ? $"Las {cloudOnly} canciones están en OneDrive y todavía no bajaron a esta computadora.\n\n"
-                  + $"Abrí la carpeta en {FileBrowser}, clic derecho sobre ella → «Conservar siempre en "
-                  + "este dispositivo», esperá a que termine de bajar y volvé a intentar."
+                ? string.Format(Textos.Canciones_Traer_NubeTodas, cloudOnly, FileBrowser)
                 : discarded > 0 && discarded + skipped == items.Count
-                    ? "Todas ya estaban en tu biblioteca y las descartaste."
-                    : "No se pudo leer ninguna. El detalle está en el registro de la aplicación.";
+                    ? Textos.Canciones_Traer_TodasRepetidas
+                    : Textos.Canciones_Traer_NingunaLegible;
 
-            Notice.Show(reason, "No se importó ninguna canción", NoticeKind.Warning);
+            Notice.Show(reason, Textos.Canciones_Traer_NingunaImportada, NoticeKind.Warning);
         }
 
         _finished = true;
