@@ -7003,4 +7003,160 @@ Questo non si può annullare.</value>
   <data name="YouTube.Descarga.Listo" xml:space="preserve">
     <value>Fatto.</value>
   </data>
+  <data name="PaqueteBiblias.ExportarAyuda" xml:space="preserve">
+    <value>Spunta le versioni che vuoi salvare in un unico file (.ecbiblias) per portarle su un altro computer.</value>
+  </data>
+  <data name="PaqueteBiblias.ExportarAviso" xml:space="preserve">
+    <value>Usalo solo sui tuoi computer: le versioni protette da diritto d'autore (RVR1960, NVI, NTV…) non si possono distribuire ad altri.</value>
+  </data>
+  <data name="PaqueteBiblias.BotonGuardar" xml:space="preserve">
+    <value>Salva…</value>
+  </data>
+  <data name="PaqueteBiblias.Versiculos" xml:space="preserve">
+    <value>{0:N0} versetti</value>
+  </data>
+  <data name="PaqueteBiblias.ImportarAyuda" xml:space="preserve">
+    <value>Il pacchetto «{0}» contiene queste versioni. Spunta quelle che vuoi importare.</value>
+  </data>
+  <data name="PaqueteBiblias.BotonImportar" xml:space="preserve">
+    <value>Importa</value>
+  </data>
+  <data name="PaqueteBiblias.YaEsta" xml:space="preserve">
+    <value>già nella libreria</value>
+  </data>
+  <data name="PaqueteBiblias.SeAgrega" xml:space="preserve">
+    <value>verrà aggiunta</value>
+  </data>
+  <data name="BajarBiblias.Ayuda" xml:space="preserve">
+    <value>Spunta quelle che vuoi scaricare su questo computer. Si scarica solo quello che spunti.</value>
+  </data>
+  <data name="BajarBiblias.Boton" xml:space="preserve">
+    <value>Scarica</value>
+  </data>
+  <data name="Documentos.MacSinPdf" xml:space="preserve">
+    <value>La versione per Mac non può ancora importare PDF né presentazioni. Nel frattempo, salva ogni pagina come immagine (PowerPoint, Keynote e Anteprima lo fanno da File → Esporta) e aggiungi quelle immagini.</value>
+  </data>
+  <data name="Documentos.MacPowerPoint" xml:space="preserve">
+    <value>Su Mac, una presentazione PowerPoint va convertita in PDF: aprila in PowerPoint o Keynote, File → Esporta → PDF, e carica quel file.</value>
+  </data>
+  <data name="Documentos.NoSeLeyo" xml:space="preserve">
+    <value>Impossibile leggere il documento: {0}</value>
+  </data>
+  <data name="Documentos.NoEsPagina" xml:space="preserve">
+    <value>Questa immagine non è una pagina importata da un documento.</value>
+  </data>
+  <data name="Documentos.FaltaOriginal" xml:space="preserve">
+    <value>Serve il documento originale per ridisegnare le pagine.</value>
+  </data>
+  <data name="Documentos.OtraCantidad" xml:space="preserve">
+    <value>Quel documento ha {0} pagine e nella libreria ce ne sono {1}: non sembra lo stesso. Scegli l'originale di queste pagine.</value>
+  </data>
+  <data name="Documentos.FaltaPowerPoint" xml:space="preserve">
+    <value>Per importare una presentazione PowerPoint serve PowerPoint installato su questo computer. Se non ce l'hai, aprila dove c'è e salvala come PDF: il PDF si importa senza problemi.</value>
+  </data>
+  <data name="Medios.CopiaLiviana.Preparando" xml:space="preserve">
+    <value>Preparo una copia leggera di «{0}»…</value>
+  </data>
+  <data name="Medios.CopiaLiviana.Lista" xml:space="preserve">
+    <value>Copia leggera pronta: «{0}». Verrà usata la prossima volta che lo proietti.</value>
+  </data>
+  <data name="Medios.CopiaLiviana.Fallo" xml:space="preserve">
+    <value>Impossibile preparare la copia leggera di «{0}»; si continua a usare l'originale.</value>
+  </data>
+  <data name="Avisos.Entendido" xml:space="preserve">
+    <value>Ho capito</value>
+  </data>
+  <data name="Canciones.Repetida.GuardarCopia" xml:space="preserve">
+    <value>Salva come «{0}» (restano entrambe)</value>
+  </data>
+  <data name="Canciones.Repetida.Reemplazar" xml:space="preserve">
+    <value>Sostituisci quella che c'è già (il suo testo va perso)</value>
+  </data>
+  <data name="Canciones.Repetida.Descartar" xml:space="preserve">
+    <value>Scarta quella nuova</value>
+  </data>
+  <data name="Canciones.Repetida.Pregunta" xml:space="preserve">
+    <value>Nella libreria c'è già un canto chiamato «{0}». Cosa faccio con quello nuovo?</value>
+  </data>
+  <data name="Canciones.Repetida.PreguntaConAutor" xml:space="preserve">
+    <value>Nella libreria c'è già un canto chiamato «{0}» di {1}. Cosa faccio con quello nuovo?</value>
+  </data>
+  <data name="Canciones.Repetida.Titulo" xml:space="preserve">
+    <value>Canto ripetuto</value>
+  </data>
+  <data name="Canciones.Repetida.ConLasDemas" xml:space="preserve">
+    <value>Fai lo stesso con gli altri</value>
+  </data>
+  <data name="Herramientas.BajandoDescargador" xml:space="preserve">
+    <value>Scarico il programma per i video</value>
+  </data>
+  <data name="Herramientas.BajandoComponente" xml:space="preserve">
+    <value>Scarico un componente di YouTube</value>
+  </data>
+  <data name="Herramientas.PreparandoComponente" xml:space="preserve">
+    <value>Preparo il componente di YouTube…</value>
+  </data>
+  <data name="Herramientas.NoPudeBajar" xml:space="preserve">
+    <value>Non sono riuscito a scaricare il programma che scarica i video.</value>
+  </data>
+  <data name="Herramientas.RevisaInternet" xml:space="preserve">
+    <value>{0} Controlla che il computer sia connesso a internet e riprova.</value>
+  </data>
+  <data name="Escenario.Recuadro.CuentaRegresiva" xml:space="preserve">
+    <value>⏱  CONTO ALLA ROVESCIA</value>
+  </data>
+  <data name="Escenario.Recuadro.PantallaNegra" xml:space="preserve">
+    <value>⏸  SCHERMO NERO</value>
+  </data>
+  <data name="Escenario.Recuadro.Logo" xml:space="preserve">
+    <value>🖼  LOGO</value>
+  </data>
+  <data name="Escenario.Recuadro.SinTexto" xml:space="preserve">
+    <value>👁  NESSUN TESTO SULLO SCHERMO</value>
+  </data>
+  <data name="Escenario.Muestra.Coro" xml:space="preserve">
+    <value>Ritornello</value>
+  </data>
+  <data name="Escenario.Muestra.Notas" xml:space="preserve">
+    <value>I punti del messaggio:
+1. La grazia
+2. La fede
+3. La risposta</value>
+  </data>
+  <data name="Escenario.Muestra.Aviso" xml:space="preserve">
+    <value>Avviso in basso</value>
+  </data>
+  <data name="Escenario.Muestra.TextoFijo" xml:space="preserve">
+    <value>Testo fisso</value>
+  </data>
+  <data name="Biblia.Historial.Largo" xml:space="preserve">
+    <value>🕘 Cronologia</value>
+  </data>
+  <data name="Biblia.Historial.Corto" xml:space="preserve">
+    <value>🕘 Cron.</value>
+  </data>
+  <data name="Principal.Medios.Plegado" xml:space="preserve">
+    <value>▸  MEDIA</value>
+  </data>
+  <data name="Principal.Medios.Abierto" xml:space="preserve">
+    <value>▾  MEDIA</value>
+  </data>
+  <data name="Principal.Audios.Plegado" xml:space="preserve">
+    <value>▸  AUDIO</value>
+  </data>
+  <data name="Principal.Audios.Abierto" xml:space="preserve">
+    <value>▾  AUDIO</value>
+  </data>
+  <data name="Principal.Playlist.Plegado" xml:space="preserve">
+    <value>▸  SCALETTA</value>
+  </data>
+  <data name="Principal.Playlist.Abierto" xml:space="preserve">
+    <value>▾  SCALETTA</value>
+  </data>
+  <data name="Biblioteca.Titulo.Sermones" xml:space="preserve">
+    <value>SERMONI</value>
+  </data>
+  <data name="Biblioteca.Titulo.Canciones" xml:space="preserve">
+    <value>CANTI</value>
+  </data>
 </root>

@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.Services;
@@ -394,11 +395,11 @@ public static class LightVideoCache
             if (IsHeld(original) || IsSettled(copy))
                 return;
 
-            StatusChanged?.Invoke($"Preparando copia liviana de «{name}»…");
+            StatusChanged?.Invoke(string.Format(Textos.Medios_CopiaLiviana_Preparando, name));
             if (await BuildCopyAsync(original, copy, info!, plan, total, progress: null, EncodePriority.Idle, CancellationToken.None))
-                StatusChanged?.Invoke($"Copia liviana lista: «{name}». Se usa desde la próxima vez que lo proyectes.");
+                StatusChanged?.Invoke(string.Format(Textos.Medios_CopiaLiviana_Lista, name));
             else
-                StatusChanged?.Invoke($"No se pudo preparar la copia liviana de «{name}»; se sigue usando el original.");
+                StatusChanged?.Invoke(string.Format(Textos.Medios_CopiaLiviana_Fallo, name));
         }
         finally
         {

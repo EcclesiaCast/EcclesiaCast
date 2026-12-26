@@ -8626,4 +8626,211 @@ Esto no se puede deshacer.</value>
     <value>Listo.</value>
     <comment>Descarga de un video de YouTube.</comment>
   </data>
+  <data name="PaqueteBiblias.ExportarAyuda" xml:space="preserve">
+    <value>Marcá las versiones que querés guardar en un solo archivo (.ecbiblias) para llevarlas a otra computadora.</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="PaqueteBiblias.ExportarAviso" xml:space="preserve">
+    <value>Usalo sólo en tus propias computadoras: las versiones con derechos de autor (RVR1960, NVI, NTV…) no se pueden repartir a otras personas.</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="PaqueteBiblias.BotonGuardar" xml:space="preserve">
+    <value>Guardar…</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="PaqueteBiblias.Versiculos" xml:space="preserve">
+    <value>{0:N0} versículos</value>
+    <comment>Lista de Biblias para exportar, importar o bajar. {0}: v.VerseCount.</comment>
+  </data>
+  <data name="PaqueteBiblias.ImportarAyuda" xml:space="preserve">
+    <value>El paquete «{0}» trae estas versiones. Marcá las que querés traer.</value>
+    <comment>Lista de Biblias para exportar, importar o bajar. {0}: packageFileName.</comment>
+  </data>
+  <data name="PaqueteBiblias.BotonImportar" xml:space="preserve">
+    <value>Importar</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="PaqueteBiblias.YaEsta" xml:space="preserve">
+    <value>ya está en la biblioteca</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="PaqueteBiblias.SeAgrega" xml:space="preserve">
+    <value>se va a agregar</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="BajarBiblias.Ayuda" xml:space="preserve">
+    <value>Marcá las que querés bajar a esta computadora. Se baja sólo lo que marques.</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="BajarBiblias.Boton" xml:space="preserve">
+    <value>Descargar</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="Documentos.MacSinPdf" xml:space="preserve">
+    <value>En la versión de Mac todavía no se pueden traer PDF ni presentaciones. Mientras tanto, guardá cada página como imagen (PowerPoint, Keynote y Vista Previa lo hacen desde Archivo → Exportar) y sumá esas imágenes.</value>
+    <comment>Traer un PDF o un PowerPoint como imágenes.</comment>
+  </data>
+  <data name="Documentos.MacPowerPoint" xml:space="preserve">
+    <value>En la Mac, una presentación de PowerPoint hay que pasarla a PDF: abrila en PowerPoint o Keynote, Archivo → Exportar → PDF, y cargá ese archivo.</value>
+    <comment>Traer un PDF o un PowerPoint como imágenes.</comment>
+  </data>
+  <data name="Documentos.NoSeLeyo" xml:space="preserve">
+    <value>No se pudo leer el documento: {0}</value>
+    <comment>Traer un PDF o un PowerPoint como imágenes. {0}: ex.Message.</comment>
+  </data>
+  <data name="Documentos.NoEsPagina" xml:space="preserve">
+    <value>Esta imagen no es una página importada de un documento.</value>
+    <comment>Traer un PDF o un PowerPoint como imágenes.</comment>
+  </data>
+  <data name="Documentos.FaltaOriginal" xml:space="preserve">
+    <value>Falta el documento original para dibujar las páginas de nuevo.</value>
+    <comment>Traer un PDF o un PowerPoint como imágenes.</comment>
+  </data>
+  <data name="Documentos.OtraCantidad" xml:space="preserve">
+    <value>Ese documento tiene {0} páginas y en la biblioteca hay {1}: no parece ser el mismo. Elegí el original de estas páginas.</value>
+    <comment>Traer un PDF o un PowerPoint como imágenes. {0}: document.PageCount. {1}: existing.Count.</comment>
+  </data>
+  <data name="Documentos.FaltaPowerPoint" xml:space="preserve">
+    <value>Para traer una presentación de PowerPoint hace falta tener PowerPoint instalado en esta computadora. Si no lo tenés, abrila donde sí esté y guardala como PDF: el PDF entra sin problema.</value>
+    <comment>Traer un PDF o un PowerPoint como imágenes.</comment>
+  </data>
+  <data name="Medios.CopiaLiviana.Preparando" xml:space="preserve">
+    <value>Preparando copia liviana de «{0}»…</value>
+    <comment>Aviso mientras se prepara la copia liviana de un video. {0}: name.</comment>
+  </data>
+  <data name="Medios.CopiaLiviana.Lista" xml:space="preserve">
+    <value>Copia liviana lista: «{0}». Se usa desde la próxima vez que lo proyectes.</value>
+    <comment>Aviso mientras se prepara la copia liviana de un video. {0}: name.</comment>
+  </data>
+  <data name="Medios.CopiaLiviana.Fallo" xml:space="preserve">
+    <value>No se pudo preparar la copia liviana de «{0}»; se sigue usando el original.</value>
+    <comment>Aviso mientras se prepara la copia liviana de un video. {0}: name.</comment>
+  </data>
+  <data name="Avisos.Entendido" xml:space="preserve">
+    <value>Entendido</value>
+    <comment>Botón de los avisos.</comment>
+  </data>
+  <data name="Canciones.Repetida.GuardarCopia" xml:space="preserve">
+    <value>Guardar como «{0}» (las dos quedan)</value>
+    <comment>Canción repetida al importar. {0}: copyTitle.</comment>
+  </data>
+  <data name="Canciones.Repetida.Reemplazar" xml:space="preserve">
+    <value>Reemplazar la que ya está (se pierde su letra)</value>
+    <comment>Canción repetida al importar.</comment>
+  </data>
+  <data name="Canciones.Repetida.Descartar" xml:space="preserve">
+    <value>Descartar la nueva</value>
+    <comment>Canción repetida al importar.</comment>
+  </data>
+  <data name="Canciones.Repetida.Pregunta" xml:space="preserve">
+    <value>Ya hay una canción llamada «{0}» en la biblioteca. ¿Qué hago con la nueva?</value>
+    <comment>Canción repetida al importar.</comment>
+  </data>
+  <data name="Canciones.Repetida.PreguntaConAutor" xml:space="preserve">
+    <value>Ya hay una canción llamada «{0}» de {1} en la biblioteca. ¿Qué hago con la nueva?</value>
+    <comment>Canción repetida al importar.</comment>
+  </data>
+  <data name="Canciones.Repetida.Titulo" xml:space="preserve">
+    <value>Canción repetida</value>
+    <comment>Canción repetida al importar.</comment>
+  </data>
+  <data name="Canciones.Repetida.ConLasDemas" xml:space="preserve">
+    <value>Hacer lo mismo con las demás</value>
+    <comment>Canción repetida al importar.</comment>
+  </data>
+  <data name="Herramientas.BajandoDescargador" xml:space="preserve">
+    <value>Bajando el descargador de videos</value>
+    <comment>Descarga de los programas que bajan videos.</comment>
+  </data>
+  <data name="Herramientas.BajandoComponente" xml:space="preserve">
+    <value>Bajando un componente de YouTube</value>
+    <comment>Descarga de los programas que bajan videos.</comment>
+  </data>
+  <data name="Herramientas.PreparandoComponente" xml:space="preserve">
+    <value>Preparando el componente de YouTube…</value>
+    <comment>Descarga de los programas que bajan videos.</comment>
+  </data>
+  <data name="Herramientas.NoPudeBajar" xml:space="preserve">
+    <value>No pude bajar el programa que descarga los videos.</value>
+    <comment>Descarga de los programas que bajan videos.</comment>
+  </data>
+  <data name="Herramientas.RevisaInternet" xml:space="preserve">
+    <value>{0} Revisá que la computadora tenga internet y probá de nuevo.</value>
+    <comment>Descarga de los programas que bajan videos.</comment>
+  </data>
+  <data name="Escenario.Recuadro.CuentaRegresiva" xml:space="preserve">
+    <value>⏱  CUENTA REGRESIVA</value>
+    <comment>Recuadros de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Recuadro.PantallaNegra" xml:space="preserve">
+    <value>⏸  PANTALLA EN NEGRO</value>
+    <comment>Recuadros de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Recuadro.Logo" xml:space="preserve">
+    <value>🖼  LOGO</value>
+    <comment>Recuadros de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Recuadro.SinTexto" xml:space="preserve">
+    <value>👁  SIN TEXTO EN PANTALLA</value>
+    <comment>Recuadros de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Muestra.Coro" xml:space="preserve">
+    <value>Coro</value>
+    <comment>Recuadros de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Muestra.Notas" xml:space="preserve">
+    <value>Los puntos del mensaje:
+1. La gracia
+2. La fe
+3. La respuesta</value>
+    <comment>Recuadros de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Muestra.Aviso" xml:space="preserve">
+    <value>Aviso al pie</value>
+    <comment>Recuadros de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Muestra.TextoFijo" xml:space="preserve">
+    <value>Texto fijo</value>
+    <comment>Recuadros de la pantalla de escenario.</comment>
+  </data>
+  <data name="Biblia.Historial.Largo" xml:space="preserve">
+    <value>🕘 Historial</value>
+    <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
+  </data>
+  <data name="Biblia.Historial.Corto" xml:space="preserve">
+    <value>🕘 Hist.</value>
+    <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
+  </data>
+  <data name="Principal.Medios.Plegado" xml:space="preserve">
+    <value>▸  MEDIOS</value>
+    <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
+  </data>
+  <data name="Principal.Medios.Abierto" xml:space="preserve">
+    <value>▾  MEDIOS</value>
+    <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
+  </data>
+  <data name="Principal.Audios.Plegado" xml:space="preserve">
+    <value>▸  AUDIOS</value>
+    <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
+  </data>
+  <data name="Principal.Audios.Abierto" xml:space="preserve">
+    <value>▾  AUDIOS</value>
+    <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
+  </data>
+  <data name="Principal.Playlist.Plegado" xml:space="preserve">
+    <value>▸  PLAYLIST</value>
+    <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
+  </data>
+  <data name="Principal.Playlist.Abierto" xml:space="preserve">
+    <value>▾  PLAYLIST</value>
+    <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
+  </data>
+  <data name="Biblioteca.Titulo.Sermones" xml:space="preserve">
+    <value>SERMONES</value>
+    <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
+  </data>
+  <data name="Biblioteca.Titulo.Canciones" xml:space="preserve">
+    <value>CANCIONES</value>
+    <comment>Ventana principal: títulos que se pliegan y botón del historial.</comment>
+  </data>
 </root>

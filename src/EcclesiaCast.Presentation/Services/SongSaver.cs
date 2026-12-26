@@ -1,5 +1,6 @@
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Songs;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.Services;
@@ -83,16 +84,17 @@ public sealed class SongSaver(ISongRepository songs, ITextPrompt prompt)
         {
             string[] options =
             [
-                $"Guardar como «{copyTitle}» (las dos quedan)",
-                "Reemplazar la que ya está (se pierde su letra)",
-                "Descartar la nueva",
+                string.Format(Textos.Canciones_Repetida_GuardarCopia, copyTitle),
+                Textos.Canciones_Repetida_Reemplazar,
+                Textos.Canciones_Repetida_Descartar,
             ];
-            var by = string.IsNullOrWhiteSpace(artist) ? "" : $" de {artist}";
-            var message = $"Ya hay una canción llamada «{title}»{by} en la biblioteca. ¿Qué hago con la nueva?";
+            var message = string.IsNullOrWhiteSpace(artist)
+                ? string.Format(Textos.Canciones_Repetida_Pregunta, title)
+                : string.Format(Textos.Canciones_Repetida_PreguntaConAutor, title, artist);
 
             var (index, repeat) = _several
-                ? _prompt.ChooseAndRemember("Canción repetida", message, options, "Hacer lo mismo con las demás")
-                : (_prompt.Choose("Canción repetida", message, options), false);
+                ? _prompt.ChooseAndRemember(Textos.Canciones_Repetida_Titulo, message, options, Textos.Canciones_Repetida_ConLasDemas)
+                : (_prompt.Choose(Textos.Canciones_Repetida_Titulo, message, options), false);
 
             var chosen = index < 0 ? 2 : index;
             if (repeat && index >= 0)

@@ -63,7 +63,7 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
         var target = Path.Combine(folder, Tools.YtDlpFile);
         Directory.CreateDirectory(folder);
         var partial = target + ".part";
-        await DownloadAsync(YtDlpUrl, partial, "Bajando el descargador de videos", progress, cancellation);
+        await DownloadAsync(YtDlpUrl, partial, Textos.Herramientas_BajandoDescargador, progress, cancellation);
         MakeRunnable(partial);
         File.Move(partial, target, overwrite: true);
         Log.Information("yt-dlp instalado en {Path}", target);
@@ -77,8 +77,8 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
         var zip = Path.Combine(folder, "deno.zip.part");
         try
         {
-            await DownloadAsync(DenoUrl, zip, "Bajando un componente de YouTube", progress, cancellation);
-            progress.Report((-1, "Preparando el componente de YouTube…"));
+            await DownloadAsync(DenoUrl, zip, Textos.Herramientas_BajandoComponente, progress, cancellation);
+            progress.Report((-1, Textos.Herramientas_PreparandoComponente));
 
             using var archive = ZipFile.OpenRead(zip);
             var entry = archive.GetEntry(Tools.DenoFile)
@@ -210,7 +210,7 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
         string label,
         IProgress<(double Percent, string Message)> progress,
         CancellationToken cancellation,
-        string failure = "No pude bajar el programa que descarga los videos.")
+        string? failure = null)
     {
         try
         {
@@ -257,7 +257,7 @@ public sealed class ToolInstaller(string folder, HelperTools? tools)
             Log.Warning(ex, "No se pudo bajar {Url}", url);
             try { File.Delete(destination); } catch (IOException) { /* ya se limpiará */ }
             throw new ToolDownloadException(
-                failure + " Revisá que la computadora tenga internet y probá de nuevo.", ex);
+                string.Format(Textos.Herramientas_RevisaInternet, failure ?? Textos.Herramientas_NoPudeBajar), ex);
         }
     }
 }

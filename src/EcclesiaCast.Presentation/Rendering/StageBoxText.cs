@@ -3,6 +3,7 @@ using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Core.Timing;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Presentation.Rendering;
@@ -57,7 +58,7 @@ public static class StageBoxText
                 case StageBoxKind.LiveText:
                     return countdown.Format(now);
                 case StageBoxKind.LiveName:
-                    return "⏱  CUENTA REGRESIVA";
+                    return Textos.Escenario_Recuadro_CuentaRegresiva;
                 case StageBoxKind.NextSlide:
                     return countdown.HasFinished(now) || string.IsNullOrWhiteSpace(countdown.Heading)
                         ? "—"
@@ -73,9 +74,9 @@ public static class StageBoxText
             StageBoxKind.NextSlide => vm.NextSlide is { } next ? Transform(next.MainText, next.Theme) : "—",
             StageBoxKind.LiveName => vm.State switch
             {
-                OutputState.Black => "⏸  PANTALLA EN NEGRO",
-                OutputState.Logo => "🖼  LOGO",
-                OutputState.Clear => vm.Slide is null ? "—" : "👁  SIN TEXTO EN PANTALLA",
+                OutputState.Black => Textos.Escenario_Recuadro_PantallaNegra,
+                OutputState.Logo => Textos.Escenario_Recuadro_Logo,
+                OutputState.Clear => vm.Slide is null ? "—" : Textos.Escenario_Recuadro_SinTexto,
                 _ => vm.SlideLabel ?? string.Empty,
             },
             StageBoxKind.Clock => DateTime.Now.ToString("HH:mm", CultureInfo.CurrentCulture),
@@ -94,14 +95,14 @@ public static class StageBoxText
     {
         StageBoxKind.LiveText => "Santo, santo, santo, Señor omnipotente,\nsiempre el labio mío loores te dará.",
         StageBoxKind.NextSlide => "Santo, santo, santo, te adoro reverente",
-        StageBoxKind.LiveName => "Coro",
+        StageBoxKind.LiveName => Textos.Escenario_Muestra_Coro,
         StageBoxKind.Clock => "10:30",
         StageBoxKind.Timer => "12:45",
         StageBoxKind.Countdown => "5:00",
         StageBoxKind.SectionTimer => "25:00",
-        StageBoxKind.Notes => "Los puntos del mensaje:\n1. La gracia\n2. La fe\n3. La respuesta",
-        StageBoxKind.Overlay => "Aviso al pie",
-        StageBoxKind.FixedText => string.IsNullOrEmpty(box.Text) ? "Texto fijo" : box.Text,
+        StageBoxKind.Notes => Textos.Escenario_Muestra_Notas,
+        StageBoxKind.Overlay => Textos.Escenario_Muestra_Aviso,
+        StageBoxKind.FixedText => string.IsNullOrEmpty(box.Text) ? Textos.Escenario_Muestra_TextoFijo : box.Text,
         _ => string.Empty,
     };
 

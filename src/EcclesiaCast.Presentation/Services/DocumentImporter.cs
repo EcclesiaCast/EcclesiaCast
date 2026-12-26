@@ -1,5 +1,6 @@
 using System.IO;
 using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.Services;
@@ -34,15 +35,12 @@ public static class DocumentImporter
     /// Said when nothing on this system draws the pages of a PDF (the Mac,
     /// until it has its own; Windows always has one).
     /// </summary>
-    public const string NoDocumentsHere =
-        "En la versión de Mac todavía no se pueden traer PDF ni presentaciones. Mientras tanto, "
-        + "guardá cada página como imagen (PowerPoint, Keynote y Vista Previa lo hacen desde "
-        + "Archivo → Exportar) y sumá esas imágenes.";
+    public static string NoDocumentsHere =>
+        Textos.Documentos_MacSinPdf;
 
     /// <summary>Said for a deck where nothing converts it (a Mac has no PowerPoint to drive).</summary>
-    public const string DeckAsPdf =
-        "En la Mac, una presentación de PowerPoint hay que pasarla a PDF: abrila en PowerPoint o "
-        + "Keynote, Archivo → Exportar → PDF, y cargá ese archivo.";
+    public static string DeckAsPdf =>
+        Textos.Documentos_MacPowerPoint;
 
     /// <summary>
     /// Why this system cannot bring <paramref name="path"/> in, or null when
@@ -114,7 +112,7 @@ public static class DocumentImporter
             Log.Error(ex, "No se pudo importar el documento {Path}", path);
             // Nothing in the library points at what was half made.
             DeleteFolder(folder);
-            return new DocumentPages([], $"No se pudo leer el documento: {ex.Message}");
+            return new DocumentPages([], string.Format(Textos.Documentos_NoSeLeyo, ex.Message));
         }
     }
 
@@ -144,7 +142,7 @@ public static class DocumentImporter
         {
             var folder = Path.GetDirectoryName(pagePath);
             if (folder is null || !IsRenderedPage(pagePath))
-                return new DocumentPages([], "Esta imagen no es una página importada de un documento.");
+                return new DocumentPages([], Textos.Documentos_NoEsPagina);
 
             // A document picked by hand replaces the kept one only once it has
             // proved to be the same (same number of pages): a wrong pick must
@@ -161,7 +159,7 @@ public static class DocumentImporter
             }
 
             if (!File.Exists(candidate))
-                return new DocumentPages([], "Falta el documento original para dibujar las páginas de nuevo.");
+                return new DocumentPages([], Textos.Documentos_FaltaOriginal);
 
             var existing = Directory.GetFiles(folder, "pagina-*.png").Order(StringComparer.OrdinalIgnoreCase).ToList();
             var document = await LoadAsync(candidate);
@@ -172,8 +170,7 @@ public static class DocumentImporter
                 if (staged is not null)
                     File.Delete(staged);
                 return new DocumentPages([],
-                    $"Ese documento tiene {document.PageCount} páginas y en la biblioteca hay {existing.Count}: "
-                    + "no parece ser el mismo. Elegí el original de estas páginas.");
+                    string.Format(Textos.Documentos_OtraCantidad, document.PageCount, existing.Count));
             }
 
             for (var index = 0; index < existing.Count; index++)
@@ -193,7 +190,7 @@ public static class DocumentImporter
         catch (Exception ex)
         {
             Log.Error(ex, "No se pudo volver a importar {Path}", pagePath);
-            return new DocumentPages([], $"No se pudo leer el documento: {ex.Message}");
+            return new DocumentPages([], string.Format(Textos.Documentos_NoSeLeyo, ex.Message));
         }
     }
 
@@ -225,8 +222,7 @@ public static class DocumentImporter
 
             if (await conversion is not { } converted)
             {
-                return "Para traer una presentación de PowerPoint hace falta tener PowerPoint instalado en esta "
-                    + "computadora. Si no lo tenés, abrila donde sí esté y guardala como PDF: el PDF entra sin problema.";
+                return Textos.Documentos_FaltaPowerPoint;
             }
 
             File.Move(converted, target, overwrite: true);
