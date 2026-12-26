@@ -274,13 +274,4 @@ public sealed class MacUpdateInstaller(
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
     }
-
-    /// <summary>
-    /// Passes the percentage on at once: <see cref="Progress{T}"/> leaves it for
-    /// later, and «Descargando» could come back after «Verificando».
-    /// </summary>
-    private sealed class DownloadProgress(IProgress<UpdateProgress> steps) : IProgress<double>
-    {
-        public void Report(double value) => steps.Report(new UpdateProgress(UpdateStep.Downloading, value));
-    }
 }

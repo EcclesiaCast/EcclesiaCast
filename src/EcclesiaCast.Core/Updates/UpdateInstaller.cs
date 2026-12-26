@@ -61,7 +61,7 @@ public sealed class UpdateInstaller(
     {
         var path = await downloader.DownloadAsync(
             offer.Installer, workFolder,
-            progress is null ? null : new Progress<double>(percent => progress.Report(new UpdateProgress(UpdateStep.Downloading, percent))),
+            progress is null ? null : new DownloadProgress(progress),
             cancellation);
 
         progress?.Report(new UpdateProgress(UpdateStep.Verifying, -1));
