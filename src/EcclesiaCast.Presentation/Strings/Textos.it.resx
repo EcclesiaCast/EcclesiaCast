@@ -7148,10 +7148,10 @@ Questo non si può annullare.</value>
     <value>▾  AUDIO</value>
   </data>
   <data name="Principal.Playlist.Plegado" xml:space="preserve">
-    <value>▸  SCALETTA</value>
+    <value>▸  PLAYLIST</value>
   </data>
   <data name="Principal.Playlist.Abierto" xml:space="preserve">
-    <value>▾  SCALETTA</value>
+    <value>▾  PLAYLIST</value>
   </data>
   <data name="Biblioteca.Titulo.Sermones" xml:space="preserve">
     <value>PREDICHE</value>
@@ -7272,7 +7272,7 @@ Il video si può comunque proiettare via internet: resta nella libreria e si rip
     <value>Diapositive</value>
   </data>
   <data name="Remoto.Pagina.Playlist" xml:space="preserve">
-    <value>Scaletta</value>
+    <value>Playlist</value>
   </data>
   <data name="Remoto.Pagina.CuatroNumeros" xml:space="preserve">
     <value>Sono 4 numeri.</value>
