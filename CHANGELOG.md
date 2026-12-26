@@ -5,14 +5,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
-### Cambiado
-
-- **La ventana «Salida para la transmisión» es más ancha que alta:** dos columnas (la dirección y
-  las capas a la izquierda; la forma, el PIN y los estilos a la derecha), para que entre en
-  pantallas bajas sin cortarse.
-- **Pestaña Placas de nombre: un solo scroll para todo**, del nombre hasta las placas guardadas
-  (antes sólo corría la lista de guardadas).
-
 ### Agregado
 
 - **Diseñar con la forma real de la pantalla.** Si la salida principal no es 16:9 (por ejemplo una
@@ -22,7 +14,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   estás diseñando, con un botón para cambiarla. El lienzo, la vista previa, las miniaturas y la
   galería de diseños usan esa forma. Con una pantalla 16:9 no cambia nada.
 - El título de las ventanas de diseño dice qué canción o qué sermón estás editando.
-
 - **Imágenes y figuras en las diapositivas** (editor de canciones y sermones):
   imágenes PNG sin fondo (o JPG), rectángulos, rectángulos redondeados,
   círculos y líneas, con opacidad, delante o detrás de la letra.
@@ -65,7 +56,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   PC tiene su propio recuadro, con el nombre de la PC y con el número IP, cada una con su botón
   «Copiar», y el aviso del firewall. Las capas y la pantalla completa se copian para esta PC o para
   otra. La ventana pasó a dos columnas.
-
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.
@@ -110,8 +100,47 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   «Horizontal 16:9» o «Vertical 9:16», aparte de las pantallas. En vertical la página de OBS
   (/salida y las demás) arma la letra, las placas, la cuenta regresiva y los medios en un 9:16:
   en OBS la fuente va en 1080×1920. La pestaña TRANSMISIÓN y la Multivista toman esa forma.
+- **Diapositiva de título y diapositiva final en las canciones** (pedido del formulario): en
+  Ajustes → Canciones, dos casillas apagadas de entrada. Una suma al principio de cada canción una
+  diapositiva con el título y el autor; la otra, al final, una vacía donde se ve sólo el fondo. Las
+  pone el programa al abrir la canción y no se guardan en la letra: al apagar la casilla
+  desaparecen de todas. Los sermones no las llevan.
+- **Videos de YouTube en 1080p con un botón.** Si falta ffmpeg, la ventana de la descarga muestra
+  «Activar 1080p»: el programa lo baja solo (unos 110 MB, una única vez) y empieza el video de nuevo en
+  la mejor calidad. También sirve para las copias livianas y los GIF animados. Si no se puede bajar, el
+  video sigue en calidad baja (por lo general 360p).
+  - El archivo lleva la calidad en el nombre, «Título (1080p)»: si ya tenías el video en una calidad
+    menor, el nuevo se baja aparte y el anterior queda como estaba.
+  - La ventana de la descarga muestra el porcentaje, que no se veía.
 
-### Arreglado
+### Cambiado
+
+- **La ventana «Salida para la transmisión» es más ancha que alta:** dos columnas (la dirección y
+  las capas a la izquierda; la forma, el PIN y los estilos a la derecha), para que entre en
+  pantallas bajas sin cortarse.
+- **Pestaña Placas de nombre: un solo scroll para todo**, del nombre hasta las placas guardadas
+  (antes sólo corría la lista de guardadas).
+- **La vista previa de «Propiedades del medio» tiene la forma de la pantalla.** El rectángulo
+  blanco ya no es siempre 16:9: en una LED de 3:2 (o una pantalla ancha) se ve con esa forma, así
+  que las barras, el recorte de «Rellenar» y el estirado se ven como van a salir. En un video,
+  **▶ Reproducir** lo muestra moviéndose ahí mismo, siempre sin sonido y con el recorte elegido.
+- **A− y A+ para el versículo en vivo.** Arriba de los versículos, al lado de «Dividir»: agrandan o
+  achican la letra del versículo proyectado sin tocar el tema de la Biblia, para que un versículo
+  corto no se vea chico. El número del medio dice el tamaño (100 % es el del tema) y un clic en él
+  vuelve al tema. Dura mientras sigas en el mismo capítulo; el primer versículo de otro sale al tamaño
+  del tema. Si el versículo no entra, se achica solo como siempre. Se ve igual en la pantalla, en las
+  vistas previas, en la copia de la pantalla del escenario y en la transmisión (OBS / vMix).
+- **La placa de nombre y el texto rápido, juntos.** Ahora podés poner el nombre de quien predica
+  en una placa y el tema del mensaje con «Texto rápido»: el texto se acomoda arriba de la placa (y
+  se achica si no entra), sin taparse. Proyectar el texto rápido ya no saca la placa, y poner una
+  placa ya no esconde el texto rápido. Se ve igual en la pantalla, en las vistas previas, en la
+  copia de la pantalla del escenario y en OBS. Las canciones y la Biblia siguen igual: la placa las
+  esconde, y proyectarlas la saca.
+- **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
+  siempre de golpe, y parecía que el fundido del tema no andaba aunque en la pantalla de proyección
+  sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.
+
+### Corregido
 
 - La cuenta regresiva sólo corre si está en vivo, en la pantalla o en la transmisión. Con la salida
   apagada (o si la cuenta no sale en ningún lado) queda detenida y sigue desde ahí al prenderla. La
@@ -129,48 +158,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Los avisos con opciones largas (el nombre de un documento, por ejemplo) ya no se cortan.
 - **Cambiar rápido una placa de nombre por otra ya no la deja invisible.** Si mostrabas una placa
   mientras la anterior todavía se estaba yendo, la nueva desaparecía con ella; ahora entra y se ve.
-
-- **Diapositiva de título y diapositiva final en las canciones** (pedido del formulario): en
-  Ajustes → Canciones, dos casillas apagadas de entrada. Una suma al principio de cada canción una
-  diapositiva con el título y el autor; la otra, al final, una vacía donde se ve sólo el fondo. Las
-  pone el programa al abrir la canción y no se guardan en la letra: al apagar la casilla
-  desaparecen de todas. Los sermones no las llevan.
-
-- **Videos de YouTube en 1080p con un botón.** Si falta ffmpeg, la ventana de la descarga muestra
-  «Activar 1080p»: el programa lo baja solo (unos 110 MB, una única vez) y empieza el video de nuevo en
-  la mejor calidad. También sirve para las copias livianas y los GIF animados. Si no se puede bajar, el
-  video sigue en calidad baja (por lo general 360p).
-  - El archivo lleva la calidad en el nombre, «Título (1080p)»: si ya tenías el video en una calidad
-    menor, el nuevo se baja aparte y el anterior queda como estaba.
-  - La ventana de la descarga muestra el porcentaje, que no se veía.
-
-### Cambiado
-
-- **La vista previa de «Propiedades del medio» tiene la forma de la pantalla.** El rectángulo
-  blanco ya no es siempre 16:9: en una LED de 3:2 (o una pantalla ancha) se ve con esa forma, así
-  que las barras, el recorte de «Rellenar» y el estirado se ven como van a salir. En un video,
-  **▶ Reproducir** lo muestra moviéndose ahí mismo, siempre sin sonido y con el recorte elegido.
-- **A− y A+ para el versículo en vivo.** Arriba de los versículos, al lado de «Dividir»: agrandan o
-  achican la letra del versículo proyectado sin tocar el tema de la Biblia, para que un versículo
-  corto no se vea chico. El número del medio dice el tamaño (100 % es el del tema) y un clic en él
-  vuelve al tema. Dura mientras sigas en el mismo capítulo; el primer versículo de otro sale al tamaño
-  del tema. Si el versículo no entra, se achica solo como siempre. Se ve igual en la pantalla, en las
-  vistas previas, en la copia de la pantalla del escenario y en la transmisión (OBS / vMix).
-
-### Cambiado
-
-- **La placa de nombre y el texto rápido, juntos.** Ahora podés poner el nombre de quien predica
-  en una placa y el tema del mensaje con «Texto rápido»: el texto se acomoda arriba de la placa (y
-  se achica si no entra), sin taparse. Proyectar el texto rápido ya no saca la placa, y poner una
-  placa ya no esconde el texto rápido. Se ve igual en la pantalla, en las vistas previas, en la
-  copia de la pantalla del escenario y en OBS. Las canciones y la Biblia siguen igual: la placa las
-  esconde, y proyectarlas la saca.
-- **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
-  siempre de golpe, y parecía que el fundido del tema no andaba aunque en la pantalla de proyección
-  sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.
-
-### Corregido
-
 - **Editar la letra ya no pierde las diapositivas que sólo tienen imagen**, y cada diseño sigue a
   sus palabras aunque agregues, partas, saques o corrijas párrafos, también todo a la vez. Una canción
   que es sólo de imágenes también se puede abrir y guardar. Al unir dos párrafos, si uno solo tenía
@@ -214,7 +201,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **Arrastrar una diapositiva con «Líneas por diapositiva» la dejaba en otro lugar.** Con las
   estrofas partidas en varias tarjetas, el lugar se contaba por tarjetas y no por estrofas, y la
   diapositiva caía corrida. Ahora cae donde marca la raya.
-
 - «Buscar fondos en Pixabay»: un video con un tamaño disparatado ya no puede cerrar el programa al
   pasarle el mouse por encima; se queda la miniatura.
 - **Cambiar la pantalla del escenario con el escenario prendido lo mueve en el momento.** Antes, elegir

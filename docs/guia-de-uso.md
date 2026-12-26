@@ -22,6 +22,34 @@ abre, además, se muestra **Acerca de EcclesiaCast**: tocá **Aceptar** y sigue.
 No vuelve a aparecer, pero lo podés abrir cuando quieras en **Ayuda → Acerca de
 EcclesiaCast**.
 
+### Pantallas LED
+
+La controladora de una pantalla LED suele recibir 1920×1080 y mostrar sólo un
+rectángulo del tamaño de la pantalla (por ejemplo 1152×768). Para que la imagen
+entre justa, en **Ajustes → Pantallas → «Pantalla LED»**:
+
+1. En **Ajustar** elegí la salida o la pantalla del escenario: cada una tiene su
+   área y su forma.
+2. Marcá **La imagen ocupa sólo una parte de esta salida** y escribí el **ancho** y
+   el **alto**, en píxeles. Una LED vertical se escribe igual, con el alto más grande.
+3. En **Dónde va** elegí el lugar (casi siempre **Arriba a la izquierda**). «Desde la
+   izquierda» y «Desde arriba» se calculan solos.
+4. Tocá **Mostrar el patrón de prueba en la pantalla** y ajustá los números, con las
+   flechas **↑** y **↓** (con Shift, de a 10), hasta ver el **borde rojo entero** y el
+   **círculo redondo**. Si falta un lado, la imagen está cortada o corrida para ese lado;
+   si el círculo se ve ovalado, la controladora estira la imagen.
+
+El patrón se va al cerrar Ajustes, y si la salida estaba apagada se apaga con él, salvo
+que mientras tanto hayas proyectado algo. El resto de la salida queda negro.
+
+La letra, la Biblia, las placas, los avisos, las miniaturas, LIVE y PREVIEW toman la
+forma de tu pantalla, y los editores de diseño preguntan si querés trabajar con esa
+forma o en 16:9. Con una pantalla común no cambia nada.
+
+Una LED más ancha que la salida (por ejemplo 2048×768 con una salida de 1920×1080) no
+entra entera: poné en Windows una resolución que la contenga, o escribí un tamaño con la
+misma forma que entre.
+
 ## 2. Cargar canciones
 
 En la pestaña **Canciones**:
@@ -988,8 +1016,12 @@ todos vacíos y andan con la ventana principal adelante.
   video tiene que ser MP4 común, H.264: los videos HEVC de iPhone se ven en el proyector pero
   no en la transmisión, donde la placa sale sin el video). Un **GIF animado** se convierte
   solo en un video corto y se mueve.
-  En **Estilo** elegís cómo se ve: Clásica, Moderna, Noticias, Vidrio, Mínima, Centrada o
-  los que hagas vos. **✏ Diseñar…** abre la ventana «Estilos de placa», con la placa a la
+  En **Estilo** elegís cómo se ve: Clásica, Moderna, Noticias, Vidrio, Mínima, Centrada,
+  uno de los **diseños con dibujo** (Foto y degradé, Bloques, Tarjeta con foto, Evento, Mensaje
+  de hoy, Canción, Redes con QR y Elegante) o los que hagas vos. Según el diseño aparecen
+  **Etiqueta** (una tercera línea chica) y **Enlace QR**; una placa lleva imagen o QR, no los
+  dos. Abajo, la **vista previa** la muestra con la forma de tu pantalla, y **Tamaño** agranda o
+  achica esa placa sola, sin tocar el estilo. **✏ Diseñar…** abre la ventana «Estilos de placa», con la placa a la
   vista mientras cambiás: color, opacidad y esquinas del recuadro;
   **ancho y alto** (0 = que se acomode a las palabras); la franja de color (dónde, color y
   grosor, o el nombre sobre un bloque de ese color); tipografía, tamaños y colores del
@@ -1046,7 +1078,7 @@ y podés hacer los que quieras:
 La flecha **▾** de al lado del botón elige el escenario (se cambia al instante,
 también con la pantalla prendida), abre el **editor**, elige en qué pantalla
 va y **⟲ pone el cronómetro en cero**. No te deja elegir la misma pantalla que
-la salida. El editor también está en **Proyección → Editar los escenarios…**.
+la salida. Si es una pantalla LED, se ajusta aparte (ver «Pantallas LED»). El editor también está en **Proyección → Editar los escenarios…**.
 
 En el editor, cada **recuadro** se mueve arrastrándolo y se agranda con las
 manijas de los bordes; en el panel de la derecha elegís **qué muestra** (letra
@@ -1134,6 +1166,14 @@ dirección que corresponde.
   igual que en el proyector.
 - Si tu programa no maneja transparencia, agregale `&fondo=negro` al final de
   la dirección.
+
+#### Transmitir en vertical
+
+En la misma ventana, **Forma de la transmisión** tiene dos opciones: **Horizontal 16:9**
+(YouTube, Facebook, una pantalla común) y **Vertical 9:16** (Instagram, TikTok). En
+vertical, la fuente de OBS va en **1080×1920**: la letra, las placas, la cuenta regresiva
+y los medios se acomodan a esa forma, y también la pestaña TRANSMISIÓN y la Multivista.
+Es aparte de las pantallas: lo que ve la congregación no cambia.
 
 #### Qué sale en la dirección general
 
