@@ -5228,4 +5228,536 @@ Tocá ⟳ para abrirlo otra vez.</value>
     <value>Cambiar a {0}</value>
     <comment>The button of the strip. {0} is a shape: 16:9, 3:2…</comment>
   </data>
+  <data name="Audio.ElegiUno" xml:space="preserve">
+    <value>Elegí un audio de la lista</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.Agregar" xml:space="preserve">
+    <value>Agregar audios</value>
+    <comment>Pestaña Música (audios). Título del selector de archivos.</comment>
+  </data>
+  <data name="Audio.Filtro" xml:space="preserve">
+    <value>Audios (mp3, wav, m4a, ogg, flac)</value>
+    <comment>Pestaña Música (audios). Tipo de archivo en el selector.</comment>
+  </data>
+  <data name="Audio.NoEntraron" xml:space="preserve">
+    <value> {0} archivo(s) no se agregaron: sólo entran mp3, wav, m4a, ogg y flac.</value>
+    <comment>Pestaña Música (audios). Se suma al final de Audio.Agregados. {0}: notAudio.</comment>
+  </data>
+  <data name="Audio.Repetidos" xml:space="preserve">
+    <value> {0} ya estaba(n) en la lista.</value>
+    <comment>Pestaña Música (audios). Se suma al final de Audio.Agregados. {0}: repeated.</comment>
+  </data>
+  <data name="Audio.Agregados" xml:space="preserve">
+    <value>{0} audio(s) agregado(s) a la lista.{1}</value>
+    <comment>Pestaña Música (audios). {0}: added. {1}: extra.</comment>
+  </data>
+  <data name="Audio.NingunoAgregado" xml:space="preserve">
+    <value>No se agregó ningún audio.{0}</value>
+    <comment>Pestaña Música (audios). {0}: extra.</comment>
+  </data>
+  <data name="Audio.ElegiQuitar" xml:space="preserve">
+    <value>Elegí en la lista el audio que querés quitar.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.Salio" xml:space="preserve">
+    <value>«{0}» salió de la lista.</value>
+    <comment>Pestaña Música (audios). {0}: item.Name.</comment>
+  </data>
+  <data name="Audio.SalioArchivoSigue" xml:space="preserve">
+    <value>«{0}» salió de la lista. El archivo sigue en su lugar.</value>
+    <comment>Pestaña Música (audios). {0}: item.Name.</comment>
+  </data>
+  <data name="Audio.Ordenados" xml:space="preserve">
+    <value>Audios ordenados por nombre.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.SonidoReiniciado" xml:space="preserve">
+    <value>Sonido reiniciado: la música y los videos vuelven a abrir la salida de audio.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.EnBucle" xml:space="preserve">
+    <value>«{0}» suena en bucle. Con 🔁 se vuelve a cambiar.</value>
+    <comment>Pestaña Música (audios). {0}: item.Name.</comment>
+  </data>
+  <data name="Audio.NoSeEncuentra" xml:space="preserve">
+    <value>No se encuentra el archivo.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.LinkCopiado" xml:space="preserve">
+    <value>El link de YouTube quedó copiado.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.LinkNoCopiado" xml:space="preserve">
+    <value>No se pudo copiar el link: el portapapeles está ocupado.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.ReproductorNoArranco" xml:space="preserve">
+    <value>El reproductor de audio no arrancó en esta computadora: no se puede reproducir.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.NoSeEncuentraDe" xml:space="preserve">
+    <value>No se encuentra el archivo de «{0}»: ¿lo movieron o lo borraron?</value>
+    <comment>Pestaña Música (audios). {0}: item.Name.</comment>
+  </data>
+  <data name="Audio.NoSePudo" xml:space="preserve">
+    <value>No se pudo reproducir «{0}».</value>
+    <comment>Pestaña Música (audios). {0}: item.Name.</comment>
+  </data>
+  <data name="Audio.SonandoYouTube" xml:space="preserve">
+    <value>Sonando de YouTube: «{0}».</value>
+    <comment>Pestaña Música (audios). {0}: item.Name.</comment>
+  </data>
+  <data name="Audio.Sonando" xml:space="preserve">
+    <value>Sonando: «{0}».</value>
+    <comment>Pestaña Música (audios). {0}: item.Name.</comment>
+  </data>
+  <data name="Audio.AgregaPara" xml:space="preserve">
+    <value>Agregá audios a la lista con ➕ para reproducirlos.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.EsElUltimo" xml:space="preserve">
+    <value>Es el último audio de la lista.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.TerminoYouTube" xml:space="preserve">
+    <value>Terminó el audio de YouTube.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.TerminoUltimo" xml:space="preserve">
+    <value>Terminó el último audio de la lista.</value>
+    <comment>Pestaña Música (audios).</comment>
+  </data>
+  <data name="Audio.ElAudio" xml:space="preserve">
+    <value>el audio</value>
+    <comment>Pestaña Música (audios). Nombre que se usa cuando no se sabe cuál es.</comment>
+  </data>
+  <data name="Audio.IncompletoYouTube" xml:space="preserve">
+    <value>No se pudo reproducir «{0}»: el audio llegó incompleto de YouTube. Tocá ▶ de nuevo y se vuelve a traer.</value>
+    <comment>Pestaña Música (audios). {0}: name.</comment>
+  </data>
+  <data name="Audio.Danado" xml:space="preserve">
+    <value>No se pudo reproducir «{0}»: el archivo puede estar dañado.</value>
+    <comment>Pestaña Música (audios). {0}: name.</comment>
+  </data>
+  <data name="Audio.FondoEsLogo" xml:space="preserve">
+    <value>Este video es un logo: su sonido se cambia en el administrador de logos.</value>
+    <comment>Aviso al prender o apagar el sonido de un video de fondo.</comment>
+  </data>
+  <data name="Audio.TambienPestana" xml:space="preserve">
+    <value> También se le quitó el silencio a la pestaña «{0}».</value>
+    <comment>Aviso al prender o apagar el sonido de un video de fondo. Se suma a Audio.FondoSuena. {0}: tab.</comment>
+  </data>
+  <data name="Audio.FondoSuena" xml:space="preserve">
+    <value>«{0}» suena (queda así en sus Propiedades).{1}</value>
+    <comment>Aviso al prender o apagar el sonido de un video de fondo. {0}: original.Name. {1}: tabNote.</comment>
+  </data>
+  <data name="Audio.FondoMudo" xml:space="preserve">
+    <value>«{0}» sin sonido (queda así en sus Propiedades).</value>
+    <comment>Aviso al prender o apagar el sonido de un video de fondo. {0}: original.Name.</comment>
+  </data>
+  <data name="Biblia.Estado.Importa" xml:space="preserve">
+    <value>Importá una Biblia con 📥 y marcá su casilla.</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Estado.Seleccionado" xml:space="preserve">
+    <value>Versículo {0} seleccionado — Enter lo proyecta.</value>
+    <comment>Pestaña Biblia. {0}: verse.</comment>
+  </data>
+  <data name="Biblia.Estado.LibroDesconocido" xml:space="preserve">
+    <value>No reconozco el libro «{0}».</value>
+    <comment>Pestaña Biblia. {0}: bookPart.Trim().</comment>
+  </data>
+  <data name="Biblia.Estado.SegiEscribiendo" xml:space="preserve">
+    <value>Seguí escribiendo: «juan 3 16» o «juan 3:16».</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Estado.EscribiCapitulo" xml:space="preserve">
+    <value>{0}: escribí el capítulo («{1} 3») o elegilo abajo.</value>
+    <comment>Pestaña Biblia. {0}: fits[0].Name. {1}: fits[0].Name.</comment>
+  </data>
+  <data name="Biblia.Estado.BuscaEnTodo" xml:space="preserve">
+    <value>Ctrl+K busca en todo.</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Estado.NingunLibro" xml:space="preserve">
+    <value>Ningún libro empieza con «{0}». Para buscar esa palabra en los versículos: ?{1} · {2}</value>
+    <comment>Pestaña Biblia. {0}: query. {1}: query. {2}: Keys(Textos.Biblia_Estado_BuscaEnTodo).</comment>
+  </data>
+  <data name="Biblia.Estado.Libros" xml:space="preserve">
+    <value>{0} libros · Enter abre {1}.</value>
+    <comment>Pestaña Biblia. {0}: fits.Count. {1}: fits[0].Name.</comment>
+  </data>
+  <data name="Biblia.Estado.Ayuda" xml:space="preserve">
+    <value>Libro, capítulo y versículo: «juan 3 16», «sal 23». Con ? adelante busca en el texto (?paz). Ctrl+K busca en todo.</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Estado.TresLetras" xml:space="preserve">
+    <value>Escribí al menos 3 letras después del ? para buscar en el texto.</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Estado.NingunVersiculo" xml:space="preserve">
+    <value>Ningún versículo dice «{0}».</value>
+    <comment>Pestaña Biblia. {0}: words.</comment>
+  </data>
+  <data name="Biblia.Estado.Encontrados" xml:space="preserve">
+    <value>{0} versículo(s) con «{1}». Enter proyecta el primero, doble clic cualquiera.</value>
+    <comment>Pestaña Biblia. {0}: BibleSearchResults.Count. {1}: words.</comment>
+  </data>
+  <data name="Biblia.Estado.SinReferencia" xml:space="preserve">
+    <value>No se encontraron versículos para esa referencia.</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Grilla.Anterior" xml:space="preserve">
+    <value>ANTERIOR</value>
+    <comment>Pestaña Biblia. Tarjeta de navegación al final de la grilla.</comment>
+  </data>
+  <data name="Biblia.Grilla.VolverCapitulo" xml:space="preserve">
+    <value>Volver al capítulo anterior</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Grilla.Siguiente" xml:space="preserve">
+    <value>SIGUIENTE</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Grilla.PasarCapitulo" xml:space="preserve">
+    <value>Pasar al siguiente capítulo</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.LibroNumero" xml:space="preserve">
+    <value>Libro {0}</value>
+    <comment>Pestaña Biblia. Cuando no se sabe el nombre del libro. {0}: number.</comment>
+  </data>
+  <data name="Biblia.Estado.HistorialBorrado" xml:space="preserve">
+    <value>Historial de versículos borrado.</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Importar.HayEjemplo" xml:space="preserve">
+    <value>
+
+En «Biblias → Cómo preparar una Biblia para importar…» hay un ejemplo de cada formato.</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Importar.Titulo" xml:space="preserve">
+    <value>Importar Biblia</value>
+    <comment>Pestaña Biblia. Título del selector de archivos.</comment>
+  </data>
+  <data name="Biblia.Importar.Filtro" xml:space="preserve">
+    <value>Biblias (*.json, *.xml)</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Importar.FiltroXml" xml:space="preserve">
+    <value>XML (Zefania u OpenSong)</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Importar.NoSeLeyo" xml:space="preserve">
+    <value>No se pudo leer el archivo</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Importar.SinVersiculos" xml:space="preserve">
+    <value>El archivo no contiene versículos reconocibles.</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Importar.Importada" xml:space="preserve">
+    <value>"{0}" importada: {1} versículos.</value>
+    <comment>Pestaña Biblia. {0}: saved.Name. {1}: parsed.VerseCount.</comment>
+  </data>
+  <data name="Biblia.Importar.Faltan" xml:space="preserve">
+    <value> Faltan {0} de los 66 libros.</value>
+    <comment>Pestaña Biblia. Se suma a Biblia.Importar.Importada. {0}: parsed.MissingBookNumbers.Count.</comment>
+  </data>
+  <data name="Biblia.Version.Editar" xml:space="preserve">
+    <value>Editar versión</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Version.Abreviatura" xml:space="preserve">
+    <value>Abreviatura (la que sale en la referencia, por ejemplo RVR1960):</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Version.Actualizada" xml:space="preserve">
+    <value>Versión actualizada.</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Version.Eliminar" xml:space="preserve">
+    <value>¿Eliminar la versión "{0}" y sus {1} versículos?</value>
+    <comment>Pestaña Biblia. {0}: target.Name. {1}: target.VerseCount.</comment>
+  </data>
+  <data name="Biblia.Version.Eliminada" xml:space="preserve">
+    <value>Versión eliminada.</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Exportar.Titulo" xml:space="preserve">
+    <value>Exportar Biblia</value>
+    <comment>Pestaña Biblia. Título del cuadro de guardar.</comment>
+  </data>
+  <data name="Biblia.Exportar.Filtro" xml:space="preserve">
+    <value>Biblia (*.json)</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Exportar.NoSeGuardo" xml:space="preserve">
+    <value>No se pudo guardar el archivo</value>
+    <comment>Pestaña Biblia.</comment>
+  </data>
+  <data name="Biblia.Exportar.Exportada" xml:space="preserve">
+    <value>«{0}» exportada. Se vuelve a traer con el botón 📥.</value>
+    <comment>Pestaña Biblia. {0}: target.Name.</comment>
+  </data>
+  <data name="FondoBiblia.SinFondo" xml:space="preserve">
+    <value>🖼 Biblia: sin fondo propio</value>
+    <comment>Fondo propio de la Biblia. Botón de la pestaña Biblia.</comment>
+  </data>
+  <data name="FondoBiblia.Etiqueta" xml:space="preserve">
+    <value>🖼 Biblia: {0}</value>
+    <comment>Fondo propio de la Biblia. {0}: media.Name.</comment>
+  </data>
+  <data name="FondoBiblia.EtiquetaSinIcono" xml:space="preserve">
+    <value>Biblia: {0}</value>
+    <comment>Fondo propio de la Biblia. {0}: media.Name.</comment>
+  </data>
+  <data name="FondoBiblia.Ayuda" xml:space="preserve">
+    <value>Cuando proyectás un versículo después de otra cosa, se pone solo de fondo «{0}». Clic para cambiarlo o quitarlo.</value>
+    <comment>Fondo propio de la Biblia. Ayuda del botón. {0}: media.Name.</comment>
+  </data>
+  <data name="FondoBiblia.AyudaSinFondo" xml:space="preserve">
+    <value>La Biblia no tiene un fondo propio: se queda el que esté puesto. Clic para elegir uno de la biblioteca o usar el que está en pantalla (también: con la pestaña Biblia abierta, clic derecho en una imagen o video de Medios → «Usar como fondo de la Biblia»).</value>
+    <comment>Fondo propio de la Biblia.</comment>
+  </data>
+  <data name="FondoBiblia.MoveloOtra" xml:space="preserve">
+    <value>Para usarlo de fondo: movelo a otra pestaña (clic derecho → «Mover a la pestaña…»)</value>
+    <comment>Fondo propio de la Biblia.</comment>
+  </data>
+  <data name="FondoBiblia.PestanaEsPresentacion" xml:space="preserve">
+    <value>La pestaña «{0}» es una presentación: sus páginas van encima de todo.
+
+{1}.</value>
+    <comment>Fondo propio de la Biblia. {0}: media.Category. {1}: move.</comment>
+  </data>
+  <data name="FondoBiblia.PestanaPrimerPlano" xml:space="preserve">
+    <value>La pestaña «{0}» está configurada como «Todo va en primer plano», o sea encima de todo.
+
+{1}, o cambiá la pestaña (clic derecho en su nombre → «Configurar…»).</value>
+    <comment>Fondo propio de la Biblia. {0}: media.Category. {1}: move.</comment>
+  </data>
+  <data name="FondoBiblia.ElementoPrimerPlano" xml:space="preserve">
+    <value>En sus Propiedades está puesto como «primer plano», o sea encima de todo.
+
+Para usarlo de fondo: clic derecho → «Propiedades» y cambialo a «Fondo».</value>
+    <comment>Fondo propio de la Biblia.</comment>
+  </data>
+  <data name="FondoBiblia.NoSePuedeEstado" xml:space="preserve">
+    <value>«{0}» no se puede usar de fondo: va encima de todo y taparía {1}.</value>
+    <comment>Fondo propio de la Biblia. {0}: media.Name. {1}: covered.</comment>
+  </data>
+  <data name="FondoBiblia.NoSePuedeAviso" xml:space="preserve">
+    <value>«{0}» taparía {1}, por eso no se puede usar de fondo.
+
+{2}
+
+Las carpetas que tienen {3} al lado del nombre van encima de todo: así las reconocés de un vistazo.</value>
+    <comment>Fondo propio de la Biblia. {0}: media.Name. {1}: covered. {2}: fix. {3}: Notice.OnTopIconMark.</comment>
+  </data>
+  <data name="FondoBiblia.NoSePuedeTitulo" xml:space="preserve">
+    <value>No se puede usar de fondo</value>
+    <comment>Fondo propio de la Biblia.</comment>
+  </data>
+  <data name="FondoBiblia.SirveImagen" xml:space="preserve">
+    <value>Como fondo de la Biblia sirve una imagen, un video o un YouTube.</value>
+    <comment>Fondo propio de la Biblia.</comment>
+  </data>
+  <data name="FondoBiblia.ElTexto" xml:space="preserve">
+    <value>el texto</value>
+    <comment>Fondo propio de la Biblia. Lo que taparía; entra en FondoBiblia.NoSePuedeEstado.</comment>
+  </data>
+  <data name="FondoBiblia.Accion" xml:space="preserve">
+    <value>Fondo de la Biblia: {0}</value>
+    <comment>Fondo propio de la Biblia. {0}: media.Name.</comment>
+  </data>
+  <data name="FondoBiblia.VaAUsar" xml:space="preserve">
+    <value>La Biblia va a usar el fondo «{0}» cada vez que proyectes un versículo después de otra cosa.</value>
+    <comment>Fondo propio de la Biblia. {0}: media.Name.</comment>
+  </data>
+  <data name="FondoBiblia.NoHayEnPantalla" xml:space="preserve">
+    <value>No hay una imagen o un video de fondo en pantalla. Elegí uno de la lista o poné uno de Medios.</value>
+    <comment>Fondo propio de la Biblia.</comment>
+  </data>
+  <data name="FondoBiblia.Quitado" xml:space="preserve">
+    <value>La Biblia ya no tiene un fondo propio.</value>
+    <comment>Fondo propio de la Biblia.</comment>
+  </data>
+  <data name="BajarBiblias.NoHayPaquete" xml:space="preserve">
+    <value>Todavía no hay Biblias para bajar. Si tenés un paquete (.ecbiblias), usá «Importar paquete de Biblias…».</value>
+    <comment>Bajar Biblias de internet (menú Biblias).</comment>
+  </data>
+  <data name="BajarBiblias.Buscando" xml:space="preserve">
+    <value>Buscando las Biblias para bajar…</value>
+    <comment>Bajar Biblias de internet (menú Biblias).</comment>
+  </data>
+  <data name="BajarBiblias.Ninguna" xml:space="preserve">
+    <value>Todavía no hay Biblias para bajar.</value>
+    <comment>Bajar Biblias de internet (menú Biblias).</comment>
+  </data>
+  <data name="BajarBiblias.Agregando" xml:space="preserve">
+    <value>Agregando {0}…</value>
+    <comment>Bajar Biblias de internet (menú Biblias). {0}: item.Abbreviation.</comment>
+  </data>
+  <data name="BajarBiblias.YaTenias" xml:space="preserve">
+    <value>Ya tenías {0}: no se bajó de nuevo.</value>
+    <comment>Bajar Biblias de internet (menú Biblias). {0}: string.Join(", ", skipped).</comment>
+  </data>
+  <data name="BajarBiblias.NingunaAgregada" xml:space="preserve">
+    <value>No se agregó ninguna Biblia.</value>
+    <comment>Bajar Biblias de internet (menú Biblias).</comment>
+  </data>
+  <data name="BajarBiblias.SeAgregoUna" xml:space="preserve">
+    <value>Se agregó la Biblia «{0}».</value>
+    <comment>Bajar Biblias de internet (menú Biblias). {0}: imported[0].</comment>
+  </data>
+  <data name="BajarBiblias.SeAgregaron" xml:space="preserve">
+    <value>Se agregaron {0} Biblias: {1}.</value>
+    <comment>Bajar Biblias de internet (menú Biblias). {0}: imported.Count. {1}: string.Join(", ", imported).</comment>
+  </data>
+  <data name="BajarBiblias.YaEstaba" xml:space="preserve">
+    <value> {0} ya estaba: no se bajó de nuevo.</value>
+    <comment>Bajar Biblias de internet (menú Biblias). {0}: string.Join(", ", skipped).</comment>
+  </data>
+  <data name="BajarBiblias.NoSeBajo" xml:space="preserve">
+    <value> No se pudo bajar: {0} (revisá la conexión y probá de nuevo).</value>
+    <comment>Bajar Biblias de internet (menú Biblias). {0}: string.Join(", ", failed).</comment>
+  </data>
+  <data name="BajarBiblias.Titulo" xml:space="preserve">
+    <value>Bajar Biblias</value>
+    <comment>Bajar Biblias de internet (menú Biblias).</comment>
+  </data>
+  <data name="BajarBiblias.NoSeVio" xml:space="preserve">
+    <value>No se pudo ver qué Biblias hay para bajar. Revisá la conexión y probá de nuevo.</value>
+    <comment>Bajar Biblias de internet (menú Biblias).</comment>
+  </data>
+  <data name="BajarBiblias.Bajando" xml:space="preserve">
+    <value>Bajando {0}… {1}%</value>
+    <comment>Bajar Biblias de internet (menú Biblias). {0}: item.Abbreviation. {1}: percent.</comment>
+  </data>
+  <data name="BajarBiblias.BajandoDe" xml:space="preserve">
+    <value>Bajando {0} ({1} de {2})… {3}%</value>
+    <comment>Bajar Biblias de internet (menú Biblias). {0}: item.Abbreviation. {1}: number. {2}: total. {3}: percent.</comment>
+  </data>
+  <data name="PaqueteBiblias.InstaladaUna" xml:space="preserve">
+    <value>Se instaló la Biblia «{0}», que venía con el instalador.</value>
+    <comment>Paquetes de Biblias (menú Biblias). {0}: result.Imported[0].</comment>
+  </data>
+  <data name="PaqueteBiblias.InstaladasVarias" xml:space="preserve">
+    <value>Se instalaron {0} Biblias que venían con el instalador: {1}.</value>
+    <comment>Paquetes de Biblias (menú Biblias). {0}: result.Imported.Count. {1}: string.Join(", ", result.Imported).</comment>
+  </data>
+  <data name="PaqueteBiblias.NadaParaGuardar" xml:space="preserve">
+    <value>No hay Biblias instaladas para guardar en un paquete.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.ExportarTitulo" xml:space="preserve">
+    <value>Exportar paquete de Biblias</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.Filtro" xml:space="preserve">
+    <value>Paquete de Biblias (*.ecbiblias)</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.Guardando" xml:space="preserve">
+    <value>Guardando el paquete de Biblias…</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.NoSeGuardo" xml:space="preserve">
+    <value>No se pudo guardar el paquete de Biblias.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.GuardadoUna" xml:space="preserve">
+    <value>Paquete guardado con 1 Biblia. Se abre con «Importar paquete de Biblias» en el menú Biblias.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.GuardadoVarias" xml:space="preserve">
+    <value>Paquete guardado con {0} Biblias. Se abre con «Importar paquete de Biblias» en el menú Biblias.</value>
+    <comment>Paquetes de Biblias (menú Biblias). {0}: chosen.Count.</comment>
+  </data>
+  <data name="PaqueteBiblias.ImportarTitulo" xml:space="preserve">
+    <value>Importar paquete de Biblias</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.NoSeLeyo" xml:space="preserve">
+    <value>No se pudo leer el paquete</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.Vacio" xml:space="preserve">
+    <value>El paquete no trae ninguna Biblia.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.Importando" xml:space="preserve">
+    <value>Importando Biblias del paquete…</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.NadaImportado" xml:space="preserve">
+    <value>No se importó ninguna Biblia del paquete.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="PaqueteBiblias.ImportadaUna" xml:space="preserve">
+    <value>Se importó la Biblia «{0}».</value>
+    <comment>Paquetes de Biblias (menú Biblias). {0}: imported[0].</comment>
+  </data>
+  <data name="PaqueteBiblias.ImportadasVarias" xml:space="preserve">
+    <value>Se importaron {0} Biblias: {1}.</value>
+    <comment>Paquetes de Biblias (menú Biblias). {0}: imported.Count. {1}: string.Join(", ", imported).</comment>
+  </data>
+  <data name="PaqueteBiblias.NoSeLeyeron" xml:space="preserve">
+    <value>No se pudo leer: {0}.</value>
+    <comment>Paquetes de Biblias (menú Biblias). {0}: string.Join(", ", failed).</comment>
+  </data>
+  <data name="Biblia.Reemplazar.UnaBajar" xml:space="preserve">
+    <value>Ya tenés «{0}» en tu biblioteca.
+
+¿La querés bajar igual? Se borra la que tenés y queda la nueva en su lugar.</value>
+    <comment>Paquetes de Biblias (menú Biblias). Pregunta antes de reemplazar una Biblia.</comment>
+  </data>
+  <data name="Biblia.Reemplazar.UnaImportar" xml:space="preserve">
+    <value>Ya tenés «{0}» en tu biblioteca.
+
+¿La querés importar igual? Se borra la que tenés y queda la nueva en su lugar.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="Biblia.Reemplazar.VariasBajar" xml:space="preserve">
+    <value>Ya tenés estas Biblias en tu biblioteca: {0}.
+
+¿Las querés bajar igual? Se borran las que tenés y quedan las nuevas en su lugar.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="Biblia.Reemplazar.VariasImportar" xml:space="preserve">
+    <value>Ya tenés estas Biblias en tu biblioteca: {0}.
+
+¿Las querés importar igual? Se borran las que tenés y quedan las nuevas en su lugar.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoUnaBajar" xml:space="preserve">
+    <value>
+
+Sí: se reemplaza.
+No: se bajan sólo las que no tenés.</value>
+    <comment>Paquetes de Biblias (menú Biblias). Se suma a la pregunta cuando hay otras Biblias nuevas.</comment>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoUnaImportar" xml:space="preserve">
+    <value>
+
+Sí: se reemplaza.
+No: se importan sólo las que no tenés.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoVariasBajar" xml:space="preserve">
+    <value>
+
+Sí: se reemplazan.
+No: se bajan sólo las que no tenés.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoVariasImportar" xml:space="preserve">
+    <value>
+
+Sí: se reemplazan.
+No: se importan sólo las que no tenés.</value>
+    <comment>Paquetes de Biblias (menú Biblias).</comment>
+  </data>
 </root>

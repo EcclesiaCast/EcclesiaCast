@@ -4436,4 +4436,411 @@ Clique em ⟳ para abri-lo de novo.</value>
   <data name="FormaDiseno.Barra.Cambiar" xml:space="preserve">
     <value>Mudar para {0}</value>
   </data>
+  <data name="Audio.ElegiUno" xml:space="preserve">
+    <value>Escolha um áudio da lista</value>
+  </data>
+  <data name="Audio.Agregar" xml:space="preserve">
+    <value>Adicionar áudios</value>
+  </data>
+  <data name="Audio.Filtro" xml:space="preserve">
+    <value>Áudios (mp3, wav, m4a, ogg, flac)</value>
+  </data>
+  <data name="Audio.NoEntraron" xml:space="preserve">
+    <value> {0} arquivo(s) não foram adicionados: só entram mp3, wav, m4a, ogg e flac.</value>
+  </data>
+  <data name="Audio.Repetidos" xml:space="preserve">
+    <value> {0} já estava(m) na lista.</value>
+  </data>
+  <data name="Audio.Agregados" xml:space="preserve">
+    <value>{0} áudio(s) adicionado(s) à lista.{1}</value>
+  </data>
+  <data name="Audio.NingunoAgregado" xml:space="preserve">
+    <value>Nenhum áudio foi adicionado.{0}</value>
+  </data>
+  <data name="Audio.ElegiQuitar" xml:space="preserve">
+    <value>Escolha na lista o áudio que você quer remover.</value>
+  </data>
+  <data name="Audio.Salio" xml:space="preserve">
+    <value>«{0}» saiu da lista.</value>
+  </data>
+  <data name="Audio.SalioArchivoSigue" xml:space="preserve">
+    <value>«{0}» saiu da lista. O arquivo continua no lugar.</value>
+  </data>
+  <data name="Audio.Ordenados" xml:space="preserve">
+    <value>Áudios ordenados por nome.</value>
+  </data>
+  <data name="Audio.SonidoReiniciado" xml:space="preserve">
+    <value>Som reiniciado: a música e os vídeos voltam a abrir a saída de áudio.</value>
+  </data>
+  <data name="Audio.EnBucle" xml:space="preserve">
+    <value>«{0}» toca em repetição. Com 🔁 você muda de novo.</value>
+  </data>
+  <data name="Audio.NoSeEncuentra" xml:space="preserve">
+    <value>Arquivo não encontrado.</value>
+  </data>
+  <data name="Audio.LinkCopiado" xml:space="preserve">
+    <value>O link do YouTube foi copiado.</value>
+  </data>
+  <data name="Audio.LinkNoCopiado" xml:space="preserve">
+    <value>Não foi possível copiar o link: a área de transferência está ocupada.</value>
+  </data>
+  <data name="Audio.ReproductorNoArranco" xml:space="preserve">
+    <value>O player de áudio não iniciou neste computador: não é possível reproduzir.</value>
+  </data>
+  <data name="Audio.NoSeEncuentraDe" xml:space="preserve">
+    <value>O arquivo de «{0}» não foi encontrado: ele foi movido ou apagado?</value>
+  </data>
+  <data name="Audio.NoSePudo" xml:space="preserve">
+    <value>Não foi possível reproduzir «{0}».</value>
+  </data>
+  <data name="Audio.SonandoYouTube" xml:space="preserve">
+    <value>Tocando do YouTube: «{0}».</value>
+  </data>
+  <data name="Audio.Sonando" xml:space="preserve">
+    <value>Tocando: «{0}».</value>
+  </data>
+  <data name="Audio.AgregaPara" xml:space="preserve">
+    <value>Adicione áudios à lista com ➕ para reproduzi-los.</value>
+  </data>
+  <data name="Audio.EsElUltimo" xml:space="preserve">
+    <value>É o último áudio da lista.</value>
+  </data>
+  <data name="Audio.TerminoYouTube" xml:space="preserve">
+    <value>O áudio do YouTube terminou.</value>
+  </data>
+  <data name="Audio.TerminoUltimo" xml:space="preserve">
+    <value>O último áudio da lista terminou.</value>
+  </data>
+  <data name="Audio.ElAudio" xml:space="preserve">
+    <value>o áudio</value>
+  </data>
+  <data name="Audio.IncompletoYouTube" xml:space="preserve">
+    <value>Não foi possível reproduzir «{0}»: o áudio chegou incompleto do YouTube. Clique em ▶ de novo para buscá-lo outra vez.</value>
+  </data>
+  <data name="Audio.Danado" xml:space="preserve">
+    <value>Não foi possível reproduzir «{0}»: o arquivo pode estar danificado.</value>
+  </data>
+  <data name="Audio.FondoEsLogo" xml:space="preserve">
+    <value>Este vídeo é um logo: o som dele é alterado no gerenciador de logos.</value>
+  </data>
+  <data name="Audio.TambienPestana" xml:space="preserve">
+    <value> Também foi tirado o silêncio da aba «{0}».</value>
+  </data>
+  <data name="Audio.FondoSuena" xml:space="preserve">
+    <value>«{0}» com som (fica assim nas Propriedades dele).{1}</value>
+  </data>
+  <data name="Audio.FondoMudo" xml:space="preserve">
+    <value>«{0}» sem som (fica assim nas Propriedades dele).</value>
+  </data>
+  <data name="Biblia.Estado.Importa" xml:space="preserve">
+    <value>Importe uma Bíblia com 📥 e marque a caixa dela.</value>
+  </data>
+  <data name="Biblia.Estado.Seleccionado" xml:space="preserve">
+    <value>Versículo {0} selecionado — Enter o projeta.</value>
+  </data>
+  <data name="Biblia.Estado.LibroDesconocido" xml:space="preserve">
+    <value>Não reconheço o livro «{0}».</value>
+  </data>
+  <data name="Biblia.Estado.SegiEscribiendo" xml:space="preserve">
+    <value>Continue digitando: «joão 3 16» ou «joão 3:16».</value>
+  </data>
+  <data name="Biblia.Estado.EscribiCapitulo" xml:space="preserve">
+    <value>{0}: digite o capítulo («{1} 3») ou escolha abaixo.</value>
+  </data>
+  <data name="Biblia.Estado.BuscaEnTodo" xml:space="preserve">
+    <value>Ctrl+K procura em tudo.</value>
+  </data>
+  <data name="Biblia.Estado.NingunLibro" xml:space="preserve">
+    <value>Nenhum livro começa com «{0}». Para procurar essa palavra nos versículos: ?{1} · {2}</value>
+  </data>
+  <data name="Biblia.Estado.Libros" xml:space="preserve">
+    <value>{0} livros · Enter abre {1}.</value>
+  </data>
+  <data name="Biblia.Estado.Ayuda" xml:space="preserve">
+    <value>Livro, capítulo e versículo: «joão 3 16», «sl 23». Com ? na frente, procura no texto (?paz). Ctrl+K procura em tudo.</value>
+  </data>
+  <data name="Biblia.Estado.TresLetras" xml:space="preserve">
+    <value>Digite pelo menos 3 letras depois do ? para procurar no texto.</value>
+  </data>
+  <data name="Biblia.Estado.NingunVersiculo" xml:space="preserve">
+    <value>Nenhum versículo diz «{0}».</value>
+  </data>
+  <data name="Biblia.Estado.Encontrados" xml:space="preserve">
+    <value>{0} versículo(s) com «{1}». Enter projeta o primeiro, clique duplo qualquer um.</value>
+  </data>
+  <data name="Biblia.Estado.SinReferencia" xml:space="preserve">
+    <value>Nenhum versículo encontrado para essa referência.</value>
+  </data>
+  <data name="Biblia.Grilla.Anterior" xml:space="preserve">
+    <value>ANTERIOR</value>
+  </data>
+  <data name="Biblia.Grilla.VolverCapitulo" xml:space="preserve">
+    <value>Voltar ao capítulo anterior</value>
+  </data>
+  <data name="Biblia.Grilla.Siguiente" xml:space="preserve">
+    <value>PRÓXIMO</value>
+  </data>
+  <data name="Biblia.Grilla.PasarCapitulo" xml:space="preserve">
+    <value>Ir para o próximo capítulo</value>
+  </data>
+  <data name="Biblia.LibroNumero" xml:space="preserve">
+    <value>Livro {0}</value>
+  </data>
+  <data name="Biblia.Estado.HistorialBorrado" xml:space="preserve">
+    <value>Histórico de versículos apagado.</value>
+  </data>
+  <data name="Biblia.Importar.HayEjemplo" xml:space="preserve">
+    <value>
+
+Em «Bíblias → Como preparar uma Bíblia para importar…» há um exemplo de cada formato.</value>
+  </data>
+  <data name="Biblia.Importar.Titulo" xml:space="preserve">
+    <value>Importar Bíblia</value>
+  </data>
+  <data name="Biblia.Importar.Filtro" xml:space="preserve">
+    <value>Bíblias (*.json, *.xml)</value>
+  </data>
+  <data name="Biblia.Importar.FiltroXml" xml:space="preserve">
+    <value>XML (Zefania ou OpenSong)</value>
+  </data>
+  <data name="Biblia.Importar.NoSeLeyo" xml:space="preserve">
+    <value>Não foi possível ler o arquivo</value>
+  </data>
+  <data name="Biblia.Importar.SinVersiculos" xml:space="preserve">
+    <value>O arquivo não contém versículos reconhecíveis.</value>
+  </data>
+  <data name="Biblia.Importar.Importada" xml:space="preserve">
+    <value>"{0}" importada: {1} versículos.</value>
+  </data>
+  <data name="Biblia.Importar.Faltan" xml:space="preserve">
+    <value> Faltam {0} dos 66 livros.</value>
+  </data>
+  <data name="Biblia.Version.Editar" xml:space="preserve">
+    <value>Editar versão</value>
+  </data>
+  <data name="Biblia.Version.Abreviatura" xml:space="preserve">
+    <value>Abreviatura (a que aparece na referência, por exemplo ARC):</value>
+  </data>
+  <data name="Biblia.Version.Actualizada" xml:space="preserve">
+    <value>Versão atualizada.</value>
+  </data>
+  <data name="Biblia.Version.Eliminar" xml:space="preserve">
+    <value>Excluir a versão "{0}" e os {1} versículos dela?</value>
+  </data>
+  <data name="Biblia.Version.Eliminada" xml:space="preserve">
+    <value>Versão excluída.</value>
+  </data>
+  <data name="Biblia.Exportar.Titulo" xml:space="preserve">
+    <value>Exportar Bíblia</value>
+  </data>
+  <data name="Biblia.Exportar.Filtro" xml:space="preserve">
+    <value>Bíblia (*.json)</value>
+  </data>
+  <data name="Biblia.Exportar.NoSeGuardo" xml:space="preserve">
+    <value>Não foi possível salvar o arquivo</value>
+  </data>
+  <data name="Biblia.Exportar.Exportada" xml:space="preserve">
+    <value>«{0}» exportada. Para trazê-la de volta, use o botão 📥.</value>
+  </data>
+  <data name="FondoBiblia.SinFondo" xml:space="preserve">
+    <value>🖼 Bíblia: sem fundo próprio</value>
+  </data>
+  <data name="FondoBiblia.Etiqueta" xml:space="preserve">
+    <value>🖼 Bíblia: {0}</value>
+  </data>
+  <data name="FondoBiblia.EtiquetaSinIcono" xml:space="preserve">
+    <value>Bíblia: {0}</value>
+  </data>
+  <data name="FondoBiblia.Ayuda" xml:space="preserve">
+    <value>Quando você projeta um versículo depois de outra coisa, «{0}» entra sozinho como fundo. Clique para trocar ou remover.</value>
+  </data>
+  <data name="FondoBiblia.AyudaSinFondo" xml:space="preserve">
+    <value>A Bíblia não tem um fundo próprio: fica o que estiver colocado. Clique para escolher um da biblioteca ou usar o que está na tela (também: com a aba Bíblia aberta, clique direito numa imagem ou vídeo de Mídia → «Usar como fundo da Bíblia»).</value>
+  </data>
+  <data name="FondoBiblia.MoveloOtra" xml:space="preserve">
+    <value>Para usar como fundo: mova-o para outra aba (clique direito → «Mover para a aba…»)</value>
+  </data>
+  <data name="FondoBiblia.PestanaEsPresentacion" xml:space="preserve">
+    <value>A aba «{0}» é uma apresentação: as páginas dela ficam por cima de tudo.
+
+{1}.</value>
+  </data>
+  <data name="FondoBiblia.PestanaPrimerPlano" xml:space="preserve">
+    <value>A aba «{0}» está configurada como «Tudo em primeiro plano», ou seja, por cima de tudo.
+
+{1}, ou mude a aba (clique direito no nome dela → «Configurar…»).</value>
+  </data>
+  <data name="FondoBiblia.ElementoPrimerPlano" xml:space="preserve">
+    <value>Nas Propriedades dele está como «primeiro plano», ou seja, por cima de tudo.
+
+Para usar como fundo: clique direito → «Propriedades» e mude para «Fundo».</value>
+  </data>
+  <data name="FondoBiblia.NoSePuedeEstado" xml:space="preserve">
+    <value>«{0}» não pode ser usado como fundo: fica por cima de tudo e cobriria {1}.</value>
+  </data>
+  <data name="FondoBiblia.NoSePuedeAviso" xml:space="preserve">
+    <value>«{0}» cobriria {1}, por isso não pode ser usado como fundo.
+
+{2}
+
+As pastas que têm {3} ao lado do nome ficam por cima de tudo: assim você as reconhece de relance.</value>
+  </data>
+  <data name="FondoBiblia.NoSePuedeTitulo" xml:space="preserve">
+    <value>Não pode ser usado como fundo</value>
+  </data>
+  <data name="FondoBiblia.SirveImagen" xml:space="preserve">
+    <value>Como fundo da Bíblia serve uma imagem, um vídeo ou um YouTube.</value>
+  </data>
+  <data name="FondoBiblia.ElTexto" xml:space="preserve">
+    <value>o texto</value>
+  </data>
+  <data name="FondoBiblia.Accion" xml:space="preserve">
+    <value>Fundo da Bíblia: {0}</value>
+  </data>
+  <data name="FondoBiblia.VaAUsar" xml:space="preserve">
+    <value>A Bíblia vai usar o fundo «{0}» sempre que você projetar um versículo depois de outra coisa.</value>
+  </data>
+  <data name="FondoBiblia.NoHayEnPantalla" xml:space="preserve">
+    <value>Não há uma imagem ou vídeo de fundo na tela. Escolha um da lista ou coloque um de Mídia.</value>
+  </data>
+  <data name="FondoBiblia.Quitado" xml:space="preserve">
+    <value>A Bíblia já não tem um fundo próprio.</value>
+  </data>
+  <data name="BajarBiblias.NoHayPaquete" xml:space="preserve">
+    <value>Ainda não há Bíblias para baixar. Se você tem um pacote (.ecbiblias), use «Importar pacote de Bíblias…».</value>
+  </data>
+  <data name="BajarBiblias.Buscando" xml:space="preserve">
+    <value>Procurando as Bíblias para baixar…</value>
+  </data>
+  <data name="BajarBiblias.Ninguna" xml:space="preserve">
+    <value>Ainda não há Bíblias para baixar.</value>
+  </data>
+  <data name="BajarBiblias.Agregando" xml:space="preserve">
+    <value>Adicionando {0}…</value>
+  </data>
+  <data name="BajarBiblias.YaTenias" xml:space="preserve">
+    <value>Você já tinha {0}: não foi baixada de novo.</value>
+  </data>
+  <data name="BajarBiblias.NingunaAgregada" xml:space="preserve">
+    <value>Nenhuma Bíblia foi adicionada.</value>
+  </data>
+  <data name="BajarBiblias.SeAgregoUna" xml:space="preserve">
+    <value>A Bíblia «{0}» foi adicionada.</value>
+  </data>
+  <data name="BajarBiblias.SeAgregaron" xml:space="preserve">
+    <value>{0} Bíblias foram adicionadas: {1}.</value>
+  </data>
+  <data name="BajarBiblias.YaEstaba" xml:space="preserve">
+    <value> {0} já estava: não foi baixada de novo.</value>
+  </data>
+  <data name="BajarBiblias.NoSeBajo" xml:space="preserve">
+    <value> Não foi possível baixar: {0} (verifique a conexão e tente de novo).</value>
+  </data>
+  <data name="BajarBiblias.Titulo" xml:space="preserve">
+    <value>Baixar Bíblias</value>
+  </data>
+  <data name="BajarBiblias.NoSeVio" xml:space="preserve">
+    <value>Não foi possível ver quais Bíblias há para baixar. Verifique a conexão e tente de novo.</value>
+  </data>
+  <data name="BajarBiblias.Bajando" xml:space="preserve">
+    <value>Baixando {0}… {1}%</value>
+  </data>
+  <data name="BajarBiblias.BajandoDe" xml:space="preserve">
+    <value>Baixando {0} ({1} de {2})… {3}%</value>
+  </data>
+  <data name="PaqueteBiblias.InstaladaUna" xml:space="preserve">
+    <value>A Bíblia «{0}», que vinha com o instalador, foi instalada.</value>
+  </data>
+  <data name="PaqueteBiblias.InstaladasVarias" xml:space="preserve">
+    <value>{0} Bíblias que vinham com o instalador foram instaladas: {1}.</value>
+  </data>
+  <data name="PaqueteBiblias.NadaParaGuardar" xml:space="preserve">
+    <value>Não há Bíblias instaladas para salvar num pacote.</value>
+  </data>
+  <data name="PaqueteBiblias.ExportarTitulo" xml:space="preserve">
+    <value>Exportar pacote de Bíblias</value>
+  </data>
+  <data name="PaqueteBiblias.Filtro" xml:space="preserve">
+    <value>Pacote de Bíblias (*.ecbiblias)</value>
+  </data>
+  <data name="PaqueteBiblias.Guardando" xml:space="preserve">
+    <value>Salvando o pacote de Bíblias…</value>
+  </data>
+  <data name="PaqueteBiblias.NoSeGuardo" xml:space="preserve">
+    <value>Não foi possível salvar o pacote de Bíblias.</value>
+  </data>
+  <data name="PaqueteBiblias.GuardadoUna" xml:space="preserve">
+    <value>Pacote salvo com 1 Bíblia. Ele é aberto com «Importar pacote de Bíblias» no menu Bíblias.</value>
+  </data>
+  <data name="PaqueteBiblias.GuardadoVarias" xml:space="preserve">
+    <value>Pacote salvo com {0} Bíblias. Ele é aberto com «Importar pacote de Bíblias» no menu Bíblias.</value>
+  </data>
+  <data name="PaqueteBiblias.ImportarTitulo" xml:space="preserve">
+    <value>Importar pacote de Bíblias</value>
+  </data>
+  <data name="PaqueteBiblias.NoSeLeyo" xml:space="preserve">
+    <value>Não foi possível ler o pacote</value>
+  </data>
+  <data name="PaqueteBiblias.Vacio" xml:space="preserve">
+    <value>O pacote não traz nenhuma Bíblia.</value>
+  </data>
+  <data name="PaqueteBiblias.Importando" xml:space="preserve">
+    <value>Importando Bíblias do pacote…</value>
+  </data>
+  <data name="PaqueteBiblias.NadaImportado" xml:space="preserve">
+    <value>Nenhuma Bíblia do pacote foi importada.</value>
+  </data>
+  <data name="PaqueteBiblias.ImportadaUna" xml:space="preserve">
+    <value>A Bíblia «{0}» foi importada.</value>
+  </data>
+  <data name="PaqueteBiblias.ImportadasVarias" xml:space="preserve">
+    <value>{0} Bíblias foram importadas: {1}.</value>
+  </data>
+  <data name="PaqueteBiblias.NoSeLeyeron" xml:space="preserve">
+    <value>Não foi possível ler: {0}.</value>
+  </data>
+  <data name="Biblia.Reemplazar.UnaBajar" xml:space="preserve">
+    <value>Você já tem «{0}» na sua biblioteca.
+
+Quer baixar mesmo assim? A que você tem é apagada e a nova fica no lugar.</value>
+  </data>
+  <data name="Biblia.Reemplazar.UnaImportar" xml:space="preserve">
+    <value>Você já tem «{0}» na sua biblioteca.
+
+Quer importar mesmo assim? A que você tem é apagada e a nova fica no lugar.</value>
+  </data>
+  <data name="Biblia.Reemplazar.VariasBajar" xml:space="preserve">
+    <value>Você já tem estas Bíblias na sua biblioteca: {0}.
+
+Quer baixar mesmo assim? As que você tem são apagadas e as novas ficam no lugar.</value>
+  </data>
+  <data name="Biblia.Reemplazar.VariasImportar" xml:space="preserve">
+    <value>Você já tem estas Bíblias na sua biblioteca: {0}.
+
+Quer importar mesmo assim? As que você tem são apagadas e as novas ficam no lugar.</value>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoUnaBajar" xml:space="preserve">
+    <value>
+
+Sim: é substituída.
+Não: só são baixadas as que você não tem.</value>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoUnaImportar" xml:space="preserve">
+    <value>
+
+Sim: é substituída.
+Não: só são importadas as que você não tem.</value>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoVariasBajar" xml:space="preserve">
+    <value>
+
+Sim: são substituídas.
+Não: só são baixadas as que você não tem.</value>
+  </data>
+  <data name="Biblia.Reemplazar.SiNoVariasImportar" xml:space="preserve">
+    <value>
+
+Sim: são substituídas.
+Não: só são importadas as que você não tem.</value>
+  </data>
 </root>
