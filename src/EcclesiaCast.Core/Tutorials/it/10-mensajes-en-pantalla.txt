@@ -1,0 +1,67 @@
+# Translated from ../10-mensajes-en-pantalla.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Messaggi sullo schermo
+resumen: Un annuncio a tutto schermo, o una striscia in basso senza togliere ciò che si vede.
+icono: 💬
+orden: 10
+
+[paso]
+señalar: ToolsTabs
+titulo: Due modi di avvisare
+texto: «Testo rapido» e «Avviso in basso», due schede in basso a destra, funzionano in modo simile: scrivi e mandi. Cambia come si vede sullo schermo principale. Vediamo prima uno e poi l'altro.
+
+[paso]
+señalar: QuickTextBox
+abrir: herramienta:TabQuick
+titulo: Testo rapido: scrivilo
+texto: Scrivi qui l'annuncio. Invio va a capo. Mentre scrivi si compone in PREVIEW, e la gente non lo vede ancora.
+
+[paso]
+señalar: QuickTextFontBox
+abrir: herramienta:TabQuick
+titulo: Il carattere
+texto: Esce con il tema dei canti. Se vuoi un altro carattere solo per il testo rapido, sceglilo qui. Se lo lasci vuoto, resta quello del tema.
+
+[paso]
+señalar: QuickTextButton
+abrir: herramienta:TabQuick
+titulo: Proiettalo
+texto: Con «Proietta ▶» (o Ctrl+Invio) va sullo schermo al posto del testo o del versetto. Sopra un'immagine o un video in primo piano, lo sfondo diventa nero. Clear (F2) lo toglie e torna quello che c'era.
+texto-mac: Con «Proietta ▶» (o ⌘+Invio) va sullo schermo al posto del testo o del versetto. Sopra un'immagine o un video in primo piano, lo sfondo diventa nero. Clear (⌘2) lo toglie e torna quello che c'era.
+
+[paso]
+señalar: OverlayTextBox
+abrir: herramienta:TabOverlay
+titulo: Avviso in basso: scrivilo
+texto: Si usa in modo simile: scrivi qui e mandi. Ma esce come una striscia in basso e non sostituisce ciò che si vede. Serve per «l'auto ABC 123 ha le luci accese».
+
+[paso]
+señalar: OverlayStyleRow
+abrir: herramienta:TabOverlay
+titulo: Carattere e dimensione
+texto: Scegli il carattere e la dimensione dell'avviso, da 20 a 160 (quella di sempre è 54). Quello che scegli resta salvato per la prossima volta.
+
+[paso]
+señalar: OverlayButtons
+abrir: herramienta:TabOverlay
+titulo: Mostra e Togli
+texto: «Mostra» (o Ctrl+Invio) mette la striscia, che resta finché non clicchi su «Togli». Se poi cambi il testo, clicca di nuovo su «Mostra».
+texto-mac: «Mostra» (o ⌘+Invio) mette la striscia, che resta finché non clicchi su «Togli». Se poi cambi il testo, clicca di nuovo su «Mostra».
+
+[paso]
+señalar: LiveView
+abrir: herramienta:TabOverlay
+titulo: In cosa sono diversi
+texto: Il testo rapido occupa lo schermo, con il tema dei canti, e se ne va con Clear. L'avviso va sopra tutto, anche con Black, con il suo carattere e dimensione; Clear non lo toglie: clicca su «Togli».
+
+[paso]
+señalar: LiveView
+abrir: herramienta:TabOverlay
+titulo: Guarda com'è venuto
+texto: Il riquadro LIVE mostra cosa sta uscendo. L'avviso in basso arriva anche allo schermo del palco, nei design «Cantantes» e «Predicador».
+
+[paso]
+señalar: OverlayStreamBox
+abrir: herramienta:TabOverlay
+titulo: E nella diretta?
+texto: Se trasmetti con OBS o vMix, spunta «📡 Va in diretta» perché si veda lì. Il testo rapido ha la stessa casella nella sua scheda. Entrambe sono senza spunta.

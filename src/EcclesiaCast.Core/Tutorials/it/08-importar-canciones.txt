@@ -1,0 +1,47 @@
+# Translated from ../08-importar-canciones.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Importare canti da un altro programma
+resumen: Porta i tuoi canti da ProPresenter, EasyWorship, Holyrics o PowerPoint.
+icono: 📥
+orden: 8
+
+[paso]
+señalar: MenuSongs
+abrir: menu:MenuSongs
+titulo: Menu Canti
+texto: Apri il menu Canti e scegli «Porta canti da un altro programma…». È la stessa strada del pulsante «➕ Aggiungi» della scheda Canti.
+
+[paso]
+señalar: SongsAddButton
+abrir: agregar
+titulo: Il pulsante ➕ Aggiungi
+texto: Se preferisci questo pulsante, offre le stesse strade: creare da zero, cercare su internet, «Porta da un altro programma…» o importare un singolo file. Scegliamo «Porta da un altro programma…».
+
+[paso]
+abrir: ventana:importar
+resaltar: SourceChoices
+titulo: Scegli il programma
+texto: Questa è la finestra. In alto scegli ProPresenter, EasyWorship o Holyrics. Ogni opzione dice quanti canti ha trovato, perché cerca da sola dove è installato il programma. Poi li importa tutti.
+
+[paso]
+abrir: ventana:importar
+resaltar: BrowseButton
+titulo: Se sono altrove
+texto: Con «Scegli cartella…» indichi dove sono: un disco esterno o una copia di un altro computer. In EasyWorship è la cartella con Songs.db e SongWords.db.
+
+[paso]
+abrir: ventana:importar-holyrics
+resaltar: HolyricsFiles
+titulo: Holyrics: i suoi file
+texto: Holyrics salva i canti cifrati. In Holyrics: Canto → Esporta → Esportazione in blocco. Qui clicca su «Apri file…» e scegli i .json (o .txt) che hai salvato.
+
+[paso]
+abrir: ventana:importar-powerpoint
+resaltar: PowerPointFiles
+titulo: Da PowerPoint
+texto: Con «Apri file…» scegli una o più presentazioni: ognuna è un canto e ogni diapositiva, un paragrafo. Nell'elenco, il 👁 mostra com'è venuta ognuna e le caselle scelgono quali importare.
+
+[paso]
+señalar: SongsList
+titulo: Se un canto c'è già
+texto: Se un canto è già nella tua libreria, il programma ti chiede cosa fare, così non si sovrascrive né si duplica senza che tu decida. Gli importati compaiono in questo elenco e funzionano senza internet.

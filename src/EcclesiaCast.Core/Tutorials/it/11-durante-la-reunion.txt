@@ -1,0 +1,66 @@
+# Translated from ../11-durante-la-reunion.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Durante il culto
+resumen: Evidenziare parole, note per il palco e il controllo dei tempi.
+icono: ⏱
+orden: 11
+
+[paso]
+señalar: ToolsTabs
+titulo: Tre aiuti per il culto
+texto: «Evidenzia» segna parole in quello che si proietta. «Note» e «Tempi» aiutano chi è davanti. Le tre sono in basso a destra; le vediamo una per una.
+
+[paso]
+señalar: HighlightBox
+abrir: herramienta:TabHighlight
+titulo: Evidenziare una parola
+texto: Con qualcosa già proiettato, scrivi una parola o una frase: si colora subito tutte le volte che compare. Per più d'una, separale con ; («grazia; fede»).
+
+[paso]
+señalar: LiveView
+abrir: herramienta:TabHighlight
+titulo: O segna con il mouse
+texto: Nel LIVE, clicca una parola o trascina su una frase: si evidenzia solo quella volta. Con Shift aggiungi un altro segno. Cliccando su uno già segnato si toglie.
+
+[paso]
+señalar: HighlightClearButton
+abrir: herramienta:TabHighlight
+titulo: Togliere l'evidenziazione
+texto: «Togli evidenziazione» cancella tutti i segni. Si cancellano anche da soli quando passi a un'altra diapositiva.
+
+[paso]
+señalar: StageNotesBox
+abrir: herramienta:TabNotes
+titulo: Note
+texto: Scrivi i punti del messaggio o un avviso per la band. Escono solo sullo schermo del palco: la comunità non li vede mai.
+
+[paso]
+señalar: StageNotesButtons
+abrir: herramienta:TabNotes
+titulo: Mandale al palco
+texto: «Mostra» (o Ctrl+Invio) le manda; se le cambi, cliccalo di nuovo. «Togli» le rimuove. Si vedono in un design di palco con le note, come «Predicador».
+texto-mac: «Mostra» (o ⌘+Invio) le manda; se le cambi, cliccalo di nuovo. «Togli» le rimuove. Si vedono in un design di palco con le note, come «Predicador».
+
+[paso]
+señalar: StageButton
+abrir: herramienta:TabNotes
+titulo: Lo schermo del palco
+texto: «🎭 Palco» lo accende. Con la ▾ accanto scegli il design («Predicador», per esempio), lo schermo dove va e puoi modificare i palchi.
+
+[paso]
+señalar: SectionsList
+abrir: herramienta:TabTimes
+titulo: Tempi: le parti
+texto: Dai nome e minuti a ogni parte. Il cerchio sceglie con quale lavori, ▲ e ▼ la spostano, ✕ la toglie e «＋ Sezione» ne aggiunge un'altra.
+
+[paso]
+señalar: SectionTimerButtons
+abrir: herramienta:TabTimes
+titulo: Gestisci l'orologio
+texto: ▶ avvia o mette in pausa, ⟲ torna al totale, ±1 min regola e «Successiva ⏭» cambia parte. Passato il tempo diventa rosso. Per vederlo sul palco, aggiungi il riquadro «Timer».
+
+[paso]
+señalar: StopwatchRow
+abrir: herramienta:TabTimes
+titulo: Il cronometro
+texto: Conta da quando hai aperto il programma: azzeralo con ⟲ all'inizio del culto e clicca su «▶ Avvia». Il palco «Predicador» lo mostra.

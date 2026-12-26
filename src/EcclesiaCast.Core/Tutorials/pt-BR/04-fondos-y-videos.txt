@@ -1,0 +1,60 @@
+# Translated from ../04-fondos-y-videos.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Colocar fundos e vídeos
+resumen: Imagens e vídeos de fundo, pastas sem som, modo contínuo e aleatório.
+icono: 🖼
+orden: 4
+
+[paso]
+señalar: MediaPanel
+titulo: A barra de mídia
+texto: Aqui ficam suas imagens, vídeos, PDF e PowerPoint, organizados em abas («pastas»). Ficam de fundo atrás da letra ou sozinhos na tela.
+texto-mac: Aqui ficam suas imagens, vídeos e PDF, organizados em abas («pastas»). Ficam de fundo atrás da letra ou sozinhos na tela.
+
+[paso]
+señalar: MediaAddButton
+titulo: Adicione seus arquivos
+texto: «📥 Adicionar» soma imagens ou vídeos à aba atual. Você também pode arrastar os arquivos do Explorador até esta barra e soltar.
+texto-mac: «📥 Adicionar» soma imagens ou vídeos à aba atual. Você também pode arrastar os arquivos do Finder até esta barra e soltar.
+
+[paso]
+señalar: MenuBackgrounds
+abrir: menu:MenuBackgrounds
+titulo: Mais fundos, de graça
+texto: O menu Fundos adiciona seus arquivos, baixa pacotes de fundos da internet e procura no Pixabay vídeos e fotos para usar sem pagar. Depois de baixados, funcionam sem internet.
+
+[paso]
+señalar: MediaNewTabButton
+titulo: Organize em abas
+texto: Com o ＋ você cria uma aba por categoria: fundos de louvor, avisos, leituras. Assim você acha cada coisa rápido no meio do culto.
+
+[paso]
+señalar: MediaTabsList
+titulo: Silenciar uma pasta de fundos
+texto: Se os vídeos de uma pasta têm som, clique direito na aba e «🔇 Silenciar a aba»: os vídeos passam mudos e não cobrem a música nem a voz. Outro clique e o som volta.
+
+[paso]
+señalar: MediaContinuousCheck
+titulo: Modo contínuo
+texto: Com «▶▶ contínua», quando um vídeo da aba termina começa o próximo, e no fim volta ao primeiro. Serve para deixar um loop de avisos ou fundos antes do culto.
+
+[paso]
+señalar: MediaRandomCheck
+titulo: Modo aleatório
+texto: Com «🎲 aleatório por música», cada música projetada recebe um fundo diferente desta aba, sem repetir até usar todos. Se você escolher um à mão, ele é respeitado.
+
+[paso]
+señalar: SongsList
+titulo: Um fundo para uma música
+texto: Carregue uma música e, na barra de mídia, clique direito em um fundo e «Usar como fundo da música». Fica salvo para ela.
+
+[paso]
+señalar: ScreenButtons
+titulo: Tire quando precisar
+texto: «Sem fundo» (F4) tira o fundo. Clear tira a letra e deixa o fundo; Black cobre tudo; Logo mostra o logo. Use ao vivo com F1, F2 e F3.
+texto-mac: «Sem fundo» (⌘4) tira o fundo. Clear tira a letra e deixa o fundo; Black cobre tudo; Logo mostra o logo. Use ao vivo com ⌘1, ⌘2 e ⌘3.
+
+[paso]
+señalar: PreviewFirstCheck
+titulo: Teste um fundo antes de colocar
+texto: Com «Ver antes de projetar» marcado, um clique em um fundo o mostra no PREVIEW atrás do slide marcado, sem mudar a tela. Clique duplo ou Enter o coloca; projetar o slide também.

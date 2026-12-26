@@ -1,0 +1,51 @@
+# Translated from ../05-obs-vmix.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Conectar com OBS ou vMix
+resumen: Mande a letra para a sua transmissão, com fundo transparente.
+icono: 📡
+orden: 5
+
+[paso]
+señalar: MenuBroadcast
+abrir: menu:MenuBroadcast
+titulo: Menu Transmissão
+texto: Tudo da transmissão está aqui. «Saída para OBS ou vMix…» dá os endereços, e «Estilos da transmissão…» muda o visual da letra no vídeo, com as transições.
+
+[paso]
+abrir: ventana:obs
+resaltar: BroadcastBox
+titulo: Copie o endereço
+texto: Esta é a janela «Saída para OBS ou vMix…». Copie o endereço: é uma página só com a letra projetada e fundo transparente. Não precisa de placa de captura.
+
+[paso]
+abrir: ventana:obs
+resaltar: BroadcastBox
+titulo: No OBS
+texto: No OBS, adicione uma fonte «Navegador» (Browser Source), cole o endereço em URL e coloque o tamanho da transmissão, por exemplo 1920×1080. A letra fica por cima da câmera.
+
+[paso]
+abrir: ventana:obs
+resaltar: BroadcastBox
+titulo: No vMix
+texto: No vMix, clique em Add Input → Web Browser, cole o endereço e ajuste o tamanho. Se o seu programa não lida com transparência, adicione &fondo=negro no fim do endereço.
+
+[paso]
+señalar: OutputCombo
+titulo: Só para a transmissão
+texto: Se você não tem projetor, em «Saída» escolha «📡 Só a transmissão (sem janela)». Nenhuma janela abre: a letra vai só para o OBS ou o vMix, e o botão vira «Entrar no ar na transmissão».
+
+[paso]
+señalar: ScreenButtons
+titulo: Black, Clear e Logo
+texto: A transmissão segue o que você projeta: com Clear, Black ou Logo, a letra some do vídeo igual no projetor.
+
+[paso]
+señalar: MediaStreamCheck
+titulo: Escolha quais anúncios saem
+texto: No começo nenhum anúncio sai. Marque «📡» em cada aba de mídia que quiser ver no OBS. O texto rápido e o aviso no rodapé têm a deles onde se escrevem; a contagem regressiva, em «Onde sai» da janela dela.
+texto-mac: No começo nenhum anúncio sai. Marque «📡» em cada aba de mídia que quiser ver no OBS. O texto rápido e o aviso no rodapé têm a deles onde se escrevem; a contagem regressiva, em «Onde sai» da aba dela.
+
+[paso]
+señalar: LivePanel
+titulo: Teste antes do culto
+texto: Projete uma música e veja no OBS ou no vMix se a letra aparece. LIVE é o projetor; a aba TRANSMISSÃO, ao lado, mostra o mesmo que o OBS vê.

@@ -9,6 +9,9 @@
   <ItemGroup>
     <!-- Tutoriales de Ayuda: un archivo de texto cada uno, se suman sin tocar código. -->
     <EmbeddedResource Include="Tutorials\*.txt" LogicalName="Tutorials/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Tutorials\pt-BR\*.txt" LogicalName="Tutorials/pt-BR/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Tutorials\en\*.txt" LogicalName="Tutorials/en/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Tutorials\it\*.txt" LogicalName="Tutorials/it/%(Filename)%(Extension)" />
     <!-- The helper that swaps the .app of the Mac after an update (MacUpdateInstaller). -->
     <EmbeddedResource Include="Updates\mac-cambiar-app.sh" LogicalName="Updates/mac-cambiar-app.sh" />
   </ItemGroup>

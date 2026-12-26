@@ -50,7 +50,7 @@ public sealed partial class MainViewModel
         // Where there is no such window (not on a Mac yet) the list has no entry,
         // and the choice below falls back to the first screen.
         var hasFloating = _platformInfo.IsAvailable(Feature.FloatingOutput);
-        var floating = new DisplayOption(FloatingOutput.For(FloatingOutputSettings.Current.Shape), FloatingOutput.Label);
+        var floating = new DisplayOption(FloatingOutput.For(FloatingOutputSettings.Current.Shape), Textos.Principal_Salida_EnVentana);
         if (hasFloating && FloatingOutput.GoesFirst(all))
             Displays.Add(floating);
 
@@ -67,7 +67,7 @@ public sealed partial class MainViewModel
 
         // The last entry opens no window at all: the words go only to the pages
         // for OBS. The stage never lands on it, so it stays out of that list.
-        Displays.Add(new DisplayOption(BroadcastOnlyOutput.For(all), BroadcastOnlyOutput.Label));
+        Displays.Add(new DisplayOption(BroadcastOnlyOutput.For(all), Textos.Principal_Salida_SoloTransmisionItem));
 
         // The remembered one; else, with a single screen, the window; else the
         // projector. The stream-only entry is only ever picked by hand.

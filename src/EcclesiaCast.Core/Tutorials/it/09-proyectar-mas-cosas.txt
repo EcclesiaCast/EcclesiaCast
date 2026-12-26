@@ -1,0 +1,56 @@
+# Translated from ../09-proyectar-mas-cosas.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Proiettare YouTube, web, finestre e altro
+resumen: I pulsanti in basso a destra della barra dei media.
+titulo-mac: YouTube, sfondi gratis e uno sfondo a caso
+resumen-mac: I pulsanti in basso a destra della barra dei media.
+icono: 🌐
+orden: 9
+
+[paso]
+señalar: MediaButtons
+titulo: Altre cose da proiettare
+texto: A destra della barra dei media ci sono pulsanti per proiettare ciò che non è un tuo file: YouTube, una pagina web, immagini da internet, un'altra finestra del computer. Li vediamo uno per uno.
+texto-mac: A destra della barra dei media ci sono pulsanti per procurarti altro: portare un video di YouTube con il link, cercare video e foto utilizzabili gratis, o mettere uno sfondo a caso. Li vediamo uno per uno.
+
+[paso]
+señalar: MediaYouTubeButton
+titulo: ▶ YouTube
+texto: Cerca video (non serve un account). Via internet possono comparire annunci sullo schermo, salvo con Premium: per il culto scegli «Scarica per usarlo senza internet».
+
+[paso]
+señalar: MediaLinkButton
+titulo: 🔗 Incollare un link di YouTube
+texto: Se hai già il link, clicca su 🔗 e incollalo: scegli anche se va via internet o si scarica. Quello rimasto online si scarica poi con clic destro → «Scarica per uso locale».
+texto-mac: Se hai il link di un video di YouTube, clicca su 🔗 e incollalo: il video si scarica sul computer e funziona senza internet.
+
+[paso]
+señalar: YouTubeMusicSearch
+abrir: herramienta:TabMusic
+titulo: 🎵 Solo la musica di YouTube
+texto: In «Musica» puoi cercare su YouTube e suona solo l'audio: lo schermo non cambia. ▶ ascolta, ➕ aggiunge all'elenco e 💾 lo salva per usarlo senza internet.
+
+[paso]
+señalar: MediaWebButton
+titulo: 🌐 Una pagina web
+texto: Apre una pagina web nel riquadro centrale e la proietti: come foto di quello che si vede, o in diretta per poterti muovere dentro.
+
+[paso]
+señalar: MediaImagesButton
+titulo: 🖼 Immagini da internet
+texto: Cerca immagini e GIF su Google Immagini. Con clic destro → «Aggiungi ai media», l'immagine resta salvata nella scheda attuale e funziona senza internet.
+
+[paso]
+señalar: MediaPixabayButton
+titulo: 🎞 Sfondi gratis
+texto: Cerca su Pixabay video e foto di sfondo utilizzabili senza pagare e li scarica in una scheda. Li trovi anche nel menu Sfondi.
+
+[paso]
+señalar: MediaWindowButton
+titulo: 🖥 Un'altra finestra
+texto: Proietta un'altra finestra del computer (un PowerPoint, un lettore, un browser) in diretta, così come si vede. Scegli la finestra da un elenco.
+
+[paso]
+señalar: MediaDiceButton
+titulo: 🎲 Uno sfondo a caso
+texto: Mette uno sfondo a caso della scheda attuale. Non ne ripete nessuno finché non li ha usati tutti. Serve per cambiare aria senza scegliere a mano.

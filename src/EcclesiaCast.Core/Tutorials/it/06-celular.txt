@@ -1,0 +1,45 @@
+# Translated from ../06-celular.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Controllo dal telefono
+resumen: Scorri le diapositive dal telefono, senza cavi.
+icono: 📱
+orden: 6
+
+[paso]
+señalar: RemoteButton
+titulo: Il pulsante del telefono
+texto: Clicca su 📱 nella barra in alto (o Proiezione → «Controlla dal telefono…»). Si apre una finestra con un codice QR, l'indirizzo e un PIN di quattro cifre.
+
+[paso]
+abrir: ventana:celular
+resaltar: QrImage
+titulo: Inquadra il QR
+texto: Questo è il codice QR. Inquadralo con la fotocamera del telefono e il controllo si apre nel suo browser. Il telefono deve essere sulla stessa rete wifi di questo computer.
+
+[paso]
+abrir: ventana:celular
+resaltar: AddressBox
+titulo: Oppure scrivi l'indirizzo
+texto: Se non riesci a inquadrare, scrivi questo indirizzo nel browser del telefono. Funziona senza internet: basta la rete wifi della chiesa.
+
+[paso]
+abrir: ventana:celular
+resaltar: PinText
+titulo: Il PIN
+texto: Il PIN impedisce ad altri di usarlo. Si scrive una sola volta sul telefono, che poi lo ricorda. La prima volta Windows può chiedere della rete: accetta «reti private».
+texto-mac: Il PIN impedisce ad altri di usarlo. Si scrive una sola volta sul telefono, che poi lo ricorda. La prima volta il Mac può chiedere se consenti le connessioni: clicca su «Consenti».
+
+[paso]
+dibujo: celular-pin
+titulo: Così chiede il PIN
+texto: Sul telefono compare questa schermata. Scrivi i quattro numeri del PIN e tocca «Entra».
+
+[paso]
+dibujo: celular-control
+titulo: Così si vede il controllo
+texto: Scorri le diapositive con ◀ ▶, usi Clear, Black e Logo, accendi o spegni l'uscita e tocchi qualsiasi diapositiva o elemento della playlist. Cerca anche canti e versetti.
+
+[paso]
+señalar: ScreenButtons
+titulo: Pronto per il prossimo culto
+texto: Il controllo dal telefono resta acceso per la prossima volta. Si spegne dalla stessa finestra del 📱.

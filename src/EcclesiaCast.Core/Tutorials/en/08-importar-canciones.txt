@@ -1,0 +1,47 @@
+# Translated from ../08-importar-canciones.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Import songs from another program
+resumen: Bring your songs from ProPresenter, EasyWorship, Holyrics or PowerPoint.
+icono: 📥
+orden: 8
+
+[paso]
+señalar: MenuSongs
+abrir: menu:MenuSongs
+titulo: Songs menu
+texto: Open the Songs menu and choose «Bring songs from another program…». It's the same path as the «➕ Add» button on the Songs tab.
+
+[paso]
+señalar: SongsAddButton
+abrir: agregar
+titulo: The ➕ Add button
+texto: If you prefer this button, it offers the same paths: create from scratch, search online, «Bring from another program…» or import a single file. We choose «Bring from another program…».
+
+[paso]
+abrir: ventana:importar
+resaltar: SourceChoices
+titulo: Choose the program
+texto: This is the window. At the top choose ProPresenter, EasyWorship or Holyrics. Each option says how many songs it found, because it looks for where the program is installed. Then it imports them all.
+
+[paso]
+abrir: ventana:importar
+resaltar: BrowseButton
+titulo: If they are somewhere else
+texto: With «Choose folder…» you point to where they are: an external drive or a copy from another computer. In EasyWorship it is the folder with Songs.db and SongWords.db.
+
+[paso]
+abrir: ventana:importar-holyrics
+resaltar: HolyricsFiles
+titulo: Holyrics: its files
+texto: Holyrics saves songs encrypted. In Holyrics: Song → Export → Batch export. Here click «Open files…» and choose the .json (or .txt) files you saved.
+
+[paso]
+abrir: ventana:importar-powerpoint
+resaltar: PowerPointFiles
+titulo: From PowerPoint
+texto: With «Open files…» you pick one or more presentations: each is a song and each slide, a paragraph. In the list, 👁 shows how each turned out and the checkboxes choose which ones to import.
+
+[paso]
+señalar: SongsList
+titulo: If a song is already there
+texto: If a song is already in your library, the program asks what to do, so nothing is overwritten or duplicated without your say. Imported songs appear in this list and work without internet.

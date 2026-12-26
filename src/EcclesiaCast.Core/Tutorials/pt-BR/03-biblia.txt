@@ -1,0 +1,57 @@
+# Translated from ../03-biblia.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Projetar a Bíblia
+resumen: Procure uma passagem, use várias versões e mande para a tela.
+icono: 📖
+orden: 3
+
+[paso]
+señalar: BibleQueryRow
+titulo: A aba Bíblia
+texto: Aqui você escreve a passagem, por exemplo «joão 3:16» ou «sl 23», e aperta Enter. Não precisa escrever o nome completo do livro.
+
+[paso]
+señalar: MenuBibles
+abrir: menu:MenuBibles
+titulo: Importar e baixar Bíblias
+texto: No menu Bíblias você baixa versões da internet, importa a sua (JSON ou XML) ou passa um pacote de um computador para outro. Depois de baixadas, funcionam sem internet.
+
+[paso]
+señalar: BibleViewToggleButton
+abrir: vista:lista
+titulo: Modo lista
+texto: Os livros ficam em uma lista e, ao escolher um, você vê os capítulos e versículos. É a visão de sempre. Este botão diz a visão atual: agora diz «Lista», e ao clicar passa para Grade.
+
+[paso]
+señalar: BibleViewToggleButton
+abrir: vista:grilla
+titulo: Modo grade
+texto: Agora o botão diz «Grade»: os livros aparecem como cartões coloridos, com capítulos e versículos ao lado: tudo se acha de uma vez. Escrever uma referência e Enter funciona nas duas.
+
+[paso]
+señalar: VersionsRow
+titulo: Várias versões ao mesmo tempo
+texto: Um clique em uma versão a escolhe. Com Ctrl+clique você soma outra, e elas saem uma abaixo da outra na mesma tela: serve para ler duas ou três versões juntas.
+texto-mac: Um clique em uma versão a escolhe. Com ⌘+clique você soma outra, e elas saem uma abaixo da outra na mesma tela: serve para ler duas ou três versões juntas.
+
+[paso]
+señalar: BibleHistoryButton
+abrir: historial
+titulo: O Histórico
+texto: Guarda os versículos que você já projetou. Um clique em um deles o carrega e marca; clique duplo o projeta de novo. Também abre com a seta ↓ na caixa vazia.
+
+[paso]
+señalar: SlidesPanel
+titulo: O capítulo, no centro
+texto: O capítulo aparece aqui para ler: uma linha por versículo, com as duas versões lado a lado. Um clique coloca um na tela (você vê no LIVE) e as setas ← → mudam de versículo. «📖 Leitura ⇄» muda para cartões.
+
+[paso]
+señalar: PreviewFirstCheck
+titulo: Ver antes de projetar
+texto: Para revisar antes de mostrar, marque esta caixa: um clique deixa o versículo no PREVIEW, e com clique duplo ou Enter sai para a tela. Vale também para músicas, imagens e vídeos.
+
+[paso]
+señalar: MediaPanel
+abrir: pestana:biblia
+titulo: Um fundo para a Bíblia
+texto: Com a aba Bíblia aberta, clique direito em uma mídia → «Usar como fundo da Bíblia»: ele entra sozinho ao projetar versículos. O botão 🖼 acima deles diz qual está e deixa trocar ou tirar.

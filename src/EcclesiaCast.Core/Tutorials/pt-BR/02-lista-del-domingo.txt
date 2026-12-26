@@ -1,0 +1,37 @@
+# Translated from ../02-lista-del-domingo.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Montar a lista de domingo
+resumen: Músicas, passagens e mídia na ordem do culto.
+icono: 📋
+orden: 2
+
+[paso]
+señalar: PlaylistTools
+titulo: Uma playlist para o culto
+texto: Com ➕ você cria uma playlist e dá um nome, por exemplo «Domingo». Com ⧉ duplica a do domingo passado e só muda o que for preciso.
+
+[paso]
+señalar: SongsList
+titulo: Adicione as músicas
+texto: Clique direito em uma música e «Adicionar à playlist». Repita com cada uma, na ordem em que serão cantadas.
+
+[paso]
+señalar: AddPassageButton
+titulo: Adicione as passagens da Bíblia
+texto: Na aba Bíblia, carregue a passagem e clique em «➕ Playlist». Ela fica na lista junto com as músicas, pronta para a hora da leitura.
+
+[paso]
+señalar: MediaPanel
+titulo: Adicione vídeos e imagens
+texto: Clique direito em um vídeo, imagem, PDF ou PowerPoint da barra de mídia e «Adicionar à playlist». Serve para avisos ou um vídeo de testemunho.
+texto-mac: Clique direito em um vídeo, imagem ou PDF da barra de mídia e «Adicionar à playlist». Serve para avisos ou um vídeo de testemunho.
+
+[paso]
+señalar: PlaylistList
+titulo: Ordene a lista
+texto: Com o clique direito em um item você escolhe Subir, Descer ou Remover da playlist. Um clique carrega o item; clique duplo o projeta.
+
+[paso]
+señalar: SlidesPanel
+titulo: No culto: só as setas
+texto: Com a playlist em uso, a seta → passa sozinha para o próximo item quando uma música termina. Não precisa procurar nada no meio do culto. Tudo funciona sem internet.

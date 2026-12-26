@@ -1,0 +1,47 @@
+# Translated from ../07-placas-de-nombre.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Tarjas de nome
+resumen: Mostre quem prega ou canta, em um cartão embaixo.
+icono: 🏷
+orden: 7
+
+[paso]
+señalar: ToolsTabs
+titulo: As ferramentas de texto
+texto: Embaixo à direita ficam as ferramentas para escrever na tela: texto rápido, aviso no rodapé, tarjas, destacar, notas, música e tempos. Cada uma é uma aba. A linha de cima se arrasta para dar mais ou menos altura.
+
+[paso]
+señalar: TabPlates
+abrir: herramienta:TabPlates
+titulo: A aba Tarjas
+texto: Agora estamos em Tarjas. Uma tarja («lower third») é um cartão com o nome de quem fala ou canta, embaixo à esquerda. Sai no projetor e também na transmissão.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Nome e função
+texto: Escreva o nome, por exemplo «Pastor Juan Pérez», e se quiser uma função: «Pregação», «Louvor». Dá para colocar um logo ou imagem com «Escolher…».
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Crie o estilo
+texto: «✏ Design…» muda cores, tamanho, fontes, lugar e como entra e sai.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Só para a transmissão
+texto: Marque «Esta tarja só na transmissão» para sair no OBS e não no projetor. «Todas só na transmissão», acima da lista, faz isso com todas. Vê-se na aba TRANSMISSÃO, ao lado do LIVE.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Quanto dura
+texto: Em «Dura» você escolhe quanto fica. «Mostrar» (ou Enter no nome) coloca na tela e a letra se esconde até a tarja sair: com «Remover», Clear, Black, Logo ou projetando outra coisa. O texto rápido não: fica sobre a tarja.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Salvas para a próxima
+texto: Ficam em «Salvas», na sua ordem: arraste para organizar. Clique duplo mostra, ✏ muda e 🗑 apaga. «Limpar» esvazia os campos sem apagar nenhuma.

@@ -1,0 +1,58 @@
+# Translated from ../01-crear-cancion.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Creare un canto nuovo
+resumen: Scrivilo o incolla il testo, oppure prendilo da internet, e proiettalo.
+icono: 🎵
+orden: 1
+
+[paso]
+señalar: LibraryPanel
+abrir: pestana:canciones
+titulo: Inizia dai canti
+texto: Qui ci sono tutti i tuoi canti, nella scheda «Canti». Prima di crearne uno, prova a cercarlo in alto: forse c'è già.
+
+[paso]
+señalar: SongsAddButton
+abrir: agregar
+titulo: Il pulsante ➕ Aggiungi
+texto: Apre questo menu con quattro strade: creare da zero, cercare su internet, portare da un altro programma o importare un file. Prima, «Crea da zero».
+
+[paso]
+abrir: ventana:editor
+resaltar: TitleBox
+titulo: Metti il titolo
+texto: Si apre l'editor dei canti, vuoto. In alto scrivi il titolo; l'artista e i diritti sono facoltativi. Le parole dubbie sono sottolineate in rosso.
+
+[paso]
+abrir: ventana:editor
+resaltar: LyricsBox
+titulo: Scrivi o incolla il testo
+texto: Questo è il riquadro del testo. Incollalo qui: ogni paragrafo, separato da una riga vuota, è una diapositiva. Con Ritornello, Strofa o Ponte, in alto, si scrive una riga come [Coro]. Non si proietta.
+
+[paso]
+señalar: SongsAddButton
+abrir: agregar
+titulo: Oppure prendilo da internet
+texto: Se non vuoi scriverlo, «Cerca su internet…» lo trova per titolo, artista o una frase del testo, e lo porta pronto da usare.
+
+[paso]
+abrir: ventana:buscar
+resaltar: QueryBox
+titulo: Cerca per titolo o per una frase
+texto: Scrivi il titolo, l'artista o un pezzo del testo che ricordi, e cerca. Il canto che importi resta salvato e funziona senza internet.
+
+[paso]
+abrir: ventana:buscar
+resaltar: ResultsList
+titulo: Scegli e controlla il testo
+texto: Un clic su un risultato mostra il testo a destra per rivederlo e correggerlo. Quando va bene, «Importa nella libreria» lo aggiunge al tuo elenco.
+
+[paso]
+señalar: SongsList
+titulo: È già nel tuo elenco
+texto: Il canto nuovo compare qui. Un clic lo carica; doppio clic lo proietta dalla prima diapositiva. Con il clic destro lo modifichi, duplichi o elimini.
+
+[paso]
+señalar: SlidesPanel
+titulo: Guarda le diapositive
+texto: Qui si vedono le parti del canto. Un clic ne mette una sullo schermo, e con le frecce ← → vai avanti e indietro in diretta.

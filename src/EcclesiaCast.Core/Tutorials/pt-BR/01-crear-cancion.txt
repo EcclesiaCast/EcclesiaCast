@@ -1,0 +1,58 @@
+# Translated from ../01-crear-cancion.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Criar uma música nova
+resumen: Escreva ou cole a letra, ou traga da internet, e projete.
+icono: 🎵
+orden: 1
+
+[paso]
+señalar: LibraryPanel
+abrir: pestana:canciones
+titulo: Comece pelas músicas
+texto: Aqui ficam todas as suas músicas, na aba «Músicas». Antes de criar uma, tente procurar acima: talvez ela já esteja lá.
+
+[paso]
+señalar: SongsAddButton
+abrir: agregar
+titulo: O botão ➕ Adicionar
+texto: Abre este menu com quatro caminhos: criar do zero, procurar na internet, trazer de outro programa ou importar um arquivo. Primeiro, «Criar do zero».
+
+[paso]
+abrir: ventana:editor
+resaltar: TitleBox
+titulo: Coloque o título
+texto: O editor de músicas abre vazio. Em cima você escreve o título; o artista e os direitos são opcionais. As palavras duvidosas aparecem sublinhadas em vermelho.
+
+[paso]
+abrir: ventana:editor
+resaltar: LyricsBox
+titulo: Escreva ou cole a letra
+texto: Este é o campo da letra. Cole aqui: cada parágrafo, separado por uma linha em branco, é um slide. Com Coro, Estrofe ou Ponte, em cima, entra uma linha como [Coro]. Ela não é projetada.
+
+[paso]
+señalar: SongsAddButton
+abrir: agregar
+titulo: Ou traga da internet
+texto: Se não quiser digitar, «Procurar na internet…» encontra pelo título, pelo artista ou por uma frase da letra, e traz pronta para usar.
+
+[paso]
+abrir: ventana:buscar
+resaltar: QueryBox
+titulo: Procure pelo título ou por uma frase
+texto: Digite o título, o artista ou um trecho da letra que você lembra e procure. A música importada fica salva e funciona sem internet.
+
+[paso]
+abrir: ventana:buscar
+resaltar: ResultsList
+titulo: Escolha e veja a letra
+texto: Um clique em um resultado mostra a letra à direita para revisar e corrigir. Quando estiver certa, «Importar para a biblioteca» adiciona à sua lista.
+
+[paso]
+señalar: SongsList
+titulo: Já está na sua lista
+texto: A música nova aparece aqui. Um clique a carrega; clique duplo projeta desde o primeiro slide. Com o clique direito você edita, duplica ou exclui.
+
+[paso]
+señalar: SlidesPanel
+titulo: Veja os slides
+texto: Aqui aparecem as partes da música. Um clique coloca uma na tela, e com as setas ← → você avança e volta ao vivo.

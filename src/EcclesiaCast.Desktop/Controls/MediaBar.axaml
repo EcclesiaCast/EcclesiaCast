@@ -135,15 +135,15 @@
                 <!-- Desenfoque: sirve para imágenes y para videos -->
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
                             Margin="14,0,0,0">
-                    <TextBlock Text="Desenfoque" FontSize="11" VerticalAlignment="Center"
+                    <TextBlock Text="{t:T Transmision.Editor.Desenfoque}" FontSize="11" VerticalAlignment="Center"
                                Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0"/>
                     <controls:NumericField Name="BlurBox" Minimum="0" Maximum="100" Step="5" Decimals="0"
                                            Value="{Binding BackgroundBlur}"
-                                           ToolTip.Tip="Difumina el fondo en vivo para que la letra se lea. 0 = nítido."/>
+                                           ToolTip.Tip="{t:T Medios.Barra.DesenfoqueAyuda}"/>
                     <Button Name="ClearBlurButton" Classes="sign" Content="✕" FontSize="11" Padding="7,3" Margin="4,0,0,0"
                             Theme="{StaticResource DarkButton}"
                             Command="{Binding ClearBlurCommand}"
-                            ToolTip.Tip="Volver el fondo nítido"/>
+                            ToolTip.Tip="{t:T Medios.Barra.Nitido}"/>
                 </StackPanel>
 
                 <!-- Brillo (tanda O de la 1.6.1): queda en la pestaña del medio,
@@ -172,27 +172,27 @@
                             Theme="{StaticResource DarkButton}"
                             Command="{Binding ToggleBackgroundSoundCommand}"
                             IsVisible="{Binding IsBackgroundMuted}"
-                            AutomationProperties.Name="Dar sonido al video"
-                            ToolTip.Tip="Este video se proyecta sin sonido. Clic: que suene (queda guardado en sus Propiedades).">
+                            AutomationProperties.Name="{t:T Principal.Video.ConSonidoNombre}"
+                            ToolTip.Tip="{t:T Medios.Barra.SinSonidoAyuda}">
                         <StackPanel Orientation="Horizontal">
                             <PathIcon Data="{StaticResource MutedSign}" Width="11" Height="11" VerticalAlignment="Center"/>
-                            <TextBlock Text=" Sin sonido" VerticalAlignment="Center"/>
+                            <TextBlock Text="{t:T Medios.Barra.SinSonido}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                     <Button Name="BackgroundSoundOffButton" FontSize="11" Padding="8,3"
                             Theme="{StaticResource DarkButton}"
                             Command="{Binding ToggleBackgroundSoundCommand}"
                             IsVisible="{Binding !IsBackgroundMuted}"
-                            AutomationProperties.Name="Silenciar el video"
-                            ToolTip.Tip="Este video suena. Clic: silenciarlo (queda guardado en sus Propiedades).">
+                            AutomationProperties.Name="{t:T Principal.Video.SilenciarNombre}"
+                            ToolTip.Tip="{t:T Medios.Barra.ConSonidoAyuda}">
                         <StackPanel Orientation="Horizontal">
                             <PathIcon Data="{StaticResource SpeakerSign}" Width="11" Height="11" VerticalAlignment="Center"/>
-                            <TextBlock Text=" Con sonido" VerticalAlignment="Center"/>
+                            <TextBlock Text="{t:T Medios.Barra.ConSonido}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                 </StackPanel>
 
-                <TextBlock Text="FONDO EN PANTALLA" FontSize="10" FontWeight="SemiBold"
+                <TextBlock Text="{t:T Medios.Barra.FondoEnPantalla}" FontSize="10" FontWeight="SemiBold"
                            Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center"/>
             </DockPanel>
         </Border>
@@ -208,8 +208,8 @@
                           VerticalAlignment="Center" Margin="0,0,4,0"/>
                 <Slider Name="MediaScaleSlider" Width="92" Minimum="0.7" Maximum="2.5" TickFrequency="0.1"
                         IsSnapToTickEnabled="True" Value="{Binding MediaCardScale}"
-                        AutomationProperties.Name="Tamaño de los medios"
-                        ToolTip.Tip="{controls:Keys 'Tamaño de las tarjetas de medios. También: Ctrl + rueda del mouse sobre la barra.'}"/>
+                        AutomationProperties.Name="{t:T Medios.Barra.Tamano}"
+                        ToolTip.Tip="{t:T Medios.Barra.TamanoAyuda}"/>
             </StackPanel>
             <ListBox Name="MediaTabsList" ItemsSource="{Binding MediaTabs}" SelectedItem="{Binding SelectedMediaTab}"
                      Background="Transparent" BorderThickness="0"
@@ -249,7 +249,7 @@
                                 <PathIcon Name="MuteIcon" DockPanel.Dock="Right" Data="{StaticResource MutedSign}"
                                           Width="11" Height="11" Margin="4,0,0,0" VerticalAlignment="Center"
                                           Foreground="{StaticResource MutedBrush}"
-                                          ToolTip.Tip="Esta pestaña está silenciada">
+                                          ToolTip.Tip="{t:T Medios.Barra.PestanaSilenciada}">
                                     <PathIcon.IsVisible>
                                         <MultiBinding Converter="{x:Static conv:Converters.InSet}">
                                             <Binding/>
@@ -318,11 +318,11 @@
                             HorizontalAlignment="Center" VerticalAlignment="Center"
                             IsVisible="{Binding !MediaEmptyIsCarousel}">
                     <TextBlock Theme="{StaticResource PlaceholderText}" FontSize="11" Margin="0"
-                               Text="Agregá imágenes o videos con "/>
+                               Text="{t:T Medios.Barra.VacioAntes}"/>
                     <PathIcon Data="{StaticResource TraySign}" Width="10" Height="10"
                               Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
                     <TextBlock Theme="{StaticResource PlaceholderText}" FontSize="11" Margin="0"
-                               Text=" y aplicalos con un clic."/>
+                               Text="{t:T Medios.Barra.VacioDespues}"/>
                 </StackPanel>
                 <!-- Un carrusel vacío explica cómo arranca, como en WPF -->
                 <TextBlock Name="MediaEmptyCarousel" Theme="{StaticResource PlaceholderText}" FontSize="11"
@@ -373,24 +373,24 @@
                                                 BorderBrush="{StaticResource LiveBrush}" BorderThickness="2"/>
                                         <!-- Se reproduce por internet: sin conexión no anda -->
                                         <Border Classes="badge" IsVisible="{Binding IsYouTube}"
-                                                ToolTip.Tip="Se reproduce por internet. Clic derecho → Descargar para uso local, para no depender de la conexión.">
+                                                ToolTip.Tip="{t:T Medios.Barra.InternetAyuda}">
                                             <StackPanel Orientation="Horizontal">
                                                 <PathIcon Data="{StaticResource GlobeSign}"/>
-                                                <TextBlock Text=" internet"/>
+                                                <TextBlock Text="{t:T Medios.Barra.Internet}"/>
                                             </StackPanel>
                                         </Border>
                                         <!-- Una página web guardada: un clic la abre en el panel web -->
                                         <Border Classes="badge" IsVisible="{Binding IsWeb}"
-                                                ToolTip.Tip="Una página web. Un clic la abre en el panel web; se proyecta con sus botones.">
+                                                ToolTip.Tip="{t:T Medios.Barra.PaginaAyuda}">
                                             <StackPanel Orientation="Horizontal">
                                                 <PathIcon Data="{StaticResource GlobeSign}"/>
-                                                <TextBlock Text=" página"/>
+                                                <TextBlock Text="{t:T Medios.Barra.Pagina}"/>
                                             </StackPanel>
                                         </Border>
                                         <!-- Una ventana de otro programa guardada: un clic la busca y la proyecta -->
                                         <Border Classes="badge" IsVisible="{Binding IsWindow}"
-                                                ToolTip.Tip="Una ventana de otro programa. Un clic la proyecta en vivo, si el programa está abierto.">
-                                            <TextBlock><Run Classes="sign" Text="🖥"/><Run Text=" ventana"/></TextBlock>
+                                                ToolTip.Tip="{t:T Medios.Barra.VentanaAyuda}">
+                                            <TextBlock><Run Classes="sign" Text="🖥"/><Run Text="{t:T Medios.Barra.Ventana}"/></TextBlock>
                                         </Border>
                                     </Panel>
                                 </Border>

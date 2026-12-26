@@ -10,10 +10,11 @@ namespace EcclesiaCast.Core.Bible;
 /// </summary>
 public static partial class BibleReferenceParser
 {
-    // The verse may follow the chapter after ":" or ".", or just a space
+    // The verse may follow the chapter after ":", "." or "," (Italian writes
+    // «3,16»), or just a space
     // ("juan 3 16"), which is the fastest to type without looking. A range
     // can also be said the way it is read aloud: "juan 8 del 5 al 10".
-    [GeneratedRegex(@"^\s*(?<book>.+?)\s+(?<chapter>\d{1,3})(?:(?:\s*[:.]\s*|\s+(?:del?\s+)?)(?<vstart>\d{1,3})(?:(?:\s*[-–]\s*|\s+al?\s+)(?<vend>\d{1,3}))?)?\s*$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^\s*(?<book>.+?)\s+(?<chapter>\d{1,3})(?:(?:\s*[:.,]\s*|\s+(?:del?\s+)?)(?<vstart>\d{1,3})(?:(?:\s*[-–]\s*|\s+al?\s+)(?<vend>\d{1,3}))?)?\s*$", RegexOptions.IgnoreCase)]
     private static partial Regex Pattern();
 
     /// <param name="books">

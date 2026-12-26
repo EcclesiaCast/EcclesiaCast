@@ -1,0 +1,66 @@
+# Translated from ../11-durante-la-reunion.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Durante o culto
+resumen: Destacar palavras, notas para o palco e o controle dos tempos.
+icono: ⏱
+orden: 11
+
+[paso]
+señalar: ToolsTabs
+titulo: Três ajudas para o culto
+texto: «Destacar» marca palavras no que é projetado. «Notas» e «Tempos» ajudam quem está à frente. As três ficam embaixo à direita; vamos ver uma por uma.
+
+[paso]
+señalar: HighlightBox
+abrir: herramienta:TabHighlight
+titulo: Destacar uma palavra
+texto: Com algo já projetado, escreva uma palavra ou frase: ela é pintada na hora em todas as vezes que aparece. Para várias, separe com ; («graça; fé»).
+
+[paso]
+señalar: LiveView
+abrir: herramienta:TabHighlight
+titulo: Ou marque com o mouse
+texto: No LIVE, clique em uma palavra ou arraste sobre uma frase: só aquela vez é destacada. Com Shift você soma outra marca. Clicar em algo já marcado remove.
+
+[paso]
+señalar: HighlightClearButton
+abrir: herramienta:TabHighlight
+titulo: Tirar o destaque
+texto: «Remover o destaque» apaga todas as marcas. Elas também somem sozinhas quando você passa para outro slide.
+
+[paso]
+señalar: StageNotesBox
+abrir: herramienta:TabNotes
+titulo: Notas
+texto: Escreva os pontos da mensagem ou um aviso para a banda. Saem só na tela do palco: a congregação nunca vê.
+
+[paso]
+señalar: StageNotesButtons
+abrir: herramienta:TabNotes
+titulo: Mande para o palco
+texto: «Mostrar» (ou Ctrl+Enter) envia; se mudar as notas, clique de novo. «Remover» as tira. Aparecem em um design de palco com notas, como «Predicador».
+texto-mac: «Mostrar» (ou ⌘+Enter) envia; se mudar as notas, clique de novo. «Remover» as tira. Aparecem em um design de palco com notas, como «Predicador».
+
+[paso]
+señalar: StageButton
+abrir: herramienta:TabNotes
+titulo: A tela do palco
+texto: «🎭 Palco» a liga. Com o ▾ ao lado você escolhe o design («Predicador», por exemplo), a tela onde vai e pode editar os palcos.
+
+[paso]
+señalar: SectionsList
+abrir: herramienta:TabTimes
+titulo: Tempos: as partes
+texto: Dê nome e minutos a cada parte. O círculo escolhe com qual você trabalha, ▲ e ▼ movem, ✕ remove e «＋ Seção» soma outra.
+
+[paso]
+señalar: SectionTimerButtons
+abrir: herramienta:TabTimes
+titulo: Controle o relógio
+texto: ▶ inicia ou pausa, ⟲ volta ao total, ±1 min ajusta e «Próxima ⏭» muda de parte. Passado o tempo, fica vermelho. Para ver no palco, adicione o quadro «Temporizador».
+
+[paso]
+señalar: StopwatchRow
+abrir: herramienta:TabTimes
+titulo: O cronômetro
+texto: Conta desde que você abriu o programa: zere com ⟲ quando o culto começar e clique em «▶ Iniciar». O palco «Predicador» o mostra.

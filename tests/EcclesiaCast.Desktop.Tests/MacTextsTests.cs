@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using EcclesiaCast.Presentation.Platform;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -30,7 +31,18 @@ public sealed partial class MacTextsTests
     [
         // The button is only there where a window can be captured (Feature.WindowCapture): not on the Mac.
         ("Proyectar otra ventana de esta computadora (un PowerPoint", "«🖥 Ventana» de la barra de medios: no está en la Mac (HasWindowCapture)"),
+        ("Cancelar PowerPoint", "sólo se ve mientras PowerPoint convierte una presentación, que en la Mac no pasa"),
+        ("desde PowerPoint", "importa la letra leyendo el archivo .pptx: no hace falta el programa"),
+        ("PowerPoint", "el nombre del origen de «Traer canciones», que lee el archivo"),
+        ("La versión de Mac está en beta", "la ventana «Lo que todavía no está» compara con Windows a propósito"),
+        ("Elegir con la ventana de Windows", "ventana de elegir otra ventana: no está en la Mac"),
+        ("El selector de Windows", "ventana de elegir otra ventana: no está en la Mac"),
+        ("Windows rodea la ventana elegida", "ventana de elegir otra ventana: no está en la Mac"),
     ];
+
+    // The bare name of a program is an exception only when it is the whole text.
+    private static bool Stays(string text, string exception) =>
+        exception == "PowerPoint" ? text == exception : text.Contains(exception, StringComparison.Ordinal);
 
     [Fact]
     public void No_screen_of_the_Mac_says_Ctrl_Supr_Windows_the_Explorer_or_F1_to_F4()
@@ -39,7 +51,7 @@ public sealed partial class MacTextsTests
         foreach (var (file, text) in TextsOfEveryScreen())
         {
             var mac = KeyNames.Text(PlatformSystem.Mac, text);
-            if (Forbidden().IsMatch(mac) && !Stay.Any(s => text.Contains(s.Contains, StringComparison.Ordinal)))
+            if (Forbidden().IsMatch(mac) && !Stay.Any(s => Stays(text, s.Contains)))
                 found.Add($"{file}: {text}");
         }
 
@@ -51,9 +63,9 @@ public sealed partial class MacTextsTests
     {
         var all = TextsOfEveryScreen().Select(t => t.Text).ToList();
 
-        Assert.All(Stay, s => Assert.Contains(all, text => text.Contains(s.Contains, StringComparison.Ordinal)));
+        Assert.All(Stay, s => Assert.Contains(all, text => Stays(text, s.Contains)));
         // Few and named.
-        Assert.True(Stay.Length <= 3);
+        Assert.True(Stay.Length <= 8);
     }
 
     [Fact]
@@ -98,6 +110,10 @@ public sealed partial class MacTextsTests
         var keys = KeysText().Matches(value);
         if (keys.Count > 0)
             return keys.Select(m => m.Groups["text"].Value.Replace("''", "'"));
+
+        // A text of the program, by its key: what it says in Spanish.
+        if (value.StartsWith("{t:T ", StringComparison.Ordinal))
+            return [TextLookup.Get(value[5..^1].Trim())];
 
         return value.StartsWith('{') ? [] : [string.Join(' ', value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))];
     }

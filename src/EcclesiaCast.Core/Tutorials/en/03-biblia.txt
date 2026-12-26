@@ -1,0 +1,57 @@
+# Translated from ../03-biblia.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Project the Bible
+resumen: Find a passage, use several versions and send it to the screen.
+icono: 📖
+orden: 3
+
+[paso]
+señalar: BibleQueryRow
+titulo: The Bible tab
+texto: Type the passage here, for example «john 3:16» or «ps 23», and press Enter. You don't need to type the full name of the book.
+
+[paso]
+señalar: MenuBibles
+abrir: menu:MenuBibles
+titulo: Import and download Bibles
+texto: In the Bibles menu you download versions from the internet, import your own (JSON or XML) or move a package between computers. Once downloaded, they work without internet.
+
+[paso]
+señalar: BibleViewToggleButton
+abrir: vista:lista
+titulo: List mode
+texto: Books are in a list, and picking one shows its chapters and verses. It's the classic view. This button names the current view: now it says «List», and clicking it switches to Grid.
+
+[paso]
+señalar: BibleViewToggleButton
+abrir: vista:grilla
+titulo: Grid mode
+texto: Now the button says «Grid»: books show as colored cards, with chapters and verses alongside: everything at a glance. Typing a reference and Enter works in both.
+
+[paso]
+señalar: VersionsRow
+titulo: Several versions at once
+texto: One click on a version chooses it. With Ctrl+click you add another, and they show one below the other on the same screen: good for reading two or three versions together.
+texto-mac: One click on a version chooses it. With ⌘+click you add another, and they show one below the other on the same screen: good for reading two or three versions together.
+
+[paso]
+señalar: BibleHistoryButton
+abrir: historial
+titulo: The History
+texto: It keeps the verses you have projected. One click loads and marks one; double-click projects it again. It also opens with the ↓ arrow in the empty box.
+
+[paso]
+señalar: SlidesPanel
+titulo: The chapter, in the middle
+texto: The chapter appears here to read: one row per verse, with both versions side by side. One click puts one on screen (see it on LIVE) and ← → move between verses. «📖 Reading ⇄» switches to cards.
+
+[paso]
+señalar: PreviewFirstCheck
+titulo: Preview before projecting
+texto: To check before showing, tick this box: one click leaves the verse in PREVIEW, and double-click or Enter sends it to the screen. It works for songs, images and videos too.
+
+[paso]
+señalar: MediaPanel
+abrir: pestana:biblia
+titulo: A background for the Bible
+texto: With the Bible tab open, right-click a media item → «Use as Bible background»: it comes on by itself when projecting verses. The 🖼 button above them says which one is set, and lets you change or remove it.

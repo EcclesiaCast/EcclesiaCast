@@ -1,0 +1,37 @@
+# Translated from ../02-lista-del-domingo.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Build Sunday's list
+resumen: Songs, passages and media in the order of the service.
+icono: 📋
+orden: 2
+
+[paso]
+señalar: PlaylistTools
+titulo: A playlist for the service
+texto: With ➕ you create a new playlist and name it, for example «Sunday». With ⧉ you duplicate last Sunday's and change only what is needed.
+
+[paso]
+señalar: SongsList
+titulo: Add the songs
+texto: Right-click a song and choose «Add to the playlist». Repeat with each one, in the order they will be sung.
+
+[paso]
+señalar: AddPassageButton
+titulo: Add the Bible passages
+texto: On the Bible tab, load the passage and click «➕ Playlist». It stays on the list with the songs, ready for the reading.
+
+[paso]
+señalar: MediaPanel
+titulo: Add videos and images
+texto: Right-click a video, image, PDF or PowerPoint in the media bar and «Add to the playlist». Good for announcements or a testimony video.
+texto-mac: Right-click a video, image or PDF in the media bar and «Add to the playlist». Good for announcements or a testimony video.
+
+[paso]
+señalar: PlaylistList
+titulo: Order the list
+texto: Right-click an item to choose Move up, Move down or Remove from playlist. One click loads the item; double-click projects it.
+
+[paso]
+señalar: SlidesPanel
+titulo: During the service: just arrows
+texto: With the playlist in use, the → arrow goes to the next item by itself when a song ends. No need to search in the middle of the service. It all works without internet.

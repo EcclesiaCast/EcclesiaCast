@@ -132,21 +132,74 @@ public static class TutorialFile
         return true;
     }
 
-    /// <summary>The tutorials that ship inside the program, in their order.</summary>
-    public static IReadOnlyList<Tutorial> LoadBuiltIn()
+    /// <summary>
+    /// The tutorials that ship inside the program, in their order. They are
+    /// written in Spanish; <paramref name="language"/> («pt-BR», «en», «it»)
+    /// reads the words from <c>Tutorials/&lt;language&gt;/</c>, and what a
+    /// translation lacks, a whole file or one step, stays in Spanish.
+    /// </summary>
+    public static IReadOnlyList<Tutorial> LoadBuiltIn(string? language = null)
+    {
+        var spanish = LoadFolder(ResourcePrefix);
+        if (language is not { Length: > 0 })
+            return Sort(spanish);
+
+        var translated = LoadFolder($"{ResourcePrefix}{language}/").ToDictionary(t => t.Id, StringComparer.OrdinalIgnoreCase);
+        return Sort(spanish.Select(t => translated.TryGetValue(t.Id, out var other) ? Translated(t, other) : t));
+    }
+
+    /// <summary>
+    /// The words of <paramref name="translation"/> over <paramref name="spanish"/>.
+    /// What each step lights and opens is always the Spanish file's; a step is
+    /// found by those names, in order. A translation that lacks steps is only
+    /// searched as far back as it can have moved, so two steps that light the
+    /// same thing are not mistaken for each other.
+    /// </summary>
+    public static Tutorial Translated(Tutorial spanish, Tutorial translation)
+    {
+        ArgumentNullException.ThrowIfNull(spanish);
+        ArgumentNullException.ThrowIfNull(translation);
+        var next = 0;
+        var lacking = Math.Max(0, spanish.Steps.Count - translation.Steps.Count);
+        var steps = spanish.Steps.Select((step, at) =>
+        {
+            for (var i = Math.Max(next, at - lacking); i < translation.Steps.Count && i <= at; i++)
+            {
+                var other = translation.Steps[i];
+                if ((other.Target, other.Open, other.Highlight, other.Picture) != (step.Target, step.Open, step.Highlight, step.Picture))
+                    continue;
+
+                next = i + 1;
+                return step with { Title = other.Title, Text = other.Text, MacTitle = other.MacTitle, MacText = other.MacText };
+            }
+
+            return step;
+        }).ToList();
+
+        return spanish with
+        {
+            Title = translation.Title,
+            Summary = translation.Summary,
+            MacTitle = translation.MacTitle,
+            MacSummary = translation.MacSummary,
+            Steps = steps,
+        };
+    }
+
+    private static List<Tutorial> LoadFolder(string prefix)
     {
         var assembly = typeof(TutorialFile).Assembly;
         var found = new List<Tutorial>();
-        foreach (var name in assembly.GetManifestResourceNames().Where(n => n.StartsWith(ResourcePrefix, StringComparison.Ordinal)))
+        foreach (var name in assembly.GetManifestResourceNames().Where(n => n.StartsWith(prefix, StringComparison.Ordinal) && n.IndexOf('/', prefix.Length) < 0))
         {
             using var stream = assembly.GetManifestResourceStream(name)!;
             using var reader = new StreamReader(stream, Encoding.UTF8);
-            var id = Path.GetFileNameWithoutExtension(name[ResourcePrefix.Length..]);
+            var id = Path.GetFileNameWithoutExtension(name[prefix.Length..]);
             if (TryParse(id, reader.ReadToEnd(), out var tutorial, out _) && tutorial is not null)
                 found.Add(tutorial);
         }
 
-        return Sort(found);
+        return found;
     }
 
     /// <summary>
@@ -154,9 +207,9 @@ public static class TutorialFile
     /// (the church's own, or a translation): the same name replaces the
     /// built-in one. A file that does not read is left out, never an error.
     /// </summary>
-    public static IReadOnlyList<Tutorial> LoadAll(string? folder)
+    public static IReadOnlyList<Tutorial> LoadAll(string? folder, string? language = null)
     {
-        var all = LoadBuiltIn().ToDictionary(t => t.Id, StringComparer.OrdinalIgnoreCase);
+        var all = LoadBuiltIn(language).ToDictionary(t => t.Id, StringComparer.OrdinalIgnoreCase);
         if (folder is { Length: > 0 } && Directory.Exists(folder))
         {
             foreach (var path in Directory.EnumerateFiles(folder, "*.txt"))

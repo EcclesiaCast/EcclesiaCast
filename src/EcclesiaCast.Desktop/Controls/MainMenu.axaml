@@ -16,69 +16,69 @@
 
     <Menu Name="Bar" Padding="6,2" FontSize="12">
 
-        <MenuItem Header="_Archivo">
-            <MenuItem Header="Guardar una copia de la biblioteca…" Command="{Binding SaveBackupCommand}"/>
-            <MenuItem Header="Restaurar desde una copia…" Command="{Binding RestoreBackupCommand}"/>
+        <MenuItem Header="{t:T Menu.Archivo.Titulo}">
+            <MenuItem Header="{t:T Menu.Archivo.GuardarCopia}" Command="{Binding SaveBackupCommand}"/>
+            <MenuItem Header="{t:T Menu.Archivo.Restaurar}" Command="{Binding RestoreBackupCommand}"/>
             <MenuItem Header="{t:T Menu.Archivo.BuscarFaltan}" Command="{Binding FindMissingFilesCommand}"
                       ToolTip.Tip="{t:T Menu.Archivo.BuscarFaltanAyuda}"/>
             <Separator/>
-            <MenuItem Header="Ajustes…" InputGesture="{OnPlatform Ctrl+OemComma, macOS=Meta+OemComma}"
+            <MenuItem Header="{t:T Menu.Archivo.Ajustes}" InputGesture="{OnPlatform Ctrl+OemComma, macOS=Meta+OemComma}"
                       Tag="{x:Static local:MenuRequest.Settings}"
-                      ToolTip.Tip="Pantallas, sonido, transiciones, celular, rendimiento, actualizaciones y aspecto, todo en una ventana."/>
+                      ToolTip.Tip="{t:T Menu.Archivo.AjustesAyuda}"/>
             <Separator/>
-            <MenuItem Header="Salir" Tag="{x:Static local:MenuRequest.Exit}"/>
+            <MenuItem Header="{t:T Menu.Archivo.Salir}" Tag="{x:Static local:MenuRequest.Exit}"/>
         </MenuItem>
 
-        <MenuItem Header="_Edición">
-            <MenuItem Header="Nueva canción" Command="{Binding NewSongCommand}"/>
-            <MenuItem Header="Editar la canción elegida" Command="{Binding EditSongCommand}"/>
+        <MenuItem Header="{t:T Menu.Edicion.Titulo}">
+            <MenuItem Header="{t:T Canciones.Editor.TituloNueva}" Command="{Binding NewSongCommand}"/>
+            <MenuItem Header="{t:T Menu.Edicion.EditarCancion}" Command="{Binding EditSongCommand}"/>
             <MenuItem Header="{t:T Menu.Edicion.NuevoSermon}" Command="{Binding NewSermonCommand}"/>
             <MenuItem Header="{t:T Menu.Edicion.NuevoQr}" Command="{Binding NewQrAnnouncementCommand}"/>
             <Separator/>
-            <MenuItem Header="Nueva playlist" Command="{Binding NewPlaylistCommand}"/>
+            <MenuItem Header="{t:T Playlist.Nueva.Titulo}" Command="{Binding NewPlaylistCommand}"/>
             <Separator/>
-            <MenuItem Header="Temas…" Command="{Binding OpenThemesCommand}"/>
-            <MenuItem Header="Logos…" Command="{Binding OpenLogosCommand}"/>
-            <MenuItem Header="Papelera…" Command="{Binding OpenTrashCommand}"/>
+            <MenuItem Header="{t:T Menu.Edicion.Temas}" Command="{Binding OpenThemesCommand}"/>
+            <MenuItem Header="{t:T Menu.Edicion.Logos}" Command="{Binding OpenLogosCommand}"/>
+            <MenuItem Header="{t:T Menu.Edicion.Papelera}" Command="{Binding OpenTrashCommand}"/>
             <Separator/>
-            <MenuItem Header="Buscar en todo" InputGesture="{OnPlatform Ctrl+K, macOS=Meta+K}"
+            <MenuItem Header="{t:T Menu.Edicion.BuscarTodo}" InputGesture="{OnPlatform Ctrl+K, macOS=Meta+K}"
                       Command="{Binding SearchEverythingCommand}"/>
         </MenuItem>
 
-        <MenuItem Name="MenuSongs" Header="_Canciones">
-            <MenuItem Header="Crear canción desde cero…" Command="{Binding NewSongCommand}"
-                      ToolTip.Tip="Una canción nueva en blanco, para escribir o pegar la letra"/>
+        <MenuItem Name="MenuSongs" Header="{t:T Menu.Canciones.Titulo}">
+            <MenuItem Header="{t:T Menu.Canciones.DesdeCero}" Command="{Binding NewSongCommand}"
+                      ToolTip.Tip="{t:T Menu.Canciones.DesdeCeroAyuda}"/>
             <Separator/>
-            <MenuItem Header="Buscar canciones en internet…" Command="{Binding SearchSongsOnlineCommand}"/>
-            <MenuItem Header="Traer canciones de otro programa…" Command="{Binding ImportFromOtherProgramCommand}"/>
+            <MenuItem Header="{t:T Menu.Canciones.Internet}" Command="{Binding SearchSongsOnlineCommand}"/>
+            <MenuItem Header="{t:T Menu.Canciones.OtroPrograma}" Command="{Binding ImportFromOtherProgramCommand}"/>
             <MenuItem Header="{t:T Menu.Canciones.ImportarPowerPoint}" Command="{Binding ImportFromPowerPointCommand}"/>
-            <MenuItem Header="Importar canciones (.txt, .pro)…" Command="{Binding ImportSongsCommand}"/>
+            <MenuItem Header="{t:T Menu.Canciones.Importar}" Command="{Binding ImportSongsCommand}"/>
         </MenuItem>
 
-        <MenuItem Name="MenuBibles" Header="_Biblias">
-            <MenuItem Header="Bajar Biblias de internet…" Command="{Binding DownloadBiblePackCommand}"
-                      ToolTip.Tip="Baja el paquete de Biblias sólo a esta computadora y elegís cuáles agregar."/>
+        <MenuItem Name="MenuBibles" Header="{t:T Menu.Biblias.Titulo}">
+            <MenuItem Header="{t:T Biblia.Panel.Bajar}" Command="{Binding DownloadBiblePackCommand}"
+                      ToolTip.Tip="{t:T Biblia.Panel.BajarAyuda}"/>
             <Separator/>
-            <MenuItem Header="Importar una Biblia (JSON o XML)…" Command="{Binding ImportBibleCommand}"/>
-            <MenuItem Header="Cómo preparar una Biblia para importar…" Command="{Binding ShowBibleFormatHelpCommand}"
-                      ToolTip.Tip="Los formatos que se leen, un ejemplo de cada uno y unas instrucciones para pedirle a una IA que convierta tu archivo."/>
+            <MenuItem Header="{t:T Biblia.Panel.ImportarUna}" Command="{Binding ImportBibleCommand}"/>
+            <MenuItem Header="{t:T Biblia.Panel.ComoPreparar}" Command="{Binding ShowBibleFormatHelpCommand}"
+                      ToolTip.Tip="{t:T Menu.Biblias.ComoPrepararAyuda}"/>
             <Separator/>
-            <MenuItem Header="Exportar paquete de Biblias…" Command="{Binding ExportBiblePackageCommand}"
-                      ToolTip.Tip="Guarda varias versiones en un solo archivo (.ecbiblias) para llevarlas a otra computadora tuya."/>
-            <MenuItem Header="Importar paquete de Biblias…" Command="{Binding ImportBiblePackageCommand}"/>
+            <MenuItem Header="{t:T Menu.Biblias.ExportarPaquete}" Command="{Binding ExportBiblePackageCommand}"
+                      ToolTip.Tip="{t:T Menu.Biblias.ExportarPaqueteAyuda}"/>
+            <MenuItem Header="{t:T Menu.Biblias.ImportarPaquete}" Command="{Binding ImportBiblePackageCommand}"/>
         </MenuItem>
 
-        <MenuItem Name="MenuBackgrounds" Header="_Fondos">
-            <MenuItem Header="{local:Keys 'Agregar imágenes, videos, PDF o PowerPoint…'}" Command="{Binding ImportMediaCommand}"/>
+        <MenuItem Name="MenuBackgrounds" Header="{t:T Menu.Fondos.Titulo}">
+            <MenuItem Header="{t:T Menu.Fondos.Agregar}" Command="{Binding ImportMediaCommand}"/>
             <Separator/>
-            <MenuItem Header="Bajar más fondos de internet…" Command="{Binding DownloadBackgroundPackCommand}"/>
-            <MenuItem Header="Buscar fondos en Pixabay…" Tag="{x:Static local:MenuRequest.Pixabay}"
-                      ToolTip.Tip="Videos y fotos de fondo que se pueden usar gratis, para bajar a una pestaña de medios"/>
+            <MenuItem Header="{t:T Menu.Fondos.Bajar}" Command="{Binding DownloadBackgroundPackCommand}"/>
+            <MenuItem Header="{t:T Menu.Fondos.Pixabay}" Tag="{x:Static local:MenuRequest.Pixabay}"
+                      ToolTip.Tip="{t:T Menu.Fondos.PixabayAyuda}"/>
         </MenuItem>
 
         <!-- The ticks of the layout are the window's: it sets them with
              SetChecked when this menu opens (MenuRequest.ViewMenuOpening). -->
-        <MenuItem Name="ViewMenu" Header="_Ver">
+        <MenuItem Name="ViewMenu" Header="{t:T Menu.Ver.Titulo}">
             <!-- It names what the window shows: without a browser (a Mac) there is no stream in it -->
             <MenuItem Header="{Binding MultiviewMenuText}" Command="{Binding OpenMultiviewCommand}"
                       ToolTip.Tip="{Binding MultiviewMenuHint}"/>
@@ -92,56 +92,56 @@
                       IsChecked="{Binding HideBibleNumberGrids, Mode=TwoWay}"
                       ToolTip.Tip="{t:T Menu.Ver.OcultarGrillaAyuda}"/>
             <Separator/>
-            <MenuItem Header="Canciones y playlist a la derecha" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Menu.Ver.CancionesDerecha}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.LibraryRight}"/>
-            <MenuItem Header="Playlist arriba de las canciones" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Menu.Ver.PlaylistArriba}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.PlaylistTop}"/>
-            <MenuItem Header="Medios arriba de las diapositivas" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Menu.Ver.MediosArriba}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.MediaTop}"/>
-            <MenuItem Header="Separar el PREVIEW del LIVE" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Menu.Ver.SepararPreview}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.SplitOutput}"
-                      ToolTip.Tip="Por defecto, LIVE, PREVIEW y ESCENARIO son pestañas de un solo recuadro. Tildado, vuelven a ser dos recuadros, uno arriba del otro."/>
-            <MenuItem Header="Preview arriba del Live" ToggleType="CheckBox"
+                      ToolTip.Tip="{t:T Menu.Ver.SepararPreviewAyuda}"/>
+            <MenuItem Header="{t:T Menu.Ver.PreviewArriba}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.LiveBottom}"/>
             <Separator/>
-            <MenuItem Header="Achicar canciones y Biblia" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Menu.Ver.AchicarCanciones}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.LibraryCollapsed}"/>
-            <MenuItem Header="Achicar la playlist" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Menu.Ver.AchicarPlaylist}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.PlaylistCollapsed}"/>
-            <MenuItem Header="Achicar la barra de medios" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Menu.Ver.AchicarMedios}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.MediaCollapsed}"
-                      ToolTip.Tip="Deja sólo la cabecera de la barra de medios (con sus botones) y le da el lugar a las diapositivas."/>
+                      ToolTip.Tip="{t:T Menu.Ver.AchicarMediosAyuda}"/>
             <MenuItem Header="{t:T Menu.Ver.BarraArriba}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.TopBarCompact}"
                       ToolTip.Tip="{t:T Menu.Ver.BarraArribaAyuda}"/>
-            <MenuItem Header="Achicar las herramientas de texto" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Menu.Ver.AchicarHerramientas}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.ToolsCollapsed}"
-                      ToolTip.Tip="Texto rápido, aviso al pie, resaltar, notas, música y tiempos quedan como una tira de íconos."/>
-            <MenuItem Header="Achicar la lista de audios" ToggleType="CheckBox"
+                      ToolTip.Tip="{t:T Menu.Ver.AchicarHerramientasAyuda}"/>
+            <MenuItem Header="{t:T Menu.Ver.AchicarAudios}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.AudioListCollapsed}"
-                      ToolTip.Tip="En la pestaña Música, esconde la lista de audios y su reproductor (la música sigue sonando)."/>
-            <MenuItem Header="Canciones y playlist como íconos" ToggleType="CheckBox"
+                      ToolTip.Tip="{t:T Menu.Ver.AchicarAudiosAyuda}"/>
+            <MenuItem Header="{t:T Menu.Ver.Iconos}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.LeftRail}"
-                      ToolTip.Tip="Achica canciones, Biblia y playlist a una columna angosta de íconos."/>
+                      ToolTip.Tip="{t:T Menu.Ver.IconosAyuda}"/>
             <Separator/>
-            <MenuItem Header="{local:Keys 'Modo PC de bajo rendimiento'}" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Ajustes.Rendimiento.Modo}" ToggleType="CheckBox"
                       IsChecked="{Binding IsLowPerformance, Mode=TwoWay}"
-                      ToolTip.Tip="Para computadoras viejas o sin placa de video: las transiciones cortan, el panel LIVE muestra la imagen fija del video y las vistas previas se dibujan sin sombra ni contorno. Lo que ve la congregación conserva su diseño."/>
-            <MenuItem Header="Reiniciar el sonido" Tag="{x:Static local:MenuRequest.RestartSound}"
+                      ToolTip.Tip="{t:T Ajustes.Rendimiento.Ayuda}"/>
+            <MenuItem Header="{t:T Ajustes.Sonido.Reiniciar}" Tag="{x:Static local:MenuRequest.RestartSound}"
                       ToolTip.Tip="{Binding RestartSoundHint}"/>
             <Separator/>
             <!-- With the shortcuts in sight (F1, Esc…) or without them and with
                  less text. It only changes what is read: the shortcuts work in both. -->
-            <MenuItem Header="Diseño de aprendizaje (con atajos a la vista)" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Ajustes.Aspecto.Aprendizaje}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.LearningMode}"/>
-            <MenuItem Header="Diseño avanzado (menos texto, sin atajos)" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Ajustes.Aspecto.Avanzado}" ToggleType="CheckBox"
                       Tag="{x:Static local:MenuRequest.AdvancedMode}"/>
             <Separator/>
-            <MenuItem Header="Volver al diseño original" Tag="{x:Static local:MenuRequest.ResetLayout}"/>
+            <MenuItem Header="{t:T Menu.Ver.Original}" Tag="{x:Static local:MenuRequest.ResetLayout}"/>
         </MenuItem>
 
-        <MenuItem Header="_Proyección">
-            <MenuItem Header="Poner en vivo / apagar la salida" Command="{Binding ToggleOutputCommand}"/>
+        <MenuItem Header="{t:T Menu.Proyeccion.Titulo}">
+            <MenuItem Header="{t:T Menu.Proyeccion.PonerEnVivo}" Command="{Binding ToggleOutputCommand}"/>
             <Separator/>
             <MenuItem Header="{t:T Antes.Casilla}" ToggleType="CheckBox"
                       IsChecked="{Binding PreviewBeforeProject, Mode=TwoWay}"
@@ -149,71 +149,71 @@
                       ToolTip.Tip="{t:T Antes.Menu.Ayuda}"/>
             <Separator/>
             <!-- On a Mac the keys are ⌘1 to ⌘4 (without fn, F1 to F4 are brightness and the like) -->
-            <MenuItem Header="Black" InputGesture="{OnPlatform F1, macOS=Meta+D1}" Command="{Binding ToggleBlackCommand}"/>
-            <MenuItem Header="Clear" InputGesture="{OnPlatform F2, macOS=Meta+D2}" Command="{Binding ToggleClearCommand}"/>
-            <MenuItem Header="Logo" InputGesture="{OnPlatform F3, macOS=Meta+D3}" Command="{Binding ToggleLogoCommand}"/>
-            <MenuItem Header="Sin fondo" InputGesture="{OnPlatform F4, macOS=Meta+D4}" Command="{Binding ClearBackgroundCommand}"/>
+            <MenuItem Header="{t:T Menu.Proyeccion.Black}" InputGesture="{OnPlatform F1, macOS=Meta+D1}" Command="{Binding ToggleBlackCommand}"/>
+            <MenuItem Header="{t:T Menu.Proyeccion.Clear}" InputGesture="{OnPlatform F2, macOS=Meta+D2}" Command="{Binding ToggleClearCommand}"/>
+            <MenuItem Header="{t:T Menu.Proyeccion.Logo}" InputGesture="{OnPlatform F3, macOS=Meta+D3}" Command="{Binding ToggleLogoCommand}"/>
+            <MenuItem Header="{t:T Galeria.SinFondo}" InputGesture="{OnPlatform F4, macOS=Meta+D4}" Command="{Binding ClearBackgroundCommand}"/>
             <Separator/>
-            <MenuItem Header="Pantalla de escenario" Command="{Binding ToggleStageCommand}"/>
-            <MenuItem Header="Editar los escenarios…" Command="{Binding EditStageCommand}"/>
-            <MenuItem Header="Poner el cronómetro del escenario en cero" Command="{Binding ResetStageTimerCommand}"/>
+            <MenuItem Header="{t:T Menu.Proyeccion.PantallaEscenario}" Command="{Binding ToggleStageCommand}"/>
+            <MenuItem Header="{t:T Menu.Proyeccion.EditarEscenarios}" Command="{Binding EditStageCommand}"/>
+            <MenuItem Header="{t:T Menu.Proyeccion.CronometroCero}" Command="{Binding ResetStageTimerCommand}"/>
             <!-- WPF changes the text with a DataTrigger; here the class
                  "running" follows IsCountdownRunning and a style picks the text. -->
             <MenuItem Classes="countdown" Classes.running="{Binding IsCountdownRunning}"
                       Command="{Binding OpenCountdownCommand}">
                 <MenuItem.Styles>
                     <Style Selector="MenuItem.countdown">
-                        <Setter Property="Header" Value="Cuenta regresiva…"/>
+                        <Setter Property="Header" Value="{t:T Menu.Proyeccion.Cuenta}"/>
                     </Style>
                     <Style Selector="MenuItem.countdown.running">
-                        <Setter Property="Header" Value="✔ Cuenta regresiva en marcha… (detener o cambiar)"/>
+                        <Setter Property="Header" Value="{t:T Menu.Proyeccion.CuentaEnMarcha}"/>
                     </Style>
                 </MenuItem.Styles>
             </MenuItem>
-            <MenuItem Header="Transiciones…" Tag="{x:Static local:MenuRequest.Transitions}"
-                      ToolTip.Tip="Cuántos segundos tardan en aparecer y desaparecer el logo, los cambios de imagen o video, la pantalla negra y el apagado de la salida."/>
-            <MenuItem Header="Controlar desde el celular…" Command="{Binding OpenRemoteCommand}"/>
-            <MenuItem Header="Seguir la canción por lo que se escucha (beta)…" Tag="{x:Static local:MenuRequest.Listening}"
+            <MenuItem Header="{t:T Menu.Proyeccion.Transiciones}" Tag="{x:Static local:MenuRequest.Transitions}"
+                      ToolTip.Tip="{t:T Ajustes.Transiciones.Ayuda}"/>
+            <MenuItem Header="{t:T Ajustes.Celular.Controlar}" Command="{Binding OpenRemoteCommand}"/>
+            <MenuItem Header="{t:T Menu.Proyeccion.Seguir}" Tag="{x:Static local:MenuRequest.Listening}"
                       IsVisible="{Binding HasFollowSong}"
-                      ToolTip.Tip="El programa escucha el micrófono o la entrada de línea y sugiere o pasa las diapositivas de la canción abierta. Está en prueba."/>
+                      ToolTip.Tip="{t:T Menu.Proyeccion.SeguirAyuda}"/>
             <Separator/>
-            <MenuItem Header="Actualizar la lista de pantallas" Command="{Binding RefreshDisplaysCommand}"/>
+            <MenuItem Header="{t:T Ajustes.Pantallas.Actualizar}" Command="{Binding RefreshDisplaysCommand}"/>
         </MenuItem>
 
-        <MenuItem Name="MenuBroadcast" Header="_Transmisión">
-            <MenuItem Header="Salida para OBS o vMix…" Command="{Binding OpenBroadcastCommand}"
-                      ToolTip.Tip="Las direcciones para pegar en OBS o vMix: la Biblia, las canciones y los anuncios, cada uno en su capa."/>
-            <MenuItem Header="Estilos de la transmisión…" Command="{Binding OpenBroadcastStylesCommand}"
-                      ToolTip.Tip="El diseño de cada capa de la transmisión (dónde va la letra, la placa, los colores y el fondo) y sus transiciones: cómo entra, cambia y se va la letra en OBS o vMix, aparte de las del proyector."/>
+        <MenuItem Name="MenuBroadcast" Header="{t:T Menu.Transmision.Titulo}">
+            <MenuItem Header="{t:T Menu.Transmision.Salida}" Command="{Binding OpenBroadcastCommand}"
+                      ToolTip.Tip="{t:T Menu.Transmision.SalidaAyuda}"/>
+            <MenuItem Header="{t:T Menu.Transmision.Estilos}" Command="{Binding OpenBroadcastStylesCommand}"
+                      ToolTip.Tip="{t:T Menu.Transmision.EstilosAyuda}"/>
         </MenuItem>
 
-        <MenuItem Name="HelpMenu" Header="A_yuda">
-            <MenuItem Header="Recorrido del programa" Tag="{x:Static local:MenuRequest.WelcomeTour}"
-                      ToolTip.Tip="Muestra de nuevo, parte por parte, dónde está cada cosa de la ventana."/>
+        <MenuItem Name="HelpMenu" Header="{t:T Menu.Ayuda.Titulo}">
+            <MenuItem Header="{t:T Menu.Ayuda.Recorrido}" Tag="{x:Static local:MenuRequest.WelcomeTour}"
+                      ToolTip.Tip="{t:T Menu.Ayuda.RecorridoAyuda}"/>
             <!-- No tooltip: with the submenu open they overlapped. Each
                  tutorial brings its own. The window fills it (batch 21). -->
-            <MenuItem Name="TutorialsMenu" Header="Tutoriales">
-                <MenuItem Header="Cargando…" IsEnabled="False"/>
+            <MenuItem Name="TutorialsMenu" Header="{t:T Menu.Ayuda.Tutoriales}">
+                <MenuItem Header="{t:T Remoto.Pagina.Cargando}" IsEnabled="False"/>
             </MenuItem>
-            <MenuItem Header="Guía de uso (en internet)" Tag="{x:Static local:MenuRequest.Guide}"/>
+            <MenuItem Header="{t:T Menu.Ayuda.Guia}" Tag="{x:Static local:MenuRequest.Guide}"/>
             <!-- Where the program does not update itself (the Avalonia
                  program on Windows, only for trying it out) the two rows and
                  their line are not there. The Mac has them since batch 25. -->
             <Separator IsVisible="{Binding HasUpdates}"/>
-            <MenuItem Header="Buscar actualizaciones…" Command="{Binding CheckForUpdatesCommand}"
+            <MenuItem Header="{t:T Menu.Ayuda.Buscar}" Command="{Binding CheckForUpdatesCommand}"
                       IsVisible="{Binding HasUpdates}"/>
-            <MenuItem Header="Buscar actualizaciones al abrir" ToggleType="CheckBox"
+            <MenuItem Header="{t:T Ajustes.Actualizaciones.AlAbrir}" ToggleType="CheckBox"
                       IsVisible="{Binding HasUpdates}"
                       IsChecked="{Binding CheckForUpdatesOnStartup, Mode=TwoWay}"
-                      ToolTip.Tip="Una vez por día, a los pocos segundos de abrir el programa, mira en GitHub si hay una versión nueva. No manda nada tuyo. Nunca interrumpe mientras se proyecta."/>
+                      ToolTip.Tip="{t:T Ajustes.Actualizaciones.Ayuda}"/>
             <Separator/>
-            <MenuItem Name="DonateMenuItem" Header="Colaborar con EcclesiaCast…" IsVisible="False"
+            <MenuItem Name="DonateMenuItem" Header="{t:T Menu.Ayuda.Colaborar}" IsVisible="False"
                       Tag="{x:Static local:MenuRequest.Donate}"/>
-            <MenuItem Header="Enviar comentarios…" Tag="{x:Static local:MenuRequest.Feedback}"
-                      ToolTip.Tip="Contanos qué anduvo bien, qué falló o qué te faltó. No se manda nada hasta que apretás «Enviar»."/>
+            <MenuItem Header="{t:T Menu.Ayuda.Comentarios}" Tag="{x:Static local:MenuRequest.Feedback}"
+                      ToolTip.Tip="{t:T Menu.Ayuda.ComentariosAyuda}"/>
             <MenuItem Header="{t:T Menu.Ayuda.QueFaltaEnMac}" Tag="{x:Static local:MenuRequest.MissingOnMac}"
                       IsVisible="{OnPlatform True, Windows=False}"/>
-            <MenuItem Header="Acerca de EcclesiaCast" Tag="{x:Static local:MenuRequest.About}"/>
+            <MenuItem Header="{t:T AcercaDe.Titulo}" Tag="{x:Static local:MenuRequest.About}"/>
         </MenuItem>
     </Menu>
 </UserControl>

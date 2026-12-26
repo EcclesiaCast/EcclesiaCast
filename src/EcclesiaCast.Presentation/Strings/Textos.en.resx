@@ -1409,7 +1409,7 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>DESIGN</value>
   </data>
   <data name="Placas.Disenador.DisenoAyuda" xml:space="preserve">
-    <value>«Classic» is built piece by piece; the others come already drawn and you change colors, fonts, size and place</value>
+    <value>«Clásica» is built piece by piece; the others come already drawn and you change colors, fonts, size and place</value>
   </data>
   <data name="Placas.Disenador.Tamano" xml:space="preserve">
     <value>Size</value>
@@ -2078,7 +2078,7 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>{0} is already the shortcut of «{1}». Remove it first or choose another.</value>
   </data>
   <data name="Ajustes.Iglesia.Explicacion" xml:space="preserve">
-    <value>If you like, you can write the name of your church. It is only for information: it helps know who uses the program and keep improving it. It is not needed, and you can delete it whenever you like. It is the same name as in «Enviar comentarios»: writing it in one place fills the other.</value>
+    <value>If you like, you can write the name of your church. It is only for information: it helps know who uses the program and keep improving it. It is not needed, and you can delete it whenever you like. It is the same name as in «Send feedback»: writing it in one place fills the other.</value>
   </data>
   <data name="Falta.Titulo" xml:space="preserve">
     <value>What is missing on Mac</value>
@@ -2237,7 +2237,7 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>Stream (OBS and vMix)</value>
   </data>
   <data name="Falta.Transmision.Detalle" xml:space="preserve">
-    <value>The stream cannot be seen inside the program: not in the STREAM tab, nor in Multiview (which shows the audience and the stage), nor in «Estilos de la transmisión», which has no «See how it looks» with the transitions either. To see a change, «Ver en el navegador» opens the layer's page, after «Save».</value>
+    <value>The stream cannot be seen inside the program: not in the STREAM tab, nor in Multiview (which shows the audience and the stage), nor in «Stream styles», which has no «See how it looks» with the transitions either. To see a change, «View in browser» opens the layer's page, after «Save».</value>
   </data>
   <data name="Comentarios.Correo.Titulo" xml:space="preserve">
     <value>Will you leave us your email?</value>
@@ -3774,7 +3774,7 @@ Click ⟳ to open it again.</value>
     <value>Another place (the numbers below)</value>
   </data>
   <data name="Area.ElegiUnaPantalla" xml:space="preserve">
-    <value>Choose a screen (not «En una ventana» or «Sólo la transmisión») to use this.</value>
+    <value>Choose a screen (not «In a window» or «Stream only») to use this.</value>
   </data>
   <data name="Area.EmpezandoEn" xml:space="preserve">
     <value>starting at X {0}, Y {1}</value>
@@ -9442,5 +9442,968 @@ Detail: {0}</value>
   </data>
   <data name="Escenario.Desconectada.Titulo" xml:space="preserve">
     <value>The stage screen was disconnected</value>
+  </data>
+  <data name="Menu.Archivo.Titulo" xml:space="preserve">
+    <value>_File</value>
+  </data>
+  <data name="Menu.Archivo.GuardarCopia" xml:space="preserve">
+    <value>Save a backup of the library…</value>
+  </data>
+  <data name="Menu.Archivo.Restaurar" xml:space="preserve">
+    <value>Restore from a backup…</value>
+  </data>
+  <data name="Menu.Archivo.Ajustes" xml:space="preserve">
+    <value>Settings…</value>
+  </data>
+  <data name="Menu.Archivo.AjustesAyuda" xml:space="preserve">
+    <value>Screens, sound, transitions, phone, performance, updates and appearance, all in one window.</value>
+  </data>
+  <data name="Menu.Archivo.Salir" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Menu.Edicion.Titulo" xml:space="preserve">
+    <value>_Edit</value>
+  </data>
+  <data name="Menu.Edicion.EditarCancion" xml:space="preserve">
+    <value>Edit the selected song</value>
+  </data>
+  <data name="Menu.Edicion.Temas" xml:space="preserve">
+    <value>Themes…</value>
+  </data>
+  <data name="Menu.Edicion.Logos" xml:space="preserve">
+    <value>Logos…</value>
+  </data>
+  <data name="Menu.Edicion.Papelera" xml:space="preserve">
+    <value>Trash…</value>
+  </data>
+  <data name="Menu.Edicion.BuscarTodo" xml:space="preserve">
+    <value>Search everything</value>
+  </data>
+  <data name="Menu.Canciones.Titulo" xml:space="preserve">
+    <value>_Songs</value>
+  </data>
+  <data name="Menu.Canciones.DesdeCero" xml:space="preserve">
+    <value>Create a song from scratch…</value>
+  </data>
+  <data name="Menu.Canciones.DesdeCeroAyuda" xml:space="preserve">
+    <value>A new blank song, to write or paste the lyrics</value>
+  </data>
+  <data name="Menu.Canciones.Internet" xml:space="preserve">
+    <value>Search for songs online…</value>
+  </data>
+  <data name="Menu.Canciones.OtroPrograma" xml:space="preserve">
+    <value>Bring songs from another program…</value>
+  </data>
+  <data name="Menu.Canciones.Importar" xml:space="preserve">
+    <value>Import songs (.txt, .pro)…</value>
+  </data>
+  <data name="Menu.Biblias.Titulo" xml:space="preserve">
+    <value>_Bibles</value>
+  </data>
+  <data name="Menu.Biblias.ComoPrepararAyuda" xml:space="preserve">
+    <value>The formats that can be read, an example of each and instructions for asking an AI to convert your file.</value>
+  </data>
+  <data name="Menu.Biblias.ExportarPaquete" xml:space="preserve">
+    <value>Export Bible package…</value>
+  </data>
+  <data name="Menu.Biblias.ExportarPaqueteAyuda" xml:space="preserve">
+    <value>Saves several versions in a single file (.ecbiblias) to take to another computer of yours.</value>
+  </data>
+  <data name="Menu.Biblias.ImportarPaquete" xml:space="preserve">
+    <value>Import Bible package…</value>
+  </data>
+  <data name="Menu.Fondos.Titulo" xml:space="preserve">
+    <value>_Backgrounds</value>
+  </data>
+  <data name="Menu.Fondos.Agregar" xml:space="preserve">
+    <value>Add images, videos, PDF or PowerPoint…</value>
+  </data>
+  <data name="Menu.Fondos.Bajar" xml:space="preserve">
+    <value>Download more backgrounds online…</value>
+  </data>
+  <data name="Menu.Fondos.Pixabay" xml:space="preserve">
+    <value>Search backgrounds on Pixabay…</value>
+  </data>
+  <data name="Menu.Fondos.PixabayAyuda" xml:space="preserve">
+    <value>Free-to-use background videos and photos, to download into a media tab</value>
+  </data>
+  <data name="Menu.Ver.Titulo" xml:space="preserve">
+    <value>_View</value>
+  </data>
+  <data name="Menu.Ver.CancionesDerecha" xml:space="preserve">
+    <value>Songs and playlist on the right</value>
+  </data>
+  <data name="Menu.Ver.PlaylistArriba" xml:space="preserve">
+    <value>Playlist above the songs</value>
+  </data>
+  <data name="Menu.Ver.MediosArriba" xml:space="preserve">
+    <value>Media above the slides</value>
+  </data>
+  <data name="Menu.Ver.SepararPreview" xml:space="preserve">
+    <value>Separate PREVIEW from LIVE</value>
+  </data>
+  <data name="Menu.Ver.SepararPreviewAyuda" xml:space="preserve">
+    <value>By default, LIVE, PREVIEW and STAGE are tabs of a single box. When checked, they become two boxes again, one above the other.</value>
+  </data>
+  <data name="Menu.Ver.PreviewArriba" xml:space="preserve">
+    <value>Preview above Live</value>
+  </data>
+  <data name="Menu.Ver.AchicarCanciones" xml:space="preserve">
+    <value>Shrink songs and Bible</value>
+  </data>
+  <data name="Menu.Ver.AchicarPlaylist" xml:space="preserve">
+    <value>Shrink the playlist</value>
+  </data>
+  <data name="Menu.Ver.AchicarMedios" xml:space="preserve">
+    <value>Shrink the media bar</value>
+  </data>
+  <data name="Menu.Ver.AchicarMediosAyuda" xml:space="preserve">
+    <value>Leaves only the header of the media bar (with its buttons) and gives the room to the slides.</value>
+  </data>
+  <data name="Menu.Ver.AchicarHerramientas" xml:space="preserve">
+    <value>Shrink the text tools</value>
+  </data>
+  <data name="Menu.Ver.AchicarHerramientasAyuda" xml:space="preserve">
+    <value>Quick text, ticker, highlight, notes, music and times stay as a strip of icons.</value>
+  </data>
+  <data name="Menu.Ver.AchicarAudios" xml:space="preserve">
+    <value>Shrink the audio list</value>
+  </data>
+  <data name="Menu.Ver.AchicarAudiosAyuda" xml:space="preserve">
+    <value>On the Music tab, hides the audio list and its player (the music keeps playing).</value>
+  </data>
+  <data name="Menu.Ver.Iconos" xml:space="preserve">
+    <value>Songs and playlist as icons</value>
+  </data>
+  <data name="Menu.Ver.IconosAyuda" xml:space="preserve">
+    <value>Shrinks songs, Bible and playlist to a narrow column of icons.</value>
+  </data>
+  <data name="Menu.Ver.Original" xml:space="preserve">
+    <value>Back to the original layout</value>
+  </data>
+  <data name="Menu.Proyeccion.Titulo" xml:space="preserve">
+    <value>_Projection</value>
+  </data>
+  <data name="Menu.Proyeccion.PonerEnVivo" xml:space="preserve">
+    <value>Go live / turn off the output</value>
+  </data>
+  <data name="Menu.Proyeccion.Black" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="Menu.Proyeccion.Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Menu.Proyeccion.Logo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="Menu.Proyeccion.PantallaEscenario" xml:space="preserve">
+    <value>Stage screen</value>
+  </data>
+  <data name="Menu.Proyeccion.EditarEscenarios" xml:space="preserve">
+    <value>Edit the stages…</value>
+  </data>
+  <data name="Menu.Proyeccion.CronometroCero" xml:space="preserve">
+    <value>Reset the stage timer</value>
+  </data>
+  <data name="Menu.Proyeccion.Transiciones" xml:space="preserve">
+    <value>Transitions…</value>
+  </data>
+  <data name="Menu.Proyeccion.Seguir" xml:space="preserve">
+    <value>Follow the song by what is heard (beta)…</value>
+  </data>
+  <data name="Menu.Proyeccion.SeguirAyuda" xml:space="preserve">
+    <value>The program listens to the microphone or the line input and suggests or advances the slides of the open song. It is being tested.</value>
+  </data>
+  <data name="Menu.Transmision.Titulo" xml:space="preserve">
+    <value>_Stream</value>
+  </data>
+  <data name="Menu.Transmision.Salida" xml:space="preserve">
+    <value>Output for OBS or vMix…</value>
+  </data>
+  <data name="Menu.Transmision.SalidaAyuda" xml:space="preserve">
+    <value>The addresses to paste into OBS or vMix: the Bible, the songs and the announcements, each in its own layer.</value>
+  </data>
+  <data name="Menu.Transmision.Estilos" xml:space="preserve">
+    <value>Stream styles…</value>
+  </data>
+  <data name="Menu.Transmision.EstilosAyuda" xml:space="preserve">
+    <value>The design of each stream layer (where the lyrics go, the plate, the colors and the background) and its transitions: how the lyrics come in, change and leave in OBS or vMix, separate from the projector's.</value>
+  </data>
+  <data name="Menu.Ayuda.Titulo" xml:space="preserve">
+    <value>_Help</value>
+  </data>
+  <data name="Menu.Ayuda.Recorrido" xml:space="preserve">
+    <value>Program tour</value>
+  </data>
+  <data name="Menu.Ayuda.RecorridoAyuda" xml:space="preserve">
+    <value>Shows again, part by part, where everything is in the window.</value>
+  </data>
+  <data name="Menu.Ayuda.Tutoriales" xml:space="preserve">
+    <value>Tutorials</value>
+  </data>
+  <data name="Menu.Ayuda.Guia" xml:space="preserve">
+    <value>User guide (online)</value>
+  </data>
+  <data name="Menu.Ayuda.Buscar" xml:space="preserve">
+    <value>Check for updates…</value>
+  </data>
+  <data name="Menu.Ayuda.Colaborar" xml:space="preserve">
+    <value>Support EcclesiaCast…</value>
+  </data>
+  <data name="Menu.Ayuda.Comentarios" xml:space="preserve">
+    <value>Send feedback…</value>
+  </data>
+  <data name="Menu.Ayuda.ComentariosAyuda" xml:space="preserve">
+    <value>Tell us what worked well, what failed or what was missing. Nothing is sent until you click «Send».</value>
+  </data>
+  <data name="Principal.Ventana.Titulo" xml:space="preserve">
+    <value>EcclesiaCast — Operator</value>
+  </data>
+  <data name="Principal.EnPantalla.LiveAyuda" xml:space="preserve">
+    <value>What is being projected now</value>
+  </data>
+  <data name="Principal.EnPantalla.Live" xml:space="preserve">
+    <value>LIVE</value>
+  </data>
+  <data name="Principal.EnPantalla.Preview" xml:space="preserve">
+    <value>PREVIEW</value>
+  </data>
+  <data name="Principal.EnPantalla.PreviewAyuda" xml:space="preserve">
+    <value>The next slide to go out</value>
+  </data>
+  <data name="Principal.EnPantalla.EscenarioAyuda" xml:space="preserve">
+    <value>What the musicians and the preacher see on the stage screen, even when it is off</value>
+  </data>
+  <data name="Principal.Video.PrincipioNombre" xml:space="preserve">
+    <value>Back to the start</value>
+  </data>
+  <data name="Principal.Video.PrincipioAyuda" xml:space="preserve">
+    <value>Back to the start of the video</value>
+  </data>
+  <data name="Principal.Video.PausaAyuda" xml:space="preserve">
+    <value>Play or pause the video that is on screen</value>
+  </data>
+  <data name="Principal.Video.ConSonidoNombre" xml:space="preserve">
+    <value>Unmute the video</value>
+  </data>
+  <data name="Principal.Video.ConSonidoAyuda" xml:space="preserve">
+    <value>This video is muted. Click to hear it.</value>
+  </data>
+  <data name="Principal.Video.SilenciarNombre" xml:space="preserve">
+    <value>Mute the video</value>
+  </data>
+  <data name="Principal.Video.SilenciarAyuda" xml:space="preserve">
+    <value>This video has sound. Click to mute it.</value>
+  </data>
+  <data name="Principal.Video.Volumen" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Principal.Video.BarraAyuda" xml:space="preserve">
+    <value>Drag to move within the video</value>
+  </data>
+  <data name="Principal.Pantalla.BlackAyuda" xml:space="preserve">
+    <value>Black screen (F1 key): covers everything (lyrics and background) without turning off the output.</value>
+  </data>
+  <data name="Principal.Pantalla.ClearAyuda" xml:space="preserve">
+    <value>Removes the lyrics from the screen and leaves the background (image or video) showing (F2 key). Press again to bring the lyrics back.</value>
+  </data>
+  <data name="Principal.Pantalla.ElegirLogo" xml:space="preserve">
+    <value>Choose logo</value>
+  </data>
+  <data name="Principal.Pantalla.ElegirLogoAyuda" xml:space="preserve">
+    <value>Choose which logo is shown (general, youth, women…)</value>
+  </data>
+  <data name="Principal.Pantalla.LogoFondo" xml:space="preserve">
+    <value>Logo as background</value>
+  </data>
+  <data name="Principal.Pantalla.LogoFondoAyuda" xml:space="preserve">
+    <value>Put the logo in the background, behind the lyrics, with the blur set for it</value>
+  </data>
+  <data name="Principal.Pantalla.SinFondoAyuda" xml:space="preserve">
+    <value>Removes the background image or video and leaves only the lyrics on the theme's background (F4 key)</value>
+  </data>
+  <data name="Principal.Pantalla.TemasAyuda" xml:space="preserve">
+    <value>Font, colors, margins and backgrounds</value>
+  </data>
+  <data name="Principal.Pantalla.EscenarioAyuda" xml:space="preserve">
+    <value>Turns on the stage screen for the musicians and the preacher, with the stage chosen in the ▾</value>
+  </data>
+  <data name="Principal.Pantalla.EscenarioAjustes" xml:space="preserve">
+    <value>Stage settings</value>
+  </data>
+  <data name="Principal.Pantalla.EscenarioAjustesAyuda" xml:space="preserve">
+    <value>Switch stages (singers, preacher…), edit them and choose which screen they go to</value>
+  </data>
+  <data name="Principal.Pantalla.CelularAyuda" xml:space="preserve">
+    <value>Control the projection from the phone, over the church network</value>
+  </data>
+  <data name="Principal.Pantalla.BuscarNombre" xml:space="preserve">
+    <value>Search songs, verses and media</value>
+  </data>
+  <data name="Principal.Pantalla.BuscarAyuda" xml:space="preserve">
+    <value>Search songs, verses and media all at once (Ctrl+K)</value>
+  </data>
+  <data name="Principal.Salida.Rotulo" xml:space="preserve">
+    <value>Output:</value>
+  </data>
+  <data name="Principal.Salida.ListaAyuda" xml:space="preserve">
+    <value>Monitor or projector where the image goes; also «In a window» (to share it through Discord or with a single screen) or just the stream</value>
+  </data>
+  <data name="Principal.Salida.Actualizar" xml:space="preserve">
+    <value>Refresh screens</value>
+  </data>
+  <data name="Principal.Salida.PonerAyuda" xml:space="preserve">
+    <value>Turns the output window on or off on the chosen screen. With the output on, Esc also turns it off.</value>
+  </data>
+  <data name="Principal.Biblioteca.AchicarNombre" xml:space="preserve">
+    <value>Shrink or expand songs and Bible</value>
+  </data>
+  <data name="Principal.Biblioteca.AchicarAyuda" xml:space="preserve">
+    <value>Shrink this panel to give room to the playlist (or expand it again)</value>
+  </data>
+  <data name="Principal.Biblioteca.IconosNombre" xml:space="preserve">
+    <value>Shrink songs and playlist to a column of icons</value>
+  </data>
+  <data name="Principal.Biblioteca.IconosAyuda" xml:space="preserve">
+    <value>Shrink songs, Bible and playlist to a column of icons, to give room to the slides</value>
+  </data>
+  <data name="Principal.Playlist.Renombrar" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Principal.Playlist.DuplicarNombre" xml:space="preserve">
+    <value>Duplicate playlist</value>
+  </data>
+  <data name="Principal.Playlist.DuplicarAyuda" xml:space="preserve">
+    <value>Duplicate (e.g. last Sunday)</value>
+  </data>
+  <data name="Principal.Playlist.EliminarNombre" xml:space="preserve">
+    <value>Delete playlist</value>
+  </data>
+  <data name="Principal.Playlist.AchicarAyuda" xml:space="preserve">
+    <value>Click: shrink the playlist (or expand it again)</value>
+  </data>
+  <data name="Principal.Riel.CancionesAyuda" xml:space="preserve">
+    <value>Songs: take the panel out of the rail and see the list</value>
+  </data>
+  <data name="Principal.Riel.BibliaAyuda" xml:space="preserve">
+    <value>Bible: take the panel out of the rail and look up a verse</value>
+  </data>
+  <data name="Principal.Riel.PlaylistAyuda" xml:space="preserve">
+    <value>Playlist: take the panel out of the rail and see the order of the service</value>
+  </data>
+  <data name="Principal.Riel.MostrarNombre" xml:space="preserve">
+    <value>Show songs and playlist again</value>
+  </data>
+  <data name="Principal.Riel.MostrarAyuda" xml:space="preserve">
+    <value>Show songs, Bible and playlist again</value>
+  </data>
+  <data name="Principal.Medios.Divisor" xml:space="preserve">
+    <value>Drag to make the media bar larger or smaller</value>
+  </data>
+  <data name="Principal.EnPantalla.Siguiente" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Principal.EnPantalla.LiveProyectado" xml:space="preserve">
+    <value>LIVE · PROJECTED</value>
+  </data>
+  <data name="Principal.EnPantalla.ResaltarAyuda" xml:space="preserve">
+    <value>Click a word: it is highlighted on screen · Drag across several: highlights the phrase · Shift: adds another mark without removing the previous ones · Click the highlighted part again: removes it</value>
+  </data>
+  <data name="Principal.Herramientas.AchicarNombre" xml:space="preserve">
+    <value>Shrink or expand the text tools</value>
+  </data>
+  <data name="Principal.Herramientas.AchicarAyuda" xml:space="preserve">
+    <value>Shrink the text tools to a strip of icons (or expand them again)</value>
+  </data>
+  <data name="Principal.Herramientas.TextoRapidoAyuda" xml:space="preserve">
+    <value>A full-screen announcement, with the songs' theme</value>
+  </data>
+  <data name="Principal.Herramientas.AvisoAyuda" xml:space="preserve">
+    <value>A strip at the bottom of the screen, over everything else</value>
+  </data>
+  <data name="Principal.Herramientas.PlacasNombre" xml:space="preserve">
+    <value>Name plates</value>
+  </data>
+  <data name="Principal.Herramientas.PlacasAyuda" xml:space="preserve">
+    <value>Name plates («lower third»): who is preaching or singing, on a card at the bottom left, on the projector and the stream</value>
+  </data>
+  <data name="Principal.Herramientas.Resaltar" xml:space="preserve">
+    <value>Highlight</value>
+  </data>
+  <data name="Principal.Herramientas.ResaltarAyuda" xml:space="preserve">
+    <value>Paints a word as with a highlighter over what is projected</value>
+  </data>
+  <data name="Principal.Herramientas.Notas" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Principal.Herramientas.NotasAyuda" xml:space="preserve">
+    <value>Notes for the preacher: seen only on the stage screen</value>
+  </data>
+  <data name="Principal.Herramientas.MusicaAyuda" xml:space="preserve">
+    <value>Skip, pause and turn down or up the music from Spotify (or the player) open on this computer</value>
+  </data>
+  <data name="Principal.Herramientas.Tiempos" xml:space="preserve">
+    <value>Times</value>
+  </data>
+  <data name="Principal.Herramientas.TiemposAyuda" xml:space="preserve">
+    <value>How long each part of the service lasts (worship, announcements, sermon) and a stopwatch; the stage shows what is left</value>
+  </data>
+  <data name="Principal.Medios.AgregarAyuda" xml:space="preserve">
+    <value>Add images or videos to the current tab</value>
+  </data>
+  <data name="Principal.Medios.YouTubeAyuda" xml:space="preserve">
+    <value>Search on YouTube and sign in with your account (Premium: no ads)</value>
+  </data>
+  <data name="Principal.Medios.YouTube" xml:space="preserve">
+    <value> YouTube</value>
+  </data>
+  <data name="Principal.Medios.WebAyuda" xml:space="preserve">
+    <value>Open a web page in the central box and project it: as a photo or live</value>
+  </data>
+  <data name="Principal.Medios.Web" xml:space="preserve">
+    <value> Web</value>
+  </data>
+  <data name="Principal.Medios.ImagenesAyuda" xml:space="preserve">
+    <value>Search images and GIFs on Google Images and add them to the current tab with right-click → Add to media</value>
+  </data>
+  <data name="Principal.Medios.Imagenes" xml:space="preserve">
+    <value> Images</value>
+  </data>
+  <data name="Principal.Medios.FondosAyuda" xml:space="preserve">
+    <value>Search free-to-use background videos and photos on Pixabay and download them into a tab</value>
+  </data>
+  <data name="Principal.Medios.Fondos" xml:space="preserve">
+    <value> Backgrounds</value>
+  </data>
+  <data name="Principal.Medios.VentanaAyuda" xml:space="preserve">
+    <value>Project another window on this computer (a PowerPoint, a player, a browser) live, as it looks</value>
+  </data>
+  <data name="Principal.Medios.Ventana" xml:space="preserve">
+    <value> Window</value>
+  </data>
+  <data name="Principal.Medios.LinkAyuda" xml:space="preserve">
+    <value>Add a YouTube video by pasting the link</value>
+  </data>
+  <data name="Principal.Medios.AzarNombre" xml:space="preserve">
+    <value>Random background</value>
+  </data>
+  <data name="Principal.Medios.AzarAyuda" xml:space="preserve">
+    <value>Put up a random background from this tab. None repeats until all have been used.</value>
+  </data>
+  <data name="Principal.Medios.AchicarAyuda" xml:space="preserve">
+    <value>Click: shrink the media bar to this line (or expand it again)</value>
+  </data>
+  <data name="Principal.Medios.NuevaPestanaNombre" xml:space="preserve">
+    <value>New media tab</value>
+  </data>
+  <data name="Principal.Medios.NuevaPestanaAyuda" xml:space="preserve">
+    <value>New tab (category)</value>
+  </data>
+  <data name="Principal.Medios.ContinuaAyuda" xml:space="preserve">
+    <value>On this tab, when a video ends the next one starts, and at the end it returns to the first. Useful for a loop of announcements before the service.</value>
+  </data>
+  <data name="Principal.Medios.Continua" xml:space="preserve">
+    <value> continuous</value>
+  </data>
+  <data name="Principal.Medios.AzarCancionAyuda" xml:space="preserve">
+    <value>Each song you project gets a different background from this tab, with no repeats until all have been used. If you pick a background by hand, it is kept: the draw only chooses when there is no background or the current one was drawn.</value>
+  </data>
+  <data name="Principal.Medios.AzarCancion" xml:space="preserve">
+    <value> random per song</value>
+  </data>
+  <data name="Principal.Salida.SoloTransmision" xml:space="preserve">
+    <value> LIVE ON THE STREAM ONLY · no output window</value>
+  </data>
+  <data name="Principal.Herramientas.AudiosAyuda" xml:space="preserve">
+    <value>A list of your own audio files, with its player, that plays on this computer</value>
+  </data>
+  <data name="Medios.Barra.DesenfoqueAyuda" xml:space="preserve">
+    <value>Blurs the live background so the lyrics can be read. 0 = sharp.</value>
+  </data>
+  <data name="Medios.Barra.Nitido" xml:space="preserve">
+    <value>Make the background sharp again</value>
+  </data>
+  <data name="Medios.Barra.SinSonidoAyuda" xml:space="preserve">
+    <value>This video plays without sound. Click to hear it (saved in its Properties).</value>
+  </data>
+  <data name="Medios.Barra.SinSonido" xml:space="preserve">
+    <value> No sound</value>
+  </data>
+  <data name="Medios.Barra.ConSonidoAyuda" xml:space="preserve">
+    <value>This video has sound. Click to mute it (saved in its Properties).</value>
+  </data>
+  <data name="Medios.Barra.ConSonido" xml:space="preserve">
+    <value> Sound on</value>
+  </data>
+  <data name="Medios.Barra.FondoEnPantalla" xml:space="preserve">
+    <value>BACKGROUND ON SCREEN</value>
+  </data>
+  <data name="Medios.Barra.Tamano" xml:space="preserve">
+    <value>Media size</value>
+  </data>
+  <data name="Medios.Barra.TamanoAyuda" xml:space="preserve">
+    <value>Size of the media cards. Also: Ctrl + mouse wheel over the bar.</value>
+  </data>
+  <data name="Medios.Barra.PestanaSilenciada" xml:space="preserve">
+    <value>This tab is muted</value>
+  </data>
+  <data name="Medios.Barra.VacioAntes" xml:space="preserve">
+    <value>Add images or videos with </value>
+  </data>
+  <data name="Medios.Barra.VacioDespues" xml:space="preserve">
+    <value> and apply them with one click.</value>
+  </data>
+  <data name="Medios.Barra.InternetAyuda" xml:space="preserve">
+    <value>Plays over the internet. Right-click → Download for local use, so it does not depend on the connection.</value>
+  </data>
+  <data name="Medios.Barra.Internet" xml:space="preserve">
+    <value> internet</value>
+  </data>
+  <data name="Medios.Barra.PaginaAyuda" xml:space="preserve">
+    <value>A web page. One click opens it in the web panel; it is projected with its buttons.</value>
+  </data>
+  <data name="Medios.Barra.Pagina" xml:space="preserve">
+    <value> page</value>
+  </data>
+  <data name="Medios.Barra.VentanaAyuda" xml:space="preserve">
+    <value>A window of another program. One click projects it live, if the program is open.</value>
+  </data>
+  <data name="Medios.Barra.Ventana" xml:space="preserve">
+    <value> window</value>
+  </data>
+  <data name="Placas.Pestana.Intro" xml:space="preserve">
+    <value>A card with the name of whoever is speaking or singing. Its style says how it looks and where it appears; it is saved in the list for next time.</value>
+  </data>
+  <data name="Placas.Pestana.NombreNombre" xml:space="preserve">
+    <value>Name on the plate</value>
+  </data>
+  <data name="Placas.Pestana.NombreAyuda" xml:space="preserve">
+    <value>E.g. «Pastor Juan Pérez» · Enter shows it</value>
+  </data>
+  <data name="Placas.Pestana.CargoNombre" xml:space="preserve">
+    <value>Title on the plate</value>
+  </data>
+  <data name="Placas.Pestana.CargoAyuda" xml:space="preserve">
+    <value>Optional. E.g. «Preaching», «Worship», «Visiting church» · Enter shows it</value>
+  </data>
+  <data name="Placas.Pestana.SacarImagenNombre" xml:space="preserve">
+    <value>Remove the image from the plate</value>
+  </data>
+  <data name="Placas.Pestana.SacarImagenAyuda" xml:space="preserve">
+    <value>The plate is left with the text only</value>
+  </data>
+  <data name="Placas.Pestana.ElegirImagenNombre" xml:space="preserve">
+    <value>Choose the plate image</value>
+  </data>
+  <data name="Placas.Pestana.LadoNombre" xml:space="preserve">
+    <value>Image side</value>
+  </data>
+  <data name="Placas.Pestana.LadoAyuda" xml:space="preserve">
+    <value>Which side of the text the image goes on (◧ left, ◨ right): one click switches sides</value>
+  </data>
+  <data name="Placas.Pestana.DisenarNombre" xml:space="preserve">
+    <value>Design the plate styles</value>
+  </data>
+  <data name="Placas.Pestana.Disenar" xml:space="preserve">
+    <value>Design…</value>
+  </data>
+  <data name="Placas.Pestana.EstiloNombre" xml:space="preserve">
+    <value>Plate style</value>
+  </data>
+  <data name="Placas.Pestana.Dura" xml:space="preserve">
+    <value>Lasts</value>
+  </data>
+  <data name="Placas.Pestana.DuraNombre" xml:space="preserve">
+    <value>How long the plate lasts</value>
+  </data>
+  <data name="Placas.Pestana.DuraAyuda" xml:space="preserve">
+    <value>How long the plate stays on screen</value>
+  </data>
+  <data name="Placas.Pestana.HastaQuitarla" xml:space="preserve">
+    <value>Until removed</value>
+  </data>
+  <data name="Placas.Pestana.Sola5" xml:space="preserve">
+    <value>Leaves by itself at 5 s</value>
+  </data>
+  <data name="Placas.Pestana.Sola10" xml:space="preserve">
+    <value>Leaves by itself at 10 s</value>
+  </data>
+  <data name="Placas.Pestana.Sola15" xml:space="preserve">
+    <value>Leaves by itself at 15 s</value>
+  </data>
+  <data name="Placas.Pestana.MostrarAyuda" xml:space="preserve">
+    <value>Puts the plate on screen (Enter in the name does the same)</value>
+  </data>
+  <data name="Placas.Pestana.GuardarAyuda" xml:space="preserve">
+    <value>Saves the plate in the list without showing it and clears the fields for the next one</value>
+  </data>
+  <data name="Placas.Pestana.QuitarAyuda" xml:space="preserve">
+    <value>Takes the plate off the screen</value>
+  </data>
+  <data name="Placas.Pestana.Guardadas" xml:space="preserve">
+    <value>Saved · double-click to show</value>
+  </data>
+  <data name="Placas.Pestana.ListaNombre" xml:space="preserve">
+    <value>Saved plates</value>
+  </data>
+  <data name="Placas.Pestana.BorrarNombre" xml:space="preserve">
+    <value>Delete from the list</value>
+  </data>
+  <data name="Placas.Pestana.BorrarAyuda" xml:space="preserve">
+    <value>Delete this plate from the list</value>
+  </data>
+  <data name="Placas.Pestana.Vacia" xml:space="preserve">
+    <value>The plates you show stay here.</value>
+  </data>
+  <data name="Musica.Pestana.AgregarAyuda" xml:space="preserve">
+    <value>Add audio files (mp3, wav, m4a, ogg or flac). You can also drag them from File Explorer.</value>
+  </data>
+  <data name="Musica.Pestana.SubirNombre" xml:space="preserve">
+    <value>Move the selected audio up</value>
+  </data>
+  <data name="Musica.Pestana.SubirAyuda" xml:space="preserve">
+    <value>Move the selected audio up in the list</value>
+  </data>
+  <data name="Musica.Pestana.BajarNombre" xml:space="preserve">
+    <value>Move the selected audio down</value>
+  </data>
+  <data name="Musica.Pestana.BajarAyuda" xml:space="preserve">
+    <value>Move the selected audio down in the list</value>
+  </data>
+  <data name="Musica.Pestana.AZ" xml:space="preserve">
+    <value>A–Z</value>
+  </data>
+  <data name="Musica.Pestana.OrdenarAyuda" xml:space="preserve">
+    <value>Sort the whole list by name</value>
+  </data>
+  <data name="Musica.Pestana.GuardarNombre" xml:space="preserve">
+    <value>Save the selected YouTube audio</value>
+  </data>
+  <data name="Musica.Pestana.GuardarAyuda" xml:space="preserve">
+    <value>Save the selected YouTube audio (🌐) to the computer, so it works without internet</value>
+  </data>
+  <data name="Musica.Pestana.QuitarNombre" xml:space="preserve">
+    <value>Remove the selected audio</value>
+  </data>
+  <data name="Musica.Pestana.QuitarAyuda" xml:space="preserve">
+    <value>Remove the selected audio from the list (the file is not deleted)</value>
+  </data>
+  <data name="Musica.Pestana.AchicarAyuda" xml:space="preserve">
+    <value>Click: shrink the audio list (or expand it again)</value>
+  </data>
+  <data name="Musica.Pestana.ListaNombre" xml:space="preserve">
+    <value>Audio list</value>
+  </data>
+  <data name="Musica.Pestana.ListaAyuda" xml:space="preserve">
+    <value>Double-click or Enter: play · Delete: remove from the list</value>
+  </data>
+  <data name="Musica.Pestana.YouTubeAyuda" xml:space="preserve">
+    <value>From YouTube: plays over the internet. With 💾 it is saved to the computer.</value>
+  </data>
+  <data name="Musica.Pestana.Vacia" xml:space="preserve">
+    <value>Drag your audio files here (mp3, wav, m4a, ogg, flac) or click </value>
+  </data>
+  <data name="Musica.Pestana.Repetir" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
+  <data name="Musica.Pestana.PosicionNombre" xml:space="preserve">
+    <value>Audio position</value>
+  </data>
+  <data name="Musica.Pestana.PosicionAyuda" xml:space="preserve">
+    <value>Drag to move within the audio</value>
+  </data>
+  <data name="Musica.Pestana.VolumenAyuda" xml:space="preserve">
+    <value>Volume of the audio files: it does not change the video's or the computer's</value>
+  </data>
+  <data name="Musica.Pestana.VolumenNombre" xml:space="preserve">
+    <value>Audio volume</value>
+  </data>
+  <data name="Musica.Pestana.AnteriorNombre" xml:space="preserve">
+    <value>Previous audio</value>
+  </data>
+  <data name="Musica.Pestana.AnteriorAyuda" xml:space="preserve">
+    <value>Previous audio (if a few seconds have passed, goes back to the start of this one)</value>
+  </data>
+  <data name="Musica.Pestana.Atrasar" xml:space="preserve">
+    <value>Back 10 seconds</value>
+  </data>
+  <data name="Musica.Pestana.PausaNombre" xml:space="preserve">
+    <value>Play or pause the audio</value>
+  </data>
+  <data name="Musica.Pestana.SiguienteNombre" xml:space="preserve">
+    <value>Next audio</value>
+  </data>
+  <data name="Tiempos.Pestana.QuedaNombre" xml:space="preserve">
+    <value>Time left in the section</value>
+  </data>
+  <data name="Tiempos.Pestana.Iniciar" xml:space="preserve">
+    <value> Start</value>
+  </data>
+  <data name="Tiempos.Pestana.Pausar" xml:space="preserve">
+    <value> Pause</value>
+  </data>
+  <data name="Tiempos.Pestana.CeroNombre" xml:space="preserve">
+    <value>Reset to zero</value>
+  </data>
+  <data name="Tiempos.Pestana.CeroAyuda" xml:space="preserve">
+    <value>Back to the full time of the section, stopped</value>
+  </data>
+  <data name="Tiempos.Pestana.Restar" xml:space="preserve">
+    <value>−1 min</value>
+  </data>
+  <data name="Tiempos.Pestana.RestarAyuda" xml:space="preserve">
+    <value>Take one minute off what is left</value>
+  </data>
+  <data name="Tiempos.Pestana.SumarAyuda" xml:space="preserve">
+    <value>Give one more minute</value>
+  </data>
+  <data name="Tiempos.Pestana.SiguienteAyuda" xml:space="preserve">
+    <value>Go to the next section (if it was running, it keeps running)</value>
+  </data>
+  <data name="Tiempos.Pestana.Siguiente" xml:space="preserve">
+    <value>Next </value>
+  </data>
+  <data name="Tiempos.Pestana.Secciones" xml:space="preserve">
+    <value>SERVICE SECTIONS</value>
+  </data>
+  <data name="Tiempos.Pestana.SeccionesAyuda" xml:space="preserve">
+    <value>Click the circle to choose which one to work with. Change the name or the minutes by typing.</value>
+  </data>
+  <data name="Tiempos.Pestana.UsarNombre" xml:space="preserve">
+    <value>Use this section</value>
+  </data>
+  <data name="Tiempos.Pestana.UsarAyuda" xml:space="preserve">
+    <value>Work with this section</value>
+  </data>
+  <data name="Tiempos.Pestana.Quitar" xml:space="preserve">
+    <value>Remove the section</value>
+  </data>
+  <data name="Tiempos.Pestana.MinutosNombre" xml:space="preserve">
+    <value>Section minutes</value>
+  </data>
+  <data name="Tiempos.Pestana.MinutosAyuda" xml:space="preserve">
+    <value>Minutes of this section</value>
+  </data>
+  <data name="Tiempos.Pestana.Min" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="Tiempos.Pestana.NombreNombre" xml:space="preserve">
+    <value>Section name</value>
+  </data>
+  <data name="Tiempos.Pestana.Agregar" xml:space="preserve">
+    <value>＋ Section</value>
+  </data>
+  <data name="Tiempos.Pestana.Cronometro" xml:space="preserve">
+    <value>STOPWATCH</value>
+  </data>
+  <data name="Tiempos.Pestana.CronometroAyuda" xml:space="preserve">
+    <value>How long the service has been going. It is the same one shown in the «Timer» box on the stage.</value>
+  </data>
+  <data name="Tiempos.Pestana.CronoCeroNombre" xml:space="preserve">
+    <value>Reset the stopwatch</value>
+  </data>
+  <data name="Tiempos.Pestana.CronoCeroAyuda" xml:space="preserve">
+    <value>Reset the stopwatch (it stays stopped)</value>
+  </data>
+  <data name="Aviso.Pestana.Intro" xml:space="preserve">
+    <value>Appears in a strip at the bottom, over everything, even with Black on.</value>
+  </data>
+  <data name="Aviso.Pestana.FuenteAyuda" xml:space="preserve">
+    <value>Font of the ticker. Empty: Segoe UI.</value>
+  </data>
+  <data name="Aviso.Pestana.TamanoAyuda" xml:space="preserve">
+    <value>Font size of the ticker, from 20 to 160. The usual one is 54.</value>
+  </data>
+  <data name="Aviso.Pestana.MostrarAyuda" xml:space="preserve">
+    <value>Puts the strip on screen</value>
+  </data>
+  <data name="Aviso.Pestana.QuitarAyuda" xml:space="preserve">
+    <value>Removes the ticker strip</value>
+  </data>
+  <data name="Aviso.Pestana.Ejemplo" xml:space="preserve">
+    <value>E.g. «the car ABC 123 has its lights on»</value>
+  </data>
+  <data name="Notas.Pestana.Intro" xml:space="preserve">
+    <value>Seen only on the stage screen: the preacher's outline, a note for the band. The congregation never sees them.</value>
+  </data>
+  <data name="Notas.Pestana.MostrarAyuda" xml:space="preserve">
+    <value>Sends the notes to the stage screen</value>
+  </data>
+  <data name="Notas.Pestana.QuitarAyuda" xml:space="preserve">
+    <value>Removes the notes from the stage</value>
+  </data>
+  <data name="Notas.Pestana.Ejemplo" xml:space="preserve">
+    <value>E.g. the points of the message, or «we sing the chorus twice»</value>
+  </data>
+  <data name="TextoRapido.Pestana.ProyectarAyuda" xml:space="preserve">
+    <value>Sends what you wrote to the screen, with the songs' theme (keys Ctrl+Enter)</value>
+  </data>
+  <data name="TextoRapido.Pestana.FuenteAyuda" xml:space="preserve">
+    <value>Quick text font. Empty: the songs' theme font.</value>
+  </data>
+  <data name="TextoRapido.Pestana.Ejemplo" xml:space="preserve">
+    <value>Write a notice and project it instantly · Enter makes a new line, Ctrl+Enter projects</value>
+  </data>
+  <data name="Resaltar.Pestana.Intro" xml:space="preserve">
+    <value>Write one or several words or phrases separated by ; («grace; faith») and they are painted instantly everywhere they appear. You can also mark with the mouse on LIVE: there only that one is highlighted, and with Shift you add more.</value>
+  </data>
+  <data name="Resaltar.Pestana.Quitar" xml:space="preserve">
+    <value>Remove highlight</value>
+  </data>
+  <data name="Resaltar.Pestana.QuitarAyuda" xml:space="preserve">
+    <value>Removes all the yellow highlight from the projected text, what is written here and what is marked on LIVE</value>
+  </data>
+  <data name="Recorrido.Tarjeta.Saltar" xml:space="preserve">
+    <value>Skip the tour</value>
+  </data>
+  <data name="Recorrido.Tarjeta.Siguiente" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Tutorial.Dibujo.EscribiPin" xml:space="preserve">
+    <value>Enter the PIN</value>
+  </data>
+  <data name="Tutorial.Dibujo.Santo" xml:space="preserve">
+    <value>Holy, holy</value>
+  </data>
+  <data name="Tutorial.Dibujo.SantoVerso" xml:space="preserve">
+    <value>Holy, holy, holy is the Lord</value>
+  </data>
+  <data name="Tutorial.Dibujo.Salida" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="Recorrido.Paso.SaludoTitulo" xml:space="preserve">
+    <value>Welcome to EcclesiaCast</value>
+  </data>
+  <data name="Recorrido.Paso.SaludoTexto" xml:space="preserve">
+    <value>In one minute we show you where everything is. You can skip the tour whenever you like.</value>
+  </data>
+  <data name="Recorrido.Paso.CancionesTitulo" xml:space="preserve">
+    <value>Songs</value>
+  </data>
+  <data name="Recorrido.Paso.CancionesTexto" xml:space="preserve">
+    <value>Search by title or by a bit of the lyrics. Double-click projects it. With «➕ Add» you create one, search online or bring songs from another program.</value>
+  </data>
+  <data name="Recorrido.Paso.BibliaTitulo" xml:space="preserve">
+    <value>Bible</value>
+  </data>
+  <data name="Recorrido.Paso.BibliaTexto" xml:space="preserve">
+    <value>Type «john 3:16» or «ps 23» and Enter. Click a version to choose it; Ctrl+click adds a second one, shown below. With 📥 Bibles you download more versions.</value>
+  </data>
+  <data name="Recorrido.Paso.BibliaTextoMac" xml:space="preserve">
+    <value>Type «john 3:16» or «ps 23» and Enter. Click a version to choose it; ⌘+click adds a second one, shown below. With 📥 Bibles you download more versions.</value>
+  </data>
+  <data name="Recorrido.Paso.PlaylistTitulo" xml:space="preserve">
+    <value>The service playlist</value>
+  </data>
+  <data name="Recorrido.Paso.PlaylistTexto" xml:space="preserve">
+    <value>Drag songs, passages and media here in the order of the service. With the arrows you move from one to the next without searching.</value>
+  </data>
+  <data name="Recorrido.Paso.DiapositivasTitulo" xml:space="preserve">
+    <value>Slides</value>
+  </data>
+  <data name="Recorrido.Paso.DiapositivasTexto" xml:space="preserve">
+    <value>The parts of what you chose. One click puts one on screen, and the arrows go forward and back.</value>
+  </data>
+  <data name="Recorrido.Paso.MediosTitulo" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="Recorrido.Paso.MediosTexto" xml:space="preserve">
+    <value>Images, videos, PDF and PowerPoint, organized in tabs. They go behind the lyrics or alone on screen. Drag files here to add them.</value>
+  </data>
+  <data name="Recorrido.Paso.MediosTextoMac" xml:space="preserve">
+    <value>Images, videos and PDF, organized in tabs. They go behind the lyrics or alone on screen. Drag files here to add them.</value>
+  </data>
+  <data name="Recorrido.Paso.HerramientasTitulo" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="Recorrido.Paso.HerramientasTexto" xml:space="preserve">
+    <value>Quick text to write something on the spot, ticker, highlighting words, notes for the preacher, music and the times of the service.</value>
+  </data>
+  <data name="Recorrido.Paso.SalidaTitulo" xml:space="preserve">
+    <value>LIVE and PREVIEW</value>
+  </data>
+  <data name="Recorrido.Paso.SalidaTexto" xml:space="preserve">
+    <value>LIVE is what the congregation sees now. PREVIEW shows what comes next, and STAGE what the musicians see.</value>
+  </data>
+  <data name="Recorrido.Paso.BotonesTitulo" xml:space="preserve">
+    <value>Screen buttons</value>
+  </data>
+  <data name="Recorrido.Paso.BotonesTexto" xml:space="preserve">
+    <value>Black covers everything, Clear removes the lyrics and keeps the background, Logo shows the logo. 🎨 Themes changes the design, 🎭 Stage turns on the musicians' screen and 📱 is for your phone.</value>
+  </data>
+  <data name="Recorrido.Paso.EnVivoTitulo" xml:space="preserve">
+    <value>Going live</value>
+  </data>
+  <data name="Recorrido.Paso.EnVivoTexto" xml:space="preserve">
+    <value>Choose the projector or screen in «Output» and click «Go live». Pressing Esc turns the output off.</value>
+  </data>
+  <data name="Recorrido.Paso.FinTitulo" xml:space="preserve">
+    <value>All set!</value>
+  </data>
+  <data name="Recorrido.Paso.FinTexto" xml:space="preserve">
+    <value>You can see it again whenever you like in Help → «Program tour». May it be a blessing!</value>
+  </data>
+  <data name="Recorrido.Tarjeta.Cuenta" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Recorrido.Tarjeta.Empezar" xml:space="preserve">
+    <value>Start the tour</value>
+  </data>
+  <data name="Recorrido.Tarjeta.Terminar" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="Recorrido.Tarjeta.AhoraNo" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Recorrido.Tarjeta.SalirTutorial" xml:space="preserve">
+    <value>Exit the tutorial</value>
+  </data>
+  <data name="Biblia.Panel.VistaLista" xml:space="preserve">
+    <value>View: List. Click to switch to Grid (books as colored cards). Typing a reference («jn 3 16») + Enter works in both.</value>
+  </data>
+  <data name="Biblia.Panel.VistaGrilla" xml:space="preserve">
+    <value>View: Grid. Click to switch to List. Typing a reference («jn 3 16») + Enter works in both.</value>
+  </data>
+  <data name="Biblia.Panel.FichasCortas" xml:space="preserve">
+    <value>Cards: Gn</value>
+  </data>
+  <data name="Biblia.Panel.FichasAmbas" xml:space="preserve">
+    <value>Cards: Gn + name</value>
+  </data>
+  <data name="Biblia.Panel.FichasNombre" xml:space="preserve">
+    <value>Cards: Name</value>
+  </data>
+  <data name="Biblia.Panel.OcultarCapitulos" xml:space="preserve">
+    <value>▾ Hide chapters</value>
+  </data>
+  <data name="Biblia.Panel.MostrarCapitulos" xml:space="preserve">
+    <value>▴ Show chapters</value>
+  </data>
+  <data name="Menu.Proyeccion.Cuenta" xml:space="preserve">
+    <value>Countdown…</value>
+  </data>
+  <data name="Menu.Proyeccion.CuentaEnMarcha" xml:space="preserve">
+    <value>✔ Countdown running… (stop or change)</value>
+  </data>
+  <data name="Principal.Salida.Poner" xml:space="preserve">
+    <value>Go live</value>
+  </data>
+  <data name="Principal.Salida.PonerTransmision" xml:space="preserve">
+    <value>Go on air on the stream</value>
+  </data>
+  <data name="Principal.Salida.Apagar" xml:space="preserve">
+    <value>Turn off output</value>
+  </data>
+  <data name="Principal.Salida.ApagarTransmision" xml:space="preserve">
+    <value>Turn off the stream</value>
+  </data>
+  <data name="Principal.Salida.SoloTransmisionItem" xml:space="preserve">
+    <value>📡 Stream only (no window)</value>
+  </data>
+  <data name="Principal.Herramientas.Quitar" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Principal.Salida.EnVentana" xml:space="preserve">
+    <value>⧉ In a window</value>
   </data>
 </root>

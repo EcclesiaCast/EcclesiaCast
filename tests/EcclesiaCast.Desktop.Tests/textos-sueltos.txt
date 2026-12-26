@@ -2,20 +2,7 @@
 # (LooseTextTests). This list only goes down: a new text goes to
 # src/EcclesiaCast.Presentation/Strings/Textos.resx. After taking texts out,
 # run the tests with ECCLESIACAST_REGENERAR_TEXTOS=1 to write it again.
-# Total: 430 lines in 35 files.
-3	src/EcclesiaCast.Desktop/Controls/HighlightTab.axaml
-90	src/EcclesiaCast.Desktop/Controls/MainMenu.axaml
-21	src/EcclesiaCast.Desktop/Controls/MediaBar.axaml
-33	src/EcclesiaCast.Desktop/Controls/MusicTab.axaml
-6	src/EcclesiaCast.Desktop/Controls/NotesTab.axaml
-10	src/EcclesiaCast.Desktop/Controls/OverlayTab.axaml
-36	src/EcclesiaCast.Desktop/Controls/PlatesTab.axaml
-5	src/EcclesiaCast.Desktop/Controls/QuickTextTab.axaml
-29	src/EcclesiaCast.Desktop/Controls/TimesTab.axaml
-3	src/EcclesiaCast.Desktop/Controls/TutorialPicture.cs
-3	src/EcclesiaCast.Desktop/Controls/WelcomeTourOverlay.axaml
-124	src/EcclesiaCast.Desktop/Views/MainWindow.axaml
-1	src/EcclesiaCast.Desktop/Views/MainWindow.axaml.cs
+# Total: 66 lines in 22 files.
 15	src/EcclesiaCast.Presentation/Platform/KeyNames.cs
 1	src/EcclesiaCast.Presentation/Platform/PlatformServices.cs
 12	src/EcclesiaCast.Presentation/Platform/SystemTexts.cs

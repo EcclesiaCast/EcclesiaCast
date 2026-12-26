@@ -1,0 +1,47 @@
+# Translated from ../07-placas-de-nombre.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Targhette del nome
+resumen: Mostra chi predica o canta, in un riquadro in basso.
+icono: 🏷
+orden: 7
+
+[paso]
+señalar: ToolsTabs
+titulo: Gli strumenti di testo
+texto: In basso a destra ci sono gli strumenti per scrivere sullo schermo: testo rapido, avviso in basso, targhette, evidenzia, note, musica e tempi. Ognuno è una scheda. Trascina la riga sopra per dare più o meno altezza.
+
+[paso]
+señalar: TabPlates
+abrir: herramienta:TabPlates
+titulo: La scheda Targhette
+texto: Ora siamo in Targhette. Una targhetta («lower third») è un riquadro con il nome di chi parla o canta, in basso a sinistra. Esce sul proiettore e anche nella diretta.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Nome e ruolo
+texto: Scrivi il nome, per esempio «Pastor Juan Pérez», e se vuoi un ruolo: «Predicazione», «Lode». Puoi aggiungere un logo o un'immagine con «Scegli…».
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Disegna il suo stile
+texto: «✏ Design…» cambia colori, dimensione, caratteri, posizione e come entra ed esce.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Solo per la diretta
+texto: Spunta «Questa targhetta solo in diretta» perché esca in OBS e non sul proiettore. «Tutte solo in diretta», sopra l'elenco, lo fa con tutte. Si vede nella scheda DIRETTA, accanto a LIVE.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Quanto dura
+texto: In «Dura» scegli quanto resta. «Mostra» (o Invio nel nome) la manda sullo schermo e il testo si nasconde finché se ne va: con «Togli», Clear, Black, Logo o proiettando altro. Il testo rapido no: resta sopra la targhetta.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Salvate per la prossima
+texto: Restano in «Salvate», nel tuo ordine: trascinale per sistemarle. Doppio clic la mostra, ✏ la modifica e 🗑 la elimina. «Pulisci» svuota i campi senza eliminarne nessuna.

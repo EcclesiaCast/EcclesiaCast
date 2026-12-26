@@ -1,0 +1,51 @@
+# Translated from ../05-obs-vmix.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Collegare OBS o vMix
+resumen: Manda il testo alla tua diretta, con sfondo trasparente.
+icono: 📡
+orden: 5
+
+[paso]
+señalar: MenuBroadcast
+abrir: menu:MenuBroadcast
+titulo: Menu Diretta
+texto: Tutto quello che riguarda la diretta è qui. «Uscita per OBS o vMix…» ti dà gli indirizzi, e «Stili della diretta…» cambia l'aspetto del testo nel video, con le transizioni.
+
+[paso]
+abrir: ventana:obs
+resaltar: BroadcastBox
+titulo: Copia l'indirizzo
+texto: Questa è la finestra «Uscita per OBS o vMix…». Copia l'indirizzo: è una pagina con il solo testo proiettato e lo sfondo trasparente. Non serve una scheda di acquisizione.
+
+[paso]
+abrir: ventana:obs
+resaltar: BroadcastBox
+titulo: In OBS
+texto: In OBS aggiungi una fonte «Browser» (Browser Source), incolla l'indirizzo in URL e metti la dimensione della diretta, per esempio 1920×1080. Il testo resta sopra la telecamera.
+
+[paso]
+abrir: ventana:obs
+resaltar: BroadcastBox
+titulo: In vMix
+texto: In vMix clicca su Add Input → Web Browser, incolla l'indirizzo e regola la dimensione. Se il tuo programma non gestisce la trasparenza, aggiungi &fondo=negro in fondo all'indirizzo.
+
+[paso]
+señalar: OutputCombo
+titulo: Solo per la diretta
+texto: Se non hai un proiettore, in «Uscita» scegli «📡 Solo la diretta (senza finestra)». Non si apre nessuna finestra: il testo va solo a OBS o vMix, e il pulsante diventa «Vai in onda in diretta».
+
+[paso]
+señalar: ScreenButtons
+titulo: Black, Clear e Logo
+texto: La diretta segue quello che proietti: con Clear, Black o Logo il testo sparisce dal video come sul proiettore.
+
+[paso]
+señalar: MediaStreamCheck
+titulo: Scegli quali annunci escono
+texto: All'inizio nessun annuncio esce. Spunta «📡» in ogni scheda dei media che vuoi vedere in OBS. Testo rapido e avviso in basso hanno la loro dove si scrivono; il conto alla rovescia, in «Dove esce» della sua finestra.
+texto-mac: All'inizio nessun annuncio esce. Spunta «📡» in ogni scheda dei media che vuoi vedere in OBS. Testo rapido e avviso in basso hanno la loro dove si scrivono; il conto alla rovescia, in «Dove esce» della sua scheda.
+
+[paso]
+señalar: LivePanel
+titulo: Provalo prima del culto
+texto: Proietta un canto e controlla in OBS o vMix che il testo compaia. LIVE è il proiettore; la scheda DIRETTA, accanto, mostra la stessa cosa che vede OBS.

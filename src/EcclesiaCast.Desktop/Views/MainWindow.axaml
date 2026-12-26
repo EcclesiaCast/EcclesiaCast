@@ -18,7 +18,7 @@
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="EcclesiaCast — Operador"
+        Title="{t:T Principal.Ventana.Titulo}"
         Width="1280" Height="800"
         MinWidth="1000" MinHeight="640"
         WindowStartupLocation="CenterScreen">
@@ -30,21 +30,21 @@
             <StackPanel Orientation="Horizontal" Margin="8,6,10,4">
                 <RadioButton Theme="{StaticResource TabButton}" Padding="9,4" FontSize="11"
                              IsChecked="{Binding MergedTab, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0}"
-                             ToolTip.Tip="Lo que se está proyectando ahora">
+                             ToolTip.Tip="{t:T Principal.EnPantalla.LiveAyuda}">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="7" Height="7" Fill="{StaticResource LiveBrush}" Margin="0,0,6,0"
                                  VerticalAlignment="Center"/>
-                        <TextBlock Text="LIVE"/>
+                        <TextBlock Text="{t:T Principal.EnPantalla.Live}"/>
                     </StackPanel>
                 </RadioButton>
-                <RadioButton Content="PREVIEW" Theme="{StaticResource TabButton}" Padding="9,4" FontSize="11"
+                <RadioButton Content="{t:T Principal.EnPantalla.Preview}" Theme="{StaticResource TabButton}" Padding="9,4" FontSize="11"
                              Margin="2,0,0,0"
                              IsChecked="{Binding MergedTab, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1}"
-                             ToolTip.Tip="La diapositiva que va a salir después"/>
-                <RadioButton Content="ESCENARIO" Theme="{StaticResource TabButton}" Padding="9,4" FontSize="11"
+                             ToolTip.Tip="{t:T Principal.EnPantalla.PreviewAyuda}"/>
+                <RadioButton Content="{t:T Multivista.Escenario}" Theme="{StaticResource TabButton}" Padding="9,4" FontSize="11"
                              Margin="2,0,0,0"
                              IsChecked="{Binding MergedTab, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"
-                             ToolTip.Tip="Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida"/>
+                             ToolTip.Tip="{t:T Principal.EnPantalla.EscenarioAyuda}"/>
                 <RadioButton Content="{t:T Salida.Transmision.Pestana}" Theme="{StaticResource TabButton}" Padding="9,4" FontSize="11"
                              Margin="2,0,0,0" IsVisible="{Binding HasBroadcastView}"
                              IsChecked="{Binding MergedTab, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=3}"
@@ -72,9 +72,9 @@
                             IsEnabled="{Binding HasVideoPlayback}">
                     <Button Classes="sign" Content="⏮" FontSize="11" Padding="6,1"
                             Theme="{StaticResource DarkButton}"
-                            AutomationProperties.Name="Volver al principio"
+                            AutomationProperties.Name="{t:T Principal.Video.PrincipioNombre}"
                             Command="{Binding RestartVideoCommand}"
-                            ToolTip.Tip="Volver al principio del video"/>
+                            ToolTip.Tip="{t:T Principal.Video.PrincipioAyuda}"/>
                     <Button Classes="sign" Content="⏪" FontSize="11" Padding="6,1" Margin="3,0,0,0"
                             Theme="{StaticResource DarkButton}"
                             AutomationProperties.Name="{t:T Video.Transporte.Atras10}"
@@ -83,9 +83,9 @@
                     <Button Classes="sign playpause" Classes.playing="{Binding IsVideoPlaying}"
                             FontSize="11" Padding="8,1" Margin="3,0,0,0"
                             Theme="{StaticResource DarkButton}"
-                            AutomationProperties.Name="Reproducir o pausar"
+                            AutomationProperties.Name="{t:T Musica.Sonando.Pausa}"
                             Command="{Binding TogglePlayPauseCommand}"
-                            ToolTip.Tip="Reproducir o pausar el video que está en pantalla"/>
+                            ToolTip.Tip="{t:T Principal.Video.PausaAyuda}"/>
                     <Button Classes="sign" Content="⏩" FontSize="11" Padding="6,1" Margin="3,0,0,0"
                             Theme="{StaticResource DarkButton}"
                             AutomationProperties.Name="{t:T Video.Transporte.Adelante10}"
@@ -102,22 +102,22 @@
                         <Button Padding="6,1" Theme="{StaticResource DarkButton}"
                                 Command="{Binding ToggleBackgroundSoundCommand}"
                                 IsVisible="{Binding IsBackgroundMuted}"
-                                AutomationProperties.Name="Dar sonido al video"
-                                ToolTip.Tip="Este video está silenciado. Clic: que suene.">
+                                AutomationProperties.Name="{t:T Principal.Video.ConSonidoNombre}"
+                                ToolTip.Tip="{t:T Principal.Video.ConSonidoAyuda}">
                             <PathIcon Data="{StaticResource MutedSign}" Width="11" Height="11"/>
                         </Button>
                         <Button Padding="6,1" Theme="{StaticResource DarkButton}"
                                 Command="{Binding ToggleBackgroundSoundCommand}"
                                 IsVisible="{Binding !IsBackgroundMuted}"
-                                AutomationProperties.Name="Silenciar el video"
-                                ToolTip.Tip="Este video suena. Clic: silenciarlo.">
+                                AutomationProperties.Name="{t:T Principal.Video.SilenciarNombre}"
+                                ToolTip.Tip="{t:T Principal.Video.SilenciarAyuda}">
                             <PathIcon Data="{StaticResource SpeakerSign}" Width="11" Height="11"/>
                         </Button>
                     </Panel>
                     <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding OutputVolume}"
                             MinWidth="50" VerticalAlignment="Center" Margin="6,0,0,0"
                             SmallChange="1" LargeChange="5"
-                            AutomationProperties.Name="Volumen"
+                            AutomationProperties.Name="{t:T Principal.Video.Volumen}"
                             ToolTip.Tip="{Binding OutputVolumeHint}"/>
                     <TextBlock Grid.Column="2" Text="{Binding OutputVolume, StringFormat='{}{0} %'}" FontSize="11"
                                VerticalAlignment="Center" TextAlignment="Right" Margin="6,0,0,0" MinWidth="34"
@@ -132,7 +132,7 @@
                         IsEnabled="{Binding HasVideoPlayback}"
                         VerticalAlignment="Center"
                         AutomationProperties.Name="{t:T Video.Transporte.Avance}"
-                        ToolTip.Tip="Arrastrá para moverte dentro del video"/>
+                        ToolTip.Tip="{t:T Principal.Video.BarraAyuda}"/>
                 <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding PlaybackTimeText}" FontSize="11"
                            VerticalAlignment="Center" TextAlignment="Right"
                            Foreground="{StaticResource MutedBrush}" Margin="8,0,0,0"/>
@@ -233,10 +233,10 @@
             <Setter Property="BorderThickness" Value="0"/>
         </Style>
         <Style Selector="Button.golive TextBlock#GoLiveText">
-            <Setter Property="Text" Value="Poner en vivo"/>
+            <Setter Property="Text" Value="{t:T Principal.Salida.Poner}"/>
         </Style>
         <Style Selector="Button.golive.broadcast TextBlock#GoLiveText">
-            <Setter Property="Text" Value="Salir al aire en la transmisión"/>
+            <Setter Property="Text" Value="{t:T Principal.Salida.PonerTransmision}"/>
         </Style>
         <!-- La antena se esconde desde acá: puesto en el elemento le ganaría
              a los estilos y no se vería nunca -->
@@ -255,10 +255,10 @@
             <Setter Property="controls:ShortcutHint.Text" Value="Esc"/>
         </Style>
         <Style Selector="Button.golive.projecting TextBlock#GoLiveText">
-            <Setter Property="Text" Value="Apagar salida"/>
+            <Setter Property="Text" Value="{t:T Principal.Salida.Apagar}"/>
         </Style>
         <Style Selector="Button.golive.projecting.broadcast TextBlock#GoLiveText">
-            <Setter Property="Text" Value="Apagar la transmisión"/>
+            <Setter Property="Text" Value="{t:T Principal.Salida.ApagarTransmision}"/>
         </Style>
         <Style Selector="Button.golive.projecting Ellipse#LiveDot">
             <Setter Property="IsVisible" Value="False"/>
@@ -290,7 +290,7 @@
                         Click="TopBarCompact_Click"
                         ToolTip.Tip="{t:T Barra.Achicar.Ayuda}"/>
                 <TextBlock Name="TopBarTitle" DockPanel.Dock="Left"
-                           Text="EcclesiaCast"
+                           Text="{t:T Marca.EcclesiaCast}"
                            FontSize="17" FontWeight="SemiBold" Foreground="White"
                            VerticalAlignment="Center"/>
 
@@ -298,16 +298,16 @@
                                         VerticalAlignment="Center" Margin="24,0,0,0">
                 <StackPanel Name="ScreenButtons" Orientation="Horizontal"
                             VerticalAlignment="Center">
-                    <Button Content="Black" controls:ShortcutHint.Text="{controls:Keys 'F1'}" Theme="{StaticResource DarkButton}"
+                    <Button Content="{t:T Menu.Proyeccion.Black}" controls:ShortcutHint.Text="{controls:Keys 'F1'}" Theme="{StaticResource DarkButton}"
                             Classes.lit="{Binding IsBlackActive}"
                             Command="{Binding ToggleBlackCommand}"
-                            ToolTip.Tip="{controls:Keys 'Pantalla en negro (tecla F1): tapa todo (letra y fondo) sin apagar la salida.'}"/>
-                    <Button Content="Clear" controls:ShortcutHint.Text="{controls:Keys 'F2'}" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
+                            ToolTip.Tip="{t:T Principal.Pantalla.BlackAyuda}"/>
+                    <Button Content="{t:T Menu.Proyeccion.Clear}" controls:ShortcutHint.Text="{controls:Keys 'F2'}" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
                             Classes.lit="{Binding IsClearActive}"
                             Command="{Binding ToggleClearCommand}"
-                            ToolTip.Tip="{controls:Keys 'Saca la letra de la pantalla y deja el fondo (imagen o video) a la vista (tecla F2). Se vuelve a apretar para traer la letra de nuevo.'}"/>
+                            ToolTip.Tip="{t:T Principal.Pantalla.ClearAyuda}"/>
                     <!-- Logo: el botón lo prende/apaga, la flecha elige cuál -->
-                    <Button Content="Logo" controls:ShortcutHint.Text="{controls:Keys 'F3'}" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
+                    <Button Content="{t:T Menu.Proyeccion.Logo}" controls:ShortcutHint.Text="{controls:Keys 'F3'}" Theme="{StaticResource DarkButton}" Margin="6,0,0,0"
                             Classes.lit="{Binding IsLogoActive}"
                             Command="{Binding ToggleLogoCommand}"
                             ToolTip.Tip="{Binding ActiveLogoName, StringFormat={controls:Keys 'Muestra el logo a pantalla completa (tecla F3). Ahora está elegido: {0}'}}"/>
@@ -315,33 +315,33 @@
                          un lector de pantalla, si no, anuncia el nombre del emoji. -->
                     <Button Name="LogoPickerButton" Content="▾" Padding="8,7" Margin="2,0,0,0"
                             Theme="{StaticResource DarkButton}"
-                            AutomationProperties.Name="Elegir logo"
+                            AutomationProperties.Name="{t:T Principal.Pantalla.ElegirLogo}"
                             Click="LogoPicker_Click"
-                            ToolTip.Tip="Elegir qué logo se muestra (general, jóvenes, mujeres…)"/>
+                            ToolTip.Tip="{t:T Principal.Pantalla.ElegirLogoAyuda}"/>
                     <Button Padding="8,7" Margin="2,0,0,0"
                             Theme="{StaticResource DarkButton}"
-                            AutomationProperties.Name="Logo de fondo"
+                            AutomationProperties.Name="{t:T Principal.Pantalla.LogoFondo}"
                             Command="{Binding UseLogoAsBackgroundCommand}"
                             IsEnabled="{Binding CanUseLogoAsBackground}"
-                            ToolTip.Tip="Poner el logo de fondo, detrás de la letra, con el desenfoque que tenga configurado">
+                            ToolTip.Tip="{t:T Principal.Pantalla.LogoFondoAyuda}">
                         <StackPanel Orientation="Horizontal">
                             <PathIcon Data="{StaticResource PictureSign}" Width="13" Height="13"/>
                             <TextBlock Text="▦" FontFamily="Segoe UI Symbol, Apple Symbols" Margin="1,0,0,0"
                                        VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Content="Sin fondo" controls:ShortcutHint.Text="{controls:Keys 'F4'}" Margin="6,0,0,0"
+                    <Button Content="{t:T Galeria.SinFondo}" controls:ShortcutHint.Text="{controls:Keys 'F4'}" Margin="6,0,0,0"
                             Theme="{StaticResource DarkButton}"
                             Command="{Binding ClearBackgroundCommand}"
                             IsEnabled="{Binding HasBackground}"
-                            ToolTip.Tip="{controls:Keys 'Quita la imagen o el video de fondo y deja la letra sola sobre el fondo del tema (tecla F4)'}"/>
+                            ToolTip.Tip="{t:T Principal.Pantalla.SinFondoAyuda}"/>
                     <Button Name="ThemesButton" Margin="14,0,0,0"
                             Theme="{StaticResource DarkButton}"
                             Command="{Binding OpenThemesCommand}"
-                            ToolTip.Tip="Tipografía, colores, márgenes y fondos">
+                            ToolTip.Tip="{t:T Principal.Pantalla.TemasAyuda}">
                         <StackPanel Orientation="Horizontal">
                             <PathIcon Data="{StaticResource PaletteSign}" Width="13" Height="13"/>
-                            <TextBlock Text="Temas" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="{t:T Copias.Restaurar.Temas}" Margin="6,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
@@ -350,34 +350,34 @@
                             Theme="{StaticResource DarkButton}"
                             Classes.lit="{Binding IsStageVisible}"
                             Command="{Binding ToggleStageCommand}"
-                            ToolTip.Tip="Prende la pantalla de escenario para los músicos y quien predica, con el escenario elegido en el ▾">
+                            ToolTip.Tip="{t:T Principal.Pantalla.EscenarioAyuda}">
                         <StackPanel Orientation="Horizontal">
                             <PathIcon Data="{StaticResource MaskSign}" Width="13" Height="13"/>
-                            <TextBlock Text="Escenario" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="{t:T Menu.Escenario.Titulo}" Margin="6,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                     <Button Name="StageOptionsButton" Content="▾" Padding="8,7" Margin="2,0,0,0"
                             Theme="{StaticResource DarkButton}"
-                            AutomationProperties.Name="Ajustes del escenario"
+                            AutomationProperties.Name="{t:T Principal.Pantalla.EscenarioAjustes}"
                             Click="StageOptions_Click"
-                            ToolTip.Tip="Cambiar de escenario (cantantes, predicador…), editarlos y elegir en qué pantalla va"/>
+                            ToolTip.Tip="{t:T Principal.Pantalla.EscenarioAjustesAyuda}"/>
 
                     <!-- Celular: control remoto por la red de la iglesia -->
                     <Button Name="RemoteButton" Padding="9,7" Margin="8,0,0,0"
                             Theme="{StaticResource DarkButton}"
                             Classes.lit="{Binding IsRemoteRunning}"
-                            AutomationProperties.Name="Controlar desde el celular"
+                            AutomationProperties.Name="{t:T Remoto.Ventana.Titulo}"
                             Command="{Binding OpenRemoteCommand}"
-                            ToolTip.Tip="Controlar la proyección desde el celular, por la red de la iglesia">
+                            ToolTip.Tip="{t:T Principal.Pantalla.CelularAyuda}">
                         <PathIcon Data="{StaticResource PhoneSign}" Width="17" Height="13"/>
                     </Button>
 
                     <!-- Buscar en todo: canciones, versículos y medios -->
                     <Button Padding="9,7" Margin="8,0,0,0"
                             Theme="{StaticResource DarkButton}"
-                            AutomationProperties.Name="Buscar en canciones, versículos y medios"
+                            AutomationProperties.Name="{t:T Principal.Pantalla.BuscarNombre}"
                             Command="{Binding SearchEverythingCommand}"
-                            ToolTip.Tip="{controls:Keys 'Buscar en canciones, versículos y medios a la vez (Ctrl+K)'}">
+                            ToolTip.Tip="{t:T Principal.Pantalla.BuscarAyuda}">
                         <PathIcon Data="{StaticResource SearchSign}" Width="17" Height="13"/>
                     </Button>
                 </StackPanel>
@@ -399,13 +399,13 @@
 
                 <LayoutTransformControl Name="OutputControlsFrame" DockPanel.Dock="Right" VerticalAlignment="Center">
                 <StackPanel Name="OutputControls" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Salida:" Foreground="{StaticResource MutedBrush}"
+                    <TextBlock Text="{t:T Principal.Salida.Rotulo}" Foreground="{StaticResource MutedBrush}"
                                FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <ComboBox Name="OutputCombo" Width="260"
                               ItemsSource="{Binding Displays}"
                               SelectedItem="{Binding SelectedDisplay}"
                               VerticalAlignment="Center"
-                              ToolTip.Tip="Monitor o proyector donde sale la imagen; también «En una ventana» (para compartirla por Discord o con una sola pantalla) o sólo la transmisión">
+                              ToolTip.Tip="{t:T Principal.Salida.ListaAyuda}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:DisplayOption">
                                 <TextBlock Text="{Binding Label}"/>
@@ -414,9 +414,9 @@
                     </ComboBox>
                     <Button Content="↻"
                             Theme="{StaticResource DarkButton}"
-                            AutomationProperties.Name="Actualizar pantallas"
+                            AutomationProperties.Name="{t:T Principal.Salida.Actualizar}"
                             Command="{Binding RefreshDisplaysCommand}"
-                            ToolTip.Tip="Actualizar pantallas"
+                            ToolTip.Tip="{t:T Principal.Salida.Actualizar}"
                             Padding="9,6" Margin="6,0,14,0"/>
                     <!-- Tres estados: poner en vivo, salir al aire sólo en la
                          transmisión, y apagar (la salida o la transmisión) -->
@@ -424,7 +424,7 @@
                             Classes.projecting="{Binding IsProjecting}"
                             Classes.broadcast="{Binding IsBroadcastOnly}"
                             Command="{Binding ToggleOutputCommand}"
-                            ToolTip.Tip="Prende o apaga la ventana de salida en la pantalla elegida. Con la salida prendida, Esc también la apaga.">
+                            ToolTip.Tip="{t:T Principal.Salida.PonerAyuda}">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Name="LiveDot" Width="11" Height="11" Fill="{StaticResource LiveBrush}"
                                      VerticalAlignment="Center" Margin="0,0,8,0"/>
@@ -478,14 +478,14 @@
                             <Button Name="LibraryCollapseButton" DockPanel.Dock="Right"
                                     Content="▾" FontSize="11" Padding="7,2"
                                     Theme="{StaticResource FoldButton}"
-                                    AutomationProperties.Name="Achicar o agrandar canciones y Biblia"
+                                    AutomationProperties.Name="{t:T Principal.Biblioteca.AchicarNombre}"
                                     Click="LibraryCollapse_Click"
-                                    ToolTip.Tip="Achicar este panel para darle lugar a la playlist (o volver a agrandarlo)"/>
+                                    ToolTip.Tip="{t:T Principal.Biblioteca.AchicarAyuda}"/>
                             <Button DockPanel.Dock="Right" Content="⇤" FontSize="11" Padding="7,2"
                                     Theme="{StaticResource FoldButton}"
-                                    AutomationProperties.Name="Achicar canciones y playlist a una columna de íconos"
+                                    AutomationProperties.Name="{t:T Principal.Biblioteca.IconosNombre}"
                                     Click="LeftRail_Enter_Click"
-                                    ToolTip.Tip="Achicar canciones, Biblia y playlist a una columna de íconos, para darle lugar a las diapositivas"/>
+                                    ToolTip.Tip="{t:T Principal.Biblioteca.IconosAyuda}"/>
                             <!-- Con el panel angosto, la pestaña que no entra baja a otro renglón -->
                             <WrapPanel>
                                 <!-- El punto rojo dice que lo que está en pantalla viene de esa sección -->
@@ -493,9 +493,9 @@
                                              IsChecked="{Binding IsSongsTabChecked, Mode=OneWay}"
                                              Command="{Binding ChooseSongsTabCommand}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Canciones"/>
+                                        <TextBlock Text="{t:T Copias.Restaurar.Canciones}"/>
                                         <Ellipse Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
-                                                 Fill="{StaticResource LiveBrush}" ToolTip.Tip="En vivo"
+                                                 Fill="{StaticResource LiveBrush}" ToolTip.Tip="{t:T Biblioteca.Sermones.EnVivo}"
                                                  IsVisible="{Binding IsSongsOnAir}"/>
                                     </StackPanel>
                                 </RadioButton>
@@ -503,9 +503,9 @@
                                              IsChecked="{Binding IsBibleTabActive, Mode=OneWay}"
                                              Command="{Binding ShowBibleTabCommand}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Biblia"/>
+                                        <TextBlock Text="{t:T Placas.Icono.Biblia}"/>
                                         <Ellipse Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
-                                                 Fill="{StaticResource LiveBrush}" ToolTip.Tip="En vivo"
+                                                 Fill="{StaticResource LiveBrush}" ToolTip.Tip="{t:T Biblioteca.Sermones.EnVivo}"
                                                  IsVisible="{Binding IsBibleOnAir}"/>
                                     </StackPanel>
                                 </RadioButton>
@@ -538,31 +538,31 @@
                                         HorizontalContentAlignment="Center"
                                         Theme="{StaticResource DarkButton}"
                                         Command="{Binding NewPlaylistCommand}"
-                                        AutomationProperties.Name="Nueva playlist" ToolTip.Tip="Nueva playlist"/>
+                                        AutomationProperties.Name="{t:T Playlist.Nueva.Titulo}" ToolTip.Tip="{t:T Playlist.Nueva.Titulo}"/>
                                 <Button FontSize="11" Padding="6,3" Margin="4,0,0,0"
                                         Theme="{StaticResource DarkButton}"
                                         Command="{Binding RenamePlaylistCommand}"
-                                        AutomationProperties.Name="Renombrar playlist" ToolTip.Tip="Renombrar">
+                                        AutomationProperties.Name="{t:T Playlist.Renombrar.Titulo}" ToolTip.Tip="{t:T Principal.Playlist.Renombrar}">
                                     <PathIcon Data="{StaticResource PencilSign}" Width="15" Height="11"/>
                                 </Button>
                                 <Button Classes="sign" Content="⧉" FontSize="11" Padding="6,3" Margin="4,0,0,0"
                                         Theme="{StaticResource DarkButton}"
                                         Command="{Binding DuplicatePlaylistCommand}"
-                                        AutomationProperties.Name="Duplicar playlist"
-                                        ToolTip.Tip="Duplicar (ej. el domingo pasado)"/>
+                                        AutomationProperties.Name="{t:T Principal.Playlist.DuplicarNombre}"
+                                        ToolTip.Tip="{t:T Principal.Playlist.DuplicarAyuda}"/>
                                 <Button FontSize="11" Padding="6,3" Margin="4,0,0,0"
                                         Theme="{StaticResource DarkButton}"
                                         Command="{Binding DeletePlaylistCommand}"
-                                        AutomationProperties.Name="Eliminar playlist" ToolTip.Tip="Eliminar">
+                                        AutomationProperties.Name="{t:T Principal.Playlist.EliminarNombre}" ToolTip.Tip="{t:T Biblioteca.Sermones.MenuEliminar}">
                                     <PathIcon Data="{StaticResource TrashSign}" Width="15" Height="11"/>
                                 </Button>
                             </StackPanel>
                             <!-- Clic en el título: achica la playlist a sólo esta línea -->
-                            <TextBlock Name="PlaylistTitle" Text="▾  PLAYLIST"
+                            <TextBlock Name="PlaylistTitle" Text="{t:T Principal.Playlist.Abierto}"
                                        Theme="{StaticResource PanelTitle}"
                                        Cursor="Hand" Background="Transparent"
                                        PointerReleased="PlaylistTitle_PointerReleased"
-                                       ToolTip.Tip="Clic: achicar la playlist (o volver a agrandarla)"/>
+                                       ToolTip.Tip="{t:T Principal.Playlist.AchicarAyuda}"/>
                         </DockPanel>
                         <Panel Name="PlaylistBody">
                             <controls:PlaylistBlock Name="Playlist"/>
@@ -578,27 +578,27 @@
                 <StackPanel Margin="3,8,3,8">
                     <Button Classes="sign" Content="🎵" FontSize="16" Width="36" Height="36" Padding="0"
                             Theme="{StaticResource FoldButton}"
-                            AutomationProperties.Name="Canciones"
+                            AutomationProperties.Name="{t:T Copias.Restaurar.Canciones}"
                             Click="LeftRail_Songs_Click"
-                            ToolTip.Tip="Canciones: sacar el panel del riel y ver la lista"/>
+                            ToolTip.Tip="{t:T Principal.Riel.CancionesAyuda}"/>
                     <Button Classes="sign" Content="📖" FontSize="16" Width="36" Height="36" Padding="0" Margin="0,4,0,0"
                             Theme="{StaticResource FoldButton}"
-                            AutomationProperties.Name="Biblia"
+                            AutomationProperties.Name="{t:T Placas.Icono.Biblia}"
                             Click="LeftRail_Bible_Click"
-                            ToolTip.Tip="Biblia: sacar el panel del riel y buscar un versículo"/>
+                            ToolTip.Tip="{t:T Principal.Riel.BibliaAyuda}"/>
                     <Button Width="36" Height="36" Padding="0" Margin="0,4,0,0"
                             Theme="{StaticResource FoldButton}"
-                            AutomationProperties.Name="Playlist"
+                            AutomationProperties.Name="{t:T Remoto.Pagina.Playlist}"
                             Click="LeftRail_Playlist_Click"
-                            ToolTip.Tip="Playlist: sacar el panel del riel y ver el orden de la reunión">
+                            ToolTip.Tip="{t:T Principal.Riel.PlaylistAyuda}">
                         <PathIcon Data="{StaticResource ClipboardSign}" Width="16" Height="16"/>
                     </Button>
                     <Border Height="1" Background="{StaticResource LineBrush}" Margin="6,8,6,8"/>
                     <Button Content="⇥" FontSize="12" Width="36" Height="28" Padding="0"
                             Theme="{StaticResource FoldButton}"
-                            AutomationProperties.Name="Volver a mostrar canciones y playlist"
+                            AutomationProperties.Name="{t:T Principal.Riel.MostrarNombre}"
                             Click="LeftRail_Exit_Click"
-                            ToolTip.Tip="Volver a mostrar canciones, Biblia y playlist"/>
+                            ToolTip.Tip="{t:T Principal.Riel.MostrarAyuda}"/>
                 </StackPanel>
             </Border>
 
@@ -611,7 +611,7 @@
             <GridSplitter Name="MediaSplitter" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
                           HorizontalAlignment="Stretch" VerticalAlignment="Center"
                           Height="8" Background="Transparent" ResizeDirection="Rows"
-                          ToolTip.Tip="Arrastrá para agrandar o achicar la barra de medios"/>
+                          ToolTip.Tip="{t:T Principal.Medios.Divisor}"/>
 
             <!-- Panel central: la grilla de diapositivas. Borde rojo mientras lo
                  que está en pantalla es lo de esta grilla -->
@@ -658,14 +658,14 @@
                              de escenario tal como la ven los músicos -->
                         <DockPanel Grid.Row="1" IsVisible="{Binding IsOutputSplit}">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,6,10,4">
-                                <RadioButton Content="Siguiente" Theme="{StaticResource TabButton}"
+                                <RadioButton Content="{t:T Principal.EnPantalla.Siguiente}" Theme="{StaticResource TabButton}"
                                              Padding="8,3" FontSize="11"
                                              IsChecked="{Binding SplitPreviewMode, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=0}"
-                                             ToolTip.Tip="La diapositiva que va a salir después"/>
-                                <RadioButton Content="Escenario" Theme="{StaticResource TabButton}"
+                                             ToolTip.Tip="{t:T Principal.EnPantalla.PreviewAyuda}"/>
+                                <RadioButton Content="{t:T Menu.Escenario.Titulo}" Theme="{StaticResource TabButton}"
                                              Padding="8,3" FontSize="11" Margin="2,0,0,0"
                                              IsChecked="{Binding SplitPreviewMode, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=1}"
-                                             ToolTip.Tip="Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida"/>
+                                             ToolTip.Tip="{t:T Principal.EnPantalla.EscenarioAyuda}"/>
                                 <RadioButton Content="{t:T Salida.Transmision.Boton}" Theme="{StaticResource TabButton}"
                                              Padding="8,3" FontSize="11" Margin="2,0,0,0" IsVisible="{Binding HasBroadcastView}"
                                              IsChecked="{Binding SplitPreviewMode, Converter={x:Static conv:Converters.IndexIs}, ConverterParameter=2}"
@@ -676,7 +676,7 @@
                                         AutomationProperties.Name="{t:T Multivista.Nombre}"
                                         ToolTip.Tip="{Binding MultiviewButtonHint}"/>
                             </StackPanel>
-                            <TextBlock Text="PREVIEW" Theme="{StaticResource PanelTitle}"/>
+                            <TextBlock Text="{t:T Principal.EnPantalla.Preview}" Theme="{StaticResource PanelTitle}"/>
                         </DockPanel>
                         <!-- Los dos cuadros (este y el LIVE) llevan siempre la proporción de la
                              pantalla de salida: no se estiran con el panel -->
@@ -755,7 +755,7 @@
                                      Fill="{StaticResource LiveBrush}"
                                      VerticalAlignment="Center"
                                      Margin="12,1,0,0"/>
-                            <TextBlock Text="LIVE · PROYECTADO" Theme="{StaticResource PanelTitle}" Margin="7,10,12,8"/>
+                            <TextBlock Text="{t:T Principal.EnPantalla.LiveProyectado}" Theme="{StaticResource PanelTitle}" Margin="7,10,12,8"/>
                         </StackPanel>
                         <ContentControl Grid.Row="0" Content="{Binding}" ContentTemplate="{StaticResource OutputTabsTemplate}"
                                         IsVisible="{Binding IsOutputMerged}"/>
@@ -767,7 +767,7 @@
                             <Border Name="LiveFrame" Classes="live" Classes.on="{Binding IsProjecting}"
                                     Background="#0B0D12" CornerRadius="4"
                                     Cursor="Ibeam"
-                                    ToolTip.Tip="Clic en una palabra: se resalta esa en la pantalla · Arrastrá sobre varias: se resalta la frase · Shift: suma otra marca sin sacar las anteriores · Clic otra vez sobre lo resaltado: se quita">
+                                    ToolTip.Tip="{t:T Principal.EnPantalla.ResaltarAyuda}">
                                 <controls:ProjectedView Name="LiveView"
                                                         MirrorsOutputTransitions="True"
                                                         Slide="{Binding Projection.Slide}"
@@ -808,40 +808,40 @@
                             <Button Name="ToolsCollapseButton" DockPanel.Dock="Right" VerticalAlignment="Top"
                                     Content="▾" FontSize="11" Padding="7,5"
                                     Theme="{StaticResource FoldButton}"
-                                    AutomationProperties.Name="Achicar o agrandar las herramientas de texto"
+                                    AutomationProperties.Name="{t:T Principal.Herramientas.AchicarNombre}"
                                     Click="ToolsCollapse_Click"
-                                    ToolTip.Tip="Achicar las herramientas de texto a una tira de íconos (o volver a agrandarlas)"/>
+                                    ToolTip.Tip="{t:T Principal.Herramientas.AchicarAyuda}"/>
                             <WrapPanel Name="ToolsTabs" Orientation="Horizontal">
-                                <RadioButton Name="TabQuick" Content="Texto rápido"
+                                <RadioButton Name="TabQuick" Content="{t:T Proyeccion.TextoRapido}"
                                              Theme="{StaticResource TabButton}" IsChecked="True"
-                                             AutomationProperties.Name="Texto rápido"
-                                             ToolTip.Tip="Un anuncio a pantalla completa, con el tema de las canciones"/>
-                                <RadioButton Name="TabOverlay" Content="Aviso al pie"
+                                             AutomationProperties.Name="{t:T Proyeccion.TextoRapido}"
+                                             ToolTip.Tip="{t:T Principal.Herramientas.TextoRapidoAyuda}"/>
+                                <RadioButton Name="TabOverlay" Content="{t:T Escenario.Muestra.Aviso}"
                                              Theme="{StaticResource TabButton}" Margin="4,0,0,0"
-                                             AutomationProperties.Name="Aviso al pie"
-                                             ToolTip.Tip="Una franja al pie de la pantalla, encima de todo lo demás"/>
-                                <RadioButton Name="TabPlates" Content="Placas"
+                                             AutomationProperties.Name="{t:T Escenario.Muestra.Aviso}"
+                                             ToolTip.Tip="{t:T Principal.Herramientas.AvisoAyuda}"/>
+                                <RadioButton Name="TabPlates" Content="{t:T Transmision.Salida.Placas}"
                                              Theme="{StaticResource TabButton}" Margin="4,0,0,0"
-                                             AutomationProperties.Name="Placas de nombre"
-                                             ToolTip.Tip="Placas de nombre («lower third»): quién predica o canta, en una tarjeta abajo a la izquierda, en el proyector y en la transmisión"/>
-                                <RadioButton Name="TabHighlight" Content="Resaltar"
+                                             AutomationProperties.Name="{t:T Principal.Herramientas.PlacasNombre}"
+                                             ToolTip.Tip="{t:T Principal.Herramientas.PlacasAyuda}"/>
+                                <RadioButton Name="TabHighlight" Content="{t:T Principal.Herramientas.Resaltar}"
                                              Theme="{StaticResource TabButton}" Margin="4,0,0,0"
-                                             AutomationProperties.Name="Resaltar"
-                                             ToolTip.Tip="Pinta una palabra como con marcador sobre lo que está proyectado"/>
-                                <RadioButton Name="TabNotes" Content="Notas"
+                                             AutomationProperties.Name="{t:T Principal.Herramientas.Resaltar}"
+                                             ToolTip.Tip="{t:T Principal.Herramientas.ResaltarAyuda}"/>
+                                <RadioButton Name="TabNotes" Content="{t:T Principal.Herramientas.Notas}"
                                              Theme="{StaticResource TabButton}" Margin="4,0,0,0"
-                                             AutomationProperties.Name="Notas"
-                                             ToolTip.Tip="Notas para quien predica: se ven sólo en la pantalla de escenario"/>
+                                             AutomationProperties.Name="{t:T Principal.Herramientas.Notas}"
+                                             ToolTip.Tip="{t:T Principal.Herramientas.NotasAyuda}"/>
                                 <!-- La ayuda de Windows habla del Spotify, que en la Mac no va:
                                      el código la cambia por una que diga lo que hay (MusicTabTip) -->
-                                <RadioButton Name="TabMusic" Content="Música"
+                                <RadioButton Name="TabMusic" Content="{t:T Placas.Icono.Musica}"
                                              Theme="{StaticResource TabButton}" Margin="4,0,0,0"
-                                             AutomationProperties.Name="Música"
-                                             ToolTip.Tip="Pasar, pausar y bajar o subir la música del Spotify (o el reproductor) que esté abierto en esta computadora"/>
-                                <RadioButton Name="TabTimes" Content="Tiempos"
+                                             AutomationProperties.Name="{t:T Placas.Icono.Musica}"
+                                             ToolTip.Tip="{t:T Principal.Herramientas.MusicaAyuda}"/>
+                                <RadioButton Name="TabTimes" Content="{t:T Principal.Herramientas.Tiempos}"
                                              Theme="{StaticResource TabButton}" Margin="4,0,0,0"
-                                             AutomationProperties.Name="Tiempos"
-                                             ToolTip.Tip="Cuánto dura cada parte de la reunión (alabanza, anuncios, prédica) y un cronómetro; el escenario muestra lo que queda"/>
+                                             AutomationProperties.Name="{t:T Principal.Herramientas.Tiempos}"
+                                             ToolTip.Tip="{t:T Principal.Herramientas.TiemposAyuda}"/>
                                 <RadioButton Name="TabCountdown" Content="{t:T Cuenta.Pestana.Titulo}"
                                              Theme="{StaticResource TabButton}" Margin="4,0,0,0"
                                              AutomationProperties.Name="{t:T Cuenta.Pestana.Titulo}"
@@ -877,56 +877,56 @@
                             <Button Name="MediaAddButton" FontSize="11" Padding="8,4"
                                     Theme="{StaticResource DarkButton}"
                                     Command="{Binding ImportMediaCommand}"
-                                    AutomationProperties.Name="Agregar"
-                                    ToolTip.Tip="Agregar imágenes o videos a la pestaña actual">
+                                    AutomationProperties.Name="{t:T Biblia.Panel.Agregar}"
+                                    ToolTip.Tip="{t:T Principal.Medios.AgregarAyuda}">
                                 <StackPanel Orientation="Horizontal">
                                     <PathIcon Data="{StaticResource TraySign}" Width="11" Height="11" VerticalAlignment="Center"/>
-                                    <TextBlock Text=" Agregar" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{t:T Canciones.Panel.Agregar}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button Name="MediaYouTubeButton" FontSize="11" Padding="8,4" Margin="6,0,0,0"
                                     Theme="{StaticResource DarkButton}"
                                     Command="{Binding OpenYouTubeCommand}"
                                     IsVisible="{Binding HasYouTubeBrowser}"
-                                    ToolTip.Tip="Buscar en YouTube e iniciar sesión con tu cuenta (Premium: sin anuncios)">
-                                <TextBlock><Run Classes="sign" Text="▶"/><Run Text=" YouTube"/></TextBlock>
+                                    ToolTip.Tip="{t:T Principal.Medios.YouTubeAyuda}">
+                                <TextBlock><Run Classes="sign" Text="▶"/><Run Text="{t:T Principal.Medios.YouTube}"/></TextBlock>
                             </Button>
                             <Button Name="MediaWebButton" FontSize="11" Padding="8,4" Margin="6,0,0,0"
                                     Theme="{StaticResource DarkButton}"
                                     Command="{Binding OpenWebCommand}"
                                     IsVisible="{Binding HasWebPanel}"
-                                    ToolTip.Tip="Abrir una página web en el cuadro central y proyectarla: como foto o en vivo">
+                                    ToolTip.Tip="{t:T Principal.Medios.WebAyuda}">
                                 <StackPanel Orientation="Horizontal">
                                     <PathIcon Data="{StaticResource GlobeSign}" Width="11" Height="11" VerticalAlignment="Center"/>
-                                    <TextBlock Text=" Web" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{t:T Principal.Medios.Web}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button Name="MediaImagesButton" FontSize="11" Padding="8,4" Margin="6,0,0,0"
                                     Theme="{StaticResource DarkButton}"
                                     Command="{Binding OpenImageSearchCommand}"
                                     IsVisible="{Binding HasWebPanel}"
-                                    ToolTip.Tip="Buscar imágenes y GIF en Google Imágenes y agregarlos a la pestaña actual con clic derecho → Agregar a medios">
+                                    ToolTip.Tip="{t:T Principal.Medios.ImagenesAyuda}">
                                 <StackPanel Orientation="Horizontal">
                                     <PathIcon Data="{StaticResource PictureSign}" Width="11" Height="11" VerticalAlignment="Center"/>
-                                    <TextBlock Text=" Imágenes" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{t:T Principal.Medios.Imagenes}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button Name="MediaPixabayButton" FontSize="11" Padding="8,4" Margin="6,0,0,0"
                                     Theme="{StaticResource DarkButton}"
                                     Click="Pixabay_Click"
-                                    AutomationProperties.Name="Buscar fondos en Pixabay"
-                                    ToolTip.Tip="Buscar videos y fotos de fondo en Pixabay, que se pueden usar gratis, y bajarlos a una pestaña">
+                                    AutomationProperties.Name="{t:T Medios.Pixabay.Titulo}"
+                                    ToolTip.Tip="{t:T Principal.Medios.FondosAyuda}">
                                 <StackPanel Orientation="Horizontal">
                                     <PathIcon Data="{StaticResource FilmSign}" Width="11" Height="11" VerticalAlignment="Center"/>
-                                    <TextBlock Text=" Fondos" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{t:T Principal.Medios.Fondos}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button Name="MediaWindowButton" FontSize="11" Padding="8,4" Margin="6,0,0,0"
                                     Theme="{StaticResource DarkButton}"
                                     Command="{Binding OpenWindowPickerCommand}"
                                     IsVisible="{Binding HasWindowCapture}"
-                                    ToolTip.Tip="Proyectar otra ventana de esta computadora (un PowerPoint, un reproductor, un navegador) en vivo, tal como se ve">
-                                <TextBlock><Run Classes="sign" Text="🖥"/><Run Text=" Ventana"/></TextBlock>
+                                    ToolTip.Tip="{t:T Principal.Medios.VentanaAyuda}">
+                                <TextBlock><Run Classes="sign" Text="🖥"/><Run Text="{t:T Principal.Medios.Ventana}"/></TextBlock>
                             </Button>
                             <!-- Pegar un link de YouTube: hace falta yt-dlp (en la Mac desde
                                  la tanda 24b; ahí el video se baja, porque no hay
@@ -935,34 +935,34 @@
                                     Theme="{StaticResource DarkButton}"
                                     Command="{Binding AddYouTubeLinkCommand}"
                                     IsVisible="{Binding HasYouTubeTools}"
-                                    ToolTip.Tip="Agregar un video de YouTube pegando el link"/>
+                                    ToolTip.Tip="{t:T Principal.Medios.LinkAyuda}"/>
                             <Button Name="MediaDiceButton" FontSize="12" Padding="8,4" Margin="6,0,0,0"
                                     Theme="{StaticResource DarkButton}"
                                     Command="{Binding RandomBackgroundCommand}"
-                                    AutomationProperties.Name="Fondo al azar"
-                                    ToolTip.Tip="Poner un fondo al azar de esta pestaña. No repite ninguno hasta haberlos usado a todos.">
+                                    AutomationProperties.Name="{t:T Principal.Medios.AzarNombre}"
+                                    ToolTip.Tip="{t:T Principal.Medios.AzarAyuda}">
                                 <PathIcon Data="{StaticResource DiceSign}" Width="12" Height="12"/>
                             </Button>
                         </StackPanel>
                         <!-- Clic en el título: achica la barra a sólo esta línea -->
-                        <TextBlock Name="MediaTitle" Text="▾  MEDIOS" Theme="{StaticResource PanelTitle}"
+                        <TextBlock Name="MediaTitle" Text="{t:T Principal.Medios.Abierto}" Theme="{StaticResource PanelTitle}"
                                    Margin="12,8,6,4" VerticalAlignment="Center"
                                    Cursor="Hand" Background="Transparent"
                                    PointerReleased="MediaTitle_PointerReleased"
-                                   ToolTip.Tip="Clic: achicar la barra de medios a esta línea (o volver a agrandarla)"/>
+                                   ToolTip.Tip="{t:T Principal.Medios.AchicarAyuda}"/>
                         <!-- Nueva pestaña: junto al título, para que la lista de pestañas
                              use todo el alto de la barra -->
                         <Button Name="MediaNewTabButton" Content="＋" FontSize="12" Padding="7,2"
                                 VerticalAlignment="Center"
                                 Theme="{StaticResource DarkButton}"
                                 Command="{Binding NewMediaTabCommand}"
-                                AutomationProperties.Name="Nueva pestaña de medios"
-                                ToolTip.Tip="Nueva pestaña (categoría)"/>
+                                AutomationProperties.Name="{t:T Principal.Medios.NuevaPestanaNombre}"
+                                ToolTip.Tip="{t:T Principal.Medios.NuevaPestanaAyuda}"/>
                         <CheckBox Name="MediaContinuousCheck" FontSize="11" Foreground="{StaticResource MutedBrush}"
                                   VerticalAlignment="Center" Margin="12,0,0,0"
                                   IsChecked="{Binding ContinuousPlayback}"
-                                  ToolTip.Tip="En esta pestaña, al terminar un video arranca el siguiente, y al final vuelve al primero. Sirve para dejar un bucle de avisos antes de la reunión.">
-                            <TextBlock><Run Classes="sign" Text="▶▶"/><Run Text=" continua"/></TextBlock>
+                                  ToolTip.Tip="{t:T Principal.Medios.ContinuaAyuda}">
+                            <TextBlock><Run Classes="sign" Text="▶▶"/><Run Text="{t:T Principal.Medios.Continua}"/></TextBlock>
                         </CheckBox>
                         <CheckBox Name="MediaStreamCheck" Content="{t:T Medios.EnTransmision}" FontSize="11"
                                   Foreground="White" VerticalAlignment="Center" Margin="12,0,0,0"
@@ -971,10 +971,10 @@
                         <CheckBox Name="MediaRandomCheck" FontSize="11" Foreground="{StaticResource MutedBrush}"
                                   VerticalAlignment="Center" Margin="10,0,0,0"
                                   IsChecked="{Binding RandomBackgroundPerSong}"
-                                  ToolTip.Tip="Cada canción que proyectás se lleva un fondo distinto de esta pestaña, sin repetir hasta usarlos todos. Si elegís un fondo a mano, se respeta: el sorteo sólo elige cuando no hay fondo o cuando el que está salió sorteado.">
+                                  ToolTip.Tip="{t:T Principal.Medios.AzarCancionAyuda}">
                             <StackPanel Orientation="Horizontal">
                                 <PathIcon Data="{StaticResource DiceSign}" Width="11" Height="11" VerticalAlignment="Center"/>
-                                <TextBlock Text=" al azar por canción" VerticalAlignment="Center"/>
+                                <TextBlock Text="{t:T Principal.Medios.AzarCancion}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </CheckBox>
                     </DockPanel>
@@ -994,7 +994,7 @@
                 <Border DockPanel.Dock="Left" Background="{StaticResource LiveBrush}" CornerRadius="3"
                         Margin="6,6,4,6" Padding="8,2" VerticalAlignment="Center"
                         IsVisible="{Binding IsBroadcastOnlyLive}">
-                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White"><Run Classes="sign" Text="📡"/><Run Text=" EN VIVO SÓLO EN LA TRANSMISIÓN · sin ventana de salida"/></TextBlock>
+                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White"><Run Classes="sign" Text="📡"/><Run Text="{t:T Principal.Salida.SoloTransmision}"/></TextBlock>
                 </Border>
                 <!-- Cuenta regresiva en marcha: abajo a la derecha, para pausarla, darle
                      más tiempo o detenerla sin abrir su ventana -->

@@ -112,3 +112,12 @@ Nombres que aparecen dentro de otras frases. Las partes 2 a 4 (`Desktop`) usan e
 | Usar este escenario | Usar este palco | Use this stage | Usa questo palco |
 | Volver a los estilos listos | Voltar aos estilos prontos | Restore built-in styles | Ripristina gli stili pronti |
 | Usar en Biblia / Usar en canciones | Usar na Bíblia / Usar nas músicas | Use for Bible / Use for songs | Usa nella Bibbia / Usa nei canti |
+| Ver (menú) | Ver | View | Visualizza |
+| Ayuda | Ajuda | Help | Aiuto |
+| Crear desde cero | Criar do zero | Create from scratch | Crea da zero |
+| Recorrido del programa | Tour do programa | Program tour | Tour del programma |
+| Salir al aire en la transmisión | Entrar no ar na transmissão | Go on air on the stream | Vai in onda in diretta |
+| ⧉ En una ventana | ⧉ Em uma janela | ⧉ In a window | ⧉ In una finestra |
+| 📡 Sólo la transmisión (sin ventana) | 📡 Só a transmissão (sem janela) | 📡 Stream only (no window) | 📡 Solo la diretta (senza finestra) |
+| Placas (pestaña) | Tarjas | Plates | Targhette |
+| Resaltar | Destacar | Highlight | Evidenzia |

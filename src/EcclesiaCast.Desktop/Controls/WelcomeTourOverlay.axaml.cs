@@ -9,6 +9,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using EcclesiaCast.Core.Ui;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Desktop.Controls;
 
@@ -284,7 +285,7 @@ public sealed partial class WelcomeTourOverlay : UserControl
 
     private void FillCard(int index, TourStep step)
     {
-        var card = TourCard.Of(_run, _steps, index, _isWelcome);
+        var card = CoreTexts.TourCardOf(_run, _steps, index, _isWelcome);
         StepCount.Text = card.Count ?? string.Empty;
         StepCount.IsVisible = card.Count is not null;
 

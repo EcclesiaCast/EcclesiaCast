@@ -1,0 +1,57 @@
+# Translated from ../03-biblia.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Proiettare la Bibbia
+resumen: Cerca un passo, usa più versioni e mandalo sullo schermo.
+icono: 📖
+orden: 3
+
+[paso]
+señalar: BibleQueryRow
+titulo: La scheda Bibbia
+texto: Qui scrivi il passo, per esempio «giovanni 3,16» o «sal 23», e premi Invio. Non serve scrivere il nome completo del libro.
+
+[paso]
+señalar: MenuBibles
+abrir: menu:MenuBibles
+titulo: Importare e scaricare Bibbie
+texto: Nel menu Bibbie scarichi versioni da internet, ne importi una tua (JSON o XML) o passi un pacchetto da un computer all'altro. Una volta scaricate, funzionano senza internet.
+
+[paso]
+señalar: BibleViewToggleButton
+abrir: vista:lista
+titulo: Modalità elenco
+texto: I libri sono in un elenco, e scegliendone uno vedi capitoli e versetti. È la vista di sempre. Questo pulsante dice la vista attuale: ora dice «Elenco», e cliccandolo passa a Griglia.
+
+[paso]
+señalar: BibleViewToggleButton
+abrir: vista:grilla
+titulo: Modalità griglia
+texto: Ora il pulsante dice «Griglia»: i libri si vedono come schede colorate, con capitoli e versetti di fianco: trovi tutto a colpo d'occhio. Scrivere una citazione e Invio funziona in entrambe.
+
+[paso]
+señalar: VersionsRow
+titulo: Più versioni insieme
+texto: Un clic su una versione la sceglie. Con Ctrl+clic ne aggiungi un'altra, ed escono una sotto l'altra sullo stesso schermo: serve per leggere due o tre versioni insieme.
+texto-mac: Un clic su una versione la sceglie. Con ⌘+clic ne aggiungi un'altra, ed escono una sotto l'altra sullo stesso schermo: serve per leggere due o tre versioni insieme.
+
+[paso]
+señalar: BibleHistoryButton
+abrir: historial
+titulo: La Cronologia
+texto: Conserva i versetti che hai già proiettato. Un clic ne carica e segna uno; doppio clic lo proietta di nuovo. Si apre anche con la freccia ↓ nella casella vuota.
+
+[paso]
+señalar: SlidesPanel
+titulo: Il capitolo, al centro
+texto: Il capitolo compare qui da leggere: una riga per versetto, con le due versioni affiancate. Un clic ne mette uno sullo schermo (lo vedi in LIVE) e le frecce ← → cambiano versetto. «📖 Lettura ⇄» passa alle schede.
+
+[paso]
+señalar: PreviewFirstCheck
+titulo: Anteprima prima di proiettare
+texto: Se vuoi controllare prima di mostrare, spunta questa casella: un clic lascia il versetto in PREVIEW, e con doppio clic o Invio va sullo schermo. Vale anche per canti, immagini e video.
+
+[paso]
+señalar: MediaPanel
+abrir: pestana:biblia
+titulo: Uno sfondo per la Bibbia
+texto: Con la scheda Bibbia aperta, clic destro su un media → «Usa come sfondo della Bibbia»: si mette da solo proiettando i versetti. Il pulsante 🖼 sopra di essi dice qual è, e permette di cambiarlo o toglierlo.

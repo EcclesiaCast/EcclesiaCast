@@ -7,6 +7,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.TimesTab"
              x:DataType="vm:MainViewModel">
     <UserControl.Styles>
@@ -31,7 +32,7 @@
                        Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
             <TextBlock Name="SectionClock" Text="{Binding SectionClockText}" FontSize="40" FontWeight="SemiBold"
                        Classes.overtime="{Binding IsSectionOvertime}"
-                       AutomationProperties.Name="Tiempo que queda de la sección"/>
+                       AutomationProperties.Name="{t:T Tiempos.Pestana.QuedaNombre}"/>
             <WrapPanel Name="SectionTimerButtons" Margin="0,4,0,0">
                 <Button Name="SectionToggleButton" Padding="12,6" Margin="0,0,4,4" MinWidth="86"
                         Theme="{StaticResource AccentButton}" HorizontalContentAlignment="Center"
@@ -39,43 +40,43 @@
                     <Panel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" IsVisible="{Binding !IsSectionRunning}">
                             <TextBlock Classes="sign" Text="▶" VerticalAlignment="Center"/>
-                            <TextBlock Text=" Iniciar" VerticalAlignment="Center"/>
+                            <TextBlock Text="{t:T Tiempos.Pestana.Iniciar}" VerticalAlignment="Center"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" IsVisible="{Binding IsSectionRunning}">
                             <TextBlock Classes="sign" Text="⏸" VerticalAlignment="Center"/>
-                            <TextBlock Text=" Pausar" VerticalAlignment="Center"/>
+                            <TextBlock Text="{t:T Tiempos.Pestana.Pausar}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Panel>
                 </Button>
                 <Button Classes="sign" Content="⟲" Padding="10,6" Margin="0,0,4,4"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding ResetSectionTimerCommand}"
-                        AutomationProperties.Name="Volver a cero"
-                        ToolTip.Tip="Volver al tiempo completo de la sección, detenido"/>
-                <Button Content="−1 min" Padding="9,6" Margin="0,0,4,4"
+                        AutomationProperties.Name="{t:T Tiempos.Pestana.CeroNombre}"
+                        ToolTip.Tip="{t:T Tiempos.Pestana.CeroAyuda}"/>
+                <Button Content="{t:T Tiempos.Pestana.Restar}" Padding="9,6" Margin="0,0,4,4"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding TakeMinuteFromSectionCommand}"
-                        ToolTip.Tip="Quitar un minuto a lo que queda"/>
-                <Button Content="+1 min" Padding="9,6" Margin="0,0,4,4"
+                        ToolTip.Tip="{t:T Tiempos.Pestana.RestarAyuda}"/>
+                <Button Content="{t:T Cuenta.Pestana.Sumar60}" Padding="9,6" Margin="0,0,4,4"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding AddMinuteToSectionCommand}"
-                        ToolTip.Tip="Darle un minuto más"/>
+                        ToolTip.Tip="{t:T Tiempos.Pestana.SumarAyuda}"/>
                 <Button Name="NextSectionButton" Padding="9,6" Margin="0,0,0,4"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding NextSectionTimerCommand}"
-                        ToolTip.Tip="Pasar a la sección que sigue (si estaba corriendo, sigue corriendo)">
+                        ToolTip.Tip="{t:T Tiempos.Pestana.SiguienteAyuda}">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Siguiente " VerticalAlignment="Center"/>
+                        <TextBlock Text="{t:T Tiempos.Pestana.Siguiente}" VerticalAlignment="Center"/>
                         <TextBlock Classes="sign" Text="⏭" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
             </WrapPanel>
 
             <!-- La lista de secciones, editable -->
-            <TextBlock Text="SECCIONES DE LA REUNIÓN" FontSize="10" FontWeight="SemiBold"
+            <TextBlock Text="{t:T Tiempos.Pestana.Secciones}" FontSize="10" FontWeight="SemiBold"
                        Foreground="{StaticResource FaintBrush}" Margin="0,12,0,4"
                        Background="Transparent"
-                       ToolTip.Tip="Tocá el círculo para elegir con cuál se trabaja. Cambiá el nombre o los minutos escribiendo."/>
+                       ToolTip.Tip="{t:T Tiempos.Pestana.SeccionesAyuda}"/>
             <ItemsControl Name="SectionsList" ItemsSource="{Binding MeetingSections}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:MeetingSectionRow">
@@ -84,46 +85,46 @@
                                          IsChecked="{Binding IsCurrent, Mode=TwoWay}"
                                          VerticalAlignment="Center" Margin="0,0,8,0"
                                          MinWidth="0" Padding="0"
-                                         AutomationProperties.Name="Usar esta sección"
-                                         ToolTip.Tip="Trabajar con esta sección"/>
+                                         AutomationProperties.Name="{t:T Tiempos.Pestana.UsarNombre}"
+                                         ToolTip.Tip="{t:T Tiempos.Pestana.UsarAyuda}"/>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="4,0,0,0">
                                 <Button Classes="sign" Content="▲" FontSize="9" Padding="5,3" Theme="{StaticResource DarkButton}"
                                         Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).MoveSectionUpCommand}"
-                                        CommandParameter="{Binding}" ToolTip.Tip="Subir"/>
+                                        CommandParameter="{Binding}" ToolTip.Tip="{t:T Placas.Menu.Subir}"/>
                                 <Button Classes="sign" Content="▼" FontSize="9" Padding="5,3" Margin="2,0,0,0" Theme="{StaticResource DarkButton}"
                                         Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).MoveSectionDownCommand}"
-                                        CommandParameter="{Binding}" ToolTip.Tip="Bajar"/>
+                                        CommandParameter="{Binding}" ToolTip.Tip="{t:T Placas.Menu.Bajar}"/>
                                 <Button Classes="sign" Content="✕" FontSize="10" Padding="6,3" Margin="2,0,0,0" Theme="{StaticResource DarkButton}"
                                         Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).RemoveSectionCommand}"
                                         CommandParameter="{Binding}"
-                                        AutomationProperties.Name="Quitar la sección" ToolTip.Tip="Quitar la sección"/>
+                                        AutomationProperties.Name="{t:T Tiempos.Pestana.Quitar}" ToolTip.Tip="{t:T Tiempos.Pestana.Quitar}"/>
                             </StackPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="4,0,0,0">
                                 <TextBox Classes="minutes" Text="{Binding Minutes, UpdateSourceTrigger=LostFocus, StringFormat='{}{0:0}'}"
                                          Width="40" MinWidth="0" HorizontalContentAlignment="Center"
                                          Padding="2,4" FontSize="12" VerticalContentAlignment="Center"
-                                         AutomationProperties.Name="Minutos de la sección"
-                                         ToolTip.Tip="Minutos de esta sección"/>
-                                <TextBlock Text="min" FontSize="10" VerticalAlignment="Center" Margin="4,0,0,0"
+                                         AutomationProperties.Name="{t:T Tiempos.Pestana.MinutosNombre}"
+                                         ToolTip.Tip="{t:T Tiempos.Pestana.MinutosAyuda}"/>
+                                <TextBlock Text="{t:T Tiempos.Pestana.Min}" FontSize="10" VerticalAlignment="Center" Margin="4,0,0,0"
                                            Foreground="{StaticResource MutedBrush}"/>
                             </StackPanel>
                             <TextBox Classes="name" Text="{Binding Name, UpdateSourceTrigger=LostFocus}"
                                      Padding="6,4" FontSize="12" VerticalContentAlignment="Center"
                                      MinWidth="0"
-                                     AutomationProperties.Name="Nombre de la sección"/>
+                                     AutomationProperties.Name="{t:T Tiempos.Pestana.NombreNombre}"/>
                         </DockPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <Button Name="AddSectionButton" Content="＋ Sección" Theme="{StaticResource DarkButton}"
+            <Button Name="AddSectionButton" Content="{t:T Tiempos.Pestana.Agregar}" Theme="{StaticResource DarkButton}"
                     HorizontalAlignment="Left" FontSize="11" Padding="10,4" Margin="0,2,0,0"
                     Command="{Binding AddSectionCommand}"/>
 
             <!-- El cronómetro del servicio -->
-            <TextBlock Text="CRONÓMETRO" FontSize="10" FontWeight="SemiBold"
+            <TextBlock Text="{t:T Tiempos.Pestana.Cronometro}" FontSize="10" FontWeight="SemiBold"
                        Foreground="{StaticResource FaintBrush}" Margin="0,14,0,2"
                        Background="Transparent"
-                       ToolTip.Tip="Cuánto lleva el servicio. Es el mismo que muestra el recuadro «Cronómetro» del escenario."/>
+                       ToolTip.Tip="{t:T Tiempos.Pestana.CronometroAyuda}"/>
             <DockPanel Name="StopwatchRow">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Name="StopwatchToggleButton" Padding="10,5" MinWidth="82" Margin="0,0,4,0"
@@ -132,18 +133,18 @@
                         <Panel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" IsVisible="{Binding !IsStopwatchRunning}">
                                 <TextBlock Classes="sign" Text="▶" VerticalAlignment="Center"/>
-                                <TextBlock Text=" Iniciar" VerticalAlignment="Center"/>
+                                <TextBlock Text="{t:T Tiempos.Pestana.Iniciar}" VerticalAlignment="Center"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" IsVisible="{Binding IsStopwatchRunning}">
                                 <TextBlock Classes="sign" Text="⏸" VerticalAlignment="Center"/>
-                                <TextBlock Text=" Pausar" VerticalAlignment="Center"/>
+                                <TextBlock Text="{t:T Tiempos.Pestana.Pausar}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Panel>
                     </Button>
                     <Button Classes="sign" Content="⟲" Padding="10,5" Theme="{StaticResource DarkButton}"
                             Command="{Binding ResetStopwatchCommand}"
-                            AutomationProperties.Name="Poner el cronómetro en cero"
-                            ToolTip.Tip="Poner el cronómetro en cero (queda detenido)"/>
+                            AutomationProperties.Name="{t:T Tiempos.Pestana.CronoCeroNombre}"
+                            ToolTip.Tip="{t:T Tiempos.Pestana.CronoCeroAyuda}"/>
                 </StackPanel>
                 <TextBlock Name="StopwatchClock" Text="{Binding StopwatchText}" FontSize="26" FontWeight="SemiBold"
                            Foreground="White" VerticalAlignment="Center"/>

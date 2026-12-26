@@ -1,0 +1,47 @@
+# Translated from ../07-placas-de-nombre.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Name plates
+resumen: Show who is preaching or singing, on a card at the bottom.
+icono: 🏷
+orden: 7
+
+[paso]
+señalar: ToolsTabs
+titulo: The text tools
+texto: At the bottom right are the tools for writing on screen: quick text, ticker, plates, highlight, notes, music and times. Each is a tab. Drag the line above to give them more or less height.
+
+[paso]
+señalar: TabPlates
+abrir: herramienta:TabPlates
+titulo: The Plates tab
+texto: Now we are in Plates. A plate («lower third») is a card with the name of who speaks or sings, at the bottom left. It shows on the projector and also on the stream.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Name and title
+texto: Type the name, for example «Pastor Juan Pérez», and a title if you like: «Preaching», «Worship». You can add a logo or an image with «Choose…».
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Design its style
+texto: «✏ Design…» changes colors, size, fonts, place and how it comes and goes.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: For the stream only
+texto: Tick «This plate on the stream only» to show it in OBS and not on the projector. «All on the stream only», above the list, does it for all. See it on the STREAM tab, next to LIVE.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: How long it lasts
+texto: In «Lasts» you set how long it stays. «Show» (or Enter on the name) puts it up and the lyrics hide until it leaves: with «Remove», Clear, Black, Logo or projecting something else. Not with quick text: it stays above.
+
+[paso]
+señalar: ToolsPanel
+abrir: herramienta:TabPlates
+titulo: Saved for next time
+texto: They stay in «Saved», in your order: drag to arrange. Double-click shows one, ✏ changes it and 🗑 deletes it. «Clear» empties the fields without deleting any.
