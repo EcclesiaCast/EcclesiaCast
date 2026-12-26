@@ -153,6 +153,10 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **El desenfoque se ve igual en LIVE, PREVIEW, la Multivista y «Propiedades» que en la pantalla.** Antes las
   vistas chicas lo mostraban mucho más fuerte de lo que salía.
 - **La Multivista ya no queda tapada:** si está en la pantalla de la salida o del escenario, vuelve sola a la tuya.
+- **La cuenta regresiva ya no prende la salida sola.** Si llega la hora con la salida apagada, el video, el fondo
+  o el anuncio elegido para el final no se pone, y la barra de abajo lo dice.
+- **Al cambiar un pasaje, el programa avisa antes de perder lo que agregaste.** Si un versículo queda afuera y su
+  diapositiva tenía un QR, una imagen o un texto tuyo que no está en otra, pregunta antes de sacarla.
 - **YouTube:** si pegás otra vez el link de un video que quedó sin bajar, el programa ofrece descargarlo en vez
   de decir sólo que ya estaba.
 - Los avisos con opciones largas (el nombre de un documento, por ejemplo) ya no se cortan.

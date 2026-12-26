@@ -73,6 +73,9 @@ public sealed record PassageEdit(IReadOnlyList<VerseGap> Add, IReadOnlyList<int>
     public bool Replaces(SermonPassage passage) => passage.Slides.All(Remove.Contains);
 }
 
+/// <summary>What goes with a verse slide left out of its passage: its verses, and whether it had a code, words or pictures put by hand.</summary>
+public sealed record LostWithPassage(SlideVerses Verses, bool Qr, bool Boxes, bool Elements);
+
 /// <summary>
 /// The verses of a sermon as passages: making their slides in one look or the
 /// other, listing them, changing a passage's range and changing its look
@@ -176,6 +179,34 @@ public static partial class SermonVerses
 
         static bool Share(SlideOverride one, SlideOverride other) =>
             one.Verses is { } a && other.Verses is { } b && a.First <= b.Last && a.Last >= b.First;
+    }
+
+    /// <summary>
+    /// The first slide of a passage that would go with something put on it by
+    /// hand (a box, a QR code, a picture) when the passage becomes
+    /// <paramref name="wanted"/>, and that no slide that stays has too. Null
+    /// when nothing is lost, also with another passage altogether: there each
+    /// slide gives it to the one in its place (<see cref="CarryOver"/>).
+    /// </summary>
+    public static LostWithPassage? LostBy(IReadOnlyList<SlideOverride?> slides, BibleReference wanted)
+    {
+        var start = wanted.VerseStart ?? 1;
+        var end = wanted.VerseStart is null ? int.MaxValue : wanted.VerseEnd ?? start;
+        var stays = slides.OfType<SlideOverride>().ToLookup(o => o.Verses is { } v && v.Last >= start && v.First <= end);
+        if (!stays[true].Any())
+            return null;
+
+        var keptBoxes = stays[true].SelectMany(AddedBoxes).ToHashSet();
+        var keptElements = stays[true].SelectMany(o => o.FreeElements).ToHashSet();
+        foreach (var slide in stays[false].Where(o => o.Verses is not null))
+        {
+            var boxes = AddedBoxes(slide).Where(b => !keptBoxes.Contains(b)).ToList();
+            var elements = slide.FreeElements.Where(e => !keptElements.Contains(e)).ToList();
+            if (boxes.Count + elements.Count > 0)
+                return new LostWithPassage(slide.Verses!, boxes.Any(b => b.Qr), boxes.Any(b => !b.Qr), elements.Count > 0);
+        }
+
+        return null;
     }
 
     /// <summary>The box with the second version of a verse, or null.</summary>

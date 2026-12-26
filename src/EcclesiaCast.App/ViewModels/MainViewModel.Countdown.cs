@@ -275,6 +275,12 @@ public sealed partial class MainViewModel
         if (action == CountdownEndAction.Nothing)
             return false;
 
+        if (CountdownEnd.NeedsTheOutputOn(action, IsProjecting))
+        {
+            StatusText = $"La cuenta regresiva llegó a cero con la salida apagada: no se puso «{_countdownEndMedia!.Name}».";
+            return false;
+        }
+
         _presentation.StopCountdown();
 
         var media = _countdownEndMedia is { } chosen ? CurrentMedia(chosen) : null;

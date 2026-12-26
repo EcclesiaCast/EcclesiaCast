@@ -71,6 +71,17 @@ public class CountdownEndTests
         Assert.True(CountdownEnd.ShouldFire(extended, later.AddMinutes(1), alreadyRan: false));
     }
 
+    /// <summary>A countdown to an hour of the clock goes on with the output off, and must not turn it on.</summary>
+    [Theory]
+    [InlineData(CountdownEndAction.Video, false, true)]
+    [InlineData(CountdownEndAction.Background, false, true)]
+    [InlineData(CountdownEndAction.Announcement, false, true)]
+    [InlineData(CountdownEndAction.Logo, false, false)]
+    [InlineData(CountdownEndAction.Black, false, false)]
+    [InlineData(CountdownEndAction.Video, true, false)]
+    public void With_the_output_off_no_media_is_put(CountdownEndAction action, bool outputOn, bool waits) =>
+        Assert.Equal(waits, CountdownEnd.NeedsTheOutputOn(action, outputOn));
+
     [Fact]
     public void A_paused_countdown_does_not_fire()
     {

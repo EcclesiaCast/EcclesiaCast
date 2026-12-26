@@ -47,6 +47,13 @@ public static class CountdownEnd
         action.NeedsMedia() && !hasMedia ? CountdownEndAction.Nothing : action;
 
     /// <summary>
+    /// The clock never turns the output on by itself (a countdown to an hour
+    /// goes on with it off): a media waits for the operator, who may have put
+    /// it off on purpose. The logo and the black only say how the screen will be.
+    /// </summary>
+    public static bool NeedsTheOutputOn(CountdownEndAction action, bool outputOn) => action.NeedsMedia() && !outputOn;
+
+    /// <summary>
     /// True once, the first time the countdown is seen at zero. <paramref name="alreadyRan"/>
     /// is what the caller remembers; more time added (the countdown is not
     /// finished any more) clears it so the action fires again at the new zero.

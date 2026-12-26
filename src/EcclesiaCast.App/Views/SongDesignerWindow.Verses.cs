@@ -325,6 +325,10 @@ public partial class SongDesignerWindow
             return;
         }
 
+        // A verse left outside takes its slide with it: not without saying what was on it.
+        if (SermonVerses.LostBy(passage.Slides.Select(i => _overrides[i]).ToList(), wanted) is { } lost && !ConfirmLosing(passage, lost))
+            return;
+
         // Another number of verses a slide, another version or another second
         // version: the slides are made again, in the look asked, with the
         // letter of each version as the passage had it. Also with none of its
@@ -354,6 +358,22 @@ public partial class SongDesignerWindow
         if (asked.Look != passage.Look && CurrentPassages().FirstOrDefault(p => p.Key == passage.Key) is { } now)
             Relook(now, asked.Look);
         ListVerses(passage.Key);
+    }
+
+    private static bool ConfirmLosing(SermonPassage passage, LostWithPassage lost)
+    {
+        var things = new List<string>();
+        if (lost.Qr)
+            things.Add("un código QR");
+        if (lost.Elements)
+            things.Add("imágenes o figuras");
+        if (lost.Boxes)
+            things.Add("cuadros de texto");
+        var verses = lost.Verses.First == lost.Verses.Last ? $"{lost.Verses.First}" : $"{lost.Verses.First}-{lost.Verses.Last}";
+        return Notice.Confirm(
+            $"{passage.BookName} {passage.Chapter}:{verses} queda afuera del pasaje nuevo, y su diapositiva tiene cosas que "
+            + $"agregaste vos: {string.Join(", ", things)}.\n\nSi seguís, se van con ella.",
+            "Cambiar igual", "Cancelar", "Editar el pasaje", destructive: true);
     }
 
     private static bool SameVersion(string? a, string? b) =>
