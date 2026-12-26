@@ -11,7 +11,7 @@
                    RenderOptions.BitmapInterpolationMode="HighQuality" Margin="0,0,16,0"/>
             <StackPanel VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="EcclesiaCast" FontSize="26" FontWeight="SemiBold" Foreground="White"/>
+                    <TextBlock Text="{t:T Marca.EcclesiaCast}" FontSize="26" FontWeight="SemiBold" Foreground="White"/>
                     <TextBlock Name="VersionText" FontSize="13" Foreground="{StaticResource MutedBrush}"
                                VerticalAlignment="Bottom" Margin="10,0,0,5"/>
                 </StackPanel>
@@ -23,7 +23,7 @@
         <Rectangle Height="1" Fill="{StaticResource LineBrush}" Margin="0,18"/>
 
         <TextBlock FontSize="14" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap">
-            <Run Text="{t:T AcercaDe.DesarrolladoPor}"/><Run Text="Alexis Pérez" FontWeight="SemiBold" Foreground="White"/><Run Text="{t:T AcercaDe.Lugar}"/>
+            <Run Text="{t:T AcercaDe.DesarrolladoPor}"/><Run Text="{t:T Marca.Autor}" FontWeight="SemiBold" Foreground="White"/><Run Text="{t:T AcercaDe.Lugar}"/>
         </TextBlock>
 
         <TextBlock Text="{t:T AcercaDe.Bendecir}"
@@ -38,7 +38,7 @@
 
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="{t:T AcercaDe.Licencia}" FontSize="12" Foreground="{StaticResource FaintBrush}"/>
-            <HyperlinkButton Name="GitHubLink" Classes="inline" Content="github.com/EcclesiaCast"
+            <HyperlinkButton Name="GitHubLink" Classes="inline" Content="{t:T Marca.GitHub}"
                              Click="GitHub_Click"/>
         </StackPanel>
 

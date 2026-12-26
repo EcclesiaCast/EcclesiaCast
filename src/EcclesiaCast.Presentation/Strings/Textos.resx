@@ -10183,4 +10183,32 @@ Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
     <value>Color {0}</value>
     <comment>Nombre del color de una muestra, para el lector de pantalla. {0}: código.</comment>
   </data>
+  <data name="Marca.EcclesiaCast" xml:space="preserve">
+    <value>EcclesiaCast</value>
+    <comment>Nombre propio, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Marca.Autor" xml:space="preserve">
+    <value>Alexis Pérez</value>
+    <comment>Nombre propio, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Marca.GitHub" xml:space="preserve">
+    <value>github.com/EcclesiaCast</value>
+    <comment>Nombre propio, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Marca.ProPresenter" xml:space="preserve">
+    <value>ProPresenter</value>
+    <comment>Nombre de otro programa, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Marca.EasyWorship" xml:space="preserve">
+    <value>EasyWorship</value>
+    <comment>Nombre de otro programa, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Marca.Holyrics" xml:space="preserve">
+    <value>Holyrics</value>
+    <comment>Nombre de otro programa, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Biblia.Importar.IdiomaCodigo" xml:space="preserve">
+    <value>es</value>
+    <comment>Código de idioma propuesto, se guarda con la Biblia: igual en los cuatro idiomas, no traducir.</comment>
+  </data>
 </root>

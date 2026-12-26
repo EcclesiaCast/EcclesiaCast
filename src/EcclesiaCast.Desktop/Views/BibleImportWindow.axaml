@@ -30,7 +30,7 @@
             </StackPanel>
             <StackPanel Grid.Column="2">
                 <TextBlock Classes="label" Text="{t:T Biblia.Importar.Idioma}"/>
-                <TextBox Name="LanguageBox" Text="es"/>
+                <TextBox Name="LanguageBox" Text="{t:T Biblia.Importar.IdiomaCodigo}"/>
             </StackPanel>
         </Grid>
 

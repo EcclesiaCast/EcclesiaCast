@@ -46,11 +46,11 @@
                    FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8"/>
 
         <WrapPanel Name="SourceChoices" Grid.Row="1" Margin="0,0,0,8">
-            <RadioButton Name="ProPresenterChoice" Content="ProPresenter" GroupName="Source"
+            <RadioButton Name="ProPresenterChoice" Content="{t:T Marca.ProPresenter}" GroupName="Source"
                          Theme="{StaticResource SourceChoice}" IsCheckedChanged="Source_Checked"/>
-            <RadioButton Name="EasyWorshipChoice" Content="EasyWorship" GroupName="Source"
+            <RadioButton Name="EasyWorshipChoice" Content="{t:T Marca.EasyWorship}" GroupName="Source"
                          Theme="{StaticResource SourceChoice}" IsCheckedChanged="Source_Checked"/>
-            <RadioButton Name="HolyricsChoice" Content="Holyrics" GroupName="Source"
+            <RadioButton Name="HolyricsChoice" Content="{t:T Marca.Holyrics}" GroupName="Source"
                          Theme="{StaticResource SourceChoice}" IsCheckedChanged="Source_Checked"/>
             <RadioButton Name="PowerPointChoice" Content="{t:T Canciones.Importar.PowerPoint.Nombre}" GroupName="Source"
                          Theme="{StaticResource SourceChoice}" IsCheckedChanged="Source_Checked"/>
