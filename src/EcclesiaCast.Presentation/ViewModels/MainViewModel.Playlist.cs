@@ -18,6 +18,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -72,7 +73,7 @@ public sealed partial class MainViewModel
         if (SelectedPlaylist is null)
             return;
 
-        NoteAction($"Guardar la playlist «{SelectedPlaylist.Name}»");
+        NoteAction(string.Format(Textos.Playlist_Accion_Guardar, SelectedPlaylist.Name));
 
         for (var i = 0; i < PlaylistItems.Count; i++)
             PlaylistItems[i].Order = i;
@@ -84,12 +85,12 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void NewPlaylist()
     {
-        var name = _textPrompt.Ask("Nueva playlist", "Nombre (ej. Domingo 20/7):");
+        var name = _textPrompt.Ask(Textos.Playlist_Nueva_Titulo, Textos.Playlist_Nueva_Pregunta);
         if (string.IsNullOrWhiteSpace(name))
             return;
         var saved = _playlists.Save(new Playlist { Name = name.Trim() });
         LoadPlaylists(saved.Id);
-        StatusText = $"Playlist \"{saved.Name}\" creada.";
+        StatusText = string.Format(Textos.Playlist_Creada, saved.Name);
     }
 
     [RelayCommand]
@@ -98,7 +99,7 @@ public sealed partial class MainViewModel
         if (SelectedPlaylist is null)
             return;
 
-        var name = _textPrompt.Ask("Renombrar playlist", "Nuevo nombre:", SelectedPlaylist.Name);
+        var name = _textPrompt.Ask(Textos.Playlist_Renombrar_Titulo, Textos.Playlist_Renombrar_Pregunta, SelectedPlaylist.Name);
         if (string.IsNullOrWhiteSpace(name))
             return;
         SelectedPlaylist.Name = name.Trim();
@@ -126,7 +127,7 @@ public sealed partial class MainViewModel
         };
         var saved = _playlists.Save(copy);
         LoadPlaylists(saved.Id);
-        StatusText = $"Playlist duplicada: \"{saved.Name}\".";
+        StatusText = string.Format(Textos.Playlist_Duplicada, saved.Name);
     }
 
     [RelayCommand]
@@ -135,14 +136,14 @@ public sealed partial class MainViewModel
         if (SelectedPlaylist is null)
             return;
         var confirm = Notice.Confirm(
-            $"¿Eliminar la playlist \"{SelectedPlaylist.Name}\"?",
-            "Eliminar", destructive: true);
+            string.Format(Textos.Playlist_Eliminar_Pregunta, SelectedPlaylist.Name),
+            Textos.Biblioteca_Sermones_MenuEliminar, destructive: true);
         if (!confirm)
             return;
         _playlists.Delete(SelectedPlaylist.Id);
         SelectedPlaylist = null;
         LoadPlaylists(null);
-        StatusText = "Playlist eliminada.";
+        StatusText = Textos.Playlist_Eliminada;
     }
 
     private bool EnsurePlaylist()
@@ -173,7 +174,7 @@ public sealed partial class MainViewModel
             SongId = song.Id,
         });
         SavePlaylist();
-        StatusText = $"\"{song.Title}\" agregada a la playlist.";
+        StatusText = string.Format(Textos.Playlist_CancionAgregada, song.Title);
     }
 
     // ── The ➕ Playlist box of the Bible panel ──
@@ -227,7 +228,7 @@ public sealed partial class MainViewModel
     {
         if (PrimaryVersion is null)
         {
-            StatusText = "Primero elegí una versión de la Biblia.";
+            StatusText = Textos.Playlist_ElegiVersion;
             return;
         }
 
@@ -246,14 +247,14 @@ public sealed partial class MainViewModel
 
         if (string.IsNullOrWhiteSpace(AddPassageText))
         {
-            AddPassageHeading = "Escribí una cita, por ejemplo «juan 8 del 5 al 10».";
+            AddPassageHeading = Textos.Playlist_EscribiCita;
             return;
         }
 
         var reference = ParseReference(AddPassageText);
         if (reference is null)
         {
-            AddPassageHeading = "No se entiende la cita. Probá con «juan 8 del 5 al 10» o «sal 23».";
+            AddPassageHeading = Textos.Playlist_CitaNoSeEntiende;
             return;
         }
 
@@ -265,7 +266,7 @@ public sealed partial class MainViewModel
         var verses = BibleTextCleaner.ForList(_bibles.GetPassage(version.Id, reference), ShowSelahAndTitles);
         if (verses.Count == 0)
         {
-            AddPassageHeading = $"{heading} — no existe en esta versión.";
+            AddPassageHeading = string.Format(Textos.Playlist_CitaNoExiste, heading);
             return;
         }
 
@@ -343,7 +344,7 @@ public sealed partial class MainViewModel
 
         if (_bibles.GetPassage(PrimaryVersion.Id, reference).Count == 0)
         {
-            StatusText = $"{PassageCaption(reference)} no existe en esta versión.";
+            StatusText = string.Format(Textos.Playlist_NoExisteEnVersion, PassageCaption(reference));
             return false;
         }
 
@@ -359,7 +360,7 @@ public sealed partial class MainViewModel
             VerseEnd = reference.VerseEnd,
         });
         SavePlaylist();
-        StatusText = $"«{caption}» agregado a la playlist.";
+        StatusText = string.Format(Textos.Playlist_PasajeAgregado, caption);
         return true;
     }
 
@@ -398,8 +399,8 @@ public sealed partial class MainViewModel
 
         SavePlaylist();
         StatusText = items.Count == 1
-            ? $"\"{items[0].Name}\" agregado a la playlist."
-            : $"{items.Count} medios agregados a la playlist.";
+            ? string.Format(Textos.Playlist_MedioAgregado, items[0].Name)
+            : string.Format(Textos.Playlist_MediosAgregados, items.Count);
     }
 
     /// <summary>
@@ -421,8 +422,8 @@ public sealed partial class MainViewModel
             return;
 
         NoteAction(moving.Count == 1
-            ? $"Mover el medio «{moving[0].Name}» a la pestaña «{tab}»"
-            : $"Mover {moving.Count} medios a la pestaña «{tab}»");
+            ? string.Format(Textos.Playlist_Accion_MoverUno, moving[0].Name, tab)
+            : string.Format(Textos.Playlist_Accion_MoverVarios, moving.Count, tab));
         // They go to the end of the tab they land in, in the order they had.
         var next = Core.Media.MediaOrder.Next(_allMedia);
         foreach (var item in moving)
@@ -434,8 +435,8 @@ public sealed partial class MainViewModel
 
         LoadMedia();
         StatusText = moving.Count == 1
-            ? $"«{moving[0].Name}» pasó a la pestaña «{tab}»."
-            : $"{moving.Count} medios pasaron a la pestaña «{tab}».";
+            ? string.Format(Textos.Playlist_PasoUno, moving[0].Name, tab)
+            : string.Format(Textos.Playlist_PasaronVarios, moving.Count, tab);
     }
 
     /// <summary>
@@ -489,7 +490,7 @@ public sealed partial class MainViewModel
 
         PlaylistItems.Remove(item);
         SavePlaylist();
-        StatusText = $"«{item.Caption}» quitado de la playlist.";
+        StatusText = string.Format(Textos.Playlist_Quitado, item.Caption);
     }
 
     [RelayCommand]
@@ -598,7 +599,7 @@ public sealed partial class MainViewModel
 
                 if (song is null)
                 {
-                    StatusText = $"La canción \"{item.Caption}\" ya no está en la biblioteca.";
+                    StatusText = string.Format(Textos.Playlist_CancionNoEsta, item.Caption);
                     return false;
                 }
 
@@ -631,7 +632,7 @@ public sealed partial class MainViewModel
                 var media = _allMedia.FirstOrDefault(m => m.Id == item.MediaId);
                 if (media is null)
                 {
-                    StatusText = $"El medio \"{item.Caption}\" ya no está en la biblioteca.";
+                    StatusText = string.Format(Textos.Playlist_MedioNoEsta, item.Caption);
                     return false;
                 }
 
@@ -660,13 +661,13 @@ public sealed partial class MainViewModel
                 var tab = IsPresentationTab(pageTab) ? pageTab! : item.Caption;
                 if (!IsPresentationTab(tab))
                 {
-                    StatusText = $"«{item.Caption}» ya no es una presentación. Para volver a usarla: clic derecho en su pestaña → «Usar como presentación y abrirla».";
+                    StatusText = string.Format(Textos.Playlist_YaNoEsPresentacion, item.Caption);
                     return false;
                 }
 
                 if (!OpenPresentation(tab, null))
                 {
-                    StatusText = $"La presentación \"{item.Caption}\" ya no tiene páginas en la biblioteca.";
+                    StatusText = string.Format(Textos.Playlist_PresentacionSinPaginas, item.Caption);
                     return false;
                 }
                 break;
@@ -694,7 +695,7 @@ public sealed partial class MainViewModel
         LeavePresentation();
         PreviewMedia = media;
         GridTitle = media.Name;
-        StatusText = $"«{media.Name}» listo: doble clic en la playlist (o el botón Proyectar) lo pone en pantalla.";
+        StatusText = string.Format(Textos.Playlist_MedioListo, media.Name);
     }
 
     /// <summary>Puts a media on screen and names it above the grid when it takes the whole screen.</summary>

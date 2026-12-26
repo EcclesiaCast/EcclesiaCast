@@ -18,6 +18,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -47,7 +48,7 @@ public sealed partial class MainViewModel
             case SearchHitKind.Song when FindInLibrary(hit.Id) is { } song:
                 SetTabFromNavigation(false);
                 SelectedSong = song;
-                StatusText = $"«{song.Title}» cargada. Doble clic o Enter para proyectar.";
+                StatusText = string.Format(Textos.Busqueda_CancionCargada, song.Title);
                 break;
 
             case SearchHitKind.Verse:
@@ -57,7 +58,7 @@ public sealed partial class MainViewModel
                 if (BibleVersionOptions.FirstOrDefault(o => o.Info.Id == hit.Id) is { } found)
                     SelectSoloVersion(found);
                 BibleQuery = hit.Reference ?? hit.Title;
-                StatusText = $"{hit.Title} cargado.";
+                StatusText = string.Format(Textos.Busqueda_Cargado, hit.Title);
                 break;
 
             case SearchHitKind.Media when MediaItems.FirstOrDefault(m => m.Id == hit.Id) is { } media:
@@ -91,7 +92,7 @@ public sealed partial class MainViewModel
             var rank = SongMatchRank(song, query);
             hits.Add(new SearchHit(
                 SearchHitKind.Song, song.Id, "♪", song.Title,
-                song.IsSermon ? "Sermón" : rank >= 3 ? "En la letra" : string.IsNullOrWhiteSpace(song.Artist) ? "Canción" : song.Artist));
+                song.IsSermon ? Textos.Busqueda_Sermon : rank >= 3 ? Textos.Busqueda_EnLaLetra : string.IsNullOrWhiteSpace(song.Artist) ? Textos.Busqueda_Cancion : song.Artist));
         }
 
         // Every installed version is searched, and each result says which one
@@ -161,7 +162,7 @@ public sealed partial class MainViewModel
                 : $"{first.BookName} {reference.Chapter}:{reference.VerseStart}";
 
         var detail = reference.VerseStart is null
-            ? $"Capítulo completo · {passage.Count} versículos"
+            ? string.Format(Textos.Busqueda_CapituloCompleto, passage.Count)
             : Shorten(string.Join(' ', BibleTextCleaner.ForList(passage, ShowSelahAndTitles).Select(v => v.Text)));
 
         return new SearchHit(
@@ -191,7 +192,7 @@ public sealed partial class MainViewModel
             return;
 
         ReloadAfterRelink();
-        StatusText = "Se encontraron archivos que faltaban.";
+        StatusText = Textos.Busqueda_ArchivosEncontrados;
     }
 
     /// <summary>
@@ -216,7 +217,7 @@ public sealed partial class MainViewModel
         RefreshLightCopies();
         // Re-apply so the output picks up an edited logo without a toggle.
         _presentation.SetActiveLogo(SelectedLogo);
-        StatusText = "Logos actualizados.";
+        StatusText = Textos.Busqueda_LogosActualizados;
     }
 
     /// <summary>
@@ -228,7 +229,7 @@ public sealed partial class MainViewModel
     {
         if (SelectedLogo is not { CanBeBackground: true } logo)
         {
-            StatusText = "Para usarlo de fondo, el logo tiene que ser una imagen o un video.";
+            StatusText = Textos.Busqueda_LogoNoSirve;
             return;
         }
 
@@ -240,7 +241,7 @@ public sealed partial class MainViewModel
             _presentation.ToggleLogo();
 
         EnsureOutputOn();
-        StatusText = $"«{logo.Name}» de fondo, con {logo.BackgroundBlur:0} % de desenfoque.";
+        StatusText = string.Format(Textos.Busqueda_LogoDeFondo, logo.Name, logo.BackgroundBlur);
     }
 
     /// <summary>

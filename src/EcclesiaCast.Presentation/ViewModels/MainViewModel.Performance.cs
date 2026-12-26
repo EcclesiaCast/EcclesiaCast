@@ -18,6 +18,7 @@ using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Timing;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Data.Persistence;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -41,8 +42,8 @@ public sealed partial class MainViewModel
         // The message is for a change the operator makes, not for starting up.
         if (!_startingUp)
             StatusText = Keys(value
-                ? "Modo PC de bajo rendimiento: prendido."
-                : "Modo PC de bajo rendimiento: apagado.");
+                ? Textos.Rendimiento_Prendido
+                : Textos.Rendimiento_Apagado);
     }
 
     private bool _startingUp = true;

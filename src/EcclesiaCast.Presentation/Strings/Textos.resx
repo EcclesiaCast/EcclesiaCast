@@ -6186,4 +6186,432 @@ La copia se parece al original y es la que se proyecta; tu archivo queda como es
     <value>Descargar ahora</value>
     <comment>Barra de medios (abajo).</comment>
   </data>
+  <data name="Proyeccion.Playlist" xml:space="preserve">
+    <value>Playlist: {0}</value>
+    <comment>Barra de estado al proyectar. {0}: item.Caption.</comment>
+  </data>
+  <data name="Proyeccion.Borde.FinCancion" xml:space="preserve">
+    <value>Fin de la canción: → otra vez pasa a «{0}».</value>
+    <comment>Barra de estado al proyectar. La flecha llegó al final. {0}: lo que sigue en la playlist.</comment>
+  </data>
+  <data name="Proyeccion.Borde.FinPasaje" xml:space="preserve">
+    <value>Fin del pasaje: → otra vez pasa a «{0}».</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Borde.FinPresentacion" xml:space="preserve">
+    <value>Fin de la presentación: → otra vez pasa a «{0}».</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Borde.FinElemento" xml:space="preserve">
+    <value>Fin del elemento: → otra vez pasa a «{0}».</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioCancion" xml:space="preserve">
+    <value>Principio de la canción: ← otra vez vuelve a «{0}».</value>
+    <comment>Barra de estado al proyectar. La flecha llegó al principio. {0}: lo anterior en la playlist.</comment>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioPasaje" xml:space="preserve">
+    <value>Principio del pasaje: ← otra vez vuelve a «{0}».</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioPresentacion" xml:space="preserve">
+    <value>Principio de la presentación: ← otra vez vuelve a «{0}».</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioElemento" xml:space="preserve">
+    <value>Principio del elemento: ← otra vez vuelve a «{0}».</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.SinPantalla" xml:space="preserve">
+    <value>No hay pantalla de salida seleccionada.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Accion.Diapositiva" xml:space="preserve">
+    <value>Proyectar la diapositiva {0} de {1}: {2}</value>
+    <comment>Barra de estado al proyectar. {0}: index + 1. {1}: Slides.Count. {2}: item.Label.</comment>
+  </data>
+  <data name="Proyeccion.EnVivoDiapositiva" xml:space="preserve">
+    <value>En vivo: diapositiva {0} de {1}. Flechas ←→ para navegar · {2}</value>
+    <comment>Barra de estado al proyectar. {0}: index + 1. {1}: Slides.Count. {2}: Keys("F1 Black · F2 Clear · F3 Logo.").</comment>
+  </data>
+  <data name="Proyeccion.TextoRapido" xml:space="preserve">
+    <value>Texto rápido</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.TextoRapidoEnVivo" xml:space="preserve">
+    <value>Texto rápido en vivo. F1 Black · F2 Clear · F3 Logo · Esc apaga la salida.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Notas.EnEscenario" xml:space="preserve">
+    <value>Notas en la pantalla de escenario.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Notas.Guardadas" xml:space="preserve">
+    <value>Notas guardadas. Se ven al prender la pantalla de escenario (🎭).</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Notas.Fuera" xml:space="preserve">
+    <value>Notas fuera del escenario.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Aviso.Visible" xml:space="preserve">
+    <value>Aviso al pie visible sobre la salida.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Aviso.Retirado" xml:space="preserve">
+    <value>Aviso al pie retirado.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.SoloTransmision" xml:space="preserve">
+    <value>En vivo sólo en la transmisión: no hay ventana de salida.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.EnVentana" xml:space="preserve">
+    <value>Salida en vivo en una ventana: se mueve, se agranda y se comparte como cualquier otra.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.EnPantalla" xml:space="preserve">
+    <value>Salida en vivo en {0}.</value>
+    <comment>Barra de estado al proyectar. {0}: newValue.Label.</comment>
+  </data>
+  <data name="Proyeccion.TransmisionApagada" xml:space="preserve">
+    <value>Transmisión apagada.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.SalidaApagada" xml:space="preserve">
+    <value>Salida apagada.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.SoloObs" xml:space="preserve">
+    <value>En vivo sólo en la transmisión (OBS): no se abrió ninguna ventana de salida.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.SalidaEnVivo" xml:space="preserve">
+    <value>Salida en vivo.</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Proyeccion.Accion.Black" xml:space="preserve">
+    <value>Pantalla negra (Black)</value>
+    <comment>Barra de estado al proyectar.</comment>
+  </data>
+  <data name="Placas.Imagen.Gif" xml:space="preserve">
+    <value>🎞 GIF animado</value>
+    <comment>Placas de nombre.</comment>
+  </data>
+  <data name="Placas.Ejemplo.Cargo" xml:space="preserve">
+    <value>Predicación</value>
+    <comment>Placas de nombre. Cargo de la placa de ejemplo en la vista previa.</comment>
+  </data>
+  <data name="Placas.Estado.EstilosGuardados" xml:space="preserve">
+    <value>Estilos de placa guardados. Estilo elegido: «{0}».</value>
+    <comment>Placas de nombre. {0}: NamePlateStyleName.</comment>
+  </data>
+  <data name="Placas.Estado.TipoImagen" xml:space="preserve">
+    <value>La placa puede llevar una imagen (PNG, JPG, GIF…) o un video corto (MP4, WEBM…).</value>
+    <comment>Placas de nombre.</comment>
+  </data>
+  <data name="Placas.Estado.Llevara" xml:space="preserve">
+    <value>La placa va a llevar «{0}». Tocá «Mostrar» para verla.</value>
+    <comment>Placas de nombre. {0}: System.IO.Path.GetFileName(path).</comment>
+  </data>
+  <data name="Placas.Estado.PreparandoGif" xml:space="preserve">
+    <value>Preparando el GIF «{0}» para la placa…</value>
+    <comment>Placas de nombre. {0}: name.</comment>
+  </data>
+  <data name="Placas.Estado.GifQuieto" xml:space="preserve">
+    <value>El GIF «{0}» no se pudo convertir: la placa lo lleva quieto, como imagen.</value>
+    <comment>Placas de nombre. {0}: name.</comment>
+  </data>
+  <data name="Placas.Estado.GifEnMovimiento" xml:space="preserve">
+    <value>La placa va a llevar el GIF «{0}», en movimiento. Tocá «Mostrar» para verla.</value>
+    <comment>Placas de nombre. {0}: name.</comment>
+  </data>
+  <data name="Placas.Estado.ElegirImagen" xml:space="preserve">
+    <value>Imagen o video para la placa</value>
+    <comment>Placas de nombre. Título del selector de archivos.</comment>
+  </data>
+  <data name="Placas.Estado.EscribiMostrar" xml:space="preserve">
+    <value>Escribí el nombre (y si querés, el cargo) para mostrar la placa.</value>
+    <comment>Placas de nombre.</comment>
+  </data>
+  <data name="Placas.Estado.EscribiGuardar" xml:space="preserve">
+    <value>Escribí el nombre (y si querés, el cargo) para guardar la placa.</value>
+    <comment>Placas de nombre.</comment>
+  </data>
+  <data name="Placas.Estado.Guardada" xml:space="preserve">
+    <value>Placa «{0}» guardada en la lista. Doble clic para mostrarla.</value>
+    <comment>Placas de nombre. {0}: plate.</comment>
+  </data>
+  <data name="Placas.Accion" xml:space="preserve">
+    <value>Placa: {0}</value>
+    <comment>Placas de nombre. {0}: plate.</comment>
+  </data>
+  <data name="Placas.Estado.SeVaSola" xml:space="preserve">
+    <value>{0}: {1}. Se va sola en {2} segundos.</value>
+    <comment>Placas de nombre. {0}: where. {1}: plate. {2}: seconds.</comment>
+  </data>
+  <data name="Placas.Estado.Quitar" xml:space="preserve">
+    <value>{0}: {1}. «Quitar» la saca.</value>
+    <comment>Placas de nombre. {0}: where. {1}: plate.</comment>
+  </data>
+  <data name="Placas.Estado.Retirada" xml:space="preserve">
+    <value>Placa retirada.</value>
+    <comment>Placas de nombre.</comment>
+  </data>
+  <data name="Placas.Estado.Borrada" xml:space="preserve">
+    <value>Placa «{0}» borrada de la lista.</value>
+    <comment>Placas de nombre. {0}: plate.</comment>
+  </data>
+  <data name="Ajustes.Videos.Desenfocados" xml:space="preserve">
+    <value>Ajustar con los bordes desenfocados (recomendado)</value>
+    <comment>Cómo se ajusta un video nuevo (Ajustes).</comment>
+  </data>
+  <data name="Ajustes.Videos.ConColor" xml:space="preserve">
+    <value>Ajustar con color de fondo</value>
+    <comment>Cómo se ajusta un video nuevo (Ajustes).</comment>
+  </data>
+  <data name="Ajustes.Videos.Rellenar" xml:space="preserve">
+    <value>Rellenar (recorta lo que sobra)</value>
+    <comment>Cómo se ajusta un video nuevo (Ajustes).</comment>
+  </data>
+  <data name="Ajustes.Videos.Estirar" xml:space="preserve">
+    <value>Estirar</value>
+    <comment>Cómo se ajusta un video nuevo (Ajustes).</comment>
+  </data>
+  <data name="Rendimiento.Prendido" xml:space="preserve">
+    <value>Modo PC de bajo rendimiento: prendido.</value>
+    <comment>Aviso del modo de bajo rendimiento.</comment>
+  </data>
+  <data name="Rendimiento.Apagado" xml:space="preserve">
+    <value>Modo PC de bajo rendimiento: apagado.</value>
+    <comment>Aviso del modo de bajo rendimiento.</comment>
+  </data>
+  <data name="Medios.Pixabay.Accion" xml:space="preserve">
+    <value>Agregar {0} fondo(s) de Pixabay a «{1}»</value>
+    <comment>Fondos de Pixabay. {0}: ready.Count. {1}: SelectedMediaTab.</comment>
+  </data>
+  <data name="Medios.Pixabay.Bajando" xml:space="preserve">
+    <value>Bajando… {0}%</value>
+    <comment>Fondos de Pixabay. {0}: Math.Max(percent, 0).</comment>
+  </data>
+  <data name="Medios.Pixabay.BajandoDe" xml:space="preserve">
+    <value>Bajando {0} de {1}… {2}%</value>
+    <comment>Fondos de Pixabay. {0}: number. {1}: total. {2}: Math.Max(percent, 0).</comment>
+  </data>
+  <data name="Playlist.Accion.Guardar" xml:space="preserve">
+    <value>Guardar la playlist «{0}»</value>
+    <comment>Playlist. {0}: SelectedPlaylist.Name.</comment>
+  </data>
+  <data name="Playlist.Nueva.Titulo" xml:space="preserve">
+    <value>Nueva playlist</value>
+    <comment>Playlist.</comment>
+  </data>
+  <data name="Playlist.Nueva.Pregunta" xml:space="preserve">
+    <value>Nombre (ej. Domingo 20/7):</value>
+    <comment>Playlist.</comment>
+  </data>
+  <data name="Playlist.Creada" xml:space="preserve">
+    <value>Playlist "{0}" creada.</value>
+    <comment>Playlist. {0}: saved.Name.</comment>
+  </data>
+  <data name="Playlist.Renombrar.Titulo" xml:space="preserve">
+    <value>Renombrar playlist</value>
+    <comment>Playlist.</comment>
+  </data>
+  <data name="Playlist.Renombrar.Pregunta" xml:space="preserve">
+    <value>Nuevo nombre:</value>
+    <comment>Playlist.</comment>
+  </data>
+  <data name="Playlist.Duplicada" xml:space="preserve">
+    <value>Playlist duplicada: "{0}".</value>
+    <comment>Playlist. {0}: saved.Name.</comment>
+  </data>
+  <data name="Playlist.Eliminar.Pregunta" xml:space="preserve">
+    <value>¿Eliminar la playlist "{0}"?</value>
+    <comment>Playlist. {0}: SelectedPlaylist.Name.</comment>
+  </data>
+  <data name="Playlist.Eliminada" xml:space="preserve">
+    <value>Playlist eliminada.</value>
+    <comment>Playlist.</comment>
+  </data>
+  <data name="Playlist.CancionAgregada" xml:space="preserve">
+    <value>"{0}" agregada a la playlist.</value>
+    <comment>Playlist. {0}: song.Title.</comment>
+  </data>
+  <data name="Playlist.ElegiVersion" xml:space="preserve">
+    <value>Primero elegí una versión de la Biblia.</value>
+    <comment>Playlist.</comment>
+  </data>
+  <data name="Playlist.EscribiCita" xml:space="preserve">
+    <value>Escribí una cita, por ejemplo «juan 8 del 5 al 10».</value>
+    <comment>Playlist.</comment>
+  </data>
+  <data name="Playlist.CitaNoSeEntiende" xml:space="preserve">
+    <value>No se entiende la cita. Probá con «juan 8 del 5 al 10» o «sal 23».</value>
+    <comment>Playlist.</comment>
+  </data>
+  <data name="Playlist.CitaNoExiste" xml:space="preserve">
+    <value>{0} — no existe en esta versión.</value>
+    <comment>Playlist. {0}: heading.</comment>
+  </data>
+  <data name="Playlist.NoExisteEnVersion" xml:space="preserve">
+    <value>{0} no existe en esta versión.</value>
+    <comment>Playlist. {0}: PassageCaption(reference).</comment>
+  </data>
+  <data name="Playlist.PasajeAgregado" xml:space="preserve">
+    <value>«{0}» agregado a la playlist.</value>
+    <comment>Playlist. {0}: caption.</comment>
+  </data>
+  <data name="Playlist.MedioAgregado" xml:space="preserve">
+    <value>"{0}" agregado a la playlist.</value>
+    <comment>Playlist. {0}: items[0].Name.</comment>
+  </data>
+  <data name="Playlist.MediosAgregados" xml:space="preserve">
+    <value>{0} medios agregados a la playlist.</value>
+    <comment>Playlist. {0}: items.Count.</comment>
+  </data>
+  <data name="Playlist.Accion.MoverUno" xml:space="preserve">
+    <value>Mover el medio «{0}» a la pestaña «{1}»</value>
+    <comment>Playlist. {0}: moving[0].Name. {1}: tab.</comment>
+  </data>
+  <data name="Playlist.Accion.MoverVarios" xml:space="preserve">
+    <value>Mover {0} medios a la pestaña «{1}»</value>
+    <comment>Playlist. {0}: moving.Count. {1}: tab.</comment>
+  </data>
+  <data name="Playlist.PasoUno" xml:space="preserve">
+    <value>«{0}» pasó a la pestaña «{1}».</value>
+    <comment>Playlist. {0}: moving[0].Name. {1}: tab.</comment>
+  </data>
+  <data name="Playlist.PasaronVarios" xml:space="preserve">
+    <value>{0} medios pasaron a la pestaña «{1}».</value>
+    <comment>Playlist. {0}: moving.Count. {1}: tab.</comment>
+  </data>
+  <data name="Playlist.Quitado" xml:space="preserve">
+    <value>«{0}» quitado de la playlist.</value>
+    <comment>Playlist. {0}: item.Caption.</comment>
+  </data>
+  <data name="Playlist.CancionNoEsta" xml:space="preserve">
+    <value>La canción "{0}" ya no está en la biblioteca.</value>
+    <comment>Playlist. {0}: item.Caption.</comment>
+  </data>
+  <data name="Playlist.MedioNoEsta" xml:space="preserve">
+    <value>El medio "{0}" ya no está en la biblioteca.</value>
+    <comment>Playlist. {0}: item.Caption.</comment>
+  </data>
+  <data name="Playlist.YaNoEsPresentacion" xml:space="preserve">
+    <value>«{0}» ya no es una presentación. Para volver a usarla: clic derecho en su pestaña → «Usar como presentación y abrirla».</value>
+    <comment>Playlist. {0}: item.Caption.</comment>
+  </data>
+  <data name="Playlist.PresentacionSinPaginas" xml:space="preserve">
+    <value>La presentación "{0}" ya no tiene páginas en la biblioteca.</value>
+    <comment>Playlist. {0}: item.Caption.</comment>
+  </data>
+  <data name="Playlist.MedioListo" xml:space="preserve">
+    <value>«{0}» listo: doble clic en la playlist (o el botón Proyectar) lo pone en pantalla.</value>
+    <comment>Playlist. {0}: media.Name.</comment>
+  </data>
+  <data name="Presentacion.Teclas" xml:space="preserve">
+    <value>F1 Black · F3 Logo · F4 quita la página.</value>
+    <comment>Playlist.</comment>
+  </data>
+  <data name="Presentacion.SinImagenes" xml:space="preserve">
+    <value>«{0}» no tiene imágenes ni videos para armar la presentación.</value>
+    <comment>Pestaña usada como presentación. {0}: tab.</comment>
+  </data>
+  <data name="Presentacion.Accion.Abrir" xml:space="preserve">
+    <value>Abrir la presentación «{0}»</value>
+    <comment>Pestaña usada como presentación. {0}: tab.</comment>
+  </data>
+  <data name="Presentacion.Abierta" xml:space="preserve">
+    <value>Presentación «{0}»: {1} página(s). Clic en una la proyecta · flechas ←→ pasan de página.</value>
+    <comment>Pestaña usada como presentación. {0}: tab. {1}: pages.Count.</comment>
+  </data>
+  <data name="Presentacion.PaginaDe" xml:space="preserve">
+    <value>Página {0} de {1}</value>
+    <comment>Pestaña usada como presentación. {0}: onAir.Index + 1. {1}: Slides.Count.</comment>
+  </data>
+  <data name="Presentacion.Pagina" xml:space="preserve">
+    <value>Página {0}</value>
+    <comment>Pestaña usada como presentación. {0}: i + 1.</comment>
+  </data>
+  <data name="Presentacion.Accion.Proyectar" xml:space="preserve">
+    <value>Proyectar la página {0} de {1}: {2}</value>
+    <comment>Pestaña usada como presentación. {0}: index + 1. {1}: Slides.Count. {2}: page.Name.</comment>
+  </data>
+  <data name="Presentacion.EnVivo" xml:space="preserve">
+    <value>En vivo: página {0} de {1}. Flechas ←→ para pasar de página · {2}</value>
+    <comment>Pestaña usada como presentación. {0}: index + 1. {1}: Slides.Count. {2}: Keys(Textos.Presentacion_Teclas).</comment>
+  </data>
+  <data name="Presentacion.NadaParaAgregar" xml:space="preserve">
+    <value>«{0}» no tiene imágenes ni videos para agregar.</value>
+    <comment>Pestaña usada como presentación. {0}: tab.</comment>
+  </data>
+  <data name="Presentacion.Agregada" xml:space="preserve">
+    <value>Presentación «{0}» agregada a la playlist.</value>
+    <comment>Pestaña usada como presentación. {0}: tab.</comment>
+  </data>
+  <data name="Remoto.SinPuertoObs" xml:space="preserve">
+    <value>No se pudo abrir ningún puerto para la salida de OBS</value>
+    <comment>Control desde el celular y salida para OBS.</comment>
+  </data>
+  <data name="Remoto.SinPuertoControl" xml:space="preserve">
+    <value>No se pudo abrir ningún puerto para el control remoto</value>
+    <comment>Control desde el celular y salida para OBS.</comment>
+  </data>
+  <data name="Remoto.Apagado" xml:space="preserve">
+    <value>Control desde el celular apagado.</value>
+    <comment>Control desde el celular y salida para OBS.</comment>
+  </data>
+  <data name="Remoto.Activo" xml:space="preserve">
+    <value>Control desde el celular activo en {0}.</value>
+    <comment>Control desde el celular y salida para OBS. {0}: _remote!.Address.</comment>
+  </data>
+  <data name="Remoto.EnVivo" xml:space="preserve">
+    <value>En vivo</value>
+    <comment>Control desde el celular y salida para OBS. Etiqueta que ve el celular.</comment>
+  </data>
+  <data name="Remoto.Biblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Control desde el celular y salida para OBS. Título que ve el celular cuando se proyecta la Biblia.</comment>
+  </data>
+  <data name="Busqueda.CancionCargada" xml:space="preserve">
+    <value>«{0}» cargada. Doble clic o Enter para proyectar.</value>
+    <comment>Buscar en todo. {0}: song.Title.</comment>
+  </data>
+  <data name="Busqueda.Cargado" xml:space="preserve">
+    <value>{0} cargado.</value>
+    <comment>Buscar en todo. {0}: hit.Title.</comment>
+  </data>
+  <data name="Busqueda.Sermon" xml:space="preserve">
+    <value>Sermón</value>
+    <comment>Buscar en todo.</comment>
+  </data>
+  <data name="Busqueda.EnLaLetra" xml:space="preserve">
+    <value>En la letra</value>
+    <comment>Buscar en todo.</comment>
+  </data>
+  <data name="Busqueda.Cancion" xml:space="preserve">
+    <value>Canción</value>
+    <comment>Buscar en todo.</comment>
+  </data>
+  <data name="Busqueda.CapituloCompleto" xml:space="preserve">
+    <value>Capítulo completo · {0} versículos</value>
+    <comment>Buscar en todo. {0}: passage.Count.</comment>
+  </data>
+  <data name="Busqueda.ArchivosEncontrados" xml:space="preserve">
+    <value>Se encontraron archivos que faltaban.</value>
+    <comment>Buscar en todo.</comment>
+  </data>
+  <data name="Busqueda.LogosActualizados" xml:space="preserve">
+    <value>Logos actualizados.</value>
+    <comment>Buscar en todo.</comment>
+  </data>
+  <data name="Busqueda.LogoNoSirve" xml:space="preserve">
+    <value>Para usarlo de fondo, el logo tiene que ser una imagen o un video.</value>
+    <comment>Buscar en todo.</comment>
+  </data>
+  <data name="Busqueda.LogoDeFondo" xml:space="preserve">
+    <value>«{0}» de fondo, con {1:0} % de desenfoque.</value>
+    <comment>Buscar en todo. {0}: logo.Name. {1}: logo.BackgroundBlur.</comment>
+  </data>
 </root>

@@ -1,4 +1,5 @@
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -13,10 +14,10 @@ public sealed partial class MainViewModel
     /// <summary>The choices, in the order of <see cref="NewVideoFitMode"/>.</summary>
     public IReadOnlyList<string> NewVideoFitChoices { get; } =
     [
-        "Ajustar con los bordes desenfocados (recomendado)",
-        "Ajustar con color de fondo",
-        "Rellenar (recorta lo que sobra)",
-        "Estirar",
+        Textos.Ajustes_Videos_Desenfocados,
+        Textos.Ajustes_Videos_ConColor,
+        Textos.Ajustes_Videos_Rellenar,
+        Textos.Ajustes_Videos_Estirar,
     ];
 
     private NewVideoFit CurrentNewVideoFit => NewVideoFit.Parse(_settings.Get(NewVideoFit.SettingKey));

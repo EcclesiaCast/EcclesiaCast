@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Playlists;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -118,7 +119,7 @@ public sealed partial class MainViewModel
         var pages = PresentationPages.For(tab, _allMedia);
         if (pages.Count == 0)
         {
-            StatusText = $"«{tab}» no tiene imágenes ni videos para armar la presentación.";
+            StatusText = string.Format(Textos.Presentacion_SinImagenes, tab);
             return false;
         }
 
@@ -128,7 +129,7 @@ public sealed partial class MainViewModel
             && Slides.Count == pages.Count;
         if (!alreadyOpen)
         {
-            NoteAction($"Abrir la presentación «{tab}»");
+            NoteAction(string.Format(Textos.Presentacion_Accion_Abrir, tab));
 
             // The same clearing as loading a song: the song list stops
             // pointing at what the grid no longer shows.
@@ -148,7 +149,7 @@ public sealed partial class MainViewModel
             IsPresentationOpen = true;
             GridTitle = "📑 " + tab;
             BuildPageCards(pages);
-            StatusText = $"Presentación «{tab}»: {pages.Count} página(s). Clic en una la proyecta · flechas ←→ pasan de página.";
+            StatusText = string.Format(Textos.Presentacion_Abierta, tab, pages.Count);
 
             // The grid was left (a song went in) while a page of this tab
             // stayed on the screen: coming back, that page is the live one,
@@ -163,7 +164,7 @@ public sealed partial class MainViewModel
 
                 var following = Slides.ElementAtOrDefault(onAir.Index + 1);
                 PreviewPageMedia = following?.Page;
-                Projection.SlideLabel = $"Página {onAir.Index + 1} de {Slides.Count}";
+                Projection.SlideLabel = string.Format(Textos.Presentacion_PaginaDe, onAir.Index + 1, Slides.Count);
                 Projection.NextSlide = following?.Slide;
                 return true;
             }
@@ -183,7 +184,7 @@ public sealed partial class MainViewModel
         for (var i = 0; i < pages.Count; i++)
         {
             Slides.Add(new SlideItemViewModel(
-                _images, i, $"Página {i + 1}", new SlideContent($"Página {i + 1}"))
+                _images, i, string.Format(Textos.Presentacion_Pagina, i + 1), new SlideContent(string.Format(Textos.Presentacion_Pagina, i + 1)))
             {
                 Page = pages[i],
             });
@@ -299,7 +300,7 @@ public sealed partial class MainViewModel
     private void GoLivePage(int index, MediaItem page)
     {
         page = CurrentMedia(page);
-        NoteAction($"Proyectar la página {index + 1} de {Slides.Count}: {page.Name}");
+        NoteAction(string.Format(Textos.Presentacion_Accion_Proyectar, index + 1, Slides.Count, page.Name));
 
         if (!IsPresentationPageOnAir)
             _backgroundBeforePages = _presentation.Background;
@@ -330,10 +331,10 @@ public sealed partial class MainViewModel
         var next = Slides.ElementAtOrDefault(index + 1);
         PreviewPageMedia = next?.Page;
 
-        Projection.SlideLabel = $"Página {index + 1} de {Slides.Count}";
+        Projection.SlideLabel = string.Format(Textos.Presentacion_PaginaDe, index + 1, Slides.Count);
         Projection.NextSlide = next?.Slide;
 
-        StatusText = $"En vivo: página {index + 1} de {Slides.Count}. Flechas ←→ para pasar de página · {Keys("F1 Black · F3 Logo · F4 quita la página.")}";
+        StatusText = string.Format(Textos.Presentacion_EnVivo, index + 1, Slides.Count, Keys(Textos.Presentacion_Teclas));
     }
 
     /// <summary>
@@ -351,7 +352,7 @@ public sealed partial class MainViewModel
         var pages = PresentationPages.For(tab, _allMedia);
         if (pages.Count == 0)
         {
-            StatusText = $"«{tab}» no tiene imágenes ni videos para agregar.";
+            StatusText = string.Format(Textos.Presentacion_NadaParaAgregar, tab);
             return;
         }
 
@@ -365,6 +366,6 @@ public sealed partial class MainViewModel
             MediaId = pages[0].Id,
         });
         SavePlaylist();
-        StatusText = $"Presentación «{tab}» agregada a la playlist.";
+        StatusText = string.Format(Textos.Presentacion_Agregada, tab);
     }
 }

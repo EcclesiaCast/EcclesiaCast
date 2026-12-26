@@ -5164,4 +5164,325 @@ The copy looks like the original and is the one that gets projected; your file s
   <data name="Medios.DescargarAhora" xml:space="preserve">
     <value>Download now</value>
   </data>
+  <data name="Proyeccion.Playlist" xml:space="preserve">
+    <value>Playlist: {0}</value>
+  </data>
+  <data name="Proyeccion.Borde.FinCancion" xml:space="preserve">
+    <value>End of the song: → again moves on to “{0}”.</value>
+  </data>
+  <data name="Proyeccion.Borde.FinPasaje" xml:space="preserve">
+    <value>End of the passage: → again moves on to “{0}”.</value>
+  </data>
+  <data name="Proyeccion.Borde.FinPresentacion" xml:space="preserve">
+    <value>End of the presentation: → again moves on to “{0}”.</value>
+  </data>
+  <data name="Proyeccion.Borde.FinElemento" xml:space="preserve">
+    <value>End of the item: → again moves on to “{0}”.</value>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioCancion" xml:space="preserve">
+    <value>Start of the song: ← again goes back to “{0}”.</value>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioPasaje" xml:space="preserve">
+    <value>Start of the passage: ← again goes back to “{0}”.</value>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioPresentacion" xml:space="preserve">
+    <value>Start of the presentation: ← again goes back to “{0}”.</value>
+  </data>
+  <data name="Proyeccion.Borde.PrincipioElemento" xml:space="preserve">
+    <value>Start of the item: ← again goes back to “{0}”.</value>
+  </data>
+  <data name="Proyeccion.SinPantalla" xml:space="preserve">
+    <value>No output screen is selected.</value>
+  </data>
+  <data name="Proyeccion.Accion.Diapositiva" xml:space="preserve">
+    <value>Project slide {0} of {1}: {2}</value>
+  </data>
+  <data name="Proyeccion.EnVivoDiapositiva" xml:space="preserve">
+    <value>Live: slide {0} of {1}. Arrows ←→ to move around · {2}</value>
+  </data>
+  <data name="Proyeccion.TextoRapido" xml:space="preserve">
+    <value>Quick text</value>
+  </data>
+  <data name="Proyeccion.TextoRapidoEnVivo" xml:space="preserve">
+    <value>Quick text live. F1 Black · F2 Clear · F3 Logo · Esc turns off the output.</value>
+  </data>
+  <data name="Proyeccion.Notas.EnEscenario" xml:space="preserve">
+    <value>Notes on the stage screen.</value>
+  </data>
+  <data name="Proyeccion.Notas.Guardadas" xml:space="preserve">
+    <value>Notes saved. They show when you turn on the stage screen (🎭).</value>
+  </data>
+  <data name="Proyeccion.Notas.Fuera" xml:space="preserve">
+    <value>Notes removed from the stage.</value>
+  </data>
+  <data name="Proyeccion.Aviso.Visible" xml:space="preserve">
+    <value>Ticker showing over the output.</value>
+  </data>
+  <data name="Proyeccion.Aviso.Retirado" xml:space="preserve">
+    <value>Ticker removed.</value>
+  </data>
+  <data name="Proyeccion.SoloTransmision" xml:space="preserve">
+    <value>Live in the stream only: there's no output window.</value>
+  </data>
+  <data name="Proyeccion.EnVentana" xml:space="preserve">
+    <value>Output live in a window: it moves, resizes and shares like any other.</value>
+  </data>
+  <data name="Proyeccion.EnPantalla" xml:space="preserve">
+    <value>Output live on {0}.</value>
+  </data>
+  <data name="Proyeccion.TransmisionApagada" xml:space="preserve">
+    <value>Stream off.</value>
+  </data>
+  <data name="Proyeccion.SalidaApagada" xml:space="preserve">
+    <value>Output off.</value>
+  </data>
+  <data name="Proyeccion.SoloObs" xml:space="preserve">
+    <value>Live in the stream only (OBS): no output window was opened.</value>
+  </data>
+  <data name="Proyeccion.SalidaEnVivo" xml:space="preserve">
+    <value>Output live.</value>
+  </data>
+  <data name="Proyeccion.Accion.Black" xml:space="preserve">
+    <value>Black screen (Black)</value>
+  </data>
+  <data name="Placas.Imagen.Gif" xml:space="preserve">
+    <value>🎞 Animated GIF</value>
+  </data>
+  <data name="Placas.Ejemplo.Cargo" xml:space="preserve">
+    <value>Preaching</value>
+  </data>
+  <data name="Placas.Estado.EstilosGuardados" xml:space="preserve">
+    <value>Name plate styles saved. Selected style: “{0}”.</value>
+  </data>
+  <data name="Placas.Estado.TipoImagen" xml:space="preserve">
+    <value>The name plate can have an image (PNG, JPG, GIF…) or a short video (MP4, WEBM…).</value>
+  </data>
+  <data name="Placas.Estado.Llevara" xml:space="preserve">
+    <value>The name plate will have “{0}”. Click “Show” to see it.</value>
+  </data>
+  <data name="Placas.Estado.PreparandoGif" xml:space="preserve">
+    <value>Preparing the GIF “{0}” for the name plate…</value>
+  </data>
+  <data name="Placas.Estado.GifQuieto" xml:space="preserve">
+    <value>Couldn't convert the GIF “{0}”: the name plate shows it still, as an image.</value>
+  </data>
+  <data name="Placas.Estado.GifEnMovimiento" xml:space="preserve">
+    <value>The name plate will have the GIF “{0}”, animated. Click “Show” to see it.</value>
+  </data>
+  <data name="Placas.Estado.ElegirImagen" xml:space="preserve">
+    <value>Image or video for the name plate</value>
+  </data>
+  <data name="Placas.Estado.EscribiMostrar" xml:space="preserve">
+    <value>Type the name (and, if you like, the role) to show the name plate.</value>
+  </data>
+  <data name="Placas.Estado.EscribiGuardar" xml:space="preserve">
+    <value>Type the name (and, if you like, the role) to save the name plate.</value>
+  </data>
+  <data name="Placas.Estado.Guardada" xml:space="preserve">
+    <value>Name plate “{0}” saved to the list. Double-click to show it.</value>
+  </data>
+  <data name="Placas.Accion" xml:space="preserve">
+    <value>Name plate: {0}</value>
+  </data>
+  <data name="Placas.Estado.SeVaSola" xml:space="preserve">
+    <value>{0}: {1}. It goes away on its own in {2} seconds.</value>
+  </data>
+  <data name="Placas.Estado.Quitar" xml:space="preserve">
+    <value>{0}: {1}. “Remove” takes it off.</value>
+  </data>
+  <data name="Placas.Estado.Retirada" xml:space="preserve">
+    <value>Name plate removed.</value>
+  </data>
+  <data name="Placas.Estado.Borrada" xml:space="preserve">
+    <value>Name plate “{0}” deleted from the list.</value>
+  </data>
+  <data name="Ajustes.Videos.Desenfocados" xml:space="preserve">
+    <value>Fit with blurred edges (recommended)</value>
+  </data>
+  <data name="Ajustes.Videos.ConColor" xml:space="preserve">
+    <value>Fit with a background color</value>
+  </data>
+  <data name="Ajustes.Videos.Rellenar" xml:space="preserve">
+    <value>Fill (crops the overflow)</value>
+  </data>
+  <data name="Ajustes.Videos.Estirar" xml:space="preserve">
+    <value>Stretch</value>
+  </data>
+  <data name="Rendimiento.Prendido" xml:space="preserve">
+    <value>Low-performance PC mode: on.</value>
+  </data>
+  <data name="Rendimiento.Apagado" xml:space="preserve">
+    <value>Low-performance PC mode: off.</value>
+  </data>
+  <data name="Medios.Pixabay.Accion" xml:space="preserve">
+    <value>Add {0} background(s) from Pixabay to “{1}”</value>
+  </data>
+  <data name="Medios.Pixabay.Bajando" xml:space="preserve">
+    <value>Downloading… {0}%</value>
+  </data>
+  <data name="Medios.Pixabay.BajandoDe" xml:space="preserve">
+    <value>Downloading {0} of {1}… {2}%</value>
+  </data>
+  <data name="Playlist.Accion.Guardar" xml:space="preserve">
+    <value>Save the playlist “{0}”</value>
+  </data>
+  <data name="Playlist.Nueva.Titulo" xml:space="preserve">
+    <value>New playlist</value>
+  </data>
+  <data name="Playlist.Nueva.Pregunta" xml:space="preserve">
+    <value>Name (e.g. Sunday 7/20):</value>
+  </data>
+  <data name="Playlist.Creada" xml:space="preserve">
+    <value>Playlist "{0}" created.</value>
+  </data>
+  <data name="Playlist.Renombrar.Titulo" xml:space="preserve">
+    <value>Rename playlist</value>
+  </data>
+  <data name="Playlist.Renombrar.Pregunta" xml:space="preserve">
+    <value>New name:</value>
+  </data>
+  <data name="Playlist.Duplicada" xml:space="preserve">
+    <value>Playlist duplicated: "{0}".</value>
+  </data>
+  <data name="Playlist.Eliminar.Pregunta" xml:space="preserve">
+    <value>Delete the playlist "{0}"?</value>
+  </data>
+  <data name="Playlist.Eliminada" xml:space="preserve">
+    <value>Playlist deleted.</value>
+  </data>
+  <data name="Playlist.CancionAgregada" xml:space="preserve">
+    <value>"{0}" added to the playlist.</value>
+  </data>
+  <data name="Playlist.ElegiVersion" xml:space="preserve">
+    <value>First choose a Bible version.</value>
+  </data>
+  <data name="Playlist.EscribiCita" xml:space="preserve">
+    <value>Type a reference, for example “john 8 5 to 10”.</value>
+  </data>
+  <data name="Playlist.CitaNoSeEntiende" xml:space="preserve">
+    <value>That reference isn't clear. Try “john 8 5 to 10” or “ps 23”.</value>
+  </data>
+  <data name="Playlist.CitaNoExiste" xml:space="preserve">
+    <value>{0} — doesn't exist in this version.</value>
+  </data>
+  <data name="Playlist.NoExisteEnVersion" xml:space="preserve">
+    <value>{0} doesn't exist in this version.</value>
+  </data>
+  <data name="Playlist.PasajeAgregado" xml:space="preserve">
+    <value>“{0}” added to the playlist.</value>
+  </data>
+  <data name="Playlist.MedioAgregado" xml:space="preserve">
+    <value>"{0}" added to the playlist.</value>
+  </data>
+  <data name="Playlist.MediosAgregados" xml:space="preserve">
+    <value>{0} media items added to the playlist.</value>
+  </data>
+  <data name="Playlist.Accion.MoverUno" xml:space="preserve">
+    <value>Move the media “{0}” to the “{1}” tab</value>
+  </data>
+  <data name="Playlist.Accion.MoverVarios" xml:space="preserve">
+    <value>Move {0} media items to the “{1}” tab</value>
+  </data>
+  <data name="Playlist.PasoUno" xml:space="preserve">
+    <value>“{0}” moved to the “{1}” tab.</value>
+  </data>
+  <data name="Playlist.PasaronVarios" xml:space="preserve">
+    <value>{0} media items moved to the “{1}” tab.</value>
+  </data>
+  <data name="Playlist.Quitado" xml:space="preserve">
+    <value>“{0}” removed from the playlist.</value>
+  </data>
+  <data name="Playlist.CancionNoEsta" xml:space="preserve">
+    <value>The song "{0}" is no longer in the library.</value>
+  </data>
+  <data name="Playlist.MedioNoEsta" xml:space="preserve">
+    <value>The media "{0}" is no longer in the library.</value>
+  </data>
+  <data name="Playlist.YaNoEsPresentacion" xml:space="preserve">
+    <value>“{0}” is no longer a presentation. To use it again: right-click its tab → “Use as presentation and open it”.</value>
+  </data>
+  <data name="Playlist.PresentacionSinPaginas" xml:space="preserve">
+    <value>The presentation "{0}" has no pages left in the library.</value>
+  </data>
+  <data name="Playlist.MedioListo" xml:space="preserve">
+    <value>“{0}” ready: double-click it in the playlist (or use the Project button) to put it on screen.</value>
+  </data>
+  <data name="Presentacion.Teclas" xml:space="preserve">
+    <value>F1 Black · F3 Logo · F4 removes the page.</value>
+  </data>
+  <data name="Presentacion.SinImagenes" xml:space="preserve">
+    <value>“{0}” has no images or videos to build the presentation with.</value>
+  </data>
+  <data name="Presentacion.Accion.Abrir" xml:space="preserve">
+    <value>Open the presentation “{0}”</value>
+  </data>
+  <data name="Presentacion.Abierta" xml:space="preserve">
+    <value>Presentation “{0}”: {1} page(s). Click one to project it · arrows ←→ turn pages.</value>
+  </data>
+  <data name="Presentacion.PaginaDe" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="Presentacion.Pagina" xml:space="preserve">
+    <value>Page {0}</value>
+  </data>
+  <data name="Presentacion.Accion.Proyectar" xml:space="preserve">
+    <value>Project page {0} of {1}: {2}</value>
+  </data>
+  <data name="Presentacion.EnVivo" xml:space="preserve">
+    <value>Live: page {0} of {1}. Arrows ←→ to turn pages · {2}</value>
+  </data>
+  <data name="Presentacion.NadaParaAgregar" xml:space="preserve">
+    <value>“{0}” has no images or videos to add.</value>
+  </data>
+  <data name="Presentacion.Agregada" xml:space="preserve">
+    <value>Presentation “{0}” added to the playlist.</value>
+  </data>
+  <data name="Remoto.SinPuertoObs" xml:space="preserve">
+    <value>Couldn't open any port for the OBS output</value>
+  </data>
+  <data name="Remoto.SinPuertoControl" xml:space="preserve">
+    <value>Couldn't open any port for the remote control</value>
+  </data>
+  <data name="Remoto.Apagado" xml:space="preserve">
+    <value>Phone control off.</value>
+  </data>
+  <data name="Remoto.Activo" xml:space="preserve">
+    <value>Phone control active at {0}.</value>
+  </data>
+  <data name="Remoto.EnVivo" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Remoto.Biblia" xml:space="preserve">
+    <value>Bible</value>
+  </data>
+  <data name="Busqueda.CancionCargada" xml:space="preserve">
+    <value>“{0}” loaded. Double-click or press Enter to project.</value>
+  </data>
+  <data name="Busqueda.Cargado" xml:space="preserve">
+    <value>{0} loaded.</value>
+  </data>
+  <data name="Busqueda.Sermon" xml:space="preserve">
+    <value>Sermon</value>
+  </data>
+  <data name="Busqueda.EnLaLetra" xml:space="preserve">
+    <value>In the lyrics</value>
+  </data>
+  <data name="Busqueda.Cancion" xml:space="preserve">
+    <value>Song</value>
+  </data>
+  <data name="Busqueda.CapituloCompleto" xml:space="preserve">
+    <value>Whole chapter · {0} verses</value>
+  </data>
+  <data name="Busqueda.ArchivosEncontrados" xml:space="preserve">
+    <value>Missing files were found.</value>
+  </data>
+  <data name="Busqueda.LogosActualizados" xml:space="preserve">
+    <value>Logos updated.</value>
+  </data>
+  <data name="Busqueda.LogoNoSirve" xml:space="preserve">
+    <value>To use it as a background, the logo has to be an image or a video.</value>
+  </data>
+  <data name="Busqueda.LogoDeFondo" xml:space="preserve">
+    <value>“{0}” as the background, with {1:0}% blur.</value>
+  </data>
 </root>
