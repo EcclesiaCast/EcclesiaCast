@@ -5,7 +5,7 @@
         xmlns:views="using:EcclesiaCast.Desktop.Views"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.SongDesignerWindow"
-        Title="Diseño de la canción"
+        Title="{t:T DisenoCancion.Ventana.Titulo}"
         Width="1320" Height="780"
         MinWidth="1120" MinHeight="600">
     <Window.Resources>
@@ -198,12 +198,12 @@
         <!-- ── Lista de diapositivas ── -->
         <Border Grid.Row="0" Grid.Column="0" Theme="{StaticResource Panel}">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Top" Text="DIAPOSITIVAS" Theme="{StaticResource PanelTitle}"/>
+                <TextBlock DockPanel.Dock="Top" Text="{t:T DisenoCancion.Ventana.Diapositivas}" Theme="{StaticResource PanelTitle}"/>
                 <Button DockPanel.Dock="Bottom" Name="NewSlideButton" Margin="8,6,8,8" Padding="8,6"
                         Theme="{StaticResource DarkButton}" FontSize="12" HorizontalAlignment="Stretch"
                         Click="NewSlide_Click"
-                        ToolTip.Tip="Agrega una diapositiva vacía después de la elegida, lista para escribir. Si queda vacía, no se guarda.">
-                    <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" Nueva diapositiva"/></TextBlock>
+                        ToolTip.Tip="{t:T DisenoCancion.Ventana.NuevaAyuda}">
+                    <TextBlock><Run Classes="sign" Text="➕"/><Run Text="{t:T DisenoCancion.Ventana.Nueva}"/></TextBlock>
                 </Button>
                 <Grid>
                 <ListBox Name="SlidesList" Background="Transparent" BorderThickness="0"
@@ -235,14 +235,14 @@
         <DockPanel Grid.Row="0" Grid.Column="2">
             <controls:DesignShapeBar Name="ShapeBar" DockPanel.Dock="Top"/>
             <Border DockPanel.Dock="Top" Theme="{StaticResource Panel}" Padding="8,6" Margin="0,0,0,8">
-                <TextBlock Text="Clic en un cuadro para elegirlo · doble clic para escribir · Tab pasa al siguiente · arrastrá la caja para moverla y las esquinas para el tamaño · el panel derecho da formato."
+                <TextBlock Text="{t:T DisenoCancion.Ventana.Pista}"
                            FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
             </Border>
 
             <!-- Barra de zoom -->
             <Border DockPanel.Dock="Bottom" Padding="0,6,0,0">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Content="Ajustar" Theme="{StaticResource DarkButton}" FontSize="11" Padding="10,4"
+                    <Button Content="{t:T Ajustes.Led.Ajustar}" Theme="{StaticResource DarkButton}" FontSize="11" Padding="10,4"
                             Click="ZoomFit_Click"/>
                     <Button Content="−" Theme="{StaticResource DarkButton}" FontSize="13" Width="30" Padding="0,4" Margin="6,0,0,0"
                             Click="ZoomOut_Click"/>
@@ -269,7 +269,7 @@
                                             BorderBrush="{StaticResource AccentBrush}" BorderThickness="1.5"
                                             Background="#11FFFFFF" Cursor="SizeAll"
                                             Focusable="True"
-                                            ToolTip.Tip="Doble clic para escribir · flechas para ajustar fino">
+                                            ToolTip.Tip="{t:T DisenoCancion.Ventana.LienzoAyuda}">
                                         <Grid>
                                             <TextBox Name="InlineEditor"
                                                      IsVisible="False"
@@ -305,17 +305,17 @@
         <!-- ── Panel de formato ── -->
         <Border Grid.Row="0" Grid.Column="4" Theme="{StaticResource Panel}">
             <DockPanel Margin="10">
-                <TextBlock DockPanel.Dock="Top" Name="FormatTitle" Text="FORMATO — "
+                <TextBlock DockPanel.Dock="Top" Name="FormatTitle" Text="{t:T DisenoCancion.Ventana.Formato}"
                            Theme="{StaticResource PanelTitle}" Margin="2,0,0,6"/>
 
                 <!-- Qué se está editando: la letra o uno de los cuadros extra -->
                 <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                     <ComboBox Name="BoxPicker"
-                              ToolTip.Tip="Lo que edita la caja del lienzo: la letra de la canción o uno de los cuadros agregados"/>
+                              ToolTip.Tip="{t:T DisenoCancion.Ventana.QueEditaAyuda}"/>
                     <!-- En otros idiomas los botones bajan de renglón en vez de cortarse -->
                     <WrapPanel Margin="0,6,0,0" ItemSpacing="6" LineSpacing="6">
                         <Button Name="AddTextButton" Classes="small tight" Theme="{StaticResource DarkButton}" Click="AddTextBox_Click"
-                                ToolTip.Tip="Agrega otro cuadro a esta diapositiva: un título, una referencia, una traducción">
+                                ToolTip.Tip="{t:T DisenoCancion.Ventana.AgregarTextoAyuda}">
                             <TextBlock><Run Classes="sign" Text="➕"/><Run Text=" "/><Run Text="{t:T DisenoCancion.AgregarTexto}"/></TextBlock>
                         </Button>
                         <Button Name="AddImageButton" Classes="small tight" Theme="{StaticResource DarkButton}" Click="AddImage_Click"
@@ -338,13 +338,13 @@
                     <WrapPanel Margin="0,6,0,0" ItemSpacing="6" LineSpacing="6">
                         <Button Name="BringForwardButton" Classes="small" Theme="{StaticResource DarkButton}"
                                 IsEnabled="False" Click="BringForward_Click"
-                                ToolTip.Tip="Dibuja el cuadro elegido encima de los demás, un lugar">
-                            <TextBlock><Run Classes="sign" Text="▲"/><Run Text=" Traer adelante"/></TextBlock>
+                                ToolTip.Tip="{t:T DisenoCancion.Ventana.TraerAyuda}">
+                            <TextBlock><Run Classes="sign" Text="▲"/><Run Text="{t:T DisenoCancion.Ventana.Traer}"/></TextBlock>
                         </Button>
                         <Button Name="SendBackButton" Classes="small" Theme="{StaticResource DarkButton}"
                                 IsEnabled="False" Click="SendBack_Click"
-                                ToolTip.Tip="Dibuja el cuadro elegido debajo de los demás, un lugar">
-                            <TextBlock><Run Classes="sign" Text="▼"/><Run Text=" Enviar atrás"/></TextBlock>
+                                ToolTip.Tip="{t:T DisenoCancion.Ventana.EnviarAyuda}">
+                            <TextBlock><Run Classes="sign" Text="▼"/><Run Text="{t:T DisenoCancion.Ventana.Enviar}"/></TextBlock>
                         </Button>
                     </WrapPanel>
                     <WrapPanel Margin="0,6,0,0" ItemSpacing="6" LineSpacing="6">
@@ -371,11 +371,11 @@
                     </StackPanel>
                 </StackPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
-                    <RadioButton Name="TextSectionPill" Content="Texto" IsChecked="True"
+                    <RadioButton Name="TextSectionPill" Content="{t:T Cuenta.Ventana.Texto}" IsChecked="True"
                                  Theme="{StaticResource SectionPill}"/>
                     <RadioButton Name="ElementSectionPill" Content="{t:T DisenoCancion.Elemento}" IsVisible="False"
                                  Theme="{StaticResource SectionPill}" ToolTip.Tip="{t:T DisenoCancion.Elemento.Ayuda}"/>
-                    <RadioButton Name="BoxSectionPill" Content="Caja" Theme="{StaticResource SectionPill}"/>
+                    <RadioButton Name="BoxSectionPill" Content="{t:T DisenoCancion.Ventana.Caja}" Theme="{StaticResource SectionPill}"/>
                     <RadioButton Name="VersesSectionPill" Content="{t:T DisenoCancion.Versiculos.Pestana}"
                                  Theme="{StaticResource SectionPill}" IsVisible="False"
                                  ToolTip.Tip="{t:T DisenoCancion.Versiculos.PestanaAyuda}"/>
@@ -386,81 +386,81 @@
                     <Grid IsVisible="{Binding #TextSectionPill.IsChecked}">
                         <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,12,0">
                             <StackPanel>
-                                <TextBlock Classes="fieldLabel" Text="Tipografía"/>
+                                <TextBlock Classes="fieldLabel" Text="{t:T Temas.Editor.Tipografia}"/>
                                 <ComboBox Name="FontCombo" IsEditable="True"/>
 
                                 <TextBlock Classes="fieldLabel" Text="{t:T Destacar.Letra}"/>
                                 <ComboBox Name="EmphasisFontCombo" IsEditable="True"
                                           ToolTip.Tip="{t:T Destacar.DiapositivaAyuda}"/>
 
-                                <TextBlock Classes="fieldLabel" Text="Tamaño de letra (puntos)"/>
+                                <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.Tamano}"/>
                                 <controls:NumericField Name="SizeField" HorizontalAlignment="Left"
                                                        Minimum="8" Maximum="400" Step="1" Decimals="0"/>
 
-                                <TextBlock Classes="fieldLabel" Text="Estilo"/>
+                                <TextBlock Classes="fieldLabel" Text="{t:T Cuenta.Pestana.Estilo}"/>
                                 <StackPanel Orientation="Horizontal">
-                                    <ToggleButton Name="BoldToggle" Content="B" FontWeight="Bold" Theme="{StaticResource Seg}"/>
-                                    <ToggleButton Name="ItalicToggle" Content="I" FontStyle="Italic" Theme="{StaticResource Seg}"/>
-                                    <ToggleButton Name="UnderlineToggle" Content="U" Theme="{StaticResource Seg}"/>
-                                    <ToggleButton Name="StrikeToggle" Content="S" Theme="{StaticResource Seg}"/>
+                                    <ToggleButton Name="BoldToggle" Content="{t:T DisenoCancion.Ventana.LetraNegrita}" FontWeight="Bold" Theme="{StaticResource Seg}"/>
+                                    <ToggleButton Name="ItalicToggle" Content="{t:T DisenoCancion.Ventana.LetraCursiva}" FontStyle="Italic" Theme="{StaticResource Seg}"/>
+                                    <ToggleButton Name="UnderlineToggle" Content="{t:T DisenoCancion.Ventana.LetraSubrayado}" Theme="{StaticResource Seg}"/>
+                                    <ToggleButton Name="StrikeToggle" Content="{t:T DisenoCancion.Ventana.LetraTachado}" Theme="{StaticResource Seg}"/>
                                 </StackPanel>
 
-                                <TextBlock Classes="fieldLabel" Text="Uso de mayúscula"/>
+                                <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.Mayusculas}"/>
                                 <ComboBox Name="CaseCombo">
-                                    <ComboBoxItem Content="Ninguno"/>
-                                    <ComboBoxItem Content="Todas mayúsculas"/>
-                                    <ComboBoxItem Content="Mayúscula en cada palabra"/>
-                                    <ComboBoxItem Content="Mayúscula inicial"/>
-                                    <ComboBoxItem Content="Todas minúsculas"/>
+                                    <ComboBoxItem Content="{t:T DisenoCancion.Ventana.Ninguno}"/>
+                                    <ComboBoxItem Content="{t:T DisenoCancion.Ventana.TodasMayusculas}"/>
+                                    <ComboBoxItem Content="{t:T DisenoCancion.Ventana.CadaPalabra}"/>
+                                    <ComboBoxItem Content="{t:T DisenoCancion.Ventana.Inicial}"/>
+                                    <ComboBoxItem Content="{t:T DisenoCancion.Ventana.Minusculas}"/>
                                 </ComboBox>
 
-                                <TextBlock Classes="fieldLabel" Text="Color del texto"/>
+                                <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.ColorTexto}"/>
                                 <DockPanel>
                                     <Button DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
                                             Theme="{StaticResource DarkButton}"
-                                            Click="PickColor_Click" ToolTip.Tip="Elegir de una paleta"
-                                            AutomationProperties.Name="Elegir de una paleta">
+                                            Click="PickColor_Click" ToolTip.Tip="{t:T Placas.Disenador.Paleta}"
+                                            AutomationProperties.Name="{t:T Placas.Disenador.Paleta}">
                                         <Border Name="ColorSwatch" Width="16" Height="16" CornerRadius="3"
                                                 Background="White" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
                                     </Button>
                                     <TextBox Name="ColorBox" Classes="field"/>
                                 </DockPanel>
 
-                                <TextBlock Classes="fieldLabel" Text="Alineación horizontal"/>
+                                <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.AlinH}"/>
                                 <StackPanel Orientation="Horizontal">
                                     <RadioButton Name="HLeft" Theme="{StaticResource SegRadio}">
-                                        <TextBlock><Run Classes="sign" Text="◧"/><Run Text=" Izq"/></TextBlock>
+                                        <TextBlock><Run Classes="sign" Text="◧"/><Run Text="{t:T DisenoCancion.Ventana.Izq}"/></TextBlock>
                                     </RadioButton>
                                     <RadioButton Name="HCenter" Theme="{StaticResource SegRadio}">
-                                        <TextBlock><Run Classes="sign" Text="▣"/><Run Text=" Centro"/></TextBlock>
+                                        <TextBlock><Run Classes="sign" Text="▣"/><Run Text="{t:T DisenoCancion.Ventana.Centro}"/></TextBlock>
                                     </RadioButton>
                                     <RadioButton Name="HRight" Theme="{StaticResource SegRadio}">
-                                        <TextBlock><Run Classes="sign" Text="◨"/><Run Text=" Der"/></TextBlock>
+                                        <TextBlock><Run Classes="sign" Text="◨"/><Run Text="{t:T DisenoCancion.Ventana.Der}"/></TextBlock>
                                     </RadioButton>
                                 </StackPanel>
 
-                                <TextBlock Classes="fieldLabel" Text="Alineación vertical"/>
+                                <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.AlinV}"/>
                                 <StackPanel Orientation="Horizontal">
                                     <RadioButton Name="VTop" Theme="{StaticResource SegRadio}">
-                                        <TextBlock><Run Classes="sign" Text="⬒"/><Run Text=" Arriba"/></TextBlock>
+                                        <TextBlock><Run Classes="sign" Text="⬒"/><Run Text="{t:T DisenoCancion.Ventana.Arriba}"/></TextBlock>
                                     </RadioButton>
                                     <RadioButton Name="VCenter" Theme="{StaticResource SegRadio}">
-                                        <TextBlock><Run Classes="sign" Text="▤"/><Run Text=" Centro"/></TextBlock>
+                                        <TextBlock><Run Classes="sign" Text="▤"/><Run Text="{t:T DisenoCancion.Ventana.Centro}"/></TextBlock>
                                     </RadioButton>
                                     <RadioButton Name="VBottom" Theme="{StaticResource SegRadio}">
-                                        <TextBlock><Run Classes="sign" Text="⬓"/><Run Text=" Abajo"/></TextBlock>
+                                        <TextBlock><Run Classes="sign" Text="⬓"/><Run Text="{t:T DisenoCancion.Ventana.Abajo}"/></TextBlock>
                                     </RadioButton>
                                 </StackPanel>
 
-                                <TextBlock Classes="fieldLabel" Text="Interlineado (1,00 = normal)"/>
+                                <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.Interlineado}"/>
                                 <controls:NumericField Name="LineField" HorizontalAlignment="Left"
                                                        Minimum="0.5" Maximum="3" Step="0.05" Decimals="2"
                                                        Value="1"/>
 
-                                <CheckBox Name="ShadowCheck" Content="Sombra" Margin="0,12,0,0"/>
+                                <CheckBox Name="ShadowCheck" Content="{t:T DisenoCancion.Elemento.Sombra}" Margin="0,12,0,0"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,2,0,0"
                                             IsEnabled="{Binding #ShadowCheck.IsChecked}">
-                                    <TextBlock Classes="sideLabel" Text="Intensidad" Width="66"/>
+                                    <TextBlock Classes="sideLabel" Text="{t:T DisenoCancion.Elemento.Intensidad}" Width="66"/>
                                     <controls:NumericField Name="ShadowField"
                                                            Minimum="0" Maximum="100" Step="5" Decimals="0"
                                                            Value="75"/>
@@ -468,30 +468,30 @@
                                                Foreground="{StaticResource FaintBrush}"/>
                                 </StackPanel>
 
-                                <TextBlock Classes="fieldLabel" Text="Contorno de la letra"
-                                           ToolTip.Tip="Un borde alrededor de cada letra: sirve cuando la letra blanca cae sobre un fondo blanco"/>
+                                <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.Contorno}"
+                                           ToolTip.Tip="{t:T DisenoCancion.Ventana.ContornoAyuda}"/>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Classes="sideLabel" Text="Grosor" Width="66"/>
+                                    <TextBlock Classes="sideLabel" Text="{t:T DisenoCancion.Elemento.Grosor}" Width="66"/>
                                     <controls:NumericField Name="OutlineField"
                                                            Minimum="0" Maximum="40" Step="1" Decimals="0"
                                                            Value="0"
-                                                           ToolTip.Tip="0 = sin contorno"/>
+                                                           ToolTip.Tip="{t:T Temas.Editor.GrosorAyuda}"/>
                                 </StackPanel>
                                 <DockPanel Margin="0,6,0,0"
                                            IsEnabled="{Binding #OutlineField.Value, Converter={x:Static conv:Converters.NonZero}}">
-                                    <TextBlock DockPanel.Dock="Left" Classes="sideLabel" Text="Color" Width="66"/>
+                                    <TextBlock DockPanel.Dock="Left" Classes="sideLabel" Text="{t:T Fondo.Ventana.Color}" Width="66"/>
                                     <Button DockPanel.Dock="Right" Width="34" Padding="0,4" Margin="6,0,0,0"
                                             Theme="{StaticResource DarkButton}"
-                                            Click="PickOutlineColor_Click" ToolTip.Tip="Elegir el color del contorno"
-                                            AutomationProperties.Name="Elegir el color del contorno">
+                                            Click="PickOutlineColor_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.ColorContorno}"
+                                            AutomationProperties.Name="{t:T DisenoCancion.Ventana.ColorContorno}">
                                         <Border Name="OutlineSwatch" Width="16" Height="16" CornerRadius="3"
                                                 Background="Black" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"/>
                                     </Button>
                                     <TextBox Name="OutlineColorBox" Classes="field" Text="#000000"/>
                                 </DockPanel>
 
-                                <CheckBox Name="FitWidthCheck" Content="Ajustar a una línea" Margin="0,12,0,0"
-                                          ToolTip.Tip="Achica el texto hasta que cada renglón entre en una sola línea"/>
+                                <CheckBox Name="FitWidthCheck" Content="{t:T DisenoCancion.Ventana.UnaLinea}" Margin="0,12,0,0"
+                                          ToolTip.Tip="{t:T DisenoCancion.Ventana.UnaLineaAyuda}"/>
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>
@@ -613,71 +613,71 @@
                         <!-- Con barra: en una pantalla baja los botones de arriba le dejan poco alto -->
                         <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,12,0">
                         <StackPanel>
-                            <TextBlock Classes="fieldLabel" Text="Tamaño de la caja (% de la pantalla)"/>
+                            <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.TamanoCaja}"/>
                             <StackPanel Orientation="Horizontal">
                                 <controls:NumericField Name="BoxPercentField"
                                                        Minimum="10" Maximum="100" Step="1" Decimals="0"
                                                        Value="100"/>
-                                <TextBlock Text="%  · aplica al instante" FontSize="11" VerticalAlignment="Center"
+                                <TextBlock Text="{t:T DisenoCancion.Ventana.AlInstante}" FontSize="11" VerticalAlignment="Center"
                                            Foreground="{StaticResource FaintBrush}" Margin="8,0,0,0"/>
                             </StackPanel>
 
                             <TextBlock Classes="fieldLabel">
-                                <Run Text="Posición horizontal (izquierda "/><Run Classes="sign" Text="↔"/><Run Text=" derecha)"/>
+                                <Run Text="{t:T DisenoCancion.Ventana.PosHAntes}"/><Run Classes="sign" Text="↔"/><Run Text="{t:T DisenoCancion.Ventana.PosHDespues}"/>
                             </TextBlock>
                             <StackPanel Orientation="Horizontal">
                                 <Button Classes="place" Theme="{StaticResource DarkButton}"
-                                        Tag="HL" Click="AlignBox_Click" ToolTip.Tip="Pegar la caja al borde izquierdo">
-                                    <TextBlock><Run Classes="sign" Text="⭰"/><Run Text="  Izquierda"/></TextBlock>
+                                        Tag="HL" Click="AlignBox_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.PegarIzqAyuda}">
+                                    <TextBlock><Run Classes="sign" Text="⭰"/><Run Text="{t:T DisenoCancion.Ventana.PegarIzq}"/></TextBlock>
                                 </Button>
                                 <Button Classes="place" Theme="{StaticResource DarkButton}" Margin="4,0,0,0"
-                                        Tag="HC" Click="AlignBox_Click" ToolTip.Tip="Centrar la caja entre los bordes izquierdo y derecho">
-                                    <TextBlock><Run Classes="sign" Text="⭤"/><Run Text="  Centro"/></TextBlock>
+                                        Tag="HC" Click="AlignBox_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.CentrarHAyuda}">
+                                    <TextBlock><Run Classes="sign" Text="⭤"/><Run Text="{t:T DisenoCancion.Ventana.CentrarBoton}"/></TextBlock>
                                 </Button>
                                 <Button Classes="place" Theme="{StaticResource DarkButton}" Margin="4,0,0,0"
-                                        Tag="HR" Click="AlignBox_Click" ToolTip.Tip="Pegar la caja al borde derecho">
-                                    <TextBlock><Run Classes="sign" Text="⭲"/><Run Text="  Derecha"/></TextBlock>
+                                        Tag="HR" Click="AlignBox_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.PegarDerAyuda}">
+                                    <TextBlock><Run Classes="sign" Text="⭲"/><Run Text="{t:T DisenoCancion.Ventana.PegarDer}"/></TextBlock>
                                 </Button>
                             </StackPanel>
 
                             <TextBlock Classes="fieldLabel">
-                                <Run Text="Posición vertical (arriba "/><Run Classes="sign" Text="↕"/><Run Text=" abajo)"/>
+                                <Run Text="{t:T DisenoCancion.Ventana.PosVAntes}"/><Run Classes="sign" Text="↕"/><Run Text="{t:T DisenoCancion.Ventana.PosVDespues}"/>
                             </TextBlock>
                             <StackPanel Orientation="Horizontal">
                                 <Button Classes="place" Theme="{StaticResource DarkButton}"
-                                        Tag="VT" Click="AlignBox_Click" ToolTip.Tip="Pegar la caja al borde de arriba">
-                                    <TextBlock><Run Classes="sign" Text="⭱"/><Run Text="  Arriba"/></TextBlock>
+                                        Tag="VT" Click="AlignBox_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.PegarArribaAyuda}">
+                                    <TextBlock><Run Classes="sign" Text="⭱"/><Run Text="{t:T DisenoCancion.Ventana.PegarArriba}"/></TextBlock>
                                 </Button>
                                 <Button Classes="place" Theme="{StaticResource DarkButton}" Margin="4,0,0,0"
-                                        Tag="VC" Click="AlignBox_Click" ToolTip.Tip="Centrar la caja entre arriba y abajo">
-                                    <TextBlock><Run Classes="sign" Text="⭥"/><Run Text="  Centro"/></TextBlock>
+                                        Tag="VC" Click="AlignBox_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.CentrarVAyuda}">
+                                    <TextBlock><Run Classes="sign" Text="⭥"/><Run Text="{t:T DisenoCancion.Ventana.CentrarBoton}"/></TextBlock>
                                 </Button>
                                 <Button Classes="place" Theme="{StaticResource DarkButton}" Margin="4,0,0,0"
-                                        Tag="VB" Click="AlignBox_Click" ToolTip.Tip="Pegar la caja al borde de abajo">
-                                    <TextBlock><Run Classes="sign" Text="⭳"/><Run Text="  Abajo"/></TextBlock>
+                                        Tag="VB" Click="AlignBox_Click" ToolTip.Tip="{t:T DisenoCancion.Ventana.PegarAbajoAyuda}">
+                                    <TextBlock><Run Classes="sign" Text="⭳"/><Run Text="{t:T DisenoCancion.Ventana.PegarAbajo}"/></TextBlock>
                                 </Button>
                             </StackPanel>
 
-                            <Button Content="Centrar en toda la pantalla" Theme="{StaticResource DarkButton}"
+                            <Button Content="{t:T DisenoCancion.Ventana.CentrarTodo}" Theme="{StaticResource DarkButton}"
                                     Tag="CC" Click="AlignBox_Click" Margin="0,12,0,0" HorizontalAlignment="Left" Padding="12,6"
-                                    ToolTip.Tip="Centra la caja horizontal y verticalmente de una vez"/>
+                                    ToolTip.Tip="{t:T DisenoCancion.Ventana.CentrarTodoAyuda}"/>
 
-                            <TextBlock Classes="fieldLabel" Text="Posición y tamaño exactos (px sobre 1920×1080)"/>
+                            <TextBlock Classes="fieldLabel" Text="{t:T DisenoCancion.Ventana.Exactos}"/>
                             <Grid ColumnDefinitions="Auto,4,Auto" RowDefinitions="Auto,6,Auto">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Classes="sideLabel" Text="X" Width="34"/>
+                                    <TextBlock Classes="sideLabel" Text="{t:T DisenoCancion.Ventana.EjeX}" Width="34"/>
                                     <controls:NumericField Name="BoxXField" Minimum="0" Maximum="1920" Step="1"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Orientation="Horizontal">
-                                    <TextBlock Classes="sideLabel" Text="Y" Width="24"/>
+                                    <TextBlock Classes="sideLabel" Text="{t:T DisenoCancion.Ventana.EjeY}" Width="24"/>
                                     <controls:NumericField Name="BoxYField" Minimum="0" Maximum="1080" Step="1"/>
                                 </StackPanel>
                                 <StackPanel Grid.Row="2" Orientation="Horizontal">
-                                    <TextBlock Classes="sideLabel" Text="Ancho" Width="34"/>
+                                    <TextBlock Classes="sideLabel" Text="{t:T DisenoSermon.Ancho}" Width="34"/>
                                     <controls:NumericField Name="BoxWField" Minimum="100" Maximum="1920" Step="1"/>
                                 </StackPanel>
                                 <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal">
-                                    <TextBlock Classes="sideLabel" Text="Alto" Width="24"/>
+                                    <TextBlock Classes="sideLabel" Text="{t:T DisenoSermon.Alto}" Width="24"/>
                                     <controls:NumericField Name="BoxHField" Minimum="60" Maximum="1080" Step="1"/>
                                 </StackPanel>
                             </Grid>
@@ -756,12 +756,12 @@
         <!-- ── Barra de acciones ── -->
         <DockPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,12,0,0">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                <Button Name="ApplyToAllButton" Content="Aplicar formato a todas" Theme="{StaticResource DarkButton}"
+                <Button Name="ApplyToAllButton" Content="{t:T DisenoCancion.Ventana.AplicarTodas}" Theme="{StaticResource DarkButton}"
                         Click="ApplyToAll_Click" Padding="14,8"
-                        ToolTip.Tip="Copia el formato (y la caja) de esta diapositiva al resto de la canción"/>
-                <Button Name="ResetSlideButton" Content="Restablecer diapositiva" Theme="{StaticResource DarkButton}" Margin="8,0,0,0"
+                        ToolTip.Tip="{t:T DisenoCancion.Ventana.AplicarTodasAyuda}"/>
+                <Button Name="ResetSlideButton" Content="{t:T DisenoCancion.Ventana.Restablecer}" Theme="{StaticResource DarkButton}" Margin="8,0,0,0"
                         Click="ResetSlide_Click" Padding="14,8"
-                        ToolTip.Tip="Esta diapositiva vuelve a seguir el tema"/>
+                        ToolTip.Tip="{t:T DisenoCancion.Ventana.RestablecerAyuda}"/>
                 <StackPanel Name="SermonLookPanel" Orientation="Horizontal" IsVisible="False" Margin="16,0,0,0">
                     <!-- La galería de diseños (sermón) o de temas (canción), con miniaturas;
                          el botón dice cuál está puesto. -->
@@ -785,8 +785,8 @@
                 </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Name="SaveButton" Content="Guardar" Theme="{StaticResource AccentButton}" Click="Save_Click" Padding="22,8"/>
-                <Button Name="CancelButton" Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True"
+                <Button Name="SaveButton" Content="{t:T Musica.YouTube.Guardar}" Theme="{StaticResource AccentButton}" Click="Save_Click" Padding="22,8"/>
+                <Button Name="CancelButton" Content="{t:T Actualizar.Cancelar}" Theme="{StaticResource DarkButton}" IsCancel="True"
                         Padding="22,8" Margin="8,0,0,0" Click="Cancel_Click"/>
             </StackPanel>
         </DockPanel>

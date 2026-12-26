@@ -10695,4 +10695,264 @@ Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
     <value>●  Cambios sin guardar</value>
     <comment>Ventana de temas.</comment>
   </data>
+  <data name="DisenoCancion.Ventana.Titulo" xml:space="preserve">
+    <value>Diseño de la canción</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Diapositivas" xml:space="preserve">
+    <value>DIAPOSITIVAS</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.NuevaAyuda" xml:space="preserve">
+    <value>Agrega una diapositiva vacía después de la elegida, lista para escribir. Si queda vacía, no se guarda.</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Nueva" xml:space="preserve">
+    <value> Nueva diapositiva</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Pista" xml:space="preserve">
+    <value>Clic en un cuadro para elegirlo · doble clic para escribir · Tab pasa al siguiente · arrastrá la caja para moverla y las esquinas para el tamaño · el panel derecho da formato.</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.LienzoAyuda" xml:space="preserve">
+    <value>Doble clic para escribir · flechas para ajustar fino</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Formato" xml:space="preserve">
+    <value>FORMATO — </value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.QueEditaAyuda" xml:space="preserve">
+    <value>Lo que edita la caja del lienzo: la letra de la canción o uno de los cuadros agregados</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AgregarTextoAyuda" xml:space="preserve">
+    <value>Agrega otro cuadro a esta diapositiva: un título, una referencia, una traducción</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.TraerAyuda" xml:space="preserve">
+    <value>Dibuja el cuadro elegido encima de los demás, un lugar</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Traer" xml:space="preserve">
+    <value> Traer adelante</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.EnviarAyuda" xml:space="preserve">
+    <value>Dibuja el cuadro elegido debajo de los demás, un lugar</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Enviar" xml:space="preserve">
+    <value> Enviar atrás</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Caja" xml:space="preserve">
+    <value>Caja</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Tamano" xml:space="preserve">
+    <value>Tamaño de letra (puntos)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraNegrita" xml:space="preserve">
+    <value>B</value>
+    <comment>Diseñador de la canción. inicial del botón, igual en los cuatro</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraCursiva" xml:space="preserve">
+    <value>I</value>
+    <comment>Diseñador de la canción. inicial del botón, igual en los cuatro</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraSubrayado" xml:space="preserve">
+    <value>U</value>
+    <comment>Diseñador de la canción. inicial del botón, igual en los cuatro</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraTachado" xml:space="preserve">
+    <value>S</value>
+    <comment>Diseñador de la canción. inicial del botón, igual en los cuatro</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Mayusculas" xml:space="preserve">
+    <value>Uso de mayúscula</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Ninguno" xml:space="preserve">
+    <value>Ninguno</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.TodasMayusculas" xml:space="preserve">
+    <value>Todas mayúsculas</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CadaPalabra" xml:space="preserve">
+    <value>Mayúscula en cada palabra</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Inicial" xml:space="preserve">
+    <value>Mayúscula inicial</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Minusculas" xml:space="preserve">
+    <value>Todas minúsculas</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.ColorTexto" xml:space="preserve">
+    <value>Color del texto</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AlinH" xml:space="preserve">
+    <value>Alineación horizontal</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Izq" xml:space="preserve">
+    <value> Izq</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Centro" xml:space="preserve">
+    <value> Centro</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Der" xml:space="preserve">
+    <value> Der</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AlinV" xml:space="preserve">
+    <value>Alineación vertical</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Arriba" xml:space="preserve">
+    <value> Arriba</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Abajo" xml:space="preserve">
+    <value> Abajo</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Interlineado" xml:space="preserve">
+    <value>Interlineado (1,00 = normal)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Contorno" xml:space="preserve">
+    <value>Contorno de la letra</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.ContornoAyuda" xml:space="preserve">
+    <value>Un borde alrededor de cada letra: sirve cuando la letra blanca cae sobre un fondo blanco</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.ColorContorno" xml:space="preserve">
+    <value>Elegir el color del contorno</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.UnaLinea" xml:space="preserve">
+    <value>Ajustar a una línea</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.UnaLineaAyuda" xml:space="preserve">
+    <value>Achica el texto hasta que cada renglón entre en una sola línea</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.TamanoCaja" xml:space="preserve">
+    <value>Tamaño de la caja (% de la pantalla)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AlInstante" xml:space="preserve">
+    <value>%  · aplica al instante</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PosHAntes" xml:space="preserve">
+    <value>Posición horizontal (izquierda </value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PosHDespues" xml:space="preserve">
+    <value> derecha)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarIzqAyuda" xml:space="preserve">
+    <value>Pegar la caja al borde izquierdo</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarIzq" xml:space="preserve">
+    <value>  Izquierda</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarHAyuda" xml:space="preserve">
+    <value>Centrar la caja entre los bordes izquierdo y derecho</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarBoton" xml:space="preserve">
+    <value>  Centro</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarDerAyuda" xml:space="preserve">
+    <value>Pegar la caja al borde derecho</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarDer" xml:space="preserve">
+    <value>  Derecha</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PosVAntes" xml:space="preserve">
+    <value>Posición vertical (arriba </value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PosVDespues" xml:space="preserve">
+    <value> abajo)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarArribaAyuda" xml:space="preserve">
+    <value>Pegar la caja al borde de arriba</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarArriba" xml:space="preserve">
+    <value>  Arriba</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarVAyuda" xml:space="preserve">
+    <value>Centrar la caja entre arriba y abajo</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarAbajoAyuda" xml:space="preserve">
+    <value>Pegar la caja al borde de abajo</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarAbajo" xml:space="preserve">
+    <value>  Abajo</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarTodo" xml:space="preserve">
+    <value>Centrar en toda la pantalla</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarTodoAyuda" xml:space="preserve">
+    <value>Centra la caja horizontal y verticalmente de una vez</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Exactos" xml:space="preserve">
+    <value>Posición y tamaño exactos (px sobre 1920×1080)</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.EjeX" xml:space="preserve">
+    <value>X</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.EjeY" xml:space="preserve">
+    <value>Y</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AplicarTodas" xml:space="preserve">
+    <value>Aplicar formato a todas</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.AplicarTodasAyuda" xml:space="preserve">
+    <value>Copia el formato (y la caja) de esta diapositiva al resto de la canción</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.Restablecer" xml:space="preserve">
+    <value>Restablecer diapositiva</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
+  <data name="DisenoCancion.Ventana.RestablecerAyuda" xml:space="preserve">
+    <value>Esta diapositiva vuelve a seguir el tema</value>
+    <comment>Diseñador de la canción.</comment>
+  </data>
 </root>

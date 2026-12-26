@@ -8560,4 +8560,199 @@ Clique: usar só esta · Ctrl+clique: adicioná-la como segunda versão</value>
   <data name="Temas.Editor.SinGuardar" xml:space="preserve">
     <value>●  Mudanças não salvas</value>
   </data>
+  <data name="DisenoCancion.Ventana.Titulo" xml:space="preserve">
+    <value>Design da música</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Diapositivas" xml:space="preserve">
+    <value>SLIDES</value>
+  </data>
+  <data name="DisenoCancion.Ventana.NuevaAyuda" xml:space="preserve">
+    <value>Adiciona um slide vazio depois do escolhido, pronto para escrever. Se ficar vazio, não é salvo.</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Nueva" xml:space="preserve">
+    <value> Novo slide</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Pista" xml:space="preserve">
+    <value>Clique em um quadro para escolhê-lo · clique duplo para escrever · Tab passa ao próximo · arraste a caixa para movê-la e os cantos para o tamanho · o painel direito formata.</value>
+  </data>
+  <data name="DisenoCancion.Ventana.LienzoAyuda" xml:space="preserve">
+    <value>Clique duplo para escrever · setas para ajuste fino</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Formato" xml:space="preserve">
+    <value>FORMATO — </value>
+  </data>
+  <data name="DisenoCancion.Ventana.QueEditaAyuda" xml:space="preserve">
+    <value>O que a caixa da tela edita: a letra da música ou um dos quadros adicionados</value>
+  </data>
+  <data name="DisenoCancion.Ventana.AgregarTextoAyuda" xml:space="preserve">
+    <value>Adiciona outro quadro a este slide: um título, uma referência, uma tradução</value>
+  </data>
+  <data name="DisenoCancion.Ventana.TraerAyuda" xml:space="preserve">
+    <value>Desenha o quadro escolhido acima dos outros, um nível</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Traer" xml:space="preserve">
+    <value> Trazer à frente</value>
+  </data>
+  <data name="DisenoCancion.Ventana.EnviarAyuda" xml:space="preserve">
+    <value>Desenha o quadro escolhido abaixo dos outros, um nível</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Enviar" xml:space="preserve">
+    <value> Enviar atrás</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Caja" xml:space="preserve">
+    <value>Caixa</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Tamano" xml:space="preserve">
+    <value>Tamanho da fonte (pontos)</value>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraNegrita" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraCursiva" xml:space="preserve">
+    <value>I</value>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraSubrayado" xml:space="preserve">
+    <value>U</value>
+  </data>
+  <data name="DisenoCancion.Ventana.LetraTachado" xml:space="preserve">
+    <value>S</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Mayusculas" xml:space="preserve">
+    <value>Uso de maiúsculas</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Ninguno" xml:space="preserve">
+    <value>Nenhum</value>
+  </data>
+  <data name="DisenoCancion.Ventana.TodasMayusculas" xml:space="preserve">
+    <value>Todas maiúsculas</value>
+  </data>
+  <data name="DisenoCancion.Ventana.CadaPalabra" xml:space="preserve">
+    <value>Maiúscula em cada palavra</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Inicial" xml:space="preserve">
+    <value>Maiúscula inicial</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Minusculas" xml:space="preserve">
+    <value>Todas minúsculas</value>
+  </data>
+  <data name="DisenoCancion.Ventana.ColorTexto" xml:space="preserve">
+    <value>Cor do texto</value>
+  </data>
+  <data name="DisenoCancion.Ventana.AlinH" xml:space="preserve">
+    <value>Alinhamento horizontal</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Izq" xml:space="preserve">
+    <value> Esq.</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Centro" xml:space="preserve">
+    <value> Centro</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Der" xml:space="preserve">
+    <value> Dir.</value>
+  </data>
+  <data name="DisenoCancion.Ventana.AlinV" xml:space="preserve">
+    <value>Alinhamento vertical</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Arriba" xml:space="preserve">
+    <value> Cima</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Abajo" xml:space="preserve">
+    <value> Baixo</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Interlineado" xml:space="preserve">
+    <value>Entrelinha (1,00 = normal)</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Contorno" xml:space="preserve">
+    <value>Contorno da letra</value>
+  </data>
+  <data name="DisenoCancion.Ventana.ContornoAyuda" xml:space="preserve">
+    <value>Uma borda em volta de cada letra: serve quando a letra branca cai sobre um fundo branco</value>
+  </data>
+  <data name="DisenoCancion.Ventana.ColorContorno" xml:space="preserve">
+    <value>Escolher a cor do contorno</value>
+  </data>
+  <data name="DisenoCancion.Ventana.UnaLinea" xml:space="preserve">
+    <value>Ajustar a uma linha</value>
+  </data>
+  <data name="DisenoCancion.Ventana.UnaLineaAyuda" xml:space="preserve">
+    <value>Diminui o texto até cada linha caber em uma só linha</value>
+  </data>
+  <data name="DisenoCancion.Ventana.TamanoCaja" xml:space="preserve">
+    <value>Tamanho da caixa (% da tela)</value>
+  </data>
+  <data name="DisenoCancion.Ventana.AlInstante" xml:space="preserve">
+    <value>%  · aplica na hora</value>
+  </data>
+  <data name="DisenoCancion.Ventana.PosHAntes" xml:space="preserve">
+    <value>Posição horizontal (esquerda </value>
+  </data>
+  <data name="DisenoCancion.Ventana.PosHDespues" xml:space="preserve">
+    <value> direita)</value>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarIzqAyuda" xml:space="preserve">
+    <value>Encostar a caixa na borda esquerda</value>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarIzq" xml:space="preserve">
+    <value>  Esquerda</value>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarHAyuda" xml:space="preserve">
+    <value>Centrar a caixa entre as bordas esquerda e direita</value>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarBoton" xml:space="preserve">
+    <value>  Centro</value>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarDerAyuda" xml:space="preserve">
+    <value>Encostar a caixa na borda direita</value>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarDer" xml:space="preserve">
+    <value>  Direita</value>
+  </data>
+  <data name="DisenoCancion.Ventana.PosVAntes" xml:space="preserve">
+    <value>Posição vertical (cima </value>
+  </data>
+  <data name="DisenoCancion.Ventana.PosVDespues" xml:space="preserve">
+    <value> baixo)</value>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarArribaAyuda" xml:space="preserve">
+    <value>Encostar a caixa na borda de cima</value>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarArriba" xml:space="preserve">
+    <value>  Cima</value>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarVAyuda" xml:space="preserve">
+    <value>Centrar a caixa entre em cima e embaixo</value>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarAbajoAyuda" xml:space="preserve">
+    <value>Encostar a caixa na borda de baixo</value>
+  </data>
+  <data name="DisenoCancion.Ventana.PegarAbajo" xml:space="preserve">
+    <value>  Baixo</value>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarTodo" xml:space="preserve">
+    <value>Centrar na tela inteira</value>
+  </data>
+  <data name="DisenoCancion.Ventana.CentrarTodoAyuda" xml:space="preserve">
+    <value>Centra a caixa na horizontal e na vertical de uma vez</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Exactos" xml:space="preserve">
+    <value>Posição e tamanho exatos (px em 1920×1080)</value>
+  </data>
+  <data name="DisenoCancion.Ventana.EjeX" xml:space="preserve">
+    <value>X</value>
+  </data>
+  <data name="DisenoCancion.Ventana.EjeY" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="DisenoCancion.Ventana.AplicarTodas" xml:space="preserve">
+    <value>Aplicar formato a todos</value>
+  </data>
+  <data name="DisenoCancion.Ventana.AplicarTodasAyuda" xml:space="preserve">
+    <value>Copia o formato (e a caixa) deste slide para o resto da música</value>
+  </data>
+  <data name="DisenoCancion.Ventana.Restablecer" xml:space="preserve">
+    <value>Redefinir slide</value>
+  </data>
+  <data name="DisenoCancion.Ventana.RestablecerAyuda" xml:space="preserve">
+    <value>Este slide volta a seguir o tema</value>
+  </data>
 </root>
