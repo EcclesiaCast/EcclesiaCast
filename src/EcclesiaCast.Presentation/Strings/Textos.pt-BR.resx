@@ -6294,4 +6294,273 @@ O PIN do celular não muda.</value>
   <data name="Medios.Copia.Avance" xml:space="preserve">
     <value>Preparando a cópia… {0:0} %</value>
   </data>
+  <data name="Logos.Relleno.Color" xml:space="preserve">
+    <value>A cor de fundo</value>
+  </data>
+  <data name="Logos.Relleno.Imagen" xml:space="preserve">
+    <value>A própria imagem, desfocada</value>
+  </data>
+  <data name="Logos.Relleno.Video" xml:space="preserve">
+    <value>Uma imagem fixa do vídeo, desfocada</value>
+  </data>
+  <data name="Logos.Archivo.Video" xml:space="preserve">
+    <value>Vídeo do logo</value>
+  </data>
+  <data name="Logos.Archivo.Imagen" xml:space="preserve">
+    <value>Imagem do logo</value>
+  </data>
+  <data name="Logos.Eliminar.Pregunta" xml:space="preserve">
+    <value>Excluir o logo "{0}"?</value>
+  </data>
+  <data name="Medios.Inspector.SoloColor" xml:space="preserve">
+    <value>(só a cor)</value>
+  </data>
+  <data name="Medios.Inspector.MismaImagen" xml:space="preserve">
+    <value>(a própria imagem, desfocada)</value>
+  </data>
+  <data name="Medios.Inspector.MismoVideo" xml:space="preserve">
+    <value>(o próprio vídeo, desfocado)</value>
+  </data>
+  <data name="Medios.Inspector.Video" xml:space="preserve">
+    <value>Vídeo</value>
+  </data>
+  <data name="Medios.Inspector.YouTube" xml:space="preserve">
+    <value>YouTube · {0}</value>
+  </data>
+  <data name="Medios.Inspector.SinFecha" xml:space="preserve">
+    <value>Sem data: não vence. Com a data de um evento, passa sozinha para «Eventos passados» uns dias depois.</value>
+  </data>
+  <data name="Medios.Inspector.FechaPasada" xml:space="preserve">
+    <value>Essa data já passou: ao salvar, move-se para «{0}».</value>
+  </data>
+  <data name="Medios.Inspector.PasaA" xml:space="preserve">
+    <value>Vai para «{0}» em {1}.</value>
+  </data>
+  <data name="Medios.Menu.AbrirPresentacion" xml:space="preserve">
+    <value>📑 Abrir como apresentação</value>
+  </data>
+  <data name="Medios.Menu.UsarPresentacion" xml:space="preserve">
+    <value>📑 Usar como apresentação e abrir</value>
+  </data>
+  <data name="Medios.Menu.PlaylistPresentacion" xml:space="preserve">
+    <value>Adicionar à playlist como apresentação</value>
+  </data>
+  <data name="Medios.Menu.CambiarNombre" xml:space="preserve">
+    <value>Renomear…</value>
+  </data>
+  <data name="Medios.Menu.Configurar" xml:space="preserve">
+    <value>Configurar…</value>
+  </data>
+  <data name="Medios.Menu.QuitarSilencio" xml:space="preserve">
+    <value>🔊 Tirar o silêncio</value>
+  </data>
+  <data name="Medios.Menu.Silenciar" xml:space="preserve">
+    <value>🔇 Silenciar a aba</value>
+  </data>
+  <data name="Medios.Menu.EliminarPestana" xml:space="preserve">
+    <value>Excluir…</value>
+  </data>
+  <data name="Medios.Menu.AgregarPlaylist" xml:space="preserve">
+    <value>Adicionar à playlist</value>
+  </data>
+  <data name="Medios.Menu.UsarComoLogo" xml:space="preserve">
+    <value>Usar como logo</value>
+  </data>
+  <data name="Medios.Menu.UsarComoLogoAyuda" xml:space="preserve">
+    <value>Adiciona à lista de logos para mostrá-lo com F3. Não muda o logo que está na tela.</value>
+  </data>
+  <data name="Medios.Menu.FondoDeCancion" xml:space="preserve">
+    <value>Usar como fundo de «{0}»</value>
+  </data>
+  <data name="Medios.Menu.FondoDeCancionAyuda" xml:space="preserve">
+    <value>Sempre que você projetar essa música, este fundo entra sozinho (vence o «aleatório por música»).</value>
+  </data>
+  <data name="Medios.Menu.FondoBiblia" xml:space="preserve">
+    <value>Usar como fundo da Bíblia</value>
+  </data>
+  <data name="Medios.Menu.FondoBibliaReemplaza" xml:space="preserve">
+    <value>Substitui «{0}». Entra sozinho sempre que você projetar um versículo depois de outra coisa.</value>
+  </data>
+  <data name="Medios.Menu.FondoBibliaAyuda" xml:space="preserve">
+    <value>Entra sozinho sempre que você projetar um versículo depois de outra coisa.</value>
+  </data>
+  <data name="Medios.Menu.QuitarFondoBiblia" xml:space="preserve">
+    <value>Remover o fundo da Bíblia («{0}»)</value>
+  </data>
+  <data name="Medios.Menu.MoverAPestana" xml:space="preserve">
+    <value>Mover para a aba…</value>
+  </data>
+  <data name="Medios.Menu.DescargarLocal" xml:space="preserve">
+    <value>Baixar para uso local</value>
+  </data>
+  <data name="Medios.Menu.DescargarAyuda" xml:space="preserve">
+    <value>Salva o vídeo no computador para não depender da internet durante o culto</value>
+  </data>
+  <data name="Medios.Menu.Propiedades" xml:space="preserve">
+    <value>Propriedades (Inspetor)…</value>
+  </data>
+  <data name="Medios.Menu.CopiaLiviana" xml:space="preserve">
+    <value>Fazer uma cópia leve…</value>
+  </data>
+  <data name="Medios.Menu.CopiaLivianaAyuda" xml:space="preserve">
+    <value>Para um vídeo 4K ou de 50 quadros ou mais que engasga: faz-se uma cópia mais leve para projetar. O original fica onde está e a biblioteca guarda os dois.</value>
+  </data>
+  <data name="Medios.Menu.Reimportar" xml:space="preserve">
+    <value>Importar de novo em alta qualidade…</value>
+  </data>
+  <data name="Medios.Menu.ReimportarAyuda" xml:space="preserve">
+    <value>Desenha de novo todas as páginas deste documento com o dobro do tamanho, para não pixelarem com zoom.</value>
+  </data>
+  <data name="Medios.Menu.AbrirUbicacion" xml:space="preserve">
+    <value>Abrir o local do arquivo</value>
+  </data>
+  <data name="Musica.Menu.ReproducirAhora" xml:space="preserve">
+    <value>Tocar agora</value>
+  </data>
+  <data name="Musica.Menu.Bucle" xml:space="preserve">
+    <value>Repetir só este</value>
+  </data>
+  <data name="Musica.Menu.GuardarSinInternet" xml:space="preserve">
+    <value>Salvar para usar sem internet</value>
+  </data>
+  <data name="Musica.Menu.GuardarAyuda" xml:space="preserve">
+    <value>Baixa o áudio para o computador: fica no mesmo lugar da lista e funciona sem internet.</value>
+  </data>
+  <data name="Musica.Menu.CopiarLink" xml:space="preserve">
+    <value>Copiar o link do YouTube</value>
+  </data>
+  <data name="Musica.Menu.MostrarCarpeta" xml:space="preserve">
+    <value>Mostrar na pasta</value>
+  </data>
+  <data name="Musica.Menu.EliminarLista" xml:space="preserve">
+    <value>Excluir da lista</value>
+  </data>
+  <data name="Medios.Menu.SinPestanas" xml:space="preserve">
+    <value>(não há outras abas)</value>
+  </data>
+  <data name="Medios.Regla.Titulo" xml:space="preserve">
+    <value>Configurar «{0}»</value>
+  </data>
+  <data name="Medios.Regla.Encabezado" xml:space="preserve">
+    <value>Como as mídias da aba «{0}» são usadas?</value>
+  </data>
+  <data name="Placas.Disenador.BorrarPregunta" xml:space="preserve">
+    <value>Apagar o estilo «{0}»? As tarjas que o usam passam para «{1}».</value>
+  </data>
+  <data name="Placas.Disenador.BorrarTitulo" xml:space="preserve">
+    <value>Apagar estilo</value>
+  </data>
+  <data name="Placas.Disenador.EstanTodos" xml:space="preserve">
+    <value>Todos os estilos prontos já estão aqui.</value>
+  </data>
+  <data name="Placas.Disenador.EstilosTitulo" xml:space="preserve">
+    <value>Estilos de tarja</value>
+  </data>
+  <data name="Placas.Menu.TusLogos" xml:space="preserve">
+    <value>Seus logos</value>
+  </data>
+  <data name="Placas.Menu.OtraImagen" xml:space="preserve">
+    <value>Outra imagem ou vídeo do computador…</value>
+  </data>
+  <data name="Medios.Pixabay.De" xml:space="preserve">
+    <value>de {0}</value>
+  </data>
+  <data name="Medios.Pixabay.AyudaVideo" xml:space="preserve">
+    <value>Vídeo de {0}×{1}, {2}. Clique para escolher.</value>
+  </data>
+  <data name="Medios.Pixabay.AyudaFoto" xml:space="preserve">
+    <value>Foto de {0}×{1}. Clique para escolher.</value>
+  </data>
+  <data name="Medios.Pixabay.BajarElegidos" xml:space="preserve">
+    <value>Baixar os escolhidos</value>
+  </data>
+  <data name="Medios.Pixabay.BajarUno" xml:space="preserve">
+    <value>Baixar 1</value>
+  </data>
+  <data name="Medios.Pixabay.BajarVarios" xml:space="preserve">
+    <value>Baixar {0}</value>
+  </data>
+  <data name="Medios.Pixabay.SinTexto" xml:space="preserve">
+    <value>Digite qual fundo você procura.</value>
+  </data>
+  <data name="Medios.Pixabay.Buscando" xml:space="preserve">
+    <value>Procurando…</value>
+  </data>
+  <data name="Medios.Pixabay.BajandoSimple" xml:space="preserve">
+    <value>Baixando…</value>
+  </data>
+  <data name="Medios.Pixabay.YaTenias" xml:space="preserve">
+    <value>Você já tinha todos.</value>
+  </data>
+  <data name="Medios.Pixabay.Listo" xml:space="preserve">
+    <value>Pronto: {0} na aba «{1}».</value>
+  </data>
+  <data name="Medios.Pixabay.ConFallos" xml:space="preserve">
+    <value>{0} foram adicionados; {1} não puderam ser baixados.</value>
+  </data>
+  <data name="Medios.Pixabay.SinFotos" xml:space="preserve">
+    <value>Não encontrei fotos com «{0}». Tente outra palavra.</value>
+  </data>
+  <data name="Medios.Pixabay.SinVideos" xml:space="preserve">
+    <value>Não encontrei vídeos com «{0}». Tente outra palavra.</value>
+  </data>
+  <data name="Remoto.Ventana.PermisoWindows" xml:space="preserve">
+    <value>Na primeira vez, o Windows pode perguntar se você permite que o EcclesiaCast use a rede: aceite para redes privadas.</value>
+  </data>
+  <data name="Remoto.Ventana.PermisoMac" xml:space="preserve">
+    <value>Na primeira vez, o Mac pode perguntar se você permite que o EcclesiaCast receba conexões: clique em «Permitir».</value>
+  </data>
+  <data name="Remoto.Ventana.PinNuevo" xml:space="preserve">
+    <value>Um PIN novo é gerado. Os celulares que já estavam conectados vão pedir o PIN novo.
+
+Os endereços do OBS e do vMix não mudam: eles têm o próprio PIN.</value>
+  </data>
+  <data name="Remoto.Ventana.CambiarPin" xml:space="preserve">
+    <value>Mudar o PIN</value>
+  </data>
+  <data name="Remoto.Ventana.CambiarPinCelular" xml:space="preserve">
+    <value>Mudar o PIN do celular</value>
+  </data>
+  <data name="Remoto.Ventana.NotaNombre" xml:space="preserve">
+    <value>Se o celular deixar de encontrar o computador (o roteador mudou o endereço dele), escaneie este código de novo. Você também pode tentar com o nome do computador: {0} (costuma funcionar no iPhone e em Android recentes).</value>
+  </data>
+  <data name="Ajustes.Actualizaciones.Contador" xml:space="preserve">
+    <value>Contador de uso</value>
+  </data>
+  <data name="Diapositivas.Tip.Proyectar" xml:space="preserve">
+    <value>Clique: projetar</value>
+  </data>
+  <data name="Diapositivas.Tip.Pagina" xml:space="preserve">
+    <value>Clique: projetar esta página · Clique direito: Propriedades</value>
+  </data>
+  <data name="Diapositivas.Tip.Versiculo" xml:space="preserve">
+    <value>Clique: projetar · Clique direito: adicionar à playlist</value>
+  </data>
+  <data name="Diapositivas.Tip.Cancion" xml:space="preserve">
+    <value>Clique: projetar · Arrastar (com a ordem destravada 🔓): mudar de lugar · Clique direito: mais opções</value>
+  </data>
+  <data name="Diapositivas.Menu.Propiedades" xml:space="preserve">
+    <value>Propriedades…</value>
+  </data>
+  <data name="Diapositivas.Menu.AgregarVersiculo" xml:space="preserve">
+    <value>Adicionar {0}:{1} à playlist</value>
+  </data>
+  <data name="Diapositivas.Menu.AgregarPasaje" xml:space="preserve">
+    <value>Adicionar {0}:{1}-{2} à playlist</value>
+  </data>
+  <data name="Diapositivas.Menu.EditarDiseno" xml:space="preserve">
+    <value>Editar música (design)</value>
+  </data>
+  <data name="Diapositivas.Menu.EdicionRapida" xml:space="preserve">
+    <value>Edição rápida (só texto)</value>
+  </data>
+  <data name="Diapositivas.Menu.TextoPlano" xml:space="preserve">
+    <value>Editar como texto simples (música)</value>
+  </data>
+  <data name="Diapositivas.Menu.Tema" xml:space="preserve">
+    <value>Tema desta música…</value>
+  </data>
+  <data name="Diapositivas.Menu.NuevaDespues" xml:space="preserve">
+    <value>Novo slide depois deste…</value>
+  </data>
 </root>

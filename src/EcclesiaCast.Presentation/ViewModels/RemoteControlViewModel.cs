@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Remote;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 using QRCoder;
 using Serilog;
 
@@ -27,11 +28,11 @@ public sealed partial class RemoteControlViewModel : ObservableObject
         QrPng = QrCode(access.Address);
     }
 
-    public const string WindowsNetworkNote =
-        "La primera vez, Windows puede preguntar si permitís que EcclesiaCast use la red: aceptá para redes privadas.";
+    public static string WindowsNetworkNote =>
+        Textos.Remoto_Ventana_PermisoWindows;
 
-    public const string MacNetworkNote =
-        "La primera vez, la Mac puede preguntar si permitís que EcclesiaCast reciba conexiones: tocá «Permitir».";
+    public static string MacNetworkNote =>
+        Textos.Remoto_Ventana_PermisoMac;
 
     /// <summary>What the phone types in its browser.</summary>
     public string Address => _access.Address;
@@ -48,9 +49,7 @@ public sealed partial class RemoteControlViewModel : ObservableObject
     /// the address, which carries the computer's own name.
     /// </summary>
     public string NameNote =>
-        "Si el celular deja de encontrar la computadora (el router le cambió la dirección), volvé a escanear este código. " +
-        KeyNames.Text(_system, "También podés probar con el nombre de la PC: ") + _access.NameAddress +
-        " (suele funcionar en iPhone y en Android recientes).";
+        string.Format(KeyNames.Text(_system, Textos.Remoto_Ventana_NotaNombre), _access.NameAddress);
 
     /// <summary>What the system may ask the first time, said as each system says it.</summary>
     public string NetworkNote { get; }
@@ -65,10 +64,9 @@ public sealed partial class RemoteControlViewModel : ObservableObject
     public bool ChangePin()
     {
         var confirmed = Notice.Confirm(
-            "Se genera un PIN nuevo. Los celulares que ya estaban conectados van a pedir el PIN nuevo.\n\n" +
-            "Las direcciones de OBS y vMix no se tocan: tienen su propio PIN.",
-            yes: "Cambiar el PIN",
-            title: "Cambiar el PIN del celular");
+            Textos.Remoto_Ventana_PinNuevo,
+            yes: Textos.Remoto_Ventana_CambiarPin,
+            title: Textos.Remoto_Ventana_CambiarPinCelular);
         if (!confirmed)
             return false;
 

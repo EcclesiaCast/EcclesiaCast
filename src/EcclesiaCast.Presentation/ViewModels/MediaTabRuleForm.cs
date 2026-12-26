@@ -1,5 +1,6 @@
 using System.Globalization;
 using EcclesiaCast.Core.Media;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -18,9 +19,9 @@ public sealed record MediaTabRuleForm(
     /// <summary>The lengths offered for the animation between media, in milliseconds.</summary>
     public static readonly IReadOnlyList<int> TransitionLengths = [300, 500, 800, 1000, 1500, 2000, 3000];
 
-    public static string Title(string tab) => $"Configurar «{tab}»";
+    public static string Title(string tab) => string.Format(Textos.Medios_Regla_Titulo, tab);
 
-    public static string Heading(string tab) => $"¿Cómo se usan los medios de la pestaña «{tab}»?";
+    public static string Heading(string tab) => string.Format(Textos.Medios_Regla_Encabezado, tab);
 
     /// <summary>Whether its media go out on OBS / vMix (the 📡 of the tab).</summary>
     public bool Stream { get; init; }

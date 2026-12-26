@@ -25,20 +25,20 @@ public static class MediaMenus
         var marked = vm.IsPresentationTab(tab);
         var rows = new List<MenuRow>
         {
-            Row(marked ? "📑 Abrir como presentación" : "📑 Usar como presentación y abrirla", vm.OpenPresentationTabCommand),
+            Row(marked ? Textos.Medios_Menu_AbrirPresentacion : Textos.Medios_Menu_UsarPresentacion, vm.OpenPresentationTabCommand),
         };
         if (marked)
-            rows.Add(Row("Agregar a la playlist como presentación", vm.AddPresentationToPlaylistCommand));
+            rows.Add(Row(Textos.Medios_Menu_PlaylistPresentacion, vm.AddPresentationToPlaylistCommand));
 
         rows.Add(MenuRow.Separator);
-        rows.Add(Row("Cambiar nombre…", vm.RenameMediaTabCommand));
-        rows.Add(Row("Configurar…", vm.ConfigureMediaTabCommand));
-        rows.Add(Row(vm.IsMediaTabMuted(tab) ? "🔊 Quitar el silencio" : "🔇 Silenciar la pestaña", vm.ToggleMediaTabMuteCommand));
+        rows.Add(Row(Textos.Medios_Menu_CambiarNombre, vm.RenameMediaTabCommand));
+        rows.Add(Row(Textos.Medios_Menu_Configurar, vm.ConfigureMediaTabCommand));
+        rows.Add(Row(vm.IsMediaTabMuted(tab) ? Textos.Medios_Menu_QuitarSilencio : Textos.Medios_Menu_Silenciar, vm.ToggleMediaTabMuteCommand));
         rows.Add(Row(
             vm.IsStreamMediaTab(tab) ? Textos.Medios_Pestana_NoSacarEnTransmision : Textos.Medios_Pestana_SacarEnTransmision,
             vm.ToggleMediaTabStreamCommand));
         rows.Add(MenuRow.Separator);
-        rows.Add(Row("Eliminar…", vm.DeleteMediaTabCommand));
+        rows.Add(Row(Textos.Medios_Menu_EliminarPestana, vm.DeleteMediaTabCommand));
         return rows;
     }
 
@@ -61,7 +61,7 @@ public static class MediaMenus
         var isWeb = media.IsWeb || media.IsWindow;
         var isPicture = media.Type is MediaType.Image or MediaType.Video or MediaType.YouTube;
 
-        var rows = new List<MenuRow> { Row("Agregar a la playlist" + suffix, vm.AddMediaToPlaylistCommand) };
+        var rows = new List<MenuRow> { Row(Textos.Medios_Menu_AgregarPlaylist + suffix, vm.AddMediaToPlaylistCommand) };
 
         // A page drawn from a PDF or presentation, or the video made from a
         // GIF, is deleted with its media, and the logo would be left pointing
@@ -69,14 +69,14 @@ public static class MediaMenus
         if (one && media.Type is MediaType.Image or MediaType.Video
             && !DocumentImporter.IsRenderedPage(media.Path) && !GifImporter.IsConverted(media.Path))
         {
-            rows.Add(Row("Usar como logo", vm.UseMediaAsLogoCommand,
-                vm.Keys("Lo suma a la lista de logos para mostrarlo con F3. No cambia el logo que está en pantalla.")));
+            rows.Add(Row(Textos.Medios_Menu_UsarComoLogo, vm.UseMediaAsLogoCommand,
+                vm.Keys(Textos.Medios_Menu_UsarComoLogoAyuda)));
         }
 
         if (!vm.IsBibleTabActive && one && vm.SongForBackground is { } song && isPicture)
         {
-            rows.Add(Row($"Usar como fondo de «{song.Title}»", vm.UseMediaAsSongBackgroundCommand,
-                "Cada vez que proyectes esa canción, este fondo se pone solo (le gana al «al azar por canción»).",
+            rows.Add(Row(string.Format(Textos.Medios_Menu_FondoDeCancion, song.Title), vm.UseMediaAsSongBackgroundCommand,
+                Textos.Medios_Menu_FondoDeCancionAyuda,
                 isName: true));
         }
 
@@ -84,57 +84,57 @@ public static class MediaMenus
         // one that already is: there «Quitar» takes its place.
         if (vm.IsBibleTabActive && one && isPicture && vm.BibleBackgroundMedia?.Id != media.Id)
         {
-            rows.Add(Row("Usar como fondo de la Biblia", vm.UseMediaAsBibleBackgroundCommand,
+            rows.Add(Row(Textos.Medios_Menu_FondoBiblia, vm.UseMediaAsBibleBackgroundCommand,
                 vm.BibleBackgroundMedia is { } previous
-                    ? $"Reemplaza a «{previous.Name}». Se pone solo cada vez que proyectes un versículo después de otra cosa."
-                    : "Se pone solo cada vez que proyectes un versículo después de otra cosa."));
+                    ? string.Format(Textos.Medios_Menu_FondoBibliaReemplaza, previous.Name)
+                    : Textos.Medios_Menu_FondoBibliaAyuda));
         }
 
         if (vm.IsBibleTabActive && vm.BibleBackgroundMedia is { } bible)
         {
-            rows.Add(new MenuRow(MenuRowKind.Item, $"Quitar el fondo de la Biblia («{bible.Name}»)",
+            rows.Add(new MenuRow(MenuRowKind.Item, string.Format(Textos.Medios_Menu_QuitarFondoBiblia, bible.Name),
                 Command: vm.RemoveBibleBackgroundCommand, IsName: true));
         }
 
-        rows.Add(new MenuRow(MenuRowKind.Item, "Mover a la pestaña…" + suffix, Rows: MoveTo(vm, media)));
+        rows.Add(new MenuRow(MenuRowKind.Item, Textos.Medios_Menu_MoverAPestana + suffix, Rows: MoveTo(vm, media)));
 
         // A saved web page has no Propiedades: its name is changed from here.
         if (isWeb && one)
-            rows.Add(Row("Cambiar nombre…", vm.RenameMediaCommand));
+            rows.Add(Row(Textos.Medios_Menu_CambiarNombre, vm.RenameMediaCommand));
 
         // Without yt-dlp (the Mac, until batch 24b) there is nothing to download with.
         if (media.IsYouTube && vm.HasYouTubeTools)
         {
             rows.Add(MenuRow.Separator);
-            rows.Add(Row("Descargar para uso local", vm.DownloadYouTubeCommand,
-                "Guarda el video en la computadora para no depender de internet durante la reunión"));
+            rows.Add(Row(Textos.Medios_Menu_DescargarLocal, vm.DownloadYouTubeCommand,
+                Textos.Medios_Menu_DescargarAyuda));
         }
 
         if (!isWeb)
         {
             rows.Add(MenuRow.Separator);
-            rows.Add(Row("Propiedades (Inspector)…", vm.InspectMediaCommand));
+            rows.Add(Row(Textos.Medios_Menu_Propiedades, vm.InspectMediaCommand));
         }
 
         // Only a video file (a YouTube one has nothing to lighten).
         if (media.Type == MediaType.Video)
         {
-            rows.Add(Row("Hacer una copia liviana…", vm.MakeLightCopyOfCommand,
-                "Para un video de 4K o de 50 cuadros o más que anda a los saltos: se hace una copia más liviana para proyectar. El original queda donde está y la biblioteca guarda los dos."));
+            rows.Add(Row(Textos.Medios_Menu_CopiaLiviana, vm.MakeLightCopyOfCommand,
+                Textos.Medios_Menu_CopiaLivianaAyuda));
         }
 
         // Only a page the program drew from a PDF or a presentation.
         if (!isWeb && DocumentImporter.IsRenderedPage(media.Path))
         {
-            rows.Add(Row("Volver a importar en alta calidad…", vm.ReimportDocumentPageCommand,
-                "Dibuja de nuevo todas las páginas de este documento al doble de tamaño, para que no se pixelen con zoom."));
+            rows.Add(Row(Textos.Medios_Menu_Reimportar, vm.ReimportDocumentPageCommand,
+                Textos.Medios_Menu_ReimportarAyuda));
         }
 
         if (!isWeb)
-            rows.Add(Row("Abrir ubicación del archivo", vm.OpenMediaLocationCommand));
+            rows.Add(Row(Textos.Medios_Menu_AbrirUbicacion, vm.OpenMediaLocationCommand));
 
         rows.Add(MenuRow.Separator);
-        rows.Add(Row("Quitar de la biblioteca" + suffix, vm.DeleteMediaCommand));
+        rows.Add(Row(Textos.Medios_Quitar_Titulo + suffix, vm.DeleteMediaCommand));
         return rows;
     }
 
@@ -150,30 +150,30 @@ public static class MediaMenus
 
         var rows = new List<MenuRow>
         {
-            Row("Reproducir ahora", vm.PlayAudioCommand),
-            Row("Reproducir en bucle sólo este", vm.PlayAudioLoopingCommand),
+            Row(Textos.Musica_Menu_ReproducirAhora, vm.PlayAudioCommand),
+            Row(Textos.Musica_Menu_Bucle, vm.PlayAudioLoopingCommand),
         };
         if (track.IsYouTube)
         {
             rows.Add(MenuRow.Separator);
             if (vm.HasYouTubeTools)
             {
-                rows.Add(Row("Guardar para usar sin internet", vm.SaveAudioItemCommand,
-                    "Baja el audio a la computadora: queda en su mismo lugar de la lista y funciona sin internet."));
+                rows.Add(Row(Textos.Musica_Menu_GuardarSinInternet, vm.SaveAudioItemCommand,
+                    Textos.Musica_Menu_GuardarAyuda));
             }
 
-            rows.Add(Row("Copiar el link de YouTube", vm.CopyAudioLinkCommand));
+            rows.Add(Row(Textos.Musica_Menu_CopiarLink, vm.CopyAudioLinkCommand));
         }
         else
         {
-            rows.Add(Row("Mostrar en la carpeta", vm.ShowAudioInFolderCommand));
+            rows.Add(Row(Textos.Musica_Menu_MostrarCarpeta, vm.ShowAudioInFolderCommand));
         }
 
         rows.Add(MenuRow.Separator);
-        rows.Add(Row("Subir", vm.MoveAudioItemUpCommand));
-        rows.Add(Row("Bajar", vm.MoveAudioItemDownCommand));
+        rows.Add(Row(Textos.Placas_Menu_Subir, vm.MoveAudioItemUpCommand));
+        rows.Add(Row(Textos.Placas_Menu_Bajar, vm.MoveAudioItemDownCommand));
         rows.Add(MenuRow.Separator);
-        rows.Add(Row("Eliminar de la lista", vm.RemoveAudioItemCommand));
+        rows.Add(Row(Textos.Musica_Menu_EliminarLista, vm.RemoveAudioItemCommand));
         return rows;
     }
 
@@ -190,7 +190,7 @@ public static class MediaMenus
             .ToList();
 
         if (rows.Count == 0)
-            rows.Add(new MenuRow(MenuRowKind.Item, "(no hay otras pestañas)", IsEnabled: false));
+            rows.Add(new MenuRow(MenuRowKind.Item, Textos.Medios_Menu_SinPestanas, IsEnabled: false));
         return rows;
     }
 }

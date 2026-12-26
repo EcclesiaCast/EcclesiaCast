@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Bible;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -128,7 +129,7 @@ public sealed partial class SlideItemViewModel(
         {
             var wait = Textos.Tarjeta_Antes;
             if (IsSongExtra)
-                return (PreviewFirst ? wait : "Clic: proyectar") + Textos.Tarjeta_LaAgregaElPrograma;
+                return (PreviewFirst ? wait : Textos.Diapositivas_Tip_Proyectar) + Textos.Tarjeta_LaAgregaElPrograma;
 
             if (PreviewFirst && JumpTarget == null)
             {
@@ -142,16 +143,16 @@ public sealed partial class SlideItemViewModel(
             }
 
             if (Page != null)
-                return "Clic: proyectar esta página · Clic derecho: Propiedades";
+                return Textos.Diapositivas_Tip_Pagina;
             if (JumpTarget != null)
                 return JumpToEnd
                     ? Textos.Tarjeta_CapituloAnterior
                     : Textos.Tarjeta_CapituloSiguiente;
             if (Verses != null)
-                return "Clic: proyectar · Clic derecho: agregar a la playlist";
+                return Textos.Diapositivas_Tip_Versiculo;
             if (SectionId != 0)
-                return "Clic: proyectar · Arrastrar (con el orden destrabado 🔓): cambiarla de lugar · Clic derecho: más opciones";
-            return "Clic: proyectar";
+                return Textos.Diapositivas_Tip_Cancion;
+            return Textos.Diapositivas_Tip_Proyectar;
         }
     }
 

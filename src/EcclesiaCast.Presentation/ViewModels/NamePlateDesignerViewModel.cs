@@ -142,8 +142,8 @@ public sealed class NamePlateDesignerViewModel
         if (Index < 0 || _styles.Count <= 1)
             return false;
 
-        if (!Notice.Confirm($"¿Borrar el estilo «{Selected.Name}»? Las placas que lo usan pasan a «{_styles.First(s => s != Selected).Name}».",
-                "Borrar", title: "Borrar estilo", destructive: true))
+        if (!Notice.Confirm(string.Format(Textos.Placas_Disenador_BorrarPregunta, Selected.Name, _styles.First(s => s != Selected).Name),
+                Textos.Galeria_Borrar, title: Textos.Placas_Disenador_BorrarTitulo, destructive: true))
             return false;
 
         _styles.RemoveAt(Index);
@@ -162,7 +162,7 @@ public sealed class NamePlateDesignerViewModel
             .ToList();
         if (missing.Count == 0)
         {
-            Notice.Show("Ya están todos los estilos listos.", "Estilos de placa");
+            Notice.Show(Textos.Placas_Disenador_EstanTodos, Textos.Placas_Disenador_EstilosTitulo);
             return false;
         }
 

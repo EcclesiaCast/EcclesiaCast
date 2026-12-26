@@ -7688,4 +7688,362 @@ El PIN del celular no cambia.</value>
     <value>Preparando la copia… {0:0} %</value>
     <comment>Ventana de la copia liviana de un video. {0}: Math.Round(fraction * 100).</comment>
   </data>
+  <data name="Logos.Relleno.Color" xml:space="preserve">
+    <value>El color de fondo</value>
+    <comment>Administrador de logos.</comment>
+  </data>
+  <data name="Logos.Relleno.Imagen" xml:space="preserve">
+    <value>La misma imagen, desenfocada</value>
+    <comment>Administrador de logos.</comment>
+  </data>
+  <data name="Logos.Relleno.Video" xml:space="preserve">
+    <value>Una imagen fija del video, desenfocada</value>
+    <comment>Administrador de logos.</comment>
+  </data>
+  <data name="Logos.Archivo.Video" xml:space="preserve">
+    <value>Video del logo</value>
+    <comment>Administrador de logos. Título del selector de archivos.</comment>
+  </data>
+  <data name="Logos.Archivo.Imagen" xml:space="preserve">
+    <value>Imagen del logo</value>
+    <comment>Administrador de logos. Título del selector de archivos.</comment>
+  </data>
+  <data name="Logos.Eliminar.Pregunta" xml:space="preserve">
+    <value>¿Eliminar el logo "{0}"?</value>
+    <comment>Administrador de logos. {0}: logo.Name.</comment>
+  </data>
+  <data name="Medios.Inspector.SoloColor" xml:space="preserve">
+    <value>(sólo el color)</value>
+    <comment>Propiedades (Inspector) de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.MismaImagen" xml:space="preserve">
+    <value>(la misma imagen, desenfocada)</value>
+    <comment>Propiedades (Inspector) de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.MismoVideo" xml:space="preserve">
+    <value>(el mismo video, desenfocado)</value>
+    <comment>Propiedades (Inspector) de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.Video" xml:space="preserve">
+    <value>Video</value>
+    <comment>Propiedades (Inspector) de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.YouTube" xml:space="preserve">
+    <value>YouTube · {0}</value>
+    <comment>Propiedades (Inspector) de un medio. {0}: Item.YouTubeId.</comment>
+  </data>
+  <data name="Medios.Inspector.SinFecha" xml:space="preserve">
+    <value>Sin fecha: no vence. Con la fecha de un evento, pasa sola a «Eventos pasados» unos días después.</value>
+    <comment>Propiedades (Inspector) de un medio.</comment>
+  </data>
+  <data name="Medios.Inspector.FechaPasada" xml:space="preserve">
+    <value>Esa fecha ya pasó: al guardar se mueve a «{0}».</value>
+    <comment>Propiedades (Inspector) de un medio. {0}: MediaExpiry.ArchiveTab.</comment>
+  </data>
+  <data name="Medios.Inspector.PasaA" xml:space="preserve">
+    <value>Pasa a «{0}» el {1}.</value>
+    <comment>Propiedades (Inspector) de un medio. {0}: MediaExpiry.ArchiveTab. {1}: MediaExpiry.Format(day).</comment>
+  </data>
+  <data name="Medios.Menu.AbrirPresentacion" xml:space="preserve">
+    <value>📑 Abrir como presentación</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.UsarPresentacion" xml:space="preserve">
+    <value>📑 Usar como presentación y abrirla</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.PlaylistPresentacion" xml:space="preserve">
+    <value>Agregar a la playlist como presentación</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.CambiarNombre" xml:space="preserve">
+    <value>Cambiar nombre…</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.Configurar" xml:space="preserve">
+    <value>Configurar…</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.QuitarSilencio" xml:space="preserve">
+    <value>🔊 Quitar el silencio</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.Silenciar" xml:space="preserve">
+    <value>🔇 Silenciar la pestaña</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.EliminarPestana" xml:space="preserve">
+    <value>Eliminar…</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.AgregarPlaylist" xml:space="preserve">
+    <value>Agregar a la playlist</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.UsarComoLogo" xml:space="preserve">
+    <value>Usar como logo</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.UsarComoLogoAyuda" xml:space="preserve">
+    <value>Lo suma a la lista de logos para mostrarlo con F3. No cambia el logo que está en pantalla.</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.FondoDeCancion" xml:space="preserve">
+    <value>Usar como fondo de «{0}»</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas. {0}: song.Title.</comment>
+  </data>
+  <data name="Medios.Menu.FondoDeCancionAyuda" xml:space="preserve">
+    <value>Cada vez que proyectes esa canción, este fondo se pone solo (le gana al «al azar por canción»).</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.FondoBiblia" xml:space="preserve">
+    <value>Usar como fondo de la Biblia</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.FondoBibliaReemplaza" xml:space="preserve">
+    <value>Reemplaza a «{0}». Se pone solo cada vez que proyectes un versículo después de otra cosa.</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas. {0}: previous.Name.</comment>
+  </data>
+  <data name="Medios.Menu.FondoBibliaAyuda" xml:space="preserve">
+    <value>Se pone solo cada vez que proyectes un versículo después de otra cosa.</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.QuitarFondoBiblia" xml:space="preserve">
+    <value>Quitar el fondo de la Biblia («{0}»)</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas. {0}: bible.Name.</comment>
+  </data>
+  <data name="Medios.Menu.MoverAPestana" xml:space="preserve">
+    <value>Mover a la pestaña…</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.DescargarLocal" xml:space="preserve">
+    <value>Descargar para uso local</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.DescargarAyuda" xml:space="preserve">
+    <value>Guarda el video en la computadora para no depender de internet durante la reunión</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.Propiedades" xml:space="preserve">
+    <value>Propiedades (Inspector)…</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.CopiaLiviana" xml:space="preserve">
+    <value>Hacer una copia liviana…</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.CopiaLivianaAyuda" xml:space="preserve">
+    <value>Para un video de 4K o de 50 cuadros o más que anda a los saltos: se hace una copia más liviana para proyectar. El original queda donde está y la biblioteca guarda los dos.</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.Reimportar" xml:space="preserve">
+    <value>Volver a importar en alta calidad…</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.ReimportarAyuda" xml:space="preserve">
+    <value>Dibuja de nuevo todas las páginas de este documento al doble de tamaño, para que no se pixelen con zoom.</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.AbrirUbicacion" xml:space="preserve">
+    <value>Abrir ubicación del archivo</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Musica.Menu.ReproducirAhora" xml:space="preserve">
+    <value>Reproducir ahora</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Musica.Menu.Bucle" xml:space="preserve">
+    <value>Reproducir en bucle sólo este</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Musica.Menu.GuardarSinInternet" xml:space="preserve">
+    <value>Guardar para usar sin internet</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Musica.Menu.GuardarAyuda" xml:space="preserve">
+    <value>Baja el audio a la computadora: queda en su mismo lugar de la lista y funciona sin internet.</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Musica.Menu.CopiarLink" xml:space="preserve">
+    <value>Copiar el link de YouTube</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Musica.Menu.MostrarCarpeta" xml:space="preserve">
+    <value>Mostrar en la carpeta</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Musica.Menu.EliminarLista" xml:space="preserve">
+    <value>Eliminar de la lista</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Menu.SinPestanas" xml:space="preserve">
+    <value>(no hay otras pestañas)</value>
+    <comment>Menús de clic derecho de Medios, la pestaña Música y sus tarjetas.</comment>
+  </data>
+  <data name="Medios.Regla.Titulo" xml:space="preserve">
+    <value>Configurar «{0}»</value>
+    <comment>Ventana «Configurar» una pestaña de Medios. {0}: tab.</comment>
+  </data>
+  <data name="Medios.Regla.Encabezado" xml:space="preserve">
+    <value>¿Cómo se usan los medios de la pestaña «{0}»?</value>
+    <comment>Ventana «Configurar» una pestaña de Medios. {0}: tab.</comment>
+  </data>
+  <data name="Placas.Disenador.BorrarPregunta" xml:space="preserve">
+    <value>¿Borrar el estilo «{0}»? Las placas que lo usan pasan a «{1}».</value>
+    <comment>Diseñador de placas de nombre. {0}: Selected.Name. {1}: _styles.First(s =&gt; s != Selected).Name.</comment>
+  </data>
+  <data name="Placas.Disenador.BorrarTitulo" xml:space="preserve">
+    <value>Borrar estilo</value>
+    <comment>Diseñador de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.EstanTodos" xml:space="preserve">
+    <value>Ya están todos los estilos listos.</value>
+    <comment>Diseñador de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Disenador.EstilosTitulo" xml:space="preserve">
+    <value>Estilos de placa</value>
+    <comment>Diseñador de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Menu.TusLogos" xml:space="preserve">
+    <value>Tus logos</value>
+    <comment>Menú de la imagen de una placa.</comment>
+  </data>
+  <data name="Placas.Menu.OtraImagen" xml:space="preserve">
+    <value>Otra imagen o video de la computadora…</value>
+    <comment>Menú de la imagen de una placa.</comment>
+  </data>
+  <data name="Medios.Pixabay.De" xml:space="preserve">
+    <value>de {0}</value>
+    <comment>Buscar fondos en Pixabay. Autor de la foto o video. {0}: Hit.Author.</comment>
+  </data>
+  <data name="Medios.Pixabay.AyudaVideo" xml:space="preserve">
+    <value>Video de {0}×{1}, {2}. Clic para elegirlo.</value>
+    <comment>Buscar fondos en Pixabay. {0}: Hit.Width. {1}: Hit.Height. {2}: Hit.DurationText.</comment>
+  </data>
+  <data name="Medios.Pixabay.AyudaFoto" xml:space="preserve">
+    <value>Foto de {0}×{1}. Clic para elegirla.</value>
+    <comment>Buscar fondos en Pixabay. {0}: Hit.Width. {1}: Hit.Height.</comment>
+  </data>
+  <data name="Medios.Pixabay.BajarElegidos" xml:space="preserve">
+    <value>Bajar los elegidos</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.BajarUno" xml:space="preserve">
+    <value>Bajar 1</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.BajarVarios" xml:space="preserve">
+    <value>Bajar {0}</value>
+    <comment>Buscar fondos en Pixabay. {0}: SelectedCount.</comment>
+  </data>
+  <data name="Medios.Pixabay.SinTexto" xml:space="preserve">
+    <value>Escribí qué fondo buscás.</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.Buscando" xml:space="preserve">
+    <value>Buscando…</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.BajandoSimple" xml:space="preserve">
+    <value>Bajando…</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.YaTenias" xml:space="preserve">
+    <value>Ya los tenías todos.</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.Listo" xml:space="preserve">
+    <value>Listo: {0} en la pestaña «{1}».</value>
+    <comment>Buscar fondos en Pixabay. {0}: added. {1}: _main.SelectedMediaTab.</comment>
+  </data>
+  <data name="Medios.Pixabay.ConFallos" xml:space="preserve">
+    <value>Se agregaron {0}; {1} no se pudieron bajar.</value>
+    <comment>Buscar fondos en Pixabay. {0}: added. {1}: failed.</comment>
+  </data>
+  <data name="Medios.Pixabay.SinFotos" xml:space="preserve">
+    <value>No encontré fotos con «{0}». Probá con otra palabra.</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.SinVideos" xml:space="preserve">
+    <value>No encontré videos con «{0}». Probá con otra palabra.</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Remoto.Ventana.PermisoWindows" xml:space="preserve">
+    <value>La primera vez, Windows puede preguntar si permitís que EcclesiaCast use la red: aceptá para redes privadas.</value>
+    <comment>Ventana «Controlar desde el celular».</comment>
+  </data>
+  <data name="Remoto.Ventana.PermisoMac" xml:space="preserve">
+    <value>La primera vez, la Mac puede preguntar si permitís que EcclesiaCast reciba conexiones: tocá «Permitir».</value>
+    <comment>Ventana «Controlar desde el celular».</comment>
+  </data>
+  <data name="Remoto.Ventana.PinNuevo" xml:space="preserve">
+    <value>Se genera un PIN nuevo. Los celulares que ya estaban conectados van a pedir el PIN nuevo.
+
+Las direcciones de OBS y vMix no se tocan: tienen su propio PIN.</value>
+    <comment>Ventana «Controlar desde el celular».</comment>
+  </data>
+  <data name="Remoto.Ventana.CambiarPin" xml:space="preserve">
+    <value>Cambiar el PIN</value>
+    <comment>Ventana «Controlar desde el celular».</comment>
+  </data>
+  <data name="Remoto.Ventana.CambiarPinCelular" xml:space="preserve">
+    <value>Cambiar el PIN del celular</value>
+    <comment>Ventana «Controlar desde el celular».</comment>
+  </data>
+  <data name="Remoto.Ventana.NotaNombre" xml:space="preserve">
+    <value>Si el celular deja de encontrar la computadora (el router le cambió la dirección), volvé a escanear este código. También podés probar con el nombre de la PC: {0} (suele funcionar en iPhone y en Android recientes).</value>
+    <comment>Ventana «Controlar desde el celular».</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.Contador" xml:space="preserve">
+    <value>Contador de uso</value>
+    <comment>Ajustes.</comment>
+  </data>
+  <data name="Diapositivas.Tip.Proyectar" xml:space="preserve">
+    <value>Clic: proyectar</value>
+    <comment>Ayuda al pasar el mouse sobre una diapositiva.</comment>
+  </data>
+  <data name="Diapositivas.Tip.Pagina" xml:space="preserve">
+    <value>Clic: proyectar esta página · Clic derecho: Propiedades</value>
+    <comment>Ayuda al pasar el mouse sobre una diapositiva.</comment>
+  </data>
+  <data name="Diapositivas.Tip.Versiculo" xml:space="preserve">
+    <value>Clic: proyectar · Clic derecho: agregar a la playlist</value>
+    <comment>Ayuda al pasar el mouse sobre una diapositiva.</comment>
+  </data>
+  <data name="Diapositivas.Tip.Cancion" xml:space="preserve">
+    <value>Clic: proyectar · Arrastrar (con el orden destrabado 🔓): cambiarla de lugar · Clic derecho: más opciones</value>
+    <comment>Ayuda al pasar el mouse sobre una diapositiva.</comment>
+  </data>
+  <data name="Diapositivas.Menu.Propiedades" xml:space="preserve">
+    <value>Propiedades…</value>
+    <comment>Menú de clic derecho de una diapositiva.</comment>
+  </data>
+  <data name="Diapositivas.Menu.AgregarVersiculo" xml:space="preserve">
+    <value>Agregar {0}:{1} a la playlist</value>
+    <comment>Menú de clic derecho de una diapositiva. {0}: chapter. {1}: numbers.</comment>
+  </data>
+  <data name="Diapositivas.Menu.AgregarPasaje" xml:space="preserve">
+    <value>Agregar {0}:{1}-{2} a la playlist</value>
+    <comment>Menú de clic derecho de una diapositiva. {0}: chapter. {1}: first. {2}: last.</comment>
+  </data>
+  <data name="Diapositivas.Menu.EditarDiseno" xml:space="preserve">
+    <value>Editar canción (diseño)</value>
+    <comment>Menú de clic derecho de una diapositiva.</comment>
+  </data>
+  <data name="Diapositivas.Menu.EdicionRapida" xml:space="preserve">
+    <value>Edición rápida (solo texto)</value>
+    <comment>Menú de clic derecho de una diapositiva.</comment>
+  </data>
+  <data name="Diapositivas.Menu.TextoPlano" xml:space="preserve">
+    <value>Editar como texto plano (canción)</value>
+    <comment>Menú de clic derecho de una diapositiva.</comment>
+  </data>
+  <data name="Diapositivas.Menu.Tema" xml:space="preserve">
+    <value>Tema de esta canción…</value>
+    <comment>Menú de clic derecho de una diapositiva.</comment>
+  </data>
+  <data name="Diapositivas.Menu.NuevaDespues" xml:space="preserve">
+    <value>Nueva diapositiva después de esta…</value>
+    <comment>Menú de clic derecho de una diapositiva.</comment>
+  </data>
 </root>
