@@ -369,10 +369,9 @@ public partial class SongDesignerWindow
             things.Add("imágenes o figuras");
         if (lost.Boxes)
             things.Add("cuadros de texto");
-        var verses = lost.Verses.First == lost.Verses.Last ? $"{lost.Verses.First}" : $"{lost.Verses.First}-{lost.Verses.Last}";
         return Notice.Confirm(
-            $"{passage.BookName} {passage.Chapter}:{verses} queda afuera del pasaje nuevo, y su diapositiva tiene cosas que "
-            + $"agregaste vos: {string.Join(", ", things)}.\n\nSi seguís, se van con ella.",
+            $"En el pasaje nuevo ya no está {passage.BookName} {passage.Chapter}:{lost.Verses}, donde agregaste "
+            + $"{string.Join(", ", things)}.\n\nSi seguís, eso se pierde.",
             "Cambiar igual", "Cancelar", "Editar el pasaje", destructive: true);
     }
 
