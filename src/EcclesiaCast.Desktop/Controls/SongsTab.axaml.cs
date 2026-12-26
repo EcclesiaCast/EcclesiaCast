@@ -34,6 +34,7 @@ public sealed partial class SongsTab : UserControl
         // Enter, before a handler on the way back would see either.
         SongsList.AddHandler(PointerPressedEvent, OnRowPressed, RoutingStrategies.Tunnel);
         SongsList.AddHandler(KeyDownEvent, OnListKey, RoutingStrategies.Tunnel);
+        KeyboardContextMenu.ForRows(SongsList);
         var drag = new RowDrag(SongsList, row => row is Song song
             ? (PlaylistDrag.Carrying(PlaylistDrag.Song, song), DragDropEffects.Copy)
             : null);

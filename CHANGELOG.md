@@ -7,6 +7,12 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En la interfaz nueva, la placa de nombre vuelve a entrar y salir con su movimiento. Y si mostrás otra mientras
+  la anterior se está yendo, la nueva entra y queda, en vez de no verse.
+- En la interfaz nueva, Mayús+F10 abre los menús del clic derecho, y la tecla Menú ahora también los abre en la
+  lista de canciones y sermones y en la del culto.
+- En la interfaz nueva, si la Multivista quedó guardada en la pantalla de la salida o del escenario y están
+  prendidos, se abre sobre la ventana principal en vez de quedar tapada.
 - El instalador de Windows de la 1.8.0 está preparado: instala la interfaz nueva como «EcclesiaCast» y deja la
   de siempre a mano en Inicio, como «EcclesiaCast (interfaz anterior)», con la misma biblioteca. Se actualiza
   encima de lo que haya, sin perder accesos ni permisos, y pesa menos: 134 MB en vez de 172. Una vez que

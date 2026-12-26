@@ -26,6 +26,7 @@ public sealed partial class PlaylistBlock : UserControl
         // the keys, before a handler on the way back would see them.
         PlaylistList.AddHandler(PointerPressedEvent, OnRowPressed, RoutingStrategies.Tunnel);
         PlaylistList.AddHandler(KeyDownEvent, OnListKey, RoutingStrategies.Tunnel);
+        KeyboardContextMenu.ForRows(PlaylistList);
 
         var drag = new RowDrag(PlaylistList, row => row is PlaylistItem item
             ? (PlaylistDrag.Carrying(PlaylistDrag.Row, item), DragDropEffects.Move)

@@ -40,6 +40,8 @@ public sealed partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        Controls.KeyboardContextMenu.AddShiftF10(this);
+
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime alone && (AlreadyOpen || Refusal is not null))
         {
             // Another copy has this library and could not be brought to the

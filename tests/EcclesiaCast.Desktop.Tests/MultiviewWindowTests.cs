@@ -1,3 +1,5 @@
+﻿using EcclesiaCast.Presentation.ViewModels;
+using EcclesiaCast.Core.Displays;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
@@ -215,5 +217,65 @@ public sealed class MultiviewWindowTests
 
         Assert.False(window.WasPlaced);
         Assert.Equal(1100, window.Width);
+    }
+
+    /// <summary>Left under the output or the stage, which stay on top: it opens over the operator instead.</summary>
+    [AvaloniaTheory]
+    [InlineData("output", true)]
+    [InlineData("stage", true)]
+    [InlineData("off", false)]
+    public void A_place_under_the_output_or_the_stage_is_not_used_while_they_are_on(string on, bool movedAside)
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        // One of the program's own list: the box of the window drops any other.
+        var screen = open.Vm.Displays.First(d => !d.Floating && !d.BroadcastOnly);
+        var info = screen.Info;
+        var saved = $"{info.X + 40};{info.Y + 60};900;500";
+        open.Settings.Store.Set(MultiviewPlace.Key, saved);
+        if (on == "stage")
+        {
+            open.Vm.SelectedStageDisplay = open.Vm.StageDisplays.First(d => d.Info.DeviceName == info.DeviceName);
+            open.Vm.IsStageVisible = true;
+        }
+        else
+        {
+            open.Vm.SelectedDisplay = screen;
+        }
+
+        open.Vm.IsProjecting = on == "output"; // the sample starts projecting
+
+        Assert.Equal(on == "output", open.Vm.IsProjecting);
+        Assert.Equal(on == "stage", open.Vm.IsStageVisible);
+        if (on == "stage")
+            Assert.Equal(info.DeviceName + "|" + info.X, open.Vm.SelectedStageDisplay?.Info.DeviceName + "|" + open.Vm.SelectedStageDisplay?.Info.X);
+        var dialog = new MultiviewDialog(open.Vm, open.Settings.Store);
+
+        dialog.Show(open.Window);
+        ScreenBenchTests.Settle();
+        var window = dialog.Window!;
+
+        Assert.Equal(!movedAside, window.WasPlaced);
+        Assert.Equal(movedAside ? WindowStartupLocation.CenterOwner : WindowStartupLocation.Manual,
+            window.WindowStartupLocation);
+        window.Close();
+        Assert.Equal(saved, open.Settings.Store.Get(MultiviewPlace.Key));
+    }
+
+    /// <summary>Moved by hand once it opened aside, the new place is the one kept.</summary>
+    [AvaloniaFact]
+    public void A_window_opened_aside_and_then_moved_saves_its_new_place()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        open.Settings.Store.Set(MultiviewPlace.Key, "40;60;900;500");
+        var screen = new DisplayInfo("Proyector", 0, 0, 1920, 1080, IsPrimary: false);
+        var window = new MultiviewWindow(open.Settings.Store, [screen]) { DataContext = open.Vm };
+        window.Show();
+        ScreenBenchTests.Settle();
+
+        window.Position = new Avalonia.PixelPoint(300, 200);
+        ScreenBenchTests.Settle();
+        window.Close();
+
+        Assert.StartsWith("300;200;", open.Settings.Store.Get(MultiviewPlace.Key));
     }
 }

@@ -49,6 +49,14 @@ public partial class SlideView
     private readonly ScaleTransform NamePlateScale = new();
     private readonly TranslateTransform NamePlateShift = new();
 
+    // The moves of the plate across and up or down, one each as in WPF: a way
+    // out that starts halfway through the way in only takes over its own one.
+    private Tween? _plateMoveX;
+    private Tween? _plateMoveY;
+
+    /// <summary>True while the card on the screen is on its way out.</summary>
+    private bool _plateLeaving;
+
     /// <summary>
     /// The size of the whole plate (the style's «Tamaño», in percent). WPF scales
     /// the layout so the plate grows from the corner it sits in; here the scale
@@ -83,7 +91,9 @@ public partial class SlideView
             PlaceNamePlate();
             CoverWords(QuickTextBesidePlate.HiddenByPlate(Slide), Math.Min(200, style.EnterMs));
 
-            var wasHidden = !NamePlateLayer.IsVisible;
+            // One on its way out would end up unseen: the new one comes in again.
+            var wasHidden = !NamePlateLayer.IsVisible || _plateLeaving;
+            _plateLeaving = false;
             NamePlateLayer.IsVisible = true;
             MakeRoomForPlate();
             if (AnimateTransitions && wasHidden && style.EnterMs > 0)
@@ -94,11 +104,15 @@ public partial class SlideView
         }
 
         if (AnimateTransitions && NamePlateLayer.IsVisible && _plateStyle.ExitMs > 0)
+        {
+            _plateLeaving = true;
             await AnimatePlateOut(_plateStyle);
+        }
 
         if (version != _plateVersion)
             return;
 
+        _plateLeaving = false;
         ResetPlateMotion();
         NamePlateLayer.IsVisible = false;
         StopPlateMedia();
@@ -298,7 +312,7 @@ public partial class SlideView
         switch (style.Enter)
         {
             case NamePlateAnimation.Rise:
-                _ = Fades.Animate(NamePlateShift, TranslateTransform.YProperty, 90, 0, time, CubicOut);
+                MovePlateY(90, 0, time, CubicOut);
                 break;
             case NamePlateAnimation.Wipe:
                 _ = OpenBlind(time);
@@ -306,7 +320,7 @@ public partial class SlideView
             case NamePlateAnimation.Fade:
                 break;
             default:
-                _ = Fades.Animate(NamePlateShift, TranslateTransform.XProperty, 120 * SideSign, 0, time, CubicOut);
+                MovePlateX(120 * SideSign, 0, time, CubicOut);
                 break;
         }
     }
@@ -331,18 +345,31 @@ public partial class SlideView
         }
 
         if (style.Exit == NamePlateExit.Slide)
-            _ = Fades.Animate(NamePlateShift, TranslateTransform.XProperty, 0, 120 * SideSign, time, Fades.EaseIn);
+            MovePlateX(0, 120 * SideSign, time, Fades.EaseIn);
         else if (style.Exit == NamePlateExit.Drop)
-            _ = Fades.Animate(NamePlateShift, TranslateTransform.YProperty, 0, 90, time, Fades.EaseIn);
+            MovePlateY(0, 90, time, Fades.EaseIn);
 
         return Fades.Fade(NamePlateLayer, NamePlateLayer.Opacity, 0, time, Fades.EaseIn);
+    }
+
+    // Drawn with Tweens: an Avalonia animation only moves a Visual, not a transform.
+    private void MovePlateX(double from, double to, TimeSpan time, Avalonia.Animation.Easings.Easing easing)
+    {
+        _plateMoveX?.Stop();
+        _plateMoveX = Tweens.Run(this, time, t => NamePlateShift.X = from + (to - from) * easing.Ease(t));
+    }
+
+    private void MovePlateY(double from, double to, TimeSpan time, Avalonia.Animation.Easings.Easing easing)
+    {
+        _plateMoveY?.Stop();
+        _plateMoveY = Tweens.Run(this, time, t => NamePlateShift.Y = from + (to - from) * easing.Ease(t));
     }
 
     private void ResetPlateMotion()
     {
         Fades.Stop(NamePlateLayer, OpacityProperty);
-        Fades.Stop(NamePlateShift, TranslateTransform.XProperty);
-        Fades.Stop(NamePlateShift, TranslateTransform.YProperty);
+        _plateMoveX?.Stop();
+        _plateMoveY?.Stop();
         Fades.Stop(NamePlateScale, ScaleTransform.ScaleXProperty);
         Fades.Stop(this, PlateBlindProperty);
         PlateBlind = -1;

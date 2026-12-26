@@ -133,7 +133,8 @@ Anotá el número y qué viste. No la uses todavía en un culto.
 **Placas y medios**
 
 35. Cambiá el «Tamaño» de una placa guardada y mostrala. **Tiene que pasar:** en la pantalla sale como en la vista
-    previa, y las otras placas no cambian.
+    previa, y las otras placas no cambian. Probá estilos que entren y salgan de distinta forma: **tiene que pasar**
+    que la placa entra y se va con su movimiento, también si la sacás y mostrás otra antes de que termine de irse.
 36. En **Propiedades…** de una foto clara bajale el brillo, y en un video tocá «▶ Reproducir» mientras hay algo
     en vivo. **Tiene que pasar:** el brillo cambia sólo en esa foto, y el video se ve sin sonar ni tocar lo que
     está en la pantalla.
@@ -150,7 +151,8 @@ Anotá el número y qué viste. No la uses todavía en un culto.
     placas, con fondo transparente.
 41. En el recuadro PREVIEW elegí «Transmisión»; abrí la Multivista y «Estilos de la transmisión».
     **Tiene que pasar:** se ve lo mismo que en OBS, también con «Ver cómo queda». Después cerrá las
-    ventanas: la compu no queda pesada.
+    ventanas: la compu no queda pesada. Dejá la Multivista en la pantalla del proyector, cerrala, proyectá y abrila
+    de nuevo (y lo mismo con el escenario prendido). **Tiene que pasar:** se abre en tu pantalla, a la vista.
 42. Si transmitís con otra computadora: en «Salida para OBS o vMix…» copiá la dirección de «En otra PC» y pegala en
     el OBS de la otra. **Tiene que pasar:** se ve allá. Si Windows pregunta por la red, aceptá en redes privadas.
 43. En la misma ventana copiá la dirección de «La pantalla completa» y pegala en OBS. **Tiene que pasar:** se ve la
@@ -191,7 +193,9 @@ Anotá el número y qué viste. No la uses todavía en un culto.
     propone cómo se escribe. «Tenés» y «podés» no se marcan.
 59. Importá canciones, un sermón de Word y una Biblia. **Tiene que pasar:** llegan completos.
 60. Dejá el mouse sobre varios botones y mirá los avisos. **Tiene que pasar:** los cartelitos se leen
-    enteros y los avisos suenan una vez.
+    enteros y los avisos suenan una vez. Con el teclado, parate en una canción, en una de la lista del culto y en
+    una diapositiva y apretá Mayús+F10, y después la tecla Menú. **Tiene que pasar:** sale el menú del clic derecho,
+    una sola vez.
 
 ## Lo que no hace falta probar
 

@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Animation;
 using Avalonia.Animation.Easings;
 using Avalonia.Styling;
+using Serilog;
 
 namespace EcclesiaCast.Desktop.Controls;
 
@@ -41,6 +42,10 @@ public static class Fades
     /// Takes a number property (an opacity, a move, a scale) from
     /// <paramref name="from"/> to <paramref name="to"/>. With no time it just
     /// jumps there. True when it got there; false when it was stopped.
+    /// The target has to be a <see cref="Visual"/>: Avalonia cannot animate a
+    /// transform on its own (move one with <see cref="Tweens"/>). An animation
+    /// that fails leaves the property where it was going and writes the failure
+    /// in the log: most callers do not wait for the task, so nobody else would.
     /// </summary>
     public static async Task<bool> Animate(Animatable target, AvaloniaProperty<double> property,
         double from, double to, TimeSpan duration, Easing? easing = null)
@@ -66,7 +71,14 @@ public static class Fades
             },
         };
 
-        await animation.RunAsync(target, stop.Token);
+        try
+        {
+            await animation.RunAsync(target, stop.Token);
+        }
+        catch (Exception e)
+        {
+            Log.Error(e, "No se pudo animar {Property} de {Target}", property.Name, target.GetType().Name);
+        }
 
         lock (Running)
         {

@@ -1,4 +1,5 @@
 using System.Globalization;
+using EcclesiaCast.Core.Displays;
 
 namespace EcclesiaCast.Presentation.Services;
 
@@ -39,6 +40,18 @@ public sealed record MultiviewPlace(double Left, double Top, double Width, doubl
             return null;
 
         return new MultiviewPlace(numbers[0], numbers[1], numbers[2], numbers[3], parts.Length > 4 && parts[4] == "max");
+    }
+
+    /// <summary>
+    /// The window left there would be mostly on <paramref name="screen"/>: its
+    /// centre falls on it. The place is in pixels and the size is not, so the
+    /// screen's scale counts.
+    /// </summary>
+    public bool LiesOn(DisplayInfo screen)
+    {
+        var x = Left + Width * screen.Scale / 2;
+        var y = Top + Height * screen.Scale / 2;
+        return x >= screen.X && x < screen.X + screen.Width && y >= screen.Y && y < screen.Y + screen.Height;
     }
 
     /// <summary>

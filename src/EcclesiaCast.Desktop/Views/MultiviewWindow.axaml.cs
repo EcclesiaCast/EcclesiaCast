@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Presentation.Services;
 using EcclesiaCast.Presentation.ViewModels;
 
@@ -20,12 +21,27 @@ public sealed partial class MultiviewWindow : Window
     // has no size to go back to in Avalonia, so this is what is saved then.
     private MultiviewPlace? _normal;
 
-    public MultiviewWindow(ISettingsStore settings)
+    // The saved place was under the output or the stage: where it opened
+    // instead, so as to keep the saved one while it is not moved from there.
+    private readonly bool _movedAside;
+    private MultiviewPlace? _openedAt;
+
+    /// <param name="covered">
+    /// The screens the output and the stage are on right now: their windows
+    /// stay on top of everything, so a place saved there is not used.
+    /// </param>
+    public MultiviewWindow(ISettingsStore settings, IReadOnlyList<DisplayInfo>? covered = null)
     {
         InitializeComponent();
         _settings = settings;
-        PlaceFrom(MultiviewPlace.Parse(settings.Get(MultiviewPlace.Key), MinWidth, MinHeight));
-        Opened += (_, _) => Remember();
+        var saved = MultiviewPlace.Parse(settings.Get(MultiviewPlace.Key), MinWidth, MinHeight);
+        _movedAside = saved is not null && covered?.Any(saved.LiesOn) == true;
+        PlaceFrom(_movedAside ? null : saved);
+        Opened += (_, _) =>
+        {
+            Remember();
+            _openedAt = _normal;
+        };
         PositionChanged += (_, _) => Remember();
         SizeChanged += (_, _) => Remember();
     }
@@ -58,6 +74,9 @@ public sealed partial class MultiviewWindow : Window
         base.OnClosing(e);
         Remember();
         var place = _normal ?? new MultiviewPlace(Position.X, Position.Y, Width, Height, Maximized: false);
+        if (_movedAside && WindowState != WindowState.Maximized && place == _openedAt)
+            return;
+
         _settings.Set(MultiviewPlace.Key, (place with { Maximized = WindowState == WindowState.Maximized }).Format());
     }
 

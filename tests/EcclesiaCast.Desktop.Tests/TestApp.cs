@@ -22,6 +22,7 @@ public sealed class TestApp : Application
         RequestedThemeVariant = ThemeVariant.Dark;
         Styles.Add(new FluentTheme());
         Styles.Add(new EcclesiaCastTheme());
+        Controls.KeyboardContextMenu.AddShiftF10(this); // as App does
     }
 
     public static AppBuilder BuildAvaloniaApp() =>

@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Desktop.Views;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.ViewModels;
@@ -31,6 +32,17 @@ public sealed class MultiviewDialog(MainViewModel main, ISettingsStore settings,
 
     public void Show() => Show(OperatorWindow);
 
+    /// <summary>The screens a full-screen output or stage is on right now.</summary>
+    private List<DisplayInfo> Covered()
+    {
+        var covered = new List<DisplayInfo>();
+        if (main.IsProjecting && main.SelectedDisplay is { BroadcastOnly: false, Floating: false } output)
+            covered.Add(output.Info);
+        if (main.IsStageVisible && main.SelectedStageDisplay is { } stage)
+            covered.Add(stage.Info);
+        return covered;
+    }
+
     internal void Show(Window? owner)
     {
         if (Window is { } open)
@@ -41,7 +53,7 @@ public sealed class MultiviewDialog(MainViewModel main, ISettingsStore settings,
             return;
         }
 
-        var window = new MultiviewWindow(settings) { DataContext = main, Web = web };
+        var window = new MultiviewWindow(settings, Covered()) { DataContext = main, Web = web };
         if (!window.WasPlaced)
         {
             window.WindowStartupLocation =
