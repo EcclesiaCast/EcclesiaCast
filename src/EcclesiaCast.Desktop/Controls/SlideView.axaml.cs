@@ -100,7 +100,7 @@ public partial class SlideView : UserControl
         // and with tight line spacing the last line's letters go past it.
         foreach (var text in new[] { MainText, SecondaryText, CaptionText, LogoText, CountdownHeading, CountdownClock, OverlayText })
         {
-            Face(text, "Segoe UI", text.FontWeight, text.FontStyle != FontStyle.Normal);
+            Face(text, "Segoe UI", text.FontWeight, text.FontStyle != FontStyle.Normal); // no se traduce: font name
             text.ClipToBounds = false;
         }
 
@@ -698,7 +698,7 @@ public partial class SlideView : UserControl
             MediaFraming.Apply(LogoImage, null, CanvasWidth, CanvasHeight);
             RenderLogoFill(null);
             LogoText.Text = "EcclesiaCast";
-            Face(LogoText, "Segoe UI", FontWeight.SemiBold);
+            Face(LogoText, "Segoe UI", FontWeight.SemiBold); // no se traduce: font name
             LogoText.FontSize = 120;
             LogoText.Foreground = Brushes.White;
             LogoText.IsVisible = true;
@@ -711,7 +711,7 @@ public partial class SlideView : UserControl
         if (logo.Kind == LogoKind.Text)
         {
             LogoText.Text = logo.Text;
-            Face(LogoText, string.IsNullOrWhiteSpace(logo.FontFamily) ? "Segoe UI" : logo.FontFamily,
+            Face(LogoText, string.IsNullOrWhiteSpace(logo.FontFamily) ? "Segoe UI" : logo.FontFamily, // no se traduce: font name
                 logo.Bold ? FontWeight.SemiBold : FontWeight.Normal);
             LogoText.FontSize = Math.Clamp(logo.FontSize, 10, 400);
             LogoText.Foreground = BrushFromHex(logo.TextColor, "#FFFFFF");

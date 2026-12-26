@@ -64,9 +64,9 @@ public sealed class VideoReport
         var memory = Process.GetCurrentProcess().WorkingSet64;
         var handed = drawn + dropped;
         Log.Information(
-            "Video: {Drawn:0.0} cuadros pintados/s, {Dropped} descartados ({DroppedPct:0.0} %) " +
-            "| total pintados {TotalDrawn}, descartados {TotalDropped} " +
-            "| memoria {Memory} MB ({Delta:+0;-0} MB desde que se prendió la salida), .NET {Managed} MB",
+            "Video: {Drawn:0.0} cuadros pintados/s, {Dropped} descartados ({DroppedPct:0.0} %) " + // no se traduce: log only
+            "| total pintados {TotalDrawn}, descartados {TotalDropped} " + // no se traduce: log only
+            "| memoria {Memory} MB ({Delta:+0;-0} MB desde que se prendió la salida), .NET {Managed} MB", // no se traduce: log only
             drawn / seconds, dropped, handed == 0 ? 0 : 100.0 * dropped / handed,
             video?.FramesDrawn ?? 0, video?.FramesDropped ?? 0,
             memory / 1048576, (memory - _startMemory) / 1048576, GC.GetTotalMemory(false) / 1048576);

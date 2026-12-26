@@ -188,7 +188,7 @@ public sealed partial class App : Application
         Dispatcher.UIThread.UnhandledException += (_, e) =>
         {
             Log.Error(e.Exception, "Error sin atrapar");
-            vm.StatusText = "Hubo un error; el programa sigue. Quedó anotado en el registro.";
+            vm.StatusText = Textos.Principal_Estado_HuboError;
             e.Handled = true;
         };
 

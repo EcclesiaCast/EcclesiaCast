@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
@@ -208,7 +209,7 @@ public sealed partial class OutputWindow : FullScreenWindow
         ShowWayBackOverYouTube();
     }
 
-    private const string WayBackText = "Para volver al programa: tecla Esc o doble clic en esta pantalla";
+    private static string WayBackText => Textos.Salida_Ventana_Volver;
 
     /// <summary>
     /// Once per run: congregations that project with a single screen (a

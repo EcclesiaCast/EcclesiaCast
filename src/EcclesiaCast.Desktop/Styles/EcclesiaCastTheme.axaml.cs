@@ -18,7 +18,7 @@ public sealed class EcclesiaCastTheme : Avalonia.Styling.Styles
 
         // Segoe UI where it is installed (Windows), Selawik (its measures,
         // bundled) where it is not: the same layout on both systems.
-        Resources["UiFont"] = AvaloniaFontCatalog.Current.Resolve("Segoe UI");
+        Resources["UiFont"] = AvaloniaFontCatalog.Current.Resolve("Segoe UI"); // no se traduce: font name
     }
 
     /// <summary>

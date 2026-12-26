@@ -37,7 +37,7 @@ public abstract class FullScreenWindow : Window
         WindowStartupLocation = WindowStartupLocation.Manual;
         Background = Brushes.Black;
         Cursor = new Cursor(StandardCursorType.None);
-        FontFamily = AvaloniaFontCatalog.Current.Resolve("Segoe UI");
+        FontFamily = AvaloniaFontCatalog.Current.Resolve("Segoe UI"); // no se traduce: font name
 
         // The area of an LED screen is in pixels: laid out again when it changes
         // in «Ajustes», or when the window lands on a screen of another scale.
@@ -92,7 +92,7 @@ public abstract class FullScreenWindow : Window
             // window back below the menu bar after it opened.
             if (OperatingSystem.IsMacOS())
                 DispatcherTimer.RunOnce(
-                    () => MacOutputWindowNative.Describe(NativeHandle(), "un segundo después"),
+                    () => MacOutputWindowNative.Describe(NativeHandle(), "un segundo después"), // no se traduce: log only
                     TimeSpan.FromSeconds(1));
         }
     }

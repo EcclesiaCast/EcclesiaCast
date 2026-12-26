@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.NumericField">
     <UserControl.Resources>
         <!-- Botón cuadrado de paso (−/+), del alto del campo -->
@@ -32,15 +33,15 @@
     <DockPanel>
         <RepeatButton Name="Down" DockPanel.Dock="Left" Content="−"
                       Theme="{StaticResource StepButton}" Margin="0,0,4,0"
-                      ToolTip.Tip="Bajar (Shift = paso grande)"/>
+                      ToolTip.Tip="{t:T Controles.Numero.Bajar}"/>
         <RepeatButton Name="Up" DockPanel.Dock="Right" Content="+"
                       Theme="{StaticResource StepButton}" Margin="4,0,0,0"
-                      ToolTip.Tip="Subir (Shift = paso grande)"/>
+                      ToolTip.Tip="{t:T Controles.Numero.Subir}"/>
         <TextBox Name="Entry"
                  Padding="6,3" FontSize="12"
                  MinWidth="46"
                  TextAlignment="Center"
                  VerticalContentAlignment="Center"
-                 ToolTip.Tip="Escribí el número, o usá − / + · rueda del mouse y flechas ↑↓ también"/>
+                 ToolTip.Tip="{t:T Controles.Numero.Ayuda}"/>
     </DockPanel>
 </UserControl>

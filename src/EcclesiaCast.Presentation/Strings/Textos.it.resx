@@ -9352,4 +9352,95 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
   <data name="Transmision.Editor.Fabrica" xml:space="preserve">
     <value>Torna a quelli di fabbrica</value>
   </data>
+  <data name="Transmision.Ventana.Titulo" xml:space="preserve">
+    <value>Uscita per OBS o vMix</value>
+  </data>
+  <data name="Remoto.Ventana.Titulo" xml:space="preserve">
+    <value>Controlla dal telefono</value>
+  </data>
+  <data name="Remoto.Ventana.Encabezado" xml:space="preserve">
+    <value>Controllo dal telefono</value>
+  </data>
+  <data name="Remoto.Ventana.MismaRed" xml:space="preserve">
+    <value>Il telefono deve essere sulla stessa rete wi-fi di questo computer.</value>
+  </data>
+  <data name="Remoto.Ventana.Escanea" xml:space="preserve">
+    <value>Inquadra il codice, o scrivi questo indirizzo nel browser del telefono:</value>
+  </data>
+  <data name="Remoto.Ventana.DireccionAyuda" xml:space="preserve">
+    <value>Puoi copiarlo e mandarlo con un messaggio a chi lo userà</value>
+  </data>
+  <data name="Remoto.Ventana.Pin" xml:space="preserve">
+    <value>PIN</value>
+  </data>
+  <data name="Remoto.Ventana.PinUnaVez" xml:space="preserve">
+    <value>Viene chiesto una sola volta su ogni telefono.</value>
+  </data>
+  <data name="Remoto.Ventana.CambiarPinAyuda" xml:space="preserve">
+    <value>Genera un nuovo PIN: i telefoni che avevano il precedente devono scrivere quello nuovo</value>
+  </data>
+  <data name="Remoto.Ventana.SalidaAntes" xml:space="preserve">
+    <value>L'uscita per OBS o vMix ora è nel menu </value>
+  </data>
+  <data name="Remoto.Ventana.Apagar" xml:space="preserve">
+    <value>Spegni il controllo remoto</value>
+  </data>
+  <data name="Remoto.Ventana.ApagarAyuda" xml:space="preserve">
+    <value>Smette di ascoltare sulla rete finché non lo riaccendi</value>
+  </data>
+  <data name="Controles.Numero.Bajar" xml:space="preserve">
+    <value>Diminuisci (Maiusc = passo grande)</value>
+  </data>
+  <data name="Controles.Numero.Subir" xml:space="preserve">
+    <value>Aumenta (Maiusc = passo grande)</value>
+  </data>
+  <data name="Controles.Numero.Ayuda" xml:space="preserve">
+    <value>Scrivi il numero, o usa − / + · anche rotellina del mouse e frecce ↑↓</value>
+  </data>
+  <data name="Salida.Ventana.Volver" xml:space="preserve">
+    <value>Per tornare al programma: tasto Esc o doppio clic su questo schermo</value>
+  </data>
+  <data name="Escenario.Ventana.Cerrar" xml:space="preserve">
+    <value>Doppio clic su questo schermo per chiudere il palco</value>
+  </data>
+  <data name="Escenario.Ventana.IgualPrincipal" xml:space="preserve">
+    <value>Come lo schermo principale</value>
+  </data>
+  <data name="Falta.Mac.Mensaje" xml:space="preserve">
+    <value>Questo non è ancora nella versione per Mac.</value>
+  </data>
+  <data name="Falta.Mac.Titulo" xml:space="preserve">
+    <value>Non ancora</value>
+  </data>
+  <data name="Principal.Estado.HuboError" xml:space="preserve">
+    <value>C'è stato un errore; il programma continua. È stato annotato nel registro.</value>
+  </data>
+  <data name="Copias.Restaurar.Hecha" xml:space="preserve">
+    <value>Per sicurezza, la libreria che avevi prima è stata salvata in:
+
+{0}</value>
+  </data>
+  <data name="Copias.Restaurar.HechaTitulo" xml:space="preserve">
+    <value>Il backup è stato ripristinato</value>
+  </data>
+  <data name="Copias.Restaurar.Fallo" xml:space="preserve">
+    <value>Di solito è un'altra finestra di EcclesiaCast aperta. Chiudile tutte e riapri il programma; il backup resta in attesa e si ripristina da solo.
+
+Dettaglio: {0}</value>
+  </data>
+  <data name="Copias.Restaurar.FalloTitulo" xml:space="preserve">
+    <value>Impossibile ripristinare il backup: qualcosa sta usando la libreria</value>
+  </data>
+  <data name="Salida.Desconectada.Mensaje" xml:space="preserve">
+    <value>Lo schermo dell'uscita ({0}) è stato scollegato e l'uscita si è spenta. Quando lo ricolleghi, riaccendi l'uscita.</value>
+  </data>
+  <data name="Salida.Desconectada.Titulo" xml:space="preserve">
+    <value>Lo schermo dell'uscita è stato scollegato</value>
+  </data>
+  <data name="Escenario.Desconectada.Mensaje" xml:space="preserve">
+    <value>Lo schermo del palco ({0}) è stato scollegato e il palco si è spento.</value>
+  </data>
+  <data name="Escenario.Desconectada.Titulo" xml:space="preserve">
+    <value>Lo schermo del palco è stato scollegato</value>
+  </data>
 </root>

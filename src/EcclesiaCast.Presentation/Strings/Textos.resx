@@ -11751,4 +11751,124 @@ Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
     <value>Volver a los de fábrica</value>
     <comment>Estilos de la transmisión.</comment>
   </data>
+  <data name="Transmision.Ventana.Titulo" xml:space="preserve">
+    <value>Salida para OBS o vMix</value>
+    <comment>Ventana de la salida para OBS o vMix.</comment>
+  </data>
+  <data name="Remoto.Ventana.Titulo" xml:space="preserve">
+    <value>Controlar desde el celular</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.Encabezado" xml:space="preserve">
+    <value>Control desde el celular</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.MismaRed" xml:space="preserve">
+    <value>El celular tiene que estar en la misma red wifi que esta computadora.</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.Escanea" xml:space="preserve">
+    <value>Escaneá el código, o escribí esta dirección en el navegador del celular:</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.DireccionAyuda" xml:space="preserve">
+    <value>Podés copiarla y mandársela por mensaje a quien vaya a manejar</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.Pin" xml:space="preserve">
+    <value>PIN</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.PinUnaVez" xml:space="preserve">
+    <value>Se pide una sola vez en cada celular.</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.CambiarPinAyuda" xml:space="preserve">
+    <value>Genera un PIN nuevo: los celulares que tenían el anterior tienen que escribir el nuevo</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.SalidaAntes" xml:space="preserve">
+    <value>La salida para OBS o vMix ahora está en el menú </value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.Apagar" xml:space="preserve">
+    <value>Apagar el control remoto</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Remoto.Ventana.ApagarAyuda" xml:space="preserve">
+    <value>Deja de escuchar en la red hasta que lo vuelvas a prender</value>
+    <comment>Ventana de control desde el celular.</comment>
+  </data>
+  <data name="Controles.Numero.Bajar" xml:space="preserve">
+    <value>Bajar (Shift = paso grande)</value>
+    <comment>Campo numérico.</comment>
+  </data>
+  <data name="Controles.Numero.Subir" xml:space="preserve">
+    <value>Subir (Shift = paso grande)</value>
+    <comment>Campo numérico.</comment>
+  </data>
+  <data name="Controles.Numero.Ayuda" xml:space="preserve">
+    <value>Escribí el número, o usá − / + · rueda del mouse y flechas ↑↓ también</value>
+    <comment>Campo numérico.</comment>
+  </data>
+  <data name="Salida.Ventana.Volver" xml:space="preserve">
+    <value>Para volver al programa: tecla Esc o doble clic en esta pantalla</value>
+    <comment>Cartel del programa sobre la salida.</comment>
+  </data>
+  <data name="Escenario.Ventana.Cerrar" xml:space="preserve">
+    <value>Doble clic en esta pantalla para cerrar el escenario</value>
+    <comment>Cartel del programa sobre el escenario.</comment>
+  </data>
+  <data name="Escenario.Ventana.IgualPrincipal" xml:space="preserve">
+    <value>Igual a la pantalla principal</value>
+    <comment>Texto del escenario cuando repite la pantalla principal.</comment>
+  </data>
+  <data name="Falta.Mac.Mensaje" xml:space="preserve">
+    <value>Esto todavía no está en la versión de Mac.</value>
+    <comment>Aviso de algo que todavía no está en la Mac.</comment>
+  </data>
+  <data name="Falta.Mac.Titulo" xml:space="preserve">
+    <value>Todavía no</value>
+    <comment>Aviso de algo que todavía no está en la Mac.</comment>
+  </data>
+  <data name="Principal.Estado.HuboError" xml:space="preserve">
+    <value>Hubo un error; el programa sigue. Quedó anotado en el registro.</value>
+    <comment>Barra de estado después de un error.</comment>
+  </data>
+  <data name="Copias.Restaurar.Hecha" xml:space="preserve">
+    <value>Por las dudas, la biblioteca que tenías antes quedó guardada en:
+
+{0}</value>
+    <comment>Aviso al abrir después de restaurar una copia. {0}: ruta.</comment>
+  </data>
+  <data name="Copias.Restaurar.HechaTitulo" xml:space="preserve">
+    <value>Se restauró la copia de seguridad</value>
+    <comment>Aviso al abrir después de restaurar una copia. {0}: ruta.</comment>
+  </data>
+  <data name="Copias.Restaurar.Fallo" xml:space="preserve">
+    <value>Suele ser otra ventana de EcclesiaCast abierta. Cerralas todas y volvé a abrir el programa; la copia sigue esperando y se restaura sola.
+
+Detalle: {0}</value>
+    <comment>Aviso al abrir si no se pudo restaurar. {0}: detalle del error.</comment>
+  </data>
+  <data name="Copias.Restaurar.FalloTitulo" xml:space="preserve">
+    <value>No se pudo restaurar la copia: algo está usando la biblioteca</value>
+    <comment>Aviso al abrir si no se pudo restaurar. {0}: detalle del error.</comment>
+  </data>
+  <data name="Salida.Desconectada.Mensaje" xml:space="preserve">
+    <value>Se desconectó la pantalla de la salida ({0}) y la salida se apagó. Cuando la vuelvas a enchufar, prendé la salida otra vez.</value>
+    <comment>Aviso de pantalla desconectada. {0}: nombre de la pantalla.</comment>
+  </data>
+  <data name="Salida.Desconectada.Titulo" xml:space="preserve">
+    <value>Se desconectó la pantalla de la salida</value>
+    <comment>Aviso de pantalla desconectada. {0}: nombre de la pantalla.</comment>
+  </data>
+  <data name="Escenario.Desconectada.Mensaje" xml:space="preserve">
+    <value>Se desconectó la pantalla del escenario ({0}) y el escenario se apagó.</value>
+    <comment>Aviso de pantalla del escenario desconectada. {0}: nombre de la pantalla.</comment>
+  </data>
+  <data name="Escenario.Desconectada.Titulo" xml:space="preserve">
+    <value>Se desconectó la pantalla del escenario</value>
+    <comment>Aviso de pantalla del escenario desconectada. {0}: nombre de la pantalla.</comment>
+  </data>
 </root>

@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
@@ -90,7 +91,7 @@ public sealed class StageBoxView : Border
         };
         // Without a typeface of its own the text has the one WPF inherits: Segoe UI.
         AvaloniaFontCatalog.Current
-            .Face(string.IsNullOrWhiteSpace(Box.FontFamily) ? "Segoe UI" : Box.FontFamily,
+            .Face(string.IsNullOrWhiteSpace(Box.FontFamily) ? "Segoe UI" : Box.FontFamily, // no se traduce: font name
                 Box.Bold ? SlideTextFit.BoldWeight : SlideTextFit.NormalWeight, false)
             .ApplyTo(_text);
         if (!single)
@@ -216,8 +217,8 @@ public sealed class StageBoxView : Border
                 BorderThickness = new Thickness(2),
                 Child = new TextBlock
                 {
-                    Text = "Igual a la pantalla principal",
-                    FontFamily = AvaloniaFontCatalog.Current.Resolve("Segoe UI"),
+                    Text = Textos.Escenario_Ventana_IgualPrincipal,
+                    FontFamily = AvaloniaFontCatalog.Current.Resolve("Segoe UI"), // no se traduce: font name
                     Foreground = Brushes.White,
                     FontSize = 54,
                     HorizontalAlignment = HorizontalAlignment.Center,

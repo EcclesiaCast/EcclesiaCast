@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using Avalonia.Controls;
 using EcclesiaCast.Core.Displays;
 using EcclesiaCast.Core.Stage;
@@ -21,7 +22,7 @@ public sealed class StageWindow : FullScreenWindow
     {
         Title = "EcclesiaCast — Escenario";
         View = new StageView { DataContext = projection };
-        _help = Hint("Doble clic en esta pantalla para cerrar el escenario");
+        _help = Hint(Textos.Escenario_Ventana_Cerrar);
 
         var layers = new Grid();
         layers.Children.Add(View);
