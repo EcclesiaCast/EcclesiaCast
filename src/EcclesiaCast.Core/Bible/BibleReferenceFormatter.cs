@@ -8,7 +8,7 @@ namespace EcclesiaCast.Core.Bible;
 public static class BibleReferenceFormatter
 {
     /// <param name="books">The books of the version in use, to write its own names; null writes the Spanish ones.</param>
-    public static string Format(BibleReference reference, IEnumerable<BibleBookInfo>? books = null)
+    public static string Format(BibleReference reference, IEnumerable<BibleBookInfo>? books = null, string separator = ":")
     {
         var book = books?.FirstOrDefault(b => b.Number == reference.BookNumber)?.Name
             ?? BibleBookCatalog.FindByNumber(reference.BookNumber)?.Name
@@ -17,7 +17,7 @@ public static class BibleReferenceFormatter
             return $"{book} {reference.Chapter}";
 
         return reference.VerseEnd is int end && end != start
-            ? $"{book} {reference.Chapter}:{start}-{end}"
-            : $"{book} {reference.Chapter}:{start}";
+            ? $"{book} {reference.Chapter}{separator}{start}-{end}"
+            : $"{book} {reference.Chapter}{separator}{start}";
     }
 }

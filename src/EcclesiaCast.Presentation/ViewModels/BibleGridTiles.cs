@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Bible;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -11,7 +12,7 @@ public sealed partial class BibleBookTile : ObservableObject
         Info = info;
         Abbreviation = BibleBookGroups.Abbreviation(info);
         var group = BibleBookGroups.GroupOf(info.Number);
-        GroupName = BibleBookGroups.GroupName(group);
+        GroupName = CoreTexts.BibleGroupName(group);
         // «#RRGGBB» for the border and the letters, and the same colour at
         // low opacity («#AARRGGBB») for the fill; the screen makes the brushes.
         AccentColor = BibleBookGroups.ColorHex(group);

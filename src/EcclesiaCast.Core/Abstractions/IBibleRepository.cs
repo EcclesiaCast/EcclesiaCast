@@ -6,7 +6,10 @@ public sealed record BibleVersionInfo(int Id, string Name, string Abbreviation, 
 
 public sealed record BibleVerseResult(int BookNumber, string BookName, int Chapter, int Verse, string Text)
 {
-    public string Reference => $"{BookName} {Chapter}:{Verse}";
+    /// <summary>What goes between chapter and verse; a list in Italian shows a comma.</summary>
+    public string VerseSeparator { get; init; } = ":";
+
+    public string Reference => $"{BookName} {Chapter}{VerseSeparator}{Verse}";
 }
 
 public interface IBibleRepository

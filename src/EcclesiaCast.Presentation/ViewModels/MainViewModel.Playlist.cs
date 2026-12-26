@@ -327,9 +327,12 @@ public sealed partial class MainViewModel
         index >= 0 && index < Slides.Count ? Slides[index].Verses : null;
 
     /// <summary>A passage's name as the playlist shows it: «Juan 8:5-10 (RVR1960)».</summary>
-    private string PassageCaption(BibleReference reference)
+    /// <param name="saved">The one the playlist keeps: with the version's names, whatever the language of the program.</param>
+    private string PassageCaption(BibleReference reference, bool saved = false)
     {
-        var bookName = BookName(reference.BookNumber);
+        var bookName = saved
+            ? _versionBooks.FirstOrDefault(b => b.Number == reference.BookNumber)?.Name ?? BookName(reference.BookNumber)
+            : BookName(reference.BookNumber);
         var verses = reference.VerseStart is int vs
             ? reference.VerseEnd is int ve && ve != vs ? $":{vs}-{ve}" : $":{vs}"
             : string.Empty;
@@ -348,7 +351,7 @@ public sealed partial class MainViewModel
             return false;
         }
 
-        var caption = PassageCaption(reference);
+        var caption = PassageCaption(reference, saved: true);
         PlaylistItems.Add(new PlaylistItem
         {
             Type = PlaylistItemType.BiblePassage,
@@ -360,7 +363,7 @@ public sealed partial class MainViewModel
             VerseEnd = reference.VerseEnd,
         });
         SavePlaylist();
-        StatusText = string.Format(Textos.Playlist_PasajeAgregado, caption);
+        StatusText = string.Format(Textos.Playlist_PasajeAgregado, PassageCaption(reference));
         return true;
     }
 

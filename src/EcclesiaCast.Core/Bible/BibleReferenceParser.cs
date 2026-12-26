@@ -17,20 +17,31 @@ public static partial class BibleReferenceParser
     [GeneratedRegex(@"^\s*(?<book>.+?)\s+(?<chapter>\d{1,3})(?:(?:\s*[:.,]\s*|\s+(?:del?\s+)?)(?<vstart>\d{1,3})(?:(?:\s*[-–]\s*|\s+al?\s+)(?<vend>\d{1,3}))?)?\s*$", RegexOptions.IgnoreCase)]
     private static partial Regex Pattern();
 
+    // The same, with the ways a range is read aloud in the other languages:
+    // "john 8 from 5 to 10", "joão 8 do 5 ao 10", "giovanni 8 dal 5 al 10".
+    [GeneratedRegex(@"^\s*(?<book>.+?)\s+(?<chapter>\d{1,3})(?:(?:\s*[:.,]\s*|\s+(?:(?:del?|from|do|dal)\s+)?)(?<vstart>\d{1,3})(?:(?:\s*[-–]\s*|\s+(?:al?|to|ao)\s+)(?<vend>\d{1,3}))?)?\s*$", RegexOptions.IgnoreCase)]
+    private static partial Regex PatternOfAnyLanguage();
+
     /// <param name="books">
     /// The books of the version in use, to read its own names too
     /// («Giovanni 3:16» in an Italian Bible); null reads the Spanish ones only.
     /// </param>
-    public static BibleReference? TryParse(string? input, IEnumerable<BibleBookInfo>? books = null)
+    /// <param name="language">
+    /// The language of the program: its names of the books and ways of saying
+    /// a range are read too, and win where an abbreviation means another book.
+    /// </param>
+    public static BibleReference? TryParse(string? input, IEnumerable<BibleBookInfo>? books = null, string? language = null)
     {
         if (string.IsNullOrWhiteSpace(input))
             return null;
 
-        var match = Pattern().Match(input.Trim());
+        var pattern = BibleBookLanguages.Has(language) ? PatternOfAnyLanguage() : Pattern();
+        var match = pattern.Match(input.Trim());
         if (!match.Success)
             return null;
 
-        var book = BibleBookCatalog.FindByName(match.Groups["book"].Value, books);
+        var typed = match.Groups["book"].Value;
+        var book = BibleBookLanguages.Find(typed, language) ?? BibleBookCatalog.FindByName(typed, books);
         if (book is null)
             return null;
 

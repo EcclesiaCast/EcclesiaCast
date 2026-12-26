@@ -10406,4 +10406,34 @@ Detalhe: {0}</value>
   <data name="Principal.Salida.EnVentana" xml:space="preserve">
     <value>⧉ Em uma janela</value>
   </data>
+  <data name="Biblia.Grupo.Ley" xml:space="preserve">
+    <value>Lei</value>
+  </data>
+  <data name="Biblia.Grupo.Historicos" xml:space="preserve">
+    <value>Históricos</value>
+  </data>
+  <data name="Biblia.Grupo.Poeticos" xml:space="preserve">
+    <value>Poéticos</value>
+  </data>
+  <data name="Biblia.Grupo.ProfetasMayores" xml:space="preserve">
+    <value>Profetas maiores</value>
+  </data>
+  <data name="Biblia.Grupo.ProfetasMenores" xml:space="preserve">
+    <value>Profetas menores</value>
+  </data>
+  <data name="Biblia.Grupo.Evangelios" xml:space="preserve">
+    <value>Evangelhos</value>
+  </data>
+  <data name="Biblia.Grupo.Hechos" xml:space="preserve">
+    <value>Atos</value>
+  </data>
+  <data name="Biblia.Grupo.CartasDePablo" xml:space="preserve">
+    <value>Cartas de Paulo</value>
+  </data>
+  <data name="Biblia.Grupo.CartasGenerales" xml:space="preserve">
+    <value>Cartas gerais</value>
+  </data>
+  <data name="Biblia.Grupo.Apocalipsis" xml:space="preserve">
+    <value>Apocalipse</value>
+  </data>
 </root>
