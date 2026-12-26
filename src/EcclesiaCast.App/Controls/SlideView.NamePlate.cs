@@ -33,6 +33,9 @@ public partial class SlideView
 
     private const double MediaHeight = 148;
     private int _plateVersion;
+
+    /// <summary>True while the card on the screen is on its way out.</summary>
+    private bool _plateLeaving;
     private string? _plateMediaPath;
 
     /// <summary>The style the card on the screen was drawn with: it also leaves the way that style says.</summary>
@@ -57,7 +60,9 @@ public partial class SlideView
             CoverWords(QuickTextBesidePlate.HiddenByPlate(Slide), Math.Min(200, style.EnterMs));
             MakeRoomForPlate();
 
-            var wasHidden = NamePlateLayer.Visibility != Visibility.Visible;
+            // One on its way out would end up unseen: the new one comes in again.
+            var wasHidden = NamePlateLayer.Visibility != Visibility.Visible || _plateLeaving;
+            _plateLeaving = false;
             NamePlateLayer.Visibility = Visibility.Visible;
             if (AnimateTransitions && wasHidden && style.EnterMs > 0)
                 AnimatePlateIn(style);
@@ -71,6 +76,7 @@ public partial class SlideView
             if (version != _plateVersion)
                 return;
 
+            _plateLeaving = false;
             ResetPlateMotion();
             NamePlateLayer.Visibility = Visibility.Collapsed;
             StopPlateMedia();
@@ -80,9 +86,14 @@ public partial class SlideView
         }
 
         if (AnimateTransitions && NamePlateLayer.Visibility == Visibility.Visible && _plateStyle.ExitMs > 0)
+        {
+            _plateLeaving = true;
             AnimatePlateOut(_plateStyle, Remove);
+        }
         else
+        {
             Remove();
+        }
     }
 
     private bool _wordsCovered;

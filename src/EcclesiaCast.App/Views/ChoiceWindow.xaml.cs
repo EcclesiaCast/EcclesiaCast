@@ -27,7 +27,8 @@ public partial class ChoiceWindow : Window
             var index = i;
             var button = new Button
             {
-                Content = options[i],
+                // A long one (the name of a document) goes on in a second line.
+                Content = new TextBlock { Text = options[i], TextWrapping = TextWrapping.Wrap },
                 Padding = new Thickness(16, 10, 16, 10),
                 Margin = new Thickness(0, i == 0 ? 0 : 8, 0, 0),
                 HorizontalContentAlignment = HorizontalAlignment.Left,

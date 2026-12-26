@@ -18,10 +18,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la interfaz nueva, si prendés la salida o el escenario encima de la Multivista, ésta vuelve sola a tu
   pantalla. El degradé en diagonal sale igual que en la de siempre también en una pantalla que no es 16:9, y
   los avisos con opciones largas ya no se cortan.
-- El desenfoque se ve igual en LIVE, PREVIEW, la Multivista y «Propiedades» que en la pantalla. Antes las
-  vistas chicas lo mostraban mucho más fuerte de lo que salía.
-- Si pegás otra vez el link de un video de YouTube que quedó sin bajar, el programa ofrece descargarlo en vez
-  de decir sólo que ya estaba.
 - En la interfaz nueva, Mayús+F10 abre los menús del clic derecho, y la tecla Menú ahora también los abre en la
   lista de canciones y sermones y en la del culto.
 - En la interfaz nueva, si la Multivista quedó guardada en la pantalla de la salida o del escenario y están
@@ -755,7 +751,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   estás diseñando, con un botón para cambiarla. El lienzo, la vista previa, las miniaturas y la
   galería de diseños usan esa forma. Con una pantalla 16:9 no cambia nada.
 - El título de las ventanas de diseño dice qué canción o qué sermón estás editando.
-
 - **Imágenes y figuras en las diapositivas** (editor de canciones y sermones):
   imágenes PNG sin fondo (o JPG), rectángulos, rectángulos redondeados,
   círculos y líneas, con opacidad, delante o detrás de la letra.
@@ -798,7 +793,6 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   PC tiene su propio recuadro, con el nombre de la PC y con el número IP, cada una con su botón
   «Copiar», y el aviso del firewall. Las capas y la pantalla completa se copian para esta PC o para
   otra. La ventana pasó a dos columnas.
-
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.
@@ -843,13 +837,11 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
   «Horizontal 16:9» o «Vertical 9:16», aparte de las pantallas. En vertical la página de OBS
   (/salida y las demás) arma la letra, las placas, la cuenta regresiva y los medios en un 9:16:
   en OBS la fuente va en 1080×1920. La pestaña TRANSMISIÓN y la Multivista toman esa forma.
-
 - **Diapositiva de título y diapositiva final en las canciones** (pedido del formulario): en
   Ajustes → Canciones, dos casillas apagadas de entrada. Una suma al principio de cada canción una
   diapositiva con el título y el autor; la otra, al final, una vacía donde se ve sólo el fondo. Las
   pone el programa al abrir la canción y no se guardan en la letra: al apagar la casilla
   desaparecen de todas. Los sermones no las llevan.
-
 - **Videos de YouTube en 1080p con un botón.** Si falta ffmpeg, la ventana de la descarga muestra
   «Activar 1080p»: el programa lo baja solo (unos 110 MB, una única vez) y empieza el video de nuevo en
   la mejor calidad. También sirve para las copias livianas y los GIF animados. Si no se puede bajar, el
@@ -887,25 +879,42 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
-Las primeras, hasta la de «NaN», valen para las dos interfaces: la nueva y la anterior.
-
+- La cuenta regresiva sólo corre si está en vivo, en la pantalla o en la transmisión. Con la salida
+  apagada (o si la cuenta no sale en ningún lado) queda detenida y sigue desde ahí al prenderla. La
+  cuenta «hasta una hora» (por ejemplo 10:30) sigue el reloj como antes.
+- El panel del centro a veces no seguía a la pestaña elegida: volvía vacío o con la Biblia si el
+  buscador escondía la última canción abierta, y el ícono «Canciones» de la columna achicada no
+  la traía de vuelta desde Sermones.
+- **El fondo propio de una canción ya no queda en negro** al volver a proyectarla después de un
+  video «encima de todo»: al sacarse el video, la canción vuelve a poner su fondo.
+- **El desenfoque se ve igual en LIVE, PREVIEW, la Multivista y «Propiedades» que en la pantalla.** Antes las
+  vistas chicas lo mostraban mucho más fuerte de lo que salía.
+- **La Multivista ya no queda tapada:** si está en la pantalla de la salida o del escenario, vuelve sola a la tuya.
+- **YouTube:** si pegás otra vez el link de un video que quedó sin bajar, el programa ofrece descargarlo en vez
+  de decir sólo que ya estaba.
+- Los avisos con opciones largas (el nombre de un documento, por ejemplo) ya no se cortan.
+- **Cambiar rápido una placa de nombre por otra ya no la deja invisible.** Si mostrabas una placa
+  mientras la anterior todavía se estaba yendo, la nueva desaparecía con ella; ahora entra y se ve.
 - **Editar la letra ya no pierde las diapositivas que sólo tienen imagen**, y cada diseño sigue a
   sus palabras aunque agregues, partas, saques o corrijas párrafos, también todo a la vez. Una canción
-  que es sólo de imágenes también se puede abrir y guardar. Al unir dos párrafos, si uno solo tenía diseño, queda ése.
-- **Una diapositiva con letra agregada desde el diseño («Nueva») ya no les pasa su nombre** a los párrafos numerados que
-  la siguen al guardar la letra.
+  que es sólo de imágenes también se puede abrir y guardar. Al unir dos párrafos, si uno solo tenía
+  diseño, queda ése.
+- **Una diapositiva con letra agregada desde el diseño («Nueva») ya no les pasa su nombre** a los
+  párrafos numerados que la siguen al guardar la letra.
 - **«Aplicar formato a todas» ya no cambia el fondo propio** de las demás diapositivas.
 - **Sacar el patrón de prueba ya no apaga la salida ni el escenario** si mientras tanto proyectaste
-  algo, diste play o adelantaste un video o una imagen con tiempo, sacaste el fondo (F4), elegiste otro logo,
-  pusiste, cambiaste o pausaste una cuenta regresiva (también si sale sólo en la transmisión), mandaste notas al
-  escenario o los prendiste vos. Y si lo que cambió fue solo (terminó una imagen, un video o la cuenta, «Seguir la
-  canción» pasó de diapositiva, se redibujó la que estaba), la salida que prendió el patrón se apaga con él.
+  algo, diste play a un video o a una imagen con tiempo, pusiste, pausaste o seguiste una cuenta regresiva,
+  mandaste notas al escenario o los prendiste vos. Tampoco si adelantaste el video, elegiste otro logo,
+  la cuenta sale sólo en la transmisión o le tildaste «📡 Sale en la transmisión». Y si lo que cambió fue solo (terminó una imagen, un video o
+  la cuenta, «Seguir la canción» pasó de diapositiva, se redibujó la que estaba), la salida que prendió
+  el patrón se apaga con él.
 - **Cerrar una ventana que estabas proyectando, o apagar «🔴 En vivo» de una página web, con la salida apagada, ya
   no prende la salida.**
 - **«Destacar» ya no marca los títulos de sección** (`[Coro]`) ni deja asteriscos sueltos, y apretado
   otra vez saca el destacado de varios renglones.
 - **«Restablecer diapositiva» ya no borra** las imágenes, figuras, el fondo propio ni los cuadros con
-  su texto o su QR, y no vuelve el diseño guardado antes. En un sermón, el enlace de un QR ya no aparece escrito como título.
+  su texto o su QR, y no vuelve el diseño guardado antes. En un sermón, el enlace de un QR ya no
+  aparece escrito como título.
 - **Poner un diseño de «Mis diseños»** pregunta antes si va a sacar imágenes o figuras, y ya no pierde
   un texto o un QR cuando el diseño tiene en ese lugar un cuadro del otro tipo.
 - **Cambiar o rehacer un pasaje** conserva el fondo propio, las imágenes de cada diapositiva y los
@@ -913,9 +922,8 @@ Las primeras, hasta la de «NaN», valen para las dos interfaces: la nueva y la 
   tengan o no la misma cantidad por diapositiva. Si no queda ningún versículo del anterior, lo de cada
   diapositiva (cuadros, QR, imágenes, fondo) pasa a la que ocupa su lugar, y lo que sobra, a la última (de
   varios fondos queda el primero).
-- **«Aplicar formato a las de este tipo» y «Pegar formato»** ya no convierten un cuadro de texto en un QR, ni
-  repiten o pierden la cita o los cuadros propios entre un pasaje con el formato de la Biblia y uno con el
-  del sermón. Desde la grilla y desde el editor da lo mismo.
+- **«Aplicar formato a las de este tipo» y «Pegar formato»** ya no convierten un cuadro de texto en un QR, y la
+  cita toma el formato de la cita aunque haya un QR antes que ella.
 - **La actualización espera** si el antivirus tiene abierto el instalador recién bajado, en vez de decir
   que no se pudo descargar.
 - **Abrir el programa cuando ya está abierto como administrador** avisa que ya está abierto, en vez de dar error.
@@ -927,28 +935,11 @@ Las primeras, hasta la de «NaN», valen para las dos interfaces: la nueva y la 
 - **Con un nombre de diseño ya usado, Esc cancela** en vez de guardar un segundo diseño.
 - **«▶ Reproducir» en «Propiedades del medio»** muestra el desenfoque como en la salida, no mucho más borroso.
 - **Escribir «NaN» o «Infinity»** en un campo de números ya no se toma como valor.
-- La cuenta regresiva sólo corre si está en vivo, en la pantalla o en la transmisión. Con la salida
-  apagada (o si la cuenta no sale en ningún lado) queda detenida y sigue desde ahí al prenderla. La
-  cuenta «hasta una hora» (por ejemplo 10:30) sigue el reloj como antes.
-- El panel del centro a veces no seguía a la pestaña elegida: volvía vacío o con la Biblia si el
-  buscador escondía la última canción abierta, y el ícono «Canciones» de la columna achicada no
-  la traía de vuelta desde Sermones.
-- **El fondo propio de una canción ya no queda en negro** al volver a proyectarla después de un
-  video «encima de todo»: al sacarse el video, la canción vuelve a poner su fondo.
-- **Una copia hecha en una Mac se restaura bien en Windows.** Sus imágenes, videos y música que no
-  vienen adentro cuentan como «archivos que faltan» y se pueden buscar en una carpeta (antes no
-  aparecían). Un nombre con acento escrito en la Mac («Canción») ahora es el mismo que el escrito
-  en Windows: al sumar una copia se reconoce como repetido, y «Buscar archivos que faltan…» lo
-  encuentra en la carpeta. Un archivo de la Mac con un signo que Windows no acepta en un nombre
-  («¿Quién es?.jpg») ya no hace fallar toda la restauración: llega como «¿Quién es_.jpg». Sumar
-  dos veces la misma copia de la Mac no repite sus medios. Ningún archivo de una copia, por raro
-  que sea su nombre, puede quedar fuera de la carpeta `medios` del programa.
-- «Buscar fondos en Pixabay»: un video con un tamaño disparatado ya no puede cerrar el programa al
-  pasarle el mouse por encima; se queda la miniatura.
-- La ayuda de «Buscar en internet…», en el menú de agregar canciones, nombra también el himnario.
 - **Arrastrar una diapositiva con «Líneas por diapositiva» la dejaba en otro lugar.** Con las
   estrofas partidas en varias tarjetas, el lugar se contaba por tarjetas y no por estrofas, y la
   diapositiva caía corrida. Ahora cae donde marca la raya.
+- «Buscar fondos en Pixabay»: un video con un tamaño disparatado ya no puede cerrar el programa al
+  pasarle el mouse por encima; se queda la miniatura.
 - **Cambiar la pantalla del escenario con el escenario prendido lo mueve en el momento.** Antes, elegir
   otra pantalla en el ▾ al lado de 🎭 (o en Ajustes → Pantallas) no hacía nada hasta apagar y volver a
   prender el escenario, y recién ahí se guardaba la elección. Ahora se mueve ahí mismo y queda guardada
@@ -965,6 +956,15 @@ Las primeras, hasta la de «NaN», valen para las dos interfaces: la nueva y la 
   quinto PIN distinto equivocado, aunque lleguen todos seguidos, y hay un tope entre todos los
   equipos (los que ya habían entrado siguen funcionando). Acertar el PIN de OBS ya no borra los fallos
   del PIN del celular.
+- **Una copia hecha en una Mac se restaura bien en Windows.** Sus imágenes, videos y música que no
+  vienen adentro cuentan como «archivos que faltan» y se pueden buscar en una carpeta (antes no
+  aparecían). Un nombre con acento escrito en la Mac («Canción») ahora es el mismo que el escrito
+  en Windows: al sumar una copia se reconoce como repetido, y «Buscar archivos que faltan…» lo
+  encuentra en la carpeta. Un archivo de la Mac con un signo que Windows no acepta en un nombre
+  («¿Quién es?.jpg») ya no hace fallar toda la restauración: llega como «¿Quién es_.jpg». Sumar
+  dos veces la misma copia de la Mac no repite sus medios. Ningún archivo de una copia, por raro
+  que sea su nombre, puede quedar fuera de la carpeta `medios` del programa.
+- La ayuda de «Buscar en internet…», en el menú de agregar canciones, nombra también el himnario.
 - Reordenado (sin cambios para quien usa el programa en Windows): la línea de la Mac trae main
   (1.6.x) y lleva a la parte común lo que se puede compartir: el lector de canciones de PowerPoint,
   el aviso de poco espacio, las copias de los ajustes de la transmisión, los menús de sermones y de

@@ -83,6 +83,10 @@ public sealed class FramedMediaPreview : Grid
     /// cards keep the 16:9 they always had.
     /// </summary>
     private double CanvasWidth => ShowOutside ? OutputCanvas.Main.Current.Width : 1920;
+
+    /// <summary>How wide the picture really is on the output: what its blur is measured on.</summary>
+    private double BlurWidth => ShowOutside ? OutputCanvas.Main.PictureWidth : 1920;
+
     private double CanvasHeight => ShowOutside ? OutputCanvas.Main.Current.Height : 1080;
 
     // Layers, bottom to top. The picture is always there; the rest are made
@@ -187,7 +191,7 @@ public sealed class FramedMediaPreview : Grid
         _video.Show(silent);
         // In the proportion of this preview, as the still below it: the whole
         // amount on a small picture looks far blurrier than on the output.
-        _video.SetBlur(PreviewBlur.Amount(Blur, ScreenWidth, CanvasWidth));
+        _video.SetBlur(PreviewBlur.Amount(Blur, ScreenWidth, BlurWidth));
     }
 
     public MediaItem? Media
@@ -365,7 +369,7 @@ public sealed class FramedMediaPreview : Grid
     {
         // The output's radius is in pixels of its canvas; the same
         // proportion is kept at whatever size this preview has.
-        var radius = PreviewBlur.Amount(Blur, ScreenWidth, CanvasWidth) * 0.6;
+        var radius = PreviewBlur.Amount(Blur, ScreenWidth, BlurWidth) * 0.6;
 
         // Through the framing, which knows how much it scales the picture.
         MediaFraming.SetBlur(_picture, radius < 0.3 ? 0 : radius);

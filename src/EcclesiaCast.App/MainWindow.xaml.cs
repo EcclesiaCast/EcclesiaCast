@@ -1011,13 +1011,35 @@ public partial class MainWindow : Window, Views.ISettingsHost
             return;
 
         _multiview = new Views.MultiviewWindow(_settings.Store) { Owner = this, DataContext = vm };
+        vm.PropertyChanged += OnChanged;
         _multiview.Closed += (_, _) =>
         {
+            vm.PropertyChanged -= OnChanged;
             _multiview = null;
             vm.IsMultiviewOpen = false;
         };
         vm.IsMultiviewOpen = true;
         _multiview.Show();
+        KeepInSight();
+
+        // The output or the stage may be turned on over it, or be there already.
+        void OnChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName is nameof(MainViewModel.IsProjecting) or nameof(MainViewModel.IsStageVisible)
+                or nameof(MainViewModel.SelectedDisplay) or nameof(MainViewModel.SelectedStageDisplay))
+                KeepInSight();
+        }
+
+        void KeepInSight()
+        {
+            var covered = new List<Core.Displays.DisplayInfo>();
+            if (vm.IsProjecting && vm.SelectedDisplay is { BroadcastOnly: false, Floating: false } output)
+                covered.Add(output.Info);
+            if (vm.IsStageVisible && vm.SelectedStageDisplay is { } stage)
+                covered.Add(stage.Info);
+            if (covered.Count > 0)
+                _multiview?.ComeOutFrom(covered, this);
+        }
     }
 
     /// <summary>Opens the transitions window over <paramref name="owner"/> (the menu and the Ajustes window share it).</summary>
