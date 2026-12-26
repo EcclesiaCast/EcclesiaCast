@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using EcclesiaCast.Presentation.Services;
@@ -21,10 +22,10 @@ public sealed partial class AboutWindow : Window
     {
         InitializeComponent();
         _shell = shell;
-        VersionText.Text = $"versión {version}";
+        VersionText.Text = string.Format(Textos.AcercaDe_Version, version);
         DonateLine.IsVisible = AppInfo.HasDonateUrl;
         if (firstRun)
-            CloseButton.Content = "Aceptar";
+            CloseButton.Content = Textos.Versiculos_Pregunta_Aceptar;
     }
 
     private void GitHub_Click(object? sender, RoutedEventArgs e) => OpenLink(GitHubUrl);

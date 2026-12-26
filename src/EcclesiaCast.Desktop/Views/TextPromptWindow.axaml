@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.TextPromptWindow"
         Width="420" SizeToContent="Height" CanResize="False">
     <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
@@ -15,9 +16,9 @@
         <TextBox Grid.Row="3" Name="SecondValueBox" Padding="8,6" FontSize="14" IsVisible="False"/>
 
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
-            <Button Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True"
+            <Button Content="{t:T Actualizar.Cancelar}" Theme="{StaticResource DarkButton}" IsCancel="True"
                     Padding="18,9" Click="Cancel_Click"/>
-            <Button Content="Aceptar" Theme="{StaticResource AccentButton}" IsDefault="True"
+            <Button Content="{t:T Versiculos.Pregunta.Aceptar}" Theme="{StaticResource AccentButton}" IsDefault="True"
                     Padding="18,9" Margin="10,0,0,0" Click="Accept_Click"/>
         </StackPanel>
     </Grid>

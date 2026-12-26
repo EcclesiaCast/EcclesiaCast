@@ -1,7 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.NoticeWindow"
-        Title="EcclesiaCast"
+        Title="{t:T Marca.EcclesiaCast}"
         Width="460" SizeToContent="Height"
         CanResize="False" ShowInTaskbar="False">
     <StackPanel Margin="20">

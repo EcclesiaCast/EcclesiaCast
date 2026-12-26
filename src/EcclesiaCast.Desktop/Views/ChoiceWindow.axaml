@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.ChoiceWindow"
         Width="440" SizeToContent="Height"
         CanResize="False" ShowInTaskbar="False">
@@ -15,7 +16,7 @@
         <CheckBox Name="RememberBox" IsVisible="False" Margin="0,14,0,0"
                   Foreground="{StaticResource MutedBrush}"/>
 
-        <Button Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True"
+        <Button Content="{t:T Actualizar.Cancelar}" Theme="{StaticResource DarkButton}" IsCancel="True"
                 Padding="18,9" Margin="0,14,0,0" HorizontalAlignment="Right" Click="Cancel_Click"/>
     </StackPanel>
 </Window>

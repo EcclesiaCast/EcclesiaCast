@@ -4,7 +4,7 @@
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.WebSongSearchWindow"
-        Title="Buscar canciones en internet"
+        Title="{t:T Canciones.Web.Titulo}"
         Width="980" Height="680"
         MinWidth="760" MinHeight="480">
     <Window.Styles>
@@ -17,7 +17,7 @@
 
     <Grid Margin="16" RowDefinitions="Auto,Auto,*,Auto">
         <DockPanel Grid.Row="0">
-            <Button DockPanel.Dock="Right" Content="Buscar" Theme="{StaticResource AccentButton}"
+            <Button DockPanel.Dock="Right" Content="{t:T Canciones.Web.Buscar}" Theme="{StaticResource AccentButton}"
                     Padding="22,0" Margin="8,0,0,0" VerticalAlignment="Stretch" Click="Search_Click"/>
             <TextBox Name="QueryBox" FontSize="18" Padding="12,8"/>
         </DockPanel>
@@ -45,7 +45,7 @@
                                     <TextBlock DockPanel.Dock="Right" Text="{t:T Canciones.Web.Importada}"
                                                Foreground="#4CC38A" FontSize="12" FontWeight="SemiBold"
                                                VerticalAlignment="Center" Margin="6,0,0,0"
-                                               ToolTip.Tip="Ya la importaste"
+                                               ToolTip.Tip="{t:T Canciones.Web.YaImportadaAyuda}"
                                                IsVisible="{Binding Imported}"/>
                                     <StackPanel>
                                         <TextBlock Text="{Binding Hit.Title}" Foreground="White" FontSize="14"
@@ -64,21 +64,21 @@
             <Grid Grid.Column="2" RowDefinitions="Auto,Auto,*,Auto">
                 <Grid Grid.Row="0" ColumnDefinitions="3*,12,2*">
                     <StackPanel Grid.Column="0">
-                        <TextBlock Text="Título" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{t:T Canciones.Web.CampoTitulo}" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
                         <TextBox Name="TitleBox" Padding="8,6" FontSize="14"/>
                     </StackPanel>
                     <StackPanel Grid.Column="2">
-                        <TextBlock Text="Artista" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{t:T Canciones.Web.CampoArtista}" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
                         <TextBox Name="ArtistBox" Padding="8,6" FontSize="14"/>
                     </StackPanel>
                 </Grid>
 
                 <DockPanel Grid.Row="1" Margin="0,12,0,4">
                     <HyperlinkButton Name="SourceLink" DockPanel.Dock="Right" Classes="inline"
-                                     Content="Ver en la web" FontSize="11" VerticalAlignment="Bottom"
+                                     Content="{t:T Canciones.Web.VerEnLaWeb}" FontSize="11" VerticalAlignment="Bottom"
                                      IsVisible="False" Click="OpenSource_Click"/>
                     <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
-                               Text="Letra · cada párrafo es una diapositiva. Revisala antes de importar: podés corregirla acá mismo."/>
+                               Text="{t:T Canciones.Web.LetraAyuda}"/>
                 </DockPanel>
 
                 <TextBox Grid.Row="2" Name="LyricsBox"
@@ -112,10 +112,10 @@
                        FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
                        MaxWidth="560"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Name="ImportButton" Content="Importar a la biblioteca"
+                <Button Name="ImportButton" Content="{t:T Canciones.Web.Importar}"
                         Theme="{StaticResource AccentButton}" Padding="20,8"
                         IsEnabled="False" Click="Import_Click"/>
-                <Button Content="Cerrar" Theme="{StaticResource DarkButton}" Padding="20,8"
+                <Button Content="{t:T Actualizar.Cerrar}" Theme="{StaticResource DarkButton}" Padding="20,8"
                         Margin="8,0,0,0" IsCancel="True" Click="Close_Click"/>
             </StackPanel>
         </DockPanel>

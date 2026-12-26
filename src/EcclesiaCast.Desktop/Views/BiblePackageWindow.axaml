@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.BiblePackageWindow"
         x:DataType="vm:BiblePackageViewModel"
         Title="{Binding Title}"
@@ -12,7 +13,7 @@
 
         <StackPanel Grid.Row="1" Name="GroupPanel" Orientation="Horizontal" Margin="0,0,0,10"
                     IsVisible="{Binding HasGroups}">
-            <TextBlock Text="Idioma:" Foreground="{StaticResource MutedBrush}"
+            <TextBlock Text="{t:T PaqueteBiblias.Idioma}" Foreground="{StaticResource MutedBrush}"
                        FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
             <ComboBox Name="GroupPicker" Width="200" ItemsSource="{Binding Groups}"
                       SelectedItem="{Binding SelectedGroup, Mode=TwoWay}"/>
@@ -47,16 +48,16 @@
 
         <DockPanel Grid.Row="4" Margin="0,16,0,0">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                <Button Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True" Padding="18,9"
+                <Button Content="{t:T Actualizar.Cancelar}" Theme="{StaticResource DarkButton}" IsCancel="True" Padding="18,9"
                         Click="Cancel_Click"/>
                 <Button Name="AcceptButton" Content="{Binding AcceptButtonText}"
                         Theme="{StaticResource AccentButton}" Click="Accept_Click"
                         Padding="18,9" Margin="10,0,0,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
-                <Button Content="Todas" FontSize="11" Padding="10,3" VerticalAlignment="Stretch"
+                <Button Content="{t:T PaqueteBiblias.Todas}" FontSize="11" Padding="10,3" VerticalAlignment="Stretch"
                         Theme="{StaticResource DarkButton}" Click="CheckAll_Click"/>
-                <Button Content="Ninguna" FontSize="11" Padding="10,3" Margin="4,0,0,0" VerticalAlignment="Stretch"
+                <Button Content="{t:T PaqueteBiblias.Ninguna}" FontSize="11" Padding="10,3" Margin="4,0,0,0" VerticalAlignment="Stretch"
                         Theme="{StaticResource DarkButton}" Click="CheckNone_Click"/>
             </StackPanel>
         </DockPanel>

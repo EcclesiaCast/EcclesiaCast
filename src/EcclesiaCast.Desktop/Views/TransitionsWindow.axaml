@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.TransitionsWindow"
-        Title="Transiciones de la pantalla"
+        Title="{t:T Transiciones.Titulo}"
         Width="500" SizeToContent="Height"
         CanResize="False" ShowInTaskbar="False">
     <Window.Styles>
@@ -23,49 +24,49 @@
     </Window.Styles>
     <StackPanel Margin="20">
         <TextBlock Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap"
-                   Text="Cuánto tarda en aparecer o desaparecer cada cosa, en segundos. Con 0 corta de golpe. La transición de la letra se elige en cada tema (Proyección → Temas…)."/>
+                   Text="{t:T Transiciones.Ayuda}"/>
 
         <Grid Margin="0,16,0,0" ColumnDefinitions="*,Auto,Auto">
-            <TextBlock Classes="row" Text="{controls:Keys 'Logo (F3)'}"/>
+            <TextBlock Classes="row" Text="{t:T Transiciones.Logo}"/>
             <controls:NumericField Name="LogoField" Grid.Column="1" Minimum="0" Maximum="10" Step="0.1" Decimals="1"/>
-            <TextBlock Grid.Column="2" Text="s" Margin="6,0,0,0" Classes="row unit"/>
+            <TextBlock Grid.Column="2" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="row unit"/>
         </Grid>
         <TextBlock Classes="hint"
-                   Text="El logo aparece y desaparece fundiéndose en este tiempo."/>
+                   Text="{t:T Transiciones.LogoAyuda}"/>
 
         <Grid ColumnDefinitions="*,Auto,Auto">
-            <TextBlock Classes="row" Text="Cambio de imagen o video"/>
+            <TextBlock Classes="row" Text="{t:T Transiciones.Cambio}"/>
             <controls:NumericField Name="MediaField" Grid.Column="1" Minimum="0" Maximum="10" Step="0.1" Decimals="1"/>
-            <TextBlock Grid.Column="2" Text="s" Margin="6,0,0,0" Classes="row unit"/>
+            <TextBlock Grid.Column="2" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="row unit"/>
         </Grid>
         <TextBlock Classes="hint"
-                   Text="Cuánto tarda la imagen nueva en reemplazar a la anterior. Con un video pesado conviene dejarlo corto."/>
+                   Text="{t:T Transiciones.CambioAyuda}"/>
 
         <Grid ColumnDefinitions="*,Auto,Auto">
-            <TextBlock Classes="row" Text="{controls:Keys 'Pantalla negra (F1)'}"/>
+            <TextBlock Classes="row" Text="{t:T Transiciones.Negro}"/>
             <controls:NumericField Name="BlackField" Grid.Column="1" Minimum="0" Maximum="10" Step="0.1" Decimals="1"/>
-            <TextBlock Grid.Column="2" Text="s" Margin="6,0,0,0" Classes="row unit"/>
+            <TextBlock Grid.Column="2" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="row unit"/>
         </Grid>
         <TextBlock Classes="hint"
-                   Text="La pantalla se va a negro y vuelve en este tiempo."/>
+                   Text="{t:T Transiciones.NegroAyuda}"/>
 
         <Grid ColumnDefinitions="*,Auto,Auto">
-            <TextBlock Classes="row" Text="Apagar la salida (Esc)"/>
+            <TextBlock Classes="row" Text="{t:T Transiciones.Apagar}"/>
             <controls:NumericField Name="OutputField" Grid.Column="1" Minimum="0" Maximum="10" Step="0.1" Decimals="1"/>
-            <TextBlock Grid.Column="2" Text="s" Margin="6,0,0,0" Classes="row unit"/>
+            <TextBlock Grid.Column="2" Text="{t:T Transmision.Estilos.Segundos}" Margin="6,0,0,0" Classes="row unit"/>
         </Grid>
         <TextBlock Classes="hint"
-                   Text="Al apagar la proyección, la pantalla se funde a negro antes de cerrarse. Con 0 se apaga de golpe."/>
+                   Text="{t:T Transiciones.ApagarAyuda}"/>
 
         <TextBlock Foreground="{StaticResource FaintBrush}" FontSize="11" TextWrapping="Wrap"
-                   Text="{controls:Keys 'Con el modo PC de bajo rendimiento todo corta de golpe, sin importar estos tiempos.'}"/>
+                   Text="{t:T Transiciones.BajoRendimiento}"/>
 
         <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
-            <Button Content="Valores de fábrica" Theme="{StaticResource DarkButton}" Padding="14,8"
+            <Button Content="{t:T Transiciones.Fabrica}" Theme="{StaticResource DarkButton}" Padding="14,8"
                     Click="Defaults_Click"/>
-            <Button Content="Guardar" Theme="{StaticResource AccentButton}" IsDefault="True"
+            <Button Content="{t:T Musica.YouTube.Guardar}" Theme="{StaticResource AccentButton}" IsDefault="True"
                     Click="Save_Click" Padding="20,8" Margin="140,0,0,0"/>
-            <Button Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True"
+            <Button Content="{t:T Actualizar.Cancelar}" Theme="{StaticResource DarkButton}" IsCancel="True"
                     Padding="20,8" Margin="8,0,0,0" Click="Cancel_Click"/>
         </StackPanel>
     </StackPanel>

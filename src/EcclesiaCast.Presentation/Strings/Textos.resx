@@ -9177,4 +9177,1038 @@ Mientras tanto, en la pantalla quedó negro.</value>
     <value>{0}×{1}, {2:0} cuadros por segundo</value>
     <comment>Video pesado que se puede copiar más liviano.</comment>
   </data>
+  <data name="Canciones.Editor.Titulo" xml:space="preserve">
+    <value>Canción</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CampoTitulo" xml:space="preserve">
+    <value>Título *</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CampoArtista" xml:space="preserve">
+    <value>Artista</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CampoCopyright" xml:space="preserve">
+    <value>Copyright / CCLI</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CampoTema" xml:space="preserve">
+    <value>Tema de proyección</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.TemaAyuda" xml:space="preserve">
+    <value>'(Tema principal)' sigue al tema principal de las canciones. Para retocar el tema de esta canción: clic derecho en la canción → Tema de esta canción…</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CampoLetra" xml:space="preserve">
+    <value>Letra *</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.MarcarComo" xml:space="preserve">
+    <value>Marcar como:</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.Coro" xml:space="preserve">
+    <value>Coro</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.CoroAyuda" xml:space="preserve">
+    <value>Pone [Coro] arriba del párrafo donde está el cursor</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.Estrofa" xml:space="preserve">
+    <value>Estrofa</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.EstrofaAyuda" xml:space="preserve">
+    <value>Pone [Estrofa 1], [Estrofa 2]… arriba del párrafo donde está el cursor: se numera sola</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.Puente" xml:space="preserve">
+    <value>Puente</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.PuenteAyuda" xml:space="preserve">
+    <value>Pone [Puente] arriba del párrafo donde está el cursor</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.Final" xml:space="preserve">
+    <value>Final</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.FinalAyuda" xml:space="preserve">
+    <value>Pone [Final] arriba del párrafo donde está el cursor</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.Guardar" xml:space="preserve">
+    <value>Guardar</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Importar.Buscando" xml:space="preserve">
+    <value>Buscando…</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.Holyrics.AbrirAyuda" xml:space="preserve">
+    <value>Elegí los archivos .json o .txt que guardaste desde Holyrics</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.Holyrics.Panel" xml:space="preserve">
+    <value>Los archivos .json o .txt que guardaste desde Holyrics.</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.Todas" xml:space="preserve">
+    <value>Todas</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.TodasAyuda" xml:space="preserve">
+    <value>Marcar todas</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.Ninguna" xml:space="preserve">
+    <value>Ninguna</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.YaEsta" xml:space="preserve">
+    <value>Si una canción ya está en la biblioteca (mismo título), el programa pregunta qué hacer: reemplazarla, guardar las dos o descartar la nueva.</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.ElegirCarpeta" xml:space="preserve">
+    <value>Elegir carpeta…</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Importar.Boton" xml:space="preserve">
+    <value>Importar</value>
+    <comment>Importar canciones desde otros programas.</comment>
+  </data>
+  <data name="Canciones.Web.Titulo" xml:space="preserve">
+    <value>Buscar canciones en internet</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.Buscar" xml:space="preserve">
+    <value>Buscar</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.YaImportadaAyuda" xml:space="preserve">
+    <value>Ya la importaste</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.CampoTitulo" xml:space="preserve">
+    <value>Título</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.CampoArtista" xml:space="preserve">
+    <value>Artista</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.VerEnLaWeb" xml:space="preserve">
+    <value>Ver en la web</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.LetraAyuda" xml:space="preserve">
+    <value>Letra · cada párrafo es una diapositiva. Revisala antes de importar: podés corregirla acá mismo.</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Web.Importar" xml:space="preserve">
+    <value>Importar a la biblioteca</value>
+    <comment>Buscar canciones en internet.</comment>
+  </data>
+  <data name="Canciones.Panel.AgregarNombre" xml:space="preserve">
+    <value>Agregar canciones</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.AgregarAyuda" xml:space="preserve">
+    <value>Agregar canciones: escribir una nueva desde cero, buscarla en internet, traerlas de ProPresenter o EasyWorship, o importar archivos</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.Agregar" xml:space="preserve">
+    <value> Agregar</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.AchicarAyuda" xml:space="preserve">
+    <value>Clic: achicar este panel para darle lugar a la playlist</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.ListaAyuda" xml:space="preserve">
+    <value>Doble clic proyecta · arrastrala a la playlist · clic derecho: más opciones</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Menu.EditarTexto" xml:space="preserve">
+    <value>Editar como texto plano</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Menu.Duplicar" xml:space="preserve">
+    <value>Duplicar canción</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Menu.Eliminar" xml:space="preserve">
+    <value>Eliminar canción</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.Vacio" xml:space="preserve">
+    <value>Todavía no hay canciones.</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.BuscarInternet" xml:space="preserve">
+    <value>Buscar en internet</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.Traer" xml:space="preserve">
+    <value>Traer de otro programa</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Canciones.Panel.Escribir" xml:space="preserve">
+    <value>Escribir una nueva</value>
+    <comment>Pestaña Canciones de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Dividir" xml:space="preserve">
+    <value>Dividir</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.DividirAyuda" xml:space="preserve">
+    <value>Dividir versículos largos: un versículo que pasa el máximo de caracteres sale en varias diapositivas. Queda guardado en el tema de la Biblia (🎨 Temas → Biblia).</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.MaximoAyuda" xml:space="preserve">
+    <value>Máximo de caracteres por diapositiva, de 50 a 500</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.FondoBiblia" xml:space="preserve">
+    <value>Fondo de la Biblia</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.LineasAyuda" xml:space="preserve">
+    <value>Cuántas líneas como máximo muestra cada diapositiva. Un párrafo largo se parte en varias; la canción guardada no cambia.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Lineas" xml:space="preserve">
+    <value>Líneas por diapositiva:</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.LineasNombre" xml:space="preserve">
+    <value>Líneas por diapositiva</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.LineasTodas" xml:space="preserve">
+    <value>Todas</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.TemaCancion" xml:space="preserve">
+    <value>Tema de esta canción</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.FondoCancion" xml:space="preserve">
+    <value>Fondo de esta canción</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.PlaylistNombre" xml:space="preserve">
+    <value>➕ Playlist</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.PlaylistAyuda" xml:space="preserve">
+    <value>Agregar la presentación entera a la playlist: las flechas pasan por sus páginas y siguen con lo que viene después</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Playlist" xml:space="preserve">
+    <value> Playlist</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.AhoraAyuda" xml:space="preserve">
+    <value>Lo que se está viendo en la pantalla ahora</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.EnVivo" xml:space="preserve">
+    <value>En vivo: </value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Insignia" xml:space="preserve">
+    <value>EN VIVO</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.TrabarNombre" xml:space="preserve">
+    <value>Trabar o destrabar el orden de las diapositivas</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.TrabadoAyuda" xml:space="preserve">
+    <value>El orden de las diapositivas está trabado: arrastrarlas no las mueve (así no se desacomodan sin querer). Clic para destrabarlo y poder moverlas.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.OrdenTrabado" xml:space="preserve">
+    <value>Orden trabado</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.DestrabadoAyuda" xml:space="preserve">
+    <value>Ahora se pueden arrastrar las diapositivas para cambiarlas de lugar. Clic para trabar el orden otra vez.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.OrdenDestrabado" xml:space="preserve">
+    <value>Orden destrabado</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Rehacer" xml:space="preserve">
+    <value>Rehacer</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Deshacer" xml:space="preserve">
+    <value>Deshacer</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.NuevaNombre" xml:space="preserve">
+    <value>Diapositiva nueva</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Nueva" xml:space="preserve">
+    <value> Diapositiva</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.BuscarNombre" xml:space="preserve">
+    <value>Buscar en la letra</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.BuscarAyuda" xml:space="preserve">
+    <value>Buscar en la letra de esta canción: marca las diapositivas que tienen esas palabras. Enter la proyecta · ↓ o F3 la siguiente · ↑ la anterior · Esc borra.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Buscar" xml:space="preserve">
+    <value>Buscar en la letra…</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Vacio" xml:space="preserve">
+    <value>Elegí una canción o buscá un pasaje bíblico (ej. "Juan 3:16")
+y sus diapositivas aparecen acá.
+
+Clic en una diapositiva la proyecta · doble clic en la lista arranca desde la primera
+· flechas ←→ navegan en vivo.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.MedioAyuda" xml:space="preserve">
+    <value>Doble clic en la playlist o este botón lo pone en pantalla.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.ProyectarNombre" xml:space="preserve">
+    <value>▶  Proyectar</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Proyectar" xml:space="preserve">
+    <value>  Proyectar</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.Tamano" xml:space="preserve">
+    <value>Tamaño de las diapositivas</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Diapositivas.Barra.TamanoAyuda" xml:space="preserve">
+    <value>Tamaño de las diapositivas. También: Ctrl + rueda del mouse sobre la grilla.</value>
+    <comment>Bloque de diapositivas de la ventana principal.</comment>
+  </data>
+  <data name="Playlist.ElegirAyuda" xml:space="preserve">
+    <value>Orden de la reunión: elegí la playlist que vas a usar hoy</value>
+    <comment>Playlist de la ventana principal.</comment>
+  </data>
+  <data name="Playlist.Vacia.Antes" xml:space="preserve">
+    <value>Arrastrá canciones acá (o clic derecho), pasajes con «</value>
+    <comment>Playlist de la ventana principal.</comment>
+  </data>
+  <data name="Playlist.Vacia.Despues" xml:space="preserve">
+    <value> Playlist»
+en Biblia y medios con clic derecho · doble clic proyecta.</value>
+    <comment>Playlist de la ventana principal.</comment>
+  </data>
+  <data name="Playlist.ListaAyuda" xml:space="preserve">
+    <value>Clic: ver sin proyectar · doble clic: proyectar · arrastrar: cambiar el orden · Supr: quitar</value>
+    <comment>Playlist de la ventana principal.</comment>
+  </data>
+  <data name="Playlist.Menu.Quitar" xml:space="preserve">
+    <value>Quitar de la playlist</value>
+    <comment>Playlist de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.AgregarPasajeAyuda" xml:space="preserve">
+    <value>Abre una cajita para agregar un pasaje a la playlist: ya trae el tramo escrito en el buscador, o el versículo que está en pantalla, o el capítulo; se puede escribir otro («juan 8 del 5 al 10»). También: clic derecho sobre un versículo.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.AgregarBibliasNombre" xml:space="preserve">
+    <value>Agregar Biblias</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.AgregarBibliasAyuda" xml:space="preserve">
+    <value>Agregar Biblias: bajarlas de internet, abrir un paquete (.ecbiblias) o importar una Biblia. Una versión instalada se exporta con el clic derecho sobre ella.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Biblias" xml:space="preserve">
+    <value> Biblias</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Bajar" xml:space="preserve">
+    <value>Bajar Biblias de internet…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.BajarAyuda" xml:space="preserve">
+    <value>Baja el paquete de Biblias sólo a esta computadora y elegís cuáles agregar.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.ImportarPaquete" xml:space="preserve">
+    <value>Importar paquete de Biblias (.ecbiblias)…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.ImportarUna" xml:space="preserve">
+    <value>Importar una Biblia (JSON o XML)…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.ComoPreparar" xml:space="preserve">
+    <value>Cómo preparar una Biblia para importar…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.NombresNombre" xml:space="preserve">
+    <value>Mostrar los nombres completos de las versiones</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.NombresAyuda" xml:space="preserve">
+    <value>Abrir la lista con los nombres completos de las versiones</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Versiones" xml:space="preserve">
+    <value>VERSIONES</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.VersionesAyuda" xml:space="preserve">
+    <value>Clic: usar sólo esa versión · Ctrl+clic: sumar o sacar la segunda · Clic derecho: editar, exportar o eliminar</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.CitaNombre" xml:space="preserve">
+    <value>Cita a agregar</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.CitaAyuda" xml:space="preserve">
+    <value>Por ejemplo: juan 8 del 5 al 10, sal 23, 1 co 13</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Agregar" xml:space="preserve">
+    <value>Agregar</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Editar" xml:space="preserve">
+    <value>Editar nombre y abreviatura…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Exportar" xml:space="preserve">
+    <value>Exportar a un archivo…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.ExportarPaquete" xml:space="preserve">
+    <value>Exportar un paquete de Biblias…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Eliminar" xml:space="preserve">
+    <value>Eliminar versión…</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.SumarSegunda" xml:space="preserve">
+    <value>Ctrl+clic: sumar una segunda versión</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.UsarSoloEsta" xml:space="preserve">
+    <value>Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.HistorialNombre" xml:space="preserve">
+    <value>Historial de versículos</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.HistorialAyuda" xml:space="preserve">
+    <value>Historial de los versículos que proyectaste: clic carga y marca el versículo, doble clic lo proyecta. También: flecha ↓ en la caja vacía.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Hist" xml:space="preserve">
+    <value> Hist.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.VistaNombre" xml:space="preserve">
+    <value>Cambiar la vista de la Biblia</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Lista" xml:space="preserve">
+    <value> Lista ⇄</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Grilla" xml:space="preserve">
+    <value> Grilla ⇄</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.BuscadorAyuda" xml:space="preserve">
+    <value>Escribí el libro y se filtra la lista («ju» → Jueces, Juan, Judas; Enter abre el primero). «juan 3» abre el capítulo, «juan 3 16» marca el versículo y Enter lo proyecta. Con ? adelante busca palabras en los versículos (?paz). Ctrl+K busca en canciones, Biblia y medios a la vez.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Proyectados" xml:space="preserve">
+    <value>Versículos proyectados</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.BorrarHistorial" xml:space="preserve">
+    <value>Borrar historial</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.SinHistorial" xml:space="preserve">
+    <value>Todavía no proyectaste ningún versículo desde el buscador.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.Libros" xml:space="preserve">
+    <value>◀ Libros</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.FormaNombre" xml:space="preserve">
+    <value>Forma de las fichas</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.FormaAyuda" xml:space="preserve">
+    <value>Cambia cómo se ven las fichas: sólo la abreviatura, abreviatura y nombre, o el nombre. Cada toque pasa a la siguiente.</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.OcultarNombre" xml:space="preserve">
+    <value>Mostrar u ocultar capítulos y versículos</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.OcultarAyuda" xml:space="preserve">
+    <value>Oculta los capítulos y versículos para ver todos los libros más grandes</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Panel.VersiculoAyuda" xml:space="preserve">
+    <value>Doble clic proyecta el versículo y carga el capítulo</value>
+    <comment>Pestaña Biblia de la ventana principal.</comment>
+  </data>
+  <data name="Biblia.Formatos.Titulo" xml:space="preserve">
+    <value>Cómo preparar una Biblia para importar</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Intro" xml:space="preserve">
+    <value>EcclesiaCast lee Biblias en tres formatos de archivo.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.IntroImportar" xml:space="preserve">
+    <value> Si la tuya ya está en uno de los tres, usá «Biblias → Importar una Biblia».</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Json" xml:space="preserve">
+    <value>1.  JSON (el más simple)</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.JsonDetalle" xml:space="preserve">
+    <value>Un arreglo con los 66 libros, de Génesis a Apocalipsis. Cada libro tiene su nombre y sus capítulos; cada capítulo es la lista de los textos de sus versículos. Es el mismo formato que usa el programa al exportar una versión.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.GuardarEjemplo" xml:space="preserve">
+    <value>Guardar este ejemplo…</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Zefania" xml:space="preserve">
+    <value>2.  Zefania XML</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.ZefaniaDetalle" xml:space="preserve">
+    <value>Un formato muy usado por los programas de Biblia gratuitos. Cada libro lleva su número (de 1 a 66), y adentro los capítulos y los versículos.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.OpenSong" xml:space="preserve">
+    <value>3.  XML de OpenSong (ProPresenter, Holyrics, FreeShow)</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.OpenSongDetalle" xml:space="preserve">
+    <value>El XML que usan esos programas y muchas páginas de Biblias para bajar (Beblia, entre otras). Cada libro va con su nombre, en el orden de siempre, y adentro los capítulos y los versículos. Si tu Biblia ya está en uno de esos programas, exportala o buscá su archivo .xml e importalo tal cual.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.OtroFormato" xml:space="preserve">
+    <value>¿Tu Biblia está en otro formato (Word, PDF, un texto, una página)?</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Ia" xml:space="preserve">
+    <value>Una IA (ChatGPT, Claude, Gemini…) te puede armar un programita que la convierta. Copiá estas instrucciones, pegalas en el chat y contale cómo es tu archivo.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Copiar" xml:space="preserve">
+    <value>Copiar instrucciones para una IA</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Derechos" xml:space="preserve">
+    <value>Usá sólo una Biblia que tengas derecho a usar: una versión libre, o una que ya tenga licencia para tu iglesia. Las instrucciones no incluyen ningún texto de Biblia, ni lo mandan a ningún lado: sólo las pegás vos donde quieras.</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Formatos.Importar" xml:space="preserve">
+    <value>Importar una Biblia…</value>
+    <comment>Ayuda para preparar una Biblia para importar.</comment>
+  </data>
+  <data name="Biblia.Importar.Nombre" xml:space="preserve">
+    <value>Nombre *</value>
+    <comment>Datos de la Biblia que se importa.</comment>
+  </data>
+  <data name="Biblia.Importar.Abreviatura" xml:space="preserve">
+    <value>Abreviatura *</value>
+    <comment>Datos de la Biblia que se importa.</comment>
+  </data>
+  <data name="Biblia.Importar.AbreviaturaAyuda" xml:space="preserve">
+    <value>Se muestra junto a cada versículo proyectado, ej. RVR1960</value>
+    <comment>Datos de la Biblia que se importa.</comment>
+  </data>
+  <data name="Biblia.Importar.Idioma" xml:space="preserve">
+    <value>Idioma</value>
+    <comment>Datos de la Biblia que se importa.</comment>
+  </data>
+  <data name="PaqueteBiblias.Idioma" xml:space="preserve">
+    <value>Idioma:</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="PaqueteBiblias.Todas" xml:space="preserve">
+    <value>Todas</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="PaqueteBiblias.Ninguna" xml:space="preserve">
+    <value>Ninguna</value>
+    <comment>Lista de Biblias para exportar, importar o bajar.</comment>
+  </data>
+  <data name="Biblia.Panel.VersionAyuda" xml:space="preserve">
+    <value>{0}
+Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
+    <comment>Ayuda de cada versión en la pestaña Biblia. {0}: nombre de la versión.</comment>
+  </data>
+  <data name="Ajustes.Titulo" xml:space="preserve">
+    <value>Ajustes</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.Seccion" xml:space="preserve">
+    <value>Pantallas</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Sonido.Seccion" xml:space="preserve">
+    <value>Sonido</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Celular.Seccion" xml:space="preserve">
+    <value>Celular</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Rendimiento.Seccion" xml:space="preserve">
+    <value>Rendimiento</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Aspecto.Seccion" xml:space="preserve">
+    <value>Aspecto</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.Titulo" xml:space="preserve">
+    <value>Pantallas</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.Ayuda" xml:space="preserve">
+    <value>Elegí dónde sale la imagen: el proyector o la pantalla para la congregación, y la pantalla del escenario.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.Salida" xml:space="preserve">
+    <value>Salida</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.SalidaAyuda" xml:space="preserve">
+    <value>Monitor o proyector donde sale la imagen</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.EscenarioAyuda" xml:space="preserve">
+    <value>Monitor donde se ve el escenario (letra, reloj y mensajes para quienes están adelante)</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.Actualizar" xml:space="preserve">
+    <value>Actualizar la lista de pantallas</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Pantallas.ActualizarAyuda" xml:space="preserve">
+    <value>Si conectaste un proyector con el programa abierto y no aparece</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Sonido.Titulo" xml:space="preserve">
+    <value>Sonido</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Sonido.Reiniciar" xml:space="preserve">
+    <value>Reiniciar el sonido</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Seguir.Ayuda" xml:space="preserve">
+    <value>El programa escucha el micrófono o la entrada de línea y sugiere o pasa las diapositivas de la canción abierta. Está en prueba: anda mejor con canciones lentas y voces claras. Lo que escucha no se graba ni sale de esta PC.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Seguir.Abrir" xml:space="preserve">
+    <value>Abrir «Seguir la canción»…</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Seguir.AbrirAyuda" xml:space="preserve">
+    <value>Ahí se elige de dónde escucha, qué hace con lo que escucha, y se prende y se apaga</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Transiciones.Ayuda" xml:space="preserve">
+    <value>Cuántos segundos tardan en aparecer y desaparecer el logo, los cambios de imagen o video, la pantalla negra y el apagado de la salida.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Transiciones.Cambiar" xml:space="preserve">
+    <value>Cambiar las transiciones…</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Videos.Ayuda" xml:space="preserve">
+    <value>Cómo entra en la pantalla un video que no tiene su misma forma (vertical, cuadrado, 4:3). Vale para los videos que agregues desde ahora: los que ya están no cambian. Cada video se puede cambiar en sus Propiedades.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Videos.Nuevos" xml:space="preserve">
+    <value>Videos nuevos</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Videos.BordesAyuda" xml:space="preserve">
+    <value>Los bordes desenfocados son una copia del mismo video, agrandada y borrosa: así no quedan franjas negras</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Videos.Color" xml:space="preserve">
+    <value>Color de fondo…</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Celular.Titulo" xml:space="preserve">
+    <value>Celular</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Celular.Ayuda" xml:space="preserve">
+    <value>Controlar la proyección desde un celular conectado a la misma red de la iglesia.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Celular.Controlar" xml:space="preserve">
+    <value>Controlar desde el celular…</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Rendimiento.Titulo" xml:space="preserve">
+    <value>Rendimiento</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Rendimiento.Modo" xml:space="preserve">
+    <value>Modo PC de bajo rendimiento</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Rendimiento.Ayuda" xml:space="preserve">
+    <value>Para computadoras viejas o sin placa de video: las transiciones cortan, el panel LIVE muestra la imagen fija del video y las vistas previas se dibujan sin sombra ni contorno. Lo que ve la congregación conserva su diseño.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.AlAbrir" xml:space="preserve">
+    <value>Buscar actualizaciones al abrir</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.Ayuda" xml:space="preserve">
+    <value>Una vez por día, a los pocos segundos de abrir el programa, mira en GitHub si hay una versión nueva. No manda nada tuyo. Nunca interrumpe mientras se proyecta.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.Ahora" xml:space="preserve">
+    <value>Buscar ahora</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.Contar" xml:space="preserve">
+    <value>Contar en forma anónima que se usó</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.ContarAyuda" xml:space="preserve">
+    <value>La primera vez que proyectás algo en el día, el programa avisa «una instalación se usó hoy», con un número al azar y la versión. Del lugar se anota sólo el país. Nada más: ni la ciudad, ni canciones, ni lo que escribís. Sirve para saber cuántas iglesias lo usan y seguir mejorándolo. Si lo apagás, el número se borra.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Actualizaciones.Iglesia" xml:space="preserve">
+    <value>Nombre de la iglesia (opcional)</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Aspecto.Titulo" xml:space="preserve">
+    <value>Aspecto</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Aspecto.Ayuda" xml:space="preserve">
+    <value>Cambia sólo lo que se lee en la ventana: los atajos de teclado andan igual en los dos diseños.</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Aspecto.Aprendizaje" xml:space="preserve">
+    <value>Diseño de aprendizaje (con atajos a la vista)</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Ajustes.Aspecto.Avanzado" xml:space="preserve">
+    <value>Diseño avanzado (menos texto, sin atajos)</value>
+    <comment>Ventana de Ajustes.</comment>
+  </data>
+  <data name="Transiciones.Titulo" xml:space="preserve">
+    <value>Transiciones de la pantalla</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Ayuda" xml:space="preserve">
+    <value>Cuánto tarda en aparecer o desaparecer cada cosa, en segundos. Con 0 corta de golpe. La transición de la letra se elige en cada tema (Proyección → Temas…).</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Logo" xml:space="preserve">
+    <value>Logo (F3)</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.LogoAyuda" xml:space="preserve">
+    <value>El logo aparece y desaparece fundiéndose en este tiempo.</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Cambio" xml:space="preserve">
+    <value>Cambio de imagen o video</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.CambioAyuda" xml:space="preserve">
+    <value>Cuánto tarda la imagen nueva en reemplazar a la anterior. Con un video pesado conviene dejarlo corto.</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Negro" xml:space="preserve">
+    <value>Pantalla negra (F1)</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.NegroAyuda" xml:space="preserve">
+    <value>La pantalla se va a negro y vuelve en este tiempo.</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Apagar" xml:space="preserve">
+    <value>Apagar la salida (Esc)</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.ApagarAyuda" xml:space="preserve">
+    <value>Al apagar la proyección, la pantalla se funde a negro antes de cerrarse. Con 0 se apaga de golpe.</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.BajoRendimiento" xml:space="preserve">
+    <value>Con el modo PC de bajo rendimiento todo corta de golpe, sin importar estos tiempos.</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Transiciones.Fabrica" xml:space="preserve">
+    <value>Valores de fábrica</value>
+    <comment>Duración de las transiciones de la pantalla.</comment>
+  </data>
+  <data name="Comentarios.Titulo" xml:space="preserve">
+    <value>Comentarios</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Tipo" xml:space="preserve">
+    <value>Qué querés contarnos</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Texto" xml:space="preserve">
+    <value>Tu comentario</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.FaltaTexto" xml:space="preserve">
+    <value>Escribí aunque sea una frase para poder enviar: con sólo el resumen de uso no sabemos qué pasó ni cómo contestarte.</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Iglesia" xml:space="preserve">
+    <value>Tu iglesia (opcional)</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Correo" xml:space="preserve">
+    <value>Correo para responderte (opcional)</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Adjuntar" xml:space="preserve">
+    <value>Adjuntar el resumen de uso</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.AdjuntarAyuda" xml:space="preserve">
+    <value>Cuántas veces abriste el programa, la versión, datos de la computadora y los últimos errores. No incluye canciones, nombres ni archivos tuyos.</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.AyudaResumen" xml:space="preserve">
+    <value>Nos ayuda a entender cuánto y cómo se usa. </value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.VerEnvio" xml:space="preserve">
+    <value>Ver qué se envía</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.NoMostrar" xml:space="preserve">
+    <value>No volver a mostrar este aviso al cerrar</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Comentarios.Enviar" xml:space="preserve">
+    <value>Enviar</value>
+    <comment>Ventana de Comentarios.</comment>
+  </data>
+  <data name="Medios.Pixabay.Titulo" xml:space="preserve">
+    <value>Buscar fondos en Pixabay</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.Fotos" xml:space="preserve">
+    <value>Fotos</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.Pista" xml:space="preserve">
+    <value>Qué fondo buscás: cruz, cielo, luces, montañas, partículas…</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.Aviso" xml:space="preserve">
+    <value>Ojo: esta búsqueda es lenta (puede tardar unos segundos) y es un servicio de terceros: Pixabay es de ellos, no de EcclesiaCast.</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.AgregarA" xml:space="preserve">
+    <value>Agregar a</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.YaEsta" xml:space="preserve">
+    <value>Ya está en tus medios</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.VerMas" xml:space="preserve">
+    <value>Ver más resultados</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Medios.Pixabay.Vacio" xml:space="preserve">
+    <value>Buscá un fondo arriba. Los videos y fotos de Pixabay se pueden usar gratis en la iglesia. Elegí los que quieras con un clic y tocá «Bajar los elegidos».</value>
+    <comment>Buscar fondos en Pixabay.</comment>
+  </data>
+  <data name="Color.Titulo" xml:space="preserve">
+    <value>Elegir color</value>
+    <comment>Elegir un color.</comment>
+  </data>
+  <data name="Color.Codigo" xml:space="preserve">
+    <value>Código (hex)</value>
+    <comment>Elegir un color.</comment>
+  </data>
+  <data name="Color.Recientes" xml:space="preserve">
+    <value>Usados hace poco</value>
+    <comment>Elegir un color.</comment>
+  </data>
+  <data name="Color.Ajuste" xml:space="preserve">
+    <value>Ajuste fino ▾</value>
+    <comment>Elegir un color.</comment>
+  </data>
+  <data name="Color.AjusteAyuda" xml:space="preserve">
+    <value>Mover el tono, la intensidad y la claridad de a poco</value>
+    <comment>Elegir un color.</comment>
+  </data>
+  <data name="Color.Tono" xml:space="preserve">
+    <value>Tono</value>
+    <comment>Elegir un color.</comment>
+  </data>
+  <data name="Color.Claridad" xml:space="preserve">
+    <value>Claridad</value>
+    <comment>Elegir un color.</comment>
+  </data>
+  <data name="Color.Transparente" xml:space="preserve">
+    <value>Transparente</value>
+    <comment>Elegir un color.</comment>
+  </data>
+  <data name="Color.TransparenteAyuda" xml:space="preserve">
+    <value>Sin color de fondo: se verá el video/imagen detrás</value>
+    <comment>Elegir un color.</comment>
+  </data>
+  <data name="AcercaDe.Titulo" xml:space="preserve">
+    <value>Acerca de EcclesiaCast</value>
+    <comment>Acerca de EcclesiaCast.</comment>
+  </data>
+  <data name="AcercaDe.Lema" xml:space="preserve">
+    <value>Software libre de proyección para iglesias.</value>
+    <comment>Acerca de EcclesiaCast.</comment>
+  </data>
+  <data name="AcercaDe.DesarrolladoPor" xml:space="preserve">
+    <value>Desarrollado por </value>
+    <comment>Acerca de EcclesiaCast.</comment>
+  </data>
+  <data name="AcercaDe.Lugar" xml:space="preserve">
+    <value> · Montevideo, Uruguay.</value>
+    <comment>Acerca de EcclesiaCast.</comment>
+  </data>
+  <data name="AcercaDe.Bendecir" xml:space="preserve">
+    <value>Hecho para bendecir a otras iglesias con lo que recibimos.</value>
+    <comment>Acerca de EcclesiaCast.</comment>
+  </data>
+  <data name="AcercaDe.Versiculo" xml:space="preserve">
+    <value>«De gracia recibisteis, dad de gracia.»  — Mateo 10:8</value>
+    <comment>Acerca de EcclesiaCast.</comment>
+  </data>
+  <data name="AcercaDe.Licencia" xml:space="preserve">
+    <value>Licencia GPL-3.0  ·  </value>
+    <comment>Acerca de EcclesiaCast.</comment>
+  </data>
+  <data name="AcercaDe.Ayudar" xml:space="preserve">
+    <value>Si te sirve y querés ayudar a que siga:  </value>
+    <comment>Acerca de EcclesiaCast.</comment>
+  </data>
+  <data name="AcercaDe.Colaborar" xml:space="preserve">
+    <value>colaborar con EcclesiaCast</value>
+    <comment>Acerca de EcclesiaCast.</comment>
+  </data>
+  <data name="Papelera.Titulo" xml:space="preserve">
+    <value>Papelera</value>
+    <comment>Papelera.</comment>
+  </data>
+  <data name="Papelera.Ayuda" xml:space="preserve">
+    <value>Lo que borrás de la biblioteca queda acá 30 días. Después se borra del todo.</value>
+    <comment>Papelera.</comment>
+  </data>
+  <data name="Papelera.Restaurar" xml:space="preserve">
+    <value>Restaurar</value>
+    <comment>Papelera.</comment>
+  </data>
+  <data name="Papelera.Vacia" xml:space="preserve">
+    <value>La papelera está vacía.</value>
+    <comment>Papelera.</comment>
+  </data>
+  <data name="Busqueda.Ventana.Ayuda" xml:space="preserve">
+    <value>Canciones, versículos y medios, todo junto. ↑↓ para elegir, Enter para cargarlo.</value>
+    <comment>Buscar en todo (Ctrl+K).</comment>
+  </data>
+  <data name="Busqueda.Ventana.Cargar" xml:space="preserve">
+    <value>Cargar</value>
+    <comment>Buscar en todo (Ctrl+K).</comment>
+  </data>
+  <data name="Diapositivas.TextoRapido.Titulo" xml:space="preserve">
+    <value>Edición rápida</value>
+    <comment>Edición rápida del texto de una diapositiva.</comment>
+  </data>
+  <data name="Diapositivas.TextoRapido.Ayuda" xml:space="preserve">
+    <value>Corregí el texto de esta diapositiva (solo el texto — el formato no cambia).</value>
+    <comment>Edición rápida del texto de una diapositiva.</comment>
+  </data>
+  <data name="Medios.CopiaLiviana.Titulo" xml:space="preserve">
+    <value>Copia liviana</value>
+    <comment>Copia liviana de un video.</comment>
+  </data>
+  <data name="Medios.CopiaLiviana.Ayuda" xml:space="preserve">
+    <value>Tu archivo original no se toca: la copia se guarda aparte y es la que se usa para proyectar.</value>
+    <comment>Copia liviana de un video.</comment>
+  </data>
+  <data name="YouTube.Descarga.Ventana" xml:space="preserve">
+    <value>Descargar video</value>
+    <comment>Descargar un video.</comment>
+  </data>
+  <data name="Arranque.Lema" xml:space="preserve">
+    <value>Proyección gratis para tu iglesia</value>
+    <comment>Pantalla de arranque.</comment>
+  </data>
+  <data name="AcercaDe.Version" xml:space="preserve">
+    <value>versión {0}</value>
+    <comment>Versión del programa. {0}: número de versión.</comment>
+  </data>
+  <data name="Color.Muestra" xml:space="preserve">
+    <value>Color {0}</value>
+    <comment>Nombre del color de una muestra, para el lector de pantalla. {0}: código.</comment>
+  </data>
+  <data name="Marca.EcclesiaCast" xml:space="preserve">
+    <value>EcclesiaCast</value>
+    <comment>Nombre propio, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Marca.Autor" xml:space="preserve">
+    <value>Alexis Pérez</value>
+    <comment>Nombre propio, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Marca.GitHub" xml:space="preserve">
+    <value>github.com/EcclesiaCast</value>
+    <comment>Nombre propio, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Marca.ProPresenter" xml:space="preserve">
+    <value>ProPresenter</value>
+    <comment>Nombre de otro programa, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Marca.EasyWorship" xml:space="preserve">
+    <value>EasyWorship</value>
+    <comment>Nombre de otro programa, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Marca.Holyrics" xml:space="preserve">
+    <value>Holyrics</value>
+    <comment>Nombre de otro programa, igual en los cuatro idiomas.</comment>
+  </data>
+  <data name="Biblia.Importar.IdiomaCodigo" xml:space="preserve">
+    <value>es</value>
+    <comment>Código de idioma propuesto, se guarda con la Biblia: igual en los cuatro idiomas, no traducir.</comment>
+  </data>
 </root>

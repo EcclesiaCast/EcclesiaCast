@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -105,7 +106,7 @@ public sealed partial class WebSongSearchWindow : Window
         PreviewInfoText.Text = _viewModel.PreviewInfo;
         ImportButton.IsEnabled = _viewModel.CanImport;
         SourceLink.IsVisible = _viewModel.SourceLinkVisible;
-        SourceLink.Content = _viewModel.SourceLinkText.Length > 0 ? _viewModel.SourceLinkText : "Ver en la web";
+        SourceLink.Content = _viewModel.SourceLinkText.Length > 0 ? _viewModel.SourceLinkText : Textos.Canciones_Web_VerEnLaWeb;
     }
 
     private void FillPreview(string title, string artist, string lyrics, bool scrollToTop)

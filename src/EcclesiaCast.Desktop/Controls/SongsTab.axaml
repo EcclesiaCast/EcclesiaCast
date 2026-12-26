@@ -52,13 +52,13 @@
                      encontraba -->
                 <Button Name="SongsAddButton" FontSize="11" Padding="7,4"
                         Theme="{StaticResource DarkButton}"
-                        AutomationProperties.Name="Agregar canciones"
+                        AutomationProperties.Name="{t:T Canciones.Panel.AgregarNombre}"
                         IsVisible="{Binding !IsSermonTab}"
                         Click="AddSongMenu_Click"
-                        ToolTip.Tip="Agregar canciones: escribir una nueva desde cero, buscarla en internet, traerlas de ProPresenter o EasyWorship, o importar archivos">
+                        ToolTip.Tip="{t:T Canciones.Panel.AgregarAyuda}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Classes="sign" Text="➕" VerticalAlignment="Center"/>
-                        <TextBlock Name="AddWord" Text=" Agregar" VerticalAlignment="Center"/>
+                        <TextBlock Name="AddWord" Text="{t:T Canciones.Panel.Agregar}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
                 <!-- En la pestaña Sermones, «➕ Nuevo» ocupa el lugar de «➕ Agregar» -->
@@ -103,7 +103,7 @@
                        TextTrimming="CharacterEllipsis"
                        Cursor="Hand" Background="Transparent"
                        PointerReleased="SongsTitle_PointerReleased"
-                       ToolTip.Tip="Clic: achicar este panel para darle lugar a la playlist"/>
+                       ToolTip.Tip="{t:T Canciones.Panel.AchicarAyuda}"/>
         </DockPanel>
 
         <TextBox Name="SongSearchBox" DockPanel.Dock="Top"
@@ -117,7 +117,7 @@
                      ItemContainerTheme="{StaticResource SongRow}"
                      Background="Transparent" BorderThickness="0" Padding="0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                     ToolTip.Tip="Doble clic proyecta · arrastrala a la playlist · clic derecho: más opciones">
+                     ToolTip.Tip="{t:T Canciones.Panel.ListaAyuda}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="songs:Song">
                       <!-- Un sermón lleva su propio menú de clic derecho: dos recuadros iguales,
@@ -140,7 +140,7 @@
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).ThemeSermonForCommand}"
                                               CommandParameter="{Binding}"/>
                                     <Separator/>
-                                    <MenuItem Header="Agregar a la playlist"
+                                    <MenuItem Header="{t:T Medios.Menu.AgregarPlaylist}"
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).AddSongToPlaylistCommand}"
                                               CommandParameter="{Binding}"/>
                                     <Separator/>
@@ -160,25 +160,25 @@
                                 IsVisible="{Binding !IsSermon}">
                             <Border.ContextMenu>
                                 <ContextMenu>
-                                    <MenuItem Header="Editar canción (diseño)"
+                                    <MenuItem Header="{t:T Diapositivas.Menu.EditarDiseno}"
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).EditSongDesignForCommand}"
                                               CommandParameter="{Binding}"/>
-                                    <MenuItem Header="Editar como texto plano"
+                                    <MenuItem Header="{t:T Canciones.Menu.EditarTexto}"
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).EditSongTextForCommand}"
                                               CommandParameter="{Binding}"/>
-                                    <MenuItem Header="Tema de esta canción…"
+                                    <MenuItem Header="{t:T Diapositivas.Menu.Tema}"
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).EditSongThemeForCommand}"
                                               CommandParameter="{Binding}"/>
                                     <Separator/>
-                                    <MenuItem Header="Agregar a la playlist"
+                                    <MenuItem Header="{t:T Medios.Menu.AgregarPlaylist}"
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).AddSongToPlaylistCommand}"
                                               CommandParameter="{Binding}"/>
                                     <Separator/>
-                                    <MenuItem Header="Duplicar canción"
+                                    <MenuItem Header="{t:T Canciones.Menu.Duplicar}"
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).DuplicateSongCommand}"
                                               CommandParameter="{Binding}"/>
                                     <Separator/>
-                                    <MenuItem Header="Eliminar canción"
+                                    <MenuItem Header="{t:T Canciones.Menu.Eliminar}"
                                               Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).DeleteSongForCommand}"
                                               CommandParameter="{Binding}"/>
                                 </ContextMenu>
@@ -201,15 +201,15 @@
             <!-- Lista vacía: dice qué hacer (biblioteca sin canciones) -->
             <StackPanel Name="EmptyLibrary" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16"
                         IsVisible="{Binding IsSongLibraryEmpty}">
-                <TextBlock Text="Todavía no hay canciones." Theme="{StaticResource PlaceholderText}"
+                <TextBlock Text="{t:T Canciones.Panel.Vacio}" Theme="{StaticResource PlaceholderText}"
                            Margin="0,0,0,8"/>
-                <Button Content="Buscar en internet" Padding="10,6" Theme="{StaticResource DarkButton}"
+                <Button Content="{t:T Canciones.Panel.BuscarInternet}" Padding="10,6" Theme="{StaticResource DarkButton}"
                         HorizontalAlignment="Stretch"
                         Command="{Binding SearchSongsOnlineCommand}"/>
-                <Button Content="Traer de otro programa" Padding="10,6" Margin="0,6,0,0"
+                <Button Content="{t:T Canciones.Panel.Traer}" Padding="10,6" Margin="0,6,0,0"
                         Theme="{StaticResource DarkButton}" HorizontalAlignment="Stretch"
                         Command="{Binding ImportFromOtherProgramCommand}"/>
-                <Button Content="Escribir una nueva" Padding="10,6" Margin="0,6,0,0"
+                <Button Content="{t:T Canciones.Panel.Escribir}" Padding="10,6" Margin="0,6,0,0"
                         Theme="{StaticResource DarkButton}" HorizontalAlignment="Stretch"
                         Command="{Binding NewSongCommand}"/>
             </StackPanel>

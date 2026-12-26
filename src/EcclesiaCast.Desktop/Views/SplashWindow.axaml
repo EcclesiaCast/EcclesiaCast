@@ -1,7 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.SplashWindow"
-        Title="EcclesiaCast"
+        Title="{t:T Marca.EcclesiaCast}"
         Width="480" Height="300"
         WindowDecorations="None"
         CanResize="False" ShowInTaskbar="False"
@@ -38,13 +39,13 @@
                 <Image Source="{StaticResource AppLogoImage}" Width="96" Height="96"
                        RenderOptions.BitmapInterpolationMode="HighQuality"
                        HorizontalAlignment="Center"/>
-                <TextBlock Text="EcclesiaCast" FontSize="32" FontWeight="SemiBold" Foreground="White"
+                <TextBlock Text="{t:T Marca.EcclesiaCast}" FontSize="32" FontWeight="SemiBold" Foreground="White"
                            HorizontalAlignment="Center" Margin="0,16,0,0"/>
-                <TextBlock Text="Proyección gratis para tu iglesia" FontSize="13.5" Foreground="#F4B942"
+                <TextBlock Text="{t:T Arranque.Lema}" FontSize="13.5" Foreground="#F4B942"
                            HorizontalAlignment="Center" Margin="0,4,0,0"/>
                 <TextBlock Name="VersionText" FontSize="12" Foreground="#9FB0CC"
                            HorizontalAlignment="Center" Margin="0,18,0,0"/>
-                <TextBlock Text="Cargando…" FontSize="12" Foreground="#9FB0CC"
+                <TextBlock Text="{t:T Remoto.Pagina.Cargando}" FontSize="12" Foreground="#9FB0CC"
                            HorizontalAlignment="Center" Margin="0,4,0,0"/>
             </StackPanel>
 

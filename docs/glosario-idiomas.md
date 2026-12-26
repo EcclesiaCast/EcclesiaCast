@@ -101,3 +101,9 @@ Nombres que aparecen dentro de otras frases. Las partes 2 a 4 (`Desktop`) usan e
 | Buscar archivos que faltan… | Procurar arquivos que faltam… | Find missing files… | Cerca file mancanti… |
 | Adjuntar el resumen de uso | Anexar o resumo de uso | Attach the usage summary | Allega il riepilogo d'uso |
 | Conservar siempre en este dispositivo (OneDrive) | Sempre manter neste dispositivo | Always keep on this device | Mantieni sempre su questo dispositivo |
+| Importar una Biblia | Importar uma Bíblia | Import a Bible | Importa una Bibbia |
+| Tema de esta canción… | Tema desta música… | Theme of this song… | Tema di questo canto… |
+| Seguir la canción | Acompanhar a música | Follow the song | Segui il canto |
+| Bajar los elegidos | Baixar os escolhidos | Download the selected | Scarica quelli scelti |
+| Buscar en internet | Procurar na internet | Search online | Cerca su internet |
+| Dividir (versículos largos) | Dividir | Split | Dividi |

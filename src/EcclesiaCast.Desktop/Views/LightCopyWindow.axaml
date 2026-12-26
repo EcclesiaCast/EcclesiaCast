@@ -1,9 +1,10 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.LightCopyWindow"
         x:DataType="vm:LightCopyViewModel"
-        Title="Copia liviana"
+        Title="{t:T Medios.CopiaLiviana.Titulo}"
         Width="480" SizeToContent="Height"
         CanResize="False" ShowInTaskbar="False">
     <StackPanel Margin="20">
@@ -16,7 +17,7 @@
         <ProgressBar Name="Bar" Classes="work" Height="6" Margin="0,12,0,0" Minimum="0" Maximum="100"
                      Value="{Binding Percent, Mode=OneWay}" IsIndeterminate="{Binding IsIndeterminate}"/>
 
-        <TextBlock Text="Tu archivo original no se toca: la copia se guarda aparte y es la que se usa para proyectar."
+        <TextBlock Text="{t:T Medios.CopiaLiviana.Ayuda}"
                    FontSize="11" Foreground="{StaticResource MutedBrush}"
                    TextWrapping="Wrap" Margin="0,12,0,0"/>
 

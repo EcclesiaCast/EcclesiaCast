@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -59,7 +60,7 @@ public sealed partial class ColorPickerWindow : Window
         };
         button.Classes.Add("swatch");
         ToolTip.SetTip(button, hex);
-        AutomationProperties.SetName(button, "Color " + hex);
+        AutomationProperties.SetName(button, string.Format(Textos.Color_Muestra, hex));
         button.Click += (_, _) => _viewModel.Choose(hex);
         return button;
     }

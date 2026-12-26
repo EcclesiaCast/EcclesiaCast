@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:EcclesiaCast.Presentation.ViewModels"
+        xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.TrashWindow"
-        Title="Papelera"
+        Title="{t:T Papelera.Titulo}"
         Width="640" Height="460" MinWidth="520" MinHeight="320">
     <Window.Styles>
         <!-- The rows as close together as WPF's. -->
@@ -15,16 +16,16 @@
     <DockPanel Margin="18">
         <TextBlock DockPanel.Dock="Top" FontSize="12" Foreground="{StaticResource MutedBrush}"
                    TextWrapping="Wrap" Margin="0,0,0,12"
-                   Text="Lo que borrás de la biblioteca queda acá 30 días. Después se borra del todo."/>
+                   Text="{t:T Papelera.Ayuda}"/>
 
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button Name="RestoreButton" Content="Restaurar" Padding="14,6" Theme="{StaticResource DarkButton}"
+            <Button Name="RestoreButton" Content="{t:T Papelera.Restaurar}" Padding="14,6" Theme="{StaticResource DarkButton}"
                     IsEnabled="False" Click="Restore_Click"/>
-            <Button Name="PurgeButton" Content="Borrar del todo" Padding="14,6" Margin="8,0,0,0"
+            <Button Name="PurgeButton" Content="{t:T Papelera.Borrar.Titulo}" Padding="14,6" Margin="8,0,0,0"
                     Theme="{StaticResource DarkButton}" IsEnabled="False" Click="Purge_Click"/>
-            <Button Name="EmptyButton" Content="Vaciar la papelera" Padding="14,6" Margin="8,0,0,0"
+            <Button Name="EmptyButton" Content="{t:T Papelera.Vaciar.Titulo}" Padding="14,6" Margin="8,0,0,0"
                     Theme="{StaticResource DarkButton}" Click="Empty_Click"/>
-            <Button Content="Cerrar" Padding="14,6" Margin="8,0,0,0" Theme="{StaticResource DarkButton}"
+            <Button Content="{t:T Actualizar.Cerrar}" Padding="14,6" Margin="8,0,0,0" Theme="{StaticResource DarkButton}"
                     IsCancel="True" IsDefault="True" Click="Close_Click"/>
         </StackPanel>
 
@@ -44,7 +45,7 @@
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-                <TextBlock Name="EmptyText" Text="La papelera está vacía."
+                <TextBlock Name="EmptyText" Text="{t:T Papelera.Vacia}"
                            Theme="{StaticResource PlaceholderText}" IsHitTestVisible="False"/>
             </Grid>
         </Border>

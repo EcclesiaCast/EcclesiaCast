@@ -3,12 +3,12 @@
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.QuickTextWindow"
-        Title="Edición rápida"
+        Title="{t:T Diapositivas.TextoRapido.Titulo}"
         Width="520" Height="320"
         MinWidth="380" MinHeight="240">
     <Grid Margin="18" RowDefinitions="Auto,*,Auto">
 
-        <TextBlock Name="MessageText" Text="Corregí el texto de esta diapositiva (solo el texto — el formato no cambia)."
+        <TextBlock Name="MessageText" Text="{t:T Diapositivas.TextoRapido.Ayuda}"
                    FontSize="12" Foreground="{StaticResource MutedBrush}"
                    TextWrapping="Wrap" Margin="0,0,0,8"/>
 
@@ -21,8 +21,8 @@
                  ToolTip.Tip="{t:T Ortografia.Ayuda}"/>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-            <Button Content="Guardar" Theme="{StaticResource AccentButton}" Click="Save_Click" Padding="20,8"/>
-            <Button Content="Cancelar" Theme="{StaticResource DarkButton}" IsCancel="True" Padding="20,8"
+            <Button Content="{t:T Musica.YouTube.Guardar}" Theme="{StaticResource AccentButton}" Click="Save_Click" Padding="20,8"/>
+            <Button Content="{t:T Actualizar.Cancelar}" Theme="{StaticResource DarkButton}" IsCancel="True" Padding="20,8"
                     Margin="8,0,0,0" Click="Cancel_Click"/>
         </StackPanel>
     </Grid>

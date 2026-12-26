@@ -5,7 +5,7 @@
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.FeedbackWindow"
         x:DataType="vm:FeedbackViewModel"
-        Title="Comentarios"
+        Title="{t:T Comentarios.Titulo}"
         Width="520" SizeToContent="Height"
         CanResize="False" ShowInTaskbar="False">
     <Window.Styles>
@@ -24,36 +24,36 @@
         <TextBlock Text="{Binding Intro}" FontSize="13" Foreground="{StaticResource MutedBrush}"
                    TextWrapping="Wrap" Margin="0,6,0,14"/>
 
-        <TextBlock Classes="label" Text="Qué querés contarnos"/>
+        <TextBlock Classes="label" Text="{t:T Comentarios.Tipo}"/>
         <ComboBox Name="KindBox" ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind}"
                   HorizontalAlignment="Stretch" Margin="0,0,0,12"/>
 
-        <TextBlock Classes="label" Text="Tu comentario"/>
+        <TextBlock Classes="label" Text="{t:T Comentarios.Texto}"/>
         <TextBox Name="CommentBox" Classes="field" Height="110" AcceptsReturn="True" TextWrapping="Wrap"
                  Text="{Binding Comment}" controls:SpellChecking.Enabled="True"/>
         <!-- Sin texto no se puede enviar: con sólo el resumen de uso no se entiende qué pasó -->
         <TextBlock Name="CommentHint" FontSize="12" Foreground="{StaticResource FaintBrush}" TextWrapping="Wrap"
                    Margin="0,4,0,0" IsVisible="{Binding ShowCommentHint}"
-                   Text="Escribí aunque sea una frase para poder enviar: con sólo el resumen de uso no sabemos qué pasó ni cómo contestarte."/>
+                   Text="{t:T Comentarios.FaltaTexto}"/>
 
         <Grid Margin="0,12,0,0" ColumnDefinitions="*,12,*">
             <StackPanel>
-                <TextBlock Classes="label" Text="Tu iglesia (opcional)"/>
+                <TextBlock Classes="label" Text="{t:T Comentarios.Iglesia}"/>
                 <TextBox Classes="field" Text="{Binding Church}"/>
             </StackPanel>
             <StackPanel Grid.Column="2">
-                <TextBlock Classes="label" Text="Correo para responderte (opcional)"/>
+                <TextBlock Classes="label" Text="{t:T Comentarios.Correo}"/>
                 <TextBox Name="EmailBox" Classes="field" Text="{Binding Email}"/>
             </StackPanel>
         </Grid>
 
         <CheckBox IsChecked="{Binding Attach}" Foreground="White" FontSize="13" Margin="0,16,0,0"
-                  Content="Adjuntar el resumen de uso"
-                  ToolTip.Tip="Cuántas veces abriste el programa, la versión, datos de la computadora y los últimos errores. No incluye canciones, nombres ni archivos tuyos."/>
+                  Content="{t:T Comentarios.Adjuntar}"
+                  ToolTip.Tip="{t:T Comentarios.AdjuntarAyuda}"/>
         <WrapPanel Margin="22,2,0,0">
             <TextBlock FontSize="12" Foreground="{StaticResource FaintBrush}"
-                       Text="Nos ayuda a entender cuánto y cómo se usa. "/>
-            <HyperlinkButton Classes="inline" Content="Ver qué se envía" Click="Preview_Click"/>
+                       Text="{t:T Comentarios.AyudaResumen}"/>
+            <HyperlinkButton Classes="inline" Content="{t:T Comentarios.VerEnvio}" Click="Preview_Click"/>
         </WrapPanel>
         <TextBox Name="SummaryBox" Text="{Binding Summary, Mode=OneWay}" IsReadOnly="True" Height="140"
                  Margin="22,8,0,0" IsVisible="{Binding IsSummaryVisible}"
@@ -64,7 +64,7 @@
 
         <CheckBox IsChecked="{Binding Never}" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,16,0,0"
                   IsVisible="{Binding OffersNeverAgain}"
-                  Content="No volver a mostrar este aviso al cerrar"/>
+                  Content="{t:T Comentarios.NoMostrar}"/>
 
         <TextBlock Text="{Binding Status}" FontSize="13" Foreground="{StaticResource AccentBrush}"
                    TextWrapping="Wrap" Margin="0,12,0,0" IsVisible="{Binding HasStatus}"/>
@@ -88,9 +88,9 @@
         </Border>
 
         <StackPanel Name="BottomButtons" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
-            <Button Content="Ahora no" Theme="{StaticResource DarkButton}" IsCancel="True"
+            <Button Content="{t:T Actualizar.AhoraNo}" Theme="{StaticResource DarkButton}" IsCancel="True"
                     IsEnabled="{Binding CanSkip}" Padding="18,9" Click="Skip_Click"/>
-            <Button Name="SendButton" Content="Enviar" Theme="{StaticResource AccentButton}" IsDefault="True"
+            <Button Name="SendButton" Content="{t:T Comentarios.Enviar}" Theme="{StaticResource AccentButton}" IsDefault="True"
                     IsEnabled="{Binding CanSend}" Padding="22,9" Margin="10,0,0,0" Click="Send_Click"/>
         </StackPanel>
     </StackPanel>

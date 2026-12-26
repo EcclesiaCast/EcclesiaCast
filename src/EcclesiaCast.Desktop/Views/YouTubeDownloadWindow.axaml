@@ -4,7 +4,7 @@
         x:Class="EcclesiaCast.Desktop.Views.YouTubeDownloadWindow"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:DataType="vm:YouTubeDownloadViewModel"
-        Title="Descargar video"
+        Title="{t:T YouTube.Descarga.Ventana}"
         Width="480" SizeToContent="Height"
         CanResize="False">
     <StackPanel Margin="20">

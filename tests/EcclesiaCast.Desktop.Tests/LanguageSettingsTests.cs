@@ -102,7 +102,7 @@ public sealed class LanguageSettingsTests
 
         var window = NewSettings(program);
         Assert.Equal("[Ĝëñëŕãľ ~~~]", Named<RadioButton>(window, "GeneralPill").Content);
-        Assert.Equal("Pantallas", Named<RadioButton>(window, "ScreensPill").Content);
+        Assert.Equal("[Pãñţãľľãš ~~~]", Named<RadioButton>(window, "ScreensPill").Content);
         ScreenBenchTests.DrawWindow(window, "ajustes-general-pseudo", 480 - 39);
     }
 
