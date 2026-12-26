@@ -33,10 +33,17 @@ public sealed partial class MainViewModel
     private void SyncOutputCanvas()
     {
         var before = OutputCanvas.Main.Current;
-        OutputCanvas.Main.SetRatio(OutputAspectRatio);
+        OutputCanvas.Main.SetRatio(OutputAspectRatio, OutputPictureWidth);
         if (OutputCanvas.Main.Current != before)
             OnPropertyChanged(nameof(SlideCardHeight));
     }
+
+    /// <summary>How wide the picture is on the output chosen; null where there is no screen.</summary>
+    private double? OutputPictureWidth => SelectedDisplay switch
+    {
+        null or { Floating: true } or { BroadcastOnly: true } => null,
+        { Info: var info } => (OutputAreaSettings.For(info)?.Width ?? info.Width) / (info.Scale > 0 ? info.Scale : 1),
+    };
 
     public double SlideCardFontSize => 12 * SlideCardScale;
 

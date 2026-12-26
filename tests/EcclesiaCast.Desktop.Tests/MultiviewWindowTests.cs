@@ -219,6 +219,31 @@ public sealed class MultiviewWindowTests
         Assert.Equal(1100, window.Width);
     }
 
+    /// <summary>Open on the projector when the output is turned on: it comes out, and the place it had is kept.</summary>
+    [AvaloniaFact]
+    public void Turning_the_output_on_over_it_brings_it_back_to_the_operator()
+    {
+        using var open = new MainWindowTests.OpenWindow();
+        var screen = open.Vm.Displays.First(d => !d.Floating && !d.BroadcastOnly);
+        var info = screen.Info;
+        open.Vm.SelectedDisplay = screen;
+        open.Vm.IsProjecting = false;
+        open.Settings.Store.Set(MultiviewPlace.Key, $"{info.X + 40};{info.Y + 60};900;500");
+        open.Window.Position = new Avalonia.PixelPoint(info.X + info.Width + 100, info.Y);
+        var dialog = new MultiviewDialog(open.Vm, open.Settings.Store);
+        dialog.Show(open.Window);
+        ScreenBenchTests.Settle();
+        var window = dialog.Window!;
+        Assert.Equal(info.X + 40, window.Position.X);
+
+        window.ComeOutFrom([info], open.Window);
+        ScreenBenchTests.Settle();
+
+        Assert.True(window.Position.X >= open.Window.Position.X);
+        window.Close();
+        Assert.StartsWith($"{info.X + 40};{info.Y + 60};", open.Settings.Store.Get(MultiviewPlace.Key));
+    }
+
     /// <summary>Left under the output or the stage, which stay on top: it opens over the operator instead.</summary>
     [AvaloniaTheory]
     [InlineData("output", true)]

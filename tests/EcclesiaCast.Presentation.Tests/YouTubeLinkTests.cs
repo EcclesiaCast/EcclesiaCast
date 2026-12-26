@@ -17,7 +17,7 @@ public sealed class YouTubeLinkTests
     {
         public int Choices { get; private set; }
 
-        public int Answer { get; init; } = -1;
+        public int Answer { get; set; } = -1;
 
         public string? Ask(string title, string message, string initialValue = "") => Link;
 
@@ -61,6 +61,30 @@ public sealed class YouTubeLinkTests
         Assert.Equal(1, prompt.Choices);
         Assert.Empty(download.Asked);
         Assert.Contains(world.Media.GetAll(), m => m.Type == MediaType.YouTube && m.YouTubeId == "abc123def45");
+    }
+
+    /// <summary>The download was cancelled and the link is pasted again: the download is offered, not only «ya estaba».</summary>
+    [Fact]
+    public void Pasting_again_the_link_of_a_video_that_was_not_downloaded_offers_to_download_it()
+    {
+        using var world = new ViewModelWorld();
+        var prompt = new Prompt { Answer = 1 };
+        var download = new Downloads();
+        var vm = world.Build(new AllFeatures(), prompt, download);
+        vm.AddYouTubeLinkCommand.Execute(null);
+        Assert.Single(download.Asked);
+
+        prompt.Answer = 0; // «Descargarlo para usar sin internet»
+        vm.AddYouTubeLinkCommand.Execute(null);
+        Assert.Equal(2, prompt.Choices);
+        Assert.Equal(["abc123def45", "abc123def45"], download.Asked);
+
+        prompt.Answer = 1; // «Dejarlo como está»
+        vm.AddYouTubeLinkCommand.Execute(null);
+        Assert.Equal(2, download.Asked.Count);
+        Assert.Equal("YouTube", vm.SelectedMediaTab);
+        Assert.Contains("ya estaba en «YouTube»", vm.StatusText);
+        Assert.Single(world.Media.GetAll(), m => m.Type == MediaType.YouTube && m.YouTubeId == "abc123def45");
     }
 
     [Fact]

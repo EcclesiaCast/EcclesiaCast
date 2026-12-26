@@ -15,6 +15,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - En la interfaz nueva, con un menú del clic derecho abierto, Esc sólo lo cierra. Antes lo dejaba abierto y
   apagaba la salida, y las flechas cambiaban la diapositiva en vivo. Ahora las flechas y Enter eligen dentro del
   menú, y Esc tampoco apaga la salida con una lista desplegada.
+- En la interfaz nueva, si prendés la salida o el escenario encima de la Multivista, ésta vuelve sola a tu
+  pantalla. El degradé en diagonal sale igual que en la de siempre también en una pantalla que no es 16:9, y
+  los avisos con opciones largas ya no se cortan.
+- El desenfoque se ve igual en LIVE, PREVIEW, la Multivista y «Propiedades» que en la pantalla. Antes las
+  vistas chicas lo mostraban mucho más fuerte de lo que salía.
+- Si pegás otra vez el link de un video de YouTube que quedó sin bajar, el programa ofrece descargarlo en vez
+  de decir sólo que ya estaba.
 - En la interfaz nueva, Mayús+F10 abre los menús del clic derecho, y la tecla Menú ahora también los abre en la
   lista de canciones y sermones y en la del culto.
 - En la interfaz nueva, si la Multivista quedó guardada en la pantalla de la salida o del escenario y están

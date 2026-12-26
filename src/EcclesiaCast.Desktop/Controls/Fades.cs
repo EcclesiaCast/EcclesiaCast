@@ -88,6 +88,19 @@ public static class Fades
         return !stop.IsCancellationRequested;
     }
 
+    /// <summary>For an animation nobody waits for: what goes wrong in it is written down instead of lost.</summary>
+    public static async Task Watched(Task running, string what)
+    {
+        try
+        {
+            await running;
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            Log.Error(e, "No se pudo animar {What}", what);
+        }
+    }
+
     /// <summary>Stops a running animation of that property, leaving it where it was going.</summary>
     public static void Stop(Animatable target, AvaloniaProperty property)
     {

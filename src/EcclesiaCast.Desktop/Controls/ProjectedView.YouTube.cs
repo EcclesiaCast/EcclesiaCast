@@ -73,7 +73,7 @@ public sealed partial class ProjectedView
         }
 
         YouTube.Play(BackgroundMedia);
-        YouTube.SetBlur(BackgroundBlur);
+        YouTube.SetBlur(ShownBlur(BackgroundBlur));
         ApplyYouTubeColour();
         UpdateYouTubeCover();
     }

@@ -62,7 +62,7 @@ public sealed class TourPulse
                 new KeyFrame { Cue = new Cue(1), Setters = { new Setter(Visual.OpacityProperty, 0.45) } },
             },
         };
-        _ = beat.RunAsync(frame, pulse._beating.Token);
+        _ = Fades.Watched(beat.RunAsync(frame, pulse._beating.Token), "el marco del tutorial");
         return pulse;
     }
 

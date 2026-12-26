@@ -35,17 +35,27 @@ public sealed class OutputCanvas
     /// <summary>The canvas everything that copies this output is drawn on.</summary>
     public SlideCanvas Current { get; private set; }
 
-    /// <summary>Raised on the UI thread when the shape of this output changes.</summary>
+    /// <summary>
+    /// How wide the picture really is on this output, in the units of its
+    /// window: an LED area may be 1152 where a projector is 1920. The blur is
+    /// measured in them, so a smaller copy needs it to look the same.
+    /// </summary>
+    public double PictureWidth { get; private set; } = 1920;
+
+    /// <summary>Raised on the UI thread when the shape or the size of this output changes.</summary>
     public event EventHandler? Changed;
 
     /// <summary>Takes the shape of the output (width over height).</summary>
-    public void SetRatio(double ratio)
+    /// <param name="pictureWidth">See <see cref="PictureWidth"/>; null, the width of the canvas.</param>
+    public void SetRatio(double ratio, double? pictureWidth = null)
     {
         var canvas = SlideCanvas.ForRatio(ratio);
-        if (canvas == Current)
+        var width = pictureWidth is > 0 ? pictureWidth.Value : canvas.Width;
+        if (canvas == Current && width == PictureWidth)
             return;
 
         Current = canvas;
+        PictureWidth = width;
         Changed?.Invoke(this, EventArgs.Empty);
     }
 }

@@ -3,6 +3,7 @@ using Avalonia.Controls.Documents;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.VisualTree;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
@@ -47,6 +48,20 @@ public sealed class DialogWindowTests
 
         Assert.Equal(1, window.Chosen);
         Assert.True(window.Remember);
+    }
+
+    [AvaloniaFact]
+    public void A_long_option_goes_on_in_a_second_line()
+    {
+        var window = new ChoiceWindow("T", "M",
+            ["Corta", "📑 Pestaña nueva «Presentación del domingo 27 de diciembre», como presentación (recomendado)"]);
+        window.Show();
+        ScreenBenchTests.Settle();
+        var buttons = window.GetVisualDescendants().OfType<Button>().ToList();
+
+        Assert.True(buttons[1].Bounds.Height > buttons[0].Bounds.Height + 10);
+        Assert.IsType<string>(buttons[1].Content);
+        window.Close();
     }
 
     [AvaloniaFact]

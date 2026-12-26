@@ -10,10 +10,11 @@ namespace EcclesiaCast.Desktop.Controls;
 /// </summary>
 internal static class BackgroundBrush
 {
-    /// <summary>The width of a slide over its height: every slide is drawn at 1920×1080.</summary>
+    /// <summary>The usual width of a slide over its height, 1920×1080.</summary>
     private const double SlideShape = 1920.0 / 1080;
 
-    public static IBrush Of(SlideTheme theme, IBrush fallback)
+    /// <param name="shape">Width over height of what it is drawn on: an LED slide is not 16:9.</param>
+    public static IBrush Of(SlideTheme theme, IBrush fallback, double shape = SlideShape)
     {
         if (!Color.TryParse(theme.BackgroundColor ?? string.Empty, out var first))
             return fallback;
@@ -26,9 +27,9 @@ internal static class BackgroundBrush
         // diagonal one run from corner to corner. Avalonia only places the two
         // points in the box and draws the bands square to the line between
         // them: these are the points that give WPF's same bands on a slide.
-        var across = 2 * (cos * cos + SlideShape * SlideShape * sin * sin);
+        var across = 2 * (cos * cos + shape * shape * sin * sin);
         var dx = cos / across;
-        var dy = SlideShape * SlideShape * sin / across;
+        var dy = shape * shape * sin / across;
         return new LinearGradientBrush
         {
             StartPoint = new RelativePoint(0.5 - dx, 0.5 - dy, RelativeUnit.Relative),

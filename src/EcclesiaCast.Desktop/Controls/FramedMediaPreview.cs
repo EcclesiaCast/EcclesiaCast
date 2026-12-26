@@ -73,6 +73,10 @@ public sealed class FramedMediaPreview : Grid
     /// cards keep the 16:9 they always had.
     /// </summary>
     private double CanvasWidth => ShowOutside ? OutputCanvas.Main.Current.Width : 1920;
+
+    /// <summary>How wide the picture really is on the output: what its blur is measured on.</summary>
+    private double BlurWidth => ShowOutside ? OutputCanvas.Main.PictureWidth : 1920;
+
     private double CanvasHeight => ShowOutside ? OutputCanvas.Main.Current.Height : 1080;
 
     // Layers, bottom to top. The picture is always there; the rest are made
@@ -282,7 +286,7 @@ public sealed class FramedMediaPreview : Grid
         _video.Show(silent);
 
         // In proportion to this preview, like the blur of the poster.
-        _video.SetBlur(PreviewBlur.Amount(Blur, ScreenWidth, CanvasWidth));
+        _video.SetBlur(PreviewBlur.Amount(Blur, ScreenWidth, BlurWidth));
     }
 
     /// <summary>Loads the picture again (the media changed) and lays it out.</summary>
@@ -351,7 +355,7 @@ public sealed class FramedMediaPreview : Grid
 
         // The output's radius is in pixels of a 1920-wide screen; the same
         // proportion is kept at whatever size this preview has.
-        var radius = PreviewBlur.Amount(Blur, ScreenWidth, CanvasWidth) * 0.6;
+        var radius = PreviewBlur.Amount(Blur, ScreenWidth, BlurWidth) * 0.6;
         MediaFraming.SetBlur(_picture, radius < 0.3 ? 0 : radius);
 
         ApplyColour();

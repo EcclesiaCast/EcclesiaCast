@@ -25,6 +25,9 @@ namespace EcclesiaCast.Presentation.ViewModels;
 /// <summary>A display plus the label shown to the operator.</summary>
 public sealed record DisplayOption(DisplayInfo Info, string Label)
 {
+    /// <summary>What a screen reader says of the list.</summary>
+    public override string ToString() => Label;
+
     /// <summary>The «only the stream» entry: going live with it opens no output window.</summary>
     public bool BroadcastOnly => BroadcastOnlyOutput.IsBroadcastOnly(Info);
 

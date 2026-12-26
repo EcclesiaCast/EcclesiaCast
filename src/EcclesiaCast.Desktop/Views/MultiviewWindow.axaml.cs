@@ -23,7 +23,7 @@ public sealed partial class MultiviewWindow : Window
 
     // The saved place was under the output or the stage: where it opened
     // instead, so as to keep the saved one while it is not moved from there.
-    private readonly bool _movedAside;
+    private bool _movedAside;
     private MultiviewPlace? _openedAt;
 
     /// <param name="covered">
@@ -67,6 +67,31 @@ public sealed partial class MultiviewWindow : Window
     {
         if (WindowState == WindowState.Normal)
             _normal = new MultiviewPlace(Position.X, Position.Y, Width, Height, Maximized: false);
+    }
+
+    /// <summary>
+    /// Under a full-screen output or stage it cannot be seen: it moves to the
+    /// middle of the operator's window. The place it had is the one that is kept.
+    /// </summary>
+    internal void ComeOutFrom(IReadOnlyList<DisplayInfo> covered, Window? operatorWindow)
+    {
+        Remember();
+        if (operatorWindow is null || _normal is not { } here || !covered.Any(here.LiesOn))
+            return;
+
+        var scale = operatorWindow.RenderScaling;
+        var left = operatorWindow.Position.X + (int)Math.Max(0, (operatorWindow.Bounds.Width - here.Width) * scale / 2);
+        var top = operatorWindow.Position.Y + (int)Math.Max(0, (operatorWindow.Bounds.Height - here.Height) * scale / 2);
+        // With a single screen the operator's is covered too: there is nowhere better.
+        if (covered.Any((here with { Left = left, Top = top }).LiesOn))
+            return;
+
+        _settings.Set(MultiviewPlace.Key, (here with { Maximized = WindowState == WindowState.Maximized }).Format());
+        WindowState = WindowState.Normal;
+        Position = new PixelPoint(left, top);
+        Remember();
+        _movedAside = true;
+        _openedAt = _normal;
     }
 
     protected override void OnClosing(WindowClosingEventArgs e)

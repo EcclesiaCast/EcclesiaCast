@@ -44,6 +44,26 @@ public sealed class BackgroundFillWindowTests
         Assert.Equal(Color.Parse("#7F1D1D"), plain.Color);
     }
 
+    /// <summary>On the slide of a 3:2 LED the corners the diagonal does not join are halfway, as on 16:9 and in WPF.</summary>
+    [AvaloniaTheory]
+    [InlineData(1.5)]
+    [InlineData(16.0 / 9)]
+    public void The_diagonal_follows_the_shape_of_the_slide(double shape)
+    {
+        var theme = new Core.Themes.BackgroundFill("#000000", "#FFFFFF", 45).Over(Core.Themes.SlideTheme.Fallback);
+        var brush = Assert.IsType<LinearGradientBrush>(BackgroundBrush.Of(theme, Brushes.Black, shape));
+
+        double Along(double x, double y)
+        {
+            var (sx, sy) = (brush.StartPoint.Point.X * shape, brush.StartPoint.Point.Y);
+            var (dx, dy) = (brush.EndPoint.Point.X * shape - sx, brush.EndPoint.Point.Y - sy);
+            return ((x * shape - sx) * dx + (y - sy) * dy) / (dx * dx + dy * dy);
+        }
+
+        Assert.Equal(0.5, Along(1, 0), 6);
+        Assert.Equal(0.5, Along(0, 1), 6);
+    }
+
     /// <summary>
     /// Drawn for real on a slide: at each place, how far it is from one colour
     /// to the other is what WPF draws (the gradient of a square, stretched).

@@ -264,7 +264,7 @@ public sealed class SlideThumbnail : Border
         var backdrop = ShownBackdrop;
         IImage? picture = backdrop ?? ThemePicture(theme.BackgroundImagePath);
         _canvas.Background = backdrop is null && !theme.TransparentBackground
-            ? BackgroundBrush.Of(theme, DefaultBackground)
+            ? BackgroundBrush.Of(theme, DefaultBackground, CanvasWidth / CanvasHeight)
             : picture is null ? NoBackground : DefaultBackground;
         if (picture is not null)
             _canvas.Children.Add(new Image { Source = picture, Stretch = Stretch.UniformToFill });

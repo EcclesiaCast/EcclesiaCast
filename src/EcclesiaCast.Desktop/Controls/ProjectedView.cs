@@ -187,6 +187,7 @@ public sealed partial class ProjectedView : UserControl
         {
             PerformanceMode.Changed += OnPerformanceChanged;
             TransitionSettings.Changed += OnPerformanceChanged;
+            OutputCanvas.Main.Changed += OnOutputSizeChanged;
             _onScreen = true;
             ApplyPerformance();
         };
@@ -194,6 +195,7 @@ public sealed partial class ProjectedView : UserControl
         {
             PerformanceMode.Changed -= OnPerformanceChanged;
             TransitionSettings.Changed -= OnPerformanceChanged;
+            OutputCanvas.Main.Changed -= OnOutputSizeChanged;
             _onScreen = false;
             HookWeb(false);
         };
@@ -327,6 +329,7 @@ public sealed partial class ProjectedView : UserControl
         {
             _arrangedSize = finalSize;
             ApplyFraming();
+            OnOutputSizeChanged(null, EventArgs.Empty);
         }
 
         return arranged;
@@ -553,7 +556,7 @@ public sealed partial class ProjectedView : UserControl
         }
 
         UpdateVideoFill();
-        _video.SetBlur(BackgroundBlur);
+        _video.SetBlur(ShownBlur(BackgroundBlur));
 
         // A video put on while the logo is up stays paused under it.
         UpdateLogoCover();
@@ -737,8 +740,26 @@ public sealed partial class ProjectedView : UserControl
 
     private double _blurRadius;
 
-    private void ApplyBlur(double amount)
+    /// <summary>For the tests.</summary>
+    internal double BlurShown => _blurRadius;
+
+    /// <summary>
+    /// The blur is measured in the units of the screen: the whole amount on a
+    /// small copy (LIVE, PREVIEW, the Multivista) looked far blurrier than
+    /// what the congregation sees.
+    /// </summary>
+    private double ShownBlur(double amount) =>
+        IsLiveOutput ? amount : PreviewBlur.Amount(amount, _arrangedSize.Width, OutputCanvas.Main.PictureWidth);
+
+    private void OnOutputSizeChanged(object? sender, EventArgs e)
     {
+        if (!IsLiveOutput && BackgroundBlur > 0)
+            ApplyBlur(BackgroundBlur);
+    }
+
+    private void ApplyBlur(double wanted)
+    {
+        var amount = ShownBlur(wanted);
         _video?.SetBlur(amount);
         YouTube?.SetBlur(amount);
 

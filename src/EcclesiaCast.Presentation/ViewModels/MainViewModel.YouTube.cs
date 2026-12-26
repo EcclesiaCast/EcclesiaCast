@@ -71,8 +71,10 @@ public sealed partial class MainViewModel
             .ToList();
         if (fresh.Count == 0)
         {
-            if (videoIds.Count > 0)
-                StatusText = "Ese video ya estaba en la biblioteca.";
+            if (videoIds.Distinct().ToList() is [var only])
+                OfferYouTubeAgain(only);
+            else if (videoIds.Count > 0)
+                StatusText = "Esos videos ya estaban en la biblioteca.";
             return;
         }
 
@@ -129,6 +131,35 @@ public sealed partial class MainViewModel
                 ? $"Se bajaron {downloaded} de {fresh.Count}. Los que no, quedaron en «{tab}» para reproducir por internet."
                 : string.Format(System.Globalization.CultureInfo.CurrentCulture,
                     Textos.Medios_YouTube_SinBajarSinReproducir, downloaded, fresh.Count, tab);
+    }
+
+    /// <summary>
+    /// The link of a video that is already here to be played over the internet,
+    /// often because its download was cancelled: pasting it again is asking for
+    /// the download, so it is offered instead of only saying it was there.
+    /// </summary>
+    private void OfferYouTubeAgain(string id)
+    {
+        if (_allMedia.FirstOrDefault(m => m.Type == MediaType.YouTube && m.YouTubeId == id) is not { } online)
+            return;
+
+        // Where YouTube cannot play over the internet, it is downloaded without asking, as the first time.
+        var tab = string.IsNullOrWhiteSpace(online.Category) ? "YouTube" : online.Category;
+        var choice = !_platformInfo.IsAvailable(Feature.YouTubeLive) ? 0 : _textPrompt.Choose(
+            "Agregar de YouTube",
+            $"«{online.Name}» ya está en «{tab}», para reproducir por internet. ¿Qué querés hacer?",
+            [
+                "💾  Descargarlo para usar sin internet",
+                "🌐  Dejarlo como está",
+            ]);
+        if (choice == 0)
+        {
+            DownloadYouTubeCore(online, SelectedMediaTab, removeOnlineEntry: true);
+            return;
+        }
+
+        SelectedMediaTab = tab;
+        StatusText = $"«{online.Name}» ya estaba en «{tab}».";
     }
 
     private bool _fillingYouTubeTitles;

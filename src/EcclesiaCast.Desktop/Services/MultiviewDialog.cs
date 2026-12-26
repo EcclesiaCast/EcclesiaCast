@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Avalonia.Controls;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Displays;
@@ -43,6 +44,17 @@ public sealed class MultiviewDialog(MainViewModel main, ISettingsStore settings,
         return covered;
     }
 
+    /// <summary>
+    /// The output or the stage was turned on over the Multivista: they stay on
+    /// top of everything, so it comes back over the operator's window.
+    /// </summary>
+    private void OnMainChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(MainViewModel.IsProjecting) or nameof(MainViewModel.IsStageVisible)
+            or nameof(MainViewModel.SelectedDisplay) or nameof(MainViewModel.SelectedStageDisplay))
+            Window?.ComeOutFrom(Covered(), OperatorWindow);
+    }
+
     internal void Show(Window? owner)
     {
         if (Window is { } open)
@@ -60,8 +72,10 @@ public sealed class MultiviewDialog(MainViewModel main, ISettingsStore settings,
                 owner is null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner;
         }
 
+        main.PropertyChanged += OnMainChanged;
         window.Closed += (_, _) =>
         {
+            main.PropertyChanged -= OnMainChanged;
             Window = null;
             main.IsMultiviewOpen = false;
         };

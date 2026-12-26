@@ -1,7 +1,9 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Media;
 using Avalonia.Styling;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -31,6 +33,13 @@ public sealed partial class ChoiceWindow : Window
             var button = new Button
             {
                 Content = options[i],
+                // A long one (the name of a document) goes on in a second line. The
+                // width is what the window leaves inside: the button gives it no limit.
+                ContentTemplate = new FuncDataTemplate<string>((text, _) =>
+                    new TextBlock
+                    {
+                        Text = text, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, MaxWidth = 364,
+                    }),
                 Padding = new Thickness(16, 10, 16, 10),
                 Margin = new Thickness(0, i == 0 ? 0 : 8, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
